@@ -29,7 +29,6 @@ def fetch_option_chain_from_nse(symbol):
     url = f"https://www.nseindia.com/api/option-chain-indices?symbol={symbol}"
     
     try:
-        # आधी मेन पेजला हिट करून कुकीज घेणे
         session.get("https://www.nseindia.com", timeout=5)
         response = session.get(url, timeout=5)
         if response.status_code == 200:
@@ -38,7 +37,7 @@ def fetch_option_chain_from_nse(symbol):
         pass
     return None, "FALLBACK"
 
-# जर NSE कडून डेटा ब्लॉक झाला तर सिमुलेटेड करंट डेटा बनवणारा फंक्शन
+# जर NSE कडून डेटा ब्लॉक झाला तर सिमुलेटेड / फॉलबॅक डेटा
 def generate_fallback_data(symbol):
     spot_price = 24500.0 if symbol == "NIFTY" else (52500.0 if symbol == "BANKNIFTY" else 23000.0)
     step = 50 if symbol == "NIFTY" else (100 if symbol == "BANKNIFTY" else 50)
@@ -174,13 +173,32 @@ elif pcr <= 0.6:
 else:
     st.info(f"ℹ️ चालू PCR **{pcr:.2f}** आहे. बाजार नॉर्मल रेंजमध्ये आहे.")
 
-# ८. टेबल (२० स्ट्राइक्स)
+# ८. टेबल स्टायलिंग (Net Diff मधील मोठ्या व्हॅल्यूज बोल्ड व हायलाइट करणे)
 st.markdown("---")
 st.subheader("📋 3. स्ट्राइक-वाईज तपशीलवार ऑप्शन्स डेटा (ATM ±10 Strikes)")
-st.dataframe(
-    df[['CE Chg OI', 'CE Total OI', 'CE LTP', 'Strike Price', 'PE LTP', 'PE Total OI', 'PE Chg OI', 'Net Diff (PE - CE Chg)', 'Dominance']],
-    use_container_width=True
+
+# डिफरन्स मधील सर्वात मोठ्या ५०% किमती शोधून बोल्ड करणे
+def highlight_large_diff(val_series):
+    max_val = val_series.abs().max()
+    threshold = max_val * 0.5  # ७०% किंवा त्याहून मोठ्या डिफरन्स व्हॅल्यूज हायलाइट करण्यासाठी
+    
+    styles = []
+    for v in val_series:
+        if abs(v) >= threshold and v != 0:
+            if v > 0:
+                styles.append('font-weight: bold; color: #00FF00; background-color: rgba(0, 255, 0, 0.15);') # Bulls Highlight
+            else:
+                styles.append('font-weight: bold; color: #FF4D4D; background-color: rgba(255, 0, 0, 0.15);') # Bears Highlight
+        else:
+            styles.append('')
+    return styles
+
+# स्टाईल अप्लाय करणे
+styled_df = df[['CE Chg OI', 'CE Total OI', 'CE LTP', 'Strike Price', 'PE LTP', 'PE Total OI', 'PE Chg OI', 'Net Diff (PE - CE Chg)', 'Dominance']].style.apply(
+    highlight_large_diff, subset=['Net Diff (PE - CE Chg)']
 )
+
+st.dataframe(styled_df, use_container_width=True)
 
 # ९. चार्ट
 st.markdown("---")
@@ -189,7 +207,8 @@ fig = go.Figure()
 fig.add_trace(go.Bar(x=df['Strike Price'], y=df['CE Chg OI'], name='Call Change in OI', marker_color='red'))
 fig.add_trace(go.Bar(x=df['Strike Price'], y=df['PE Chg OI'], name='Put Change in OI', marker_color='green'))
 fig.update_layout(barmode='group', xaxis_title="Strike Price", yaxis_title="Change in Open Interest", height=400)
-st.plotly_chart(fig, use_container_style_config=True) if hasattr(st, 'plotly_chart') else None
+
+st.plotly_chart(fig, use_container_width=True)
 
 if auto_refresh:
     time.sleep(60)
