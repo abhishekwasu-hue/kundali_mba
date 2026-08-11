@@ -7,8 +7,7 @@ import random
 import requests
 
 # Streamlit सर्व्हरचा Public IP शोधण्यासाठी
-current_ip = requests.get('https://ipify.org').text
-st.write(f"माझा सध्याचा सर्व्हर IP: {current_ip}")
+
 # १. पेज कॉन्फिगरेशन
 st.set_page_config(
     page_title="Angel One Live Option Chain Terminal",
