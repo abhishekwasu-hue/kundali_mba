@@ -14,17 +14,15 @@ st.set_page_config(
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
 
-# २. Upstox API Fetcher (Fixed Expiry & Secrets Support)
+# २. Upstox API Fetcher
 def fetch_upstox_data(access_token, symbol):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
-    
     headers = {
         'Accept': 'application/json',
         'Authorization': f'Bearer {access_token.strip()}'
     }
     
     try:
-        # Step A: Upstox कडून चालू एक्सपायरी डेट मिळवणे
         exp_url = f"https://api.upstox.com/v2/option/contract?instrument_key={instrument_key}"
         exp_res = requests.get(exp_url, headers=headers, timeout=5)
         
@@ -34,7 +32,6 @@ def fetch_upstox_data(access_token, symbol):
             if exp_data:
                 expiry_date = exp_data[0].get('expiry')
         
-        # Step B: Option Chain मागवणे (Expiry Date सह)
         chain_url = "https://api.upstox.com/v2/option/chain"
         params = {'instrument_key': instrument_key}
         if expiry_date:
@@ -49,7 +46,7 @@ def fetch_upstox_data(access_token, symbol):
     except Exception as e:
         return None, str(e)
 
-# ३. फॉलबॅक डेटा
+# ३. फॉलबॅक सिमुलेशन डेटा
 def generate_fallback_data(symbol):
     spot_price = 24500.0 if symbol == "NIFTY" else 52500.0
     step = 50 if symbol == "NIFTY" else 100
@@ -70,11 +67,10 @@ def generate_fallback_data(symbol):
         })
     return spot_price, records
 
-# ४. साईडबार - Secrets Auto Detection
+# ४. साईडबार
 st.sidebar.header("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
 
-# Streamlit Secrets मधून ऑटोमॅटिक Token उचलायचा प्रयत्न
 secrets_token = ""
 if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
     secrets_token = st.secrets["upstox"]["access_token"]
@@ -91,38 +87,57 @@ is_live = False
 if token_input.strip():
     raw_data, status_msg = fetch_upstox_data(token_input, symbol)
     if status_msg == "SUCCESS" and raw_data:
-        st.sidebar.success("🟢 Upstox Live Connected!")
         is_live = True
+        st.sidebar.success("🟢 Upstox Live Connected!")
         
+        # १. स्पॉट प्राईस शोधणे
         underlying_price = raw_data[0].get('underlying_spot_price', 0) if raw_data else 0
+        
+        # २. ATM स्ट्राइक शोधून ATM ±10 स्ट्राइक्स फिल्टर करणे
+        step = 50 if symbol == "NIFTY" else 100
+        if underlying_price > 0:
+            atm_strike = round(underlying_price / step) * step
+            min_strike = atm_strike - (10 * step)
+            max_strike = atm_strike + (10 * step)
+        else:
+            min_strike, max_strike = 0, 999999
+
         for item in raw_data:
-            strike = item.get('strike_price')
-            ce = item.get('call_options', {}).get('market_data', {})
-            pe = item.get('put_options', {}).get('market_data', {})
+            strike = item.get('strike_price', 0)
             
-            ce_oi, pe_oi = ce.get('oi', 0), pe.get('oi', 0)
-            ce_chg, pe_chg = ce.get('oi_day_change', 0), pe.get('oi_day_change', 0)
-            
-            tot_call_oi += ce_oi
-            tot_put_oi += pe_oi
-            tot_ce_chg_oi += ce_chg
-            tot_pe_chg_oi += pe_chg
-            
-            diff = pe_chg - ce_chg
-            dom = "🟢 Bulls Active" if diff > 0 else ("🔴 Bears Active" if diff < 0 else "⚪ Neutral")
-            
-            chain_data.append({
-                'CE Chg OI': ce_chg, 'CE Total OI': ce_oi, 'CE LTP': ce.get('ltp', 0),
-                'Strike Price': strike,
-                'PE LTP': pe.get('ltp', 0), 'PE Total OI': pe_oi, 'PE Chg OI': pe_chg,
-                'Net Diff (PE - CE Chg)': diff, 'Dominance': dom
-            })
+            # फक्त ATM ±10 च्या रेंजमधीलच स्ट्राइक्स घेणे
+            if min_strike <= strike <= max_strike:
+                ce = item.get('call_options', {}).get('market_data', {})
+                pe = item.get('put_options', {}).get('market_data', {})
+                
+                ce_oi = ce.get('oi', 0)
+                pe_oi = pe.get('oi', 0)
+                ce_chg = ce.get('oi_day_change', 0)
+                pe_chg = pe.get('oi_day_change', 0)
+                
+                tot_call_oi += ce_oi
+                tot_put_oi += pe_oi
+                tot_ce_chg_oi += ce_chg
+                tot_pe_chg_oi += pe_chg
+                
+                diff = pe_chg - ce_chg
+                dom = "🟢 Bulls Active" if diff > 0 else ("🔴 Bears Active" if diff < 0 else "⚪ Neutral")
+                
+                chain_data.append({
+                    'CE Chg OI': ce_chg, 'CE Total OI': ce_oi, 'CE LTP': ce.get('ltp', 0),
+                    'Strike Price': strike,
+                    'PE LTP': pe.get('ltp', 0), 'PE Total OI': pe_oi, 'PE Chg OI': pe_chg,
+                    'Net Diff (PE - CE Chg)': diff, 'Dominance': dom
+                })
     else:
         st.sidebar.error(f"❌ Token Status: {status_msg}")
 
-if not is_live:
-    st.sidebar.warning("⚠️ Live Data unavailable - Simulation Active")
+if not is_live or len(chain_data) == 0:
+    st.sidebar.warning("⚠️ Simulation Mode Active")
     underlying_price, records = generate_fallback_data(symbol)
+    chain_data = []
+    tot_call_oi, tot_put_oi, tot_ce_chg_oi, tot_pe_chg_oi = 0, 0, 0, 0
+    
     for row in records:
         strike = row['strikePrice']
         ce, pe = row['CE'], row['PE']
@@ -144,7 +159,9 @@ if not is_live:
             'Net Diff (PE - CE Chg)': diff, 'Dominance': dom
         })
 
+# DataFrame मध्ये क्रमवारी लावणे (Strike Price Sort)
 df = pd.DataFrame(chain_data)
+df = df.sort_values('Strike Price').reset_index(drop=True)
 
 st.metric(label=f"{symbol} चालू किंमत (Spot Price)", value=f"₹{underlying_price:,.2f}")
 
@@ -172,8 +189,8 @@ col4.metric("PCR (Put-Call Ratio)", f"{pcr:.2f}")
 st.markdown("---")
 st.subheader("🎯 2. ऑटोमॅटेड ट्रेडिंग सिग्नल्स (Extreme PCR Spreads)")
 
-max_call_strike = df.loc[df['CE Total OI'].idxmax()]['Strike Price']
-max_put_strike = df.loc[df['PE Total OI'].idxmax()]['Strike Price']
+max_call_strike = df.loc[df['CE Total OI'].idxmax()]['Strike Price'] if len(df) > 0 else 0
+max_put_strike = df.loc[df['PE Total OI'].idxmax()]['Strike Price'] if len(df) > 0 else 0
 
 if pcr >= 1.5:
     st.error("🚨 EXTREME ALERT: PCR >= 1.5 (Market Oversold / Bullish Reversal Target)")
