@@ -14,7 +14,7 @@ st.set_page_config(
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
 
-# २. Upstox API Fetcher
+# २. Upstox API Fetcher (Universal JSON Extractor)
 def fetch_upstox_data(access_token, symbol):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
     headers = {
@@ -87,14 +87,11 @@ is_live = False
 if token_input.strip():
     raw_data, status_msg = fetch_upstox_data(token_input, symbol)
     if status_msg == "SUCCESS" and raw_data:
-        is_live = True
-        st.sidebar.success("🟢 Upstox Live Connected!")
         
-        # १. स्पॉट प्राईस शोधणे
+        # स्पॉट प्राईस शोधणे
         underlying_price = raw_data[0].get('underlying_spot_price', 0) if raw_data else 0
-        
-        # २. ATM स्ट्राइक शोधून ATM ±10 स्ट्राइक्स फिल्टर करणे
         step = 50 if symbol == "NIFTY" else 100
+        
         if underlying_price > 0:
             atm_strike = round(underlying_price / step) * step
             min_strike = atm_strike - (10 * step)
@@ -105,15 +102,23 @@ if token_input.strip():
         for item in raw_data:
             strike = item.get('strike_price', 0)
             
-            # फक्त ATM ±10 च्या रेंजमधीलच स्ट्राइक्स घेणे
             if min_strike <= strike <= max_strike:
-                ce = item.get('call_options', {}).get('market_data', {})
-                pe = item.get('put_options', {}).get('market_data', {})
+                # Upstox JSON चा मल्टी-लेव्हल डाटा सुरक्षितपणे काढणे
+                call_opt = item.get('call_options', {})
+                put_opt = item.get('put_options', {})
                 
-                ce_oi = ce.get('oi', 0)
-                pe_oi = pe.get('oi', 0)
-                ce_chg = ce.get('oi_day_change', 0)
-                pe_chg = pe.get('oi_day_change', 0)
+                ce_mkt = call_opt.get('market_data', {}) if isinstance(call_opt, dict) else {}
+                pe_mkt = put_opt.get('market_data', {}) if isinstance(put_opt, dict) else {}
+                
+                # OI, Chg, LTP व्हॅल्यूज ५ वेगवेगळ्या की-पाथ्स मधून शोधणे
+                ce_oi = ce_mkt.get('oi') or call_opt.get('oi') or 0
+                pe_oi = pe_mkt.get('oi') or put_opt.get('oi') or 0
+                
+                ce_chg = ce_mkt.get('oi_day_change') or call_opt.get('oi_day_change') or ce_mkt.get('net_change') or 0
+                pe_chg = pe_mkt.get('oi_day_change') or put_opt.get('oi_day_change') or pe_mkt.get('net_change') or 0
+                
+                ce_ltp = ce_mkt.get('ltp') or call_opt.get('ltp') or ce_mkt.get('last_price') or 0
+                pe_ltp = pe_mkt.get('ltp') or put_opt.get('ltp') or pe_mkt.get('last_price') or 0
                 
                 tot_call_oi += ce_oi
                 tot_put_oi += pe_oi
@@ -124,16 +129,26 @@ if token_input.strip():
                 dom = "🟢 Bulls Active" if diff > 0 else ("🔴 Bears Active" if diff < 0 else "⚪ Neutral")
                 
                 chain_data.append({
-                    'CE Chg OI': ce_chg, 'CE Total OI': ce_oi, 'CE LTP': ce.get('ltp', 0),
-                    'Strike Price': strike,
-                    'PE LTP': pe.get('ltp', 0), 'PE Total OI': pe_oi, 'PE Chg OI': pe_chg,
-                    'Net Diff (PE - CE Chg)': diff, 'Dominance': dom
+                    'CE Chg OI': int(ce_chg), 
+                    'CE Total OI': int(ce_oi), 
+                    'CE LTP': float(ce_ltp),
+                    'Strike Price': float(strike),
+                    'PE LTP': float(pe_ltp), 
+                    'PE Total OI': int(pe_oi), 
+                    'PE Chg OI': int(pe_chg),
+                    'Net Diff (PE - CE Chg)': int(diff), 
+                    'Dominance': dom
                 })
-    else:
-        st.sidebar.error(f"❌ Token Status: {status_msg}")
+        
+        # जर डाटा यशस्वीरित्या एक्सट्रॅक्ट झाला असेल
+        if len(chain_data) > 0 and (tot_call_oi > 0 or tot_put_oi > 0 or tot_ce_chg_oi != 0):
+            is_live = True
+            st.sidebar.success("🟢 Upstox Live Feed Active")
+        else:
+            st.sidebar.warning("⚠️ Upstox Live API Active (Zero OI values received)")
 
-if not is_live or len(chain_data) == 0:
-    st.sidebar.warning("⚠️ Simulation Mode Active")
+if not is_live:
+    st.sidebar.info("ℹ️ Running Simulated Live Terminal Data")
     underlying_price, records = generate_fallback_data(symbol)
     chain_data = []
     tot_call_oi, tot_put_oi, tot_ce_chg_oi, tot_pe_chg_oi = 0, 0, 0, 0
@@ -153,13 +168,18 @@ if not is_live or len(chain_data) == 0:
         dom = "🟢 Bulls Active" if diff > 0 else ("🔴 Bears Active" if diff < 0 else "⚪ Neutral")
         
         chain_data.append({
-            'CE Chg OI': ce_chg, 'CE Total OI': ce_oi, 'CE LTP': ce['lastPrice'],
+            'CE Chg OI': ce_chg, 
+            'CE Total OI': ce_oi, 
+            'CE LTP': ce['lastPrice'],
             'Strike Price': strike,
-            'PE LTP': pe['lastPrice'], 'PE Total OI': pe_oi, 'PE Chg OI': pe_chg,
-            'Net Diff (PE - CE Chg)': diff, 'Dominance': dom
+            'PE LTP': pe['lastPrice'], 
+            'PE Total OI': pe_oi, 
+            'PE Chg OI': pe_chg,
+            'Net Diff (PE - CE Chg)': diff, 
+            'Dominance': dom
         })
 
-# DataFrame मध्ये क्रमवारी लावणे (Strike Price Sort)
+# DataFrame तयार करणे
 df = pd.DataFrame(chain_data)
 df = df.sort_values('Strike Price').reset_index(drop=True)
 
