@@ -1,3 +1,4 @@
+
 import streamlit as st
 import pandas as pd
 import requests
@@ -14,17 +15,30 @@ st.set_page_config(
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
 
-# २. Upstox Option Chain Fetcher
-def fetch_upstox_option_chain(access_token, symbol):
-    instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
+# २. Upstox Direct Quote & Option Chain Engine
+def fetch_upstox_data(access_token, symbol):
     headers = {
         'Accept': 'application/json',
         'Authorization': f'Bearer {access_token.strip()}'
     }
     
+    # Target Index Key
+    index_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
+    
     try:
-        # Step A: Expiry Date मिळवणे
-        exp_url = f"https://api.upstox.com/v2/option/contract?instrument_key={instrument_key}"
+        # Step A: Get Spot Price via Market Quote API
+        quote_url = f"https://api.upstox.com/v2/market-quote/quotes?instrument_key={index_key}"
+        q_res = requests.get(quote_url, headers=headers, timeout=5)
+        
+        spot_price = 0
+        if q_res.status_code == 200:
+            q_data = q_res.json().get('data', {})
+            first_key = list(q_data.keys())[0] if q_data else None
+            if first_key:
+                spot_price = q_data[first_key].get('last_price', 0)
+        
+        # Step B: Get Expiry & Chain
+        exp_url = f"https://api.upstox.com/v2/option/contract?instrument_key={index_key}"
         exp_res = requests.get(exp_url, headers=headers, timeout=5)
         
         expiry_date = None
@@ -33,22 +47,21 @@ def fetch_upstox_option_chain(access_token, symbol):
             if exp_data:
                 expiry_date = exp_data[0].get('expiry')
         
-        # Step B: Option Chain मागवणे
         chain_url = "https://api.upstox.com/v2/option/chain"
-        params = {'instrument_key': instrument_key}
+        params = {'instrument_key': index_key}
         if expiry_date:
             params['expiry_date'] = expiry_date
 
         res = requests.get(chain_url, headers=headers, params=params, timeout=8)
         if res.status_code == 200:
-            data = res.json().get('data', [])
-            return data, "SUCCESS"
-        else:
-            return None, f"HTTP {res.status_code}"
+            chain = res.json().get('data', [])
+            return chain, spot_price, "SUCCESS"
+            
+        return None, spot_price, f"HTTP {res.status_code}"
     except Exception as e:
-        return None, str(e)
+        return None, 0, str(e)
 
-# ३. फॉलबॅक डेटा जर API कडून डेटा आला नाही तर
+# ३. फॉलबॅक डेटा जनरेटर
 def generate_fallback_data(symbol):
     spot_price = 24500.0 if symbol == "NIFTY" else 52500.0
     step = 50 if symbol == "NIFTY" else 100
@@ -87,15 +100,9 @@ underlying_price = 0
 is_live = False
 
 if token_input.strip():
-    raw_data, status_msg = fetch_upstox_option_chain(token_input, symbol)
+    raw_data, live_spot, status_msg = fetch_upstox_data(token_input, symbol)
     if status_msg == "SUCCESS" and raw_data:
-        # १. स्पॉट प्राईस अचूकपणे शोधणे (Upstox multiple key checks)
-        for item in raw_data:
-            sp = item.get('underlying_spot_price') or item.get('underlying_price') or item.get('spot_price')
-            if sp and float(sp) > 0:
-                underlying_price = float(sp)
-                break
-        
+        underlying_price = live_spot if live_spot > 0 else (raw_data[0].get('underlying_spot_price', 0) if raw_data else 0)
         step = 50 if symbol == "NIFTY" else 100
         
         if underlying_price > 0:
@@ -108,7 +115,6 @@ if token_input.strip():
         for item in raw_data:
             strike = item.get('strike_price', 0)
             
-            # ATM ±10 स्ट्राइक्स फिल्टर
             if min_strike <= strike <= max_strike:
                 call_opt = item.get('call_options', {})
                 put_opt = item.get('put_options', {})
@@ -116,14 +122,14 @@ if token_input.strip():
                 ce_mkt = call_opt.get('market_data', {}) if isinstance(call_opt, dict) else {}
                 pe_mkt = put_opt.get('market_data', {}) if isinstance(put_opt, dict) else {}
                 
-                ce_oi = ce_mkt.get('oi') if ce_mkt.get('oi') is not None else call_opt.get('oi', 0)
-                pe_oi = pe_mkt.get('oi') if pe_mkt.get('oi') is not None else put_opt.get('oi', 0)
+                ce_oi = ce_mkt.get('oi') or call_opt.get('oi') or 0
+                pe_oi = pe_mkt.get('oi') or put_opt.get('oi') or 0
                 
-                ce_chg = ce_mkt.get('oi_day_change') if ce_mkt.get('oi_day_change') is not None else call_opt.get('oi_day_change', 0)
-                pe_chg = pe_mkt.get('oi_day_change') if pe_mkt.get('oi_day_change') is not None else put_opt.get('oi_day_change', 0)
+                ce_chg = ce_mkt.get('oi_day_change') or call_opt.get('oi_day_change') or 0
+                pe_chg = pe_mkt.get('oi_day_change') or put_opt.get('oi_day_change') or 0
                 
-                ce_ltp = ce_mkt.get('ltp') if ce_mkt.get('ltp') is not None else call_opt.get('ltp', 0)
-                pe_ltp = pe_mkt.get('ltp') if pe_mkt.get('ltp') is not None else put_opt.get('ltp', 0)
+                ce_ltp = ce_mkt.get('ltp') or call_opt.get('ltp') or 0
+                pe_ltp = pe_mkt.get('ltp') or put_opt.get('ltp') or 0
                 
                 tot_call_oi += ce_oi
                 tot_put_oi += pe_oi
@@ -145,15 +151,13 @@ if token_input.strip():
                     'Dominance': dom
                 })
         
-        # OI Data Validation
         if len(chain_data) > 0 and (tot_call_oi > 0 or tot_put_oi > 0):
             is_live = True
-            st.sidebar.success("🟢 Upstox Live Feed Connected!")
+            st.sidebar.success("🟢 Upstox Live Feed Active")
         else:
-            st.sidebar.warning("⚠️ Upstox API Active (Market closed or zero OI received)")
+            st.sidebar.warning("⚠️ Upstox Connected (Zero OI - Showing Simulation)")
 
 if not is_live:
-    st.sidebar.info("ℹ️ Running Simulated Live Terminal Data")
     underlying_price, records = generate_fallback_data(symbol)
     chain_data = []
     tot_call_oi, tot_put_oi, tot_ce_chg_oi, tot_pe_chg_oi = 0, 0, 0, 0
