@@ -4,6 +4,7 @@ import requests
 import plotly.graph_objects as go
 import time
 import sqlite3
+import datetime
 
 # १. पेज कॉन्फिगरेशन
 st.set_page_config(
@@ -12,20 +13,20 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📈 Upstox Option Chain Terminal & Signal Engine (SQLite Engine)")
+st.title("📈 Upstox Option Chain Terminal & Signal Engine (Fixed Day-Baseline Engine)")
 
-# २. SQLite डेटाबेस सेटअप (Auto Database & Table Creation)
+# २. SQLite डेटाबेस सेटअप (Day Initial Baseline Table)
 def init_sqlite_db():
     conn = sqlite3.connect('option_chain.db')
     cursor = conn.cursor()
     cursor.execute('''
-        CREATE TABLE IF NOT EXISTS oi_records (
+        CREATE TABLE IF NOT EXISTS day_baseline_oi (
             symbol TEXT,
             strike REAL,
-            ce_oi INTEGER,
-            pe_oi INTEGER,
-            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
-            PRIMARY KEY (symbol, strike)
+            trade_date TEXT,
+            initial_ce_oi INTEGER,
+            initial_pe_oi INTEGER,
+            PRIMARY KEY (symbol, strike, trade_date)
         )
     ''')
     conn.commit()
@@ -33,41 +34,45 @@ def init_sqlite_db():
 
 init_sqlite_db()
 
-# डेटाबेसमधून मागील OI वाचणे आणि नवीन OI अपडेट करणे
-def get_calculated_chg_oi(symbol, strike, current_ce_oi, current_pe_oi, api_ce_chg, api_pe_chg):
+# डेटाबेसमधून Day Baseline वापरून अचूक Chg OI मोजणे
+def get_day_baseline_chg_oi(symbol, strike, current_ce_oi, current_pe_oi, api_ce_chg, api_pe_chg):
+    today_str = datetime.date.today().strftime("%Y-%m-%d")
+    
     conn = sqlite3.connect('option_chain.db')
     cursor = conn.cursor()
     
-    cursor.execute('SELECT ce_oi, pe_oi FROM oi_records WHERE symbol=? AND strike=?', (symbol, strike))
+    # १. आजच्या दिवसाची Base Value शोधा
+    cursor.execute('''
+        SELECT initial_ce_oi, initial_pe_oi FROM day_baseline_oi 
+        WHERE symbol=? AND strike=? AND trade_date=?
+    ''', (symbol, strike, today_str))
+    
     row = cursor.fetchone()
     
+    if row is None:
+        # जर आज या स्ट्राइकचा डेटा नसेल, तर सध्याचा OI हाच Base म्हणून सेव्ह करा
+        cursor.execute('''
+            INSERT INTO day_baseline_oi (symbol, strike, trade_date, initial_ce_oi, initial_pe_oi)
+            VALUES (?, ?, ?, ?, ?)
+        ''', (symbol, strike, today_str, current_ce_oi, current_pe_oi))
+        conn.commit()
+        init_ce_oi, init_pe_oi = current_ce_oi, current_pe_oi
+    else:
+        init_ce_oi, init_pe_oi = row[0], row[1]
+        
+    conn.close()
+
+    # २. Chg OI Calculation (API vs Baseline Difference)
     if api_ce_chg != 0:
         ce_chg = api_ce_chg
-    elif row:
-        ce_chg = current_ce_oi - row[0]
     else:
-        ce_chg = 0
+        ce_chg = current_ce_oi - init_ce_oi
 
     if api_pe_chg != 0:
         pe_chg = api_pe_chg
-    elif row:
-        pe_chg = current_pe_oi - row[1]
     else:
-        pe_chg = 0
-        
-    # SQLite मध्ये सध्याचा OI सेव्ह (Insert / Update) करणे
-    cursor.execute('''
-        INSERT INTO oi_records (symbol, strike, ce_oi, pe_oi)
-        VALUES (?, ?, ?, ?)
-        ON CONFLICT(symbol, strike) DO UPDATE SET
-            ce_oi = excluded.ce_oi,
-            pe_oi = excluded.pe_oi,
-            timestamp = CURRENT_TIMESTAMP
-    ''', (symbol, strike, current_ce_oi, current_pe_oi))
-    
-    conn.commit()
-    conn.close()
-    
+        pe_chg = current_pe_oi - init_pe_oi
+
     return int(ce_chg), int(pe_chg)
 
 # ३. Upstox Option Chain Fetcher Engine
@@ -101,7 +106,13 @@ if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
 token_input = st.sidebar.text_input("Upstox Access Token:", value=secrets_token, type="password")
 auto_refresh = st.sidebar.checkbox("ऑटो-रिफ्रेश (प्रत्येक ६० सेकंद)", value=True)
 
-if st.sidebar.button("🔄 Force Refresh"):
+if st.sidebar.button("🔄 Reset Today's Baseline DB"):
+    conn = sqlite3.connect('option_chain.db')
+    cursor = conn.cursor()
+    cursor.execute("DELETE FROM day_baseline_oi")
+    conn.commit()
+    conn.close()
+    st.sidebar.success("Database Baseline Reset!")
     st.rerun()
 
 chain_data = []
@@ -114,7 +125,7 @@ if token_input.strip():
     raw_data, status_msg = fetch_upstox_option_chain(token_input, symbol)
     if status_msg == "SUCCESS" and raw_data:
         is_live = True
-        st.sidebar.success("🟢 Upstox Live Feed Active (SQLite Tracking)!")
+        st.sidebar.success("🟢 Upstox Day-Baseline Active!")
         
         underlying_price = raw_data[0].get('underlying_spot_price', 0) if raw_data else 0
         step = 50 if symbol == "NIFTY" else 100
@@ -146,8 +157,8 @@ if token_input.strip():
                 api_ce_chg = int(ce_mkt.get('oi_day_change') or ce_mkt.get('net_change') or 0)
                 api_pe_chg = int(pe_mkt.get('oi_day_change') or pe_mkt.get('net_change') or 0)
 
-                # SQLite आधारित Chg OI मोजणी
-                ce_chg, pe_chg = get_calculated_chg_oi(symbol, strike, ce_oi, pe_oi, api_ce_chg, api_pe_chg)
+                # Day Baseline मोजणी
+                ce_chg, pe_chg = get_day_baseline_chg_oi(symbol, strike, ce_oi, pe_oi, api_ce_chg, api_pe_chg)
 
                 tot_call_oi += ce_oi
                 tot_put_oi += pe_oi
@@ -223,7 +234,7 @@ if is_live and len(chain_data) > 0:
     else:
         st.info(f"ℹ️ चालू PCR **{pcr:.2f}** आहे. बाजार नॉर्मल रेंजमध्ये आहे.")
 
-    # ७. कस्टम HTML टेबल (Guaranteed Double Font Size & Bold ATM)
+    # ७. कस्टम HTML टेबल ( Guaranteed Double Font Size & Bold ATM )
     st.markdown("---")
     st.subheader("📋 3. स्ट्राइक-वाईज तपशीलवार ऑप्शन्स डेटा (ATM Highlighted)")
 
@@ -322,20 +333,14 @@ if is_live and len(chain_data) > 0:
 
     st.plotly_chart(fig, use_container_width=True)
 
+# 🗄️ SQLite Baseline Viewer
+st.markdown("---")
+if st.checkbox("🔍 Show SQLite Day Baseline Data"):
+    conn = sqlite3.connect('option_chain.db')
+    db_df = pd.read_sql_query("SELECT * FROM day_baseline_oi", conn)
+    conn.close()
+    st.dataframe(db_df, use_container_width=True)
+
 if auto_refresh:
     time.sleep(30)
     st.rerun()
-
-# डॅशबोर्डच्या अगदी शेवटी हा कोड जोडा:
-st.markdown("---")
-st.subheader("🗄️ SQLite डेटाबेस मधील सेव्ह झालेला डेटा (Stored History)")
-
-if st.button("🔍 Show Stored Database Records"):
-    conn = sqlite3.connect('option_chain.db')
-    db_df = pd.read_sql_query("SELECT * FROM oi_records ORDER BY timestamp DESC", conn)
-    conn.close()
-    
-    if not db_df.empty:
-        st.dataframe(db_df, use_container_width=True)
-    else:
-        st.info("डेटाबेसमध्ये सध्या कोणतेही रेकॉर्ड्स उपलब्ध नाहीत.")
