@@ -5,3 +5,5 @@ plotly
 curl_cffi
 smartapi-python
 pyotp
+logzero
+websocket-client
