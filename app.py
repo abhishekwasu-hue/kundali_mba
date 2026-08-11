@@ -13,28 +13,6 @@ st.set_page_config(
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
 
-# फॉन्ट साईझ दुप्पट (Double / Large) करण्यासाठी Custom CSS Styling
-st.markdown("""
-    <style>
-    /* Table font size doubled */
-    div[data-testid="stDataFrame"] table {
-        font-size: 24px !important;
-    }
-    div[data-testid="stDataFrame"] td, div[data-testid="stDataFrame"] th {
-        font-size: 24px !important;
-        padding: 12px !important;
-    }
-    /* Metric font size increase */
-    div[data-testid="stMetricValue"] {
-        font-size: 36px !important;
-        font-weight: bold;
-    }
-    div[data-testid="stMetricLabel"] {
-        font-size: 20px !important;
-    }
-    </style>
-""", unsafe_allow_html=True)
-
 # २. Upstox Option Chain Fetcher Engine
 def fetch_upstox_option_chain(access_token, symbol):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
@@ -103,14 +81,9 @@ if token_input.strip():
                 ce_oi = ce_mkt.get('oi') if ce_mkt.get('oi') is not None else call_opt.get('oi', 0)
                 pe_oi = pe_mkt.get('oi') if pe_mkt.get('oi') is not None else put_opt.get('oi', 0)
                 
-                # Change in OI Multi-Key Fix
-                ce_chg = (ce_mkt.get('oi_day_change') if ce_mkt.get('oi_day_change') is not None 
-                          else (ce_mkt.get('net_change') if ce_mkt.get('net_change') is not None 
-                          else call_opt.get('oi_day_change', 0)))
-                
-                pe_chg = (pe_mkt.get('oi_day_change') if pe_mkt.get('oi_day_change') is not None 
-                          else (pe_mkt.get('net_change') if pe_mkt.get('net_change') is not None 
-                          else put_opt.get('oi_day_change', 0)))
+                # Change in OI Extraction Logic
+                ce_chg = ce_mkt.get('oi_day_change', 0) or ce_mkt.get('net_change', 0) or call_opt.get('oi_day_change', 0)
+                pe_chg = pe_mkt.get('oi_day_change', 0) or pe_mkt.get('net_change', 0) or put_opt.get('oi_day_change', 0)
                 
                 # LTP Extraction
                 ce_ltp = ce_mkt.get('ltp') if ce_mkt.get('ltp') is not None else call_opt.get('ltp', 0)
@@ -190,36 +163,36 @@ if is_live and len(chain_data) > 0:
     else:
         st.info(f"ℹ️ चालू PCR **{pcr:.2f}** आहे. बाजार नॉर्मल रेंजमध्ये आहे.")
 
-    # ६. टेबल स्टायलिंग (ATM Highlight + Doubled Font Styling)
+    # ६. टेबल स्टायलिंग (Pandas Direct Styling for Doubled Font & ATM Gold Row)
     st.markdown("---")
     st.subheader("📋 3. स्ट्राइक-वाईज तपशीलवार ऑप्शन्स डेटा (ATM Highlighted)")
 
-    def style_table(row):
+    def apply_large_font_and_atm(row):
         is_atm = row['Strike Price'] == atm_strike
-        styles = [''] * len(row)
         
         if is_atm:
-            # ATM Row Gold/Yellow Highlight + Bold
-            return ['background-color: #FFD700; color: #000000; font-weight: bold; font-size: 24px;'] * len(row)
-        
-        val = row['Net Diff (PE - CE Chg)']
-        max_val = df['Net Diff (PE - CE Chg)'].abs().max()
-        threshold = max_val * 0.5 if max_val > 0 else 0
-        
-        if abs(val) >= threshold and val != 0:
-            diff_idx = df.columns.get_loc('Net Diff (PE - CE Chg)')
-            if val > 0:
-                styles[diff_idx] = 'font-weight: bold; color: #00FF00; background-color: rgba(0, 255, 0, 0.15); font-size: 24px;'
-            else:
-                styles[diff_idx] = 'font-weight: bold; color: #FF4D4D; background-color: rgba(255, 0, 0, 0.15); font-size: 24px;'
-                
-        return styles
+            # ATM Row - Gold Background, Black Text, Large Bold Font
+            return ['background-color: #FFD700; color: #000000; font-weight: bold; font-size: 22px;'] * len(row)
+        else:
+            # Regular Rows - Doubled Font Size (20px)
+            styles = ['font-size: 20px;'] * len(row)
+            val = row['Net Diff (PE - CE Chg)']
+            max_val = df['Net Diff (PE - CE Chg)'].abs().max()
+            threshold = max_val * 0.5 if max_val > 0 else 0
+            
+            if abs(val) >= threshold and val != 0:
+                diff_idx = df.columns.get_loc('Net Diff (PE - CE Chg)')
+                if val > 0:
+                    styles[diff_idx] = 'font-size: 20px; font-weight: bold; color: #00FF00; background-color: rgba(0, 255, 0, 0.15);'
+                else:
+                    styles[diff_idx] = 'font-size: 20px; font-weight: bold; color: #FF4D4D; background-color: rgba(255, 0, 0, 0.15);'
+            return styles
 
     styled_df = df[['CE Chg OI', 'CE Total OI', 'CE LTP', 'Strike Price', 'PE LTP', 'PE Total OI', 'PE Chg OI', 'Net Diff (PE - CE Chg)', 'Dominance']].style.apply(
-        style_table, axis=1
+        apply_large_font_and_atm, axis=1
     )
 
-    st.dataframe(styled_df, use_container_width=True)
+    st.dataframe(styled_df, use_container_width=True, height=600)
 
     # ७. चार्ट
     st.markdown("---")
