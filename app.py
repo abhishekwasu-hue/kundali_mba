@@ -325,3 +325,17 @@ if is_live and len(chain_data) > 0:
 if auto_refresh:
     time.sleep(30)
     st.rerun()
+
+# डॅशबोर्डच्या अगदी शेवटी हा कोड जोडा:
+st.markdown("---")
+st.subheader("🗄️ SQLite डेटाबेस मधील सेव्ह झालेला डेटा (Stored History)")
+
+if st.button("🔍 Show Stored Database Records"):
+    conn = sqlite3.connect('option_chain.db')
+    db_df = pd.read_sql_query("SELECT * FROM oi_records ORDER BY timestamp DESC", conn)
+    conn.close()
+    
+    if not db_df.empty:
+        st.dataframe(db_df, use_container_width=True)
+    else:
+        st.info("डेटाबेसमध्ये सध्या कोणतेही रेकॉर्ड्स उपलब्ध नाहीत.")
