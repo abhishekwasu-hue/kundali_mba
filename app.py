@@ -7,32 +7,37 @@ from plotly.subplots import make_subplots
 import sqlite3
 import datetime
 import time
+import os
 
-# --- 1. PAGE CONFIGURATION (Dark Theme & Full Width) ---
+# --- १. पेज कॉन्फिगरेशन आणि CSS ---
 st.set_page_config(
-    page_title="TradingView Option Terminal Pro",
+    page_title="Upstox Option Terminal Pro (1-Yr S&R)",
     page_icon="📈",
-    layout="wide",
-    initial_sidebar_state="expanded"
+    layout="wide"
 )
 
-# Custom TradingView Dark CSS Injection
 st.markdown("""
 <style>
-    .main { background-color: #131722; color: #d1d4dc; }
     .stApp { background-color: #131722; color: #d1d4dc; }
-    .stMetric { background-color: #1e222d; padding: 10px; border-radius: 6px; border: 1px solid #2a2e3d; }
+    .stMetric { background-color: #1e222d; padding: 12px; border-radius: 6px; border: 1px solid #2a2e3d; }
     .signal-bull { background-color: rgba(0, 230, 118, 0.15); border: 2px solid #00E676; padding: 15px; border-radius: 8px; color: #00E676; }
     .signal-bear { background-color: rgba(255, 23, 68, 0.15); border: 2px solid #FF1744; padding: 15px; border-radius: 8px; color: #FF1744; }
     .signal-condor { background-color: rgba(156, 39, 176, 0.15); border: 2px solid #E040FB; padding: 15px; border-radius: 8px; color: #E040FB; }
-    .signal-neutral { background-color: rgba(42, 46, 61, 0.5); border: 1px solid #363c4e; padding: 15px; border-radius: 8px; color: #b2b5be; }
+    .sr-box { background-color: #1e222d; padding: 15px; border-radius: 8px; border: 1px solid #2a2e3d; margin-bottom: 15px; }
 </style>
 """, unsafe_allow_html=True)
 
-# --- 2. SQLITE DATABASE INITIALIZATION (Day Baseline OI) ---
+# --- २. SQLITE DATABASE SETUP (1 YEAR DATA RETENTION) ---
+DATA_DIR = "data"
+if not os.path.exists(DATA_DIR):
+    os.makedirs(DATA_DIR)
+
+DB_PATH = os.path.join(DATA_DIR, "historical_data.db")
+
 def init_sqlite_db():
-    conn = sqlite3.connect('option_chain.db')
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
+    # Baseline Change in OI Table
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS day_baseline_oi (
             symbol TEXT, strike REAL, trade_date TEXT,
@@ -40,14 +45,47 @@ def init_sqlite_db():
             PRIMARY KEY (symbol, strike, trade_date)
         )
     ''')
+    # Historical Candles Table (Intraday & Daily)
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS historical_candles (
+            symbol TEXT, interval TEXT, timestamp TEXT, open REAL, high REAL,
+            low REAL, close REAL, volume INTEGER, oi INTEGER,
+            PRIMARY KEY (symbol, interval, timestamp)
+        )
+    ''')
     conn.commit()
     conn.close()
 
 init_sqlite_db()
 
+def save_candles_to_db(symbol, interval, df):
+    if df.empty:
+        return
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    for _, row in df.iterrows():
+        ts_str = str(row['timestamp'])
+        cursor.execute('''
+            INSERT OR REPLACE INTO historical_candles 
+            (symbol, interval, timestamp, open, high, low, close, volume, oi)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+        ''', (symbol, interval, ts_str, float(row['open']), float(row['high']), 
+              float(row['low']), float(row['close']), int(row.get('volume', 0)), int(row.get('oi', 0))))
+    conn.commit()
+    conn.close()
+
+def load_candles_from_db(symbol, interval):
+    conn = sqlite3.connect(DB_PATH)
+    query = "SELECT timestamp, open, high, low, close, volume, oi FROM historical_candles WHERE symbol=? AND interval=? ORDER BY timestamp ASC"
+    df = pd.read_sql_query(query, conn, params=(symbol, interval))
+    conn.close()
+    if not df.empty:
+        df['timestamp'] = pd.to_datetime(df['timestamp'])
+    return df
+
 def get_day_baseline_chg_oi(symbol, strike, current_ce_oi, current_pe_oi, api_ce_chg, api_pe_chg):
     today_str = datetime.date.today().strftime("%Y-%m-%d")
-    conn = sqlite3.connect('option_chain.db')
+    conn = sqlite3.connect(DB_PATH)
     cursor = conn.cursor()
     
     cursor.execute('SELECT initial_ce_oi, initial_pe_oi FROM day_baseline_oi WHERE symbol=? AND strike=? AND trade_date=?', (symbol, strike, today_str))
@@ -65,39 +103,102 @@ def get_day_baseline_chg_oi(symbol, strike, current_ce_oi, current_pe_oi, api_ce
     pe_chg = api_pe_chg if api_pe_chg != 0 else (current_pe_oi - init_pe_oi)
     return int(ce_chg), int(pe_chg)
 
-# --- 3. TECHNICAL CALCULATIONS (VWAP & RSI) ---
+# --- ३. TECHNICAL INDICATORS & S&R CALCULATOR ---
 def calculate_vwap(df):
     tp = (df['high'] + df['low'] + df['close']) / 3
-    vwap = (tp * df['volume']).cumsum() / df['volume'].cumsum()
-    return vwap
+    vol = df['volume'].replace(0, 1)
+    return (tp * vol).cumsum() / vol.cumsum()
 
 def calculate_rsi(df, period=14):
     delta = df['close'].diff()
-    gain = (delta.where(delta > 0, 0)).rolling(window=period).mean()
-    loss = (-delta.where(delta < 0, 0)).rolling(window=period).mean()
-    rs = gain / loss
+    gain = (delta.where(delta > 0, 0)).rolling(window=period, min_periods=1).mean()
+    loss = (-delta.where(delta < 0, 0)).rolling(window=period, min_periods=1).mean()
+    rs = gain / loss.replace(0, 1e-10)
     return 100 - (100 / (1 + rs))
 
-# --- 4. UPSTOX API DATA FETCHERS ---
-def fetch_candles(access_token, symbol):
+def calculate_support_resistance(df_daily):
+    """१२ महिन्यांच्या डेली डेटावरून Major Support आणि Resistance काढणे"""
+    if df_daily.empty:
+        return {}
+    
+    # 52-Week High & Low
+    high_52w = df_daily['high'].max()
+    low_52w = df_daily['low'].min()
+    
+    # Recent 20-Day High & Low (Monthly Pivot)
+    df_20 = df_daily.tail(20)
+    res_20d = df_20['high'].max()
+    sup_20d = df_20['low'].min()
+    
+    # Pivot Point Calculation (based on last closed candle)
+    last_candle = df_daily.iloc[-1]
+    pivot = (last_candle['high'] + last_candle['low'] + last_candle['close']) / 3
+    r1 = (2 * pivot) - last_candle['low']
+    s1 = (2 * pivot) - last_candle['high']
+    
+    return {
+        'high_52w': high_52w,
+        'low_52w': low_52w,
+        'res_20d': res_20d,
+        'sup_20d': sup_20d,
+        'pivot': pivot,
+        'r1': r1,
+        's1': s1
+    }
+
+# --- ४. API FETCHERS WITH 1-YEAR HISTORICAL SYNC ---
+def sync_1year_daily_candles(access_token, symbol):
+    """Upstox API वरून मागील ३६५ दिवसांचा Daily Data डेटाबेसमध्ये सेव्ह करणे"""
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
     today_str = datetime.date.today().strftime("%Y-%m-%d")
-    url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key)}/15minute/{today_str}"
-    headers = {'Accept': 'application/json'}
+    from_date_str = (datetime.date.today() - datetime.timedelta(days=365)).strftime("%Y-%m-%d")
+    
+    url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key)}/day/{today_str}/{from_date_str}"
+    headers = {'Accept': 'application/json', 'Authorization': f'Bearer {access_token.strip()}'}
+    
     try:
-        res = requests.get(url, headers=headers, timeout=8)
+        res = requests.get(url, headers=headers, timeout=10)
         if res.status_code == 200:
             data = res.json().get('data', {}).get('candles', [])
             if data:
                 df = pd.DataFrame(data, columns=['timestamp', 'open', 'high', 'low', 'close', 'volume', 'oi'])
                 df['timestamp'] = pd.to_datetime(df['timestamp'])
                 df = df.sort_values('timestamp').reset_index(drop=True)
-                df['vwap'] = calculate_vwap(df)
-                df['rsi'] = calculate_rsi(df)
-                return df
+                save_candles_to_db(symbol, "day", df)
     except Exception:
         pass
-    return pd.DataFrame()
+
+def fetch_candles(access_token, symbol):
+    instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
+    today_str = datetime.date.today().strftime("%Y-%m-%d")
+    
+    # Intraday 15-Minute Data Fetching
+    url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key)}/15minute/{today_str}"
+    headers = {'Accept': 'application/json', 'Authorization': f'Bearer {access_token.strip()}'}
+    
+    api_df = pd.DataFrame()
+    try:
+        res = requests.get(url, headers=headers, timeout=8)
+        if res.status_code == 200:
+            data = res.json().get('data', {}).get('candles', [])
+            if data:
+                api_df = pd.DataFrame(data, columns=['timestamp', 'open', 'high', 'low', 'close', 'volume', 'oi'])
+                api_df['timestamp'] = pd.to_datetime(api_df['timestamp'])
+                api_df = api_df.sort_values('timestamp').reset_index(drop=True)
+                save_candles_to_db(symbol, "15min", api_df)
+    except Exception:
+        pass
+
+    # Read from SQLite Database
+    df_15m = api_df if not api_df.empty else load_candles_from_db(symbol, "15min")
+    df_daily = load_candles_from_db(symbol, "day")
+    
+    if not df_15m.empty:
+        df_15m = df_15m.sort_values('timestamp').reset_index(drop=True)
+        df_15m['vwap'] = calculate_vwap(df_15m)
+        df_15m['rsi'] = calculate_rsi(df_15m)
+    
+    return df_15m, df_daily
 
 def fetch_upstox_option_chain(access_token, symbol):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
@@ -111,8 +212,8 @@ def fetch_upstox_option_chain(access_token, symbol):
     except Exception as e:
         return None, str(e)
 
-# --- 5. SIDEBAR CONFIGURATION ---
-st.sidebar.title("⚙️ टर्मिनल सेटिंग्ज")
+# --- ५. साईडबार ---
+st.sidebar.title("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
 
 secrets_token = ""
@@ -120,21 +221,33 @@ if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
     secrets_token = st.secrets["upstox"]["access_token"]
 
 token_input = st.sidebar.text_input("Upstox Access Token:", value=secrets_token, type="password")
+
+if st.sidebar.button("🔄 Sync 1-Year Historical Data"):
+    if token_input.strip():
+        sync_1year_daily_candles(token_input, symbol)
+        st.sidebar.success("✅ १२ महिन्यांचा डेटा सेव्ह झाला!")
+
 auto_refresh = st.sidebar.checkbox("ऑटो-रिफ्रेश (३० सेकंद)", value=True)
 
-# --- 6. MAIN APPLICATION EXECUTION ---
+# --- ६. मुख्य ॲप्लिकेशन ---
 if token_input.strip():
+    # Sync 1 year data once if db is empty
+    df_daily_check = load_candles_from_db(symbol, "day")
+    if df_daily_check.empty:
+        sync_1year_daily_candles(token_input, symbol)
+
     raw_chain, status_msg = fetch_upstox_option_chain(token_input, symbol)
-    df_candles = fetch_candles(token_input, symbol)
+    df_15m, df_daily = fetch_candles(token_input, symbol)
 
     if status_msg == "SUCCESS" and raw_chain:
-        st.sidebar.success("🟢 Live Feed & Option Chain Sync Active!")
         underlying_price = raw_chain[0].get('underlying_spot_price', 0) if raw_chain else 0
         step = 50 if symbol == "NIFTY" else 100
         atm_strike = round(underlying_price / step) * step if underlying_price > 0 else 0
 
-        # Process Option Chain Data
+        tot_call_oi, tot_put_oi = 0, 0
+        tot_ce_chg_oi, tot_pe_chg_oi = 0, 0
         chain_data = []
+
         for item in raw_chain:
             strike = item.get('strike_price', 0)
             if (atm_strike - 10 * step) <= strike <= (atm_strike + 10 * step):
@@ -151,51 +264,71 @@ if token_input.strip():
                 api_pe_chg = int(pe_mkt.get('oi_day_change') or 0)
 
                 ce_chg, pe_chg = get_day_baseline_chg_oi(symbol, strike, ce_oi, pe_oi, api_ce_chg, api_pe_chg)
+                
+                tot_call_oi += ce_oi
+                tot_put_oi += pe_oi
+                tot_ce_chg_oi += ce_chg
+                tot_pe_chg_oi += pe_chg
+                diff = pe_chg - ce_chg
+                dom = "🟢 Bulls Active" if diff > 0 else ("🔴 Bears Active" if diff < 0 else "⚪ Neutral")
+
                 chain_data.append({
-                    'CE Chg OI': ce_chg, 'CE Total OI': ce_oi, 'CE LTP': ce_ltp,
-                    'Strike Price': strike,
-                    'PE LTP': pe_ltp, 'PE Total OI': pe_oi, 'PE Chg OI': pe_chg
+                    'CE Chg OI': int(ce_chg), 
+                    'CE Total OI': int(ce_oi), 
+                    'CE LTP': float(ce_ltp),
+                    'Strike Price': float(strike),
+                    'PE LTP': float(pe_ltp), 
+                    'PE Total OI': int(pe_oi), 
+                    'PE Chg OI': int(pe_chg),
+                    'Net Diff (PE - CE Chg)': int(diff), 
+                    'Dominance': dom
                 })
 
-        df_chain = pd.DataFrame(chain_data).sort_values('Strike Price').reset_index(drop=True)
+        df = pd.DataFrame(chain_data).sort_values('Strike Price').reset_index(drop=True)
 
-        # 📊 Top Summary Metrics Header
-        st.title(f"📈 TradingView Option Terminal ({symbol})")
-        col1, col2, col3, col4 = st.columns(4)
-        col1.metric("Spot Price", f"₹{underlying_price:,.2f}")
-        col2.metric("ATM Strike", f"{atm_strike}")
-        
-        below_atm = df_chain[df_chain['Strike Price'] <= atm_strike]
-        above_atm = df_chain[df_chain['Strike Price'] >= atm_strike]
-        tot_pe_oi = below_atm['PE Total OI'].sum()
-        tot_ce_oi = above_atm['CE Total OI'].sum()
-        pcr = round(tot_pe_oi / tot_ce_oi, 2) if tot_ce_oi > 0 else 0.0
-        
-        col3.metric("Cumulative PCR", f"{pcr}")
-        col4.metric("Market Feed Status", "ONLINE 🟢")
+        st.title(f"📈 Upstox Option Terminal ({symbol})")
+        st.metric(label=f"{symbol} चालू किंमत (Spot Price)", value=f"₹{underlying_price:,.2f}")
 
-        # 📊 TradingView Subplot Candlestick Chart (15-Min + VWAP + RSI)
+        # ६.१ Support & Resistance Levels (12-Month Historical Analysis)
         st.markdown("---")
-        st.subheader(f"📊 {symbol} 15-Minute Technical Chart")
-        if not df_candles.empty:
+        st.subheader("🏛️ 1. १२ महिन्यांचा Support & Resistance Analysis")
+        sr = calculate_support_resistance(df_daily)
+        if sr:
+            col_s1, col_s2, col_s3, col_s4 = st.columns(4)
+            col_s1.metric("🔴 52-Week High (Major Res)", f"₹{sr['high_52w']:,.2f}")
+            col_s2.metric("🔴 20-Day Resistance (R1)", f"₹{sr['res_20d']:,.2f}")
+            col_s3.metric("🟢 20-Day Support (S1)", f"₹{sr['sup_20d']:,.2f}")
+            col_s4.metric("🟢 52-Week Low (Major Sup)", f"₹{sr['low_52w']:,.2f}")
+        else:
+            st.info("💡 डेटाबेसमध्ये १२ महिन्यांचा डेटा सिंक्रोनाईझ करण्यासाठी साईडबारमधील 'Sync 1-Year Historical Data' बटणावर क्लिक करा.")
+
+        # ६.२ Technical Chart (Candle Chart)
+        st.markdown("---")
+        st.subheader(f"📊 2. {symbol} Technical Chart (15-Min)")
+        if not df_15m.empty:
             fig = make_subplots(
                 rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.03,
-                subplot_titles=(f'{symbol} Price & VWAP', 'RSI (14 Momentum)'),
+                subplot_titles=(f'{symbol} - Spot Price & VWAP', 'RSI (14 Momentum)'),
                 row_heights=[0.7, 0.3]
             )
             fig.add_trace(go.Candlestick(
-                x=df_candles['timestamp'], open=df_candles['open'], high=df_candles['high'],
-                low=df_candles['low'], close=df_candles['close'], name='Price',
+                x=df_15m['timestamp'], open=df_15m['open'], high=df_15m['high'],
+                low=df_15m['low'], close=df_15m['close'], name='Price',
                 increasing_line_color='#26a69a', decreasing_line_color='#ef5350'
             ), row=1, col=1)
 
             fig.add_trace(go.Scatter(
-                x=df_candles['timestamp'], y=df_candles['vwap'], mode='lines',
+                x=df_15m['timestamp'], y=df_15m['vwap'], mode='lines',
                 name='VWAP', line=dict(color='#FFD700', width=2)
             ), row=1, col=1)
 
+            # Major Resistance & Support Lines on Chart
+            if sr:
+                fig.add_hline(y=sr['res_20d'], line_dash="dash", line_color="#FF1744", annotation_text="20D Res", row=1, col=1)
+                fig.add_hline(y=sr['sup_20d'], line_dash="dash", line_color="#00E676", annotation_text="20D Sup", row=1, col=1)
+
             fig.add_trace(go.Scatter(
-                x=df_candles['timestamp'], y=df_candles['rsi'], mode='lines',
+                x=df_15m['timestamp'], y=df_15m['rsi'], mode='lines',
                 name='RSI', line=dict(color='#2962FF', width=2)
             ), row=2, col=1)
 
@@ -203,102 +336,57 @@ if token_input.strip():
             fig.add_hline(y=30, line_dash="dash", line_color="#26a69a", row=2, col=1)
 
             fig.update_layout(
-                template="plotly_dark", height=500, xaxis_rangeslider_visible=False,
+                template="plotly_dark", height=450, xaxis_rangeslider_visible=False,
                 paper_bgcolor='#131722', plot_bgcolor='#1e222d', margin=dict(l=10, r=10, t=30, b=10)
             )
             st.plotly_chart(fig, use_container_width=True)
 
-        # 🎯 Automated Signal Engine (Spreads + Iron Condor ~75% PoP)
+        # ६.३ स्ट्राइक-वाईज ऑप्शन्स डेटा
         st.markdown("---")
-        st.subheader("🎯 Automated Trade Signal Engine (~75% PoP)")
+        st.subheader("📋 3. स्ट्राइक-वाईज ऑप्शन्स डेटा")
 
-        if not df_candles.empty and not df_chain.empty:
-            last_candle = df_candles.iloc[-1]
-            last_close = last_candle['close']
-            last_vwap = last_candle['vwap']
-            last_rsi = last_candle['rsi']
-            is_green = (last_close > last_candle['open'])
+        cols = ['CE Chg OI', 'CE Total OI', 'CE LTP', 'Strike Price', 'PE LTP', 'PE Total OI', 'PE Chg OI', 'Net Diff (PE - CE Chg)', 'Dominance']
 
-            cum_pe_chg = below_atm['PE Chg OI'].sum()
-            cum_ce_chg = above_atm['CE Chg OI'].sum()
+        table_html = """
+        <style>
+        .custom-table { width: 100%; border-collapse: collapse; font-family: Arial, sans-serif; margin-top: 10px; }
+        .custom-table th { background-color: #1e222d; color: #ffffff; font-size: 22px !important; font-weight: bold; padding: 14px 10px; border: 1px solid #363c4e; text-align: center; }
+        .custom-table td { font-size: 22px !important; font-weight: bold; padding: 12px 10px; border: 1px solid #2a2e3d; text-align: center; color: #e0e0e0; }
+        .atm-row td { background-color: #FFD700 !important; color: #000000 !important; font-size: 26px !important; font-weight: 900 !important; }
+        .bull-diff { color: #00FF00 !important; background-color: rgba(0, 255, 0, 0.15); }
+        .bear-diff { color: #FF4D4D !important; background-color: rgba(255, 0, 0, 0.15); }
+        </style>
+        <table class="custom-table">
+        <thead><tr>
+        """
 
-            # Safe OTM Strike Calculation (~1.5 Std Dev / 0.15 Delta)
-            otm_step = 2 * step if symbol == "NIFTY" else 3 * step
-            sell_put_strike = atm_strike - otm_step
-            buy_put_strike = sell_put_strike - step
-            sell_call_strike = atm_strike + otm_step
-            buy_call_strike = sell_call_strike + step
+        for c in cols:
+            table_html += f"<th>{c}</th>"
+        table_html += "</tr><thead><tbody>"
 
-            bull_cond = (is_green and last_close > last_vwap and last_rsi > 55 and cum_pe_chg > cum_ce_chg)
-            bear_cond = ((not is_green) and last_close < last_vwap and last_rsi < 45 and cum_ce_chg > cum_pe_chg)
-            range_cond = (45 <= last_rsi <= 55 and abs(last_close - last_vwap) < (step * 0.5))
+        max_val = df['Net Diff (PE - CE Chg)'].abs().max() if len(df) > 0 else 0
+        threshold = max_val * 0.5 if max_val > 0 else 0
 
-            if range_cond:
-                st.markdown(f"""
-                <div class="signal-condor">
-                    <h3>🦅 IRON CONDOR SIGNAL GENERATED (High PoP ~78%)</h3>
-                    <p><b>Market State:</b> Range-Bound / Low Volatility (Price near VWAP, RSI: {last_rsi:.1f})</p>
-                    <p><b>Execution Legs:</b></p>
-                    <ul>
-                        <li><b>Buy Put (Hedge):</b> <code>{buy_put_strike}</code> | <b>Sell Put (Short):</b> <code>{sell_put_strike}</code></li>
-                        <li><b>Sell Call (Short):</b> <code>{sell_call_strike}</code> | <b>Buy Call (Hedge):</b> <code>{buy_call_strike}</code></li>
-                    </ul>
-                    <p><i>Margin Tip: आधी Buy Legs एग्झिक्युट करा जेणेकरून मार्जिन बेनिफिट मिळेल.</i></p>
-                </div>
-                """, unsafe_allow_html=True)
-            elif bull_cond:
-                st.markdown(f"""
-                <div class="signal-bull">
-                    <h3>🟢 BULL PUT SPREAD SIGNAL GENERATED (PoP ~75%)</h3>
-                    <p><b>Market State:</b> Bullish Momentum (Price > VWAP, RSI: {last_rsi:.1f})</p>
-                    <p><b>Execution Legs:</b></p>
-                    <ul>
-                        <li><b>Buy Put (Hedge First):</b> <code>{buy_put_strike}</code></li>
-                        <li><b>Sell Put (Short OTM):</b> <code>{sell_put_strike}</code></li>
-                    </ul>
-                </div>
-                """, unsafe_allow_html=True)
-            elif bear_cond:
-                st.markdown(f"""
-                <div class="signal-bear">
-                    <h3>🔴 BEAR CALL SPREAD SIGNAL GENERATED (PoP ~75%)</h3>
-                    <p><b>Market State:</b> Bearish Breakdown (Price < VWAP, RSI: {last_rsi:.1f})</p>
-                    <p><b>Execution Legs:</b></p>
-                    <ul>
-                        <li><b>Buy Call (Hedge First):</b> <code>{buy_call_strike}</code></li>
-                        <li><b>Sell Call (Short OTM):</b> <code>{sell_call_strike}</code></li>
-                    </ul>
-                </div>
-                """, unsafe_allow_html=True)
-            else:
-                st.markdown(f"""
-                <div class="signal-neutral">
-                    <h3>⚪ NEUTRAL / NO CONFIRMED TRADE SETUP</h3>
-                    <p><b>Spot Price:</b> ₹{last_close:,.2f} | <b>VWAP:</b> ₹{last_vwap:,.2f} | <b>RSI:</b> {last_rsi:.1f}</p>
-                    <p>अटी पूर्ण होण्याची वाट पाहा (Price Breakout + RSI + Cumulative OI Confirmation).</p>
-                </div>
-                """, unsafe_allow_html=True)
+        for _, row in df.iterrows():
+            is_atm = (row['Strike Price'] == atm_strike)
+            row_class = ' class="atm-row"' if is_atm else ''
+            table_html += f"<tr{row_class}>"
+            for c in cols:
+                val = row[c]
+                cell_style = ""
+                if not is_atm and c == 'Net Diff (PE - CE Chg)' and abs(val) >= threshold and val != 0:
+                    cell_style = ' class="bull-diff"' if val > 0 else ' class="bear-diff"'
+                if isinstance(val, float):
+                    formatted_val = f"{val:,.2f}" if c in ['CE LTP', 'PE LTP', 'Strike Price'] else f"{int(val):,}"
+                elif isinstance(val, int):
+                    formatted_val = f"{val:,}"
+                else:
+                    formatted_val = str(val)
+                table_html += f"<td{cell_style}>{formatted_val}</td>"
+            table_html += "</tr>"
+        table_html += "</tbody></table>"
 
-        # 📑 Option Chain Table Display
-        st.markdown("---")
-        st.subheader("📑 Live Option Chain Data")
-        
-        # Display Option Chain Table
-        st.dataframe(
-            df_chain[['CE Chg OI', 'CE Total OI', 'CE LTP', 'Strike Price', 'PE LTP', 'PE Total OI', 'PE Chg OI']],
-            use_container_width=True,
-            height=350
-        )
-
-        # Bar Chart for OI
-        fig_oi = go.Figure()
-        fig_oi.add_trace(go.Bar(x=df_chain['Strike Price'], y=df_chain['PE Total OI'], name='PE Support OI', marker_color='#00E676'))
-        fig_oi.add_trace(go.Bar(x=df_chain['Strike Price'], y=df_chain['CE Total OI'], name='CE Resistance OI', marker_color='#FF1744'))
-        fig_oi.update_layout(template="plotly_dark", barmode='group', height=350, paper_bgcolor='#131722', plot_bgcolor='#1e222d')
-        st.plotly_chart(fig_oi, use_container_width=True)
-
-    else:
-        st.error(f"Upstox API Error: {status_msg}")
+        st.markdown(table_html, unsafe_allow_html=True)
 
 if auto_refresh:
     time.sleep(30)
