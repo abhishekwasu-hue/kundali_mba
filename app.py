@@ -1,6 +1,5 @@
 import streamlit as st
 import pandas as pd
-import requests
 import plotly.graph_objects as go
 import time
 import random
@@ -82,8 +81,6 @@ def generate_dummy_data(symbol):
 
 # ५. मेन एक्झिक्युशन (Live vs Dummy Check)
 is_live = False
-chain_df = pd.DataFrame()
-
 if api_key and client_id and password and totp_token:
     smart_api, status_msg = get_angel_session(api_key, client_id, password, totp_token)
     if status_msg == "SUCCESS":
@@ -143,43 +140,104 @@ elif pcr <= 0.6:
     col_s2.info("💡 **Execution Rule:** आधी Hedge (Buy) खरेदी करा, मग Margin Benefit मिळवा.")
 
 else:
-    st.info(f"ℹ️ चालू PCR **{pcr:.2f}** आहे. बाजार नॉर्मल रेंजमध्ये आहे.")
+    st.info(f"ℹ️ चालू PCR **{pcr:.2f}** आहे. बाजार नॉर्मलレンジमध्ये आहे.")
 
-# ऑप्शन्स टेबल (Large Font & ATM Highlighted)
+# ७. डायरेक्ट HTML रेंडरिंग टेबल ( Guaranteed High Font Size & Bold ATM )
 st.markdown("---")
 st.subheader("📋 3. स्ट्राइक-वाईज तपशीलवार ऑप्शन्स डेटा (ATM Highlighted)")
 
-def apply_formatting(row):
-    is_atm = row['Strike Price'] == atm_strike
-    if is_atm:
-        return ['background-color: #FFD700; color: #000000; font-weight: bold; font-size: 22px;'] * len(row)
-    else:
-        styles = ['font-size: 20px;'] * len(row)
-        val = row['Net Diff (PE - CE Chg)']
-        max_val = df['Net Diff (PE - CE Chg)'].abs().max() if len(df) > 0 else 0
-        threshold = max_val * 0.5 if max_val > 0 else 0
+cols = ['CE Chg OI', 'CE Total OI', 'CE LTP', 'Strike Price', 'PE LTP', 'PE Total OI', 'PE Chg OI', 'Net Diff (PE - CE Chg)', 'Dominance']
+
+table_html = """
+<style>
+.custom-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: Arial, sans-serif;
+    margin-top: 10px;
+}
+.custom-table th {
+    background-color: #1e222d;
+    color: #ffffff;
+    font-size: 22px !important;
+    font-weight: bold;
+    padding: 14px 10px;
+    border: 1px solid #363c4e;
+    text-align: center;
+}
+.custom-table td {
+    font-size: 22px !important;
+    font-weight: bold;
+    padding: 12px 10px;
+    border: 1px solid #2a2e3d;
+    text-align: center;
+    color: #e0e0e0;
+}
+.atm-row td {
+    background-color: #FFD700 !important;
+    color: #000000 !important;
+    font-size: 26px !important;
+    font-weight: 900 !important;
+}
+.bull-diff {
+    color: #00FF00 !important;
+    background-color: rgba(0, 255, 0, 0.15);
+}
+.bear-diff {
+    color: #FF4D4D !important;
+    background-color: rgba(255, 0, 0, 0.15);
+}
+</style>
+<table class="custom-table">
+<thead>
+<tr>
+"""
+
+for c in cols:
+    table_html += f"<th>{c}</th>"
+table_html += "</tr></thead><tbody>"
+
+max_val = df['Net Diff (PE - CE Chg)'].abs().max() if len(df) > 0 else 0
+threshold = max_val * 0.5 if max_val > 0 else 0
+
+for _, row in df.iterrows():
+    is_atm = (row['Strike Price'] == atm_strike)
+    row_class = ' class="atm-row"' if is_atm else ''
+    
+    table_html += f"<tr{row_class}>"
+    
+    for c in cols:
+        val = row[c]
+        cell_style = ""
         
-        if abs(val) >= threshold and val != 0:
-            diff_idx = df.columns.get_loc('Net Diff (PE - CE Chg)')
+        if not is_atm and c == 'Net Diff (PE - CE Chg)' and abs(val) >= threshold and val != 0:
             if val > 0:
-                styles[diff_idx] = 'font-size: 20px; font-weight: bold; color: #00FF00; background-color: rgba(0, 255, 0, 0.15);'
+                cell_style = ' class="bull-diff"'
             else:
-                styles[diff_idx] = 'font-size: 20px; font-weight: bold; color: #FF4D4D; background-color: rgba(255, 0, 0, 0.15);'
-        return styles
+                cell_style = ' class="bear-diff"'
+                
+        if isinstance(val, float):
+            formatted_val = f"{val:,.2f}" if c in ['CE LTP', 'PE LTP', 'Strike Price'] else f"{int(val):,}"
+        elif isinstance(val, int):
+            formatted_val = f"{val:,}"
+        else:
+            formatted_val = str(val)
+            
+        table_html += f"<td{cell_style}>{formatted_val}</td>"
+        
+    table_html += "</tr>"
 
-styled_df = df[['CE Chg OI', 'CE Total OI', 'CE LTP', 'Strike Price', 'PE LTP', 'PE Total OI', 'PE Chg OI', 'Net Diff (PE - CE Chg)', 'Dominance']].style.apply(
-    apply_formatting, axis=1
-)
+table_html += "</tbody></table>"
 
-st.dataframe(styled_df, use_container_width=True, height=600)
+st.markdown(table_html, unsafe_allow_html=True)
 
-# व्हिज्युअल चार्ट
+# ८. व्हिज्युअल चार्ट
 st.markdown("---")
 st.subheader("📈 4. Visual Open Interest Bar Chart")
 fig = go.Figure()
 fig.add_trace(go.Bar(x=df['Strike Price'], y=df['CE Chg OI'], name='Call Change in OI', marker_color='red'))
 fig.add_trace(go.Bar(x=df['Strike Price'], y=df['PE Chg OI'], name='Put Change in OI', marker_color='green'))
-fig.update_layout(barmode='group', xaxis_title="Strike Price", yaxis_title="Change in Open Interest", height=400)
+fig.update_layout(barmode='group', xaxis_title="Strike Price", yaxis_title="Change in Open Interest", height=450)
 
 st.plotly_chart(fig, use_container_width=True)
 
