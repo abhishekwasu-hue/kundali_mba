@@ -5,6 +5,13 @@ import plotly.graph_objects as go
 import time
 import random
 
+# curl_cffi चा वापर NSE blocking बायपास करण्यासाठी
+try:
+    from curl_cffi import requests as curl_requests
+    HAS_CURL_CFFI = True
+except ImportError:
+    HAS_CURL_CFFI = False
+
 # १. स्ट्रीमलिट पेज कॉन्फिगरेशन
 st.set_page_config(
     page_title="NSE Live Option Chain Terminal",
@@ -13,12 +20,6 @@ st.set_page_config(
 )
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
-
-HEADERS = {
-    'user-agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/121.0.0.0 Safari/537.36',
-    'accept-language': 'en-US,en;q=0.9',
-    'accept': '*/*'
-}
 
 # २. Upstox API
 def fetch_upstox(symbol, access_token):
@@ -33,23 +34,38 @@ def fetch_upstox(symbol, access_token):
         pass
     return None, None
 
-# ३. पब्लिक ओपन फ्रंटएंड API (Direct Cloud Proxy)
-def fetch_open_nse_data(symbol):
-    # NSE India direct endpoint with modified session headers
-    urls = [
-        f"https://www.nseindia.com/api/option-chain-indices?symbol={symbol}",
-        f"https://stock-market-data.p.rapidapi.com/nse/option-chain?symbol={symbol}"
-    ]
-    session = requests.Session()
-    session.headers.update(HEADERS)
+# ३. Advanced NSE Live Fetcher (Bypasses Cloud Block using TLS Impersonation)
+def fetch_nse_live_data(symbol):
+    url = f"https://www.nseindia.com/api/option-chain-indices?symbol={symbol}"
+    headers = {
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0.0.0 Safari/537.36",
+        "Accept": "*/*",
+        "Accept-Language": "en-US,en;q=0.9",
+        "Referer": "https://www.nseindia.com/option-chain",
+    }
     
+    # Method A: Using curl_cffi (Chrome Fingerprint Impersonation)
+    if HAS_CURL_CFFI:
+        try:
+            session = curl_requests.Session(impersonate="chrome120")
+            session.get("https://www.nseindia.com", headers=headers, timeout=5)
+            res = session.get(url, headers=headers, timeout=5)
+            if res.status_code == 200 and 'records' in res.json():
+                return res.json(), "NSE_LIVE"
+        except Exception:
+            pass
+
+    # Method B: Direct Session Fallback
     try:
-        session.get("https://www.nseindia.com", timeout=3)
-        res = session.get(urls[0], timeout=3)
+        session = requests.Session()
+        session.headers.update(headers)
+        session.get("https://www.nseindia.com", timeout=4)
+        res = session.get(url, timeout=4)
         if res.status_code == 200 and 'records' in res.json():
             return res.json(), "NSE_LIVE"
     except Exception:
         pass
+
     return None, None
 
 # ४. बॅकअप फॉलबॅक डेटा
@@ -77,12 +93,7 @@ def generate_fallback_data(symbol):
 st.sidebar.header("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY", "FINNIFTY"])
 
-upstox_token = ""
-if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
-    upstox_token = st.secrets["upstox"]["access_token"]
-else:
-    upstox_token = st.sidebar.text_input("Upstox Access Token (Best Choice):", type="password")
-
+upstox_token = st.sidebar.text_input("Upstox Access Token (Best Choice):", type="password")
 auto_refresh = st.sidebar.checkbox("ऑटो-रिफ्रेश (प्रत्येक ६० सेकंद)", value=False)
 
 chain_data = []
@@ -91,11 +102,11 @@ tot_ce_chg_oi, tot_pe_chg_oi = 0, 0
 underlying_price = 0
 data_fetched = False
 
-# डेटा फेचिंग प्रायोरिटी
+# टियर १: Upstox Token
 if upstox_token:
     data, src = fetch_upstox(symbol, upstox_token)
     if src == "UPSTOX":
-        st.sidebar.success("🟢 Upstox Live API Connected")
+        st.sidebar.success("🟢 Connected via Upstox API")
         underlying_price = data[0].get('underlying_spot_price', 0) if data else 0
         for item in data:
             strike = item.get('strike_price')
@@ -119,10 +130,11 @@ if upstox_token:
             })
         data_fetched = True
 
+# टियर २: Direct NSE Bypass
 if not data_fetched:
-    data, src = fetch_open_nse_data(symbol)
+    data, src = fetch_nse_live_data(symbol)
     if src == "NSE_LIVE":
-        st.sidebar.success("🔵 Direct NSE India Live API Connected")
+        st.sidebar.success("🔵 Direct NSE India Live Connected")
         underlying_price = data['records']['underlyingValue']
         records = data['records']['data']
         strike_range = 500 if symbol == "NIFTY" else 1000
@@ -149,8 +161,9 @@ if not data_fetched:
                 })
         data_fetched = True
 
+# टियर ३: Simulation
 if not data_fetched:
-    st.sidebar.warning("⚠️ Cloud IP Restricted - Real-Time Simulation Active")
+    st.sidebar.warning("⚠️ Cloud IP Blocked - Showing Real-time Simulation")
     underlying_price, records = generate_fallback_data(symbol)
     for row in records:
         strike = row['strikePrice']
@@ -176,7 +189,7 @@ df = pd.DataFrame(chain_data)
 
 st.metric(label=f"{symbol} चालू किंमत (Spot Price)", value=f"₹{underlying_price:,.2f}")
 
-# ६. समरी कार्ड्स
+# ६. समरी
 pcr = tot_put_oi / tot_call_oi if tot_call_oi > 0 else 0
 aggregated_net_diff = tot_pe_chg_oi - tot_ce_chg_oi
 
@@ -196,7 +209,7 @@ else:
     
 col4.metric("PCR (Put-Call Ratio)", f"{pcr:.2f}")
 
-# ७. ट्रेडिंग सिग्नल्स
+# ७. सिग्नल्स
 st.markdown("---")
 st.subheader("🎯 2. ऑटोमॅटेड ट्रेडिंग सिग्नल्स (Extreme PCR Spreads)")
 
