@@ -103,7 +103,7 @@ if token_input.strip():
                 ce_oi = ce_mkt.get('oi') if ce_mkt.get('oi') is not None else call_opt.get('oi', 0)
                 pe_oi = pe_mkt.get('oi') if pe_mkt.get('oi') is not None else put_opt.get('oi', 0)
                 
-                # Change in OI Multi-Key Fix (Upstox Multiple Endpoints Fallback)
+                # Change in OI Multi-Key Fix
                 ce_chg = (ce_mkt.get('oi_day_change') if ce_mkt.get('oi_day_change') is not None 
                           else (ce_mkt.get('net_change') if ce_mkt.get('net_change') is not None 
                           else call_opt.get('oi_day_change', 0)))
@@ -187,7 +187,7 @@ if is_live and len(chain_data) > 0:
         col_s1.write(f"* **Buy Call (Hedge):** Strike `{max_call_strike + 100}`")
         col_s2.info("💡 **Execution Rule:** आधी Hedge (Buy) खरेदी करा, मग Margin Benefit मिळवा.")
 
-else:
+    else:
         st.info(f"ℹ️ चालू PCR **{pcr:.2f}** आहे. बाजार नॉर्मल रेंजमध्ये आहे.")
 
     # ६. टेबल स्टायलिंग (ATM Highlight + Doubled Font Styling)
