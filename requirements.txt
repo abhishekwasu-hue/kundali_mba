@@ -3,3 +3,5 @@ pandas
 requests
 plotly
 curl_cffi
+smartapi-python
+pyotp
