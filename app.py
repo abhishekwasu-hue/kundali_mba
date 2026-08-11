@@ -13,32 +13,47 @@ st.set_page_config(
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
 
-# २. Public Proxy द्वारे NSE Live Data Fetcher
-@st.cache_data(ttl=10)
-def fetch_nse_via_proxy(symbol):
-    # Free Public Proxy for NSE Data (Bypasses Streamlit Cloud IP Block)
-    url = f"https://api.allorigins.win/raw?url=https://www.nseindia.com/api/option-chain-indices?symbol={symbol}"
+# २. मल्टी-प्रॉक्सी हाय-स्पीड NSE Live Data Fetcher
+@st.cache_data(ttl=15)
+def fetch_nse_live_data(symbol):
+    target_url = f"https://www.nseindia.com/api/option-chain-indices?symbol={symbol}"
     
     headers = {
-        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36"
+        "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36",
+        "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,image/webp,*/*;q=0.8",
+        "Accept-Language": "en-US,en;q=0.5"
     }
-    
+
+    # Primary Proxy: corsproxy.io (अत्यंत फास्ट)
+    proxy_1 = f"https://corsproxy.io/?{requests.utils.quote(target_url)}"
     try:
-        res = requests.get(url, headers=headers, timeout=10)
+        res = requests.get(proxy_1, headers=headers, timeout=12)
         if res.status_code == 200:
             data = res.json()
-            if 'records' in data:
+            if 'records' in data and 'underlyingValue' in data['records']:
                 return data, "SUCCESS"
-        return None, f"HTTP Error {res.status_code}"
+    except Exception:
+        pass
+
+    # Secondary Backup Proxy
+    proxy_2 = f"https://api.allorigins.win/raw?url={requests.utils.quote(target_url)}"
+    try:
+        res = requests.get(proxy_2, headers=headers, timeout=12)
+        if res.status_code == 200:
+            data = res.json()
+            if 'records' in data and 'underlyingValue' in data['records']:
+                return data, "SUCCESS"
     except Exception as e:
         return None, str(e)
+
+    return None, "Connection Timeout"
 
 # ३. साईडबार
 st.sidebar.header("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
 auto_refresh = st.sidebar.checkbox("ऑटो-रिफ्रेश (प्रत्येक ३० सेकंद)", value=True)
 
-if st.sidebar.button("🔄 Data Refresh"):
+if st.sidebar.button("🔄 Force Data Refresh"):
     st.cache_data.clear()
     st.rerun()
 
@@ -47,10 +62,10 @@ tot_call_oi, tot_put_oi = 0, 0
 tot_ce_chg_oi, tot_pe_chg_oi = 0, 0
 underlying_price = 0
 
-data, status_msg = fetch_nse_via_proxy(symbol)
+data, status_msg = fetch_nse_live_data(symbol)
 
 if status_msg == "SUCCESS" and data:
-    st.sidebar.success("🟢 Connected to Direct NSE Live Proxy!")
+    st.sidebar.success("🟢 NSE Live Feed Active!")
     
     underlying_price = data['records']['underlyingValue']
     records = data['records']['data']
@@ -181,7 +196,7 @@ if status_msg == "SUCCESS" and data:
 
 else:
     st.error(f"❌ NSE डेटा कनेक्ट होऊ शकला नाही: {status_msg}")
-    st.info("💡 काही सेकंदांनंतर पेज रिफ्रेश करून पहा.")
+    st.info("💡 नेटवर्क ब्लॉक किंवा स्लो स्पीड असू शकते. डाव्या साईडबारमधील 'Force Data Refresh' बटणावर क्लिक करून पहा.")
 
 if auto_refresh:
     time.sleep(30)
