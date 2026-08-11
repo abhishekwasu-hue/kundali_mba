@@ -3,6 +3,7 @@ import pandas as pd
 import requests
 import plotly.graph_objects as go
 import time
+import sqlite3
 
 # १. पेज कॉन्फिगरेशन
 st.set_page_config(
@@ -11,13 +12,65 @@ st.set_page_config(
     layout="wide"
 )
 
-st.title("📈 Upstox Option Chain Terminal & Signal Engine")
+st.title("📈 Upstox Option Chain Terminal & Signal Engine (SQLite Engine)")
 
-# सेशन स्टेट - मागील OI स्टोअर करण्यासाठी (Chg OI कॅल्क्युलेट करण्यासाठी)
-if 'prev_oi_data' not in st.session_state:
-    st.session_state['prev_oi_data'] = {}
+# २. SQLite डेटाबेस सेटअप (Auto Database & Table Creation)
+def init_sqlite_db():
+    conn = sqlite3.connect('option_chain.db')
+    cursor = conn.cursor()
+    cursor.execute('''
+        CREATE TABLE IF NOT EXISTS oi_records (
+            symbol TEXT,
+            strike REAL,
+            ce_oi INTEGER,
+            pe_oi INTEGER,
+            timestamp DATETIME DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (symbol, strike)
+        )
+    ''')
+    conn.commit()
+    conn.close()
 
-# २. Upstox Option Chain Fetcher Engine
+init_sqlite_db()
+
+# डेटाबेसमधून मागील OI वाचणे आणि नवीन OI अपडेट करणे
+def get_calculated_chg_oi(symbol, strike, current_ce_oi, current_pe_oi, api_ce_chg, api_pe_chg):
+    conn = sqlite3.connect('option_chain.db')
+    cursor = conn.cursor()
+    
+    cursor.execute('SELECT ce_oi, pe_oi FROM oi_records WHERE symbol=? AND strike=?', (symbol, strike))
+    row = cursor.fetchone()
+    
+    if api_ce_chg != 0:
+        ce_chg = api_ce_chg
+    elif row:
+        ce_chg = current_ce_oi - row[0]
+    else:
+        ce_chg = 0
+
+    if api_pe_chg != 0:
+        pe_chg = api_pe_chg
+    elif row:
+        pe_chg = current_pe_oi - row[1]
+    else:
+        pe_chg = 0
+        
+    # SQLite मध्ये सध्याचा OI सेव्ह (Insert / Update) करणे
+    cursor.execute('''
+        INSERT INTO oi_records (symbol, strike, ce_oi, pe_oi)
+        VALUES (?, ?, ?, ?)
+        ON CONFLICT(symbol, strike) DO UPDATE SET
+            ce_oi = excluded.ce_oi,
+            pe_oi = excluded.pe_oi,
+            timestamp = CURRENT_TIMESTAMP
+    ''', (symbol, strike, current_ce_oi, current_pe_oi))
+    
+    conn.commit()
+    conn.close()
+    
+    return int(ce_chg), int(pe_chg)
+
+# ३. Upstox Option Chain Fetcher Engine
 def fetch_upstox_option_chain(access_token, symbol):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
     url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date=current_week"
@@ -37,7 +90,7 @@ def fetch_upstox_option_chain(access_token, symbol):
     except Exception as e:
         return None, str(e)
 
-# ३. साईडबार
+# ४. साईडबार
 st.sidebar.header("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
 
@@ -61,7 +114,7 @@ if token_input.strip():
     raw_data, status_msg = fetch_upstox_option_chain(token_input, symbol)
     if status_msg == "SUCCESS" and raw_data:
         is_live = True
-        st.sidebar.success("🟢 Upstox Live Feed Active!")
+        st.sidebar.success("🟢 Upstox Live Feed Active (SQLite Tracking)!")
         
         underlying_price = raw_data[0].get('underlying_spot_price', 0) if raw_data else 0
         step = 50 if symbol == "NIFTY" else 100
@@ -74,8 +127,6 @@ if token_input.strip():
             atm_strike = 0
             min_strike, max_strike = 0, 999999
 
-        current_oi_state = {}
-
         for item in raw_data:
             strike = item.get('strike_price', 0)
             
@@ -86,28 +137,17 @@ if token_input.strip():
                 ce_mkt = call_opt.get('market_data', {}) if isinstance(call_opt, dict) else {}
                 pe_mkt = put_opt.get('market_data', {}) if isinstance(put_opt, dict) else {}
                 
-                # Total OI
-                ce_oi = ce_mkt.get('oi') if ce_mkt.get('oi') is not None else call_opt.get('oi', 0)
-                pe_oi = pe_mkt.get('oi') if pe_mkt.get('oi') is not None else put_opt.get('oi', 0)
+                ce_oi = int(ce_mkt.get('oi') or call_opt.get('oi', 0))
+                pe_oi = int(pe_mkt.get('oi') or put_opt.get('oi', 0))
                 
-                # LTP
-                ce_ltp = ce_mkt.get('ltp') if ce_mkt.get('ltp') is not None else call_opt.get('ltp', 0.0)
-                pe_ltp = pe_mkt.get('ltp') if pe_mkt.get('ltp') is not None else put_opt.get('ltp', 0.0)
+                ce_ltp = float(ce_mkt.get('ltp') or call_opt.get('ltp', 0.0))
+                pe_ltp = float(pe_mkt.get('ltp') or put_opt.get('ltp', 0.0))
 
-                # Upstox API कडून जर oi_day_change आला तर तो घ्या, नसेल तर २ तंत्राने Auto-Calculate करा
-                ce_chg_raw = ce_mkt.get('oi_day_change') or ce_mkt.get('net_change') or 0
-                pe_chg_raw = pe_mkt.get('oi_day_change') or pe_mkt.get('net_change') or 0
+                api_ce_chg = int(ce_mkt.get('oi_day_change') or ce_mkt.get('net_change') or 0)
+                api_pe_chg = int(pe_mkt.get('oi_day_change') or pe_mkt.get('net_change') or 0)
 
-                # Auto-Calculation Logic (इथे मागील Total OI सोबत तुलना करून Chg OI काढला जातो)
-                prev_ce_oi = st.session_state['prev_oi_data'].get(f"{symbol}_{strike}_CE", ce_oi)
-                prev_pe_oi = st.session_state['prev_oi_data'].get(f"{symbol}_{strike}_PE", pe_oi)
-
-                ce_chg = ce_chg_raw if ce_chg_raw != 0 else (ce_oi - prev_ce_oi)
-                pe_chg = pe_chg_raw if pe_chg_raw != 0 else (pe_oi - prev_pe_oi)
-
-                # सध्याचा OI सेव्ह करणे
-                current_oi_state[f"{symbol}_{strike}_CE"] = ce_oi
-                current_oi_state[f"{symbol}_{strike}_PE"] = pe_oi
+                # SQLite आधारित Chg OI मोजणी
+                ce_chg, pe_chg = get_calculated_chg_oi(symbol, strike, ce_oi, pe_oi, api_ce_chg, api_pe_chg)
 
                 tot_call_oi += ce_oi
                 tot_put_oi += pe_oi
@@ -128,8 +168,6 @@ if token_input.strip():
                     'Net Diff (PE - CE Chg)': int(diff), 
                     'Dominance': dom
                 })
-
-        st.session_state['prev_oi_data'].update(current_oi_state)
     else:
         st.sidebar.error(f"❌ Token Failure: {status_msg}")
 
@@ -139,7 +177,7 @@ if is_live and len(chain_data) > 0:
 
     st.metric(label=f"{symbol} चालू किंमत (Spot Price)", value=f"₹{underlying_price:,.2f}")
 
-    # ४. अ‍ॅग्रीगेटेड समरी
+    # ५. अ‍ॅग्रीगेटेड समरी
     pcr = tot_put_oi / tot_call_oi if tot_call_oi > 0 else 0
     aggregated_net_diff = tot_pe_chg_oi - tot_ce_chg_oi
 
@@ -159,7 +197,7 @@ if is_live and len(chain_data) > 0:
         
     col4.metric("PCR (Put-Call Ratio)", f"{pcr:.2f}")
 
-    # ५. सिग्नल्स
+    # ६. ट्रेडिंग सिग्नल्स
     st.markdown("---")
     st.subheader("🎯 2. ऑटोमॅटेड ट्रेडिंग सिग्नल्स (Extreme PCR Spreads)")
 
@@ -185,7 +223,7 @@ if is_live and len(chain_data) > 0:
     else:
         st.info(f"ℹ️ चालू PCR **{pcr:.2f}** आहे. बाजार नॉर्मल रेंजमध्ये आहे.")
 
-    # ६. कस्टम डायरेक्ट HTML रेंडरिंग टेबल ( Guaranteed High Font Size & Bold ATM )
+    # ७. कस्टम HTML टेबल (Guaranteed Double Font Size & Bold ATM)
     st.markdown("---")
     st.subheader("📋 3. स्ट्राइक-वाईज तपशीलवार ऑप्शन्स डेटा (ATM Highlighted)")
 
@@ -274,7 +312,7 @@ if is_live and len(chain_data) > 0:
 
     st.markdown(table_html, unsafe_allow_html=True)
 
-    # ७. व्हिज्युअल चार्ट
+    # ८. व्हिज्युअल चार्ट
     st.markdown("---")
     st.subheader("📈 4. Visual Open Interest Bar Chart")
     fig = go.Figure()
