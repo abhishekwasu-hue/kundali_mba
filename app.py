@@ -14,16 +14,13 @@ st.set_page_config(
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
 
-# २. Upstox API Fetcher (Fixed HTTP 400 Request Handling)
+# २. Upstox API Fetcher (Using Direct Option Chain v2 Endpoint)
 def fetch_upstox_data(access_token, symbol):
-    # Upstox Option Chain Key Mapping
-    instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
+    # Base URL for Option Chain
+    url = "https://api.upstox.com/v2/option/chain"
     
-    # Expiry शिवाय सर्व्हिस कॉल करण्यासाठी v2 Data Contract API
-    url = f"https://api.upstox.com/v2/option/chain"
-    params = {
-        'instrument_key': instrument_key
-    }
+    # Key formatting
+    key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
     
     headers = {
         'Accept': 'application/json',
@@ -31,22 +28,20 @@ def fetch_upstox_data(access_token, symbol):
     }
     
     try:
-        response = requests.get(url, headers=headers, params=params, timeout=8)
-        if response.status_code == 200:
-            res_json = response.json()
-            if 'data' in res_json and len(res_json['data']) > 0:
-                return res_json['data'], "SUCCESS"
-            else:
-                return None, "NO_DATA_RETURNED"
-        else:
-            return None, f"HTTP Error {response.status_code}"
+        # Request with headers & params
+        res = requests.get(f"{url}?instrument_key={key}", headers=headers, timeout=8)
+        if res.status_code == 200:
+            data = res.json().get('data', [])
+            if data:
+                return data, "SUCCESS"
+        return None, f"HTTP {res.status_code}"
     except Exception as e:
         return None, str(e)
 
 # ३. फॉलबॅक डेटा
 def generate_fallback_data(symbol):
-    spot_price = 24500.0 if symbol == "NIFTY" else (52500.0 if symbol == "BANKNIFTY" else 23000.0)
-    step = 50 if symbol == "NIFTY" else (100 if symbol == "BANKNIFTY" else 50)
+    spot_price = 24500.0 if symbol == "NIFTY" else 52500.0
+    step = 50 if symbol == "NIFTY" else 100
     atm_strike = round(spot_price / step) * step
     
     records = []
@@ -68,7 +63,6 @@ def generate_fallback_data(symbol):
 st.sidebar.header("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
 
-# Token Input
 token_input = st.sidebar.text_input("Upstox Access Token Paste करा:", type="password")
 auto_refresh = st.sidebar.checkbox("ऑटो-रिफ्रेश (प्रत्येक ६० सेकंद)", value=False)
 
@@ -81,20 +75,17 @@ is_live = False
 if token_input.strip():
     raw_data, status_msg = fetch_upstox_data(token_input, symbol)
     if status_msg == "SUCCESS" and raw_data:
-        st.sidebar.success("🟢 Upstox Live Feed Connected!")
+        st.sidebar.success("🟢 Upstox Live Connected!")
         is_live = True
         
-        # Upstox Data Parsing Logic
         underlying_price = raw_data[0].get('underlying_spot_price', 0) if raw_data else 0
         for item in raw_data:
             strike = item.get('strike_price')
             ce = item.get('call_options', {}).get('market_data', {})
             pe = item.get('put_options', {}).get('market_data', {})
             
-            ce_oi = ce.get('oi', 0)
-            pe_oi = pe.get('oi', 0)
-            ce_chg = ce.get('oi_day_change', 0)
-            pe_chg = pe.get('oi_day_change', 0)
+            ce_oi, pe_oi = ce.get('oi', 0), pe.get('oi', 0)
+            ce_chg, pe_chg = ce.get('oi_day_change', 0), pe.get('oi_day_change', 0)
             
             tot_call_oi += ce_oi
             tot_put_oi += pe_oi
@@ -111,10 +102,10 @@ if token_input.strip():
                 'Net Diff (PE - CE Chg)': diff, 'Dominance': dom
             })
     else:
-        st.sidebar.error(f"❌ Token Failure: {status_msg}")
+        st.sidebar.error(f"❌ Error Detail: {status_msg}")
 
 if not is_live:
-    st.sidebar.warning("⚠️ Access Token टाका किंवा अचूक टोकन जनरेट करा.")
+    st.sidebar.warning("⚠️ कृपया Token जनरेट करून इथे पेस्ट करा.")
     underlying_price, records = generate_fallback_data(symbol)
     for row in records:
         strike = row['strikePrice']
