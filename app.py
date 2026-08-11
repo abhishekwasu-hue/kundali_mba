@@ -14,8 +14,8 @@ st.set_page_config(
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
 
-# २. Upstox API Fetcher (Universal JSON Extractor)
-def fetch_upstox_data(access_token, symbol):
+# २. Upstox Option Chain Fetcher
+def fetch_upstox_option_chain(access_token, symbol):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
     headers = {
         'Accept': 'application/json',
@@ -23,6 +23,7 @@ def fetch_upstox_data(access_token, symbol):
     }
     
     try:
+        # Step A: Expiry Date मिळवणे
         exp_url = f"https://api.upstox.com/v2/option/contract?instrument_key={instrument_key}"
         exp_res = requests.get(exp_url, headers=headers, timeout=5)
         
@@ -32,6 +33,7 @@ def fetch_upstox_data(access_token, symbol):
             if exp_data:
                 expiry_date = exp_data[0].get('expiry')
         
+        # Step B: Option Chain मागवणे
         chain_url = "https://api.upstox.com/v2/option/chain"
         params = {'instrument_key': instrument_key}
         if expiry_date:
@@ -40,13 +42,13 @@ def fetch_upstox_data(access_token, symbol):
         res = requests.get(chain_url, headers=headers, params=params, timeout=8)
         if res.status_code == 200:
             data = res.json().get('data', [])
-            if data:
-                return data, "SUCCESS"
-        return None, f"HTTP Error {res.status_code}"
+            return data, "SUCCESS"
+        else:
+            return None, f"HTTP {res.status_code}"
     except Exception as e:
         return None, str(e)
 
-# ३. फॉलबॅक सिमुलेशन डेटा
+# ३. फॉलबॅक डेटा जर API कडून डेटा आला नाही तर
 def generate_fallback_data(symbol):
     spot_price = 24500.0 if symbol == "NIFTY" else 52500.0
     step = 50 if symbol == "NIFTY" else 100
@@ -85,11 +87,15 @@ underlying_price = 0
 is_live = False
 
 if token_input.strip():
-    raw_data, status_msg = fetch_upstox_data(token_input, symbol)
+    raw_data, status_msg = fetch_upstox_option_chain(token_input, symbol)
     if status_msg == "SUCCESS" and raw_data:
+        # १. स्पॉट प्राईस अचूकपणे शोधणे (Upstox multiple key checks)
+        for item in raw_data:
+            sp = item.get('underlying_spot_price') or item.get('underlying_price') or item.get('spot_price')
+            if sp and float(sp) > 0:
+                underlying_price = float(sp)
+                break
         
-        # स्पॉट प्राईस शोधणे
-        underlying_price = raw_data[0].get('underlying_spot_price', 0) if raw_data else 0
         step = 50 if symbol == "NIFTY" else 100
         
         if underlying_price > 0:
@@ -102,23 +108,22 @@ if token_input.strip():
         for item in raw_data:
             strike = item.get('strike_price', 0)
             
+            # ATM ±10 स्ट्राइक्स फिल्टर
             if min_strike <= strike <= max_strike:
-                # Upstox JSON चा मल्टी-लेव्हल डाटा सुरक्षितपणे काढणे
                 call_opt = item.get('call_options', {})
                 put_opt = item.get('put_options', {})
                 
                 ce_mkt = call_opt.get('market_data', {}) if isinstance(call_opt, dict) else {}
                 pe_mkt = put_opt.get('market_data', {}) if isinstance(put_opt, dict) else {}
                 
-                # OI, Chg, LTP व्हॅल्यूज ५ वेगवेगळ्या की-पाथ्स मधून शोधणे
-                ce_oi = ce_mkt.get('oi') or call_opt.get('oi') or 0
-                pe_oi = pe_mkt.get('oi') or put_opt.get('oi') or 0
+                ce_oi = ce_mkt.get('oi') if ce_mkt.get('oi') is not None else call_opt.get('oi', 0)
+                pe_oi = pe_mkt.get('oi') if pe_mkt.get('oi') is not None else put_opt.get('oi', 0)
                 
-                ce_chg = ce_mkt.get('oi_day_change') or call_opt.get('oi_day_change') or ce_mkt.get('net_change') or 0
-                pe_chg = pe_mkt.get('oi_day_change') or put_opt.get('oi_day_change') or pe_mkt.get('net_change') or 0
+                ce_chg = ce_mkt.get('oi_day_change') if ce_mkt.get('oi_day_change') is not None else call_opt.get('oi_day_change', 0)
+                pe_chg = pe_mkt.get('oi_day_change') if pe_mkt.get('oi_day_change') is not None else put_opt.get('oi_day_change', 0)
                 
-                ce_ltp = ce_mkt.get('ltp') or call_opt.get('ltp') or ce_mkt.get('last_price') or 0
-                pe_ltp = pe_mkt.get('ltp') or put_opt.get('ltp') or pe_mkt.get('last_price') or 0
+                ce_ltp = ce_mkt.get('ltp') if ce_mkt.get('ltp') is not None else call_opt.get('ltp', 0)
+                pe_ltp = pe_mkt.get('ltp') if pe_mkt.get('ltp') is not None else put_opt.get('ltp', 0)
                 
                 tot_call_oi += ce_oi
                 tot_put_oi += pe_oi
@@ -140,12 +145,12 @@ if token_input.strip():
                     'Dominance': dom
                 })
         
-        # जर डाटा यशस्वीरित्या एक्सट्रॅक्ट झाला असेल
-        if len(chain_data) > 0 and (tot_call_oi > 0 or tot_put_oi > 0 or tot_ce_chg_oi != 0):
+        # OI Data Validation
+        if len(chain_data) > 0 and (tot_call_oi > 0 or tot_put_oi > 0):
             is_live = True
-            st.sidebar.success("🟢 Upstox Live Feed Active")
+            st.sidebar.success("🟢 Upstox Live Feed Connected!")
         else:
-            st.sidebar.warning("⚠️ Upstox Live API Active (Zero OI values received)")
+            st.sidebar.warning("⚠️ Upstox API Active (Market closed or zero OI received)")
 
 if not is_live:
     st.sidebar.info("ℹ️ Running Simulated Live Terminal Data")
@@ -179,7 +184,6 @@ if not is_live:
             'Dominance': dom
         })
 
-# DataFrame तयार करणे
 df = pd.DataFrame(chain_data)
 df = df.sort_values('Strike Price').reset_index(drop=True)
 
