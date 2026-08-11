@@ -14,13 +14,9 @@ st.set_page_config(
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
 
-# २. Upstox API Fetcher (Using Direct Option Chain v2 Endpoint)
+# २. Upstox API Fetcher (Fixed Expiry & Secrets Support)
 def fetch_upstox_data(access_token, symbol):
-    # Base URL for Option Chain
-    url = "https://api.upstox.com/v2/option/chain"
-    
-    # Key formatting
-    key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
+    instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
     
     headers = {
         'Accept': 'application/json',
@@ -28,13 +24,28 @@ def fetch_upstox_data(access_token, symbol):
     }
     
     try:
-        # Request with headers & params
-        res = requests.get(f"{url}?instrument_key={key}", headers=headers, timeout=8)
+        # Step A: Upstox कडून चालू एक्सपायरी डेट मिळवणे
+        exp_url = f"https://api.upstox.com/v2/option/contract?instrument_key={instrument_key}"
+        exp_res = requests.get(exp_url, headers=headers, timeout=5)
+        
+        expiry_date = None
+        if exp_res.status_code == 200:
+            exp_data = exp_res.json().get('data', [])
+            if exp_data:
+                expiry_date = exp_data[0].get('expiry')
+        
+        # Step B: Option Chain मागवणे (Expiry Date सह)
+        chain_url = "https://api.upstox.com/v2/option/chain"
+        params = {'instrument_key': instrument_key}
+        if expiry_date:
+            params['expiry_date'] = expiry_date
+
+        res = requests.get(chain_url, headers=headers, params=params, timeout=8)
         if res.status_code == 200:
             data = res.json().get('data', [])
             if data:
                 return data, "SUCCESS"
-        return None, f"HTTP {res.status_code}"
+        return None, f"HTTP Error {res.status_code}"
     except Exception as e:
         return None, str(e)
 
@@ -59,11 +70,16 @@ def generate_fallback_data(symbol):
         })
     return spot_price, records
 
-# ४. साईडबार
+# ४. साईडबार - Secrets Auto Detection
 st.sidebar.header("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
 
-token_input = st.sidebar.text_input("Upstox Access Token Paste करा:", type="password")
+# Streamlit Secrets मधून ऑटोमॅटिक Token उचलायचा प्रयत्न
+secrets_token = ""
+if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
+    secrets_token = st.secrets["upstox"]["access_token"]
+
+token_input = st.sidebar.text_input("Upstox Access Token:", value=secrets_token, type="password")
 auto_refresh = st.sidebar.checkbox("ऑटो-रिफ्रेश (प्रत्येक ६० सेकंद)", value=False)
 
 chain_data = []
@@ -102,10 +118,10 @@ if token_input.strip():
                 'Net Diff (PE - CE Chg)': diff, 'Dominance': dom
             })
     else:
-        st.sidebar.error(f"❌ Error Detail: {status_msg}")
+        st.sidebar.error(f"❌ Token Status: {status_msg}")
 
 if not is_live:
-    st.sidebar.warning("⚠️ कृपया Token जनरेट करून इथे पेस्ट करा.")
+    st.sidebar.warning("⚠️ Live Data unavailable - Simulation Active")
     underlying_price, records = generate_fallback_data(symbol)
     for row in records:
         strike = row['strikePrice']
