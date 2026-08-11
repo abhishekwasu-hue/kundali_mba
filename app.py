@@ -14,11 +14,16 @@ st.set_page_config(
 
 st.title("📈 NSE Live Option Chain Terminal & Signal Engine")
 
-# २. Upstox API v2 Direct Fetcher
+# २. Upstox API Fetcher (Fixed HTTP 400 Request Handling)
 def fetch_upstox_data(access_token, symbol):
-    # Upstox v2 Option Chain Endpoint
+    # Upstox Option Chain Key Mapping
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
-    url = f"https://api.upstox.com/v2/option/chain?instrument_key={instrument_key}"
+    
+    # Expiry शिवाय सर्व्हिस कॉल करण्यासाठी v2 Data Contract API
+    url = f"https://api.upstox.com/v2/option/chain"
+    params = {
+        'instrument_key': instrument_key
+    }
     
     headers = {
         'Accept': 'application/json',
@@ -26,17 +31,17 @@ def fetch_upstox_data(access_token, symbol):
     }
     
     try:
-        response = requests.get(url, headers=headers, timeout=6)
+        response = requests.get(url, headers=headers, params=params, timeout=8)
         if response.status_code == 200:
             res_json = response.json()
             if 'data' in res_json and len(res_json['data']) > 0:
                 return res_json['data'], "SUCCESS"
+            else:
+                return None, "NO_DATA_RETURNED"
         else:
             return None, f"HTTP Error {response.status_code}"
     except Exception as e:
         return None, str(e)
-        
-    return None, "NO_DATA"
 
 # ३. फॉलबॅक डेटा
 def generate_fallback_data(symbol):
@@ -73,14 +78,14 @@ tot_ce_chg_oi, tot_pe_chg_oi = 0, 0
 underlying_price = 0
 is_live = False
 
-if token_input:
+if token_input.strip():
     raw_data, status_msg = fetch_upstox_data(token_input, symbol)
     if status_msg == "SUCCESS" and raw_data:
-        st.sidebar.success("🟢 Upstox Live Feed Connected Successfully!")
+        st.sidebar.success("🟢 Upstox Live Feed Connected!")
         is_live = True
         
-        # Upstox Data Parse
-        underlying_price = raw_data[0].get('underlying_spot_price', 0)
+        # Upstox Data Parsing Logic
+        underlying_price = raw_data[0].get('underlying_spot_price', 0) if raw_data else 0
         for item in raw_data:
             strike = item.get('strike_price')
             ce = item.get('call_options', {}).get('market_data', {})
@@ -106,10 +111,10 @@ if token_input:
                 'Net Diff (PE - CE Chg)': diff, 'Dominance': dom
             })
     else:
-        st.sidebar.error(f"❌ Token Validation Failed ({status_msg})")
+        st.sidebar.error(f"❌ Token Failure: {status_msg}")
 
 if not is_live:
-    st.sidebar.warning("⚠️ Access Token टाका किंवा योग्य टोकन जनरेट करा.")
+    st.sidebar.warning("⚠️ Access Token टाका किंवा अचूक टोकन जनरेट करा.")
     underlying_price, records = generate_fallback_data(symbol)
     for row in records:
         strike = row['strikePrice']
