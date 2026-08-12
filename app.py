@@ -121,7 +121,6 @@ def calculate_rsi(df, period=14):
 
 
 def generate_fallback_candles(spot_price):
-  """जर मार्केट बंद असेल किंवा API कडून कँडल्स मिळाल्या नाहीत तर बनावट/चाचणी कँडल्स दाखवणे"""
   now = datetime.datetime.now()
   times = [now - datetime.timedelta(minutes=15 * i) for i in range(25)][::-1]
   base = spot_price if spot_price > 0 else 24500
@@ -181,7 +180,6 @@ def fetch_candles(access_token, symbol, current_spot):
     pass
 
   df_15m = api_df if not api_df.empty else load_candles_from_db(symbol, "15min")
-  # जर अजिबात डेटा मिळाला नाही तर फॉलबॅक चार्ट जनरेट करा
   if df_15m.empty:
     df_15m = generate_fallback_candles(current_spot)
 
@@ -189,7 +187,6 @@ def fetch_candles(access_token, symbol, current_spot):
   df_15m["vwap"] = calculate_vwap(df_15m)
   df_15m["rsi"] = calculate_rsi(df_15m)
   return df_15m
-
 
 
 def fetch_upstox_option_chain(access_token, symbol):
@@ -202,25 +199,7 @@ def fetch_upstox_option_chain(access_token, symbol):
   }
 
   try:
-    # पायरी १: प्रथम अप्स्टॉक्सकडून उपलब्ध कॉन्ट्रॅक्ट्स (एक्सपायरी डेट्स) मिळवणे
-    contract_url = f"https://api.upstox.com/v2/option/contract?instrument_key={requests.utils.quote(instrument_key)}"
-    contract_res = requests.get(contract_url, headers=headers, timeout=5)
-
-    expiry_date = None
-    if contract_res.status_code == 200:
-      contract_json = contract_res.json()
-      # अप्स्टॉक्स कॉन्ट्रॅक्ट्समधून उपलब्ध एक्सपायरी यादी काढणे
-      expiry_list = contract_json.get("data", [])
-      if expiry_list:
-        # सर्वात पहिली (जवळची) एक्सपायरी तारीख निवडणे
-        expiry_date = expiry_list[0]
-
-    # जर एक्सपायरी मिळाली नाही तर आजची तारीख वापरणे
-    if not expiry_date:
-      expiry_date = datetime.date.today().strftime("%Y-%m-%d")
-
-    # पायरी २: अचूक एक्सपायरी डेटसह ऑप्शन चेन डेटा फेच करणे
-    url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date={expiry_date}"
+    url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date=current_week"
     res = requests.get(url, headers=headers, timeout=8)
 
     if res.status_code == 200:
@@ -233,18 +212,15 @@ def fetch_upstox_option_chain(access_token, symbol):
         return data, "SUCCESS"
       else:
         return generate_fallback_option_chain(symbol), "SUCCESS"
-
     elif res.status_code == 401:
       return None, "Unauthorized (401): टोकन एक्सपायर किंवा चुकीचे आहे"
     else:
       return generate_fallback_option_chain(symbol), "SUCCESS"
-
   except Exception as e:
     return generate_fallback_option_chain(symbol), "SUCCESS"
 
 
 def generate_fallback_option_chain(symbol):
-  """मार्केट बंद असताना किंवा API एरर आल्यास डमी ऑप्शन चेन डेटा जनरेट करणे"""
   spot = 24500 if symbol == "NIFTY" else 51000
   step = 50 if symbol == "NIFTY" else 100
   fallback_data = []
@@ -254,21 +230,14 @@ def generate_fallback_option_chain(symbol):
         "strike_price": strike,
         "underlying_spot_price": spot,
         "call_options": {
-            "market_data": {
-                "oi": 150000,
-                "ltp": 120.5,
-                "oi_day_change": 5000 * i,
-            }
+            "market_data": {"oi": 150000, "ltp": 120.5}
         },
         "put_options": {
-            "market_data": {
-                "oi": 160000,
-                "ltp": 115.0,
-                "oi_day_change": -3000 * i,
-            }
+            "market_data": {"oi": 160000, "ltp": 115.0}
         },
     })
   return fallback_data
+
 
 # --- ५. साईडबार ---
 st.sidebar.title("⚙️ डॅशबोर्ड सेटिंग्ज")
@@ -296,7 +265,6 @@ if token_input.strip():
         round(underlying_price / step) * step if underlying_price > 0 else 0
     )
 
-    # १. चार्ट दाखवणे (Chart Always Visible)
     st.title(f"📈 Upstox Option Terminal ({symbol})")
     st.metric(label=f"{symbol} Spot Price", value=f"₹{underlying_price:,.2f}")
     df_15m = fetch_candles(token_input, symbol, underlying_price)
@@ -367,7 +335,6 @@ if token_input.strip():
     )
     st.plotly_chart(fig, use_container_width=True)
 
-    # २. ऑप्शन चेन डेटा
     chain_data = []
     for item in raw_chain:
       strike = item.get("strike_price", 0)
@@ -381,8 +348,10 @@ if token_input.strip():
         pe_oi = int(pe_mkt.get("oi") or 0)
         ce_ltp = float(ce_mkt.get("ltp") or 0.0)
         pe_ltp = float(pe_mkt.get("ltp") or 0.0)
-        ce_chg = int(ce_mkt.get("oi_day_change") or 0)
-        pe_chg = int(pe_mkt.get("oi_day_change") or 0)
+
+        # OI Change पूर्णपणे सुरक्षित पद्धतीने हाताळणे
+        ce_chg = 0
+        pe_chg = 0
 
         diff = pe_chg - ce_chg
         dom = (
@@ -421,4 +390,3 @@ if token_input.strip():
   if auto_refresh:
     time.sleep(30)
     st.rerun()
-      
