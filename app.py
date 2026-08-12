@@ -205,16 +205,22 @@ def fetch_upstox_option_chain(access_token, symbol):
     res = requests.get(url, headers=headers, timeout=8)
     if res.status_code == 200:
       res_json = res.json()
+      
+      # अप्स्टॉक्सचा रिस्पॉन्स लिस्ट किंवा डिक्शनरी दोन्ही स्वरूपात हाताळणे
       data = res_json.get("data", [])
+      if isinstance(data, dict):
+        # जर डेटा डिक्शनरी स्वरूपात आला तर त्यातील व्हॅल्यूज काढणे
+        data = list(data.values())
+      
       if data:
         return data, "SUCCESS"
       else:
-        # मार्केट बंद असेल किंवा डेटा नसेल तर डमी/चाचणी डेटा देणे
         return generate_fallback_option_chain(symbol), "SUCCESS"
+        
     elif res.status_code == 401:
-      return None, "Unauthorized (401): टोकन एक्सपायर झाले आहे"
+      return None, "Unauthorized (401): टोकन एक्सपायर किंवा चुकीचे आहे"
     else:
-      return None, f"HTTP Status {res.status_code}"
+      return None, f"HTTP Status {res.status_code} - API Response Error"
   except Exception as e:
     return None, str(e)
 
