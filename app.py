@@ -190,6 +190,8 @@ def fetch_candles(access_token, symbol, current_spot):
   df_15m["rsi"] = calculate_rsi(df_15m)
   return df_15m
 
+
+
 def fetch_upstox_option_chain(access_token, symbol):
   instrument_key = (
       "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
@@ -200,8 +202,25 @@ def fetch_upstox_option_chain(access_token, symbol):
   }
 
   try:
-    # थेट option/chain कॉल वापरणे (कोणत्याही एक्स्ट्रा contract API ची गरज नाही)
-    url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date=current_week"
+    # पायरी १: प्रथम अप्स्टॉक्सकडून उपलब्ध कॉन्ट्रॅक्ट्स (एक्सपायरी डेट्स) मिळवणे
+    contract_url = f"https://api.upstox.com/v2/option/contract?instrument_key={requests.utils.quote(instrument_key)}"
+    contract_res = requests.get(contract_url, headers=headers, timeout=5)
+
+    expiry_date = None
+    if contract_res.status_code == 200:
+      contract_json = contract_res.json()
+      # अप्स्टॉक्स कॉन्ट्रॅक्ट्समधून उपलब्ध एक्सपायरी यादी काढणे
+      expiry_list = contract_json.get("data", [])
+      if expiry_list:
+        # सर्वात पहिली (जवळची) एक्सपायरी तारीख निवडणे
+        expiry_date = expiry_list[0]
+
+    # जर एक्सपायरी मिळाली नाही तर आजची तारीख वापरणे
+    if not expiry_date:
+      expiry_date = datetime.date.today().strftime("%Y-%m-%d")
+
+    # पायरी २: अचूक एक्सपायरी डेटसह ऑप्शन चेन डेटा फेच करणे
+    url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date={expiry_date}"
     res = requests.get(url, headers=headers, timeout=8)
 
     if res.status_code == 200:
@@ -218,12 +237,10 @@ def fetch_upstox_option_chain(access_token, symbol):
     elif res.status_code == 401:
       return None, "Unauthorized (401): टोकन एक्सपायर किंवा चुकीचे आहे"
     else:
-      # एरर आला तरी ॲप क्रॅश न होऊ देता फॉलबॅक डेटा लोड करणे
       return generate_fallback_option_chain(symbol), "SUCCESS"
 
   except Exception as e:
     return generate_fallback_option_chain(symbol), "SUCCESS"
-
 
 
 def generate_fallback_option_chain(symbol):
