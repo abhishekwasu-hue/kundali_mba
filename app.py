@@ -190,7 +190,6 @@ def fetch_candles(access_token, symbol, current_spot):
   df_15m["rsi"] = calculate_rsi(df_15m)
   return df_15m
 
-
 def fetch_upstox_option_chain(access_token, symbol):
   instrument_key = (
       "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
@@ -201,7 +200,7 @@ def fetch_upstox_option_chain(access_token, symbol):
   }
 
   try:
-    # कोणत्याही कॉन्ट्रॅक्ट API शिवाय थेट current_week वापरणे (400 एरर येणार नाही)
+    # थेट option/chain कॉल वापरणे (कोणत्याही एक्स्ट्रा contract API ची गरज नाही)
     url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date=current_week"
     res = requests.get(url, headers=headers, timeout=8)
 
@@ -219,11 +218,12 @@ def fetch_upstox_option_chain(access_token, symbol):
     elif res.status_code == 401:
       return None, "Unauthorized (401): टोकन एक्सपायर किंवा चुकीचे आहे"
     else:
-      # जर API एरर आला तरी डॅशबोर्ड क्रॅश होऊ नये म्हणून फॉलबॅक डेटा लोड करणे
+      # एरर आला तरी ॲप क्रॅश न होऊ देता फॉलबॅक डेटा लोड करणे
       return generate_fallback_option_chain(symbol), "SUCCESS"
 
   except Exception as e:
     return generate_fallback_option_chain(symbol), "SUCCESS"
+
 
 
 def generate_fallback_option_chain(symbol):
