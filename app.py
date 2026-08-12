@@ -195,28 +195,41 @@ def fetch_upstox_option_chain(access_token, symbol):
   instrument_key = (
       "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
   )
-  url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date=current_week"
   headers = {
       "Accept": "application/json",
       "Authorization": f"Bearer {access_token.strip()}",
   }
 
   try:
+    # पायरी १: प्रथम अप्स्टॉक्सकडून उपलब्ध एक्सपायरी डेट्स मिळवणे
+    contract_url = f"https://api.upstox.com/v2/option/contract?instrument_key={requests.utils.quote(instrument_key)}"
+    contract_res = requests.get(contract_url, headers=headers, timeout=5)
+
+    expiry_date = None
+    if contract_res.status_code == 200:
+      contract_data = contract_res.json().get("data", [])
+      if contract_data:
+        # सर्वात जवळची (current week) एक्सपायरी डेट निवडणे
+        expiry_date = contract_data[0]
+
+    # पायरी २: जर एक्सपायरी डेट मिळाली तर ती वापरून ऑप्शन चेन फेच करणे
+    if not expiry_date:
+      expiry_date = datetime.date.today().strftime("%Y-%m-%d")
+
+    url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date={expiry_date}"
     res = requests.get(url, headers=headers, timeout=8)
+
     if res.status_code == 200:
       res_json = res.json()
-      
-      # अप्स्टॉक्सचा रिस्पॉन्स लिस्ट किंवा डिक्शनरी दोन्ही स्वरूपात हाताळणे
       data = res_json.get("data", [])
       if isinstance(data, dict):
-        # जर डेटा डिक्शनरी स्वरूपात आला तर त्यातील व्हॅल्यूज काढणे
         data = list(data.values())
-      
+
       if data:
         return data, "SUCCESS"
       else:
         return generate_fallback_option_chain(symbol), "SUCCESS"
-        
+
     elif res.status_code == 401:
       return None, "Unauthorized (401): टोकन एक्सपायर किंवा चुकीचे आहे"
     else:
