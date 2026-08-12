@@ -143,7 +143,7 @@ def generate_fallback_candles(spot_price):
   return pd.DataFrame(data)
 
 
-# --- ४. FETCH CANDLES ENGINE ---
+# --- ४. FETCH CANDLES ENGINE (DB + API) ---
 def fetch_candles(access_token, symbol, current_spot):
   instrument_key = (
       "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
@@ -179,8 +179,20 @@ def fetch_candles(access_token, symbol, current_spot):
   except Exception:
     pass
 
-  df_15m = api_df if not api_df.empty else load_candles_from_db(symbol, "15min")
-  if df_15m.empty:
+  db_df = load_candles_from_db(symbol, "15min")
+
+  if not api_df.empty and not db_df.empty:
+    df_15m = (
+        pd.concat([db_df, api_df])
+        .drop_duplicates(subset=["timestamp"])
+        .sort_values("timestamp")
+        .reset_index(drop=True)
+    )
+  elif not api_df.empty:
+    df_15m = api_df
+  elif not db_df.empty:
+    df_15m = db_df
+  else:
     df_15m = generate_fallback_candles(current_spot)
 
   df_15m = df_15m.sort_values("timestamp").reset_index(drop=True)
@@ -335,6 +347,11 @@ if token_input.strip():
     )
     st.plotly_chart(fig, use_container_width=True)
 
+    # --- डेटाबेस बेसलाइनवरून अचूक OI Change कॅल्क्युलेशन ---
+    today_str = datetime.date.today().strftime("%Y-%m-%d")
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
     chain_data = []
     for item in raw_chain:
       strike = item.get("strike_price", 0)
@@ -349,9 +366,32 @@ if token_input.strip():
         ce_ltp = float(ce_mkt.get("ltp") or 0.0)
         pe_ltp = float(pe_mkt.get("ltp") or 0.0)
 
-        # OI Change पूर्णपणे सुरक्षित पद्धतीने हाताळणे
-        ce_chg = 0
-        pe_chg = 0
+        cursor.execute(
+            "SELECT initial_ce_oi, initial_pe_oi FROM day_baseline_oi WHERE symbol=? AND strike=? AND trade_date=?",
+            (symbol, strike, today_str),
+        )
+        row = cursor.fetchone()
+
+        if row:
+          init_ce, init_pe = row
+          if init_ce == 0 and ce_oi > 0:
+            cursor.execute(
+                "UPDATE day_baseline_oi SET initial_ce_oi=?, initial_pe_oi=? WHERE symbol=? AND strike=? AND trade_date=?",
+                (ce_oi, pe_oi, symbol, strike, today_str),
+            )
+            conn.commit()
+            init_ce, init_pe = ce_oi, pe_oi
+        else:
+          init_ce = ce_oi
+          init_pe = pe_oi
+          cursor.execute(
+              "INSERT OR REPLACE INTO day_baseline_oi (symbol, strike, trade_date, initial_ce_oi, initial_pe_oi) VALUES (?, ?, ?, ?, ?)",
+              (symbol, strike, today_str, init_ce, init_pe),
+          )
+          conn.commit()
+
+        ce_chg = ce_oi - init_ce
+        pe_chg = pe_oi - init_pe
 
         diff = pe_chg - ce_chg
         dom = (
@@ -371,6 +411,8 @@ if token_input.strip():
             "Net Diff": diff,
             "Dominance": dom,
         })
+
+    conn.close()
 
     df = (
         pd.DataFrame(chain_data)
