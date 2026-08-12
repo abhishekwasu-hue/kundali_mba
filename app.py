@@ -204,7 +204,16 @@ def fetch_upstox_option_chain(access_token, symbol):
   try:
     res = requests.get(url, headers=headers, timeout=8)
     if res.status_code == 200:
-      return res.json().get("data", []), "SUCCESS"
+      res_json = res.json()
+      # अप्स्टॉक्स API कडून डेटा यशस्वीपणे आला आहे का ते तपासणे
+      data = res_json.get("data", [])
+      if data:
+        return data, "SUCCESS"
+      else:
+        return (
+            None,
+            "API कडून डेटा मिळाला नाही (Market Closed किंवा Invalid Key)",
+        )
     elif res.status_code == 401:
       return None, "Unauthorized (401): टोकन एक्सपायर झाले आहे"
     else:
