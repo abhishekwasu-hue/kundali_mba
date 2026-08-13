@@ -243,7 +243,8 @@ if token_input.strip():
        # --- ट्रेडिंगव्यू प्रो-चार्ट (फक्त Price, Volume आणि RSI - VWAP वगळले) ---
         
         # --- ट्रेडिंगव्यू प्रो-चार्ट स्ट्रक्चर ---
-fig = make_subplots(
+
+       fig = make_subplots(
     rows=2, cols=1, 
     shared_xaxes=True, 
     vertical_spacing=0.03, 
@@ -309,15 +310,14 @@ fig.update_yaxes(
 )
 
 st.plotly_chart(fig, use_container_width=True)
-       
       
       
         
         
         # --- डेटाबेस बेसलाइनवरून OI Change कॅल्क्युलेट करणे ---
 today_str = datetime.date.today().strftime("%Y-%m-%d")
-        conn = sqlite3.connect(DB_PATH)
-        cursor = conn.cursor()
+conn = sqlite3.connect(DB_PATH)
+cursor = conn.cursor()
         
         chain_data = []
         for item in raw_chain:
