@@ -160,26 +160,43 @@ def fetch_upstox_option_chain(access_token, symbol):
     }
     
     try:
-        url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date=current_week"
+        # १. सर्वात आधी उपलब्ध एक्सपायरी डेट फेच करणे
+        expiry_url = f"https://api.upstox.com/v2/option/contract?instrument_key={requests.utils.quote(instrument_key)}"
+        exp_res = requests.get(expiry_url, headers=headers, timeout=8)
+        
+        target_expiry = None
+        if exp_res.status_code == 200:
+            exp_data = exp_res.json().get("data", [])
+            if exp_data:
+                # सर्व एक्सपायरी तारखा सॉर्ट करून पहिली (जवळची) तारीख निवडणे
+                expiries = sorted(list(set([item.get("expiry") for item in exp_data if item.get("expiry")])))
+                if expiries:
+                    target_expiry = expiries[0]
+                    
+        # जर एक्सपायरी भेटली नाही तर आजची तारीख किंवा डिफाल्ट वापरणे
+        if not target_expiry:
+            target_expiry = datetime.date.today().strftime("%Y-%m-%d")
+            
+        # २. आता अचूक एक्सपायरी डेटसह ऑप्शन चेन कॉल करणे
+        url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date={target_expiry}"
         res = requests.get(url, headers=headers, timeout=8)
         
         if res.status_code == 200:
             res_json = res.json()
             data = res_json.get("data", [])
             
-            # Upstox V2 मध्ये डेटा अनेकदा dictionary किंवा list स्वरूपात असतो
             if isinstance(data, dict):
                 data = list(data.values())
                 
             if data:
                 return data, "SUCCESS"
             else:
-                return None, "API रेस्पॉन्स रिकामा (Empty Data) आहे"
+                return None, f"API रेस्पॉन्स रिकामा आहे (Expiry: {target_expiry})"
                 
         elif res.status_code == 401:
             return None, "Unauthorized (401): टोकन एक्सपायर किंवा चुकीचे आहे"
         else:
-            return None, f"API Error Code: {res.status_code}"
+            return None, f"API Error Code: {res.status_code} - {res.text}"
             
     except Exception as e:
         return None, f"Exception: {str(e)}"
