@@ -210,7 +210,7 @@ if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
     secrets_token = st.secrets["upstox"]["access_token"]
 
 token_input = st.sidebar.text_input("Upstox Access Token:", value=secrets_token, type="password")
-auto_refresh = st.sidebar.checkbox("ऑटो-रिफ्रेश (३० सेकंद)", value=True)
+auto_refresh = st.sidebar.checkbox("ऑटो-रिफ्रेश (5 Minutes)", value=True)
 
 # --- ७. मुख्य डॅशबोर्ड लॉजिक ---
 if token_input.strip():
