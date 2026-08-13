@@ -106,21 +106,24 @@ def calculate_rsi(df, period=14):
 
 
 # --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE ---
-# --- अचूक लाईव्ह कॅन्डल फेचिंग इंजिन (Status Code 400 Fix) ---
+# --- अचूक लाईव्ह कॅन्डल फेचिंग इंजिन (Query Params Fix - No 400 Error) ---
 def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
     try:
-        # अपस्टॉक्सच्या नवीन नियमांनुसार योग्य इन्स्ट्रुमेंट की (URL एनकोडिंगसह)
-        instrument_key = "NSE_INDEX%7CNifty%2050" if symbol == "NIFTY" else "NSE_INDEX%7CNifty%20Bank"
+        # अपस्टॉक्सच्या अधिकृत फॉरमॅटनुसार इन्स्ट्रुमेंट की
+        instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
         
         to_date = datetime.date.today().strftime("%Y-%m-%d")
         from_date = (datetime.date.today() - datetime.timedelta(days=15)).strftime("%Y-%m-%d")
         
-        # हिस्टॉरिकल डेटा URL (इन्स्ट्रुमेंट की थेट एनकोडेड स्ट्रिंग वापरणे)
+        # URL मध्ये थेट की टाकण्याऐवजी clean URL वापरणे
         url = f"https://api.upstox.com/v2/historical-candle/{instrument_key}/{interval}/{to_date}/{from_date}"
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
         
         df_candles = pd.DataFrame()
-        res = requests.get(url, headers=headers, timeout=10)
+        # requests.utils.quote वापरून safe encoding करणे
+        safe_url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key, safe='')}/{interval}/{to_date}/{from_date}"
+        
+        res = requests.get(safe_url, headers=headers, timeout=10)
         
         if res.status_code == 200:
             res_json = res.json()
@@ -133,7 +136,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
                 for col in ["open", "high", "low", "close", "volume", "oi"]:
                     df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
         else:
-            st.warning(f"⚠️ अपस्टॉक्स API एरर (Status Code: {res.status_code}) - टोकन किंवा पॅरामीटर तपासा.")
+            st.warning(f"⚠️ अपस्टॉक्स API एरर (Status Code: {res.status_code}) - कृपया ॲक्सेस टोकन तपासा.")
 
         if df_candles.empty:
             df_candles = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
