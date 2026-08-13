@@ -152,7 +152,11 @@ def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
     else:
         db_df = db_df.sort_values("timestamp").reset_index(drop=True)
         db_df["rsi"] = calculate_rsi(db_df)
-
+# सुरक्षा तपासणी (Safety Check)
+    if db_df.empty or "rsi" not in db_df.columns:
+        db_df = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
+    
+   
     return db_df
 
 
