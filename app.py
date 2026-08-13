@@ -360,5 +360,5 @@ if token_input.strip():
         st.error(f"❌ Upstox API Error: {status_msg}")
 
 if auto_refresh:
-    time.sleep(30)
+    time.sleep(300)
     st.rerun()
