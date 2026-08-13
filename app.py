@@ -106,15 +106,18 @@ def calculate_rsi(df, period=14):
 
 
 # --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE ---
+# --- हिस्टॉरिकल + लाईव्ह रनिंग कॅण्डल्स फेचिंग इंजिन ---
 def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
     try:
-        # अपस्टॉक्सच्या नियमांनुसार फक्त चालणारे इंटरव्हल सेट करणे
+        # अपस्टॉक्सच्या नियमांनुसार योग्य इंटरव्हल निश्चित करणे
         if interval not in ["1minute", "30minute", "day", "week", "month"]:
             interval = "30minute"
             
         instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
+        
+        # आजची तारीख आणि मागचे १० दिवस सेट करणे (यामुळे हिस्टॉरिकल आणि आजचा लाईव्ह डेटा दोन्ही एकत्र मिळतील)
         to_date = datetime.date.today().strftime("%Y-%m-%d")
-        from_date = (datetime.date.today() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
+        from_date = (datetime.date.today() - datetime.timedelta(days=10)).strftime("%Y-%m-%d")
         
         url = f"https://api.upstox.com/v2/historical-candle/{instrument_key}/{interval}/{to_date}/{from_date}"
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
