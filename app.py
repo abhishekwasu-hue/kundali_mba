@@ -310,12 +310,12 @@ fig.update_yaxes(
 
 st.plotly_chart(fig, use_container_width=True)
        
-        
-        
+      
+      
         
         
         # --- डेटाबेस बेसलाइनवरून OI Change कॅल्क्युलेट करणे ---
-        today_str = datetime.date.today().strftime("%Y-%m-%d")
+today_str = datetime.date.today().strftime("%Y-%m-%d")
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
         
