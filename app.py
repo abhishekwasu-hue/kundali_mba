@@ -119,7 +119,6 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
         instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
         encoded_key = urllib.parse.quote(instrument_key, safe="")
 
-        # V3 API साठी interval -> (unit, value) mapping
         interval_map = {
             "1minute": ("minutes", "1"),
             "30minute": ("minutes", "30"),
@@ -128,40 +127,45 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
         unit, val = interval_map[interval]
 
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
-        df_candles = pd.DataFrame()
 
-        # ✅ V3 Intraday Candle API — आजच्या live candles साठी
+        to_date = datetime.date.today().strftime("%Y-%m-%d")
+        from_date = (datetime.date.today() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
+
+        # 1) मागील ९० दिवसांचा historical data (V3)
+        hist_url = f"https://api.upstox.com/v3/historical-candle/{encoded_key}/{unit}/{val}/{to_date}/{from_date}"
+        res_hist = requests.get(hist_url, headers=headers, timeout=10)
+
+        hist_candles = []
+        if res_hist.status_code == 200:
+            hist_candles = res_hist.json().get("data", {}).get("candles", [])
+        else:
+            st.warning(f"Historical API failed: {res_hist.status_code} - {res_hist.text}")
+
+        # 2) आजचा live/intraday data (V3)
         intraday_url = f"https://api.upstox.com/v3/historical-candle/intraday/{encoded_key}/{unit}/{val}"
-        res = requests.get(intraday_url, headers=headers, timeout=10)
+        res_intra = requests.get(intraday_url, headers=headers, timeout=10)
 
-        if res.status_code == 200:
-            candles = res.json().get("data", {}).get("candles", [])
-            if candles:
-                df_candles = pd.DataFrame(candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
+        intraday_candles = []
+        if res_intra.status_code == 200:
+            intraday_candles = res_intra.json().get("data", {}).get("candles", [])
         else:
-            st.warning(f"Intraday API failed: {res.status_code} - {res.text}")
+            st.warning(f"Intraday API failed: {res_intra.status_code} - {res_intra.text}")
 
-        # फॉलबॅक: मागील दिवसांचा historical data (V3)
-        if df_candles.empty:
-            to_date = datetime.date.today().strftime("%Y-%m-%d")
-            from_date = (datetime.date.today() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
-            hist_url = f"https://api.upstox.com/v3/historical-candle/{encoded_key}/{unit}/{val}/{to_date}/{from_date}"
-            res_hist = requests.get(hist_url, headers=headers, timeout=10)
-            if res_hist.status_code == 200:
-                h_candles = res_hist.json().get("data", {}).get("candles", [])
-                if h_candles:
-                    df_candles = pd.DataFrame(h_candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
-            else:
-                st.warning(f"Historical API failed: {res_hist.status_code} - {res_hist.text}")
+        all_candles = hist_candles + intraday_candles
 
-        if df_candles.empty:
-            df_candles = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
-        else:
-            df_candles["timestamp"] = pd.to_datetime(df_candles["timestamp"])
-            df_candles = df_candles.sort_values("timestamp").reset_index(drop=True)
-            for col in ["open", "high", "low", "close", "volume", "oi"]:
-                df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
-            df_candles["rsi"] = calculate_rsi(df_candles)
+        if not all_candles:
+            return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
+
+        df_candles = pd.DataFrame(all_candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
+        df_candles["timestamp"] = pd.to_datetime(df_candles["timestamp"])
+
+        # दोन्ही responses मध्ये overlap होणारे duplicate timestamps काढून टाकणे
+        df_candles = df_candles.drop_duplicates(subset="timestamp").sort_values("timestamp").reset_index(drop=True)
+
+        for col in ["open", "high", "low", "close", "volume", "oi"]:
+            df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
+
+        df_candles["rsi"] = calculate_rsi(df_candles)
 
         return df_candles
 
