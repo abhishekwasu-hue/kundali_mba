@@ -337,7 +337,7 @@ if token_input.strip():
                 
         conn.close()
         
-       df = pd.DataFrame(chain_data)
+        df = pd.DataFrame(chain_data)
         
         st.markdown("---")
         st.subheader("📋 Option Chain & Calculated Change in OI Table")
