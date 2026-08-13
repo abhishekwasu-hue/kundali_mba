@@ -114,7 +114,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
             
         instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
         to_date = datetime.date.today().strftime("%Y-%m-%d")
-        from_date = (datetime.date.today() - datetime.timedelta(days=5)).strftime("%Y-%m-%d")
+        from_date = (datetime.date.today() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
         
         url = f"https://api.upstox.com/v2/historical-candle/{instrument_key}/{interval}/{to_date}/{from_date}"
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
