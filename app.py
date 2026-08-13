@@ -106,17 +106,16 @@ def calculate_rsi(df, period=14):
 
 
 # --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE ---
-# --- अचूक लाईव्ह कॅन्डल फेचिंग इंजिन (Query Params Fix - No 400 Error) ---
-# --- अचूक लाईव्ह कॅन्डल फेचिंग इंजिन (API v2 Corrected) ---
-def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
+def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
     try:
-        # अपस्टॉक्स API v2 साठी योग्य इन्स्ट्रुमेंट की (URL एनकोडिंग शिवाय)
+        # अपस्टॉक्सच्या नियमांनुसार फक्त चालणारे इंटरव्हल सेट करणे
+        if interval not in ["1minute", "30minute", "day", "week", "month"]:
+            interval = "30minute"
+            
         instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
-        
         to_date = datetime.date.today().strftime("%Y-%m-%d")
         from_date = (datetime.date.today() - datetime.timedelta(days=15)).strftime("%Y-%m-%d")
         
-        # Upstox v2 Historical API Endpoint
         url = f"https://api.upstox.com/v2/historical-candle/{instrument_key}/{interval}/{to_date}/{from_date}"
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
         
@@ -193,10 +192,7 @@ st.sidebar.title("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
 
 # --- नवीन टाइमफ्रेम निवडण्याची सुविधा ---
-timeframe_option = st.sidebar.selectbox(
-    "चार्ट टाईमफ्रेम (Timeframe):",
-    ["1minute", "5minute", "15minute", "30minute", "day"],
-    index=2
+timeframe_option = st.sidebar.selectbox("चार्ट टाईमफ्रेम (Timeframe):", ["1minute", "30minute", "day"], index=1)
 )
 
 secrets_token = ""
