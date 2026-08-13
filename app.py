@@ -306,7 +306,7 @@ fig.update_yaxes(
 )
 
             
-        )
+       
         
         fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", zeroline=False)
         fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", side="right", zeroline=False)
