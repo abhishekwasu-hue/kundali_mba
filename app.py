@@ -106,17 +106,19 @@ def calculate_rsi(df, period=14):
 
 
 # --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE ---
-# --- हिस्टॉरिकल + आजचा लाईव्ह इंट्राडे डेटा मिळवणारे अचूक इंजिन ---
+# --- हिस्टॉरिकल आणि आजचा लाईव्ह डेटा एकाच वेळी मिळवणारे अचूक इंजिन ---
 def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
     try:
-        # अपस्टॉक्सच्या नियमांनुसार इंटरव्हल मॅपिंग
         if interval not in ["1minute", "30minute", "day"]:
             interval = "30minute"
             
         instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
         
-        # अपस्टॉक्सच्या इंट्राडे चार्ट API चा वापर (ज्यामुळे आजच्या लाईव्ह कॅण्डल्स आणि हिस्टॉरिकल डेटा एकत्र मिळतो)
-        url = f"https://api.upstox.com/v2/charts/{instrument_key}/{interval}"
+        # आजची तारीख आणि मागचे ५ दिवस (या रेंजमुळे हिस्टॉरिकल आणि आजचा लाईव्ह डेटा दोन्ही मिळतील)
+        to_date = datetime.date.today().strftime("%Y-%m-%d")
+        from_date = (datetime.date.today() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
+        
+        url = f"https://api.upstox.com/v2/historical-candle/{instrument_key}/{interval}/{to_date}/{from_date}"
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
         
         df_candles = pd.DataFrame()
@@ -126,7 +128,6 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
             res_json = res.json()
             candles = res_json.get("data", {}).get("candles", [])
             if candles:
-                # Upstox charts API फॉर्मेट: [timestamp, open, high, low, close, volume, oi]
                 df_candles = pd.DataFrame(candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
                 df_candles["timestamp"] = pd.to_datetime(df_candles["timestamp"])
                 df_candles = df_candles.sort_values("timestamp").reset_index(drop=True)
@@ -134,20 +135,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
                 for col in ["open", "high", "low", "close", "volume", "oi"]:
                     df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
         else:
-            # जर चार्ट्स API मध्ये काही अडचण आली, तर हिस्टॉरिकल API कडे फॉलबॅक करणे
-            to_date = datetime.date.today().strftime("%Y-%m-%d")
-            from_date = (datetime.date.today() - datetime.timedelta(days=7)).strftime("%Y-%m-%d")
-            hist_url = f"https://api.upstox.com/v2/historical-candle/{instrument_key}/{interval}/{to_date}/{from_date}"
-            
-            res_hist = requests.get(hist_url, headers=headers, timeout=10)
-            if res_hist.status_code == 200:
-                h_candles = res_hist.json().get("data", {}).get("candles", [])
-                if h_candles:
-                    df_candles = pd.DataFrame(h_candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
-                    df_candles["timestamp"] = pd.to_datetime(df_candles["timestamp"])
-                    df_candles = df_candles.sort_values("timestamp").reset_index(drop=True)
-                    for col in ["open", "high", "low", "close", "volume", "oi"]:
-                        df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
+            st.warning(f"⚠️ Upstox API Error {res.status_code}: {res.text}")
 
         if df_candles.empty:
             df_candles = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
