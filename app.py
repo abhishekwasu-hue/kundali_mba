@@ -319,7 +319,7 @@ today_str = datetime.date.today().strftime("%Y-%m-%d")
 conn = sqlite3.connect(DB_PATH)
 cursor = conn.cursor()
         
-        chain_data = []
+     chain_data = []
         for item in raw_chain:
             strike = item.get("strike_price", 0)
             if (atm_strike - 10 * step) <= strike <= (atm_strike + 10 * step):
