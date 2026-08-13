@@ -136,7 +136,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
         else:
             # फॉलबॅक म्हणून हिस्टॉरिकल API वापरणे
             to_date = datetime.date.today().strftime("%Y-%m-%d")
-            from_date = (datetime.date.today() - datetime.timedelta(days=10)).strftime("%Y-%m-%d")
+            from_date = (datetime.date.today() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
             hist_url = f"https://api.upstox.com/v2/historical-candle/{instrument_key}/{interval}/{to_date}/{from_date}"
             res_hist = requests.get(hist_url, headers=headers, timeout=10)
             if res_hist.status_code == 200:
