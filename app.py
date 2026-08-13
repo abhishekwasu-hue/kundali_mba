@@ -91,10 +91,7 @@ def load_candles_from_db(symbol, interval):
     return df
 
 # --- ३. TECHNICAL CALCULATIONS ---
-def calculate_vwap(df):
-    tp = (df["high"] + df["low"] + df["close"]) / 3
-    vol = df["volume"].replace(0, 1)
-    return (tp * vol).cumsum() / vol.cumsum()
+
 
 def calculate_rsi(df, period=14):
     delta = df["close"].diff()
@@ -154,7 +151,6 @@ def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
         db_df = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
     else:
         db_df = db_df.sort_values("timestamp").reset_index(drop=True)
-        db_df["vwap"] = calculate_vwap(db_df)
         db_df["rsi"] = calculate_rsi(db_df)
 
     return db_df
@@ -246,15 +242,16 @@ if token_input.strip():
         
         
        # --- ट्रेडिंगव्यू प्रो-चार्ट स्ट्रक्चर (Price Action, Volume & RSI) ---
+       # --- ट्रेडिंगव्यू प्रो-चार्ट (फक्त Price, Volume आणि RSI - VWAP वगळले) ---
         fig = make_subplots(
-            rows=3, cols=1, 
+            rows=2, cols=1, 
             shared_xaxes=True, 
-            vertical_spacing=0.02, 
-            subplot_titles=(f"{symbol} Price Action & VWAP", "Volume", "RSI (14)"), 
-            row_heights=[0.60, 0.15, 0.25]
+            vertical_spacing=0.03, 
+            subplot_titles=(f"{symbol} Price Action", "RSI (14)"), 
+            row_heights=[0.70, 0.30]
         )
         
-        # १. कॅन्डलस्टिक (TradingView Standard Colors: Green & Red)
+        # १. कॅन्डलस्टिक
         fig.add_trace(go.Candlestick(
             x=df_candles["timestamp"], 
             open=df_candles["open"], 
@@ -268,42 +265,22 @@ if token_input.strip():
             decreasing_fillcolor="#F23645"
         ), row=1, col=1)
         
-        # २. VWAP लाइन
-        fig.add_trace(go.Scatter(
-            x=df_candles["timestamp"], 
-            y=df_candles["vwap"], 
-            mode="lines", 
-            name="VWAP", 
-            line=dict(color="#2962FF", width=2)
-        ), row=1, col=1)
-        
-        # ३. वॉल्यूम बार्स (Row 2)
-        colors = ['#089981' if cl >= op else '#F23645' for cl, op in zip(df_candles["close"], df_candles["open"])]
-        fig.add_trace(go.Bar(
-            x=df_candles["timestamp"], 
-            y=df_candles["volume"], 
-            name="Volume", 
-            marker_color=colors,
-            opacity=0.8
-        ), row=2, col=1)
-        
-        # ४. RSI इंडिकेटर (Row 3)
+        # २. RSI इंडिकेटर (Row 2)
         fig.add_trace(go.Scatter(
             x=df_candles["timestamp"], 
             y=df_candles["rsi"], 
             mode="lines", 
             name="RSI", 
             line=dict(color="#7e57c2", width=1.8)
-        ), row=3, col=1)
+        ), row=2, col=1)
         
-        # RSI ओव्हरबॉट / ओव्हरसोल्ड रेषा (70/30)
-        fig.add_hline(y=70, line_dash="dash", line_color="#F23645", row=3, col=1)
-        fig.add_hline(y=30, line_dash="dash", line_color="#089981", row=3, col=1)
+        # RSI रेषा (70/30)
+        fig.add_hline(y=70, line_dash="dash", line_color="#F23645", row=2, col=1)
+        fig.add_hline(y=30, line_dash="dash", line_color="#089981", row=2, col=1)
         
-        # ५. ट्रेडिंगव्यू डार्क थीम लेआउट आणि ग्रिड सेटिंग्स
         fig.update_layout(
             template="plotly_dark", 
-            height=750, 
+            height=700, 
             xaxis_rangeslider_visible=False,  
             paper_bgcolor="#131722", 
             plot_bgcolor="#131722", 
@@ -311,7 +288,6 @@ if token_input.strip():
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
         
-        # ग्रिड लाईन्स आणि अ‍ॅक्सिस स्टाईल
         fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", zeroline=False)
         fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", side="right", zeroline=False)
         
