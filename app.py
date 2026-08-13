@@ -284,10 +284,25 @@ if token_input.strip():
             plot_bgcolor="#131722", 
             margin=dict(l=10, r=50, t=30, b=10),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+            dragmode="zoom",
         )
         
-        fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", zeroline=False)
-        fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", side="right", zeroline=False)
+        fig.update_xaxes(
+            showgrid=True, 
+            gridwidth=1, 
+            gridcolor="#1e222d", 
+            zeroline=False,
+            rangeslider=dict(visible=False),
+            fixedrange=False
+         )
+        fig.update_yaxes(
+            showgrid=True, 
+            gridwidth=1, 
+            gridcolor="#1e222d", 
+            side="right", 
+            zeroline=False,
+            fixedrange=False
+        )
         
         st.plotly_chart(fig, use_container_width=True)
         
