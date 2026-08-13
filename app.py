@@ -193,7 +193,7 @@ symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY"
 
 # --- नवीन टाइमफ्रेम निवडण्याची सुविधा ---
 timeframe_option = st.sidebar.selectbox("चार्ट टाईमफ्रेम (Timeframe):", ["1minute", "30minute", "day"], index=1)
-)
+
 
 secrets_token = ""
 if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
