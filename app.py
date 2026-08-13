@@ -244,7 +244,7 @@ if token_input.strip():
         
         # --- ट्रेडिंगव्यू प्रो-चार्ट स्ट्रक्चर ---
 
-       fig = make_subplots(
+    fig = make_subplots(
     rows=2, cols=1, 
     shared_xaxes=True, 
     vertical_spacing=0.03, 
