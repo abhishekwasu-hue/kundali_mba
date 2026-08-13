@@ -103,57 +103,65 @@ def calculate_rsi(df, period=14):
     rs = gain / loss.replace(0, 1e-10)
     return 100 - (100 / (1 + rs))
 
+
+
+
+
+
 # --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE ---
+# --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE (SQLite Cached) ---
 def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
     
-    # अपस्टॉक्स API मधून ऐतिहासिक डेटा (मागील 2 वर्षे: from_date ते to_date)
-    to_date = datetime.date.today().strftime("%Y-%m-%d")
-    from_date = (datetime.date.today() - datetime.timedelta(days=730)).strftime("%Y-%m-%d")
-    
-    url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key)}/{interval}/{to_date}/{from_date}"
-    headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
-    
-    api_df = pd.DataFrame()
-    try:
-        res = requests.get(url, headers=headers, timeout=10)
-        if res.status_code == 200:
-            data = res.json().get("data", {}).get("candles", [])
-            if data:
-                api_df = pd.DataFrame(data, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
-                api_df["timestamp"] = pd.to_datetime(api_df["timestamp"])
-                api_df = api_df.sort_values("timestamp").reset_index(drop=True)
-                save_candles_to_db(symbol, interval, api_df)
-    except Exception:
-        pass
-        
+    # आधी डेटाबेसमध्ये डेटा उपलब्ध आहे का ते तपासा (मागील ३ वर्षे म्हणजेच १०९५ दिवस)
     db_df = load_candles_from_db(symbol, interval)
-    if not api_df.empty and not db_df.empty:
-        df_candles = pd.concat([db_df, api_df]).drop_duplicates(subset=["timestamp"]).sort_values("timestamp").reset_index(drop=True)
-    elif not api_df.empty:
-        df_candles = api_df
-    elif not db_df.empty:
-        df_candles = db_df
-    else:
-        # फॉलबॅक डेटा
-        now = datetime.datetime.now()
-        times = [now - datetime.timedelta(minutes=15 * i) for i in range(100)][::-1]
-        base = current_spot if current_spot > 0 else 24500
-        data = []
-        curr = base
-        for t in times:
-            op = curr + np.random.uniform(-15, 15)
-            hi = op + np.random.uniform(5, 25)
-            lo = op - np.random.uniform(5, 25)
-            cl = np.random.uniform(lo, hi)
-            curr = cl
-            data.append({"timestamp": t, "open": op, "high": hi, "low": lo, "close": cl, "volume": np.random.randint(1000, 5000)})
-        df_candles = pd.DataFrame(data)
+    
+    # जर डेटाबेस रिकामा असेल किंवा आजचा ताजा डेटा नसेल तरच API वरून ३ वर्षांचा डेटा फेच करा
+    today_str = datetime.date.today().strftime("%Y-%m-%d")
+    needs_fetch = True
+    
+    if not db_df.empty:
+        db_df["timestamp"] = pd.to_datetime(db_df["timestamp"])
+        max_db_date = db_df["timestamp"].max().strftime("%Y-%m-%d")
+        # जर डेटाबेसमध्ये आजचाच किंवा कालचा डेटा असेल, तर API कॉल करायची गरज नाही (फास्ट लोडिंग)
+        if max_db_date >= (datetime.date.today() - datetime.timedelta(days=1)).strftime("%Y-%m-%d"):
+            needs_fetch = False
+
+    if needs_fetch:
+        to_date = today_str
+        from_date = (datetime.date.today() - datetime.timedelta(days=1095)).strftime("%Y-%m-%d") # ३ वर्षांचा डेटा
         
-    df_candles = df_candles.sort_values("timestamp").reset_index(drop=True)
-    df_candles["vwap"] = calculate_vwap(df_candles)
-    df_candles["rsi"] = calculate_rsi(df_candles)
-    return df_candles
+        url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key)}/{interval}/{to_date}/{from_date}"
+        headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
+        
+        try:
+            res = requests.get(url, headers=headers, timeout=15)
+            if res.status_code == 200:
+                data = res.json().get("data", {}).get("candles", [])
+                if data:
+                    api_df = pd.DataFrame(data, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
+                    api_df["timestamp"] = pd.to_datetime(api_df["timestamp"])
+                    api_df = api_df.sort_values("timestamp").reset_index(drop=True)
+                    
+                    # डेटा थेट SQLite मध्ये सेव्ह करा
+                    save_candles_to_db(symbol, interval, api_df)
+                    db_df = load_candles_from_db(symbol, interval)
+        except Exception:
+            pass
+
+    # जर तरीही डेटा मिळाला नाही तर डमी डेटाऐवजी सुरक्षित खाली फ्रेम ठेवा
+    if db_df.empty:
+        db_df = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
+    else:
+        db_df = db_df.sort_values("timestamp").reset_index(drop=True)
+        db_df["vwap"] = calculate_vwap(db_df)
+        db_df["rsi"] = calculate_rsi(db_df)
+
+    return db_df
+
+
+
+
 
 # --- ५. FETCH OPTION CHAIN ---
 def fetch_upstox_option_chain(access_token, symbol):
