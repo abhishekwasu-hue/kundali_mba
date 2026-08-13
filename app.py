@@ -319,7 +319,7 @@ if token_input.strip():
         chain_data = []
         for item in raw_chain:
             strike = item.get("strike_price", 0)
-            if (atm_strike - 10 * step) <= strike <= (atm_strike + 10 * step):
+            if (atm_strike - 6 * step) <= strike <= (atm_strike + 6 * step):
                 call_opt = item.get("call_options", {}) or {}
                 put_opt = item.get("put_options", {}) or {}
                 
