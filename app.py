@@ -277,13 +277,35 @@ if token_input.strip():
         fig.add_hline(y=30, line_dash="dash", line_color="#089981", row=2, col=1)
         
         fig.update_layout(
-            template="plotly_dark", 
-            height=700, 
-            xaxis_rangeslider_visible=False,  
-            paper_bgcolor="#131722", 
-            plot_bgcolor="#131722", 
-            margin=dict(l=10, r=50, t=30, b=10),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+    template="plotly_dark",
+    height=700,
+    xaxis_rangeslider_visible=False,
+    paper_bgcolor="#131722",
+    plot_bgcolor="#131722",
+    margin=dict(l=10, r=50, t=30, b=10),
+    legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
+    dragmode="zoom",
+)
+
+fig.update_xaxes(
+    showgrid=True, 
+    gridwidth=1, 
+    gridcolor="#1e222d", 
+    zeroline=False,
+    rangeslider=dict(visible=False),
+    fixedrange=False  # माउस रोलरने डेट/टाईम स्केल ॲडजस्ट करण्यासाठी
+)
+
+fig.update_yaxes(
+    showgrid=True, 
+    gridwidth=1, 
+    gridcolor="#1e222d", 
+    side="right", 
+    zeroline=False,
+    fixedrange=False  # माउस रोलरने प्राईस स्केल ॲडजस्ट करण्यासाठी
+)
+
+            
         )
         
         fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", zeroline=False)
