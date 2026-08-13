@@ -106,15 +106,17 @@ def calculate_rsi(df, period=14):
 
 
 # --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE ---
-# --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE (SQLite Cached) ---
-# --- अचूक लाईव्ह कॅन्डल फेचिंग इंजिन (Error Proof) ---
+# --- अचूक लाईव्ह कॅन्डल फेचिंग इंजिन (Status Code 400 Fix) ---
 def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
     try:
-        instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
-        to_date = datetime.date.today().strftime("%Y-%m-%d")
-        from_date = (datetime.date.today() - datetime.timedelta(days=30)).strftime("%Y-%m-%d")
+        # अपस्टॉक्सच्या नवीन नियमांनुसार योग्य इन्स्ट्रुमेंट की (URL एनकोडिंगसह)
+        instrument_key = "NSE_INDEX%7CNifty%2050" if symbol == "NIFTY" else "NSE_INDEX%7CNifty%20Bank"
         
-        url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key)}/{interval}/{to_date}/{from_date}"
+        to_date = datetime.date.today().strftime("%Y-%m-%d")
+        from_date = (datetime.date.today() - datetime.timedelta(days=15)).strftime("%Y-%m-%d")
+        
+        # हिस्टॉरिकल डेटा URL (इन्स्ट्रुमेंट की थेट एनकोडेड स्ट्रिंग वापरणे)
+        url = f"https://api.upstox.com/v2/historical-candle/{instrument_key}/{interval}/{to_date}/{from_date}"
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
         
         df_candles = pd.DataFrame()
@@ -131,7 +133,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
                 for col in ["open", "high", "low", "close", "volume", "oi"]:
                     df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
         else:
-            st.warning(f"⚠️ अपस्टॉक्स API एरर (Status Code: {res.status_code})")
+            st.warning(f"⚠️ अपस्टॉक्स API एरर (Status Code: {res.status_code}) - टोकन किंवा पॅरामीटर तपासा.")
 
         if df_candles.empty:
             df_candles = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
@@ -141,10 +143,8 @@ def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
         return df_candles
 
     except Exception as e:
-        # एरर आला तरी ॲप क्रश होणार नाही, फक्त वॉर्निंग दिसेल
         st.error(f"⚠️ डेटा फेच करताना एरर आला: {str(e)}")
         return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
-
 
 
 
