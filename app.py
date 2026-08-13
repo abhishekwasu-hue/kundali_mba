@@ -241,20 +241,67 @@ if token_input.strip():
         
        # --- ट्रेडिंगव्यू प्रो-चार्ट स्ट्रक्चर (Price Action, Volume & RSI) ---
        # --- ट्रेडिंगव्यू प्रो-चार्ट (फक्त Price, Volume आणि RSI - VWAP वगळले) ---
+        fig = make_subplots(
+            rows=2, cols=1, 
+            shared_xaxes=True, 
+            vertical_spacing=0.03, 
+            subplot_titles=(f"{symbol} Price Action", "RSI (14)"), 
+            row_heights=[0.70, 0.30]
+        )
         
-        # --- ट्रेडिंगव्यू प्रो-चार्ट स्ट्रक्चर ---
-
-   
-      
-      
+        # १. कॅन्डलस्टिक
+        fig.add_trace(go.Candlestick(
+            x=df_candles["timestamp"], 
+            open=df_candles["open"], 
+            high=df_candles["high"], 
+            low=df_candles["low"], 
+            close=df_candles["close"], 
+            name="Price", 
+            increasing_line_color="#089981", 
+            decreasing_line_color="#F23645", 
+            increasing_fillcolor="#089981", 
+            decreasing_fillcolor="#F23645"
+        ), row=1, col=1)
+        
+        # २. RSI इंडिकेटर (Row 2)
+        fig.add_trace(go.Scatter(
+            x=df_candles["timestamp"], 
+            y=df_candles["rsi"], 
+            mode="lines", 
+            name="RSI", 
+            line=dict(color="#7e57c2", width=1.8)
+        ), row=2, col=1)
+        
+        # RSI रेषा (70/30)
+        fig.add_hline(y=70, line_dash="dash", line_color="#F23645", row=2, col=1)
+        fig.add_hline(y=30, line_dash="dash", line_color="#089981", row=2, col=1)
+        
+        fig.update_layout(
+            template="plotly_dark", 
+            height=700, 
+            xaxis_rangeslider_visible=False,  
+            paper_bgcolor="#131722", 
+            plot_bgcolor="#131722", 
+            margin=dict(l=10, r=50, t=30, b=10),
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+        )
+        
+        fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", zeroline=False)
+        fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", side="right", zeroline=False)
+        
+        st.plotly_chart(fig, use_container_width=True)
+        
+       
+        
+        
         
         
         # --- डेटाबेस बेसलाइनवरून OI Change कॅल्क्युलेट करणे ---
-today_str = datetime.date.today().strftime("%Y-%m-%d")
-conn = sqlite3.connect(DB_PATH)
-cursor = conn.cursor()
+        today_str = datetime.date.today().strftime("%Y-%m-%d")
+        conn = sqlite3.connect(DB_PATH)
+        cursor = conn.cursor()
         
-chain_data = []
+        chain_data = []
         for item in raw_chain:
             strike = item.get("strike_price", 0)
             if (atm_strike - 10 * step) <= strike <= (atm_strike + 10 * step):
