@@ -109,48 +109,58 @@ def calculate_rsi(df, period=14):
 # --- हिस्टॉरिकल आणि आजचा लाईव्ह डेटा एकाच वेळी मिळवणारे अचूक इंजिन ---
 
 # --- लाईव्ह आणि हिस्टॉरिकल डेटा मिळवणारे अचूक इंट्राडे चार्ट इंजिन ---
+import urllib.parse
+
 def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
     try:
         if interval not in ["1minute", "30minute", "day"]:
             interval = "30minute"
-            
+
         instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
-        
-        # Upstox Intraday Charts API (ज्यामुळे आजच्या लाईव्ह कॅण्डल्स आणि हिस्टॉरिकल डेटा दोन्ही मिळतील)
-        url = f"https://api.upstox.com/v2/charts/{instrument_key}/{interval}"
+        encoded_key = urllib.parse.quote(instrument_key, safe="")
+
+        # V3 API साठी interval -> (unit, value) mapping
+        interval_map = {
+            "1minute": ("minutes", "1"),
+            "30minute": ("minutes", "30"),
+            "day": ("days", "1"),
+        }
+        unit, val = interval_map[interval]
+
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
-        
         df_candles = pd.DataFrame()
-        res = requests.get(url, headers=headers, timeout=10)
-        
+
+        # ✅ V3 Intraday Candle API — आजच्या live candles साठी
+        intraday_url = f"https://api.upstox.com/v3/historical-candle/intraday/{encoded_key}/{unit}/{val}"
+        res = requests.get(intraday_url, headers=headers, timeout=10)
+
         if res.status_code == 200:
-            res_json = res.json()
-            candles = res_json.get("data", {}).get("candles", [])
+            candles = res.json().get("data", {}).get("candles", [])
             if candles:
                 df_candles = pd.DataFrame(candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
-                df_candles["timestamp"] = pd.to_datetime(df_candles["timestamp"])
-                df_candles = df_candles.sort_values("timestamp").reset_index(drop=True)
-                
-                for col in ["open", "high", "low", "close", "volume", "oi"]:
-                    df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
         else:
-            # फॉलबॅक म्हणून हिस्टॉरिकल API वापरणे
+            st.warning(f"Intraday API failed: {res.status_code} - {res.text}")
+
+        # फॉलबॅक: मागील दिवसांचा historical data (V3)
+        if df_candles.empty:
             to_date = datetime.date.today().strftime("%Y-%m-%d")
             from_date = (datetime.date.today() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
-            hist_url = f"https://api.upstox.com/v2/historical-candle/{instrument_key}/{interval}/{to_date}/{from_date}"
+            hist_url = f"https://api.upstox.com/v3/historical-candle/{encoded_key}/{unit}/{val}/{to_date}/{from_date}"
             res_hist = requests.get(hist_url, headers=headers, timeout=10)
             if res_hist.status_code == 200:
                 h_candles = res_hist.json().get("data", {}).get("candles", [])
                 if h_candles:
                     df_candles = pd.DataFrame(h_candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
-                    df_candles["timestamp"] = pd.to_datetime(df_candles["timestamp"])
-                    df_candles = df_candles.sort_values("timestamp").reset_index(drop=True)
-                    for col in ["open", "high", "low", "close", "volume", "oi"]:
-                        df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
+            else:
+                st.warning(f"Historical API failed: {res_hist.status_code} - {res_hist.text}")
 
         if df_candles.empty:
             df_candles = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
         else:
+            df_candles["timestamp"] = pd.to_datetime(df_candles["timestamp"])
+            df_candles = df_candles.sort_values("timestamp").reset_index(drop=True)
+            for col in ["open", "high", "low", "close", "volume", "oi"]:
+                df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
             df_candles["rsi"] = calculate_rsi(df_candles)
 
         return df_candles
