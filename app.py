@@ -9,9 +9,9 @@ from plotly.subplots import make_subplots
 import requests
 import streamlit as st
 
-# --- १. पेज कॉन्फिगरेशन आणि CSS ---
+# --- १. पेज कॉन्फिगरेशन आणि CSS (TradingView Look) ---
 st.set_page_config(
-    page_title="Upstox Option Terminal Pro (Live Chart)",
+    page_title="Upstox Option Terminal Pro (TradingView Style)",
     page_icon="📈",
     layout="wide",
 )
@@ -21,6 +21,8 @@ st.markdown(
     <style>
     .stApp { background-color: #131722; color: #d1d4dc; }
     .stMetric { background-color: #1e222d; padding: 12px; border-radius: 6px; border: 1px solid #2a2e3d; }
+    dataframe, table, th, td { font-size: 16px !important; }
+    .stDataFrame { font-size: 16px !important; }
     </style>
     """,
     unsafe_allow_html=True,
@@ -101,66 +103,64 @@ def calculate_rsi(df, period=14):
     rs = gain / loss.replace(0, 1e-10)
     return 100 - (100 / (1 + rs))
 
-def generate_fallback_candles(spot_price):
-    now = datetime.datetime.now()
-    times = [now - datetime.timedelta(minutes=15 * i) for i in range(25)][::-1]
-    base = spot_price if spot_price > 0 else 24500
-    data = []
-    curr = base
-    for t in times:
-        op = curr + np.random.uniform(-15, 15)
-        hi = op + np.random.uniform(5, 25)
-        lo = op - np.random.uniform(5, 25)
-        cl = np.random.uniform(lo, hi)
-        curr = cl
-        data.append({"timestamp": t, "open": op, "high": hi, "low": lo, "close": cl, "volume": np.random.randint(1000, 5000)})
-    return pd.DataFrame(data)
-
-# --- ४. FETCH CANDLES ENGINE ---
-def fetch_candles(access_token, symbol, current_spot):
+# --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE ---
+def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
-    today_str = datetime.date.today().strftime("%Y-%m-%d")
-    url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key)}/15minute/{today_str}"
+    
+    # अपस्टॉक्स API मधून ऐतिहासिक डेटा (मागील 2 वर्षे: from_date ते to_date)
+    to_date = datetime.date.today().strftime("%Y-%m-%d")
+    from_date = (datetime.date.today() - datetime.timedelta(days=730)).strftime("%Y-%m-%d")
+    
+    url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key)}/{interval}/{to_date}/{from_date}"
     headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
     
     api_df = pd.DataFrame()
     try:
-        res = requests.get(url, headers=headers, timeout=8)
+        res = requests.get(url, headers=headers, timeout=10)
         if res.status_code == 200:
             data = res.json().get("data", {}).get("candles", [])
             if data:
                 api_df = pd.DataFrame(data, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
                 api_df["timestamp"] = pd.to_datetime(api_df["timestamp"])
                 api_df = api_df.sort_values("timestamp").reset_index(drop=True)
-                save_candles_to_db(symbol, "15min", api_df)
+                save_candles_to_db(symbol, interval, api_df)
     except Exception:
         pass
         
-    db_df = load_candles_from_db(symbol, "15min")
+    db_df = load_candles_from_db(symbol, interval)
     if not api_df.empty and not db_df.empty:
-        df_15m = pd.concat([db_df, api_df]).drop_duplicates(subset=["timestamp"]).sort_values("timestamp").reset_index(drop=True)
+        df_candles = pd.concat([db_df, api_df]).drop_duplicates(subset=["timestamp"]).sort_values("timestamp").reset_index(drop=True)
     elif not api_df.empty:
-        df_15m = api_df
+        df_candles = api_df
     elif not db_df.empty:
-        df_15m = db_df
+        df_candles = db_df
     else:
-        df_15m = generate_fallback_candles(current_spot)
+        # फॉलबॅक डेटा
+        now = datetime.datetime.now()
+        times = [now - datetime.timedelta(minutes=15 * i) for i in range(100)][::-1]
+        base = current_spot if current_spot > 0 else 24500
+        data = []
+        curr = base
+        for t in times:
+            op = curr + np.random.uniform(-15, 15)
+            hi = op + np.random.uniform(5, 25)
+            lo = op - np.random.uniform(5, 25)
+            cl = np.random.uniform(lo, hi)
+            curr = cl
+            data.append({"timestamp": t, "open": op, "high": hi, "low": lo, "close": cl, "volume": np.random.randint(1000, 5000)})
+        df_candles = pd.DataFrame(data)
         
-    df_15m = df_15m.sort_values("timestamp").reset_index(drop=True)
-    df_15m["vwap"] = calculate_vwap(df_15m)
-    df_15m["rsi"] = calculate_rsi(df_15m)
-    return df_15m
+    df_candles = df_candles.sort_values("timestamp").reset_index(drop=True)
+    df_candles["vwap"] = calculate_vwap(df_candles)
+    df_candles["rsi"] = calculate_rsi(df_candles)
+    return df_candles
 
 # --- ५. FETCH OPTION CHAIN ---
 def fetch_upstox_option_chain(access_token, symbol):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
-    headers = {
-        "Accept": "application/json",
-        "Authorization": f"Bearer {access_token.strip()}"
-    }
+    headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
     
     try:
-        # १. सर्वात आधी उपलब्ध एक्सपायरी डेट फेच करणे
         expiry_url = f"https://api.upstox.com/v2/option/contract?instrument_key={requests.utils.quote(instrument_key)}"
         exp_res = requests.get(expiry_url, headers=headers, timeout=8)
         
@@ -168,59 +168,42 @@ def fetch_upstox_option_chain(access_token, symbol):
         if exp_res.status_code == 200:
             exp_data = exp_res.json().get("data", [])
             if exp_data:
-                # सर्व एक्सपायरी तारखा सॉर्ट करून पहिली (जवळची) तारीख निवडणे
                 expiries = sorted(list(set([item.get("expiry") for item in exp_data if item.get("expiry")])))
                 if expiries:
                     target_expiry = expiries[0]
                     
-        # जर एक्सपायरी भेटली नाही तर आजची तारीख किंवा डिफाल्ट वापरणे
         if not target_expiry:
             target_expiry = datetime.date.today().strftime("%Y-%m-%d")
             
-        # २. आता अचूक एक्सपायरी डेटसह ऑप्शन चेन कॉल करणे
         url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date={target_expiry}"
         res = requests.get(url, headers=headers, timeout=8)
         
         if res.status_code == 200:
             res_json = res.json()
             data = res_json.get("data", [])
-            
             if isinstance(data, dict):
                 data = list(data.values())
-                
             if data:
                 return data, "SUCCESS"
             else:
                 return None, f"API रेस्पॉन्स रिकामा आहे (Expiry: {target_expiry})"
-                
         elif res.status_code == 401:
             return None, "Unauthorized (401): टोकन एक्सपायर किंवा चुकीचे आहे"
         else:
             return None, f"API Error Code: {res.status_code} - {res.text}"
-            
     except Exception as e:
         return None, f"Exception: {str(e)}"
-
-
-
-
-def generate_fallback_option_chain(symbol):
-    spot = 24500 if symbol == "NIFTY" else 51000
-    step = 50 if symbol == "NIFTY" else 100
-    fallback_data = []
-    for i in range(-5, 6):
-        strike = spot + (i * step)
-        fallback_data.append({
-            "strike_price": strike,
-            "underlying_spot_price": spot,
-            "call_options": {"market_data": {"oi": 150000, "ltp": 120.5}},
-            "put_options": {"market_data": {"oi": 160000, "ltp": 115.0}}
-        })
-    return fallback_data
 
 # --- ६. साईडबार सेटिंग्ज ---
 st.sidebar.title("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
+
+# --- नवीन टाइमफ्रेम निवडण्याची सुविधा ---
+timeframe_option = st.sidebar.selectbox(
+    "चार्ट टाईमफ्रेम (Timeframe):",
+    ["1minute", "5minute", "15minute", "30minute", "day"],
+    index=2
+)
 
 secrets_token = ""
 if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
@@ -241,43 +224,56 @@ if token_input.strip():
         st.title(f"📈 Upstox Option Terminal ({symbol})")
         st.metric(label=f"{symbol} Spot Price", value=f"₹{underlying_price:,.2f}")
         
-        df_15m = fetch_candles(token_input, symbol, underlying_price)
+        # निवडलेल्या टाइमफ्रेमनुसार डेटा फेच करणे
+        df_candles = fetch_candles(token_input, symbol, underlying_price, interval=timeframe_option)
         
         st.markdown("---")
-        st.subheader(f"📊 {symbol} Live Candlestick & RSI Chart")
+        st.subheader(f"📊 {symbol} TradingView Style Chart ({timeframe_option})")
         
+        # --- ट्रेडिंगव्ह्यू स्टाईल चार्ट (राईट साईड प्राईस अ‍ॅक्सिस आणि स्क्रोलिंग सपोर्ट) ---
         fig = make_subplots(
-            rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.04,
+            rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.03,
             subplot_titles=(f"{symbol} Price Action & VWAP", "RSI (14) Indicator"),
-            row_heights=[0.7, 0.3]
+            row_heights=[0.75, 0.25]
         )
         
         fig.add_trace(go.Candlestick(
-            x=df_15m["timestamp"], open=df_15m["open"], high=df_15m["high"],
-            low=df_15m["low"], close=df_15m["close"], name="Price",
-            increasing_line_color="#00E676", decreasing_line_color="#FF1744"
+            x=df_candles["timestamp"], open=df_candles["open"], high=df_candles["high"],
+            low=df_candles["low"], close=df_candles["close"], name="Price",
+            increasing_line_color="#089981", decreasing_line_color="#F23645",
+            increasing_fillcolor="#089981", decreasing_fillcolor="#F23645"
         ), row=1, col=1)
         
         fig.add_trace(go.Scatter(
-            x=df_15m["timestamp"], y=df_15m["vwap"], mode="lines",
-            name="VWAP", line=dict(color="#FFD700", width=2)
+            x=df_candles["timestamp"], y=df_candles["vwap"], mode="lines",
+            name="VWAP", line=dict(color="#2962FF", width=2)
         ), row=1, col=1)
         
         fig.add_trace(go.Scatter(
-            x=df_15m["timestamp"], y=df_15m["rsi"], mode="lines",
-            name="RSI", line=dict(color="#2962FF", width=2)
+            x=df_candles["timestamp"], y=df_candles["rsi"], mode="lines",
+            name="RSI", line=dict(color="#FF9800", width=1.5)
         ), row=2, col=1)
         
-        fig.add_hline(y=70, line_dash="dash", line_color="#FF1744", row=2, col=1)
-        fig.add_hline(y=30, line_dash="dash", line_color="#00E676", row=2, col=1)
+        fig.add_hline(y=70, line_dash="dash", line_color="#F23645", row=2, col=1)
+        fig.add_hline(y=30, line_dash="dash", line_color="#089981", row=2, col=1)
         
+        # राईट साईडला प्राईस अ‍ॅक्सिस (yaxis side="right") आणि मागील डेटा स्क्रोल करण्यासाठी Rangeslider चालू करणे
         fig.update_layout(
-            template="plotly_dark", height=480, xaxis_rangeslider_visible=False,
-            paper_bgcolor="#131722", plot_bgcolor="#1e222d", margin=dict(l=10, r=10, t=30, b=10)
+            template="plotly_dark",
+            height=600,
+            xaxis_rangeslider_visible=True,  # मागील डेटा स्क्रोल/झूम करण्यासाठी
+            paper_bgcolor="#131722",
+            plot_bgcolor="#131722",
+            margin=dict(l=10, r=50, t=30, b=10), # राईट साईडला मोकळी जागा ठेवली जेणेकरून प्राईस क्लिअर दिसेल
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
+        
+        fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d")
+        fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", side="right") # प्राईस अचूक राईट अ‍ॅक्सिसवर सेट केली
+        
         st.plotly_chart(fig, use_container_width=True)
         
-        # --- डेटाबेस बेसलाइनवरून अचूक OI Change स्वतः कॅल्क्युलेट करणे ---
+        # --- डेटाबेस बेसलाइनवरून OI Change कॅल्क्युलेट करणे ---
         today_str = datetime.date.today().strftime("%Y-%m-%d")
         conn = sqlite3.connect(DB_PATH)
         cursor = conn.cursor()
@@ -297,7 +293,6 @@ if token_input.strip():
                 ce_ltp = float(ce_mkt.get("ltp") or 0.0)
                 pe_ltp = float(pe_mkt.get("ltp") or 0.0)
                 
-                # डेटाबेस मधून दिवसभरातली पहिली OI व्हॅल्यू तपासणे (Baseline)
                 cursor.execute(
                     "SELECT initial_ce_oi, initial_pe_oi FROM day_baseline_oi WHERE symbol=? AND strike=? AND trade_date=?",
                     (symbol, strike, today_str)
@@ -321,18 +316,18 @@ if token_input.strip():
                     )
                     conn.commit()
                 
-                # Change in OI स्वतः कॅल्क्युलेट करणे
                 ce_chg = ce_oi - init_ce
                 pe_chg = pe_oi - init_pe
                 diff = pe_chg - ce_chg
                 
                 dom = "🟢 Bulls" if diff > 0 else ("🔴 Bears" if diff < 0 else "⚪ Neutral")
+                strike_label = f"➡️ {strike} (ATM)" if strike == atm_strike else str(strike)
                 
                 chain_data.append({
                     "CE Chg OI": ce_chg,
                     "CE Total OI": ce_oi,
                     "CE LTP": ce_ltp,
-                    "Strike Price": strike,
+                    "Strike Price": strike_label,
                     "PE LTP": pe_ltp,
                     "PE Total OI": pe_oi,
                     "PE Chg OI": pe_chg,
@@ -342,14 +337,25 @@ if token_input.strip():
                 
         conn.close()
         
-        df = pd.DataFrame(chain_data).sort_values("Strike Price").reset_index(drop=True)
+        df = pd.DataFrame(chain_data)
         
         st.markdown("---")
         st.subheader("📋 Option Chain & Calculated Change in OI Table")
-        st.dataframe(
-            df.style.highlight_max(axis=0, color="rgba(0, 230, 118, 0.2)"),
-            use_container_width=True,
-        )
+        
+        def style_option_chain(val):
+            color = ""
+            if isinstance(val, (int, float)):
+                if val > 0:
+                    color = "color: #089981; font-weight: bold; font-size: 16px;"
+                elif val < 0:
+                    color = "color: #F23645; font-weight: bold; font-size: 16px;"
+            return color
+
+        styled_df = df.style.applymap(style_option_chain, subset=["CE Chg OI", "PE Chg OI", "Net Diff"]) \
+                            .set_properties(**{'font-size': '16px', 'font-weight': 'bold'})
+        
+        st.dataframe(styled_df, use_container_width=True, height=500)
+        
     else:
         st.error(f"❌ Upstox API Error: {status_msg}")
 
