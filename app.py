@@ -237,15 +237,16 @@ if token_input.strip():
         
         
         
-       # --- ट्रेडिंगव्ह्यू स्टाईल चार्ट (परफेक्ट लेआउट आणि कलर्स) ---
+       # --- ट्रेडिंगव्यू प्रो-चार्ट स्ट्रक्चर (Price Action, Volume & RSI) ---
         fig = make_subplots(
-            rows=2, cols=1, 
+            rows=3, cols=1, 
             shared_xaxes=True, 
-            vertical_spacing=0.03, 
-            subplot_titles=(f"{symbol} Price Action & VWAP", "RSI (14) Indicator"), 
-            row_heights=[0.75, 0.25]
+            vertical_spacing=0.02, 
+            subplot_titles=(f"{symbol} Price Action & VWAP", "Volume", "RSI (14)"), 
+            row_heights=[0.60, 0.15, 0.25]
         )
         
+        # १. कॅन्डलस्टिक (TradingView Standard Colors: Green & Red)
         fig.add_trace(go.Candlestick(
             x=df_candles["timestamp"], 
             open=df_candles["open"], 
@@ -259,6 +260,7 @@ if token_input.strip():
             decreasing_fillcolor="#F23645"
         ), row=1, col=1)
         
+        # २. VWAP लाइन
         fig.add_trace(go.Scatter(
             x=df_candles["timestamp"], 
             y=df_candles["vwap"], 
@@ -267,29 +269,43 @@ if token_input.strip():
             line=dict(color="#2962FF", width=2)
         ), row=1, col=1)
         
+        # ३. वॉल्यूम बार्स (Row 2)
+        colors = ['#089981' if cl >= op else '#F23645' for cl, op in zip(df_candles["close"], df_candles["open"])]
+        fig.add_trace(go.Bar(
+            x=df_candles["timestamp"], 
+            y=df_candles["volume"], 
+            name="Volume", 
+            marker_color=colors,
+            opacity=0.8
+        ), row=2, col=1)
+        
+        # ४. RSI इंडिकेटर (Row 3)
         fig.add_trace(go.Scatter(
             x=df_candles["timestamp"], 
             y=df_candles["rsi"], 
             mode="lines", 
             name="RSI", 
-            line=dict(color="#FF9800", width=1.5)
-        ), row=2, col=1)
+            line=dict(color="#7e57c2", width=1.8)
+        ), row=3, col=1)
         
-        fig.add_hline(y=70, line_dash="dash", line_color="#F23645", row=2, col=1)
-        fig.add_hline(y=30, line_dash="dash", line_color="#089981", row=2, col=1)
+        # RSI ओव्हरबॉट / ओव्हरसोल्ड रेषा (70/30)
+        fig.add_hline(y=70, line_dash="dash", line_color="#F23645", row=3, col=1)
+        fig.add_hline(y=30, line_dash="dash", line_color="#089981", row=3, col=1)
         
+        # ५. ट्रेडिंगव्यू डार्क थीम लेआउट आणि ग्रिड सेटिंग्स
         fig.update_layout(
             template="plotly_dark", 
-            height=600, 
-            xaxis_rangeslider_visible=True,  
+            height=750, 
+            xaxis_rangeslider_visible=False,  
             paper_bgcolor="#131722", 
             plot_bgcolor="#131722", 
             margin=dict(l=10, r=50, t=30, b=10),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
         
-        fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d")
-        fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", side="right")
+        # ग्रिड लाईन्स आणि अ‍ॅक्सिस स्टाईल
+        fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", zeroline=False)
+        fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", side="right", zeroline=False)
         
         st.plotly_chart(fig, use_container_width=True)
         
