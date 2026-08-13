@@ -107,58 +107,43 @@ def calculate_rsi(df, period=14):
 
 # --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE ---
 # --- ४. FETCH HISTORICAL / MULTI-YEAR CANDLES ENGINE (SQLite Cached) ---
+# --- अचूक लाईव्ह कॅन्डल फेचिंग इंजिन (Error Proof) ---
 def fetch_candles(access_token, symbol, current_spot, interval="15minute"):
-    instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
-    
-    # आधी डेटाबेसमध्ये डेटा उपलब्ध आहे का ते तपासा (मागील ३ वर्षे म्हणजेच १०९५ दिवस)
-    db_df = load_candles_from_db(symbol, interval)
-    
-    # जर डेटाबेस रिकामा असेल किंवा आजचा ताजा डेटा नसेल तरच API वरून ३ वर्षांचा डेटा फेच करा
-    today_str = datetime.date.today().strftime("%Y-%m-%d")
-    needs_fetch = True
-    
-    if not db_df.empty:
-        db_df["timestamp"] = pd.to_datetime(db_df["timestamp"])
-        max_db_date = db_df["timestamp"].max().strftime("%Y-%m-%d")
-        # जर डेटाबेसमध्ये आजचाच किंवा कालचा डेटा असेल, तर API कॉल करायची गरज नाही (फास्ट लोडिंग)
-        if max_db_date >= (datetime.date.today() - datetime.timedelta(days=1)).strftime("%Y-%m-%d"):
-            needs_fetch = False
-
-    if needs_fetch:
-        to_date = today_str
-        from_date = (datetime.date.today() - datetime.timedelta(days=1095)).strftime("%Y-%m-%d") # ३ वर्षांचा डेटा
+    try:
+        instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
+        to_date = datetime.date.today().strftime("%Y-%m-%d")
+        from_date = (datetime.date.today() - datetime.timedelta(days=30)).strftime("%Y-%m-%d")
         
         url = f"https://api.upstox.com/v2/historical-candle/{requests.utils.quote(instrument_key)}/{interval}/{to_date}/{from_date}"
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
         
-        try:
-            res = requests.get(url, headers=headers, timeout=15)
-            if res.status_code == 200:
-                data = res.json().get("data", {}).get("candles", [])
-                if data:
-                    api_df = pd.DataFrame(data, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
-                    api_df["timestamp"] = pd.to_datetime(api_df["timestamp"])
-                    api_df = api_df.sort_values("timestamp").reset_index(drop=True)
-                    
-                    # डेटा थेट SQLite मध्ये सेव्ह करा
-                    save_candles_to_db(symbol, interval, api_df)
-                    db_df = load_candles_from_db(symbol, interval)
-        except Exception:
-            pass
+        df_candles = pd.DataFrame()
+        res = requests.get(url, headers=headers, timeout=10)
+        
+        if res.status_code == 200:
+            res_json = res.json()
+            candles = res_json.get("data", {}).get("candles", [])
+            if candles:
+                df_candles = pd.DataFrame(candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
+                df_candles["timestamp"] = pd.to_datetime(df_candles["timestamp"])
+                df_candles = df_candles.sort_values("timestamp").reset_index(drop=True)
+                
+                for col in ["open", "high", "low", "close", "volume", "oi"]:
+                    df_candles[col] = pd.to_numeric(df_candles[col], errors="coerce")
+        else:
+            st.warning(f"⚠️ अपस्टॉक्स API एरर (Status Code: {res.status_code})")
 
-    # जर तरीही डेटा मिळाला नाही तर डमी डेटाऐवजी सुरक्षित खाली फ्रेम ठेवा
-    if db_df.empty:
-        db_df = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
-    else:
-        db_df = db_df.sort_values("timestamp").reset_index(drop=True)
-        db_df["rsi"] = calculate_rsi(db_df)
-# सुरक्षा तपासणी (Safety Check)
-    if db_df.empty or "rsi" not in db_df.columns:
-        db_df = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
-    
-   
-    return db_df
+        if df_candles.empty:
+            df_candles = pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
+        else:
+            df_candles["rsi"] = calculate_rsi(df_candles)
 
+        return df_candles
+
+    except Exception as e:
+        # एरर आला तरी ॲप क्रश होणार नाही, फक्त वॉर्निंग दिसेल
+        st.error(f"⚠️ डेटा फेच करताना एरर आला: {str(e)}")
+        return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi", "rsi"])
 
 
 
