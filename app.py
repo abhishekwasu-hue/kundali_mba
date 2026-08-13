@@ -252,9 +252,11 @@ if token_input.strip():
         df_candles["ema20"] = df_candles["close"].ewm(span=20, adjust=False).mean()
         df_candles["ema50"] = df_candles["close"].ewm(span=50, adjust=False).mean()
 
-        # व्हॉल्यूम बार्सचा रंग कँडल दिशेनुसार
+        # व्हॉल्यूम बार्सचा रंग कँडल दिशेनुसार (rgba वापरलं, 8-digit hex plotly मध्ये चालत नाही)
         vol_colors = np.where(
-            df_candles["close"] >= df_candles["open"], "#08998166", "#F2364566"
+            df_candles["close"] >= df_candles["open"],
+            "rgba(8,153,129,0.5)",
+            "rgba(242,54,69,0.5)",
         )
 
         fig = make_subplots(
@@ -327,8 +329,8 @@ if token_input.strip():
         # RSI ओव्हरबॉट/ओव्हरसोल्ड झोन शेडिंग + रेषा
         fig.add_hrect(y0=70, y1=100, line_width=0, fillcolor="#F23645", opacity=0.06, row=3, col=1)
         fig.add_hrect(y0=0, y1=30, line_width=0, fillcolor="#089981", opacity=0.06, row=3, col=1)
-        fig.add_hline(y=70, line_dash="dash", line_color="#F2364580", line_width=1, row=3, col=1)
-        fig.add_hline(y=30, line_dash="dash", line_color="#08998180", line_width=1, row=3, col=1)
+        fig.add_hline(y=70, line_dash="dash", line_color="rgba(242,54,69,0.5)", line_width=1, row=3, col=1)
+        fig.add_hline(y=30, line_dash="dash", line_color="rgba(8,153,129,0.5)", line_width=1, row=3, col=1)
         fig.add_hline(y=50, line_dash="dot", line_color="#4b5563", line_width=1, row=3, col=1)
         fig.update_yaxes(range=[0, 100], row=3, col=1)
 
