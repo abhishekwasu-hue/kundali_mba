@@ -154,26 +154,38 @@ def fetch_candles(access_token, symbol, current_spot):
 # --- ५. FETCH OPTION CHAIN ---
 def fetch_upstox_option_chain(access_token, symbol):
     instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
-    headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
+    headers = {
+        "Accept": "application/json",
+        "Authorization": f"Bearer {access_token.strip()}"
+    }
     
     try:
         url = f"https://api.upstox.com/v2/option/chain?instrument_key={requests.utils.quote(instrument_key)}&expiry_date=current_week"
         res = requests.get(url, headers=headers, timeout=8)
+        
         if res.status_code == 200:
             res_json = res.json()
             data = res_json.get("data", [])
+            
+            # Upstox V2 मध्ये डेटा अनेकदा dictionary किंवा list स्वरूपात असतो
             if isinstance(data, dict):
                 data = list(data.values())
+                
             if data:
                 return data, "SUCCESS"
             else:
-                return generate_fallback_option_chain(symbol), "SUCCESS"
+                return None, "API रेस्पॉन्स रिकामा (Empty Data) आहे"
+                
         elif res.status_code == 401:
             return None, "Unauthorized (401): टोकन एक्सपायर किंवा चुकीचे आहे"
         else:
-            return generate_fallback_option_chain(symbol), f"API Error Code: {res.status_code}"
+            return None, f"API Error Code: {res.status_code}"
+            
     except Exception as e:
-        return generate_fallback_option_chain(symbol), f"Exception: {str(e)}"
+        return None, f"Exception: {str(e)}"
+
+
+
 
 def generate_fallback_option_chain(symbol):
     spot = 24500 if symbol == "NIFTY" else 51000
