@@ -283,7 +283,7 @@ if token_input.strip():
             paper_bgcolor="#131722", 
             plot_bgcolor="#131722", 
             margin=dict(l=10, r=50, t=30, b=10),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
+            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
             dragmode="zoom",
         )
         
