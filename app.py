@@ -220,6 +220,9 @@ symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY"
 # --- नवीन टाइमफ्रेम निवडण्याची सुविधा ---
 timeframe_option = st.sidebar.selectbox("चार्ट टाईमफ्रेम (Timeframe):", ["1minute", "30minute", "day"], index=1)
 
+# --- चार्ट टाईप निवडण्याची सुविधा (Candlestick / Line) ---
+chart_type = st.sidebar.radio("चार्ट टाईप:", ["Candlestick", "Line"], index=0, horizontal=True)
+
 
 secrets_token = ""
 if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
@@ -267,20 +270,31 @@ if token_input.strip():
             specs=[[{"secondary_y": False}], [{"secondary_y": False}], [{"secondary_y": False}]],
         )
 
-        # १. कॅन्डलस्टिक
-        fig.add_trace(go.Candlestick(
-            x=df_candles["timestamp"],
-            open=df_candles["open"],
-            high=df_candles["high"],
-            low=df_candles["low"],
-            close=df_candles["close"],
-            name=symbol,
-            increasing_line_color="#089981",
-            decreasing_line_color="#F23645",
-            increasing_fillcolor="#089981",
-            decreasing_fillcolor="#F23645",
-            line_width=1,
-        ), row=1, col=1)
+        # १. मुख्य प्राईस ट्रेस — Candlestick किंवा Line (युजरच्या निवडीनुसार)
+        if chart_type == "Candlestick":
+            fig.add_trace(go.Candlestick(
+                x=df_candles["timestamp"],
+                open=df_candles["open"],
+                high=df_candles["high"],
+                low=df_candles["low"],
+                close=df_candles["close"],
+                name=symbol,
+                increasing_line_color="#089981",
+                decreasing_line_color="#F23645",
+                increasing_fillcolor="#089981",
+                decreasing_fillcolor="#F23645",
+                line_width=1,
+            ), row=1, col=1)
+        else:
+            fig.add_trace(go.Scatter(
+                x=df_candles["timestamp"],
+                y=df_candles["close"],
+                mode="lines",
+                name=symbol,
+                line=dict(color="#2962FF", width=1.8),
+                fill="tozeroy",
+                fillcolor="rgba(41,98,255,0.08)",
+            ), row=1, col=1)
 
         # EMA रेषा
         fig.add_trace(go.Scatter(
@@ -350,6 +364,7 @@ if token_input.strip():
             dragmode="pan",
             hovermode="x unified",
             hoverlabel=dict(bgcolor="#1e222d", font_size=12, font_family="Trebuchet MS"),
+            uirevision="keep_zoom",
             annotations=[dict(
                 text=f"{symbol} · {timeframe_option}",
                 xref="paper", yref="paper",
@@ -358,6 +373,13 @@ if token_input.strip():
                 xanchor="left",
             )],
         )
+
+        # --- नॉन-ट्रेडिंग गॅप्स (वीकएंड + मार्केट बंद तास) अक्षातून काढणे ---
+        # हेच स्क्रोल/झूम अडखळण्याचं मुख्य कारण असतं — गॅप्समुळे कँडल्स एका कोपऱ्यात दाटतात
+        rangebreaks = [dict(bounds=["sat", "mon"])]  # शनिवार-रविवार वगळणे
+        if timeframe_option != "day":
+            # बाजार बंद तास वगळणे (संध्या. ३:३० नंतर ते सकाळी ९:१५ आधी)
+            rangebreaks.append(dict(bounds=[15.5, 9.25], pattern="hour"))
 
         # क्रॉसहेअर + ग्रिड सर्व rows साठी
         fig.update_xaxes(
@@ -373,6 +395,7 @@ if token_input.strip():
             spikecolor="#758696",
             spikethickness=1,
             spikedash="solid",
+            rangebreaks=rangebreaks,
         )
         fig.update_yaxes(
             showgrid=True,
@@ -391,6 +414,14 @@ if token_input.strip():
         # व्हॉल्यूम आणि RSI axes ना कमी दशांश स्थळे
         fig.update_yaxes(tickformat=",.0f", row=2, col=1)
         fig.update_yaxes(tickformat=",.0f", row=3, col=1)
+
+        # --- डीफॉल्ट झूम: सुरुवातीला अलीकडचेच candles दिसावेत (नाहीतर ९० दिवसांचा डेटा दाटीवाटीने दिसतो) ---
+        if not df_candles.empty:
+            visible_candles = {"1minute": 150, "30minute": 120, "day": 90}.get(timeframe_option, 120)
+            if len(df_candles) > visible_candles:
+                start_view = df_candles["timestamp"].iloc[-visible_candles]
+                end_view = df_candles["timestamp"].iloc[-1]
+                fig.update_xaxes(range=[start_view, end_view])
 
         # X-axis फक्त सर्वात खालच्या subplot वर लेबल दाखवा
         fig.update_xaxes(showticklabels=False, row=1, col=1)
