@@ -230,48 +230,73 @@ if token_input.strip():
         st.markdown("---")
         st.subheader(f"📊 {symbol} TradingView Style Chart ({timeframe_option})")
         
-        # --- ट्रेडिंगव्ह्यू स्टाईल चार्ट (राईट साईड प्राईस अ‍ॅक्सिस आणि स्क्रोलिंग सपोर्ट) ---
+       
+        
+        
+        
+        
+        
+        
+       # --- ट्रेडिंगव्ह्यू स्टाईल चार्ट (परफेक्ट लेआउट आणि कलर्स) ---
         fig = make_subplots(
-            rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.03,
-            subplot_titles=(f"{symbol} Price Action & VWAP", "RSI (14) Indicator"),
+            rows=2, cols=1, 
+            shared_xaxes=True, 
+            vertical_spacing=0.03, 
+            subplot_titles=(f"{symbol} Price Action & VWAP", "RSI (14) Indicator"), 
             row_heights=[0.75, 0.25]
         )
         
         fig.add_trace(go.Candlestick(
-            x=df_candles["timestamp"], open=df_candles["open"], high=df_candles["high"],
-            low=df_candles["low"], close=df_candles["close"], name="Price",
-            increasing_line_color="#089981", decreasing_line_color="#F23645",
-            increasing_fillcolor="#089981", decreasing_fillcolor="#F23645"
+            x=df_candles["timestamp"], 
+            open=df_candles["open"], 
+            high=df_candles["high"], 
+            low=df_candles["low"], 
+            close=df_candles["close"], 
+            name="Price", 
+            increasing_line_color="#089981", 
+            decreasing_line_color="#F23645", 
+            increasing_fillcolor="#089981", 
+            decreasing_fillcolor="#F23645"
         ), row=1, col=1)
         
         fig.add_trace(go.Scatter(
-            x=df_candles["timestamp"], y=df_candles["vwap"], mode="lines",
-            name="VWAP", line=dict(color="#2962FF", width=2)
+            x=df_candles["timestamp"], 
+            y=df_candles["vwap"], 
+            mode="lines", 
+            name="VWAP", 
+            line=dict(color="#2962FF", width=2)
         ), row=1, col=1)
         
         fig.add_trace(go.Scatter(
-            x=df_candles["timestamp"], y=df_candles["rsi"], mode="lines",
-            name="RSI", line=dict(color="#FF9800", width=1.5)
+            x=df_candles["timestamp"], 
+            y=df_candles["rsi"], 
+            mode="lines", 
+            name="RSI", 
+            line=dict(color="#FF9800", width=1.5)
         ), row=2, col=1)
         
         fig.add_hline(y=70, line_dash="dash", line_color="#F23645", row=2, col=1)
         fig.add_hline(y=30, line_dash="dash", line_color="#089981", row=2, col=1)
         
-        # राईट साईडला प्राईस अ‍ॅक्सिस (yaxis side="right") आणि मागील डेटा स्क्रोल करण्यासाठी Rangeslider चालू करणे
         fig.update_layout(
-            template="plotly_dark",
-            height=600,
-            xaxis_rangeslider_visible=True,  # मागील डेटा स्क्रोल/झूम करण्यासाठी
-            paper_bgcolor="#131722",
-            plot_bgcolor="#131722",
-            margin=dict(l=10, r=50, t=30, b=10), # राईट साईडला मोकळी जागा ठेवली जेणेकरून प्राईस क्लिअर दिसेल
+            template="plotly_dark", 
+            height=600, 
+            xaxis_rangeslider_visible=True,  
+            paper_bgcolor="#131722", 
+            plot_bgcolor="#131722", 
+            margin=dict(l=10, r=50, t=30, b=10),
             legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1)
         )
         
         fig.update_xaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d")
-        fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", side="right") # प्राईस अचूक राईट अ‍ॅक्सिसवर सेट केली
+        fig.update_yaxes(showgrid=True, gridwidth=1, gridcolor="#1e222d", side="right")
         
         st.plotly_chart(fig, use_container_width=True)
+        
+       
+        
+        
+        
         
         # --- डेटाबेस बेसलाइनवरून OI Change कॅल्क्युलेट करणे ---
         today_str = datetime.date.today().strftime("%Y-%m-%d")
