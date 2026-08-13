@@ -337,7 +337,7 @@ if token_input.strip():
                 
         conn.close()
         
-        df = pd.DataFrame(chain_data)
+       df = pd.DataFrame(chain_data)
         
         st.markdown("---")
         st.subheader("📋 Option Chain & Calculated Change in OI Table")
@@ -351,7 +351,7 @@ if token_input.strip():
                     color = "color: #F23645; font-weight: bold; font-size: 16px;"
             return color
 
-       styled_df = df.style.map(style_option_chain, subset=["CE Chg OI", "PE Chg OI", "Net Diff"]) \
+        styled_df = df.style.map(style_option_chain, subset=["CE Chg OI", "PE Chg OI", "Net Diff"]) \
                             .set_properties(**{'font-size': '16px', 'font-weight': 'bold'})
         
         st.dataframe(styled_df, use_container_width=True, height=500)
