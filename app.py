@@ -245,80 +245,162 @@ if token_input.strip():
         
         st.markdown("---")
         st.subheader(f"📊 {symbol} TradingView Style Chart ({timeframe_option})")
-        
-       
-        
-        
-        
-        
-        
-        
-       # --- ट्रेडिंगव्यू प्रो-चार्ट स्ट्रक्चर (Price Action, Volume & RSI) ---
-       # --- ट्रेडिंगव्यू प्रो-चार्ट (फक्त Price, Volume आणि RSI - VWAP वगळले) ---
-        fig = make_subplots(
-            rows=2, cols=1, 
-            shared_xaxes=True, 
-            vertical_spacing=0.03, 
-            subplot_titles=(f"{symbol} Price Action", "RSI (14)"), 
-            row_heights=[0.70, 0.30]
+
+        # --- ट्रेडिंगव्यू प्रो-चार्ट (Price + MA, Volume, RSI) ---
+
+        # मूव्हिंग अॅव्हरेजेस (TradingView वर नेहमी दिसतात तशा)
+        df_candles["ema20"] = df_candles["close"].ewm(span=20, adjust=False).mean()
+        df_candles["ema50"] = df_candles["close"].ewm(span=50, adjust=False).mean()
+
+        # व्हॉल्यूम बार्सचा रंग कँडल दिशेनुसार
+        vol_colors = np.where(
+            df_candles["close"] >= df_candles["open"], "#08998166", "#F2364566"
         )
-        
+
+        fig = make_subplots(
+            rows=3, cols=1,
+            shared_xaxes=True,
+            vertical_spacing=0.02,
+            row_heights=[0.62, 0.16, 0.22],
+            specs=[[{"secondary_y": False}], [{"secondary_y": False}], [{"secondary_y": False}]],
+        )
+
         # १. कॅन्डलस्टिक
         fig.add_trace(go.Candlestick(
-            x=df_candles["timestamp"], 
-            open=df_candles["open"], 
-            high=df_candles["high"], 
-            low=df_candles["low"], 
-            close=df_candles["close"], 
-            name="Price", 
-            increasing_line_color="#089981", 
-            decreasing_line_color="#F23645", 
-            increasing_fillcolor="#089981", 
-            decreasing_fillcolor="#F23645"
+            x=df_candles["timestamp"],
+            open=df_candles["open"],
+            high=df_candles["high"],
+            low=df_candles["low"],
+            close=df_candles["close"],
+            name=symbol,
+            increasing_line_color="#089981",
+            decreasing_line_color="#F23645",
+            increasing_fillcolor="#089981",
+            decreasing_fillcolor="#F23645",
+            line_width=1,
         ), row=1, col=1)
-        
-        # २. RSI इंडिकेटर (Row 2)
+
+        # EMA रेषा
         fig.add_trace(go.Scatter(
-            x=df_candles["timestamp"], 
-            y=df_candles["rsi"], 
-            mode="lines", 
-            name="RSI", 
-            line=dict(color="#7e57c2", width=1.8)
+            x=df_candles["timestamp"], y=df_candles["ema20"],
+            mode="lines", name="EMA 20",
+            line=dict(color="#2962FF", width=1.3),
+        ), row=1, col=1)
+        fig.add_trace(go.Scatter(
+            x=df_candles["timestamp"], y=df_candles["ema50"],
+            mode="lines", name="EMA 50",
+            line=dict(color="#FF6D00", width=1.3),
+        ), row=1, col=1)
+
+        # शेवटच्या क्लोजची डॉटेड लाईन (TradingView प्राईस लाईन)
+        if not df_candles.empty:
+            last_close = df_candles["close"].iloc[-1]
+            last_color = "#089981" if last_close >= df_candles["open"].iloc[-1] else "#F23645"
+            fig.add_hline(
+                y=last_close, line_dash="dot", line_color=last_color, line_width=1,
+                row=1, col=1,
+                annotation_text=f"{last_close:,.2f}",
+                annotation_position="right",
+                annotation_font_color="#131722",
+                annotation_font_size=12,
+                annotation_bgcolor=last_color,
+            )
+
+        # २. व्हॉल्यूम (Row 2)
+        fig.add_trace(go.Bar(
+            x=df_candles["timestamp"],
+            y=df_candles["volume"],
+            name="Volume",
+            marker_color=vol_colors,
+            marker_line_width=0,
         ), row=2, col=1)
-        
-        # RSI रेषा (70/30)
-        fig.add_hline(y=70, line_dash="dash", line_color="#F23645", row=2, col=1)
-        fig.add_hline(y=30, line_dash="dash", line_color="#089981", row=2, col=1)
-        
+
+        # ३. RSI इंडिकेटर (Row 3)
+        fig.add_trace(go.Scatter(
+            x=df_candles["timestamp"],
+            y=df_candles["rsi"],
+            mode="lines",
+            name="RSI (14)",
+            line=dict(color="#7e57c2", width=1.6),
+        ), row=3, col=1)
+
+        # RSI ओव्हरबॉट/ओव्हरसोल्ड झोन शेडिंग + रेषा
+        fig.add_hrect(y0=70, y1=100, line_width=0, fillcolor="#F23645", opacity=0.06, row=3, col=1)
+        fig.add_hrect(y0=0, y1=30, line_width=0, fillcolor="#089981", opacity=0.06, row=3, col=1)
+        fig.add_hline(y=70, line_dash="dash", line_color="#F2364580", line_width=1, row=3, col=1)
+        fig.add_hline(y=30, line_dash="dash", line_color="#08998180", line_width=1, row=3, col=1)
+        fig.add_hline(y=50, line_dash="dot", line_color="#4b5563", line_width=1, row=3, col=1)
+        fig.update_yaxes(range=[0, 100], row=3, col=1)
+
+        # --- संपूर्ण TradingView-style लेआउट ---
         fig.update_layout(
-            template="plotly_dark", 
-            height=700, 
-            xaxis_rangeslider_visible=False,  
-            paper_bgcolor="#131722", 
-            plot_bgcolor="#131722", 
-            margin=dict(l=10, r=50, t=30, b=10),
-            legend=dict(orientation="h", yanchor="bottom", y=1.02, xanchor="right", x=1),
-            dragmode="zoom",
+            template="plotly_dark",
+            height=800,
+            xaxis_rangeslider_visible=False,
+            paper_bgcolor="#131722",
+            plot_bgcolor="#131722",
+            font=dict(family="Trebuchet MS, Arial, sans-serif", color="#d1d4dc", size=12),
+            margin=dict(l=10, r=60, t=40, b=10),
+            legend=dict(
+                orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0,
+                bgcolor="rgba(0,0,0,0)", font=dict(size=11),
+            ),
+            dragmode="pan",
+            hovermode="x unified",
+            hoverlabel=dict(bgcolor="#1e222d", font_size=12, font_family="Trebuchet MS"),
+            annotations=[dict(
+                text=f"{symbol} · {timeframe_option}",
+                xref="paper", yref="paper",
+                x=0.01, y=0.985, showarrow=False,
+                font=dict(size=26, color="#2a2e3d"),
+                xanchor="left",
+            )],
         )
-        
+
+        # क्रॉसहेअर + ग्रिड सर्व rows साठी
         fig.update_xaxes(
-            showgrid=True, 
-            gridwidth=1, 
-            gridcolor="#1e222d", 
+            showgrid=True,
+            gridwidth=1,
+            gridcolor="#1e222d",
             zeroline=False,
             rangeslider=dict(visible=False),
-            fixedrange=False
-         )
-        fig.update_yaxes(
-            showgrid=True, 
-            gridwidth=1, 
-            gridcolor="#1e222d", 
-            side="right", 
-            zeroline=False,
-            fixedrange=False
+            fixedrange=False,
+            showspikes=True,
+            spikemode="across",
+            spikesnap="cursor",
+            spikecolor="#758696",
+            spikethickness=1,
+            spikedash="solid",
         )
-        
-        st.plotly_chart(fig, use_container_width=True)
+        fig.update_yaxes(
+            showgrid=True,
+            gridwidth=1,
+            gridcolor="#1e222d",
+            side="right",
+            zeroline=False,
+            fixedrange=False,
+            showspikes=True,
+            spikemode="across",
+            spikesnap="cursor",
+            spikecolor="#758696",
+            spikethickness=1,
+            tickformat=",.2f",
+        )
+        # व्हॉल्यूम आणि RSI axes ना कमी दशांश स्थळे
+        fig.update_yaxes(tickformat=",.0f", row=2, col=1)
+        fig.update_yaxes(tickformat=",.0f", row=3, col=1)
+
+        # X-axis फक्त सर्वात खालच्या subplot वर लेबल दाखवा
+        fig.update_xaxes(showticklabels=False, row=1, col=1)
+        fig.update_xaxes(showticklabels=False, row=2, col=1)
+        fig.update_xaxes(showticklabels=True, row=3, col=1)
+
+        config = {
+            "scrollZoom": True,
+            "displaylogo": False,
+            "modeBarButtonsToRemove": ["lasso2d", "select2d"],
+        }
+        st.plotly_chart(fig, use_container_width=True, config=config)
         
        
         
