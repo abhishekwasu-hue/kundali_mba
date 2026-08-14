@@ -908,7 +908,7 @@ def generate_market_analysis_report(
             <tr><td>RSI-14 (15M)</td><td>{last_rsi:.1f}</td></tr>
             <tr><td>Break Detection</td><td>{'✅ ब्रेक झाली' if broke else '❌ नाही'} {f"(level: {broken_level:,.2f})" if broken_level else ""}</td></tr>
             <tr><td>Pullback / Retest</td><td>{'✅' if pulled_back else '❌'} / {'✅' if retested else '❌'}</td></tr>
-            <tr><td>RSI Momentum</td><td>{'✅ जुळते' if rsi_check['momentum_ok'] else '❌ जुळत नाही'} (RSI: {rsi_check['rsi']:.1f})</td></tr>
+            <tr><td>RSI Momentum</td><td>{'✅ जुळते' if rsi_check['momentum_ok'] else '❌ जुळत नाही'} (RSI: {f"{rsi_check['rsi']:.1f}" if rsi_check['rsi'] is not None else '—'})</td></tr>
             <tr><td>RSI Divergence</td><td>{rsi_check['divergence']}</td></tr>
             <tr><td>5M Confirmation</td><td>{'✅' if confirmed_5m else '❌'}</td></tr>
             <tr><td>Supply/Demand Zone</td><td>{zone if zone else '—'}</td></tr>
@@ -1319,9 +1319,9 @@ if token_input.strip():
             st.info("Direction Engine साठी पुरेसा 1H / 15M डेटा अजून उपलब्ध नाही (मार्केट सुरू झाल्यावर किंवा काही मिनिटांनी पुन्हा तपासा).")
 
         st.caption(
-            "पुढील पाईपलाईन स्टेजेस (Market Structure, Break/Pullback/Retest, RSI Divergence, "
-            "5M Confirmation, Supply/Demand Zone, India VIX Filter, Strategy Selection, PoP/Hedge/Risk, "
-            "Position Sizing, Final A1 Signal) पुढच्या बिल्डमध्ये टप्प्याटप्प्याने जोडले जातील — 🔜 Coming next."
+            "पुढील पाईपलाईन स्टेजेस (Market Structure, Break/Pullback/Retest, RSI Divergence, 5M Confirmation, "
+            "Supply/Demand Zone, India VIX Filter, Strategy Selection, PoP/Hedge/Risk, Position Sizing, Final A1 Signal) "
+            "खाली 'A1 Signal Engine — पूर्ण पाईपलाईन' या सेक्शनमध्ये दाखवले आहेत."
         )
 
         # --- डेटाबेस बेसलाइनवरून OI Change कॅल्क्युलेट करणे ---
