@@ -1,4 +1,6 @@
 import datetime
+import io
+import json
 import os
 import sqlite3
 import time
@@ -161,6 +163,13 @@ def init_sqlite_db():
             long_order_id TEXT
         )
     """)
+    # legs_json / strikes_summary — Iron Condor/Butterfly सारख्या N-leg स्ट्रॅटेजीजसाठी लागणारे नवीन कॉलम्स.
+    # आधीपासून अस्तित्वात असलेल्या DB फाईलवरही सुरक्षितपणे चालण्यासाठी ALTER TABLE + try/except वापरले आहे.
+    for col_def in ["legs_json TEXT", "strikes_summary TEXT"]:
+        try:
+            cursor.execute(f"ALTER TABLE live_trades ADD COLUMN {col_def}")
+        except sqlite3.OperationalError:
+            pass  # कॉलम आधीच अस्तित्वात आहे
     conn.commit()
     conn.close()
 
@@ -456,6 +465,174 @@ def detect_break(df, structure_info, direction):
     return False, None
 
 
+def detect_any_break(df, structure_info):
+    """कोणत्याही दिशेने (वर किंवा खाली) स्ट्रक्चर ब्रेक झाली आहे का — Sideways पुष्टीकरणासाठी दोन्ही बाजू तपासणे."""
+    if df.empty or structure_info["structure"] == "INSUFFICIENT_DATA":
+        return False, False
+    last_close = df["close"].iloc[-1]
+    broke_up = structure_info.get("last_swing_high") is not None and last_close > structure_info["last_swing_high"]
+    broke_down = structure_info.get("last_swing_low") is not None and last_close < structure_info["last_swing_low"]
+    return broke_up, broke_down
+
+
+def compute_range_compression(df, lookback=20):
+    """शेवटच्या N कँडल्समधील (उच्च−नीच) रेंज स्पॉट किंमतीच्या % मध्ये — Sideways किती 'घट्ट' आहे हे मोजण्यासाठी."""
+    if df.empty or len(df) < 3:
+        return None
+    recent = df.tail(lookback)
+    spot = recent["close"].iloc[-1]
+    if spot <= 0:
+        return None
+    range_pct = (recent["high"].max() - recent["low"].min()) / spot * 100
+    return round(range_pct, 3)
+
+
+def classify_sideways(df_15m, structure_15m, rsi_check, india_vix, vix_max_threshold,
+                       tight_range_pct=0.6, max_range_pct=1.5, rsi_low=40, rsi_high=60):
+    """
+    मार्केट खरोखरच Sideways (range-bound) आहे का हे ५ अटींनी तपासणे, आणि तसे असल्यास
+    Iron Butterfly (खूप घट्ट रेंज) की Iron Condor (सैलसर रेंज) योग्य ते ठरवणे.
+    """
+    broke_up, broke_down = detect_any_break(df_15m, structure_15m)
+    range_pct = compute_range_compression(df_15m)
+    rsi_val = rsi_check.get("rsi")
+
+    structure_ok = structure_15m["structure"] == "MIXED/RANGING"
+    rsi_ok = (rsi_val is not None) and (rsi_low <= rsi_val <= rsi_high)
+    no_break = (not broke_up) and (not broke_down)
+    range_ok = (range_pct is not None) and (range_pct <= max_range_pct)
+    vix_ok = (india_vix is not None) and (india_vix <= vix_max_threshold)
+
+    is_sideways = structure_ok and rsi_ok and no_break and range_ok and vix_ok
+
+    if not is_sideways:
+        strategy_type = None
+    elif range_pct is not None and range_pct <= tight_range_pct:
+        strategy_type = "IRON_BUTTERFLY"
+    else:
+        strategy_type = "IRON_CONDOR"
+
+    return {
+        "is_sideways": is_sideways, "strategy_type": strategy_type, "range_pct": range_pct,
+        "structure_ok": structure_ok, "rsi_ok": rsi_ok, "no_break": no_break,
+        "range_ok": range_ok, "vix_ok": vix_ok,
+    }
+
+
+def _pop_lookup(raw_chain, side, strike):
+    """दिलेल्या strike + side (call/put) साठी option_greeks मधून LTP व PoP मिळवणे."""
+    for item in raw_chain:
+        if item.get("strike_price") == strike:
+            opt = item.get(side, {}) or {}
+            greeks = opt.get("option_greeks", {}) or {}
+            ltp = (opt.get("market_data", {}) or {}).get("ltp")
+            return {
+                "strike": strike, "instrument_key": opt.get("instrument_key"),
+                "pop": greeks.get("pop"), "ltp": ltp,
+            }
+    return None
+
+
+def select_iron_condor(raw_chain, atm_strike, step, hedge_width_points, pop_threshold_pct, max_widen_steps=12):
+    """
+    ATM पासून दोन्ही बाजूंनी (call व put) समांतर बाहेर सरकत, combined PoP threshold गाठेपर्यंत short strikes शोधणे.
+    combined PoP ≈ short_call_pop + short_put_pop − 1 (approximation, exact नाही).
+    """
+    strikes_available = sorted({item.get("strike_price") for item in raw_chain if item.get("strike_price") is not None})
+    if not strikes_available:
+        return None
+
+    for n in range(1, max_widen_steps + 1):
+        short_call_strike = atm_strike + n * step
+        short_put_strike = atm_strike - n * step
+        if short_call_strike not in strikes_available or short_put_strike not in strikes_available:
+            continue
+
+        short_call = _pop_lookup(raw_chain, "call_options", short_call_strike)
+        short_put = _pop_lookup(raw_chain, "put_options", short_put_strike)
+        if not short_call or not short_put or short_call["pop"] is None or short_put["pop"] is None:
+            continue
+        if short_call["ltp"] is None or short_put["ltp"] is None:
+            continue
+
+        combined_pop = max(0.0, short_call["pop"] + short_put["pop"] - 1) * 100
+        if combined_pop < pop_threshold_pct:
+            continue
+
+        long_call_strike = short_call_strike + hedge_width_points
+        long_put_strike = short_put_strike - hedge_width_points
+        if long_call_strike not in strikes_available or long_put_strike not in strikes_available:
+            continue
+        long_call = _pop_lookup(raw_chain, "call_options", long_call_strike)
+        long_put = _pop_lookup(raw_chain, "put_options", long_put_strike)
+        if not long_call or not long_put or long_call["ltp"] is None or long_put["ltp"] is None:
+            continue
+
+        net_credit = (short_call["ltp"] - long_call["ltp"]) + (short_put["ltp"] - long_put["ltp"])
+        call_side_width = long_call_strike - short_call_strike
+        put_side_width = short_put_strike - long_put_strike
+        max_loss = max(call_side_width, put_side_width) - net_credit
+        if net_credit <= 0 or max_loss <= 0:
+            continue
+
+        return {
+            "strategy": "IRON_CONDOR",
+            "legs": [
+                {"role": "long_call_wing", "strike": long_call_strike, "instrument_key": long_call["instrument_key"], "transaction_type": "BUY", "ltp": long_call["ltp"]},
+                {"role": "long_put_wing", "strike": long_put_strike, "instrument_key": long_put["instrument_key"], "transaction_type": "BUY", "ltp": long_put["ltp"]},
+                {"role": "short_call", "strike": short_call_strike, "instrument_key": short_call["instrument_key"], "transaction_type": "SELL", "ltp": short_call["ltp"]},
+                {"role": "short_put", "strike": short_put_strike, "instrument_key": short_put["instrument_key"], "transaction_type": "SELL", "ltp": short_put["ltp"]},
+            ],
+            "net_credit": round(net_credit, 2),
+            "max_profit": round(net_credit, 2),
+            "max_loss": round(max_loss, 2),
+            "combined_pop_pct": round(combined_pop, 1),
+        }
+    return None
+
+
+def select_iron_butterfly(raw_chain, atm_strike, hedge_width_points, pop_threshold_pct):
+    """
+    दोन्ही short legs ATM वर (call व put), wings ATM ± hedge_width_points वर.
+    combined PoP इथे wing (long) legs च्या pop वरून अंदाजित — 'किंमत wings च्या आत राहण्याची शक्यता' साठी एक proxy (approximation).
+    """
+    short_call = _pop_lookup(raw_chain, "call_options", atm_strike)
+    short_put = _pop_lookup(raw_chain, "put_options", atm_strike)
+    long_call_strike = atm_strike + hedge_width_points
+    long_put_strike = atm_strike - hedge_width_points
+    long_call = _pop_lookup(raw_chain, "call_options", long_call_strike)
+    long_put = _pop_lookup(raw_chain, "put_options", long_put_strike)
+
+    if not all([short_call, short_put, long_call, long_put]):
+        return None
+    if any(x["ltp"] is None for x in [short_call, short_put, long_call, long_put]):
+        return None
+    if long_call["pop"] is None or long_put["pop"] is None:
+        return None
+
+    combined_pop = max(0.0, long_call["pop"] + long_put["pop"] - 1) * 100
+    if combined_pop < pop_threshold_pct:
+        return None
+
+    net_credit = (short_call["ltp"] - long_call["ltp"]) + (short_put["ltp"] - long_put["ltp"])
+    max_loss = hedge_width_points - net_credit
+    if net_credit <= 0 or max_loss <= 0:
+        return None
+
+    return {
+        "strategy": "IRON_BUTTERFLY",
+        "legs": [
+            {"role": "long_call_wing", "strike": long_call_strike, "instrument_key": long_call["instrument_key"], "transaction_type": "BUY", "ltp": long_call["ltp"]},
+            {"role": "long_put_wing", "strike": long_put_strike, "instrument_key": long_put["instrument_key"], "transaction_type": "BUY", "ltp": long_put["ltp"]},
+            {"role": "short_call_atm", "strike": atm_strike, "instrument_key": short_call["instrument_key"], "transaction_type": "SELL", "ltp": short_call["ltp"]},
+            {"role": "short_put_atm", "strike": atm_strike, "instrument_key": short_put["instrument_key"], "transaction_type": "SELL", "ltp": short_put["ltp"]},
+        ],
+        "net_credit": round(net_credit, 2),
+        "max_profit": round(net_credit, 2),
+        "max_loss": round(max_loss, 2),
+        "combined_pop_pct": round(combined_pop, 1),
+    }
+
 def detect_pullback_retest(df, broken_level, direction, tolerance_pct=0.3, lookback=10):
     """ब्रेकनंतर पुलबॅक व त्या लेव्हलचा रीटेस्ट झाला का ते तपासणे."""
     if broken_level is None or df.empty:
@@ -660,32 +837,42 @@ def place_multi_leg_order(access_token, orders):
         return None, {"error": str(e)}
 
 
-def open_credit_spread_trade(access_token, symbol, spread, lots, lot_size, sl_pct_of_max_loss, target_pct_of_max_profit, product_type):
-    """क्रेडिट स्प्रेड लाईव्ह उघडणे (हेज आधी विकत घेणे, नंतर शॉर्ट लेग विकणे) व DB मध्ये नोंद करणे."""
+def normalize_legs(strategy_result):
+    """कोणत्याही स्ट्रॅटेजी रिझल्टला (2-leg स्प्रेड किंवा 4-leg कंडोर/बटरफ्लाय) समान legs-list स्वरूपात आणणे."""
+    if "legs" in strategy_result:
+        return strategy_result["legs"]
+    return [
+        {"role": "long_hedge", "strike": strategy_result["long_leg"]["strike"],
+         "instrument_key": strategy_result["long_leg"]["instrument_key"], "transaction_type": "BUY"},
+        {"role": "short_leg", "strike": strategy_result["short_leg"]["strike"],
+         "instrument_key": strategy_result["short_leg"]["instrument_key"], "transaction_type": "SELL"},
+    ]
+
+
+def open_multi_leg_trade(access_token, symbol, strategy_result, lots, lot_size, sl_pct_of_max_loss, target_pct_of_max_profit, product_type):
+    """कोणतीही स्ट्रॅटेजी (2-leg क्रेडिट स्प्रेड किंवा 4-leg Iron Condor/Butterfly) लाईव्ह उघडणे व DB मध्ये नोंद करणे."""
+    legs = normalize_legs(strategy_result)
     qty = lots * lot_size
+
     orders = [
         {
             "quantity": qty, "product": product_type, "validity": "DAY", "price": 0,
-            "tag": "A1_HEDGE", "instrument_token": spread["long_leg"]["instrument_key"],
-            "order_type": "MARKET", "transaction_type": "BUY",
+            "tag": f"A1_{leg['role'].upper()[:16]}", "instrument_token": leg["instrument_key"],
+            "order_type": "MARKET", "transaction_type": leg["transaction_type"],
             "disclosed_quantity": 0, "trigger_price": 0, "is_amo": False,
-        },
-        {
-            "quantity": qty, "product": product_type, "validity": "DAY", "price": 0,
-            "tag": "A1_SHORT", "instrument_token": spread["short_leg"]["instrument_key"],
-            "order_type": "MARKET", "transaction_type": "SELL",
-            "disclosed_quantity": 0, "trigger_price": 0, "is_amo": False,
-        },
+        }
+        for leg in legs
     ]
     status_code, resp = place_multi_leg_order(access_token, orders)
     if status_code != 200 or resp.get("status") != "success":
         return False, resp
 
     order_ids = resp.get("data", {}).get("order_ids", [])
-    max_loss_total = spread["max_loss"] * lot_size
-    max_profit_total = spread["max_profit"] * lot_size
+    max_loss_total = strategy_result["max_loss"] * lot_size
+    max_profit_total = strategy_result["max_profit"] * lot_size
     sl_pnl_level = -(max_loss_total * (sl_pct_of_max_loss / 100.0))
     target_pnl_level = max_profit_total * (target_pct_of_max_profit / 100.0)
+    strikes_summary = " · ".join(f"{leg['role']}:{leg['strike']:.0f}" for leg in legs)
 
     trade_id = f"{symbol}_{int(time.time())}"
     conn = sqlite3.connect(DB_PATH)
@@ -694,16 +881,17 @@ def open_credit_spread_trade(access_token, symbol, spread, lots, lot_size, sl_pc
         """INSERT INTO live_trades
            (trade_id, trade_date, symbol, strategy, short_strike, long_strike, short_instrument, long_instrument,
             lots, lot_size, net_credit, max_profit, max_loss, sl_pnl_level, target_pnl_level,
-            entry_time, exit_time, exit_reason, realized_pnl, status, short_order_id, long_order_id)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            entry_time, exit_time, exit_reason, realized_pnl, status, short_order_id, long_order_id,
+            legs_json, strikes_summary)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
         (
-            trade_id, datetime.date.today().strftime("%Y-%m-%d"), symbol, spread["strategy"],
-            spread["short_leg"]["strike"], spread["long_leg"]["strike"],
-            spread["short_leg"]["instrument_key"], spread["long_leg"]["instrument_key"],
-            lots, lot_size, spread["net_credit"], max_profit_total, max_loss_total,
+            trade_id, datetime.date.today().strftime("%Y-%m-%d"), symbol, strategy_result["strategy"],
+            None, None, None, None,
+            lots, lot_size, strategy_result["net_credit"], max_profit_total, max_loss_total,
             sl_pnl_level, target_pnl_level,
             datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), None, None, None, "OPEN",
-            order_ids[1] if len(order_ids) > 1 else None, order_ids[0] if order_ids else None,
+            None, None,
+            json.dumps(legs), strikes_summary,
         ),
     )
     conn.commit()
@@ -712,12 +900,12 @@ def open_credit_spread_trade(access_token, symbol, spread, lots, lot_size, sl_pc
 
 
 def manage_open_trades(access_token, symbol, product_type):
-    """उघड्या (OPEN) ट्रेड्सचे सद्य P&L तपासून SL / Target वर आपोआप बंद करणे."""
+    """उघड्या (OPEN) ट्रेड्सचे (कोणत्याही leg-संख्येचे) सद्य P&L तपासून SL / Target वर आपोआप बंद करणे."""
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
     cur.execute(
-        """SELECT trade_id, short_instrument, long_instrument, lots, lot_size, net_credit,
-                  sl_pnl_level, target_pnl_level FROM live_trades WHERE symbol=? AND status='OPEN'""",
+        """SELECT trade_id, legs_json, lots, lot_size, net_credit, sl_pnl_level, target_pnl_level
+           FROM live_trades WHERE symbol=? AND status='OPEN'""",
         (symbol,),
     )
     open_trades = cur.fetchall()
@@ -725,18 +913,30 @@ def manage_open_trades(access_token, symbol, product_type):
         conn.close()
         return []
 
-    all_keys = list({t[1] for t in open_trades} | {t[2] for t in open_trades})
-    ltp_map = fetch_ltp_map(access_token, all_keys)
+    parsed_trades = []
+    all_keys = set()
+    for (trade_id, legs_json_str, lots, lot_size, net_credit, sl_level, target_level) in open_trades:
+        legs = json.loads(legs_json_str) if legs_json_str else []
+        for leg in legs:
+            all_keys.add(leg["instrument_key"])
+        parsed_trades.append((trade_id, legs, lots, lot_size, net_credit, sl_level, target_level))
+
+    ltp_map = fetch_ltp_map(access_token, list(all_keys))
 
     closed_summaries = []
-    for (trade_id, short_key, long_key, lots, lot_size, net_credit, sl_level, target_level) in open_trades:
-        short_ltp = ltp_map.get(short_key)
-        long_ltp = ltp_map.get(long_key)
-        if short_ltp is None or long_ltp is None:
+    for (trade_id, legs, lots, lot_size, net_credit, sl_level, target_level) in parsed_trades:
+        if not legs:
             continue
+        current_ltps = {leg["instrument_key"]: ltp_map.get(leg["instrument_key"]) for leg in legs}
+        if any(v is None for v in current_ltps.values()):
+            continue  # काही leg ची सद्य LTP मिळाली नाही — ही तपासणी पुढच्या रनला पुन्हा होईल
 
-        current_close_cost = short_ltp - long_ltp   # आता स्प्रेड बंद करायला किती किंमत मोजावी लागेल
-        current_pnl = (net_credit - current_close_cost) * lots * lot_size
+        # सामान्य सूत्र: मूळ SELL leg → +sign, मूळ BUY leg → -sign (entry credit आणि आताचा close-cost सुसंगत ठेवण्यासाठी)
+        cost_to_close_now = sum(
+            current_ltps[leg["instrument_key"]] * (1 if leg["transaction_type"] == "SELL" else -1)
+            for leg in legs
+        )
+        current_pnl = (net_credit - cost_to_close_now) * lots * lot_size
 
         exit_reason = None
         if current_pnl <= sl_level:
@@ -749,16 +949,12 @@ def manage_open_trades(access_token, symbol, product_type):
             close_orders = [
                 {
                     "quantity": qty, "product": product_type, "validity": "DAY", "price": 0,
-                    "tag": "A1_CLOSE_SHORT", "instrument_token": short_key,
-                    "order_type": "MARKET", "transaction_type": "BUY",
+                    "tag": f"A1_CLOSE_{leg['role'].upper()[:12]}", "instrument_token": leg["instrument_key"],
+                    "order_type": "MARKET",
+                    "transaction_type": ("SELL" if leg["transaction_type"] == "BUY" else "BUY"),
                     "disclosed_quantity": 0, "trigger_price": 0, "is_amo": False,
-                },
-                {
-                    "quantity": qty, "product": product_type, "validity": "DAY", "price": 0,
-                    "tag": "A1_CLOSE_HEDGE", "instrument_token": long_key,
-                    "order_type": "MARKET", "transaction_type": "SELL",
-                    "disclosed_quantity": 0, "trigger_price": 0, "is_amo": False,
-                },
+                }
+                for leg in legs
             ]
             status_code, resp = place_multi_leg_order(access_token, close_orders)
             if status_code == 200 and resp.get("status") == "success":
@@ -793,155 +989,212 @@ def get_todays_realized_pnl(symbol):
     return total_pnl, total_trades_today
 
 
-def build_report_chart_html(df, title, include_plotlyjs=False):
-    """रिपोर्टसाठी एक साधा कँडलस्टिक चार्ट (Plotly) HTML-स्निपेट म्हणून तयार करणे."""
+from reportlab.lib.pagesizes import A4, landscape
+from reportlab.lib.units import cm
+from reportlab.lib import colors
+from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
+from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image as RLImage, PageBreak
+from reportlab.lib.enums import TA_LEFT
+
+_rpt_styles = getSampleStyleSheet()
+_rpt_h1 = ParagraphStyle("rpt_h1", parent=_rpt_styles["Heading1"], textColor=colors.HexColor("#131722"), spaceAfter=10)
+_rpt_h2 = ParagraphStyle("rpt_h2", parent=_rpt_styles["Heading2"], textColor=colors.HexColor("#2962FF"), spaceBefore=16, spaceAfter=8)
+_rpt_normal = ParagraphStyle("rpt_normal", parent=_rpt_styles["Normal"], fontSize=9, leading=12, alignment=TA_LEFT)
+_rpt_meta = ParagraphStyle("rpt_meta", parent=_rpt_styles["Normal"], fontSize=9, textColor=colors.HexColor("#555555"))
+_rpt_footer = ParagraphStyle("rpt_footer", parent=_rpt_styles["Normal"], fontSize=7, textColor=colors.HexColor("#888888"))
+
+
+def build_report_chart_image(df, title, width=680, height=280):
+    """kaleido द्वारे candlestick चार्टला PNG bytes मध्ये रूपांतरित करणे — kaleido उपलब्ध नसल्यास None (PDF तरीही तयार होतो)."""
     if df is None or df.empty:
-        return f"<p style='color:#9598a1;'>{title}: डेटा उपलब्ध नाही.</p>"
-    fig = go.Figure(data=[go.Candlestick(
-        x=df["timestamp"], open=df["open"], high=df["high"], low=df["low"], close=df["close"],
-        increasing_line_color="#089981", decreasing_line_color="#F23645",
-        increasing_fillcolor="#089981", decreasing_fillcolor="#F23645",
-    )])
-    fig.update_layout(
-        title=title, template="plotly_dark", height=380,
-        margin=dict(l=10, r=10, t=40, b=10),
-        xaxis_rangeslider_visible=False,
-        paper_bgcolor="#131722", plot_bgcolor="#131722",
-        font=dict(family="Trebuchet MS, Arial, sans-serif", color="#d1d4dc", size=11),
-    )
-    return fig.to_html(full_html=False, include_plotlyjs=("cdn" if include_plotlyjs else False))
+        return None
+    try:
+        fig = go.Figure(data=[go.Candlestick(
+            x=df["timestamp"], open=df["open"], high=df["high"], low=df["low"], close=df["close"],
+            increasing_line_color="#089981", decreasing_line_color="#F23645",
+        )])
+        fig.update_layout(
+            title=title, template="plotly_white", width=width, height=height,
+            margin=dict(l=10, r=10, t=36, b=10), xaxis_rangeslider_visible=False,
+        )
+        return fig.to_image(format="png", engine="kaleido")
+    except Exception:
+        return None
 
 
-def df_to_html_table(df, empty_msg="डेटा उपलब्ध नाही."):
+def df_to_reportlab_table(df, empty_msg="डेटा उपलब्ध नाही.", max_rows=40, font_size=6.5):
+    """pandas DataFrame ला reportlab Table (किंवा डेटा नसल्यास Paragraph) मध्ये रूपांतरित करणे."""
     if df is None or df.empty:
-        return f"<p style='color:#9598a1;'>{empty_msg}</p>"
-    return df.to_html(index=False, border=0, classes="rpt-table", justify="left")
+        return Paragraph(empty_msg, _rpt_normal)
+    display_df = df.head(max_rows)
+    data = [list(display_df.columns)] + display_df.astype(str).values.tolist()
+    tbl = Table(data, repeatRows=1, hAlign="LEFT")
+    tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e222d")),
+        ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTSIZE", (0, 0), (-1, -1), font_size),
+        ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f2f2")]),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ]))
+    note = None
+    if len(df) > max_rows:
+        note = Paragraph(f"(पहिल्या {max_rows} पैकी दाखवले — एकूण {len(df)} रांगा)", _rpt_footer)
+    return [tbl, note] if note else tbl
 
 
-def generate_market_analysis_report(
+def generate_market_analysis_report_pdf(
     symbol, underlying_price, atm_strike,
     df_day, df_1h, df_15m,
     structure_day, structure_1h, structure_15m,
-    direction_final, last_st_dir_label, last_st_val, last_rsi,
+    direction_final, sideways_info, last_st_dir_label, last_st_val, last_rsi,
     broke, broken_level, pulled_back, retested, rsi_check, confirmed_5m, zone,
     india_vix, vix_ok, vix_max_threshold,
-    spread, lots, risk_amount, available_margin, risk_pct_per_trade, pop_threshold_pct,
+    strategy_result, lots, lot_size, risk_amount, available_margin, risk_pct_per_trade, pop_threshold_pct,
     final_signal_text,
     chain_df, oi_hist_df, open_trades_df, closed_trades_df,
 ):
-    """पूर्ण Market Analysis Report (OI डेटा + मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर + टेक्निकल्स + चार्ट्स) HTML स्वरूपात तयार करणे."""
+    """पूर्ण Market Analysis Report (OI डेटा + मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर + टेक्निकल्स + चार्ट्स) PDF स्वरूपात तयार करून bytes परत करणे."""
     generated_at = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%d-%b-%Y %H:%M:%S IST")
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(
+        buf, pagesize=landscape(A4),
+        leftMargin=1.2 * cm, rightMargin=1.2 * cm, topMargin=1.2 * cm, bottomMargin=1.2 * cm,
+    )
+    story = []
 
-    chart_day_html = build_report_chart_html(df_day, "Daily (1D) Chart", include_plotlyjs=True)
-    chart_1h_html = build_report_chart_html(df_1h, "1 Hour Chart")
-    chart_15m_html = build_report_chart_html(df_15m, "15 Minute Chart")
+    story.append(Paragraph("📊 A1 Trading System — Market Analysis Report", _rpt_h1))
+    story.append(Paragraph(
+        f"Symbol: <b>{symbol}</b> &nbsp;|&nbsp; Spot: <b>₹{underlying_price:,.2f}</b> &nbsp;|&nbsp; "
+        f"ATM Strike: <b>{atm_strike:.0f}</b> &nbsp;|&nbsp; Generated: <b>{generated_at}</b>", _rpt_meta,
+    ))
 
-    structure_rows = f"""
-        <tr><td>1 Day</td><td>{structure_day['structure']}</td>
-            <td>{structure_day.get('last_swing_high') or '—'}</td><td>{structure_day.get('last_swing_low') or '—'}</td></tr>
-        <tr><td>1 Hour</td><td>{structure_1h['structure']}</td>
-            <td>{structure_1h.get('last_swing_high') or '—'}</td><td>{structure_1h.get('last_swing_low') or '—'}</td></tr>
-        <tr><td>15 Min</td><td>{structure_15m['structure']}</td>
-            <td>{structure_15m.get('last_swing_high') or '—'}</td><td>{structure_15m.get('last_swing_low') or '—'}</td></tr>
-    """
+    # --- 1. मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर ---
+    story.append(Paragraph("1. मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर (Day / 1H / 15M)", _rpt_h2))
+    structure_data = [
+        ["Timeframe", "Structure", "Last Swing High", "Last Swing Low"],
+        ["1 Day", structure_day["structure"], str(structure_day.get("last_swing_high") or "—"), str(structure_day.get("last_swing_low") or "—")],
+        ["1 Hour", structure_1h["structure"], str(structure_1h.get("last_swing_high") or "—"), str(structure_1h.get("last_swing_low") or "—")],
+        ["15 Min", structure_15m["structure"], str(structure_15m.get("last_swing_high") or "—"), str(structure_15m.get("last_swing_low") or "—")],
+    ]
+    st_tbl = Table(structure_data, hAlign="LEFT")
+    st_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e222d")), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
+        ("FONTSIZE", (0, 0), (-1, -1), 8.5), ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+    ]))
+    story.append(st_tbl)
 
-    if spread:
-        strategy_html = f"""
-        <table class="rpt-table">
-            <tr><td>Strategy</td><td>{spread['strategy'].replace('_',' ')}</td></tr>
-            <tr><td>Short Strike (PoP)</td><td>{spread['short_leg']['strike']:.0f} ({spread['short_pop_pct']}%)</td></tr>
-            <tr><td>Long Strike (Hedge)</td><td>{spread['long_leg']['strike']:.0f}</td></tr>
-            <tr><td>Net Credit / unit</td><td>₹{spread['net_credit']:.2f}</td></tr>
-            <tr><td>Max Profit / lot</td><td>₹{spread['max_profit']:.2f}</td></tr>
-            <tr><td>Max Loss / lot</td><td>₹{spread['max_loss']:.2f}</td></tr>
-            <tr><td>PoP Threshold वापरलेला</td><td>{pop_threshold_pct}%</td></tr>
-            <tr><td>Available Margin</td><td>{f"₹{available_margin:,.0f}" if available_margin is not None else "अनुपलब्ध"}</td></tr>
-            <tr><td>Risk % / Amount</td><td>{risk_pct_per_trade}% (₹{risk_amount:,.0f})</td></tr>
-            <tr><td>Position Size</td><td>{lots} lot(s)</td></tr>
-        </table>
-        """
+    # --- 2. चार्ट्स ---
+    story.append(Paragraph("2. चार्ट्स", _rpt_h2))
+    any_chart = False
+    for df_c, label in [(df_day, "Daily"), (df_1h, "1 Hour"), (df_15m, "15 Minute")]:
+        img_bytes = build_report_chart_image(df_c, f"{symbol} — {label}")
+        if img_bytes:
+            story.append(RLImage(io.BytesIO(img_bytes), width=17 * cm, height=17 * cm * 280 / 680))
+            story.append(Spacer(1, 6))
+            any_chart = True
+    if not any_chart:
+        story.append(Paragraph(
+            "चार्ट्स तयार होऊ शकले नाहीत (kaleido पॅकेज उपलब्ध नाही / इमेज एक्सपोर्ट अयशस्वी). "
+            "requirements.txt मध्ये 'kaleido' जोडा.", _rpt_normal,
+        ))
+
+    # --- 3. Direction Engine / Technical ---
+    story.append(Paragraph("3. Direction Engine व टेक्निकल अ‍ॅनालिसिस", _rpt_h2))
+    rsi_str = f"{rsi_check['rsi']:.1f}" if rsi_check.get("rsi") is not None else "—"
+    tech_data = [
+        ["Direction Engine Output", direction_final or "NEUTRAL / अपुरा डेटा"],
+        ["Supertrend (1H)", f"{last_st_dir_label} (Level: {last_st_val:,.2f})"],
+        ["RSI-14 (15M)", f"{last_rsi:.1f}"],
+        ["Break Detection", ("✅ ब्रेक झाली" if broke else "❌ नाही") + (f" (level: {broken_level:,.2f})" if broken_level else "")],
+        ["Pullback / Retest", f"{'✅' if pulled_back else '❌'} / {'✅' if retested else '❌'}"],
+        ["RSI Momentum", f"{'✅ जुळते' if rsi_check['momentum_ok'] else '❌ जुळत नाही'} (RSI: {rsi_str})"],
+        ["RSI Divergence", rsi_check["divergence"]],
+        ["5M Confirmation", "✅" if confirmed_5m else "❌"],
+        ["Supply/Demand Zone", str(zone) if zone else "—"],
+    ]
+    if sideways_info is not None:
+        tech_data.append(["Sideways Range %", str(sideways_info.get("range_pct"))])
+        tech_data.append(["Sideways Qualified", "✅ " + sideways_info["strategy_type"] if sideways_info["is_sideways"] else "❌"])
+    tech_tbl = Table(tech_data, hAlign="LEFT", colWidths=[6 * cm, 12 * cm])
+    tech_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#1e222d")), ("TEXTCOLOR", (0, 0), (0, -1), colors.white),
+        ("FONTSIZE", (0, 0), (-1, -1), 8.5), ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+    ]))
+    story.append(tech_tbl)
+
+    # --- 4 व 5. OI डेटा ---
+    story.append(PageBreak())
+    story.append(Paragraph("4. Option Chain OI डेटा (ATM ±6 strikes)", _rpt_h2))
+    t = df_to_reportlab_table(chain_df)
+    story.extend(t if isinstance(t, list) else [t])
+
+    story.append(Paragraph("5. Put-Call OI Diff Tracker (आजचा इतिहास, दर 10 मिनिटे)", _rpt_h2))
+    t = df_to_reportlab_table(oi_hist_df)
+    story.extend(t if isinstance(t, list) else [t])
+
+    # --- 6. VIX व Strategy Selection ---
+    story.append(PageBreak())
+    story.append(Paragraph("6. India VIX Filter व Strategy Selection", _rpt_h2))
+    vix_str = f"{india_vix:.2f}" if india_vix is not None else "अनुपलब्ध"
+    story.append(Paragraph(
+        f"India VIX: <b>{vix_str}</b> (कमाल मर्यादा: {vix_max_threshold}) — "
+        f"{'✅ ट्रेडिंगसाठी ठीक' if vix_ok else '🚫 NO TRADE'}", _rpt_normal,
+    ))
+    story.append(Spacer(1, 6))
+
+    if strategy_result:
+        legs = normalize_legs(strategy_result)
+        pop_display = strategy_result.get("short_pop_pct", strategy_result.get("combined_pop_pct"))
+        strat_rows = [["Strategy", strategy_result["strategy"].replace("_", " ")]]
+        for leg in legs:
+            strat_rows.append([leg["role"].replace("_", " ").title(), f"{leg['strike']:.0f} ({leg['transaction_type']})"])
+        strat_rows += [
+            ["PoP (approx)", f"{pop_display}%"],
+            ["Net Credit / unit", f"₹{strategy_result['net_credit']:.2f}"],
+            ["Max Profit / lot", f"₹{strategy_result['max_profit'] * lot_size:,.0f}" if lot_size else f"₹{strategy_result['max_profit']:.2f}"],
+            ["Max Loss / lot", f"₹{strategy_result['max_loss'] * lot_size:,.0f}" if lot_size else f"₹{strategy_result['max_loss']:.2f}"],
+            ["PoP Threshold वापरलेला", f"{pop_threshold_pct}%"],
+            ["Available Margin", f"₹{available_margin:,.0f}" if available_margin is not None else "अनुपलब्ध"],
+            ["Risk % / Amount", f"{risk_pct_per_trade}% (₹{risk_amount:,.0f})"],
+            ["Position Size", f"{lots} lot(s)"],
+        ]
+        strat_tbl = Table(strat_rows, hAlign="LEFT", colWidths=[6 * cm, 10 * cm])
+        strat_tbl.setStyle(TableStyle([
+            ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#1e222d")), ("TEXTCOLOR", (0, 0), (0, -1), colors.white),
+            ("FONTSIZE", (0, 0), (-1, -1), 8.5), ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+        ]))
+        story.append(strat_tbl)
     else:
-        strategy_html = "<p style='color:#9598a1;'>या क्षणी कोणताही क्रेडिट स्प्रेड निवडला गेला नाही (गेट्स अपूर्ण किंवा PoP थ्रेशोल्ड न जुळणे).</p>"
+        story.append(Paragraph(
+            "या क्षणी कोणतीही स्ट्रॅटेजी निवडली गेली नाही (गेट्स अपूर्ण, Sideways अटी न जुळणे, किंवा PoP थ्रेशोल्ड न जुळणे).",
+            _rpt_normal,
+        ))
 
-    html = f"""
-    <!DOCTYPE html>
-    <html lang="mr">
-    <head>
-    <meta charset="utf-8">
-    <title>A1 Trading System — Market Analysis Report — {symbol}</title>
-    <style>
-        body {{ background-color:#131722; color:#d1d4dc; font-family:'Trebuchet MS', Arial, sans-serif; padding:24px; }}
-        h1 {{ color:#2962FF; border-bottom:2px solid #2a2e3d; padding-bottom:10px; }}
-        h2 {{ color:#d1d4dc; margin-top:36px; border-left:4px solid #2962FF; padding-left:10px; }}
-        h3 {{ color:#9598a1; }}
-        .meta {{ color:#9598a1; font-size:13px; margin-bottom:20px; }}
-        .rpt-table {{ border-collapse: collapse; width:100%; margin:10px 0 20px 0; font-size:13px; }}
-        .rpt-table td, .rpt-table th {{ border:1px solid #2a2e3d; padding:6px 10px; text-align:left; }}
-        .rpt-table th {{ background-color:#1e222d; color:#787b86; }}
-        .badge {{ display:inline-block; padding:4px 12px; border-radius:4px; font-weight:bold; }}
-        .green {{ color:#089981; }} .red {{ color:#F23645; }} .grey {{ color:#9598a1; }}
-        footer {{ margin-top:40px; color:#787b86; font-size:12px; border-top:1px solid #2a2e3d; padding-top:12px; }}
-    </style>
-    </head>
-    <body>
-        <h1>📊 A1 Trading System — Market Analysis Report</h1>
-        <div class="meta">
-            Symbol: <b>{symbol}</b> &nbsp;|&nbsp; Spot: <b>₹{underlying_price:,.2f}</b> &nbsp;|&nbsp; ATM Strike: <b>{atm_strike:.0f}</b>
-            &nbsp;|&nbsp; Generated: <b>{generated_at}</b>
-        </div>
+    # --- 7. Final Signal ---
+    story.append(Paragraph("7. Final A1 Signal", _rpt_h2))
+    story.append(Paragraph(f"<b>{final_signal_text}</b>", ParagraphStyle("final", parent=_rpt_normal, fontSize=12)))
 
-        <h2>1. मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर (Day / 1H / 15M)</h2>
-        <table class="rpt-table">
-            <tr><th>Timeframe</th><th>Structure</th><th>Last Swing High</th><th>Last Swing Low</th></tr>
-            {structure_rows}
-        </table>
+    # --- 8. Live Trades ---
+    story.append(Paragraph("8. Live Trades Log", _rpt_h2))
+    story.append(Paragraph("सद्य उघडे (OPEN) ट्रेड्स", _rpt_styles["Heading3"]))
+    t = df_to_reportlab_table(open_trades_df, "सद्य कोणतेही उघडे ट्रेड्स नाहीत.")
+    story.extend(t if isinstance(t, list) else [t])
+    story.append(Paragraph("आजचे बंद झालेले ट्रेड्स", _rpt_styles["Heading3"]))
+    t = df_to_reportlab_table(closed_trades_df, "आज अजून कोणतेही ट्रेड्स बंद झालेले नाहीत.")
+    story.extend(t if isinstance(t, list) else [t])
 
-        <h2>2. चार्ट्स</h2>
-        <h3>Daily</h3>{chart_day_html}
-        <h3>1 Hour</h3>{chart_1h_html}
-        <h3>15 Minute</h3>{chart_15m_html}
+    story.append(Spacer(1, 14))
+    story.append(Paragraph(
+        "हा रिपोर्ट AMW A1 Trading System (app.py) द्वारे स्वयंचलितपणे तयार केला आहे — वैयक्तिक रेकॉर्ड-कीपिंग व "
+        "ट्रेडिंग निर्णयांचे ऑडिट ट्रेल यासाठी. ही गुंतवणूक सल्ला नाही.", _rpt_footer,
+    ))
 
-        <h2>3. Direction Engine व टेक्निकल अ‍ॅनालिसिस</h2>
-        <table class="rpt-table">
-            <tr><td>Direction Engine Output</td><td>{direction_final or 'NEUTRAL / अपुरा डेटा'}</td></tr>
-            <tr><td>Supertrend (1H)</td><td>{last_st_dir_label} (Level: {last_st_val:,.2f})</td></tr>
-            <tr><td>RSI-14 (15M)</td><td>{last_rsi:.1f}</td></tr>
-            <tr><td>Break Detection</td><td>{'✅ ब्रेक झाली' if broke else '❌ नाही'} {f"(level: {broken_level:,.2f})" if broken_level else ""}</td></tr>
-            <tr><td>Pullback / Retest</td><td>{'✅' if pulled_back else '❌'} / {'✅' if retested else '❌'}</td></tr>
-            <tr><td>RSI Momentum</td><td>{'✅ जुळते' if rsi_check['momentum_ok'] else '❌ जुळत नाही'} (RSI: {f"{rsi_check['rsi']:.1f}" if rsi_check['rsi'] is not None else '—'})</td></tr>
-            <tr><td>RSI Divergence</td><td>{rsi_check['divergence']}</td></tr>
-            <tr><td>5M Confirmation</td><td>{'✅' if confirmed_5m else '❌'}</td></tr>
-            <tr><td>Supply/Demand Zone</td><td>{zone if zone else '—'}</td></tr>
-        </table>
+    doc.build(story)
+    buf.seek(0)
+    return buf.getvalue()
 
-        <h2>4. Option Chain OI डेटा (ATM ±6 strikes)</h2>
-        {df_to_html_table(chain_df)}
 
-        <h2>5. Put-Call OI Diff Tracker (आजचा इतिहास, दर 10 मिनिटे)</h2>
-        {df_to_html_table(oi_hist_df)}
-
-        <h2>6. India VIX Filter व Strategy Selection</h2>
-        <p>India VIX: <b>{f"{india_vix:.2f}" if india_vix is not None else "अनुपलब्ध"}</b>
-           (कमाल मर्यादा: {vix_max_threshold}) — {'✅ ट्रेडिंगसाठी ठीक' if vix_ok else '🚫 NO TRADE'}</p>
-        {strategy_html}
-
-        <h2>7. Final A1 Signal</h2>
-        <p style="font-size:18px;font-weight:bold;">{final_signal_text}</p>
-
-        <h2>8. Live Trades Log</h2>
-        <h3>सद्य उघडे (OPEN) ट्रेड्स</h3>
-        {df_to_html_table(open_trades_df, "सद्य कोणतेही उघडे ट्रेड्स नाहीत.")}
-        <h3>आजचे बंद झालेले ट्रेड्स</h3>
-        {df_to_html_table(closed_trades_df, "आज अजून कोणतेही ट्रेड्स बंद झालेले नाहीत.")}
-
-        <footer>
-            हा रिपोर्ट AMW A1 Trading System (app.py) द्वारे स्वयंचलितपणे तयार केला आहे — वैयक्तिक रेकॉर्ड-कीपिंग व
-            ट्रेडिंग निर्णयांचे ऑडिट ट्रेल यासाठी. ही गुंतवणूक सल्ला नाही.
-        </footer>
-    </body>
-    </html>
-    """
-    return html
 
 
 st.sidebar.title("⚙️ डॅशबोर्ड सेटिंग्ज")
@@ -971,6 +1224,10 @@ pop_threshold_pct = st.sidebar.slider("PoP Threshold (%) — किमान Pro
 sl_pct_of_max_loss = st.sidebar.slider("Stop-Loss (% of Max Loss)", 10, 100, 30, step=5)
 target_pct_of_max_profit = st.sidebar.slider("Profit Target (% of Max Profit)", 10, 100, 50, step=5)
 vix_max_threshold = st.sidebar.number_input("India VIX कमाल मर्यादा (यापेक्षा जास्त = No Trade)", min_value=10.0, value=20.0, step=0.5)
+
+st.sidebar.markdown("##### 🦋 Sideways (Iron Condor / Butterfly) सेटिंग्ज")
+sideways_tight_range_pct = st.sidebar.number_input("घट्ट रेंज मर्यादा % (यापेक्षा कमी = Iron Butterfly)", min_value=0.1, value=0.6, step=0.1)
+sideways_max_range_pct = st.sidebar.number_input("कमाल Sideways रेंज % (यापेक्षा जास्त = अजिबात Sideways ट्रेड नाही)", min_value=0.5, value=1.5, step=0.1)
 max_trades_per_day = st.sidebar.number_input("दिवसाला जास्तीत जास्त ट्रेड्स", min_value=1, value=3, step=1)
 max_daily_loss = st.sidebar.number_input("दैनिक कमाल तोटा ₹ (Circuit Breaker)", min_value=500, value=5000, step=500)
 product_type = st.sidebar.selectbox("Order Product Type", ["I", "D"], index=0, help="I = Intraday (ब्रोकर आपोआप स्क्वेअर-ऑफ करतो, सुरक्षित डीफॉल्ट), D = Delivery/Carryforward")
@@ -1556,41 +1813,70 @@ if token_input.strip():
         vix_str = f"{india_vix:.2f}" if india_vix is not None else "उपलब्ध नाही"
         st.markdown(f"**India VIX:** {vix_str} — {'✅ ट्रेडिंगसाठी ठीक' if vix_ok else '🚫 NO TRADE (VIX जास्त / अनुपलब्ध)'}")
 
-        # --- सर्व गेट्स एकत्र तपासणे ---
+        # --- सर्व गेट्स एकत्र तपासणे (डायरेक्शनल मार्ग) ---
         all_gates_passed = bool(
             pipeline_direction and broke and pulled_back and retested
             and rsi_check["momentum_ok"] and confirmed_5m and vix_ok
         )
 
-        spread = None
+        # --- Sideways मार्ग — डायरेक्शन Engine NEUTRAL/MIXED असेल तेव्हाच तपासले जाते ---
+        sideways_info = None
+        if not pipeline_direction:
+            sideways_info = classify_sideways(
+                df_15m, structure_info, rsi_check, india_vix, vix_max_threshold,
+                tight_range_pct=sideways_tight_range_pct, max_range_pct=sideways_max_range_pct,
+            )
+
+        strategy_result = None
         lots, risk_amount = 0, 0.0
-        hedge_ok = False
         available_margin = None
 
         if all_gates_passed:
-            spread = select_credit_spread(raw_chain, pipeline_direction, hedge_width_points, pop_threshold_pct)
-            if spread:
-                hedge_ok = True  # hedge width थेट user-configured hedge_width_points नुसारच निवडला जातो
-                available_margin = get_available_margin(token_input)
-                lots, risk_amount = compute_position_size(available_margin, risk_pct_per_trade, spread["max_loss"], lot_size)
+            strategy_result = select_credit_spread(raw_chain, pipeline_direction, hedge_width_points, pop_threshold_pct)
+        elif sideways_info and sideways_info["is_sideways"]:
+            if sideways_info["strategy_type"] == "IRON_BUTTERFLY":
+                strategy_result = select_iron_butterfly(raw_chain, atm_strike, hedge_width_points, pop_threshold_pct)
+            else:
+                strategy_result = select_iron_condor(raw_chain, atm_strike, step, hedge_width_points, pop_threshold_pct)
+
+        if strategy_result:
+            available_margin = get_available_margin(token_input)
+            lots, risk_amount = compute_position_size(available_margin, risk_pct_per_trade, strategy_result["max_loss"], lot_size)
 
         st.markdown("---")
         st.subheader("📐 Strategy Selection & Risk Sizing")
 
-        if not all_gates_passed:
-            st.info("🚫 **FINAL A1 SIGNAL: NO TRADE** — वरील पाईपलाईनमधील सर्व स्टेजेस अजून पूर्ण / पुष्टी झालेले नाहीत.")
-        elif spread is None:
-            st.warning(f"🚫 **NO TRADE** — दिलेल्या PoP ≥ {pop_threshold_pct}% अटीनुसार योग्य क्रेडिट स्प्रेड सापडला नाही.")
+        if sideways_info is not None:
+            st.markdown(
+                f"**Sideways Check (Range: {sideways_info['range_pct']}%):** "
+                f"Structure {'✅' if sideways_info['structure_ok'] else '❌'} · "
+                f"RSI 40-60 {'✅' if sideways_info['rsi_ok'] else '❌'} · "
+                f"No Break {'✅' if sideways_info['no_break'] else '❌'} · "
+                f"Range ≤ threshold {'✅' if sideways_info['range_ok'] else '❌'} · "
+                f"VIX {'✅' if sideways_info['vix_ok'] else '❌'}"
+                + (f" → **{sideways_info['strategy_type']}**" if sideways_info["is_sideways"] else "")
+            )
+
+        sideways_qualified = bool(sideways_info and sideways_info["is_sideways"])
+
+        if not all_gates_passed and not sideways_qualified:
+            st.info("🚫 **FINAL A1 SIGNAL: NO TRADE** — ना directional गेट्स पूर्ण झाले, ना Sideways अटी जुळल्या.")
+        elif strategy_result is None:
+            st.warning(f"🚫 **NO TRADE** — दिलेल्या PoP ≥ {pop_threshold_pct}% अटीनुसार योग्य स्ट्रॅटेजी सापडली नाही.")
         else:
+            legs = normalize_legs(strategy_result)
+            pop_display = strategy_result.get("short_pop_pct", strategy_result.get("combined_pop_pct"))
+
             scol1, scol2, scol3 = st.columns(3)
             with scol1:
-                st.metric("Strategy", spread["strategy"].replace("_", " "))
-                st.metric("Short Strike (PoP)", f"{spread['short_leg']['strike']:.0f} ({spread['short_pop_pct']}%)")
-                st.metric("Long Strike (Hedge)", f"{spread['long_leg']['strike']:.0f}")
+                st.metric("Strategy", strategy_result["strategy"].replace("_", " "))
+                st.caption(f"PoP (approx): {pop_display}%")
+                for leg in legs:
+                    st.caption(f"{leg['role'].replace('_',' ').title()}: **{leg['strike']:.0f}** ({leg['transaction_type']})")
             with scol2:
-                st.metric("Net Credit (per unit)", f"₹{spread['net_credit']:.2f}")
-                st.metric("Max Profit / lot", f"₹{spread['max_profit'] * lot_size:,.0f}")
-                st.metric("Max Loss / lot", f"₹{spread['max_loss'] * lot_size:,.0f}")
+                st.metric("Net Credit (per unit)", f"₹{strategy_result['net_credit']:.2f}")
+                st.metric("Max Profit / lot", f"₹{strategy_result['max_profit'] * lot_size:,.0f}")
+                st.metric("Max Loss / lot", f"₹{strategy_result['max_loss'] * lot_size:,.0f}")
             with scol3:
                 margin_str = f"₹{available_margin:,.0f}" if available_margin is not None else "अनुपलब्ध"
                 st.metric("Available Margin", margin_str)
@@ -1610,11 +1896,11 @@ if token_input.strip():
             elif not circuit_breaker_ok:
                 st.error("🚫 **NO TRADE** — दैनिक सर्किट ब्रेकर (कमाल तोटा / कमाल ट्रेड्स) गाठला गेला आहे.")
             else:
-                st.success(f"✅ **FINAL A1 SIGNAL: LIVE** — {spread['strategy'].replace('_',' ')}, {lots} lot(s), सर्व गेट्स पास.")
+                st.success(f"✅ **FINAL A1 SIGNAL: LIVE** — {strategy_result['strategy'].replace('_',' ')}, {lots} lot(s), सर्व गेट्स पास.")
                 if enable_live_trading and confirm_live_trading:
                     with st.spinner("लाईव्ह ऑर्डर प्लेस होत आहे..."):
-                        ok, resp = open_credit_spread_trade(
-                            token_input, symbol, spread, lots, lot_size,
+                        ok, resp = open_multi_leg_trade(
+                            token_input, symbol, strategy_result, lots, lot_size,
                             sl_pct_of_max_loss, target_pct_of_max_profit, product_type,
                         )
                     if ok:
@@ -1659,14 +1945,15 @@ if token_input.strip():
         # (सिस्टीम लाईव्ह ऑटो-ट्रेडिंग करत असल्याने प्रत्येक निर्णयाचा ऑडिट ट्रेल ठेवण्यासाठी)
         # =========================================================
         st.markdown("---")
-        st.subheader("📄 संपूर्ण Market Analysis Report")
+        st.subheader("📄 संपूर्ण Market Analysis Report (PDF)")
         st.caption(
             "OI डेटा, मल्टी-टाईमफ्रेम (1 Day / 1H / 15M) मार्केट स्ट्रक्चर, चार्ट्स, टेक्निकल अ‍ॅनालिसिस, "
-            "VIX/स्ट्रॅटेजी/रिस्क सिझिंग व लाईव्ह ट्रेड्स लॉग — हे सर्व एका HTML फाईलमध्ये."
+            "VIX/स्ट्रॅटेजी/रिस्क सिझिंग व लाईव्ह ट्रेड्स लॉग — हे सर्व एका PDF फाईलमध्ये. "
+            "(चार्ट्स दिसण्यासाठी requirements.txt मध्ये 'kaleido' असणे आवश्यक आहे.)"
         )
 
-        if st.button("📊 रिपोर्ट तयार करा (Generate Report)"):
-            with st.spinner("रिपोर्ट तयार होत आहे — Daily चार्ट फेच केला जातोय..."):
+        if st.button("📊 रिपोर्ट तयार करा (Generate PDF Report)"):
+            with st.spinner("PDF रिपोर्ट तयार होत आहे — Daily चार्ट फेच केला जातोय..."):
                 df_day_report = fetch_candles(token_input, symbol, underlying_price, interval="day")
                 structure_day = classify_market_structure(df_day_report, order=3)
                 structure_1h_report = classify_market_structure(df_1h, order=3)
@@ -1677,33 +1964,33 @@ if token_input.strip():
                 report_st_val = last_st_val if "last_st_val" in locals() else 0.0
                 report_rsi = last_rsi if "last_rsi" in locals() else 0.0
 
-                if all_gates_passed and spread and lots >= 1 and 'circuit_breaker_ok' in locals() and circuit_breaker_ok:
-                    final_signal_text = f"✅ FINAL A1 SIGNAL: LIVE — {spread['strategy'].replace('_',' ')}, {lots} lot(s)"
-                elif all_gates_passed and spread and lots < 1:
+                if strategy_result and lots >= 1 and 'circuit_breaker_ok' in locals() and circuit_breaker_ok:
+                    final_signal_text = f"✅ FINAL A1 SIGNAL: LIVE — {strategy_result['strategy'].replace('_',' ')}, {lots} lot(s)"
+                elif strategy_result and lots < 1:
                     final_signal_text = "🚫 NO TRADE — पुरेसे मार्जिन उपलब्ध नाही (position size < 1 lot)"
-                elif all_gates_passed and spread is None:
-                    final_signal_text = f"🚫 NO TRADE — PoP ≥ {pop_threshold_pct}% अटीनुसार योग्य स्प्रेड सापडला नाही"
+                elif (all_gates_passed or sideways_qualified) and strategy_result is None:
+                    final_signal_text = f"🚫 NO TRADE — PoP ≥ {pop_threshold_pct}% अटीनुसार योग्य स्ट्रॅटेजी सापडली नाही"
                 else:
-                    final_signal_text = "🚫 NO TRADE — पाईपलाईनमधील सर्व गेट्स अजून पूर्ण झालेले नाहीत"
+                    final_signal_text = "🚫 NO TRADE — ना directional गेट्स पूर्ण झाले, ना Sideways अटी जुळल्या"
 
-                report_html = generate_market_analysis_report(
+                pdf_bytes = generate_market_analysis_report_pdf(
                     symbol, underlying_price, atm_strike,
                     df_day_report, df_1h, df_15m,
                     structure_day, structure_1h_report, structure_15m_report,
-                    pipeline_direction, report_st_label, report_st_val, report_rsi,
+                    pipeline_direction, sideways_info, report_st_label, report_st_val, report_rsi,
                     broke, broken_level, pulled_back, retested, rsi_check, confirmed_5m, zone,
                     india_vix, vix_ok, vix_max_threshold,
-                    spread, lots, risk_amount, available_margin, risk_pct_per_trade, pop_threshold_pct,
+                    strategy_result, lots, lot_size, risk_amount, available_margin, risk_pct_per_trade, pop_threshold_pct,
                     final_signal_text,
                     df, hist_df, open_df, closed_df,
                 )
 
-            report_filename = f"A1_Market_Report_{symbol}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.html"
+            report_filename = f"A1_Market_Report_{symbol}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
             st.download_button(
-                label="📥 Download Full Market Analysis Report (.html)",
-                data=report_html,
+                label="📥 Download Full Market Analysis Report (.pdf)",
+                data=pdf_bytes,
                 file_name=report_filename,
-                mime="text/html",
+                mime="application/pdf",
             )
             st.success("✅ रिपोर्ट तयार झाला — वरील बटणावर क्लिक करून डाऊनलोड करा.")
 
