@@ -417,7 +417,7 @@ if token_input.strip():
 
         # --- डीफॉल्ट झूम: सुरुवातीला अलीकडचेच candles दिसावेत (नाहीतर ९० दिवसांचा डेटा दाटीवाटीने दिसतो) ---
         if not df_candles.empty:
-            visible_candles = {"1minute": 150, "30minute": 120, "day": 90}.get(timeframe_option, 120)
+            visible_candles = {"1minute": 600, "30minute": 480, "day": 365}.get(timeframe_option, 120)
             if len(df_candles) > visible_candles:
                 start_view = df_candles["timestamp"].iloc[-visible_candles]
                 end_view = df_candles["timestamp"].iloc[-1]
