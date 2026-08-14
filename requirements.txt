@@ -9,3 +9,4 @@ logzero
 websocket-client
 reportlab
 kaleido
+kaleido==0.2.1
