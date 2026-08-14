@@ -1066,42 +1066,90 @@ from reportlab.pdfbase import pdfmetrics
 from reportlab.pdfbase.ttfonts import TTFont
 from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image as RLImage, PageBreak
-from reportlab.lib.enums import TA_LEFT
+from reportlab.lib.enums import TA_LEFT, TA_CENTER
 
-# --- देवनागरी (मराठी) फॉन्ट रजिस्टर करणे — reportlab च्या डीफॉल्ट फॉन्ट्समध्ये देवनागरी ग्लिफ्स नसतात,
-# त्यामुळे फॉन्ट रजिस्टर केला नाही तर सर्व मराठी मजकूर काळ्या चौकोनांसारखा (■■■) दिसतो. ---
+# --- Font registration — DejaVu Sans gives broad Unicode coverage (checkmarks, triangles, arrows)
+# that Helvetica's base14 encoding doesn't have. True color emoji (Noto Color Emoji etc.) use
+# bitmap/COLR tables that reportlab cannot parse at all, so we use these outline symbols instead. ---
 _RPT_FONT = "Helvetica"
+_RPT_FONT_BOLD = "Helvetica-Bold"
 _RPT_FONT_MISSING_WARNING = None
 try:
-    _font_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts", "NotoSansDevanagari-Regular.ttf")
-    if os.path.exists(_font_path):
-        pdfmetrics.registerFont(TTFont("NotoDevanagari", _font_path))
-        _RPT_FONT = "NotoDevanagari"
+    _font_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
+    _reg_path = os.path.join(_font_dir, "DejaVuSans.ttf")
+    _bold_path = os.path.join(_font_dir, "DejaVuSans-Bold.ttf")
+    if os.path.exists(_reg_path) and os.path.exists(_bold_path):
+        pdfmetrics.registerFont(TTFont("DejaVuSans", _reg_path))
+        pdfmetrics.registerFont(TTFont("DejaVuSans-Bold", _bold_path))
+        _RPT_FONT = "DejaVuSans"
+        _RPT_FONT_BOLD = "DejaVuSans-Bold"
     else:
-        # ही warning इंग्रजीत ठेवली आहे कारण हीच वेळ आहे जेव्हा देवनागरी फॉन्ट उपलब्ध नाही —
-        # मराठीत लिहिली तर ही सूचनाच वाचता येणार नाही.
         _RPT_FONT_MISSING_WARNING = (
-            "WARNING: fonts/NotoSansDevanagari-Regular.ttf not found — Marathi text in this PDF will not "
-            "render correctly. Add this font file to a 'fonts/' folder next to app.py in your repo."
+            "WARNING: fonts/DejaVuSans.ttf and/or fonts/DejaVuSans-Bold.ttf not found — symbols "
+            "(checkmarks, triangles, etc.) in this PDF will not render correctly. Add both font files "
+            "to a 'fonts/' folder next to app.py in your repo."
         )
 except Exception:
-    _RPT_FONT_MISSING_WARNING = "WARNING: Error loading Devanagari font — Marathi text will not render correctly."
+    _RPT_FONT_MISSING_WARNING = "WARNING: Error loading fonts — some symbols may not render correctly."
+
+# --- Colour palette (TradingView-inspired, matches the live dashboard) ---
+_C_BG_DARK = colors.HexColor("#131722")
+_C_ACCENT = colors.HexColor("#2962FF")
+_C_GREEN = colors.HexColor("#089981")
+_C_GREEN_BG = colors.HexColor("#E3F6EF")
+_C_RED = colors.HexColor("#F23645")
+_C_RED_BG = colors.HexColor("#FDECEE")
+_C_AMBER = colors.HexColor("#D68A00")
+_C_AMBER_BG = colors.HexColor("#FDF3DC")
+_C_GREY = colors.HexColor("#787B86")
+_C_GREY_BG = colors.HexColor("#F2F2F2")
+_SECTION_COLORS = [colors.HexColor("#2962FF"), colors.HexColor("#7E57C2"), colors.HexColor("#00897B"),
+                    colors.HexColor("#D68A00"), colors.HexColor("#E64A19")]
 
 _rpt_styles = getSampleStyleSheet()
-_rpt_h1 = ParagraphStyle("rpt_h1", fontName=_RPT_FONT, fontSize=20, leading=24, textColor=colors.HexColor("#131722"), spaceAfter=10)
-_rpt_h2 = ParagraphStyle("rpt_h2", fontName=_RPT_FONT, fontSize=14, leading=18, textColor=colors.HexColor("#2962FF"), spaceBefore=16, spaceAfter=8)
-_rpt_h3 = ParagraphStyle("rpt_h3", fontName=_RPT_FONT, fontSize=11, leading=14, textColor=colors.HexColor("#333333"), spaceBefore=8, spaceAfter=4)
+_rpt_h1 = ParagraphStyle("rpt_h1", fontName=_RPT_FONT_BOLD, fontSize=22, leading=26, textColor=colors.white)
+_rpt_h1_sub = ParagraphStyle("rpt_h1_sub", fontName=_RPT_FONT, fontSize=11, leading=15, textColor=colors.HexColor("#B8BEC9"))
+_rpt_h2 = ParagraphStyle("rpt_h2", fontName=_RPT_FONT_BOLD, fontSize=14, leading=18, textColor=colors.white, spaceBefore=0, spaceAfter=0)
+_rpt_h3 = ParagraphStyle("rpt_h3", fontName=_RPT_FONT_BOLD, fontSize=11, leading=14, textColor=colors.HexColor("#333333"), spaceBefore=8, spaceAfter=4)
 _rpt_normal = ParagraphStyle("rpt_normal", fontName=_RPT_FONT, fontSize=10.5, leading=15, alignment=TA_LEFT)
 _rpt_meta = ParagraphStyle("rpt_meta", fontName=_RPT_FONT, fontSize=10.5, leading=15, textColor=colors.HexColor("#555555"))
-_rpt_value_big = ParagraphStyle("rpt_value_big", fontName=_RPT_FONT, fontSize=15, leading=19, textColor=colors.HexColor("#131722"))
+_rpt_value_big = ParagraphStyle("rpt_value_big", fontName=_RPT_FONT_BOLD, fontSize=16, leading=20, textColor=_C_BG_DARK)
 _rpt_footer = ParagraphStyle("rpt_footer", fontName=_RPT_FONT, fontSize=8, leading=11, textColor=colors.HexColor("#888888"))
-_rpt_warning = ParagraphStyle("rpt_warning", fontName="Helvetica-Bold", fontSize=9, leading=12, textColor=colors.HexColor("#B00020"))
+_rpt_badge_green = ParagraphStyle("rpt_badge_green", fontName=_RPT_FONT_BOLD, fontSize=14, leading=18, textColor=_C_GREEN, alignment=TA_CENTER)
+_rpt_badge_red = ParagraphStyle("rpt_badge_red", fontName=_RPT_FONT_BOLD, fontSize=14, leading=18, textColor=_C_RED, alignment=TA_CENTER)
+_rpt_badge_grey = ParagraphStyle("rpt_badge_grey", fontName=_RPT_FONT_BOLD, fontSize=14, leading=18, textColor=_C_GREY, alignment=TA_CENTER)
+
+
+def _section_header(text, idx):
+    """Coloured full-width banner for each section heading — rotates through an accent palette."""
+    color = _SECTION_COLORS[idx % len(_SECTION_COLORS)]
+    tbl = Table([[Paragraph(text, _rpt_h2)]], colWidths=[18 * cm])
+    tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), color),
+        ("LEFTPADDING", (0, 0), (-1, -1), 10), ("RIGHTPADDING", (0, 0), (-1, -1), 10),
+        ("TOPPADDING", (0, 0), (-1, -1), 7), ("BOTTOMPADDING", (0, 0), (-1, -1), 7),
+    ]))
+    return tbl
+
+
+def _signal_style(text):
+    """Colour classification for a status string — used for both badges and table row tints."""
+    t = str(text).upper()
+    if "BEARISH" in t or "BEARS" in t:
+        return _C_RED, _C_RED_BG
+    if "BULLISH" in t or "BULLS" in t or "LIVE" in t or t.startswith("[OK]") or t == "OK":
+        return _C_GREEN, _C_GREEN_BG
+    if "NO TRADE" in t or "WEAKENING" in t or "[!]" in t:
+        return _C_AMBER, _C_AMBER_BG
+    if t.startswith("[X]") or t.startswith("[NO]"):
+        return _C_RED, _C_RED_BG
+    return _C_GREY, _C_GREY_BG
 
 
 def build_report_chart_image(df, title, zone_info=None, width=620, height=420):
     """
-    kaleido द्वारे candlestick चार्टला PNG bytes मध्ये रूपांतरित करणे, त्यावर BOS/CHoCH रेषा व
-    Demand/Supply झोन (उपलब्ध असल्यास) दाखवत — kaleido उपलब्ध नसल्यास None (PDF तरीही तयार होतो).
+    Render a candlestick chart to PNG via kaleido, annotated with BOS/CHoCH break line and
+    Demand/Supply zones where available. Returns None (gracefully) if kaleido/Chrome isn't available.
     """
     if df is None or df.empty:
         return None
@@ -1110,29 +1158,21 @@ def build_report_chart_image(df, title, zone_info=None, width=620, height=420):
             x=df["timestamp"], open=df["open"], high=df["high"], low=df["low"], close=df["close"],
             increasing_line_color="#089981", decreasing_line_color="#F23645",
         )])
-
         if zone_info:
             demand = zone_info.get("demand_zone")
             supply = zone_info.get("supply_zone")
             bos = zone_info.get("bos_choch")
             if demand:
-                fig.add_hrect(
-                    y0=demand[0], y1=demand[1], fillcolor="#089981", opacity=0.15, line_width=0,
-                    annotation_text="Demand", annotation_position="bottom left", annotation_font_size=9,
-                )
+                fig.add_hrect(y0=demand[0], y1=demand[1], fillcolor="#089981", opacity=0.15, line_width=0,
+                               annotation_text="Demand", annotation_position="bottom left", annotation_font_size=9)
             if supply:
-                fig.add_hrect(
-                    y0=supply[0], y1=supply[1], fillcolor="#F23645", opacity=0.15, line_width=0,
-                    annotation_text="Supply", annotation_position="top left", annotation_font_size=9,
-                )
+                fig.add_hrect(y0=supply[0], y1=supply[1], fillcolor="#F23645", opacity=0.15, line_width=0,
+                               annotation_text="Supply", annotation_position="top left", annotation_font_size=9)
             if bos:
                 line_color = "#089981" if bos["direction"] == "bullish" else "#F23645"
-                fig.add_hline(
-                    y=bos["level"], line_dash="dash", line_color=line_color, line_width=1.6,
-                    annotation_text=f"{bos['type']} ({bos['direction']})",
-                    annotation_position="right", annotation_font_size=10, annotation_font_color=line_color,
-                )
-
+                fig.add_hline(y=bos["level"], line_dash="dash", line_color=line_color, line_width=1.6,
+                               annotation_text=f"{bos['type']} ({bos['direction']})",
+                               annotation_position="right", annotation_font_size=10, annotation_font_color=line_color)
         fig.update_layout(
             title=title, template="plotly_white", width=width, height=height,
             margin=dict(l=10, r=110, t=36, b=10), xaxis_rangeslider_visible=False,
@@ -1142,8 +1182,26 @@ def build_report_chart_image(df, title, zone_info=None, width=620, height=420):
         return None
 
 
+_MISSING_GLYPH_MAP = {
+    # DejaVu Sans (used throughout this PDF) doesn't include these newer colour-emoji codepoints —
+    # verified by checking its cmap directly rather than assuming. Substituted with symbols that
+    # ARE in DejaVu Sans; actual colour comes from the cell/text colouring in _signal_style(), not the glyph.
+    "\U0001F7E2": "\u25B2", "\U0001F534": "\u25BC", "\U0001F7E1": "\u25B2", "\U0001F7E0": "\u25BC",
+    "\u2705": "\u2713", "\U0001F6AB": "\u2717", "\u274C": "\u2717",
+    "\U0001F3AF": "", "\U0001F9EC": "", "\U0001F4CA": "", "\U0001F4C4": "",
+}
+
+
+def _fix_missing_glyphs(s):
+    """Swap emoji codepoints that DejaVu Sans can't render for ones it can (checked via cmap, not guessed)."""
+    if not isinstance(s, str):
+        return s
+    for bad, good in _MISSING_GLYPH_MAP.items():
+        s = s.replace(bad, good)
+    return s
+
+
 def _table_font_size(ncols):
-    """स्तंभांच्या संख्येनुसार फॉन्ट आकार आपोआप ठरवणे (Portrait मोडमध्ये रुंद टेबल्स बसवण्यासाठी)."""
     if ncols <= 3:
         return 10
     if ncols <= 5:
@@ -1151,48 +1209,69 @@ def _table_font_size(ncols):
     return 7.5
 
 
-_PDF_EMOJI_MAP = {
-    "✅": "[OK]", "❌": "[X]", "🟢": "[UP]", "🔴": "[DOWN]", "🚫": "[NO]",
-    "🟡": "[!]", "🟠": "[!]", "⚪": "[-]", "📊": "", "🧬": "", "🎯": "", "📄": "", "➡️": "->",
-    "±": "+/-", "⚠": "[!]", "⚠️": "[!]",
-}
-
-
-def _pdf_text(s):
-    """Devanagari फॉन्टमध्ये इमोजी ग्लिफ्स नसतात (रिकामे चौकोन दिसतात), म्हणून PDF मध्ये टाकण्याआधी
-    इमोजींना साध्या मजकुरात रूपांतरित करणे. (डॅशबोर्ड UI मध्ये इमोजी तशाच ठेवल्या आहेत — ब्राउझर त्या दाखवतो.)"""
-    if not isinstance(s, str):
-        return s
-    for emo, plain in _PDF_EMOJI_MAP.items():
-        s = s.replace(emo, plain)
-    return s
-
-
-def df_to_reportlab_table(df, empty_msg="डेटा उपलब्ध नाही.", max_rows=40):
-    """pandas DataFrame ला reportlab Table (किंवा डेटा नसल्यास Paragraph) मध्ये रूपांतरित करणे."""
+def df_to_reportlab_table(df, empty_msg="No data available.", max_rows=40, color_columns=None):
+    """
+    Convert a pandas DataFrame to a reportlab Table (or a Paragraph if empty).
+    color_columns: optional list of column names whose cells get a colour tint based on their
+    text content (bullish/green, bearish/red, weakening/amber) — this is what makes the OI and
+    signal tables visually informative rather than just black-on-white grids.
+    """
     if df is None or df.empty:
-        return Paragraph(_pdf_text(empty_msg), _rpt_normal)
+        return Paragraph(empty_msg, _rpt_normal)
     display_df = df.head(max_rows)
     font_size = _table_font_size(len(display_df.columns))
-    data = [[_pdf_text(c) for c in display_df.columns]] + [
-        [_pdf_text(v) for v in row] for row in display_df.astype(str).values.tolist()
-    ]
+    columns = list(display_df.columns)
+    raw_rows = display_df.astype(str).values.tolist()
+    data = [columns] + [[_fix_missing_glyphs(v) for v in row] for row in raw_rows]
     tbl = Table(data, repeatRows=1, hAlign="LEFT")
-    tbl.setStyle(TableStyle([
+    style_cmds = [
         ("FONTNAME", (0, 0), (-1, -1), _RPT_FONT),
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e222d")),
+        ("FONTNAME", (0, 0), (-1, 0), _RPT_FONT_BOLD),
+        ("BACKGROUND", (0, 0), (-1, 0), _C_BG_DARK),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("FONTSIZE", (0, 0), (-1, -1), font_size),
         ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
-        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f2f2f2")]),
+        ("ROWBACKGROUNDS", (0, 1), (-1, -1), [colors.white, colors.HexColor("#f7f7f9")]),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
-        ("TOPPADDING", (0, 0), (-1, -1), 4),
-        ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
-    ]))
+        ("TOPPADDING", (0, 0), (-1, -1), 4), ("BOTTOMPADDING", (0, 0), (-1, -1), 4),
+    ]
+    if color_columns:
+        for col_name in color_columns:
+            if col_name not in columns:
+                continue
+            col_idx = columns.index(col_name)
+            for row_idx, row_vals in enumerate(raw_rows, start=1):
+                text_color, bg_color = _signal_style(row_vals[col_idx])
+                style_cmds.append(("TEXTCOLOR", (col_idx, row_idx), (col_idx, row_idx), text_color))
+                style_cmds.append(("BACKGROUND", (col_idx, row_idx), (col_idx, row_idx), bg_color))
+                style_cmds.append(("FONTNAME", (col_idx, row_idx), (col_idx, row_idx), _RPT_FONT_BOLD))
+    tbl.setStyle(TableStyle(style_cmds))
     note = None
     if len(df) > max_rows:
-        note = Paragraph(f"(पहिल्या {max_rows} पैकी दाखवले — एकूण {len(df)} रांगा)", _rpt_footer)
+        note = Paragraph(f"(showing first {max_rows} of {len(df)} rows)", _rpt_footer)
     return [tbl, note] if note else tbl
+
+
+def _kv_table(rows, usable_width, key_ratio=0.35, color_value_rows=None):
+    """Two-column key/value table with a dark key column — optionally colours specific value rows."""
+    color_value_rows = color_value_rows or set()
+    clean_rows = [[_fix_missing_glyphs(c) for c in row] for row in rows]
+    tbl = Table(clean_rows, hAlign="LEFT", colWidths=[usable_width * key_ratio, usable_width * (1 - key_ratio)])
+    style_cmds = [
+        ("FONTNAME", (0, 0), (-1, -1), _RPT_FONT),
+        ("FONTNAME", (0, 0), (0, -1), _RPT_FONT_BOLD),
+        ("BACKGROUND", (0, 0), (0, -1), _C_BG_DARK), ("TEXTCOLOR", (0, 0), (0, -1), colors.white),
+        ("FONTSIZE", (0, 0), (-1, -1), 10.5), ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+        ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
+        ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
+    ]
+    for r in color_value_rows:
+        text_color, bg_color = _signal_style(rows[r][1])
+        style_cmds.append(("TEXTCOLOR", (1, r), (1, r), text_color))
+        style_cmds.append(("BACKGROUND", (1, r), (1, r), bg_color))
+        style_cmds.append(("FONTNAME", (1, r), (1, r), _RPT_FONT_BOLD))
+    tbl.setStyle(TableStyle(style_cmds))
+    return tbl
 
 
 def generate_market_analysis_report_pdf(
@@ -1207,121 +1286,141 @@ def generate_market_analysis_report_pdf(
     chain_df, oi_hist_df, open_trades_df, closed_trades_df,
     news_data=None,
 ):
-    """पूर्ण Market Analysis Report (OI डेटा + मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर + BOS/CHoCH चार्ट्स + न्यूज) PDF स्वरूपात तयार करून bytes परत करणे."""
+    """Full Market Analysis Report (OI data + multi-timeframe structure + BOS/CHoCH charts + news), in English, PDF bytes."""
     generated_at = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%d-%b-%Y %H:%M:%S IST")
     buf = io.BytesIO()
-    doc = SimpleDocTemplate(
-        buf, pagesize=A4,
-        leftMargin=1.4 * cm, rightMargin=1.4 * cm, topMargin=1.4 * cm, bottomMargin=1.4 * cm,
-    )
+    doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=1.4 * cm, rightMargin=1.4 * cm, topMargin=1.2 * cm, bottomMargin=1.2 * cm)
     usable_width = A4[0] - 2.8 * cm
     story = []
+    sec = [0]  # rolling section-colour index
 
-    story.append(Paragraph("A1 Trading System — Market Analysis Report", _rpt_h1))
-    story.append(Paragraph(
-        f"Symbol: <b>{symbol}</b><br/>Spot: <b>₹{underlying_price:,.2f}</b> &nbsp;|&nbsp; "
-        f"ATM Strike: <b>{atm_strike:.0f}</b><br/>Generated: <b>{generated_at}</b>", _rpt_value_big,
-    ))
+    def next_section(text):
+        story.append(_section_header(text, sec[0]))
+        sec[0] += 1
+        story.append(Spacer(1, 8))
+
+    # --- Title banner ---
+    title_tbl = Table(
+        [[Paragraph("A1 TRADING SYSTEM", _rpt_h1)], [Paragraph("Market Analysis Report", _rpt_h1_sub)]],
+        colWidths=[18 * cm],
+    )
+    title_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), _C_BG_DARK),
+        ("LEFTPADDING", (0, 0), (-1, -1), 14), ("TOPPADDING", (0, 0), (-1, 0), 14),
+        ("BOTTOMPADDING", (0, -1), (-1, -1), 14), ("TOPPADDING", (0, 1), (-1, 1), 0),
+    ]))
+    story.append(title_tbl)
+    story.append(Spacer(1, 10))
+
+    meta_tbl = Table([[
+        Paragraph(f"Symbol<br/><b>{symbol}</b>", _rpt_normal),
+        Paragraph(f"Spot Price<br/><b>Rs {underlying_price:,.2f}</b>", _rpt_normal),
+        Paragraph(f"ATM Strike<br/><b>{atm_strike:.0f}</b>", _rpt_normal),
+        Paragraph(f"Generated<br/><b>{generated_at}</b>", _rpt_normal),
+    ]], colWidths=[usable_width / 4] * 4)
+    meta_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), _C_GREY_BG), ("GRID", (0, 0), (-1, -1), 0.4, colors.white),
+        ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8),
+        ("LEFTPADDING", (0, 0), (-1, -1), 10),
+    ]))
+    story.append(meta_tbl)
+    story.append(Spacer(1, 10))
     if _RPT_FONT_MISSING_WARNING:
+        story.append(Paragraph(_RPT_FONT_MISSING_WARNING, ParagraphStyle("warn", fontName="Helvetica-Bold", fontSize=9, textColor=_C_RED)))
         story.append(Spacer(1, 6))
-        story.append(Paragraph(_RPT_FONT_MISSING_WARNING, _rpt_warning))
-    story.append(Spacer(1, 8))
 
-    # --- 0. राष्ट्रीय व आंतरराष्ट्रीय मार्केट न्यूज ---
-    story.append(Paragraph("0. मार्केट न्यूज (राष्ट्रीय व आंतरराष्ट्रीय)", _rpt_h2))
+    # --- 0. News ---
+    next_section("Market News (National & International)")
     if news_data:
         for src in news_data:
-            story.append(Paragraph(src["source"], _rpt_h3))
+            story.append(Paragraph(_fix_missing_glyphs(src["source"]), _rpt_h3))
             for h in src["headlines"]:
-                story.append(Paragraph(f"• {_pdf_text(h['title'])}", _rpt_normal))
+                story.append(Paragraph(f"\u2022 {_fix_missing_glyphs(h['title'])}", _rpt_normal))
             story.append(Spacer(1, 4))
     else:
-        story.append(Paragraph("न्यूज उपलब्ध नाही (फीड अनुपलब्ध किंवा नेटवर्क त्रुटी).", _rpt_normal))
+        story.append(Paragraph("News unavailable (feed unreachable or network error).", _rpt_normal))
+    story.append(Spacer(1, 8))
 
-    # --- 1. मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर ---
-    story.append(Paragraph("1. मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर (Day / 1H / 15M)", _rpt_h2))
-    structure_data = [
-        ["Timeframe", "Structure", "Last Swing High", "Last Swing Low"],
-        ["1 Day", structure_day["structure"], str(structure_day.get("last_swing_high") or "—"), str(structure_day.get("last_swing_low") or "—")],
-        ["1 Hour", structure_1h["structure"], str(structure_1h.get("last_swing_high") or "—"), str(structure_1h.get("last_swing_low") or "—")],
-        ["15 Min", structure_15m["structure"], str(structure_15m.get("last_swing_high") or "—"), str(structure_15m.get("last_swing_low") or "—")],
-    ]
-    st_tbl = Table(structure_data, hAlign="LEFT", colWidths=[usable_width / 4] * 4)
-    st_tbl.setStyle(TableStyle([
-        ("FONTNAME", (0, 0), (-1, -1), _RPT_FONT),
-        ("BACKGROUND", (0, 0), (-1, 0), colors.HexColor("#1e222d")), ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
-        ("FONTSIZE", (0, 0), (-1, -1), 10), ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
-        ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-    ]))
-    story.append(st_tbl)
+    # --- 1. Multi-timeframe structure ---
+    next_section("Multi-Timeframe Market Structure (Day / 1H / 15M)")
+    structure_rows = [["Timeframe", "Structure", "Last Swing High", "Last Swing Low"]]
+    for label, s in [("1 Day", structure_day), ("1 Hour", structure_1h), ("15 Min", structure_15m)]:
+        structure_rows.append([label, s["structure"], str(s.get("last_swing_high") or "-"), str(s.get("last_swing_low") or "-")])
+    st_tbl = df_to_reportlab_table(pd.DataFrame(structure_rows[1:], columns=structure_rows[0]), color_columns=["Structure"])
+    story.extend(st_tbl if isinstance(st_tbl, list) else [st_tbl])
+    story.append(Spacer(1, 8))
 
-    # --- 2. चार्ट्स (BOS/CHoCH + Demand/Supply झोन प्रत्येक टाईमफ्रेमनुसार) ---
+    # --- 2. Charts ---
     story.append(PageBreak())
-    story.append(Paragraph("2. चार्ट्स — BOS/CHoCH व Demand/Supply झोन (टाईमफ्रेमनुसार)", _rpt_h2))
+    next_section("Charts: BOS / CHoCH & Demand-Supply Zones (per timeframe)")
     any_chart = False
-    for df_c, structure_c, label in [(df_day, structure_day, "Daily"), (df_1h, structure_1h, "1 Hour"), (df_15m, structure_15m, "15 Minute")]:
+    for df_c, label in [(df_day, "Daily"), (df_1h, "1 Hour"), (df_15m, "15 Minute")]:
         zone_info = analyze_chart_zones(df_c) if df_c is not None and not df_c.empty else None
-        img_bytes = build_report_chart_image(df_c, f"{symbol} — {label}", zone_info=zone_info)
+        img_bytes = build_report_chart_image(df_c, f"{symbol} - {label}", zone_info=zone_info)
         if img_bytes:
             img_w = usable_width
             img_h = img_w * 420 / 620
             story.append(RLImage(io.BytesIO(img_bytes), width=img_w, height=img_h))
             if zone_info and zone_info.get("bos_choch"):
                 b = zone_info["bos_choch"]
-                story.append(Paragraph(f"{label}: {b['type']} ({b['direction']}) @ {b['level']:,.2f}", _rpt_footer))
+                arrow = "\u25B2" if b["direction"] == "bullish" else "\u25BC"
+                color = _C_GREEN if b["direction"] == "bullish" else _C_RED
+                story.append(Paragraph(
+                    f"{label}: {arrow} {b['type']} ({b['direction']}) @ {b['level']:,.2f}",
+                    ParagraphStyle("bos", fontName=_RPT_FONT_BOLD, fontSize=9.5, textColor=color),
+                ))
             story.append(Spacer(1, 10))
             any_chart = True
     if not any_chart:
         story.append(Paragraph(
-            "चार्ट्स तयार होऊ शकले नाहीत (kaleido पॅकेज उपलब्ध नाही / इमेज एक्सपोर्ट अयशस्वी). "
-            "requirements.txt मध्ये 'kaleido' जोडा.", _rpt_normal,
+            "Charts could not be generated (kaleido package unavailable or image export failed). "
+            "Add 'kaleido==0.2.1' to requirements.txt.", _rpt_normal,
         ))
 
     # --- 3. Direction Engine / Technical ---
     story.append(PageBreak())
-    story.append(Paragraph("3. Direction Engine व टेक्निकल अ‍ॅनालिसिस", _rpt_h2))
-    rsi_str = f"{rsi_check['rsi']:.1f}" if rsi_check.get("rsi") is not None else "—"
-    tech_data = [
-        ["Direction Engine Output", direction_final or "NEUTRAL / अपुरा डेटा"],
+    next_section("Direction Engine & Technical Analysis")
+    rsi_str = f"{rsi_check['rsi']:.1f}" if rsi_check.get("rsi") is not None else "-"
+    check = "\u2713"
+    cross = "\u2717"
+    tech_rows = [
+        ["Direction Engine Output", direction_final or "NEUTRAL / insufficient data"],
         ["Supertrend (1H)", f"{last_st_dir_label} (Level: {last_st_val:,.2f})"],
         ["RSI-14 (15M)", f"{last_rsi:.1f}"],
-        ["Break Detection", ("[OK] ब्रेक झाली" if broke else "[X] नाही") + (f" (level: {broken_level:,.2f})" if broken_level else "")],
-        ["Pullback / Retest", f"{'[OK]' if pulled_back else '[X]'} / {'[OK]' if retested else '[X]'}"],
-        ["RSI Momentum", f"{'[OK] जुळते' if rsi_check['momentum_ok'] else '[X] जुळत नाही'} (RSI: {rsi_str})"],
+        ["Break Detection", (f"{check} Broken" if broke else f"{cross} Not broken") + (f" (level: {broken_level:,.2f})" if broken_level else "")],
+        ["Pullback / Retest", f"{check if pulled_back else cross} / {check if retested else cross}"],
+        ["RSI Momentum", (f"{check} Aligned" if rsi_check['momentum_ok'] else f"{cross} Not aligned") + f" (RSI: {rsi_str})"],
         ["RSI Divergence", rsi_check["divergence"]],
-        ["5M Confirmation", "[OK]" if confirmed_5m else "[X]"],
-        ["Supply/Demand Zone", str(zone) if zone else "—"],
+        ["5M Confirmation", check if confirmed_5m else cross],
+        ["Supply/Demand Zone", str(zone) if zone else "-"],
     ]
     if sideways_info is not None:
-        tech_data.append(["Sideways Range %", str(sideways_info.get("range_pct"))])
-        tech_data.append(["Sideways Qualified", ("[OK] " + sideways_info["strategy_type"]) if sideways_info["is_sideways"] else "[X]"])
-    tech_data = [[_pdf_text(cell) for cell in row] for row in tech_data]
-    tech_tbl = Table(tech_data, hAlign="LEFT", colWidths=[usable_width * 0.35, usable_width * 0.65])
-    tech_tbl.setStyle(TableStyle([
-        ("FONTNAME", (0, 0), (-1, -1), _RPT_FONT),
-        ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#1e222d")), ("TEXTCOLOR", (0, 0), (0, -1), colors.white),
-        ("FONTSIZE", (0, 0), (-1, -1), 10), ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
-        ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-    ]))
-    story.append(tech_tbl)
+        tech_rows.append(["Sideways Range %", str(sideways_info.get("range_pct"))])
+        tech_rows.append(["Sideways Qualified", (f"{check} " + sideways_info["strategy_type"]) if sideways_info["is_sideways"] else cross])
+    story.append(_kv_table(tech_rows, usable_width, color_value_rows={0}))
+    story.append(Spacer(1, 8))
 
-    # --- 4 व 5. OI डेटा ---
+    # --- 4 & 5. OI data ---
     story.append(PageBreak())
-    story.append(Paragraph("4. Option Chain OI डेटा (ATM +/-6 strikes)", _rpt_h2))
-    t = df_to_reportlab_table(chain_df)
+    next_section("Option Chain OI Data (ATM +/- 6 strikes)")
+    t = df_to_reportlab_table(chain_df, color_columns=["Dominance"])
+    story.extend(t if isinstance(t, list) else [t])
+    story.append(Spacer(1, 10))
+
+    next_section("Put-Call OI Diff Tracker (today, every 10 minutes)")
+    t = df_to_reportlab_table(oi_hist_df, color_columns=["Signal"])
     story.extend(t if isinstance(t, list) else [t])
 
-    story.append(Paragraph("5. Put-Call OI Diff Tracker (आजचा इतिहास, दर 10 मिनिटे)", _rpt_h2))
-    t = df_to_reportlab_table(oi_hist_df)
-    story.extend(t if isinstance(t, list) else [t])
-
-    # --- 6. VIX व Strategy Selection ---
+    # --- 6. VIX & Strategy Selection ---
     story.append(PageBreak())
-    story.append(Paragraph("6. India VIX Filter व Strategy Selection", _rpt_h2))
-    vix_str = f"{india_vix:.2f}" if india_vix is not None else "अनुपलब्ध"
-    story.append(Paragraph(_pdf_text(
-        f"India VIX: <b>{vix_str}</b> (कमाल मर्यादा: {vix_max_threshold}) — "
-        f"{'[OK] ट्रेडिंगसाठी ठीक' if vix_ok else '[NO] NO TRADE'}"), _rpt_value_big,
+    next_section("India VIX Filter & Strategy Selection")
+    vix_str = f"{india_vix:.2f}" if india_vix is not None else "unavailable"
+    vix_status = "OK for trading" if vix_ok else "NO TRADE"
+    vix_color = _C_GREEN if vix_ok else _C_RED
+    vix_color_hex = "#089981" if vix_ok else "#F23645"
+    story.append(Paragraph(
+        f"India VIX: <b>{vix_str}</b> (max threshold: {vix_max_threshold}) &mdash; "
+        f"<font color='{vix_color_hex}'><b>{vix_status}</b></font>", _rpt_value_big,
     ))
     story.append(Spacer(1, 8))
 
@@ -1333,52 +1432,57 @@ def generate_market_analysis_report_pdf(
             strat_rows.append([leg["role"].replace("_", " ").title(), f"{leg['strike']:.0f} ({leg['transaction_type']})"])
         strat_rows += [
             ["PoP (approx)", f"{pop_display}%"],
-            ["Net Credit / unit", f"₹{strategy_result['net_credit']:.2f}"],
-            ["Max Profit / lot", f"₹{strategy_result['max_profit'] * lot_size:,.0f}" if lot_size else f"₹{strategy_result['max_profit']:.2f}"],
-            ["Max Loss / lot", f"₹{strategy_result['max_loss'] * lot_size:,.0f}" if lot_size else f"₹{strategy_result['max_loss']:.2f}"],
-            ["PoP Threshold वापरलेला", f"{pop_threshold_pct}%"],
-            ["Available Margin", f"₹{available_margin:,.0f}" if available_margin is not None else "अनुपलब्ध"],
-            ["Risk % / Amount", f"{risk_pct_per_trade}% (₹{risk_amount:,.0f})"],
+            ["Net Credit / unit", f"Rs {strategy_result['net_credit']:.2f}"],
+            ["Max Profit / lot", f"Rs {strategy_result['max_profit'] * lot_size:,.0f}" if lot_size else f"Rs {strategy_result['max_profit']:.2f}"],
+            ["Max Loss / lot", f"Rs {strategy_result['max_loss'] * lot_size:,.0f}" if lot_size else f"Rs {strategy_result['max_loss']:.2f}"],
+            ["PoP Threshold used", f"{pop_threshold_pct}%"],
+            ["Available Margin", f"Rs {available_margin:,.0f}" if available_margin is not None else "unavailable"],
+            ["Risk % / Amount", f"{risk_pct_per_trade}% (Rs {risk_amount:,.0f})"],
             ["Position Size", f"{lots} lot(s)"],
         ]
-        strat_tbl = Table(strat_rows, hAlign="LEFT", colWidths=[usable_width * 0.4, usable_width * 0.6])
-        strat_tbl.setStyle(TableStyle([
-            ("FONTNAME", (0, 0), (-1, -1), _RPT_FONT),
-            ("BACKGROUND", (0, 0), (0, -1), colors.HexColor("#1e222d")), ("TEXTCOLOR", (0, 0), (0, -1), colors.white),
-            ("FONTSIZE", (0, 0), (-1, -1), 10), ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
-            ("TOPPADDING", (0, 0), (-1, -1), 5), ("BOTTOMPADDING", (0, 0), (-1, -1), 5),
-        ]))
-        story.append(strat_tbl)
+        story.append(_kv_table(strat_rows, usable_width, key_ratio=0.4))
     else:
         story.append(Paragraph(
-            "या क्षणी कोणतीही स्ट्रॅटेजी निवडली गेली नाही (गेट्स अपूर्ण, Sideways अटी न जुळणे, किंवा PoP थ्रेशोल्ड न जुळणे).",
+            "No strategy was selected at this time (gates incomplete, sideways conditions not met, or PoP threshold not met).",
             _rpt_normal,
         ))
 
     # --- 7. Final Signal ---
     story.append(Spacer(1, 10))
-    story.append(Paragraph("7. Final A1 Signal", _rpt_h2))
-    story.append(Paragraph(f"<b>{_pdf_text(final_signal_text)}</b>", ParagraphStyle("final", fontName=_RPT_FONT, fontSize=14, leading=18)))
+    next_section("Final A1 Signal")
+    sig_color, sig_bg = _signal_style(final_signal_text)
+    sig_tbl = Table([[Paragraph(_fix_missing_glyphs(final_signal_text),
+                       ParagraphStyle("finalsig", fontName=_RPT_FONT_BOLD, fontSize=13, leading=17, textColor=sig_color))]],
+                     colWidths=[usable_width])
+    sig_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), sig_bg), ("BOX", (0, 0), (-1, -1), 1, sig_color),
+        ("TOPPADDING", (0, 0), (-1, -1), 10), ("BOTTOMPADDING", (0, 0), (-1, -1), 10),
+        ("LEFTPADDING", (0, 0), (-1, -1), 12),
+    ]))
+    story.append(sig_tbl)
 
     # --- 8. Live Trades ---
     story.append(PageBreak())
-    story.append(Paragraph("8. Live Trades Log", _rpt_h2))
-    story.append(Paragraph("सद्य उघडे (OPEN) ट्रेड्स", _rpt_h3))
-    t = df_to_reportlab_table(open_trades_df, "सद्य कोणतेही उघडे ट्रेड्स नाहीत.")
+    next_section("Live Trades Log")
+    story.append(Paragraph("Currently Open Trades", _rpt_h3))
+    t = df_to_reportlab_table(open_trades_df, "No open trades right now.")
     story.extend(t if isinstance(t, list) else [t])
-    story.append(Paragraph("आजचे बंद झालेले ट्रेड्स", _rpt_h3))
-    t = df_to_reportlab_table(closed_trades_df, "आज अजून कोणतेही ट्रेड्स बंद झालेले नाहीत.")
+    story.append(Spacer(1, 8))
+    story.append(Paragraph("Trades Closed Today", _rpt_h3))
+    t = df_to_reportlab_table(closed_trades_df, "No trades closed yet today.")
     story.extend(t if isinstance(t, list) else [t])
 
     story.append(Spacer(1, 14))
     story.append(Paragraph(
-        "हा रिपोर्ट AMW A1 Trading System (app.py) द्वारे स्वयंचलितपणे तयार केला आहे — वैयक्तिक रेकॉर्ड-कीपिंग व "
-        "ट्रेडिंग निर्णयांचे ऑडिट ट्रेल यासाठी. ही गुंतवणूक सल्ला नाही.", _rpt_footer,
+        "This report was generated automatically by the AMW A1 Trading System (app.py) for personal "
+        "record-keeping and as an audit trail for trading decisions. This is not investment advice.",
+        _rpt_footer,
     ))
 
     doc.build(story)
     buf.seek(0)
     return buf.getvalue()
+
 
 
 
@@ -1852,6 +1956,150 @@ if token_input.strip():
         st.dataframe(styled_df, use_container_width=True, height=500)
 
         # =========================================================
+        # ७.५ Manual Trading Panel — Option Chain मधून थेट ऑर्डर + Basket Orders
+        # (place_multi_leg_order हेच आधीच वापरलेले व verified Upstox Multi Order API वापरते)
+        # =========================================================
+        st.markdown("---")
+        st.subheader("🖐️ Manual Trading Panel")
+        st.caption(
+            "वरील Option Chain मधून कोणताही strike/CE/PE निवडून थेट ऑर्डर द्या, किंवा अनेक legs Basket मध्ये "
+            "जमा करून एकत्र प्लेस करा. Order Types: MARKET, LIMIT, SL, SL-M. लाईव्ह प्लेसमेंटसाठी साईडबारमधील "
+            "'ENABLE LIVE TRADING' + पुष्टीकरण दोन्ही आवश्यक आहेत."
+        )
+
+        if "order_basket" not in st.session_state:
+            st.session_state.order_basket = []
+
+        available_strikes = sorted({item.get("strike_price") for item in raw_chain if item.get("strike_price") is not None})
+
+        if not available_strikes:
+            st.warning("Option chain मधून strikes उपलब्ध नाहीत.")
+        else:
+            mtc1, mtc2, mtc3, mtc4 = st.columns(4)
+            with mtc1:
+                default_idx = available_strikes.index(atm_strike) if atm_strike in available_strikes else 0
+                manual_strike = st.selectbox("Strike", available_strikes, index=default_idx, key="manual_strike")
+            with mtc2:
+                manual_side = st.selectbox("Option", ["CE", "PE"], key="manual_side")
+            with mtc3:
+                manual_txn = st.selectbox("Action", ["BUY", "SELL"], key="manual_txn")
+            with mtc4:
+                manual_order_type = st.selectbox("Order Type", ["MARKET", "LIMIT", "SL", "SL-M"], key="manual_order_type")
+
+            mtc5, mtc6, mtc7 = st.columns(3)
+            with mtc5:
+                manual_lots = st.number_input("Lots", min_value=1, value=1, step=1, key="manual_lots")
+            with mtc6:
+                manual_price = st.number_input(
+                    "Price (LIMIT / SL साठी आवश्यक)", min_value=0.0, value=0.0, step=0.05,
+                    key="manual_price", disabled=manual_order_type not in ("LIMIT", "SL"),
+                )
+            with mtc7:
+                manual_trigger = st.number_input(
+                    "Trigger Price (SL / SL-M साठी आवश्यक)", min_value=0.0, value=0.0, step=0.05,
+                    key="manual_trigger", disabled=manual_order_type not in ("SL", "SL-M"),
+                )
+
+            side_key = "call_options" if manual_side == "CE" else "put_options"
+            manual_lookup = _pop_lookup(raw_chain, side_key, manual_strike)
+
+            if not manual_lookup or not manual_lookup.get("instrument_key"):
+                st.warning("या strike/option साठी instrument सापडला नाही.")
+            else:
+                ltp_display = f"₹{manual_lookup['ltp']:.2f}" if manual_lookup.get("ltp") is not None else "अनुपलब्ध"
+                st.caption(
+                    f"LTP: {ltp_display} · Instrument: {manual_lookup['instrument_key']} · "
+                    f"Qty: {manual_lots * lot_size} ({manual_lots} lot × {lot_size})"
+                )
+
+                order_valid = True
+                if manual_order_type in ("LIMIT", "SL") and manual_price <= 0:
+                    st.error("LIMIT / SL ऑर्डरसाठी Price > 0 असणे आवश्यक आहे.")
+                    order_valid = False
+                if manual_order_type in ("SL", "SL-M") and manual_trigger <= 0:
+                    st.error("SL / SL-M ऑर्डरसाठी Trigger Price > 0 असणे आवश्यक आहे.")
+                    order_valid = False
+
+                bcol1, bcol2 = st.columns(2)
+                with bcol1:
+                    if st.button("➕ Basket मध्ये जोडा", disabled=not order_valid):
+                        st.session_state.order_basket.append({
+                            "Strike": manual_strike, "Option": manual_side, "Action": manual_txn,
+                            "Order Type": manual_order_type, "Lots": manual_lots,
+                            "Price": manual_price if manual_order_type in ("LIMIT", "SL") else 0,
+                            "Trigger": manual_trigger if manual_order_type in ("SL", "SL-M") else 0,
+                            "instrument_key": manual_lookup["instrument_key"],
+                        })
+                        st.success("Basket मध्ये leg जोडला गेला.")
+                        st.rerun()
+                with bcol2:
+                    if st.button("⚡ आत्ताच Single Order प्लेस करा (LIVE)", disabled=not order_valid):
+                        if not (enable_live_trading and confirm_live_trading):
+                            st.error("साईडबारमध्ये 'ENABLE LIVE TRADING' + पुष्टीकरण दोन्ही आधी टिक करा.")
+                        else:
+                            order = {
+                                "quantity": manual_lots * lot_size, "product": product_type, "validity": "DAY",
+                                "price": manual_price if manual_order_type in ("LIMIT", "SL") else 0,
+                                "tag": "MANUAL", "instrument_token": manual_lookup["instrument_key"],
+                                "order_type": manual_order_type, "transaction_type": manual_txn,
+                                "disclosed_quantity": 0,
+                                "trigger_price": manual_trigger if manual_order_type in ("SL", "SL-M") else 0,
+                                "is_amo": False,
+                            }
+                            status_code, resp = place_multi_leg_order(token_input, [order])
+                            if status_code == 200 and resp.get("status") == "success":
+                                st.success(f"✅ ऑर्डर प्लेस झाला — Order ID: {resp.get('data', {}).get('order_ids')}")
+                            else:
+                                st.error(f"❌ ऑर्डर अयशस्वी: {resp}")
+
+        if st.session_state.order_basket:
+            st.markdown("##### 🧺 सद्य Basket")
+            basket_df = pd.DataFrame(st.session_state.order_basket).drop(columns=["instrument_key"])
+            st.dataframe(basket_df, use_container_width=True)
+
+            remove_idx = st.selectbox(
+                "काढून टाकण्यासाठी leg निवडा (ऐच्छिक)",
+                options=list(range(len(st.session_state.order_basket))),
+                format_func=lambda i: (
+                    f"{i+1}. {st.session_state.order_basket[i]['Action']} "
+                    f"{st.session_state.order_basket[i]['Strike']} {st.session_state.order_basket[i]['Option']} "
+                    f"({st.session_state.order_basket[i]['Order Type']})"
+                ),
+                key="remove_idx",
+            )
+            rcol1, rcol2, rcol3 = st.columns(3)
+            with rcol1:
+                if st.button("🗑️ ही Leg काढा"):
+                    st.session_state.order_basket.pop(remove_idx)
+                    st.rerun()
+            with rcol2:
+                if st.button("🧹 संपूर्ण Basket रिकामी करा"):
+                    st.session_state.order_basket = []
+                    st.rerun()
+            with rcol3:
+                if st.button("🚀 संपूर्ण Basket प्लेस करा (LIVE)"):
+                    if not (enable_live_trading and confirm_live_trading):
+                        st.error("साईडबारमध्ये 'ENABLE LIVE TRADING' + पुष्टीकरण दोन्ही आधी टिक करा.")
+                    else:
+                        basket_orders = [
+                            {
+                                "quantity": leg["Lots"] * lot_size, "product": product_type, "validity": "DAY",
+                                "price": leg["Price"], "tag": "BASKET", "instrument_token": leg["instrument_key"],
+                                "order_type": leg["Order Type"], "transaction_type": leg["Action"],
+                                "disclosed_quantity": 0, "trigger_price": leg["Trigger"], "is_amo": False,
+                            }
+                            for leg in st.session_state.order_basket
+                        ]
+                        status_code, resp = place_multi_leg_order(token_input, basket_orders)
+                        if status_code == 200 and resp.get("status") == "success":
+                            st.success(f"✅ Basket प्लेस झाला — Order IDs: {resp.get('data', {}).get('order_ids')}")
+                            st.session_state.order_basket = []
+                        else:
+                            st.error(f"❌ Basket अयशस्वी: {resp}")
+        else:
+            st.caption("सद्य Basket रिकामी आहे.")
+
+        # =========================================================
         # ८. Put-Call OI Diff Tracker — दर १० मिनिटांनी snapshot (Bullish/Bearish)
         #    Strike range: existing option chain टेबलप्रमाणेच ATM ± 6 (एकूण १३ strikes)
         # =========================================================
@@ -2128,38 +2376,38 @@ if token_input.strip():
             st.dataframe(closed_df, use_container_width=True)
 
         # =========================================================
-        # १०. संपूर्ण Market Analysis Report — डाऊनलोड बटण
-        # (सिस्टीम लाईव्ह ऑटो-ट्रेडिंग करत असल्याने प्रत्येक निर्णयाचा ऑडिट ट्रेल ठेवण्यासाठी)
+        # 10. Full Market Analysis Report — download button
+        # (kept as an audit trail for every decision, since the system trades live and unattended)
         # =========================================================
         st.markdown("---")
-        st.subheader("📄 संपूर्ण Market Analysis Report (PDF)")
+        st.subheader("📄 Full Market Analysis Report (PDF)")
         st.caption(
-            "OI डेटा, मल्टी-टाईमफ्रेम (1 Day / 1H / 15M) मार्केट स्ट्रक्चर, चार्ट्स, टेक्निकल अ‍ॅनालिसिस, "
-            "VIX/स्ट्रॅटेजी/रिस्क सिझिंग व लाईव्ह ट्रेड्स लॉग — हे सर्व एका PDF फाईलमध्ये. "
-            "(चार्ट्स दिसण्यासाठी requirements.txt मध्ये 'kaleido' असणे आवश्यक आहे.)"
+            "OI data, multi-timeframe (1 Day / 1H / 15M) market structure, charts, technical analysis, "
+            "VIX/strategy/risk sizing, and the live trades log — all in one PDF. "
+            "(Requires 'kaleido==0.2.1' in requirements.txt for charts to render.)"
         )
 
-        if st.button("📊 रिपोर्ट तयार करा (Generate PDF Report)"):
-            with st.spinner("PDF रिपोर्ट तयार होत आहे — Daily चार्ट व न्यूज फेच केले जात आहेत..."):
+        if st.button("📊 Generate PDF Report"):
+            with st.spinner("Building PDF report — fetching daily chart & news..."):
                 df_day_report = fetch_candles(token_input, symbol, underlying_price, interval="day")
                 structure_day = classify_market_structure(df_day_report, order=3)
                 structure_1h_report = classify_market_structure(df_1h, order=3)
-                structure_15m_report = structure_info  # आधीच A1 Engine मध्ये गणित केलेले
+                structure_15m_report = structure_info  # already computed above in the A1 Engine
                 news_data = fetch_market_news()
 
-                # Direction Engine मधील Supertrend/RSI उपलब्ध नसल्यास सुरक्षित fallback
-                report_st_label = st_label if "st_label" in locals() else "अनुपलब्ध"
+                # Safe fallback if Direction Engine's Supertrend/RSI aren't available yet
+                report_st_label = st_label if "st_label" in locals() else "N/A"
                 report_st_val = last_st_val if "last_st_val" in locals() else 0.0
                 report_rsi = last_rsi if "last_rsi" in locals() else 0.0
 
                 if strategy_result and lots >= 1 and 'circuit_breaker_ok' in locals() and circuit_breaker_ok:
-                    final_signal_text = f"✅ FINAL A1 SIGNAL: LIVE — {strategy_result['strategy'].replace('_',' ')}, {lots} lot(s)"
+                    final_signal_text = f"FINAL A1 SIGNAL: LIVE - {strategy_result['strategy'].replace('_',' ')}, {lots} lot(s)"
                 elif strategy_result and lots < 1:
-                    final_signal_text = "🚫 NO TRADE — पुरेसे मार्जिन उपलब्ध नाही (position size < 1 lot)"
+                    final_signal_text = "NO TRADE - insufficient margin for even 1 lot (position size < 1 lot)"
                 elif (all_gates_passed or sideways_qualified) and strategy_result is None:
-                    final_signal_text = f"🚫 NO TRADE — PoP ≥ {pop_threshold_pct}% अटीनुसार योग्य स्ट्रॅटेजी सापडली नाही"
+                    final_signal_text = f"NO TRADE - no strategy found meeting the PoP >= {pop_threshold_pct}% condition"
                 else:
-                    final_signal_text = "🚫 NO TRADE — ना directional गेट्स पूर्ण झाले, ना Sideways अटी जुळल्या"
+                    final_signal_text = "NO TRADE - neither directional gates nor sideways conditions were met"
 
                 pdf_bytes = generate_market_analysis_report_pdf(
                     symbol, underlying_price, atm_strike,
