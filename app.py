@@ -166,7 +166,7 @@ def init_sqlite_db():
     """)
     # legs_json / strikes_summary — Iron Condor/Butterfly सारख्या N-leg स्ट्रॅटेजीजसाठी लागणारे नवीन कॉलम्स.
     # आधीपासून अस्तित्वात असलेल्या DB फाईलवरही सुरक्षितपणे चालण्यासाठी ALTER TABLE + try/except वापरले आहे.
-    for col_def in ["legs_json TEXT", "strikes_summary TEXT"]:
+    for col_def in ["legs_json TEXT", "strikes_summary TEXT", "mode TEXT"]:
         try:
             cursor.execute(f"ALTER TABLE live_trades ADD COLUMN {col_def}")
         except sqlite3.OperationalError:
@@ -888,16 +888,84 @@ def compute_position_size(available_margin, risk_pct, max_loss_per_unit, lot_siz
     return lots, risk_amount
 
 
+def get_static_ip_proxy_url():
+    """
+    Streamlit secrets मधून Static IP Proxy URL वाचणे (उदा. QuotaGuard Static, Fixie, इ.).
+    .streamlit/secrets.toml मध्ये असं ठेवा:
+        [proxy]
+        url = "http://username:password@static.quotaguard.com:9293"
+    Upstox च्या Static IP नियमामुळे फक्त ऑर्डर-प्लेसमेंट कॉल्ससाठीच हा प्रॉक्सी वापरला जातो —
+    funds/candles/option chain सारख्या इतर API ना Static IP लागत नाही.
+    """
+    try:
+        return st.secrets.get("proxy", {}).get("url", "").strip() or None
+    except Exception:
+        return None
+
+
+def check_proxy_egress_ip(proxy_url, timeout=8):
+    """प्रॉक्सीमधून सध्या कोणता public IP बाहेर पडतोय ते तपासणे (सेटअप डीबग करण्यासाठी)."""
+    try:
+        proxies = {"http": proxy_url, "https": proxy_url}
+        res = requests.get("https://api.ipify.org?format=json", proxies=proxies, timeout=timeout)
+        if res.status_code == 200:
+            return res.json().get("ip")
+        return None
+    except Exception:
+        return None
+
+
+def get_registered_static_ips(access_token):
+    """Upstox कडे सध्या नोंदवलेले Static IPs (primary/secondary) मिळवणे."""
+    try:
+        headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
+        res = requests.get("https://api.upstox.com/v2/user/ip", headers=headers, timeout=8)
+        if res.status_code == 200:
+            return res.json().get("data", {})
+        return None
+    except Exception:
+        return None
+
+
+def execute_order_leg_set(access_token, orders, trading_mode):
+    """
+    सर्व ऑर्डर-प्लेसमेंट याच एका फंक्शनमधून जाते, जेणेकरून LIVE आणि PAPER मध्ये वर्तन (SL/Target,
+    Circuit Breaker, Position Sizing सगळं) एकसारखंच राहील — फक्त ऑर्डर प्रत्यक्षात Upstox कडे
+    जाते की नाही, इतकाच फरक असतो.
+
+    trading_mode == "LIVE": खरा Upstox Multi Order API कॉल (Static IP Proxy मार्गे).
+    trading_mode == "PAPER": कोणताही खरा API कॉल न करता, प्रत्येक leg ची सध्याची मार्केट LTP आणून
+    त्यावरच तात्काळ भरलेली (filled) सिम्युलेटेड ऑर्डर तयार करणे — त्यामुळे किंमती खऱ्याच बाजारातल्या
+    असतात, फक्त पैसे हलत नाहीत.
+    """
+    if trading_mode == "LIVE":
+        return place_multi_leg_order(access_token, orders)
+
+    instrument_keys = [o["instrument_token"] for o in orders]
+    ltp_map = fetch_ltp_map(access_token, instrument_keys)
+    if any(ltp_map.get(k) is None for k in instrument_keys):
+        return None, {"status": "error", "errors": [{"message": "Paper fill साठी एका किंवा अधिक legs ची LTP मिळाली नाही."}]}
+
+    order_ids = [f"PAPER-{int(time.time())}-{i}" for i in range(len(orders))]
+    return 200, {"status": "success", "data": {"order_ids": order_ids}, "paper_fills": ltp_map}
+
+
 def place_multi_leg_order(access_token, orders):
-    """Upstox v2 Multi Order API — सर्व BUY (हेज) आधी, नंतर सर्व SELL एक्झिक्यूट होतात."""
+    """
+    Upstox v2 Multi Order API — सर्व BUY (हेज) आधी, नंतर सर्व SELL एक्झिक्यूट होतात.
+    Upstox च्या Static IP नियमामुळे (UDAPI1154) हा कॉल — Proxy कॉन्फिगर केलेला असल्यास — त्या
+    Static IP Proxy मधूनच पाठवला जातो, कारण ऑर्डर-प्लेसमेंट API साठी नोंदणीकृत Static IP सक्तीचा आहे.
+    """
     try:
         headers = {
             "Accept": "application/json",
             "Content-Type": "application/json",
             "Authorization": f"Bearer {access_token.strip()}",
         }
+        proxy_url = get_static_ip_proxy_url()
+        proxies = {"http": proxy_url, "https": proxy_url} if proxy_url else None
         url = "https://api.upstox.com/v2/order/multi/place"
-        res = requests.post(url, headers=headers, json=orders, timeout=15)
+        res = requests.post(url, headers=headers, json=orders, timeout=15, proxies=proxies)
         try:
             body = res.json()
         except Exception:
@@ -919,8 +987,8 @@ def normalize_legs(strategy_result):
     ]
 
 
-def open_multi_leg_trade(access_token, symbol, strategy_result, lots, lot_size, sl_pct_of_max_loss, target_pct_of_max_profit, product_type):
-    """कोणतीही स्ट्रॅटेजी (2-leg क्रेडिट स्प्रेड किंवा 4-leg Iron Condor/Butterfly) लाईव्ह उघडणे व DB मध्ये नोंद करणे."""
+def open_multi_leg_trade(access_token, symbol, strategy_result, lots, lot_size, sl_pct_of_max_loss, target_pct_of_max_profit, product_type, trading_mode="LIVE"):
+    """कोणतीही स्ट्रॅटेजी (2-leg क्रेडिट स्प्रेड किंवा 4-leg Iron Condor/Butterfly) उघडणे (LIVE किंवा PAPER) व DB मध्ये नोंद करणे."""
     legs = normalize_legs(strategy_result)
     qty = lots * lot_size
 
@@ -933,7 +1001,7 @@ def open_multi_leg_trade(access_token, symbol, strategy_result, lots, lot_size, 
         }
         for leg in legs
     ]
-    status_code, resp = place_multi_leg_order(access_token, orders)
+    status_code, resp = execute_order_leg_set(access_token, orders, trading_mode)
     if status_code != 200 or resp.get("status") != "success":
         return False, resp
 
@@ -944,7 +1012,7 @@ def open_multi_leg_trade(access_token, symbol, strategy_result, lots, lot_size, 
     target_pnl_level = max_profit_total * (target_pct_of_max_profit / 100.0)
     strikes_summary = " · ".join(f"{leg['role']}:{leg['strike']:.0f}" for leg in legs)
 
-    trade_id = f"{symbol}_{int(time.time())}"
+    trade_id = f"{'PAPER' if trading_mode == 'PAPER' else symbol}_{int(time.time())}"
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
     cur.execute(
@@ -952,8 +1020,8 @@ def open_multi_leg_trade(access_token, symbol, strategy_result, lots, lot_size, 
            (trade_id, trade_date, symbol, strategy, short_strike, long_strike, short_instrument, long_instrument,
             lots, lot_size, net_credit, max_profit, max_loss, sl_pnl_level, target_pnl_level,
             entry_time, exit_time, exit_reason, realized_pnl, status, short_order_id, long_order_id,
-            legs_json, strikes_summary)
-           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+            legs_json, strikes_summary, mode)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
         (
             trade_id, datetime.date.today().strftime("%Y-%m-%d"), symbol, strategy_result["strategy"],
             None, None, None, None,
@@ -961,7 +1029,7 @@ def open_multi_leg_trade(access_token, symbol, strategy_result, lots, lot_size, 
             sl_pnl_level, target_pnl_level,
             datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), None, None, None, "OPEN",
             None, None,
-            json.dumps(legs), strikes_summary,
+            json.dumps(legs), strikes_summary, trading_mode,
         ),
     )
     conn.commit()
@@ -974,7 +1042,7 @@ def manage_open_trades(access_token, symbol, product_type):
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
     cur.execute(
-        """SELECT trade_id, legs_json, lots, lot_size, net_credit, sl_pnl_level, target_pnl_level
+        """SELECT trade_id, legs_json, lots, lot_size, net_credit, sl_pnl_level, target_pnl_level, mode
            FROM live_trades WHERE symbol=? AND status='OPEN'""",
         (symbol,),
     )
@@ -985,16 +1053,16 @@ def manage_open_trades(access_token, symbol, product_type):
 
     parsed_trades = []
     all_keys = set()
-    for (trade_id, legs_json_str, lots, lot_size, net_credit, sl_level, target_level) in open_trades:
+    for (trade_id, legs_json_str, lots, lot_size, net_credit, sl_level, target_level, trade_mode) in open_trades:
         legs = json.loads(legs_json_str) if legs_json_str else []
         for leg in legs:
             all_keys.add(leg["instrument_key"])
-        parsed_trades.append((trade_id, legs, lots, lot_size, net_credit, sl_level, target_level))
+        parsed_trades.append((trade_id, legs, lots, lot_size, net_credit, sl_level, target_level, trade_mode or "LIVE"))
 
     ltp_map = fetch_ltp_map(access_token, list(all_keys))
 
     closed_summaries = []
-    for (trade_id, legs, lots, lot_size, net_credit, sl_level, target_level) in parsed_trades:
+    for (trade_id, legs, lots, lot_size, net_credit, sl_level, target_level, trade_mode) in parsed_trades:
         if not legs:
             continue
         current_ltps = {leg["instrument_key"]: ltp_map.get(leg["instrument_key"]) for leg in legs}
@@ -1026,7 +1094,7 @@ def manage_open_trades(access_token, symbol, product_type):
                 }
                 for leg in legs
             ]
-            status_code, resp = place_multi_leg_order(access_token, close_orders)
+            status_code, resp = execute_order_leg_set(access_token, close_orders, trade_mode)
             if status_code == 200 and resp.get("status") == "success":
                 cur.execute(
                     """UPDATE live_trades SET status='CLOSED', exit_time=?, exit_reason=?, realized_pnl=?
@@ -1034,25 +1102,27 @@ def manage_open_trades(access_token, symbol, product_type):
                     (datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), exit_reason, round(current_pnl, 2), trade_id),
                 )
                 conn.commit()
-                closed_summaries.append({"trade_id": trade_id, "reason": exit_reason, "pnl": round(current_pnl, 2)})
+                closed_summaries.append({"trade_id": trade_id, "reason": exit_reason, "pnl": round(current_pnl, 2), "mode": trade_mode})
 
     conn.close()
     return closed_summaries
 
 
-def get_todays_realized_pnl(symbol):
-    """आजच्या दिवसात बंद झालेल्या (CLOSED) ट्रेड्सचा एकूण वास्तविक नफा/तोटा (डेली सर्किट ब्रेकरसाठी)."""
+def get_todays_realized_pnl(symbol, trading_mode="LIVE"):
+    """आजच्या दिवसात बंद झालेल्या (CLOSED) ट्रेड्सचा एकूण वास्तविक नफा/तोटा (डेली सर्किट ब्रेकरसाठी).
+    PAPER आणि LIVE ट्रेड्स स्वतंत्रपणे मोजले जातात, जेणेकरून Paper टेस्टिंगमुळे Live सर्किट ब्रेकर
+    (किंवा उलट) चुकीने ट्रिगर होणार नाही."""
     today_str = datetime.date.today().strftime("%Y-%m-%d")
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
     cur.execute(
-        "SELECT COALESCE(SUM(realized_pnl),0), COUNT(*) FROM live_trades WHERE symbol=? AND trade_date=? AND status='CLOSED'",
-        (symbol, today_str),
+        "SELECT COALESCE(SUM(realized_pnl),0) FROM live_trades WHERE symbol=? AND trade_date=? AND status='CLOSED' AND COALESCE(mode,'LIVE')=?",
+        (symbol, today_str, trading_mode),
     )
-    total_pnl, closed_count = cur.fetchone()
+    total_pnl = cur.fetchone()[0]
     cur.execute(
-        "SELECT COUNT(*) FROM live_trades WHERE symbol=? AND trade_date=?",
-        (symbol, today_str),
+        "SELECT COUNT(*) FROM live_trades WHERE symbol=? AND trade_date=? AND COALESCE(mode,'LIVE')=?",
+        (symbol, today_str, trading_mode),
     )
     total_trades_today = cur.fetchone()[0]
     conn.close()
@@ -1068,11 +1138,16 @@ from reportlab.lib.styles import getSampleStyleSheet, ParagraphStyle
 from reportlab.platypus import SimpleDocTemplate, Paragraph, Spacer, Table, TableStyle, Image as RLImage, PageBreak
 from reportlab.lib.enums import TA_LEFT, TA_CENTER
 
-# --- Font registration — DejaVu Sans gives broad Unicode coverage (checkmarks, triangles, arrows)
-# that Helvetica's base14 encoding doesn't have. True color emoji (Noto Color Emoji etc.) use
-# bitmap/COLR tables that reportlab cannot parse at all, so we use these outline symbols instead. ---
-_RPT_FONT = "Helvetica"
-_RPT_FONT_BOLD = "Helvetica-Bold"
+# --- Font setup ---
+# Display text (titles, headers, key metrics, prose) uses Times-Roman/Times-Bold — these are base14
+# PDF fonts (metrically equivalent to Times New Roman), always available, no embedding needed.
+# Dense data tables keep using DejaVu Sans instead: switching every table cell to Times would mean
+# wrapping each cell in a Paragraph just to mix in the ▲▼✓✗ symbol glyphs (Times/base14 fonts only
+# cover WinAnsi/Latin-1, not these), which would bloat the option-chain table far past a usable width.
+_RPT_FONT = "Times-Roman"
+_RPT_FONT_BOLD = "Times-Bold"
+_RPT_TABLE_FONT = "Helvetica"
+_RPT_TABLE_FONT_BOLD = "Helvetica-Bold"
 _RPT_FONT_MISSING_WARNING = None
 try:
     _font_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "fonts")
@@ -1081,8 +1156,8 @@ try:
     if os.path.exists(_reg_path) and os.path.exists(_bold_path):
         pdfmetrics.registerFont(TTFont("DejaVuSans", _reg_path))
         pdfmetrics.registerFont(TTFont("DejaVuSans-Bold", _bold_path))
-        _RPT_FONT = "DejaVuSans"
-        _RPT_FONT_BOLD = "DejaVuSans-Bold"
+        _RPT_TABLE_FONT = "DejaVuSans"
+        _RPT_TABLE_FONT_BOLD = "DejaVuSans-Bold"
     else:
         _RPT_FONT_MISSING_WARNING = (
             "WARNING: fonts/DejaVuSans.ttf and/or fonts/DejaVuSans-Bold.ttf not found — symbols "
@@ -1103,16 +1178,17 @@ _C_AMBER = colors.HexColor("#D68A00")
 _C_AMBER_BG = colors.HexColor("#FDF3DC")
 _C_GREY = colors.HexColor("#787B86")
 _C_GREY_BG = colors.HexColor("#F2F2F2")
+_C_ACCENT_BG = colors.HexColor("#E8EFFF")
 _SECTION_COLORS = [colors.HexColor("#2962FF"), colors.HexColor("#7E57C2"), colors.HexColor("#00897B"),
                     colors.HexColor("#D68A00"), colors.HexColor("#E64A19")]
 
 _rpt_styles = getSampleStyleSheet()
-_rpt_h1 = ParagraphStyle("rpt_h1", fontName=_RPT_FONT_BOLD, fontSize=22, leading=26, textColor=colors.white)
-_rpt_h1_sub = ParagraphStyle("rpt_h1_sub", fontName=_RPT_FONT, fontSize=11, leading=15, textColor=colors.HexColor("#B8BEC9"))
-_rpt_h2 = ParagraphStyle("rpt_h2", fontName=_RPT_FONT_BOLD, fontSize=14, leading=18, textColor=colors.white, spaceBefore=0, spaceAfter=0)
-_rpt_h3 = ParagraphStyle("rpt_h3", fontName=_RPT_FONT_BOLD, fontSize=11, leading=14, textColor=colors.HexColor("#333333"), spaceBefore=8, spaceAfter=4)
-_rpt_normal = ParagraphStyle("rpt_normal", fontName=_RPT_FONT, fontSize=10.5, leading=15, alignment=TA_LEFT)
-_rpt_meta = ParagraphStyle("rpt_meta", fontName=_RPT_FONT, fontSize=10.5, leading=15, textColor=colors.HexColor("#555555"))
+_rpt_h1 = ParagraphStyle("rpt_h1", fontName=_RPT_FONT_BOLD, fontSize=24, leading=28, textColor=colors.white)
+_rpt_h1_sub = ParagraphStyle("rpt_h1_sub", fontName=_RPT_FONT, fontSize=12, leading=16, textColor=colors.HexColor("#B8BEC9"))
+_rpt_h2 = ParagraphStyle("rpt_h2", fontName=_RPT_FONT_BOLD, fontSize=16, leading=19, textColor=colors.white, spaceBefore=0, spaceAfter=0)
+_rpt_h3 = ParagraphStyle("rpt_h3", fontName=_RPT_FONT_BOLD, fontSize=12, leading=15, textColor=colors.HexColor("#333333"), spaceBefore=6, spaceAfter=3)
+_rpt_normal = ParagraphStyle("rpt_normal", fontName=_RPT_FONT, fontSize=11.5, leading=15, alignment=TA_LEFT)
+_rpt_meta = ParagraphStyle("rpt_meta", fontName=_RPT_FONT, fontSize=11.5, leading=15, textColor=colors.HexColor("#555555"))
 _rpt_value_big = ParagraphStyle("rpt_value_big", fontName=_RPT_FONT_BOLD, fontSize=16, leading=20, textColor=_C_BG_DARK)
 _rpt_footer = ParagraphStyle("rpt_footer", fontName=_RPT_FONT, fontSize=8, leading=11, textColor=colors.HexColor("#888888"))
 _rpt_badge_green = ParagraphStyle("rpt_badge_green", fontName=_RPT_FONT_BOLD, fontSize=14, leading=18, textColor=_C_GREEN, alignment=TA_CENTER)
@@ -1137,6 +1213,8 @@ def _signal_style(text):
     t = str(text).upper()
     if "BEARISH" in t or "BEARS" in t:
         return _C_RED, _C_RED_BG
+    if "PAPER" in t:
+        return _C_ACCENT, _C_ACCENT_BG
     if "BULLISH" in t or "BULLS" in t or "LIVE" in t or t.startswith("[OK]") or t == "OK":
         return _C_GREEN, _C_GREEN_BG
     if "NO TRADE" in t or "WEAKENING" in t or "[!]" in t:
@@ -1177,7 +1255,7 @@ def build_report_chart_image(df, title, zone_info=None, width=620, height=420):
             title=title, template="plotly_white", width=width, height=height,
             margin=dict(l=10, r=110, t=36, b=10), xaxis_rangeslider_visible=False,
         )
-        return fig.to_image(format="png", engine="kaleido")
+        return fig.to_image(format="png", engine="kaleido", scale=3)
     except Exception:
         return None
 
@@ -1225,8 +1303,8 @@ def df_to_reportlab_table(df, empty_msg="No data available.", max_rows=40, color
     data = [columns] + [[_fix_missing_glyphs(v) for v in row] for row in raw_rows]
     tbl = Table(data, repeatRows=1, hAlign="LEFT")
     style_cmds = [
-        ("FONTNAME", (0, 0), (-1, -1), _RPT_FONT),
-        ("FONTNAME", (0, 0), (-1, 0), _RPT_FONT_BOLD),
+        ("FONTNAME", (0, 0), (-1, -1), _RPT_TABLE_FONT),
+        ("FONTNAME", (0, 0), (-1, 0), _RPT_TABLE_FONT_BOLD),
         ("BACKGROUND", (0, 0), (-1, 0), _C_BG_DARK),
         ("TEXTCOLOR", (0, 0), (-1, 0), colors.white),
         ("FONTSIZE", (0, 0), (-1, -1), font_size),
@@ -1244,7 +1322,7 @@ def df_to_reportlab_table(df, empty_msg="No data available.", max_rows=40, color
                 text_color, bg_color = _signal_style(row_vals[col_idx])
                 style_cmds.append(("TEXTCOLOR", (col_idx, row_idx), (col_idx, row_idx), text_color))
                 style_cmds.append(("BACKGROUND", (col_idx, row_idx), (col_idx, row_idx), bg_color))
-                style_cmds.append(("FONTNAME", (col_idx, row_idx), (col_idx, row_idx), _RPT_FONT_BOLD))
+                style_cmds.append(("FONTNAME", (col_idx, row_idx), (col_idx, row_idx), _RPT_TABLE_FONT_BOLD))
     tbl.setStyle(TableStyle(style_cmds))
     note = None
     if len(df) > max_rows:
@@ -1258,10 +1336,10 @@ def _kv_table(rows, usable_width, key_ratio=0.35, color_value_rows=None):
     clean_rows = [[_fix_missing_glyphs(c) for c in row] for row in rows]
     tbl = Table(clean_rows, hAlign="LEFT", colWidths=[usable_width * key_ratio, usable_width * (1 - key_ratio)])
     style_cmds = [
-        ("FONTNAME", (0, 0), (-1, -1), _RPT_FONT),
-        ("FONTNAME", (0, 0), (0, -1), _RPT_FONT_BOLD),
+        ("FONTNAME", (0, 0), (-1, -1), _RPT_TABLE_FONT),
+        ("FONTNAME", (0, 0), (0, -1), _RPT_TABLE_FONT_BOLD),
         ("BACKGROUND", (0, 0), (0, -1), _C_BG_DARK), ("TEXTCOLOR", (0, 0), (0, -1), colors.white),
-        ("FONTSIZE", (0, 0), (-1, -1), 10.5), ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
+        ("FONTSIZE", (0, 0), (-1, -1), 11), ("GRID", (0, 0), (-1, -1), 0.4, colors.grey),
         ("TOPPADDING", (0, 0), (-1, -1), 6), ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
         ("VALIGN", (0, 0), (-1, -1), "MIDDLE"),
     ]
@@ -1269,7 +1347,7 @@ def _kv_table(rows, usable_width, key_ratio=0.35, color_value_rows=None):
         text_color, bg_color = _signal_style(rows[r][1])
         style_cmds.append(("TEXTCOLOR", (1, r), (1, r), text_color))
         style_cmds.append(("BACKGROUND", (1, r), (1, r), bg_color))
-        style_cmds.append(("FONTNAME", (1, r), (1, r), _RPT_FONT_BOLD))
+        style_cmds.append(("FONTNAME", (1, r), (1, r), _RPT_TABLE_FONT_BOLD))
     tbl.setStyle(TableStyle(style_cmds))
     return tbl
 
@@ -1351,7 +1429,6 @@ def generate_market_analysis_report_pdf(
     story.append(Spacer(1, 8))
 
     # --- 2. Charts ---
-    story.append(PageBreak())
     next_section("Charts: BOS / CHoCH & Demand-Supply Zones (per timeframe)")
     any_chart = False
     for df_c, label in [(df_day, "Daily"), (df_1h, "1 Hour"), (df_15m, "15 Minute")]:
@@ -1378,7 +1455,6 @@ def generate_market_analysis_report_pdf(
         ))
 
     # --- 3. Direction Engine / Technical ---
-    story.append(PageBreak())
     next_section("Direction Engine & Technical Analysis")
     rsi_str = f"{rsi_check['rsi']:.1f}" if rsi_check.get("rsi") is not None else "-"
     check = "\u2713"
@@ -1401,7 +1477,6 @@ def generate_market_analysis_report_pdf(
     story.append(Spacer(1, 8))
 
     # --- 4 & 5. OI data ---
-    story.append(PageBreak())
     next_section("Option Chain OI Data (ATM +/- 6 strikes)")
     t = df_to_reportlab_table(chain_df, color_columns=["Dominance"])
     story.extend(t if isinstance(t, list) else [t])
@@ -1412,7 +1487,6 @@ def generate_market_analysis_report_pdf(
     story.extend(t if isinstance(t, list) else [t])
 
     # --- 6. VIX & Strategy Selection ---
-    story.append(PageBreak())
     next_section("India VIX Filter & Strategy Selection")
     vix_str = f"{india_vix:.2f}" if india_vix is not None else "unavailable"
     vix_status = "OK for trading" if vix_ok else "NO TRADE"
@@ -1462,7 +1536,6 @@ def generate_market_analysis_report_pdf(
     story.append(sig_tbl)
 
     # --- 8. Live Trades ---
-    story.append(PageBreak())
     next_section("Live Trades Log")
     story.append(Paragraph("Currently Open Trades", _rpt_h3))
     t = df_to_reportlab_table(open_trades_df, "No open trades right now.")
@@ -1472,7 +1545,7 @@ def generate_market_analysis_report_pdf(
     t = df_to_reportlab_table(closed_trades_df, "No trades closed yet today.")
     story.extend(t if isinstance(t, list) else [t])
 
-    story.append(Spacer(1, 14))
+    story.append(Spacer(1, 6))
     story.append(Paragraph(
         "This report was generated automatically by the AMW A1 Trading System (app.py) for personal "
         "record-keeping and as an audit trail for trading decisions. This is not investment advice.",
@@ -1523,13 +1596,26 @@ max_trades_per_day = st.sidebar.number_input("दिवसाला जास्
 max_daily_loss = st.sidebar.number_input("दैनिक कमाल तोटा ₹ (Circuit Breaker)", min_value=500, value=5000, step=500)
 product_type = st.sidebar.selectbox("Order Product Type", ["I", "D"], index=0, help="I = Intraday (ब्रोकर आपोआप स्क्वेअर-ऑफ करतो, सुरक्षित डीफॉल्ट), D = Delivery/Carryforward")
 
-st.sidebar.markdown("### 🔴 लाईव्ह ट्रेडिंग")
-enable_live_trading = st.sidebar.checkbox("ENABLE LIVE TRADING (खरे पैसे, खरे ऑर्डर्स)", value=False)
-confirm_live_trading = False
-if enable_live_trading:
-    confirm_live_trading = st.sidebar.checkbox("मला समजते — यामुळे माझ्या खऱ्या Upstox खात्यातून खरे ऑर्डर्स प्लेस होतील", value=False)
-    if not confirm_live_trading:
-        st.sidebar.warning("⚠️ वरील पुष्टीकरण टिक केल्याशिवाय कोणतेही लाईव्ह ऑर्डर्स जाणार नाहीत.")
+st.sidebar.markdown("### 🎮 Trading Mode")
+trading_mode_choice = st.sidebar.radio(
+    "मोड निवडा", ["📝 PAPER (Simulated — खरे पैसे नाहीत)", "🔴 LIVE (Real Money)"], index=0,
+)
+trading_mode = "LIVE" if "LIVE" in trading_mode_choice else "PAPER"
+
+if trading_mode == "PAPER":
+    enable_live_trading = True
+    confirm_live_trading = True
+    st.sidebar.info(
+        "📝 Paper Trading Mode चालू आहे — सर्व सिग्नल्स आपोआप execute होतील, पण **कोणताही खरा ऑर्डर Upstox कडे "
+        "जाणार नाही**. Entry/Exit किंमती खऱ्या मार्केट LTP वरूनच घेतल्या जातात, त्यामुळे निकाल realistic असतील."
+    )
+else:
+    enable_live_trading = st.sidebar.checkbox("ENABLE LIVE TRADING (खरे पैसे, खरे ऑर्डर्स)", value=False)
+    confirm_live_trading = False
+    if enable_live_trading:
+        confirm_live_trading = st.sidebar.checkbox("मला समजते — यामुळे माझ्या खऱ्या Upstox खात्यातून खरे ऑर्डर्स प्लेस होतील", value=False)
+        if not confirm_live_trading:
+            st.sidebar.warning("⚠️ वरील पुष्टीकरण टिक केल्याशिवाय कोणतेही लाईव्ह ऑर्डर्स जाणार नाहीत.")
 
 # --- ७. मुख्य डॅशबोर्ड लॉजिक ---
 if token_input.strip():
@@ -1956,6 +2042,55 @@ if token_input.strip():
         st.dataframe(styled_df, use_container_width=True, height=500)
 
         # =========================================================
+        # ७.४ Static IP Proxy Diagnostics — UDAPI1154 (Static IP) सेटअप तपासण्यासाठी
+        # =========================================================
+        st.markdown("---")
+        with st.expander("🔌 Static IP Proxy Diagnostics (UDAPI1154 त्रुटीसाठी)"):
+            st.caption(
+                "Upstox ला ऑर्डर-प्लेसमेंटसाठी नोंदणीकृत Static IP लागतो. खाली तपासा की तुमचा Proxy "
+                "प्रत्यक्षात कोणता IP दाखवतोय, आणि तो Upstox कडे नोंदवलेल्या IP शी जुळतो का."
+            )
+            configured_proxy_url = get_static_ip_proxy_url()
+            if not configured_proxy_url:
+                st.warning(
+                    "कोणताही Proxy कॉन्फिगर केलेला नाही. `.streamlit/secrets.toml` मध्ये खालीलप्रमाणे जोडा:\n\n"
+                    "```toml\n[proxy]\nurl = \"http://username:password@static.quotaguard.com:9293\"\n```"
+                )
+            else:
+                st.success("Proxy कॉन्फिगर केलेला आढळला (secrets.toml मध्ये).")
+
+            if st.button("🔍 Static IP सेटअप तपासा"):
+                with st.spinner("तपासत आहे..."):
+                    registered = get_registered_static_ips(token_input) if token_input.strip() else None
+                    egress_ip = check_proxy_egress_ip(configured_proxy_url) if configured_proxy_url else None
+
+                dcol1, dcol2 = st.columns(2)
+                with dcol1:
+                    st.markdown("**Upstox कडे नोंदवलेले IPs:**")
+                    if registered:
+                        st.write(f"Primary: `{registered.get('primary_ip', '—')}`")
+                        st.write(f"Secondary: `{registered.get('secondary_ip', '—')}`")
+                    else:
+                        st.write("मिळाले नाहीत (टोकन तपासा).")
+                with dcol2:
+                    st.markdown("**Proxy चा सध्याचा Egress IP:**")
+                    if egress_ip:
+                        st.write(f"`{egress_ip}`")
+                    else:
+                        st.write("Proxy कॉन्फिगर नाही किंवा अनुपलब्ध.")
+
+                if registered and egress_ip:
+                    registered_ips = {registered.get("primary_ip"), registered.get("secondary_ip")}
+                    if egress_ip in registered_ips:
+                        st.success("✅ जुळते! Proxy चा IP Upstox कडे नोंदवलेला आहे — ऑर्डर्स जायला हव्यात.")
+                    else:
+                        st.error(
+                            f"❌ जुळत नाही — Proxy चा IP (`{egress_ip}`) Upstox कडे नोंदवलेला नाही. "
+                            "हा IP Upstox च्या Developer Console मध्ये (My Apps → Static IP) नोंदवा "
+                            "(आठवड्यातून एकदाच बदलता येतो)."
+                        )
+
+        # =========================================================
         # ७.५ Manual Trading Panel — Option Chain मधून थेट ऑर्डर + Basket Orders
         # (place_multi_leg_order हेच आधीच वापरलेले व verified Upstox Multi Order API वापरते)
         # =========================================================
@@ -2033,7 +2168,8 @@ if token_input.strip():
                         st.success("Basket मध्ये leg जोडला गेला.")
                         st.rerun()
                 with bcol2:
-                    if st.button("⚡ आत्ताच Single Order प्लेस करा (LIVE)", disabled=not order_valid):
+                    single_btn_label = "⚡ आत्ताच Single Order प्लेस करा (PAPER)" if trading_mode == "PAPER" else "⚡ आत्ताच Single Order प्लेस करा (LIVE)"
+                    if st.button(single_btn_label, disabled=not order_valid):
                         if not (enable_live_trading and confirm_live_trading):
                             st.error("साईडबारमध्ये 'ENABLE LIVE TRADING' + पुष्टीकरण दोन्ही आधी टिक करा.")
                         else:
@@ -2046,9 +2182,10 @@ if token_input.strip():
                                 "trigger_price": manual_trigger if manual_order_type in ("SL", "SL-M") else 0,
                                 "is_amo": False,
                             }
-                            status_code, resp = place_multi_leg_order(token_input, [order])
+                            status_code, resp = execute_order_leg_set(token_input, [order], trading_mode)
                             if status_code == 200 and resp.get("status") == "success":
-                                st.success(f"✅ ऑर्डर प्लेस झाला — Order ID: {resp.get('data', {}).get('order_ids')}")
+                                tag = "📝 PAPER" if trading_mode == "PAPER" else "✅"
+                                st.success(f"{tag} ऑर्डर प्लेस झाला — Order ID: {resp.get('data', {}).get('order_ids')}")
                             else:
                                 st.error(f"❌ ऑर्डर अयशस्वी: {resp}")
 
@@ -2077,7 +2214,8 @@ if token_input.strip():
                     st.session_state.order_basket = []
                     st.rerun()
             with rcol3:
-                if st.button("🚀 संपूर्ण Basket प्लेस करा (LIVE)"):
+                basket_btn_label = "🚀 संपूर्ण Basket प्लेस करा (PAPER)" if trading_mode == "PAPER" else "🚀 संपूर्ण Basket प्लेस करा (LIVE)"
+                if st.button(basket_btn_label):
                     if not (enable_live_trading and confirm_live_trading):
                         st.error("साईडबारमध्ये 'ENABLE LIVE TRADING' + पुष्टीकरण दोन्ही आधी टिक करा.")
                     else:
@@ -2090,9 +2228,10 @@ if token_input.strip():
                             }
                             for leg in st.session_state.order_basket
                         ]
-                        status_code, resp = place_multi_leg_order(token_input, basket_orders)
+                        status_code, resp = execute_order_leg_set(token_input, basket_orders, trading_mode)
                         if status_code == 200 and resp.get("status") == "success":
-                            st.success(f"✅ Basket प्लेस झाला — Order IDs: {resp.get('data', {}).get('order_ids')}")
+                            tag = "📝 PAPER" if trading_mode == "PAPER" else "✅"
+                            st.success(f"{tag} Basket प्लेस झाला — Order IDs: {resp.get('data', {}).get('order_ids')}")
                             st.session_state.order_basket = []
                         else:
                             st.error(f"❌ Basket अयशस्वी: {resp}")
@@ -2318,7 +2457,7 @@ if token_input.strip():
                 st.metric(f"Risk Amount ({risk_pct_per_trade}%)", f"₹{risk_amount:,.0f}")
                 st.metric("Position Size", f"{lots} lot(s)")
 
-            todays_pnl, todays_trade_count = get_todays_realized_pnl(symbol)
+            todays_pnl, todays_trade_count = get_todays_realized_pnl(symbol, trading_mode)
             circuit_breaker_ok = (todays_pnl > -max_daily_loss) and (todays_trade_count < max_trades_per_day)
 
             st.caption(
@@ -2331,15 +2470,19 @@ if token_input.strip():
             elif not circuit_breaker_ok:
                 st.error("🚫 **NO TRADE** — दैनिक सर्किट ब्रेकर (कमाल तोटा / कमाल ट्रेड्स) गाठला गेला आहे.")
             else:
-                st.success(f"✅ **FINAL A1 SIGNAL: LIVE** — {strategy_result['strategy'].replace('_',' ')}, {lots} lot(s), सर्व गेट्स पास.")
+                mode_label = "PAPER (Simulated)" if trading_mode == "PAPER" else "LIVE"
+                st.success(f"✅ **FINAL A1 SIGNAL: {mode_label}** — {strategy_result['strategy'].replace('_',' ')}, {lots} lot(s), सर्व गेट्स पास.")
                 if enable_live_trading and confirm_live_trading:
-                    with st.spinner("लाईव्ह ऑर्डर प्लेस होत आहे..."):
+                    spinner_text = "Paper ऑर्डर सिम्युलेट होत आहे..." if trading_mode == "PAPER" else "लाईव्ह ऑर्डर प्लेस होत आहे..."
+                    with st.spinner(spinner_text):
                         ok, resp = open_multi_leg_trade(
                             token_input, symbol, strategy_result, lots, lot_size,
                             sl_pct_of_max_loss, target_pct_of_max_profit, product_type,
+                            trading_mode=trading_mode,
                         )
                     if ok:
-                        st.success(f"🟢 लाईव्ह ऑर्डर प्लेस झाला — Trade ID: {resp['trade_id']}, Order IDs: {resp['order_ids']}")
+                        result_emoji = "📝" if trading_mode == "PAPER" else "🟢"
+                        st.success(f"{result_emoji} {mode_label} ऑर्डर प्लेस झाला — Trade ID: {resp['trade_id']}, Order IDs: {resp['order_ids']}")
                     else:
                         st.error(f"❌ ऑर्डर प्लेसमेंट अयशस्वी: {resp}")
                 else:
@@ -2350,18 +2493,19 @@ if token_input.strip():
             closed_now = manage_open_trades(token_input, symbol, product_type)
             for c in closed_now:
                 emoji = "🟢" if c["reason"] == "TARGET" else "🔴"
-                st.toast(f"{emoji} Trade {c['trade_id']} बंद झाला ({c['reason']}) — P&L: ₹{c['pnl']:,.0f}")
+                mode_tag = "📝" if c.get("mode") == "PAPER" else "💰"
+                st.toast(f"{emoji}{mode_tag} Trade {c['trade_id']} बंद झाला ({c['reason']}) — P&L: ₹{c['pnl']:,.0f}")
 
         conn_lt = sqlite3.connect(DB_PATH)
         open_df = pd.read_sql_query(
-            """SELECT trade_id AS "Trade ID", strategy AS Strategy, short_strike AS "Short", long_strike AS "Long",
+            """SELECT trade_id AS "Trade ID", mode AS "Mode", strategy AS Strategy, short_strike AS "Short", long_strike AS "Long",
                       lots AS Lots, net_credit AS "Credit/unit", max_profit AS "Max Profit",
                       max_loss AS "Max Loss", entry_time AS "Entry Time"
                FROM live_trades WHERE symbol=? AND status='OPEN' ORDER BY entry_time DESC""",
             conn_lt, params=(symbol,),
         )
         closed_df = pd.read_sql_query(
-            """SELECT trade_id AS "Trade ID", strategy AS Strategy, exit_reason AS "Exit Reason",
+            """SELECT trade_id AS "Trade ID", mode AS "Mode", strategy AS Strategy, exit_reason AS "Exit Reason",
                       realized_pnl AS "Realized P&L", entry_time AS "Entry Time", exit_time AS "Exit Time"
                FROM live_trades WHERE symbol=? AND trade_date=? ORDER BY exit_time DESC""",
             conn_lt, params=(symbol, datetime.date.today().strftime("%Y-%m-%d")),
@@ -2401,7 +2545,8 @@ if token_input.strip():
                 report_rsi = last_rsi if "last_rsi" in locals() else 0.0
 
                 if strategy_result and lots >= 1 and 'circuit_breaker_ok' in locals() and circuit_breaker_ok:
-                    final_signal_text = f"FINAL A1 SIGNAL: LIVE - {strategy_result['strategy'].replace('_',' ')}, {lots} lot(s)"
+                    mode_label = "PAPER (Simulated)" if trading_mode == "PAPER" else "LIVE"
+                    final_signal_text = f"FINAL A1 SIGNAL: {mode_label} - {strategy_result['strategy'].replace('_',' ')}, {lots} lot(s)"
                 elif strategy_result and lots < 1:
                     final_signal_text = "NO TRADE - insufficient margin for even 1 lot (position size < 1 lot)"
                 elif (all_gates_passed or sideways_qualified) and strategy_result is None:
