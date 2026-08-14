@@ -135,6 +135,32 @@ def init_sqlite_db():
             PRIMARY KEY (symbol, trade_date, snapshot_time)
         )
     """)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS live_trades (
+            trade_id TEXT PRIMARY KEY,
+            trade_date TEXT,
+            symbol TEXT,
+            strategy TEXT,
+            short_strike REAL,
+            long_strike REAL,
+            short_instrument TEXT,
+            long_instrument TEXT,
+            lots INTEGER,
+            lot_size INTEGER,
+            net_credit REAL,
+            max_profit REAL,
+            max_loss REAL,
+            sl_pnl_level REAL,
+            target_pnl_level REAL,
+            entry_time TEXT,
+            exit_time TEXT,
+            exit_reason TEXT,
+            realized_pnl REAL,
+            status TEXT,
+            short_order_id TEXT,
+            long_order_id TEXT
+        )
+    """)
     conn.commit()
     conn.close()
 
@@ -251,7 +277,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute", lookb
     लहान "chunks" मध्ये विभागून, प्रत्येक chunk साठी वेगळा कॉल करून सर्व candles जोडले जातात.
     """
     try:
-        allowed_intervals = ["1minute", "15minute", "30minute", "day"]
+        allowed_intervals = ["1minute", "5minute", "15minute", "30minute", "day"]
         if interval not in allowed_intervals:
             interval = "30minute"
 
@@ -260,6 +286,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute", lookb
 
         interval_map = {
             "1minute": ("minutes", "1"),
+            "5minute": ("minutes", "5"),
             "15minute": ("minutes", "15"),
             "30minute": ("minutes", "30"),
             "day": ("days", "1"),
@@ -268,7 +295,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute", lookb
 
         # प्रत्येक इंटरव्हलसाठी एका API कॉलमध्ये सुरक्षितपणे किती दिवस मागवायचे
         # (Upstox v3 अतिशय मोठ्या रेंजसाठी काहीवेळा त्रुटी देतो, म्हणून intraday इंटरव्हल्ससाठी लहान तुकडे)
-        chunk_days_map = {"1minute": 30, "15minute": 60, "30minute": 90, "day": lookback_days}
+        chunk_days_map = {"1minute": 30, "5minute": 45, "15minute": 60, "30minute": 90, "day": lookback_days}
         chunk_days = chunk_days_map.get(interval, 90)
 
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
@@ -371,6 +398,400 @@ def fetch_upstox_option_chain(access_token, symbol):
     except Exception as e:
         return None, f"Exception: {str(e)}"
 
+
+# --- ६.५ मार्केट स्ट्रक्चर, ब्रेक/पुलबॅक/रीटेस्ट, VIX, स्ट्रॅटेजी सिलेक्शन व लाईव्ह एक्झिक्युशन इंजिन ---
+
+def find_swings(df, order=3):
+    """साधी fractal swing high/low शोध पद्धत."""
+    if df.empty or len(df) < order * 2 + 1:
+        return [], []
+    highs = df["high"].values
+    lows = df["low"].values
+    n = len(df)
+    swing_high_idx, swing_low_idx = [], []
+    for i in range(order, n - order):
+        window_h = highs[i - order:i + order + 1]
+        window_l = lows[i - order:i + order + 1]
+        if highs[i] == window_h.max():
+            swing_high_idx.append(i)
+        if lows[i] == window_l.min():
+            swing_low_idx.append(i)
+    return swing_high_idx, swing_low_idx
+
+
+def classify_market_structure(df, order=3, lookback_swings=4):
+    """HH/HL (अपट्रेंड स्ट्रक्चर) किंवा LH/LL (डाऊनट्रेंड स्ट्रक्चर) ओळखणे."""
+    sh_idx, sl_idx = find_swings(df, order)
+    if len(sh_idx) < 2 or len(sl_idx) < 2:
+        return {"structure": "INSUFFICIENT_DATA", "last_swing_high": None, "last_swing_low": None}
+
+    last_highs = [df["high"].iloc[i] for i in sh_idx[-lookback_swings:]]
+    last_lows = [df["low"].iloc[i] for i in sl_idx[-lookback_swings:]]
+    hh = all(last_highs[i] > last_highs[i - 1] for i in range(1, len(last_highs)))
+    hl = all(last_lows[i] > last_lows[i - 1] for i in range(1, len(last_lows)))
+    lh = all(last_highs[i] < last_highs[i - 1] for i in range(1, len(last_highs)))
+    ll = all(last_lows[i] < last_lows[i - 1] for i in range(1, len(last_lows)))
+
+    if hh and hl:
+        structure = "HH/HL (Uptrend)"
+    elif lh and ll:
+        structure = "LH/LL (Downtrend)"
+    else:
+        structure = "MIXED/RANGING"
+
+    return {"structure": structure, "last_swing_high": last_highs[-1], "last_swing_low": last_lows[-1]}
+
+
+def detect_break(df, structure_info, direction):
+    """दिशेच्या बाजूने स्ट्रक्चर ब्रेक झाली का ते तपासणे."""
+    if df.empty or structure_info["structure"] == "INSUFFICIENT_DATA":
+        return False, None
+    last_close = df["close"].iloc[-1]
+    if direction == "BULLISH" and structure_info.get("last_swing_high"):
+        level = structure_info["last_swing_high"]
+        return last_close > level, level
+    elif direction == "BEARISH" and structure_info.get("last_swing_low"):
+        level = structure_info["last_swing_low"]
+        return last_close < level, level
+    return False, None
+
+
+def detect_pullback_retest(df, broken_level, direction, tolerance_pct=0.3, lookback=10):
+    """ब्रेकनंतर पुलबॅक व त्या लेव्हलचा रीटेस्ट झाला का ते तपासणे."""
+    if broken_level is None or df.empty:
+        return False, False
+    recent = df.tail(lookback)
+    tol = broken_level * (tolerance_pct / 100)
+    if direction == "BULLISH":
+        pulled_back = recent["low"].min() <= broken_level + tol
+    else:
+        pulled_back = recent["high"].max() >= broken_level - tol
+    retested = abs(df["close"].iloc[-1] - broken_level) <= tol * 2
+    return bool(pulled_back), bool(retested)
+
+
+def rsi_momentum_and_divergence(df, rsi_series, direction):
+    """RSI मोमेंटम दिशेशी जुळते का, आणि साधी (simplified) डायव्हर्जन्स तपासणे."""
+    if rsi_series is None or len(rsi_series) < 5 or df.empty:
+        return {"momentum_ok": False, "divergence": "NONE", "rsi": None}
+    last_rsi = float(rsi_series.iloc[-1])
+    momentum_ok = (last_rsi > 50) if direction == "BULLISH" else (last_rsi < 50)
+
+    recent_price = df["close"].tail(20)
+    recent_rsi = rsi_series.tail(20)
+    divergence = "NONE"
+    if len(recent_price) >= 2:
+        price_trend = recent_price.iloc[-1] - recent_price.iloc[0]
+        rsi_trend = recent_rsi.iloc[-1] - recent_rsi.iloc[0]
+        if direction == "BULLISH" and price_trend < 0 and rsi_trend > 0:
+            divergence = "BULLISH_DIVERGENCE"
+        elif direction == "BEARISH" and price_trend > 0 and rsi_trend < 0:
+            divergence = "BEARISH_DIVERGENCE"
+
+    return {"momentum_ok": momentum_ok, "divergence": divergence, "rsi": last_rsi}
+
+
+def confirm_5m(df_5m, direction):
+    """5-मिनिट कँडल दिशेच्या बाजूने बंद झाली का (अंतिम पुष्टीकरण)."""
+    if df_5m.empty:
+        return False
+    last = df_5m.iloc[-1]
+    return (last["close"] > last["open"]) if direction == "BULLISH" else (last["close"] < last["open"])
+
+
+def supply_demand_zone(structure_info, direction):
+    """साधा सप्लाय/डिमांड झोन (शेवटच्या स्विंग लेव्हलभोवती छोटा बफर)."""
+    if direction == "BULLISH" and structure_info.get("last_swing_low"):
+        low = structure_info["last_swing_low"]
+        return (round(low * 0.998, 2), round(low * 1.002, 2))
+    elif direction == "BEARISH" and structure_info.get("last_swing_high"):
+        high = structure_info["last_swing_high"]
+        return (round(high * 0.998, 2), round(high * 1.002, 2))
+    return None
+
+
+def fetch_india_vix(access_token):
+    """India VIX (instrument key: NSE_INDEX|India VIX) चा सध्याचा LTP मिळवणे."""
+    try:
+        headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
+        key = urllib.parse.quote("NSE_INDEX|India VIX", safe="")
+        url = f"https://api.upstox.com/v3/market-quote/ltp?instrument_key={key}"
+        res = requests.get(url, headers=headers, timeout=8)
+        if res.status_code == 200:
+            data = res.json().get("data", {})
+            for v in data.values():
+                if "last_price" in v:
+                    return float(v["last_price"])
+        return None
+    except Exception:
+        return None
+
+
+def get_available_margin(access_token):
+    """Equity segment मधील उपलब्ध ट्रेडिंग मार्जिन (v2 Get Funds and Margin API)."""
+    try:
+        headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
+        url = "https://api.upstox.com/v2/user/get-funds-and-margin?segment=SEC"
+        res = requests.get(url, headers=headers, timeout=8)
+        if res.status_code == 200:
+            eq = res.json().get("data", {}).get("equity", {})
+            return float(eq.get("available_margin", 0))
+        return None
+    except Exception:
+        return None
+
+
+def fetch_ltp_map(access_token, instrument_keys):
+    """दिलेल्या instrument keys ची सद्य LTP्स एका डिक्शनरीमध्ये (v3 LTP API)."""
+    if not instrument_keys:
+        return {}
+    try:
+        headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
+        keys_param = urllib.parse.quote(",".join(instrument_keys), safe=",|")
+        url = f"https://api.upstox.com/v3/market-quote/ltp?instrument_key={keys_param}"
+        res = requests.get(url, headers=headers, timeout=8)
+        result = {}
+        if res.status_code == 200:
+            data = res.json().get("data", {})
+            for v in data.values():
+                tok = v.get("instrument_token")
+                if tok:
+                    result[tok] = float(v.get("last_price", 0))
+        return result
+    except Exception:
+        return {}
+
+
+def select_credit_spread(raw_chain, direction, hedge_width_points, pop_threshold_pct):
+    """
+    Upstox च्या option_greeks.pop (Probability of Profit, आधीच API मध्ये उपलब्ध) वापरून
+    क्रेडिट स्प्रेड निवडणे:
+    BULLISH -> Bull Put Spread (जवळचा OTM Put विकणे + आणखी दूरचा Put विकत घेणे - हेज)
+    BEARISH -> Bear Call Spread (जवळचा OTM Call विकणे + आणखी दूरचा Call विकत घेणे - हेज)
+    """
+    if direction not in ("BULLISH", "BEARISH"):
+        return None
+    side = "put_options" if direction == "BULLISH" else "call_options"
+
+    candidates = []
+    for item in raw_chain:
+        opt = item.get(side, {}) or {}
+        greeks = opt.get("option_greeks", {}) or {}
+        pop = greeks.get("pop")
+        ltp = (opt.get("market_data", {}) or {}).get("ltp")
+        instrument_key = opt.get("instrument_key")
+        strike = item.get("strike_price")
+        if pop is None or ltp is None or not instrument_key or strike is None or ltp <= 0:
+            continue
+        candidates.append({"strike": strike, "instrument_key": instrument_key, "pop": pop, "ltp": ltp})
+
+    if not candidates:
+        return None
+
+    # शॉर्ट लेग: स्पॉटच्या सर्वात जवळच्या strike पासून सुरुवात करून, PoP >= threshold मिळेपर्यंत बाहेर जाणे
+    if direction == "BULLISH":
+        candidates_sorted = sorted(candidates, key=lambda c: -c["strike"])   # जवळपासून (उंच strike) खाली
+    else:
+        candidates_sorted = sorted(candidates, key=lambda c: c["strike"])    # जवळपासून (कमी strike) वर
+
+    short_leg = next((c for c in candidates_sorted if c["pop"] * 100 >= pop_threshold_pct), None)
+    if short_leg is None:
+        return None
+
+    # लाँग लेग (हेज): hedge_width_points इतकी आणखी दूर
+    if direction == "BULLISH":
+        target = short_leg["strike"] - hedge_width_points
+        pool = [c for c in candidates if c["strike"] <= target]
+        long_leg = max(pool, key=lambda c: c["strike"]) if pool else None
+    else:
+        target = short_leg["strike"] + hedge_width_points
+        pool = [c for c in candidates if c["strike"] >= target]
+        long_leg = min(pool, key=lambda c: c["strike"]) if pool else None
+
+    if long_leg is None:
+        return None
+
+    net_credit = short_leg["ltp"] - long_leg["ltp"]
+    spread_width = abs(short_leg["strike"] - long_leg["strike"])
+    max_profit = net_credit
+    max_loss = spread_width - net_credit
+
+    if net_credit <= 0 or max_loss <= 0:
+        return None
+
+    return {
+        "strategy": "BULL_PUT_SPREAD" if direction == "BULLISH" else "BEAR_CALL_SPREAD",
+        "short_leg": short_leg,
+        "long_leg": long_leg,
+        "net_credit": round(net_credit, 2),
+        "spread_width": spread_width,
+        "max_profit": round(max_profit, 2),
+        "max_loss": round(max_loss, 2),
+        "short_pop_pct": round(short_leg["pop"] * 100, 1),
+    }
+
+
+def compute_position_size(available_margin, risk_pct, max_loss_per_unit, lot_size):
+    """उपलब्ध मार्जिन × रिस्क% वरून लॉट्सची संख्या ठरवणे."""
+    if not available_margin or max_loss_per_unit <= 0 or lot_size <= 0:
+        return 0, 0.0
+    risk_amount = available_margin * (risk_pct / 100.0)
+    max_loss_per_lot = max_loss_per_unit * lot_size
+    lots = int(risk_amount // max_loss_per_lot) if max_loss_per_lot > 0 else 0
+    return lots, risk_amount
+
+
+def place_multi_leg_order(access_token, orders):
+    """Upstox v2 Multi Order API — सर्व BUY (हेज) आधी, नंतर सर्व SELL एक्झिक्यूट होतात."""
+    try:
+        headers = {
+            "Accept": "application/json",
+            "Content-Type": "application/json",
+            "Authorization": f"Bearer {access_token.strip()}",
+        }
+        url = "https://api.upstox.com/v2/order/multi/place"
+        res = requests.post(url, headers=headers, json=orders, timeout=15)
+        try:
+            body = res.json()
+        except Exception:
+            body = {"raw": res.text}
+        return res.status_code, body
+    except Exception as e:
+        return None, {"error": str(e)}
+
+
+def open_credit_spread_trade(access_token, symbol, spread, lots, lot_size, sl_pct_of_max_loss, target_pct_of_max_profit, product_type):
+    """क्रेडिट स्प्रेड लाईव्ह उघडणे (हेज आधी विकत घेणे, नंतर शॉर्ट लेग विकणे) व DB मध्ये नोंद करणे."""
+    qty = lots * lot_size
+    orders = [
+        {
+            "quantity": qty, "product": product_type, "validity": "DAY", "price": 0,
+            "tag": "A1_HEDGE", "instrument_token": spread["long_leg"]["instrument_key"],
+            "order_type": "MARKET", "transaction_type": "BUY",
+            "disclosed_quantity": 0, "trigger_price": 0, "is_amo": False,
+        },
+        {
+            "quantity": qty, "product": product_type, "validity": "DAY", "price": 0,
+            "tag": "A1_SHORT", "instrument_token": spread["short_leg"]["instrument_key"],
+            "order_type": "MARKET", "transaction_type": "SELL",
+            "disclosed_quantity": 0, "trigger_price": 0, "is_amo": False,
+        },
+    ]
+    status_code, resp = place_multi_leg_order(access_token, orders)
+    if status_code != 200 or resp.get("status") != "success":
+        return False, resp
+
+    order_ids = resp.get("data", {}).get("order_ids", [])
+    max_loss_total = spread["max_loss"] * lot_size
+    max_profit_total = spread["max_profit"] * lot_size
+    sl_pnl_level = -(max_loss_total * (sl_pct_of_max_loss / 100.0))
+    target_pnl_level = max_profit_total * (target_pct_of_max_profit / 100.0)
+
+    trade_id = f"{symbol}_{int(time.time())}"
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute(
+        """INSERT INTO live_trades
+           (trade_id, trade_date, symbol, strategy, short_strike, long_strike, short_instrument, long_instrument,
+            lots, lot_size, net_credit, max_profit, max_loss, sl_pnl_level, target_pnl_level,
+            entry_time, exit_time, exit_reason, realized_pnl, status, short_order_id, long_order_id)
+           VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)""",
+        (
+            trade_id, datetime.date.today().strftime("%Y-%m-%d"), symbol, spread["strategy"],
+            spread["short_leg"]["strike"], spread["long_leg"]["strike"],
+            spread["short_leg"]["instrument_key"], spread["long_leg"]["instrument_key"],
+            lots, lot_size, spread["net_credit"], max_profit_total, max_loss_total,
+            sl_pnl_level, target_pnl_level,
+            datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), None, None, None, "OPEN",
+            order_ids[1] if len(order_ids) > 1 else None, order_ids[0] if order_ids else None,
+        ),
+    )
+    conn.commit()
+    conn.close()
+    return True, {"trade_id": trade_id, "order_ids": order_ids}
+
+
+def manage_open_trades(access_token, symbol, product_type):
+    """उघड्या (OPEN) ट्रेड्सचे सद्य P&L तपासून SL / Target वर आपोआप बंद करणे."""
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute(
+        """SELECT trade_id, short_instrument, long_instrument, lots, lot_size, net_credit,
+                  sl_pnl_level, target_pnl_level FROM live_trades WHERE symbol=? AND status='OPEN'""",
+        (symbol,),
+    )
+    open_trades = cur.fetchall()
+    if not open_trades:
+        conn.close()
+        return []
+
+    all_keys = list({t[1] for t in open_trades} | {t[2] for t in open_trades})
+    ltp_map = fetch_ltp_map(access_token, all_keys)
+
+    closed_summaries = []
+    for (trade_id, short_key, long_key, lots, lot_size, net_credit, sl_level, target_level) in open_trades:
+        short_ltp = ltp_map.get(short_key)
+        long_ltp = ltp_map.get(long_key)
+        if short_ltp is None or long_ltp is None:
+            continue
+
+        current_close_cost = short_ltp - long_ltp   # आता स्प्रेड बंद करायला किती किंमत मोजावी लागेल
+        current_pnl = (net_credit - current_close_cost) * lots * lot_size
+
+        exit_reason = None
+        if current_pnl <= sl_level:
+            exit_reason = "SL"
+        elif current_pnl >= target_level:
+            exit_reason = "TARGET"
+
+        if exit_reason:
+            qty = lots * lot_size
+            close_orders = [
+                {
+                    "quantity": qty, "product": product_type, "validity": "DAY", "price": 0,
+                    "tag": "A1_CLOSE_SHORT", "instrument_token": short_key,
+                    "order_type": "MARKET", "transaction_type": "BUY",
+                    "disclosed_quantity": 0, "trigger_price": 0, "is_amo": False,
+                },
+                {
+                    "quantity": qty, "product": product_type, "validity": "DAY", "price": 0,
+                    "tag": "A1_CLOSE_HEDGE", "instrument_token": long_key,
+                    "order_type": "MARKET", "transaction_type": "SELL",
+                    "disclosed_quantity": 0, "trigger_price": 0, "is_amo": False,
+                },
+            ]
+            status_code, resp = place_multi_leg_order(access_token, close_orders)
+            if status_code == 200 and resp.get("status") == "success":
+                cur.execute(
+                    """UPDATE live_trades SET status='CLOSED', exit_time=?, exit_reason=?, realized_pnl=?
+                       WHERE trade_id=?""",
+                    (datetime.datetime.now().strftime("%Y-%m-%d %H:%M:%S"), exit_reason, round(current_pnl, 2), trade_id),
+                )
+                conn.commit()
+                closed_summaries.append({"trade_id": trade_id, "reason": exit_reason, "pnl": round(current_pnl, 2)})
+
+    conn.close()
+    return closed_summaries
+
+
+def get_todays_realized_pnl(symbol):
+    """आजच्या दिवसात बंद झालेल्या (CLOSED) ट्रेड्सचा एकूण वास्तविक नफा/तोटा (डेली सर्किट ब्रेकरसाठी)."""
+    today_str = datetime.date.today().strftime("%Y-%m-%d")
+    conn = sqlite3.connect(DB_PATH)
+    cur = conn.cursor()
+    cur.execute(
+        "SELECT COALESCE(SUM(realized_pnl),0), COUNT(*) FROM live_trades WHERE symbol=? AND trade_date=? AND status='CLOSED'",
+        (symbol, today_str),
+    )
+    total_pnl, closed_count = cur.fetchone()
+    cur.execute(
+        "SELECT COUNT(*) FROM live_trades WHERE symbol=? AND trade_date=?",
+        (symbol, today_str),
+    )
+    total_trades_today = cur.fetchone()[0]
+    conn.close()
+    return total_pnl, total_trades_today
+
 # --- ६. साईडबार सेटिंग्ज ---
 st.sidebar.title("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
@@ -388,6 +809,28 @@ if "upstox" in st.secrets and "access_token" in st.secrets["upstox"]:
 
 token_input = st.sidebar.text_input("Upstox Access Token:", value=secrets_token, type="password")
 auto_refresh = st.sidebar.checkbox("ऑटो-रिफ्रेश (5 Minutes)", value=True)
+
+# --- ६.५ A1 स्ट्रॅटेजी व लाईव्ह एक्झिक्युशन सेटिंग्ज ---
+st.sidebar.markdown("---")
+st.sidebar.title("🎯 A1 Strategy Engine सेटिंग्ज")
+lot_size = st.sidebar.number_input("Lot Size (सध्या NIFTY = 65, अधिकृत NSE सर्क्युलर तपासा)", min_value=1, value=65, step=1)
+risk_pct_per_trade = st.sidebar.slider("Risk % per Trade (उपलब्ध मार्जिनपैकी)", 0.5, 10.0, 2.0, step=0.5)
+hedge_width_points = st.sidebar.number_input("Hedge Width (points, लाँग लेग शॉर्ट लेगपासून किती दूर)", min_value=50, value=100, step=50)
+pop_threshold_pct = st.sidebar.slider("PoP Threshold (%) — किमान Probability of Profit", 50, 95, 70, step=5)
+sl_pct_of_max_loss = st.sidebar.slider("Stop-Loss (% of Max Loss)", 10, 100, 30, step=5)
+target_pct_of_max_profit = st.sidebar.slider("Profit Target (% of Max Profit)", 10, 100, 50, step=5)
+vix_max_threshold = st.sidebar.number_input("India VIX कमाल मर्यादा (यापेक्षा जास्त = No Trade)", min_value=10.0, value=20.0, step=0.5)
+max_trades_per_day = st.sidebar.number_input("दिवसाला जास्तीत जास्त ट्रेड्स", min_value=1, value=3, step=1)
+max_daily_loss = st.sidebar.number_input("दैनिक कमाल तोटा ₹ (Circuit Breaker)", min_value=500, value=5000, step=500)
+product_type = st.sidebar.selectbox("Order Product Type", ["I", "D"], index=0, help="I = Intraday (ब्रोकर आपोआप स्क्वेअर-ऑफ करतो, सुरक्षित डीफॉल्ट), D = Delivery/Carryforward")
+
+st.sidebar.markdown("### 🔴 लाईव्ह ट्रेडिंग")
+enable_live_trading = st.sidebar.checkbox("ENABLE LIVE TRADING (खरे पैसे, खरे ऑर्डर्स)", value=False)
+confirm_live_trading = False
+if enable_live_trading:
+    confirm_live_trading = st.sidebar.checkbox("मला समजते — यामुळे माझ्या खऱ्या Upstox खात्यातून खरे ऑर्डर्स प्लेस होतील", value=False)
+    if not confirm_live_trading:
+        st.sidebar.warning("⚠️ वरील पुष्टीकरण टिक केल्याशिवाय कोणतेही लाईव्ह ऑर्डर्स जाणार नाहीत.")
 
 # --- ७. मुख्य डॅशबोर्ड लॉजिक ---
 if token_input.strip():
@@ -904,6 +1347,151 @@ if token_input.strip():
             "लॉजिक: Diff = Total Put OI − Total Call OI. Diff धन आणि वाढतोय (ΔDiff > 0) → BULLISH. "
             "Diff ऋण आणि आणखी घटतोय (ΔDiff < 0) → BEARISH. दिशा तीच पण गती मंदावली की Weakening दाखवले जाते."
         )
+
+        # =========================================================
+        # ९. A1 SIGNAL ENGINE — Market Structure → Break/Pullback/Retest → RSI →
+        #    5M Confirmation → VIX Filter → Strategy Selection → Risk/PoP → LIVE EXECUTION
+        # =========================================================
+        st.markdown("---")
+        st.subheader("🧬 A1 Signal Engine — पूर्ण पाईपलाईन")
+
+        pipeline_direction = direction_final if "direction_final" in locals() and direction_final in ("BULLISH", "BEARISH") else None
+
+        # 15M डेटा (आधीच Direction Engine साठी fetch केलेला df_15m पुन्हा वापरणे)
+        structure_info = classify_market_structure(df_15m) if not df_15m.empty else {"structure": "INSUFFICIENT_DATA", "last_swing_high": None, "last_swing_low": None}
+
+        broke, broken_level = (False, None)
+        pulled_back, retested = (False, False)
+        rsi_check = {"momentum_ok": False, "divergence": "NONE", "rsi": None}
+        confirmed_5m = False
+        zone = None
+        df_5m = pd.DataFrame()
+
+        if pipeline_direction:
+            broke, broken_level = detect_break(df_15m, structure_info, pipeline_direction)
+            pulled_back, retested = detect_pullback_retest(df_15m, broken_level, pipeline_direction)
+            rsi_check = rsi_momentum_and_divergence(df_15m, rsi_15m, pipeline_direction)
+            zone = supply_demand_zone(structure_info, pipeline_direction)
+            df_5m = fetch_candles(token_input, symbol, underlying_price, interval="5minute")
+            confirmed_5m = confirm_5m(df_5m, pipeline_direction) if not df_5m.empty else False
+
+        india_vix = fetch_india_vix(token_input)
+        vix_ok = (india_vix is not None) and (india_vix <= vix_max_threshold)
+
+        # --- पाईपलाईन चेकलिस्ट दाखवणे ---
+        pc1, pc2 = st.columns(2)
+        with pc1:
+            st.markdown(f"**Direction Engine:** {pipeline_direction or 'NEUTRAL / अपुरा डेटा'}")
+            st.markdown(f"**Market Structure (15M):** {structure_info['structure']}")
+            st.markdown(f"**Break Detection:** {'✅ ब्रेक झाली' if broke else '❌ अजून नाही'}" + (f" (level: {broken_level:,.2f})" if broken_level else ""))
+            st.markdown(f"**Pullback:** {'✅' if pulled_back else '❌'}   **Retest:** {'✅' if retested else '❌'}")
+        with pc2:
+            rsi_val_str = f"{rsi_check['rsi']:.1f}" if rsi_check["rsi"] is not None else "—"
+            st.markdown(f"**RSI Momentum (15M):** {'✅ जुळते' if rsi_check['momentum_ok'] else '❌ जुळत नाही'} (RSI: {rsi_val_str})")
+            st.markdown(f"**RSI Divergence:** {rsi_check['divergence']}")
+            st.markdown(f"**5M Confirmation:** {'✅' if confirmed_5m else '❌'}")
+            st.markdown(f"**Supply/Demand Zone:** {zone if zone else '—'}")
+
+        vix_str = f"{india_vix:.2f}" if india_vix is not None else "उपलब्ध नाही"
+        st.markdown(f"**India VIX:** {vix_str} — {'✅ ट्रेडिंगसाठी ठीक' if vix_ok else '🚫 NO TRADE (VIX जास्त / अनुपलब्ध)'}")
+
+        # --- सर्व गेट्स एकत्र तपासणे ---
+        all_gates_passed = bool(
+            pipeline_direction and broke and pulled_back and retested
+            and rsi_check["momentum_ok"] and confirmed_5m and vix_ok
+        )
+
+        spread = None
+        lots, risk_amount = 0, 0.0
+        hedge_ok = False
+        available_margin = None
+
+        if all_gates_passed:
+            spread = select_credit_spread(raw_chain, pipeline_direction, hedge_width_points, pop_threshold_pct)
+            if spread:
+                hedge_ok = True  # hedge width थेट user-configured hedge_width_points नुसारच निवडला जातो
+                available_margin = get_available_margin(token_input)
+                lots, risk_amount = compute_position_size(available_margin, risk_pct_per_trade, spread["max_loss"], lot_size)
+
+        st.markdown("---")
+        st.subheader("📐 Strategy Selection & Risk Sizing")
+
+        if not all_gates_passed:
+            st.info("🚫 **FINAL A1 SIGNAL: NO TRADE** — वरील पाईपलाईनमधील सर्व स्टेजेस अजून पूर्ण / पुष्टी झालेले नाहीत.")
+        elif spread is None:
+            st.warning(f"🚫 **NO TRADE** — दिलेल्या PoP ≥ {pop_threshold_pct}% अटीनुसार योग्य क्रेडिट स्प्रेड सापडला नाही.")
+        else:
+            scol1, scol2, scol3 = st.columns(3)
+            with scol1:
+                st.metric("Strategy", spread["strategy"].replace("_", " "))
+                st.metric("Short Strike (PoP)", f"{spread['short_leg']['strike']:.0f} ({spread['short_pop_pct']}%)")
+                st.metric("Long Strike (Hedge)", f"{spread['long_leg']['strike']:.0f}")
+            with scol2:
+                st.metric("Net Credit (per unit)", f"₹{spread['net_credit']:.2f}")
+                st.metric("Max Profit / lot", f"₹{spread['max_profit'] * lot_size:,.0f}")
+                st.metric("Max Loss / lot", f"₹{spread['max_loss'] * lot_size:,.0f}")
+            with scol3:
+                margin_str = f"₹{available_margin:,.0f}" if available_margin is not None else "अनुपलब्ध"
+                st.metric("Available Margin", margin_str)
+                st.metric(f"Risk Amount ({risk_pct_per_trade}%)", f"₹{risk_amount:,.0f}")
+                st.metric("Position Size", f"{lots} lot(s)")
+
+            todays_pnl, todays_trade_count = get_todays_realized_pnl(symbol)
+            circuit_breaker_ok = (todays_pnl > -max_daily_loss) and (todays_trade_count < max_trades_per_day)
+
+            st.caption(
+                f"आजचा वास्तविक P&L: ₹{todays_pnl:,.0f} · आजचे ट्रेड्स: {todays_trade_count}/{max_trades_per_day} · "
+                f"Circuit Breaker: {'🟢 OK' if circuit_breaker_ok else '🔴 BREACHED — नवीन ट्रेड ब्लॉक'}"
+            )
+
+            if lots < 1:
+                st.warning("🚫 **NO TRADE** — दिलेल्या Risk % नुसार 1 लॉटसाठीही पुरेसे मार्जिन उपलब्ध नाही.")
+            elif not circuit_breaker_ok:
+                st.error("🚫 **NO TRADE** — दैनिक सर्किट ब्रेकर (कमाल तोटा / कमाल ट्रेड्स) गाठला गेला आहे.")
+            else:
+                st.success(f"✅ **FINAL A1 SIGNAL: LIVE** — {spread['strategy'].replace('_',' ')}, {lots} lot(s), सर्व गेट्स पास.")
+                if enable_live_trading and confirm_live_trading:
+                    with st.spinner("लाईव्ह ऑर्डर प्लेस होत आहे..."):
+                        ok, resp = open_credit_spread_trade(
+                            token_input, symbol, spread, lots, lot_size,
+                            sl_pct_of_max_loss, target_pct_of_max_profit, product_type,
+                        )
+                    if ok:
+                        st.success(f"🟢 लाईव्ह ऑर्डर प्लेस झाला — Trade ID: {resp['trade_id']}, Order IDs: {resp['order_ids']}")
+                    else:
+                        st.error(f"❌ ऑर्डर प्लेसमेंट अयशस्वी: {resp}")
+                else:
+                    st.info("ℹ️ लाईव्ह एक्झिक्युशनसाठी साईडबारमध्ये 'ENABLE LIVE TRADING' + पुष्टीकरण दोन्ही टिक करा.")
+
+        # --- उघड्या ट्रेड्सचे SL/Target मॉनिटरिंग (दर रनवर आपोआप तपासले जाते) ---
+        if enable_live_trading and confirm_live_trading:
+            closed_now = manage_open_trades(token_input, symbol, product_type)
+            for c in closed_now:
+                emoji = "🟢" if c["reason"] == "TARGET" else "🔴"
+                st.toast(f"{emoji} Trade {c['trade_id']} बंद झाला ({c['reason']}) — P&L: ₹{c['pnl']:,.0f}")
+
+        conn_lt = sqlite3.connect(DB_PATH)
+        open_df = pd.read_sql_query(
+            """SELECT trade_id AS "Trade ID", strategy AS Strategy, short_strike AS "Short", long_strike AS "Long",
+                      lots AS Lots, net_credit AS "Credit/unit", max_profit AS "Max Profit",
+                      max_loss AS "Max Loss", entry_time AS "Entry Time"
+               FROM live_trades WHERE symbol=? AND status='OPEN' ORDER BY entry_time DESC""",
+            conn_lt, params=(symbol,),
+        )
+        closed_df = pd.read_sql_query(
+            """SELECT trade_id AS "Trade ID", strategy AS Strategy, exit_reason AS "Exit Reason",
+                      realized_pnl AS "Realized P&L", entry_time AS "Entry Time", exit_time AS "Exit Time"
+               FROM live_trades WHERE symbol=? AND trade_date=? ORDER BY exit_time DESC""",
+            conn_lt, params=(symbol, datetime.date.today().strftime("%Y-%m-%d")),
+        )
+        conn_lt.close()
+
+        if not open_df.empty:
+            st.markdown("##### 📂 सद्य उघडे (OPEN) ट्रेड्स")
+            st.dataframe(open_df, use_container_width=True)
+        if not closed_df.empty:
+            st.markdown("##### 📁 आजचे बंद झालेले ट्रेड्स")
+            st.dataframe(closed_df, use_container_width=True)
 
     else:
         st.error(f"❌ Upstox API Error: {status_msg}")
