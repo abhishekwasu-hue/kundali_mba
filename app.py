@@ -792,7 +792,158 @@ def get_todays_realized_pnl(symbol):
     conn.close()
     return total_pnl, total_trades_today
 
-# --- ६. साईडबार सेटिंग्ज ---
+
+def build_report_chart_html(df, title, include_plotlyjs=False):
+    """रिपोर्टसाठी एक साधा कँडलस्टिक चार्ट (Plotly) HTML-स्निपेट म्हणून तयार करणे."""
+    if df is None or df.empty:
+        return f"<p style='color:#9598a1;'>{title}: डेटा उपलब्ध नाही.</p>"
+    fig = go.Figure(data=[go.Candlestick(
+        x=df["timestamp"], open=df["open"], high=df["high"], low=df["low"], close=df["close"],
+        increasing_line_color="#089981", decreasing_line_color="#F23645",
+        increasing_fillcolor="#089981", decreasing_fillcolor="#F23645",
+    )])
+    fig.update_layout(
+        title=title, template="plotly_dark", height=380,
+        margin=dict(l=10, r=10, t=40, b=10),
+        xaxis_rangeslider_visible=False,
+        paper_bgcolor="#131722", plot_bgcolor="#131722",
+        font=dict(family="Trebuchet MS, Arial, sans-serif", color="#d1d4dc", size=11),
+    )
+    return fig.to_html(full_html=False, include_plotlyjs=("cdn" if include_plotlyjs else False))
+
+
+def df_to_html_table(df, empty_msg="डेटा उपलब्ध नाही."):
+    if df is None or df.empty:
+        return f"<p style='color:#9598a1;'>{empty_msg}</p>"
+    return df.to_html(index=False, border=0, classes="rpt-table", justify="left")
+
+
+def generate_market_analysis_report(
+    symbol, underlying_price, atm_strike,
+    df_day, df_1h, df_15m,
+    structure_day, structure_1h, structure_15m,
+    direction_final, last_st_dir_label, last_st_val, last_rsi,
+    broke, broken_level, pulled_back, retested, rsi_check, confirmed_5m, zone,
+    india_vix, vix_ok, vix_max_threshold,
+    spread, lots, risk_amount, available_margin, risk_pct_per_trade, pop_threshold_pct,
+    final_signal_text,
+    chain_df, oi_hist_df, open_trades_df, closed_trades_df,
+):
+    """पूर्ण Market Analysis Report (OI डेटा + मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर + टेक्निकल्स + चार्ट्स) HTML स्वरूपात तयार करणे."""
+    generated_at = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%d-%b-%Y %H:%M:%S IST")
+
+    chart_day_html = build_report_chart_html(df_day, "Daily (1D) Chart", include_plotlyjs=True)
+    chart_1h_html = build_report_chart_html(df_1h, "1 Hour Chart")
+    chart_15m_html = build_report_chart_html(df_15m, "15 Minute Chart")
+
+    structure_rows = f"""
+        <tr><td>1 Day</td><td>{structure_day['structure']}</td>
+            <td>{structure_day.get('last_swing_high') or '—'}</td><td>{structure_day.get('last_swing_low') or '—'}</td></tr>
+        <tr><td>1 Hour</td><td>{structure_1h['structure']}</td>
+            <td>{structure_1h.get('last_swing_high') or '—'}</td><td>{structure_1h.get('last_swing_low') or '—'}</td></tr>
+        <tr><td>15 Min</td><td>{structure_15m['structure']}</td>
+            <td>{structure_15m.get('last_swing_high') or '—'}</td><td>{structure_15m.get('last_swing_low') or '—'}</td></tr>
+    """
+
+    if spread:
+        strategy_html = f"""
+        <table class="rpt-table">
+            <tr><td>Strategy</td><td>{spread['strategy'].replace('_',' ')}</td></tr>
+            <tr><td>Short Strike (PoP)</td><td>{spread['short_leg']['strike']:.0f} ({spread['short_pop_pct']}%)</td></tr>
+            <tr><td>Long Strike (Hedge)</td><td>{spread['long_leg']['strike']:.0f}</td></tr>
+            <tr><td>Net Credit / unit</td><td>₹{spread['net_credit']:.2f}</td></tr>
+            <tr><td>Max Profit / lot</td><td>₹{spread['max_profit']:.2f}</td></tr>
+            <tr><td>Max Loss / lot</td><td>₹{spread['max_loss']:.2f}</td></tr>
+            <tr><td>PoP Threshold वापरलेला</td><td>{pop_threshold_pct}%</td></tr>
+            <tr><td>Available Margin</td><td>{f"₹{available_margin:,.0f}" if available_margin is not None else "अनुपलब्ध"}</td></tr>
+            <tr><td>Risk % / Amount</td><td>{risk_pct_per_trade}% (₹{risk_amount:,.0f})</td></tr>
+            <tr><td>Position Size</td><td>{lots} lot(s)</td></tr>
+        </table>
+        """
+    else:
+        strategy_html = "<p style='color:#9598a1;'>या क्षणी कोणताही क्रेडिट स्प्रेड निवडला गेला नाही (गेट्स अपूर्ण किंवा PoP थ्रेशोल्ड न जुळणे).</p>"
+
+    html = f"""
+    <!DOCTYPE html>
+    <html lang="mr">
+    <head>
+    <meta charset="utf-8">
+    <title>A1 Trading System — Market Analysis Report — {symbol}</title>
+    <style>
+        body {{ background-color:#131722; color:#d1d4dc; font-family:'Trebuchet MS', Arial, sans-serif; padding:24px; }}
+        h1 {{ color:#2962FF; border-bottom:2px solid #2a2e3d; padding-bottom:10px; }}
+        h2 {{ color:#d1d4dc; margin-top:36px; border-left:4px solid #2962FF; padding-left:10px; }}
+        h3 {{ color:#9598a1; }}
+        .meta {{ color:#9598a1; font-size:13px; margin-bottom:20px; }}
+        .rpt-table {{ border-collapse: collapse; width:100%; margin:10px 0 20px 0; font-size:13px; }}
+        .rpt-table td, .rpt-table th {{ border:1px solid #2a2e3d; padding:6px 10px; text-align:left; }}
+        .rpt-table th {{ background-color:#1e222d; color:#787b86; }}
+        .badge {{ display:inline-block; padding:4px 12px; border-radius:4px; font-weight:bold; }}
+        .green {{ color:#089981; }} .red {{ color:#F23645; }} .grey {{ color:#9598a1; }}
+        footer {{ margin-top:40px; color:#787b86; font-size:12px; border-top:1px solid #2a2e3d; padding-top:12px; }}
+    </style>
+    </head>
+    <body>
+        <h1>📊 A1 Trading System — Market Analysis Report</h1>
+        <div class="meta">
+            Symbol: <b>{symbol}</b> &nbsp;|&nbsp; Spot: <b>₹{underlying_price:,.2f}</b> &nbsp;|&nbsp; ATM Strike: <b>{atm_strike:.0f}</b>
+            &nbsp;|&nbsp; Generated: <b>{generated_at}</b>
+        </div>
+
+        <h2>1. मल्टी-टाईमफ्रेम मार्केट स्ट्रक्चर (Day / 1H / 15M)</h2>
+        <table class="rpt-table">
+            <tr><th>Timeframe</th><th>Structure</th><th>Last Swing High</th><th>Last Swing Low</th></tr>
+            {structure_rows}
+        </table>
+
+        <h2>2. चार्ट्स</h2>
+        <h3>Daily</h3>{chart_day_html}
+        <h3>1 Hour</h3>{chart_1h_html}
+        <h3>15 Minute</h3>{chart_15m_html}
+
+        <h2>3. Direction Engine व टेक्निकल अ‍ॅनालिसिस</h2>
+        <table class="rpt-table">
+            <tr><td>Direction Engine Output</td><td>{direction_final or 'NEUTRAL / अपुरा डेटा'}</td></tr>
+            <tr><td>Supertrend (1H)</td><td>{last_st_dir_label} (Level: {last_st_val:,.2f})</td></tr>
+            <tr><td>RSI-14 (15M)</td><td>{last_rsi:.1f}</td></tr>
+            <tr><td>Break Detection</td><td>{'✅ ब्रेक झाली' if broke else '❌ नाही'} {f"(level: {broken_level:,.2f})" if broken_level else ""}</td></tr>
+            <tr><td>Pullback / Retest</td><td>{'✅' if pulled_back else '❌'} / {'✅' if retested else '❌'}</td></tr>
+            <tr><td>RSI Momentum</td><td>{'✅ जुळते' if rsi_check['momentum_ok'] else '❌ जुळत नाही'} (RSI: {rsi_check['rsi']:.1f})</td></tr>
+            <tr><td>RSI Divergence</td><td>{rsi_check['divergence']}</td></tr>
+            <tr><td>5M Confirmation</td><td>{'✅' if confirmed_5m else '❌'}</td></tr>
+            <tr><td>Supply/Demand Zone</td><td>{zone if zone else '—'}</td></tr>
+        </table>
+
+        <h2>4. Option Chain OI डेटा (ATM ±6 strikes)</h2>
+        {df_to_html_table(chain_df)}
+
+        <h2>5. Put-Call OI Diff Tracker (आजचा इतिहास, दर 10 मिनिटे)</h2>
+        {df_to_html_table(oi_hist_df)}
+
+        <h2>6. India VIX Filter व Strategy Selection</h2>
+        <p>India VIX: <b>{f"{india_vix:.2f}" if india_vix is not None else "अनुपलब्ध"}</b>
+           (कमाल मर्यादा: {vix_max_threshold}) — {'✅ ट्रेडिंगसाठी ठीक' if vix_ok else '🚫 NO TRADE'}</p>
+        {strategy_html}
+
+        <h2>7. Final A1 Signal</h2>
+        <p style="font-size:18px;font-weight:bold;">{final_signal_text}</p>
+
+        <h2>8. Live Trades Log</h2>
+        <h3>सद्य उघडे (OPEN) ट्रेड्स</h3>
+        {df_to_html_table(open_trades_df, "सद्य कोणतेही उघडे ट्रेड्स नाहीत.")}
+        <h3>आजचे बंद झालेले ट्रेड्स</h3>
+        {df_to_html_table(closed_trades_df, "आज अजून कोणतेही ट्रेड्स बंद झालेले नाहीत.")}
+
+        <footer>
+            हा रिपोर्ट AMW A1 Trading System (app.py) द्वारे स्वयंचलितपणे तयार केला आहे — वैयक्तिक रेकॉर्ड-कीपिंग व
+            ट्रेडिंग निर्णयांचे ऑडिट ट्रेल यासाठी. ही गुंतवणूक सल्ला नाही.
+        </footer>
+    </body>
+    </html>
+    """
+    return html
+
+
 st.sidebar.title("⚙️ डॅशबोर्ड सेटिंग्ज")
 symbol = st.sidebar.selectbox("इंडेक्स निवडा:", ["NIFTY", "BANKNIFTY"])
 
@@ -1330,11 +1481,13 @@ if token_input.strip():
         def style_oi_signal(val):
             s = str(val)
             if "BULLISH" in s and "Weak" not in s:
-                return "color: #089981; font-weight: bold;"
+                return "color: #089981; font-weight: bold;"      # पूर्ण BULLISH → हिरवा
             if "BEARISH" in s and "Weak" not in s:
-                return "color: #F23645; font-weight: bold;"
-            if "Weakening" in s:
-                return "color: #d68a00; font-weight: bold;"
+                return "color: #F23645; font-weight: bold;"      # पूर्ण BEARISH → लाल
+            if "BULLISH" in s and "Weakening" in s:
+                return "color: #F23645; font-weight: bold;"      # Bullish कमजोर होतोय → उलट (लाल) रंग, बेअरिशकडे झुकण्याचा इशारा
+            if "BEARISH" in s and "Weakening" in s:
+                return "color: #089981; font-weight: bold;"      # Bearish कमजोर होतोय → उलट (हिरवा) रंग, बुलिशकडे झुकण्याचा इशारा
             return "color: #9598a1; font-weight: bold;"
 
         styled_hist = hist_df.style.map(style_oi_numeric, subset=["Diff", "Δ Diff"]) \
@@ -1344,9 +1497,17 @@ if token_input.strip():
         st.dataframe(styled_hist, use_container_width=True, height=450)
 
         st.caption(
-            "लॉजिक: Diff = Total Put OI − Total Call OI. Diff धन आणि वाढतोय (ΔDiff > 0) → BULLISH. "
-            "Diff ऋण आणि आणखी घटतोय (ΔDiff < 0) → BEARISH. दिशा तीच पण गती मंदावली की Weakening दाखवले जाते."
+            "**लॉजिक सोपं करून:** Diff = एकूण Put OI − एकूण Call OI. Diff धन (positive) असेल तर Put जास्त लिहिले जातायत → बुल्स "
+            "मजबूत. Diff ऋण (negative) असेल तर Call जास्त लिहिले जातायत → बेअर्स मजबूत. "
+            "ΔDiff म्हणजे मागच्या 10 मिनिटांच्या तुलनेत Diff किती वाढला/घटला — म्हणजे ही दिशा 'अजून जोर धरतेय की कमी होतेय' हे सांगते.\n\n"
+            "- 🟢 **BULLISH**: Diff धन + ΔDiff धन (वाढतोय) → बुलिश ट्रेंड मजबूत होतोय\n"
+            "- 🔴 **BEARISH**: Diff ऋण + ΔDiff ऋण (आणखी घटतोय) → बेअरिश ट्रेंड मजबूत होतोय\n"
+            "- 🔴 **BULLISH (Weakening)**: अजून Diff धन आहे, पण ΔDiff आता वाढत नाहीये → बुलिश जोर कमी होतोय, म्हणून रंग उलट "
+            "(लाल) — पुढे बेअरिशकडे वळण्याचा इशारा\n"
+            "- 🟢 **BEARISH (Weakening)**: अजून Diff ऋण आहे, पण ΔDiff आता घटत नाहीये → बेअरिश जोर कमी होतोय, म्हणून रंग उलट "
+            "(हिरवा) — पुढे बुलिशकडे वळण्याचा इशारा"
         )
+
 
         # =========================================================
         # ९. A1 SIGNAL ENGINE — Market Structure → Break/Pullback/Retest → RSI →
@@ -1492,6 +1653,59 @@ if token_input.strip():
         if not closed_df.empty:
             st.markdown("##### 📁 आजचे बंद झालेले ट्रेड्स")
             st.dataframe(closed_df, use_container_width=True)
+
+        # =========================================================
+        # १०. संपूर्ण Market Analysis Report — डाऊनलोड बटण
+        # (सिस्टीम लाईव्ह ऑटो-ट्रेडिंग करत असल्याने प्रत्येक निर्णयाचा ऑडिट ट्रेल ठेवण्यासाठी)
+        # =========================================================
+        st.markdown("---")
+        st.subheader("📄 संपूर्ण Market Analysis Report")
+        st.caption(
+            "OI डेटा, मल्टी-टाईमफ्रेम (1 Day / 1H / 15M) मार्केट स्ट्रक्चर, चार्ट्स, टेक्निकल अ‍ॅनालिसिस, "
+            "VIX/स्ट्रॅटेजी/रिस्क सिझिंग व लाईव्ह ट्रेड्स लॉग — हे सर्व एका HTML फाईलमध्ये."
+        )
+
+        if st.button("📊 रिपोर्ट तयार करा (Generate Report)"):
+            with st.spinner("रिपोर्ट तयार होत आहे — Daily चार्ट फेच केला जातोय..."):
+                df_day_report = fetch_candles(token_input, symbol, underlying_price, interval="day")
+                structure_day = classify_market_structure(df_day_report, order=3)
+                structure_1h_report = classify_market_structure(df_1h, order=3)
+                structure_15m_report = structure_info  # आधीच A1 Engine मध्ये गणित केलेले
+
+                # Direction Engine मधील Supertrend/RSI उपलब्ध नसल्यास सुरक्षित fallback
+                report_st_label = st_label if "st_label" in locals() else "अनुपलब्ध"
+                report_st_val = last_st_val if "last_st_val" in locals() else 0.0
+                report_rsi = last_rsi if "last_rsi" in locals() else 0.0
+
+                if all_gates_passed and spread and lots >= 1 and 'circuit_breaker_ok' in locals() and circuit_breaker_ok:
+                    final_signal_text = f"✅ FINAL A1 SIGNAL: LIVE — {spread['strategy'].replace('_',' ')}, {lots} lot(s)"
+                elif all_gates_passed and spread and lots < 1:
+                    final_signal_text = "🚫 NO TRADE — पुरेसे मार्जिन उपलब्ध नाही (position size < 1 lot)"
+                elif all_gates_passed and spread is None:
+                    final_signal_text = f"🚫 NO TRADE — PoP ≥ {pop_threshold_pct}% अटीनुसार योग्य स्प्रेड सापडला नाही"
+                else:
+                    final_signal_text = "🚫 NO TRADE — पाईपलाईनमधील सर्व गेट्स अजून पूर्ण झालेले नाहीत"
+
+                report_html = generate_market_analysis_report(
+                    symbol, underlying_price, atm_strike,
+                    df_day_report, df_1h, df_15m,
+                    structure_day, structure_1h_report, structure_15m_report,
+                    pipeline_direction, report_st_label, report_st_val, report_rsi,
+                    broke, broken_level, pulled_back, retested, rsi_check, confirmed_5m, zone,
+                    india_vix, vix_ok, vix_max_threshold,
+                    spread, lots, risk_amount, available_margin, risk_pct_per_trade, pop_threshold_pct,
+                    final_signal_text,
+                    df, hist_df, open_df, closed_df,
+                )
+
+            report_filename = f"A1_Market_Report_{symbol}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.html"
+            st.download_button(
+                label="📥 Download Full Market Analysis Report (.html)",
+                data=report_html,
+                file_name=report_filename,
+                mime="text/html",
+            )
+            st.success("✅ रिपोर्ट तयार झाला — वरील बटणावर क्लिक करून डाऊनलोड करा.")
 
     else:
         st.error(f"❌ Upstox API Error: {status_msg}")
