@@ -8,6 +8,7 @@ import plotly.graph_objects as go
 from plotly.subplots import make_subplots
 import requests
 import streamlit as st
+import streamlit.components.v1 as components
 
 # --- १. पेज कॉन्फिगरेशन आणि CSS (TradingView Look) ---
 st.set_page_config(
@@ -26,6 +27,65 @@ st.markdown(
     </style>
     """,
     unsafe_allow_html=True,
+)
+
+# --- १.२ Indian Standard Time Live Clock (ब्राउझर-साईड JS — दर सेकंदाला टिक होते) ---
+components.html(
+    """
+    <div id="ist-clock" style="
+        font-family: 'Trebuchet MS', Arial, sans-serif;
+        background-color: #1e222d;
+        border: 1px solid #2a2e3d;
+        border-radius: 6px;
+        padding: 10px 16px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        color: #d1d4dc;
+        width: fit-content;
+    ">
+        <span style="font-size: 20px;">🕐</span>
+        <div>
+            <div style="font-size: 12px; color: #787b86; letter-spacing: 0.5px;">INDIAN STANDARD TIME (IST)</div>
+            <div id="ist-time" style="font-size: 22px; font-weight: bold; color: #2962FF; font-variant-numeric: tabular-nums;">--:--:--</div>
+        </div>
+        <div id="ist-date" style="font-size: 13px; color: #9598a1; border-left: 1px solid #2a2e3d; padding-left: 14px;">--</div>
+        <div id="market-status" style="font-size: 12px; font-weight: bold; padding: 4px 10px; border-radius: 4px;">--</div>
+    </div>
+    <script>
+        function updateISTClock() {
+            const now = new Date();
+            const istString = now.toLocaleString("en-US", { timeZone: "Asia/Kolkata", hour12: false });
+            const istNow = new Date(istString);
+
+            const timeStr = istNow.toLocaleTimeString("en-IN", { hour12: false });
+            const dateStr = istNow.toLocaleDateString("en-IN", { weekday: "long", day: "2-digit", month: "short", year: "numeric" });
+
+            document.getElementById("ist-time").innerText = timeStr;
+            document.getElementById("ist-date").innerText = dateStr;
+
+            // NSE कॅश मार्केट तास: सोम-शुक्र, 09:15 - 15:30 IST
+            const day = istNow.getDay();
+            const mins = istNow.getHours() * 60 + istNow.getMinutes();
+            const isWeekday = day >= 1 && day <= 5;
+            const isMarketHours = mins >= (9 * 60 + 15) && mins <= (15 * 60 + 30);
+            const statusEl = document.getElementById("market-status");
+
+            if (isWeekday && isMarketHours) {
+                statusEl.innerText = "🟢 MARKET OPEN";
+                statusEl.style.backgroundColor = "rgba(8,153,129,0.15)";
+                statusEl.style.color = "#089981";
+            } else {
+                statusEl.innerText = "🔴 MARKET CLOSED";
+                statusEl.style.backgroundColor = "rgba(242,54,69,0.15)";
+                statusEl.style.color = "#F23645";
+            }
+        }
+        updateISTClock();
+        setInterval(updateISTClock, 1000);
+    </script>
+    """,
+    height=70,
 )
 
 # --- २. DATABASE SETUP ---
@@ -114,6 +174,66 @@ def calculate_rsi(df, period=14):
     return 100 - (100 / (1 + rs))
 
 
+def calculate_supertrend(df, period=10, multiplier=3):
+    """
+    ATR-आधारित Supertrend. रिटर्न: (supertrend_series, direction_series)
+    direction: 1 = अपट्रेंड (bullish), -1 = डाऊनट्रेंड (bearish)
+    """
+    if df.empty or len(df) < period + 1:
+        return pd.Series(dtype=float), pd.Series(dtype=int)
+
+    high, low, close = df["high"], df["low"], df["close"]
+    prev_close = close.shift(1)
+
+    tr = pd.concat([
+        (high - low),
+        (high - prev_close).abs(),
+        (low - prev_close).abs(),
+    ], axis=1).max(axis=1)
+    atr = tr.ewm(alpha=1 / period, min_periods=period, adjust=False).mean()
+
+    hl2 = (high + low) / 2
+    upper_band = hl2 + multiplier * atr
+    lower_band = hl2 - multiplier * atr
+
+    final_upper = upper_band.copy()
+    final_lower = lower_band.copy()
+    direction = pd.Series(1, index=df.index)
+    supertrend = pd.Series(0.0, index=df.index)
+
+    for i in range(1, len(df)):
+        if close.iloc[i - 1] <= final_upper.iloc[i - 1]:
+            final_upper.iloc[i] = min(upper_band.iloc[i], final_upper.iloc[i - 1])
+        else:
+            final_upper.iloc[i] = upper_band.iloc[i]
+
+        if close.iloc[i - 1] >= final_lower.iloc[i - 1]:
+            final_lower.iloc[i] = max(lower_band.iloc[i], final_lower.iloc[i - 1])
+        else:
+            final_lower.iloc[i] = lower_band.iloc[i]
+
+        if close.iloc[i] > final_upper.iloc[i]:
+            direction.iloc[i] = 1
+        elif close.iloc[i] < final_lower.iloc[i]:
+            direction.iloc[i] = -1
+        else:
+            direction.iloc[i] = direction.iloc[i - 1]
+
+        supertrend.iloc[i] = final_lower.iloc[i] if direction.iloc[i] == 1 else final_upper.iloc[i]
+
+    return supertrend, direction
+
+
+def resample_to_1h(df_30m):
+    """30-मिनिटांच्या candles वरून 1H (1 तासाचे) OHLC candles तयार करणे (Supertrend Engine साठी)."""
+    if df_30m.empty:
+        return df_30m
+    d = df_30m.set_index("timestamp")
+    agg = {"open": "first", "high": "max", "low": "min", "close": "last", "volume": "sum", "oi": "last"}
+    d_1h = d.resample("1h", label="left", closed="left").agg(agg).dropna(subset=["open"]).reset_index()
+    return d_1h
+
+
 
 
 
@@ -131,7 +251,8 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute", lookb
     लहान "chunks" मध्ये विभागून, प्रत्येक chunk साठी वेगळा कॉल करून सर्व candles जोडले जातात.
     """
     try:
-        if interval not in ["1minute", "30minute", "day"]:
+        allowed_intervals = ["1minute", "15minute", "30minute", "day"]
+        if interval not in allowed_intervals:
             interval = "30minute"
 
         instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
@@ -139,6 +260,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute", lookb
 
         interval_map = {
             "1minute": ("minutes", "1"),
+            "15minute": ("minutes", "15"),
             "30minute": ("minutes", "30"),
             "day": ("days", "1"),
         }
@@ -146,7 +268,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute", lookb
 
         # प्रत्येक इंटरव्हलसाठी एका API कॉलमध्ये सुरक्षितपणे किती दिवस मागवायचे
         # (Upstox v3 अतिशय मोठ्या रेंजसाठी काहीवेळा त्रुटी देतो, म्हणून intraday इंटरव्हल्ससाठी लहान तुकडे)
-        chunk_days_map = {"1minute": 30, "30minute": 90, "day": lookback_days}
+        chunk_days_map = {"1minute": 30, "15minute": 60, "30minute": 90, "day": lookback_days}
         chunk_days = chunk_days_map.get(interval, 90)
 
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
@@ -277,8 +399,25 @@ if token_input.strip():
         atm_strike = round(underlying_price / step) * step if underlying_price > 0 else 0
         
         st.title(f"📈 Upstox Option Terminal ({symbol})")
-        st.metric(label=f"{symbol} Spot Price", value=f"₹{underlying_price:,.2f}")
-        
+
+        last_updated_ist = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%H:%M:%S")
+        col_live1, col_live2 = st.columns([1, 3])
+        with col_live1:
+            st.markdown(
+                f"""
+                <div style="background-color:#1e222d;border:1px solid #2a2e3d;border-radius:6px;padding:10px 14px;">
+                    <div style="font-size:12px;color:#787b86;letter-spacing:0.5px;">
+                        🟢 {symbol} 50 · LIVE DATA
+                    </div>
+                    <div style="font-size:26px;font-weight:bold;color:#d1d4dc;font-variant-numeric:tabular-nums;">
+                        ₹{underlying_price:,.2f}
+                    </div>
+                    <div style="font-size:11px;color:#9598a1;">Last updated {last_updated_ist} IST</div>
+                </div>
+                """,
+                unsafe_allow_html=True,
+            )
+
         # निवडलेल्या टाइमफ्रेमनुसार डेटा फेच करणे
         df_candles = fetch_candles(token_input, symbol, underlying_price, interval=timeframe_option)
         
@@ -529,12 +668,68 @@ if token_input.strip():
             "modeBarButtonsToRemove": ["lasso2d", "select2d"],
         }
         st.plotly_chart(fig, use_container_width=True, config=config)
-        
-       
-        
-        
-        
-        
+
+        # =========================================================
+        # ७.५ DIRECTION ENGINE — 1H Supertrend + 15M RSI-14 → BULLISH / BEARISH
+        # (मुख्य चार्टच्या टाईमफ्रेम निवडीपासून स्वतंत्र — पाईपलाईन डायग्रामप्रमाणे नेहमी 1H/15M वापरते)
+        # =========================================================
+        st.markdown("---")
+        st.subheader("🧭 Direction Engine — 1H Supertrend + 15M RSI-14")
+
+        df_30m_for_1h = fetch_candles(token_input, symbol, underlying_price, interval="30minute")
+        df_1h = resample_to_1h(df_30m_for_1h)
+        st_line, st_dir = calculate_supertrend(df_1h, period=10, multiplier=3)
+
+        df_15m = fetch_candles(token_input, symbol, underlying_price, interval="15minute")
+        rsi_15m = calculate_rsi(df_15m, period=14) if not df_15m.empty else pd.Series(dtype=float)
+
+        supertrend_ok = len(st_dir) > 0
+        rsi_ok = len(rsi_15m) > 0
+
+        if supertrend_ok and rsi_ok:
+            last_st_dir = int(st_dir.iloc[-1])          # 1 = up, -1 = down
+            last_st_val = float(st_line.iloc[-1])
+            last_rsi = float(rsi_15m.iloc[-1])
+
+            st_label = "🟢 UP" if last_st_dir == 1 else "🔴 DOWN"
+
+            # Direction Engine combine logic: Supertrend(1H) दिशा + RSI(15M) पातळी
+            if last_st_dir == 1 and last_rsi > 50:
+                direction_final = "BULLISH"
+                direction_color = "#089981"
+            elif last_st_dir == -1 and last_rsi < 50:
+                direction_final = "BEARISH"
+                direction_color = "#F23645"
+            else:
+                direction_final = "NEUTRAL / MIXED"
+                direction_color = "#d68a00"
+
+            dcol1, dcol2, dcol3 = st.columns(3)
+            with dcol1:
+                st.metric("Supertrend (1H)", st_label, f"Level: {last_st_val:,.2f}")
+            with dcol2:
+                rsi_zone = "Overbought" if last_rsi >= 70 else ("Oversold" if last_rsi <= 30 else "Neutral zone")
+                st.metric("RSI-14 (15M)", f"{last_rsi:.1f}", rsi_zone)
+            with dcol3:
+                st.markdown(
+                    f"""
+                    <div style="background-color:#1e222d;border:1px solid {direction_color};border-radius:6px;
+                                padding:14px;text-align:center;">
+                        <div style="font-size:12px;color:#787b86;">DIRECTION ENGINE OUTPUT</div>
+                        <div style="font-size:22px;font-weight:bold;color:{direction_color};">{direction_final}</div>
+                    </div>
+                    """,
+                    unsafe_allow_html=True,
+                )
+        else:
+            st.info("Direction Engine साठी पुरेसा 1H / 15M डेटा अजून उपलब्ध नाही (मार्केट सुरू झाल्यावर किंवा काही मिनिटांनी पुन्हा तपासा).")
+
+        st.caption(
+            "पुढील पाईपलाईन स्टेजेस (Market Structure, Break/Pullback/Retest, RSI Divergence, "
+            "5M Confirmation, Supply/Demand Zone, India VIX Filter, Strategy Selection, PoP/Hedge/Risk, "
+            "Position Sizing, Final A1 Signal) पुढच्या बिल्डमध्ये टप्प्याटप्प्याने जोडले जातील — 🔜 Coming next."
+        )
+
         # --- डेटाबेस बेसलाइनवरून OI Change कॅल्क्युलेट करणे ---
         today_str = datetime.date.today().strftime("%Y-%m-%d")
         conn = sqlite3.connect(DB_PATH)
