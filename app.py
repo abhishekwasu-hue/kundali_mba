@@ -111,7 +111,12 @@ def calculate_rsi(df, period=14):
 # --- लाईव्ह आणि हिस्टॉरिकल डेटा मिळवणारे अचूक इंट्राडे चार्ट इंजिन ---
 import urllib.parse
 
-def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
+def fetch_candles(access_token, symbol, current_spot, interval="30minute", lookback_days=400):
+    """
+    किमान `lookback_days` (डीफॉल्ट ४००, म्हणजे ३६५+ दिवसांचा बफर) इतका इतिहास मिळवणारे इंजिन.
+    Upstox चा प्रत्येक API कॉल ठराविक तारीख-रेंजच पुरवतो, त्यामुळे संपूर्ण कालावधी
+    लहान "chunks" मध्ये विभागून, प्रत्येक chunk साठी वेगळा कॉल करून सर्व candles जोडले जातात.
+    """
     try:
         if interval not in ["1minute", "30minute", "day"]:
             interval = "30minute"
@@ -126,30 +131,48 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
         }
         unit, val = interval_map[interval]
 
+        # प्रत्येक इंटरव्हलसाठी एका API कॉलमध्ये सुरक्षितपणे किती दिवस मागवायचे
+        # (Upstox v3 अतिशय मोठ्या रेंजसाठी काहीवेळा त्रुटी देतो, म्हणून intraday इंटरव्हल्ससाठी लहान तुकडे)
+        chunk_days_map = {"1minute": 30, "30minute": 90, "day": lookback_days}
+        chunk_days = chunk_days_map.get(interval, 90)
+
         headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
 
-        to_date = datetime.date.today().strftime("%Y-%m-%d")
-        from_date = (datetime.date.today() - datetime.timedelta(days=90)).strftime("%Y-%m-%d")
-
-        # 1) मागील ९० दिवसांचा historical data (V3)
-        hist_url = f"https://api.upstox.com/v3/historical-candle/{encoded_key}/{unit}/{val}/{to_date}/{from_date}"
-        res_hist = requests.get(hist_url, headers=headers, timeout=10)
+        today = datetime.date.today()
+        overall_from = today - datetime.timedelta(days=lookback_days)
 
         hist_candles = []
-        if res_hist.status_code == 200:
-            hist_candles = res_hist.json().get("data", {}).get("candles", [])
-        else:
-            st.warning(f"Historical API failed: {res_hist.status_code} - {res_hist.text}")
+        chunk_to = today
+        while chunk_to > overall_from:
+            chunk_from = max(overall_from, chunk_to - datetime.timedelta(days=chunk_days))
+            to_str = chunk_to.strftime("%Y-%m-%d")
+            from_str = chunk_from.strftime("%Y-%m-%d")
 
-        # 2) आजचा live/intraday data (V3)
+            hist_url = f"https://api.upstox.com/v3/historical-candle/{encoded_key}/{unit}/{val}/{to_str}/{from_str}"
+            try:
+                res_hist = requests.get(hist_url, headers=headers, timeout=15)
+                if res_hist.status_code == 200:
+                    chunk_candles = res_hist.json().get("data", {}).get("candles", [])
+                    hist_candles.extend(chunk_candles)
+                # रेंज-मर्यादेच्या एरर्स शांतपणे वगळल्या जातात जेणेकरून जुना डेटा
+                # उपलब्ध नसला तरी बाकीचा डेटा दिसत राहील
+            except requests.exceptions.RequestException:
+                pass
+
+            # पुढचा (जुना) chunk — एक दिवस मागे सरकवून overlap टाळणे
+            chunk_to = chunk_from - datetime.timedelta(days=1)
+
+        # आजचा live/intraday data (V3)
         intraday_url = f"https://api.upstox.com/v3/historical-candle/intraday/{encoded_key}/{unit}/{val}"
-        res_intra = requests.get(intraday_url, headers=headers, timeout=10)
-
         intraday_candles = []
-        if res_intra.status_code == 200:
-            intraday_candles = res_intra.json().get("data", {}).get("candles", [])
-        else:
-            st.warning(f"Intraday API failed: {res_intra.status_code} - {res_intra.text}")
+        try:
+            res_intra = requests.get(intraday_url, headers=headers, timeout=10)
+            if res_intra.status_code == 200:
+                intraday_candles = res_intra.json().get("data", {}).get("candles", [])
+            else:
+                st.warning(f"Intraday API failed: {res_intra.status_code} - {res_intra.text}")
+        except requests.exceptions.RequestException as e:
+            st.warning(f"Intraday API अपवाद: {str(e)}")
 
         all_candles = hist_candles + intraday_candles
 
@@ -159,7 +182,7 @@ def fetch_candles(access_token, symbol, current_spot, interval="30minute"):
         df_candles = pd.DataFrame(all_candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
         df_candles["timestamp"] = pd.to_datetime(df_candles["timestamp"])
 
-        # दोन्ही responses मध्ये overlap होणारे duplicate timestamps काढून टाकणे
+        # सर्व chunks + intraday मध्ये overlap होणारे duplicate timestamps काढून टाकणे
         df_candles = df_candles.drop_duplicates(subset="timestamp").sort_values("timestamp").reset_index(drop=True)
 
         for col in ["open", "high", "low", "close", "volume", "oi"]:
@@ -356,7 +379,7 @@ if token_input.strip():
             paper_bgcolor="#131722",
             plot_bgcolor="#131722",
             font=dict(family="Trebuchet MS, Arial, sans-serif", color="#d1d4dc", size=12),
-            margin=dict(l=10, r=60, t=40, b=10),
+            margin=dict(l=10, r=60, t=70, b=10),
             legend=dict(
                 orientation="h", yanchor="bottom", y=1.01, xanchor="left", x=0,
                 bgcolor="rgba(0,0,0,0)", font=dict(size=11),
@@ -373,6 +396,31 @@ if token_input.strip():
                 xanchor="left",
             )],
         )
+
+        # --- TradingView स्टाईल OHLC रीडआउट (शेवटच्या कँडलचा O/H/L/C व % बदल, वर-डावीकडे) ---
+        if not df_candles.empty:
+            last_row = df_candles.iloc[-1]
+            prev_close = (
+                df_candles["close"].iloc[-2] if len(df_candles) > 1 else last_row["open"]
+            )
+            chg = last_row["close"] - prev_close
+            chg_pct = (chg / prev_close * 100) if prev_close else 0.0
+            ohlc_color = "#089981" if chg >= 0 else "#F23645"
+            ohlc_text = (
+                f"O <span style='color:#d1d4dc'>{last_row['open']:,.2f}</span>  "
+                f"H <span style='color:#d1d4dc'>{last_row['high']:,.2f}</span>  "
+                f"L <span style='color:#d1d4dc'>{last_row['low']:,.2f}</span>  "
+                f"C <span style='color:{ohlc_color}'>{last_row['close']:,.2f}</span>  "
+                f"<span style='color:{ohlc_color}'>{chg:+,.2f} ({chg_pct:+.2f}%)</span>"
+            )
+            fig.add_annotation(
+                text=ohlc_text,
+                xref="paper", yref="paper",
+                x=0.01, y=0.965, showarrow=False,
+                font=dict(size=13, color="#787b86", family="Trebuchet MS, Arial, sans-serif"),
+                xanchor="left", yanchor="top",
+                align="left",
+            )
 
         # --- नॉन-ट्रेडिंग गॅप्स (वीकएंड + मार्केट बंद तास) अक्षातून काढणे ---
         # हेच स्क्रोल/झूम अडखळण्याचं मुख्य कारण असतं — गॅप्समुळे कँडल्स एका कोपऱ्यात दाटतात
@@ -396,6 +444,40 @@ if token_input.strip():
             spikethickness=1,
             spikedash="solid",
             rangebreaks=rangebreaks,
+        )
+
+        # --- TradingView स्टाईल क्विक-झूम बटणे (1D/5D/1M/... सर्वात वरच्या subplot वर) ---
+        if timeframe_option == "day":
+            selector_buttons = [
+                dict(count=1, label="1M", step="month", stepmode="backward"),
+                dict(count=3, label="3M", step="month", stepmode="backward"),
+                dict(count=6, label="6M", step="month", stepmode="backward"),
+                dict(count=1, label="YTD", step="year", stepmode="todate"),
+                dict(count=1, label="1Y", step="year", stepmode="backward"),
+                dict(step="all", label="All"),
+            ]
+        else:
+            selector_buttons = [
+                dict(count=1, label="1D", step="day", stepmode="backward"),
+                dict(count=5, label="5D", step="day", stepmode="backward"),
+                dict(count=1, label="1M", step="month", stepmode="backward"),
+                dict(count=3, label="3M", step="month", stepmode="backward"),
+                dict(count=6, label="6M", step="month", stepmode="backward"),
+                dict(step="all", label="All"),
+            ]
+
+        fig.update_xaxes(
+            row=1, col=1,
+            rangeselector=dict(
+                buttons=selector_buttons,
+                bgcolor="#1e222d",
+                activecolor="#2962FF",
+                bordercolor="#2a2e3d",
+                borderwidth=1,
+                font=dict(color="#d1d4dc", size=11),
+                x=0.99, xanchor="right",
+                y=1.09, yanchor="top",
+            ),
         )
         fig.update_yaxes(
             showgrid=True,
