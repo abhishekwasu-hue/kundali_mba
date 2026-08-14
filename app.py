@@ -62,6 +62,19 @@ def init_sqlite_db():
             PRIMARY KEY (symbol, interval, timestamp)
         )
     """)
+    cursor.execute("""
+        CREATE TABLE IF NOT EXISTS oi_diff_snapshots (
+            symbol TEXT,
+            trade_date TEXT,
+            snapshot_time TEXT,
+            total_call_oi INTEGER,
+            total_put_oi INTEGER,
+            diff INTEGER,
+            delta_diff INTEGER,
+            signal TEXT,
+            PRIMARY KEY (symbol, trade_date, snapshot_time)
+        )
+    """)
     conn.commit()
     conn.close()
 
@@ -604,7 +617,99 @@ if token_input.strip():
                             .set_properties(**{'font-size': '16px', 'font-weight': 'bold'})
         
         st.dataframe(styled_df, use_container_width=True, height=500)
-        
+
+        # =========================================================
+        # ८. Put-Call OI Diff Tracker — दर १० मिनिटांनी snapshot (Bullish/Bearish)
+        #    Strike range: existing option chain टेबलप्रमाणेच ATM ± 6 (एकूण १३ strikes)
+        # =========================================================
+        st.markdown("---")
+        st.subheader("🧭 Nifty OI Put-Call Diff Tracker (ATM ±6 strikes · दर 10 मिनिटांनी)")
+
+        total_call_oi = int(df["CE Total OI"].sum()) if not df.empty else 0
+        total_put_oi = int(df["PE Total OI"].sum()) if not df.empty else 0
+        current_diff = total_put_oi - total_call_oi
+
+        now_dt = datetime.datetime.now()
+        # खालच्या १० मिनिटांच्या स्लॉटवर राऊंड करणे (उदा. 13:47 -> 13:40)
+        snapshot_minute = (now_dt.minute // 10) * 10
+        snapshot_time = now_dt.replace(minute=snapshot_minute, second=0, microsecond=0).strftime("%H:%M")
+
+        conn3 = sqlite3.connect(DB_PATH)
+        cur3 = conn3.cursor()
+
+        # आधीचा (या क्षणापर्यंतचा सर्वात अलीकडचा) snapshot घेणे, ΔDiff साठी
+        cur3.execute(
+            """SELECT diff FROM oi_diff_snapshots
+               WHERE symbol=? AND trade_date=? AND snapshot_time < ?
+               ORDER BY snapshot_time DESC LIMIT 1""",
+            (symbol, today_str, snapshot_time)
+        )
+        prev_row = cur3.fetchone()
+        prev_diff = prev_row[0] if prev_row else None
+        delta_diff = (current_diff - prev_diff) if prev_diff is not None else 0
+
+        # सिग्नल लॉजिक: Diff ची पातळी (level) + ΔDiff ची गती (momentum) दोन्ही बघून
+        if current_diff > 0 and delta_diff > 0:
+            oi_signal = "🟢 BULLISH"
+        elif current_diff < 0 and delta_diff < 0:
+            oi_signal = "🔴 BEARISH"
+        elif current_diff > 0 and delta_diff <= 0:
+            oi_signal = "🟡 BULLISH (Weakening)"
+        elif current_diff < 0 and delta_diff >= 0:
+            oi_signal = "🟠 BEARISH (Weakening)"
+        else:
+            oi_signal = "⚪ NEUTRAL"
+
+        # या १० मिनिटांच्या स्लॉटसाठी snapshot फक्त एकदाच रेकॉर्ड करणे (त्या स्लॉटमधला पहिला पोल टिकतो)
+        cur3.execute(
+            """INSERT OR IGNORE INTO oi_diff_snapshots
+               (symbol, trade_date, snapshot_time, total_call_oi, total_put_oi, diff, delta_diff, signal)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
+            (symbol, today_str, snapshot_time, total_call_oi, total_put_oi, current_diff, delta_diff, oi_signal)
+        )
+        conn3.commit()
+
+        # आजच्या दिवसाचा संपूर्ण इतिहास दाखवणे (अलीकडचा वेळ सर्वात वर, स्क्रीनशॉटसारखे)
+        hist_df = pd.read_sql_query(
+            """SELECT snapshot_time AS Time, total_call_oi AS "Total Call OI",
+                      total_put_oi AS "Total Put OI", diff AS Diff,
+                      delta_diff AS "Δ Diff", signal AS Signal
+               FROM oi_diff_snapshots
+               WHERE symbol=? AND trade_date=?
+               ORDER BY snapshot_time DESC""",
+            conn3, params=(symbol, today_str)
+        )
+        conn3.close()
+
+        def style_oi_numeric(val):
+            if isinstance(val, (int, float)):
+                if val > 0:
+                    return "color: #089981; font-weight: bold;"
+                elif val < 0:
+                    return "color: #F23645; font-weight: bold;"
+            return ""
+
+        def style_oi_signal(val):
+            s = str(val)
+            if "BULLISH" in s and "Weak" not in s:
+                return "color: #089981; font-weight: bold;"
+            if "BEARISH" in s and "Weak" not in s:
+                return "color: #F23645; font-weight: bold;"
+            if "Weakening" in s:
+                return "color: #d68a00; font-weight: bold;"
+            return "color: #9598a1; font-weight: bold;"
+
+        styled_hist = hist_df.style.map(style_oi_numeric, subset=["Diff", "Δ Diff"]) \
+                                    .map(style_oi_signal, subset=["Signal"]) \
+                                    .set_properties(**{'font-size': '15px', 'font-weight': 'bold'})
+
+        st.dataframe(styled_hist, use_container_width=True, height=450)
+
+        st.caption(
+            "लॉजिक: Diff = Total Put OI − Total Call OI. Diff धन आणि वाढतोय (ΔDiff > 0) → BULLISH. "
+            "Diff ऋण आणि आणखी घटतोय (ΔDiff < 0) → BEARISH. दिशा तीच पण गती मंदावली की Weakening दाखवले जाते."
+        )
+
     else:
         st.error(f"❌ Upstox API Error: {status_msg}")
 
