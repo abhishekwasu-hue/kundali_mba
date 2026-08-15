@@ -3,6 +3,7 @@ import io
 import json
 import os
 import re
+import uuid
 import xml.etree.ElementTree as ET
 import sqlite3
 import time
@@ -1605,7 +1606,8 @@ def execute_order_leg_set(access_token, orders, trading_mode):
     if any(ltp_map.get(k) is None for k in instrument_keys):
         return None, {"status": "error", "errors": [{"message": "Paper fill साठी एका किंवा अधिक legs ची LTP मिळाली नाही."}]}
 
-    order_ids = [f"PAPER-{int(time.time())}-{i}" for i in range(len(orders))]
+    batch_id = f"{int(time.time())}-{uuid.uuid4().hex[:6]}"
+    order_ids = [f"PAPER-{batch_id}-{i}" for i in range(len(orders))]
     return 200, {"status": "success", "data": {"order_ids": order_ids}, "paper_fills": ltp_map}
 
 
@@ -1671,13 +1673,13 @@ def open_multi_leg_trade(access_token, symbol, strategy_result, lots, lot_size, 
     target_pnl_level = max_profit_total * (target_pct_of_max_profit / 100.0)
     strikes_summary = " · ".join(f"{leg['role']}:{leg['strike']:.0f}" for leg in legs)
 
-    trade_id = f"{'PAPER' if trading_mode == 'PAPER' else symbol}_{int(time.time())}"
+    trade_id = f"{'PAPER' if trading_mode == 'PAPER' else symbol}_{int(time.time())}_{uuid.uuid4().hex[:6]}"
     log_orders_batch(order_ids, trade_id, symbol, trading_mode, orders, status="COMPLETE")
 
     conn = sqlite3.connect(DB_PATH)
     cur = conn.cursor()
     cur.execute(
-        """INSERT INTO live_trades
+        """INSERT OR IGNORE INTO live_trades
            (trade_id, trade_date, symbol, strategy, short_strike, long_strike, short_instrument, long_instrument,
             lots, lot_size, net_credit, max_profit, max_loss, sl_pnl_level, target_pnl_level,
             entry_time, exit_time, exit_reason, realized_pnl, status, short_order_id, long_order_id,
@@ -1693,8 +1695,12 @@ def open_multi_leg_trade(access_token, symbol, strategy_result, lots, lot_size, 
             json.dumps(legs), strikes_summary, trading_mode, trading_style,
         ),
     )
+    inserted = cur.rowcount > 0
     conn.commit()
     conn.close()
+    if not inserted:
+        # अत्यंत दुर्मिळ केस — uuid suffix असूनही trade_id टक्कर झाली (जवळजवळ अशक्य, तरीही शांतपणे न सोडता कळवणे)
+        return False, {"status": "error", "message": f"Trade DB मध्ये नोंदवता आला नाही (trade_id टक्कर: {trade_id}). ऑर्डर प्रत्यक्षात प्लेस झाला असेल तर Reconciliation Check चालवून तपासा."}
     return True, {"trade_id": trade_id, "order_ids": order_ids}
 
 
@@ -3920,7 +3926,8 @@ if token_input.strip():
                                 status_code, resp = execute_order_leg_set(token_input, [order], trading_mode)
                                 if status_code == 200 and resp.get("status") == "success":
                                     order_ids = resp.get("data", {}).get("order_ids", [])
-                                    log_orders_batch(order_ids, "MANUAL", symbol, trading_mode, [order], status="COMPLETE")
+                                    manual_trade_id = f"MANUAL_{int(time.time())}_{uuid.uuid4().hex[:6]}"
+                                    log_orders_batch(order_ids, manual_trade_id, symbol, trading_mode, [order], status="COMPLETE")
                                     tag = "📝 PAPER" if trading_mode == "PAPER" else "✅"
                                     st.success(f"{tag} ऑर्डर प्लेस झाला — Order ID: {order_ids}")
                                 else:
@@ -3968,7 +3975,8 @@ if token_input.strip():
                             status_code, resp = execute_order_leg_set(token_input, basket_orders, trading_mode)
                             if status_code == 200 and resp.get("status") == "success":
                                 order_ids = resp.get("data", {}).get("order_ids", [])
-                                log_orders_batch(order_ids, "BASKET", symbol, trading_mode, basket_orders, status="COMPLETE")
+                                basket_trade_id = f"BASKET_{int(time.time())}_{uuid.uuid4().hex[:6]}"
+                                log_orders_batch(order_ids, basket_trade_id, symbol, trading_mode, basket_orders, status="COMPLETE")
                                 tag = "📝 PAPER" if trading_mode == "PAPER" else "✅"
                                 st.success(f"{tag} Basket प्लेस झाला — Order IDs: {order_ids}")
                                 st.session_state.order_basket = []
