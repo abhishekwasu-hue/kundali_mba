@@ -1087,6 +1087,17 @@ def detect_pullback_retest(df, broken_level, direction, tolerance_pct=0.3, lookb
     return bool(pulled_back), bool(retested)
 
 
+def limit_to_last_n_trading_days(df, n_days=100):
+    """डेटाला शेवटच्या n_days ट्रेडिंग दिवसांपुरतं मर्यादित करणे — कॅलेंडर दिवस नाही, फक्त बाजार उघडलेले दिवस मोजून."""
+    if df.empty:
+        return df
+    unique_dates = sorted(df["timestamp"].dt.date.unique())
+    if len(unique_dates) <= n_days:
+        return df
+    cutoff_date = unique_dates[-n_days]
+    return df[df["timestamp"].dt.date >= cutoff_date].reset_index(drop=True)
+
+
 def run_signal_backtest(df, structure_order=3, forward_bars=5, min_move_pct=0.1, min_lookback=30, max_bars=None):
     """
     ऐतिहासिक इंडेक्स किंमत डेटावर walk-forward पद्धतीने (कोणतीही भविष्यातील माहिती न वापरता — no lookahead)
@@ -2606,7 +2617,12 @@ def generate_backtest_report_pdf(symbol, bt_timeframe, bt_forward_bars, bt_min_m
     # --- Summary ---
     next_section("Summary")
     if bt_result["total"] == 0:
-        story.append(Paragraph("No signals were found for these settings.", _rpt_normal))
+        story.append(Paragraph(
+            "No signals were found for these settings — this can genuinely happen (the market may not have "
+            "presented a clean Break + Pullback + Retest setup in this window), not necessarily an error. "
+            "The price chart below is still shown so you can visually check what the market actually did.",
+            _rpt_normal,
+        ))
     else:
         win_color = _C_GREEN if bt_result["win_rate"] >= 50 else _C_RED
         win_bg = _C_GREEN_BG if bt_result["win_rate"] >= 50 else _C_RED_BG
@@ -2620,15 +2636,16 @@ def generate_backtest_report_pdf(symbol, bt_timeframe, bt_forward_bars, bt_min_m
         ]
         force_colors = _force_colors_by_label(summary_rows, {"Win Rate (Direction Correct)": (win_color, win_bg)})
         story.append(_kv_table(summary_rows, usable_width, key_ratio=0.45, force_colors=force_colors))
-        story.append(Spacer(1, 8))
+    story.append(Spacer(1, 8))
 
-        # --- Chart ---
-        next_section("Chart: Price + Supertrend + Entry Signals + RSI-14")
-        chart_bytes = build_backtest_chart_image(bt_df, bt_result)
-        if chart_bytes:
-            img_w = usable_width
-            img_h = img_w * 520 / 680
-            story.append(RLImage(io.BytesIO(chart_bytes), width=img_w, height=img_h))
+    # --- Chart (always shown, even with 0 signals, so you can see why nothing fired) ---
+    next_section("Chart: Price + Supertrend + Entry Signals + RSI-14")
+    chart_bytes = build_backtest_chart_image(bt_df, bt_result)
+    if chart_bytes:
+        img_w = usable_width
+        img_h = img_w * 520 / 680
+        story.append(RLImage(io.BytesIO(chart_bytes), width=img_w, height=img_h))
+        if bt_result["total"] > 0:
             story.append(Paragraph(
                 "Green triangle (up) = signal where price moved in the predicted direction. Red triangle "
                 "(down) = signal where it did not. Orange line = Supertrend(10, 3). Bottom panel = RSI-14 "
@@ -2637,12 +2654,19 @@ def generate_backtest_report_pdf(symbol, bt_timeframe, bt_forward_bars, bt_min_m
             ))
         else:
             story.append(Paragraph(
-                "Chart could not be generated (kaleido package unavailable or image export failed). "
-                "Add 'kaleido==0.2.1' to requirements.txt.", _rpt_normal,
+                "No entry markers are shown since no signals fired in this window. Orange line = "
+                "Supertrend(10, 3). Bottom panel = RSI-14 with 70/30 overbought/oversold reference lines.",
+                _rpt_footer,
             ))
-        story.append(Spacer(1, 8))
+    else:
+        story.append(Paragraph(
+            "Chart could not be generated (kaleido package unavailable or image export failed). "
+            "Add 'kaleido==0.2.1' to requirements.txt.", _rpt_normal,
+        ))
+    story.append(Spacer(1, 8))
 
-        # --- Signal log ---
+    # --- Signal log (only when there are signals to show) ---
+    if bt_result["total"] > 0:
         next_section("Signal Log")
         sig_df = pd.DataFrame(bt_result["signals"])
         sig_df["entry_time"] = sig_df["entry_time"].astype(str)
@@ -3277,13 +3301,29 @@ if token_input.strip():
             with bt_col3:
                 bt_min_move = st.number_input("किमान हलचाल % (यशस्वी मानण्यासाठी)", min_value=0.01, value=0.1, step=0.05, key="bt_min_move")
 
-            if st.button("🚀 Backtest चालवा"):
-                with st.spinner("ऐतिहासिक डेटा फेच करून walk-forward backtest चालवत आहे..."):
-                    bt_df = fetch_candles(token_input, symbol, underlying_price, interval=bt_timeframe)
-                    bt_result = run_signal_backtest(bt_df, forward_bars=bt_forward_bars, min_move_pct=bt_min_move, max_bars=1000)
-                st.session_state["bt_df"] = bt_df
-                st.session_state["bt_result"] = bt_result
-                st.session_state["bt_settings"] = (bt_timeframe, bt_forward_bars, bt_min_move)
+            bt_run_col1, bt_run_col2 = st.columns(2)
+            with bt_run_col1:
+                if st.button("🚀 Backtest चालवा"):
+                    with st.spinner("ऐतिहासिक डेटा फेच करून walk-forward backtest चालवत आहे..."):
+                        bt_df = fetch_candles(token_input, symbol, underlying_price, interval=bt_timeframe)
+                        bt_result = run_signal_backtest(bt_df, forward_bars=bt_forward_bars, min_move_pct=bt_min_move, max_bars=1000)
+                    st.session_state["bt_df"] = bt_df
+                    st.session_state["bt_result"] = bt_result
+                    st.session_state["bt_settings"] = (bt_timeframe, bt_forward_bars, bt_min_move)
+            with bt_run_col2:
+                if st.button("⚡ Intraday — गेल्या 100 ट्रेडिंग दिवसांचा Quick Backtest"):
+                    with st.spinner("गेल्या 100 ट्रेडिंग दिवसांचा 15-मिनिटांचा डेटा फेच होत आहे — यास थोडा वेळ लागू शकतो..."):
+                        # ~100 ट्रेडिंग दिवस मिळण्यासाठी पुरेसा calendar buffer (सुट्ट्या/शनि-रवि धरून) घेऊन fetch करणे,
+                        # मग exact 100 ट्रेडिंग दिवसांपुरतं (calendar नाही) trim करणे.
+                        bt_df_raw = fetch_candles(token_input, symbol, underlying_price, interval="15minute", lookback_days=200)
+                        bt_df = limit_to_last_n_trading_days(bt_df_raw, n_days=100)
+                        actual_days = bt_df["timestamp"].dt.date.nunique() if not bt_df.empty else 0
+                        bt_result = run_signal_backtest(bt_df, forward_bars=bt_forward_bars, min_move_pct=bt_min_move, max_bars=None)
+                    st.session_state["bt_df"] = bt_df
+                    st.session_state["bt_result"] = bt_result
+                    st.session_state["bt_settings"] = (f"15minute (last {actual_days} trading days)", bt_forward_bars, bt_min_move)
+                    if actual_days < 100:
+                        st.warning(f"⚠️ 100 ट्रेडिंग दिवस मागितले, पण Upstox कडून फक्त {actual_days} दिवसांचा 15-मिनिटांचा डेटा मिळाला (जुना डेटा उपलब्ध नसेल).")
 
             if "bt_result" in st.session_state:
                 bt_df = st.session_state["bt_df"]
