@@ -2269,6 +2269,7 @@ _rpt_styles = getSampleStyleSheet()
 _rpt_h1 = ParagraphStyle("rpt_h1", fontName=_RPT_FONT_BOLD, fontSize=24, leading=28, textColor=colors.white)
 _rpt_h1_sub = ParagraphStyle("rpt_h1_sub", fontName=_RPT_FONT, fontSize=12, leading=16, textColor=colors.HexColor("#B8BEC9"))
 _rpt_h2 = ParagraphStyle("rpt_h2", fontName=_RPT_FONT_BOLD, fontSize=16, leading=19, textColor=colors.white, spaceBefore=0, spaceAfter=0)
+_rpt_h2_bt = ParagraphStyle("rpt_h2_bt", fontName=_RPT_FONT_BOLD, fontSize=18, leading=22, textColor=colors.white, spaceBefore=0, spaceAfter=0)
 _rpt_h3 = ParagraphStyle("rpt_h3", fontName=_RPT_FONT_BOLD, fontSize=12, leading=15, textColor=colors.HexColor("#333333"), spaceBefore=6, spaceAfter=3)
 _rpt_normal = ParagraphStyle("rpt_normal", fontName=_RPT_FONT, fontSize=11.5, leading=15, alignment=TA_LEFT)
 _rpt_meta = ParagraphStyle("rpt_meta", fontName=_RPT_FONT, fontSize=11.5, leading=15, textColor=colors.HexColor("#555555"))
@@ -2279,10 +2280,10 @@ _rpt_badge_red = ParagraphStyle("rpt_badge_red", fontName=_RPT_FONT_BOLD, fontSi
 _rpt_badge_grey = ParagraphStyle("rpt_badge_grey", fontName=_RPT_FONT_BOLD, fontSize=14, leading=18, textColor=_C_GREY, alignment=TA_CENTER)
 
 
-def _section_header(text, idx):
+def _section_header(text, idx, style=None):
     """Coloured full-width banner for each section heading — rotates through an accent palette."""
     color = _SECTION_COLORS[idx % len(_SECTION_COLORS)]
-    tbl = Table([[Paragraph(text, _rpt_h2)]], colWidths=[18 * cm])
+    tbl = Table([[Paragraph(text, style or _rpt_h2)]], colWidths=[18 * cm])
     tbl.setStyle(TableStyle([
         ("BACKGROUND", (0, 0), (-1, -1), color),
         ("LEFTPADDING", (0, 0), (-1, -1), 10), ("RIGHTPADDING", (0, 0), (-1, -1), 10),
@@ -2294,11 +2295,11 @@ def _section_header(text, idx):
 def _signal_style(text):
     """Colour classification for a status string — used for both badges and table row tints."""
     t = str(text).upper()
-    if "BEARISH" in t or "BEARS" in t:
+    if "BEARISH" in t or "BEARS" in t or t == "WRONG":
         return _C_RED, _C_RED_BG
     if "PAPER" in t:
         return _C_ACCENT, _C_ACCENT_BG
-    if "BULLISH" in t or "BULLS" in t or "LIVE" in t or t.startswith("[OK]") or t == "OK":
+    if "BULLISH" in t or "BULLS" in t or "LIVE" in t or t.startswith("[OK]") or t == "OK" or t == "CORRECT":
         return _C_GREEN, _C_GREEN_BG
     if "NO TRADE" in t or "WEAKENING" in t or "[!]" in t:
         return _C_AMBER, _C_AMBER_BG
@@ -2347,6 +2348,66 @@ def build_report_chart_image(df, title, zone_info=None, width=620, height=420):
         return fig.to_image(format="png", engine="kaleido", scale=3), description
     except Exception:
         return None, "Chart could not be generated."
+
+
+def build_backtest_chart_image(df, bt_result, width=680, height=520):
+    """
+    Candlestick + Supertrend overlay + RSI-14 subplot + backtest entry markers (हिरवा त्रिकोण = योग्य
+    दिशेने हललेला सिग्नल, लाल त्रिकोण = चुकीच्या दिशेने) — Backtest PDF रिपोर्टसाठी.
+    """
+    if df is None or df.empty:
+        return None
+    try:
+        st_line, _ = calculate_supertrend(df, period=10, multiplier=3)
+        rsi_series = calculate_rsi(df, period=14)
+
+        # किंमतीच्या subplot साठी स्पष्ट y-range देणे आवश्यक आहे — नाहीतर Plotly कधीकधी अक्ष शून्यापर्यंत
+        # ताणतो, आणि खऱ्या (अरुंद) किंमत-श्रेणीतल्या कँडल्स जवळजवळ अदृश्य/सपाट दिसतात (चाचणीत सापडलेली चूक).
+        price_min = min(df["low"].min(), df["close"].min())
+        price_max = max(df["high"].max(), df["close"].max())
+        price_pad = (price_max - price_min) * 0.08 or price_max * 0.01
+
+        fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.03, row_heights=[0.7, 0.3])
+        fig.add_trace(go.Candlestick(
+            x=df["timestamp"], open=df["open"], high=df["high"], low=df["low"], close=df["close"],
+            increasing_line_color="#089981", decreasing_line_color="#F23645", showlegend=False,
+        ), row=1, col=1)
+        fig.add_trace(go.Scatter(
+            x=df["timestamp"], y=st_line, mode="lines", line=dict(color="#FF6D00", width=1.5), name="Supertrend",
+        ), row=1, col=1)
+
+        correct_signals = [s for s in bt_result["signals"] if s["correct"]]
+        wrong_signals = [s for s in bt_result["signals"] if not s["correct"]]
+        if correct_signals:
+            fig.add_trace(go.Scatter(
+                x=[s["entry_time"] for s in correct_signals], y=[s["entry_price"] for s in correct_signals],
+                mode="markers", marker=dict(symbol="triangle-up", size=12, color="#089981", line=dict(width=1, color="white")),
+                name="Correct Signal",
+            ), row=1, col=1)
+        if wrong_signals:
+            fig.add_trace(go.Scatter(
+                x=[s["entry_time"] for s in wrong_signals], y=[s["entry_price"] for s in wrong_signals],
+                mode="markers", marker=dict(symbol="triangle-down", size=12, color="#F23645", line=dict(width=1, color="white")),
+                name="Wrong Signal",
+            ), row=1, col=1)
+
+        fig.add_trace(go.Scatter(
+            x=df["timestamp"], y=rsi_series, mode="lines", line=dict(color="#7E57C2", width=1.3), name="RSI-14",
+        ), row=2, col=1)
+        fig.add_hline(y=70, line_dash="dot", line_color="#F23645", opacity=0.5, row=2, col=1)
+        fig.add_hline(y=30, line_dash="dot", line_color="#089981", opacity=0.5, row=2, col=1)
+
+        fig.update_yaxes(range=[price_min - price_pad, price_max + price_pad], row=1, col=1)
+        fig.update_yaxes(range=[0, 100], row=2, col=1)
+        fig.update_layout(
+            title="Price + Supertrend + Entry Signals (top) / RSI-14 (bottom)",
+            template="plotly_white", width=width, height=height,
+            margin=dict(l=10, r=10, t=50, b=10), xaxis_rangeslider_visible=False,
+            legend=dict(orientation="h", y=1.08),
+        )
+        return fig.to_image(format="png", engine="kaleido", scale=3)
+    except Exception:
+        return None
 
 
 _MISSING_GLYPH_MAP = {
@@ -2462,6 +2523,141 @@ def _kv_table(rows, usable_width, key_ratio=0.35, color_value_rows=None, force_c
         style_cmds.append(("FONTSIZE", (1, r), (1, r), 12.5))
     tbl.setStyle(TableStyle(style_cmds))
     return tbl
+
+
+def generate_backtest_report_pdf(symbol, bt_timeframe, bt_forward_bars, bt_min_move, bt_df, bt_result):
+    """
+    Signal Backtest चा PDF रिपोर्ट — Times-Bold 18pt Headers, Supertrend/RSI/Entry चार्ट, स्पष्टीकरण,
+    Multi-color Highlighting, आणि जबरदस्तीने पेज-ब्रेक्स नाहीत (No Wasted Space).
+    """
+    generated_at = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%d-%b-%Y %H:%M:%S IST")
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=1.4 * cm, rightMargin=1.4 * cm, topMargin=1.2 * cm, bottomMargin=1.2 * cm)
+    usable_width = A4[0] - 2.8 * cm
+    story = []
+    sec = [0]
+
+    def next_section(text):
+        story.append(_section_header(text, sec[0], style=_rpt_h2_bt))
+        sec[0] += 1
+        story.append(Spacer(1, 8))
+
+    title_tbl = Table(
+        [[Paragraph("A1 TRADING SYSTEM", _rpt_h1)], [Paragraph("Signal Backtest Report", _rpt_h1_sub)]],
+        colWidths=[18 * cm],
+    )
+    title_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), _C_BG_DARK),
+        ("LEFTPADDING", (0, 0), (-1, -1), 14), ("TOPPADDING", (0, 0), (-1, 0), 14),
+        ("BOTTOMPADDING", (0, -1), (-1, -1), 14), ("TOPPADDING", (0, 1), (-1, 1), 0),
+    ]))
+    story.append(title_tbl)
+    story.append(Spacer(1, 10))
+
+    meta_tbl = Table([[
+        Paragraph(f"Symbol<br/><b>{symbol}</b>", _rpt_normal),
+        Paragraph(f"Timeframe<br/><b>{bt_timeframe}</b>", _rpt_normal),
+        Paragraph(f"Forward Bars<br/><b>{bt_forward_bars}</b>", _rpt_normal),
+        Paragraph(f"Generated<br/><b>{generated_at}</b>", _rpt_normal),
+    ]], colWidths=[usable_width / 4] * 4)
+    meta_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), _C_GREY_BG), ("GRID", (0, 0), (-1, -1), 0.4, colors.white),
+        ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8), ("LEFTPADDING", (0, 0), (-1, -1), 10),
+    ]))
+    story.append(meta_tbl)
+    story.append(Spacer(1, 8))
+
+    # --- Explanation ---
+    next_section("Methodology & Explanation")
+    story.append(Paragraph(
+        "This backtest runs the Direction Engine's core structural logic (Market Structure -> Break -> "
+        "Pullback -> Retest) walk-forward across historical index price data, using only data available "
+        "up to each point in time (no lookahead bias — verified: each signal's entry price exactly matches "
+        f"the actual close at that historical bar). When a directional signal fires, the index price "
+        f"{bt_forward_bars} bar(s) later is checked against a minimum move threshold of {bt_min_move}% to "
+        "determine whether the direction was correct.",
+        _rpt_normal,
+    ))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "IMPORTANT LIMITATION: This tests directional signal accuracy only, NOT actual credit-spread P&L. "
+        "Historical option premiums for expired contracts are not available via Upstox's API (only the "
+        "current/live option chain can be fetched) — so an accurate historical P&L backtest of the actual "
+        "options strategies is not possible with this data source.",
+        ParagraphStyle("limitation", fontName=_RPT_FONT_BOLD, fontSize=11.5, leading=15, textColor=_C_RED),
+    ))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "OI DATA NOTE: This backtest uses index price data only. Historical Put-Call OI snapshots are only "
+        "available from whenever this app started recording them (visible in the OI Diff Tracker) — there is "
+        "no historical OI data available before that point, so OI-based gates (OI Confirmation Gate, "
+        "OI-Price Matrix, PCR, Max Pain, Rollover) could NOT be included in this backtest and are not "
+        "reflected in the results above.",
+        ParagraphStyle("oi_note", fontName=_RPT_FONT_BOLD, fontSize=11.5, leading=15, textColor=_C_AMBER),
+    ))
+    story.append(Spacer(1, 8))
+
+    # --- Summary ---
+    next_section("Summary")
+    if bt_result["total"] == 0:
+        story.append(Paragraph("No signals were found for these settings.", _rpt_normal))
+    else:
+        win_color = _C_GREEN if bt_result["win_rate"] >= 50 else _C_RED
+        win_bg = _C_GREEN_BG if bt_result["win_rate"] >= 50 else _C_RED_BG
+        summary_rows = [
+            ["Total Signals", str(bt_result["total"])],
+            ["Win Rate (Direction Correct)", f"{bt_result['win_rate']}%"],
+            ["Bullish / Bearish Signals", f"{bt_result['bullish_count']} / {bt_result['bearish_count']}"],
+            ["Avg Move %", f"{bt_result['avg_move_pct']}%"],
+            ["Avg Win Move %", f"{bt_result['avg_win_move_pct']}%" if bt_result["avg_win_move_pct"] is not None else "N/A"],
+            ["Avg Loss Move %", f"{bt_result['avg_loss_move_pct']}%" if bt_result["avg_loss_move_pct"] is not None else "N/A"],
+        ]
+        force_colors = _force_colors_by_label(summary_rows, {"Win Rate (Direction Correct)": (win_color, win_bg)})
+        story.append(_kv_table(summary_rows, usable_width, key_ratio=0.45, force_colors=force_colors))
+        story.append(Spacer(1, 8))
+
+        # --- Chart ---
+        next_section("Chart: Price + Supertrend + Entry Signals + RSI-14")
+        chart_bytes = build_backtest_chart_image(bt_df, bt_result)
+        if chart_bytes:
+            img_w = usable_width
+            img_h = img_w * 520 / 680
+            story.append(RLImage(io.BytesIO(chart_bytes), width=img_w, height=img_h))
+            story.append(Paragraph(
+                "Green triangle (up) = signal where price moved in the predicted direction. Red triangle "
+                "(down) = signal where it did not. Orange line = Supertrend(10, 3). Bottom panel = RSI-14 "
+                "with 70/30 overbought/oversold reference lines.",
+                _rpt_footer,
+            ))
+        else:
+            story.append(Paragraph(
+                "Chart could not be generated (kaleido package unavailable or image export failed). "
+                "Add 'kaleido==0.2.1' to requirements.txt.", _rpt_normal,
+            ))
+        story.append(Spacer(1, 8))
+
+        # --- Signal log ---
+        next_section("Signal Log")
+        sig_df = pd.DataFrame(bt_result["signals"])
+        sig_df["entry_time"] = sig_df["entry_time"].astype(str)
+        sig_df["correct"] = sig_df["correct"].map({True: "Correct", False: "Wrong"})
+        sig_df = sig_df.rename(columns={
+            "entry_time": "Entry Time", "direction": "Direction", "entry_price": "Entry Price",
+            "exit_price": "Exit Price", "move_pct": "Move %", "correct": "Result",
+        })
+        t = df_to_reportlab_table(sig_df, color_columns=["Direction", "Result"])
+        story.extend(t if isinstance(t, list) else [t])
+
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "Generated by the AMW A1 Trading System (app.py). This is a signal-accuracy backtest for research "
+        "purposes, not investment advice.",
+        _rpt_footer,
+    ))
+
+    doc.build(story)
+    buf.seek(0)
+    return buf.getvalue()
 
 
 def generate_market_analysis_report_pdf(
@@ -3079,6 +3275,14 @@ if token_input.strip():
                 with st.spinner("ऐतिहासिक डेटा फेच करून walk-forward backtest चालवत आहे..."):
                     bt_df = fetch_candles(token_input, symbol, underlying_price, interval=bt_timeframe)
                     bt_result = run_signal_backtest(bt_df, forward_bars=bt_forward_bars, min_move_pct=bt_min_move, max_bars=1000)
+                st.session_state["bt_df"] = bt_df
+                st.session_state["bt_result"] = bt_result
+                st.session_state["bt_settings"] = (bt_timeframe, bt_forward_bars, bt_min_move)
+
+            if "bt_result" in st.session_state:
+                bt_df = st.session_state["bt_df"]
+                bt_result = st.session_state["bt_result"]
+                saved_timeframe, saved_forward_bars, saved_min_move = st.session_state["bt_settings"]
 
                 if bt_result["total"] == 0:
                     st.info("या टाईमफ्रेम/सेटिंग्जवर कोणतेही सिग्नल्स सापडले नाहीत.")
@@ -3093,7 +3297,19 @@ if token_input.strip():
                     with rcol4:
                         st.metric("सरासरी हलचाल", f"{bt_result['avg_move_pct']}%")
                     st.dataframe(pd.DataFrame(bt_result["signals"]), width="stretch", height=300)
-                    st.caption(f"टाईमफ्रेम: {bt_timeframe} · पुढे तपासलं: {bt_forward_bars} बार्स · किमान यशस्वी हलचाल: {bt_min_move}%")
+                    st.caption(f"टाईमफ्रेम: {saved_timeframe} · पुढे तपासलं: {saved_forward_bars} बार्स · किमान यशस्वी हलचाल: {saved_min_move}%")
+
+                    if st.button("📄 Backtest PDF Report तयार करा"):
+                        with st.spinner("PDF तयार होत आहे..."):
+                            bt_pdf_bytes = generate_backtest_report_pdf(
+                                symbol, saved_timeframe, saved_forward_bars, saved_min_move, bt_df, bt_result,
+                            )
+                        bt_filename = f"A1_Backtest_{symbol}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
+                        st.download_button(
+                            "📥 Download Backtest PDF Report", data=bt_pdf_bytes,
+                            file_name=bt_filename, mime="application/pdf",
+                        )
+                        st.success("✅ रिपोर्ट तयार झाला — वरील बटणावर क्लिक करून डाऊनलोड करा.")
 
         with tab_dashboard:
             st.title(f"📈 Upstox Option Terminal ({symbol})")
