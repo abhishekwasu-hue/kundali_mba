@@ -506,6 +506,49 @@ def fetch_long_history(access_token, symbol="NIFTY", years=20, chunk_years=3, pr
     return df
 
 
+def fetch_candles_date_range(access_token, symbol, interval, from_date, to_date):
+    """
+    दिलेल्या अचूक (from_date ते to_date) कालावधीसाठी candles मागवणे — fetch_candles() नेहमी 'आजपर्यंत'
+    मागे मोजतं, पण इथे भूतकाळातील कोणताही निश्चित कालावधी (आजपासून सुरू न होणाराही) निवडता येतो —
+    Backtest मध्ये युजरने दिलेल्या date range साठी आवश्यक.
+    """
+    instrument_key = "NSE_INDEX|Nifty 50" if symbol == "NIFTY" else "NSE_INDEX|Nifty Bank"
+    encoded_key = urllib.parse.quote(instrument_key, safe="")
+    headers = {"Accept": "application/json", "Authorization": f"Bearer {access_token.strip()}"}
+
+    interval_map = {
+        "1minute": ("minutes", "1"), "5minute": ("minutes", "5"), "15minute": ("minutes", "15"),
+        "30minute": ("minutes", "30"), "day": ("days", "1"),
+    }
+    unit, val = interval_map.get(interval, ("days", "1"))
+    chunk_days_map = {"1minute": 30, "5minute": 45, "15minute": 60, "30minute": 90, "day": 1095}
+    chunk_days = chunk_days_map.get(interval, 90)
+
+    all_candles = []
+    chunk_end = to_date
+    while chunk_end > from_date:
+        chunk_start = max(from_date, chunk_end - datetime.timedelta(days=chunk_days))
+        url = f"https://api.upstox.com/v3/historical-candle/{encoded_key}/{unit}/{val}/{chunk_end.strftime('%Y-%m-%d')}/{chunk_start.strftime('%Y-%m-%d')}"
+        try:
+            res = requests.get(url, headers=headers, timeout=20)
+            if res.status_code == 200:
+                candles = res.json().get("data", {}).get("candles", [])
+                all_candles.extend(candles)
+        except requests.exceptions.RequestException:
+            pass  # हा chunk अयशस्वी झाला तरी बाकीचे चालू ठेवणे
+        chunk_end = chunk_start - datetime.timedelta(days=1)
+
+    if not all_candles:
+        return pd.DataFrame(columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
+
+    df = pd.DataFrame(all_candles, columns=["timestamp", "open", "high", "low", "close", "volume", "oi"])
+    df["timestamp"] = pd.to_datetime(df["timestamp"])
+    df = df.drop_duplicates(subset="timestamp").sort_values("timestamp").reset_index(drop=True)
+    for col in ["open", "high", "low", "close", "volume", "oi"]:
+        df[col] = pd.to_numeric(df[col], errors="coerce")
+    return df
+
+
 def upload_to_google_drive(file_bytes, filename, mime_type="text/csv"):
     """
     Google Drive Service Account वापरून फाईल अपलोड करणे.
@@ -1163,6 +1206,98 @@ def run_signal_backtest(df, structure_order=3, forward_bars=5, min_move_pct=0.1,
         "avg_move_pct": round(sig_df["move_pct"].mean(), 3),
         "avg_win_move_pct": round(wins["move_pct"].mean(), 3) if not wins.empty else None,
         "avg_loss_move_pct": round(losses["move_pct"].mean(), 3) if not losses.empty else None,
+        "bullish_count": int((sig_df["direction"] == "BULLISH").sum()),
+        "bearish_count": int((sig_df["direction"] == "BEARISH").sum()),
+    }
+
+
+def run_signal_backtest_rr(df, structure_order=3, sl_pct=0.5, rr_ratio=2.0, min_lookback=30, max_bars=None, max_hold_bars=50):
+    """
+    Risk:Reward आधारित walk-forward backtest (no lookahead) — प्रत्येक सिग्नलनंतर, दिलेल्या SL% (एंट्री
+    किमतीपासूनचं अंतर) व Risk:Reward गुणोत्तरावरून Target ठरवून, पुढे बार-बार-बार चालत जाऊन आधी काय
+    touch होतं — SL आधी लागला (तोटा) की Target आधी लागला (नफा) — हे तपासणे. max_hold_bars च्या आत
+    काहीच न लागल्यास 'OPEN' गणलं जातं. एकाच बारमध्ये दोन्ही touch झाल्यास पुराणमतवादी गृहीतक: SL आधी लागला असं मानणे
+    (OHLC वरून intra-bar क्रम कळत नाही, त्यामुळे सुरक्षित बाजूने गृहीत धरणे).
+    """
+    if df.empty or len(df) < min_lookback + 2:
+        return {"total": 0, "signals": []}
+
+    n = len(df)
+    end_idx = n - 1
+    start_idx = min_lookback
+    if max_bars is not None and (end_idx - start_idx) > max_bars:
+        start_idx = end_idx - max_bars
+
+    signals = []
+    for i in range(start_idx, end_idx):
+        window = df.iloc[:i + 1]
+        structure = classify_market_structure(window, order=structure_order)
+        if structure["structure"] == "INSUFFICIENT_DATA":
+            continue
+
+        if structure["structure"].startswith("HH/HL"):
+            direction = "BULLISH"
+        elif structure["structure"].startswith("LH/LL"):
+            direction = "BEARISH"
+        else:
+            continue
+
+        broke, broken_level = detect_break(window, structure, direction)
+        if not broke:
+            continue
+        pulled_back, retested = detect_pullback_retest(window, broken_level, direction)
+        if not (pulled_back and retested):
+            continue
+
+        entry_price = float(window["close"].iloc[-1])
+        entry_time = window["timestamp"].iloc[-1]
+        if direction == "BULLISH":
+            sl_price = entry_price * (1 - sl_pct / 100)
+            risk = entry_price - sl_price
+            target_price = entry_price + risk * rr_ratio
+        else:
+            sl_price = entry_price * (1 + sl_pct / 100)
+            risk = sl_price - entry_price
+            target_price = entry_price - risk * rr_ratio
+
+        outcome = "OPEN"
+        exit_price = None
+        exit_bars = None
+        hold_end = min(i + 1 + max_hold_bars, n)
+        for j in range(i + 1, hold_end):
+            bar_high = df["high"].iloc[j]
+            bar_low = df["low"].iloc[j]
+            if direction == "BULLISH":
+                hit_target = bar_high >= target_price
+                hit_sl = bar_low <= sl_price
+            else:
+                hit_target = bar_low <= target_price
+                hit_sl = bar_high >= sl_price
+            if hit_sl:
+                outcome, exit_price, exit_bars = "SL", sl_price, j - i
+                break
+            elif hit_target:
+                outcome, exit_price, exit_bars = "TARGET", target_price, j - i
+                break
+
+        signals.append({
+            "entry_time": entry_time, "direction": direction, "entry_price": round(entry_price, 2),
+            "sl_price": round(sl_price, 2), "target_price": round(target_price, 2),
+            "outcome": outcome, "exit_price": round(exit_price, 2) if exit_price else None, "bars_to_exit": exit_bars,
+        })
+
+    if not signals:
+        return {"total": 0, "signals": []}
+
+    sig_df = pd.DataFrame(signals)
+    targets = sig_df[sig_df["outcome"] == "TARGET"]
+    sls = sig_df[sig_df["outcome"] == "SL"]
+    opens = sig_df[sig_df["outcome"] == "OPEN"]
+    decided = len(targets) + len(sls)
+    return {
+        "total": len(sig_df), "signals": signals,
+        "target_count": len(targets), "sl_count": len(sls), "open_count": len(opens),
+        "win_rate": round(len(targets) / decided * 100, 1) if decided > 0 else None,
         "bullish_count": int((sig_df["direction"] == "BULLISH").sum()),
         "bearish_count": int((sig_df["direction"] == "BEARISH").sum()),
     }
@@ -2312,13 +2447,13 @@ def _section_header(text, idx, style=None):
 def _signal_style(text):
     """Colour classification for a status string — used for both badges and table row tints."""
     t = str(text).upper()
-    if "BEARISH" in t or "BEARS" in t or t == "WRONG":
+    if "BEARISH" in t or "BEARS" in t or t == "WRONG" or t == "SL":
         return _C_RED, _C_RED_BG
     if "PAPER" in t:
         return _C_ACCENT, _C_ACCENT_BG
-    if "BULLISH" in t or "BULLS" in t or "LIVE" in t or t.startswith("[OK]") or t == "OK" or t == "CORRECT":
+    if "BULLISH" in t or "BULLS" in t or "LIVE" in t or t.startswith("[OK]") or t == "OK" or t == "CORRECT" or t == "TARGET":
         return _C_GREEN, _C_GREEN_BG
-    if "NO TRADE" in t or "WEAKENING" in t or "[!]" in t:
+    if "NO TRADE" in t or "WEAKENING" in t or "[!]" in t or t == "OPEN":
         return _C_AMBER, _C_AMBER_BG
     if t.startswith("[X]") or t.startswith("[NO]"):
         return _C_RED, _C_RED_BG
@@ -2406,6 +2541,71 @@ def build_backtest_chart_image(df, bt_result, width=680, height=520):
                 x=[s["entry_time"] for s in wrong_signals], y=[s["entry_price"] for s in wrong_signals],
                 mode="markers", marker=dict(symbol="triangle-down", size=12, color="#F23645", line=dict(width=1, color="white")),
                 name="Wrong Signal",
+            ), row=1, col=1)
+
+        fig.add_trace(go.Scatter(
+            x=df["timestamp"], y=rsi_series, mode="lines", line=dict(color="#7E57C2", width=1.3), name="RSI-14",
+        ), row=2, col=1)
+        fig.add_hline(y=70, line_dash="dot", line_color="#F23645", opacity=0.5, row=2, col=1)
+        fig.add_hline(y=30, line_dash="dot", line_color="#089981", opacity=0.5, row=2, col=1)
+
+        fig.update_yaxes(range=[price_min - price_pad, price_max + price_pad], row=1, col=1)
+        fig.update_yaxes(range=[0, 100], row=2, col=1)
+        fig.update_layout(
+            title="Price + Supertrend + Entry Signals (top) / RSI-14 (bottom)",
+            template="plotly_white", width=width, height=height,
+            margin=dict(l=10, r=10, t=50, b=10), xaxis_rangeslider_visible=False,
+            legend=dict(orientation="h", y=1.08),
+        )
+        return fig.to_image(format="png", engine="kaleido", scale=3)
+    except Exception:
+        return None
+
+
+def build_backtest_chart_image_rr(df, bt_result, width=680, height=520):
+    """
+    build_backtest_chart_image() ची Risk:Reward आवृत्ती — मार्कर्स outcome नुसार रंगवले जातात:
+    हिरवा त्रिकोण (वर) = Target लागला, लाल त्रिकोण (खाली) = SL लागला, राखाडी वर्तुळ = अजून Open.
+    """
+    if df is None or df.empty:
+        return None
+    try:
+        st_line, _ = calculate_supertrend(df, period=10, multiplier=3)
+        rsi_series = calculate_rsi(df, period=14)
+
+        price_min = min(df["low"].min(), df["close"].min())
+        price_max = max(df["high"].max(), df["close"].max())
+        price_pad = (price_max - price_min) * 0.08 or price_max * 0.01
+
+        fig = make_subplots(rows=2, cols=1, shared_xaxes=True, vertical_spacing=0.03, row_heights=[0.7, 0.3])
+        fig.add_trace(go.Candlestick(
+            x=df["timestamp"], open=df["open"], high=df["high"], low=df["low"], close=df["close"],
+            increasing_line_color="#089981", decreasing_line_color="#F23645", showlegend=False,
+        ), row=1, col=1)
+        fig.add_trace(go.Scatter(
+            x=df["timestamp"], y=st_line, mode="lines", line=dict(color="#FF6D00", width=1.5), name="Supertrend",
+        ), row=1, col=1)
+
+        target_signals = [s for s in bt_result["signals"] if s["outcome"] == "TARGET"]
+        sl_signals = [s for s in bt_result["signals"] if s["outcome"] == "SL"]
+        open_signals = [s for s in bt_result["signals"] if s["outcome"] == "OPEN"]
+        if target_signals:
+            fig.add_trace(go.Scatter(
+                x=[s["entry_time"] for s in target_signals], y=[s["entry_price"] for s in target_signals],
+                mode="markers", marker=dict(symbol="triangle-up", size=12, color="#089981", line=dict(width=1, color="white")),
+                name="Target Hit",
+            ), row=1, col=1)
+        if sl_signals:
+            fig.add_trace(go.Scatter(
+                x=[s["entry_time"] for s in sl_signals], y=[s["entry_price"] for s in sl_signals],
+                mode="markers", marker=dict(symbol="triangle-down", size=12, color="#F23645", line=dict(width=1, color="white")),
+                name="SL Hit",
+            ), row=1, col=1)
+        if open_signals:
+            fig.add_trace(go.Scatter(
+                x=[s["entry_time"] for s in open_signals], y=[s["entry_price"] for s in open_signals],
+                mode="markers", marker=dict(symbol="circle", size=9, color="#787B86", line=dict(width=1, color="white")),
+                name="Still Open",
             ), row=1, col=1)
 
         fig.add_trace(go.Scatter(
@@ -2540,6 +2740,160 @@ def _kv_table(rows, usable_width, key_ratio=0.35, color_value_rows=None, force_c
         style_cmds.append(("FONTSIZE", (1, r), (1, r), 12.5))
     tbl.setStyle(TableStyle(style_cmds))
     return tbl
+
+
+def generate_backtest_report_pdf_rr(symbol, trading_style_name, interval, from_date, to_date, sl_pct, rr_ratio, bt_df, bt_result):
+    """
+    Risk:Reward आधारित Signal Check चा PDF रिपोर्ट — Times-Bold 18pt Headers, Supertrend/RSI/Entry चार्ट
+    (Target/SL/Open नुसार रंगवलेले मार्कर्स), स्पष्टीकरण, Multi-color Highlighting, No Wasted Space.
+    """
+    generated_at = (datetime.datetime.utcnow() + datetime.timedelta(hours=5, minutes=30)).strftime("%d-%b-%Y %H:%M:%S IST")
+    buf = io.BytesIO()
+    doc = SimpleDocTemplate(buf, pagesize=A4, leftMargin=1.4 * cm, rightMargin=1.4 * cm, topMargin=1.2 * cm, bottomMargin=1.2 * cm)
+    usable_width = A4[0] - 2.8 * cm
+    story = []
+    sec = [0]
+
+    def next_section(text):
+        story.append(_section_header(text, sec[0], style=_rpt_h2_bt))
+        sec[0] += 1
+        story.append(Spacer(1, 8))
+
+    title_tbl = Table(
+        [[Paragraph("A1 TRADING SYSTEM", _rpt_h1)], [Paragraph(f"{trading_style_name.title()} Signal Check Report", _rpt_h1_sub)]],
+        colWidths=[18 * cm],
+    )
+    title_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), _C_BG_DARK),
+        ("LEFTPADDING", (0, 0), (-1, -1), 14), ("TOPPADDING", (0, 0), (-1, 0), 14),
+        ("BOTTOMPADDING", (0, -1), (-1, -1), 14), ("TOPPADDING", (0, 1), (-1, 1), 0),
+    ]))
+    story.append(title_tbl)
+    story.append(Spacer(1, 10))
+
+    meta_tbl = Table([[
+        Paragraph(f"Symbol<br/><b>{symbol}</b>", _rpt_normal),
+        Paragraph(f"Date Range<br/><b>{from_date} to {to_date}</b>", _rpt_normal),
+        Paragraph(f"Timeframe<br/><b>{interval}</b>", _rpt_normal),
+        Paragraph(f"Generated<br/><b>{generated_at}</b>", _rpt_normal),
+    ]], colWidths=[usable_width / 4] * 4)
+    meta_tbl.setStyle(TableStyle([
+        ("BACKGROUND", (0, 0), (-1, -1), _C_GREY_BG), ("GRID", (0, 0), (-1, -1), 0.4, colors.white),
+        ("TOPPADDING", (0, 0), (-1, -1), 8), ("BOTTOMPADDING", (0, 0), (-1, -1), 8), ("LEFTPADDING", (0, 0), (-1, -1), 10),
+    ]))
+    story.append(meta_tbl)
+    story.append(Spacer(1, 8))
+
+    # --- Explanation ---
+    next_section("Methodology & Explanation")
+    story.append(Paragraph(
+        "This check runs the Direction Engine's core structural logic (Market Structure -> Break -> "
+        "Pullback -> Retest) walk-forward across historical index price data for the selected date range, "
+        "using only data available up to each point in time (no lookahead bias). When a directional signal "
+        f"fires, a Stop-Loss ({sl_pct}% from entry) and a Target (Risk:Reward = 1:{rr_ratio}, i.e. Target "
+        f"distance = SL distance x {rr_ratio}) are set, and the walk-forward check moves bar-by-bar to see "
+        "which one gets touched first.",
+        _rpt_normal,
+    ))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "ASSUMPTION: If a single bar's high-low range touches both the SL and the Target, this is treated "
+        "conservatively as an SL hit (OHLC data alone cannot tell which was touched first within that bar).",
+        _rpt_normal,
+    ))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "IMPORTANT LIMITATION: This tests directional signal accuracy and SL/Target behaviour on the INDEX "
+        "price only, NOT actual credit-spread P&L. Historical option premiums for expired contracts are not "
+        "available via Upstox's API (only the current/live option chain can be fetched).",
+        ParagraphStyle("limitation", fontName=_RPT_FONT_BOLD, fontSize=11.5, leading=15, textColor=_C_RED),
+    ))
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "OI DATA NOTE: This check uses index price data only. Historical Put-Call OI snapshots are only "
+        "available from whenever this app started recording them — there is no historical OI data before "
+        "that point, so OI-based gates (OI Confirmation Gate, OI-Price Matrix, PCR, Max Pain, Rollover) "
+        "could NOT be included and are not reflected in the results above.",
+        ParagraphStyle("oi_note", fontName=_RPT_FONT_BOLD, fontSize=11.5, leading=15, textColor=_C_AMBER),
+    ))
+    story.append(Spacer(1, 8))
+
+    # --- Summary ---
+    next_section("Summary")
+    if bt_result["total"] == 0:
+        story.append(Paragraph(
+            f"No signals were found between {from_date} and {to_date} — this can genuinely happen (the "
+            "market may not have presented a clean Break + Pullback + Retest setup in this window), not "
+            "necessarily an error. The price chart below is still shown so you can visually check what the "
+            "market actually did.",
+            _rpt_normal,
+        ))
+    else:
+        win_rate_display = f"{bt_result['win_rate']}%" if bt_result["win_rate"] is not None else "N/A (no signals decided yet)"
+        win_color = _C_GREEN if (bt_result["win_rate"] or 0) >= 50 else _C_RED
+        win_bg = _C_GREEN_BG if (bt_result["win_rate"] or 0) >= 50 else _C_RED_BG
+        summary_rows = [
+            ["Total Signals", str(bt_result["total"])],
+            ["Win Rate (Target vs SL)", win_rate_display],
+            ["Target Hit / SL Hit / Still Open", f"{bt_result['target_count']} / {bt_result['sl_count']} / {bt_result['open_count']}"],
+            ["Bullish / Bearish Signals", f"{bt_result['bullish_count']} / {bt_result['bearish_count']}"],
+            ["SL % Used", f"{sl_pct}%"],
+            ["Risk:Reward Used", f"1:{rr_ratio}"],
+        ]
+        force_colors = _force_colors_by_label(summary_rows, {"Win Rate (Target vs SL)": (win_color, win_bg)})
+        story.append(_kv_table(summary_rows, usable_width, key_ratio=0.45, force_colors=force_colors))
+    story.append(Spacer(1, 8))
+
+    # --- Chart (always shown, even with 0 signals) ---
+    next_section("Chart: Price + Supertrend + Entry Signals + RSI-14")
+    chart_bytes = build_backtest_chart_image_rr(bt_df, bt_result)
+    if chart_bytes:
+        img_w = usable_width
+        img_h = img_w * 520 / 680
+        story.append(RLImage(io.BytesIO(chart_bytes), width=img_w, height=img_h))
+        if bt_result["total"] > 0:
+            story.append(Paragraph(
+                "Green triangle (up) = Target hit. Red triangle (down) = SL hit. Grey circle = still open "
+                "(neither hit within the hold window). Orange line = Supertrend(10, 3). Bottom panel = "
+                "RSI-14 with 70/30 overbought/oversold reference lines.",
+                _rpt_footer,
+            ))
+        else:
+            story.append(Paragraph(
+                "No entry markers are shown since no signals fired in this window. Orange line = "
+                "Supertrend(10, 3). Bottom panel = RSI-14 with 70/30 overbought/oversold reference lines.",
+                _rpt_footer,
+            ))
+    else:
+        story.append(Paragraph(
+            "Chart could not be generated (kaleido package unavailable or image export failed). "
+            "Add 'kaleido==0.2.1' to requirements.txt.", _rpt_normal,
+        ))
+    story.append(Spacer(1, 8))
+
+    # --- Signal log (only when there are signals to show) ---
+    if bt_result["total"] > 0:
+        next_section("Signal Log")
+        sig_df = pd.DataFrame(bt_result["signals"])
+        sig_df["entry_time"] = sig_df["entry_time"].astype(str)
+        sig_df = sig_df.rename(columns={
+            "entry_time": "Entry Time", "direction": "Direction", "entry_price": "Entry Price",
+            "sl_price": "SL Price", "target_price": "Target Price", "outcome": "Outcome",
+            "exit_price": "Exit Price", "bars_to_exit": "Bars to Exit",
+        })
+        t = df_to_reportlab_table(sig_df, color_columns=["Direction", "Outcome"])
+        story.extend(t if isinstance(t, list) else [t])
+
+    story.append(Spacer(1, 6))
+    story.append(Paragraph(
+        "Generated by the AMW A1 Trading System (app.py). This is a signal-accuracy check for research "
+        "purposes, not investment advice.",
+        _rpt_footer,
+    ))
+
+    doc.build(story)
+    buf.seek(0)
+    return buf.getvalue()
 
 
 def generate_backtest_report_pdf(symbol, bt_timeframe, bt_forward_bars, bt_min_move, bt_df, bt_result):
@@ -3286,76 +3640,90 @@ if token_input.strip():
                         st.dataframe(pd.DataFrame(comp_rows), width="stretch", hide_index=True)
 
             st.markdown("---")
-            st.subheader("🔬 Signal Backtest (Directional Accuracy — Options P&L नाही)")
+            st.subheader("🔬 Signal Check (Risk:Reward आधारित — Options P&L नाही)")
             st.warning(
                 "⚠️ **मर्यादा**: हे फक्त Direction Engine + Market Structure सिग्नलची ऐतिहासिक अचूकता तपासतं "
-                "(इंडेक्स किंमत किती वेळा अपेक्षित दिशेने सरकली, walk-forward, no lookahead) — प्रत्यक्ष credit "
-                "spread च्या पैशांचा backtest **नाही**, कारण जुन्या (expired) तारखांचा actual option premium "
-                "डेटा Upstox कडून मिळत नाही (फक्त चालू expiry चा option chain उपलब्ध आहे)."
+                "(walk-forward, no lookahead) — दिलेल्या SL% व Risk:Reward गुणोत्तरावरून प्रत्येक सिग्नलनंतर "
+                "आधी Target लागतो की Stop-Loss, हे बघितलं जातं. प्रत्यक्ष credit spread च्या पैशांचा backtest "
+                "**नाही** (जुन्या option premium चा डेटा Upstox कडून मिळत नाही), आणि यात OI-आधारित गेट्सही "
+                "नाहीत (जुना OI डेटा फक्त तुम्ही app वापरायला सुरुवात केल्यापासूनच साठलाय)."
             )
-            bt_col1, bt_col2, bt_col3 = st.columns(3)
-            with bt_col1:
-                bt_timeframe = st.selectbox("टाईमफ्रेम", ["day", "30minute", "15minute"], index=0, key="bt_timeframe")
-            with bt_col2:
-                bt_forward_bars = st.number_input("किती बार्स पुढे तपासायचं", min_value=1, value=5, step=1, key="bt_forward")
-            with bt_col3:
-                bt_min_move = st.number_input("किमान हलचाल % (यशस्वी मानण्यासाठी)", min_value=0.01, value=0.1, step=0.05, key="bt_min_move")
 
-            bt_run_col1, bt_run_col2 = st.columns(2)
-            with bt_run_col1:
-                if st.button("🚀 Backtest चालवा"):
-                    with st.spinner("ऐतिहासिक डेटा फेच करून walk-forward backtest चालवत आहे..."):
-                        bt_df = fetch_candles(token_input, symbol, underlying_price, interval=bt_timeframe)
-                        bt_result = run_signal_backtest(bt_df, forward_bars=bt_forward_bars, min_move_pct=bt_min_move, max_bars=1000)
-                    st.session_state["bt_df"] = bt_df
-                    st.session_state["bt_result"] = bt_result
-                    st.session_state["bt_settings"] = (bt_timeframe, bt_forward_bars, bt_min_move)
-            with bt_run_col2:
-                if st.button("⚡ Intraday — गेल्या 100 ट्रेडिंग दिवसांचा Quick Backtest"):
-                    with st.spinner("गेल्या 100 ट्रेडिंग दिवसांचा 15-मिनिटांचा डेटा फेच होत आहे — यास थोडा वेळ लागू शकतो..."):
-                        # ~100 ट्रेडिंग दिवस मिळण्यासाठी पुरेसा calendar buffer (सुट्ट्या/शनि-रवि धरून) घेऊन fetch करणे,
-                        # मग exact 100 ट्रेडिंग दिवसांपुरतं (calendar नाही) trim करणे.
-                        bt_df_raw = fetch_candles(token_input, symbol, underlying_price, interval="15minute", lookback_days=200)
-                        bt_df = limit_to_last_n_trading_days(bt_df_raw, n_days=100)
-                        actual_days = bt_df["timestamp"].dt.date.nunique() if not bt_df.empty else 0
-                        bt_result = run_signal_backtest(bt_df, forward_bars=bt_forward_bars, min_move_pct=bt_min_move, max_bars=None)
-                    st.session_state["bt_df"] = bt_df
-                    st.session_state["bt_result"] = bt_result
-                    st.session_state["bt_settings"] = (f"15minute (last {actual_days} trading days)", bt_forward_bars, bt_min_move)
-                    if actual_days < 100:
-                        st.warning(f"⚠️ 100 ट्रेडिंग दिवस मागितले, पण Upstox कडून फक्त {actual_days} दिवसांचा 15-मिनिटांचा डेटा मिळाला (जुना डेटा उपलब्ध नसेल).")
+            bt_style_tab1, bt_style_tab2 = st.tabs(["⚡ Intraday (15M)", "🌙 Swing (Daily)"])
 
-            if "bt_result" in st.session_state:
-                bt_df = st.session_state["bt_df"]
-                bt_result = st.session_state["bt_result"]
-                saved_timeframe, saved_forward_bars, saved_min_move = st.session_state["bt_settings"]
+            for bt_style_tab, bt_style_name, bt_interval, bt_max_days, bt_key_prefix in [
+                (bt_style_tab1, "INTRADAY", "15minute", 180, "bti"),
+                (bt_style_tab2, "SWING", "day", 3650, "bts"),
+            ]:
+                with bt_style_tab:
+                    today_d = datetime.date.today()
+                    default_from = today_d - datetime.timedelta(days=min(60, bt_max_days))
+                    dcol1, dcol2 = st.columns(2)
+                    with dcol1:
+                        bt_from = st.date_input("पासून", value=default_from, max_value=today_d, key=f"{bt_key_prefix}_from")
+                    with dcol2:
+                        bt_to = st.date_input("पर्यंत", value=today_d, max_value=today_d, key=f"{bt_key_prefix}_to")
 
-                if bt_result["total"] == 0:
-                    st.info("या टाईमफ्रेम/सेटिंग्जवर कोणतेही सिग्नल्स सापडले नाहीत.")
-                else:
-                    rcol1, rcol2, rcol3, rcol4 = st.columns(4)
-                    with rcol1:
-                        st.metric("एकूण सिग्नल्स", bt_result["total"])
-                    with rcol2:
-                        st.metric("Win Rate (दिशा बरोबर)", f"{bt_result['win_rate']}%")
-                    with rcol3:
-                        st.metric("Bullish / Bearish", f"{bt_result['bullish_count']} / {bt_result['bearish_count']}")
-                    with rcol4:
-                        st.metric("सरासरी हलचाल", f"{bt_result['avg_move_pct']}%")
-                    st.dataframe(pd.DataFrame(bt_result["signals"]), width="stretch", height=300)
-                    st.caption(f"टाईमफ्रेम: {saved_timeframe} · पुढे तपासलं: {saved_forward_bars} बार्स · किमान यशस्वी हलचाल: {saved_min_move}%")
+                    range_days = (bt_to - bt_from).days
+                    if range_days <= 0:
+                        st.error("'पर्यंत' ही तारीख 'पासून' नंतरची असावी.")
+                    elif range_days > bt_max_days:
+                        st.error(f"जास्तीत जास्त {bt_max_days} दिवसांची रेंज निवडता येईल (सध्या {range_days} दिवस निवडले आहेत).")
+                    else:
+                        rcol1, rcol2 = st.columns(2)
+                        with rcol1:
+                            bt_sl_pct = st.number_input("SL % (एंट्रीपासूनचं अंतर)", min_value=0.05, value=0.5, step=0.05, key=f"{bt_key_prefix}_sl")
+                        with rcol2:
+                            bt_rr = st.number_input("Risk:Reward गुणोत्तर", min_value=0.5, value=2.0, step=0.5, key=f"{bt_key_prefix}_rr")
 
-                    if st.button("📄 Backtest PDF Report तयार करा"):
-                        with st.spinner("PDF तयार होत आहे..."):
-                            bt_pdf_bytes = generate_backtest_report_pdf(
-                                symbol, saved_timeframe, saved_forward_bars, saved_min_move, bt_df, bt_result,
-                            )
-                        bt_filename = f"A1_Backtest_{symbol}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
-                        st.download_button(
-                            "📥 Download Backtest PDF Report", data=bt_pdf_bytes,
-                            file_name=bt_filename, mime="application/pdf",
-                        )
-                        st.success("✅ रिपोर्ट तयार झाला — वरील बटणावर क्लिक करून डाऊनलोड करा.")
+                        if st.button(f"🔍 {range_days} दिवसांत किती सिग्नल्स आले ते तपासा", key=f"{bt_key_prefix}_run"):
+                            with st.spinner(f"{bt_from} ते {bt_to} चा {bt_interval} डेटा फेच करून तपासत आहे..."):
+                                bt_df_range = fetch_candles_date_range(token_input, symbol, bt_interval, bt_from, bt_to)
+                                bt_result_range = run_signal_backtest_rr(
+                                    bt_df_range, sl_pct=bt_sl_pct, rr_ratio=bt_rr, max_bars=None,
+                                    max_hold_bars=50 if bt_style_name == "INTRADAY" else 20,
+                                )
+                            st.session_state[f"{bt_key_prefix}_df"] = bt_df_range
+                            st.session_state[f"{bt_key_prefix}_result"] = bt_result_range
+                            st.session_state[f"{bt_key_prefix}_meta"] = (bt_from, bt_to, bt_interval, bt_sl_pct, bt_rr)
+
+                        if f"{bt_key_prefix}_result" in st.session_state:
+                            r_df = st.session_state[f"{bt_key_prefix}_df"]
+                            r_result = st.session_state[f"{bt_key_prefix}_result"]
+                            r_from, r_to, r_interval, r_sl, r_rr = st.session_state[f"{bt_key_prefix}_meta"]
+
+                            if r_result["total"] == 0:
+                                st.info(f"📭 {r_from} ते {r_to} या कालावधीत ({r_interval}, {bt_style_name}) कोणतेही सिग्नल्स सापडले नाहीत.")
+                                st.caption(
+                                    "याचा अर्थ: या कालावधीत Break + Pullback + Retest ही सगळी परिस्थिती एकत्र कधीच जुळली नाही. "
+                                    "जर सतत असं होत असेल, तर Direction Engine च्या गेट्समध्ये (उदा. tolerance_pct, "
+                                    "lookback) बदल करण्याची गरज आहे का ते तपासावं लागेल."
+                                )
+                            else:
+                                st.success(f"✅ {r_from} ते {r_to} या कालावधीत {r_result['total']} सिग्नल्स सापडले.")
+                                mcol1, mcol2, mcol3, mcol4 = st.columns(4)
+                                with mcol1:
+                                    st.metric("एकूण सिग्नल्स", r_result["total"])
+                                with mcol2:
+                                    win_rate_str = f"{r_result['win_rate']}%" if r_result["win_rate"] is not None else "N/A"
+                                    st.metric("Win Rate (Target vs SL)", win_rate_str)
+                                with mcol3:
+                                    st.metric("Target / SL", f"{r_result['target_count']} / {r_result['sl_count']}")
+                                with mcol4:
+                                    st.metric("अजून Open", r_result["open_count"])
+                                st.dataframe(pd.DataFrame(r_result["signals"]), width="stretch", height=250)
+
+                                if st.button("📄 Backtest PDF Report तयार करा", key=f"{bt_key_prefix}_pdf"):
+                                    with st.spinner("PDF तयार होत आहे..."):
+                                        bt_pdf_bytes = generate_backtest_report_pdf_rr(
+                                            symbol, bt_style_name, r_interval, r_from, r_to, r_sl, r_rr, r_df, r_result,
+                                        )
+                                    bt_filename = f"A1_Backtest_{bt_style_name}_{symbol}_{datetime.datetime.now().strftime('%Y%m%d_%H%M%S')}.pdf"
+                                    st.download_button(
+                                        "📥 Download Backtest PDF Report", data=bt_pdf_bytes,
+                                        file_name=bt_filename, mime="application/pdf", key=f"{bt_key_prefix}_dl",
+                                    )
+                                    st.success("✅ रिपोर्ट तयार झाला — वरील बटणावर क्लिक करून डाऊनलोड करा.")
 
         with tab_dashboard:
             st.title(f"📈 Upstox Option Terminal ({symbol})")
