@@ -49,6 +49,8 @@ Scott, Clothier and Spriegel: maximum individual development, desirable working 
 ### Conclusion
 HRM has grown from treating labour as a commodity to treating people as partners and strategic assets; its scope covers personnel, welfare and industrial relations, and its objectives balance society, organisation, function and individual.
 
+Source: Block 1, Unit 1 – Concept and Evolution of HRM
+
 ---
 
 ## Q2. Explain the functions and roles of HR managers. Citing examples, discuss the challenges faced by them in changing business scenarios.
@@ -82,6 +84,8 @@ Additional contemporary challenges: hybrid and remote work, gig and contract wor
 ### Conclusion
 HR managers today perform administrative, operational and strategic roles at once. Their success depends on turning challenges — technology, diversity, restructuring — into opportunities through planning, development and fair employee relations.
 
+Source: Block 1, Unit 2 – Functions of HRM
+
 ---
 
 ## Q3. Write notes on: (a) 4th Industrial Revolution and HRM (b) HR analytics
@@ -102,6 +106,8 @@ HR managers today perform administrative, operational and strategic roles at onc
 - **Process:** identify critical HR areas → assess existing competencies → find deviations using data → analyse with statistical tools → communicate insights to managers → decide interventions.
 - **Applications:** attrition prediction, quality of hire, workforce planning, training ROI, engagement analysis, compensation benchmarking.
 - **Limitations:** still nascent; data quality issues; managers used to intuition; privacy concerns.
+
+Source: Block 1, Unit 3 – Environment and HRM
 
 ---
 
@@ -138,6 +144,8 @@ Problems: inaccurate forecasts, uncertainty, resistance from managers, poor data
 ### Conclusion
 HRP converts business plans into people plans, preventing both shortages and surpluses, and forms the base for recruitment, training and career management.
 
+Source: Block 2, Unit 4 – Human Resource Planning
+
 ---
 
 ## Q5. Write notes on: (a) Job design (b) Job evaluation
@@ -164,6 +172,8 @@ HRP converts business plans into people plans, preventing both shortages and sur
   | Quantitative | Point rating | Factors (skill, effort, responsibility, working conditions) given points |
   | Quantitative | Factor comparison | Key jobs compared factor by factor in money terms |
 - **Limitations:** subjective judgements, time-consuming, may ignore market rates, resistance from unions.
+
+Source: Block 2, Unit 5 – Job Analysis, Design and Evaluation
 
 ---
 
@@ -217,6 +227,8 @@ Recruitment is the process of searching for prospective employees and stimulatin
 ### Conclusion
 No single method is best; effective organisations use a combination of direct, indirect and third-party methods, regularly evaluated for cost and quality.
 
+Source: Block 2, Unit 6 – Recruitment and Selection
+
 ---
 
 ## Q7. The rise of AI in HR processes, such as recruitment and employee monitoring, has sparked debates about efficiency versus ethics. Critically analyse the benefits and ethical dilemmas of AI adoption in HRM. Propose a balanced approach that leverages AI while ensuring fairness, transparency and employee trust.
@@ -256,3 +268,5 @@ AI — a term coined by John McCarthy in 1956 — processes data to learn, solve
 
 ### Conclusion
 AI can make HR faster, cheaper and more data-driven, but unchecked it can be unfair, opaque and intrusive. A human-centred approach — AI to assist, humans to decide, with fairness audits, transparency and privacy safeguards — lets organisations capture efficiency without sacrificing employee trust.
+
+Source: Block 1, Unit 3 – Environment and HRM (AI and HRM, HR analytics)

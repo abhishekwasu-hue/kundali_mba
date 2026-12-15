@@ -39,6 +39,8 @@ Through scanning, monitoring, forecasting and assessment — using tools like SW
 ### Conclusion
 Business does not exist in a vacuum. Continuous study of the environment allows a firm to seize opportunities, avoid threats and survive and grow in a dynamic world.
 
+Source: Block 1, Unit 1 – Introduction to Business and Environment
+
 ---
 
 ## Q2. Explain the theories of Economic Growth and what is Harrod-Domar model of economic growth?
@@ -96,6 +98,8 @@ Steady growth requires G = Gw = Gn ("knife-edge" — any divergence leads to cum
 ### Conclusion
 Growth theories move from capital accumulation (Harrod-Domar) to technology (Solow) to knowledge and human capital (endogenous theory). For developing countries like India, the Harrod-Domar insight — raise saving and investment and use capital efficiently — remains a basic guide to policy.
 
+Source: Block 1, Unit 2 – Economic Growth and Development
+
 ---
 
 ## Q3. Explain the Social Environment. Discuss the different elements of the Social Environment.
@@ -125,6 +129,8 @@ Other related elements: **demographic factors** (population size, age structure,
 
 ### Conclusion
 Understanding social environment helps firms design suitable products, communicate effectively, manage people and fulfil social responsibilities — a firm that ignores society's values risks rejection.
+
+Source: Block 1, Unit 3 – Socio-Cultural and Politico-Legal Environment
 
 ---
 
@@ -166,6 +172,8 @@ The money market is the market for **short-term funds** (maturity up to one year
 
 ### Conclusion
 A well-developed money market ensures liquidity, efficient allocation of short-term funds and effective monetary policy. India's money market has deepened since 1991 with new instruments and market-determined rates, though the unorganised segment still persists.
+
+Source: Block 2, Unit 5 – Indian Financial System
 
 ---
 
@@ -211,6 +219,8 @@ The 1991 crisis — foreign exchange reserves enough for only about two weeks of
 ### Conclusion
 Privatisation reduced the state's role as producer and improved efficiency, while globalisation connected India with world markets and capital. Together with liberalisation, they transformed India into one of the fastest-growing major economies.
 
+Source: Block 3, Unit 8 – New Economic Policy
+
 ---
 
 ## Q6. What is the major difference between IMF and the World Bank? Explain about International Monetary Fund (IMF).
@@ -253,6 +263,8 @@ Privatisation reduced the state's role as producer and improved efficiency, whil
 ### Conclusion
 The IMF is the guardian of the international monetary system and a short-term crisis lender; the World Bank is a long-term development financier. Both are complementary pillars of the Bretton Woods system.
 
+Source: Block 4, Unit 10 – International Financial System
+
 ---
 
 ## Q7. Briefly explain the technological environment in international business. Explain about important aspects of technological environment in international business.
@@ -283,3 +295,5 @@ Hyper-automation (RPA + AI + analytics), wider AI use, conversational AI and NLP
 
 ### Conclusion
 Technology is the engine of modern international business — it widens markets, lowers costs, speeds operations and creates new industries. Firms that keep pace with technological change gain competitive advantage; those that do not risk obsolescence.
+
+Source: Block 4, Unit 14 – Technological Environment

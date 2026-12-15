@@ -38,6 +38,8 @@ Analysing work also includes work improvement and measurement (method study, tim
 ### Conclusion
 Organising work has evolved from simple division of labour to scientific, human and socio-technical designs. Modern managers combine these, choosing the approach that fits their technology, people and environment.
 
+Source: Block 2, Unit 5 – Organising
+
 ---
 
 ## Q2. "The manager has not only to motivate his people but also to provide them with leadership." Discuss. Briefly discuss various leadership styles and their contribution to management.
@@ -81,6 +83,8 @@ Organising work has evolved from simple division of labour to scientific, human 
 ### Conclusion
 Effective management requires both motivating and leading. Good managers adapt their style — directive when needed, participative usually — while satisfying people's needs, so that employees willingly give their best.
 
+Source: Block 3, Unit 8 – Leading and Motivating
+
 ---
 
 ## Q3. Briefly discuss the three phases in decision-making process. Outline the techniques used in different steps of decision making.
@@ -123,6 +127,8 @@ Decision making is dynamic, with feedback loops caused by timing, politics, disa
 ### Conclusion
 Structured phases and appropriate techniques at each step improve both the quality and acceptance of decisions.
 
+Source: Block 3, Unit 9 – Decision Making
+
 ---
 
 ## Q4. Discuss various barriers to effective communication.
@@ -159,6 +165,8 @@ Clarify ideas before communicating; examine the purpose; consider the physical a
 
 ### Conclusion
 A manager's success depends on results achieved through others, which depends on effective communication. Identifying and removing semantic, psychological and organisational barriers is therefore a core managerial skill.
+
+Source: Block 4, Unit 11 – Organisation Communication Processes
 
 ---
 
@@ -200,6 +208,8 @@ Additional practices: leaders modelling behaviour, values-based hiring and induc
 ### Conclusion
 Culture is a powerful but intangible asset. Built deliberately ("culture by choice, not by chance"), it sustains engagement, performance and reputation over the long term.
 
+Source: Block 4, Unit 12 – Organisation Cultures
+
 ---
 
 ## Q6. Discuss the changing role of a manager in the present day business context.
@@ -230,6 +240,8 @@ Managing diverse and remote teams, ethical governance and CSR, customer focus, a
 ### Conclusion
 The modern manager is less a controller and more a coach, partner and enabler. Success depends on engaging knowledge workers, encouraging innovation and continuous learning.
 
+Source: Block 1, Unit 3 – Roles of Managers
+
 ---
 
 ## Q7. Write short notes on the following:
@@ -250,3 +262,5 @@ Each form needs careful change management to overcome resistance.
 - **Section 135:** applies to companies with net worth ≥ ₹500 crore, or turnover ≥ ₹1,000 crore, or net profit ≥ ₹5 crore. They must form a CSR Committee (3+ directors, at least one independent), adopt a CSR policy based on Schedule VII activities and spend at least **2% of average net profits of the preceding three years**, giving preference to local areas; reasons must be disclosed if not spent.
 - **Benefits:** reputation, employee morale, customer loyalty, investor confidence, licence to operate.
 - **Example:** Tata Motors' CSR in health, education, employability and environment.
+
+Source: Block 4, Unit 13 – Managing Change; Block 4, Unit 14 – Ethics and Corporate Social Responsibility

@@ -31,6 +31,8 @@
 
 **Conclusion.** The legal principles make insurance a fair and enforceable promise. Because that promise is reliable, insurance becomes a pillar of financial stability, savings and growth in an economy like India's.
 
+*Source: Block 1, Unit 1 (1.3, 1.5)*
+
 ---
 
 ## Q2. Describe the role of the IRDAI in regulating and promoting the Insurance sector.
@@ -63,6 +65,8 @@
 
 **Conclusion.** IRDAI is both a **watchdog** and a **developer**: it keeps insurers solvent and honest while widening the market. Since 2000 India has moved from two public monopolies to a competitive market with many life, general, health and reinsurance companies, and much of this growth came from IRDAI's balanced approach.
 
+*Source: Block 1, Unit 3*
+
 ---
 
 ## Q3. What is Micro Insurance? Explain the channels of distributing micro insurance in India.
@@ -93,6 +97,8 @@ Cash-based retailers, credit-based retailers, utility and telecom companies, and
 **Indian examples.** LIC's micro products such as New Jeevan Mangal and Bhagya Lakshmi, and general insurers' Jan Sewa Bima Yojana and Janata Suraksha Bima Yojana. Today **banks, Business Correspondents and Common Service Centres** sell government schemes (PMJJBY, PMSBY) to Jan Dhan account holders.
 
 **Conclusion.** The success of micro-insurance depends on **trust, low transaction cost and doorstep service**. Hybrid channels that combine SHGs, MFIs, banks, CSCs and mobile technology are the way to close India's protection gap.
+
+*Source: Block 2, Unit 6*
 
 ---
 
@@ -126,6 +132,8 @@ Personal accident and overseas travel policies are related covers.
 
 **Conclusion.** Private products cover the middle class, and government schemes cover the poor. The "missing middle", the informal workers who are neither poor nor salaried, still needs affordable cover. Better regulation, standard products and public–private partnership are the way forward towards **Universal Health Coverage**.
 
+*Source: Block 3, Unit 7*
+
 ---
 
 ## Q5. Discuss the importance of Agriculture Insurance in India. What are the challenges in providing effective agricultural insurance?
@@ -158,6 +166,8 @@ Personal accident and overseas travel policies are related covers.
 
 **Conclusion.** Agriculture insurance is essential for farmer welfare and rural credit, but it will succeed only when it is affordable, transparent and quick in paying claims.
 
+*Source: Block 3, Unit 10*
+
 ---
 
 ## Q6. Discuss the key Corporate Governance challenges in the Indian insurance industry.
@@ -182,6 +192,8 @@ Personal accident and overseas travel policies are related covers.
 10. **Technology and data.** Cyber-security, data privacy and governance of insurtech partnerships are newer board-level risks.
 
 **Conclusion.** Good governance builds the **trust** on which insurance depends. Strong independent boards, active policyholder-protection committees, strict control of related-party deals and honest disclosure are the answer to these challenges.
+
+*Source: Block 4, Unit 12*
 
 ---
 
@@ -218,6 +230,8 @@ Personal accident and overseas travel policies are related covers.
 
 **Conclusion.** Solvency is the **cushion**, and ALM is the **discipline** that keeps the cushion intact. Together they make sure that an insurer's promise, often made decades in advance, is honoured. This is why IRDAI is now moving towards **risk-based capital**.
 
+*Source: Block 4, Unit 14*
+
 ---
 
 ## Q8. Write short notes on any four of the following:
@@ -225,17 +239,29 @@ Personal accident and overseas travel policies are related covers.
 ### (a) Group Insurance Scheme
 Group insurance covers a group of people with a common bond (employer–employee, creditor–debtor, professionals, co-operatives, weaker sections) under a **single master policy** issued to the employer or organiser. The group must not be formed only to buy insurance. It should be homogeneous, have a central administration and a steady flow of new entrants, and a large proportion of eligible members should join. Underwriting is done for the group as a whole. Members are covered without medical evidence up to the **Free Cover Limit**, and premiums are adjusted each year by **experience rating**. The cost is low because of mass administration. Schemes may be contributory or non-contributory. **Examples:** One Year Renewable Group Term Assurance, Group Gratuity, Group Superannuation, Group Leave Encashment, Group Savings Linked Insurance, EDLI-replacement schemes, Group Mortgage Redemption, and government schemes such as PMJJBY and PMSBY.
 
+*Source: Block 2, Unit 5*
+
 ### (b) Health Insurance Plans
 Health insurance plans pay or reimburse medical expenses. The main types are: **indemnity (Mediclaim) plans**, which cover hospitalisation, day care, and pre- and post-hospitalisation; **family floater** plans; **group health** plans for employees; **critical illness** plans, which pay a lump sum on diagnosis of a listed disease; **hospital cash** plans; **top-up and super top-up** plans; **OPD** cover; and **senior-citizen** plans. Life insurers sell long-term benefit health plans. IRDAI's standard product **Arogya Sanjeevani** has uniform terms across insurers. Claims are paid **cashless** through network hospitals or by reimbursement, often through **TPAs**. Tax deduction is available under **Section 80D**. Government plans such as **Ayushman Bharat PM-JAY** (₹5 lakh per family) cover the poor.
+
+*Source: Block 3, Unit 7*
 
 ### (c) Types of Insurance Products
 Insurance products fall into two broad classes. **Life insurance:** term, whole life, endowment, money-back, ULIPs, annuities and pension plans, children's plans, group schemes and riders. These are benefit contracts that cover mortality and longevity risk. **General (non-life) insurance:** these are mostly indemnity contracts. They include **fire** (Standard Fire and Special Perils, Bharat Griha / Sookshma / Laghu Udyam policies), **marine** (cargo and hull), **motor** (third-party liability, which is compulsory, and own damage), **health and personal accident**, **liability** (public, product, professional, D&O), **engineering** (CAR, machinery breakdown), **agriculture** (crop, livestock), and **miscellaneous** covers (burglary, money, fidelity guarantee, jewellers' block, banker's indemnity, travel). **Package policies** such as shopkeeper's and householder's policies combine several covers. Reinsurance covers the insurers themselves.
 
+*Source: Block 1, Unit 1 (1.6); Block 2, Unit 4; Block 3, Units 7–11*
+
 ### (d) CSR Committee
 Under **Section 135 of the Companies Act, 2013**, every company with a **net worth of ₹500 crore or more, turnover of ₹1,000 crore or more, or net profit of ₹5 crore or more** in a financial year must constitute a **CSR Committee** of the board. It must have at least **three directors, including at least one independent director** (unlisted or private companies that are not required to have one are exempt; a private company with only two directors may have two). The Committee: (i) **formulates and recommends a CSR Policy** listing activities from **Schedule VII**; (ii) **recommends the amount** to be spent; and (iii) **monitors** the policy, including an annual action plan under the 2021 Rules. The board must make sure that **at least 2% of the average net profit of the preceding three years** is spent, and it must disclose the reasons for any unspent amount, which is transferred to an unspent CSR account or a Schedule VII fund. If the obligation does not exceed ₹50 lakh, the board itself can perform the committee's functions. IRDAI's governance guidelines also make the CSR committee mandatory for profit-making insurers. **Example:** LIC's Golden Jubilee Foundation.
+
+*Source: Block 4, Unit 13*
 
 ### (e) Livestock Insurance
 Livestock insurance protects farmers against the **death of animals**: cattle (cows, buffaloes, bullocks), sheep, goats, pigs, poultry, and large animals such as camels, horses and elephants. It covers death due to accident (including fire, lightning, flood and other natural calamities), disease and surgical operations. Additional cover is available for permanent total disability, veterinary expenses and transit. The **sum insured** is the market value of the animal, reduced with age. **Premium** ranges from about **1.5% to 10%** of the sum insured depending on the animal, its age, location and use, and the deductible is up to 10%. Animals are identified by **ear tags**, and newer methods include RFID chips and muzzle printing. Exclusions include epizootic (widespread) diseases, theft, intentional slaughter, and transport injuries unless specially covered. **Problems:** fraud, adverse selection, a high loss ratio and low awareness. The National Livestock Mission subsidises premium for small farmers.
 
+*Source: Block 3, Unit 10*
+
 ### (f) Pradhan Mantri Jeevan Jyoti Bima Yojana (PMJJBY)
 PMJJBY is a **one-year renewable group term life insurance** scheme launched on 9 May 2015. It is open to savings bank or post-office account holders aged **18–50 years** (cover can continue up to 55) who give consent for auto-debit. It pays **₹2 lakh on death due to any cause**. Cover runs from **1 June to 31 May**. The premium was **₹330** a year (IGNOU block) and was revised to **₹436** from 1 June 2022. It is auto-debited by the bank, which is the master policyholder. The scheme is offered by **LIC and other life insurers**. Risk cover starts only after a **lien (waiting) period of 45 days** from enrolment (as given in the IGNOU block), but **accidental deaths are exempt** from the lien clause. It is pure term cover with no maturity value. **Claim process:** the nominee submits the claim form, death certificate and discharge receipt to the bank. The bank verifies that the cover was in force and forwards the claim to the insurer **within 30 days**. The insurer pays the nominee's account **within 30 days**.
+
+*Source: Block 4, Unit 15; Block 2, Unit 5*
