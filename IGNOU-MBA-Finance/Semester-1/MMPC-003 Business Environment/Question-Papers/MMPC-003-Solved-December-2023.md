@@ -2,7 +2,7 @@
 
 **Programme:** MBA / MBA (Banking & Finance)
 **Term-End Examination:** December 2023
-**Time:** 3 Hours | **Maximum Marks:** 100 | **Weightage:** 70%
+**Time:** 3 Hours | **Maximum Marks:** 100
 
 **Instructions:** Attempt any **five** questions. All questions carry equal marks (20 each).
 
