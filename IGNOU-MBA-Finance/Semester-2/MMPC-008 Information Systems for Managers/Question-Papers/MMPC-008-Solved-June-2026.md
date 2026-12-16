@@ -240,8 +240,7 @@ A cooperative bank studies a new loan-tracking system.
 | Item | Amount (₹ lakh) |
 |---|---|
 | One-time cost (software, hardware, training) | 50 |
-| Annual savings (less paperwork, fewer defaults) | 20 |
-| Annual running cost | 0 (included in savings, net) |
+| Annual net savings after running cost (less paperwork, fewer defaults) | 20 |
 | **Payback period = 50 ÷ 20** | **2.5 years** |
 
 > **Payback period = Initial investment ÷ Annual net cash saving.** If the bank's limit is 3 years, the project passes the economic test. It must still pass the technical and organisational tests.

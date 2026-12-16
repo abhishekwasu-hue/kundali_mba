@@ -367,9 +367,9 @@ flowchart TD
 
 | Part | Type | Items |
 |---|---|---|
-| **A. Non-audited** | Narrative | 1. **Chairman's statement** — year's overview and outlook<br>2. **Directors' Report** (Sec. 134) — results, dividend, reserves, CSR, risk, related-party contracts, responsibility statement<br>3. Operating and financial review<br>4. **Corporate governance report**<br>5. Statement of directors' responsibilities<br>6. **BRSR** — ESG performance<br>7. **MD&A** — industry, opportunities, threats, segments, risks, internal control, HR |
+| **A. Non-audited** | Narrative | 1. **Chairman's statement** — year's overview and outlook; 2. **Directors' Report** (Sec. 134) — results, dividend, reserves, CSR, risk, related-party contracts, responsibility statement; 3. Operating and financial review; 4. **Corporate governance report**; 5. Statement of directors' responsibilities; 6. **BRSR** — ESG performance; 7. **MD&A** — industry, opportunities, threats, segments, risks, internal control, HR |
 | | Non-narrative | Financial highlights, 5- or 10-year summary, key ratios, charts, shareholder information |
-| **B. Audited** | Statements | 8. **Auditor's Report** — true and fair view, key audit matters, CARO<br>9. **Financial statements** — Balance Sheet, P&L, Cash Flow, Statement of Changes in Equity, **Notes**<br>10. **Consolidated statements** (if subsidiaries) |
+| **B. Audited** | Statements | 8. **Auditor's Report** — true and fair view, key audit matters, CARO; 9. **Financial statements** — Balance Sheet, P&L, Cash Flow, Statement of Changes in Equity, **Notes**; 10. **Consolidated statements** (if subsidiaries) |
 
 *Table: What you will find inside an annual report (redraw as a two-part list in the exam)*
 
