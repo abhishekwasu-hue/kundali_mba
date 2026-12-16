@@ -7,57 +7,75 @@
 | Time / Max. Marks | 3 hours / 100 (weightage 70%) |
 | Instructions | Attempt any **five** questions. All questions carry equal marks (20 each). |
 
-> All eight questions are answered for practice; in the exam, answer any five. Numerical answers have been checked with Python. Always attempt the numerical, because full marks are easy to score there.
+> Model answers prepared from the IGNOU MMPC-014 study material (Blocks 1–5). All eight questions are answered for practice; in the exam, answer any five. Numerical answers have been checked with Python. Always attempt the numerical (Q8), because full marks are easy to score there.
+
+<!-- -->
+
+> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
 
 ---
 
 ## Q1. What is 'Financial Management'? In what ways is the role of a Finance Manager different from that of an Accountant?
 
-**Meaning of financial management.** Financial management is the managerial activity concerned with the **planning, procurement, allocation and control of a firm's financial resources**, so as to maximise the wealth of its shareholders. It answers three questions:
-- **Investment decision:** in which assets should funds be invested? This covers capital budgeting and working capital.
-- **Financing decision:** how should funds be raised? This is the debt–equity mix, or capital structure.
-- **Dividend decision:** how much profit should be distributed, and how much retained?
+### Introduction
+**Financial management (वित्तीय व्यवस्थापन) is the planning, raising, use and control of a firm's funds so as to maximise the wealth of its shareholders (भागधारकांची संपत्ती).**
+Every business decision — a new plant, a loan, a dividend — has a money side. Financial management makes sure that money is raised cheaply, used well and returned fairly.
 
-Some authors add the **liquidity decision** as a separate area.
+### Meaning and scope
+Financial management answers three questions:
 
-**From the traditional to the modern approach**
-- **Traditional approach** (up to the mid-1950s): concerned only with *raising* funds, and with episodic events such as promotion, mergers and reorganisation. It took an outsider's (lender's) viewpoint.
-- **Modern approach:** analytical and decision-oriented. It covers both the **acquisition and the efficient use** of funds, judged against the goal of **wealth maximisation**. It balances return and risk: *Return = Risk-free rate + Risk premium*.
+```mermaid
+flowchart TD
+    FM["Financial Management"] --> I["Investment decision: where to invest"]
+    FM --> F["Financing decision: how to raise funds"]
+    FM --> D["Dividend decision: how much to pay out"]
+    I --> I1["Capital budgeting and working capital"]
+    F --> F1["Debt-equity mix"]
+    D --> D1["Payout vs retention"]
+```
+*Figure: Three core financial decisions (draw as a tree in the exam)*
 
-**Role (responsibilities) of the finance manager (Unit 1.10)**
-1. Estimating capital requirements for projects and arranging funds for them.
-2. Maintaining **liquidity and solvency** to meet short- and long-term obligations.
-3. Liaising with stock exchanges, shareholders, bankers and financial institutions.
-4. Estimating risk and proposing risk-reduction strategies.
-5. Framing credit policy.
-6. Reporting to external agencies (financial institutions, tax authorities, government).
-7. Complying with tax laws, SEBI and other regulations.
-8. Arranging internal audit and controls.
-9. Deciding **dividend policy**.
+- **Investment decision (गुंतवणूक निर्णय)** – which assets to buy; covers capital budgeting (भांडवली अंदाजपत्रक) and working capital (खेळते भांडवल).
+- **Financing decision (वित्तपुरवठा निर्णय)** – the debt–equity mix, or capital structure.
+- **Dividend decision (लाभांश निर्णय)** – how much profit to distribute and how much to retain. Some authors add the liquidity decision (तरलता निर्णय).
+- **Traditional approach** (till the mid-1950s) – only raising funds, and only for big events like promotion or mergers; an outsider's view.
+- **Modern approach** – both raising and efficient use of funds, judged by wealth maximisation and the risk–return trade-off (जोखीम-परतावा समतोल): *Return = Risk-free rate + Risk premium*.
 
-All of this is done within the law, with the aim of maximising shareholder wealth.
+### Role of the finance manager (Unit 1.10)
+1. Estimating capital needs and arranging funds.
+2. Keeping liquidity and solvency (देणी फेडण्याची क्षमता).
+3. Dealing with stock exchanges, shareholders, banks and institutions.
+4. Assessing risk and proposing ways to reduce it.
+5. Framing credit policy, and deciding dividend policy.
+6. Reporting to lenders, tax authorities and government; complying with tax and SEBI rules.
+7. Arranging internal audit and controls.
 
-**How the finance manager's role differs from the accountant's (Unit 1.11)**
+### Finance manager vs accountant (Unit 1.11)
 
 | Basis | Accountant | Finance manager |
 |---|---|---|
-| **Treatment of funds** | **Accrual basis.** Revenue is recognised at the point of sale and expenses when incurred, whether or not cash has moved. | **Cash-flow basis.** Revenue counts when cash is actually received, and expenses when cash is paid. Solvency depends on cash. |
-| **Primary function** | **Collecting, recording and presenting** financial data (books, financial statements, MIS reports) | **Planning, controlling and decision-making** using that data. "Finance begins where accounting ends." |
-| **Time orientation** | Mainly historical: reports what has happened | Forward-looking: forecasts, budgets, projects future cash flows |
-| **Focus** | Accuracy, compliance with accounting standards (Ind AS) and the Companies Act; true and fair view | Value creation: NPV, cost of capital, risk–return trade-off, share price |
-| **Key questions** | What were profits? What is the financial position? | Which project to accept? How to finance it? How much dividend to pay? |
-| **Treatment of risk and time value** | Generally ignores time value and risk (book values) | Explicitly uses time value of money and risk (discounting, beta, sensitivity analysis) |
-| **Measure of performance** | Accounting profit, EPS, book value | Cash flows, market value, wealth (NPV, EVA) |
-| **Output** | Financial statements, tax returns, cost reports | Capital budgets, financing plans, dividend policy, cash budgets, risk-management strategies |
-| **Typical position** | Controller or Chief Accountant (records, audit, tax) | Treasurer or CFO (funds, investments, banking and investor relations) |
+| Treatment of funds | Accrual basis (उपार्जन पद्धत): sales and costs recorded when they arise | Cash-flow basis (रोख प्रवाह): counts money when actually received or paid |
+| Main job | Collecting, recording and presenting data | Planning, controlling and deciding using that data |
+| Time view | Mainly past – what happened | Future – forecasts, budgets, projects |
+| Focus | Accuracy, Ind AS, true and fair view | Value creation: NPV, cost of capital, share price |
+| Key question | What was the profit? | Which project? How to finance it? How much dividend? |
+| Risk and time value | Usually ignored (book values) | Used directly (discounting, beta) |
+| Output | Financial statements, tax returns | Capital budgets, financing plans, cash budgets |
+| Typical post | Controller / Chief Accountant | Treasurer / CFO |
 
-**Example.** A firm sells goods worth ₹10 lakh on 3 months' credit in March.
-- The **accountant** records ₹10 lakh of sales and the resulting profit in March.
-- The **finance manager** knows no cash will come in until June. They must arrange working-capital finance for salaries and supplier payments in April and May, and decide whether a 2% cash discount for early payment is cheaper than a bank overdraft.
+*Table: Accountant vs finance manager*
 
-**The two roles are complementary.** Accounting is a vital *input* to finance. Its statements give data on past performance, ratios and the position for planning. In small firms one person may do both. In large firms the **Controller** handles accounting functions and the **Treasurer** handles finance functions, both reporting to the CFO.
+"Finance begins where accounting ends." The two roles are complementary (परस्परपूरक). Accounting data is the raw material for financial decisions. In small firms one person may do both; in large firms the Controller and the Treasurer both report to the CFO.
 
-**Conclusion.** Financial management is a decision-making discipline aimed at maximising value. The accountant provides the scorecard. The finance manager uses it, together with cash-flow, time-value and risk analysis, to decide where funds come from, where they go, and how returns are shared.
+> **Example:** A firm sells goods worth ₹10 lakh on 3 months' credit in March. The accountant shows ₹10 lakh sales and the profit in March. The finance manager knows no cash comes until June, so he must fund April–May salaries, perhaps by offering a 2% cash discount or using an overdraft (*hypothetical illustration*). Real life shows why cash matters: Jet Airways stopped flying in April 2019 because it could not pay lenders, lessors and staff, even though it had reported profits in some earlier years (company disclosures, 2019).
+
+### Conclusion
+Financial management is a decision-making discipline aimed at maximising value. The accountant keeps the scorecard of the past. The finance manager uses that scorecard, along with cash flows, time value and risk, to decide where money comes from, where it goes and how returns are shared.
+
+> **मराठीत समजून घ्या:** वित्तीय व्यवस्थापन म्हणजे पैसा कुठून आणायचा, कुठे गुंतवायचा आणि नफ्यातील किती वाटायचा हे ठरवणे, जेणेकरून भागधारकांची संपत्ती वाढेल. यात तीन निर्णय येतात: गुंतवणूक, वित्तपुरवठा आणि लाभांश.
+> लेखापाल (accountant) झालेले व्यवहार नोंदवतो – मागे पाहतो. वित्त व्यवस्थापक त्या आकड्यांचा उपयोग करून पुढचे निर्णय घेतो – पुढे पाहतो. लेखापालासाठी उधारीवर विक्री झाली की उत्पन्न; वित्त व्यवस्थापकासाठी पैसा हातात आला तेव्हाच खरे.
+> साधे उदाहरण: किराणा दुकानदाराच्या वहीत उधारीची विक्री नोंदलेली असते (लेखापाल), पण पुढच्या आठवड्यात घाऊक व्यापाऱ्याचे पैसे कसे भरायचे याचा विचार करणे हे वित्त व्यवस्थापन.
+> **परीक्षेत लिहिताना:** (1) व्याख्या आणि तीन निर्णयांची आकृती द्या. (2) वित्त व्यवस्थापकाची भूमिका क्रमांकाने लिहा. (3) 8 मुद्द्यांचा फरकाचा तक्ता आणि ₹10 लाख उधारी विक्रीचे उदाहरण लिहा.
 
 Source: Block 1, Unit 1 – Financial Management: An Introduction (1.2 Nature of Finance Function; 1.3 Approaches; 1.4 Financial Decisions; 1.9 Organisation Structure; 1.10 Role of Finance Manager; 1.11 Finance and Related Disciplines – Finance and Accounting)
 
@@ -65,83 +83,81 @@ Source: Block 1, Unit 1 – Financial Management: An Introduction (1.2 Nature of
 
 ## Q2. "Systematic risk is non-diversifiable whereas non-systematic risk is diversifiable." Discuss this statement with reference to financial management of a Multinational Company (MNC). Also discuss in brief the causes of risk in an MNC.
 
-**Risk** in finance is the variability of actual returns around expected returns. Total risk, measured by the standard deviation of returns, has two parts:
+### Introduction
+**Risk (जोखीम) in finance is the chance that actual returns will differ from expected returns.**
+It is measured by the standard deviation (प्रमाण विचलन) of returns. Total risk has two parts:
 
-**Total risk = Systematic (market) risk + Unsystematic (specific) risk**
+> **Total risk = Systematic (market) risk + Unsystematic (specific) risk**
 
-**Classification: systematic vs unsystematic risk (Unit 3.4).** Market, interest-rate and inflation risks are **external and pervasive**. Business and financial risks are **internal** to a firm. So:
+### Systematic vs unsystematic risk (Unit 3.4)
 
-**Total risk = Systematic risk + Unsystematic risk**
-
-| Basis | Systematic risk | Unsystematic risk |
+| Basis | Systematic risk (बाजारव्यापी जोखीम) | Unsystematic risk (विशिष्ट जोखीम) |
 |---|---|---|
-| Meaning | Variability due to factors affecting **all firms** in the market | Variability due to **firm- or industry-specific** factors |
-| Diversifiable? | **No**: non-diversifiable, market risk | **Yes**: diversifiable, unique risk |
-| Control | Beyond the control of the firm | Can be controlled or reduced by the firm or by diversification |
-| Measured by | **Beta** (β) | Residual variance |
-| Rewarded? | Yes: investors demand a risk premium for it (CAPM: k = Rf + β(Rm − Rf)) | No: it can be diversified away at little cost, so the market does not pay for it |
-| Examples | Change in interest-rate policy; rise in corporate tax; deficit financing; inflation; restrictive credit policy of the central bank; FII outflows | Strike at the company; loss of a key R&D expert; a strong new competitor; loss of a big contract; a breakthrough innovation; shortage of the firm's raw material |
+| Source | Factors that hit all firms: interest rates, inflation, tax, recession | Firm- or industry-specific factors |
+| Diversifiable? | No – market risk | Yes – unique risk |
+| Control | Beyond the firm's control | Can be reduced by the firm or by diversification |
+| Measured by | Beta (β) | Residual variance |
+| Rewarded? | Yes – CAPM: k = Rf + β(Rm − Rf) | No – can be removed cheaply |
+| Examples | RBI rate hike, higher corporate tax, inflation, FII outflows | Strike, loss of key expert, new rival, lost contract, raw-material shortage |
 
-**Why the statement holds: the effect of diversification.** As more securities are added to a portfolio, the firm-specific ups and downs of individual securities offset one another, because they are not perfectly correlated. Portfolio variance falls steeply at first and then levels off at the **market (systematic) risk** level, which no amount of diversification can remove.
+*Table: Two kinds of risk*
 
+### Why the statement holds – the effect of diversification
+When more securities are added to a portfolio, their firm-specific ups and downs cancel out, because they do not move together perfectly. Portfolio risk falls fast at first, then levels off at the market (systematic) risk, which no amount of diversification (विविधीकरण) can remove.
+
+| Number of securities | Unsystematic risk | Systematic risk | Total risk |
+|---|---|---|---|
+| 1 | High | Same | Highest |
+| 10 | Much lower | Same | Lower |
+| 30 or more | Close to zero | Same | Floor = market risk |
+
+*Figure: Diversification removes only the unsystematic part (draw a curve falling to a flat line in the exam)*
+
+Because unsystematic risk can be removed at little cost, investors are paid only for systematic risk.
+
+### Application to an MNC
+An MNC (बहुराष्ट्रीय कंपनी) is like a portfolio of businesses across countries, currencies and markets.
+1. **International diversification lowers total risk** – economies do not move together perfectly. A monsoon failure in India does not hit US sales. Part of what is "systematic" for a domestic firm (one country's cycle, rates, tax) becomes diversifiable for an MNC. Its cash flows are steadier, which can lower the cost of capital and raise debt capacity.
+2. **Some risk is still non-diversifiable** – global recessions (2008), pandemics (COVID-19), oil shocks and US Fed rate cycles. The MNC's global beta decides its required return.
+3. **MNC-specific risks must be managed** – a plant failure in one country, default by a foreign buyer, agency problems in distant subsidiaries. Shareholders can diversify them, but the MNC still manages them through insurance, contracts and controls, because they affect cash flows.
+4. **Implications for decisions:**
+   - Capital budgeting: only systematic risk should raise the discount rate; other risks go into cash-flow estimates.
+   - Financing: borrow in the currency of foreign revenue (natural hedge).
+   - Working capital: leading and lagging, netting, central cash pools.
+   - Hedging (जोखीम संरक्षण): forwards, futures, options and swaps.
+
+### Causes of risk in an MNC
+
+```mermaid
+flowchart TD
+    R["Causes of risk in an MNC"] --> A["Exchange rate risk"]
+    R --> B["Political or country risk"]
+    R --> C["Regulatory and tax risk"]
+    R --> D["Interest and inflation differences"]
+    R --> E["Cultural and operational risk"]
+    R --> F["Liquidity, credit and disaster risk"]
 ```
-Portfolio risk (σ)
- |\
- | \        Unsystematic (diversifiable) risk
- |  \__
- |     \____
- |----------\_______________________  <- Systematic (non-diversifiable) risk
- |____________________________________ Number of securities / markets
-```
+*Figure: Main causes of risk for an MNC (draw as a tree)*
 
-Because unsystematic risk can be eliminated cheaply, investors are compensated only for **systematic risk**. CAPM expresses this: k = Rf + β(Rm − Rf).
+1. **Foreign-exchange risk (विनिमय दर जोखीम)** – transaction, translation and economic exposure.
+2. **Political or country risk (राजकीय जोखीम)** – nationalisation, war, blocked funds, limits on repatriating profits.
+3. **Regulatory and legal risk** – different company, labour and environment laws; transfer-pricing rules; sanctions.
+4. **Interest-rate and inflation differences** between countries.
+5. **Market risk** – business cycles in host countries.
+6. **Cultural and operational risk** – language, practices, control of far-off subsidiaries.
+7. **Liquidity and financing risk** – capital controls, currency convertibility.
+8. **Credit risk** of foreign customers; **tax risk** (double taxation, treaty changes); **natural disasters and pandemics**.
 
-**Application to the financial management of an MNC**
+> **Data point:** The rupee weakened from about ₹74 to about ₹83 per US dollar during calendar 2022 (RBI reference rate), hurting Indian importers and helping exporters such as IT firms. Tax risk is also real: Vodafone fought India's 2012 retrospective tax for years until Parliament scrapped such claims through the Taxation Laws (Amendment) Act, 2021.
 
-An MNC is in effect a **portfolio of businesses spread across countries, currencies and markets**. This changes how both kinds of risk affect it.
+### Conclusion
+For an MNC, spreading business across countries turns many domestic "systematic" risks into diversifiable ones and makes cash flows steadier. Global market risk still remains and sets the required return. The finance manager must price systematic risk correctly and manage currency, political and regulatory exposures through hedging, insurance and sound structuring.
 
-1. **International diversification lowers total risk.** National economies are not perfectly correlated. A recession in Europe may coincide with growth in Asia, and a monsoon failure in India does not affect US sales. Part of what is "systematic" for a purely domestic firm, such as a country's business cycle, interest rates, inflation or tax policy, becomes **diversifiable** for an MNC operating in many countries. MNC cash flows are therefore usually more stable, which can lower the cost of capital and raise debt capacity.
-
-2. **Some risk is still non-diversifiable.**
-   - **Global** systematic risk remains: worldwide recessions (2008), pandemics (COVID-19), oil shocks, global interest-rate cycles (US Fed policy), and the rising correlation of world markets in a crisis.
-   - The MNC's **global beta** (its sensitivity to the world market portfolio) determines its required return.
-
-3. **Unsystematic risks specific to the MNC must be managed, not just diversified:**
-   - project-specific risk (a plant failure in one country);
-   - counterparty and default risk of foreign customers;
-   - management and agency risk in distant subsidiaries.
-
-   Shareholders can diversify these by holding many shares. The MNC still manages them through risk assessment, insurance, contracts and internal controls, because they affect cash flows and the cost of financial distress.
-
-4. **Implications for financial decisions:**
-   - **Capital budgeting:** foreign projects are evaluated with **country-risk-adjusted discount rates** or adjusted cash flows. Only the systematic part should raise the discount rate; diversifiable risks belong in the cash-flow estimates.
-   - **Financing:** borrowing in the currency of the foreign revenues (a natural hedge), and choosing the debt mix by subsidiary.
-   - **Working capital:** leading and lagging payments, netting, and central cash pools.
-   - **Hedging:** forwards, futures, options and swaps for currency and interest-rate exposures.
-
-**Causes (sources) of risk in an MNC**
-1. **Foreign-exchange risk.**
-   - *Transaction exposure:* receivables and payables in foreign currency.
-   - *Translation exposure:* consolidating foreign subsidiaries' statements.
-   - *Economic exposure:* long-run competitiveness when exchange rates change.
-2. **Political or country risk:** expropriation or nationalisation, war, civil unrest, change of government, repudiation of debt, blocked funds, restrictions on repatriation of profits.
-3. **Regulatory and legal risk:** different company, tax, labour and environmental laws; transfer-pricing rules; sanctions; data-localisation requirements.
-4. **Interest-rate and inflation differentials** between countries, which affect costs, pricing and the real value of cash flows.
-5. **Market (economic) risk:** business cycles and demand conditions in host countries; global recessions.
-6. **Cultural and operational risk:** differences in language, culture, business practices and management; control of distant subsidiaries (agency problems).
-7. **Liquidity and financing risk:** access to local capital markets, currency convertibility, capital controls.
-8. **Credit risk** of foreign customers and partners.
-9. **Taxation risk:** double taxation, withholding taxes, changes in treaties.
-10. **Natural disasters and pandemics** disrupting global supply chains.
-
-**General causes of risk (Unit 3):**
-- the wrong method, period or quantity of investment;
-- interest-rate risk;
-- the nature of the instrument, the industry or the business;
-- national and international factors;
-- natural calamities.
-
-**Conclusion.** For an MNC, geographic diversification turns many domestic "systematic" risks into diversifiable ones and stabilises cash flows. Global market risk remains, and it determines the required return. The finance manager's task is to price systematic risk correctly and to manage the remaining firm-specific exposures (currency, political, regulatory) through hedging, insurance and sound structuring.
+> **मराठीत समजून घ्या:** एकूण जोखमीचे दोन भाग: (1) बाजारव्यापी जोखीम – व्याजदर, महागाई, मंदी सर्व कंपन्यांवर परिणाम करतात; ती विविधीकरणाने कमी होत नाही. (2) विशिष्ट जोखीम – एका कंपनीचा संप, स्पर्धक; अनेक शेअर्समध्ये पैसा वाटल्यास ती कमी होते. म्हणून बाजार फक्त पहिल्या प्रकारच्या जोखमीसाठी जास्त परतावा देतो.
+> बहुराष्ट्रीय कंपनी अनेक देशांत काम करते, त्यामुळे एका देशातील मंदी दुसऱ्या देशातील वाढीने भरून निघते. पण जागतिक मंदी किंवा कोविडसारखी जोखीम टाळता येत नाही.
+> MNC च्या जोखमीची कारणे: चलनाचे दर बदलणे, राजकीय अस्थिरता, वेगवेगळे कायदे व कर, व्याजदर व महागाईतील फरक, संस्कृतीतील फरक.
+> साधे उदाहरण: शेतकऱ्याने एकाच पिकाऐवजी तीन पिके घेतली तर एका पिकावरील रोगाचा धोका कमी होतो (विविधीकरण), पण दुष्काळ पडला तर सगळीच पिके बुडतात (बाजारव्यापी जोखीम).
+> **परीक्षेत लिहिताना:** (1) Total risk सूत्र आणि दोन जोखमींचा तक्ता द्या. (2) diversification चा आलेख/तक्ता काढून विधान सिद्ध करा. (3) MNC वरील परिणाम आणि कारणांची आकृती लिहा.
 
 Source: Block 1, Unit 3 – Risk and Return (3.1 Concept of Investment Risk; 3.2 Evolution of Risk Connotations; 3.3 Sources of Risk – incl. other risks of foreign investment; 3.4 Types of Risk – Systematic and Unsystematic, Causes of Risk)
 
@@ -149,39 +165,42 @@ Source: Block 1, Unit 3 – Risk and Return (3.1 Concept of Investment Risk; 3.2
 
 ## Q3. Explain the features of an appropriate capital structure and discuss the determinants of capital structure of a firm.
 
-**Meaning.** **Capital structure** is the mix, or proportion, of the different long-term sources of finance in total capitalisation:
-- equity share capital;
-- preference share capital;
-- retained earnings and reserves;
-- debentures, bonds and long-term loans.
+### Introduction
+**Capital structure (भांडवल रचना) is the mix of long-term sources of funds — equity, preference capital, retained earnings and debt — in a firm's total capital.**
+Its key measure is the debt–equity ratio (कर्ज-स्वभांडवल गुणोत्तर). The aim is the optimum capital structure, where the overall cost of capital is lowest and the share price is highest.
 
-Its key aspect is the **debt–equity ratio**. **Capital structure planning** means designing a suitable mix for the firm's own circumstances. The target is the **optimum capital structure**, where the overall cost of capital is lowest and the market value of shares is highest. This is achieved when the marginal costs of all sources are equal.
+### Importance of planning the capital structure
+1. **Maximises shareholders' wealth** – the right mix raises EPS through trading on equity.
+2. **Minimises the cost of capital (भांडवलाचा खर्च)** – debt is cheaper because interest is tax-deductible, but too much debt raises all costs.
+3. **Maintains solvency** – debt stays within the firm's debt capacity (कर्ज पेलण्याची क्षमता).
+4. **Gives flexibility and protects control.**
+5. **Supports growth** – a balanced structure earns better credit ratings.
 
-**Importance of capital structure planning**
-1. **Maximises shareholders' wealth.** The right debt–equity mix raises EPS (through trading on equity) and the market price of shares.
-2. **Minimises the cost of capital.** Debt is cheaper (interest is tax-deductible), but too much debt raises the cost of both debt and equity. Planning finds the lowest WACC.
-3. **Maintains solvency.** Debt is kept within the firm's debt capacity, so interest and principal can be paid from cash flows. This avoids financial distress and insolvency.
-4. **Flexibility.** Unused borrowing capacity and a sound structure let the firm raise funds quickly when opportunities arise.
-5. **Control.** It protects existing owners against dilution.
-6. **Uses funds efficiently.** An unplanned structure, common in small firms that grow without planning, leads to idle or costly funds and serious problems later.
-7. **Supports growth and investor confidence.** A balanced structure earns a better credit rating and easier access to capital markets.
+### Features of an appropriate capital structure (Unit 10.3)
+A sound structure is designed in the interest of equity shareholders. In practice there is a range: if the industry's debt-to-capital ratio is 60%, a band of about 45–75% may be acceptable.
 
-**Features of an appropriate capital structure (Unit 10.3)**
+```mermaid
+flowchart TD
+    CS["Appropriate capital structure"] --> P["Profitability: use cheap leverage"]
+    CS --> S["Solvency: debt within capacity"]
+    CS --> F["Flexibility: can change mix easily"]
+    CS --> C["Control: little dilution"]
+    CS --> K["Simplicity and conservatism"]
+    CS --> L["Adequate capacity for needs"]
+```
+*Figure: Six features of a sound capital structure (draw as a tree)*
 
-A sound capital structure is designed in the interest of the **equity shareholders**, who are the ultimate owners, so as to maximise the long-term market price of their shares. In practice there is a *range* of acceptable structures. If the industry's debt-to-capital ratio is 60%, a band of about 45–75% may be acceptable to shareholders. Within that band the firm should prefer the upper end, to use favourable leverage, subject to the features below.
+1. **Profitability (नफा क्षमता)** – use financial leverage at the lowest cost to maximise EPS.
+2. **Solvency (ऋणफेड क्षमता)** – do not borrow beyond the firm's ability to pay interest and principal from future cash flows.
+3. **Flexibility (लवचिकता)** – be able to raise more funds or repay debt at minimum cost and delay; keep reserve borrowing power.
+4. **Control (नियंत्रण)** – minimum dilution; equity brings new voters, debt does not.
+5. **Conservatism and simplicity** – not too complex; keep a safety margin.
+6. **Capacity** – funds must be enough for present and future needs.
 
-1. **Profitability (return).** The structure should be the most advantageous possible. It should make effective use of **financial leverage at the lowest possible cost**, maximising EPS.
-2. **Solvency (risk).** Excessive debt threatens solvency, so debt should be used prudently. It should not exceed the **debt capacity** set by the firm's ability to generate future cash flows. The firm must be able to pay interest regularly and repay principal at maturity.
-3. **Flexibility.** The structure should adapt to changing conditions. It should be possible to raise more funds, or to retire debt and change the mix, at **minimum cost and delay**. Reserve borrowing capacity should be kept.
-4. **Control.** The structure should involve minimal dilution of control. Equity issues give voting rights to new shareholders; debt does not.
-5. **Conservatism and simplicity.** It should not be too complex, and should keep a margin of safety.
-6. **Liquidity and capacity.** Funds should be adequate for current and future needs.
+The weight given to each feature differs between firms and over time.
 
-The weight given to each feature varies from firm to firm and over time. For example, one company may value flexibility above control, and another may value solvency above all.
-
-**Determinants of capital structure (Unit 10.4)**
-
-1. **Financial leverage (trading on equity).** Fixed-cost funds (debt, preference capital) raise EPS when the return on assets exceeds their cost. Debt has a stronger effect because it is cheaper and interest is tax-deductible. This is analysed through **EBIT–EPS analysis**. *IGNOU Illustration 10.1* (₹2 lakh capital, EBIT ₹50,000, tax 50%):
+### Determinants of capital structure (Unit 10.4)
+1. **Financial leverage (वित्तीय उत्तोलन)** – fixed-cost funds raise EPS when return on assets exceeds their cost. *IGNOU Illustration 10.1* (₹2 lakh capital, EBIT ₹50,000, tax 50%):
 
    | Plan | Mix | EPS |
    |---|---|---|
@@ -189,35 +208,25 @@ The weight given to each feature varies from firm to firm and over time. For exa
    | B | 50% debt, 30% preference, 20% equity | ₹3.20 |
    | C | 80% debt, 20% equity | ₹4.25 |
 
-   Leverage also adds **financial risk**, so it should be used only where the gain in EPS outweighs the extra risk.
+   *Table: Leverage raises EPS (but also risk)*
+2. **Cost of capital** – debt < preference < equity; beyond a point more debt raises WACC.
+3. **Cash-flow ability** – stable cash flows (utilities, FMCG) can carry more debt; volatile ones less.
+4. **Control** – promoters who want control prefer debt; too much debt gives lenders control through covenants (कर्जाच्या अटी).
+5. **Flexibility** – convertible or redeemable instruments and unused borrowing power.
+6. **Size of the company** – small firms rely on owners' funds; large firms get better terms.
+7. **Capital-market conditions** – equity in a buoyant market, debt when rates are low.
+8. **Other factors** – business risk, growth rate, tax rate, flotation costs (भांडवल उभारणी खर्च), legal rules (SEBI, RBI, lenders), asset structure, industry norms, credit rating, management attitude to risk.
 
-2. **Cost of capital.** Debt is cheaper than preference capital, which is cheaper than equity. Retained earnings are cheaper than a new issue (no flotation costs, no personal tax). But beyond a point, more debt raises the cost of both debt and equity, so the WACC falls and then rises. The mix should minimise the WACC.
+> **Example:** Reliance Industries used both levers in 2020. It raised money through a rights issue of about ₹53,000 crore and by selling minority stakes in Jio Platforms to global investors, and in June 2020 declared itself net-debt-free (RIL press release, June 2020). The aim was more flexibility and lower financial risk before its next phase of investment.
 
-3. **Cash-flow ability to service debt.** Stable, adequate cash flows (utilities, FMCG) can support more debt. Firms with volatile cash flows should borrow less. Cash-flow analysis (debt-service coverage) sets the safe limit.
+### Conclusion
+An appropriate capital structure balances return, risk, cost, control and flexibility. Because many determinants are qualitative, two similar firms may choose different mixes. The structure should be planned at the start, and each later financing decision should move the firm towards its target.
 
-4. **Control.** Promoters who want to retain control prefer debt or preference shares to fresh equity. Too much debt, however, may give lenders control through covenants or nominee directors.
-
-5. **Flexibility.** The structure should keep the option to raise funds later. Redeemable or convertible instruments and unused borrowing capacity help.
-
-6. **Size of the company.** Small firms have limited access to capital markets and rely on owners' funds and retained earnings. Large firms can raise debt and equity on better terms.
-
-7. **Marketability and capital-market conditions.** Investor appetite for equity or debt at the time of the issue: in a buoyant equity market, equity; when interest rates are low, debt.
-
-8. **Other factors:**
-   - nature and stability of the business (business risk);
-   - growth rate;
-   - **tax rate** (a higher rate makes debt more attractive);
-   - **flotation costs**;
-   - legal and regulatory requirements (SEBI, RBI norms, lenders' covenants);
-   - asset structure (tangible assets support secured debt);
-   - industry norms;
-   - credit rating;
-   - management's attitude to risk;
-   - period and purpose of the finance.
-
-Because these factors are qualitative and partly psychological, two similar firms may choose different structures.
-
-**Conclusion.** The ideal capital structure balances **return (leverage), risk (solvency), cost, control and flexibility**. It should be planned at promotion, and every later financing decision should move the firm towards its target structure.
+> **मराठीत समजून घ्या:** भांडवल रचना म्हणजे कंपनीने आपला दीर्घकालीन पैसा कोणत्या प्रमाणात स्वतःच्या भांडवलातून (शेअर्स, राखीव नफा) आणि किती कर्जातून (डिबेंचर, कर्ज) आणला आहे.
+> चांगल्या रचनेची वैशिष्ट्ये: नफा वाढवणारी, कर्ज फेडता येईल इतपतच कर्ज, गरज पडल्यास बदल करता येईल अशी लवचिक, मालकांचे नियंत्रण टिकवणारी आणि साधी.
+> निर्धारक घटक: कर्जामुळे EPS किती वाढतो, भांडवलाचा खर्च, रोख प्रवाह किती स्थिर, नियंत्रण, कंपनीचा आकार, बाजाराची स्थिती, कराचा दर इत्यादी.
+> साधे उदाहरण: घर घेताना काही पैसा स्वतःचा आणि काही गृहकर्ज घेतो; पगार स्थिर असेल तर जास्त कर्ज झेपते, पण हप्ता पगारापेक्षा जास्त झाला तर घर जाण्याचा धोका.
+> **परीक्षेत लिहिताना:** (1) व्याख्या आणि optimum capital structure ची संकल्पना लिहा. (2) सहा वैशिष्ट्यांची आकृती आणि स्पष्टीकरण द्या. (3) निर्धारक घटक लिहताना IGNOU चा EPS तक्ता (₹1.25, ₹3.20, ₹4.25) जरूर द्या.
 
 Source: Block 3, Unit 10 – Capital Structure (10.2 Concept and Capital Structure Planning; 10.3 Features of an Appropriate Capital Structure; 10.4 Determinants of Capital Structure)
 
@@ -225,24 +234,37 @@ Source: Block 3, Unit 10 – Capital Structure (10.2 Concept and Capital Structu
 
 ## Q4. "Financial leverage is like a double-edged weapon; it can have both favourable as well as unfavourable impact on shareholders' earning." Explain by giving a suitable example.
 
-**Meaning.** **Financial leverage**, or **trading on equity**, is the use of **fixed-charge sources of funds** (debt, and preference capital) in the capital structure to increase the return to equity shareholders. The fixed charge (interest) must be paid whatever the level of EBIT. Changes in EBIT therefore cause **proportionately larger changes in EPS**.
+### Introduction
+**Financial leverage (वित्तीय उत्तोलन), or trading on equity, is the use of fixed-charge funds such as debt and preference capital to raise the return to equity shareholders.**
+Interest must be paid whatever the EBIT (व्याज व करपूर्व उत्पन्न). So a change in EBIT causes a bigger change in EPS (प्रति शेअर उत्पन्न) — upward in good times and downward in bad times.
 
-**Measures**
-- **Degree of financial leverage:** DFL = % change in EPS ÷ % change in EBIT = **EBIT ÷ (EBIT − I)**. With preference dividend: EBIT ÷ [EBIT − I − Dp/(1 − t)].
-- Debt ratio and debt–equity ratio; interest coverage = EBIT ÷ I.
+### Measures
 
-**Why it is "double-edged"**
-- **Favourable (positive) leverage:** when the **return on investment (ROI) > cost of debt**, the surplus earned on borrowed funds goes to the equity shareholders. EPS and ROE rise, helped further by the tax deductibility of interest.
-- **Unfavourable (negative) leverage:** when **ROI < cost of debt**, interest still has to be paid. The shortfall comes out of the shareholders' earnings, and EPS falls more sharply than in an unlevered firm.
-- **Neutral:** when ROI = cost of debt, leverage makes no difference.
-- **Risk:** leverage also magnifies the *variability* of EPS (financial risk). If EBIT falls below the interest charge, there is a loss and a risk of insolvency.
+> **DFL = % change in EPS ÷ % change in EBIT = EBIT ÷ (EBIT − I)**
+> With preference dividend: EBIT ÷ [EBIT − I − Dp/(1 − t)]
 
-**Illustration.** Two firms each need ₹10,00,000.
-- **Firm A (unlevered):** all equity, 1,00,000 shares of ₹10.
-- **Firm B (levered):** ₹5,00,000 equity (50,000 shares of ₹10) and ₹5,00,000 of 10% debentures. Interest = ₹50,000.
-- Tax rate 30%.
+Other measures: debt ratio, debt–equity ratio and interest coverage (= EBIT ÷ I).
 
-| Particulars | ROI 20%: Firm A | ROI 20%: Firm B | ROI 10%: Firm A | ROI 10%: Firm B | ROI 5%: Firm A | ROI 5%: Firm B |
+### Why it is "double-edged"
+
+```mermaid
+flowchart TD
+    L["Use of debt at fixed interest"] --> Q{"Compare ROI with cost of debt"}
+    Q -->|"ROI more than cost"| G["Favourable: EPS rises"]
+    Q -->|"ROI equal to cost"| N["Neutral: no effect"]
+    Q -->|"ROI less than cost"| B["Unfavourable: EPS falls fast"]
+```
+*Figure: The two edges of financial leverage (draw as a decision diagram)*
+
+- **Favourable leverage (अनुकूल उत्तोलन)** – ROI > cost of debt: the surplus on borrowed money goes to shareholders; tax saving on interest adds to it.
+- **Unfavourable leverage (प्रतिकूल उत्तोलन)** – ROI < cost of debt: interest still has to be paid, and the shortfall comes out of shareholders' earnings.
+- **Neutral** – ROI = cost of debt: no difference.
+- **Financial risk (वित्तीय जोखीम)** – leverage makes EPS more volatile; if EBIT falls below interest, there is a loss and a risk of insolvency (दिवाळखोरी).
+
+### Illustration
+Two firms each need ₹10,00,000. Firm A: all equity, 1,00,000 shares of ₹10. Firm B: ₹5,00,000 equity (50,000 shares of ₹10) + ₹5,00,000 of 10% debentures (interest ₹50,000). Tax 30%.
+
+| Particulars | ROI 20%: A | ROI 20%: B | ROI 10%: A | ROI 10%: B | ROI 5%: A | ROI 5%: B |
 |---|---|---|---|---|---|---|
 | EBIT (₹) | 2,00,000 | 2,00,000 | 1,00,000 | 1,00,000 | 50,000 | 50,000 |
 | Less: Interest | – | 50,000 | – | 50,000 | – | 50,000 |
@@ -250,28 +272,37 @@ Source: Block 3, Unit 10 – Capital Structure (10.2 Concept and Capital Structu
 | Less: Tax @ 30% | 60,000 | 45,000 | 30,000 | 15,000 | 15,000 | 0 |
 | EAT | 1,40,000 | 1,05,000 | 70,000 | 35,000 | 35,000 | 0 |
 | No. of shares | 1,00,000 | 50,000 | 1,00,000 | 50,000 | 1,00,000 | 50,000 |
-| **EPS (₹)** | **1.40** | **2.10** | **0.70** | **0.70** | **0.35** | **0.00** |
+| **EPS (₹)** | 1.40 | 2.10 | 0.70 | 0.70 | 0.35 | 0.00 |
 | ROE | 14% | 21% | 7% | 7% | 3.5% | 0% |
 
+*Table: EPS of unlevered Firm A and levered Firm B at three levels of ROI*
+
 **Interpretation**
-1. **ROI 20% > cost of debt 10% (favourable).** Firm B's EPS (₹2.10) is **50% higher** than Firm A's (₹1.40). Debt costs only 10% (7% after tax) but earns 20%, and the surplus goes to B's equity holders.
-2. **ROI 10% = cost of debt (neutral).** Both firms have EPS of ₹0.70, so leverage has no effect.
-3. **ROI 5% < cost of debt (unfavourable).** Firm B's EPS falls to **zero**, while Firm A still earns ₹0.35. The whole EBIT is used to pay interest. If EBIT fell any further, Firm B would make a **loss**, and could default.
-4. **Magnified variability.** When EBIT falls 50% (₹2,00,000 to ₹1,00,000):
-   - Firm A's EPS falls 50% (₹1.40 to ₹0.70);
-   - Firm B's EPS falls **66.7%** (₹2.10 to ₹0.70).
+1. **ROI 20% > 10% (favourable)** – B's EPS ₹2.10 is 50% higher than A's ₹1.40. Debt costs 10% (7% after tax) but earns 20%.
+2. **ROI 10% = cost of debt (neutral)** – both EPS ₹0.70.
+3. **ROI 5% < 10% (unfavourable)** – B's EPS falls to zero while A still earns ₹0.35. Any further fall means a loss for B.
+4. **Magnified variability** – when EBIT falls 50% (₹2,00,000 → ₹1,00,000), A's EPS falls 50% but B's falls 66.7% (₹2.10 → ₹0.70). B's DFL at EBIT ₹2,00,000 = 2,00,000 ÷ 1,50,000 = 1.33, and 50% × 1.33 = 66.7%. At EBIT ₹1,00,000, DFL = 1,00,000 ÷ 50,000 = 2.0.
 
-   DFL of Firm B at EBIT ₹2,00,000 = 2,00,000 ÷ 1,50,000 = **1.33**, and 50% × 1.33 = 66.7%. At EBIT ₹1,00,000, DFL = 1,00,000 ÷ 50,000 = **2.0**. The nearer EBIT is to the interest charge, the greater the leverage and the risk.
+The IGNOU illustration makes the same point: with ₹2 lakh capital and EBIT ₹50,000 (25% return), EPS rises from ₹1.25 (all equity) to ₹4.25 (80% debt at 10%).
 
-(The IGNOU illustration makes the same point. With ₹2 lakh capital and EBIT of ₹50,000 (25% return), EPS rises from ₹1.25 with all equity to ₹4.25 with 80% debt at 10%.)
+**Final answer:** leverage raised B's EPS from ₹1.40 to ₹2.10 when ROI was 20%, but cut it to ₹0.00 (against A's ₹0.35) when ROI was 5% — the two edges of the sword.
 
-**Lessons for the finance manager**
-- Use debt only when the expected ROI is **comfortably and stably above the cost of debt**, and cash flows can service interest and repayment.
-- Firms with stable earnings (utilities, FMCG) can use more leverage. Cyclical firms (steel, autos, airlines) should be cautious.
-- Combine financial leverage with operating leverage carefully. **Combined leverage = DOL × DFL** measures total risk.
-- Use EBIT–EPS analysis and the **indifference point** to choose between financing plans.
+### Lessons for the finance manager
+- Borrow only when expected ROI is comfortably and steadily above the cost of debt.
+- Stable firms (utilities, FMCG) can use more leverage; cyclical firms (steel, autos, airlines) should be careful.
+- Combined leverage = DOL × DFL measures total risk; use EBIT–EPS analysis and the indifference point to choose plans.
 
-**Conclusion.** Financial leverage is like a double-edged sword. In good times (ROI > cost of debt) it raises EPS and shareholders' returns. In bad times (ROI < cost of debt) it reduces EPS faster, and can wipe it out, raising the risk of insolvency. Prudent use, within the firm's debt capacity, is the key.
+> **Example:** IL&FS, a large infrastructure financier, had built up debt of over ₹90,000 crore when it began defaulting in September 2018. Its earnings could not cover interest, and the government took over its board (MCA/NCLT orders, 2018). High leverage that once boosted returns became the cause of collapse.
+
+### Conclusion
+Financial leverage is truly a double-edged sword. When ROI exceeds the cost of debt it lifts EPS and returns; when ROI falls below it, EPS drops faster and can be wiped out. Prudent use within the firm's debt capacity is the key.
+
+> **मराठीत समजून घ्या:** वित्तीय उत्तोलन म्हणजे ठराविक व्याजाचे कर्ज घेऊन भागधारकांचा नफा वाढवण्याचा प्रयत्न. कर्जावर 10% व्याज आणि त्या पैशावर 20% कमाई झाली, तर जास्तीचा 10% भागधारकांना मिळतो – ही अनुकूल बाजू.
+> पण कमाई फक्त 5% झाली तरी व्याज 10% भरावेच लागते; तो तोटा भागधारकांच्या वाट्यातून जातो – ही प्रतिकूल बाजू. म्हणून याला दुधारी तलवार म्हणतात.
+> तक्त्याचे टप्पे: प्रथम EBIT मधून व्याज वजा करून EBT काढले, त्यावर 30% कर वजा करून EAT काढले, आणि EAT ला शेअर्सच्या संख्येने भागून EPS काढला. A कडे 1,00,000 शेअर्स, B कडे फक्त 50,000 (कारण अर्धा पैसा कर्जाचा), म्हणून चांगल्या काळात B चा EPS जास्त (₹2.10) आणि वाईट काळात शून्य.
+> DFL = EBIT ÷ (EBIT − व्याज) हे सांगते की EBIT 1% बदलल्यास EPS किती टक्के बदलेल; EBIT व्याजाच्या जवळ आले की DFL आणि धोका दोन्ही वाढतात.
+> साधे उदाहरण: शेतकऱ्याने कर्ज काढून ट्रॅक्टर घेतला; पीक चांगले आले तर फायदा दुप्पट, पण दुष्काळात हप्ता भरणे कठीण.
+> **परीक्षेत लिहिताना:** (1) व्याख्या आणि DFL सूत्र बॉक्समध्ये लिहा. (2) A व B चा तीन परिस्थितींचा तक्ता नीट मांडा. (3) चार मुद्द्यांत अर्थ लावून "Final answer" ओळ आणि निष्कर्ष लिहा.
 
 Source: Block 3, Unit 11 – Leverage Analysis (11.2–11.4 Financial Leverage, Measures and Effects; 11.6 Combined Leverage); Unit 10 – Capital Structure (Illustration 10.1)
 
@@ -279,54 +310,65 @@ Source: Block 3, Unit 11 – Leverage Analysis (11.2–11.4 Financial Leverage, 
 
 ## Q5. What is 'Behavioural Finance'? Discuss some of the biases that influence investment decisions of investors.
 
-**Meaning.** Behavioural finance is the study of **how psychological factors (cognitive errors, emotions and social influences) affect the financial decisions of investors and practitioners, and through them the behaviour of markets**.
-- **Traditional finance** (mid-1950s onwards) assumes rational investors and efficient markets.
-- **Psychologists** (Kahneman and Tversky's **Prospect Theory**, 1979) showed that people often decide irrationally.
-- **Behavioural finance** combines psychology, sociology and finance to explain market **anomalies** such as bubbles, crashes, over- and under-reaction, and calendar effects, which standard theory cannot.
+### Introduction
+**Behavioural finance (वर्तनात्मक वित्त) studies how psychology — thinking errors, emotions and social pressure — affects the financial decisions of investors and, through them, market prices.**
+Traditional finance assumes that investors are rational and markets are efficient (कार्यक्षम बाजार). Psychologists Kahneman and Tversky (Prospect Theory, 1979) showed that real people often decide irrationally. Behavioural finance explains anomalies such as bubbles, crashes and over-reaction.
 
-**Definitions**
-- **Sewell:** "the study of the influence of psychology on the behaviour of financial practitioners and the subsequent effect on markets."
-- **Shefrin:** "the application of psychology to financial behaviour – the behaviour of investment practitioners."
-- **Olsen:** behavioural finance seeks to understand and predict the systematic financial-market implications of psychological decision processes.
-- **Belsky and Gilovich:** it combines psychology and economics to explain why and how people make seemingly irrational decisions when they save, invest, spend and borrow.
+### Definitions
+- **Sewell:** the study of the influence of psychology on the behaviour of financial practitioners and its effect on markets.
+- **Shefrin:** the application of psychology to financial behaviour.
+- **Belsky and Gilovich:** it combines psychology and economics to explain why people make seemingly irrational decisions when they save, invest, spend and borrow.
 
-It rests on two pillars: **cognitive psychology** (how people think) and **limits to arbitrage** (why mispricing can persist).
+It rests on two pillars: cognitive psychology (how people think) and limits to arbitrage (why mispricing can last).
 
-**Decision-making errors and biases (Units 14.9–14.10)**
+| Traditional finance | Behavioural finance |
+|---|---|
+| Investors are rational | Investors are "normal", with biases |
+| Markets are efficient | Markets can be wrong for long periods |
+| Prices reflect all information | Emotions and herding move prices |
 
-Biases may be:
-- **cognitive:**
-  - rigidity of view: representativeness, confirmation, conservatism;
-  - information processing: anchoring, mental accounting, framing;
-- **emotional:** loss aversion, over-optimism, overconfidence, self-attribution, self-control, home bias.
+*Table: Two views of the investor*
 
-The main biases that hinder rational investment decisions are:
+### Biases that influence investment decisions (Units 14.9–14.10)
 
-1. **Representativeness.** Judging by appearance or stereotype rather than statistical probability. *Example:* assuming a good company is always a good stock, and buying past winners at inflated prices.
-2. **Anchoring.** Fixing on an irrelevant or initial number, such as the purchase price or a past high, and adjusting too little to new information. *Example:* "I'll sell when it gets back to ₹500."
-3. **Overconfidence.** Overestimating one's own knowledge and forecasting ability. It leads to excessive trading, under-diversification, speculative bubbles and excess volatility. Studies find it is more common in men.
-4. **Loss aversion.** The pain of a loss is about twice the pleasure of an equal gain (Kahneman and Tversky). Investors hold losing stocks too long and sell winners too early (the **disposition effect**).
-5. **Regret aversion.** Avoiding decisions that may cause regret. Investors do not sell losers so they need not admit a mistake, or they follow the crowd so they will not feel alone if wrong.
-6. **Confirmation bias.** Seeking and accepting only information that supports existing beliefs, and ignoring contrary evidence. The remedy is a "dissenting voice of reason".
-7. **Hindsight bias.** "I knew it all along." Believing past events were predictable leads to overconfidence about predicting the future.
-8. **Herding.** Following the crowd on the assumption that others know better, out of social pressure. It causes unjustified rallies and sell-offs, and bubbles (dot-com, 2008).
-9. **Mental accounting.** Treating money differently according to its source or label (bonus, salary, "house money"). *Example:* keeping low-yield savings while paying high-interest debt.
-10. **Gambler's fallacy.** Believing that past random events change future probabilities. *Example:* "It has fallen for five days, so it must rise now."
-11. **Money illusion.** Thinking in nominal rather than real (inflation-adjusted) terms.
-12. **Experiential (recency or availability) bias.** Giving too much weight to recent or vivid events. *Example:* avoiding equities for years after a crash.
-13. **Familiarity (home) bias.** Preferring familiar companies, one's employer's shares, or domestic markets, which leads to poor diversification.
+```mermaid
+flowchart TD
+    B["Investor biases"] --> C["Cognitive - thinking errors"]
+    B --> E["Emotional - feelings"]
+    C --> C1["Representativeness, anchoring, confirmation"]
+    C --> C2["Mental accounting, framing, hindsight"]
+    E --> E1["Overconfidence, loss aversion, regret"]
+    E --> E2["Herding, home bias, status quo"]
+```
+*Figure: Two families of biases (draw as a tree)*
+
+1. **Representativeness (प्रातिनिधिकतेचा पूर्वग्रह)** – judging by appearance or stereotype; "a good company is always a good stock."
+2. **Anchoring (पहिल्या आकड्याला चिकटून राहणे)** – fixing on the purchase price or a past high: "I'll sell when it returns to ₹500."
+3. **Overconfidence (अतिआत्मविश्वास)** – overrating one's own skill; leads to excessive trading and poor diversification.
+4. **Loss aversion (तोटा टाळण्याची प्रवृत्ती)** – a loss hurts about twice as much as an equal gain pleases. Investors hold losers too long and sell winners too early (disposition effect).
+5. **Regret aversion (पश्चात्ताप टाळणे)** – avoiding decisions that may cause regret; not selling losers so as not to admit a mistake.
+6. **Confirmation bias** – seeking only information that supports one's view.
+7. **Hindsight bias** – "I knew it all along", which feeds overconfidence.
+8. **Herding (कळपवृत्ती)** – following the crowd; causes bubbles (dot-com, 2008).
+9. **Mental accounting (मनातील वेगवेगळे हिशोब)** – treating money differently by its source, e.g., keeping low-yield savings while paying costly loan interest.
+10. **Gambler's fallacy** – "It fell five days, so it must rise now."
+11. **Money illusion** – thinking in nominal, not inflation-adjusted, terms.
+12. **Recency or availability bias** – too much weight on recent events; avoiding shares for years after a crash.
+13. **Familiarity or home bias** – preferring known or domestic companies.
 14. **Framing, self-attribution and status-quo bias** also distort choices.
 
-**How to overcome them:**
-- follow a written investment plan and asset allocation;
-- diversify;
-- set stop-loss and target levels;
-- focus on facts and fundamentals rather than price noise;
-- admit and learn from mistakes;
-- avoid trading on emotion;
-- keep a long investment horizon.
+**How to overcome them:** follow a written plan and asset allocation, diversify, set stop-loss levels, focus on fundamentals, admit mistakes, avoid emotional trading and keep a long horizon.
 
-**Conclusion.** Behavioural finance shows that investors are "normal" rather than fully rational. Recognising one's own biases is the first step to better, more disciplined investment decisions, and it helps explain market anomalies that traditional finance cannot.
+> **Data point:** A SEBI study (September 2024) found that about 93% of over one crore individual traders in equity futures and options made losses between FY22 and FY24, with total losses of about ₹1.8 lakh crore (SEBI, 2024). Overconfidence and the gambler's fallacy help explain why so many keep trading despite losses.
+
+### Conclusion
+Behavioural finance shows that investors are normal people, not perfect calculating machines. Recognising one's own biases is the first step towards disciplined investing. It also explains market anomalies that traditional finance cannot.
+
+> **मराठीत समजून घ्या:** वर्तनात्मक वित्त सांगते की गुंतवणूकदार नेहमी तर्कशुद्ध निर्णय घेत नाहीत; भीती, लोभ, अतिआत्मविश्वास आणि इतरांचे अनुकरण यांचा परिणाम होतो.
+> महत्त्वाचे पूर्वग्रह: अतिआत्मविश्वास (मलाच सगळे कळते), तोटा टाळणे (तोट्यातील शेअर विकायला मन धजत नाही), कळपवृत्ती (सगळे घेतात म्हणून मीही घेतो), खरेदी किमतीला चिकटून राहणे, आणि "पाच दिवस पडला, आता वाढेलच" असा जुगारी विचार.
+> उपाय: लेखी योजना, विविधीकरण, stop-loss आणि दीर्घकालीन दृष्टी.
+> साधे उदाहरण: गावात सगळे एकाच पिकाचा भाव चढला म्हणून तेच पीक लावतात; पुढच्या वर्षी उत्पादन वाढून भाव कोसळतो – ही कळपवृत्ती.
+> **परीक्षेत लिहिताना:** (1) व्याख्या, Kahneman–Tversky आणि दोन-स्तंभांचा तुलनात्मक तक्ता द्या. (2) cognitive/emotional आकृती काढून 10–14 पूर्वग्रह प्रत्येकी उदाहरणासह लिहा. (3) उपाय आणि निष्कर्ष लिहा.
 
 Source: Block 5, Unit 14 – Behavioural Finance (14.1 Introduction and Definitions; 14.2 Scope; 14.3 Characteristics; 14.4–14.6 Standard vs Behavioural Finance; 14.9 Decision-making Errors and Biases; 14.10 Heuristics and Biases)
 
@@ -334,98 +376,81 @@ Source: Block 5, Unit 14 – Behavioural Finance (14.1 Introduction and Definiti
 
 ## Q6. What is meant by 'Valuation of a firm'? Discuss different approaches of business valuation.
 
-**Meaning of valuation.** Valuation is the process of estimating the **economic worth (intrinsic value)** of an asset, a security or a whole business. The basic principle is that **the value of an asset equals the present value of the cash flows it is expected to generate**, discounted at a rate that reflects their risk:
+### Introduction
+**Valuation (मूल्यांकन) is the process of estimating the economic worth, or intrinsic value (आंतरिक मूल्य), of an asset, a security or a whole business.**
+The basic rule: the value of an asset equals the present value (वर्तमान मूल्य) of the cash flows it is expected to generate, discounted at a rate that reflects their risk.
 
-V₀ = CF₁/(1 + r) + CF₂/(1 + r)² + … + CFₙ/(1 + r)ⁿ
+> **V₀ = CF₁/(1 + r) + CF₂/(1 + r)² + … + CFₙ/(1 + r)ⁿ**
 
-**Valuation of a firm** means estimating the value of the entire business:
-- **enterprise value** = value of equity + debt − cash; or
-- **equity value**, the value that belongs to shareholders.
+### Valuation of a firm
+- It means estimating the value of the entire business: **enterprise value** (= equity + debt − cash) or **equity value** (the shareholders' part).
+- There is no single "correct" value; it depends on purpose and circumstances. A good valuation is fair, transparent, unbiased, realistic, done by a multidisciplinary team and backed by a full report.
 
-It is based on the firm's earning power, assets and market comparables. There is no single "correct" value. Each valuation depends on its purpose and circumstances, and should be:
-- fair and reasonable;
-- transparent;
-- unbiased;
-- realistic;
-- able to withstand critical scrutiny;
-- prepared by a multidisciplinary team;
-- supported by a thorough report.
+### Need for valuation
+1. **Investment decisions** – buy only if intrinsic value ≥ market price.
+2. **Market prices are unreliable** – they swing with sentiment, and many firms are unlisted.
+3. **Mergers and takeovers** – fixing the price and the swap (exchange) ratio (शेअर अदलाबदल गुणोत्तर).
+4. **Raising capital** – IPO pricing, private placements, start-up funding.
+5. **Legal needs** – buy-backs, preferential allotment, FEMA pricing, income-tax fair market value, IBC liquidation value.
+6. **Others** – minority protection, lending against shares, Ind AS fair-value reporting, disputes.
 
-**Need for valuation**
-1. **Investment decisions.** Investors buy a security only if its **intrinsic value ≥ market price**. They compare the expected return with the required return.
-2. **Market prices are unreliable guides.** Stock-exchange prices change daily with demand and supply, and with sentiment from investors all over the world. Many companies and assets are **unlisted** and have no market price at all.
-3. **Mergers, acquisitions, demergers and takeovers:** fixing the purchase consideration and the **swap (exchange) ratio**.
-4. **Raising capital:** pricing IPOs and private placements, ESOPs, and valuing a start-up for venture capital.
-5. **Legal and regulatory requirements:**
-   - buy-backs;
-   - preferential allotment;
-   - FEMA pricing for share transfers between residents and non-residents;
-   - income-tax (fair market value);
-   - insolvency (fair value and liquidation value under the IBC);
-   - stamp duty and wealth or estate matters.
-6. **Protection of minority shareholders:** fair value in squeeze-outs, mergers and sell-offs.
-7. **Lending and collateral:** banks value assets and shares that are pledged.
-8. **Financial reporting:** fair-value accounting (Ind AS), impairment testing, purchase-price allocation.
-9. **Internal management:** measuring value creation (value-based management, EVA), strategic planning, divestment decisions.
-10. **Disputes and litigation:** partnership dissolution, family settlements, damages.
-
-**Different expressions of value (Unit 4.4)**
+### Different expressions of value (Unit 4.4)
 
 | Concept | Meaning |
 |---|---|
-| **Fair market value** | The price at which a willing buyer and a willing seller would exchange, both informed and under no compulsion |
-| **Book value** | Net worth per the balance sheet: total assets − total liabilities, at historical cost |
-| **Intrinsic value** | PV of expected future earnings or cash flows at the required rate of return: the "true" economic worth |
-| **Replacement value** | Current cost of acquiring an equivalent new asset (differs from reproduction cost) |
-| **Liquidation value** | Net amount realised if the firm is closed and its assets sold piecemeal (orderly or forced) |
-| **Going-concern value** | Value of the business as an operating whole. If it is below liquidation value, the firm is "worth more dead than alive". |
+| Fair market value (रास्त बाजारमूल्य) | Price between a willing, informed buyer and seller, neither under pressure |
+| Book value (पुस्तकी मूल्य) | Total assets − total liabilities, at historical cost |
+| Intrinsic value | PV of expected future earnings or cash flows |
+| Replacement value | Cost of buying an equivalent new asset today |
+| Liquidation value (परिसमापन मूल्य) | Net amount if the firm is closed and assets sold piecemeal |
+| Going-concern value | Value as a running business; if below liquidation value, the firm is "worth more dead than alive" |
 
-**Business valuation approaches (Unit 4.5)**
+*Table: Six expressions of value*
 
-**1. Income approach.** Value is the **present value of future benefits**.
-- **(a) Earnings capitalisation method.**
-  - How it works: sustainable (normalised) earnings are divided by a **capitalisation rate** (discount rate − sustainable growth rate): Value = Earnings ÷ (k − g).
-  - When to use: if current operations represent the future (a stable, mature business).
-  - Example: maintainable profit of ₹50 lakh, k = 15%, g = 5% gives Value = 50 ÷ 0.10 = ₹500 lakh.
-- **(b) Discounted cash flow (DCF) method.**
-  - How it works: forecast **free cash flows** after operating expenses, taxes, and investment in working capital and capital expenditure. Discount them at the cost of capital (WACC for the firm; cost of equity for equity), and add a **terminal value**.
-  - When to use: if future returns will differ from current operations (growth firms, start-ups, turnarounds).
-  - Example: what deposit at 8% will allow withdrawals of ₹5,000 in 3 years and ₹7,000 in 6 years? PV = 5,000 × 0.794 + 7,000 × 0.630 = ₹8,380.
-- The **dividend discount model** (e.g., Gordon: P₀ = D₁ ÷ (k − g)) is a related form for equity shares.
-- **Merits:** theoretically sound; uses time value and risk; values the future.
-- **Limitations:** very sensitive to forecasts, the discount rate and the terminal value.
+### Business valuation approaches (Unit 4.5)
 
-**2. Market approach (relative valuation).**
-- Based on the **principle of substitution**: the firm is valued by comparison with similar listed companies or recent transactions, using **multiples**:
-  - **P/E** (price ÷ earnings);
-  - **P/BV** (price ÷ book value);
-  - **EV/EBITDA**;
-  - EV/Sales;
-  - industry-specific multiples (EV per subscriber, per tonne of capacity).
-- *Example:* if comparable firms trade at 20 times earnings and the target earns ₹10 crore, its value ≈ ₹200 crore, adjusted for size, growth and risk.
-- **Used for:** listed-company comparisons, IPO pricing, closely held firms and real estate.
-- **Merits:** simple; reflects current market sentiment.
-- **Limitations:** truly comparable firms are hard to find; it imports market mispricing.
+```mermaid
+flowchart TD
+    V["Business valuation approaches"] --> I["Income approach"]
+    V --> M["Market approach"]
+    V --> A["Asset approach"]
+    I --> I1["Earnings capitalisation"]
+    I --> I2["Discounted cash flow"]
+    M --> M1["P/E, P/BV, EV/EBITDA multiples"]
+    A --> A1["Net asset value: book, replacement, liquidation"]
+```
+*Figure: Three approaches to valuing a business (draw as a tree)*
 
-**3. Asset approach (cost or net asset value approach).**
-- Also based on substitution: a buyer will not pay more than the cost of an equivalent substitute.
-- **Net Asset Value (NAV)** = fair (market or replacement) value of all assets − all liabilities. NAV per share = NAV ÷ number of shares.
-- Variants: **book value**, **replacement value** and **liquidation value**.
-- **Suitable for:**
-  - asset-heavy businesses (real estate, investment and holding companies, shipping);
-  - loss-making firms;
-  - liquidation.
-- **Limitations:** ignores earning power and intangibles such as goodwill and brand. There is subjectivity in choosing and valuing assets.
+**1. Income approach** – value = present value of future benefits.
+- **(a) Earnings capitalisation** – Value = sustainable earnings ÷ (k − g). For stable, mature firms. *Example:* profit ₹50 lakh, k = 15%, g = 5% → Value = 50 ÷ 0.10 = ₹500 lakh.
+- **(b) Discounted cash flow (सवलतीकृत रोख प्रवाह)** – forecast free cash flows, discount at WACC (or cost of equity), add a terminal value. For growth firms and turnarounds. *Example:* PV of ₹5,000 after 3 years and ₹7,000 after 6 years at 8% = 5,000 × 0.794 + 7,000 × 0.630 = ₹8,380.
+- The Gordon dividend model P₀ = D₁ ÷ (k − g) is a related form.
+- Merits: sound in theory. Limits: very sensitive to forecasts and the discount rate.
+
+**2. Market approach (relative valuation)** – based on substitution: compare with similar listed firms or deals using multiples (गुणक) such as P/E, P/BV, EV/EBITDA, EV/Sales. *Example:* peers at 20 times earnings and target profit ₹10 crore → value about ₹200 crore, adjusted for size, growth and risk. Simple, but true peers are hard to find.
+
+**3. Asset approach** – Net Asset Value (निव्वळ मालमत्ता मूल्य) = fair value of all assets − all liabilities; NAV per share = NAV ÷ number of shares. Variants: book, replacement and liquidation value. Suits asset-heavy, holding or loss-making firms; ignores earning power and goodwill.
 
 | Approach | Basis | Best suited to |
 |---|---|---|
 | Income | PV of future earnings or cash flows | Going concerns with predictable cash flows |
-| Market | Multiples of comparable firms or transactions | Firms with good listed peers |
-| Asset | Fair value of net assets | Asset-intensive, holding or liquidating firms |
+| Market | Multiples of comparable firms | Firms with good listed peers |
+| Asset | Fair value of net assets | Asset-heavy, holding or liquidating firms |
 
-In practice valuers often use **more than one approach** and take a weighted average or a range (e.g., in merger swap ratios).
+*Table: Which approach when*
 
-**Conclusion.** Valuation turns expected future benefits into a present worth. It is needed whenever ownership changes hands, capital is raised, or investment and regulatory decisions are made. The income, market and asset approaches look at the firm from different angles, and a sound valuation reconciles them.
+In practice valuers use more than one approach and take a weighted average or a range.
+
+> **Example:** In 2018 Walmart bought about 77% of Flipkart for about US$16 billion, valuing the loss-making company at roughly US$21 billion (Walmart press release, May 2018). An asset or earnings approach could never justify this; the price rested on expected future cash flows and market multiples of e-commerce peers.
+
+### Conclusion
+Valuation converts expected future benefits into a present worth. It is needed whenever ownership changes, capital is raised or regulators demand it. The income, market and asset approaches see the firm from different angles, and a sound valuation reconciles them.
+
+> **मराठीत समजून घ्या:** कंपनीचे मूल्यांकन म्हणजे "ही संपूर्ण कंपनी आज किती रुपयांची आहे?" याचा अंदाज. मूळ नियम: भविष्यात मिळणाऱ्या पैशाचे आजचे मूल्य म्हणजे किंमत.
+> तीन पद्धती: (1) उत्पन्न पद्धत – भविष्यातील नफा/रोख प्रवाह आजच्या मूल्यात आणणे (DCF). (2) बाजार पद्धत – तशाच इतर कंपन्या किती P/E ला विकल्या जातात त्यावरून तुलना. (3) मालमत्ता पद्धत – सर्व मालमत्ता वजा सर्व देणी.
+> गरज: गुंतवणूक, विलीनीकरण, IPO किंमत, कर व कायदेशीर कारणे.
+> साधे उदाहरण: दुकान विकताना तीन प्रकारे किंमत ठरवता येते – वर्षाला किती नफा होतो (उत्पन्न), शेजारची तशीच दुकाने किती ला विकली (बाजार), आणि आतील माल-फर्निचर किती किमतीचे (मालमत्ता).
+> **परीक्षेत लिहिताना:** (1) व्याख्या आणि V₀ सूत्र लिहा. (2) गरजेचे मुद्दे आणि value च्या सहा संकल्पनांचा तक्ता द्या. (3) तीन पद्धती आकृतीसह, प्रत्येकीचे उदाहरण (₹500 लाख, ₹8,380, ₹200 कोटी) लिहा.
 
 Source: Block 1, Unit 4 – Valuation of Securities (4.2 Genesis of Valuation; 4.3 Need for Valuation; 4.4 Various Expressions of Value; 4.5 Business Valuation Approaches – Income, Market, Asset; 4.8 General Valuation Framework)
 
@@ -433,75 +458,86 @@ Source: Block 1, Unit 4 – Valuation of Securities (4.2 Genesis of Valuation; 4
 
 ## Q7. What is meant by 'Relevance of Dividend'? Discuss any two theories of relevance of dividend.
 
-**Relevance vs irrelevance.** Theories of dividend fall into two groups:
-- **relevance theories** (Traditional, Walter, Gordon): dividend policy affects the value of the firm;
-- **irrelevance theory** (Modigliani–Miller): it does not.
+### Introduction
+**Relevance of dividend means that the dividend (लाभांश) a company pays affects its share price and so the wealth of its shareholders.**
+If dividends are relevant, the best dividend policy is the one that maximises share price. Theories fall into two groups:
 
-"Relevance of dividend" means that **the market price of the share, and so shareholders' wealth, changes with the dividend payout**. The optimal policy is then the one that maximises share price.
+```mermaid
+flowchart TD
+    T["Dividend theories"] --> R["Relevance: dividend affects value"]
+    T --> IR["Irrelevance: dividend does not matter"]
+    R --> R1["Traditional - Graham and Dodd"]
+    R --> R2["Walter's model"]
+    R --> R3["Gordon's model"]
+    IR --> IR1["Modigliani-Miller 1961"]
+```
+*Figure: Family tree of dividend theories*
 
-### Traditional theory (Graham and Dodd)
-"The stock market is overwhelmingly in favour of liberal dividends as against niggardly dividends." Investors value current dividends more than uncertain future capital gains, so higher payout means a higher share price.
+### Traditional theory (Graham and Dodd) – brief
+"The stock market is overwhelmingly in favour of liberal dividends." Investors value current dividends more than uncertain future gains.
 
-**P = m (D + E/3)**, where P = market price, D = DPS, E = EPS and m = multiplier.
+> **P = m (D + E/3)** — P = price, D = DPS, E = EPS, m = multiplier
 
-Since E = D + R (retained earnings per share), P = m(4D/3 + R/3). Dividends carry **four times** the weight of retained earnings.
+*Example:* m = 10, E = ₹12. If D = ₹8, P = 10 × (8 + 4) = ₹120; if D = ₹4, P = 10 × (4 + 4) = ₹80. Limitation: the weights are subjective.
 
-*Example:* m = 10, E = ₹12.
-- D = ₹8: P = 10 × (8 + 4) = ₹120.
-- D = ₹4: P = 10 × (4 + 4) = ₹80.
+### Theory 1: Walter's Model (James E. Walter)
+The choice between dividend and retention (नफा राखून ठेवणे) depends on the firm's return on investment (r) compared with its cost of capital (k).
 
-**Limitation:** the weights are subjective and not derived objectively.
+**Assumptions:** only retained earnings finance investment; r and k constant; earnings either fully paid or reinvested; EPS and DPS constant; infinite life.
 
-### Walter's Model (James E. Walter)
-The choice between dividend and retention depends on the firm's **return on investment (r)** compared with its **cost of capital (k)**.
-
-**Assumptions**
-- Investment is financed only from retained earnings; there is no external finance.
-- r and k are constant.
-- Earnings are either fully distributed or reinvested.
-- EPS and DPS are constant.
-- The firm has an infinite life.
-
-**Formula**
-
-P = [D + (E − D) r/k] ÷ k
+> **P = [D + (E − D) × r/k] ÷ k**
 
 **Example (IGNOU Illustration 12.2):** E = ₹5, D = ₹3, r = 15%, k = 10%.
-P = [3 + 2 × (0.15/0.10)] ÷ 0.10 = (3 + 3) ÷ 0.10 = **₹60**.
-At D = ₹5, P = ₹50. At D = 0, P = 5 × 1.5 ÷ 0.10 = **₹75**.
-So for a growth firm, retention increases value.
+
+| Payout | Working | Price |
+|---|---|---|
+| D = ₹0 | [0 + 5 × 1.5] ÷ 0.10 | ₹75 |
+| D = ₹3 | [3 + 2 × 1.5] ÷ 0.10 = 6 ÷ 0.10 | ₹60 |
+| D = ₹5 | [5 + 0] ÷ 0.10 | ₹50 |
+
+*Table: For a growth firm (r > k), lower payout gives a higher price*
 
 | Firm | Condition | Optimum payout |
 |---|---|---|
-| Growth | r > k | 0% (retain all) |
+| Growth (वाढणारी) | r > k | 0% – retain all |
 | Normal | r = k | Irrelevant |
-| Declining | r < k | 100% |
+| Declining (घटणारी) | r < k | 100% |
 
-**Criticism:** the model assumes no external financing and constant r and k, and it ignores risk.
+*Table: Walter's rule*
 
-### Gordon's Model (Myron Gordon, dividend capitalisation model)
-The value of a share equals the present value of an infinite stream of growing dividends.
+**Criticism:** no external finance, constant r and k, risk ignored.
 
-**Assumptions**
-- The firm is all-equity.
-- Only retained earnings finance growth.
-- r and k are constant, and k > g.
-- The retention ratio b is constant.
-- Growth g = br.
-- There are no taxes, and the firm is perpetual.
+### Theory 2: Gordon's Model (Myron Gordon)
+The share's value equals the present value of an infinite stream of growing dividends.
 
-**Formula**
+**Assumptions:** all-equity firm; only retained earnings finance growth; r and k constant with k > g; retention ratio (नफा राखण्याचे प्रमाण) b constant; g = br; no taxes; perpetual life.
 
-P₀ = E₁(1 − b) ÷ (k − br)
+> **P₀ = E₁(1 − b) ÷ (k − br)**
 
-**Example (IGNOU Table 12.2):** EPS = ₹12, k = 12%, payout 30% (b = 0.7).
-- Growth firm, r = 16%: g = 0.7 × 0.16 = 0.112. P = 12 × 0.3 ÷ (0.12 − 0.112) = 3.6 ÷ 0.008 = **₹450**.
-- Normal firm, r = 12%: g = 0.084. P = 3.6 ÷ 0.036 = **₹100** (the same at every payout).
-- Declining firm, r = 9%: g = 0.063. P = 3.6 ÷ 0.057 = **₹63**. At 90% payout the price rises to ₹97.
+**Example (IGNOU Table 12.2):** EPS ₹12, k = 12%, payout 30% (b = 0.7), so D = ₹3.60.
 
-The conclusions are the same as Walter's. Gordon adds the **"bird-in-hand" argument**: uncertainty grows with time, so investors discount distant dividends at a higher rate and prefer current dividends. On this argument, dividends matter even when r = k.
+| Firm | r | g = b × r | Price |
+|---|---|---|---|
+| Growth | 16% | 0.112 | 3.6 ÷ 0.008 = ₹450 |
+| Normal | 12% | 0.084 | 3.6 ÷ 0.036 = ₹100 (same at every payout) |
+| Declining | 9% | 0.063 | 3.6 ÷ 0.057 = ₹63 (rises to ₹97 at 90% payout) |
 
-**Note on irrelevance.** Modigliani and Miller (1961) argue that, in perfect capital markets with no taxes or flotation costs, dividend policy does not affect value: a dividend is offset exactly by a fall in the ex-dividend price. Real-world imperfections (taxes, flotation costs, information content and clientele effects) are why the relevance theories remain important in practice.
+*Table: Gordon model results*
+
+Gordon reaches the same conclusions as Walter and adds the **bird-in-hand argument (हातातला एक पक्षी)**: uncertainty grows with time, so investors discount distant dividends more and prefer present dividends. On this view, dividends matter even when r = k.
+
+**Note on irrelevance:** Modigliani and Miller (1961) argue that in perfect markets with no taxes or flotation costs, dividend policy does not change value. Real-world imperfections — taxes, flotation costs, information content and clientele effects — keep the relevance theories useful.
+
+> **Example:** Since 1 April 2020, India abolished the dividend distribution tax and taxes dividends in the hands of shareholders at their slab rates (Finance Act, 2020). High-income investors may now prefer buy-backs or growth to cash dividends — a clientele effect that MM's "no taxes" assumption ignores. Berkshire Hathaway, a classic "growth firm" in Walter's sense, has paid no regular dividend for decades.
+
+### Conclusion
+Relevance theories say that dividend policy changes share value. Walter and Gordon both link the best payout to r and k: retain when r > k, distribute when r < k. Gordon's bird-in-hand argument adds that investors value present dividends more, while MM shows when dividends would not matter.
+
+> **मराठीत समजून घ्या:** लाभांशाची प्रासंगिकता म्हणजे कंपनी किती लाभांश देते यावर शेअरची किंमत बदलते, असा विचार.
+> वॉल्टर: कंपनी स्वतः किती कमावते (r) आणि भागधारकांना किती परतावा हवा (k) याची तुलना करा. r जास्त असेल तर नफा कंपनीतच ठेवा (₹75), r कमी असेल तर सगळा वाटून टाका. सूत्रात आधी लाभांश D घेतला, मग राखलेला नफा (E − D) r/k ने गुणून त्याचे मूल्य जोडले आणि एकूण रक्कम k ने भागून किंमत काढली.
+> गॉर्डन: किंमत = पुढच्या वर्षीचा लाभांश ÷ (k − g), इथे g = b × r म्हणजे राखलेल्या नफ्यातून होणारी वाढ. वाढणाऱ्या कंपनीत ₹450, सामान्य ₹100, घटणाऱ्या कंपनीत ₹63. "हातातला एक पक्षी झाडावरच्या दोनपेक्षा चांगला" – म्हणून लोक आजचा लाभांश पसंत करतात.
+> साधे उदाहरण: शेतकऱ्याने नफा पुन्हा जास्त उत्पन्न देणाऱ्या जमिनीत गुंतवला तर पुढे जास्त मिळते; पण जमीन कमी उत्पन्न देत असेल तर पैसा घरच्यांना वाटणे चांगले.
+> **परीक्षेत लिहिताना:** (1) relevance ची व्याख्या आणि सिद्धांतांची आकृती द्या. (2) कोणतेही दोन (Walter व Gordon) – गृहितके, सूत्र बॉक्समध्ये, उदाहरण तक्त्यात लिहा. (3) r > k, r = k, r < k चा तक्ता आणि MM ची टीप देऊन निष्कर्ष लिहा.
 
 Source: Block 4, Unit 12 – Dividend Theories (12.1 Introduction; 12.2 Theories of Dividend; 12.3 Relevance Theories – Traditional, Walter's Model, Gordon's Model; 12.4 MM Irrelevance Theory); Unit 13 – Dividend Policies (13.1)
 
@@ -509,11 +545,23 @@ Source: Block 4, Unit 12 – Dividend Theories (12.1 Introduction; 12.2 Theories
 
 ## Q8. With the help of the following data, compute the Weighted Average Cost of Capital using book value weights (book value in ₹ million): Equity shares (₹100 each) 100 at 14% after-tax cost; 9% Cumulative Preference Shares 40 at 9%; 11% Debentures 160 at 7.7%; Retained Earnings 40 at 14%.
 
-**Concept.** The **weighted average cost of capital (WACC)** is the overall cost of all long-term funds. It is the average of the after-tax specific costs, weighted by each source's proportion in total capital:
+### Introduction
+**The weighted average cost of capital (भारित सरासरी भांडवल खर्च – WACC) is the overall cost of all long-term funds of a firm.**
+It is the average of the after-tax specific costs, each weighted by that source's share in total capital. It is the minimum return the firm must earn on its investments.
 
-**WACC (Kₒ) = Σ (wᵢ × kᵢ)**, where wᵢ = book value of the source ÷ total book value.
+> **WACC (Kₒ) = Σ (wᵢ × kᵢ)**, where wᵢ = book value of the source ÷ total book value
 
-**Calculation (₹ million, book-value weights)**
+### Solution road map
+
+```mermaid
+flowchart LR
+    A["Step 1: Total book value"] --> B["Step 2: Weight of each source"]
+    B --> C["Step 3: Weight x after-tax cost"]
+    C --> D["Step 4: Add up = WACC"]
+```
+*Figure: Four steps to compute WACC (write these steps as headings in the exam)*
+
+### Calculation (₹ million, book-value weights)
 
 | Source | Book value (₹ mn) | Weight (w) | After-tax cost (k) | Weighted cost (w × k) | Total cost (BV × k, ₹ mn) |
 |---|---|---|---|---|---|
@@ -521,19 +569,41 @@ Source: Block 4, Unit 12 – Dividend Theories (12.1 Introduction; 12.2 Theories
 | 9% Cumulative preference shares | 40 | 0.1176 | 9.0% | 1.059% | 3.60 |
 | 11% Debentures | 160 | 0.4706 | 7.7% | 3.624% | 12.32 |
 | Retained earnings | 40 | 0.1176 | 14.0% | 1.647% | 5.60 |
-| **Total** | **340** | **1.0000** | | **10.447%** | **35.52** |
+| **Total** | 340 | 1.0000 | | 10.447% | 35.52 |
 
-**WACC = 35.52 ÷ 340 = 0.10447, or about 10.45%**
+*Table: WACC working with book-value weights*
 
-**Checks**
-- Weights: 100/340 = 0.2941; 40/340 = 0.1176; 160/340 = 0.4706.
+**Final answer: WACC = 35.52 ÷ 340 = 0.10447, i.e. about 10.45%**
+
+### Checks
+- Weights: 100/340 = 0.2941; 40/340 = 0.1176; 160/340 = 0.4706; total = 1.0000.
 - The 7.7% after-tax cost of the 11% debentures implies a 30% tax rate: 11% × (1 − 0.30) = 7.7%.
-- Retained earnings carry the same cost as equity (14%), since they belong to equity shareholders (opportunity cost).
+- Retained earnings (राखीव नफा) carry the same cost as equity (14%), because they belong to equity shareholders (opportunity cost – संधी खर्च).
 - Preference dividend is not tax-deductible, so its cost stays at 9%.
 
-**Interpretation.** The company must earn at least **10.45%** on its investments to maintain its market value. This is the **hurdle (cut-off) rate** for capital budgeting. Debt is the cheapest source (7.7%) because interest is tax-deductible, and its large weight (47%) pulls the WACC well below the cost of equity (14%).
+### Interpretation
+- The company must earn at least 10.45% on new investments to keep its market value. This is the **hurdle or cut-off rate (किमान स्वीकार्य परतावा दर)** for capital budgeting.
+- Debt is the cheapest source (7.7%) because interest is tax-deductible. Its large weight (47%) pulls the WACC well below the cost of equity (14%).
 
-**Note.** Book-value weights are easy to compute and stable. **Market-value weights** are theoretically better, because they reflect current investor valuations, but they fluctuate.
+| Weights | Merit | Limitation |
+|---|---|---|
+| Book value (पुस्तकी मूल्य) | Easy to find, stable | Ignores current market prices |
+| Market value (बाजार मूल्य) | Reflects investors' current view; better in theory | Fluctuates daily |
+
+*Table: Book-value vs market-value weights*
+
+> **Data point:** The tax rate drives the cost of debt. Since September 2019, Indian companies can opt for a 22% base corporate tax rate (about 25.17% with surcharge and cess) under Section 115BAA of the Income-tax Act (Taxation Laws (Amendment) Act, 2019). At that rate, the same 11% debenture would cost about 11% × (1 − 0.2517) ≈ 8.2% after tax — slightly more than the 7.7% in this question.
+
+### Conclusion
+The WACC of the company is about 10.45%. Any project earning less than this would reduce shareholder wealth, so it should be rejected. The heavy use of cheap debt keeps the WACC low, but the firm must watch that more debt does not raise its financial risk.
+
+> **मराठीत समजून घ्या:** WACC म्हणजे कंपनीच्या सगळ्या पैशाचा सरासरी खर्च. पण साधी सरासरी नाही – ज्या स्रोतातून जास्त पैसा आला, त्याचे वजन जास्त.
+> पायरी 1: एकूण भांडवल काढले: 100 + 40 + 160 + 40 = ₹340 दशलक्ष.
+> पायरी 2: प्रत्येक स्रोताचे वजन = त्याची रक्कम ÷ 340. उदा. डिबेंचर 160 ÷ 340 = 0.4706 (म्हणजे 47% पैसा कर्जाचा).
+> पायरी 3: प्रत्येक वजन त्याच्या करोत्तर खर्चाने गुणले (उदा. 0.4706 × 7.7% = 3.624%). दुसरी सोपी पद्धत: रकमेला थेट खर्चाने गुणणे (160 × 7.7% = 12.32).
+> पायरी 4: सगळे गुणाकार बेरीज केले: 35.52 ÷ 340 = 10.45%. डिबेंचरचा खर्च कमी (7.7%) कारण व्याजावर कर वाचतो (11% × 0.70); राखीव नफा भागधारकांचाच असल्याने त्याचा खर्च शेअर्सइतकाच 14%.
+> साधे उदाहरण: घरासाठी काही पैसा 7% च्या कर्जातून आणि काही 14% परतावा देऊ शकणाऱ्या स्वतःच्या बचतीतून घेतला, तर एकूण खर्च दोघांच्या प्रमाणानुसार मधला येतो.
+> **परीक्षेत लिहिताना:** (1) सूत्र बॉक्समध्ये लिहून सहा स्तंभांचा तक्ता नीट काढा. (2) "Final answer: WACC = 10.45%" ठळक ओळीत लिहा. (3) 7.7% = 11% × (1 − 0.30) ही तपासणी आणि hurdle rate चा अर्थ थोडक्यात लिहा.
 
 Source: Block 2, Unit 5 – Cost of Capital (5.2 Cost of Capital; 5.6 Computing Specific Costs; 5.7 Weighted Cost of Capital – book value and market value weights)
 
