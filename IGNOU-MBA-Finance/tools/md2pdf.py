@@ -9,14 +9,14 @@ md=open(src).read()
 # print layout: vertical chains read better on A4
 md=md.replace("flowchart LR","flowchart TD")
 def _pie(m):
-    body=m.group(1); t=re.search(r'^\s*pie\s+title\s+(.+)$|^\s*title\s+(.+)$',body,re.M)
+    body=m.group(1); t=re.search(r'^[ \t]*pie[ \t]+title[ \t]+(.+)$|^[ \t]*title[ \t]+(.+)$',body,re.M)
     if not t: return m.group(0)
     title=(t.group(1) or t.group(2)).strip().strip('"')
     body=body[:t.start()]+("pie" if t.group(1) else "")+body[t.end():]
     return f"```mermaid{body}```\n\n**{title}**"
 md=re.sub(r"```mermaid(\s*pie[\s\S]*?)```",_pie,md)
 open(f"{w}/in.md","w").write(md)
-cfg={"theme":"dark","themeVariables":{"background":BG,"primaryColor":"#1f3a5f","primaryTextColor":"#ffffff","primaryBorderColor":"#5fa8ff","lineColor":"#9fb3c8","secondaryColor":"#2d2a4a","tertiaryColor":"#203030","fontSize":"18px","fontFamily":"Times New Roman, Liberation Serif, serif","pie1":"#5fa8ff","pie2":"#ffb454","pie3":"#7bd88f","pie4":"#ff6b8b","pie5":"#c792ea","pieTextColor":"#f2f4f8","pieLegendTextColor":"#f2f4f8","pieTitleTextColor":"#f2f4f8","cScale0":"#2563eb","cScaleLabel0":"#ffffff","cScale1":"#d97706","cScaleLabel1":"#ffffff","cScale2":"#059669","cScaleLabel2":"#ffffff","cScale3":"#db2777","cScaleLabel3":"#ffffff","cScale4":"#7c3aed","cScaleLabel4":"#ffffff","cScale5":"#0891b2","cScaleLabel5":"#ffffff","cScale6":"#dc2626","cScaleLabel6":"#ffffff","cScale7":"#65a30d","cScaleLabel7":"#ffffff","cScale8":"#c2410c","cScaleLabel8":"#ffffff","cScale9":"#4f46e5","cScaleLabel9":"#ffffff","cScale10":"#0d9488","cScaleLabel10":"#ffffff","cScale11":"#be185d","cScaleLabel11":"#ffffff"}}
+cfg={"themeCSS":".section-root text{fill:#ffffff !important}.section-root span{color:#ffffff !important}.section-root rect,.section-root circle,.section-root path,.section-root polygon{fill:#b45309 !important}","theme":"dark","themeVariables":{"background":BG,"primaryColor":"#1f3a5f","primaryTextColor":"#ffffff","primaryBorderColor":"#5fa8ff","lineColor":"#9fb3c8","secondaryColor":"#2d2a4a","tertiaryColor":"#203030","fontSize":"18px","fontFamily":"Times New Roman, Liberation Serif, serif","pie1":"#5fa8ff","pie2":"#ffb454","pie3":"#7bd88f","pie4":"#ff6b8b","pie5":"#c792ea","pieTextColor":"#f2f4f8","pieLegendTextColor":"#f2f4f8","pieTitleTextColor":"#f2f4f8","cScale0":"#2563eb","cScaleLabel0":"#ffffff","cScale1":"#d97706","cScaleLabel1":"#ffffff","cScale2":"#059669","cScaleLabel2":"#ffffff","cScale3":"#db2777","cScaleLabel3":"#ffffff","cScale4":"#7c3aed","cScaleLabel4":"#ffffff","cScale5":"#0891b2","cScaleLabel5":"#ffffff","cScale6":"#dc2626","cScaleLabel6":"#ffffff","cScale7":"#65a30d","cScaleLabel7":"#ffffff","cScale8":"#c2410c","cScaleLabel8":"#ffffff","cScale9":"#4f46e5","cScaleLabel9":"#ffffff","cScale10":"#0d9488","cScaleLabel10":"#ffffff","cScale11":"#be185d","cScaleLabel11":"#ffffff"}}
 import json; open(f"{w}/cfg.json","w").write(json.dumps(cfg))
 subprocess.run([MMDC,"-i",f"{w}/in.md","-o",f"{w}/out.md","-e","svg","-p",S+"/mmd/puppeteer.json","-c",f"{w}/cfg.json","-b",BG],check=True,capture_output=True)
 # wide TD trees -> re-render as LR

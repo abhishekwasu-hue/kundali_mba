@@ -20,12 +20,18 @@
 The **buying centre** is everyone who takes part in the decision.
 
 ```mermaid
-flowchart TD
-    A["Buying centre"] --> B["Users: operate the product"]
-    A --> C["Influencers: set specifications"]
-    A --> D["Buyers: choose suppliers, negotiate"]
-    A --> E["Deciders: give final approval"]
-    A --> F["Gatekeepers: control information"]
+mindmap
+  root(("Buying centre"))
+    Users
+      Operate the product
+    Influencers
+      Set specifications
+    Buyers
+      Choose suppliers, negotiate
+    Deciders
+      Give final approval
+    Gatekeepers
+      Control information
 ```
 *Figure: Five roles in the buying centre (draw this as a simple tree in the exam)*
 
@@ -157,12 +163,13 @@ flowchart LR
 ### Strategic options in decline
 
 ```mermaid
-flowchart TD
-    A["Product in decline"] --> B["Revive or reposition"]
-    A --> C["Maintain or focus"]
-    A --> D["Harvest"]
-    A --> E["Divest"]
-    A --> F["Drop"]
+mindmap
+  root(("Product in decline"))
+    Revive or reposition
+    Maintain or focus
+    Harvest
+    Divest
+    Drop
 ```
 *Figure: Five broad paths for a declining product*
 
@@ -336,14 +343,22 @@ Because of these features, services use the **extended 7Ps**: Product, Price, Pl
 ### Example: adapting the mix for a diagnostic-lab chain
 
 ```mermaid
-flowchart TD
-    A["Diagnostic lab chain"] --> B["Product: standard test packages, app reports"]
-    A --> C["Price: off-peak slot discounts"]
-    A --> D["Place: home sample collection"]
-    A --> E["Promotion: doctor referrals, accreditation logos"]
-    A --> F["People: trained, courteous phlebotomists"]
-    A --> G["Physical evidence: clean centres, branded kits"]
-    A --> H["Process: barcoded samples, SMS updates"]
+mindmap
+  root(("Diagnostic lab"))
+    Product
+      Standard test packages
+    Price
+      Off-peak discounts
+    Place
+      Home sample collection
+    Promotion
+      Doctor referrals
+    People
+      Trained phlebotomists
+    Physical evidence
+      Clean centres, branded kits
+    Process
+      Barcodes and SMS updates
 ```
 *Figure: 7P plan for a multi-city diagnostic chain (draw as a wheel or tree in the exam)*
 
@@ -516,15 +531,16 @@ flowchart TD
 ### (a) Promotional mix elements and why
 
 ```mermaid
-flowchart TD
-    M["Taste the Purity"] --> A["Digital and social media"]
-    M --> B["Influencers and chefs"]
-    M --> C["Content, SEO, QR traceability"]
-    M --> D["Sales promotion and sampling"]
-    M --> E["In-store and POS"]
-    M --> F["PR and events"]
-    M --> G["Personal selling to retail and HoReCa"]
-    M --> H["Direct, e-mail, WhatsApp"]
+mindmap
+  root(("Taste the Purity"))
+    Digital and social media
+    Influencers and chefs
+    Content, SEO, QR traceability
+    Sales promotion and sampling
+    In-store and POS
+    PR and events
+    Personal selling to retail
+    Direct, e-mail, WhatsApp
 ```
 *Figure: One message, many tools — the IMC hub (draw as a hub-and-spoke diagram in the exam)*
 
