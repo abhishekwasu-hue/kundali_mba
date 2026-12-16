@@ -219,7 +219,7 @@ Perception moves from **sensation → selection → organisation → interpretat
 ## Q4. Explain various types of teams and discuss how to build an effective team and to tackle the problems affecting team work.
 
 ### Introduction
-**A team is a small group of people with complementary skills (एकमेकांना पूरक कौशल्ये) who share a common purpose and goals and hold themselves mutually accountable (एकमेकांना जबाबदार)** (Moorhead and Griffin). A team is more than a group. Its members depend on one another more and share responsibility for results. Good teams can achieve what no single person can.
+**A team is a small group of people with complementary skills (एकमेकांना पूरक कौशल्ये) who share a common purpose and goals and hold themselves mutually accountable** (एकमेकांना जबाबदार; Moorhead and Griffin). A team is more than a group. Its members depend on one another more and share responsibility for results. Good teams can achieve what no single person can.
 
 ### 1. Types of Teams
 
