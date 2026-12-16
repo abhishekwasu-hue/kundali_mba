@@ -579,7 +579,9 @@ pie
 ```
 *Figure: Indicative launch budget split, % — hypothetical (draw as a pie chart in the exam)*
 
-The tool choice also depends on **product type**, the **target group**, the **budg### (c) Role of social media and how to leverage it for demand creation
+The tool choice also depends on **product type**, the **target group**, the **budget**, the **PLC stage** and **regulations** — organic labels and health claims must follow **FSSAI** rules.
+
+### (c) Role of social media and how to leverage it for demand creation
 **Role:** social media gives **low-cost, targeted reach**, two-way conversation, **real-time feedback** and exact measurement. It moves buyers step by step along the **AIDA / hierarchy-of-effects** path.
 
 ```mermaid
@@ -600,8 +602,6 @@ flowchart LR
 6. **Community building** – a "Prakriti Kitchen" group, live harvest sessions with farmers, a **Diwali gifting** campaign.
 7. **Social listening and CRM** – track sentiment, answer complaints fast, collect product ideas.
 8. **Measurement** – reach, engagement rate, follower growth, **CTR**, conversions and **ROAS** to shift budget to what works.
-
-ting**, WhatsApp ordering, a "Prakriti Kitchen" community, and **social listening** to fix complaints fast.
 
 ### Conclusion
 Prakriti Spices should launch with a **digital-led, story-driven IMC campaign**, backed by **sampling, retail visibility and credible PR**, all saying **"Taste the Purity"**. An **objective-and-task budget**, tight measurement and steady fine-tuning will turn the brand's real strengths — origin, organic certification and farmer welfare — into awareness, trial and lasting loyalty.
