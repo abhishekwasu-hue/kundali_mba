@@ -92,10 +92,11 @@ js = "\n".join(open(NM + p, encoding="utf-8").read() for p in
                ["/d3/dist/d3.min.js", "/markmap-lib/dist/browser/index.iife.js", "/markmap-view/dist/browser/index.js"])
 BG = "#14171f"
 css = f"""
-@font-face{{font-family:'MarathiFont';src:local('DVOT-SurekhMR'),local('DVOT-Surekh MR'),local('Surekh MR'),url(data:font/ttf;base64,{font}) format('truetype');size-adjust:112%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
+@font-face{{font-family:'MarathiLocal';src:local('DVOT-SurekhMR'),local('DVOT-Surekh MR'),local('Surekh MR');size-adjust:90%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
+@font-face{{font-family:'MarathiFont';src:url(data:font/ttf;base64,{font}) format('truetype');size-adjust:96%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
 :root{{--bg:{BG};--fg:#e6e9ef;--acc:#7cc4ff;--org:#ffb454}}
 html,body{{background:var(--bg);color:var(--fg);margin:0}}
-body{{font-family:'Times New Roman','Liberation Serif',MarathiFont,serif;font-size:13pt;line-height:1.55}}
+body{{font-family:'Times New Roman','Liberation Serif',MarathiLocal,MarathiFont,serif;font-size:13pt;line-height:1.55}}
 #toc{{position:fixed;top:0;left:0;bottom:0;width:270px;overflow:auto;background:#0e1016;border-right:1px solid #2a3142;padding:14px 10px;font-size:11pt}}
 #toc a{{display:block;color:#b9c6d8;text-decoration:none;padding:3px 6px;border-radius:4px}}#toc a:hover{{background:#1f2633}}
 #toc a.t3{{padding-left:20px;font-size:10.5pt;color:#8d9bb0}}#toc .tt{{color:var(--org);font-weight:bold;margin:4px 6px 10px}}
@@ -119,7 +120,7 @@ em{{color:#9fb3c8}}a{{color:var(--acc)}}hr{{border:0;border-top:1px dashed #3c46
 .mmhint{{color:#8d9bb0;font-size:9.5pt}}
 svg.mm{{width:100%;height:460px;display:block}}
 .markmap-foreign,.markmap-foreign div{{color:#e6e9ef!important;opacity:1}}svg.mm text{{fill:#e6e9ef}}
-.markmap{{--markmap-text-color:#e6e9ef;--markmap-font:500 15px 'Times New Roman','Liberation Serif',MarathiFont,serif;--markmap-circle-open-bg:#14171f;--markmap-code-bg:#1a1e28;--markmap-code-color:#7bd88f;--markmap-a-color:#7cc4ff}}
+.markmap{{--markmap-text-color:#e6e9ef;--markmap-font:500 15px 'Times New Roman','Liberation Serif',MarathiLocal,MarathiFont,serif;--markmap-circle-open-bg:#14171f;--markmap-code-bg:#1a1e28;--markmap-code-color:#7bd88f;--markmap-a-color:#7cc4ff}}
 @media print{{
  @page{{size:A4;margin:0}}
  svg.mm{{width:180mm!important}}
