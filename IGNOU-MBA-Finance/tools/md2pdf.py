@@ -49,6 +49,7 @@ strong{{color:#f6e7b8;background:rgba(255,214,120,0.10);padding:0 2px;border-rad
 h2 strong,h3 strong,h1 strong,th strong{{background:none;padding:0;color:inherit}}
 table{{border-collapse:collapse;width:100%;margin:8px 0;font-size:12pt;page-break-inside:avoid}}
 th,td{{border:1px solid #3c4658;padding:4px 6px;vertical-align:top}}th{{background:#1f3a5f;color:#fff}}td{{background:#1a1e28}}
+p,li,blockquote{{text-align:justify;text-justify:inter-word}}td,th,.mmbar,figure,em:only-child{{text-align:left}}
 blockquote{{background:#2a2414;border-left:4px solid #ffb454;margin:8px 0;padding:6px 10px;color:#f3e7cf}}
 blockquote.mr{{background:#142a22;border-left-color:#3ccf8e;color:#d9f5e7}}
 p:has(img){{break-inside:avoid;page-break-inside:avoid}}
