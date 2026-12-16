@@ -315,14 +315,10 @@ The basic rule: **a cost is relevant only if it changes because of the decision.
 flowchart TD
     C["Cost concepts"] --> U["Useful for decisions"]
     C --> N["Not useful for decisions"]
-    U --> U1["Opportunity cost"]
-    U --> U2["Incremental and marginal cost"]
-    U --> U3["Future and replacement cost"]
-    U --> U4["Explicit plus implicit cost"]
-    N --> N1["Sunk cost"]
-    N --> N2["Historical and past cost"]
-    N --> N3["Unavoidable fixed cost"]
-    N --> N4["Arbitrarily allocated common cost"]
+    U --> U1["Opportunity, incremental, marginal"]
+    U --> U2["Future, replacement, economic cost"]
+    N --> N1["Sunk, historical, past cost"]
+    N --> N2["Unavoidable fixed, allocated common cost"]
 ```
 *Figure: Relevant vs irrelevant costs (draw this as a tree diagram in the exam)*
 

@@ -457,8 +457,8 @@ Three reasons:
 
 ```mermaid
 flowchart LR
-    P["Present value today"] -->|"Compounding x (1+r)^n"| F["Future value"]
-    F -->|"Discounting ÷ (1+r)^n"| P
+    A["Rs 10,000 today"] -->|"Compound at 10% for 5 yrs"| B["Rs 16,105 in year 5"]
+    C["Rs 1,00,000 in year 5"] -->|"Discount at 10% for 5 yrs"| D["Rs 62,092 today"]
 ```
 *Figure: Compounding and discounting are two sides of the same coin*
 
