@@ -69,6 +69,15 @@ def mmdiv(m):
             f'<svg class="mm" id="mm{i}"></svg></div>')
 body = re.sub(r"<p>@@MARKMAP(\d+)@@</p>", mmdiv, body)
 
+
+# keep at most 2 highlighted (bold) phrases per paragraph / list item / table cell
+def _lim(m):
+    n=[0]
+    def k(s):
+        n[0]+=1
+        return s.group(0) if n[0]<=2 else s.group(1)
+    return re.sub(r"<strong>(.*?)</strong>", k, m.group(0), flags=re.S)
+body=re.sub(r"<(p|li|td)>.*?</\1>", _lim, body, flags=re.S)
 body = re.sub(r"<blockquote>(\s*<p>\s*<strong>मराठी)", r'<blockquote class="mr">\1', body)
 # 4. table of contents from h2/h3
 toc = []
@@ -97,7 +106,7 @@ main{{margin-left:290px;max-width:960px;padding:22px 28px 80px}}
 h1{{font-size:22pt;color:var(--acc);border-bottom:2px solid #3b82c4;padding-bottom:6px}}
 h2{{font-size:16pt;color:#0f1115;background:var(--acc);padding:7px 12px;border-radius:5px;margin-top:34px}}
 h3{{font-size:14pt;color:var(--org);margin:18px 0 6px}}h4{{font-size:13pt;color:#9fe0b0;margin:12px 0 4px}}
-strong{{color:#ffe08a;background:#3a3114;padding:0 3px;border-radius:3px}}h1 strong,h2 strong,h3 strong,th strong{{background:none;padding:0;color:inherit}}
+strong{{color:#f6e7b8;background:rgba(255,214,120,0.10);padding:0 2px;border-radius:2px;font-weight:bold}}h1 strong,h2 strong,h3 strong,th strong{{background:none;padding:0;color:inherit}}
 table{{border-collapse:collapse;width:100%;margin:10px 0;font-size:12pt}}th,td{{border:1px solid #3c4658;padding:5px 7px;vertical-align:top}}
 th{{background:#1f3a5f;color:#fff}}td{{background:#1a1e28}}
 blockquote{{background:#2a2414;border-left:4px solid var(--org);margin:10px 0;padding:8px 12px;color:#f3e7cf}}

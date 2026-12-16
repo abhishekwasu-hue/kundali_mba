@@ -27,7 +27,7 @@
 3. त्याचीच PDF: `Question-Papers/<CODE>-Solved-<Month>-<Year>.pdf`, खालील कायम नियमांनुसार:
    - **Dark background** थीम, डायग्राम रंगीत चित्रांसह.
    - **Font: Times New Roman** (PDF मध्ये Liberation Serif हा त्याचाच समान-माप font वापरला जातो), **size 13**.
-   - **महत्त्वाचे शब्द highlight** करायचे: उत्तरात **bold** केलेले प्रत्येक keyword PDF मध्ये पिवळ्या highlight मध्ये दिसते. त्यामुळे प्रत्येक उत्तरात मुख्य संकल्पना, व्याख्या, नावे आणि आकडे bold करायचे.
+   - **Highlight कमीत कमी व फिक्या रंगात** (विद्यार्थ्याची सूचना): प्रत्येक परिच्छेदात जास्तीत जास्त 1–2 मुख्य शब्द bold; PDF मध्ये ते फिकट पिवळ्या रंगात दिसतात (tools आपोआप 2 पेक्षा जास्त highlight काढतात).
    - PDF बनवण्याची script: `IGNOU-MBA-Finance/tools/md2pdf.py`.
 
 ## सद्यस्थिती (Status)

@@ -44,7 +44,7 @@ body{{font-family:'Times New Roman','Liberation Serif',MarathiFont,Times,serif;f
 h1{{font-size:20pt;color:#7cc4ff;border-bottom:2px solid #3b82c4;padding-bottom:4px}}
 h2{{font-size:15pt;color:#0f1115;background:#7cc4ff;padding:6px 10px;border-radius:4px;margin-top:22px;page-break-after:avoid}}
 h3{{font-size:14pt;color:#ffb454;margin:12px 0 4px;page-break-after:avoid}}
-strong{{color:#ffe08a;background:#3a3114;padding:0 3px;border-radius:3px}}
+strong{{color:#f6e7b8;background:rgba(255,214,120,0.10);padding:0 2px;border-radius:2px;font-weight:bold}}
 h2 strong,h3 strong,h1 strong,th strong{{background:none;padding:0;color:inherit}}
 table{{border-collapse:collapse;width:100%;margin:8px 0;font-size:12pt;page-break-inside:avoid}}
 th,td{{border:1px solid #3c4658;padding:4px 6px;vertical-align:top}}th{{background:#1f3a5f;color:#fff}}td{{background:#1a1e28}}
@@ -55,6 +55,15 @@ img{{break-inside:avoid;display:block;margin:8px auto;max-width:100%;max-height:
 em{{color:#9fb3c8}}hr{{border:0;border-top:1px dashed #3c4658;margin:16px 0}}
 p{{margin:5px 0}}li{{margin:2px 0}}code{{color:#7bd88f}}"""
 html=re.sub(r"<blockquote>(\s*<p>\s*<strong>मराठी)", r'<blockquote class="mr">\1', html)
+
+# keep at most 2 highlighted (bold) phrases per paragraph / list item / table cell
+def _lim(m):
+    n=[0]
+    def k(s):
+        n[0]+=1
+        return s.group(0) if n[0]<=2 else s.group(1)
+    return re.sub(r"<strong>(.*?)</strong>", k, m.group(0), flags=re.S)
+html=re.sub(r"<(p|li|td)>.*?</\1>", _lim, html, flags=re.S)
 open(f"{w}/p.html","w").write(f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{html}</body></html>")
 js=f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{w}/p.html',{{waitUntil:'load'}});
