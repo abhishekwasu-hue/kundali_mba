@@ -1,0 +1,6317 @@
+# MMPC-006 — Marketing Management
+### Descriptive Study Notes (सविस्तर अभ्यास नोट्स) · IGNOU MBA (Financial Management) · Semester 1
+
+*Simple English + मराठी अर्थ कंसात · Interactive mindmaps · Based on IGNOU Blocks 1–4 and question papers Dec 2021 – Jun 2026.*
+
+## How to use these notes (या नोट्स कशा वापरायच्या)
+
+These notes cover **MMPC-006 Marketing Management (विपणन व्यवस्थापन)**: 4 blocks (४ खंड) and 15 units (१५ घटक). Every unit has the same parts: mindmap → key idea → topic-wise explanation, tables and diagrams → example → ⭐ exam importance → 5-line revision. Read a unit once for meaning. Then close the notes and write, on paper, the main framework of that unit (for example the five stages of the buying process or the four stages of the PLC) with one Indian example for each point. Use the mindmap and the 5-line revision to remember it.
+
+### Mindmaps, colours and boxes (मुद्दे-नकाशे, रंग आणि चौकटी)
+
+- *Mindmap buttons (HTML):* Fit, Expand all and Collapse. Click a circle to open a **branch (फांदी)**; pinch to zoom. The PDF prints every map fully open.
+- *Yellow highlight:* a keyword you should write in your answer. *Orange box:* an example.
+- *Green box "मराठीत समजून घ्या":* plain Marathi help. *⭐ tables:* real past-paper questions with the name of the solved file.
+- *Key frameworks sheet (महत्त्वाचे आराखडे एका ठिकाणी):* at the back, after the glossary. Marketing has no formulas; instead it has **frameworks (आराखडे)** such as 4Ps, STP, PLC, AIDA and the channel levels. All of them are collected there in short tables.
+
+### Study plan — about 4 weeks (अभ्यासाचे वेळापत्रक — सुमारे ४ आठवडे)
+
+| Days | What to study | Target (उद्दिष्ट) |
+|---|---|---|
+| 1–5 | Block 1 (U1–U4) | Needs, wants, demands; five **marketing philosophies (विपणन विचारसरणी)**; holistic marketing; 4Ps and 4As; environment and marketing research; STP; consumer and organisational buying |
+| 6–9 | Block 2 (U5–U8) | Product levels and classification; product line; **branding and packaging (मुद्रांकन व वेष्टन)**; PLC and new product development; pricing methods, skimming and penetration |
+| 10–13 | Block 3 (U9–U12) | IMC tools and planning process; AIDA, hierarchy of effects, DAGMAR; advertising and sales promotion; selling process; **channels of distribution (वितरण साखळी)** and channel conflict |
+| 14–16 | Block 4 (U13–U15) | Characteristics of services and the 7Ps; digital marketing, push and pull; rural, green and relationship marketing; sensory marketing |
+| 17–22 | Top 15 questions + solved papers | Each day: one Section A answer in **40 minutes** + one case answer in 50 minutes |
+| 23–28 | Frameworks sheet, glossary, revision sheet, mock papers | Draw every framework from memory; two full 3-hour mock tests |
+
+> **मराठीत समजून घ्या:** हा विषय गणिताचा नाही, तर समजुतीचा आणि उदाहरणांचा आहे. आधी ग्राहक काय शोधतो ते समजून घ्या (पहिला खंड), मग वस्तू, नाव, वेष्टन आणि किंमत कशी ठरवतात ते पाहा (दुसरा खंड), नंतर ती वस्तू ग्राहकापर्यंत कशी पोहोचते आणि तिची जाहिरात कशी होते ते वाचा (तिसरा खंड), आणि शेवटी सेवा, डिजिटल आणि ग्रामीण विपणन (चौथा खंड). रोज एक ते दीड तास पुरेसा आहे. आपल्या गावातील किराणा दुकान, दुधाचा ब्रँड किंवा मोबाईल कंपनी डोळ्यासमोर ठेवली की प्रत्येक मुद्द्याला उदाहरण सहज सुचते.
+
+### How to write case answers (घटना अभ्यास कसा सोडवायचा)
+
+In this paper, Section B is **compulsory (अनिवार्य)**. In 8 of the 10 papers it was a short **case (घटना अभ्यास)** about a new Indian brand: an airline, an electric bike, millets, kitchen appliances, an electric car, organic spices. You cannot skip it, so practise it well. The same few tasks keep coming in the case questions:
+
+| What the case asks (प्रश्नाचा प्रकार) | Unit | Asked in |
+|---|---|---|
+| Segment the market, choose the target, write a positioning strategy (STP plan) | U3 | Dec 2022 Q5(a), Jun 2023 Q5(ii), Jun 2024 Q5(b), Dec 2025 Q5(a)–(c) |
+| Suggest a brand name and packaging | U6 | Jun 2022 Q5(a)(b), Jun 2023 Q5(iii), Jun 2024 Q5(c), Dec 2024 Q5(b) |
+| Propose the marketing mix (4Ps) | U1 | Jun 2023 Q5(i), Dec 2024 Q5(a) |
+| IMC tools, promotion mix, IMC planning and budget, social media | U9, U10 | Jun 2022 Q5(a), Dec 2022 Q5(b), Dec 2023 Q5(i)(ii), Jun 2026 Q5(a)–(c) |
+| Channels of distribution | U12 | Dec 2023 Q5(iii) |
+| Marketing environment of a new business | U2 | Jun 2024 Q5(a) |
+
+*Method for every case (प्रत्येक केसची पद्धत):*
+
+1. Read the case twice. Underline the **product, the target buyer, the price level and the competitor** named in it.
+2. Start with 2–3 lines on the situation: what the firm wants and what problem it faces.
+3. Answer each sub-question under its own heading, in the same order as the paper.
+4. Use the book framework as the skeleton: bases of segmentation → evaluation → target → positioning statement; or Product, Price, Place, Promotion; or the six steps of IMC planning.
+5. Fill each point with a **specific suggestion (ठोस सूचना)** for this brand: a price range, a channel, a media, a tagline. General theory without the brand gets low marks.
+6. Draw one small table or diagram (segment table, 4P table, channel chart) and end with a 2-line conclusion.
+
+*Practice routine:* take one solved case from the solved files. Read only the question, write your own answer in 50 minutes, and then compare. Next time, change the product (for example, from an electric bike to a solar water heater) and write the same plan again. This teaches you to use one framework for any product.
+
+> **मराठीत समजून घ्या:** केस म्हणजे एखादी नवी कंपनी आणि तिच्यासमोरचा प्रश्न. उत्तर लिहिताना पुस्तकातील आराखडा हा सांगाडा असतो आणि त्या कंपनीसाठीच्या ठोस सूचना हे त्यावरचे मांस. उदाहरणार्थ, सेंद्रिय मसाल्याचा ब्रँड असेल तर "शहरातील आरोग्याबाबत जागरूक गृहिणी" हा लक्ष्य गट, "शुद्ध चव" ही ओळख आणि किराणा दुकानासोबत ऑनलाइन विक्री, असे स्पष्ट लिहा. सिद्धांत लिहून थांबू नका; प्रत्येक मुद्द्यानंतर "या कंपनीसाठी याचा अर्थ..." असे एक वाक्य जोडा.
+
+## Exam pattern (परीक्षेचे स्वरूप)
+
+The paper is **3 hours**, 100 marks, with a weightage of 70% (भारांक ७०%); the other 30% comes from the **assignment (सत्रीय कार्य)**. We read all 10 papers from December 2021 to June 2026. Every paper has two sections. In Section A there are 4 questions and you attempt **any 3**; Section B has 1 compulsory question. So you write **4 answers** in all. There are no numericals in any of the 10 papers. The marks printed on the papers changed over time:
+
+| Feature | Jun 2022, Dec 2022, Jun 2023 (3 papers) | Dec 2021 and Dec 2023 – Jun 2026 (7 papers) |
+|---|---|---|
+| Section A | 4 questions, any 3 × **20 marks** | 4 questions, any 3; "all questions carry equal marks" = **25 marks** each |
+| Section B | 1 compulsory question, **40 marks** | 1 compulsory question, **25 marks** |
+| Q1–Q3 | Two parts each, (a) and (b) | Two parts each, (a) and (b) |
+| Q4 | **Short notes (टिपा)**, any 3 of 5 | Short notes, any 3 of 5 (except Jun 2025: two full parts, retailing and rural product modification) |
+| Q5 | A case: confectionery brand (Jun 2022), airline (Dec 2022), electric bike (Jun 2023) | A case in 5 papers (Pigeon, millets, Lifeline, Oleswift, Prakriti Spices); direct questions in Dec 2021 (branding, psychological factors) and Jun 2025 (physical evidence in a bank and a restaurant) |
+| Language | English | English; the Jun 2026 paper is printed in English and Hindi |
+
+*What kind of questions:* almost every part asks you to "discuss with an example", "take any brand of your choice" or "apply" a concept to a product (frost-free refrigerator, smartphone, electric bike, denim brand for students). Pure definitions are rare. So for every framework you learn, keep **one Indian example ready (एक भारतीय उदाहरण तयार ठेवा)**.
+
+*Questions that come in almost every paper:* a segmentation, targeting or positioning question (all 10 papers), a branding or packaging question (all 10 papers), a buying-behaviour question (8 papers) and a rural marketing short note (5 papers). The product life cycle came in 6 papers, plus 2 more as pricing over the PLC.
+
+*For you:* 10 minutes to read and choose, then 3 Section A answers × about 40 minutes and the case in about 50 minutes. A two-part question = two mini-answers of about 20 minutes each: definition + 5–8 headed points + 1 diagram or table + 1 example + conclusion. Short notes: 8–10 lines each, with an example.
+
+> **मराठीत समजून घ्या:** पेपरमध्ये पहिल्या विभागातील चारपैकी कोणतेही तीन प्रश्न आणि दुसऱ्या विभागातील एक केस सक्तीची, अशी चार उत्तरे लिहायची. बहुतेक प्रश्नांमध्ये "उदाहरणासह" किंवा "तुमच्या आवडीचा ब्रँड घेऊन" असे लिहिलेले असते, म्हणून नुसती व्याख्या लिहून गुण मिळत नाहीत. विभाजन-लक्ष्य-स्थान (STP) आणि ब्रँड-वेष्टन हे विषय दहाच्या दहा पेपरमध्ये आले आहेत; ते कधीही सोडू नका. घड्याळ पाहून लिहा: एका प्रश्नाला चाळीस मिनिटे आणि केसला पन्नास मिनिटे.
+
+## Whole subject mindmap (संपूर्ण विषयाचा माइंडमॅप)
+
+```markmap
+# MMPC-006 Marketing Management (विपणन व्यवस्थापन)
+## Block 1 Marketing and Markets (विपणन व बाजारपेठ)
+### U1 Marketing: An Overview (विपणनाची ओळख)
+- Needs, wants, demands; five philosophies (गरजा, इच्छा, मागणी; विचारसरणी)
+- Holistic marketing, 4Ps, 4As, strategy (सर्वांगीण विपणन, विपणन मिश्र)
+### U2 Marketing Environment (विपणन पर्यावरण)
+- Macro: demographic, economic, social, natural, technology, legal (बाह्य घटक)
+- Micro environment, marketing research process (अंतर्गत घटक, विपणन संशोधन)
+### U3 Segmentation, Targeting, Positioning (विभाजन, लक्ष्य, स्थाननिश्चिती)
+- Bases of segmentation, industrial segments (विभाजनाचे आधार)
+- Evaluating segments, positioning, repositioning (लक्ष्य निवड, पुनर्स्थापन)
+### U4 Consumer Behaviour (ग्राहक वर्तन)
+- Psychological, personal, social, cultural factors (वर्तनावर परिणाम करणारे घटक)
+- Buying process, RRB-LPS-EPS, organisational buying (खरेदी प्रक्रिया, संस्थात्मक खरेदी)
+## Block 2 Product and Pricing (उत्पादन व किंमत निर्णय)
+### U5 Product Decisions (उत्पादन निर्णय)
+- Five product levels, classification (उत्पादनाचे स्तर, वर्गीकरण)
+- Differentiation, line stretching and filling (भिन्नता, उत्पादन रांग)
+### U6 Branding and Packaging (मुद्रांकन व वेष्टन)
+- Brand name, trade mark, brand strategies (नाममुद्रा, व्यापारचिन्ह)
+- Functions and legal rules of packaging (वेष्टनाची कार्ये, कायदे)
+### U7 PLC and New Products (उत्पादन जीवनचक्र व नवीन उत्पादन)
+- Four stages, mix at each stage, decline options (चार टप्पे, घसरणीतील पर्याय)
+- Six stages of new product development (नवीन उत्पादन विकास)
+### U8 Pricing (किंमत निर्धारण)
+- Determinants, methods, objectives (घटक, पद्धती, उद्दिष्टे)
+- Skimming, penetration, discounts, psychology (उच्च व प्रवेश किंमत)
+## Block 3 Distribution and Promotion (वितरण व प्रवर्तन)
+### U9 Integrated Marketing Communication (एकात्मिक विपणन संप्रेषण)
+- Communication process, promotion mix, IMC tools (संप्रेषण, प्रवर्तन मिश्र)
+- IMC planning, AIDA and hierarchy models, demand creation (नियोजन, मागणी निर्मिती)
+### U10 Advertising and Sales Promotion (जाहिरात व विक्री प्रवर्तन)
+- Budget, DAGMAR, copy, media, effectiveness (अंदाजपत्रक, माध्यम, परिणामकारकता)
+- Sales promotion objectives, methods, planning (विक्री प्रवर्तन)
+### U11 Personal Selling (वैयक्तिक विक्री)
+- Types of selling jobs, selling process (विक्री प्रक्रिया)
+- Recruit, train, motivate, control salesforce (विक्री कर्मचारी व्यवस्थापन)
+### U12 Distribution Management (वितरण व्यवस्थापन)
+- Channel levels, intermediaries, choice factors (वितरण साखळीचे स्तर, मध्यस्थ)
+- Intensive-selective-exclusive, VMS, channel conflict (वितरण धोरणे, संघर्ष)
+## Block 4 Sectoral and Emerging Issues (क्षेत्रनिहाय उपयोग व नवे प्रवाह)
+### U13 Services Marketing (सेवा विपणन)
+- Characteristics of services (सेवांची वैशिष्ट्ये)
+- 7Ps: people, physical evidence, process (सेवा विपणन मिश्र)
+### U14 Digital Marketing (डिजिटल विपणन)
+- Traditional vs digital, push and pull (पारंपरिक व डिजिटल)
+- Types: SEO, SEM, social media, email, content (डिजिटल विपणनाचे प्रकार)
+### U15 Other Emerging Issues (इतर नवे प्रवाह)
+- Rural marketing, green marketing (ग्रामीण व हरित विपणन)
+- Relationship marketing, sensory marketing (संबंध विपणन, संवेदी विपणन)
+```
+
+*Figure: The whole course on one map. Redraw it from memory on the last day.*
+
+> **मराठीत समजून घ्या:** हा नकाशा म्हणजे संपूर्ण विषयाची अनुक्रमणिका. पहिला खंड ग्राहक आणि बाजारपेठ ओळखण्याचा, दुसरा वस्तू, तिचे नाव, वेष्टन आणि किंमत ठरवण्याचा, तिसरा ती वस्तू ग्राहकापर्यंत पोहोचवण्याचा आणि तिच्याबद्दल सांगण्याचा, आणि चौथा सेवा, डिजिटल व ग्रामीण बाजाराचा. एखाद्या दूध संघाचे उदाहरण घ्या: कोणत्या ग्राहकांना विकायचे, पिशवी कशी असावी, दर किती ठेवायचा, विक्रेते कोण आणि जाहिरात कुठे — हे सगळे टप्पे या नकाशात आहेत. परीक्षेच्या आदल्या दिवशी हा नकाशा कोऱ्या कागदावर काढून पाहा.
+
+## Unit-wise weightage (कोणत्या युनिटवर किती प्रश्न)
+
+*How we counted (मोजणी कशी केली):* we read all 10 papers (Dec 2021 – Jun 2026) and gave each question the marks printed on its own paper. Jun 2022, Dec 2022 and Jun 2023 offer 4 × 20 + 40 = 120 marks each; the other 7 papers offer 5 × 25 = 125 marks each. So **1,235 marks were on offer (देऊ केलेले गुण)**. A question split into parts gives each part an equal share: (a) and (b) get half each; in short notes "any 3 of 5" each of the 5 notes gets one-fifth (4 or 5 marks); a case with three sub-questions gives one-third to each. Each part goes to the unit whose text answers it. *Q* = number of parts on that unit; *Papers* = in how many of the 10 papers it came. Marks are rounded to whole numbers.
+
+| Unit (घटक) | Marks | Q | Papers | Unit (घटक) | Marks | Q | Papers |
+|---|---|---|---|---|---|---|---|
+| U3 Segmentation, targeting, positioning (विभाजन, लक्ष्य, स्थाननिश्चिती) | **165** | 16 | 10 | U15 Rural, green, relationship marketing (नवे प्रवाह) | **71** | 10 | 8 |
+| U6 Branding and packaging (मुद्रांकन व वेष्टन) | **141** | 13 | 10 | U7 PLC and new products (उत्पादन जीवनचक्र) | **68** | 6 | 6 |
+| U1 Marketing: an overview (विपणनाची ओळख) | **127** | 13 | 7 | U14 Digital marketing (डिजिटल विपणन) | **66** | 8 | 7 |
+| U4 Consumer behaviour (ग्राहक वर्तन) | **113** | 10 | 8 | U8 Pricing (किंमत निर्धारण) | **64** | 7 | 6 |
+| U9 IMC (एकात्मिक विपणन संप्रेषण) | **97** | 8 | 5 | U5 Product decisions (उत्पादन निर्णय) | **56** | 8 | 7 |
+| U13 Services marketing (सेवा विपणन) | **78** | 6 | 5 | U10 Advertising and sales promotion (जाहिरात व विक्री प्रवर्तन) | **55** | 8 | 6 |
+| U12 Distribution (वितरण व्यवस्थापन) | **74** | 8 | 5 | U2 Marketing environment, research (विपणन पर्यावरण) | **41** | 5 | 5 |
+| | | | | U11 Personal selling (वैयक्तिक विक्री) | **23** | 3 | 3 |
+
+*Total = 1,235 marks (the rounded figures add up to 1,236). Topic-wise detail: see "Top 15 repeated questions" at the back.*
+
+```mermaid
+pie title Marks on offer per block, 10 papers Dec 2021 to Jun 2026
+    "Block 1 U1-U4 Marketing and Markets" : 445
+    "Block 2 U5-U8 Product and Pricing" : 328
+    "Block 3 U9-U12 Distribution and Promotion" : 248
+    "Block 4 U13-U15 Services, Digital, Emerging" : 214
+```
+
+*Figure: Share of marks by block (draw this in your revision notebook).*
+
+*Reading it:* Block 1 alone gives about **36%** of the marks, and Blocks 1 and 2 together give almost two-thirds. Two units came in **all 10 papers**: U3 (STP, both as theory and as the case task "segment, target and position this brand") and U6 (brand name, branding strategies and packaging, often inside the case). Consumer behaviour (U4) came in 8 papers; in four of them the question was about the **organisational buying process (संस्थात्मक खरेदी प्रक्रिया)**. Unit 15 has many small parts: rural marketing came as a short note or part in 5 papers and green marketing in 3. Personal selling (U11) is the smallest unit, but its selling process came as a full part in Dec 2025, so do not skip it. Some judgement was needed: definitions of relationship and integrated marketing inside U1 questions were given to U1; the case "propose the 4Ps" was given to U1; pricing over the PLC was given to U8.
+
+> **मराठीत समजून घ्या:** सगळ्यात जास्त गुण पहिल्या खंडातून येतात: विपणनाच्या संकल्पना, विभाजन-लक्ष्य-स्थाननिश्चिती आणि ग्राहक वर्तन. त्यानंतर ब्रँड व वेष्टन, एकात्मिक संप्रेषण, सेवा विपणन आणि वितरण. शेतकरी जसा जास्त उत्पन्न देणाऱ्या पिकाला आधी पाणी देतो, तसे जास्त गुण देणारे घटक आधी पक्के करा. वैयक्तिक विक्री आणि विपणन पर्यावरण यांवर कमी प्रश्न आले आहेत, पण त्यांच्या टिपा थोडक्यात तयार ठेवा, कारण टिपांच्या प्रश्नात पाचपैकी तीन निवडायला ते उपयोगी पडतात.
+
+
+## Block 1 — Introduction to Marketing and Markets (विपणन व बाजारपेठ परिचय)
+
+This block lays the foundation of the whole course. Unit 1 explains what marketing is, its basic ideas, the five marketing philosophies, the marketing mix (4Ps and 4As) and marketing strategy. Unit 2 shows how the outside world (macro and micro environment) shapes marketing and how marketing research collects facts about it. Unit 3 covers **segmentation, targeting and positioning (STP — बाजार विभाजन, लक्ष्य निवड व स्थाननिश्चिती)**, and Unit 4 covers **consumer behaviour (ग्राहक वर्तन)**.
+
+## Unit 1 — Marketing: An Overview (विपणन : एक आढावा)
+
+```markmap
+# Marketing Overview (विपणन आढावा)
+## Meaning (अर्थ)
+### AMA and Kotler definitions (व्याख्या)
+### Exchange process (देवाणघेवाण)
+### Customer value (ग्राहक मूल्य)
+## Core concepts (मूलभूत संकल्पना)
+### Needs, wants, demands (गरजा, इच्छा, मागणी)
+### Maslow five levels (मास्लोची पाच पातळ्या)
+### Five types of needs (गरजांचे पाच प्रकार)
+### Value, satisfaction (मूल्य, समाधान)
+### Market types (बाजारपेठेचे प्रकार)
+## Philosophies (विपणन विचारसरणी)
+### Production, product (उत्पादन, वस्तू संकल्पना)
+### Selling vs marketing (विक्री व विपणन)
+### Holistic marketing (सर्वांगीण विपणन)
+## Marketing mix (विपणन मिश्र)
+### 4Ps (चार P)
+### Six development steps (सहा पायऱ्या)
+### 4As (चार A)
+## Strategy (व्यूहरचना)
+### STP (विभाजन, लक्ष्य, स्थान)
+### Cravens-Piercy process (तीन टप्पे)
+## Scope (व्याप्ती)
+### Ten entities (दहा गोष्टी)
+### Misconceptions (गैरसमज)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Marketing is the whole chain of work that starts with finding what people need and ends only after the customer is satisfied and comes back again. It is not just selling or advertising. A marketer first studies **needs (गरजा)**, then designs a product, fixes a price, places it where buyers can reach it and tells them about it. These four decisions together are the **marketing mix (विपणन मिश्र)**. Over time firms have moved from "just produce cheaply" to "understand the customer, the employee and society together" (holistic marketing). Philip Kotler sums it up in three words: "meeting needs profitably". Marketing is used for goods, services, places, persons, events and even ideas such as Swachh Bharat. Everything you will study later — STP, product, price, distribution, promotion — grows from this unit.
+
+> **मराठीत समजून घ्या:** विपणन म्हणजे फक्त माल विकणे नव्हे. आधी लोकांना काय हवे आहे ते ओळखायचे, मग तशी वस्तू बनवायची, योग्य किंमत ठेवायची, ती जवळच्या दुकानात पोहोचवायची आणि लोकांना तिची माहिती द्यायची. आपल्या गल्लीतला दूधवाला रोज वेळेवर, स्वच्छ दूध देतो, म्हणून आपण वर्षानुवर्षे त्याच्याकडूनच घेतो. हेच खरे विपणन: गरज ओळखणे, समाधान देणे आणि नाते टिकवणे.
+
+### 2. Meaning and definitions of marketing (विपणनाचा अर्थ व व्याख्या)
+
+In simple words, marketing is the process of finding out what consumers need, turning those needs into products and services, and moving them to the final buyer. It must do this at a profit for the firm, with satisfaction for the customer and with careful use of the firm's resources. Marketing is present in almost everything we use each day: the morning tea, the newspaper, the mobile phone and the e-mail service. It also borrows from other subjects such as economics, psychology, sociology, statistics and information technology. Marketing begins before the product is made (by studying needs) and continues after the sale (by service and relationship). So it is a **continuous process (सतत चालणारी प्रक्रिया)**, not a single event.
+
+#### Important definitions (महत्त्वाच्या व्याख्या)
+
+| Source | Definition (in short) | What it stresses |
+|---|---|---|
+| American Marketing Association (older) | Business activities that direct the flow of goods and services from producer to consumer | Distribution; starts with an existing product (narrow view) |
+| American Marketing Association (revised) | Activities, institutions and processes for creating, communicating, delivering and exchanging offerings that have value for customers, clients, partners and society | Value and exchange for all parties (broad view) |
+| Philip Kotler | A social and managerial process by which people obtain what they need and want by creating and exchanging products and value with others | Social interaction plus management |
+| Philip Kotler (marketing management) | The art and science of choosing target markets and getting, keeping and growing customers by creating, delivering and communicating **superior customer value** | Target markets, customer retention, value |
+| Paul Mazur | The creation and delivery of a standard of living to society | Social role of marketing |
+| Kotler (three words) | "Meeting needs profitably" | Need plus profit |
+
+The older AMA definition is called narrow because it assumes a product already exists and only has to be pushed to the buyer. Advertising agencies and salesmen often see marketing this way, because they are handed a ready product to sell. The modern view says marketing starts with the customer's need, not with the product.
+
+#### Exchange process (देवाणघेवाण प्रक्रिया)
+
+**Exchange (देवाणघेवाण)** means getting something you want by giving something in return. A customer gets a product or service and the firm gets money. For example, when you book an Ola or Uber ride and pay the fare, an exchange has taken place. If you are happy with the ride you will use the same app again, and slowly the one-time exchange becomes a **relationship (नाते)**. Marketing, therefore, is about earning profit by building long-term relationships through need satisfaction.
+
+#### Marketing in a broad sense (व्यापक अर्थाने विपणन)
+
+People and organisations "market" many things besides products. A TV anchor promotes her show to win viewers. MBA students "market" themselves to employers during campus placement. A marriage bureau promotes its profiles. A health officer persuades villagers to get children vaccinated. All of these seek a response from a target group, so all are marketing.
+
+#### Customer value and superior value (ग्राहक मूल्य)
+
+Customer value is the extra benefit a customer gets after paying the cost. It depends on three things: **quality, service and price**. Value rises when quality and service rise, and falls when price rises. Superior customer value is created when customers prefer your product to all rivals — they may even pay more — because it meets or exceeds their needs better.
+
+#### Social side of marketing: Jaipur Foot (सामाजिक बाजू)
+
+Paul Mazur saw marketing as raising the **standard of living (जीवनमान)**. Products such as electric bulbs, telephones, tractors, antibiotics and sanitary napkins have improved human life. A famous Indian example in the book is the Jaipur Foot of BMVSS, a non-profit body in Jaipur founded by D.R. Mehta in 1975. It makes low-cost artificial limbs; the book reports that it had fitted more than 1.5 million amputees worldwide by 2016. C.K. Prahalad praised it in his book *The Fortune at the Bottom of the Pyramid*. It shows that marketing thinking can serve social good, not only profit.
+
+> **मराठीत समजून घ्या:** विपणनाच्या जुन्या व्याख्येत "तयार माल ग्राहकापर्यंत पोहोचवणे" एवढेच होते. नवी व्याख्या सांगते की ग्राहक, भागीदार आणि समाज, सगळ्यांना मूल्य मिळाले पाहिजे. रिक्षावाल्याला भाडे देऊन आपण प्रवास घेतो, ही देवाणघेवाण. तो रोज वेळेवर येतो, नम्र बोलतो, म्हणून आपण त्यालाच बोलावतो, हे नाते. जयपूर फूटसारखी संस्था स्वस्त कृत्रिम पाय देऊन लोकांचे जीवनमान सुधारते, ही विपणनाची सामाजिक बाजू.
+
+### 3. Needs, wants and demands (गरजा, इच्छा आणि मागणी)
+
+These three words are the starting point of all marketing. A **need (गरज)** is a feeling of lack of something basic, such as food, safety or respect. Marketers do not create needs; needs already exist in human beings. A **want (इच्छा — गरज भागवण्याचे पसंतीचे स्वरूप)** is the particular form a need takes because of a person's culture and personality. A **demand (मागणी)** is a want backed by both the money to buy and the willingness to buy. A firm must understand all three, because only demand turns into sales.
+
+```mermaid
+flowchart TD
+    A["Need: feeling of lack, e.g. hunger"] --> B["Want: shaped by culture, e.g. vada pav or idli"]
+    B --> C["Demand: want plus money plus willingness"]
+    C --> D["Purchase and exchange"]
+    D --> E["Satisfaction and repeat buying"]
+```
+
+*Figure: From need to demand to purchase (draw this in the exam)*
+
+#### Maslow's hierarchy of needs (मास्लोची गरजांची श्रेणी)
+
+Psychologist Abraham Maslow arranged human needs in five levels, from the most pressing to the least pressing. A person first tries to satisfy the lower need, and only then the higher one becomes important. The model was made for motivation studies but marketers use it to decide which need their brand serves.
+
+| Level | Meaning | Indian brand / offering examples |
+|---|---|---|
+| Physiological (शारीरिक गरजा) | Food, water, shelter | Amul milk, Aashirvaad atta, Britannia, state housing board flats |
+| Safety (सुरक्षिततेच्या गरजा) | Security and protection | LIC insurance, bank deposits, sanitisers, vaccination drives |
+| Social (सामाजिक गरजा) | Love, belonging | Bharat Matrimony, social media, OTT platforms |
+| Esteem (प्रतिष्ठेच्या गरजा) | Status, recognition | Premium brands such as Allen Solly, iPhone, Jaguar cars, foreign holidays |
+| Self-actualisation (आत्मविकासाची गरज) | Becoming one's best self | Teach for India, Azim Premji Foundation programmes |
+
+#### Five types of customer needs (ग्राहकाच्या गरजांचे पाच प्रकार)
+
+The book explains this with Ms Divya, who wants to open a bank account. A smart marketer looks beyond what the customer says.
+
+1. *Stated need (सांगितलेली गरज):* what the customer says openly — "I want a bank account."
+2. *Real need (खरी गरज):* the more exact need — a savings account in a nearby public-sector bank.
+3. *Unstated need (न सांगितलेली अपेक्षा):* what she expects without saying — an international debit card and cheque book.
+4. *Delight need (आनंद देणारी गरज):* extras that please — a clean branch and polite staff.
+5. *Secret need (मनातली लपलेली भावना):* something she will not admit — she dislikes net banking.
+
+#### Wants (इच्छा)
+
+Wants are needs shaped by culture and personality. Hunger is a need everywhere, but a person in Punjab may want rajma-chawal, a person in Kerala fish curry and rice, and a person in Pune puran poli. A marketer must study these local wants; that is why Amul and HUL sell different flavours and pack sizes in different regions.
+
+#### Demand (मागणी)
+
+A want becomes demand only when the person has money and is willing to spend it. You may want to watch the IPL final abroad, but it is demand only if you have the money and time and decide to go. Firms therefore do market research, take regular feedback and use their sales force to find unmet needs that can become real demand.
+
+> **मराठीत समजून घ्या:** भूक लागणे ही गरज. ती भूक वडापावने भागवायची की इडलीने, हे आपल्या सवयी-संस्कृतीवर ठरते, ती इच्छा. खिशात पैसे आहेत आणि खरेदी करायची तयारी आहे, तेव्हाच ती मागणी होते. दिव्याला बँक खाते हवे, हे तिने सांगितले; पण तिला डेबिट कार्ड, स्वच्छ शाखा आणि नम्र कर्मचारीही हवे आहेत. हुशार विक्रेता न सांगितलेल्या गरजाही ओळखतो.
+
+### 4. Basic marketing concepts (मूलभूत विपणन संकल्पना)
+
+Besides needs, wants and demands, a student must know a few more basic words. They appear again and again in exam answers.
+
+*Marketer (विपणनकर्ता).* A marketer is anyone who seeks a response from present or future customers. The response need not be a purchase. It can be attention to a product feature, or a change in behaviour such as wearing a helmet on a two-wheeler or wearing a mask during the pandemic.
+
+*Customer, user, consumer and client (ग्राहक, वापरकर्ता, उपभोक्ता, अशील).* A **customer (ग्राहक)** is the person who buys. A user is the person who uses. Sometimes they are the same: we use electricity and also pay for it. Sometimes there are users but no paying customers: we use WhatsApp free. Free TV channels have two groups — viewers (users) and advertisers (paying customers). A consumer is the person who finally consumes: you buy vegetables as a customer, and your family eats them as consumers. Clients are people who use professional services of lawyers or chartered accountants.
+
+*Customer value (ग्राहक मूल्य — मिळणारा फायदा वजा खर्च).* A buyer looks at the whole bundle of benefits — quality, warranty, after-sales service, free delivery, ease of use, even style — and compares it with what he gives up. The cost includes not only price but also time and effort spent in shopping.
+
+**Customer Value = Total Customer Benefits − Total Customer Costs**
+
+*Customer satisfaction (ग्राहक समाधान).* Satisfaction is the gap between what the customer expected before buying and what he actually experienced after use. It is a post-purchase feeling and differs from person to person. It is also a key measure of a firm's success.
+
+**Customer Satisfaction = Experience (actual performance) − Expectation**
+
+If experience is higher than expectation the customer is delighted; if equal, satisfied; if lower, dissatisfied.
+
+*Market — economist vs marketer.* An economist sees a market as a group of buyers and sellers dealing in a product, such as a paddy market. A marketer sees the market as people who have needs, money to spend and willingness to spend it.
+
+#### Definitions table (व्याख्यांचा तक्ता)
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Marketing | Finding needs and satisfying them at a profit | विपणन |
+| Need | A felt lack of something basic | गरज |
+| Want | The form a need takes due to culture and personality | इच्छा (गरजेचे पसंतीचे रूप) |
+| Demand | Want plus ability and willingness to pay | मागणी (खरेदीशक्तीसह इच्छा) |
+| Exchange | Getting something by giving something in return | देवाणघेवाण |
+| Customer value | Total benefits minus total costs to the buyer | ग्राहक मूल्य |
+| Customer satisfaction | Experience compared with expectation | ग्राहक समाधान |
+| Market (marketer's view) | People with needs, money and willingness to spend | बाजारपेठ |
+| Marketing myopia | Short-sighted focus on one's own product, not on the need | विपणनातील अदूरदृष्टी |
+| Unsought goods | Goods buyers do not normally think of buying | सहसा न शोधल्या जाणाऱ्या वस्तू |
+| Marketing mix | The blend of product, price, place and promotion | विपणन मिश्र |
+| Holistic marketing | Marketing that joins customers, partners, employees and society | सर्वांगीण विपणन |
+
+> **मराठीत समजून घ्या:** बाजारातून भाजी आणणारी आई ही ग्राहक, आणि भाजी खाणारे घरातील सगळे उपभोक्ता. मोबाइलवर बोलण्यासाठी आपण पैसे भरतो, म्हणून आपण ग्राहकही आणि वापरकर्ताही. ग्राहक मूल्य म्हणजे मिळणारे सगळे फायदे वजा दिलेला पैसा, वेळ आणि श्रम. दुकानात जाताना अपेक्षा होती त्यापेक्षा वस्तू छान निघाली तर आपण खूश, कमी निघाली तर नाराज. हेच ग्राहक समाधानाचे सोपे सूत्र आहे.
+
+### 5. What is a market? Types of markets (बाजारपेठ व तिचे प्रकार)
+
+The word market comes from the Latin word *mercatus*, meaning a place where buyers and sellers meet to trade. In India such places were the weekly **haats (आठवडी बाजार)** and melas. Today buyers and sellers need not meet face to face; they can trade online through e-commerce sites such as Flipkart or JioMart. So a market is now more a set of buyers and sellers than a physical place.
+
+Markets can be classified in many ways. By end use there are consumer markets (FMCG, durables, soft goods), industrial markets (finished goods, components, services), intermediate markets (wholesale and retail) and non-profit or government markets. By location there are local, national, international, rural and urban markets.
+
+Broadly, the book names **four types of markets**:
+
+1. *Consumer markets (ग्राहक बाजारपेठ):* buyers of everyday goods and services for personal use — toothpaste, detergents, clothes, smartphones, banking and insurance. HUL, Amul and Patanjali mainly serve this market.
+2. *Business markets (व्यावसायिक बाजारपेठ):* firms that buy goods and services to resell or to make other products. Tata Steel selling steel to Maruti Suzuki is an example.
+3. *Global markets (जागतिक बाजारपेठ):* products demanded across many countries, such as Coca-Cola, Apple, Colgate — and Indian brands like Tata Tea or Amul exported abroad.
+4. *Non-profit and government markets (ना-नफा व शासकीय बाजारपेठ):* schools, libraries, religious bodies and government offices. The Union government buys many items through the GeM (Government e-Marketplace) portal. Such buyers usually have limited budgets, so sellers must price carefully.
+
+> **मराठीत समजून घ्या:** पूर्वी गावातला आठवडी बाजार म्हणजेच बाजारपेठ होती. आज आपण मोबाइलवरून घरबसल्या खरेदी करतो, तीही बाजारपेठच आहे. घरासाठी साबण-तेल घेणारे लोक म्हणजे ग्राहक बाजारपेठ. मोटार कारखान्याला पोलाद विकणे म्हणजे व्यावसायिक बाजारपेठ. शाळा, ग्रंथालये, सरकारी कार्यालये ही ना-नफा व शासकीय बाजारपेठ; यांचे अंदाजपत्रक मर्यादित असते, म्हणून किंमत जपून ठरवावी लागते.
+
+### 6. Firm orientation towards customers: marketing philosophies (विपणनविषयक विचारसरणी)
+
+A **marketing philosophy (विपणन विचारसरणी)** is the basic belief that guides how a firm tries to satisfy customers and reach its own goals. As markets, competition and customer tastes changed, firms moved through five philosophies. Each later philosophy gives more weight to the customer and to society. Even today, different firms follow different philosophies.
+
+```mermaid
+flowchart TD
+    A["1. Production concept: cheap and available"] --> B["2. Product concept: best quality and features"]
+    B --> C["3. Selling concept: push hard to sell"]
+    C --> D["4. Marketing concept: find needs first"]
+    D --> E["5. Holistic marketing: customers, staff, partners, society"]
+```
+
+*Figure: Evolution of the five marketing philosophies (draw this in the exam)*
+
+#### (a) Production concept (उत्पादन संकल्पना)
+
+This oldest philosophy says customers will buy whatever is **available and affordable (सहज उपलब्ध व परवडणारे)**. So the firm concentrates on mass production to cut unit cost and on mass distribution to make the product available everywhere. It works when demand is greater than supply, as during shortages. The book gives the example of hospital beds during the COVID-19 peak and of electricity, petrol and LPG shortages in developing countries. Its weakness is that it ignores what customers really want, so it fails once supply catches up with demand. A low price alone is not enough: Tata Motors' Nano, launched in 2009 as the "one-lakh car", is widely cited as a case where the "cheapest car" image did not attract enough buyers.
+
+#### (b) Product concept (वस्तू संकल्पना)
+
+When supply crossed demand, firms started competing on **quality, performance and innovative features**. The product concept says buyers will prefer the best product. The danger is that the firm falls in love with its own product and forgets the basic need behind it. Theodore Levitt called this **marketing myopia (विपणनातील अदूरदृष्टी)** in his 1960 *Harvard Business Review* article. A myopic firm defines its business by its product ("we make landline phones") instead of the need ("we help people communicate"). Examples in the book: Kodak lost to digital cameras, Nokia keypad phones lost to smartphones, Yahoo lost to Google, and BSNL suffered because it saw itself in the landline business rather than the communication business. Such firms also lose buyers who want cheaper or more convenient products.
+
+#### (c) Selling concept (विक्री संकल्पना)
+
+As many sellers began offering good-quality products, firms believed customers will not buy enough unless they are **persuaded through aggressive selling and promotion (आक्रमक विक्री व प्रचार)**. This approach is common for **unsought goods** — products people do not normally think of buying, such as insurance, fire extinguishers, encyclopaedias and burial plots. Its weakness is that it creates the false idea that marketing equals selling. Heavy pushing and deep discounts may bring one sale but not loyal customers, and may lead buyers to purchases they regret.
+
+#### (d) Marketing concept (विपणन संकल्पना)
+
+Customers became tired of pushy salesmen. The marketing concept says success comes from **understanding customer needs and wants first** and then delivering products that satisfy them better than competitors. Customer satisfaction is the centre of every decision, and all four Ps are designed around the customer. Marketing begins before production and continues after the sale, with efforts to retain old customers and win new ones. Examples: Linc pens offered a pen-pencil-eraser combination; LG, Godrej and Hitachi offered triple-door refrigerators when buyers wanted them; Maruti Suzuki built a wide service network because Indian buyers worry about after-sales service.
+
+#### Selling vs marketing (विक्री आणि विपणन यातील फरक)
+
+| Basis | Selling | Marketing |
+|---|---|---|
+| Focus | The product | Customer needs and wants |
+| Starting point | Make the product first, then find buyers | Find needs first, then make the product |
+| Goal | Sales volume | Profit through customer satisfaction |
+| Time view | Short run, today's products | Long run, new products and future markets |
+| Whose needs | Seller's need to convert goods into cash | Buyer's needs |
+| Technology | Stays with existing technology, cuts cost | Innovates to give better value |
+| View of business | A goods-producing process | A customer-satisfying process |
+| Departments | Work in separate compartments | All work together for customer satisfaction |
+| Price | Cost decides price | Customer decides price; price decides allowable cost |
+| Place of customer | Last link in the chain | The very purpose of business |
+
+*Source of the comparison: Tapan K. Panda, Marketing Management (2007), as cited in the IGNOU book.*
+
+#### (e) Holistic marketing concept (सर्वांगीण विपणन संकल्पना)
+
+The fifth and latest philosophy is explained in detail in the next section. In short, it says that everything matters in marketing — customers, employees, partners, all departments and society — and the firm must take a broad, integrated view.
+
+> **मराठीत समजून घ्या:** पहिल्या टप्प्यात कारखानदार म्हणत, "स्वस्त आणि भरपूर बनवा, खपेलच." मग म्हणू लागले, "उत्तम दर्जाचे बनवा." त्यानंतर, "विक्रेत्यांनी जोर लावून विकायलाच हवे." चौथ्या टप्प्यात लक्षात आले की आधी ग्राहकाला काय हवे ते ओळखा. बीएसएनएलने स्वतःला फक्त "दूरध्वनी तारांचा व्यवसाय" मानले, हीच अदूरदृष्टी. विक्री म्हणजे माल पैशात बदलणे; विपणन म्हणजे ग्राहकाची गरज भागवून कायमचा ग्राहक मिळवणे.
+
+### 7. Holistic marketing and its four components (सर्वांगीण विपणन व त्याचे चार घटक)
+
+At the start of the 2020s firms faced new realities: fast technology change, global competition, rising inequality, climate change, public unrest and the COVID-19 shock of 2020. A narrow, department-only view of marketing was no longer enough. Philip Kotler and his co-authors proposed **holistic marketing (सर्वांगीण विपणन)**: designing and carrying out marketing programmes, processes and activities with a broad, integrated view. It recognises that "everything matters" — customers, employees, partners, competitors and society. It has four components.
+
+```mermaid
+flowchart TD
+    H["Holistic marketing"] --> R["Relationship marketing: long-term bonds"]
+    H --> I["Integrated marketing: all tools and departments together"]
+    H --> N["Internal marketing: employees first"]
+    H --> P["Performance marketing: financial and social results"]
+```
+
+*Figure: Four components of holistic marketing, Kotler (draw this in the exam)*
+
+#### (a) Relationship marketing (संबंधाधारित विपणन)
+
+Relationship marketing aims at **mutually satisfying long-term relationships (दीर्घकालीन परस्पर फायद्याचे संबंध)** with key stakeholders: customers, employees, marketing partners (suppliers, distributors, agencies) and the financial community (shareholders, investors). These relationships together form a valuable asset called the **marketing network (विपणन जाळे)**. The principle is simple: build a strong network of lasting relationships, and profits will follow. The book's example is IKEA: when it changed the font of its catalogue, loyal customers complained online, and IKEA quietly changed it back. An Indian example is Amul, whose millions of farmer-members own the cooperative, so the farmer, the distributor and the consumer all stay tied to the brand.
+
+It is the opposite of **transactional marketing (व्यवहाराधारित विपणन — एकदाच विक्रीवर भर)**, which treats each sale as a separate one-time deal and focuses on getting new customers. Relationship marketing focuses on keeping customers, increasing their lifetime value and earning loyalty. It has grown popular because winning a new customer usually costs more than keeping an old one, competition is intense, and digital tools (CRM software, loyalty apps) make it easier to know each customer.
+
+#### (b) Integrated marketing (एकात्मिक विपणन)
+
+Integrated marketing means mixing and matching marketing activities so that their combined effect is greater than each one alone. It has two sides. First, all communication tools — advertising, sales promotion, events, public relations, digital — must give one consistent message. Second, all departments must work for the customer. David Packard of Hewlett-Packard said marketing is too important to be left only to the marketing department. R&D must design the right product, finance must give the right funds, purchase must buy the right materials, operations must make it right and accounts must measure profit correctly. Peter Drucker said a business has only two basic functions — marketing and innovation — because only these produce results; the rest are costs. The book's example is Uber's "Apnapan" (closeness) campaign in India, built on real stories of riders and driver-partners. Integrated marketing also covers a combined channel strategy, judging each channel by its effect on sales and brand equity.
+
+#### (c) Internal marketing (अंतर्गत विपणन — कर्मचाऱ्यांप्रति विपणन)
+
+Internal marketing treats employees as **internal customers (अंतर्गत ग्राहक)**. The idea is that a company that treats its staff well will get better service for its external customers. It covers hiring, training and motivating able employees who want to serve customers well. External marketing aims at buyers in the market; internal marketing aims at people inside the firm. Tata group companies, for example, are known for long-serving employees who carry the group's values to customers.
+
+#### (d) Performance marketing (कामगिरीआधारित विपणन)
+
+Performance marketing means measuring the **financial and non-financial returns (आर्थिक व बिगर-आर्थिक परिणाम)** of marketing to the business and to society. Besides sales revenue, market share, customer satisfaction and quality, the firm also checks the legal, ethical, social and environmental effects of its marketing. For example, a firm asks not only "did the campaign raise sales?" but also "was the advertising honest, and was the packaging eco-friendly?"
+
+> **मराठीत समजून घ्या:** सर्वांगीण विपणन म्हणजे "सगळेच महत्त्वाचे" ही दृष्टी. अमूलचे उदाहरण घ्या: दूध देणारा शेतकरी सभासद आहे, त्यामुळे शेतकरी, वितरक आणि ग्राहक यांचे नाते घट्ट आहे (संबंधाधारित विपणन). जाहिरात, दुकानातील मांडणी आणि समाजमाध्यमे एकाच सुरात बोलतात (एकात्मिक). कर्मचाऱ्यांना आधी समाधानी ठेवले तर ते ग्राहकांना चांगली सेवा देतात (अंतर्गत). आणि नफ्याबरोबर कायदा, नीती आणि पर्यावरण यांचाही हिशोब ठेवायचा (कामगिरी).
+
+### 8. Concept and development of the marketing mix (विपणन मिश्राची संकल्पना व रचना)
+
+To make marketing profitable, a firm has to decide how to combine many tools — advertising, personal selling, pricing, packaging, channels and warehousing. This combination of decisions is the **marketing mix (विपणन मिश्र)**. It is grouped into four Ps: product, price, place and promotion. Like a cook who balances spices in a dish, the marketer balances the four Ps to get the desired response from the target market at minimum cost.
+
+#### Definitions
+
+- *Philip Kotler:* the four elements — product, price, promotion and place — which a firm can add to, reduce or modify to create its desired marketing strategy.
+- *Kotler and Armstrong:* the set of tactical marketing tools that the firm blends to produce the response it wants in the target market.
+- *W.J. Stanton:* the combination of four inputs that form the core of a company's marketing system — the product, the price structure, the promotional activities and the distribution system.
+
+#### Six steps in developing a marketing mix (विपणन मिश्र तयार करण्याच्या सहा पायऱ्या)
+
+Creativity and intuition help, but a mix built only on guesswork can go wrong. A manager should combine facts with creativity through these steps.
+
+1. *Define the unique feature (वैशिष्ट्य निश्चित करणे):* find what is special about the product, and check through customer surveys or focus groups whether buyers value it.
+2. *Understand the customer (ग्राहक समजून घेणे):* who will buy, what they need and what value they expect. All other elements are designed around this.
+3. *Understand the competition (स्पर्धा समजून घेणे):* study rivals' prices, discounts, warranties and offers; compare perceived value with production and distribution cost to set the right price.
+4. *Evaluate place options (वितरण पर्याय):* where customers like to buy and what each channel costs. Many channels give wide reach; a niche product may use one focused channel.
+5. *Develop promotion (प्रचार ठरवणे):* based on the target audience and price, design messages that clearly explain key features and benefits.
+6. *Check fit among all elements (सर्व घटकांचा मेळ तपासणे):* the four Ps depend on each other. The channel must support the product's image, and promotion must support the chosen channel.
+
+> **मराठीत समजून घ्या:** विपणन मिश्र म्हणजे स्वयंपाकातील मसाल्यासारखे प्रमाण. वस्तू, किंमत, वितरण आणि प्रचार, चारही योग्य प्रमाणात असले तरच पदार्थ चविष्ट होतो. नवीन श्रीखंड बाजारात आणायचे असेल तर आधी त्याचे खास वैशिष्ट्य ठरवा, कोण घेणार ते पाहा, स्पर्धकांचे भाव तपासा, कोणत्या दुकानात ठेवायचे ते ठरवा, मग जाहिरात करा. शेवटी चारही गोष्टी एकमेकांशी जुळतात का, ते नक्की तपासा.
+
+### 9. Elements of the marketing mix: the 4Ps (विपणन मिश्राचे घटक — चार P)
+
+E. Jerome McCarthy grouped all marketing activities into four Ps around 1960. Each P covers many smaller decisions.
+
+| P | Main decisions (variables) | Indian example |
+|---|---|---|
+| Product (वस्तू) | Variety, quality, design, features, brand name, packaging, sizes, services, warranties, returns | Maruti Suzuki offers many models and fuel options (petrol, CNG) |
+| Price (किंमत) | List price, discounts, allowances, payment period, credit terms | Patanjali priced many items below rival brands |
+| Place (वितरण / स्थान) | Channels, coverage, assortment, locations, inventory, transport | Amul's milk reaches towns daily through cooperative supply chains |
+| Promotion (प्रचार / संवर्धन) | Advertising, sales promotion, personal selling, public relations, direct marketing | HUL uses TV ads, in-store offers and rural van campaigns |
+
+*Product.* Product is the first and most important element; it means the goods or services offered. After needs are found, the product is planned and then checked regularly to see if it still satisfies those needs. Product decisions include the product mix, product lines, branding and packaging. Products may be non-durable, durable or services. Brands can be set apart by form, features, performance, style and design, and by services such as easy ordering, delivery and after-sales service. The **product life cycle (उत्पादन जीवनचक्र)** helps in planning for each stage.
+
+*Price.* Pricing is a critical and difficult decision. The firm must consider its own costs and goals, customers, competitors and the environment. The price must fit the firm's strategy, target customers and brand positioning. Firms should follow a systematic method, change prices when needed while managing customer perception, and prepare responses to competitors' price moves.
+
+*Place.* Place means choosing and managing the **marketing channels (वितरण माध्यमे)**. Most firms sell through intermediaries such as wholesalers and retailers. Intermediaries perform functions such as information, promotion, negotiation, ordering, financing, risk-taking, physical possession, payment and transfer of title. Many firms now use **"brick-and-click"** systems — physical shops plus online stores — to gain the strengths of both.
+
+*Promotion.* Promotion means designing an **integrated marketing communication (एकात्मिक विपणन संवाद)** plan to talk to present and future stakeholders. It joins mass, non-personal tools (advertising, sales promotion, events, public relations) with personal tools (direct and interactive marketing, word of mouth, personal selling). Interactive marketing through websites, search ads and e-mail is growing fastest.
+
+The book's summary also notes Kotler's **modern 4Ps** — People, Processes, Programmes and Performance — which better reflect today's realities. People covers employees and customers; processes covers the systems behind marketing; programmes covers all customer-directed activities (the old 4Ps); performance covers financial and social results.
+
+```mermaid
+flowchart TD
+    M["Marketing mix"] --> P1["Product: quality, brand, packaging"]
+    M --> P2["Price: list price, discounts, credit"]
+    M --> P3["Place: channels, coverage, transport"]
+    M --> P4["Promotion: advertising, selling, PR"]
+    P1 --> T["Target market response"]
+    P2 --> T
+    P3 --> T
+    P4 --> T
+```
+
+*Figure: The 4Ps blended for the target market (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** चार P लक्षात ठेवा: वस्तू कशी असावी, किंमत किती असावी, ती कुठे मिळावी आणि लोकांना कशी कळवावी. अमूलचे दूध रोज पहाटे गावोगाव पोहोचते, हे वितरण. पतंजलीने अनेक वस्तू स्पर्धकांपेक्षा कमी भावात ठेवल्या, ही किंमत. आजकाल दुकान आणि संकेतस्थळ दोन्हीवर विक्री होते, म्हणजे "ईंट आणि क्लिक" पद्धत. चारही P एकमेकांना पूरक असले पाहिजेत.
+
+### 10. The 4As framework in relation to the 4Ps (चार A आराखडा)
+
+Jagdish Sheth and Rajendra Sisodia developed the **4As framework (चार A आराखडा)**, which looks at the marketing mix from the customer's side. Each A is mainly influenced by one P. The firm designs the P; the customer experiences the A.
+
+| Firm's P | Customer's A | Meaning | Two dimensions |
+|---|---|---|---|
+| Product | Acceptability (स्वीकारार्हता) | How far the total offering exceeds customer expectations | Functional (design, performance) and psychological (brand image, positioning) |
+| Price | Affordability (परवडणे) | How far target customers are able and willing to pay | Economic (ability to pay) and psychological (willingness to pay) |
+| Place | Accessibility (सहज उपलब्धता) | How easily customers can get the product | Availability and convenience |
+| Promotion | Awareness (जागरूकता) | How far customers know the product, are persuaded to try it and reminded to rebuy | Brand awareness and product knowledge |
+
+*Acceptability* is the dominant A; it can be raised by better functional design, brand image and positioning. *Affordability* together with acceptability decides the product's value proposition. *Accessibility* is improved by delivering both availability and convenience — the book gives Bata, which sells through its own stores and online. *Awareness* is about informing, persuading and reminding. The framework is useful because it forces the marketer to judge every P by the customer's reaction. For example, HUL's small sachets of shampoo raised both affordability (low unit price) and accessibility (sold in small village shops).
+
+```mermaid
+flowchart TD
+    A1["Product"] --> B1["Acceptability"]
+    A2["Price"] --> B2["Affordability"]
+    A3["Place"] --> B3["Accessibility"]
+    A4["Promotion"] --> B4["Awareness"]
+```
+
+*Figure: 4Ps of the firm linked to 4As of the customer (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** चार P कंपनीच्या बाजूने आहेत, चार A ग्राहकाच्या बाजूने. वस्तू ग्राहकाला पटली का (स्वीकारार्हता), तिची किंमत परवडते का (परवडणे), ती जवळच्या दुकानात मिळते का (उपलब्धता), आणि ग्राहकाला तिची माहिती आहे का (जागरूकता). शाम्पूचे एक-दोन रुपयांचे छोटे पाकीट गावातील किराणा दुकानातही मिळते, त्यामुळे ते परवडते आणि सहज मिळते.
+
+### 11. Marketing strategy and its process (विपणन व्यूहरचना व तिची प्रक्रिया)
+
+A **marketing strategy (विपणन व्यूहरचना)** directs a suitable marketing mix towards a chosen group of customers. Its core is STP: segmentation, targeting and positioning (detailed in Unit 3). Customers differ in residence, education, occupation, income, social class, personality, lifestyle and behaviour. The marketer groups similar customers into segments, chooses the most attractive segments as **target markets (लक्ष्य बाजारपेठ)**, and then positions the offer in their minds. The book's example is MBA education: some want a regular campus course, some distance mode, some online, some an executive MBA. Each group is a segment, and each needs a different offer and image.
+
+#### The strategy process — David Cravens and Nigel Piercy (तीन टप्पे)
+
+```mermaid
+flowchart TD
+    S1["1. Strategic situation analysis"] --> S2["2. Designing marketing strategy"]
+    S2 --> S3["3. Implementing and managing strategy"]
+    S3 -->|"feedback"| S1
+```
+
+*Figure: Marketing strategy process, Cravens and Piercy (draw this in the exam)*
+
+1. *Strategic situation analysis (परिस्थितीचे विश्लेषण):* defining the product-market (the competitive arena), segmenting the market, analysing competitors' strengths, weaknesses and strategies, and continuous learning about markets. This analysis guides the choice of strategy.
+2. *Designing marketing strategy (व्यूहरचनेची आखणी):* choosing target markets and positioning, building marketing relationships, and developing new products. The positioning strategy says how the firm will stand against key rivals; then specific product, price, distribution and promotion programmes are built to support it, with resources used efficiently.
+3. *Implementing and managing strategy (अंमलबजावणी व नियंत्रण):* designing the marketing organisation, putting the plan into action and controlling results. This is the action phase.
+
+The book's Indian example is Pidilite's Fevicol, founded by the Parekh brothers in 1959. They saw an opportunity to replace traditional natural glue with synthetic glue, and instead of relying only on shops they approached carpenters directly to build trust. Later, creative TV and print ads with the two elephants and humorous stories made Fevicol a household name for "strong bond". Strategic marketing is market-driven, links the firm with its changing environment, focuses on overall performance rather than only sales, and treats marketing as the job of the whole business.
+
+> **मराठीत समजून घ्या:** व्यूहरचना म्हणजे "कोणाला, काय, कसे विकायचे" याचा आराखडा. आधी परिस्थिती पाहा, मग कोणता ग्राहक गट निवडायचा आणि त्याच्या मनात आपली प्रतिमा कशी ठसवायची ते ठरवा, आणि शेवटी अंमलबजावणी करून निकाल तपासा. फेविकॉलने दुकानदारांऐवजी थेट सुतारांचा विश्वास जिंकला, आणि "मजबूत जोड" ही प्रतिमा लोकांच्या मनात पक्की केली. शेतकरीसुद्धा आधी जमीन-पाणी पाहतो, मग पीक ठरवतो, आणि मग पेरणी करतो.
+
+### 12. Scope of marketing: what is marketed (विपणनाची व्याप्ती)
+
+Marketing is not limited to soap or toothpaste. Firms and other bodies market ten kinds of **entities (विपणनयोग्य गोष्टी)**.
+
+| Entity | Meaning | Indian example |
+|---|---|---|
+| Goods (वस्तू) | Physical products | Amul butter, Parle-G, laptops, furniture |
+| Services (सेवा) | Intangible activities | Banking, insurance, tourism, education, healthcare |
+| Events (कार्यक्रम) | Time-based happenings | Hornbill Festival (Nagaland), India International Trade Fair |
+| Experiences (अनुभव) | Personalised experiences | Ramoji Film City tours, Everest treks |
+| Persons (व्यक्ती) | Celebrities and self-branding | Film stars and cricketers as brand ambassadors |
+| Places (स्थळे) | Countries, states, cities | "Incredible India", Mumbai as "City of Dreams" |
+| Properties (मालमत्ता) | Real estate and financial assets | Godrej Properties; demat services like ICICI Direct |
+| Organisations (संस्था) | Image of companies and bodies | Tata Motors' "Connecting Aspirations"; HelpAge India |
+| Information (माहिती) | Knowledge as a product | Google Search, newspapers, universities |
+| Ideas (विचार) | Social marketing to change behaviour | Swachh Bharat Abhiyan (2014), mask-wearing during COVID-19 |
+
+About services, the book states that services give a large share of world output and over half of India's GVA. The marketing of ideas is called **social marketing (सामाजिक विपणन)**: it tries to change or keep people's behaviour for the good of individuals and society. For example, the Swachh Bharat Mission launched by the Government of India in 2014 aimed to end open defecation and improve solid waste management.
+
+> **मराठीत समजून घ्या:** विपणन फक्त साबण-तेलाचे नसते. बँकेची सेवा, गणेशोत्सवासारखा कार्यक्रम, एखाद्या पर्यटनस्थळाचा अनुभव, क्रिकेटपटूची प्रतिमा, महाबळेश्वरसारखे ठिकाण, घर-जमीन, एखादी संस्था, माहिती आणि "स्वच्छता ठेवा" असा विचार, या सगळ्यांचे विपणन होते. ग्रामपंचायत "हात धुवा, आजार टाळा" असे फलक लावते, तेही विचारांचे विपणनच आहे.
+
+### 13. Misconceptions about marketing (विपणनाबद्दलचे गैरसमज)
+
+Many people misunderstand marketing. Clearing these myths helps you write better answers.
+
+1. *Marketing means selling.* Selling is only one small part, and not the most important part, of marketing. Marketing starts with needs and continues after sale.
+2. *Advertising is a waste and raises costs.* Advertising builds mass demand; larger output lowers cost per unit and can reduce prices over time.
+3. *Marketing needs middlemen.* Many firms sell directly. Amway, Avon and Eureka Forbes are examples of direct selling in India.
+4. *Marketing is only an expense.* In fact marketing is the department that brings in revenue; production, finance and HR mostly incur costs.
+5. *Marketing is only for profit-making firms.* Non-profit bodies such as WHO and CRY (Child Rights and You), and governments, also use marketing successfully.
+
+> **मराठीत समजून घ्या:** "विपणन म्हणजे विक्री", "जाहिरात म्हणजे पैशाची उधळपट्टी", "मध्यस्थाशिवाय विक्री होत नाही", "विपणन फक्त खर्च करते" आणि "ते फक्त नफा कमावणाऱ्या कंपन्यांसाठी आहे", हे पाचही गैरसमज आहेत. उलट विपणनच कंपनीला उत्पन्न आणते. घरोघरी जाऊन वस्तू विकणाऱ्या कंपन्या मध्यस्थाशिवायही चालतात, आणि सामाजिक संस्थाही विपणन वापरतात.
+
+### Example (उदाहरण)
+
+> *Example (real, Indian):* Amul shows almost every idea of this unit. The need is basic (physiological — milk, butter, cheese). The brand is owned by Gujarat's dairy cooperatives, so village milk producers are both suppliers and owners — a strong case of **relationship marketing**. Its product range (milk, butter, ghee, ice cream, chocolates) is sold at prices the common family can afford, through a wide cooperative supply chain and Amul parlours (4Ps and 4As: acceptability, affordability, accessibility). Its "Amul girl" topical advertisements, running since the 1960s, keep awareness high at low cost, and the tagline "The Taste of India" positions it as a trusted national brand. Contrast this with the production-concept thinking of the old BSNL landline era, or with Kodak's myopia: Amul kept adding new products as tastes changed (for example, protein and probiotic products), which is the marketing concept in action.
+
+> **मराठीत समजून घ्या:** अमूलमध्ये या घटकातील जवळजवळ सगळे मुद्दे दिसतात. दूध ही मूलभूत गरज. गावातील दूध उत्पादक शेतकरीच संस्थेचे मालक आहेत, म्हणून नाते घट्ट. सामान्य कुटुंबाला परवडणाऱ्या किमती, गावोगाव पोहोचणारे वितरण, आणि "अमूल गर्ल"च्या चटपटीत जाहिराती. काळानुसार ग्राहकांची आवड बदलली तशी अमूलने नवनवीन उत्पादने आणली, म्हणून ती अदूरदृष्टीत अडकली नाही. परीक्षेत हे उदाहरण कुठेही वापरता येते.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| "Marketing is more than selling and advertising"; apply marketing concept to safe driving and saving water | Jun 2022 Q1(a) |
+| Concept of holistic marketing; its components and importance | Jun 2022 Q2(b) |
+| Define market, marketing, transactional marketing, relationship marketing | Dec 2022 Q1(a) |
+| Explain needs, concept of segment, integrated marketing, performance marketing | Jun 2023 Q1(a) |
+| Product concept (short note) | Jun 2023 Q4(a) |
+| Relationship marketing; reasons for its growing popularity | Dec 2023 Q1(a) |
+| Selling concept (short note) | Dec 2023 Q4(a) |
+| Market vs marketing; marketing philosophies over time | Jun 2024 Q1(a) |
+| Needs and wants; Kotler's holistic marketing concept and its premise | Dec 2024 Q1(a) |
+| 4As framework in relation to 4Ps (short note) | Dec 2024 Q4(a) |
+| Selling vs marketing in the present context | Jun 2025 Q1(a) |
+| Elements of marketing mix with examples | Jun 2025 Q1(b) |
+
+Solved answer: see MMPC-006-Solved-December-2022.md Q1(a)  
+Solved answer: see MMPC-006-Solved-June-2023.md Q1(a)  
+Solved answer: see MMPC-006-Solved-June-2023.md Q4(a)  
+Solved answer: see MMPC-006-Solved-December-2023.md Q1(a)  
+Solved answer: see MMPC-006-Solved-December-2023.md Q4(a)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q1(a)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q1(a)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q4(a)  
+Solved answer: see MMPC-006-Solved-June-2025.md Q1(a)  
+Solved answer: see MMPC-006-Solved-June-2025.md Q1(b)
+
+*Unit 1 came in 7 of the 10 papers (Jun 2022 to Jun 2025), with 12 question items; Dec 2021, Dec 2025 and Jun 2026 had none. The philosophies, holistic marketing and selling vs marketing are the safest topics.*
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Marketing = finding needs and satisfying them profitably (Kotler: "meeting needs profitably"); it is continuous and broader than selling.
+2. Need → want (shaped by culture) → demand (want + money + willingness); Maslow's five levels; five types of needs (stated, real, unstated, delight, secret).
+3. Five philosophies: production → product (myopia, Levitt 1960) → selling (unsought goods) → marketing → holistic.
+4. Holistic marketing = relationship + integrated + internal + performance marketing.
+5. 4Ps (McCarthy) ↔ 4As (Sheth-Sisodia); strategy = STP + Cravens-Piercy 3 stages; ten entities are marketed; five myths.
+
+## Unit 2 — Marketing Environment Analysis (विपणन पर्यावरणाचे विश्लेषण)
+
+```markmap
+# Marketing Environment (विपणन पर्यावरण)
+## Meaning (अर्थ)
+### Environmental scanning (पर्यावरण अवलोकन)
+### SWOT (बलस्थाने, उणिवा, संधी, धोके)
+### MIS (विपणन माहिती प्रणाली)
+## Macro environment (बाह्य पर्यावरण)
+### Demographic (लोकसंख्याविषयक)
+### Economic (आर्थिक)
+### Socio-cultural (सामाजिक-सांस्कृतिक)
+### Natural (नैसर्गिक)
+### Technological (तंत्रज्ञानविषयक)
+### Political-legal (राजकीय-कायदेशीर)
+## Micro environment (सूक्ष्म पर्यावरण)
+### Consumers, suppliers (ग्राहक, पुरवठादार)
+### Intermediaries, competitors (मध्यस्थ, स्पर्धक)
+## New Indian consumer (नवा भारतीय ग्राहक)
+### Heterogeneity, buyers' market (विविधता, ग्राहकप्रधान बाजार)
+### Digital, e-commerce, services (डिजिटल, ऑनलाइन, सेवा)
+### Bottom of the pyramid (तळातील ग्राहक वर्ग)
+## Marketing research (विपणन संशोधन)
+### Five-step process (पाच टप्पे)
+### Primary vs secondary data (प्राथमिक, दुय्यम माहिती)
+### MR in India, trends (भारतातील संशोधन)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+A firm does its marketing in a world it does not control. Population, income, culture, nature, technology and government rules keep changing, and each change can open a door (opportunity) or close one (threat). The **marketing environment (विपणन पर्यावरण)** is all these outside forces (macro) plus the nearby actors (micro) — customers, suppliers, middlemen and competitors. A marketer cannot control them but must watch them regularly through **environmental scanning (पर्यावरणाचे अवलोकन)** and adjust the 4Ps in time. India's own story — from a shortage, "wait-list" economy before 1991 to today's digital, buyer-driven market — shows how firms that read the environment (Jio, Patanjali) grow while those that ignore it (BSNL landlines) decline. **Marketing research (विपणन संशोधन)** is the tool that collects the facts for this analysis.
+
+> **मराठीत समजून घ्या:** शेतकरी पाऊस, बाजारभाव, सरकारी हमीभाव आणि नवीन बियाणे यावर लक्ष ठेवतो, कारण हे त्याच्या हातात नसते, पण त्यावर त्याचे पीक ठरते. कंपनीचेही तसेच आहे. लोकसंख्या, उत्पन्न, संस्कृती, निसर्ग, तंत्रज्ञान आणि कायदे बदलत राहतात. त्यांची नियमित पाहणी करून वेळीच बदल केला तर संधी मिळते, दुर्लक्ष केले तर धोका.
+
+### 2. Meaning, definitions and environmental scanning (अर्थ, व्याख्या व पर्यावरणाचे अवलोकन)
+
+Every living thing survives by adjusting to its surroundings; a business is no different. Marketing happens outside the four walls of the company, so the firm must study the forces around it. The marketing environment is the **combination of the micro environment and the macro environment**.
+
+*Definitions.* Philip Kotler describes the marketing environment as the actors and forces outside the marketing function that affect management's ability to build and keep successful relationships with target customers. Pride and Ferrell define it as the external forces that directly or indirectly influence how an organisation obtains inputs and produces outputs.
+
+*Environmental scanning (पर्यावरणाचे अवलोकन).* Scanning means regularly watching the environment to spot changes, trends, opportunities and threats. Together with an honest look inside the firm, it gives a **SWOT analysis (बलस्थाने, उणिवा, संधी व धोके यांचे विश्लेषण)**: strengths and weaknesses are internal abilities and limits; opportunities and threats come from outside. Scanning does more than warn about what can go wrong. It helps the firm revise and adjust its decisions to unmet needs and new trends. Firms that skip it miss many opportunities.
+
+*When should a firm scan?* Scanning should be continuous, but it becomes urgent at certain times: before entering a new market or launching a new product; when sales or market share fall without clear reason; when a major policy change happens (for example GST in July 2017); when new technology or a new competitor appears (as Jio did in 2016); and during shocks such as the COVID-19 pandemic. It should also feed the yearly marketing plan.
+
+*Why should a firm scan?* (1) to spot opportunities early, (2) to foresee threats and prepare, (3) to adapt the 4Ps to changing needs, (4) to use resources well, and (5) to survive and grow in a market where only the fittest survive.
+
+```mermaid
+flowchart TD
+    A["Scan macro and micro environment"] --> B["Identify trends and changes"]
+    B --> C["Opportunities and threats"]
+    D["Assess firm's strengths and weaknesses"] --> E["SWOT analysis"]
+    C --> E
+    E --> F["Adjust 4Ps and strategy"]
+    F --> G["Monitor results and scan again"]
+```
+
+*Figure: Environmental scanning leads to SWOT and marketing decisions (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** पर्यावरण अवलोकन म्हणजे सभोवतालच्या बदलांवर सतत नजर ठेवणे. दुकानदार पाहतो की शेजारी मोठा मॉल सुरू होतो आहे, लोक मोबाइलवरून पैसे देऊ लागले आहेत, तर तो घरपोच सेवा आणि ऑनलाइन पैसे घेण्याची सोय सुरू करतो. आपली बलस्थाने आणि उणिवा (आतल्या गोष्टी) आणि बाहेरच्या संधी व धोके एकत्र पाहिले की ते SWOT विश्लेषण होते. नवीन वस्तू आणताना, विक्री घटताना किंवा मोठा सरकारी बदल झाला की पाहणी विशेष गरजेची.
+
+### 3. Changing role and impact of the marketing environment (बदलते पर्यावरण व त्याचा परिणाम)
+
+Economist Lester Thurow once said we are watching the dinosaurs die without knowing what will replace them. Indian telecom shows this well. Until the 1990s the Department of Telecommunications under the Union government gave basic telephone service. After **liberalisation, privatisation and globalisation (LPG — उदारीकरण, खासगीकरण, जागतिकीकरण)** from 1991 and new technology, private operators entered, TRAI was set up as regulator, and BSNL was formed as a company to compete. Customers got more choice, mobile phones became common and call rates fell sharply. The landline became the "dinosaur", and BSNL, which had invested heavily in it, could not respond fast enough. The lesson: firms must learn to predict, understand and adapt to change through their 4Ps.
+
+By the 2020s firms faced global competition, fast technology change, turbulent markets, rising customer aspirations, inflation, climate change and the COVID-19 pandemic. COVID-19 disrupted life but also pushed people towards digital consumption — streaming, online shopping and digital payments. The book cites a CRITEO report on COVID-19 in India: about 40% of marketers said the pandemic sped up their digital transformation, one in two raised digital spending despite revenue losses, and 55% made major changes to strategy.
+
+#### Marketing information system (विपणन माहिती प्रणाली — MIS)
+
+Environmental analysis begins with a **marketing information system (MIS)** inside the firm. Its job is to judge what information managers need, collect it and deliver it on time. Its outputs include periodic reports, triggered reports (when something unusual happens), demand reports (on request) and specialised databases. Data warehousing and data mining help store and dig useful patterns out of large data. For a specific problem, the firm uses **marketing research**, which both produces and uses marketing information.
+
+> **मराठीत समजून घ्या:** एकेकाळी घरात दूरध्वनी असणे मोठी गोष्ट होती. १९९१ नंतर खासगी कंपन्या आल्या, मोबाइल स्वस्त झाले, आणि जुना दूरध्वनी "डायनासोर" झाला. बीएसएनएलने बदल वेळेत ओळखला नाही. कोरोनाकाळात लोक ऑनलाइन खरेदी करू लागले, म्हणून कंपन्यांनी डिजिटल जाहिरातींवर भर दिला. विपणन माहिती प्रणाली म्हणजे कंपनीची "माहितीची वही", जी व्यवस्थापकांना वेळेवर योग्य माहिती देते.
+
+### 4. The macro environment: six forces (बाह्य पर्यावरणाचे सहा घटक)
+
+The **macro environment (बाह्य / व्यापक पर्यावरण)** consists of large forces that affect all firms in a country. Every business, small or large, should watch six of them. They also affect each other; for example, a political decision can change the economy and the use of technology.
+
+```mermaid
+flowchart TD
+    M["Macro environment"] --> D["Demographic"]
+    M --> E["Economic"]
+    M --> S["Socio-cultural"]
+    M --> N["Natural"]
+    M --> T["Technological"]
+    M --> P["Political-legal"]
+```
+
+*Figure: Six macro forces of the marketing environment (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** बाह्य पर्यावरणाचे सहा घटक: लोकसंख्या, अर्थव्यवस्था, समाज-संस्कृती, निसर्ग, तंत्रज्ञान आणि राजकारण-कायदा. हे कोणत्याही एका कंपनीच्या ताब्यात नसतात, पण सगळ्या कंपन्यांवर परिणाम करतात. पाऊस कमी पडला की शेतकऱ्यांचे उत्पन्न घटते, आणि मग गावात दुचाकी-ट्रॅक्टरची विक्रीही घटते. म्हणजे एक घटक दुसऱ्यावर परिणाम करतो.
+
+### 5. Demographic environment (लोकसंख्याविषयक पर्यावरण)
+
+**Demography (लोकसंख्याशास्त्र)** is the study of population. Since people make markets, marketers study population size and growth in regions, cities and villages, age distribution, education, household patterns, occupations, workforce composition and religion. These facts tell a firm how many buyers there are, what they need and where they live.
+
+*India's population size.* According to United Nations (UN DESA) estimates, India overtook China as the world's most populous country in April 2023. (The IGNOU book, written in 2021, still projected this for a later year; the UN estimate now settles it.) A large population means a huge market but also great variety in needs and income.
+
+*Age structure.* The book reports (2020–21 data) that more than half of India's population is below 25 and about two out of three Indians are below 35, with an average age of about 29 years in 2020 compared with 37 for China and 48 for Japan. This "young India" creates strong demand for mobiles, education, two-wheelers, fashion, fast food and online services. It is often called India's **demographic dividend (लोकसंख्येचा लाभांश — तरुण लोकसंख्येमुळे मिळणारा फायदा)**.
+
+*Diversity.* India has many ethnic groups and hundreds of languages spoken by sizeable groups; Hindi is the most widely spoken first language but most people speak other languages. So national brands must adapt language, packaging and advertising by region.
+
+*Young consumers — Dentsu survey (2021).* The book cites a 2021 Dentsu India study of metro and city consumers. It found that most young consumers were ready to try lesser-known, especially local, brands in FMCG, personal care, health products and apparel; that millennials and Gen Z lean towards local, socially and environmentally sustainable choices; that they like organic and Ayurvedic ingredients; and that after COVID-19 they wanted to spend more on immunity and hygiene products, preferring brands such as Dabur Chyawanprash, Patanjali and Himalaya. Groceries and food delivery moved online, while apparel, footwear and jewellery were still bought mostly offline.
+
+> **मराठीत समजून घ्या:** लोकसंख्याशास्त्र म्हणजे लोकांची संख्या, वय, शिक्षण, व्यवसाय, ते कुठे राहतात याचा अभ्यास. भारत आता जगातील सर्वाधिक लोकसंख्येचा देश आहे आणि आपली लोकसंख्या तरुण आहे. म्हणून मोबाइल, दुचाकी, शिक्षण, ऑनलाइन सेवा यांची मागणी वाढते. कोरोनानंतर तरुणांनी च्यवनप्राश, आयुर्वेदिक वस्तू यांना पसंती दिली, याचा फायदा डाबर, पतंजली, हिमालय यांना झाला.
+
+### 6. Economic environment (आर्थिक पर्यावरण)
+
+The **economic environment (आर्थिक पर्यावरण)** decides people's buying power. Marketers track income, savings, inflation, interest rates and the availability of credit, because these decide what and how much people can buy. For example, cheap and easy loans raise sales of cars and homes; high inflation pushes families towards cheaper brands and smaller packs.
+
+*Changes since 1991.* The economic reforms of 1991 brought high growth and reduced poverty, though the book notes that creating enough good jobs remained a problem, since most of the workforce is in the private informal sector. Dependence on agriculture for livelihood fell sharply, and the services sector became the largest part of the economy. The book's table, "compiled from different sources", gives a few headline comparisons:
+
+| Indicator (book's table) | 1991 | 2021 |
+|---|---|---|
+| Share of agriculture in GDP (%) | 31.6 | 16.38 |
+| Share of industry in GDP (%) | 25.2 | 29.35 |
+| Share of services in GDP (%) | 43.2 | 54.27 |
+| Foreign exchange reserves (US$ billion) | 5.8 | 592.89 |
+| Bank interest on deposits (%) | 11–14 | 3–6 |
+
+*Source: IGNOU MMPC-006 Block 1, Unit 2, Table 1 (compiled from different sources). Use these figures only as the book's illustration.*
+
+*COVID-19 impact.* The pandemic caused a sharp fall in GDP, a rise in unemployment, stress on supply chains, lower government income, the collapse of tourism and hospitality, and weaker consumer spending. Large firms such as Larsen & Toubro, Tata Motors and BHEL cut operations for a time. The book, quoting *India Today* (30 April 2021), lists five worst-hit sectors:
+
+1. *Hospitality* — restaurants, hotels, bars; large job losses.
+2. *Tourism* — closely tied to hospitality; hit household incomes.
+3. *Aviation and travel* — people feared stepping out; air, rail and bus travel fell steeply.
+4. *Automobiles* — cars are discretionary purchases that depend on consumer confidence, so demand fell.
+5. *Real estate and construction* — migrant workers left cities, sites ran at about half strength, and materials were short.
+
+> **मराठीत समजून घ्या:** आर्थिक पर्यावरण म्हणजे लोकांच्या खिशात किती पैसा आहे आणि ते किती खर्च करायला तयार आहेत. पगार वाढले, कर्ज स्वस्त झाले की लोक गाडी, घर घेतात. महागाई वाढली की लोक लहान पाकीट किंवा स्वस्त वस्तू घेतात. कोरोनाकाळात हॉटेल, पर्यटन, विमान प्रवास, वाहने आणि बांधकाम या धंद्यांना सर्वाधिक फटका बसला.
+
+### 7. Socio-cultural environment (सामाजिक-सांस्कृतिक पर्यावरण)
+
+The **socio-cultural environment (सामाजिक-सांस्कृतिक पर्यावरण)** is made of the culture, social class, traditions, beliefs, values and lifestyles of people. It shapes what people like, eat, wear and buy. Unit 4 studies these factors in depth.
+
+*Core and secondary values (मूलभूत व दुय्यम मूल्ये).* Core values are deep beliefs that rarely change; for example, "children must be educated" is a core value in India. Secondary values change more easily; for example, "children must study in an expensive school in a posh area". Marketers cannot change core values, but they try to influence secondary values through their efforts.
+
+*Social class (सामाजिक वर्ग).* Every society has classes based on income, residence and occupation. Each class shows its own lifestyle and buying pattern, so brands often target a particular class.
+
+*Cultural shifts in India.* India is diverse in religion, language, food and dress, and traditionally has a strong family system. In recent years media, social media, western lifestyles, urbanisation, women's education and employment, the growth of services and an expanding middle class have changed lifestyles. Marketers watch these shifts to spot opportunities and threats.
+
+*Using culture in marketing — examples.* Robin Blue gives a blue tinge to white clothes, a long Indian habit. Himalaya positions its personal-care and health products on Ayurveda. Parachute has a "hot oil" variant with warming herbs. Quaker Oats entered when urban India was turning health-conscious. HUL repositioned Lifebuoy around family health, while Lux uses film stars and Hamam (also HUL) is built around the family. Patanjali grew fast by combining Ayurveda with a *swadeshi* (Indian-made) appeal that matched a cultural mood.
+
+> **मराठीत समजून घ्या:** मुलांना शिकवायलाच हवे, हे मूलभूत मूल्य बदलत नाही. पण "महागड्या शाळेतच शिकवायचे" हे दुय्यम मूल्य असून ते बदलू शकते, आणि जाहिराती त्यावर परिणाम करतात. नीळ लावून पांढरे कपडे अधिक पांढरे दिसावेत ही जुनी सवय रॉबिन ब्लूने ओळखली. पतंजलीने आयुर्वेद आणि स्वदेशी भावना यांचा उपयोग केला. संस्कृती ओळखून वस्तू सादर केली तर ग्राहक लवकर स्वीकारतात.
+
+### 8. Natural environment (नैसर्गिक पर्यावरण)
+
+The **natural environment (नैसर्गिक पर्यावरण)** covers natural resources, ecology and climate in the area where the firm works. **Corporate environmentalism (कंपन्यांची पर्यावरणविषयक जबाबदारी)** means building environmental concerns into the firm's marketing strategy. Key issues to watch:
+
+- *Availability of raw materials* — shortage can stop production.
+- *Cost and price of raw materials* — affects product prices.
+- *Availability and cost of energy* — power and fuel costs affect margins.
+- *Pollution and protection of wildlife and oceans* — public pressure is growing.
+- *Environmental laws and activists* — non-compliance can shut a unit.
+- *Climate change* — affects crops, water and demand patterns.
+
+India is rich in iron ore, coal, minerals, rivers and rainfall, but industrial growth has polluted land and water. The book notes that the Central Pollution Control Board has listed 17 categories of highly polluting industries. Quoting *Down To Earth* (6 June 2019), it says the number of grossly polluting industries (units that discharge large volumes of wastewater or hazardous chemicals into rivers) rose sharply between 2011 and 2018, most of them in a few states. Under the National Mission for Clean Ganga, tanneries in Kanpur and sugar mills, distilleries and paper mills in nearby river catchments were identified as major polluters, and some sugar mills were ordered to close until they met pollution norms. The lesson is that ethical and legal conduct towards nature is now part of marketing. For example, India's ban on identified single-use plastic items from 1 July 2022 forced FMCG and dairy firms to redesign straws and packaging.
+
+> **मराठीत समजून घ्या:** नैसर्गिक पर्यावरण म्हणजे कच्चा माल, पाणी, वीज, हवामान आणि प्रदूषणाचे नियम. ऊस कमी झाला तर साखर कारखाना अडचणीत येतो. नदीत घाण पाणी सोडणाऱ्या कारखान्यांना बंदीचे आदेश मिळू शकतात. प्लास्टिक बंदीनंतर कंपन्यांना कागदी स्ट्रॉ आणि नवी वेष्टने आणावी लागली. आज निसर्गाची काळजी घेणे हा विपणनाचाही भाग आहे.
+
+### 9. Technological environment (तंत्रज्ञानविषयक पर्यावरण)
+
+Technology is today the strongest force changing the marketing environment. It has changed production processes, raw materials and logistics, and also how we enjoy music and films, learn and get healthcare. New technology often causes **creative destruction (सर्जनशील विनाश — नव्या तंत्राने जुना धंदा मोडीत निघणे)**: old ways must be destroyed to free resources for innovation. Netflix and other streaming services replaced disc rental; UPI payments, launched in India in 2016, reduced the need for cash; smartphones replaced cameras, torches and radios.
+
+*Digital technology as a marketing tool.* Earlier, marketers reached customers mainly through print, TV and radio. Today most use a mix of traditional media (newspaper, TV, outdoor) and **digital media (डिजिटल माध्यमे)** (e-mail, social media, search ads). Artificial intelligence and the Internet of Things let customers control products from a mobile app (the book cites a robotic vacuum cleaner), and voice assistants such as Alexa answer questions on demand.
+
+*Trends to monitor.* Artificial intelligence and machine learning; robotic process automation; edge computing; quantum computing; virtual and augmented reality; blockchain; Internet of Things; 5G; and cyber security. A firm that ignores such trends risks the fate of Kodak.
+
+> **मराठीत समजून घ्या:** तंत्रज्ञान बदलले की जुने धंदे बंद पडतात आणि नवे सुरू होतात, याला सर्जनशील विनाश म्हणतात. कॅसेटची दुकाने गेली, आता मोबाइलवर गाणी ऐकतो. यूपीआयमुळे भाजीवालाही मोबाइलवर पैसे घेतो. कंपन्यांनी कृत्रिम बुद्धिमत्ता, ५जी, सायबर सुरक्षा यांसारख्या बदलांवर लक्ष ठेवले नाही, तर कोडॅकसारखी अवस्था होऊ शकते.
+
+### 10. Political-legal environment (राजकीय-कायदेशीर पर्यावरण)
+
+Firms work within the political and legal system of their country. The economic system itself grows out of political choices, and political decisions also affect technology and social life. *Political factors* include the form of government, political stability, social and religious organisations, media, special-interest groups and lobbying. *Legal factors* cover company law, environmental protection, competition law, taxation, consumer and employee protection, rules on products, pricing, distribution and promotion, and protection of domestic industry. In India, laws that directly affect marketing include the Consumer Protection Act, 2019, the Competition Act, 2002, the Food Safety and Standards Act, 2006, the Legal Metrology Act, 2009 (labelling and MRP on packs) and GST (from July 2017).
+
+*Policy decisions of 2019 (as quoted in the book from Business Standard, 31 December 2019).* The year was difficult: autos, real estate and aviation saw weak demand, banks and NBFCs were hit by bad loans, and telecom companies faced large dues after the Supreme Court's adjusted gross revenue (AGR) order. Key policy moves were:
+
+| Decision (2019) | What it did | Marketing effect |
+|---|---|---|
+| Corporate tax cut | Base rate cut from 30% to 22%; 15% for new manufacturing firms | More funds for expansion and pricing |
+| Real estate fund | ₹25,000 crore fund to complete stalled housing projects | Helped revive home buyers' confidence |
+| Bank recapitalisation | ₹70,000 crore into public sector banks | More credit for business and consumers |
+| FDI changes | 100% FDI in coal mining and contract manufacturing; easier sourcing for single-brand retail; 26% in digital media | New foreign brands and competition |
+| PM-KISAN | Direct income support to farmers | More rural buying power |
+| Bank mergers | Public sector banks to be reduced from 27 to 12 | Larger banks, changed customer service |
+| Privatisation and disinvestment | Air India and other CPSEs listed for sale | Shift in competitive structure |
+| Angel tax exemption | Relief for eligible start-ups | Encouraged new start-up brands |
+| IBC amendments | Strict time limit for insolvency resolution | Faster exit of failed firms |
+
+> **मराठीत समजून घ्या:** सरकार काय निर्णय घेते आणि कोणते कायदे करते, यावर कंपनीचे विपणन ठरते. जीएसटी आला तेव्हा किमती आणि बिलिंग बदलले. पीएम-किसानचे पैसे शेतकऱ्यांच्या खात्यात आले की गावातील खरेदी वाढते. ग्राहक संरक्षण कायद्यामुळे खोटी जाहिरात महागात पडते. पॅकेटवर कमाल किरकोळ किंमत (MRP) छापणे हा वैध मापनशास्त्र कायद्याचा नियम आहे.
+
+### 11. The micro (task) environment (सूक्ष्म / कार्य पर्यावरण)
+
+The **micro environment (सूक्ष्म पर्यावरण)** is made of actors close to the firm that directly affect its ability to serve customers. It shows the firm's own strengths and weaknesses. The book's key words describe it as the company itself, its suppliers, distributors and dealers, and target customers. The unit discusses four elements.
+
+```mermaid
+flowchart TD
+    F["The company"] --> C["Consumers"]
+    S["Suppliers"] --> F
+    F --> I["Intermediaries"]
+    I --> C
+    K["Competitors"] -.->|"rivalry"| F
+```
+
+*Figure: Micro environment around the firm (draw this in the exam)*
+
+1. *Consumers (ग्राहक):* most product failures happen because the firm did not understand customer needs. In fashion, cosmetics, entertainment and personal care, tastes change constantly. Firms must watch who the right customers are, their buying power, buying behaviour and brand switching.
+2. *Suppliers (पुरवठादार):* they provide raw materials and other inputs of the right quality at the right price and time. Any change in supplier practices — price rise, delay, poor quality — directly affects marketing. For Amul, the village milk producer is the key supplier.
+3. *Intermediaries (मध्यस्थ):* independent firms such as wholesalers, retailers, transporters and warehouses that stand between the firm and its suppliers on one side, and between the firm and final buyers on the other. Almost no business works without them.
+4. *Competition (स्पर्धा):* industries differ in the number of firms, kind of products, entry and exit barriers, and government rules. Industry-competition analysis is the base for strategy. For example, Maruti Suzuki must watch Hyundai, Tata Motors and Mahindra closely.
+
+#### Macro vs micro environment (बाह्य व सूक्ष्म पर्यावरणातील फरक)
+
+| Basis | Macro environment | Micro environment |
+|---|---|---|
+| Meaning | Broad external forces around all firms | Actors close to the firm (its task environment) |
+| Nature | Very complex, wide | Less complex, easier to understand |
+| Marketer deals with | Forces outside the organisation | Other functions and close partners |
+| Control | Beyond the marketer's control | Can be influenced or controlled to a large extent |
+| Impact | Large impact on all marketing decisions | Affects the firm's own decisions more directly |
+| Function | Creates opportunities and threats | Shows the firm's capability to use opportunities and fight threats |
+| Examples | Population, GDP, culture, climate, technology, laws | Customers, suppliers, dealers, competitors |
+
+> **मराठीत समजून घ्या:** सूक्ष्म पर्यावरण म्हणजे कंपनीच्या अगदी जवळचे घटक: ग्राहक, पुरवठादार, घाऊक-किरकोळ विक्रेते आणि स्पर्धक. यांच्यावर कंपनी काही प्रमाणात परिणाम करू शकते. बाह्य पर्यावरण (पाऊस, कायदा, तंत्रज्ञान) मात्र ताब्याबाहेर असते. किराणा दुकानदारासाठी घाऊक व्यापारी हा पुरवठादार, गल्लीतील दुसरे दुकान स्पर्धक, आणि घरोघरचे लोक ग्राहक.
+
+### 12. Changing marketing environment and the new Indian consumer (बदलते पर्यावरण व नवा भारतीय ग्राहक)
+
+To complete the analysis, the book highlights major changes in the Indian market that every marketer must understand.
+
+#### (a) Heterogeneity (विविधता)
+
+India is highly diverse in geography, population, income and culture. This gives many opportunities but also challenges. India is often split into urban "India" and rural "Bharat", but they are not two separate boxes. It is a myth that urban means rich and rural means poor: many rural areas have high buying power, and many city dwellers struggle to make ends meet. There are "many Indias" inside both rural and urban India. The book notes that India has more than 50 cities with over one million people, and that in Mumbai a large share of people live in slums.
+
+#### (b) Shift from sellers' market to buyers' market (विक्रेत्याच्या बाजाराकडून ग्राहकाच्या बाजाराकडे)
+
+Before 1991 India was called a **"wait-list economy" (प्रतीक्षा यादीची अर्थव्यवस्था)**. Goods and services were short, buyers had to wait, and sellers enjoyed monopoly power — a **sellers' market (विक्रेत्याचा बाजार)**. Getting a landline could take a year or more, and buyers queued for scooters and cars. After the 1991 reforms many products became freely available; buyers now enjoy choice and bargaining power — a **buyers' market (ग्राहकाचा बाजार)**.
+
+*Landline to smartphone.* The book notes that landlines took about a century to reach the first 10 million connections, while mobiles grew far faster after their launch in the mid-1990s; by 2008 India had overtaken the USA to become the second largest mobile market (book's figure: about 260 million subscribers). Cheaper data, Chinese smartphones and Reliance Jio's entry in 2016, which cut data prices sharply, pushed smartphone adoption further.
+
+*Rapid digital adoption.* Supply factors (falling data prices, cheap phones, fast 4G rollout) and demand factors (rising incomes, fast adoption across age groups) have created a **mobile-first ecosystem (मोबाइल-प्रथम व्यवस्था)**, as noted by the World Economic Forum in 2019. Mobile-first means designing online experiences for the phone before the computer. With India's talent for **jugaad (कमी साधनांत कल्पक उपाय)**, a word now in the Oxford English Dictionary, digital adoption can disrupt consumption on a big scale.
+
+*Fastest-growing app market.* The book reports that Indians downloaded over 19 billion apps in 2019 (against about 6 billion in 2016) and that most internet time is spent on mobiles. Super-apps try to hold users' attention; a large and rising share of digital ad budgets goes to mobile; gaming, fitness and news apps grew fast during COVID-19.
+
+#### (c) Growth of e-commerce (ई-कॉमर्सची वाढ)
+
+The book quotes the EY-IVCA Trend Book 2021, which projected India's e-commerce market to reach about US$99 billion by 2024, led by grocery and fashion, with growth expected especially in Tier 2 and 3 towns. These are projections, not actual results. Government programmes such as Digital India, Startup India, Skill India and BharatNet support the sector. In the **B2C (business-to-consumer)** model a company sells directly to consumers; leading Indian platforms include Amazon India, Flipkart, Myntra, IndiaMART (B2B), Reliance Digital and JioMart.
+
+#### (d) Rise of the services economy (सेवा क्षेत्राची वाढ)
+
+The book traces the services sector's share of GDP from about 29% in 1950–51 (when agriculture was 57%) to about 49% in 2000–01, and to about 54% of GVA in 2020–21. Services are now India's largest sector. CII lists services with large job potential: IT, telecom, media, healthcare, banking and finance, retail, logistics, education, tourism and others. Reasons for growth include rising incomes and aspirations, a bigger middle class, the changing role of women, cultural change, the IT and media revolution, health consciousness, liberalisation and globalisation, and targeting the bottom of the pyramid.
+
+#### (e) Fortune at the bottom of the pyramid (तळाच्या वर्गातील संधी — BOP)
+
+C.K. Prahalad developed the idea of the **bottom of the pyramid (समाजातील तळाचा, अल्प उत्पन्न वर्ग)**: the large number of unserved and underserved poor people. He argued that the poor are not only a charity case but a market opportunity, if firms design new low-cost business models. Muhammad Yunus and the Grameen Bank of Bangladesh proved this with microcredit and won the 2006 Nobel Peace Prize.
+
+- *Aravind Eye Care (Madurai):* founded by Dr G. Venkataswamy in an 11-bed hospital. It uses a **cross-subsidy model (परस्पर अनुदान पद्धत)** — paying patients cover the cost of free or low-cost treatment for the poor — and an assembly-line method that raises productivity. The book says about half its patients are treated free or at heavily reduced rates, yet it remains self-sustaining; it is one of the world's largest eye-care providers.
+- *Narayana Hrudayalaya (Bengaluru):* founded by Dr Devi Shetty in 2001 to give quality heart surgery at low cost. Through high volumes and cost control it grew into a large hospital chain while serving many patients from weaker sections, without hurting its finances.
+- *A study by IFC and World Resources Institute (2007)* cited in the book estimated that BOP households form the great majority of India's household market, mostly in rural areas.
+
+BOP marketing means meeting the unmet needs of price-sensitive, underserved people through new business models. Indian FMCG examples are low-priced sachets of shampoo and detergent, and HUL's Project Shakti, started in the early 2000s, which made rural women small distributors of HUL products in their villages.
+
+```mermaid
+flowchart TD
+    A["New Indian consumer"] --> B["Diverse: many Indias"]
+    A --> C["Buyers' market after 1991"]
+    A --> D["Mobile-first and digital"]
+    A --> E["E-commerce growth"]
+    A --> F["Services economy"]
+    A --> G["Bottom of the pyramid"]
+```
+
+*Figure: Forces shaping the new Indian consumer (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** पूर्वी दूरध्वनी किंवा स्कूटरसाठी वर्षभर वाट पाहावी लागे, तेव्हा विक्रेत्याचे राज्य होते. १९९१ नंतर माल भरपूर आला आणि ग्राहक राजा झाला. आज गावातला तरुणही मोबाइलवरून खरेदी करतो. शहर म्हणजे श्रीमंत आणि गाव म्हणजे गरीब, हा गैरसमज आहे. गरीब ग्राहकही मोठी बाजारपेठ आहे: शाम्पूचे छोटे पाकीट, अरविंद रुग्णालयात श्रीमंतांच्या पैशातून गरिबांची मोफत शस्त्रक्रिया, ही तळाच्या वर्गातील संधीची उदाहरणे आहेत.
+
+### 13. Marketing research: meaning and scope (विपणन संशोधन : अर्थ व व्याप्ती)
+
+After scanning the environment, the marketer must take correct decisions, and correct decisions need correct information. Much of this information lies outside the firm: why people buy motorbikes and not scooters, how Airtel will react to Jio's new tariffs, or how Maharashtra's electric-vehicle policy (which aimed at EVs forming 10% of new registrations by 2025) will affect sales of petrol vehicles. **Marketing research (विपणन संशोधन)** is the tool for collecting such information.
+
+*Definitions.* Richard Crisp: the systematic, objective and exhaustive search for and study of facts about any problem in marketing. American Marketing Association: the systematic gathering, recording and analysing of data about problems in marketing goods and services. Because the environment is complex, MR has become a specialised field using expert knowledge and advanced techniques.
+
+*Scope (व्याप्ती).* MR covers every area of marketing: product design and development, product mix, pricing, branding, packaging, sales performance, distribution, competition, target segments, buying behaviour, promotion and its effect. In short, it studies customers, products, distribution, advertising, competition and the external environment.
+
+*Examples of the role of MR (from the book).*
+- *Britannia (2018):* for its centenary it ran a multi-media "Thank you, India" campaign around the idiom "Tu sau saal jiyega" (you will live to 100). MR helps choose such messages, formats and media for diverse audiences.
+- *Unilever / HUL:* brands such as Lux, Dove, Knorr, Brooke Bond and Lipton are decades old yet still relevant, because the company keeps reviewing their positioning through research.
+- *Sensodyne (GSK):* when awareness of sensitive teeth was low in India, GSK found through research that ordinary TV ads would not be enough. It ran "chill tests" — people sipped cold water to see if they felt a sharp pain — and the book reports lakhs of such tests by 2014. This created and captured a new segment against the leader, Colgate.
+
+Without MR a firm risks **market Darwinism (बाजारातील "बलवानच टिकतो" नियम)**, where only firms with the right capability and strategy survive.
+
+> **मराठीत समजून घ्या:** विपणन संशोधन म्हणजे अंदाजावर नव्हे तर तथ्यांवर निर्णय घेणे. नवीन उपाहारगृह सुरू करण्यापूर्वी परिसरात लोक काय खातात, किती खर्च करतात, जवळ कोणती हॉटेले आहेत, हे विचारून पाहणे हेच संशोधन. सेन्सोडाइनने लोकांना थंड पाणी पिऊन पाहायला लावले आणि "दात शिवशिवणे" ही समस्या लोकांच्या लक्षात आणून दिली. संशोधन न करणारी कंपनी स्पर्धेत मागे पडते.
+
+### 14. Marketing research process (विपणन संशोधनाची प्रक्रिया)
+
+The marketing research process has **five steps (पाच टप्पे)**.
+
+```mermaid
+flowchart TD
+    A["1. Problem definition"] --> B["2. Research design"]
+    B --> C["3. Fieldwork: data collection"]
+    C --> D["4. Data analysis"]
+    D --> E["5. Report presentation and implementation"]
+```
+
+*Figure: Five steps of the marketing research process (draw this in the exam)*
+
+#### Step 1: Problem definition (समस्या निश्चित करणे)
+
+A problem is any situation that needs investigation, but not every problem needs formal research. Routine problems can be solved by checking facts. For example, if a dealer asks for 90 days' credit instead of 60 because of lockdown losses, you simply check his track record and decide. Formal research is justified only for critical problems. The problem must be stated clearly, because "a problem well defined is half solved". A vague statement leads to the wrong study. For example, low market share may be wrongly read as a problem of low sales, leading to useless studies on price cuts or more advertising, when the real cause is a change in customer attitudes and preferences.
+
+#### Step 2: Research design (संशोधन आराखडा)
+
+The research design is the plan for meeting the research objectives. It covers data collection methods, research instruments, the sampling plan and the cost.
+
+*(a) Data collection: secondary and primary data (दुय्यम व प्राथमिक माहिती).*
+
+| Basis | Secondary data | Primary data |
+|---|---|---|
+| Meaning | Already collected by someone else for another purpose | Fresh, first-hand data collected for this study |
+| Cost and time | Cheap and quick | Costly and slow |
+| Fit to problem | May be old or not exact | Exactly fits the problem |
+| Indian sources / methods | RBI, NITI Aayog, Census of India, NSSO, NCAER, CMIE, Nielsen, IMRB, readership surveys, ministry and trade association websites | Observation, survey, experimentation |
+
+Use secondary data first; collect primary data when secondary data is not available or not reliable. Primary data comes from customers, retailers, distributors and others through three methods:
+
+1. *Observation (निरीक्षण):* watching buyer behaviour, for example in a mall, to study the effect of shelf placement or shop location; video recording can help.
+2. *Survey (सर्वेक्षण):* gives information on customers' demographic and socio-economic profile. It may be a **focus group interview (लक्ष गट चर्चा)** with about 5–15 customers discussing a product, or a questionnaire survey of many customers that gives both qualitative and statistically valid quantitative data.
+3. *Experimentation (प्रयोग):* a controlled imitation of a real situation in which the researcher changes one factor (price, advertisement, training method) and measures its effect. It finds the best price or ad, but is costly and needs highly skilled researchers.
+
+*(b) Research instruments (संशोधन साधने).*
+- *Questionnaire (प्रश्नावली):* the most common tool. It should collect all relevant data. Closed-end questions give fixed answer choices and are easy to tabulate; open-end questions let respondents answer in their own words.
+- *Qualitative instruments (गुणात्मक साधने):* unstructured, indirect methods such as word association, projective techniques and visualisation; useful for small samples, but results cannot be generalised.
+- *Technological devices (तांत्रिक उपकरणे):* galvanometers measure emotion when people see an ad; wrist sensors and brain-wave scanners also record responses.
+
+*(c) Sampling plan (नमुना निवड आराखडा).* Researchers rarely study the whole **population or universe (समग्र)**; they study a **sample (नमुना)** that represents it. The plan answers four questions: who is to be surveyed (sampling unit), how many (sample size), how they are selected (sampling procedure) and how they are reached (sampling media — in person, mail, telephone or online). In **probability (random) sampling (यादृच्छिक नमुना निवड)** every unit has an equal chance of selection; it is accurate but costly. In **non-probability sampling** the researcher chooses the units; it is cheaper and suits exploratory studies where exact representation is not vital. The researcher balances cost against accuracy. Online tools now let firms track how customers click through websites.
+
+#### Step 3: Fieldwork (प्रत्यक्ष माहिती संकलन)
+
+Fieldwork turns the plan into action by actually collecting data. It is the most expensive and time-consuming stage. It needs careful planning — how many field staff, which areas, how many days — and close supervision. Supervisors make random checks to ensure data is genuine and accurate.
+
+#### Step 4: Data analysis (माहितीचे विश्लेषण)
+
+Raw data must be processed into useful information in three phases:
+
+1. *Classification (वर्गीकरण):* arranging data as quantitative, qualitative, chronological (by time) or geographical (by place).
+2. *Summarisation (सारांश):* tabulation and frequency distribution, then measures of **central tendency (मध्यवर्ती प्रवृत्ती)** — mean, median, mode — and measures of **dispersion (विचलन / विखुरलेपणा)** — range and standard deviation. If many observations lie at the extremes, that may signal a separate market segment.
+3. *Analytical methods (विश्लेषणात्मक पद्धती):* correlation, regression, multiple regression, discriminant analysis and factor analysis, used to draw inferences about the population from the sample (estimation, hypothesis testing, tests of association).
+
+#### Step 5: Report presentation and implementation (अहवाल व अंमलबजावणी)
+
+The final report presents findings and recommendations. A typical report has: objectives and methodology (including sampling plan); summary of conclusions and recommendations; sample and its characteristics; detailed findings with tables, bar charts, pictograms or pie charts; and finally the questionnaire and other instruments. The research agency may or may not help implement the recommendations.
+
+> **मराठीत समजून घ्या:** संशोधनाचे पाच टप्पे लक्षात ठेवा: समस्या नेमकी ठरवा, आराखडा करा (कोणती माहिती, कोणाकडून, किती लोकांकडून), प्रत्यक्ष माहिती गोळा करा, तिचे विश्लेषण करा आणि अहवाल द्या. डॉक्टर आधी आजार नेमका ओळखतो, मग तपासण्या सांगतो, अहवाल पाहतो आणि मग औषध देतो, तसेच हे आहे. सरकारी आकडेवारी ही दुय्यम माहिती, आणि आपण स्वतः प्रश्नावली भरून घेतली ती प्राथमिक माहिती.
+
+### 15. Marketing research in India (भारतातील विपणन संशोधन)
+
+New sectors such as telecom, digital media and insurance have helped India's MR industry grow. The book gives a rough estimate of about ₹1,500 crore for the MR industry in 2017–18 (excluding knowledge process outsourcing), with leading firms such as IMRB (Kantar), Nielsen, IPSOS, Hansa Research, Market Xcel and IDC India. A major challenge has been low internet reach in parts of the country, so many studies still depend on face-to-face interviews and paper-and-pencil methods. **Market research outsourcing (MRO)** and **knowledge process outsourcing (KPO — ज्ञानाधारित कामाचे बाह्यस्रोतीकरण)** are changing this.
+
+*Emerging trends in MR (संशोधनातील नवे प्रवाह):*
+
+1. *Artificial intelligence:* AI-based devices (Amazon Echo, Google Home) and tools ease surveys and questionnaire design, though traditional surveys and qualitative research will remain important.
+2. *Mobile technology:* mobile surveys and AR/VR (Apple ARKit, Google ARCore) offer new ways to test products and ads.
+3. *Automation:* one-click forms and automatic processing make data collection faster and more accurate.
+4. *Social media:* platforms have become the voice of customers; firms analyse reviews and run surveys that reach large audiences.
+5. *Hashtags:* keyword tags with "#" help track opinions on a topic or brand.
+6. *Agile marketing:* borrowed from software development; try many small actions, measure quickly and repeat what works, improving speed and adaptability.
+
+> **मराठीत समजून घ्या:** भारतात विपणन संशोधनाचा व्यवसाय वाढतो आहे. पूर्वी सर्वेक्षक घरोघरी जाऊन कागदावर प्रश्नावली भरत. आता मोबाइल सर्वेक्षण, समाजमाध्यमांवरील प्रतिक्रिया, हॅशटॅग आणि कृत्रिम बुद्धिमत्ता यांचा वापर होतो. तरीही गावाकडे प्रत्यक्ष भेटून बोलणे अजूनही गरजेचे आहे. "थोडे करून पाहा, जे चालते ते वाढवा" ही चपळ पद्धत आता लोकप्रिय होत आहे.
+
+### Example (उदाहरण)
+
+> *Example (hypothetical):* Four agri-business graduates in Nashik plan "Sahyadri Millets", a brand of ready-to-cook millet foods. Before launch they scan the environment. *Demographic:* a large young, health-aware urban population and diabetic older consumers. *Economic:* rising urban incomes, but price-sensitive rural buyers — so they plan ₹10 sachets and 1 kg family packs. *Socio-cultural:* jowar and bajri bhakri are traditional in Maharashtra, and the shift towards Ayurvedic and "natural" food (seen in Patanjali's growth) helps. *Natural:* millets need little water, which suits drought-prone Marathwada farmers; uneven rain is a supply risk. *Technological:* they will sell through quick-commerce apps and Instagram recipe reels. *Political-legal:* FSSAI licence, Legal Metrology labelling (MRP, net weight) and GST registration are required; government promotion of millets (India's proposal led the UN to declare 2023 the International Year of Millets) is an opportunity. *Micro:* farmer producer companies as suppliers, kirana and modern trade as intermediaries, and competitors such as established FMCG millet brands. They then run research: secondary data from NSSO and trade reports, two focus groups in Nashik, and a 300-person questionnaire survey using a random sample in three cities. Data analysis shows that young working women want quick, tasty millet breakfast mixes — so that becomes the launch product.
+
+> **मराठीत समजून घ्या:** नाशिकच्या चार तरुणांनी ज्वारी-बाजरीचे तयार पीठ विकण्यापूर्वी सहाही बाह्य घटक तपासले: तरुण व आरोग्याबद्दल जागरूक लोकसंख्या, गावात कमी किमतीची मागणी, भाकरीची परंपरा, कमी पाण्यात येणारे पीक, ऑनलाइन विक्री, आणि अन्नसुरक्षा परवाना. मग पुरवठादार शेतकरी, विक्रेते आणि स्पर्धक पाहिले. शेवटी चर्चा गट आणि प्रश्नावली वापरून संशोधन केले. त्यातून कळले की नोकरी करणाऱ्या महिलांना झटपट नाश्त्याचे मिश्रण हवे आहे.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Define marketing environment; when and why should a firm scan it? (with example) | Dec 2021 Q1(a) |
+| Why monitor micro and macro environmental factors to keep pace with change? | Jun 2023 Q1(b) |
+| Case: aspects of marketing environment a new millet-marketing firm should consider | Jun 2024 Q5(a) |
+| Steps of the marketing research process (short note) | Dec 2025 Q4(d) |
+| Micro and macro marketing environment analyses (short note) | Jun 2026 Q4(b) |
+
+Solved answer: see MMPC-006-Solved-June-2023.md Q1(b)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q5(a)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q4(d)  
+Solved answer: see MMPC-006-Solved-June-2026.md Q4(b)
+
+*Unit 2 came in 5 of the 10 papers. Prepare the six macro forces with Indian examples, the macro vs micro table and the five MR steps — they also help in case studies.*
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Marketing environment = macro (outside, uncontrollable) + micro (close actors); scanning gives SWOT and guides the 4Ps.
+2. Six macro forces: demographic, economic, socio-cultural, natural, technological, political-legal.
+3. Micro: consumers, suppliers, intermediaries, competitors; macro vs micro differ in control, complexity and impact.
+4. New Indian consumer: diverse "many Indias", buyers' market after 1991, mobile-first, e-commerce, services, bottom of the pyramid (Aravind, Narayana).
+5. MR process: problem definition → research design (data, instruments, sampling) → fieldwork → analysis → report.
+
+
+## Unit 3 — Market Segmentation, Targeting and Positioning (बाजार विभाजन, लक्ष्य बाजार निवड आणि स्थान निश्चिती)
+
+```markmap
+# STP (बाजार विभाजन, लक्ष्य निवड, स्थान निश्चिती)
+## Market (बाजारपेठ)
+### Function served (उत्पादन कोणते काम करते)
+### Generic need, Levitt (मूलभूत गरज)
+## Segmentation (बाजार विभाजन)
+### Segment = subset of market (बाजाराचा उपगट)
+### Benefits and doubts (फायदे व शंका)
+### Consumer bases (ग्राहक बाजाराचे आधार)
+#### Benefit, geographic, demographic (लाभ, भौगोलिक, लोकसंख्याशास्त्रीय)
+#### Psychographic, AIO, VALS (जीवनशैली व मानसिकता)
+#### Usage rate, loyalty, generation (वापराचे प्रमाण, निष्ठा, पिढी)
+### Industrial bases (औद्योगिक बाजाराचे आधार)
+#### Customer type, size, buying situation (ग्राहक प्रकार, आकार, खरेदीची स्थिती)
+## Targeting (लक्ष्य बाजार निवड)
+### General factors (सर्वसाधारण घटक)
+### Specific factors (विशिष्ट घटक)
+### Five patterns, Abell (पाच पद्धती)
+### Undifferentiated vs differentiated (एकसमान व भिन्न विपणन)
+## Positioning (स्थान निश्चिती)
+### Importance (महत्त्व)
+### Frame of reference, POD, POP (स्पर्धेची चौकट, वेगळेपण, बरोबरी)
+### Themes (आधार)
+### Errors (चुका)
+## Repositioning (नव्याने स्थान निश्चिती)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+No single product can please every customer. People differ in income, age, place, taste and the benefit they want, so "one size fits all" does not work in modern markets. A wise marketer therefore does three things in order. First, he divides the large mixed market into smaller groups of similar buyers; this is **segmentation (बाजार विभाजन)**. Second, he chooses one or more of these groups to serve; this is **targeting (लक्ष्य बाजार निवड)**. Third, he builds a clear and different picture of his brand in the minds of the chosen buyers; this is **positioning (ग्राहकांच्या मनात उत्पादनाचे स्थान निश्चित करणे)**. Together they are called the STP approach, and the unit calls them the three pillars of modern marketing strategy. STP also saves money, because the marketing effort is focused on a well-defined group instead of being spread thinly over everyone. In short, "you cannot be everything to everyone, but you can be everything to a selected few."
+
+> **मराठीत समजून घ्या:** गावातला शिंपी सगळ्यांसाठी एकाच मापाचा सदरा शिवत नाही; तो आधी माप घेतो. बाजारपेठेचेही तसेच आहे. आधी ग्राहकांचे सारख्या गरजांचे गट पाडायचे (विभाजन), मग आपल्याला झेपतील असे गट निवडायचे (लक्ष्य निवड), आणि शेवटी त्या ग्राहकांच्या मनात आपल्या मालाची एक ठळक ओळख तयार करायची (स्थान निश्चिती). यामुळे पैसा आणि मेहनत योग्य ठिकाणी लागते.
+
+### 2. The concept of a market (बाजारपेठ म्हणजे काय?)
+
+Before dividing a market, we must know what "market" means. The word has two related meanings. In the first meaning, a market is the network of institutions, such as wholesalers, distributors, stockists and retailers, that deal in a product. In the second meaning, it is the **demand (मागणी)** for a product, as when we say "the market for electric cars". The two are linked, because without the network it is hard to serve the demand. In this unit we use the second meaning: the "market for" a product.
+
+*Market defined by function.* The market for a product depends on the function (काम) the product performs and on the other products that compete with it. The function can be defined broadly or narrowly. A bus company that says "we are in transportation" competes with railways, airlines and ships. If it says "we are in road transport", it competes only with other bus operators. A firm's **business** is defined by three things: the technology it uses, the customer group it serves and the function it performs. So defining the market also defines the business.
+
+*Market defined by generic need.* A market can also be defined by the **generic need (मूलभूत गरज)** behind it, such as hunger, thirst or the need to move from place to place. Theodore Levitt, in a famous article, said that the American film industry thought it was in the "movie business" when it was really in the "entertainment business". Because of this narrow view it did not see television coming as a competitor. So thinking in terms of generic need helps a firm to see all its competitors and all its options before entering a segment. For example, the generic need behind cosmetics is the hope of looking good; behind elevators, safe and fast vertical movement in buildings; behind smartphones, staying in touch at all times; behind edible oil, energy.
+
+*Problems with the generic-need view.* The unit gives three limits. First, "need" is a vague word; there is no agreed list of human needs. Second, Levitt assumes one product serves one high-level need, which is not always true. A postage stamp serves the need to send mail, and it also serves the hobby of stamp collectors (philately); these two markets cannot be put under one generic need. Third, serving the same generic need does not always mean two products compete. A sundial and a wrist-watch both measure time but do not compete. So the marketer must still use judgement and research to decide how broadly to define the market.
+
+> **मराठीत समजून घ्या:** एस.टी. महामंडळ स्वतःला फक्त "बस सेवा" समजते की "प्रवासाची सोय" समजते, यावर त्याचे स्पर्धक ठरतात. दुसऱ्या दृष्टीने पाहिले तर रेल्वे, खासगी गाड्या आणि विमानेही स्पर्धक होतात. लेव्हिट म्हणतात, उत्पादन कोणती मूलभूत गरज भागवते ते ओळखा; नाहीतर चित्रपट उद्योगासारखी दूरचित्रवाणीची स्पर्धा दिसत नाही. पण प्रत्येक वेळी ही पद्धत पुरेशी नसते, म्हणून सारासार विचार आणि पाहणीही लागते.
+
+### 3. The concept of a segment and meaning of market segmentation (उपगट आणि बाजार विभाजनाचा अर्थ)
+
+Buyers in one market want the product for broadly the same function, but they judge "the right choice" by different criteria. All buyers of smart TVs want a television, yet some care most about price, some about picture quality and some about apps. In theory every buyer is a market in himself. In practice, buyers with similar wants can be grouped into sub-classes. A **market segment (बाजाराचा उपगट / ग्राहक गट)** is such a sub-class: a group of buyers who seek the same aspects of a product. The market is the set and the segment is a subset. The process of identifying these groups is called **market segmentation (बाजार विभाजन)**.
+
+*Segment and market as means and goals.* The book adds three points. Because goals can be met by different means, different segments may demand quite different substitutes, for example an electric razor instead of a safety razor. Because buyers can move between markets that serve the same higher goal, a single market can become unstable, as cinema lost viewers to TV. And because people choose only from what is available, they are never fully satisfied; there is always room for a better-matched product.
+
+*How far to divide?* Buyers inside a segment are more alike than buyers in the whole market, but some differences always remain. In theory you could keep dividing until each segment has only one buyer. In practice, how far you go depends on two things: whether small segments are commercially viable (profitable enough), and what rivals are doing. Also, wants change over time, so segments must be watched and the offering adapted.
+
+*Meaning in simple words.* Take bathing soap. We all use it, but we want different things from it. Lux, Dove, Santoor and Vivel aim at beauty-conscious buyers; Margo and Medimix at the herbal and medicinal segment; Lifebuoy and Cinthol at the price-sensitive mass segment (as the unit describes). Segmentation therefore means dividing a **heterogeneous (विविध प्रकारच्या)** market into groups that are each **homogeneous (एकसारखे)** in some important respect, and serving each group with a matching product. Remember: it is the customers who are segmented, not the products or prices.
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Market | Demand for a product from buyers who want the same function | बाजारपेठ |
+| Generic need | The basic need behind a product (food, travel, entertainment) | मूलभूत गरज |
+| Segment | A sub-group of buyers who want the same things | ग्राहकांचा उपगट |
+| Segmentation | Dividing a mixed market into similar groups | बाजार विभाजन |
+| Target market | Group of buyers the firm decides to serve | लक्ष्य बाजार |
+| Positioning | Creating a clear, distinct image in the buyer's mind | स्थान निश्चिती |
+| Mass marketing | One product, one message for the whole market | सर्वांसाठी एकच विपणन |
+| AIO | Activities, Interests, Opinions of a person | कृती, आवडी, मते |
+| POD / POP | Point where the brand is different / equal to rivals | वेगळेपणाचा मुद्दा / बरोबरीचा मुद्दा |
+| USP | Unique selling proposition, the one special reason to buy | विक्रीचा खास मुद्दा |
+| Repositioning | Changing an existing position in the buyer's mind | नव्याने स्थान निश्चिती |
+
+> **मराठीत समजून घ्या:** साबण सगळेच वापरतात, पण कुणाला सौंदर्य हवे, कुणाला कडुलिंबासारखा औषधी गुण हवा, तर कुणाला स्वस्त साबण हवा. अशा सारख्या अपेक्षा असणाऱ्या ग्राहकांचा गट म्हणजे उपगट. मोठ्या, संमिश्र बाजाराचे असे गट पाडणे म्हणजे बाजार विभाजन. लक्षात ठेवा, विभाजन ग्राहकांचे होते, मालाचे नाही. किती बारीक गट पाडायचे हे नफा आणि स्पर्धक काय करतात यावर ठरते.
+
+### 4. Benefits and doubts about segmentation (विभाजनाचे फायदे आणि शंका)
+
+A student may ask: if a firm makes separate products and campaigns for each segment, won't costs of research, product development and promotion rise a lot? The opposite of segmentation is **market aggregation or mass marketing (सर्व बाजाराला एकच माल)**. Sellers of commodities like sugar and kerosene often use an undifferentiated approach: mass production, mass distribution and mass advertising for everyone. This keeps costs low and is easy to manage. Yet in practice most companies avoid it, because customer needs differ and "one size fits all" no longer works.
+
+*Benefits of segmentation.*
+1. *Better use of the market.* The firm can choose niches (small, well-defined segments) that match its resources, instead of fighting giants everywhere.
+2. *Sharper strategy.* Product, price, promotion and place can be focused on one clear group.
+3. *Customer loyalty (ग्राहकांची निष्ठा).* When the offer fits a group well, those buyers keep coming back.
+4. *Spotting opportunities.* An alert marketer can find segments where established firms are performing poorly and enter there.
+5. *Customer satisfaction.* The firm can deliver the exact value that the segment considers important.
+
+*Doubts about segmentation.*
+1. *Segments are not watertight.* What we really group is "anticipated orders", not people. The same person may buy Sensodyne for sensitive teeth and Colgate for the family. This does not mean segments are meaningless; one buyer may buy for different members, reasons or simply for variety.
+2. *Not only product forms.* Segmentation is often shown through different product forms, but it can also be done through distribution, price or promoted image.
+3. *Tiny differences between brands.* Where brands differ only marginally and the market is not really divided, segmentation serves little purpose and may not be feasible.
+
+> **मराठीत समजून घ्या:** साखर किंवा रॉकेलसारख्या वस्तू सगळ्यांना एकाच प्रकारे विकल्या जातात, त्यामुळे खर्च कमी राहतो. पण बहुतेक वस्तूंमध्ये ग्राहकांच्या गरजा वेगळ्या असतात, म्हणून विभाजन फायद्याचे ठरते: ग्राहक टिकतो, नवी संधी दिसते आणि समाधान वाढते. मात्र एकच माणूस दोन वेगवेगळ्या गटांचा माल घेऊ शकतो, आणि जिथे सगळे माल जवळपास सारखेच आहेत तिथे विभाजनाचा फारसा उपयोग होत नाही.
+
+### 5. Bases for segmenting consumer markets (ग्राहक बाजार विभाजनाचे आधार)
+
+There is no single correct way to divide a market. A marketer tries several variables, alone or together, to see the market structure clearly. The main bases in the unit are explained below.
+
+```mermaid
+flowchart TD
+    A["Bases for consumer segmentation<br/>विभाजनाचे आधार"] --> B["Benefit sought<br/>अपेक्षित लाभ"]
+    A --> G["Geographic<br/>भौगोलिक"]
+    A --> D["Demographic<br/>लोकसंख्याशास्त्रीय"]
+    A --> P["Psychographic<br/>जीवनशैली व मानसिकता"]
+    A --> U["Usage rate and loyalty<br/>वापर व निष्ठा"]
+    A --> N["Generation<br/>पिढी"]
+    D --> S["Social class, family life cycle"]
+    P --> V["AIO, personality, VALS"]
+```
+*Figure: Main bases for segmenting consumer markets (draw this in the exam)*
+
+#### (a) Benefit segmentation (लाभावर आधारित विभाजन)
+
+Here the market is divided by the **benefit (लाभ)** people seek from the product. Russell Haley, who coined the term, divided the toothpaste market into four benefit segments: those who want flavour and good appearance, those who want bright teeth, those who want decay prevention, and those who want a low price. After grouping buyers by benefit, we describe each group by who they are (demographics) and what they do (behaviour and lifestyle). In Haley's study, the bright-teeth seekers were sociable, active teenagers, while the decay-prevention seekers had large families, used a lot of toothpaste and were conservative. So benefit segmentation needs three answers: the main benefits people look for, the kind of people who want each benefit, and the brands that deliver each benefit. It is powerful because it starts from the real reason for buying. In India one can see this in toothpaste: Sensodyne speaks to sensitive teeth, Dabur Red and Patanjali Dant Kanti to the Ayurvedic or herbal buyer, and Close-Up to fresh breath and confidence.
+
+#### (b) Geographic segmentation (भौगोलिक विभाजन)
+
+Here the market is divided by location: nations, regions, states, cities, or rural, urban and semi-urban areas. Climate can also be a basis. The logic is that people living in the same area share some needs and tastes. Coffee is drunk more in South India, while tea is the usual drink in much of the North, and in many parts of the North-East people like tea without milk and sugar. Firms therefore offer different blends for different regions; the unit calls Tata Tea a classic example of geographic segmentation.
+
+The unit also gives a recent urban-rural example. During the COVID-19 lockdown, buyers in big cities bought larger packs and more items per store visit, though they visited less often. In smaller towns and villages, low-priced small packs sold more once supply chains improved. The unit names Nestle, Dabur, Godrej Consumer Products, Parle Products and Wipro Consumer Care as firms that saw this pattern. Migrant workers who went back home also kept asking for the brands they had used in the cities.
+
+#### (c) Demographic segmentation (लोकसंख्याशास्त्रीय विभाजन)
+
+**Demographic (लोकसंख्येच्या मोजता येणाऱ्या वैशिष्ट्यांवर आधारित)** variables are age, gender, family size, income, occupation, education, location, religion, race and nationality. They are the most popular bases because they are easy to measure and data is easily available. The marketer uses them to guess what each group is likely to want. For example, baby food is divided by age, shaving products by gender, cars by income, and pack sizes by family size.
+
+*Social class (सामाजिक वर्ग).* Several demographic variables can be combined into social class, using occupation alone or a mix of occupation, source of income and type of house or locality. Social class strongly affects choice of clothes, furniture, leisure activities and reading habits.
+
+*Family life cycle (कौटुंबिक जीवनचक्र).* Each stage combines age, marital status and the age of children. A young couple with a baby wants different things from an older couple whose children have left home. The unit lists these stages: young single living away from home; young married, no children; young married with youngest child under six; young married with youngest child six or over; older married with dependent children; older married with no children at home; older single. Banks, car makers and travel firms plan their offers around these stages.
+
+#### (d) Psychographic segmentation (जीवनशैली व मानसिकतेवर आधारित विभाजन)
+
+**Psychographics (मानसिकता व जीवनशैलीचा अभ्यास)** studies people by their activities, interests and opinions, called **AIO**. It goes beyond age or income and tries to understand what really drives behaviour: emotions, values, attitudes and even biases. Lifestyle segmentation has been used for cars, women's clothing, cosmetics, beverages and furniture.
+
+*How to use it.* The researcher asks consumers to respond to many AIO statements, together with demographic questions, and then uses statistics to group similar answers. This gives a richer profile of users and non-users. The unit cites a study which found that users of eye make-up were younger, better educated, more often working outside the home, and more fashion-conscious and progressive than non-users. Such a profile helps choose media and advertising content, and also points to other products that fit the same lifestyle.
+
+| Activities | Interests | Opinions | Demographics |
+|---|---|---|---|
+| Work, hobbies | Home, job | Social issues, politics | Age, education |
+| Entertainment, clubs | Community, food | Education, culture | Income, occupation |
+| Sports, shopping | Media | | Family size, dwelling, life-cycle stage |
+
+*Personality variables.* Personality traits also help. A key idea is **self-image (स्वतःविषयीची प्रतिमा)**: buyers prefer brands whose image matches how they see themselves, and advertisers build brand images to match. Other traits used are impulsiveness, sociability, achievement orientation, self-confidence, conservatism, prestige-consciousness, openness to change, thrift and sentimentality.
+
+*VALS.* VALS (Values and Lifestyles) is a well-known psychographic tool; the unit notes that CyberMedia Research worked with SRIC-BI to develop it for India. It groups people on two dimensions. The first is primary motivation: ideals (guided by knowledge and principles), achievement (want products that show success) or self-expression (want activity, variety and risk). The second is resources, such as self-confidence, energy, innovativeness and income. The four higher-resource groups are innovators, thinkers, achievers and experiencers; the four lower-resource groups are believers, strivers, makers and survivors.
+
+#### (e) Other bases: usage rate, brand loyalty and generation
+
+*Usage rate (वापराचे प्रमाण).* Buyers are grouped as heavy, medium and light users. The aim is to find the heavy users and appeal to them directly. In soft drinks, for example, young people are the heavy users, so the companies focus on them.
+
+*Brand loyalty (नाममुद्रेशी निष्ठा).* Buyers fall into four groups: hard-core loyals (always one brand), split or soft-core loyals (two or three brands), shifting loyals (move from one brand to another over time) and switchers (no loyalty). Firms reward loyal buyers; frequent-flyer schemes of airlines are an example.
+
+*Generation (पिढी).* Each generation is shaped by the times in which it grows up. Youth, and even children of 4–14, now influence family purchases through smartphones and messaging. Marketers use social media and analytics to follow these changing profiles; hotels and travel firms even "micro-target" individual customers with tailored offers.
+
+> **मराठीत समजून घ्या:** बाजाराचे गट अनेक प्रकारे पाडता येतात. कुणाला दात चमकदार हवेत तर कुणाला किडीपासून संरक्षण (लाभ). दक्षिणेत कॉफी, उत्तरेत चहा (भौगोलिक). वय, उत्पन्न, कुटुंबाचा आकार (लोकसंख्याशास्त्रीय). कोणाचे छंद, आवडी, मते काय आहेत (जीवनशैली). कोण किती वापरतो आणि एकाच नाममुद्रेशी किती निष्ठावान आहे (वापर व निष्ठा). किराणा दुकानदारही आपले नेहमीचे गिऱ्हाईक आणि अधूनमधून येणारे गिऱ्हाईक असा फरक करतोच.
+
+### 6. Segmenting industrial (organisational) markets (औद्योगिक बाजाराचे विभाजन)
+
+Industrial markets are segmented in much the same way as consumer markets, with comparable variables. Segmenting by end-use application is really benefit segmentation; segmenting by location is a demographic basis; and segmenting by how a company buys is a behavioural basis. As the seller learns more, it can also segment by the technical, economic and commercial criteria buyers use to choose suppliers. When a customer is very large with special needs, that single customer may be treated as a segment and approached with a tailor-made strategy. The unit gives three common bases.
+
+1. *Type of customer (ग्राहकाचा प्रकार).* A pump maker can divide its market by end-user industry: automobile makers, electrical appliance makers, government departments and so on. Each group needs different specifications and service.
+2. *Customer size (ग्राहकाचा आकार).* Firms often run separate systems for major and minor accounts. An office-furniture maker may handle big corporate accounts through national account managers working with field managers, while small accounts are served through authorised dealers and field staff.
+3. *Type of buying situation (खरेदीची स्थिती).* Organisations face a new buy (first purchase), a modified re-buy (repeat purchase with some changes) or a straight re-buy (routine repeat order). Each needs a different selling approach: heavy technical help for a new buy, and reliable supply and easy reordering for a straight re-buy.
+
+*Consumer vs industrial segmentation.* Consumer segmentation deals with millions of individual buyers and uses age, lifestyle and benefits. Industrial segmentation deals with fewer, larger buyers and uses industry type, size, location, buying procedure and supplier-selection criteria. An Indian example: a steel maker such as Tata Steel serves automobile, construction and consumer-durable makers with different grades, and handles a large car maker as a key account while small fabricators are served through distributors.
+
+> **मराठीत समजून घ्या:** कारखान्यांना माल विकतानाही गट पाडावे लागतात. पंप बनवणारी कंपनी शेती, वाहन कारखाने आणि सरकारी विभाग यांना वेगवेगळे पंप विकते (ग्राहकाचा प्रकार). मोठ्या ग्राहकांची स्वतंत्र काळजी घेतली जाते, तर लहान ग्राहकांना विक्रेत्यांमार्फत माल दिला जातो (आकार). पहिल्यांदा खरेदी, बदल करून खरेदी आणि नेहमीची खरेदी यानुसार विक्रीची पद्धत बदलते (खरेदीची स्थिती).
+
+### 7. Market targeting (लक्ष्य बाजार निवड)
+
+Not every segment is worth serving. A **target market (लक्ष्य बाजार)** is a set of buyers with common needs or characteristics whom the company decides to serve. Choosing it is a key decision, because every marketing programme costs money, and we can judge the return only if we know exactly whom the programme is aimed at. The unit says segments should be judged on two kinds of factors.
+
+*General factors (सर्वसाधारण घटक).*
+1. *Company thrust.* What does it take to succeed in this segment, and can our marketing, production, finance and people provide it? The firm should enter where its strengths give it an edge.
+2. *Size and growth potential.* Look at both current size and future growth; current demand alone can mislead.
+3. *Investment needed.* Count both entry costs and the cost of building market share.
+4. *Profitability.* Estimate future sales and costs. Low value-added products make profit risky.
+5. *Risk.* Besides the risk that buyers may not respond, there is the risk that a new product eats into the sales of the firm's own existing products (cannibalisation).
+6. *Competition.* Choosing a segment also means choosing your competitors. A big segment already held by strong rivals must be judged by cost-benefit analysis.
+
+*Specific segmentation factors (विशिष्ट घटक).*
+1. *Segment durability.* Segments based on fads and fashions are short-lived; do not invest heavily for the long term in them.
+2. *Mobility.* If members keep moving in and out of the segment (the unit's example is hair oil), the firm must keep attracting new users to keep sales stable.
+3. *Visibility.* If the segment's want is very distinctive, loyalty will be high and the segment stable, though other buyers may feel the product is "not for them".
+4. *Accessibility.* The segment must be reachable through existing media and distribution channels; otherwise segmentation is useless.
+
+These factors must be weighed for the firm's own situation; there is no fixed formula.
+
+> **मराठीत समजून घ्या:** सगळे गट निवडायचे नसतात. शेतकरी जसे जमीन, पाणी, भांडवल, बाजारभाव आणि धोका पाहून पीक निवडतो, तसेच कंपनी गटाचा आकार, वाढ, लागणारी गुंतवणूक, नफा, धोका आणि स्पर्धा पाहते. शिवाय तो गट टिकाऊ आहे का, त्यात ग्राहक सतत येतात-जातात का, आणि त्यांच्यापर्यंत जाहिरात व माल पोहोचवता येतो का हेही तपासते.
+
+### 8. Evaluation and selection of market segments (गटांचे मूल्यमापन व निवड)
+
+After judging each segment's attractiveness against the firm's objectives, resources, competencies and vision, and against size, growth, profit and economies of scale, the firm chooses one or more segments. A hotel group, for instance, may target families, business executives, women travellers or international tourists. Derek Abell described five patterns of selection.
+
+```mermaid
+flowchart TD
+    T["Target market selection<br/>लक्ष्य बाजार निवडीच्या पद्धती"] --> A["Single-segment concentration<br/>एकाच गटावर लक्ष"]
+    T --> B["Selective specialisation<br/>निवडक गट"]
+    T --> C["Product specialisation<br/>एक उत्पादन, अनेक गट"]
+    T --> D["Market specialisation<br/>एक गट, अनेक उत्पादने"]
+    T --> E["Full market coverage<br/>संपूर्ण बाजार"]
+    E --> F["Undifferentiated<br/>एकसमान विपणन"]
+    E --> G["Differentiated<br/>भिन्न विपणन"]
+```
+*Figure: Abell's five patterns of target market selection (draw this in the exam)*
+
+1. **Single-segment concentration (एकाच गटावर लक्ष).** The firm serves only one segment and learns its needs deeply, gaining a strong position. Nirma washing powder was launched for the low-income segment. Woodland offered footwear styles for 13-year-olds for skateboarding, surfing and biking instead of ordinary sports shoes. *Risk:* if that one segment declines, the firm suffers.
+2. *Selective specialisation (निवडक विशेषीकरण).* The firm picks several attractive segments that may have little in common. This spreads risk, but there may be little synergy (shared benefit) between them.
+3. *Product specialisation (उत्पादन विशेषीकरण).* One product is sold to many customer groups, such as a laptop maker selling to individuals, government, schools and software firms. *Risk:* a new technology can replace the product, as happened to typewriters and landline phones.
+4. *Market specialisation (बाजार विशेषीकरण).* The firm serves many needs of one customer group, such as a pharma company selling a range of products to hospital surgeons. *Risk:* too much dependence on one group.
+5. **Full market coverage (संपूर्ण बाजार व्याप्ती).** Large firms try to serve all groups with all the products they need. HUL with its many soap brands and Maruti Suzuki with its range of car models are examples. This is done in two ways:
+   - *Undifferentiated (mass) marketing:* ignore differences and offer one product to all, with mass production, distribution and promotion. HUL once offered Surf to the whole market, and Hindustan Motors (Ambassador) and Premier (Padmini, a Fiat design) sold one car for years. *Merit:* low cost due to scale.
+   - *Differentiated marketing:* offer different products to different segments, like HUL's range of soaps. Costs rise, but total sales and market share grow, often leading to market leadership.
+
+> **मराठीत समजून घ्या:** एखादा मिठाईवाला फक्त पेढ्यांमध्ये नाव कमावतो (एकाच गटावर लक्ष). दुसरा फक्त लग्नसमारंभासाठी सगळे पदार्थ पुरवतो (एक गट, अनेक उत्पादने). तिसरा एकच प्रकारचा फरसाण हॉटेल, दुकाने आणि घरांना विकतो (एक उत्पादन, अनेक गट). मोठी कंपनी मात्र प्रत्येक गटासाठी वेगळा माल आणते, जसे वेगवेगळ्या किमतींचे आणि गुणांचे साबण. ही संपूर्ण बाजार व्याप्ती आहे.
+
+### 9. Market positioning: meaning and requirements (स्थान निश्चितीचा अर्थ व गरज)
+
+After choosing the target segment, the firm must place its product clearly in the minds of those buyers. **Product positioning (उत्पादनाची स्थान निश्चिती)** is creating a clear image, in the minds of the target customers, of what the product is and what benefits it gives. Segmentation finds groups and builds products for them; positioning carries the message about the product back to the right group. So positioning is the complement (पूरक भाग) of segmentation.
+
+The position is the place the product holds in the consumer's "perceptual space" compared with rival products, usually expressed in terms of attributes like "cheap", "strong" or "safe". Al Ries and Jack Trout put it simply: positioning is not what you do to the product; it is what you do to the mind of the prospect. Kotler defines it as designing the company's offering and image to occupy a distinctive place in the minds of the target market. **Brand positioning** means planting the brand's unique benefits and differences in the customer's mind. Positioning should be measured by actual buyer perceptions, not by what the company believes.
+
+*Why it is needed.* Consumers today face a flood of messages from newspapers, TV, radio, the internet, fairs, events and hoardings. They cannot process all of it. At any time they pursue one consumption goal, so other messages are ignored; and memory is limited and distorts what it stores. To simplify buying and reduce mental strain, consumers sort competing brands into mental slots and rank them on a few attributes. A brand that does not hold a clear slot is simply forgotten.
+
+> **मराठीत समजून घ्या:** स्थान निश्चिती म्हणजे ग्राहकाच्या मनात आपल्या मालासाठी एक खास कप्पा तयार करणे. रोज इतक्या जाहिराती दिसतात की माणूस सगळ्या लक्षात ठेवत नाही. "जखमेसाठी जंतुनाशक" म्हटले की बहुतेकांना एकच नाव आठवते; हे त्या नाममुद्रेचे मनातील स्थान आहे. उत्पादनात काय केले यापेक्षा ग्राहकाच्या मनात काय ठसले ते महत्त्वाचे.
+
+### 10. Why positioning is important (स्थान निश्चितीचे महत्त्व)
+
+1. *No product can be everything to everyone.* Positioning uses product differences to give the brand a clear identity for a chosen group.
+2. *A bridge.* It connects the company's offer with the target market.
+3. *Guides the 4Ps.* Once the position is clear, product features, price, distribution and promotion can all be planned to support it. A premium position needs a premium price and selective outlets.
+4. *Helps both sides.* It clarifies the essence of the brand for the marketer and tells the customer what goal the brand will help achieve.
+5. *Better communication.* Promotion becomes more effective because it is based on consumer insights.
+
+These points also answer the short note "Importance of product positioning". In an answer, add that good positioning builds loyalty, supports a higher price and protects the brand against copycats.
+
+> **मराठीत समजून घ्या:** स्थान निश्चित झाले की किंमत, जाहिरात, दुकानांची निवड आणि मालाचे गुण हे सगळे एकाच दिशेने ठरवता येतात. महागडे घड्याळ स्वस्त जत्रेत विकले जात नाही. ग्राहकालाही लगेच कळते की हा माल आपल्यासाठी आहे की नाही. त्यामुळे जाहिरातीचा पैसा वाया जात नाही.
+
+### 11. Developing the positioning strategy (स्थान निश्चितीचे धोरण तयार करणे)
+
+Successful positioning comes from handling several tasks together. The first task is to understand how to lodge the brand in the customer's mind. This needs a deep analysis of the industry, the nature of competition, the dominant players and their strengths and weaknesses. Only then can positioning opportunities be found.
+
+#### Analysis of competitive positioning
+
+Marketers study how rival brands are positioned on the attributes that matter to the target segment, and compare their actual position with the buyers' **ideal position**. Marketing research helps find this ideal. The analysis has these parts.
+
+- *Competitive frame of reference (स्पर्धेची चौकट).* Decide which brands to compare against. Competition can be seen from the industry view (firms making close substitutes) or the market view (firms satisfying the same customer need). Avoid **marketing myopia (विपणनातील संकुचित दृष्टी)**; the unit notes that BSNL focused on landlines and missed the mobile phone opportunity.
+- *Analysing competitors.* Study each rival's strengths, weaknesses, objectives, strategies, history, size, management and financial position.
+- **Points-of-difference (PODs, वेगळेपणाचे मुद्दे)** and **points-of-parity (POPs, बरोबरीचे मुद्दे).** A POD is an attribute or benefit strongly linked to the brand and believed by customers to be special. The unit's examples are Zomato (technology-driven personalisation), Maruti Swift (spacious cabin and legroom) and Honda Activa (engine reliability and service convenience). A POP is an attribute that the brand shares with others; it is needed just to be considered. When Savlon entered against Dettol, whose strong smell, cloudy-in-water look and sting were well known, it matched Dettol as an antiseptic (parity) and stressed "no sting" and superior efficacy as its difference.
+- *Multiple frames of reference.* When there are many rivals, the firm picks the most important set as its frame. In a crowded market it may enter only by finding a segment where rivals underperform and offering a USP there. If rivals sit in many sub-categories, a positioning platform can be built for each.
+
+*Example from the unit: P&G's Ariel.* P&G entered the Indian detergent market with Ariel in 1991, when Nirma, Surf, Rin and Wheel were strong. Ariel took the position of removing the toughest stains in one wash, using enzymes and bleach without harming clothes. As washing machines spread, it added variants such as Ariel Matic for front-load and top-load machines, and Ariel 3-in-1 PODs (pre-dosed liquid capsules) in 2020. Its broad theme is that clothes are like precious memories that must be preserved.
+
+#### Which differences are worth using?
+
+Not every difference is worth promoting. A useful difference should be:
+
+| Criterion | Meaning |
+|---|---|
+| Important | Gives a benefit the target buyers value highly |
+| Distinctive | The firm offers it better than rivals |
+| Superior | Better than other ways of getting the same benefit |
+| Communicable | Can be shown and explained to buyers |
+| Pre-emptive | Rivals cannot copy it easily |
+| Affordable | Buyers can pay for it |
+| Profitable | The firm earns a profit by offering it |
+
+> **मराठीत समजून घ्या:** आधी ठरवा आपली तुलना कोणाशी आहे. मग स्पर्धकांची ताकद आणि कमकुवतपणा पाहा. ग्राहकाला अपेक्षित असलेल्या गोष्टींत आपण स्पर्धकांच्या बरोबरीचे असले पाहिजे (बरोबरीचे मुद्दे), आणि किमान एका गोष्टीत वेगळे व सरस असले पाहिजे (वेगळेपणाचे मुद्दे). डेटॉलसारखेच जंतुनाशक, पण जखमेला न झोंबणारे, हा सॅव्हलॉनचा खास मुद्दा होता. हा फरक महत्त्वाचा, सहज कॉपी न होणारा आणि ग्राहकाला परवडणारा असावा.
+
+### 12. Deciding the positioning theme (स्थान निश्चितीचा आधार निवडणे)
+
+A brand's position can be built on one of several themes.
+
+1. *Against a competitor.* Implicit positioning compares features without naming the rival, as many car ads do. Explicit positioning openly compares with another brand and claims to be better.
+2. *On product benefits or performance.* The brand highlights what it does for the user. Herbal skin-care products, for instance, stress natural ingredients and no side effects.
+3. *On price.* The brand aims to be among the cheapest, as supermarket chains do with their private-label (in-house) brands. Positioning on **luxury** is different: luxury brands stress prestige and quality, not price.
+4. *On the customer's desire.* The brand links itself to what the buyer wishes to feel or become.
+
+Indian examples (well known): Nirma built a low-price position against Surf; Fevicol is positioned on the performance of an unbreakable bond; Big Bazaar's old line "Isse sasta aur achha kahin nahi" was a price position.
+
+#### Competitive advantage, communication and effectiveness
+
+*Ensuring competitive advantage.* Positioning must be backed by real differentiators. **Competitive advantage (स्पर्धात्मक श्रेष्ठता)** is the firm's ability to perform in ways rivals cannot or will not match; few firms keep it for long. Firms differentiate through better-trained employees (important in hospitals, restaurants and banks), through channels (Eureka Forbes built its vacuum cleaner and water-purifier position through direct-to-home selling), and through digital convenience (Zomato, Uber and Practo).
+
+*Communicating to target customers.* Promotion carries the position to the market in a convincing, creative way, but positioning is not the same as promotion. It is a core strategic task, not something to leave to the advertising agency. Customers may read the brand differently from what was intended, and even a well-positioned brand may need repositioning later in its life cycle, so continuous monitoring is required.
+
+*Measuring effectiveness.* Check results in sales, market share, profit contribution and customer satisfaction. Companies should not change their positioning often, but should adjust it at different life-cycle stages as competition and preferences change.
+
+#### Positioning errors (स्थान निश्चितीतील चुका)
+
+| Error | What happens | Simple example |
+|---|---|---|
+| Under-positioning | Buyers have only a vague idea; nothing seems special | A new soap with no clear benefit |
+| Over-positioning | Buyers see the brand too narrowly | Many believe Apple makes only costly products, though it has a price range |
+| Confused positioning | Frequent changes and mixed messages | A brand that is "premium" one year and "cheapest" the next |
+| Doubtful positioning | Claims are not believed | "Fair in 7 days" type claims |
+
+> **मराठीत समजून घ्या:** स्थान निश्चिती स्पर्धकाशी तुलना करून, मालाच्या फायद्यावर, किमतीवर किंवा ग्राहकाच्या इच्छेवर करता येते. पण त्यामागे खरी ताकद हवी: प्रशिक्षित कर्मचारी, घरपोच सेवा किंवा सोपे ॲप. जाहिरात फक्त संदेश पोहोचवते. चार चुका टाळा: अस्पष्ट ओळख, फारच संकुचित ओळख, सतत बदलणारा गोंधळलेला संदेश आणि न पटणारे दावे.
+
+### 13. Market repositioning (बाजारात नव्याने स्थान निश्चिती)
+
+**Repositioning (नव्याने स्थान निश्चिती)** means changing the place a brand holds in customers' minds. The unit gives two reasons. First, the present positioning may have failed because of an error such as under-, over-, confused or doubtful positioning. Second, a new opportunity may appear because customers' values have changed or a new technology has changed the competition. India Post is the unit's example: to shed its image of a routine government office, it adopted the tagline "Giving Wings to Your Dreams". Repositioning follows the same steps as positioning, but the competitive advantage is chosen afresh for the new situation.
+
+Other Indian examples often quoted: Cadbury Dairy Milk moved from a children's chocolate to a treat for all ages and celebrations ("Kuch Meetha Ho Jaaye"); Lifebuoy moved from a strong carbolic soap for labourers to a family health and germ-protection soap. Repositioning is not easy. Old images die slowly, loyal users may feel lost, and the cost can be high, so it needs research, a consistent message and patience.
+
+> **मराठीत समजून घ्या:** जुनी ओळख चालेनाशी झाली किंवा ग्राहकांच्या आवडी बदलल्या की नाममुद्रेला नवी ओळख द्यावी लागते. पूर्वी चॉकलेट फक्त मुलांसाठी समजले जात असे; नंतर ते सणावाराला, आनंदाच्या प्रसंगी सगळ्यांनी खायचा गोड पदार्थ म्हणून मांडले गेले. टपाल खात्यानेही "सरकारी कार्यालय" ही प्रतिमा बदलण्याचा प्रयत्न केला. ही प्रक्रिया वेळखाऊ आणि खर्चिक असते.
+
+### Example (उदाहरण)
+
+> *Example: Titan Company's watch business (a well-known Indian case; no figures used).* Titan divides the watch market by income, age and lifestyle. **Segmentation:** price-conscious first-time buyers, young fashion-loving students, and working professionals who want a stylish, prestigious watch. **Targeting:** it uses differentiated marketing with separate brands: Sonata for value buyers, Fastrack for youth, and Titan for the premium and gifting segment. **Positioning:** Sonata on affordability, Fastrack on a bold, youthful attitude, and Titan on elegance and occasions. Each brand has its own price band, store look and advertising, so the 4Ps support the position. A similar logic is seen at Maruti Suzuki, which sells its premium models through separate Nexa showrooms and its mass models through Arena outlets.
+
+> **मराठीत समजून घ्या:** एकाच घड्याळ कंपनीने तीन वेगवेगळे ग्राहक गट ओळखले, प्रत्येकासाठी वेगळी नाममुद्रा आणली आणि प्रत्येकाची मनातील ओळख वेगळी ठेवली. स्वस्त आणि टिकाऊ, तरुणांसाठी धाडसी, आणि भेट देण्यासाठी देखणे. यालाच विभाजन, लक्ष्य निवड आणि स्थान निश्चिती म्हणतात. उत्तरात असे एक भारतीय उदाहरण नक्की लिहा.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+This unit appeared in **all 10 papers (Dec 2021 – Jun 2026)**, often twice, and in three case studies.
+
+| Question (short) | Asked in |
+|---|---|
+| Meaning of segmentation; four ways to segment a market | Dec 2021 Q1(b) |
+| Importance of product positioning (short note) | Dec 2021 Q4(a) |
+| Product positioning: need, importance, tasks for success | Jun 2022 Q3(a) |
+| Segmentation in industrial markets (short note) | Dec 2022 Q4(a) |
+| Case (low-cost airline, UDAN): bases, evaluation and selection of segments | Dec 2022 Q5(a) |
+| Concept of segment (term with example) | Jun 2023 Q1(a)(ii) |
+| Benefit segmentation (short note) | Jun 2023 Q4(b) |
+| Case (LML electric bike): STP plan | Jun 2023 Q5(ii) |
+| Consumer vs industrial segmentation; industrial bases | Dec 2023 Q1(b) |
+| Psychographic segmentation (short note) | Dec 2023 Q4(b) |
+| STP strategy; evaluation and selection of segments for a smartphone | Jun 2024 Q1(b) |
+| Case (millet start-up): target markets and positioning | Jun 2024 Q5(b) |
+| Target market; factors for a denim brand for college students | Dec 2024 Q1(b) |
+| Product differentiation (short note; links to positioning) | Dec 2024 Q4(b) |
+| Bases for segmenting e-vehicle and smartphone markets | Jun 2025 Q2(a) |
+| Case (affordable electric car): segment, target, position | Dec 2025 Q5 |
+| Market repositioning (short note) | Jun 2026 Q4(c) |
+
+No solved file exists for Dec 2021 and Jun 2022.  
+Solved answer: see MMPC-006-Solved-December-2022.md Q4(a) and Q5(a)  
+Solved answer: see MMPC-006-Solved-June-2023.md Q1(a), Q4(b) and Q5  
+Solved answer: see MMPC-006-Solved-December-2023.md Q1(b) and Q4(b)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q1(b) and Q5(b)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q1(b) and Q4(b)  
+Solved answer: see MMPC-006-Solved-June-2025.md Q2(a)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q5  
+Solved answer: see MMPC-006-Solved-June-2026.md Q4(c)
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. STP = Segmentation (divide), Targeting (choose), Positioning (place in the mind); market defined by function or generic need (Levitt).
+2. Consumer bases: benefit (Haley), geographic, demographic (social class, family life cycle), psychographic (AIO, personality, VALS), usage rate, loyalty, generation.
+3. Industrial bases: type of customer, customer size, buying situation (new buy, modified re-buy, straight re-buy).
+4. Targeting factors: thrust, size/growth, investment, profit, risk, competition + durability, mobility, visibility, accessibility; Abell's five patterns; undifferentiated vs differentiated.
+5. Positioning: Ries and Trout; frame of reference, POD/POP; themes (competitor, benefit, price); errors (under, over, confused, doubtful); repositioning (India Post).
+
+## Unit 4 — Consumer Behaviour (ग्राहक वर्तन)
+
+```markmap
+# Consumer Behaviour (ग्राहक वर्तन)
+## Meaning, importance (अर्थ, महत्त्व)
+### Personal vs organisational consumer (वैयक्तिक व संस्थात्मक ग्राहक)
+### Buyer vs user (खरेदीदार व वापरकर्ता)
+### Stimulus-response model (उत्तेजक-प्रतिसाद प्रारूप)
+## Factors (प्रभाव टाकणारे घटक)
+### Psychological (मानसिक)
+#### Motivation, Maslow (प्रेरणा)
+#### Perception, learning, attitudes (आकलन, अध्ययन, दृष्टिकोन)
+### Personal (वैयक्तिक)
+#### Age, life cycle, income (वय, जीवनचक्र, उत्पन्न)
+#### Personality, lifestyle (व्यक्तिमत्त्व, जीवनशैली)
+### Social (सामाजिक)
+#### Reference groups, family (संदर्भ गट, कुटुंब)
+#### Opinion leaders, diffusion (मतप्रवर्तक, नवकल्पनेचा प्रसार)
+### Cultural (सांस्कृतिक)
+#### Culture, subculture, social class (संस्कृती, उपसंस्कृती, सामाजिक वर्ग)
+## Decision making (निर्णय प्रक्रिया)
+### Levels of decisions (निर्णयांचे स्तर)
+### RRB, LPS, EPS (खरेदी वर्तनाचे प्रकार)
+### Five stages (पाच टप्पे)
+### Howard-Sheth, EKB, family model (प्रारूपे)
+## Organisational buying (संस्थात्मक खरेदी)
+### Eight stages (आठ टप्पे)
+### Buying centre (खरेदी निर्णय गट)
+### Four groups of factors (चार प्रकारचे घटक)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Every buyer is different. In Mr Rao's family in Hyderabad, the father, mother, son and daughter each prefer different toothpaste, soap and shampoo brands. **Consumer behaviour (ग्राहक वर्तन)** studies what people buy, why they buy, how often, from where and how they buy. Formally, it is the acts of individuals directly involved in obtaining, using and disposing of goods and services, including the decision processes that come before and decide these acts. Buying is shaped by four groups of factors: psychological, personal, social and cultural. The buyer then moves through a decision process from recognising a need to feeling satisfied or unhappy after buying. When Mr Rao buys desktop computers for his advertising agency, he follows the firm's rules and procedures; this is **organisational buying behaviour (संस्थात्मक खरेदी वर्तन)**, which is more formal and involves more people. A marketer who understands these influences can predict and shape buying, and so reduce the risk of his strategies.
+
+> **मराठीत समजून घ्या:** एकाच घरात वडिलांना एक साबण, आईला दुसरा आणि मुलांना तिसरा आवडतो. माणसे काय, का, कधी, कुठून आणि कशी खरेदी करतात याचा अभ्यास म्हणजे ग्राहक वर्तन. तेच राव साहेब घरासाठी खरेदी करताना मनासारखे निर्णय घेतात, पण कार्यालयासाठी संगणक घेताना नियम, निविदा आणि वरिष्ठांची मंजुरी पाळतात. हे दोन्ही प्रकार या घटकात शिकायचे आहेत.
+
+### 2. Consumer behaviour and its importance for marketers (ग्राहक वर्तनाचे विपणनातील महत्त्व)
+
+Consumers differ in gender, age, education, occupation, income, family set-up, religion, nationality and social status. Because of these differences they have different needs, and they buy only what they think will satisfy those needs. Groups of consumers who buy different products, or different versions of one product, form different **market segments**. To serve each segment well, the marketer must understand why behaviour differs; that is what consumer behaviour explains.
+
+*Why marketers study it.*
+1. *Designing strategy for each segment.* The 4Ps can be matched to each group only when their behaviour is understood.
+2. *Keeping up with change.* Tastes change fast with technology. Consumer behaviour gives early clues about new needs. The unit cites Indian buyers moving from old CRT colour TVs to smart TVs for life-like pictures and apps.
+3. *Understanding the process.* Purchase is only one step in a process influenced by internal (psychological) and external (environmental) factors. Many of these can be analysed, and some can be influenced by marketing.
+4. *Predicting and influencing behaviour.* Prediction is never perfect, but it reduces the risk of marketing decisions. The marketer's real interest is to make sure the strategy leads to a purchase.
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Consumer behaviour | Study of how and why people buy and use products | ग्राहक वर्तन |
+| Motive | A need strong enough to push action | प्रेरणा / हेतू |
+| Perception | How a person selects and interprets stimuli | आकलन |
+| Learning | Change in behaviour from past experience | अनुभवातून शिकणे |
+| Attitude | Lasting feeling and tendency towards an object | दृष्टिकोन / मनोवृत्ती |
+| Reference group | Group used as a standard for one's own behaviour | संदर्भ गट |
+| Opinion leader | Person who informally influences others' choices | मतप्रवर्तक |
+| Sub-culture | A culture within the larger culture | उपसंस्कृती |
+| Cognitive dissonance | Post-purchase doubt and discomfort | खरेदीनंतरची मनातील अस्वस्थता |
+| Gatekeeper | Person who controls information flow | माहितीचा द्वारपाल |
+| Buying centre | All people involved in an organisation's purchase | खरेदी निर्णय गट |
+| Straight re-buy | Routine repeat order without change | नेहमीची पुनर्खरेदी |
+
+> **मराठीत समजून घ्या:** दुकानदाराला आपल्या गिऱ्हाईकाची आवड-निवड कळली की तो योग्य माल, योग्य किंमत आणि योग्य वेळी ठेवतो. कंपन्यांनाही ग्राहकाचे मन ओळखावे लागते. जुन्या जाड दूरचित्रवाणी संचांवरून लोक पातळ, इंटरनेट जोडलेल्या संचांकडे वळले, हे ओळखणाऱ्या कंपन्या पुढे गेल्या. ग्राहक वर्तनाच्या अभ्यासाने अंदाज अचूक होतात आणि धोका कमी होतो.
+
+### 3. Types of consumers, and buyer versus user (ग्राहकांचे प्रकार; खरेदीदार व वापरकर्ता)
+
+*Types of consumers.* There are two types. A **personal consumer (वैयक्तिक ग्राहक)** buys for his own or his family's use, like a shirt for yourself. An **organisational consumer (संस्थात्मक ग्राहक)** buys for running an organisation: business firms, government bodies, and non-business bodies like hospitals, temples and trusts. Buying a computer for your office makes you an organisational buyer.
+
+*Buyer versus user.* Often the person who buys is not the one who uses. A mother buys toys and clothes that her children use; a car bought by one spouse is used by the whole family. So who should the marketer study, the buyer or the user? In many cases the household, not the individual, is taken as the unit of study. Because the user's likes still shape the buyer's choice, many firms speak to both. Maggi noodles and Rasna appeal to children through taste and fun, and to mothers through convenience (Maggi) and economy (Rasna).
+
+> **मराठीत समजून घ्या:** लहान मुलांचे दूध आई विकत घेते पण पितात मुले. म्हणून कंपन्या जाहिरातीत मुलांना चव आणि मजा दाखवतात, तर आईला सोय आणि बचत सांगतात. खरेदी करणारा आणि वापरणारा वेगळे असू शकतात, हे लक्षात ठेवा. घरासाठी घेतलेला माल वैयक्तिक खरेदी, तर दवाखाना, मंदिर किंवा कार्यालयासाठी घेतलेला माल संस्थात्मक खरेदी.
+
+### 4. A model of consumer behaviour (ग्राहक वर्तनाचे साधे प्रारूप)
+
+A purchase decision comes from a complex interplay of many variables. The simple model has three parts: input, process and output, also called the **stimulus-response model (उत्तेजक-प्रतिसाद प्रारूप)**.
+
+```mermaid
+flowchart TD
+    A["Marketing stimuli<br/>Product, Price, Promotion, Place"] --> C["Buyer characteristics<br/>ग्राहकाची वैशिष्ट्ये"]
+    B["Other stimuli<br/>Economic, Technological, Political, Social"] --> C
+    C --> D["Buyer decision process<br/>निर्णय प्रक्रिया"]
+    D --> E["Response: product, brand, dealer,<br/>timing, amount<br/>खरेदीचा निर्णय"]
+```
+*Figure: Simple stimulus-response model of consumer behaviour (draw this in the exam)*
+
+*Input.* The company's marketing stimuli (product, price, promotion, distribution) reach the consumer together with other stimuli from the environment: economic, technological, political, social and cultural.
+
+*Process.* The consumer already has a frame of mind built over the years by culture, religion, society, family and psychology. These **buyer characteristics** work mostly at a sub-conscious level. The consumer receives, retains, interprets and evaluates the stimuli in his own way. This may take seconds (a cold drink) or months (a house).
+
+*Output.* The result is a set of decisions: product choice, brand choice, dealer choice, purchase timing and purchase amount, or a decision not to buy.
+
+*Example from the unit.* Tired after work on a hot day, you see a hoarding for a cool lemonade. That is the first stimulus. At the shop, the display, other buyers' choices, point-of-purchase material and your past experience with brands X, Y and Z act as further stimuli. You pick one brand. Stimulus, decision process and response together make the simple model.
+
+> **मराठीत समजून घ्या:** उन्हातून घरी येताना रस्त्यात थंड सरबताची जाहिरात दिसली (उत्तेजक). मनात आधीच्या आठवणी, आवडी आणि सवयी काम करतात (ग्राहकाची वैशिष्ट्ये व निर्णय प्रक्रिया). शेवटी आपण विशिष्ट नाममुद्रेचे सरबत, विशिष्ट दुकानातून, एक बाटली घेतो (प्रतिसाद). बाहेरून येणारी माहिती, मनातली प्रक्रिया आणि शेवटचा निर्णय हे तीन भाग नीट लक्षात ठेवा.
+
+### 5. Factors influencing consumer behaviour: an overview (प्रभाव टाकणारे घटक)
+
+Behaviour is affected by personal motives, needs, attitudes, values, personality, socio-economic and cultural background, age, gender and profession, and by social influences from family, friends, colleagues and society. Each person has his own standards: one thinks the best use of savings is a holiday, the spouse prefers a house, a colleague prefers shares. Yet beneath these differences lie similarities that let us group and study consumers. The unit groups the influences into four layers, from the widest to the most personal.
+
+```mermaid
+flowchart TD
+    A["Cultural<br/>संस्कृती, उपसंस्कृती, सामाजिक वर्ग"] --> B["Social<br/>संदर्भ गट, कुटुंब, भूमिका व दर्जा"]
+    B --> C["Personal<br/>वय, जीवनचक्र, व्यवसाय, उत्पन्न, जीवनशैली, व्यक्तिमत्त्व"]
+    C --> D["Psychological<br/>प्रेरणा, आकलन, अध्ययन, विश्वास व दृष्टिकोन"]
+    D --> E["Buyer<br/>ग्राहक"]
+```
+*Figure: Four groups of factors influencing consumer behaviour (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** ग्राहकाच्या निर्णयावर चार थरांचा प्रभाव असतो. सर्वात बाहेर समाजाची संस्कृती, त्यात कुटुंब व मित्रमंडळी, मग स्वतःचे वय, उत्पन्न, व्यवसाय, आणि अगदी आत मनातील प्रेरणा, समज व दृष्टिकोन. बचतीचे पैसे सहलीवर खर्च करायचे, घरावर की शेअरमध्ये, यावर एकाच घरात तीन मते असू शकतात. पण तरीही सारख्या लोकांचे गट करून अभ्यास करता येतो.
+
+### 6. Psychological factors (मानसिक घटक)
+
+#### (a) Needs and motivation (गरजा व प्रेरणा)
+
+We buy things hoping they will meet our needs. When a need becomes pressing enough to push us to act, it becomes a **motive (प्रेरणा / हेतू)**. Needs are of two kinds. **Primary needs (प्राथमिक / शारीरिक गरजा)** are inborn: air, water, food, clothing, shelter and sex. **Secondary needs (अर्जित गरजा)** are learned from society: power, prestige, esteem, affection, learning and status. Clothing is a primary need, but wanting a three-piece Raymond suit or a Kanjivaram saree expresses a secondary need for status or ego.
+
+*Maslow's hierarchy of needs (मास्लोची गरजांची श्रेणी).* Abraham Maslow arranged needs in five levels, from lower biological needs to higher psychological needs. An unmet need motivates behaviour; once it is met, the person moves to the next higher level. In reality the levels overlap, because no need is ever fully satisfied.
+
+| Level | Need | Products that serve it |
+|---|---|---|
+| 1 | **Physiological (शारीरिक गरजा)**: food, water, air, shelter | Food grains, basic clothing |
+| 2 | Safety and security: protection, order, stability | Insurance, burglar alarms, security services |
+| 3 | Social: affection, friendship, belonging | Soap, toothpaste, perfume, gifts |
+| 4 | Ego / esteem: prestige, status, success, self-respect | Jewellery, expensive clothes, luxury cars |
+| 5 | Self-actualisation: self-fulfilment | Higher education, hobbies, travel |
+
+*Use for marketers.* The marketer identifies the need his product fulfils and positions it accordingly. One product can serve different needs for different segments. A bicycle may be bought for commuting, for leisure, as a health aid, for converting into a cart to sell vegetables, or for competitive sport. Each is a separate segment with a separate message.
+
+#### (b) Perception (आकलन)
+
+**Perception (आकलन / जाणीव)** is "how we see the world around us". Through our five senses we receive stimuli: sights, sounds, smells, tastes and touch. Each person selects, organises and interprets these stimuli in his own way, based on his needs, values and expectations. That is why two people react differently to the same advertisement. The marketer sends stimuli through product shape, colour, size, fragrance, taste, pack and ads, and wants to know which ones create the most favourable perception. For example, buyers often judge a perfume's quality by its pack, brand name, price and maker's image.
+
+We are bombarded with stimuli, so the mind screens most of them out. Three processes matter to the marketer:
+
+1. **Selective exposure (निवडक लक्ष).** People notice stimuli linked to their current needs. When you plan to buy a refrigerator, you suddenly see many refrigerator ads. *Lesson:* identify real prospects carefully and make the message interesting enough to catch them.
+2. **Selective distortion (निवडक विपर्यास / सोयीचा अर्थ लावणे).** People twist information to fit what they already believe. If you have chosen pressure cooker brand A, you look for faults in brand B when someone praises it. *Lesson:* the message may not be received as intended, so it must be clear and credible.
+3. **Selective retention (निवडक स्मरण).** People remember only what supports their beliefs and decisions. You remember the good points of brand A. *Lesson:* repeat key benefits and reassure buyers after purchase.
+
+*Applying it (Dec 2021 question style).* A marketer of frost-free refrigerators can use selective exposure by advertising when and where families are actively looking for a fridge, such as before summer and at festival sales, and in appliance stores and online comparison pages. He can handle selective distortion by giving clear proof (demonstrations, energy-star labels, warranties and user testimonials) so that buyers cannot easily twist the message, and by reassuring buyers after purchase so that they defend his brand.
+
+#### (c) Learning (अध्ययन / अनुभवातून शिकणे)
+
+A newborn sucking a bottle shows instinct, but a five-year-old demanding chocolate shows **learned behaviour**. Most adult behaviour is learned. **Learning** is the skill and knowledge from past experience that we use to judge future decisions. It works through five elements:
+
+1. *Drive / motive:* a homemaker wants to cut cooking time.
+2. *Stimulus object:* a pressure cooker, and its ads.
+3. *Cues:* small stimuli that decide when, where and how she responds, such as a friend's praise, a shop-window display or an introductory price offer.
+4. *Response:* she buys the cooker.
+5. *Reinforcement:* she is satisfied and uses it often; the response is strengthened.
+
+Later she wants a food processor and chooses the same company because her cooker served well. This is **generalisation (अनुभवाचे इतरत्र विस्तारित होणे)**. The marketer builds demand by linking the brand to strong motives, using the right cues and ensuring satisfying experiences, so the consumer "learns" that the brand is good.
+
+#### (d) Beliefs and attitudes (विश्वास व दृष्टिकोन)
+
+A **belief (समजूत)** is a descriptive thought a person holds about something, for example "cooking oil X has the lowest fat and is best for health". It may rest on facts or on mere opinion. Beliefs together make the **brand image (नाममुद्रेची प्रतिमा)**; wrong beliefs create a negative image, so the marketer must supply correct information.
+
+An **attitude (दृष्टिकोन / मनोवृत्ती)** is a person's lasting feeling, evaluation and tendency towards an object or idea. Attitudes form from childhood through knowledge, experience and influence, settle into patterns and are hard to change. So it is easier to market a product that fits existing attitudes than to change attitudes to fit a new product.
+
+> **मराठीत समजून घ्या:** भूक, निवारा ही शारीरिक गरज; मानमरातब ही समाजातून आलेली गरज. मास्लोच्या पायऱ्यांप्रमाणे आधी पोट, मग सुरक्षितता, मग प्रेम-मैत्री, मग प्रतिष्ठा आणि शेवटी आत्मविकास. फ्रीज घ्यायचे ठरवले की सगळीकडे फ्रीजच्याच जाहिराती दिसतात (निवडक लक्ष). आपण घेतलेला कुकर चांगलाच, असे मन स्वतःला पटवते (निवडक विपर्यास व स्मरण). एका कंपनीचा कुकर चांगला निघाला की तिचा मिक्सरही चांगला असेल असे वाटते (अनुभवाचा विस्तार). लोकांचे पक्के दृष्टिकोन बदलणे कठीण असते.
+
+### 7. Personal factors (वैयक्तिक घटक)
+
+*Age and gender.* Needs change with age: babies need milk powder, baby food and toys; young adults need clothes, education, recreation and transport. Men and women also differ physically, so their needs for medical care, clothes and cosmetics differ.
+
+*Family life-cycle stage (कौटुंबिक जीवनचक्राचा टप्पा).* Buying patterns change with the family's stage. The unit's table of nine stages is not printed in the text, so the standard nine-stage version used in marketing books (Wells and Gubar, as given by Kotler) is shown below. The unit itself warns that this Western cycle fits in India mainly for urban upper-middle-class families, because joint families are common.
+
+| Stage | Typical buying |
+|---|---|
+| 1. Bachelor (young, single) | Fashion, recreation, basic furniture, vehicles |
+| 2. Newly married, no children | Durables, furniture, holidays |
+| 3. Full nest I (youngest child under 6) | Baby food, medicines, washing machine, home |
+| 4. Full nest II (youngest child 6 or over) | Education, larger food packs, bicycles |
+| 5. Full nest III (older couple, dependent children) | Better furniture, cars, non-essential durables |
+| 6. Empty nest I (children left, head working) | Travel, home improvement, gifts, investments |
+| 7. Empty nest II (head retired) | Medical care, health products |
+| 8. Solitary survivor, working | Travel, recreation, health |
+| 9. Solitary survivor, retired | Medical care, attention, security |
+
+*Education and occupation.* Education widens outlook and refines taste; educated people buy more books, magazines and knowledge services. Occupation shapes needs: photographers, musicians and carpenters need special tools. Status within the organisation also matters: a chief executive buys a fine three-piece suit, a leather briefcase, air travel and five-star stays; a junior employee may buy a suit too but compromises on quality.
+
+*Income (उत्पन्न).* What matters is **disposable income (खर्चासाठी उपलब्ध उत्पन्न)**, after tax, provident fund and other deductions, plus attitude to saving and power to borrow. Small sachets of tea, shampoo and toothpaste are meant for buyers who cannot afford a large one-time outlay. Luxuries are more income-sensitive than necessities, so luxury marketers must watch income and saving trends and may reposition or change the mix in a recession.
+
+*Personality (व्यक्तिमत्त्व).* Personality is the sum of a person's inner psychological traits, motives, habits, attitudes and outlook that decide and reflect how he responds to his environment. It is lasting and makes responses consistent. Marketers have used it for cigarettes, beer and cars. The unit cites Charms cigarettes in the 1980s with a young, modern, carefree image for students, and Surf with "Lalitaji", a traditional, sensible middle-class housewife. *Limit:* personality research assumes people with the same trait are alike in other ways (age, income, education), which is not true. So the broader concept of lifestyle is more useful.
+
+*Lifestyle (जीवनशैली).* Lifestyle is a person's pattern of living, shown by how he spends time and money on activities and interests. It blends motives, learning, attitudes, social class, demographics and personality. You are a student now, but also an employee, a parent and a friend; how you blend these roles is your lifestyle. It is measured through **psychographics** using AIO (activities, interests, opinions) plus demographics. The results are used for segmentation, positioning, new products and campaigns. The unit points to Garden Vareli, Raymond and Vimal as brands that used lifestyle advertising.
+
+> **मराठीत समजून घ्या:** वयानुसार गरजा बदलतात: लहानपणी खेळणी, तरुणपणी कपडे व गाडी, म्हातारपणी औषधे. नवीन लग्न झालेले जोडपे भांडी-फर्निचर घेते, तर मुले मोठी झाल्यावर शिक्षणावर खर्च वाढतो. हातात खर्चासाठी किती पैसा उरतो, यावर खरेदी ठरते; म्हणूनच एक-दोन रुपयांच्या छोट्या पुड्या खेड्यात जास्त खपतात. माणसाचा स्वभाव आणि त्याची एकूण जगण्याची पद्धत यांचाही खरेदीवर मोठा परिणाम होतो.
+
+### 8. Social factors (सामाजिक घटक)
+
+#### Groups and reference groups (गट व संदर्भ गट)
+
+A **group** is two or more people who interact to achieve individual or common goals. Three kinds of groups matter:
+
+1. *Primary and secondary.* Primary groups (family, neighbours, close friends, co-workers) meet regularly and their opinion matters. Secondary groups meet only occasionally and their opinion matters less.
+2. *Formal and informal.* Formal groups, such as clubs, unions and societies, have a clear structure, roles, authority and goals. Informal groups, like neighbours meeting monthly for lunch, are loose and have no set roles.
+3. *Membership and symbolic.* A membership group is one you belong to or qualify for (all factory workers can join the union). A symbolic (aspirational) group is one you wish to belong to but are unlikely to join; a clerk may copy top managers' dress and attitudes. Membership groups influence more directly.
+
+Primary, informal and small groups have the greatest influence. Any group that serves as a point of comparison for forming values, attitudes and behaviour is a **reference group (संदर्भ गट)**. Indirect reference groups are people with no face-to-face contact, such as film stars, TV stars, sportspersons and politicians.
+
+*Reference-group appeals in advertising.*
+- *Celebrities:* admired people whom fans want to copy. The unit cites Thums Up, Gillette, Lux and Raymond.
+- *Experts:* doctors, lawyers, accountants and authors who confirm the product's benefits; the unit cites Colgate and Sensodyne using dentists.
+- *The common man:* a satisfied user "just like you". HUL's "Lalitaji" for Surf is the classic Indian case.
+
+*Direct reference groups.* Six kinds: family, friendship groups, formal social groups, shopping groups, consumer action groups and work groups.
+
+#### Family (कुटुंब)
+
+The family is the most important group. It is a buying unit for many shared products and the biggest influence on each member. There are two families in a person's life. The **family of orientation (जन्मदाते कुटुंब)** is parents and siblings; from them we absorb values, attitudes and buying habits, and in India their influence lasts because adult children often live with parents. The **family of procreation (स्वतःचे कुटुंब)** is spouse and children. Traditionally the wife bought food, clothing and household items, while the husband decided on cars and life insurance. With more working women these lines have blurred, and the same decision may be taken by husband, wife or both. Children now influence purchases of TVs, music systems, computers and white goods because they often know more about brands. The unit quotes a 1987 India Today report in which a Peico Electronics executive said teenagers select the music sets and their fathers just pay.
+
+#### Roles, status, norms and conformity
+
+*Roles (भूमिका).* A person plays different roles in different groups: manager at work, spouse and parent at home. Each role affects purchases; formal suits at work, kurta-pyjama or jeans at home.
+
+*Status (दर्जा).* Each role carries status, the relative respect given by society. People buy products that show their status; a managing director may drive a Mercedes and holiday abroad rather than in Mussoorie or Ooty.
+
+*Group norms (गटाचे अलिखित नियम).* Norms are unwritten rules of expected behaviour, such as a full-sleeved shirt and tie in some offices despite the heat.
+
+*Conformity (गटाशी जुळवून घेणे).* Members adopt attitudes and behaviour consistent with group norms; in consumer terms, the share of members who knowingly use the same brand.
+
+#### Opinion leaders and diffusion of innovation
+
+**Opinion leadership (मतप्रवर्तन)** is the process by which one person informally influences the attitudes or actions of others. It happens casually, often between two people, as when you ask a colleague at lunch to suggest a TV mechanic or ask neighbours which washing machine to buy. It is **word-of-mouth (तोंडी प्रसिद्धी)** communication. Opinion leaders have special knowledge in one field. They get information from mass media and pass it on, and receivers trust them more than the media. Marketers first identify them, often people active in many social organisations, and then reach them through the media they use, such as direct mail, club magazines and special-interest journals.
+
+Opinion leaders are usually **innovators**. The acceptance of new products, brands and ideas is called **diffusion of innovation (नवकल्पनेचा प्रसार)**. An innovation is something new or modified with a relative advantage over existing products. Diffusion has two steps: awareness spreads from the source to consumers, and then each consumer decides to accept or reject it.
+
+> **मराठीत समजून घ्या:** आपण काय विकत घ्यायचे हे बऱ्याचदा घरचे, मित्र, शेजारी आणि सहकारी ठरवतात. आवडता क्रिकेटपटू किंवा अभिनेता जाहिरातीत दिसला की तरुण तो माल घेतात (संदर्भ गट). दंतवैद्य सांगतो म्हणून विशिष्ट टूथपेस्ट घेतली जाते (तज्ज्ञ). वॉशिंग मशीन घेण्याआधी शेजारच्या काकूंना विचारतो, कारण त्यांचा अनुभव जाहिरातीपेक्षा जास्त विश्वासाचा वाटतो (मतप्रवर्तक). आजकाल घरातली मुलेच मोबाइल आणि दूरचित्रवाणी संच कोणता घ्यायचा ते ठरवतात.
+
+### 9. Cultural factors (सांस्कृतिक घटक)
+
+#### Culture (संस्कृती)
+
+Culture is the widest and deepest influence. Edward T. Hall called it "a mould in which we are all cast". It covers a society's religion, knowledge, language, laws, customs, traditions, music, art, technology and work patterns. For consumer behaviour, **culture** is the sum of learned beliefs, values and customs that guide the buying behaviour of members of a society. It is learned in three ways:
+
+1. *Formal learning:* elders teach the right way to behave, such as "too many toffees spoil your teeth".
+2. *Informal learning:* we imitate parents, friends and film or TV actors.
+3. *Technical learning:* instruction in a specific method, such as painting, dancing or singing.
+
+Advertising most easily shapes informal learning. Children learn about products more from TV than from parents or teachers, and brand loyalties formed early last long, so marketers try to "catch them young".
+
+*Indian cultural values and shifts.* Western society values individualism, freedom, achievement, comfort and efficiency. Indian society has valued conformity, spiritualism, respect for elders, tradition and education. The unit notes these major shifts:
+- *Convenience:* more working women drive demand for gas stoves, food processors, washing machines, vacuum cleaners, ready-to-cook foods and fast food. HUL's early dehydrated vegetables (Hima peas) failed because people valued freshly cooked food; today frozen foods that keep for months sell well.
+- *Education:* strong demand for career-oriented education; the unit even calls IGNOU's founding a result of this trend.
+- *Physical appearance:* fitness, health and grooming are valued; slimming centres, beauty parlours, yoga centres and designer shops have spread.
+- *Materialism:* a shift towards spending on air-conditioners, cars, motorcycles and home theatres for comfort and status.
+
+#### Sub-culture (उपसंस्कृती)
+
+A **sub-culture** is a distinct group within the larger society that follows the main values but also has its own beliefs, customs and rituals. Sub-cultures are formed by nationality, religion, region, race, age and gender. They are ready-made segments; the marketer may need to adapt product and appeal to each. Every person belongs to several sub-groups at once, for example an elderly Christian woman teacher from Kerala, and her buying reflects all of them. Regional food habits in India are a clear case: masala brands sell different blends for Maharashtrian, Punjabi and South Indian cooking.
+
+#### Social class (सामाजिक वर्ग)
+
+**Social classes** are relatively permanent and similar divisions of society, whose members share values, lifestyles, interests and behaviour. They are ranked from low to high status and decided by income, occupation, education, personal performance and possessions. People mix mostly within their class, share product information within it, and have distinct media habits; across classes there is little communication. So social class is an ideal and easy-to-reach basis for segmentation. The unit compares the readers of Femina, Savvy and Woman's Era to show how magazines target different classes. (The unit's Table 4 of class categories is not printed in the text; in an answer, describe upper, middle and lower classes with their typical products.)
+
+> **मराठीत समजून घ्या:** संस्कृती म्हणजे आपण लहानपणापासून शिकलेल्या समजुती, मूल्ये आणि चालीरीती. सणावाराला सोने, नवे कपडे आणि मिठाई घेतली जाते, ते संस्कृतीमुळे. पूर्वी "ताजे शिजवलेले अन्नच खावे" ही धारणा होती, म्हणून गोठवलेले पदार्थ चालले नाहीत; आता नोकरी करणाऱ्या स्त्रिया वाढल्याने सोयीच्या वस्तू खपतात. मराठी, पंजाबी, दाक्षिणात्य स्वयंपाकासाठी वेगवेगळे मसाले, ही उपसंस्कृती. उत्पन्न, शिक्षण, व्यवसाय यांवरून सामाजिक वर्ग ठरतो आणि प्रत्येक वर्गाची आवड वेगळी असते.
+
+### 10. What is a decision, and levels of consumer decisions (निर्णय आणि निर्णयांचे स्तर)
+
+A **decision (निर्णय)** is the selection of one alternative from two or more available ones. If there is no choice, there is no decision. In consumer behaviour we study purchase decisions where a choice exists.
+
+*Levels of consumer decisions (निर्णयांचे स्तर).* A buyer decides at several levels, from the broad product category down to the brand and the shop. The unit's table is not printed in the text, so the levels are listed below as the unit describes them in words.
+
+| Level | Question the buyer answers | Example (gift for a friend) |
+|---|---|---|
+| Generic product | Which kind of product? | A book or a shirt? |
+| Product form / type | Which type within it? | Formal or casual shirt? |
+| Brand | Which brand? | Raymond, Peter England or Allen Solly? |
+| Model / size / features | Which model, size, colour? | Size 40, blue, cotton |
+| Retail outlet | From where? | Brand showroom, mall or online |
+| Quantity, timing, payment | How many, when, how to pay? | One, during the festive sale, by UPI |
+
+*Use for marketers.* Competition exists at every level. A shirt brand competes not only with other shirt brands but also with books and other gifts, and with retailers for the shop choice.
+
+> **मराठीत समजून घ्या:** मित्राला भेट द्यायची आहे. आधी ठरते पुस्तक की सदरा (वस्तूचा प्रकार), मग औपचारिक की साधा (उपप्रकार), मग कोणत्या कंपनीचा (नाममुद्रा), मग कोणता रंग व माप, आणि शेवटी कोणत्या दुकानातून आणि कधी. प्रत्येक पायरीवर ग्राहक निवड करतो, म्हणून प्रत्येक पायरीवर स्पर्धाही असते.
+
+### 11. Process of decision making: how much active reasoning? (निर्णय प्रक्रियेतील विचाराचे प्रमाण)
+
+Ajzen and Fishbein's **theory of reasoned action** says people are usually rational and consider the effects of their actions before acting. So every decision involves some reasoning, even buying a loaf of bread. The difference is only of degree: bread needs a decision on brand, quantity and shop; a sofa set needs decisions on ready-made or made-to-order, frame material, cushion material, design and capacity. Three factors decide how much reasoning is done:
+
+1. **Involvement (गुंतवणूक / मनाची गुंतवणूक).** High when the product is personally important or costly and risky (jewellery, car, house, shares); low for cheap, low-risk items (shoe polish, soap, toothpaste, biscuits).
+2. *Alternative differentiation (पर्यायांतील फरक).* When brands differ a lot, buyers spend time comparing. When they look alike, buyers take the first acceptable one. The unit says washing powders like Nirma, Vimal and Vijay looked and cost much the same. Motorcycles were once undifferentiated (Jawa and Rajdoot), but today Hero, TVS, Yamaha and Bajaj offer many designs, so buyers compare carefully.
+3. *Time pressure (वेळेचा दबाव).* A tyre burst on the way to a hill station means buying whatever is available. With time, you would compare nylon, radial and tubeless tyres from MRF, Ceat, Apollo and others.
+
+> **मराठीत समजून घ्या:** पाव घेताना फारसा विचार लागत नाही, पण सोफा किंवा घर घेताना खूप विचार करावा लागतो. वस्तू महाग किंवा महत्त्वाची असेल तर मनाची गुंतवणूक जास्त. सगळे पर्याय सारखेच दिसत असतील तर तुलना कमी. आणि घाई असेल तर हाताला लागेल ते घेतो; प्रवासात टायर फुटला तर जवळच्या दुकानात मिळेल तो टायर घ्यावा लागतो.
+
+### 12. Types of purchase decision behaviour (खरेदी वर्तनाचे प्रकार)
+
+| Basis | Routinised Response (RRB) | Limited Problem Solving (LPS) | Extensive Problem Solving (EPS) |
+|---|---|---|---|
+| Familiarity | Knows product and brands; has a favourite | Knows product and brands, no fixed preference, or meets a new brand | New product category |
+| Involvement | Low | Medium | High |
+| Information needed | Almost none | Some, about brands | A lot, about category, brands and models |
+| Example | Razor blades, coffee powder, soap, soft drinks | Refined oil: Sundrop vs Fortune; new brand Saffola (low cholesterol) | First flat-panel TV; a new concept like instant noodles |
+| Marketer's task | Keep quality and value consistent; use displays and new features to win new buyers | Give full information on the brand's attributes to build confidence | Educate about the category and give clear, unique brand benefits |
+
+*RRB (नेहमीची सवयीची खरेदी).* The buyer has experience, knows the brands and has clear criteria. Little time or thought is used.
+
+*LPS (मर्यादित समस्या सोडवणे).* The buyer knows the category but must compare brands, for example a homemaker asking friends and the shopkeeper about oil brands, or meeting a new brand with a new claim.
+
+*EPS (सखोल समस्या सोडवणे).* The most complex case. The buyer needs information at three levels: generic product, brand and model. EPS applies to new products, whether new to everybody (ready-to-cook snacks when first launched, Maggi noodles) or new only to that person. The unit's example: a tribal person meeting toothpaste for the first time goes through EPS, while for most of us it is routine.
+
+> **मराठीत समजून घ्या:** रोजचा साबण किंवा चहापूड आपण सवयीने घेतो (नेहमीची खरेदी). तेलाचा नवीन ब्रँड आला तर शेजारी आणि दुकानदाराला विचारून थोडी माहिती घेतो (मर्यादित विचार). पहिल्यांदाच मोठा दूरचित्रवाणी संच घेताना प्रकार, कंपनी आणि नमुना या तिन्हींची माहिती गोळा करावी लागते (सखोल विचार). कंपनीने प्रत्येक प्रकारात वेगळी रणनीती वापरावी.
+
+### 13. Stages in the consumer buying process (खरेदी निर्णय प्रक्रियेचे पाच टप्पे)
+
+```mermaid
+flowchart TD
+    A["1. Problem recognition<br/>गरजेची जाणीव"] --> B["2. Information search<br/>माहितीचा शोध"]
+    B --> C["3. Evaluation of alternatives<br/>पर्यायांचे मूल्यमापन"]
+    C --> D["4. Purchase decision<br/>खरेदीचा निर्णय"]
+    D --> E["5. Post-purchase behaviour<br/>खरेदीनंतरचे वर्तन"]
+    E -.->|"feedback"| A
+```
+*Figure: Five stages of the buyer decision process (draw this in the exam)*
+
+The buying process starts long before the purchase and continues after it. The unit explains it through Mr Rao buying a briefcase.
+
+1. **Problem recognition (गरजेची जाणीव).** Mr Rao finds it awkward to carry files and lunch in his hands or a plastic bag; papers fall and get spoiled. He sees a briefcase as the solution. *Marketer's role:* trigger the need through ads and reminders.
+2. *Pre-purchase information search (माहितीचा शोध).* Internal search means recalling memory: colleagues' briefcases, past ads. External search means deliberately seeking new information from personal sources (family, friends, colleagues), commercial sources (ads, retailers, salesmen) and public sources (watching others, consumer information centres). He learns about leather, rexine and plastic; branded (VIP, Safari, Aristocrat) and unbranded; prices; locks and pockets. He narrows down to moulded-plastic branded briefcases. *Marketer's role:* be visible in every source.
+3. *Evaluation of alternatives (पर्यायांचे मूल्यमापन).* He uses product attributes, the importance of each, brand image and attitudes. Attributes are unbreakable, light, spacious, reliable lock, colour and price; he values lightness and space most. *Marketer's role:* stress the attributes buyers value, correct wrong beliefs and draw attention to neglected features.
+4. *Purchase decision (खरेदीचा निर्णय).* He ranks brands, but may still buy his second or third choice because of others' attitudes (a shopkeeper criticises his top choice) or situational factors (stock-out, a big discount on another brand). *Marketer's role:* ensure availability, train dealers, use point-of-sale offers.
+5. **Post-purchase behaviour (खरेदीनंतरचे वर्तन).** If performance matches expectations, he is satisfied, trusts the company's other products and recommends it. If not, the gap creates **cognitive dissonance (खरेदीनंतरची मनातील अस्वस्थता)**; he may stop buying the company's products and warn friends. To reduce discomfort, he may downgrade the brands he did not choose or look for information that supports his choice. *Marketer's role:* follow-up, warranties, good service and reassuring ads.
+
+*Do all decisions involve all five stages?* No. In routine purchases (RRB) the consumer often jumps from problem recognition to purchase, skipping search and evaluation; in LPS some steps are short; in EPS all five stages are followed in order. Impulse buys at the checkout counter are another case of skipped stages.
+
+> **मराठीत समजून घ्या:** राव साहेबांना कागदपत्रे नेण्यासाठी बॅगेची गरज जाणवली (गरज). त्यांनी सहकारी, जाहिराती आणि दुकानदाराकडून माहिती घेतली (शोध). वजन, जागा, कुलूप आणि किंमत यांची तुलना केली (मूल्यमापन). दुकानात सवलत पाहून दुसरीच बॅग घेतली (निर्णय). बॅग चांगली निघाली तर ते मित्रांना सुचवतील, नाहीतर तक्रार करतील (खरेदीनंतरचे वर्तन). रोजच्या साबणासाठी मात्र हे सगळे टप्पे लागत नाहीत.
+
+### 14. Models of buyer behaviour (खरेदी वर्तनाची प्रारूपे)
+
+A **model (प्रारूप)** is a simplified picture of reality that shows how parts of a process are related. The unit explains three models: two for individuals and one for the family.
+
+#### (a) Howard-Sheth model
+
+It uses four sets of variables.
+1. *Inputs:* stimuli of three types. **Significative stimuli** are the physical, tangible product features (a briefcase's look, sturdiness, finish, actual price). **Symbolic stimuli** are the perceived, intangible features (the overall quality Mr Rao perceives, or whether the price feels fair). Social stimuli come from family, reference groups and social class.
+2. *Perceptual and learning constructs:* psychological variables such as motives, attitudes and perceptions. Two problems in interpretation are stimulus ambiguity (the buyer is unsure what the stimulus means) and perceptual bias (he distorts it to fit his beliefs). Interpretation leads to **brand comprehension**, the buyer's understanding and rating of the brand; a high rating builds confidence and leads to purchase.
+3. *Outputs:* the purchase. Satisfaction strengthens attitude, attention and intention to buy again; dissatisfaction does the opposite.
+4. *Exogenous variables:* outside factors not shown inside the model, such as personality, social class, importance of the purchase and financial status.
+
+#### (b) Engel-Kollat-Blackwell (EKB) model
+
+It has four components.
+1. *Information processing:* exposure, attention, comprehension and retention of marketing and non-marketing stimuli. The marketer must make sure the message is seen, noticed, understood and remembered.
+2. *Central control unit:* the mind processes stimuli through four filters: stored information and past experience, evaluative criteria, general and specific attitudes, and personality traits.
+3. *Decision process:* problem recognition, internal search and evaluation, external search and evaluation, purchase processes, and decision outcomes. In EPS all are followed; in LPS and RRB some are skipped.
+4. *Environmental influences:* income, culture, family, social class and physical situation, which may help or hinder the purchase.
+
+#### (c) Model of family decision making (कौटुंबिक निर्णय प्रारूप)
+
+Family members play different roles:
+
+| Role | Meaning | Example |
+|---|---|---|
+| Influencer (प्रभाव टाकणारा) | Gives information and advice | Wife praises a new salon; husband and children go there |
+| Gatekeeper (माहितीचा द्वारपाल) | Controls the flow of information | Teenage son tells his father only about the racing cycle he wants |
+| Decider (निर्णय घेणारा) | Has power to decide alone or jointly | Husband and wife jointly decide on a refrigerator |
+| Buyer (खरेदीदार) | Actually buys | Homemaker buys groceries and toiletries |
+| Preparer (तयार करणारा) | Converts the product into usable form | Homemaker cooks the meal |
+| User (वापरकर्ता) | Uses or consumes | All members use the car and TV |
+
+Roles change with the product. A homemaker buying a new squash alone is the decider and buyer, may or may not be the preparer, and is not the only user. For TVs, cars, music systems and furniture, decisions are usually joint. In the model, the separate psychological predispositions of father, mother and other members lead to an individual or joint family decision. Joint decisions are more likely in middle-class, close-knit families and among newly married couples; when the product is important, perceived risk is high and there is enough time. The factors that decide this are social class, lifestyle, role orientation, family life-cycle stage, perceived risk, product importance and time pressure.
+
+> **मराठीत समजून घ्या:** हॉवर्ड-शेठ प्रारूप सांगते: बाहेरून माहिती येते, मन तिचा अर्थ लावते, आणि खरेदी होते; अनुभव चांगला असेल तर विश्वास वाढतो. ईकेबी प्रारूपात मन हे "मध्यवर्ती नियंत्रण केंद्र" मानले आहे. घरात फ्रीज घेताना मुलगी माहिती आणते (प्रभाव टाकणारी), मुलगा फक्त त्याला आवडलेल्या कंपनीची माहिती सांगतो (द्वारपाल), आई-वडील मिळून ठरवतात (निर्णय), वडील दुकानात जाऊन घेतात (खरेदीदार), आणि सगळे वापरतात (वापरकर्ते).
+
+### 15. Organisational buying behaviour (संस्थात्मक खरेदी वर्तन)
+
+Peter D. Bennett defines **organisational buying behaviour** as the decision-making process by which a buying group establishes the need for goods and services and identifies, evaluates and chooses among alternative brands and suppliers. Pride and Ferrell define it as the purchase behaviour of producers, government units, institutions and resellers. So it is a complex process of decision making and communication for selecting and procuring products and services for an organisation. Organisational buyers include businesses buying for use, resale or further production; government bodies buying for offices and development programmes; and NGOs, hospitals, schools, social and religious bodies buying to serve their clients.
+
+*Key characteristics (summary for exam answers; these follow from the unit's discussion).*
+1. *Many people involved:* users, specifiers, deciders, buyers and gatekeepers form a **buying centre (खरेदी निर्णय गट)**.
+2. *Formal procedures:* policies, tenders, approvals and written specifications.
+3. *Rational and technical:* specifications, supplier ratings and performance reviews matter more than emotion.
+4. *Larger, fewer buyers and bigger orders,* with long-term supplier relationships.
+5. *Derived demand:* the organisation buys because its own customers demand its output.
+
+*Impact on B2B marketing strategy.* The seller must map the buying centre and address each member, offer technical support and customised proposals, use personal selling and key-account management more than mass advertising, compete on reliability, service and total cost, and build long-term relationships.
+
+#### Buying centre roles (from the unit's keywords)
+
+- *Users:* actually use the product; sometimes called indentors or specifiers.
+- *Specifiers:* develop and finalise technical specifications.
+- *Deciders:* responsible for the final decision; may be an ad hoc purchase committee.
+- *Buyers:* finalise the order and commercial terms; usually purchase-department staff.
+- *Influencers and gatekeepers* are also mentioned in the unit's factor list.
+
+> **मराठीत समजून घ्या:** घरी खरेदी करताना आपण मनाने निर्णय घेतो, पण कार्यालय, रुग्णालय किंवा कारखान्यासाठी खरेदी करताना नियम, निविदा, तांत्रिक तपशील आणि अनेक लोकांची मंजुरी लागते. वापरणारे कर्मचारी, तपशील ठरवणारे अभियंते, अंतिम निर्णय घेणारी समिती आणि खरेदी विभाग, हा सगळा "खरेदी निर्णय गट" असतो. म्हणून विक्रेत्याला प्रत्येकाशी स्वतंत्रपणे संवाद साधावा लागतो.
+
+### 16. The organisational buying process (संस्थात्मक खरेदीची प्रक्रिया)
+
+The unit lists eight stages. An organisation may follow all of them in order for a new, costly item, or skip some for routine repeat purchases, depending on quantity, price, nature of goods and frequency.
+
+```mermaid
+flowchart TD
+    A["1. Need recognition<br/>गरजेची जाणीव"] --> B["2. General need description<br/>गरजेचे वर्णन"]
+    B --> C["3. Product specification<br/>तांत्रिक तपशील"]
+    C --> D["4. Supplier search<br/>पुरवठादार शोध"]
+    D --> E["5. Proposal solicitation<br/>प्रस्ताव मागवणे"]
+    E --> F["6. Supplier selection<br/>पुरवठादार निवड"]
+    F --> G["7. Order-routine specification<br/>अंतिम मागणीपत्र"]
+    G --> H["8. Performance review<br/>कामगिरीचा आढावा"]
+```
+*Figure: Eight stages of the organisational buying process (draw this in the exam)*
+
+1. *Need or problem recognition.* Someone sees a need that can be met by buying. It can come from an internal stimulus (the firm decides to make a new product and needs new machines) or an external stimulus (a buyer sees new equipment at a trade fair).
+2. *General need description.* The buyer describes the general characteristics and quantity needed. Standard items are easy; customised items need engineers, users and consultants.
+3. *Product specification.* The best technical characteristics are fixed, with technical help if needed.
+4. *Supplier search.* A list of possible suppliers is made using trade directories, the internet and other firms' advice. New, complex, costly items need a longer search.
+5. *Proposal solicitation.* Qualified suppliers are invited to submit proposals. For simple items a catalogue or sales visit is enough; for costly items, detailed written proposals; for technical items, formal presentations or demonstrations.
+6. *Supplier selection.* Proposals are rated on attributes and their importance (price, quality, delivery, service, reputation), and one or more suppliers are chosen.
+7. *Order-routine specification.* The final order lists specifications, quantity, delivery time, return policy and warranties.
+8. *Performance review.* The buyer reviews the supplier's performance and decides to continue, continue with corrections, or end the relationship.
+
+*Engaging the buying centre at each step (Jun 2026 style).* At need recognition, sales staff and trade fairs can trigger the need; at description and specification, technical teams help users and engineers write specifications that fit the seller's strengths; at search and proposal, be listed in directories and e-procurement portals such as the Government e-Marketplace (GeM) for public buyers, and submit clear, competitive proposals; at selection, address deciders on value and total cost; at order and review, deliver on time and follow up to win repeat orders.
+
+> **मराठीत समजून घ्या:** शाळेसाठी संगणक घ्यायचे झाले, तर आधी गरज लक्षात येते, मग किती आणि कसे हवेत ते लिहिले जाते, मग तांत्रिक तपशील ठरतात. त्यानंतर पुरवठादार शोधले जातात, त्यांच्याकडून दरपत्रके मागवली जातात, सर्वोत्तम पुरवठादार निवडला जातो, आणि अटी-शर्तींसह मागणीपत्र दिले जाते. शेवटी माल व सेवा कशी मिळाली याचा आढावा घेऊन पुढचा व्यवहार ठरतो.
+
+### 17. Factors affecting organisational buying (संस्थात्मक खरेदीवर परिणाम करणारे घटक)
+
+```mermaid
+flowchart TD
+    A["Organisational buying<br/>संस्थात्मक खरेदी"] --> B["Environmental<br/>पर्यावरणीय"]
+    A --> C["Organisational<br/>संस्थात्मक"]
+    A --> D["Interpersonal<br/>आंतरव्यक्तिक"]
+    A --> E["Personal<br/>वैयक्तिक"]
+```
+*Figure: Four groups of factors in organisational buying (draw this in the exam)*
+
+*I. Environmental factors (पर्यावरणीय घटक).*
+- *Economic:* level of demand, income distribution, prices, and the state of the economy (prosperity, recession, recovery).
+- *Technological:* level and pace of technology, technology transfer, e-commerce and IT.
+- *Political and legal:* political system and government policy; constitution, laws, rules and regulations.
+- *Social responsibility:* preference for local (indigenous) goods and protecting society's and pressure groups' interests.
+- *Competition:* pure competition, monopolistic competition or oligopoly.
+
+*II. Organisational factors (संस्थात्मक घटक).*
+- *Objectives:* buying must serve the organisation's goals.
+- *Policies:* for example, a policy to buy only Indian goods binds the buyer.
+- *Procedures:* direct agreement, tender, catalogue buying; the buyer must follow the adopted method.
+- *Structure:* in some firms the chief executive orders directly; in others a purchase department buys.
+- *Purchasing system:* centralised, decentralised or bulk-purchase systems.
+
+*III. Interpersonal factors (आंतरव्यक्तिक घटक).*
+- *Authority:* nothing is bought without the order of the person given that power.
+- *Status:* a buyer of higher status tends to decide more quickly and maturely.
+- *Interests:* users, influencers, buyers, deciders and gatekeepers may want different things, which can complicate the process.
+
+*IV. Personal factors (वैयक्तिक घटक).*
+- *Age:* younger buyers may decide faster and try new suppliers; older buyers prefer existing suppliers.
+- *Education:* helps rational analysis rather than guesswork.
+- *Job position:* shows status and affects behaviour.
+- *Personality:* affects choice of quality, brand and price.
+- *Risk-taking capacity:* risk-takers act boldly; risk-avoiders stick to safe choices.
+
+> **मराठीत समजून घ्या:** कंपनीची खरेदी चार गोष्टींनी ठरते. बाहेरची परिस्थिती: मंदी, नवे तंत्रज्ञान, सरकारी नियम. संस्थेचे स्वतःचे नियम: धोरण, निविदा पद्धत, खरेदी विभाग. माणसांमधील संबंध: कोणाला अधिकार आहे, कोणाचे हित काय. आणि खरेदी करणाऱ्याचा स्वभाव: वय, शिक्षण, धोका पत्करण्याची तयारी. तरुण अधिकारी नवे पुरवठादार शोधतो, तर अनुभवी अधिकारी जुन्या विश्वासू पुरवठादाराकडेच जातो.
+
+### Example (उदाहरण)
+
+> *Example (hypothetical):* Meera, a working mother in Pune, wants a washing machine (problem recognition, driven by a shift towards convenience). She asks neighbours and reads online reviews (information search; opinion leaders and reference groups). She compares front-load and top-load models from three brands on water use, price and service network (evaluation; limited-to-extensive problem solving because the purchase is costly and risky). Her husband and she decide together, while their teenage son mostly forwards details of the brand he likes (joint decision; son as gatekeeper). At the shop a festival discount makes her pick her second choice (situational factor). After a good first month she recommends it to her housing society (post-purchase satisfaction and word of mouth). In contrast, when her office buys twenty laptops, the IT team writes specifications, three vendors submit quotations, a committee selects one, and the supplier's service is reviewed after six months (organisational buying).
+
+> **मराठीत समजून घ्या:** पुण्यातल्या मीराताईंनी कपडे धुण्याचे यंत्र घेताना गरज, माहिती, तुलना, निर्णय आणि खरेदीनंतरचे समाधान हे पाचही टप्पे पार केले. शेजारी व मुलगा यांचा प्रभाव पडला, नवरा-बायकोने मिळून निर्णय घेतला, आणि सणाच्या सवलतीमुळे दुसरी कंपनी निवडली गेली. कार्यालयात मात्र संगणक खरेदी समितीमार्फत, दरपत्रके मागवून आणि नंतर आढावा घेऊन झाली. उत्तरात असे घरगुती व कार्यालयीन, दोन्ही उदाहरणे देता आली तर उत्तम.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Psychological factors; selective exposure and distortion for frost-free refrigerators | Dec 2021 Q5(b) |
+| Steps in consumer decision making; do all decisions involve them? | Jun 2022 Q2(a) |
+| Organisational buying behaviour and steps in the buying process | Dec 2022 Q1(b) |
+| Steps in consumer decision making; do all decisions involve them? (repeat) | Dec 2023 Q2(a) |
+| Levels of consumer decisions (short note) | Jun 2024 Q4(a) |
+| How packaging influences consumer buying behaviour (with Block 2) | Dec 2024 Q2(a) |
+| Process of organisational buying | Jun 2025 Q2(b) |
+| Stages of the consumer buying process and significance for the marketer | Dec 2025 Q1(a) |
+| Key characteristics of organisational buying; impact on B2B strategy | Dec 2025 Q1(b) |
+| Stages of organisational buying; engaging the buying centre | Jun 2026 Q1(a) |
+| Social factors (reference groups, family) in buying behaviour | Jun 2026 Q1(b) |
+
+No solved file exists for Dec 2021 and Jun 2022.  
+Solved answer: see MMPC-006-Solved-December-2022.md Q1(b)  
+Solved answer: see MMPC-006-Solved-December-2023.md Q2(a)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q4(a)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q2(a)  
+Solved answer: see MMPC-006-Solved-June-2025.md Q2(b)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q1(a) and Q1(b)  
+Solved answer: see MMPC-006-Solved-June-2026.md Q1(a) and Q1(b)
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Consumer behaviour = acts of obtaining, using and disposing of goods plus the decisions behind them; simple model = stimuli → buyer characteristics and decision process → response.
+2. Four factor groups: psychological (Maslow, perception with selective exposure/distortion/retention, learning, beliefs/attitudes), personal, social (reference groups, family, opinion leaders), cultural (culture, sub-culture, social class).
+3. Active reasoning depends on involvement, differentiation and time pressure; RRB, LPS, EPS.
+4. Five stages: problem recognition, information search, evaluation, purchase decision, post-purchase behaviour (dissonance); models: Howard-Sheth, EKB, family roles (influencer, gatekeeper, decider, buyer, preparer, user).
+5. Organisational buying: Bennett's definition; eight stages from need recognition to performance review; buying centre; factors: environmental, organisational, interpersonal, personal.
+
+
+## Block 2 — Product and Pricing Decisions (उत्पादन व किंमत निर्णय)
+
+This block deals with the first two Ps of the marketing mix: **product (उत्पादन)** and **price (किंमत)**. Unit 5 explains what a product really is, its five levels, how products are classified, how they are made different from rivals and how product lines are managed. Unit 6 covers branding and packaging. Unit 7 follows a product through its life cycle and explains how new products are developed. Unit 8 explains how prices are set, the main pricing methods with worked ₹ examples, and how price changes over the life cycle. In the past papers, almost every paper has at least one question from this block, so read it carefully.
+
+## Unit 5 — Product Decisions (उत्पादनविषयक निर्णय)
+
+```markmap
+# Product Decisions (उत्पादनविषयक निर्णय)
+## Concept of product (उत्पादनाची संकल्पना)
+### Bundle of benefits (लाभांचा संच)
+### Physical + psychological (भौतिक व मानसिक गुण)
+## Five product levels (उत्पादनाचे पाच स्तर)
+### Core, basic, expected (मूलभूत, साधे, अपेक्षित)
+### Augmented, potential (वाढीव, संभाव्य)
+## Consumer products (ग्राहकोपयोगी वस्तू)
+### Non-durable, durable, services (लवकर संपणाऱ्या, टिकाऊ, सेवा)
+### Convenience, shopping (सहज खरेदी, तुलना करून खरेदी)
+### Specialty, unsought (खास, न शोधल्या जाणाऱ्या)
+## Industrial products (औद्योगिक वस्तू)
+### Materials and parts (कच्चा माल व सुटे भाग)
+### Capital items (भांडवली वस्तू)
+### Supplies and services (उपभोग्य साहित्य व व्यावसायिक सेवा)
+## Differentiation (उत्पादनातील वेगळेपण)
+### Form, features, quality (आकार, वैशिष्ट्ये, दर्जा)
+### Durability, reliability, style, design (टिकाऊपणा, विश्वासार्हता, शैली, रचना)
+## Product mix and line (उत्पादन मिश्रण व श्रेणी)
+### Width, length, depth, consistency (रुंदी, लांबी, खोली, सुसंगती)
+### Line stretching (श्रेणी विस्तार)
+### Line filling (श्रेणीतील पोकळी भरणे)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Marketing planning begins with a product offer that meets the needs of the target customers. A customer judges any market offer on three things: the product (its features and quality), the services that come with it, and the price. So the product is the heart of the offer and the first P of the marketing mix. **Product decisions (उत्पादनविषयक निर्णय)** include launching new products, improving existing ones, removing old products in a planned way, and deciding the brand and package. To take these decisions well, a manager must understand five things: what a product really means, the five levels of a product, the types of products, the ways to make a product different from rivals, and how to manage a group of products (product mix and product lines). This unit explains all five.
+
+> **मराठीत समजून घ्या:** दुकानदार आधी ठरवतो की "माझ्या गिऱ्हाइकाला नेमके काय हवे आहे?" आणि मग त्याप्रमाणे माल भरतो. कंपनीचेही तसेच आहे. ग्राहक वस्तू घेताना तिचा दर्जा, सोबत मिळणारी सेवा आणि किंमत हे तिन्ही पाहतो. म्हणून उत्पादन हा विपणनाचा पाया आहे. नवीन वस्तू आणणे, जुनी सुधारणे, कालबाह्य वस्तू बंद करणे, नाव आणि वेष्टन ठरवणे, हे सगळे उत्पादनविषयक निर्णय आहेत.
+
+### 2. Nature and concept of product (उत्पादनाचे स्वरूप व संकल्पना)
+
+Most people think a product is only a physical thing, like soap or a phone. In marketing the idea is much wider. A **product (उत्पादन)** is anything that can be offered to a market to satisfy a need or a want. Besides physical goods, it includes services, experiences, events, information, ideas, organisations, persons, properties and places. So a Kerala tourism package, a cricket match, a political idea such as "Swachh Bharat", a hospital and a film star are all "products" in the marketing sense.
+
+The book explains this with a classroom story. Experienced salespersons were asked, "What do you sell?" They answered "soaps", "smartphones" and "refrigerators". These answers are not wrong, but they are incomplete. A customer is not interested in a rectangular piece of chemicals. She buys a **bundle of benefits (लाभांचा संच)**: clean and glowing skin, freshness, or confidence. In the same way, a smartphone buyer buys connection, entertainment and status, and a refrigerator buyer buys fresh food and less wastage. A good salesperson therefore sells benefits, satisfaction and experience, not just goods.
+
+A car shows the same point. It is an assembly of metal, rubber and paint, and it gives transport. But why do some people buy a costly imported car? Because it also gives **status (सामाजिक प्रतिष्ठा)**. So a product is a mix of physical features and psychological features. How people *feel* about a product is as important as what the product actually is. This customer-centred view helps the marketer design the right features, advertising and price.
+
+> **मराठीत समजून घ्या:** गिऱ्हाईक साबण विकत घेतो, पण त्याला खरे हवे असते स्वच्छता, ताजेपणा आणि सुंदर त्वचा. आजोबा मोठी गाडी घेतात ती फक्त प्रवासासाठी नाही, तर गावात मान मिळावा म्हणूनही. म्हणजे वस्तू ही फायद्यांची आणि भावनांची पिशवी आहे. विक्रेत्याने "मी साबण विकतो" असे न म्हणता "मी तजेलदार त्वचा विकतो" असा विचार केला, तर तो ग्राहकाभिमुख होतो.
+
+### 3. Five product levels (उत्पादनाचे पाच स्तर)
+
+While planning an offer, a marketer thinks at five levels. Each level adds more **customer value (ग्राहकाला मिळणारे मूल्य)**. This idea comes from Philip Kotler and is often drawn as five circles, one inside the other.
+
+1. *Core benefit (मूलभूत लाभ).* The basic need the customer is really buying. In a hotel, the core benefit is rest and sleep.
+2. *Basic product (साधे मूळ उत्पादन).* The core benefit turned into an actual product. For the hotel, it is a room with a bed, bathroom and towels.
+3. *Expected product (अपेक्षित उत्पादन).* The set of features that buyers normally expect. A hotel guest expects a clean bed, fresh towels, working lights and some quiet.
+4. *Augmented product (वाढीव उत्पादन).* Extra benefits that go beyond what the customer expects. Free breakfast, airport pick-up or fast Wi-Fi are examples. Today most competition happens at this level.
+5. *Potential product (संभाव्य / भावी उत्पादन).* All the changes and improvements the product may get in future. A hotel may later offer app-based check-in, smart rooms or personalised menus.
+
+Why is this important? First, it reminds the firm that the core benefit, not the physical object, is what customers buy. Second, the levels show *where* the firm can add value and beat rivals: when every hotel gives clean rooms (expected level), the winner is the one with a better augmented offer. Third, today's augmented feature soon becomes tomorrow's expected feature, so the firm must keep looking at the potential level. Finally, each extra level adds cost, so the firm must check whether customers will pay for it.
+
+```mermaid
+flowchart TD
+  A["Core benefit: rest and sleep"] --> B["Basic product: room with bed"]
+  B --> C["Expected product: clean bed, towels, quiet"]
+  C --> D["Augmented product: free breakfast, pick-up, Wi-Fi"]
+  D --> E["Potential product: smart rooms, app check-in"]
+```
+*Figure: Five product levels, hotel example (draw this in the exam as five circles one inside the other)*
+
+> **मराठीत समजून घ्या:** लॉजचे उदाहरण घ्या. झोप आणि आराम हा मूलभूत लाभ. खोली आणि पलंग हे साधे उत्पादन. स्वच्छ चादर, टॉवेल, शांतता हे ग्राहक अपेक्षितच धरतो. मोफत नाश्ता, स्टेशनवरून गाडी ही वाढीव सेवा, जी ग्राहकाला खूश करते. पुढे मोबाइलवरून खोली उघडणे वगैरे भावी उत्पादन. आज स्पर्धा मुख्यतः चौथ्या स्तरावर होते.
+
+### 4. Product classification (उत्पादनांचे वर्गीकरण)
+
+Products can be grouped by **durability (टिकाऊपणा)**, tangibility (स्पर्शक्षमता, म्हणजे हाताला लागणारे की नाही) and use. By use there are two big groups: consumer products and industrial products. Classification matters because each type needs a different marketing mix: different distribution, promotion and pricing.
+
+#### 4.1 Consumer products by durability and tangibility
+
+**Consumer goods (ग्राहकोपयोगी वस्तू)** are used finally by consumers or households, in a form that needs no further commercial processing.
+
+- *Non-durable goods (लवकर संपणाऱ्या वस्तू).* Tangible goods used up in one or a few uses, such as soap, salt, sugar and soft drinks. They are bought often and by habit. The marketer must make them available everywhere, keep the price low, advertise heavily and build brand loyalty.
+- *Durable goods (टिकाऊ वस्तू).* Tangible goods that last for many uses, such as refrigerators, air conditioners, television sets and clothing. They need more personal selling, after-sales service and guarantees, and they carry higher margins.
+- *Services (सेवा).* Intangible, perishable, variable and inseparable offers, such as legal advice, beauty care, banking, airlines, hotels and insurance. They need quality control, supplier credibility and flexibility.
+
+#### 4.2 Consumer products by shopping habits
+
+1. *Convenience goods (सहज खरेदीच्या वस्तू).* Bought often, immediately and with little effort, such as soap and newspapers. They have three sub-types. **Staples** are bought regularly (toothpaste, biscuits). *Impulse goods (अचानक मोहाने घेतलेल्या वस्तू)* are bought without planning (chocolates, ice cream, chips near the billing counter). *Emergency goods* are bought when the need is urgent (umbrellas in a sudden rain, woollens in a cold wave).
+2. *Shopping goods (तुलना करून घेण्याच्या वस्तू).* The buyer spends time comparing suitability, quality, price and style, as with furniture, clothing, cars and major appliances.
+3. *Specialty goods (खास वस्तू).* Goods with unique features or a strong brand, for which buyers make a special effort, such as luxury watches, home theatre systems or branded suits. The buyer will travel to the one showroom that sells it.
+4. *Unsought goods (न शोधल्या जाणाऱ्या वस्तू).* Goods the buyer does not know about or does not normally think of buying, such as life insurance, reference books and encyclopaedias. They need strong advertising and personal selling.
+
+#### 4.3 Industrial products
+
+**Industrial goods (औद्योगिक वस्तू)** are sold to businesses for making other goods or for running a service. They are classified by how they enter the production process and by their cost.
+
+- *Materials and parts (कच्चा माल व सुटे भाग).* These enter the final product completely.
+  - Raw materials: *farm products* (food grains, cotton, fruits) come from many small producers through middlemen who grade, store and transport them; little advertising is needed. *Natural products* (iron ore, crude oil, fish) are bulky and limited in supply, so long-term supply contracts are common, and price and delivery reliability decide the supplier.
+  - Manufactured materials and parts: *component materials* (iron, yarn, cement, wire) are processed further, while *component parts* (electric motors, tyres, castings) go into the final product without any change in form. Price, reliability and service matter; branding and advertising matter less.
+- *Capital items (भांडवली वस्तू).* Long-lasting goods that help to make or manage the final product. *Installations* (buildings, boilers, generators, servers, lifts) are big purchases, bought directly from the producer with after-sales service. *Equipment* (hand tools, lift trucks, laptops, copiers) is smaller; quality, features, price and service matter, and the sales force is more important than advertising.
+- *Supplies and business services (उपभोग्य साहित्य व व्यावसायिक सेवा).* Short-life items. *Supplies* are maintenance and repair items (paint, nails) and operating supplies (lubricants, coal, paper), usually sold through middlemen. *Business services* are maintenance and repair services (AC or copier repair, often under contract) and advisory services (legal, consultancy, advertising), where the supplier's reputation and staff quality matter most.
+
+```mermaid
+flowchart TD
+  P["Products"] --> C["Consumer products"]
+  P --> I["Industrial products"]
+  C --> C1["By durability: non-durable, durable, services"]
+  C --> C2["By shopping habit: convenience, shopping, specialty, unsought"]
+  I --> I1["Materials and parts"]
+  I --> I2["Capital items: installations, equipment"]
+  I --> I3["Supplies and business services"]
+```
+*Figure: Classification of products (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** किराणा दुकानातील मीठ, साखर, साबण या रोज संपणाऱ्या वस्तू आहेत. फ्रीज, टीव्ही अनेक वर्षे टिकतात. बँक, विमा या सेवा आहेत. बिलाजवळचे चॉकलेट मोहाने घेतले जाते, फर्निचर चार दुकाने फिरून घेतले जाते, महागडे घड्याळ खास शोरूममधूनच घेतले जाते, आणि विमा एजंटने समजावल्याशिवाय कोणी घेत नाही. कारखान्याला लागणारा कापूस, मोटर, बॉयलर, वंगण या औद्योगिक वस्तू आहेत. प्रत्येक प्रकाराला वेगळी विक्री पद्धत लागते.
+
+### 5. Product differentiation (उत्पादनातील वेगळेपण)
+
+**Product differentiation (उत्पादन भिन्नता)** means designing a product so that customers see it as different from, and better than, rival products. A product must be differentiated before it can be branded well. If all products look the same, customers buy only on price. Differentiation lets a firm charge a fair or higher price and build loyalty. The book lists ten bases:
+
+1. *Form (आकार-रूप).* Size, shape, colour or physical structure, for example different tablet shapes or pack sizes.
+2. *Features (वैशिष्ट्ये).* Extra functions added to the basic product, such as a dual camera or fast charging in a phone.
+3. *Performance quality (कामगिरीचा दर्जा).* The level at which the main features work, such as the cooling power of an AC.
+4. *Conformance quality (एकसारखेपणा).* How far every unit produced is identical and meets the promised specification.
+5. *Durability (टिकाऊपणा).* Expected life under normal or heavy use.
+6. *Reliability (विश्वासार्हता).* The chance that the product will not fail within a given time.
+7. *Repairability (दुरुस्तीची सोय).* How easy it is to repair when it fails; easy spare parts and service centres help.
+8. *Style (शैली).* The look and feel of the product to the buyer.
+9. *Design (रचना).* The total of all features that decide how a product looks and works for the customer. Good design combines all the above.
+10. *Service (सेवा).* Ease of ordering, delivery, installation, customer training, maintenance and repair. When physical products are similar, service becomes the main point of difference.
+
+For example, many Indian two-wheeler brands sell bikes of similar engine size. One brand may stand out on mileage (performance), another on a long warranty (reliability and service), and another on sporty looks (style).
+
+> **मराठीत समजून घ्या:** बाजारात दहा कंपन्यांचे मिक्सर आहेत. एकाचा आकार लहान, दुसऱ्याला जास्त भांडी, तिसरा वर्षानुवर्षे बिघडत नाही, चौथ्याचे सेवा केंद्र गावातच आहे. हेच वेगळेपण. सगळे सारखे असतील तर गिऱ्हाईक फक्त स्वस्त कोणता ते पाहतो. वेगळेपण असेल तर तो थोडे जास्त पैसे देऊनही आपलीच वस्तू घेतो.
+
+### 6. Product item, line, system and mix (उत्पादन घटक, श्रेणी, प्रणाली व मिश्रण)
+
+- *Product item (उत्पादन घटक).* One specific product or model, such as one model of a Samsung phone.
+- *Product line (उत्पादन श्रेणी).* A group of closely related products. Hindustan Unilever (HUL) has a personal care line, a home care line and a foods and refreshment line.
+- *Product system (उत्पादन प्रणाली).* A group of different but related products that work together, such as a desktop with keyboard, headset, camera and projector.
+- *Product mix (उत्पादन मिश्रण).* Also called product assortment: the set of all products and items that a seller offers. The book's example is Dabur India, whose mix includes the master brand Dabur, Vatika, Hajmola, Réal and Fem.
+
+#### 6.1 Four dimensions of the product mix
+
+| Dimension | Meaning | Example (hypothetical FMCG firm) |
+|---|---|---|
+| **Width (रुंदी)** | Number of different product lines | Soaps, shampoos, toothpaste, tea = 4 lines |
+| Length (लांबी) | Total number of items in all lines | 4 soaps + 3 shampoos + 2 pastes + 3 teas = 12 items |
+| Depth (खोली) | Number of variants of each product | One soap in 3 sizes × 2 fragrances = 6 variants |
+| Consistency (सुसंगती) | How closely the lines are related in use, production or channels | All sold through grocery shops = high consistency |
+
+These four dimensions give four ways to grow: add new lines (wider mix), lengthen each line, add variants (deeper mix), or make the lines more consistent (or less, to diversify).
+
+#### 6.2 Product line decisions and analysis
+
+A **product line manager (उत्पादन श्रेणी व्यवस्थापक)** looks after a line. She must know the sales and profit of each item and the market profile of the line, so as to decide which items to build, maintain, harvest or divest. The key decision is the line length: how many items. Lines are decided by the firm's objectives, resources and profit potential. Marico, for example, offers many oils and foods under its Saffola brand for different health segments.
+
+A firm may keep a long line for these reasons:
+
+- *Up-selling (वरच्या मॉडेलकडे ग्राहक नेणे).* Tata Motors brought the Indigo to move Indica buyers up.
+- *Cross-selling (जोड विक्री).* HP sells printers along with PCs and laptops.
+- *Protection from business cycles.* Samsung sells refrigerators, washing machines, TVs, ACs and microwaves at entry, middle and premium levels.
+
+Firms seeking high market share keep longer lines; firms seeking high profit keep shorter lines. Lines tend to grow longer over time because of spare factory capacity and pressure from the sales force and dealers for a "full range". But each new item raises design, inventory, changeover, order processing, transport and promotion costs. So lines must be reviewed regularly and loss-making items **pruned (छाटणी करणे)**.
+
+#### 6.3 Line stretching and line filling
+
+A firm can lengthen its line in two ways.
+
+**Line stretching (श्रेणी विस्तार)** means going beyond the current price-quality range.
+
+- *Down-market stretch (खालच्या बाजारात उतरणे).* A mid-market firm adds a cheaper product because the mass market is growing, to block low-end rivals, or because the middle market is stagnating. The risks are damage to the brand image and confusion about naming and pricing. Example: Titan created the separate, lower-priced Sonata brand for budget watch buyers.
+- *Up-market stretch (वरच्या बाजारात जाणे).* The firm enters the high end for growth, better margins or a full-line image. Toyota launched Lexus; in India, Maruti Suzuki set up separate Nexa showrooms for its more premium models.
+- *Two-way stretch (दोन्ही दिशांनी विस्तार).* A middle-market firm stretches both up and down to seek market leadership. Titan again is a good case: Sonata below, Titan in the middle and the premium Nebula above.
+
+**Line filling (श्रेणीतील पोकळी भरणे)** means adding more items *within* the present range. Reasons: extra profit, dealers complaining about missing items, use of spare capacity, wish to be a full-line company, and closing gaps that rivals could use. If overdone, it causes **cannibalisation (स्वतःच्याच दुसऱ्या उत्पादनाची विक्री खाणे)** and customer confusion. Each new item must be clearly different in the customer's mind. A shampoo maker that adds an 80 ml bottle between its 50 ml and 100 ml bottles is filling the line. Finally, the firm must keep modernising its line through regular **new product development (नवीन उत्पादन विकास)**, which Unit 7 explains.
+
+```mermaid
+flowchart TD
+  L["Lengthening a product line"] --> S["Line stretching: beyond current range"]
+  L --> F["Line filling: within current range"]
+  S --> S1["Down-market stretch"]
+  S --> S2["Up-market stretch"]
+  S --> S3["Two-way stretch"]
+  F --> F1["Risk: cannibalisation, confusion"]
+```
+*Figure: Line stretching vs line filling (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** मिठाईच्या दुकानाचा विचार करा. दुकानात मिठाई, फरसाण, आइस्क्रीम असे विभाग म्हणजे रुंदी. एकूण पदार्थ किती, ती लांबी. एकाच पेढ्याचे पाव किलो, अर्धा किलो, किलोचे पुडे म्हणजे खोली. आता त्याने स्वस्त गल्लीतल्या ग्राहकांसाठी साधी मिठाई आणली तर खालचा विस्तार, लग्नासाठी महागडा सुकामेवा डबा आणला तर वरचा विस्तार. पाव आणि अर्धा किलोच्या मध्ये ३०० ग्रॅमचा पुडा आणला तर पोकळी भरणे. पण खूप प्रकार केले तर गिऱ्हाईक गोंधळते आणि खर्च वाढतो.
+
+#### Definitions table (महत्त्वाच्या संज्ञा)
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Product | Anything offered to satisfy a need or want | उत्पादन (गरज भागवणारी वस्तू/सेवा) |
+| Core benefit | The basic need the buyer really buys | मूलभूत लाभ |
+| Augmented product | Extra benefits beyond expectation | वाढीव उत्पादन |
+| Convenience goods | Bought often, quickly, with little effort | सहज खरेदीच्या वस्तू |
+| Shopping goods | Bought after comparing options | तुलना करून घेण्याच्या वस्तू |
+| Specialty goods | Unique items buyers make special effort for | खास वस्तू |
+| Unsought goods | Items buyers do not normally seek | न शोधल्या जाणाऱ्या वस्तू |
+| Capital items | Long-lasting goods used to produce | भांडवली वस्तू |
+| Product line | Group of closely related products | उत्पादन श्रेणी |
+| Product mix | All products a seller offers | उत्पादन मिश्रण |
+| Line stretching | Going beyond the current range | श्रेणी विस्तार |
+| Line filling | Adding items within the current range | श्रेणीतील पोकळी भरणे |
+| Cannibalisation | New item eats the sales of own old item | स्वतःचीच विक्री खाणे |
+
+> **मराठीत समजून घ्या:** हा तक्ता परीक्षेच्या आधी दोनदा वाचा. प्रत्येक संज्ञेसोबत एक भारतीय उदाहरण आठवा, जसे टायटन-सोनाटा म्हणजे खालचा विस्तार, डाबरचे वेगवेगळे ब्रँड म्हणजे उत्पादन मिश्रण. व्याख्या आणि उदाहरण एकत्र लिहिले की उत्तराला चांगले गुण मिळतात.
+
+### Example (उदाहरण)
+
+> *Example (real brands, simplified):* Titan Company began with the Titan watch brand in the middle of the market. To reach budget buyers it created **Sonata** (down-market stretch with a separate name, so that the Titan image stayed safe). For luxury buyers it offered **Nebula** gold watches (up-market stretch). Together this is a two-way stretch. Within the Titan brand, adding many styles for men, women and young buyers is line filling. Watches are specialty or shopping goods, so Titan uses its own showrooms, staff help and warranty service as differentiation at the augmented level.
+
+> **मराठीत समजून घ्या:** टायटनने मधल्या ग्राहकांसाठी टायटन, कमी बजेटच्या लोकांसाठी सोनाटा आणि श्रीमंत ग्राहकांसाठी नेब्युला असे तीन स्तर केले. स्वस्त घड्याळाला वेगळे नाव दिल्यामुळे टायटन नावाची प्रतिष्ठा टिकली. आपल्या गावातील कापड दुकानदारही साधे, मध्यम आणि लग्नसराईचे महागडे कपडे वेगवेगळ्या कप्प्यांत ठेवतो, तसेच हे आहे.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Short note: line stretching and line filling | Dec 2021 Q4(b) |
+| Short note: industrial goods classification | Jun 2022 Q4(a) |
+| Why product levels matter; five product levels | Dec 2022 Q2(a) |
+| What is a consumer product; bases of classifying consumer products | Jun 2023 Q2(a) |
+| Short note: line stretching | Jun 2023 Q4(c) |
+| Define product; classifications of products | Jun 2024 Q2(a) |
+| Short note: product differentiation | Dec 2024 Q4(b) |
+| Short note: classification of consumer and industrial products | Dec 2025 Q4(c) |
+
+Solved answer: see MMPC-006-Solved-December-2022.md Q2(a)  
+Solved answer: see MMPC-006-Solved-June-2023.md Q2(a) and Q4(c)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q2(a)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q4(b)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q4(c)  
+(No solved files exist for Dec 2021 and Jun 2022; use this unit.)
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Product = anything offered to satisfy a need; customers buy a bundle of benefits, physical plus psychological.
+2. Five levels: core benefit → basic → expected → augmented → potential; competition happens mainly at the augmented level.
+3. Consumer goods: non-durable, durable, services; convenience (staples, impulse, emergency), shopping, specialty, unsought.
+4. Industrial goods: materials and parts, capital items (installations, equipment), supplies and business services; differentiation has ten bases (form to service).
+5. Product mix: width, length, depth, consistency; lengthen a line by stretching (down, up, two-way) or filling; prune weak items.
+
+## Unit 6 — Branding and Packaging Decisions (ब्रँड व वेष्टनविषयक निर्णय)
+
+```markmap
+# Branding and Packaging (ब्रँड व वेष्टन)
+## Brand concepts (ब्रँडच्या संकल्पना)
+### Brand, brand name (ब्रँड, ब्रँडचे नाव)
+### Brand mark, trade mark (चिन्ह, नोंदणीकृत व्यापारचिन्ह)
+## Branding decisions (ब्रँडविषयक निर्णय)
+### Brand or not (ब्रँड द्यावा का)
+### Manufacturer vs private brand (उत्पादकाचा की विक्रेत्याचा)
+### Quality level (दर्जा व स्थान)
+### Family vs individual (सामायिक की स्वतंत्र ब्रँड)
+### Multi-brands, extension (अनेक ब्रँड, ब्रँड विस्तार)
+### Repositioning (पुनर्स्थापन)
+## Merits and demerits (फायदे-तोटे)
+### Buyers, sellers, society (ग्राहक, विक्रेते, समाज)
+## Brand name selection (नाव निवड)
+### Criteria, legal protection (निकष, कायदेशीर संरक्षण)
+## Packaging (वेष्टन)
+### Industry and materials (उद्योग व साहित्य)
+### Five functions (पाच कार्ये)
+### Silent salesman, sales promotion (मूक विक्रेता, विक्रीवृद्धी)
+### Cost vs damage (खर्च विरुद्ध नुकसान)
+## Legal dimensions (कायदेशीर बाजू)
+### Labelling (वेष्टनावरील माहिती)
+### Statutory declarations (कायद्याने आवश्यक माहिती)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Today almost every consumer product, and many industrial products, need an attractive name and an attractive package besides good basic features. A **brand (ब्रँड / नाममुद्रा)** helps the customer recall the product instantly and separates it from similar rival products. A **package (वेष्टन)** protects the product, but it also adds value and often justifies a higher price, as with premium chocolates or perfumes. Both are called *extrinsic attributes*, that is, features outside the core product itself. In India, branding has moved from mostly foreign names to many strong Indian names, and packaging has moved from tins and jute bags to PET bottles, laminated tubes, pouches and cartons. This unit explains brand concepts, branding decisions, merits and demerits of branding, how to choose a brand name, packaging and its functions, and the legal rules on labelling.
+
+> **मराठीत समजून घ्या:** बाजारात पंचवीस प्रकारचे बिस्किटे आहेत, पण आई "पार्ले-जी दे" असे नाव घेऊन मागते. हे नावाचे बळ आहे. आणि दुकानात डोळ्यात भरते ते सुंदर पुडे. चांगले नाव आणि चांगले वेष्टन वस्तूला ओळख देतात, तिचे रक्षण करतात आणि कधी कधी जास्त किंमतही मिळवून देतात. या घटकात हेच दोन विषय आहेत.
+
+### 2. Brand, brand name, brand mark and trade mark (ब्रँड, नाव, चिन्ह व व्यापारचिन्ह)
+
+In early days, firms used the family name of the owner as the brand (Siemens, Ford, and in India Godrej, Bajaj or Kirloskar), or a name showing the range of products (General Motors, General Electric). The brand simply showed who made the product. Today the brand is one of the most important selling tools, and its role grows as competition increases.
+
+- **Brand (ब्रँड).** A word, mark, symbol, design or a combination of these, used to identify a product or service of one seller and to separate it from rivals. The stress is on the *function* of identifying, whatever the means used.
+- *Brand name (ब्रँडचे नाव).* The part of a brand that can be spoken: a word, letter or group of words or letters. The American Marketing Association defines it as the part of a brand that identifies the goods or services of a seller and differentiates them from competitors. Examples: Promise toothpaste, Rexona soap, Amul, Parle-G.
+- *Brand mark (ब्रँड चिन्ह).* The part of the brand that is seen but not spoken: a symbol, logo, design, colour scheme or picture. Examples: the three-pointed star of Mercedes-Benz, the "T" logo of Tata, the Amul girl, the Air India Maharaja.
+- **Trade mark (नोंदणीकृत व्यापारचिन्ह).** A brand or part of a brand that is given legal protection because it can be owned exclusively. It is a legal idea. In India trade marks are registered under the **Trade Marks Act, 1999**. A registered mark carries the ® symbol; ™ is often used to claim a mark that is not yet registered. Others cannot copy a registered mark, and the owner can go to court against misuse.
+
+People often use "brand" and "trade mark" as if they mean the same, but strictly a trade mark is the legally protected form of a brand.
+
+```mermaid
+flowchart TD
+  B["Brand: identifies a seller's product"] --> N["Brand name: can be spoken, e.g. Amul"]
+  B --> M["Brand mark: seen, not spoken, e.g. logo"]
+  N --> T["Trade mark: legally registered brand"]
+  M --> T
+  T --> R["Protected under Trade Marks Act 1999"]
+```
+*Figure: Brand, brand name, brand mark and trade mark (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** "अमूल" हा शब्द आपण उच्चारतो, ते ब्रँडचे नाव. पोल्का डॉटच्या फ्रॉकमधली अमूल मुलगी आपण फक्त पाहतो, ते ब्रँड चिन्ह. हे नाव आणि चिन्ह सरकारकडे नोंदवले की ते व्यापारचिन्ह होते, आणि मग दुसऱ्या कोणालाही ते वापरता येत नाही. शेतकरी आपल्या बैलाला खूण करतो, जेणेकरून बाजारात तो ओळखता यावा, ब्रँडचे मूळ हेच आहे.
+
+### 3. Branding decisions (ब्रँडविषयक निर्णय)
+
+A firm has to take six main decisions about branding. They need not be taken at the same time.
+
+#### 3.1 Should the product be branded at all? (ब्रँड द्यावा का?)
+
+The answer depends on the nature of the product, the kind of shops it will be sold in, the benefits expected from a brand and the cost of building it. History shows that branding grows with rising incomes, better distribution and a bigger national market. In India, rice, atta, salt, spices and even fruits and vegetables are now branded (for example Tata Salt, Aashirvaad atta, Everest and MDH spices). The reason is that many consumers are ready to pay more for uniform and reliable quality. With a brand, they get the same product whichever shop they buy from.
+
+#### 3.2 Who should sponsor the brand? (उत्पादकाचा की विक्रेत्याचा ब्रँड?)
+
+A *manufacturer's brand (national brand, उत्पादकाचा ब्रँड)* is owned by the maker, such as Colgate or Britannia. A **private brand (विक्रेत्याचा / मध्यस्थाचा ब्रँड)** is owned by a retailer or wholesaler and made for it by someone else. Earlier in India, Super Bazar, Mother Dairy and the National Consumers Cooperative Federation sold some goods under their own names. Today large retailers and e-commerce firms run many private labels in staples, snacks and household goods; Future Group's Big Bazaar, for example, sold staples under its "Tasty Treat" label. Private brands give the retailer higher margins and control, while the manufacturer's brand gives the buyer wide availability and a known reputation.
+
+#### 3.3 What quality should be built in? (कोणता दर्जा व कोणते स्थान?)
+
+The mix of quality and features decides the brand's **positioning (ग्राहकाच्या मनातील स्थान)**: top, middle or bottom of the market. The book's classic case is detergents: Surf was positioned as premium and high priced, Nirma as low priced, and regional brands in between.
+
+#### 3.4 Family brand or individual brand? (सामायिक की स्वतंत्र ब्रँड?)
+
+A **family brand (सामायिक / कौटुंबिक ब्रँड)** puts all products under one name, like L&T, Amul, Patanjali or Philips. An *individual brand (स्वतंत्र ब्रँड)* gives each product its own name, like HUL's Lux, Lifebuoy, Surf Excel, Rin and Kissan, or ITC's Aashirvaad, Sunfeast, Bingo! and Classmate.
+
+| Point | Family brand | Individual brand |
+|---|---|---|
+| Launch and promotion cost | Low: one name to promote | High: each brand needs its own budget |
+| Help from success | One hit product helps all others | No spill-over from company name |
+| Risk of failure | One failure can hurt all products | Damage limited to one product |
+| Fit with varied quality or markets | Poor if quality or buyers differ a lot | Good: each brand gets its own image |
+| Dealer acceptance | Easy | Harder for unknown names |
+
+*Mixed approach (संमिश्र धोरण).* Many firms use individual brands but show the company name prominently, to get both benefits. Until the 1990s, Tata Oil Mills (TOMCO) sold individual brands with the line "A TATA product". Cadbury Dairy Milk and Tata Tea work in a similar way today.
+
+*Brand extension (ब्रँड विस्तार).* A firm uses a successful brand name to launch a new product, similar or different. Maggi moved from noodles to sauces and soups; Dettol moved from antiseptic liquid to soap and hand wash; Amul moved from butter to milk, cheese, ice cream and chocolate. Extension cuts launch cost and risk, but a weak new product can damage the parent brand.
+
+#### 3.5 Several brands in the same category? (एकाच प्रकारात अनेक ब्रँड)
+
+A firm may run **multi-brands (एकाच वर्गात अनेक ब्रँड)** that partly compete with each other. Small differences in benefit or appeal can attract different groups of buyers, and together the brands take more shelf space and market share. HUL sells Surf Excel, Rin and Wheel in detergents for premium, middle and mass buyers. The risk is that each brand gets only a small share and costs rise.
+
+#### 3.6 Should the brand be repositioned? (ब्रँडचे पुनर्स्थापन)
+
+Over the life of a product, markets change: a new rival enters, tastes shift, or new needs appear. Stagnant or falling sales also signal that the original positioning may no longer be best. **Brand repositioning (ब्रँडचे पुनर्स्थापन, म्हणजे ग्राहकाच्या मनातील प्रतिमा बदलणे)** means changing the brand's image or target to stay relevant. Cadbury Dairy Milk, long seen as a children's chocolate, was repositioned in the 1990s as a treat for adults too, and later as a sweet for happy family moments. Many FMCG, durable and automobile brands reposition again and again to serve new segments. The same idea, called *market repositioning*, can also mean moving a brand to a new segment or use.
+
+```mermaid
+flowchart TD
+  D["Branding decisions"] --> A["1. Brand or not"]
+  D --> B["2. Sponsor: maker or private"]
+  D --> C["3. Quality and positioning"]
+  D --> E["4. Family or individual"]
+  D --> F["5. Multi-brands, extension"]
+  D --> G["6. Repositioning"]
+```
+*Figure: Six branding decisions (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** कोल्हापुरी गूळ आता पुड्यात नावासह मिळतो, म्हणजे "ब्रँड द्यावा का" याचे उत्तर होय. मोठ्या दुकानांचे स्वतःचे तांदूळ-डाळीचे ब्रँड असतात, तो विक्रेत्याचा ब्रँड. अमूलचे सगळे पदार्थ एकाच नावाने येतात, तर एचयूएल प्रत्येक साबणाला वेगळे नाव देते. एखादा पदार्थ फसला तर स्वतंत्र नावामुळे बाकीचे वाचतात. डेअरी मिल्क आधी मुलांचे चॉकलेट होते, नंतर मोठ्यांच्या आनंदाचेही झाले, याला पुनर्स्थापन म्हणतात.
+
+### 4. Advantages and disadvantages of branding (ब्रँडचे फायदे व तोटे)
+
+Branding can be judged from three angles: buyers, sellers and society.
+
+#### 4.1 Buyers (ग्राहकांच्या दृष्टीने)
+
+*Advantages.* A brand usually promises uniform quality, so the buyer knows what she will get. It makes shopping easier and faster, because she can ask for the product by name. Competition among brands pushes quality up over time. A socially visible brand (a well-known phone or watch) can also give psychological satisfaction and pride.
+
+*Disadvantages.* Building a brand costs money (advertising, packaging, research), so branded goods often cost more than unbranded ones. A firm may also take advantage of a popular brand and slowly reduce quality, trusting that loyal buyers will not notice.
+
+#### 4.2 Sellers (उत्पादक / विक्रेत्याच्या दृष्टीने)
+
+*Advantages.* A brand helps identify the product and makes advertising possible. In a crowded market it lets the firm carve out a niche through differentiation. If **brand loyalty (ब्रँडनिष्ठा)** is built, the firm gains some monopoly-like power: loyal customers do not switch easily even if the price is slightly higher. A strong brand also makes it easier to launch extensions and to get dealer support.
+
+*Disadvantages.* The seller must keep investing large sums in promotion and quality to keep the brand alive. One bad incident (a product defect or a safety scare) can damage the whole brand.
+
+#### 4.3 Society (समाजाच्या दृष्टीने)
+
+On the positive side, brands help maintain and improve quality, and they spread product knowledge, which helps people make more rational choices. Critics say that branding raises costs and prices, and that strong loyalty lets firms earn more than normal profit.
+
+The famous saying "**consumers buy brands, not products**" sums up this section. People do not buy just "cola" or "detergent"; they buy the trust, image and feelings attached to a name. That is why firms spend so much to build brands.
+
+> **मराठीत समजून घ्या:** ग्राहकाला ब्रँडमुळे खात्री मिळते आणि खरेदी सोपी होते, पण जाहिरातीचा खर्च किमतीत येतो. कंपनीला ब्रँडमुळे ओळख आणि निष्ठावान गिऱ्हाईक मिळते, पण ते टिकवण्यासाठी सतत पैसा ओतावा लागतो. आपल्या गावातला नावाजलेला हलवाई थोडा महाग असला तरी लोक तिथेच जातात, कारण त्याच्या नावावर विश्वास असतो. हेच ब्रँडचे बळ.
+
+### 5. Selecting a brand name (ब्रँड नावाची निवड)
+
+Choosing a name is tricky for two reasons. The name must meet several marketing tests, and it must not already be used by another firm, which needs careful legal search.
+
+#### 5.1 Marketing criteria (निवडीचे निकष)
+
+1. *It should suggest the product's benefit or use.* "Fair & Lovely" (now renamed Glow & Lovely) suggested skin care; "Fevicol" suggests glue; "Boost" suggests energy.
+2. *It should be distinctive.* A name like "Chancellor" for cigarettes suggested status and power.
+3. *It should be easy to pronounce, spell and remember.* Short names such as Bru, Usha, Jawa, Tata or Lux work well.
+4. *It should be legally protectable.* A common descriptive word cannot be owned; a coined word can.
+
+Other useful tests are that it should have no bad meaning in any Indian language or abroad, and it should suit future extensions. The textbook also notes that sometimes a hard name (Vicco Vajradanti) succeeds while a catchy one fails, so the name alone is not enough.
+
+#### 5.2 Brand name selection process (नाव निवडण्याची प्रक्रिया)
+
+A practical process followed by firms is: (1) set the brand objectives and positioning; (2) generate many names through brainstorming, agencies and customers; (3) screen them on the criteria above; (4) do a legal search in the trade marks register and the domain-name market; (5) test the short-listed names with target consumers for recall, liking and meaning; (6) select and register the final name as a trade mark.
+
+#### 5.3 Protecting the trade mark (व्यापारचिन्हाचे संरक्षण)
+
+Though no system is fool-proof, the book suggests these steps:
+
+1. Use the generic name along with the mark, for example "Pearlpet jars", where PET is the generic material (polyethylene terephthalate) and Pearl is the brand.
+2. Give notice that the name is a trade mark; if registered, use ®.
+3. Show the mark in a special style, capital letters or a distinctive logo.
+4. Use the mark as an adjective, not as a noun or verb, plural or possessive ("Xerox copy", not "a xerox"). Otherwise it may become a common word and lose protection.
+5. Do not change the mark by additions or abbreviations.
+6. Use the mark across a line of products.
+
+The danger in point 4 is real. The book notes that Surf and Bata became almost the common words for detergent and footwear in India. This shows the brand's power but also the risk of the name becoming generic.
+
+> **मराठीत समजून घ्या:** नाव असे हवे की ऐकताच काम कळावे (फेविकॉल म्हणजे चिकटवणे), उच्चारायला सोपे, लक्षात राहणारे आणि दुसऱ्या कोणाचे नसलेले. आधी नावे सुचवायची, मग चाळणी, मग नोंदणी कार्यालयात शोध, मग लोकांवर चाचणी आणि शेवटी नोंदणी. आणि नाव सामान्य शब्द होऊ नये म्हणून "झेरॉक्स प्रत" असे विशेषणासारखे वापरायचे.
+
+### 6. Packaging and the packaging industry (वेष्टन व वेष्टन उद्योग)
+
+A popular definition says **packaging (वेष्टन)** is "the art, science and technology of preparing goods for transport and sale". Two points follow. First, the package must help in physical handling, storage, transport and sale. Second, packaging has a technical side (science and technology of materials and design) and a behavioural side (the art of design based on consumer motivation research). Another definition adds that a well-designed package should increase the value of the product and give that impression to the customer.
+
+*Levels of packaging.* The *primary package* holds the product (a shampoo bottle). The *secondary package* protects the primary one (the carton around it). The *transport or master package* is the corrugated box or container used for shipping. Master cartons are becoming standard sizes so that they fit containers, cut cost and reduce damage in transit.
+
+*The packaging industry.* It has two main segments: firms that make packaging materials (tin, paper, plastics) and firms that convert these materials into packages. Label printers and agencies doing packaging research support them. New materials keep replacing older ones such as wood and steel because they are cheaper or perform better. The main materials are:
+
+| Material | Typical use |
+|---|---|
+| Metals: aluminium, tinplate, steel | Cans, foil, paint tins |
+| Plastics: PVC, HDPE | Jars, bottles, sacks |
+| Wood and cellulose film | Crates, wraps |
+| Paper, board, corrugated board | Cartons, boxes |
+| Glass | Jars, bottles for pickles, jams, medicines |
+| Laminates (foil plus film) | Toothpaste tubes, chips packets |
+| Polyester (PET) | Water, soft drink and edible-oil bottles |
+
+The book's exhibits from the 1980s-90s show this revolution in India: unbreakable PET jars and bottles (Pearlpet), polyester film (Polyplex), laminated tubes for creams and toothpaste (Essel), and Kraft-paper-lined HDPE bags for cement (moisture-proof and pilfer-proof). The revolution continues with Tetra Pak cartons, stand-up pouches and recyclable materials.
+
+> **मराठीत समजून घ्या:** पूर्वी तेल पत्र्याच्या डब्यात, सिमेंट गोणीत आणि टूथपेस्ट धातूच्या ट्यूबमध्ये मिळायची. आता पारदर्शक बाटल्या, लॅमिनेटेड ट्यूब, कागदी अस्तर असलेल्या पिशव्या आल्या. वस्तू आतली बाटली, बाहेरचा खोका आणि वाहतुकीचा मोठा खोका अशा तीन थरांत येते. नवे साहित्य हलके, स्वस्त आणि अधिक सुरक्षित असल्यामुळे जुने साहित्य मागे पडले.
+
+### 7. Functions of packaging (वेष्टनाची कार्ये)
+
+A package should perform five basic functions: **protect, appeal, perform, give convenience and be cost-effective**.
+
+```mermaid
+flowchart TD
+  P["Functions of packaging"] --> A["1. Protection"]
+  P --> B["2. Appeal: silent salesman"]
+  P --> C["3. Performance"]
+  P --> D["4. Convenience"]
+  P --> E["5. Cost-effectiveness"]
+  B --> F["Sales promotion packs"]
+```
+*Figure: Five functions of packaging (draw this in the exam)*
+
+#### 7.1 Protection (संरक्षण)
+
+This is the oldest and most basic function. The package protects the product from physical and environmental hazards on the way from factory to shop shelf and while on display. The common hazards are: breakage from rough handling; extreme heat or cold causing melting or freezing; contamination by germs, dirt or chemicals; absorption of moisture or smells; loss of liquid or vapour; and theft (pilferage) during transit or storage.
+
+*Packaging cost versus damage (वेष्टनाचा खर्च विरुद्ध नुकसान).* A zero-risk package is neither necessary nor economical. As packaging cost (as a % of production cost) rises, loss from damage (as a % of consignment value) falls, but after a certain point C the extra cost brings very little extra reduction in loss. So the firm usually stops near that point and accepts a small risk. Other factors, such as customer goodwill and the availability of better materials at the same cost, are also considered.
+
+```mermaid
+flowchart TD
+  A["Low packaging cost"] --> B["High damage loss"]
+  B --> C["More packaging spend"]
+  C --> D["Loss falls quickly"]
+  D --> E["Point C: best balance"]
+  E --> F["Beyond C: extra cost, little gain"]
+```
+*Figure: Trade-off between packaging cost and damage loss; in the exam draw curve AA falling from top-left, flattening after point C*
+
+#### 7.2 Appeal: the silent salesman (आकर्षण: मूक विक्रेता)
+
+In self-service stores and supermarkets there is no shop assistant to recommend a product. The package itself must sell. So it is called the **silent salesman (मूक विक्रेता)**. To do this job, a package must:
+
+1. attract attention on a crowded shelf;
+2. tell the product's story (what it is, what it does);
+3. build confidence;
+4. look clean and hygienic;
+5. be convenient to handle, carry, store and use;
+6. reflect good value for money.
+
+Packaging matters most for cosmetics, perfumes and gift items such as festival chocolate boxes, where much of the cost is for attraction and status rather than protection. Research focuses on two elements: *colour* (each colour carries its own meaning, and colour likes and dislikes differ between countries and cultures) and *container design* (slim, elegant containers for beauty products). Graphics and logos complete the image. This is why packaging is also called a **customer pull tool (ग्राहकाला आकर्षित करणारे साधन)**: it pulls the buyer towards the product at the point of sale and influences impulse buying, brand recall and the feeling of quality.
+
+#### 7.3 Packaging as a sales promotion tool (विक्रीवृद्धीसाठी वेष्टन)
+
+1. *Money-off pack (किंमत-सवलत पुडा).* A coloured "flash" on the pack announces a price cut, such as "₹10 off". This is the most common form.
+2. *Coupon pack (कूपन पुडा).* A coupon on or inside the pack can be used for a discount later.
+3. *Pack-in premium (आत भेटवस्तू).* A small gift inside the pack, like a handkerchief in a cosmetic pack or a toy in a cereal box.
+4. *Premium package (पुनर्वापराचा / प्रतिष्ठेचा डबा).* A special container with reuse value (instant coffee in a glass tumbler) or prestige value (a special wooden box set).
+5. *Self-liquidator (स्वखर्च भरून काढणारी योजना).* The buyer sends proof of several purchases and gets more product or a different item at a reduced price.
+6. *Other uses.* A longer shelf life due to better packaging can be a selling point (Tasty Bite's ready-to-eat foods). A new package can itself be advertised, as when edible oil moved from messy tins to clear PET bottles, or when Frooti came in Tetra Pak. An unusual size can avoid direct price comparison; the book cites Maggi ketchup's 400 g bottle when the industry standard was 500 g. Small sachets and low-price packs (₹1-₹5 shampoo sachets, made popular by CavinKare's Chik) opened the rural market.
+
+#### 7.4 Performance (कार्यक्षमता)
+
+The package must do the job it is designed for. For some products the package is also a device. An aerosol spray can, a pump dispenser or a pressure-cap bottle must work properly; if it fails, the product becomes useless to the customer.
+
+#### 7.5 Convenience (सोय)
+
+Convenience is needed both for channel members and for end-users. Wholesalers and retailers want packs that are easy to stock and display, do not waste shelf space, keep their looks during shelf life, and whose master cartons are easy to dispose of. Disposal and waste are now important everywhere because of environmental concern; in India the Plastic Waste Management Rules, 2016 make producers and brand owners responsible for collecting back plastic packaging (extended producer responsibility). End-users want easy opening and re-closing, reuse value and easy disposal: zip-lock pouches, flip-top caps and single-serve packs.
+
+#### 7.6 Cost-effectiveness (किफायतशीरपणा)
+
+Packaging cost as a share of product cost varies widely, from very low in engineering goods to a large share in cosmetics. When judging cost, the firm must look at the total packaging cost chain, not only the price of the package:
+
+1. cost of bringing packages into the factory;
+2. storage and handling of empty packages;
+3. filling cost, including quality control;
+4. storage of filled packages;
+5. transport cost of distributing filled packages;
+6. transit insurance;
+7. losses from breakage, spoilage or spillage.
+
+> **मराठीत समजून घ्या:** चांगल्या वेष्टनाची पाच कामे: माल सुरक्षित ठेवणे, गिऱ्हाइकाचे लक्ष वेधणे, नीट काम करणे (स्प्रेचे बटण दाबले की फवारा यायला हवा), दुकानदार आणि घरच्यांना वापरायला सोपे असणे, आणि परवडणारे असणे. सुपरमार्केटमध्ये विक्रेता नसतो, तिथे पुडाच बोलतो, म्हणून त्याला मूक विक्रेता म्हणतात. पण अंडी पूर्ण सुरक्षित करण्यासाठी पोलादी डबा कोणी वापरत नाही, थोडा धोका स्वीकारून खर्च मर्यादित ठेवला जातो.
+
+### 8. Legal dimensions of packaging (वेष्टनाच्या कायदेशीर बाजू)
+
+The government regulates packaging in many areas: which materials may be used for certain products, consumer protection, and transport of hazardous goods. The most common rule is about **labelling (वेष्टनावरील अनिवार्य माहिती)**: the information a maker must print on the pack. A *label* is any written, printed or graphic matter on the container or package. Food, cosmetics and medicines have the strictest rules.
+
+A label is not only a legal duty; it is also a selling tool. A shopper who does not know the product, or is loyal to another brand, may read the label and decide to try it. This is especially true in supermarkets and modern retail stores. Beyond legal needs, a good label gives: an accurate picture of the product; ingredients and method of processing; directions for use and cautions; possible side effects; and the brand name.
+
+*Statutory declarations in India.* For pre-packed goods, the **Legal Metrology (Packaged Commodities) Rules, 2011** require, among other things: name and address of the manufacturer, packer or importer; common or generic name of the product; net quantity; month and year of manufacture or packing; **maximum retail price (MRP), inclusive of all taxes**; and consumer-care contact details. Food packs must also follow the Food Safety and Standards (Labelling and Display) Regulations, 2020, which require details such as ingredients, nutrition information, "best before" or "use by" date, the FSSAI licence number and the green (vegetarian) or brown (non-vegetarian) symbol. Medicines, insecticides and hazardous chemicals have their own special rules on warnings and dosage.
+
+The book's general list of statutory items is: net weight, date of manufacture, date of expiry, MRP, directions for use including dosage, and directions for storage.
+
+> **मराठीत समजून घ्या:** कोणताही पुडा उचला आणि मागे पाहा: उत्पादकाचे नाव-पत्ता, निव्वळ वजन, उत्पादनाचा महिना-वर्ष, सर्व करांसह कमाल किरकोळ किंमत, ग्राहक तक्रारीचा क्रमांक. खाद्यपदार्थांवर हिरवा किंवा तपकिरी ठिपका आणि "या तारखेपूर्वी वापरा" असेही असते. ही माहिती कायद्याने बंधनकारक आहे. आणि नीट छापलेले लेबल नव्या गिऱ्हाइकालाही वस्तू घेण्यास प्रवृत्त करते.
+
+#### Definitions table (महत्त्वाच्या संज्ञा)
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Brand | Name, sign or design that identifies a seller's product | ब्रँड / नाममुद्रा |
+| Brand mark | Part of brand that is seen, not spoken (logo) | ब्रँड चिन्ह |
+| Trade mark | Legally registered and protected brand | नोंदणीकृत व्यापारचिन्ह |
+| Private brand | Brand owned by a retailer or middleman | विक्रेत्याचा ब्रँड |
+| Family brand | One name for all products of a firm | सामायिक ब्रँड |
+| Brand extension | Using an existing brand for a new product | ब्रँड विस्तार |
+| Repositioning | Changing a brand's image or target | ब्रँडचे पुनर्स्थापन |
+| Brand loyalty | Repeated buying of one brand | ब्रँडनिष्ठा |
+| Packaging | Designing and making the container of a product | वेष्टन |
+| Silent salesman | Package that sells by itself on the shelf | मूक विक्रेता |
+| Label | Printed information on the package | वेष्टनावरील माहिती (लेबल) |
+| MRP | Highest price including all taxes printed on pack | कमाल किरकोळ किंमत |
+
+> **मराठीत समजून घ्या:** या संज्ञा लक्षात ठेवताना रोजच्या वस्तू आठवा: अमूल मुलगी म्हणजे चिन्ह, मॅगी सॉस म्हणजे ब्रँड विस्तार, सर्फ-रिन-व्हील म्हणजे एकाच कंपनीचे अनेक ब्रँड. पुड्यावरची किंमत, वजन, तारीख म्हणजे लेबल. उत्तरात संज्ञा आणि एक भारतीय उदाहरण दोन्ही लिहा.
+
+### Example (उदाहरण)
+
+> *Example (hypothetical, based on the June 2022 and June 2024 cases):* A Pune company launches a millet-based sweet snack for rural and small-town buyers. Brand name: **"Gaon Shakti"**, easy to say in Marathi and Hindi, suggesting village strength and health, and free for registration. It is an individual brand, with "from the house of ..." printed small to borrow company trust. Packaging: ₹5 and ₹10 laminated pouches (moisture-proof, long shelf life, low cost); bright colours and a picture of the product for buyers who read little; strings of pouches that kirana shops can hang (convenience for retailers); a "₹2 off" flash for the launch month (sales promotion); and a full legal label with MRP, net weight, date, FSSAI number and green vegetarian symbol. For cities, a resealable 200 g zip pouch is added.
+
+> **मराठीत समजून घ्या:** गावातील दुकानात माल माळेसारखा टांगलेला असतो, म्हणून लहान, स्वस्त, चमकदार पुडे लागतात. नाव सोपे आणि आपल्या भाषेतील हवे. ओलसरपणा आणि उंदीर यांपासून बचाव करणारे वेष्टन हवे. सुरुवातीला "दोन रुपये सूट" असे लिहिले तर लोक एकदा तरी चव घेतात. आणि लेबलवरची सर्व कायदेशीर माहिती विसरायची नाही.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| "Consumers buy brands, not products": importance of branding | Dec 2021 Q5(a) |
+| Case: brand name, rural promotion mix and rural packaging for confectionery | Jun 2022 Q5(a), (b) |
+| Short note: functions of packaging | Dec 2022 Q4(b) |
+| Case: brand name for LML electric bike, with reasons | Jun 2023 Q5(iii) |
+| Short note: functions of packaging | Dec 2023 Q4(c) |
+| Short note: brand name selection process | Jun 2024 Q4(b) |
+| Case: brand name and packaging for a millet business | Jun 2024 Q5(c) |
+| Brand and brand name; packaging as customer pull, effect on buying | Dec 2024 Q2(a) |
+| Case: packaging decisions for Lifeline corporate gifts | Dec 2024 Q5(b) |
+| Brand strategies available; advantages and disadvantages | Jun 2025 Q3(a) |
+| Packaging as silent salesperson; functions beyond protection | Dec 2025 Q2(b) |
+| Advantages and disadvantages of branding for company and consumer | Jun 2026 Q2(b) |
+| Short note: market repositioning | Jun 2026 Q4(c) |
+
+Solved answer: see MMPC-006-Solved-December-2022.md Q4(b)  
+Solved answer: see MMPC-006-Solved-June-2023.md Q5(iii)  
+Solved answer: see MMPC-006-Solved-December-2023.md Q4(c)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q4(b) and Q5(c)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q2(a) and Q5(b)  
+Solved answer: see MMPC-006-Solved-June-2025.md Q3(a)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q2(b)  
+Solved answer: see MMPC-006-Solved-June-2026.md Q2(b) and Q4(c)  
+(No solved files exist for Dec 2021 and Jun 2022.)
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Brand identifies; brand name is spoken, brand mark is seen; trade mark is the legally protected brand (Trade Marks Act, 1999; ®).
+2. Six branding decisions: brand or not, sponsor (maker or private), quality level, family vs individual (plus extension), multi-brands, repositioning.
+3. Branding helps buyers (assurance, easy shopping) and sellers (identity, loyalty), but raises costs and prices; society view is mixed.
+4. Good name: suggests benefit, distinctive, easy to say and remember, legally protectable; process ends with testing and registration.
+5. Packaging functions: protect, appeal (silent salesman, promotion packs), perform, convenience, cost-effectiveness; labels must show MRP (all taxes included), net quantity, dates, maker details.
+
+## Unit 7 — Product Life Cycle and New Product Development (उत्पादन जीवनचक्र व नवीन उत्पादन विकास)
+
+```markmap
+# PLC and NPD (उत्पादन जीवनचक्र व नवीन उत्पादन विकास)
+## PLC concept (जीवनचक्र संकल्पना)
+### Sales and profit curves (विक्री व नफ्याचे वक्र)
+### Length differs: fads, fashion (फॅड, फॅशन)
+## Four stages (चार टप्पे)
+### Introduction (परिचय)
+### Growth (वाढ)
+### Maturity (परिपक्वता)
+### Decline (ऱ्हास)
+## Marketing mix by stage (टप्प्यानुसार विपणन मिश्रण)
+### Product, price (उत्पादन, किंमत)
+### Place, promotion (वितरण, प्रसिद्धी)
+## Decline options (ऱ्हासातील पर्याय)
+### Postpone decline, innovate (ऱ्हास लांबवणे, नवोपक्रम)
+### Harvest or drop (कापणी की बंद करणे)
+## NPD process (नवीन उत्पादन विकास प्रक्रिया)
+### Idea generation, screening (कल्पना, छाननी)
+### Concept testing (संकल्पना चाचणी)
+### Design, product testing (रचना, उत्पादन चाचणी)
+### Test market, launch (चाचणी विपणन, बाजारात आणणे)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Most products have a limited profitable life. Like a living being, a product is "born" (introduced), grows, becomes mature and finally declines. This pattern of sales and profit over time is called the **product life cycle, PLC (उत्पादन जीवनचक्र)**. Each stage needs a different marketing mix, so a manager who knows the stage can plan better. The decline of a product can sometimes be postponed by modifying it, but sooner or later the firm needs new products to replace old ones. So the second half of this unit explains **new product development, NPD (नवीन उत्पादन विकास)**: a careful step-by-step process from idea to launch. The more competitive the market, the greater the need for new products.
+
+> **मराठीत समजून घ्या:** माणसाचे बालपण, तारुण्य, प्रौढपण आणि म्हातारपण असते, तसेच वस्तूचेही असते. सुरुवातीला थोडे लोक घेतात, मग मागणी झपाट्याने वाढते, नंतर स्थिर होते आणि शेवटी कमी होते. पूर्वीचे टेपरेकॉर्डर, पेजर, लँडलाइन फोन आठवा. म्हणून कंपनीने जुनी वस्तू संपण्याआधीच नवी वस्तू तयार ठेवायला हवी, जसा शेतकरी एक पीक काढण्याआधी पुढच्या पिकाची तयारी करतो.
+
+### 2. The product life cycle concept (उत्पादन जीवनचक्राची संकल्पना)
+
+A firm launches a product hoping it will give profit and satisfy customers for a long time. In practice this does not always happen. So good firms track what happens to sales and profit throughout the product's life. The PLC is usually drawn as an S-shaped sales curve with a profit curve below it. It has four stages.
+
+```mermaid
+flowchart TD
+  A["Product development: no sales, only cost"] --> B["1. Introduction: slow sales, losses"]
+  B --> C["2. Growth: sales rise fast, profits rise"]
+  C --> D["3. Maturity: sales flat, profits fall"]
+  D --> E["4. Decline: sales and profits drop"]
+  E --> F["Modify, harvest or drop"]
+```
+*Figure: Stages of the product life cycle (in the exam draw an S-shaped sales curve over time with the profit curve below it, starting below zero)*
+
+#### 2.1 Introduction stage (परिचय टप्पा)
+
+The product has just been launched. Sales grow slowly because customers must first come to know about it, shops must stock it, and people must be persuaded to change old habits. The book shows three possible sales trends: (a) a slow take-off for a poorly designed product, (b) a slow start that later shoots up for a well-designed product, and (c) a rare instant shoot-up. Pattern (b) is the normal healthy pattern. Profits are usually negative: heavy spending on promotion and distribution against small sales volume means a **loss (तोटा)** in the beginning, which may continue for some time. Example: electric two-wheelers and electric cars in India went through this stage a few years ago, when few buyers knew them and charging points were few.
+
+#### 2.2 Growth stage (वाढीचा टप्पा)
+
+If the product is accepted, sales rise quickly and profit improves sharply. The reason is that distribution and promotion costs are now spread over many more units, and per-unit manufacturing cost falls as volume grows. Competitors notice the success and begin to enter, often with new features. This is a very critical stage for product strategy: the firm must keep quality high, widen distribution and improve the product so that it is not overtaken.
+
+#### 2.3 Maturity stage (परिपक्वता / संपृक्तता टप्पा)
+
+Sales growth slows and then reaches a **plateau (सपाट पातळी)**. Most potential buyers already have the product, and rivals offer similar products. The firm must spend more on promotion just to keep its sales. Profits stabilise or begin to fall, unless the firm is the clear market leader. This stage usually lasts the longest, and most products in the market are in it (toothpaste, bathing soap, commuter motorcycles). Some writers split it into maturity (sales still rising slowly) and *saturation* (sales flat, only replacement demand). Unit 8 uses this five-stage version.
+
+#### 2.4 Decline or obsolescence stage (ऱ्हास / कालबाह्यता टप्पा)
+
+Sales and profits fall, sometimes slowly and sometimes fast. The reasons are changing consumer tastes, new technology, and better substitutes. Film cameras, pagers, typewriters and VCRs are classic examples; the Hindustan Ambassador car ended production in 2014. Keeping such a product for long may become risky and unprofitable.
+
+#### 2.5 Length of the life cycle: fads and fashions (जीवनचक्राची लांबी)
+
+The PLC length differs widely. A **fad (क्षणिक लाट)** is a novelty that becomes popular very fast and disappears just as fast. The plastic hula hoop, made popular in 1958 by the Wham-O toy company in the USA, completed its cycle within months; fidget spinners did something similar in 2017. A *fashion (फॅशन)* is a currently accepted style that changes and may return later, such as the length of skirts or shapes of collars. At the other extreme, some products last very long: the horse carriage still runs in a small way in some Indian cities long after cars arrived.
+
+*Uses and limits of the PLC.* The PLC helps managers to plan the marketing mix for each stage, to time new launches, and to review products regularly. But in real life the shape and length are hard to predict, and the stage is often clear only afterwards. Firms can also *change* the curve by marketing action (new uses, new users, new features), so the PLC is a guide, not a fixed law.
+
+> **मराठीत समजून घ्या:** पहिल्या टप्प्यात जाहिरात आणि दुकाने मिळवण्यावर खूप खर्च होतो, विक्री कमी असते, म्हणून तोटा. दुसऱ्या टप्प्यात मागणी वाढते, नफा वाढतो, आणि स्पर्धक येऊ लागतात. तिसऱ्या टप्प्यात बहुतेक लोकांनी वस्तू घेतलेली असते, विक्री सपाट होते, जाहिरात वाढवूनही नफा घटतो. चौथ्या टप्प्यात नवी तांत्रिक वस्तू आल्याने विक्री घसरते, जसे मोबाइलमुळे लँडलाइन. फॅड काही महिन्यांत संपते, फॅशन फिरून परत येते.
+
+### 3. Marketing mix at different stages of the PLC (टप्प्यानुसार विपणन मिश्रण)
+
+The book asks the student to decide whether each of the 4 Ps should be increased, reduced or improved at each stage. The following table combines the book's discussion with standard practice.
+
+| Element | Introduction | Growth | Maturity | Decline |
+|---|---|---|---|---|
+| Product | Basic version; fix defects fast | Improve; add features, models, service | Modify quality, features, style; many variants | Cut weak variants; keep only profitable ones |
+| Price | Skimming (high) or penetration (low) | Hold or reduce slightly to widen market | Competitive; match or beat rivals; discounts | Reduce to clear stock, or hold if harvesting |
+| Place | Build distribution **before** launch | Intensive; add outlets and channels | Most intensive; give dealer incentives | Selective; drop unprofitable outlets |
+| Promotion | Heavy: create awareness and trial | Maintain or raise: build brand preference | Remind; stress differences; sales promotion | Reduce to the level that keeps loyal buyers |
+| Profit | Negative | Rising fast | Peak, then falling | Falling |
+
+*Introduction.* The firm must spend heavily on physical distribution and promotion to create awareness and acceptance. A common mistake in India is to advertise a product that is not yet available in shops; this wastes the advertising money. So distribution should be ready before launch. Customers must be helped to overcome their reluctance to change; for a truly novel product, some people buy out of curiosity.
+
+*Growth.* As sales and profits rise, rivals enter with new features. The firm must improve its product so that it does not reach decline too quickly, and maintain or slightly raise promotion to meet competition.
+
+*Maturity.* This is the longest stage and the hardest to manage. Decline can be delayed by product improvement and fresh promotion. At the same time the firm should seriously plan a new product mix: redesign or replacement of the current product in the near future.
+
+*Decline.* Better substitutes and new technology make the product costly to keep. The firm must be willing to drop marginal or unprofitable products. Price cuts are the last weapon and are dangerous: extra promotion is needed at this time, and a lower price can quickly push the product into loss.
+
+> **मराठीत समजून घ्या:** नवीन हॉटेल उघडताना आधी पत्रके, जाहिराती, उद्घाटन सवलत, ही परिचय टप्प्याची धडपड. गर्दी वाढू लागली की नवे पदार्थ, जास्त टेबले, ही वाढ. आजूबाजूला चार हॉटेले उघडली की खास थाळी, सणाची सवलत, जुन्या गिऱ्हाइकांना आठवण, ही परिपक्वता. शेवटी लोक कमी आले तर न चालणारे पदार्थ बंद, खर्च कमी, ही ऱ्हासाची तयारी. प्रत्येक टप्प्यात चारही "प" बदलावे लागतात.
+
+### 4. Options in the decline stage (ऱ्हासाच्या टप्प्यातील पर्याय)
+
+#### 4.1 Postponing the decline (ऱ्हास पुढे ढकलणे)
+
+Decline is almost certain, but it can be postponed. The book suggests six steps:
+
+1. improve product quality;
+2. add new features that give extra benefits;
+3. enter new market segments;
+4. give incentives to channel members;
+5. increase the number of distribution channels;
+6. improve advertising and sales effort.
+
+The key word is **innovation (नवोपक्रम)**, which is called the life-blood of marketing. Innovation can be in any of the 4 Ps: quality or features (automatic-gear versions of car models), style (fashion changes in collars), new uses, new users, or new channels. In Kotler's language, a mature brand can be revived by *market modification* (new users and new uses), *product modification* (quality, features, style) and *marketing-mix modification* (price, channels, promotion). For example, Bajaj stopped making the petrol Chetak scooter in the 2000s and brought the Chetak name back as an electric scooter around 2020, giving an old, loved brand a new life cycle.
+
+#### 4.2 Strategic choices when decline arrives (ऱ्हासात धोरणात्मक पर्याय)
+
+When decline cannot be stopped, a firm has these standard options (Kotler):
+
+1. *Increase investment* to dominate the market, if rivals are leaving and the remaining market is still attractive.
+2. *Maintain investment* until uncertainty about the industry is resolved.
+3. *Decrease selectively*: drop weak segments and keep strong niches.
+4. **Harvest (कापणी धोरण: खर्च कमी करून शेवटचा नफा वसूल करणे).** Cut costs (R&D, advertising, sales force, new investment) while keeping the price, so that cash flow rises in the short term even though sales slowly fall.
+5. **Divest or drop (गुंतवणूक काढून घेणे / उत्पादन बंद करणे).** Sell the product line to another firm, or stop it altogether.
+
+*When to harvest and when to drop?* A firm harvests when the product still has a loyal base of buyers, needs little new investment, and can give positive cash for some years, which can fund new products. It drops or sells the product when it makes losses even after cost cuts, takes management time and shelf space from better products, has no loyal segment left, or when a buyer is willing to pay a good price for it.
+
+*Periodic review.* The PLC concept tells us that every product must be reviewed regularly for profitability. Senior managers are often emotionally attached to old products and do not want to drop them; this emotion must be avoided. A slow-selling product also lowers the morale of salespeople and dealers. The only good reason to keep an unprofitable product is when it is needed to complete the line so that dealers can face competition. Otherwise, it should be removed from the product mix.
+
+```mermaid
+flowchart TD
+  D["Product in decline"] --> Q["Loyal buyers and positive cash?"]
+  Q -->|"Yes"| H["Harvest: cut cost, hold price"]
+  Q -->|"No"| R["Losses even after cost cuts?"]
+  R -->|"Yes"| X["Divest: sell or drop"]
+  R -->|"No"| S["Decrease selectively: keep strong niche"]
+```
+*Figure: Harvest or drop decision in the decline stage (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** म्हातारी गाय दूध कमी देते. काही दिवस थोडे दूध मिळते आणि चाऱ्याचा खर्चही कमी असतो, तोपर्यंत ठेवणे म्हणजे "कापणी". पण चाऱ्याचा खर्च दुधापेक्षा जास्त होऊ लागला तर विकणे म्हणजे "बंद करणे". कंपनीनेही भावना बाजूला ठेवून हिशोब पाहावा. आणि जमल्यास जुन्या नावाला नवे रूप द्यावे, जसे बजाजने चेतक नाव विजेवरच्या स्कूटरसाठी परत आणले.
+
+### 5. New product development strategy (नवीन उत्पादन विकासाचे धोरण)
+
+Many new products fail, yet a firm must keep adding new products to keep sales growing. Good companies launch many products, and some of them fail; they stay leaders because they keep innovating. The book gives a classic case. In the 1960s Hindustan Lever launched **Hima peas**, a packaged convenience food, which failed. In the chairman's words, India was "not yet ready for convenience foods". The same idea would succeed today because needs, awareness and lifestyles have changed. The lesson is that every product *concept* must be tested before design, and the firm needs a planned NPD process.
+
+```mermaid
+flowchart TD
+  A["1. Idea generation"] --> B["2. Screening of ideas"]
+  B --> C["3. Concept development and testing"]
+  C --> D["4. Product design and evaluation"]
+  D --> E["5. Product testing and test marketing"]
+  E --> F["6. Launch: commercialisation"]
+```
+*Figure: Six stages of new product development (draw this in the exam)*
+
+#### 5.1 Generation of new product ideas (कल्पना निर्मिती)
+
+The first step is to collect many ideas. The main sources are customers, the company's salespeople, competitors, company executives and other employees, including technical staff. An alert marketer watches customers' problems and even unexpressed needs: someone thought of the two-door refrigerator, someone else of the ball-point pen that removed the need to refill fountain pens. Salespeople are an excellent source because they meet customers and see competitors every day. **Brainstorming (विचारमंथन)** is a popular method: a group is asked for new product ideas, every idea is recorded, and no idea is criticised at this stage, so that a free flow of ideas, good and bad, comes out. Today firms also use online customer communities, R&D labs, start-ups and suppliers as sources.
+
+#### 5.2 Screening of ideas (कल्पनांची छाननी)
+
+Now the ideas are evaluated to keep only the useful ones. Poor ideas must be dropped early, because every further step costs money. Ideas must fit the company's philosophy, objectives, strategy and resources. They are judged on:
+
+1. likely profitability;
+2. market potential (market size);
+3. availability of production facilities;
+4. availability of raw materials;
+5. availability of finance;
+6. availability of managerial ability;
+7. uniqueness of the product.
+
+Firms often give each idea a score (for example out of 10) on each factor and pass only ideas above a cut-off. Two errors must be avoided: a *drop error* (rejecting a good idea) and a *go error* (allowing a poor idea to go ahead).
+
+#### 5.3 Concept development and testing (संकल्पना विकास व चाचणी)
+
+An idea is turned into a clear **product concept (उत्पादन संकल्पना)**: a description, in customer language, of what the product is, who it is for and what benefit it gives. The concept is then shown to target customers (in words, pictures or a mock-up) to check whether they understand it, like it and would buy it. This step is vital when the idea is new or revolutionary, like battery-driven cars a few decades ago. Hima peas failed at this point: the concept itself was not accepted at that time. In contrast, Parle's Big Bite hamburger failed in some regions not because of the concept but because shops served soggy burgers, showing poor quality control at the retail end. So even a good concept can fail if any other link is weak. The Parle group later had a big success with Frooti in Tetra Pak cartons (introduced in the 1980s), at a time when nobody knew whether Indian buyers would accept drinks in cartons.
+
+#### 5.4 Product design and evaluation (उत्पादन रचना व मूल्यमापन)
+
+If the concept passes, it goes to R&D, engineering and production. The description is converted into a real product. **Prototypes (नमुना उत्पादन)** are made and tested in the laboratory and in field conditions. All technical problems must be solved here, because even a small defect after launch can shorten the life cycle and spoil the company's image.
+
+#### 5.5 Product testing and test marketing (उत्पादन चाचणी व चाचणी विपणन)
+
+Technical performance is not enough; customers must accept the product. After design, a new product should meet seven requirements:
+
+1. satisfactory performance;
+2. customer acceptance;
+3. economical production;
+4. adequate distribution;
+5. adequate servicing arrangements where needed;
+6. effective packaging and branding;
+7. affordable pricing, that is, value for money.
+
+A **test market (चाचणी विपणन)** is then conducted: the product is sold in a few chosen cities or stores, with the planned price and promotion, to see how consumers and dealers react before a full launch. Results lead to a decision:
+
+| Test-market result | Decision |
+|---|---|
+| Excellent sales | Launch commercially |
+| Fair sales | Modify the product, or repeat the test if the test itself seems faulty |
+| Poor sales | Drop the product, or modify and test again |
+
+Repeated testing costs money and gives rivals time to copy, so the decision should be taken as early as practical.
+
+#### 5.6 Launching the new product (उत्पादन बाजारात आणणे)
+
+Launching, or **commercialisation (व्यापारी पातळीवर बाजारात आणणे)**, is the most costly step: full-scale production, distribution and advertising. The firm must decide *when* (timing), *where* (one region first, or national), *to whom* (early buyers) and *how* (launch plan). Timing matters. Being first gives a small company a clear advantage. A large company can afford to wait and enter later with a better or cheaper product, using its reputation; the book's example is Philips, which entered the stereo hi-fi market late but quickly gained acceptance with an attractively priced product.
+
+*Kotler's eight-stage version.* Many textbooks show eight stages: idea generation, idea screening, concept development and testing, marketing strategy development, business analysis (sales, cost and profit estimates), product development, market testing and commercialisation. The book's six stages cover the same ground; you may write either, but mention business analysis inside screening or concept testing.
+
+Finally, after launch, the product must be watched throughout its life cycle, and new products must be introduced well before the decline of existing ones, so that total company sales stay stable.
+
+> **मराठीत समजून घ्या:** नवा पदार्थ विकायचा असेल तर आधी घरच्यांकडून, गिऱ्हाइकांकडून कल्पना गोळा करा. मग खर्च, कच्चा माल, पैसा, मागणी यानुसार चाळणी लावा. मग मोजक्या लोकांना कल्पना सांगून "घ्याल का?" विचारा. नंतर नमुना बनवा, चव पाहा. मग एका पेठेत आठवडाभर विकून बघा. प्रतिसाद चांगला असेल तर सगळ्या शहरात आणा. हिमा मटार त्या काळी फसले, कारण लोकांना डबाबंद भाजीची सवयच नव्हती.
+
+#### Definitions table (महत्त्वाच्या संज्ञा)
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Product life cycle | Pattern of sales and profit over a product's life | उत्पादन जीवनचक्र |
+| Introduction | Launch stage: slow sales, losses | परिचय टप्पा |
+| Growth | Fast rise in sales and profit | वाढीचा टप्पा |
+| Maturity | Sales flat, competition high | परिपक्वता टप्पा |
+| Decline | Sales and profit fall | ऱ्हासाचा टप्पा |
+| Fad | Very short-lived craze | क्षणिक लाट |
+| Harvest | Cut costs, collect cash from a dying product | कापणी धोरण |
+| Divest | Sell off or stop a product | गुंतवणूक काढून घेणे |
+| Brainstorming | Group idea session without criticism | विचारमंथन |
+| Screening | Filtering ideas to keep good ones | छाननी |
+| Concept testing | Checking customer reaction to the idea | संकल्पना चाचणी |
+| Test marketing | Selling in a small area before full launch | चाचणी विपणन |
+| Commercialisation | Full-scale launch | व्यापारी पातळीवर बाजारात आणणे |
+
+> **मराठीत समजून घ्या:** जीवनचक्राचे चार टप्पे आणि नवीन उत्पादनाच्या सहा पायऱ्या क्रमाने पाठ करा. उत्तरात आकृती काढा आणि प्रत्येक टप्प्याला एक भारतीय उदाहरण द्या. कापणी आणि बंद करणे यातील फरक नीट समजून घ्या, कारण तो प्रश्न नुकताच विचारला आहे.
+
+### Example (उदाहरण)
+
+> *Example (real brand, simplified; stages are a broad reading, not official data):* Hero Honda Splendor (now Hero Splendor) shows the PLC of a commuter motorcycle. *Introduction (1990s):* a new fuel-efficient four-stroke bike; heavy advertising and dealer building. *Growth:* rapid rise in sales across small towns; more variants and wider dealer network. *Maturity:* many rival 100-125 cc bikes; the brand is kept fresh with new versions (Splendor Plus, Super Splendor, iSmart), graphics, finance schemes and festival offers, an example of product and mix modification. *Avoiding decline:* new emission-norm engines and features such as fuel injection keep it relevant. A model that stops selling is harvested and then withdrawn, while a new model takes its place.
+
+> **मराठीत समजून घ्या:** स्प्लेंडर गाडी पाहा. सुरुवातीला "जास्त मायलेज" सांगत जाहिराती, मग गावोगावी विक्री वाढली, नंतर स्पर्धक आले तेव्हा नवे रंग, नवी मॉडेल्स, कर्जाच्या सोयी आणल्या. अशा बदलांमुळे एकाच नावाचे आयुष्य वाढते. पण एखादे जुने मॉडेल चालेनासे झाले की ते हळूहळू बंद करून नवे आणले जाते.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Stages to test new product ideas up to launch (NPD) | Jun 2022 Q3(b) |
+| PLC and its four stages for a motorcycle brand | Dec 2022 Q2(b) |
+| PLC concept; steps to defer decline for a car model | Jun 2023 Q2(b) |
+| PLC stages; PLC as a tool for market development | Dec 2024 Q2(b) |
+| Marketing mix in introduction vs decline stage | Dec 2025 Q2(a) |
+| Strategic options in decline; harvest vs drop | Jun 2026 Q2(a) |
+| PLC stage (and positioning) effect on pricing (see Unit 8) | Jun 2024 Q2(b), Jun 2025 Q3(b) |
+
+Solved answer: see MMPC-006-Solved-December-2022.md Q2(b)  
+Solved answer: see MMPC-006-Solved-June-2023.md Q2(b)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q2(b)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q2(a)  
+Solved answer: see MMPC-006-Solved-June-2026.md Q2(a)  
+(No solved file exists for Jun 2022; use section 5 of this unit for the NPD answer.)
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. PLC = sales and profit pattern over time: introduction (losses), growth (fast rise), maturity (plateau, longest), decline (fall); fads are short, fashions repeat.
+2. Mix by stage: build distribution and heavy promotion at launch; improve product in growth; modify and defend in maturity; prune and cut costs in decline.
+3. Postpone decline through innovation: quality, features, new segments, channel incentives, more outlets, better promotion (market, product, mix modification).
+4. Decline choices: increase, maintain, decrease selectively, harvest (cut cost, hold price), divest; review products without emotion.
+5. NPD: ideas → screening → concept testing → design and prototype → product and market testing → launch (Kotler adds strategy and business analysis).
+
+## Unit 8 — Pricing Decisions (किंमतविषयक निर्णय)
+
+```markmap
+# Pricing Decisions (किंमतविषयक निर्णय)
+## Determinants (किंमत ठरवणारे घटक)
+### Demand, elasticity (मागणी, लवचिकता)
+### Competition: market types (स्पर्धा: बाजाराचे प्रकार)
+### Costs (खर्च)
+## Pricing methods (किंमत ठरवण्याच्या पद्धती)
+### Cost-plus, markup (खर्च अधिक नफा)
+### Rate of return, break-even (परतावा दर, समविच्छेद)
+### Marginal cost (सीमांत खर्च)
+### Going-rate, customary (चालू बाजारभाव, रूढ किंमत)
+### Value-based (ग्राहकमूल्याधारित)
+## Objectives (उद्दिष्टे)
+## Consumer psychology (ग्राहक मानसशास्त्र)
+### Price-quality link (किंमत-दर्जा संबंध)
+### Psychological pricing (मानसिक किंमत तंत्रे)
+## Industrial goods pricing (औद्योगिक वस्तूंची किंमत)
+## Pricing over PLC (जीवनचक्रानुसार किंमत)
+### Skimming vs penetration (उच्च प्रारंभिक की कमी प्रवेश किंमत)
+### Price cuts and rises (किंमत कपात व वाढ)
+## Discounts (सूट)
+### Quantity, cash (घाऊक खरेदी, रोख)
+## Positioning and non-price competition (स्थान व किंमतेतर स्पर्धा)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+**Price (किंमत)** is the only element of the marketing mix that brings in revenue; the other three Ps cost money. It must cover costs and leave a profit margin, but it must not be so high that customers run away. Price is also very visible to customers and strongly affects their decision to buy. In general, price decides how much will be sold: that is why fans are sold cheaper in winter and hotels cut tariffs in the off-season. Pricing decisions depend mainly on three things: **demand, competition and cost**. This unit explains these determinants, the main pricing methods with ₹ examples, pricing objectives, consumer psychology, pricing of industrial goods, pricing over the life cycle, discounts, and the link of price with positioning and non-price competition.
+
+> **मराठीत समजून घ्या:** भाजीवाला सकाळी ताज्या भाजीला जास्त भाव लावतो आणि संध्याकाळी उरलेली स्वस्तात विकतो. तो तीन गोष्टी पाहतो: गिऱ्हाईक किती आहे (मागणी), शेजारचा काय भाव लावतो (स्पर्धा), आणि मला मंडईत किती पडली (खर्च). कंपनीही याच तीन गोष्टी पाहून किंमत ठरवते. किंमत खूप जास्त ठेवली तर गिऱ्हाईक पळते, खूप कमी ठेवली तर तोटा होतो आणि मालाबद्दल शंका येते.
+
+### 2. Determinants of pricing: demand (मागणी)
+
+#### 2.1 Law of demand and its exceptions (मागणीचा नियम)
+
+The **law of demand (मागणीचा नियम)** says: other things remaining the same, the higher the price, the lower the quantity demanded, and vice versa. In the harvest season, plentiful supply makes vegetables cheap, and people buy more. The "other things" are income, prices of substitutes, tastes and advertising. If one of them changes, demand may rise even when price rises.
+
+There are important exceptions:
+
+- *Snob or prestige goods (प्रतिष्ठेच्या वस्तू).* Some goods are bought for show. When their price rises, their snob appeal rises, and more may be bought; when the price falls, the appeal and demand fall. Diamonds and luxury watches are examples.
+- *Speculative buying (सट्टा खरेदी).* When prices are rising, buyers expect further rises and buy more now; this is common for industrial raw materials and shares.
+
+#### 2.2 Price elasticity of demand (मागणीची किंमत लवचिकता)
+
+The law tells the *direction* of change; **elasticity (लवचिकता)** tells the *extent* of change. Price elasticity of demand measures how strongly the quantity demanded responds to a change in price.
+
+**Formula:** E = (% change in quantity demanded) ÷ (% change in price)
+
+where E is the elasticity (we usually ignore the minus sign), % change in quantity = (new Q − old Q) ÷ old Q × 100, and % change in price = (new P − old P) ÷ old P × 100.
+
+- If E > 1, demand is **elastic (लवचिक मागणी)**: a price cut increases total revenue.
+- If E < 1, demand is *inelastic (अलवचिक मागणी)*: a price cut reduces total revenue, and a price rise increases it.
+
+*Worked example (hypothetical).*
+
+| Item | Old price | New price | Old qty | New qty | % ΔP | % ΔQ | E | Old revenue | New revenue |
+|---|---|---|---|---|---|---|---|---|---|
+| Table fan | ₹1,000 | ₹900 | 10,000 | 13,000 | −10% | +30% | 30 ÷ 10 = **3** (elastic) | ₹1,00,00,000 | ₹1,17,00,000 |
+| Salt (kg) | ₹20 | ₹22 | 1,000 | 980 | +10% | −2% | 2 ÷ 10 = **0.2** (inelastic) | ₹20,000 | ₹21,560 |
+
+*Reading:* For the fan, a 10% cut raised revenue by ₹17 lakh, so cutting price makes sense (if the extra units still cover their cost). For salt, a 10% rise lost only 2% volume and revenue went up, because salt is a necessity with no real substitute.
+
+*Factors deciding elasticity:* nature of the product (necessity or luxury), share of income spent, range of substitutes, urgency of need, frequency of purchase and habit (cigarettes, salt, wheat and library journals are inelastic; TVs and fans are more elastic).
+
+*Category vs brand.* Elasticity of a whole category and of one brand can be very different. Demand for cigarettes as a whole is inelastic, but demand for one brand may be highly elastic, because brand loyalty is weak and substitutes are many. So a firm must study the elasticity of *its own brand* before changing its price.
+
+> **मराठीत समजून घ्या:** मिठाचा भाव दोन रुपयांनी वाढला तरी घरात मीठ लागतेच, म्हणून मागणी फारशी कमी होत नाही, ही अलवचिक मागणी. पण पंख्याचा भाव शंभर रुपयांनी कमी झाला तर अनेक लोक "आता घेऊ" म्हणतात, ही लवचिक मागणी. मात्र एका विशिष्ट कंपनीच्या साबणाचा भाव वाढला तर लोक दुसऱ्या कंपनीचा साबण घेतात. म्हणून किंमत बदलण्याआधी आपल्या ब्रँडची लवचिकता तपासावी.
+
+### 3. Determinants of pricing: competition (स्पर्धा व बाजाराचे प्रकार)
+
+How much freedom a seller has in pricing depends on the market structure.
+
+| Market type | Features | Pricing power | Indian example |
+|---|---|---|---|
+| Perfect competition (पूर्ण स्पर्धा) | Many buyers and sellers, identical product | None: **price taker** | Wheat or onions in a mandi |
+| Monopoly (मक्तेदारी) | One seller, no close substitute | High: **price setter**, limited by substitutes | Book cites IRCTC and HAL; Indian Railways in long-distance rail |
+| Oligopoly (अल्पविक्रेताधिकार) | Few large sellers, each watches the others | Interdependent; price leadership | Cement, steel, tyres, telecom, airlines |
+| Duopoly (द्विविक्रेताधिकार) | Two main sellers | Close rivalry | Book: Zomato vs Swiggy, Ola vs Uber, Flipkart vs Amazon |
+| Monopolistic competition (मक्तेदारीयुक्त स्पर्धा) | Many sellers, differentiated brands | Some, through branding | Soaps, toothpaste, phones, banking |
+
+*Perfect competition.* Price is fixed where demand equals supply (equilibrium). A seller who asks more loses buyers; he need not ask less, because he can sell all his small supply at the market price.
+
+*Monopoly.* The seller sets the price, but within limits set by elasticity and substitutes. Railways face road transport; telegrams were replaced by SMS and messaging apps; high oil prices led to alternative energy. Monopolies tend to break down because of changing demand, new technology and substitutes, lack of efficiency, new entrants and government action.
+
+*Oligopoly.* Each firm knows its rivals personally, and any price change invites a reaction. So firms tend to "live and let live". The book notes that three battery makers once quoted almost identical prices in a government tender. Oligopolies often show **price leadership (किंमत नेतृत्व)**: one strong firm, with low cost, large share and a good pricing reputation, changes its price and others follow. Followers sometimes delay a rise to win share from the leader.
+
+*Monopolistic competition.* This is the most common situation today. Each seller differentiates its product through brand, quality, advertising and service, and gets a small "monopoly" over its loyal buyers. It can charge a little more, but if it charges too much, buyers switch. Firms compete through price, through stronger differentiation, and through advertising and sales promotion.
+
+```mermaid
+flowchart TD
+  A["Market structure"] --> B["Perfect competition: price taker"]
+  A --> C["Monopolistic competition: some control"]
+  A --> D["Oligopoly and duopoly: watch rivals"]
+  A --> E["Monopoly: price setter"]
+  D --> F["Price leadership"]
+```
+*Figure: Market structure and pricing power, from least (left) to most (right) (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** मंडईत शंभर शेतकरी एकसारखा कांदा विकतात, तिथे कोणीही स्वतःचा भाव लावू शकत नाही. सिमेंट, मोबाइल सेवा अशा क्षेत्रांत मोजक्या मोठ्या कंपन्या असतात; एकाने भाव वाढवला की बाकीचे पाहून ठरवतात, यालाच किंमत नेतृत्व म्हणतात. साबण, टूथपेस्ट यांच्या अनेक कंपन्या असतात, पण प्रत्येकाचा ब्रँड वेगळा असल्यामुळे थोडा जास्त भाव लावता येतो.
+
+### 4. Role of costs in pricing (किंमत ठरवताना खर्चाची भूमिका)
+
+Many people believe that cost decides price. Cost data are indeed a basic input, but their role should be neither ignored nor exaggerated.
+
+1. *Demand can matter more than cost.* A rise in cost may justify a price rise, but weak demand may not allow it. Strong demand may allow a higher price without any rise in cost.
+2. *Often price decides cost.* The firm first fixes the price customers can pay and then designs the product to that cost. Radio makers once removed extra wave-bands to make a cheap single-band radio for the mass market. Tata Nano was designed backwards from a target price of about ₹1 lakh. This is called **target costing (लक्ष्य-किंमत आधारित खर्च नियोजन)**.
+3. *Prices of similar products are close even when costs differ.* Different firms have very different costs, yet their prices are close, and many firms make losses. This shows that cost alone does not decide price.
+4. *Cost depends on volume, and volume depends on price.* Unit cost cannot be known without assuming a sales volume, so for a new product firms usually start from the going market price of similar products.
+
+Still, costs cannot be ignored. In the long run, if costs are not covered, firms leave the market, supply falls and prices rise. Costs show the *profit result* of each pricing option and the **floor (किमान पातळी)** below which price should not normally fall, and they help decide whether a demand-priced product is worth keeping in the line. In short: cost sets the floor, customer value sets the ceiling, and competition decides where between them the price falls.
+
+| Term | Meaning | मराठी अर्थ |
+|---|---|---|
+| Fixed cost (FC) | Does not change with output: rent, salaries | स्थिर खर्च |
+| Variable cost (VC) | Changes with each unit: material, labour | बदलता खर्च |
+| Total cost | FC + VC | एकूण खर्च |
+| Marginal cost | Extra cost of one more unit | सीमांत खर्च |
+| Contribution | Price − variable cost per unit | अंशदान |
+
+> **मराठीत समजून घ्या:** दुकानाचे भाडे आणि नोकराचा पगार हा स्थिर खर्च, माल कितीही विकला तरी तो भरावाच लागतो. प्रत्येक पुड्यासाठी लागणारा माल हा बदलता खर्च. खर्चावरून किमान भाव कळतो, पण गिऱ्हाईक किती देईल आणि शेजारी किती घेतो, यावरून खरा भाव ठरतो. टाटा नॅनोसारख्या गाडीत आधी किंमत ठरली आणि मग त्या किमतीत बसेल अशी गाडी बनवली.
+
+### 5. Pricing methods (किंमत ठरवण्याच्या पद्धती)
+
+The book lists five methods. The first three are **cost-oriented** (based on costs); the last two are **competition-oriented** (based on what rivals charge). Standard texts add a third family, *demand- or value-oriented* methods, which are explained after them.
+
+```mermaid
+flowchart TD
+  M["Pricing methods"] --> C["Cost-oriented"]
+  M --> K["Competition-oriented"]
+  M --> V["Demand or value-oriented"]
+  C --> C1["Cost-plus, markup, rate of return"]
+  C --> C2["Marginal cost, break-even"]
+  K --> K1["Going-rate, customary, sealed bid"]
+  V --> V1["Perceived value, value-based"]
+```
+*Figure: Families of pricing methods (draw this in the exam)*
+
+All worked examples below use one hypothetical firm.
+
+> *Base data (hypothetical):* A Nashik firm makes pressure cookers. Variable cost per cooker: material ₹400 + labour ₹150 + variable overhead ₹50 = **₹600**. Fixed costs per year: **₹20,00,000**. Expected sales: **10,000** cookers. Capital invested: **₹50,00,000**.
+
+#### 5.1 Cost-plus or full-cost pricing (खर्च अधिक नफा पद्धत)
+
+This is the most common method. The price covers full cost (materials, labour and overheads) plus a fixed percentage for profit.
+
+**Formula:** Price = Full cost per unit × (1 + markup % on cost)
+
+where full cost per unit = variable cost per unit + (fixed cost ÷ expected units).
+
+*Worked example.*
+
+| Step | Working | Amount |
+|---|---|---|
+| Variable cost per unit | 400 + 150 + 50 | ₹600 |
+| Fixed cost per unit | 20,00,000 ÷ 10,000 | ₹200 |
+| Full cost per unit | 600 + 200 | ₹800 |
+| Markup 25% on cost | 800 × 25% | ₹200 |
+| **Selling price** | 800 + 200 | **₹1,000** |
+
+*Check of the volume problem:* if only 8,000 cookers are expected, fixed cost per unit becomes 20,00,000 ÷ 8,000 = ₹250, full cost ₹850, and price at 25% becomes ₹1,062.50. A higher price would cut sales further. This shows the circular logic: cost depends on volume, but volume depends on price.
+
+*Why the markup differs.* The profit percentage varies between industries, firms and products, reflecting competition, cost base, turnover and risk. It often reflects a vague idea of a "just profit". Margins can become rigid when they become trade custom, when trade associations publish markup lists, or when margins allowed under old price control continue.
+
+*Limitations.*
+
+1. It ignores demand: cost has no direct link with what buyers will pay.
+2. It ignores competition: no profit is made unless the goods are actually sold.
+3. Allocation of overheads is arbitrary, especially in multi-product firms; and since unit cost depends on volume, which depends on price, cost cannot be a firm base.
+4. It may use a cost concept that is not relevant to the decision at hand.
+
+*Why it is still popular.*
+
+1. Prices based on cost look factual, precise and morally defensible ("fair").
+2. It gives stability when market knowledge is poor and trial and error is costly.
+3. Firms are unsure of their demand curve and of buyers' reactions to price changes.
+4. It ensures fixed costs are covered in the long run.
+5. When rivals have similar costs and processes, it gives similar prices and avoids price wars.
+6. Managers know their costs better than other pricing factors.
+7. It is especially useful for: public utilities (electricity, transport) aiming at affordable prices; **product tailoring**, where the price is fixed (for example by government, as with essential medicines under the Drug Prices Control Order) and design and cost are worked back from it; one-off orders built to a buyer's specification (turnkey projects); and *monopsony* buying, where a big buyer such as a car maker knows its supplier's costs and could make the part itself.
+
+In India it is widely used because of past seller's markets that allowed cost increases to be passed on, and because government price fixing in controlled industries used "cost plus a reasonable margin". In short, cost-plus relies on arbitrary costs and arbitrary markups, but it is simple to apply.
+
+#### 5.2 Markup pricing on selling price (विक्री किमतीवर नफ्याची भर)
+
+Traders and retailers usually express margin as a percentage of the **selling price**, not of cost.
+
+**Formula:** Markup price = Unit cost ÷ (1 − desired margin on selling price)
+
+*Worked example.* The cooker's full cost is ₹800, and the maker wants a 20% margin on its selling price: Price = 800 ÷ (1 − 0.20) = 800 ÷ 0.80 = **₹1,000**. So "20% on price" equals "25% on cost". The conversion is: markup on cost = margin on price ÷ (1 − margin on price) = 0.20 ÷ 0.80 = 25%.
+
+A retailer who buys at ₹1,000 and wants a 20% margin on its own selling price will sell at 1,000 ÷ 0.80 = **₹1,250** (taxes ignored for simplicity). In India the final consumer price cannot exceed the printed MRP, which already includes all taxes and channel margins.
+
+#### 5.3 Pricing for a rate of return or target-return pricing (परतावा दरावर आधारित किंमत)
+
+The firm sets a price that earns a target return on the capital invested (ROI).
+
+**Formula:** Target-return price = Unit cost + (Desired return % × Invested capital) ÷ Expected unit sales
+
+*Worked example.* Target return 20% on ₹50,00,000 = ₹10,00,000. Per cooker: 10,00,000 ÷ 10,000 = ₹100. Price = 800 + 100 = **₹900**. Check: revenue 10,000 × 900 = ₹90,00,000; total cost 10,000 × 800 = ₹80,00,000; profit ₹10,00,000 = 20% of capital. (This holds only if 10,000 units are actually sold; this is why a break-even check follows.)
+
+*Book illustration: revising price when costs rise.* A firm sells 1,00,000 units a year at ₹12 per unit (sales ₹12,00,000).
+
+| Item | Amount (₹) |
+|---|---|
+| Materials (variable) | 3,60,000 |
+| Labour (variable) | 4,20,000 |
+| Overheads (fixed) | 1,20,000 |
+| Selling and administrative (fixed) | 1,80,000 |
+| **Total cost** | **10,80,000** |
+| Profit (12,00,000 − 10,80,000) | 1,20,000 |
+| Capital employed (inventory and equipment) | 8,00,000 |
+
+Present profit is 11.1% of cost (1,20,000 ÷ 10,80,000), 10% of sales (1,20,000 ÷ 12,00,000) and 15% of capital (1,20,000 ÷ 8,00,000). Now materials and labour rise by 10%: new cost = 10,80,000 + 36,000 + 42,000 = **₹11,58,000**.
+
+| Policy | Working | New sales value | New price per unit |
+|---|---|---|---|
+| 1. Keep 11.1% on cost | 11,58,000 × 10 ÷ 9 | ₹12,86,667 | **₹12.87** |
+| 2. Keep 10% on sales | 0.9 S = 11,58,000, so S = 11,58,000 ÷ 0.9 | ₹12,86,667 | **₹12.87** |
+| 3. Keep 15% on capital (unchanged ₹8,00,000) | 11,58,000 + 1,20,000 | ₹12,78,000 | **₹12.78** |
+
+(Policies 1 and 2 give the same answer here only because 10% on sales and 11.1% on cost are the same ratio.) Rate-of-return pricing is a refined form of full-cost pricing, so it has the same weaknesses: it ignores demand and competition, and it over-trusts the accuracy of allocated fixed costs and capital.
+
+#### 5.4 Break-even analysis and target profit (समविच्छेद बिंदू विश्लेषण)
+
+The **break-even point, BEP (समविच्छेद बिंदू, म्हणजे ना नफा ना तोटा पातळी)** is the sales level at which total revenue equals total cost.
+
+**Formulas:**
+
+- Contribution per unit (C) = Selling price (P) − Variable cost per unit (V)
+- BEP (units) = Fixed cost (F) ÷ C
+- BEP (₹) = BEP units × P, or F ÷ P/V ratio, where P/V ratio = C ÷ P
+- Units for a target profit = (F + Target profit) ÷ C
+
+*Worked example 1 (cooker firm).* C = 1,000 − 600 = ₹400. BEP = 20,00,000 ÷ 400 = **5,000 cookers**, that is ₹50,00,000 of sales. At the expected 10,000 units, profit = 10,000 × 400 − 20,00,000 = ₹20,00,000. Margin of safety = 10,000 − 5,000 = 5,000 units (50% of expected sales).
+
+*Worked example 2 (book exercise: door handle).* Direct labour ₹7.50 + raw material ₹2.00 = variable cost ₹9.50 per unit. Fixed costs = advertising and sales force ₹4,00,000 + other ₹1,00,000 = ₹5,00,000. Going market price = ₹22.
+
+| Question | Working | Answer |
+|---|---|---|
+| (1a) Contribution per unit | 22 − 9.50 | **₹12.50** |
+| (1b) Break-even units | 5,00,000 ÷ 12.50 | **40,000 units** (₹8,80,000 of sales) |
+| (2a) Units for profit of ₹60,000 | (5,00,000 + 60,000) ÷ 12.50 | **44,800 units** |
+| (2b) Profit if 50,000 units sold | 50,000 × 12.50 − 5,00,000 | **₹1,25,000** |
+| (3) Units for 20% return on ₹10,00,000 investment | (5,00,000 + 2,00,000) ÷ 12.50 | **56,000 units** |
+
+(4) Which price is best, given the demand schedule? Profit = (P − 9.50) × Q − 5,00,000.
+
+| Price (₹) | Units sold | Contribution per unit (₹) | Total contribution (₹) | Profit (₹) |
+|---|---|---|---|---|
+| 25 | 20,000 | 15.50 | 3,10,000 | −1,90,000 |
+| 24 | 30,000 | 14.50 | 4,35,000 | −65,000 |
+| 23 | 40,000 | 13.50 | 5,40,000 | 40,000 |
+| 22 | 50,000 | 12.50 | 6,25,000 | 1,25,000 |
+| 21 | 60,000 | 11.50 | 6,90,000 | 1,90,000 |
+| **20** | **70,000** | **10.50** | **7,35,000** | **2,35,000** |
+
+The best price is **₹20**, even though it is below the going rate, because demand is elastic. This is the key lesson: combine cost data with demand data.
+
+#### 5.5 Marginal cost pricing (सीमांत खर्च आधारित किंमत)
+
+In full-cost and rate-of-return pricing, price covers total cost (fixed plus variable). In **marginal cost pricing (सीमांत खर्च पद्धत)**, fixed costs are ignored for the decision, and price is based on the costs directly caused by the extra output. Any price above variable cost earns a **contribution (अंशदान)** towards fixed costs and profit. The firm tries to maximise total contribution from each product.
+
+*Worked example (hypothetical special order).* The cooker firm has capacity for 12,000 units and sells 10,000 at ₹1,000, so its fixed costs are already covered. An exporter offers to buy 1,500 cookers at ₹700 each. Full cost is ₹800, so a full-cost manager would refuse. But variable cost is only ₹600: extra contribution = 1,500 × (700 − 600) = **₹1,50,000**, and fixed costs do not change. The order adds ₹1,50,000 to profit, so it should be accepted, provided capacity is free and the low price does not leak into the regular market.
+
+*Advantages.*
+
+1. Prices are not made uncompetitive just because of a heavy fixed overhead; only variable costs, which are controllable, matter.
+2. It allows a more aggressive pricing policy, which can raise sales and lower costs.
+3. It suits pricing over the life cycle, which needs short-run cost data for each stage.
+4. It fits modern multi-product, multi-market firms, where allocating fixed costs to products is arbitrary, and fast-changing industries, where profit is maximised by maximising contribution in each short run.
+
+*Limitations.*
+
+1. Low-contribution business may fill capacity, so that better business has to be refused later.
+2. In a recession, firms cutting prices towards marginal cost may start a price war in which nobody covers fixed costs.
+
+Because it does not ensure that fixed costs are covered, it is mostly used for special orders, off-season sales and exports.
+
+#### 5.6 Going-rate pricing (चालू बाजारभावानुसार किंमत)
+
+Here the focus is on the market, not on cost. The firm sets its price at the general level charged in the industry, often following a price leader. This is common where costs are hard to measure, and in oligopolies such as steel, cement and fuel retail, where following the leader is the safest policy. It differs from perfect competition: the firm *could* set its own price, but prefers the safe course of conforming. A related method is *sealed-bid (tender) pricing (निविदा किंमत)*, used in government and industrial contracts, where the firm prices according to what it expects rivals to quote.
+
+#### 5.7 Customary pricing (रूढ किंमत)
+
+Some prices become fixed by long custom, not by deliberate decision. For such goods, a change in cost is usually adjusted through quality or quantity rather than price, and the price changes only when costs change a lot. A new fan model may be priced the same as the old model even if its cost is lower, because a lower price may start a price war or make buyers think the new model is inferior. Low-value FMCG packs show this clearly: Parle-G and many snacks have long been sold at round price points such as ₹5 or ₹10, and makers have been reported to adjust pack weight rather than the price. If a customary price must change, the firm should study rivals' likely reactions and test the new price in a limited market first.
+
+#### 5.8 Value-based or perceived-value pricing (ग्राहकमूल्याधारित किंमत)
+
+This method starts from the customer, not the cost. The firm finds out how much value the target buyer sees in the product (benefits, brand, service, savings) and sets the price at that **perceived value (ग्राहकाला वाटणारे मूल्य)**. Then it designs the product and controls cost so that this price gives a profit.
+
+| Point | Cost-plus pricing | Value-based pricing |
+|---|---|---|
+| Starting point | Firm's cost | Customer's perceived value |
+| Logic | Cost + margin = price | Value → price → allowable cost |
+| Demand and competition | Largely ignored | Built in |
+| Profit potential | Fixed margin; may leave money on the table | Can capture more when value is high |
+| Information needed | Internal cost data (easy) | Customer research (harder) |
+| Suits | Utilities, contracts, commodities | Branded, innovative and premium products |
+
+*Example (hypothetical).* A pump costs ₹6,000 to make. Cost-plus at 25% gives ₹7,500. Farmer research shows that the pump saves about ₹3,000 a year in diesel compared with a rival priced at ₹7,000, and farmers would happily pay ₹8,500. With value-based pricing the firm charges ₹8,500 and explains the savings in its promotion.
+
+> **मराठीत समजून घ्या:** खर्च-अधिक पद्धत म्हणजे "मला ८०० पडले, २०० नफा ठेवून १००० ला विकतो". समविच्छेद बिंदू म्हणजे किती नग विकले की ना नफा ना तोटा. सीमांत खर्च पद्धत म्हणजे यंत्र रिकामे असेल तर कमी भावाची निर्यात मागणीही घ्यावी, कारण भाडे-पगार आधीच वसूल झाले आहेत. चालू बाजारभाव म्हणजे शेजारी जो भाव, तोच आपला. रूढ किंमत म्हणजे वर्षानुवर्षे पाच रुपयांचा पुडा. आणि मूल्याधारित पद्धत म्हणजे गिऱ्हाइकाला किती फायदा होतो ते पाहून भाव लावणे.
+
+### 6. Objectives of pricing policy (किंमत धोरणाची उद्दिष्टे)
+
+A pricing decision must fit the firm's other policies (production, advertising, selling) and its long-term marketing objectives. A price cut may be needed to make up for a smaller advertising budget, or to fill a new plant faster. A very high price may invite new competitors, while a low price may give such large volume and low unit cost that profit is maximised. Henry Ford's famous policy was to cut the price first, expand sales, and let the lower price force costs down through efficiency.
+
+The common pricing objectives are:
+
+1. *Survival (टिकून राहणे).* In overcapacity or price wars, cover variable cost and some fixed cost.
+2. *Profit maximisation or target return (जास्तीत जास्त / ठरावीक नफा).* Earn a set return on investment.
+3. **Market share (बाजारहिस्सा).** Low penetration prices to win volume, as Reliance Jio did with free voice and data in its 2016 launch offer.
+4. *Market skimming (मलई काढणे).* High initial price to earn quickly from buyers who value novelty.
+5. *Product-quality leadership (दर्जा नेतृत्व).* Premium price to signal top quality, as with Titan's premium watch brands.
+6. *Meeting or preventing competition, and price stability.* Follow the leader; avoid price wars; discourage entry.
+7. *Social and affordability goals.* Utilities, essential medicines and public services priced for access.
+
+The book's table (from the International Trade Centre) shows that every marketing objective has a pricing effect:
+
+| Marketing area | Objective | Pricing implication |
+|---|---|---|
+| Product | Better quality acceptance | Higher cost: raise price or accept lower profit |
+| Advertising and promotion | Stronger support | Bigger budget: raise price or accept lower profit |
+| Distribution | More selling points | Higher distribution cost (dealer margins) |
+| Consumers | Greater acceptance | More promotion and distribution: higher price or lower profit |
+
+> **मराठीत समजून घ्या:** किंमत ठरवण्याआधी "मला काय साधायचे आहे?" हे ठरवा. लवकर बाजारपेठ काबीज करायची असेल तर कमी भाव, जसे जिओने सुरुवातीला मोफत सेवा दिली. श्रीमंत ग्राहकांकडून लवकर पैसा मिळवायचा असेल तर जास्त भाव. दर्जेदार प्रतिमा हवी असेल तर प्रीमियम भाव. अडचणीच्या काळात फक्त टिकून राहण्यासाठी कमी भाव. उद्दिष्ट बदलले की किंमतही बदलते.
+
+### 7. Consumer psychology and pricing (ग्राहक मानसशास्त्र व किंमत)
+
+Price sensitivity differs from person to person. Research and experience show these patterns:
+
+1. *Price is precise; quality is vague.* Consumers can easily compare a 5% price rise, but not a 5% quality improvement.
+2. *Too low a price is also a barrier.* Above one level a product seems too costly; below another level it seems risky or inferior. Balsara (makers of Odonil and Promise toothpaste) found that very low prices hurt credibility, so it raised unit margins, spent more on advertising product benefits and gave dealers better margins. Both brands were later acquired by Dabur.
+3. **Price-quality association (किंमत-दर्जा संबंध).** Buyers often treat price as a sign of quality, because testing quality needs expertise and time. A higher price suggests extra quality, value or prestige. It is easier to prove that an expensive product is good than that a cheap one is good. For branded durables, sales can sometimes be raised by a *higher* price, because it increases snob appeal and confidence.
+4. *Rising incomes make buyers quality-conscious*, so better quality at a higher price can increase demand.
+5. *Heavily advertised goods and well-known firms can charge more*; the book says reputed firms claim about 5-10% more, but not much more.
+6. Buyers who most use price as a quality signal are: status seekers; occasional buyers with little product knowledge (for example, a first camera); and buyers who value quality but cannot judge it. The book cites an Indian experimental study where more than 60% of respondents changed their rating of readymade shirts after seeing the prices.
+
+#### 7.1 Psychological pricing strategies (मानसिक किंमत तंत्रे)
+
+These practical tactics use the above behaviour:
+
+- **Odd or charm pricing (विषम आकडी किंमत).** ₹99, ₹499, ₹999 feel much cheaper than ₹100, ₹500, ₹1,000. Bata has long used prices ending in 9.
+- *Prestige pricing (प्रतिष्ठा किंमत).* Round, high prices (₹50,000) for luxury goods to signal quality.
+- *Reference pricing (तुलनात्मक किंमत).* Showing the MRP struck out next to the offer price, or placing a costly model beside the target model so that the target looks reasonable.
+- *Price lining (किंमत पातळ्या).* Offering goods at a few fixed price points (₹299, ₹499, ₹799) so buyers choose quality levels easily.
+- *Price points for small packs.* ₹1, ₹5 and ₹10 packs that match the coins and notes in a buyer's pocket.
+- *Bundle and "free" offers.* "Buy 2 get 1 free" feels better than "33% off".
+
+> **मराठीत समजून घ्या:** ४९९ रुपयांचा बूट ५०० पेक्षा खूपच स्वस्त वाटतो, कारण आपण आधी पहिला आकडा वाचतो. फार स्वस्त साडी पाहिली की "कापड हलके असेल" अशी शंका येते. खोडलेली जुनी किंमत आणि खाली नवी किंमत पाहून "फायदा झाला" असे वाटते. किंमत ही फक्त आकडा नसून ग्राहकाच्या मनातील दर्जाचे चिन्हही आहे.
+
+### 8. Pricing of industrial goods (औद्योगिक वस्तूंची किंमत)
+
+Consumers often do not know the exact prices of rarely bought or luxury items, though they know grocery prices well. Industrial buyers are different. They are **price conscious**, more rational, know the market well and can often estimate the supplier's cost. Differentiation in industrial goods comes mainly from better service (delivery, installation, use) and a reputation for reliability and workmanship, backed by provable claims. So branding matters less, and price leadership is common.
+
+Elasticity of an industrial product depends on its importance in the buyer's cost. If the item is a large part of the buyer's cost (for example, steel for a fabricator), a price cut may raise demand a lot. If it is a small part, a price change hardly matters. Demand for equipment is less price-elastic, because its price is part of overhead cost that is hard to trace. Quantity and cash discounts, tenders and long-term contracts are common in industrial pricing.
+
+> **मराठीत समजून घ्या:** घरचा माणूस पेन घेताना भाव फारसा पाहत नाही, पण कारखान्याचा खरेदी अधिकारी पोलादाच्या प्रत्येक टनाचा भाव तपासतो, कारण त्याच्या खर्चाचा मोठा भाग तोच असतो. तिथे जाहिरातीपेक्षा वेळेवर पुरवठा, दर्जा आणि सेवा महत्त्वाच्या ठरतात. म्हणून औद्योगिक वस्तूंमध्ये ब्रँडपेक्षा विश्वासार्हतेवर भर असतो.
+
+### 9. Pricing over the life cycle of a product (जीवनचक्रानुसार किंमत)
+
+Many products have **perishable distinctiveness (हळूहळू नाहीसे होणारे वेगळेपण)**: a product that is unique when new slowly becomes a common commodity as rivals copy it. Joel Dean called this the *cycle of competitive degeneration*: invention, patent protection, development, rapid growth, entry of imitators and loss of distinctiveness. Transistor radios, pagers, walkmans and mopeds all went through it. As distinctiveness fades, the producer's pricing freedom declines, and price and promotion elasticity change. So pricing must change across the stages. In this unit the book uses five stages:
+
+| Stage | Situation | Pricing approach |
+|---|---|---|
+| Introduction | Low awareness, high promotion cost, losses | Skimming or penetration |
+| Growth | Fast sales, rising profit, rivals arrive | Hold, or cut slightly to widen market |
+| Maturity | Growth slows; margins slip | Competitive pricing, discounts, value packs |
+| Saturation | Plateau at replacement demand | Defend share; promotions; price lining |
+| Decline | Better substitutes | Cut price to clear stock, or hold price and harvest |
+
+A product can start a new cycle or move back to an earlier stage through new uses, new users or new features.
+
+#### 9.1 Pricing a new product: skimming vs penetration
+
+**Skimming price (मलई काढणारी किंमत: सुरुवातीला उच्च किंमत).** A high initial price, usually with heavy promotion. It is held until rivals are ready to compete (from a few weeks to about two years, or longer with a strong patent), then it falls towards the industry's normal margin. It suits when:
+
+1. early demand is less price-elastic, because pioneers buy novelty and there are few close rivals;
+2. the product's life is expected to be short, so money must be earned fast;
+3. the market can be divided into segments with different elasticities (hardbound book first, paperback later);
+4. high production skill makes it hard for rivals to enter quickly;
+5. elasticity is unknown, so it is safer to start high and come down; the high price also funds heavy launch costs.
+
+Examples: penicillin and streptomycin were launched at high prices and are now cheap; the first ball-point pens sold at $12.50 in 1945 against a cost of about 80 cents. In India, top-end smartphones such as new iPhone and foldable Samsung models are launched at high prices and become cheaper over time.
+
+**Penetration price (बाजारप्रवेश किंमत: सुरुवातीला कमी किंमत).** A low initial price, near the expected long-run level, to expand the market fast, gain volume and lower unit costs. It suits when:
+
+1. sales respond quickly and strongly to low prices;
+2. large cost savings come from volume production;
+3. the product is acceptable to the mass market;
+4. there is no strong patent protection;
+5. there is a threat of competition, so a big share must be captured quickly.
+
+A key aim is to raise **barriers to entry (स्पर्धकांच्या प्रवेशाला अडथळा)**. Examples: Nirma detergent against premium brands, and Reliance Jio's free launch offer in 2016.
+
+```mermaid
+flowchart TD
+  N["New product launch"] --> Q["Demand elastic and copying easy?"]
+  Q -->|"Yes"| P["Penetration: low price, big volume"]
+  Q -->|"No"| S["Skimming: high price, early adopters"]
+  S --> L["Lower price as rivals enter"]
+  P --> B["Barrier to entry, low unit cost"]
+```
+*Figure: Choosing skimming or penetration (draw this in the exam)*
+
+*Applying it (past-paper style).* For a **top-end mobile phone**, skimming suits: buyers are status-conscious early adopters, the brand and technology are hard to copy quickly, and the price can be reduced when the next model arrives. For an **electric passenger car**, the answer depends on the segment. A luxury EV can skim. A mass-market EV maker that needs volume, faces many rivals and benefits from scale (and government incentives) will prefer a penetration-type price close to petrol cars; Tata Motors, for instance, launched the Tiago EV with an introductory price aimed at mass buyers.
+
+#### 9.2 Price changes: reductions (किंमत कपात)
+
+A price may be cut:
+
+1. to offset lost sales from a smaller advertising budget;
+2. to help a new or expanded plant reach full capacity quickly;
+3. to widen the market;
+4. to meet competition from domestic or foreign firms, or from substitutes;
+5. sharply, to prevent entry of new rivals;
+6. to pass on cost savings from new technology or scale (the book cites DCM Data Products, which cut calculator prices in September 1976 due to economies of scale).
+
+But a price cut works only if buyers respond. Since buyers link price with quality, a cut may create a fear that quality has fallen, and sales may even fall unless the firm proves that quality is unchanged.
+
+#### 9.3 Price changes: increases (किंमत वाढ)
+
+When costs rise, the firm must judge how demand will react. Prices are usually raised when demand is strong and business is booming, not during depression or falling incomes. It is the rising demand, more than the rising cost, that allows the cost increase to be passed on without hurting sales. Firms may also raise prices indirectly: smaller pack sizes, fewer free services or reduced discounts.
+
+> **मराठीत समजून घ्या:** नवा महागडा मोबाइल आला की आधी शौकीन लोक जास्त पैसे देऊन घेतात, नंतर भाव उतरतो, ही मलई काढण्याची किंमत. निरमा किंवा जिओने सुरुवातीपासून कमी भाव ठेवला आणि लाखो गिऱ्हाईक मिळवले, ही प्रवेश किंमत. भाव कमी केला तर लोकांना "माल हलका झाला का?" अशी शंका येऊ शकते. आणि भाव वाढवायचा तर मागणी जोरात असतानाच वाढवावा, मंदीत नाही.
+
+### 10. Nature and use of price discounts (किंमतीवरील सवलती)
+
+#### 10.1 Quantity discounts (घाऊक खरेदीवरील सूट)
+
+These are price reductions linked to the quantity bought. They may be based on physical units (cartons, truck-loads) where goods are uniform, or on the rupee value of the order where goods are varied (medicines, textiles, building materials). They can be *non-cumulative* (on one order) or *cumulative* (on total purchases in a period, such as Diwali-season purchases from September to November). When packing cost is high, a discount for full cartons (say, a case of 6 pressure cookers) avoids wasted space.
+
+The main aim is to reduce many small, costly orders. Quantity discounts encourage buyers to buy the same quantity in bigger lots, to give the seller a larger share of their needs, and they attract bigger customers. They are most useful for materials and supplies, and rarely for equipment and components.
+
+*Example (hypothetical slab).*
+
+| Order size (cookers) | Discount | Price per cooker to dealer |
+|---|---|---|
+| 1-5 | Nil | ₹1,000 |
+| 6-23 (full cartons of 6) | 2% | ₹980 |
+| 24 and above | 4% | ₹960 |
+
+#### 10.2 Cash discounts (रोख सूट)
+
+These are reductions for prompt payment. A common term is "2/10, net 30": 2% off if paid within 10 days, otherwise the full amount within 30 days. Cash discounts help to identify and control bad credit risks, and buyers who skip the discount pay, in effect, a higher price.
+
+*Worked example: the hidden cost of a cash discount.* By offering 2% to get money 20 days early (day 10 instead of day 30), the seller gives up 2% for 20 days. Annual rate ≈ 2% × (365 ÷ 20) = **36.5%** per year (more exactly, 2/98 × 365/20 ≈ 37.2%). If a bank loan costs much less than this, the cash discount is an expensive way to raise money. So, as the book says, the real justification for cash discounts is lower collection cost and lower bad-debt risk, not interest saving. Rates used here are only for illustration; actual terms vary with the times and the trade.
+
+*Other discounts.* Trade or functional discounts are given to channel members for the work they do; seasonal discounts are given for buying out of season (fans in winter, woollens in summer); promotional allowances reward dealers for displays and local advertising.
+
+> **मराठीत समजून घ्या:** दुकानदार एकदम मोठा माल घेतो तेव्हा घाऊक सूट मिळते, कारण कंपनीचा वाहतूक आणि हिशोबाचा खर्च वाचतो. दिवाळीत एकूण खरेदीवर मिळणारी सूट ही संचित सूट. दहा दिवसांत पैसे दिले तर दोन टक्के सूट, ही रोख सूट. पण वर्षाचा हिशोब केला तर ही सूट सुमारे छत्तीस टक्के व्याजासारखी पडते, म्हणून ती मुख्यतः थकबाकी टाळण्यासाठी दिली जाते.
+
+### 11. Product positioning and price (उत्पादनाचे स्थान व किंमत)
+
+**Positioning (उत्पादनाचे ग्राहकाच्या मनातील स्थान)** is the way customers see a product compared with similar products. All parts of the marketing mix must work together to place the product in the right position for the chosen segment at the right time. Price must match that position. A novelty soap meant for elite buyers must carry a high price; a cheap price would contradict its image. In India, the same company may price differently for different positions: HUL's Pears or Dove sit at a higher price than Lifebuoy, which targets mass family buyers. Good positioning through differentiation also helps the firm avoid competing on price alone.
+
+> **मराठीत समजून घ्या:** लग्नाचा शालू आणि रोजची सुती साडी एकाच भावात विकली तर कोणालाच पटणार नाही. ग्राहकाच्या मनात वस्तूची जी जागा आहे, त्याला शोभेल अशीच किंमत हवी. महागड्या साबणाचा भाव खूप कमी केला तर तो "साधा साबण" वाटू लागतो. म्हणून आधी स्थान ठरवा आणि मग त्याला जुळणारी किंमत ठेवा.
+
+### 12. Non-price competition (किंमतेतर स्पर्धा)
+
+**Non-price competition (किंमतेतर स्पर्धा)** means competing by changing features other than price that influence buyers. Its forms are: advertising and building brand loyalty; changes in the quality of goods and services; prompt delivery; free gifts and contests; and better after-sales service and longer warranties. The more complex the product, the more features can be changed. It has grown because prices tend to become uniform (especially in oligopolies), because firms want to hold customers on attributes such as convenience, quick delivery or longer guarantees, and because even price competition needs support from such measures. Consumers often gain, as they get better quality and service.
+
+```mermaid
+flowchart TD
+  N["Non-price competition"] --> A["Advertising and brand loyalty"]
+  N --> B["Better quality"]
+  N --> C["Prompt delivery"]
+  N --> D["Gifts and contests"]
+  N --> E["After-sales service, warranty"]
+```
+*Figure: Forms of non-price competition (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** दोन दुकानांत किराणाचे भाव सारखेच आहेत. एक दुकानदार घरपोच माल देतो, उधारी लिहितो, सणाला भेट देतो, तर गिऱ्हाईक तिथेच जाते. हीच किंमतेतर स्पर्धा. यात गिऱ्हाइकाचाही फायदा होतो, कारण त्याला चांगली सेवा आणि दर्जा मिळतो.
+
+#### Definitions table (महत्त्वाच्या संज्ञा)
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Price elasticity | How much demand changes when price changes | मागणीची किंमत लवचिकता |
+| Price taker / setter | Must accept / can fix the market price | भाव स्वीकारणारा / भाव ठरवणारा |
+| Price leadership | Others follow one firm's price changes | किंमत नेतृत्व |
+| Cost-plus pricing | Full cost + fixed profit % | खर्च अधिक नफा पद्धत |
+| Markup | Margin added to cost or price | नफ्याची भर |
+| Target-return pricing | Price giving a set return on capital | परतावा दरावर आधारित किंमत |
+| Contribution | Price minus variable cost per unit | अंशदान |
+| Break-even point | Sales where total revenue = total cost | समविच्छेद बिंदू |
+| Marginal cost pricing | Price based on extra (variable) cost | सीमांत खर्च पद्धत |
+| Going-rate pricing | Price set at industry level | चालू बाजारभावानुसार किंमत |
+| Customary pricing | Price fixed by long custom | रूढ किंमत |
+| Value-based pricing | Price set by customer's perceived value | ग्राहकमूल्याधारित किंमत |
+| Skimming | High launch price, lowered later | मलई काढणारी किंमत |
+| Penetration | Low launch price for quick share | बाजारप्रवेश किंमत |
+| Cash discount | Reduction for quick payment | रोख सूट |
+| Non-price competition | Competing on features other than price | किंमतेतर स्पर्धा |
+
+> **मराठीत समजून घ्या:** किंमतविषयक प्रश्नात सूत्र, अर्थ आणि छोटे रुपयांचे उदाहरण लिहिले की उत्तर उठून दिसते. समविच्छेद बिंदूचे सूत्र (स्थिर खर्च ÷ प्रति नग अंशदान) आणि खर्च अधिक नफा पद्धतीचा तक्ता पाठ करा. मलई काढणे आणि प्रवेश किंमत यांच्या पाच-पाच अटी लक्षात ठेवा.
+
+### Example (उदाहरण)
+
+> *Example (hypothetical, past-paper style: pricing a new electric bike over its life cycle):* An Indian start-up launches an electric bike. *Positioning:* "smart, low running-cost bike for young city commuters". *Introduction:* rivals are many and copying is easy, so it uses a penetration-type price close to a 125 cc petrol bike, adds a battery warranty (non-price competition), and checks break-even: if variable cost is ₹70,000, fixed costs ₹35 crore a year and price ₹95,000, contribution is ₹25,000 and BEP = 35,00,00,000 ÷ 25,000 = 14,000 bikes a year. *Growth:* holds the price, adds variants at ₹99,999 and ₹1,24,999 (price lining and charm pricing). *Maturity:* festival discounts, exchange offers and dealer quantity discounts. *Decline (when a new model arrives):* clears old stock at reduced prices, or harvests with minimal promotion.
+
+> **मराठीत समजून घ्या:** नव्या इलेक्ट्रिक बाइकला सुरुवातीला पेट्रोल गाडीच्या जवळपास भाव ठेवला, म्हणजे लोक सहज तुलना करतात आणि खरेदी करतात. वर्षाला किमान चौदा हजार गाड्या विकल्या तरच तोटा टळतो, हे समविच्छेद बिंदूने कळते. पुढे वेगवेगळ्या किमतींची मॉडेल्स, सणासुदीची सूट, आणि नवे मॉडेल आल्यावर जुन्या गाड्यांचा साठा कमी भावात संपवणे, असे जीवनचक्रानुसार भाव बदलतात.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Objectives of pricing, with example | Dec 2021 Q2(a) |
+| Skimming or penetration for (i) electric car (ii) top-end phone | Dec 2021 Q2(b) |
+| Short note: cost-based pricing | Jun 2022 Q4(b) |
+| PLC stage and positioning: effect on pricing of an electric bike | Jun 2024 Q2(b) |
+| How PLC stages affect pricing of a product | Jun 2025 Q3(b) |
+| Short note: cost-plus pricing vs value-based pricing | Dec 2025 Q4(a) |
+| Short note: psychological pricing strategies | Jun 2026 Q4(d) |
+| Case: marketing mix with pricing emphasis (LML e-bike; Lifeline gifts) | Jun 2023 Q5(i); Dec 2024 Q5(a) |
+
+Solved answer: see MMPC-006-Solved-June-2023.md Q5(i)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q2(b)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q5(a)  
+Solved answer: see MMPC-006-Solved-June-2025.md Q3(b)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q4(a)  
+Solved answer: see MMPC-006-Solved-June-2026.md Q4(d)  
+(No solved files exist for Dec 2021 and Jun 2022; use sections 5, 6 and 9 of this unit.)
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Price depends on demand (law of demand, elasticity E = %ΔQ ÷ %ΔP), competition (perfect, monopoly, oligopoly, duopoly, monopolistic) and cost (floor, not the only factor).
+2. Cost-oriented: cost-plus (₹800 + 25% = ₹1,000), markup on price (800 ÷ 0.8), target return, break-even (F ÷ contribution), marginal cost for special orders.
+3. Competition-oriented: going-rate, customary, sealed bid; value-based starts from customer value.
+4. Objectives: survival, profit or target return, market share, skimming, quality leadership, stability; buyers link price with quality, hence psychological pricing (₹499).
+5. Over PLC: skimming vs penetration at launch, then hold, compete, clear or harvest; discounts (quantity, cash ≈ 36.5% yearly for 2/10 net 30); price must fit positioning; non-price competition matters.
+
+
+## Block 3 — Distribution and Promotion Decisions (वितरण व प्रवर्तन निर्णय)
+
+This block covers two big marketing decisions: how a firm talks to its buyers (**promotion (प्रवर्तन / ग्राहकांपर्यंत संदेश पोहोचवणे)**) and how it brings goods to them (distribution). Unit 9 explains Integrated Marketing Communications, Unit 10 covers Advertising and Sales Promotion, Unit 11 deals with Personal Selling and Managing Sales Personnel, and Unit 12 explains Distribution Management. Units 9 and 10 are asked very often, especially IMC, sales promotion planning and measuring advertising effectiveness.
+
+## Unit 9 — Integrated Marketing Communications (एकात्मिक विपणन संप्रेषण)
+
+```markmap
+# Integrated Marketing Communications (एकात्मिक विपणन संप्रेषण)
+## Communication process (संप्रेषण प्रक्रिया)
+### Sender, message, channel, receiver (प्रेषक, संदेश, माध्यम, ग्राहक)
+### Feedback, noise, context (प्रतिसाद, व्यत्यय, संदर्भ)
+## Promotion mix (प्रवर्तन मिश्रण)
+### Advertising (जाहिरात)
+### Publicity and PR (प्रसिद्धी व जनसंपर्क)
+### Sales promotion (विक्री संवर्धन)
+### Personal selling (व्यक्तिगत विक्री)
+## IMC tools (एकात्मिक साधने)
+### Media, digital, OOH, POS (माध्यमे, डिजिटल, घराबाहेरील, विक्रीस्थळ)
+### Events, sponsorship, direct marketing (कार्यक्रम, प्रायोजकत्व, थेट विपणन)
+## IMC planning (नियोजन)
+### Six steps (सहा पायऱ्या)
+### Budget methods (अंदाजपत्रक पद्धती)
+## Factors (घटक)
+### Product, target group, budget (वस्तू, लक्ष्य गट, अंदाजपत्रक)
+### PLC stage, regulation (जीवनचक्र टप्पा, कायदे)
+## Social media (समाजमाध्यमे)
+## Demand creation (मागणी निर्मिती)
+### AIDA, Hierarchy of Effects (AIDA, परिणाम-पायऱ्या)
+### Innovation adoption, Information processing
+## Stakeholders (हितधारक)
+### Brand, agency, media, consumer, ASCI (ब्रँड, जाहिरात संस्था, माध्यम संस्था, ग्राहक, ASCI)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Every day a company tries to "talk" to us. A Lifebuoy jingle on TV, an SMS about a bank offer, an MRF sticker on a cricketer's bat and a salesman explaining a new scooter in a showroom are all ways of talking to buyers. In marketing, this talk between a firm and its present or future customers is called **marketing communication (विपणन संप्रेषण)**, and it is the "Promotion" P of the 4Ps. Earlier, firms used each method separately: one team for ads, another for discounts, another for press news. From the late 1980s firms began to join all these methods so that every message says the same thing in the same voice. This joined-up approach is called **Integrated Marketing Communication or IMC (एकात्मिक विपणन संप्रेषण)**. Today buyers have many brands to choose from and know exactly what they want, so a single, clear and repeated message has become essential for survival.
+
+> **मराठीत समजून घ्या:** कंपनी आपल्याशी रोज बोलत असते: टीव्हीवरची जाहिरात, बँकेचा मेसेज, क्रिकेटपटूच्या बॅटवरचे नाव, दुकानातला विक्रेता. या सगळ्याला विपणन संप्रेषण म्हणतात. पूर्वी प्रत्येक साधन वेगळे वापरले जायचे. आता सर्व साधने एकत्र करून एकच सूर, एकच संदेश दिला जातो, यालाच एकात्मिक विपणन संप्रेषण म्हणतात. लग्नाच्या पत्रिकेत, फलकावर आणि फोनवर जर वेगवेगळ्या तारखा लिहिल्या तर गोंधळ होईल, तसेच ब्रँडचे होते.
+
+### 2. Communication and its process (संप्रेषण व त्याची प्रक्रिया)
+
+Smith, Berry and Pulford (1997) describe communication as passing information from the mind of one person to another. When we talk on the phone, send a WhatsApp message, email a client or call a bank's customer care, communication is taking place. It is used to exchange information, ideas, views and feelings. The book says every communication process has **eight components (आठ घटक)**.
+
+1. *Sender or source (प्रेषक).* The person or firm who starts the process by preparing and sending the message.
+2. *Message (संदेश).* The idea or stimulus created for the receiver, in words, pictures or sound.
+3. *Channel (माध्यम).* The route through which the message travels, such as a newspaper, TV or mobile phone.
+4. *Receiver (स्वीकारणारा).* The person who gets the message, understands it in his own way and reacts.
+5. *Feedback (प्रतिसाद).* The receiver's reply to the sender. The process is complete only when feedback returns.
+6. *Environment (वातावरण).* The physical and social setting in which communication takes place.
+7. *Context (संदर्भ).* The situation and background that give meaning to the message; the same words can mean different things in different settings.
+8. *Noise (व्यत्यय).* Anything that disturbs or distorts the message, such as a poor signal, too many other ads or a language the receiver does not follow.
+
+```mermaid
+flowchart TD
+    S["Sender<br/>प्रेषक"] --> M["Message<br/>संदेश"]
+    M --> C["Channel<br/>माध्यम"]
+    C --> R["Receiver<br/>ग्राहक"]
+    R --> F["Feedback back to sender<br/>प्रेषकाकडे प्रतिसाद"]
+    C -.-> N["Noise, context, environment<br/>व्यत्यय, संदर्भ, वातावरण"]
+```
+
+*Figure: The communication process and its elements (draw this in the exam)*
+
+In marketing, the company or brand is the sender, buyers are the receivers, product information is the message and newspapers, TV, radio, hoardings and social media are the channels. The aim is to **inform, remind or persuade (माहिती देणे, आठवण करून देणे, पटवून देणे)** the target buyers so that they buy. Feedback in marketing comes as higher sales, better brand recall or greater awareness.
+
+> **मराठीत समजून घ्या:** संप्रेषण म्हणजे एकाच्या मनातली गोष्ट दुसऱ्याच्या मनापर्यंत पोहोचवणे. शिक्षक वर्गात शिकवतो (प्रेषक), धडा हा संदेश, फळा हे माध्यम, विद्यार्थी स्वीकारणारे आणि त्यांचे प्रश्न हा प्रतिसाद. बाहेर गोंगाट असेल तर तो व्यत्यय. विद्यार्थ्यांनी प्रतिसाद दिल्याशिवाय शिकवणे पूर्ण होत नाही. कंपनीसाठी विक्री वाढणे हाच ग्राहकांचा प्रतिसाद असतो.
+
+### 3. Marketing communication and the promotion mix (विपणन संप्रेषण व प्रवर्तन मिश्रण)
+
+The methods a firm uses to communicate are called the **promotion mix (प्रवर्तन मिश्रण)**. The book follows the American Marketing Association (AMA) definitions of its four elements. We meet them every day: in the morning newspaper, on YouTube, on street hoardings, in a shop and in a mall.
+
+#### Advertising (जाहिरात)
+
+Advertising is any paid form of non-personal presentation and promotion of ideas, goods or services by an identified sponsor. It is *paid*, because money is spent on making the message and buying media space. It is *non-personal*, because there is no face-to-face talk with the buyer. It has an *identified sponsor*, because a known company stands behind it. Newspaper, magazine, TV, radio and hoarding ads are common forms. It reaches the mass market quickly, but it is costly and one-way.
+
+#### Publicity and public relations (प्रसिद्धी व जनसंपर्क)
+
+**Publicity (प्रसिद्धी)** is non-personal stimulation of demand by getting commercially useful news about a product or firm published in the media. Unlike advertising, the sponsor does not pay for the media space. Public relations (PR) is wider: it manages good relations with customers, media, employees, vendors, government and other groups, so that people think well of the brand. Press releases, press conferences, media kits and social media pages are its tools. People trust news more than ads, but the firm has little control over what the media finally says.
+
+#### Personal selling (व्यक्तिगत विक्री)
+
+Personal selling is an oral presentation in a conversation with one or more prospective buyers for the purpose of making sales. The showroom salesman who says "Welcome sir, how can I help you?" or a door-to-door salesperson are examples. It gives immediate feedback and the message can be changed to suit each buyer. However, the cost per contact is high and only a few people can be reached. Unit 11 covers it in detail.
+
+#### Sales promotion (विक्री संवर्धन)
+
+Sales promotion covers marketing activities, other than personal selling, advertising and publicity, that encourage consumer buying and dealer effort through coupons, contests, discounts, gifts and similar non-routine efforts. These are **short-term incentives (अल्पकालीन प्रोत्साहने)**. "Buy 2 get 1 free" in a clothes shop is a common example. It gives a quick rise in sales, but competitors copy it easily and too much of it can harm the brand image.
+
+| Element | Strengths | Limitations |
+|---|---|---|
+| Advertising | Mass reach, control over message, low cost per contact | Huge budget, one-way, results hard to measure, clutter |
+| Publicity and PR | Mass reach, low cost, builds goodwill, highly believable | Less control over message, hidden costs, no direct sales effect |
+| Personal selling | Immediate feedback, highly targeted, two-way, can be customised, persuasive | High cost per contact, limited reach |
+| Sales promotion | Mass reach, direct impact on sales, measurable | Expensive, easy to copy, may hurt brand image if used too often |
+
+*Table: Strengths and limitations of promotion mix elements (based on Rachman and Romano, 1980, as given in the book)*
+
+The difference between **marketing communication and IMC** is a favourite exam question. Marketing communication means using the four promotion tools, often separately, each run by a different team with its own goal. IMC means planning all tools together, adding newer tools such as digital, events and sponsorships, and making sure every tool carries one consistent message. In short, IMC is marketing communication with a single strategy, a single voice and shared goals.
+
+| Basis | Marketing communication (traditional) | Integrated marketing communication |
+|---|---|---|
+| Approach | Each tool planned separately | All tools planned together |
+| Tools | Mainly four promotion mix elements | Four elements plus digital, events, sponsorship, POS, OOH, direct marketing |
+| Message | May differ from tool to tool | One consistent message and image |
+| Focus | Mostly one-way, mass messages | Customer-centred, many contact points, two-way where possible |
+| Result | Duplication, wasted money possible | Synergy, saving of resources |
+
+> **मराठीत समजून घ्या:** प्रवर्तनाची चार मुख्य साधने आहेत: पैसे देऊन केलेली जाहिरात, बातमीतून मिळणारी मोफत प्रसिद्धी, समोरासमोर बोलून केलेली विक्री आणि थोड्या काळासाठी दिलेली सवलत किंवा भेटवस्तू. प्रत्येक साधनाचे फायदे-तोटे वेगळे आहेत. पूर्वी ही साधने वेगवेगळी वापरली जात; एकात्मिक पद्धतीत ती एकत्र, एकाच सुरात वापरली जातात. जसे घरच्या गणपतीसाठी आमंत्रण, सजावट आणि प्रसाद सगळे एकाच कल्पनेवर आधारलेले असते.
+
+### 4. IMC: meaning and its tools (एकात्मिक विपणन संप्रेषण : अर्थ व साधने)
+
+In simple words, IMC brings together all marketing communication tools so that the firm sends one consistent message to its buyers. Smith, Berry and Pulford (1999) define IMC as "the strategic analysis, choice, implementation and control of all elements of marketing communications which efficiently, economically and effectively influence transactions between an organisation and its existing and potential customers, consumers and clients". It is called *strategic* because it serves the firm's long-term goals. In another sense, IMC is a process of planning, creating, joining and carrying out many communication activities to influence the target group's behaviour.
+
+The book's example makes it clear. A company launches a new gearless scooter called "Drivo" (hypothetical). You see its full-page ad in the morning paper, a hoarding at the traffic signal, a pop-up ad on social media at lunch, a display tent in your office parking in the evening, and a 30-second TV ad during the cricket match at night. Every contact carries the same brand and the same message. This planned, repeated, joined-up contact is IMC.
+
+| IMC tool | Elements or examples |
+|---|---|
+| Media advertising | Newspapers, magazines, TV, radio |
+| Direct marketing | Mail, e-mail, telephone, catalogues, brochures, home shopping shows |
+| Digital marketing | Internet, social media, mobile, website, search engine, OTT platforms |
+| OOH (out of home) | Billboards, posters, banners, transit ads, cinema, wall paintings, glow signs |
+| In-store or POS advertising | Store signs, shopping cart ads, in-store radio and TV |
+| Sales promotion | Samples, coupons, exchange offers, refunds, contests, lucky draws, referral codes, trade deals |
+| Events and sponsorships | Sports events, fairs, festivals, melas, cause sponsorship, BTL activities |
+| PR and publicity | Building a positive public image and good relations; sharing interesting news |
+| Personal selling | Sales representative meets a client to close a sale |
+
+*Table: Major IMC tools (adapted in the book from Kevin Lane Keller, 2001)*
+
+1. *Media advertising.* Best for mass-market products and needs a big budget. It is one-way, so no direct feedback comes back.
+2. *Digital marketing.* Ads through internet, social media and mobile are growing fast because of new technology.
+3. *OOH (घराबाहेरील जाहिरात).* Hoardings, wall paintings and bus ads are seen while travelling. They suit local and regional brands that want to persuade people of one town or region.
+4. *Point-of-sale (POS) advertising (विक्रीस्थळी जाहिरात).* Posters and banners inside malls and stores. They trigger **impulse buying (आयत्या वेळी, न ठरवता केलेली खरेदी)**.
+5. *Sales promotion.* Short-term incentives to buyers and channel partners for an immediate sale, such as "20% off on pizza" or "exchange your old watch".
+6. *Events and sponsorship (कार्यक्रम व प्रायोजकत्व).* Events (charity shows, cultural events, sports, corporate celebrations) let a brand meet people directly. Sponsorship is a financial link with an event or team, which builds brand image. The book mentions MPL Sports as the Indian cricket team's kit sponsor; that deal ran from 2020 to 2023, and Adidas took over as kit sponsor in 2023.
+7. *Personal selling.* Used mainly for technical, industrial and institutional products.
+
+*Does IMC really help?* The book compares IMC to a magnifying glass held in the sun. The glass collects scattered sunlight on one spot and makes it strong enough to burn paper. In the same way, IMC focuses all tools on one message, creating **synergy (एकत्रित परिणाम जो सुट्या परिणामांपेक्षा जास्त असतो)**. Its benefits are consistent and clear communication, better use of money, no duplication, a competitive edge and a stronger brand image. Both large and small firms, in consumer and B2B markets, now use it.
+
+> **मराठीत समजून घ्या:** भिंग उन्हात धरले की सगळा प्रकाश एका ठिपक्यावर येतो आणि कागद पेटतो. एकात्मिक संप्रेषणही असेच आहे: वर्तमानपत्र, फलक, मोबाईल, दुकानातील फलक, मेळावा, विक्रेता, सगळे एकाच संदेशावर केंद्रित होतात. त्यामुळे पैसा वाचतो आणि ग्राहकाच्या मनात ब्रँड पक्का बसतो. गावातल्या जत्रेत एकाच कंपनीचे स्टॉल, फलक आणि भिंतीवरची जाहिरात एकत्र दिसली की लोकांना ते नाव लक्षात राहते.
+
+### 5. The IMC planning process and budget (एकात्मिक संप्रेषण नियोजन प्रक्रिया व अंदाजपत्रक)
+
+The book gives a six-step IMC planning process, adapted from Belch and Belch (2004). It is a frequent short-note and case question.
+
+```mermaid
+flowchart TD
+    A["1 Situation analysis<br/>परिस्थिती विश्लेषण"] --> B["2 Decide target market<br/>लक्ष्य बाजार ठरवणे"]
+    B --> C["3 Set communication objectives<br/>संप्रेषणाची उद्दिष्टे"]
+    C --> D["4 Decide IMC budget<br/>अंदाजपत्रक"]
+    D --> E["5 Strategy and implementation<br/>धोरण व अंमलबजावणी"]
+    E --> F["6 Evaluate the programme<br/>मूल्यमापन"]
+    F -.-> A
+```
+
+*Figure: The IMC planning process (draw this in the exam)*
+
+1. *Situation or contextual analysis (परिस्थितीचे विश्लेषण).* The firm studies its internal strengths and weaknesses and the outside opportunities and threats, using tools like **SWOT or TOWS analysis**.
+2. *Deciding the target market (लक्ष्य बाजार).* The firm chooses whom to talk to and finds out why these customers would buy its product.
+3. *Setting communication objectives (उद्दिष्टे).* Typical aims are more brand awareness, a better brand image, a change in customer beliefs and attitudes, or influencing purchase decisions.
+4. *Deciding the IMC budget (अंदाजपत्रक).* The budget controls both how much promotion is done and which tools are used. Firms use a percentage of sales or profit, competitive parity (match competitors), or the objective-and-task method (list the tasks and cost each one). These methods are explained in Unit 10.
+5. *Strategy and implementation (अंमलबजावणी).* The firm chooses the message, the tools and the media and runs the campaign.
+6. *Evaluation (मूल्यमापन).* The firm checks what worked and what did not, and uses this learning in the next plan.
+
+> **मराठीत समजून घ्या:** नियोजन म्हणजे आधी परिस्थिती पाहणे, मग कोणाशी बोलायचे ते ठरवणे, काय साध्य करायचे ते लिहिणे, किती पैसा लागेल ते ठरवणे, मोहीम चालवणे आणि शेवटी काय यशस्वी झाले ते तपासणे. शेतकरी आधी जमीन आणि पाऊस पाहतो, मग पीक ठरवतो, बियाणे-खताचा खर्च काढतो, पेरणी करतो आणि हंगामाअखेर उत्पन्नाचा हिशेब करतो. पुढच्या वर्षी तो अनुभव कामी येतो.
+
+### 6. Factors affecting an IMC strategy (एकात्मिक संप्रेषण धोरणावर परिणाम करणारे घटक)
+
+One firm may depend mostly on advertising and publicity, while another may depend on sales promotion and in-store displays. The right mix depends on five main factors.
+
+**Product or service category (वस्तूचा प्रकार).** Technical, industrial or **high-involvement (विचारपूर्वक, मोठी खरेदी)** products such as machinery, gear boxes and medicines need personal selling. Low-involvement convenience goods like biscuits, shampoo and hair oil are sold through advertising and sales promotion. That is why we see TV ads for cars, jewellery and hair oil, but never for industrial lubricants.
+
+**Target group characteristics (लक्ष्य गटाची वैशिष्ट्ये).** Demographic features (age, gender, income, education) and geography (urban, semi-urban, rural) shape the mix. Young buyers are best reached by media and digital advertising and direct marketing. For rural buyers, wall paintings, haats and **BTL (below-the-line) activities (लहान, निवडक गटापर्यंत थेट पोहोचणारे उपक्रम)** work better, because exposure to mass media and literacy levels may be lower.
+
+**Budget constraints (अंदाजपत्रकाची मर्यादा).** Media advertising needs huge money, while PR and publicity cost little. Big companies and MNCs have large budgets, but start-ups and small firms must choose tools carefully after weighing costs and benefits. The budget also decides reach and frequency.
+
+**Stage in product life cycle (PLC) (उत्पादन जीवनचक्रातील टप्पा).** The aim of communication changes with the PLC stage. At introduction the firm wants awareness, so media advertising and publicity suit best, with sampling or trial offers. In maturity, reminder ads and sales promotion are used to defend share.
+
+**Regulatory considerations (कायदेशीर बंधने).** Government rules limit some tools. In India, prescription medicines cannot be advertised to the public, so pharma firms use medical representatives who meet doctors (personal selling). Direct advertising of tobacco is banned under the Cigarettes and Other Tobacco Products Act (COTPA), 2003, and liquor ads are not allowed on TV under the Cable TV advertising code. Such brands use **surrogate advertising (आडमार्गी जाहिरात : त्याच ब्रँड नावाने दुसरी वस्तू दाखवणे)**. The book's example is Imperial Blue whisky, which promoted music CDs under its "Men will be Men" campaign so that its brand name stayed in buyers' minds.
+
+> **मराठीत समजून घ्या:** कोणती साधने वापरायची हे वस्तू, ग्राहक, पैसा, जीवनचक्राचा टप्पा आणि कायदा यांवर ठरते. कारखान्याचे यंत्र विकायला टीव्ही जाहिरात नको, तिथे विक्रेत्याने भेट द्यावी लागते. खेड्यात भिंतीवरची जाहिरात आणि आठवडी बाजारातील स्टॉल जास्त परिणामकारक ठरतात. दारू-तंबाखूच्या थेट जाहिरातीला बंदी आहे, म्हणून त्याच नावाने सोडा किंवा संगीताच्या सीडीची जाहिरात केली जाते.
+
+### 7. Social media revolution and IMC (समाजमाध्यम क्रांती व एकात्मिक संप्रेषण)
+
+Social media has changed marketing deeply over the last fifteen years or so. It gives firms new ways to reach buyers and to understand their habits, opinions and preferences in depth. Tools like marketing analytics, big data, the Internet of Things (IoT), social CRM, automation, chatbots and user-experience (UX) marketing have taken marketing to a new level. Cheaper technology and wider internet use make social media marketing practical even for small firms.
+
+Because of this, brands now add e-mail, websites, online PR, **search engine marketing (शोध-इंजिनावरील जाहिरात)**, blogs, social networks and social media ads to their IMC toolbox. Content marketing, online communities, mobile marketing and virtual reality also play a role. The big change is that communication is now **two-way (दुतर्फी)**: customers comment, share and review, so the brand must listen and reply. For example, Amul's topical cartoon ads, which used to appear only on hoardings and in newspapers, are now shared widely on its social media pages, so one creative idea works on both old and new media.
+
+> **मराठीत समजून घ्या:** पूर्वी कंपनी बोलायची आणि ग्राहक फक्त ऐकायचा. आता समाजमाध्यमांवर ग्राहकही उत्तर देतो, तक्रार करतो, कौतुक करतो आणि मित्रांना सांगतो. त्यामुळे कंपनीला ग्राहकांची आवड-निवड लगेच कळते. गावातला लहान दुकानदारसुद्धा व्हॉट्सॲप गट किंवा इन्स्टाग्राम पानावरून नवीन माल दाखवू शकतो. कमी खर्चात मोठी पोहोच हा याचा मोठा फायदा आहे.
+
+### 8. Role of IMC in demand creation (मागणी निर्मितीत एकात्मिक संप्रेषणाची भूमिका)
+
+Every IMC activity aims to create **demand (मागणी)** for the product. To do this, marketers must know how a buyer moves from not knowing a brand to buying it. **Consumer response hierarchy models (ग्राहक प्रतिसादाच्या पायऱ्यांची प्रारूपे)** explain this journey. All of them pass through three stages: *cognitive* (thinking and knowing, ज्ञानात्मक), *affective* (feeling and liking, भावनात्मक) and *conative* (doing or buying, कृतीत्मक). The book names four models.
+
+| Stage | AIDA | Hierarchy of Effects | Innovation Adoption | Information Processing |
+|---|---|---|---|---|
+| Cognitive (ज्ञान) | Attention | Awareness, Knowledge | Awareness | Presentation, Attention, Comprehension |
+| Affective (भावना) | Interest, Desire | Liking, Preference, Conviction | Interest, Evaluation | Yielding, Retention |
+| Conative (कृती) | Action | Purchase | Trial, Adoption | Behaviour |
+
+*Table: Four consumer response hierarchy models (based on standard texts; the book's Figure 3 shows these stages)*
+
+**AIDA model.** This is the simplest model. A message must first catch **Attention (लक्ष वेधणे)**, then create Interest, then build Desire, and finally push the buyer to Action, that is, purchase. A good advertisement copy is often judged on how well it does all four.
+
+**Hierarchy of Effects model.** Developed by Lavidge and Steiner (1961), it is the best-known model in IMC writing. The buyer moves through six steps: awareness, knowledge, liking, preference, conviction and purchase. The book's example is a toothpaste called "Smiley" (hypothetical). First, IMC must make people aware of Smiley. Next it must give knowledge of its benefits so buyers can compare it with rival brands like Shiny or Whity. Then it should make them like the brand emotionally, and prefer it by stressing its **USP (वेगळेपणा दाखवणारा खास फायदा)**. Finally, trust built through quality messages creates conviction and purchase. A known criticism is that the model assumes buyers move through the steps in a fixed, rational order, which is not always true.
+
+**Innovation Adoption model.** It shows the stages a buyer passes before adopting a new product: awareness, interest, evaluation, trial and adoption. It is based on the **diffusion of innovations (नव्या कल्पनेचा समाजात हळूहळू होणारा प्रसार)** theory. It is useful for launching new products, where free trial and samples matter.
+
+**Information Processing model.** It sees the buyer as a person who processes information: the message is presented, attended to, understood (comprehension), accepted (yielding), remembered (retention) and finally acted on (behaviour).
+
+The book also separates **primary demand (प्राथमिक मागणी : संपूर्ण वस्तुप्रकाराची मागणी)**, the demand for a whole product category such as tea, from **secondary demand (दुय्यम मागणी : विशिष्ट ब्रँडची मागणी)**, the demand for one brand within that category. IMC can create both, depending on the stage of the market.
+
+```mermaid
+flowchart TD
+    A["Attention<br/>लक्ष"] --> I["Interest<br/>आवड"]
+    I --> D["Desire<br/>इच्छा"]
+    D --> AC["Action - purchase<br/>खरेदी"]
+```
+
+*Figure: AIDA model of buyer response (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** ग्राहक एका क्षणात वस्तू विकत घेत नाही. आधी त्याला नाव कळते, मग माहिती मिळते, मग वस्तू आवडते, इतरांपेक्षा जास्त पसंत पडते, खात्री पटते आणि शेवटी तो खरेदी करतो. वधू-वर संशोधनासारखे आहे: आधी स्थळ कळते, माहिती घेतली जाते, पसंती होते, खात्री होते आणि मग होकार. प्रत्येक पायरीसाठी जाहिरात, नमुना, विक्रेता अशी योग्य साधने वापरली की मागणी तयार होते.
+
+### 9. Stakeholders of the marketing communication industry (विपणन संप्रेषण उद्योगातील हितधारक)
+
+The **IMC ecosystem (एकात्मिक संप्रेषणाची परिसंस्था)** has five main players. The book places the brand, the ad agency, the media house and the consumer around a "MARCOM ecosystem", with regulators watching over all of them.
+
+1. *The brand or company.* Firms such as Reliance Jio, Maggi or Levi's make goods and services and sell them for profit. Their core skill is making and delivering products, so they usually outsource communication work to agencies.
+2. *Advertising agency (जाहिरात संस्था).* An independent service firm that creates, produces, places and manages communication for its client. It gives an outside, unbiased view of the market and brings creative and professional skill. Types include *full-service* agencies (one-stop solutions), *specialised* agencies, *creative boutiques* (only creative ideas) and *media-buying* agencies.
+3. *Media house (माध्यम समूह).* While the agency makes the message, the media house provides the channel or vehicle that carries it: print, broadcast, OOH, online or digital. The Times Group, HT Media and DB Group are Indian examples named in the book.
+4. *Consumers (ग्राहक).* Existing and potential buyers are the most important stakeholder. The whole IMC strategy is built on insights about them.
+5. *Regulators and self-regulatory bodies (नियामक व स्वनियामक संस्था).* They protect the interest of all stakeholders, especially consumers. The **Advertising Standards Council of India (ASCI)**, set up in 1985, is a voluntary **self-regulatory (उद्योगाने स्वतःवर घातलेले नियम)** body of advertisers, agencies, media, PR firms and research companies. It monitors and promotes honest and decent advertising in India and handles complaints against misleading ads.
+
+```mermaid
+flowchart TD
+    B["Brand or company<br/>कंपनी"] --> AG["Ad agency<br/>जाहिरात संस्था"]
+    AG --> MH["Media house<br/>माध्यम समूह"]
+    MH --> CO["Consumer<br/>ग्राहक"]
+    CO -.-> B
+    R["Regulators, ASCI<br/>नियामक संस्था"] -.-> AG
+    R -.-> MH
+```
+
+*Figure: The IMC ecosystem (draw this in the exam)*
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Promotion mix | The four tools a firm uses to communicate | प्रवर्तन मिश्रण |
+| IMC | All communication tools planned together with one message | एकात्मिक विपणन संप्रेषण |
+| Publicity | Unpaid news about a firm in the media | प्रसिद्धी |
+| ATL activities | Mass-media communication (TV, press, radio) | मोठ्या जनसमूहासाठी माध्यम-जाहिरात |
+| BTL activities | Focused activities for a small chosen group (demos, melas) | निवडक गटासाठी थेट उपक्रम |
+| BOGOF | Buy One Get One Free offer | एकावर एक मोफत योजना |
+| Surrogate advertising | Advertising one product to promote another of the same brand | आडमार्गी जाहिरात |
+| Primary demand | Demand for the whole product category | प्राथमिक मागणी |
+| Secondary demand | Demand for one brand in the category | ब्रँडची मागणी |
+| Self-regulation | An industry controlling itself without outside force | स्वनियमन |
+| Noise | Anything that disturbs a message | व्यत्यय |
+
+> **मराठीत समजून घ्या:** जाहिरातीच्या जगात पाच पात्रे आहेत: वस्तू बनवणारी कंपनी, कल्पक जाहिरात तयार करणारी संस्था, ती जाहिरात लोकांपर्यंत नेणारे वर्तमानपत्र-टीव्ही, ती पाहणारा ग्राहक आणि खोट्या जाहिराती थांबवणारी ASCI सारखी संस्था. लग्नसोहळ्यासारखे समजा: यजमान, आचारी, वाढपी, पाहुणे आणि सगळे नीट चालले का हे पाहणारे वडीलधारे.
+
+### Example (उदाहरण)
+
+> *Example (Indian, real campaign):* Amul is a good case of integrated communication. Its "Utterly Butterly Delicious" Amul girl has appeared since the 1960s in topical cartoon ads on hoardings and in newspapers. The same mascot and tone now appear on Amul's packs, its TV ads and its social media pages, so every contact point gives one friendly, familiar message. Amul also uses its huge network of parlours and dealers for point-of-sale display.
+>
+> *Example (hypothetical):* "Prakriti Spices", a new organic spice brand, plans its IMC launch. (1) Situation analysis shows rising health awareness. (2) Target: urban, health-conscious families. (3) Objective: make a set share of the target aware of the brand within six months. (4) Budget by the objective-and-task method. (5) Tools: Instagram recipe videos with food bloggers (digital), in-store tasting counters at supermarkets (POS and BTL), a launch-week "free 50 g pack" (sales promotion), a press story on farmer co-operatives (PR), and one consistent line, "Taste the Purity". (6) Evaluation through website visits, coupon codes and store sales.
+
+> **मराठीत समजून घ्या:** अमूलची छोटी मुलगी फलकावर, वर्तमानपत्रात, पाकिटावर, टीव्हीवर आणि इन्स्टाग्रामवर एकाच हसऱ्या रूपात दिसते, म्हणून तिचा संदेश सगळ्यांच्या लक्षात राहतो. नव्या मसाला ब्रँडनेही असेच करावे: मोबाईलवर पाककृतीचे व्हिडिओ, दुकानात चव चाखण्याचा स्टॉल, सुरुवातीला मोफत छोटे पाकीट आणि वर्तमानपत्रात शेतकऱ्यांची गोष्ट. सगळीकडे एकच वाक्य: "शुद्धतेची चव".
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Steps in the IMC process (short note) | Dec 2022 Q4(c) |
+| IMC tools for a new low-cost airline (case) | Dec 2022 Q5(b) |
+| Explain "Integrated Marketing" with an example | Jun 2023 Q1(a)(iii) |
+| Marketing communication vs IMC; approach in promotion decisions | Dec 2023 Q2(b) |
+| Role of IMC in demand creation (short note) | Dec 2023 Q4(d) |
+| Pigeon case: evaluate communication strategy; other promotion mix elements | Dec 2023 Q5(i), (ii) |
+| Marketing communication vs IMC; IMC tools for an FMCG brand | Jun 2024 Q3(a) |
+| Prakriti Spices case: promotion mix for IMC, IMC planning process and budget, social media for demand creation | Jun 2026 Q5(a), (b), (c) |
+| Promotion mix for a confectionery brand in rural markets (case) | Jun 2022 Q5(a) |
+
+Solved answer: see MMPC-006-Solved-December-2022.md Q4(c) and Q5(b)  
+Solved answer: see MMPC-006-Solved-June-2023.md Q1(a)  
+Solved answer: see MMPC-006-Solved-December-2023.md Q2(b), Q4(d) and Q5  
+Solved answer: see MMPC-006-Solved-June-2024.md Q3(a)  
+Solved answer: see MMPC-006-Solved-June-2026.md Q5  
+(No solved file exists for Jun 2022.)
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Communication process: sender, message, channel, receiver, feedback, environment, context, noise.
+2. Promotion mix: advertising (paid, non-personal), publicity/PR (unpaid news), personal selling (face to face), sales promotion (short-term incentives).
+3. IMC = all tools (plus digital, OOH, POS, events, direct marketing) planned together for one consistent message; magnifying-glass synergy.
+4. IMC planning: situation analysis, target market, objectives, budget, strategy and implementation, evaluation; factors: product, target group, budget, PLC, regulation.
+5. Demand creation: AIDA, Hierarchy of Effects (Lavidge and Steiner 1961), Innovation Adoption, Information Processing; stakeholders: brand, agency, media, consumer, ASCI.
+
+## Unit 10 — Advertising and Sales Promotion (जाहिरात व विक्री संवर्धन)
+
+```markmap
+# Advertising and Sales Promotion (जाहिरात व विक्री संवर्धन)
+## Advertising basics (जाहिरात मूलतत्त्वे)
+### How it works, types (कार्यपद्धती, प्रकार)
+### Role and limits (भूमिका व मर्यादा)
+## Advertising management (जाहिरात व्यवस्थापन)
+### Budget methods (अंदाजपत्रक पद्धती)
+### Objectives, DAGMAR (उद्दिष्टे)
+### Copy and message (जाहिरात मजकूर व संदेश)
+### Media selection, scheduling (माध्यम निवड, वेळापत्रक)
+### Effectiveness (परिणामकारकता मापन)
+### Ad agency (जाहिरात संस्था)
+## Sales promotion (विक्री संवर्धन)
+### Meaning, growth (अर्थ, वाढ)
+### Objectives (उद्दिष्टे)
+### Methods (पद्धती)
+- Consumer (ग्राहक योजना)
+- Trade (व्यापारी योजना)
+- Sales force (विक्रेता योजना)
+### Planning, 8 steps (नियोजन, आठ पायऱ्या)
+## Promotional strategy (प्रवर्तन धोरण)
+### Push and pull (ढकल व ओढ)
+### Synergy (एकत्रित परिणाम)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+**Advertising (जाहिरात)** is the most visible and glamorous part of marketing communication. It is any paid form of non-personal presentation and promotion of ideas, goods or services by an identified sponsor. Today it informs, entertains, persuades, influences, reminds, reassures and adds value to the product. **Sales promotion (विक्री संवर्धन)**, on the other hand, uses short-term incentives, such as a free gift or a price-off, to make people buy now. Advertising gives people a reason to buy; sales promotion gives them a reason to buy today. Both must be planned and managed systematically, because both cost a lot and both can fail if handled carelessly. This unit explains how to set objectives and budgets, create the message, choose media, measure results, work with agencies, and plan sales promotion schemes.
+
+> **मराठीत समजून घ्या:** जाहिरात वस्तू का घ्यावी हे सांगते, तर विक्री संवर्धन ती आजच का घ्यावी हे सांगते. दिवाळीत कपड्याच्या दुकानाची जाहिरात वर्तमानपत्रात येते, ती लोकांना दुकानाची आठवण करून देते. दुकानात "दोन घ्या, एक मोफत" ही योजना लगेच खरेदी करायला लावते. दोन्ही खर्चिक आहेत, म्हणून दोन्हींचे नीट नियोजन करावे लागते.
+
+### 2. How advertising works (जाहिरात कशी काम करते?)
+
+Paul E. J. Gerhold described the chain of stages through which an advertisement passes before it fulfils its purpose. The list shows that advertising works slowly, step by step, from the creation of the ad to a change in the whole market.
+
+1. It is planned and brought into existence.
+2. It is reproduced, delivered and exposed to people.
+3. It is received and absorbed by them.
+4. It affects their ideas, intentions and attitudes.
+5. It affects buying and the buying process.
+6. It responds to time, that is, to the situation and to repeated exposure.
+7. It affects trade effort and supply.
+8. It affects product consumption.
+9. It changes sales and profits.
+10. It changes the market: its size, quality mix, competition, trade relations and consumerism.
+
+The lesson is that an ad does not sell at once. It first changes minds, then behaviour, then sales, and over time it can reshape a whole market.
+
+> **मराठीत समजून घ्या:** जाहिरात तयार होते, लोकांपर्यंत पोहोचते, लोक ती पाहतात, त्यांच्या विचारात बदल होतो, मग ते खरेदी करतात, दुकानदार माल ठेवू लागतात, विक्री व नफा वाढतो आणि शेवटी संपूर्ण बाजार बदलतो. झाड लावल्यावर लगेच फळ मिळत नाही; पाणी, वेळ आणि निगा लागते. जाहिरातीचेही तसेच आहे.
+
+### 3. Types of advertising (जाहिरातीचे प्रकार)
+
+Advertising is grouped by the task it performs, the product it covers or the person who pays for it. The book gives six pairs or groups.
+
+1. *Industrial vs consumer advertising (औद्योगिक व ग्राहक जाहिरात).* Ads for machinery and machine tools are industrial; ads for footwear, cornflakes or edible oil are consumer advertising.
+2. *Product vs corporate (institutional) advertising (उत्पादन व संस्थात्मक जाहिरात).* Product ads promote a specific product. **Corporate advertising (कंपनीची प्रतिमा उंचावणारी जाहिरात)** builds the image of the company as a whole, such as Tata group campaigns about trust and nation-building.
+3. *Primary demand vs selective (brand) advertising.* Ads that promote consumption of a whole category, such as "drink more tea" or carpets in general, create primary demand. Ads for one brand, such as Brooke Bond Taj Mahal tea or Nescafé, are selective brand advertising.
+4. *Direct action vs indirect action advertising.* Direct action ads seek an immediate sale ("order now, offer till Sunday"). Indirect action ads announce a launch, build interest or change attitudes for a future purchase.
+5. *Manufacturer vs co-operative advertising (सहकारी जाहिरात).* Manufacturer ads are paid fully by the maker. In co-operative ads the cost is shared by the manufacturer and the wholesaler or retailer, to push the maker's product through that dealer.
+6. *Retail advertising (किरकोळ विक्रेत्याची जाहिरात).* A retailer advertises his own shop, at his own cost, to bring traffic to the store, such as a local jeweller's Akshaya Tritiya ad.
+
+| Basis | Types |
+|---|---|
+| Target buyer | Industrial, consumer |
+| What is promoted | Product, corporate or institutional |
+| Demand created | Primary demand, selective (brand) demand |
+| Expected response | Direct action, indirect action |
+| Who pays | Manufacturer, co-operative, retail |
+
+> **मराठीत समजून घ्या:** जाहिरात कोणासाठी, कशासाठी आणि कोण खर्च करतो यावरून तिचे प्रकार पडतात. ट्रॅक्टरच्या कारखान्याची यंत्राची जाहिरात औद्योगिक, तर साबणाची जाहिरात ग्राहक जाहिरात. "दूध प्या, निरोगी राहा" ही संपूर्ण वस्तूची, तर एका डेअरीच्या नावाची जाहिरात ब्रँडची. कंपनी आणि दुकानदार मिळून खर्च करतात ती सहकारी जाहिरात, आणि गावातील सराफाने स्वतःच्या दुकानाची केलेली जाहिरात ही किरकोळ जाहिरात.
+
+### 4. Role of advertising and its limits (जाहिरातीची भूमिका व मर्यादा)
+
+The economic and social effects of advertising are debated. The book (based on Farris and Albion, 1980) presents two opposite views. One view sees advertising as **market power (बाजारावरील वर्चस्व)**; the other sees it as useful information.
+
+| Basis | Advertising = market power | Advertising = information |
+|---|---|---|
+| Effect on consumers | Changes tastes, differentiates the product | Informs about attributes, does not change how they are valued |
+| Buying behaviour | Buyers become brand loyal, less price sensitive | Buyers become more price sensitive, buy best value |
+| Barriers to entry | New firms must spend heavily to break loyalty | New brands can enter by telling buyers about themselves |
+| Industry structure | Firms are shielded from competition | Buyers compare easily, competition rises |
+| Market conduct | Firms charge high prices, compete less on quality | Informed buyers push prices down, quality up |
+| Market performance | High prices, excess profits, less output | Prices fall; effect on profit unclear |
+
+On balance, advertising has an essential place in the marketing mix. Philip Kotler says advertising contributes most when:
+
+1. Buyers' awareness of the product is very low.
+2. Industry sales are rising, not stable or falling.
+3. The product has features buyers cannot see easily, such as germ protection in a soap.
+4. There is a strong chance to differentiate the product.
+5. Strong primary (emotional) buying motives such as health, safety or love can be touched.
+
+**Limits of advertising.** Richard H. Stansfield said advertising cannot:
+
+1. Sell a bad product twice; a dissatisfied buyer will not return.
+2. Sell an overpriced or non-competitive product.
+3. Sell a product that is poorly distributed and not in shops.
+4. Sell a seasonal product out of season, such as woollens in May.
+5. Sell to people who have no use for the product.
+6. Work overnight; it needs time and repetition.
+7. Do the selling job alone, without the rest of the marketing mix.
+
+The book adds that by the late 1980s even communist economies began accepting advertising; China hosted the Third World Advertising Congress in Beijing in June 1987.
+
+> **मराठीत समजून घ्या:** काहींच्या मते जाहिरात मोठ्या कंपन्यांना बाजारावर ताबा मिळवून देते आणि किमती वाढवते; इतरांच्या मते ती ग्राहकांना माहिती देऊन स्पर्धा वाढवते. पण एक गोष्ट नक्की: जाहिरात वाईट वस्तू दुसऱ्यांदा विकू शकत नाही. भाजी खराब निघाली तर गृहिणी त्या भाजीवाल्याकडे पुन्हा जात नाही, मग तो कितीही ओरडून बोलावो. माल दुकानात नसेल, किंमत जास्त असेल किंवा हंगाम नसेल तर जाहिरात निष्फळ ठरते.
+
+### 5. Advertising management: decision areas (जाहिरात व्यवस्थापन : निर्णयाची क्षेत्रे)
+
+Advertising is one part of the promotion mix, which itself is part of the marketing mix. So advertising must be planned in line with marketing objectives, product positioning, the role of the sales force, the dealer support plan and consumer buying habits. This link helps the firm balance its **push-pull strategy (ढकल-ओढ धोरण)** and gives the product a distinct personality. Charles Ramond (1976) advised that suitable research should come before every stage of a campaign.
+
+| Decision | What to choose | Research used |
+|---|---|---|
+| What to say | Theme, copy platform | Concept tests, positioning studies |
+| To whom | Target audience | Market segmentation studies |
+| How to say it | Copy execution | Copy research, commercial tests |
+| How often | Frequency of exposure | Studies of repetition |
+| Where | Media plan | Media research |
+| How much to spend | Budget level | Sales analysis, marketing models |
+
+*Table: Advertising campaign decisions and research (Ramond, 1976, as given in the book)*
+
+In short, the five basic decision areas are setting objectives, deciding the budget, developing copy and message, selecting and scheduling media, and measuring effectiveness.
+
+```mermaid
+flowchart TD
+    O["1 Set objectives<br/>उद्दिष्टे"] --> B["2 Decide budget<br/>अंदाजपत्रक"]
+    B --> M["3 Copy and message<br/>मजकूर व संदेश"]
+    M --> ME["4 Select and schedule media<br/>माध्यम निवड"]
+    ME --> E["5 Measure effectiveness<br/>परिणाम मापन"]
+    E -.-> O
+```
+
+*Figure: Five decision areas of advertising management (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** जाहिरात करताना पाच प्रश्न सोडवावे लागतात: काय साध्य करायचे, किती पैसा खर्च करायचा, काय आणि कसे सांगायचे, कोणत्या माध्यमात आणि केव्हा सांगायचे, आणि शेवटी परिणाम काय झाला. प्रत्येक पायरीआधी थोडे संशोधन केले तर पैसा वाया जात नाही. घर बांधताना आधी नकाशा, खर्चाचा अंदाज, साहित्य, कामाचे वेळापत्रक आणि शेवटी तपासणी असते, तसेच हे आहे.
+
+### 6. The promotion and advertising budget (प्रवर्तन व जाहिरात अंदाजपत्रक)
+
+The budget decides how much advertising and promotion a firm can do. There is a lot of guesswork here, because nobody knows exactly how much extra sales each extra rupee brings. So firms follow some **rules of thumb (अनुभवावर आधारित ठोकताळे)**:
+
+1. Extra promotion spending gives extra sales, but only up to a point.
+2. A minimum level of promotion must be crossed before it has any real effect; this level is often set by competitors or the industry average.
+3. Promotion that is well joined with the rest of the marketing mix gives more than the planned result.
+
+Economists suggest the **marginal principle (सीमांत तत्त्व)**: keep spending as long as the extra revenue from one more rupee of promotion is more than that rupee. Researchers have tried experiments and models. Their main advice is to monitor results constantly and use cost-benefit analysis before fixing the budget with one of the five methods below.
+
+#### Percentage-of-sales method (विक्रीच्या टक्केवारीची पद्धत)
+
+The budget is a fixed percentage of sales, which may be last year's sales, an average of past years, next year's forecast, or a mix. It is simple. But it treats sales as the cause of promotion, while really promotion should cause sales. If sales fall in a bad year, the next year's budget also falls, just when more promotion may be needed. Forecasts are also uncertain. Firms adjust by adding a margin, such as "last year plus 15%", or by combining it with other methods.
+
+*Example (hypothetical):* A biscuit company had sales of ₹40 crore last year and forecasts ₹50 crore this year. It uses 4% of the average of the two.
+
+| Step | Working | Amount |
+|---|---|---|
+| Average sales | (₹40 crore + ₹50 crore) ÷ 2 | ₹45 crore |
+| Budget at 4% | ₹45 crore × 4 ÷ 100 | ₹1.8 crore |
+
+#### Fixed sum per unit method (प्रति नग ठरावीक रक्कम)
+
+A fixed amount of money is set aside for every physical unit sold or planned to be sold. For example, ₹2 per bottle of hair oil on 10 lakh planned bottles gives ₹20 lakh. It is just like the percentage method, except the base is units, not rupees. It is simple, but the rate per unit is fixed arbitrarily.
+
+#### Affordable funds method (परवडेल तेवढी रक्कम)
+
+Top management gives whatever it feels the firm can afford in that year after other costs. Promotion is treated as a cost that can be raised or cut at will. So the budget swings from year to year and is not linked to market needs. Yet the book reports that Indian studies found this the most popular single method.
+
+#### Competitive parity method (स्पर्धकांच्या बरोबरीची पद्धत)
+
+The firm sets its budget in relation to what competitors spend, often the industry average share. It is more market-oriented than the earlier methods and acts as a useful check against over- or under-spending. Its weakness is that competitors may not be right, and every firm's goals differ.
+
+#### Objective and task method (उद्दिष्ट व कार्य पद्धत)
+
+This is the most scientific method. The firm (1) sets specific objectives, such as raising awareness by 15% or message recall by 25%, (2) lists the tasks needed to reach them, and (3) estimates the cost of each task. The total is the budget. It is especially good for new products and for building a new company image. It assumes, however, that objectives are realistic and that results can be measured accurately, which is not always so. Colley's DAGMAR approach (section 7) supports this "bottom-up" method.
+
+*Example (hypothetical):* To raise awareness of a new tea brand in Pune from 20% to 35% in six months, the firm lists 3 TV spots a day on a regional channel (₹30 lakh), 200 hoardings (₹15 lakh), 50,000 free samples (₹10 lakh) and social media ads (₹5 lakh). Total budget = 30 + 15 + 10 + 5 = **₹60 lakh**.
+
+*The practice in India.* Most companies use more than one method. Among single methods, affordable funds is the most common, but many consumer-goods firms have begun using objective and task, alone or in combination, and some collect data on competitors' spending.
+
+| Method | Base | Merit | Limitation |
+|---|---|---|---|
+| Percentage of sales | % of past or future sales | Simple | Sales cause budget, not the reverse |
+| Fixed sum per unit | ₹ per unit | Simple | Arbitrary rate |
+| Affordable funds | What top management can spare | Easy, safe for cash | Fluctuates, ignores market needs |
+| Competitive parity | Competitors' or industry spend | Market-oriented | Copies others' mistakes |
+| Objective and task | Cost of tasks to reach goals | Scientific, goal-linked | Needs measurable, realistic goals |
+
+> **मराठीत समजून घ्या:** जाहिरातीवर किती खर्च करायचा हे ठरवण्याच्या पाच पद्धती आहेत: विक्रीचा ठरावीक टक्का, प्रत्येक नगामागे ठरावीक रुपये, परवडेल तेवढे, शेजारी जेवढे खर्च करतो तेवढे, आणि काय साध्य करायचे ते ठरवून त्याचा खर्च काढणे. शेवटची पद्धत सर्वांत शास्त्रीय आहे. लग्नाचा खर्च ठरवताना "किती पाहुणे, कोणते जेवण, कोणता मंडप" अशी यादी करून हिशेब मांडतो, तीच उद्दिष्ट व कार्य पद्धत.
+
+### 7. Setting advertising objectives and DAGMAR (जाहिरातीची उद्दिष्टे व DAGMAR)
+
+An ad is good or bad only in terms of whether it meets its objectives. So objectives must be stated in **measurable terms (मोजता येतील अशा शब्दांत)**, with a clear target audience and a time period. Russell H. Colley gave the famous approach called **DAGMAR: Defining Advertising Goals for Measured Advertising Results**. He listed 52 possible advertising goals, for a single ad, a year's campaign or a firm's whole advertising philosophy. Some of them are:
+
+1. Announce a special reason for "buying now", such as a price cut or premium.
+2. Build familiarity and easy recognition of the package or trade mark.
+3. Help the advertiser select preferred distributors and dealers.
+4. Persuade prospects to visit a showroom or ask for a demonstration.
+5. Build the morale of the company's sales force.
+6. Correct false impressions, misinformation and other obstacles to sales.
+7. Implant information or attitudes about the brand's benefits and superior features.
+
+According to DAGMAR, the brand's communication task is to move buyers through **awareness, comprehension, conviction, image and action**. Each ad goal should match one of these tasks. Goal setting should therefore start with a study of consumer behaviour and the market.
+
+Increasing sales is not the only objective, because sales also depend on the rest of the marketing mix, the firm's competitive position and buyers' purchasing power and needs. The effect of an ad often comes over the long run, as buyers are at different stages of adoption. So the common objectives are: inform and build awareness; create brand knowledge; reinforce positive attitudes; trigger buying action; increase sales; and build an image.
+
+*Example (hypothetical):* A weak objective is "increase awareness of our scooter". A DAGMAR-style objective is "raise unaided awareness of our new scooter among college students in Pune and Nashik from 10% to 30% within six months".
+
+*The Indian experience.* Studies of large Indian companies show that they pursue many different goals for different products and time periods. Even similar firms in similar markets choose different goals, depending on their advertising philosophy, past experience and expertise. Their goals focused on moving buyers from one stage of buying to the next, expanding the market and building a good image, besides improving sales. But most goals did not state what percentage of the target market was to be reached, so they were not truly measurable.
+
+> **मराठीत समजून घ्या:** "विक्री वाढवायची" हे उद्दिष्ट फार ढोबळ आहे. "सहा महिन्यांत पुण्यातील महाविद्यालयीन तरुणांपैकी ३०% जणांना आमच्या स्कूटरचे नाव माहीत व्हावे" हे मोजता येणारे उद्दिष्ट आहे. कोली यांचे DAGMAR सांगते: आधी स्पष्ट, मोजता येणारे ध्येय ठरवा, मग परिणाम मोजा. विद्यार्थ्याने "चांगला अभ्यास करणार" म्हणण्यापेक्षा "रोज एक घटक वाचणार" म्हटले तर प्रगती तपासता येते.
+
+### 8. Developing advertising copy and message (जाहिरात मजकूर व संदेश तयार करणे)
+
+This is the creative side of advertising. Studies show that the success of an ad depends very much on the message, the copy and how it is executed. Clear objectives guide the creative team. An **advertising copy (जाहिरातीचा मजकूर)** is the communicating part of an ad. It has four parts: the *headline*, the *illustration* (picture), the *body copy* (product and selling appeals) and the *signature line* that names the sponsor, often with a logo and slogan.
+
+#### Four famous creative styles (चार प्रसिद्ध सर्जनशील शैली)
+
+1. *David Ogilvy: "What you say matters more than how you say it."* He believed in building and keeping a prestige image for the brand, often using famous people and celebrity testimonials.
+2. *William Bernbach: "How you say it is as important as what you say."* Execution dominates. Copy should be simple, swift and penetrating, and each ad should have its own character so that it stands out.
+3. *Rosser Reeves: the Unique Selling Proposition (USP) (अद्वितीय विक्री प्रस्ताव).* Each product should have one USP and repeat it as often as needed. His three rules: the proposition must offer a specific product benefit; it must be unique, one that rivals do not use; and it must sell. The book's 1980s Indian examples are Godrej's "Pentacool" refrigerator and Topaz, "the first Indian blade to win ISI approval". A rival blade's line, "the perfect blade at the perfect price, only 30 paise", had no USP.
+4. *Leo Burnett: the common touch.* Search the product for its **"inherent drama" (वस्तूमध्येच दडलेले नाट्य)**, the reason it was made, and build the copy on it. He used ordinary people and curiosity aimed at the mass market. Copy should be straightforward but not dull, warm but not over-sentimental, and believable.
+
+#### Advertising appeals (जाहिरातीतील आवाहने)
+
+An **appeal (आवाहन : ग्राहकाच्या मनाला हात घालणारा मुद्दा)** is the reason or motive the ad uses to move the buyer. Common appeals are: a unique product feature, an advantage over rivals, a price advantage, popularity or market leadership, savings from use, self-enhancement, and creating fear, anxiety or guilt about using or not using the product. For example, "Daag achhe hain" (Surf Excel) uses an emotional appeal, while an insurance ad showing a family's future uses fear and security.
+
+John C. Maloney gave a structure. Buyers expect four kinds of rewards: *rational, sensory, social* and *ego-satisfaction*. They may get these from three kinds of experience: *results-of-use, product-in-use* and *incidental-to-use*. Four rewards × three experiences = **12 types of messages**.
+
+| Experience ↓ / Reward → | Rational | Sensory | Social | Ego satisfaction |
+|---|---|---|---|---|
+| Results of use | 1 Gets clothes cleaner | 2 Settles upset stomach completely | 3 When you care enough to serve the best | 4 For the skin you deserve |
+| Product in use | 5 The flour that needs no sifting | 6 Real gusto in a great light beer | 7 A deodorant to guarantee social acceptance | 8 The shoe for the young executive |
+| Incidental to use | 9 The plastic pack keeps cigarettes fresh | 10 The portable TV that is lighter, easier to lift | 11 Furniture that marks the home of modern people | 12 Stereo for the man with discriminating taste |
+
+*Table: Maloney's twelve types of appeals (from Kotler, as given in the book)*
+
+#### Headline and illustration (मथळा व चित्र)
+
+An old saying in advertising is: draw the reader's eye to the ad like a magnet. Some writers say the headline does this best, others say the picture does. C. A. Kirkpatrick's balanced view is that headline plus illustration together capture almost all of the first attention. David Ogilvy observed that headlines placed below the illustration are read by about 10% more people than headlines above it.
+
+*Some acclaimed Indian ads of the 1980s (from the book).* Godrej's coin-press ad, "Now the country need not look beyond Godrej for minting money", came during a coin shortage. Finolex asked "Who killed the telephone?" to introduce moisture-resistant jelly-filled cables. A Charms cigarette ad honestly split "the good news" (improvements) from "the not-so-good news" (a price rise). "Lipton exports tea to China" was a striking headline. These show how a curious or witty headline pulls the reader in.
+
+In short, a good copy must follow **AIDA**: catch attention, raise interest, create desire and prompt action, using the right layout, headline, picture and appeal. A bad copy wastes money however well the objectives and media are planned, so it pays to pretest the copy before release.
+
+> **मराठीत समजून घ्या:** जाहिरात मजकुराचे चार भाग आहेत: मथळा, चित्र, मुख्य मजकूर आणि कंपनीचे नाव-घोषवाक्य. ओगिल्वी म्हणतात "काय सांगता ते महत्त्वाचे", बर्नबॅक म्हणतात "कसे सांगता तेही तितकेच महत्त्वाचे", रीव्ह्ज म्हणतात "एकच खास फायदा वारंवार सांगा" आणि बर्नेट म्हणतात "वस्तूतले नाट्य शोधा". बाजारात भाजीवाला "ताजी, आजच तोडलेली मेथी" असे ओरडतो, तो त्याचा खास फायदा असतो. चांगला मथळा आणि चित्र एकत्र आले तर लोक जाहिरात वाचतातच.
+
+### 9. Media selection and scheduling (माध्यम निवड व वेळापत्रक)
+
+**Media planning (माध्यम नियोजन)** answers two questions: which media to use, and when and how often to place ads in them. Its purpose is to get the best reach to the right audience within the budget. The planner first collects internal data (advertising objectives, copy strategy, product features, budget) and external data (each medium's reach, credibility, suitability, availability, cost and competitors' media mix).
+
+#### The Indian media scene (भारतातील माध्यमे)
+
+| Medium | Main features |
+|---|---|
+| Press (newspapers, magazines) | Wide circulation, short life, good for mass and reminder messages |
+| Direct mail | Restricted circulation, flexible, private, high impact |
+| Outdoor (hoardings, posters, neon signs) | Local, durable, reminder medium |
+| Radio | Wide reach, crosses the literacy barrier, quick reminder messages |
+| Television | Sound plus picture, high viewer involvement, good for demonstration |
+| Cinema | Limited to cinema-goers, short life, strong audio-visual, good for illiterate audiences |
+| Others (exhibitions, fairs, shandies or weekly markets) | Local reach, good for demonstration, high impact |
+| Digital and mobile (new media) | Cost-effective, can be customised and targeted precisely |
+
+Rising literacy, rural electrification, wider TV networks and, more recently, cheap mobile internet have transformed Indian media. Colour TV and magazines drew consumer-product ads away from newspapers, while investment, restaurant and service ads filled the space in newspapers. Digital media now let marketers target customers very precisely.
+
+#### Media selection concepts (माध्यम निवडीचे निकष)
+
+**Reach (पोहोच).** The number of households or people exposed to a medium in a given period. For the press it is called **readership**, worked out as circulation × average readers per copy. In India, national readership surveys provide such data. Duplication must be watched, because two papers may reach the same readers.
+
+**Frequency (वारंवारता).** The average number of times a target person or household is exposed to the medium in that period.
+
+**Gross Rating Points (GRP) (एकूण दर्शक गुण).** A combined measure of reach and frequency.
+
+> GRP = Reach (% of target audience) × Average frequency
+
+*Worked example (from the book):* 35% of people are reached 4 times a week. GRP = 35 × 4 = **140**.
+
+**Comparative costs (तुलनात्मक खर्च).** Media costs are converted to a common unit so they can be compared. The book's formulas did not print, so the standard formulas are given here.
+
+> Milline rate (newspapers) = (Rate per agate line × 10,00,000) ÷ Circulation  
+> Cost per thousand, CPM (magazines) = (Cost of one page × 1,000) ÷ Circulation
+
+Here an *agate line* is a standard column space unit used by newspapers, and *circulation* is the number of copies sold. For TV and radio, the measure is cost per thousand viewers or listeners per commercial minute.
+
+*Worked example (hypothetical):* Magazine A charges ₹3,00,000 per page with circulation 2,00,000. Magazine B charges ₹1,50,000 per page with circulation 75,000.
+
+| Magazine | Working | CPM |
+|---|---|---|
+| A | 3,00,000 × 1,000 ÷ 2,00,000 | ₹1,500 |
+| B | 1,50,000 × 1,000 ÷ 75,000 | ₹2,000 |
+
+Magazine A is cheaper per thousand readers even though its page rate is higher, as long as its readers match the target audience.
+
+Production costs must be added too: TV scripts, actors and shooting are expensive; cinema ads need many prints. Firms should also track **cost per enquiry converted into a sale**, medium by medium. Based on GRPs, costs and goals, the media mix is selected. Operations research models (the book mentions Clarion Advertising's Clarion-Mote model, CASPA and Response model) can help, but their data soon become outdated.
+
+#### Media scheduling (माध्यम वेळापत्रक)
+
+Once the media mix is chosen, ads must be spread over time. Scheduling aims at long visibility and timely reminders, and it must match purchase occasions, seasonal peaks, launches, relaunches and promotions. The book's examples: the steady presence of Amul chocolate ads; heavy launch scheduling followed by sustaining ads for Maggi 2-minute noodles; aggressive air-cooler campaigns in summer; UTI's peak ads for its Units in June-July; and woollen garments in winter.
+
+> **मराठीत समजून घ्या:** कोणते माध्यम निवडायचे हे पोहोच (किती लोकांपर्यंत), वारंवारता (किती वेळा) आणि खर्च यांवर ठरते. ३५% लोकांनी आठवड्यात ४ वेळा जाहिरात पाहिली तर GRP = १४०. दर हजार वाचकांमागे खर्च काढला की कोणते मासिक स्वस्त ते कळते. वेळापत्रकही महत्त्वाचे: छत्र्यांची जाहिरात पावसाळ्यात, कूलरची उन्हाळ्यात आणि स्वेटरची हिवाळ्यात. शेतकरी जसा योग्य हंगामात पेरतो, तशीच जाहिरात योग्य वेळी करावी.
+
+### 10. Measuring advertising effectiveness (जाहिरातीच्या परिणामकारकतेचे मापन)
+
+A famous saying goes: "I know half the money I spend on advertising is wasted, but I can never find out which half." Measuring effectiveness is hard because there is a **time lag (वेळेचे अंतर)** between seeing an ad and buying, and if rivals are aggressive, people forget the ad quickly (the decay effect). Still, the task becomes simpler if goals are clearly set, as DAGMAR advises. Effectiveness is measured in two ways: **communication effect** and **sales effect**. We check which headlines, appeals, themes and pictures worked, and which media, space types and schedules were productive.
+
+#### Measuring communication effectiveness: pretesting (पूर्वचाचणी)
+
+Ads are tested before release by three main methods:
+
+1. *Direct ratings (थेट गुणांकन).* Consumers or experts rate or rank alternative ads on attractiveness, liking and interest in the theme, slogan and picture.
+2. *Portfolio test (संच चाचणी).* A set of ads is shown to selected consumers, who are then asked what they remember, with or without hints (aided or unaided recall). It shows which ad stands out and why.
+3. *Laboratory tests (प्रयोगशाळा चाचण्या).* Instruments measure body reactions such as pupil dilation and heartbeat while people see the ad. They show how attractive the ad is, though not whether people will buy.
+
+#### Measuring communication effectiveness: post-testing (उत्तरचाचणी)
+
+After release, ads are tested for recognition and recall among the target audience.
+
+**Recognition test (ओळख चाचणी)** using the Daniel Starch method. Readers who saw a particular magazine issue are shown the ads and placed in three groups:
+
+| Category | Meaning |
+|---|---|
+| Noted | % of readers who saw the ad |
+| Associated (seen-associated) | % who saw it and read parts of it, linking it to the brand |
+| Read most | % who read more than half of the ad's text |
+
+Comparing these scores with past or other campaigns shows trends and which ads are read more.
+
+**Recall test (आठवण चाचणी)** using the **Gallup and Robinson Impact test**. Readers are shown only the magazine cover and a deck of brand-name cards, and asked which brands' ads they saw. They then describe everything they remember: what it looked like, what it said, and whether it raised their interest. The percentage of qualified readers who correctly link the brand to a specific feature or sales point of the ad is called **Proved Name Registration (PNR)**. Other tests measure association, awareness, knowledge and attitude.
+
+```mermaid
+flowchart TD
+    E["Measuring ad effectiveness<br/>परिणाम मापन"] --> C["Communication effect<br/>संप्रेषण परिणाम"]
+    E --> S["Sales effect<br/>विक्री परिणाम"]
+    C --> P["Pretest: direct rating, portfolio, laboratory<br/>पूर्वचाचणी"]
+    C --> Q["Post-test: recognition (Starch), recall (Gallup-Robinson)<br/>उत्तरचाचणी"]
+    S --> T["Coupons, enquiries, test areas, historical data<br/>विक्री चाचणी"]
+```
+
+*Figure: Methods of measuring advertising effectiveness (draw this in the exam)*
+
+#### Measuring sales effectiveness (विक्रीवरील परिणाम)
+
+Sales result from advertising plus the rest of the marketing mix, so isolating the ad's effect is hard. It can be done roughly by:
+
+1. Measuring sales from mail-order offers in selected territories.
+2. Counting enquiry coupons received and the sales made from them.
+3. Running experiments: changing ad effort in separate test territories and comparing sales.
+4. Studying the historical relationship between ad spending, media used and sales over a long period.
+
+#### Research benchmarks (संशोधनातून मिळालेले ठोकताळे)
+
+The book lists findings from print-advertising research (mostly foreign, older studies): a full-page four-colour ad attracts about 40% more readers than a black-and-white one; two-colour ads often score lower than plain black-and-white; cover positions get extra readership; pictures showing the product in use beat static product pictures; appliances shown in a home setting score higher; working women read major-appliance ads more; food ads with recipes are read more; and ads whose pictures take more than half the space are more effective.
+
+> **मराठीत समजून घ्या:** जाहिरात यशस्वी झाली का हे दोन प्रकारे तपासतात: लोकांच्या लक्षात राहिली का (संप्रेषण परिणाम) आणि विक्री वाढली का (विक्री परिणाम). प्रसिद्धीपूर्वी लोकांना जाहिराती दाखवून गुण द्यायला सांगतात; प्रसिद्धीनंतर "ही जाहिरात पाहिली का? काय आठवते?" असे विचारतात. कूपन किती परत आली, चौकशी किती आली यावरून विक्री परिणाम कळतो. शाळेत आधी सराव परीक्षा आणि नंतर अंतिम निकाल, अगदी तसेच.
+
+### 11. Coordinating with the advertising agency (जाहिरात संस्थेशी समन्वय)
+
+Today every newspaper, magazine and channel carries more and more ads, and many fail to get noticed. Competition demands more advertising, and media costs keep rising. So the creative and media work must be handled professionally. An **advertising agency (जाहिरात संस्था)** is an independent business of creative and business people who develop, prepare and place advertising in media for sellers. Established Indian agencies offer copywriting, media planning and buying, recruitment advertising, marketing research, sales promotion and merchandising, PR and advertising research.
+
+The book reports that a survey of large Indian companies found nearly 70% used advertising agencies. They used them for developing campaigns, media selection, measuring effectiveness, point-of-purchase material, consumer contests, test marketing and market research. So the real question is not whether to use an agency but how to use it well.
+
+*How to work well with an agency:*
+
+1. Build complete, common understanding of each other's business and develop matching goals and working styles.
+2. In the early stage, give the agency enough time and information about the firm's business, marketing objectives and product-market situation.
+3. Give a thorough **brief (कामाची सविस्तर माहिती)** on communication objectives and discuss every major part of the campaign.
+4. Appoint one executive as the single point of contact, who coordinates copy, production, media planning, scheduling and insertion, and gets senior management's approval.
+
+> **मराठीत समजून घ्या:** जाहिरात बनवणे हे तज्ज्ञांचे काम आहे, म्हणून बहुतेक मोठ्या कंपन्या जाहिरात संस्था नेमतात. पण संस्थेला आपला व्यवसाय, ग्राहक आणि उद्दिष्टे नीट समजावून सांगावी लागतात. घर बांधताना वास्तुविशारदाला कुटुंबातली माणसे, गरजा आणि बजेट सांगितले नाही तर घर मनासारखे होत नाही. कंपनीत एका व्यक्तीवर संस्थेशी संपर्काची जबाबदारी द्यावी, म्हणजे गोंधळ टळतो.
+
+### 12. Sales promotion: meaning and growth (विक्री संवर्धन : अर्थ व वाढ)
+
+Sales promotion is the only promotion method that uses **incentives (प्रोत्साहने)** to motivate the sales force, dealers and consumers for short-term sales. There is no single accepted definition, so the book gives three.
+
+1. *American Marketing Association:* activities other than personal selling, advertising and publicity that stimulate consumer purchasing and dealer effectiveness, such as displays, shows, exhibitions, demonstrations and other non-recurrent selling efforts. In effect, it is a "catch-all" for promotion that does not fit the other three.
+2. *Roger A. Strang:* short-term incentives to encourage the purchase or sale of a product or service.
+3. *Stanley M. Ulanoff (used in the unit):* all marketing and promotion activities, other than advertising, personal selling and publicity, that motivate consumers to buy through premiums, samples, coupons, sweepstakes, contests, trading stamps, refunds, rebates, displays and demonstrations; and that motivate retailers, wholesalers and the sales force through awards, prizes, allowances, co-operative advertising and trade shows.
+
+Sales promotion gives extra value over and above the normal product, usually at the time and place of the buying decision. It is non-recurring. It is also called **Extra-Purchase-Value (EPV)** or **below-the-line selling**. Major users in India include tea, coffee and beverages, soaps and toiletries, detergents, toothpaste, textiles, food and baby foods, household remedies and consumer durables such as fans, refrigerators and TVs. Contests at consumer, dealer and sales-force level have grown notably.
+
+*Why has sales promotion grown so fast in India?* A survey of 95 large companies cited in the book gave these reasons, besides the shift from a sellers' to a buyers' market:
+
+1. It has an immediate effect on sales.
+2. Its effectiveness is easier to measure than other promotion methods.
+3. Distribution channels have become powerful and demand more incentives.
+4. Products are becoming standardised and similar, so non-price support like promotion is needed.
+5. Impulse buying and marginal customers with no brand loyalty are increasing; attractive schemes win them.
+
+> **मराठीत समजून घ्या:** विक्री संवर्धन म्हणजे वस्तूसोबत थोड्या काळासाठी काहीतरी जास्तीचे देणे: सवलत, भेटवस्तू, नमुना, स्पर्धा. ते ग्राहकाला, दुकानदाराला आणि विक्रेत्याला, तिघांनाही दिले जाते. बाजारात सारख्याच वस्तू वाढल्यामुळे आणि ग्राहक ब्रँडशी बांधलेला नसल्यामुळे अशा योजना वाढल्या आहेत. गणपतीच्या काळात "साडीसोबत ब्लाऊज पीस मोफत" ही योजना लगेच गर्दी खेचते.
+
+### 13. Sales promotion objectives (विक्री संवर्धनाची उद्दिष्टे)
+
+Sales promotion supports and adds punch to advertising. Its objectives may be general or aimed at one target group. They must fit the firm's overall promotion and marketing objectives.
+
+*Consumer-level objectives (ग्राहक स्तर):*
+
+1. Increase sales in general, through new uses, more usage, bigger pack sizes or reviving fading brands.
+2. Move slow-moving products faster and smooth out fluctuating sales.
+3. Find and attract new customers.
+4. Launch a new product quickly and make people try it.
+5. Educate customers about product improvements.
+6. Reduce the **perceived risk (खरेदीतील वाटणारी जोखीम)** of trying a product, for example through a free sample or money-back offer.
+
+*Dealer-level objectives (व्यापारी स्तर):*
+
+1. Motivate dealers to stock and sell more, including the full product line.
+2. Get dealers to join display and sales contests.
+3. Win more and better shelf space and displays.
+4. Bring more customers into dealer stores and move goods faster through them.
+5. Improve the manufacturer-dealer relationship.
+
+*Sales-force objectives (विक्रेता स्तर):*
+
+1. Motivate salespeople to beat their targets.
+2. Push them to focus on new accounts, dormant accounts, new products and difficult territories.
+3. Reward market watchfulness and superior customer service.
+4. Add power to sales presentations.
+
+*General objectives:* counter competitors' promotions, add punch to advertising, and build goodwill.
+
+> **मराठीत समजून घ्या:** विक्री संवर्धनाचे उद्दिष्ट फक्त विक्री वाढवणे नाही. नवीन ग्राहक जोडणे, नवी वस्तू चाखायला लावणे, दुकानदाराने चांगल्या जागी माल मांडावा, आणि विक्रेत्याने अवघड भागातही मेहनत घ्यावी हेही उद्दिष्ट असते. नवीन बिस्किटाचे छोटे पाकीट मोफत दिले की गृहिणीला ते चाखण्यात धोका वाटत नाही. उद्दिष्ट कंपनीच्या एकूण धोरणाशी जुळले पाहिजे.
+
+### 14. Sales promotion methods (विक्री संवर्धनाच्या पद्धती)
+
+Schemes are built around three target groups (consumers, trade and sales force) and are grouped by timing of the reward. **Immediate-impact (तात्काळ परिणाम)** schemes give the reward at the first contact or purchase, such as a price-off, free sample or bigger pack. **Delayed-impact (उशिरा परिणाम)** schemes require the person to comply over a period before getting the full benefit, such as coupons, trading stamps and contests.
+
+| Impact | Users | Non-users | Trade | Sales force |
+|---|---|---|---|---|
+| Immediate | Price-off, quantity-off, package premium, banded premium, container premium, over-the-counter gift | Price-off, sampling, over-the-counter gift | Discounts, shelf-space allowance, gifts, push money | Perquisites and allowances, posting of sales staff |
+| Delayed | In-pack coupons, personality premium, trading stamps, self-liquidators, contests and lucky draws | Media or door-to-door coupons, refund offers, contests | Merchandise deals, display contests, co-op allowance, sales contests | Sales contests, honours and recognition, customer service awards, training privileges |
+
+*Table: Sales promotion schemes by target and impact (format based on Cowell, as in the book)*
+
+#### Consumer promotions (ग्राहक योजना)
+
+1. *Price-off offers (किंमत सवलत).* The product is sold below its normal price. Aims: immediate sales, attract non-users, induce trial, counter rivals, clear retail stock.
+2. *Quantity-off offers (जास्त मालाची योजना).* More quantity at no extra or a very small extra price, such as "20% extra" toothpaste. Aims: longer consumption and trading up to bigger packs.
+3. *Premiums (भेटवस्तू योजना).* An article offered free or cheap to sell the product. Forms: *package premium* (inside the pack, like a toy in a cereal box); *banded premium* (taped to the pack, like a toothbrush with toothpaste); *over-the-counter premium* (given separately by the shopkeeper); *container premium* (product sold in a reusable container, such as a steel jar or glass); *self-liquidating premium* (buyer pays part of its cost, so the firm can offer a better gift); *personality premium* (redeemed against proofs of purchase like labels or pack tops, building loyalty).
+4. *Coupons (सवलत-पत्र).* Certificates giving a product free or at a reduced price, distributed by mail, media, door to door, inside packs or by dealers. Aims: trial, loyalty, repeat buying.
+5. *Refund offers (पैसे परत योजना).* Money back on sending a proof of purchase. Aims: trial, brand switching, multiple purchases.
+6. *Trading stamps (खरेदी-गुण).* Stamps given in proportion to purchases, redeemable after enough are collected. Today's store loyalty points work the same way.
+7. *Contests and lucky draws (स्पर्धा व सोडत).* Contests test creative skill (such as slogan writing); lucky draws depend on chance. Aims: awareness, store traffic, consumer feedback, support for the ad theme. In India, prize competitions are regulated, so legal checks are needed.
+
+#### Trade promotions (व्यापारी योजना)
+
+1. *Dealer display contests.* Dealers who display the product best in their shop windows win awards; this gives exposure at the point of purchase.
+2. *Dealer sales contests.* Dealers compete on sales performance.
+3. *Discounts.* Beyond normal trade and cash discounts, to push stock and speed up cash recovery.
+4. *Trade allowances (व्यापारी भत्ते).* Temporary price cuts or reimbursements: *buying allowance* (cut on a set quantity), *buy-back allowance* (money for each extra unit bought after a deal), *count-recount allowance* (paid on units actually sold in a period), *merchandise (display) allowance* (for displays), and *co-operative advertising allowance* (manufacturer shares the dealer's local ad cost).
+5. *Dealer gifts.* Useful articles for the dealer's personal, family or shop use, to improve relations.
+6. *Push money (प्रोत्साहन रक्कम).* Extra payment to the trade or salespeople for pushing a specific product or line.
+7. *Merchandise deals.* Extra free goods, such as 13 units for the price of 12.
+8. *Point-of-purchase (POP) material (विक्रीस्थळी साहित्य).* Displays, racks, banners and exhibits in the store to attract traffic, remind buyers and encourage impulse buying.
+
+#### Sales-force promotions (विक्रेता योजना)
+
+Sales contests, prizes and awards, bonuses, honours and recognition, customer-service awards and training privileges motivate the company's own salespeople.
+
+#### Sales promotion for industrial goods (औद्योगिक वस्तूंसाठी)
+
+Sales promotion is ideal for consumer goods but is also used for industrial goods; the schemes and their frequency differ. *For industrial customers:* gifts, price-off and contests, plus product demonstrations, training of customer staff, interest-free instalments, ready availability of spares and repairs, and posting trained staff at the client's site at the maker's cost. *For industrial distributors:* extended credit, specialised technical staff at the maker's cost, co-operative advertising, gifts and contests. *For the industrial sales force:* prizes for special achievements, sales contests, new-accounts contests and prompt-service awards.
+
+#### Need for orderly management (शिस्तबद्ध व्यवस्थापनाची गरज)
+
+A survey cited in the book found that many firms managed sales promotion poorly: ad hoc decisions, no research and no formal systems. About 40% of the surveyed companies admitted that one or more schemes had misfired in the previous three years. The causes were faulty administration, failure to match the scheme to the objective, lack of planning, poor dealer relations and lack of creativity.
+
+> **मराठीत समजून घ्या:** ग्राहकासाठी सवलत, जास्त माल, भेटवस्तू, पैसे परत, स्पर्धा; दुकानदारासाठी जास्त कमिशन, सजावट स्पर्धा, १२ वर १ मोफत; आणि विक्रेत्यासाठी बक्षीस व सन्मान, अशा अनेक योजना आहेत. काहींचा फायदा लगेच मिळतो, तर काहींसाठी थांबावे लागते. किराणा दुकानात "तेलाच्या डब्यासोबत स्टीलचा डबा" ही भेटवस्तू योजना. नियोजन नसेल तर योजना फसते आणि पैसा वाया जातो.
+
+### 15. Planning a sales promotion programme: eight steps (विक्री संवर्धन कार्यक्रमाचे नियोजन : आठ पायऱ्या)
+
+Because so many schemes misfire, the book says sales promotion must be managed professionally through eight steps. This is one of the most repeated exam questions.
+
+```mermaid
+flowchart TD
+    S1["1 Analyse situation, set goals<br/>परिस्थिती व उद्दिष्टे"] --> S2["2 Select scheme within budget<br/>योजना निवड"]
+    S2 --> S3["3 Add creativity<br/>सर्जनशीलता"]
+    S3 --> S4["4 Check legal validity<br/>कायदेशीर तपासणी"]
+    S4 --> S5["5 Timing, duration, dealers<br/>वेळ, कालावधी, विक्रेते"]
+    S5 --> S6["6 Set evaluation criteria<br/>मूल्यमापनाचे निकष"]
+    S6 --> S7["7 Monitor the offer<br/>देखरेख"]
+    S7 --> S8["8 Evaluate and record<br/>मूल्यमापन व नोंद"]
+```
+
+*Figure: Eight steps in planning a sales promotion programme (draw this in the exam)*
+
+1. *Analyse the situation and set goals.* Study the brand's market share, competitors, and users, non-users and lapsed users. Compare with market size and potential. Then decide what change sales promotion should bring and set measurable, achievable goals.
+2. *Identify and select the scheme.* List alternative schemes and choose the one that can meet the goal within the budget.
+3. *Add creativity (सर्जनशीलता).* Make the scheme novel, attractive and challenging for its target group.
+4. *Check legal validity (कायदेशीरपणा).* For example, the book notes that a consumer contest needed permission from the state licensing authority, usually the District Collector, under the Prize Competitions Act, 1955. The **Competition Commission of India (CCI)**, a statutory body under the Ministry of Corporate Affairs, enforces the Competition Act, 2002 to prevent practices that harm competition. Misleading offers can also attract action under consumer protection law.
+5. *Decide timing, duration and dealers.* Fix when and how long the scheme runs, which dealers in which locations take part, and convince the trade and sales force. Plan procurement of premiums, production, advertising, POP material and logistics. Kenneth G. Hardy's study of key success factors found, for example, that for short-term volume goals, dual promotions (consumer and trade together), trade support and a short promotion period work best; for increasing consumer trial, sales-force support, a longer period and higher incentives help.
+6. *Develop evaluation criteria.* Decide what, when, how and for how long to measure. Common measures are sales achieved, cost-effectiveness, **redemption rate (परत आलेल्या कूपनांचे प्रमाण)** of coupons, turnover of special packs and number of contest entries. Focus on *incremental* sales, the extra sales caused by the scheme.
+7. *Monitor the offer.* Collect data while the scheme runs and make mid-course corrections.
+8. *Evaluate and document.* Judge results against goals, improve measurement, study deal-prone consumers and trade attitudes, and record experiences and mistakes for the future.
+
+*Research findings on effectiveness (from the book):* incremental sales are harder to get for high-share brands; a coupon with a sample can be almost twice as effective as a coupon alone; high redemption rates can be very costly; the earliest redemptions are the truly incremental sales; and short purchase cycles mean shorter effects.
+
+*Example (hypothetical, for an established low-priced washing powder):* Goal: raise share in rural Marathwada by 2 points in three months. Scheme: "1 kg pack + free bucket" (container premium) for consumers, plus a display contest and 13-for-12 deal for village shopkeepers (dual promotion). Legal check of the contest rules, run during the post-harvest season when cash is available, track incremental sales and premium stock weekly, then compare with the previous year.
+
+> **मराठीत समजून घ्या:** योजना यशस्वी करायची असेल तर आठ पायऱ्या पाळा: आधी परिस्थिती पाहून ध्येय ठरवा, योग्य योजना निवडा, ती आकर्षक बनवा, कायद्याने चालते का ते तपासा, वेळ व कालावधी ठरवा, यश कसे मोजायचे ते आधीच ठरवा, चालू असताना लक्ष ठेवा आणि शेवटी हिशेब मांडून अनुभव लिहून ठेवा. सुगीनंतर शेतकऱ्याच्या हातात पैसा असतो, तेव्हा गावात योजना सुरू केली तर जास्त यश मिळते.
+
+### 16. Towards a promotional strategy (प्रवर्तन धोरणाकडे)
+
+Every firm uses more than one promotion method. So the real question is not which method to use, but which method to stress, how strongly, and how to join it with the others. The promotion mix comes from the **promotion objectives**, which come from the marketing objectives. A promotional strategy aims to meet these objectives within a set budget and time. Typical measurable objectives are higher sales, larger market share, product awareness and understanding, positive public attitudes, a favourable image and competitive advantage.
+
+Leonard M. Lodish suggested "vaguely right" criteria for judging promotion decisions: for the advertising budget, look at changes in buyer behaviour and the resulting profit; for media planning, changes in buyer behaviour per rupee spent; for trade promotion, changes in the end consumer's behaviour; and for coupons, the short- and long-term changes in sales and profit they cause.
+
+The emphasis on each method depends on the objectives, the target public and its psychology, and the funds available. The book's example: a consumer-durables marketer in a metro city uses advertising for awareness and understanding, publicity through press releases about its technology, sales promotion (demonstrations, POP, introductory price) to build intention, and personal selling to answer objections, give conviction and close the sale. Each method works best at one stage of the buying process, so they must be used together. Gaining **synergy (एकत्रित परिणाम)** from all methods is the hallmark of an effective promotional strategy.
+
+| Tool | Best stage of buyer's journey |
+|---|---|
+| Advertising | Awareness, knowledge |
+| Publicity | Credibility, knowledge |
+| Sales promotion | Trial, intention, immediate action |
+| Personal selling | Conviction, handling objections, closing |
+
+*Push and pull (ढकल व ओढ).* A **push strategy (ढकल धोरण)** uses trade promotions and the sales force to push the product through dealers to the buyer. A **pull strategy (ओढ धोरण)** uses advertising and consumer promotions so that buyers ask dealers for the brand. Most firms combine both.
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Advertising | Paid, non-personal promotion by a known sponsor | जाहिरात |
+| Copy | The words and pictures of an ad | जाहिरात मजकूर |
+| USP | One unique, selling benefit | अद्वितीय विक्री प्रस्ताव |
+| DAGMAR | Set measurable ad goals, then measure results | मोजता येणाऱ्या उद्दिष्टांवर आधारित जाहिरात |
+| Reach | How many people the medium covers | पोहोच |
+| Frequency | How many times they see the ad | वारंवारता |
+| GRP | Reach × frequency | एकूण दर्शक गुण |
+| Pretest / post-test | Testing an ad before / after release | पूर्वचाचणी / उत्तरचाचणी |
+| Co-operative advertising | Maker and dealer share ad cost | सहकारी जाहिरात |
+| Premium | Free or cheap article given with the product | भेटवस्तू योजना |
+| Self-liquidating premium | Buyer pays part of the gift's cost | ग्राहक अंशतः पैसे भरतो ती भेटवस्तू |
+| Push money | Extra pay to dealer or salesman for pushing a product | विक्रीसाठी जादा प्रोत्साहन रक्कम |
+| POP material | Displays and banners inside the store | विक्रीस्थळी प्रदर्शन साहित्य |
+| Push / pull strategy | Through dealers / through consumer demand | ढकल / ओढ धोरण |
+
+> **मराठीत समजून घ्या:** कोणतीही एक पद्धत पुरेशी नसते. जाहिरात नाव पोहोचवते, बातमी विश्वास देते, सवलत वस्तू चाखायला लावते आणि विक्रेता शंका दूर करून खरेदी पक्की करतो. ढकल धोरणात कंपनी दुकानदाराला प्रोत्साहन देऊन माल पुढे ढकलते; ओढ धोरणात ग्राहक स्वतः दुकानात जाऊन ब्रँड मागतो. चांगले धोरण दोन्ही एकत्र वापरते, जसे बैलगाडीला पुढून बैल ओढतात आणि मागून माणूस ढकलतो.
+
+### Example (उदाहरण)
+
+> *Example (Indian, real practice):* Flipkart's yearly "Big Billion Days" sale, held around the festive season, combines heavy TV and digital advertising (pull) with deep price-off offers, bank-card cashback and exchange offers (consumer sales promotion), and extra incentives for sellers on the platform (trade promotion). The advertising builds awareness and excitement weeks before; the sales promotion gives a strong reason to buy during the sale days. Cadbury Dairy Milk's festive packs, sold as gift boxes during Diwali with "Kuch meetha ho jaaye" style advertising, show how a container-style premium pack and an emotional appeal can work together.
+>
+> *Example (hypothetical):* A Nashik air-cooler maker sets a DAGMAR goal of raising brand awareness in north Maharashtra from 15% to 30% by May. It uses the objective-and-task method, schedules regional TV and radio ads heavily in March-April (seasonal scheduling), offers dealers a display contest and push money, and gives buyers a free stabiliser (premium). It pretests two ad versions by direct rating and later checks recall and dealer sales by territory.
+
+> **मराठीत समजून घ्या:** फ्लिपकार्टचा सणासुदीचा मोठा सेल हे जाहिरात आणि विक्री संवर्धन एकत्र वापरण्याचे उत्तम उदाहरण आहे: आधी टीव्ही-मोबाईलवर जाहिरात करून उत्सुकता वाढवली जाते, आणि सेलच्या दिवशी सवलत, कॅशबॅक व जुनी वस्तू बदलण्याची योजना खरेदीला भाग पाडते. नाशिकच्या कूलर कंपनीनेही उन्हाळ्यापूर्वी जाहिरात, दुकानदारांसाठी स्पर्धा आणि ग्राहकांसाठी मोफत स्टॅबिलायझर दिले तर विक्री वाढेल.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Steps in planning a sales promotion programme (short note) | Dec 2021 Q4(c) |
+| Objectives of sales promotion; consumer promotions for a soap maker | Jun 2022 Q1(b) |
+| Measuring advertising effectiveness (short note) | Jun 2022 Q4(c) |
+| Types of advertising (short note) | Jun 2024 Q4(c) |
+| Objectives of sales promotion and steps in planning a sales promotion programme | Dec 2024 Q3(a) |
+| Measuring communication effectiveness (short note) | Dec 2024 Q4(c) |
+| Lifeline case: pricing, promotion and distribution mix | Dec 2024 Q5(a) |
+| Pigeon case: advertising strategy on TV and business magazines | Dec 2023 Q5(i) |
+| Measuring advertising effectiveness (short note) | Jun 2026 Q4(e) |
+| Prakriti Spices case: how to set the IMC budget | Jun 2026 Q5(b) |
+
+Solved answer: see MMPC-006-Solved-December-2024.md Q3(a), Q4(c) and Q5(a)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q4(c)  
+Solved answer: see MMPC-006-Solved-December-2023.md Q5  
+Solved answer: see MMPC-006-Solved-June-2026.md Q4(e) and Q5(b)  
+(No solved file exists for Dec 2021 and Jun 2022.)
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Advertising = paid, non-personal, identified sponsor; types: industrial/consumer, product/corporate, primary/selective, direct/indirect, manufacturer/co-operative/retail.
+2. Budget methods: percentage of sales, fixed sum per unit, affordable funds, competitive parity, objective and task (most scientific); objectives via DAGMAR (Colley).
+3. Copy = headline, illustration, body, signature; styles of Ogilvy, Bernbach, Reeves (USP), Burnett; Maloney's 12 appeals; media by reach, frequency, GRP, milline, CPM.
+4. Effectiveness: pretest (direct rating, portfolio, laboratory), post-test (Starch recognition, Gallup-Robinson recall), sales tests (coupons, enquiries, test areas).
+5. Sales promotion = short-term incentives to consumers, trade and sales force; immediate vs delayed; eight planning steps from goals to evaluation; push plus pull for synergy.
+
+
+## Unit 11 — Personal Selling and Managing Sales Personnel (वैयक्तिक विक्री व विक्री कर्मचाऱ्यांचे व्यवस्थापन)
+
+```markmap
+# Personal Selling (वैयक्तिक विक्री)
+## Role (भूमिका)
+### Flexible, two-way (लवचिक, दुतर्फी संवाद)
+### Industrial vs consumer goods (औद्योगिक व ग्राहक वस्तू)
+### Four tasks (चार कामे)
+## Seven selling jobs - McMurry (विक्रीच्या नोकऱ्यांचे सात प्रकार)
+### Delivery, inside and outside order-taker (माल पोहोचवणारा, ऑर्डर घेणारा)
+### Missionary, sales engineer (प्रचारक, तांत्रिक विक्रेता)
+### Tangible, intangible seller (मूर्त व अमूर्त वस्तूंचा विक्रेता)
+## Selling process - 8 steps (विक्री प्रक्रिया)
+### Preparation, prospecting, pre-approach (तयारी, ग्राहक शोध, भेटीपूर्व माहिती)
+### Approach, presentation - AIDA (पहिली भेट, सादरीकरण)
+### Objections, closing, follow-up (शंका-निरसन, विक्री पक्की, पाठपुरावा)
+## Selling vs managing (विक्री करणे व व्यवस्थापन करणे)
+### AMA definition (व्याख्या)
+## Recruitment and selection (भरती व निवड)
+### Job analysis, man specification (कामाचे विश्लेषण, आवश्यक गुण)
+### Sources, interview, references (स्रोत, मुलाखत, चौकशी)
+## Training (प्रशिक्षण)
+### Induction, field, refresher (प्रारंभिक, प्रत्यक्ष क्षेत्रात, उजळणी)
+### Telling, showing, discussion (सांगणे, दाखवणे, चर्चा)
+## Motivation (प्रेरणा)
+### Six pay plans (मोबदल्याच्या सहा पद्धती)
+### Psychic wages (मानसिक समाधान)
+## Control (नियंत्रण)
+### Salesmen's reports (विक्रेत्यांचे अहवाल)
+### Territory allocation (विक्री क्षेत्राचे वाटप)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Advertising talks to thousands of people at once, but it cannot answer a question or see a customer's face. **Personal selling (वैयक्तिक विक्री)** fills this gap. Here a salesperson talks face to face with a buyer, explains the product, clears doubts and asks for the order. It is one of the oldest and most reliable methods of promotion, though also the most costly per customer. This unit has two halves. The first half is about the selling job itself: its role, the seven types of selling jobs and the eight steps of a sale. The second half is about the **sales manager (विक्री व्यवस्थापक)**, who does not sell so much as build and run a team: he recruits, trains, motivates and controls the salespeople. Rising competition and smarter buyers make both halves more important every year.
+
+> **मराठीत समजून घ्या:** जाहिरात म्हणजे लाउडस्पीकरवरून सगळ्यांशी एकदम बोलणे; वैयक्तिक विक्री म्हणजे ग्राहकासमोर बसून त्याच्या प्रश्नांना उत्तर देणे. विमा प्रतिनिधी घरी येऊन तुमच्या कुटुंबाच्या गरजेनुसार योजना समजावतो, हीच वैयक्तिक विक्री. हा मार्ग महाग आहे, पण सर्वात खात्रीचा आहे. या घटकाचा पहिला भाग विक्रेत्याचे काम सांगतो आणि दुसरा भाग विक्रेत्यांच्या संघाचे व्यवस्थापन कसे करायचे ते सांगतो.
+
+### 2. Nature and role of personal selling (वैयक्तिक विक्रीचे स्वरूप व भूमिका)
+
+Personal selling is person-to-person selling. Because the salesperson meets the buyer directly, he can change his talk to suit each buyer. This is its first big advantage, **flexibility (लवचिकता)**. A shopkeeper and a factory buyer need different arguments, and a good salesperson changes his words on the spot. The second advantage is **two-way communication (दुतर्फी संवाद)**. The buyer can ask, object and react, and the salesperson gets instant feedback. These two advantages make personal selling the most result-oriented promotion tool.
+
+*Role depends on the product and the channel.* The importance of personal selling is not the same in every firm. In industrial goods, such as machines, chemicals or power equipment, it is very important. Here the salesperson helps the buyer decide the product specifications, arranges installation and commissioning (machine चालू करून देणे), solves technical problems and gives after-sales service. In consumer goods, such as soap or biscuits, the company salesperson usually meets only dealers, distributors and stockists. His work is to take regular orders, keep supplies flowing, advise dealers on display and push stock movement. A firm that sells door to door with its own sales force depends on personal selling far more than a firm that sells through big stockists or a sole selling agent.
+
+*Four basic tasks.* Whatever the company, the selling function has to perform four tasks:
+
+1. *Sales generation.* Finding buyers and getting orders is the core task.
+2. *Feedback and market information.* The salesperson is the company's eyes and ears in the market. He reports on customer needs, complaints and competitor moves.
+3. *Customer service.* This covers delivery of goods, warranty work, and timely repair and spare parts.
+4. *Sales support.* He monitors distribution, collects payments (credit collection, उधारी वसुली), improves company-dealer relations and runs promotional schemes in the market.
+
+How complex each task is will differ from firm to firm, even within these four heads.
+
+> **मराठीत समजून घ्या:** ट्रॅक्टर किंवा कारखान्याचे यंत्र विकणारा विक्रेता यंत्र बसवून देतो, चालवून दाखवतो आणि नंतर दुरुस्तीही पाहतो; इथे वैयक्तिक विक्री फार महत्त्वाची आहे. साबण कंपनीचा विक्रेता मात्र फक्त दुकानदार आणि वितरकाला भेटतो, ऑर्डर घेतो आणि माल नीट मांडायला सांगतो. कोणत्याही कंपनीत विक्रेत्याची चार कामे असतात: विक्री मिळवणे, बाजारातील माहिती आणणे, ग्राहकसेवा देणे आणि वसुली व योजना राबवणे.
+
+### 3. Types of selling jobs (विक्रीच्या नोकऱ्यांचे प्रकार)
+
+All salespeople aim to make a sale, but selling situations differ. They differ because of the nature of the goods, the distribution system, the nature of demand and the firm's sales strategy. So each situation needs different abilities. Robert N. McMurry, in *The Mystique of Super-salesmanship*, arranged sales jobs into seven types according to the **degree of creativity (सर्जनशीलतेचे प्रमाण)** they need. The list moves from the least creative to the most creative job.
+
+```mermaid
+flowchart TD
+    A["Seven selling jobs - McMurry<br/>विक्रीच्या नोकऱ्यांचे सात प्रकार"] --> B["1 Merchandise deliverer<br/>माल पोहोचवणारा"]
+    A --> C["2 Inside order-taker<br/>दुकानातील विक्रेता"]
+    A --> D["3 Outside order-taker<br/>दुकानदारांकडून ऑर्डर घेणारा"]
+    A --> E["4 Missionary salesperson<br/>मागणी निर्माण करणारा प्रचारक"]
+    A --> F["5 Sales engineer<br/>तांत्रिक विक्रेता"]
+    A --> G["6 Tangible product seller<br/>मूर्त वस्तू विक्रेता"]
+    A --> H["7 Intangible product seller<br/>सेवा विक्रेता - सर्वाधिक सर्जनशील"]
+```
+*Figure: McMurry's seven selling jobs, from least to most creative (draw this in the exam)*
+
+1. *Merchandise deliverer.* His main job is to deliver goods against routine orders, like a milk or bread delivery person. Very little persuasion is needed.
+2. *Inside order-taker.* He works inside a shop, such as a salesperson at a Bata or Croma counter. He serves the customer's request and may suggest a suitable item. He is commonly called a retail salesman.
+3. *Outside order-taker.* He visits resellers (दुकानदार) and takes their orders, as an FMCG company's salesman does on his beat route. He rarely uses hard selling.
+4. *Missionary salesperson.* His main job is to educate, give product details, build goodwill and create **primary demand (मूळ मागणी)**. Strictly, he does not take orders. The classic Indian example is the medical representative of a pharmaceutical company such as Cipla or Sun Pharma, who explains new medicines to doctors. The doctor prescribes, and the patient buys from the chemist.
+5. *Sales engineer.* He is a technical consultant to the client and may help design a product or a production system. Engineers who sell industrial equipment, for example for firms like Thermax or Siemens India, play this role. He is also called a technical salesperson.
+6. *Tangible product seller.* He sells physical products such as furniture, appliances or cars. A car dealership salesperson for Maruti Suzuki or Tata Motors is an example. He must persuade and convince.
+7. *Intangible product seller.* He sells services such as insurance, banking, education, advertising or telecom. The benefit cannot be shown on the spot, so this job needs the greatest creativity. An LIC agent selling a life policy must make the buyer "see" a future benefit.
+
+Job titles change from company to company, but these roles still exist.
+
+#### Defining the salesperson's job (विक्रेत्याच्या कामाची स्पष्ट व्याख्या)
+
+McMurry's list is only general. Each company must spell out clearly what it expects from its salespeople. It should say how much time should go to new accounts versus existing accounts, large versus small accounts, bulk versus small orders, single products versus the full line, and old versus new products. If this is not defined, salespeople spend time unevenly. For example, a salesman may chase only easy, old customers and never open new ones. This lowers the **productivity (उत्पादकता)** of the sales force. A clear, focused and specific job definition works like a compass that keeps him on the right path.
+
+> **मराठीत समजून घ्या:** सकाळी दूध घेऊन येणारा माणूस, दुकानातील काउंटरवरचा विक्रेता, दुकानदारांकडून ऑर्डर घेणारा प्रतिनिधी, डॉक्टरांना नवी औषधे समजावणारा औषध कंपनीचा प्रतिनिधी, कारखान्याला यंत्र सुचवणारा अभियंता, कार विकणारा आणि विमा विकणारा, हे सात प्रकार. विम्यासारखी सेवा डोळ्यांना दिसत नाही, म्हणून ती विकायला सर्वात जास्त कल्पकता लागते. कंपनीने विक्रेत्याला नवे ग्राहक किती, जुने किती, हेही स्पष्ट सांगायला हवे.
+
+### 4. The selling process (विक्री प्रक्रिया)
+
+The **selling process (विक्री प्रक्रिया)** is the series of steps a salesperson follows to complete a sale. The steps apply to most situations; only the weight given to each step changes. The book's figure is adapted from Gaedeke and Tootelian (1983), with a "preparation" step added, giving eight steps.
+
+```mermaid
+flowchart TD
+    A["1 Preparation<br/>तयारी"] --> B["2 Prospecting and qualifying<br/>संभाव्य ग्राहकांचा शोध"]
+    B --> C["3 Pre-approach<br/>भेटीपूर्व माहिती"]
+    C --> D["4 Approach<br/>पहिली भेट"]
+    D --> E["5 Sales presentation - AIDA<br/>सादरीकरण"]
+    E --> F["6 Handling objections<br/>शंकांचे निरसन"]
+    F --> G["7 Closing the sale<br/>विक्री पक्की करणे"]
+    G --> H["8 Post-sale follow-up<br/>विक्रीनंतरचा पाठपुरावा"]
+```
+*Figure: Eight steps in the selling process (draw this in the exam)*
+
+#### Step 1: Preparation (तयारी)
+
+Before he starts selling, the salesperson must invest time to learn four things. He must know his product, know his customers (their types, buying motives and buying process), know his competitors, and know his own company's philosophy, policies and product range. In short, he must master the basics of selling. A salesperson who cannot answer "How is this better than the rival brand?" loses the sale in the first minute.
+
+#### Step 2: Prospecting and qualifying (संभाव्य ग्राहकांचा शोध व छाननी)
+
+**Prospecting** means finding and listing possible buyers. A *lead* is just a name; a *prospect* is a lead who both needs the product and can afford it. The book lists eleven sources of prospects: more buying by existing customers, recommendations of existing customers, winning back lost customers, attracting rivals' customers, enquiries from advertisements, newspaper announcements, public records, directories, other salesmen, references from friends and business contacts, and **cold canvassing (ओळख नसताना घरोघरी जाऊन विक्री)**.
+
+The located names must then be *qualified* on three questions. Do they want the product, and how strongly? Do they have enough purchasing power? Who has the authority to buy and spend? This filtering is called separating **prospects from suspects (खरे संभाव्य ग्राहक व केवळ शक्यता असलेले)**. The book calls the ability to prospect the most essential ability of a successful salesperson. He keeps removing names already tapped, updates his list and keeps searching for new ones.
+
+#### Step 3: Pre-approach (भेटीपूर्व माहिती गोळा करणे)
+
+Before meeting a prospect, the salesperson collects details: what products the prospect now uses, his scale of operation, product range, buying size and frequency, budget and buying process. Sources include annual reports, other salespersons, other suppliers to the prospect, census of manufacturers, trade journals, newspapers and market intelligence. With this information he ranks prospects into A, B and C classes by how urgently they need attention. This step gives him **customer orientation (ग्राहककेंद्रित दृष्टी)**.
+
+#### Step 4: Approach (पहिली भेट)
+
+"First impressions count," so the approach must be planned. It has two parts. First, meet the customer in a positive frame of mind: use a referral from someone the prospect trusts, take a prior appointment, or use a "door opener" such as a small gift or useful information. Second, make an impact: be ready with the key benefit to stress, samples, or new literature to hand over.
+
+#### Step 5: Sales presentation (सादरीकरण)
+
+The salesperson now matches the product to the customer's needs or problems. The presentation usually follows the **AIDA (लक्ष, रस, इच्छा, कृती)** model: Attention, Interest, Desire, Action. A key benefit, a problem-solving offer or an unusual act gains attention. Then he shows that he understands the prospect's problem and gives evidence: a demonstration, models, exhibits, facts, success stories and testimonials. The aim is to build credibility and confidence in the company, its products and its service.
+
+Presentations range from a **canned presentation (आधीच तयार केलेले, ठरावीक सादरीकरण)** to a fully free-style talk, with a mix of both in between. Each suits some situation. But since salesmanship is also showmanship, the buyer must take an active part. The salesperson may review the buyer's problem jointly with him, or help him imagine the benefits of owning the product.
+
+#### Step 6: Handling objections (शंका व आक्षेपांचे निरसन)
+
+Towards the end of the presentation, prospects raise doubts: "price is high", "I need time to think", "I am happy with my present supplier", or "I doubt your quality claims". Objections are not bad news. They show that the buyer is thinking seriously, so they should be welcomed and answered with confidence. A skilled salesperson can "read the mind" of the buyer and answer some objections before they are raised.
+
+The two golden rules are: welcome the objection and respect the prospect, and never argue with him. Even half-baked or trivial objections must be handled tactfully. Only when really necessary should he ask the prospect to explain his problem further, and always politely. While discussing, he should keep recalling the benefits already agreed and lead the buyer towards a favourable decision. Handling objections also sharpens the salesperson's own skill.
+
+#### Step 7: Closing the sale (विक्री पक्की करणे)
+
+**Closing** is the moment when the salesperson asks for the order. In every presentation there is a critical point to ask. While meeting objections, he should narrow the choices, sum up the benefits of buying and the loss of not buying, and if needed use the appeal of buying "now". He must catch **buying signals (खरेदीची तयारी दाखवणारे संकेत)** and act fast. Signals include moving closer to the product, reading the instructions or testimonials, asking for another demonstration, checking warranty terms, or hesitating about affordability. The book adds: do not be afraid of rejection; make a conscious effort to close.
+
+#### Step 8: Post-sale follow-up (विक्रीनंतरचा पाठपुरावा)
+
+The process does not end with writing the order. The salesperson checks that the order was delivered on time, that the product is installed and used properly, and re-explains use, handling and storage if needed. He also reassures the customer that the decision was right, which reduces after-purchase doubt. Follow-up builds goodwill and a strong buyer-seller relationship, keeps competitors out, brings repeat orders and word-of-mouth publicity, and gives useful feedback.
+
+#### When the steps are not all followed
+
+The eight steps are essential in spirit, but not every sale uses all of them. In a retail store (inside order-taker), the first three steps are usually skipped because the customer walks in himself. An expert salesperson may skip or assume some information. In a seller's market, where buyers queue up for the product, little persuasion is needed.
+
+#### Robertson and Chase findings (रॉबर्टसन व चेस यांचे निष्कर्ष)
+
+A study by Robertson and Chase found that a sale is more likely when: (1) the physical, social and personal traits of buyer and salesperson are closely matched; (2) the buyer sees the salesperson as believable and trustworthy; (3) the buyer is more easily persuaded; and (4) the salesperson makes buyers see themselves in a favourable light.
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Lead | A name that might become a buyer | संभाव्य ग्राहकाचे नाव |
+| Prospect | A lead who needs the product and can pay for it | खरा संभाव्य ग्राहक |
+| Cold canvassing | Visiting door to door without prior contact | घरोघरी जाऊन थेट विक्री |
+| Canned presentation | A fixed, pre-written sales talk | ठरावीक तयार सादरीकरण |
+| Buying signal | A sign that the buyer is ready to buy | खरेदीच्या तयारीचा संकेत |
+| Missionary salesperson | Builds demand but does not take orders | मागणी निर्माण करणारा प्रचारक |
+| Sales quota | Sales target fixed for a person or unit | विक्रीचे ठरवलेले लक्ष्य |
+| Sales territory | Area given to one salesman | विक्रेत्याचे विक्री क्षेत्र |
+
+> **मराठीत समजून घ्या:** शेतकऱ्यांना पंप विकणाऱ्या विक्रेत्याचा विचार करा. आधी तो पंपाची पूर्ण माहिती घेतो (तयारी). मग विहीर असलेल्या आणि पैसे भरू शकणाऱ्या शेतकऱ्यांची यादी करतो (ग्राहक शोध). कोणाची किती जमीन आहे हे आधी जाणून घेतो (भेटीपूर्व माहिती). ओळखीच्या माणसाबरोबर भेटायला जातो (पहिली भेट). शेतात पंप चालवून दाखवतो (सादरीकरण). "वीजबिल जास्त येईल का?" या शंकेला शांतपणे उत्तर देतो, वाद घालत नाही. शेतकरी हमीपत्र वाचू लागला की ऑर्डर मागतो, आणि नंतर पंप नीट चालतो का ते पाहायला परत जातो.
+
+### 5. Selling and sales management (विक्री करणे व विक्री व्यवस्थापन)
+
+Salesmen sell either directly to users (as industrial salesmen do) or to retailers, persuading shopkeepers to stock the goods. Either way, their effort adds to the company's turnover. Advertising and selling are linked: advertising usually works before the sale and brings the customer to the shop, and the salesman then completes the exchange and gives satisfaction, sometimes with after-sales service. The book lists the salesman's stages as prospecting, pre-approach, approach, answering objections and closing, giving services (technical help, credit, faster delivery) and collecting information for the company.
+
+*Selling versus managing.* People often assume that a good salesman will make a good sales manager. This is not always true. A good salesman loves the "doing" part of the job. When he becomes a supervisor and then a manager, his job shifts to "managing", which is **getting things done through people (इतरांकडून काम करून घेणे)**. Managing means planning and goal setting, organising, motivating and controlling the team. Many sales managers still sell to key accounts, but their main job has changed.
+
+| Basis | Selling (विक्री करणे) | Sales management (विक्री व्यवस्थापन) |
+|---|---|---|
+| Done by | Salesman | Sales supervisor or manager |
+| Focus | Own customers and orders | The whole sales team |
+| Nature of work | Doing | Getting things done through people |
+| Main activities | Prospecting to follow-up | Selecting, training, motivating, controlling |
+| Success measured by | Own sales | Team's sales and productivity |
+
+*Sales manager versus marketing manager.* The two titles are often used as if they mean the same thing. A marketing manager looks after all four Ps. The sales manager's area is narrower: it lies within one P, promotion, and specifically personal selling.
+
+*AMA definition.* The American Marketing Association defines **sales management (विक्री व्यवस्थापन)** as the planning, direction and control of the personal selling activities of a business unit, including recruiting, selecting, training, equipping, assigning, routing, supervising, paying and motivating the sales force. From this, the book draws four functions of the sales manager: selection, training, motivation and control of the sales force.
+
+```mermaid
+flowchart TD
+    A["Sales manager<br/>विक्री व्यवस्थापक"] --> B["Select<br/>निवड"]
+    A --> C["Train<br/>प्रशिक्षण"]
+    A --> D["Motivate<br/>प्रेरणा"]
+    A --> E["Control<br/>नियंत्रण"]
+```
+*Figure: Four functions of the sales manager (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** उत्तम फलंदाज नेहमीच उत्तम कर्णधार होतो असे नाही. फलंदाजाला स्वतः धावा काढायच्या असतात, कर्णधाराला संपूर्ण संघाकडून चांगला खेळ करून घ्यायचा असतो. तसेच विक्रेता स्वतः विकतो, पण विक्री व्यवस्थापक योग्य माणसे निवडतो, त्यांना शिकवतो, उत्साह वाढवतो आणि कामावर लक्ष ठेवतो. विपणन व्यवस्थापकाचे क्षेत्र मोठे (चारही P), तर विक्री व्यवस्थापकाचे क्षेत्र फक्त वैयक्तिक विक्रीपुरते.
+
+### 6. Recruitment and selection of salesmen (विक्रेत्यांची भरती व निवड)
+
+The sales manager's job is to lead the sales force, but without the right people he cannot get results. So his first function is choosing the right salesmen. A salesman is the face of the company: to the customer, *he is the company*. His dress, manners and speech create the firm's image. Proper selection also brings job satisfaction, better employer-employee relations, lower **turnover (कर्मचारी सोडून जाण्याचे प्रमाण)**, a more effective sales force and good customer relations.
+
+```mermaid
+flowchart TD
+    A["Job analysis and job description<br/>कामाचे विश्लेषण"] --> B["Man specification<br/>आवश्यक व्यक्तिगुण"]
+    B --> C["Application blank<br/>अर्जाचा नमुना"]
+    C --> D["Sources of recruits<br/>भरतीचे स्रोत"]
+    D --> E["Screening and interview<br/>छाननी व मुलाखत"]
+    E --> F["Tests, references, medical<br/>चाचण्या, चौकशी, वैद्यकीय तपासणी"]
+    F --> G["Final decision<br/>अंतिम निर्णय"]
+```
+*Figure: Steps in the selection of salesmen (draw this in the exam)*
+
+#### Step 1: Job analysis, job description and man specification
+
+Many firms only say "we need salesmen". That is too vague. First the job must be analysed. **Job analysis (कामाचे विश्लेषण)** shows the difficulties of the job (selling costly products is harder), the basic duties and responsibilities, the working conditions, and the personal traits needed. The **job description (कामाचे वर्णन)** writes down what the salesman will do. The **man specification (पदासाठी आवश्यक व्यक्तिगुण)** then lists the qualities of the person who can do that job well.
+
+These qualities may be general, specific or technical. Technical qualities should be demanded only if the job needs them. Otherwise the firm pays a higher salary for a technical person who may not even sell well.
+
+*General qualities of a good salesman* (from research quoted in the book):
+
+1. *Honesty and reliability.* He handles goods and cash, so he must be trustworthy, punctual and dependable for the company, customers and colleagues.
+2. *Self-starter.* A travelling salesman works alone, so he must work without constant supervision.
+3. *Orderliness.* Neat, pleasing appearance and well-kept samples and equipment.
+4. *Friendliness.* Perhaps the most important quality; a person who cannot get along with people cannot sell.
+5. *Self-control.* He must handle difficult customers without losing his temper.
+6. *Good handwriting.* He writes orders and reports, so they must be legible. (Today, the same idea means accurate entries in the sales app.)
+
+Others add courtesy, hard work, initiative, judgement, persuasiveness and resourcefulness.
+
+#### Step 2: Application blank (अर्जाचा नमुना)
+
+From the man specification, the firm drafts an application form with questions whose answers reveal whether the applicant has the needed qualities.
+
+#### Step 3: Sources of recruitment (भरतीचे स्रोत)
+
+*Internal sources* are the company's own staff, and recommendations from existing salesmen or customers. *External sources* are advertisements, employment exchanges, educational institutions, competitors' staff and placement agencies. Advertisement is the most common source. It should be detailed enough to avoid a flood of unsuitable applications. The book notes that in India, even when an advert says "Chartered Accountants only", B.Com graduates also apply; so without clear requirements, the number of wrong applicants would be even larger.
+
+#### Step 4: Screening and interview (छाननी व मुलाखत)
+
+Applications that are clearly unsuitable are weeded out. Then comes the **personal interview (प्रत्यक्ष मुलाखत)**, which may be one or several rounds. Its great advantage is that the manager sees the person, his manner and expressions, and can test the required qualities through well-chosen questions.
+
+#### Step 5: Tests, references and medical check
+
+Some firms use psychological and personality tests. But it is hard to design a test that predicts a good salesman accurately, so the book gives them limited weight. **Reference checks (पूर्वीच्या कामाची व चारित्र्याची चौकशी)** on character, education and past jobs are important and should not be skipped. A medical test is needed only when the job demands it, for example a colour-blindness test for someone selling paints or fabrics, or a health check for a job with constant travel.
+
+#### Step 6: Final decision (अंतिम निर्णय)
+
+All the evidence is reviewed. Is he a willing worker? Is he a "rolling stone" who changes jobs often? If he has had several jobs, is the trend progressive, with each job better than the last? Only then is the final decision taken.
+
+> **मराठीत समजून घ्या:** विक्रेता म्हणजे कंपनीचा चेहरा; ग्राहक त्याच्याच वागण्यावरून कंपनीबद्दल मत बनवतो. म्हणून आधी कामाचे स्वरूप ठरवा, मग त्यासाठी कोणते गुण हवेत ते लिहा. प्रामाणिकपणा, स्वतःहून काम करण्याची वृत्ती, नीटनेटकेपणा, मनमिळाऊ स्वभाव आणि संयम हे मुख्य गुण. जाहिरातीत पात्रता स्पष्ट लिहा, मुलाखत घ्या, आधीच्या मालकाकडे चौकशी करा. सारख्या नोकऱ्या बदलणाऱ्या माणसाबाबत सावध राहा.
+
+### 7. Training of sales personnel (विक्री कर्मचाऱ्यांचे प्रशिक्षण)
+
+The old belief that "salesmen are born, not made" is no longer accepted. Research shows that people can be trained to sell well. Compared with an untrained salesman, a trained one makes a more enthusiastic presentation, closes orders better, has greater product knowledge, gives better service, organises his territory better, answers objections better, gets more customer interviews and keeps track of competitors.
+
+*Objectives (what knowledge to give).*
+
+1. *Company knowledge.* Its background and history, so he sees where he fits in the organisation.
+2. *Product knowledge.* Especially the **selling points (उत्पादनाचे विक्रीयोग्य फायदे)** he can stress to close a sale.
+3. *Customer knowledge.* Types of customers and how to handle each.
+4. *Procedures.* How to book orders, which forms to fill and which reports to send.
+5. *Salesmanship.* The art of persuasion, which the book calls the most important part.
+
+*Three types of training (when and where).*
+
+- **Induction or break-in training (प्रारंभिक प्रशिक्षण)** gives the new recruit the basic knowledge listed above.
+- **Field coaching (प्रत्यक्ष क्षेत्रातील मार्गदर्शन)** puts him under a senior salesman who is also a good trainer, on real customer visits.
+- **Refresher or motivational training (उजळणी व प्रेरणादायी प्रशिक्षण)** is given from time to time at sales conferences so he stays updated and motivated.
+
+*Three training methods (how).*
+
+| Method | How it works | Merit | Limit |
+|---|---|---|---|
+| Telling (सांगणे) | Lectures | Passes information quickly | Can be boring; trainee feels like a schoolboy |
+| Showing (करून दाखवणे) | Trainer demonstrates, e.g. sells to a real customer while trainee watches; role play | Very effective | Takes time |
+| Discussion (चर्चा) | Trainee asks questions; case studies | Clears doubts, active learning | Slower |
+
+*New trends.* Products are becoming highly technical, so salesmen need sound technical knowledge to sell and to serve. Many firms now use **online training (ऑनलाइन प्रशिक्षण)**, which is interactive and flexible for both firm and employee. For example, companies run mobile learning modules and video product demos for field staff spread across India.
+
+> **मराठीत समजून घ्या:** पोहणे पुस्तकातून शिकता येत नाही, पाण्यात उतरावे लागते. नव्या विक्रेत्याला आधी कंपनी, उत्पादन, ग्राहक आणि कागदपत्रांची माहिती दिली जाते (प्रारंभिक प्रशिक्षण). मग तो अनुभवी विक्रेत्याबरोबर दुकानांत फिरतो (प्रत्यक्ष मार्गदर्शन). वर्षातून एक-दोनदा बैठकीत उजळणी होते. शिकवण्याच्या तीन पद्धती: व्याख्यान, करून दाखवणे आणि चर्चा. करून दाखवणे सर्वात परिणामकारक.
+
+### 8. Motivating the sales personnel (विक्री कर्मचाऱ्यांना प्रेरणा)
+
+**Motivation (प्रेरणा)** means getting the best effort from the salesman on the job. A salesman who loves selling is partly self-motivated, but motivation also depends on the organisation and the environment. Historically, firms first used fear of punishment, then money, and finally "hope of reward" together with psychological incentives replaced "fear of the sack". **Incentives (प्रोत्साहने)** are factors that push a person in a positive direction. They are of two kinds: financial and non-financial (psychic).
+
+#### Financial incentives: six methods of paying salesmen (मोबदल्याच्या पद्धती)
+
+1. *Straight salary.* Fixed pay regardless of results.
+2. *Straight commission.* Pay is only a percentage of sales.
+3. *Salary plus commission.* A fixed base plus commission on sales.
+4. *Salary plus commission above a set amount.* Commission only on sales beyond a target.
+5. *Salary plus commission at different rates* for different sales levels or product types.
+6. *Salary plus a share in profits.*
+
+*Straight salary* gives security, and some firms argue that a well-chosen, well-trained salesman with a fair salary and annual increments is motivated enough. The opposite view is that it makes salesmen **complacent (आत्मसंतुष्ट, ढिले)**. *Straight commission* links pay directly to sales and motivates more. But in a bad season, through no fault of his own, the salesman may not earn enough to support his family. So the third method, **salary plus commission (ठराविक पगार अधिक विक्रीवरील दलाली)**, is the most popular. The salary covers basic needs; commission rewards extra effort. Motivation is thus built into the pay system.
+
+*A good compensation plan should be:* simple, so the salesman understands it; personal, so it motivates that particular person; moderate, so targets are within reach (if he feels he cannot earn commission, he stops trying); and a continuous incentive.
+
+> *Example (hypothetical):* Ravi earns a basic salary of ₹20,000 a month plus 2% commission on sales above ₹5,00,000 (method 4). In March he sells ₹8,00,000.
+
+| Step | Working | Amount (₹) |
+|---|---|---|
+| Sales above target | 8,00,000 − 5,00,000 | 3,00,000 |
+| Commission | 2% × 3,00,000 | 6,000 |
+| Total pay | 20,000 + 6,000 | 26,000 |
+
+If he sells only ₹4,50,000, he still gets ₹20,000. The salary protects him; the commission pulls him to sell more.
+
+#### Non-financial incentives: psychic wages (मानसिक समाधान देणारा मोबदला)
+
+Human needs are not only physical. People need to belong, to be respected, and to grow (self-actualisation). The supervisor can satisfy these needs through **psychic wages (पैशाशिवाय मिळणारे मानसिक समाधान)**. The book gives seven ways:
+
+1. *Make him like you* and want to work for you.
+2. *Praise when praise is due.* "Praise in public, scold in private." Empty flattery is soon caught.
+3. *Respect his ego.* Never belittle him, especially in front of others.
+4. *Allow participation.* Consult him on decisions that affect him, for example before fixing his sales **quota (विक्री लक्ष्य)**.
+5. *Set a good example.* Perhaps the most important; juniors copy the boss.
+6. *Give emotional security.* Show him he works for a good company, a good boss and a good product.
+7. *Show him how he benefits*, not only how the company benefits.
+
+In short: tell him what is expected, tell him what the company gives him, use the "carrot", and above all set a good example.
+
+> **मराठीत समजून घ्या:** फक्त पगार दिला तर काही विक्रेते आरामात बसतात, आणि फक्त दलाली दिली तर मंदीत घर चालवणे कठीण होते. म्हणून "ठराविक पगार + दलाली" ही पद्धत सर्वात लोकप्रिय आहे. पण पैसा सगळे नसतो. सगळ्यांसमोर कौतुक, चूक झाल्यास एकट्यात समज, लक्ष्य ठरवताना त्याचे मत घेणे आणि वरिष्ठांनी स्वतः चांगले उदाहरण घालून देणे, यामुळेही माणूस मनापासून काम करतो.
+
+### 9. Controlling the sales personnel (विक्री कर्मचाऱ्यांवर नियंत्रण)
+
+**Control (नियंत्रण)** checks how well the goals set at the planning stage have been met. If salesmen are selected and trained well, little control is needed, but some evaluation is always required. The best method is personal contact, which works for a supervisor and the salesmen directly under him. As the firm grows, correspondence helps cover distance. But the most popular tool is the **salesmen's report (विक्रेत्याचा अहवाल)**.
+
+#### Salesmen's reports (विक्रेत्यांचे अहवाल)
+
+Salesmen dislike paperwork, so reports must be designed carefully:
+
+1. Keep them brief.
+2. Use a printed form where a tick mark answers most questions.
+3. Arrange information so head office can summarise and use it; do not ask for data that will never be used.
+4. Give the salesman a copy for his records.
+
+*Common types of reports:* expense account report; daily call report (details of each visit); report on prospective customers (shows missionary work done); customer complaints report; demonstrations report; working plans report; and customers' inventory report. Firms tend to have too many reports; the advice is to keep as few as possible. Today, **ICT (माहिती व संप्रेषण तंत्रज्ञान)** has changed reporting: mobile sales apps record visits, orders and location in real time, so the manager and head office know the day's work instantly.
+
+#### Allocation of territories (विक्री क्षेत्राचे वाटप)
+
+A **sales territory (विक्री क्षेत्र)** is the geographical area given to one salesman. If a firm has a hundred salesmen for India, it cannot simply cut the map into a hundred equal pieces; some would get only desert or mountains with no buyers. Territories are fixed on these factors:
+
+1. Prospect density: number of likely customers in the area.
+2. Size of the area to be covered.
+3. Possible sales volume.
+4. Frequency of visits required.
+5. Intensity of selling: time needed per interview.
+6. Ease of travel and transport available.
+7. Rate at which shopkeepers buy and resell.
+8. Whether the product is easy or hard to sell.
+
+Salesmen usually want large territories. Experience shows a smaller territory is better: less travel time and deeper coverage. Intensive cultivation beats extensive cultivation.
+
+```mermaid
+flowchart TD
+    A["Control of sales force<br/>विक्री दलावर नियंत्रण"] --> B["Personal contact<br/>प्रत्यक्ष संपर्क"]
+    A --> C["Correspondence<br/>पत्रव्यवहार"]
+    A --> D["Salesmen's reports<br/>अहवाल"]
+    A --> E["Territory allocation<br/>क्षेत्र वाटप"]
+    D --> F["Brief, tick-box, usable<br/>थोडक्यात, उपयोगी"]
+    E --> G["Smaller, intensive<br/>लहान, सखोल"]
+```
+*Figure: Tools for controlling salesmen (draw this in the exam)*
+
+The book's closing message is worth writing in your conclusion: people are hard to handle, but given the right environment they manage and motivate themselves. So a good motivation system matters more than a heavy control procedure.
+
+> **मराठीत समजून घ्या:** शेतीत मोठी पण दूरदूर पसरलेली जमीन घेण्यापेक्षा लहान जमीन नीट मशागत करून जास्त पीक येते. विक्री क्षेत्राचेही तसेच आहे: लहान, ग्राहकांनी भरलेले क्षेत्र दिले की प्रवासात वेळ जात नाही. अहवाल लहान, खुणा करण्यासारखे आणि खरोखर वापरले जाणारे असावेत. आज मोबाइल ॲपवरच रोजच्या भेटी नोंदवल्या जातात. पण शेवटी कडक नियंत्रणापेक्षा चांगली प्रेरणा जास्त काम करते.
+
+### Example (उदाहरण)
+
+> *Real example, described in general terms:* Hindustan Unilever's **Project Shakti**, started in the early 2000s, trains rural women in villages as direct sellers of the company's soaps, shampoos and other products. Each woman works as a micro-entrepreneur in nearby villages that the normal distributor route cannot reach economically. The project shows several ideas of this unit together. The company chooses local women whom villagers trust (selection and the Robertson and Chase "similarity" finding). It gives them product and selling training. Their income depends on what they sell (commission-type motivation). And each one covers a small, dense territory of a few villages (intensive cultivation). In contrast, a medical representative of an Indian pharma company is a *missionary salesperson*: he meets doctors, explains new medicines and leaves samples, but the actual sale happens at the chemist's shop.
+
+> *Example (hypothetical):* Sneha, a new salesperson for a water-purifier brand in Pune, collects names of housing societies (prospecting), checks which societies have hard-water complaints and who decides purchases (qualifying and pre-approach), books a meeting with the society secretary (approach), tests the tap water in front of members (presentation), answers "Will the filter cost a lot every year?" with the yearly maintenance plan (objection), and offers a society discount if ten flats book this week (closing). A month later she visits again to check installation and asks for referrals (follow-up).
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Short note: Types of selling jobs | Jun 2024 Q4(d) |
+| Short note: Handling objections in selling | Dec 2024 Q4(d) |
+| Steps of the selling process and importance of each step, with examples | Dec 2025 Q3(b) |
+
+Solved answer: see MMPC-006-Solved-June-2024.md Q4(d)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q4(d)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q3(b)
+
+*Tip:* The selling process has been asked as a long question and two of its parts as short notes. Recruitment, training, pay plans and territory allocation have not come in the 10 papers (Dec 2021 – Jun 2026), but they are self-assessment questions in the book, so read them once.
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Personal selling = face-to-face, flexible, two-way promotion; four tasks: sales, information, service, support.
+2. McMurry's 7 jobs: deliverer, inside and outside order-taker, missionary, sales engineer, tangible and intangible seller (most creative).
+3. Selling process: preparation, prospecting, pre-approach, approach, AIDA presentation, objections, closing, follow-up.
+4. Sales manager = getting results through people: select (job analysis, man specification, interview), train (induction, field, refresher; tell, show, discuss).
+5. Motivate (salary + commission most popular; psychic wages) and control (brief reports, small intensive territories).
+
+## Unit 12 — Distribution Management (वितरण व्यवस्थापन)
+
+```markmap
+# Distribution Management (वितरण व्यवस्थापन)
+## Meaning (अर्थ)
+### Place, time, possession utility (स्थल, काल, ताबा उपयोगिता)
+### Need and objectives (गरज व उद्दिष्टे)
+## Channels (वितरण मार्ग)
+### Direct - zero level (थेट मार्ग)
+### Indirect - one, two, three level (अप्रत्यक्ष मार्ग)
+## Intermediaries (मध्यस्थ)
+### Agent vs merchant middlemen (प्रतिनिधी व व्यापारी मध्यस्थ)
+### Wholesalers - functions, types (घाऊक व्यापारी)
+### Retailers - functions, types (किरकोळ व्यापारी)
+## Choice of channel (मार्गाची निवड)
+### Product, company, competition, market (उत्पादन, कंपनी, स्पर्धा, बाजार)
+## Distribution strategies (वितरण धोरणे)
+### Intensive, selective, exclusive (सघन, निवडक, एकमेव)
+## Channel systems (वितरण व्यवस्था)
+### Vertical, horizontal, hybrid (उभी, आडवी, संमिश्र)
+## Channel conflict (वितरण साखळीतील संघर्ष)
+### Types, causes (प्रकार, कारणे)
+### Resolution (संघर्ष मिटवण्याचे मार्ग)
+## Challenges (आव्हाने)
+## Elements (घटक)
+### Supply chain, logistics, PO-invoice (पुरवठा साखळी, वाहतूक व्यवस्था)
+### Blockchain, CRM, IMS, WMS, TMS (नवी तंत्रे)
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+A product is useless to a customer if it is not available where and when he wants it. In the 4 Ps of goods and the 7 Ps of services, "Place" is common to both, which shows how central it is. **Distribution (वितरण)** is the "Place" part of the marketing mix: it moves goods from the factory, through a chain of middlemen, to the point of sale. When you send a festival gift to a relative in another city through a courier or an online order, you are using a distribution system. Firms build such systems to reach the end customer at the right place, at the right time and at the least cost. This unit explains what distribution management is, the types of channels and middlemen, how to choose a channel, the strategies and systems firms use, how to handle quarrels inside the channel, and the old and new tools of distribution.
+
+> **मराठीत समजून घ्या:** कारखान्यात कितीही चांगला साबण तयार झाला तरी तो आपल्या गावच्या दुकानात मिळाला नाही तर काही उपयोग नाही. कारखान्यापासून दुकानापर्यंत माल पोहोचवण्याच्या संपूर्ण व्यवस्थेला वितरण म्हणतात. दिवाळीत दुसऱ्या शहरातील नातेवाइकाला कुरिअरने भेट पाठवतो, तीही एक वितरण व्यवस्थाच आहे. योग्य माल, योग्य ठिकाणी, योग्य वेळी आणि कमीत कमी खर्चात पोहोचवणे हे वितरणाचे ध्येय आहे.
+
+### 2. Meaning and definition of distribution management (वितरण व्यवस्थापनाचा अर्थ व व्याख्या)
+
+Distribution creates three **utilities (उपयोगिता)** for the customer. *Place utility (स्थल उपयोगिता)*: the product is available near you, for example an ITC Classmate notebook at the stationery shop on your street. *Time utility (काल उपयोगिता)*: you can buy it when you need it, even a gel pen at 9 pm. *Possession utility (ताबा उपयोगिता)*: you pay and take it home as your own. ITC (for Classmate) and the maker of Cello pens give you all three without any effort on your part.
+
+*Definitions.* The American Marketing Association says distribution is the act of marketing and carrying products to consumers, and also describes the extent of market coverage of a product; in the 4 Ps it is called place. Mossman and Norton define it as the operation that creates time, place and form utility through the movement of goods and persons from one place to another.
+
+In simple words, **distribution management (वितरण व्यवस्थापन)** is the set of all activities that move goods and match supply with demand, so as to create time, place and possession utility. It covers two flows: finished goods from the end of the production line to the consumer, and raw materials from the supplier to the start of the production line. It is a linked series of procedures and systems that move and monitor goods from source to consumer.
+
+```mermaid
+flowchart TD
+    A["Source of raw material<br/>कच्च्या मालाचा स्रोत"] --> B["Production line<br/>उत्पादन"]
+    B --> C["Consumer<br/>ग्राहक"]
+    D["Distribution management covers both flows<br/>वितरण व्यवस्थापनाचे क्षेत्र"] -.-> A
+    D -.-> C
+```
+*Figure: Domain of distribution management (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** वितरण तीन प्रकारची सोय देते. घराजवळच्या दुकानात वही मिळते ही "स्थळाची" सोय, रात्री नऊ वाजता पेन मिळते ही "वेळेची" सोय, आणि पैसे देऊन वस्तू आपली करून घरी नेतो ही "ताब्याची" सोय. वितरण व्यवस्थापनात कच्चा माल कारखान्यापर्यंत आणणे आणि तयार माल ग्राहकापर्यंत पोहोचवणे, या दोन्ही प्रवाहांचा समावेश होतो.
+
+### 3. Need for distribution management (वितरण व्यवस्थापनाची गरज)
+
+The book's example is ITC, headquartered in Kolkata. According to the course book, its products reach about 4.3 million retail outlets in India, and its Paperboards and Specialty Papers Division works through four manufacturing units, eight regional sales offices and over sixty dealers. On the input side, ITC sources farm produce through its **e-Choupal (गावपातळीवरील इंटरनेट केंद्रांचे जाळे)** network. Such a network is a big competitive strength.
+
+*Functions of a good distribution system for the company:*
+
+1. It helps track growth and decline in demand for each product, region by region.
+2. It allows a joint marketing strategy with distributors and retailers, such as local sales arguments, prices and discounts suited to local conditions.
+3. It lets the firm give marketing support, sales training to dealers and after-sales service.
+
+*Objectives of distribution:*
+
+1. Get the right goods to the right place at the right time at the **least possible cost (कमीत कमी खर्च)**. This is the main objective.
+2. Use human and material resources fully, without waste.
+3. Support the growth of the organisation and the country.
+
+> **मराठीत समजून घ्या:** ज्याचे वितरण जाळे मोठे, तो बाजारात पुढे. चांगल्या वितरणामुळे कंपनीला कळते की कोणत्या भागात माल जास्त खपतो आणि कुठे खप कमी झाला. स्थानिक दुकानदारांसोबत सवलती आणि योजना ठरवता येतात. दूध संघ जसा गावागावांतून दूध गोळा करतो आणि शहरात पोहोचवतो, तसेच कंपन्यांना माल गोळा करणे आणि पोहोचवणे, दोन्ही नीट करावे लागते.
+
+### 4. Channels of distribution (वितरण मार्ग)
+
+A **channel of distribution (वितरण मार्ग / वितरण साखळी)** is the route by which a company's products reach customers. Some firms sell directly; others use wholesalers, retailers, agents or brokers. A small local sweet shop sells directly because its customers live nearby. As it grows and makes more products for distant customers, it needs "someone" in between to sell for it. That someone is an **intermediary (मध्यस्थ)**. Haldiram's grew from a local sweet shop into a large company that now uses many channels to reach customers.
+
+*Definitions.* Philip Kotler: a channel of distribution is a set of independent organisations involved in making a product or service available for use or consumption. Hill (2010): a distribution channel consists of one or more companies or individuals who take part in the flow of goods and services from the manufacturer to the final user.
+
+*Why channels help.* Imagine no channel at all. Every maker of soap, rice and toothpaste would have to deliver to every household directly. This is impossible for the maker, and a rice farmer does not have the resources to reach distant buyers. Put just one retailer in between, who stocks soap, rice and toothpaste together, and the whole system becomes simple: the customer makes one trip, and the producer reaches many more customers with less effort. This reduction in the number of transactions is the basic economic reason for middlemen.
+
+```mermaid
+flowchart TD
+    A["Producer of soap<br/>साबण उत्पादक"] --> D["Retailer<br/>किरकोळ दुकानदार"]
+    B["Producer of rice<br/>तांदूळ उत्पादक"] --> D
+    C["Producer of toothpaste<br/>टूथपेस्ट उत्पादक"] --> D
+    D --> E["Customer - one trip<br/>ग्राहक - एकाच ठिकाणी खरेदी"]
+```
+*Figure: One intermediary simplifies distribution (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** गावातल्या किराणा दुकानाचा विचार करा. तिथे साबण, तांदूळ, तेल, टूथपेस्ट सगळे मिळते. हे दुकान नसते तर प्रत्येक कंपनीला प्रत्येक घरी जावे लागले असते आणि ग्राहकाला प्रत्येक कारखान्यात. मध्यस्थ हा दोघांचे श्रम आणि खर्च वाचवणारा पूल आहे. हल्दीरामसारखे छोटे मिठाईचे दुकान मोठे झाले की त्याला अनेक मध्यस्थांची गरज लागते.
+
+### 5. Types of distribution channels (वितरण मार्गांचे प्रकार)
+
+Channels are of two broad types: direct and indirect.
+
+#### 5.1 Direct channel: zero level (थेट वितरण मार्ग)
+
+In a **direct channel (थेट मार्ग)**, the maker sells to the customer with no middleman. It is the simplest and shortest channel, also called a zero-level channel.
+
+1. *Door-to-door selling.* Small firms and start-ups often sell this way, like vendors selling papad or clothes in residential areas. It is common in semi-urban and rural areas, and also seen in big cities. Eureka Forbes became well known in India for door-to-door selling of water purifiers and vacuum cleaners.
+2. *Internet selling.* Very common today for reaching tech-savvy buyers. Interested buyers come to the firm's website or app themselves. The book's example is HealthifyMe selling salads to health-conscious people. Many Indian D2C (direct-to-consumer) brands, such as boAt or Mamaearth, sell through their own websites as well as through marketplaces.
+3. *Mail-order selling.* Products are ordered by post and delivered by mail. Goods must be durable, standardised and cheap to ship, such as books and magazines (the book's example is Reader's Digest).
+4. *Company-owned retail outlets.* The firm runs its own exclusive stores, a one-stop shop for its range. Book examples: Raymond Shop, Calico; in India also Titan's World of Titan stores and Bata stores.
+5. *Telemarketing.* Products are sold over the phone. Outbound calls are made from call centres; inbound calls come to a helpline from viewers of TV shopping shows, such as HomeShop18.
+
+*Note on the book's examples.* The book lists Nykaa and HomeShop18 as direct channels. This is true when the brand sells its *own* products on its own platform. When a platform sells other companies' brands, it is acting as a retailer, which makes it an indirect (one-level) channel for those brands.
+
+#### 5.2 Indirect channels (अप्रत्यक्ष वितरण मार्ग)
+
+In an **indirect channel (अप्रत्यक्ष मार्ग)** one or more middlemen stand between maker and customer. It is the most common channel, because a growing firm cannot reach every market itself.
+
+| Level | Chain | Typical use and example |
+|---|---|---|
+| Zero level (direct) | Manufacturer → Consumer | Door-to-door, own website, own shops |
+| One level | Manufacturer → Retailer → Consumer | Speciality goods, cars: Tata Motors and Maruti Suzuki sell through authorised dealers |
+| Two level | Manufacturer → Wholesaler → Retailer → Consumer | Most common for soap, rice, wheat, clothes |
+| Three level | Manufacturer → Agent → Wholesaler → Retailer → Consumer | Few products but a wide market, e.g. dry fruits, saffron |
+
+```mermaid
+flowchart TD
+    M["Manufacturer<br/>उत्पादक"] -->|"zero level"| C["Consumer<br/>ग्राहक"]
+    M -->|"one level"| R["Retailer<br/>किरकोळ विक्रेता"]
+    M -->|"two level"| W["Wholesaler<br/>घाऊक विक्रेता"]
+    M -->|"three level"| A["Agent<br/>प्रतिनिधी"]
+    A --> W
+    W --> R
+    R --> C
+```
+*Figure: Channel levels from zero to three (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** शेतकरी स्वतः बाजारात जाऊन भाजी विकतो, हा थेट मार्ग. कार कंपनी अधिकृत विक्रेत्यामार्फत गाडी विकते, हा एक पायरीचा मार्ग. साबण कंपनी आधी घाऊक व्यापाऱ्याला आणि तो गावातल्या दुकानदाराला माल देतो, हा दोन पायऱ्यांचा मार्ग. काश्मीरचे केशर आधी प्रतिनिधी, मग घाऊक व्यापारी आणि मग दुकानदार अशा तीन पायऱ्यांतून आपल्यापर्यंत येते. मध्यस्थ जितके जास्त, तितका मार्ग लांब.
+
+### 6. Intermediaries (मध्यस्थ)
+
+An **intermediary (मध्यस्थ)** is a person, group or firm that helps goods flow from producer to final consumer. There are two broad classes.
+
+*Agent middlemen (प्रतिनिधी मध्यस्थ).* Real-estate agents and stock brokers (including online brokers) are examples. They do not take ownership of the goods. They earn a fee or commission for bringing buyer and seller together.
+
+*Merchant middlemen (व्यापारी मध्यस्थ).* Wholesalers and retailers buy goods and resell them. They take **ownership (मालकी)**, store and distribute the goods, and bear the risk. They earn a **mark-up (खरेदी किमतीवर ठेवलेली नफ्याची भर)**. For example, a retailer buys a toothbrush at ₹20 and sells it at ₹25; the ₹5 is his mark-up for buying, storing and selling.
+
+| Basis | Agent middlemen | Merchant middlemen |
+|---|---|---|
+| Ownership of goods | No | Yes |
+| Risk of loss | Little | Bears price, spoilage and theft risk |
+| Earning | Fee or commission | Mark-up (sale price − cost) |
+| Examples | Property agent, stock broker, C and F agent | Wholesaler, retailer |
+
+#### 6.1 Wholesalers (घाऊक व्यापारी)
+
+The AMA defines a **wholesaler (घाऊक व्यापारी)** as a business that buys and resells goods to retailers, other merchants, or industrial, institutional and commercial users, but does not sell significant amounts to final consumers. Wholesalers stand between producers, manufacturers or importers on one side and retailers or industrial users on the other. They buy in large quantities and sell in smaller lots. They gather goods from many sources, store them and regroup them so that retailers can buy conveniently. They play a dual role, as buyer and as seller.
+
+*Functions of the wholesaler:*
+
+1. *Assembling.* Collects many products from different makers and keeps them ready for retailers.
+2. *Dispersion.* Supplies them to widely scattered retailers.
+3. *Warehousing.* Stores goods until retailers need them.
+4. *Transportation.* Moves goods from factories to his godown and on to shops, by own vans or hired carriers.
+5. *Financing.* Gives goods on credit to retailers based on their creditworthiness.
+6. *Risk bearing.* Bears risk of price and demand changes, spoilage and destruction in his warehouse.
+7. *Grading and packing.* Sorts goods by quality and packs them in smaller lots.
+
+*Services to manufacturers:* bulk orders, so the maker avoids many small orders; market information from close contact with retailers, which helps production planning; freedom to concentrate on production; and relief from most marketing functions.
+
+*Services to retailers:* no need to hold large stocks, since he can refill from the wholesaler as needed; credit, so his money is not locked in stock; lower prices or discounts passed on from the wholesaler's specialised, cheaper buying; protection from risks such as price falls, spoilage or theft; and information about new products.
+
+*Types of wholesalers.* Fragmented trades such as unbranded cloth or farm produce may even have several levels of wholesalers, and some specialise in one function such as warehousing. Dibb and others (2006) give two broad classes.
+
+*(i) Merchant wholesalers* take title to the goods. They may be full-service or limited-service.
+
+1. *General merchandise wholesaler.* Wide variety, little depth, such as a grocery wholesaler supplying most shops in a region. Gives full services: storage, transport and credit.
+2. *Limited-line wholesaler.* Specialises in one category, such as medicines, hardware, paint, cement or steel. May be exclusive to one firm or multi-brand. Powerful where makers are small and scattered; useful to niche makers, such as lab equipment suppliers.
+3. *Cash-and-carry wholesaler.* Retailers buy in bulk (carton loads) at low prices, pay cash and carry goods themselves. Large warehouses, little display, few staff, no credit, mainly fast-moving groceries and stationery. Classed as limited-service. In India, Metro Cash and Carry (acquired by Reliance Retail in 2023) and Walmart's Best Price stores (now run under Flipkart Wholesale) follow this model.
+4. *Truck wholesaler (truck jobber).* Carries small lots of perishable or fast items, such as bread, biscuits and snacks, in a van to small shops; the shopkeeper inspects and buys from the van. Usually small, multi-brand, often no credit; helps small shops manage stock.
+5. *Drop shipper (desk jobber).* Takes orders and arranges direct shipment from maker to buyer, but never physically handles the goods. He takes title from the time of the contract until the buyer receives the goods. Common in bulk commodities such as oil, coal and iron ore, often across continents.
+
+*(ii) Agents and brokers* give manufacturers a ready sales network and infrastructure, so the maker can expand without building his own sales force. An agent may represent one maker or several makers of complementary goods. **C and F agents (clearing and forwarding agents, माल उतरवून पुढे पाठवणारे प्रतिनिधी)** are very common in India. They receive stock from the factory in each state, store it and send it on to distributors. The book says they were used to avoid multiple sales tax regimes; after GST (2017), they remain common mainly for storage and state-wise supply.
+
+> **मराठीत समजून घ्या:** घाऊक व्यापारी म्हणजे कारखाना आणि दुकानदार यांच्यातील पूल. तो अनेक कंपन्यांचा माल एकत्र आणतो, गोदामात ठेवतो, लहान गठ्ठे करतो, दुकानदारांना उधारीवर देतो आणि भाव पडण्याचा धोका स्वतः घेतो. त्यामुळे कारखानदार उत्पादनावर लक्ष देऊ शकतो आणि दुकानदाराला मोठा साठा ठेवावा लागत नाही. मेट्रोसारख्या दुकानात व्यापारी रोख पैसे देऊन माल स्वतः घेऊन जातात; बेकरीची व्हॅन दुकानांसमोर थांबून पाव-बिस्किटे विकते, हा ट्रक घाऊक व्यापारी.
+
+#### 6.2 Retailers (किरकोळ व्यापारी)
+
+A **retailer (किरकोळ व्यापारी)** is a middleman who sells mainly to the final consumer, usually in small lots. He is the last link and the most important intermediary, because he is in direct, daily touch with consumers. Retailing began with peddlers going house to house, then small shops run by proprietors or partners, and later large stores such as department stores, cooperative stores and super bazaars. Mail-order houses serve distant buyers through catalogues, and vending machines sell standard packs at stations, airports and offices. The book notes that Mother Dairy uses milk-vending machines in India.
+
+*Functions of retailers:*
+
+1. Estimate consumer demand for the goods he deals in.
+2. Assemble goods from different wholesalers.
+3. Sell to consumers as and when they need.
+4. Move goods from the wholesaler's godown to his shop, if the wholesaler does not deliver.
+5. Store goods to keep supply uninterrupted.
+6. Grade and pack goods into consumer packs where needed.
+7. Bear the risk of loss by fire, theft or spoilage until goods are sold.
+8. Give credit to selected regular customers.
+9. Pass on information about consumer tastes to wholesalers and manufacturers.
+
+*Services to consumers:*
+
+1. Ready stock, so consumers need not store a large variety at home.
+2. Wide assortment of brands, such as soaps and toothpastes, giving choice.
+3. Display of new products, keeping buyers informed.
+4. Advice on the merits of different brands.
+5. Special facilities such as free home delivery, credit and after-sales service.
+
+*Coordination between wholesaler and retailer* lowers the total cost of distribution. The wholesaler knows what, when and how much retailers will buy, so buying is economical. He can plan storage and deliveries, selling effort falls, office work is better planned, and lower wholesale costs allow lower retail prices for consumers.
+
+> **मराठीत समजून घ्या:** कोपऱ्यावरचा किराणा दुकानदार आपल्या गल्लीतल्या लोकांची गरज ओळखतो, घाऊक बाजारातून माल आणतो, लहान पुड्या बांधतो, ओळखीच्यांना महिन्याची उधारी देतो आणि घरपोच माल पाठवतो. नवीन उत्पादन आले की ते पुढे मांडतो आणि कोणता ब्रँड चांगला ते सांगतो. ग्राहकांना काय आवडते हे तो कंपनीपर्यंत पोहोचवतो. म्हणून किरकोळ व्यापारी हा वितरण साखळीतील सर्वात महत्त्वाचा दुवा आहे.
+
+#### 6.3 Types of retailers (किरकोळ विक्रेत्यांचे प्रकार)
+
+Small-scale retailers include hawkers and peddlers moving door to door, pavement sellers at busy corners, **weekly markets (आठवडी बाजार)** common in rural India and even in cities, and fixed-shop retailers: general stores, or single-line shops for cloth, shoes, hardware, electrical goods or confectionery, which may specialise further (such as children's wear). The book then discusses large-scale formats.
+
+*a) Department stores (विभागीय भांडार).* A large store with many departments, each for a separate product line, all under one roof and one management. They offer a wide product mix: clothes, appliances, utensils, groceries. In India, Spencer's in Madras (late 19th century) and Akbarally's in Mumbai were early department stores; more came in metro cities from the mid-1990s. Shoppers Stop and Lifestyle are present-day examples. (The book's example, Big Bazaar, disappeared after Reliance Retail took over Future Retail's stores in 2022.)
+*Merits:* all goods under one roof; central location gives large turnover, so profit is possible even with small margins; bulk buying brings big discounts and freight savings; they can afford heavy advertising; they can employ expert staff.
+*Limits:* high running costs and rent due to central location; little personal attention; some departments run at a loss and heavy service raises costs, so prices are often higher; inconvenient for people living far away, though many now open suburban branches.
+
+*b) Multiple shops or chain stores (साखळी दुकाने).* Many shops in different cities or localities under one ownership and management, selling similar goods. Unlike a department store, which pulls customers to one central place, a chain goes near the customer. Manufacturers or wholesalers may run them to bypass retailers. The book's Indian classics are Bata shoes and Usha sewing machines; the book also lists 7-Eleven and Easyday.
+*Merits:* lower prices due to bulk buying; cash sales remove bad debts and simplify accounts; fast turnover and common advertising cut costs; stock can be shifted between branches; each shop's identical look advertises the others.
+*Limits:* less variety; usually no home delivery or credit (many chains now offer delivery); head office control, so branch managers cannot adapt to local conditions; bureaucracy kills staff initiative.
+
+*c) Supermarkets.* Large self-service stores with central checkout, mainly food and household goods at low prices. Examples: Reliance Fresh, Spencer's. *Merits:* large assortment of daily needs in one place, economical prices. *Limits:* not all customers are comfortable with self-service; no individual attention.
+
+*d) Discount retailers.* Price is the main appeal. Wide range but only popular sizes and packs; large stores, long hours, self-service, free parking. Examples: Walmart abroad; in India, DMart (Avenue Supermarts) is known for its everyday low prices, and Flipkart offers deep online discounts. *Merits:* much lower prices; popular items always available. *Limit:* slow-moving items may not be stocked.
+
+*e) Warehouse retailers.* Bare-bones stores in very large spaces at very low prices, often selling in bulk, such as Costco in the USA (cost-plus pricing). The book says this consumer format is largely absent in India; the nearest Indian formats are the cash-and-carry wholesale stores, which sell mainly to registered businesses. *Merits:* bulk buying, low cost. *Limits:* need huge space, so they are few and usually on city outskirts.
+
+*f) Franchises (हक्कदारी / नाममुद्रा परवाना).* A local owner (the **franchisee (परवानाधारक)**) buys the right to use a national firm's brand and business model for a set period. The agreement usually has a code of conduct, staff training and ongoing support from the **franchisor (परवाना देणारी कंपनी)**. Examples: McDonald's, KFC; Indian examples include Amul parlours and many Lenskart and Haldiram's outlets. *Merits:* wider availability of stores; standardised service due to the code of conduct. *Limit:* fixed period; a dispute with the franchisor can close the shop. (The book wrongly writes "support by the company to the franchiser"; support goes to the franchisee.)
+
+*g) Malls and shopping centres.* Many stores under one roof give wide choice, such as Great India Place (Noida) and Select Citywalk (Delhi), with anchor department stores inside. *Strip malls* line highways; *isolated* standalone sites must use promotion to pull shoppers. *Merits:* great variety; highway malls let people shop while travelling. *Limit:* not all customers can reach them or feel comfortable in such high-profile places.
+
+*h) Online retailing (ई-किरकोळ विक्री).* Now a dominant force. Amazon and Myntra sell almost entirely online. Many store-based retailers also have websites, such as Pantaloons with pantaloons.com for customers far from its stores. *Merits:* convenience of shopping from home or office; reach to distant places. *Limits:* needs an internet connection and some digital literacy.
+
+*i) Non-store retailing.* Vending machines and kiosks, now targeted, such as kiosks selling chargers, earphones or cosmetics to travellers at airports. *Merits:* convenient locations; useful to travellers who forgot something. *Limit:* mainly urban.
+
+Each format can be tailored or combined to meet target buyers' needs. Together, wholesalers and retailers perform the **marketing flows (विपणन प्रवाह)**: physical movement, ownership, payment, information and promotion.
+
+| Format | Key feature | Indian example |
+|---|---|---|
+| Department store | Many departments, one roof | Shoppers Stop |
+| Chain store | Many branches, one owner | Bata |
+| Supermarket | Self-service, food and household | Reliance Fresh |
+| Discount store | Low price as main appeal | DMart |
+| Franchise | Local owner, national brand | Amul parlour |
+| Online | Sells through web or app | Amazon, Myntra |
+
+> **मराठीत समजून घ्या:** मोठ्या शहरात एकाच इमारतीत कपडे, भांडी, खेळणी मिळतात ते विभागीय भांडार. बाटाची दुकाने प्रत्येक शहरात एकाच मालकीची, ही साखळी दुकाने. डीमार्टमध्ये स्वतः वस्तू उचलायच्या आणि कमी किमतीत घ्यायच्या. अमूलचे पार्लर स्थानिक माणूस चालवतो पण नाव आणि नियम अमूलचे, ही फ्रँचायझी पद्धत (हक्कदारी). आणि मोबाइलवरून ऑर्डर करून घरी माल मागवणे ही ऑनलाइन किरकोळ विक्री. प्रत्येक प्रकाराचे फायदे-तोटे वेगळे.
+
+### 7. Factors determining the choice of channel (वितरण मार्ग निवडीचे घटक)
+
+The channel decision matters for two reasons. First, channel costs become part of the price the consumer pays. Second, it affects other decisions such as price, availability and product line. Good market feedback through the right channel can also reduce swings in production. A rational channel choice should give (a) maximum geographical coverage, (b) maximum promotional effort and (c) minimum cost. The factors fall into four groups.
+
+```mermaid
+flowchart TD
+    A["Choice of channel<br/>मार्गाची निवड"] --> B["Product factors<br/>उत्पादनाशी संबंधित"]
+    A --> C["Company factors<br/>कंपनीशी संबंधित"]
+    A --> D["Competitive factors<br/>स्पर्धेशी संबंधित"]
+    A --> E["Market factors<br/>बाजाराशी संबंधित"]
+```
+*Figure: Four groups of factors for channel choice (draw this in the exam)*
+
+*Product-related factors (उत्पादनाशी संबंधित घटक):*
+
+1. *Nature of product.* Industrial goods (heavy machinery, generators) are technical, costly, often made to order and bought by few buyers, so short channels (zero or one level) suit them. Consumer goods such as TVs and refrigerators are less technical and widely bought, so longer channels work.
+2. *Perishability.* Perishables such as fruit and vegetables need short channels; non-perishables such as soap, oil, sugar and salt can use long channels.
+3. *Unit value.* Low-value items such as groceries use long channels; high-value items such as diamond jewellery use short channels.
+4. *Complexity.* Technically complex goods need short channels for explanation and service; simple goods can use long channels.
+
+*Company characteristics (कंपनीची वैशिष्ट्ये):*
+
+1. *Financial strength.* Firms with large funds can afford direct distribution (own stores, own sales force); others use middlemen.
+2. *Desire for control.* If management wants close control over how the product is sold, it uses short channels.
+
+*Competitive factors (स्पर्धात्मक घटक):* The firm studies rivals' channels and decides whether to use the same channel or a different one. For example, mobile phone brands usually appear in the same electronics chains and online stores as their rivals, because buyers compare there. A firm may also choose a different channel to stand out.
+
+*Market factors (बाजारविषयक घटक):*
+
+1. *Size of market.* Few customers (industrial goods) means short channels; many customers (convenience goods) means long channels.
+2. *Geographical concentration.* Widely spread buyers need long channels; buyers concentrated in one place can be served by short channels.
+3. *Quantity purchased.* Small orders suit long channels; large orders can be served directly.
+
+| Factor | Short channel when | Long channel when |
+|---|---|---|
+| Product | Technical, costly, perishable, complex | Simple, cheap, durable, standard |
+| Company | Rich, wants control | Limited funds, less control needed |
+| Market | Few, concentrated buyers, big orders | Many, scattered buyers, small orders |
+
+> **मराठीत समजून घ्या:** भाजी लवकर खराब होते, म्हणून ती शेतातून थेट किंवा एका मध्यस्थामार्फत लवकर ग्राहकापर्यंत जायला हवी. मीठ, साबण टिकतात, म्हणून ते लांब साखळीतून गावोगाव जाऊ शकतात. हिऱ्याचे दागिने महाग, म्हणून कंपनी स्वतःच्या दुकानातून विकते. ग्राहक थोडे आणि ऑर्डर मोठी असेल (कारखान्याला यंत्र) तर थेट विक्री; ग्राहक लाखो आणि ऑर्डर लहान असेल (बिस्किटे) तर लांब साखळी.
+
+### 8. Distribution strategies (वितरण धोरणे)
+
+A firm must decide whether to be present at every possible outlet or only at selected places. This **distribution intensity (वितरणाची व्याप्ती)** follows from the overall marketing strategy. There are three options.
+
+*a) Intensive or mass distribution (सघन वितरण).* The product is placed in as many outlets as possible, in bulk and across all locations, with no restriction on which shops sell it. It suits convenience goods that people buy often and without much thought, such as snacks, soft drinks, biscuits and soap. Parle-G biscuits and Amul butter are available in almost every grocery shop in India.
+
+*b) Selective distribution (निवडक वितरण).* The product is sold through a limited number of outlets in each area, chosen for their ability to give the right service or image. The book's example is certain cosmetics sold only through chemists. It is profitable when the product has a long life and buyers develop brand preference, such as branded electronics, watches or furniture sold through selected dealers.
+
+*c) Exclusive distribution (एकमेव वितरण).* One dealer gets sole rights in a market, a **sole agency (एकमेव प्रतिनिधित्व)**. It suits demanding buyers who expect a lot of service, speciality consumer goods and industrial products. The book's example is Rolls-Royce, with very few showrooms in India; luxury car brands such as Mercedes-Benz also use few, carefully chosen dealers. To keep exclusivity, four legal arrangements are used: *exclusive dealing contracts* (dealer will not sell rivals' goods), *tying contracts* (dealer must take other items of the line too), *closed sales territories* (each dealer sells only in his area), and *franchise selling*. In India, such clauses must also respect competition law.
+
+| Strategy | Number of outlets | Suited to | Indian example |
+|---|---|---|---|
+| Intensive | As many as possible | Convenience goods | Parle-G, Amul butter |
+| Selective | A few per area | Shopping goods, brand preference | Branded watches, electronics |
+| Exclusive | One per area | Luxury, speciality, industrial | Luxury car dealerships |
+
+> **मराठीत समजून घ्या:** पारले-जी बिस्किट गावातल्या प्रत्येक टपरीवर मिळते, हे सघन वितरण. काही सौंदर्यप्रसाधने फक्त औषध दुकानात मिळतात, हे निवडक वितरण. महागड्या परदेशी गाड्यांचे दालन संपूर्ण राज्यात एक-दोनच, हे एकमेव वितरण. वस्तू जेवढी रोजच्या वापराची, तेवढी जास्त दुकाने; वस्तू जेवढी महाग आणि खास, तेवढी कमी पण निवडक दुकाने.
+
+### 9. Channel systems (वितरण व्यवस्था)
+
+The **channel system (वितरण व्यवस्था)** is the link between the maker and the final customer. In designing it, the firm considers its product mix and marketing mix, what it expects from channel partners, how involved it wants to be, how much control it wants, and the cost. There are three options.
+
+*a) Vertical marketing system, VMS (उभी विपणन व्यवस्था).* Producer, wholesaler and retailer act as one unified system. One member, called the channel captain, either owns the others, has contracts with them, or has so much power that they cooperate. The captain may be the maker, the wholesaler or the retailer. VMS arose to reduce the conflicts that occur when independent members each push their own goals. With one member in charge, there is clarity and coordination, and **economies of scale (मोठ्या प्रमाणामुळे होणारी बचत)** come from size, bargaining power and no duplicated work. Book examples: IKEA, Starbucks. Standard texts (Kotler) give three forms: *corporate VMS*, where one firm owns successive stages (for example, Titan making watches and selling them in its own World of Titan stores); *contractual VMS*, linked by contracts such as franchises (Amul parlours); and *administered VMS*, where a powerful member leads by size and influence. (The book says there will be "no conflicts whatsoever" under VMS; it is fairer to say conflicts are much fewer.)
+
+*b) Horizontal marketing system, HMS (आडवी विपणन व्यवस्था).* Two or more firms at the same level, often unrelated, join to pursue a new opportunity by pooling resources. Firms do this to reduce capital risk, use idle manpower, or make up for missing technical know-how or marketing skill. The partners may be two makers, two wholesalers or two retailers. The book's example is Johnson and Johnson joining Google on a robot-assisted surgery platform. In India, co-branded credit cards between a bank and a consumer brand work on the same idea of sharing customers and resources.
+
+*c) Hybrid (multi-channel) marketing system (संमिश्र / बहुमार्गी व्यवस्था).* One firm sets up two or more channels to reach one or more customer segments. It may mix vertical and horizontal arrangements depending on area and customer base. For example, a smartphone brand may sell through its own website, Amazon and Flipkart, its own stores and thousands of multi-brand retailers at the same time.
+
+```mermaid
+flowchart TD
+    A["Channel systems<br/>वितरण व्यवस्था"] --> B["Vertical VMS<br/>उभी व्यवस्था<br/>maker, wholesaler, retailer as one"]
+    A --> C["Horizontal HMS<br/>आडवी व्यवस्था<br/>firms at same level join"]
+    A --> D["Hybrid<br/>संमिश्र व्यवस्था<br/>many channels together"]
+    B --> E["Corporate, contractual, administered<br/>मालकी, करार, प्रभाव"]
+```
+*Figure: Three channel systems (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** उभी व्यवस्था म्हणजे उत्पादकापासून दुकानापर्यंत सगळे एका नेतृत्वाखाली, जसे अमूलचे दूध संघ, कारखाने आणि अमूल पार्लर. आडवी व्यवस्था म्हणजे एकाच पातळीवरच्या दोन कंपन्या हातमिळवणी करतात, जसे दोन शेतकरी मिळून एक ट्रॅक्टर घेतात. संमिश्र व्यवस्था म्हणजे एकच कंपनी दुकान, स्वतःचे संकेतस्थळ आणि ऑनलाइन बाजार असे अनेक मार्ग एकाच वेळी वापरते.
+
+### 10. Channel conflict (वितरण साखळीतील संघर्ष)
+
+Even a good channel faces friction among members, or between the company and members, because their business interests differ. This is **channel conflict (वितरण साखळीतील संघर्ष)**.
+
+*Types:*
+
+1. *Vertical conflict.* Between different levels of the same channel, such as distributor versus retailer, or company versus wholesaler.
+2. *Horizontal conflict.* Between members at the same level, such as two retailers undercutting each other's prices for the same customers.
+3. *Multi-channel conflict.* When the company uses two or more channels in the same market. For example, it sells to wholesalers and also directly to big retailers, and the wholesaler feels bypassed. Today, a common Indian case is traditional distributors and kirana shops complaining that online and quick-commerce platforms sell the same brands at deeper discounts.
+
+#### 10.1 Causes of channel conflict (संघर्षाची कारणे)
+
+1. *Role ambiguity (भूमिकेतील अस्पष्टता).* In a multi-channel set-up, members are not clear who should do what or serve whom.
+2. *Incompatible goals (विसंगत उद्दिष्टे).* The maker wants volume and market share; the dealer wants high margins and quick profit. They pull in different directions.
+3. *Marketing or strategic misalignment.* Two partners promote the same product differently, creating two different brand images in the customer's mind.
+4. *Different market perceptions.* The maker sees great potential in a region; the dealer does not, and loses interest.
+5. *Resistance to change.* When the channel leader changes the system (for example, adds online sales or cuts margins), members may refuse to cooperate.
+6. *Improper geographic or demographic distribution.* Too many partners in a small territory with a narrow customer base, so each earns little and loses interest.
+
+#### 10.2 Managing channel conflict (संघर्षाचे व्यवस्थापन)
+
+1. *Mediation, arbitration and diplomacy.* In **mediation (मध्यस्थी)** a neutral third person helps the parties agree. In **arbitration (लवाद)** an arbitrator hears both sides and gives a decision. In diplomacy, representatives of both sides talk and settle amicably.
+2. *Co-optation (तज्ज्ञांना सामावून घेणे).* Bring in an expert experienced in handling channel conflicts elsewhere, as a member of the grievance committee or board.
+3. *Dealer councils and trade associations.* A **dealer council (विक्रेता परिषद)** lets dealers jointly raise problems before the channel leader. Trade associations unite partners and protect their interests.
+4. *Superordinate goals (सर्वांना मान्य असलेले मोठे ध्येय).* Set a common goal, such as beating a strong rival or growing the market, and align each partner's goals with it.
+5. *Regular communication.* Formal and informal meetings to share market trends and solve issues early.
+6. *Legal procedure.* When the conflict is serious and cannot be controlled, the aggrieved party may go to court. This is the last resort.
+7. *Fair pricing.* Many conflicts come from price wars. Keep uniform prices across territories and fair margins for partners.
+
+```mermaid
+flowchart TD
+    A["Channel conflict<br/>वितरणातील संघर्ष"] --> B["Causes<br/>कारणे"]
+    A --> C["Resolution<br/>उपाय"]
+    B --> D["Role ambiguity, goals, perception<br/>भूमिका, उद्दिष्टे, दृष्टिकोन"]
+    B --> E["Change, too many partners<br/>बदल, जास्त भागीदार"]
+    C --> F["Talk: mediation, councils, communication<br/>चर्चा, परिषद, संवाद"]
+    C --> G["Rules: common goal, fair price, law<br/>समान ध्येय, न्याय्य किंमत, कायदा"]
+```
+*Figure: Channel conflict, causes and resolution (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** कंपनी एकाच शहरात घाऊक व्यापाऱ्यालाही माल देते आणि मोठ्या दुकानांना थेटही देते, तेव्हा घाऊक व्यापारी नाराज होतो की कंपनीने आपल्याला डावलले. ऑनलाइन ॲप कमी भावात माल विकते तेव्हा गल्लीतला दुकानदार चिडतो. यावर उपाय: सगळ्यांची बैठक घेऊन ऐकून घेणे, तटस्थ माणसाकडून मध्यस्थी, सर्वत्र एकसारखी किंमत आणि योग्य नफा, आणि सर्वांना एकच मोठे ध्येय दाखवणे. न्यायालयात जाणे हा शेवटचा मार्ग.
+
+### 11. Distribution management challenges (वितरण व्यवस्थापनातील आव्हाने)
+
+Distribution can be disrupted from many sides.
+
+1. *Natural and human disruptions.* Severe weather, crop failure and raw material shortage, pests, epidemics and pandemics; also riots, protests, wars and strikes. The COVID-19 lockdown of 2020 in India stopped transport and closed shops for weeks.
+2. *Transport disruptions.* Vehicle breakdowns, maintenance downtime, accidents, delayed flights, and new or restrictive transport rules.
+3. *Economic challenges.* Recession, sudden falls or jumps in demand, new fees or compliance costs, currency changes and payment problems.
+4. *Product and buyer disruptions.* Product recalls, packaging and quality problems; buyers changing orders or delivery addresses, and product returns (a big issue in online retail).
+
+> **मराठीत समजून घ्या:** पूर, संप, कोरोनासारखी साथ, ट्रक बिघडणे, अचानक मागणी वाढणे किंवा घटणे, खराब माल परत मागवावा लागणे, ग्राहकाने पत्ता बदलणे, ही सगळी वितरणातली अडचणीची कारणे. कोरोनाच्या टाळेबंदीत वाहतूक थांबली आणि दुकाने बंद पडली, तेव्हा अनेक कंपन्यांनी घरपोच सेवा सुरू केली. चांगला वितरण व्यवस्थापक अशा संकटांसाठी आधीच पर्यायी मार्ग तयार ठेवतो.
+
+### 12. Elements of distribution management (वितरण व्यवस्थापनाचे घटक)
+
+Distribution has grown over time, and technology has both helped and disrupted it. The book divides its elements into traditional and emerging.
+
+#### 12.1 Traditional elements (पारंपरिक घटक)
+
+1. *Supply chain (पुरवठा साखळी).* The whole process of making and selling goods, from supply of materials and manufacture to distribution and final sale. The term is credited to Keith Oliver (1982). APICS defines **supply chain management** as the design, planning, execution, control and monitoring of supply chain activities to create net value, build competitive infrastructure, use worldwide logistics, match supply with demand and measure performance globally.
+2. *Logistics (माल वाहतूक, साठवण व हाताळणी व्यवस्था).* The business of transporting, supplying and delivering goods. Michigan State University professors (2020) describe it as activities such as transport, warehousing and packaging that move and position inventory and help synchronise the supply chain.
+3. *Purchase order and invoicing system.* A **purchase order (खरेदी आदेश)** is issued by the buyer and authorises the seller to supply a product or service at a stated price; it starts the transaction. The **invoice (बीजक)** is the bill the seller issues after delivery.
+
+#### 12.2 Emerging elements (नवे घटक)
+
+1. *Blockchain.* A decentralised, unchangeable digital record of every transaction, allowing transparent end-to-end tracking of goods from production to the end user.
+2. *VRM, vendor relationship management.* Software tools that give customers independence from vendors and better ways to engage with them.
+3. *CRM, customer relationship management (ग्राहक संबंध व्यवस्थापन).* Technology to manage interactions with customers and prospects, improving relationships, sales, service and profit.
+4. *IMS, inventory management system (साठा व्यवस्थापन प्रणाली).* Tracks goods across the whole supply chain, from purchase to production to sale.
+5. *WMS, warehouse management system (गोदाम व्यवस्थापन प्रणाली).* Software that shows the full inventory and manages fulfilment from distribution centre to store shelf.
+6. *TMS, transportation management system (वाहतूक व्यवस्थापन प्रणाली).* Plans, executes and optimises the physical movement of goods, in and out, with compliance and proper documents.
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Distribution channel | Route from maker to customer | वितरण मार्ग |
+| Intermediary | Middleman in the route | मध्यस्थ |
+| Mark-up | Seller's addition over cost | नफ्याची भर |
+| Cash-and-carry | Bulk, cash, buyer transports | रोख खरेदी, स्वतः वाहतूक |
+| Drop shipper | Arranges supply, never handles goods | माल न हाताळणारा घाऊक मध्यस्थ |
+| Franchise | Right to use a brand's model | हक्कदारी / नाममुद्रा परवाना |
+| Vertical marketing system | Channel acting as one unit | उभी विपणन व्यवस्था |
+| Channel conflict | Quarrel among channel members | वितरण साखळीतील संघर्ष |
+| Supply chain | Whole path from raw material to sale | पुरवठा साखळी |
+| Logistics | Moving and storing goods | माल वाहतूक व साठवण व्यवस्था |
+
+> **मराठीत समजून घ्या:** पुरवठा साखळी म्हणजे कच्च्या मालापासून ग्राहकाच्या हातापर्यंतचा संपूर्ण प्रवास, आणि वाहतूक-साठवण व्यवस्था हा त्यातला माल हलवण्याचा भाग. खरेदी आदेश आणि बीजक हे जुने कागदी आधार. आता संगणक प्रणाली आल्या आहेत: साठा किती आहे, गोदामात कुठे ठेवला आहे, ट्रक कुठे पोहोचला, हे सगळे पडद्यावर दिसते. दूध संघ टँकरचा मार्ग मोबाइलवर पाहतो, हेच नवे तंत्रज्ञान.
+
+### Example (उदाहरण)
+
+> *Real example, described in general terms:* **Amul** (Gujarat Cooperative Milk Marketing Federation) is a strong Indian case of a vertically linked channel. Village dairy cooperatives collect milk from farmers, district unions process it, and the federation markets it under one brand through distributors, retailers and Amul's own franchised parlours. Because the system is coordinated from farm to shop, Amul can follow an **intensive** strategy for butter and milk, so that they are available in almost every grocery shop. At the same time, it is a **hybrid** system: Amul products are also sold online and through modern retail. Compare this with a luxury car brand, which uses **exclusive** distribution through a handful of dealers, and with ITC's e-Choupal, which uses technology on the *input* side of the supply chain to buy from farmers.
+
+> *Example (hypothetical):* "Shree Masale", a Nashik spice maker, starts by selling directly to nearby customers (zero level). To enter Pune and Mumbai, it appoints a wholesaler in each city who supplies kirana shops (two level). It also opens an online store (hybrid). Soon kirana owners complain that the online store offers 20% off. The company calls a dealer meeting, fixes one price on all channels, gives the online store only special family packs, and sets a common goal of beating a big national brand. The conflict cools down.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| What constitutes distribution? How does it add value to marketing? Example | Dec 2022 Q3(a) |
+| Short note: Types of direct channels of distribution | Dec 2022 Q4(d) |
+| Role and functions of a retailer; services to customers | Jun 2023 Q3(a) |
+| Short note: Role of intermediaries | Jun 2023 Q4(d) |
+| Channel system; reasons for channel conflict and resolution, with example | Dec 2023 Q3(a) |
+| Case (Pigeon appliances): channels of distribution you would propose | Dec 2023 Q5(iii) |
+| Case (Lifeline kitchen appliances): marketing mix with distribution aspects | Dec 2024 Q5(a) |
+| "The retailing landscape has changed drastically with the digital age" | Jun 2025 Q4(a) |
+| Conflict between company and its wholesalers: causes and resolution strategy | Dec 2025 Q3(a) |
+
+Solved answer: see MMPC-006-Solved-December-2022.md Q3(a) and Q4(d)  
+Solved answer: see MMPC-006-Solved-June-2023.md Q3(a) and Q4(d)  
+Solved answer: see MMPC-006-Solved-December-2023.md Q3(a) and Q5(iii)  
+Solved answer: see MMPC-006-Solved-December-2024.md Q5(a)  
+Solved answer: see MMPC-006-Solved-June-2025.md Q4(a)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q3(a)
+
+*Tip:* Distribution came in 6 of the 10 papers (Dec 2021 – Jun 2026). **Channel conflict** came twice as a long question (Dec 2023, Dec 2025), so learn its types, causes and remedies with one Indian example. In any case study on a product launch, add a short paragraph on channel choice using the four factor groups and the intensive / selective / exclusive strategies.
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Distribution = "Place"; creates place, time and possession utility; covers raw-material inflow and finished-goods outflow.
+2. Channels: direct (door-to-door, internet, mail order, own outlets, telemarketing) and indirect (one, two, three level).
+3. Middlemen: agents (no ownership, fee) vs merchants (ownership, mark-up); wholesaler and retailer functions; retail formats from department store to online.
+4. Channel choice: product, company, competition, market factors; strategies: intensive, selective, exclusive; systems: VMS, HMS, hybrid.
+5. Conflict: vertical, horizontal, multi-channel; causes (roles, goals, perception, change); remedies (mediation, councils, common goal, fair price, law); elements: supply chain, logistics, PO-invoice, blockchain, CRM, IMS, WMS, TMS.
+
+
+
+## Block 4 — Sectoral Applications and Emerging Issues (क्षेत्रनिहाय उपयोग व नवे प्रवाह)
+
+This last block takes the marketing ideas of Blocks 1–3 and applies them to new areas. Unit 13 explains the **marketing of services (सेवांचे विपणन)** such as banks, hotels, hospitals and airlines, and the extended 7P mix. Unit 14 explains **digital marketing (डिजिटल विपणन)**: its history, push and pull approaches, SEO, PPC, social media and future trends. Unit 15 looks at other emerging issues: rural marketing, green marketing, relationship marketing and CRM, and new trends like sensory, C2C and D2C marketing. In every one of the 10 papers from Dec 2021 to Jun 2026, at least one question came from this block, so read it carefully.
+
+## Unit 13 — Marketing of Services (सेवांचे विपणन)
+
+```markmap
+# Marketing of Services (सेवांचे विपणन)
+## Concept (संकल्पना)
+### Kotler, Stanton definitions (व्याख्या)
+### Want satisfaction - Havmor case
+## Growth of services (सेवा क्षेत्राची वाढ)
+### Affluence, leisure, working women
+### Complex products and life
+## Characteristics (वैशिष्ट्ये)
+### Intangibility (अमूर्तता)
+### Inseparability (अविभाज्यता)
+### Heterogeneity (एकसारखेपणाचा अभाव)
+### Perishability (साठवता न येणे)
+### No ownership (मालकी हक्क नाही)
+## 7P mix (विस्तारित विपणन मिश्रण)
+### Product - benefit, concept, offer, delivery
+### Price - 7 pricing tactics (किंमत डावपेच)
+### Promotion - ads, selling, publicity
+### Place - location, intermediaries, franchising
+### People (कर्मचारी व ग्राहक)
+### Physical evidence (भौतिक पुरावा)
+#### Peripheral, essential
+### Process (सेवा देण्याची पद्धत)
+#### Line, job shop, intermittent
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Economists divide economic activity into three groups: primary (farming, fishing, forestry), secondary (manufacturing, construction) and tertiary (services and distribution). As countries grow richer, the **service sector (सेवा क्षेत्र)** becomes the largest part of the economy. The USA became the first "service economy" after World War II, and in India too services are now the biggest part of output; the Economic Survey 2023-24 puts them at more than half of India's gross value added. A service, like a bank account or a hair cut, cannot be touched, stored or owned, and the person who gives it is part of it. So the normal 4P marketing mix is not enough. Service marketers add three more Ps: people, physical evidence and process. This unit explains why services are different and how each of the 7Ps is managed.
+
+> **मराठीत समजून घ्या:** साबण आपण हातात घेऊन पाहू शकतो, पण शिकवणी, उपचार किंवा बँकेची सेवा हातात घेता येत नाही. अशा "न दिसणाऱ्या" वस्तूंना सेवा म्हणतात. आज भारतात शेतीपेक्षा आणि कारखान्यांपेक्षा सेवा क्षेत्राचा वाटा मोठा आहे. सेवा वेगळी असल्यामुळे तिचे विपणनही वेगळे करावे लागते. म्हणून नेहमीच्या चार P सोबत आणखी तीन P, म्हणजे माणसे, भौतिक पुरावा आणि प्रक्रिया, जोडले जातात.
+
+### 2. Concept of service and its definitions (सेवेची संकल्पना व व्याख्या)
+
+The word "service" covers a very wide range. There are business and professional services such as advertising, market research, banking, insurance, software and legal or medical advice. There are public services such as electricity, water supply, police, railways and municipal work. There are also personal and leisure services such as cinema, hotels, beauty parlours, gyms, dry-cleaning and matrimonial agencies. Because the list is so long, we need a marketing definition.
+
+Philip Kotler defines a service as any activity or benefit that one party offers to another, which is essentially **intangible (अमूर्त — हाताने स्पर्श करता न येणारे)** and does not result in ownership of anything; its production may or may not be tied to a physical product. W. J. Stanton adds that services are separately identifiable, intangible activities that give want-satisfaction. A service may use physical goods (a hotel room, a taxi), but the title (ownership) of those goods does not pass to the buyer.
+
+The starting point of service marketing is the same as for products: find the exact **want (गरज)** that the service satisfies. The book gives the case of Havmor, a restaurant in an office area. It first served expensive Western and Chinese meals with a live band and costly decor, and it failed. Its customers were office workers with only a short lunch break and limited money. When it changed to quick, clean, reasonably priced fast food, it became a big success. The lesson is: first identify the basic need, then differentiate your service from competitors to win loyal customers.
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Service | An intangible activity or benefit; no ownership passes | सेवा |
+| Tertiary sector | Services and distribution part of the economy | तृतीयक (सेवा) क्षेत्र |
+| Intangibility | Cannot be seen, touched or tasted before buying | अमूर्तता |
+| Inseparability | Produced and used at the same time, with the provider | अविभाज्यता |
+| Heterogeneity / variability | Quality changes from person to person and time to time | एकसारखेपणाचा अभाव / परिवर्तनशीलता |
+| Perishability | Cannot be stored; unused capacity is lost | नाशवंतता (साठवता न येणे) |
+| Physical evidence | Tangible clues like building, decor, uniform, ticket | भौतिक पुरावा (सेवेचे दृश्य संकेत) |
+| Service delivery system | People and facilities through which the service reaches the customer | सेवा पोहोचवण्याची यंत्रणा |
+
+> **मराठीत समजून घ्या:** कोटलर म्हणतात, सेवा म्हणजे असा फायदा जो अमूर्त असतो आणि ज्यात काहीही विकत घेऊन मालकीचे होत नाही. रेल्वेचे तिकीट काढले तरी डबा आपला होत नाही, फक्त प्रवासाचा फायदा मिळतो. सेवा यशस्वी करायची तर ग्राहकाची खरी गरज ओळखावी लागते. कार्यालयाजवळच्या खाणावळीला थाटमाट नको, तर पंधरा मिनिटांत स्वच्छ आणि स्वस्त जेवण हवे असते; हॅवमोरने हेच ओळखले आणि यशस्वी झाले.
+
+### 3. Reasons for growth of the service sector (सेवा क्षेत्राच्या वाढीची कारणे)
+
+Factories grew because people needed food, clothes and shelter. Once these basic needs were met, people wanted more comfort, convenience and quality of life. Daniel Bell called this stage the **post-industrial society (औद्योगिकोत्तर समाज)**, where the standard of living is judged by services like health, education, recreation and the arts. The book (from Schoell and Ley) gives eight reasons for the growth of services:
+
+1. *Increasing affluence (वाढती सुबत्ता).* Richer families pay others for work they once did themselves, such as laundry, interior decoration, carpet care and gardening.
+2. *More leisure time.* People spend more on travel, resorts, hobby classes and adult education.
+3. *More women in paid work.* This raises demand for creches, baby-sitting and domestic help.
+4. *Longer life expectancy.* Older people need nursing homes and health-care services.
+5. *Complex products.* Cars, air-conditioners and computers need skilled repair and maintenance (AMC) services.
+6. *Complex life.* People need specialists for income tax, labour law, legal matters, counselling and job placement.
+7. *Concern for ecology and scarcity.* People rent, lease or time-share instead of owning, for example holiday homes.
+8. *New products.* Computers created new service industries like programming, repair and data processing.
+
+Often several reasons act together. Affluence plus the wish to enjoy free time has created many plumbers and electricians for hire. Affluence plus insecurity and a complex life created credit cards and travellers' cheques, which give **convenience (सोय)** and safety. In India after the 1991 reforms, growth of IT, telecom, banking, insurance, organised retail, aviation and tourism followed the same pattern; the metros now offer services comparable with any world city.
+
+> **मराठीत समजून घ्या:** घरात पैसा वाढला आणि बायकाही नोकरीला जाऊ लागल्या, की पाळणाघर, डबेवाले, कपडे धुण्याची सेवा यांची गरज वाढते. आयुष्य वाढले की दवाखाने आणि वृद्धाश्रम लागतात. गाडी, एसी, संगणक दुरुस्तीसाठी तज्ज्ञ लागतात. प्राप्तिकर भरण्यासाठी सीए लागतो. अशा अनेक कारणांनी सेवा क्षेत्र झपाट्याने वाढले. सोय हा सेवेचा सर्वात मोठा फायदा आहे.
+
+### 4. Characteristics of services (सेवांची वैशिष्ट्ये)
+
+Services have five special features. These features create problems for the marketer, and each problem has a known remedy. This is one of the most frequently asked topics in the exam.
+
+```mermaid
+flowchart TD
+    S["Service characteristics<br/>सेवांची वैशिष्ट्ये"] --> I["Intangibility<br/>अमूर्तता"]
+    S --> N["Inseparability<br/>अविभाज्यता"]
+    S --> H["Heterogeneity<br/>एकसारखेपणाचा अभाव"]
+    S --> P["Perishability<br/>साठवता न येणे"]
+    S --> O["No ownership<br/>मालकी हक्क नाही"]
+```
+*Figure: Five characteristics of services (draw this in the exam)*
+
+**Intangibility (अमूर्तता).** You can see, smell and test a cake of soap, but you cannot test a college course before paying the fees. Most offers lie on a **goods-service continuum (वस्तू-सेवा पट्टा)**: an air trip has a tangible part (aircraft, meals) and an intangible part (transport), while teaching is almost fully intangible. J. Bateson listed what intangibility means: a service cannot be touched, precise standards are hard, there is no ownership transfer, it cannot be patented, there is no inventory, middlemen play a different role, and the customer takes part in production.
+
+**Inseparability (अविभाज्यता).** A service usually cannot be separated from the person or firm giving it. A plumber must be present to fix the tap; a singer must be on stage. Production and consumption happen at the same time. A factory, by contrast, can make goods today, store them for months and sell later.
+
+**Heterogeneity (एकसारखेपणाचा अभाव).** Because people deliver services, quality varies. The same doctor may be attentive on one visit and hurried on the next; a new bank clerk may be slower than the old one. Hotels and airlines write standard procedures, but the receptionist's manner still decides how you judge the hotel. Unit 15 calls this feature **variability**.
+
+**Perishability (नाशवंतता).** Services cannot be stored. An empty train berth, an unsold cinema seat or an idle mechanic's day is lost for ever. The problem is worse because demand fluctuates: buses are full at office hours and empty at noon.
+
+**Ownership (मालकी हक्क नसणे).** When you buy a pen or a car you own it. With a service you only pay for use or access: a film ticket, a chauffeur's time, a research survey.
+
+| Characteristic | Problem it creates | How to overcome it |
+|---|---|---|
+| Intangibility | Hard to sample, judge quality, patent or promote | Stress benefits, use brand names and well-known personalities, build reputation, add tangible clues |
+| Inseparability | Provider must be present; small scale; local market | Serve larger groups, work faster, train more service performers |
+| Heterogeneity | Quality hard to standardise | Careful selection and training, behaviour norms, automate where possible |
+| Perishability | Cannot store; demand fluctuates | Match supply and demand, off-season price cuts |
+| No ownership | Customer only gets access | Stress advantages of non-ownership, easy payment schemes |
+
+*Source of framework: Donald Cowell, The Marketing of Services (as given in the IGNOU book).*
+
+Some other factors have slowed active service marketing. Doctors and lawyers traditionally disliked advertising and relied on word of mouth. Small units like barber shops cannot afford big marketing. And some institutions, like popular schools and hospitals, have more demand than they can handle. Still, the book notes that products and services are basically similar: people buy a detergent for "cleanliness", which is itself an intangible benefit. So services are "a special kind of product" with a larger intangible share.
+
+> **मराठीत समजून घ्या:** डॉक्टरचा सल्ला आधी चाखून पाहता येत नाही (अमूर्तता). न्हावी हजर असल्याशिवाय कटिंग होत नाही (अविभाज्यता). एकाच सलूनमध्ये एक कारागीर छान काम करतो, दुसरा नाही (एकसारखेपणाचा अभाव). एसटीची आजची रिकामी जागा उद्या विकता येत नाही (नाशवंतता). लॉजची खोली वापरली तरी ती आपली होत नाही (मालकी नाही). उत्तरात प्रत्येक वैशिष्ट्यासोबत त्यातली अडचण आणि उपाय लिहा.
+
+### 5. The extended marketing mix: 7Ps (विस्तारित विपणन मिश्रण)
+
+For physical goods, the **marketing mix (विपणन मिश्रण)** has four elements: product, price, place (distribution) and promotion. Because of the five special features above, service marketers add three more elements: people, physical evidence and process. Together they form the 7Ps. The first four are adapted to services; the last three are new. People matter because staff are part of the service. Physical evidence matters because the customer looks for tangible clues to judge an intangible service. Process matters because the customer often takes part in the delivery steps. A good service strategy blends all seven so that they fit each other and the customer's want.
+
+```mermaid
+flowchart TD
+    M["Services marketing mix 7Ps<br/>सेवा विपणन मिश्रण"] --> A["Product, Price<br/>उत्पादन, किंमत"]
+    M --> B["Place, Promotion<br/>वितरण, प्रवर्तन"]
+    M --> C["People<br/>कर्मचारी व ग्राहक"]
+    M --> D["Physical evidence<br/>भौतिक पुरावा"]
+    M --> E["Process<br/>सेवा देण्याची पद्धत"]
+```
+*Figure: The 7Ps of services marketing (draw this in the exam)*
+
+> **मराठीत समजून घ्या:** वस्तू विकताना चार P पुरतात, पण सेवा विकताना आणखी तीन लागतात. हॉटेलमध्ये जेवण (उत्पादन), दर (किंमत), जागा (वितरण) आणि जाहिरात (प्रवर्तन) तर असतातच. पण वेटरचे वागणे (माणसे), स्वच्छता आणि सजावट (भौतिक पुरावा) आणि ऑर्डर ते बिल ही पद्धत (प्रक्रिया) यांवरही ग्राहक पुन्हा येईल की नाही ते ठरते.
+
+### 6. Product in services (सेवेचे उत्पादन)
+
+The main question is: what benefit is the customer really seeking? A restaurant manager thinks he sells food. But a customer may be seeking an outing, a change from home, relaxation, entertainment or even status. Service marketing succeeds only when the supplier's view matches the customer's view. To find this match, the manager analyses the service at five levels.
+
+1. *Customer benefit concept.* The service must start from the benefits customers want. This is hard, because customers may not know or express their wants clearly, may want a bundle of benefits, and their wants change with experience and rising expectations.
+2. *Service concept.* This defines the specific benefits the firm will give, and answers "What business are we in?" A centre for performing arts is in the business of entertainment and recreation.
+3. *Service offer.* This gives shape to the concept: drama, music, dance or poetry; within music, vocal or instrumental, Hindustani or Carnatic. It has intangible elements (the performance) and tangible elements (seats, acoustics, air-conditioning, snack bar, toilets). The manager can fully control the tangible part but can only lay down norms for the intangible part, such as the length of a recital.
+4. *Service form.* This decides how the service is sold: a yearly membership, a season ticket, a daily ticket, or a separate ticket for each show with a higher price for a star performer.
+5. *Service delivery system.* This is the people and **facilitating goods (सेवेला आधार देणाऱ्या वस्तू)** through which the service reaches the customer. In a bank, the withdrawal slip and the clerk; in a restaurant, the waiters; for a lawyer, his competence (people) and his office, door plate and letterhead (physical evidence).
+
+A firm usually offers a **range of services (सेवांची श्रेणी)**, and must decide its length and width, how the services support each other, and how they compare with competitors. The book's example is a club offering swimming and badminton lessons for children, card rooms and billiards for adults, a beauty parlour and yoga for women, and conference rooms for business groups. Each service must target a segment with a definite need; children's classes succeed only if parents feel the money spent saves their own time.
+
+> **मराठीत समजून घ्या:** ग्राहकाला नेमका कोणता फायदा हवा आहे, हे सेवेच्या उत्पादनाचे मूळ आहे. गणपती मंडळाचा कार्यक्रम घ्या: करमणूक ही मूळ संकल्पना; नाटक, भजन, लावणी हे प्रत्यक्ष सेवा-प्रस्ताव; पूर्ण दहा दिवसांचा पास की रोजचे तिकीट हा सेवेचा प्रकार; आणि स्वयंसेवक, मंडप, खुर्च्या ही सेवा पोहोचवण्याची यंत्रणा. कलाकार किती छान गाईल हे आपल्या हातात नसते, पण मंडप आणि ध्वनी व्यवस्था आपण नियंत्रित करू शकतो.
+
+### 7. Pricing of services (सेवांचे किंमत निर्धारण)
+
+For goods we simply say "price". For services, different words are used: admission (theatre), commission (broker), fare (transport), fee (lawyer), interest (use of money), premium (insurance), rent (property), salary (employee), tariff (electricity, telecom) and tuition (education). This shows how varied service pricing is.
+
+#### Why service pricing is difficult (सेवांची किंमत ठरवणे अवघड का?)
+
+First, **perishability** means unused capacity cannot be stored, so prices are used to shift demand. Hotels and airlines cut rates in the off-season, and telecom firms once charged less after office hours. Second, high **intangibility** makes cost hard to calculate, so prices of doctors, consultants and lawyers vary and are sometimes negotiated. When the tangible part is larger and the service is uniform, as in dry-cleaning, cost per unit is easy to find and a uniform price is possible. The more unique a service, the more freedom the provider has; price may then follow the client's ability to pay and act as a signal of **quality (दर्जा)**. Third, many service prices are **regulated (नियंत्रित)** by government or trade bodies: bank charges, electricity and water rates and rail fares in India, and international air and sea freight by agreements among carriers. In such cases the firm has little freedom.
+
+#### Pricing methods (किंमत ठरवण्याच्या पद्धती)
+
+*Cost-based pricing.* The price is fixed on the cost of the most efficient unit, often by government or an industry body. It restricts entry and aims at a minimum profit.
+
+*Market-oriented pricing.* This is either competition-oriented (match the competitor or go lower to win market share) or customer-oriented (vary price by the customer's ability to pay).
+
+#### Seven pricing tactics (किंमत ठरवण्याचे सात डावपेच)
+
+1. *Differential or flexible pricing (भिन्न दर).* Different prices by the customer's ability to pay (consultants), by time (season and peak hours in hotels, airlines, telecom) or by place (balcony versus front row; rent in better colonies). It reduces the effect of perishability. Today Indian airlines and cab apps like Ola and Uber use dynamic, demand-based fares on the same idea.
+2. *Discount pricing.* A commission to intermediaries like ad agencies, stock brokers and property dealers, or a discount to fill slack hours or to let customers try a new service.
+3. *Diversionary pricing.* A low price for a basic service to attract customers, who then buy extras. A restaurant's cheap basic meal leads to sales of drinks and desserts.
+4. *Guaranteed pricing.* Payment only after the result. A placement agency charges only when you get the job; a property dealer only after the deal is done.
+5. *High price maintenance.* A high price is kept because buyers link it with quality, as with famous doctors and lawyers.
+6. *Loss leader pricing.* A low starting price to win business, hoping to charge more later. The danger is that the low price becomes permanent in the customer's mind.
+7. *Offset pricing.* A low basic price but high prices for extra services. A gynaecologist may charge a low fee for monthly check-ups but more for the delivery and post-delivery visits.
+
+> **मराठीत समजून घ्या:** सेवेची किंमत ठरवणे अवघड आहे कारण सेवा साठवता येत नाही, तिचा खर्च नेमका मोजता येत नाही आणि वीज, रेल्वे, बँक यांचे दर सरकार ठरवते. म्हणून दिवाळीत एसटीचे भाडे, सुट्टीत हॉटेलचे दर जास्त आणि मंदीच्या काळात कमी असतात (भिन्न दर). प्लेसमेंट एजन्सी नोकरी लागल्यावरच फी घेते (हमी दर). प्रसिद्ध डॉक्टर मुद्दाम जास्त फी घेतो कारण लोक जास्त फी म्हणजे चांगला डॉक्टर असे मानतात.
+
+### 8. Promotion of services (सेवांचे प्रवर्तन)
+
+Promotion of services is harder than promotion of goods for three reasons. The customer depends on subjective impressions, not concrete evidence. He judges the service by the performer. And since he cannot sample it, buying a service feels riskier. The four tools are the same as for goods: advertising, personal selling, publicity and sales promotion.
+
+**Advertising (जाहिरात).** Cinemas, airlines, railways, hotels, tourism and insurance advertise heavily. Doctors, lawyers and accountants traditionally avoided it (a 1978 study by Darling and Hackett found a negative attitude), but this is slowly changing. The book gives five guidelines: use simple, clear messages; stress benefits; promise only what you can deliver; use testimonials of real customers to build word of mouth; and give tangible clues through well-known personalities or objects. Indian Railways, for example, used sports stars in TV advertising. Where customer-firm contact is high (salons, consultants, doctors), advertising should explain the firm's expertise, build a positive image, show that the firm understands the customer's values, and prepare the ground for the salespeople.
+
+**Personal selling (वैयक्तिक विक्री).** Because the service cannot be separated from the performer, a consultancy usually sends a real consultant, not a salesman, to win business. This works but is costly. It becomes cheaper through **derived demand (जोडलेली मागणी)**, by tying up with related services: a bank may recommend a consultant to new borrowers, and hotels may join airlines in package tours. Professionals also stay visible through clubs, professional bodies and community work.
+
+**Publicity (प्रसिद्धी).** This is unpaid news or editorial coverage. It is possible when the service is new and newsworthy or linked to a social issue. The choice of newspaper or channel must be credible, or the publicity may turn negative.
+
+**Sales promotion (विक्री प्रोत्साहन).** A doctor may charge less on follow-up visits; a paediatrician may send vaccination reminders; a mechanic may give a three-month guarantee on repairs; a chartered accountant may offer the first two visits free. Hotels offer off-season family packages with children free. Such tools fight perishability and reduce the buyer's **perceived risk (खरेदीतील धोक्याची भावना)**.
+
+> **मराठीत समजून घ्या:** सेवा आधी पाहता येत नसल्यामुळे ग्राहकाला धोका वाटतो. म्हणून जाहिरातीत साधा संदेश, खरे फायदे, समाधानी ग्राहकांचे अनुभव आणि ओळखीचा चेहरा वापरावा. फुकट पहिली भेट, दुरुस्तीवर तीन महिन्यांची हमी, लसीकरणाची आठवण करून देणारा संदेश हे सगळे ग्राहकाचा विश्वास वाढवतात. कधीही न पाळता येणारे वचन देऊ नये.
+
+### 9. Distribution (place) of services (सेवांचे वितरण)
+
+Distribution of services is limited by inseparability: doctors, teachers and mechanics can serve only a small, local market. Some services also have a fixed location (universities, hospitals, restaurants), so the customer must come to them. The book gives three decisions.
+
+*Decision 1 — Location.* Ask: How important is location to the customer? For dry-cleaning and fast food, convenience is critical and a poor location loses sales; for a good doctor or beauty parlour, customers will travel for reputation. Is the service based on technology or on people, and can it be moved without losing quality? Will **complementary services (पूरक सेवा)** nearby bring more customers, like a garage next to a petrol pump?
+
+*Decision 2 — Direct or through intermediaries.* Inseparable services must be sold directly. Others use middlemen: hotels and airlines use travel agents and tour operators; life insurance uses agents; shares use stock brokers; jobs use employment agencies; financial services use banks. Today online travel portals and food-delivery apps play this role.
+
+*Decision 3 — Reach more customers at low cost.* The book names three innovations:
+
+- *Leasing and rental.* Leasing grew in India after 1982. Firms use machines and buildings on rent instead of buying. In services, **time-sharing (कालवाटप पद्धत)** of holiday resorts lets members use rooms for a fixed number of days each year; Sterling Resorts is one example from the book.
+- *Franchising (फ्रँचायझी — नाव व पद्धत वापरण्याचा परवाना).* The right to use a trade name, trademark or system in return for a fee or royalty. It works where some uniformity is possible, as in restaurants, salons and gyms. Kwality restaurants and hotel chains like Holiday Inn and Sheraton grew this way; today Indian brands like Naturals salons and many food chains also use it.
+- *Integrated service systems.* One firm offers linked services: ITDC hotels also ran conducted tours; Taj and Oberoi chains book rooms across their group; travel agents sell package tours covering visa, forex, tickets and local travel.
+
+> **मराठीत समजून घ्या:** डॉक्टर एकाच वेळी दोन गावांत बसू शकत नाही, म्हणून सेवेचे वितरण मर्यादित असते. इस्त्रीचे दुकान घराजवळच हवे, पण चांगल्या डॉक्टरकडे लोक दूरवरूनही जातात. पेट्रोल पंपाशेजारी गॅरेज असले की धंदा वाढतो. विमा एजंट, ट्रॅव्हल एजंट हे सेवांचे मध्यस्थ आहेत. फ्रँचायझी म्हणजे प्रसिद्ध नाव आणि पद्धत वापरण्याचा परवाना घेऊन आपल्या गावात तसेच दुकान चालवणे.
+
+### 10. People (माणसे — कर्मचारी व ग्राहक)
+
+People matter in two roles: as performers of the service and as customers. E. M. Johnson wrote that a customer sees a company through its employees, so every employee is a salesman for the firm's service.
+
+#### Service personnel (सेवा देणारे कर्मचारी)
+
+The customer can rarely separate the service from the person giving it. Before mobile phones, many people waited endlessly for a trunk-call operator to answer, and that behaviour shaped the whole image of the telephone department. Services differ by contact level. In a **high-contact (जास्त संपर्काची)** service, the customer spends much of the total time inside the system, as in restaurants, hospitals, hotels and schools. In a **low-contact** service, contact is brief, as with a telephone network or postal service. (The IGNOU text calls restaurants, hospitals and schools "low contact" by a printing slip; by its own definition and by Unit 15, they are high-contact services.)
+
+Staff are also visible or invisible. In a restaurant the waiter is visible and the cook is not. If the rice is badly cooked, it is the cook's fault, but the waiter faces the customer's anger, and his behaviour decides whether the customer returns. So the marketer must give most training to visible, front-line staff, especially in high-contact services. Ways to improve staff performance:
+
+1. Careful selection and training of personnel.
+2. Clear norms, rules and procedures so that behaviour is consistent.
+3. Consistent appearance, such as uniforms.
+4. Reducing personal contact through automation and computerisation where possible, such as ATMs and online booking.
+
+#### Customers (ग्राहक)
+
+Customers influence other customers. One satisfied client of a doctor, lawyer or consultant brings many more through word of mouth, so the first task is to fully satisfy existing customers. The type of customers also attracts or repels others. A person may join a club or college because "people like me" or the people he aspires to be are already there; he may avoid it if he dislikes the existing crowd. So the firm must decide the class of customers it wants and tune its building, staff appearance and service style to that image.
+
+> **मराठीत समजून घ्या:** बँकेत गेल्यावर कर्मचारी हसून बोलला तर बँक चांगली वाटते, उद्धट बोलला तर बँकच वाईट वाटते. स्वयंपाकी दिसत नाही, पण वाढपी दिसतो, म्हणून वाढप्याला जास्त प्रशिक्षण द्यावे. ग्राहकही एकमेकांवर परिणाम करतात: एका समाधानी रुग्णामुळे डॉक्टरकडे अनेक नवे रुग्ण येतात. एखाद्या क्लासमध्ये हुशार मुले दिसली की पालक आपल्या मुलालाही तिथेच घालतात.
+
+### 11. Physical evidence (भौतिक पुरावा)
+
+A clean clinic, a restaurant's exterior and decor, comfortable cinema seats and good airport facilities all shape the customer's image of a service. These are the physical, tangible and controllable parts of a service; together they are its **physical evidence (भौतिक पुरावा — सेवेचे दृश्य संकेत)**. There are two kinds.
+
+*Peripheral evidence (गौण पुरावा).* The customer gets and keeps it, but it has no value by itself: an air ticket, a cheque book, a hotel booking receipt, or the hotel's matchbox, pen and writing pad. A cheque book is useless without money in the account. It should match the firm's desired image and remind the customer of the firm.
+
+*Essential evidence (मूलभूत पुरावा).* The customer cannot take it away: the building, its size and design, the interior layout and decor, the logo. It creates the atmosphere. Compare the long driveway, liveried doorman and grand lobby of a five-star hotel with the bright colours, loud music and lights of a fast-food outlet: one says rich and formal, the other relaxed and casual.
+
+The manager uses physical evidence in two ways. First, make the service more tangible: credit cards give a physical form to credit; uniform staff dress, colour schemes and standard decor create identity. Examples are the Kwality ice-cream design and Indian Airlines' white and orange colours from the book; today IndiGo's blue-and-white look and Taj Hotels' decor play the same role. Second, make the service easier to understand: tour operators give full details of hotels, food and transport to reduce anxiety, and ad agencies assign one account executive to each client.
+
+> **मराठीत समजून घ्या:** सेवा दिसत नाही, म्हणून ग्राहक आजूबाजूच्या वस्तूंवरून दर्जा ठरवतो. दवाखान्याची स्वच्छता, बँकेची इमारत, कर्मचाऱ्यांचा गणवेश, पासबुक, एटीएम कार्ड हे सगळे भौतिक पुरावे आहेत. पासबुक घरी नेता येते (गौण पुरावा), पण बँकेची इमारत नेता येत नाही (मूलभूत पुरावा). लग्नाचा हॉल पाहूनच आपण जेवण कसे असेल याचा अंदाज करतो.
+
+### 12. Process (सेवा देण्याची प्रक्रिया)
+
+**Process (प्रक्रिया)** is the system and set of steps by which the customer receives the service. In a fast-food outlet you buy a coupon at one counter and collect food at another. In a factory, operations turn inputs into a finished product; in a service there is no clear input and output, only the adding of value or utility for the customer. The book gives three kinds of delivery process:
+
+1. *Line operations (क्रमवार प्रक्रिया).* The customer moves through steps in a fixed order, as in a self-service restaurant or supermarket where you pick items and pay at the exit. Suitable for standard, routine services.
+2. *Job shop operations (गरजेनुसार प्रक्रिया).* Customers need different combinations of services in different orders. In a hospital some patients need only OPD consultation, others need X-rays and medicines, others surgery. Restaurants and colleges also work this way.
+3. *Intermittent operations (अधूनमधून होणारी प्रक्रिया).* Each job is unique and rarely repeated, as in project consultancy or an advertising campaign.
+
+To improve efficiency without losing quality, the manager asks six questions: What are the steps? Are they in logical order? Can steps be removed, combined or rearranged? In which steps is the customer involved? Can customer contact be reduced? Can automation speed up delivery? Indian examples are IRCTC online tickets, bank apps and DigiLocker-based KYC, which cut queues by moving steps online.
+
+> **मराठीत समजून घ्या:** प्रक्रिया म्हणजे ग्राहकाला सेवा मिळेपर्यंतचे टप्पे. डी-मार्टमध्ये ग्राहक स्वतः माल उचलतो आणि शेवटी पैसे भरतो (क्रमवार). दवाखान्यात प्रत्येक रुग्णाचा मार्ग वेगळा असतो (गरजेनुसार). जाहिरात संस्थेचे प्रत्येक काम नवे असते (अधूनमधून). रेल्वेचे तिकीट आता मोबाइलवर निघते, त्यामुळे रांग वाचते; प्रक्रिया सुधारण्याचे हे उत्तम उदाहरण आहे.
+
+### Example (उदाहरण)
+
+> *Example (hypothetical):* Dr. Kulkarni opens "Arogya Diagnostics" in Nashik. *Intangibility:* she publishes clear test packages and shows NABL-style quality certificates and machine names, so the service feels concrete. *Inseparability and variability:* she trains every technician in one standard way of drawing blood and greeting patients. *Perishability:* she offers lower rates for tests booked between 2 and 5 pm, when the lab is usually idle (differential pricing), and a free home sample pick-up for senior citizens. *People:* front-desk staff wear uniforms and are trained to explain reports politely. *Physical evidence:* a clean waiting room, drinking water, neat report folders and an SMS link to download reports. *Process:* online booking, token numbers and reports on WhatsApp reduce waiting. *Promotion:* reminder messages for yearly check-ups and a tie-up with nearby clinics bring derived demand. In one year, word of mouth from satisfied patients becomes her biggest source of new customers.
+
+> **मराठीत समजून घ्या:** डॉ. कुलकर्णींच्या प्रयोगशाळेत सातही P दिसतात. तपासण्यांचे स्पष्ट पॅकेज आणि दर्जाचे प्रमाणपत्र सेवेला "दिसणारे" बनवतात. दुपारी कमी दर ठेवल्याने रिकामा वेळ वापरला जातो. गणवेशातले, नम्र कर्मचारी आणि स्वच्छ प्रतीक्षालय विश्वास वाढवतात. मोबाइलवर अहवाल मिळाल्याने रुग्णाचा वेळ वाचतो. समाधानी रुग्णच पुढे नवे रुग्ण घेऊन येतात.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Unique characteristics of services that make them different from products | Dec 2021 Q3(a) |
+| Short note: Service delivery system | Dec 2021 Q4(d) |
+| Concept of services; people, physical evidence and place for a diagnostic centre and a restaurant | Jun 2023 Q3(b) |
+| Why pricing of services is challenging; pricing methods for services | Jun 2024 Q3(b) |
+| Physical evidence of a bank and a restaurant; role of personnel; customers influencing customers (Section B) | Jun 2025 Q5 |
+| Four characteristics of services, their marketing challenges, adapting the mix | Jun 2026 Q3(b) |
+
+Solved answer: see MMPC-006-Solved-June-2023.md Q3(b)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q3(b)  
+Solved answer: see MMPC-006-Solved-June-2025.md Q5  
+Solved answer: see MMPC-006-Solved-June-2026.md Q3(b)
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Service = intangible activity or benefit with no ownership (Kotler, Stanton); start from the customer's want (Havmor case).
+2. Growth reasons: affluence, leisure, working women, longer life, complex products and life, ecology, new products.
+3. Five features: intangibility, inseparability, heterogeneity, perishability, no ownership; each has a problem and a remedy.
+4. 7Ps = 4Ps + people, physical evidence (peripheral, essential), process (line, job shop, intermittent).
+5. Seven pricing tactics: differential, discount, diversionary, guaranteed, high-price maintenance, loss leader, offset.
+
+## Unit 14 — Digital Marketing (डिजिटल विपणन)
+
+```markmap
+# Digital Marketing (डिजिटल विपणन)
+## Meaning (अर्थ)
+### Internet, devices, platforms
+### Definitions - IDM, Kotler, Chaffey, AMA
+## History (इतिहास)
+### 1980s databases
+### 1990s CRM, Google
+### 2000s social media
+## Traditional vs digital (पारंपरिक व डिजिटल)
+### One-way vs two-way (एकमार्गी, दुतर्फी)
+### AIDA funnel
+## Push and pull (ढकल व ओढ पद्धत)
+### Push - PPC, ads
+### Pull - SEO, content
+## Importance (महत्त्व)
+### Low cost, measurable, ROI
+## Online presence (ऑनलाइन अस्तित्वाचे प्रकार)
+### Transactional, service, brand, portal
+## Types (प्रकार)
+### SEM, SEO, PPC
+### Social media, content, email
+### Influencer, viral, mobile
+## Future (भविष्य)
+### Chatbots, voice, geo-fencing
+### Micro-influencers, interactive content
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Earlier, people read a newspaper advertisement or heard a radio jingle and then went to a shop to buy. Today they search on Google, compare prices on Amazon or Flipkart, read reviews on YouTube and order from a mobile phone. **Digital marketing (डिजिटल विपणन — इंटरनेट व इलेक्ट्रॉनिक माध्यमांतून विपणन)** is the use of the internet, digital technologies and devices such as computers, mobiles and tablets to promote products, brands and services. Its biggest strengths are two-way communication, precise targeting, low cost and real-time measurement of results. This unit covers its meaning, history, difference from traditional marketing, push and pull approaches, importance, types of online presence, main tools like SEO, PPC and social media, and future trends.
+
+> **मराठीत समजून घ्या:** आधी आपण वर्तमानपत्रात जाहिरात वाचून दुकानात जायचो. आता मोबाइलवर शोधतो, किमती तुलना करतो, लोकांचे अनुभव वाचतो आणि घरबसल्या मागवतो. कंपन्या इंटरनेट, मोबाइल आणि समाजमाध्यमे वापरून जे विपणन करतात त्याला डिजिटल विपणन म्हणतात. यात ग्राहकही कंपनीशी बोलू शकतो आणि कंपनीला लगेच कळते की जाहिरात किती जणांनी पाहिली आणि किती जणांनी खरेदी केली.
+
+### 2. Internet and digital marketing (इंटरनेट आणि डिजिटल विपणन)
+
+Digital marketing grew with the internet. In the late 1960s the US Defense Department funded ARPANET, which used **packet switching (माहितीचे छोटे तुकडे करून पाठवणे)** to let many computers talk on one network. In the early 1990s Tim Berners-Lee's World Wide Web made the online world usable by ordinary people. With Web 1.0 the term "digital marketing" (also called online marketing) came into use in the 1990s.
+
+The key difference from traditional marketing is the direction of communication. A billboard, TV or print advertisement is **one-way (एकमार्गी)**: the customer cannot reply to it. Digital marketing is **two-way (दुतर्फी)**. For example, a customer can order a Fastrack watch on the brand's website, then post photos, a review or a complaint on its social media page. Customers can also like, share and comment on each other's posts, so communication becomes many-to-many. The book also counts some non-internet electronic channels, such as TV, SMS and MMS, cold calls and caller tunes, as part of digital marketing.
+
+> **मराठीत समजून घ्या:** इंटरनेटचा जन्म अमेरिकेच्या संरक्षण खात्याच्या ARPANET प्रकल्पातून झाला आणि १९९० च्या दशकात वर्ल्ड वाइड वेबमुळे ते सर्वसामान्यांपर्यंत पोहोचले. पारंपरिक जाहिरात म्हणजे गावातल्या भिंतीवरची जाहिरात: आपण फक्त वाचू शकतो, उत्तर देऊ शकत नाही. डिजिटल जाहिरातीत आपण लगेच प्रश्न विचारू शकतो, तक्रार करू शकतो आणि मित्रांना पाठवू शकतो.
+
+### 3. Definitions of digital marketing (डिजिटल विपणनाच्या व्याख्या)
+
+Different authors define digital marketing from different angles. For the exam, write two or three with names and then give the common idea.
+
+| Author / body (year) | Definition in short | What it stresses |
+|---|---|---|
+| Institute of Direct and Digital Marketing (IDM) | Managing marketing through electronic media (web, e-mail, interactive TV, wireless) together with digital data on customer behaviour | Media plus customer data |
+| Smart Insights (2000) | Achieving marketing objectives by applying digital technologies | Objectives |
+| Kotler and Armstrong (2009) | Direct marketing that links buyers and sellers electronically through e-mail, websites, forums, interactive TV, mobile | Direct link |
+| Bains et al. (2011) | Many-to-many communication that promotes products in a timely, relevant, personal and cost-effective way | Personal, low cost |
+| Chaffey (2012) | Using the internet and digital technologies together with traditional communication to achieve marketing objectives | Mix with traditional |
+| Kingsnorth (2016) | Applying all marketing techniques to digital channels like SMS, search, e-mail, websites, social media, mobile | Cost-effective channels |
+| American Marketing Association | Use of digital or social channels to promote a brand or reach consumers | Channels |
+
+(The book also quotes the Chartered Institute of Marketing's line "the management process responsible for identifying, anticipating and satisfying customer requirements profitably". Note that this is CIM's general definition of marketing, which applies equally to digital marketing.)
+
+*Common idea:* digital marketing means using digital channels and customer data to reach, engage and satisfy customers in a personal, measurable and cost-effective way, usually together with traditional methods.
+
+> **मराठीत समजून घ्या:** सगळ्या व्याख्यांचा सार एकच आहे: इंटरनेट, मोबाइल, ई-मेल, समाजमाध्यमे अशी डिजिटल साधने आणि ग्राहकांची माहिती वापरून कमी खर्चात, नेमक्या माणसापर्यंत पोहोचणे. कोटलर याला थेट विपणनाचा प्रकार म्हणतात, तर चॅफी म्हणतात की डिजिटल आणि पारंपरिक दोन्ही पद्धती एकत्र वापराव्यात. उत्तरात दोन-तीन व्याख्या नावांसह लिहा.
+
+### 4. History and evolution of digital marketing (डिजिटल विपणनाचा इतिहास)
+
+```mermaid
+flowchart TD
+    A["1980s<br/>PCs, customer databases"] --> B["1990s<br/>WWW, CRM tools, Google 1998"]
+    B --> C["2000s-2010s<br/>Facebook, WhatsApp, smartphones"]
+    C --> D["2020s<br/>short video, UPI, AI chatbots"]
+```
+*Figure: Growth of digital marketing decade by decade (draw this in the exam)*
+
+*1980s — databases.* IBM launched its personal computer in 1981. Firms realised the value of customer relationships and began keeping **digital databases (ग्राहकांच्या माहितीचे संगणकीय भांडार)** of customers, prospects and contacts. Around 1986 Robert Kestenbaum and Robert Shaw built database-marketing models with campaign management, contact optimisation, sales automation and marketing analytics. The book's Indian example is Westside, whose billing staff collect your phone number, birthday and anniversary and later send greetings and sale alerts.
+
+*1990s — CRM and search.* **Customer Relationship Management (CRM)** software, which tracks all interactions with present and future customers, became popular. Sales Force Automation (SFA), which automates sales tasks, was its first step. By 1998 Google had become the leading search engine, giving rise to search marketing, and by 1999 internet-based eCRM tools allowed firms to update customer data continuously.
+
+*2000s onward — social media.* Facebook, LinkedIn, WhatsApp, Snapchat and later Instagram changed how firms do business. Many firms began spending a large part of their marketing budget on digital media. (Strictly, WhatsApp came in 2009 and Snapchat in 2011, so this phase covers the 2000s and early 2010s.) In India, cheap 4G data after 2016, smartphones and UPI payments pushed digital marketing into small towns as well.
+
+> **मराठीत समजून घ्या:** १९८० च्या दशकात कंपन्यांनी संगणकात ग्राहकांची यादी ठेवायला सुरुवात केली. १९९० च्या दशकात ग्राहक संबंध व्यवस्थापनाचे सॉफ्टवेअर आणि गूगल आले. २००० नंतर फेसबुक, व्हॉट्सॲपसारखी समाजमाध्यमे आली. भारतात २०१६ नंतर स्वस्त इंटरनेट आणि यूपीआयमुळे गावातला दुकानदारही व्हॉट्सॲपवर ऑर्डर घेऊ लागला.
+
+### 5. Traditional marketing vs digital marketing (पारंपरिक व डिजिटल विपणन)
+
+**Traditional marketing (पारंपरिक विपणन)** uses flyers, billboards, newspapers, magazines, TV and radio to promote products. It follows the **AIDA model (लक्ष, रस, इच्छा, कृती)**: Attention, Interest, Desire and Action. The book's example is a new face mask: an advertisement catches your attention; a video or poster with details creates interest; explaining its benefits creates desire; and buying it or adding it to the cart is action.
+
+**Digital marketing** began with the internet and electronic devices. Products are introduced, promoted and sold through online platforms such as Google, Facebook, Instagram, YouTube, X (formerly Twitter), Amazon, Flipkart, Myntra and Ajio.
+
+| Basis | Traditional marketing | Digital marketing |
+|---|---|---|
+| Communication | One-way, from firm to customer | Two-way and many-to-many |
+| Media | Print, TV, radio, billboards, flyers | Search, social media, e-mail, websites, apps |
+| Reach | Mostly local or national | Local to global at once |
+| Targeting | Broad mass audience (by city, channel, newspaper) | Precise: by age, gender, location, interests, past behaviour |
+| Cost | High; costly prime slots and print runs | Lower; pay per click or per view; suits small budgets |
+| Measurement | Hard; based on circulation or TRP estimates | Real-time, exact (clicks, views, conversions) |
+| Changes | Hard to change once printed or aired | Can be edited or re-targeted any time |
+| Customer engagement | Low; no instant reply | High; likes, shares, comments, reviews |
+| Speed of result | Slow to build | Fast, but needs constant updating |
+
+*Case example from the book — Coca-Cola in India.* For decades Coca-Cola used hoardings, newspapers and TV. Later it ran the "Share a Coke" campaign, printing popular names (in India, also in Indian languages) on bottles and inviting people to share photos on social media. The campaign combined offline packaging with online sharing and gave a personalised brand experience. It shows that the best results come when traditional and digital work together.
+
+*On audience targeting (asked in Jun 2026).* Traditional media choose an audience indirectly, by picking a newspaper, a TV channel or a city. Digital media target the individual: a brand can show an ad only to women aged 25–35 in Pune who searched for running shoes last week, can re-show it to people who left items in the cart (**retargeting — पुन्हा लक्ष्य करणे**), and can test two versions to see which works better.
+
+> **मराठीत समजून घ्या:** पारंपरिक विपणन म्हणजे जत्रेत भोंग्यावरून सगळ्यांना एकच घोषणा. डिजिटल विपणन म्हणजे प्रत्येकाच्या कानात त्याच्या आवडीचे सांगणे. वर्तमानपत्रातली जाहिरात किती लोकांनी वाचली ते नक्की कळत नाही, पण ऑनलाइन जाहिरात किती जणांनी पाहिली, किती जणांनी क्लिक केले हे लगेच कळते. तरीही ग्रामीण भागात टीव्ही आणि भिंतीवरच्या जाहिराती आजही उपयोगी आहेत, म्हणून दोन्हींचा मेळ घालावा.
+
+### 6. Push and pull approaches of digital marketing (ढकल व ओढ पद्धती)
+
+```mermaid
+flowchart TD
+    A["Digital marketing approaches"] --> P["Push - firm sends message<br/>ढकल पद्धत"]
+    A --> L["Pull - customer comes searching<br/>ओढ पद्धत"]
+    P --> P1["TV, radio, direct mail<br/>PPC search ads"]
+    P --> P2["Quick sales, launches,<br/>stock clearance"]
+    L --> L1["SEO, content,<br/>social media posts"]
+    L --> L2["Long-term growth,<br/>loyalty, organic traffic"]
+```
+*Figure: Push versus pull in digital marketing (draw this in the exam)*
+
+#### Push marketing (ढकल पद्धत)
+
+**Push marketing** is basically traditional, outbound marketing. The firm pushes its message to the audience through TV, radio, direct mail, print, billboards and paid online ads. It is a broad "shotgun" approach that makes the brand visible quickly, but at a cost. **Pay-per-click (PPC)** search ads are a popular digital form: the advertiser pays a small amount each time someone clicks. Push is the main strategy when a firm wants to:
+
+- launch a new business, website, product, holiday package or seasonal event;
+- promote sales and generate quick sales or cash flow;
+- enter a new niche market or build recognition against competitors;
+- clear stock before the end of a season;
+- support a multi-channel strategy.
+
+*Book example:* Abhinav Sood starts a new travel agency, Galaxia, in New Delhi. He uses TV, radio and print ads, search ads for seasonal trips to Kullu-Manali, Coorg and Darjeeling, discount offers on weekend getaways and off-season Goa trips, and promotion of a Maldives package. All are push tools to get quick visibility and cash flow.
+
+*Advantages:* quick results, high visibility, good for launches and short-term targets. *Limitations:* costly, can annoy people (unwanted ads, spam), effect stops when spending stops, lower trust.
+
+#### Pull marketing (ओढ पद्धत)
+
+**Pull marketing** draws customers naturally by creating high-value, relevant content that people are already searching for. It respects the needs of users who actively seek information. Its main tools are **search engine optimisation (SEO — शोधयंत्रात वरचे स्थान मिळवण्याची पद्धत)**, display ads and creative social-media content. Pull is the main strategy when a firm wants:
+
+- long-term growth and leadership in a niche;
+- stronger loyalty and brand recognition through engagement;
+- more social-media traffic and organic, referral and social traffic to its site;
+- higher revenue at affordable cost;
+- to engage customers at the top of the funnel, even before they know what they want.
+
+*Book example:* Nisha Malik always found Amazon at the top of search results because Amazon keeps its content SEO-friendly. During the lockdown she downloaded the app. It welcomed her, notified her of new items and exclusive deals, reminded her about wish-list discounts, followed her on social sites with recently viewed products, and told her about new categories like masks and sanitisers. Amazon became her "go-to" shop. Swiggy and Zomato use the same pull tools: witty push notifications, food content, ratings and reviews, and personalised suggestions.
+
+*Advantages:* low long-run cost, higher trust, lasting traffic, builds loyalty. *Limitations:* slow to show results, needs continuous good content, success depends on search-engine and platform rules that keep changing.
+
+In practice firms combine both: push to launch and create a spike, pull to build a lasting relationship.
+
+> **मराठीत समजून घ्या:** ढकल पद्धत म्हणजे फेरीवाला घरोघरी जाऊन माल दाखवतो; लगेच विक्री होते, पण खर्च जास्त. ओढ पद्धत म्हणजे गावातले नावाजलेले मिठाईचे दुकान; लोक स्वतः शोधत येतात. नवा व्यवसाय सुरू करताना जाहिरात देऊन ओळख करून द्यावी (ढकल), आणि मग उपयुक्त माहिती, चांगले अनुभव आणि गूगलवरचे वरचे स्थान यांतून ग्राहक कायम टिकवावेत (ओढ).
+
+### 7. Importance of digital marketing (डिजिटल विपणनाचे महत्त्व)
+
+A well-planned digital strategy usually gives a better **return on investment (ROI — गुंतवणुकीवरील परतावा)** than traditional media. The book explains why. In print, the real number of readers who see your ad is always lower than the circulation, because many copies stay unsold. Digital ads can be customised and changed in real time, so the risk is lower. Platforms such as Google Ads (called Google AdWords until 2018) charge per click rather than per impression, so you may pay nothing for people who only see the ad. This suits small businesses with limited budgets.
+
+*Data quoted in the book (keep the year with each figure):* there were 4.66 billion active internet users in the world in January 2021, about 59.5% of the world's population, and 92.6% of them used mobiles. According to Statista data quoted in the book, India's internet penetration rose from about 4% in 2007 to about 50% in 2020, and India had almost 700 million internet users in 2020. In 2019 there were about 264 million rural and 310 million urban internet users. The book also notes a gender and age gap: fewer women, rural people and older adults use the internet, so including them can grow India's digital footprint further.
+
+*Benefits for a business (from the book):*
+
+1. Low cost and high flexibility.
+2. Easy reach to mobile users and online shoppers.
+3. Ability to speak with authority on product and industry topics through social media.
+4. Chances to work with influencers who can endorse the brand.
+5. Use of many media types (text, image, video) in one plan.
+6. Tracking of the customer's purchase journey through his digital footprints.
+7. Higher expected return on investment.
+
+*For an FMCG firm (a likely exam angle):* a brand like Maggi or Surf Excel can run targeted YouTube and Instagram ads, sell through quick-commerce and e-commerce apps, use influencer recipe or cleaning videos, measure each campaign, and collect consumer data for new variants, all at a lower cost per contact than TV alone.
+
+> **मराठीत समजून घ्या:** वर्तमानपत्राच्या सगळ्या प्रती विकल्या जात नाहीत, म्हणून जाहिरात सगळ्यांपर्यंत पोहोचतेच असे नाही. ऑनलाइन जाहिरातीत फक्त क्लिकचे पैसे द्यावे लागतात आणि जाहिरात कधीही बदलता येते. पुस्तकातील आकड्यांनुसार २०२० मध्ये भारतात सुमारे ७० कोटी लोक इंटरनेट वापरत होते आणि खेड्यांतही वापर झपाट्याने वाढत होता. त्यामुळे लहान दुकानदारालाही कमी खर्चात मोठ्या बाजारपेठेपर्यंत पोहोचता येते.
+
+### 8. Types of online presence (ऑनलाइन अस्तित्वाचे प्रकार)
+
+Chaffey and Ellis-Chadwick (2015) describe four main types of website. They are not watertight; one company's site may combine several.
+
+1. *Transactional e-commerce site (ऑनलाइन खरेदी-विक्रीचे संकेतस्थळ).* Customers can buy online, so the site contributes directly to sales. It also informs those who prefer to buy offline. Examples: Amazon, BigBasket, Myntra.
+2. *Services-oriented relationship-building site.* Products are not sold online; the site gives detailed information to help buying decisions, generates enquiries and leads, and supports existing customers. Examples: Hyundai, Volkswagen, Philips, TripAdvisor.
+3. *Brand-building site.* It gives an online experience of the brand to support it, usually for low-cost, high-volume FMCG brands. Example from the book: ITC's Aashirvaad microsite with recipes and brand stories.
+4. *Portal or media site (माहितीचे प्रवेशद्वार).* It offers news and information on many topics and links to other sites. It earns through advertising, commission on sales and sale of customer lists. Examples: MSN, Yahoo; in India, news portals like those of major newspapers.
+
+> **मराठीत समजून घ्या:** काही संकेतस्थळांवर थेट खरेदी होते (ॲमेझॉन). काहींवर फक्त माहिती मिळते आणि खरेदी शोरूममध्ये होते (ह्युंडाई). काही फक्त ब्रँडची ओळख आणि आपुलकी वाढवतात (आशीर्वाद आट्याच्या पाककृती). आणि काही बातम्या व माहितीचे प्रवेशद्वार असतात, जे जाहिरातीतून कमावतात. एकाच कंपनीचे संकेतस्थळ यांपैकी अनेक कामे एकाच वेळी करू शकते.
+
+### 9. Different types of digital marketing (डिजिटल विपणनाचे प्रकार)
+
+Big brands use almost all of the following; small firms with small budgets choose a few that suit their business and goals.
+
+#### 9.1 Search Engine Marketing — SEM (शोधयंत्र विपणन)
+
+SEM brings visitors to a website through search engines, using both unpaid SEO and paid PPC. **Keywords (मुख्य शोधशब्द)** are its foundation: the firm lists words that its prospective customers actually type. A cotton-clothing shop may choose "pure cotton kurta", "cotton shirts for summer" and similar phrases. SEM suits both big and small businesses.
+
+#### 9.2 Search Engine Optimisation — SEO (शोधयंत्र अनुकूलन)
+
+SEO improves a website so that it ranks higher on the **Search Engine Results Page (SERP)** of Google, Bing or YouTube, without paying for the position. Most users never go to "page 2", so ranking on page one matters. Search engines use **crawlers (संकेतस्थळे वाचणारे स्वयंचलित प्रोग्राम)** to read and index pages. The firm researches keywords, studies competitors, improves content and builds quality links to and from the site. SEO is slow and continuous, but the longer you invest, the better the organic results.
+
+#### 9.3 Pay-Per-Click — PPC (प्रति क्लिक शुल्क जाहिरात)
+
+PPC pushes a site or product to the top of the SERP through payment. The advertiser is charged each time someone clicks. The **cost per click (CPC)** depends on the site's quality score, the keyword and competition, so the firm looks for effective keywords that are not too costly. PPC can be short-term (seasonal deals) or long-term. In short: in SEO the rank is earned; in PPC it is bought.
+
+#### 9.4 Social Media Marketing — SMM (समाजमाध्यम विपणन)
+
+SMM markets through Facebook, Instagram, X, LinkedIn, YouTube and similar platforms to grow followers and reach new customers. The platform depends on the business: Facebook and Instagram suit B2C, LinkedIn suits B2B. Platforms let brands target ads by users' interests, age, gender and location. (The book says Facebook "shares" users' data with brands; more precisely, the platform lets advertisers target these groups, while personal data stays with the platform.) SMM can serve short-term and long-term needs. Amul's topical cartoons and Zomato's witty posts are well-known Indian examples.
+
+#### 9.5 Content marketing (आशय विपणन)
+
+Content marketing does not sell directly. It creates useful, entertaining content (images, videos, blogs) that improves the customer's experience and builds loyalty. Canon sharing photography tips is the book's example; in India, Asian Paints' home-decor ideas and banks' financial-literacy videos follow the same idea. Like SEO, it is a long-term investment.
+
+#### 9.6 E-mail marketing (ई-मेल विपणन)
+
+A form of direct marketing in which offers, newsletters and information are sent to customers' inboxes. The mail must be eye-catching to be opened, and unwanted mail may land in spam. Short-term use: time-bound discount codes. Long-term use: newsletters and blogs that bring traffic and keep post-purchase contact.
+
+#### 9.7 Influencer and affiliate marketing (प्रभावक व संलग्न विपणन)
+
+Brands engage people with large and loyal followings on YouTube and Instagram to promote products through sponsored posts, unique discount codes or prize draws. Affiliates earn a commission on sales made through their links. It is used for quick sales or traffic. Beauty, fashion and gadget brands in India use it widely.
+
+#### 9.8 Viral marketing (विषाणूसारखे पसरणारे विपणन)
+
+The aim is content so funny, trendy or topical that people share it on their own. It works best for B2C brands and is one of the hardest types, so study past successes and failures first. When content goes viral, ROI and brand awareness both jump.
+
+#### 9.9 Radio, television and mobile advertising
+
+The book counts radio and TV as digital marketing when they are delivered and targeted digitally. Music apps like Spotify and Gaana play ads to free users, targeted by age, gender and location. TV is moving to addressable and localised ads and cross-channel campaigns, where the same ad seen on TV is repeated on the viewer's phone. **Mobile advertising** spans all forms (social, search, video) because people spend most screen time on phones. Its sharpest tool is **geo-fencing (भौगोलिक कुंपण — ठरावीक परिसरातील ग्राहकांना संदेश)**: a message is sent when a user enters or leaves a defined area, for example within 5 km of a restaurant.
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Digital marketing | Marketing through internet and electronic devices | डिजिटल विपणन |
+| SEO | Improving a site to rank higher in free search results | शोधयंत्र अनुकूलन |
+| SEM | Getting search traffic by SEO plus paid ads | शोधयंत्र विपणन |
+| PPC / CPC | Paying for each click / the cost of one click | प्रति क्लिक शुल्क |
+| SERP | The results page shown after a search | शोध निकालांचे पान |
+| Keyword | Word users type to search | मुख्य शोधशब्द |
+| Content marketing | Useful content that attracts without direct selling | आशय विपणन |
+| Influencer | Person whose followers trust his advice | प्रभाव टाकणारी व्यक्ती |
+| Geo-fencing | Messages to users within a defined area | भौगोलिक कुंपण |
+| ROI | Return compared with money spent | गुंतवणुकीवरील परतावा |
+
+> **मराठीत समजून घ्या:** गूगलवर "पुण्यातील कॉटन कुर्ता" शोधल्यावर आपले दुकान पहिल्या पानावर यावे म्हणून केलेली मेहनत म्हणजे SEO (फुकट पण वेळखाऊ). पैसे भरून वरचे स्थान घेणे म्हणजे PPC. इन्स्टाग्रामवरची जाहिरात म्हणजे समाजमाध्यम विपणन. उपयुक्त पाककृती किंवा टिप्स देऊन ग्राहक जोडणे म्हणजे आशय विपणन. दुकानाजवळून जाणाऱ्या ग्राहकाच्या मोबाइलवर ऑफरचा संदेश येणे म्हणजे भौगोलिक कुंपण.
+
+### 10. Future and growth of digital marketing (डिजिटल विपणनाचे भविष्य)
+
+Digital marketing is an industry where the only constant is change. The book lists these trends:
+
+1. *Advanced chatbots (स्वयंचलित संवाद प्रणाली).* With better artificial intelligence, chatbots now give useful, personalised answers instantly. The book quotes Facebook data that 56% of shoppers prefer messaging to calling a support line.
+2. *Shoppable social posts.* Users can buy directly from Instagram posts; the book quotes Instagram data of 130 million users tapping shopping posts every month.
+3. *Voice search optimisation.* The book quotes a Search Engine Watch survey that 27% of global internet users use voice search on mobile. Brands must target long, natural "question" keywords, FAQ pages and mobile-friendly SEO.
+4. *Micro-influencers.* People with smaller but loyal followings give more authentic messages; their power lies in personal trust, not follower count.
+5. *Affordability.* The book notes that a Facebook ad could cost around ₹40 a day, with an average cost per click of ₹0.52 to ₹2.3 (book's figures, no year given), far less than a print ad costing lakhs.
+6. *Interactive content.* Calculators, polls, quizzes, 360-degree videos and augmented-reality ads make customers feel involved.
+7. *Growth of geo-fencing.* Real-time, location-based offers help turn online users into shop visitors. The book quotes research that segmented push notifications convert about 54% of users compared with 15% for broadcast messages.
+
+*Updates up to 2026 (addition, not in the IGNOU book):*
+
+- *Generative AI (कृत्रिम बुद्धिमत्तेने मजकूर/चित्रे तयार करणे)* is now widely used to write ad copy, make images and videos, and run smarter chatbots. Search engines also show AI-written answers, so brands must give clear, trustworthy content.
+- *Short video and new names:* Instagram Reels and YouTube Shorts lead short video in India (TikTok has been banned in India since 2020). Twitter was renamed X in 2023. Google AdWords became Google Ads in 2018, and Google's older Universal Analytics was replaced by Google Analytics 4 in 2023.
+- *Rules for influencers and ads:* the Central Consumer Protection Authority (CCPA) issued guidelines on misleading advertisements and endorsements in 2022, and the Department of Consumer Affairs released "Endorsement Know-hows!" in 2023. Influencers must clearly disclose paid or gifted promotions (for example "#ad" or "sponsored").
+- *Dark patterns:* in 2023 the CCPA issued guidelines banning 13 **dark patterns (ग्राहकाला फसवणाऱ्या ऑनलाइन युक्त्या)**, such as false urgency, basket sneaking and confirm-shaming.
+- *Data privacy:* the Digital Personal Data Protection Act, 2023 requires clear, informed consent before using personal data; its rules were notified in November 2025 and come into force in phases. This affects targeting, e-mail lists and behavioural ads.
+
+> **मराठीत समजून घ्या:** पुढील काळात चॅटबॉट, आवाजाने शोध, छोटे व्हिडिओ, छोट्या पण विश्वासू प्रभावकांद्वारे जाहिरात आणि ठिकाणावर आधारित ऑफर वाढत जातील. आज कृत्रिम बुद्धिमत्ता जाहिरातीचा मजकूर आणि चित्रेही तयार करते. पण नियमही कडक झाले आहेत: प्रभावकाने "ही जाहिरात आहे" असे स्पष्ट सांगावे, फसव्या युक्त्या वापरू नयेत, आणि ग्राहकाची माहिती त्याच्या संमतीशिवाय वापरू नये.
+
+### Example (उदाहरण)
+
+> *Example (hypothetical):* "Sahyadri Homes", a real-estate firm with projects in Pune and Nashik, launches a new housing project. *Push:* it runs Google search ads on keywords like "2 BHK flat Nashik Road" and Facebook ads shown only to people aged 28–45 within 15 km of the site, plus a geo-fenced offer to people visiting a nearby home exhibition. *Pull:* its website has SEO-friendly pages, a home-loan EMI calculator, a virtual 360-degree tour and blog posts on "how to check RERA registration". *Social media:* Instagram Reels show construction progress, and two local micro-influencers make walk-through videos marked "#ad". *E-mail and WhatsApp:* interested visitors get brochures and site-visit reminders after giving consent. *Measurement:* the firm tracks cost per lead and finds that search ads give the cheapest serious leads, so it moves more budget there. Total spending is far below a newspaper-plus-hoarding campaign, and every rupee can be traced to results.
+
+> **मराठीत समजून घ्या:** सह्याद्री होम्सने ढकल पद्धत (गूगल व फेसबुक जाहिराती) आणि ओढ पद्धत (उपयुक्त संकेतस्थळ, ईएमआय कॅल्क्युलेटर, माहितीपूर्ण लेख) दोन्ही वापरल्या. स्थानिक प्रभावकांनी "ही जाहिरात आहे" असे सांगून घराचे व्हिडिओ दाखवले. ग्राहकांची संमती घेऊनच व्हॉट्सॲपवर माहिती पाठवली. कोणत्या जाहिरातीतून किती खरे ग्राहक आले हे मोजून पैसा योग्य ठिकाणी वळवला. हेच डिजिटल विपणनाचे खरे बळ आहे.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Short note: Internet vs digital marketing (see also Unit 15) | Jun 2022 Q4(d) |
+| What is digital marketing? Any four types | Dec 2022 Q3(b) |
+| Short note: Pull marketing approach of digital marketing | Dec 2022 Q4(e) |
+| Explain with example: performance marketing (results-based digital marketing) | Jun 2023 Q1(a)(iv) |
+| Push and pull approaches in digital marketing; advantages and limitations | Dec 2023 Q3(b) |
+| Short note: Traditional marketing vs digital marketing | Jun 2024 Q4(e) |
+| Digital marketing; strategies used in India; advantages | Dec 2024 Q3(b) |
+| Retailing landscape changed with the digital age | Jun 2025 Q4(a) |
+| Short note: Digital marketing | Dec 2025 Q4(b) |
+| Traditional vs digital marketing in audience targeting | Jun 2026 Q3(a) |
+| Role of social media in an IMC campaign for demand creation (case) | Jun 2026 Q5(c) |
+
+Solved answer: see MMPC-006-Solved-December-2022.md Q3(b) and Q4  
+Solved answer: see MMPC-006-Solved-June-2023.md Q1  
+Solved answer: see MMPC-006-Solved-December-2023.md Q3(b)  
+Solved answer: see MMPC-006-Solved-June-2024.md Q4  
+Solved answer: see MMPC-006-Solved-December-2024.md Q3(b)  
+Solved answer: see MMPC-006-Solved-June-2025.md Q4(a)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q4  
+Solved answer: see MMPC-006-Solved-June-2026.md Q3(a) and Q5
+
+*Note:* performance marketing is not a separate heading in the book. It means digital marketing where the advertiser pays only for a measurable result (a click, a lead or a sale), as in PPC and affiliate marketing.
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Digital marketing = marketing through internet, digital platforms and devices; two-way, targeted, measurable, low cost.
+2. History: 1980s databases → 1990s CRM, SFA, Google → 2000s–2010s social media → 2020s short video, AI.
+3. Traditional (one-way, AIDA, mass) vs digital (two-way, precise targeting, real-time tracking); Coca-Cola "Share a Coke".
+4. Push (PPC, ads; quick sales, launches) vs pull (SEO, content; long-term loyalty); online presence: transactional, service, brand, portal.
+5. Types: SEM, SEO, PPC, SMM, content, e-mail, influencer, viral, radio/TV, mobile (geo-fencing); trends: chatbots, voice, micro-influencers.
+
+## Unit 15 — Other Emerging Issues in Marketing (विपणनातील इतर नवे प्रश्न व प्रवाह)
+
+```markmap
+# Emerging Issues (विपणनातील नवे प्रवाह)
+## Services landscape (सेवांचे बदलते स्वरूप)
+### Goods-service continuum (वस्तू-सेवा पट्टा)
+### High and low contact (जास्त व कमी संपर्क)
+### Technology in delivery
+## Digital marketing (डिजिटल विपणन)
+### Digital vs internet marketing
+### SEO, SEM, analytics
+## Rural marketing (ग्रामीण विपणन)
+### Importance, nature
+### Challenges (आव्हाने)
+### 4As strategy (चार A)
+#### Haats, melas, sachets
+## Green marketing (हरित विपणन)
+### Drivers (प्रेरक घटक)
+### Green 4Ps
+### Problems, greenwashing
+## Relationship marketing (संबंध विपणन)
+### Transactional vs relationship
+### Database, sales force, retail
+### CRM (ग्राहक संबंध व्यवस्थापन)
+## New trends (नवे प्रवाह)
+### Sensory (इंद्रियाधारित)
+### OBA (वर्तनाधारित जाहिरात)
+### C2C, D2C
+```
+
+### 1. Key idea in one paragraph (मुख्य कल्पना)
+
+Technology, rising incomes and new consumer concerns keep changing marketing. The marketing concept of the 1950s put the customer at the centre; the 1990s brought **relationship marketing (संबंध विपणन — ग्राहकाशी दीर्घकाळ टिकणारे नाते)**, and the 2000s brought digital marketing. Today, the best marketing combines traditional and digital channels and offers customised, not standardised, products. Online shopping has made commerce a 24x7 activity, and data on online behaviour allows deep personalisation, which also raises privacy concerns. At the same time, companies are looking at the huge rural market and at environmental sustainability. This unit briefly revisits services and digital marketing (Units 13 and 14, from a new angle), and then covers rural marketing, green marketing, relationship marketing and CRM, and four new trends: sensory marketing, online behavioural advertising, C2C and D2C.
+
+> **मराठीत समजून घ्या:** विपणन सतत बदलते. आधी "बनवा आणि विका" होते, मग "ग्राहक राजा", मग "ग्राहकाशी कायमचे नाते" आणि आता "मोबाइलवरून विक्री". आज कंपन्यांना खेड्यातील ग्राहक, पर्यावरणाची काळजी आणि ग्राहकाच्या माहितीची गोपनीयता या तीनही गोष्टींचा विचार करावा लागतो. या घटकात हे सगळे नवे प्रवाह थोडक्यात पाहायचे आहेत.
+
+### 2. Changing landscape of services marketing (सेवा विपणनाचे बदलते स्वरूप)
+
+The service sector covers hospitality, banking and finance, insurance, transport and communication, real estate, health care and social and personal services. It attracts foreign investment, earns exports (such as IT services) and gives large employment. We use services every day: internet, phone, metro or cab, ATM, eating out and ordering food online. Some are low-involvement routine choices; others, like choosing a university, a hospital or an investment, are high-involvement, high-risk decisions.
+
+#### Goods and services: a continuum (वस्तू-सेवा पट्टा)
+
+Theodore Levitt said there are no service industries, only industries whose service part is larger or smaller than others; everybody is in service. Every offer is a mix of tangible and intangible parts. The book places offers in five categories:
+
+1. *Pure tangible good.* No service attached, e.g. soap, toothpaste, confectionery.
+2. *Tangible good with accompanying services.* Installation, maintenance and after-sales service, e.g. cars, electronic gadgets.
+3. *Hybrid.* Goods and services equally important, e.g. restaurants, hotels.
+4. *Major service with minor goods.* Mainly a service with some goods, e.g. an airline trip with a meal.
+5. *Pure service.* No goods at all, e.g. consultancy, insurance, psychotherapy.
+
+```mermaid
+flowchart TD
+    A["Pure good<br/>soap"] --> B["Good plus service<br/>car, TV"]
+    B --> C["Hybrid<br/>restaurant, hotel"]
+    C --> D["Service plus minor good<br/>airline"]
+    D --> E["Pure service<br/>insurance, consultancy"]
+```
+*Figure: Goods-service continuum — from most tangible to most intangible (draw this in the exam)*
+
+#### Characteristics and the extended mix (वैशिष्ट्ये व विस्तारित मिश्रण)
+
+Unit 15 lists four features: intangibility, inseparability, perishability and **variability (परिवर्तनशीलता)** (the same as heterogeneity in Unit 13). Because the 4Ps were not enough, three more Ps were added:
+
+*Physical evidence.* Tangible cues of quality. The book divides them into three groups: **ambient factors** (air quality, light, music, scent), **design factors** (architecture, colour scheme, layout) and **social factors** (number and appearance of staff; number and type of customers). Clinics and salons have comfortable waiting areas with magazines; restaurants spend heavily on interiors.
+
+*People.* Staff are the face of the company and perform both an operational role and a marketing role. A salon stylist who suggests a better package is doing **cross-selling (जोडून विक्री)**.
+
+*Process.* The method of delivery: the provider goes to the customer (Urban Company sends beauticians, electricians and cleaners home), the customer goes to the facility (restaurants, hospitals, tax consultants), or the service is delivered at a distance through internet or phone (online banking, broking, rail and air tickets).
+
+Services are also **high-contact** (customer visits and is involved, as in hospitals, hotels, restaurants) or **low-contact** (little physical contact; mail, phone, internet).
+
+#### Role of technology in service delivery (तंत्रज्ञानाची भूमिका)
+
+The basic need stays the same but the form changes: multiplexes replaced old cinema halls; ATMs, cards and online banking replaced counter banking. Some services declined, such as postal letters, as the internet took over. Many high-contact services have become low-contact: online banking, online shopping, food-delivery apps and online education. This brings convenience but also new challenges in differentiation and process control, because the human touch is reduced.
+
+> **मराठीत समजून घ्या:** साबण पूर्ण वस्तू आहे, विमा पूर्ण सेवा आहे, आणि हॉटेल मधोमध आहे, कारण तिथे जेवण आणि सेवा दोन्ही महत्त्वाचे. पूर्वी बँकेत रांगेत उभे राहावे लागे (जास्त संपर्क), आता मोबाइलवर व्यवहार होतो (कमी संपर्क). अर्बन कंपनीसारखी सेवा कारागीर घरी पाठवते. हॉटेलमधील संगीत, सुगंध, प्रकाश, रंगसंगती आणि कर्मचाऱ्यांचा पेहराव हे सगळे भौतिक पुरावे सेवेचा दर्जा सांगतात.
+
+### 3. Digital marketing revisited (डिजिटल विपणन — पुन्हा एकदा)
+
+Markets are crowded with big and small players, so catching the customer's attention is hard; the internet has become an efficient way to reach tech-savvy buyers. Digital marketing is not different from marketing; its principles are the same, it is just a newer set of media.
+
+#### Digital marketing vs internet marketing (डिजिटल विपणन व इंटरनेट विपणन)
+
+**Digital marketing** is the broad term: any promotion through digital channels that needs an electronic device, including TV ads, SMS alerts and digital billboards. **Internet marketing (इंटरनेट विपणन)** is a subset: only activities that need the internet, aimed at building an online presence.
+
+| Marketing activity | Digital marketing | Internet marketing |
+|---|---|---|
+| E-mail marketing | Yes | Yes |
+| Social media marketing | Yes | Yes |
+| Web design | Yes | Yes |
+| Pay-per-click advertising | Yes | Yes |
+| Search engine optimisation | Yes | Yes |
+| TV advertisements | Yes | No |
+| SMS alerts | Yes | No |
+| Digital billboards | Yes | No |
+
+So all internet marketing is digital marketing, but not all digital marketing is internet marketing. Rising smartphone and internet use, and people's habit of meeting online, drive its growth.
+
+#### Advantages of digital marketing (फायदे)
+
+1. *Universal reach.* Even small firms can reach new and global markets.
+2. *Cost-effectiveness.* More targeted and cheaper than mass media.
+3. *Easy measurement.* Web analytics show how well websites and campaigns work.
+4. *Customisation and personalisation.* The customer database linked to the website helps profile customers and position offers to clear segments.
+5. *Better conversion rates.* A website makes buying easy and quick.
+
+#### Main digital marketing strategies (मुख्य डावपेच)
+
+- *E-mail marketing.* Sending promotional content to an e-mail list; a subtle way to start a conversation with prospects.
+- *SEO.* Making website content match the keywords users search, so it ranks high on the SERP. By ethics, SEO is **white hat** (follows search-engine rules), **grey hat** (borderline) or **black hat** (tricks like keyword stuffing that break rules and can get the site penalised).
+- *Social media marketing.* Connecting, sharing information and promoting on Facebook, Instagram, LinkedIn, Pinterest, X, Quora and others; very popular with the young.
+- *Facebook ads.* Economical, well-targeted ads on a huge user base (now run through Meta's Ads Manager, which also covers Instagram).
+- *Google ads.* The book quotes more than 3.5 billion Google searches a day (Bond, 2020). Formats: search ads (text on results pages), display ads (banners on partner websites) and video ads (on YouTube).
+- *Web analytics.* Tools like Google Analytics and Facebook (Meta) Ads Manager show whether time and money are giving results.
+- *Search engine marketing.* Visibility in search results, free (SEO) or paid. Paid models are: **pay per click (PPC)** — pay only when the ad is clicked; **cost per thousand impressions (CPM)** — pay per 1,000 showings; and **cost per acquisition (CPA)** — the cost of winning one customer.
+
+> **मराठीत समजून घ्या:** इंटरनेट विपणन हे डिजिटल विपणनाचा एक भाग आहे. टीव्हीवरची जाहिरात, एसएमएस आणि रस्त्यावरचे डिजिटल फलक डिजिटल आहेत, पण त्यांना इंटरनेट लागत नाही. SEO प्रामाणिकपणे (व्हाइट हॅट) करावे; फसवे मार्ग (ब्लॅक हॅट) वापरले तर गूगल संकेतस्थळाला शिक्षा करते. जाहिरातीचे पैसे क्लिकनुसार (PPC), दर हजार वेळा दिसण्यानुसार (CPM) किंवा प्रत्येक नव्या ग्राहकानुसार (CPA) मोजले जातात.
+
+### 4. Rural marketing (ग्रामीण विपणन)
+
+#### 4.1 Importance of the rural market (ग्रामीण बाजारपेठेचे महत्त्व)
+
+The book quotes the World Bank (2020) figure that about 65.5% of India's population lives in villages; the Census 2011 figure is 68.8%, in about 6.4 lakh villages. Rural India generates nearly half of national income. Urban markets are getting saturated, so companies of all sizes now look to villages. The book gives two reasons for the growing interest:
+
+*First, size and rising purchasing power.* The book quotes the India Brand Equity Foundation (2021) projection that the rural FMCG market would grow to US$ 220 billion by 2025, and notes that rural FMCG growth has often been faster than urban. HUL, Nestle, Britannia, ITC and Marico target villages in a big way. Electronics and smartphone firms also see a young, aware, aspirational rural population with internet access.
+
+*Second, rural markets are different.* Needs, mindset and behaviour differ from urban buyers. The whole buying process — need recognition, information search, evaluation, influence of reference groups and purchase — is different and still not fully understood. So marketers need fresh, creative solutions, not copies of urban plans.
+
+#### 4.2 Nature of rural marketing transactions (ग्रामीण विपणनातील व्यवहारांचे स्वरूप)
+
+Earlier, rural marketing meant only **agricultural marketing (शेतमालाचे विपणन)**. Now its scope is much wider:
+
+1. Rural farm produce (food grains, sugarcane, cotton, oilseeds) sold in urban markets.
+2. Farm inputs (fertilisers, pesticides, seeds, tillers, threshers, harvesters) sold in villages.
+3. Village and cottage-industry products (soaps, handicrafts, handloom, paintings) sold in cities.
+4. Goods and services made and used within the village (pottery, carpentry, hair-cutting, tailoring).
+5. FMCG, durables and services of organised companies sold to rural consumers, with a shift from one-time transactions to long-term, holistic engagement.
+6. Corporate initiatives: HUL's **Project Shakti** (started 2001) makes rural women direct-to-home sellers; ITC's **e-Choupal** (started 2000) gives farmers internet kiosks for prices and information. Rural retail formats like ITC's Choupal Saagar and DCM Shriram's Hariyaali Kisaan Bazaar, and CSR programmes like ITC's Sunehra Kal, also belong here.
+
+#### 4.3 Challenges in rural marketing (ग्रामीण विपणनातील आव्हाने)
+
+This is the most repeated short note in this block (asked in five papers). The rural market is large but scattered, and it is not one uniform segment, because of many languages, economic levels and customs.
+
+```mermaid
+flowchart TD
+    R["Challenges in rural marketing<br/>ग्रामीण विपणनातील आव्हाने"] --> A["Low, seasonal income<br/>कमी व हंगामी उत्पन्न"]
+    R --> B["Distribution bottlenecks<br/>वितरणातील अडथळे"]
+    R --> C["Communication problems<br/>संवादातील अडचणी"]
+    R --> D["Fake, spurious brands<br/>नकली माल"]
+    R --> E["Different buying behaviour<br/>वेगळे खरेदी वर्तन"]
+```
+*Figure: Five challenges of rural marketing (draw this in the exam)*
+
+1. *Low per capita and seasonal income.* Most rural income depends on agriculture, so it comes at harvest time and varies with the monsoon. Demand is therefore irregular, and per capita income is lower than in cities.
+2. *Distribution bottlenecks.* Many villages lack all-weather roads and rail links; some are almost unreachable. Retail outlets are few and small. This raises distribution cost.
+3. *Communication problems.* Media reach is limited, literacy is lower, and many languages and dialects make one message hard to design. Traditional mass media do not reach everyone.
+4. *Fake and spurious brands.* Low literacy and weak brand awareness let look-alike brands flourish, which hurts genuine brands and cheats consumers.
+5. *Different buying behaviour.* Rural buyers decide collectively, are deeply influenced by culture, customs and festivals, and often need social approval for purchases.
+
+#### 4.4 Rural marketing strategies: the 4As (ग्रामीण विपणनाचे डावपेच — चार A)
+
+Urban strategies do not work in villages, so the whole marketing mix must be redesigned. The book restates the 4Ps as the **4As** (a framework given by Jagdish Sheth and Rajendra Sisodia): Product → **Acceptability (स्वीकारार्हता)**, Price → **Affordability (परवडणे)**, Promotion → **Awareness (जागरूकता)**, Place → **Accessibility (उपलब्धता)**.
+
+| 4P | 4A | Rural challenge | Solution with examples |
+|---|---|---|---|
+| Product | Acceptability | Wants basic, durable, no-frills products; low exposure; fakes | Adapt products and packs: sachets, rugged designs, regional language |
+| Price | Affordability | Low, seasonal income; daily wagers | Small packs at low price points; value for money, not "cheap" |
+| Promotion | Awareness | Low literacy, poor media reach | Haats, melas, folk media, vans, wall paintings, radio |
+| Place | Accessibility | Poor roads, few shops, high cost | Rural vans, haats, melas, mandis, local women sellers |
+
+*Product strategy (acceptability).* Rural products are still at the introduction or early growth stage of the product life cycle. Product innovation and adaptation are needed. Examples from the book:
+
+- Small packs and sachets: Colgate toothpaste, CavinKare's Chik shampoo sachets, Britannia Tiger biscuits.
+- IFFCO Bazar, IFFCO's e-commerce portal, available in 12 Indian languages with free home delivery.
+- CEAT's "Vardhan" farm tyres designed for core farm work.
+- LG Sampoorna TV with on-screen menus in regional languages; LG washing machines with larger load capacity for big families and memory backup that resumes washing after a power cut.
+- Micromax mobile with a 30-day battery backup; Philips Free Power radio run by one minute of hand-winding instead of batteries.
+
+*Branding strategy.* Rural buyers remember **colours, numbers and symbols (रंग, अंक व चिन्हे)** better than words. Colours: Lal Dant Manjan, Brooke Bond Red Label. Numbers: Godrej No.1, 555, 502 Pataka, Brooke Bond A1. Symbols: Ghadi detergent, Wagh Bakri tea, 3 Roses tea, Cycle agarbatti.
+
+*Price strategy (affordability).* Rural consumers want value for money, not cheap goods. First fix an affordable price point, then design features to fit. Small packs at low prices (₹1, ₹2, ₹5 sachets) sell better than large packs.
+
+*Promotion strategy (awareness).* In cities the problem is breaking through clutter; in villages it is reaching people and educating them. Use haats, melas, mandis, mills, primary health centres and pilgrim places. Use puppet shows, folk theatre, songs, demonstrations, posters and **wall paintings (भिंतीवरील जाहिराती)**. Video and demonstration vans give a "touch and feel" experience, and radio jingles build recall. LIC has used puppet shows to explain insurance; Colgate and Lifebuoy run hygiene camps in rural schools. Today, mobile video and WhatsApp in local languages add a new channel.
+
+*Place strategy (accessibility).* Less than half the villages have all-weather motorable roads (book's statement). Besides normal channels, firms use **Rural Marketing Vehicles (RMVs)** for demonstrations and direct sales, and **haats and melas (आठवडी बाजार व जत्रा)** because of their huge footfall. The book gives about 47,000 haats (mostly weekly), about 25,000 melas a year and about 7,600 mandis in India (book's figures, year not stated). HUL's Shakti women and village retailers supplied by vans also extend reach.
+
+> **मराठीत समजून घ्या:** खेड्यातील ग्राहकाचे उत्पन्न पिकावर अवलंबून असते, म्हणून सुगीनंतर खरेदी वाढते. रस्ते आणि दुकाने कमी, भाषा अनेक, आणि नकली मालही भरपूर. म्हणून कंपन्या एक-दोन रुपयांचे पाऊच विकतात, लाल रंग, अंक किंवा वाघ, घड्याळ अशी चिन्हे ब्रँडमध्ये वापरतात, आठवडी बाजार आणि जत्रांमध्ये प्रात्यक्षिके दाखवतात, आणि भिंतींवर जाहिराती रंगवतात. चार P ऐवजी चार A लक्षात ठेवा: स्वीकारार्हता, परवडणे, जागरूकता आणि उपलब्धता.
+
+### 5. Green marketing (हरित विपणन)
+
+#### 5.1 Meaning and importance (अर्थ व महत्त्व)
+
+Words like organic, eco-friendly, recyclable and sustainable come to mind when we hear "green marketing". Climate change, polluted air, plastic in oceans, global warming and food waste now affect all business decisions. **Green marketing (हरित विपणन — पर्यावरणपूरक विपणन)** means designing, developing and promoting products so that they meet customers' needs in quantity, quality and price with no or minimum harm to the environment and natural resources. It is a key part of **sustainable marketing (शाश्वत विपणन)**. It includes product redesign, cleaner production processes and recycled packaging. The book's example is ONGC's work on green crematoriums that would replace smoke-emitting wood pyres.
+
+#### 5.2 Factors driving green marketing (हरित विपणनाला चालना देणारे घटक)
+
+1. *Environmental concern.* Natural resources are running out and getting costlier. India is the world's third-largest emitter of greenhouse gases, so cutting the carbon footprint matters.
+2. *Government pressure.* Laws on hazardous waste, pollution licences and policies push firms to go green. In India, examples include the ban on identified single-use plastic items from 1 July 2022 and Extended Producer Responsibility rules for plastic packaging (2022) *(addition)*.
+3. *Rising consumer awareness.* Buyers ask where and how products are made and prefer responsible brands.
+4. *Economic advantage.* Less waste, natural lighting and water saving cut costs and improve image with customers, investors and government.
+5. *Competitive advantage.* When competitors go green, others must follow; sometimes a whole industry changes.
+6. *Innovation.* Green thinking creates new, affordable products. SBI used energy-efficient equipment in ATMs, saving power and earning carbon credits (book's example).
+
+#### 5.3 The 4Ps of the green marketing mix (हरित विपणन मिश्रण)
+
+```mermaid
+flowchart TD
+    G["Green marketing mix<br/>हरित विपणन मिश्रण"] --> P1["Green product<br/>natural, recycled, local"]
+    G --> P2["Green price<br/>premium, show value"]
+    G --> P3["Green place<br/>low-emission logistics"]
+    G --> P4["Green promotion<br/>awareness, honest claims"]
+```
+*Figure: 4Ps of green marketing (draw this in the exam)*
+
+*Product.* Use natural, organic, eco-friendly and locally sourced raw materials and lean production to cut the carbon footprint. The book cites Nestle working with more than 100,000 milk farmers and using recycled packaging, Godrej soaps made with marine-safe chemicals, and IndusInd Bank's solar-powered ATM.
+
+*Price.* Green products often cost more because of their inputs; organic food is dearer. This premium slows mass acceptance. Firms must reduce the price gap and also show the value of going green, so that customers do not mind paying a little extra.
+
+*Place.* Use cleaner energy, low-emission transport and optimised routes; selling online can also save resources compared with a physical shop.
+
+*Promotion.* Create awareness of environmental and social issues and of the company's sustainable practices, through PR and grassroots campaigns. Claims must be honest and specific.
+
+#### 5.4 Problems of green marketing (हरित विपणनातील अडचणी)
+
+1. *New concept.* Buyers and sellers still need education about it.
+2. *Lack of standardisation.* Not every "green" claim is genuine, and buyers find it hard to verify. (India does have labels such as Ecomark (since 1991) and the India Organic / Jaivik Bharat logos, but awareness of them is low.)
+3. *Patience and perseverance.* It is a long-term investment with no quick returns.
+4. *High investment.* Green technology needs heavy R&D spending.
+5. *Green myopia (हरित दृष्टिदोष).* Being so focused on "green" that the product fails on the basic customer need. Green marketing must deliver both eco-benefit and customer satisfaction.
+
+*Update (addition):* false or vague eco-claims are called **greenwashing (खोटा हरित दावा)**. In October 2024 India's Central Consumer Protection Authority issued guidelines against greenwashing and misleading environmental claims; terms like "eco-friendly" or "natural" now need evidence and clear disclosure.
+
+> **मराठीत समजून घ्या:** हरित विपणन म्हणजे ग्राहकाची गरज भागवताना निसर्गाला कमीत कमी हानी करणे. कापडी पिशवी, सौरऊर्जेवर चालणारे एटीएम, पुनर्वापर केलेले खोके ही उदाहरणे. सेंद्रिय भाजी महाग असते, म्हणून तिचा फायदा ग्राहकाला पटवून द्यावा लागतो. फक्त "हिरवे" लेबल लावून खोटा दावा करणे म्हणजे ग्रीनवॉशिंग; आता त्यावर सरकारी नियम आहेत. उत्पादन पर्यावरणपूरक असले तरी ते चांगले काम करणारेही हवे, नाहीतर ग्राहक परत घेत नाही.
+
+### 6. Relationship marketing (संबंध विपणन)
+
+The purpose of marketing is to build strong, lasting relationships with customers by personal connection and by making them feel valued. Marketing thought moved from the production idea of "make and sell" to the holistic idea of caring for all stakeholders. This shifted marketers from **transactional marketing (व्यवहारकेंद्री विपणन — एकदाच विक्री)** to relationship marketing.
+
+| Basis | Transactional marketing | Relationship marketing |
+|---|---|---|
+| Meaning | Attract customers for one-time sales | Long, sustainable relationship and continuous satisfaction |
+| Time horizon | Short term | Long term |
+| Customer goal | Attract new customers | Retain customers |
+| Customer loyalty | Low | High |
+| Customer interaction | Minimum | Maximum |
+| Nature | Getting an order | Getting repeat orders |
+| Sales objective | Maximise current sales | Become the preferred supplier |
+
+Relationship marketing builds a **marketing network** of the company, customers, employees, suppliers, distributors, retailers and agencies, linked by economic, social and technical ties. Transactions become routine rather than negotiated each time, cutting cost and time. Competition is then between networks, and the firm with the better network wins.
+
+*Reasons for its growing popularity (asked Dec 2023):* keeping a customer costs less than winning a new one; competition and choice have grown, so loyalty is precious; technology and databases make personal contact cheap; loyal customers spread word of mouth and try new products; and services, which depend on trust, now form most of the economy.
+
+*Loyalty programmes.* Myntra Insider gives regular buyers early access and extra discounts. Clubs and memberships give special benefits: Amazon Prime, Shoppers Stop First Citizen, airline frequent-flyer points, gym and hotel memberships, Zomato Gold. These turn switchers into a stable loyal base.
+
+*Customer lifetime value (ग्राहकाचे आयुष्यभराचे मूल्य).* The total value a customer brings over the whole relationship. Earlier it meant only profit from purchases; now it also counts referrals, positive reviews and feedback.
+
+#### 6.1 Elements of a relationship-marketing programme (संबंध विपणन कार्यक्रमाचे घटक)
+
+1. *Building marketing databases.* Capture names, contacts and purchase details of present and potential customers in a central data warehouse; analysts use **data mining (माहितीतून उपयुक्त निष्कर्ष काढणे)** to segment and profile them. Secondary data and data bought from data brokers may be added (today this must follow consent rules under the DPDP Act, 2023 — addition).
+2. *Delivering customised messages.* Use knowledge of lifestyle and media habits to choose the right message, medium and time; for example, tea or snack ads at breakfast and evening family TV time, and personalised social-media ads.
+3. *Tracking the relationship.* Measure the cost of winning and keeping customers and the effect of each campaign and medium, with follow-up research.
+
+#### 6.2 Role of the sales force (विक्री कर्मचाऱ्यांची भूमिका)
+
+Salespeople no longer aim only at one sale. The best ones are not only good "closers" but also problem solvers and relationship builders. They work as a team with the client, understand his specific needs and customise the solution. Key accounts get continuous attention. Websites and databases help them find prospects, cross-sell and keep existing customers engaged.
+
+#### 6.3 Relationship marketing in direct marketing (थेट विपणनात)
+
+Direct marketing has long used relationships, from catalogues with a "human touch" (a cookware catalogue with recipes) to today's digital direct selling. Tools: information on new products and discounts, suggestions based on past purchases, and requests for feedback.
+
+#### 6.4 Relationship marketing in retailing (किरकोळ विक्रीत)
+
+Retailers know that winning new shoppers costs more than keeping old ones. They create a complete store experience, track each customer's activity and satisfaction, and create many contact points. It must be **win-win (दोघांचाही फायदा)**: the retailer gains repeat business only if the shopper gains personal treatment and value; otherwise both lose. Information technology makes customer databases easy, so retailers use loyalty points, membership cards and personalised SMS and e-mails.
+
+*Benefits:* loyal customers are easier to serve, do not defect, spread good word of mouth, try new offerings, give continuous feedback and act as partners with ideas.
+
+> **मराठीत समजून घ्या:** व्यवहारकेंद्री विपणन म्हणजे जत्रेतला विक्रेता: एकदा विकले की संपले. संबंध विपणन म्हणजे गावातला जुना किराणा दुकानदार: तो नाव घेऊन बोलतो, उधारी देतो, आवडीचा माल आठवणीने ठेवतो, म्हणून कुटुंब पिढ्यान् पिढ्या तिथेच खरेदी करते. नवा ग्राहक मिळवण्यापेक्षा जुना टिकवणे स्वस्त पडते. लॉयल्टी पॉइंट्स, सदस्यत्व कार्डे आणि वाढदिवसाचे संदेश ही त्याची आधुनिक रूपे आहेत.
+
+### 7. Customer Relationship Management — CRM (ग्राहक संबंध व्यवस्थापन)
+
+After shopping at Shoppers Stop or Lifestyle, the billing staff take your birthday and anniversary, offer a membership card, and later you get feedback requests, offers and birthday greetings. This is CRM in practice. **CRM** is a set of practices, techniques and strategies (usually supported by software) to monitor and interpret customer relationships and data across the **customer lifecycle (ग्राहकाचा संपूर्ण प्रवास)**. It aims at deeper, richer relationships, satisfaction, regular contact and long-term commitment. It uses touch points such as call centres, sales representatives, websites and e-mail to acquire, retain and cross-sell.
+
+An important part of CRM is classifying customers: reward and deepen ties with profitable ones (membership, points, incentives), find and attract potential profitable ones, and identify unprofitable ones and manage them suitably.
+
+*CRM marketing automation examples:*
+
+- A thank-you message after every purchase.
+- Birthday and anniversary greetings with promo codes.
+- Alerts on new products and discounts.
+- An e-mail to people who abandon their shopping cart.
+- Suggestions based on previous purchases.
+- An alert when a wish-list item goes on sale.
+- Collecting feedback.
+
+#### Advantages of CRM (CRM चे फायदे)
+
+1. Better customer service and faster delivery.
+2. Helps identify potential customers.
+3. Trains employees to be customer-oriented, which raises retention.
+4. Real-time analysis of customer data.
+5. Long-term relationships, by treating customers as partners in design and feedback.
+6. Higher return on investment.
+7. A central database tracks all customer activity.
+
+*Indian examples:* Airtel's "Airtel Thanks" rewards, Reliance Jio's app with usage-based offers, and Flipkart's Plus loyalty programme and personalised recommendations all apply CRM.
+
+| Term | Simple meaning | मराठी अर्थ |
+|---|---|---|
+| Rural marketing | Marketing to and from villages | ग्रामीण विपणन |
+| 4As | Acceptability, affordability, awareness, accessibility | स्वीकारार्हता, परवडणे, जागरूकता, उपलब्धता |
+| Haat / mela | Weekly village market / fair | आठवडी बाजार / जत्रा |
+| Green marketing | Marketing with minimum harm to environment | हरित (पर्यावरणपूरक) विपणन |
+| Greenwashing | False or vague eco-claims | खोटा हरित दावा |
+| Relationship marketing | Long-term, loyal customer relationships | संबंध विपणन |
+| CRM | Managing customer data and contacts across lifecycle | ग्राहक संबंध व्यवस्थापन |
+| Customer lifetime value | Total value a customer brings over time | ग्राहकाचे आयुष्यभराचे मूल्य |
+| Sensory marketing | Appeal to sight, sound, smell, taste, touch | इंद्रियाधारित विपणन |
+| OBA | Ads based on a user's online browsing behaviour | ऑनलाइन वर्तनाधारित जाहिरात |
+| C2C / D2C | Consumer sells to consumer / brand sells direct to consumer | ग्राहक ते ग्राहक / उत्पादक ते थेट ग्राहक |
+
+> **मराठीत समजून घ्या:** CRM म्हणजे ग्राहकाची सगळी माहिती एका ठिकाणी ठेवून त्याच्याशी योग्य वेळी, योग्य संदेशाने संपर्क ठेवणे. दुकानात नंबर दिल्यावर वाढदिवसाला शुभेच्छा आणि सवलतीचा कोड येतो, कार्टमध्ये ठेवलेली वस्तू विसरलो तर आठवण येते; हे सगळे CRM चे काम आहे. फायदेशीर ग्राहकाला जास्त सवलती द्यायच्या आणि नवे चांगले ग्राहक शोधायचे, हा त्याचा मुख्य हेतू.
+
+### 8. Some latest marketing trends (विपणनातील नवे प्रवाह)
+
+#### 8.1 Sensory marketing (इंद्रियाधारित विपणन)
+
+The smell of coffee in a mall makes you stop for a coffee and muffin; bright colours, a lime fragrance and cheerful music make you hungry. **Sensory marketing** targets one or more of the five senses — sight, smell, taste, hearing and touch — to trigger emotional, cognitive and behavioural responses. Quick-service restaurants play loud, fast music to speed up eating; fine-dining places play soft, slow music.
+
+*Benefits:* familiarity and trust with the brand; memorable experiences and positive associations; stronger loyalty.
+
+*Book examples:* Dunkin' Donuts in Seoul released coffee aroma inside city buses when its jingle played, near its outlets. Luxury carmakers design engine sound, new-car smell and even the sound of a closing door to signal excitement, safety and luxury. *Indian examples:* Britannia's well-known four-note "ting-ting" tune is a **sonic logo (ध्वनी-ओळख)**; Cadbury's purple colour and bakeries that let the smell of fresh bread reach the street use sight and smell.
+
+#### 8.2 Online Behavioural Advertising — OBA (ऑनलाइन वर्तनाधारित जाहिरात)
+
+OBA means collecting data on a user's browsing activity — sites visited, searches, posts, purchases, time spent — to predict preferences and show highly personalised ads. *Book example:* Harsh read an article in The Hindu about climate change and cycling, then searched for cycles on Flipkart. For the rest of the day, cycle ads followed him on every website he visited.
+
+*Why marketers use it:* ads are relevant, so customers get useful offers; clicking an ad is quicker than searching; online shopping becomes efficient, and sales and profits rise. *Concern:* it raises serious **privacy (खाजगीपणा)** questions because users are tracked continuously. In India, the Digital Personal Data Protection Act, 2023, with rules notified in November 2025, requires notice and consent for processing personal data and restricts tracking and targeted ads aimed at children *(addition)*.
+
+#### 8.3 Consumer to Consumer marketing — C2C (ग्राहक ते ग्राहक विपणन)
+
+C2C e-commerce lets individuals sell things they no longer need, or home-made products, to other individuals through a third-party website or app, which charges a small commission and manages the transaction. Consumers trade without a middleman shop or their own storefront. Indian examples: OLX and Quikr, for furniture, electronics, bikes, mobiles and even flats. (The book also lists eBay.in, but eBay closed its India site in 2017.) *Problems:* payment difficulties and uneven quality, since many items are second-hand; also risk of fraud.
+
+#### 8.4 Direct to Consumer marketing — D2C (उत्पादक ते थेट ग्राहक विपणन)
+
+D2C brands make, promote, sell and ship products themselves, mainly online, and remove all intermediaries. Indian D2C brands named in the book include Sugar, WOW Skin Science, Bare Anatomy, Zivame, Nat Habit, Mamaearth, Lenskart, Licious, HealthKart and Country Delight. *Reasons for growth:* rising internet use, changing needs, customised offerings, convenience and smooth processes. D2C brands have a clear value proposition, build personal and emotional connections, use technology for efficiency, and use customer data and feedback to develop new products quickly.
+
+> **मराठीत समजून घ्या:** बेकरीतून येणारा ताज्या पावाचा वास किंवा ब्रिटानियाची "टिंग-टिंग" धून हे इंद्रियाधारित विपणन. फ्लिपकार्टवर सायकल शोधली की दिवसभर सगळीकडे सायकलच्या जाहिराती दिसतात, ही वर्तनाधारित जाहिरात; त्यात खाजगीपणाचा प्रश्न आहे. जुनी दुचाकी ओएलएक्सवर दुसऱ्याला विकणे म्हणजे ग्राहक ते ग्राहक. मामाअर्थ किंवा लेन्सकार्टसारख्या कंपन्या दुकानदाराशिवाय थेट आपल्याला माल विकतात, हे उत्पादक ते थेट ग्राहक.
+
+### Example (उदाहरण)
+
+> *Example (hypothetical):* "Krushi Gold" is a new biscuit brand from a Kolhapur company that wants to enter Marathwada villages. *Acceptability:* glucose biscuits fortified with iron, in moisture-proof packs that survive long transport. *Affordability:* ₹5 and ₹10 packs, launched just after the kharif harvest when farmers have cash. *Awareness:* a bright red pack with a bullock-cart symbol for easy recall, wall paintings, a demonstration van at weekly haats with free tasting, and short WhatsApp videos in Marathi. *Accessibility:* van sales to small kirana shops and village women resellers on commission. *Green angle:* paper-based outer cartons and a take-back scheme for wholesale crates, with only claims the company can prove. *Relationship:* retailers who reorder every month get points and a festival gift; a missed-call number collects feedback. Within a year the brand builds repeat buying in over 200 villages.
+
+> **मराठीत समजून घ्या:** कृषी गोल्डने खेड्यातील ग्राहकासाठी चारही A नीट वापरले: उपयोगी आणि टिकाऊ बिस्कीट (स्वीकारार्हता), पाच-दहा रुपयांचे पुडे सुगीनंतर (परवडणे), लाल रंग, बैलगाडीचे चिन्ह, आठवडी बाजारात चव चाखायला देणे (जागरूकता), आणि व्हॅन व गावातील महिला विक्रेत्या (उपलब्धता). सोबत पर्यावरणपूरक खोके आणि दुकानदारांशी दीर्घ नाते जोडल्याने विक्री टिकून राहिली.
+
+### ⭐ Exam importance (परीक्षेत महत्त्व)
+
+| Question (short) | Asked in |
+|---|---|
+| Green marketing: meaning, significance, factors driving it | Dec 2021 Q3(b) |
+| Short note: Challenges in rural marketing | Dec 2021 Q4(e) |
+| Short note: Challenges in rural marketing | Jun 2022 Q4(e) |
+| Brand name, promotion mix and packaging for a confectionery item for rural markets (Section B) | Jun 2022 Q5 |
+| Define transactional marketing and relationship marketing | Dec 2022 Q1(a) |
+| Short note: Sensory marketing | Jun 2023 Q4(e) |
+| Relationship marketing and reasons for its growing popularity | Dec 2023 Q1(a) |
+| Short note: Challenges in rural marketing | Dec 2023 Q4(e) |
+| Short note: 4A's framework in relation to 4P's (rural mix) | Dec 2024 Q4(a) |
+| Short note: 4P's of green marketing mix | Dec 2024 Q4(e) |
+| Product modification strategies in rural markets | Jun 2025 Q4(b) |
+| Short note: Importance of green marketing | Dec 2025 Q4(e) |
+| Short note: Challenges of rural marketing | Jun 2026 Q4(a) |
+
+Solved answer: see MMPC-006-Solved-December-2022.md Q1(a)  
+Solved answer: see MMPC-006-Solved-June-2023.md Q4  
+Solved answer: see MMPC-006-Solved-December-2023.md Q1(a) and Q4  
+Solved answer: see MMPC-006-Solved-December-2024.md Q4  
+Solved answer: see MMPC-006-Solved-June-2025.md Q4(b)  
+Solved answer: see MMPC-006-Solved-December-2025.md Q4  
+Solved answer: see MMPC-006-Solved-June-2026.md Q4
+
+*Tip:* "Challenges in rural marketing" came in **5 of 10 papers** — learn the five challenges with the 4A solutions as one ready answer.
+
+### 5-line revision (५ ओळींत उजळणी)
+
+1. Services continuum: pure good → good plus service → hybrid → service plus minor good → pure service; digital marketing is wider than internet marketing.
+2. Rural challenges: low seasonal income, distribution, communication, fakes, different behaviour; answer with the 4As and haats, melas, sachets, symbols.
+3. Green marketing: drivers (environment, government, consumers, economy, competition, innovation), green 4Ps, problems (green myopia, standards, greenwashing).
+4. Relationship vs transactional marketing; elements: database, customised messages, tracking; CRM automates and classifies customers.
+5. New trends: sensory (five senses), OBA (personal ads, privacy), C2C (OLX, Quikr), D2C (Mamaearth, Lenskart, Licious).
+
+
+## Glossary (शब्दकोश)
+
+### Block 1 — Introduction to Marketing and Markets (विपणन व बाजारपेठेची ओळख)
+
+| Term | Simple English meaning | मराठी अर्थ |
+|---|---|---|
+| **Marketing** | Finding customer needs and meeting them profitably through exchange | विपणन |
+| **Market** | A set of actual and possible buyers of a product | बाजारपेठ |
+| **Need** | A basic human requirement: food, safety, belonging | गरज |
+| **Want** | A need shaped by culture and person into a specific thing (roti, rice, pizza) | इच्छा (गरजेचे विशिष्ट रूप) |
+| **Demand** | A want backed by ability and willingness to pay | मागणी (खरेदीक्षमतेसह इच्छा) |
+| **Exchange** | Getting something you want by giving something in return | देवाणघेवाण |
+| **Production concept** | Customers want cheap and easily available goods; focus on mass production | उत्पादन विचारसरणी |
+| **Product concept** | Customers want the best quality and features; focus on the product | वस्तू-गुणवत्ता विचारसरणी |
+| **Selling concept** | Customers will not buy enough unless pushed by selling and promotion | विक्री विचारसरणी |
+| **Marketing concept** | Find what the target customers need and satisfy them better than rivals | विपणन विचारसरणी (ग्राहककेंद्री) |
+| **Holistic marketing** | Marketing that joins relationship, integrated, internal and performance marketing | सर्वांगीण विपणन |
+| **Relationship marketing** | Building long-term, trusting ties with customers and partners | संबंध विपणन |
+| **Transactional marketing** | Focus on the single sale, not on the long relationship | व्यवहारकेंद्री विपणन (एकदाची विक्री) |
+| **Internal marketing** | Hiring, training and motivating employees to serve customers well | अंतर्गत विपणन (कर्मचाऱ्यांपर्यंत) |
+| **Performance marketing** | Measuring marketing results, including social and ethical effects | कामगिरी विपणन (परिणाम मोजणारे) |
+| **Marketing myopia** | Defining the business too narrowly by product, not by customer need | विपणनातील अदूरदृष्टी |
+| **Marketing mix (4Ps)** | Product, price, place, promotion: the controllable tools of a marketer | विपणन मिश्र |
+| **4As framework** | Acceptability, affordability, accessibility, awareness (Sheth and Sisodia) | ग्राहकाच्या बाजूने चार 'अ' |
+| **Marketing environment** | Outside and inside forces that affect marketing decisions | विपणन पर्यावरण |
+| **Macro environment** | Wide forces: demographic, economic, social, natural, technological, political-legal | व्यापक (बाह्य) पर्यावरण |
+| **Micro environment** | Close forces: company, suppliers, intermediaries, customers, competitors, publics | सूक्ष्म (जवळचे) पर्यावरण |
+| **Environmental scanning** | Watching the environment regularly to spot threats and chances | पर्यावरण पाहणी |
+| **Marketing research** | Systematic collection and analysis of data for marketing decisions | विपणन संशोधन |
+| **Primary / secondary data** | Data collected fresh for this study / data already collected by others | प्राथमिक / दुय्यम माहिती |
+| **Market segmentation** | Dividing a market into groups of buyers with similar needs | बाजार विभाजन |
+| **Segment** | A group of buyers who respond in a similar way to a marketing offer | बाजार विभाग |
+| **Benefit segmentation** | Grouping buyers by the benefit they seek (Haley's toothpaste example) | लाभाधारित विभाजन |
+| **Psychographic segmentation** | Grouping buyers by lifestyle, values and personality (VALS) | जीवनशैलीनुसार विभाजन |
+| **Target market** | Set of buyers with common needs that the firm decides to serve | लक्ष्य बाजारपेठ |
+| **Positioning** | Placing the brand in a clear, distinct place in the customer's mind | स्थाननिश्चिती (ग्राहकाच्या मनातील जागा) |
+| **Repositioning** | Changing the existing position of a brand | पुनर्स्थाननिश्चिती |
+| **Consumer behaviour** | How people search, buy, use and dispose of products | ग्राहक वर्तन |
+| **Buyer vs user** | The one who pays may not be the one who uses (father buys a toy for a child) | खरेदीदार व वापरकर्ता |
+| **Perception; selective exposure, distortion, retention** | How we select and interpret information; we notice, bend and remember only some of it | आकलन; निवडक संपर्क, विपर्यास, स्मरण |
+| **Reference group** | People whose views shape our buying (friends, celebrities) | संदर्भ गट |
+| **Involvement** | How important and risky a purchase feels to the buyer | सहभागाची पातळी |
+| **RRB, LPS, EPS** | Routine buying / limited problem solving / extensive problem solving | नित्य, मर्यादित व विस्तृत निर्णय वर्तन |
+| **Cognitive dissonance** | Doubt or regret after a purchase | खरेदीनंतरची अस्वस्थता |
+| **Organisational buying** | Buying of goods and services by firms, government and institutions | संस्थात्मक खरेदी |
+| **Buying centre** | All persons who take part in a firm's buying decision | खरेदी केंद्र (खरेदी निर्णय गट) |
+
+### Block 2 — Product and Pricing Decisions (उत्पादन व किंमत निर्णय)
+
+| Term | Simple English meaning | मराठी अर्थ |
+|---|---|---|
+| **Product** | Anything offered to satisfy a need: good, service, idea, place | उत्पादन (वस्तू वा सेवा) |
+| **Core benefit** | The basic benefit the buyer really buys (rest in a hotel) | मूळ लाभ |
+| **Augmented product** | Extras that go beyond what buyers expect | वर्धित उत्पादन |
+| **Potential product** | All future changes the product may undergo | संभाव्य उत्पादन |
+| **Convenience / shopping / specialty / unsought goods** | Bought often with little effort / compared before buying / bought for unique features / not thought of until needed | सोयीच्या / तुलनात्मक / विशेष / अनपेक्षित वस्तू |
+| **Industrial goods** | Goods bought for making other goods or running a business | औद्योगिक वस्तू |
+| **Product differentiation** | Making a product different from rivals in features, design or service | उत्पादन भिन्नता |
+| **Product line** | A group of closely related products of one firm | उत्पादन रांग |
+| **Product mix** | All product lines a firm sells | उत्पादन मिश्र |
+| **Line stretching** | Extending a line upward, downward or both ways in price-quality | उत्पादन रांगेचा विस्तार |
+| **Line filling** | Adding more items within the present range of the line | रांगेतील पोकळी भरणे |
+| **Brand** | Name, sign, symbol or design that identifies a seller's goods | नाममुद्रा (ब्रँड) |
+| **Brand name** | The part of the brand that can be spoken | नाममुद्रेचे नाव |
+| **Trade mark** | A brand with legal protection | व्यापारचिन्ह |
+| **Family vs individual brand** | One name for all products / a separate name for each | कौटुंबिक / स्वतंत्र नाममुद्रा |
+| **Private (dealer) brand** | Brand owned by a retailer or distributor | विक्रेत्याची नाममुद्रा |
+| **Brand extension** | Using an existing name on a new product | नाममुद्रा विस्तार |
+| **Packaging** | Designing and making the container or wrapper of a product | वेष्टन |
+| **Silent salesman** | Package that attracts, informs and persuades on the shelf | मूक विक्रेता |
+| **Product life cycle (PLC)** | Stages of sales and profit of a product over time | उत्पादन जीवनचक्र |
+| **Harvesting** | Cutting costs of a declining product and taking the remaining profit | उरलेला नफा काढून घेणे |
+| **New product development (NPD)** | Steps from idea to launch of a new product | नवीन उत्पादन विकास |
+| **Concept testing** | Checking a product idea with buyers before making it | संकल्पना चाचणी |
+| **Test marketing** | Selling a new product in a small area before full launch | चाचणी विपणन |
+| **Cost-plus pricing** | Price = full cost + fixed mark-up | परिव्ययाधिक किंमत पद्धत |
+| **Target (rate of return) pricing** | Price fixed to earn a set return on capital | परताव्यावर आधारित किंमत |
+| **Going-rate pricing** | Price kept close to the market or rivals' price | बाजारभावानुसार किंमत |
+| **Customary pricing** | Price fixed by long custom (a cup of tea) | रूढ किंमत |
+| **Skimming pricing** | High launch price to earn quickly from early buyers | उच्च प्रारंभिक किंमत (मलई काढणे) |
+| **Penetration pricing** | Low launch price to win a large market share fast | प्रवेश किंमत (कमी दराने बाजार काबीज) |
+| **Psychological pricing** | Prices that work on the buyer's mind: ₹99, prestige prices | मानसिक किंमत |
+| **Price discount** | Reduction from list price: trade, quantity, cash, seasonal | किंमत सूट |
+| **Non-price competition** | Competing by quality, service, brand, not by price | किंमतेतर स्पर्धा |
+
+### Block 3 — Distribution and Promotion Decisions (वितरण व प्रवर्तन निर्णय)
+
+| Term | Simple English meaning | मराठी अर्थ |
+|---|---|---|
+| **Marketing communication** | All messages a firm sends to its markets | विपणन संप्रेषण |
+| **Promotion mix** | Advertising, sales promotion, personal selling, publicity and PR, direct marketing | प्रवर्तन मिश्र |
+| **Integrated marketing communication (IMC)** | Planning all communication tools together so they give one clear message | एकात्मिक विपणन संप्रेषण |
+| **AIDA** | Attention, interest, desire, action | लक्ष, रस, इच्छा, कृती |
+| **Hierarchy of effects** | Awareness, knowledge, liking, preference, conviction, purchase (Lavidge and Steiner) | परिणामांची श्रेणी |
+| **Demand creation** | Using communication to build and increase demand | मागणी निर्मिती |
+| **Advertising** | Paid, non-personal message by an identified sponsor | जाहिरात |
+| **DAGMAR** | Defining Advertising Goals for Measured Advertising Results (Colley) | मोजता येणारी जाहिरात उद्दिष्टे |
+| **Objective and task method** | Budget built from the tasks needed to reach set objectives | उद्दिष्ट व कार्य पद्धत |
+| **Percent-of-sales method** | Budget fixed as a share of sales | विक्रीच्या टक्केवारीची पद्धत |
+| **Competitive parity** | Budget set to match rivals' spending | स्पर्धकांच्या बरोबरीची पद्धत |
+| **Copy** | Words and message of an advertisement | जाहिरात मजकूर |
+| **Reach and frequency** | How many people see the ad / how many times | पोहोच व वारंवारता |
+| **Pre-testing / post-testing** | Testing an ad before / after release | पूर्व-चाचणी / उत्तर-चाचणी |
+| **Sales promotion** | Short-term incentives to buy now: coupons, samples, contests | विक्री प्रवर्तन |
+| **Push vs pull strategy** | Pushing the product through dealers / pulling buyers to ask for it | ढकल / ओढ धोरण |
+| **Personal selling** | Face-to-face selling by a salesperson | वैयक्तिक विक्री |
+| **Prospecting** | Finding and listing likely buyers | संभाव्य ग्राहक शोधणे |
+| **Pre-approach** | Studying the prospect before meeting | भेटीपूर्व तयारी |
+| **Handling objections** | Answering the buyer's doubts calmly | आक्षेपांचे निरसन |
+| **Closing** | Asking for and getting the order | विक्री पूर्ण करणे |
+| **Order taker / order getter** | Salesperson who takes routine orders / who creates new sales | मागणी नोंदवणारा / मागणी मिळवणारा विक्रेता |
+| **Sales quota** | Sales target given to a salesperson | विक्री लक्ष्य |
+| **Channel of distribution** | Set of firms through which goods reach the user | वितरण साखळी |
+| **Intermediary** | Middleman: agent, wholesaler, retailer | मध्यस्थ |
+| **Zero-level (direct) channel** | Maker sells straight to the consumer | थेट वितरण |
+| **Wholesaler** | Buys in bulk and sells to retailers | घाऊक विक्रेता |
+| **Retailer** | Sells to the final consumer in small lots | किरकोळ विक्रेता |
+| **Intensive / selective / exclusive distribution** | Every possible outlet / a few chosen outlets / one dealer in an area | सघन / निवडक / अनन्य वितरण |
+| **Vertical marketing system (VMS)** | Maker, wholesaler and retailer act as one unit | उभी विपणन व्यवस्था |
+| **Horizontal marketing system** | Two firms at the same level join hands | आडवी विपणन व्यवस्था |
+| **Channel conflict** | Dispute between channel members (vertical, horizontal, multi-channel) | वितरण साखळीतील संघर्ष |
+
+### Block 4 — Sectoral Applications and Emerging Issues (क्षेत्रनिहाय उपयोग व नवे प्रवाह)
+
+| Term | Simple English meaning | मराठी अर्थ |
+|---|---|---|
+| **Service** | An activity or benefit that is intangible and gives no ownership | सेवा |
+| **Intangibility** | Cannot be seen or touched before buying | अमूर्तता |
+| **Inseparability** | Produced and consumed at the same time, with the provider present | अविभाज्यता |
+| **Heterogeneity (variability)** | Quality differs from person to person and time to time | विविधता (दर्जातील फरक) |
+| **Perishability** | Cannot be stored; an empty seat today is lost | नाशवंतता |
+| **No ownership** | The buyer gets use or access, not ownership | मालकी हस्तांतर नाही |
+| **7Ps of services** | 4Ps + people, physical evidence, process | सेवा विपणन मिश्र |
+| **Physical evidence** | Tangible clues of service quality: building, décor, uniforms, bills | भौतिक पुरावा |
+| **Service delivery process** | Steps and flow by which the service is given | सेवा वितरण प्रक्रिया |
+| **Digital marketing** | Marketing through digital channels: internet, mobile, social media | डिजिटल विपणन |
+| **Internet marketing** | Marketing only through the internet; a part of digital marketing | इंटरनेट विपणन |
+| **SEO** | Improving a website so it ranks higher in free search results | शोध-इंजिन अनुकूलन |
+| **SEM / PPC** | Paid search ads; pay only when someone clicks | शोध-इंजिन विपणन / प्रति-क्लिक देय |
+| **Social media marketing** | Promotion through Facebook, Instagram, YouTube and similar platforms | समाजमाध्यम विपणन |
+| **Content marketing** | Giving useful articles, videos and posts to attract buyers | मजकूर विपणन |
+| **Influencer marketing** | Using popular online persons to recommend a brand | प्रभावक विपणन |
+| **Viral marketing** | Messages that people share on their own, spreading fast | झपाट्याने पसरणारे विपणन |
+| **Push vs pull (digital)** | Firm sends messages (email, SMS) / buyer searches and comes (SEO, blogs) | ढकल / ओढ दृष्टिकोन |
+| **Owned, paid, earned media** | Own site / bought ads / free shares and reviews | स्वतःचे, विकत घेतलेले, कमावलेले माध्यम |
+| **Rural marketing** | Marketing to and from village markets | ग्रामीण विपणन |
+| **Haats and melas** | Weekly village markets and fairs used for selling and promotion | आठवडी बाजार व जत्रा |
+| **Green marketing** | Marketing of eco-friendly products and practices | हरित (पर्यावरणपूरक) विपणन |
+| **Greenwashing** | False or exaggerated green claims | खोटा पर्यावरणपूरक दावा |
+| **Customer lifetime value** | Total profit a customer brings over the whole relationship | ग्राहकाचे आजीवन मूल्य |
+| **CRM** | Customer relationship management: tools to track and serve each customer | ग्राहक संबंध व्यवस्थापन |
+| **Sensory marketing** | Using sight, sound, smell, taste and touch to attract buyers | संवेदी विपणन (पंचेंद्रियांचा वापर) |
+
+## Key frameworks sheet (महत्त्वाचे आराखडे एका ठिकाणी)
+
+*How to read:* marketing has no formulas, but it has a set of fixed lists and models. Examiners expect you to name them in the right order. Each table gives the framework and then one line on what each part means. Learn the order; then add your own example in the exam.
+
+### A. Marketing basics (U1)
+
+| Framework | Parts and notes |
+|---|---|
+| **Needs → wants → demands** | Need = basic lack (hunger). Want = need shaped by culture (vada pav). Demand = want + ability to pay. |
+| **Five marketing philosophies** | Production → Product → Selling → Marketing → Holistic marketing. Older ones look inward at the factory; later ones look outward at the customer. |
+| **Selling vs marketing** | Selling: starts with the product, focus on the seller's need for cash, profit through volume. Marketing: starts with the customer's need, profit through customer satisfaction. |
+| **Holistic marketing (4 parts)** | Relationship marketing (customers, partners) + Integrated marketing (all tools in one plan) + Internal marketing (employees) + Performance marketing (financial, social, ethical results). |
+| **Marketing strategy process** | Situation analysis → objectives → target market (STP) → marketing mix → implementation → control. |
+
+### B. Marketing mix frameworks (U1, U13, U15)
+
+| Framework | Parts and notes |
+|---|---|
+| **4Ps (McCarthy)** | *Product:* quality, features, design, brand, package, service. *Price:* list price, discounts, credit. *Place:* channels, coverage, stock, transport. *Promotion:* advertising, sales promotion, personal selling, PR. |
+| **4As (Sheth and Sisodia)** | Product → **Acceptability**; Price → **Affordability** (ability and willingness to pay); Place → **Accessibility** (availability and convenience); Promotion → **Awareness** (brand awareness and product knowledge). |
+| **7Ps of services** | 4Ps + **People** (staff and other customers) + **Physical evidence** (building, uniforms, bills) + **Process** (steps of delivery). |
+| **Green 4Ps** | Green product (eco materials, recyclable pack) · fair price for the green value · low-carbon place (efficient routes, online) · promotion that builds green awareness without false claims. |
+| **Rural 4As (common rural framework)** | Availability · Affordability (small packs, sachets) · Acceptability (product suited to village use) · Awareness (haats, wall paintings, vans). |
+
+### C. STP (U3)
+
+| Framework | Parts and notes |
+|---|---|
+| **S → T → P** | **Segment** the market → choose the **target** segment(s) → **position** the brand in their minds. |
+| **Consumer segmentation bases** | Geographic (region, climate, urban-rural) · Demographic (age, income, gender, family life cycle, social class) · Psychographic (lifestyle, personality, VALS) · Behavioural (benefit sought, usage rate, loyalty, occasion). |
+| **Industrial segmentation bases** | Type of customer or industry · size of customer (order size) · geographic location · end use and purchase criteria. |
+| **Evaluating segments (general factors)** | Company thrust · size and growth · investment needed · profitability · risk · competition. |
+| **Evaluating segments (specific factors)** | Segment durability · mobility (buyers moving in and out) · visibility · accessibility. |
+| **Developing a positioning strategy** | Study the competitive frame of reference → find points of difference and points of parity → choose the positioning theme → write the positioning statement → support it with the 4Ps. |
+| **Repositioning triggers** | Falling sales, new competitor, changed customer tastes, new uses, old image (Dettol from antiseptic to daily hygiene). |
+
+### D. Consumer and organisational buying (U4)
+
+| Framework | Parts and notes |
+|---|---|
+| **Factors in buying behaviour** | Cultural (culture, subculture, social class) · Social (reference groups, family, roles and status) · Personal (age, life-cycle stage, occupation, income, lifestyle, personality) · Psychological (motivation, perception, learning, beliefs and attitudes). |
+| **Maslow's hierarchy of needs** | 1 Physiological (food, water, shelter) → 2 Safety → 3 Social (belonging) → 4 Ego or esteem (status) → 5 Self-actualisation. Lower needs first; the marketer finds which level the product serves. |
+| **Five-stage buying process** | Problem recognition → information search (internal, external) → evaluation of alternatives → purchase decision → post-purchase behaviour. Routine buys skip stages 2 and 3. |
+| **Degree of active reasoning depends on** | Involvement · differentiation among alternatives · time pressure. |
+| **Three types of buying behaviour** | Routinised response (toothpaste) · limited problem solving (new brand of cooking oil) · extensive problem solving (first flat-screen TV, new category). |
+| **Levels of consumer decisions** | Generic product category → product form → brand → model → retail outlet. |
+| **Organisational buying process (8 stages)** | Need recognition → need description → product specification → supplier search → proposal solicitation → supplier selection → order-routine specification → performance review. |
+| **Buying centre roles** | Initiator · user · influencer · decider · approver · buyer · gatekeeper. |
+
+### E. Product decisions (U5, U7)
+
+| Framework | Parts and notes |
+|---|---|
+| **Five product levels** | Core benefit → basic product → expected product → augmented product → potential product. Each level adds value (hotel: rest → bed → clean room → free breakfast → future smart room). |
+| **Consumer product classes** | By durability: non-durable, durable. By shopping habit: convenience (staples, impulse, emergency), shopping, specialty, unsought. |
+| **Industrial product classes** | Materials and parts (raw and manufactured) · capital items (installations, accessory equipment) · supplies and business services. |
+| **Product line decisions** | Line length · line stretching (downward, upward, two-way) · line filling · line modernisation · line pruning. |
+| **PLC stages** | Introduction (low sales, losses) → growth (fast rise in sales and profit) → maturity (sales flat, rivals many) → decline (sales and profit fall). Unit 8 splits maturity into maturity and **saturation**, giving five stages. |
+| **Options in decline** | Improve quality · add features · enter new segments · give channel incentives · add channels · increase advertising · harvest · drop the product. |
+| **NPD stages (book)** | Idea generation → screening → concept testing → product design and evaluation → product testing (incl. test marketing) → launching (commercialisation). |
+| **Screening criteria** | Profitability · market size · production facility · raw materials · finance · managerial ability · uniqueness. |
+
+**Marketing mix across the PLC (table to draw):**
+
+| Stage | Product | Price | Place | Promotion |
+|---|---|---|---|---|
+| Introduction | Basic model | Skimming or penetration | Selective, few outlets | Build awareness, trial, samples |
+| Growth | Add features, service | Slight cut to widen market | Intensive, more outlets | Build preference for the brand |
+| Maturity | Variants, modify | Match or beat rivals | Most intensive | Stress differences, reminders, offers |
+| Decline | Prune weak items | Cut price | Drop weak outlets | Minimum; only loyal users |
+
+### F. Pricing (U8)
+
+| Framework | Parts and notes |
+|---|---|
+| **Determinants of price** | Objectives of the firm · costs · demand and price elasticity · competition · distribution channel · government rules · product life-cycle stage. |
+| **Pricing methods (book)** | Cost-plus (full cost + mark-up) · rate-of-return or target pricing · going-rate pricing · customary pricing. Also value-based pricing (price set by the value the buyer sees). |
+| **Pricing objectives** | Target return on investment · stable prices · target market share · meeting or preventing competition · survival · maximising profit. |
+| **Skimming vs penetration** | *Skimming:* high price at launch for new, unique, inelastic products (top-end phone). *Penetration:* low price for elastic, mass products where rivals can enter fast (mass FMCG, ULCC airline). |
+| **Psychological pricing** | Odd pricing (₹199) · prestige pricing (high price = high quality) · price lining (₹499, ₹999, ₹1,499) · reference price. |
+| **Discounts** | Trade (functional) · quantity · cash · seasonal · promotional allowances. |
+
+### G. Communication models (U9, U10)
+
+| Framework | Parts and notes |
+|---|---|
+| **Communication process** | Sender → encoding → message → media → decoding → receiver → response → feedback; **noise** can disturb any step. |
+| **Promotion mix (5 tools)** | Advertising · sales promotion · personal selling · publicity and public relations · direct and digital marketing. |
+| **AIDA** | Attention → Interest → Desire → Action. |
+| **Hierarchy of effects (Lavidge and Steiner, 1961)** | Awareness → knowledge → liking → preference → conviction → purchase. Three zones: cognitive (think) → affective (feel) → conative (do). |
+| **Other response models (book)** | Innovation-adoption model (awareness, interest, evaluation, trial, adoption) · information-processing model. |
+| **DAGMAR (Colley)** | Advertising goals must be specific and measurable. Communication tasks: awareness → comprehension → conviction → action (the book adds "image" before action). |
+| **IMC planning process (6 steps)** | Situation analysis → target market → communication objectives → IMC budget → strategy and implementation → evaluation. |
+| **Promotion budget methods** | Percent of sales · fixed sum per unit · affordable · competitive parity · objective and task. |
+| **Measuring ad effectiveness** | *Communication effect:* pre-testing (consumer jury, portfolio test) and post-testing (recall, recognition tests). *Sales effect:* sales before and after, test areas. |
+| **Steps in planning sales promotion** | Analyse the brand's situation and set goals → choose the scheme within budget → add creativity → check legal validity → pre-test → implement and evaluate. |
+| **Sales promotion methods** | *Consumer:* samples, coupons, price-off, premiums, contests, exchange offers. *Trade:* allowances, dealer contests, free goods. *Sales force:* bonuses, contests. |
+
+### H. Personal selling (U11)
+
+| Framework | Parts and notes |
+|---|---|
+| **Selling process (book)** | Preparation → prospecting and qualifying → pre-approach → approach → presentation and demonstration → handling objections → closing → follow-up. |
+| **Types of selling jobs (McMurry, 7 types)** | Merchandise deliverer · inside order taker · outside order taker · missionary salesperson (medical representative) · sales engineer · tangible product seller · intangible product seller. |
+| **Managing the salesforce** | Recruit and select → train → motivate (pay, incentives, recognition) → control (quotas, territories, reports, evaluation). |
+
+### I. Distribution (U12)
+
+| Framework | Parts and notes |
+|---|---|
+| **Channel levels** | Zero level: manufacturer → consumer. One level: manufacturer → retailer → consumer. Two level: manufacturer → wholesaler → retailer → consumer. Three level: manufacturer → agent → wholesaler → retailer → consumer. |
+| **Direct channel forms** | Door-to-door · internet selling · mail order · company-owned outlets · telemarketing. |
+| **Factors in channel choice** | Product (perishable, bulky, technical) · market (number and spread of buyers) · company (finance, control) · middlemen (availability, cost) · environment. |
+| **Distribution strategies** | Intensive (soap, biscuits) · selective (TVs, appliances) · exclusive (luxury cars, designer wear). |
+| **Channel systems** | Conventional · vertical marketing system (corporate, contractual, administered) · horizontal · multichannel (hybrid). |
+| **Channel conflict** | Types: vertical, horizontal, multichannel. Causes: goal differences, margins, territory overlap, online vs offline prices, payment delays. Fixes: clear roles and territories, fair margins, joint goals, communication, mediation or arbitration. |
+| **Retailer's services** | Assortment, small lots, credit, home delivery, display and information, after-sales help, feedback to makers. |
+
+### J. Services, digital and emerging (U13–U15)
+
+| Framework | Parts and notes |
+|---|---|
+| **Characteristics of services** | Intangibility · inseparability · heterogeneity (variability) · perishability · no ownership. |
+| **Answer for each characteristic** | Intangible → show physical evidence, brand, testimonials. Inseparable → train staff, use many outlets. Variable → standard process, training, feedback. Perishable → differential pricing, reservations, part-time staff. |
+| **Traditional vs digital** | One-way vs two-way · mass vs one-to-one targeting · hard vs easy to measure · costly vs cheap per contact · slow vs real-time change. |
+| **Push vs pull in digital** | Push: firm sends the message (email, SMS, push notifications, pop-up ads). Pull: buyer seeks it (SEO, blogs, websites, video). |
+| **Types of digital marketing (book)** | SEM · SEO · PPC · social media · content · email · influencer · viral · radio and TV ads · mobile marketing. |
+| **Rural challenges** | Low and seasonal income · distribution bottlenecks · communication problems · fake brands · different buying behaviour. |
+| **Rural strategies** | Product adaptation and small packs · affordable price · haats, melas, wall paintings, folk media, vans · rural marketing vehicles and local distributors. |
+| **Relationship marketing tools** | Loyalty programmes · CRM databases · personalised service · after-sales care · customer clubs. |
+
+> **मराठीत समजून घ्या:** मार्केटिंगमध्ये सूत्रे नाहीत, पण हे आराखडे म्हणजेच या विषयाची सूत्रे. उत्तरात त्यांचा क्रम बरोबर लिहिला आणि प्रत्येक भागाला एक भारतीय उदाहरण दिले की परीक्षक पूर्ण गुण देतात. उदाहरणार्थ, वितरण साखळीचे स्तर लिहिताना "उत्पादक → घाऊक विक्रेता → किरकोळ दुकानदार → ग्राहक" असा बाण काढा आणि शेजारी "साबण, तांदूळ" असे उदाहरण लिहा. रोज सकाळी चहा घेताना यातील एक तक्ता न पाहता वहीत लिहून पाहा.
+
+## Top 15 repeated questions (वारंवार विचारलेले १५ प्रश्न)
+
+From the 10 papers (Dec 2021 – Jun 2026). SN = short note. "Jun-26 Q4" = file `MMPC-006-Solved-June-2026.md`, Q4 (folder `Semester-1/MMPC-006 Marketing Management/Question-Papers/`). No solved files exist for Dec 2021 and Jun 2022.
+
+| # | Question (short) | Asked in | Unit | Solved answer |
+|---|---|---|---|---|
+| 1 | Market segmentation: meaning, bases for consumer and industrial markets, benefit and psychographic segmentation | Dec-21 Q1(b), Dec-22 Q4(a) SN, Jun-23 Q4(b) SN, Dec-23 Q1(b), Dec-23 Q4(b) SN, Jun-25 Q2(a), Dec-25 Q5(a) | U3 | Dec-25 Q5; Jun-25 Q2; Dec-23 Q1, Q4; Jun-23 Q4; Dec-22 Q4 |
+| 2 | Targeting and positioning: target market, evaluating and selecting segments, positioning tasks, repositioning, full STP plan | Dec-21 Q4(a) SN, Jun-22 Q3(a), Dec-22 Q5(a), Jun-23 Q5(ii), Jun-24 Q1(b), Jun-24 Q5(b), Dec-24 Q1(b), Dec-25 Q5(b)(c), Jun-26 Q4(c) SN | U3 | Jun-26 Q4; Dec-25 Q5; Dec-24 Q1; Jun-24 Q1, Q5; Jun-23 Q5; Dec-22 Q5 |
+| 3 | Branding: importance, brand name selection, brand strategies, advantages and disadvantages, suggest a brand name | Dec-21 Q5(a), Jun-22 Q5(a), Jun-23 Q5(iii), Jun-24 Q4(b) SN, Jun-24 Q5(c), Dec-24 Q2(a), Jun-25 Q3(a), Jun-26 Q2(b) | U6 | Jun-26 Q2; Jun-25 Q3; Dec-24 Q2; Jun-24 Q4, Q5; Jun-23 Q5 |
+
+| # | Question (short) | Asked in | Unit | Solved answer |
+|---|---|---|---|---|
+| 4 | Packaging: functions, silent salesman, customer pull, packaging for rural or gift markets | Jun-22 Q5(b), Dec-22 Q4(b) SN, Dec-23 Q4(c) SN, Jun-24 Q5(c), Dec-24 Q2(a), Dec-24 Q5(b), Dec-25 Q2(b) | U6 | Dec-25 Q2; Dec-24 Q2, Q5; Jun-24 Q5; Dec-23 Q4; Dec-22 Q4 |
+| 5 | Buying behaviour: five-stage process, levels of decisions, psychological and social factors; organisational buying process and its features | Dec-21 Q5(b), Jun-22 Q2(a), Dec-22 Q1(b), Dec-23 Q2(a), Jun-24 Q4(a) SN, Jun-25 Q2(b), Dec-25 Q1(a)(b), Jun-26 Q1(a)(b) | U4 | Jun-26 Q1; Dec-25 Q1; Jun-25 Q2; Jun-24 Q4; Dec-23 Q2; Dec-22 Q1 |
+| 6 | Marketing concepts: market vs marketing, needs and wants, philosophies, selling vs marketing, holistic marketing; elements of the marketing mix and 4As | Jun-22 Q1(a), Jun-22 Q2(b), Dec-22 Q1(a), Jun-23 Q1(a), Jun-23 Q4(a) SN, Jun-23 Q5(i), Dec-23 Q4(a) SN, Jun-24 Q1(a), Dec-24 Q1(a), Dec-24 Q4(a) SN, Dec-24 Q5(a), Jun-25 Q1(a)(b) | U1 | Jun-25 Q1; Dec-24 Q1, Q4, Q5; Jun-24 Q1; Dec-23 Q4; Jun-23 Q1, Q4, Q5; Dec-22 Q1 |
+
+| # | Question (short) | Asked in | Unit | Solved answer |
+|---|---|---|---|---|
+| 7 | IMC: marketing communication vs IMC, IMC tools, planning process and budget, demand creation, promotion mix for a new brand | Jun-22 Q5(a), Dec-22 Q4(c) SN, Dec-22 Q5(b), Dec-23 Q2(b), Dec-23 Q4(d) SN, Dec-23 Q5(ii), Jun-24 Q3(a), Jun-26 Q5 | U9 | Jun-26 Q5; Jun-24 Q3; Dec-23 Q2, Q4, Q5; Dec-22 Q4, Q5 |
+| 8 | Distribution: value added by distribution, direct channels, retailer's role, intermediaries, channel system and conflict | Dec-22 Q3(a), Dec-22 Q4(d) SN, Jun-23 Q3(a), Jun-23 Q4(d) SN, Dec-23 Q3(a), Dec-23 Q5(iii), Jun-25 Q4(a), Dec-25 Q3(a) | U12 | Dec-25 Q3; Jun-25 Q4; Dec-23 Q3, Q5; Jun-23 Q3, Q4; Dec-22 Q3, Q4 |
+| 9 | Digital marketing: meaning, types, strategies in India, push and pull, traditional vs digital, internet vs digital | Jun-22 Q4(d) SN, Dec-22 Q3(b), Dec-22 Q4(e) SN, Dec-23 Q3(b), Jun-24 Q4(e) SN, Dec-24 Q3(b), Dec-25 Q4(b) SN, Jun-26 Q3(a) | U14 | Jun-26 Q3; Dec-25 Q4; Dec-24 Q3; Jun-24 Q4; Dec-23 Q3; Dec-22 Q3, Q4 |
+
+| # | Question (short) | Asked in | Unit | Solved answer |
+|---|---|---|---|---|
+| 10 | Product life cycle: four stages with a brand, mix at each stage, deferring decline, harvest vs drop, PLC for market development | Dec-22 Q2(b), Jun-23 Q2(b), Dec-24 Q2(b), Dec-25 Q2(a), Jun-26 Q2(a) (NPD stages: Jun-22 Q3(b)) | U7 | Jun-26 Q2; Dec-25 Q2; Dec-24 Q2; Jun-23 Q2; Dec-22 Q2 |
+| 11 | Product: five levels, consumer and industrial classification, differentiation, line stretching and filling | Dec-21 Q4(b) SN, Jun-22 Q4(a) SN, Dec-22 Q2(a), Jun-23 Q2(a), Jun-23 Q4(c) SN, Jun-24 Q2(a), Dec-24 Q4(b) SN, Dec-25 Q4(c) SN | U5 | Dec-25 Q4; Dec-24 Q4; Jun-24 Q2; Jun-23 Q2, Q4; Dec-22 Q2 |
+| 12 | Pricing: objectives, skimming vs penetration, cost-based and value-based pricing, pricing over the PLC, psychological pricing | Dec-21 Q2(a)(b), Jun-22 Q4(b) SN, Jun-24 Q2(b), Jun-25 Q3(b), Dec-25 Q4(a) SN, Jun-26 Q4(d) SN | U8 | Jun-26 Q4; Dec-25 Q4; Jun-25 Q3; Jun-24 Q2 |
+
+| # | Question (short) | Asked in | Unit | Solved answer |
+|---|---|---|---|---|
+| 13 | Advertising and sales promotion: types of advertising, measuring effectiveness, objectives and planning of sales promotion | Dec-21 Q4(c) SN, Jun-22 Q1(b), Jun-22 Q4(c) SN, Dec-23 Q5(i), Jun-24 Q4(c) SN, Dec-24 Q3(a), Dec-24 Q4(c) SN, Jun-26 Q4(e) SN | U10 | Jun-26 Q4; Dec-24 Q3, Q4; Jun-24 Q4; Dec-23 Q5 |
+| 14 | Services: characteristics, people, physical evidence and process, service delivery, pricing of services | Dec-21 Q3(a), Dec-21 Q4(d) SN, Jun-23 Q3(b), Jun-24 Q3(b), Jun-25 Q5, Jun-26 Q3(b) | U13 | Jun-26 Q3; Jun-25 Q5; Jun-24 Q3; Jun-23 Q3 |
+| 15 | Rural marketing challenges and product modification; green marketing and its 4Ps | Rural: Dec-21 Q4(e), Jun-22 Q4(e), Dec-23 Q4(e), Jun-25 Q4(b), Jun-26 Q4(a). Green: Dec-21 Q3(b), Dec-24 Q4(e), Dec-25 Q4(e) | U15 | Jun-26 Q4; Dec-25 Q4; Jun-25 Q4; Dec-24 Q4; Dec-23 Q4 |
+
+> **मराठीत समजून घ्या:** हे १५ प्रश्न म्हणजे पेपरचा कणा. पहिले सहा प्रश्न (विभाजन, लक्ष्य-स्थाननिश्चिती, ब्रँड, वेष्टन, खरेदी वर्तन आणि विपणन संकल्पना) सात-आठ वेळा आले आहेत, म्हणून ते आधी तयार करा. प्रत्येक उत्तरासोबत एक आकृती किंवा तक्ता आणि एक भारतीय उदाहरण ठेवा. याशिवाय विपणन पर्यावरण (Dec-21 Q1, Jun-23 Q1, Jun-24 Q5, Jun-26 Q4), वैयक्तिक विक्री (Jun-24 Q4, Dec-24 Q4, Dec-25 Q3), संबंध विपणन (Dec-22 Q1, Dec-23 Q1) आणि विपणन संशोधनाची प्रक्रिया (Dec-25 Q4) यांच्या छोट्या टिपा तयार ठेवा.
+
+### Answer outlines (उत्तरांचा आराखडा)
+
+**1. Market segmentation (U3).** Define a market, a segment and **market segmentation**. Benefits (better fit, better use of money, clear competition) and doubts (cost, too many small segments). Bases for consumer markets: geographic, demographic (age, income, family life cycle, social class), psychographic (lifestyle, VALS), behavioural and **benefit** (Haley's toothpaste segments). Industrial bases: type of industry, customer size, location, purchase criteria; table of consumer vs industrial segmentation. Requirements of a good segment: measurable, large enough, reachable, different in response. Apply to the product in the question (e-vehicle: income, city use, eco-concern).
+*मराठी हिंट:* सगळ्यांना एकच वस्तू न विकता, सारख्या गरजा असलेल्या लोकांचे गट करायचे — हेच विभाजन.
+
+**2. Targeting and positioning (U3).** Define the target market. Evaluate segments by general factors (company thrust, size and growth, investment, profitability, risk, competition) and specific factors (durability, mobility, visibility, accessibility). Targeting choices: one segment, several segments, whole market. Define **positioning**; why it matters; tasks: competitive frame of reference, points of difference, choosing the theme, positioning statement. Repositioning with an example. In a case: draw a segment table → pick the target with reasons → write a one-line positioning statement.
+*मराठी हिंट:* कोणाला विकायचे ते ठरवले की, त्या ग्राहकाच्या मनात आपला ब्रँड कोणत्या एका गुणासाठी लक्षात राहील ते ठरवा.
+
+**3. Branding (U6).** Define **brand**, brand name and trade mark with Indian examples. Why "consumers buy brands": identity, trust, quality promise, status. Branding decisions: branded or not, family vs individual, manufacturer vs private brand, brand extension, multi-brands. Advantages and disadvantages for the company and for the consumer (table). Brand name selection process and qualities of a good name: short, easy to say, suggests the benefit, legally available, works in local languages. In a case: give 2–3 names, pick one and give reasons.
+*मराठी हिंट:* ब्रँड म्हणजे वस्तूचे नाव नव्हे, तर ग्राहकाला दिलेले वचन; म्हणूनच लोक "साबण" नव्हे तर एखादा ठरावीक ब्रँड मागतात.
+
+**4. Packaging (U6).** Define packaging and the packaging industry in India. **Functions**: protection, convenience, information, promotion (silent salesman), identification, reuse value, help to the trade in storage and display. Packaging as a pull strategy: colour, shape and label attract the buyer on a self-service shelf. Legal side: the **label** must state net weight, dates of manufacture and expiry, MRP, directions for use and storage. Rural packaging: small sachets, strong and cheap packs, pictures for low literacy. Close with eco-friendly packaging.
+*मराठी हिंट:* दुकानात विक्रेता बोलत नसतो, तेव्हा पाकीटच ग्राहकाशी बोलते — म्हणून त्याला मूक विक्रेता म्हणतात.
+
+**5. Buying behaviour (U4).** Define consumer behaviour and buyer vs user. Factors: cultural, social (**reference groups**, family, roles), personal, psychological (motivation with Maslow, perception, learning, attitudes). Five-stage process with a short example at each stage and its meaning for the marketer; not all decisions go through all stages (RRB, LPS, EPS). Organisational buying: features (few big buyers, derived demand, many people in the buying centre, formal process) and the **eight stages**, with how the marketer engages the buying centre at each step.
+*मराठी हिंट:* घरासाठी फ्रिज घेताना आपण गरज, चौकशी, तुलना, खरेदी आणि नंतरचे समाधान असे पाच टप्पे पार करतो; कंपनी खरेदी करताना याहून अधिक टप्पे आणि अधिक लोक असतात.
+
+**6. Marketing concepts and marketing mix (U1).** Define market and marketing; needs, wants and demands. Five philosophies with one example each; **selling vs marketing** table. Holistic marketing: four parts with examples. Marketing mix: 4Ps with sub-elements; 4As linked to the 4Ps. In a case: a 4P table for the brand (product features, price range, channels, promotion tools). Applying marketing to social causes (safe driving, saving water) = social marketing with the same 4Ps.
+*मराठी हिंट:* विक्री म्हणजे तयार माल खपवणे; विपणन म्हणजे ग्राहकाला काय हवे ते आधी जाणून मग वस्तू बनवणे.
+
+**7. IMC (U9).** Define marketing communication and **IMC**; difference table (separate tools vs one coordinated message). Communication process diagram. Tools: advertising, sales promotion, personal selling, PR and publicity, direct and digital, events. Six-step IMC planning process and budget methods. Consumer response models (AIDA, hierarchy of effects) and the **demand-creation** role. Role of social media. In a case: a tool-by-tool plan with the reason for each and a launch timeline.
+*मराठी हिंट:* जाहिरात, दुकानातील सवलत, विक्रेता आणि सोशल मीडिया — सगळे एकच सूर लावतात तेव्हा ते एकात्मिक संप्रेषण.
+
+**8. Distribution (U12).** Define distribution and **channel of distribution** (Kotler). How distribution adds value: time, place and possession utility, lower cost per contact, credit, information. Channel levels (zero to three) with a chart. Direct channel forms; roles of agents, wholesalers and **retailers** (services to customers). Factors in channel choice; intensive, selective, exclusive. Channel conflict: types, causes, resolution. Effect of the digital age on retailing: e-commerce, quick commerce, omnichannel.
+*मराठी हिंट:* कारखान्यातील माल गावातील दुकानात वेळेवर पोहोचतो तो मध्यस्थांच्या साखळीमुळे; ही साखळी जितकी मजबूत, तितकी विक्री जास्त.
+
+**9. Digital marketing (U14).** Define **digital marketing**; internet marketing is only one part of it. History in brief. Traditional vs digital table (targeting, cost, interaction, measurement). **Push vs pull** approaches with merits and limits. Types: SEO, SEM/PPC, social media, content, email, influencer, viral, mobile. Importance and Indian examples (UPI-led small shops on WhatsApp, D2C brands). Future: AI, voice search, personalisation, privacy.
+*मराठी हिंट:* पूर्वी जाहिरात सगळ्यांना सारखी दिसायची; आता मोबाईलवर प्रत्येकाला त्याच्या आवडीनुसार वेगळी जाहिरात दिसते आणि तिचा परिणाम लगेच मोजता येतो.
+
+**10. Product life cycle (U7).** Define the PLC and draw the S-shaped curve of sales and profit. Explain four stages with a real brand (a motorcycle or car model). Marketing mix at each stage (table). Ways to defer decline: improve quality, new features, new segments, channel incentives, more advertising. Options in decline: continue, harvest, drop; harvest when loyal buyers remain and costs can be cut, drop when losses continue. PLC as a tool for market development: plan new uses and new users.
+*मराठी हिंट:* माणसाप्रमाणे वस्तूलाही जन्म, वाढ, प्रौढपण आणि म्हातारपण असते; प्रत्येक टप्प्यावर किंमत, जाहिरात आणि वितरण वेगळे ठेवावे लागते.
+
+**11. Product decisions (U5).** Define **product** (goods, services, ideas). Five product levels with one example. Classification: consumer (durable and non-durable; convenience, shopping, specialty, unsought) and industrial (materials and parts, capital items, supplies and services), each with examples. Product differentiation: form, features, quality, design, service. Product line: line stretching (down, up, two-way) and line filling with risks.
+*मराठी हिंट:* ग्राहक मोबाईल नाही, तर बोलण्याची आणि जोडलेले राहण्याची सोय विकत घेतो — हा मूळ लाभ; बाकी स्तर त्यावर चढवलेले.
+
+**12. Pricing (U8).** Importance of price. Determinants. Objectives with examples. Methods: cost-plus, target return, going rate, customary; cost-plus vs **value-based** table. Skimming vs penetration with reasons (electric car, top-end phone). Pricing over the PLC; positioning and price. Psychological pricing and discounts. Services pricing is harder: intangibility, perishability, variable cost per customer.
+*मराठी हिंट:* किंमत खर्चावरून ठरवायची की ग्राहकाला वाटणाऱ्या मूल्यावरून — हा मुख्य प्रश्न; ₹९९ सारखी किंमत ग्राहकाच्या मनावर खेळते.
+
+**13. Advertising and sales promotion (U10).** How advertising works; types (consumer vs industrial, product vs corporate, primary vs selective demand, direct vs indirect action, manufacturer vs co-operative). DAGMAR objectives; budget methods; copy and media. **Measuring effectiveness**: pre-test and post-test, communication vs sales effect. Sales promotion: meaning, objectives (trial, repeat buying, clear stock, trade push), methods for consumers, trade and sales force, steps in planning; soap example: free sample, buy-2-get-1, contest.
+*मराठी हिंट:* जाहिरात ब्रँडची ओळख हळूहळू तयार करते, तर विक्री प्रवर्तन "आजच घ्या" असे सांगून लगेच विक्री वाढवते.
+
+**14. Services marketing (U13).** Define **service**; growth reasons in India. Five characteristics with an example each and the marketing problem each creates. 7Ps with stress on people, physical evidence and process: bank (counter, ATM, app, staff uniform) and restaurant (décor, menu card, cleanliness). Customers influence other customers (crowding, noise, reviews). Pricing of services and the service delivery system.
+*मराठी हिंट:* सेवा हातात धरता येत नाही, म्हणून ग्राहक इमारत, स्वच्छता आणि कर्मचाऱ्यांचे वागणे पाहूनच दर्जा ठरवतो.
+
+**15. Rural and green marketing (U15).** Rural: size and importance (World Bank 2020: about 65% of Indians live in villages), challenges (low seasonal income, distribution, communication, fakes, different behaviour), strategies by 4P (small packs, affordable price, haats and melas, wall paintings, vans), product modification examples. Green: meaning, drivers (laws, consumer awareness, cost savings, image), green 4Ps, problems (higher price, **greenwashing**), Indian examples.
+*मराठी हिंट:* गावातील ग्राहकाला छोटे पाकीट, परवडणारा दर आणि आठवडी बाजारात दिसणारी जाहिरात हवी; हरित विपणनात वस्तू आणि तिचे वेष्टन निसर्गाला कमी त्रास देणारे असावे.
+
+## One-page revision sheet (एका पानात उजळणी)
+
+| Unit | Must-know points (मुख्य मुद्दे) | Draw / framework |
+|---|---|---|
+| **U1 Overview** | Needs, wants, demands; market; five philosophies; selling vs marketing; holistic marketing; 4Ps, 4As; strategy; scope; misconceptions | Holistic marketing four boxes |
+| **U2 Environment** | Demographic, economic, socio-cultural, natural, technological, political-legal; micro forces; new Indian consumer; research process | Macro-micro circles |
+| **U3 STP** | Segment concept; benefits; bases; industrial bases; targeting factors; positioning tasks; theme; repositioning | S → T → P chain |
+| **U4 Consumer behaviour** | Factors; Maslow; RRB, LPS, EPS; five stages; models; organisational buying (8 stages) | Buying process flow |
+| **U5 Product** | Five levels; consumer and industrial classes; differentiation; line stretching and filling | Product levels circles |
+| **U6 Branding, packaging** | Brand, trade mark; branding decisions; advantages, disadvantages; name selection; packaging functions; legal rules | Branding decision tree |
+| **U7 PLC, NPD** | Four stages; mix by stage; decline options; six NPD stages; screening criteria | PLC curve, PLC mix table |
+| **U8 Pricing** | Determinants; cost role; methods; objectives; psychology; industrial pricing; PLC pricing; discounts; non-price competition | Skimming vs penetration |
+
+| Unit | Must-know points (मुख्य मुद्दे) | Draw / framework |
+|---|---|---|
+| **U9 IMC** | Communication process; promotion mix; IMC tools; planning process; factors; social media; demand creation; stakeholders | IMC six steps, AIDA |
+| **U10 Advertising, SP** | How ads work; types; budget; DAGMAR; copy; media; effectiveness; agency; SP objectives, methods, planning | DAGMAR ladder |
+| **U11 Personal selling** | Role; types of selling jobs; selling process; recruit, train, motivate, control | Selling process steps |
+| **U12 Distribution** | Need; channel levels; direct forms; intermediaries; choice factors; strategies; VMS; conflict | Channel levels chart |
+| **U13 Services** | Concept; growth reasons; five characteristics; 7Ps; people, physical evidence, process | 7Ps wheel |
+| **U14 Digital** | Internet vs digital; history; traditional vs digital; push and pull; online presence; types; future | Push vs pull table |
+| **U15 Emerging** | Changing services; rural challenges and strategies; green 4Ps; relationship marketing; sensory and other trends | Rural 4As |
+
+> **मराठीत समजून घ्या:** परीक्षेच्या आधीच्या आठवड्यात रोज सकाळी हे दोन तक्ते आणि आराखड्यांचे पत्रक वाचा. प्रत्येक ओळ वाचल्यावर डोळे मिटून त्या घटकाची आकृती आणि एक भारतीय उदाहरण मनात आणा. जे आठवत नाही ते संध्याकाळी पुन्हा वाचा आणि दहा ओळींची एक टीप लिहा. अशा रीतीने पंधराही घटक चार-पाच दिवसांत पक्के होतात.
+
+## Last-day exam tips (परीक्षेच्या आदल्या दिवशी)
+
+1. **No new topics**; revise the frameworks sheet, this revision sheet and the glossary. *(नवीन काही वाचू नका.)*
+2. **Write the frameworks once from memory**: 4Ps and 7Ps, STP, buying process, PLC, NPD, AIDA, DAGMAR, channel levels, selling process. *(हे आराखडे एकदा न पाहता लिहून तपासा.)*
+3. **Redraw 5 diagrams**: PLC curve, buying process, channel levels, IMC planning steps, communication process. *(या ५ आकृत्या पुन्हा काढून पाहा.)*
+4. **Take 10 minutes to read and choose**; Section B is compulsory, so start it fresh, not at the very end. *(केस सक्तीची आहे; तिला पुरेसा वेळ ठेवा.)*
+5. **About 40 minutes per Section A question and 50 minutes for the case.** *(एका प्रश्नाला सुमारे ४० मिनिटे.)*
+6. **Theory: definition first, headed points, one diagram or table, one Indian example, conclusion last.** *(सुरुवातीला व्याख्या, शेवटी निष्कर्ष.)*
+7. **Case: restate the problem, answer each sub-question under its own heading, give specific suggestions for that brand.** *(त्या ब्रँडसाठी ठोस सूचना द्या.)*
+8. **Short notes: meaning, 3–4 points, one example — 8–10 lines each.** *(टिपा थोडक्यात पण उदाहरणासह.)*
+9. **Carry a scale and two pens; sleep 7 hours; keep the hall ticket and ID ready.** *(पुरेशी झोप घ्या; हॉल तिकीट विसरू नका.)*
+
+
