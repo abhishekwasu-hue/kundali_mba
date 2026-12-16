@@ -496,7 +496,7 @@ flowchart TD
 # SECTION B
 
 ## Q5. Case: 'Prakriti Spices' – organic, ethically sourced, single-origin certified spices sourced directly from farmer cooperatives. Core message: "Taste the Purity." Develop an IMC strategy for the launch.
-**(a)** What promotional mix elements would you use for IMC and why? **(b)** Discuss the IMC planning process you would follow, including how you would set the budget.
+**(a)** What promotional mix elements would you use for IMC and why? **(b)** Discuss the IMC planning process you would follow, including how you would set the budget. **(c)** Analyse the role of social media in your campaign and how you would leverage it for demand creation.
 
 ### Introduction
 **Integrated Marketing Communications (IMC)** means making all promotion tools — ads, digital, PR, sales promotion, selling — speak with **one voice**. For a new premium brand like Prakriti Spices, one clear message, **"Taste the Purity"**, must run through every touchpoint.
@@ -579,10 +579,29 @@ pie
 ```
 *Figure: Indicative launch budget split, % — hypothetical (draw as a pie chart in the exam)*
 
-The tool choice also depends on **product type**, the **target group**, the **budget**, the **PLC stage** and **regulations** — organic labels and health claims must follow **FSSAI** rules.
+The tool choice also depends on **product type**, the **target group**, the **budg### (c) Role of social media and how to leverage it for demand creation
+**Role:** social media gives **low-cost, targeted reach**, two-way conversation, **real-time feedback** and exact measurement. It moves buyers step by step along the **AIDA / hierarchy-of-effects** path.
 
-### Role of social media in demand creation
-Social media moves buyers along **AIDA**: *Awareness* (reels, ads) → *Interest* (farm stories) → *Desire* (influencer reviews, user recipes) → *Action* (shoppable links, quick-commerce) → *Loyalty* (community, referrals). Key moves: storytelling about each spice's origin, **#TasteThePurity** recipe challenges, precise **retargeting**, WhatsApp ordering, a "Prakriti Kitchen" community, and **social listening** to fix complaints fast.
+```mermaid
+flowchart LR
+    A["Awareness: reels, ads"] --> B["Interest: farm stories, health content"]
+    B --> C["Desire: influencer reviews, user recipes"]
+    C --> D["Action: shoppable posts, quick-commerce links"]
+    D --> E["Loyalty: community, referrals"]
+```
+*Figure: Social media as a demand-creation funnel*
+
+**How to leverage it**
+1. **Storytelling** – short films on each spice's origin, farmer profiles, simple **home purity tests** ("Prakriti vs adulterated turmeric"). This makes invisible purity visible.
+2. **Influencers and chefs** – **#TasteThePurity** recipe challenges, regional-cuisine series, ayurveda experts on turmeric.
+3. **User-generated content** – customers share dishes; the best are featured; gift hampers as prizes.
+4. **Precise targeting and retargeting** – Meta and YouTube ads for health, organic-food and cooking interests in metros; retarget cart abandoners; **look-alike audiences**.
+5. **Social commerce** – Instagram shop, **WhatsApp catalogue** and ordering, links to quick-commerce apps.
+6. **Community building** – a "Prakriti Kitchen" group, live harvest sessions with farmers, a **Diwali gifting** campaign.
+7. **Social listening and CRM** – track sentiment, answer complaints fast, collect product ideas.
+8. **Measurement** – reach, engagement rate, follower growth, **CTR**, conversions and **ROAS** to shift budget to what works.
+
+ting**, WhatsApp ordering, a "Prakriti Kitchen" community, and **social listening** to fix complaints fast.
 
 ### Conclusion
 Prakriti Spices should launch with a **digital-led, story-driven IMC campaign**, backed by **sampling, retail visibility and credible PR**, all saying **"Taste the Purity"**. An **objective-and-task budget**, tight measurement and steady fine-tuning will turn the brand's real strengths — origin, organic certification and farmer welfare — into awareness, trial and lasting loyalty.

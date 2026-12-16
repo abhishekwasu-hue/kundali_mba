@@ -198,13 +198,10 @@ flowchart TD
     F --> T["Time-series"]
     F --> B["Barometric"]
     F --> E["Econometric - regression"]
-    Q --> Q1["Expert opinion and Delphi"]
-    Q --> Q2["Surveys"]
-    Q --> Q3["Market experiments"]
-    T --> T1["Trend projection"]
-    T --> T2["Seasonal adjustment"]
-    T --> T3["Moving average and smoothing"]
-    B --> B1["Leading, coincident, lagging indicators"]
+    Q --> Q1["Delphi, surveys, test markets"]
+    T --> T1["Trend, seasonal, smoothing"]
+    B --> B1["Leading and lagging indicators"]
+    E --> E1["Demand equation"]
 ```
 *Figure: Family tree of forecasting methods (draw this as a tree diagram in the exam)*
 
