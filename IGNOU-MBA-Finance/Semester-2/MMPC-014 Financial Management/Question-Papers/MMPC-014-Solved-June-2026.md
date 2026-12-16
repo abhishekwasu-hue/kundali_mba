@@ -3,53 +3,73 @@
 **Time:** 3 Hours | **Maximum Marks:** 100 (Weightage 70%)
 **Note:** Attempt any five questions. All questions carry equal marks (20 each).
 
-> All eight questions are solved for practice. The numerical (Q8) has been checked. Tip: always attempt the numerical, because full marks are easy to score there.
+> Model answers prepared from the IGNOU MMPC-014 study material (Blocks 1–5). All eight questions are solved for practice; in the exam, answer any five. Every number in the worked examples and in the numerical (Q8) has been re-checked. Tip: always attempt the numerical — full marks are easy to score there.
 
 ---
 
 ## Q1. What is the nature and significance of 'Finance Function'? Discuss different financial decisions that are taken in a business organization.
 
-**Meaning and nature of the finance function**
+### Introduction
+**The finance function is the managerial activity of planning, raising, allocating and controlling a firm's funds so that it earns good returns and maximises shareholders' wealth.**
+It answers three simple questions: **How much** money is needed? **Where** should it be invested? **How** should it be financed?
 
-The finance function is the managerial activity of **planning, raising, allocating and controlling** a firm's funds so that it earns adequate returns and maximises shareholders' wealth. It answers three questions:
-- How much money is needed?
-- Where should it be invested (asset mix)?
-- How should it be financed (financing mix)?
+### Nature of the finance function
+1. **Pervasive** – production, marketing and HR all use funds, so finance touches every function.
+2. **Routine and managerial**
+   - *Routine (clerical):* cash receipts and payments, safe custody of securities, record-keeping, paperwork of new issues.
+   - *Managerial:* raising funds, deploying funds, managing surpluses and deficits, cost control, tax planning.
+3. **From traditional to modern approach**
 
-Its nature:
-1. **Pervasive.** Every activity, whether production, marketing or HR, involves acquiring or using funds, so finance is linked to all functions.
-2. **Routine and managerial.**
-   - *Routine (clerical) functions:* supervising cash receipts and payments, safe custody of securities and documents, record-keeping and reporting, and handling the paperwork of new financing.
-   - *Managerial functions:* raising funds, deploying funds, managing surpluses and deficits, cost control and tax planning.
-3. **Shift from the traditional to the modern approach.**
-   - The traditional approach (up to the mid-1950s) dealt only with *procuring* funds and episodic events such as mergers and liquidations, seen from an outsider's viewpoint. It ignored working capital.
-   - The modern approach is analytical. It covers both raising and **efficient use** of funds through the investment, financing and dividend decisions (Van Horne).
-4. **Centralised.** Finance is usually controlled by top management through the CFO, Treasurer and Controller.
-5. **Value-oriented.** The goal is wealth maximisation. Value of the firm V = f(I, F, D).
+| Basis | Traditional approach (till mid-1950s) | Modern approach |
+|---|---|---|
+| Focus | Only **procuring** funds | Raising **and efficient use** of funds |
+| Events covered | Episodic: mergers, liquidation | Day-to-day and long-term decisions |
+| Viewpoint | Outsider (lender) | Insider (finance manager) |
+| Working capital | Ignored | Fully covered |
+| Decisions | Descriptive | Analytical: investment, financing, dividend (Van Horne) |
 
-**Significance**
-- Finance is the "lifeblood" of business. No plan can be carried out without funds.
-- It ensures funds are available in the right amount, at the right time and at minimum cost.
-- It ensures funds are used profitably, which raises the firm's value.
-- It keeps the balance between liquidity and profitability, and between risk and return.
-- It supports planning and control through budgets, ratios and EVA.
-- It provides information to investors, lenders and regulators, and supports growth, expansion and survival.
+*Table: Two approaches to the finance function*
 
-**Financial decisions**
+4. **Centralised** – controlled by top management through the **CFO, Treasurer and Controller**.
+5. **Value-oriented** – the goal is **wealth maximisation**: Value of firm **V = f(I, F, D)**.
 
-*A. Investment decision*: how funds are allocated to assets.
-- (i) **Capital budgeting:** long-term projects such as new plant, expansion or replacement. It involves estimating cash flows, assessing risk and comparing returns with the cost of capital (the hurdle rate). Methods used are NPV, IRR and PI. These decisions are large and irreversible.
-- (ii) **Liquidity (working capital) decision:** management of current assets (cash, inventory, receivables) to balance liquidity against profitability. Too little working capital means insolvency risk; too much means idle funds.
+### Significance
+- Finance is the **"lifeblood" of business** – no plan can run without funds.
+- It ensures funds in the **right amount, at the right time and at minimum cost**.
+- It ensures **profitable use** of funds, which raises firm value.
+- It balances **liquidity vs profitability** and **risk vs return**.
+- It supports planning and control through **budgets, ratios and EVA**, and informs investors, lenders and regulators.
 
-*B. Financing decision*: the **capital structure**, i.e., the debt–equity mix that minimises the cost of capital and maximises the market value of equity. Debt is cheaper (interest is tax-deductible) but adds financial risk, so leverage, control, flexibility and market conditions must be weighed.
+### Financial decisions
 
-*C. Dividend decision*: how much profit to distribute and how much to retain. The optimum dividend policy maximises share value. It involves the payout ratio, stability of dividends, and forms such as cash dividend, bonus shares and buy-back. Relevant theories are Walter, Gordon and MM.
+```mermaid
+flowchart TD
+    G["Goal: maximise shareholders' wealth"] --> I["Investment decision"]
+    G --> F["Financing decision"]
+    G --> D["Dividend decision"]
+    I --> I1["Capital budgeting: long-term assets"]
+    I --> I2["Working capital: current assets"]
+    F --> F1["Capital structure: debt vs equity mix"]
+    D --> D1["Payout vs retention"]
+```
+*Figure: The three core financial decisions (draw as a tree in the exam)*
 
-*(Some authors add a fourth: the **liquidity decision** as a separate area, and **risk management**.)*
+**A. Investment decision** – where funds go.
+- **Capital budgeting:** new plant, expansion, replacement. Estimate cash flows, assess risk and compare returns with the **cost of capital (hurdle rate)** using **NPV, IRR and PI**. These decisions are large and **irreversible**.
+- **Working capital (liquidity) decision:** manage cash, inventory and receivables. Too little means insolvency risk; too much means idle funds.
 
-**Inter-relationship.** The three decisions are interdependent. For example, a large investment programme needs more financing and may reduce dividends. The best combination of the three maximises the market price of the share.
+**B. Financing decision** – the **capital structure**, i.e., the **debt–equity mix** that minimises the cost of capital and maximises share value. Debt is cheaper (interest is **tax-deductible**) but adds **financial risk**, so leverage, control, flexibility and market conditions are weighed.
 
-**Conclusion.** The modern finance function is a central, decision-oriented activity. Through sound investment, financing and dividend decisions, it balances risk and return to maximise shareholders' wealth.
+**C. Dividend decision** – how much profit to pay out and how much to retain. It covers the **payout ratio**, stability of dividends, and forms such as cash dividend, bonus shares and **buy-back**. Relevant theories: **Walter, Gordon and MM**.
+
+*(Some authors add a separate **liquidity decision** and **risk management**.)*
+
+**Inter-relationship:** the decisions are linked. A big investment programme needs more financing and may cut dividends. The best combination maximises the market price of the share.
+
+> **Example:** In 2020 **Reliance Industries** combined all three decisions. It raised about **₹53,000 crore** through India's largest **rights issue** and sold minority stakes in **Jio Platforms** (financing decision), used the money to cut debt and fund digital and retail growth (investment decision), and kept its dividend modest to retain cash (dividend decision) (RIL annual report FY21).
+
+### Conclusion
+The modern finance function is a **central, decision-oriented activity**, not just book-keeping. Through sound investment, financing and dividend decisions it balances risk and return. Done well, it steadily lifts the **value of the firm**.
 
 *Source: Block 1, Unit 1 – Financial Management: An Introduction (1.2–1.4).*
 
@@ -57,56 +77,67 @@ Its nature:
 
 ## Q2. What is the significance of managing cash in an organization? Explain the different techniques of managing cash flows of an organization.
 
-**Significance of cash management**
+### Introduction
+**Cash is the most liquid asset; cash management means keeping cash "neither too much nor too little".**
+A firm needs cash to pay suppliers, wages, taxes and interest. **Keynes** gave three motives for holding it:
+- **Transaction motive** – regular payments;
+- **Precautionary motive** – unexpected needs;
+- **Speculative motive** – grab opportunities such as bulk buying at low prices.
 
-Cash is the most liquid current asset. It is needed to pay suppliers, wages, taxes and interest. Keynes gave three motives for holding cash:
-- **transaction** motive, for regular payments;
-- **precautionary** motive, for unexpected needs;
-- **speculative** motive, to exploit opportunities such as bulk purchases at low prices.
+### Significance of cash management
+1. **Liquidity and solvency** – a profitable firm can still fail if it runs out of cash.
+2. **Profitability** – idle cash earns nothing, so excess cash has an **opportunity cost**.
+3. **Optimal cash balance** – minimise the total of **transaction costs** (too little cash, frequent sale of securities) and **opportunity costs** (too much cash).
+   - **Baumol model:** like inventory EOQ, for steady cash use.
+   - **Miller–Orr model:** for uncertain flows; cash moves between an **upper and lower control limit**. Above the upper limit, invest surplus; at the lower limit, sell securities.
+4. **Synchronising inflows and outflows** through a **cash budget**.
+5. It lets the firm take **cash discounts** and meet emergencies, which builds the confidence of banks and creditors.
 
-Why it matters:
-1. **Liquidity and solvency.** Shortage of cash leads to default, loss of credit standing and even insolvency, even when the firm is profitable.
-2. **Profitability.** Excess cash earns nothing, so holding too much has an opportunity cost.
-3. **Optimal cash balance.** The aim is to minimise the total of **transaction costs** (from holding too little cash and repeatedly selling securities) and **opportunity costs** (from holding too much). This is similar to the inventory EOQ problem (Baumol). When cash flows are uncertain, upper and lower control limits are set (Miller–Orr): surplus above the upper limit is invested; at the lower limit, securities are sold.
-4. **Synchronisation of inflows and outflows**, using a cash budget.
-5. It lets the firm take cash discounts and meet emergencies, which builds the confidence of creditors and banks.
+### Techniques of managing cash flows
 
-**Techniques of managing cash flows**
+```mermaid
+flowchart LR
+    A["Speed up collections"] --> B["Recover dues quickly"]
+    B --> C["Control disbursements"]
+    C --> D["Invest idle cash"]
+    D --> E["Plan with cash budget"]
+    E --> A
+```
+*Figure: The cash management cycle (draw as a circle of five boxes)*
 
-**(a) Speeding up collections** (reducing the float):
-- **Concentration banking:** transfer receipts from many collection centres to one main account quickly.
-- **Lock-box system:** customers send cheques to post boxes in their regions, which the local bank empties daily.
-- **Electronic payments:** encourage customers to pay through NEFT, RTGS, IMPS, UPI or NACH auto-debit, which removes cheque-clearing delays.
+**(a) Speeding up collections (reducing float)**
+- **Concentration banking** – receipts from many centres moved quickly to one main account.
+- **Lock-box system** – customers send cheques to regional post boxes emptied daily by the bank.
+- **Electronic payments** – **NEFT, RTGS, IMPS, UPI, NACH** remove cheque-clearing delays.
 - Prompt invoicing and despatch of bills.
 
-**(b) Recovering dues (receivables management):**
-- a sound credit policy;
-- cash discounts for early payment (e.g., 2/10, net 30);
-- continuous follow-up and ageing analysis;
-- factoring or bill discounting;
-- TReDS for MSME receivables.
+**(b) Recovering dues (receivables management)** – sound **credit policy**; **cash discounts** (e.g., 2/10, net 30); follow-up and **ageing analysis**; **factoring** or bill discounting; **TReDS** for MSME receivables.
 
-**(c) Controlling disbursements (slowing payments legitimately):**
-- pay on the last day of the credit period and use trade credit, which is free finance;
-- centralise payments;
-- **cheque-book float / playing the float** (the time between issuing a cheque and its presentation);
-- schedule payroll and taxes carefully.
+**(c) Controlling disbursements**
+- Pay on the **last day** of the credit period; trade credit is free finance.
+- **Centralise payments**.
+- **Playing the float** – use the gap between issuing a cheque and its presentation.
+- Schedule payroll and taxes carefully.
 
-**(d) Investing idle cash balances:**
-- Surplus cash should be parked temporarily in **safe, short-maturity, marketable** instruments: treasury bills, commercial paper, certificates of deposit, liquid or overnight mutual funds, call-money or TREPS, and short-term bank deposits.
+**(d) Investing idle cash** – park surplus in **safe, short, marketable** instruments: **T-bills, commercial paper, certificates of deposit, liquid / overnight mutual funds, TREPS**, short-term deposits.
 
-**(e) Investment criteria:**
-- freedom from **default risk**;
-- **short maturity**;
-- **marketability**, meaning the instrument can be sold quickly at a predictable price.
-- Yield is considered only after safety and liquidity.
+**(e) Investment criteria**
 
-**(f) Cash planning tools:**
-- a **cash budget** (receipts and payments method) to forecast surpluses and deficits;
-- a **cash flow statement**;
-- cash management services and sweep-in accounts offered by banks.
+| Criterion | Why it matters |
+|---|---|
+| **Safety** (no default risk) | Cash must be there when needed |
+| **Short maturity** | Avoids interest-rate loss |
+| **Marketability** | Can be sold quickly at a fair price |
+| Yield | Considered **only after** safety and liquidity |
 
-**Conclusion.** Good cash management keeps cash "neither too much nor too little". Fast collection, controlled payments, short-term investment of surpluses and continuous cash budgeting together balance liquidity with profitability.
+*Table: Order of priority for investing surplus cash*
+
+**(f) Cash planning tools** – **cash budget** (receipts and payments method), **cash flow statement**, banks' **sweep-in accounts** and cash management services.
+
+> **Data point:** Digital payments have sharply cut collection float in India. **UPI** handled over **170 billion transactions in calendar 2024** (NPCI, 2025). The RBI's **TReDS** platforms (since 2017) let MSMEs turn invoices on large buyers into cash within days.
+
+### Conclusion
+Good cash management **speeds up inflows, controls outflows** and puts surplus cash to safe use. A regular **cash budget** links it all together. The result is a firm that stays liquid without sacrificing profit.
 
 *Source: Block 2, Unit 7 – Management of Working Capital (7.13 Optimal Cash Balance; 7.14 Management of Cash Flows).*
 
@@ -114,26 +145,36 @@ Why it matters:
 
 ## Q3. Explain Walter's and Gordon's models of Dividend theory. How are they different from Irrelevance theory?
 
-**Introduction.** Dividend theories ask whether dividend policy affects the value of the firm. **Relevance theories** (Graham–Dodd traditional theory, Walter and Gordon) say it does. The **irrelevance theory** (Modigliani–Miller) says it does not.
+### Introduction
+Dividend theories ask one question: **does dividend policy change the value of the firm?**
+**Relevance theories** (traditional Graham–Dodd, **Walter, Gordon**) say yes. The **irrelevance theory** of **Modigliani and Miller (MM)** says no.
 
-### Walter's Model (James E. Walter)
-The choice between dividend and retention depends on the firm's **return on investment (r)** compared with its **cost of capital (k)**.
+```mermaid
+flowchart TD
+    T["Dividend theories"] --> R["Relevance: dividends affect value"]
+    T --> IR["Irrelevance: dividends do not affect value"]
+    R --> W["Walter model"]
+    R --> G["Gordon model"]
+    IR --> M["MM hypothesis 1961"]
+```
+*Figure: Family tree of dividend theories*
 
-**Assumptions**
-- Investment is financed only from retained earnings; there is no external finance.
-- r and k are constant.
-- Earnings are either fully distributed or reinvested.
-- EPS and DPS are constant.
-- The firm has an infinite life.
+### Walter's model (James E. Walter)
+The choice depends on the firm's **return on investment (r)** versus its **cost of capital (k)**.
 
-**Formula**
+**Assumptions:** only retained earnings finance investment; r and k constant; earnings either paid out or reinvested; EPS and DPS constant; infinite life.
 
-P = [D + (E − D) r/k] ÷ k
+> **Formula:** P = [D + (E − D) × r/k] ÷ k
 
-**Example (IGNOU Illustration 12.2):** E = ₹5, D = ₹3, r = 15%, k = 10%.
-P = [3 + 2 × (0.15/0.10)] ÷ 0.10 = (3 + 3) ÷ 0.10 = **₹60**.
-At D = ₹5, P = ₹50. At D = 0, P = 5 × 1.5 ÷ 0.10 = **₹75**.
-So for a growth firm, retention increases value.
+**Worked example (IGNOU Illustration 12.2):** E = ₹5, r = 15%, k = 10%
+
+| Dividend (D) | Working | Price (P) |
+|---|---|---|
+| ₹0 | [0 + 5 × 1.5] ÷ 0.10 | **₹75** |
+| ₹3 | [3 + 2 × 1.5] ÷ 0.10 | **₹60** |
+| ₹5 | [5 + 0] ÷ 0.10 | **₹50** |
+
+*Table: For a growth firm (r > k), lower payout gives higher price*
 
 | Firm | Condition | Optimum payout |
 |---|---|---|
@@ -141,60 +182,54 @@ So for a growth firm, retention increases value.
 | Normal | r = k | Irrelevant |
 | Declining | r < k | 100% |
 
-**Criticism:** the model assumes no external financing and constant r and k, and it ignores risk.
+**Criticism:** no external finance, constant r and k, risk ignored.
 
-### Gordon's Model (Myron Gordon, dividend capitalisation model)
-The value of a share equals the present value of an infinite stream of growing dividends.
+### Gordon's model (Myron Gordon – dividend capitalisation)
+Share value = PV of an **infinite stream of growing dividends**.
 
-**Assumptions**
-- The firm is all-equity.
-- Only retained earnings finance growth.
-- r and k are constant, and k > g.
-- The retention ratio b is constant.
-- Growth g = br.
-- There are no taxes, and the firm is perpetual.
+**Assumptions:** all-equity firm; only retained earnings finance growth; r and k constant with **k > g**; retention ratio **b** constant; **g = b × r**; no taxes; perpetual firm.
 
-**Formula**
+> **Formula:** P₀ = E₁(1 − b) ÷ (k − br)
 
-P₀ = E₁(1 − b) ÷ (k − br)
+**Worked example (IGNOU Table 12.2):** EPS = ₹12, k = 12%, payout 30% (b = 0.7), so D = ₹3.60
 
-**Example (IGNOU Table 12.2):** EPS = ₹12, k = 12%, payout 30% (b = 0.7).
-- Growth firm, r = 16%: g = 0.7 × 0.16 = 0.112. P = 12 × 0.3 ÷ (0.12 − 0.112) = 3.6 ÷ 0.008 = **₹450**.
-- Normal firm, r = 12%: g = 0.084. P = 3.6 ÷ 0.036 = **₹100** (the same at every payout).
-- Declining firm, r = 9%: g = 0.063. P = 3.6 ÷ 0.057 = **₹63**. At 90% payout the price rises to ₹97.
+| Firm type | r | g = 0.7 × r | k − g | P = 3.6 ÷ (k − g) |
+|---|---|---|---|---|
+| Growth | 16% | 0.112 | 0.008 | **₹450** |
+| Normal | 12% | 0.084 | 0.036 | **₹100** (same at every payout) |
+| Declining | 9% | 0.063 | 0.057 | **₹63** (rises to ₹97 at 90% payout) |
 
-The conclusions are the same as Walter's. Gordon adds the **"bird-in-hand" argument**: uncertainty grows with time, so investors discount distant dividends at a higher rate and prefer current dividends. On this argument, dividends matter even when r = k.
+*Table: Gordon model results*
 
-### MM Irrelevance theory (Modigliani & Miller, 1961)
-- **Proposition:** the value of the firm depends only on its **earning power (investment policy)**, not on how earnings are split between dividends and retention.
-- **Assumptions:**
-  - perfect capital markets with free information;
-  - rational investors;
-  - no taxes, or equal taxes on dividends and capital gains;
-  - no flotation or transaction costs;
-  - a fixed investment policy;
-  - certainty about future profits.
-- **Arbitrage argument:** P₀ = (D₁ + P₁) ÷ (1 + k). If a firm pays more dividend, it must raise new equity to fund its investment, and the end-of-year price falls by exactly the amount of the dividend. Shareholders' wealth (dividend + capital gain) is unchanged.
-  - Value of the firm: nP₀ = [(n + m)P₁ − I + E] ÷ (1 + k). Dividend (D) does not appear in this equation.
-- **IGNOU Illustration 12.4:** P₀ = ₹100, k = 10%.
-  - If a dividend of ₹6 is paid: P₁ = 100 × 1.10 − 6 = ₹104.
-  - If no dividend is paid: P₁ = ₹110.
-  - Either way, the firm's value is the same.
+Gordon's extra idea is the **"bird-in-hand" argument**: distant dividends are more uncertain, so investors discount them at a higher rate and **prefer current dividends**. So, for Gordon, dividends matter even when r = k.
+
+### MM irrelevance theory (Modigliani & Miller, 1961)
+- **Proposition:** firm value depends only on its **earning power (investment policy)**, not on how earnings are split.
+- **Assumptions:** perfect capital markets; rational investors; no taxes (or equal tax on dividends and gains); no flotation or transaction costs; fixed investment policy; certainty.
+- **Arbitrage argument:** P₀ = (D₁ + P₁) ÷ (1 + k). A higher dividend forces the firm to issue new shares, and the year-end price falls by exactly the dividend. Shareholders' wealth is unchanged.
+- Value of firm: **nP₀ = [(n + m)P₁ − I + E] ÷ (1 + k)** – D does not appear.
+- **IGNOU Illustration 12.4:** P₀ = ₹100, k = 10%. With a ₹6 dividend, P₁ = 110 − 6 = **₹104**; with no dividend, P₁ = **₹110**. Either way the firm's value is the same.
 
 ### How Walter and Gordon differ from MM
+
 | Basis | Walter / Gordon (Relevance) | MM (Irrelevance) |
 |---|---|---|
-| Core view | Dividend policy affects share value | Dividend policy has no effect on value |
-| Determinant of value | Relation between r and k, and the payout ratio | Earning power of the investment policy only |
-| Financing of investment | Only retained earnings (no external finance) | External equity can replace retained earnings |
-| Investment and dividend policy | Inter-linked | Independent |
-| Risk and uncertainty | Gordon: uncertainty makes current dividends more valuable (bird-in-hand) | Assumes certainty or perfect markets; dividends and capital gains are perfect substitutes |
-| Taxes, costs | Ignored or implicit | Assumed absent; the conclusion depends on this |
+| Core view | Dividend policy **affects** share value | Dividend policy has **no effect** |
+| Value depends on | r vs k and the payout ratio | Earning power of investments only |
+| Financing of investment | Only retained earnings | New equity can replace retained earnings |
+| Investment and dividend policy | Linked | Independent |
+| Uncertainty | Gordon: current dividends worth more (bird-in-hand) | Certainty / perfect markets assumed |
+| Taxes and costs | Ignored | Assumed absent – result depends on this |
 | Policy advice | 0% / 100% / indifferent by firm type | Any payout is equally good |
 
-**Criticism of MM:** taxes, flotation costs, transaction costs, the information (signalling) content of dividends, the clientele effect and market imperfections all exist in reality.
+*Table: Relevance vs irrelevance*
 
-**Conclusion.** Walter and Gordon tie value to dividend policy through the r versus k relation. Under perfect-market assumptions, MM shows dividend policy is a "mere detail". In practice, imperfections make dividend policy matter to some degree.
+**Criticism of MM:** in real life there are taxes, flotation costs, transaction costs, **signalling** (information content of dividends) and the **clientele effect**.
+
+> **Example:** Real firms follow the r-vs-k logic. **Berkshire Hathaway** has paid no regular dividend for decades because it can reinvest at high returns (a "growth firm" in Walter's terms). Mature cash-rich firms such as **Infosys** have instead announced policies to return about **85% of free cash flow** to shareholders over five years (Infosys capital allocation policy, 2024).
+
+### Conclusion
+Walter and Gordon link value to dividend policy through the **r versus k** relation. MM shows that, in a perfect market, dividend policy is a **"mere detail"**. In practice markets are imperfect, so dividend policy matters to some degree and should match the firm's growth opportunities.
 
 *Source: Block 4, Unit 12 – Dividend Theories (12.3 Relevance Theories; 12.4 MM Hypothesis).*
 
@@ -202,49 +237,84 @@ The conclusions are the same as Walter's. Gordon adds the **"bird-in-hand" argum
 
 ## Q4. What is 'Working Capital' and how is it managed? Discuss the determinants of working capital.
 
-**Meaning**
-- **Gross working capital** is the total investment in current assets (cash, marketable securities, receivables, inventories, prepaid expenses).
-- **Net working capital** = current assets − current liabilities. It can be positive or negative and shows the margin of liquidity and the part of current assets financed by long-term funds.
+### Introduction
+**Working capital is the money tied up in day-to-day operations – cash, stock and debtors.**
+- **Gross working capital** = total current assets (cash, marketable securities, receivables, inventory, prepaid expenses).
+- **Net working capital** = current assets − current liabilities. It shows the **margin of liquidity**.
 
-**Kinds**
-- **Permanent (fixed) working capital:** the minimum level always needed.
-- **Temporary (variable or seasonal) working capital:** the extra amount needed in peak seasons.
+**Kinds:** **Permanent** working capital (minimum always needed) and **temporary / seasonal** working capital (extra in peak seasons).
 
-**Operating cycle:** cash → raw materials → work in progress → finished goods → debtors → cash.
+### Operating cycle
 
-Operating cycle = RM holding period + WIP period + FG period + debtors' collection period − creditors' payment period.
+```mermaid
+flowchart LR
+    A["Cash"] --> B["Raw materials"]
+    B --> C["Work in progress"]
+    C --> D["Finished goods"]
+    D --> E["Debtors"]
+    E --> A
+```
+*Figure: The operating (cash-to-cash) cycle (draw as a circle)*
 
-The shorter the cycle, the less working capital is required. Working capital is the "lifeblood" of the business.
+> **Formula:** Operating cycle = RM period + WIP period + FG period + Debtors' collection period − Creditors' payment period
 
-**How working capital is managed**
-1. **Approaches to financing**
-   - *Matching (hedging):* permanent working capital is financed long-term and temporary working capital short-term.
-   - *Conservative:* more long-term funds are used; lower risk, lower return.
-   - *Aggressive:* more short-term funds are used; higher risk, higher return.
-2. **Conventional approach:** manage each component separately.
-   - **Cash:** cash budget, optimal balance (Baumol, Miller–Orr), fast collection and investment of surpluses.
+> **Illustration (hypothetical):** RM 30 days + WIP 15 + FG 20 + Debtors 45 − Creditors 40 = **70 days**. The shorter the cycle, the less working capital the firm needs.
+
+### How working capital is managed
+1. **Financing approaches**
+
+| Approach | Permanent WC financed by | Temporary WC financed by | Risk / return |
+|---|---|---|---|
+| **Matching (hedging)** | Long-term funds | Short-term funds | Balanced |
+| **Conservative** | Long-term funds | Mostly long-term too | Low risk, low return |
+| **Aggressive** | Partly short-term | Short-term | High risk, high return |
+
+*Table: Three financing approaches*
+
+2. **Component-wise management**
+   - **Cash:** cash budget, Baumol / Miller–Orr models, fast collection, investing surplus.
    - **Receivables:** credit standards, credit terms, collection policy, discounts, factoring.
-   - **Inventory:** EOQ, reorder level, ABC analysis, JIT, safety stock.
-   - **Payables:** make full use of trade credit.
-3. **Operating cycle approach:** shorten the cycle by cutting each holding period.
-4. **Measuring and monitoring:** current ratio, quick ratio, turnover ratios (inventory, debtors, working capital), and the cash conversion cycle.
-5. **Financing sources:** trade credit, bank overdraft or cash credit, working capital demand loans, commercial paper, factoring, and public deposits.
-6. **Working capital under inflation:** periodic reassessment, since rising prices increase the funds required.
+   - **Inventory:** **EOQ, reorder level, ABC analysis, JIT**, safety stock.
+   - **Payables:** full use of trade credit.
+3. **Operating cycle approach** – cut each holding period.
+4. **Monitoring** – **current ratio, quick ratio, turnover ratios**, cash conversion cycle.
+5. **Financing sources** – trade credit, **cash credit / overdraft**, working capital demand loans, **commercial paper**, factoring, public deposits.
+6. **Inflation** – reassess needs regularly, since rising prices raise the funds required.
 
-**Determinants of working capital** (IGNOU Sec. 7.8)
-1. **Nature of business.** Trading and retail firms need high working capital; public utilities need low; manufacturing firms are in between.
-2. **Size or scale of operations.** Larger operations need more.
-3. **Length of the manufacturing cycle.** A longer cycle means more WIP and more working capital (e.g., heavy machinery; advances from customers reduce the need).
-4. **Business fluctuations.** Seasonal and cyclical demand changes alter temporary working capital.
-5. **Production policy.** Steady production with seasonal demand builds up inventory and raises working capital; varying production with demand reduces it.
-6. **Turnover of circulating capital.** Faster turnover needs less working capital.
-7. **Credit terms.** Liberal credit to customers needs more; generous credit from suppliers needs less.
-8. **Growth and expansion.** Growing firms need more working capital, often ahead of sales.
-9. **Operating efficiency.** Better use of resources reduces the need.
-10. **Price-level changes.** Inflation increases the need.
-11. **Other factors:** profit margin and cash generation, dividend and retention policy, depreciation policy, and transport and communication facilities (poor infrastructure means larger stocks).
+### Determinants of working capital (IGNOU Sec. 7.8)
 
-**Conclusion.** Working capital management balances **liquidity and profitability**. Firms should neither starve operations of funds nor lock up excess funds. Determining the right level means analysing these determinants and the operating cycle.
+```mermaid
+mindmap
+  root((Determinants of working capital))
+    Nature of business
+    Size of operations
+    Manufacturing cycle
+    Business fluctuations
+    Production policy
+    Turnover speed
+    Credit terms
+    Growth and expansion
+    Operating efficiency
+    Price level changes
+```
+*Figure: Ten main determinants (draw as a spider diagram)*
+
+1. **Nature of business** – trading and retail need high WC; utilities need low; manufacturing is in between.
+2. **Size / scale** – larger operations need more.
+3. **Length of manufacturing cycle** – longer cycle, more WIP (e.g., heavy machinery; customer advances reduce the need).
+4. **Business fluctuations** – seasonal and cyclical demand change temporary WC.
+5. **Production policy** – steady production with seasonal demand builds stock; matching production to demand reduces it.
+6. **Turnover of circulating capital** – faster turnover, less WC.
+7. **Credit terms** – liberal credit to customers needs more; generous supplier credit needs less.
+8. **Growth and expansion** – growing firms need more, often ahead of sales.
+9. **Operating efficiency** – better use of resources reduces the need.
+10. **Price-level changes** – inflation increases the need.
+11. **Others** – profit margin, dividend and retention policy, depreciation policy, transport and communication facilities.
+
+> **Example:** FMCG firms such as **Hindustan Unilever** sell for cash to distributors but buy on credit from suppliers. They often run with **negative net working capital**, so suppliers effectively fund operations (HUL annual reports). A heavy-engineering firm like **L&T**, with long project cycles, needs large working capital and relies on **customer advances**.
+
+### Conclusion
+Working capital management balances **liquidity and profitability**. The firm must neither starve operations of funds nor lock up excess cash. Studying the **operating cycle** and the determinants above helps fix the right level.
 
 *Source: Block 2, Unit 7 – Management of Working Capital (7.2–7.10).*
 
@@ -252,45 +322,48 @@ The shorter the cycle, the less working capital is required. Working capital is 
 
 ## Q5. What are Financial Markets? Explain the role and functions of financial markets in an economy.
 
-**Meaning.** A financial market is a system of institutions, processes and rules through which **financial claims** (shares, bonds, bills, deposits, derivatives, currencies) are created and traded. It channels funds from **savers (surplus units)** to **investors (deficit units)**. Funds flow either:
-- **directly**, through the markets (e.g., buying shares in an IPO); or
-- **indirectly**, through **financial intermediaries** such as banks, mutual funds and insurers.
+### Introduction
+**A financial market is a system of institutions, processes and rules through which financial claims – shares, bonds, bills, deposits, derivatives and currencies – are created and traded.**
+It moves money from **savers (surplus units)** to **users (deficit units)**, either **directly** (e.g., buying shares in an IPO) or **indirectly** through **intermediaries** such as banks, mutual funds and insurers.
 
-**Classification**
-- **Money market** (up to 1 year): call money, T-bills, CP, CDs, repo, TREPS.
-- **Capital market** (over 1 year): primary market (IPO, FPO, rights) and secondary market (stock exchanges such as NSE and BSE).
-- Debt and equity markets; forex market; derivatives market; organised and unorganised markets.
-- **Regulators:** RBI (money, forex and G-sec markets), SEBI (capital market), IRDAI and PFRDA.
+```mermaid
+flowchart LR
+    S["Savers: households"] -->|"Direct: shares, bonds"| U["Users: firms, government"]
+    S -->|"Deposits, premiums, SIPs"| I["Intermediaries: banks, MFs, insurers"]
+    I -->|"Loans, investments"| U
+    U -->|"Interest, dividends"| S
+```
+*Figure: Flow of funds through financial markets (draw with arrows)*
 
-**Role in the economy**
-1. **Mobilisation of savings** and their transfer from surplus to deficit units, which increases capital formation.
-2. **Efficient allocation of resources** to the most productive uses, which supports economic growth and national goals.
-3. **Encourages savings and entrepreneurship** by offering a variety of instruments suited to different risk–return needs.
-4. Helps the government borrow (G-secs) and the RBI conduct monetary policy (open market operations, repo).
-5. **Raises the standard of living** and social welfare through growth.
+### Classification
+- **Money market** (up to 1 year): call money, **T-bills, CP, CDs, repo, TREPS**.
+- **Capital market** (over 1 year): **primary** (IPO, FPO, rights) and **secondary** (stock exchanges such as **NSE and BSE**).
+- Debt and equity markets; **forex**; **derivatives**; organised and unorganised markets.
+- **Regulators:** **RBI** (money, forex, G-sec), **SEBI** (capital market), **IRDAI**, **PFRDA**.
 
-**Functions** (IGNOU's three groups)
+### Role in the economy
+1. **Mobilises savings** from surplus to deficit units, raising **capital formation**.
+2. **Allocates resources efficiently** to the most productive uses.
+3. **Encourages saving and entrepreneurship** through instruments for every risk–return need.
+4. Helps the **government borrow** (G-secs) and the **RBI run monetary policy** (open market operations, repo).
+5. **Raises living standards** through growth.
 
-*(a) Economic functions*
-- transfer real resources from savers to ultimate users;
-- lenders earn interest or dividends, which raises national income;
-- borrowers invest productively, which raises output and GDP;
-- provide a channel for new savings to flow into capital formation.
+### Functions (IGNOU's three groups)
 
-*(b) Financial functions*
-- provide borrowers with the funds they need;
-- provide lenders with earning assets without the need to own real assets directly;
-- provide **liquidity**, since claims can be resold for cash at any time.
+| Group | Functions |
+|---|---|
+| **(a) Economic** | Transfer real resources from savers to users; lenders earn interest/dividends; borrowers invest productively, raising GDP; channel new savings into capital formation |
+| **(b) Financial** | Provide funds to borrowers; give lenders earning assets without owning real assets; provide **liquidity** – claims can be resold for cash |
+| **(c) Other** | **Price discovery**; **liquidity** without waiting for maturity; **lower transaction costs** (search and information costs); risk sharing and hedging; payment and settlement |
 
-*(c) Other functions*
-- **Price discovery:** the interaction of buyers and sellers sets the prices and required returns of assets, which signals how funds should be allocated.
-- **Liquidity:** investors can exit without holding an instrument to maturity or until the company is liquidated.
-- **Reducing transaction costs:** lower search costs (finding a counterparty) and information costs (judging an asset's worth).
-- *Additional:* risk sharing and hedging (derivatives), and payment and settlement mechanisms.
+*Table: Functions of financial markets*
 
-**Indian context.** India's capital market has deepened with demat accounts, UPI-based IPO applications, T+1 settlement and the rise of SIPs, while the money market supports bank liquidity through the RBI's LAF.
+**Price discovery** means the meeting of buyers and sellers fixes asset prices and required returns. These prices signal where funds should flow.
 
-**Conclusion.** Financial markets are the "circulatory system" of an economy. By mobilising savings, allocating capital efficiently, discovering prices and providing liquidity, they drive growth and development.
+> **Data point:** Indian markets have deepened fast. Demat accounts crossed **18 crore by end-2024** (NSDL and CDSL data), monthly **SIP inflows passed ₹25,000 crore in December 2024** (AMFI), and India moved to **T+1 settlement** for all stocks in **January 2023** (SEBI) – among the fastest in the world.
+
+### Conclusion
+Financial markets are the **"circulatory system" of the economy**. They mobilise savings, allocate capital, discover prices and provide liquidity. Strong regulation by **RBI and SEBI** keeps that system healthy and trusted.
 
 *Source: Block 3, Unit 8 – Financial Markets (8.1–8.4).*
 
@@ -298,39 +371,63 @@ The shorter the cycle, the less working capital is required. Working capital is 
 
 ## Q6. What is meant by 'Corporate Restructuring'? Describe different types of restructuring and elaborate the reasons of corporate restructuring.
 
-**Meaning.** Corporate restructuring is "the sum of actions taken by a business in the process of redefining itself either to pursue value maximisation or to keep off the impending decline" (IGNOU). It covers changes in business portfolio, ownership, capital or financial structure, and organisation. Examples: acquisitions, mergers, demergers, divestitures, buy-backs and debt restructuring.
+### Introduction
+**Corporate restructuring is the set of actions a business takes to redefine itself – either to maximise value or to avoid decline (IGNOU).**
+It may change the firm's business portfolio, ownership, capital structure or organisation. Examples are mergers, acquisitions, demergers, divestitures, buy-backs and debt restructuring.
 
-**Types of restructuring**
-1. **Financial restructuring.** Reorganising assets, liabilities and capital to improve financial health. Methods:
-   - **buy-back of shares** (Sections 68–70 of the Companies Act; e.g., TCS, Wipro, NTPC);
+### Types of restructuring
+
+```mermaid
+flowchart TD
+    CR["Corporate restructuring"] --> F["Financial"]
+    CR --> T["Technological"]
+    CR --> M["Market"]
+    CR --> O["Organisational"]
+    CR --> P["Portfolio / ownership"]
+    F --> F1["Buy-back, debt-equity swap, CDR, LBO, capital reduction"]
+    P --> P1["Merger, acquisition, demerger, JV, slump sale"]
+    O --> O1["De-layering, downsizing, outsourcing"]
+```
+*Figure: Five types of restructuring (draw as a tree)*
+
+1. **Financial restructuring** – reorganising assets, liabilities and capital:
+   - **Buy-back of shares** (Sections 68–70, Companies Act; e.g., TCS, Wipro, NTPC);
    - **conversion of debt or preference shares into equity**;
-   - **Corporate Debt Restructuring** (rescheduling by lenders);
-   - **Leveraged Buy-Outs** (debt-financed takeovers);
-   - **equity restructuring or capital reduction** (Section 66; stock split, bonus, rights);
-   - **divestiture** (selling a unit, e.g., cement plants sold to India Cements);
-   - **disinvestment** (government stake sales in PSUs such as BALCO, Hindustan Zinc, VSNL);
-   - **changing the total capital structure** (e.g., becoming debt-free, as Hindustan Unilever and Bajaj Holdings did).
-2. **Technological restructuring.** Redesigning business processes by revamping technology (automation, digitalisation).
-3. **Market restructuring.** Changing the product mix and market positioning to suit new conditions.
-4. **Organisational restructuring.** Regrouping businesses into compact units, de-layering, decentralisation, downsizing, outsourcing and subcontracting.
-5. **Portfolio or ownership restructuring (expansion and contraction):**
-   - mergers and amalgamations (Vodafone–Idea; HDFC with HDFC Bank);
-   - acquisitions and takeovers (Tata Steel–Corus; Walmart–Flipkart; Mittal–Arcelor);
-   - demergers or spin-offs (the Reliance group split);
-   - joint ventures; sell-offs; slump sales.
+   - **Corporate Debt Restructuring (CDR)** by lenders;
+   - **Leveraged Buy-Outs (LBOs)** – debt-financed takeovers;
+   - **capital reduction** (Section 66), stock split, bonus, rights;
+   - **divestiture** of a unit; **disinvestment** of PSUs (BALCO, Hindustan Zinc, VSNL);
+   - **becoming debt-free** (e.g., Hindustan Unilever, Bajaj Holdings).
+2. **Technological restructuring** – redesigning processes through automation and digitalisation.
+3. **Market restructuring** – changing product mix and market positioning.
+4. **Organisational restructuring** – regrouping into compact units, **de-layering**, decentralisation, downsizing, outsourcing.
+5. **Portfolio / ownership restructuring**
+   - **Mergers and amalgamations** (Vodafone–Idea; HDFC with HDFC Bank);
+   - **Acquisitions and takeovers** (Tata Steel–Corus; Walmart–Flipkart; Mittal–Arcelor);
+   - **Demergers / spin-offs** (Reliance group split);
+   - joint ventures, sell-offs, slump sales.
 
-**Reasons for restructuring**
-1. **To seize growth opportunities** in an expanding economy, using cash surpluses and market standing.
-2. **Government policy changes**, such as the 1991 reforms, de-licensing, FDI liberalisation and disinvestment policy.
-3. **Technological advances**, for example in biotech, pharma and telecom (spectrum, 4G/5G).
-4. **Market power and consolidation:** telecom moved from about 15 players to 3–4.
-5. **Managerial efficiency:** creating conglomerates or splitting groups into focused units, and changes in ownership (e.g., the Reliance split after Dhirubhai Ambani).
-6. **Threat from new business models**, such as start-ups and digital platforms, prompting tie-ups.
-7. **Financial distress:** recessions (e.g., COVID-19), heavy debt, pressure from creditors (CDR, IBC), wiping out accumulated losses, correcting over-capitalisation.
-8. **Synergy:** economies of scale and scope, refocusing on core competence, tax benefits, access to new markets and technology, and diversification of risk.
-9. **Returning surplus cash and signalling undervaluation** (buy-backs), and improving EPS and ROE.
+| Expansion | Contraction | Ownership / control change |
+|---|---|---|
+| Merger, acquisition, JV | Demerger, sell-off, divestiture | Buy-back, LBO, going private |
 
-**Conclusion.** Restructuring is a strategic and financial response to growth opportunities or decline. When it is well planned and executed, it creates value. Poor integration or overpaying can destroy value, so careful evaluation is essential.
+*Table: Quick grouping of restructuring moves*
+
+### Reasons for restructuring
+1. **Growth opportunities** in an expanding economy, using cash surpluses and market standing.
+2. **Government policy changes** – 1991 reforms, de-licensing, **FDI liberalisation**, disinvestment.
+3. **Technology changes** – biotech, pharma, telecom (4G/5G).
+4. **Market power and consolidation** – Indian telecom shrank from about **15 players to 3–4**.
+5. **Managerial efficiency** – building conglomerates or splitting into focused units; ownership changes (Reliance split after Dhirubhai Ambani).
+6. **Threat from new business models** – start-ups and digital platforms.
+7. **Financial distress** – recession (e.g., **COVID-19**), heavy debt, creditor pressure (**CDR, IBC**), wiping out losses, correcting over-capitalisation.
+8. **Synergy** – **economies of scale and scope**, focus on core competence, tax benefits, new markets and technology, risk diversification.
+9. **Returning surplus cash and signalling undervaluation** (buy-backs), improving **EPS and ROE**.
+
+> **Example:** **HDFC Ltd merged into HDFC Bank** with effect from **1 July 2023**, creating one of the world's most valuable banks and giving the bank a ready home-loan book (HDFC Bank, 2023). **Walmart** bought about **77% of Flipkart for about US$16 billion in 2018**, a classic entry-by-acquisition (Walmart press release, 2018).
+
+### Conclusion
+Restructuring is a strategic and financial response to **growth or decline**. Well planned and executed, it creates value through synergy and focus. But **overpaying or poor integration** can destroy value, so careful valuation and planning are essential.
 
 *Source: Block 5, Unit 15 – Financial Restructuring (15.2–15.12).*
 
@@ -338,42 +435,82 @@ The shorter the cycle, the less working capital is required. Working capital is 
 
 ## Q7. What do you mean by 'Time Value of Money'? Explain the relevance of Time Value of Money in financial decision making and discuss its application in designing saving products.
 
-**Meaning.** The **time value of money (TVM)** means that a rupee received today is worth more than a rupee received in the future. There are three reasons:
-- **opportunity to earn a return:** ₹100 invested today at 10% becomes ₹110 in a year;
-- **inflation:** prices rise, so the same rupee buys less later;
-- **risk and uncertainty**, together with a general preference for present consumption.
+### Introduction
+**Time value of money (TVM) means a rupee today is worth more than a rupee in the future.**
+Three reasons:
+- **Earning opportunity** – ₹100 invested today at 10% becomes ₹110 in a year;
+- **Inflation** – the same rupee buys less later;
+- **Risk and uncertainty**, and a natural preference for present consumption.
 
-**Calculations**
-- **Future value (compounding):** FV = PV (1 + r)ⁿ.
-  *Example:* ₹10,000 at 10% for 5 years gives 10,000 × 1.61051 = **₹16,105**.
-- **Present value (discounting):** PV = FV ÷ (1 + r)ⁿ.
-  *Example:* ₹1,00,000 receivable after 5 years at 10% has PV = 1,00,000 × 0.621 = **₹62,092**.
-- **Future value of an annuity:** FVA = A[(1 + r)ⁿ − 1] ÷ r. **Present value of an annuity:** PVA = A[1 − (1 + r)⁻ⁿ] ÷ r.
-- **Multiple compounding:** FV = PV (1 + r/m)^(mn). The **effective annual rate** = (1 + r/m)^m − 1.
+### Key formulas
 
-**Relevance in financial decision making**
-1. **Investment decisions.** DCF methods (NPV, IRR, PI) discount future cash flows. *IGNOU example:* a project costs ₹1,00,000 and gives ₹40,000, ₹50,000 and ₹30,000 at 15%. PV of inflows = 34,800 + 37,800 + 19,740 = ₹92,340, which is less than the cost, so the project is **rejected**, even though the undiscounted inflows of ₹1,20,000 exceed the cost.
-2. **Financing decisions.** The cost of debt is the discount rate that equates the net proceeds with the PV of interest and redemption. Lease vs buy, and choosing between loan offers, also rely on TVM.
-3. **Valuation** of bonds, preference shares and equity shares (PV of future cash flows) and of whole businesses (DCF valuation).
-4. **Working capital decisions:** the value of cash discounts and credit terms (e.g., 2/10 net 30 implies roughly 37% annual cost).
-5. **Dividend decisions:** the Gordon and Walter models discount future dividends.
-6. **Comparing alternatives:** ₹10 lakh in year 1 is better than ₹10 lakh in year 5, which TVM shows clearly.
-7. **Loan amortisation, sinking funds, capital recovery and risk management.**
+| Concept | Formula | Example (verified) |
+|---|---|---|
+| **Future value** (compounding) | FV = PV (1 + r)ⁿ | ₹10,000 at 10% for 5 yrs = **₹16,105** |
+| **Present value** (discounting) | PV = FV ÷ (1 + r)ⁿ | ₹1,00,000 after 5 yrs at 10% = **₹62,092** |
+| **FV of annuity** | FVA = A[(1 + r)ⁿ − 1] ÷ r | ₹1,000 a year, 5 yrs, 8% = **₹5,867** |
+| **PV of annuity** | PVA = A[1 − (1 + r)⁻ⁿ] ÷ r | Used for loans and pensions |
+| **Multiple compounding** | FV = PV (1 + r/m)^(mn) | Quarterly FD interest |
+| **Effective annual rate** | (1 + r/m)^m − 1 | Compares FD offers |
 
-**Application in designing saving products**
+*Table: TVM toolkit*
 
-Banks, insurers, mutual funds and post offices design their products using TVM formulas:
-1. **Fixed Deposits:** compound interest, FV = P(1 + r/m)^(mn). Quarterly compounding gives a higher effective yield, which is advertised as the "annualised yield".
-2. **Recurring Deposits and SIPs:** future value of an annuity.
-   - *RD:* ₹1,000 a year for 5 years at 8% gives 1,000 × 5.8666 = **₹5,867**.
-   - *SIP:* ₹5,000 a month for 10 years at 12% a year (1% a month) gives 5,000 × [(1.01)¹²⁰ − 1] ÷ 0.01 ≈ **₹11.5 lakh** (₹11.6 lakh if invested at the start of each month), against ₹6 lakh invested.
-3. **Retirement and pension plans (NPS, annuities):** the required corpus is calculated as the PV of the desired pension annuity, and the monthly saving needed is backed out using a sinking-fund factor. *Example:* to build ₹50 lakh in 20 years at 10%, the annual saving needed is 50,00,000 × 0.10 ÷ [(1.1)²⁰ − 1] ≈ **₹87,300**.
-4. **Loan EMIs (the reverse of saving):** EMI = P × r(1 + r)ⁿ ÷ [(1 + r)ⁿ − 1]. *Example:* ₹10 lakh at 9% for 20 years gives an EMI of about **₹8,997**.
-5. **Insurance (endowment or money-back):** premiums are fixed as the PV of expected benefits, allowing for mortality and interest.
-6. **Children's education and goal-based plans, PPF, Sukanya Samriddhi:** long-term compounding demonstrates the "power of compounding".
-7. **Zero-coupon or deep-discount bonds and Kisan Vikas Patra (money doubling):** priced as PV = FV ÷ (1 + r)ⁿ. The **Rule of 72** gives doubling time ≈ 72 ÷ r.
+```mermaid
+flowchart LR
+    P["Present value today"] -->|"Compounding x (1+r)^n"| F["Future value"]
+    F -->|"Discounting ÷ (1+r)^n"| P
+```
+*Figure: Compounding and discounting are two sides of the same coin*
 
-**Conclusion.** TVM is the foundation of finance. It makes cash flows at different dates comparable, underlies all investment, financing and valuation decisions, and is the mathematical engine behind every deposit, SIP, pension, insurance and loan product.
+### Relevance in financial decision making
+1. **Investment decisions** – **NPV, IRR, PI** discount future cash flows.
+   *IGNOU example:* cost ₹1,00,000; inflows ₹40,000, ₹50,000, ₹30,000; rate 15%.
+
+| Year | Cash flow (₹) | PV factor @15% | PV (₹) |
+|---|---|---|---|
+| 1 | 40,000 | 0.870 | 34,800 |
+| 2 | 50,000 | 0.756 | 37,800 |
+| 3 | 30,000 | 0.658 | 19,740 |
+| | | **Total PV** | **92,340** |
+
+   PV (₹92,340) < cost (₹1,00,000), so **reject** – even though raw inflows of ₹1,20,000 exceed the cost.
+2. **Financing decisions** – **cost of debt** is the rate that equates net proceeds with PV of interest and redemption; **lease vs buy**; comparing loan offers.
+3. **Valuation** of bonds, preference and equity shares, and whole firms (**DCF valuation**).
+4. **Working capital** – cost of skipping a cash discount: **2/10, net 30 ≈ 37% a year**.
+5. **Dividend decisions** – Walter and Gordon models discount future dividends.
+6. **Comparing alternatives** – ₹10 lakh in year 1 beats ₹10 lakh in year 5.
+7. **Loan amortisation, sinking funds, capital recovery.**
+
+### Application in designing saving products
+
+```mermaid
+flowchart TD
+    TVM["TVM formulas"] --> FD["Fixed deposit: compound interest"]
+    TVM --> RD["RD and SIP: FV of annuity"]
+    TVM --> PEN["Pension and NPS: PV of annuity, sinking fund"]
+    TVM --> EMI["Loan EMI: PV of annuity reversed"]
+    TVM --> INS["Insurance: PV of expected benefits"]
+    TVM --> ZCB["Zero-coupon bonds, KVP: PV of lump sum"]
+```
+*Figure: How TVM drives each saving product*
+
+| Product | TVM tool | Worked figure (verified) |
+|---|---|---|
+| **Fixed Deposit** | FV = P(1 + r/m)^(mn) | Quarterly compounding gives a higher "annualised yield" |
+| **Recurring Deposit** | FV of annuity | ₹1,000 a year, 5 yrs, 8% → **₹5,867** |
+| **SIP** | FV of monthly annuity | ₹5,000 a month, 10 yrs, 12% a yr (1% a month) → **≈ ₹11.5 lakh** (₹11.6 lakh if paid at start of month) vs ₹6 lakh invested |
+| **Retirement / NPS** | Sinking fund factor | ₹50 lakh in 20 yrs at 10% needs **≈ ₹87,300 a year** |
+| **Home loan EMI** | EMI = P·r(1 + r)ⁿ ÷ [(1 + r)ⁿ − 1] | ₹10 lakh, 9%, 20 yrs → **≈ ₹8,997 a month** |
+| **Endowment insurance** | PV of benefits | Premium set by mortality and interest |
+| **PPF, Sukanya Samriddhi, education plans** | Long-term compounding | Shows the "power of compounding" |
+| **Zero-coupon bonds, Kisan Vikas Patra** | PV = FV ÷ (1 + r)ⁿ | **Rule of 72:** doubling time ≈ 72 ÷ r (at 8% ≈ 9 years) |
+
+*Table: TVM inside everyday saving products*
+
+> **Data point:** The **PPF** rate stayed at **7.1% a year** through 2020–2025 (Ministry of Finance quarterly notifications). By the Rule of 72, money at 7.1% doubles in about **10 years** – the kind of message banks and post offices use to sell long-term saving.
+
+### Conclusion
+TVM is the **foundation of finance**. It makes cash flows at different dates comparable and underlies every investment, financing and valuation decision. It is also the engine behind every **FD, SIP, pension, insurance and loan** product a customer buys.
 
 *Source: Block 1, Unit 2 – Time Value of Money (2.2–2.7).*
 
@@ -391,9 +528,23 @@ Banks, insurers, mutual funds and post offices design their products using TVM f
 
 **Calculate (i) Payback period (ii) Net Present Value (NPV).**
 
-### Solution
+### Introduction
+Two common capital budgeting tools are asked here:
+- **Payback period** – how many years it takes to **recover the initial outlay** (ignores time value).
+- **Net Present Value (NPV)** – PV of all inflows minus the outlay, using the **cost of capital (10%)** as discount rate.
 
-**(i) Payback Period**
+```mermaid
+flowchart LR
+    A["List yearly cash flows"] --> B["Cumulate them"]
+    B --> C["Find year cost is recovered = Payback"]
+    A --> D["Multiply by PV factors"]
+    D --> E["Add PVs, subtract outlay = NPV"]
+    C --> F["Decision"]
+    E --> F
+```
+*Figure: Solution road map*
+
+### (i) Payback period
 
 | Year | Net cash flow (₹) | Cumulative cash flow (₹) | Unrecovered balance (₹) |
 |---|---|---|---|
@@ -404,12 +555,15 @@ Banks, insurers, mutual funds and post offices design their products using TVM f
 | 4 | 80,000 | 2,50,000 | — (recovered during year 4) |
 | 5 | 80,000 | 3,30,000 | — |
 
-At the end of year 3, ₹1,70,000 has been recovered. The balance of ₹70,000 is recovered out of year 4's inflow of ₹80,000.
+By the end of year 3, ₹1,70,000 is recovered. The balance ₹70,000 comes from year 4's inflow of ₹80,000.
 
-Payback Period = 3 + 70,000 ÷ 80,000 = 3 + 0.875 = **3.875 years**
-≈ **3 years 10.5 months** (0.875 × 12 = 10.5 months).
+> **Formula:** Payback = Years before full recovery + (Unrecovered amount ÷ Cash flow of the next year)
 
-**(ii) Net Present Value @10%**
+Payback = 3 + 70,000 ÷ 80,000 = 3 + 0.875 = **3.875 years** ≈ **3 years 10.5 months** (0.875 × 12 = 10.5 months).
+
+### (ii) Net Present Value @10%
+
+> **Formula:** NPV = Σ [CFₜ × PV factorₜ] − Initial investment
 
 | Year | Net cash flow (₹) | PV factor @10% | Present value (₹) |
 |---|---|---|---|
@@ -422,10 +576,25 @@ Payback Period = 3 + 70,000 ÷ 80,000 = 3 + 0.875 = **3.875 years**
 | | | Less: Initial investment | 2,40,000 |
 | | | **Net Present Value** | **+ ₹2,810** |
 
-*(Profitability Index = 2,42,810 ÷ 2,40,000 = **1.012**.)*
+*Profitability Index = 2,42,810 ÷ 2,40,000 = **1.012**.*
 
-**Decision and comments**
-- NPV is **positive (₹2,810)** and PI is above 1, so the machine **should be purchased**. It earns slightly more than the 10% cost of capital and adds ₹2,810 to shareholders' wealth.
-- The payback of 3.875 years is within the 5-year life. The margin of safety is thin, however: the NPV is only about 1.2% of the outlay, so the decision is sensitive to errors in estimating cash flows.
+### Extra checks (for a richer answer)
+
+| Measure | Working | Result |
+|---|---|---|
+| Discounted payback | Cumulative PV after 4 yrs = 1,93,130; 4 + (2,40,000 − 1,93,130) ÷ 49,680 | **≈ 4.94 years** |
+| IRR (by trial) | Rate at which NPV = 0 | **≈ 10.4%** (just above the 10% cost of capital) |
+| NPV as % of outlay | 2,810 ÷ 2,40,000 | **≈ 1.2%** |
+
+*Table: Supporting measures (optional in the exam)*
+
+### Final answer
+- **(i) Payback period = 3.875 years (≈ 3 years 10.5 months).**
+- **(ii) NPV = + ₹2,810 (PI = 1.012).**
+
+> **Interpretation:** NPV is **positive** and PI is above 1, so the machine **should be purchased**. It earns slightly more than the 10% cost of capital and adds ₹2,810 to shareholders' wealth. The payback is well within the 5-year life.
+
+### Conclusion
+The project is **acceptable**, but the **margin of safety is thin**: NPV is only about 1.2% of the outlay, the IRR is barely above 10%, and the discounted payback (≈ 4.94 years) is close to the end of the machine's life. A small fall in cash flows could turn NPV negative, so management should run a **sensitivity analysis** before buying.
 
 *Source: Block 2, Unit 6 – Investment Appraisal Methods (6.6.1 Payback; 6.6.2 NPV).*

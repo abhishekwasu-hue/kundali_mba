@@ -120,7 +120,8 @@ Non-verbal cues **repeat, support, stress, regulate, replace or contradict** the
 > **Data point:** Psychologist **Albert Mehrabian** (1971) found that when people talk about **feelings and attitudes**, listeners judge liking about 7% from words, 38% from tone of voice and 55% from facial expression. This "7-38-55" rule applies only to feelings, not to all messages. Still, it shows how strongly tone and face can outweigh words.
 
 ```mermaid
-pie title Mehrabian - cues used to judge feelings
+pie
+    title Mehrabian - cues used to judge feelings
     "Facial expression" : 55
     "Tone of voice" : 38
     "Words" : 7

@@ -500,15 +500,18 @@ There are no fixed rules; structure reflects history, size and values. The unit 
 **Leadership's role in implementation**
 1. **Mobilising commitment** – weak leadership leads to poor goal congruence, communication breakdown, role ambiguity and conflict.
 2. **Shaping culture** – the leader builds the right culture by **personal example** and persuasion.
-3. **Matching style to environment (Khandwalla)** – five orientations (risk-taking, optimisation, flexibility, participation, coercion) combine into styles:
+3. **Matching style to environment (Khandwalla)** – five orientations (**risk-taking, optimisation, flexibility, participation, coercion**) mix into **seven styles** of top management (e.g., entrepreneurial, neo-scientific, conservative, middle of the road, muddling through, quasi-scientific, democratic). Each fits a different environment:
 
-| Style | Best suited to |
+| Environment | Best-fit style |
 |---|---|
-| **Entrepreneurial** | Turbulent, hostile, high-tech environments |
-| **Neo-scientific** | Complex, competitive environments |
-| **Conservative** | Stable environments |
-| **Participative** | When commitment and ideas from many are needed |
-| **Muddling through** | Ad hoc – least effective |
+| **High turbulence** | Entrepreneurial, neo-scientific |
+| **Low turbulence (stable)** | Conservative |
+| **High hostility** | Entrepreneurial |
+| **High diversity of markets** | Entrepreneurial, neo-scientific |
+| **High technological complexity** | Entrepreneurial, neo-scientific |
+| **Low technological complexity** | Democratic |
+
+*Table: Khandwalla's environment–style fit (Table 10.3 of the unit, simplified)*
 
 4. **Transformational leadership** for strategic change: recognise the need for revitalisation → create a new vision → **institutionalise change**.
 5. **Developing leaders** – leadership is the scarcest resource; plan **succession** and grooming.

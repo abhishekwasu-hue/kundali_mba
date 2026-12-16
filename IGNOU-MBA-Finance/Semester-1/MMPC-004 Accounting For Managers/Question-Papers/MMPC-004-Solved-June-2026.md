@@ -141,11 +141,10 @@ mindmap
     d["Function"]
     e["Time - historical, standard"]
     f["Controllability"]
-    g["Normality"]
     h["Decision-making - relevant, sunk, opportunity"]
     i["Product vs period"]
 ```
-*Figure: Nine bases for classifying costs (draw as a spider diagram in the exam)*
+*Figure: Main bases for classifying costs — the table below adds normality (draw as a spider diagram in the exam)*
 
 | Basis | Classification | Managerial relevance |
 |---|---|---|

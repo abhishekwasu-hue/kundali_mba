@@ -116,7 +116,8 @@ flowchart TD
 > **Data point:** **Android**, which is built on the open-source **Linux kernel**, runs on **about 95% of smartphones in India** (StatCounter, 2024). The Government of India's **Policy on Adoption of Open Source Software (2015)** also asks ministries to prefer OSS in new e-governance systems.
 
 ```mermaid
-pie title Mobile OS share in India, approx. 2024 (StatCounter)
+pie
+    title Mobile OS share in India, approx. 2024 (StatCounter)
     "Android (Linux-based)" : 95
     "iOS" : 4
     "Others" : 1
