@@ -22,7 +22,7 @@
 
 1. उत्तरे नवीन शैलीत: Introduction → सोपी भाषा → किमान एक डायग्राम/फ्लोचार्ट/तक्ता → उदाहरण / डेटा (वर्ष व स्रोतासह) → Conclusion → `Source: Block, Unit`.
 2. Markdown फाईल: `Question-Papers/<CODE>-Solved-<Month>-<Year>.md`
-3. त्याचीच PDF: `Question-Papers/<CODE>-Solved-<Month>-<Year>.pdf` (डायग्राम चित्रांसह).
+3. त्याचीच PDF: `Question-Papers/<CODE>-Solved-<Month>-<Year>.pdf` — **dark background** थीम, डायग्राम रंगीत चित्रांसह.
 
 ## सद्यस्थिती (Status)
 
