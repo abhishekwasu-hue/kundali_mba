@@ -64,3 +64,11 @@ and look at them: diagrams readable, Marathi renders, boxes green. Delete only y
 ## Output
 Write only your own part file into /tmp/claude-0/s/384638282085/scratchpad/notes/<CODE>/ (folder may need mkdir -p).
 Do not commit. Report: path, pages, units covered, book errors corrected.
+
+## IGNOU book reference (MANDATORY — the IGNOU block is the base text)
+- The IGNOU course book is the primary source. Follow the book unit's own section order and cover every section.
+- Directly under each `## Unit N — ...` heading (before the markmap) add one line:
+  `*📘 IGNOU reference: <CODE>, Block N "<block title>", Unit N "<unit title>" — sections N.1–N.k*`
+- At the end of each content h3 heading add the book section number in brackets where one exists, e.g.
+  `### 3. Types of Information Systems (माहिती प्रणालीचे प्रकार) [§5.3]`
+- Anything not from the book (updates, extra examples) must say "(not in the IGNOU book — addition)".

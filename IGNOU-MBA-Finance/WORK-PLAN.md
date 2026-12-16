@@ -56,7 +56,7 @@
 |---|---|---|
 | नमुना | MMPC-001 descriptive नोट्स (142 पाने) + Short-Notes (54 पाने, उजळणीसाठी), interactive mindmap HTML + PDF + MMPC-001 Jun-2025/Jun-2026 पेपर्समध्ये मराठी स्पष्टीकरण | ✅ approved |
 | Batch 1 | MMPC-002 → 007 | ✅ पूर्ण (002–007 सर्व नोट्स तयार) — विद्यार्थ्याच्या approval ची प्रतीक्षा |
-| Batch 2 | MMPC-008 → 014 | Batch 1 approve झाल्यावर |
+| Batch 2 | MMPC-008 → 014 | ✅ approved — चालू (क्रमाने: 008, 009, 010, 011, 012, 013, 014); प्रत्येक unit खाली IGNOU Block/Unit/§ संदर्भ |
 
 - फाईल: `Semester-N/<CODE …>/Notes/<CODE>-Notes.html` (interactive, offline उघडते) व `.pdf`.
 - प्रत्येक युनिट: mindmap → मुख्य कल्पना → व्याख्या तक्ता (Term | Simple meaning | मराठी अर्थ) → डायग्राम → उदाहरण → ⭐ परीक्षेत महत्त्व (कोणत्या पेपरमध्ये विचारले) → ५ ओळींत उजळणी.
