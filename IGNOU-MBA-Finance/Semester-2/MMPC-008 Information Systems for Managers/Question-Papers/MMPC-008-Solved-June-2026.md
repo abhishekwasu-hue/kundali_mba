@@ -6,39 +6,60 @@
 
 **Note:** (i) Attempt any five questions. (ii) All questions carry equal marks (20 each).
 
-> All seven questions are answered below, so you can pick any five.
+> All seven questions are answered below, so you can pick any five. Each answer is written in simple words, with a diagram you can redraw in the exam, a real-life example or data point, and a conclusion.
 
 ---
 
 ## Q1. Define the Internet, Intranet and e-commerce. What are the advantages of e-commerce over conventional business?
 
+### Introduction
+Networks have changed how firms talk to staff, sell to customers and get paid. Three terms sit at the centre of this change: **Intranet** (inside the firm), **Internet** (the whole world) and **e-commerce** (business done over these networks).
+
 ### Definitions
-- **Intranet:** A network that links an organisation's own computers and resources. It is limited to that organisation and serves only its staff. Firms use it for e-mail, document sharing, online financial planning and project management.
-- **Internet:** "A network of networks", i.e. a global network of computer networks. It links the computing resources of universities, businesses, government bodies, hospitals and others. Every network on the Internet uses the **TCP/IP** protocol. It is robust: a network can join or leave without affecting the others. It carries data, text, images, voice, video and transactions over telephone lines, Ethernet or optical-fibre cable, or microwave links.
-- **Electronic commerce (e-commerce):** Business transactions carried out over telecommunication networks. It means buying and selling goods and services electronically over the Internet. Related activities such as marketing, advertising, customer support, delivery and payment are also handled electronically. By the parties involved, e-commerce can be:
-  - **B2C:** business to consumer, e.g. Amazon;
-  - **B2B:** business to business, e.g. a firm buying raw material directly from another firm;
-  - **C2C:** consumer to consumer, where the site only acts as a facilitator;
-  - **G2C:** government to citizens.
+- **Intranet** – **a private network that links an organisation's own computers and resources and serves only its staff.** Firms use it for e-mail, document sharing, financial planning and project management.
+- **Internet** – **"a network of networks": a global network that links the computers of universities, businesses, governments, hospitals and others.** Every network on it uses the **TCP/IP** protocol. It is robust: one network can join or leave without hurting the rest. It carries data, voice, video and transactions over telephone lines, Ethernet, optical fibre or microwave links.
+- **E-commerce** – **buying and selling goods and services electronically over telecom networks, mainly the Internet.** Related work such as marketing, customer support, delivery and payment is also handled online.
+
+```mermaid
+flowchart TD
+    E["E-commerce by parties involved"] --> A["B2C: business to consumer, e.g. Amazon"]
+    E --> B["B2B: firm buys raw material from firm"]
+    E --> C["C2C: consumer to consumer, site only facilitates"]
+    E --> D["G2C: government to citizens"]
+```
+*Figure: Four types of e-commerce (draw as a tree in the exam)*
 
 ### Advantages of e-commerce over conventional business
-1. **Lower cost of information:** E-commerce lowers the cost of creating, processing, distributing, storing and retrieving information. Catalogues, price lists and order forms are digital rather than printed.
-2. **Lower inventories and overheads:** Orders arrive electronically, so production can follow actual orders. The firm needs less stock and fewer physical outlets.
-3. **Shorter cycle time:** The gap between payment and receipt of goods shrinks. Online payment by card, net banking, UPI, QR code or wallets is instant.
-4. **Reach beyond physical location:** A virtual storefront (e.g. BigBasket, Swiggy) can serve customers anywhere. A conventional shop serves only its catchment area.
-5. **Open all the time:** The site is open 24×7. Virtual assistants and live chat give round-the-clock customer service.
-6. **Convenience and comparison:** Consumers can shop, bank and pay from home. They can compare quality and prices before ordering and can track the status of the order.
-7. **Disintermediation:** Manufacturers can deal directly with buyers and skip retailers. B2B buyers can buy supplies without middlemen.
-8. **Personalisation and micro-marketing:** Click-stream and collaborative-filtering tools record what each visitor looks at. The site can show tailored content and recommendations. This builds loyalty and lowers the cost of acquiring customers.
-9. **New business models:** Online auctions where customers set prices, content portals, and payment portals (Razorpay, PayTm, GooglePay).
-10. **Resilience:** During the Covid-19 pandemic, online buying, deliveries and classes were the main way many businesses survived.
 
-### Points to remember
-E-commerce is a new business paradigm, not just a website. Many e-businesses failed for lack of a sound model. Its main weaknesses are:
-- shoppers cannot physically inspect goods;
-- security and privacy concerns.
+| Basis | Conventional business | E-commerce |
+|---|---|---|
+| Reach | Only the local **catchment area** | Customers **anywhere** |
+| Timing | Fixed shop hours | Open **24×7**, with chatbots |
+| Information cost | Printed catalogues and forms | Digital catalogues – **much cheaper** |
+| Inventory | Stock for walk-in demand | Make or stock to **actual orders** |
+| Payment cycle | Cash or cheque, slower | **Instant** – card, net banking, **UPI**, wallets |
+| Middlemen | Wholesaler, retailer | **Disintermediation** – direct to buyer |
+| Marketing | Same offer for all | **Personalised** recommendations |
 
-Good navigation, a simple site design and trust-building measures are therefore essential.
+*Table: Conventional vs. e-commerce at a glance*
+
+1. **Lower cost of information** – creating, storing and sending information costs far less.
+2. **Lower inventories and overheads** – fewer shops and less stock are needed.
+3. **Shorter cycle time** – the gap between payment and delivery shrinks.
+4. **Wider reach** – a virtual store such as BigBasket or Swiggy serves a whole city or country.
+5. **Always open** – virtual assistants and live chat give round-the-clock service.
+6. **Convenience and comparison** – buyers compare prices, order from home and track delivery.
+7. **Disintermediation** – makers sell directly; B2B buyers skip middlemen.
+8. **Personalisation** – **click-stream** and **collaborative-filtering** tools tailor offers, building loyalty.
+9. **New business models** – online auctions, content portals, payment portals (Razorpay, Paytm, Google Pay).
+10. **Resilience** – during **Covid-19**, online sales and deliveries kept many businesses alive.
+
+> **Data point:** India's **UPI** handled **over 18,000 crore transactions in FY 2024-25** (NPCI data). This instant, low-cost payment layer is one big reason why Indian e-commerce and quick-commerce could grow so fast compared with cash-based shops.
+
+**Weak points to remember:** buyers cannot touch the goods, and there are **security and privacy** worries. Many e-businesses failed for lack of a sound model. Good navigation, simple design and trust-building are essential.
+
+### Conclusion
+The Intranet connects people inside a firm, the Internet connects the world, and e-commerce uses both to trade. E-commerce beats conventional business on **cost, reach, speed and personalisation**. It is a new business paradigm, not just a website, and it succeeds only with a sound model and customer trust.
 
 **Source:** Block 1, Unit 1 (1.6 Internet and its Business Application); Unit 4 (4.5 Advantages of using Intranet and Internet); Block 4, Unit 15 (15.5 E-Commerce).
 
@@ -46,46 +67,64 @@ Good navigation, a simple site design and trust-building measures are therefore 
 
 ## Q2. What are the main functions of operating system? What are the advantages of open-source software?
 
-### Operating system
-An **operating system (OS)** is a set of programs that controls the computer hardware and acts as the interface between the hardware and application programs. Its core, the **kernel**, controls the most critical processes. Common examples are Windows, Linux, UNIX, macOS and iOS. Embedded devices such as calculators, washing machines and car engine controllers have the operating instructions built into their circuitry.
+### Introduction
+**An operating system (OS) is a set of programs that controls the computer's hardware and acts as the link between the hardware and application programs.**
+Its core is the **kernel**, which controls the most critical processes. Examples are **Windows, Linux, UNIX, macOS** and **iOS**. Small devices such as washing machines and car engine controllers have their operating instructions built into their circuits.
+
+```mermaid
+flowchart TD
+    U["User"] --> A["Application programs: Excel, Tally, browser"]
+    A --> O["Operating system and kernel"]
+    O --> H["Hardware: CPU, memory, disk, printer"]
+```
+*Figure: The OS sits between applications and hardware (draw as stacked layers in the exam)*
 
 ### Main functions of an OS
-1. **Common hardware functions:** Every program needs to take keyboard input, read and write disk data, and display or print output. The OS turns a simple request into the detailed instructions the hardware needs. It also warns the user about device problems or errors.
-2. **User interface:** Lets people command the computer.
-   - A *command-based* interface uses typed commands such as COPY and RENAME, or Job Control Language on mainframes.
-   - A *graphical user interface (GUI)* uses icons, menus and windows (Windows, iOS). The GUI idea was pioneered at Xerox PARC, and GUIs greatly widened computer use.
-3. **Hardware independence:** Programs request OS services through an **Application Program Interface (API)**. When hardware is upgraded, applications need little or no change.
-4. **Memory management:**
-   - controls how memory is accessed and converts logical addresses to physical addresses;
-   - protects the OS's memory area from applications;
-   - supports **virtual memory**, which uses disk space as an extension of RAM through paging.
-5. **Processing (task) management:**
-   - *multitasking* lets one user run several programs, some in the background;
-   - *time-sharing* lets many users share the CPU in small time slices;
-   - *scalability* means handling a growing number of users smoothly.
-6. **Networking capability:** Built-in features connect users to networks and the Internet, e.g. AppleShare and Windows networking.
-7. **Access control and security:**
-   - log-on with user ID and password, and forced password changes;
-   - logging of usage, which can be used for billing;
-   - reporting of attempted security breaches.
-8. **File management:**
-   - keeps track of where files are, their size, creator and creation date;
-   - makes files available to the CPU when needed;
-   - protects files from unauthorised users;
-   - resolves conflicts when several users ask for the same file.
+1. **Common hardware functions** – keyboard input, disk read/write, screen and printer output. The OS turns a simple request into detailed hardware steps and warns about device errors.
+2. **User interface** – lets people command the computer.
+   - **Command-based**: typed commands such as COPY, RENAME, or Job Control Language on mainframes.
+   - **GUI**: icons, menus and windows. The idea was pioneered at **Xerox PARC** and made computers easy for everyone.
+3. **Hardware independence** – programs ask for OS services through an **Application Program Interface (API)**. So hardware upgrades need little change in applications.
+4. **Memory management** – maps logical to physical addresses, protects the OS's memory, and supports **virtual memory** (disk used as extra RAM through paging).
+5. **Processing (task) management** – **multitasking** (one user, many programs), **time-sharing** (many users share the CPU in small time slices), and **scalability**.
+6. **Networking** – built-in features connect to networks and the Internet.
+7. **Access control and security** – log-on with user ID and password, usage logs (also used for billing), and reports of attempted breaches.
+8. **File management** – tracks where files are, their size, creator and date; gives them to the CPU; blocks unauthorised users; settles conflicts when many users want the same file.
 
 ### Open-source software (OSS)
-OSS is software that can be freely redistributed and comes with its **source code**. In proprietary software, the code is closely guarded and only non-modifiable programs are released. OSS is released under licences such as GNU GPL v2/v3, LGPL, AGPL, MIT, BSD 3-Clause, Apache 2.0 and Mozilla Public License. Related terms include FOSS and FLOSS (Free/Libre Open Source Software).
+**OSS is software that can be freely shared and comes with its source code.** In **proprietary** software the code is guarded and only a non-modifiable program is sold. OSS uses licences such as **GNU GPL**, LGPL, AGPL, **MIT**, BSD, **Apache 2.0** and Mozilla Public License. It is also called **FOSS** or **FLOSS** (Free/Libre Open Source Software).
+
+| Basis | Open-source | Proprietary |
+|---|---|---|
+| Source code | **Available** to all | Kept secret |
+| Cost | Usually **free** | Licence fee |
+| Changes | User can **customise** | Only the vendor can |
+| Bug fixing | Large **community** | Vendor's team only |
+| Dependence | **No vendor lock-in** | Tied to one supplier |
+| Examples | Linux, Apache, MySQL, LibreOffice, Firefox, Python | Windows, MS Office, Tally |
+
+*Table: Open-source vs. proprietary software*
 
 ### Advantages of OSS
-1. **Cost-effective:** It usually comes free, which saves licence fees for individuals and organisations.
-2. **Customisable:** The source code is available, so the user can adapt it to their needs. With closed software, customisation has to be negotiated and paid for, while open-source licences guarantee this right.
-3. **More secure:** Many people examine the open code, so more flaws are found and fixed. The result is often more secure than comparable closed code.
-4. **User participation:** Users can add features or fix bugs themselves instead of waiting for a vendor. A large community improves the product for free.
-5. **No vendor lock-in:** The firm is not dependent on one supplier's pricing, upgrade schedule or survival.
-6. **Easy availability:** It can be downloaded from websites and tried without purchase formalities.
+1. **Cost-effective** – no licence fees for individuals or firms.
+2. **Customisable** – the code can be adapted; the licence guarantees this right.
+3. **More secure** – many eyes check the code, so flaws are found and fixed faster.
+4. **User participation** – users add features or fix bugs instead of waiting for a vendor.
+5. **No vendor lock-in** – freedom from one supplier's prices, upgrades or survival.
+6. **Easy availability** – download and try without purchase formalities.
 
-Examples include Linux, Apache web server, MySQL, LibreOffice, Firefox and Python.
+> **Data point:** **Android**, which is built on the open-source **Linux kernel**, runs on **about 95% of smartphones in India** (StatCounter, 2024). The Government of India's **Policy on Adoption of Open Source Software (2015)** also asks ministries to prefer OSS in new e-governance systems.
+
+```mermaid
+pie title Mobile OS share in India, approx. 2024 (StatCounter)
+    "Android (Linux-based)" : 95
+    "iOS" : 4
+    "Others" : 1
+```
+*Figure: Open-source-based Android dominates Indian phones (rounded figures)*
+
+### Conclusion
+The OS is the **manager of the computer** – it handles hardware, memory, tasks, files, networks and security, and gives the user an easy interface. Open-source software adds **low cost, flexibility and security** through community effort. Today most firms use a mix of open-source and proprietary tools.
 
 **Source:** Block 1, Unit 3 (3.3.1 Operating System; 3.6 Open Source Software).
 
@@ -94,42 +133,51 @@ Examples include Linux, Apache web server, MySQL, LibreOffice, Firefox and Pytho
 ## Q3. "There is a two-way relationship between organization and information systems." Justify the statement.
 
 ### Introduction
-A system is a set of elements arranged to achieve certain objectives. An organisation is a system, and so is an information system (IS). The two shape each other:
-- the organisation decides what kind of IS is built;
-- once the IS is in place, it changes how the organisation works.
+**A system is a set of parts that work together for common objectives.** An organisation is a system, and so is an **information system (IS)**. The statement is true because each shapes the other: the organisation decides what IS is built, and the IS then changes how the organisation works.
 
-### Direction 1: The organisation shapes the information system
-H. J. Leavitt saw the organisation as a **socio-technical system** with five interacting parts, all directed towards goals: **people, tasks, technology, culture and structure**. It is an **open system**: it adapts to its environment, and its goals change when the environment changes. The MIS must therefore be designed to fit the organisation:
-- **People and culture:** MIS design must give due weight to the human side and the culture of the firm. A system that ignores them will be resisted.
-- **Power centres:** The designer must study the structure and find the main decision makers, so that reports reach the people who actually decide.
-- **Structure:**
-  - In a *tall, centralised hierarchy*, the MIS must send control information to top management.
-  - In a *functional organisation*, the MIS must have a functional design (marketing, finance, HR and production subsystems).
-- **Standard procedures:** Where rules, policies and procedures are laid down, they become part of the MIS logic.
-- **Management levels and decisions:** Anthony's framework separates strategic planning, management control and operational control. Simon's model describes intelligence, design and choice. Together they decide what information each level gets, in what detail, how often, and whether the decision is programmed (TPS/MIS) or non-programmed (DSS).
-- **Changing goals:** As goals change, the IS must be revised to stay aligned.
+```mermaid
+flowchart LR
+    O["Organisation: people, tasks, structure, culture"] -- "sets needs and design" --> I["Information system"]
+    I -- "changes tasks, structure, power" --> O
+```
+*Figure: The two-way relationship – a continuous loop (draw two boxes with arrows both ways)*
 
-### Direction 2: The information system reshapes the organisation
-Building a new IS is a form of **planned organisational change**. It decides:
-- the nature of tasks and how fast they must be done;
-- the frequency and intensity of supervision;
-- who has what information about whom.
+### Direction 1: The organisation shapes the IS
+**H. J. Leavitt** saw the organisation as a **socio-technical system** with five parts – **people, tasks, technology, culture and structure** – all aimed at goals. It is an **open system** that adapts to its environment. So the IS must be designed to fit it:
+- **People and culture** – an IS that ignores the human side will be resisted.
+- **Power centres** – reports must reach the people who actually decide.
+- **Structure** – a tall, centralised firm needs control reports for top management; a **functional** firm needs marketing, finance, HR and production subsystems.
+- **Standard procedures** – existing rules and policies become part of the IS logic.
+- **Levels of decision** – **Anthony's framework** (strategic planning, management control, operational control) and **Simon's model** (intelligence, design, choice) decide what information each level gets and how often, and whether a TPS/MIS (programmed) or DSS (non-programmed) is needed.
+- **Changing goals** – when goals change, the IS must be revised.
 
-Laudon describes four levels of IT-enabled change, with rising risk and reward:
-1. **Automation:** doing existing tasks faster, e.g. payroll or bank-teller access to accounts.
-2. **Rationalisation of procedures:** removing bottlenecks that automation exposes.
-3. **Business process re-engineering:** radically redesigning workflows, combining steps and removing paper. This sometimes removes jobs.
-4. **Paradigm shift:** rethinking the business itself. For example, a bank may drop branch banking in favour of Internet banking.
+### Direction 2: The IS reshapes the organisation
+A new IS is a form of **planned organisational change**. It decides the nature and speed of tasks, the level of supervision, and who knows what. **Laudon** gives four levels of IT-enabled change:
 
-Further effects of IS on the organisation:
-- **Flatter, leaner structures:** Internet-based "digital firms" have fewer levels. Lower-level staff get more data and more decision authority.
-- **Changed locus of decision-making:** Information can be centralised at head office or spread out to field staff with laptops.
-- **New work patterns:** Workflow systems let several people work on one application in parallel without paper. Teams spread across locations collaborate online, and field staff report electronically.
-- **Strategic value:** IS supports operations, managerial decisions and competitive advantage. It can change the firm's products and how it competes.
-- **Risk:** Re-engineering and paradigm shifts often fail because such deep change is hard to manage (the unit cites an expert estimate of about 70% failure). IS projects therefore need change management.
+```mermaid
+flowchart LR
+    A["Automation: same tasks, faster"] --> B["Rationalisation: remove bottlenecks"]
+    B --> C["Re-engineering: redesign processes"]
+    C --> D["Paradigm shift: rethink the business"]
+```
+*Figure: Laudon's four levels – risk and reward rise from left to right*
+
+1. **Automation** – e.g. payroll, bank tellers seeing accounts online.
+2. **Rationalisation of procedures** – fixing bottlenecks that automation exposes.
+3. **Business process re-engineering (BPR)** – radical redesign, combining steps, removing paper; may cut jobs.
+4. **Paradigm shift** – e.g. a bank moving from branches to Internet banking.
+
+**Other effects of IS on the organisation:**
+- **Flatter structures** – digital firms have fewer levels; junior staff get more data and authority.
+- **New locus of decisions** – information can be centralised at head office or spread to field staff.
+- **New work patterns** – workflow systems, online teams across locations, electronic reporting.
+- **Strategic value** – IS can change products and the way the firm competes.
+- **Risk** – experts quoted in the course believe deep re-engineering **fails about 70% of the time**, so **change management** is vital.
+
+> **Example:** **IRCTC** online ticketing is a paradigm shift for Indian Railways. Today **well over 80% of reserved tickets are booked online** (Indian Railways / IRCTC statements). This cut queues at counters, changed staff roles, and created new needs – such as dynamic pricing and Tatkal load handling – which in turn forced further IS upgrades. The loop keeps turning.
 
 ### Conclusion
-The organisation sets the requirements, structure and culture within which an IS is designed. The IS then changes tasks, structure, power and even the business model. Each change brings new information needs and a further redesign. This continuous mutual adjustment is why the relationship is called two-way.
+The organisation sets the **needs, structure and culture** within which an IS is designed. The IS then changes **tasks, structure, power and even the business model**. Each change creates new information needs and a new redesign. This continuous mutual adjustment proves the relationship is truly two-way.
 
 **Source:** Block 2, Unit 5 (5.4 Anthony's Framework and Simon's Model; 5.5 Organization and Information System – Two-way Relationship); Block 3, Unit 9 (9.4 Redesigning the Organization with Information Systems; 9.5 Business Values); Block 1, Unit 1 (1.6, digital firms).
 
@@ -137,41 +185,71 @@ The organisation sets the requirements, structure and culture within which an IS
 
 ## Q4. What do you understand by feasibility studies? What are the three major areas of feasibility which are addressed in system analysis?
 
-### Feasibility study
-A **feasibility study** asks whether a proposed information system is practical and worth building, before a large investment is made in design and construction.
-- **Where it sits:** In the SDLC it is part of the **analysis phase**. After the requirements are found (from documents, observation, questionnaires and interviews), the team develops alternative solutions and tests each for feasibility.
-- **What it produces:** A *functional specification* and a project plan for the recommended alternative. If no alternative is feasible, the project is rejected or sent back for redefinition.
-- **User involvement:** In the traditional life-cycle table, user participation in the feasibility study is rated **"High"**. Its key deliverable is the functional specification.
+### Introduction
+**A feasibility study checks whether a proposed information system is practical and worth building, before big money is spent on design and construction.**
+It is like a doctor's check-up before an operation. It protects the firm from building a system that cannot work, will not pay, or will not be used.
 
-**Purposes:**
-- avoid committing money to a system that cannot work or will not pay;
-- compare alternatives on common criteria;
-- give management a sound basis for a go/no-go decision;
-- establish the scope, constraints and cost-benefit baseline used in project planning.
+### Where it sits in the SDLC
+
+```mermaid
+flowchart LR
+    A["Project initiation"] --> B["Gather requirements"]
+    B --> C["Develop alternative solutions"]
+    C --> D["Feasibility study of each"]
+    D -->|"Feasible"| E["Functional specification and project plan"]
+    D -->|"Not feasible"| F["Reject or redefine project"]
+    E --> G["Design and build"]
+```
+*Figure: The feasibility study as a go/no-go gate in the analysis phase*
+
+- It is part of the **analysis phase**. Requirements are gathered from documents, observation, questionnaires and interviews; then alternatives are tested.
+- **Output:** a **functional specification** and a **project plan** for the chosen alternative.
+- **User involvement:** rated **"High"** in the traditional life-cycle table.
+
+**Purposes:** avoid wasting money; compare alternatives on common criteria; give management a sound **go/no-go** basis; fix scope, constraints and the **cost-benefit** baseline.
 
 ### The three major areas of feasibility
-**1. Technical feasibility:** Can the system be built and run with available technology?
-- Does the hardware, software and network technology needed exist, and is it mature?
-- Does the organisation have experience and skills with it, or can it acquire them?
-- Can the system handle the expected volumes, response times and security needs, and connect with existing systems?
 
-**2. Economic feasibility:** Is the system worth its cost?
-- Can the organisation afford it?
-- Do the benefits exceed the costs?
-  - Costs include development, hardware, software licences, training, conversion and maintenance.
-  - Benefits include tangible gains (cost savings, more sales) and intangible gains (better decisions, customer service).
-  - Cost-benefit analysis, payback period and NPV are typical tools.
-- Does the project have priority over other investments?
+```mermaid
+flowchart TD
+    F["Feasibility study"] --> T["Technical: can we build it?"]
+    F --> E["Economic: is it worth the cost?"]
+    F --> O["Organisational: will people use it?"]
+```
+*Figure: The three tests every project must pass*
 
-**3. Organisational (operational) feasibility:** Will the system be accepted and used?
-- Is there enough support from management and users?
-- Is the change it implies excessive?
-- Can the organisation absorb the change, considering its culture, skills, power structure and possible resistance?
+**1. Technical feasibility – can it be built and run with available technology?**
+- Do the needed **hardware, software and network** exist, and are they mature?
+- Does the firm have the **skills**, or can it acquire them?
+- Can it handle the expected **volumes, response time and security**, and connect to existing systems?
 
-This area also covers **time (schedule) feasibility**: can the system be delivered within the required time?
+**2. Economic feasibility – is it worth the cost?**
+- Can the firm **afford** it, and do **benefits exceed costs**?
+- Costs: development, hardware, licences, training, conversion, maintenance.
+- Benefits: **tangible** (cost savings, more sales) and **intangible** (better decisions, service).
+- Tools: **cost-benefit analysis, payback period, NPV**. Does it have priority over other investments?
+
+**3. Organisational (operational) feasibility – will it be accepted and used?**
+- Is there support from **management and users**?
+- Is the change too large? Can the firm absorb it, given its **culture, skills, power structure** and likely **resistance**?
+- It also covers **schedule feasibility**: can it be delivered in time?
+
+### Illustration – economic test (hypothetical)
+A cooperative bank studies a new loan-tracking system.
+
+| Item | Amount (₹ lakh) |
+|---|---|
+| One-time cost (software, hardware, training) | 50 |
+| Annual savings (less paperwork, fewer defaults) | 20 |
+| Annual running cost | 0 (included in savings, net) |
+| **Payback period = 50 ÷ 20** | **2.5 years** |
+
+> **Payback period = Initial investment ÷ Annual net cash saving.** If the bank's limit is 3 years, the project passes the economic test. It must still pass the technical and organisational tests.
+
+> **Example:** When Indian **Regional Rural Banks** moved to **Core Banking Solutions**, technology was available and costs were justified, but success depended on **training rural staff** and winning their acceptance – the organisational test. This shows why all three areas must be checked together.
 
 ### Conclusion
-A project goes ahead only if it passes all three tests. A technically elegant system that users reject, or a popular one that costs more than it saves, fails the study.
+A project should go ahead only if it passes **all three tests**. A technically brilliant system that users reject, or a popular one that costs more than it saves, fails. A good feasibility study saves money, time and later embarrassment.
 
 **Source:** Block 3, Unit 10 (10.5.2 Project Initiation and Planning; 10.5.3 Analysis; Table 10.1).
 
@@ -179,63 +257,73 @@ A project goes ahead only if it passes all three tests. A technically elegant sy
 
 ## Q5. Explain the concept of programming language and differentiate among HTML, XML and XHTML in detail.
 
-### Concept of a programming language
-A **programming language** is an artificial language, as opposed to natural languages such as Hindi or English, used to write computer programs. A program is a set of instructions in such a language, and it is the only means by which we instruct a computer. Both system software and application software are written in programming languages.
+### Introduction
+**A programming language is an artificial language used to write the instructions (programs) that tell a computer what to do.**
+Unlike natural languages such as Hindi or English, it has strict rules. It is the only way we can instruct a computer. Both system software and application software are written in such languages.
 
-**Elements of a language:**
-- **Syntax:** the grammar rules.
-- **Semantics:** the meaning attached to statements.
-- **Keywords/reserved words:** e.g. if-then-else, repeat-until, input, print.
-- **Identifiers:** names of variables and functions.
-- **Others:** variables, constants, expressions, library functions.
-- **Control structures:** sequence, selection and iteration.
+### Elements of a programming language
+- **Syntax** – grammar rules.
+- **Semantics** – meaning of each statement.
+- **Keywords** – reserved words such as if-then-else, repeat-until, input, print.
+- **Identifiers** – names of variables and functions.
+- **Variables, constants, expressions, library functions.**
+- **Control structures** – **sequence, selection, iteration**.
 
-**Generations of languages:**
+### Generations of languages
+
+```mermaid
+flowchart LR
+    A["1GL: machine code 0 and 1"] --> B["2GL: assembly, ADD SUB"]
+    B --> C["3GL: high-level, C COBOL"]
+    C --> D["4GL: SQL, report generators"]
+    D --> E["Object-oriented: Java, C++, Python"]
+```
+*Figure: From machine code to object-oriented languages – easier for humans at each step*
+
 | Generation | Features | Examples |
 |---|---|---|
-| 1GL – Machine language | Binary 0s and 1s; machine-dependent | Each processor's instruction set |
-| 2GL – Assembly language | Mnemonics like ADD, SUB; machine-dependent | Assembly |
-| 3GL – High-level | English-like, procedural, machine-independent; translated by compiler/interpreter | FORTRAN, COBOL, BASIC, Pascal, C |
-| 4GL | Non-procedural; stress *what* output is wanted | SQL, RPG, report/application generators |
-| Object-oriented | Data and functions bundled into objects; inheritance and reuse | Java, C++, Smalltalk, Python |
+| **1GL** – Machine | Binary 0s and 1s; machine-dependent | Each processor's instruction set |
+| **2GL** – Assembly | Mnemonics; machine-dependent | Assembly |
+| **3GL** – High-level | English-like, procedural, machine-independent | FORTRAN, COBOL, BASIC, Pascal, C |
+| **4GL** | Non-procedural; say *what* output is wanted | SQL, RPG, report generators |
+| **Object-oriented** | Data and functions in **objects**; inheritance, reuse | Java, C++, Smalltalk, Python |
 
-Low-level languages are hard to learn and are used by expert programmers. High-level languages are easier to learn but must be translated into machine code by a **compiler** or **interpreter**.
-
-**Markup languages** such as HTML and XML are not programming languages in the strict sense. They do not contain logic. Instead, they use tags to describe the structure or meaning of text.
+High-level code must be translated into machine code by a **compiler** or **interpreter**.
+**Markup languages** such as HTML and XML are not programming languages in the strict sense. They hold no logic; they use **tags** to describe structure or meaning.
 
 ### HTML, XML and XHTML
-- **HTML (HyperText Markup Language):**
-  - Created in 1989; the latest version is HTML5. It is a subset of SGML.
-  - Used to build web pages that any browser can display.
-  - "Hypertext" refers to links that take the reader to another place or document.
-  - Uses **tags** and **attributes**: structural, paragraph-formatting, character-formatting, list, hyperlink and multimedia ("asset") tags.
-  - A page has the skeleton `<HTML><HEAD><TITLE>…</TITLE></HEAD><BODY>…</BODY></HTML>` and is saved as .htm or .html.
-- **XML (eXtensible Markup Language):**
-  - Appeared in the late 1990s. It is designed to **store and transport data**, not to display it.
-  - Users define their own self-describing tags.
-  - Platform- and language-independent. For example, data from a SQL database can be converted to XML and shared with other programs, phones and devices. It is widely used for data exchange.
-- **XHTML (eXtensible HyperText Markup Language):**
-  - HTML rewritten to follow the rules of XML, developed by the W3C.
-  - A hybrid that combines HTML's presentation with XML's discipline.
-  - Helps developers move from HTML to XML and suits a range of net devices.
+- **HTML (HyperText Markup Language)** – built to **display** web pages in any browser. A subset of **SGML**. "Hypertext" means links to other places or documents. Uses predefined **tags** and **attributes**; skeleton `<HTML><HEAD><TITLE>…</TITLE></HEAD><BODY>…</BODY></HTML>`, saved as .htm or .html. The IGNOU text dates it to **1989**; the latest version is **HTML5**.
+- **XML (eXtensible Markup Language)** – built to **store and transport data**, not to display it. Users make their own **self-describing tags**. Platform-independent: data from a SQL database can be turned into XML and shared with other programs and devices.
+- **XHTML (eXtensible HTML)** – HTML rewritten to obey **XML's strict rules**, developed by the **W3C**. A bridge between HTML and XML that suits many net devices.
+
+```mermaid
+timeline
+    title Markup languages over time
+    1989 : HTML idea - Tim Berners-Lee web proposal
+    1998 : XML 1.0 - W3C Recommendation
+    2000 : XHTML 1.0 - HTML as XML
+    2014 : HTML5 - W3C Recommendation
+```
+*Figure: Timeline of HTML, XML and XHTML*
 
 | Basis | HTML | XML | XHTML |
 |---|---|---|---|
-| Purpose | Display/presentation of data in a browser | Storing and carrying data | Display, but in well-formed XML form |
-| Tags | Predefined, fixed set | User-defined, self-describing | HTML's predefined tags |
-| Focus | How data looks | What data is | How data looks, with strict structure |
-| Syntax strictness | Lenient: unclosed tags and unquoted attributes tolerated | Strict: must be well-formed | Strict: XML rules apply |
-| Case | Not case-sensitive | Case-sensitive | Lower-case tags required |
-| Closing tags | Some optional (e.g. `<p>`, `<br>`) | Every element must close | Every element must close, e.g. `<br />` |
-| Nesting | Errors tolerated by browsers | Proper nesting compulsory | Proper nesting compulsory |
-| Root element | Not strictly required | Exactly one root element | `<html>` root with DOCTYPE and namespace |
-| Origin | 1989, from SGML | Late 1990s, W3C | W3C, as XML reformulation of HTML |
-| Example use | Web pages | Data exchange between systems, configuration files, feeds | Web pages for varied devices |
+| Purpose | **Display** data | **Store and carry** data | Display, in well-formed XML form |
+| Tags | **Predefined** | **User-defined** | HTML's predefined tags |
+| Focus | How data **looks** | What data **is** | Looks, with strict structure |
+| Strictness | **Lenient** | **Strict** – well-formed | **Strict** – XML rules |
+| Case | Not case-sensitive | Case-sensitive | **Lower-case** tags |
+| Closing tags | Some optional (`<p>`, `<br>`) | Every element closes | Every element closes, e.g. `<br />` |
+| Nesting | Errors tolerated | Proper nesting compulsory | Proper nesting compulsory |
+| Root element | Not strictly needed | Exactly **one root** | `<html>` root with DOCTYPE and namespace |
+| Example use | Web pages | Data exchange, config files, feeds | Pages for varied devices |
+
+*Table: HTML vs. XML vs. XHTML*
+
+> **Example:** India's **Ministry of Corporate Affairs** requires certain companies to file financial statements in **XBRL**, a reporting language built on **XML**. Each figure carries a tag such as "Revenue", so regulators' computers can read and compare thousands of balance sheets automatically. The same data shown on the company's website would use HTML.
 
 ### Conclusion
-- HTML presents data.
-- XML describes and transports data.
-- XHTML is HTML written to XML's stricter rules, bridging the two.
+A programming language is the tool for giving instructions to a computer, and languages have evolved from machine code to object-oriented forms. Among markup languages, **HTML presents data, XML describes and transports data, and XHTML is HTML written to XML's stricter rules** – a bridge between the two.
 
 **Source:** Block 1, Unit 3 (3.4.1 Programming Languages); Block 3, Unit 11 (11.1 Introduction; 11.3 Programming Vocabulary; 11.7 Overview and Features of HTML, XML and XHTML).
 
@@ -243,46 +331,75 @@ Low-level languages are hard to learn and are used by expert programmers. High-l
 
 ## Q6. Define artificial intelligence and discuss some of its current popular applications.
 
-### Definition
-**Artificial intelligence (AI)** is the branch of computer science that tries to build machines that solve problems in a way that would be called "intelligent" if a human did it.
-- **McCarthy**, who coined the term: "Intelligence is the computational part of the ability to achieve goals in the world."
-- **Patterson:** AI is "concerned with the study and creation of computer systems that exhibit some form of intelligence: systems that learn new concepts and tasks, systems that can reason and draw useful conclusions…, understand a natural language or perceive and comprehend a visual scene."
-- **Konar:** "The simulation of human intelligence on a machine, so as to make the machine efficient to identify and use the right piece of knowledge at a given step of solving a problem."
+### Introduction
+**Artificial intelligence (AI) is the branch of computer science that builds machines able to solve problems in ways we would call "intelligent" if a human did them.**
+- **John McCarthy**, who coined the term: intelligence is "the computational part of the ability to achieve goals in the world."
+- **Patterson:** AI creates systems that **learn**, **reason**, understand **natural language** or **perceive a visual scene**.
+- **Konar:** AI simulates human intelligence so that a machine can pick and use the **right knowledge** at each step of a problem.
 
-AI is not meant to replace humans. It **augments** human abilities and improves the speed, precision and effectiveness of human effort. The main AI techniques are:
-- expert systems
-- neural networks
-- genetic algorithms
-- fuzzy logic
-- machine learning and deep learning
+AI is meant to **augment**, not replace, human ability – adding speed, precision and scale.
+
+```mermaid
+flowchart TD
+    AI["AI techniques"] --> E["Expert systems"]
+    AI --> N["Neural networks"]
+    AI --> G["Genetic algorithms"]
+    AI --> F["Fuzzy logic"]
+    AI --> M["Machine learning and deep learning"]
+```
+*Figure: Main techniques of AI (draw as a tree in the exam)*
 
 ### Current popular applications
-1. **Finance and banking:**
-   - fraud detection in card transactions;
-   - fast, accurate credit scoring and loan analysis;
-   - chatbots;
-   - algorithmic trading;
-   - robo-advisory;
-   - automation of data management.
-2. **Healthcare:** faster diagnosis from images (CT, MRI), early warning when a patient worsens, and robot-assisted surgery.
-3. **Natural language processing:** speech recognition, voice assistants, machine translation of web pages, and grammar checking in word processors.
-4. **Computer vision:** face recognition in banks and phones, handwriting recognition, and baggage and manufacturing inspection.
-5. **Expert systems:** medical and pathology diagnosis, weather forecasting, customer-assistance systems, and classification systems.
-6. **E-commerce and social media:**
-   - recommending related products, sizes and brands;
-   - personalising pages;
-   - analysing huge volumes of user data to spot trends and hashtags.
-7. **Automotive:** in-car virtual assistants and self-driving cars.
-8. **Robotics:** intelligent and humanoid robots (e.g. Sophia, Erica) that learn from experience.
-9. **Agriculture:** agri-robotics, soil and crop monitoring, and predictive analysis for farmers.
-10. **Data security:** detecting software bugs and cyber-attacks.
-11. **Scheduling and planning:** class timetables, manufacturing schedules, airline rerouting, and logistics planning (as in Operation Desert Storm).
-12. **Intelligent control:** fuzzy-logic and neural-network controllers in industrial plants.
-13. **Game playing:** chess programs; Deep Blue beat world champion Garry Kasparov.
-14. **Generative AI and virtual assistants:** conversational systems that answer questions and draft text. This is a current development beyond the course material.
+
+```mermaid
+mindmap
+  root(("AI applications"))
+    Banking
+      Fraud detection
+      Credit scoring
+      Chatbots
+      Algo trading
+    Healthcare
+      Scan reading
+      Early warning
+      Robotic surgery
+    Language
+      Voice assistants
+      Translation
+      Generative AI
+    Vision
+      Face recognition
+      Quality inspection
+    Business
+      Recommendations
+      Scheduling
+      Cyber security
+    Others
+      Self-driving cars
+      Agri-robotics
+      Chess - Deep Blue
+```
+*Figure: Mind map of AI applications by sector*
+
+1. **Finance and banking** – **fraud detection** on cards, fast **credit scoring**, chatbots, algorithmic trading, robo-advisory.
+2. **Healthcare** – faster diagnosis from CT and MRI images, early warning when a patient worsens, robot-assisted surgery.
+3. **Natural language processing** – speech recognition, **voice assistants**, machine translation, grammar checking.
+4. **Computer vision** – **face recognition** in phones and banks, handwriting reading, baggage and factory inspection.
+5. **Expert systems** – medical and pathology diagnosis, weather forecasting, customer help desks.
+6. **E-commerce and social media** – **product recommendations**, personalised pages, trend and hashtag analysis.
+7. **Automotive** – in-car assistants and **self-driving cars**.
+8. **Robotics** – humanoid robots such as Sophia that learn from experience.
+9. **Agriculture** – agri-robots, soil and crop monitoring, predictions for farmers.
+10. **Data security** – spotting software bugs and **cyber-attacks**.
+11. **Scheduling and planning** – timetables, factory schedules, airline rerouting, logistics.
+12. **Intelligent control** – fuzzy-logic and neural controllers in plants.
+13. **Game playing** – IBM's **Deep Blue** beat world champion **Garry Kasparov** (1997).
+14. **Generative AI** – tools such as ChatGPT that draft text and answer questions *(a current development beyond the course material)*.
+
+> **Data point:** In March 2024 the Union Cabinet approved the **IndiaAI Mission** with an outlay of about **₹10,372 crore** over five years (PIB, Government of India) to build computing capacity, datasets and AI start-ups. The IGNOU unit itself quotes a forecast that by 2030 **around 70% of businesses** will use at least one type of AI.
 
 ### Conclusion
-AI has moved from game playing and theorem proving into almost every industry. Its value to managers lies in automating routine judgements and supporting complex decisions.
+AI has moved from chess and theorem proving into **almost every industry** – banking, health, retail, transport and farming. For managers its value lies in **automating routine judgements and supporting complex decisions**. Its growth also calls for care about bias, privacy and jobs.
 
 **Source:** Block 4, Unit 14 (14.3 Artificial Intelligence; 14.3.3 Applications of AI); Unit 15 (15.8 Machine Learning).
 
@@ -291,70 +408,66 @@ AI has moved from game playing and theorem proving into almost every industry. I
 ## Q7. Write short notes on the following:
 
 ### (a) Machine learning
-- **Meaning:**
-  - Learning means acquiring knowledge. **Machine learning (ML)** means creating knowledge in a machine, such as a computer or a smart device.
-  - ML is a branch of AI that automates data analysis. Machines learn from data, adapt to new situations on their own, and improve without being explicitly programmed for each case.
-- **Purpose:** ML algorithms take data from inside and outside the organisation in order to identify patterns, discover insights and make predictions.
-- **Deep learning** is a branch of ML that uses multi-layer artificial neural networks. Ordinary ML usually needs some human review of its outputs, while deep learning checks and improves its own accuracy over time.
-- **Process:** data → information base → knowledge base → "wisdom", which supports decisions.
+**Machine learning (ML) is the branch of AI in which machines learn from data, find patterns and improve on their own, without being programmed for every case.**
+- **Purpose:** ML algorithms use data from inside and outside the firm to **identify patterns, find insights and make predictions**.
+- **Deep learning** – a branch of ML using **multi-layer neural networks**. Ordinary ML usually needs human review; deep learning checks and improves its own accuracy over time.
+
+```mermaid
+flowchart LR
+    A["Data"] --> B["Information base"]
+    B --> C["Knowledge base"]
+    C --> D["Wisdom for decisions"]
+```
+*Figure: How ML turns data into decisions*
+
 - **Business uses:**
-  - big-data management;
-  - intelligent IoT devices: wearables, self-driving cars, drones, smart appliances;
-  - personalised consumer experiences: search engines, voice assistants, recommendations;
-  - banking: predictive models, fraud detection, credit scoring, cyber-threat detection;
-  - manufacturing: scheduling, root-cause analysis, supply chain and inventory;
-  - healthcare: e.g. Infervision's AI that reads CT scans for early signs of lung cancer.
+  - **big-data** management;
+  - smart **IoT** devices – wearables, drones, self-driving cars;
+  - personalised search, voice assistants, recommendations;
+  - banking – **fraud detection**, credit scoring, cyber-threat alerts;
+  - manufacturing – scheduling, root-cause analysis, inventory;
+  - healthcare – e.g. **Infervision**'s AI reads CT scans for early lung-cancer signs.
+
+> **Example:** When a bank's app flags an unusual card payment within seconds, an ML model has compared it with the customer's past pattern.
+
+*Takeaway: ML lets systems get smarter with experience, turning raw data into predictions.*
 
 **Source:** Block 4, Unit 15 (15.8 Machine Learning, Big Data and Data Analytics).
 
 ### (b) Python
-- **Origin:**
-  - A high-level, general-purpose language developed by **Guido van Rossum** in the late 1980s and early 1990s at the National Research Institute for Mathematics and Computer Science in the Netherlands.
-  - It draws on ABC, Modula, C, C++, Algol, Smalltalk and Unix shell scripting.
-  - It is named after the BBC comedy series "Monty Python's Flying Circus".
+**Python is a high-level, general-purpose programming language known for its simple, readable style.**
+- **Origin:** developed by **Guido van Rossum** in the late 1980s–early 1990s at the National Research Institute for Mathematics and Computer Science, Netherlands. It borrows from ABC, Modula, C, C++, Algol, Smalltalk and Unix shell. It is named after the BBC comedy **"Monty Python's Flying Circus"**.
 - **Features:**
-  - simple, readable, English-like syntax in which indentation marks blocks;
-  - **interpreted**, so code runs line by line without a separate compile step;
-  - dynamically typed;
-  - supports procedural, object-oriented and functional styles;
-  - large standard library;
-  - open source and cross-platform.
-- **Uses:**
-  - Python, along with R, Scala and SQL, is a leading tool for data analytics, machine learning and AI (libraries such as pandas, NumPy and scikit-learn);
-  - web development;
-  - automation and scripting;
-  - scientific computing.
-- **Why managers should know it:** Python is easy to learn, so analysts in finance and marketing can write their own scripts for analysis and reporting.
+  - English-like syntax; **indentation** marks blocks;
+  - **interpreted** – runs line by line;
+  - **dynamically typed**;
+  - supports procedural, **object-oriented** and functional styles;
+  - huge standard library; **open source** and cross-platform.
+- **Uses:** with R, Scala and SQL, a leading tool for **data analytics, ML and AI** (pandas, NumPy, scikit-learn); also web development, automation and scientific computing.
+- **For managers:** easy to learn, so finance and marketing analysts can write their own scripts for analysis and reports.
+
+> **Data point:** Python has been ranked the **No. 1 language on the TIOBE popularity index since 2021** (TIOBE Software).
+
+*Takeaway: Python is the easiest entry point into data analytics and AI for a manager.*
 
 **Source:** Block 1, Unit 3 (3.4.1 Programming Languages – Python); Block 3, Unit 11 (11.1); Block 4, Unit 15 (15.8, analytics tools).
 
 ### (c) ChatGPT
-- **What it is:**
-  - An AI **chatbot** developed by **OpenAI** and released to the public in November 2022.
-  - "GPT" stands for **Generative Pre-trained Transformer**, a type of **large language model (LLM)**.
-  - It is a deep-learning neural network trained on very large volumes of text to predict and generate language, then refined with human feedback so that it responds helpfully in conversation.
-- **What it does:**
-  - answers questions in natural language;
-  - drafts e-mails, reports and code;
-  - summarises and translates documents;
-  - brainstorms ideas;
-  - acts as a virtual assistant or customer-service agent.
-- **Business uses:**
-  - customer-support chat;
-  - content and marketing copy;
-  - first drafts of documents;
-  - coding help for IT teams;
-  - training and knowledge search;
-  - data analysis support.
-- **Limitations and concerns:**
-  - it can produce confident but wrong answers ("hallucinations");
-  - its knowledge has a cut-off date;
-  - possible bias in its output;
-  - data privacy and confidentiality when company data is entered;
-  - copyright and academic-integrity issues;
-  - over-dependence.
+**ChatGPT is an AI chatbot developed by OpenAI and released to the public in November 2022.**
+- **GPT** = **Generative Pre-trained Transformer**, a type of **large language model (LLM)**. It is a deep-learning neural network trained on huge volumes of text to predict and generate language, then refined with **human feedback** to answer helpfully.
+- **What it does:** answers questions in plain language; drafts e-mails, reports and code; summarises and translates; brainstorms; acts as a virtual assistant.
+- **Business uses:** customer-support chat, marketing copy, first drafts, coding help, training and knowledge search, data-analysis support.
+- **Limits and concerns:**
+  - confident but wrong answers (**"hallucinations"**);
+  - a knowledge **cut-off date**;
+  - possible **bias**;
+  - **data privacy** when company data is entered;
+  - copyright and academic-integrity issues; over-dependence.
 
-  Human review and clear usage policies are therefore needed.
-- **Link to the course:** ChatGPT applies the course's AI ideas (natural language understanding, neural networks, deep learning, virtual assistants) in a generative form.
+  So **human review** and clear usage policies are needed.
+
+> **Data point:** ChatGPT reached an estimated **100 million users within about two months** of launch – then the fastest-growing consumer app ever (UBS study, February 2023).
+
+*Takeaway: ChatGPT applies the course's AI ideas – natural language understanding, neural networks and deep learning – in a generative form; it is a powerful assistant, not a replacement for judgement.*
 
 **Source:** Block 4, Unit 14 (14.3 AI – natural language understanding, virtual assistants; 14.5 Neural Networks) and Unit 15 (15.8 Deep Learning). ChatGPT itself is not named in the IGNOU blocks; the product facts above are general knowledge.
