@@ -5,41 +5,47 @@
 
 **Note:** Attempt any **five** questions. All questions carry equal marks (20 each).
 
-> All 7 questions are answered below so that you can choose any five. The answers are based on the IGNOU MMPC-007 blocks. In the exam, write about 4–6 pages per answer, use headings, and give examples.
+> All 7 questions are answered below so that you can choose any five. The answers are based on the IGNOU MMPC-007 blocks. Each answer is written in simple words, with a diagram you can redraw in the exam, a real-life example and a conclusion. In the exam, write about 4–6 pages per answer and use headings.
+
+<!-- -->
+
+> **मराठीत समजून घ्या:** प्रत्येक उत्तराखाली हिरव्या चौकटीत मराठी स्पष्टीकरण दिले आहे. उत्तर इंग्रजीतच लिहायचे आहे; मराठी फक्त समजण्यासाठी.
 
 ---
 
 ## Q1. Differentiate between intrapersonal and interpersonal barriers giving examples.
 
 ### Introduction
-A **barrier to communication** works like a **sieve**: it lets only part of the message through and prevents the intended reaction. IGNOU classifies barriers into three groups: **intrapersonal, interpersonal and organisational**. The first two are compared below.
+A **barrier to communication (संवादातील अडथळा)** works like a sieve (चाळणी). It lets only part of the message through and blocks the reaction the sender wanted. IGNOU puts barriers into three groups: intrapersonal, interpersonal and organisational. The first two are explained and compared below.
+
+```mermaid
+flowchart TD
+    A["Barriers to communication (संवादातील अडथळे)"] --> B["Intrapersonal (स्वतःच्या मनातील)"]
+    A --> C["Interpersonal (दोन व्यक्तींमधील)"]
+    A --> D["Organisational (संस्थेच्या रचनेतील)"]
+    B --> B1["Assumptions, perceptions, background, inferences"]
+    C --> C1["Vocabulary, body language, emotions, noise"]
+```
+*Figure: Three groups of barriers – this answer covers the first two (draw this as a simple box diagram in the exam)*
 
 ### A. Intrapersonal barriers
-These arise **within an individual**, from that person's own perceptions, experiences, education, culture and personality. They affect how he or she sends or interprets messages.
-1. **Wrong assumptions.**
-   - *Example:* a doctor tells a patient to take medicine "SOS", assuming the patient knows the term.
-   - *Remedy:* put yourself in the listener's shoes.
-2. **Varied perceptions.**
-   - *Example:* the six blind men each describe the elephant differently.
-   - *Remedy:* take a wider, unbiased view.
-3. **Differing backgrounds.** Education, culture, language and socio-economic status shape how a message is understood.
-   - *Remedy:* empathy, and use of language the receiver understands.
-4. **Wrong inferences** (fact–inference confusion).
-   - *Example:* two colleagues are absent during a recession, and you infer they have been transferred or promoted.
-   - Inferences feed gossip. They should be checked against facts.
-5. **Blocked categories.** People reject, distort or avoid information that contradicts their beliefs, e.g., resistance to new technology, or "only science students can think."
-6. **Categorical thinking.** "I know everything about this." It shows in words like *all, always, never, nobody*.
-   - *Remedy:* use phrases like "in most situations" and "the evidence shows".
+These arise **inside one person (व्यक्तीच्या मनात)**. They come from that person's own perception (आकलन), experience, education, culture and personality. They change how he or she sends or understands a message.
+1. **Wrong assumptions (चुकीची गृहीतके)** – A doctor tells a patient to take medicine "SOS", assuming the patient knows the term. *Remedy:* put yourself in the listener's shoes.
+2. **Varied perceptions (वेगवेगळे दृष्टिकोन)** – The six blind men each describe the elephant differently. *Remedy:* take a wider, unbiased (निःपक्षपाती) view.
+3. **Differing backgrounds (भिन्न पार्श्वभूमी)** – Education, culture, language and income level shape how a message is read. *Remedy:* empathy (समोरच्याच्या जागी राहून विचार) and the receiver's language.
+4. **Wrong inferences (चुकीचे निष्कर्ष)** – Two colleagues are absent during a recession, and you conclude they have been transferred. Such guesses feed gossip; check them against facts.
+5. **Blocked categories (बंदिस्त विचार)** – People reject or twist information that goes against their beliefs, e.g., resistance to new technology, or "only science students can think".
+6. **Categorical thinking (सर्वज्ञ असल्याचा भाव)** – "I know everything about this." It shows in words like *all, always, never*. *Remedy:* say "in most situations" or "the evidence shows".
 
 ### B. Interpersonal barriers
-These arise **between two people** while they communicate. They come from the limited communication abilities of the encoder, the decoder or both, or from a disruption in the channel.
-1. **Limited vocabulary.** Fumbling for words creates a poor impression.
-2. **Incompatibility of verbal and non-verbal messages.** Saying "I'm happy to help" with folded arms and a frown. Judgements based on appearance and dress are also included here.
-3. **Emotional outbursts.** Anger, prejudice and boredom provoke **hostile or defensive** reactions.
-4. **Communication selectivity.** The receiver attends only to the part of interest. *Example:* in the CEO's meeting, the production and marketing heads listen only to their own portions.
-5. **Cultural variations.** Different languages, customs and gestures in a global workforce.
-6. **Poor listening.** Hearing without listening, and divided attention (e.g., a boss shuffling papers while a subordinate speaks).
-7. **Noise in the channel.** Machine din, a late-comer entering a meeting, weak mobile signal, poor acoustics, badly typed documents, illegible handwriting.
+These arise **between two people (दोन व्यक्तींमध्ये)** while they talk. They come from the limited skills of the sender (प्रेषक), the receiver (प्राप्तकर्ता) or both, or from trouble in the channel (माध्यम).
+1. **Limited vocabulary (मर्यादित शब्दसंग्रह)** – Fumbling for words creates a poor impression.
+2. **Verbal and non-verbal mismatch (शब्द आणि देहबोली यांत विसंगती)** – Saying "I'm happy to help" with folded arms and a frown. Judging people only by dress also falls here.
+3. **Emotional outbursts (भावनांचा उद्रेक)** – Anger, prejudice (पूर्वग्रह) or boredom provoke hostile or defensive replies.
+4. **Communication selectivity (निवडक ऐकणे)** – The receiver attends only to the part that interests him. In the CEO's meeting, the production and marketing heads listen only to their own portions.
+5. **Cultural variations (सांस्कृतिक भिन्नता)** – Different languages, customs and gestures in a global workforce.
+6. **Poor listening (अपुरे ऐकणे)** – Hearing without listening, e.g., a boss shuffling papers while a junior speaks.
+7. **Noise in the channel (माध्यमातील गोंगाट)** – Machine din, a late-comer entering a meeting, a weak mobile signal, illegible handwriting.
 
 ### Differences between intrapersonal and interpersonal barriers
 
@@ -52,18 +58,23 @@ These arise **between two people** while they communicate. They come from the li
 | Who can remove it | The individual, through self-awareness and an open mind | Both parties, through skills, empathy, feedback and a better channel |
 | Effect | Message distorted while being formed or interpreted | Message distorted while being transmitted or received |
 
+*Table: Intrapersonal vs interpersonal barriers at a glance*
+
 ### Overcoming the barriers
-- Develop self-awareness and empathy.
+- Develop self-awareness (स्व-जाणीव) and empathy; keep an open mind.
 - Separate facts from inferences.
-- Keep an open mind.
-- Build vocabulary and listening skills.
-- Align body language with words.
-- Control emotions.
-- Choose a noise-free channel.
-- Seek feedback to confirm understanding.
+- Build vocabulary and listening skills; match body language with words.
+- Control emotions, choose a noise-free channel and ask for feedback (प्रतिसाद).
+
+> **Example:** A bank officer tells a rural customer that his loan is "under process, pending KYC". The officer assumes the customer knows the term (intrapersonal), and the customer, unwilling to look ignorant, nods without understanding (interpersonal). Saying "please bring your Aadhaar and PAN copy" removes both barriers. *(Illustrative example.)*
 
 ### Conclusion
-Intrapersonal barriers begin within us. Interpersonal barriers arise between us. Both must be recognised and managed for messages to be understood as intended.
+Intrapersonal barriers begin within us; interpersonal barriers arise between us. The first needs self-awareness, the second needs skill and feedback from both sides. A manager who handles both gets his message understood as intended.
+
+> **मराठीत समजून घ्या:** संवादातील अडथळा म्हणजे निरोप पूर्ण आणि बरोबर पोहोचू न देणारी गोष्ट. "स्वतःच्या मनातील" अडथळे आपल्या विचारातून येतात – चुकीचे गृहीतक, चुकीचा अंदाज, "मलाच सगळं कळतं" हा भाव. "दोन व्यक्तींमधील" अडथळे बोलताना येतात – शब्द न सुचणे, राग, लक्ष न देऊन ऐकणे, गोंगाट.
+> पहिल्या प्रकारात दोष एका माणसाच्या मनात असतो, म्हणून तोच तो दूर करू शकतो; दुसऱ्या प्रकारात दोघांनीही प्रयत्न करावा लागतो.
+> साधे उदाहरण: दुकानदार गिऱ्हाईकाला "हा माल नॉन-रिटर्नेबल आहे" म्हणतो आणि गिऱ्हाईकाला तो शब्द कळत नाही (गृहीतक); वर बाजारातील गोंगाटात नीट ऐकूही येत नाही (माध्यमातील अडथळा).
+> **परीक्षेत लिहिताना:** (1) आधी तीन प्रकारांची आकृती काढा. (2) दोन्ही प्रकारांचे 6–7 मुद्दे उदाहरणासह लिहा. (3) फरकाचा तक्ता आणि दूर करण्याचे उपाय देऊन निष्कर्ष लिहा.
 
 *Source: Block 1, Unit 2 – Process of Communication (2.5–2.7)*
 
@@ -72,48 +83,60 @@ Intrapersonal barriers begin within us. Interpersonal barriers arise between us.
 ## Q2. What kind of communication is the sign language? Discuss the importance of sign language. Cite relevant examples to support your answer.
 
 ### Introduction
-**Sign language is a form of non-verbal communication.** IGNOU describes it as *"a highly developed system of non-verbal communication"* that uses **audio, visual and audio-visual signs and symbols** to communicate. It can **replace speech** entirely, or **supplement** oral communication. In a broad sense it includes communication through body language, gestures and facial expressions.
+**Sign language is a form of non-verbal communication (शब्दांशिवाय होणारा संवाद).** IGNOU calls it *"a highly developed system of non-verbal communication"*. It uses audio, visual and audio-visual signs and symbols (खुणा व चिन्हे). It can replace speech fully or support (पूरक ठरणे) spoken words. In a broad sense it includes body language (देहबोली), gestures (हावभाव) and facial expressions.
 
 ### Kinds of sign language
-1. **Formal sign languages for hearing- and speech-impaired people.** Fully developed languages with their own grammar, such as Indian Sign Language (ISL) and American Sign Language (ASL). Hand shapes, movements and facial expressions convey words and sentences.
-2. **Universal signs and symbols.** Understood almost everywhere:
-   - traffic lights;
-   - no-U-turn and no-parking road signs;
-   - gender symbols on washrooms;
-   - the red cross or plus sign for medical help;
-   - skull and crossbones for poison.
-3. **Cultural signs.** Meaning depends on culture:
-   - **"Om"** in India;
-   - the **thumbs-up**: positive or agreement in the West, but it can be negative or rude in parts of the Indian subcontinent and West Asia;
-   - the **"V" sign**: peace or victory in the USA, but rude and defiant (with palm inward) in the UK, Australia, New Zealand and Ireland.
-4. **Audio and audio-visual signals.** Sirens and flashing lights of police vehicles, fire engines and ambulances; school bells; drum beats guiding soldiers on parade.
-5. **Conventional gestures in specific fields:**
-   - a cricket umpire's signals for out, four or six;
-   - a football referee's cards and flags;
-   - traffic police hand signals;
-   - stock-exchange floor hand signals in the past;
-   - security forces' silent signals during raids.
+
+```mermaid
+mindmap
+  root["Sign language (खुणांची भाषा)"]
+    a["Formal - ISL, ASL"]
+    b["Universal signs - traffic lights"]
+    c["Cultural signs - Om, thumbs-up"]
+    d["Audio signals - siren, bell"]
+    e["Field gestures - umpire, police"]
+```
+*Figure: Five kinds of sign language (draw as a spider diagram in the exam)*
+
+1. **Formal sign languages (मूकबधिरांची औपचारिक भाषा)** – Full languages with their own grammar, such as Indian Sign Language (ISL) and American Sign Language (ASL). Hand shapes, movements and facial expressions carry words and sentences.
+2. **Universal signs (सर्वत्र समजणारी चिन्हे)** – Traffic lights, no-parking signs, gender symbols on washrooms, the red cross for medical help, skull and crossbones for poison.
+3. **Cultural signs (संस्कृतीनुसार अर्थ बदलणारी चिन्हे)** – "Om" in India; the thumbs-up is positive in the West but can be rude in parts of West Asia; the "V" sign means victory in the USA but is rude (palm inward) in the UK and Australia.
+4. **Audio and audio-visual signals (ध्वनी व दृश्य संकेत)** – Sirens and flashing lights of ambulances and fire engines, school bells, drum beats on parade.
+5. **Conventional gestures (विशिष्ट क्षेत्रातील ठरलेले हावभाव)** – A cricket umpire's signals, a football referee's cards, traffic police hand signals, old stock-exchange floor signals, silent signals of security forces.
 
 ### Importance of sign language
-1. **Inclusion.** It enables hearing- and speech-impaired people to communicate, study and work. It supports equal opportunity under laws such as India's Rights of Persons with Disabilities Act, 2016.
-2. **Overcomes language barriers.** A traveller in a foreign country can ask for food or water by pointing and gesturing. A driver with an international licence understands road signs anywhere.
-3. **Overcomes literacy barriers.** Illiterate voters identify candidates by **party symbols**; road users follow pictorial signs.
-4. **Mass, quick, one-way communication.** One signal (a traffic light, or an umpire's raised finger) informs thousands instantly and prevents chaos.
-5. **Communication where speech is impossible or dangerous.** In noisy factories, on construction sites, underwater, or in silent security operations.
-6. **Emergency and safety communication.** Sirens, fire-exit signs and hazard symbols save lives.
-7. **Supplements speech.** Gestures and expressions reinforce spoken words and add emphasis.
-8. **Business uses.**
-   - Brand logos and symbols.
-   - Safety signage in plants.
-   - Sign-language interpreters at events, and accessible customer service, which build an inclusive image. Some cafés and retail stores in India employ hearing-impaired staff who communicate with customers using sign boards and gestures.
+1. **Inclusion (सर्वसमावेशकता)** – It lets hearing- and speech-impaired people study and work. It supports equal opportunity under the Rights of Persons with Disabilities Act, 2016.
+2. **Crosses language barriers (भाषेचा अडथळा ओलांडते)** – A traveller abroad can ask for water by pointing; a driver understands road signs anywhere.
+3. **Crosses literacy barriers (निरक्षरतेचा अडथळा)** – Illiterate (निरक्षर) voters identify candidates by party symbols.
+4. **Quick mass communication** – One traffic light or one raised umpire finger informs thousands instantly.
+5. **Works where speech is impossible** – Noisy factories, construction sites, underwater, silent security operations.
+6. **Emergency and safety (आपत्कालीन सुरक्षा)** – Sirens, fire-exit signs and hazard symbols save lives.
+7. **Supports speech** – Gestures add emphasis to spoken words.
+8. **Business uses** – Brand logos, safety signage in plants, sign-language interpreters at events and accessible customer service build an inclusive image.
+
+| Situation | Sign used | Benefit |
+|---|---|---|
+| Road junction | Traffic light | Order without words |
+| Election | Party symbol | Helps illiterate voters |
+| Factory floor | Hand signals, hazard labels | Safety in noise |
+| Café with hearing-impaired staff | Menu cards, ISL gestures | Inclusion and jobs |
+
+*Table: Sign language at work – examples*
+
+> **Data point:** Census 2011 counted about 50 lakh persons with hearing disability in India. The Indian Sign Language Research and Training Centre (ISLRTC) was set up in 2015 to develop and teach ISL (Ministry of Social Justice and Empowerment). **Example:** Restaurants such as Mirchi & Mime in Mumbai employ hearing-impaired waiters, and customers order by pointing to signs on the menu.
 
 ### Limitations
-- Signs must be **learnt**. Misinterpreting a traffic sign may cause an accident.
-- **Cultural signs** may be misunderstood, e.g., the thumbs-up or the V sign.
-- Meanings are **fixed and limited**, and most such communication is one-way.
+- Signs must be learnt; a misread traffic sign may cause an accident.
+- Cultural signs (thumbs-up, V sign) may be misunderstood abroad.
+- Meanings are fixed and limited, and most such communication is one-way (एकतर्फी).
 
 ### Conclusion
-Sign language is a **non-verbal, visual (and sometimes auditory) mode of communication**. It crosses barriers of language, literacy and disability. Used with cultural sensitivity, it makes communication faster, safer and more inclusive.
+Sign language is a non-verbal, mainly visual (and sometimes sound-based) mode of communication. It crosses the barriers of language, literacy and disability (अपंगत्व). Used with cultural sensitivity, it makes business communication faster, safer and more inclusive.
+
+> **मराठीत समजून घ्या:** खुणांची भाषा हा शब्दांशिवाय होणारा संवाद आहे – हात, चेहरा, चिन्हे, आवाज (सायरन) यांतून निरोप पोहोचतो. मूकबधिरांसाठीची भारतीय सांकेतिक भाषा (ISL) ही पूर्ण भाषा आहे, तर वाहतूक दिवे, निवडणूक चिन्हे, पंचाचे इशारे हे सर्वांना समजणारे संकेत आहेत.
+> याचे महत्त्व: भाषा, निरक्षरता आणि अपंगत्व हे तिन्ही अडथळे ओलांडता येतात, गोंगाटातही काम चालते आणि संकटात जीव वाचतात. मर्यादा: खुणा शिकाव्या लागतात आणि काही खुणांचा अर्थ देशानुसार बदलतो.
+> साधे उदाहरण: शेतात पंपाच्या आवाजात मालक मजुराला हाताने "थांब" किंवा "पाणी सोड" अशी खूण करतो – शब्द न वापरता काम होते.
+> **परीक्षेत लिहिताना:** (1) "non-verbal communication" हे उत्तर पहिल्याच ओळीत लिहा. (2) पाच प्रकारांची mindmap आणि आठ महत्त्वाचे मुद्दे उदाहरणांसह द्या. (3) Census 2011 चा आकडा, मर्यादा आणि निष्कर्ष लिहा.
 
 *Source: Block 1, Unit 3 – Types of Communication (3.4, 3.5 – Sign Language)*
 
@@ -121,57 +144,74 @@ Sign language is a **non-verbal, visual (and sometimes auditory) mode of communi
 
 ## Q3. Explain different types of informal communication. Illustrate with the help of examples.
 
-### Meaning of informal communication
-**Informal communication** is unofficial communication among members of an organisation **outside the formal channels, hierarchy and rules**. It is based on **personal and social relationships**. People talk about sports, movies, politics, transfers, promotions and company rumours. It is mostly **oral**, moves **faster** than formal communication, travels in **all directions** (vertical, horizontal, diagonal), and leaves **no paper trail**. It is popularly called the **grapevine**.
+### Introduction
+**Informal communication (अनौपचारिक संवाद) is unofficial talk among members of an organisation outside the formal channels, hierarchy (अधिकार-श्रेणी) and rules.** It rests on personal and social relationships. It is mostly oral, faster than formal communication, moves in all directions and leaves no paper trail. It is popularly called the **grapevine (कानोकानी पसरणारी बातमी)**.
 
-Prof. **Keith Davis** called the grapevine *"a natural part of a company's total communication system… a significant force within the work group, helping to build teamwork, motivate people, and create a corporate identity."*
+Prof. Keith Davis called the grapevine *"a natural part of a company's total communication system"* that helps build teamwork and corporate identity.
 
 ### Types of grapevine (Keith Davis)
-1. **Single strand chain.**
-   - Information passes **from one person to the next in a line**: A → B → C → D …
-   - Each person tells only one other person. It is slow, and the message gets **distorted** with each link.
-   - *Example:* an office assistant tells a colleague that the manager is leaving. The colleague tells the receptionist, who tells a driver. By the end, the story is that the whole department is being shut.
-2. **Gossip chain.**
-   - **One person actively seeks out and tells everyone**: A → B, C, D, E…
-   - The others do not pass it on among themselves. The "gossip" is at the centre.
-   - Common for interesting but **non-job-related** news.
-   - *Example:* one employee learns that a colleague is getting married and personally tells everyone on the floor.
-3. **Probability chain.**
-   - Information is passed **randomly** to whoever happens to be met, without selection. Recipients may in turn pass it on randomly.
-   - It does not reach everyone; it spreads by the **law of probability**.
-   - Typical for **interesting but unimportant** information.
-   - *Example:* someone casually mentions a new canteen menu to whoever is in the lift.
-4. **Cluster chain.**
-   - The **most common** pattern. A person tells a **selected few** (whom he or she trusts). Some of them tell another selected group, and so on.
-   - Only a few in each cluster act as "liaison individuals".
-   - *Example:* a manager hints at the bonus percentage to two trusted team leaders. Each tells a few close colleagues, and within hours the news reaches most of the office.
 
+```mermaid
+flowchart LR
+    subgraph S1["Single strand"]
+      A1["A"] --> B1["B"] --> C1["C"] --> D1["D"]
+    end
+    subgraph S2["Gossip"]
+      A2["A"] --> B2["B"]
+      A2 --> C2["C"]
+      A2 --> D2["D"]
+    end
+    subgraph S3["Cluster"]
+      A3["A"] --> B3["B"]
+      A3 --> C3["C"]
+      C3 --> F3["F"]
+      C3 --> G3["G"]
+    end
 ```
-Single strand: A→B→C→D       Gossip: A→(B,C,D,E…)
-Probability: A→(random)→…    Cluster: A→(B,C)→ C→(F,G) → G→(H,I)
-```
+*Figure: Three of the four grapevine chains; the probability chain is random, like the gossip chain but without choice (draw as dots and arrows in the exam)*
 
-### Merits of informal communication
-- Fast and flexible; inexpensive.
-- Satisfies social needs and builds relationships and teamwork.
-- Gives management **feedback** on employee feelings and the behaviour of managers.
-- Can spread **positive information** quickly.
-- Supplements formal channels; democratic.
+1. **Single strand chain (एकेरी साखळी)**
+   - News passes in a line: A → B → C → D. Each person tells only one other.
+   - It is slow, and the message gets distorted (विकृत) at each link.
+   - *Example:* an assistant says the manager is leaving; by the fourth person the story is that the whole department is closing.
+2. **Gossip chain (एक व्यक्ती सर्वांना सांगते)**
+   - One person actively seeks out and tells everyone: A → B, C, D, E.
+   - The others do not pass it on. Common for interesting but non-job news.
+   - *Example:* one employee personally tells the whole floor that a colleague is getting married.
+3. **Probability chain (योगायोगाने पसरणारी साखळी)**
+   - News is passed at random (यादृच्छिक) to whoever one meets. It spreads by the law of probability and does not reach everyone.
+   - *Example:* someone mentions the new canteen menu to whoever is in the lift.
+4. **Cluster chain (निवडक गटांतून पसरणारी साखळी)**
+   - The most common pattern. A person tells a few trusted people; some of them tell their own small group, and so on.
+   - Only a few in each cluster act as "liaison individuals" (दुवा व्यक्ती).
+   - *Example:* a manager hints at the bonus to two team leaders; each tells close colleagues, and within hours most of the office knows.
 
-### Demerits
-- **Rumours** and distortion; difficult to control.
-- **No accountability**; may **leak confidential information**.
-- May damage reputation and waste working time.
-- Too many unofficial versions of a policy may undermine the formal system.
+### Merits and demerits
+
+| Merits (फायदे) | Demerits (तोटे) |
+|---|---|
+| Fast, flexible and inexpensive | Rumours (अफवा) and distortion |
+| Meets social needs, builds teamwork | No accountability (जबाबदारी नाही) |
+| Gives management feedback on morale | May leak confidential information |
+| Spreads positive news quickly | Wastes working time, harms reputation |
+
+*Table: Two sides of the grapevine*
 
 ### Managing the grapevine
-- Keep formal channels open and timely, so that people do not depend on rumours.
-- Identify the opinion leaders.
-- Counter false rumours promptly with facts.
-- Use the grapevine to sense employee morale.
+- Keep formal channels open and timely, so people do not depend on rumours.
+- Identify opinion leaders (मत घडवणारे लोक) and give them correct facts.
+- Counter false rumours quickly with official facts.
+- Use the grapevine to sense employee morale (मनोबल).
+
+> **Example:** In November 2016, after demonetisation, a rumour spread on WhatsApp that the new ₹2,000 note carried a "GPS nano-chip". The RBI and the government had to deny it publicly. It shows how a probability-type chain spreads false news and why a fast official reply matters.
 
 ### Conclusion
-The grapevine cannot be eliminated. Wise managers **listen to it, feed it with accurate information and use it** to supplement formal communication.
+The grapevine cannot be removed from any organisation. Wise managers listen to it, feed it with accurate information and use it alongside formal channels. Then informal talk becomes a strength (बलस्थान) rather than a source of rumours.
+
+> **मराठीत समजून घ्या:** अनौपचारिक संवाद म्हणजे कार्यालयातील अधिकृत मार्ग सोडून, मैत्री आणि ओळखीतून होणारे बोलणे – चहाच्या टपरीवरच्या गप्पा. याला "ग्रेपवाइन" म्हणतात. कीथ डेव्हिस यांनी चार साखळ्या सांगितल्या: एकेरी (एकाकडून दुसऱ्याला ओळीने), गॉसिप (एकच माणूस सगळ्यांना सांगतो), योगायोगाची (भेटेल त्याला सांगणे) आणि क्लस्टर (विश्वासाच्या छोट्या गटांतून – सर्वात सामान्य).
+> फायदा: बातमी वेगाने पसरते आणि लोकांचे मन कळते. तोटा: अफवा, गुप्त माहिती बाहेर जाणे. म्हणून व्यवस्थापनाने अधिकृत माहिती वेळेवर द्यावी.
+> साधे उदाहरण: गावात "उद्या बँक बंद राहणार" ही बातमी चावडीवरून घराघरात पोहोचते; बँक मॅनेजरने फलक लावून खरी माहिती दिली की अफवा थांबते.
+> **परीक्षेत लिहिताना:** (1) व्याख्या आणि Keith Davis चे नाव लिहा. (2) चार साखळ्या आकृतीसह, प्रत्येकी एक उदाहरण देऊन लिहा. (3) फायदे-तोटे तक्ता आणि ग्रेपवाइन कसे हाताळावे हे लिहून निष्कर्ष द्या.
 
 *Source: Block 1, Unit 4 – Forms of Communication at Workplace (4.3 Informal Communication; types of grapevine)*
 
@@ -179,90 +219,65 @@ The grapevine cannot be eliminated. Wise managers **listen to it, feed it with a
 
 ## Q4. Outline the different components of 'Reading' as one of the language skills. Explain with the help of examples, different types of Reading Skills.
 
-### Reading as a language skill
-There are four main language skills: **listening, speaking, reading and writing**. Reading is the third skill. It is a **receptive skill** in which we look at written symbols (text), convert them into words, form the words into sentences, and derive meaning. Reading can be **loud or silent**.
+### Introduction
+There are four language skills: listening, speaking, reading and writing. **Reading (वाचन) is a receptive skill (ग्रहण करण्याचे कौशल्य): we look at written symbols, turn them into words and sentences, and draw meaning from them.** Reading can be loud or silent. In business, correctly reading reports, contracts, circulars and e-mails is essential.
 
 ### Components of reading (IGNOU)
-1. **Word recognition.**
-   - Identifying written words and linking them to their sounds and meanings.
-   - We do not always recognise every word. With messy handwriting we may still grasp the **gist** from the words we can identify.
-2. **Comprehension.**
-   - Understanding the meaning of what is read.
-   - Sometimes we recognise every word but miss the meaning; sometimes we understand the text even though a new word is unfamiliar, by using **context**.
-3. **Fluency.**
-   - Reading smoothly, accurately and at a good pace without stopping at every word.
-   - It comes only with **continuous practice**, and it directly supports comprehension.
 
-**Importance of reading.**
-- It helps us learn and discover new things.
-- It enriches vocabulary.
-- It gives access to information across the globe.
-- It develops empathy.
+```mermaid
+flowchart LR
+    A["Word recognition (शब्द ओळखणे)"] --> B["Comprehension (अर्थ समजणे)"]
+    B --> C["Fluency (सहज, अस्खलित वाचन)"]
+    C -->|"Practice"| A
+```
+*Figure: The three components of reading support each other (draw this as a simple box diagram in the exam)*
 
-In business, reading and correctly interpreting reports, policies, contracts, circulars and e-mails is essential.
+1. **Word recognition (शब्द ओळखणे)** – Identifying written words and linking them to sounds and meanings. Even with messy handwriting we may grasp the gist (मुख्य आशय) from the words we can read.
+2. **Comprehension (आकलन)** – Understanding the meaning. Sometimes we know every word but miss the meaning; sometimes we guess a new word from context (संदर्भ).
+3. **Fluency (अस्खलितपणा)** – Reading smoothly, accurately and at a good pace. It comes only with continuous practice and directly helps comprehension.
 
-### Two prominent reading skills
-IGNOU states that effective reading requires two prominent skills: **(A) reading speed** and **(B) comprehension**.
+Reading helps us learn new things, enriches vocabulary (शब्दसंग्रह), gives access to global information and develops empathy.
 
-#### A. Reading speed – types of reading
-Reading speed is the amount of text one can read in a single session. Based on speed and purpose, there are four types:
-1. **Scanning.**
-   - Reading quickly to **locate specific information**, ignoring the rest. The reader has a question in mind.
-   - *Examples:*
-     - looking for a train's departure time in a timetable;
-     - finding a client's name in a list;
-     - checking the net-profit figure in an annual report;
-     - finding a clause number in a contract.
-   - It needs focus.
-2. **Skimming.**
-   - Reading quickly to get the **general idea or overview**.
-   - The reader looks at headings, bold and italic text, bullet points, first sentences, names, dates and new terms.
-   - Used to **preview** (before reading), **review** (after reading), or decide whether a document is worth reading.
-   - *Examples:*
-     - glancing through a newspaper's headlines;
-     - previewing a 60-page project report before a meeting;
-     - deciding which research papers to read.
-3. **Careful (intensive) reading.**
-   - Slow reading at about **50–350 words per minute**.
-   - Needed for **proofreading, reviewing, problem-solving and memorising**.
-   - *Examples:*
-     - reading a loan agreement before signing;
-     - checking a tender document;
-     - studying for an exam;
-     - proofreading a press release.
-4. **Rapid reading.**
-   - Fast reading at about **300–600 words per minute**, when the text need not be memorised and there is no pressure.
-   - *Examples:* reading a magazine article, an internal newsletter, or a novel.
+### Types of reading skills
+IGNOU says effective reading needs two skills: (A) reading speed and (B) comprehension.
 
-#### B. Comprehension
-Reading comprehension is the **capacity to understand what one reads**. IGNOU lists five sub-skills:
-1. **Fluency.** Reading smoothly and interpreting new words quickly.
-2. **Expanding vocabulary.** Knowing word meanings and usage. Methods include:
-   - learning word origins;
-   - linking words with synonyms;
-   - vocabulary quizzes;
-   - using a dictionary;
-   - learning words in context;
-   - reading daily.
-3. **Decoding.** Recognising words one has heard but never seen written, by linking letters and sounds.
-4. **Inference.** Drawing conclusions not stated explicitly. *Example:* from an article on microplastics in rivers, the reader infers that we should recycle plastic.
-5. **Retention.** Remembering what is read. It is improved by summarising and recalling.
+#### A. Reading speed – four types of reading
 
-### Business examples
-- A **credit analyst skims** a company's annual report for the big picture, **scans** for key ratios, and then **reads carefully** the notes on contingent liabilities.
-- A **manager** rapidly reads routine circulars but carefully reads a legal notice.
+| Type | Purpose | Speed | Business example |
+|---|---|---|---|
+| Scanning (विशिष्ट माहिती शोधणे) | Find one fact | Very fast | Net profit figure in an annual report; a clause number in a contract |
+| Skimming (वरवर नजर टाकून सार घेणे) | Get the overall idea | Fast | Previewing a 60-page project report before a meeting |
+| Careful / intensive reading (बारकाईने वाचन) | Proofread, solve, memorise | About 50–350 words per minute | Reading a loan agreement before signing; checking a tender |
+| Rapid reading (जलद वाचन) | Read without memorising | About 300–600 words per minute | Internal newsletter, magazine article |
+
+*Table: Four types of reading by speed and purpose*
+
+- **Scanning** – The reader has a question in mind and ignores the rest, e.g., a train's departure time in a timetable. It needs focus.
+- **Skimming** – The reader looks at headings, bold text, bullet points, first sentences and dates. It is used to preview, to review, or to decide whether a document is worth reading.
+- **Careful reading** – Slow and thorough; needed for proofreading (मुद्रितशोधन), problem-solving and studying for an exam.
+- **Rapid reading** – Fast reading when there is no pressure to remember, e.g., a novel.
+
+#### B. Comprehension – five sub-skills
+1. **Fluency** – reading smoothly and interpreting new words quickly.
+2. **Expanding vocabulary** – word origins, synonyms (समानार्थी शब्द), quizzes, a dictionary, learning words in context, daily reading.
+3. **Decoding (अक्षर-ध्वनी जोडून शब्द उलगडणे)** – recognising words heard but never seen written.
+4. **Inference (अनुमान)** – drawing conclusions not stated, e.g., from an article on microplastics in rivers, the reader infers that we should recycle plastic.
+5. **Retention (लक्षात ठेवणे)** – remembering what is read, helped by summarising and recalling.
+
+> **Example:** A credit analyst skims a company's annual report for the big picture, scans it for key ratios, and then reads the notes on contingent liabilities (संभाव्य देणी) carefully. **Data point:** ASER 2022 found that only about 43% of Class V children in rural India could read a Class II level text (ASER Centre, 2023) – a reminder that reading skill cannot be taken for granted.
 
 ### Improving reading skills
-- Set a purpose before reading.
-- Preview headings first.
-- Avoid sub-vocalisation and re-reading.
-- Read in phrases.
-- Expand vocabulary.
-- Practise summarising.
-- Read regularly.
+- Set a purpose before reading; preview headings first.
+- Avoid sub-vocalisation (मनात शब्द उच्चारणे) and re-reading; read in phrases.
+- Expand vocabulary, practise summarising and read regularly.
 
 ### Conclusion
-Good readers **adjust their speed to their purpose**: scanning, skimming, careful or rapid reading. They support it with strong **comprehension skills**. Together these let managers handle the heavy volume of written information efficiently and accurately.
+Good readers adjust their speed to their purpose – scanning, skimming, careful or rapid reading – and support it with strong comprehension. Together these help managers handle the heavy flow of written information quickly and accurately.
+
+> **मराठीत समजून घ्या:** वाचन म्हणजे लिहिलेली अक्षरे पाहून त्यांचा अर्थ समजून घेणे. त्याचे तीन घटक: शब्द ओळखणे, अर्थ समजणे आणि सहज वाचन (सरावाने येते).
+> वाचनाचे चार प्रकार: स्कॅनिंग (फक्त हवी ती माहिती शोधणे, उदा. वेळापत्रकात गाडीची वेळ), स्किमिंग (वरवर नजर टाकून सार घेणे, उदा. वर्तमानपत्राचे मथळे), बारकाईने वाचन (करारपत्र सही करण्यापूर्वी) आणि जलद वाचन (मासिक). आकलनासाठी शब्दसंग्रह, अनुमान आणि लक्षात ठेवणे ही कौशल्ये लागतात.
+> साधे उदाहरण: बँकेत कर्जाचा करार हातात आला की आधी स्किम करून काय आहे ते पाहा, व्याजदर स्कॅन करून शोधा आणि अटी बारकाईने वाचा.
+> **परीक्षेत लिहिताना:** (1) तीन घटक आकृतीसह लिहा. (2) चार प्रकारांचा तक्ता वेग (words per minute) आणि उदाहरणासह द्या. (3) आकलनाची पाच उप-कौशल्ये आणि सुधारण्याचे उपाय लिहून निष्कर्ष द्या.
 
 *Source: Block 2, Unit 5 – Listening and Reading Skills (5.9 Reading; 5.10 Reading Skills; 5.11 Expanding Vocabulary)*
 
@@ -270,88 +285,56 @@ Good readers **adjust their speed to their purpose**: scanning, skimming, carefu
 
 ## Q5. "The growth of every organization is driven by the ability of management to make effective decisions." Elaborate upon the statement and discuss the role of group communication in effective decision-making.
 
-### Introduction: decision-making and communication
-"Every organisation's growth is driven by the ability of management to make effective decisions." Decisions on products, investments, pricing, people and strategy determine whether an organisation grows, stagnates or fails. IGNOU adds that **the quality of decisions depends largely on the efficacy of communication within the organisation**. Many important decisions are taken in **meetings and small groups** (boards, committees, project teams), so **group communication** is central.
+### Introduction
+Decisions (निर्णय) on products, investments, pricing, people and strategy decide whether a firm grows, stands still or fails. IGNOU adds that **the quality of decisions depends largely on how well people communicate inside the organisation.** Many key decisions are taken in meetings and small groups – boards, committees, project teams – so group communication (गट संवाद) is central.
 
-**Why groups?** Small groups (three or more members working towards a common goal) pool knowledge, skills and perspectives. They also satisfy members' **instrumental, interpersonal and identity needs**. Decisions made by groups enjoy greater **acceptance and commitment**.
+### Elaborating the statement
+- **Growth follows choices** – entering a new market, launching a product or buying a plant are all decisions.
+- **Good decisions need good information** – facts must flow up, down and across the organisation.
+- **Why groups?** Small groups (three or more members with a common goal) pool knowledge, skills and views. They meet members' instrumental (कामाशी संबंधित), interpersonal and identity needs.
+- **Acceptance (स्वीकार)** – decisions made together win more commitment (बांधिलकी), so they are carried out better.
 
 ### Role of group communication in effective decision-making
-1. **Information sharing:** members contribute facts, data and experience that no single manager has.
-2. **Generation of alternatives:** brainstorming produces more and better options.
-3. **Critical evaluation:** open debate exposes weaknesses and risks. Constructive conflict improves decisions.
-4. **Building consensus and commitment:** participation gives members ownership of the decision, which eases implementation.
-5. **Co-ordination:** communication aligns departments on what is to be done, by whom and when.
-6. **Avoiding groupthink:** encouraging dissent and vigilant analysis (Janis) prevents hasty consensus.
-7. **Feedback and review:** groups monitor results and revise decisions.
+1. **Information sharing** – members bring facts and experience that no single manager has.
+2. **More alternatives (पर्याय)** – brainstorming produces more and better options.
+3. **Critical evaluation (चिकित्सक मूल्यमापन)** – open debate exposes risks; constructive conflict improves decisions.
+4. **Consensus and commitment (सर्वसंमती)** – participation gives members ownership of the decision.
+5. **Co-ordination (समन्वय)** – departments agree on what is to be done, by whom and when.
+6. **Avoiding groupthink (गटाच्या दबावाखाली विचार न करता होकार देणे)** – encouraging dissent (मतभेद) and vigilant analysis prevents hasty agreement.
+7. **Feedback and review** – groups monitor results and revise decisions.
 
-The **functional theory** explains how this works.
+### Functional theory of group communication
+The **functional theory (कार्यात्मक सिद्धांत)** of Dennis Gouran and Randy Hirokawa (1983) explains how and why communication affects the quality of group decisions. It draws on three ideas:
+1. **John Dewey's reflective thinking (1910)** – recognise the difficulty, define it, propose solutions, reason out implications, test and accept or reject.
+2. **Robert Bales' Interaction Process Analysis** – 12 categories, 6 task and 6 socio-emotional (भावनिक-सामाजिक); a balance between them is needed. Bales later developed SYMLOG.
+3. **Irving Janis' vigilant decision-making (सावध निर्णय)** – avoid pressure for consensus; study alternatives, risks and information without bias, and keep contingency plans (पर्यायी योजना).
 
-### Functional theory of (group) communication
-**Meaning.** The **functional theory of group communication** is a set of claims explaining **how and why communication affects the quality of decisions made by a group**, and how group communication should be structured to make better decisions. It was proposed by **Dennis Gouran and Randy Hirokawa (1983)**. It focuses on **small groups** (three or more people with a common goal), such as committees, project teams and boards.
+```mermaid
+flowchart LR
+    A["1. Understand the problem"] --> B["2. Set criteria (निकष)"]
+    B --> C["3. Generate alternatives"]
+    C --> D["4. Evaluate each against criteria"]
+    D --> E["5. Choose the best"]
+    E -->|"Review and revise"| A
+```
+*Figure: Five functional requisites for a sound group decision (draw this as a simple box diagram in the exam)*
 
-### Three influences on the theory
-1. **John Dewey's reflective thinking ("How We Think", 1910).** Steps in problem-solving:
-   - recognise the difficulty;
-   - define where and what the problem is;
-   - propose possible solutions;
-   - reason out their implications;
-   - accept or reject a solution by testing or observation.
-2. **Robert Bales' Interaction Process Analysis (IPA).**
-   - Groups must handle four functional problems: **adaptation, instrumental control, expression and integration**.
-   - The first two are **task concerns**; the last two are **socio-emotional concerns**.
-   - IPA has 12 categories, 6 task and 6 socio-emotional. A **balance** between them is needed for good decisions.
-   - Bales later developed **SYMLOG**, a three-dimensional model of interpersonal personality in groups.
-3. **Irving Janis' vigilant decision-making.**
-   - Groups fail because of **pressure for consensus** (groupthink).
-   - A vigilant group should:
-     - analyse alternatives and objectives;
-     - examine the risks and benefits of each;
-     - search for relevant information;
-     - process it without bias;
-     - reassess the alternatives;
-     - plan implementation with **contingency plans**.
+**Roles of communication in the group**
+- **Promotive (उपयुक्त)** – helps the group meet the five requisites.
+- **Disruptive (अडथळा आणणारा)** – digressions, personal attacks, premature closure.
+- **Counteractive (परत मार्गावर आणणारा)** – neutralises disruption, e.g., "Let's get back to the criteria we agreed."
 
-### Five functional requisites (practices) for effective group decisions
-1. **Understand the problem:** identify the type of question (fact, conjecture, value or policy) and the kind of solution required.
-2. **Establish criteria** that an effective solution must meet.
-3. **Generate a wide range of alternatives.**
-4. **Critically evaluate each alternative** against the criteria. This requires skills, knowledge and objectivity.
-5. **Choose the alternative** that best satisfies the criteria.
+**Revision of the theory** – Gouran and Hirokawa later added three constraints: affiliative (नाती जपण्याचा अतिरेक), cognitive (माहिती व वेळेची अडचण) and egocentric (स्वार्थी हेतू). They also added practices such as setting ground rules and reviewing the decision process.
 
-### Roles of communication in the group
-- **Positive (promotive):** helps the group fulfil the functional requirements.
-- **Disruptive:** creates roadblocks: digressions, personal attacks, premature closure.
-- **Counteractive:** neutralises a disruptive act and brings the group back on track. *Example:* "Let's get back to the criteria we agreed."
+> **Example:** India's Monetary Policy Committee (MPC) has six members – three from the RBI and three external – and fixes the repo rate by majority vote; the Governor has a casting vote (RBI Act, 1934, as amended in 2016). Members' minutes are published, so open debate and dissent are built into the process. By contrast, Janis used the US Bay of Pigs invasion (1961) as a classic case of groupthink.
 
-### Revision of the theory
-Critics pointed to its neglect of sub-groups and outside interaction, its fixed conditions, and the difficulty of judging decision quality. Gouran and Hirokawa therefore added three **constraints** that hinder decisions:
-- **affiliative:** too much concern for relationships;
-- **cognitive:** information-processing difficulties, time pressure;
-- **egocentric:** personal motives dominate group goals.
+### Conclusion
+Organisations grow on the strength of their decisions, and decisions are only as good as the communication behind them. Structured group communication – clear criteria, many alternatives, honest evaluation and counteractive leadership – gives better and more accepted decisions. The risk of groupthink must be managed by welcoming dissent.
 
-They also added practices:
-- identify resources and barriers;
-- specify task steps;
-- establish interpersonal ground rules;
-- overcome the three constraints;
-- review and revise the decision process.
-
-### Role in effective decision-making
-- It gives groups a **structured, rational procedure**, which reduces haphazard discussion.
-- It ensures **thorough analysis** of the problem and criteria before solutions are chosen.
-- It encourages **many alternatives** and **critical evaluation**, which guards against groupthink.
-- It balances **task and relationship** needs, which maintains cohesion and commitment.
-- It provides a **diagnostic tool**: when decisions fail, leaders check which functional requisite was missed.
-- **Counteractive communication** by the chair keeps meetings productive.
-
-**Example.** A bank's credit committee considering a large loan follows these steps:
-1. defines the issue (creditworthiness and pricing);
-2. sets criteria (debt-service coverage ratio ≥ 1.5, adequate collateral);
-3. lists alternatives (approve, approve with conditions, reject);
-4. evaluates each against the criteria; a member counteracts pressure to approve quickly by asking for the cash-flow analysis;
-5. chooses to approve with additional security.
-
-The decision is sound and defensible.
+> **मराठीत समजून घ्या:** कंपनी किती वाढेल हे व्यवस्थापन किती चांगले निर्णय घेते यावर ठरते, आणि चांगला निर्णय चांगल्या संवादावर अवलंबून असतो. गटात चर्चा केल्यावर जास्त माहिती, जास्त पर्याय आणि चुका दाखवणारी टीका मिळते, आणि सगळ्यांनी मिळून घेतलेला निर्णय सगळे मनापासून राबवतात.
+> गौरन-हिरोकावा यांचा कार्यात्मक सिद्धांत पाच पायऱ्या सांगतो: समस्या समजणे, निकष ठरवणे, पर्याय शोधणे, प्रत्येक पर्याय निकषावर तपासणे आणि सर्वोत्तम निवडणे. चर्चा भरकटली तर कोणीतरी ती पुन्हा मार्गावर आणतो (counteractive). सगळे फक्त "हो ला हो" म्हणू लागले तर तो groupthink – धोका.
+> साधे उदाहरण: घरात नवी गाडी घ्यायची असेल तर आधी बजेट व गरज (निकष) ठरवतात, तीन-चार गाड्या (पर्याय) पाहतात, आणि सगळे मिळून निवडतात.
+> **परीक्षेत लिहिताना:** (1) विधानाचे स्पष्टीकरण आणि गट संवादाची सात भूमिका लिहा. (2) Gouran-Hirokawa, Dewey, Bales, Janis ही नावे आणि पाच पायऱ्यांची आकृती द्या. (3) RBI MPC उदाहरण आणि groupthink चा धोका सांगून निष्कर्ष लिहा.
 
 *Source: Block 2, Unit 7 – Communication in Meetings (7.10 Effective decision-making in group communication; 7.8)*
 
@@ -360,58 +343,33 @@ The decision is sound and defensible.
 ## Q6. Write short notes on the following:
 
 ### (a) Short Business Correspondence
+**Short business correspondence (लहान व्यावसायिक पत्रव्यवहार) means the brief, routine written messages exchanged in business.** It is covered in IGNOU Unit 10.
 
-**Short business correspondence** refers to the **brief, routine written messages** exchanged in business. It is covered in IGNOU Unit 10.
+```mermaid
+flowchart TD
+    A["Short business correspondence"] --> B["Business letters (व्यावसायिक पत्रे)"]
+    A --> C["Personalised letters - thanks, condolence"]
+    A --> D["Memo (अंतर्गत टिपण)"]
+    A --> E["Circulars and notices (परिपत्रक व सूचना)"]
+    A --> F["E-mail"]
+```
+*Figure: Main forms of short correspondence (draw this as a simple box diagram in the exam)*
 
-**Types**
-- **Business letters:**
-  - enquiry, order, acceptance and refusal letters;
-  - collection letters;
-  - application (cover) letters;
-  - complaint and adjustment letters.
-- **Personalised stand letters:** thanks, congratulations, condolence, greetings.
-- **Memorandum:** an internal reminder or announcement, with Date, To, Cc, From and Subject.
-- **Circulars and notices.**
-- **E-mail:** the most common tool today.
+- **Business letters** – enquiry, order, refusal, collection (वसुली), application and complaint letters.
+- **Purposes** – maintain relationships, build goodwill (सद्भावना), save time and improve customer satisfaction.
+- **Essentials** – correct language, clear purpose, concise style ("every word must earn its place"), awareness of company policy, the 7 C's and the "you" attitude (वाचकाला केंद्रस्थानी ठेवणे).
+- **Layout** – letterhead, date, reference number, inside address, salutation (संबोधन), subject line, body, complimentary close, signature, enclosures and cc.
 
-By direction, correspondence may be **internal, external, sales, personalised, circular or routine**.
+> **Example:** A polite but firm collection letter from a dealer ("Our records show ₹45,000 outstanding since 30 June; kindly remit by 15 August") recovers dues while keeping the customer. *(Illustrative.)*
 
-**Purposes**
-- Maintain relationships.
-- Build goodwill.
-- Reduce employee turnover.
-- Raise productivity through clear information.
-- Improve customer satisfaction and retention.
+**Takeaway:** Short correspondence is the daily voice of a firm; clear letters, memos and e-mails save time and build its image (प्रतिमा).
 
-**Essentials of a good business letter**
-- Knowledge of language, and correct punctuation.
-- A clear **purpose and intent**.
-- A concise style: "every word must earn its place"; throw out surplus "parasite" words.
-- Authenticity.
-- Awareness of company policies, because a letter represents the organisation's **image and goodwill**.
-- The **7 C's** and the "you" attitude.
-
-**Layout of a business letter**
-- Heading or letterhead.
-- Date.
-- Reference number.
-- Inside address.
-- Salutation.
-- Subject line.
-- Body.
-- Complimentary close.
-- Signature.
-- Enclosures and cc.
-
-**Importance**
-- Short correspondence is the **daily mouthpiece** of an organisation. Well-drafted letters, memos and e-mails save time, avoid misunderstanding, serve as records, and project professionalism.
-- *Example:* a polite but firm collection letter recovers dues while retaining the customer.
-
-*Source: Block 3, Unit 10 – Short Business Correspondence (10.2–10.10)*
+> **मराठीत समजून घ्या:** लहान व्यावसायिक पत्रव्यवहार म्हणजे रोजची छोटी पत्रे – चौकशी, ऑर्डर, तक्रार, वसुली पत्र, मेमो, परिपत्रक आणि ई-मेल. ही पत्रे कंपनीचा चेहरा असतात, म्हणून ती स्पष्ट, थोडक्यात आणि वाचकाचा विचार करून लिहावीत.
+> साधे उदाहरण: किराणा दुकानदार घाऊक व्यापाऱ्याला माल मागवण्यासाठी लिहिलेले छोटे, नेमके पत्र – काय, किती, कधी हवे ते स्पष्ट.
+> **परीक्षेत लिहिताना:** (1) व्याख्या आणि प्रकारांची आकृती द्या. (2) उद्देश, आवश्यक गुण (7 C's) आणि पत्राची मांडणी क्रमाने लिहा. (3) एक छोटे उदाहरण देऊन एक-ओळीचा निष्कर्ष लिहा.
 
 ### (b) Foreign words and phrases
-
-Business and legal correspondence often uses **foreign (mostly Latin and French) words and phrases**. A business communicator must understand them in order to read and write correctly. IGNOU lists 36 such expressions; important ones:
+Business and legal writing often uses **foreign words and phrases (परकीय शब्द व वाक्प्रचार)**, mostly Latin and French. A business writer must understand them to read and write correctly. IGNOU lists 36 such expressions; important ones:
 
 | Phrase | Meaning | Usage |
 |---|---|---|
@@ -441,90 +399,82 @@ Business and legal correspondence often uses **foreign (mostly Latin and French)
 | vide | refer to | *vide* our letter dated… |
 | vis-à-vis | in relation to | sales *vis-à-vis* last year |
 
-Others in the list:
-- errata (list of errors);
-- en route (on the way);
-- impasse (deadlock);
-- in toto (entirely);
-- *ipso facto* (by that very fact; IGNOU glosses it as "virtually");
-- laissez faire (non-interference);
-- nouveau riche;
-- par excellence;
-- versus.
+*Table: Common foreign phrases in business writing*
 
-**Guidelines.** Use such phrases **sparingly and correctly**, mainly in legal or formal contexts. Prefer plain English when the reader may not understand them. Italicise them where the style requires.
+Others in the list: errata (list of errors), en route (on the way), impasse (deadlock), in toto (entirely), *ipso facto* (by that very fact; IGNOU glosses it as "virtually"), laissez faire (non-interference), nouveau riche, par excellence, versus.
 
-*Source: Block 3, Unit 10 – Short Business Correspondence (10.5 Foreign Words and Phrases)*
+**Guidelines.** Use such phrases sparingly and correctly, mainly in legal or formal contexts (औपचारिक संदर्भ). Prefer plain English when the reader may not understand them, and italicise them where the style requires.
+
+> **Example:** In *Ashbury Railway Carriage v. Riche* (1875), the House of Lords held a contract outside the company's objects clause to be *ultra vires* and void – the phrase still appears in company-law discussions in India.
+
+**Takeaway:** Knowing these phrases helps a manager read legal notices and board papers correctly, but plain English remains the safer choice.
+
+> **मराठीत समजून घ्या:** व्यवसायात आणि कायदेशीर कागदपत्रांत लॅटिन व फ्रेंच शब्द नेहमी येतात – जसे bona fide (खरा, प्रामाणिक), pro rata (प्रमाणात), sine die (अनिश्चित काळासाठी), ultra vires (अधिकाराबाहेर), sub judice (न्यायालयात प्रलंबित). यांचा अर्थ माहीत असला तर नोटीस, करार नीट समजतात; पण वाचकाला कळणार नसेल तर साधे इंग्रजी वापरावे.
+> साधे उदाहरण: सोसायटीची सभा "sine die" तहकूब झाली म्हणजे पुढची तारीख ठरलेली नाही.
+> **परीक्षेत लिहिताना:** (1) प्रस्तावना एक-दोन ओळींत लिहा. (2) किमान 12–15 शब्दांचा तक्ता अर्थ व वापरासह द्या. (3) वापराचे नियम (कमी व अचूक वापर) लिहून संपवा.
+
+*Source: Block 3, Unit 10 – Short Business Correspondence (10.2–10.10; 10.5 Foreign Words and Phrases)*
 
 ---
 
 ## Q7. List and explain the components of letter-text combination form of reports.
 
-### Organisation of reports
-IGNOU explains three ways of organising a report:
-1. **Letter form:** for short reports. Title, date, address, salutation, body (introduction, findings, recommendations), complimentary close and signature.
-2. **Memorandum form:** the simplest. Date, To, From, Subject, then the report content. Large firms use printed forms.
-3. **Letter-text combination form:** used for **long, formal reports**, often submitted in book form. It has **three major parts**:
-   - introductory parts;
-   - the body;
-   - addenda.
+### Introduction
+**A report (अहवाल) is an organised statement of facts, findings and recommendations prepared for a decision-maker.** IGNOU explains three ways of organising a report:
+1. **Letter form** – for short reports: title, date, address, salutation, body, complimentary close and signature.
+2. **Memorandum form (टिपण स्वरूप)** – the simplest: Date, To, From, Subject, then the content.
+3. **Letter-text combination form (पत्र-मजकूर संयुक्त स्वरूप)** – for long, formal reports, often submitted in book form. It has three major parts – introductory parts, the body and addenda. Not every report contains all components.
 
-   Not every report contains all the components.
-
-### Components of the letter-text combination form
-
-| I. Introductory parts | II. Body of the report | III. Addenda |
-|---|---|---|
-| Letter of transmittal / presentation | Introduction | List of references |
-| Title page | Discussion / description | Bibliography |
-| Table of contents | Conclusions | Glossary |
-| List of illustrations | Recommendations | Appendices |
-| Abstract and/or summary | | Index |
+```mermaid
+flowchart TD
+    R["Letter-text combination report"] --> I["Introductory parts (प्रारंभिक भाग)"]
+    R --> B["Body (मुख्य भाग)"]
+    R --> A["Addenda (पुरवणी भाग)"]
+    I --> I1["Transmittal letter, title page, contents, illustrations, summary"]
+    B --> B1["Introduction, discussion, conclusions, recommendations"]
+    A --> A1["References, bibliography, glossary, appendices, index"]
+```
+*Figure: The three parts of a long formal report (draw this as a simple box diagram in the exam)*
 
 ### I. Introductory (preliminary) parts
-1. **Letter of transmittal.**
-   - A formal covering letter transmitting the report from writer to reader.
-   - It provides a **permanent record of transfer**, the **date of submission**, the **name and position of the writer**, and **when and by whom the report was authorised**.
-   - A **letter of presentation** contains the same plus the **purpose and scope**, the **sources of information**, and **special features** of the report.
-2. **Title page.** The title of the report, the person(s) to whom it is submitted, the date of submission, and the name(s) of the writer(s).
-3. **Table of contents.** Chapter or section titles with page numbers, to help readers locate content.
-4. **List of illustrations.** Numbers and titles of the tables, charts and figures.
-5. **Abstract / summary (synopsis).** A brief statement of the nature, findings and recommendations of the report, for quick reference by busy executives. There is no fixed length.
+1. **Letter of transmittal (अहवाल पाठवण्याचे पत्र)** – a formal covering letter from writer to reader. It records the transfer, the date of submission, the writer's name and position, and who authorised the report. A **letter of presentation** also gives the purpose and scope (व्याप्ती), the sources of information and special features.
+2. **Title page** – title, the person to whom it is submitted, date and writer's name.
+3. **Table of contents (अनुक्रमणिका)** – section titles with page numbers.
+4. **List of illustrations** – numbers and titles of tables, charts and figures.
+5. **Abstract / summary (सारांश)** – a brief statement of the nature, findings and recommendations, for busy executives. There is no fixed length.
 
 ### II. Body of the report
-1. **Introduction.**
-   - Authorisation for the report.
-   - Theoretical and technical background.
-   - **Scope** of the study and its **limitations**.
-   - **Methods of data collection**: primary and secondary sources.
-   - Definitions of special terms.
-2. **Discussion / description (findings).** The main part. It presents all aspects of the issue logically under headings and sub-headings, with data, charts, graphs, statistical tables and excerpts from other reports.
-3. **Conclusions.** Definite inferences drawn from the findings; the crux of the report.
-4. **Recommendations.** Suggested courses of action. These are of key importance because they guide management's future decisions.
+1. **Introduction** – authorisation, background, scope and limitations (मर्यादा), methods of data collection (primary and secondary), definitions of special terms.
+2. **Discussion / findings (निष्कर्षापर्यंत नेणारी माहिती)** – the main part, set out logically under headings with data, charts and tables.
+3. **Conclusions (निष्कर्ष)** – definite inferences drawn from the findings; the crux of the report.
+4. **Recommendations (शिफारशी)** – suggested courses of action that guide management's decisions.
 
 ### III. Addenda (supplementary parts)
-1. **List of references:** works cited, as footnotes or a consolidated list at the end.
-2. **Bibliography:** all works reviewed by the writer.
-3. **Glossary:** meanings of technical and financial terms; may be skipped for expert readers.
-4. **Appendices:** detailed statistical data, questionnaires, charts and diagrams kept out of the body so that the flow is not interrupted.
-5. **Index:** for lengthy reports.
+1. **List of references (संदर्भ सूची)** – works cited, as footnotes or a list at the end.
+2. **Bibliography (ग्रंथसूची)** – all works the writer reviewed.
+3. **Glossary (पारिभाषिक शब्दसूची)** – meanings of technical terms; may be skipped for expert readers.
+4. **Appendices (परिशिष्टे)** – detailed data, questionnaires and charts kept out of the body so the flow is not broken.
+5. **Index** – for lengthy reports.
 
-**Signature.** The report must be **dated and signed** by the person(s) responsible. Signing fixes accountability for its authenticity.
+**Signature.** The report must be dated and signed by the person responsible; this fixes accountability for its authenticity (सत्यता).
 
-### Example
-A marketing head reports to the managing director on falling market share against a competitor. The report includes:
-- a letter of transmittal;
-- a title page;
-- contents;
-- an executive summary;
-- an introduction (scope: four metro cities; data from a dealer survey);
-- findings (price, after-sales service, features);
-- conclusions;
-- recommendations (price revision, service network expansion);
-- appendices (the questionnaire and survey tables).
+| Part | Who reads it most | Why |
+|---|---|---|
+| Summary and recommendations | Top management | Quick decision |
+| Discussion and findings | Specialists | Check the evidence |
+| Appendices | Analysts, auditors | Verify the data |
+
+*Table: Each part serves a different reader*
+
+> **Example:** The Kotak Committee on Corporate Governance submitted its report to SEBI in October 2017. Like most committee reports, it opens with a covering letter to the SEBI Chairman, then an executive summary, chapters of analysis and recommendations, and annexures – a classic letter-text combination form.
 
 ### Conclusion
-The letter-text combination form gives long reports a **logical, reader-friendly structure**. Busy readers can read the summary and recommendations, while specialists find the detailed evidence in the body and addenda.
+The letter-text combination form gives long reports a logical, reader-friendly structure. Busy readers can go straight to the summary and recommendations, while specialists find the detailed evidence in the body and addenda. That is why government committees and companies use it for major reports.
+
+> **मराठीत समजून घ्या:** मोठे, औपचारिक अहवाल "पत्र-मजकूर संयुक्त" स्वरूपात लिहितात. त्याचे तीन भाग: (1) प्रारंभिक भाग – अहवाल पाठवण्याचे पत्र, शीर्षक पान, अनुक्रमणिका, आकृत्यांची यादी, सारांश; (2) मुख्य भाग – प्रस्तावना, चर्चा/माहिती, निष्कर्ष, शिफारशी; (3) पुरवणी – संदर्भ, ग्रंथसूची, शब्दसूची, परिशिष्टे, सूची.
+> शेवटी सही व तारीख आवश्यक, कारण त्यामुळे जबाबदारी ठरते. व्यस्त अधिकारी फक्त सारांश व शिफारशी वाचतो, तज्ज्ञ बाकी तपशील तपासतो.
+> साधे उदाहरण: पुस्तकासारखे – मुखपृष्ठ, अनुक्रमणिका, प्रकरणे आणि शेवटी परिशिष्टे; तसाच हा अहवाल.
+> **परीक्षेत लिहिताना:** (1) अहवालाचे तीन स्वरूप थोडक्यात सांगून आकृती काढा. (2) तिन्ही भागांचे सर्व घटक क्रमाने, प्रत्येकी एक-दोन ओळी लिहा. (3) Letter of transmittal आणि presentation मधील फरक आणि Kotak Committee उदाहरण द्या.
 
 *Source: Block 3, Unit 11 – Long Business Correspondence (11.6 Organisation of a report; 11.7 Components of letter-text combination form)*
 
