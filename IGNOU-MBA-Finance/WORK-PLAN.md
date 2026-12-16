@@ -53,8 +53,8 @@
 
 | टप्पा | विषय | स्थिती |
 |---|---|---|
-| नमुना | MMPC-001 descriptive नोट्स (142 पाने) + Short-Notes (54 पाने, उजळणीसाठी), interactive mindmap HTML + PDF + MMPC-001 Jun-2025/Jun-2026 पेपर्समध्ये मराठी स्पष्टीकरण | ✅ पूर्ण — विद्यार्थ्याच्या approval ची प्रतीक्षा |
-| Batch 1 | MMPC-002 → 007 | नमुना approve झाल्यावर |
+| नमुना | MMPC-001 descriptive नोट्स (142 पाने) + Short-Notes (54 पाने, उजळणीसाठी), interactive mindmap HTML + PDF + MMPC-001 Jun-2025/Jun-2026 पेपर्समध्ये मराठी स्पष्टीकरण | ✅ approved |
+| Batch 1 | MMPC-002 → 007 | चालू (क्रमाने: 002, 003, 004, 005, 006, 007) |
 | Batch 2 | MMPC-008 → 014 | Batch 1 approve झाल्यावर |
 
 - फाईल: `Semester-N/<CODE …>/Notes/<CODE>-Notes.html` (interactive, offline उघडते) व `.pdf`.
