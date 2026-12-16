@@ -37,8 +37,8 @@ for l in L:
     out.append(l)
 html=markdown.markdown("\n".join(out),extensions=['tables','fenced_code','sane_lists','nl2br'])
 font64=__import__("base64").b64encode(open(S+"/fonts/sakal.ttf","rb").read()).decode()
-css=f"""@font-face{{font-family:'MarathiLocal';src:local('DVOT-SurekhMR'),local('DVOT-Surekh MR'),local('Surekh MR');size-adjust:90%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
-@font-face{{font-family:'MarathiFont';src:url(data:font/ttf;base64,{font64}) format('truetype');size-adjust:96%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
+css=f"""@font-face{{font-family:'MarathiLocal';src:local('DVOT-SurekhMR'),local('DVOT-Surekh MR'),local('Surekh MR');size-adjust:80%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
+@font-face{{font-family:'MarathiFont';src:url(data:font/ttf;base64,{font64}) format('truetype');size-adjust:86%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
 @page{{size:A4;margin:0}}
 html,body{{background:{BG}}}
 body{{font-family:'Times New Roman','Liberation Serif',MarathiLocal,MarathiFont,Times,serif;font-size:13pt;line-height:1.45;color:#e6e9ef;margin:0;padding:14mm 14mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}}

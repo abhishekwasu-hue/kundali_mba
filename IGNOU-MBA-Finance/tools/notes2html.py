@@ -92,8 +92,8 @@ js = "\n".join(open(NM + p, encoding="utf-8").read() for p in
                ["/d3/dist/d3.min.js", "/markmap-lib/dist/browser/index.iife.js", "/markmap-view/dist/browser/index.js"])
 BG = "#14171f"
 css = f"""
-@font-face{{font-family:'MarathiLocal';src:local('DVOT-SurekhMR'),local('DVOT-Surekh MR'),local('Surekh MR');size-adjust:90%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
-@font-face{{font-family:'MarathiFont';src:url(data:font/ttf;base64,{font}) format('truetype');size-adjust:96%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
+@font-face{{font-family:'MarathiLocal';src:local('DVOT-SurekhMR'),local('DVOT-Surekh MR'),local('Surekh MR');size-adjust:80%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
+@font-face{{font-family:'MarathiFont';src:url(data:font/ttf;base64,{font}) format('truetype');size-adjust:86%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
 :root{{--bg:{BG};--fg:#e6e9ef;--acc:#7cc4ff;--org:#ffb454}}
 html,body{{background:var(--bg);color:var(--fg);margin:0}}
 body{{font-family:'Times New Roman','Liberation Serif',MarathiLocal,MarathiFont,serif;font-size:13pt;line-height:1.55}}
