@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="mr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>भूगोल सराव परीक्षा – १० प्रश्न (MPSC गट-क)</title>
+<style>
+@font-face { font-family: "SakalDeva"; src: url(data:font/ttf;base64,__FONT_B64__) format("truetype"); unicode-range: U+0900-097F, U+1CD0-1CFF, U+A8E0-A8FF, U+200C-200D, U+25CC; }
+:root { --bg:#000; --card:#111417; --line:#2a3138; --txt:#e9e9e9; --mut:#9aa4ad; --acc:#ffd166; --blue:#7cc4ff; --ok:#2ecc71; --bad:#ff5c5c; --rev:#b388ff; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: var(--bg); color: var(--txt); font-family: "SakalDeva", system-ui, "Segoe UI", Roboto, sans-serif; font-size: 18px; line-height: 1.6; }
+button { font-family: inherit; font-size: 16px; cursor: pointer; }
+.wrap { max-width: 860px; margin: 0 auto; padding: 12px 14px 90px; }
+header { position: sticky; top: 0; z-index: 5; background: #000; border-bottom: 1px solid var(--line); padding: 10px 14px; }
+.hrow { max-width: 860px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+h1 { font-size: 20px; margin: 0; color: var(--acc); }
+.timer { font-size: 20px; font-weight: bold; color: var(--blue); font-variant-numeric: tabular-nums; }
+.timer.low { color: var(--bad); }
+.prog { height: 5px; background: #222; border-radius: 3px; margin-top: 8px; max-width: 860px; margin-left: auto; margin-right: auto; }
+.prog > div { height: 100%; background: var(--acc); border-radius: 3px; width: 0; transition: width .2s; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 16px; margin: 14px 0; }
+.intro li { margin: 4px 0; }
+.tag { display: inline-block; font-size: 13px; padding: 1px 8px; border-radius: 10px; border: 1px solid var(--line); color: var(--mut); margin-left: 6px; vertical-align: middle; }
+.tag.pyq { color: var(--acc); border-color: #6b5a1e; }
+.qno { color: var(--blue); font-weight: bold; }
+.qtext { font-size: 19px; margin: 8px 0 12px; white-space: pre-line; }
+.opt { display: flex; gap: 10px; align-items: flex-start; width: 100%; text-align: left; background: #0b0d0f; color: var(--txt); border: 1.5px solid var(--line); border-radius: 10px; padding: 11px 12px; margin: 8px 0; font-size: 17px; }
+.opt:hover { border-color: #4a5560; }
+.opt .k { flex: 0 0 30px; height: 30px; border-radius: 50%; border: 1.5px solid #556; display: flex; align-items: center; justify-content: center; font-weight: bold; }
+.opt.sel { border-color: var(--acc); background: #1d1806; }
+.opt.sel .k { background: var(--acc); color: #000; border-color: var(--acc); }
+.opt.right { border-color: var(--ok); background: #0b2416; }
+.opt.right .k { background: var(--ok); color: #000; border-color: var(--ok); }
+.opt.wrong { border-color: var(--bad); background: #2a0d0d; }
+.opt.wrong .k { background: var(--bad); color: #000; border-color: var(--bad); }
+.qactions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.btn { background: #1c2228; color: var(--txt); border: 1px solid var(--line); border-radius: 8px; padding: 8px 14px; }
+.btn.pri { background: var(--acc); color: #000; border-color: var(--acc); font-weight: bold; }
+.btn.danger { background: #3a1010; border-color: #6a2020; }
+.btn.on { border-color: var(--rev); color: var(--rev); }
+.palette { display: grid; grid-template-columns: repeat(auto-fill, minmax(44px, 1fr)); gap: 8px; }
+.pal { height: 44px; border-radius: 8px; border: 1px solid var(--line); background: #15191d; color: var(--txt); font-weight: bold; }
+.pal.ans { background: #0f3a22; border-color: var(--ok); }
+.pal.rev { background: #2a1d45; border-color: var(--rev); }
+.pal.ok { background: var(--ok); color: #000; } .pal.no { background: var(--bad); color: #000; } .pal.skip { background: #333; }
+.legend { font-size: 14px; color: var(--mut); display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.legend i { display: inline-block; width: 12px; height: 12px; border-radius: 3px; margin-right: 5px; vertical-align: -1px; }
+.score { text-align: center; }
+.score .big { font-size: 44px; font-weight: bold; color: var(--acc); }
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-top: 10px; }
+.stat { background: #0b0d0f; border: 1px solid var(--line); border-radius: 10px; padding: 8px; text-align: center; }
+.stat b { display: block; font-size: 24px; }
+.expl { margin-top: 10px; padding: 10px 12px; border-left: 4px solid var(--blue); background: #0c1620; border-radius: 6px; white-space: pre-line; }
+.verdict { font-weight: bold; margin-top: 6px; }
+.verdict.ok { color: var(--ok); } .verdict.no { color: var(--bad); } .verdict.skip { color: var(--mut); }
+.hist { width: 100%; border-collapse: collapse; font-size: 15px; }
+.hist td, .hist th { border: 1px solid var(--line); padding: 4px 8px; text-align: center; }
+.foot { position: fixed; bottom: 0; left: 0; right: 0; background: #000; border-top: 1px solid var(--line); padding: 10px 14px; }
+.foot .hrow { justify-content: space-between; }
+.hidden { display: none !important; }
+.saved { font-size: 13px; color: var(--ok); }
+@media (max-width: 520px) { html, body { font-size: 16px; } .stats { grid-template-columns: repeat(2, 1fr); } .qtext { font-size: 17px; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <h1>भूगोल सराव परीक्षा – १० प्रश्न</h1>
+    <div><span class="timer" id="timer">--:--</span></div>
+  </div>
+  <div class="prog"><div id="progbar"></div></div>
+</header>
+
+<div class="wrap">
+  <!-- सूचना -->
+  <section id="intro" class="card intro">
+    <h2 style="margin-top:0;color:var(--acc)">सूचना</h2>
+    <ul>
+      <li>एकूण प्रश्न: <b>१०</b> | एकूण गुण: <b>१०</b> | वेळ: <b>१२ मिनिटे</b></li>
+      <li>योग्य उत्तराला <b>+१ गुण</b>, चुकीच्या उत्तराला <b>−०.२५ गुण</b> (MPSC प्रमाणे). न सोडवलेल्या प्रश्नाला ० गुण.</li>
+      <li>पर्यायावर क्लिक केल्यावर उत्तर लगेच <b>save होते</b>. पान बंद करून पुन्हा उघडले तरी उत्तरे आणि उरलेली वेळ तशीच राहते.</li>
+      <li>"पुनरावलोकनासाठी खूण" वापरून शंका असलेले प्रश्न नंतर पाहता येतात.</li>
+      <li>वेळ संपल्यावर परीक्षा <b>आपोआप सबमिट</b> होते. त्यानंतर <b>उत्तरपत्रिका व प्रत्येक प्रश्नाचे स्पष्टीकरण</b> दिसते.</li>
+      <li><span class="tag pyq">MPSC PYQ</span> असे चिन्ह असलेले प्रश्न MPSC च्या प्रत्यक्ष परीक्षेतील आहेत आणि त्यांची उत्तरे MPSC च्या अंतिम उत्तरतालिकेनुसार दिली आहेत.</li>
+    </ul>
+    <div class="qactions"><button class="btn pri" id="startBtn">परीक्षा सुरू करा</button></div>
+    <div id="histBox" class="hidden" style="margin-top:14px">
+      <h3 style="color:var(--blue);margin:6px 0">मागील प्रयत्न</h3>
+      <table class="hist" id="histTable"></table>
+    </div>
+  </section>
+
+  <!-- परीक्षा -->
+  <section id="exam" class="hidden">
+    <div id="qcard" class="card"></div>
+    <div class="card">
+      <div style="margin-bottom:8px;color:var(--mut)">प्रश्नसूची (क्लिक करून कोणत्याही प्रश्नावर जा)</div>
+      <div class="palette" id="palette"></div>
+      <div class="legend"><span><i style="background:#0f3a22;border:1px solid var(--ok)"></i>उत्तर दिले</span><span><i style="background:#2a1d45;border:1px solid var(--rev)"></i>पुनरावलोकन</span><span><i style="background:#15191d;border:1px solid var(--line)"></i>बाकी</span></div>
+    </div>
+  </section>
+
+  <!-- निकाल -->
+  <section id="result" class="hidden">
+    <div class="card score" id="scoreCard"></div>
+    <div class="card">
+      <div style="margin-bottom:8px;color:var(--mut)">उत्तरपत्रिका – प्रश्नावर क्लिक करा</div>
+      <div class="palette" id="rpalette"></div>
+      <div class="legend"><span><i style="background:var(--ok)"></i>बरोबर</span><span><i style="background:var(--bad)"></i>चूक</span><span><i style="background:#333"></i>सोडवला नाही</span></div>
+    </div>
+    <div id="review"></div>
+    <div class="qactions" style="justify-content:center;margin:20px 0"><button class="btn pri" id="retryBtn">पुन्हा परीक्षा द्या</button></div>
+  </section>
+</div>
+
+<div class="foot hidden" id="foot">
+  <div class="hrow">
+    <button class="btn" id="prevBtn">◀ मागील</button>
+    <span class="saved" id="savedMsg"></span>
+    <button class="btn" id="nextBtn">पुढील ▶</button>
+    <button class="btn pri" id="submitBtn">सबमिट</button>
+  </div>
+</div>
+
+<script>
+const TEST_ID = "mpsc-geo-sample-10-v1";
+const DURATION_SEC = 12 * 60;
+const NEG = 0.25;
+const QUESTIONS = __QUESTIONS_JSON__;
+
+const KEY = "mpscTest:" + TEST_ID;
+const HKEY = KEY + ":history";
+const L = ["1", "2", "3", "4"];
+let st = load();
+let cur = 0, tick = null;
+
+function load() {
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.answers) return s; } catch (e) {}
+  return { answers: {}, review: {}, endAt: null, submitted: false, started: false };
+}
+function save() {
+  try { localStorage.setItem(KEY, JSON.stringify(st)); flash("✓ उत्तर save झाले"); } catch (e) { flash("save होऊ शकले नाही"); }
+}
+function flash(m) { const el = document.getElementById("savedMsg"); el.textContent = m; clearTimeout(flash.t); flash.t = setTimeout(() => el.textContent = "", 1500); }
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+function show(view) {
+  ["intro", "exam", "result"].forEach(v => $(v).classList.toggle("hidden", v !== view));
+  $("foot").classList.toggle("hidden", view !== "exam");
+  window.scrollTo(0, 0);
+}
+
+function start() {
+  if (!st.started) { st.started = true; st.endAt = Date.now() + DURATION_SEC * 1000; save(); }
+  show("exam"); renderQ(); renderPalette(); runTimer();
+}
+
+function runTimer() {
+  clearInterval(tick);
+  const f = () => {
+    const left = Math.max(0, Math.round((st.endAt - Date.now()) / 1000));
+    const m = String(Math.floor(left / 60)).padStart(2, "0"), s = String(left % 60).padStart(2, "0");
+    $("timer").textContent = "⏱ " + m + ":" + s;
+    $("timer").classList.toggle("low", left <= 60);
+    if (left <= 0) { clearInterval(tick); submit(true); }
+  };
+  f(); tick = setInterval(f, 1000);
+}
+
+function renderQ() {
+  const q = QUESTIONS[cur];
+  const a = st.answers[cur];
+  $("qcard").innerHTML =
+    `<div><span class="qno">प्रश्न ${cur + 1} / ${QUESTIONS.length}</span>` +
+    (q.src ? `<span class="tag pyq">MPSC PYQ · ${esc(q.src)}</span>` : `<span class="tag">सराव प्रश्न</span>`) + `</div>` +
+    `<div class="qtext">${esc(q.q)}</div>` +
+    q.o.map((o, i) => `<button class="opt ${a === i ? "sel" : ""}" data-i="${i}"><span class="k">${L[i]}</span><span>${esc(o)}</span></button>`).join("") +
+    `<div class="qactions"><button class="btn" id="clrBtn">उत्तर पुसा</button>` +
+    `<button class="btn ${st.review[cur] ? "on" : ""}" id="revBtn">${st.review[cur] ? "★ पुनरावलोकन खूण काढा" : "☆ पुनरावलोकनासाठी खूण"}</button></div>`;
+  $("qcard").querySelectorAll(".opt").forEach(b => b.onclick = () => { st.answers[cur] = +b.dataset.i; save(); renderQ(); renderPalette(); });
+  $("clrBtn").onclick = () => { delete st.answers[cur]; save(); renderQ(); renderPalette(); };
+  $("revBtn").onclick = () => { st.review[cur] = !st.review[cur]; save(); renderQ(); renderPalette(); };
+  $("prevBtn").disabled = cur === 0; $("nextBtn").disabled = cur === QUESTIONS.length - 1;
+  const done = Object.keys(st.answers).length;
+  $("progbar").style.width = (done / QUESTIONS.length * 100) + "%";
+}
+
+function renderPalette() {
+  $("palette").innerHTML = QUESTIONS.map((_, i) =>
+    `<button class="pal ${st.answers[i] !== undefined ? "ans" : ""} ${st.review[i] ? "rev" : ""}" data-i="${i}" style="${i === cur ? "outline:2px solid var(--acc)" : ""}">${i + 1}</button>`).join("");
+  $("palette").querySelectorAll(".pal").forEach(b => b.onclick = () => { cur = +b.dataset.i; renderQ(); renderPalette(); });
+}
+
+function submit(auto) {
+  if (!auto) {
+    const un = QUESTIONS.length - Object.keys(st.answers).length;
+    if (!confirm(`परीक्षा सबमिट करायची? ${un ? un + " प्रश्न सोडवायचे बाकी आहेत." : "सर्व प्रश्न सोडवले आहेत."}`)) return;
+  }
+  clearInterval(tick);
+  st.submitted = true; st.submittedAt = Date.now(); save();
+  const r = calc();
+  try {
+    const h = JSON.parse(localStorage.getItem(HKEY) || "[]");
+    h.push({ at: st.submittedAt, score: r.score, ok: r.ok, no: r.no, skip: r.skip, used: Math.min(DURATION_SEC, Math.round((st.submittedAt - (st.endAt - DURATION_SEC * 1000)) / 1000)) });
+    localStorage.setItem(HKEY, JSON.stringify(h));
+  } catch (e) {}
+  renderResult();
+}
+
+function calc() {
+  let ok = 0, no = 0, skip = 0;
+  QUESTIONS.forEach((q, i) => { const a = st.answers[i]; if (a === undefined) skip++; else if (a === q.a) ok++; else no++; });
+  return { ok, no, skip, score: +(ok - no * NEG).toFixed(2) };
+}
+
+function renderResult() {
+  show("result");
+  $("timer").textContent = "निकाल"; $("progbar").style.width = "100%";
+  const r = calc(), pct = Math.max(0, r.score) / QUESTIONS.length * 100;
+  const msg = pct >= 80 ? "उत्कृष्ट! 🎯" : pct >= 60 ? "चांगले! थोडी उजळणी करा." : "नोट्स पुन्हा वाचा आणि परत प्रयत्न करा.";
+  $("scoreCard").innerHTML =
+    `<div style="color:var(--mut)">तुमचे गुण</div><div class="big">${r.score} / ${QUESTIONS.length}</div><div>${msg}</div>` +
+    `<div class="stats"><div class="stat"><b style="color:var(--ok)">${r.ok}</b>बरोबर</div><div class="stat"><b style="color:var(--bad)">${r.no}</b>चूक</div>` +
+    `<div class="stat"><b>${r.skip}</b>सोडवले नाहीत</div><div class="stat"><b style="color:var(--bad)">−${(r.no * NEG).toFixed(2)}</b>नकारात्मक गुण</div></div>`;
+  $("rpalette").innerHTML = QUESTIONS.map((q, i) => {
+    const a = st.answers[i]; const c = a === undefined ? "skip" : a === q.a ? "ok" : "no";
+    return `<button class="pal ${c}" data-i="${i}">${i + 1}</button>`;
+  }).join("");
+  $("rpalette").querySelectorAll(".pal").forEach(b => b.onclick = () => document.getElementById("rq" + b.dataset.i).scrollIntoView({ behavior: "smooth" }));
+  $("review").innerHTML = QUESTIONS.map((q, i) => {
+    const a = st.answers[i];
+    const v = a === undefined ? `<div class="verdict skip">— सोडवला नाही (० गुण). योग्य उत्तर: पर्याय ${L[q.a]}</div>`
+      : a === q.a ? `<div class="verdict ok">✓ बरोबर (+१)</div>`
+      : `<div class="verdict no">✗ चूक (−०.२५). तुमचे उत्तर: पर्याय ${L[a]} | योग्य उत्तर: पर्याय ${L[q.a]}</div>`;
+    return `<div class="card" id="rq${i}"><div><span class="qno">प्रश्न ${i + 1}</span>` +
+      (q.src ? `<span class="tag pyq">MPSC PYQ · ${esc(q.src)}</span>` : `<span class="tag">सराव प्रश्न</span>`) + `</div>` +
+      `<div class="qtext">${esc(q.q)}</div>` +
+      q.o.map((o, j) => `<div class="opt ${j === q.a ? "right" : (j === a ? "wrong" : "")}"><span class="k">${L[j]}</span><span>${esc(o)}</span></div>`).join("") +
+      v + `<div class="expl"><b>स्पष्टीकरण:</b> ${esc(q.e)}</div></div>`;
+  }).join("");
+}
+
+function renderHistory() {
+  let h = [];
+  try { h = JSON.parse(localStorage.getItem(HKEY) || "[]"); } catch (e) {}
+  if (!h.length) return;
+  $("histBox").classList.remove("hidden");
+  $("histTable").innerHTML = "<tr><th>#</th><th>दिनांक</th><th>गुण</th><th>बरोबर</th><th>चूक</th><th>वेळ</th></tr>" +
+    h.map((x, i) => `<tr><td>${i + 1}</td><td>${new Date(x.at).toLocaleString("mr-IN")}</td><td>${x.score}</td><td>${x.ok}</td><td>${x.no}</td><td>${Math.floor(x.used / 60)} मि ${x.used % 60} से</td></tr>`).join("");
+}
+
+$("startBtn").onclick = start;
+$("prevBtn").onclick = () => { if (cur > 0) { cur--; renderQ(); renderPalette(); } };
+$("nextBtn").onclick = () => { if (cur < QUESTIONS.length - 1) { cur++; renderQ(); renderPalette(); } };
+$("submitBtn").onclick = () => submit(false);
+$("retryBtn").onclick = () => { if (!confirm("नवीन प्रयत्न सुरू करायचा? (मागील गुण इतिहासात राहतील)")) return; st = { answers: {}, review: {}, endAt: null, submitted: false, started: false }; save(); cur = 0; show("intro"); renderHistory(); $("timer").textContent = "--:--"; $("progbar").style.width = "0"; };
+
+// पान उघडल्यावर पूर्वीची स्थिती पुन्हा आणा
+if (st.submitted) renderResult();
+else if (st.started) { if (Date.now() >= st.endAt) submit(true); else { $("startBtn").textContent = "परीक्षा पुढे सुरू ठेवा"; renderHistory(); } }
+else renderHistory();
+</script>
+</body>
+</html>
