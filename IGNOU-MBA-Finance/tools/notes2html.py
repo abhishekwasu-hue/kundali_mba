@@ -115,9 +115,10 @@ svg.mm{{width:100%;height:460px;display:block}}
  @page{{size:A4;margin:0}}
  svg.mm{{width:180mm!important}}
  #toc,#toggle,.mmbar{{display:none!important}}
- main{{margin:0;max-width:none;padding:14mm 14mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+ main{{margin:0;max-width:none;padding:12mm 13mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
  h2,h3,h4{{break-after:avoid}}table,blockquote,.mmwrap{{break-inside:avoid}}
- svg.mm{{height:420px}}
+ svg.mm{{height:370px}}
+ body{{line-height:1.38}} h2{{margin-top:18px}} h3{{margin:12px 0 4px}} p{{margin:6px 0}} blockquote{{margin:6px 0;padding:5px 10px}} table{{margin:6px 0}} .dg{{margin:6px 0}} .dg img{{max-height:340px}} .mmwrap{{margin:6px 0}} ul,ol{{margin:4px 0}}
 }}"""
 page = f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>{html.escape(title)}</title><style>{css}</style></head>
