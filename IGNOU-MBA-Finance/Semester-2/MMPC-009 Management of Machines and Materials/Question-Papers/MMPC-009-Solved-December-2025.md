@@ -24,14 +24,18 @@
 
 ```mermaid
 flowchart LR
-    I["Inputs (आदाने): men, materials, machines, money, information"] --> P["Planning (नियोजन): product, process, capacity, location, layout, aggregate plans"]
-    P --> O["Organising (संघटन): work grouping, structure, staffing, job design, standards, wages"]
-    O --> C["Controlling (नियंत्रण): quantity, quality, time, inventory, cost, maintenance"]
-    C --> X["Outputs (उत्पादिते): goods and services"]
-    C -->|"Feedback - actual vs plan"| P
-    E["Environment: market, technology, government, suppliers"] -.-> P
+    I["Inputs (आदाने)"] --> P["Planning (नियोजन)"]
+    P --> O["Organising (संघटन)"]
+    O --> C["Controlling (नियंत्रण)"]
+    C --> X["Outputs (उत्पादिते)"]
+    C -->|"Feedback: actual vs plan"| P
+    E["Environment: market, technology, government"] -.-> P
 ```
 *Figure: Planning–organising–control framework of a production system with feedback (draw this as a simple box diagram in the exam)*
+
+| Inputs | Planning | Organising | Controlling | Outputs |
+|---|---|---|---|---|
+| Men, materials, machines, money, information | Product and process, capacity, location, layout, aggregate plans | Work grouping, structure, staffing, job design, standards, wages | Quantity, quality, time, inventory, cost, maintenance | Goods and services |
 
 The areas overlap. For example, scheduling is both a planning and a control activity.
 
