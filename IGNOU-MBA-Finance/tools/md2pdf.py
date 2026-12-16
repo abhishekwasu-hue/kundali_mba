@@ -36,9 +36,11 @@ for l in L:
     if isl(l) and out and out[-1].strip() and not isl(out[-1]) and not out[-1].lstrip().startswith(('|','>')): out.append('')
     out.append(l)
 html=markdown.markdown("\n".join(out),extensions=['tables','fenced_code','sane_lists','nl2br'])
-css=f"""@page{{size:A4;margin:0}}
+font64=__import__("base64").b64encode(open(S+"/fonts/sakal.ttf","rb").read()).decode()
+css=f"""@font-face{{font-family:'MarathiFont';src:local('DVOT-SurekhMR'),local('DVOT-Surekh MR'),local('Surekh MR'),url(data:font/ttf;base64,{font64}) format('truetype');size-adjust:112%;unicode-range:U+0900-097F,U+1CD0-1CFF,U+A8E0-A8FF,U+200C-200D,U+25CC}}
+@page{{size:A4;margin:0}}
 html,body{{background:{BG}}}
-body{{font-family:'Times New Roman','Liberation Serif',Times,serif;font-size:13pt;line-height:1.45;color:#e6e9ef;margin:0;padding:14mm 14mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
+body{{font-family:'Times New Roman','Liberation Serif',MarathiFont,Times,serif;font-size:13pt;line-height:1.45;color:#e6e9ef;margin:0;padding:14mm 14mm;-webkit-box-decoration-break:clone;box-decoration-break:clone}}
 h1{{font-size:20pt;color:#7cc4ff;border-bottom:2px solid #3b82c4;padding-bottom:4px}}
 h2{{font-size:15pt;color:#0f1115;background:#7cc4ff;padding:6px 10px;border-radius:4px;margin-top:22px;page-break-after:avoid}}
 h3{{font-size:14pt;color:#ffb454;margin:12px 0 4px;page-break-after:avoid}}
@@ -47,10 +49,12 @@ h2 strong,h3 strong,h1 strong,th strong{{background:none;padding:0;color:inherit
 table{{border-collapse:collapse;width:100%;margin:8px 0;font-size:12pt;page-break-inside:avoid}}
 th,td{{border:1px solid #3c4658;padding:4px 6px;vertical-align:top}}th{{background:#1f3a5f;color:#fff}}td{{background:#1a1e28}}
 blockquote{{background:#2a2414;border-left:4px solid #ffb454;margin:8px 0;padding:6px 10px;color:#f3e7cf}}
+blockquote.mr{{background:#142a22;border-left-color:#3ccf8e;color:#d9f5e7}}
 p:has(img){{break-inside:avoid;page-break-inside:avoid}}
 img{{break-inside:avoid;display:block;margin:8px auto;max-width:100%;max-height:500px;page-break-inside:avoid}}
 em{{color:#9fb3c8}}hr{{border:0;border-top:1px dashed #3c4658;margin:16px 0}}
 p{{margin:5px 0}}li{{margin:2px 0}}code{{color:#7bd88f}}"""
+html=re.sub(r"<blockquote>(\s*<p>\s*<strong>मराठी)", r'<blockquote class="mr">\1', html)
 open(f"{w}/p.html","w").write(f"<html><head><meta charset='utf-8'><style>{css}</style></head><body>{html}</body></html>")
 js=f"""const {{chromium}}=require('playwright');(async()=>{{const b=await chromium.launch();const p=await b.newPage();
 await p.goto('file://{w}/p.html',{{waitUntil:'load'}});
