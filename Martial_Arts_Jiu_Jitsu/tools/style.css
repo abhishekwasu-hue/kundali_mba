@@ -21,3 +21,6 @@ figure{margin:10px auto;text-align:center;page-break-inside:avoid}
 figure img{max-width:78%;max-height:420px;border:2px solid #555;border-radius:4px}
 figcaption{color:#aaa;font-size:11pt}
 .tech{page-break-inside:avoid}
+figure.color img{border:2px solid #4fa3e0;max-height:380px}
+figure.color figcaption{color:#9fd3ff}
+.cr{color:#777;font-size:9pt}
