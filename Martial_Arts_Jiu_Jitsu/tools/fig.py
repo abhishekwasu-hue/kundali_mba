@@ -1,0 +1,8 @@
+# expands {{fig N|caption}} into HTML figures
+import re,sys
+p=sys.argv[1];s=open(p,encoding='utf-8').read()
+def f(m):
+    n=int(m.group(1));c=m.group(2)
+    return '\n\n'+f'<figure><img src="../../images/ill{n:02d}.jpg"><figcaption>चित्र {n} – {c}</figcaption></figure>'+'\n\n'
+s=re.sub(r'\{\{fig (\d+)\|([^}]*)\}\}',f,s)
+open(sys.argv[2],'w',encoding='utf-8').write(s)
