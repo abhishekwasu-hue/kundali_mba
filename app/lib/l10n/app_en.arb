@@ -282,5 +282,30 @@
  "noPlanets": "none",
  "kundliReady": "Your kundli is ready.",
  "openKundli": "View kundli",
- "needLagna": "Choose the birth place from the list."
+ "needLagna": "Choose the birth place from the list.",
+ "admin": "Admin statistics",
+ "adminReports": "Reports: {n}",
+ "@adminReports": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "adminAverage": "Average generation time: {seconds} seconds",
+ "@adminAverage": {
+  "placeholders": {
+   "seconds": {
+    "type": "String"
+   }
+  }
+ },
+ "adminCost": "AI cost: ₹{n}",
+ "@adminCost": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ }
 }

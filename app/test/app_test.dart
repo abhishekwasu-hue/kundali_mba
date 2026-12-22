@@ -2,6 +2,7 @@ import 'dart:convert';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kundli/api.dart';
@@ -45,4 +46,15 @@ void main() {
       expect(tester.takeException(), isNull);
     });
   }
+
+  testWidgets('every route opens and an unknown one gets the translated page', (tester) async {
+    await open(tester, 'mr');
+    for (final route in ['/kundlis', '/settings', '/privacy', '/admin', '/panchang', '/no-such-page']) {
+      GoRouter.of(tester.element(find.byType(Scaffold).first)).go(route);
+      await tester.pumpAndSettle();
+      expect(tester.takeException(), isNull, reason: route);
+      expect(find.textContaining('GoException'), findsNothing, reason: route);
+    }
+    expect(find.byIcon(Icons.explore_off_outlined), findsOneWidget);
+  });
 }

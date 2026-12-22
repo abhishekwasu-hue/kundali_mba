@@ -4,7 +4,10 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../api.dart';
+import '../form_model.dart';
 import '../generated/strings.g.dart';
+import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 import 'place_field.dart';
@@ -117,8 +120,6 @@ class KundlisScreen extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
-    final people = (jsonDecode(ref.watch(prefsProvider).getString('people') ?? '[]') as List)
-        .cast<Map<String, dynamic>>();
     return Shell(
       tab: 1,
       title: l.myKundlis,
@@ -150,8 +151,43 @@ class KundlisScreen extends ConsumerWidget {
                     ],
                   ),
           ),
-          if (people.isNotEmpty)
-            Panel(
+          const SavedPeople(),
+        ],
+      ),
+    );
+  }
+}
+
+/// People kept on this device, plus the profiles of the signed-in account.
+class SavedPeople extends ConsumerWidget {
+  const SavedPeople({super.key});
+
+  Future<List<Map<String, dynamic>>> _load(WidgetRef ref) async {
+    final api = ref.read(apiProvider);
+    final settings = ref.read(settingsProvider);
+    final local = (jsonDecode(api.prefs.getString('people') ?? '[]') as List).cast<Map<String, dynamic>>();
+    if (!api.signedIn) return local;
+    try {
+      final names = local.map((p) => p['name']).toSet();
+      return [
+        ...local,
+        for (final p in await api.profiles())
+          if (!names.contains(p['name'])) draftFromProfile(p, settings.lang, use24h: settings.use24h),
+      ];
+    } on ApiException {
+      return local;
+    }
+  }
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    return Loader<List<Map<String, dynamic>>>(
+      id: 'people',
+      load: () => _load(ref),
+      builder: (context, people) => people.isEmpty
+          ? const SizedBox()
+          : Panel(
               title: l.savedPeople,
               child: Column(
                 children: [
@@ -169,6 +205,50 @@ class KundlisScreen extends ConsumerWidget {
                 ],
               ),
             ),
+    );
+  }
+}
+
+/// Report counts, generation time and LLM cost. The server allows only the addresses in ADMIN_EMAILS.
+class AdminScreen extends ConsumerWidget {
+  const AdminScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    return Shell(
+      title: l.admin,
+      child: PageBody(
+        maxWidth: 700,
+        children: [
+          Loader<Map<String, dynamic>>(
+            id: lang,
+            load: () => ref.read(apiProvider).adminStats(),
+            builder: (context, stats) {
+              final reports = (stats['reports'] as Map).cast<String, int>();
+              final average = stats['average_generation_seconds'];
+              return Panel(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      l.adminReports(digits(reports.values.fold<int>(0, (a, b) => a + b), lang)),
+                      style: context.text.titleMedium,
+                    ),
+                    for (final e in reports.entries) Text('${lookup(l, 'status_${e.key}')}: ${digits(e.value, lang)}'),
+                    if (average != null) Text(l.adminAverage(digits(average as num, lang))),
+                    Text(l.adminCost(digits(stats['total_cost_inr'] as num, lang)), style: context.text.titleMedium),
+                    for (final m in (stats['llm'] as List).cast<Map<String, dynamic>>())
+                      Text(
+                        '${m['model']}: ${m['input_tokens']} / ${m['output_tokens']} / ${m['cached_tokens']} · '
+                        '₹${m['cost_inr']}',
+                      ),
+                  ],
+                ),
+              );
+            },
+          ),
         ],
       ),
     );

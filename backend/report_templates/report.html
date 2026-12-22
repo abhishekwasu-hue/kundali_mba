@@ -60,7 +60,7 @@ svg { width: 100%; height: auto; }
 <div class="card">
   <p>{{ t("birthDetails") }}: {{ d(birth.birth_date) }}{% if birth.time_accuracy != "unknown" %}, {{ n(birth.birth_time[:5]) }}{% endif %}{% if birth.place_name %}, {{ birth.place_name }}{% endif %}</p>
   <p>{{ t("yourLagna", sign=i18n.sign(header.lagna_sign, lang), degree=n("%.2f"|format(header.lagna_degree))) }} · {{ i18n.name("terms", "moon_sign", lang) }}: {{ i18n.sign(header.moon_sign, lang) }} · {{ i18n.nakshatra(header.nakshatra, lang) }}-{{ n(header.pada) }}</p>
-  <p>{{ t("currentDasha") }}: {{ i18n.dasha_label(header.dasha, lang) }} · {{ t("generatedOn") }}: {{ d(header.generated) }}</p>
+  <p>{{ t("currentDasha") }}: {{ i18n.dasha_label(header.dasha, lang) }} · {{ t("generatedOn") }}: {{ d(header.generated) }} · {{ t("reportLanguage") }}: {{ {"mr": "मराठी", "hi": "हिंदी", "en": "English"}[lang] }}</p>
   {% if header.near_border %}<p>{{ t("checkTime") }}</p>{% endif %}
 </div>
 <figure class="main-chart"><figcaption>{{ t("lagnaChart") }}</figcaption>{{ charts.d1 }}</figure>

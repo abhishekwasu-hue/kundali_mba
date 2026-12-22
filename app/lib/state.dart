@@ -50,3 +50,12 @@ class SettingsNotifier extends Notifier<AppSettings> {
 }
 
 final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);
+
+/// Falls back to the Phase 1 defaults (everything free) while offline.
+final metaProvider = FutureProvider<Map<String, dynamic>>((ref) async {
+  try {
+    return await ref.watch(apiProvider).meta();
+  } on ApiException {
+    return {'max_questions': 5, 'free_sections': '*'};
+  }
+});

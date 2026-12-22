@@ -223,5 +223,9 @@
  "noPlanets": "none",
  "kundliReady": "Your kundli is ready.",
  "openKundli": "View kundli",
- "needLagna": "Choose the birth place from the list."
+ "needLagna": "Choose the birth place from the list.",
+ "admin": "Admin statistics",
+ "adminReports": "Reports: {n}",
+ "adminAverage": "Average generation time: {seconds} seconds",
+ "adminCost": "AI cost: ₹{n}"
 }

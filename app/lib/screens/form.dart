@@ -48,7 +48,6 @@ const _goals = [
 ];
 const _habits = ['none', 'sometimes', 'daily'];
 const _categories = ['career', 'money', 'education', 'family', 'marriage', 'health_lifestyle', 'business', 'other'];
-const _maxQuestions = 5;
 
 /// Four guided steps. Every change is saved on the device, so nothing is lost on going back or closing.
 class FormScreen extends ConsumerStatefulWidget {
@@ -148,6 +147,11 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         ..removeWhere((p) => p['name'] == d['name'])
         ..add({...d, 'consent_age': false, 'consent_storage': false});
       await prefs.setString('people', jsonEncode(people));
+      if (api.signedIn) {
+        final profile = requestOf(d, use24h: use24h)..removeWhere((k, _) => k == 'lang' || k.startsWith('consent'));
+        // the kundli already exists: a failed profile save must not look like a failed kundli
+        await api.saveProfile(profile).catchError((Object _) {});
+      }
       await prefs.remove('draft');
       if (mounted) context.go('/progress/$id');
     } catch (error) {
@@ -445,7 +449,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
             ),
           ),
         ),
-      if (questions.length < _maxQuestions) ...[
+      if (questions.length < (ref.watch(metaProvider).value?['max_questions'] as int? ?? 5)) ...[
         const SizedBox(height: 8),
         OutlinedButton.icon(onPressed: () => add('', 'other'), icon: const Icon(Icons.add), label: Text(l.addQuestion)),
         _gap(l.examples),
@@ -454,7 +458,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           runSpacing: 8,
           children: [
             for (final (text, category) in examples)
-              ActionChip(label: Text(text, softWrap: true, maxLines: 3), onPressed: () => add(text, category)),
+              OutlinedButton(onPressed: () => add(text, category), child: Text(text)),
           ],
         ),
       ],

@@ -709,4 +709,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get needLagna => 'Choose the birth place from the list.';
+
+  @override
+  String get admin => 'Admin statistics';
+
+  @override
+  String adminReports(String n) {
+    return 'Reports: $n';
+  }
+
+  @override
+  String adminAverage(String seconds) {
+    return 'Average generation time: $seconds seconds';
+  }
+
+  @override
+  String adminCost(String n) {
+    return 'AI cost: ₹$n';
+  }
 }

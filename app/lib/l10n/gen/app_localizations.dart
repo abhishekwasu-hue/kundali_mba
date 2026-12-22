@@ -1446,6 +1446,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Choose the birth place from the list.'**
   String get needLagna;
+
+  /// No description provided for @admin.
+  ///
+  /// In en, this message translates to:
+  /// **'Admin statistics'**
+  String get admin;
+
+  /// No description provided for @adminReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports: {n}'**
+  String adminReports(String n);
+
+  /// No description provided for @adminAverage.
+  ///
+  /// In en, this message translates to:
+  /// **'Average generation time: {seconds} seconds'**
+  String adminAverage(String seconds);
+
+  /// No description provided for @adminCost.
+  ///
+  /// In en, this message translates to:
+  /// **'AI cost: ₹{n}'**
+  String adminCost(String n);
 }
 
 class _AppLocalizationsDelegate

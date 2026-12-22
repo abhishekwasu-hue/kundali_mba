@@ -128,6 +128,25 @@ class Api {
   Future<Map<String, dynamic>> panchang(double lat, double lon, String lang) =>
       _send('GET', '/panchang/today', query: {'lat': '$lat', 'lon': '$lon', 'lang': lang});
 
+  /// Owner settings the app follows: question limit and free sections.
+  Future<Map<String, dynamic>> meta() => _send('GET', '/meta');
+
+  Future<Map<String, dynamic>> adminStats() => _send('GET', '/admin/stats', auth: true);
+
+  Future<List<Map<String, dynamic>>> profiles() async =>
+      ((await _send('GET', '/profiles', auth: true))['profiles'] as List).cast<Map<String, dynamic>>();
+
+  /// One profile per name in the account; saving the same name again replaces it.
+  Future<void> saveProfile(Map<String, dynamic> profile) async {
+    final same = (await profiles()).where((p) => p['name'] == profile['name']).firstOrNull;
+    await _send(
+      same == null ? 'POST' : 'PUT',
+      same == null ? '/profiles' : '/profiles/${same['id']}',
+      body: profile,
+      auth: true,
+    );
+  }
+
   /// The server fills in the owner's contact address.
   Future<String> privacyText(String lang) async =>
       (await _send('GET', '/privacy', query: {'lang': lang}))['body'] as String;

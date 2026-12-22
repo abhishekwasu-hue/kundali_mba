@@ -223,5 +223,9 @@
  "noPlanets": "नाही",
  "kundliReady": "तुमची कुंडली तयार आहे.",
  "openKundli": "कुंडली पाहा",
- "needLagna": "जन्मस्थान यादीतून निवडा."
+ "needLagna": "जन्मस्थान यादीतून निवडा.",
+ "admin": "व्यवस्थापन आकडेवारी",
+ "adminReports": "अहवाल: {n}",
+ "adminAverage": "सरासरी तयार होण्याचा वेळ: {seconds} सेकंद",
+ "adminCost": "AI खर्च: ₹{n}"
 }

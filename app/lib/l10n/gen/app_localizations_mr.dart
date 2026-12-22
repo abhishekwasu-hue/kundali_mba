@@ -709,4 +709,22 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get needLagna => 'जन्मस्थान यादीतून निवडा.';
+
+  @override
+  String get admin => 'व्यवस्थापन आकडेवारी';
+
+  @override
+  String adminReports(String n) {
+    return 'अहवाल: $n';
+  }
+
+  @override
+  String adminAverage(String seconds) {
+    return 'सरासरी तयार होण्याचा वेळ: $seconds सेकंद';
+  }
+
+  @override
+  String adminCost(String n) {
+    return 'AI खर्च: ₹$n';
+  }
 }

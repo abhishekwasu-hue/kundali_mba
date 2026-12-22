@@ -11,6 +11,7 @@ import 'screens/progress.dart';
 import 'screens/result.dart';
 import 'state.dart';
 import 'theme.dart';
+import 'widgets/common.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -29,6 +30,15 @@ Page<void> _page(BuildContext context, GoRouterState state, Widget child) =>
       );
 
 GoRouter buildRouter() => GoRouter(
+  // an unknown address gets a translated page with the usual navigation
+  errorBuilder: (context, state) => Shell(
+    child: Notice(
+      icon: Icons.explore_off_outlined,
+      message: context.l.somethingWrong,
+      action: context.l.home,
+      onAction: () => context.go('/'),
+    ),
+  ),
   routes: [
     GoRoute(path: '/', pageBuilder: (c, s) => _page(c, s, const HomeScreen())),
     GoRoute(
@@ -47,6 +57,7 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(path: '/kundlis', pageBuilder: (c, s) => _page(c, s, const KundlisScreen())),
     GoRoute(path: '/panchang', pageBuilder: (c, s) => _page(c, s, const PanchangScreen())),
     GoRoute(path: '/settings', pageBuilder: (c, s) => _page(c, s, const SettingsScreen())),
+    GoRoute(path: '/admin', pageBuilder: (c, s) => _page(c, s, const AdminScreen())),
     GoRoute(path: '/privacy', pageBuilder: (c, s) => _page(c, s, const PrivacyScreen())),
   ],
 );

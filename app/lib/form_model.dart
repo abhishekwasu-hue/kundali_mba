@@ -93,3 +93,25 @@ Map<String, dynamic> requestOf(Map<String, dynamic> draft, {required bool use24h
   'consent_storage': draft['consent_storage'],
   'consent_improve': draft['consent_improve'],
 };
+
+/// A profile saved in the account, turned back into form values.
+Map<String, dynamic> draftFromProfile(Map<String, dynamic> profile, String lang, {required bool use24h}) {
+  final birth = profile['birth'] as Map<String, dynamic>;
+  final date = (birth['birth_date'] as String).split('-').map(int.parse).toList();
+  final time = (birth['birth_time'] as String).split(':').map(int.parse).toList();
+  return emptyDraft(lang)..addAll({
+    'name': profile['name'],
+    'gender': profile['gender'],
+    'year': '${date[0]}',
+    'month': '${date[1]}',
+    'day': '${date[2]}',
+    'hour': '${use24h ? time[0] : (time[0] % 12 == 0 ? 12 : time[0] % 12)}',
+    'minute': time[1].toString().padLeft(2, '0'),
+    'pm': time[0] >= 12,
+    'time_accuracy': birth['time_accuracy'],
+    'place': {'name': birth['place_name'], 'latitude': birth['latitude'], 'longitude': birth['longitude']},
+    'time_standard': birth['time_standard'],
+    'karma': profile['karma'],
+    'questions': profile['questions'],
+  });
+}

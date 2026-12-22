@@ -282,5 +282,30 @@
  "noPlanets": "कोई नहीं",
  "kundliReady": "आपकी कुंडली तैयार है।",
  "openKundli": "कुंडली देखें",
- "needLagna": "जन्म स्थान सूची से चुनें।"
+ "needLagna": "जन्म स्थान सूची से चुनें।",
+ "admin": "प्रबंधन आँकड़े",
+ "adminReports": "रिपोर्ट: {n}",
+ "@adminReports": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "adminAverage": "औसत बनने का समय: {seconds} सेकंड",
+ "@adminAverage": {
+  "placeholders": {
+   "seconds": {
+    "type": "String"
+   }
+  }
+ },
+ "adminCost": "AI खर्च: ₹{n}",
+ "@adminCost": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ }
 }

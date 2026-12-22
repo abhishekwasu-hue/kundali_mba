@@ -81,4 +81,22 @@ void main() {
     expect(digits('12.5', 'mr'), '१२.५');
     expect(digits(12, 'en'), '12');
   });
+
+  test('a saved account profile fills the form and gives back the same birth', () {
+    final birth = {
+      'birth_date': '1989-03-23',
+      'birth_time': '19:05:00',
+      'time_accuracy': 'exact',
+      'place_name': 'Pune',
+      'latitude': 18.52,
+      'longitude': 73.86,
+      'time_standard': null,
+    };
+    final profile = <String, dynamic>{'name': 'A', 'gender': null, 'birth': birth, 'karma': {}, 'questions': []};
+    for (final use24h in [true, false]) {
+      final back = birthOf(draftFromProfile(profile, 'mr', use24h: use24h), use24h: use24h)!;
+      expect(back['birth_date'], '1989-03-23');
+      expect(back['birth_time'], '19:05');
+    }
+  });
 }

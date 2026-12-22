@@ -222,5 +222,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'kundliReady' => l.kundliReady,
       'openKundli' => l.openKundli,
       'needLagna' => l.needLagna,
+      'admin' => l.admin,
       _ => l.somethingWrong,
     };

@@ -64,6 +64,11 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     }
   }
 
+  bool _isFree(String section) {
+    final free = ref.watch(metaProvider).value?['free_sections'] ?? '*';
+    return free == '*' || (free as List).contains(section.startsWith('question_') ? 'questions' : section);
+  }
+
   Widget _anchor(String id, Widget child) => KeyedSubtree(key: _anchors.putIfAbsent(id, GlobalKey.new), child: child);
 
   @override
@@ -171,6 +176,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
                             children: [
+                              if (!_isFree(s['id'] as String))
+                                const Align(alignment: AlignmentDirectional.centerStart, child: PremiumBadge()),
                               for (final p in s['paragraphs'] as List)
                                 Padding(
                                   padding: const EdgeInsets.only(bottom: 10),
