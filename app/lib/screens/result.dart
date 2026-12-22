@@ -178,11 +178,14 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                             children: [
                               if (!_isFree(s['id'] as String))
                                 const Align(alignment: AlignmentDirectional.centerStart, child: PremiumBadge()),
-                              for (final p in s['paragraphs'] as List)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 10),
-                                  child: Text('${(p as Map)['text']}'),
-                                ),
+                              for (final p in s['paragraphs'] as List) ...[
+                                if ('${(p as Map)['heading'] ?? ''}'.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 6, bottom: 6),
+                                    child: Text('${p['heading']}', style: context.text.titleMedium),
+                                  ),
+                                Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
+                              ],
                             ],
                           ),
                         ),
@@ -448,23 +451,59 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
   Widget _transits(Map<String, dynamic> part1, String lang) {
     final l = context.l;
     final status = part1['saturn_status'] as Map<String, dynamic>?;
+    String hit(Map<String, dynamic> h) =>
+        '${h['point'] == 'lagna' ? term('terms', 'lagna', lang) : planetName(h['point'] as String, lang)} '
+        '(${h['kind'] == 'conjunct' ? l.hitConjunct : l.hitAspect})';
+    String reason(String code) => switch (code) {
+      'dasha' => l.score_dasha,
+      'natal_hit' => l.score_natal_hit,
+      'own_or_exalted' => l.score_own_or_exalted,
+      'double_transit' => l.score_double_transit,
+      'bindus_high' => l.score_bindus_high,
+      'bindus_low' => l.score_bindus_low,
+      'natal_yoga' => l.score_natal_yoga,
+      'lagna_lord' => l.score_lagna_lord,
+      _ => l.score_slow_planet,
+    };
     return Panel(
       title: l.transitsTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _table(
-            [l.colPlanet, l.colSign, l.fromLagna, l.fromMoon],
+            [l.colPlanet, l.colSign, l.colNakshatra, l.colMotion, l.fromLagna, l.fromMoon, l.colBindus, l.colHits],
             [
               for (final x in (part1['transits'] as List).cast<Map<String, dynamic>>())
                 [
                   planetName(x['id'] as String, lang),
-                  signName(x['sign'] as int, lang),
+                  '${signName(x['sign'] as int, lang)} ${digits((x['degree'] as num).toStringAsFixed(2), lang)}°',
+                  x['nakshatra'] == null
+                      ? '-'
+                      : '${nakshatraName(x['nakshatra'] as int, lang)}-${digits(x['pada'] as int, lang)}',
+                  term('terms', x['retrograde'] == true ? 'retrograde' : 'direct', lang),
                   digits(x['house_from_lagna'] as int, lang),
                   digits(x['house_from_moon'] as int, lang),
+                  x['bindus'] == null ? '-' : digits(x['bindus'] as int, lang),
+                  ((x['hits'] as List?) ?? const []).isEmpty
+                      ? '-'
+                      : (x['hits'] as List).cast<Map<String, dynamic>>().map(hit).join(', '),
                 ],
             ],
           ),
+          if (((part1['focus'] as List?) ?? const []).isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(l.focusScores, style: context.text.titleMedium),
+            ),
+            for (final f in (part1['focus'] as List).cast<Map<String, dynamic>>())
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  '${planetName(f['id'] as String, lang)} · ${l.score}: ${digits((f['score'] as num).round(), lang)}\n'
+                  '${l.scoreFrom}: ${(f['reasons'] as List).cast<Map<String, dynamic>>().map((r) => '${reason(r['code'] as String)} ${digits((r['points'] as num).round(), lang)}').join(', ')}',
+                ),
+              ),
+          ],
           if (status != null)
             Text(
               '${status['kind'] == 'sade_sati' ? l.saturnNote_sade_sati : l.saturnNote_ashtama_shani} '

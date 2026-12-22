@@ -88,8 +88,11 @@ class JplEphemeris(Ephemeris):
         dec = np.arcsin(np.sin(beta) * np.cos(eps) + np.cos(beta) * np.sin(eps) * np.sin(lam))
         return BodyPosition((lon - ayan) % 360, lat, speed - 3.82e-5, float(np.degrees(dec)))
 
-    def longitudes(self, jds, body, ayanamsa):
+    def longitudes(self, jds, body, ayanamsa, true_node=False):
         jds = np.asarray(jds, dtype=float)
+        if body in ("rahu", "ketu"):
+            turn = 180 if body == "ketu" else 0
+            return [(self.position(j, "rahu", ayanamsa, true_node).longitude + turn) % 360 for j in jds]
         t = self._time(jds)
         vectors = self._vector(t, body, False)
         out = []

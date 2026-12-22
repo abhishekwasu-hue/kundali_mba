@@ -13,8 +13,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Kundli';
 
   @override
-  String get promise =>
-      'Your kundli, in your language, with clear guidance for action';
+  String get promise => 'Your kundli, in your language, with clear guidance for action';
 
   @override
   String get createKundli => 'Create free kundli';
@@ -283,8 +282,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habit_daily => 'Daily';
 
   @override
-  String get questionsHelp =>
-      'Each question gets its own detailed section in your kundli.';
+  String get questionsHelp => 'Each question gets its own detailed section in your kundli.';
 
   @override
   String get addQuestion => 'Add a question';
@@ -344,19 +342,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentAge => 'I am 18 or older.';
 
   @override
-  String get consentStore =>
-      'I agree to the privacy notice for storing my details to prepare the kundli.';
+  String get consentStore => 'I agree to the privacy notice for storing my details to prepare the kundli.';
 
   @override
-  String get consentImprove =>
-      'Use my anonymised data to improve the service (optional).';
+  String get consentImprove => 'Use my anonymised data to improve the service (optional).';
 
   @override
   String get privacyNotice => 'Privacy notice';
 
   @override
-  String get disclaimer =>
-      'Guidance for self-reflection and action; not medical, legal or financial advice.';
+  String get disclaimer => 'Guidance for self-reflection and action; not medical, legal or financial advice.';
 
   @override
   String get generate => 'Generate my kundli';
@@ -374,8 +369,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get needConsent => 'Both required boxes must be ticked.';
 
   @override
-  String get date_out_of_range =>
-      'We can calculate births from 1850 to 2149 only.';
+  String get date_out_of_range => 'We can calculate births from 1850 to 2149 only.';
+
+  @override
+  String get reportDateRange => 'The report date must be after the birth and between 1900 and 2100.';
+
+  @override
+  String get reportDate => 'Report for which date? (optional)';
+
+  @override
+  String get today => 'Today';
 
   @override
   String get rateLimited => 'Too many attempts. Please try again later.';
@@ -509,7 +512,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentPeriod => 'Current period';
 
   @override
-  String get transitsTitle => 'Current transits';
+  String get transitsTitle => 'Planets today';
 
   @override
   String get fromLagna => 'From lagna';
@@ -518,12 +521,61 @@ class AppLocalizationsEn extends AppLocalizations {
   String get fromMoon => 'From Moon';
 
   @override
-  String get saturnNote_sade_sati =>
-      'A Sade Sati phase: a time for patience and planning.';
+  String get colMotion => 'Motion';
 
   @override
-  String get saturnNote_ashtama_shani =>
-      'An Ashtama Shani phase: a time for preparation and discipline.';
+  String get colBindus => 'Bindus';
+
+  @override
+  String get colHits => 'Natal points touched';
+
+  @override
+  String get focusScores => 'Scores of the focus planets';
+
+  @override
+  String get score => 'Score';
+
+  @override
+  String get scoreFrom => 'Made up of';
+
+  @override
+  String get score_dasha => 'dasha lord';
+
+  @override
+  String get score_natal_hit => 'natal points touched';
+
+  @override
+  String get score_own_or_exalted => 'own or exalted sign';
+
+  @override
+  String get score_double_transit => 'double transit';
+
+  @override
+  String get score_bindus_high => 'high bindus';
+
+  @override
+  String get score_bindus_low => 'low bindus';
+
+  @override
+  String get score_natal_yoga => 'natal yoga';
+
+  @override
+  String get score_lagna_lord => 'lagna lord';
+
+  @override
+  String get score_slow_planet => 'slow planet';
+
+  @override
+  String get hitConjunct => 'joined';
+
+  @override
+  String get hitAspect => 'aspect';
+
+  @override
+  String get saturnNote_sade_sati => 'A Sade Sati phase: a time for patience and planning.';
+
+  @override
+  String get saturnNote_ashtama_shani => 'An Ashtama Shani phase: a time for preparation and discipline.';
 
   @override
   String get birthDetails => 'Birth details';
@@ -532,7 +584,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentDasha => 'Current dasha';
 
   @override
-  String get generatedOn => 'Generated on';
+  String get generatedOn => 'Report date';
 
   @override
   String kundliOf(String name) {
@@ -579,8 +631,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signedIn => 'You are signed in.';
 
   @override
-  String get guestNote =>
-      'Guest kundlis are removed from the server after 7 days.';
+  String get guestNote => 'Guest kundlis are removed from the server after 7 days.';
 
   @override
   String get deleteData => 'Delete my data';

@@ -26,7 +26,7 @@ class Ephemeris(ABC):
         """Geocentric position of sun..saturn or rahu. `apparent` adds light time and aberration."""
 
     @abstractmethod
-    def longitudes(self, jds: Sequence[float], body: str, ayanamsa: str) -> list[float]:
+    def longitudes(self, jds: Sequence[float], body: str, ayanamsa: str, true_node: bool = False) -> list[float]:
         """Sidereal longitudes at many moments, for transit scans."""
 
     @abstractmethod

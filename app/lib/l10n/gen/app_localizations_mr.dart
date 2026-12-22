@@ -13,8 +13,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get appName => 'कुंडली';
 
   @override
-  String get promise =>
-      'तुमची कुंडली, तुमच्या भाषेत, कृतीसाठी स्पष्ट मार्गदर्शनासह';
+  String get promise => 'तुमची कुंडली, तुमच्या भाषेत, कृतीसाठी स्पष्ट मार्गदर्शनासह';
 
   @override
   String get createKundli => 'मोफत कुंडली बनवा';
@@ -154,12 +153,10 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get checkTime =>
-      'लग्न दोन राशींच्या सीमेजवळ आहे. थोड्या वेळेच्या फरकाने ते बदलते. कृपया जन्मवेळ एकदा तपासा.';
+  String get checkTime => 'लग्न दोन राशींच्या सीमेजवळ आहे. थोड्या वेळेच्या फरकाने ते बदलते. कृपया जन्मवेळ एकदा तपासा.';
 
   @override
-  String get whyWork =>
-      'तुमची कुंडली शक्यता दाखवते; तुमचे रोजचे काम निकाल ठरवते. म्हणून ही माहिती विचारतो.';
+  String get whyWork => 'तुमची कुंडली शक्यता दाखवते; तुमचे रोजचे काम निकाल ठरवते. म्हणून ही माहिती विचारतो.';
 
   @override
   String get mainActivity => 'सध्याचे मुख्य काम';
@@ -283,8 +280,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get habit_daily => 'रोज';
 
   @override
-  String get questionsHelp =>
-      'प्रत्येक प्रश्नाला तुमच्या कुंडलीत स्वतंत्र सविस्तर विभाग मिळतो.';
+  String get questionsHelp => 'प्रत्येक प्रश्नाला तुमच्या कुंडलीत स्वतंत्र सविस्तर विभाग मिळतो.';
 
   @override
   String get addQuestion => 'प्रश्न जोडा';
@@ -344,19 +340,16 @@ class AppLocalizationsMr extends AppLocalizations {
   String get consentAge => 'माझे वय १८ किंवा त्याहून अधिक आहे.';
 
   @override
-  String get consentStore =>
-      'कुंडली तयार करण्यासाठी माझे तपशील साठवण्यास मी संमती देतो/देते.';
+  String get consentStore => 'कुंडली तयार करण्यासाठी माझे तपशील साठवण्यास मी संमती देतो/देते.';
 
   @override
-  String get consentImprove =>
-      'सेवा सुधारण्यासाठी माझी निनावी माहिती वापरा (ऐच्छिक).';
+  String get consentImprove => 'सेवा सुधारण्यासाठी माझी निनावी माहिती वापरा (ऐच्छिक).';
 
   @override
   String get privacyNotice => 'गोपनीयता सूचना';
 
   @override
-  String get disclaimer =>
-      'हे आत्मचिंतन आणि कृतीसाठी मार्गदर्शन आहे; वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.';
+  String get disclaimer => 'हे आत्मचिंतन आणि कृतीसाठी मार्गदर्शन आहे; वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.';
 
   @override
   String get generate => 'माझी कुंडली बनवा';
@@ -374,8 +367,16 @@ class AppLocalizationsMr extends AppLocalizations {
   String get needConsent => 'पुढे जाण्यासाठी दोन्ही संमती आवश्यक आहेत.';
 
   @override
-  String get date_out_of_range =>
-      '१८५० ते २१४९ या वर्षांतील जन्मांसाठीच गणना शक्य आहे.';
+  String get date_out_of_range => '१८५० ते २१४९ या वर्षांतील जन्मांसाठीच गणना शक्य आहे.';
+
+  @override
+  String get reportDateRange => 'अहवालाची तारीख जन्मानंतरची आणि १९०० ते २१०० या वर्षांतील असावी.';
+
+  @override
+  String get reportDate => 'कोणत्या तारखेचा अहवाल? (ऐच्छिक)';
+
+  @override
+  String get today => 'आज';
 
   @override
   String get rateLimited => 'खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा करा.';
@@ -509,7 +510,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get currentPeriod => 'सध्याचा काळ';
 
   @override
-  String get transitsTitle => 'सध्याचे गोचर';
+  String get transitsTitle => 'आजची ग्रहस्थिती';
 
   @override
   String get fromLagna => 'लग्नापासून';
@@ -518,12 +519,61 @@ class AppLocalizationsMr extends AppLocalizations {
   String get fromMoon => 'चंद्रापासून';
 
   @override
-  String get saturnNote_sade_sati =>
-      'साडेसातीचा टप्पा: संयम आणि नियोजनाचा काळ.';
+  String get colMotion => 'गती';
 
   @override
-  String get saturnNote_ashtama_shani =>
-      'अष्टम शनीचा टप्पा: तयारी आणि शिस्तीचा काळ.';
+  String get colBindus => 'बिंदू';
+
+  @override
+  String get colHits => 'मूळ कुंडलीतील संबंध';
+
+  @override
+  String get focusScores => 'महत्त्वाच्या ग्रहांचे गुण';
+
+  @override
+  String get score => 'एकूण गुण';
+
+  @override
+  String get scoreFrom => 'गुण कशामुळे';
+
+  @override
+  String get score_dasha => 'दशा स्वामी';
+
+  @override
+  String get score_natal_hit => 'मूळ बिंदूंशी संबंध';
+
+  @override
+  String get score_own_or_exalted => 'स्वराशी / उच्च राशी';
+
+  @override
+  String get score_double_transit => 'गुरू-शनी दुहेरी गोचर';
+
+  @override
+  String get score_bindus_high => 'जास्त बिंदू';
+
+  @override
+  String get score_bindus_low => 'कमी बिंदू';
+
+  @override
+  String get score_natal_yoga => 'जन्मकुंडलीतील योग';
+
+  @override
+  String get score_lagna_lord => 'लग्नाचा स्वामी';
+
+  @override
+  String get score_slow_planet => 'हळू चालणारा ग्रह';
+
+  @override
+  String get hitConjunct => 'युती';
+
+  @override
+  String get hitAspect => 'दृष्टी';
+
+  @override
+  String get saturnNote_sade_sati => 'साडेसातीचा टप्पा: संयम आणि नियोजनाचा काळ.';
+
+  @override
+  String get saturnNote_ashtama_shani => 'अष्टम शनीचा टप्पा: तयारी आणि शिस्तीचा काळ.';
 
   @override
   String get birthDetails => 'जन्म तपशील';
@@ -532,7 +582,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get currentDasha => 'सध्याची दशा';
 
   @override
-  String get generatedOn => 'तयार केल्याची तारीख';
+  String get generatedOn => 'अहवालाची तारीख';
 
   @override
   String kundliOf(String name) {
@@ -579,8 +629,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get signedIn => 'तुम्ही साइन इन केले आहे.';
 
   @override
-  String get guestNote =>
-      'पाहुणे म्हणून बनवलेल्या कुंडल्या सर्व्हरवरून ७ दिवसांनी काढल्या जातात.';
+  String get guestNote => 'पाहुणे म्हणून बनवलेल्या कुंडल्या सर्व्हरवरून ७ दिवसांनी काढल्या जातात.';
 
   @override
   String get deleteData => 'माझी माहिती काढून टाका';

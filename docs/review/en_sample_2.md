@@ -138,6 +138,102 @@ October 2033 to March 2035: a favourable time to move ahead; work on peace of mi
 
 March 2035 to December 2036: a favourable time to move ahead; work on trying new things thoughtfully.
 
+## Planets today and in the coming months
+
+<!-- section: planets_now -->
+
+### Jupiter: an important planet for you now
+
+Vinay, Jupiter is the planet that gives you knowledge, guidance and growth. In your birth chart it sits in the field of thinking, study and matters of children, and it also looks after daily work, service and routine; faith, teachers and long journeys, so its movement can be clearly felt in your daily life (Jupiter: house of intellect, house of service and routine and house of fortune).
+
+Right now it is stirring money, savings and family talk (Leo sign, 2.65 degrees). Good advice, chances to learn and room to expand come your way. It connects with key points of your chart. Its own or exalted sign, in a helpful house, gives it good strength. It moves slowly, so its effect lasts for months. It is retrograde now, so it pays to revisit and complete what was left half done.
+
+It is not touching any birth point directly now, so its effect shows mainly in money, savings and family talk. It also looks towards change, research and shared money; daily work, service and routine; career, responsibility and public standing, so give these some attention too.
+
+Keep these dates in mind: on 25 January 2027 Jupiter enters the Cancer sign; on 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign; on 26 June 2027 Jupiter enters the Leo sign; on 12 January 2028 Jupiter turns retrograde at 3.26 degrees of the Virgo sign; on 14 May 2028 Jupiter turns direct at 23.28 degrees of the Leo sign. The Venus-Ketu dasha is running now (until October 2027), so read these dates together with it. From October 2027 the Sun-Sun dasha takes over (until January 2028), so read the later dates with that one. From 2 June 2026 to 31 October 2026 a similar pattern was present; your own direction and energy may have felt more active then. This pattern returns from 25 January 2027 to 26 June 2027, so put to use what that experience taught you.
+
+To use it well: Talk openly with an experienced person once a month. Choose one course or book and write a timetable to finish it. Decide on one small step before the dates arrive.
+
+### Ketu: an important planet for you now
+
+Vinay, Ketu is the planet that gives you focus, reflection and simplicity. In your birth chart it sits in the field of courage, contacts and your own effort, so its movement can be clearly felt in your daily life (Ketu: house of courage).
+
+Right now it is stirring your energy, confidence and way of being (Cancer sign, 29.12 degrees). It becomes easier to set aside extras and attend to what matters. It connects with key points of your chart. Its own dasha is running, which makes this matter more. It moves slowly, so its effect lasts for months.
+
+It connects directly with your mind, feelings and the mood at home, so these sides of work, money, partnership and mind come forward (your birth Moon). It also looks towards partner, partnerships and agreements, so give these some attention too.
+
+Keep these dates in mind: on 30 April 2028 Ketu passes over your lagna at 2.89 degrees of the Cancer sign. The Venus-Ketu dasha is running now (until October 2027), so read these dates together with it. From October 2027 the Sun-Sun dasha takes over (until January 2028), so read the later dates with that one.
+
+To use it well: Each week, drop one habit or thing you do not need. Meditate for a few minutes daily and review the day. Decide on one small step before the dates arrive.
+
+### Saturn: an important planet for you now
+
+Vinay, Saturn is the planet that gives you discipline, patience and responsibility. In your birth chart it sits in the field of income, friends and wishes fulfilled, and it also looks after partner, partnerships and agreements; change, research and shared money, so its movement can be clearly felt in your daily life (Saturn: house of gains, house of partnership and house of transformation).
+
+Right now it is stirring faith, teachers and long journeys (Pisces sign, 13.81 degrees). Steady effort builds a foundation that lasts. It connects with key points of your chart. It moves slowly, so its effect lasts for months. Jupiter and Saturn together activate important houses, which raises the chance of a solid step.
+
+It connects directly with confidence, authority and your tie with your father; your partner, relationships and comforts; inner reflection and letting go, so these sides of work, money, partnership and mind come forward (your birth Sun, your birth Venus, your birth Ketu). It also looks towards courage, contacts and your own effort; income, friends and wishes fulfilled; daily work, service and routine, so give these some attention too.
+
+Keep these dates in mind: on 3 June 2027 Saturn enters the Aries sign; on 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign; on 20 October 2027 Saturn enters the Pisces sign; on 24 December 2027 Saturn turns direct at 26.77 degrees of the Pisces sign; on 23 February 2028 Saturn enters the Aries sign. The Venus-Ketu dasha is running now (until October 2027), so read these dates together with it. From October 2027 the Sun-Sun dasha takes over (until January 2028), so read the later dates with that one.
+
+To use it well: Break one large task into small stages and note your progress weekly. Keep regular hours for sleep and work. Decide on one small step before the dates arrive.
+
+### Sun
+
+Sun is now at 6.21 degrees of the Sagittarius sign, passing through the field of daily work, service and routine (house of service and routine). You get a chance to step forward and own your work.
+
+### Moon
+
+The Moon is now at 11.18 degrees of the Taurus sign, passing through the field of income, friends and wishes fulfilled (house of gains), and because it changes sign every two or three days this mood lasts only briefly.
+
+### Mars
+
+Mars is now at 14.03 degrees of the Leo sign, passing through the field of money, savings and family talk (house of wealth). You find the strength to take up pending work and finish it.
+
+### Mercury
+
+Mercury is now at 0.34 degrees of the Sagittarius sign, passing through the field of daily work, service and routine (house of service and routine). Learning, writing and discussions gain pace.
+
+### Venus
+
+Venus is now at 19.96 degrees of the Libra sign, passing through the field of home, mother and peace of mind (house of home and comfort). You get a chance to warm your relationships and show your creative side.
+
+### Rahu
+
+Rahu is now at 29.12 degrees of the Capricorn sign, passing through the field of partner, partnerships and agreements (house of partnership). You feel drawn to new tools, new people and fresh experiments.
+
+### Key dates in the next 12 months
+
+On 10 January 2027 Mars turns retrograde at 16.19 degrees of the Leo sign.
+
+On 25 January 2027 Jupiter enters the Cancer sign.
+
+On 9 March 2027 Mars enters the Cancer sign.
+
+On 1 April 2027 Mars turns direct at 26.69 degrees of the Cancer sign.
+
+On 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign.
+
+On 26 April 2027 Mars enters the Leo sign.
+
+On 3 June 2027 Saturn enters the Aries sign.
+
+On 26 June 2027 Jupiter enters the Leo sign.
+
+On 5 July 2027 Mars enters the Virgo sign.
+
+On 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign.
+
+On 18 August 2027 Mars passes over your birth Ketu at 26.26 degrees of the Virgo sign.
+
+On 24 August 2027 Mars enters the Libra sign.
+
+On 8 October 2027 Mars enters the Scorpio sign.
+
+On 20 October 2027 Saturn enters the Pisces sign.
+
+On 26 November 2027 Jupiter enters the Virgo sign.
+
 ## A closing word for you
 
 <!-- section: closing -->

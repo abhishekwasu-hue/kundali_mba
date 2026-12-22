@@ -18,7 +18,7 @@ PERSON = Person(
 def test_template_analysis_passes_the_validator(cases, lang):
     for chart, transits, report in cases:
         analysis = TemplateNarrator().narrate(chart, report, PERSON, lang)
-        assert [s.id for s in analysis.sections][-3:] == ["plan_12m", "coming_years", "closing"]
+        assert [s.id for s in analysis.sections][-3:] == ["coming_years", "planets_now", "closing"]
         assert validate(analysis, lang, chart, transits, report, PERSON) == {}
         assert len(next(s for s in analysis.sections if s.id == "plan_12m").paragraphs) == 12
 
@@ -86,3 +86,48 @@ def test_dates_from_the_second_dasha_cycle_are_accepted():
     current = chart.running_dasha(date(2030, 1, 1))[1]
     assert (current.end.month, current.end.year) in facts.month_years
     assert 2199 not in facts.years
+
+
+def test_planets_section_covers_all_nine_at_the_right_length(cases):
+    for chart, _, report in cases:
+        for lang in ("mr", "hi", "en"):
+            section = next(
+                s for s in TemplateNarrator().narrate(chart, report, PERSON, lang).sections if s.id == "planets_now"
+            )
+            words: dict[str, int] = {}
+            for p in section.paragraphs:
+                words[p.planet] = words.get(p.planet, 0) + len(p.text.split())
+            focus = report.transit.focus
+            assert 2 <= len(focus) <= 3 and "moon" not in focus
+            assert set(words) == {*chart.planets, "key_dates"}
+            assert all(words[p] >= 120 for p in focus), words
+            assert all(words[p] >= 20 for p in chart.planets if p not in focus), words
+
+
+@pytest.mark.parametrize(
+    ("planet", "text", "expected"),
+    [
+        ("sun", "The Sun moves on 3 March 2027 ahead.", "date not in data"),
+        ("sun", "The Sun stands at 29.77 degrees.", "degree not in data"),
+        ("sun", "Short.", "at least 20 needed"),
+    ],
+)
+def test_planets_section_is_checked_against_the_transit_data(cases, planet, text, expected):
+    chart, transits, report = cases[0]
+    assert all(e.date != date(2027, 3, 3) for e in transits.events)
+    analysis = TemplateNarrator().narrate(chart, report, PERSON, "en")
+    section = next(s for s in analysis.sections if s.id == "planets_now")
+    for p in section.paragraphs:
+        if p.planet == planet:
+            p.text = text
+    problems = validate(analysis, "en", chart, transits, report, PERSON)
+    assert any(expected in x for x in problems.get("planets_now", [])), problems
+
+
+def test_planets_section_needs_every_planet_and_the_dates(cases):
+    chart, transits, report = cases[0]
+    analysis = TemplateNarrator().narrate(chart, report, PERSON, "en")
+    section = next(s for s in analysis.sections if s.id == "planets_now")
+    section.paragraphs = [p for p in section.paragraphs if p.planet not in ("ketu", "key_dates")]
+    problems = validate(analysis, "en", chart, transits, report, PERSON)["planets_now"]
+    assert "planet is missing: ketu" in problems and "the list of key dates is missing" in problems

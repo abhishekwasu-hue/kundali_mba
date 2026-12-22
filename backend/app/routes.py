@@ -74,6 +74,10 @@ def engine_call(function, *args):
         raise HTTPException(422, "badTime") from error
 
 
+# transits are looked at 12 months back and 10 years ahead, inside the ephemeris range
+REPORT_YEARS = (1900, 2100)
+
+
 # -- public ------------------------------------------------------------------------------------------------
 
 
@@ -256,6 +260,9 @@ def create_kundli(request: Request, db: DB, me: Me, body: KundliRequest):
         raise HTTPException(422, "needConsent")
     if len(body.questions) > get_settings().max_questions:
         raise HTTPException(422, "tooManyQuestions")
+    day = body.report_date
+    if day and not (REPORT_YEARS[0] <= day.year <= REPORT_YEARS[1] and day >= body.birth.birth_date):
+        raise HTTPException(422, "reportDateRange")
     throttle(request, "kundli", get_settings().generate_limit_per_hour)
     kundli = engine_call(service.create_kundli, db, me, body)
     return {"id": kundli.id, "status": kundli.status}

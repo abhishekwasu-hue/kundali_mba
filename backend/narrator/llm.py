@@ -4,6 +4,7 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
+from datetime import timedelta
 
 import anthropic
 from pydantic import BaseModel, ValidationError
@@ -59,6 +60,8 @@ class Narration:
 class _Paragraph(BaseModel):
     text: str
     basis_refs: list[str]
+    planet: str
+    heading: str
 
 
 class _Section(BaseModel):
@@ -119,13 +122,49 @@ Language: {language}. {address}
 - plan_12m: one paragraph for each of the 12 months in data.months, with focus, preparation and one habit.
 - coming_years: one line for each entry of data.phases.
 - family covers family and relationships. health_mind is lifestyle only.
+- planets_now: "Planets today and in the coming months", written only from data.transits. Every paragraph has
+  "planet" (a planet id, or "key_dates") and "heading" (only the first paragraph of each group has one).
+  First every planet in data.transits.focus, in that order: 3 to 5 short paragraphs and at least 130 words each
+  planet, covering (a) what it means in this chart: the houses it rules and sits in, in plain words; (b) what it is
+  doing now and why it matters for this person (use its reasons); (c) the houses and natal planets it touches and
+  what that brings in work, money, partners and mind; (d) the date windows ahead (ingress, stations, exact hits),
+  how they fit the running dasha, and, if data.transits.comparables has it, what the earlier similar period asked
+  for and when it returns; (e) action steps. Benefit first, astrological reason in brackets.
+  Then each of the other planets: one paragraph of 1 or 2 full sentences, at least 25 words, never a fragment;
+  the Moon gets exactly one sentence.
+  Last, "key_dates": one short paragraph per date of the next 12 months, in date order, at most 15.
+- In planets_now write full dates as day, month name, year; use only dates in data.transits. Give degrees only as
+  listed there, followed by the word for degrees. In every other section leave "planet" and "heading" empty.
 - closing: a short motivating message about karma, using the first name.
 - A period's "tone" is fixed by the data: never call a "prepare" period favourable or a "support" period difficult.
-- Write dates as month name and year, exactly as the month names in the style guide, separated by "-".
+- Outside planets_now, write dates as month name and year, with the month names of the style guide, separated
+  by "-".
 """
 LANGUAGE = {"mr": "Marathi", "hi": "Hindi", "en": "English"}
 ADDRESS = {"mr": "Address the reader as तुम्ही.", "hi": "Address the reader as आप.", "en": "Address the reader as you."}
-ANALYSIS_SECTIONS = ("career", "money", "question_", "plan_12m")
+ANALYSIS_SECTIONS = ("career", "money", "question_", "plan_12m", "planets_now")
+
+
+def transit_payload(chart: Chart, report: Report) -> dict | None:
+    t = report.transit
+    if t is None:
+        return None
+    year = report.as_of + timedelta(days=365)
+    return {
+        "focus": t.focus,
+        "reasons": {s.planet: [r.model_dump(exclude={"points"}) for r in s.reasons] for s in t.scores},
+        "today_positions": [
+            {**p.model_dump(mode="json"), "degree": round(p.degree, 2),
+             "house": chart.house_of_sign(p.sign)} for p in t.planets
+        ],  # fmt: skip
+        "natal": {
+            k: {"sign": p.sign, "degree": round(p.degree, 2), "house": chart.house_of_sign(p.sign),
+                "rules_houses": p.lord_of} for k, p in chart.planets.items()
+        },  # fmt: skip
+        "events_next_18_months": [e.model_dump(mode="json") for e in t.events],
+        "comparables": {k: c.model_dump(mode="json") for k, c in t.comparables.items()},
+        "key_dates_until": str(year),
+    }
 
 
 def payload(chart: Chart, transits: Transits, report: Report, person: Person) -> dict:
@@ -153,6 +192,7 @@ def payload(chart: Chart, transits: Transits, report: Report, person: Person) ->
         "months": [m.model_dump(mode="json") for m in report.months],
         "phases": [p.model_dump(mode="json") for p in report.phases],
         "saturn": [s.model_dump(mode="json") for s in transits.saturn_periods],
+        "transits": transit_payload(chart, report),
         "sign_numbering": "0 = Aries",
     }
 

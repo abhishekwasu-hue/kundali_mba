@@ -35,6 +35,10 @@ class Person(BaseModel):
 class Paragraph(BaseModel):
     text: str
     basis_refs: list[str] = []
+    # Used by the planets section: which planet the paragraph is about ("key_dates" for the dated list), and the
+    # sub-heading printed above it.
+    planet: str = ""
+    heading: str = ""
 
 
 class Section(BaseModel):
@@ -50,4 +54,4 @@ class Analysis(BaseModel):
 def section_ids(person: Person) -> list[str]:
     questions = [f"question_{i + 1}" for i in range(len(person.questions))]
     return ["personality", "career", "money", "learning", "family", "health_mind", *questions,
-            "plan_12m", "coming_years", "closing"]  # fmt: skip
+            "plan_12m", "coming_years", "planets_now", "closing"]  # fmt: skip

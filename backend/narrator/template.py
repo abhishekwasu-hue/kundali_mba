@@ -11,6 +11,7 @@ from backend import i18n
 from backend.findings import Finding, Report
 from backend.findings.scoring import config
 from backend.narrator.schema import Analysis, Paragraph, Person, Section, section_ids
+from backend.narrator.transit_section import transit_section
 from engine.models import Chart
 
 
@@ -84,6 +85,9 @@ class TemplateNarrator:
         sections = []
         for sid in section_ids(person):
             if only and sid not in only:
+                continue
+            if sid == "planets_now":
+                sections.append(transit_section(chart, report, person, lang))
                 continue
             if sid.startswith("question_"):
                 question = person.questions[int(sid.split("_")[1]) - 1]

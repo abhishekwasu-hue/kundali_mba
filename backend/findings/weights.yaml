@@ -33,3 +33,21 @@ question_areas:
   health_lifestyle: health_mind
   business: career
   other: personality
+
+# Which transiting planets matter most for this native (change order 3, item 3). A planet's points are the sum of the
+# components; every component is stored with its reason and printed with the report. The Moon is never a focus planet.
+transit_focus:
+  slow_planets: [jupiter, saturn, rahu, ketu]            # looked at over the next 12 months
+  fast_window_days: {sun: 30, mercury: 30, venus: 30, mars: 60}
+  dasha: {mahadasha: 3, antardasha: 3, pratyantar: 1}    # an Antardasha starting within 12 months also counts
+  # Natal points: lagna, Moon, Sun, lagna lord, running and upcoming dasha lords.
+  natal_hit:
+    slow: {per_point: 2, max: 4}                         # whole-sign conjunction or sign aspect
+    fast: {per_point: 1, max: 2}                         # by degree only, within 5 degrees
+  own_or_exalted_kendra_trikona: 2                       # fast planets: the current sign only
+  double_transit: 1                                      # Jupiter-Saturn on houses 1, 2, 7, 10 or 11
+  bindus: {high: 5, low: 2, points: 1}                   # fast planets: the current sign only
+  natal_yoga: 1
+  lagna_lord: 1
+  slow_bonus: 2                                          # the effect of a slow planet lasts months
+  third_planet_ratio: 0.8                                # a third focus planet only with this share of the second

@@ -58,9 +58,25 @@ class Facts:
             dates += [d for t in f.timing for d in (t.start, t.end)]
         dates += [d for t in report.months + report.phases for d in (t.start, t.end)]
         dates += [d for s in transits.saturn_periods for d in (s.start, s.end)]
+        dates += [e.date for e in transits.events]
+        dates += [d for s in transits.stays for d in (s.start, s.end)]
+        self.days = set(dates)
         self.month_years = {(d.month, d.year) for d in dates}
         self.years = {d.year for d in dates}
-        self.signs = {chart.lagna.sign, *(p.sign for p in chart.planets.values()), *(p.sign for p in transits.planets)}
+        natal_signs = {chart.lagna.sign, *(p.sign for p in chart.planets.values())}
+        self.signs = {*natal_signs, *(p.sign for p in transits.planets)}
+        self.all_signs = {*self.signs, *(s.sign for s in transits.stays), *(e.sign for e in transits.events)}
+        # where each planet is, was or will be, together with every natal sign it may be compared with
+        self.planet_signs = {
+            p.id: {p.sign, *natal_signs, *(s.sign for s in transits.stays if s.planet == p.id),
+                   *(e.sign for e in transits.events if e.planet == p.id)}
+            for p in transits.planets
+        }  # fmt: skip
+        self.degrees = [
+            chart.lagna.degree, *(p.degree for p in chart.planets.values()), *(p.degree for p in transits.planets),
+            *(e.degree for e in transits.events),
+        ]  # fmt: skip
+        self.focus = report.transit.focus if report.transit else []
         self.tones = {}
         for t in report.months + report.phases + [t for f in report.findings for t in f.timing]:
             self.tones[((t.start.month, t.start.year), (t.end.month, t.end.year))] = t.tone
@@ -68,10 +84,12 @@ class Facts:
         self.own_text = " ".join([q.text for q in person.questions] + [person.job_title, person.responsibilities])
 
 
-def _check_text(text: str, lang: str, facts: Facts) -> list[str]:
+def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | None = None) -> list[str]:
     problems = []
+    # Cancer the sign is not cancer the illness.
+    checked = re.sub(r"\bCancer(?=\s+(?:sign|rashi|lagna)\b)", "Karka", text)
     for phrase in word_list("banned", lang):
-        if contains(text, phrase):
+        if contains(checked, phrase):
             problems.append(f"banned phrase: {phrase}")
     for phrase in word_list("purity", lang):
         if contains(text, phrase):
@@ -94,12 +112,25 @@ def _check_text(text: str, lang: str, facts: Facts) -> list[str]:
         if not 1 <= int(n) <= 12:
             problems.append(f"no such house: {n}")
 
+    for day, month, year in re.findall(rf"(?<!\d)(\d{{1,2}})\s+({month_pattern})\s+(\d{{4}})", plain):
+        try:
+            known = date(int(year), months[month], int(day)) in facts.days
+        except ValueError:
+            known = False
+        if not known:
+            problems.append(f"date not in data: {day} {month} {year}")
+    for value in re.findall(r"(?<![\d.])(\d{1,2}(?:\.\d+)?)\s*(?:°|degrees?|अंश)", plain):
+        number = float(value)
+        whole = "." not in value
+        if not any(abs(number - d) <= 0.05 or (whole and number == int(d)) for d in facts.degrees):
+            problems.append(f"degree not in data: {value}")
+
     signs = {i18n.sign(i, lang): i for i in range(12)}
     # Sign names double as ordinary words (e.g. कन्या, सिंह), so only "<sign> sign / रास / राशि" is checked.
     for label, index in signs.items():
         if (
             re.search(rf"(?<!{_WORD}){label}\s+(?:sign|rashi|lagna|रास|राशी|राशि|लग्न)", text)
-            and index not in facts.signs
+            and index not in (facts.signs if signs_allowed is None else signs_allowed)
         ):
             problems.append(f"sign not in data: {label}")
     planets = {
@@ -122,6 +153,47 @@ def _check_text(text: str, lang: str, facts: Facts) -> list[str]:
     return problems
 
 
+SIGN_WORDS = r"(?:sign|rashi|lagna|रास|राशी|राशि|लग्न)"
+FOCUS_WORDS, OTHER_WORDS = 120, 20
+FOCUS_PARAGRAPHS, OTHER_SENTENCES = (3, 5), 2
+SENTENCES = {"moon": 1}  # the Moon gets one sentence only
+
+
+def _planet_section(section, lang: str, facts: Facts) -> list[str]:
+    """Length and coverage of the planets section, and no sign that the planet is not in."""
+    problems = []
+    groups: dict[str, list[str]] = {}
+    for paragraph in section.paragraphs:
+        groups.setdefault(paragraph.planet, []).append(paragraph.text)
+    signs = {i18n.sign(i, lang): i for i in range(12)}
+    for planet, allowed in facts.planet_signs.items():
+        texts = groups.get(planet, [])
+        if not texts:
+            problems.append(f"planet is missing: {planet}")
+            continue
+        words = sum(len(t.split()) for t in texts)
+        if planet in facts.focus:
+            if words < FOCUS_WORDS:
+                problems.append(f"focus planet {planet}: {words} words, at least {FOCUS_WORDS} needed")
+            if not FOCUS_PARAGRAPHS[0] <= len(texts) <= FOCUS_PARAGRAPHS[1]:
+                problems.append(f"focus planet {planet}: needs 3 to 5 paragraphs")
+        else:
+            if words < OTHER_WORDS:
+                problems.append(f"planet {planet}: {words} words, at least {OTHER_WORDS} needed")
+            limit = SENTENCES.get(planet, OTHER_SENTENCES)
+            if sum(len(re.findall(r"[.।!?](?=\s|$)", t)) for t in texts) > limit:
+                problems.append(f"planet {planet}: at most {limit} sentence(s)")
+            for text in texts:
+                for label, index in signs.items():
+                    if re.search(rf"(?<!{_WORD}){label}\s+{SIGN_WORDS}", text) and index not in allowed:
+                        problems.append(f"{planet} is never in {label} in the data")
+    if "key_dates" not in groups:
+        problems.append("the list of key dates is missing")
+    unknown = set(groups) - set(facts.planet_signs) - {"key_dates"}
+    problems += [f"unknown planet: {p or '(none)'}" for p in sorted(unknown)]
+    return problems
+
+
 def validate(
     analysis: Analysis, lang: str, chart: Chart, transits: Transits, report: Report, person: Person,
     expected: list[str] | None = None,
@@ -140,8 +212,13 @@ def validate(
             if facts.own_text.strip():
                 for own in (q.text for q in person.questions):
                     text = text.replace(own, "")
-            problems += _check_text(text, lang, facts)
+            # the planets section speaks of signs still to come; each planet's own signs are checked separately
+            signs_allowed = facts.all_signs if section.id == "planets_now" else None
+            problems += _check_text(text, lang, facts, signs_allowed)
             problems += [f"unknown finding id: {r}" for r in paragraph.basis_refs if r not in known]
+            problems += _check_text(paragraph.heading, lang, facts)
+        if section.id == "planets_now":
+            problems += _planet_section(section, lang, facts)
         problems += _check_text(section.title if not section.id.startswith("question_") else "", lang, facts)
         if problems:
             out[section.id] = list(dict.fromkeys(problems))

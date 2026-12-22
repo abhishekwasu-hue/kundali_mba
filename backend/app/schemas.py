@@ -64,6 +64,7 @@ class ProfileData(BaseModel):
 
 class KundliRequest(ProfileData):
     lang: Lang
+    report_date: date | None = None  # the day the report is written for; today when left out
     consent_age: bool
     consent_storage: bool
     consent_improve: bool = False

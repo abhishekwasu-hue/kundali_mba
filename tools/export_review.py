@@ -27,6 +27,8 @@ def markdown(lang: str, number: int, data, analysis) -> str:
     for section in analysis.sections:
         lines += ["", f"## {section.title}", "", f"<!-- section: {section.id} -->"]
         for paragraph in section.paragraphs:
+            if paragraph.heading:
+                lines += ["", f"### {paragraph.heading}"]
             lines += ["", paragraph.text]
     return "\n".join(lines) + "\n"
 
