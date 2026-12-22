@@ -22,9 +22,7 @@ DART = ROOT / "app/lib/generated/glossary.g.dart"
 def table(glossary: dict, lang: str) -> str:
     order = [lang] + [x for x in ("en", "mr", "hi") if x != lang]
     names = {"mr": "Marathi", "hi": "Hindi", "en": "English"}
-    head = f"\n| Group | Key | **{names[lang]} (use this)** | " + " | ".join(
-        names[x] for x in order[1:]
-    )
+    head = f"\n| Group | Key | **{names[lang]} (use this)** | " + " | ".join(names[x] for x in order[1:])
     rows = [head + " |", "|---|---|---|---|---|"]
     for group, entries in glossary.items():
         if group.startswith("_"):
@@ -50,10 +48,7 @@ def dart(glossary: dict) -> str:
         for key, entry in entries.items():
             cells = [f"'{x}': {json.dumps(entry[x], ensure_ascii=False)}" for x in ("mr", "hi", "en")]
             if "abbr" in entry:
-                cells += [
-                    f"'abbr_{x}': {json.dumps(entry['abbr'][x], ensure_ascii=False)}"
-                    for x in ("mr", "hi", "en")
-                ]
+                cells += [f"'abbr_{x}': {json.dumps(entry['abbr'][x], ensure_ascii=False)}" for x in ("mr", "hi", "en")]
             out.append(f"    '{key}': {{{', '.join(cells)}}},")
         out.append("  },")
     out.append("};")

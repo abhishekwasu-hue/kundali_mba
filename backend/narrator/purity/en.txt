@@ -1,0 +1,1 @@
+# English reports: any Devanagari is rejected by code

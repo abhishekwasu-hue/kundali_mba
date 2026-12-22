@@ -1,0 +1,47 @@
+# one phrase per line, matched as whole words, case-insensitive
+danger
+dangerous
+bad period
+bad time
+ruin
+ruined
+avoid at all costs
+curse
+cursed
+death
+die
+dies
+dying
+fatal
+life span
+lifespan
+longevity
+accident
+accidents
+cancer
+heart attack
+surgery
+disease
+illness
+divorce
+100%
+guaranteed
+guarantee
+certainly will
+definitely will
+without fail
+gemstone
+sapphire
+must wear
+perform a puja
+pay for
+cure
+cures
+buy shares
+invest in
+leverage
+intraday
+stock market
+take a loan
+stop your medicine
+file a case

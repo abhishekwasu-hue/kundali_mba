@@ -22,8 +22,8 @@ from engine.panchang import sun_times
 from engine.positions import separation
 from engine.timezones import jd_to_datetime
 
-NAISARGIKA = {p: 60 * n / 7 for p, n in
-              {"sun": 7, "moon": 6, "venus": 5, "jupiter": 4, "mercury": 3, "mars": 2, "saturn": 1}.items()}  # fmt: skip
+_WEIGHTS = {"sun": 7, "moon": 6, "venus": 5, "jupiter": 4, "mercury": 3, "mars": 2, "saturn": 1}
+NAISARGIKA = {p: 60 * n / 7 for p, n in _WEIGHTS.items()}
 # Planetary hours run in descending order of orbital period.
 HORA_ORDER = ["saturn", "jupiter", "mars", "sun", "venus", "mercury", "moon"]
 # Surya Siddhanta ch. 1: civil days from creation to the start of Kali Yuga (Julian day 588465.5, a Friday).

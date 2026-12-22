@@ -1,0 +1,225 @@
+# Template narrator sentences. Benefit first, plain words; the astrological reason is added in brackets by code.
+titles:
+  personality: {mr: "व्यक्तिमत्त्व आणि तुमची ताकद", hi: "व्यक्तित्व और आपकी ताकत", en: "Your personality and strengths"}
+  career: {mr: "काम आणि करिअरची दिशा", hi: "काम और करियर की दिशा", en: "Career and work direction"}
+  money: {mr: "पैसा आणि आर्थिक प्रगती", hi: "पैसा और आर्थिक प्रगति", en: "Money and financial growth"}
+  learning: {mr: "शिक्षण आणि नवीन कौशल्य", hi: "पढ़ाई और नया कौशल", en: "Learning and education"}
+  family: {mr: "कुटुंब आणि नाती", hi: "परिवार और रिश्ते", en: "Family and relationships"}
+  health_mind: {mr: "आरोग्यदायी सवयी, मन आणि दिनक्रम", hi: "सेहतमंद आदतें, मन और दिनचर्या", en: "Health habits, mind and daily routine"}
+  question: {mr: "तुमचा प्रश्न", hi: "आपका प्रश्न", en: "Your question"}
+  plan_12m: {mr: "पुढील १२ महिन्यांचा कृती आराखडा", hi: "अगले १२ महीनों की कार्य योजना", en: "Your next 12 months"}
+  coming_years: {mr: "येणारी वर्षे", hi: "आने वाले वर्ष", en: "Coming years"}
+  closing: {mr: "शेवटी, तुमच्यासाठी", hi: "अंत में, आपके लिए", en: "A closing word for you"}
+
+areas:
+  personality:
+    strength:
+      mr: "{name}, तुमच्या स्वभावात आत्मविश्वास आणि पुढाकाराची चांगली ताकद आहे."
+      hi: "{name}, आपके स्वभाव में आत्मविश्वास और पहल करने की अच्छी ताकत है।"
+      en: "{name}, your nature carries good confidence and the courage to take the first step."
+    attention:
+      mr: "{name}, तुमचा आत्मविश्वास सरावाने आणि सातत्याने हळूहळू अधिक भक्कम होतो."
+      hi: "{name}, आपका आत्मविश्वास अभ्यास और निरंतरता से धीरे-धीरे और मज़बूत होता है।"
+      en: "{name}, your confidence grows stronger step by step through practice and steadiness."
+    action:
+      mr: "या आठवड्यात स्वतःचे एक बलस्थान निवडा आणि ते रोज वापरा."
+      hi: "इस सप्ताह अपनी एक खूबी चुनें और उसे रोज़ इस्तेमाल करें।"
+      en: "This week, pick one of your strengths and use it every day."
+  career:
+    strength:
+      mr: "कामात जबाबदारी घेतल्यास तुम्हाला ओळख आणि प्रगती मिळू शकते."
+      hi: "काम में ज़िम्मेदारी लेने से आपको पहचान और प्रगति मिल सकती है।"
+      en: "Taking responsibility at work can bring you recognition and growth."
+    attention:
+      mr: "कामातील प्रगतीसाठी नियोजन आणि नवीन कौशल्य तुम्हाला मोठी साथ देतील."
+      hi: "काम में प्रगति के लिए योजना और नया कौशल आपका बड़ा सहारा बनेंगे।"
+      en: "Planning ahead and one new skill will carry your work forward."
+    action:
+      mr: "{context}रोज २० मिनिटे कामाशी संबंधित एक कौशल्य वाढवा."
+      hi: "{context}रोज़ २० मिनट काम से जुड़ा एक कौशल बढ़ाएँ।"
+      en: "{context}Spend 20 minutes a day building one skill your work needs."
+  money:
+    strength:
+      mr: "शिस्तीने वागल्यास तुमची बचत आणि आर्थिक स्थैर्य वाढू शकते."
+      hi: "अनुशासन रखने से आपकी बचत और आर्थिक स्थिरता बढ़ सकती है।"
+      en: "With discipline, your savings and financial steadiness can grow."
+    attention:
+      mr: "खर्चाचे नीट नियोजन केल्यास तुमचा आर्थिक पाया मजबूत होईल."
+      hi: "खर्च की ठीक योजना बनाने से आपकी आर्थिक नींव मज़बूत होगी।"
+      en: "A clear spending plan will make your financial base strong."
+    action:
+      mr: "या महिन्यापासून खर्चाची नोंद ठेवा; मोठ्या निर्णयांसाठी पात्र सल्लागाराची मदत घ्या."
+      hi: "इस महीने से खर्च लिखना शुरू करें; बड़े निर्णयों के लिए योग्य सलाहकार की मदद लें।"
+      en: "Start recording expenses this month, and ask a qualified adviser before big decisions."
+  learning:
+    strength:
+      mr: "नवीन गोष्टी समजून घेण्याची आणि शिकण्याची तुमची क्षमता चांगली आहे."
+      hi: "नई बातें समझने और सीखने की आपकी क्षमता अच्छी है।"
+      en: "You understand and pick up new things well."
+    attention:
+      mr: "छोट्या पण नियमित अभ्यासातून तुम्हाला उत्तम यश मिळू शकते."
+      hi: "छोटे लेकिन नियमित अध्ययन से आपको बहुत अच्छी सफलता मिल सकती है।"
+      en: "Short, regular study sessions can take you a long way."
+    action:
+      mr: "एक विषय निवडा आणि आठवड्यात तीन वेळा ३० मिनिटे अभ्यास करा."
+      hi: "एक विषय चुनें और सप्ताह में तीन बार ३० मिनट पढ़ें।"
+      en: "Choose one subject and study it for 30 minutes, three times a week."
+  family:
+    strength:
+      mr: "घरातील आपुलकी आणि नाती तुम्हाला आधार देतात."
+      hi: "घर का अपनापन और रिश्ते आपको सहारा देते हैं।"
+      en: "Warmth at home and close relationships give you support."
+    attention:
+      mr: "संयमाने आणि मोकळ्या संवादाने तुमची नाती अधिक घट्ट होतात."
+      hi: "धैर्य और खुली बातचीत से आपके रिश्ते और गहरे होते हैं।"
+      en: "Patience and open talk make your relationships closer."
+    action:
+      mr: "आठवड्यातील एक संध्याकाळ पूर्णपणे घरच्यांसाठी ठेवा."
+      hi: "सप्ताह की एक शाम पूरी तरह घर वालों के लिए रखें।"
+      en: "Keep one evening a week fully for your family."
+  relationships:
+    strength:
+      mr: "जोडीदारीत आणि भागीदारीत विश्वास निर्माण करण्याची तुमच्यात चांगली क्षमता आहे."
+      hi: "जीवनसाथी और साझेदारी में भरोसा बनाने की आपमें अच्छी क्षमता है।"
+      en: "You have a good ability to build trust with a partner."
+    attention:
+      mr: "स्पष्ट बोलणी आणि संयम ठेवल्यास भागीदारी अधिक समाधानकारक होते."
+      hi: "साफ़ बातचीत और धैर्य रखने से साझेदारी अधिक संतोष देती है।"
+      en: "Clear agreements and patience make partnership more rewarding."
+    action:
+      mr: "आठवड्यातून एकदा समोरच्याचे म्हणणे न थांबवता पूर्ण ऐका."
+      hi: "सप्ताह में एक बार सामने वाले की पूरी बात बिना टोके सुनें।"
+      en: "Once a week, listen to your partner fully without interrupting."
+  health_mind:
+    strength:
+      mr: "नियमित दिनक्रम ठेवल्यास तुमची ऊर्जा आणि मनाची शांती टिकून राहते."
+      hi: "नियमित दिनचर्या से आपकी ऊर्जा और मन की शांति बनी रहती है।"
+      en: "A steady routine keeps your energy and peace of mind."
+    attention:
+      mr: "विश्रांती आणि दिनक्रमाकडे थोडे जास्त लक्ष दिल्यास तुम्हाला ताजेतवाने वाटेल."
+      hi: "आराम और दिनचर्या पर थोड़ा ज़्यादा ध्यान देने से आप तरोताज़ा महसूस करेंगे।"
+      en: "A little more care for rest and routine will leave you refreshed."
+    action:
+      mr: "रोज वेळेवर झोपा, १० मिनिटे प्राणायाम करा; तब्येतीच्या तक्रारीसाठी डॉक्टरांचा सल्ला घ्या."
+      hi: "रोज़ समय पर सोएँ, १० मिनट प्राणायाम करें; सेहत की किसी शिकायत पर डॉक्टर से सलाह लें।"
+      en: "Sleep on time and breathe deeply for 10 minutes; see a doctor about any health concern."
+
+house:
+  strength:
+    mr: "या क्षेत्रात तुम्हाला चांगले बळ मिळते."
+    hi: "इस क्षेत्र में आपको अच्छा बल मिलता है।"
+    en: "This part of life has good natural support."
+  attention:
+    mr: "या क्षेत्रात थोडे नियोजन केल्यास तुम्हाला चांगले फळ मिळेल."
+    hi: "इस क्षेत्र में थोड़ी योजना से आपको अच्छा फल मिलेगा।"
+    en: "A little planning here will repay you well."
+
+yoga:
+  raja_kendra_trikona: {mr: "पुढाकार घेतल्यास तुम्हाला मान आणि जबाबदारी मिळण्याची चांगली संधी आहे.", hi: "पहल करने पर आपको सम्मान और ज़िम्मेदारी मिलने का अच्छा अवसर है।", en: "When you take initiative, you have a good chance of respect and responsibility."}
+  dhana: {mr: "कष्टातून कमाई आणि बचत उभी करण्याची तुमच्यात चांगली क्षमता आहे.", hi: "मेहनत से कमाई और बचत खड़ी करने की आपमें अच्छी क्षमता है।", en: "You have a good capacity to build earnings and savings through effort."}
+  ruchaka: {mr: "धैर्य आणि कृतिशीलता ही तुमची मोठी ताकद आहे.", hi: "साहस और कर्मठता आपकी बड़ी ताकत है।", en: "Courage and action are great strengths of yours."}
+  bhadra: {mr: "बुद्धी आणि बोलण्याचे कौशल्य तुम्हाला पुढे नेते.", hi: "बुद्धि और बोलने का कौशल आपको आगे ले जाता है।", en: "Clear thinking and speech carry you forward."}
+  hamsa: {mr: "ज्ञान आणि चांगले मूल्य यांमुळे लोक तुमच्यावर विश्वास ठेवतात.", hi: "ज्ञान और अच्छे मूल्यों के कारण लोग आप पर भरोसा करते हैं।", en: "Your knowledge and values make people trust you."}
+  malavya: {mr: "सौंदर्यदृष्टी आणि नाती जपण्याची कला तुम्हाला लाभते.", hi: "सौंदर्य दृष्टि और रिश्ते निभाने की कला आपको मिलती है।", en: "You are gifted with good taste and the art of keeping relationships."}
+  shasha: {mr: "संयम आणि शिस्त यांतून तुम्ही मोठी जबाबदारी पेलू शकता.", hi: "धैर्य और अनुशासन से आप बड़ी ज़िम्मेदारी संभाल सकते हैं।", en: "Patience and discipline let you carry large responsibilities."}
+  gajakesari: {mr: "विचारपूर्वक वागणे तुम्हाला आदर आणि चांगली साथ मिळवून देते.", hi: "सोच-समझकर चलना आपको आदर और अच्छा साथ दिलाता है।", en: "Thoughtful conduct earns you regard and good company."}
+  budha_aditya: {mr: "विश्लेषण आणि मांडणी करण्याची तुमची क्षमता उपयोगी ठरते.", hi: "विश्लेषण और प्रस्तुति की आपकी क्षमता काम आती है।", en: "Your ability to analyse and explain serves you well."}
+  chandra_mangala: {mr: "उत्साह आणि उद्यमशीलता तुम्हाला कमाईचे नवे मार्ग दाखवू शकते.", hi: "उत्साह और उद्यम आपको कमाई के नए रास्ते दिखा सकते हैं।", en: "Energy and enterprise can show you new ways to earn."}
+  neecha_bhanga: {mr: "सुरुवातीच्या अडचणींमधून शिकून तुम्ही विशेष प्रगती करू शकता.", hi: "शुरुआती कठिनाइयों से सीखकर आप विशेष प्रगति कर सकते हैं।", en: "By learning from early hurdles, you can rise in a special way."}
+  vipareeta_raja: {mr: "कठीण परिस्थितीत शांत राहून मार्ग काढण्याची तुमच्यात क्षमता आहे.", hi: "कठिन हालात में शांत रहकर रास्ता निकालने की क्षमता आपमें है।", en: "You can stay calm and find a way through demanding situations."}
+  parivartana: {mr: "आयुष्यातील दोन क्षेत्रे एकमेकांना बळ देतात.", hi: "जीवन के दो क्षेत्र एक-दूसरे को बल देते हैं।", en: "Two areas of your life strengthen each other."}
+  dainya: {mr: "दोन क्षेत्रांत समतोल ठेवण्याचे नियोजन तुम्हाला उपयोगी पडेल.", hi: "दो क्षेत्रों में संतुलन की योजना आपके काम आएगी।", en: "Planning the balance between two areas of life will help you."}
+  kemadruma: {mr: "आपली माणसे आणि दिनक्रम जोडून ठेवल्यास तुमचे मन स्थिर राहते.", hi: "अपनों और दिनचर्या से जुड़े रहने पर आपका मन स्थिर रहता है।", en: "Staying close to your people and routine keeps your mind steady."}
+
+saturn:
+  sade_sati:
+    mr: "हा काळ संयम, जबाबदारी आणि पक्का पाया उभारण्याचा आहे."
+    hi: "यह अवधि धैर्य, ज़िम्मेदारी और पक्की नींव बनाने की है।"
+    en: "This is a time for patience, responsibility and building firm foundations."
+  ashtama_shani:
+    mr: "हा काळ घाई टाळून, तयारीने आणि शिस्तीने पुढे जाण्याचा आहे."
+    hi: "यह अवधि जल्दबाज़ी छोड़कर तैयारी और अनुशासन से आगे बढ़ने की है।"
+    en: "This is a time to move forward with preparation and discipline, without hurry."
+
+# Focus by the running Pratyantar lord: karakas of the planets, BPHS ch. 32.
+focus:
+  sun: {mr: "नेतृत्व आणि स्पष्ट निर्णय", hi: "नेतृत्व और स्पष्ट निर्णय", en: "leadership and clear decisions"}
+  moon: {mr: "मनाची शांती आणि घर", hi: "मन की शांति और घर", en: "peace of mind and home"}
+  mars: {mr: "कृती आणि अपूर्ण कामे पूर्ण करणे", hi: "पहल और अधूरे काम पूरे करना", en: "action and finishing pending work"}
+  mercury: {mr: "शिकणे, लेखन आणि संवाद", hi: "सीखना, लिखना और संवाद", en: "learning, writing and communication"}
+  jupiter: {mr: "ज्ञान, मार्गदर्शन आणि विस्तार", hi: "ज्ञान, मार्गदर्शन और विस्तार", en: "knowledge, guidance and growth"}
+  venus: {mr: "नाती, कला आणि समतोल", hi: "रिश्ते, कला और संतुलन", en: "relationships, creativity and balance"}
+  saturn: {mr: "शिस्त, सातत्य आणि जबाबदारी", hi: "अनुशासन, निरंतरता और ज़िम्मेदारी", en: "discipline, consistency and duty"}
+  rahu: {mr: "नवीन गोष्टी विचारपूर्वक आजमावणे", hi: "नई चीज़ें सोच-समझकर आज़माना", en: "trying new things thoughtfully"}
+  ketu: {mr: "साधेपणा, चिंतन आणि आवराआवर", hi: "सादगी, चिंतन और व्यवस्थित करना", en: "simplicity, reflection and tidying up"}
+
+habit:
+  sun: {mr: "सकाळची नियमित सुरुवात", hi: "सुबह की नियमित शुरुआत", en: "a regular early start"}
+  moon: {mr: "रोज १० मिनिटे ध्यान", hi: "रोज़ १० मिनट ध्यान", en: "10 minutes of daily meditation"}
+  mars: {mr: "रोजचा व्यायाम", hi: "रोज़ का व्यायाम", en: "daily exercise"}
+  mercury: {mr: "रोज एक पान लिहिणे", hi: "रोज़ एक पन्ना लिखना", en: "writing one page a day"}
+  jupiter: {mr: "रोज २० मिनिटे वाचन", hi: "रोज़ २० मिनट पढ़ना", en: "20 minutes of daily reading"}
+  venus: {mr: "घरच्यांसाठी ठरावीक वेळ", hi: "घर वालों के लिए तय समय", en: "fixed time for loved ones"}
+  saturn: {mr: "एक काम रोज वेळेवर पूर्ण करणे", hi: "रोज़ एक काम समय पर पूरा करना", en: "finishing one task on time each day"}
+  rahu: {mr: "फोनपासून रोज एक तास दूर राहणे", hi: "रोज़ एक घंटा फ़ोन से दूर रहना", en: "one phone-free hour a day"}
+  ketu: {mr: "रोज पाच मिनिटे शांत श्वसन", hi: "रोज़ पाँच मिनट शांत साँस", en: "five minutes of quiet breathing"}
+
+tone:
+  support:
+    mr: "पुढाकारासाठी अनुकूल काळ"
+    hi: "पहल के लिए अनुकूल समय"
+    en: "a favourable time to move ahead"
+  prepare:
+    mr: "तयारी आणि नियोजनाचा काळ"
+    hi: "तैयारी और योजना का समय"
+    en: "a time to prepare and plan"
+
+text:
+  month_line:
+    mr: "{month}: {tone}. लक्ष {focus} यांवर ठेवा; सवय - {habit}."
+    hi: "{month}: {tone}। ध्यान {focus} पर रखें; आदत - {habit}।"
+    en: "{month}: {tone}. Focus on {focus}; habit to keep - {habit}."
+  phase_line:
+    mr: "{start} ते {end}: {tone}; {focus} यांवर काम करा."
+    hi: "{start} से {end}: {tone}; {focus} पर काम करें।"
+    en: "{start} to {end}: {tone}; work on {focus}."
+  best_periods:
+    mr: "पुढाकारासाठी चांगले काळ: {periods}."
+    hi: "पहल के लिए अच्छे समय: {periods}।"
+    en: "Good periods to move ahead: {periods}."
+  slow_periods:
+    mr: "तयारीसाठी वापरण्याचे काळ: {periods}."
+    hi: "तैयारी में लगाने के समय: {periods}।"
+    en: "Periods to use for preparation: {periods}."
+  answer_support:
+    mr: "हो, प्रयत्नांना चांगली साथ मिळू शकते. नियोजन आणि सातत्य ठेवल्यास तुम्ही पुढे जाल."
+    hi: "हाँ, आपके प्रयासों को अच्छा सहारा मिल सकता है। योजना और निरंतरता रखें तो आप आगे बढ़ेंगे।"
+    en: "Yes, your effort can be well supported. With a plan and steadiness, you can move ahead."
+  answer_prepare:
+    mr: "मार्ग खुला आहे, पण आधी तयारी केल्यास तुम्हाला चांगले फळ मिळेल."
+    hi: "रास्ता खुला है, पर पहले तैयारी करने से आपको अच्छा फल मिलेगा।"
+    en: "The way is open, and preparing first will bring you a better result."
+  steps:
+    mr: "कृतीची पावले: ध्येय एका वाक्यात लिहा, पहिले छोटे पाऊल या आठवड्यात उचला आणि महिन्याच्या शेवटी प्रगती तपासा."
+    hi: "कदम: लक्ष्य को एक वाक्य में लिखें, पहला छोटा कदम इसी सप्ताह उठाएँ और महीने के अंत में प्रगति देखें।"
+    en: "Steps: write your goal in one sentence, take the first small step this week, and review progress monthly."
+  example:
+    mr: "उदाहरणार्थ, अशाच परिस्थितीतील एखादी व्यक्ती रोज अर्धा तास राखून ठेवते आणि सहा महिन्यांत ठळक प्रगती पाहते."
+    hi: "उदाहरण के लिए, ऐसी ही स्थिति वाला कोई व्यक्ति रोज़ आधा घंटा अलग रखता है और छह महीने में साफ़ प्रगति देखता है।"
+    en: "For example, a person in a similar situation might keep half an hour a day and see clear progress in six months."
+  long_hours:
+    mr: "तुमचे कामाचे तास जास्त आहेत, म्हणून लहान पावले निवडा. "
+    hi: "आपके काम के घंटे लंबे हैं, इसलिए छोटे कदम चुनें। "
+    en: "Your working days are long, so choose small steps. "
+  unknown_time:
+    mr: "जन्मवेळ माहीत नसल्याने हे विश्लेषण चंद्रराशीवरून केले आहे."
+    hi: "जन्म समय पता न होने से यह विश्लेषण चंद्र राशि से किया गया है।"
+    en: "Because the birth time is not known, this analysis is read from the Moon sign."
+  near_border:
+    mr: "तुमचे लग्न दोन राशींच्या सीमेजवळ आहे. जन्मवेळेत थोडा फरक लग्न बदलू शकतो, म्हणून वेळ एकदा तपासा."
+    hi: "आपका लग्न दो राशियों की सीमा के पास है। जन्म समय में थोड़ा अंतर लग्न बदल सकता है, इसलिए समय एक बार जाँच लें।"
+    en: "Your lagna is close to a sign border. A small difference in birth time changes it, so please check the time once."
+  closing:
+    mr: "{name}, कुंडली शक्यता दाखवते; त्यांचे फळ तुमच्या कर्मातून मिळते. आज एक छोटे पाऊल उचला आणि सातत्य ठेवा."
+    hi: "{name}, कुंडली संभावनाएँ दिखाती है; उनका फल आपके कर्म से मिलता है। आज एक छोटा कदम उठाएँ और निरंतरता रखें।"
+    en: "{name}, your kundli shows possibilities; your karma turns them into results. Take one small step today and keep going."

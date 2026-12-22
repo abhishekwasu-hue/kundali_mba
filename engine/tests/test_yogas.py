@@ -9,11 +9,12 @@ from engine.yogas import evaluate_yogas, load_rules
 def make(signs: dict, lagna=0, combust=()):
     """Planets placed mid-sign; unnamed ones are spread over signs 2, 5, 8, 11."""
     out = {}
+    lords = [SIGN_LORDS[(lagna + h) % 12] for h in range(12)]
     for i, name in enumerate(PLANETS):
         sign = signs.get(name, (2, 5, 8, 11)[i % 4])
         out[name] = Planet(
             id=name, **point(sign * 30 + 15), speed=1, retrograde=False, combust=name in combust,
-            house=(sign - lagna) % 12 + 1, lord_of=[h for h in range(1, 13) if SIGN_LORDS[(lagna + h - 1) % 12] == name],
+            house=(sign - lagna) % 12 + 1, lord_of=[h + 1 for h, lord in enumerate(lords) if lord == name],
             dignity=dignity(name, sign), baladi="yuva",
         )  # fmt: skip
     return out
