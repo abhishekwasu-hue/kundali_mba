@@ -86,6 +86,25 @@ def period_tone(chart: Chart, lords: list[str]) -> Tone:
     return "support" if value >= 0.5 else "prepare"
 
 
+def _without(timings: list[Timing], windows: list[tuple[date, date]]) -> list[Timing]:
+    """Cut the Saturn windows out of support timings; prepare timings stay as they are."""
+    out = []
+    for t in timings:
+        if t.tone != "support":
+            out.append(t)
+            continue
+        parts = [(t.start, t.end)]
+        for begin, finish in windows:
+            parts = [
+                piece
+                for a, b in parts
+                for piece in ((a, min(b, begin)), (max(a, finish), b))
+                if piece[0] < piece[1]
+            ]
+        out += [t.model_copy(update={"start": a, "end": b}) for a, b in parts if (b - a).days >= 30]
+    return out
+
+
 def _antardashas(chart: Chart, start: date, end: date) -> list[tuple[DashaPeriod, DashaPeriod]]:
     return [(m, a) for m in chart.dashas for a in m.children if a.end > start and a.start < end]
 
@@ -94,7 +113,7 @@ def _pratyantar_lords(chart: Chart, day: date) -> list[str]:
     return [p.lord for p in chart.running_dasha(day)]
 
 
-def monthly_plan(chart: Chart, today: date) -> list[Timing]:
+def monthly_plan(chart: Chart, today: date, windows: list[tuple[date, date]] = ()) -> list[Timing]:
     out = []
     year, month = today.year, today.month
     for _ in range(12):
@@ -102,7 +121,9 @@ def monthly_plan(chart: Chart, today: date) -> list[Timing]:
         year, month = (year + 1, 1) if month == 12 else (year, month + 1)
         last = date(year, month, 1)
         lords = _pratyantar_lords(chart, first + timedelta(days=14))
-        out.append(Timing(start=first, end=last, dasha=lords, tone=period_tone(chart, lords)))
+        saturn = any(begin < last and finish > first for begin, finish in windows)
+        tone = "prepare" if saturn else period_tone(chart, lords)
+        out.append(Timing(start=first, end=last, dasha=lords, tone=tone))
     return out
 
 
@@ -252,6 +273,11 @@ def build(chart: Chart, transits: Transits, today: date | None = None) -> Report
                     remedies=["routine", "pranayama"],
                 )
             )
+    # A Saturn period is "prepare", so no month and no health period inside it is also called favourable.
+    windows = [(f.timing[0].start, f.timing[0].end) for f in findings if f.id.startswith("saturn_")]
+    for f in findings:
+        if f.area == "health_mind" and not f.id.startswith("saturn_"):
+            f.timing = _without(f.timing, windows)
     areas = {}
     for name in config()["areas"]:
         mine = [f for f in findings if f.area == name]
@@ -263,6 +289,6 @@ def build(chart: Chart, transits: Transits, today: date | None = None) -> Report
         house_scores=[house_score(chart, n) for n in range(1, 13)],
         areas=areas,
         findings=findings,
-        months=monthly_plan(chart, today),
+        months=monthly_plan(chart, today, windows),
         phases=long_phases(chart, today),
     )

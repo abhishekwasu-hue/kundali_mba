@@ -1,0 +1,90 @@
+"""Encryption at rest, sign-in tokens, one-time codes and rate limits."""
+
+import base64
+import hashlib
+import hmac
+import json
+import secrets
+import time
+from collections import defaultdict, deque
+from functools import cache
+from threading import Lock
+
+from cryptography.fernet import Fernet
+
+from backend.app.config import get_settings
+
+TOKEN_DAYS = 90
+
+
+@cache
+def _derive(purpose: str, configured: str) -> bytes:
+    settings = get_settings()
+    if not configured:
+        if settings.production:
+            raise RuntimeError("SECRET_KEY and DATA_ENCRYPTION_KEY must be set in production")
+        configured = "development-only-" + purpose
+    return hashlib.sha256(f"{purpose}:{configured}".encode()).digest()
+
+
+def _fernet() -> Fernet:
+    return Fernet(base64.urlsafe_b64encode(_derive("data", get_settings().data_encryption_key)))
+
+
+def encrypt(value) -> str:
+    return _fernet().encrypt(json.dumps(value, ensure_ascii=False).encode()).decode()
+
+
+def decrypt(token: str):
+    return json.loads(_fernet().decrypt(token.encode()))
+
+
+def keyed_hash(value: str) -> str:
+    return hmac.new(_derive("hash", get_settings().secret_key), value.encode(), hashlib.sha256).hexdigest()
+
+
+def new_id() -> str:
+    return secrets.token_hex(16)
+
+
+def new_otp() -> str:
+    return f"{secrets.randbelow(10**6):06d}"
+
+
+def make_token(user_id: str, days: int = TOKEN_DAYS) -> str:
+    body = f"{user_id}.{int(time.time()) + days * 86400}"
+    return f"{body}.{keyed_hash('token:' + body)}"
+
+
+def read_token(token: str) -> str | None:
+    try:
+        user_id, expires, signature = token.split(".")
+        good = hmac.compare_digest(signature, keyed_hash(f"token:{user_id}.{expires}"))
+        return user_id if good and int(expires) > time.time() else None
+    except (ValueError, TypeError):
+        return None
+
+
+class RateLimiter:
+    """Sliding one-hour window in memory. One API process runs on the VPS, so no shared store is needed."""
+
+    def __init__(self) -> None:
+        self._hits: dict[str, deque] = defaultdict(deque)
+        self._lock = Lock()
+
+    def allow(self, key: str, limit: int, window: float = 3600) -> bool:
+        current = time.monotonic()
+        with self._lock:
+            hits = self._hits[key]
+            while hits and hits[0] <= current - window:
+                hits.popleft()
+            if len(hits) >= limit:
+                return False
+            hits.append(current)
+            return True
+
+    def clear(self) -> None:
+        self._hits.clear()
+
+
+limiter = RateLimiter()

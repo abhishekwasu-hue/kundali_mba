@@ -20,3 +20,16 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | E14 | Rahu/Ketu dignity | Exalted Taurus / Scorpio only | BPHS; other schools differ. |
 | E15 | Vimshottari year | 365.25 days; setting | Master prompt. PyJHora's default (solar returns) differs by a few days. |
 | E16 | Legal check of the ODbL time-zone boundary data | Used with attribution | Permissive for a web service; owner may wish to confirm. |
+
+## Backend, narrator and report
+
+| # | Question | Default applied | Why |
+|---|---|---|---|
+| B1 | Which Anthropic API key pays for report analysis? | None configured. `ANTHROPIC_API_KEY` must be set in `.env`; until then use `LLM_PROVIDER=template`. No real Claude call was made while building; the Claude path is tested with a fake client only. A key found in the build environment belongs to another project and was not used. | Spending money on another project's key is not allowed. |
+| B2 | Phone OTP provider | Email OTP by SMTP only; `OtpSender` accepts another provider. | Provider not chosen. |
+| B3 | SMTP server and sender address | Not configured; development writes the code to the log, production refuses to send without `SMTP_HOST`. | Owner's account needed. |
+| B4 | Sakal Marathi font | Not included; Mukta and Tiro Devanagari (OFL). | Licence not confirmed. |
+| B5 | A section fails validation twice | The fixed template text for that section is used. | A report must never show unvalidated text. |
+| B6 | Privacy contact email and admin emails | `PRIVACY_CONTACT_EMAIL`, `ADMIN_EMAILS` in `.env`. | Owner to provide. |
+| B7 | Saturn periods against dasha tone | Months and health periods inside Sade Sati or Ashtama Shani are "prepare", never "favourable". | One period must not be called both. |
+| B8 | Rate limits are kept in memory | One API process on the single VPS. | No Redis in the agreed stack. |

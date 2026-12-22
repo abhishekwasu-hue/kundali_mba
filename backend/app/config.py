@@ -36,6 +36,7 @@ class Settings(BaseSettings):
     generate_limit_per_hour: int = 10
     otp_limit_per_hour: int = 5
     pdf_workers: int = 2
+    chromium_path: str = ""  # empty = the browser installed by Playwright
     run_worker_in_api: bool = True
     cors_origins: str = ""
 
