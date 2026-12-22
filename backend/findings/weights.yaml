@@ -50,4 +50,8 @@ transit_focus:
   natal_yoga: 1
   lagna_lord: 1
   slow_bonus: 2                                          # the effect of a slow planet lasts months
+  horizon_days: 365                                      # "the next 12 months"
+  double_transit_houses: [1, 2, 7, 10, 11]
+  good_houses: [1, 4, 5, 7, 9, 10]                       # kendra and trikona
+  focus_count: 2
   third_planet_ratio: 0.8                                # a third focus planet only with this share of the second

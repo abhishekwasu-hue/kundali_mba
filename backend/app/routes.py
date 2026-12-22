@@ -261,7 +261,12 @@ def create_kundli(request: Request, db: DB, me: Me, body: KundliRequest):
     if len(body.questions) > get_settings().max_questions:
         raise HTTPException(422, "tooManyQuestions")
     day = body.report_date
-    if day and not (REPORT_YEARS[0] <= day.year <= REPORT_YEARS[1] and day >= body.birth.birth_date):
+    born = body.birth.birth_date
+    # past 120 years of age the Vimshottari cycle is over and there is nothing to read
+    if day and not (
+        REPORT_YEARS[0] <= day.year <= REPORT_YEARS[1]
+        and born <= day <= max(now().date(), born + timedelta(days=round(120 * 365.25)))
+    ):
         raise HTTPException(422, "reportDateRange")
     throttle(request, "kundli", get_settings().generate_limit_per_hour)
     kundli = engine_call(service.create_kundli, db, me, body)

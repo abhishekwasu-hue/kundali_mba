@@ -454,6 +454,13 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     String hit(Map<String, dynamic> h) =>
         '${h['point'] == 'lagna' ? term('terms', 'lagna', lang) : planetName(h['point'] as String, lang)} '
         '(${h['kind'] == 'conjunct' ? l.hitConjunct : l.hitAspect})';
+    String targets(Map<String, dynamic> r) {
+      final names = ((r['targets'] as List?) ?? const []).map(
+        (x) => x == 'lagna' ? term('terms', 'lagna', lang) : planetName(x as String, lang),
+      );
+      return names.isEmpty ? '' : ' (${names.join(', ')})';
+    }
+
     String reason(String code) => switch (code) {
       'dasha' => l.score_dasha,
       'natal_hit' => l.score_natal_hit,
@@ -481,7 +488,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                       ? '-'
                       : '${nakshatraName(x['nakshatra'] as int, lang)}-${digits(x['pada'] as int, lang)}',
                   term('terms', x['retrograde'] == true ? 'retrograde' : 'direct', lang),
-                  digits(x['house_from_lagna'] as int, lang),
+                  (part1['header'] as Map)['time_unknown'] == true ? '-' : digits(x['house_from_lagna'] as int, lang),
                   digits(x['house_from_moon'] as int, lang),
                   x['bindus'] == null ? '-' : digits(x['bindus'] as int, lang),
                   ((x['hits'] as List?) ?? const []).isEmpty
@@ -500,7 +507,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                 padding: const EdgeInsets.only(top: 6),
                 child: Text(
                   '${planetName(f['id'] as String, lang)} · ${l.score}: ${digits((f['score'] as num).round(), lang)}\n'
-                  '${l.scoreFrom}: ${(f['reasons'] as List).cast<Map<String, dynamic>>().map((r) => '${reason(r['code'] as String)} ${digits((r['points'] as num).round(), lang)}').join(', ')}',
+                  '${l.scoreFrom}: ${(f['reasons'] as List).cast<Map<String, dynamic>>().map((r) => '${reason(r['code'] as String)}${targets(r)} ${digits((r['points'] as num).round(), lang)}').join(', ')}',
                 ),
               ),
           ],

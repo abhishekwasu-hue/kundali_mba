@@ -44,7 +44,7 @@ planets:
   jupiter:
     gift: {mr: "ज्ञान, मार्गदर्शन आणि वाढ", hi: "ज्ञान, मार्गदर्शन और बढ़त", en: "knowledge, guidance and growth"}
     now: {mr: "चांगले मार्गदर्शन, शिकण्याच्या संधी आणि कामाचा विस्तार यांना साथ मिळते.", hi: "अच्छे मार्गदर्शन, सीखने के अवसरों और काम के विस्तार को साथ मिलता है।", en: "Good advice, chances to learn and room to expand come your way."}
-    action: {mr: "एखाद्या अनुभवी व्यक्तीशी महिन्यातून एकदा मोकळेपणाने बोला. एक अभ्यासक्रम किंवा पुस्तक निवडा आणि ते पूर्ण करण्याचे वेळापत्रक लिहा.", hi: "किसी अनुभवी व्यक्ति से महीने में एक बार खुलकर बात करें। एक कोर्स या किताब चुनें और उसे पूरा करने की समय-सारणी लिखें।", en: "Talk openly with an experienced person once a month. Choose one course or book and write a timetable to finish it."}
+    action: {mr: "एखाद्या अनुभवी व्यक्तीशी महिन्यातून एकदा मोकळेपणाने बोला. एक अभ्यासक्रम किंवा पुस्तक निवडा आणि ते पूर्ण करण्याचे वेळापत्रक लिहा. रोज काही मिनिटे ध्यान करा.", hi: "किसी अनुभवी व्यक्ति से महीने में एक बार खुलकर बात करें। एक कोर्स या किताब चुनें और उसे पूरा करने की समय-सारणी लिखें। रोज़ कुछ मिनट ध्यान करें।", en: "Talk openly with an experienced person once a month. Choose one course or book and write a timetable to finish it. Meditate for a few minutes each day."}
   venus:
     gift: {mr: "नाती, कला आणि आनंद", hi: "रिश्ते, कला और आनंद", en: "relationships, creativity and enjoyment"}
     now: {mr: "नात्यांमधील गोडवा वाढवण्याची आणि कलागुण दाखवण्याची संधी मिळते.", hi: "रिश्तों में मिठास बढ़ाने और हुनर दिखाने का अवसर मिलता है।", en: "You get a chance to warm your relationships and show your creative side."}
@@ -77,28 +77,36 @@ points:
 
 natal:
   lagna: {mr: "तुमचे लग्न", hi: "आपका लग्न", en: "your lagna"}
-  planet: {mr: "जन्मकुंडलीतील {planet}", hi: "जन्मकुंडली का {planet}", en: "your birth {planet}"}
+  planet: {mr: "जन्मकालीन {planet}", hi: "जन्मकालीन {planet}", en: "your birth {planet}"}
 
 focus:
+  placed:
+    mr: "{house} येथे स्थित"
+    hi: "{house} में स्थित"
+    en: "placed in the {house}"
+  ruler:
+    mr: "{houses} यांचा स्वामी"
+    hi: "{houses} का स्वामी"
+    en: "rules the {houses}"
   natal:
-    mr: "{name}, {planet} तुम्हाला {gift} देणारा ग्रह आहे. तुमच्या जन्मकुंडलीत तो {theme} या क्षेत्रात बसलेला आहे{rules}, म्हणून त्याची चाल तुमच्या रोजच्या आयुष्यात ठळकपणे जाणवू शकते ({reason})."
-    hi: "{name}, {planet} आपको {gift} देने वाला ग्रह है। आपकी जन्मकुंडली में वह {theme} के क्षेत्र में बैठा है{rules}, इसलिए उसकी चाल आपके रोज़ के जीवन में साफ़ महसूस हो सकती है ({reason})।"
+    mr: "{name}, {planet} हा तुम्हाला {gift} देणारा ग्रह आहे. तुमच्या जन्मकुंडलीत तो {theme} यांच्या क्षेत्रात आहे{rules}, म्हणून त्याची चाल तुमच्या रोजच्या आयुष्यात ठळकपणे जाणवू शकते ({reason})."
+    hi: "{name}, {planet} आपको {gift} देने वाला ग्रह है। आपकी जन्मकुंडली में वह {theme} से जुड़े भाव में है{rules}, इसलिए उसकी चाल आपके रोज़ के जीवन में साफ़ महसूस हो सकती है ({reason})।"
     en: "{name}, {planet} is the planet that gives you {gift}. In your birth chart it sits in the field of {theme}{rules}, so its movement can be clearly felt in your daily life ({reason})."
   rules:
-    mr: " आणि {themes} या विषयांची जबाबदारीही त्याच्याकडे आहे"
-    hi: " और {themes} की ज़िम्मेदारी भी उसी के पास है"
-    en: ", and it also looks after {themes}"
+    mr: ", आणि हे विषयही त्याच्याकडे आहेत: {themes}"
+    hi: ", और ये विषय भी उसी के अधीन हैं: {themes}"
+    en: ", and it also governs these areas: {themes}"
   now:
     mr: "सध्या तो तुमच्या {theme} या विषयांना चालना देत आहे ({sign} राशी, {degree} अंश). {now} {why}"
-    hi: "अभी वह आपके {theme} वाले क्षेत्र को गति दे रहा है ({sign} राशि, {degree} अंश)। {now} {why}"
+    hi: "अभी वह आपके जीवन के इस क्षेत्र को गति दे रहा है: {theme} ({sign} राशि, {degree} अंश)। {now} {why}"
     en: "Right now it is stirring {theme} ({sign} sign, {degree} degrees). {now} {why}"
   retrograde:
-    mr: "तो सध्या वक्री आहे, त्यामुळे अर्धवट राहिलेल्या गोष्टी पुन्हा तपासून पूर्ण करणे फायद्याचे ठरते."
-    hi: "वह अभी वक्री है, इसलिए अधूरी बातों को दोबारा देखकर पूरा करना लाभदायक रहता है।"
+    mr: "तो सध्या वक्री (उलट गतीने) आहे, त्यामुळे अर्धवट राहिलेल्या गोष्टी पुन्हा तपासून पूर्ण करणे फायद्याचे ठरते."
+    hi: "वह अभी वक्री (उलटी चाल में) है, इसलिए अधूरी बातों को दोबारा देखकर पूरा करना लाभदायक रहता है।"
     en: "It is retrograde now, so it pays to revisit and complete what was left half done."
   hits:
-    mr: "त्याचा थेट संबंध {points} यांच्याशी येतो, त्यामुळे काम, पैसा, भागीदारी आणि मन यांमध्ये या बाजू पुढे येतात ({targets})."
-    hi: "उसका सीधा संबंध {points} से बनता है, इसलिए काम, पैसा, साझेदारी और मन में ये पहलू आगे आते हैं ({targets})।"
+    mr: "तो या गोष्टींना थेट स्पर्श करतो: {points}. त्यामुळे काम, पैसा, भागीदारी आणि मन यांमध्ये या बाजू पुढे येतात ({targets})."
+    hi: "वह इन बातों को सीधे छूता है: {points}। इसलिए काम, पैसे, साझेदारी और मन में ये पहलू आगे आते हैं ({targets})।"
     en: "It connects directly with {points}, so these sides of work, money, partnership and mind come forward ({targets})."
   no_hits:
     mr: "सध्या त्याचा कोणत्याही मूळ बिंदूशी थेट संबंध येत नाही, म्हणून त्याचा परिणाम प्रामुख्याने {theme} या विषयांत दिसतो."
@@ -109,35 +117,51 @@ focus:
     hi: "उसकी दृष्टि {themes} पर भी पड़ती है, इसलिए इन बातों पर भी थोड़ा ध्यान दें।"
     en: "It also looks towards {themes}, so give these some attention too."
   dates:
-    mr: "या तारखा लक्षात ठेवा: {events}. सध्या {dasha} दशा चालू आहे ({until} पर्यंत), आणि या तारखांचा अनुभव त्या दशेसोबत जोडून घ्या."
-    hi: "ये तारीखें याद रखें: {events}। अभी {dasha} दशा चल रही है ({until} तक), और इन तारीखों के अनुभव को उसी दशा के साथ जोड़कर देखें।"
-    en: "Keep these dates in mind: {events}. The {dasha} dasha is running now (until {until}), so read these dates together with it."
+    mr: "या तारखा लक्षात ठेवा: {events}. सध्या {dasha} दशा चालू आहे ({until} पर्यंत), प्रत्येक तारीख त्या वेळच्या दशेच्या संदर्भात पाहा."
+    hi: "ये तारीखें याद रखें: {events}। अभी {dasha} दशा चल रही है ({until} तक), हर तारीख को उस समय की दशा के संदर्भ में देखें।"
+    en: "Keep these dates in mind: {events}. The {dasha} dasha is running now (until {until}), so read each date with the dasha of its time."
+  dasha_own:
+    mr: "हाच ग्रह सध्याच्या दशेचा स्वामी आहे, म्हणून वरील तारखांना होणारे बदल तुमच्यासाठी अधिक ठळक ठरू शकतात."
+    hi: "यही ग्रह अभी की दशा का स्वामी है, इसलिए ऊपर की तारीखों के बदलाव आपके लिए अधिक स्पष्ट हो सकते हैं।"
+    en: "This planet is itself a lord of the running dasha, so what changes on these dates may stand out more for you."
+  dasha_point:
+    mr: "या तारखांत तो दशास्वामी {lord} यालाही स्पर्श करतो, त्यामुळे दशेतील विषयांना तेव्हा गती मिळू शकते."
+    hi: "इन तारीखों में वह दशा के स्वामी {lord} को भी छूता है, इसलिए तब दशा के विषयों को गति मिल सकती है।"
+    en: "On these dates it also touches {lord}, a lord of your dasha, so the dasha's own themes may then move faster."
+  dasha_other:
+    mr: "मुख्य दिशा दशा ठरवते आणि हा ग्रह तिला रंग देतो; म्हणून दशेच्या स्वामींशी जुळणारी कामे या तारखांच्या आसपास ठेवा."
+    hi: "मुख्य दिशा दशा तय करती है और यह ग्रह उसमें रंग भरता है; इसलिए दशा के स्वामियों से जुड़े काम इन तारीखों के आसपास रखें।"
+    en: "The dasha sets the main direction and this planet colours it, so place the work your dasha lords favour around these dates."
+  past_none:
+    mr: "गेल्या बारा महिन्यांत याच्याशी तुलना करता येईल असा काळ नव्हता, त्यामुळे हा अनुभव नव्याने लक्षात घ्या."
+    hi: "पिछले बारह महीनों में इससे मिलता-जुलता दौर नहीं था, इसलिए इस अनुभव को नए सिरे से देखें।"
+    en: "The last twelve months held no comparable period, so treat this one as fresh and note what you observe."
   next_dasha:
-    mr: "{start} पासून {dasha} दशा सुरू होते ({until} पर्यंत), त्यामुळे त्यानंतरच्या तारखांचा अर्थ त्या दशेसोबत लावा."
-    hi: "{start} से {dasha} दशा शुरू होती है ({until} तक), इसलिए उसके बाद की तारीखों को उस दशा के साथ पढ़ें।"
-    en: "From {start} the {dasha} dasha takes over (until {until}), so read the later dates with that one."
+    mr: "{start} पासून {dasha} दशा सुरू होते ({until} पर्यंत), त्यामुळे त्यानंतरच्या तारखा त्या दशेच्या संदर्भात पाहा."
+    hi: "{start} से {dasha} दशा शुरू होती है ({until} तक), इसलिए उसके बाद की तारीखें उस दशा के संदर्भ में देखें।"
+    en: "From {start} the {dasha} dasha takes over (until {until}), for the dates that fall in it."
   no_dates:
     mr: "पुढील अठरा महिन्यांत त्याच्या चालीत मोठा बदल नाही. सध्या {dasha} दशा चालू आहे ({until} पर्यंत), त्यामुळे सातत्य ठेवणे सर्वात उपयोगी ठरेल."
     hi: "अगले अठारह महीनों में उसकी चाल में कोई बड़ा बदलाव नहीं है। अभी {dasha} दशा चल रही है ({until} तक), इसलिए निरंतरता रखना सबसे उपयोगी रहेगा।"
     en: "Its course does not change much in the next eighteen months. The {dasha} dasha is running now (until {until}), so steadiness will serve you best."
   past:
-    mr: "{start} ते {end} या दिवसांतही असाच योग होता; तेव्हा {meaning} या बाबी अधिक सक्रिय वाटल्या असतील."
-    hi: "{start} से {end} तक भी ऐसा ही योग था; तब {meaning} से जुड़ी बातें अधिक सक्रिय लगी होंगी।"
+    mr: "{start} ते {end} या दिवसांतही अशीच ग्रहस्थिती होती; तेव्हा {meaning} यांच्याशी संबंधित बाबी अधिक सक्रिय वाटल्या असतील."
+    hi: "{start} से {end} तक भी ऐसी ही ग्रह-स्थिति थी; तब इन बातों ({meaning}) में हलचल अधिक महसूस हुई होगी।"
     en: "From {start} to {end} a similar pattern was present; {meaning} may have felt more active then."
   past_until:
-    mr: "{end} पर्यंतच्या मागील महिन्यांतही असाच योग होता; तेव्हा {meaning} या बाबी अधिक सक्रिय वाटल्या असतील."
-    hi: "{end} तक के पिछले महीनों में भी ऐसा ही योग था; तब {meaning} से जुड़ी बातें अधिक सक्रिय लगी होंगी।"
+    mr: "{end} पर्यंतच्या मागील महिन्यांतही अशीच ग्रहस्थिती होती; तेव्हा {meaning} यांच्याशी संबंधित बाबी अधिक सक्रिय वाटल्या असतील."
+    hi: "{end} तक के पिछले महीनों में भी ऐसी ही ग्रह-स्थिति थी; तब इन बातों ({meaning}) में हलचल अधिक महसूस हुई होगी।"
     en: "In the months up to {end} a similar pattern was present; {meaning} may have felt more active then."
   again:
-    mr: "हाच काळ {start} ते {end} या दिवसांत पुन्हा येतो, म्हणून त्या अनुभवातून शिकलेले वापरा."
-    hi: "यही दौर {start} से {end} तक फिर आता है, इसलिए उस अनुभव से सीखी बात काम में लें।"
+    mr: "अशीच स्थिती {start} ते {end} या दिवसांत पुन्हा येते, म्हणून त्या अनुभवाचा उपयोग करा."
+    hi: "ऐसी ही स्थिति {start} से {end} तक फिर आएगी, इसलिए उस अनुभव से मिली सीख का उपयोग करें।"
     en: "This pattern returns from {start} to {end}, so put to use what that experience taught you."
   again_now:
-    mr: "हा योग सध्याही {end} पर्यंत चालू आहे, म्हणून त्या अनुभवातून शिकलेले आत्ता वापरा."
-    hi: "यह योग अभी भी {end} तक चल रहा है, इसलिए उस अनुभव से सीखी बात अभी काम में लें।"
+    mr: "ही ग्रहस्थिती सध्याही {end} पर्यंत आहे, म्हणून त्या अनुभवाचा आत्ता उपयोग करा."
+    hi: "यह ग्रह-स्थिति अभी भी {end} तक चल रही है, इसलिए उस अनुभव से मिली सीख का अभी उपयोग करें।"
     en: "It is present again now, until {end}, so put to use what that experience taught you."
   steps:
-    mr: "याचा चांगला उपयोग करण्यासाठी: {action} तारखांच्या आधीच एक लहान पाऊल ठरवा."
+    mr: "याचा चांगला उपयोग करण्यासाठी: {action} वरील तारखांपूर्वी एक लहान पाऊल ठरवा."
     hi: "इसका अच्छा उपयोग करने के लिए: {action} तारीखों से पहले ही एक छोटा कदम तय करें।"
     en: "To use it well: {action} Decide on one small step before the dates arrive."
 
@@ -147,18 +171,26 @@ why:
     mr: "त्याचीच दशा चालू असल्याने हा परिणाम अधिक महत्त्वाचा ठरतो."
     hi: "उसी की दशा चलने से यह असर अधिक महत्त्वपूर्ण हो जाता है।"
     en: "Its own dasha is running, which makes this matter more."
-  natal_hit:
-    mr: "तुमच्या कुंडलीतील महत्त्वाच्या बिंदूंशी त्याचा संबंध जुळतो."
-    hi: "आपकी कुंडली के महत्त्वपूर्ण बिंदुओं से उसका संबंध बनता है।"
-    en: "It connects with key points of your chart."
   own_or_exalted:
     mr: "स्वतःच्या किंवा उच्च राशीतील शुभ स्थान त्याला चांगले बळ देते."
     hi: "अपनी या उच्च राशि में शुभ भाव उसे अच्छा बल देता है।"
     en: "Its own or exalted sign, in a helpful house, gives it good strength."
   double_transit:
-    mr: "गुरू आणि शनी दोघेही महत्त्वाच्या भावांना चालना देत असल्याने ठोस पाऊल टाकण्याची संधी वाढते."
-    hi: "गुरु और शनि दोनों महत्त्वपूर्ण भावों को गति दे रहे हैं, इसलिए ठोस कदम उठाने का अवसर बढ़ता है।"
-    en: "Jupiter and Saturn together activate important houses, which raises the chance of a solid step."
+    mr: "येत्या वर्षभरात गुरू आणि शनी दोघेही महत्त्वाच्या भावांना चालना देतात, त्यामुळे ठोस पाऊल टाकण्याची संधी वाढते."
+    hi: "आने वाले वर्ष में गुरु और शनि दोनों महत्त्वपूर्ण भावों को गति देते हैं, इसलिए ठोस कदम उठाने का अवसर बढ़ता है।"
+    en: "Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step."
+  own_or_exalted_later:
+    mr: "येत्या वर्षभरात तो {sign} राशीत जाईल; ही त्याची स्वतःची किंवा उच्च रास अनुकूल स्थानात असल्याने तेव्हा चांगले बळ मिळेल."
+    hi: "आने वाले वर्ष में वह {sign} राशि में जाएगा; अपनी या उच्च राशि अनुकूल भाव में होने से तब अच्छा बल मिलेगा।"
+    en: "Within the coming year it moves to the {sign} sign, its own or exalted sign in a helpful house, which will give it good strength then."
+  bindus_high_later:
+    mr: "येत्या वर्षभरात तो {sign} राशीत जाईल, तिथे अष्टकवर्गात त्याला चांगले गुण आहेत."
+    hi: "आने वाले वर्ष में वह {sign} राशि में जाएगा, जहाँ अष्टकवर्ग में उसे अच्छे अंक हैं।"
+    en: "Within the coming year it moves to the {sign} sign, where it has good Ashtakavarga points."
+  bindus_low_later:
+    mr: "येत्या वर्षभरात तो {sign} राशीत जाईल, तिथे गुण कमी असल्याने आधी नियोजन करणे उपयोगी ठरेल."
+    hi: "आने वाले वर्ष में वह {sign} राशि में जाएगा, वहाँ अंक कम होने से पहले योजना बनाना उपयोगी रहेगा।"
+    en: "Within the coming year it moves to the {sign} sign, where its points are few, so plan before that."
   bindus_high:
     mr: "अष्टकवर्गात या राशीत त्याला चांगले गुण आहेत, त्यामुळे प्रयत्नांना सहज साथ मिळू शकते."
     hi: "अष्टकवर्ग में इस राशि में उसे अच्छे अंक हैं, इसलिए प्रयासों को सहज साथ मिल सकता है।"
@@ -184,16 +216,16 @@ why:
 # Every other planet: one or two full sentences.
 # The Moon gets one sentence only.
 moon:
-  mr: "चंद्र सध्या {sign} राशीत {degree} अंशांवर असून तुमच्या {theme} या विषयांतून जात आहे ({house}), आणि तो दर दोन-तीन दिवसांनी रास बदलत असल्याने मनाचा हा कल थोड्या दिवसांपुरताच असतो."
-  hi: "चंद्र अभी {sign} राशि में {degree} अंश पर है और आपके {theme} वाले क्षेत्र से गुज़र रहा है ({house}), और वह हर दो-तीन दिन में राशि बदलता है इसलिए मन का यह रुख थोड़े दिनों का ही होता है।"
+  mr: "चंद्र सध्या {sign} राशीत {degree} अंशांवर असून तुमच्या आयुष्यातील {theme} या क्षेत्रातून जात आहे ({house}); तो दर दोन-तीन दिवसांनी रास बदलतो, म्हणून मनाचा हा कल थोडाच काळ टिकतो."
+  hi: "चंद्र अभी {sign} राशि में {degree} अंश पर है और आपके जीवन के इस क्षेत्र से गुज़र रहा है: {theme} ({house}); वह हर दो-तीन दिन में राशि बदलता है, इसलिए मन का यह रुख थोड़े समय का होता है।"
   en: "The Moon is now at {degree} degrees of the {sign} sign, passing through the field of {theme} ({house}), and because it changes sign every two or three days this mood lasts only briefly."
 other:
-  mr: "{planet} सध्या {sign} राशीत {degree} अंशांवर असून तुमच्या {theme} या विषयांतून जात आहे ({house}). {now}"
-  hi: "{planet} अभी {sign} राशि में {degree} अंश पर है और आपके {theme} वाले क्षेत्र से गुज़र रहा है ({house})। {now}"
+  mr: "{planet} सध्या {sign} राशीत {degree} अंशांवर असून तुमच्या आयुष्यातील {theme} या क्षेत्रातून जात आहे ({house}). {now}"
+  hi: "{planet} अभी {sign} राशि में {degree} अंश पर है और आपके जीवन के इस क्षेत्र से गुज़र रहा है: {theme} ({house})। {now}"
   en: "{planet} is now at {degree} degrees of the {sign} sign, passing through the field of {theme} ({house}). {now}"
 
 events:
-  ingress: {mr: "{date} रोजी {planet} {sign} राशीत प्रवेश करतो", hi: "{date} को {planet} {sign} राशि में प्रवेश करता है", en: "on {date} {planet} enters the {sign} sign"}
-  retrograde: {mr: "{date} रोजी {planet} {sign} राशीत {degree} अंशांवर वक्री होतो", hi: "{date} को {planet} {sign} राशि में {degree} अंश पर वक्री होता है", en: "on {date} {planet} turns retrograde at {degree} degrees of the {sign} sign"}
-  direct: {mr: "{date} रोजी {planet} {sign} राशीत {degree} अंशांवर मार्गी होतो", hi: "{date} को {planet} {sign} राशि में {degree} अंश पर मार्गी होता है", en: "on {date} {planet} turns direct at {degree} degrees of the {sign} sign"}
-  crossing: {mr: "{date} रोजी {planet} {point} या बिंदूवरून ({sign} राशी, {degree} अंश) जातो", hi: "{date} को {planet} {point} वाले बिंदु ({sign} राशि, {degree} अंश) से गुज़रता है", en: "on {date} {planet} passes over {point} at {degree} degrees of the {sign} sign"}
+  ingress: {mr: "{date} रोजी {planet} {sign} राशीत प्रवेश करेल", hi: "{date} को {planet} {sign} राशि में प्रवेश करेगा", en: "on {date} {planet} enters the {sign} sign"}
+  retrograde: {mr: "{date} रोजी {planet} {sign} राशीत {degree} अंशांवर वक्री होईल", hi: "{date} को {planet} {sign} राशि में {degree} अंश पर वक्री होगा", en: "on {date} {planet} turns retrograde at {degree} degrees of the {sign} sign"}
+  direct: {mr: "{date} रोजी {planet} {sign} राशीत {degree} अंशांवर मार्गी होईल", hi: "{date} को {planet} {sign} राशि में {degree} अंश पर मार्गी होगा", en: "on {date} {planet} turns direct at {degree} degrees of the {sign} sign"}
+  crossing: {mr: "{date} रोजी {planet} {point}च्या स्थानावरून ({sign} राशी, {degree} अंश) जाईल", hi: "{date} को {planet} {point} के ऊपर से ({sign} राशि, {degree} अंश) गुज़रेगा", en: "on {date} {planet} passes over {point} at {degree} degrees of the {sign} sign"}

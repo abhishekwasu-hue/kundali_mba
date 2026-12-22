@@ -6,11 +6,11 @@ from pathlib import Path
 
 import pytest
 
-from backend.findings.scoring import lord_of
+from backend.findings.scoring import config, lord_of
 from backend.findings.transits import PlanetScore, _comparable, focus_planets, score_planets
 from engine import BirthInput, compute_chart
 from engine.models import DegreeHit, SignStay, TransitPlanet, Transits
-from engine.transits import compute_transits
+from engine.transits import DEGREE_HIT_DAYS, compute_transits
 
 TODAY = date(2026, 12, 22)
 CHART = compute_chart(BirthInput(birth_date=date(1989, 3, 23), birth_time="07:45", latitude=18.52, longitude=73.86))
@@ -132,3 +132,7 @@ def test_golden_top_three(case):
     chart = compute_chart(BirthInput(**case["birth"]))
     scores = score_planets(chart, compute_transits(chart, date.fromisoformat(case["report_date"])))
     assert [(s.planet, s.score) for s in scores[:3]] == [tuple(x) for x in case["top3"]]
+
+
+def test_the_engine_looks_far_enough_for_every_configured_window():
+    assert max(config()["transit_focus"]["fast_window_days"].values()) <= DEGREE_HIT_DAYS

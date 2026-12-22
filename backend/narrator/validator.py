@@ -14,6 +14,7 @@ HERE = Path(__file__).parent
 # Devanagari without the danda (U+0964, U+0965), which ends a sentence.
 _WORD = r"[\w\u0900-\u0963\u0966-\u097F]"
 _ASCII_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+DEGREE_PATTERN = r"(?<![\d.])(\d{1,2}(?:\.\d+)?)\s*(?:°|degrees?|अंश)"
 # Words that call a period favourable or demanding.
 FAVOURABLE = {"mr": ["अनुकूल", "पुढाकारासाठी"], "hi": ["अनुकूल", "पहल के लिए"], "en": ["favourable", "move ahead"]}
 DEMANDING = {
@@ -77,6 +78,18 @@ class Facts:
             *(e.degree for e in transits.events),
         ]  # fmt: skip
         self.focus = report.transit.focus if report.transit else []
+        # per planet: the only dates and degrees its own paragraphs may mention
+        comparables = report.transit.comparables if report.transit else {}
+        natal_degrees = [chart.lagna.degree, *(p.degree for p in chart.planets.values())]
+        self.planet_days, self.planet_degrees = {}, {}
+        for p in transits.planets:
+            own = [e for e in transits.events if e.planet == p.id]
+            days = {report.as_of, chart.birth.birth_date, *(e.date for e in own)}
+            days.update(d for s in transits.stays if s.planet == p.id for d in (s.start, s.end))
+            if c := comparables.get(p.id):
+                days.update(d for w in (c.past, c.ahead) if w for d in (w.start, w.end))
+            self.planet_days[p.id] = days
+            self.planet_degrees[p.id] = [p.degree, *natal_degrees, *(e.degree for e in own)]
         self.tones = {}
         for t in report.months + report.phases + [t for f in report.findings for t in f.timing]:
             self.tones[((t.start.month, t.start.year), (t.end.month, t.end.year))] = t.tone
@@ -84,10 +97,27 @@ class Facts:
         self.own_text = " ".join([q.text for q in person.questions] + [person.job_title, person.responsibilities])
 
 
+_ENGLISH_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
+
+
+def _plain(text: str, lang: str) -> str:
+    """ASCII digits, and every way of writing a full date turned into "D Month YYYY"."""
+    plain = text.translate(_ASCII_DIGITS)
+    plain = re.sub(rf"\b({_ENGLISH_MONTHS}) (\d{{1,2}})(?:st|nd|rd|th)?,? (\d{{4}})", r"\2 \1 \3", plain)
+    plain = re.sub(rf"(\d{{1,2}})(?:st|nd|rd|th) (?:of )?({_ENGLISH_MONTHS}),?", r"\1 \2", plain)
+
+    def iso(m: re.Match) -> str:
+        month = int(m[2])
+        return f"{int(m[3])} {i18n.name('months', month, lang)} {m[1]}" if 1 <= month <= 12 else m[0]
+
+    return re.sub(r"(?<!\d)((?:18|19|20|21)\d\d)-(\d\d)-(\d\d)(?!\d)", iso, plain)
+
+
 def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | None = None) -> list[str]:
     problems = []
     # Cancer the sign is not cancer the illness.
     checked = re.sub(r"\bCancer(?=\s+(?:sign|rashi|lagna)\b)", "Karka", text)
+    checked = re.sub(r"\b(into|enters|entering|leaves|leaving) Cancer\b", r"\1 Karka", checked)
     for phrase in word_list("banned", lang):
         if contains(checked, phrase):
             problems.append(f"banned phrase: {phrase}")
@@ -99,7 +129,7 @@ def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | No
     if lang != "en" and re.search(r"[0-9]", text):
         problems.append("use Devanagari digits")
 
-    plain = text.translate(_ASCII_DIGITS)
+    plain = _plain(text, lang)
     months = {i18n.name("months", m, lang): m for m in range(1, 13)}
     month_pattern = "|".join(months)
     for month, year in re.findall(rf"(?<!{_WORD})({month_pattern})\s+((?:18|19|20|21)\d\d)", plain):
@@ -119,10 +149,8 @@ def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | No
             known = False
         if not known:
             problems.append(f"date not in data: {day} {month} {year}")
-    for value in re.findall(r"(?<![\d.])(\d{1,2}(?:\.\d+)?)\s*(?:°|degrees?|अंश)", plain):
-        number = float(value)
-        whole = "." not in value
-        if not any(abs(number - d) <= 0.05 or (whole and number == int(d)) for d in facts.degrees):
+    for value in re.findall(DEGREE_PATTERN, plain):
+        if not _known_degree(value, facts.degrees):
             problems.append(f"degree not in data: {value}")
 
     signs = {i18n.sign(i, lang): i for i in range(12)}
@@ -159,6 +187,32 @@ FOCUS_PARAGRAPHS, OTHER_SENTENCES = (3, 5), 2
 SENTENCES = {"moon": 1}  # the Moon gets one sentence only
 
 
+def _own_facts(planet, texts, lang, facts: Facts, signs: dict[str, int], allowed: set[int]) -> list[str]:
+    """Signs, full dates and degrees in a planet's own paragraphs must be that planet's."""
+    problems = []
+    months = {i18n.name("months", m, lang): m for m in range(1, 13)}
+    for text in texts:
+        plain = _plain(text, lang)
+        for label, index in signs.items():
+            # English sign names are unambiguous; in Marathi and Hindi some are ordinary words as well
+            pattern = rf"\b{label}\b" if lang == "en" else rf"(?<!{_WORD}){label}\s+{SIGN_WORDS}"
+            if re.search(pattern, text) and index not in allowed:
+                problems.append(f"{planet} is never in {label} in the data")
+        for day, month, year in re.findall(rf"(?<!\d)(\d{{1,2}})\s+({'|'.join(months)})\s+(\d{{4}})", plain):
+            stated = (int(day), months[month], int(year))
+            if not any((d.day, d.month, d.year) == stated for d in facts.planet_days[planet]):
+                problems.append(f"{day} {month} {year} is not a date of {planet}")
+        for value in re.findall(DEGREE_PATTERN, plain):
+            if not _known_degree(value, facts.planet_degrees[planet]):
+                problems.append(f"{value} is not a degree of {planet}")
+    return problems
+
+
+def _known_degree(value: str, degrees: list[float]) -> bool:
+    number, whole = float(value), "." not in value
+    return any(abs(number - d) <= 0.05 or (whole and number == int(d)) for d in degrees)
+
+
 def _planet_section(section, lang: str, facts: Facts) -> list[str]:
     """Length and coverage of the planets section, and no sign that the planet is not in."""
     problems = []
@@ -183,10 +237,7 @@ def _planet_section(section, lang: str, facts: Facts) -> list[str]:
             limit = SENTENCES.get(planet, OTHER_SENTENCES)
             if sum(len(re.findall(r"[.।!?](?=\s|$)", t)) for t in texts) > limit:
                 problems.append(f"planet {planet}: at most {limit} sentence(s)")
-            for text in texts:
-                for label, index in signs.items():
-                    if re.search(rf"(?<!{_WORD}){label}\s+{SIGN_WORDS}", text) and index not in allowed:
-                        problems.append(f"{planet} is never in {label} in the data")
+        problems += _own_facts(planet, texts, lang, facts, signs, allowed)
     if "key_dates" not in groups:
         problems.append("the list of key dates is missing")
     unknown = set(groups) - set(facts.planet_signs) - {"key_dates"}

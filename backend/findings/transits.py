@@ -15,8 +15,6 @@ from engine.positions import aspected_signs
 from engine.transits import DAYS_AHEAD, double_transits
 
 RANKED = tuple(p for p in PLANETS if p != "moon")
-DOUBLE_TRANSIT_HOUSES = (1, 2, 7, 10, 11)
-KENDRA_TRIKONA = (1, 4, 5, 7, 9, 10)
 
 
 class Reason(BaseModel):
@@ -120,7 +118,7 @@ def _comparable(chart: Chart, transits: Transits, planet: str, points: list[str]
 def score_planets(chart: Chart, transits: Transits) -> list[PlanetScore]:
     cfg = config()["transit_focus"]
     today = transits.as_of
-    year = today + timedelta(days=365)
+    year = today + timedelta(days=cfg["horizon_days"])
     base = chart.moon_sign if chart.analysis_reference == "moon" else chart.lagna.sign
     points = watched_points(chart, today)
     dasha = chart.running_dasha(today)
@@ -131,7 +129,7 @@ def score_planets(chart: Chart, transits: Transits) -> list[PlanetScore]:
     jupiter = [s for s in transits.stays if s.planet == "jupiter"]
     doubled = [
         d.house
-        for d in double_transits(saturn, jupiter, base, DOUBLE_TRANSIT_HOUSES)
+        for d in double_transits(saturn, jupiter, base, tuple(cfg["double_transit_houses"]))
         if d.start < year and d.end > today
     ]
 
@@ -170,7 +168,7 @@ def score_planets(chart: Chart, transits: Transits) -> list[PlanetScore]:
             houses = {(sign - chart.moon_sign) % 12 + 1}
             if not chart.time_dependent:
                 houses.add((sign - chart.lagna.sign) % 12 + 1)
-            if (SIGN_LORDS[sign] == planet or sign == exalted) and houses & set(KENDRA_TRIKONA):
+            if (SIGN_LORDS[sign] == planet or sign == exalted) and houses & set(cfg["good_houses"]):
                 add("own_or_exalted", cfg["own_or_exalted_kendra_trikona"], str(sign))
                 break
 
@@ -182,10 +180,15 @@ def score_planets(chart: Chart, transits: Transits) -> list[PlanetScore]:
                 bindus = chart.bav[planet][sign]
                 if bindus >= cfg["bindus"]["high"] or bindus <= cfg["bindus"]["low"]:
                     code = "bindus_high" if bindus >= cfg["bindus"]["high"] else "bindus_low"
-                    add(code, cfg["bindus"]["points"], str(bindus))
+                    add(code, cfg["bindus"]["points"], str(sign))
                     break
 
-        yogas = [y.id for y in chart.yogas if y.status == "present" and planet in y.planets]
+        # an exchange involving the hard houses (dainya, khala) is no gift
+        yogas = [
+            y.id for y in chart.yogas
+            if y.status == "present" and planet in y.planets and y.id != "kemadruma"
+            and not (y.id == "parivartana" and y.detail in ("dainya", "khala"))
+        ]  # fmt: skip
         if yogas:
             add("natal_yoga", cfg["natal_yoga"], ",".join(dict.fromkeys(yogas)))
         if not chart.time_dependent and planet == lord_of(chart, 1):
@@ -206,10 +209,11 @@ def score_planets(chart: Chart, transits: Transits) -> list[PlanetScore]:
 
 
 def focus_planets(scores: list[PlanetScore]) -> list[str]:
-    ratio = config()["transit_focus"]["third_planet_ratio"]
-    focus = [s.planet for s in scores[:2]]
-    if len(scores) > 2 and scores[2].score >= ratio * scores[1].score > 0:
-        focus.append(scores[2].planet)
+    cfg = config()["transit_focus"]
+    count, ratio = cfg["focus_count"], cfg["third_planet_ratio"]
+    focus = [s.planet for s in scores[:count]]
+    if len(scores) > count and scores[count].score >= ratio * scores[count - 1].score > 0:
+        focus.append(scores[count].planet)
     return focus
 
 

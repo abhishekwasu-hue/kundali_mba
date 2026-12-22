@@ -145,7 +145,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       // keep the person for the next kundli; consents are asked again
       final people = (jsonDecode(prefs.getString('people') ?? '[]') as List).cast<Map<String, dynamic>>()
         ..removeWhere((p) => p['name'] == d['name'])
-        ..add({...d, 'consent_age': false, 'consent_storage': false});
+        ..add({...d, 'report_date': null, 'consent_age': false, 'consent_storage': false});
       await prefs.setString('people', jsonEncode(people));
       if (api.signedIn) {
         final profile = requestOf(d, use24h: use24h)

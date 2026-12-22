@@ -372,7 +372,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get date_out_of_range => 'We can calculate births from 1850 to 2149 only.';
 
   @override
-  String get reportDateRange => 'The report date must be after the birth and between 1900 and 2100.';
+  String get reportDateRange =>
+      'The report date must be after the birth, between 1900 and 2100, and within 120 years of the birth.';
 
   @override
   String get reportDate => 'Report for which date? (optional)';
@@ -512,7 +513,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get currentPeriod => 'Current period';
 
   @override
-  String get transitsTitle => 'Planets today';
+  String get transitsTitle => 'Planets today and in the coming months';
 
   @override
   String get fromLagna => 'From lagna';

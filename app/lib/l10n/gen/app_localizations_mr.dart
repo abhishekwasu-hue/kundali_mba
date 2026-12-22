@@ -370,7 +370,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String get date_out_of_range => '१८५० ते २१४९ या वर्षांतील जन्मांसाठीच गणना शक्य आहे.';
 
   @override
-  String get reportDateRange => 'अहवालाची तारीख जन्मानंतरची आणि १९०० ते २१०० या वर्षांतील असावी.';
+  String get reportDateRange =>
+      'अहवालाची तारीख जन्मानंतरची, १९०० ते २१०० मधील आणि जन्मापासून १२० वर्षांच्या आतील असावी.';
 
   @override
   String get reportDate => 'कोणत्या तारखेचा अहवाल? (ऐच्छिक)';
@@ -510,7 +511,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get currentPeriod => 'सध्याचा काळ';
 
   @override
-  String get transitsTitle => 'आजची ग्रहस्थिती';
+  String get transitsTitle => 'आजचे ग्रह आणि येणारे महिने';
 
   @override
   String get fromLagna => 'लग्नापासून';

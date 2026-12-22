@@ -85,7 +85,11 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
             for t in transits.planets
         ],  # fmt: skip
         "focus": [] if report.transit is None else [
-            {"id": s.planet, "score": s.score, "reasons": [{"code": r.code, "points": r.points} for r in s.reasons]}
+            {"id": s.planet, "score": s.score, "reasons": [
+                {"code": r.code, "points": r.points,
+                 "targets": r.detail.split(",") if r.code == "natal_hit" else []}
+                for r in s.reasons
+            ]}
             for planet in report.transit.focus for s in report.transit.scores if s.planet == planet
         ],  # fmt: skip
         "saturn_status": None if status is None else

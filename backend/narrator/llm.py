@@ -11,6 +11,7 @@ from pydantic import BaseModel, ValidationError
 
 from backend import i18n
 from backend.findings import Report
+from backend.findings.scoring import lord_of
 from backend.narrator.schema import Analysis, Person, section_ids
 from backend.narrator.validator import validate, word_list
 from engine.models import Chart, Transits
@@ -159,7 +160,7 @@ def transit_payload(chart: Chart, report: Report) -> dict | None:
         ],  # fmt: skip
         "natal": {
             k: {"sign": p.sign, "degree": round(p.degree, 2), "house": chart.house_of_sign(p.sign),
-                "rules_houses": p.lord_of} for k, p in chart.planets.items()
+                "rules_houses": [n for n in range(1, 13) if lord_of(chart, n) == k]} for k, p in chart.planets.items()
         },  # fmt: skip
         "events_next_18_months": [e.model_dump(mode="json") for e in t.events],
         "comparables": {k: c.model_dump(mode="json") for k, c in t.comparables.items()},

@@ -801,7 +801,7 @@ abstract class AppLocalizations {
   /// No description provided for @reportDateRange.
   ///
   /// In en, this message translates to:
-  /// **'The report date must be after the birth and between 1900 and 2100.'**
+  /// **'The report date must be after the birth, between 1900 and 2100, and within 120 years of the birth.'**
   String get reportDateRange;
 
   /// No description provided for @reportDate.
@@ -1077,7 +1077,7 @@ abstract class AppLocalizations {
   /// No description provided for @transitsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Planets today'**
+  /// **'Planets today and in the coming months'**
   String get transitsTitle;
 
   /// No description provided for @fromLagna.

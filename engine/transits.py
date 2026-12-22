@@ -29,16 +29,11 @@ FAST_PLANETS = ("sun", "mars", "mercury", "venus")
 DEGREE_HIT_DAYS = 60
 
 
-def _noon_jd(day: date) -> float:
-    return day.toordinal() + 1721424.5 + 0.5
-
-
-def _date(jd: float) -> date:
-    return date.fromordinal(int(jd - 1721424.5))
-
-
-def sign_periods(planet: str, start: date, end: date, settings: EngineSettings) -> list[SignPeriod]:
-    """Stays of a slow planet in each sign, retrograde re-entries included, exact to one day."""
+def sign_periods(
+    planet: str, start: date, end: date, settings: EngineSettings, offset_minutes: float = 0
+) -> list[SignPeriod]:
+    """Stays of a slow planet in each sign, retrograde re-entries included, exact to one day. Dates are local dates
+    at the given time offset, as in `timeline`."""
     from engine.ephemeris import get_ephemeris
 
     eph = get_ephemeris()
@@ -46,7 +41,12 @@ def sign_periods(planet: str, start: date, end: date, settings: EngineSettings) 
     def sign_at(jd: float) -> int:
         return int(eph.longitudes([jd], planet, settings.ayanamsa)[0] // 30)
 
-    first, last = _noon_jd(start), _noon_jd(end)
+    shift = offset_minutes / 1440
+
+    def local_date(jd: float) -> date:
+        return date.fromordinal(int(jd + shift - 1721424.5 + 1e-6))
+
+    first, last = (d.toordinal() + 1721424.5 - shift for d in (start, end))  # local midnights
     grid = [first + 4.0 * k for k in range(int((last - first) / 4) + 1)] + [last]
     signs = [int(x // 30) for x in eph.longitudes(grid, planet, settings.ayanamsa)]
     begin, current = first, signs[0]
@@ -55,12 +55,12 @@ def sign_periods(planet: str, start: date, end: date, settings: EngineSettings) 
         if signs[k] == current:
             continue
         lo, hi = grid[k - 1], grid[k]
-        while hi - lo > 0.02:
+        while hi - lo > 0.005:
             mid = (lo + hi) / 2
             lo, hi = (mid, hi) if sign_at(mid) == current else (lo, mid)
-        out.append(SignPeriod(sign=current, start=_date(begin), end=_date(hi)))
+        out.append(SignPeriod(sign=current, start=local_date(begin), end=local_date(hi)))
         begin, current = hi, signs[k]
-    out.append(SignPeriod(sign=current, start=_date(begin), end=end))
+    out.append(SignPeriod(sign=current, start=local_date(begin), end=end))
     return out
 
 
@@ -248,8 +248,8 @@ def compute_transits(chart: Chart, as_of: date | None = None, years_ahead: int =
             )
         )
     start, end = today - timedelta(days=int(3 * 365.25)), today + timedelta(days=int(years_ahead * 365.25))
-    saturn = sign_periods("saturn", start, end, chart.settings)
-    jupiter = sign_periods("jupiter", start, end, chart.settings)
+    saturn = sign_periods("saturn", start, end, chart.settings, chart.time.utc_offset_minutes)
+    jupiter = sign_periods("jupiter", start, end, chart.settings, chart.time.utc_offset_minutes)
     base = chart.lagna.sign if chart.analysis_reference == "lagna" else chart.moon_sign
     stays, events, hits = timeline(chart, today)
     return Transits(

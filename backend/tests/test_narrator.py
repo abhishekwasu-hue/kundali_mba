@@ -5,7 +5,7 @@ import pytest
 
 from backend.narrator.schema import Analysis, Paragraph, Person, Question, Section
 from backend.narrator.template import TemplateNarrator
-from backend.narrator.validator import Facts, contains, validate
+from backend.narrator.validator import Facts, _check_text, contains, validate
 from backend.tests.conftest import make_case
 
 PERSON = Person(
@@ -131,3 +131,38 @@ def test_planets_section_needs_every_planet_and_the_dates(cases):
     section.paragraphs = [p for p in section.paragraphs if p.planet not in ("ketu", "key_dates")]
     problems = validate(analysis, "en", chart, transits, report, PERSON)["planets_now"]
     assert "planet is missing: ketu" in problems and "the list of key dates is missing" in problems
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [("It turns on {other} this year.", "is not a date of"), ("It stands at {degree} degrees.", "is not a degree of")],
+)
+def test_a_focus_planet_may_only_use_its_own_dates_and_degrees(cases, text, expected):
+    chart, transits, report = cases[0]
+    planet, rival = report.transit.focus[:2]
+    mine = Facts(chart, transits, report, PERSON)
+    other = next(e.date for e in transits.events if e.planet == rival and e.date not in mine.planet_days[planet])
+    degree = next(
+        f"{p.degree:.2f}" for p in transits.planets
+        if p.id != planet and all(abs(p.degree - d) > 0.05 for d in mine.planet_degrees[planet])
+    )  # fmt: skip
+    analysis = TemplateNarrator().narrate(chart, report, PERSON, "en")
+    section = next(s for s in analysis.sections if s.id == "planets_now")
+    paragraph = next(p for p in section.paragraphs if p.planet == planet)
+    paragraph.text += " " + text.format(other=f"{other.day} {other:%B %Y}", degree=degree)
+    problems = validate(analysis, "en", chart, transits, report, PERSON)["planets_now"]
+    assert any(expected in x for x in problems), problems
+
+
+@pytest.mark.parametrize("written", ["March 17, 2027", "17th March 2027", "2027-03-17"])
+def test_a_date_is_checked_however_it_is_written(cases, written):
+    chart, transits, report = cases[0]
+    facts = Facts(chart, transits, report, PERSON)
+    assert date(2027, 3, 17) not in facts.days
+    assert "date not in data: 17 March 2027" in _check_text(f"Act on {written}.", "en", facts)
+
+
+def test_cancer_the_sign_may_be_entered(cases):
+    facts = Facts(*cases[0], PERSON)
+    assert not _check_text("Jupiter moves into Cancer.", "en", facts)
+    assert _check_text("This may cause Cancer.", "en", facts)

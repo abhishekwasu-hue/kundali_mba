@@ -136,27 +136,27 @@ September 2035 to December 2036: a favourable time to move ahead; work on action
 
 ### Saturn: an important planet for you now
 
-Meera, Saturn is the planet that gives you discipline, patience and responsibility. In your birth chart it sits in the field of change, research and shared money, and it also looks after change, research and shared money; faith, teachers and long journeys, so its movement can be clearly felt in your daily life (Saturn: house of transformation, house of transformation and house of fortune).
+Meera, Saturn is the planet that gives you discipline, patience and responsibility. In your birth chart it sits in the field of change, research and shared money, and it also governs these areas: faith, teachers and long journeys, so its movement can be clearly felt in your daily life (Saturn: placed in the house of transformation; rules the house of transformation and house of fortune).
 
-Right now it is stirring career, responsibility and public standing (Pisces sign, 13.81 degrees). Steady effort builds a foundation that lasts. It connects with key points of your chart. Its own dasha is running, which makes this matter more. It moves slowly, so its effect lasts for months.
+Right now it is stirring career, responsibility and public standing (Pisces sign, 13.81 degrees). Steady effort builds a foundation that lasts. Its own dasha is running, which makes this matter more. It moves slowly, so its effect lasts for months. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step.
 
-It connects directly with inner reflection and letting go, so these sides of work, money, partnership and mind come forward (your birth Ketu). It also looks towards home, mother and peace of mind; spending, rest and quiet time; partner, partnerships and agreements, so give these some attention too.
+It connects directly with inner reflection and letting go, so these sides of work, money, partnership and mind come forward (your birth Ketu). It also looks towards home, mother and peace of mind; also spending, rest and quiet time; also partner, partnerships and agreements, so give these some attention too.
 
-Keep these dates in mind: on 6 May 2027 Saturn passes over your birth Venus at 26.93 degrees of the Pisces sign; on 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign; on 11 December 2027 Saturn passes over your birth Venus at 26.93 degrees of the Pisces sign; on 24 December 2027 Saturn turns direct at 26.77 degrees of the Pisces sign; on 6 January 2028 Saturn passes over your birth Venus at 26.93 degrees of the Pisces sign. The Saturn-Mercury dasha is running now (until November 2028), so read these dates together with it.
+Keep these dates in mind: on 6 May 2027 Saturn passes over your birth Venus at 26.93 degrees of the Pisces sign; on 3 June 2027 Saturn enters the Aries sign; on 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign; on 20 October 2027 Saturn enters the Pisces sign; on 11 December 2027 Saturn passes over your birth Venus at 26.93 degrees of the Pisces sign; on 24 December 2027 Saturn turns direct at 26.77 degrees of the Pisces sign; on 6 January 2028 Saturn passes over your birth Venus at 26.93 degrees of the Pisces sign; on 23 February 2028 Saturn enters the Aries sign. The Saturn-Mercury dasha is running now (until November 2028), so read each date with the dasha of its time. This planet is itself a lord of the running dasha, so what changes on these dates may stand out more for you. The last twelve months held no comparable period, so treat this one as fresh and note what you observe.
 
 To use it well: Break one large task into small stages and note your progress weekly. Keep regular hours for sleep and work. Decide on one small step before the dates arrive.
 
 ### Jupiter: an important planet for you now
 
-Meera, Jupiter is the planet that gives you knowledge, guidance and growth. In your birth chart it sits in the field of money, savings and family talk, and it also looks after partner, partnerships and agreements; career, responsibility and public standing, so its movement can be clearly felt in your daily life (Jupiter: house of wealth, house of partnership and house of work).
+Meera, Jupiter is the planet that gives you knowledge, guidance and growth. In your birth chart it sits in the field of money, savings and family talk, and it also governs these areas: partner, partnerships and agreements; also career, responsibility and public standing, so its movement can be clearly felt in your daily life (Jupiter: placed in the house of wealth; rules the house of partnership and house of work).
 
-Right now it is stirring courage, contacts and your own effort (Leo sign, 2.65 degrees). Good advice, chances to learn and room to expand come your way. It connects with key points of your chart. Its own or exalted sign, in a helpful house, gives it good strength. It moves slowly, so its effect lasts for months. It is retrograde now, so it pays to revisit and complete what was left half done.
+Right now it is stirring courage, contacts and your own effort (Leo sign, 2.65 degrees). Good advice, chances to learn and room to expand come your way. Within the coming year it moves to the Cancer sign, its own or exalted sign in a helpful house, which will give it good strength then. It moves slowly, so its effect lasts for months. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. It is retrograde now, so it pays to revisit and complete what was left half done.
 
-It connects directly with confidence, authority and your tie with your father; dealings, writing and communication, so these sides of work, money, partnership and mind come forward (your birth Sun, your birth Mercury). It also looks towards faith, teachers and long journeys; partner, partnerships and agreements; income, friends and wishes fulfilled, so give these some attention too.
+It connects directly with confidence, authority and your tie with your father; also dealings, writing and communication, so these sides of work, money, partnership and mind come forward (your birth Sun, your birth Mercury). It also looks towards faith, teachers and long journeys; also partner, partnerships and agreements; also income, friends and wishes fulfilled, so give these some attention too.
 
-Keep these dates in mind: on 25 January 2027 Jupiter enters the Cancer sign; on 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign; on 26 June 2027 Jupiter enters the Leo sign; on 12 January 2028 Jupiter turns retrograde at 3.26 degrees of the Virgo sign; on 14 May 2028 Jupiter turns direct at 23.28 degrees of the Leo sign. The Saturn-Mercury dasha is running now (until November 2028), so read these dates together with it. From 2 June 2026 to 31 October 2026 a similar pattern was present; your mind, feelings and the mood at home may have felt more active then. This pattern returns from 25 January 2027 to 26 June 2027, so put to use what that experience taught you.
+Keep these dates in mind: on 25 January 2027 Jupiter enters the Cancer sign; on 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign; on 26 June 2027 Jupiter enters the Leo sign; on 26 November 2027 Jupiter enters the Virgo sign; on 12 January 2028 Jupiter turns retrograde at 3.26 degrees of the Virgo sign; on 28 February 2028 Jupiter enters the Leo sign; on 14 May 2028 Jupiter turns direct at 23.28 degrees of the Leo sign. The Saturn-Mercury dasha is running now (until November 2028), so read each date with the dasha of its time. The dasha sets the main direction and this planet colours it, so place the work your dasha lords favour around these dates. From 2 June 2026 to 31 October 2026 a similar pattern was present; your mind, feelings and the mood at home may have felt more active then. This pattern returns from 25 January 2027 to 26 June 2027, so put to use what that experience taught you.
 
-To use it well: Talk openly with an experienced person once a month. Choose one course or book and write a timetable to finish it. Decide on one small step before the dates arrive.
+To use it well: Talk openly with an experienced person once a month. Choose one course or book and write a timetable to finish it. Meditate for a few minutes each day. Decide on one small step before the dates arrive.
 
 ### Sun
 
@@ -210,9 +210,9 @@ On 5 July 2027 Mars enters the Virgo sign.
 
 On 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign.
 
-On 20 October 2027 Saturn enters the Pisces sign.
+On 24 August 2027 Mars enters the Libra sign.
 
-On 10 November 2027 Mars passes over your birth Moon at 24.47 degrees of the Scorpio sign.
+On 20 October 2027 Saturn enters the Pisces sign.
 
 On 26 November 2027 Jupiter enters the Virgo sign.
 

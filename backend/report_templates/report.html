@@ -127,7 +127,7 @@ svg { width: 100%; height: auto; }
 <td>{{ i18n.sign(x.sign, lang) }} {{ n("%.2f"|format(x.degree)) }}°</td>
 <td>{% if x.nakshatra is defined %}{{ i18n.nakshatra(x.nakshatra, lang) }}-{{ n(x.pada) }}{% endif %}</td>
 <td>{{ i18n.name("terms", "retrograde" if x.retrograde else "direct", lang) }}</td>
-<td>{{ n(x.house_from_lagna) }}</td><td>{{ n(x.house_from_moon) }}</td>
+<td>{{ "-" if header.time_unknown else n(x.house_from_lagna) }}</td><td>{{ n(x.house_from_moon) }}</td>
 <td>{{ n(x.bindus) if x.bindus is not none else "-" }}</td>
 <td>{% for h in x.hits %}{{ i18n.planet(h.point, lang) if h.point != "lagna" else i18n.name("terms", "lagna", lang) }} ({{ t("hitConjunct" if h.kind == "conjunct" else "hitAspect") }}){{ ", " if not loop.last }}{% else %}-{% endfor %}</td></tr>
 {% endfor %}
@@ -138,7 +138,7 @@ svg { width: 100%; height: auto; }
 <tr><th>{{ t("colPlanet") }}</th><th>{{ t("score") }}</th><th>{{ t("scoreFrom") }}</th></tr>
 {% for f in part1.focus %}
 <tr><td>{{ i18n.planet(f.id, lang) }}</td><td>{{ n(f.score|round|int) }}</td>
-<td>{% for r in f.reasons %}{{ t("score_" ~ r.code) }} {{ n(r.points|round|int) }}{{ ", " if not loop.last }}{% endfor %}</td></tr>
+<td>{% for r in f.reasons %}{{ t("score_" ~ r.code) }}{% if r.targets %} ({% for x in r.targets %}{{ i18n.planet(x, lang) if x != "lagna" else i18n.name("terms", "lagna", lang) }}{{ ", " if not loop.last }}{% endfor %}){% endif %} {{ n(r.points|round|int) }}{{ ", " if not loop.last }}{% endfor %}</td></tr>
 {% endfor %}
 </table></div>
 {% endif %}
