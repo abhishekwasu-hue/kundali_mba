@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+.coverage
+engine/ephe/*.se1
+backend/data/
+*.jks
+*.keystore
+key.properties
+/generated_pdfs/
