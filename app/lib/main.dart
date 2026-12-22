@@ -1,0 +1,87 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'l10n/gen/app_localizations.dart';
+import 'screens/form.dart';
+import 'screens/home.dart';
+import 'screens/pages.dart';
+import 'screens/progress.dart';
+import 'screens/result.dart';
+import 'state.dart';
+import 'theme.dart';
+
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  final prefs = await SharedPreferences.getInstance();
+  runApp(ProviderScope(overrides: [prefsProvider.overrideWithValue(prefs)], child: const KundliApp()));
+}
+
+Page<void> _page(BuildContext context, GoRouterState state, Widget child) =>
+    (MediaQuery.maybeDisableAnimationsOf(context) ?? false)
+    ? NoTransitionPage(key: state.pageKey, child: child)
+    : CustomTransitionPage(
+        key: state.pageKey,
+        child: child,
+        transitionDuration: const Duration(milliseconds: 250),
+        transitionsBuilder: (_, animation, _, child) => FadeTransition(opacity: animation, child: child),
+      );
+
+GoRouter buildRouter() => GoRouter(
+  routes: [
+    GoRoute(path: '/', pageBuilder: (c, s) => _page(c, s, const HomeScreen())),
+    GoRoute(
+      path: '/new',
+      pageBuilder: (c, s) =>
+          _page(c, s, FormScreen(initialStep: int.tryParse(s.uri.queryParameters['step'] ?? '') ?? 0)),
+    ),
+    GoRoute(
+      path: '/progress/:id',
+      pageBuilder: (c, s) => _page(c, s, ProgressScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/kundli/:id',
+      pageBuilder: (c, s) => _page(c, s, ResultScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/kundlis', pageBuilder: (c, s) => _page(c, s, const KundlisScreen())),
+    GoRoute(path: '/panchang', pageBuilder: (c, s) => _page(c, s, const PanchangScreen())),
+    GoRoute(path: '/settings', pageBuilder: (c, s) => _page(c, s, const SettingsScreen())),
+    GoRoute(path: '/privacy', pageBuilder: (c, s) => _page(c, s, const PrivacyScreen())),
+  ],
+);
+
+class KundliApp extends ConsumerStatefulWidget {
+  const KundliApp({super.key});
+
+  @override
+  ConsumerState<KundliApp> createState() => _KundliAppState();
+}
+
+class _KundliAppState extends ConsumerState<KundliApp> {
+  final _router = buildRouter();
+
+  @override
+  Widget build(BuildContext context) {
+    final settings = ref.watch(settingsProvider);
+    return MaterialApp.router(
+      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+      debugShowCheckedModeBanner: false,
+      routerConfig: _router,
+      locale: Locale(settings.lang),
+      supportedLocales: AppLocalizations.supportedLocales,
+      localizationsDelegates: AppLocalizations.localizationsDelegates,
+      theme: buildTheme(Brightness.light, settings.lang),
+      darkTheme: buildTheme(Brightness.dark, settings.lang),
+      themeMode: settings.theme,
+      builder: (context, child) {
+        final media = MediaQuery.of(context);
+        final scale = media.textScaler.scale(1) * (settings.largerText ? 1.2 : 1);
+        return MediaQuery(
+          data: media.copyWith(textScaler: TextScaler.linear(scale)),
+          child: child!,
+        );
+      },
+    );
+  }
+}

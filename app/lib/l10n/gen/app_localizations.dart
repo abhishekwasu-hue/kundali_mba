@@ -1,0 +1,1485 @@
+import 'dart:async';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
+import 'package:material_ui/material_ui.dart' show GlobalMaterialLocalizations;
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations_en.dart';
+import 'app_localizations_hi.dart';
+import 'app_localizations_mr.dart';
+
+// ignore_for_file: type=lint
+
+/// Callers can lookup localized strings with an instance of AppLocalizations
+/// returned by `AppLocalizations.of(context)`.
+///
+/// Applications need to include `AppLocalizations.delegate()` in their app's
+/// `localizationDelegates` list, and the locales they support in the app's
+/// `supportedLocales` list. For example:
+///
+/// ```dart
+/// import 'gen/app_localizations.dart';
+///
+/// return MaterialApp(
+///   localizationsDelegates: AppLocalizations.localizationsDelegates,
+///   supportedLocales: AppLocalizations.supportedLocales,
+///   home: MyApplicationHome(),
+/// );
+/// ```
+///
+/// ## Update pubspec.yaml
+///
+/// Please make sure to update your pubspec.yaml to include the following
+/// packages:
+///
+/// ```yaml
+/// dependencies:
+///   # Internationalization support.
+///   flutter_localizations:
+///     sdk: flutter
+///   intl: any # Use the pinned version from flutter_localizations
+///
+///   # Rest of dependencies
+/// ```
+///
+/// ## iOS Applications
+///
+/// iOS applications define key application metadata, including supported
+/// locales, in an Info.plist file that is built into the application bundle.
+/// To configure the locales supported by your app, you’ll need to edit this
+/// file.
+///
+/// First, open your project’s ios/Runner.xcworkspace Xcode workspace file.
+/// Then, in the Project Navigator, open the Info.plist file under the Runner
+/// project’s Runner folder.
+///
+/// Next, select the Information Property List item, select Add Item from the
+/// Editor menu, then select Localizations from the pop-up menu.
+///
+/// Select and expand the newly-created Localizations item then, for each
+/// locale your application supports, add a new item and select the locale
+/// you wish to add from the pop-up menu in the Value field. This list should
+/// be consistent with the languages listed in the AppLocalizations.supportedLocales
+/// property.
+abstract class AppLocalizations {
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+
+  final String localeName;
+
+  static AppLocalizations of(BuildContext context) {
+    return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
+  }
+
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
+
+  /// A list of this localizations delegate along with the default localizations
+  /// delegates.
+  ///
+  /// Returns a list of localizations delegates containing this delegate along with
+  /// GlobalMaterialLocalizations.delegates.
+  ///
+  /// Additional delegates can be added by appending to this list in
+  /// MaterialApp. This list does not have to be used at all if a custom list
+  /// of delegates is preferred or required.
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
+
+  /// A list of this localizations delegate's supported locales.
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('hi'),
+    Locale('mr'),
+  ];
+
+  /// No description provided for @appName.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundli'**
+  String get appName;
+
+  /// No description provided for @promise.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kundli, in your language, with clear guidance for action'**
+  String get promise;
+
+  /// No description provided for @createKundli.
+  ///
+  /// In en, this message translates to:
+  /// **'Create free kundli'**
+  String get createKundli;
+
+  /// No description provided for @myKundlis.
+  ///
+  /// In en, this message translates to:
+  /// **'My kundlis'**
+  String get myKundlis;
+
+  /// No description provided for @home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get home;
+
+  /// No description provided for @panchang.
+  ///
+  /// In en, this message translates to:
+  /// **'Panchang'**
+  String get panchang;
+
+  /// No description provided for @settings.
+  ///
+  /// In en, this message translates to:
+  /// **'Settings'**
+  String get settings;
+
+  /// No description provided for @language.
+  ///
+  /// In en, this message translates to:
+  /// **'Language'**
+  String get language;
+
+  /// No description provided for @todayPanchang.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s panchang'**
+  String get todayPanchang;
+
+  /// No description provided for @noKundlis.
+  ///
+  /// In en, this message translates to:
+  /// **'No kundli yet.'**
+  String get noKundlis;
+
+  /// No description provided for @offline.
+  ///
+  /// In en, this message translates to:
+  /// **'No connection. Please try again.'**
+  String get offline;
+
+  /// No description provided for @somethingWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Something did not work. Please try again.'**
+  String get somethingWrong;
+
+  /// No description provided for @retry.
+  ///
+  /// In en, this message translates to:
+  /// **'Try again'**
+  String get retry;
+
+  /// No description provided for @next.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get next;
+
+  /// No description provided for @back.
+  ///
+  /// In en, this message translates to:
+  /// **'Back'**
+  String get back;
+
+  /// No description provided for @cancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel'**
+  String get cancel;
+
+  /// No description provided for @open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get open;
+
+  /// No description provided for @remove.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove'**
+  String get remove;
+
+  /// No description provided for @stepBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth details'**
+  String get stepBirth;
+
+  /// No description provided for @stepWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Work and daily life'**
+  String get stepWork;
+
+  /// No description provided for @stepQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your questions'**
+  String get stepQuestions;
+
+  /// No description provided for @stepGenerate.
+  ///
+  /// In en, this message translates to:
+  /// **'Language and consent'**
+  String get stepGenerate;
+
+  /// No description provided for @fullName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get fullName;
+
+  /// No description provided for @gender.
+  ///
+  /// In en, this message translates to:
+  /// **'Gender (optional)'**
+  String get gender;
+
+  /// No description provided for @male.
+  ///
+  /// In en, this message translates to:
+  /// **'Male'**
+  String get male;
+
+  /// No description provided for @female.
+  ///
+  /// In en, this message translates to:
+  /// **'Female'**
+  String get female;
+
+  /// No description provided for @preferNot.
+  ///
+  /// In en, this message translates to:
+  /// **'Prefer not to say'**
+  String get preferNot;
+
+  /// No description provided for @birthDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Date of birth (day/month/year)'**
+  String get birthDate;
+
+  /// No description provided for @birthTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time of birth (hour:minute)'**
+  String get birthTime;
+
+  /// No description provided for @timeAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'How accurate is the time?'**
+  String get timeAccuracy;
+
+  /// No description provided for @accExact.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact'**
+  String get accExact;
+
+  /// No description provided for @accApprox.
+  ///
+  /// In en, this message translates to:
+  /// **'Approximately (±15 min)'**
+  String get accApprox;
+
+  /// No description provided for @accUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'I don\'t know'**
+  String get accUnknown;
+
+  /// No description provided for @birthPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Place of birth (city, town or village)'**
+  String get birthPlace;
+
+  /// No description provided for @placeHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Type at least two letters'**
+  String get placeHint;
+
+  /// No description provided for @placeNotFound.
+  ///
+  /// In en, this message translates to:
+  /// **'Place not found. Try a nearby town.'**
+  String get placeNotFound;
+
+  /// No description provided for @timezone.
+  ///
+  /// In en, this message translates to:
+  /// **'Time zone'**
+  String get timezone;
+
+  /// No description provided for @timeStandardAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Which time standard was used for this birth?'**
+  String get timeStandardAsk;
+
+  /// No description provided for @std_ist.
+  ///
+  /// In en, this message translates to:
+  /// **'Indian Standard Time'**
+  String get std_ist;
+
+  /// No description provided for @std_war_time.
+  ///
+  /// In en, this message translates to:
+  /// **'War time (+1 hour)'**
+  String get std_war_time;
+
+  /// No description provided for @std_bombay_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Bombay Time'**
+  String get std_bombay_time;
+
+  /// No description provided for @std_calcutta_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Calcutta Time'**
+  String get std_calcutta_time;
+
+  /// No description provided for @std_madras_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Madras Time'**
+  String get std_madras_time;
+
+  /// No description provided for @std_local_mean_time.
+  ///
+  /// In en, this message translates to:
+  /// **'Local mean time'**
+  String get std_local_mean_time;
+
+  /// No description provided for @std_civil.
+  ///
+  /// In en, this message translates to:
+  /// **'Time before the clock change'**
+  String get std_civil;
+
+  /// No description provided for @std_civil_after_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Time after the clock change'**
+  String get std_civil_after_change;
+
+  /// No description provided for @yourLagna.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lagna is {sign} ({degree}°)'**
+  String yourLagna(String sign, String degree);
+
+  /// No description provided for @checkTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Your lagna is close to a sign border. A small time difference changes it. Please check the birth time once.'**
+  String get checkTime;
+
+  /// No description provided for @whyWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kundli shows possibilities; your daily work decides results. This helps us give practical guidance.'**
+  String get whyWork;
+
+  /// No description provided for @mainActivity.
+  ///
+  /// In en, this message translates to:
+  /// **'Current main activity'**
+  String get mainActivity;
+
+  /// No description provided for @job_government.
+  ///
+  /// In en, this message translates to:
+  /// **'Job - government'**
+  String get job_government;
+
+  /// No description provided for @job_private.
+  ///
+  /// In en, this message translates to:
+  /// **'Job - private'**
+  String get job_private;
+
+  /// No description provided for @business.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get business;
+
+  /// No description provided for @farming.
+  ///
+  /// In en, this message translates to:
+  /// **'Farming'**
+  String get farming;
+
+  /// No description provided for @profession.
+  ///
+  /// In en, this message translates to:
+  /// **'Profession (doctor, lawyer, etc.)'**
+  String get profession;
+
+  /// No description provided for @student.
+  ///
+  /// In en, this message translates to:
+  /// **'Student'**
+  String get student;
+
+  /// No description provided for @homemaker.
+  ///
+  /// In en, this message translates to:
+  /// **'Homemaker'**
+  String get homemaker;
+
+  /// No description provided for @retired.
+  ///
+  /// In en, this message translates to:
+  /// **'Retired'**
+  String get retired;
+
+  /// No description provided for @looking.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking for work'**
+  String get looking;
+
+  /// No description provided for @other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get other;
+
+  /// No description provided for @jobTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Field or job title (optional)'**
+  String get jobTitle;
+
+  /// No description provided for @hoursPerDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Working hours per day: {n}'**
+  String hoursPerDay(String n);
+
+  /// No description provided for @daysPerWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Days per week: {n}'**
+  String daysPerWeek(String n);
+
+  /// No description provided for @responsibilities.
+  ///
+  /// In en, this message translates to:
+  /// **'Main responsibilities (optional)'**
+  String get responsibilities;
+
+  /// No description provided for @otherActivities.
+  ///
+  /// In en, this message translates to:
+  /// **'Other regular activities'**
+  String get otherActivities;
+
+  /// No description provided for @side_business.
+  ///
+  /// In en, this message translates to:
+  /// **'Side business'**
+  String get side_business;
+
+  /// No description provided for @study.
+  ///
+  /// In en, this message translates to:
+  /// **'Study / learning'**
+  String get study;
+
+  /// No description provided for @social_work.
+  ///
+  /// In en, this message translates to:
+  /// **'Social work'**
+  String get social_work;
+
+  /// No description provided for @sports.
+  ///
+  /// In en, this message translates to:
+  /// **'Sports / fitness'**
+  String get sports;
+
+  /// No description provided for @arts.
+  ///
+  /// In en, this message translates to:
+  /// **'Arts'**
+  String get arts;
+
+  /// No description provided for @spiritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiritual practice'**
+  String get spiritual;
+
+  /// No description provided for @family_care.
+  ///
+  /// In en, this message translates to:
+  /// **'Caring for family'**
+  String get family_care;
+
+  /// No description provided for @goals.
+  ///
+  /// In en, this message translates to:
+  /// **'Current goals'**
+  String get goals;
+
+  /// No description provided for @goal_career.
+  ///
+  /// In en, this message translates to:
+  /// **'Career growth'**
+  String get goal_career;
+
+  /// No description provided for @goal_skill.
+  ///
+  /// In en, this message translates to:
+  /// **'New skill'**
+  String get goal_skill;
+
+  /// No description provided for @goal_business.
+  ///
+  /// In en, this message translates to:
+  /// **'Business start'**
+  String get goal_business;
+
+  /// No description provided for @goal_finance.
+  ///
+  /// In en, this message translates to:
+  /// **'Financial stability'**
+  String get goal_finance;
+
+  /// No description provided for @goal_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get goal_education;
+
+  /// No description provided for @goal_fitness.
+  ///
+  /// In en, this message translates to:
+  /// **'Health and fitness'**
+  String get goal_fitness;
+
+  /// No description provided for @goal_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family harmony'**
+  String get goal_family;
+
+  /// No description provided for @goal_peace.
+  ///
+  /// In en, this message translates to:
+  /// **'Inner peace'**
+  String get goal_peace;
+
+  /// No description provided for @goalsText.
+  ///
+  /// In en, this message translates to:
+  /// **'More about your goals (optional)'**
+  String get goalsText;
+
+  /// No description provided for @wakeTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Wake-up time (optional)'**
+  String get wakeTime;
+
+  /// No description provided for @exercise.
+  ///
+  /// In en, this message translates to:
+  /// **'Exercise / yoga habit'**
+  String get exercise;
+
+  /// No description provided for @meditation.
+  ///
+  /// In en, this message translates to:
+  /// **'Meditation habit'**
+  String get meditation;
+
+  /// No description provided for @habit_none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get habit_none;
+
+  /// No description provided for @habit_sometimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Sometimes'**
+  String get habit_sometimes;
+
+  /// No description provided for @habit_daily.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily'**
+  String get habit_daily;
+
+  /// No description provided for @questionsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Each question gets its own detailed section in your kundli.'**
+  String get questionsHelp;
+
+  /// No description provided for @addQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a question'**
+  String get addQuestion;
+
+  /// No description provided for @yourQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question (up to 300 characters)'**
+  String get yourQuestion;
+
+  /// No description provided for @examples.
+  ///
+  /// In en, this message translates to:
+  /// **'Examples (tap to use)'**
+  String get examples;
+
+  /// No description provided for @cat_career.
+  ///
+  /// In en, this message translates to:
+  /// **'Career'**
+  String get cat_career;
+
+  /// No description provided for @cat_money.
+  ///
+  /// In en, this message translates to:
+  /// **'Money'**
+  String get cat_money;
+
+  /// No description provided for @cat_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get cat_education;
+
+  /// No description provided for @cat_family.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get cat_family;
+
+  /// No description provided for @cat_marriage.
+  ///
+  /// In en, this message translates to:
+  /// **'Marriage'**
+  String get cat_marriage;
+
+  /// No description provided for @cat_health_lifestyle.
+  ///
+  /// In en, this message translates to:
+  /// **'Health and lifestyle'**
+  String get cat_health_lifestyle;
+
+  /// No description provided for @cat_business.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get cat_business;
+
+  /// No description provided for @cat_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get cat_other;
+
+  /// No description provided for @ex1.
+  ///
+  /// In en, this message translates to:
+  /// **'What should I do to grow at work?'**
+  String get ex1;
+
+  /// No description provided for @ex2.
+  ///
+  /// In en, this message translates to:
+  /// **'How can my savings grow?'**
+  String get ex2;
+
+  /// No description provided for @ex3.
+  ///
+  /// In en, this message translates to:
+  /// **'When is a good time for further study?'**
+  String get ex3;
+
+  /// No description provided for @ex4.
+  ///
+  /// In en, this message translates to:
+  /// **'How can I keep a happy home?'**
+  String get ex4;
+
+  /// No description provided for @ex5.
+  ///
+  /// In en, this message translates to:
+  /// **'How should I prepare for marriage?'**
+  String get ex5;
+
+  /// No description provided for @ex6.
+  ///
+  /// In en, this message translates to:
+  /// **'When should I start a new business?'**
+  String get ex6;
+
+  /// No description provided for @reportLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Report language'**
+  String get reportLanguage;
+
+  /// No description provided for @consentAge.
+  ///
+  /// In en, this message translates to:
+  /// **'I am 18 or older.'**
+  String get consentAge;
+
+  /// No description provided for @consentStore.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to the privacy notice for storing my details to prepare the kundli.'**
+  String get consentStore;
+
+  /// No description provided for @consentImprove.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my anonymised data to improve the service (optional).'**
+  String get consentImprove;
+
+  /// No description provided for @privacyNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy notice'**
+  String get privacyNotice;
+
+  /// No description provided for @disclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance for self-reflection and action; not medical, legal or financial advice.'**
+  String get disclaimer;
+
+  /// No description provided for @generate.
+  ///
+  /// In en, this message translates to:
+  /// **'Generate my kundli'**
+  String get generate;
+
+  /// No description provided for @required.
+  ///
+  /// In en, this message translates to:
+  /// **'This is required.'**
+  String get required;
+
+  /// No description provided for @badDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a real date (day/month/year), 1850 or later.'**
+  String get badDate;
+
+  /// No description provided for @badTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a real time (for example 07:45).'**
+  String get badTime;
+
+  /// No description provided for @needConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Both required boxes must be ticked.'**
+  String get needConsent;
+
+  /// No description provided for @date_out_of_range.
+  ///
+  /// In en, this message translates to:
+  /// **'We can calculate births from 1850 to 2149 only.'**
+  String get date_out_of_range;
+
+  /// No description provided for @rateLimited.
+  ///
+  /// In en, this message translates to:
+  /// **'Too many attempts. Please try again later.'**
+  String get rateLimited;
+
+  /// No description provided for @stage1.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculating positions'**
+  String get stage1;
+
+  /// No description provided for @stage2.
+  ///
+  /// In en, this message translates to:
+  /// **'Studying strengths'**
+  String get stage2;
+
+  /// No description provided for @stage3.
+  ///
+  /// In en, this message translates to:
+  /// **'Writing your analysis'**
+  String get stage3;
+
+  /// No description provided for @stage4.
+  ///
+  /// In en, this message translates to:
+  /// **'Preparing PDF'**
+  String get stage4;
+
+  /// No description provided for @eta.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated time: {seconds} seconds'**
+  String eta(String seconds);
+
+  /// No description provided for @analysisSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'Your detailed analysis will be ready shortly.'**
+  String get analysisSoon;
+
+  /// No description provided for @chartSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Charts'**
+  String get chartSection;
+
+  /// No description provided for @analysisSection.
+  ///
+  /// In en, this message translates to:
+  /// **'Your analysis'**
+  String get analysisSection;
+
+  /// No description provided for @downloadPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Download PDF'**
+  String get downloadPdf;
+
+  /// No description provided for @darkPdf.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark PDF'**
+  String get darkPdf;
+
+  /// No description provided for @lagnaChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Lagna chart'**
+  String get lagnaChart;
+
+  /// No description provided for @moonChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon chart'**
+  String get moonChart;
+
+  /// No description provided for @d9Chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Navamsa (D9)'**
+  String get d9Chart;
+
+  /// No description provided for @d10Chart.
+  ///
+  /// In en, this message translates to:
+  /// **'Dashamsa (D10)'**
+  String get d10Chart;
+
+  /// No description provided for @northIndian.
+  ///
+  /// In en, this message translates to:
+  /// **'North Indian'**
+  String get northIndian;
+
+  /// No description provided for @southIndian.
+  ///
+  /// In en, this message translates to:
+  /// **'South Indian'**
+  String get southIndian;
+
+  /// No description provided for @markers.
+  ///
+  /// In en, this message translates to:
+  /// **'(R) retrograde, (C) combust, (+) exalted'**
+  String get markers;
+
+  /// No description provided for @markRetro.
+  ///
+  /// In en, this message translates to:
+  /// **'R'**
+  String get markRetro;
+
+  /// No description provided for @markCombust.
+  ///
+  /// In en, this message translates to:
+  /// **'C'**
+  String get markCombust;
+
+  /// No description provided for @markExalted.
+  ///
+  /// In en, this message translates to:
+  /// **'+'**
+  String get markExalted;
+
+  /// No description provided for @planetTable.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet table'**
+  String get planetTable;
+
+  /// No description provided for @colPlanet.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet'**
+  String get colPlanet;
+
+  /// No description provided for @colSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign and degree'**
+  String get colSign;
+
+  /// No description provided for @colNakshatra.
+  ///
+  /// In en, this message translates to:
+  /// **'Nakshatra-pada'**
+  String get colNakshatra;
+
+  /// No description provided for @colHouse.
+  ///
+  /// In en, this message translates to:
+  /// **'House'**
+  String get colHouse;
+
+  /// No description provided for @colRules.
+  ///
+  /// In en, this message translates to:
+  /// **'Rules'**
+  String get colRules;
+
+  /// No description provided for @colDignity.
+  ///
+  /// In en, this message translates to:
+  /// **'Dignity'**
+  String get colDignity;
+
+  /// No description provided for @colStrength.
+  ///
+  /// In en, this message translates to:
+  /// **'Strength'**
+  String get colStrength;
+
+  /// No description provided for @strong.
+  ///
+  /// In en, this message translates to:
+  /// **'Strong'**
+  String get strong;
+
+  /// No description provided for @toNurture.
+  ///
+  /// In en, this message translates to:
+  /// **'To nurture'**
+  String get toNurture;
+
+  /// No description provided for @savChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarvashtakavarga points'**
+  String get savChart;
+
+  /// No description provided for @total.
+  ///
+  /// In en, this message translates to:
+  /// **'Total'**
+  String get total;
+
+  /// No description provided for @legendStrong.
+  ///
+  /// In en, this message translates to:
+  /// **'30 or more: strength'**
+  String get legendStrong;
+
+  /// No description provided for @legendMid.
+  ///
+  /// In en, this message translates to:
+  /// **'25 to 29: give attention'**
+  String get legendMid;
+
+  /// No description provided for @legendLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Below 25: plan for it'**
+  String get legendLow;
+
+  /// No description provided for @shadbalaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadbala (ratio to required)'**
+  String get shadbalaTitle;
+
+  /// No description provided for @houseScores.
+  ///
+  /// In en, this message translates to:
+  /// **'House scores'**
+  String get houseScores;
+
+  /// No description provided for @points.
+  ///
+  /// In en, this message translates to:
+  /// **'points'**
+  String get points;
+
+  /// No description provided for @yogasTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Yogas present'**
+  String get yogasTitle;
+
+  /// No description provided for @dashaTimeline.
+  ///
+  /// In en, this message translates to:
+  /// **'Dasha timeline, next 10 years'**
+  String get dashaTimeline;
+
+  /// No description provided for @pratyantarList.
+  ///
+  /// In en, this message translates to:
+  /// **'Pratyantar periods, next 12 months'**
+  String get pratyantarList;
+
+  /// No description provided for @currentPeriod.
+  ///
+  /// In en, this message translates to:
+  /// **'Current period'**
+  String get currentPeriod;
+
+  /// No description provided for @transitsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Current transits'**
+  String get transitsTitle;
+
+  /// No description provided for @fromLagna.
+  ///
+  /// In en, this message translates to:
+  /// **'From lagna'**
+  String get fromLagna;
+
+  /// No description provided for @fromMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'From Moon'**
+  String get fromMoon;
+
+  /// No description provided for @saturnNote_sade_sati.
+  ///
+  /// In en, this message translates to:
+  /// **'A Sade Sati phase: a time for patience and planning.'**
+  String get saturnNote_sade_sati;
+
+  /// No description provided for @saturnNote_ashtama_shani.
+  ///
+  /// In en, this message translates to:
+  /// **'An Ashtama Shani phase: a time for preparation and discipline.'**
+  String get saturnNote_ashtama_shani;
+
+  /// No description provided for @birthDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth details'**
+  String get birthDetails;
+
+  /// No description provided for @currentDasha.
+  ///
+  /// In en, this message translates to:
+  /// **'Current dasha'**
+  String get currentDasha;
+
+  /// No description provided for @generatedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Generated on'**
+  String get generatedOn;
+
+  /// No description provided for @kundliOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundli of {name}'**
+  String kundliOf(String name);
+
+  /// No description provided for @page.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get page;
+
+  /// No description provided for @shortDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'For guidance; not professional advice.'**
+  String get shortDisclaimer;
+
+  /// No description provided for @premium.
+  ///
+  /// In en, this message translates to:
+  /// **'Premium'**
+  String get premium;
+
+  /// No description provided for @largerText.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger text'**
+  String get largerText;
+
+  /// No description provided for @theme.
+  ///
+  /// In en, this message translates to:
+  /// **'Theme'**
+  String get theme;
+
+  /// No description provided for @darkTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Dark'**
+  String get darkTheme;
+
+  /// No description provided for @lightTheme.
+  ///
+  /// In en, this message translates to:
+  /// **'Light'**
+  String get lightTheme;
+
+  /// No description provided for @signIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with email'**
+  String get signIn;
+
+  /// No description provided for @email.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get email;
+
+  /// No description provided for @sendCode.
+  ///
+  /// In en, this message translates to:
+  /// **'Send code'**
+  String get sendCode;
+
+  /// No description provided for @code.
+  ///
+  /// In en, this message translates to:
+  /// **'6-digit code'**
+  String get code;
+
+  /// No description provided for @verify.
+  ///
+  /// In en, this message translates to:
+  /// **'Verify'**
+  String get verify;
+
+  /// No description provided for @signedIn.
+  ///
+  /// In en, this message translates to:
+  /// **'You are signed in.'**
+  String get signedIn;
+
+  /// No description provided for @guestNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest kundlis are removed from the server after 7 days.'**
+  String get guestNote;
+
+  /// No description provided for @deleteData.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my data'**
+  String get deleteData;
+
+  /// No description provided for @deleteConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all profiles and reports for good?'**
+  String get deleteConfirm;
+
+  /// No description provided for @deleted.
+  ///
+  /// In en, this message translates to:
+  /// **'All your data has been deleted.'**
+  String get deleted;
+
+  /// No description provided for @privacyBody.
+  ///
+  /// In en, this message translates to:
+  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. The AI service that writes the analysis receives only your first name and the calculated data, never your email or phone. \'Delete my data\' in Settings removes everything at once. Backups expire within 14 days. Contact: {email}'**
+  String privacyBody(String email);
+
+  /// No description provided for @dataCredits.
+  ///
+  /// In en, this message translates to:
+  /// **'Places: GeoNames (CC BY 4.0). Time-zone boundaries: OpenStreetMap contributors (ODbL). Ephemeris: NASA JPL DE440.'**
+  String get dataCredits;
+
+  /// No description provided for @tapPlanet.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a planet to learn about it'**
+  String get tapPlanet;
+
+  /// No description provided for @about_sun.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun stands for confidence and leadership.'**
+  String get about_sun;
+
+  /// No description provided for @about_moon.
+  ///
+  /// In en, this message translates to:
+  /// **'The Moon stands for the mind and feelings.'**
+  String get about_moon;
+
+  /// No description provided for @about_mars.
+  ///
+  /// In en, this message translates to:
+  /// **'Mars stands for courage and action.'**
+  String get about_mars;
+
+  /// No description provided for @about_mercury.
+  ///
+  /// In en, this message translates to:
+  /// **'Mercury stands for intellect and communication.'**
+  String get about_mercury;
+
+  /// No description provided for @about_jupiter.
+  ///
+  /// In en, this message translates to:
+  /// **'Jupiter stands for wisdom and growth.'**
+  String get about_jupiter;
+
+  /// No description provided for @about_venus.
+  ///
+  /// In en, this message translates to:
+  /// **'Venus stands for relationships and art.'**
+  String get about_venus;
+
+  /// No description provided for @about_saturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturn stands for discipline and perseverance.'**
+  String get about_saturn;
+
+  /// No description provided for @about_rahu.
+  ///
+  /// In en, this message translates to:
+  /// **'Rahu stands for new and unusual paths.'**
+  String get about_rahu;
+
+  /// No description provided for @about_ketu.
+  ///
+  /// In en, this message translates to:
+  /// **'Ketu stands for reflection and simplicity.'**
+  String get about_ketu;
+
+  /// No description provided for @badCode.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is wrong or has expired.'**
+  String get badCode;
+
+  /// No description provided for @tooManyQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'You can ask at most 5 questions.'**
+  String get tooManyQuestions;
+
+  /// No description provided for @pickDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Pick from calendar'**
+  String get pickDate;
+
+  /// No description provided for @day.
+  ///
+  /// In en, this message translates to:
+  /// **'Day'**
+  String get day;
+
+  /// No description provided for @month.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get month;
+
+  /// No description provided for @year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get year;
+
+  /// No description provided for @hour.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour'**
+  String get hour;
+
+  /// No description provided for @minute.
+  ///
+  /// In en, this message translates to:
+  /// **'Minute'**
+  String get minute;
+
+  /// No description provided for @am.
+  ///
+  /// In en, this message translates to:
+  /// **'AM'**
+  String get am;
+
+  /// No description provided for @pm.
+  ///
+  /// In en, this message translates to:
+  /// **'PM'**
+  String get pm;
+
+  /// No description provided for @use24h.
+  ///
+  /// In en, this message translates to:
+  /// **'24-hour clock'**
+  String get use24h;
+
+  /// No description provided for @savedPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved people'**
+  String get savedPeople;
+
+  /// No description provided for @fillFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill from a saved person'**
+  String get fillFrom;
+
+  /// No description provided for @newForPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'New kundli for this person'**
+  String get newForPerson;
+
+  /// No description provided for @status_queued.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis in progress'**
+  String get status_queued;
+
+  /// No description provided for @status_delayed.
+  ///
+  /// In en, this message translates to:
+  /// **'Analysis delayed'**
+  String get status_delayed;
+
+  /// No description provided for @status_ready.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get status_ready;
+
+  /// No description provided for @panchangPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'Panchang place'**
+  String get panchangPlace;
+
+  /// No description provided for @sunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunrise'**
+  String get sunrise;
+
+  /// No description provided for @sunset.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunset'**
+  String get sunset;
+
+  /// No description provided for @close.
+  ///
+  /// In en, this message translates to:
+  /// **'Close'**
+  String get close;
+
+  /// No description provided for @chartDescription.
+  ///
+  /// In en, this message translates to:
+  /// **'{house}: {sign}. Planets: {planets}'**
+  String chartDescription(String house, String sign, String planets);
+
+  /// No description provided for @noPlanets.
+  ///
+  /// In en, this message translates to:
+  /// **'none'**
+  String get noPlanets;
+
+  /// No description provided for @kundliReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kundli is ready.'**
+  String get kundliReady;
+
+  /// No description provided for @openKundli.
+  ///
+  /// In en, this message translates to:
+  /// **'View kundli'**
+  String get openKundli;
+
+  /// No description provided for @needLagna.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the birth place from the list.'**
+  String get needLagna;
+}
+
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
+  const _AppLocalizationsDelegate();
+
+  @override
+  Future<AppLocalizations> load(Locale locale) {
+    return SynchronousFuture<AppLocalizations>(lookupAppLocalizations(locale));
+  }
+
+  @override
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hi', 'mr'].contains(locale.languageCode);
+
+  @override
+  bool shouldReload(_AppLocalizationsDelegate old) => false;
+}
+
+AppLocalizations lookupAppLocalizations(Locale locale) {
+  // Lookup logic when only language code is specified.
+  switch (locale.languageCode) {
+    case 'en':
+      return AppLocalizationsEn();
+    case 'hi':
+      return AppLocalizationsHi();
+    case 'mr':
+      return AppLocalizationsMr();
+  }
+
+  throw FlutterError(
+    'AppLocalizations.delegate failed to load unsupported locale "$locale". This is likely '
+    'an issue with the localizations generation tool. Please file an issue '
+    'on GitHub with a reproducible sample app and the gen-l10n configuration '
+    'that was used.',
+  );
+}

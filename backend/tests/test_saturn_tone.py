@@ -17,3 +17,9 @@ def test_saturn_windows_are_never_called_favourable():
     for t in [*report.months, *health]:
         if t.tone == "support":
             assert not any(t.start < w.end and t.end > w.start for w in windows), (t.start, t.end)
+
+
+def test_a_birth_older_than_the_dasha_cycle_still_builds():
+    chart = compute_chart(BirthInput(birth_date=date(1860, 1, 1), birth_time="06:00", latitude=18.52, longitude=73.86))
+    report = build(chart, compute_transits(chart, date(2026, 12, 22)))
+    assert len(report.months) == 12 and all(m.dasha for m in report.months)

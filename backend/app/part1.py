@@ -30,13 +30,13 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
     dashas = [
         {"lords": [m.lord, a.lord], "start": str(max(a.start, today)), "end": str(min(a.end, horizon)),
          "current": a.start <= today < a.end}
-        for m in chart.dashas for a in m.children if a.end > today and a.start < horizon
+        for m in chart.timeline for a in m.children if a.end > today and a.start < horizon
     ]  # fmt: skip
     year_end = today + timedelta(days=365)
     pratyantar = [
         {"lords": [m.lord, a.lord, p.lord], "start": str(p.start), "end": str(p.end),
          "current": p.start <= today < p.end}
-        for m in chart.dashas for a in m.children for p in a.children if p.end > today and p.start < year_end
+        for m in chart.timeline for a in m.children for p in a.children if p.end > today and p.start < year_end
     ]  # fmt: skip
     status = next((s for s in transits.saturn_periods if s.current), None)
     return {

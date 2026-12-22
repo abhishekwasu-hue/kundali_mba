@@ -1,0 +1,111 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../state.dart';
+import '../widgets/common.dart';
+
+/// Place search with suggestions; accepts Marathi, Hindi and English names.
+class PlaceField extends ConsumerStatefulWidget {
+  const PlaceField({super.key, required this.onSelected, this.initial, this.errorText});
+
+  final void Function(Map<String, dynamic>?) onSelected;
+  final Map<String, dynamic>? initial;
+  final String? errorText;
+
+  @override
+  ConsumerState<PlaceField> createState() => _PlaceFieldState();
+}
+
+class _PlaceFieldState extends ConsumerState<PlaceField> {
+  late final _text = TextEditingController(text: widget.initial?['name'] as String? ?? '');
+  late Map<String, dynamic>? _chosen = widget.initial;
+  List<Map<String, dynamic>>? _results;
+  Timer? _wait;
+  String? _error;
+
+  @override
+  void dispose() {
+    _wait?.cancel();
+    _text.dispose();
+    super.dispose();
+  }
+
+  void _changed(String value) {
+    _wait?.cancel();
+    if (_chosen != null) {
+      setState(() => _chosen = null);
+      widget.onSelected(null);
+    }
+    if (value.trim().length < 2) {
+      setState(() => _results = null);
+      return;
+    }
+    _wait = Timer(const Duration(milliseconds: 350), () async {
+      try {
+        final found = await ref.read(apiProvider).searchPlaces(value.trim(), ref.read(settingsProvider).lang);
+        if (mounted && _text.text == value) {
+          setState(() {
+            _results = found;
+            _error = null;
+          });
+        }
+      } catch (error) {
+        if (mounted) {
+          setState(() => _error = context.message(error));
+        }
+      }
+    });
+  }
+
+  String _where(Map<String, dynamic> p) =>
+      [p['district'], p['state'], p['country']].where((v) => v != null && '$v'.isNotEmpty).join(', ');
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        TextField(
+          controller: _text,
+          onChanged: _changed,
+          maxLength: 60,
+          decoration: InputDecoration(
+            labelText: l.birthPlace,
+            helperText: l.placeHint,
+            counterText: '',
+            errorText: _error ?? widget.errorText,
+            prefixIcon: const Icon(Icons.place_outlined),
+          ),
+        ),
+        if (_chosen != null)
+          ListTile(
+            leading: Icon(Icons.check_circle, color: context.tokens.strength),
+            title: Text('${_chosen!['name']}, ${_where(_chosen!)}'),
+            subtitle: Text(
+              '${(_chosen!['latitude'] as num).toStringAsFixed(3)}, '
+              '${(_chosen!['longitude'] as num).toStringAsFixed(3)} · ${l.timezone}: ${_chosen!['timezone'] ?? ''}',
+            ),
+          )
+        else if (_results != null && _results!.isEmpty)
+          Padding(padding: const EdgeInsets.all(8), child: Text(l.placeNotFound))
+        else
+          for (final place in _results ?? const <Map<String, dynamic>>[])
+            ListTile(
+              title: Text('${place['name']}'),
+              subtitle: Text(_where(place)),
+              onTap: () {
+                setState(() {
+                  _chosen = place;
+                  _results = null;
+                  _text.text = '${place['name']}';
+                });
+                widget.onSelected(place);
+              },
+            ),
+      ],
+    );
+  }
+}

@@ -1,0 +1,52 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+import 'api.dart';
+
+const languages = {'mr': 'मराठी', 'hi': 'हिंदी', 'en': 'English'};
+
+final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('set in main'));
+final apiProvider = Provider<Api>((ref) => Api(ref.watch(prefsProvider)));
+
+@immutable
+class AppSettings {
+  const AppSettings({required this.lang, required this.theme, required this.largerText, required this.use24h});
+
+  final String lang;
+  final ThemeMode theme;
+  final bool largerText, use24h;
+
+  AppSettings copyWith({String? lang, ThemeMode? theme, bool? largerText, bool? use24h}) => AppSettings(
+    lang: lang ?? this.lang,
+    theme: theme ?? this.theme,
+    largerText: largerText ?? this.largerText,
+    use24h: use24h ?? this.use24h,
+  );
+}
+
+class SettingsNotifier extends Notifier<AppSettings> {
+  @override
+  AppSettings build() {
+    final p = ref.watch(prefsProvider);
+    final device = PlatformDispatcher.instance.locale.languageCode;
+    return AppSettings(
+      lang: p.getString('lang') ?? (languages.containsKey(device) ? device : 'mr'),
+      theme: p.getString('theme') == 'light' ? ThemeMode.light : ThemeMode.dark,
+      largerText: p.getBool('largerText') ?? false,
+      use24h: p.getBool('use24h') ?? false,
+    );
+  }
+
+  void change({String? lang, ThemeMode? theme, bool? largerText, bool? use24h}) {
+    state = state.copyWith(lang: lang, theme: theme, largerText: largerText, use24h: use24h);
+    final p = ref.read(prefsProvider);
+    p.setString('lang', state.lang);
+    p.setString('theme', state.theme == ThemeMode.light ? 'light' : 'dark');
+    p.setBool('largerText', state.largerText);
+    p.setBool('use24h', state.use24h);
+  }
+}
+
+final settingsProvider = NotifierProvider<SettingsNotifier, AppSettings>(SettingsNotifier.new);

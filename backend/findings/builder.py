@@ -106,7 +106,7 @@ def _without(timings: list[Timing], windows: list[tuple[date, date]]) -> list[Ti
 
 
 def _antardashas(chart: Chart, start: date, end: date) -> list[tuple[DashaPeriod, DashaPeriod]]:
-    return [(m, a) for m in chart.dashas for a in m.children if a.end > start and a.start < end]
+    return [(m, a) for m in chart.timeline for a in m.children if a.end > start and a.start < end]
 
 
 def _pratyantar_lords(chart: Chart, day: date) -> list[str]:

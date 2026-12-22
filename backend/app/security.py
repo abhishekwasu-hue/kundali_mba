@@ -65,6 +65,18 @@ def read_token(token: str) -> str | None:
         return None
 
 
+def make_download_key(item_id: str, seconds: int = 600) -> str:
+    expires = int(time.time()) + seconds
+    return f"{expires}.{keyed_hash(f'download:{item_id}:{expires}')}"
+
+
+def check_download_key(key: str, item_id: str) -> bool:
+    expires, _, signature = key.partition(".")
+    if not expires.isdigit() or int(expires) < time.time():
+        return False
+    return hmac.compare_digest(signature.encode(), keyed_hash(f"download:{item_id}:{expires}").encode())
+
+
 class RateLimiter:
     """Sliding one-hour window in memory. One API process runs on the VPS, so no shared store is needed."""
 

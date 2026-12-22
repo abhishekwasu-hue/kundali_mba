@@ -1,6 +1,6 @@
 """Typed inputs and outputs of the engine."""
 
-from datetime import date, datetime, time
+from datetime import date, datetime, time, timedelta
 from typing import Literal
 
 from pydantic import BaseModel, Field
@@ -202,10 +202,25 @@ class Chart(BaseModel):
         base = self.moon_sign if (reference or self.analysis_reference) == "moon" else self.lagna.sign
         return (sign - base) % 12 + 1
 
+    @property
+    def timeline(self) -> list[DashaPeriod]:
+        """The Mahadashas followed by the next cycle: Vimshottari repeats after 120 years (BPHS ch. 46),
+        which matters for very old birth dates."""
+        cycle = timedelta(days=round(120 * self.settings.dasha_year_days))
+
+        def later(p: DashaPeriod) -> DashaPeriod:
+            return DashaPeriod(
+                lord=p.lord, start=p.start + cycle, end=p.end + cycle, children=[later(c) for c in p.children]
+            )
+
+        if "_timeline" not in self.__dict__:
+            self.__dict__["_timeline"] = self.dashas + [later(p) for p in self.dashas]
+        return self.__dict__["_timeline"]
+
     def running_dasha(self, day: date) -> list[DashaPeriod]:
         """Mahadasha, Antardasha and Pratyantar running on a day."""
         out: list[DashaPeriod] = []
-        level = self.dashas
+        level = self.timeline
         while level:
             found = next((p for p in level if p.start <= day < p.end), None)
             if not found:

@@ -16,7 +16,18 @@ from backend.app.mail import get_sender
 from backend.app.part1 import panchang_card
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import KundliRequest, OtpRequest, OtpVerify, PreviewRequest, ProfileData
-from backend.app.security import decrypt, encrypt, keyed_hash, limiter, make_token, new_id, new_otp, read_token
+from backend.app.security import (
+    check_download_key,
+    decrypt,
+    encrypt,
+    keyed_hash,
+    limiter,
+    make_download_key,
+    make_token,
+    new_id,
+    new_otp,
+    read_token,
+)
 from backend.narrator.schema import Lang
 from engine import BirthInput, compute_chart
 from engine.ephemeris import EphemerisRangeError
@@ -282,9 +293,29 @@ def delete_kundli(kundli_id: str, db: DB, me: Me):
     db.commit()
 
 
+@router.get("/kundli/{kundli_id}/pdf-key")
+def pdf_key(kundli_id: str, db: DB, me: Me):
+    """A short-lived key, so that the browser or phone can download the file without the sign-in header."""
+    _owned(db, Kundli, kundli_id, me)
+    return {"key": make_download_key(kundli_id)}
+
+
 @router.get("/kundli/{kundli_id}/pdf")
-def get_pdf(kundli_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$")):
-    row = _owned(db, Kundli, kundli_id, me)
+def get_pdf(
+    kundli_id: str,
+    db: DB,
+    theme: str = Query("light", pattern="^(light|dark)$"),
+    key: str = Query("", max_length=200),
+    authorization: str = Header(""),
+):
+    if key:
+        if not check_download_key(key, kundli_id):
+            raise HTTPException(401, "not signed in")
+        row = db.get(Kundli, kundli_id)
+        if row is None:
+            raise HTTPException(404, "not found")
+    else:
+        row = _owned(db, Kundli, kundli_id, current_user(db, authorization))
     document = _document(row)
     pdf = render_pdf(document, row.lang, theme)
     filename = pdf_filename(document["name"], row.lang)

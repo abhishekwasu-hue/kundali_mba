@@ -76,6 +76,7 @@ def upgrade() -> None:
     sa.ForeignKeyConstraint(['place_id'], ['places.id'], ondelete='CASCADE'),
     sa.PrimaryKeyConstraint('name_norm', 'place_id')
     )
+    op.create_index('ix_place_names_place_id', 'place_names', ['place_id'], unique=False)
     op.create_index('ix_place_names_prefix', 'place_names', ['name_norm'], unique=False, postgresql_ops={'name_norm': 'varchar_pattern_ops'})
     op.create_table('profiles',
     sa.Column('id', sa.String(length=32), nullable=False),
@@ -108,6 +109,7 @@ def downgrade() -> None:
     op.drop_index(op.f('ix_profiles_user_id'), table_name='profiles')
     op.drop_table('profiles')
     op.drop_index('ix_place_names_prefix', table_name='place_names', postgresql_ops={'name_norm': 'varchar_pattern_ops'})
+    op.drop_index('ix_place_names_place_id', table_name='place_names')
     op.drop_table('place_names')
     op.drop_index(op.f('ix_kundlis_user_id'), table_name='kundlis')
     op.drop_index(op.f('ix_kundlis_expires_at'), table_name='kundlis')

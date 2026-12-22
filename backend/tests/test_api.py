@@ -167,3 +167,11 @@ def test_pdf_html_and_filename(client):
     assert "#0F1226" in html and "—" not in html and "–" not in html
     assert pdf_filename("स्नेहा पाटील", "mr") == "Sneha_Patil_Kundli_mr.pdf"
     assert pdf_filename('a"/../b', "en") == "a_b_Kundli_en.pdf"
+
+
+def test_download_key_is_limited_to_one_kundli():
+    key = security.make_download_key("abc")
+    assert security.check_download_key(key, "abc")
+    assert not security.check_download_key(key, "abd")
+    assert not security.check_download_key(security.make_download_key("abc", -1), "abc")
+    assert not security.check_download_key("junk", "abc")

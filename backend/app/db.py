@@ -97,7 +97,10 @@ class Place(Base):
 class PlaceName(Base):
     __tablename__ = "place_names"
     # pattern_ops: prefix LIKE uses the index under any database collation
-    __table_args__ = (Index("ix_place_names_prefix", "name_norm", postgresql_ops={"name_norm": "varchar_pattern_ops"}),)
+    __table_args__ = (
+        Index("ix_place_names_prefix", "name_norm", postgresql_ops={"name_norm": "varchar_pattern_ops"}),
+        Index("ix_place_names_place_id", "place_id"),  # without it, deleting places scans every name each time
+    )
     name_norm: Mapped[str] = mapped_column(String(200), primary_key=True)
     place_id: Mapped[int] = mapped_column(ForeignKey("places.id", ondelete="CASCADE"), primary_key=True)
 

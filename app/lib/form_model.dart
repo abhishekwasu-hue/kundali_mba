@@ -1,0 +1,95 @@
+import 'names.dart';
+
+/// Pure functions behind the four-step form, so they can be unit tested.
+
+/// Returns YYYY-MM-DD, or null when the typed day-month-year is not a real past date from 1850 on.
+String? parseDate(String day, String month, String year, {DateTime? today}) {
+  final d = int.tryParse(westernDigits(day.trim()));
+  final m = int.tryParse(westernDigits(month.trim()));
+  final y = int.tryParse(westernDigits(year.trim()));
+  if (d == null || m == null || y == null || y < 1850) return null;
+  final date = DateTime.utc(y, m, d);
+  if (date.day != d || date.month != m || date.isAfter(today ?? DateTime.now())) return null;
+  return '${y.toString().padLeft(4, '0')}-${m.toString().padLeft(2, '0')}-${d.toString().padLeft(2, '0')}';
+}
+
+/// Returns HH:MM (24 hour), or null. With [pm] set, the hour is read on a 12 hour clock: 12 AM is midnight.
+String? parseTime(String hour, String minute, {bool? pm}) {
+  var h = int.tryParse(westernDigits(hour.trim()));
+  final m = int.tryParse(westernDigits(minute.trim()));
+  if (h == null || m == null || m < 0 || m > 59) return null;
+  if (pm == null) {
+    if (h < 0 || h > 23) return null;
+  } else {
+    if (h < 1 || h > 12) return null;
+    h = h % 12 + (pm ? 12 : 0);
+  }
+  return '${h.toString().padLeft(2, '0')}:${m.toString().padLeft(2, '0')}';
+}
+
+Map<String, dynamic> emptyDraft(String lang) => {
+  'name': '',
+  'gender': null,
+  'day': '',
+  'month': '',
+  'year': '',
+  'hour': '',
+  'minute': '',
+  'pm': false,
+  'time_accuracy': 'exact',
+  'place': null,
+  'time_standard': null,
+  'karma': {
+    'activity': 'job_private',
+    'job_title': '',
+    'hours_per_day': 8,
+    'days_per_week': 6,
+    'responsibilities': '',
+    'other_activities': <String>[],
+    'goals': <String>[],
+    'goals_text': '',
+    'wake_time': '',
+    'exercise': 'none',
+    'meditation': 'none',
+  },
+  'questions': <Map<String, dynamic>>[],
+  'lang': lang,
+  'consent_age': false,
+  'consent_storage': false,
+  'consent_improve': false,
+};
+
+/// The API birth object, or null while a needed value is missing.
+Map<String, dynamic>? birthOf(Map<String, dynamic> draft, {required bool use24h}) {
+  final date = parseDate('${draft['day']}', '${draft['month']}', '${draft['year']}');
+  final unknown = draft['time_accuracy'] == 'unknown';
+  final time = unknown
+      ? '12:00'
+      : parseTime('${draft['hour']}', '${draft['minute']}', pm: use24h ? null : draft['pm'] as bool);
+  final place = draft['place'] as Map?;
+  if (date == null || time == null || place == null) return null;
+  return {
+    'birth_date': date,
+    'birth_time': time,
+    'time_accuracy': draft['time_accuracy'],
+    'place_name': place['name'],
+    'latitude': place['latitude'],
+    'longitude': place['longitude'],
+    if (draft['time_standard'] != null) 'time_standard': draft['time_standard'],
+  };
+}
+
+Map<String, dynamic> requestOf(Map<String, dynamic> draft, {required bool use24h}) => {
+  'name': '${draft['name']}'.trim(),
+  'gender': draft['gender'],
+  'birth': birthOf(draft, use24h: use24h),
+  'karma': draft['karma'],
+  'questions': [
+    for (final q in draft['questions'] as List)
+      if ('${(q as Map)['text']}'.trim().length >= 3) {'category': q['category'], 'text': '${q['text']}'.trim()},
+  ],
+  'lang': draft['lang'],
+  'consent_age': draft['consent_age'],
+  'consent_storage': draft['consent_storage'],
+  'consent_improve': draft['consent_improve'],
+};
