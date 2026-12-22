@@ -1,3 +1,5 @@
+import re
+
 import pytest
 
 from backend.narrator.schema import Analysis, Paragraph, Person, Question, Section
@@ -63,3 +65,14 @@ def test_validator_contradiction_refs_missing_and_signs(cases):
 def test_whole_word_matching():
     assert contains("धोका आहे", "धोका") and not contains("धोकादायक", "धोका")
     assert contains("A Danger here", "danger") and not contains("endanger", "danger")
+
+
+@pytest.mark.parametrize("lang", ["mr", "hi", "en"])
+def test_no_repeated_sentence_and_no_period_within_one_month(cases, lang):
+    for chart, _, report in cases:
+        for section in TemplateNarrator().narrate(chart, report, PERSON, lang).sections:
+            texts = [p.text for p in section.paragraphs if "(" in p.text]
+            assert len(texts) == len(set(texts)), section.id
+            for p in section.paragraphs:
+                for start, end in re.findall(r"(\S+ [0-9०-९]{4}) - (\S+ [0-9०-९]{4})", p.text):
+                    assert start.strip(":") != end.strip(".।,"), p.text

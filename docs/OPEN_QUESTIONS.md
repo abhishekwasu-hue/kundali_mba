@@ -33,3 +33,9 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B6 | Privacy contact email and admin emails | `PRIVACY_CONTACT_EMAIL`, `ADMIN_EMAILS` in `.env`. | Owner to provide. |
 | B7 | Saturn periods against dasha tone | Months and health periods inside Sade Sati or Ashtama Shani are "prepare", never "favourable". | One period must not be called both. |
 | B8 | Rate limits are kept in memory | One API process on the single VPS. | No Redis in the agreed stack. |
+| B9 | Android application ID and iOS bundle ID | `com.kundliapp.kundli`. It cannot change after the first Play upload. | No ID was given. |
+| B10 | PDF storage volume | PDFs are made on request and not stored, so there is no PDF volume or PDF backup. | Less personal data at rest. |
+| B11 | Native-speaker review of Marathi and Hindi text | Written by Claude; checked by the validator only. | A person should read `backend/i18n/strings.yaml`, `backend/narrator/phrases.yaml` and the samples before launch. |
+| B12 | Testing on real phones | Web screenshots and widget tests only; pinch-zoom, screen reader and the installed Android app are untried. | No device or emulator was used. |
+| B13 | Profiles in the app | Saved people are kept on the device; the server profile API exists but the app does not sync to it. | Keeps a guest's data on the device; syncing can follow with accounts. |
+| B14 | The template analysis is much simpler than the AI one | Used when no API key is set and for all samples. | Judge report quality with a real Claude run before launch. |

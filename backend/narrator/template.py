@@ -34,9 +34,14 @@ def _with_reason(sentence: str, finding: Finding, lang: str) -> str:
 
 
 def _periods(finding: Finding, tone: str, lang: str, limit: int = 3) -> str:
-    spans = [
-        f"{i18n.month_year(t.start, lang)} - {i18n.month_year(t.end, lang)}" for t in finding.timing if t.tone == tone
-    ]
+    """Back-to-back periods are shown as one; stubs under two months are left out."""
+    merged: list[list] = []
+    for t in sorted((t for t in finding.timing if t.tone == tone), key=lambda t: t.start):
+        if merged and (t.start - merged[-1][1]).days <= 31:
+            merged[-1][1] = max(merged[-1][1], t.end)
+        else:
+            merged.append([t.start, t.end])
+    spans = [f"{i18n.month_year(a, lang)} - {i18n.month_year(b, lang)}" for a, b in merged if (b - a).days >= 60]
     return ", ".join(spans[:limit])
 
 
@@ -64,7 +69,9 @@ class TemplateNarrator:
                 )
             ]
             yogas = [f for f in report.findings if f.area == area and f.basis.yoga and not f.supporting]
-            for f in sorted(yogas, key=lambda f: -f.strength)[:2]:
+            # one paragraph per kind of yoga, so the same sentence is not printed twice
+            by_kind = {f.plain_key: f for f in sorted(yogas, key=lambda f: f.strength)}
+            for f in sorted(by_kind.values(), key=lambda f: -f.strength)[:2]:
                 out.append(
                     Paragraph(text=_with_reason(say("yoga", f.plain_key.split(".")[1]), f, lang), basis_refs=[f.id])
                 )

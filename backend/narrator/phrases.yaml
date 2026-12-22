@@ -145,13 +145,13 @@ saturn:
 focus:
   sun: {mr: "नेतृत्व आणि स्पष्ट निर्णय", hi: "नेतृत्व और स्पष्ट निर्णय", en: "leadership and clear decisions"}
   moon: {mr: "मनाची शांती आणि घर", hi: "मन की शांति और घर", en: "peace of mind and home"}
-  mars: {mr: "कृती आणि अपूर्ण कामे पूर्ण करणे", hi: "पहल और अधूरे काम पूरे करना", en: "action and finishing pending work"}
+  mars: {mr: "कृती आणि अपूर्ण कामे पूर्ण करणे", hi: "पहल और अधूरे काम पूरे करने", en: "action and finishing pending work"}
   mercury: {mr: "शिकणे, लेखन आणि संवाद", hi: "सीखना, लिखना और संवाद", en: "learning, writing and communication"}
   jupiter: {mr: "ज्ञान, मार्गदर्शन आणि विस्तार", hi: "ज्ञान, मार्गदर्शन और विस्तार", en: "knowledge, guidance and growth"}
   venus: {mr: "नाती, कला आणि समतोल", hi: "रिश्ते, कला और संतुलन", en: "relationships, creativity and balance"}
   saturn: {mr: "शिस्त, सातत्य आणि जबाबदारी", hi: "अनुशासन, निरंतरता और ज़िम्मेदारी", en: "discipline, consistency and duty"}
-  rahu: {mr: "नवीन गोष्टी विचारपूर्वक आजमावणे", hi: "नई चीज़ें सोच-समझकर आज़माना", en: "trying new things thoughtfully"}
-  ketu: {mr: "साधेपणा, चिंतन आणि आवराआवर", hi: "सादगी, चिंतन और व्यवस्थित करना", en: "simplicity, reflection and tidying up"}
+  rahu: {mr: "नवीन गोष्टी विचारपूर्वक आजमावणे", hi: "नई चीज़ें सोच-समझकर आज़माने", en: "trying new things thoughtfully"}
+  ketu: {mr: "साधेपणा, चिंतन आणि आवराआवर", hi: "सादगी, चिंतन और व्यवस्था", en: "simplicity, reflection and tidying up"}
 
 habit:
   sun: {mr: "सकाळची नियमित सुरुवात", hi: "सुबह की नियमित शुरुआत", en: "a regular early start"}
