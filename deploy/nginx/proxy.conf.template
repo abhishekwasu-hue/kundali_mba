@@ -1,0 +1,40 @@
+# HTTPS only. ${DOMAIN} is filled in by the nginx image from the environment.
+# The log has no query string: download links carry a short-lived key there.
+log_format plain '$remote_addr [$time_local] "$request_method $uri" $status $body_bytes_sent';
+limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
+
+server {
+    listen 80;
+    server_name ${DOMAIN};
+    location /.well-known/acme-challenge/ { root /var/www/certbot; }
+    location / { return 301 https://$host$request_uri; }
+}
+
+server {
+    listen 443 ssl;
+    http2 on;
+    server_name ${DOMAIN};
+    ssl_certificate /etc/letsencrypt/live/${DOMAIN}/fullchain.pem;
+    ssl_certificate_key /etc/letsencrypt/live/${DOMAIN}/privkey.pem;
+    ssl_protocols TLSv1.2 TLSv1.3;
+    server_tokens off;
+    access_log /var/log/nginx/access.log plain;
+    client_max_body_size 64k;
+
+    add_header Strict-Transport-Security "max-age=31536000" always;
+
+    location /api/ {
+        limit_req zone=api burst=30 nodelay;
+        proxy_pass http://api:8000;
+        proxy_set_header Host $host;
+        # replaced, never appended, so a client cannot choose the address the rate limit sees
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 120s;
+    }
+
+    location / {
+        proxy_pass http://web:80;
+        proxy_set_header Host $host;
+    }
+}

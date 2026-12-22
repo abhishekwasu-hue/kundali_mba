@@ -1,0 +1,35 @@
+# House score = 10 * weighted sum of the components (docs/ARCHITECTURE.md section 4). Weights must add to 1.
+house_score:
+  sav: 0.30
+  dignity: 0.15
+  placement: 0.15
+  shadbala: 0.15
+  influence: 0.15
+  d9: 0.10
+sav_range: [18, 38]
+shadbala_range: [0.6, 1.5]
+dignity: {exalted: 1.0, moolatrikona: 0.9, own: 0.85, friend: 0.65, neutral: 0.5, enemy: 0.3, debilitated: 0.1, neecha_bhanga: 0.6}
+placement: {self: 1.0, kendra_trikona: 1.0, wealth_gain: 0.75, courage: 0.55, dusthana: 0.25}
+influence: {base: 0.5, benefic_occupant: 0.15, malefic_occupant: -0.10, malefic_upachaya: 0.10,
+            benefic_aspect: 0.08, malefic_aspect: -0.05, lord_present: 0.15}
+# Finding strength (docs/ARCHITECTURE.md section 5)
+finding: {natal: 0.45, dasha: 0.35, transit: 0.20}
+thresholds: {support: 0.55, challenge: 0.45, attention: 0.50, single_factor_cap: 0.30}
+# Which houses and natural significator (karaka, BPHS ch. 32) speak for each area.
+areas:
+  personality: {houses: [1], karaka: sun}
+  career: {houses: [10, 6], karaka: saturn}
+  money: {houses: [2, 11], karaka: jupiter}
+  learning: {houses: [5, 4], karaka: mercury}
+  family: {houses: [4, 2], karaka: moon}
+  relationships: {houses: [7], karaka: venus}
+  health_mind: {houses: [1, 6], karaka: moon}
+question_areas:
+  career: career
+  money: money
+  education: learning
+  family: family
+  marriage: relationships
+  health_lifestyle: health_mind
+  business: career
+  other: personality

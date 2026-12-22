@@ -1,0 +1,44 @@
+# Open questions
+
+Decisions the owner must take. Each has a provisional default that is already applied, so work never waited for it.
+
+| # | Question | Default applied | Why |
+|---|---|---|---|
+| E1 | Swiss Ephemeris licence | Not used in production (change order 1). Skyfield + DE440s | Owner holds no commercial licence. |
+| E2 | True or apparent planet positions? | "True" (geometric) positions; `apparent_positions` setting switches | Matches the reference oracle's convention; the two differ by under 0.01 degree. |
+| E3 | Rahu/Ketu mean or true node? | Mean node; `true_node` setting | Master prompt. |
+| E4 | True Chitra ayanamsa differs from Swiss Ephemeris by up to 0.0057 degree (target is stated for Lahiri only) | Kept | Swiss applies aberration and nutation to the star Spica; we place its mean catalogue position at 180. |
+| E5 | Supported years | 1850-2149 | DE440s covers 1849-12-26 to 2150-01-22. Outside it the API returns a translated message. |
+| E6 | Exact day Bombay Time (1955) and Calcutta Time (1948) ended | Treated as in use for that whole year, and the user is asked | Published sources give the year only. |
+| E7 | War time 1941-10 to 1942-05 | IST by default, user is asked | The tz database calls its only source dubious. |
+| E8 | Births before 1906 | Madras Time by default, Local Mean Time offered | Railway standard before IST. |
+| E9 | BPHS vs Varahamihira Ashtakavarga places (Moon, Venus) | Parashara tables; SAV total 337 | Matches the oracle for all 64 charts. |
+| E10 | Shadbala differs from PyJHora by more than 2 % in many totals | Engine follows BPHS; nothing forced. Formulas and per-component gaps are in `SHADBALA_NOTES.md`, every case in `SHADBALA_DIFFERENCES.md` | The oracle gives out-of-range Dig and Paksha values and uses other day-count epochs. Please verify a few charts in Jagannatha Hora. |
+| E11 | Sun and Moon Cheshta bala | Not added again (B.V. Raman, V.P. Jain) | Their value is already inside Kala bala. |
+| E12 | Planetary war winner and size | Northern planet wins; the whole strength difference moves | BPHS is brief here. |
+| E13 | Combustion orbs | Surya Siddhanta ch. 9; separate retrograde orbs only for Mercury and Venus | Classical source. |
+| E14 | Rahu/Ketu dignity | Exalted Taurus / Scorpio only | BPHS; other schools differ. |
+| E15 | Vimshottari year | 365.25 days; setting | Master prompt. PyJHora's default (solar returns) differs by a few days. |
+| E16 | Legal check of the ODbL time-zone boundary data | Used with attribution | Permissive for a web service; owner may wish to confirm. |
+
+## Backend, narrator and report
+
+| # | Question | Default applied | Why |
+|---|---|---|---|
+| B1 | Which Anthropic API key pays for report analysis? | None configured. `ANTHROPIC_API_KEY` must be set in `.env`; until then use `LLM_PROVIDER=template`. No real Claude call was made while building; the Claude path is tested with a fake client only. A key found in the build environment belongs to another project and was not used. | Spending money on another project's key is not allowed. |
+| B2 | Phone OTP provider | Email OTP by SMTP only; `OtpSender` accepts another provider. | Provider not chosen. |
+| B3 | SMTP server and sender address | Not configured; development writes the code to the log, production refuses to send without `SMTP_HOST`. | Owner's account needed. |
+| B4 | Sakal Marathi font | Not included; Mukta and Tiro Devanagari (OFL). | Licence not confirmed. |
+| B5 | A section fails validation twice | The fixed template text for that section is used. | A report must never show unvalidated text. |
+| B6 | Privacy contact email and admin emails | `PRIVACY_CONTACT_EMAIL`, `ADMIN_EMAILS` in `.env`. | Owner to provide. |
+| B7 | Saturn periods against dasha tone | Months and health periods inside Sade Sati or Ashtama Shani are "prepare", never "favourable". | One period must not be called both. |
+| B8 | Rate limits are kept in memory | One API process on the single VPS. | No Redis in the agreed stack. |
+| B9 | Application ID, app name, web title | **Owner to decide before first upload.** Placeholder `com.kundliapp.kundli`, names कुंडली / कुंडली / Kundli, all in `app/identity.json`. | The ID cannot change after the first Play upload. |
+| B10 | PDF storage volume | PDFs are made on request and not stored, so there is no PDF volume or PDF backup. | Less personal data at rest. |
+| B11 | Native-speaker review of Marathi and Hindi text | Written by Claude; checked by the validator only. | A person should read `backend/i18n/strings.yaml`, `backend/narrator/phrases.yaml` and the samples before launch. |
+| B12 | Testing on real phones | Web screenshots and widget tests only; pinch-zoom, screen reader and the installed Android app are untried. | No device or emulator was used. |
+| B13 | The template analysis is much simpler than the AI one | Used when no API key is set and for all samples. | Judge report quality with a real Claude run before launch. |
+| B14 | Should a PDF stay the same after the app is updated? | The report content is stored (engine summary, findings, every section, model and tokens), so no LLM call is ever repeated and the text is identical for the same app version. Screen labels and layout come from the current version. | Freezing labels too would mean storing rendered files, which you decided against. |
+| B15 | Tokens of a failed narration attempt | Cost is recorded for reports that are finished. A call that ends in an error before that is not in `report_costs`; the provider's bill is the full figure. | Rare, and retried by the job queue. |
+| B16 | Hand-verified Jagannatha Hora charts | `tests/golden/manual/` is empty, so the 2 % Shadbala check is skipped. About 5 charts from different years would settle E10. | Only the owner can produce them. |
+| B17 | GitHub Actions stopped running (2026-12-22): "recent account payments have failed or your spending limit needs to be increased" | Fix under GitHub Settings, Billing & plans, then re-run the checks on the pull request. Last green run: commit `ca38674`; later commits change only the two deploy scripts and docs, and tests pass locally. | Only the account owner can change billing. |

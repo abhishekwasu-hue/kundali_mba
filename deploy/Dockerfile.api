@@ -1,0 +1,24 @@
+# API, job worker and PDF renderer. No development or test package is installed (no AGPL code).
+FROM python:3.12-slim-bookworm
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PLAYWRIGHT_BROWSERS_PATH=/opt/browsers
+WORKDIR /srv
+COPY engine/requirements.txt engine/requirements.txt
+COPY backend/requirements.txt backend/requirements.txt
+# libatomic1: needed by the Node binary inside the Playwright package
+RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
+    && pip install -r backend/requirements.txt && playwright install --with-deps chromium && rm -rf /var/lib/apt/lists/*
+
+COPY engine engine
+COPY backend backend
+COPY alembic.ini .
+# the Claude narrator sends the rulebook and the style guide of the language with every request
+COPY docs/KUNDLI_RULES.md docs/KUNDLI_RULES.md
+COPY docs/language docs/language
+# NASA JPL DE440s, checked against its SHA-256
+RUN python engine/tools/download_ephe.py
+
+# the gazetteer volume is filled by the loader, which runs as this user
+RUN useradd --system --uid 10001 kundli && mkdir -p backend/data && chown kundli backend/data
+USER kundli
+EXPOSE 8000
+CMD ["sh", "-c", "alembic upgrade head && exec uvicorn backend.app.main:app --host 0.0.0.0 --port 8000 --proxy-headers --forwarded-allow-ips='*' --no-access-log"]

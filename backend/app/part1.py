@@ -1,0 +1,109 @@
+"""The chart section of a report as plain data. Names are ids (the app has the glossary); free lines are text."""
+
+from datetime import date, timedelta
+
+from backend import i18n
+from backend.findings import Report
+from backend.narrator.template import phrases
+from engine.constants import NAKSHATRAS, PLANETS, SEVEN, SIGNS
+from engine.models import Chart, Transits
+
+# engine dignity value -> glossary term
+_DIGNITY = {"own": "own_sign", "friend": "friend_sign", "enemy": "enemy_sign", "neutral": "neutral_sign"}
+
+
+def _chart_data(chart: Chart, lagna_sign: int, signs: dict[str, int]) -> dict:
+    cells: list[list[dict]] = [[] for _ in range(12)]
+    for name in PLANETS:
+        p = chart.planets[name]
+        cells[signs[name]].append(
+            {"id": name, "retrograde": p.retrograde and name not in ("rahu", "ketu"), "combust": p.combust,
+             "exalted": p.dignity == "exalted"}  # fmt: skip
+        )
+    return {"lagna_sign": lagna_sign, "planets_by_sign": cells}
+
+
+def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> dict:
+    today = report.as_of
+    house_lines = phrases()["house"]
+    horizon = today + timedelta(days=int(10 * 365.25))
+    dashas = [
+        {"lords": [m.lord, a.lord], "start": str(max(a.start, today)), "end": str(min(a.end, horizon)),
+         "current": a.start <= today < a.end}
+        for m in chart.timeline for a in m.children if a.end > today and a.start < horizon
+    ]  # fmt: skip
+    year_end = today + timedelta(days=365)
+    pratyantar = [
+        {"lords": [m.lord, a.lord, p.lord], "start": str(p.start), "end": str(p.end),
+         "current": p.start <= today < p.end}
+        for m in chart.timeline for a in m.children for p in a.children if p.end > today and p.start < year_end
+    ]  # fmt: skip
+    status = next((s for s in transits.saturn_periods if s.current), None)
+    return {
+        "header": {
+            "lagna_sign": chart.lagna.sign, "lagna_degree": round(chart.lagna.degree, 2),
+            "moon_sign": chart.moon_sign, "nakshatra": chart.planets["moon"].nakshatra,
+            "pada": chart.planets["moon"].pada,
+            "dasha": [d.lord for d in chart.running_dasha(today)][:2],
+            "generated": str(today), "near_border": chart.lagna.near_border, "time_unknown": chart.time_dependent,
+        },  # fmt: skip
+        "charts": {
+            "d1": _chart_data(chart, chart.lagna.sign, {p: chart.planets[p].sign for p in PLANETS}),
+            "moon": _chart_data(chart, chart.moon_sign, {p: chart.planets[p].sign for p in PLANETS}),
+            "d9": _chart_data(chart, chart.vargas["D9"]["lagna"], chart.vargas["D9"]),
+            "d10": _chart_data(chart, chart.vargas["D10"]["lagna"], chart.vargas["D10"]),
+        },
+        "planets": [
+            {
+                "id": p.id, "sign": p.sign, "degree": round(p.degree, 2), "nakshatra": p.nakshatra, "pada": p.pada,
+                "house": p.house, "lord_of": p.lord_of, "dignity": _DIGNITY.get(p.dignity, p.dignity),
+                "retrograde": p.retrograde,
+                "combust": p.combust,
+                "strong": None if p.id not in SEVEN else chart.shadbala[p.id].ratio >= 1,
+            }  # fmt: skip
+            for p in chart.planets.values()
+        ],
+        "sav": {"by_house": chart.sav, "total": sum(chart.sav), "lagna_sign": chart.lagna.sign},
+        "shadbala": [{"id": p, "ratio": round(chart.shadbala[p].ratio, 2)} for p in SEVEN],
+        "house_scores": [
+            {"house": n, "sav": chart.sav_by_sign[_sign_of(chart, n)], "score": score,
+             "line": house_lines["strength" if score >= 5 else "attention"][lang]}
+            for n, score in enumerate(report.house_scores, 1)
+        ],  # fmt: skip
+        "yogas": [
+            {"id": y.id, "planets": y.planets, "source": y.source,
+             "line": phrases()["yoga"]["dainya" if y.detail == "dainya" else y.id][lang]}
+            for y in chart.yogas if y.status == "present"
+        ],  # fmt: skip
+        "dashas": dashas,
+        "pratyantar": pratyantar,
+        "transits": [
+            {"id": t.id, "sign": t.sign, "degree": round(t.degree, 2), "retrograde": t.retrograde,
+             "house_from_lagna": t.house_from_lagna, "house_from_moon": t.house_from_moon, "bindus": t.bav_bindus}
+            for t in transits.planets if t.id in ("saturn", "jupiter", "rahu", "ketu")
+        ],  # fmt: skip
+        "saturn_status": None if status is None else
+            {"kind": status.kind, "start": str(status.start), "end": str(status.end)},  # fmt: skip
+    }
+
+
+def _sign_of(chart: Chart, n: int) -> int:
+    base = chart.moon_sign if chart.analysis_reference == "moon" else chart.lagna.sign
+    return (base + n - 1) % 12
+
+
+def panchang_card(p, lang: str, day: date) -> dict:
+    karana = i18n.name("karanas", p.karana, lang)
+    tithi = 30 if p.tithi == 30 else (p.tithi - 1) % 15 + 1
+    return {
+        "date": i18n.fmt_date(day, lang),
+        "vara": i18n.name("weekdays", p.vara, lang),
+        "paksha": i18n.name("terms", f"{p.paksha}_paksha", lang),
+        "tithi": i18n.name("tithis", tithi, lang),
+        "nakshatra": i18n.name("nakshatras", NAKSHATRAS[p.nakshatra], lang),
+        "yoga": i18n.name("nitya_yogas", p.yoga, lang),
+        "karana": karana,
+        "moon_sign": i18n.name("signs", SIGNS[p.moon_sign], lang),
+        "sunrise": i18n.num(f"{p.sunrise:%H:%M}", lang) if p.sunrise else "",
+        "sunset": i18n.num(f"{p.sunset:%H:%M}", lang) if p.sunset else "",
+    }

@@ -1,0 +1,41 @@
+# Action-only remedies. Never a paid ritual, gemstone or anything linked to curing a disease.
+yoga:
+  mr: "आठवड्यातून किमान पाच दिवस २० मिनिटे योगासने करा."
+  hi: "सप्ताह में कम से कम पाँच दिन २० मिनट योगासन करें।"
+  en: "Do 20 minutes of yoga on at least five days a week."
+meditation:
+  mr: "रोज १० मिनिटे शांत बसून ध्यान करा."
+  hi: "रोज़ १० मिनट शांत बैठकर ध्यान करें।"
+  en: "Sit quietly and meditate for 10 minutes every day."
+pranayama:
+  mr: "सकाळी १० मिनिटे दीर्घ श्वसन आणि प्राणायाम करा."
+  hi: "सुबह १० मिनट गहरी साँस और प्राणायाम करें।"
+  en: "Practise 10 minutes of deep breathing each morning."
+routine:
+  mr: "झोप, जेवण आणि कामाच्या वेळा रोज शक्यतो सारख्या ठेवा."
+  hi: "सोने, खाने और काम का समय रोज़ लगभग एक-सा रखें।"
+  en: "Keep your sleep, meal and work times steady each day."
+study_plan:
+  mr: "आठवड्यात तीन ठरावीक वेळा अभ्यासासाठी राखून ठेवा."
+  hi: "सप्ताह में तीन तय समय पढ़ाई के लिए रखें।"
+  en: "Reserve three fixed study slots every week."
+journaling:
+  mr: "रात्री पाच मिनिटे दिवसातील निर्णय आणि शिकलेली गोष्ट लिहा."
+  hi: "रात को पाँच मिनट दिन के निर्णय और सीखी बात लिखें।"
+  en: "Spend five minutes each night writing down your decisions and one lesson."
+money_log:
+  mr: "प्रत्येक खर्च लिहा आणि महिन्याच्या सुरुवातीलाच बचत बाजूला ठेवा."
+  hi: "हर खर्च लिखें और महीने के शुरू में ही बचत अलग रखें।"
+  en: "Write down every expense and set savings aside at the start of the month."
+weekly_plan:
+  mr: "रविवारी पुढील आठवड्याच्या तीन महत्त्वाच्या कामांची यादी करा."
+  hi: "रविवार को अगले सप्ताह के तीन ज़रूरी कामों की सूची बनाएँ।"
+  en: "Every Sunday, list the three most important tasks of the coming week."
+open_talk:
+  mr: "घरातील व्यक्तींसोबत आठवड्यात एकदा निवांत आणि मोकळेपणाने बोला."
+  hi: "घर के लोगों के साथ सप्ताह में एक बार आराम से खुलकर बात करें।"
+  en: "Once a week, have an unhurried, open talk at home."
+service:
+  mr: "महिन्यातून एकदा वेळ देऊन कोणालातरी निःस्वार्थ मदत करा."
+  hi: "महीने में एक बार समय निकालकर किसी की निःस्वार्थ मदद करें।"
+  en: "Once a month, give some time to help someone without expecting a return."

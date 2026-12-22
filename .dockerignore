@@ -1,0 +1,13 @@
+.git
+.env
+**/__pycache__
+**/.pytest_cache
+app/build
+app/.dart_tool
+backend/data
+engine/ephe/*.bsp
+docs/screenshots
+docs/samples
+tests
+*.jks
+*.keystore

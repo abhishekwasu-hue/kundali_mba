@@ -1,0 +1,730 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for English (`en`).
+class AppLocalizationsEn extends AppLocalizations {
+  AppLocalizationsEn([String locale = 'en']) : super(locale);
+
+  @override
+  String get appName => 'Kundli';
+
+  @override
+  String get promise =>
+      'Your kundli, in your language, with clear guidance for action';
+
+  @override
+  String get createKundli => 'Create free kundli';
+
+  @override
+  String get myKundlis => 'My kundlis';
+
+  @override
+  String get home => 'Home';
+
+  @override
+  String get panchang => 'Panchang';
+
+  @override
+  String get settings => 'Settings';
+
+  @override
+  String get language => 'Language';
+
+  @override
+  String get todayPanchang => 'Today\'s panchang';
+
+  @override
+  String get noKundlis => 'No kundli yet.';
+
+  @override
+  String get offline => 'No connection. Please try again.';
+
+  @override
+  String get somethingWrong => 'Something did not work. Please try again.';
+
+  @override
+  String get retry => 'Try again';
+
+  @override
+  String get next => 'Next';
+
+  @override
+  String get back => 'Back';
+
+  @override
+  String get cancel => 'Cancel';
+
+  @override
+  String get open => 'Open';
+
+  @override
+  String get remove => 'Remove';
+
+  @override
+  String get stepBirth => 'Birth details';
+
+  @override
+  String get stepWork => 'Work and daily life';
+
+  @override
+  String get stepQuestions => 'Your questions';
+
+  @override
+  String get stepGenerate => 'Language and consent';
+
+  @override
+  String get fullName => 'Full name';
+
+  @override
+  String get gender => 'Gender (optional)';
+
+  @override
+  String get male => 'Male';
+
+  @override
+  String get female => 'Female';
+
+  @override
+  String get preferNot => 'Prefer not to say';
+
+  @override
+  String get birthDate => 'Date of birth (day/month/year)';
+
+  @override
+  String get birthTime => 'Time of birth (hour:minute)';
+
+  @override
+  String get timeAccuracy => 'How accurate is the time?';
+
+  @override
+  String get accExact => 'Exact';
+
+  @override
+  String get accApprox => 'Approximately (±15 min)';
+
+  @override
+  String get accUnknown => 'I don\'t know';
+
+  @override
+  String get birthPlace => 'Place of birth (city, town or village)';
+
+  @override
+  String get placeHint => 'Type at least two letters';
+
+  @override
+  String get placeNotFound => 'Place not found. Try a nearby town.';
+
+  @override
+  String get timezone => 'Time zone';
+
+  @override
+  String get timeStandardAsk => 'Which time standard was used for this birth?';
+
+  @override
+  String get std_ist => 'Indian Standard Time';
+
+  @override
+  String get std_war_time => 'War time (+1 hour)';
+
+  @override
+  String get std_bombay_time => 'Bombay Time';
+
+  @override
+  String get std_calcutta_time => 'Calcutta Time';
+
+  @override
+  String get std_madras_time => 'Madras Time';
+
+  @override
+  String get std_local_mean_time => 'Local mean time';
+
+  @override
+  String get std_civil => 'Time before the clock change';
+
+  @override
+  String get std_civil_after_change => 'Time after the clock change';
+
+  @override
+  String yourLagna(String sign, String degree) {
+    return 'Your lagna is $sign ($degree°)';
+  }
+
+  @override
+  String get checkTime =>
+      'Your lagna is close to a sign border. A small time difference changes it. Please check the birth time once.';
+
+  @override
+  String get whyWork =>
+      'Your kundli shows possibilities; your daily work decides results. This helps us give practical guidance.';
+
+  @override
+  String get mainActivity => 'Current main activity';
+
+  @override
+  String get job_government => 'Job - government';
+
+  @override
+  String get job_private => 'Job - private';
+
+  @override
+  String get business => 'Business';
+
+  @override
+  String get farming => 'Farming';
+
+  @override
+  String get profession => 'Profession (doctor, lawyer, etc.)';
+
+  @override
+  String get student => 'Student';
+
+  @override
+  String get homemaker => 'Homemaker';
+
+  @override
+  String get retired => 'Retired';
+
+  @override
+  String get looking => 'Looking for work';
+
+  @override
+  String get other => 'Other';
+
+  @override
+  String get jobTitle => 'Field or job title (optional)';
+
+  @override
+  String hoursPerDay(String n) {
+    return 'Working hours per day: $n';
+  }
+
+  @override
+  String daysPerWeek(String n) {
+    return 'Days per week: $n';
+  }
+
+  @override
+  String get responsibilities => 'Main responsibilities (optional)';
+
+  @override
+  String get otherActivities => 'Other regular activities';
+
+  @override
+  String get side_business => 'Side business';
+
+  @override
+  String get study => 'Study / learning';
+
+  @override
+  String get social_work => 'Social work';
+
+  @override
+  String get sports => 'Sports / fitness';
+
+  @override
+  String get arts => 'Arts';
+
+  @override
+  String get spiritual => 'Spiritual practice';
+
+  @override
+  String get family_care => 'Caring for family';
+
+  @override
+  String get goals => 'Current goals';
+
+  @override
+  String get goal_career => 'Career growth';
+
+  @override
+  String get goal_skill => 'New skill';
+
+  @override
+  String get goal_business => 'Business start';
+
+  @override
+  String get goal_finance => 'Financial stability';
+
+  @override
+  String get goal_education => 'Education';
+
+  @override
+  String get goal_fitness => 'Health and fitness';
+
+  @override
+  String get goal_family => 'Family harmony';
+
+  @override
+  String get goal_peace => 'Inner peace';
+
+  @override
+  String get goalsText => 'More about your goals (optional)';
+
+  @override
+  String get wakeTime => 'Wake-up time (optional)';
+
+  @override
+  String get exercise => 'Exercise / yoga habit';
+
+  @override
+  String get meditation => 'Meditation habit';
+
+  @override
+  String get habit_none => 'None';
+
+  @override
+  String get habit_sometimes => 'Sometimes';
+
+  @override
+  String get habit_daily => 'Daily';
+
+  @override
+  String get questionsHelp =>
+      'Each question gets its own detailed section in your kundli.';
+
+  @override
+  String get addQuestion => 'Add a question';
+
+  @override
+  String get yourQuestion => 'Your question (up to 300 characters)';
+
+  @override
+  String get examples => 'Examples (tap to use)';
+
+  @override
+  String get cat_career => 'Career';
+
+  @override
+  String get cat_money => 'Money';
+
+  @override
+  String get cat_education => 'Education';
+
+  @override
+  String get cat_family => 'Family';
+
+  @override
+  String get cat_marriage => 'Marriage';
+
+  @override
+  String get cat_health_lifestyle => 'Health and lifestyle';
+
+  @override
+  String get cat_business => 'Business';
+
+  @override
+  String get cat_other => 'Other';
+
+  @override
+  String get ex1 => 'What should I do to grow at work?';
+
+  @override
+  String get ex2 => 'How can my savings grow?';
+
+  @override
+  String get ex3 => 'When is a good time for further study?';
+
+  @override
+  String get ex4 => 'How can I keep a happy home?';
+
+  @override
+  String get ex5 => 'How should I prepare for marriage?';
+
+  @override
+  String get ex6 => 'When should I start a new business?';
+
+  @override
+  String get reportLanguage => 'Report language';
+
+  @override
+  String get consentAge => 'I am 18 or older.';
+
+  @override
+  String get consentStore =>
+      'I agree to the privacy notice for storing my details to prepare the kundli.';
+
+  @override
+  String get consentImprove =>
+      'Use my anonymised data to improve the service (optional).';
+
+  @override
+  String get privacyNotice => 'Privacy notice';
+
+  @override
+  String get disclaimer =>
+      'Guidance for self-reflection and action; not medical, legal or financial advice.';
+
+  @override
+  String get generate => 'Generate my kundli';
+
+  @override
+  String get required => 'This is required.';
+
+  @override
+  String get badDate => 'Enter a real date (day/month/year), not after today.';
+
+  @override
+  String get badTime => 'Enter a real time (for example 07:45).';
+
+  @override
+  String get needConsent => 'Both required boxes must be ticked.';
+
+  @override
+  String get date_out_of_range =>
+      'We can calculate births from 1850 to 2149 only.';
+
+  @override
+  String get rateLimited => 'Too many attempts. Please try again later.';
+
+  @override
+  String get stage1 => 'Calculating positions';
+
+  @override
+  String get stage2 => 'Studying strengths';
+
+  @override
+  String get stage3 => 'Writing your analysis';
+
+  @override
+  String get stage4 => 'Preparing PDF';
+
+  @override
+  String eta(String seconds) {
+    return 'Estimated time: $seconds seconds';
+  }
+
+  @override
+  String get analysisSoon => 'Your detailed analysis will be ready shortly.';
+
+  @override
+  String get chartSection => 'Charts';
+
+  @override
+  String get analysisSection => 'Your analysis';
+
+  @override
+  String get downloadPdf => 'Download PDF';
+
+  @override
+  String get darkPdf => 'Dark PDF';
+
+  @override
+  String get lagnaChart => 'Lagna chart';
+
+  @override
+  String get moonChart => 'Moon chart';
+
+  @override
+  String get d9Chart => 'Navamsa (D9)';
+
+  @override
+  String get d10Chart => 'Dashamsa (D10)';
+
+  @override
+  String get northIndian => 'North Indian';
+
+  @override
+  String get southIndian => 'South Indian';
+
+  @override
+  String get markers => '(R) retrograde, (C) combust, (+) exalted';
+
+  @override
+  String get markRetro => 'R';
+
+  @override
+  String get markCombust => 'C';
+
+  @override
+  String get markExalted => '+';
+
+  @override
+  String get planetTable => 'Planet table';
+
+  @override
+  String get colPlanet => 'Planet';
+
+  @override
+  String get colSign => 'Sign and degree';
+
+  @override
+  String get colNakshatra => 'Nakshatra-pada';
+
+  @override
+  String get colHouse => 'House';
+
+  @override
+  String get colRules => 'Rules';
+
+  @override
+  String get colDignity => 'Dignity';
+
+  @override
+  String get colStrength => 'Strength';
+
+  @override
+  String get strong => 'Strong';
+
+  @override
+  String get toNurture => 'To nurture';
+
+  @override
+  String get savChart => 'Sarvashtakavarga points';
+
+  @override
+  String get total => 'Total';
+
+  @override
+  String get legendStrong => '30 or more: strength';
+
+  @override
+  String get legendMid => '25 to 29: give attention';
+
+  @override
+  String get legendLow => 'Below 25: plan for it';
+
+  @override
+  String get shadbalaTitle => 'Shadbala (ratio to required)';
+
+  @override
+  String get houseScores => 'House scores';
+
+  @override
+  String get points => 'points';
+
+  @override
+  String get yogasTitle => 'Yogas present';
+
+  @override
+  String get dashaTimeline => 'Dasha timeline, next 10 years';
+
+  @override
+  String get pratyantarList => 'Pratyantar periods, next 12 months';
+
+  @override
+  String get currentPeriod => 'Current period';
+
+  @override
+  String get transitsTitle => 'Current transits';
+
+  @override
+  String get fromLagna => 'From lagna';
+
+  @override
+  String get fromMoon => 'From Moon';
+
+  @override
+  String get saturnNote_sade_sati =>
+      'A Sade Sati phase: a time for patience and planning.';
+
+  @override
+  String get saturnNote_ashtama_shani =>
+      'An Ashtama Shani phase: a time for preparation and discipline.';
+
+  @override
+  String get birthDetails => 'Birth details';
+
+  @override
+  String get currentDasha => 'Current dasha';
+
+  @override
+  String get generatedOn => 'Generated on';
+
+  @override
+  String kundliOf(String name) {
+    return 'Kundli of $name';
+  }
+
+  @override
+  String get page => 'Page';
+
+  @override
+  String get shortDisclaimer => 'For guidance; not professional advice.';
+
+  @override
+  String get premium => 'Premium';
+
+  @override
+  String get largerText => 'Larger text';
+
+  @override
+  String get theme => 'Theme';
+
+  @override
+  String get darkTheme => 'Dark';
+
+  @override
+  String get lightTheme => 'Light';
+
+  @override
+  String get signIn => 'Sign in with email';
+
+  @override
+  String get email => 'Email';
+
+  @override
+  String get sendCode => 'Send code';
+
+  @override
+  String get code => '6-digit code';
+
+  @override
+  String get verify => 'Verify';
+
+  @override
+  String get signedIn => 'You are signed in.';
+
+  @override
+  String get guestNote =>
+      'Guest kundlis are removed from the server after 7 days.';
+
+  @override
+  String get deleteData => 'Delete my data';
+
+  @override
+  String get deleteConfirm => 'Delete all profiles and reports for good?';
+
+  @override
+  String get deleted => 'All your data has been deleted.';
+
+  @override
+  String privacyBody(String email) {
+    return 'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. The AI service that writes the analysis receives only your first name and the calculated data, never your email or phone. \'Delete my data\' in Settings removes everything at once. Backups expire within 14 days. Contact: $email';
+  }
+
+  @override
+  String get dataCredits =>
+      'Places: GeoNames (CC BY 4.0). Time-zone boundaries: OpenStreetMap contributors (ODbL). Ephemeris: NASA JPL DE440.';
+
+  @override
+  String get tapPlanet => 'Tap a planet to learn about it';
+
+  @override
+  String get about_sun => 'The Sun stands for confidence and leadership.';
+
+  @override
+  String get about_moon => 'The Moon stands for the mind and feelings.';
+
+  @override
+  String get about_mars => 'Mars stands for courage and action.';
+
+  @override
+  String get about_mercury => 'Mercury stands for intellect and communication.';
+
+  @override
+  String get about_jupiter => 'Jupiter stands for wisdom and growth.';
+
+  @override
+  String get about_venus => 'Venus stands for relationships and art.';
+
+  @override
+  String get about_saturn => 'Saturn stands for discipline and perseverance.';
+
+  @override
+  String get about_rahu => 'Rahu stands for new and unusual paths.';
+
+  @override
+  String get about_ketu => 'Ketu stands for reflection and simplicity.';
+
+  @override
+  String get badCode => 'The code is wrong or has expired.';
+
+  @override
+  String get tooManyQuestions => 'You can ask at most 5 questions.';
+
+  @override
+  String get pickDate => 'Pick from calendar';
+
+  @override
+  String get day => 'Day';
+
+  @override
+  String get month => 'Month';
+
+  @override
+  String get year => 'Year';
+
+  @override
+  String get hour => 'Hour';
+
+  @override
+  String get minute => 'Minute';
+
+  @override
+  String get am => 'AM';
+
+  @override
+  String get pm => 'PM';
+
+  @override
+  String get use24h => '24-hour clock';
+
+  @override
+  String get savedPeople => 'Saved people';
+
+  @override
+  String get fillFrom => 'Fill from a saved person';
+
+  @override
+  String get newForPerson => 'New kundli for this person';
+
+  @override
+  String get status_queued => 'Analysis in progress';
+
+  @override
+  String get status_delayed => 'Analysis delayed';
+
+  @override
+  String get status_ready => 'Ready';
+
+  @override
+  String get panchangPlace => 'Panchang place';
+
+  @override
+  String get sunrise => 'Sunrise';
+
+  @override
+  String get sunset => 'Sunset';
+
+  @override
+  String get close => 'Close';
+
+  @override
+  String chartDescription(String house, String sign, String planets) {
+    return '$house: $sign. Planets: $planets';
+  }
+
+  @override
+  String get noPlanets => 'none';
+
+  @override
+  String get kundliReady => 'Your kundli is ready.';
+
+  @override
+  String get openKundli => 'View kundli';
+
+  @override
+  String get needLagna => 'Choose the birth place from the list.';
+
+  @override
+  String get admin => 'Admin statistics';
+
+  @override
+  String adminReports(String n) {
+    return 'Reports: $n';
+  }
+
+  @override
+  String adminAverage(String seconds) {
+    return 'Average generation time: $seconds seconds';
+  }
+
+  @override
+  String adminCost(String n) {
+    return 'AI cost: ₹$n';
+  }
+}

@@ -1,0 +1,15 @@
+# Progress log
+
+| Step | Built | Tested | Pending |
+|---|---|---|---|
+| 1. Docs | rules, style guides, glossary, architecture, design, privacy | glossary tables generated from one source | - |
+| 2. Engine | time zones, positions, houses, 16 vargas, dashas, Shadbala, Ashtakavarga, yogas, Jaimini, transits, panchang, CLI | 161 tests, 97 % coverage, 64 golden charts + 200 Swiss reference moments | hand-verified charts from the owner (`tests/golden/manual/`) |
+| Change order 1 | Swiss Ephemeris removed from production; Skyfield + DE440s adapter and own Vedic layer; `requirements-dev.txt`; `LICENSES.md`; CI check extended | planets/ascendant within 0.001 degree, Lahiri within 0.00004 degree of the oracle | - |
+| 3. Findings and narrator | sourced findings, house scores, template narrator, Claude narrator, validator | unit tests on fixed charts; Claude path with a fake client | a real Claude run (needs an API key, B1) |
+| 4. Backend | API of section 11, PostgreSQL tables + Alembic, email OTP and guest mode, encryption at rest, rate limits, job queue, GeoNames gazetteer, single-source UI strings, PDF renderer (light/dark, three languages) | API tests; migrations, gazetteer load and search on PostgreSQL 16; PDFs inspected | sample PDFs, deployment |
+| 5. Flutter app | home, four-step form, progress, result with charts, kundlis, panchang, settings, privacy; mr/hi/en, dark/light, larger text, reduced motion | `flutter analyze`, 9 tests, web build, 36 screenshots against the real API | Android bundle; pinch-zoom and screen reader need a real phone |
+| 6. PDF | A4 light/dark, three languages | 9 sample PDFs in `docs/samples/`, template text, validator passes | - |
+| 7. Deployment | Dockerfiles, `docker-compose.yml` (api, db, web, nginx), VPS setup and backup scripts, CI, release guide | API image run in production mode against PostgreSQL (kundli + PDF); signed-with-debug-key release AAB built; nginx configs checked | run on a real VPS with a domain; upload key; iOS needs a Mac |
+| 8. Self-review | read sample text against KUNDLI_RULES; fixed zero-length and split date ranges, a repeated yoga sentence, Hindi grammar in month themes | tests added for the first two; validator passes on 9 samples; added the admin screen, account profiles, premium badge, a translated not-found page | native-speaker reading of Marathi and Hindi |
+| 9. End-to-end | `tools/e2e.py` fills the real web form, generates and downloads the PDF | mr, hi, en all pass | the same on a real phone |
+| Change order 2 | full report content stored per kundli; range edges fixed (births of early January 1850 and late December 2149 were refused); app identity in `app/identity.json`; `llm_smoke`; review pack in `docs/review/`; `SHADBALA_NOTES.md`; SMTP docs, verified TLS; VPS dry run | PDF text identical across two downloads; golden charts for 1850, 1900, 1912, 2149; clean-container setup, backup and restore (`RELEASE.md` section 5) | hand-verified charts; a real Claude run; a real VPS |

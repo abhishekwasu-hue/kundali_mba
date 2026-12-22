@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t("kundliOf", name=doc.name) }}</title>
+<style>
+{{ font_css }}
+{% set dark = theme == "dark" %}
+:root {
+  --bg: {{ "#0F1226" if dark else "#FFFFFF" }};
+  --text: {{ "#F4F2FA" if dark else "#1D2040" }};
+  --muted: {{ "#C0C3DC" if dark else "#555A78" }};
+  --line: {{ "#4A4F7A" if dark else "#D8D3C8" }};
+  --primary: {{ "#FFB74D" if dark else "#A9540B" }};
+  --teal: {{ "#4DD0E1" if dark else "#00727F" }};
+  --green: {{ "#7BC67E" if dark else "#2E7D32" }};
+  --amber: {{ "#E0A21F" if dark else "#8A5A00" }};
+  --good: #7BC67E; --mid: #F0C15C; --low: #D5D7E0;
+}
+@page {
+  size: A4; margin: 18mm 15mm 18mm; background: var(--bg);
+  @top-left { content: "{{ t('appName') }}"; font: 10pt Mukta; color: var(--muted); }
+  @top-right { content: "{{ doc.name | replace('\\', ' ') | replace('"', "'") }}"; font: 10pt Mukta; color: var(--muted); }
+  @bottom-left { content: "{{ t('shortDisclaimer') }}"; font: 9pt Mukta; color: var(--muted); }
+  @bottom-right { content: "{{ t('page') }} " counter(page{{ ", devanagari" if lang != "en" }}); font: 9pt Mukta; color: var(--muted); }
+}
+html { -webkit-print-color-adjust: exact; }
+body { margin: 0; color: var(--text); background: var(--bg); line-height: 1.55;
+  font-family: {{ "Inter, Mukta" if lang == "en" else "Mukta, Inter" }}, sans-serif;
+  font-size: {{ "13pt" if lang == "en" else "15pt" }}; font-weight: {{ 400 if lang == "en" else 700 }}; }
+h1, h2, h3 { font-family: {{ "Inter" if lang == "en" else "'Tiro " ~ lang ~ "', Mukta" }}, serif; line-height: 1.35;
+  break-after: avoid; }
+h1 { color: var(--primary); font-size: 1.7em; margin: 0 0 .4em; }
+h2 { color: var(--teal); font-size: 1.3em; margin: 1.1em 0 .4em; border-bottom: 2px solid var(--line); }
+h3 { color: var(--green); font-size: 1.1em; margin: .9em 0 .3em; }
+.analysis h2:nth-of-type(3n+1) { color: var(--primary); }
+.analysis h2:nth-of-type(3n+2) { color: var(--green); }
+p { margin: .4em 0; text-align: justify; orphans: 3; widows: 3; }
+table { width: 100%; border-collapse: collapse; font-size: .78em; }
+th, td { border-bottom: 1px solid var(--line); padding: 3px 5px; text-align: left; vertical-align: top; }
+th { color: var(--muted); } tr { break-inside: avoid; }
+.card { border: 1px solid var(--line); border-radius: 12px; padding: 4px 14px; }
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+figure { margin: 0; break-inside: avoid; text-align: center; }
+figcaption { color: var(--primary); }
+.main-chart { width: 68%; margin: 0 auto; }
+.break { break-before: page; } .keep { break-inside: avoid; }
+svg { width: 100%; height: auto; }
+.frame { fill: none; stroke: var(--primary); stroke-width: 1.5; }
+.p { fill: var(--text); font-size: 13px; } .n { fill: var(--muted); font-size: 11px; }
+.onpoint { fill: #1D1300; font-size: 14px; font-weight: 700; }
+.good { fill: var(--good); } .mid { fill: var(--mid); } .low { fill: var(--low); }
+.guide { stroke: var(--muted); stroke-dasharray: 4 3; }
+.legend { font-size: .75em; color: var(--muted); }
+.current { color: var(--primary); }
+</style>
+</head>
+<body>
+<h1>{{ t("kundliOf", name=doc.name) }}</h1>
+<div class="card">
+  <p>{{ t("birthDetails") }}: {{ d(birth.birth_date) }}{% if birth.time_accuracy != "unknown" %}, {{ n(birth.birth_time[:5]) }}{% endif %}{% if birth.place_name %}, {{ birth.place_name }}{% endif %}</p>
+  <p>{{ t("yourLagna", sign=i18n.sign(header.lagna_sign, lang), degree=n("%.2f"|format(header.lagna_degree))) }} · {{ i18n.name("terms", "moon_sign", lang) }}: {{ i18n.sign(header.moon_sign, lang) }} · {{ i18n.nakshatra(header.nakshatra, lang) }}-{{ n(header.pada) }}</p>
+  <p>{{ t("currentDasha") }}: {{ i18n.dasha_label(header.dasha, lang) }} · {{ t("generatedOn") }}: {{ d(header.generated) }} · {{ t("reportLanguage") }}: {{ {"mr": "मराठी", "hi": "हिंदी", "en": "English"}[lang] }}</p>
+  {% if header.near_border %}<p>{{ t("checkTime") }}</p>{% endif %}
+</div>
+<figure class="main-chart"><figcaption>{{ t("lagnaChart") }}</figcaption>{{ charts.d1 }}</figure>
+<p class="legend">{{ t("markers") }}</p>
+
+<div class="grid">
+  <figure><figcaption>{{ t("moonChart") }}</figcaption>{{ charts.moon }}</figure>
+  <figure><figcaption>{{ t("d9Chart") }}</figcaption>{{ charts.d9 }}</figure>
+  <figure><figcaption>{{ t("d10Chart") }}</figcaption>{{ charts.d10 }}</figure>
+  <figure><figcaption>{{ t("savChart") }} ({{ t("total") }}: {{ n(part1.sav.total) }})</figcaption>{{ sav_svg }}
+    <p class="legend">{{ t("legendStrong") }} · {{ t("legendMid") }} · {{ t("legendLow") }}</p></figure>
+</div>
+
+<h2>{{ t("planetTable") }}</h2>
+<table>
+<tr><th>{{ t("colPlanet") }}</th><th>{{ t("colSign") }}</th><th>{{ t("colNakshatra") }}</th><th>{{ t("colHouse") }}</th><th>{{ t("colRules") }}</th><th>{{ t("colDignity") }}</th><th>{{ t("colStrength") }}</th></tr>
+{% for p in part1.planets %}
+<tr><td>{{ i18n.planet(p.id, lang) }}</td>
+<td>{{ i18n.sign(p.sign, lang) }} {{ n("%.2f"|format(p.degree)) }}°</td>
+<td>{{ i18n.nakshatra(p.nakshatra, lang) }}-{{ n(p.pada) }}</td>
+<td>{{ n(p.house) }}</td>
+<td>{% for h in p.lord_of %}{{ n(h) }}{{ ", " if not loop.last }}{% else %}-{% endfor %}</td>
+<td>{{ i18n.name("terms", p.dignity, lang) if p.dignity else "-" }}</td>
+<td>{% if p.strong is none %}-{% else %}{{ t("strong") if p.strong else t("toNurture") }}{% endif %}</td></tr>
+{% endfor %}
+</table>
+
+<div class="keep"><h2>{{ t("shadbalaTitle") }}</h2>{{ shadbala_svg }}</div>
+
+<h2>{{ t("houseScores") }}</h2>
+<table>
+<tr><th>{{ t("colHouse") }}</th><th>{{ t("points") }}</th><th>/ {{ n(10) }}</th><th></th></tr>
+{% for h in part1.house_scores %}
+<tr><td>{{ n(h.house) }}. {{ i18n.house(h.house, lang) }}</td><td>{{ n(h.sav) }}</td><td>{{ n(h.score) }}</td><td>{{ h.line }}</td></tr>
+{% endfor %}
+</table>
+
+{% if part1.yogas %}
+<h2>{{ t("yogasTitle") }}</h2>
+{% for y in part1.yogas %}
+<p>{{ i18n.name("yogas", y.id, lang) }}: {{ y.line }} <span class="legend">[{{ y.source }}]</span></p>
+{% endfor %}
+{% endif %}
+
+<h2>{{ t("dashaTimeline") }}</h2>
+<table>
+{% for row in part1.dashas %}
+<tr{% if row.current %} class="current"{% endif %}><td>{{ i18n.dasha_label(row.lords, lang) }}{% if row.current %} ({{ t("currentPeriod") }}){% endif %}</td><td>{{ d(row.start) }} - {{ d(row.end) }}</td></tr>
+{% endfor %}
+</table>
+<h3>{{ t("pratyantarList") }}</h3>
+<table>
+{% for row in part1.pratyantar %}
+<tr{% if row.current %} class="current"{% endif %}><td>{{ i18n.dasha_label(row.lords, lang) }}</td><td>{{ d(row.start) }} - {{ d(row.end) }}</td></tr>
+{% endfor %}
+</table>
+
+<div class="keep"><h2>{{ t("transitsTitle") }}</h2>
+<table>
+<tr><th>{{ t("colPlanet") }}</th><th>{{ t("colSign") }}</th><th>{{ t("fromLagna") }}</th><th>{{ t("fromMoon") }}</th></tr>
+{% for x in part1.transits %}
+<tr><td>{{ i18n.planet(x.id, lang) }}</td><td>{{ i18n.sign(x.sign, lang) }} {{ n("%.1f"|format(x.degree)) }}°</td><td>{{ n(x.house_from_lagna) }}</td><td>{{ n(x.house_from_moon) }}</td></tr>
+{% endfor %}
+</table>
+{% if part1.saturn_status %}<p>{{ t("saturnNote_" ~ part1.saturn_status.kind) }} ({{ d(part1.saturn_status.start) }} - {{ d(part1.saturn_status.end) }})</p>{% endif %}
+</div>
+
+<div class="analysis break">
+<h1>{{ t("analysisSection") }}</h1>
+{% if doc.sections %}
+{% for s in doc.sections %}
+<h2>{{ s.title }}</h2>
+{% for p in s.paragraphs %}<p>{{ p.text }}</p>{% endfor %}
+{% endfor %}
+{% else %}
+<p>{{ t("analysisSoon") }}</p>
+{% endif %}
+<p class="legend">{{ t("disclaimer") }} {{ t("dataCredits") }}</p>
+</div>
+</body>
+</html>

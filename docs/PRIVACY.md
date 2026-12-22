@@ -1,0 +1,36 @@
+# Privacy
+
+## What is stored, why and for how long
+
+| Data | Why | Where | Kept |
+|---|---|---|---|
+| Email address | sign-in by one-time code | `users`, encrypted, with a keyed hash for lookup | until the user deletes the account data |
+| One-time code | sign-in | `otp_codes`, keyed hash only | 10 minutes |
+| Name, birth date / time / place, gender (optional) | to calculate the kundli; gender only for grammar | encrypted | account: until deleted; guest: 7 days (`GUEST_RETENTION_DAYS`) |
+| Work and routine details, questions | to make the guidance practical | encrypted | same |
+| Generated report | to show it again and make the PDF | encrypted | same |
+| Token counts and cost per report | to run the service | `report_costs`, no personal data | kept; the link to the report is removed on deletion |
+| Improvement consent | optional, off by default | a yes/no flag | with the report |
+
+## Protection
+
+- Application-level encryption (Fernet: AES-128-CBC with HMAC-SHA256) with `DATA_ENCRYPTION_KEY` from `.env`. A database
+  dump alone reveals no birth detail or question.
+- HTTPS only, secure headers, rate limits, input size limits, no secrets in the repository.
+- PDF files are made on request and are not kept with a personal file name on the server.
+
+## What the AI provider receives
+
+First name only (for grammar), the calculated chart facts, work and routine details and the questions. **Never** the full
+name, email, phone, birth place or exact birth time. Email addresses and phone numbers typed inside a free-text field are
+removed before sending.
+
+## Deleting
+
+**Settings -> Delete my data** deletes every profile and report of the account immediately and confirms on screen. Guests
+can delete the kundli on the device, which also deletes the server copy. Nightly backups expire after 14 days, so a
+deleted record can remain inside an encrypted-field backup for at most 14 days; the privacy notice says so.
+
+## Contact
+
+The contact address is the setting `PRIVACY_CONTACT_EMAIL`, shown in the privacy notice.

@@ -1,0 +1,477 @@
+import 'dart:async';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:url_launcher/url_launcher.dart';
+
+import '../charts/charts.dart';
+import '../names.dart';
+import '../state.dart';
+import '../widgets/common.dart';
+
+class ResultScreen extends ConsumerStatefulWidget {
+  const ResultScreen({super.key, required this.id});
+
+  final String id;
+
+  @override
+  ConsumerState<ResultScreen> createState() => _ResultScreenState();
+}
+
+class _ResultScreenState extends ConsumerState<ResultScreen> {
+  Map<String, dynamic>? _doc;
+  Object? _error;
+  Timer? _timer;
+  bool _south = false;
+  final _anchors = <String, GlobalKey>{};
+
+  @override
+  void initState() {
+    super.initState();
+    _load();
+  }
+
+  Future<void> _load() async {
+    _timer?.cancel();
+    try {
+      final doc = await ref.read(apiProvider).kundli(widget.id);
+      if (!mounted) return;
+      setState(() {
+        _doc = doc;
+        _error = null;
+      });
+      // the analysis arrives later: keep looking, less often when it was delayed
+      if (doc['status'] != 'ready') {
+        _timer = Timer(Duration(seconds: doc['status'] == 'queued' ? 4 : 60), _load);
+      }
+    } catch (error) {
+      if (mounted) setState(() => _error = error);
+    }
+  }
+
+  @override
+  void dispose() {
+    _timer?.cancel();
+    super.dispose();
+  }
+
+  Future<void> _download(String theme) async {
+    try {
+      final url = await ref.read(apiProvider).pdfUri(widget.id, theme);
+      await launchUrl(url, mode: LaunchMode.externalApplication);
+    } catch (error) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.message(error))));
+    }
+  }
+
+  bool _isFree(String section) {
+    final free = ref.watch(metaProvider).value?['free_sections'] ?? '*';
+    return free == '*' || (free as List).contains(section.startsWith('question_') ? 'questions' : section);
+  }
+
+  Widget _anchor(String id, Widget child) => KeyedSubtree(key: _anchors.putIfAbsent(id, GlobalKey.new), child: child);
+
+  @override
+  Widget build(BuildContext context) {
+    final doc = _doc;
+    if (doc == null) {
+      return Shell(
+        child: _error == null
+            ? const PageBody(children: [Skeleton()])
+            : Notice(
+                icon: Icons.cloud_off_outlined,
+                message: context.message(_error!),
+                action: context.l.retry,
+                onAction: _load,
+              ),
+      );
+    }
+    final l = context.l;
+    // names and numbers follow the report language, buttons follow the app language
+    final lang = doc['lang'] as String;
+    final part1 = doc['part1'] as Map<String, dynamic>;
+    final sections = (doc['sections'] as List?)?.cast<Map<String, dynamic>>();
+    final menu = <(String, String)>[
+      ('charts', l.lagnaChart),
+      ('planets', l.planetTable),
+      ('sav', l.savChart),
+      ('dasha', l.dashaTimeline),
+      ('transits', l.transitsTitle),
+      ('analysis', l.analysisSection),
+      for (final s in sections ?? const <Map<String, dynamic>>[]) (s['id'] as String, s['title'] as String),
+    ];
+    return Shell(
+      title: '${doc['name']}',
+      child: Column(
+        children: [
+          SingleChildScrollView(
+            scrollDirection: Axis.horizontal,
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: [
+                for (final (id, label) in menu)
+                  Padding(
+                    padding: const EdgeInsets.only(right: 8),
+                    child: ActionChip(
+                      label: Text(label),
+                      onPressed: () {
+                        final target = _anchors[id]?.currentContext;
+                        if (target != null) {
+                          Scrollable.ensureVisible(
+                            target,
+                            duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
+                          );
+                        }
+                      },
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          Expanded(
+            child: PageBody(
+              children: [
+                _header(doc, part1, lang),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  children: [
+                    FilledButton.icon(
+                      onPressed: () => _download('light'),
+                      icon: const Icon(Icons.picture_as_pdf),
+                      label: Text(l.downloadPdf),
+                    ),
+                    OutlinedButton.icon(
+                      onPressed: () => _download('dark'),
+                      icon: const Icon(Icons.dark_mode),
+                      label: Text(l.darkPdf),
+                    ),
+                  ],
+                ),
+                _anchor('charts', _charts(part1, lang)),
+                _anchor('planets', _planets(part1, lang)),
+                _anchor('sav', _strengths(part1, lang)),
+                _anchor('dasha', _dashas(part1, lang)),
+                _anchor('transits', _transits(part1, lang)),
+                _anchor(
+                  'analysis',
+                  Padding(
+                    padding: const EdgeInsets.only(top: 16),
+                    child: Text(l.analysisSection, style: context.text.headlineMedium),
+                  ),
+                ),
+                if (sections == null)
+                  Panel(
+                    child: Column(
+                      children: [const Mandala(size: 80), const SizedBox(height: 12), Text(l.analysisSoon)],
+                    ),
+                  )
+                else
+                  for (final s in sections)
+                    _anchor(
+                      s['id'] as String,
+                      Panel(
+                        title: s['title'] as String,
+                        child: SelectionArea(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
+                              if (!_isFree(s['id'] as String))
+                                const Align(alignment: AlignmentDirectional.centerStart, child: PremiumBadge()),
+                              for (final p in s['paragraphs'] as List)
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 10),
+                                  child: Text('${(p as Map)['text']}'),
+                                ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                Text(l.disclaimer, style: context.text.bodySmall),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _header(Map<String, dynamic> doc, Map<String, dynamic> part1, String lang) {
+    final l = context.l;
+    final h = part1['header'] as Map<String, dynamic>;
+    final birth = doc['birth'] as Map<String, dynamic>;
+    final time = birth['time_accuracy'] == 'unknown'
+        ? ''
+        : ', ${digits('${birth['birth_time']}'.substring(0, 5), lang)}';
+    return Panel(
+      title: l.kundliOf('${doc['name']}'),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text('${formatDate(birth['birth_date'] as String, lang)}$time · ${birth['place_name']}'),
+          Text(
+            l.yourLagna(
+              signName(h['lagna_sign'] as int, lang),
+              digits((h['lagna_degree'] as num).toStringAsFixed(2), lang),
+            ),
+            style: context.text.titleMedium,
+          ),
+          Text(
+            '${term('terms', 'moon_sign', lang)}: ${signName(h['moon_sign'] as int, lang)} · '
+            '${nakshatraName(h['nakshatra'] as int, lang)}-${digits(h['pada'] as int, lang)}',
+          ),
+          Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
+          Text(
+            '${l.reportLanguage}: ${languages[lang]} · ${l.generatedOn}: ${formatDate(h['generated'] as String, lang)}',
+            style: context.text.bodySmall,
+          ),
+          if (h['near_border'] == true) Text(l.checkTime, style: TextStyle(color: context.tokens.attention)),
+        ],
+      ),
+    );
+  }
+
+  Widget _charts(Map<String, dynamic> part1, String lang) {
+    final l = context.l;
+    final charts = part1['charts'] as Map<String, dynamic>;
+    final sav = part1['sav'] as Map<String, dynamic>;
+    final wide = MediaQuery.sizeOf(context).width >= 800;
+    Widget chart(String key, String title) =>
+        KundliChart(data: charts[key] as Map<String, dynamic>, lang: lang, south: _south, title: title);
+    final others = [
+      chart('moon', l.moonChart),
+      chart('d9', l.d9Chart),
+      chart('d10', l.d10Chart),
+      KundliChart(
+        data: charts['d1'] as Map<String, dynamic>,
+        lang: lang,
+        points: sav['by_house'] as List,
+        title: '${l.savChart} (${l.total}: ${digits(sav['total'] as int, lang)})',
+      ),
+    ];
+    return Panel(
+      child: Column(
+        children: [
+          SegmentedButton<bool>(
+            segments: [
+              ButtonSegment(value: false, label: Text(l.northIndian)),
+              ButtonSegment(value: true, label: Text(l.southIndian)),
+            ],
+            selected: {_south},
+            onSelectionChanged: (v) => setState(() => _south = v.first),
+          ),
+          const SizedBox(height: 12),
+          chart('d1', l.lagnaChart),
+          Text('${l.markers} · ${l.tapPlanet}', style: context.text.bodySmall),
+          const SizedBox(height: 12),
+          LayoutBuilder(
+            builder: (context, box) => Wrap(
+              spacing: 24,
+              runSpacing: 16,
+              children: [
+                for (final c in others) SizedBox(width: wide ? (box.maxWidth - 24) / 2 : box.maxWidth, child: c),
+              ],
+            ),
+          ),
+          Text('${l.legendStrong} · ${l.legendMid} · ${l.legendLow}', style: context.text.bodySmall),
+        ],
+      ),
+    );
+  }
+
+  Widget _table(List<String> head, List<List<String>> rows) => SingleChildScrollView(
+    scrollDirection: Axis.horizontal,
+    child: DataTable(
+      columnSpacing: 20,
+      dataRowMaxHeight: double.infinity,
+      headingTextStyle: context.text.titleSmall,
+      dataTextStyle: context.text.bodyMedium,
+      columns: [for (final h in head) DataColumn(label: Text(h))],
+      rows: [
+        for (final r in rows) DataRow(cells: [for (final c in r) DataCell(Text(c))]),
+      ],
+    ),
+  );
+
+  Widget _planets(Map<String, dynamic> part1, String lang) {
+    final l = context.l;
+    final planets = (part1['planets'] as List).cast<Map<String, dynamic>>();
+    return Panel(
+      title: l.planetTable,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Wrap(
+            spacing: 8,
+            runSpacing: 8,
+            children: [
+              for (final p in planets)
+                ActionChip(
+                  label: Text(planetName(p['id'] as String, lang)),
+                  onPressed: () => showPlanet(context, p['id'] as String, lang),
+                ),
+            ],
+          ),
+          _table(
+            [l.colPlanet, l.colSign, l.colNakshatra, l.colHouse, l.colRules, l.colDignity, l.colStrength],
+            [
+              for (final p in planets)
+                [
+                  planetName(p['id'] as String, lang),
+                  '${signName(p['sign'] as int, lang)} ${digits((p['degree'] as num).toStringAsFixed(2), lang)}°',
+                  '${nakshatraName(p['nakshatra'] as int, lang)}-${digits(p['pada'] as int, lang)}',
+                  digits(p['house'] as int, lang),
+                  (p['lord_of'] as List).isEmpty ? '-' : digits((p['lord_of'] as List).join(', '), lang),
+                  term('terms', p['dignity'] as String, lang),
+                  p['strong'] == null
+                      ? '-'
+                      : p['strong'] == true
+                      ? l.strong
+                      : l.toNurture,
+                ],
+            ],
+          ),
+        ],
+      ),
+    );
+  }
+
+  Widget _strengths(Map<String, dynamic> part1, String lang) {
+    final l = context.l;
+    final t = context.tokens;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Panel(
+          title: l.shadbalaTitle,
+          child: Column(
+            children: [
+              for (final r in (part1['shadbala'] as List).cast<Map<String, dynamic>>())
+                Bar(
+                  label: planetName(r['id'] as String, lang),
+                  fraction: (r['ratio'] as num) / 2,
+                  value: digits((r['ratio'] as num).toStringAsFixed(2), lang),
+                  color: (r['ratio'] as num) >= 1 ? t.strength : t.attention,
+                ),
+            ],
+          ),
+        ),
+        Panel(
+          title: l.houseScores,
+          child: Column(
+            children: [
+              for (final h in (part1['house_scores'] as List).cast<Map<String, dynamic>>())
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 10),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        '${digits(h['house'] as int, lang)}. ${houseName(h['house'] as int, lang)}',
+                        style: context.text.titleSmall,
+                      ),
+                      Text(
+                        '${digits(h['sav'] as int, lang)} ${l.points} · ${digits(h['score'] as num, lang)}/${digits(10, lang)}',
+                      ),
+                      Text('${h['line']}'),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        if ((part1['yogas'] as List).isNotEmpty)
+          Panel(
+            title: l.yogasTitle,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final y in (part1['yogas'] as List).cast<Map<String, dynamic>>())
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 10),
+                    child: Text.rich(
+                      TextSpan(
+                        children: [
+                          TextSpan(text: '${term('yogas', y['id'] as String, lang)}: ', style: context.text.titleSmall),
+                          TextSpan(text: '${y['line']} '),
+                          TextSpan(text: '[${y['source']}]', style: context.text.bodySmall),
+                        ],
+                      ),
+                    ),
+                  ),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _periods(List<dynamic> rows, String lang) {
+    final l = context.l;
+    return Column(
+      children: [
+        for (final r in rows.cast<Map<String, dynamic>>())
+          Container(
+            width: double.infinity,
+            margin: const EdgeInsets.only(bottom: 6),
+            padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(10),
+              color: (r['current'] == true ? context.tokens.primary : context.tokens.textMuted).withValues(
+                alpha: r['current'] == true ? .22 : .10,
+              ),
+            ),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  '${dashaLabel(r['lords'] as List, lang)}${r['current'] == true ? ' (${l.currentPeriod})' : ''}',
+                  style: context.text.titleSmall,
+                ),
+                Text('${formatDate(r['start'] as String, lang)} - ${formatDate(r['end'] as String, lang)}'),
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+
+  Widget _dashas(Map<String, dynamic> part1, String lang) => Column(
+    crossAxisAlignment: CrossAxisAlignment.stretch,
+    children: [
+      Panel(title: context.l.dashaTimeline, child: _periods(part1['dashas'] as List, lang)),
+      Panel(title: context.l.pratyantarList, child: _periods(part1['pratyantar'] as List, lang)),
+    ],
+  );
+
+  Widget _transits(Map<String, dynamic> part1, String lang) {
+    final l = context.l;
+    final status = part1['saturn_status'] as Map<String, dynamic>?;
+    return Panel(
+      title: l.transitsTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          _table(
+            [l.colPlanet, l.colSign, l.fromLagna, l.fromMoon],
+            [
+              for (final x in (part1['transits'] as List).cast<Map<String, dynamic>>())
+                [
+                  planetName(x['id'] as String, lang),
+                  signName(x['sign'] as int, lang),
+                  digits(x['house_from_lagna'] as int, lang),
+                  digits(x['house_from_moon'] as int, lang),
+                ],
+            ],
+          ),
+          if (status != null)
+            Text(
+              '${status['kind'] == 'sade_sati' ? l.saturnNote_sade_sati : l.saturnNote_ashtama_shani} '
+              '(${formatDate(status['start'] as String, lang)} - ${formatDate(status['end'] as String, lang)})',
+            ),
+        ],
+      ),
+    );
+  }
+}

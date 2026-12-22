@@ -1,0 +1,730 @@
+// ignore: unused_import
+import 'package:intl/intl.dart' as intl;
+
+import 'app_localizations.dart';
+
+// ignore_for_file: type=lint
+
+/// The translations for Marathi (`mr`).
+class AppLocalizationsMr extends AppLocalizations {
+  AppLocalizationsMr([String locale = 'mr']) : super(locale);
+
+  @override
+  String get appName => 'कुंडली';
+
+  @override
+  String get promise =>
+      'तुमची कुंडली, तुमच्या भाषेत, कृतीसाठी स्पष्ट मार्गदर्शनासह';
+
+  @override
+  String get createKundli => 'मोफत कुंडली बनवा';
+
+  @override
+  String get myKundlis => 'माझ्या कुंडल्या';
+
+  @override
+  String get home => 'मुख्यपृष्ठ';
+
+  @override
+  String get panchang => 'पंचांग';
+
+  @override
+  String get settings => 'सेटिंग्ज';
+
+  @override
+  String get language => 'भाषा';
+
+  @override
+  String get todayPanchang => 'आजचे पंचांग';
+
+  @override
+  String get noKundlis => 'अजून एकही कुंडली नाही.';
+
+  @override
+  String get offline => 'इंटरनेट जोडणी नाही. कृपया पुन्हा प्रयत्न करा.';
+
+  @override
+  String get somethingWrong => 'थोडी अडचण आली. कृपया पुन्हा प्रयत्न करा.';
+
+  @override
+  String get retry => 'पुन्हा प्रयत्न करा';
+
+  @override
+  String get next => 'पुढे';
+
+  @override
+  String get back => 'मागे';
+
+  @override
+  String get cancel => 'रद्द करा';
+
+  @override
+  String get open => 'उघडा';
+
+  @override
+  String get remove => 'काढून टाका';
+
+  @override
+  String get stepBirth => 'जन्म तपशील';
+
+  @override
+  String get stepWork => 'काम आणि दिनक्रम';
+
+  @override
+  String get stepQuestions => 'तुमचे प्रश्न';
+
+  @override
+  String get stepGenerate => 'भाषा आणि संमती';
+
+  @override
+  String get fullName => 'पूर्ण नाव';
+
+  @override
+  String get gender => 'लिंग (ऐच्छिक)';
+
+  @override
+  String get male => 'पुरुष';
+
+  @override
+  String get female => 'स्त्री';
+
+  @override
+  String get preferNot => 'सांगायचे नाही';
+
+  @override
+  String get birthDate => 'जन्मतारीख (दिवस/महिना/वर्ष)';
+
+  @override
+  String get birthTime => 'जन्मवेळ (तास:मिनिटे)';
+
+  @override
+  String get timeAccuracy => 'वेळ किती अचूक आहे?';
+
+  @override
+  String get accExact => 'अचूक';
+
+  @override
+  String get accApprox => 'अंदाजे (±१५ मिनिटे)';
+
+  @override
+  String get accUnknown => 'माहीत नाही';
+
+  @override
+  String get birthPlace => 'जन्मस्थान (शहर, तालुका किंवा गाव)';
+
+  @override
+  String get placeHint => 'किमान दोन अक्षरे लिहा';
+
+  @override
+  String get placeNotFound => 'ठिकाण सापडले नाही. जवळचे शहर शोधा.';
+
+  @override
+  String get timezone => 'वेळ विभाग';
+
+  @override
+  String get timeStandardAsk => 'या जन्मासाठी कोणती वेळ वापरली होती?';
+
+  @override
+  String get std_ist => 'भारतीय प्रमाण वेळ';
+
+  @override
+  String get std_war_time => 'युद्धकालीन वेळ (+१ तास)';
+
+  @override
+  String get std_bombay_time => 'मुंबई वेळ';
+
+  @override
+  String get std_calcutta_time => 'कलकत्ता वेळ';
+
+  @override
+  String get std_madras_time => 'मद्रास वेळ';
+
+  @override
+  String get std_local_mean_time => 'स्थानिक वेळ';
+
+  @override
+  String get std_civil => 'घड्याळ बदलण्यापूर्वीची वेळ';
+
+  @override
+  String get std_civil_after_change => 'घड्याळ बदलल्यानंतरची वेळ';
+
+  @override
+  String yourLagna(String sign, String degree) {
+    return 'तुमचे लग्न: $sign ($degree°)';
+  }
+
+  @override
+  String get checkTime =>
+      'लग्न दोन राशींच्या सीमेजवळ आहे. थोड्या वेळेच्या फरकाने ते बदलते. कृपया जन्मवेळ एकदा तपासा.';
+
+  @override
+  String get whyWork =>
+      'तुमची कुंडली शक्यता दाखवते; तुमचे रोजचे काम निकाल ठरवते. म्हणून ही माहिती विचारतो.';
+
+  @override
+  String get mainActivity => 'सध्याचे मुख्य काम';
+
+  @override
+  String get job_government => 'नोकरी - सरकारी';
+
+  @override
+  String get job_private => 'नोकरी - खाजगी';
+
+  @override
+  String get business => 'व्यवसाय';
+
+  @override
+  String get farming => 'शेती';
+
+  @override
+  String get profession => 'पेशा (डॉक्टर, वकील इ.)';
+
+  @override
+  String get student => 'विद्यार्थी';
+
+  @override
+  String get homemaker => 'गृहिणी / गृहस्थ';
+
+  @override
+  String get retired => 'निवृत्त';
+
+  @override
+  String get looking => 'कामाच्या शोधात';
+
+  @override
+  String get other => 'इतर';
+
+  @override
+  String get jobTitle => 'क्षेत्र किंवा पद (ऐच्छिक)';
+
+  @override
+  String hoursPerDay(String n) {
+    return 'रोजचे कामाचे तास: $n';
+  }
+
+  @override
+  String daysPerWeek(String n) {
+    return 'आठवड्यातील कामाचे दिवस: $n';
+  }
+
+  @override
+  String get responsibilities => 'मुख्य जबाबदाऱ्या (ऐच्छिक)';
+
+  @override
+  String get otherActivities => 'इतर नियमित कामे';
+
+  @override
+  String get side_business => 'जोड व्यवसाय';
+
+  @override
+  String get study => 'अभ्यास / शिकणे';
+
+  @override
+  String get social_work => 'समाजकार्य';
+
+  @override
+  String get sports => 'खेळ / तंदुरुस्ती';
+
+  @override
+  String get arts => 'कला';
+
+  @override
+  String get spiritual => 'आध्यात्मिक साधना';
+
+  @override
+  String get family_care => 'कुटुंबाची काळजी';
+
+  @override
+  String get goals => 'सध्याची ध्येये';
+
+  @override
+  String get goal_career => 'करिअरमध्ये प्रगती';
+
+  @override
+  String get goal_skill => 'नवीन कौशल्य';
+
+  @override
+  String get goal_business => 'व्यवसाय सुरू करणे';
+
+  @override
+  String get goal_finance => 'आर्थिक स्थैर्य';
+
+  @override
+  String get goal_education => 'शिक्षण';
+
+  @override
+  String get goal_fitness => 'तंदुरुस्ती';
+
+  @override
+  String get goal_family => 'कौटुंबिक सलोखा';
+
+  @override
+  String get goal_peace => 'मन:शांती';
+
+  @override
+  String get goalsText => 'ध्येयाबद्दल अधिक (ऐच्छिक)';
+
+  @override
+  String get wakeTime => 'उठण्याची वेळ (ऐच्छिक)';
+
+  @override
+  String get exercise => 'व्यायाम / योगाची सवय';
+
+  @override
+  String get meditation => 'ध्यानाची सवय';
+
+  @override
+  String get habit_none => 'नाही';
+
+  @override
+  String get habit_sometimes => 'कधी कधी';
+
+  @override
+  String get habit_daily => 'रोज';
+
+  @override
+  String get questionsHelp =>
+      'प्रत्येक प्रश्नाला तुमच्या कुंडलीत स्वतंत्र सविस्तर विभाग मिळतो.';
+
+  @override
+  String get addQuestion => 'प्रश्न जोडा';
+
+  @override
+  String get yourQuestion => 'तुमचा प्रश्न (३०० अक्षरांपर्यंत)';
+
+  @override
+  String get examples => 'उदाहरणे (निवडण्यासाठी टॅप करा)';
+
+  @override
+  String get cat_career => 'करिअर';
+
+  @override
+  String get cat_money => 'पैसा';
+
+  @override
+  String get cat_education => 'शिक्षण';
+
+  @override
+  String get cat_family => 'कुटुंब';
+
+  @override
+  String get cat_marriage => 'विवाह';
+
+  @override
+  String get cat_health_lifestyle => 'आरोग्य-सवयी';
+
+  @override
+  String get cat_business => 'व्यवसाय';
+
+  @override
+  String get cat_other => 'इतर';
+
+  @override
+  String get ex1 => 'कामात प्रगतीसाठी मी काय करावे?';
+
+  @override
+  String get ex2 => 'माझी बचत कशी वाढेल?';
+
+  @override
+  String get ex3 => 'पुढील शिक्षणासाठी चांगला काळ कोणता?';
+
+  @override
+  String get ex4 => 'घरातील वातावरण आनंदी कसे ठेवू?';
+
+  @override
+  String get ex5 => 'विवाहासाठी मी कशी तयारी करावी?';
+
+  @override
+  String get ex6 => 'नवीन व्यवसाय कधी सुरू करावा?';
+
+  @override
+  String get reportLanguage => 'अहवालाची भाषा';
+
+  @override
+  String get consentAge => 'माझे वय १८ किंवा त्याहून अधिक आहे.';
+
+  @override
+  String get consentStore =>
+      'कुंडली तयार करण्यासाठी माझे तपशील साठवण्यास मी संमती देतो/देते.';
+
+  @override
+  String get consentImprove =>
+      'सेवा सुधारण्यासाठी माझी निनावी माहिती वापरा (ऐच्छिक).';
+
+  @override
+  String get privacyNotice => 'गोपनीयता सूचना';
+
+  @override
+  String get disclaimer =>
+      'हे आत्मचिंतन आणि कृतीसाठी मार्गदर्शन आहे; वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.';
+
+  @override
+  String get generate => 'माझी कुंडली बनवा';
+
+  @override
+  String get required => 'हे भरणे आवश्यक आहे.';
+
+  @override
+  String get badDate => 'खरी आणि आजपर्यंतची तारीख लिहा (दिवस/महिना/वर्ष).';
+
+  @override
+  String get badTime => 'योग्य वेळ लिहा (उदा. ०७:४५).';
+
+  @override
+  String get needConsent => 'पुढे जाण्यासाठी दोन्ही संमती आवश्यक आहेत.';
+
+  @override
+  String get date_out_of_range =>
+      '१८५० ते २१४९ या वर्षांतील जन्मांसाठीच गणना शक्य आहे.';
+
+  @override
+  String get rateLimited => 'खूप प्रयत्न झाले. थोड्या वेळाने पुन्हा करा.';
+
+  @override
+  String get stage1 => 'ग्रहस्थिती मोजत आहोत';
+
+  @override
+  String get stage2 => 'बलस्थाने अभ्यासत आहोत';
+
+  @override
+  String get stage3 => 'तुमचे विश्लेषण लिहीत आहोत';
+
+  @override
+  String get stage4 => 'PDF तयार करत आहोत';
+
+  @override
+  String eta(String seconds) {
+    return 'अंदाजे वेळ: $seconds सेकंद';
+  }
+
+  @override
+  String get analysisSoon => 'तुमचे सविस्तर विश्लेषण लवकरच तयार होईल.';
+
+  @override
+  String get chartSection => 'कुंडली आणि आकडे';
+
+  @override
+  String get analysisSection => 'तुमचे विश्लेषण';
+
+  @override
+  String get downloadPdf => 'PDF उतरवा';
+
+  @override
+  String get darkPdf => 'गडद PDF';
+
+  @override
+  String get lagnaChart => 'लग्न कुंडली';
+
+  @override
+  String get moonChart => 'चंद्र कुंडली';
+
+  @override
+  String get d9Chart => 'नवमांश (D9)';
+
+  @override
+  String get d10Chart => 'दशमांश (D10)';
+
+  @override
+  String get northIndian => 'उत्तर भारतीय';
+
+  @override
+  String get southIndian => 'दक्षिण भारतीय';
+
+  @override
+  String get markers => '(व) वक्री, (अ) अस्त, (उ) उच्च';
+
+  @override
+  String get markRetro => 'व';
+
+  @override
+  String get markCombust => 'अ';
+
+  @override
+  String get markExalted => 'उ';
+
+  @override
+  String get planetTable => 'ग्रह तक्ता';
+
+  @override
+  String get colPlanet => 'ग्रह';
+
+  @override
+  String get colSign => 'रास आणि अंश';
+
+  @override
+  String get colNakshatra => 'नक्षत्र-चरण';
+
+  @override
+  String get colHouse => 'स्थान';
+
+  @override
+  String get colRules => 'स्वामी';
+
+  @override
+  String get colDignity => 'ग्रहस्थिती';
+
+  @override
+  String get colStrength => 'बळ';
+
+  @override
+  String get strong => 'भक्कम';
+
+  @override
+  String get toNurture => 'जोपासण्यासारखे';
+
+  @override
+  String get savChart => 'सर्वाष्टकवर्ग गुणांकन';
+
+  @override
+  String get total => 'एकूण';
+
+  @override
+  String get legendStrong => '३० किंवा अधिक: बलस्थान';
+
+  @override
+  String get legendMid => '२५ ते २९: लक्ष द्या';
+
+  @override
+  String get legendLow => '२५ पेक्षा कमी: नियोजन करा';
+
+  @override
+  String get shadbalaTitle => 'षड्बल (आवश्यक बळाच्या तुलनेत)';
+
+  @override
+  String get houseScores => 'स्थानांचे गुण';
+
+  @override
+  String get points => 'बिंदू';
+
+  @override
+  String get yogasTitle => 'कुंडलीतील योग';
+
+  @override
+  String get dashaTimeline => 'पुढील १० वर्षांच्या दशा';
+
+  @override
+  String get pratyantarList => 'पुढील १२ महिन्यांच्या प्रत्यंतर दशा';
+
+  @override
+  String get currentPeriod => 'सध्याचा काळ';
+
+  @override
+  String get transitsTitle => 'सध्याचे गोचर';
+
+  @override
+  String get fromLagna => 'लग्नापासून';
+
+  @override
+  String get fromMoon => 'चंद्रापासून';
+
+  @override
+  String get saturnNote_sade_sati =>
+      'साडेसातीचा टप्पा: संयम आणि नियोजनाचा काळ.';
+
+  @override
+  String get saturnNote_ashtama_shani =>
+      'अष्टम शनीचा टप्पा: तयारी आणि शिस्तीचा काळ.';
+
+  @override
+  String get birthDetails => 'जन्म तपशील';
+
+  @override
+  String get currentDasha => 'सध्याची दशा';
+
+  @override
+  String get generatedOn => 'तयार केल्याची तारीख';
+
+  @override
+  String kundliOf(String name) {
+    return '$name यांची कुंडली';
+  }
+
+  @override
+  String get page => 'पान';
+
+  @override
+  String get shortDisclaimer => 'मार्गदर्शनासाठी; व्यावसायिक सल्ला नाही.';
+
+  @override
+  String get premium => 'प्रीमियम';
+
+  @override
+  String get largerText => 'मोठी अक्षरे';
+
+  @override
+  String get theme => 'रंगसंगती';
+
+  @override
+  String get darkTheme => 'गडद';
+
+  @override
+  String get lightTheme => 'फिकट';
+
+  @override
+  String get signIn => 'ईमेलने साइन इन';
+
+  @override
+  String get email => 'ईमेल';
+
+  @override
+  String get sendCode => 'कोड पाठवा';
+
+  @override
+  String get code => '६ अंकी कोड';
+
+  @override
+  String get verify => 'पडताळा';
+
+  @override
+  String get signedIn => 'तुम्ही साइन इन केले आहे.';
+
+  @override
+  String get guestNote =>
+      'पाहुणे म्हणून बनवलेल्या कुंडल्या सर्व्हरवरून ७ दिवसांनी काढल्या जातात.';
+
+  @override
+  String get deleteData => 'माझी माहिती काढून टाका';
+
+  @override
+  String get deleteConfirm => 'सर्व प्रोफाइल आणि अहवाल कायमचे काढायचे?';
+
+  @override
+  String get deleted => 'तुमची सर्व माहिती काढली आहे.';
+
+  @override
+  String privacyBody(String email) {
+    return 'आम्ही नाव, जन्म तपशील, कामाची माहिती, प्रश्न आणि अहवाल साठवतो. हे फक्त कुंडली तयार करण्यासाठी आणि पुन्हा दाखवण्यासाठी आहे. जन्म तपशील आणि प्रश्न कूटबद्ध ठेवले जातात. पाहुण्यांची माहिती ७ दिवसांनी काढली जाते. खात्याची माहिती तुम्ही काढेपर्यंत राहते. विश्लेषण लिहिणाऱ्या AI सेवेला फक्त पहिले नाव आणि गणना केलेली माहिती पाठवली जाते. ईमेल किंवा फोन पाठवला जात नाही. सेटिंग्जमधील \'माझी माहिती काढून टाका\' हे बटण सर्व काही लगेच काढते. बॅकअप प्रती १४ दिवसांत संपतात. संपर्क: $email';
+  }
+
+  @override
+  String get dataCredits =>
+      'स्थान माहिती: GeoNames (CC BY 4.0). वेळ विभाग सीमा: OpenStreetMap योगदानकर्ते (ODbL). ग्रहगणित: NASA JPL DE440.';
+
+  @override
+  String get tapPlanet => 'माहितीसाठी ग्रहावर टॅप करा';
+
+  @override
+  String get about_sun => 'रवी आत्मविश्वास आणि नेतृत्व दर्शवतो.';
+
+  @override
+  String get about_moon => 'चंद्र मन आणि भावना दर्शवतो.';
+
+  @override
+  String get about_mars => 'मंगळ धैर्य आणि कृती दर्शवतो.';
+
+  @override
+  String get about_mercury => 'बुध बुद्धी आणि संवाद दर्शवतो.';
+
+  @override
+  String get about_jupiter => 'गुरू ज्ञान आणि वाढ दर्शवतो.';
+
+  @override
+  String get about_venus => 'शुक्र नाती आणि कला दर्शवतो.';
+
+  @override
+  String get about_saturn => 'शनी शिस्त आणि सातत्य दर्शवतो.';
+
+  @override
+  String get about_rahu => 'राहू नवीन आणि वेगळ्या वाटा दर्शवतो.';
+
+  @override
+  String get about_ketu => 'केतू चिंतन आणि साधेपणा दर्शवतो.';
+
+  @override
+  String get badCode => 'कोड चुकीचा आहे किंवा त्याची वेळ संपली आहे.';
+
+  @override
+  String get tooManyQuestions => 'जास्तीत जास्त ५ प्रश्न विचारता येतात.';
+
+  @override
+  String get pickDate => 'दिनदर्शिकेतून निवडा';
+
+  @override
+  String get day => 'दिवस';
+
+  @override
+  String get month => 'महिना';
+
+  @override
+  String get year => 'वर्ष';
+
+  @override
+  String get hour => 'तास';
+
+  @override
+  String get minute => 'मिनिट';
+
+  @override
+  String get am => 'सकाळी (AM)';
+
+  @override
+  String get pm => 'दुपारी/रात्री (PM)';
+
+  @override
+  String get use24h => '२४ तासांचे घड्याळ';
+
+  @override
+  String get savedPeople => 'जतन केलेल्या व्यक्ती';
+
+  @override
+  String get fillFrom => 'जतन केलेला तपशील वापरा';
+
+  @override
+  String get newForPerson => 'याच व्यक्तीसाठी नवी कुंडली';
+
+  @override
+  String get status_queued => 'विश्लेषण तयार होत आहे';
+
+  @override
+  String get status_delayed => 'विश्लेषण थोड्या वेळाने मिळेल';
+
+  @override
+  String get status_ready => 'तयार';
+
+  @override
+  String get panchangPlace => 'पंचांगाचे ठिकाण';
+
+  @override
+  String get sunrise => 'सूर्योदय';
+
+  @override
+  String get sunset => 'सूर्यास्त';
+
+  @override
+  String get close => 'बंद करा';
+
+  @override
+  String chartDescription(String house, String sign, String planets) {
+    return '$house: $sign. ग्रह: $planets';
+  }
+
+  @override
+  String get noPlanets => 'नाही';
+
+  @override
+  String get kundliReady => 'तुमची कुंडली तयार आहे.';
+
+  @override
+  String get openKundli => 'कुंडली पाहा';
+
+  @override
+  String get needLagna => 'जन्मस्थान यादीतून निवडा.';
+
+  @override
+  String get admin => 'व्यवस्थापन आकडेवारी';
+
+  @override
+  String adminReports(String n) {
+    return 'अहवाल: $n';
+  }
+
+  @override
+  String adminAverage(String seconds) {
+    return 'सरासरी तयार होण्याचा वेळ: $seconds सेकंद';
+  }
+
+  @override
+  String adminCost(String n) {
+    return 'AI खर्च: ₹$n';
+  }
+}

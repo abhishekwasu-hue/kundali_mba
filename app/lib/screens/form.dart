@@ -1,0 +1,545 @@
+import 'dart:convert';
+
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../form_model.dart';
+import '../generated/strings.g.dart';
+import '../names.dart';
+import '../state.dart';
+import '../widgets/common.dart';
+import 'place_field.dart';
+import 'progress.dart';
+
+const _activities = [
+  'job_government',
+  'job_private',
+  'business',
+  'farming',
+  'profession',
+  'student',
+  'homemaker',
+  'retired',
+  'looking',
+  'other',
+];
+const _others = [
+  'side_business',
+  'study',
+  'farming',
+  'social_work',
+  'sports',
+  'arts',
+  'spiritual',
+  'family_care',
+  'other',
+];
+const _goals = [
+  'goal_career',
+  'goal_skill',
+  'goal_business',
+  'goal_finance',
+  'goal_education',
+  'goal_fitness',
+  'goal_family',
+  'goal_peace',
+  'other',
+];
+const _habits = ['none', 'sometimes', 'daily'];
+const _categories = ['career', 'money', 'education', 'family', 'marriage', 'health_lifestyle', 'business', 'other'];
+
+/// Four guided steps. Every change is saved on the device, so nothing is lost on going back or closing.
+class FormScreen extends ConsumerStatefulWidget {
+  const FormScreen({super.key, this.initialStep = 0});
+
+  final int initialStep;
+
+  @override
+  ConsumerState<FormScreen> createState() => _FormScreenState();
+}
+
+class _FormScreenState extends ConsumerState<FormScreen> {
+  late Map<String, dynamic> d;
+  late int step = widget.initialStep.clamp(0, 3);
+  Map<String, dynamic>? _preview;
+  bool _showErrors = false, _sending = false;
+  String? _serverError;
+  int _version = 0;
+  final _scroll = ScrollController();
+
+  @override
+  void initState() {
+    super.initState();
+    final lang = ref.read(settingsProvider).lang;
+    d = emptyDraft(lang);
+    final saved = ref.read(prefsProvider).getString('draft');
+    if (saved != null) {
+      final old = jsonDecode(saved) as Map<String, dynamic>;
+      for (final key in d.keys) {
+        if (old.containsKey(key)) d[key] = old[key];
+      }
+    }
+    WidgetsBinding.instance.addPostFrameCallback((_) => _loadPreview());
+  }
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  Map<String, dynamic> get karma => d['karma'] as Map<String, dynamic>;
+  List<dynamic> get questions => d['questions'] as List<dynamic>;
+  bool get use24h => ref.read(settingsProvider).use24h;
+
+  void _set(VoidCallback change, {bool birth = false}) {
+    setState(() {
+      change();
+      _serverError = null;
+    });
+    ref.read(prefsProvider).setString('draft', jsonEncode(d));
+    if (birth) _loadPreview();
+  }
+
+  String _wanted = '';
+
+  Future<void> _loadPreview() async {
+    final birth = birthOf(d, use24h: use24h);
+    final key = jsonEncode(birth);
+    if (key == _wanted) return;
+    _wanted = key;
+    setState(() => _preview = null);
+    if (birth == null) return;
+    try {
+      final result = await ref.read(apiProvider).preview(birth);
+      if (mounted && _wanted == key) setState(() => _preview = result);
+    } catch (error) {
+      if (mounted && _wanted == key) setState(() => _serverError = context.message(error));
+    }
+  }
+
+  bool _valid(int s) => switch (s) {
+    0 => '${d['name']}'.trim().isNotEmpty && birthOf(d, use24h: use24h) != null,
+    3 => d['consent_age'] == true && d['consent_storage'] == true,
+    _ => true,
+  };
+
+  Future<void> _forward() async {
+    if (!_valid(step)) {
+      setState(() => _showErrors = true);
+      return;
+    }
+    if (step < 3) {
+      setState(() {
+        step++;
+        _showErrors = false;
+      });
+      _scroll.jumpTo(0);
+      return;
+    }
+    setState(() => _sending = true);
+    final api = ref.read(apiProvider), prefs = ref.read(prefsProvider);
+    try {
+      final id = await api.createKundli(requestOf(d, use24h: use24h));
+      // keep the person for the next kundli; consents are asked again
+      final people = (jsonDecode(prefs.getString('people') ?? '[]') as List).cast<Map<String, dynamic>>()
+        ..removeWhere((p) => p['name'] == d['name'])
+        ..add({...d, 'consent_age': false, 'consent_storage': false});
+      await prefs.setString('people', jsonEncode(people));
+      if (api.signedIn) {
+        final profile = requestOf(d, use24h: use24h)..removeWhere((k, _) => k == 'lang' || k.startsWith('consent'));
+        // the kundli already exists: a failed profile save must not look like a failed kundli
+        await api.saveProfile(profile).catchError((Object _) {});
+      }
+      await prefs.remove('draft');
+      if (mounted) context.go('/progress/$id');
+    } catch (error) {
+      if (mounted) {
+        setState(() {
+          _sending = false;
+          _serverError = context.message(error);
+        });
+      }
+    }
+  }
+
+  Widget _field(
+    String key,
+    String label, {
+    Map<String, dynamic>? target,
+    int? maxLength,
+    String? error,
+    TextInputType? keyboard,
+    double? width,
+  }) => SizedBox(
+    width: width,
+    child: TextFormField(
+      key: ValueKey('$key$_version'),
+      initialValue: '${(target ?? d)[key] ?? ''}',
+      maxLength: maxLength,
+      keyboardType: keyboard,
+      decoration: InputDecoration(labelText: label, errorText: error, counterText: ''),
+      onChanged: (v) =>
+          _set(() => (target ?? d)[key] = v, birth: const ['day', 'month', 'year', 'hour', 'minute'].contains(key)),
+    ),
+  );
+
+  Widget _choice<T>(List<T> options, T? selected, String Function(T) label, void Function(T) pick) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final o in options)
+        ChoiceChip(label: Text(label(o)), selected: o == selected, onSelected: (_) => _set(() => pick(o), birth: true)),
+    ],
+  );
+
+  Widget _many(List<String> options, List<dynamic> selected) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final o in options)
+        FilterChip(
+          label: Text(lookup(context.l, o)),
+          selected: selected.contains(o),
+          onSelected: (on) => _set(() => on ? selected.add(o) : selected.remove(o)),
+        ),
+    ],
+  );
+
+  Widget _gap(String? heading) => Padding(
+    padding: const EdgeInsets.only(top: 20, bottom: 8),
+    child: heading == null ? const SizedBox() : Text(heading, style: context.text.titleSmall),
+  );
+
+  List<Widget> _birthStep() {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    final use24 = ref.watch(settingsProvider).use24h;
+    final date = parseDate('${d['day']}', '${d['month']}', '${d['year']}');
+    final time = parseTime('${d['hour']}', '${d['minute']}', pm: use24 ? null : d['pm'] as bool);
+    final dateTyped = '${d['year']}'.length >= 4;
+    final options = (_preview?['options'] as List?)?.cast<Map<String, dynamic>>() ?? const [];
+    return [
+      _field(
+        'name',
+        l.fullName,
+        maxLength: 100,
+        error: _showErrors && '${d['name']}'.trim().isEmpty ? l.required : null,
+      ),
+      _gap(l.gender),
+      _choice<String?>(
+        ['male', 'female', null],
+        d['gender'] as String?,
+        (g) => g == 'male'
+            ? l.male
+            : g == 'female'
+            ? l.female
+            : l.preferNot,
+        (g) => d['gender'] = g,
+      ),
+      _gap(l.birthDate),
+      Wrap(
+        spacing: 8,
+        runSpacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          _field('day', l.day, width: 80, maxLength: 2, keyboard: TextInputType.number),
+          _field('month', l.month, width: 80, maxLength: 2, keyboard: TextInputType.number),
+          _field('year', l.year, width: 100, maxLength: 4, keyboard: TextInputType.number),
+          IconButton(
+            tooltip: l.pickDate,
+            icon: const Icon(Icons.calendar_month),
+            onPressed: () async {
+              final picked = await showDatePicker(
+                context: context,
+                initialDate: date == null ? DateTime(1990) : DateTime.parse(date),
+                firstDate: DateTime(1850),
+                lastDate: DateTime.now(),
+                initialDatePickerMode: DatePickerMode.year,
+              );
+              if (picked != null) {
+                _set(() {
+                  d['day'] = '${picked.day}';
+                  d['month'] = '${picked.month}';
+                  d['year'] = '${picked.year}';
+                  _version++;
+                }, birth: true);
+              }
+            },
+          ),
+        ],
+      ),
+      if (date == null && (dateTyped || _showErrors))
+        _warning(yearOutOfRange('${d['year']}') ? l.date_out_of_range : l.badDate),
+      _gap(l.timeAccuracy),
+      _choice<String>(
+        ['exact', 'approximate_15min', 'unknown'],
+        d['time_accuracy'] as String,
+        (v) => v == 'exact'
+            ? l.accExact
+            : v == 'unknown'
+            ? l.accUnknown
+            : l.accApprox,
+        (v) => d['time_accuracy'] = v,
+      ),
+      if (d['time_accuracy'] != 'unknown') ...[
+        _gap(l.birthTime),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          crossAxisAlignment: WrapCrossAlignment.center,
+          children: [
+            _field('hour', l.hour, width: 90, maxLength: 2, keyboard: TextInputType.number),
+            _field('minute', l.minute, width: 90, maxLength: 2, keyboard: TextInputType.number),
+            if (!use24) _choice<bool>([false, true], d['pm'] as bool, (v) => v ? l.pm : l.am, (v) => d['pm'] = v),
+          ],
+        ),
+        if (time == null && ('${d['minute']}'.length >= 2 || _showErrors)) _warning(l.badTime),
+      ],
+      _gap(null),
+      PlaceField(
+        initial: d['place'] as Map<String, dynamic>?,
+        errorText: _showErrors && d['place'] == null ? l.needLagna : null,
+        onSelected: (p) => _set(() {
+          d['place'] = p;
+          d['time_standard'] = null;
+        }, birth: true),
+      ),
+      if (_preview != null) ...[
+        if (options.length > 1) ...[
+          _gap(l.timeStandardAsk),
+          _choice<String>(
+            [for (final o in options) o['id'] as String],
+            _preview!['time_standard'] as String,
+            (id) => lookup(l, 'std_$id'),
+            (id) => d['time_standard'] = id,
+          ),
+        ],
+        Card(
+          child: ListTile(
+            leading: Icon(Icons.brightness_high, color: context.tokens.primary),
+            title: Text(
+              l.yourLagna(
+                signName(_preview!['lagna_sign'] as int, lang),
+                digits((_preview!['lagna_degree'] as num).toStringAsFixed(2), lang),
+              ),
+              style: context.text.titleMedium,
+            ),
+            subtitle: _preview!['near_border'] == true ? Text(l.checkTime) : null,
+          ),
+        ),
+      ],
+    ];
+  }
+
+  Widget _warning(String message) => Padding(
+    padding: const EdgeInsets.only(top: 6),
+    child: Semantics(
+      liveRegion: true,
+      child: Row(
+        children: [
+          Icon(Icons.info_outline, size: 20, color: context.tokens.attention),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(message, style: TextStyle(color: context.tokens.attention)),
+          ),
+        ],
+      ),
+    ),
+  );
+
+  List<Widget> _workStep() {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    Widget slider(String key, int min, int max, String Function(String) label) => Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text(label(digits(karma[key] as int, lang))),
+        Slider(
+          value: (karma[key] as int).toDouble(),
+          min: min.toDouble(),
+          max: max.toDouble(),
+          divisions: max - min,
+          label: digits(karma[key] as int, lang),
+          onChanged: (v) => _set(() => karma[key] = v.round()),
+        ),
+      ],
+    );
+    return [
+      Text(l.whyWork),
+      _gap(l.mainActivity),
+      _choice<String>(_activities, karma['activity'] as String, (a) => lookup(l, a), (a) => karma['activity'] = a),
+      _gap(null),
+      _field('job_title', l.jobTitle, target: karma, maxLength: 100),
+      _gap(null),
+      slider('hours_per_day', 0, 16, l.hoursPerDay),
+      slider('days_per_week', 1, 7, l.daysPerWeek),
+      _field('responsibilities', l.responsibilities, target: karma, maxLength: 300),
+      _gap(l.otherActivities),
+      _many(_others, karma['other_activities'] as List),
+      _gap(l.goals),
+      _many(_goals, karma['goals'] as List),
+      _gap(null),
+      _field('goals_text', l.goalsText, target: karma, maxLength: 300),
+      _gap(null),
+      _field('wake_time', l.wakeTime, target: karma, maxLength: 5),
+      _gap(l.exercise),
+      _choice<String>(_habits, karma['exercise'] as String, (h) => lookup(l, 'habit_$h'), (h) => karma['exercise'] = h),
+      _gap(l.meditation),
+      _choice<String>(
+        _habits,
+        karma['meditation'] as String,
+        (h) => lookup(l, 'habit_$h'),
+        (h) => karma['meditation'] = h,
+      ),
+    ];
+  }
+
+  List<Widget> _questionStep() {
+    final l = context.l;
+    void add(String text, String category) => _set(() {
+      questions.add({'category': category, 'text': text});
+      _version++;
+    });
+    final examples = [
+      (l.ex1, 'career'),
+      (l.ex2, 'money'),
+      (l.ex3, 'education'),
+      (l.ex4, 'family'),
+      (l.ex5, 'marriage'),
+      (l.ex6, 'business'),
+    ];
+    return [
+      Text(l.questionsHelp),
+      for (var i = 0; i < questions.length; i++)
+        Card(
+          key: ValueKey('q$i-$_version'),
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                _choice<String>(
+                  _categories,
+                  (questions[i] as Map)['category'] as String,
+                  (c) => lookup(l, 'cat_$c'),
+                  (c) => (questions[i] as Map)['category'] = c,
+                ),
+                const SizedBox(height: 12),
+                TextFormField(
+                  initialValue: (questions[i] as Map)['text'] as String,
+                  maxLength: 300,
+                  minLines: 2,
+                  maxLines: 4,
+                  decoration: InputDecoration(labelText: l.yourQuestion),
+                  onChanged: (v) => _set(() => (questions[i] as Map)['text'] = v),
+                ),
+                Align(
+                  alignment: AlignmentDirectional.centerEnd,
+                  child: TextButton.icon(
+                    onPressed: () => _set(() {
+                      questions.removeAt(i);
+                      _version++;
+                    }),
+                    icon: const Icon(Icons.delete_outline),
+                    label: Text(l.remove),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      if (questions.length < (ref.watch(metaProvider).value?['max_questions'] as int? ?? 5)) ...[
+        const SizedBox(height: 8),
+        OutlinedButton.icon(onPressed: () => add('', 'other'), icon: const Icon(Icons.add), label: Text(l.addQuestion)),
+        _gap(l.examples),
+        Wrap(
+          spacing: 8,
+          runSpacing: 8,
+          children: [
+            for (final (text, category) in examples)
+              OutlinedButton(onPressed: () => add(text, category), child: Text(text)),
+          ],
+        ),
+      ],
+    ];
+  }
+
+  List<Widget> _consentStep() {
+    final l = context.l;
+    Widget box(String key, String label) => CheckboxListTile(
+      contentPadding: EdgeInsets.zero,
+      controlAffinity: ListTileControlAffinity.leading,
+      value: d[key] as bool,
+      title: Text(label),
+      onChanged: (v) => _set(() => d[key] = v ?? false),
+    );
+    return [
+      _gap(l.reportLanguage),
+      _choice<String>(languages.keys.toList(), d['lang'] as String, (x) => languages[x]!, (x) => d['lang'] = x),
+      _gap(null),
+      box('consent_age', l.consentAge),
+      box('consent_storage', l.consentStore),
+      Align(
+        alignment: AlignmentDirectional.centerStart,
+        child: TextButton(onPressed: () => context.push('/privacy'), child: Text(l.privacyNotice)),
+      ),
+      box('consent_improve', l.consentImprove),
+      _gap(null),
+      Text(l.disclaimer, style: context.text.bodySmall),
+      if (_showErrors && !_valid(3)) _warning(l.needConsent),
+    ];
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    if (_sending) return Shell(child: PageBody(children: [const Stages(done: 1)]));
+    final titles = [l.stepBirth, l.stepWork, l.stepQuestions, l.stepGenerate];
+    return Shell(
+      title: titles[step],
+      child: Column(
+        children: [
+          Semantics(
+            label: '${step + 1} / 4',
+            child: LinearProgressIndicator(value: (step + 1) / 4, minHeight: 6),
+          ),
+          Expanded(
+            child: PageBody(
+              controller: _scroll,
+              maxWidth: 700,
+              children: [
+                ...switch (step) {
+                  0 => _birthStep(),
+                  1 => _workStep(),
+                  2 => _questionStep(),
+                  _ => _consentStep(),
+                },
+                if (_serverError != null) _warning(_serverError!),
+              ],
+            ),
+          ),
+          Padding(
+            padding: const EdgeInsets.all(12),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxWidth: 700),
+              child: Row(
+                children: [
+                  OutlinedButton(
+                    onPressed: () => step == 0 ? context.go('/') : setState(() => step--),
+                    child: Text(l.back),
+                  ),
+                  const SizedBox(width: 12),
+                  Expanded(
+                    child: FilledButton(onPressed: _forward, child: Text(step == 3 ? l.generate : l.next)),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
