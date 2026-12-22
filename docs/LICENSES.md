@@ -37,3 +37,37 @@ The oracle outputs stored in `tests/golden/*.json` are numbers computed by those
 
 None is used. The Vedic layer (ayanamsa, sidereal conversion, nodes, angles, sunrise) is written here on Skyfield, so no
 helper such as openephem or ndastro-engine had to be checked.
+
+## Production - backend
+
+| Item | Licence | Allowed because |
+|---|---|---|
+| FastAPI, pydantic-settings, SQLAlchemy, Alembic, Mako, anyio, annotated-types, annotated-doc, h11, jiter, docstring-parser, typing-inspection | MIT | permissive |
+| Uvicorn, Starlette, click, python-dotenv, Jinja2, MarkupSafe, idna, httpx/httpcore, python-dateutil | BSD-3-Clause | permissive |
+| pg8000 (PostgreSQL driver), scramp, asn1crypto | BSD / MIT-0 / MIT | permissive; chosen over psycopg to avoid LGPL |
+| cryptography | Apache-2.0 or BSD-3-Clause | permissive |
+| anthropic SDK, opentelemetry-api, truststore, sniffio, distro | Apache-2.0 / MIT | permissive |
+| greenlet, typing-extensions | MIT and PSF-2.0 | permissive |
+| Playwright for Python | Apache-2.0 | permissive |
+| Chromium (installed by Playwright) | BSD-3-Clause and bundled third-party notices | used as a separate program on the server |
+
+## Production - app (Flutter)
+
+| Item | Licence | Allowed because |
+|---|---|---|
+| Flutter SDK, Dart packages from the Flutter and Dart teams, material_ui, cupertino_ui, go_router, http, shared_preferences, url_launcher, intl | BSD-3-Clause | permissive |
+| flutter_riverpod, riverpod, state_notifier, uuid, yaml | MIT | permissive |
+| clock, material_color_utilities | Apache-2.0 | permissive |
+| Flutter engine (`sky_engine`) bundled third-party notices | various; some notices mention GNU licences with linking exceptions | shipped by every Flutter app; the Flutter licence page lists them |
+
+## Fonts and data
+
+| Item | Licence | Allowed because |
+|---|---|---|
+| Mukta, Tiro Devanagari Marathi, Tiro Devanagari Hindi, Inter | SIL OFL 1.1 (`fonts/OFL.txt`) | may be bundled and embedded in PDFs; not sold on their own |
+| GeoNames gazetteer | CC BY 4.0 | commercial use with attribution, shown in Settings and in the PDF |
+
+## Server images
+
+PostgreSQL (PostgreSQL licence), Nginx (BSD-2-Clause), Debian/Alpine base packages (their own licences, used as
+unmodified separate programs), certbot (Apache-2.0).

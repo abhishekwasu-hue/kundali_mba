@@ -1,4 +1,4 @@
-package `in`.kundliapp.kundli
+package com.kundliapp.kundli
 
 import io.flutter.embedding.android.FlutterActivity
 

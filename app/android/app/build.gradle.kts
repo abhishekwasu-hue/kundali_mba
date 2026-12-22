@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "`in`.kundliapp.kundli"
+    namespace = "com.kundliapp.kundli"
     compileSdk = flutter.compileSdkVersion
     ndkVersion = flutter.ndkVersion
 
@@ -16,7 +16,7 @@ android {
 
     defaultConfig {
         // Change before the first Play Store upload if the owner wants another ID (docs/OPEN_QUESTIONS.md)
-        applicationId = "`in`.kundliapp.kundli"
+        applicationId = "com.kundliapp.kundli"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
