@@ -7,6 +7,7 @@ import json
 import os
 import re
 import sys
+import tempfile
 from pathlib import Path
 
 from playwright.sync_api import expect, sync_playwright
@@ -37,7 +38,7 @@ def run(browser, lang: str) -> None:
         try:
             target.wait_for(timeout=15000)
         except Exception:
-            page.screenshot(path=os.environ.get("SHOT", "/tmp/e2e-failure.png"))
+            page.screenshot(path=os.environ.get("SHOT", str(Path(tempfile.gettempdir()) / "e2e-failure.png")))
             print("not found:", role, label)
             raise
         box = target.bounding_box()
