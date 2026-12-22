@@ -12,13 +12,18 @@ codes, and an Anthropic API key (without one the analysis comes from fixed templ
 The script installs Docker, opens ports 22/80/443, fills `.env`, gets the Let's Encrypt certificate, builds and starts
 `db`, `api`, `web`, `nginx`, loads the place names, and adds cron jobs for the nightly backup and certificate renewal.
 
+If the certificate step fails, the script says so and stops: fix the DNS record or port 80 and run it again.
+
 **Keep a copy of `.env` away from the server.** Without `DATA_ENCRYPTION_KEY` stored birth details cannot be read.
 
 Update: `git pull && sudo docker compose up -d --build` (database migrations run when `api` starts).
 
-Backups: `/var/backups/kundli/`, 14 days. Restore into an empty database:
+Backups: `/var/backups/kundli/`, 14 days, readable by root only. To restore (this **replaces** the current database):
 
-    gunzip -c FILE.sql.gz | docker compose exec -T db psql -U kundli -d kundli
+    docker compose stop api
+    docker compose exec -T db sh -c 'dropdb -U $POSTGRES_USER $POSTGRES_DB && createdb -U $POSTGRES_USER $POSTGRES_DB'
+    gunzip -c FILE.sql.gz | docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U $POSTGRES_USER -d $POSTGRES_DB'
+    docker compose start api
     docker compose exec -T api python -m backend.tools.load_gazetteer --data /srv/backend/data
 
 Usage and LLM cost: sign in with an admin email, then `GET /api/v1/admin/stats` with that token.
@@ -96,3 +101,58 @@ The project is created for iOS (`app/ios`), but it can only be compiled on a Mac
     LLM_PROVIDER=template uvicorn backend.app.main:app --reload
     cd app && flutter run -d chrome --dart-define=API_BASE=http://127.0.0.1:8000/api/v1
     # with CORS_ORIGINS set to the address flutter prints
+
+## 5. VPS dry run (2026-12-22)
+
+**What it was:** `deploy/setup_vps.sh` run in a clean Ubuntu 24.04.5 container with systemd, its own Docker and nothing
+else installed (no Docker, curl, cron or firewall). Not a real VPS.
+
+**Differences from a real server**, needed only because of the build sandbox:
+- outbound HTTPS went through the sandbox's proxy, so a throw-away copy of the two Dockerfiles also trusted its
+  certificate and fetched Debian packages over HTTPS;
+- Docker Hub images came through a mirror;
+- there is no public domain, so a self-signed certificate was put in place of the Let's Encrypt one.
+
+**Steps and output of the clean pass** (14 minutes, the script answering its prompts from a pipe):
+
+    # 1st run
+    == System packages ==
+    == Docker ==
+    == Firewall: SSH, 80, 443 ==
+    Firewall is active and enabled on system startup
+    == Settings (.env) ==
+    == TLS certificate ==
+    Unable to register an account with ACME server ... invalid email address     (expected: made-up domain)
+    No certificate. Check that the domain's A record points to this server and port 80 is open, then run again.
+
+    # self-signed certificate written into the letsencrypt volume, then 2nd run
+    == Build and start ==
+    downloaded de440s.bsp
+    Container kundli-db-1 Healthy
+    Container kundli-api-1 Healthy
+    Container kundli-web-1 Healthy
+    Container kundli-nginx-1 Started
+    == Places (GeoNames, about 10 minutes the first time) ==
+    591647 places loaded
+    == Nightly backup and certificate renewal ==
+    Done: https://kundli.example.test
+
+**Checked on the running stack:** web page over HTTPS 200; HTTP redirects (301); `/api/health` ok; `/api/docs` 404;
+place search in Marathi; a guest kundli to `ready`; its PDF downloaded; all four containers healthy; firewall open on
+22, 80 and 443 only; the renewal command from cron runs; backup written, then restored with the steps in section 1 and
+the same report and PDF read back.
+
+**Problems found and fixed:**
+
+| Problem | Fix |
+|---|---|
+| `curl: command not found` on a minimal image; the script stopped at once | installs `ca-certificates curl openssl cron ufw` first and enables Docker and cron |
+| Firewall opened port 22 whatever port SSH used | opens the port `sshd` reports |
+| Compose warned about a volume the script had created by hand | the script no longer creates it |
+| A failed certificate request gave no hint | says what to check, then stops |
+| An API key added on a second run left the analysis on templates | switches `LLM_PROVIDER` back to `anthropic` |
+| The backup file was readable by every user | written with mode 600 |
+| (found while preparing) the API image lacked the rulebook and style guides, which the Claude narrator reads | `deploy/Dockerfile.api` copies them |
+
+**Still unproven until a real server:** a real Let's Encrypt certificate and renewal, real SMTP delivery, a real
+Anthropic call, and the sizing on 2 vCPU / 8 GB.

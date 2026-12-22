@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # Nightly database backup, kept for 14 days. PDFs are made on request and never stored, so there are no files to copy.
 set -euo pipefail
+umask 077  # the dump holds user data: readable by root only
 cd "$(dirname "$0")/.."
 target="${BACKUP_DIR:-/var/backups/kundli}"
 mkdir -p "$target" && chmod 700 "$target"

@@ -5,12 +5,20 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ $EUID -eq 0 ]] || { echo "Run with sudo."; exit 1; }
 
+echo "== System packages =="
+# minimal server images lack some of these
+export DEBIAN_FRONTEND=noninteractive
+apt-get update -q
+apt-get install -y -q ca-certificates curl openssl cron ufw
+
 echo "== Docker =="
 command -v docker >/dev/null || curl -fsSL https://get.docker.com | sh
+systemctl enable --now docker cron
 
-echo "== Firewall: 22, 80, 443 =="
-command -v ufw >/dev/null || { apt-get update && apt-get install -y ufw; }
-ufw allow 22/tcp && ufw allow 80/tcp && ufw allow 443/tcp && ufw --force enable
+echo "== Firewall: SSH, 80, 443 =="
+# the port sshd really listens on, so that enabling the firewall cannot lock the owner out
+ssh_port=$( (command -v sshd >/dev/null && sshd -T 2>/dev/null | awk '$1 == "port" {print $2; exit}') || true)
+ufw allow "${ssh_port:-22}/tcp" && ufw allow 80/tcp && ufw allow 443/tcp && ufw --force enable
 
 echo "== Settings (.env) =="
 [[ -f .env ]] || cp .env.example .env
@@ -38,14 +46,21 @@ ask SMTP_HOST "SMTP server for sign-in codes"
 ask SMTP_USER "SMTP user"
 ask SMTP_PASSWORD "SMTP password" secret
 ask SMTP_FROM "Sender address"
+had_key=$(value ANTHROPIC_API_KEY)
 ask ANTHROPIC_API_KEY "Anthropic API key (empty = template analysis)" secret
-[[ -n "$(value ANTHROPIC_API_KEY)" ]] || put LLM_PROVIDER template
+if [[ -z "$(value ANTHROPIC_API_KEY)" ]]; then
+  put LLM_PROVIDER template
+elif [[ -z "$had_key" ]]; then
+  put LLM_PROVIDER anthropic  # a key given now switches the analysis to Claude
+fi
 
 echo "== TLS certificate =="
-docker volume create kundli_letsencrypt >/dev/null
 if ! docker compose run --rm --entrypoint sh certbot -c "test -f /etc/letsencrypt/live/$(value DOMAIN)/fullchain.pem"; then
   docker compose run --rm -p 80:80 certbot certonly --standalone --non-interactive --agree-tos \
-    -m "$(value LETSENCRYPT_EMAIL)" -d "$(value DOMAIN)"
+    -m "$(value LETSENCRYPT_EMAIL)" -d "$(value DOMAIN)" || {
+    echo "No certificate. Check that the domain's A record points to this server and port 80 is open, then run again."
+    exit 1
+  }
 fi
 
 echo "== Build and start =="
