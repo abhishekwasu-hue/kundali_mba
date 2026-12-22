@@ -365,7 +365,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get required => 'हे भरणे आवश्यक आहे.';
 
   @override
-  String get badDate => 'योग्य तारीख लिहा (दिवस/महिना/वर्ष), १८५० नंतरची.';
+  String get badDate => 'खरी आणि आजपर्यंतची तारीख लिहा (दिवस/महिना/वर्ष).';
 
   @override
   String get badTime => 'योग्य वेळ लिहा (उदा. ०७:४५).';

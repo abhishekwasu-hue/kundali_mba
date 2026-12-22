@@ -9,7 +9,6 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", extra="ignore")
 
     app_env: str = "development"  # "production" enforces secrets and hides the API docs
-    app_name: str = "Kundli"
     database_url: str = "postgresql+pg8000://kundli:kundli@localhost:5432/kundli"
     data_encryption_key: str = ""
     secret_key: str = ""

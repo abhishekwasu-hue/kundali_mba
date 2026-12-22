@@ -1,6 +1,5 @@
 # Single source of every user-visible string: key: [Marathi, Hindi, English].
 # Run backend/tools/gen_i18n.py after editing. Placeholders use {name}.
-appName: ["कुंडली", "कुंडली", "Kundli"]
 promise: ["तुमची कुंडली, तुमच्या भाषेत, कृतीसाठी स्पष्ट मार्गदर्शनासह", "आपकी कुंडली, आपकी भाषा में, कर्म के लिए साफ़ मार्गदर्शन के साथ", "Your kundli, in your language, with clear guidance for action"]
 createKundli: ["मोफत कुंडली बनवा", "मुफ़्त कुंडली बनाएँ", "Create free kundli"]
 myKundlis: ["माझ्या कुंडल्या", "मेरी कुंडलियाँ", "My kundlis"]
@@ -114,7 +113,7 @@ privacyNotice: ["गोपनीयता सूचना", "गोपनीय�
 disclaimer: ["हे आत्मचिंतन आणि कृतीसाठी मार्गदर्शन आहे; वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.", "यह आत्मचिंतन और कर्म के लिए मार्गदर्शन है; चिकित्सा, कानूनी या वित्तीय सलाह नहीं।", "Guidance for self-reflection and action; not medical, legal or financial advice."]
 generate: ["माझी कुंडली बनवा", "मेरी कुंडली बनाएँ", "Generate my kundli"]
 required: ["हे भरणे आवश्यक आहे.", "यह भरना ज़रूरी है।", "This is required."]
-badDate: ["योग्य तारीख लिहा (दिवस/महिना/वर्ष), १८५० नंतरची.", "सही तारीख लिखें (दिन/महीना/साल), १८५० के बाद की।", "Enter a real date (day/month/year), 1850 or later."]
+badDate: ["खरी आणि आजपर्यंतची तारीख लिहा (दिवस/महिना/वर्ष).", "सही और आज तक की तारीख लिखें (दिन/महीना/साल)।", "Enter a real date (day/month/year), not after today."]
 badTime: ["योग्य वेळ लिहा (उदा. ०७:४५).", "सही समय लिखें (जैसे ०७:४५)।", "Enter a real time (for example 07:45)."]
 needConsent: ["पुढे जाण्यासाठी दोन्ही संमती आवश्यक आहेत.", "आगे बढ़ने के लिए दोनों सहमति ज़रूरी हैं।", "Both required boxes must be ticked."]
 date_out_of_range: ["१८५० ते २१४९ या वर्षांतील जन्मांसाठीच गणना शक्य आहे.", "गणना केवल १८५० से २१४९ के जन्मों के लिए हो सकती है।", "We can calculate births from 1850 to 2149 only."]

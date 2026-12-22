@@ -51,7 +51,14 @@ def create_kundli(db: Session, user: User, data: KundliRequest) -> Kundli:
         user_id=user.id,
         lang=data.lang,
         input_enc=encrypt(data.model_dump(mode="json")),
-        result_enc=encrypt({"part1": part1, "analysis": None, "as_of": str(report.as_of)}),
+        # everything a report is made of is kept, so its PDF can be rebuilt at any time without calling the LLM again
+        result_enc=encrypt({
+            "part1": part1,  # engine summary
+            "findings": report.model_dump(mode="json"),
+            "analysis": None,
+            "narration": None,  # which model wrote the text, and the tokens used
+            "as_of": str(report.as_of),
+        }),
         expires_at=now() + timedelta(days=settings.guest_retention_days) if user.is_guest else None,
     )
     db.add(kundli)
@@ -71,10 +78,13 @@ def make_narrator():
 
 
 def narrate(db: Session, kundli: Kundli) -> None:
-    data = KundliRequest(**decrypt(kundli.input_enc))
     result = decrypt(kundli.result_enc)
+    if result["analysis"]:  # already written: never pay for the same report twice
+        return
+    data = KundliRequest(**decrypt(kundli.input_enc))
     chart, transits, report = compute(data.birth, date.fromisoformat(result["as_of"]))
     person, narrator = person_of(data), make_narrator()
+    usage, replaced = [], []
     if isinstance(narrator, TemplateNarrator):
         analysis = narrator.narrate(chart, report, person, data.lang)
         problems = validate(analysis, data.lang, chart, transits, report, person)
@@ -82,18 +92,28 @@ def narrate(db: Session, kundli: Kundli) -> None:
             log.error("template narration failed validation: %s", list(problems))
     else:
         narration = narrator.narrate(chart, transits, report, person, data.lang, fallback=TemplateNarrator())
-        analysis = narration.analysis
-        for u in narration.usage:
-            db.add(
-                ReportCost(
-                    kundli_id=kundli.id, model=u.model, input_tokens=u.input_tokens + u.cache_write_tokens,
-                    output_tokens=u.output_tokens, cached_tokens=u.cache_read_tokens,
-                    cost_inr=u.cost_inr(get_settings().usd_inr),
-                )  # fmt: skip
-            )
+        analysis, usage, replaced = narration.analysis, narration.usage, narration.replaced_sections
+    models = usage_by_model(usage, get_settings().usd_inr)
+    for row in models:
+        db.add(ReportCost(kundli_id=kundli.id, **row))
     result["analysis"] = analysis.model_dump()
+    result["narration"] = {"narrator": narrator.name, "models": models, "replaced_sections": replaced}
     kundli.result_enc = encrypt(result)
     kundli.status, kundli.ready_at = "ready", now()
+
+
+def usage_by_model(usage, usd_inr: float) -> list[dict]:
+    """One row per model. Input includes the tokens written to the cache; cached means read from it."""
+    rows: dict[str, dict] = {}
+    for u in usage:
+        row = rows.setdefault(
+            u.model, {"model": u.model, "input_tokens": 0, "output_tokens": 0, "cached_tokens": 0, "cost_inr": 0.0}
+        )
+        row["input_tokens"] += u.input_tokens + u.cache_write_tokens
+        row["output_tokens"] += u.output_tokens
+        row["cached_tokens"] += u.cache_read_tokens
+        row["cost_inr"] = round(row["cost_inr"] + u.cost_inr(usd_inr), 4)
+    return list(rows.values())
 
 
 def run_one_job(db: Session, at: datetime | None = None) -> bool:

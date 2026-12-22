@@ -70,3 +70,20 @@ def differences(data: dict) -> list[str]:
         if min(abs(chart.shadbala[p].dig - value), abs(chart.shadbala[p].dig - (120 - value))) > 0.5:
             out.append(f"shadbala dig {p}")
     return out
+
+
+SHADBALA_TOLERANCE = 0.02
+
+
+def shadbala_total_differences(data: dict) -> list[str]:
+    """Hand-verified Shadbala totals (virupas) against the engine, within 2 percent."""
+    totals = data["expected"].get("shadbala_total", {})
+    if unknown := set(totals) - set(SEVEN):
+        return [f"unknown planet: {', '.join(sorted(unknown))}"]
+    chart = chart_for(data)
+    return [
+        f"shadbala total {p}: engine {chart.shadbala[p].total:.1f}, hand-verified {value} "
+        f"({(chart.shadbala[p].total / value - 1) * 100:+.1f}%)"
+        for p, value in totals.items()
+        if abs(chart.shadbala[p].total - value) > SHADBALA_TOLERANCE * value
+    ]

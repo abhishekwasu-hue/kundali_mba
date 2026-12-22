@@ -365,7 +365,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get required => 'यह भरना ज़रूरी है।';
 
   @override
-  String get badDate => 'सही तारीख लिखें (दिन/महीना/साल), १८५० के बाद की।';
+  String get badDate => 'सही और आज तक की तारीख लिखें (दिन/महीना/साल)।';
 
   @override
   String get badTime => 'सही समय लिखें (जैसे ०७:४५)।';

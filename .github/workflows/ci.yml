@@ -16,16 +16,17 @@ jobs:
       - uses: actions/setup-python@v5
         with: {python-version: "3.12", cache: pip}
       # not requirements-dev.txt: the AGPL oracles are only needed to regenerate golden files
-      - run: pip install -r backend/requirements.txt pytest pytest-asyncio pytest-cov ruff
+      - run: pip install -r backend/requirements.txt pytest pytest-asyncio pytest-cov ruff pypdf
       - uses: actions/cache@v4
         with: {path: engine/ephe/de440s.bsp, key: de440s}
       - run: python engine/tools/download_ephe.py
       - run: ruff check engine backend tools tests
       - run: python engine/tools/check_agpl.py
       - run: python backend/tools/gen_glossary.py --check && python backend/tools/gen_i18n.py --check
+      - run: playwright install --with-deps chromium  # the PDF tests render real files
       - run: pytest engine backend
-      - run: playwright install --with-deps chromium
       - run: python tools/make_samples.py  # validator on all samples, and every PDF renders
+      - run: python tools/export_review.py --check  # docs/review matches the current text
 
   flutter:
     runs-on: ubuntu-latest

@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'generated/identity.g.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'screens/form.dart';
 import 'screens/home.dart';
@@ -76,7 +78,7 @@ class _KundliAppState extends ConsumerState<KundliApp> {
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
     return MaterialApp.router(
-      onGenerateTitle: (context) => AppLocalizations.of(context).appName,
+      onGenerateTitle: (context) => kIsWeb ? webTitle : AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,
       routerConfig: _router,
       locale: Locale(settings.lang),

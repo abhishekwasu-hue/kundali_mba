@@ -147,11 +147,15 @@ def otp_request(request: Request, db: DB, body: OtpRequest):
     address = body.email.strip().lower()
     if not limiter.allow(f"otp-address:{keyed_hash(address)}", get_settings().otp_limit_per_hour):
         raise HTTPException(429, "rateLimited")
+    try:
+        sender = get_sender()
+    except RuntimeError as error:  # no SMTP relay configured outside development
+        raise HTTPException(503, "somethingWrong") from error
     code, digest = new_otp(), keyed_hash("email:" + address)
     db.merge(OtpCode(email_hash=digest, code_hash=keyed_hash("otp:" + code),
                      expires_at=now() + timedelta(minutes=OTP_MINUTES), attempts=0))  # fmt: skip
     db.commit()
-    get_sender().send(address, code)
+    sender.send(address, code)
     return {"sent": True}
 
 

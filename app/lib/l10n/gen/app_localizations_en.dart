@@ -365,7 +365,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get required => 'This is required.';
 
   @override
-  String get badDate => 'Enter a real date (day/month/year), 1850 or later.';
+  String get badDate => 'Enter a real date (day/month/year), not after today.';
 
   @override
   String get badTime => 'Enter a real time (for example 07:45).';

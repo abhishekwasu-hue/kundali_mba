@@ -138,7 +138,7 @@
  "disclaimer": "Guidance for self-reflection and action; not medical, legal or financial advice.",
  "generate": "Generate my kundli",
  "required": "This is required.",
- "badDate": "Enter a real date (day/month/year), 1850 or later.",
+ "badDate": "Enter a real date (day/month/year), not after today.",
  "badTime": "Enter a real time (for example 07:45).",
  "needConsent": "Both required boxes must be ticked.",
  "date_out_of_range": "We can calculate births from 1850 to 2149 only.",

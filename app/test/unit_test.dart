@@ -99,4 +99,13 @@ void main() {
       expect(back['birth_time'], '19:05');
     }
   });
+
+  test('years outside 1850-2149 get the range message', () {
+    for (final year in ['1700', '1849', '2150', '१८४९']) {
+      expect(yearOutOfRange(year), isTrue, reason: year);
+    }
+    for (final year in ['1850', '1912', '2026', '2149', '19', '']) {
+      expect(yearOutOfRange(year), isFalse, reason: year);
+    }
+  });
 }

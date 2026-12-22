@@ -2,6 +2,12 @@ import 'names.dart';
 
 /// Pure functions behind the four-step form, so they can be unit tested.
 
+/// True when a four-digit year is outside the years the engine can calculate.
+bool yearOutOfRange(String year) {
+  final y = int.tryParse(westernDigits(year.trim()));
+  return year.trim().length == 4 && y != null && (y < 1850 || y > 2149);
+}
+
 /// Returns YYYY-MM-DD, or null when the typed day-month-year is not a real past date from 1850 on.
 String? parseDate(String day, String month, String year, {DateTime? today}) {
   final d = int.tryParse(westernDigits(day.trim()));

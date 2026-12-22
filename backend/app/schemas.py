@@ -29,7 +29,8 @@ class BirthData(BaseModel):
     @field_validator("birth_date")
     @classmethod
     def not_in_future(cls, value: date) -> date:
-        if value > date.today():
+        # years outside the ephemeris range pass here, so the engine answers with its translatable code
+        if date.today() < value and value.year <= 2149:
             raise ValueError("birth date is in the future")
         return value
 

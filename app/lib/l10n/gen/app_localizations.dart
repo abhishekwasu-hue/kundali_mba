@@ -784,7 +784,7 @@ abstract class AppLocalizations {
   /// No description provided for @badDate.
   ///
   /// In en, this message translates to:
-  /// **'Enter a real date (day/month/year), 1850 or later.'**
+  /// **'Enter a real date (day/month/year), not after today.'**
   String get badDate;
 
   /// No description provided for @badTime.

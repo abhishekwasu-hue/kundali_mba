@@ -7,6 +7,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
+from backend import i18n
 from backend.app import worker
 from backend.app.config import get_settings
 from backend.app.routes import router
@@ -34,7 +35,7 @@ def create_app() -> FastAPI:
             thread.join(timeout=5)
 
     app = FastAPI(
-        title=settings.app_name,
+        title=i18n.t("appName", "en"),
         lifespan=lifespan,
         docs_url=None if settings.production else "/api/docs",
         redoc_url=None,

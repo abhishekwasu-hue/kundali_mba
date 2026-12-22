@@ -13,9 +13,12 @@ CITIES = {
     "guwahati": (26.1445, 91.7362), "london": (51.5074, -0.1278), "new_york": (40.7128, -74.0060),
     "sydney": (-33.8688, 151.2093), "singapore": (1.3521, 103.8198), "nairobi": (-1.2921, 36.8219),
 }  # fmt: skip
-IST, WAR, BOMBAY, CALCUTTA = 330, 390, 291, 353 + 1 / 3
+IST, WAR, BOMBAY, CALCUTTA, MADRAS = 330, 390, 291, 353 + 1 / 3, 321 + 1 / 6
 
 _ROWS = [
+    # first and last days of the supported range, and 1900 (before IST: Madras Time)
+    ("1850-01-01", "00:30", "pune", MADRAS), ("1900-07-04", "12:00", "chennai", MADRAS),
+    ("2149-12-31", "23:30", "delhi", IST),
     ("1906-02-11", "06:20", "nagpur", IST), ("1908-07-19", "23:45", "pune", IST),
     ("1911-12-12", "12:00", "delhi", IST), ("1915-03-03", "04:10", "chennai", IST),
     ("1919-09-28", "17:35", "jaipur", IST), ("1923-05-06", "09:05", "patna", IST),

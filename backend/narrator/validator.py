@@ -1,7 +1,7 @@
 """Mandatory checks on narrator output (docs/KUNDLI_RULES.md section 11). Returns problems per section id."""
 
 import re
-from datetime import date
+from datetime import date, timedelta
 from functools import cache
 from pathlib import Path
 
@@ -41,14 +41,19 @@ class Facts:
         dates: list[date] = [chart.birth.birth_date, report.as_of]
         self.dasha_pairs: set[tuple[str, str]] = set()
 
+        # very old birth dates run into the second 120-year cycle: allow it only as far as a report looks ahead
+        horizon = report.as_of + timedelta(days=round(10 * 365.25))
+
         def walk(periods, parent=None):
             for p in periods:
+                if p.start > horizon and p.start >= chart.dashas[-1].end:
+                    continue
                 dates.extend((p.start, p.end))
                 if parent:
                     self.dasha_pairs.add((parent, p.lord))
                 walk(p.children, p.lord)
 
-        walk(chart.dashas)
+        walk(chart.timeline)
         for f in report.findings:
             dates += [d for t in f.timing for d in (t.start, t.end)]
         dates += [d for t in report.months + report.phases for d in (t.start, t.end)]

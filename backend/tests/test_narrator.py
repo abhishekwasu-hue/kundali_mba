@@ -1,10 +1,12 @@
 import re
+from datetime import date
 
 import pytest
 
 from backend.narrator.schema import Analysis, Paragraph, Person, Question, Section
 from backend.narrator.template import TemplateNarrator
-from backend.narrator.validator import contains, validate
+from backend.narrator.validator import Facts, contains, validate
+from backend.tests.conftest import make_case
 
 PERSON = Person(
     first_name="Asha", activity="job_government", hours_per_day=11, days_per_week=6,
@@ -76,3 +78,11 @@ def test_no_repeated_sentence_and_no_period_within_one_month(cases, lang):
             for p in section.paragraphs:
                 for start, end in re.findall(r"(\S+ [0-9०-९]{4}) - (\S+ [0-9०-९]{4})", p.text):
                     assert start.strip(":") != end.strip(".।,"), p.text
+
+
+def test_dates_from_the_second_dasha_cycle_are_accepted():
+    chart, transits, report = make_case(("1912-06-04", "08:30", 19.076, 72.8777, "exact"))
+    facts = Facts(chart, transits, report, PERSON)
+    current = chart.running_dasha(date(2030, 1, 1))[1]
+    assert (current.end.month, current.end.year) in facts.month_years
+    assert 2199 not in facts.years

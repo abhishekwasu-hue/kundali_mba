@@ -1,6 +1,6 @@
 # Shadbala: engine vs PyJHora
 
-300 of 448 planet totals differ by more than 2 %. Nothing was forced to match. Causes:
+313 of 469 planet totals differ by more than 2 %. Nothing was forced to match. Causes:
 
 1. **Dig bala:** the oracle returns values above the classical maximum of 60 (the arc is not folded at 180 degrees).
 2. **Paksha bala:** the oracle returns negative values in the waning half; BPHS ch. 27 gives 0..60.
@@ -14,6 +14,14 @@ Sthana and Naisargika bala match exactly; Dig bala matches once the oracle value
 
 | Chart | Planet | Engine | Oracle | Gap | Components (engine/oracle) |
 |---|---|---|---|---|---|
+| 1850-01-01_pune | sun | 243 | 212 | +14.8% | kala 43/12 |
+| 1850-01-01_pune | mars | 447 | 415 | +7.7% | dig 54/66, kala 193/175, cheshta 54/33, drik 2/-3 |
+| 1850-01-01_pune | mercury | 330 | 383 | -13.8% | kala 131/189, cheshta 14/8 |
+| 1850-01-01_pune | saturn | 374 | 341 | +9.8% | kala 117/99, cheshta 29/14 |
+| 1900-07-04_chennai | sun | 565 | 657 | -14.0% | kala 270/362 |
+| 1900-07-04_chennai | mars | 327 | 351 | -7.0% | dig 48/72 |
+| 1900-07-04_chennai | mercury | 450 | 498 | -9.6% | dig 39/81, cheshta 33/38 |
+| 1900-07-04_chennai | venus | 567 | 483 | +17.3% | kala 231/146 |
 | 1906-02-11_nagpur | sun | 338 | 396 | -14.5% | dig 31/89 |
 | 1906-02-11_nagpur | mars | 429 | 516 | -16.9% | dig 17/103 |
 | 1906-02-11_nagpur | jupiter | 430 | 479 | -10.2% | kala 196/197, cheshta 33/86, drik -33/-39 |
@@ -288,6 +296,11 @@ Sthana and Naisargika bala match exactly; Dig bala matches once the oracle value
 | 2025-05-29_chennai | mercury | 546 | 489 | +11.6% | kala 274/214, cheshta 0/5, drik -15/-16 |
 | 2025-05-29_chennai | venus | 356 | 403 | -11.7% | kala 62/125, cheshta 38/23 |
 | 2025-05-29_chennai | saturn | 287 | 462 | -37.8% | dig 9/111, kala 128/126, cheshta 22/98 |
+| 2149-12-31_delhi | moon | 390 | 410 | -4.8% | dig 50/70, kala 125/124 |
+| 2149-12-31_delhi | mars | 296 | 420 | -29.5% | kala -15/109 |
+| 2149-12-31_delhi | jupiter | 437 | 312 | +40.1% | kala 211/87 |
+| 2149-12-31_delhi | venus | 373 | 366 | +2.0% | kala 110/104, cheshta 48/46 |
+| 2149-12-31_delhi | saturn | 376 | 385 | -2.3% | kala 172/169, cheshta 55/66 |
 | border_1955-02-22_london | sun | 501 | 477 | +5.2% | dig 42/78, kala 224/164 |
 | border_1955-02-22_london | mars | 502 | 578 | -13.1% | cheshta 22/98 |
 | border_1955-02-22_london | jupiter | 485 | 511 | -5.2% | cheshta 47/73 |

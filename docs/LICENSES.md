@@ -29,6 +29,7 @@ reading the installed package metadata / LICENSE file; add a row before adding a
 | PyJHora | **AGPL-3.0** | **tests/tools only**, offline oracle |
 | PyQt6 (needed by PyJHora) | **GPL-3.0** | **tests/tools only**, oracle virtualenv |
 | pytest, pytest-cov, pytest-asyncio, ruff | MIT / Apache-2.0 | development |
+| pypdf | BSD-3-Clause | development |
 
 The oracle outputs stored in `tests/golden/*.json` are numbers computed by those programs; no AGPL code is stored.
 `engine/tools/check_agpl.py` fails CI when `swisseph` or `jhora` is imported outside `tests/` and `tools/`.

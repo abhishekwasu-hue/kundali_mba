@@ -7,7 +7,7 @@ import pytest
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "tests/golden"))
 
-from compare import chart_for, differences  # noqa: E402
+from compare import chart_for, differences, shadbala_total_differences  # noqa: E402
 
 from engine.constants import SEVEN  # noqa: E402
 from engine.ephemeris import get_ephemeris  # noqa: E402
@@ -33,6 +33,22 @@ def test_shadbala_is_within_classical_bounds(path):
         assert 0 <= s.dig <= 60 and 0 <= s.cheshta <= 60 and 0 <= s.parts["paksha"] <= 120
         assert s.total == pytest.approx(s.sthana + s.dig + s.kala + s.cheshta + s.naisargika + s.drik)
         assert 2 < s.rupas < 15
+
+
+@pytest.mark.parametrize("path", MANUAL, ids=lambda p: p.stem)  # skipped while the folder has no charts
+def test_hand_verified_shadbala_totals_are_within_2_percent(path):
+    data = json.loads(path.read_text(encoding="utf-8"))
+    assert shadbala_total_differences(data) == []
+
+
+def test_the_shadbala_total_check_catches_a_difference_above_2_percent():
+    data = json.loads(ORACLE[0].read_text())
+    chart = chart_for(data)
+    near = {p: chart.shadbala[p].total * 1.019 for p in SEVEN}
+    assert shadbala_total_differences({"input": data["input"], "expected": {"shadbala_total": near}}) == []
+    far = {**near, "mars": chart.shadbala["mars"].total * 1.03}
+    found = shadbala_total_differences({"input": data["input"], "expected": {"shadbala_total": far}})
+    assert len(found) == 1 and "mars" in found[0]
 
 
 def _gap(a, b):

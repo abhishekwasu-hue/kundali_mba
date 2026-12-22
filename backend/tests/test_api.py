@@ -6,6 +6,7 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import insert, select
 
+from backend import i18n
 from backend.app import config, db, gazetteer, routes, security, service
 from backend.app.main import create_app
 from backend.app.pdf import pdf_filename, render_html
@@ -175,3 +176,16 @@ def test_download_key_is_limited_to_one_kundli():
     assert not security.check_download_key(key, "abd")
     assert not security.check_download_key(security.make_download_key("abc", -1), "abc")
     assert not security.check_download_key("junk", "abc")
+
+
+@pytest.mark.parametrize("day", ["1700-01-01", "1849-12-31", "2150-01-01", "2300-05-05"])
+def test_dates_outside_the_range_get_the_translatable_code(client, day):
+    birth = {**BODY["birth"], "birth_date": day}
+    me = guest(client)
+    for reply in (
+        client.post("/api/v1/charts/preview", json={"birth": birth}),
+        client.post("/api/v1/kundli", json={**BODY, "birth": birth}, headers=me),
+    ):
+        assert (reply.status_code, reply.json()["detail"]) == (422, "date_out_of_range")
+    for lang in ("mr", "hi", "en"):
+        assert i18n.t("date_out_of_range", lang) != "date_out_of_range"

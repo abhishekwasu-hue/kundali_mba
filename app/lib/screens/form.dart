@@ -270,7 +270,8 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           ),
         ],
       ),
-      if (date == null && (dateTyped || _showErrors)) _warning(l.badDate),
+      if (date == null && (dateTyped || _showErrors))
+        _warning(yearOutOfRange('${d['year']}') ? l.date_out_of_range : l.badDate),
       _gap(l.timeAccuracy),
       _choice<String>(
         ['exact', 'approximate_15min', 'unknown'],

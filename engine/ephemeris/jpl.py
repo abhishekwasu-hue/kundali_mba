@@ -16,7 +16,9 @@ from engine.ephemeris.ayanamsa import ayanamsa_value, ecliptic_matrix, longitude
 from engine.ephemeris.base import BodyPosition, Ephemeris, EphemerisRangeError
 
 FILE = "de440s.bsp"
-FIRST_JD, LAST_JD = 2396758.5 + 5, 2506352.5 - 40  # 1850-01-01 to 2149-12-13, clear of the file's edges
+# The file covers 1849-12-26 to 2150-01-22. The margin leaves room for the sunrise search and light time; births are
+# limited to 1850-2149 in engine/chart.py.
+FIRST_JD, LAST_JD = 2396752.5 + 1.5, 2506352.5 - 2
 TARGETS = {
     "sun": "sun", "moon": "moon", "mercury": "mercury", "venus": "venus", "mars": "mars barycenter",
     "jupiter": "jupiter barycenter", "saturn": "saturn barycenter",

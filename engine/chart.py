@@ -3,7 +3,7 @@
 from engine.ashtakavarga import bhinnashtakavarga, sarvashtakavarga
 from engine.constants import PLANETS, SEVEN, SIGN_LORDS
 from engine.dashas import vimshottari
-from engine.ephemeris import get_ephemeris
+from engine.ephemeris import EphemerisRangeError, get_ephemeris
 from engine.houses import sripati, whole_sign_houses
 from engine.jaimini import jaimini
 from engine.models import BirthInput, Chart, EngineSettings, Lagna, Planet
@@ -27,7 +27,12 @@ def _lagna(longitude: float, unknown: bool) -> Lagna:
     return Lagna(**data, near_border=border is not None and not unknown, border_sign=border)
 
 
+FIRST_YEAR, LAST_YEAR = 1850, 2149
+
+
 def compute_chart(birth: BirthInput, settings: EngineSettings | None = None) -> Chart:
+    if not FIRST_YEAR <= birth.birth_date.year <= LAST_YEAR:
+        raise EphemerisRangeError(f"supported birth years are {FIRST_YEAR} to {LAST_YEAR}")
     settings = settings or EngineSettings()
     resolved = resolve_time(birth)
     jd, lat, lon = resolved.jd_ut, birth.latitude, birth.longitude

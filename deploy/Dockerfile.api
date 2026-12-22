@@ -11,7 +11,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
 COPY engine engine
 COPY backend backend
 COPY alembic.ini .
-COPY docs/language/glossary.json docs/language/glossary.json
+# the Claude narrator sends the rulebook and the style guide of the language with every request
+COPY docs/KUNDLI_RULES.md docs/KUNDLI_RULES.md
+COPY docs/language docs/language
 # NASA JPL DE440s, checked against its SHA-256
 RUN python engine/tools/download_ephe.py
 

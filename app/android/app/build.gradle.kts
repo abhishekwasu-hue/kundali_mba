@@ -4,6 +4,9 @@ plugins {
     id("dev.flutter.flutter-gradle-plugin")
 }
 
+// The public app ID comes from app/identity.json. The namespace is only the Kotlin code package.
+val identity = groovy.json.JsonSlurper().parse(file("../../identity.json")) as Map<*, *>
+
 android {
     namespace = "com.kundliapp.kundli"
     compileSdk = flutter.compileSdkVersion
@@ -15,8 +18,8 @@ android {
     }
 
     defaultConfig {
-        // Change before the first Play Store upload if the owner wants another ID (docs/OPEN_QUESTIONS.md)
-        applicationId = "com.kundliapp.kundli"
+        // Placeholder until the owner decides, before the first Play Store upload (docs/OPEN_QUESTIONS.md)
+        applicationId = identity["application_id"] as String
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion

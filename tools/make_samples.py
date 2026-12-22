@@ -43,11 +43,8 @@ PROFILES = [
 ]
 
 
-def main() -> int:
-    check = "--check" in sys.argv
-    out = ROOT / "docs" / "samples"
-    out.mkdir(parents=True, exist_ok=True)
-    failures = 0
+def sample_cases():
+    """The 9 samples, one at a time: (lang, number, request, chart, transits, report, analysis, problems)."""
     for lang, names in NAMES.items():
         for i, ((day, at, city), name) in enumerate(zip(CHARTS, names, strict=True)):
             latitude, longitude = CITIES[city]
@@ -62,16 +59,25 @@ def main() -> int:
             person = person_of(data)
             analysis = TemplateNarrator().narrate(chart, report, person, lang)
             problems = validate(analysis, lang, chart, transits, report, person)
-            failures += bool(problems)
-            print(f"{lang} {i + 1}: {problems or 'OK'}")
-            if check:
-                continue
-            document = {
-                "name": name, "birth": data.birth.model_dump(mode="json"),
-                "sections": analysis.model_dump()["sections"], "part1": build_part1(chart, transits, report, lang),
-            }  # fmt: skip
-            theme = "dark" if i == 2 else "light"
-            (out / f"sample_{lang}_{i + 1}_{theme}.pdf").write_bytes(render_pdf(document, lang, theme))
+            yield lang, i + 1, data, chart, transits, report, analysis, problems
+
+
+def main() -> int:
+    check = "--check" in sys.argv
+    out = ROOT / "docs" / "samples"
+    out.mkdir(parents=True, exist_ok=True)
+    failures = 0
+    for lang, number, data, chart, transits, report, analysis, problems in sample_cases():
+        failures += bool(problems)
+        print(f"{lang} {number}: {problems or 'OK'}")
+        if check:
+            continue
+        document = {
+            "name": data.name, "birth": data.birth.model_dump(mode="json"),
+            "sections": analysis.model_dump()["sections"], "part1": build_part1(chart, transits, report, lang),
+        }  # fmt: skip
+        theme = "dark" if number == 3 else "light"
+        (out / f"sample_{lang}_{number}_{theme}.pdf").write_bytes(render_pdf(document, lang, theme))
     return 1 if failures else 0
 
 
