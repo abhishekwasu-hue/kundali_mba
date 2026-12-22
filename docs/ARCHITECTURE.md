@@ -36,7 +36,7 @@ Part 1 never waits for the LLM. If the LLM fails, Part 1 is shown and the job is
 | Choice | Reason |
 |---|---|
 | Separate `engine/` package | Testable against an oracle without a server; no astrology logic can leak into web code. |
-| Ephemeris adapter (`engine/ephemeris/base.py`) | The Swiss Ephemeris binding is dual-licensed (AGPL or commercial). One class can be replaced without touching other code. |
+| Ephemeris adapter (`engine/ephemeris/base.py`) | Production uses Skyfield (MIT) + DE440s (public domain). Swiss Ephemeris is AGPL and appears only in offline test oracles (`docs/LICENSES.md`). |
 | PyJHora only as an offline oracle | It is AGPL. It runs in its own virtualenv to write JSON into `tests/golden/`; `engine/tools/check_agpl.py` fails CI if `jhora` is imported outside `tests/`. |
 | Findings layer between engine and LLM | The LLM receives facts, never raw positions to interpret, so it cannot invent astrology. |
 | Postgres as queue | `SELECT ... FOR UPDATE SKIP LOCKED` is enough for one VPS; no extra service. |

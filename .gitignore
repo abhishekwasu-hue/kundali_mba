@@ -5,7 +5,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 .coverage
-engine/ephe/*.se1
+engine/ephe/*.bsp
+engine/ephe/*.part
+*.se1
 backend/data/
 *.jks
 *.keystore

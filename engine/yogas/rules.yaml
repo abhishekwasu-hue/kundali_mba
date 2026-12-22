@@ -1,0 +1,75 @@
+# Yoga rules. Each entry: id, name_key (names in Marathi, Hindi and English come from docs/language/glossary.json,
+# group "yogas"), source, kind (which evaluator in evaluate.py reads it) and the numbers that evaluator needs.
+# Houses are counted in whole signs, 1 = the reference sign itself.
+
+- id: raja_kendra_trikona
+  name_key: raja_kendra_trikona
+  source: "BPHS ch. 34 and 39"
+  kind: lord_link          # a lord from group a joined with a lord from group b
+  a: [1, 4, 7, 10]
+  b: [1, 5, 9]
+  exclude_pairs: [[1, 1]]
+
+- id: dhana
+  name_key: dhana
+  source: "BPHS ch. 41"
+  kind: lord_link
+  a: [2, 11]
+  b: [1, 2, 5, 9, 11]
+  exclude_pairs: []
+
+- {id: ruchaka, name_key: ruchaka, source: "BPHS ch. 75", kind: mahapurusha, planet: mars, kendra: [1, 4, 7, 10]}
+- {id: bhadra, name_key: bhadra, source: "BPHS ch. 75", kind: mahapurusha, planet: mercury, kendra: [1, 4, 7, 10]}
+- {id: hamsa, name_key: hamsa, source: "BPHS ch. 75", kind: mahapurusha, planet: jupiter, kendra: [1, 4, 7, 10]}
+- {id: malavya, name_key: malavya, source: "BPHS ch. 75", kind: mahapurusha, planet: venus, kendra: [1, 4, 7, 10]}
+- {id: shasha, name_key: shasha, source: "BPHS ch. 75", kind: mahapurusha, planet: saturn, kendra: [1, 4, 7, 10]}
+
+- id: gajakesari
+  name_key: gajakesari
+  source: "BPHS ch. 36 v. 3-4"
+  kind: kendra_from
+  planet: jupiter
+  reference: moon
+  houses: [1, 4, 7, 10]
+  # BPHS asks that Jupiter is not debilitated, combust or in an enemy's sign.
+  cancelled_by: [debilitated, combust, enemy]
+
+- id: budha_aditya
+  name_key: budha_aditya
+  source: "Saravali ch. 15"
+  kind: conjunction
+  planets: [sun, mercury]
+  cancelled_by: [combust]
+
+- id: chandra_mangala
+  name_key: chandra_mangala
+  source: "Saravali ch. 15"
+  kind: conjunction
+  planets: [moon, mars]
+  cancelled_by: []
+
+- id: neecha_bhanga
+  name_key: neecha_bhanga
+  source: "Phaladeepika ch. 7 v. 26-30"
+  kind: neecha_bhanga
+  kendra: [1, 4, 7, 10]
+
+- id: vipareeta_raja
+  name_key: vipareeta_raja
+  source: "Phaladeepika ch. 6 v. 57-69"
+  kind: dusthana_lords
+  houses: [6, 8, 12]
+
+- id: parivartana
+  name_key: parivartana
+  source: "Phaladeepika ch. 6 v. 32"
+  kind: exchange
+  dainya: [6, 8, 12]
+  khala: [3]
+
+- id: kemadruma
+  name_key: kemadruma
+  source: "BPHS ch. 37 v. 11-13"
+  kind: kemadruma
+  flank: [2, 12]
+  kendra: [1, 4, 7, 10]

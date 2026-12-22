@@ -1,0 +1,19 @@
+# Development and test tools. Nothing here may be installed in the production image.
+pytest
+pytest-asyncio
+pytest-cov
+ruff
+
+# Offline test oracles ONLY (AGPL-3.0). Used by tests/golden/generate_*.py, in their own virtualenv.
+pyswisseph==2.10.3.2
+PyJHora==5.0.8.5
+# PyJHora's undeclared needs
+pytz
+geopy
+geocoder
+numpy
+python-dateutil
+requests
+timezonefinder
+PyQt6
+img2pdf
