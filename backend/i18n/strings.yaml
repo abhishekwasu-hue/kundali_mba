@@ -741,3 +741,4 @@ payoutStatus_reversed: ["परत घेतले", "वापस लिया"
 statementMonth: ["महिन्याचे विवरण", "महीने का विवरण", "Monthly statement"]
 tdsTcs: ["TDS {tds} · TCS {tcs}", "TDS {tds} · TCS {tcs}", "TDS {tds} · TCS {tcs}"]
 noConsults: ["अजून एकही सल्ला सत्र नाही.", "अभी कोई परामर्श सत्र नहीं।", "No consultations yet."]
+disputeWindowOpen: ["काही सत्रांची तक्रार नोंदवण्याची मुदत अजून संपलेली नाही.", "कुछ सत्रों पर शिकायत दर्ज करने की अवधि अभी पूरी नहीं हुई है।", "Some sessions can still be disputed. Try again after that period ends."]

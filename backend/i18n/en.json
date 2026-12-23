@@ -737,5 +737,6 @@
  "payoutStatus_reversed": "Reversed",
  "statementMonth": "Monthly statement",
  "tdsTcs": "TDS {tds} · TCS {tcs}",
- "noConsults": "No consultations yet."
+ "noConsults": "No consultations yet.",
+ "disputeWindowOpen": "Some sessions can still be disputed. Try again after that period ends."
 }

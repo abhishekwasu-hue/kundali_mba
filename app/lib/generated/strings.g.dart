@@ -707,5 +707,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'payoutStatus_reversed' => l.payoutStatus_reversed,
       'statementMonth' => l.statementMonth,
       'noConsults' => l.noConsults,
+      'disputeWindowOpen' => l.disputeWindowOpen,
       _ => l.somethingWrong,
     };

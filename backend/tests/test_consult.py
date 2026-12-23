@@ -830,6 +830,8 @@ def test_payout_failures(pair, monkeypatch):
         s.commit()
         assert "payoutStuck" in [code for code, _ in earnings.problems(s)]
     fail(gateway.Rejected("400"))
+    later = db.now() + timedelta(minutes=6)
+    monkeypatch.setattr(earnings, "now", lambda: later)
     assert payout_action(client, admin, first, "release")["status"] == "failed"
     books_agree()
     monkeypatch.undo()
@@ -1192,7 +1194,7 @@ def test_concurrent_requests_accepts_and_ends(pair):
     texts = together(6, lambda i: client.post(f"{API}/sessions/{one}/messages",
                                               json={"client_id": f"m{i % 3}", "text": "hi"}, headers=user))  # fmt: skip
     assert sorted({r.json()["seq"] for r in texts}) == [1, 2, 3]
-    clock.pass_(30)
+    clock.pass_(15)
     together(6, lambda i: client.post(f"{API}/sessions/{one}/end", headers=(user, astro)[i % 2]))
     assert balance(client, user) == 49000 and count(c.Earning) == 1
     books_agree()
@@ -1282,12 +1284,12 @@ def test_messages_count_as_life_and_are_never_given_free(pair):
     client, user, astro, astro_id, clock, admin = pair
     one = start(client, user, astro, astro_id)
     for n in range(6):  # neither side pings; both only write
-        beat(30, clock, step=10)
+        beat(20, clock, step=10)
         say(client, user, one, f"u{n}")
         say(client, astro, one, f"a{n}")
     assert detail(client, user, one)["state"] == "active"
     ended = act(client, user, one, "end")
-    assert ended["billed_seconds"] == 180
+    assert ended["billed_seconds"] == 120
 
 
 @pytest.mark.parametrize("noticed_by", ["clock", "alone", "frame"])
@@ -1377,6 +1379,12 @@ def test_a_lost_answer_is_looked_up_before_any_retry(pair, monkeypatch):
 
     monkeypatch.setattr(gateway.Razorpay, "transfer", lost)
     assert payout_action(client, admin, first, "release")["status"] == "processing"
+
+    monkeypatch.setattr(gateway.Razorpay, "find_transfer", lambda *a: pytest.fail("looked up too soon"))
+    monkeypatch.setattr(gateway.Razorpay, "transfer", lambda *a: pytest.fail("sent too soon"))
+    assert payout_action(client, admin, first, "release")["status"] == "processing"
+    later = db.now() + timedelta(minutes=6)
+    monkeypatch.setattr(earnings, "now", lambda: later)
 
     def rejected(*a):
         raise gateway.Rejected("400")
@@ -1484,7 +1492,9 @@ def test_finance_settles_or_holds_so_that_an_astrologer_can_leave(pair, monkeypa
         row = s.get(c.Astrologer, astro_id)
         row.kyc_status, row.status = "verified", "suspended"
         s.commit()
-    final = settle_("pay")  # below the minimum, inside the window, suspended: finance closes the account
+    assert settle_("pay", expect=409)["detail"] == "disputeWindowOpen"
+    clock.pass_(4 * 86400)
+    final = settle_("pay")  # below the minimum, suspended: finance closes the account
     assert payout_action(client, admin, final["id"], "release")["status"] == "paid"
     books_agree()
     with db.session() as s:
@@ -1574,6 +1584,9 @@ def test_old_flags_alert_and_old_questions_are_cleared(pair):
         retention.purge(s, clock() + timedelta(days=1))
         assert s.scalar(select(c.ConsultSession.questions_enc)) is not None
         retention.purge(s, clock() + timedelta(days=91))
+        assert s.scalar(select(c.ReportFlag.text_enc)) is not None  # still open
+        retention.purge(s, clock() + timedelta(days=181))
+        assert s.scalar(select(c.ReportFlag.text_enc)) is None
     assert get_session(one).questions_enc is None
 
 
@@ -1657,3 +1670,43 @@ def test_after_an_outage_end_and_disconnect_bill_to_the_last_heartbeat(pair, who
     else:
         presence(one, "user", False)
     assert get_session(one).active_ms == 30_000
+
+
+@pytest.mark.parametrize("closer", ["user", "astrologer"])
+def test_closing_after_a_silence_counts_it(pair, closer):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    for n in range(3):
+        presence(one, "user")
+        presence(one, "astrologer")
+        clock.pass_(40.5)  # nothing heard, and the clock did not look
+        with db.session() as s:
+            s.execute(update(c.ConsultSession).values(heartbeat_at=clock()))
+            s.commit()
+        presence(one, closer, False)
+        assert detail(client, user, one)["state"] == ("paused" if n < 2 else "ended")
+    assert get_session(one).end_reason == "graceExpired" and get_session(one).cost_paise == 0
+    books_agree()
+
+
+@pytest.mark.parametrize("ender", ["user", "astrologer", "block"])
+@pytest.mark.parametrize(("quiet", "billed_ms"), [(19, 49_000), (22, 30_000)])
+def test_ending_bills_a_quiet_other_side_to_its_last_sign(pair, ender, quiet, billed_ms):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    beat(30, clock, step=10, pings=both(one))
+    mine = "astrologer" if ender == "astrologer" else "user"
+    beat(quiet, clock, step=1, pings=[(one, mine)])
+    if ender == "block":
+        ok(client.post(f"{API}/blocks", json={"session_id": one}, headers=user), 201)
+    else:
+        act(client, astro if ender == "astrologer" else user, one, "end")
+    assert get_session(one).active_ms == billed_ms
+
+
+@pytest.mark.parametrize("text", [
+    "call ９８７６５４３２１０",  # full-width digits
+    "call 98765\u200b43210", "mail a\u00ad@b.com", "w\u2060ww.example.com", "ｗｗｗ.example.com",
+])  # fmt: skip
+def test_invisible_and_compatibility_characters_hide_nothing(text):
+    assert moderation.flags(text)

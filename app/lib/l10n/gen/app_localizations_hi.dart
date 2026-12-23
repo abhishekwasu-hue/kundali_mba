@@ -1783,6 +1783,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get summaryTemplateFollowUp => 'अगली मुलाकात तक यह करके देखें और क्या बदला, लिखें: …';
 
   @override
+  String get nothingToSettle => 'देने के लिए कोई राशि बाकी नहीं है।';
+
+  @override
   String get consultTitle => 'ज्योतिषी से बात करें';
 
   @override
@@ -2302,4 +2305,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get noConsults => 'अभी कोई परामर्श सत्र नहीं।';
+
+  @override
+  String get disputeWindowOpen => 'कुछ सत्रों पर शिकायत दर्ज करने की अवधि अभी पूरी नहीं हुई है।';
 }

@@ -7,7 +7,9 @@ billing_unit: minute         # minute (per started minute) or second; stored on 
 low_balance_seconds: 120
 grace_seconds: 120           # a disconnected side may come back within this time; nothing is billed meanwhile
 stale_seconds: 30            # no server heartbeat for this long: the session ends at its last heartbeat
-presence_seconds: 40         # no sign of a side for this long: it is treated as disconnected
+presence_seconds: 25         # no sign of a side for this long: it is treated as disconnected
+end_silence_seconds: 20      # when one side ends and the other was quiet longer than this, bill to its last sign
+payout_retry_seconds: 300    # a payout still processing is not looked up or sent again before this
 max_silent_pauses: 2         # a session survives this many silences of a side; the next one ends it
 flag_max_age_days: 14        # an open moderation flag older than this raises a daily alert
 rates_paise_per_minute:

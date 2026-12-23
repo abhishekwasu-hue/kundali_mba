@@ -737,5 +737,6 @@
  "payoutStatus_reversed": "परत घेतले",
  "statementMonth": "महिन्याचे विवरण",
  "tdsTcs": "TDS {tds} · TCS {tcs}",
- "noConsults": "अजून एकही सल्ला सत्र नाही."
+ "noConsults": "अजून एकही सल्ला सत्र नाही.",
+ "disputeWindowOpen": "काही सत्रांची तक्रार नोंदवण्याची मुदत अजून संपलेली नाही."
 }

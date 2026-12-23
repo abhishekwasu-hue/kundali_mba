@@ -215,6 +215,11 @@ def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datet
         setattr(s, f"{side}_seen_at", at)
         _start_if_both(db, s, at)
     else:
+        # a connection closed after a silence is that silence: counted before the side is marked absent
+        if s.state == "active" and not _server_away(s, cfg, at) and _stale_side(s, cfg, at):
+            _silence(db, s, cfg, at)
+            if s.state not in OPEN_STATES:
+                return s
         until = billable_until(s, cfg, at) if s.state == "active" else at
         setattr(s, f"{side}_present", False)
         if s.state == "active":
@@ -258,8 +263,9 @@ def _release(db: Session, s: ConsultSession, amount: int) -> None:
             amount -= part
 
 
-def end(db: Session, s: ConsultSession, reason: str, at: datetime) -> ConsultSession:
-    """Stop the clock, charge the billed time, release the rest. A session that is over is left as it is."""
+def end(db: Session, s: ConsultSession, reason: str, at: datetime, by: str | None = None) -> ConsultSession:
+    """Stop the clock, charge the billed time, release the rest. A session that is over is left as it is. When one
+    side ends it (`by`) and the other has said nothing for `end_silence_seconds`, it is billed to that last sign."""
     if s.state in FINISHED:
         return s
     if s.state == "requested":
@@ -267,7 +273,14 @@ def end(db: Session, s: ConsultSession, reason: str, at: datetime) -> ConsultSes
         return s
     elapsed = s.active_ms
     if s.state == "active":
-        elapsed = elapsed_ms(s, billable_until(s, consult(db), at))
+        cfg = consult(db)
+        until = billable_until(s, cfg, at)
+        if by:
+            other = SIDES[1 - SIDES.index(by)]
+            seen = getattr(s, f"{other}_seen_at")
+            if at - seen > timedelta(seconds=cfg["end_silence_seconds"]):
+                until = min(until, seen)
+        elapsed = elapsed_ms(s, until)
         elapsed = min(elapsed, _extend(db, s, elapsed))
     s.active_ms, s.active_since, s.paused_at = elapsed, None, None
     s.billed_seconds, s.cost_paise = cost_of(s.rate_paise, s.billing_unit, elapsed)

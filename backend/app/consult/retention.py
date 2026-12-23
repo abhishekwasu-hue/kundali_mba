@@ -2,7 +2,7 @@
 
 from datetime import datetime, timedelta
 
-from sqlalchemy import delete, func, select, update
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.orm import Session
 
 from backend.app.consult.config import consult
@@ -23,8 +23,10 @@ def purge(db: Session, at: datetime) -> None:
         db.execute(delete(model).where(model.delete_after < at, model.session_id.not_in(disputed)))
     old = at - timedelta(days=consult(db)["retention_days"])
     db.execute(update(Dispute).where(Dispute.resolved_at < old).values(reason_enc=None))
-    db.execute(update(ReportFlag).where(ReportFlag.created_at < old, ReportFlag.status != "open")
-               .values(text_enc=None))  # fmt: skip
+    # a flag nobody decided keeps its text twice as long, not for ever
+    older = old - timedelta(days=consult(db)["retention_days"])
+    closed = (ReportFlag.status != "open") & (ReportFlag.created_at < old)
+    db.execute(update(ReportFlag).where(or_(closed, ReportFlag.created_at < older)).values(text_enc=None))
     over = func.coalesce(ConsultSession.ended_at, ConsultSession.created_at) < old
     db.execute(update(ConsultSession).where(over, ConsultSession.state.not_in((*OPEN_STATES, "disputed")))
                .values(questions_enc=None))  # fmt: skip

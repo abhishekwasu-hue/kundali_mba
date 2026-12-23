@@ -1785,6 +1785,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryTemplateFollowUp => 'Before we meet again, try this and note what changes: …';
 
   @override
+  String get nothingToSettle => 'There is nothing left to settle.';
+
+  @override
   String get consultTitle => 'Talk to an astrologer';
 
   @override
@@ -2304,4 +2307,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get noConsults => 'No consultations yet.';
+
+  @override
+  String get disputeWindowOpen => 'Some sessions can still be disputed. Try again after that period ends.';
 }

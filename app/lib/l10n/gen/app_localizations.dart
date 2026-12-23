@@ -3522,6 +3522,12 @@ abstract class AppLocalizations {
   /// **'Before we meet again, try this and note what changes: …'**
   String get summaryTemplateFollowUp;
 
+  /// No description provided for @nothingToSettle.
+  ///
+  /// In en, this message translates to:
+  /// **'There is nothing left to settle.'**
+  String get nothingToSettle;
+
   /// No description provided for @consultTitle.
   ///
   /// In en, this message translates to:
@@ -4517,6 +4523,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No consultations yet.'**
   String get noConsults;
+
+  /// No description provided for @disputeWindowOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Some sessions can still be disputed. Try again after that period ends.'**
+  String get disputeWindowOpen;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
