@@ -5,7 +5,7 @@
 Needs: an Ubuntu or Debian VPS (2 vCPU, 8 GB, 100 GB), a domain whose A record points to it, SMTP details for sign-in
 codes, and an Anthropic API key (without one the report is written from the interpretation library).
 
-    git clone https://github.com/abhishekwasu-hue/Nse_Option_Chain.git kundli
+    git clone https://github.com/abhishekwasu-hue/kundali_mba.git kundli
     cd kundli
     sudo bash deploy/setup_vps.sh
 
