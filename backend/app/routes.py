@@ -8,10 +8,10 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from backend import i18n
-from backend.app import accounts, gazetteer, service
+from backend.app import accounts, gazetteer, notices, otp, service
 from backend.app import privacy as account_data
 from backend.app.config import get_settings
-from backend.app.db import Job, Kundli, OtpCode, ReportCost, User, now
+from backend.app.db import Job, Kundli, ReportCost, User, now
 from backend.app.deps import DB, Me, Recent, current_user, issue_token, require, throttle
 from backend.app.flags import flags
 from backend.app.mail import get_sender
@@ -26,7 +26,6 @@ from backend.app.security import (
     limiter,
     make_download_key,
     new_id,
-    new_otp,
 )
 from backend.app.signin import sign_in
 from backend.narrator.schema import Lang
@@ -37,7 +36,6 @@ from engine.panchang import panchang
 from engine.timezones import TimeZoneError, jd_to_datetime, resolve_time
 
 router = APIRouter(prefix="/api/v1")
-OTP_MINUTES, OTP_ATTEMPTS = 10, 5
 
 
 def engine_call(function, *args):
@@ -132,11 +130,7 @@ def otp_request(request: Request, db: DB, body: OtpRequest):
         sender = get_sender()
     except RuntimeError as error:  # no SMTP relay configured outside development
         raise HTTPException(503, "somethingWrong") from error
-    code, digest = new_otp(), keyed_hash("email:" + address)
-    db.merge(OtpCode(email_hash=digest, code_hash=keyed_hash("otp:" + code),
-                     expires_at=now() + timedelta(minutes=OTP_MINUTES), attempts=0))  # fmt: skip
-    db.commit()
-    sender.send(address, code)
+    sender.send(address, otp.issue(db, keyed_hash("email:" + address)))
     return {"sent": True}
 
 
@@ -145,15 +139,8 @@ def otp_verify(request: Request, db: DB, body: EmailVerify, authorization: str =
     throttle(request, "otp-verify", 30)
     address = body.email.strip().lower()
     digest = keyed_hash("email:" + address)
-    row = db.get(OtpCode, digest)
-    if row is None or row.expires_at < now() or row.attempts >= OTP_ATTEMPTS:
-        raise HTTPException(400, "badCode")
-    if row.code_hash != keyed_hash("otp:" + body.code):
-        row.attempts += 1
-        db.commit()
-        raise HTTPException(400, "badCode")
-    db.delete(row)
-    return sign_in(db, authorization, "email_hash", digest, encrypted=encrypt(address), link=body.link)
+    otp.redeem(db, digest, body.code)
+    return sign_in(db, authorization, "email_hash", digest, encrypted=encrypt(address), link=body.link, proven=True)
 
 
 @router.delete("/me/data")
@@ -190,6 +177,7 @@ def create_kundli(request: Request, db: DB, me: Me, body: KundliRequest):
     ):
         raise HTTPException(422, "reportDateRange")
     throttle(request, "kundli", get_settings().generate_limit_per_hour)
+    notices.record_kundli(db, me, body)  # committed together with the kundli
     kundli = engine_call(service.create_kundli, db, me, body)
     return {"id": kundli.id, "status": kundli.status}
 

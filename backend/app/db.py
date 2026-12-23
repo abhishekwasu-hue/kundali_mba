@@ -35,6 +35,9 @@ class User(Base):
     age_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
     delete_after: Mapped[datetime | None] = mapped_column(DateTime, index=True, info=PERSONAL)
     token_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # true once the address was proven by our own email code; a provider's claim is not enough for admin
+    email_proven: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    last_seen_at: Mapped[datetime | None] = mapped_column(DateTime, default=now, index=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
 
     @property
@@ -44,8 +47,10 @@ class User(Base):
 
 class OtpCode(Base):
     __tablename__ = "otp_codes"
-    email_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
-    code_hash: Mapped[str] = mapped_column(String(64))
+    """One row per code sent, so that an earlier unexpired code still works."""
+
+    email_hash: Mapped[str] = mapped_column(String(64), primary_key=True)  # keyed hash of the address or number
+    code_hash: Mapped[str] = mapped_column(String(64), primary_key=True)
     expires_at: Mapped[datetime] = mapped_column(DateTime)
     attempts: Mapped[int] = mapped_column(Integer, default=0)
 
@@ -90,6 +95,7 @@ class Consent(Base):
     version: Mapped[str] = mapped_column(String(32), info=PERSONAL)
     given_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
     withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    account_deleted_at: Mapped[datetime | None] = mapped_column(DateTime)
 
 
 class Export(Base):

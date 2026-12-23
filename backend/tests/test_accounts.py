@@ -4,6 +4,8 @@ import base64
 import io
 import json
 import logging
+import os
+import threading
 import time
 import zipfile
 from datetime import timedelta
@@ -19,7 +21,7 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, select
 
-from backend.app import accounts, config, db, deps, notify, privacy, security, service
+from backend.app import accounts, config, db, deps, notices, notify, privacy, routes, security, service, worker
 from backend.app.main import create_app
 from backend.tools import gen_openapi
 
@@ -69,6 +71,15 @@ def guest(client) -> dict:
     return auth(client.post("/api/v1/auth/guest").json()["token"])
 
 
+def consent(client, headers, purpose="storage") -> None:
+    reply = client.post("/api/v1/me/consents", json={"purpose": purpose, "version": "1"}, headers=headers)
+    assert reply.status_code == 201
+
+
+def me_of(client, token_reply) -> dict:
+    return client.get("/api/v1/me", headers=auth(token_reply.json()["token"])).json()
+
+
 def phone_sign_in(client, monkeypatch, phone=PHONE, headers=None, link=False):
     sent = []
     sender = type("Sender", (), {"send": lambda self, address, code: sent.append(code)})
@@ -86,7 +97,7 @@ def id_token(client, provider="google", **changes) -> dict:
     nonce = client.post("/api/v1/auth/nonce").json()["nonce"]
     claims = {"iss": "https://accounts.google.com" if provider == "google" else "https://appleid.apple.com",
               "aud": "our-app", "exp": time.time() + 600, "sub": "sub-1", "nonce": nonce,
-              "email": "a@example.com", "email_verified": "true", **changes}  # fmt: skip
+              "email": "a@gmail.com", "email_verified": "true", **changes}  # fmt: skip
     head = b64(json.dumps({"alg": "RS256", "kid": "k1"}).encode())
     body = b64(json.dumps(claims).encode())
     signature = KEY.sign(f"{head}.{body}".encode(), padding.PKCS1v15(), hashes.SHA256())
@@ -96,8 +107,8 @@ def id_token(client, provider="google", **changes) -> dict:
 def test_phone_sign_in_keeps_guest_data_and_logs_nothing_secret(client, monkeypatch, caplog):
     caplog.set_level(logging.DEBUG)
     me = guest(client)
+    consent(client, me)
     client.post("/api/v1/profiles", json=PROFILE, headers=me)
-    client.post("/api/v1/me/consents", json={"purpose": "storage", "version": "1"}, headers=me)
     user = signed_in(client, monkeypatch, headers=me)
     assert client.get("/api/v1/me", headers=user).json()["phone"] == PHONE
     assert len(client.get("/api/v1/profiles", headers=user).json()["items"]) == 1
@@ -148,7 +159,7 @@ def test_linking_is_explicit_and_refuses_a_number_in_use(client, monkeypatch):
     linked = signed_in(client, monkeypatch, headers=google, link=True)
     me = client.get("/api/v1/me", headers=linked).json()
     assert me["phone"] == PHONE and me["google"]
-    other = auth(client.post("/api/v1/auth/google", json=id_token(client, sub="s2", email="b@example.com"))
+    other = auth(client.post("/api/v1/auth/google", json=id_token(client, sub="s2", email="b@gmail.com"))
                  .json()["token"])  # fmt: skip
     assert phone_sign_in(client, monkeypatch, headers=other, link=True).json() == {"detail": "identityInUse"}
     assert phone_sign_in(client, monkeypatch, phone="+919800000009", headers=guest(client),
@@ -172,6 +183,7 @@ def test_logout_revokes_every_token_and_staff_sessions_are_short(client, monkeyp
 
 def test_profiles_need_permission_for_others_and_keep_history(client):
     me = guest(client)
+    consent(client, me)
     other = PROFILE | {"relation": "child"}
     assert client.post("/api/v1/profiles", json=other, headers=me).json() == {"detail": "needPermission"}
     pid = client.post("/api/v1/profiles", json=other | {"permission_confirmed": True}, headers=me).json()["id"]
@@ -182,6 +194,7 @@ def test_profiles_need_permission_for_others_and_keep_history(client):
     assert client.patch("/api/v1/me", json={"horoscope_profile_id": pid, "lang": "mr", "age_confirmed": True},
                         headers=me).json()["age_confirmed"]  # fmt: skip
     stranger = guest(client)
+    consent(client, stranger)
     assert client.get(f"/api/v1/profiles/{pid}/history", headers=stranger).status_code == 404
     assert client.patch("/api/v1/me", json={"horoscope_profile_id": pid}, headers=stranger).status_code == 404
     assert client.delete(f"/api/v1/profiles/{pid}", headers=me).status_code == 204
@@ -201,6 +214,7 @@ def test_consents_are_given_once_and_withdrawn(client):
 def test_export_holds_the_data_and_is_encrypted_on_disk(client, monkeypatch, tmp_path):
     monkeypatch.setattr(privacy, "render_pdf", lambda *args: b"%PDF-test")
     user = signed_in(client, monkeypatch)
+    consent(client, user)
     client.post("/api/v1/profiles", json=PROFILE, headers=user)
     kundli = PROFILE | {"lang": "mr", "consent_age": True, "consent_storage": True}
     assert client.post("/api/v1/kundli", json=kundli, headers=user).status_code == 202
@@ -231,8 +245,8 @@ def test_export_and_deletion_need_a_recent_sign_in(client, monkeypatch):
 
 def test_deletion_waits_for_the_cooling_off_and_then_removes_everything(client, monkeypatch):
     user = signed_in(client, monkeypatch)
+    consent(client, user)
     client.post("/api/v1/profiles", json=PROFILE, headers=user)
-    client.post("/api/v1/me/consents", json={"purpose": "terms", "version": "1"}, headers=user)
     client.post("/api/v1/devices", json={"token": "device-token-1", "platform": "android"}, headers=user)
     assert client.post("/api/v1/me/delete", headers=user).status_code == 202
     assert client.delete("/api/v1/me/delete", headers=user).status_code == 204
@@ -295,3 +309,216 @@ def test_migrations_match_the_models(tmp_path, monkeypatch):
 
 def test_openapi_file_is_current():
     assert gen_openapi.PATH.read_text(encoding="utf-8") == gen_openapi.document()
+
+
+def email_sign_in(client, monkeypatch, address, headers=None, link=False):
+    sent = []
+    sender = type("Sender", (), {"send": lambda self, to, code: sent.append(code)})
+    monkeypatch.setattr(routes, "get_sender", sender)
+    assert client.post("/api/v1/auth/otp/request", json={"email": address}).status_code == 202
+    return client.post("/api/v1/auth/otp/verify", json={"email": address, "code": sent[0], "link": link},
+                       headers=headers or {})  # fmt: skip
+
+
+# -- security review ---------------------------------------------------------------------------------------
+
+
+def test_google_joins_by_email_only_when_it_is_the_authority(client, monkeypatch):
+    owner = me_of(client, email_sign_in(client, monkeypatch, "owner@example.com"))
+    assert "admin" in owner["roles"]
+    for claims in ({}, {"hd": "example.com"}):  # even a Workspace claim never reaches an admin account
+        reply = client.post("/api/v1/auth/google", json=id_token(client, email="owner@example.com", **claims))
+        assert reply.json() == {"detail": "emailSignInNeeded"}
+    person = me_of(client, email_sign_in(client, monkeypatch, "p@work.example"))
+    reply = client.post("/api/v1/auth/google", json=id_token(client, email="p@work.example"))
+    assert reply.json() == {"detail": "emailSignInNeeded"}
+    joined = client.post("/api/v1/auth/google", json=id_token(client, email="p@work.example", hd="work.example"))
+    assert me_of(client, joined)["id"] == person["id"]
+
+
+def test_a_provider_email_never_makes_an_admin(client):
+    for n, claims in enumerate(({}, {"hd": "example.com"})):
+        reply = client.post("/api/v1/auth/google",
+                            json=id_token(client, sub=f"s{n}", email="owner@example.com", **claims))  # fmt: skip
+        account = me_of(client, reply)
+        assert "admin" not in account["roles"] and account["email"] is None
+
+
+def test_upgrading_a_guest_ends_the_guest_token(client, monkeypatch):
+    for upgrade in (lambda h: phone_sign_in(client, monkeypatch, headers=h),
+                    lambda h: email_sign_in(client, monkeypatch, "g@example.com", headers=h)):  # fmt: skip
+        old = guest(client)
+        new = auth(upgrade(old).json()["token"])
+        assert client.get("/api/v1/me", headers=old).status_code == 401
+        assert client.get("/api/v1/me", headers=new).status_code == 200
+
+
+def test_unused_guests_are_purged_with_their_data(client, monkeypatch):
+    me = guest(client)
+    consent(client, me)
+    client.post("/api/v1/profiles", json=PROFILE, headers=me)
+    client.post("/api/v1/devices", json={"token": "device-token-1", "platform": "android"}, headers=me)
+    member = signed_in(client, monkeypatch)
+    with db.session() as s:
+        privacy.purge(s, db.now() + timedelta(days=6))
+        assert len(s.scalars(select(db.User)).all()) == 2
+        privacy.purge(s, db.now() + timedelta(days=8))
+        assert len(s.scalars(select(db.User)).all()) == 1
+        assert not s.scalars(select(db.Profile)).all() and not s.scalars(select(db.Device)).all()
+    assert client.get("/api/v1/me", headers=me).status_code == 401
+    assert client.get("/api/v1/me", headers=member).status_code == 200
+
+
+def test_storage_consent_is_required_recorded_and_withdrawable(client):
+    me = guest(client)
+    assert client.post("/api/v1/profiles", json=PROFILE, headers=me).json() == {"detail": "needConsent"}
+    bad = client.post("/api/v1/me/consents", json={"purpose": "storage", "version": "99"}, headers=me)
+    assert bad.json() == {"detail": "unknownNotice"}
+    assert {"purpose": "storage", "version": "1"} in client.get("/api/v1/notices").json()["items"]
+    kundli = PROFILE | {"lang": "mr", "consent_age": True, "consent_storage": True}
+    assert client.post("/api/v1/kundli", json=kundli, headers=me).status_code == 202
+    given = client.get("/api/v1/me/consents", headers=me).json()["items"]
+    assert {c["purpose"] for c in given} == {"age", "storage"}
+    pid = client.post("/api/v1/profiles", json=PROFILE, headers=me).json()["id"]
+    assert client.delete("/api/v1/me/consents/storage", headers=me).status_code == 204
+    assert client.put(f"/api/v1/profiles/{pid}", json=PROFILE, headers=me).json() == {"detail": "needConsent"}
+    assert client.get("/api/v1/notifications", headers=me).json()["items"][0]["code"] == "storageWithdrawn"
+    assert client.get("/api/v1/kundli", headers=me).json()["kundlis"]
+    assert client.delete("/api/v1/me/consents/storage?erase=true", headers=me).status_code == 204
+    assert not client.get("/api/v1/kundli", headers=me).json()["kundlis"]
+    assert not client.get("/api/v1/profiles", headers=me).json()["items"]
+
+
+def test_a_failed_or_orphaned_export_leaves_no_file(client, monkeypatch, tmp_path):
+    user = signed_in(client, monkeypatch)
+    client.post("/api/v1/me/export", headers=user)
+
+    def fail(*args):
+        raise RuntimeError
+
+    with db.session() as s:
+        monkeypatch.setattr(privacy, "notify", fail)  # fails after the file is written
+        privacy.run_one_export(s)
+        assert not list((tmp_path / "exports").iterdir())
+    client.post("/api/v1/me/export", headers=user)
+
+    def gone(session, user_id):
+        privacy.delete_account(session, session.get(db.User, user_id))
+        return b"zip"
+
+    monkeypatch.setattr(privacy, "build_zip", gone)
+    with db.session() as s:
+        privacy.run_one_export(s)
+        assert not list((tmp_path / "exports").iterdir())
+        orphan = tmp_path / "exports" / "left.bin"
+        orphan.write_bytes(b"x")
+        privacy.purge(s)
+        assert orphan.exists()
+        os.utime(orphan, (0, 0))
+        privacy.purge(s)
+        assert not orphan.exists()
+
+
+def test_codes_stay_valid_guesses_are_limited_and_sms_is_capped(client, monkeypatch):
+    sent = []
+    sender = type("Sender", (), {"send": lambda self, address, code: sent.append(code)})
+    monkeypatch.setattr(accounts, "get_sms_sender", sender)
+    for _ in range(2):
+        client.post("/api/v1/auth/phone/request", json={"phone": PHONE})
+    first = client.post("/api/v1/auth/phone/verify", json={"phone": PHONE, "code": sent[0]})
+    assert first.status_code == 200
+    again = client.post("/api/v1/auth/phone/verify", json={"phone": PHONE, "code": sent[0]})
+    assert again.status_code == 400
+    client.post("/api/v1/auth/phone/request", json={"phone": PHONE})
+    wrong = "000000" if sent[-1] != "000000" else "111111"
+    statuses = [client.post("/api/v1/auth/phone/verify", json={"phone": PHONE, "code": wrong}).status_code
+                for _ in range(9)]  # fmt: skip
+    assert statuses[-1] == 429
+    monkeypatch.setenv("SMS_DAILY_CAP", "3")
+    config.get_settings.cache_clear()
+    assert client.post("/api/v1/auth/phone/request", json={"phone": "+919800000002"}).status_code == 429
+
+
+def test_consent_retention_counts_from_withdrawal_or_deletion(client, monkeypatch):
+    user = signed_in(client, monkeypatch)
+    consent(client, user, "terms")
+    consent(client, user, "improve")
+    client.delete("/api/v1/me/consents/improve", headers=user)
+    with db.session() as s:
+        for row in s.scalars(select(db.Consent)):
+            row.given_at = db.now() - timedelta(days=4000)
+        s.commit()
+        privacy.purge(s)
+        assert len(s.scalars(select(db.Consent)).all()) == 2
+        privacy.purge(s, db.now() + timedelta(days=1096))
+        assert [c.purpose for c in s.scalars(select(db.Consent))] == ["terms"]  # still active
+        privacy.delete_account(s, s.scalars(select(db.User)).one())
+        privacy.purge(s)
+        assert len(s.scalars(select(db.Consent)).all()) == 1
+        privacy.purge(s, db.now() + timedelta(days=1096))
+        assert not s.scalars(select(db.Consent)).all()
+
+
+def test_one_failing_account_does_not_stop_the_purge(client, monkeypatch):
+    for _ in range(2):
+        guest(client)
+    real, calls = privacy.delete_account, []
+
+    def flaky(session, user):
+        calls.append(user.id)
+        if len(calls) == 1:
+            raise RuntimeError
+        return real(session, user)
+
+    monkeypatch.setattr(privacy, "delete_account", flaky)
+    with db.session() as s:
+        privacy.purge(s, db.now() + timedelta(days=8))
+        assert len(s.scalars(select(db.User)).all()) == 1
+
+    stop, runs = threading.Event(), []
+
+    def broken(session):
+        runs.append(1)
+        if len(runs) > 1:
+            stop.set()
+        raise RuntimeError
+
+    monkeypatch.setattr(privacy, "purge", broken)
+    monkeypatch.setattr(service, "run_one_job", lambda session: stop.set() if len(runs) else False)
+    worker.run_forever(stop, idle_seconds=0.01)
+    assert len(runs) == 1
+
+
+def test_writes_are_throttled_rows_capped_and_empty_keys_dropped(client, monkeypatch):
+    me = guest(client)
+    monkeypatch.setattr(notices, "MAX_RECORDS", 2)
+    monkeypatch.setattr(accounts, "MAX_HISTORY", 2)
+    for _ in range(5):
+        consent(client, me, "improve")
+        client.delete("/api/v1/me/consents/improve", headers=me)
+    assert len(client.get("/api/v1/me/consents", headers=me).json()["items"]) <= 3
+    consent(client, me)
+    pid = client.post("/api/v1/profiles", json=PROFILE, headers=me).json()["id"]
+    for minute in range(10, 14):
+        client.put(f"/api/v1/profiles/{pid}", json=PROFILE | {"birth": BIRTH | {"birth_time": f"08:{minute}"}},
+                   headers=me)  # fmt: skip
+    assert len(client.get(f"/api/v1/profiles/{pid}/history", headers=me).json()["items"]) == 2
+    monkeypatch.setenv("WRITE_LIMIT_PER_HOUR", "1")
+    config.get_settings.cache_clear()
+    security.limiter.clear()
+    client.patch("/api/v1/me", json={"lang": "mr"}, headers=me)
+    assert client.patch("/api/v1/me", json={"lang": "hi"}, headers=me).status_code == 429
+    limiter = security.RateLimiter()
+    assert not limiter.allow("none", 0) and not limiter._hits
+    limiter.allow("old", 1, window=0)
+    limiter._calls = limiter.SWEEP_EVERY - 1
+    limiter.allow("new", 1)
+    assert list(limiter._hits) == ["new"]
+
+
+def test_only_ascii_digits_are_accepted(client):
+    devanagari = "९८००००"
+    assert client.post("/api/v1/auth/phone/request", json={"phone": "+9" + devanagari + "00"}).status_code == 422
+    for path, key, value in (("phone", "phone", PHONE), ("otp", "email", "a@example.com")):
+        body = {key: value, "code": "१२३४५६"}
+        assert client.post(f"/api/v1/auth/{path}/verify", json=body).status_code == 422

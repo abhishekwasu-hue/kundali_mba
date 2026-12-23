@@ -3,21 +3,35 @@
 import io
 import json
 import logging
+import time
 import zipfile
 from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from sqlalchemy import delete, select
+from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
-from backend.app.db import Base, Consent, Export, Job, Kundli, OtpCode, ReportCost, User, now
+from backend.app.db import (
+    Base,
+    Consent,
+    Export,
+    Job,
+    Kundli,
+    OtpCode,
+    Profile,
+    ProfileHistory,
+    ReportCost,
+    User,
+    now,
+)
 from backend.app.notify import notify
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.security import decrypt, encrypt_bytes, new_id
 
 log = logging.getLogger(__name__)
+ORPHAN_SECONDS = 3600
 
 # Later modules append checks that return a message code while an account must not be deleted
 # (an active session, an open dispute, a wallet balance).
@@ -101,11 +115,17 @@ def run_one_export(db: Session, at: datetime | None = None) -> bool:
     export.status, export.locked_until = "running", current + timedelta(minutes=30)
     db.commit()
     export_id = export.id
+    path = None
     try:
         folder = Path(get_settings().export_dir)
         folder.mkdir(parents=True, exist_ok=True)
         path = folder / f"{export_id}-{new_id()[:8]}.bin"
-        path.write_bytes(encrypt_bytes(build_zip(db, export.user_id)))  # encrypted on disk
+        data = encrypt_bytes(build_zip(db, export.user_id))  # encrypted on disk
+        # building takes a while: the account or the job may be gone by now
+        if not db.scalar(select(Export.id).join(User, User.id == Export.user_id).where(Export.id == export_id)):
+            db.rollback()
+            return True
+        path.write_bytes(data)
         export.path, export.status = str(path), "ready"
         export.expires_at = current + timedelta(days=get_settings().export_keep_days)
         notify(db, export.user_id, "account", "exportReady", {"export_id": export_id})
@@ -113,6 +133,7 @@ def run_one_export(db: Session, at: datetime | None = None) -> bool:
     except Exception as error:
         db.rollback()
         log.error("export failed: %s", type(error).__name__)
+        _remove_file(path)
         export = db.get(Export, export_id)
         if export:
             export.status = "failed"
@@ -126,9 +147,8 @@ def _remove_file(path: str | None) -> None:
         Path(path).unlink(missing_ok=True)
 
 
-def delete_account(db: Session, user: User) -> int:
-    """Delete everything now. Consents stay under a random key for the legal period; costs lose their link."""
-    user_id = user.id
+def _drop_reports(db: Session, user_id: str) -> int:
+    """Jobs and export files of an account; report costs lose their link."""
     ids = db.scalars(select(Kundli.id).where(Kundli.user_id == user_id)).all()
     if ids:
         db.execute(delete(Job).where(Job.kundli_id.in_(ids)))
@@ -136,34 +156,77 @@ def delete_account(db: Session, user: User) -> int:
             row.kundli_id = None
     for export in owned(db, Export, user_id):
         _remove_file(export.path)
+    return len(ids)
+
+
+def erase_stored(db: Session, user: User) -> None:
+    """After storage consent is withdrawn: saved profiles, kundlis and exports go. The caller commits."""
+    _drop_reports(db, user.id)
+    for model in (ProfileHistory, Profile, Kundli, Export):
+        db.execute(delete(model).where(model.user_id == user.id))
+    user.horoscope_profile_id = None
+
+
+def delete_account(db: Session, user: User) -> int:
+    """Delete everything now. Consents stay under a random key for the legal period; costs lose their link."""
+    user_id = user.id
+    reports = _drop_reports(db, user_id)
     for address in (user.email_hash, user.phone_hash):
         if address:
             db.execute(delete(OtpCode).where(OtpCode.email_hash == address))
     anonymous = new_id()
     for consent in owned(db, Consent, user_id):
-        consent.user_id = anonymous
+        consent.user_id, consent.account_deleted_at = anonymous, now()
     db.flush()
     for model in personal_models():
         if model not in (User, Consent):
             db.execute(delete(model).where(model.user_id == user_id))
     db.execute(delete(User).where(User.id == user_id))
     db.commit()
-    return len(ids)
+    return reports
 
 
 def blocker(db: Session, user: User) -> str | None:
     return next((code for check in DELETE_BLOCKERS if (code := check(db, user))), None)
 
 
+def _delete_each(db: Session, ids: list[str]) -> None:
+    """One account at a time, so that one that fails does not hold back the rest."""
+    for user_id in ids:
+        try:
+            user = db.get(User, user_id)
+            if user and not blocker(db, user):
+                delete_account(db, user)
+        except Exception as error:
+            db.rollback()
+            log.error("an account could not be purged: %s", type(error).__name__)
+
+
+def _sweep_files(db: Session) -> None:
+    """Export files that no row points to. New files are left alone: their row may not be committed yet."""
+    folder = Path(get_settings().export_dir)
+    if not folder.is_dir():
+        return
+    kept = {Path(p).name for p in db.scalars(select(Export.path).where(Export.path.is_not(None)))}
+    for path in folder.glob("*.bin"):
+        if path.name not in kept and time.time() - path.stat().st_mtime > ORPHAN_SECONDS:
+            path.unlink(missing_ok=True)
+
+
 def purge(db: Session, at: datetime | None = None) -> None:
-    """Accounts past their cooling-off, expired exports and consents past the retention period."""
+    """Accounts past their cooling-off, unused guests, old exports and consents past the retention period."""
     current = at or now()
-    for user in db.scalars(select(User).where(User.delete_after <= current)).all():
-        if not blocker(db, user):
-            delete_account(db, user)
+    settings = get_settings()
+    due = db.scalars(select(User.id).where(User.delete_after <= current)).all()
+    idle = db.scalars(select(User.id).where(
+        User.email_hash.is_(None), User.phone_hash.is_(None), User.google_sub.is_(None), User.apple_sub.is_(None),
+        func.coalesce(User.last_seen_at, User.created_at) < current - timedelta(days=settings.guest_retention_days),
+    )).all()  # fmt: skip
+    _delete_each(db, [*due, *idle])
     for export in db.scalars(select(Export).where(Export.expires_at < current)).all():
         _remove_file(export.path)
         db.delete(export)
-    limit = current - timedelta(days=get_settings().consent_retention_days)
-    db.execute(delete(Consent).where(Consent.given_at < limit, Consent.user_id.not_in(select(User.id))))
+    limit = current - timedelta(days=settings.consent_retention_days)
+    db.execute(delete(Consent).where((Consent.withdrawn_at < limit) | (Consent.account_deleted_at < limit)))
     db.commit()
+    _sweep_files(db)

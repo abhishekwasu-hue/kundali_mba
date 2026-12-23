@@ -6,7 +6,7 @@ from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import and_, or_, select
 
 from backend.app.db import Device, Notification, NotificationSettings, now
-from backend.app.deps import DB, Me
+from backend.app.deps import DB, Me, write_limit
 from backend.app.flags import feature
 from backend.app.notify import CATEGORIES
 from backend.app.schemas import DeviceIn, NotificationSettingsIn
@@ -16,7 +16,7 @@ router = APIRouter(prefix="/api/v1", tags=["H"])
 MAX_DEVICES = 10
 
 
-@router.post("/devices", status_code=201, dependencies=[feature("push")])
+@router.post("/devices", status_code=201, dependencies=[feature("push"), write_limit])
 def register_device(db: DB, me: Me, body: DeviceIn):
     digest = keyed_hash("device:" + body.token)
     row = db.scalars(select(Device).where(Device.token_hash == digest)).first()
@@ -50,7 +50,7 @@ def inbox(db: DB, me: Me, cursor: str | None = None, limit: int = Query(30, ge=1
     return {"items": items, "next_cursor": items[-1]["id"] if len(rows) > limit else None}
 
 
-@router.post("/notifications/{notification_id}/read", status_code=204)
+@router.post("/notifications/{notification_id}/read", status_code=204, dependencies=[write_limit])
 def mark_read(notification_id: str, db: DB, me: Me):
     row = db.get(Notification, notification_id)
     if row is None or row.user_id != me.id:
@@ -74,7 +74,7 @@ def get_notification_settings(db: DB, me: Me):
     return _settings(db.get(NotificationSettings, me.id))
 
 
-@router.put("/me/notification-settings")
+@router.put("/me/notification-settings", dependencies=[write_limit])
 def put_notification_settings(db: DB, me: Me, body: NotificationSettingsIn):
     row = db.get(NotificationSettings, me.id)
     if row is None:

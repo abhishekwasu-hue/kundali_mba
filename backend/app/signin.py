@@ -6,7 +6,7 @@ from sqlalchemy.orm import Session
 
 from backend.app import privacy
 from backend.app.db import Kundli, NotificationSettings, User
-from backend.app.deps import issue_token, recent_user, token_user
+from backend.app.deps import STAFF_ROLES, admin_hashes, issue_token, recent_user, roles_of, token_user
 from backend.app.security import new_id
 
 # identity column -> the encrypted column that goes with it
@@ -34,9 +34,15 @@ def _adopt(db: Session, guest: User, user: User) -> None:
     db.delete(guest)
 
 
+def _protected(db: Session, user: User, email_hash: str) -> bool:
+    return email_hash in admin_hashes() or bool(roles_of(db, user) & STAFF_ROLES)
+
+
 def sign_in(db: Session, authorization: str, key: str, digest: str, *, encrypted: str | None = None,
-            email: tuple[str, str] | None = None, link: bool = False) -> dict:  # fmt: skip
-    """`key` is the identity column, `digest` its keyed hash. `email` is a provider-verified (hash, ciphertext)."""
+            email: tuple[str, str] | None = None, unproven: str | None = None, link: bool = False,
+            proven: bool = False) -> dict:  # fmt: skip
+    """`key` is the identity column, `digest` its keyed hash. `email` is a (hash, ciphertext) from a provider that is
+    the authority for it, `unproven` the hash of one it is not; `proven` means our own emailed code was right."""
     values = {key: digest}
     if ENCRYPTED[key]:
         values[ENCRYPTED[key]] = encrypted
@@ -53,20 +59,29 @@ def sign_in(db: Session, authorization: str, key: str, digest: str, *, encrypted
             raise HTTPException(409, "identityAlreadySet")
         _set(me, values)
         user = me
-    elif user is None and email:
-        # accounts are joined only on an identical email the provider has verified
-        user = db.scalars(select(User).where(User.email_hash == email[0])).first()
+    elif user is None and (email or unproven):
+        # accounts are joined on an identical email only when the provider is the authority for it
+        user = db.scalars(select(User).where(User.email_hash == (email[0] if email else unproven))).first()
         if user:
+            if not email or _protected(db, user, user.email_hash):
+                raise HTTPException(409, "emailSignInNeeded")  # sign in with the emailed code, then link
             if getattr(user, key):
                 raise HTTPException(409, "identityAlreadySet")
             _set(user, values)
     guest = session_user if session_user and session_user.is_guest else None
+    if email and email[0] in admin_hashes():
+        email = None  # an admin address is taken from our own email code only
+    upgraded = guest is not None and (user is None or user.id == guest.id)
     if user is None:
         user = guest or User(id=new_id())
         _set(user, values)
         db.add(user)
     if email and not user.email_hash and not db.scalars(select(User).where(User.email_hash == email[0])).first():
         user.email_hash, user.email_enc = email
+    if proven:
+        user.email_proven = True
+    if upgraded:  # the guest's token must not open the account
+        user.token_version = (user.token_version or 0) + 1
     db.flush()
     if guest and guest.id != user.id:
         _adopt(db, guest, user)

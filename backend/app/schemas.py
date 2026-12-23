@@ -80,7 +80,7 @@ class OtpRequest(BaseModel):
 
 
 class EmailVerify(OtpRequest):
-    code: str = Field(pattern=r"^\d{6}$")
+    code: str = Field(pattern=r"^[0-9]{6}$")
     link: bool = False  # add this address to the account that is signed in
 
 
@@ -88,7 +88,7 @@ class TopicChoice(BaseModel):
     topic: Topic
 
 
-Phone = Annotated[str, Field(pattern=r"^\+[1-9]\d{7,14}$")]  # E.164
+Phone = Annotated[str, Field(pattern=r"^\+[1-9][0-9]{7,14}$")]  # E.164
 
 
 class PhoneRequest(BaseModel):
@@ -96,7 +96,7 @@ class PhoneRequest(BaseModel):
 
 
 class PhoneVerify(PhoneRequest):
-    code: str = Field(pattern=r"^\d{6}$")
+    code: str = Field(pattern=r"^[0-9]{6}$")
     link: bool = False  # add this number to the account that is signed in
 
 
@@ -119,7 +119,7 @@ class ProfileIn(ProfileData):
 
 
 class ConsentIn(BaseModel):
-    purpose: Literal["terms", "privacy", "storage", "improve", "marketing"]
+    purpose: Literal["age", "terms", "privacy", "storage", "improve", "marketing"]
     version: str = Field(pattern=r"^[A-Za-z0-9._-]{1,32}$")
 
 
@@ -128,7 +128,7 @@ class DeviceIn(BaseModel):
     platform: Literal["android", "ios", "web"]
 
 
-Clock = Annotated[str, Field(pattern=r"^([01]\d|2[0-3]):[0-5]\d$")]
+Clock = Annotated[str, Field(pattern=r"^([01][0-9]|2[0-3]):[0-5][0-9]$")]
 
 
 class QuietHours(BaseModel):
