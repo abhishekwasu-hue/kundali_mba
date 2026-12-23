@@ -85,3 +85,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B59 | Kundli form saves every person as `self` | Relation and permission are asked in the profile editor only. | Should the form ask too? |
 | B60 | Push devices | The app registers none until FCM/APNs exist; flag `push` off. | Owner's accounts needed. |
 | B61 | New Marathi and Hindi app text | Not reviewed by a native reader. | Review before launch. |
+| B62 | Marathi future form in free texts | `करील / लावील` kept. | `करेल / लावेल` is more common today; owner's house style. |
+| B63 | Choghadiya "रोग" label | Shown as `रोगप्रद` (the validator bans `रोग`). | A reader may prefer the traditional name. |
+| B64 | Regional names (Hindi festivals, Marathi yoni "केसरी") | Left as written. | Native reader to confirm. |
+| B65 | English "sensitive point" in alerts | Left; Marathi and Hindi now say "important point". | Align if wanted. |
