@@ -12,7 +12,7 @@ from backend.app.db import Profile, User, now
 from backend.app.deps import DB, Me, require, write_limit
 from backend.app.flags import enabled, feature
 from backend.app.money import billing, core, events, invoices, ledger, reconcile
-from backend.app.money.gateway import BadSignature, NotConfigured, get_gateway, get_store
+from backend.app.money.gateway import BadSignature, NotConfigured, Rejected, get_gateway, get_store
 from backend.app.money.models import (
     CreditNote,
     Entitlement,
@@ -205,7 +205,9 @@ def _verify(db, me: User, provider: str, payment_id: str, token: str) -> dict:
             _give_back(db, store, payment.id, purchase.transaction_id)
         raise HTTPException(422, "purchaseNotVerified")
     if not renewal:
-        amount = payment.amount_paise if purchase.amount_paise is None else purchase.amount_paise
+        amount = payment.amount_paise
+        if purchase.amount_paise is not None:
+            amount = core.store_amount(purchase.amount_paise, purchase.tax_inclusive, payment.amount_paise)
         captured = core.capture(db, provider, payment.provider_ref, purchase.transaction_id, amount,
                                 purchase.currency if purchase.amount_paise is not None else payment.currency,
                                 period_end=purchase.period_end)  # fmt: skip
@@ -240,14 +242,19 @@ def _deliver(db, store, payment: Payment, product_id: str, token: str) -> bool:
 
 
 def _give_back(db, store, payment_id: str, order_id: str) -> None:
-    """Refund and revoke at once. The store's voided purchase then records it. If this fails, the store still
-    returns a purchase that is never acknowledged after three days."""
+    """Refund and revoke at once. The store's voided purchase then records it. A refusal is left to staff. A
+    failure that may pass answers 503, so that the app or Pub/Sub comes again; reconciliation retries too, and the
+    store itself returns a purchase that is never acknowledged after three days."""
+    again = False
     try:
         store.refund(order_id)
     except Exception as error:
         log.warning("a store purchase was not refunded: %s", type(error).__name__)
         core.alert(db, "refundInStore", payment_id)
+        again = not isinstance(error, Rejected)
     db.commit()
+    if again:
+        raise HTTPException(503, "somethingWrong")
 
 
 @router.post("/payments/play/verify", dependencies=[write_limit])

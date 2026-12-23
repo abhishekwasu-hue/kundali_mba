@@ -108,6 +108,22 @@ def voided_purchases(db: Session, current: datetime) -> None:
             events.receive(db, "play", event, b"")
 
 
+def store_refunds(db: Session) -> None:
+    """Play purchases that bought nothing and are still paid: the refund is asked for again. The voided purchase
+    then records it, so this runs after `voided_purchases`."""
+    owed = select(Payment).where(Payment.provider == "play", Payment.status == "paid",
+                                 or_(Payment.withheld, Payment.ungranted))  # fmt: skip
+    for payment in db.scalars(owed).all():
+        try:
+            get_store("play").refund(payment.provider_payment_id)
+        except NotConfigured:
+            return
+        except Exception as error:
+            log.warning("a store purchase was not refunded: %s", type(error).__name__)
+            alert(db, "refundInStore", payment.id)
+            db.commit()
+
+
 def run(db: Session, at: datetime | None = None) -> ReconciliationRun:
     """One reconciliation, committed. Pending refunds are looked up and owed cancellations tried first."""
     current = at or now()
@@ -115,6 +131,7 @@ def run(db: Session, at: datetime | None = None) -> ReconciliationRun:
     for refund_id in db.scalars(waiting).all():
         poll_refund(db, refund_id)
     voided_purchases(db, current)
+    store_refunds(db)
     settle(db)
     found = list(_problems(db, current))
     record = ReconciliationRun(id=new_id(), at=current, alerts=len(found),

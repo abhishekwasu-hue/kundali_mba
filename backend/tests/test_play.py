@@ -71,14 +71,23 @@ class Google:
     def __init__(self):
         self.products, self.subscriptions, self.voids, self.calls = {}, {}, [], []
         self.down = self.no_orders = self.no_refunds = False
-        self.totals = {}  # order id -> paise, where it is not the order's own price
+        self.prices = {}  # order id -> listed paise, where it is not the order's own price
+        self.paid = {}  # order id -> what the buyer paid, where Google took a discount off
+        self.replies = {}  # order id -> a whole orders.get reply
 
-    def total(self, order_id):
-        found = [(t["obfuscatedExternalAccountId"]) for t in self.products.values() if t["orderId"] == order_id]
-        found += [t["externalAccountIdentifiers"]["obfuscatedExternalAccountId"] for t in self.subscriptions.values()
+    def order(self, order_id):
+        if order_id in self.replies:
+            return self.replies[order_id]
+        found = [(t["obfuscatedExternalAccountId"], t["productLineItem"][0]["productId"])
+                 for t in self.products.values() if t["orderId"] == order_id]  # fmt: skip
+        found += [(t["externalAccountIdentifiers"]["obfuscatedExternalAccountId"], t["lineItems"][0]["productId"])
+                  for t in self.subscriptions.values()
                   if t["lineItems"][0]["latestSuccessfulOrderId"] == order_id]  # fmt: skip
-        paid = row(m.Payment, id=found[0])
-        return self.totals.get(order_id, paid.amount_paise if paid else 100)
+        account, product = found[0]
+        ours = row(m.Payment, id=account)
+        price = self.prices.get(order_id, ours.amount_paise if ours else 100)
+        return {"total": money(self.paid.get(order_id, price)), "orderDetails": {"taxInclusive": True},
+                "lineItems": [{"productId": product, "listingPrice": money(price)}]}  # fmt: skip
 
     def buy(self, token, product, account, order_id, state="PURCHASED", **extra):
         self.products[token] = {
@@ -119,7 +128,7 @@ class Google:
                 return {}
             if self.no_orders:
                 raise gateway.Rejected("404")
-            return {"total": money(self.total(path.removeprefix("orders/")))}
+            return self.order(path.removeprefix("orders/"))
         path = path.removeprefix("purchases/")
         kind, _, rest = path.partition("/")
         if path.startswith("voidedpurchases"):
@@ -198,7 +207,7 @@ def test_a_purchase_is_verified_with_google_granted_once_and_consumed(client, us
     verify(client, user, payment, "nothing-such", 422)  # a token Google does not know
     google.buy("other-product", "cheaper", payment, "GPA.0")
     verify(client, user, payment, "other-product", 422)
-    google.buy("someone-else", "career_play", "another-payment", "GPA.0")
+    google.buy("someone-else", "career_play", "another-payment", "GPA.00")
     verify(client, user, payment, "someone-else", 422)
     google.buy("waiting0", "career_play", payment, "GPA.1", "PENDING")
     assert verify(client, user, payment, "waiting0", 409)["detail"] == "paymentPending"
@@ -290,7 +299,7 @@ def test_a_token_that_no_longer_matches_a_booked_order_refunds_nothing(client, u
 @pytest.mark.parametrize("path", ["app", "notification"])
 def test_another_price_than_shown_is_refused_and_returned(client, user, google, path):
     payment = paid_report(client, user)
-    google.totals["GPA.1"] = 100
+    google.prices["GPA.1"] = 100
     google.buy("token-ok", "career_play", payment, "GPA.1")
     if path == "app":
         assert verify(client, user, payment, "token-ok", 409)["detail"] == "purchaseRefunded"
@@ -323,6 +332,122 @@ def test_an_order_google_cannot_show_yet_is_asked_again(client, user, google):
     verify(client, user, payment, "token-ok", 503)
     push(client, bought("token-ok"), expect=503)
     assert row(m.Payment, id=payment).status == "created" and google.did(":consume") == 0
+
+
+@pytest.mark.parametrize("paid", [9000, 0])
+def test_google_funded_discounts_and_play_points_are_not_a_wrong_price(client, user, google, paid):
+    payment = paid_report(client, user)
+    google.paid["GPA.1"] = paid  # total is what the buyer paid; the listing price is still ours
+    google.buy("token-ok", "career_play", payment, "GPA.1")
+    assert verify(client, user, payment, "token-ok")["status"] == "paid"
+    booked = row(m.Payment, id=payment)
+    assert booked.amount_paise == row(m.Invoice, payment_id=payment).total_paise and not booked.withheld
+    assert google.did(":consume") == 1 and google.did("revoke=true") == 0
+    books_agree()
+
+
+def test_points_on_a_renewal_are_not_a_wrong_price(client, user, plans):
+    google = plans
+    made = subscribe(client, user, platform="android")
+    account = made["payment"]["store"]["account_id"]
+    google.paid["GPA.S"] = 0
+    google.sub("sub-token", "m_play", account, "GPA.S")
+    push(client, subscribed("sub-token"))
+    google.paid["GPA.S..0"] = 100
+    google.sub("sub-token", "m_play", account, "GPA.S..0", days=60)
+    push(client, subscribed("sub-token", 2), "s2")
+    assert count(m.Invoice) == 2 and google.did("revoke=true") == 0
+    assert row(m.Payment, provider_payment_id="GPA.S..0").amount_paise == 9900
+    books_agree()
+
+
+@pytest.mark.parametrize(("listed", "tax", "right"), [(8390, 1510, True), (9900, 0, True), (8390, 0, True),
+                                                      (9901, 0, False)])  # fmt: skip
+def test_a_price_listed_before_tax(client, user, plans, listed, tax, right):
+    google = plans
+    made = subscribe(client, user, platform="android")
+    account = made["payment"]["store"]["account_id"]
+    google.replies["GPA.S"] = {"orderDetails": {}, "lineItems": [
+        {"productId": "m_play", "listingPrice": money(listed), "tax": money(tax)}]}  # fmt: skip
+    google.sub("sub-token", "m_play", account, "GPA.S")
+    push(client, subscribed("sub-token"))
+    assert (subscription(made["subscription_id"]).status == "active") is right
+    assert google.did("revoke=true") == (0 if right else 1)
+
+
+@pytest.mark.parametrize("reply", [
+    {}, {"total": money(100)}, {"lineItems": [{"productId": "another", "listingPrice": money(100)}]},
+    {"lineItems": [{"productId": "career_play"}]}, {"lineItems": [{"productId": "career_play", "listingPrice": {}}]},
+    {"lineItems": [{"productId": "career_play", "listingPrice": {"units": "99"}}]},
+])  # fmt: skip
+def test_a_price_that_cannot_be_read_is_asked_again_never_refunded(client, user, google, reply):
+    payment = paid_report(client, user)
+    google.replies["GPA.1"] = reply
+    google.buy("token-ok", "career_play", payment, "GPA.1")
+    verify(client, user, payment, "token-ok", 503)
+    push(client, bought("token-ok"), expect=503)
+    assert row(m.Payment, id=payment).status == "created"
+    assert google.did(":consume") == 0 and google.did("revoke=true") == 0
+
+
+def test_a_subscription_with_fields_left_out(client, user, plans):
+    google = plans
+    made = subscribe(client, user, platform="android")
+    account = made["payment"]["store"]["account_id"]
+    google.sub("sub-token", "m_play", account, "GPA.S")
+    item = google.subscriptions["sub-token"]["lineItems"][0]
+    del item["offerDetails"]
+    verify(client, user, account, "sub-token", 503)  # which plan was bought is not known
+    item["offerDetails"] = {"basePlanId": "bp"}
+    del item["autoRenewingPlan"]["recurringPrice"]  # the next price is not known: the listed one still counts
+    assert verify(client, user, account, "sub-token")["status"] == "paid" and google.did("revoke=true") == 0
+
+
+@pytest.mark.parametrize("retry", ["app", "notification", "reconciliation"])
+def test_a_refund_that_failed_for_a_while_is_asked_again(client, user, google, monkeypatch, retry):
+    payment = paid_report(client, user)
+    google.buy("token-ok", "career_play", payment, "GPA.1")
+    with db.session() as s:  # given up before the money arrived
+        s.get(m.ReportOrder, s.get(m.Payment, payment).target_id).status = "cancelled"
+        s.commit()
+    real = google.adapter.refund
+
+    def down(order_id):
+        raise OSError("down")
+
+    monkeypatch.setattr(google.adapter, "refund", down)
+    verify(client, user, payment, "token-ok", 503)
+    push(client, bought("token-ok"), expect=503)
+    with db.session() as s:
+        reconcile.run(s)
+    assert row(m.Payment, id=payment).status == "paid" and "refundInStore" in alerts()
+    monkeypatch.setattr(google.adapter, "refund", real)
+    if retry == "app":
+        verify(client, user, payment, "token-ok", 409)
+    elif retry == "notification":
+        push(client, bought("token-ok"))  # Pub/Sub sends the same message again
+    else:
+        with db.session() as s:
+            reconcile.run(s)
+    assert google.did("orders/GPA.1:refund?revoke=true") == 1 and google.did(":consume") == 0
+
+
+def test_reconciliation_without_play_asks_for_no_refund(client, user, google, monkeypatch):
+    payment = paid_report(client, user)
+    google.buy("token-ok", "career_play", payment, "GPA.1")
+    with db.session() as s:
+        s.get(m.ReportOrder, s.get(m.Payment, payment).target_id).status = "cancelled"
+        s.commit()
+    google.no_refunds = True
+    verify(client, user, payment, "token-ok", 409)
+
+    def off(name):
+        raise gateway.NotConfigured(name)
+
+    monkeypatch.setattr(reconcile, "get_store", off)
+    with db.session() as s:
+        reconcile.run(s)
+    assert google.did("revoke=true") == 1
 
 
 @pytest.mark.parametrize("path", ["app", "notification"])
@@ -553,7 +678,7 @@ def test_a_renewal_at_another_price_is_returned(client, user, plans):
     verify(client, user, account, "sub-token")
     end = subscription(sub_id).period_end
     google.sub("sub-token", "m_play", account, "GPA.S..0", days=60)
-    google.totals["GPA.S..0"] = 19900
+    google.prices["GPA.S..0"] = 19900
     push(client, subscribed("sub-token", 2))
     assert row(m.Payment, provider_payment_id="GPA.S..0").withheld and "amountMismatch" in alerts()
     assert subscription(sub_id).period_end == end and google.did("orders/GPA.S..0:refund?revoke=true") == 1

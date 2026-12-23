@@ -45,10 +45,12 @@ def _b64url(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
 
 
-def _paise(money: dict | None) -> tuple[int, str]:
-    """google.type.Money: whole units (a string) and billionths."""
-    money = money or {}
-    return int(money.get("units", 0)) * 100 + int(money.get("nanos", 0)) // 10_000_000, money.get("currencyCode", "")
+def _paise(money: dict | None) -> tuple[int, str] | None:
+    """google.type.Money: whole units (a string) and billionths; a zero part is left out. None when there is no
+    amount to read: that is "not known", never a wrong price."""
+    if not money or not money.get("currencyCode"):
+        return None
+    return int(money.get("units", 0)) * 100 + int(money.get("nanos", 0)) // 10_000_000, money["currencyCode"]
 
 
 def _when(value: str | None) -> datetime | None:
@@ -113,13 +115,13 @@ class Play:
             owned = state in OWNED and end is not None and end > datetime.now(UTC).replace(tzinfo=None)
             offer = item.get("offerDetails") or {}
             plan = item.get("autoRenewingPlan")
-            recurring, currency = _paise((plan or {}).get("recurringPrice"))
+            recurring, currency = _paise((plan or {}).get("recurringPrice")) or (None, "")
             bought = StorePurchase(
                 item.get("latestSuccessfulOrderId", ""), item.get("productId", ""),
                 (data.get("externalAccountIdentifiers") or {}).get("obfuscatedExternalAccountId", ""),
                 "purchased" if owned else "pending" if state == "SUBSCRIPTION_STATE_PENDING" else "cancelled", end,
                 base_plan_id=offer.get("basePlanId", ""), offer_id=offer.get("offerId", ""),
-                recurring_paise=None if plan is None else recurring, recurring_currency=currency,
+                recurring_paise=recurring, recurring_currency=currency,
             )  # fmt: skip
         else:
             details = item.get("productOfferDetails") or {}
@@ -132,16 +134,24 @@ class Play:
                 offer_id=details.get("offerId", ""),
             )  # fmt: skip
         if bought.state == "purchased" and bought.transaction_id:
-            bought.amount_paise, bought.currency = self._paid(bought.transaction_id)
+            if not bought.product_id or (subscription and not bought.base_plan_id):
+                raise RuntimeError("what was bought is not readable")
+            self._price(bought)
         return bought, state
 
-    def _paid(self, order_id: str) -> tuple[int, str]:
-        """What the buyer actually paid, tax and discounts included (orders.get)."""
+    def _price(self, bought: StorePurchase) -> None:
+        """The price the item was listed at, from the order. Not what the buyer paid (`total`): Google takes its own
+        discounts and Play Points off that and still pays us the listed price."""
         try:
-            order = self._api("GET", f"orders/{urllib.parse.quote(order_id, safe='')}")
+            order = self._api("GET", f"orders/{urllib.parse.quote(bought.transaction_id, safe='')}")
         except Rejected as error:  # not readable yet: ask again later, never assume the price
             raise RuntimeError("order not readable") from error
-        return _paise(order.get("total"))
+        lines = [x for x in order.get("lineItems") or [] if x.get("productId") == bought.product_id]
+        price = _paise(lines[0].get("listingPrice")) if lines else None
+        if price is None:
+            raise RuntimeError("listed price not readable")
+        bought.amount_paise, bought.currency = price
+        bought.tax_inclusive = (order.get("orderDetails") or {}).get("taxInclusive") is True
 
     def refund(self, order_id: str) -> None:
         self._api("POST", f"orders/{urllib.parse.quote(order_id, safe='')}:refund?revoke=true")
@@ -229,8 +239,9 @@ class Play:
             payment_ref=bought.transaction_id, product_id=bought.product_id, token=token,
             resumed=kind == "sub_charged" and not cancelling, cancelling=cancelling,
             amount_paise=bought.amount_paise or 0, amount_known=bought.amount_paise is not None,
-            currency=bought.currency, base_plan_id=bought.base_plan_id, offer_id=bought.offer_id,
-            recurring_paise=bought.recurring_paise, recurring_currency=bought.recurring_currency,
+            currency=bought.currency, tax_inclusive=bought.tax_inclusive, base_plan_id=bought.base_plan_id,
+            offer_id=bought.offer_id, recurring_paise=bought.recurring_paise,
+            recurring_currency=bought.recurring_currency,
             period_end=int(end.replace(tzinfo=UTC).timestamp()) if end else None,
         )  # fmt: skip
 

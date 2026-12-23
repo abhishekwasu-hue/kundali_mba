@@ -77,7 +77,8 @@ Google Play (Android app)
       `config/reports.yaml`, `config/billing.yaml` (`play_product_id`, and `play_base_plan_id` for plans: without it a
       plan is not sold on Play) and each live session
 - [ ] **Prices in Play must equal the server's prices, tax included, in INR; sell these products in India only.** The
-      server reads what was actually paid (orders API); anything else is refused and refunded
+      server reads the listed price of each order (orders API), not the amount paid, so Google-funded discounts and
+      Play Points are fine; another listed price or currency is refused and refunded
 - [ ] No offers, free trials or introductory prices on any of these products: a purchase with an offer is refused
 - [ ] On every base plan, turn **Resubscribe off**. A resubscription made in the Play Store after expiry carries no
       account id of ours, so it is not acknowledged and Google refunds it after three days (license testers always see

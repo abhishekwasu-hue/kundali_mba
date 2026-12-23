@@ -42,7 +42,8 @@ class Event:
     token: str = ""  # store events: the purchase token, to acknowledge after the grant
     resumed: bool = False  # the store says the subscription is set to renew
     cancelling: bool = False  # the store says it will not renew, though the paid period runs
-    amount_known: bool = False  # amount_paise is what the store says was paid; else it is not told
+    amount_known: bool = False  # amount_paise is the price the store listed; else it is not told
+    tax_inclusive: bool = True
     base_plan_id: str = ""
     offer_id: str = ""
     recurring_paise: int | None = None  # subscriptions: the price of the next periods, before tax
@@ -56,7 +57,8 @@ class StorePurchase:
     account_id: str  # obfuscatedAccountId / appAccountToken: our payment id
     state: str = "purchased"  # purchased|pending|cancelled
     period_end: datetime | None = None  # subscriptions: paid up to (naive UTC)
-    amount_paise: int | None = None  # what was paid; None = the store does not tell
+    amount_paise: int | None = None  # the listed price; None = the store does not tell
+    tax_inclusive: bool = True  # whether that price has the tax in it
     currency: str = "INR"
     base_plan_id: str = ""
     offer_id: str = ""

@@ -165,3 +165,4 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B131 | Where alerts and errors go | Log files only (`ALERT_CMD` empty, no error service). | An outside uptime check and an alert channel are the owner's choice. |
 | B132 | Android camera and microphone permissions in a release without calls | Left in the manifest. | Decide before the phase A upload (`docs/LAUNCH.md`). |
 | B133 | Android end-to-end test on an emulator (section 12) | Not built: CI builds a debug APK only; web flows are tested end to end. | No emulator available while building; test on real phones. |
+| B134 | Play sales where Google funds a discount or Play Points are used | Invoiced, booked and refunded at the listed price (what the developer is paid on), though the buyer paid Google less, or nothing. | Accountant: is the listed price the invoice and GST value, or the amount the buyer paid? |

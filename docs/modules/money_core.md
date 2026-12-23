@@ -46,7 +46,9 @@ Refunds to source go to the lot's payment and cannot exceed what remains in it.
 - Play (`money/play.py`) answers `paymentsUnavailable` until every `PLAY_*` setting is there; Apple always does
   (no adapter yet).
 - Play: one-time products are verified with `purchases.productsv2`, subscriptions with `subscriptionsv2`, and the
-  amount paid is read from `orders`. The product id and base plan are saved on the payment when the order is made
+  listed price (`orders` `lineItems[].listingPrice`, with `orderDetails.taxInclusive`) is read and booked: not `total`,
+  from which Google takes its own discounts and Play Points. A value that cannot be read is retried (503), never
+  refunded; a transient refund failure is 503 and reconciliation retries it. The product id and base plan are saved on the payment when the order is made
   (migration 0012); another product or base plan, any offer, a recurring price above the order's, or another amount
   buys nothing (alerts `productMismatch`, `priceMismatch`, `amountMismatch`).
 - The server consumes or acknowledges only after a grant. A purchase that cannot be delivered is marked

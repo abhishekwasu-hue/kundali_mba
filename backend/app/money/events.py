@@ -46,8 +46,10 @@ def right_product(db: Session, payment: Payment, e: Event) -> bool:
 
 
 def _amount(e: Event, expected: int) -> int:
-    """What the store says was paid; where it does not tell, the order's own price."""
-    return e.amount_paise if e.amount_known else e.amount_paise or expected
+    """The price the store listed; where it does not tell, the order's own."""
+    if not e.amount_known:
+        return e.amount_paise or expected
+    return core.store_amount(e.amount_paise, e.tax_inclusive, expected)
 
 
 def apply(db: Session, provider: str, e: Event, aged: bool = False) -> None:

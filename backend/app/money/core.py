@@ -115,6 +115,12 @@ def store_mismatch(payment: Payment, bought) -> str | None:
     return None
 
 
+def store_amount(listed: int, tax_inclusive: bool, expected: int) -> int:
+    """What to book, and hold against the order, for a store sale listed at `listed`. A price before tax cannot be
+    compared exactly (the tax charged follows the discounts), so there only a higher one than shown is wrong."""
+    return expected if not tax_inclusive and listed < expected else listed
+
+
 def description_key(db: Session, payment: Payment) -> str:
     if payment.product_type == "wallet_recharge":
         return "walletRecharge"
