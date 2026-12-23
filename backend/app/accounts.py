@@ -347,12 +347,11 @@ def schedule_deletion(db: DB, me, by_staff: bool = False) -> dict:
         raise HTTPException(409, code)
     if me.delete_after is not None and me.delete_by_staff and not by_staff:
         me.delete_by_staff = False  # the person asked too: the request is now theirs
-        db.commit()
     if me.delete_after is None:
         me.delete_by_staff = by_staff
         me.delete_after = now() + timedelta(days=get_settings().account_delete_after_days)
         notify(db, me.id, "account", "deletionScheduled", {"delete_after": me.delete_after.isoformat() + "Z"})
-        db.commit()
+    db.commit()  # also keeps the caller's audit row when nothing else changed
     return {"delete_after": me.delete_after.isoformat() + "Z"}
 
 

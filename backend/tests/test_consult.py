@@ -690,6 +690,22 @@ def test_mask_hides_dates_times_years_and_handles(secret):
     assert "•••" in masked and secret not in masked, masked
 
 
+@pytest.mark.parametrize("text", ["मेरी शादी कब होगी?", "नौकरी में बदलाव", "When may I marry?", "मेहनत का फल"])
+def test_mask_leaves_ordinary_words_that_look_like_months(text):
+    assert preview.mask(text) == text
+
+
+@pytest.mark.parametrize("secret", ["15 मे", "3 May 1990", "मई 1990"])
+def test_mask_still_hides_ambiguous_months_next_to_a_day_or_year(secret):
+    masked = preview.mask(f"ask {secret} now")
+    assert "•••" in masked and secret not in masked, masked
+
+
+@pytest.mark.parametrize("text", ["my name is Rahul Deshmukh", "माझे नाव स्नेहा पाटील", "मेरा नाम राहुल", "I am Sneha"])
+def test_an_introduction_shows_only_the_category(text):
+    assert preview.question(text, "career", ())["text"] is None
+
+
 def test_mask_short_names_on_word_boundaries_only():
     assert preview.mask("Om asked about home", ("Om",)) == "••• asked about home"
     assert preview.mask("ओम। नोकरी", ("ओम",)) == "•••। नोकरी"

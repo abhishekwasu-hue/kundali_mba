@@ -145,3 +145,4 @@ Decisions the owner must take. Each has a provisional default that is already ap
 - Legal pages and astrologer agreement: templates marked "to be reviewed by a lawyer".
 - Privacy: the owner has a backup of `documents/hba-b2-gahankhat` and asked for the remote branch to be deleted. The session's GitHub access refused the delete (HTTP 403), so the owner deletes it. Other branches stay until the owner decides.
 | B110 | Idle tickets and grievance retention | Answered tickets close after 30 idle days; resolved grievances are deleted after 1095 days; unanswered and unresolved ones stay. | Lawyer to confirm. |
+| B111 | Bank reference after a late provider answer | The provider id replaces the stored manual reference, so it could be typed again (the audit log keeps it). | Separate unique column later. |

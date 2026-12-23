@@ -110,6 +110,20 @@ def test_roles_are_least_privilege_and_audited(client, monkeypatch, admin, user)
     assert "role_grant" in actions and "user_search" in actions
 
 
+def test_role_refusals_and_revoking(client, admin, user):
+    person = uid(client, user)
+    token = ok(client.post(f"{API}/auth/guest"))["token"]
+    guest = uid(client, {"Authorization": f"Bearer {token}"})
+    body = {"role": "support", "grant": True, "reason": "joins support"}
+    refused(client.put(f"{API}/admin/users/{guest}/roles", json=body, headers=admin), 409,
+            "emailSignInNeeded")  # fmt: skip
+    ok(client.put(f"{API}/admin/users/{person}/roles", json=body, headers=admin))
+    ok(client.put(f"{API}/admin/users/{person}/roles", json=body | {"grant": False}, headers=admin))
+    with db.session() as s:
+        assert s.get(db.UserRole, (person, "support")) is None
+    ok(client.put(f"{API}/admin/users/{person}/roles", json=body | {"grant": False}, headers=admin))  # nothing to do
+
+
 def test_support_actions_on_a_user(client, admin, user):
     person = uid(client, user)
     view = ok(client.get(f"{API}/admin/users/{person}", headers=admin))

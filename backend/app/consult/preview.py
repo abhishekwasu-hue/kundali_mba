@@ -25,7 +25,10 @@ def _patterns() -> tuple[re.Pattern, ...]:
     names = {plain_text(m[lang]) for m in months for lang in ("mr", "hi", "en")}
     names |= {"ऑगस्ट", "ऑक्टोबर", "अगस्त", "अक्तूबर", "सितम्बर", "नवम्बर", "दिसम्बर"}
     names |= {"Jan", "Feb", "Mar", "Apr", "Jun", "Jul", "Aug", "Sep", "Sept", "Oct", "Nov", "Dec"}
+    ambiguous = {"मे", "मई", "may", "mar"}  # also ordinary words or parts of them: a month only next to a day or year
+    names = {n for n in names if n.lower() not in ambiguous}
     month = "(?:" + "|".join(sorted(map(re.escape, names), key=len, reverse=True)) + ")"
+    short = "(?:" + "|".join(sorted(ambiguous, key=len, reverse=True)) + ")"
     day = r"(?:\d{1,2}(?:st|nd|rd|th)?[\s,.-]*(?:of\s+)?)"
     year = r"(?:[\s,.'-]*\d{2,4})"
     half = r"(?:[ap]\.?\s?m\.?(?![a-z]))"
@@ -33,6 +36,8 @@ def _patterns() -> tuple[re.Pattern, ...]:
         PATTERNS["email"], PATTERNS["link"], PATTERNS["phone"],
         re.compile(r"(?<![\w.])@[\w.]{2,}"),
         re.compile(rf"(?<!{_LETTER}){day}?{month}(?![A-Za-z]){year}?", re.I),
+        re.compile(rf"(?<!{_LETTER}){day}{short}(?![A-Za-z]){year}?", re.I),
+        re.compile(rf"(?<!{_LETTER}){short}(?!{_LETTER}){year}", re.I),
         re.compile(r"(?<!\d)\d{1,4}\s*[/.-]\s*\d{1,2}\s*[/.-]\s*\d{2,4}(?!\d)"),  # a date
         re.compile(rf"(?<!\d)\d{{1,2}}\s*[:.]\s*\d{{2}}(?!\d)(?:\s*{half})?", re.I),  # a time, dotted too
         re.compile(rf"(?<!\d)\d{{1,2}}\s*(?:{half}|o.?clock|वाज\w*|बज\w*)", re.I),
@@ -44,6 +49,7 @@ def _patterns() -> tuple[re.Pattern, ...]:
 _DOUBT = re.compile(
     r"जन्म|पैदा|वाज(?:ता|ले|ून)|बजे|साडे|साढ़े|सव्वा|सवा\s|पावणे|पौने|मध्यरात्र|आधी\s?रात|"
     r"\b(?:born|birth|dob|noon|midnight|o.?clock|half past|quarter (?:past|to)|in the (?:morning|evening))\b|"
+    r"माझे\s+नाव|माझं\s+नाव|मेरा\s+नाम|\bmy name\b|\b(?:I am|I'm)\s+(?-i:[A-Z])[a-z]+|"  # an introduction
     r"\d{2,}", re.I)  # fmt: skip
 
 
