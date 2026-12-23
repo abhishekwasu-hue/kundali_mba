@@ -1,0 +1,544 @@
+"""Money, paid reports and subscriptions. A module flag stops new purchases only: webhooks, history, invoices,
+cancellations and refunds are always on."""
+
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response
+from pydantic import BaseModel, Field
+from sqlalchemy import and_, or_, select
+
+from backend.app.db import Profile, User, now
+from backend.app.deps import DB, Me, require, write_limit
+from backend.app.flags import enabled, feature
+from backend.app.money import billing, core, events, invoices, ledger, reconcile
+from backend.app.money.gateway import BadSignature, NotConfigured, get_gateway, get_store
+from backend.app.money.models import (
+    CreditNote,
+    Entitlement,
+    Invoice,
+    Payment,
+    Refund,
+    ReportOrder,
+    Subscription,
+)
+from backend.app.pdf import pdf_filename, render_pdf
+from backend.app.schemas import QuestionIn
+from backend.app.security import decrypt, encrypt, new_id
+from backend.narrator.schema import Lang
+
+router = APIRouter(prefix="/api/v1", tags=["money"])
+Key = Annotated[str | None, Header(alias="Idempotency-Key")]
+Platform = Literal["web", "android", "ios"]
+Id = Annotated[str, Field(max_length=32)]
+RECHARGE_FLAGS = ("consult_chat", "consult_voice", "consult_video", "appointments", "live_sessions")
+
+
+class Purchase(BaseModel):
+    platform: Platform
+    country: str = Field("IN", pattern=r"^[A-Z]{2}$")
+    coupon: str = Field("", max_length=32)
+    alternative_billing: bool = False  # India user choice on Android, only when offered
+
+
+class QuoteIn(Purchase):
+    product: Literal["report", "subscription", "wallet_recharge"]
+    product_id: str = Field("", max_length=32)
+    amount_paise: int | None = Field(None, gt=0, le=10_000_000)  # wallet recharge only
+
+
+class OrderIn(Purchase):
+    report_id: str = Field(max_length=32)
+    profile_ids: list[Id] = Field(min_length=1, max_length=1)
+    questions: list[QuestionIn] = Field([], max_length=10)
+    lang: Lang | None = None
+    quote_id: Id | None = None
+    pay_with: Literal["new_payment", "wallet"] = "new_payment"
+
+
+class SubscribeIn(Purchase):
+    plan_id: str = Field(max_length=32)
+    quote_id: Id | None = None
+
+
+class PlayVerifyIn(BaseModel):
+    payment_id: Id
+    purchase_token: str = Field(min_length=8, max_length=4096)
+
+
+class AppleVerifyIn(BaseModel):
+    payment_id: Id
+    signed_transaction: str = Field(min_length=8, max_length=16000)
+
+
+class Reason(BaseModel):
+    reason: str = Field(min_length=3, max_length=300)
+
+
+class RefundIn(Reason):
+    payment_id: Id
+    amount_paise: int = Field(gt=0, le=10_000_000)
+
+
+class AdjustmentIn(Reason):
+    user_id: Id
+    amount_paise: int = Field(ge=-10_000_000, le=10_000_000)
+
+
+class RouteIn(BaseModel):
+    product_type: str = Field(max_length=32)
+    platform: Platform
+    path: Literal["gateway", "play", "storekit", "blocked"]
+
+
+class PriceIn(BaseModel):
+    kind: Literal["report", "plan"]
+    gateway_plan_id: str | None = Field(None, max_length=64)  # plans: the gateway plan that charges this price
+    id: str = Field(max_length=32)
+    price_paise: int | None = Field(None, ge=100, le=10_000_000)  # null = not on sale
+
+
+def buyer(me: User) -> User:
+    """Purchases need an account (not a guest) whose holder confirmed being 18 or older."""
+    if me.is_guest:
+        raise HTTPException(403, "signInFirst")
+    if me.age_confirmed_at is None:
+        raise HTTPException(403, "ageNeeded")
+    return me
+
+
+def selling(db, product: str) -> None:
+    names = {"report": ("paid_reports",), "subscription": ("subscriptions",), "wallet_recharge": RECHARGE_FLAGS}
+    if not any(enabled(db, name) for name in names[product]):
+        raise HTTPException(404, "featureOff")
+
+
+def _quote(db, me: User, product: str, product_id: str, body: Purchase, amount: int | None = None):
+    return billing.make_quote(
+        db, me.id, product, product_id, platform=body.platform, country=body.country, coupon=body.coupon,
+        amount=amount, alternative_billing=body.alternative_billing,
+    )  # fmt: skip
+
+
+def page(db, model, me: User, column, cursor: str | None, limit: int, view) -> dict:
+    """Newest first, `?cursor=&limit=`."""
+    query = select(model).where(model.user_id == me.id)
+    if cursor:
+        last = db.get(model, cursor)
+        if last is None or last.user_id != me.id:
+            raise HTTPException(404, "not found")
+        at = getattr(last, column.key)
+        query = query.where(or_(column < at, and_(column == at, model.id < last.id)))
+    rows = list(db.scalars(query.order_by(column.desc(), model.id.desc()).limit(limit + 1)))
+    items = [view(r) for r in rows[:limit]]
+    return {"items": items, "next_cursor": items[-1]["id"] if len(rows) > limit else None}
+
+
+# -- quotes, wallet, verification ------------------------------------------------------------------------------
+
+
+@router.post("/quotes", status_code=201, dependencies=[write_limit])
+def create_quote(db: DB, me: Me, body: QuoteIn):
+    selling(db, body.product)
+    product_id = "" if body.product == "wallet_recharge" else body.product_id
+    quote = _quote(db, buyer(me), body.product, product_id, body, body.amount_paise)
+    db.commit()
+    return billing.quote_view(quote)
+
+
+class RechargeIn(BaseModel):
+    quote_id: Id
+
+
+@router.post("/me/wallet/recharges", status_code=201, dependencies=[write_limit])
+def recharge(db: DB, me: Me, body: RechargeIn, key: Key = None):
+    selling(db, "wallet_recharge")
+    buyer(me)
+
+    def work() -> dict:
+        quote = billing.take_quote(db, me.id, body.quote_id, "wallet_recharge", "")
+        return core.create_intent(db, me, quote)[1]
+
+    return core.idempotent(db, me.id, "recharge", key, body.model_dump(), work)
+
+
+@router.get("/me/wallet")
+def wallet(db: DB, me: Me):
+    lots = ledger.open_lots(db, me.id)
+    return {
+        "currency": "INR", "balance_paise": sum(lot.remaining_paise for lot in lots),
+        "lots": [{"funding": lot.funding_path, "remaining_paise": lot.remaining_paise, "promo": lot.promo}
+                 for lot in lots],
+    }  # fmt: skip
+
+
+def _verify(db, me: User, provider: str, payment_id: str, token: str) -> dict:
+    buyer(me)
+    try:
+        store = get_store(provider)
+    except NotConfigured as error:
+        raise HTTPException(503, "paymentsUnavailable") from error
+    payment = db.get(Payment, payment_id)
+    if payment is None or payment.user_id != me.id or payment.provider != provider:
+        raise HTTPException(404, "not found")
+    consumable = payment.product_type != "subscription"
+    items = billing.catalogue(db) if payment.product_type == "report" else billing.plans(db)
+    if payment.product_type == "wallet_recharge":
+        item = billing.billing_config(db)["wallet"].get("store_products", {}).get(str(payment.amount_paise), {})
+    else:
+        item = items.get(payment.product_id, {})
+    product_id = item.get(f"{provider}_product_id")
+    try:
+        purchase = store.verify(product_id, token)
+    except BadSignature as error:
+        raise HTTPException(422, "purchaseNotVerified") from error
+    if (purchase.state, purchase.product_id, purchase.account_id) != ("purchased", product_id, payment.id):
+        raise HTTPException(422, "purchaseNotVerified")
+    captured = core.capture(db, provider, payment.provider_ref, purchase.transaction_id, payment.amount_paise,
+                            payment.currency)  # fmt: skip
+    db.commit()
+    # acknowledged only if this is the transaction recorded for the order; otherwise the store returns the money
+    if captured is None or captured.provider_payment_id != purchase.transaction_id:
+        raise HTTPException(409, "alreadyProcessed")
+    try:  # after the grant; a failure is retried by verifying again
+        store.acknowledge(product_id, token, consumable)
+    except Exception as error:
+        core.alert(db, "notAcknowledged", payment.id)
+        db.commit()
+        raise HTTPException(503, "somethingWrong") from error
+    return {"payment_id": payment.id, "status": payment.status}
+
+
+@router.post("/payments/play/verify", dependencies=[write_limit])
+def play_verify(db: DB, me: Me, body: PlayVerifyIn):
+    return _verify(db, me, "play", body.payment_id, body.purchase_token)
+
+
+@router.post("/payments/apple/verify", dependencies=[write_limit])
+def apple_verify(db: DB, me: Me, body: AppleVerifyIn):
+    return _verify(db, me, "apple", body.payment_id, body.signed_transaction)
+
+
+async def raw_body(request: Request) -> bytes:
+    return await request.body()
+
+
+@router.post("/webhooks/{provider}")
+def webhook(provider: Literal["razorpay", "play", "apple"], request: Request, db: DB,
+            body: Annotated[bytes, Depends(raw_body)]):  # fmt: skip
+    if len(body) > 32_000:
+        raise HTTPException(413, "request too large")
+    headers = {k.lower(): v for k, v in request.headers.items()}
+    try:
+        if provider == "razorpay":
+            event = get_gateway().parse_webhook(headers, body)
+        else:
+            event = get_store(provider).parse_notification(headers, body)
+    except NotConfigured as error:
+        raise HTTPException(503, "paymentsUnavailable") from error
+    except (BadSignature, ValueError, AttributeError, TypeError) as error:
+        raise HTTPException(400, "badSignature") from error
+    try:
+        fresh = events.receive(db, provider, event, body)
+    except core.Retry as error:
+        raise HTTPException(409, "tryAgain") from error
+    return {"ok": True, "duplicate": not fresh}
+
+
+# -- invoices ----------------------------------------------------------------------------------------------
+
+
+@router.get("/me/invoices")
+def list_invoices(db: DB, me: Me, cursor: str | None = None, limit: int = Query(30, ge=1, le=100)):
+    return page(db, Invoice, me, Invoice.issued_at, cursor, limit, lambda r: invoices.view(db, r))
+
+
+@router.get("/me/invoices/{invoice_id}")
+def get_invoice(invoice_id: str, db: DB, me: Me):
+    row = db.get(Invoice, invoice_id)
+    if row is None or row.user_id != me.id:
+        raise HTTPException(404, "not found")
+    return invoices.view(db, row)
+
+
+# -- paid reports ------------------------------------------------------------------------------------------
+
+
+@router.get("/reports/catalogue", dependencies=[feature("paid_reports")])
+def report_catalogue(db: DB):
+    return {"items": [
+        {"id": key, "name": item["name_key"], "about": item["desc_key"], "price_paise": item["price_paise"],
+         "currency": "INR", "max_questions": item.get("max_questions", 0), "on_sale": bool(item["price_paise"])}
+        for key, item in billing.catalogue(db).items()
+    ]}  # fmt: skip
+
+
+def order_view(row: ReportOrder) -> dict:
+    return {"id": row.id, "report_id": row.report_id, "status": row.status, "lang": row.lang,
+            "created_at": row.created_at.isoformat() + "Z"}  # fmt: skip
+
+
+@router.post("/reports/orders", status_code=201, dependencies=[feature("paid_reports"), write_limit])
+def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
+    buyer(me)
+
+    def work() -> dict:
+        item = billing.catalogue(db).get(body.report_id)
+        if item is None:
+            raise HTTPException(404, "not found")
+        profile = db.get(Profile, body.profile_ids[0])
+        if profile is None or profile.user_id != me.id:
+            raise HTTPException(404, "not found")
+        limit = item.get("max_questions", 0)
+        if len(body.questions) > limit:
+            raise HTTPException(422, "tooManyQuestions")
+        if "questions" in item["sections"] and not body.questions:
+            raise HTTPException(422, "questionNeeded")
+        data = decrypt(profile.data_enc)
+        data["questions"] = [q.model_dump() for q in body.questions]
+        if body.quote_id:
+            quote = billing.take_quote(db, me.id, body.quote_id, "report", body.report_id)
+        else:
+            quote = _quote(db, me, "report", body.report_id, body)
+            quote.used = True
+        order = ReportOrder(
+            id=new_id(), user_id=me.id, report_id=body.report_id, profile_id=profile.id,
+            lang=body.lang or me.lang or "mr", status="awaiting_payment",
+            data_enc=encrypt({"profile": data, "as_of": str(now().date())}),
+        )  # fmt: skip
+        db.add(order)
+        db.flush()
+        if body.pay_with == "wallet":
+            payment = core.pay_from_wallet(db, me, quote, order.id)
+            intent = {"payment_id": payment.id, "path": "wallet", "amount_paise": payment.amount_paise}
+        else:
+            intent = core.create_intent(db, me, quote, order.id)[1]
+        return {"order": order_view(order), "quote": billing.quote_view(quote), "payment": intent}
+
+    return core.idempotent(db, me.id, "report_order", key, body.model_dump(mode="json"), work)
+
+
+def _order(db, me: User, order_id: str) -> ReportOrder:
+    row = db.get(ReportOrder, order_id)
+    if row is None or row.user_id != me.id:
+        raise HTTPException(404, "not found")
+    return row
+
+
+@router.get("/reports/orders")
+def list_orders(db: DB, me: Me, cursor: str | None = None, limit: int = Query(30, ge=1, le=100)):
+    return page(db, ReportOrder, me, ReportOrder.created_at, cursor, limit, order_view)
+
+
+@router.get("/reports/orders/{order_id}")
+def get_order(order_id: str, db: DB, me: Me):
+    return order_view(_order(db, me, order_id))
+
+
+@router.get("/reports/orders/{order_id}/pdf")
+def order_pdf(order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$")):
+    row = _order(db, me, order_id)
+    if row.status != "ready" or not row.document_enc:
+        raise HTTPException(409, "reportNotReady")
+    document = decrypt(row.document_enc)
+    filename = pdf_filename(document["name"], row.lang)
+    return Response(render_pdf(document, row.lang, theme), media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="{filename}"'})  # fmt: skip
+
+
+# -- subscriptions -----------------------------------------------------------------------------------------
+
+
+@router.get("/plans", dependencies=[feature("subscriptions")])
+def list_plans(db: DB):
+    return {"items": [
+        {"id": key, "name": plan["name_key"], "price_paise": plan["price_paise"], "currency": "INR",
+         "period_days": plan["period_days"], "on_sale": bool(plan["price_paise"])}
+        for key, plan in billing.plans(db).items()
+    ]}  # fmt: skip
+
+
+@router.post("/subscriptions", status_code=201, dependencies=[feature("subscriptions"), write_limit])
+def subscribe(db: DB, me: Me, body: SubscribeIn, key: Key = None):
+    buyer(me)
+
+    def work() -> dict:
+        ledger.lock_wallet(db, me.id)  # one pending or live subscription per person
+        if core.running_subscription(db, me.id):
+            raise HTTPException(409, "activeSubscription")
+        for old in db.scalars(select(Subscription).where(Subscription.user_id == me.id,
+                                                         Subscription.status.in_(("pending", "halted")))):  # fmt: skip
+            old.status = "cancelled"
+            if old.mandate_live:
+                old.mandate_cancel = "now"
+        if body.quote_id:
+            quote = billing.take_quote(db, me.id, body.quote_id, "subscription", body.plan_id)
+        else:
+            quote = _quote(db, me, "subscription", body.plan_id, body)
+            quote.used = True
+        sub = Subscription(id=new_id(), user_id=me.id, plan_id=body.plan_id, path=quote.path, status="pending")
+        db.add(sub)
+        db.flush()
+        payment, intent = core.create_intent(db, me, quote, sub.id)
+        sub.provider_ref, sub.mandate_live = payment.provider_ref, quote.path == "gateway"
+        sub.plan_amount_paise = billing.tax_of(quote.price_paise, quote.tax_rate_bps, quote.tax_inclusive)[2]
+        return {"subscription_id": sub.id, "quote": billing.quote_view(quote), "payment": intent}
+
+    reply = core.idempotent(db, me.id, "subscribe", key, body.model_dump(), work)
+    core.settle(db, limit=5)  # a subscription given up for this one must not be charged
+    return reply
+
+
+def _current(db, me: User) -> Subscription | None:
+    query = select(Subscription).where(Subscription.user_id == me.id, Subscription.status != "pending")
+    return db.scalars(query.order_by((Subscription.status == "active").desc(), Subscription.created_at.desc())).first()
+
+
+def _subscription_view(db, me: User) -> dict:
+    sub = _current(db, me)
+    keys = db.scalars(select(Entitlement.key).where(
+        Entitlement.user_id == me.id, Entitlement.revoked_at.is_(None), Entitlement.expires_at > now()))  # fmt: skip
+    return {
+        "subscription": None if sub is None else {
+            "id": sub.id, "plan_id": sub.plan_id, "status": sub.status, "path": sub.path,
+            "cancel_at_period_end": sub.cancel_at_period_end,
+            "period_end": sub.period_end.isoformat() + "Z" if sub.period_end else None,
+        },
+        "entitlements": sorted(set(keys)),
+    }  # fmt: skip
+
+
+@router.get("/me/subscription")
+def my_subscription(db: DB, me: Me):
+    return _subscription_view(db, me)
+
+
+@router.post("/me/subscription/cancel", dependencies=[write_limit])
+def cancel_subscription(db: DB, me: Me, subscription_id: str | None = Query(None, max_length=32)):
+    """Stops the renewal; the paid period stays. Without an id: whatever can still be charged, else the current."""
+    if subscription_id:
+        sub = db.get(Subscription, subscription_id)
+        sub = sub if sub and sub.user_id == me.id else None
+    else:
+        charging = select(Subscription).where(Subscription.user_id == me.id, Subscription.mandate_live)
+        sub = db.scalars(charging.order_by(Subscription.created_at.desc())).first() or _current(db, me)
+    if sub is None:
+        raise HTTPException(404, "not found")
+    if sub.mandate_live:
+        running = sub.status == "active" and sub.period_end is not None and sub.period_end > now()
+        try:
+            core.cancel_mandate(db, sub, at_cycle_end=running)
+        except Exception as error:
+            raise HTTPException(503, "somethingWrong") from error
+        db.commit()
+    elif sub.status != "active":
+        raise HTTPException(404, "not found")
+    elif sub.path != "gateway":
+        raise HTTPException(409, "cancelInStore")
+    return _subscription_view(db, me)
+
+
+# -- admin -------------------------------------------------------------------------------------------------
+
+Refunder = Annotated[User, require("finance", "money.refund")]
+Adjuster = Annotated[User, require("finance", "money.adjust")]
+Owner = Annotated[User, require("admin", "money.config")]
+
+
+@router.post("/admin/refunds", status_code=201)
+def admin_refund(db: DB, staff: Refunder, body: RefundIn, key: Key = None):
+    def work() -> dict:
+        payment = core.locked_payment(db, Payment.id == body.payment_id)
+        if payment is None:
+            raise HTTPException(404, "not found")
+        if payment.user_id == staff.id:
+            raise HTTPException(403, "notYourself")
+        if payment.provider in ("play", "apple"):
+            raise HTTPException(409, "storeRefundOnly")
+        refund = core.reserve_refund(db, payment, body.amount_paise, body.reason)
+        billing.audit(db, staff.id, "refund", payment.id, after={"refund": refund.id, "reason": body.reason},
+                      amount=body.amount_paise)  # fmt: skip
+        return {"refund_id": refund.id}
+
+    refund_id = core.idempotent(db, staff.id, "refund", key, body.model_dump(), work)["refund_id"]
+    refund = core.send_refund(db, refund_id)
+    core.settle(db, limit=5)
+    return _refund_view(db, refund)
+
+
+def _refund_view(db, refund: Refund) -> dict:
+    note = db.scalars(select(CreditNote).where(CreditNote.refund_id == refund.id)).first()
+    return {"refund_id": refund.id, "status": refund.status, "credit_note": note.number if note else None}
+
+
+@router.post("/admin/refunds/{refund_id}/retry")
+def admin_refund_retry(refund_id: str, db: DB, staff: Refunder, key: Key = None):
+    """For a refund left pending: asked again under the same provider key, or looked up."""
+
+    def work() -> dict:
+        refund = db.get(Refund, refund_id)
+        if refund is None:
+            raise HTTPException(404, "not found")
+        if refund.user_id == staff.id:
+            raise HTTPException(403, "notYourself")
+        if refund.status != "pending":
+            raise HTTPException(409, "refundNotPending")
+        billing.audit(db, staff.id, "refund_retry", refund.payment_id, after={"refund": refund.id})
+        return {"refund_id": refund.id}
+
+    core.idempotent(db, staff.id, "refund_retry", key, {"refund_id": refund_id}, work)
+    refund = core.retry_refund(db, refund_id)
+    core.settle(db, limit=5)
+    return _refund_view(db, refund)
+
+
+@router.post("/admin/adjustments", status_code=201)
+def admin_adjustment(db: DB, staff: Adjuster, body: AdjustmentIn, key: Key = None):
+    def work() -> dict:
+        ledger.lock_wallet(db, staff.id)  # one at a time per staff member, so the daily cap holds
+        return {"txn_id": core.adjust(db, staff.id, body.user_id, body.amount_paise, body.reason)}
+
+    return core.idempotent(db, staff.id, "adjustment", key, body.model_dump(), work)
+
+
+@router.get("/admin/reconciliation", dependencies=[require("finance", "money.view")])
+def reconciliation(db: DB):
+    return reconcile.report(db)
+
+
+@router.get("/admin/billing", dependencies=[require("admin", "money.config")])
+def billing_table(db: DB):
+    config = billing.billing_config(db)
+    return {"routes": config["routes"], "play_user_choice": config["play_user_choice"]}
+
+
+@router.put("/admin/billing/routes")
+def put_route(db: DB, staff: Owner, body: RouteIn):
+    known = billing.billing_config(db)["routes"]
+    if body.product_type not in known or not billing.allowed_path(body.platform, body.product_type, body.path):
+        raise HTTPException(422, "paymentPathBlocked")
+    billing.set_setting(db, staff.id, f"route:{body.product_type}:{body.platform}", body.path)
+    db.commit()
+    return billing_table(db)
+
+
+class ChoiceIn(BaseModel):
+    play_user_choice: bool
+
+
+@router.put("/admin/billing/user-choice")
+def put_user_choice(db: DB, staff: Owner, body: ChoiceIn):
+    billing.set_setting(db, staff.id, "flag:play_user_choice", body.play_user_choice)
+    db.commit()
+    return billing_table(db)
+
+
+@router.put("/admin/billing/prices")
+def put_price(db: DB, staff: Owner, body: PriceIn):
+    items = billing.catalogue(db) if body.kind == "report" else billing.plans(db)
+    if body.id not in items:
+        raise HTTPException(404, "not found")
+    billing.set_setting(db, staff.id, f"{body.kind}_price:{body.id}", body.price_paise)
+    if body.kind == "plan" and body.gateway_plan_id is not None:
+        billing.set_setting(db, staff.id, f"plan_gateway:{body.id}", body.gateway_plan_id)
+    db.commit()
+    return {"kind": body.kind, "id": body.id, "price_paise": body.price_paise}

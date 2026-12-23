@@ -1,0 +1,79 @@
+"""Module C: paid report orders. The text is composed from the computed chart and the interpretation library."""
+
+import logging
+from datetime import date, datetime, timedelta
+
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from backend.app import service
+from backend.app.db import User, now
+from backend.app.money import billing
+from backend.app.money.core import alert
+from backend.app.money.models import ReportOrder
+from backend.app.notify import notify
+from backend.app.part1 import build_part1
+from backend.app.schemas import ProfileData
+from backend.app.security import decrypt, encrypt
+from backend.narrator.composer import RulesNarrator
+from backend.narrator.schema import section_ids
+
+log = logging.getLogger(__name__)
+MAX_ATTEMPTS = 5
+
+
+def compose(data: dict, lang: str, sections: list[str]) -> dict:
+    """The document the PDF template prints, with only the sections this report sells."""
+    profile = ProfileData(**data["profile"])
+    chart, transits, report = service.compute(profile.birth, date.fromisoformat(data["as_of"]))
+    person = service.person_of(profile)
+    wanted = [s for s in section_ids(person)
+              if s in sections or (s.startswith("question_") and "questions" in sections)]  # fmt: skip
+    analysis = RulesNarrator().narrate(chart, report, person, lang, only=wanted)
+    birth = profile.birth.model_dump(mode="json")
+    return {
+        "name": profile.name, "lang": lang, "status": "ready",
+        "birth": {k: birth[k] for k in ("birth_date", "birth_time", "time_accuracy", "place_name")},
+        "part1": build_part1(chart, transits, report, lang),
+        "sections": analysis.model_dump()["sections"],
+    }  # fmt: skip
+
+
+def run_one(db: Session, at: datetime | None = None) -> bool:
+    """Write the oldest paid report that is waiting. Commits."""
+    current = at or now()
+    query = (
+        select(ReportOrder)
+        .where(ReportOrder.status == "queued",
+               (ReportOrder.locked_until.is_(None)) | (ReportOrder.locked_until < current))
+        .order_by(ReportOrder.created_at)
+        .limit(1)
+        .with_for_update(skip_locked=True)
+    )  # fmt: skip
+    order = db.scalars(query).first()
+    if order is None:
+        db.rollback()
+        return False
+    order.locked_until, order.attempts = current + timedelta(minutes=10), order.attempts + 1
+    db.commit()
+    order_id = order.id
+    try:
+        item = billing.catalogue(db)[order.report_id]
+        document = compose(decrypt(order.data_enc), order.lang, item["sections"])
+        order = db.get(ReportOrder, order_id, with_for_update=True, populate_existing=True)
+        if order.status == "queued":  # a refund may have arrived meanwhile
+            order.document_enc, order.status = encrypt(document), "ready"
+            if db.get(User, order.user_id):
+                notify(db, order.user_id, "reports", "reportReady", {"order_id": order.id})
+        db.commit()
+    except Exception as error:
+        db.rollback()
+        log.error("a paid report could not be written: %s", type(error).__name__)
+        order = db.get(ReportOrder, order_id, populate_existing=True)
+        if order and order.status == "queued":
+            order.locked_until = current + timedelta(minutes=5 * order.attempts)
+            if order.attempts >= MAX_ATTEMPTS:
+                order.status = "failed"
+                alert(db, "reportFailed", order.id)
+            db.commit()
+    return True

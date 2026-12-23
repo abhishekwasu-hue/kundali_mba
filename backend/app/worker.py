@@ -5,6 +5,7 @@ import threading
 import time
 
 from backend.app import alerts, db, privacy, service
+from backend.app.money import core, reconcile, reports
 
 log = logging.getLogger(__name__)
 
@@ -18,7 +19,9 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                     last_purge = time.monotonic()  # first, so that a failing purge does not run in a loop
                     service.purge_expired(session)
                     privacy.purge(session)
-                if service.run_one_job(session) or privacy.run_one_export(session) or alerts.run_one(session):
+                    reconcile.daily(session)
+                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
+                if any(step(session) for step in steps):
                     continue
         except Exception:
             log.exception("worker loop error")

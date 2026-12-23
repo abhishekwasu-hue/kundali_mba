@@ -35,3 +35,31 @@ Each credit creates a lot (`path`, payment, remaining, promo flag). Spend order:
 | promo or referral | yes | no |
 
 Refunds to source go to the lot's payment and cannot exceed what remains in it.
+
+## As built (M3)
+
+- Payment paths also include `wallet` (digital goods paid with credit; no second tax invoice, it was issued at
+  recharge). Funding paths: `gateway_web`, `gateway_app` (real-time only), `play`, `promo`.
+- `POST /me/wallet/recharges {quote_id}` (Idempotency-Key), `GET /me/wallet`,
+  `PUT /admin/billing/routes|user-choice|prices` (role admin, audit-logged).
+- A store purchase is sold at the store's price, so a quote with a coupon is refused on Play and StoreKit.
+- Play and Apple answer `paymentsUnavailable` until an adapter is installed in `money/gateway.py` `STORES`.
+- Refunds of store purchases are made in the store and recorded from its notification.
+
+## Refunds, subscriptions and stray money
+
+- Money that cannot buy its order (second or wrong-amount charge) is its own paid payment (`ungranted`, held in
+  `suspense`), refundable by staff. Charges for a cancelled order, a deleted account, a replaced or second
+  subscription or after a subscription refund are refunded automatically (store charges raise `refundInStore`).
+- `refund.failed` puts a done refund back (`refund_reversal`, alert `creditNoteToReverse`). Reconciliation looks up
+  pending refunds; `POST /admin/refunds/{id}/retry` asks again.
+- `subscriptions.mandate_live` says whether the gateway can still charge, apart from `status`; cancellations that
+  fail are retried. One pending or live subscription per person; `cancel?subscription_id=`.
+- A full refund ends access only when the charge paid for the current period, and always cancels the mandate.
+- Staff cannot refund or adjust themselves; debits take promo credit only. In production nothing is sold while
+  tax applies and seller name, address, GSTIN or SAC is empty.
+- An automatic refund the provider refuses stays pending (`autoRefundFailed`, retried with backoff, admin retry,
+  reported by reconciliation) and blocks account deletion. The worker sends what is owed; webhooks only record it.
+- A renewal is accepted at the plan's full price or at the last charged amount and invoiced as charged. Any other
+  subscription amount is refunded and the mandate cancelled.
+- A coupon's per-person limit is checked again when the money arrives; a payment over it is refunded.

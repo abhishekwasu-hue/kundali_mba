@@ -1,0 +1,225 @@
+"""BillingRouter, the price lists, tax and quotes (docs/modules/billing_router.md)."""
+
+import json
+from datetime import date, timedelta
+from functools import lru_cache
+from pathlib import Path
+from typing import NamedTuple
+
+import yaml
+from fastapi import HTTPException
+from sqlalchemy import and_, func, or_, select
+from sqlalchemy.orm import Session
+
+from backend.app.config import get_settings
+from backend.app.db import now
+from backend.app.money.models import AuditLog, MoneySetting, Payment, Quote
+from backend.app.security import new_id
+
+CONFIG = Path(__file__).resolve().parents[3] / "config"
+PLATFORMS = ("web", "android", "ios")
+PATHS = ("gateway", "play", "storekit", "blocked")
+PHYSICAL = {"physical_good", "physical_service"}
+IOS_DIGITAL = {"report", "subscription", "live_session", "async_consultation"}
+REFUND_TERMS = {"report": "refundTermsDigital", "subscription": "refundTermsSubscription",
+                "wallet_recharge": "refundTermsWallet"}  # fmt: skip
+
+
+class PaymentPath(NamedTuple):
+    path: str
+    user_choice: bool = False
+
+
+@lru_cache(maxsize=8)
+def _load(path: str) -> dict:
+    return yaml.safe_load(Path(path).read_text(encoding="utf-8")) or {}
+
+
+def _overrides(db: Session, prefix: str) -> dict[str, object]:
+    rows = db.scalars(select(MoneySetting).where(MoneySetting.key.startswith(prefix)))
+    return {row.key.removeprefix(prefix): json.loads(row.value) for row in rows}
+
+
+def billing_config(db: Session) -> dict:
+    """config/billing.yaml with the admin's overrides on top."""
+    base = _load(get_settings().billing_file or str(CONFIG / "billing.yaml"))
+    routes = {product: dict(row) for product, row in base.get("routes", {}).items()}
+    for key, value in _overrides(db, "route:").items():
+        product, platform = key.split(":")
+        routes.setdefault(product, {})[platform] = value
+    choice = _overrides(db, "flag:").get("play_user_choice", base.get("play_user_choice", False))
+    return {**base, "routes": routes, "play_user_choice": choice is True}
+
+
+def _priced(db: Session, items: dict, prefix: str) -> dict[str, dict]:
+    prices = _overrides(db, prefix)
+    return {key: {**item, "price_paise": prices.get(key, item.get("price_paise"))} for key, item in items.items()}
+
+
+def catalogue(db: Session) -> dict[str, dict]:
+    return _priced(db, _load(get_settings().reports_file or str(CONFIG / "reports.yaml")).get("reports", {}),
+                   "report_price:")  # fmt: skip
+
+
+def plans(db: Session) -> dict[str, dict]:
+    refs = _overrides(db, "plan_gateway:")
+    items = _priced(db, billing_config(db).get("plans", {}), "plan_price:")
+    return {k: {**v, "gateway_plan_id": refs.get(k, v.get("gateway_plan_id", ""))} for k, v in items.items()}
+
+
+def allowed_path(platform: str, product_type: str, path: str) -> bool:
+    """What no configuration can change: physical never through a store, iOS digital never through the gateway."""
+    if product_type in PHYSICAL and path in ("play", "storekit"):
+        return False
+    if platform == "ios" and product_type in IOS_DIGITAL and path == "gateway":
+        return False
+    if path == "play":
+        return platform == "android"
+    return path != "storekit" or platform == "ios"
+
+
+def route(platform: str, country: str, product_type: str, settings: dict) -> PaymentPath:
+    """How a purchase is paid. `platform` is what the client says; unknown combinations are blocked."""
+    routes = settings.get("routes", {})
+    path = routes.get(product_type, {}).get(platform)
+    row = product_type
+    if path == "wallet_recharge" and product_type == "realtime_session":
+        row = "wallet_recharge"
+        path = routes.get(row, {}).get(platform)
+    if platform not in PLATFORMS or path not in PATHS or not allowed_path(platform, row, path):
+        return PaymentPath("blocked")
+    choice = path == "play" and country == "IN" and settings.get("play_user_choice") is True
+    return PaymentPath(path, choice)
+
+
+def tax_of(amount: int, rate_bps: int, inclusive: bool) -> tuple[int, int, int]:
+    """(taxable, tax, total) in paise, rounded half up."""
+    if inclusive:
+        taxable = (amount * 10000 + (10000 + rate_bps) // 2) // (10000 + rate_bps)
+        return taxable, amount - taxable, amount
+    tax = (amount * rate_bps + 5000) // 10000
+    return amount, tax, amount + tax
+
+
+def product(db: Session, product_type: str, product_id: str, amount: int | None) -> tuple[int, dict]:
+    """The server's price of a product, and its catalogue entry. The client never sets a price."""
+    if product_type == "wallet_recharge":
+        wallet = billing_config(db).get("wallet", {})
+        if amount is None or not wallet.get("min_recharge_paise", 1) <= amount <= wallet.get("max_recharge_paise", 0):
+            raise HTTPException(422, "badAmount")
+        return amount, {"name_key": "walletRecharge", **wallet.get("store_products", {}).get(str(amount), {})}
+    items = catalogue(db) if product_type == "report" else plans(db) if product_type == "subscription" else {}
+    item = items.get(product_id)
+    if item is None:
+        raise HTTPException(404, "not found")
+    if not item.get("price_paise"):
+        raise HTTPException(409, "priceUnavailable")
+    return item["price_paise"], item
+
+
+def coupon_rule(db: Session, code: str) -> dict | None:
+    return billing_config(db).get("coupons", {}).get(code)
+
+
+def coupon_uses(db: Session, user_id: str, code: str, but_quote: str = "", held: bool = True) -> int:
+    """Quotes of this person that used the code: paid ones and, with `held`, those whose payment can still arrive
+    (waiting or failed, quote still open). Renewals share a quote, so they are one use."""
+    counted = Payment.status.in_(("paid", "partially_refunded", "refunded"))
+    if held:
+        counted = or_(counted, and_(Payment.status.in_(("created", "failed")), Quote.expires_at > now()))
+    return db.scalar(
+        select(func.count(func.distinct(Quote.id))).select_from(Payment).join(Quote, Quote.id == Payment.quote_id)
+        .where(Payment.user_id == user_id, Quote.coupon == code, Quote.id != but_quote, Payment.ungranted.is_(False),
+               counted)
+    )  # fmt: skip
+
+
+def check_coupon_uses(db: Session, user_id: str, code: str) -> None:
+    """A use counts once it is paid, and is held while an order's quote is still open."""
+    limit = (coupon_rule(db, code) or {}).get("uses_per_user")
+    if limit and coupon_uses(db, user_id, code) >= limit:
+        raise HTTPException(422, "badCoupon")
+
+
+def _discount(db: Session, user_id: str, code: str, product_type: str, price: int) -> int:
+    rule = coupon_rule(db, code)
+    if (
+        rule is None
+        or product_type == "wallet_recharge"
+        or product_type not in rule.get("products", [product_type])
+        or (rule.get("expires_on") and date.fromisoformat(str(rule["expires_on"])) < now().date())
+    ):
+        raise HTTPException(422, "badCoupon")
+    # a subscription is charged by the gateway from its plan: a discount exists there only as a gateway offer
+    if product_type == "subscription" and not rule.get("gateway_offer_id"):
+        raise HTTPException(422, "badCoupon")
+    check_coupon_uses(db, user_id, code)
+    off = rule.get("paise_off") or price * rule.get("percent_off", 0) // 100
+    return max(0, min(off, price - 100))  # a payment is at least one rupee
+
+
+def make_quote(db: Session, user_id: str, product_type: str, product_id: str = "", *, platform: str,
+               country: str = "IN", coupon: str = "", amount: int | None = None,
+               alternative_billing: bool = False) -> Quote:  # fmt: skip
+    s = get_settings()
+    seller = (s.seller_name, s.seller_address, s.seller_gstin, s.sac_code)
+    if s.production and s.tax_rate_bps > 0 and not all(v.strip() for v in seller):
+        raise HTTPException(503, "paymentsUnavailable")  # a tax invoice could not be issued
+    price, _ = product(db, product_type, product_id, amount)
+    chosen = route(platform, country, product_type, billing_config(db))
+    path = "gateway" if chosen.user_choice and alternative_billing else chosen.path
+    discount = _discount(db, user_id, coupon, product_type, price) if coupon else 0
+    # a wallet is credited with exactly what was asked for, so its tax is always inside the amount
+    inclusive = s.tax_inclusive or product_type == "wallet_recharge"
+    taxable, tax, total = tax_of(price - discount, s.tax_rate_bps, inclusive)
+    quote = Quote(
+        id=new_id(), user_id=user_id, product_type=product_type, product_id=product_id, platform=platform,
+        country=country, path=path, user_choice=chosen.user_choice, price_paise=price, discount_paise=discount,
+        coupon=coupon, taxable_paise=taxable, tax_rate_bps=s.tax_rate_bps, tax_inclusive=inclusive,
+        tax_paise=tax, total_paise=total, currency="INR", refund_terms=REFUND_TERMS[product_type],
+        expires_at=now() + timedelta(minutes=s.quote_minutes),
+    )  # fmt: skip
+    db.add(quote)
+    db.flush()
+    return quote
+
+
+def quote_view(q: Quote) -> dict:
+    return {
+        "id": q.id, "product": q.product_type, "product_id": q.product_id, "path": q.path,
+        "user_choice": q.user_choice, "price_paise": q.price_paise, "discount_paise": q.discount_paise,
+        "coupon": q.coupon or None, "tax_rate_bps": q.tax_rate_bps, "tax_inclusive": q.tax_inclusive,
+        "tax_paise": q.tax_paise, "total_paise": q.total_paise, "currency": q.currency,
+        "refund_terms": q.refund_terms, "expires_at": q.expires_at.isoformat() + "Z",
+    }  # fmt: skip
+
+
+def take_quote(db: Session, user_id: str, quote_id: str, product_type: str, product_id: str) -> Quote:
+    """A quote pays for one thing once; its row is locked while that is decided."""
+    query = select(Quote).where(Quote.id == quote_id).with_for_update().execution_options(populate_existing=True)
+    quote = db.scalars(query).first()
+    if (
+        quote is None
+        or quote.user_id != user_id
+        or (quote.product_type, quote.product_id) != (product_type, product_id)
+    ):
+        raise HTTPException(404, "not found")
+    if quote.used or quote.expires_at < now():
+        raise HTTPException(409, "quoteExpired")
+    quote.used = True
+    return quote
+
+
+def audit(db: Session, actor_id: str, action: str, target: str, before="", after="", amount: int = 0) -> None:
+    db.add(AuditLog(actor_id=actor_id, action=action, target=target, before=json.dumps(before),
+                    after=json.dumps(after), amount_paise=amount))  # fmt: skip
+
+
+def set_setting(db: Session, actor_id: str, key: str, value) -> None:
+    row = db.get(MoneySetting, key)
+    before = json.loads(row.value) if row else None
+    if row is None:
+        row = MoneySetting(key=key)
+        db.add(row)
+    row.value, row.updated_by, row.updated_at = json.dumps(value), actor_id, now()
+    audit(db, actor_id, "setting", key, before, value)

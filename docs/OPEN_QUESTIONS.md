@@ -95,3 +95,14 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B69 | Matching sides | `a` is the groom and `b` the bride of the classical tables. | The app labels them so. |
 | B70 | Chalit view and offline entry points | Chalit is a table; entry points are hidden when `/meta` cannot be read. | Change if wanted. |
 | B71 | Alerts coverage | Self, horoscope and daily-horoscope profiles, 3 days ahead; page shows 90 days. | Cost per user. |
+| B72 | Who may buy and pay | Signed-in accounts only; adults confirmed on the server. | Guests buy nothing. |
+| B73 | Client platform is only a claim | `trust_web_platform` off; a client claiming `web` could still spend Play credit on digital goods. | Store rule risk; owner's legal review before launch. |
+| B74 | Tax and invoices | Wallet recharge invoiced with tax at recharge (no second invoice on spend); 18%, SAC and `KM/26-27/000001` are placeholders. | Accountant to confirm. |
+| B75 | Store prices and coupons | Store sets the price; coupons refused on Play and StoreKit. No real store adapter yet. | Owner accounts needed. |
+| B76 | Raw webhook retention | Kept encrypted with no expiry; may hold email or phone. | Set a retention period. |
+| B77 | Staff money caps | Adjustment ₹1,000 each, ₹5,000 per staff per day; not their own wallet. | Owner to set. |
+| B78 | Razorpay behaviour | Built from knowledge: `refund.failed`, plan and refund lookups, offers, mandate cancel, retry window (12 h). Never run against Razorpay. | Confirm in test mode once keys exist. |
+| B79 | Subscription and charge lock order | A narrow deadlock is possible; PostgreSQL aborts one and it is retried. Untested. | Watch in load tests (M9). |
+| B80 | App gaps before payments go live | No resume or cancel for an unpaid order; recharge packs hardcoded in the app; no wallet history list; subscriptions not payable from wallet; a subscription quote does not warn about a running one. | Fix before enabling `paid_reports` or `subscriptions`. |
+| B81 | A refund the provider will never make | Retried daily; no audited close-by-hand action yet. | Add with the admin panel (M6). |
+| B82 | Recharge packs | ₹100, 200, 500, 1000; shown only when a consultation flag is on. | Owner to set. |

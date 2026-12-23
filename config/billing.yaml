@@ -1,0 +1,53 @@
+# Which payment path each purchase takes: platform -> product type -> path (gateway | play | storekit | blocked).
+# The admin can override a cell (PUT /api/v1/admin/billing/routes); every change is audit-logged.
+# Physical goods never go through Play or StoreKit, and iOS digital goods never go through the gateway.
+routes:
+  report: {web: gateway, android: play, ios: storekit}
+  subscription: {web: gateway, android: play, ios: storekit}
+  live_session: {web: gateway, android: play, ios: storekit}
+  async_consultation: {web: gateway, android: play, ios: storekit}
+  realtime_session: {web: gateway, android: wallet_recharge, ios: gateway}  # android: as the wallet recharge row
+  wallet_recharge: {web: gateway, android: play, ios: gateway}
+  physical_good: {web: gateway, android: gateway, ios: gateway}
+  physical_service: {web: gateway, android: gateway, ios: gateway}
+
+# India user choice billing next to Play billing; off until the owner's legal review.
+play_user_choice: false
+
+# The app says which platform it is on; the server cannot check it. While false, a gateway recharge never buys
+# digital goods, whatever platform it claimed (real-time sessions only).
+trust_web_platform: false
+
+wallet:
+  min_recharge_paise: 10000
+  max_recharge_paise: 500000
+  # store products for recharge amounts: "<amount in paise>": {play_product_id: ..., apple_product_id: ...}
+  store_products: {}
+
+# Limits on manual money moves by staff.
+caps:
+  adjustment_paise: 100000       # one adjustment
+  adjustment_day_paise: 500000   # all adjustments of one staff member in a day
+
+# code: {percent_off: 10} or {paise_off: 5000}; optional products, expires_on (YYYY-MM-DD), uses_per_user.
+# A subscription coupon also needs gateway_offer_id, an offer at the gateway giving the same discount.
+coupons: {}
+
+# plan_id: price_paise null = not on sale. gateway_plan_id must charge exactly that price (checked at sale).
+plans:
+  monthly:
+    period_days: 30
+    price_paise: null
+    grants: [premium]
+    name_key: planMonthly
+    gateway_plan_id: ""
+    play_product_id: ""
+    apple_product_id: ""
+  yearly:
+    period_days: 365
+    price_paise: null
+    grants: [premium]
+    name_key: planYearly
+    gateway_plan_id: ""
+    play_product_id: ""
+    apple_product_id: ""

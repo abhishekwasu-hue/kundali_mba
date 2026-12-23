@@ -1342,4 +1342,322 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get placeLabel => 'Place (city, taluka or village)';
+
+  @override
+  String get ageNeeded => 'Please confirm that you are 18 or older to buy.';
+
+  @override
+  String get priceUnavailable => 'This is not on sale right now.';
+
+  @override
+  String get paymentsUnavailable => 'Payments are not available right now. Please try again later.';
+
+  @override
+  String get paymentPathBlocked => 'This cannot be bought on this device.';
+
+  @override
+  String get quoteExpired => 'The price needs to be checked again. Please try once more.';
+
+  @override
+  String get badCoupon => 'This coupon code does not apply.';
+
+  @override
+  String get badAmount => 'This amount is not allowed.';
+
+  @override
+  String get badSignature => 'The request could not be verified.';
+
+  @override
+  String get tryAgain => 'Please try again in a little while.';
+
+  @override
+  String get idempotencyKeyNeeded => 'The request is incomplete. Please update the app.';
+
+  @override
+  String get idempotencyKeyReused => 'This request was already sent with different details.';
+
+  @override
+  String get purchaseNotVerified => 'The purchase could not be verified.';
+
+  @override
+  String get alreadyProcessed => 'This transaction was already recorded.';
+
+  @override
+  String get refundTooLarge => 'The refund is more than what can be returned.';
+
+  @override
+  String get storeRefundOnly => 'This purchase can only be refunded through the app store.';
+
+  @override
+  String get refundPending => 'A refund is still being processed.';
+
+  @override
+  String get adjustmentTooLarge => 'The amount is over the limit.';
+
+  @override
+  String get walletBalanceLow => 'There is not enough wallet credit for this purchase.';
+
+  @override
+  String get walletBalance => 'Use your wallet credit or ask for a refund before deleting the account.';
+
+  @override
+  String get activeSubscription => 'You already have a running subscription.';
+
+  @override
+  String get planUnavailable => 'This plan is not available right now.';
+
+  @override
+  String get cancelInStore => 'Cancel this subscription in the app store.';
+
+  @override
+  String get reportNotReady => 'The report is not ready yet.';
+
+  @override
+  String get questionNeeded => 'Write at least one question for this report.';
+
+  @override
+  String get paymentReceived => 'We have received your payment.';
+
+  @override
+  String get refundDone => 'Your refund has been sent.';
+
+  @override
+  String get reportReady => 'Your report is ready.';
+
+  @override
+  String get walletRecharge => 'Wallet recharge';
+
+  @override
+  String get refundTermsDigital => 'A full refund is given if the report cannot be prepared.';
+
+  @override
+  String get refundTermsSubscription => 'You can cancel at any time; it stays on until the end of the paid period.';
+
+  @override
+  String get refundTermsWallet => 'Unused credit can be refunded.';
+
+  @override
+  String get reportCareer => 'Career report';
+
+  @override
+  String get reportCareerAbout => 'Detailed guidance on work, money and learning.';
+
+  @override
+  String get reportFamily => 'Family report';
+
+  @override
+  String get reportFamilyAbout => 'Guidance on family, mind and daily routine.';
+
+  @override
+  String get reportYear => 'Year ahead report';
+
+  @override
+  String get reportYearAbout => 'Current transits and a plan for the next twelve months.';
+
+  @override
+  String get reportQuestions => 'Questions report';
+
+  @override
+  String get reportQuestionsAbout => 'Answers to up to five of your questions from your chart.';
+
+  @override
+  String get planMonthly => 'Monthly plan';
+
+  @override
+  String get planYearly => 'Yearly plan';
+
+  @override
+  String get reportPending =>
+      'A report you paid for is not delivered yet. You can delete the account once it is ready or refunded.';
+
+  @override
+  String get notYourself => 'You cannot do this on your own account.';
+
+  @override
+  String get refundNotPending => 'This refund is not pending.';
+
+  @override
+  String get paidReports => 'Detailed reports';
+
+  @override
+  String get myReports => 'My reports';
+
+  @override
+  String get orderReport => 'Order this report';
+
+  @override
+  String get taxAtCheckout => 'Tax is shown at the next step';
+
+  @override
+  String get chooseProfile => 'Whose report?';
+
+  @override
+  String get noProfileForReport => 'First save a profile with birth details for the report.';
+
+  @override
+  String get questionShort => 'Each question needs at least 3 characters.';
+
+  @override
+  String get couponOptional => 'Coupon code (optional)';
+
+  @override
+  String get seePrice => 'See the price';
+
+  @override
+  String get priceSummary => 'Price details';
+
+  @override
+  String get price => 'Price';
+
+  @override
+  String get discount => 'Discount';
+
+  @override
+  String taxIncluded(String percent) {
+    return 'Tax $percent% (included)';
+  }
+
+  @override
+  String taxAdded(String percent) {
+    return 'Tax $percent%';
+  }
+
+  @override
+  String get refundTerms => 'Refund terms';
+
+  @override
+  String get paymentsNotYet => 'Payments are not available yet. You have not been charged.';
+
+  @override
+  String payAmount(String amount) {
+    return 'Pay $amount';
+  }
+
+  @override
+  String payFromWallet(String balance) {
+    return 'Pay from wallet (balance $balance)';
+  }
+
+  @override
+  String get ageTitle => 'Confirm your age';
+
+  @override
+  String get ageAsk => 'You must be 18 or older to buy.';
+
+  @override
+  String get ageYes => 'I am 18 or older';
+
+  @override
+  String get noReports => 'No reports ordered yet.';
+
+  @override
+  String get refresh => 'Refresh';
+
+  @override
+  String get orderAwaitingPayment => 'Waiting for payment';
+
+  @override
+  String get orderPreparing => 'Being prepared';
+
+  @override
+  String get orderReady => 'Ready';
+
+  @override
+  String get orderFailed => 'Could not be prepared';
+
+  @override
+  String get orderRefunded => 'Refunded';
+
+  @override
+  String get wallet => 'Wallet';
+
+  @override
+  String get walletBalanceTitle => 'Balance';
+
+  @override
+  String get addMoney => 'Add money';
+
+  @override
+  String get creditPromo => 'Gift credit';
+
+  @override
+  String get creditPlay => 'Added through Google Play';
+
+  @override
+  String get creditAdded => 'Added credit';
+
+  @override
+  String get invoices => 'Invoices';
+
+  @override
+  String get invoice => 'Tax invoice';
+
+  @override
+  String get noInvoices => 'No invoices yet.';
+
+  @override
+  String get invoiceNumber => 'Invoice number';
+
+  @override
+  String get date => 'Date';
+
+  @override
+  String get seller => 'Seller';
+
+  @override
+  String get buyer => 'Buyer';
+
+  @override
+  String get taxableValue => 'Taxable value';
+
+  @override
+  String get creditNote => 'Credit note';
+
+  @override
+  String get refunded => 'Refunded';
+
+  @override
+  String get plans => 'Plans';
+
+  @override
+  String everyDays(String days) {
+    return 'every $days days';
+  }
+
+  @override
+  String get choosePlan => 'Choose this plan';
+
+  @override
+  String get mySubscription => 'My subscription';
+
+  @override
+  String get noSubscription => 'You have no subscription.';
+
+  @override
+  String get subActive => 'Active';
+
+  @override
+  String get subCancelled => 'Cancelled';
+
+  @override
+  String get subEnded => 'Ended';
+
+  @override
+  String get subHalted => 'Paused because a payment failed';
+
+  @override
+  String renewsOn(String date) {
+    return 'Renews on $date';
+  }
+
+  @override
+  String endsOn(String date) {
+    return 'Ends on $date';
+  }
+
+  @override
+  String get cancelSubscription => 'Cancel subscription';
+
+  @override
+  String get cancelSubscriptionAsk => 'Renewal will stop. The plan stays on until the end of the paid period.';
 }

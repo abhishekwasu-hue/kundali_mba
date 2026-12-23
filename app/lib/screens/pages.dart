@@ -13,6 +13,7 @@ import '../widgets/common.dart';
 import 'free/entry.dart';
 import 'free/panchang.dart';
 import 'place_field.dart';
+import 'money/common.dart';
 
 const _defaultPlace = {'name': 'Pune', 'latitude': 18.5204, 'longitude': 73.8567};
 
@@ -289,6 +290,7 @@ class SettingsScreen extends ConsumerWidget {
               ],
             ),
           ),
+          const MoneyLinks(),
           Panel(
             title: l.theme,
             child: Column(

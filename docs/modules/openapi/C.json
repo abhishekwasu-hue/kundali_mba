@@ -1,0 +1,1854 @@
+{
+ "components": {
+  "schemas": {
+   "AdjustmentIn": {
+    "properties": {
+     "amount_paise": {
+      "maximum": 10000000.0,
+      "minimum": -10000000.0,
+      "title": "Amount Paise",
+      "type": "integer"
+     },
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     },
+     "user_id": {
+      "maxLength": 32,
+      "title": "User Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reason",
+     "user_id",
+     "amount_paise"
+    ],
+    "title": "AdjustmentIn",
+    "type": "object"
+   },
+   "AppleVerifyIn": {
+    "properties": {
+     "payment_id": {
+      "maxLength": 32,
+      "title": "Payment Id",
+      "type": "string"
+     },
+     "signed_transaction": {
+      "maxLength": 16000,
+      "minLength": 8,
+      "title": "Signed Transaction",
+      "type": "string"
+     }
+    },
+    "required": [
+     "payment_id",
+     "signed_transaction"
+    ],
+    "title": "AppleVerifyIn",
+    "type": "object"
+   },
+   "ChoiceIn": {
+    "properties": {
+     "play_user_choice": {
+      "title": "Play User Choice",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "play_user_choice"
+    ],
+    "title": "ChoiceIn",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "OrderIn": {
+    "properties": {
+     "alternative_billing": {
+      "default": false,
+      "title": "Alternative Billing",
+      "type": "boolean"
+     },
+     "country": {
+      "default": "IN",
+      "pattern": "^[A-Z]{2}$",
+      "title": "Country",
+      "type": "string"
+     },
+     "coupon": {
+      "default": "",
+      "maxLength": 32,
+      "title": "Coupon",
+      "type": "string"
+     },
+     "lang": {
+      "anyOf": [
+       {
+        "enum": [
+         "mr",
+         "hi",
+         "en"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lang"
+     },
+     "pay_with": {
+      "default": "new_payment",
+      "enum": [
+       "new_payment",
+       "wallet"
+      ],
+      "title": "Pay With",
+      "type": "string"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "profile_ids": {
+      "items": {
+       "maxLength": 32,
+       "type": "string"
+      },
+      "maxItems": 1,
+      "minItems": 1,
+      "title": "Profile Ids",
+      "type": "array"
+     },
+     "questions": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/QuestionIn"
+      },
+      "maxItems": 10,
+      "title": "Questions",
+      "type": "array"
+     },
+     "quote_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quote Id"
+     },
+     "report_id": {
+      "maxLength": 32,
+      "title": "Report Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "platform",
+     "report_id",
+     "profile_ids"
+    ],
+    "title": "OrderIn",
+    "type": "object"
+   },
+   "PlayVerifyIn": {
+    "properties": {
+     "payment_id": {
+      "maxLength": 32,
+      "title": "Payment Id",
+      "type": "string"
+     },
+     "purchase_token": {
+      "maxLength": 4096,
+      "minLength": 8,
+      "title": "Purchase Token",
+      "type": "string"
+     }
+    },
+    "required": [
+     "payment_id",
+     "purchase_token"
+    ],
+    "title": "PlayVerifyIn",
+    "type": "object"
+   },
+   "PriceIn": {
+    "properties": {
+     "gateway_plan_id": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gateway Plan Id"
+     },
+     "id": {
+      "maxLength": 32,
+      "title": "Id",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "report",
+       "plan"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "price_paise": {
+      "anyOf": [
+       {
+        "maximum": 10000000.0,
+        "minimum": 100.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Price Paise"
+     }
+    },
+    "required": [
+     "kind",
+     "id"
+    ],
+    "title": "PriceIn",
+    "type": "object"
+   },
+   "QuestionIn": {
+    "properties": {
+     "category": {
+      "default": "other",
+      "enum": [
+       "career",
+       "money",
+       "education",
+       "family",
+       "marriage",
+       "health_lifestyle",
+       "business",
+       "other"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Text",
+      "type": "string"
+     },
+     "topic": {
+      "anyOf": [
+       {
+        "enum": [
+         "career",
+         "money",
+         "trading",
+         "education",
+         "marriage",
+         "children",
+         "home",
+         "health",
+         "travel",
+         "spiritual",
+         "timing"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Topic"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "QuestionIn",
+    "type": "object"
+   },
+   "QuoteIn": {
+    "properties": {
+     "alternative_billing": {
+      "default": false,
+      "title": "Alternative Billing",
+      "type": "boolean"
+     },
+     "amount_paise": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Amount Paise"
+     },
+     "country": {
+      "default": "IN",
+      "pattern": "^[A-Z]{2}$",
+      "title": "Country",
+      "type": "string"
+     },
+     "coupon": {
+      "default": "",
+      "maxLength": 32,
+      "title": "Coupon",
+      "type": "string"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "product": {
+      "enum": [
+       "report",
+       "subscription",
+       "wallet_recharge"
+      ],
+      "title": "Product",
+      "type": "string"
+     },
+     "product_id": {
+      "default": "",
+      "maxLength": 32,
+      "title": "Product Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "platform",
+     "product"
+    ],
+    "title": "QuoteIn",
+    "type": "object"
+   },
+   "RechargeIn": {
+    "properties": {
+     "quote_id": {
+      "maxLength": 32,
+      "title": "Quote Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "quote_id"
+    ],
+    "title": "RechargeIn",
+    "type": "object"
+   },
+   "RefundIn": {
+    "properties": {
+     "amount_paise": {
+      "exclusiveMinimum": 0.0,
+      "maximum": 10000000.0,
+      "title": "Amount Paise",
+      "type": "integer"
+     },
+     "payment_id": {
+      "maxLength": 32,
+      "title": "Payment Id",
+      "type": "string"
+     },
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reason",
+     "payment_id",
+     "amount_paise"
+    ],
+    "title": "RefundIn",
+    "type": "object"
+   },
+   "RouteIn": {
+    "properties": {
+     "path": {
+      "enum": [
+       "gateway",
+       "play",
+       "storekit",
+       "blocked"
+      ],
+      "title": "Path",
+      "type": "string"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "product_type": {
+      "maxLength": 32,
+      "title": "Product Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "product_type",
+     "platform",
+     "path"
+    ],
+    "title": "RouteIn",
+    "type": "object"
+   },
+   "SubscribeIn": {
+    "properties": {
+     "alternative_billing": {
+      "default": false,
+      "title": "Alternative Billing",
+      "type": "boolean"
+     },
+     "country": {
+      "default": "IN",
+      "pattern": "^[A-Z]{2}$",
+      "title": "Country",
+      "type": "string"
+     },
+     "coupon": {
+      "default": "",
+      "maxLength": 32,
+      "title": "Coupon",
+      "type": "string"
+     },
+     "plan_id": {
+      "maxLength": 32,
+      "title": "Plan Id",
+      "type": "string"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "quote_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quote Id"
+     }
+    },
+    "required": [
+     "platform",
+     "plan_id"
+    ],
+    "title": "SubscribeIn",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Money, paid reports and subscriptions (M3)",
+  "version": "1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/admin/adjustments": {
+   "post": {
+    "operationId": "admin_adjustment_api_v1_admin_adjustments_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AdjustmentIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Adjustment",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/admin/billing": {
+   "get": {
+    "operationId": "billing_table_api_v1_admin_billing_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Billing Table",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/admin/billing/prices": {
+   "put": {
+    "operationId": "put_price_api_v1_admin_billing_prices_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PriceIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Price",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/admin/billing/routes": {
+   "put": {
+    "operationId": "put_route_api_v1_admin_billing_routes_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RouteIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Route",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/admin/billing/user-choice": {
+   "put": {
+    "operationId": "put_user_choice_api_v1_admin_billing_user_choice_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ChoiceIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put User Choice",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/admin/reconciliation": {
+   "get": {
+    "operationId": "reconciliation_api_v1_admin_reconciliation_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reconciliation",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/admin/refunds": {
+   "post": {
+    "operationId": "admin_refund_api_v1_admin_refunds_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RefundIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Refund",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/admin/refunds/{refund_id}/retry": {
+   "post": {
+    "description": "For a refund left pending: asked again under the same provider key, or looked up.",
+    "operationId": "admin_refund_retry_api_v1_admin_refunds__refund_id__retry_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "refund_id",
+      "required": true,
+      "schema": {
+       "title": "Refund Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Refund Retry",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/me/invoices": {
+   "get": {
+    "operationId": "list_invoices_api_v1_me_invoices_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Invoices",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/me/invoices/{invoice_id}": {
+   "get": {
+    "operationId": "get_invoice_api_v1_me_invoices__invoice_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "invoice_id",
+      "required": true,
+      "schema": {
+       "title": "Invoice Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Invoice",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/me/subscription": {
+   "get": {
+    "operationId": "my_subscription_api_v1_me_subscription_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "My Subscription",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/me/subscription/cancel": {
+   "post": {
+    "description": "Stops the renewal; the paid period stays. Without an id: whatever can still be charged, else the current.",
+    "operationId": "cancel_subscription_api_v1_me_subscription_cancel_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "subscription_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 32,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Subscription Id"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Subscription",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/me/wallet": {
+   "get": {
+    "operationId": "wallet_api_v1_me_wallet_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Wallet",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/me/wallet/recharges": {
+   "post": {
+    "operationId": "recharge_api_v1_me_wallet_recharges_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RechargeIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Recharge",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/payments/apple/verify": {
+   "post": {
+    "operationId": "apple_verify_api_v1_payments_apple_verify_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AppleVerifyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Apple Verify",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/payments/play/verify": {
+   "post": {
+    "operationId": "play_verify_api_v1_payments_play_verify_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlayVerifyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Play Verify",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/plans": {
+   "get": {
+    "operationId": "list_plans_api_v1_plans_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "List Plans",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/quotes": {
+   "post": {
+    "operationId": "create_quote_api_v1_quotes_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/QuoteIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Quote",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/reports/catalogue": {
+   "get": {
+    "operationId": "report_catalogue_api_v1_reports_catalogue_get",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Report Catalogue",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/reports/orders": {
+   "get": {
+    "operationId": "list_orders_api_v1_reports_orders_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Orders",
+    "tags": [
+     "money"
+    ]
+   },
+   "post": {
+    "operationId": "create_order_api_v1_reports_orders_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Order",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/reports/orders/{order_id}": {
+   "get": {
+    "operationId": "get_order_api_v1_reports_orders__order_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_id",
+      "required": true,
+      "schema": {
+       "title": "Order Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Order",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/reports/orders/{order_id}/pdf": {
+   "get": {
+    "operationId": "order_pdf_api_v1_reports_orders__order_id__pdf_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_id",
+      "required": true,
+      "schema": {
+       "title": "Order Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "theme",
+      "required": false,
+      "schema": {
+       "default": "light",
+       "pattern": "^(light|dark)$",
+       "title": "Theme",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Order Pdf",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/subscriptions": {
+   "post": {
+    "operationId": "subscribe_api_v1_subscriptions_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SubscribeIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Subscribe",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/webhooks/{provider}": {
+   "post": {
+    "operationId": "webhook_api_v1_webhooks__provider__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "provider",
+      "required": true,
+      "schema": {
+       "enum": [
+        "razorpay",
+        "play",
+        "apple"
+       ],
+       "title": "Provider",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Webhook",
+    "tags": [
+     "money"
+    ]
+   }
+  }
+ }
+}

@@ -564,5 +564,155 @@
  "chalitChart": "भाव चलित",
  "division": "वर्ग",
  "chalitShifted": "राशी कुंडलीपेक्षा स्थान बदलले",
- "placeLabel": "ठिकाण (शहर, तालुका किंवा गाव)"
+ "placeLabel": "ठिकाण (शहर, तालुका किंवा गाव)",
+ "ageNeeded": "हे खरेदी करण्यासाठी तुमचे वय १८ वर्षे किंवा अधिक असल्याची खात्री द्या.",
+ "priceUnavailable": "हे सध्या विक्रीसाठी उपलब्ध नाही.",
+ "paymentsUnavailable": "पेमेंट सध्या उपलब्ध नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.",
+ "paymentPathBlocked": "या डिव्हाइसवर ही खरेदी करता येत नाही.",
+ "quoteExpired": "किंमत पुन्हा तपासण्याची गरज आहे. कृपया पुन्हा प्रयत्न करा.",
+ "badCoupon": "हा कूपन कोड लागू होत नाही.",
+ "badAmount": "ही रक्कम चालणार नाही.",
+ "badSignature": "विनंतीची खात्री करता आली नाही.",
+ "tryAgain": "थोड्या वेळाने पुन्हा प्रयत्न करा.",
+ "idempotencyKeyNeeded": "विनंती अपूर्ण आहे. कृपया अॅप अद्ययावत करा.",
+ "idempotencyKeyReused": "ही विनंती आधीच वेगळ्या तपशिलांसह पाठवली होती.",
+ "purchaseNotVerified": "खरेदीची खात्री झाली नाही.",
+ "alreadyProcessed": "हा व्यवहार आधीच नोंदवला आहे.",
+ "refundTooLarge": "परताव्याची रक्कम शिल्लक रकमेपेक्षा जास्त आहे.",
+ "storeRefundOnly": "या खरेदीचा परतावा अॅप स्टोअरमधूनच मिळतो.",
+ "refundPending": "एक परतावा अजून प्रक्रियेत आहे.",
+ "adjustmentTooLarge": "ही रक्कम ठरवलेल्या मर्यादेबाहेर आहे.",
+ "walletBalanceLow": "वॉलेटमध्ये या खरेदीसाठी पुरेशी शिल्लक नाही.",
+ "walletBalance": "खाते हटवण्यापूर्वी वॉलेटमधील शिल्लक वापरा किंवा परतावा मागा.",
+ "activeSubscription": "तुमची सदस्यता आधीच सुरू आहे.",
+ "planUnavailable": "ही योजना सध्या उपलब्ध नाही.",
+ "cancelInStore": "ही सदस्यता अॅप स्टोअरमधून रद्द करा.",
+ "reportNotReady": "अहवाल अजून तयार होत आहे.",
+ "questionNeeded": "या अहवालासाठी किमान एक प्रश्न लिहा.",
+ "paymentReceived": "तुमचे पेमेंट मिळाले.",
+ "refundDone": "तुमचा परतावा पाठवला आहे.",
+ "reportReady": "तुमचा अहवाल तयार आहे.",
+ "walletRecharge": "वॉलेट रिचार्ज",
+ "refundTermsDigital": "अहवाल तयार न झाल्यास पूर्ण परतावा मिळतो.",
+ "refundTermsSubscription": "सदस्यता कधीही रद्द करता येते; भरलेल्या कालावधीपर्यंत ती सुरू राहते.",
+ "refundTermsWallet": "वापरलेली नसलेली रक्कम परत मागता येते.",
+ "reportCareer": "करिअर अहवाल",
+ "reportCareerAbout": "काम, पैसा आणि शिकणे यांवर सविस्तर मार्गदर्शन.",
+ "reportFamily": "कुटुंब अहवाल",
+ "reportFamilyAbout": "कुटुंब, मन आणि दिनक्रम यांवर मार्गदर्शन.",
+ "reportYear": "पुढील वर्ष अहवाल",
+ "reportYearAbout": "सध्याचे ग्रहमान आणि पुढील बारा महिन्यांची योजना.",
+ "reportQuestions": "प्रश्नोत्तर अहवाल",
+ "reportQuestionsAbout": "तुमच्या पाच प्रश्नांपर्यंत कुंडलीनुसार उत्तरे.",
+ "planMonthly": "मासिक सदस्यता",
+ "planYearly": "वार्षिक सदस्यता",
+ "reportPending": "तुमचा पैसे भरलेला अहवाल अजून मिळालेला नाही. तो तयार झाल्यावर किंवा परतावा मिळाल्यावर खाते हटवता येईल.",
+ "notYourself": "स्वतःच्या खात्यावर हा व्यवहार करता येत नाही.",
+ "refundNotPending": "हा परतावा प्रलंबित नाही.",
+ "paidReports": "सशुल्क अहवाल",
+ "myReports": "माझे अहवाल",
+ "orderReport": "हा अहवाल मागवा",
+ "taxAtCheckout": "कर पुढील पायरीवर दिसेल",
+ "chooseProfile": "कोणाचा अहवाल?",
+ "noProfileForReport": "अहवालासाठी आधी जन्म तपशीलांचे प्रोफाइल जतन करा.",
+ "questionShort": "प्रत्येक प्रश्न किमान ३ अक्षरांचा असावा.",
+ "couponOptional": "कूपन कोड (ऐच्छिक)",
+ "seePrice": "किंमत पाहा",
+ "priceSummary": "किंमत तपशील",
+ "price": "किंमत",
+ "discount": "सवलत",
+ "taxIncluded": "कर {percent}% (किंमतीत समाविष्ट)",
+ "@taxIncluded": {
+  "placeholders": {
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "taxAdded": "कर {percent}%",
+ "@taxAdded": {
+  "placeholders": {
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "refundTerms": "परताव्याच्या अटी",
+ "paymentsNotYet": "पेमेंट अजून सुरू झालेले नाही. तुमच्याकडून कोणतीही रक्कम घेतलेली नाही.",
+ "payAmount": "{amount} भरा",
+ "@payAmount": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "payFromWallet": "वॉलेटमधून भरा (शिल्लक {balance})",
+ "@payFromWallet": {
+  "placeholders": {
+   "balance": {
+    "type": "String"
+   }
+  }
+ },
+ "ageTitle": "वयाची खात्री",
+ "ageAsk": "खरेदी करण्यासाठी तुमचे वय १८ वर्षे किंवा अधिक असणे आवश्यक आहे.",
+ "ageYes": "माझे वय १८ किंवा अधिक आहे",
+ "noReports": "अजून एकही अहवाल मागवलेला नाही.",
+ "refresh": "ताजे करा",
+ "orderAwaitingPayment": "पेमेंटची प्रतीक्षा",
+ "orderPreparing": "तयार होत आहे",
+ "orderReady": "तयार",
+ "orderFailed": "तयार करता आला नाही",
+ "orderRefunded": "परतावा दिला",
+ "wallet": "वॉलेट",
+ "walletBalanceTitle": "शिल्लक",
+ "addMoney": "रक्कम जमा करा",
+ "creditPromo": "भेट रक्कम",
+ "creditPlay": "Google Play मधून जमा",
+ "creditAdded": "जमा केलेली रक्कम",
+ "invoices": "पावत्या",
+ "invoice": "कर पावती",
+ "noInvoices": "अजून एकही पावती नाही.",
+ "invoiceNumber": "पावती क्रमांक",
+ "date": "तारीख",
+ "seller": "विक्रेता",
+ "buyer": "ग्राहक",
+ "taxableValue": "करपात्र रक्कम",
+ "creditNote": "परतावा पावती",
+ "refunded": "परत केलेली रक्कम",
+ "plans": "सदस्यता योजना",
+ "everyDays": "दर {days} दिवसांनी",
+ "@everyDays": {
+  "placeholders": {
+   "days": {
+    "type": "String"
+   }
+  }
+ },
+ "choosePlan": "ही योजना निवडा",
+ "mySubscription": "माझी सदस्यता",
+ "noSubscription": "तुमची सध्या कोणतीही सदस्यता नाही.",
+ "subActive": "सुरू आहे",
+ "subCancelled": "रद्द झाली",
+ "subEnded": "संपली आहे",
+ "subHalted": "पेमेंट न झाल्याने थांबली आहे",
+ "renewsOn": "पुढील नूतनीकरण: {date}",
+ "@renewsOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "endsOn": "{date} रोजी संपेल",
+ "@endsOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "cancelSubscription": "सदस्यता रद्द करा",
+ "cancelSubscriptionAsk": "नूतनीकरण थांबेल. भरलेल्या कालावधीपर्यंत सदस्यता सुरू राहील."
 }
