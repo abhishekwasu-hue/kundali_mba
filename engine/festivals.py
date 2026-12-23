@@ -1,8 +1,9 @@
 """Festival and vrat calendar for a civil year and a place.
 
 Each festival is a lunar month, a tithi and the moment of the day at which that tithi has to be running. If it is
-running at that moment on two days, the first is taken (the second for Ekadashi); if on neither, the sunrise-to-sunrise day on which the tithi
-begins (for moonrise rules, the day that has the tithi at sunrise). `month` in the rules is always the amanta month; the setting only changes the name that is reported.
+running at that moment on two days, the first is taken (the second for Ekadashi); if on neither, the
+sunrise-to-sunrise day on which the tithi begins (for moonrise rules, the day that has it at sunrise).
+`month` in the rules is always the amanta month; the setting only changes the name that is reported.
 `basis` strings name the source only; they are not for user-facing reports.
 """
 

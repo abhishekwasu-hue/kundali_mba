@@ -1,0 +1,298 @@
+"""Muhurta finder: ranked daytime windows for an undertaking over a range of dates.
+
+A window passes every hard rule of its kind; the score then adds up the favouring and disfavouring reasons. Only reason
+ids leave this module. `basis` strings name the source only; they are not for user-facing reports.
+"""
+
+from datetime import UTC, datetime, timedelta
+from datetime import date as Date
+from typing import Literal, NamedTuple
+
+from pydantic import BaseModel
+
+from engine.constants import NAKSHATRAS
+from engine.daily import TITHIS, DayPanchang, day_panchang
+from engine.ephemeris import get_ephemeris
+from engine.lunar import MONTHS, tithi_span
+from engine.matching import MoonPosition
+from engine.models import EngineSettings
+from engine.positions import is_combust
+
+Kind = Literal["marriage", "griha_pravesh", "vehicle", "business_start", "naming", "travel", "property"]
+
+CHINTAMANI = "Muhurta Chintamani tradition, widely published list"
+STANDARD = "Widely published standard method"
+MAX_DAYS = 400
+MINIMUM = timedelta(minutes=30)
+
+
+def _set(text: str) -> frozenset[str]:
+    return frozenset(text.split())
+
+
+class KindRule(NamedTuple):
+    nakshatras: frozenset[str]
+    good_weekdays: frozenset[str]
+    bad_weekdays: frozenset[str]
+    seasonal: bool = False  # also needs Guru and Shukra visible, no adhik month, no Kharmas, no Chaturmas
+
+
+_FIXED = "rohini uttara_phalguni uttara_ashadha uttara_bhadrapada"
+RULES: dict[str, KindRule] = {
+    "marriage": KindRule(
+        _set(f"{_FIXED} mrigashira magha hasta swati anuradha mula revati"),
+        _set("monday wednesday thursday friday"),
+        _set("tuesday saturday"),
+        seasonal=True,
+    ),
+    "griha_pravesh": KindRule(
+        _set(f"{_FIXED} mrigashira chitra anuradha revati"),
+        _set("monday wednesday thursday friday"),
+        _set("tuesday sunday"),
+        seasonal=True,
+    ),
+    "vehicle": KindRule(
+        _set(
+            "ashwini rohini mrigashira punarvasu pushya hasta chitra swati anuradha shravana dhanishta "
+            "shatabhisha revati"
+        ),
+        _set("monday wednesday thursday friday"),
+        _set("tuesday"),
+    ),
+    "business_start": KindRule(
+        _set(f"{_FIXED} ashwini mrigashira pushya hasta chitra anuradha revati"),
+        _set("wednesday thursday friday"),
+        _set("tuesday"),
+    ),
+    "naming": KindRule(
+        _set(
+            f"{_FIXED} ashwini mrigashira punarvasu pushya hasta chitra swati anuradha shravana dhanishta "
+            "shatabhisha revati"
+        ),
+        _set("monday wednesday thursday friday"),
+        _set("tuesday saturday"),
+    ),
+    "travel": KindRule(
+        _set("ashwini mrigashira punarvasu pushya hasta anuradha shravana dhanishta revati"),
+        _set("monday wednesday thursday friday"),
+        _set(""),
+    ),
+    "property": KindRule(
+        _set(
+            "mrigashira punarvasu ashlesha magha purva_phalguni vishakha anuradha mula purva_ashadha "
+            "purva_bhadrapada revati"
+        ),
+        _set("thursday friday"),
+        _set("tuesday"),
+    ),
+}
+
+# Rikta tithis (4, 9, 14 of either half) and amavasya are left out for every kind.
+BAD_TITHIS = frozenset({4, 9, 14, 19, 24, 29, 30})
+GOOD_TITHIS = frozenset({2, 3, 5, 7, 10, 11, 13, 17, 18, 20, 22, 25, 26, 28})
+BAD_YOGAS = _set("vishkambha atiganda shula ganda vyaghata vajra vyatipata parigha vaidhriti")
+BAD_TARA = {3: "vipat", 5: "pratyak", 7: "naidhana"}
+GOOD_CHANDRA = {1, 3, 6, 7, 10, 11}
+
+BASIS = {
+    "nakshatra": f"{CHINTAMANI} of nakshatras for the undertaking",
+    "weekday": f"{CHINTAMANI} of weekdays",
+    "tithi": f"{CHINTAMANI}: rikta tithis and amavasya are avoided",
+    "yoga": f"{CHINTAMANI}: inauspicious yogas",
+    "karana": "Muhurta Chintamani: Vishti (Bhadra) is avoided",
+    "rahu_kalam": STANDARD,
+    "yamaganda": STANDARD,
+    "gulika": STANDARD,
+    "abhijit": "Muhurta Chintamani: Abhijit muhurta",
+    "choghadiya": STANDARD,
+    "guru_shukra_asta": "Muhurta Chintamani: no marriage or house entry while Jupiter or Venus is combust",
+    "adhik_maas": f"{STANDARD}: no marriage or house entry in an adhik month",
+    "kharmas": f"{STANDARD}: the Sun in Sagittarius or Pisces",
+    "chaturmas": f"{STANDARD}: Ashadha Shukla 11 to Kartika Shukla 11",
+    "tara_bala": "BPHS tradition and Muhurta Chintamani: count from the birth nakshatra in nines",
+    "chandra_bala": "Muhurta Chintamani: the Moon's sign counted from the birth Moon sign",
+}
+
+
+class Reason(BaseModel):
+    id: str
+    points: int
+    basis: str
+
+
+class Window(BaseModel):
+    date: Date
+    start: datetime
+    end: datetime
+    score: int
+    tithi: str
+    nakshatra: str
+    reasons: list[Reason]
+
+
+class MuhurtaResult(BaseModel):
+    kind: Kind
+    start: Date
+    end: Date
+    windows: list[Window]  # best first
+    rejected_days: dict[str, int]  # reason id -> days ruled out entirely by it
+
+
+def _reason(id_: str, points: int, key: str | None = None) -> Reason:
+    return Reason(id=id_, points=points, basis=BASIS[key or id_])
+
+
+def day_blocks(kind: Kind, p: DayPanchang, settings: EngineSettings, months: list) -> list[str]:
+    """Reasons that rule out the whole day."""
+    rule = RULES[kind]
+    out = ["weekday"] if p.vara in rule.bad_weekdays else []
+    if not rule.seasonal:
+        return out
+    eph = get_ephemeris()
+    jd = p.sunrise.timestamp() / 86400 + 2440587.5
+    sun = eph.position(jd, "sun", settings.ayanamsa).longitude
+    for planet in ("jupiter", "venus"):
+        body = eph.position(jd, planet, settings.ayanamsa)
+        if is_combust(planet, body.longitude, sun, body.speed < 0):
+            out.append("guru_shukra_asta")
+            break
+    if int(sun // 30) in (8, 11):
+        out.append("kharmas")
+    tithi = next(t for t in months if t.start <= jd < t.end)
+    if tithi.adhik:
+        out.append("adhik_maas")
+    month = MONTHS[tithi.month]
+    if (
+        (month == "ashadha" and tithi.number >= 11)
+        or month in ("shravana", "bhadrapada", "ashwina")
+        or (month == "kartika" and tithi.number < 11)
+    ):
+        out.append("chaturmas")
+    return out
+
+
+def _running(limbs, moment: datetime):
+    return next(limb for limb in limbs if moment < limb.ends)
+
+
+def judge(
+    kind: Kind, p: DayPanchang, moment: datetime, birth: list[MoonPosition], ayanamsa: str = "lahiri"
+) -> tuple[list[str], list[Reason]]:
+    """(hard rules broken, scored reasons) at one moment of the daytime."""
+    rule = RULES[kind]
+    tithi = _running(p.tithi, moment).number
+    star = _running(p.nakshatra, moment).number - 1
+    blocks = []
+    if NAKSHATRAS[star] not in rule.nakshatras:
+        blocks.append("nakshatra")
+    if tithi in BAD_TITHIS:
+        blocks.append("tithi")
+    if _running(p.yoga, moment).id in BAD_YOGAS:
+        blocks.append("yoga")
+    if _running(p.karana, moment).id == "vishti":
+        blocks.append("karana")
+    blocks += [x.id for x in (p.rahu_kalam, p.yamaganda, p.gulika) if x.start <= moment < x.end]
+
+    reasons = [_reason("good_nakshatra", 10, "nakshatra")]
+    if p.vara in rule.good_weekdays:
+        reasons.append(_reason("good_weekday", 10, "weekday"))
+    if tithi in GOOD_TITHIS:
+        reasons.append(_reason("good_tithi", 10, "tithi"))
+    if p.abhijit.usable and p.abhijit.start <= moment < p.abhijit.end:
+        reasons.append(_reason("abhijit", 10))
+    quality = next(c.quality for c in p.choghadiya if c.start <= moment < c.end)
+    if quality != "neutral":
+        reasons.append(_reason(f"{quality}_choghadiya", 10 if quality == "good" else -10, "choghadiya"))
+    jd = moment.timestamp() / 86400 + 2440587.5
+    moon_sign = int(get_ephemeris().longitudes([jd], "moon", ayanamsa)[0] // 30) if birth else 0
+    for i, person in enumerate(birth):
+        suffix = "" if len(birth) == 1 else f"_{i + 1}"
+        tara = (star - person.nakshatra) % 27 % 9 + 1
+        if tara in BAD_TARA:
+            reasons.append(_reason(f"tara_{BAD_TARA[tara]}{suffix}", -15, "tara_bala"))
+        else:
+            reasons.append(_reason(f"tara_bala{suffix}", 5, "tara_bala"))
+        place = (moon_sign - person.sign) % 12 + 1
+        if place in GOOD_CHANDRA:
+            reasons.append(_reason(f"chandra_bala{suffix}", 10, "chandra_bala"))
+        elif place == 8:
+            reasons.append(_reason(f"chandra_ashtama{suffix}", -15, "chandra_bala"))
+    return blocks, reasons
+
+
+def _edges(p: DayPanchang) -> list[datetime]:
+    """Every moment of the daytime at which something changes, in UTC so that a clock change cannot bend the order."""
+    moments = [limb.ends for group in (p.tithi, p.nakshatra, p.yoga, p.karana) for limb in group]
+    for x in [p.rahu_kalam, p.yamaganda, p.gulika, p.abhijit, *p.choghadiya[:8]]:
+        moments += [x.start, x.end]
+    first, last = p.sunrise.astimezone(UTC), p.sunset.astimezone(UTC)
+    inside = {m.astimezone(UTC) for m in moments}
+    return sorted({first, last} | {m for m in inside if first < m < last})
+
+
+def day_windows(
+    kind: Kind, p: DayPanchang, birth: list[MoonPosition], ayanamsa: str = "lahiri"
+) -> tuple[list[Window], set[str]]:
+    """Passing stretches of one day (equal neighbours joined) and the hard rules met on the way."""
+    tz = p.sunrise.tzinfo
+    out: list[Window] = []
+    met: set[str] = set()
+    for a, b in zip(edges := _edges(p), edges[1:], strict=False):
+        middle = (a + (b - a) / 2).astimezone(tz)
+        blocks, reasons = judge(kind, p, middle, birth, ayanamsa)
+        if blocks:
+            met.update(blocks)
+            continue
+        score = 50 + sum(r.points for r in reasons)
+        last = out[-1] if out else None
+        if last and last.end.astimezone(UTC) == a and [r.id for r in last.reasons] == [r.id for r in reasons]:
+            last.end = b.astimezone(tz)
+            continue
+        out.append(
+            Window(
+                date=p.date,
+                start=a.astimezone(tz),
+                end=b.astimezone(tz),
+                score=score,
+                tithi=TITHIS[_running(p.tithi, middle).number - 1],
+                nakshatra=_running(p.nakshatra, middle).id,
+                reasons=reasons,
+            )
+        )
+    return [w for w in out if w.end.astimezone(UTC) - w.start.astimezone(UTC) >= MINIMUM], met
+
+
+def find_muhurta(
+    kind: Kind,
+    start: Date,
+    end: Date,
+    lat: float,
+    lon: float,
+    birth_moons: list[MoonPosition] | None = None,
+    utc_offset_minutes: float | None = None,
+    settings: EngineSettings | None = None,
+    limit: int = 20,
+) -> MuhurtaResult:
+    """Daytime windows only. `birth_moons` adds Tara bala and Chandra bala for each person."""
+    if kind not in RULES:
+        raise ValueError(f"unknown muhurta kind {kind!r}")
+    if not 0 <= (end - start).days < MAX_DAYS:
+        raise ValueError(f"the range must run forward and cover at most {MAX_DAYS} days")
+    settings = settings or EngineSettings()
+    midnight = datetime(start.year, start.month, start.day, tzinfo=UTC).timestamp() / 86400 + 2440587.5
+    months = tithi_span(midnight - 2, midnight + (end - start).days + 3, settings.ayanamsa)
+    windows: list[Window] = []
+    rejected: dict[str, int] = {}
+    for offset in range((end - start).days + 1):
+        p = day_panchang(start + timedelta(days=offset), lat, lon, utc_offset_minutes, settings)
+        blocks = day_blocks(kind, p, settings, months)
+        found: list[Window] = []
+        if not blocks:
+            found, met = day_windows(kind, p, birth_moons or [], settings.ayanamsa)
+            if not found:
+                blocks = sorted(met - {"rahu_kalam", "yamaganda", "gulika"}) or sorted(met)
+        for block in blocks:
+            rejected[block] = rejected.get(block, 0) + 1
+        windows += found
+    windows.sort(key=lambda w: (-w.score, w.start))
+    return MuhurtaResult(kind=kind, start=start, end=end, windows=windows[:limit], rejected_days=rejected)
