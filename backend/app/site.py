@@ -156,7 +156,8 @@ def _pages(lang: str) -> APIRouter:
                           .order_by(Astrologer.experience_years.desc(), Astrologer.id).limit(100))  # fmt: skip
         people = [
             {"name": a.display_name, "years": a.experience_years,
-             "skills": [i18n.strings()[lang].get(f"skill_{s}", s) for s in untag(a.skills)],
+             "skills": [i18n.strings()[lang].get(f"skill_{s}") or i18n.strings()[lang].get(f"cat_{s}", s)
+                        for s in untag(a.skills)],
              "rates": rates_of(db, a.id)} for a in rows
         ]  # fmt: skip
         return render(request, db, lang, "astrologers", i18n.t("web_astrologers", lang), "astrologers", people=people)
