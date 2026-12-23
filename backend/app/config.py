@@ -14,6 +14,9 @@ class Settings(BaseSettings):
     data_encryption_key: str = ""
     secret_key: str = ""
     admin_emails: str = ""
+    staff_totp: bool = True  # second step for staff; always on in production
+    ticket_retention_days: int = 1095  # closed tickets are deleted after this (owner to confirm)
+    tickets_per_day: int = 10
     privacy_contact_email: str = "privacy@example.com"
 
     smtp_host: str = ""
@@ -90,7 +93,7 @@ class Settings(BaseSettings):
     quote_minutes: int = 15
     tax_rate_bps: int = 1800  # 18%
     tax_inclusive: bool = True  # catalogue prices already contain the tax
-    seller_name: str = ""
+    seller_name: str = "Northbound Private Technologies"  # owner, 2026-12-23
     seller_address: str = ""
     seller_gstin: str = ""
     sac_code: str = ""

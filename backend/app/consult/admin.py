@@ -318,7 +318,9 @@ def moderate(flag_id: str, db: DB, staff: Moderator, body: FlagIn):
 
 @router.get("/reviews")
 def reviews(db: DB, staff: Moderator, status: str = Query("pending", max_length=10)):
-    rows = db.scalars(select(Review).where(Review.status == status).order_by(Review.created_at).limit(100))
+    rows = db.scalars(select(Review).where(Review.status == status).order_by(Review.created_at).limit(100)).all()
+    money_billing.audit(db, staff.id, "reviews_read", status)
+    db.commit()
     return {"items": [{"id": r.id, "stars": r.stars, "text": decrypt(r.text_enc) if r.text_enc else ""}
                       for r in rows]}  # fmt: skip
 
@@ -341,7 +343,9 @@ def moderate_review(review_id: str, db: DB, staff: Moderator, body: ReviewAction
 
 @router.get("/disputes")
 def disputes(db: DB, staff: Support, status: str = Query("open", max_length=10)):
-    rows = db.scalars(select(Dispute).where(Dispute.status == status).order_by(Dispute.created_at).limit(100))
+    rows = db.scalars(select(Dispute).where(Dispute.status == status).order_by(Dispute.created_at).limit(100)).all()
+    money_billing.audit(db, staff.id, "disputes_read", status)
+    db.commit()
     return {"items": [{"id": d.id, "session_id": d.session_id, "refund_paise": d.refund_paise,
                        "reason": decrypt(d.reason_enc) if d.reason_enc else "", "at": iso(d.created_at)}
                       for d in rows]}  # fmt: skip

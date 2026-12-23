@@ -63,6 +63,7 @@ from backend.app.money.models import (
 from backend.app.notify import notify
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.security import decrypt, encrypt_bytes, new_id
+from backend.app.staff.models import Grievance, StaffTotp, Ticket, TicketMessage
 
 log = logging.getLogger(__name__)
 ORPHAN_SECONDS = 3600
@@ -81,6 +82,7 @@ ANONYMISE: dict[type, dict] = {
                  "linked_account_id": None},
     ConsultSession: {"questions_enc": None}, Message: {}, SessionSummary: {}, Review: {"text_enc": None},
     ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {}, Appointment: {"profile_id": None},
+    Ticket: {}, TicketMessage: {}, Grievance: {},
 }  # fmt: skip
 
 
@@ -247,6 +249,7 @@ def delete_account(db: Session, user: User) -> int:
     for model, wipe in ANONYMISE.items():
         db.execute(update(model).where(model.user_id == user_id).values(user_id=anonymous, **wipe))
     db.execute(delete(IdempotencyKey).where(IdempotencyKey.user_id == user_id))
+    db.execute(delete(StaffTotp).where(StaffTotp.user_id == user_id))
     db.flush()
     for model in personal_models():
         if model not in (User, Consent, *ANONYMISE):
@@ -301,5 +304,10 @@ def purge(db: Session, at: datetime | None = None) -> None:
     db.execute(delete(SentenceSeen).where(SentenceSeen.seen_on < old))
     limit = current - timedelta(days=settings.consent_retention_days)
     db.execute(delete(Consent).where((Consent.withdrawn_at < limit) | (Consent.account_deleted_at < limit)))
+    from backend.app.staff.support import (
+        purge as purge_tickets,  # support reads the settings through this module's users
+    )
+
+    purge_tickets(db, current)
     db.commit()
     _sweep_files(db)
