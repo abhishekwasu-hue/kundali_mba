@@ -8,7 +8,7 @@ from typing import Annotated, Literal
 import yaml
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
-from sqlalchemy import delete, select
+from sqlalchemy import delete, select, update
 
 from backend import i18n
 from backend.app.config import get_settings
@@ -161,6 +161,13 @@ def _any(db, ticket_id: str, lock: bool = False) -> Ticket:
     return row
 
 
+def _other(db, staff: User, ticket_id: str) -> Ticket:
+    row = _any(db, ticket_id, lock=True)
+    if row.user_id == staff.id:
+        raise HTTPException(403, "notYourself")
+    return row
+
+
 @admin.get("/tickets/{ticket_id}")
 def ticket(ticket_id: str, db: DB, staff: Agent):
     row = _any(db, ticket_id)
@@ -171,7 +178,7 @@ def ticket(ticket_id: str, db: DB, staff: Agent):
 
 @admin.post("/tickets/{ticket_id}/messages", status_code=201)
 def reply(ticket_id: str, db: DB, staff: Agent, body: MessageIn):
-    row = _any(db, ticket_id, lock=True)
+    row = _other(db, staff, ticket_id)
     _add(db, row, body.body, staff.id)
     row.status, row.closed_at = "answered", None
     billing.audit(db, staff.id, "ticket_reply", row.id)
@@ -183,7 +190,7 @@ def reply(ticket_id: str, db: DB, staff: Agent, body: MessageIn):
 
 @admin.post("/tickets/{ticket_id}/status")
 def set_status(ticket_id: str, db: DB, staff: Agent, body: StatusIn):
-    row = _any(db, ticket_id, lock=True)
+    row = _other(db, staff, ticket_id)
     billing.audit(db, staff.id, "ticket_status", row.id, row.status, body.status)
     row.status, row.updated_at = body.status, now()
     row.closed_at = now() if body.status == "closed" else None
@@ -191,8 +198,20 @@ def set_status(ticket_id: str, db: DB, staff: Agent, body: StatusIn):
     return view(row)
 
 
+def close_all_of(db, user_id: str) -> None:
+    """The account is being deleted: nobody can answer any more. The caller commits."""
+    db.execute(update(Ticket).where(Ticket.user_id == user_id, Ticket.status != "closed")
+               .values(status="closed", closed_at=now()))  # fmt: skip
+
+
 def purge(db, at) -> None:
-    """Closed tickets past the retention period."""
-    old = select(Ticket.id).where(Ticket.closed_at < at - timedelta(days=get_settings().ticket_retention_days))
+    """Answered tickets left idle are closed; closed tickets and resolved grievances past retention are deleted."""
+    settings = get_settings()
+    idle = at - timedelta(days=settings.ticket_idle_days)
+    db.execute(update(Ticket).where(Ticket.status == "answered", Ticket.updated_at < idle)
+               .values(status="closed", closed_at=at))  # fmt: skip
+    old = select(Ticket.id).where(Ticket.closed_at < at - timedelta(days=settings.ticket_retention_days))
     db.execute(delete(TicketMessage).where(TicketMessage.ticket_id.in_(old)))
     db.execute(delete(Ticket).where(Ticket.id.in_(old)))
+    db.execute(delete(Grievance).where(
+        Grievance.resolved_at < at - timedelta(days=settings.grievance_retention_days)))  # fmt: skip

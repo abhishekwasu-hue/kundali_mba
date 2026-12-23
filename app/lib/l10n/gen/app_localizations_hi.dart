@@ -1687,6 +1687,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get astrologerOffline => 'ज्योतिषी अभी ऑनलाइन नहीं हैं।';
 
   @override
+  String get deletionCancelledByStaff => 'हमारी टीम का शुरू किया खाता हटाने का अनुरोध रद्द कर दिया गया है।';
+
+  @override
   String get previewNoticeOutdated => 'सहमति का पाठ बदल गया है। कृपया ऐप अपडेट करें।';
 
   @override
@@ -1935,7 +1938,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get previewConsent =>
-      'ज्योतिषी के अनुरोध स्वीकार करने से पहले मेरा प्रश्न और, कुंडली साझा करने पर, उसका लग्न, राशि, नक्षत्र व चालू दशा उन्हें दिखाने की मैं सहमति देता/देती हूँ। प्रश्न में नाम, फ़ोन नंबर या जन्म विवरण न लिखें।';
+      'ज्योतिषी के अनुरोध स्वीकार करने से पहले मेरा प्रश्न और, कुंडली साझा करने पर, उसका लग्न, राशि, नक्षत्र व चालू दशा उन्हें दिखाने की मैं सहमति देता/देती हूँ। प्रश्न में नाम, फ़ोन नंबर या जन्म विवरण न लिखें; उन्हें छिपाने की कोशिश होती है, पर पूरी गारंटी नहीं है।';
 
   @override
   String get previewTitle => 'अनुरोध की झलक';

@@ -104,7 +104,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B78 | Razorpay behaviour | Built from knowledge: `refund.failed`, plan and refund lookups, offers, mandate cancel, retry window (12 h). Never run against Razorpay. | Confirm in test mode once keys exist. |
 | B79 | Subscription and charge lock order | A narrow deadlock is possible; PostgreSQL aborts one and it is retried. Untested. | Watch in load tests (M9). |
 | B80 | App gaps before payments go live | No resume or cancel for an unpaid order; recharge packs hardcoded in the app; no wallet history list; subscriptions not payable from wallet; a subscription quote does not warn about a running one. | Fix before enabling `paid_reports` or `subscriptions`. |
-| B81 | A refund the provider will never make | M6: finance closes it by hand (`paid_outside` with a bank reference, or `not_made`), only when the provider refused it or after 7 days and it holds no provider id; audited. `not_made` on an ungranted payment leaves the money in suspense. | Accountant to confirm the bookings. |
+| B81 | A refund the provider will never make | Finance closes it by hand: `paid_outside` (bank reference, used once) or `not_made` (never for automatic or ungranted refunds). Only when the provider refused it or after 7 days; never while a call runs, a provider id is held or the last answer is unknown (Retry asks again first), so a provider that never answers keeps it open. | Accountant to confirm the bookings. |
 | B82 | Recharge packs | ₹100, 200, 500, 1000; shown only when a consultation flag is on. | Owner to set. |
 | B83 | Chat images, photo upload, free first consultation, offer badges | Not built; profile photo is an https link. | Needs object storage (M7/M9). |
 | B84 | Billing start and cancel | Billing starts when both sides are connected; an unjoined session costs nothing; a cancelled request is `expired` with reason `cancelled`. | Owner to confirm. |
@@ -144,3 +144,4 @@ Decisions the owner must take. Each has a provisional default that is already ap
 - Export the Marathi and Hindi library and the astrology rules to `docs/review/` whenever a milestone changes them.
 - Legal pages and astrologer agreement: templates marked "to be reviewed by a lawyer".
 - Privacy: the owner has a backup of `documents/hba-b2-gahankhat` and asked for the remote branch to be deleted. The session's GitHub access refused the delete (HTTP 403), so the owner deletes it. Other branches stay until the owner decides.
+| B110 | Idle tickets and grievance retention | Answered tickets close after 30 idle days; resolved grievances are deleted after 1095 days; unanswered and unresolved ones stay. | Lawyer to confirm. |

@@ -28,6 +28,7 @@ addresses, notes) are encrypted.
 | quotes, credit_lots, credit_notes | priced totals and tax / path, payment, remaining, promo / refund documents | | money |
 | reconciliation_runs, reconciliation_alerts | | | money |
 | user_roles | user_id, role | P | A |
+| refunds.claimed_until, answer_unknown; users.delete_by_staff | a provider call in progress or unanswered; who asked for the deletion | | money, I |
 | staff_totp | user_id, secret_enc, confirmed, last_step (deleted with the account, not exported) | | I |
 | grievances | user_id, ticket_id, source, status, summary_enc, received_at, ack_by, resolve_by, resolution_enc | P | I |
 | breach_records | detected_at, summary_enc, affected_count, actions_enc, notified_at (never deleted by the app) | | I |

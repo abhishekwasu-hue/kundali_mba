@@ -17,6 +17,8 @@ class Settings(BaseSettings):
     staff_totp: bool = True  # second step for staff; always on in production
     ticket_retention_days: int = 1095  # closed tickets are deleted after this (owner to confirm)
     tickets_per_day: int = 10
+    ticket_idle_days: int = 30  # an answered ticket with no reply is closed after this
+    grievance_retention_days: int = 1095  # resolved grievances are deleted after this (lawyer to confirm)
     privacy_contact_email: str = "privacy@example.com"
 
     smtp_host: str = ""

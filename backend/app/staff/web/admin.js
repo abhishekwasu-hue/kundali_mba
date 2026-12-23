@@ -1,7 +1,7 @@
 'use strict';
 // The admin web app. Data is written with textContent only; roles are decided by the server on every request.
 const API = '/api/v1';
-let S = {}, me = null, step = 'email', address = '';
+let S = {}, me = null, step = 'email', address = '', grievanceFrom = 0;
 const $ = (id) => document.getElementById(id);
 const t = (key) => S['adm_' + key] || key;
 const kept = (k, v) => v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v);
@@ -112,7 +112,7 @@ const PAGES = {
         can('users.support') && ['sign_out', () => act('sign_out', [['reason']], (v) => post(`/admin/users/${u.id}/sign-out`, v))],
         can('users.support') && ['export', () => act('export', [['reason']], (v) => post(`/admin/users/${u.id}/export`, v))],
         can('users.support') && !u.delete_after && ['delete', () => act('delete', [['reason']], (v) => post(`/admin/users/${u.id}/delete`, v))],
-        can('users.support') && u.delete_after && ['delete_cancel', () => act('delete_cancel', [['reason']], (v) => post(`/admin/users/${u.id}/delete/cancel`, v))],
+        can('users.support') && u.by_staff && u.delete_after && ['delete_cancel', () => act('delete_cancel', [['reason']], (v) => post(`/admin/users/${u.id}/delete/cancel`, v))],
         can('roles.grant') && ['roles', () => act('roles', [['role', 'select', ['support', 'moderator', 'finance', 'admin']], ['grant', 'select', ['yes', 'no']], ['reason']],
           (v) => put(`/admin/users/${u.id}/roles`, {role: v.role, grant: v.grant === 'yes', reason: v.reason}))],
         can('roles.grant') && ['reset_step', () => act('reset_step', [['reason']], (v) => post(`/admin/users/${u.id}/second-step-reset`, v))],
@@ -201,10 +201,12 @@ const PAGES = {
     return parts;
   }],
   grievances: ['grievances.handle', async () => {
-    const {items} = await get('/admin/grievances');
+    const {items, total} = await get('/admin/grievances?offset=' + grievanceFrom);
+    const turn = (by) => async () => { grievanceFrom += by; await route(); };
     const move = (g, status) => () => act(status, [['note', 'textarea']], (v) => post('/admin/grievances/' + g.id, {status, note: v.note}));
     return [el('div', {class: 'bar'}, button('add', () => act('add', [['source', 'select', ['email', 'letter', 'phone', 'other']], ['summary', 'textarea']], (v) => post('/admin/grievances', v)))),
-      table(items, (g) => g.status === 'resolved' ? [] : [g.status === 'received' && ['acknowledged', move(g, 'acknowledged')], ['resolved', move(g, 'resolved')]])];
+      table(items, (g) => g.status === 'resolved' ? [] : [g.status === 'received' && ['acknowledged', move(g, 'acknowledged')], ['resolved', move(g, 'resolved')]]),
+      el('div', {class: 'bar'}, grievanceFrom > 0 ? button('prev', turn(-50)) : null, grievanceFrom + items.length < total ? button('next', turn(50)) : null)];
   }],
   breaches: ['privacy.records', async () => {
     const {items} = await get('/admin/breaches');

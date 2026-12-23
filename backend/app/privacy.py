@@ -241,6 +241,9 @@ def delete_account(db: Session, user: User) -> int:
     from backend.app.consult.privacy import forget  # it reads the money models through this module
 
     forget(db, user_id)
+    from backend.app.staff.support import close_all_of
+
+    close_all_of(db, user_id)
     for consent in owned(db, Consent, user_id):
         consent.user_id, consent.account_deleted_at = anonymous, now()
     wipe_report_orders(db, ReportOrder.user_id == user_id)

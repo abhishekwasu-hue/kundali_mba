@@ -507,7 +507,9 @@ class RequestPreview extends ConsumerWidget {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             Text(l.previewTitle, style: context.text.titleSmall),
-            for (final q in p['questions'] as List) Text('• $q'),
+            // a question that might carry birth details is shown by its category only
+            for (final q in (p['questions'] as List).cast<Map<String, dynamic>>())
+              Text('• ${q['text'] ?? lookup(l, 'cat_${q['category']}')}'),
             if (h != null) ...[
               if (h['lagna_sign'] != null)
                 Text('${term('terms', 'lagna', lang)}: ${signName(h['lagna_sign'] as int, lang)}'),

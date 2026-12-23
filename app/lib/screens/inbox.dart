@@ -50,6 +50,7 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
     if (!mounted) return;
     if (n['code'] == 'exportReady' || n['code'] == 'deletionScheduled') context.push('/privacy-centre');
     if (n['code'] == 'ticketAnswered') context.push('/help/tickets/${(n['params'] as Map?)?['ticket_id']}');
+    if (n['code'] == 'deletionCancelledByStaff') context.push('/privacy-centre');
     if (n['code'] == 'storageWithdrawn') context.push('/consents');
   }
 

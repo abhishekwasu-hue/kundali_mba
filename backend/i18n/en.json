@@ -541,6 +541,7 @@
  "badSlot": "A slot must start before it ends.",
  "sessionBusy": "You or the astrologer already have a session in progress.",
  "astrologerOffline": "The astrologer is not online right now.",
+ "deletionCancelledByStaff": "The account deletion that our team started has been cancelled.",
  "previewNoticeOutdated": "The consent text has changed. Please update the app.",
  "shareConsentNeeded": "Your consent is needed to share the chart.",
  "disputeNotAllowed": "A dispute can no longer be raised for this session.",
@@ -620,7 +621,7 @@
  "shareConsent": "I agree that the astrologer may see these birth details and kundli for this session.",
  "stopSharing": "Stop sharing",
  "sharedNow": "Your kundli is visible to the astrologer.",
- "previewConsent": "I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question.",
+ "previewConsent": "I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question; we try to hide them, but cannot guarantee it.",
  "previewTitle": "About this request",
  "previewNotShared": "The client has not agreed to show anything before you accept.",
  "previewSharedNow": "The astrologer can see your preview.",
@@ -960,6 +961,9 @@
  "adm_d_payouts_pending": "Payouts pending",
  "adm_d_delayed_kundlis": "Delayed kundlis",
  "adm_d_money_alerts_24h": "Money alerts (24 h)",
+ "adm_f_by_staff": "Started by staff",
+ "adm_next": "Next page",
+ "adm_prev": "Previous page",
  "adm_f_id": "ID",
  "adm_f_user_id": "User ID",
  "adm_f_name": "Name",
@@ -1040,5 +1044,9 @@
  "adm_e_recentSignInNeeded": "Please sign in again.",
  "adm_e_refundNotStuck": "This refund is not stuck yet.",
  "adm_e_refundInFlight": "The provider is still processing this refund.",
- "adm_e_refundNotPending": "This refund is not pending."
+ "adm_e_refundNotPending": "This refund is not pending.",
+ "adm_e_referenceUsed": "This bank reference was already used.",
+ "adm_e_refundAnswerUnknown": "The provider has not answered. Press Retry first.",
+ "adm_e_refundOwed": "This money is owed; close it only once it is paid.",
+ "adm_e_notStaffRequest": "Staff cannot cancel a request the person made."
 }

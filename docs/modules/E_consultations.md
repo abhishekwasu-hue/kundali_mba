@@ -49,17 +49,18 @@ astrologer_strikes.
 
 ## Preview before accept
 
-- A second, unticked consent per request (`preview_consent` = version of the notice the app showed, now `1`; another
+- A second, unticked consent per request (`preview_consent` = version of the notice the app showed, now `2`; another
   value is `422 previewNoticeOutdated`). Stored in `session_preview_consents` (version, time, withdrawal time;
   migration 0008). Exported with the person's data and deleted with the account.
 - `GET /sessions/{id}/preview` is for the requested astrologer only, while the request is `requested` and not timed
   out: `{shared, questions[], summary}`. `summary` needs a shared profile with its chart consent standing and holds
   only `lagna_sign` (null without a birth time), `moon_sign, nakshatra, pada, dasha, near_border, time_unknown`.
   Never name, phone or birth date, time or place. Without consent: `shared` false and nothing else.
-- Question text is free text: contact details, numeric dates, clock times and, with a shared profile, its name and
-  place are masked. This is best effort; the notice also asks the person not to write them.
 - Access ends on accept (the workspace takes over), decline, cancel, expiry, block or suspension (the last two also
   withdraw the consent) and on `DELETE /sessions/{id}/preview-consent`. Sessions carry `preview_shared`.
+- Each question is `{category, text}`. Names and places of every profile of the client, contact details, handles, dates
+  (also with month names), times and years are masked; a question that still looks as if it carries birth details has
+  `text: null` and only the category is shown. Masking is best effort and the notice says so. Each read is audited.
 - Booked appointments have no request to accept (the astrologer starts them), so there is no preview for them.
 
 ## As built (M4, chat)

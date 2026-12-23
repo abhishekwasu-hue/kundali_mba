@@ -153,7 +153,10 @@ class Server {
       case 'GET /sessions/s1/preview':
         return json({
           'shared': true,
-          'questions': ['Should I change jobs?'],
+          'questions': [
+            {'category': 'career', 'text': 'Should I change jobs?'},
+            {'category': 'money', 'text': null},
+          ],
           'summary': {
             'lagna_sign': 1,
             'moon_sign': 2,
@@ -335,7 +338,7 @@ void main() {
     await settle(tester);
     await tap(tester, find.byType(Checkbox));
     await tap(tester, find.widgetWithText(FilledButton, 'Request a chat'));
-    expect(server.bodies['POST /sessions'], containsPair('preview_consent', '1'));
+    expect(server.bodies['POST /sessions'], containsPair('preview_consent', '2'));
     await tap(tester, find.text('Stop showing the preview'));
     expect(server.calls, contains('DELETE /sessions/s1/preview-consent'));
     expect(find.text('Stop showing the preview'), findsNothing);

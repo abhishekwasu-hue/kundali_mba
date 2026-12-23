@@ -524,6 +524,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'badSlot' => l.badSlot,
       'sessionBusy' => l.sessionBusy,
       'astrologerOffline' => l.astrologerOffline,
+      'deletionCancelledByStaff' => l.deletionCancelledByStaff,
       'previewNoticeOutdated' => l.previewNoticeOutdated,
       'shareConsentNeeded' => l.shareConsentNeeded,
       'disputeNotAllowed' => l.disputeNotAllowed,

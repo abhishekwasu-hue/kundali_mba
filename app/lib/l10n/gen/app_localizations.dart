@@ -3342,6 +3342,12 @@ abstract class AppLocalizations {
   /// **'The astrologer is not online right now.'**
   String get astrologerOffline;
 
+  /// No description provided for @deletionCancelledByStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'The account deletion that our team started has been cancelled.'**
+  String get deletionCancelledByStaff;
+
   /// No description provided for @previewNoticeOutdated.
   ///
   /// In en, this message translates to:
@@ -3819,7 +3825,7 @@ abstract class AppLocalizations {
   /// No description provided for @previewConsent.
   ///
   /// In en, this message translates to:
-  /// **'I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question.'**
+  /// **'I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question; we try to hide them, but cannot guarantee it.'**
   String get previewConsent;
 
   /// No description provided for @previewTitle.

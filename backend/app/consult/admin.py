@@ -174,6 +174,8 @@ def astrologers(db: DB, staff: Manager, status: str | None = Query(None, max_len
     query = select(Astrologer).order_by(Astrologer.created_at)
     if status:
         query = query.where(Astrologer.status == status)
+    money_billing.audit(db, staff.id, "astrologers_read", status or "")
+    db.commit()
     return {"items": [{"id": a.id, "name": a.display_name, "status": a.status} for a in db.scalars(query)]}
 
 
@@ -404,6 +406,8 @@ def payouts(db: DB, staff: Payer, status: str | None = Query(None, max_length=10
     query = select(Payout).order_by(Payout.created_at.desc()).limit(100)
     if status:
         query = query.where(Payout.status == status)
+    money_billing.audit(db, staff.id, "payouts_read", status or "")
+    db.commit()
     return {"items": [_payout_view(p) for p in db.scalars(query)]}
 
 

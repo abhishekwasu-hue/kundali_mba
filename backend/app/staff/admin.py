@@ -45,6 +45,7 @@ from backend.app.money.models import (
     WalletAccount,
 )
 from backend.app.money.routes import Key
+from backend.app.notify import notify
 from backend.app.security import decrypt, encrypt, keyed_hash, limiter, new_id
 from backend.app.staff import site, totp
 from backend.app.staff.models import BreachRecord, Grievance, StaffTotp, Ticket
@@ -205,7 +206,8 @@ def _masked(user: User) -> dict:
 
 def _row(db, user: User) -> dict:
     return {"id": user.id, "roles": sorted(roles_of(db, user) - {"user", "guest"}), "guest": user.is_guest,
-            "at": _at(user.created_at), "delete_after": _at(user.delete_after), **_masked(user)}  # fmt: skip
+            "at": _at(user.created_at), "delete_after": _at(user.delete_after),
+            "by_staff": user.delete_by_staff, **_masked(user)}  # fmt: skip
 
 
 @router.get("/users")
@@ -284,14 +286,17 @@ def delete_for(user_id: str, db: DB, staff: Helper, body: ReasonIn):
     """Starts the same cooling-off as the person's own request; they are told and can cancel."""
     user = _supported(db, staff, user_id)
     log_it(db, staff.id, "user_delete_request", user_id, after={"reason": body.reason})
-    return accounts.schedule_deletion(db, user)
+    return accounts.schedule_deletion(db, user, by_staff=True)
 
 
 @router.post("/users/{user_id}/delete/cancel")
 def cancel_delete_for(user_id: str, db: DB, staff: Helper, body: ReasonIn):
     user = _supported(db, staff, user_id)
-    user.delete_after = None
+    if user.delete_after is None or not user.delete_by_staff:
+        raise HTTPException(409, "notStaffRequest")  # a person's own request is theirs to cancel
+    user.delete_after, user.delete_by_staff = None, False
     log_it(db, staff.id, "user_delete_cancel", user_id, after={"reason": body.reason})
+    notify(db, user_id, "account", "deletionCancelledByStaff")
     db.commit()
     return {"delete_after": None}
 
@@ -301,7 +306,7 @@ def requests(db: DB, staff: Helper):
     deletions = db.scalars(select(User).where(User.delete_after.is_not(None)).order_by(User.delete_after).limit(100))
     exports = db.scalars(select(Export).order_by(Export.created_at.desc()).limit(100))
     result = {"deletions": [{"user_id": u.id, "delete_after": _at(u.delete_after),
-                             "blocker": privacy.blocker(db, u)} for u in deletions],
+                             "blocker": privacy.blocker(db, u), "by_staff": u.delete_by_staff} for u in deletions],
               "exports": [{"id": e.id, "user_id": e.user_id, "status": e.status, "at": _at(e.created_at)}
                           for e in exports]}  # fmt: skip
     log_it(db, staff.id, "requests_read", "")
@@ -443,10 +448,19 @@ def close_refund(refund_id: str, db: DB, staff: Refunder, body: CloseIn, key: Ke
         refund = db.get(Refund, refund_id, with_for_update=True, populate_existing=True)
         if refund.status != "pending":
             raise HTTPException(409, "refundNotPending")
-        if refund.provider_refund_id:  # the provider holds it: closing now could pay twice
+        running = refund.claimed_until and refund.claimed_until > now()
+        if refund.provider_refund_id or running:  # the provider holds or is being asked: closing could pay twice
             raise HTTPException(409, "refundInFlight")
+        if refund.answer_unknown:  # retry first: it asks again under the same key
+            raise HTTPException(409, "refundAnswerUnknown")
         if not refund.rejections and refund.created_at > now() - STUCK_AFTER:
             raise HTTPException(409, "refundNotStuck")
+        if body.outcome == "not_made" and (refund.auto or payment.ungranted):
+            raise HTTPException(409, "refundOwed")  # money owed stays on the list until it is paid
+        if body.outcome == "paid_outside":
+            used = select(Refund.id).where(Refund.provider_refund_id == f"manual:{body.reference}")
+            if db.scalar(used):
+                raise HTTPException(409, "referenceUsed")
         refund.auto = False  # the worker stops trying
         if body.outcome == "paid_outside":
             core.complete_refund(db, payment, refund, f"manual:{body.reference}")
@@ -529,12 +543,15 @@ def _grievance(g: Grievance) -> dict:
 
 
 @router.get("/grievances")
-def grievances(db: DB, staff: Grievances):
-    rows = db.scalars(select(Grievance).order_by(Grievance.received_at.desc()).limit(200))
+def grievances(db: DB, staff: Grievances, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200)):
+    """Unresolved first, the oldest at the top."""
+    rows = db.scalars(select(Grievance).order_by(Grievance.status == "resolved", Grievance.received_at, Grievance.id)
+                      .offset(offset).limit(limit))  # fmt: skip
     items = [_grievance(g) for g in rows]
+    total = db.scalar(select(func.count()).select_from(Grievance))
     log_it(db, staff.id, "grievances_read", "")
     db.commit()
-    return {"items": items}
+    return {"items": items, "total": total}
 
 
 class GrievanceIn(BaseModel):
@@ -560,6 +577,8 @@ def step_grievance(grievance_id: str, db: DB, staff: Grievances, body: Grievance
     row = db.get(Grievance, grievance_id, with_for_update=True, populate_existing=True)
     if row is None:
         raise HTTPException(404, "not found")
+    if row.user_id == staff.id:
+        raise HTTPException(403, "notYourself")
     if row.status == "resolved":
         raise HTTPException(409, "alreadyProcessed")
     if body.status == "resolved" and len(body.note.strip()) < 3:
@@ -622,13 +641,19 @@ def step_breach(breach_id: str, db: DB, staff: Records, body: BreachStep):
     if row is None:
         raise HTTPException(404, "not found")
     changes = body.model_dump(exclude_none=True)
+
+    def state() -> dict:  # the free text stays encrypted in the record, never in the log
+        return {"status": row.status, "board_notified_at": _at(row.board_notified_at),
+                "users_notified_at": _at(row.users_notified_at), "actions_written": bool(row.actions_enc)}  # fmt: skip
+
+    before = state()
     if "actions" in changes:
         row.actions_enc = encrypt(changes["actions"])
     for name in ("board_notified_at", "users_notified_at"):
         if name in changes:
             setattr(row, name, _naive(changes[name]))
     row.status = changes.get("status", row.status)
-    log_it(db, staff.id, "breach_update", row.id, after=sorted(changes))
+    log_it(db, staff.id, "breach_update", row.id, before, state() | {"changed": sorted(changes)})
     db.commit()
     return _breach(row)
 
@@ -646,10 +671,13 @@ def audit_trail(db: DB, staff: Auditor, actor: str = Query("", max_length=32), a
             query = query.where(column == value)
     if before:
         query = query.where(AuditLog.id < before)
-    return {"items": [{"id": a.id, "at": _at(a.at), "actor": a.actor_id, "action": a.action, "target": a.target,
+    result = {"items": [{"id": a.id, "at": _at(a.at), "actor": a.actor_id, "action": a.action, "target": a.target,
                        "before": json.loads(a.before) if a.before else None,
                        "after": json.loads(a.after) if a.after else None,
                        "amount_paise": a.amount_paise} for a in db.scalars(query)]}  # fmt: skip
+    log_it(db, staff.id, "audit_read", target or actor or action)  # written after the read, so not part of it
+    db.commit()
+    return result
 
 
 __all__ = ["router"]

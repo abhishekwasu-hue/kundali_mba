@@ -416,7 +416,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
   bool _consent = false, _preview = false;
 
   /// The version of the `previewConsent` text built into this app (the server refuses an old one).
-  static const previewNotice = '1';
+  static const previewNotice = '2';
   final _question = TextEditingController();
   int _version = 0;
   String _key = _newKey();

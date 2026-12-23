@@ -29,6 +29,7 @@ from backend.app.consult.onboarding import clean_public_text
 from backend.app.db import Profile
 from backend.app.deps import DB, Me, write_limit
 from backend.app.free import engine_call, heavy, today_ist
+from backend.app.money import billing as money_billing
 from backend.app.money import core
 from backend.app.money.routes import Key, Platform
 from backend.app.notify import notify
@@ -238,18 +239,24 @@ def request_preview(session_id: str, db: DB, me: Me):
     row = db.get(SessionPreviewConsent, s.id)
     if row is None or row.withdrawn_at is not None:
         return {"shared": False, "questions": [], "summary": None}
-    summary, words = None, ()
-    profile = db.get(Profile, row.profile_id) if row.profile_id else None
+    # the words to hide come from every profile of the client, whether or not a chart is shared
+    words, shared = [], {}
+    for profile in db.scalars(select(Profile).where(Profile.user_id == s.user_id)):
+        data = shared[profile.id] = decrypt(profile.data_enc)
+        words += data["name"].split()
+        words += [w for part in data["birth"].get("place_name", "").split(",") for w in (part.strip(), *part.split())]
+    summary = None
     chart_consent = db.get(SessionConsent, s.id)
-    if profile and profile.user_id == s.user_id and chart_consent and chart_consent.withdrawn_at is None:
+    data = shared.get(row.profile_id)
+    if data and chart_consent and chart_consent.withdrawn_at is None:
         heavy(me.id)
-        data = decrypt(profile.data_enc)
         chart, transits, report = engine_call(compute, BirthData(**data["birth"]), today_ist())
         summary = preview.summary(build_part1(chart, transits, report, "en")["header"])
-        place = data["birth"].get("place_name", "").split(",")[0].strip()
-        words = (*data["name"].split(), place)
     asked = decrypt(s.questions_enc) if s.questions_enc else []
-    return {"shared": True, "questions": [preview.mask(q["text"], words) for q in asked], "summary": summary}
+    money_billing.audit(db, me.id, "preview_read", s.id)
+    db.commit()
+    return {"shared": True, "summary": summary,
+            "questions": [preview.question(q["text"], q.get("category", "other"), tuple(words)) for q in asked]}
 
 
 @router.get("/sessions/{session_id}/messages")

@@ -629,6 +629,15 @@ def send_refund(db: Session, refund_id: str) -> Refund:
         return refund
     provider_ref, status = None, "processed"
     if payment.provider != "wallet":
+        # claimed before every call, first or retry: nobody closes or repeats it while the call runs
+        locked_payment(db, Payment.id == payment.id)
+        refund = db.get(Refund, refund_id, with_for_update=True, populate_existing=True)
+        claimed = refund.claimed_until and refund.claimed_until > now()
+        if claimed or refund.status != "pending" or refund.provider_refund_id:
+            db.commit()
+            return refund
+        refund.claimed_until, refund.answer_unknown = now() + RETRY_CLAIM, True
+        db.commit()
         try:
             # the same key for a lost answer, a new one after a definite refusal
             attempt = f"{refund.id}-{refund.rejections}" if refund.rejections else refund.id
@@ -637,16 +646,25 @@ def send_refund(db: Session, refund_id: str) -> Refund:
             status = "failed"
         except Exception as error:  # the answer is unknown: it stays pending, and reconciliation reports it
             log.warning("refund not confirmed: %s", type(error).__name__)
+            locked_payment(db, Payment.id == payment.id)
+            refund = db.get(Refund, refund_id, with_for_update=True, populate_existing=True)
+            refund.claimed_until = None
+            db.commit()
             return refund
     payment = locked_payment(db, Payment.id == payment.id)
     refund = db.get(Refund, refund_id, populate_existing=True)
-    if refund.status == "pending":
-        if status == "failed":
-            fail_refund(db, payment, refund)
-        elif status == "processed":
-            complete_refund(db, payment, refund, provider_ref)
-        else:
-            refund.provider_refund_id = provider_ref
+    refund.claimed_until, refund.answer_unknown = None, False
+    if refund.status != "pending":  # a late answer: keep the provider's id and tell finance
+        if provider_ref and provider_ref != refund.provider_refund_id:
+            if not db.scalar(select(Refund.id).where(Refund.provider_refund_id == provider_ref)):
+                refund.provider_refund_id = provider_ref
+            alert(db, "lateRefundAnswer", refund.id)
+    elif status == "failed":
+        fail_refund(db, payment, refund)
+    elif status == "processed":
+        complete_refund(db, payment, refund, provider_ref)
+    else:
+        refund.provider_refund_id = provider_ref
     db.commit()
     return refund
 

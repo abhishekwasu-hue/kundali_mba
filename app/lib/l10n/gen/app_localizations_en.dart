@@ -1689,6 +1689,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get astrologerOffline => 'The astrologer is not online right now.';
 
   @override
+  String get deletionCancelledByStaff => 'The account deletion that our team started has been cancelled.';
+
+  @override
   String get previewNoticeOutdated => 'The consent text has changed. Please update the app.';
 
   @override
@@ -1937,7 +1940,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get previewConsent =>
-      'I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question.';
+      'I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question; we try to hide them, but cannot guarantee it.';
 
   @override
   String get previewTitle => 'About this request';
