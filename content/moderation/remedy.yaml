@@ -1,0 +1,10 @@
+# Magic remedies law: no product, puja or live session may claim to cure, prevent or treat a disease or condition,
+# or promise a result. Regular expressions, matched in all languages after removing the nukta. Over-blocking is
+# intended: the text is staff's own and can be reworded.
+- "\\b(cure[sd]?|curing|heal(s|ed|ing)?|treat(s|ed|ment|ing)?|prevent(s|ed|ion|ing)?|remedy|remedies)\\b"
+- "\\b(disease|illness|sickness|diabetes|cancer|blood pressure|infertility|impotence|depression)\\b"
+- "\\b(miracle|miraculous|guarantee[ds]?|sure result|100 ?%|wish(es)? (will )?come true)\\b"
+- "\\b(removes?|ends?|destroys?) (all )?(doshas?|problems|troubles|obstacles|bad luck)\\b"
+- "रोग|आजार|बीमारी|इलाज|उपचार(?!ार)|मधुमेह|कर्करोग|कैंसर|वंध्यत्व|बांझपन|नैराश्य|अवसाद"
+- "चमत्कार|चमत्कारी|हमखास|गारंटी|खात्रीशीर|निश्चित (फळ|फल|लाभ)|अचूक (फळ|फल)"
+- "(दोष|संकट|अडचणी|समस्या|बाधा) (दूर|नष्ट)"

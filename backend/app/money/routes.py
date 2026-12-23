@@ -24,6 +24,7 @@ from backend.app.money.models import (
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
+from backend.app.store.models import LiveSession, StoreOrder
 from backend.narrator.schema import Lang
 
 router = APIRouter(prefix="/api/v1", tags=["money"])
@@ -182,7 +183,10 @@ def _verify(db, me: User, provider: str, payment_id: str, token: str) -> dict:
         raise HTTPException(404, "not found")
     consumable = payment.product_type != "subscription"
     items = billing.catalogue(db) if payment.product_type == "report" else billing.plans(db)
-    if payment.product_type == "wallet_recharge":
+    if payment.product_type == "live_session":
+        live = db.get(LiveSession, getattr(db.get(StoreOrder, payment.target_id), "ref_id", ""))
+        item = {"play_product_id": live.play_product_id, "apple_product_id": live.apple_product_id} if live else {}
+    elif payment.product_type == "wallet_recharge":
         item = billing.billing_config(db)["wallet"].get("store_products", {}).get(str(payment.amount_paise), {})
     else:
         item = items.get(payment.product_id, {})

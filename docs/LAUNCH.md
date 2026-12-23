@@ -28,6 +28,8 @@ Product
 - [ ] Report and plan prices, recharge packs, commission, refund windows, no-show and late-cancel fees
 - [ ] Play product ids for reports, plans and recharges (`config/reports.yaml`, `config/billing.yaml`)
 - [ ] First astrologers to onboard
+- [ ] Only for the shop, puja booking and live sessions (flags off; B122-B126): HSN/SAC codes and GST rates,
+      shipping partner and fee, cancel and return windows, address retention period
 - [ ] An off-server place for backups (`BACKUP_OFFSITE`) and where alerts go (`ALERT_CMD`)
 
 ## 2. Verify before switching on

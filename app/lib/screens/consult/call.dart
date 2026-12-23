@@ -47,7 +47,8 @@ class LiveKitMedia extends CallMedia {
           : ConnectOptions(rtcConfiguration: RTCConfiguration(iceServers: ice)),
     );
     await room.startAudio();
-    await room.localParticipant?.setMicrophoneEnabled(true);
+    // a live-session viewer publishes nothing; every other ticket has no `host` key
+    if (ticket['host'] != false) await room.localParticipant?.setMicrophoneEnabled(true);
     if (ticket['video'] == true) await room.localParticipant?.setCameraEnabled(true);
     notifyListeners();
   }
