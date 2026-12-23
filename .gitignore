@@ -12,3 +12,6 @@ backend/data/
 *.jks
 *.keystore
 key.properties
+
+# Local agent worktrees
+.claude/worktrees/
