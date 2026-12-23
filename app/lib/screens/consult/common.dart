@@ -1,9 +1,18 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../generated/strings.g.dart';
 import '../../names.dart';
+import '../free/entry.dart';
 import '../../widgets/common.dart';
 import '../money/common.dart';
+
+/// The kinds of live consultation and their switches.
+const consultTypes = {'chat': 'consult_chat', 'voice': 'consult_voice', 'video': 'consult_video'};
+
+/// Any of them, or booking: the screens that lead to a consultation.
+bool consultOpen(WidgetRef ref) =>
+    [...consultTypes.values, 'appointments'].map((f) => ref.watch(flagProvider(f))).toList().contains(true);
 
 const consultSkills = [
   'vedic',

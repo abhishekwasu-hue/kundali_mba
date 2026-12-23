@@ -25,7 +25,7 @@ def delete_blocker(db: Session, user: User) -> str | None:
         return "sessionOpen"
     booked = or_(Appointment.user_id == user.id, Appointment.astrologer_id.in_(mine))
     if db.scalar(select(Appointment.id).where(booked, Appointment.status == "booked").limit(1)):
-        return "appointmentBooked"
+        return "appointmentOpen"
     disputed = or_(Dispute.user_id == user.id, Dispute.astrologer_id.in_(mine))
     if db.scalar(select(func.count()).select_from(Dispute).where(disputed, Dispute.status == "open")):
         return "disputeOpen"

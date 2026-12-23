@@ -368,7 +368,7 @@ def test_block_suspension_and_deletion(pair, monkeypatch):
     for person in (user, astro):
         with db.session() as s:
             found = delete_blocker(s, s.get(db.User, uid(client, person)))
-        assert found == "appointmentBooked"
+        assert found == "appointmentOpen"
     ok(client.post(f"{API}/blocks", json={"astrologer_id": astro_id}, headers=user), 201)
     assert get(row["id"]).fee_paise == 5 * RATE  # the client blocked at short notice
     other = sign_in(client, monkeypatch, "second@example.com")

@@ -2308,4 +2308,204 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get disputeWindowOpen => 'कुछ सत्रों पर शिकायत दर्ज करने की अवधि अभी पूरी नहीं हुई है।';
+
+  @override
+  String get callsUnavailable => 'कॉल सेवा अभी उपलब्ध नहीं है।';
+
+  @override
+  String get notACall => 'यह सत्र कॉल का नहीं है।';
+
+  @override
+  String get recordingConsentNeeded => 'कॉल से पहले रिकॉर्डिंग की सहमति चाहिए।';
+
+  @override
+  String get slotTaken => 'यह समय अब उपलब्ध नहीं है।';
+
+  @override
+  String get slotNotOffered => 'ज्योतिषी इस समय उपलब्ध नहीं हैं।';
+
+  @override
+  String get payModeNotAllowed => 'यह भुगतान विकल्प उपलब्ध नहीं है।';
+
+  @override
+  String get appointmentClosed => 'इस अपॉइंटमेंट में अब बदलाव नहीं हो सकता।';
+
+  @override
+  String get appointmentNotNow => 'यह केवल अपॉइंटमेंट के समय के आसपास हो सकता है।';
+
+  @override
+  String get rescheduleNotAllowed => 'इस अपॉइंटमेंट का समय अब नहीं बदला जा सकता।';
+
+  @override
+  String get userNotHere => 'ग्राहक अभी नहीं आए हैं।';
+
+  @override
+  String get appointmentOpen => 'तय अपॉइंटमेंट पूरा या रद्द होने पर खाता हटाया जा सकेगा।';
+
+  @override
+  String get appointmentBooked => 'अपॉइंटमेंट तय हो गया है।';
+
+  @override
+  String get appointmentReminder => 'आपका अपॉइंटमेंट जल्द है।';
+
+  @override
+  String get appointmentCancelled => 'अपॉइंटमेंट रद्द हो गया है।';
+
+  @override
+  String get appointmentMoved => 'अपॉइंटमेंट का समय बदल गया है।';
+
+  @override
+  String get appointmentNoShow => 'तय अपॉइंटमेंट नहीं हो पाया। विवरण देखें।';
+
+  @override
+  String get typeChat => 'चैट';
+
+  @override
+  String get typeVoice => 'ऑडियो कॉल';
+
+  @override
+  String get typeVideo => 'वीडियो कॉल';
+
+  @override
+  String get requestVoice => 'ऑडियो कॉल का अनुरोध';
+
+  @override
+  String get requestVideo => 'वीडियो कॉल का अनुरोध';
+
+  @override
+  String get voiceRateRupees => 'ऑडियो कॉल दर (रुपये प्रति मिनट)';
+
+  @override
+  String get videoRateRupees => 'वीडियो कॉल दर (रुपये प्रति मिनट)';
+
+  @override
+  String get joinCall => 'कॉल में शामिल हों';
+
+  @override
+  String get leaveCall => 'कॉल से बाहर निकलें';
+
+  @override
+  String get muteMic => 'माइक बंद करें';
+
+  @override
+  String get unmuteMic => 'माइक चालू करें';
+
+  @override
+  String get cameraOff => 'कैमरा बंद करें';
+
+  @override
+  String get cameraOn => 'कैमरा चालू करें';
+
+  @override
+  String get callConnecting => 'कॉल जोड़ रहे हैं...';
+
+  @override
+  String get callJoined => 'आप कॉल में हैं।';
+
+  @override
+  String get callBillingNote => 'शुल्क तभी लगता है जब दोनों कॉल में हों।';
+
+  @override
+  String get callFailed => 'कॉल नहीं जुड़ सका। माइक और कैमरे की अनुमति तथा इंटरनेट जाँचें।';
+
+  @override
+  String get recordingTitle => 'कॉल रिकॉर्डिंग';
+
+  @override
+  String get recordingNotice => 'यह कॉल रिकॉर्ड हो सकती है। क्या आप सहमत हैं?';
+
+  @override
+  String get recordingAgree => 'सहमत हूँ';
+
+  @override
+  String get bookAppointment => 'अपॉइंटमेंट बुक करें';
+
+  @override
+  String get myAppointments => 'मेरे अपॉइंटमेंट';
+
+  @override
+  String get calendarTitle => 'मेरा कैलेंडर';
+
+  @override
+  String get noAppointments => 'अभी कोई अपॉइंटमेंट नहीं है।';
+
+  @override
+  String get chooseSlot => 'समय चुनें';
+
+  @override
+  String get noSlots => 'अभी कोई खाली समय नहीं है।';
+
+  @override
+  String payHold(String amount) {
+    return 'अभी $amount रोक कर रखें';
+  }
+
+  @override
+  String payPrepay(String amount) {
+    return 'पूरे समय के $amount पहले दें';
+  }
+
+  @override
+  String termsCancel(String hours, String percent) {
+    return 'समय से $hours घंटे पहले तक रद्द करना मुफ़्त। उसके बाद रोकी गई राशि का $percent% कटता है।';
+  }
+
+  @override
+  String termsNoShow(String minutes, String percent) {
+    return 'समय के $minutes मिनट के भीतर आप नहीं आए तो रोकी गई राशि का $percent% कटता है।';
+  }
+
+  @override
+  String get confirmBooking => 'बुकिंग पक्की करें';
+
+  @override
+  String get reschedule => 'समय बदलें';
+
+  @override
+  String get cancelAppointment => 'अपॉइंटमेंट रद्द करें';
+
+  @override
+  String cancelAppointmentAsk(String amount) {
+    return 'यह अपॉइंटमेंट रद्द करें? कटने वाली राशि: $amount';
+  }
+
+  @override
+  String get iAmHere => 'मैं आ गया/गई हूँ';
+
+  @override
+  String get startSession => 'सत्र शुरू करें';
+
+  @override
+  String get openSession => 'सत्र खोलें';
+
+  @override
+  String reservedAmount(String amount) {
+    return 'रोकी गई राशि: $amount';
+  }
+
+  @override
+  String chargedFee(String amount) {
+    return 'काटा गया शुल्क: $amount';
+  }
+
+  @override
+  String get apptStatus_booked => 'तय';
+
+  @override
+  String get apptStatus_started => 'चालू';
+
+  @override
+  String get apptStatus_completed => 'पूरा';
+
+  @override
+  String get apptStatus_cancelled => 'रद्द';
+
+  @override
+  String get apptStatus_no_show_user => 'ग्राहक नहीं आए';
+
+  @override
+  String get apptStatus_no_show_astrologer => 'ज्योतिषी नहीं आए';
+
+  @override
+  String get apptStatus_missed => 'भेट नहीं हुई';
 }

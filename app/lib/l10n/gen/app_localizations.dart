@@ -4529,6 +4529,378 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Some sessions can still be disputed. Try again after that period ends.'**
   String get disputeWindowOpen;
+
+  /// No description provided for @callsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Calls are not available right now.'**
+  String get callsUnavailable;
+
+  /// No description provided for @notACall.
+  ///
+  /// In en, this message translates to:
+  /// **'This session is not a call.'**
+  String get notACall;
+
+  /// No description provided for @recordingConsentNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Agree to recording before joining the call.'**
+  String get recordingConsentNeeded;
+
+  /// No description provided for @slotTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'That time has already been taken.'**
+  String get slotTaken;
+
+  /// No description provided for @slotNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'The astrologer does not offer that time.'**
+  String get slotNotOffered;
+
+  /// No description provided for @payModeNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'That way of paying is not offered.'**
+  String get payModeNotAllowed;
+
+  /// No description provided for @appointmentClosed.
+  ///
+  /// In en, this message translates to:
+  /// **'This appointment can no longer be changed.'**
+  String get appointmentClosed;
+
+  /// No description provided for @appointmentNotNow.
+  ///
+  /// In en, this message translates to:
+  /// **'This is only possible around the appointment time.'**
+  String get appointmentNotNow;
+
+  /// No description provided for @rescheduleNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This appointment cannot be moved any more.'**
+  String get rescheduleNotAllowed;
+
+  /// No description provided for @userNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'The client has not arrived yet.'**
+  String get userNotHere;
+
+  /// No description provided for @appointmentOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel or finish your appointment before deleting the account.'**
+  String get appointmentOpen;
+
+  /// No description provided for @appointmentBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment has been booked.'**
+  String get appointmentBooked;
+
+  /// No description provided for @appointmentReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your appointment is coming up.'**
+  String get appointmentReminder;
+
+  /// No description provided for @appointmentCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment was cancelled.'**
+  String get appointmentCancelled;
+
+  /// No description provided for @appointmentMoved.
+  ///
+  /// In en, this message translates to:
+  /// **'An appointment was moved to a new time.'**
+  String get appointmentMoved;
+
+  /// No description provided for @appointmentNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'A booked appointment did not take place. See the details.'**
+  String get appointmentNoShow;
+
+  /// No description provided for @typeChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get typeChat;
+
+  /// No description provided for @typeVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice call'**
+  String get typeVoice;
+
+  /// No description provided for @typeVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Video call'**
+  String get typeVideo;
+
+  /// No description provided for @requestVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a voice call'**
+  String get requestVoice;
+
+  /// No description provided for @requestVideo.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for a video call'**
+  String get requestVideo;
+
+  /// No description provided for @voiceRateRupees.
+  ///
+  /// In en, this message translates to:
+  /// **'Voice call rate (rupees per minute)'**
+  String get voiceRateRupees;
+
+  /// No description provided for @videoRateRupees.
+  ///
+  /// In en, this message translates to:
+  /// **'Video call rate (rupees per minute)'**
+  String get videoRateRupees;
+
+  /// No description provided for @joinCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the call'**
+  String get joinCall;
+
+  /// No description provided for @leaveCall.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave the call'**
+  String get leaveCall;
+
+  /// No description provided for @muteMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Mute'**
+  String get muteMic;
+
+  /// No description provided for @unmuteMic.
+  ///
+  /// In en, this message translates to:
+  /// **'Unmute'**
+  String get unmuteMic;
+
+  /// No description provided for @cameraOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera off'**
+  String get cameraOff;
+
+  /// No description provided for @cameraOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Camera on'**
+  String get cameraOn;
+
+  /// No description provided for @callConnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Connecting the call...'**
+  String get callConnecting;
+
+  /// No description provided for @callJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'You are on the call.'**
+  String get callJoined;
+
+  /// No description provided for @callBillingNote.
+  ///
+  /// In en, this message translates to:
+  /// **'You are charged only while both of you are on the call.'**
+  String get callBillingNote;
+
+  /// No description provided for @callFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The call could not connect. Check the microphone and camera permission and your internet.'**
+  String get callFailed;
+
+  /// No description provided for @recordingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Call recording'**
+  String get recordingTitle;
+
+  /// No description provided for @recordingNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'This call may be recorded. Do you agree?'**
+  String get recordingNotice;
+
+  /// No description provided for @recordingAgree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree'**
+  String get recordingAgree;
+
+  /// No description provided for @bookAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Book an appointment'**
+  String get bookAppointment;
+
+  /// No description provided for @myAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'My appointments'**
+  String get myAppointments;
+
+  /// No description provided for @calendarTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My calendar'**
+  String get calendarTitle;
+
+  /// No description provided for @noAppointments.
+  ///
+  /// In en, this message translates to:
+  /// **'No appointments yet.'**
+  String get noAppointments;
+
+  /// No description provided for @chooseSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get chooseSlot;
+
+  /// No description provided for @noSlots.
+  ///
+  /// In en, this message translates to:
+  /// **'No free times right now.'**
+  String get noSlots;
+
+  /// No description provided for @payHold.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold {amount} now'**
+  String payHold(String amount);
+
+  /// No description provided for @payPrepay.
+  ///
+  /// In en, this message translates to:
+  /// **'Prepay the whole slot: {amount}'**
+  String payPrepay(String amount);
+
+  /// No description provided for @termsCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Free cancellation until {hours} hours before. After that {percent}% of the reserved amount is charged.'**
+  String termsCancel(String hours, String percent);
+
+  /// No description provided for @termsNoShow.
+  ///
+  /// In en, this message translates to:
+  /// **'If you do not arrive within {minutes} minutes of the time, {percent}% of the reserved amount is charged.'**
+  String termsNoShow(String minutes, String percent);
+
+  /// No description provided for @confirmBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm booking'**
+  String get confirmBooking;
+
+  /// No description provided for @reschedule.
+  ///
+  /// In en, this message translates to:
+  /// **'Change time'**
+  String get reschedule;
+
+  /// No description provided for @cancelAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel appointment'**
+  String get cancelAppointment;
+
+  /// No description provided for @cancelAppointmentAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this appointment? Charge: {amount}'**
+  String cancelAppointmentAsk(String amount);
+
+  /// No description provided for @iAmHere.
+  ///
+  /// In en, this message translates to:
+  /// **'I am here'**
+  String get iAmHere;
+
+  /// No description provided for @startSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the session'**
+  String get startSession;
+
+  /// No description provided for @openSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the session'**
+  String get openSession;
+
+  /// No description provided for @reservedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserved: {amount}'**
+  String reservedAmount(String amount);
+
+  /// No description provided for @chargedFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Fee charged: {amount}'**
+  String chargedFee(String amount);
+
+  /// No description provided for @apptStatus_booked.
+  ///
+  /// In en, this message translates to:
+  /// **'Booked'**
+  String get apptStatus_booked;
+
+  /// No description provided for @apptStatus_started.
+  ///
+  /// In en, this message translates to:
+  /// **'Started'**
+  String get apptStatus_started;
+
+  /// No description provided for @apptStatus_completed.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get apptStatus_completed;
+
+  /// No description provided for @apptStatus_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get apptStatus_cancelled;
+
+  /// No description provided for @apptStatus_no_show_user.
+  ///
+  /// In en, this message translates to:
+  /// **'Client did not come'**
+  String get apptStatus_no_show_user;
+
+  /// No description provided for @apptStatus_no_show_astrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer did not come'**
+  String get apptStatus_no_show_astrologer;
+
+  /// No description provided for @apptStatus_missed.
+  ///
+  /// In en, this message translates to:
+  /// **'Missed'**
+  String get apptStatus_missed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

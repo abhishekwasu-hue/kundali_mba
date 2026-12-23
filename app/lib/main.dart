@@ -7,6 +7,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'generated/identity.g.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'screens/account.dart';
+import 'screens/consult/appointments.dart';
 import 'screens/consult/astrologer.dart';
 import 'screens/consult/session.dart';
 import 'screens/consult/user.dart';
@@ -126,7 +127,28 @@ GoRouter buildRouter() => GoRouter(
     ),
     GoRoute(
       path: '/consult/request/:id',
-      pageBuilder: (c, s) => _page(c, s, RequestScreen(astrologerId: s.pathParameters['id']!)),
+      pageBuilder: (c, s) => _page(
+        c,
+        s,
+        RequestScreen(astrologerId: s.pathParameters['id']!, type: s.uri.queryParameters['type'] ?? 'chat'),
+      ),
+    ),
+    GoRoute(
+      path: '/consult/book/:id',
+      pageBuilder: (c, s) => _page(
+        c,
+        s,
+        BookScreen(
+          astrologerId: s.pathParameters['id']!,
+          type: s.uri.queryParameters['type'] ?? 'chat',
+          moving: s.uri.queryParameters['moving'],
+        ),
+      ),
+    ),
+    GoRoute(path: '/consult/appointments', pageBuilder: (c, s) => _page(c, s, const AppointmentsScreen())),
+    GoRoute(
+      path: '/astrologer/calendar',
+      pageBuilder: (c, s) => _page(c, s, const AppointmentsScreen(astrologer: true)),
     ),
     GoRoute(
       path: '/consult/session/:id',

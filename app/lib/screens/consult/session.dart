@@ -10,6 +10,7 @@ import '../../widgets/common.dart';
 import '../account.dart';
 import '../money/common.dart';
 import '../pages.dart';
+import 'call.dart';
 import 'common.dart';
 import 'link.dart';
 
@@ -162,10 +163,28 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
     );
   }
 
+  /// A voice or video session has the call above the chat; it can be joined once the astrologer accepted.
+  Widget _talk(Map<String, dynamic> view) {
+    if (view['type'] != 'voice' && view['type'] != 'video') return _chat(view);
+    return LayoutBuilder(
+      builder: (context, box) => Column(
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: box.maxHeight * 0.5),
+            child: SingleChildScrollView(
+              child: CallPanel(sessionId: widget.id, video: view['type'] == 'video'),
+            ),
+          ),
+          Expanded(child: _chat(view)),
+        ],
+      ),
+    );
+  }
+
   Widget _live(Map<String, dynamic> view) {
     if (_link.side == 'user') {
       return Center(
-        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 700), child: _chat(view)),
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 700), child: _talk(view)),
       );
     }
     final l = context.l;
@@ -176,7 +195,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(child: _chat(view)),
+          Expanded(child: _talk(view)),
           SizedBox(
             width: 460,
             child: SingleChildScrollView(
@@ -203,7 +222,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
               Tab(text: l.notesTab),
             ],
           ),
-          Expanded(child: TabBarView(children: [_chat(view), chart, notes])),
+          Expanded(child: TabBarView(children: [_talk(view), chart, notes])),
         ],
       ),
     );

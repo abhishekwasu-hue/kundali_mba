@@ -13,18 +13,18 @@ import '../free/entry.dart';
 import '../money/common.dart';
 import '../money/paged.dart';
 import '../pages.dart';
+import 'appointments.dart';
 import 'common.dart';
 
-/// Shown instead of a screen that sells, while chat consultation is switched off.
+/// Shown instead of a screen that sells, while every consultation module is switched off.
 class ConsultGate extends ConsumerWidget {
   const ConsultGate({super.key, required this.builder});
 
   final WidgetBuilder builder;
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) => ref.watch(flagProvider('consult_chat'))
-      ? builder(context)
-      : Notice(icon: Icons.forum_outlined, message: context.l.consultOff);
+  Widget build(BuildContext context, WidgetRef ref) =>
+      consultOpen(ref) ? builder(context) : Notice(icon: Icons.forum_outlined, message: context.l.consultOff);
 }
 
 class AstrologersScreen extends ConsumerStatefulWidget {
@@ -322,15 +322,37 @@ class _AstrologerScreenState extends ConsumerState<AstrologerScreen> with Busy {
                           Text((a['languages'] as List).map((s) => languages[s] ?? '$s').join(', ')),
                           if (about.isNotEmpty) ...[const SizedBox(height: 8), Text(about)],
                           const SizedBox(height: 12),
-                          Text(perMinute(context, (a['rates'] as Map)['chat'], lang), style: context.text.titleMedium),
-                          const SizedBox(height: 8),
-                          FilledButton.icon(
-                            onPressed: a['status'] == 'online'
-                                ? () => context.push('/consult/request/${widget.id}')
-                                : null,
-                            icon: const Icon(Icons.chat_outlined),
-                            label: Text(l.requestChat),
-                          ),
+                          for (final entry in consultTypes.entries)
+                            if ((a['rates'] as Map)[entry.key] != null && ref.watch(flagProvider(entry.value))) ...[
+                              const SizedBox(height: 8),
+                              Text(
+                                '${typeName(context, entry.key)}: '
+                                '${perMinute(context, (a['rates'] as Map)[entry.key], lang)}',
+                                style: context.text.titleMedium,
+                              ),
+                              const SizedBox(height: 4),
+                              FilledButton.icon(
+                                onPressed: a['status'] == 'online'
+                                    ? () => context.push('/consult/request/${widget.id}?type=${entry.key}')
+                                    : null,
+                                icon: Icon(switch (entry.key) {
+                                  'voice' => Icons.call_outlined,
+                                  'video' => Icons.videocam_outlined,
+                                  _ => Icons.chat_outlined,
+                                }),
+                                label: Text(switch (entry.key) {
+                                  'voice' => l.requestVoice,
+                                  'video' => l.requestVideo,
+                                  _ => l.requestChat,
+                                }),
+                              ),
+                              if (ref.watch(flagProvider('appointments')))
+                                TextButton.icon(
+                                  onPressed: () => context.push('/consult/book/${widget.id}?type=${entry.key}'),
+                                  icon: const Icon(Icons.event_outlined),
+                                  label: Text(l.bookAppointment),
+                                ),
+                            ],
                         ],
                       ),
                     ),
@@ -379,9 +401,9 @@ class _AstrologerScreenState extends ConsumerState<AstrologerScreen> with Busy {
 
 /// Wallet check, optional chart sharing with consent, and the request.
 class RequestScreen extends ConsumerStatefulWidget {
-  const RequestScreen({super.key, required this.astrologerId});
+  const RequestScreen({super.key, required this.astrologerId, this.type = 'chat'});
 
-  final String astrologerId;
+  final String astrologerId, type;
 
   @override
   ConsumerState<RequestScreen> createState() => _RequestScreenState();
@@ -419,7 +441,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
     try {
       session = await api.order('/sessions', {
         'astrologer_id': widget.astrologerId,
-        'type': 'chat',
+        'type': widget.type,
         'platform': ref.read(platformProvider),
         if (_profile.isNotEmpty) 'profile_id': _profile,
         'share_consent': _profile.isNotEmpty && _consent,
@@ -441,7 +463,11 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     return Shell(
-      title: l.requestChat,
+      title: switch (widget.type) {
+        'voice' => l.requestVoice,
+        'video' => l.requestVideo,
+        _ => l.requestChat,
+      },
       child: PageBody(
         maxWidth: 700,
         children: [
@@ -452,7 +478,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                 load: _load,
                 builder: (context, data) {
                   final (a, balance, profiles) = data;
-                  final rate = (a['rates'] as Map)['chat'] as int;
+                  final rate = (a['rates'] as Map)[widget.type] as int? ?? 0;
                   final enough = balance >= rate * minMinutes;
                   return Panel(
                     title: '${a['name']}',
@@ -507,8 +533,12 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                             decoration: InputDecoration(labelText: l.consultQuestion),
                           ),
                           FilledButton(
-                            onPressed: enough && (_profile.isEmpty || _consent) && !busy ? _request : null,
-                            child: Text(l.requestChat),
+                            onPressed: enough && rate > 0 && (_profile.isEmpty || _consent) && !busy ? _request : null,
+                            child: Text(switch (widget.type) {
+                              'voice' => l.requestVoice,
+                              'video' => l.requestVideo,
+                              _ => l.requestChat,
+                            }),
                           ),
                         ],
                       ),
@@ -537,6 +567,14 @@ class ConsultHistoryScreen extends ConsumerWidget {
       child: PageBody(
         maxWidth: 700,
         children: [
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.event_outlined),
+              title: Text(l.myAppointments),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push('/consult/appointments'),
+            ),
+          ),
           AccountGate(
             builder: (context) => PagedList(
               path: '/sessions',

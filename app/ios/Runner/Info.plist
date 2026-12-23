@@ -6,6 +6,10 @@
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
+	<key>NSCameraUsageDescription</key>
+	<string>The camera is used during a video consultation that you join.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>The microphone is used during a voice or video consultation that you join.</string>
 	<key>CFBundleDisplayName</key>
 	<string>Kundli</string>
 	<key>CFBundleExecutable</key>

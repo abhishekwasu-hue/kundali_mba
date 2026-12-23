@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../api.dart';
 import '../../generated/strings.g.dart';
+import '../consult/common.dart';
 import '../../names.dart';
 import '../../payments.dart';
 import '../../state.dart';
@@ -65,7 +66,7 @@ class MoneyLinks extends ConsumerWidget {
     final reports = ref.watch(flagProvider('paid_reports'));
     final plans = ref.watch(flagProvider('subscriptions'));
     final recharge = ref.watch(rechargeOpenProvider);
-    final consult = ref.watch(flagProvider('consult_chat'));
+    final consult = consultOpen(ref);
     final entries = [
       if (consult) (Icons.forum_outlined, l.consultTitle, '/consult'),
       if (consult || held.contains('consults')) (Icons.history, l.consultHistory, '/consult/history'),

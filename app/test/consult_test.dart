@@ -8,6 +8,7 @@ import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kundli/api.dart';
 import 'package:kundli/main.dart';
+import 'package:kundli/screens/consult/call.dart';
 import 'package:kundli/screens/consult/link.dart';
 import 'package:kundli/state.dart';
 import 'package:material_ui/material_ui.dart';
@@ -74,7 +75,9 @@ class Server {
     'review': null,
   };
 
-  http.Response _json(Object body, [int status = 200]) => http.Response.bytes(
+  static Map<String, dynamic> decode(String body) => jsonDecode(body) as Map<String, dynamic>;
+
+  static http.Response json(Object body, [int status = 200]) => http.Response.bytes(
     utf8.encode(jsonEncode(body)),
     status,
     headers: {'content-type': 'application/json; charset=utf-8'},
@@ -87,26 +90,26 @@ class Server {
     if (r.body.isNotEmpty) bodies[call] = jsonDecode(r.body) as Map<String, dynamic>;
     switch (call) {
       case 'GET /meta':
-        return _json({'max_questions': 5, 'free_sections': '*', 'features': features});
+        return json({'max_questions': 5, 'free_sections': '*', 'features': features});
       case 'GET /me':
-        return _json({'age_confirmed': true});
+        return json({'age_confirmed': true});
       case 'GET /me/wallet':
-        return _json({'balance_paise': balance, 'lots': <Object>[]});
+        return json({'balance_paise': balance, 'lots': <Object>[]});
       case 'GET /profiles':
-        return _json({
+        return json({
           'profiles': [
             {'id': 'p1', 'name': 'Asha', 'relation': 'self'},
           ],
         });
       case 'GET /astrologers':
-        return _json({
+        return json({
           'items': [
             {...astrologer, 'favourite': favourite},
           ],
           'next_cursor': null,
         });
       case 'GET /astrologers/a1':
-        return _json({
+        return json({
           ...astrologer,
           'favourite': favourite,
           'bio': {'en': 'Vedic astrologer.'},
@@ -122,11 +125,11 @@ class Server {
         return http.Response('', 204);
       case 'POST /sessions':
         state = 'requested';
-        return _json(session, 201);
+        return json(session, 201);
       case 'GET /sessions/s1':
-        return _json(session);
+        return json(session);
       case 'GET /sessions/s1/messages':
-        return _json({
+        return json({
           'items': [
             {'type': 'message', 'seq': 1, 'sender': 'user', 'text': 'Namaskar', 'read': true},
           ],
@@ -136,30 +139,30 @@ class Server {
       case 'POST /sessions/s1/report':
       case 'POST /sessions/s1/dispute':
       case 'POST /sessions/s1/summary':
-        return _json({'ok': true}, 201);
+        return json({'ok': true}, 201);
       case 'POST /blocks':
         state = 'ended';
-        return _json({'ok': true}, 201);
+        return json({'ok': true}, 201);
       case 'POST /sessions/s1/end':
         state = 'ended';
-        return _json(session);
+        return json(session);
       case 'POST /sessions/s1/accept':
         state = 'accepted';
-        return _json(session);
+        return json(session);
       case 'GET /sessions/s1/workspace':
-        return _json({
+        return json({
           'shared': false,
           'questions': [
             {'text': 'Should I change jobs?'},
           ],
         });
       case 'GET /sessions/s1/notes':
-        return _json({'text': ''});
+        return json({'text': ''});
       case 'PUT /sessions/s1/notes':
-        return _json({'ok': true});
+        return json({'ok': true});
       case 'GET /astrologer/status':
-        if (!applied) return _json({'detail': 'notAstrologer'}, 404);
-        return _json({
+        if (!applied) return json({'detail': 'notAstrologer'}, 404);
+        return json({
           'id': 'a1',
           'status': 'approved',
           'display_name': 'Meera Joshi',
@@ -178,18 +181,18 @@ class Server {
         });
       case 'PUT /astrologer/status':
       case 'PUT /astrologer/rates':
-        return _json({});
+        return json({});
       case 'POST /astrologer/application':
         applied = true;
-        return _json({}, 201);
+        return json({}, 201);
       case 'GET /astrologer/sessions':
-        return _json({
+        return json({
           'items': [
             {'id': 's1', 'state': 'requested', 'type': 'chat', 'rate_paise': 1500},
           ],
         });
       case 'GET /astrologer/earnings':
-        return _json({
+        return json({
           'outstanding_paise': 2100,
           'items': [
             {
@@ -205,11 +208,17 @@ class Server {
           'payouts': <Object>[],
         });
       default:
-        return _json({}, 404);
+        return json({}, 404);
     }
   }
 
-  Future<void> open(WidgetTester tester, String route, {double width = 390, String lang = 'en'}) async {
+  Future<void> open(
+    WidgetTester tester,
+    String route, {
+    double width = 390,
+    String lang = 'en',
+    CallMedia Function()? media,
+  }) async {
     tester.view.physicalSize = Size(width, 3000);
     tester.view.devicePixelRatio = 1;
     addTearDown(tester.view.reset);
@@ -221,6 +230,7 @@ class Server {
         overrides: [
           prefsProvider.overrideWithValue(prefs),
           apiProvider.overrideWithValue(Api(prefs, client: MockClient(handle), base: 'http://test/api/v1')),
+          if (media != null) callMediaProvider.overrideWithValue(media),
           chatSocketProvider.overrideWithValue((uri) {
             final socket = FakeSocket();
             sockets.add(socket);

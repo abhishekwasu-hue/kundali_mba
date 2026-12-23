@@ -1006,5 +1006,122 @@
   }
  },
  "noConsults": "No consultations yet.",
- "disputeWindowOpen": "Some sessions can still be disputed. Try again after that period ends."
+ "disputeWindowOpen": "Some sessions can still be disputed. Try again after that period ends.",
+ "callsUnavailable": "Calls are not available right now.",
+ "notACall": "This session is not a call.",
+ "recordingConsentNeeded": "Agree to recording before joining the call.",
+ "slotTaken": "That time has already been taken.",
+ "slotNotOffered": "The astrologer does not offer that time.",
+ "payModeNotAllowed": "That way of paying is not offered.",
+ "appointmentClosed": "This appointment can no longer be changed.",
+ "appointmentNotNow": "This is only possible around the appointment time.",
+ "rescheduleNotAllowed": "This appointment cannot be moved any more.",
+ "userNotHere": "The client has not arrived yet.",
+ "appointmentOpen": "Cancel or finish your appointment before deleting the account.",
+ "appointmentBooked": "An appointment has been booked.",
+ "appointmentReminder": "Your appointment is coming up.",
+ "appointmentCancelled": "An appointment was cancelled.",
+ "appointmentMoved": "An appointment was moved to a new time.",
+ "appointmentNoShow": "A booked appointment did not take place. See the details.",
+ "typeChat": "Chat",
+ "typeVoice": "Voice call",
+ "typeVideo": "Video call",
+ "requestVoice": "Ask for a voice call",
+ "requestVideo": "Ask for a video call",
+ "voiceRateRupees": "Voice call rate (rupees per minute)",
+ "videoRateRupees": "Video call rate (rupees per minute)",
+ "joinCall": "Join the call",
+ "leaveCall": "Leave the call",
+ "muteMic": "Mute",
+ "unmuteMic": "Unmute",
+ "cameraOff": "Camera off",
+ "cameraOn": "Camera on",
+ "callConnecting": "Connecting the call...",
+ "callJoined": "You are on the call.",
+ "callBillingNote": "You are charged only while both of you are on the call.",
+ "callFailed": "The call could not connect. Check the microphone and camera permission and your internet.",
+ "recordingTitle": "Call recording",
+ "recordingNotice": "This call may be recorded. Do you agree?",
+ "recordingAgree": "I agree",
+ "bookAppointment": "Book an appointment",
+ "myAppointments": "My appointments",
+ "calendarTitle": "My calendar",
+ "noAppointments": "No appointments yet.",
+ "chooseSlot": "Choose a time",
+ "noSlots": "No free times right now.",
+ "payHold": "Hold {amount} now",
+ "@payHold": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "payPrepay": "Prepay the whole slot: {amount}",
+ "@payPrepay": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "termsCancel": "Free cancellation until {hours} hours before. After that {percent}% of the reserved amount is charged.",
+ "@termsCancel": {
+  "placeholders": {
+   "hours": {
+    "type": "String"
+   },
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "termsNoShow": "If you do not arrive within {minutes} minutes of the time, {percent}% of the reserved amount is charged.",
+ "@termsNoShow": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   },
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "confirmBooking": "Confirm booking",
+ "reschedule": "Change time",
+ "cancelAppointment": "Cancel appointment",
+ "cancelAppointmentAsk": "Cancel this appointment? Charge: {amount}",
+ "@cancelAppointmentAsk": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "iAmHere": "I am here",
+ "startSession": "Start the session",
+ "openSession": "Open the session",
+ "reservedAmount": "Reserved: {amount}",
+ "@reservedAmount": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "chargedFee": "Fee charged: {amount}",
+ "@chargedFee": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "apptStatus_booked": "Booked",
+ "apptStatus_started": "Started",
+ "apptStatus_completed": "Completed",
+ "apptStatus_cancelled": "Cancelled",
+ "apptStatus_no_show_user": "Client did not come",
+ "apptStatus_no_show_astrologer": "Astrologer did not come",
+ "apptStatus_missed": "Missed"
 }
