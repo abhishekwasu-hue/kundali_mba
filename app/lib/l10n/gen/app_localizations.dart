@@ -789,7 +789,7 @@ abstract class AppLocalizations {
   /// No description provided for @needConsent.
   ///
   /// In en, this message translates to:
-  /// **'Both required boxes must be ticked.'**
+  /// **'We need your consent to save these details.'**
   String get needConsent;
 
   /// No description provided for @date_out_of_range.
@@ -2153,6 +2153,66 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'To {time}'**
   String quietTo(String time);
+
+  /// No description provided for @needBoxes.
+  ///
+  /// In en, this message translates to:
+  /// **'Both required boxes must be ticked.'**
+  String get needBoxes;
+
+  /// No description provided for @storageAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'To show this again, the name and birth details will be kept on our server. Do you agree? You can withdraw this at any time.'**
+  String get storageAsk;
+
+  /// No description provided for @agree.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree'**
+  String get agree;
+
+  /// No description provided for @unknownNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The consent notice has changed. Please try again.'**
+  String get unknownNotice;
+
+  /// No description provided for @emailSignInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'This email already has an account. Please sign in with the emailed code first.'**
+  String get emailSignInNeeded;
+
+  /// No description provided for @storageWithdrawn.
+  ///
+  /// In en, this message translates to:
+  /// **'You withdrew consent to store your details. Tap here if you want your saved profiles and kundlis deleted.'**
+  String get storageWithdrawn;
+
+  /// No description provided for @withdrawStorageAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing new will be saved. Keep the profiles and kundlis already saved, or delete them?'**
+  String get withdrawStorageAsk;
+
+  /// No description provided for @keepData.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep them'**
+  String get keepData;
+
+  /// No description provided for @eraseStored.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete saved data'**
+  String get eraseStored;
+
+  /// No description provided for @eraseStoredAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete all saved profiles and kundlis for good?'**
+  String get eraseStoredAsk;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

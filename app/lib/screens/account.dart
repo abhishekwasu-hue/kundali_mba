@@ -79,6 +79,7 @@ class _SignInFormState extends ConsumerState<SignInForm> with Busy {
     if (widget.askConsent) {
       // signed in already: if this record fails, the consent screen still shows it as not given
       await run(() async {
+        await api.giveConsent('age');
         await api.giveConsent('privacy');
         await api.patchMe({'age_confirmed': true});
       });
@@ -176,6 +177,8 @@ class _SignInScreenState extends ConsumerState<SignInScreen> with Busy {
               id: '$_version',
               load: api.me,
               builder: (context, me) {
+                // the old sign-in was refused and the app carried on as a guest
+                if (!api.signedIn) return Panel(child: SignInForm(onDone: () => setState(() => _version++)));
                 final who = me['email'] ?? me['phone'];
                 final features = (ref.watch(metaProvider).value?['features'] as List?) ?? const [];
                 return Panel(
@@ -407,6 +410,37 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> with Busy {
   static const _purposes = ['privacy', 'storage', 'improve', 'marketing'];
   int _version = 0;
 
+  Future<void> _change(String purpose, bool on) async {
+    final l = context.l;
+    final api = ref.read(apiProvider);
+    var erase = false;
+    if (!on && purpose == 'storage') {
+      final choice = await showDialog<bool>(
+        context: context,
+        builder: (dialog) => AlertDialog(
+          title: Text(l.con_storage),
+          content: Text(l.withdrawStorageAsk),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(dialog), child: Text(l.cancel)),
+            TextButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l.eraseStored)),
+            FilledButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l.keepData)),
+          ],
+        ),
+      );
+      if (choice == null) return;
+      erase = choice;
+    }
+    if (await run(() => on ? api.giveConsent(purpose) : api.withdrawConsent(purpose, erase: erase))) {
+      setState(() => _version++);
+    }
+  }
+
+  Future<void> _erase() async {
+    final l = context.l;
+    if (!await confirm(context, l.eraseStored, l.eraseStoredAsk, l.remove)) return;
+    await run(() => ref.read(apiProvider).withdrawConsent('storage', erase: true), done: l.deleted);
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -425,6 +459,7 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> with Busy {
                 for (final c in items)
                   if (c['withdrawn_at'] == null) c['purpose'],
               };
+              final withdrewStorage = !given.contains('storage') && items.any((c) => c['purpose'] == 'storage');
               return Panel(
                 child: Column(
                   children: [
@@ -434,13 +469,13 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> with Busy {
                         title: Text(lookup(l, 'con_$p')),
                         subtitle: Text(lookup(l, 'con_${p}_help')),
                         value: given.contains(p),
-                        onChanged: busy
-                            ? null
-                            : (on) async {
-                                if (await run(() => on ? api.giveConsent(p) : api.withdrawConsent(p))) {
-                                  setState(() => _version++);
-                                }
-                              },
+                        onChanged: busy ? null : (on) => _change(p, on),
+                      ),
+                    if (withdrewStorage)
+                      OutlinedButton.icon(
+                        onPressed: busy ? null : _erase,
+                        icon: const Icon(Icons.delete_outline),
+                        label: Text(l.eraseStored),
                       ),
                   ],
                 ),

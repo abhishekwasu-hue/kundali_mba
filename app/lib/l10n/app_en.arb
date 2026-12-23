@@ -140,7 +140,7 @@
  "required": "This is required.",
  "badDate": "Enter a real date (day/month/year), not after today.",
  "badTime": "Enter a real time (for example 07:45).",
- "needConsent": "Both required boxes must be ticked.",
+ "needConsent": "We need your consent to save these details.",
  "date_out_of_range": "We can calculate births from 1850 to 2149 only.",
  "reportDateRange": "The report date must be after the birth, between 1900 and 2100, and within 120 years of the birth.",
  "reportDate": "Report for which date? (optional)",
@@ -457,5 +457,15 @@
     "type": "String"
    }
   }
- }
+ },
+ "needBoxes": "Both required boxes must be ticked.",
+ "storageAsk": "To show this again, the name and birth details will be kept on our server. Do you agree? You can withdraw this at any time.",
+ "agree": "I agree",
+ "unknownNotice": "The consent notice has changed. Please try again.",
+ "emailSignInNeeded": "This email already has an account. Please sign in with the emailed code first.",
+ "storageWithdrawn": "You withdrew consent to store your details. Tap here if you want your saved profiles and kundlis deleted.",
+ "withdrawStorageAsk": "Nothing new will be saved. Keep the profiles and kundlis already saved, or delete them?",
+ "keepData": "Keep them",
+ "eraseStored": "Delete saved data",
+ "eraseStoredAsk": "Delete all saved profiles and kundlis for good?"
 }

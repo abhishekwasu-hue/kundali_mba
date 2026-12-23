@@ -7,9 +7,6 @@ import 'package:shared_preferences/shared_preferences.dart';
 /// Same origin on the web; the Android build passes --dart-define=API_BASE=https://domain/api/v1.
 const apiBase = String.fromEnvironment('API_BASE', defaultValue: '/api/v1');
 
-/// Version of the consent texts shown in the app.
-const consentVersion = '2026-12';
-
 class ApiException implements Exception {
   ApiException(this.code, [this.status = 0]);
 
@@ -62,7 +59,8 @@ class Api {
       request.headers['content-type'] = 'application/json';
       request.body = jsonEncode(body);
     }
-    if (token != null) request.headers['authorization'] = 'Bearer $token';
+    final sent = token;
+    if (sent != null) request.headers['authorization'] = 'Bearer $sent';
     http.Response response;
     try {
       response = await http.Response.fromStream(await client.send(request).timeout(const Duration(seconds: 60)));
@@ -70,8 +68,8 @@ class Api {
       throw ApiException('offline');
     }
     if (response.statusCode == 401 && auth && !retried) {
-      await prefs.remove('token');
-      await prefs.remove('signedIn');
+      // the token is revoked or expired: carry on as a new guest (another request may have made one already)
+      if (token == sent) await _forget(const ['token', 'signedIn']);
       return _raw(method, path, body: body, query: query, auth: auth, retried: true);
     }
     if (response.statusCode >= 400) {
@@ -222,10 +220,24 @@ class Api {
 
   Future<List<Map<String, dynamic>>> consents() => _items('/me/consents');
 
-  Future<void> giveConsent(String purpose) =>
-      _send('POST', '/me/consents', body: {'purpose': purpose, 'version': consentVersion}, auth: true);
+  /// Consent is recorded against the notice version the server publishes now.
+  Future<void> giveConsent(String purpose) async {
+    final notices = (await _send('GET', '/notices'))['items'] as List;
+    final notice = notices.cast<Map<String, dynamic>>().firstWhere(
+      (n) => n['purpose'] == purpose,
+      orElse: () => throw ApiException('unknownNotice'),
+    );
+    await _send('POST', '/me/consents', body: {'purpose': purpose, 'version': notice['version']}, auth: true);
+  }
 
-  Future<void> withdrawConsent(String purpose) => _send('DELETE', '/me/consents/$purpose', auth: true);
+  /// [erase] also removes the saved profiles and kundlis (storage consent only).
+  Future<void> withdrawConsent(String purpose, {bool erase = false}) async {
+    await _send('DELETE', '/me/consents/$purpose', query: erase ? {'erase': 'true'} : null, auth: true);
+    if (erase) {
+      await prefs.remove('exportId');
+      await clearDevice();
+    }
+  }
 
   Future<void> requestExport() async {
     final reply = await _send('POST', '/me/export', auth: true);

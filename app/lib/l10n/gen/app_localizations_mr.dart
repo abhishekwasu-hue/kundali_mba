@@ -364,7 +364,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get badTime => 'योग्य वेळ लिहा (उदा. ०७:४५).';
 
   @override
-  String get needConsent => 'पुढे जाण्यासाठी दोन्ही संमती आवश्यक आहेत.';
+  String get needConsent => 'हे तपशील साठवण्यासाठी तुमची संमती आवश्यक आहे.';
 
   @override
   String get date_out_of_range => '१८५० ते २१४९ या वर्षांतील जन्मांसाठीच गणना शक्य आहे.';
@@ -1073,4 +1073,37 @@ class AppLocalizationsMr extends AppLocalizations {
   String quietTo(String time) {
     return 'पर्यंत: $time';
   }
+
+  @override
+  String get needBoxes => 'पुढे जाण्यासाठी दोन्ही संमती आवश्यक आहेत.';
+
+  @override
+  String get storageAsk =>
+      'हे पुन्हा दाखवता यावे म्हणून नाव आणि जन्म तपशील आमच्या सर्व्हरवर साठवले जातील. तुमची संमती आहे का? ती कधीही मागे घेता येईल.';
+
+  @override
+  String get agree => 'संमती द्या';
+
+  @override
+  String get unknownNotice => 'संमतीची सूचना बदलली आहे. कृपया पुन्हा प्रयत्न करा.';
+
+  @override
+  String get emailSignInNeeded => 'या ईमेलचे खाते आधीच आहे. आधी ईमेलवर येणाऱ्या कोडने साइन इन करा.';
+
+  @override
+  String get storageWithdrawn =>
+      'माहिती साठवण्याची संमती तुम्ही मागे घेतली आहे. साठवलेल्या प्रोफाइल आणि कुंडल्या हटवायच्या असल्यास येथे दाबा.';
+
+  @override
+  String get withdrawStorageAsk =>
+      'यापुढे काहीही साठवले जाणार नाही. आधी साठवलेल्या प्रोफाइल आणि कुंडल्या ठेवायच्या की हटवायच्या?';
+
+  @override
+  String get keepData => 'ठेवा';
+
+  @override
+  String get eraseStored => 'साठवलेली माहिती हटवा';
+
+  @override
+  String get eraseStoredAsk => 'साठवलेल्या सर्व प्रोफाइल आणि कुंडल्या कायमच्या हटवायच्या?';
 }

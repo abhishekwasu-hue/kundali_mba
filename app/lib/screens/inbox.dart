@@ -44,7 +44,9 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
     if (!mounted) return;
     final exportId = (n['params'] as Map?)?['export_id'];
     if (n['code'] == 'exportReady' && exportId != null) await api.prefs.setString('exportId', '$exportId');
-    if (mounted && (n['code'] == 'exportReady' || n['code'] == 'deletionScheduled')) context.push('/privacy-centre');
+    if (!mounted) return;
+    if (n['code'] == 'exportReady' || n['code'] == 'deletionScheduled') context.push('/privacy-centre');
+    if (n['code'] == 'storageWithdrawn') context.push('/consents');
   }
 
   @override

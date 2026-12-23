@@ -23,6 +23,8 @@ class Server {
   final bodies = <String, Map<String, dynamic>>{};
   String? deleteAfter, exportError;
   final saved = <Uint8List>[];
+  final queries = <String>[];
+  bool storage = true, expired = false;
 
   static const birth = {
     'birth_date': '1989-03-23',
@@ -42,11 +44,20 @@ class Server {
   Future<http.Response> handle(http.Request r) async {
     final call = '${r.method} ${r.url.path.replaceFirst('/api/v1', '')}';
     calls.add(call);
+    if (r.url.hasQuery) queries.add('$call?${r.url.query}');
+    if (expired && r.headers['authorization'] == 'Bearer t') return _json({'detail': 'not signed in'}, 401);
     if (r.body.isNotEmpty) bodies[call] = jsonDecode(r.body) as Map<String, dynamic>;
     switch (call) {
       case 'GET /meta':
         return _json({'max_questions': 5, 'free_sections': '*', 'features': features});
       case 'POST /auth/guest':
+        return _json({'token': 'guest2'});
+      case 'GET /notices':
+        return _json({
+          'items': [
+            for (final p in ['age', 'privacy', 'storage', 'marketing']) {'purpose': p, 'version': '7'},
+          ],
+        });
       case 'POST /auth/otp/verify':
       case 'POST /auth/phone/verify':
         return _json({'token': 't'});
@@ -65,11 +76,17 @@ class Server {
           ],
         });
       case 'POST /profiles':
-        return _json({'id': 'p2'}, 201);
+        return storage ? _json({'id': 'p2'}, 201) : _json({'detail': 'needConsent'}, 422);
+      case 'POST /me/consents':
+        storage = true;
+        return _json({}, 201);
+      case 'PUT /profiles/p1':
+        return storage ? _json({'id': 'p1'}) : _json({'detail': 'needConsent'}, 422);
       case 'GET /me/consents':
         return _json({
           'items': [
             {'purpose': 'privacy', 'withdrawn_at': null},
+            {'purpose': 'storage', 'withdrawn_at': storage ? null : '2026-12-23T10:00:00Z'},
           ],
         });
       case 'POST /me/export':
@@ -213,7 +230,7 @@ void main() {
     final server = Server(signedIn: true);
     await server.open(tester, '/consents');
     await tap(tester, find.text('Offers and news'));
-    expect(server.bodies['POST /me/consents'], {'purpose': 'marketing', 'version': consentVersion});
+    expect(server.bodies['POST /me/consents'], {'purpose': 'marketing', 'version': '7'});
     await tap(tester, find.text('Privacy notice').first);
     expect(server.calls, contains('DELETE /me/consents/privacy'));
 
@@ -226,6 +243,40 @@ void main() {
     await tester.pumpAndSettle();
     await tap(tester, find.text('Offers'));
     expect((server.bodies['PUT /me/notification-settings']!['categories'] as Map)['offers'], false);
+  });
+
+  for (final signedIn in [true, false]) {
+    testWidgets('storing a profile without consent asks first (signed in: $signedIn)', (tester) async {
+      final server = Server(signedIn: signedIn)..storage = false;
+      await server.open(tester, '/profiles/p1', lang: 'mr');
+      await tap(tester, find.text('जतन करा'));
+      expect(tester.takeException(), isNull);
+      await tap(tester, find.text('रद्द करा'));
+      expect(server.calls, isNot(contains('POST /me/consents')));
+      await tap(tester, find.text('जतन करा'));
+      await tap(tester, find.text('संमती द्या'));
+      expect(server.bodies['POST /me/consents'], {'purpose': 'storage', 'version': '7'});
+      expect(server.calls.where((c) => c == 'PUT /profiles/p1'), hasLength(3));
+    });
+  }
+
+  testWidgets('a revoked token is replaced by a new guest', (tester) async {
+    final server = Server(signedIn: true)..expired = true;
+    await server.open(tester, '/signin');
+    expect(server.calls, contains('POST /auth/guest'));
+    expect(find.byType(SignInForm), findsOneWidget);
+  });
+
+  testWidgets('withdrawing storage offers erasure', (tester) async {
+    const erase = {'mr': 'साठवलेली माहिती हटवा', 'hi': 'सहेजी जानकारी हटाएँ', 'en': 'Delete saved data'};
+    for (final lang in erase.keys) {
+      final server = Server(signedIn: true);
+      await server.open(tester, '/consents', lang: lang);
+      await tap(tester, find.byType(SwitchListTile).at(1));
+      expect(tester.takeException(), isNull, reason: lang);
+      await tap(tester, find.text(erase[lang]!));
+      expect(server.queries, contains('DELETE /me/consents/storage?erase=true'), reason: lang);
+    }
   });
 
   for (final lang in ['mr', 'hi', 'en']) {

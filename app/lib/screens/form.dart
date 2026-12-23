@@ -514,7 +514,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       box('consent_improve', l.consentImprove),
       _gap(null),
       Text(l.disclaimer, style: context.text.bodySmall),
-      if (_showErrors && !_valid(3)) _warning(l.needConsent),
+      if (_showErrors && !_valid(3)) _warning(l.needBoxes),
     ];
   }
 

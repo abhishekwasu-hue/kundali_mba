@@ -365,7 +365,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get badTime => 'सही समय लिखें (जैसे ०७:४५)।';
 
   @override
-  String get needConsent => 'आगे बढ़ने के लिए दोनों सहमति ज़रूरी हैं।';
+  String get needConsent => 'यह विवरण सहेजने के लिए आपकी सहमति ज़रूरी है।';
 
   @override
   String get date_out_of_range => 'गणना केवल १८५० से २१४९ के जन्मों के लिए हो सकती है।';
@@ -1074,4 +1074,36 @@ class AppLocalizationsHi extends AppLocalizations {
   String quietTo(String time) {
     return 'तक: $time';
   }
+
+  @override
+  String get needBoxes => 'आगे बढ़ने के लिए दोनों सहमति ज़रूरी हैं।';
+
+  @override
+  String get storageAsk =>
+      'इसे दोबारा दिखाने के लिए नाम और जन्म विवरण हमारे सर्वर पर रखे जाएँगे। क्या आप सहमत हैं? आप सहमति कभी भी वापस ले सकते हैं।';
+
+  @override
+  String get agree => 'सहमति दें';
+
+  @override
+  String get unknownNotice => 'सहमति की सूचना बदल गई है। कृपया फिर कोशिश करें।';
+
+  @override
+  String get emailSignInNeeded => 'इस ईमेल का खाता पहले से है। पहले ईमेल पर आने वाले कोड से साइन इन करें।';
+
+  @override
+  String get storageWithdrawn =>
+      'आपने जानकारी सहेजने की सहमति वापस ले ली है। सहेजी प्रोफ़ाइल और कुंडलियाँ हटानी हों तो यहाँ दबाएँ।';
+
+  @override
+  String get withdrawStorageAsk => 'अब आगे कुछ नहीं सहेजा जाएगा। पहले से सहेजी प्रोफ़ाइल और कुंडलियाँ रखें या हटाएँ?';
+
+  @override
+  String get keepData => 'रहने दें';
+
+  @override
+  String get eraseStored => 'सहेजी जानकारी हटाएँ';
+
+  @override
+  String get eraseStoredAsk => 'सहेजी सभी प्रोफ़ाइल और कुंडलियाँ हमेशा के लिए हटाएँ?';
 }

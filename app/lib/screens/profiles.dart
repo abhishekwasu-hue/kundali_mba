@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../api.dart';
 import '../form_model.dart';
 import '../generated/strings.g.dart';
 import '../state.dart';
@@ -162,24 +163,37 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
     }
     final old = widget.profile;
     final oldBirth = old?['birth'] as Map<String, dynamic>?;
-    final ok = await run(
-      () => ref.read(apiProvider).writeProfile(old?['id'] as String?, {
-        'name': '${d['name']}'.trim(),
-        'gender': d['gender'],
-        // an offset typed for the same place stays with it
-        'birth': {
-          if (oldBirth?['utc_offset_minutes'] != null && oldBirth?['longitude'] == birth['longitude'])
-            'utc_offset_minutes': oldBirth!['utc_offset_minutes'],
-          ...birth,
-        },
-        if (old != null) ...{'karma': old['karma'], 'questions': old['questions']},
-        'relation': _relation,
-        'permission_confirmed': _relation != 'self' && _permission,
-        'daily_horoscope': _horoscope,
-      }),
-      done: context.l.saved,
-    );
-    if (ok && mounted) _leave();
+    final api = ref.read(apiProvider);
+    final l = context.l;
+    Map<String, dynamic> body() => {
+      'name': '${d['name']}'.trim(),
+      'gender': d['gender'],
+      // an offset typed for the same place stays with it
+      'birth': {
+        if (oldBirth?['utc_offset_minutes'] != null && oldBirth?['longitude'] == birth['longitude'])
+          'utc_offset_minutes': oldBirth!['utc_offset_minutes'],
+        ...birth,
+      },
+      if (old != null) ...{'karma': old['karma'], 'questions': old['questions']},
+      'relation': _relation,
+      'permission_confirmed': _relation != 'self' && _permission,
+      'daily_horoscope': _horoscope,
+    };
+    var saved = false;
+    final ok = await run(() async {
+      try {
+        await api.writeProfile(old?['id'] as String?, body());
+      } on ApiException catch (e) {
+        if (e.code != 'needConsent' || !mounted) rethrow;
+        // nothing is stored without this consent: ask, and save only on a yes
+        if (!await confirm(context, l.con_storage, l.storageAsk, l.agree)) return;
+        await api.giveConsent('storage');
+        await api.writeProfile(old?['id'] as String?, body());
+      }
+      saved = true;
+    });
+    if (saved && mounted) toast(l.saved);
+    if (ok && saved && mounted) _leave();
   }
 
   void _leave() => context.canPop() ? context.pop() : context.go('/profiles');

@@ -366,7 +366,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badTime => 'Enter a real time (for example 07:45).';
 
   @override
-  String get needConsent => 'Both required boxes must be ticked.';
+  String get needConsent => 'We need your consent to save these details.';
 
   @override
   String get date_out_of_range => 'We can calculate births from 1850 to 2149 only.';
@@ -1075,4 +1075,37 @@ class AppLocalizationsEn extends AppLocalizations {
   String quietTo(String time) {
     return 'To $time';
   }
+
+  @override
+  String get needBoxes => 'Both required boxes must be ticked.';
+
+  @override
+  String get storageAsk =>
+      'To show this again, the name and birth details will be kept on our server. Do you agree? You can withdraw this at any time.';
+
+  @override
+  String get agree => 'I agree';
+
+  @override
+  String get unknownNotice => 'The consent notice has changed. Please try again.';
+
+  @override
+  String get emailSignInNeeded => 'This email already has an account. Please sign in with the emailed code first.';
+
+  @override
+  String get storageWithdrawn =>
+      'You withdrew consent to store your details. Tap here if you want your saved profiles and kundlis deleted.';
+
+  @override
+  String get withdrawStorageAsk =>
+      'Nothing new will be saved. Keep the profiles and kundlis already saved, or delete them?';
+
+  @override
+  String get keepData => 'Keep them';
+
+  @override
+  String get eraseStored => 'Delete saved data';
+
+  @override
+  String get eraseStoredAsk => 'Delete all saved profiles and kundlis for good?';
 }
