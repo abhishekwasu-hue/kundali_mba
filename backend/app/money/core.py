@@ -100,6 +100,27 @@ def set_status(db: Session, payment: Payment, status: str, correction: bool = Fa
     payment.status = status
 
 
+def store_mismatch(payment: Payment, bought) -> str | None:
+    """Why a store purchase (a StorePurchase or a notification) is not what the order was for. The buyer's app
+    chooses the product, the plan and the offer, so each is held against what was saved with the order."""
+    subscription = payment.product_type == "subscription"
+    if bought.product_id != payment.store_product_id or bought.offer_id:
+        return "productMismatch"
+    if subscription and bought.base_plan_id != payment.store_base_plan:
+        return "productMismatch"
+    if bought.recurring_paise is not None and (  # the price before tax can never be above what was shown
+        bought.recurring_currency != payment.currency or bought.recurring_paise > payment.amount_paise
+    ):
+        return "priceMismatch"
+    return None
+
+
+def store_amount(listed: int, tax_inclusive: bool, expected: int) -> int:
+    """What to book, and hold against the order, for a store sale listed at `listed`. A price before tax cannot be
+    compared exactly (the tax charged follows the discounts), so there only a higher one than shown is wrong."""
+    return expected if not tax_inclusive and listed < expected else listed
+
+
 def description_key(db: Session, payment: Payment) -> str:
     if payment.product_type == "wallet_recharge":
         return "walletRecharge"
@@ -154,10 +175,16 @@ def create_intent(db: Session, user: User, quote: Quote, target_id: str = "") ->
             payment.provider = "play" if quote.path == "play" else "apple"
             get_store(payment.provider)
             product_id = item.get(f"{payment.provider}_product_id")
-            if not product_id or quote.discount_paise:  # a store sells at its own price: no server coupon there
+            planned = quote.path == "play" and quote.product_type == "subscription"
+            plan = (item.get("play_base_plan_id") or "") if planned else ""
+            # a store sells at its own price: no server coupon there
+            if not product_id or quote.discount_paise or (planned and not plan):
                 raise HTTPException(409, "priceUnavailable")
             payment.provider_ref = payment.id
+            payment.store_product_id, payment.store_base_plan = product_id, plan
             reply["store"] = {"product_id": product_id, "account_id": payment.id}
+            if plan:
+                reply["store"]["base_plan_id"] = plan
     except NotConfigured as error:
         raise HTTPException(503, "paymentsUnavailable") from error
     db.add(payment)
@@ -203,7 +230,8 @@ def stray(db: Session, order: Payment, payment_ref: str, amount: int, currency: 
         id=new_id(), user_id=order.user_id, quote_id=order.quote_id, provider=order.provider,
         provider_ref=f"stray:{payment_ref}", provider_payment_id=payment_ref, product_type=order.product_type,
         product_id=order.product_id, amount_paise=amount, currency=currency, status="created",
-        platform=order.platform, path=order.path, ungranted=True,
+        platform=order.platform, path=order.path, ungranted=True, store_product_id=order.store_product_id,
+        store_base_plan=order.store_base_plan,
     )  # fmt: skip
     db.add(row)
     db.flush()
@@ -261,7 +289,9 @@ def capture(db: Session, provider: str, order_ref: str, payment_ref: str, amount
         if payment.product_type == "subscription":
             subscription_mismatch(db, payment, payment_ref, amount, currency)
         else:
-            stray(db, payment, payment_ref, amount, currency, "amountMismatch")
+            row = stray(db, payment, payment_ref, amount, currency, "amountMismatch")
+            if row and provider == "play":  # the store took a price we did not show: it is not delivered
+                auto_refund(db, row, "amountMismatch")
         return None
     if by_transaction(db, provider, payment_ref):
         alert(db, "duplicatePayment", payment.id)
@@ -295,6 +325,7 @@ def capture(db: Session, provider: str, order_ref: str, payment_ref: str, amount
 def auto_refund(db: Session, payment: Payment, reason: str) -> None:
     """Money that bought nothing goes back without waiting for staff. `settle` sends it after the commit."""
     if payment.provider in ("play", "apple"):
+        payment.withheld = True
         alert(db, "refundInStore", payment.id)
         return
     left = payment.amount_paise - refunded_total(db, payment.id)
@@ -733,6 +764,10 @@ def provider_refunded(db: Session, provider: str, payment_ref: str, refund_ref: 
         raise Retry("refund before its payment")
     known = _find_refund(db, payment, refund_ref, amount)
     if known is None:
+        if not amount and provider != "razorpay":  # a store takes a whole purchase back and names no amount
+            amount = payment.amount_paise - refunded_total(db, payment.id)
+            if not amount:
+                return
         if not 0 < amount <= payment.amount_paise - refunded_total(db, payment.id):
             alert(db, "refundTooLarge", payment.id)
             return

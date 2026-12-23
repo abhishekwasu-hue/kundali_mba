@@ -6,6 +6,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'generated/identity.g.dart';
 import 'l10n/gen/app_localizations.dart';
+import 'payments.dart';
 import 'screens/account.dart';
 import 'screens/consult/appointments.dart';
 import 'screens/consult/astrologer.dart';
@@ -207,6 +208,8 @@ class _KundliAppState extends ConsumerState<KundliApp> {
   @override
   Widget build(BuildContext context) {
     final settings = ref.watch(settingsProvider);
+    // alive from the start: purchases are listened for, and restored once someone is signed in
+    ref.watch(paymentProvidersProvider);
     return MaterialApp.router(
       onGenerateTitle: (context) => kIsWeb ? webTitle : AppLocalizations.of(context).appName,
       debugShowCheckedModeBanner: false,

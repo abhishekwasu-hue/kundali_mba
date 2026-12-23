@@ -55,19 +55,7 @@ def verify(provider: str, token: str, nonce: str) -> dict:
     if not audiences:
         raise Unavailable
     try:
-        head, body, signature = token.split(".")
-        header, claims = json.loads(_b64(head)), json.loads(_b64(body))
-        if header["alg"] != "RS256":
-            raise BadToken
-        kid = header["kid"]
-        key = next((k for k in _keys(provider) if k.get("kid") == kid), None)
-        key = key or next((k for k in _keys(provider, refresh=True) if k.get("kid") == kid), None)
-        if key is None:
-            raise BadToken
-        public = rsa.RSAPublicNumbers(
-            int.from_bytes(_b64(key["e"]), "big"), int.from_bytes(_b64(key["n"]), "big")
-        ).public_key()
-        public.verify(_b64(signature), f"{head}.{body}".encode(), padding.PKCS1v15(), hashes.SHA256())
+        claims = _signed(provider, token)
         aud = claims["aud"] if isinstance(claims["aud"], list) else [claims["aud"]]
         expected = (nonce, hashlib.sha256(nonce.encode()).hexdigest())
         if (
@@ -76,6 +64,41 @@ def verify(provider: str, token: str, nonce: str) -> dict:
             or float(claims["exp"]) <= time.time()
             or not any(hmac.compare_digest(str(claims.get("nonce", "")).encode(), e.encode()) for e in expected)
             or not claims["sub"]
+        ):
+            raise BadToken
+        return claims
+    except (InvalidSignature, ValueError, KeyError, TypeError, AttributeError) as error:
+        raise BadToken from error
+
+
+def _signed(provider: str, token: str) -> dict:
+    """The claims of a token signed by one of the provider's published keys; nothing else is checked here."""
+    head, body, signature = token.split(".")
+    header, claims = json.loads(_b64(head)), json.loads(_b64(body))
+    if header["alg"] != "RS256":
+        raise BadToken
+    kid = header["kid"]
+    key = next((k for k in _keys(provider) if k.get("kid") == kid), None)
+    key = key or next((k for k in _keys(provider, refresh=True) if k.get("kid") == kid), None)
+    if key is None:
+        raise BadToken
+    public = rsa.RSAPublicNumbers(
+        int.from_bytes(_b64(key["e"]), "big"), int.from_bytes(_b64(key["n"]), "big")
+    ).public_key()
+    public.verify(_b64(signature), f"{head}.{body}".encode(), padding.PKCS1v15(), hashes.SHA256())
+    return claims
+
+
+def verify_service(token: str, audience: str, email: str) -> dict:
+    """A Google-signed token of one service account for one audience (an authenticated Pub/Sub push)."""
+    try:
+        claims = _signed("google", token)
+        if (
+            claims["iss"] not in PROVIDERS["google"][0]
+            or claims["aud"] != audience
+            or float(claims["exp"]) <= time.time()
+            or claims["email"] != email
+            or claims["email_verified"] is not True
         ):
             raise BadToken
         return claims

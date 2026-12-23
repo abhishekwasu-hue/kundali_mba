@@ -42,6 +42,7 @@ plans:
     name_key: planMonthly
     gateway_plan_id: ""
     play_product_id: ""
+    play_base_plan_id: ""   # required to sell on Play; no offers
     apple_product_id: ""
   yearly:
     period_days: 365
@@ -50,4 +51,5 @@ plans:
     name_key: planYearly
     gateway_plan_id: ""
     play_product_id: ""
+    play_base_plan_id: ""
     apple_product_id: ""

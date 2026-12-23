@@ -58,7 +58,7 @@ Written by `python tools/licenses.py --write`; do not edit by hand.
 | watchfiles | 1.3.0 | MIT License |
 | websockets | 17.4 | BSD-3-Clause |
 
-## Dart and Flutter (112)
+## Dart and Flutter (116)
 
 | Package | Version | Licence |
 |---|---|---|
@@ -96,6 +96,10 @@ Written by `python tools/licenses.py --write`; do not edit by hand.
 | hooks | 2.2.0 | BSD-3-Clause |
 | http | 1.7.0 | BSD-3-Clause |
 | http_parser | 4.1.3 | BSD-3-Clause |
+| in_app_purchase | 3.3.2 | BSD-3-Clause |
+| in_app_purchase_android | 0.5.5 | BSD-3-Clause |
+| in_app_purchase_platform_interface | 1.4.1 | BSD-3-Clause (development only) |
+| in_app_purchase_storekit | 0.4.17+1 | BSD-3-Clause |
 | intl | 0.20.3 | BSD-3-Clause |
 | jni | 1.3.0 | BSD-3-Clause |
 | jni_flutter | 1.1.1 | BSD-3-Clause |

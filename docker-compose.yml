@@ -36,6 +36,10 @@ services:
   web:
     build: {context: ., dockerfile: deploy/Dockerfile.web}
     restart: unless-stopped
+    environment:  # for the content security policy only; no secret goes to this container
+      PAYMENT_GATEWAY: "${PAYMENT_GATEWAY:-}"
+      RAZORPAY_KEY_ID: "${RAZORPAY_KEY_ID:-}"
+      PHOTO_HOSTS: "${PHOTO_HOSTS:-}"
     healthcheck:
       test: ["CMD", "wget", "-q", "--spider", "http://127.0.0.1/"]
       interval: 30s

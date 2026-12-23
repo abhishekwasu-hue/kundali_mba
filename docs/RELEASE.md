@@ -107,6 +107,8 @@ after the first upload.
 
 ## 2. Android (Play Store)
 
+Build with JDK 21: on JDK 17 the release build fails in Android's lint check of the billing plugin.
+
 Create the upload key once and keep it, with its passwords, outside the repository:
 
     keytool -genkeypair -v -keystore ~/kundli-upload.jks -alias upload -keyalg RSA -keysize 4096 -validity 10000

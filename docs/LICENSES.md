@@ -61,6 +61,9 @@ helper such as openephem or ndastro-engine had to be checked.
 | clock, material_color_utilities | Apache-2.0 | permissive |
 | Flutter engine (`sky_engine`) bundled third-party notices | various; some notices mention GNU licences with linking exceptions | shipped by every Flutter app; the Flutter licence page lists them |
 
+| in_app_purchase and its platform packages, web | BSD-3-Clause | permissive |
+| Google Play Billing Library (Android build, through in_app_purchase_android) | Android SDK terms (proprietary) | free to ship in an app on Play |
+| Razorpay Checkout (`checkout.js`, loaded from Razorpay in the browser, not shipped) | Razorpay's terms | only when configured |
 | livekit_client, livekit_ffi (M5) | Apache-2.0 | permissive |
 | flutter_webrtc, dart_webrtc, webrtc_interface, dart_jsonwebtoken, sdp_transform, logger, synchronized, posix, archive, petitparser, xml, mime_type, pointycastle | MIT | permissive |
 | connectivity_plus, device_info_plus, asn1lib, convert, json_annotation, protobuf, win32_registry | BSD | permissive |

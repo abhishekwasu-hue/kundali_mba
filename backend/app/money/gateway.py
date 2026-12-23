@@ -38,6 +38,16 @@ class Event:
     amount_paise: int = 0
     currency: str = "INR"
     period_end: int | None = None  # unix seconds
+    product_id: str = ""  # store events: what the store says was bought
+    token: str = ""  # store events: the purchase token, to acknowledge after the grant
+    resumed: bool = False  # the store says the subscription is set to renew
+    cancelling: bool = False  # the store says it will not renew, though the paid period runs
+    amount_known: bool = False  # amount_paise is the price the store listed; else it is not told
+    tax_inclusive: bool = True
+    base_plan_id: str = ""
+    offer_id: str = ""
+    recurring_paise: int | None = None  # subscriptions: the price of the next periods, before tax
+    recurring_currency: str = ""
 
 
 @dataclass
@@ -46,24 +56,38 @@ class StorePurchase:
     product_id: str
     account_id: str  # obfuscatedAccountId / appAccountToken: our payment id
     state: str = "purchased"  # purchased|pending|cancelled
+    period_end: datetime | None = None  # subscriptions: paid up to (naive UTC)
+    amount_paise: int | None = None  # the listed price; None = the store does not tell
+    tax_inclusive: bool = True  # whether that price has the tax in it
+    currency: str = "INR"
+    base_plan_id: str = ""
+    offer_id: str = ""
+    recurring_paise: int | None = None
+    recurring_currency: str = ""
 
 
 class Store(Protocol):
-    def verify(self, product_id: str, token: str) -> StorePurchase: ...
+    def verify(self, product_id: str, token: str, subscription: bool) -> StorePurchase: ...
     def acknowledge(self, product_id: str, token: str, consumable: bool) -> None: ...
     def parse_notification(self, headers: dict, body: bytes) -> Event: ...  # raises BadSignature
     def report_external(self, payment_id: str, amount_paise: int) -> None: ...
+    def refund(self, order_id: str) -> None: ...  # give the money back and take the purchase away
+    def voided(self, since: datetime) -> list[Event]: ...  # refunds and revocations recorded by the store
 
 
-# Play and Apple need service credentials and are to be confirmed against current platform documentation
-# (docs/modules/money_core.md), so no adapter is installed by default.
+# Adapters put here replace the built-in ones (tests). Play is built from the environment (money/play.py);
+# there is no Apple adapter yet.
 STORES: dict[str, Store] = {}
 
 
 def get_store(name: str) -> Store:
-    if name not in STORES:
-        raise NotConfigured(name)
-    return STORES[name]
+    if name in STORES:
+        return STORES[name]
+    if name == "play":
+        from backend.app.money import play  # it uses this module
+
+        return play.from_settings()
+    raise NotConfigured(name)
 
 
 def _https(key_id: str, secret: str, method: str, path: str, body: dict | None, idempotency: str) -> dict:

@@ -51,7 +51,10 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
         'quote_id': quote['id'],
       }, 'subscribe-${quote['id']}');
       await provider.pay(reply['payment'] as Map<String, dynamic>);
-      if (mounted) context.go('/subscription');
+      if (mounted) {
+        toast(context.l.paymentConfirming);
+        context.go('/subscription');
+      }
     });
   }
 

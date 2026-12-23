@@ -1336,6 +1336,21 @@ class AppLocalizationsHi extends AppLocalizations {
   String get paymentPathBlocked => 'इस डिवाइस पर यह खरीद नहीं हो सकती।';
 
   @override
+  String get purchaseRefunded => 'यह खरीद पूरी नहीं हो सकी। आपका पैसा लौटा दिया जाएगा।';
+
+  @override
+  String get paymentCancelled => 'भुगतान पूरा नहीं किया गया।';
+
+  @override
+  String get paymentFailed => 'भुगतान नहीं हो सका। फिर कोशिश करें।';
+
+  @override
+  String get paymentPending => 'भुगतान अभी बाकी है। पूरा होने पर खरीद अपने-आप दिख जाएगी।';
+
+  @override
+  String get paymentConfirming => 'भुगतान की पुष्टि होने पर वह यहाँ दिखेगा।';
+
+  @override
   String get quoteExpired => 'कीमत दोबारा देखनी होगी। कृपया फिर कोशिश करें।';
 
   @override
