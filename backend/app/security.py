@@ -6,7 +6,7 @@ import hmac
 import json
 import secrets
 import time
-from collections import defaultdict, deque
+from collections import deque
 from functools import cache
 from threading import Lock
 
@@ -89,22 +89,33 @@ def check_download_key(key: str, item_id: str) -> bool:
 
 
 class RateLimiter:
-    """Sliding one-hour window in memory. One API process runs on the VPS, so no shared store is needed."""
+    """Sliding window in memory. One API process runs on the VPS, so no shared store is needed."""
+
+    SWEEP_EVERY = 1000
 
     def __init__(self) -> None:
-        self._hits: dict[str, deque] = defaultdict(deque)
+        self._hits: dict[str, tuple[deque, float]] = {}
+        self._calls = 0
         self._lock = Lock()
 
     def allow(self, key: str, limit: int, window: float = 3600) -> bool:
         current = time.monotonic()
         with self._lock:
-            hits = self._hits[key]
+            self._calls += 1
+            if self._calls % self.SWEEP_EVERY == 0:  # forget keys with nothing left in their window
+                for old in [k for k, (h, w) in self._hits.items() if h[-1] <= current - w]:
+                    del self._hits[old]
+            hits = self._hits[key][0] if key in self._hits else deque()
             while hits and hits[0] <= current - window:
                 hits.popleft()
-            if len(hits) >= limit:
-                return False
-            hits.append(current)
-            return True
+            allowed = len(hits) < limit
+            if allowed:
+                hits.append(current)
+            if hits:
+                self._hits[key] = (hits, window)
+            else:
+                self._hits.pop(key, None)
+            return allowed
 
     def clear(self) -> None:
         self._hits.clear()

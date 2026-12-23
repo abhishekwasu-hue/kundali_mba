@@ -8,10 +8,10 @@ from pathlib import Path
 from fastapi import APIRouter, Header, HTTPException, Request, Response
 from sqlalchemy import delete, func, select
 
-from backend.app import idtoken, privacy
+from backend.app import idtoken, notices, otp, privacy
 from backend.app.config import get_settings
-from backend.app.db import Consent, Device, Export, OtpCode, Profile, ProfileHistory, now
-from backend.app.deps import DB, Me, Recent, roles_of, throttle
+from backend.app.db import Consent, Device, Export, Profile, ProfileHistory, now
+from backend.app.deps import DB, Me, Recent, roles_of, throttle, write_limit
 from backend.app.flags import feature
 from backend.app.notify import notify
 from backend.app.schemas import ConsentIn, IdTokenIn, MePatch, PhoneRequest, PhoneVerify, ProfileIn
@@ -22,15 +22,14 @@ from backend.app.security import (
     keyed_hash,
     limiter,
     new_id,
-    new_otp,
 )
 from backend.app.signin import sign_in
 from backend.app.sms import get_sms_sender
 
 router = APIRouter(prefix="/api/v1", tags=["A"])
-OTP_MINUTES, OTP_ATTEMPTS = 10, 5
 NONCE_SECONDS = 600
 MAX_PROFILES = 20
+MAX_HISTORY = 50  # earlier birth details kept per profile
 
 
 # -- sign-in -----------------------------------------------------------------------------------------------
@@ -47,11 +46,9 @@ def phone_request(request: Request, db: DB, body: PhoneRequest):
         sender = get_sms_sender()
     except RuntimeError as error:
         raise HTTPException(503, "somethingWrong") from error
-    code = new_otp()
-    db.merge(OtpCode(email_hash=digest, code_hash=keyed_hash("otp:" + code),
-                     expires_at=now() + timedelta(minutes=OTP_MINUTES), attempts=0))  # fmt: skip
-    db.commit()
-    sender.send(body.phone, code)
+    if not limiter.allow("sms-day", get_settings().sms_daily_cap, 86400):
+        raise HTTPException(429, "rateLimited")
+    sender.send(body.phone, otp.issue(db, digest))
     return {"sent": True}
 
 
@@ -59,14 +56,7 @@ def phone_request(request: Request, db: DB, body: PhoneRequest):
 def phone_verify(request: Request, db: DB, body: PhoneVerify, authorization: str = Header("")):
     throttle(request, "otp-verify", 30)
     digest = keyed_hash("phone:" + body.phone)
-    row = db.get(OtpCode, digest)
-    if row is None or row.expires_at < now() or row.attempts >= OTP_ATTEMPTS:
-        raise HTTPException(400, "badCode")
-    if not hmac.compare_digest(row.code_hash, keyed_hash("otp:" + body.code)):
-        row.attempts += 1
-        db.commit()
-        raise HTTPException(400, "badCode")
-    db.delete(row)
+    otp.redeem(db, digest, body.code)
     return sign_in(db, authorization, "phone_hash", digest, encrypted=encrypt(body.phone), link=body.link)
 
 
@@ -97,11 +87,17 @@ def _provider_sign_in(provider: str, request: Request, db: DB, body: IdTokenIn, 
     if not _use_nonce(body.nonce):
         raise HTTPException(401, "badIdToken")
     email = None
+    unproven = None  # an address the provider names but is not the authority for
     if claims.get("email") and claims.get("email_verified") in (True, "true"):
         address = str(claims["email"]).strip().lower()
-        email = (keyed_hash("email:" + address), encrypt(address))
+        hashed = keyed_hash("email:" + address)
+        # Google speaks for gmail.com and for Workspace domains (`hd`) only
+        if provider != "google" or address.endswith("@gmail.com") or claims.get("hd"):
+            email = (hashed, encrypt(address))
+        else:
+            unproven = hashed
     digest = keyed_hash(f"{provider}:{claims['sub']}")
-    return sign_in(db, authorization, f"{provider}_sub", digest, email=email, link=body.link)
+    return sign_in(db, authorization, f"{provider}_sub", digest, email=email, unproven=unproven, link=body.link)
 
 
 @router.post("/auth/google", dependencies=[feature("signin_google")])
@@ -141,7 +137,7 @@ def get_me(db: DB, me: Me):
     return _me(db, me)
 
 
-@router.patch("/me")
+@router.patch("/me", dependencies=[write_limit])
 def patch_me(db: DB, me: Me, body: MePatch):
     given = body.model_fields_set
     if "lang" in given:
@@ -164,6 +160,11 @@ def _owned(db: DB, profile_id: str, me) -> Profile:
     if row is None or row.user_id != me.id:
         raise HTTPException(404, "not found")
     return row
+
+
+def _need_storage(db: DB, me) -> None:
+    if not notices.active(db, me, "storage"):
+        raise HTTPException(422, "needConsent")
 
 
 def _profile(row: Profile) -> dict:
@@ -190,10 +191,11 @@ def list_profiles(db: DB, me: Me):
     return {"items": items, "next_cursor": None, "profiles": items}  # `profiles`: the Phase 1 name
 
 
-@router.post("/profiles", status_code=201)
+@router.post("/profiles", status_code=201, dependencies=[write_limit])
 def create_profile(db: DB, me: Me, body: ProfileIn):
     if db.scalar(select(func.count()).select_from(Profile).where(Profile.user_id == me.id)) >= MAX_PROFILES:
         raise HTTPException(409, "too many profiles")
+    _need_storage(db, me)
     row = Profile(id=new_id(), user_id=me.id)
     _apply(row, body)
     db.add(row)
@@ -201,18 +203,24 @@ def create_profile(db: DB, me: Me, body: ProfileIn):
     return {"id": row.id}
 
 
-@router.put("/profiles/{profile_id}")
+@router.put("/profiles/{profile_id}", dependencies=[write_limit])
 def update_profile(profile_id: str, db: DB, me: Me, body: ProfileIn):
     row = _owned(db, profile_id, me)
+    _need_storage(db, me)
     before = decrypt(row.data_enc)["birth"]
     _apply(row, body)
     if before != body.birth.model_dump(mode="json"):
         db.add(ProfileHistory(profile_id=row.id, user_id=me.id, birth_enc=encrypt(before)))
+        db.flush()
+        old = db.scalars(select(ProfileHistory.id).where(ProfileHistory.profile_id == row.id)
+                         .order_by(ProfileHistory.id.desc()).offset(MAX_HISTORY)).all()  # fmt: skip
+        if old:
+            db.execute(delete(ProfileHistory).where(ProfileHistory.id.in_(old)))
     db.commit()
     return {"id": profile_id}
 
 
-@router.delete("/profiles/{profile_id}", status_code=204)
+@router.delete("/profiles/{profile_id}", status_code=204, dependencies=[write_limit])
 def delete_profile(profile_id: str, db: DB, me: Me):
     row = _owned(db, profile_id, me)
     db.execute(delete(ProfileHistory).where(ProfileHistory.profile_id == row.id))
@@ -245,29 +253,34 @@ def list_consents(db: DB, me: Me):
     return {"items": items, "next_cursor": None}
 
 
-def _active(db: DB, me, purpose: str) -> list[Consent]:
-    return list(db.scalars(select(Consent).where(
-        Consent.user_id == me.id, Consent.purpose == purpose, Consent.withdrawn_at.is_(None))))  # fmt: skip
+@router.get("/notices")
+def list_notices():
+    """The current version of each consent notice; only published versions are accepted."""
+    return {"items": [{"purpose": p, "version": v[-1]} for p, v in notices.NOTICES.items()], "next_cursor": None}
 
 
-@router.post("/me/consents", status_code=201)
+@router.post("/me/consents", status_code=201, dependencies=[write_limit])
 def give_consent(db: DB, me: Me, body: ConsentIn):
-    active = _active(db, me, body.purpose)
-    if not any(r.version == body.version for r in active):
-        for row in active:
-            row.withdrawn_at = now()
-        db.add(Consent(user_id=me.id, purpose=body.purpose, version=body.version))
-        db.commit()
+    if not notices.published(body.purpose, body.version):
+        raise HTTPException(422, "unknownNotice")
+    notices.give(db, me, body.purpose, body.version)
+    db.commit()
     return {"purpose": body.purpose, "version": body.version}
 
 
-@router.delete("/me/consents/{purpose}", status_code=204)
-def withdraw_consent(purpose: str, db: DB, me: Me):
-    rows = _active(db, me, purpose)
-    if not rows:
+@router.delete("/me/consents/{purpose}", status_code=204, dependencies=[write_limit])
+def withdraw_consent(purpose: str, db: DB, me: Me, erase: bool = False):
+    """Withdrawing `storage` stops new storage; `erase=true` also removes the saved profiles and kundlis."""
+    rows = notices.active(db, me, purpose)
+    erasing = erase and purpose == "storage"
+    if not rows and not erasing:
         raise HTTPException(404, "not found")
     for row in rows:
         row.withdrawn_at = now()
+    if erasing:
+        privacy.erase_stored(db, me)
+    elif purpose == "storage":
+        notify(db, me.id, "account", "storageWithdrawn")  # the app offers erasure
     db.commit()
 
 
@@ -314,7 +327,7 @@ def request_deletion(db: DB, me: Recent):
     return schedule_deletion(db, me)
 
 
-@router.delete("/me/delete", status_code=204)
+@router.delete("/me/delete", status_code=204, dependencies=[write_limit])
 def cancel_deletion(db: DB, me: Me):
     me.delete_after = None
     db.commit()

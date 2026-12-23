@@ -49,6 +49,8 @@ class Settings(BaseSettings):
     guest_retention_days: int = 7
     generate_limit_per_hour: int = 10
     otp_limit_per_hour: int = 5
+    sms_daily_cap: int = 500  # phone codes a day for everyone together (counted in memory)
+    write_limit_per_hour: int = 300  # changes per signed-in user
     pdf_workers: int = 2
     chromium_path: str = ""  # empty = the browser installed by Playwright
     run_worker_in_api: bool = True

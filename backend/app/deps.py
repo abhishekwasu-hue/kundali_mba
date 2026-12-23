@@ -1,6 +1,7 @@
 """Shared route dependencies: database, signed-in user, roles and throttling."""
 
 import time
+from datetime import timedelta
 from typing import Annotated
 
 from fastapi import Depends, Header, HTTPException, Request
@@ -8,7 +9,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
-from backend.app.db import User, UserRole
+from backend.app.db import User, UserRole, now
 from backend.app.flags import database
 from backend.app.security import TOKEN_DAYS, keyed_hash, limiter, make_token, read_token
 
@@ -27,10 +28,13 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
 DB = Annotated[Session, Depends(database)]
 
 
+def admin_hashes() -> set[str]:
+    return {keyed_hash("email:" + a.strip().lower()) for a in get_settings().admin_emails.split(",") if a.strip()}
+
+
 def roles_of(db: Session, user: User) -> set[str]:
     found = set(db.scalars(select(UserRole.role).where(UserRole.user_id == user.id)))
-    admins = {keyed_hash("email:" + a.strip().lower()) for a in get_settings().admin_emails.split(",") if a.strip()}
-    if user.email_hash in admins:
+    if user.email_proven and user.email_hash in admin_hashes():
         found.add("admin")
     return found | {"guest" if user.is_guest else "user"}
 
@@ -51,6 +55,9 @@ def token_user(db: Session, authorization: str) -> tuple[User, int] | None:
         return None
     if time.time() - issued > STAFF_SECONDS and roles_of(db, user) & STAFF_ROLES:
         return None
+    if user.last_seen_at is None or now() - user.last_seen_at > timedelta(hours=1):
+        user.last_seen_at = now()  # guests are removed after a period without use
+        db.commit()
     return user, issued
 
 
@@ -76,6 +83,14 @@ def recent_user(db: DB, authorization: str = Header("")) -> User:
 
 
 Recent = Annotated[User, Depends(recent_user)]
+
+
+def _write_limit(me: Me) -> None:
+    if not limiter.allow(f"write:{me.id}", get_settings().write_limit_per_hour):
+        raise HTTPException(429, "rateLimited")
+
+
+write_limit = Depends(_write_limit)
 
 
 def require(role: str, permission: str):
