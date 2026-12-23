@@ -10,6 +10,7 @@ class Settings(BaseSettings):
 
     app_env: str = "development"  # "production" enforces secrets and hides the API docs
     database_url: str = "postgresql+pg8000://kundli:kundli@localhost:5432/kundli"
+    db_pool_size: int = 20  # up to three times this; keep it under PostgreSQL's max_connections
     data_encryption_key: str = ""
     secret_key: str = ""
     admin_emails: str = ""

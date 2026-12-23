@@ -261,7 +261,11 @@ _factory: sessionmaker[Session] | None = None
 def init_engine(url: str | None = None) -> sessionmaker[Session]:
     global _factory
     url = url or get_settings().database_url
-    args = {"connect_args": {"check_same_thread": False}} if url.startswith("sqlite") else {"pool_pre_ping": True}
+    if url.startswith("sqlite"):
+        args = {"connect_args": {"check_same_thread": False}}
+    else:  # more connections than request threads, or threads waiting for one starve those that hold one
+        size = get_settings().db_pool_size
+        args = {"pool_pre_ping": True, "pool_size": size, "max_overflow": 2 * size}
     _factory = sessionmaker(create_engine(url, **args), expire_on_commit=False)
     return _factory
 

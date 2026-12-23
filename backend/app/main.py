@@ -54,12 +54,17 @@ def create_app() -> FastAPI:
         openapi_url=None if settings.production else "/api/openapi.json",
     )
 
+    # A request keeps its database connection while it waits for a thread. With more requests in progress than
+    # connections, the threads wait for connections whose holders wait for threads, so requests are queued here.
+    in_progress = asyncio.Semaphore(2 * settings.db_pool_size)
+
     @app.middleware("http")
     async def limits_and_headers(request: Request, call_next):
         length = request.headers.get("content-length", "0")
         if not length.isdigit() or int(length) > MAX_BODY:
             return JSONResponse({"detail": "request too large"}, 413)
-        response = await call_next(request)
+        async with in_progress:
+            response = await call_next(request)
         response.headers.update({
             "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
             "Cache-Control": "no-store", "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
