@@ -43,7 +43,8 @@ addresses, notes) are encrypted.
 | reviews, reports_flags, blocks, disputes | session_id, stars, text, status | P | E |
 | tickets, ticket_messages | user_id, category, status, subject_enc, body_enc, closed_at; kept under a random key after account deletion, purged `TICKET_RETENTION_DAYS` after closing | P | J |
 | referrals, coupons, coupon_uses | code, limits, user_id | P | H |
-| store_items, orders, order_items, addresses, shipments | | P | G |
+| store_items, puja_slots, live_sessions | catalogue written by staff; prices, stock, seats | | G |
+| store_orders | user_id, kind, ref_id, lines_enc, address_enc (cleared on deletion), total_paise, status, tracking | P | G |
 | content_entries, content_versions | key, lang, state draft/reviewed/published, body | | I |
 | feature_flags, settings, audit_log | who, what, when, before, after | L (audit) | I |
 

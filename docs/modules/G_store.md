@@ -1,19 +1,29 @@
-# G. Store and puja booking
+# G. Store and puja booking; live sessions (E.14)
 
-Milestone: M8. Flags: flags `store, puja` (off).
+Milestone: M8. Flags `store`, `puja`, `live_sessions` (all off). A flag stops new orders only; history, cancel,
+return, refund and joining with a ticket stay on. API: `openapi/G.json`.
 
-## API
+## As built (M8)
 
-- `GET /store/items ; POST /orders ; GET /orders/{id} ; POST /orders/{id}/return`
-- `POST /webhooks/shipping`
+- Catalogue: staff only (`/admin/store/items`, permission `store.manage`, audit-logged); nothing is seeded. Item and
+  live-session text in all three languages passes `store/content.py` (moderation lists and
+  `content/moderation/remedy.yaml`) or is refused with `claimNotAllowed`.
+- Tables: `store_items`, `puja_slots`, `live_sessions`, `store_orders` (lines and address encrypted inside the order;
+  no separate `order_items`, `addresses`, `shipments`).
+- The server prices every order; `expected_total_paise` must match. Stock, puja places and live seats are taken with
+  one conditional update when the order is made, and given back on cancel or after `QUOTE_MINUTES` unpaid.
+- States: `awaiting_payment` -> `paid` -> `shipped` -> `delivered` -> `return_requested` -> `refunded`; puja and live
+  end at `done`; `cancelled`; a cancelled order that was paid becomes `refunded` when the money has gone back.
+  Money arriving for a cancelled order is refunded.
+- Cancel by the buyer: goods until shipped, puja until `PUJA_CANCEL_HOURS` before the slot, live until it starts.
+  Returns within `STORE_RETURN_DAYS` of delivery; staff with `money.refund` accept them (full refund).
+- Payment through the money core and BillingRouter: goods and puja are `physical_good` / `physical_service`
+  (gateway only, never a store or wallet credit); live tickets are `live_session` (digital goods). Invoices use the
+  same gap-free series; goods and puja use `STORE_TAX_RATE_BPS`, `STORE_HSN_CODE`, `PUJA_SAC_CODE`.
+- Live sessions: host is an approved astrologer; viewers get a token that cannot publish; nothing is recorded.
+  Price 0 = free.
 
-## Tables
+## Not built
 
-store_items, orders, order_items, addresses, shipments
-
-## Screens
-
-catalogue, item, cart, address, tracking
-
-## Notes
-
+Shipping partner adapter and `/webhooks/shipping` (staff enter the tracking number), shipping fees, partner-temple
+payouts, gemstone suggestions, multiple quantities of live tickets, group Q&A, chat inside a live session.

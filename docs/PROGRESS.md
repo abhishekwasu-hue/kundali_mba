@@ -50,4 +50,5 @@
 | E voice, video, appointments (M5) | yes | yes; PSTN stub only, no recorder; never run against a real LiveKit or coturn | 723 pytest, 63 Flutter, new money paths 100% branch coverage; PostgreSQL | money, security, privacy: signed off after five rounds | `screenshots/calls/` | `consult_voice`, `consult_video`, `appointments` off |
 | I admin, J support and legal (M6) | yes | yes; content editor, banners and coupon screens not built (B107) | 797 pytest, 68 Flutter; refund close 100% branches | security, money, privacy: signed off | `screenshots/admin/` | `support` flag; staff need TOTP |
 | F assistant, H referrals and share cards, K public site (M7) | yes | yes; no coupon screen, referral reward or first-consultation offer; model and WhatsApp never called | 813 pytest (fake model), 72 Flutter; migration 0010 on PostgreSQL | not yet | `screenshots/assistant/`, `engagement/`, `public_site/` | `assistant`, `share_cards`, `public_site`, `referrals` off |
-| G, L | yes | no | no | no | no | `config/features.yaml` |
+| G store and puja, E.14 live sessions (M8) | yes | yes; no shipping adapter; no payment SDK; never run against a real LiveKit | see `modules/G_store.md`; store and order paths 100% branch coverage, PostgreSQL | not yet | `screenshots/store/` | `store`, `puja`, `live_sessions` off |
+| L | yes | no | no | no | no | `config/features.yaml` |
