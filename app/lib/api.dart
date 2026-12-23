@@ -74,6 +74,8 @@ class Api {
       if (token == sent) await _forget(const ['token', 'signedIn']);
       return _raw(method, path, body: body, query: query, key: key, auth: auth, retried: true);
     }
+    // the request timed out on the way: the same as a lost connection, so it may be sent again as it was
+    if (response.statusCode == 408) throw ApiException('offline', 408);
     if (response.statusCode >= 400) {
       Object? detail;
       try {
@@ -105,6 +107,14 @@ class Api {
       (await _raw('GET', path, query: query, auth: true)).bodyBytes;
 
   Future<void> remove(String path) => _send('DELETE', path, auth: true);
+
+  Future<Map<String, dynamic>> put(String path, Object body) => _send('PUT', path, body: body, auth: true);
+
+  /// The chat socket's address; the token goes in the first frame, never in the address.
+  Uri socketUri(String path) {
+    final http = uri(path);
+    return Uri.parse('${http.scheme == 'https' ? 'wss' : 'ws'}://${http.authority}${http.path}');
+  }
 
   Future<Uri> matchingPdfUri(String id, String lang) async {
     final reply = await read('/matching/$id/pdf-key', auth: true);

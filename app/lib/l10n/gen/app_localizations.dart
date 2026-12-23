@@ -3275,6 +3275,1248 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Renewal will stop. The plan stays on until the end of the paid period.'**
   String get cancelSubscriptionAsk;
+
+  /// No description provided for @sessionNotRequested.
+  ///
+  /// In en, this message translates to:
+  /// **'This request is no longer open.'**
+  String get sessionNotRequested;
+
+  /// No description provided for @sessionNotActive.
+  ///
+  /// In en, this message translates to:
+  /// **'The session is not running right now.'**
+  String get sessionNotActive;
+
+  /// No description provided for @badMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'That message could not be sent.'**
+  String get badMessage;
+
+  /// No description provided for @notAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'This is only for astrologers.'**
+  String get notAstrologer;
+
+  /// No description provided for @alreadyApplied.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already applied.'**
+  String get alreadyApplied;
+
+  /// No description provided for @badSkill.
+  ///
+  /// In en, this message translates to:
+  /// **'That specialisation name is not valid.'**
+  String get badSkill;
+
+  /// No description provided for @contentNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact details, guarantees and claims of cure are not allowed here.'**
+  String get contentNotAllowed;
+
+  /// No description provided for @wrongStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be done at the current stage.'**
+  String get wrongStatus;
+
+  /// No description provided for @badTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Please answer for all three charts.'**
+  String get badTest;
+
+  /// No description provided for @agreementNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please read and accept the current agreement.'**
+  String get agreementNeeded;
+
+  /// No description provided for @rateOutOfRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The rate must be within the allowed limits.'**
+  String get rateOutOfRange;
+
+  /// No description provided for @notApproved.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs approval and completed KYC.'**
+  String get notApproved;
+
+  /// No description provided for @badSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'A slot must start before it ends.'**
+  String get badSlot;
+
+  /// No description provided for @sessionBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'You or the astrologer already have a session in progress.'**
+  String get sessionBusy;
+
+  /// No description provided for @astrologerOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'The astrologer is not online right now.'**
+  String get astrologerOffline;
+
+  /// No description provided for @shareConsentNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Your consent is needed to share the chart.'**
+  String get shareConsentNeeded;
+
+  /// No description provided for @disputeNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'A dispute can no longer be raised for this session.'**
+  String get disputeNotAllowed;
+
+  /// No description provided for @disputeResolved.
+  ///
+  /// In en, this message translates to:
+  /// **'This dispute has already been decided.'**
+  String get disputeResolved;
+
+  /// No description provided for @payoutNotPending.
+  ///
+  /// In en, this message translates to:
+  /// **'This payout can no longer be changed.'**
+  String get payoutNotPending;
+
+  /// No description provided for @payoutNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The payout needs approval and completed KYC.'**
+  String get payoutNotReady;
+
+  /// No description provided for @reviewNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'You can review only after a paid session.'**
+  String get reviewNotAllowed;
+
+  /// No description provided for @alreadyReviewed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already reviewed this session.'**
+  String get alreadyReviewed;
+
+  /// No description provided for @alreadyReplied.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already replied.'**
+  String get alreadyReplied;
+
+  /// No description provided for @summaryNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'A summary cannot be sent now.'**
+  String get summaryNotAllowed;
+
+  /// No description provided for @approvalIncomplete.
+  ///
+  /// In en, this message translates to:
+  /// **'The test, interview and agreement must be complete.'**
+  String get approvalIncomplete;
+
+  /// No description provided for @badScores.
+  ///
+  /// In en, this message translates to:
+  /// **'Score every criterion within its range.'**
+  String get badScores;
+
+  /// No description provided for @badSetting.
+  ///
+  /// In en, this message translates to:
+  /// **'That setting is not valid.'**
+  String get badSetting;
+
+  /// No description provided for @sessionOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'End your session before deleting the account.'**
+  String get sessionOpen;
+
+  /// No description provided for @disputeOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'The account can be deleted once the dispute is decided.'**
+  String get disputeOpen;
+
+  /// No description provided for @earningsPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The account can be deleted after your earnings are paid.'**
+  String get earningsPending;
+
+  /// No description provided for @sessionAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'The astrologer accepted your request.'**
+  String get sessionAccepted;
+
+  /// No description provided for @sessionDeclined.
+  ///
+  /// In en, this message translates to:
+  /// **'The astrologer cannot take your request right now.'**
+  String get sessionDeclined;
+
+  /// No description provided for @sessionExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was not answered. Nothing was charged.'**
+  String get sessionExpired;
+
+  /// No description provided for @sessionEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'The session has ended.'**
+  String get sessionEnded;
+
+  /// No description provided for @consultRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'You have a new consultation request.'**
+  String get consultRequest;
+
+  /// No description provided for @summaryReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The summary of your session is ready.'**
+  String get summaryReady;
+
+  /// No description provided for @payoutPaid.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payout has been sent.'**
+  String get payoutPaid;
+
+  /// No description provided for @astrologerStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'The status of your application has changed.'**
+  String get astrologerStatus;
+
+  /// No description provided for @interviewScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Your interview has been scheduled.'**
+  String get interviewScheduled;
+
+  /// No description provided for @summaryTemplateGuidance.
+  ///
+  /// In en, this message translates to:
+  /// **'Today we looked at these topics. Your next steps: …'**
+  String get summaryTemplateGuidance;
+
+  /// No description provided for @summaryTemplateFollowUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Before we meet again, try this and note what changes: …'**
+  String get summaryTemplateFollowUp;
+
+  /// No description provided for @consultTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to an astrologer'**
+  String get consultTitle;
+
+  /// No description provided for @consultHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'My consultations'**
+  String get consultHistory;
+
+  /// No description provided for @forAstrologers.
+  ///
+  /// In en, this message translates to:
+  /// **'Work as an astrologer'**
+  String get forAstrologers;
+
+  /// No description provided for @consultOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultations are not open at the moment.'**
+  String get consultOff;
+
+  /// No description provided for @filters.
+  ///
+  /// In en, this message translates to:
+  /// **'Filters'**
+  String get filters;
+
+  /// No description provided for @searchName.
+  ///
+  /// In en, this message translates to:
+  /// **'Search by name'**
+  String get searchName;
+
+  /// No description provided for @anyLanguage.
+  ///
+  /// In en, this message translates to:
+  /// **'Any language'**
+  String get anyLanguage;
+
+  /// No description provided for @anySkill.
+  ///
+  /// In en, this message translates to:
+  /// **'Any subject'**
+  String get anySkill;
+
+  /// No description provided for @anyPrice.
+  ///
+  /// In en, this message translates to:
+  /// **'Any rate'**
+  String get anyPrice;
+
+  /// No description provided for @upToRate.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {rate}/min'**
+  String upToRate(String rate);
+
+  /// No description provided for @anyRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Any rating'**
+  String get anyRating;
+
+  /// No description provided for @ratingAtLeast.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars}★ and up'**
+  String ratingAtLeast(String stars);
+
+  /// No description provided for @onlineOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Online only'**
+  String get onlineOnly;
+
+  /// No description provided for @favouritesOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourites'**
+  String get favouritesOnly;
+
+  /// No description provided for @sortBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Sort by'**
+  String get sortBy;
+
+  /// No description provided for @sortRating.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating'**
+  String get sortRating;
+
+  /// No description provided for @sortPriceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'Lowest rate'**
+  String get sortPriceLow;
+
+  /// No description provided for @sortPriceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'Highest rate'**
+  String get sortPriceHigh;
+
+  /// No description provided for @sortExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience'**
+  String get sortExperience;
+
+  /// No description provided for @noAstrologers.
+  ///
+  /// In en, this message translates to:
+  /// **'No astrologer matches these filters.'**
+  String get noAstrologers;
+
+  /// No description provided for @statusOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Online'**
+  String get statusOnline;
+
+  /// No description provided for @statusBusy.
+  ///
+  /// In en, this message translates to:
+  /// **'Busy'**
+  String get statusBusy;
+
+  /// No description provided for @statusOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Offline'**
+  String get statusOffline;
+
+  /// No description provided for @verified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified'**
+  String get verified;
+
+  /// No description provided for @perMinute.
+  ///
+  /// In en, this message translates to:
+  /// **'{rate} per minute'**
+  String perMinute(String rate);
+
+  /// No description provided for @yearsExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience: {years} years'**
+  String yearsExperience(String years);
+
+  /// No description provided for @noRating.
+  ///
+  /// In en, this message translates to:
+  /// **'No ratings yet'**
+  String get noRating;
+
+  /// No description provided for @addFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Add to favourites'**
+  String get addFavourite;
+
+  /// No description provided for @removeFavourite.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove from favourites'**
+  String get removeFavourite;
+
+  /// No description provided for @reviews.
+  ///
+  /// In en, this message translates to:
+  /// **'Reviews'**
+  String get reviews;
+
+  /// No description provided for @noReviews.
+  ///
+  /// In en, this message translates to:
+  /// **'No reviews yet.'**
+  String get noReviews;
+
+  /// No description provided for @replyFromAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer\'s reply'**
+  String get replyFromAstrologer;
+
+  /// No description provided for @availability.
+  ///
+  /// In en, this message translates to:
+  /// **'Available hours (IST)'**
+  String get availability;
+
+  /// No description provided for @day0.
+  ///
+  /// In en, this message translates to:
+  /// **'Monday'**
+  String get day0;
+
+  /// No description provided for @day1.
+  ///
+  /// In en, this message translates to:
+  /// **'Tuesday'**
+  String get day1;
+
+  /// No description provided for @day2.
+  ///
+  /// In en, this message translates to:
+  /// **'Wednesday'**
+  String get day2;
+
+  /// No description provided for @day3.
+  ///
+  /// In en, this message translates to:
+  /// **'Thursday'**
+  String get day3;
+
+  /// No description provided for @day4.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday'**
+  String get day4;
+
+  /// No description provided for @day5.
+  ///
+  /// In en, this message translates to:
+  /// **'Saturday'**
+  String get day5;
+
+  /// No description provided for @day6.
+  ///
+  /// In en, this message translates to:
+  /// **'Sunday'**
+  String get day6;
+
+  /// No description provided for @skill_vedic.
+  ///
+  /// In en, this message translates to:
+  /// **'Vedic'**
+  String get skill_vedic;
+
+  /// No description provided for @skill_kp.
+  ///
+  /// In en, this message translates to:
+  /// **'KP'**
+  String get skill_kp;
+
+  /// No description provided for @skill_jaimini.
+  ///
+  /// In en, this message translates to:
+  /// **'Jaimini'**
+  String get skill_jaimini;
+
+  /// No description provided for @skill_lal_kitab.
+  ///
+  /// In en, this message translates to:
+  /// **'Lal Kitab'**
+  String get skill_lal_kitab;
+
+  /// No description provided for @requestChat.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a chat'**
+  String get requestChat;
+
+  /// No description provided for @minimumNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting needs credit for at least {minutes} minutes ({amount}).'**
+  String minimumNeeded(String minutes, String amount);
+
+  /// No description provided for @shareChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Share a kundli'**
+  String get shareChart;
+
+  /// No description provided for @shareNone.
+  ///
+  /// In en, this message translates to:
+  /// **'Do not share'**
+  String get shareNone;
+
+  /// No description provided for @shareConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that the astrologer may see these birth details and kundli for this session.'**
+  String get shareConsent;
+
+  /// No description provided for @stopSharing.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop sharing'**
+  String get stopSharing;
+
+  /// No description provided for @sharedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kundli is visible to the astrologer.'**
+  String get sharedNow;
+
+  /// No description provided for @consultQuestion.
+  ///
+  /// In en, this message translates to:
+  /// **'Your question (optional)'**
+  String get consultQuestion;
+
+  /// No description provided for @waitingForAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the astrologer to answer...'**
+  String get waitingForAstrologer;
+
+  /// No description provided for @waitingToStart.
+  ///
+  /// In en, this message translates to:
+  /// **'The session starts when both of you are connected.'**
+  String get waitingToStart;
+
+  /// No description provided for @sessionPaused.
+  ///
+  /// In en, this message translates to:
+  /// **'The connection dropped. Nothing is charged meanwhile.'**
+  String get sessionPaused;
+
+  /// No description provided for @reconnecting.
+  ///
+  /// In en, this message translates to:
+  /// **'Reconnecting...'**
+  String get reconnecting;
+
+  /// No description provided for @cancelRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel request'**
+  String get cancelRequest;
+
+  /// No description provided for @acceptRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept'**
+  String get acceptRequest;
+
+  /// No description provided for @declineRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'Decline'**
+  String get declineRequest;
+
+  /// No description provided for @endSession.
+  ///
+  /// In en, this message translates to:
+  /// **'End session'**
+  String get endSession;
+
+  /// No description provided for @endSessionAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'End this session now?'**
+  String get endSessionAsk;
+
+  /// No description provided for @billedTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Time'**
+  String get billedTime;
+
+  /// No description provided for @runningCost.
+  ///
+  /// In en, this message translates to:
+  /// **'Cost'**
+  String get runningCost;
+
+  /// No description provided for @balanceLeft.
+  ///
+  /// In en, this message translates to:
+  /// **'Available'**
+  String get balanceLeft;
+
+  /// No description provided for @lowBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Low balance. About {time} left.'**
+  String lowBalance(String time);
+
+  /// No description provided for @topUp.
+  ///
+  /// In en, this message translates to:
+  /// **'Top up'**
+  String get topUp;
+
+  /// No description provided for @typingNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Typing...'**
+  String get typingNow;
+
+  /// No description provided for @messageHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a message'**
+  String get messageHint;
+
+  /// No description provided for @sendMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get sendMessage;
+
+  /// No description provided for @msgSending.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending'**
+  String get msgSending;
+
+  /// No description provided for @msgSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Sent'**
+  String get msgSent;
+
+  /// No description provided for @msgDelivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get msgDelivered;
+
+  /// No description provided for @msgRead.
+  ///
+  /// In en, this message translates to:
+  /// **'Read'**
+  String get msgRead;
+
+  /// No description provided for @endedBy_userEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended by the user.'**
+  String get endedBy_userEnded;
+
+  /// No description provided for @endedBy_astrologerEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended by the astrologer.'**
+  String get endedBy_astrologerEnded;
+
+  /// No description provided for @endedBy_balanceExhausted.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended because the balance ran out.'**
+  String get endedBy_balanceExhausted;
+
+  /// No description provided for @endedBy_graceExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended because the connection did not return.'**
+  String get endedBy_graceExpired;
+
+  /// No description provided for @endedBy_noAnswer.
+  ///
+  /// In en, this message translates to:
+  /// **'No answer. Nothing was charged.'**
+  String get endedBy_noAnswer;
+
+  /// No description provided for @endedBy_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was cancelled.'**
+  String get endedBy_cancelled;
+
+  /// No description provided for @endedBy_declined.
+  ///
+  /// In en, this message translates to:
+  /// **'The request was declined. Nothing was charged.'**
+  String get endedBy_declined;
+
+  /// No description provided for @endedBy_other.
+  ///
+  /// In en, this message translates to:
+  /// **'The session has ended.'**
+  String get endedBy_other;
+
+  /// No description provided for @transcript.
+  ///
+  /// In en, this message translates to:
+  /// **'Transcript'**
+  String get transcript;
+
+  /// No description provided for @noMessages.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages in this session.'**
+  String get noMessages;
+
+  /// No description provided for @summaryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer\'s summary'**
+  String get summaryTitle;
+
+  /// No description provided for @noSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'No summary yet.'**
+  String get noSummary;
+
+  /// No description provided for @writeSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Write the summary'**
+  String get writeSummary;
+
+  /// No description provided for @sendSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Send summary'**
+  String get sendSummary;
+
+  /// No description provided for @useTemplate.
+  ///
+  /// In en, this message translates to:
+  /// **'Use a template'**
+  String get useTemplate;
+
+  /// No description provided for @rateSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Rate this session'**
+  String get rateSession;
+
+  /// No description provided for @starsN.
+  ///
+  /// In en, this message translates to:
+  /// **'{stars} stars'**
+  String starsN(String stars);
+
+  /// No description provided for @reviewText.
+  ///
+  /// In en, this message translates to:
+  /// **'Review (optional)'**
+  String get reviewText;
+
+  /// No description provided for @sendReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Send review'**
+  String get sendReview;
+
+  /// No description provided for @reviewSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Your review appears after it is checked.'**
+  String get reviewSent;
+
+  /// No description provided for @replyToReview.
+  ///
+  /// In en, this message translates to:
+  /// **'Reply to the review'**
+  String get replyToReview;
+
+  /// No description provided for @reportSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get reportSession;
+
+  /// No description provided for @disputeSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispute the charge'**
+  String get disputeSession;
+
+  /// No description provided for @reasonLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason (at least 3 characters)'**
+  String get reasonLabel;
+
+  /// No description provided for @reportSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Report received.'**
+  String get reportSent;
+
+  /// No description provided for @disputeSent.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispute recorded.'**
+  String get disputeSent;
+
+  /// No description provided for @disputeStatus_open.
+  ///
+  /// In en, this message translates to:
+  /// **'The dispute is being checked.'**
+  String get disputeStatus_open;
+
+  /// No description provided for @disputeStatus_resolved.
+  ///
+  /// In en, this message translates to:
+  /// **'Dispute resolved. Refunded: {amount}'**
+  String disputeStatus_resolved(String amount);
+
+  /// No description provided for @blockPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Block'**
+  String get blockPerson;
+
+  /// No description provided for @blockAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'You will not reach each other again. Block?'**
+  String get blockAsk;
+
+  /// No description provided for @blocked.
+  ///
+  /// In en, this message translates to:
+  /// **'Blocked.'**
+  String get blocked;
+
+  /// No description provided for @chartTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart'**
+  String get chartTab;
+
+  /// No description provided for @chatTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat'**
+  String get chatTab;
+
+  /// No description provided for @notesTab.
+  ///
+  /// In en, this message translates to:
+  /// **'Notes'**
+  String get notesTab;
+
+  /// No description provided for @notShared.
+  ///
+  /// In en, this message translates to:
+  /// **'No kundli has been shared.'**
+  String get notShared;
+
+  /// No description provided for @questionsAsked.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions asked'**
+  String get questionsAsked;
+
+  /// No description provided for @findings.
+  ///
+  /// In en, this message translates to:
+  /// **'Findings'**
+  String get findings;
+
+  /// No description provided for @privateNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Private notes (only you see them)'**
+  String get privateNotes;
+
+  /// No description provided for @dashboard.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer desk'**
+  String get dashboard;
+
+  /// No description provided for @applyTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer application'**
+  String get applyTitle;
+
+  /// No description provided for @displayName.
+  ///
+  /// In en, this message translates to:
+  /// **'Display name'**
+  String get displayName;
+
+  /// No description provided for @experienceYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience (years)'**
+  String get experienceYears;
+
+  /// No description provided for @systemsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Systems'**
+  String get systemsLabel;
+
+  /// No description provided for @languagesLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Languages'**
+  String get languagesLabel;
+
+  /// No description provided for @skillsLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Subjects'**
+  String get skillsLabel;
+
+  /// No description provided for @sampleWork.
+  ///
+  /// In en, this message translates to:
+  /// **'A sample of your work (at least 20 characters)'**
+  String get sampleWork;
+
+  /// No description provided for @submitApplication.
+  ///
+  /// In en, this message translates to:
+  /// **'Send application'**
+  String get submitApplication;
+
+  /// No description provided for @checkFields.
+  ///
+  /// In en, this message translates to:
+  /// **'Please complete every field.'**
+  String get checkFields;
+
+  /// No description provided for @skillsTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Skills test'**
+  String get skillsTest;
+
+  /// No description provided for @testHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your reading of each chart (at least 20 characters).'**
+  String get testHelp;
+
+  /// No description provided for @submitTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Send test'**
+  String get submitTest;
+
+  /// No description provided for @agreementTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreement'**
+  String get agreementTitle;
+
+  /// No description provided for @agreementText.
+  ///
+  /// In en, this message translates to:
+  /// **'I will follow the platform\'s conduct rules: no asking for contact details, no fear, no guaranteed outcomes.'**
+  String get agreementText;
+
+  /// No description provided for @acceptAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'Accept agreement'**
+  String get acceptAgreement;
+
+  /// No description provided for @appStatus_applied.
+  ///
+  /// In en, this message translates to:
+  /// **'Application received. Complete the test and agreement.'**
+  String get appStatus_applied;
+
+  /// No description provided for @appStatus_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Your test is being reviewed.'**
+  String get appStatus_test;
+
+  /// No description provided for @appStatus_interview.
+  ///
+  /// In en, this message translates to:
+  /// **'An interview is scheduled.'**
+  String get appStatus_interview;
+
+  /// No description provided for @appStatus_approved.
+  ///
+  /// In en, this message translates to:
+  /// **'You are an approved astrologer.'**
+  String get appStatus_approved;
+
+  /// No description provided for @appStatus_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'Not accepted. You may apply again.'**
+  String get appStatus_rejected;
+
+  /// No description provided for @appStatus_suspended.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account is suspended.'**
+  String get appStatus_suspended;
+
+  /// No description provided for @interviewAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Interview: {when}'**
+  String interviewAt(String when);
+
+  /// No description provided for @payoutSetup.
+  ///
+  /// In en, this message translates to:
+  /// **'Payout account (KYC)'**
+  String get payoutSetup;
+
+  /// No description provided for @payoutHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity and bank details go to the payment gateway, not to us.'**
+  String get payoutHelp;
+
+  /// No description provided for @phoneLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Phone (10-13 digits)'**
+  String get phoneLabel;
+
+  /// No description provided for @emailAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Email'**
+  String get emailAddress;
+
+  /// No description provided for @kyc_none.
+  ///
+  /// In en, this message translates to:
+  /// **'KYC not started'**
+  String get kyc_none;
+
+  /// No description provided for @kyc_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'KYC pending'**
+  String get kyc_pending;
+
+  /// No description provided for @kyc_verified.
+  ///
+  /// In en, this message translates to:
+  /// **'KYC verified'**
+  String get kyc_verified;
+
+  /// No description provided for @goOnline.
+  ///
+  /// In en, this message translates to:
+  /// **'Available for chats'**
+  String get goOnline;
+
+  /// No description provided for @incoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Requests and running sessions'**
+  String get incoming;
+
+  /// No description provided for @noIncoming.
+  ///
+  /// In en, this message translates to:
+  /// **'No requests right now.'**
+  String get noIncoming;
+
+  /// No description provided for @ratesTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your rate'**
+  String get ratesTitle;
+
+  /// No description provided for @rateRupees.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat rate (rupees per minute)'**
+  String get rateRupees;
+
+  /// No description provided for @profileTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Public profile'**
+  String get profileTitle;
+
+  /// No description provided for @bioIn.
+  ///
+  /// In en, this message translates to:
+  /// **'About you ({language})'**
+  String bioIn(String language);
+
+  /// No description provided for @photoLink.
+  ///
+  /// In en, this message translates to:
+  /// **'Photo link, https (optional)'**
+  String get photoLink;
+
+  /// No description provided for @addSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Add hours'**
+  String get addSlot;
+
+  /// No description provided for @slotFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From (HH:MM)'**
+  String get slotFrom;
+
+  /// No description provided for @slotTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To (HH:MM)'**
+  String get slotTo;
+
+  /// No description provided for @earningsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Earnings'**
+  String get earningsTitle;
+
+  /// No description provided for @outstanding.
+  ///
+  /// In en, this message translates to:
+  /// **'Outstanding'**
+  String get outstanding;
+
+  /// No description provided for @noEarnings.
+  ///
+  /// In en, this message translates to:
+  /// **'No earnings yet.'**
+  String get noEarnings;
+
+  /// No description provided for @grossAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Charged'**
+  String get grossAmount;
+
+  /// No description provided for @commissionAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Commission'**
+  String get commissionAmount;
+
+  /// No description provided for @netAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Your share'**
+  String get netAmount;
+
+  /// No description provided for @reversedAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get reversedAmount;
+
+  /// No description provided for @payoutsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts'**
+  String get payoutsTitle;
+
+  /// No description provided for @payoutStatus_pending.
+  ///
+  /// In en, this message translates to:
+  /// **'Pending'**
+  String get payoutStatus_pending;
+
+  /// No description provided for @payoutStatus_paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Paid'**
+  String get payoutStatus_paid;
+
+  /// No description provided for @payoutStatus_reversed.
+  ///
+  /// In en, this message translates to:
+  /// **'Reversed'**
+  String get payoutStatus_reversed;
+
+  /// No description provided for @statementMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly statement'**
+  String get statementMonth;
+
+  /// No description provided for @tdsTcs.
+  ///
+  /// In en, this message translates to:
+  /// **'TDS {tds} · TCS {tcs}'**
+  String tdsTcs(String tds, String tcs);
+
+  /// No description provided for @noConsults.
+  ///
+  /// In en, this message translates to:
+  /// **'No consultations yet.'**
+  String get noConsults;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

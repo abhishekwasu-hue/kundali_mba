@@ -1658,4 +1658,648 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get cancelSubscriptionAsk => 'नूतनीकरण थांबेल. भरलेल्या कालावधीपर्यंत सदस्यता सुरू राहील.';
+
+  @override
+  String get sessionNotRequested => 'ही विनंती आता उपलब्ध नाही.';
+
+  @override
+  String get sessionNotActive => 'सल्ला सत्र सध्या सुरू नाही.';
+
+  @override
+  String get badMessage => 'हा संदेश पाठवता आला नाही.';
+
+  @override
+  String get notAstrologer => 'ही सोय फक्त ज्योतिषांसाठी आहे.';
+
+  @override
+  String get alreadyApplied => 'तुमचा अर्ज आधीच आला आहे.';
+
+  @override
+  String get badSkill => 'विषयाचे नाव ओळखता आले नाही.';
+
+  @override
+  String get contentNotAllowed => 'यात संपर्क तपशील, हमी किंवा उपचाराचा दावा असू शकत नाही.';
+
+  @override
+  String get wrongStatus => 'सध्याच्या टप्प्यावर हे करता येत नाही.';
+
+  @override
+  String get badTest => 'तिन्ही कुंडल्यांची उत्तरे द्या.';
+
+  @override
+  String get agreementNeeded => 'सध्याचा करार वाचून स्वीकारा.';
+
+  @override
+  String get rateOutOfRange => 'दर ठरवलेल्या मर्यादेत ठेवा.';
+
+  @override
+  String get notApproved => 'मान्यता आणि KYC पूर्ण झाल्यावरच हे करता येईल.';
+
+  @override
+  String get badSlot => 'वेळेची सुरुवात शेवटापूर्वी असावी.';
+
+  @override
+  String get sessionBusy => 'तुमचे किंवा ज्योतिषांचे दुसरे सत्र सुरू आहे.';
+
+  @override
+  String get astrologerOffline => 'ज्योतिषी सध्या ऑनलाइन नाहीत.';
+
+  @override
+  String get shareConsentNeeded => 'कुंडली दाखवण्यासाठी तुमची संमती हवी.';
+
+  @override
+  String get disputeNotAllowed => 'या सत्रावर आता तक्रार नोंदवता येत नाही.';
+
+  @override
+  String get disputeResolved => 'या तक्रारीवर निर्णय झाला आहे.';
+
+  @override
+  String get payoutNotPending => 'ही देय रक्कम आता बदलता येत नाही.';
+
+  @override
+  String get payoutNotReady => 'देय रक्कम पाठवण्यासाठी मान्यता आणि KYC हवी.';
+
+  @override
+  String get reviewNotAllowed => 'पैसे भरलेल्या सत्रानंतरच अभिप्राय देता येतो.';
+
+  @override
+  String get alreadyReviewed => 'या सत्राचा अभिप्राय आधीच दिला आहे.';
+
+  @override
+  String get alreadyReplied => 'उत्तर आधीच दिले आहे.';
+
+  @override
+  String get summaryNotAllowed => 'आता सारांश पाठवता येत नाही.';
+
+  @override
+  String get approvalIncomplete => 'चाचणी, मुलाखत आणि करार पूर्ण व्हायला हवेत.';
+
+  @override
+  String get badScores => 'प्रत्येक निकषाचे गुण मर्यादेत द्या.';
+
+  @override
+  String get badSetting => 'ही सेटिंग चुकीची आहे.';
+
+  @override
+  String get sessionOpen => 'सल्ला सत्र संपल्यावर खाते हटवता येईल.';
+
+  @override
+  String get disputeOpen => 'तक्रारीवर निर्णय झाल्यावर खाते हटवता येईल.';
+
+  @override
+  String get earningsPending => 'तुमची देय रक्कम मिळाल्यावर खाते हटवता येईल.';
+
+  @override
+  String get sessionAccepted => 'ज्योतिषांनी तुमची विनंती स्वीकारली आहे.';
+
+  @override
+  String get sessionDeclined => 'ज्योतिषांना सध्या वेळ नाही.';
+
+  @override
+  String get sessionExpired => 'विनंतीला उत्तर मिळाले नाही. पैसे कापलेले नाहीत.';
+
+  @override
+  String get sessionEnded => 'सल्ला सत्र संपले आहे.';
+
+  @override
+  String get consultRequest => 'सल्ल्यासाठी नवीन विनंती आली आहे.';
+
+  @override
+  String get summaryReady => 'तुमच्या सत्राचा सारांश तयार आहे.';
+
+  @override
+  String get payoutPaid => 'तुमची देय रक्कम पाठवली आहे.';
+
+  @override
+  String get astrologerStatus => 'तुमच्या अर्जाची स्थिती बदलली आहे.';
+
+  @override
+  String get interviewScheduled => 'तुमच्या मुलाखतीची वेळ ठरली आहे.';
+
+  @override
+  String get summaryTemplateGuidance => 'आज आपण हे विषय पाहिले. तुमच्यासाठी पुढील कृती: …';
+
+  @override
+  String get summaryTemplateFollowUp => 'पुढच्या भेटीपर्यंत हे करून पाहा आणि काय बदलले ते नोंदवा: …';
+
+  @override
+  String get consultTitle => 'ज्योतिषांशी बोला';
+
+  @override
+  String get consultHistory => 'माझी सल्ला सत्रे';
+
+  @override
+  String get forAstrologers => 'ज्योतिषी म्हणून काम करा';
+
+  @override
+  String get consultOff => 'सल्ला सेवा सध्या बंद आहे.';
+
+  @override
+  String get filters => 'गाळणी';
+
+  @override
+  String get searchName => 'नावाने शोधा';
+
+  @override
+  String get anyLanguage => 'कोणतीही भाषा';
+
+  @override
+  String get anySkill => 'कोणताही विषय';
+
+  @override
+  String get anyPrice => 'कोणताही दर';
+
+  @override
+  String upToRate(String rate) {
+    return '$rate/मिनिट पर्यंत';
+  }
+
+  @override
+  String get anyRating => 'कोणतेही रेटिंग';
+
+  @override
+  String ratingAtLeast(String stars) {
+    return '$stars★ आणि वर';
+  }
+
+  @override
+  String get onlineOnly => 'फक्त ऑनलाइन';
+
+  @override
+  String get favouritesOnly => 'आवडते';
+
+  @override
+  String get sortBy => 'क्रम';
+
+  @override
+  String get sortRating => 'रेटिंग';
+
+  @override
+  String get sortPriceLow => 'कमी दर आधी';
+
+  @override
+  String get sortPriceHigh => 'जास्त दर आधी';
+
+  @override
+  String get sortExperience => 'अनुभव';
+
+  @override
+  String get noAstrologers => 'या निवडीत कोणी ज्योतिषी नाही.';
+
+  @override
+  String get statusOnline => 'ऑनलाइन';
+
+  @override
+  String get statusBusy => 'व्यस्त';
+
+  @override
+  String get statusOffline => 'ऑफलाइन';
+
+  @override
+  String get verified => 'पडताळलेले';
+
+  @override
+  String perMinute(String rate) {
+    return '$rate प्रति मिनिट';
+  }
+
+  @override
+  String yearsExperience(String years) {
+    return 'अनुभव: $years वर्षे';
+  }
+
+  @override
+  String get noRating => 'अजून रेटिंग नाही';
+
+  @override
+  String get addFavourite => 'आवडत्यांत जोडा';
+
+  @override
+  String get removeFavourite => 'आवडत्यांतून काढा';
+
+  @override
+  String get reviews => 'अभिप्राय';
+
+  @override
+  String get noReviews => 'अजून एकही अभिप्राय नाही.';
+
+  @override
+  String get replyFromAstrologer => 'ज्योतिषांचे उत्तर';
+
+  @override
+  String get availability => 'उपलब्ध वेळा (भारतीय वेळ)';
+
+  @override
+  String get day0 => 'सोमवार';
+
+  @override
+  String get day1 => 'मंगळवार';
+
+  @override
+  String get day2 => 'बुधवार';
+
+  @override
+  String get day3 => 'गुरुवार';
+
+  @override
+  String get day4 => 'शुक्रवार';
+
+  @override
+  String get day5 => 'शनिवार';
+
+  @override
+  String get day6 => 'रविवार';
+
+  @override
+  String get skill_vedic => 'वैदिक';
+
+  @override
+  String get skill_kp => 'के.पी. पद्धत';
+
+  @override
+  String get skill_jaimini => 'जैमिनी';
+
+  @override
+  String get skill_lal_kitab => 'लाल किताब';
+
+  @override
+  String get requestChat => 'चॅटची विनंती करा';
+
+  @override
+  String minimumNeeded(String minutes, String amount) {
+    return 'सुरू करण्यासाठी किमान $minutes मिनिटांची रक्कम ($amount) लागते.';
+  }
+
+  @override
+  String get shareChart => 'कुंडली शेअर करा';
+
+  @override
+  String get shareNone => 'शेअर करू नका';
+
+  @override
+  String get shareConsent => 'या सत्रासाठी ही जन्म माहिती आणि कुंडली ज्योतिषांना दाखवायला मी संमती देतो/देते.';
+
+  @override
+  String get stopSharing => 'शेअर करणे थांबवा';
+
+  @override
+  String get sharedNow => 'तुमची कुंडली ज्योतिषांना दिसते आहे.';
+
+  @override
+  String get consultQuestion => 'तुमचा प्रश्न (ऐच्छिक)';
+
+  @override
+  String get waitingForAstrologer => 'ज्योतिषांच्या उत्तराची वाट पाहत आहोत...';
+
+  @override
+  String get waitingToStart => 'दोघे जोडले की सत्र सुरू होईल.';
+
+  @override
+  String get sessionPaused => 'जोडणी तुटली आहे. तोपर्यंत पैसे कापले जात नाहीत.';
+
+  @override
+  String get reconnecting => 'पुन्हा जोडत आहोत...';
+
+  @override
+  String get cancelRequest => 'विनंती रद्द करा';
+
+  @override
+  String get acceptRequest => 'स्वीकारा';
+
+  @override
+  String get declineRequest => 'नाकारा';
+
+  @override
+  String get endSession => 'सत्र संपवा';
+
+  @override
+  String get endSessionAsk => 'हे सत्र आता संपवायचे?';
+
+  @override
+  String get billedTime => 'वेळ';
+
+  @override
+  String get runningCost => 'खर्च';
+
+  @override
+  String get balanceLeft => 'उपलब्ध रक्कम';
+
+  @override
+  String lowBalance(String time) {
+    return 'शिल्लक कमी आहे. अंदाजे $time बाकी.';
+  }
+
+  @override
+  String get topUp => 'रक्कम भरा';
+
+  @override
+  String get typingNow => 'लिहीत आहेत...';
+
+  @override
+  String get messageHint => 'संदेश लिहा';
+
+  @override
+  String get sendMessage => 'पाठवा';
+
+  @override
+  String get msgSending => 'पाठवत आहे';
+
+  @override
+  String get msgSent => 'पाठवले';
+
+  @override
+  String get msgDelivered => 'पोहोचले';
+
+  @override
+  String get msgRead => 'वाचले';
+
+  @override
+  String get endedBy_userEnded => 'वापरकर्त्याने सत्र संपवले.';
+
+  @override
+  String get endedBy_astrologerEnded => 'ज्योतिषांनी सत्र संपवले.';
+
+  @override
+  String get endedBy_balanceExhausted => 'शिल्लक संपल्याने सत्र संपले.';
+
+  @override
+  String get endedBy_graceExpired => 'जोडणी परत न आल्याने सत्र संपले.';
+
+  @override
+  String get endedBy_noAnswer => 'ज्योतिषांनी उत्तर दिले नाही. पैसे कापले नाहीत.';
+
+  @override
+  String get endedBy_cancelled => 'विनंती रद्द झाली.';
+
+  @override
+  String get endedBy_declined => 'विनंती स्वीकारली नाही. पैसे कापले नाहीत.';
+
+  @override
+  String get endedBy_other => 'सत्र संपले.';
+
+  @override
+  String get transcript => 'संवाद';
+
+  @override
+  String get noMessages => 'या सत्रात संदेश नाहीत.';
+
+  @override
+  String get summaryTitle => 'ज्योतिषांचा सारांश';
+
+  @override
+  String get noSummary => 'सारांश अजून आलेला नाही.';
+
+  @override
+  String get writeSummary => 'सारांश लिहा';
+
+  @override
+  String get sendSummary => 'सारांश पाठवा';
+
+  @override
+  String get useTemplate => 'नमुना वापरा';
+
+  @override
+  String get rateSession => 'तुमचा अनुभव सांगा';
+
+  @override
+  String starsN(String stars) {
+    return '$stars तारे';
+  }
+
+  @override
+  String get reviewText => 'अभिप्राय (ऐच्छिक)';
+
+  @override
+  String get sendReview => 'अभिप्राय पाठवा';
+
+  @override
+  String get reviewSent => 'अभिप्राय तपासणीनंतर दिसेल.';
+
+  @override
+  String get replyToReview => 'अभिप्रायाला उत्तर';
+
+  @override
+  String get reportSession => 'तक्रार नोंदवा';
+
+  @override
+  String get disputeSession => 'शुल्कावर आक्षेप';
+
+  @override
+  String get reasonLabel => 'कारण (किमान ३ अक्षरे)';
+
+  @override
+  String get reportSent => 'तक्रार मिळाली.';
+
+  @override
+  String get disputeSent => 'आक्षेप नोंदवला.';
+
+  @override
+  String get disputeStatus_open => 'आक्षेप तपासणीत आहे.';
+
+  @override
+  String disputeStatus_resolved(String amount) {
+    return 'आक्षेप निकाली निघाला. परतावा: $amount';
+  }
+
+  @override
+  String get blockPerson => 'ब्लॉक करा';
+
+  @override
+  String get blockAsk => 'यानंतर तुम्ही एकमेकांना सापडणार नाही. ब्लॉक करायचे?';
+
+  @override
+  String get blocked => 'ब्लॉक केले.';
+
+  @override
+  String get chartTab => 'कुंडली';
+
+  @override
+  String get chatTab => 'चॅट';
+
+  @override
+  String get notesTab => 'टिपणे';
+
+  @override
+  String get notShared => 'वापरकर्त्याने कुंडली शेअर केलेली नाही.';
+
+  @override
+  String get questionsAsked => 'विचारलेले प्रश्न';
+
+  @override
+  String get findings => 'निष्कर्ष';
+
+  @override
+  String get privateNotes => 'खाजगी टिपणे (फक्त तुम्हाला दिसतात)';
+
+  @override
+  String get dashboard => 'ज्योतिषी दालन';
+
+  @override
+  String get applyTitle => 'ज्योतिषी अर्ज';
+
+  @override
+  String get displayName => 'दाखवायचे नाव';
+
+  @override
+  String get experienceYears => 'अनुभव (वर्षे)';
+
+  @override
+  String get systemsLabel => 'पद्धती';
+
+  @override
+  String get languagesLabel => 'भाषा';
+
+  @override
+  String get skillsLabel => 'विषय';
+
+  @override
+  String get sampleWork => 'तुमच्या कामाचा नमुना (किमान २० अक्षरे)';
+
+  @override
+  String get submitApplication => 'अर्ज पाठवा';
+
+  @override
+  String get checkFields => 'सर्व माहिती पूर्ण भरा.';
+
+  @override
+  String get skillsTest => 'कौशल्य चाचणी';
+
+  @override
+  String get testHelp => 'प्रत्येक कुंडलीचे तुमचे विश्लेषण लिहा (किमान २० अक्षरे).';
+
+  @override
+  String get submitTest => 'चाचणी पाठवा';
+
+  @override
+  String get agreementTitle => 'करार';
+
+  @override
+  String get agreementText =>
+      'मी प्लॅटफॉर्मचे आचारनियम पाळेन: संपर्क माहिती मागणार नाही, भीती दाखवणार नाही, खात्रीचे दावे करणार नाही.';
+
+  @override
+  String get acceptAgreement => 'करार मान्य करा';
+
+  @override
+  String get appStatus_applied => 'अर्ज मिळाला. चाचणी आणि करार पूर्ण करा.';
+
+  @override
+  String get appStatus_test => 'चाचणी तपासणीत आहे.';
+
+  @override
+  String get appStatus_interview => 'मुलाखत ठरली आहे.';
+
+  @override
+  String get appStatus_approved => 'तुम्ही मान्यताप्राप्त ज्योतिषी आहात.';
+
+  @override
+  String get appStatus_rejected => 'अर्ज मान्य झाला नाही. पुन्हा अर्ज करू शकता.';
+
+  @override
+  String get appStatus_suspended => 'खाते स्थगित आहे.';
+
+  @override
+  String interviewAt(String when) {
+    return 'मुलाखत: $when';
+  }
+
+  @override
+  String get payoutSetup => 'मानधन खाते (KYC)';
+
+  @override
+  String get payoutHelp => 'ओळख आणि बँक तपशील पेमेंट गेटवेकडे दिले जातात, आमच्याकडे नाहीत.';
+
+  @override
+  String get phoneLabel => 'फोन (१०-१३ अंक)';
+
+  @override
+  String get emailAddress => 'ईमेल';
+
+  @override
+  String get kyc_none => 'KYC बाकी';
+
+  @override
+  String get kyc_pending => 'KYC तपासणीत';
+
+  @override
+  String get kyc_verified => 'KYC पूर्ण';
+
+  @override
+  String get goOnline => 'ऑनलाइन रहा';
+
+  @override
+  String get incoming => 'आलेल्या विनंत्या आणि सुरू सत्रे';
+
+  @override
+  String get noIncoming => 'सध्या कोणतीही विनंती नाही.';
+
+  @override
+  String get ratesTitle => 'तुमचा दर';
+
+  @override
+  String get rateRupees => 'चॅट दर (रुपये प्रति मिनिट)';
+
+  @override
+  String get profileTitle => 'सार्वजनिक प्रोफाइल';
+
+  @override
+  String bioIn(String language) {
+    return 'ओळख ($language)';
+  }
+
+  @override
+  String get photoLink => 'फोटोची https लिंक (ऐच्छिक)';
+
+  @override
+  String get addSlot => 'वेळ जोडा';
+
+  @override
+  String get slotFrom => 'पासून (तास:मिनिटे)';
+
+  @override
+  String get slotTo => 'पर्यंत (तास:मिनिटे)';
+
+  @override
+  String get earningsTitle => 'कमाई';
+
+  @override
+  String get outstanding => 'येणे बाकी';
+
+  @override
+  String get noEarnings => 'अजून कमाई नाही.';
+
+  @override
+  String get grossAmount => 'एकूण शुल्क';
+
+  @override
+  String get commissionAmount => 'कमिशन';
+
+  @override
+  String get netAmount => 'तुमचा वाटा';
+
+  @override
+  String get reversedAmount => 'परत घेतलेले';
+
+  @override
+  String get payoutsTitle => 'देयके';
+
+  @override
+  String get payoutStatus_pending => 'प्रलंबित';
+
+  @override
+  String get payoutStatus_paid => 'दिले';
+
+  @override
+  String get payoutStatus_reversed => 'परत घेतले';
+
+  @override
+  String get statementMonth => 'महिन्याचे विवरण';
+
+  @override
+  String tdsTcs(String tds, String tcs) {
+    return 'TDS $tds · TCS $tcs';
+  }
+
+  @override
+  String get noConsults => 'अजून एकही सल्ला सत्र नाही.';
 }

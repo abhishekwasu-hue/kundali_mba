@@ -51,9 +51,26 @@ def identity_outputs(identity: dict) -> dict[Path, str]:
     return result
 
 
+class UniqueKeys(yaml.SafeLoader):
+    """A key written twice would silently replace the earlier text, so it stops the run."""
+
+    def construct_mapping(self, node, deep=False):
+        seen = set()
+        for key, _ in node.value:
+            name = self.construct_object(key, deep=deep)
+            if name in seen:
+                raise SystemExit(f"duplicate key {name} at line {key.start_mark.line + 1}")
+            seen.add(name)
+        return super().construct_mapping(node, deep=deep)
+
+
+def load_strings(text: str) -> dict:
+    return yaml.load(text, Loader=UniqueKeys)  # noqa: S506 - UniqueKeys is a SafeLoader
+
+
 def outputs() -> dict[Path, str]:
     identity = json.loads((ROOT / "app/identity.json").read_text(encoding="utf-8"))
-    source = yaml.safe_load((ROOT / "backend/i18n/strings.yaml").read_text(encoding="utf-8"))
+    source = load_strings((ROOT / "backend/i18n/strings.yaml").read_text(encoding="utf-8"))
     if "appName" in source:
         raise SystemExit("appName belongs in app/identity.json, not in strings.yaml")
     source = {"appName": [identity["display_name"][lang] for lang in LANGS], **source}

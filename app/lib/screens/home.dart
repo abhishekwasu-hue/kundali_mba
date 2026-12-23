@@ -69,7 +69,10 @@ class HomeScreen extends ConsumerWidget {
           const SizedBox(height: 32),
           if (ref.watch(flagProvider('panchang'))) const PanchangCard(),
           const FreeTools(),
-          if (ref.watch(flagProvider('paid_reports')) || ref.watch(flagProvider('subscriptions'))) const MoneyLinks(),
+          if (ref.watch(flagProvider('paid_reports')) ||
+              ref.watch(flagProvider('subscriptions')) ||
+              ref.watch(flagProvider('consult_chat')))
+            const MoneyLinks(),
           const SizedBox(height: 8),
           Text(l.disclaimer, style: context.text.bodySmall, textAlign: TextAlign.center),
           if (ref.watch(settingsProvider).largerText) const SizedBox(height: 24),

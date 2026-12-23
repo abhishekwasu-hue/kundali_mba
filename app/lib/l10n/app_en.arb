@@ -756,5 +756,254 @@
  "interviewScheduled": "Your interview has been scheduled.",
  "summaryTemplateGuidance": "Today we looked at these topics. Your next steps: …",
  "summaryTemplateFollowUp": "Before we meet again, try this and note what changes: …",
- "nothingToSettle": "There is nothing left to settle."
+ "nothingToSettle": "There is nothing left to settle.",
+ "consultTitle": "Talk to an astrologer",
+ "consultHistory": "My consultations",
+ "forAstrologers": "Work as an astrologer",
+ "consultOff": "Consultations are not open at the moment.",
+ "filters": "Filters",
+ "searchName": "Search by name",
+ "anyLanguage": "Any language",
+ "anySkill": "Any subject",
+ "anyPrice": "Any rate",
+ "upToRate": "Up to {rate}/min",
+ "@upToRate": {
+  "placeholders": {
+   "rate": {
+    "type": "String"
+   }
+  }
+ },
+ "anyRating": "Any rating",
+ "ratingAtLeast": "{stars}★ and up",
+ "@ratingAtLeast": {
+  "placeholders": {
+   "stars": {
+    "type": "String"
+   }
+  }
+ },
+ "onlineOnly": "Online only",
+ "favouritesOnly": "Favourites",
+ "sortBy": "Sort by",
+ "sortRating": "Rating",
+ "sortPriceLow": "Lowest rate",
+ "sortPriceHigh": "Highest rate",
+ "sortExperience": "Experience",
+ "noAstrologers": "No astrologer matches these filters.",
+ "statusOnline": "Online",
+ "statusBusy": "Busy",
+ "statusOffline": "Offline",
+ "verified": "Verified",
+ "perMinute": "{rate} per minute",
+ "@perMinute": {
+  "placeholders": {
+   "rate": {
+    "type": "String"
+   }
+  }
+ },
+ "yearsExperience": "Experience: {years} years",
+ "@yearsExperience": {
+  "placeholders": {
+   "years": {
+    "type": "String"
+   }
+  }
+ },
+ "noRating": "No ratings yet",
+ "addFavourite": "Add to favourites",
+ "removeFavourite": "Remove from favourites",
+ "reviews": "Reviews",
+ "noReviews": "No reviews yet.",
+ "replyFromAstrologer": "Astrologer's reply",
+ "availability": "Available hours (IST)",
+ "day0": "Monday",
+ "day1": "Tuesday",
+ "day2": "Wednesday",
+ "day3": "Thursday",
+ "day4": "Friday",
+ "day5": "Saturday",
+ "day6": "Sunday",
+ "skill_vedic": "Vedic",
+ "skill_kp": "KP",
+ "skill_jaimini": "Jaimini",
+ "skill_lal_kitab": "Lal Kitab",
+ "requestChat": "Request a chat",
+ "minimumNeeded": "Starting needs credit for at least {minutes} minutes ({amount}).",
+ "@minimumNeeded": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   },
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "shareChart": "Share a kundli",
+ "shareNone": "Do not share",
+ "shareConsent": "I agree that the astrologer may see these birth details and kundli for this session.",
+ "stopSharing": "Stop sharing",
+ "sharedNow": "Your kundli is visible to the astrologer.",
+ "consultQuestion": "Your question (optional)",
+ "waitingForAstrologer": "Waiting for the astrologer to answer...",
+ "waitingToStart": "The session starts when both of you are connected.",
+ "sessionPaused": "The connection dropped. Nothing is charged meanwhile.",
+ "reconnecting": "Reconnecting...",
+ "cancelRequest": "Cancel request",
+ "acceptRequest": "Accept",
+ "declineRequest": "Decline",
+ "endSession": "End session",
+ "endSessionAsk": "End this session now?",
+ "billedTime": "Time",
+ "runningCost": "Cost",
+ "balanceLeft": "Available",
+ "lowBalance": "Low balance. About {time} left.",
+ "@lowBalance": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "topUp": "Top up",
+ "typingNow": "Typing...",
+ "messageHint": "Write a message",
+ "sendMessage": "Send",
+ "msgSending": "Sending",
+ "msgSent": "Sent",
+ "msgDelivered": "Delivered",
+ "msgRead": "Read",
+ "endedBy_userEnded": "Ended by the user.",
+ "endedBy_astrologerEnded": "Ended by the astrologer.",
+ "endedBy_balanceExhausted": "Ended because the balance ran out.",
+ "endedBy_graceExpired": "Ended because the connection did not return.",
+ "endedBy_noAnswer": "No answer. Nothing was charged.",
+ "endedBy_cancelled": "The request was cancelled.",
+ "endedBy_declined": "The request was declined. Nothing was charged.",
+ "endedBy_other": "The session has ended.",
+ "transcript": "Transcript",
+ "noMessages": "No messages in this session.",
+ "summaryTitle": "Astrologer's summary",
+ "noSummary": "No summary yet.",
+ "writeSummary": "Write the summary",
+ "sendSummary": "Send summary",
+ "useTemplate": "Use a template",
+ "rateSession": "Rate this session",
+ "starsN": "{stars} stars",
+ "@starsN": {
+  "placeholders": {
+   "stars": {
+    "type": "String"
+   }
+  }
+ },
+ "reviewText": "Review (optional)",
+ "sendReview": "Send review",
+ "reviewSent": "Your review appears after it is checked.",
+ "replyToReview": "Reply to the review",
+ "reportSession": "Report",
+ "disputeSession": "Dispute the charge",
+ "reasonLabel": "Reason (at least 3 characters)",
+ "reportSent": "Report received.",
+ "disputeSent": "Dispute recorded.",
+ "disputeStatus_open": "The dispute is being checked.",
+ "disputeStatus_resolved": "Dispute resolved. Refunded: {amount}",
+ "@disputeStatus_resolved": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "blockPerson": "Block",
+ "blockAsk": "You will not reach each other again. Block?",
+ "blocked": "Blocked.",
+ "chartTab": "Chart",
+ "chatTab": "Chat",
+ "notesTab": "Notes",
+ "notShared": "No kundli has been shared.",
+ "questionsAsked": "Questions asked",
+ "findings": "Findings",
+ "privateNotes": "Private notes (only you see them)",
+ "dashboard": "Astrologer desk",
+ "applyTitle": "Astrologer application",
+ "displayName": "Display name",
+ "experienceYears": "Experience (years)",
+ "systemsLabel": "Systems",
+ "languagesLabel": "Languages",
+ "skillsLabel": "Subjects",
+ "sampleWork": "A sample of your work (at least 20 characters)",
+ "submitApplication": "Send application",
+ "checkFields": "Please complete every field.",
+ "skillsTest": "Skills test",
+ "testHelp": "Write your reading of each chart (at least 20 characters).",
+ "submitTest": "Send test",
+ "agreementTitle": "Agreement",
+ "agreementText": "I will follow the platform's conduct rules: no asking for contact details, no fear, no guaranteed outcomes.",
+ "acceptAgreement": "Accept agreement",
+ "appStatus_applied": "Application received. Complete the test and agreement.",
+ "appStatus_test": "Your test is being reviewed.",
+ "appStatus_interview": "An interview is scheduled.",
+ "appStatus_approved": "You are an approved astrologer.",
+ "appStatus_rejected": "Not accepted. You may apply again.",
+ "appStatus_suspended": "Your account is suspended.",
+ "interviewAt": "Interview: {when}",
+ "@interviewAt": {
+  "placeholders": {
+   "when": {
+    "type": "String"
+   }
+  }
+ },
+ "payoutSetup": "Payout account (KYC)",
+ "payoutHelp": "Identity and bank details go to the payment gateway, not to us.",
+ "phoneLabel": "Phone (10-13 digits)",
+ "emailAddress": "Email",
+ "kyc_none": "KYC not started",
+ "kyc_pending": "KYC pending",
+ "kyc_verified": "KYC verified",
+ "goOnline": "Available for chats",
+ "incoming": "Requests and running sessions",
+ "noIncoming": "No requests right now.",
+ "ratesTitle": "Your rate",
+ "rateRupees": "Chat rate (rupees per minute)",
+ "profileTitle": "Public profile",
+ "bioIn": "About you ({language})",
+ "@bioIn": {
+  "placeholders": {
+   "language": {
+    "type": "String"
+   }
+  }
+ },
+ "photoLink": "Photo link, https (optional)",
+ "addSlot": "Add hours",
+ "slotFrom": "From (HH:MM)",
+ "slotTo": "To (HH:MM)",
+ "earningsTitle": "Earnings",
+ "outstanding": "Outstanding",
+ "noEarnings": "No earnings yet.",
+ "grossAmount": "Charged",
+ "commissionAmount": "Commission",
+ "netAmount": "Your share",
+ "reversedAmount": "Reversed",
+ "payoutsTitle": "Payouts",
+ "payoutStatus_pending": "Pending",
+ "payoutStatus_paid": "Paid",
+ "payoutStatus_reversed": "Reversed",
+ "statementMonth": "Monthly statement",
+ "tdsTcs": "TDS {tds} · TCS {tcs}",
+ "@tdsTcs": {
+  "placeholders": {
+   "tds": {
+    "type": "String"
+   },
+   "tcs": {
+    "type": "String"
+   }
+  }
+ },
+ "noConsults": "No consultations yet."
 }
