@@ -1335,7 +1335,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. The AI service that writes the analysis receives only your first name and the calculated data, never your email or phone. \'Delete my data\' in Settings removes everything at once. Backups expire within 14 days. Contact: {email}'**
+  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. The AI service that writes the analysis receives only your first name and the calculated data, never your email or phone. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Backups expire within 14 days. Contact: {email}'**
   String privacyBody(String email);
 
   /// No description provided for @dataCredits.
@@ -1655,6 +1655,504 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'What is your question about?'**
   String get chooseTopic;
+
+  /// No description provided for @featureOff.
+  ///
+  /// In en, this message translates to:
+  /// **'This feature is not available right now.'**
+  String get featureOff;
+
+  /// No description provided for @needPermission.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm that you have this person\'s permission to keep their details.'**
+  String get needPermission;
+
+  /// No description provided for @badIdToken.
+  ///
+  /// In en, this message translates to:
+  /// **'We could not verify the sign-in. Please try again.'**
+  String get badIdToken;
+
+  /// No description provided for @recentSignInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'For your safety, please sign in once more.'**
+  String get recentSignInNeeded;
+
+  /// No description provided for @identityInUse.
+  ///
+  /// In en, this message translates to:
+  /// **'This is already linked to another account.'**
+  String get identityInUse;
+
+  /// No description provided for @identityAlreadySet.
+  ///
+  /// In en, this message translates to:
+  /// **'This account already has one linked.'**
+  String get identityAlreadySet;
+
+  /// No description provided for @signInFirst.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in first.'**
+  String get signInFirst;
+
+  /// No description provided for @forbidden.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not allowed to do this.'**
+  String get forbidden;
+
+  /// No description provided for @exportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy of your data is ready.'**
+  String get exportReady;
+
+  /// No description provided for @deletionScheduled.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account will be deleted on {date}. You can cancel before then.'**
+  String deletionScheduled(String date);
+
+  /// No description provided for @signInTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in'**
+  String get signInTitle;
+
+  /// No description provided for @signInWithPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign in with mobile number'**
+  String get signInWithPhone;
+
+  /// No description provided for @addPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a mobile number'**
+  String get addPhone;
+
+  /// No description provided for @phoneNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number with +91'**
+  String get phoneNumber;
+
+  /// No description provided for @badPhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid mobile number with the country code.'**
+  String get badPhone;
+
+  /// No description provided for @badEmail.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter a valid email address.'**
+  String get badEmail;
+
+  /// No description provided for @signOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Sign out'**
+  String get signOut;
+
+  /// No description provided for @signedInAs.
+  ///
+  /// In en, this message translates to:
+  /// **'Signed in as {who}.'**
+  String signedInAs(String who);
+
+  /// No description provided for @acceptNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'I am 18 or older, and I have read and accept the privacy notice.'**
+  String get acceptNotice;
+
+  /// No description provided for @needAccept.
+  ///
+  /// In en, this message translates to:
+  /// **'Tick this box to continue.'**
+  String get needAccept;
+
+  /// No description provided for @profiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Profiles'**
+  String get profiles;
+
+  /// No description provided for @profilesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep birth details of family and friends here.'**
+  String get profilesHelp;
+
+  /// No description provided for @noProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'No profiles yet.'**
+  String get noProfiles;
+
+  /// No description provided for @addProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Add profile'**
+  String get addProfile;
+
+  /// No description provided for @editProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit profile'**
+  String get editProfile;
+
+  /// No description provided for @save.
+  ///
+  /// In en, this message translates to:
+  /// **'Save'**
+  String get save;
+
+  /// No description provided for @saved.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved.'**
+  String get saved;
+
+  /// No description provided for @relation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation to you'**
+  String get relation;
+
+  /// No description provided for @rel_self.
+  ///
+  /// In en, this message translates to:
+  /// **'Myself'**
+  String get rel_self;
+
+  /// No description provided for @rel_spouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse'**
+  String get rel_spouse;
+
+  /// No description provided for @rel_child.
+  ///
+  /// In en, this message translates to:
+  /// **'Child'**
+  String get rel_child;
+
+  /// No description provided for @rel_parent.
+  ///
+  /// In en, this message translates to:
+  /// **'Parent'**
+  String get rel_parent;
+
+  /// No description provided for @rel_sibling.
+  ///
+  /// In en, this message translates to:
+  /// **'Brother or sister'**
+  String get rel_sibling;
+
+  /// No description provided for @rel_relative.
+  ///
+  /// In en, this message translates to:
+  /// **'Relative'**
+  String get rel_relative;
+
+  /// No description provided for @rel_friend.
+  ///
+  /// In en, this message translates to:
+  /// **'Friend'**
+  String get rel_friend;
+
+  /// No description provided for @rel_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get rel_other;
+
+  /// No description provided for @permission.
+  ///
+  /// In en, this message translates to:
+  /// **'This person has agreed that their details are kept here.'**
+  String get permission;
+
+  /// No description provided for @dailyHoroscope.
+  ///
+  /// In en, this message translates to:
+  /// **'Daily horoscope for this person'**
+  String get dailyHoroscope;
+
+  /// No description provided for @horoscopeFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose daily horoscope to show me'**
+  String get horoscopeFor;
+
+  /// No description provided for @nobody.
+  ///
+  /// In en, this message translates to:
+  /// **'Not chosen'**
+  String get nobody;
+
+  /// No description provided for @history.
+  ///
+  /// In en, this message translates to:
+  /// **'Earlier changes'**
+  String get history;
+
+  /// No description provided for @noHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'The birth details have not been changed yet.'**
+  String get noHistory;
+
+  /// No description provided for @changedOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Changed on {date}'**
+  String changedOn(String date);
+
+  /// No description provided for @deleteProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete profile'**
+  String get deleteProfile;
+
+  /// No description provided for @deleteProfileAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this profile and its history?'**
+  String get deleteProfileAsk;
+
+  /// No description provided for @consents.
+  ///
+  /// In en, this message translates to:
+  /// **'Consents'**
+  String get consents;
+
+  /// No description provided for @consentsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can give or withdraw a consent at any time.'**
+  String get consentsHelp;
+
+  /// No description provided for @con_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy notice'**
+  String get con_privacy;
+
+  /// No description provided for @con_privacy_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Your acceptance of how your data is used.'**
+  String get con_privacy_help;
+
+  /// No description provided for @con_storage.
+  ///
+  /// In en, this message translates to:
+  /// **'Storing my details'**
+  String get con_storage;
+
+  /// No description provided for @con_storage_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Keep my details to prepare the kundli and show it again.'**
+  String get con_storage_help;
+
+  /// No description provided for @con_improve.
+  ///
+  /// In en, this message translates to:
+  /// **'Improving the service'**
+  String get con_improve;
+
+  /// No description provided for @con_improve_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Use my anonymised data to improve the service.'**
+  String get con_improve_help;
+
+  /// No description provided for @con_marketing.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers and news'**
+  String get con_marketing;
+
+  /// No description provided for @con_marketing_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Send me messages about new features and offers.'**
+  String get con_marketing_help;
+
+  /// No description provided for @privacyCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy centre'**
+  String get privacyCentre;
+
+  /// No description provided for @exportData.
+  ///
+  /// In en, this message translates to:
+  /// **'A copy of my data'**
+  String get exportData;
+
+  /// No description provided for @exportHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data and reports in one zip file.'**
+  String get exportHelp;
+
+  /// No description provided for @exportAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Request a copy'**
+  String get exportAsk;
+
+  /// No description provided for @exportPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy is being prepared. Check again in a little while.'**
+  String get exportPreparing;
+
+  /// No description provided for @exportFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The copy could not be made. Please request it again.'**
+  String get exportFailed;
+
+  /// No description provided for @exportDownload.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and download'**
+  String get exportDownload;
+
+  /// No description provided for @deleteAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete my account'**
+  String get deleteAccount;
+
+  /// No description provided for @deleteAccountHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your account and all data are removed for good after a few days\' waiting period. You can cancel during that time.'**
+  String get deleteAccountHelp;
+
+  /// No description provided for @deleteAccountAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask for your account to be deleted?'**
+  String get deleteAccountAsk;
+
+  /// No description provided for @cancelDeletion.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel deletion'**
+  String get cancelDeletion;
+
+  /// No description provided for @deletionCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Account deletion cancelled.'**
+  String get deletionCancelled;
+
+  /// No description provided for @inbox.
+  ///
+  /// In en, this message translates to:
+  /// **'Inbox'**
+  String get inbox;
+
+  /// No description provided for @emptyInbox.
+  ///
+  /// In en, this message translates to:
+  /// **'No messages yet.'**
+  String get emptyInbox;
+
+  /// No description provided for @loadMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Show more'**
+  String get loadMore;
+
+  /// No description provided for @unread.
+  ///
+  /// In en, this message translates to:
+  /// **'Unread'**
+  String get unread;
+
+  /// No description provided for @otherMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'A notice for you.'**
+  String get otherMessage;
+
+  /// No description provided for @notificationSettings.
+  ///
+  /// In en, this message translates to:
+  /// **'Notification settings'**
+  String get notificationSettings;
+
+  /// No description provided for @nc_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account and security (always on)'**
+  String get nc_account;
+
+  /// No description provided for @nc_reports.
+  ///
+  /// In en, this message translates to:
+  /// **'Reports'**
+  String get nc_reports;
+
+  /// No description provided for @nc_horoscope.
+  ///
+  /// In en, this message translates to:
+  /// **'Horoscope'**
+  String get nc_horoscope;
+
+  /// No description provided for @nc_alerts.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet alerts'**
+  String get nc_alerts;
+
+  /// No description provided for @nc_consultations.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultations'**
+  String get nc_consultations;
+
+  /// No description provided for @nc_offers.
+  ///
+  /// In en, this message translates to:
+  /// **'Offers'**
+  String get nc_offers;
+
+  /// No description provided for @quietHours.
+  ///
+  /// In en, this message translates to:
+  /// **'Quiet hours'**
+  String get quietHours;
+
+  /// No description provided for @quietHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'No phone notifications during these hours.'**
+  String get quietHelp;
+
+  /// No description provided for @quietFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {time}'**
+  String quietFrom(String time);
+
+  /// No description provided for @quietTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To {time}'**
+  String quietTo(String time);
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

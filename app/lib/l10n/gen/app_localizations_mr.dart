@@ -643,7 +643,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String privacyBody(String email) {
-    return 'आम्ही नाव, जन्म तपशील, कामाची माहिती, प्रश्न आणि अहवाल साठवतो. हे फक्त कुंडली तयार करण्यासाठी आणि पुन्हा दाखवण्यासाठी आहे. जन्म तपशील आणि प्रश्न कूटबद्ध ठेवले जातात. पाहुण्यांची माहिती ७ दिवसांनी काढली जाते. खात्याची माहिती तुम्ही काढेपर्यंत राहते. विश्लेषण लिहिणाऱ्या AI सेवेला फक्त पहिले नाव आणि गणना केलेली माहिती पाठवली जाते. ईमेल किंवा फोन पाठवला जात नाही. सेटिंग्जमधील \'माझी माहिती काढून टाका\' हे बटण सर्व काही लगेच काढते. बॅकअप प्रती १४ दिवसांत संपतात. संपर्क: $email';
+    return 'आम्ही नाव, जन्म तपशील, कामाची माहिती, प्रश्न आणि अहवाल साठवतो. हे फक्त कुंडली तयार करण्यासाठी आणि पुन्हा दाखवण्यासाठी आहे. जन्म तपशील आणि प्रश्न कूटबद्ध ठेवले जातात. पाहुण्यांची माहिती ७ दिवसांनी काढली जाते. खात्याची माहिती तुम्ही काढेपर्यंत राहते. विश्लेषण लिहिणाऱ्या AI सेवेला फक्त पहिले नाव आणि गणना केलेली माहिती पाठवली जाते. ईमेल किंवा फोन पाठवला जात नाही. सेटिंग्जमधील गोपनीयता केंद्रातून सर्व माहिती काढता येते: पाहुण्याची माहिती लगेच, तर साइन इन केलेले खाते काही दिवसांच्या मुदतीनंतर. त्या मुदतीत तुम्ही रद्द करू शकता. बॅकअप प्रती १४ दिवसांत संपतात. संपर्क: $email';
   }
 
   @override
@@ -813,4 +813,264 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get chooseTopic => 'तुमचा प्रश्न कशाबद्दल आहे?';
+
+  @override
+  String get featureOff => 'ही सुविधा सध्या बंद आहे.';
+
+  @override
+  String get needPermission => 'दुसऱ्या व्यक्तीचे तपशील ठेवण्यासाठी त्यांची परवानगी असल्याचे निवडा.';
+
+  @override
+  String get badIdToken => 'साइन इन पडताळता आले नाही. कृपया पुन्हा प्रयत्न करा.';
+
+  @override
+  String get recentSignInNeeded => 'सुरक्षिततेसाठी पुन्हा एकदा साइन इन करा.';
+
+  @override
+  String get identityInUse => 'हे आधीच दुसऱ्या खात्याला जोडलेले आहे.';
+
+  @override
+  String get identityAlreadySet => 'या खात्यात असा तपशील आधीच जोडलेला आहे.';
+
+  @override
+  String get signInFirst => 'आधी साइन इन करा.';
+
+  @override
+  String get forbidden => 'हे करण्याची तुम्हाला परवानगी नाही.';
+
+  @override
+  String get exportReady => 'तुमच्या माहितीची प्रत तयार आहे.';
+
+  @override
+  String deletionScheduled(String date) {
+    return 'तुमचे खाते $date रोजी हटवले जाईल. त्याआधी तुम्ही रद्द करू शकता.';
+  }
+
+  @override
+  String get signInTitle => 'साइन इन';
+
+  @override
+  String get signInWithPhone => 'मोबाईल नंबरने साइन इन करा';
+
+  @override
+  String get addPhone => 'मोबाईल नंबर जोडा';
+
+  @override
+  String get phoneNumber => 'मोबाईल नंबर, +91 सह';
+
+  @override
+  String get badPhone => 'देश कोडसह योग्य मोबाईल नंबर लिहा.';
+
+  @override
+  String get badEmail => 'योग्य ईमेल पत्ता लिहा.';
+
+  @override
+  String get signOut => 'साइन आउट';
+
+  @override
+  String signedInAs(String who) {
+    return '$who म्हणून साइन इन केले आहे.';
+  }
+
+  @override
+  String get acceptNotice => 'माझे वय १८ किंवा अधिक आहे आणि मी गोपनीयता सूचना वाचून मान्य केली आहे.';
+
+  @override
+  String get needAccept => 'पुढे जाण्यासाठी ही चौकट निवडा.';
+
+  @override
+  String get profiles => 'प्रोफाइल';
+
+  @override
+  String get profilesHelp => 'कुटुंबीय आणि मित्रांचे जन्म तपशील येथे ठेवा.';
+
+  @override
+  String get noProfiles => 'अजून एकही प्रोफाइल नाही.';
+
+  @override
+  String get addProfile => 'प्रोफाइल जोडा';
+
+  @override
+  String get editProfile => 'प्रोफाइल बदला';
+
+  @override
+  String get save => 'जतन करा';
+
+  @override
+  String get saved => 'जतन झाले.';
+
+  @override
+  String get relation => 'तुमच्याशी नाते';
+
+  @override
+  String get rel_self => 'मी स्वतः';
+
+  @override
+  String get rel_spouse => 'पती / पत्नी';
+
+  @override
+  String get rel_child => 'मुलगा / मुलगी';
+
+  @override
+  String get rel_parent => 'आई / वडील';
+
+  @override
+  String get rel_sibling => 'भाऊ / बहीण';
+
+  @override
+  String get rel_relative => 'नातेवाईक';
+
+  @override
+  String get rel_friend => 'मित्र / मैत्रीण';
+
+  @override
+  String get rel_other => 'इतर';
+
+  @override
+  String get permission => 'या व्यक्तीचे तपशील येथे ठेवण्यास त्यांनी परवानगी दिली आहे.';
+
+  @override
+  String get dailyHoroscope => 'या व्यक्तीचे रोजचे राशिभविष्य हवे';
+
+  @override
+  String get horoscopeFor => 'माझे रोजचे राशिभविष्य कोणासाठी';
+
+  @override
+  String get nobody => 'निवडलेले नाही';
+
+  @override
+  String get history => 'आधीचे बदल';
+
+  @override
+  String get noHistory => 'जन्म तपशीलात अजून बदल केलेला नाही.';
+
+  @override
+  String changedOn(String date) {
+    return 'बदलल्याची तारीख: $date';
+  }
+
+  @override
+  String get deleteProfile => 'प्रोफाइल हटवा';
+
+  @override
+  String get deleteProfileAsk => 'ही प्रोफाइल आणि तिचा इतिहास हटवायचा?';
+
+  @override
+  String get consents => 'संमती';
+
+  @override
+  String get consentsHelp => 'कोणत्याही वेळी संमती देऊ किंवा मागे घेऊ शकता.';
+
+  @override
+  String get con_privacy => 'गोपनीयता सूचना';
+
+  @override
+  String get con_privacy_help => 'तुमची माहिती कशी वापरली जाते हे मान्य करणे.';
+
+  @override
+  String get con_storage => 'माहिती साठवणे';
+
+  @override
+  String get con_storage_help => 'कुंडली तयार करून पुन्हा दाखवण्यासाठी तपशील साठवणे.';
+
+  @override
+  String get con_improve => 'सेवा सुधारण्यासाठी वापर';
+
+  @override
+  String get con_improve_help => 'ओळख काढून टाकलेली माहिती सेवा सुधारण्यासाठी वापरणे.';
+
+  @override
+  String get con_marketing => 'ऑफर आणि बातम्या';
+
+  @override
+  String get con_marketing_help => 'नवीन सुविधा आणि ऑफरबद्दल संदेश पाठवणे.';
+
+  @override
+  String get privacyCentre => 'गोपनीयता केंद्र';
+
+  @override
+  String get exportData => 'माझ्या माहितीची प्रत';
+
+  @override
+  String get exportHelp => 'तुमची माहिती आणि अहवाल एका झिप फाईलमध्ये मिळतील.';
+
+  @override
+  String get exportAsk => 'प्रत मागवा';
+
+  @override
+  String get exportPreparing => 'प्रत तयार होत आहे. थोड्या वेळाने तपासा.';
+
+  @override
+  String get exportFailed => 'प्रत तयार होऊ शकली नाही. पुन्हा मागवा.';
+
+  @override
+  String get exportDownload => 'तपासा आणि डाउनलोड करा';
+
+  @override
+  String get deleteAccount => 'माझे खाते हटवा';
+
+  @override
+  String get deleteAccountHelp =>
+      'काही दिवसांच्या मुदतीनंतर खाते आणि सर्व माहिती कायमची हटवली जाते. त्या मुदतीत तुम्ही रद्द करू शकता.';
+
+  @override
+  String get deleteAccountAsk => 'खाते हटवण्याची विनंती करायची?';
+
+  @override
+  String get cancelDeletion => 'हटवणे रद्द करा';
+
+  @override
+  String get deletionCancelled => 'खाते हटवणे रद्द केले.';
+
+  @override
+  String get inbox => 'संदेश';
+
+  @override
+  String get emptyInbox => 'अजून कोणताही संदेश नाही.';
+
+  @override
+  String get loadMore => 'आणखी दाखवा';
+
+  @override
+  String get unread => 'न वाचलेला';
+
+  @override
+  String get otherMessage => 'तुमच्यासाठी एक सूचना.';
+
+  @override
+  String get notificationSettings => 'सूचना सेटिंग्ज';
+
+  @override
+  String get nc_account => 'खाते आणि सुरक्षा (नेहमी चालू)';
+
+  @override
+  String get nc_reports => 'अहवाल';
+
+  @override
+  String get nc_horoscope => 'राशिभविष्य';
+
+  @override
+  String get nc_alerts => 'ग्रहस्थिती सूचना';
+
+  @override
+  String get nc_consultations => 'सल्ला सत्रे';
+
+  @override
+  String get nc_offers => 'ऑफर';
+
+  @override
+  String get quietHours => 'शांत वेळ';
+
+  @override
+  String get quietHelp => 'या वेळेत फोनवर सूचना येणार नाहीत.';
+
+  @override
+  String quietFrom(String time) {
+    return 'पासून: $time';
+  }
+
+  @override
+  String quietTo(String time) {
+    return 'पर्यंत: $time';
+  }
 }

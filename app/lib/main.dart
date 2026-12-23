@@ -6,9 +6,12 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'generated/identity.g.dart';
 import 'l10n/gen/app_localizations.dart';
+import 'screens/account.dart';
 import 'screens/form.dart';
 import 'screens/home.dart';
+import 'screens/inbox.dart';
 import 'screens/pages.dart';
+import 'screens/profiles.dart';
 import 'screens/progress.dart';
 import 'screens/result.dart';
 import 'state.dart';
@@ -60,6 +63,16 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(path: '/panchang', pageBuilder: (c, s) => _page(c, s, const PanchangScreen())),
     GoRoute(path: '/settings', pageBuilder: (c, s) => _page(c, s, const SettingsScreen())),
     GoRoute(path: '/admin', pageBuilder: (c, s) => _page(c, s, const AdminScreen())),
+    GoRoute(path: '/signin', pageBuilder: (c, s) => _page(c, s, const SignInScreen())),
+    GoRoute(path: '/privacy-centre', pageBuilder: (c, s) => _page(c, s, const PrivacyCentreScreen())),
+    GoRoute(path: '/consents', pageBuilder: (c, s) => _page(c, s, const ConsentsScreen())),
+    GoRoute(path: '/profiles', pageBuilder: (c, s) => _page(c, s, const ProfilesScreen())),
+    GoRoute(
+      path: '/profiles/:id',
+      pageBuilder: (c, s) => _page(c, s, ProfileEditorScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/inbox', pageBuilder: (c, s) => _page(c, s, const InboxScreen())),
+    GoRoute(path: '/notification-settings', pageBuilder: (c, s) => _page(c, s, const NotificationSettingsScreen())),
     GoRoute(path: '/privacy', pageBuilder: (c, s) => _page(c, s, const PrivacyScreen())),
   ],
 );

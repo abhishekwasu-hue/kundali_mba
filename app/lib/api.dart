@@ -1,10 +1,14 @@
 import 'dart:convert';
+import 'dart:typed_data';
 
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Same origin on the web; the Android build passes --dart-define=API_BASE=https://domain/api/v1.
 const apiBase = String.fromEnvironment('API_BASE', defaultValue: '/api/v1');
+
+/// Version of the consent texts shown in the app.
+const consentVersion = '2026-12';
 
 class ApiException implements Exception {
   ApiException(this.code, [this.status = 0]);
@@ -37,6 +41,19 @@ class Api {
     Object? body,
     Map<String, String>? query,
     bool auth = false,
+  }) async => _decode(await _raw(method, path, body: body, query: query, auth: auth));
+
+  Map<String, dynamic> _decode(http.Response response) {
+    final text = utf8.decode(response.bodyBytes);
+    return text.isEmpty ? {} : jsonDecode(text) as Map<String, dynamic>;
+  }
+
+  Future<http.Response> _raw(
+    String method,
+    String path, {
+    Object? body,
+    Map<String, String>? query,
+    bool auth = false,
     bool retried = false,
   }) async {
     if (auth && token == null) await _guest();
@@ -55,17 +72,16 @@ class Api {
     if (response.statusCode == 401 && auth && !retried) {
       await prefs.remove('token');
       await prefs.remove('signedIn');
-      return _send(method, path, body: body, query: query, auth: auth, retried: true);
+      return _raw(method, path, body: body, query: query, auth: auth, retried: true);
     }
-    final text = utf8.decode(response.bodyBytes);
     if (response.statusCode >= 400) {
       Object? detail;
       try {
-        detail = (jsonDecode(text) as Map)['detail'];
+        detail = (jsonDecode(utf8.decode(response.bodyBytes)) as Map)['detail'];
       } catch (_) {}
       throw ApiException(detail is String ? detail : 'somethingWrong', response.statusCode);
     }
-    return text.isEmpty ? {} : jsonDecode(text) as Map<String, dynamic>;
+    return response;
   }
 
   Future<void> _guest() async {
@@ -142,13 +158,33 @@ class Api {
   /// One profile per name in the account; saving the same name again replaces it.
   Future<void> saveProfile(Map<String, dynamic> profile) async {
     final same = (await profiles()).where((p) => p['name'] == profile['name']).firstOrNull;
-    await _send(
-      same == null ? 'POST' : 'PUT',
-      same == null ? '/profiles' : '/profiles/${same['id']}',
+    await writeProfile(same?['id'] as String?, {
+      // a replace must not undo what was chosen in the profile editor
+      if (same != null) ...{
+        'relation': same['relation'] ?? 'self',
+        'permission_confirmed': same['permission_confirmed'] ?? false,
+        'daily_horoscope': same['daily_horoscope'] ?? false,
+      },
+      ...profile,
+    });
+  }
+
+  Future<String> writeProfile(String? id, Map<String, dynamic> profile) async {
+    final reply = await _send(
+      id == null ? 'POST' : 'PUT',
+      id == null ? '/profiles' : '/profiles/$id',
       body: profile,
       auth: true,
     );
+    return reply['id'] as String;
   }
+
+  Future<void> deleteProfile(String id) => _send('DELETE', '/profiles/$id', auth: true);
+
+  Future<List<Map<String, dynamic>>> profileHistory(String id) async => _items('/profiles/$id/history');
+
+  Future<List<Map<String, dynamic>>> _items(String path) async =>
+      ((await _send('GET', path, auth: true))['items'] as List).cast<Map<String, dynamic>>();
 
   /// The server fills in the owner's contact address.
   Future<String> privacyText(String lang) async =>
@@ -156,19 +192,91 @@ class Api {
 
   Future<void> requestCode(String email) => _send('POST', '/auth/otp/request', body: {'email': email});
 
-  Future<void> verifyCode(String email, String code) async {
-    final reply = await _send('POST', '/auth/otp/verify', body: {'email': email, 'code': code});
+  Future<void> _signedInWith(String path, Map<String, dynamic> body) async {
+    // the current token (a guest's, or the account to link to) goes along, so the server can join them
+    final reply = await _send('POST', path, body: body);
     await prefs.setString('token', reply['token'] as String);
     await prefs.setBool('signedIn', true);
   }
 
-  /// Removes everything on the server and on this device (language and theme stay).
-  Future<void> deleteMyData() async {
-    if (token != null) await _send('DELETE', '/me/data', auth: true);
-    for (final key in prefs.getKeys().toList()) {
-      if (key.startsWith('doc_') || const ['token', 'signedIn', 'draft', 'people'].contains(key)) {
-        await prefs.remove(key);
-      }
+  Future<void> verifyCode(String email, String code) =>
+      _signedInWith('/auth/otp/verify', {'email': email, 'code': code});
+
+  Future<void> requestPhoneCode(String phone) => _send('POST', '/auth/phone/request', body: {'phone': phone});
+
+  Future<void> verifyPhone(String phone, String code, {bool link = false}) =>
+      _signedInWith('/auth/phone/verify', {'phone': phone, 'code': code, 'link': link});
+
+  Future<void> signOut() async {
+    try {
+      if (token != null) await _send('POST', '/auth/logout', auth: true);
+    } finally {
+      await _forget(const ['token', 'signedIn', 'exportId']);
+      await clearDevice();
     }
+  }
+
+  Future<Map<String, dynamic>> me() => _send('GET', '/me', auth: true);
+
+  Future<void> patchMe(Map<String, dynamic> changes) => _send('PATCH', '/me', body: changes, auth: true);
+
+  Future<List<Map<String, dynamic>>> consents() => _items('/me/consents');
+
+  Future<void> giveConsent(String purpose) =>
+      _send('POST', '/me/consents', body: {'purpose': purpose, 'version': consentVersion}, auth: true);
+
+  Future<void> withdrawConsent(String purpose) => _send('DELETE', '/me/consents/$purpose', auth: true);
+
+  Future<void> requestExport() async {
+    final reply = await _send('POST', '/me/export', auth: true);
+    await prefs.setString('exportId', reply['id'] as String);
+  }
+
+  String? get exportId => prefs.getString('exportId');
+
+  /// The zip once it is ready; otherwise the job's status.
+  Future<({Uint8List? zip, String status})> export(String id) async {
+    final response = await _raw('GET', '/me/export/$id', auth: true);
+    if ((response.headers['content-type'] ?? '').startsWith('application/zip')) {
+      return (zip: response.bodyBytes, status: 'ready');
+    }
+    return (zip: null, status: _decode(response)['status'] as String);
+  }
+
+  /// Starts the cooling-off. The server keeps everything until then, so the copies on this device can go now.
+  Future<void> requestDeletion() async {
+    await _send('POST', '/me/delete', auth: true);
+    await clearDevice();
+  }
+
+  Future<void> cancelDeletion() => _send('DELETE', '/me/delete', auth: true);
+
+  Future<Map<String, dynamic>> notifications(String? cursor) =>
+      _send('GET', '/notifications', query: cursor == null ? null : {'cursor': cursor}, auth: true);
+
+  Future<void> markRead(String id) => _send('POST', '/notifications/$id/read', auth: true);
+
+  Future<Map<String, dynamic>> notificationSettings() => _send('GET', '/me/notification-settings', auth: true);
+
+  Future<void> saveNotificationSettings(Map<String, dynamic> settings) =>
+      _send('PUT', '/me/notification-settings', body: settings, auth: true);
+
+  Future<void> _forget(List<String> keys) async {
+    for (final key in keys) {
+      await prefs.remove(key);
+    }
+  }
+
+  /// Personal copies kept on this device (the sign-in, language and theme stay).
+  Future<void> clearDevice() => _forget([
+    for (final key in prefs.getKeys())
+      if (key.startsWith('doc_') || key == 'draft' || key == 'people') key,
+  ]);
+
+  /// A guest has no account to keep: the server deletes at once.
+  Future<void> deleteGuestData() async {
+    if (token != null) await _send('DELETE', '/me/data', auth: true);
+    await _forget(const ['token', 'exportId']);
+    await clearDevice();
   }
 }
