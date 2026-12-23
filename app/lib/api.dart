@@ -74,6 +74,8 @@ class Api {
       if (token == sent) await _forget(const ['token', 'signedIn']);
       return _raw(method, path, body: body, query: query, key: key, auth: auth, retried: true);
     }
+    // the request timed out on the way: the same as a lost connection, so it may be sent again as it was
+    if (response.statusCode == 408) throw ApiException('offline', 408);
     if (response.statusCode >= 400) {
       Object? detail;
       try {

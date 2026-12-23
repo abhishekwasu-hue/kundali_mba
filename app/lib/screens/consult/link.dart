@@ -59,6 +59,9 @@ class ChatLink extends ChangeNotifier {
   /// The server warns only once, when the balance turns low; a device that connects later works it out itself, with
   /// the server's default margin.
   static const lowMargin = 120;
+
+  /// The server drops a side it has not heard from for a while.
+  static const pingEvery = Duration(seconds: 9);
   int? get lowFor {
     if (lowSeconds != null) return lowSeconds;
     final available = availablePaise, rate = view?['rate_paise'] as int? ?? 0;
@@ -91,7 +94,7 @@ class ChatLink extends ChangeNotifier {
     await refresh();
     if (_closed || view == null || !open) return;
     _connect();
-    _ping = Timer.periodic(const Duration(seconds: 15), (_) => _write({'type': 'ping'}));
+    _ping = Timer.periodic(pingEvery, (_) => _write({'type': 'ping'}));
     _second = Timer.periodic(const Duration(seconds: 1), (_) {
       if (state == 'active') notifyListeners();
     });
@@ -158,9 +161,17 @@ class ChatLink extends ChangeNotifier {
     connected = false;
     typing = false;
     notifyListeners();
-    // refused sign-in or not a participant: trying again would not help
-    if (const [4401, 4403, 4404].contains(socket.closeCode) || !open) return;
-    final wait = [1, 2, 4, 8][_attempt < 3 ? _attempt : 3];
+    final code = socket.closeCode;
+    // 4401 sign-in refused, 4403/4404 not a participant: trying again would not help
+    if (code == 4401) failure = 'signInFirst';
+    if (const [4401, 4403, 4404].contains(code) || !open) {
+      notifyListeners();
+      return;
+    }
+    // 4429: too much was sent; wait well before coming back. Anything else (a 408 at the handshake too) backs off.
+    if (code == 4429) failure = 'rateLimited';
+    final wait = code == 4429 ? 30 : [1, 2, 4, 8][_attempt < 3 ? _attempt : 3];
+    notifyListeners();
     _attempt++;
     _retry = Timer(Duration(seconds: wait), () async {
       await refresh();

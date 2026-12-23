@@ -66,6 +66,26 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
     if (await confirm(context, l.endSession, l.endSessionAsk, l.endSession)) await _act('end');
   }
 
+  /// Both sides may report or block while the chat runs; a block ends the session.
+  Future<void> _report() async {
+    final l = context.l;
+    final reason = await askReason(context, l.reportSession);
+    if (reason == null) return;
+    await run(
+      () => ref.read(apiProvider).write('/sessions/${widget.id}/report', {'reason': reason}),
+      done: l.reportSent,
+    );
+  }
+
+  Future<void> _block() async {
+    final l = context.l;
+    if (!await confirm(context, l.blockPerson, l.blockAsk, l.blockPerson)) return;
+    await run(() async {
+      await ref.read(apiProvider).write('/blocks', {'session_id': widget.id});
+      await _link.refresh();
+    }, done: l.blocked);
+  }
+
   void _send() {
     final text = _input.text.trim();
     if (text.isEmpty) return;
@@ -233,6 +253,14 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
                 figure(l.runningCost, money(_link.costPaise, lang)),
                 if (user && available != null) figure(l.balanceLeft, money(available, lang)),
                 OutlinedButton(onPressed: busy ? null : _end, child: Text(l.endSession)),
+                PopupMenuButton<VoidCallback>(
+                  tooltip: '${l.reportSession} / ${l.blockPerson}',
+                  onSelected: (action) => action(),
+                  itemBuilder: (_) => [
+                    PopupMenuItem(value: _report, child: Text(l.reportSession)),
+                    PopupMenuItem(value: _block, child: Text(l.blockPerson)),
+                  ],
+                ),
               ],
             ),
           ),

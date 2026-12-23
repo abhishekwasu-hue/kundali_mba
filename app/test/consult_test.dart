@@ -136,7 +136,9 @@ class Server {
       case 'POST /sessions/s1/report':
       case 'POST /sessions/s1/dispute':
       case 'POST /sessions/s1/summary':
+        return _json({'ok': true}, 201);
       case 'POST /blocks':
+        state = 'ended';
         return _json({'ok': true}, 201);
       case 'POST /sessions/s1/end':
         state = 'ended';
@@ -343,6 +345,52 @@ void main() {
     expect(server.calls, contains('POST /sessions/s1/end'));
     expect(find.text('Plan your week.'), findsOneWidget);
     expect(find.text('Namaskar'), findsOneWidget);
+    await close(tester);
+  });
+
+  for (final side in ['user', 'astrologer']) {
+    testWidgets('during the chat the $side can report and block, which ends it', (tester) async {
+      final server = Server()..side = side;
+      await server.open(tester, '/consult/session/s1');
+      server.sockets.single.server({'type': 'state', 'state': 'active', 'billed_seconds': 0, 'cost_paise': 0});
+      await settle(tester);
+      // not through tap(): ensureVisible would also scroll the astrologer's tabs sideways
+      await tester.tap(find.byTooltip('Report / Block'));
+      await settle(tester);
+      await tap(tester, find.text('Report'));
+      await tester.enterText(find.byType(TextField).last, 'Asked for my number');
+      await settle(tester);
+      await tap(tester, find.widgetWithText(FilledButton, 'Send'));
+      expect(server.bodies['POST /sessions/s1/report'], {'reason': 'Asked for my number'});
+      // not through tap(): ensureVisible would also scroll the astrologer's tabs sideways
+      await tester.tap(find.byTooltip('Report / Block'));
+      await settle(tester);
+      await tap(tester, find.text('Block'));
+      await tap(tester, find.widgetWithText(FilledButton, 'Block'));
+      expect(server.bodies['POST /blocks'], {'session_id': 's1'});
+      expect(find.text('Transcript'), findsOneWidget);
+      await close(tester);
+    });
+  }
+
+  testWidgets('pings within 10 s; 4429 waits, 4401 stops', (tester) async {
+    final server = Server();
+    await server.open(tester, '/consult/session/s1');
+    final socket = server.sockets.single;
+    socket.server({'type': 'state', 'state': 'active', 'billed_seconds': 0, 'cost_paise': 0});
+    await tester.pump(const Duration(seconds: 10));
+    expect(socket.sent.map((f) => f['type']), contains('ping'));
+    socket.closeCode = 4429;
+    await socket.frames.close();
+    await tester.pump(const Duration(seconds: 20));
+    expect(server.sockets.length, 1);
+    await tester.pump(const Duration(seconds: 11));
+    await settle(tester);
+    expect(server.sockets.length, 2);
+    server.sockets.last.closeCode = 4401;
+    await server.sockets.last.frames.close();
+    await tester.pump(const Duration(minutes: 1));
+    expect(server.sockets.length, 2);
     await close(tester);
   });
 
