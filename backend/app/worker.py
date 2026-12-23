@@ -4,7 +4,7 @@ import logging
 import threading
 import time
 
-from backend.app import alerts, db, privacy, service
+from backend.app import alerts, db, notify, privacy, service
 from backend.app.config import get_settings
 from backend.app.consult import appointments, billing, calls, earnings, retention
 from backend.app.consult.privacy import delete_blocker
@@ -52,7 +52,8 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                     _step(session, _purge)
                 for job in (_rooms, _bill, appointments.run_due):
                     _step(session, job)
-                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
+                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one,
+                         notify.run_one)  # fmt: skip
                 if any(_step(session, step) for step in steps):
                     continue
         except Exception:

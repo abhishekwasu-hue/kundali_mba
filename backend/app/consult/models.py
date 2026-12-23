@@ -32,6 +32,8 @@ class Astrologer(Base):
     linked_account_id: Mapped[str | None] = mapped_column(String(64), info=PERSONAL)
     kyc_status: Mapped[str] = mapped_column(String(12), default="none", info=PERSONAL)  # none|pending|verified
     online: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
+    # the astrologer's own yes to being named on the public website
+    public_listing: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
     commission_bps: Mapped[int | None] = mapped_column(Integer, info=PERSONAL)
     rating_sum: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     rating_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")

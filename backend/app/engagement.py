@@ -8,7 +8,7 @@ from fastapi import APIRouter, HTTPException, Query
 from sqlalchemy import and_, func, or_, select
 
 from backend.app.config import get_settings
-from backend.app.db import Device, Notification, NotificationSettings, Referral, ReferralCode, now
+from backend.app.db import Device, Notification, NotificationSettings, Referral, ReferralCode, User, now
 from backend.app.deps import DB, Me, write_limit
 from backend.app.flags import feature
 from backend.app.notify import CATEGORIES
@@ -125,6 +125,11 @@ def claim_referral(db: DB, me: Me, body: ReferralClaim):
     row = db.scalars(select(ReferralCode).where(ReferralCode.code == body.code.strip().upper())).first()
     if row is None or row.user_id == me.id:
         raise HTTPException(422, "badReferral")
+    # both accounts are held while they are compared, always in the same order
+    db.execute(select(User.id).where(User.id.in_(sorted((me.id, row.user_id)))).order_by(User.id).with_for_update())
+    back = db.get(Referral, row.user_id)
+    if back is not None and back.referrer_id == me.id:  # two people may not invite each other
+        raise HTTPException(409, "codeNotAllowed")
     if db.get(Referral, me.id) or me.created_at < now() - timedelta(days=CLAIM_DAYS):
         raise HTTPException(409, "codeNotAllowed")
     invited = db.scalar(select(func.count()).select_from(Referral).where(Referral.referrer_id == row.user_id))

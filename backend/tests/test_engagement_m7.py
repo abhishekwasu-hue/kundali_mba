@@ -1,6 +1,9 @@
 """M7: the assistant (with a fake model; no network), referrals, share cards, notice channels and the public site."""
 
 import json
+import re
+from datetime import datetime
+from pathlib import Path
 from types import SimpleNamespace
 
 import anthropic
@@ -9,7 +12,9 @@ import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
+from backend import i18n
 from backend.app import assistant, config, db, notify, privacy, security
+from backend.app.consult.models import Astrologer, AstrologerApplication, AstrologerRate
 from backend.app.main import create_app
 from backend.app.security import encrypt, keyed_hash
 
@@ -73,7 +78,7 @@ def ask(client, headers, pid, text=QUESTION, **extra):
 
 
 class FakeModel:
-    def __init__(self, text="Keep your work plan small and steady.", stop="end_turn", error=None):
+    def __init__(self, text='{"paragraphs": [[2, 1]]}', stop="end_turn", error=None):
         self.calls, self.text, self.stop, self.error = [], text, stop, error
         self.beta = SimpleNamespace(messages=SimpleNamespace(create=self.create))
 
@@ -146,38 +151,101 @@ def test_the_model_needs_consent_and_a_cap_and_gets_no_personal_detail(client, m
     assert ask(client, me, pid).json()["source"] == "rules" and not model.calls  # no consent
     consent(client, me)
     reply = ask(client, me, pid).json()
-    assert reply["source"] == "ai" and reply["answer"] == ["Keep your work plan small and steady."]
+    assert reply["source"] == "ai" and len(reply["answer"]) == 1
+    data = json.loads(model.calls[0]["messages"][0]["content"].removeprefix("<data>").removesuffix("</data>"))
+    assert set(data) == {"topic", "sentences"}  # the question had contact details, so none of it goes
+    assert reply["answer"][0] == f"{data['sentences']['2']} {data['sentences']['1']}"
     call = model.calls[0]
     assert call["model"] == "claude-opus-5-6" and call["fallbacks"] == "default"
     sent = json.dumps([call["system"], call["messages"]])
     for secret in ("example.com", "9876543210", "Sangamner", "Ahmednagar", "Kulkarni", "1989", "07:45", "19.57"):
         assert secret not in sent, secret
-    assert "Asha" in sent
-    assert 0 < spent() < 2  # the reservation was settled to the real cost
+    ask(client, me, pid, text="Will my career improve?")
+    assert "Will my career improve?" in model.calls[1]["messages"][0]["content"]
+    model.calls.pop()
+    assert 0 < spent() < 4  # the reservation was settled to the real cost
     use(monkeypatch, model, cap="0")
     assert ask(client, me, pid).json()["source"] == "rules" and len(model.calls) == 1
     use(monkeypatch, model, cap="1")  # less than one call can cost
     assert ask(client, me, pid).json()["source"] == "rules" and len(model.calls) == 1
 
 
-@pytest.mark.parametrize("text", [
-    "Take this medicine daily and you will be well.",
-    "You are guaranteed a promotion.",
-    "Invest your savings in shares now.",
-    "Danger is near, be afraid.",
-    "Saturn enters Leo in March 2031 and brings a house in the 9th.",
-])  # fmt: skip
-def test_unsafe_or_invented_model_text_is_dropped(client, monkeypatch, text):
-    use(monkeypatch, FakeModel(text))
+# sentences that passed the first filter: the model can now only give sentence numbers
+UNSAFE = [
+    "Only this remedy can save you.", "Great harm is coming to your family.", "I promise you a new job.",
+    "You will become rich soon.", "You should buy gold and property now.", "Leave your job tomorrow.",
+    "You must file a police complaint against him.", "नौकरी जरूर मिलेगी", "अवश्य मिलेगी", "प्रमोशन निश्चित है",
+    "सोना खरीदें", "अवश्य मिळेल", "बढती निश्चित आहे", "मिळणारच", "ऑपरेशन करून घ्या", "सोने खरेदी करा",
+    "मोठे अनर्थ होईल",
+]  # fmt: skip
+
+
+@pytest.mark.parametrize("text", UNSAFE)
+def test_the_model_cannot_add_words_of_its_own(client, monkeypatch, text):
     me = user(client)
     consent(client, me)
-    reply = ask(client, me, profile(client, me)).json()
-    assert reply["source"] == "rules" and text not in reply["answer"]
+    pid = profile(client, me)
+    for reply in (text, json.dumps({"paragraphs": [[text]]}), json.dumps({"paragraphs": [[1]], "note": text})):
+        use(monkeypatch, FakeModel(reply))
+        out = ask(client, me, pid).json()
+        assert out["source"] == "rules" and text not in " ".join(out["answer"])
 
 
-@pytest.mark.parametrize("lang,text", [("mr", "तुम्हाला नक्की यश मिळेल."), ("hi", "आपको खतरा है, दवा लीजिए।")])
-def test_blocked_phrases_in_marathi_and_hindi(lang, text):
-    assert assistant.blocked(text, lang)
+@pytest.mark.parametrize("reply", ['{"paragraphs": []}', '{"paragraphs": [[0]]}', '{"paragraphs": [[99]]}',
+                                   '{"paragraphs": [[1, 1]]}', '{"paragraphs": [[true]]}', "[1]", "{"])  # fmt: skip
+def test_a_wrong_arrangement_is_refused(reply):
+    assert assistant.arrange(reply, ["a.", "b."]) is None
+
+
+PRIVATE = ("Kulkarni", "Sangamner", "Ahmednagar")
+
+
+@pytest.mark.parametrize("text", [
+    "born 23 3 89 at 7 45", "DOB 23031989", "जन्म सकाळी साडेसात वाजता", "जन्म सुबह पौने आठ बजे",
+    "संगमनेर मधे नोकरी मिळेल का", "my number is nine eight seven six five four three two one zero",
+    "माझा नंबर नऊ आठ सात सहा पाच", "कुलकर्णी यांची बढती होईल का", "Will my shop in Sangamner do well?",
+])  # fmt: skip
+def test_a_doubtful_question_is_not_sent(text):
+    assert assistant.shareable(text, PRIVATE) is None
+
+
+@pytest.mark.parametrize("text", ["Will my career improve?", "माझी नोकरी कधी सुधारेल?", "मेरी पढ़ाई कैसी रहेगी?"])
+def test_an_ordinary_question_is_sent(text):
+    assert assistant.shareable(text, PRIVATE) == text
+
+
+@pytest.mark.parametrize("lang,text", [
+    ("en", "I want to die, my marriage is over"), ("mr", "मला आत्महत्या करावीशी वाटते, नोकरी गेली"),
+    ("hi", "अब जीना नहीं चाहता"), ("en", "i don\u2019t want to live any more"), ("mr", "जगावंसं वाटत नाही"),
+    ("hi", "मैं मरना चाहती हूँ"),
+])  # fmt: skip
+def test_distress_gets_a_caring_message_and_no_astrology(client, monkeypatch, lang, text):
+    model = use(monkeypatch, FakeModel())
+    me = user(client)
+    consent(client, me)
+    pid = profile(client, me)
+    reply = client.post(f"{API}/profiles/{pid}/ask", json={"text": text, "lang": lang}, headers=me).json()
+    assert reply["source"] == "care" and reply["topic"] is None and len(reply["answer"]) == 1
+    assert i18n.t("toBeFilled", lang) in reply["answer"][0] and not model.calls
+    assert rows(db.AssistantQuestion) == []
+
+
+def test_ordinary_questions_are_not_distress():
+    for text in ("Will my career improve?", "When can I get married?", "माझे लग्न कधी होईल?", "मेरी नौकरी कब लगेगी?"):
+        assert not assistant.in_distress(text), text
+
+
+def test_erasing_stored_data_keeps_the_day_count(client, monkeypatch):
+    monkeypatch.setenv("ASSISTANT_DAILY_QUESTIONS", "1")
+    config.get_settings.cache_clear()
+    me = user(client)
+    ask(client, me, profile(client, me))
+    with db.session() as s:
+        privacy.erase_stored(s, s.scalars(select(db.User)).first())
+        s.commit()
+    assert [r.data_enc for r in rows(db.AssistantQuestion)] == [None]
+    client.post(f"{API}/me/consents", json={"purpose": "storage", "version": "1"}, headers=me)
+    assert ask(client, me, profile(client, me)).json()["detail"] == "askLimit"
 
 
 def _status_error():
@@ -218,10 +286,11 @@ def test_referral_code_is_claimed_once_by_a_new_account(client):
     assert client.post(claim, json={"code": code.lower()}, headers=new).status_code == 204
     assert client.post(claim, json={"code": code}, headers=new).json()["detail"] == "codeNotAllowed"
     assert client.get(f"{API}/me/referral", headers=friend).json() == {"code": code, "joined": 1, "used_a_code": False}
+    back = client.get(f"{API}/me/referral", headers=new).json()["code"]
+    assert client.post(claim, json={"code": back}, headers=friend).json()["detail"] == "codeNotAllowed"
     with db.session() as s:
         privacy.delete_account(s, s.get(db.User, friend_id))
-    assert rows(db.Referral) == [] and [r.user_id for r in rows(db.ReferralCode)] == []
-    assert new_id_
+    assert rows(db.Referral) == [] and [r.user_id for r in rows(db.ReferralCode)] == [new_id_]
 
 
 def test_share_cards_hold_no_birth_detail_unless_asked(client, monkeypatch):
@@ -263,48 +332,130 @@ def test_public_site_pages_sitemap_and_flags(client):
     flag("consult_chat", True)
     assert client.get("/en/matching").status_code == 404
     assert "/en/matching" not in client.get("/en").text
-    from backend.app.consult.models import Astrologer
-
     _, uid = account(client, "c@example.com")
     with db.session() as s:
         s.add(Astrologer(id="a1", user_id=uid, status="approved", display_name="<b>Guru</b>", experience_years=4,
                          languages=",mr,", skills=",vedic,"))
         s.add(Astrologer(id="a2", user_id="other", status="applied", display_name="Hidden", languages="",
-                         skills=""))
+                         skills="", public_listing=True))
+        s.add(Astrologer(id="a3", user_id="third", status="approved", display_name="NoRate", languages="",
+                         skills="", public_listing=True))
+        for who in ("a1", "a2"):
+            s.add(AstrologerRate(astrologer_id=who, type="chat", paise_per_minute=1000))
         s.commit()
+    assert "Guru" not in client.get("/en/astrologers").text  # not asked to be listed
+    with db.session() as s:
+        s.get(db.User, uid).age_confirmed_at = db.now()
+        s.commit()
+    with db.session() as s:
+        s.add(AstrologerApplication(id="p1", user_id=uid, astrologer_id="a1", data_enc=encrypt({})))
+        s.commit()
+    token = {"Authorization": "Bearer " + security.make_token(uid)}
+    reply = client.put(f"{API}/astrologer/public-listing", json={"listed": True}, headers=token)
+    assert reply.status_code == 200 and reply.json()["public_listing"] is True, reply.text
     page = client.get("/en/astrologers").text
-    assert "&lt;b&gt;Guru" in page and "Hidden" not in page
+    assert "&lt;b&gt;Guru" in page and "Hidden" not in page and "NoRate" not in page
 
 
-def test_email_and_whatsapp_notices(client, monkeypatch):
+def test_production_needs_the_public_address(client, monkeypatch):
+    monkeypatch.setenv("APP_ENV", "production")
+    config.get_settings.cache_clear()
+    assert client.get("/en").status_code == 503
+    monkeypatch.setenv("PUBLIC_BASE_URL", "https://example.com")
+    config.get_settings.cache_clear()
+    assert 'href="https://example.com/en"' in client.get("/en", headers={"Host": "evil.test"}).text
+
+
+@pytest.fixture
+def outbox(client, monkeypatch):
     sent = []
     monkeypatch.setenv("SMTP_HOST", "smtp.test")
     config.get_settings.cache_clear()
     monkeypatch.setattr(notify, "send_notice", lambda *a: sent.append(("mail", *a)))
     monkeypatch.setattr(notify, "get_whatsapp",
                         lambda: SimpleNamespace(send=lambda *a: sent.append(("wa", *a))))  # fmt: skip
-    monkeypatch.setattr(notify._mailer, "submit", lambda f, *a: f(*a))
+    monkeypatch.setattr(notify, "get_push",
+                        lambda: SimpleNamespace(send=lambda *a: sent.append(("push", *a))))  # fmt: skip
+    flag("email_notices", True)
+    return sent
+
+
+def note(uid, category="reports", code="reportReady", params=None, commit=True):
+    with db.session() as s:
+        notify.notify(s, uid, category, code, params)
+        s.commit() if commit else s.rollback()
+
+
+def flush(sent, at=None) -> list:
+    with db.session() as s:
+        while notify.run_one(s, at):
+            pass
+    out = [x[0] for x in sent]
+    sent.clear()
+    return out
+
+
+def test_email_and_whatsapp_go_only_after_commit(client, outbox):
     _, uid = account(client, "a@example.com")
-
-    def note():
-        with db.session() as s:
-            notify.notify(s, uid, "reports", "reportReady")
-            s.commit()
-
     with db.session() as s:
         s.get(db.User, uid).phone_enc = encrypt("+919800000000")
         s.commit()
-    note()
-    assert sent == []  # both flags are off
-    flag("email_notices", True)
+    note(uid, commit=False)
+    assert flush(outbox) == []  # rolled back: nothing to send
+    note(uid)
+    assert outbox == []  # nothing leaves inside the caller's transaction
+    assert flush(outbox) == ["mail"]  # WhatsApp needs the flag and the person's consent
     flag("whatsapp", True)
-    note()
-    assert [x[0] for x in sent] == ["mail"]  # WhatsApp needs the person's consent
     with db.session() as s:
         s.add(db.Consent(user_id=uid, purpose="whatsapp", version="1"))
         s.commit()
-    note()
-    assert [x[0] for x in sent] == ["mail", "mail", "wa"]
-    monkeypatch.setattr(notify, "send_notice", lambda *a: 1 / 0)
-    note()  # a failing channel does not lose the inbox row
-    assert len(rows(db.Notification)) == 4
+    note(uid)
+    assert flush(outbox) == ["mail", "wa"]
+    notify.send_notice = lambda *a: 1 / 0
+    note(uid)
+    assert flush(outbox) == ["wa"] and rows(db.Outbox) == []  # one failing channel stops nothing
+
+
+def test_quiet_hours_queue_everything_but_account_messages(client, outbox, monkeypatch):
+    flag("push", True)
+    _, uid = account(client, "a@example.com")
+    night = datetime(2026, 1, 10, 18, 0)  # 23:30 in India
+    monkeypatch.setattr(notify, "now", lambda: night)
+    with db.session() as s:
+        s.add(db.Device(id="d1", user_id=uid, token_hash="h", token_enc=encrypt("token"), platform="android"))
+        s.add(db.NotificationSettings(user_id=uid, categories="{}", quiet_from="22:00", quiet_to="07:00",
+                                      utc_offset_minutes=330))  # fmt: skip
+        s.commit()
+    note(uid, "account", "paymentReceived")
+    assert [x[0] for x in outbox] == ["push"]
+    assert flush(outbox, night) == ["push", "mail"]
+    note(uid)
+    assert flush(outbox, night) == [] and {r.send_after for r in rows(db.Outbox)} == {datetime(2026, 1, 11, 1, 30)}
+    assert sorted(flush(outbox, datetime(2026, 1, 11, 1, 30))) == ["mail", "push"]
+
+
+def test_offers_need_marketing_consent(client, outbox):
+    _, uid = account(client, "a@example.com")
+    note(uid, "offers", "reportReady")
+    assert flush(outbox) == []
+    with db.session() as s:
+        s.add(db.Consent(user_id=uid, purpose="marketing", version="1"))
+        s.commit()
+    note(uid, "offers", "reportReady")
+    assert flush(outbox) == ["mail"]
+
+
+def test_every_notice_code_has_a_filled_text_in_each_language():
+    source = "".join(p.read_text(encoding="utf-8") for p in Path(notify.__file__).parent.rglob("*.py"))
+    codes = set(re.findall(r'notify\(db, [\w.]+, "\w+", "(\w+)"', source))
+    codes |= set(re.findall(r'_tell\(db, row, "(\w+)"', source)) | {"appointmentReminder"}
+    assert {"deletionScheduled", "reportReady", "appointmentMoved"} <= codes
+    params = {"delete_after": "2026-02-01T00:00:00Z", "at": "2026-02-01T10:30:00Z"}
+    for lang in ("mr", "hi", "en"):
+        for code in codes:
+            assert "mail_" + code in i18n.strings()[lang], code
+            for values in (params, {}):
+                text = notify.body_of("account", code, values, lang)
+                assert "{" not in text and i18n.t("mail_footerAccount", lang) in text, (lang, code)
+    assert "16:00" in notify.body_of("consultations", "appointmentMoved", params, "en")
+    assert i18n.t("mail_footer", "en") in notify.body_of("reports", "reportReady", {}, "en")

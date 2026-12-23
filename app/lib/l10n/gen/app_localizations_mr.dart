@@ -2668,14 +2668,14 @@ class AppLocalizationsMr extends AppLocalizations {
   String get askChoose => 'तुमचा प्रश्न कोणत्या विषयाचा आहे?';
 
   @override
-  String get askAiConsent => 'उत्तर सोप्या भाषेत लिहिण्यासाठी AI वापरा';
+  String get askAiConsent => 'उत्तराची मांडणी करण्यासाठी AI वापरा';
 
   @override
   String get askAiConsentHelp =>
-      'तुमचे पहिले नाव, प्रश्न आणि कुंडलीचे निष्कर्ष AI सेवेकडे (Anthropic) पाठवले जातील. फोन, ईमेल आणि जन्मतपशील पाठवले जात नाहीत.';
+      'कुंडलीचे निष्कर्ष आणि तुम्ही लिहिलेले शब्द AI सेवेकडे (Anthropic) पाठवले जाऊ शकतात. जन्म किंवा संपर्क तपशील दिसल्यास तुमचे शब्द पाठवत नाही, पण ही ओळख पूर्ण अचूक नसते; म्हणून प्रश्नात वैयक्तिक तपशील लिहू नका.';
 
   @override
-  String get askByAi => 'AI ने शब्दांत मांडलेले';
+  String get askByAi => 'AI ने मांडणी केलेले';
 
   @override
   String get askByRules => 'कुंडलीच्या नियमांवरून';
@@ -2687,19 +2687,16 @@ class AppLocalizationsMr extends AppLocalizations {
   String get askClear => 'जुने प्रश्न काढून टाका';
 
   @override
-  String get con_ai_assistant => 'AI कडून उत्तर';
+  String get con_ai_assistant => 'AI कडून उत्तराची मांडणी';
 
   @override
-  String get con_ai_assistant_help => 'पहिले नाव, प्रश्न आणि कुंडलीचे निष्कर्ष AI सेवेकडे पाठवणे.';
+  String get con_ai_assistant_help => 'कुंडलीचे निष्कर्ष आणि तुम्ही लिहिलेले शब्द AI सेवेकडे पाठवणे.';
 
   @override
   String get con_whatsapp => 'WhatsApp वर सूचना';
 
   @override
   String get con_whatsapp_help => 'तुमच्या फोन नंबरवर WhatsApp सूचना पाठवणे.';
-
-  @override
-  String get openTheApp => 'तपशील पाहण्यासाठी ॲप उघडा. या सूचना ॲपच्या सेटिंग्जमधून बंद करता येतात.';
 
   @override
   String get shareCard => 'चित्र म्हणून शेअर करा';
@@ -2797,4 +2794,15 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get signInNeeded => 'यासाठी आधी साइन इन करा.';
+
+  @override
+  String careMessage(String helpline) {
+    return 'तुम्ही खूप कठीण काळातून जात आहात असे वाटते. तुम्ही एकटे नाही आहात. अशा वेळी कुंडली पाहण्यापेक्षा कोणाशी तरी बोलणे महत्त्वाचे आहे. तुम्ही तातडीच्या धोक्यात असाल तर आत्ताच तुमच्या भागातील आपत्कालीन सेवेशी संपर्क करा, किंवा विश्वासातील एखाद्या व्यक्तीला सांगा आणि त्यांच्यासोबत राहा. मदत क्रमांक: $helpline';
+  }
+
+  @override
+  String get publicListing => 'माझे नाव सार्वजनिक वेबसाइटवर दाखवा';
+
+  @override
+  String get publicListingHelp => 'नाव, विषय आणि अनुभव लॉग इन न केलेल्या लोकांनाही दिसतील.';
 }

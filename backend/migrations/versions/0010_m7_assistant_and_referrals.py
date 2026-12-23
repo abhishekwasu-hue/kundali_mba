@@ -1,4 +1,4 @@
-"""assistant questions and spend, referrals
+"""assistant questions and spend, referrals, outbox, public listing
 
 Revision ID: 0010
 Revises: 0009
@@ -18,6 +18,19 @@ def _owner(name="user_id", **kwargs):
 
 
 def upgrade() -> None:
+    op.add_column("astrologers", sa.Column("public_listing", sa.Boolean(), nullable=False, server_default="0"))
+    op.create_table(
+        "outbox",
+        sa.Column("id", sa.Integer(), primary_key=True, autoincrement=True),
+        _owner(nullable=False),
+        sa.Column("channel", sa.String(8), nullable=False),
+        sa.Column("category", sa.String(32), nullable=False),
+        sa.Column("code", sa.String(32), nullable=False),
+        sa.Column("params_enc", sa.Text(), nullable=False),
+        sa.Column("send_after", sa.DateTime(), nullable=False),
+    )
+    for column in ("user_id", "send_after"):
+        op.create_index(f"ix_outbox_{column}", "outbox", [column])
     op.create_table(
         "assistant_questions",
         sa.Column("id", sa.String(32), primary_key=True),
@@ -47,3 +60,5 @@ def upgrade() -> None:
 def downgrade() -> None:
     for table in ("referrals", "referral_codes", "assistant_spend", "assistant_questions"):
         op.drop_table(table)
+    op.drop_table("outbox")
+    op.drop_column("astrologers", "public_listing")

@@ -131,6 +131,19 @@ class Notification(Base):
     read_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
 
 
+class Outbox(Base):
+    """A message to send once the change that caused it is committed, or when quiet hours end."""
+
+    __tablename__ = "outbox"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    channel: Mapped[str] = mapped_column(String(8))  # push | email | whatsapp
+    category: Mapped[str] = mapped_column(String(32), info=PERSONAL)
+    code: Mapped[str] = mapped_column(String(32), info=PERSONAL)
+    params_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    send_after: Mapped[datetime] = mapped_column(DateTime, default=now, index=True)
+
+
 class NotificationSettings(Base):
     __tablename__ = "notification_settings"
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)

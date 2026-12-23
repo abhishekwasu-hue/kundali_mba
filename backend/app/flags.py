@@ -29,6 +29,10 @@ def database():
         yield db
 
 
+def file_flag(name: str) -> bool:
+    return _from_file(get_settings().features_file or str(DEFAULT_FILE)).get(name, False)
+
+
 def flags(db: Session) -> dict[str, bool]:
     result = dict(_from_file(get_settings().features_file or str(DEFAULT_FILE)))
     result.update({row.name: row.enabled for row in db.scalars(select(FeatureFlag))})

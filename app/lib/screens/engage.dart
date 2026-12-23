@@ -207,7 +207,7 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
             ),
             Text(l.askRemaining('${status['remaining']}'), style: context.text.bodySmall),
             const SizedBox(height: 8),
-            FilledButton(onPressed: busy || status['remaining'] == 0 ? null : _ask, child: Text(l.askSend)),
+            FilledButton(onPressed: busy ? null : _ask, child: Text(l.askSend)),
             if (_choices.isNotEmpty) ...[
               const SizedBox(height: 12),
               Text(l.askChoose),
@@ -229,7 +229,8 @@ class _AskState extends ConsumerState<AskScreen> with Busy {
                   children: [
                     for (final p in (item['answer'] as List).cast<String>())
                       Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(p)),
-                    Text(item['source'] == 'ai' ? l.askByAi : l.askByRules, style: context.text.bodySmall),
+                    if (item['source'] != 'care')
+                      Text(item['source'] == 'ai' ? l.askByAi : l.askByRules, style: context.text.bodySmall),
                   ],
                 ),
               ),

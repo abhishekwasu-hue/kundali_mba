@@ -5211,19 +5211,19 @@ abstract class AppLocalizations {
   /// No description provided for @askAiConsent.
   ///
   /// In en, this message translates to:
-  /// **'Use AI to word the answer'**
+  /// **'Use AI to arrange the answer'**
   String get askAiConsent;
 
   /// No description provided for @askAiConsentHelp.
   ///
   /// In en, this message translates to:
-  /// **'Your first name, question and chart findings are sent to an AI service (Anthropic). Phone, email and birth details are not sent.'**
+  /// **'Your chart findings and the words you type may be sent to an AI service (Anthropic). When your words seem to hold birth or contact details they are not sent, but this check is not perfect, so do not put personal details in the question.'**
   String get askAiConsentHelp;
 
   /// No description provided for @askByAi.
   ///
   /// In en, this message translates to:
-  /// **'Worded by AI'**
+  /// **'Arranged by AI'**
   String get askByAi;
 
   /// No description provided for @askByRules.
@@ -5247,13 +5247,13 @@ abstract class AppLocalizations {
   /// No description provided for @con_ai_assistant.
   ///
   /// In en, this message translates to:
-  /// **'Answers worded by AI'**
+  /// **'Answers arranged by AI'**
   String get con_ai_assistant;
 
   /// No description provided for @con_ai_assistant_help.
   ///
   /// In en, this message translates to:
-  /// **'Sending your first name, question and chart findings to an AI service.'**
+  /// **'Sending your chart findings and the words you type to an AI service.'**
   String get con_ai_assistant_help;
 
   /// No description provided for @con_whatsapp.
@@ -5267,12 +5267,6 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Sending notices to your phone number on WhatsApp.'**
   String get con_whatsapp_help;
-
-  /// No description provided for @openTheApp.
-  ///
-  /// In en, this message translates to:
-  /// **'Open the app to see the details. You can turn these messages off in the app\'s settings.'**
-  String get openTheApp;
 
   /// No description provided for @shareCard.
   ///
@@ -5453,6 +5447,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Please sign in first.'**
   String get signInNeeded;
+
+  /// No description provided for @careMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'It sounds as if you are going through something very hard. You are not alone. Talking to someone matters more now than a chart. If you are in immediate danger, contact your local emergency services now, or tell someone you trust and stay with them. Helpline: {helpline}'**
+  String careMessage(String helpline);
+
+  /// No description provided for @publicListing.
+  ///
+  /// In en, this message translates to:
+  /// **'Show me on the public website'**
+  String get publicListing;
+
+  /// No description provided for @publicListingHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your name, subjects and experience become visible to people who are not signed in.'**
+  String get publicListingHelp;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

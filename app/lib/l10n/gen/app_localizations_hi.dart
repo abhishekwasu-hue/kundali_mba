@@ -2668,14 +2668,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get askChoose => 'आपका सवाल किस विषय का है?';
 
   @override
-  String get askAiConsent => 'जवाब आसान भाषा में लिखने के लिए AI इस्तेमाल करें';
+  String get askAiConsent => 'जवाब को क्रम से रखने के लिए AI इस्तेमाल करें';
 
   @override
   String get askAiConsentHelp =>
-      'आपका पहला नाम, सवाल और कुंडली के निष्कर्ष AI सेवा (Anthropic) को भेजे जाएँगे। फ़ोन, ईमेल और जन्म विवरण नहीं भेजे जाते।';
+      'कुंडली के निष्कर्ष और आपके लिखे शब्द AI सेवा (Anthropic) को भेजे जा सकते हैं। जन्म या संपर्क विवरण दिखने पर आपके शब्द नहीं भेजे जाते, पर यह पहचान पूरी तरह सटीक नहीं होती; इसलिए सवाल में निजी विवरण न लिखें।';
 
   @override
-  String get askByAi => 'AI ने शब्दों में लिखा';
+  String get askByAi => 'AI ने क्रम से रखा';
 
   @override
   String get askByRules => 'कुंडली के नियमों से';
@@ -2687,19 +2687,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get askClear => 'पुराने सवाल हटाएँ';
 
   @override
-  String get con_ai_assistant => 'AI से जवाब';
+  String get con_ai_assistant => 'AI से जवाब की क्रमबद्धता';
 
   @override
-  String get con_ai_assistant_help => 'पहला नाम, सवाल और कुंडली के निष्कर्ष AI सेवा को भेजना।';
+  String get con_ai_assistant_help => 'कुंडली के निष्कर्ष और आपके लिखे शब्द AI सेवा को भेजना।';
 
   @override
   String get con_whatsapp => 'WhatsApp पर सूचनाएँ';
 
   @override
   String get con_whatsapp_help => 'आपके फ़ोन नंबर पर WhatsApp सूचनाएँ भेजना।';
-
-  @override
-  String get openTheApp => 'विवरण देखने के लिए ऐप खोलें। ये सूचनाएँ ऐप की सेटिंग्स से बंद की जा सकती हैं।';
 
   @override
   String get shareCard => 'तस्वीर के रूप में साझा करें';
@@ -2797,4 +2794,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get signInNeeded => 'इसके लिए पहले साइन इन करें।';
+
+  @override
+  String careMessage(String helpline) {
+    return 'लगता है आप बहुत कठिन समय से गुज़र रहे हैं। आप अकेले नहीं हैं। ऐसे समय कुंडली देखने से ज़्यादा ज़रूरी है किसी से बात करना। अगर आप तुरंत संकट में हैं, तो अभी अपने इलाके की आपातकालीन सेवा से संपर्क करें, या किसी भरोसेमंद व्यक्ति को बताएँ और उनके साथ रहें। सहायता नंबर: $helpline';
+  }
+
+  @override
+  String get publicListing => 'मेरा नाम सार्वजनिक वेबसाइट पर दिखाएँ';
+
+  @override
+  String get publicListingHelp => 'नाम, विषय और अनुभव बिना लॉग इन वाले लोगों को भी दिखेंगे।';
 }

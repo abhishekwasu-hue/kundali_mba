@@ -1,0 +1,13 @@
+# Self-harm and acute distress. A match returns a fixed caring message: no astrology, no model, nothing counted.
+# Matched after removing the nukta, in all languages whatever language the app is in.
+- "suicid"
+- "(want|wish|going|like) (to )?die\\b|wanna die"
+- "kill(ing)? (myself|me)\\b"
+- "(end|finish|take)(ing)? (my|this) life"
+- "(harm|hurt|cut)(ing)? myself|self[- ]?harm"
+- "(do ?n'?t|do not) (want|wish) to (live|be alive)|no (reason|point|wish) (to|in) liv|better off dead|can'?t go on"
+- "आत्महत्य|आत्महत्त्य|खुदकुशी"
+- "मरावे(से|सं)|मरावं(से|सं)|मरावस|मरून जा|जगावे(से|सं) वाटत नाही|जगावंसं वाटत नाही|जगायचं नाही|जगायचे नाही|जगण्यात अर्थ"
+- "जीव (द्या|देण|देऊ|देतो|देते)|स्वत.?ला संपव|आयुष्य संपव|स्वत.?ला इजा"
+- "मर(ना| जाना) चाहत|मर जा(ऊं|ऊँ|ऊंगा|ऊँगा|ऊंगी|ऊँगी)|जीना नहीं चाहत|जीने का मन नहीं|जान (दे |देना|दे दूं|दे दूँ)|खुद को (खत्म|नुकसान|मार)|जिंदगी (खत्म|समाप्त) कर"
+- "\\b(aatmahatya|atmahatya|khudkushi|marna chaht|mar jana chaht|jeena nahi|jagaycha nahi)"

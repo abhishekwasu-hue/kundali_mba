@@ -6,7 +6,7 @@ import re
 from html import escape
 from pathlib import Path
 
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, Depends, HTTPException
 from fastapi.requests import Request
 from fastapi.responses import FileResponse, HTMLResponse, PlainTextResponse, Response
 from jinja2 import Environment, FileSystemLoader
@@ -16,7 +16,7 @@ from sqlalchemy import select
 from backend import i18n
 from backend.app import free_narrator
 from backend.app.config import get_settings
-from backend.app.consult.models import Astrologer
+from backend.app.consult.models import Astrologer, AstrologerRate
 from backend.app.consult.onboarding import rates_of, untag
 from backend.app.deps import DB, throttle
 from backend.app.flags import feature, flags
@@ -38,7 +38,13 @@ LEGAL_TITLES = ("legal_terms", "legal_privacy", "legal_refunds", "legal_astrolog
                 "legal_grievance", "legal_contact")  # fmt: skip
 CONSULT_FLAGS = ("consult_chat", "consult_voice", "consult_video", "appointments")
 
-router = APIRouter(include_in_schema=False, dependencies=[feature("public_site")])
+def _configured() -> None:
+    """In production the address of the site is never taken from the request."""
+    if get_settings().production and not get_settings().public_base_url:
+        raise HTTPException(503, "somethingWrong")
+
+
+router = APIRouter(include_in_schema=False, dependencies=[feature("public_site"), Depends(_configured)])
 templates = Environment(loader=FileSystemLoader(FOLDER), autoescape=True)
 
 
@@ -152,7 +158,10 @@ def _pages(lang: str) -> APIRouter:
     @pages.get("/astrologers")
     def astrologers(request: Request, db: DB):
         _need(db, *CONSULT_FLAGS)
-        rows = db.scalars(select(Astrologer).where(Astrologer.status == "approved")
+        # only those who asked to be listed, with a chat rate as in the app's directory
+        priced = select(AstrologerRate.astrologer_id).where(AstrologerRate.type == "chat")
+        rows = db.scalars(select(Astrologer)
+                          .where(Astrologer.status == "approved", Astrologer.public_listing, Astrologer.id.in_(priced))
                           .order_by(Astrologer.experience_years.desc(), Astrologer.id).limit(100))  # fmt: skip
         people = [
             {"name": a.display_name, "years": a.experience_years,

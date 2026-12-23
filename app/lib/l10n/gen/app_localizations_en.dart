@@ -2671,14 +2671,14 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askChoose => 'Which subject is your question about?';
 
   @override
-  String get askAiConsent => 'Use AI to word the answer';
+  String get askAiConsent => 'Use AI to arrange the answer';
 
   @override
   String get askAiConsentHelp =>
-      'Your first name, question and chart findings are sent to an AI service (Anthropic). Phone, email and birth details are not sent.';
+      'Your chart findings and the words you type may be sent to an AI service (Anthropic). When your words seem to hold birth or contact details they are not sent, but this check is not perfect, so do not put personal details in the question.';
 
   @override
-  String get askByAi => 'Worded by AI';
+  String get askByAi => 'Arranged by AI';
 
   @override
   String get askByRules => 'From the chart rules';
@@ -2690,19 +2690,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get askClear => 'Clear past questions';
 
   @override
-  String get con_ai_assistant => 'Answers worded by AI';
+  String get con_ai_assistant => 'Answers arranged by AI';
 
   @override
-  String get con_ai_assistant_help => 'Sending your first name, question and chart findings to an AI service.';
+  String get con_ai_assistant_help => 'Sending your chart findings and the words you type to an AI service.';
 
   @override
   String get con_whatsapp => 'Messages on WhatsApp';
 
   @override
   String get con_whatsapp_help => 'Sending notices to your phone number on WhatsApp.';
-
-  @override
-  String get openTheApp => 'Open the app to see the details. You can turn these messages off in the app\'s settings.';
 
   @override
   String get shareCard => 'Share as a picture';
@@ -2800,4 +2797,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get signInNeeded => 'Please sign in first.';
+
+  @override
+  String careMessage(String helpline) {
+    return 'It sounds as if you are going through something very hard. You are not alone. Talking to someone matters more now than a chart. If you are in immediate danger, contact your local emergency services now, or tell someone you trust and stay with them. Helpline: $helpline';
+  }
+
+  @override
+  String get publicListing => 'Show me on the public website';
+
+  @override
+  String get publicListingHelp => 'Your name, subjects and experience become visible to people who are not signed in.';
 }

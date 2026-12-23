@@ -41,6 +41,7 @@ class Settings(BaseSettings):
     assistant_monthly_cap_inr: float = 0.0
     assistant_daily_questions: int = 5
     assistant_daily_questions_subscriber: int = 20
+    assistant_helpline: str = ""  # shown to a person in distress; empty = "to be filled". The owner gives it
     public_base_url: str = ""  # of the public site, e.g. https://example.com: canonical links and the sitemap
     app_url: str = ""  # where the web app is served; empty = the public pages link to no app
     referral_max_invites: int = 50

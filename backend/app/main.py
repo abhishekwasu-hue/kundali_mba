@@ -18,6 +18,7 @@ from backend.app.consult import calls as consult_calls
 from backend.app.consult import directory as consult_directory
 from backend.app.consult import onboarding as consult_onboarding
 from backend.app.consult import routes as consult_routes
+from backend.app.flags import file_flag
 from backend.app.money import routes as money_routes
 from backend.app.routes import router
 from backend.app.security import _derive
@@ -47,6 +48,8 @@ def create_app() -> FastAPI:
     if settings.production:  # fail at start, not at the first request
         _derive("data", settings.data_encryption_key)
         _derive("hash", settings.secret_key)
+        if file_flag("public_site") and not settings.public_base_url:
+            raise RuntimeError("PUBLIC_BASE_URL is needed while public_site is on")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):

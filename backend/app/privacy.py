@@ -81,7 +81,7 @@ ANONYMISE: dict[type, dict] = {
     Subscription: {}, Entitlement: {},
     # consultations: earnings and sessions are kept without their words; transcripts until their retention date
     Astrologer: {"status": "suspended", "online": False, "bio_enc": None, "display_name": "", "photo_url": "",
-                 "linked_account_id": None},
+                 "linked_account_id": None, "public_listing": False},
     ConsultSession: {"questions_enc": None}, Message: {}, SessionSummary: {}, Review: {"text_enc": None},
     ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {}, Appointment: {"profile_id": None},
     Ticket: {}, TicketMessage: {}, Grievance: {},
@@ -218,11 +218,14 @@ def _drop_reports(db: Session, user_id: str) -> int:
 def erase_stored(db: Session, user: User) -> None:
     """After storage consent is withdrawn: saved profiles, kundlis and exports go. The caller commits."""
     _drop_reports(db, user.id)
-    saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState, AssistantQuestion)
+    saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState)
     for model in (*saved, ProfileHistory, Profile, Kundli, Export):
         db.execute(delete(model).where(model.user_id == user.id))
     db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.kind == "alerts"))
     user.horoscope_profile_id = None
+    # the words go; the row stays, so that the day's question limit does not start again
+    db.execute(update(AssistantQuestion).where(AssistantQuestion.user_id == user.id)
+               .values(data_enc=None, profile_id=None))  # fmt: skip
     wipe_report_orders(db, ReportOrder.user_id == user.id)
 
 

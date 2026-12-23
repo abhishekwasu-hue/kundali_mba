@@ -25,10 +25,13 @@ First name only (for grammar), the calculated chart facts, work and routine deta
 name, email, phone, birth place or exact birth time. Email addresses and phone numbers typed inside a free-text field are
 removed before sending.
 
-"Ask about my kundli" (M7, off by default) sends nothing without a separate consent. With it: first name, topic, the
-question (contact details, dates, years, other names and the birth place words hidden on a best-effort basis) and the
-sentences of the rules answer. Questions and answers are stored encrypted, are in the data export, and go with the
-profile or account. Referral codes and joins are stored with the account.
+"Ask about my kundli" (M7, off by default) sends nothing without a separate consent. With it: the topic, the sentences
+of the rules answer (which may name the person by first name) and the typed question, only when nothing in it looks like
+a birth or contact detail or a name or birth-place word. That check is best effort, and the consent text says so. The
+model can only pick and order the sentences. A message about self-harm is answered by a fixed text: it is not sent,
+stored or counted. Questions and answers are stored encrypted, are in the data export, and go with the profile or
+account; erasing stored data blanks the words and keeps the date for the daily limit. Referral codes and joins are
+stored with the account.
 
 ## Deleting
 

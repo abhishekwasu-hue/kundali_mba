@@ -346,6 +346,19 @@
     "title": "InterviewIn",
     "type": "object"
    },
+   "ListingIn": {
+    "properties": {
+     "listed": {
+      "title": "Listed",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "listed"
+    ],
+    "title": "ListingIn",
+    "type": "object"
+   },
    "MessageIn": {
     "properties": {
      "client_id": {
@@ -3153,6 +3166,57 @@
      }
     },
     "summary": "Profile",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/public-listing": {
+   "put": {
+    "operationId": "public_listing_api_v1_astrologer_public_listing_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ListingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Public Listing",
     "tags": [
      "E"
     ]

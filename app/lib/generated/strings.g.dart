@@ -822,7 +822,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'con_ai_assistant_help' => l.con_ai_assistant_help,
       'con_whatsapp' => l.con_whatsapp,
       'con_whatsapp_help' => l.con_whatsapp_help,
-      'openTheApp' => l.openTheApp,
       'shareCard' => l.shareCard,
       'shareChartTitle' => l.shareChartTitle,
       'shareWhat' => l.shareWhat,
@@ -851,5 +850,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'badReferral' => l.badReferral,
       'shareChartOnly' => l.shareChartOnly,
       'signInNeeded' => l.signInNeeded,
+      'publicListing' => l.publicListing,
+      'publicListingHelp' => l.publicListingHelp,
       _ => l.somethingWrong,
     };
