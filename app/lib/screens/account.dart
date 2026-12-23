@@ -9,6 +9,7 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import 'free/entry.dart';
 import 'pages.dart';
 
 /// Hands the export zip to the browser (download) or the phone (share sheet).
@@ -463,7 +464,11 @@ class _ConsentsScreenState extends ConsumerState<ConsentsScreen> with Busy {
               return Panel(
                 child: Column(
                   children: [
-                    for (final p in _purposes)
+                    for (final p in [
+                      ..._purposes,
+                      if (ref.watch(flagProvider('assistant'))) 'ai_assistant',
+                      if (ref.watch(flagProvider('whatsapp'))) 'whatsapp',
+                    ])
                       SwitchListTile(
                         contentPadding: EdgeInsets.zero,
                         title: Text(lookup(l, 'con_$p')),

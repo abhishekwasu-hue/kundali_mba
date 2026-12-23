@@ -5165,6 +5165,294 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Closed'**
   String get ticketStatus_closed;
+
+  /// No description provided for @askTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ask about my kundli'**
+  String get askTitle;
+
+  /// No description provided for @askAutomated.
+  ///
+  /// In en, this message translates to:
+  /// **'This is automated guidance, not an astrologer. The answer is built from your chart\'s calculations.'**
+  String get askAutomated;
+
+  /// No description provided for @askHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Write your question in a sentence or two'**
+  String get askHint;
+
+  /// No description provided for @askSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the answer'**
+  String get askSend;
+
+  /// No description provided for @askRemaining.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions left today: {count}'**
+  String askRemaining(String count);
+
+  /// No description provided for @askLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have used today\'s questions. Please ask again tomorrow.'**
+  String get askLimit;
+
+  /// No description provided for @askChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Which subject is your question about?'**
+  String get askChoose;
+
+  /// No description provided for @askAiConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'Use AI to word the answer'**
+  String get askAiConsent;
+
+  /// No description provided for @askAiConsentHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your first name, question and chart findings are sent to an AI service (Anthropic). Phone, email and birth details are not sent.'**
+  String get askAiConsentHelp;
+
+  /// No description provided for @askByAi.
+  ///
+  /// In en, this message translates to:
+  /// **'Worded by AI'**
+  String get askByAi;
+
+  /// No description provided for @askByRules.
+  ///
+  /// In en, this message translates to:
+  /// **'From the chart rules'**
+  String get askByRules;
+
+  /// No description provided for @askAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Talk to an astrologer'**
+  String get askAstrologer;
+
+  /// No description provided for @askClear.
+  ///
+  /// In en, this message translates to:
+  /// **'Clear past questions'**
+  String get askClear;
+
+  /// No description provided for @con_ai_assistant.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers worded by AI'**
+  String get con_ai_assistant;
+
+  /// No description provided for @con_ai_assistant_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending your first name, question and chart findings to an AI service.'**
+  String get con_ai_assistant_help;
+
+  /// No description provided for @con_whatsapp.
+  ///
+  /// In en, this message translates to:
+  /// **'Messages on WhatsApp'**
+  String get con_whatsapp;
+
+  /// No description provided for @con_whatsapp_help.
+  ///
+  /// In en, this message translates to:
+  /// **'Sending notices to your phone number on WhatsApp.'**
+  String get con_whatsapp_help;
+
+  /// No description provided for @openTheApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app to see the details. You can turn these messages off in the app\'s settings.'**
+  String get openTheApp;
+
+  /// No description provided for @shareCard.
+  ///
+  /// In en, this message translates to:
+  /// **'Share as a picture'**
+  String get shareCard;
+
+  /// No description provided for @shareChartTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth chart'**
+  String get shareChartTitle;
+
+  /// No description provided for @shareWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What should the picture show?'**
+  String get shareWhat;
+
+  /// No description provided for @shareName.
+  ///
+  /// In en, this message translates to:
+  /// **'With the name'**
+  String get shareName;
+
+  /// No description provided for @shareBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'With name and birth details'**
+  String get shareBirth;
+
+  /// No description provided for @referTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Invite a friend'**
+  String get referTitle;
+
+  /// No description provided for @referHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Send this code to a friend. They enter it here within seven days of opening a new account. No reward is given at present.'**
+  String get referHelp;
+
+  /// No description provided for @referJoined.
+  ///
+  /// In en, this message translates to:
+  /// **'Joined with your code: {count}'**
+  String referJoined(String count);
+
+  /// No description provided for @referEnter.
+  ///
+  /// In en, this message translates to:
+  /// **'A friend\'s code'**
+  String get referEnter;
+
+  /// No description provided for @referApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Use the code'**
+  String get referApply;
+
+  /// No description provided for @referDone.
+  ///
+  /// In en, this message translates to:
+  /// **'The code is recorded.'**
+  String get referDone;
+
+  /// No description provided for @codeNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This code cannot be used on this account.'**
+  String get codeNotAllowed;
+
+  /// No description provided for @web_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home'**
+  String get web_home;
+
+  /// No description provided for @web_tagline.
+  ///
+  /// In en, this message translates to:
+  /// **'Free kundli and panchang in Marathi, Hindi and English'**
+  String get web_tagline;
+
+  /// No description provided for @web_kundli.
+  ///
+  /// In en, this message translates to:
+  /// **'Kundli'**
+  String get web_kundli;
+
+  /// No description provided for @web_kundliIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The ascendant, planet positions, navamsha and dasha periods are calculated from the date, time and place of birth. The text is guidance for reflection and action.'**
+  String get web_kundliIntro;
+
+  /// No description provided for @web_matching.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching'**
+  String get web_matching;
+
+  /// No description provided for @web_matchingIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'The Ashtakoota method scores eight factors, Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi, out of 36 points, and Mangal dosha is checked too. The score is only one part of a decision.'**
+  String get web_matchingIntro;
+
+  /// No description provided for @web_panchang.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s panchang'**
+  String get web_panchang;
+
+  /// No description provided for @web_panchangFor.
+  ///
+  /// In en, this message translates to:
+  /// **'Panchang for Pune, Indian Standard Time. Use the app for other places.'**
+  String get web_panchangFor;
+
+  /// No description provided for @web_horoscope.
+  ///
+  /// In en, this message translates to:
+  /// **'Horoscope'**
+  String get web_horoscope;
+
+  /// No description provided for @web_horoscopeIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Today\'s horoscope by moon sign'**
+  String get web_horoscopeIntro;
+
+  /// No description provided for @web_astrologers.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologers'**
+  String get web_astrologers;
+
+  /// No description provided for @web_years.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience: {count} years'**
+  String web_years(String count);
+
+  /// No description provided for @web_learn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get web_learn;
+
+  /// No description provided for @web_openApp.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the app'**
+  String get web_openApp;
+
+  /// No description provided for @web_noTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'These pages use no tracking and no cookies.'**
+  String get web_noTracking;
+
+  /// No description provided for @badReferral.
+  ///
+  /// In en, this message translates to:
+  /// **'This code is not right.'**
+  String get badReferral;
+
+  /// No description provided for @shareChartOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'Chart only'**
+  String get shareChartOnly;
+
+  /// No description provided for @signInNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please sign in first.'**
+  String get signInNeeded;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

@@ -2645,4 +2645,159 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ticketStatus_closed => 'Closed';
+
+  @override
+  String get askTitle => 'Ask about my kundli';
+
+  @override
+  String get askAutomated =>
+      'This is automated guidance, not an astrologer. The answer is built from your chart\'s calculations.';
+
+  @override
+  String get askHint => 'Write your question in a sentence or two';
+
+  @override
+  String get askSend => 'Get the answer';
+
+  @override
+  String askRemaining(String count) {
+    return 'Questions left today: $count';
+  }
+
+  @override
+  String get askLimit => 'You have used today\'s questions. Please ask again tomorrow.';
+
+  @override
+  String get askChoose => 'Which subject is your question about?';
+
+  @override
+  String get askAiConsent => 'Use AI to word the answer';
+
+  @override
+  String get askAiConsentHelp =>
+      'Your first name, question and chart findings are sent to an AI service (Anthropic). Phone, email and birth details are not sent.';
+
+  @override
+  String get askByAi => 'Worded by AI';
+
+  @override
+  String get askByRules => 'From the chart rules';
+
+  @override
+  String get askAstrologer => 'Talk to an astrologer';
+
+  @override
+  String get askClear => 'Clear past questions';
+
+  @override
+  String get con_ai_assistant => 'Answers worded by AI';
+
+  @override
+  String get con_ai_assistant_help => 'Sending your first name, question and chart findings to an AI service.';
+
+  @override
+  String get con_whatsapp => 'Messages on WhatsApp';
+
+  @override
+  String get con_whatsapp_help => 'Sending notices to your phone number on WhatsApp.';
+
+  @override
+  String get openTheApp => 'Open the app to see the details. You can turn these messages off in the app\'s settings.';
+
+  @override
+  String get shareCard => 'Share as a picture';
+
+  @override
+  String get shareChartTitle => 'Birth chart';
+
+  @override
+  String get shareWhat => 'What should the picture show?';
+
+  @override
+  String get shareName => 'With the name';
+
+  @override
+  String get shareBirth => 'With name and birth details';
+
+  @override
+  String get referTitle => 'Invite a friend';
+
+  @override
+  String get referHelp =>
+      'Send this code to a friend. They enter it here within seven days of opening a new account. No reward is given at present.';
+
+  @override
+  String referJoined(String count) {
+    return 'Joined with your code: $count';
+  }
+
+  @override
+  String get referEnter => 'A friend\'s code';
+
+  @override
+  String get referApply => 'Use the code';
+
+  @override
+  String get referDone => 'The code is recorded.';
+
+  @override
+  String get codeNotAllowed => 'This code cannot be used on this account.';
+
+  @override
+  String get web_home => 'Home';
+
+  @override
+  String get web_tagline => 'Free kundli and panchang in Marathi, Hindi and English';
+
+  @override
+  String get web_kundli => 'Kundli';
+
+  @override
+  String get web_kundliIntro =>
+      'The ascendant, planet positions, navamsha and dasha periods are calculated from the date, time and place of birth. The text is guidance for reflection and action.';
+
+  @override
+  String get web_matching => 'Matching';
+
+  @override
+  String get web_matchingIntro =>
+      'The Ashtakoota method scores eight factors, Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi, out of 36 points, and Mangal dosha is checked too. The score is only one part of a decision.';
+
+  @override
+  String get web_panchang => 'Today\'s panchang';
+
+  @override
+  String get web_panchangFor => 'Panchang for Pune, Indian Standard Time. Use the app for other places.';
+
+  @override
+  String get web_horoscope => 'Horoscope';
+
+  @override
+  String get web_horoscopeIntro => 'Today\'s horoscope by moon sign';
+
+  @override
+  String get web_astrologers => 'Astrologers';
+
+  @override
+  String web_years(String count) {
+    return 'Experience: $count years';
+  }
+
+  @override
+  String get web_learn => 'Learn';
+
+  @override
+  String get web_openApp => 'Open the app';
+
+  @override
+  String get web_noTracking => 'These pages use no tracking and no cookies.';
+
+  @override
+  String get badReferral => 'This code is not right.';
+
+  @override
+  String get shareChartOnly => 'Chart only';
+
+  @override
+  String get signInNeeded => 'Please sign in first.';
 }

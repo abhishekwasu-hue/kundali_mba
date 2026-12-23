@@ -1174,5 +1174,74 @@
  "ticketCat_other": "Other",
  "ticketStatus_open": "Open",
  "ticketStatus_answered": "Answered",
- "ticketStatus_closed": "Closed"
+ "ticketStatus_closed": "Closed",
+ "askTitle": "Ask about my kundli",
+ "askAutomated": "This is automated guidance, not an astrologer. The answer is built from your chart's calculations.",
+ "askHint": "Write your question in a sentence or two",
+ "askSend": "Get the answer",
+ "askRemaining": "Questions left today: {count}",
+ "@askRemaining": {
+  "placeholders": {
+   "count": {
+    "type": "String"
+   }
+  }
+ },
+ "askLimit": "You have used today's questions. Please ask again tomorrow.",
+ "askChoose": "Which subject is your question about?",
+ "askAiConsent": "Use AI to word the answer",
+ "askAiConsentHelp": "Your first name, question and chart findings are sent to an AI service (Anthropic). Phone, email and birth details are not sent.",
+ "askByAi": "Worded by AI",
+ "askByRules": "From the chart rules",
+ "askAstrologer": "Talk to an astrologer",
+ "askClear": "Clear past questions",
+ "con_ai_assistant": "Answers worded by AI",
+ "con_ai_assistant_help": "Sending your first name, question and chart findings to an AI service.",
+ "con_whatsapp": "Messages on WhatsApp",
+ "con_whatsapp_help": "Sending notices to your phone number on WhatsApp.",
+ "openTheApp": "Open the app to see the details. You can turn these messages off in the app's settings.",
+ "shareCard": "Share as a picture",
+ "shareChartTitle": "Birth chart",
+ "shareWhat": "What should the picture show?",
+ "shareName": "With the name",
+ "shareBirth": "With name and birth details",
+ "referTitle": "Invite a friend",
+ "referHelp": "Send this code to a friend. They enter it here within seven days of opening a new account. No reward is given at present.",
+ "referJoined": "Joined with your code: {count}",
+ "@referJoined": {
+  "placeholders": {
+   "count": {
+    "type": "String"
+   }
+  }
+ },
+ "referEnter": "A friend's code",
+ "referApply": "Use the code",
+ "referDone": "The code is recorded.",
+ "codeNotAllowed": "This code cannot be used on this account.",
+ "web_home": "Home",
+ "web_tagline": "Free kundli and panchang in Marathi, Hindi and English",
+ "web_kundli": "Kundli",
+ "web_kundliIntro": "The ascendant, planet positions, navamsha and dasha periods are calculated from the date, time and place of birth. The text is guidance for reflection and action.",
+ "web_matching": "Matching",
+ "web_matchingIntro": "The Ashtakoota method scores eight factors, Varna, Vashya, Tara, Yoni, Graha Maitri, Gana, Bhakoot and Nadi, out of 36 points, and Mangal dosha is checked too. The score is only one part of a decision.",
+ "web_panchang": "Today's panchang",
+ "web_panchangFor": "Panchang for Pune, Indian Standard Time. Use the app for other places.",
+ "web_horoscope": "Horoscope",
+ "web_horoscopeIntro": "Today's horoscope by moon sign",
+ "web_astrologers": "Astrologers",
+ "web_years": "Experience: {count} years",
+ "@web_years": {
+  "placeholders": {
+   "count": {
+    "type": "String"
+   }
+  }
+ },
+ "web_learn": "Learn",
+ "web_openApp": "Open the app",
+ "web_noTracking": "These pages use no tracking and no cookies.",
+ "badReferral": "This code is not right.",
+ "shareChartOnly": "Chart only",
+ "signInNeeded": "Please sign in first."
 }

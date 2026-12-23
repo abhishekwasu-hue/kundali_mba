@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../engage.dart';
 import '../pages.dart';
 import 'entry.dart';
 
@@ -110,6 +111,8 @@ class _HoroscopeState extends ConsumerState<HoroscopeScreen> {
                         Text('${l.moonSign}: ${signName(h['moon_sign'] as int, lang)}'),
                         const SizedBox(height: 8),
                         DocView(doc: h['text'] as Map<String, dynamic>),
+                        if (ref.watch(flagProvider('share_cards')))
+                          ShareHoroscope(sign: h['moon_sign'] as int, lang: lang),
                         Text(l.disclaimer, style: context.text.bodySmall, textAlign: TextAlign.center),
                       ],
                     ),

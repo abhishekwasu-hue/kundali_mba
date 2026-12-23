@@ -2643,4 +2643,158 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get ticketStatus_closed => 'बंद';
+
+  @override
+  String get askTitle => 'अपनी कुंडली के बारे में पूछें';
+
+  @override
+  String get askAutomated => 'यह स्वचालित मार्गदर्शन है, ज्योतिषी नहीं। जवाब आपकी कुंडली की गणना से बनता है।';
+
+  @override
+  String get askHint => 'अपना सवाल एक-दो वाक्यों में लिखें';
+
+  @override
+  String get askSend => 'जवाब देखें';
+
+  @override
+  String askRemaining(String count) {
+    return 'आज बचे सवाल: $count';
+  }
+
+  @override
+  String get askLimit => 'आज के सवाल पूरे हो गए। कल फिर पूछें।';
+
+  @override
+  String get askChoose => 'आपका सवाल किस विषय का है?';
+
+  @override
+  String get askAiConsent => 'जवाब आसान भाषा में लिखने के लिए AI इस्तेमाल करें';
+
+  @override
+  String get askAiConsentHelp =>
+      'आपका पहला नाम, सवाल और कुंडली के निष्कर्ष AI सेवा (Anthropic) को भेजे जाएँगे। फ़ोन, ईमेल और जन्म विवरण नहीं भेजे जाते।';
+
+  @override
+  String get askByAi => 'AI ने शब्दों में लिखा';
+
+  @override
+  String get askByRules => 'कुंडली के नियमों से';
+
+  @override
+  String get askAstrologer => 'ज्योतिषी से बात करें';
+
+  @override
+  String get askClear => 'पुराने सवाल हटाएँ';
+
+  @override
+  String get con_ai_assistant => 'AI से जवाब';
+
+  @override
+  String get con_ai_assistant_help => 'पहला नाम, सवाल और कुंडली के निष्कर्ष AI सेवा को भेजना।';
+
+  @override
+  String get con_whatsapp => 'WhatsApp पर सूचनाएँ';
+
+  @override
+  String get con_whatsapp_help => 'आपके फ़ोन नंबर पर WhatsApp सूचनाएँ भेजना।';
+
+  @override
+  String get openTheApp => 'विवरण देखने के लिए ऐप खोलें। ये सूचनाएँ ऐप की सेटिंग्स से बंद की जा सकती हैं।';
+
+  @override
+  String get shareCard => 'तस्वीर के रूप में साझा करें';
+
+  @override
+  String get shareChartTitle => 'लग्न कुंडली';
+
+  @override
+  String get shareWhat => 'तस्वीर पर क्या दिखाएँ?';
+
+  @override
+  String get shareName => 'नाम के साथ';
+
+  @override
+  String get shareBirth => 'नाम और जन्म विवरण के साथ';
+
+  @override
+  String get referTitle => 'दोस्त को बुलाएँ';
+
+  @override
+  String get referHelp =>
+      'यह कोड दोस्त को भेजें। नया खाता बनाने के सात दिन के भीतर वे इसे यहाँ लिखें। अभी कोई इनाम नहीं दिया जाता।';
+
+  @override
+  String referJoined(String count) {
+    return 'आपके कोड से आए: $count';
+  }
+
+  @override
+  String get referEnter => 'दोस्त का कोड';
+
+  @override
+  String get referApply => 'कोड लगाएँ';
+
+  @override
+  String get referDone => 'कोड दर्ज हो गया।';
+
+  @override
+  String get codeNotAllowed => 'इस खाते पर यह कोड नहीं लग सकता।';
+
+  @override
+  String get web_home => 'होम';
+
+  @override
+  String get web_tagline => 'हिंदी, मराठी और अंग्रेज़ी में मुफ़्त कुंडली और पंचांग';
+
+  @override
+  String get web_kundli => 'कुंडली';
+
+  @override
+  String get web_kundliIntro =>
+      'जन्म की तारीख, समय और स्थान से लग्न, ग्रह स्थिति, नवांश और दशा की गणना होती है। पाठ आत्मचिंतन और कर्म के लिए मार्गदर्शन के रूप में दिया जाता है।';
+
+  @override
+  String get web_matching => 'गुण मिलान';
+
+  @override
+  String get web_matchingIntro =>
+      'अष्टकूट पद्धति में वर्ण, वश्य, तारा, योनि, ग्रह मैत्री, गण, भकूट और नाड़ी इन आठ कूटों के कुल ३६ गुण देखे जाते हैं; साथ में मंगल दोष भी। गुण निर्णय का केवल एक हिस्सा हैं।';
+
+  @override
+  String get web_panchang => 'आज का पंचांग';
+
+  @override
+  String get web_panchangFor => 'पुणे का पंचांग, भारतीय मानक समय। दूसरी जगहों के लिए ऐप देखें।';
+
+  @override
+  String get web_horoscope => 'राशिफल';
+
+  @override
+  String get web_horoscopeIntro => 'चंद्र राशि के अनुसार आज का राशिफल';
+
+  @override
+  String get web_astrologers => 'ज्योतिषी';
+
+  @override
+  String web_years(String count) {
+    return 'अनुभव: $count वर्ष';
+  }
+
+  @override
+  String get web_learn => 'सीखें';
+
+  @override
+  String get web_openApp => 'ऐप खोलें';
+
+  @override
+  String get web_noTracking => 'इन पन्नों पर कोई ट्रैकिंग या कुकी नहीं है।';
+
+  @override
+  String get badReferral => 'यह कोड सही नहीं है।';
+
+  @override
+  String get shareChartOnly => 'सिर्फ़ कुंडली';
+
+  @override
+  String get signInNeeded => 'इसके लिए पहले साइन इन करें।';
 }
