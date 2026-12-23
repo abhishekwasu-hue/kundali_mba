@@ -859,8 +859,39 @@ def test_addresses_are_shown_only_while_needed_and_then_cleared(client, admin, u
 def test_looked_at_again_under_the_lock(client, admin, user, monkeypatch):
     _, live, order_id = paid_live(client, admin, user, monkeypatch)
     change(Astrologer, "host1", status="suspended")
-    monkeypatch.setattr(orders, "host_approved", lambda *a: True)  # approved again meanwhile
+    answers = iter([False])  # approved again between the first look and the locked one
+    monkeypatch.setattr(orders, "host_approved", lambda *a: next(answers, True))
     with db.session() as s:
         orders.sweep_live(s)
         assert not orders.refund_blocks(s, None)
     assert get(LiveSession, live).state == "scheduled" and get(StoreOrder, order_id).status == "paid"
+
+
+def test_a_session_left_running_is_ended(client, admin, user, monkeypatch):
+    monkeypatch.setenv("CALL_PROVIDER", "fake")
+    config.get_settings.cache_clear()
+    host, live, order_id = paid_live(client, admin, user, monkeypatch)
+    act(client, host, f"/live/sessions/{live}/start")
+    length = get(LiveSession, live).duration_minutes
+    providers.FAKE.closed.clear()
+    change(LiveSession, live, starts_at=db.now() - timedelta(minutes=length + 29))
+    with db.session() as s:
+        orders.sweep_live(s)
+    assert get(LiveSession, live).state == "live"
+    change(LiveSession, live, starts_at=db.now() - timedelta(minutes=length + 31))
+    with db.session() as s:
+        orders.sweep_live(s)
+    assert get(LiveSession, live).state == "ended" and providers.FAKE.closed == ["live-" + live]
+    assert get(StoreOrder, order_id).status == "done"
+    with db.session() as s:
+        privacy.delete_account(s, s.get(db.User, uid(client, user)))
+    assert not count(m.ReconciliationAlert, m.ReconciliationAlert.code == "liveEndedEarly")
+
+
+def test_a_session_ended_at_once_is_reported(client, admin, user, monkeypatch):
+    monkeypatch.setenv("CALL_PROVIDER", "fake")
+    config.get_settings.cache_clear()
+    host, live, _ = paid_live(client, admin, user, monkeypatch)
+    act(client, host, f"/live/sessions/{live}/start")
+    act(client, host, f"/live/sessions/{live}/end")
+    assert count(m.ReconciliationAlert, m.ReconciliationAlert.code == "liveEndedEarly") == 1

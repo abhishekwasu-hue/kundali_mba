@@ -32,7 +32,8 @@ return, refund and joining with a ticket stay on. API: `openapi/G.json`.
 - Stock of an item changes only by an audited adjustment (`/admin/store/items/{id}/stock`, Idempotency-Key).
 - Unpaid orders and units per person are capped. Stock is taken after the gateway was asked.
 - Host not started: buyers may cancel after `LIVE_NO_SHOW_CANCEL_MINUTES`; after `LIVE_NO_SHOW_GRACE_MINUTES` the
-  session is called off and cannot be started. A host who is no longer approved: sessions are called off.
+  session is called off and cannot be started. A session still live the same grace after its length is ended and its
+  room closed. Ending before a quarter of the length raises `liveEndedEarly`. A host who is no longer approved: sessions are called off.
 - The return reason is encrypted on the order. Staff refunds of orders need an Idempotency-Key and a reason.
 - Staff see addresses only of orders still to fulfil (each look audited); they are cleared `STORE_ADDRESS_DAYS`
   after the order is over.
