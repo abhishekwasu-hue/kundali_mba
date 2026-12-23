@@ -22,5 +22,4 @@ commits are brought into the milestone branch by the lead.
 
 | Agent | Paths | State |
 |---|---|---|
-| backend M1 (accounts, notifications, flags) | `backend/` except narrator, `config/`, `docs/modules/openapi` | running |
-| astro-engine M2 (matching, panchang) | `engine/` | running |
+| none | | M1 complete |
