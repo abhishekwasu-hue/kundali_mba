@@ -71,6 +71,10 @@ def _subscription(db: Session, provider: str, e: Event) -> None:
     if first is None:  # a renewal: a new payment on the terms of the last one
         last = db.scalars(select(Payment).where(Payment.target_id == sub.id, Payment.ungranted.is_(False))
                           .order_by(Payment.created_at.desc())).first()  # fmt: skip
+        if last is None:  # every earlier charge was refused: refuse this one the same way
+            refused = db.scalars(select(Payment).where(Payment.target_id == sub.id)).first()
+            core.subscription_mismatch(db, refused, e.payment_ref, e.amount_paise or refused.amount_paise, e.currency)
+            return
         amount = e.amount_paise or last.amount_paise  # store notifications carry no price
         # the plan's own price (a first-charge coupon has ended), or what was charged last (it goes on)
         if amount not in (sub.plan_amount_paise, last.amount_paise) or e.currency != last.currency:

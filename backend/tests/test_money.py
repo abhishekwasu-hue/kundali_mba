@@ -1833,6 +1833,8 @@ def test_C_the_coupon_limit_holds_when_the_money_arrives(client, user, plans, ca
     charged(client, third, "pay_s", amount=8910)
     assert row(m.Payment, provider_payment_id="pay_s").status == "refunded" and count(m.Invoice) == 1
     assert cancels == [(third["payment"]["gateway"]["subscription_id"], False)]
+    charged(client, third, "pay_s2", amount=8910)  # the gateway charged again: no granted payment to copy
+    assert row(m.Payment, provider_payment_id="pay_s2").status == "refunded" and count(m.Invoice) == 1
     books_agree()
 
 

@@ -20,7 +20,7 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                     service.purge_expired(session)
                     privacy.purge(session)
                     reconcile.daily(session)
-                steps = (service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one, core.settle_one)
+                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
                 if any(step(session) for step in steps):
                     continue
         except Exception:
