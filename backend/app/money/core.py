@@ -38,6 +38,7 @@ MOVES = {
     "created": {"paid", "failed"}, "failed": {"paid"}, "paid": {"partially_refunded", "refunded"},
     "partially_refunded": {"partially_refunded", "refunded"}, "refunded": set(),
 }  # fmt: skip
+STORE_NAMES = {"physical_good": "storeGoods", "physical_service": "pujaBooking", "live_session": "liveSession"}
 SOURCE = {"razorpay": "gateway", "play": "play", "apple": "storekit"}
 
 
@@ -102,6 +103,8 @@ def set_status(db: Session, payment: Payment, status: str, correction: bool = Fa
 def description_key(db: Session, payment: Payment) -> str:
     if payment.product_type == "wallet_recharge":
         return "walletRecharge"
+    if payment.product_type in STORE_NAMES:
+        return STORE_NAMES[payment.product_type]
     items = billing.catalogue(db) if payment.product_type == "report" else billing.plans(db)
     return items.get(payment.product_id, {}).get("name_key", "walletRecharge")
 
@@ -339,6 +342,12 @@ def _grant(db: Session, payment: Payment, period_end: datetime | None = None) ->
             elif order is None or order.status == "cancelled":
                 unwanted = unwanted or "cancelledOrder"
                 alert(db, unwanted, payment.id)
+        elif user_exists and payment.product_type in STORE_NAMES:
+            from backend.app.store import orders  # it uses this module
+
+            unwanted = orders.paid(db, payment)
+            if unwanted:
+                alert(db, unwanted, payment.id)
         elif user_exists:  # subscription
             unwanted = activate(db, payment, period_end)
     if user_exists:
@@ -549,6 +558,10 @@ def complete_refund(db: Session, payment: Payment, refund: Refund, provider_ref:
             order.status = "refunded"
     if full and not payment.ungranted and payment.product_type == "subscription":
         _refunded_subscription(db, payment)
+    if full and not payment.ungranted and payment.product_type in STORE_NAMES:
+        from backend.app.store import orders
+
+        orders.refunded(db, payment)
     if db.get(User, payment.user_id):
         notify(db, payment.user_id, "account", "refundDone", {"payment_id": payment.id})
 
@@ -771,6 +784,10 @@ def _correct_refund(db: Session, payment: Payment, refund: Refund) -> None:
     alert(db, "creditNoteToReverse", refund.id)  # credit notes are append-only: the accountant issues a debit note
     if refund.auto:
         return
+    if was_full and payment.product_type in STORE_NAMES:
+        from backend.app.store import orders
+
+        orders.unrefunded(db, payment)
     if was_full and payment.product_type == "report":
         order = db.get(ReportOrder, payment.target_id)
         if order and order.status == "refunded":

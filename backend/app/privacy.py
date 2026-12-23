@@ -66,6 +66,7 @@ from backend.app.notify import notify
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.security import decrypt, encrypt_bytes, new_id
 from backend.app.staff.models import Grievance, StaffTotp, Ticket, TicketMessage
+from backend.app.store.models import StoreOrder
 
 log = logging.getLogger(__name__)
 ORPHAN_SECONDS = 3600
@@ -85,6 +86,7 @@ ANONYMISE: dict[type, dict] = {
     ConsultSession: {"questions_enc": None}, Message: {}, SessionSummary: {}, Review: {"text_enc": None},
     ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {}, Appointment: {"profile_id": None},
     Ticket: {}, TicketMessage: {}, Grievance: {},
+    StoreOrder: {"address_enc": None, "tracking": ""},
 }  # fmt: skip
 
 
@@ -252,6 +254,9 @@ def delete_account(db: Session, user: User) -> int:
     for consent in owned(db, Consent, user_id):
         consent.user_id, consent.account_deleted_at = anonymous, now()
     wipe_report_orders(db, ReportOrder.user_id == user_id)
+    from backend.app.store.orders import forget as forget_orders  # it uses this module
+
+    forget_orders(db, user_id)
     db.execute(update(Subscription).where(Subscription.user_id == user_id, Subscription.mandate_live)
                .values(mandate_cancel="now"))  # fmt: skip
     for model, wipe in ANONYMISE.items():

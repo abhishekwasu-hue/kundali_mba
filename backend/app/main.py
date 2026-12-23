@@ -25,6 +25,7 @@ from backend.app.security import _derive
 from backend.app.staff import admin as staff_admin
 from backend.app.staff import pages as staff_pages
 from backend.app.staff import support as staff_support
+from backend.app.store import routes as store_routes
 from backend.realtime import ticker, ws
 
 MAX_BODY = 32_000
@@ -119,6 +120,7 @@ def create_app() -> FastAPI:
     app.include_router(assistant.router)
     app.include_router(share.router)
     app.include_router(site.router)
+    app.include_router(store_routes.router)
     for module in (consult_onboarding, consult_directory, consult_routes, consult_admin, consult_appointments,
                    consult_calls, ws):
         app.include_router(module.router)

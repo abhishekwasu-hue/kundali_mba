@@ -1,0 +1,538 @@
+"""Module G (store, puja booking) and the live sessions of module E. A module flag stops new orders only: order
+history, cancellation, returns and refunds are always on."""
+
+import json
+from contextlib import suppress
+from datetime import UTC, datetime, timedelta
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Header, HTTPException, Query
+from pydantic import BaseModel, Field, field_validator
+from sqlalchemy import select
+
+from backend.app.consult import providers
+from backend.app.consult.common import adult
+from backend.app.consult.models import Astrologer
+from backend.app.db import User, now
+from backend.app.deps import DB, Me, require, write_limit
+from backend.app.flags import any_feature, enabled, feature
+from backend.app.money import billing, core, ledger
+from backend.app.money.gateway import NotConfigured
+from backend.app.money.routes import Platform, buyer, page
+from backend.app.security import decrypt, new_id
+from backend.app.store import content, orders
+from backend.app.store.models import LiveSession, PujaSlot, StoreItem, StoreOrder
+
+router = APIRouter(prefix="/api/v1", tags=["G"])
+Key = Annotated[str | None, Header(alias="Idempotency-Key")]
+Lang = Literal["mr", "hi", "en"]
+Id = Annotated[str, Field(max_length=32)]
+SWITCH = {"physical": "store", "puja": "puja"}
+LIVE_EARLY = timedelta(minutes=10)
+ROOM_PREFIX = "live-"
+
+
+class Line(BaseModel):
+    item_id: Id
+    qty: int = Field(ge=1, le=10)
+
+
+class Address(BaseModel):
+    """Delivery address of goods; for a puja only the name and phone number are used."""
+
+    name: str = Field(min_length=2, max_length=80)
+    phone: str = Field(pattern=r"^[6-9]\d{9}$")
+    line1: str = Field("", max_length=160)
+    line2: str = Field("", max_length=160)
+    city: str = Field("", max_length=60)
+    state: str = Field("", max_length=60)
+    pincode: str = Field("", pattern=r"^(\d{6})?$")
+    note: str = Field("", max_length=200)
+
+
+class Cart(BaseModel):
+    """Goods (`lines`) or places in one puja slot (`slot_id`, `places`)."""
+
+    platform: Platform
+    country: str = Field("IN", pattern=r"^[A-Z]{2}$")
+    lang: Lang = "mr"
+    lines: list[Line] = Field([], max_length=10)
+    slot_id: Id | None = None
+    places: int = Field(1, ge=1, le=10)
+
+
+class OrderIn(Cart):
+    address: Address
+    expected_total_paise: int = Field(gt=0)  # what the buyer saw; a changed price is not charged silently
+
+
+class Returned(BaseModel):
+    reason: str = Field(min_length=3, max_length=300)
+
+
+def _iso(at: datetime | None) -> str | None:
+    return at.isoformat() + "Z" if at else None
+
+
+def _priced(db, cart: Cart) -> tuple[str, str, list[dict]]:
+    """(kind, slot, lines) with the server's prices; 404 for what is not on sale or whose module is off."""
+    if bool(cart.lines) == bool(cart.slot_id):
+        raise HTTPException(422, "badOrder")
+    kind = "puja" if cart.slot_id else "physical"
+    if not enabled(db, SWITCH[kind]):
+        raise HTTPException(404, "featureOff")
+    if cart.slot_id:
+        slot = db.get(PujaSlot, cart.slot_id)
+        if slot is None or slot.starts_at <= now():
+            raise HTTPException(404, "not found")
+        wanted = {slot.item_id: cart.places}
+    else:
+        wanted = {}
+        for line in cart.lines:
+            wanted[line.item_id] = wanted.get(line.item_id, 0) + line.qty
+    lines = []
+    for item_id, qty in wanted.items():
+        item = db.get(StoreItem, item_id)
+        if item is None or not item.active or item.kind != kind:
+            raise HTTPException(404, "not found")
+        lines.append({"item_id": item_id, "name": orders.names(item, cart.lang), "qty": qty,
+                      "unit_paise": item.price_paise})  # fmt: skip
+    return kind, cart.slot_id or "", lines
+
+
+def item_view(db, row: StoreItem, lang: str) -> dict:
+    out = {"id": row.id, "kind": row.kind, "name": orders.names(row, lang),
+           "about": json.loads(row.about).get(lang, ""), "price_paise": row.price_paise, "currency": "INR"}  # fmt: skip
+    if row.kind == "physical":
+        return {**out, "available": row.stock > 0}
+    slots = db.scalars(select(PujaSlot).where(PujaSlot.item_id == row.id, PujaSlot.starts_at > now())
+                       .order_by(PujaSlot.starts_at).limit(30))  # fmt: skip
+    return {**out, "slots": [{"id": s.id, "starts_at": _iso(s.starts_at), "left": s.capacity - s.booked}
+                             for s in slots]}  # fmt: skip
+
+
+@router.get("/store/items", dependencies=[any_feature("store", "puja")])
+def items(db: DB, lang: Lang = "mr", kind: Literal["physical", "puja"] = "physical"):
+    if not enabled(db, SWITCH[kind]):
+        raise HTTPException(404, "featureOff")
+    rows = db.scalars(select(StoreItem).where(StoreItem.kind == kind, StoreItem.active).order_by(StoreItem.created_at))
+    return {"items": [item_view(db, row, lang) for row in rows]}
+
+
+@router.post("/store/price", dependencies=[any_feature("store", "puja"), write_limit])
+def price(db: DB, me: Me, body: Cart):
+    kind, _, lines = _priced(db, body)
+    total = sum(line["qty"] * line["unit_paise"] for line in lines)
+    return orders.preview(db, orders.PRODUCT[kind], total, body.platform, body.country)
+
+
+def order_view(db, row: StoreOrder) -> dict:
+    session = db.get(PujaSlot, row.ref_id) if row.kind == "puja" else None
+    live = db.get(LiveSession, row.ref_id) if row.kind == "live" else None
+    at = session.starts_at if session else live.starts_at if live else None
+    return {
+        "id": row.id, "kind": row.kind, "status": row.status, "lines": orders.lines_of(row),
+        "price_paise": row.total_paise, "tracking": row.tracking, "starts_at": _iso(at),
+        "live_id": row.ref_id if live else None, "created_at": _iso(row.created_at),
+        "can_cancel": orders.may_cancel(db, _payment(db, row), row) is None, "can_return": orders.return_open(row),
+    }  # fmt: skip
+
+
+def _payment(db, row: StoreOrder):
+    from backend.app.money.models import Payment
+
+    return db.scalars(select(Payment).where(Payment.target_id == row.id, Payment.ungranted.is_(False))).first()
+
+
+def _buy(db, me: User, row: StoreOrder, platform: str, country: str, expected: int, wallet: bool = False) -> dict:
+    """The quote and payment intent of a new order, from the server's own total."""
+    quote = billing.make_quote(db, me.id, orders.PRODUCT[row.kind], row.id, platform=platform, country=country)
+    if quote.total_paise != expected:
+        raise HTTPException(409, "priceChanged")
+    quote.used = True
+    if wallet:
+        payment = core.pay_from_wallet(db, me, quote, row.id)
+        intent = {"payment_id": payment.id, "path": "wallet", "amount_paise": payment.amount_paise}
+    else:
+        intent = core.create_intent(db, me, quote, row.id)[1]
+    return {"order": order_view(db, row), "quote": billing.quote_view(quote), "payment": intent}
+
+
+@router.post("/store/orders", status_code=201, dependencies=[any_feature("store", "puja"), write_limit])
+def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
+    buyer(me)
+
+    def work() -> dict:
+        kind, slot, lines = _priced(db, body)
+        address = body.address
+        if kind == "physical" and not all((address.line1, address.city, address.state, address.pincode)):
+            raise HTTPException(422, "addressNeeded")
+        row = orders.create(db, me.id, kind, slot, lines, address.model_dump())
+        return _buy(db, me, row, body.platform, body.country, body.expected_total_paise)
+
+    return core.idempotent(db, me.id, "store_order", key, body.model_dump(mode="json"), work)
+
+
+@router.get("/store/orders")
+def list_orders(db: DB, me: Me, cursor: str | None = None, limit: int = Query(30, ge=1, le=100)):
+    return page(db, StoreOrder, me, StoreOrder.created_at, cursor, limit, lambda r: order_view(db, r))
+
+
+def _mine(db, me: User, order_id: str):
+    payment, row = orders.lock(db, order_id)
+    if row is None or row.user_id != me.id:
+        raise HTTPException(404, "not found")
+    return payment, row
+
+
+@router.get("/store/orders/{order_id}")
+def get_order(order_id: str, db: DB, me: Me):
+    row = db.get(StoreOrder, order_id)
+    if row is None or row.user_id != me.id:
+        raise HTTPException(404, "not found")
+    return {**order_view(db, row), "address": decrypt(row.address_enc) if row.address_enc else None}
+
+
+@router.post("/store/orders/{order_id}/cancel", dependencies=[write_limit])
+def cancel_order(order_id: str, db: DB, me: Me):
+    payment, row = _mine(db, me, order_id)
+    if row.status in ("cancelled", "refunded"):
+        return order_view(db, row)
+    if why := orders.may_cancel(db, payment, row):
+        raise HTTPException(409, why)
+    orders.cancel_locked(db, payment, row, "userCancelled")
+    db.commit()
+    core.settle(db, limit=5)
+    return order_view(db, db.get(StoreOrder, order_id, populate_existing=True))
+
+
+@router.post("/store/orders/{order_id}/return", dependencies=[write_limit])
+def return_order(order_id: str, db: DB, me: Me, body: Returned):
+    _, row = _mine(db, me, order_id)
+    if row.status != "return_requested":
+        if not orders.return_open(row):
+            raise HTTPException(409, "returnTooLate")
+        row.status = "return_requested"
+        billing.audit(db, me.id, "return_request", row.id, after={"reason": body.reason})
+        db.commit()
+    return order_view(db, row)
+
+
+# -- live sessions -------------------------------------------------------------------------------------------
+
+
+class Ticket(BaseModel):
+    platform: Platform
+    country: str = Field("IN", pattern=r"^[A-Z]{2}$")
+    lang: Lang = "mr"
+    expected_total_paise: int = Field(0, ge=0)
+    pay_with: Literal["new_payment", "wallet"] = "new_payment"
+
+
+def _host(db, me: User, live: LiveSession) -> bool:
+    row = db.get(Astrologer, live.host_astrologer_id)
+    return row is not None and row.user_id == me.id and row.status == "approved"
+
+
+def live_view(db, row: LiveSession, lang: str, platform: str = "web") -> dict:
+    out = {"id": row.id, "title": orders.names(row, lang), "about": json.loads(row.about).get(lang, ""),
+           "starts_at": _iso(row.starts_at), "duration_minutes": row.duration_minutes, "state": row.state,
+           "left": row.capacity - row.booked, "free": row.price_paise == 0}  # fmt: skip
+    host = db.get(Astrologer, row.host_astrologer_id)
+    out["host"] = host.display_name if host else ""
+    if row.price_paise:
+        out["quote"] = orders.preview(db, "live_session", row.price_paise, platform, "IN")
+    return out
+
+
+@router.get("/live/sessions", dependencies=[feature("live_sessions")])
+def live_list(db: DB, lang: Lang = "mr", platform: Platform = "web"):
+    rows = db.scalars(select(LiveSession).where(LiveSession.state.in_(orders.LIVE_OPEN))
+                      .order_by(LiveSession.starts_at).limit(50))  # fmt: skip
+    return {"items": [live_view(db, row, lang, platform) for row in rows]}
+
+
+@router.post("/live/sessions/{live_id}/orders", status_code=201, dependencies=[feature("live_sessions"), write_limit])
+def live_ticket(live_id: str, db: DB, me: Me, body: Ticket, key: Key = None):
+    buyer(me)
+
+    def work() -> dict:
+        ledger.lock_wallet(db, me.id)  # one ticket per person and session
+        live = db.get(LiveSession, live_id)
+        if live is None or live.state not in orders.LIVE_OPEN:
+            raise HTTPException(404, "not found")
+        held = select(StoreOrder.id).where(StoreOrder.user_id == me.id, StoreOrder.ref_id == live_id,
+                                           StoreOrder.status.in_(("awaiting_payment", "paid")))  # fmt: skip
+        if db.scalar(held.limit(1)):
+            raise HTTPException(409, "alreadyBooked")
+        line = {"item_id": live_id, "name": orders.names(live, body.lang), "qty": 1, "unit_paise": live.price_paise}
+        row = orders.create(db, me.id, "live", live_id, [line], None)
+        if not live.price_paise:
+            row.status = "paid"
+            return {"order": order_view(db, row), "quote": None, "payment": None}
+        return _buy(db, me, row, body.platform, body.country, body.expected_total_paise, body.pay_with == "wallet")
+
+    reply = core.idempotent(db, me.id, "live_ticket", key, {"live": live_id, **body.model_dump()}, work)
+    return reply
+
+
+@router.post("/live/sessions/{live_id}/join", dependencies=[write_limit])
+def live_join(live_id: str, db: DB, me: Me):
+    """A token for the room. Holders of a paid or free ticket and the host only; nothing is ever recorded."""
+    adult(me)
+    live = db.get(LiveSession, live_id)
+    if live is None:
+        raise HTTPException(404, "not found")
+    host = _host(db, me, live)
+    held = select(StoreOrder.id).where(StoreOrder.user_id == me.id, StoreOrder.kind == "live",
+                                       StoreOrder.ref_id == live_id,
+                                       StoreOrder.status.in_(("paid", "done")))  # fmt: skip
+    ticket = db.scalars(held.limit(1)).first()
+    if not host and not ticket:
+        raise HTTPException(403, "ticketNeeded")
+    early = live.state == "scheduled" and live.starts_at - now() <= LIVE_EARLY
+    if not (live.state == "live" or (host and early)):
+        raise HTTPException(409, "sessionNotLive")
+    try:
+        provider = providers.get_calls()
+    except NotConfigured as error:
+        raise HTTPException(503, "callsUnavailable") from error
+    room, identity = ROOM_PREFIX + live.id, "host" if host else f"v-{ticket}"
+    try:
+        provider.create_room(room, live.capacity + 1)
+    except OSError as error:
+        raise HTTPException(503, "callsUnavailable") from error
+    token = provider.token(room, identity, True) if host else provider.listen_token(room, identity)
+    return {"url": provider.url, "room": room, "identity": identity, "token": token, "video": host, "host": host,
+            "recording": False, "ice_servers": providers.ice_servers(f"{live.id}-{identity}")}  # fmt: skip
+
+
+def _close_room(live_id: str) -> None:
+    with suppress(NotConfigured, OSError):  # an empty room is dropped by the provider on its own
+        providers.get_calls().close_room(ROOM_PREFIX + live_id)
+
+
+def _move_live(db, live_id: str, action: str) -> LiveSession:
+    live = db.get(LiveSession, live_id, with_for_update=True, populate_existing=True)
+    if live is None:
+        raise HTTPException(404, "not found")
+    wanted = {"start": ("scheduled",), "end": ("live",), "cancel": ("scheduled", "live")}[action]
+    if live.state not in wanted:
+        raise HTTPException(409, "sessionNotLive")
+    if action == "start":
+        if live.starts_at - now() > LIVE_EARLY:
+            raise HTTPException(409, "sessionNotLive")
+        live.state = "live"
+        db.commit()
+    else:
+        orders.end_live(db, live, "ended" if action == "end" else "cancelled")
+        _close_room(live_id)
+        core.settle(db, limit=20)
+    return db.get(LiveSession, live_id, populate_existing=True)
+
+
+@router.post("/live/sessions/{live_id}/{action}", dependencies=[write_limit])
+def host_live(live_id: str, action: Literal["start", "end"], db: DB, me: Me, lang: Lang = "mr"):
+    adult(me)
+    live = db.get(LiveSession, live_id)
+    if live is None or not _host(db, me, live):
+        raise HTTPException(404, "not found")
+    return live_view(db, _move_live(db, live_id, action), lang)
+
+
+@router.get("/me/live/hosting")
+def hosting(db: DB, me: Me, lang: Lang = "mr"):
+    rows = db.scalars(select(LiveSession).join(Astrologer, Astrologer.id == LiveSession.host_astrologer_id)
+                      .where(Astrologer.user_id == me.id, LiveSession.state.in_(orders.LIVE_OPEN))
+                      .order_by(LiveSession.starts_at))  # fmt: skip
+    return {"items": [live_view(db, row, lang) for row in rows]}
+
+
+# -- admin ---------------------------------------------------------------------------------------------------
+
+Manager = Annotated[User, require("admin", "store.manage")]
+Refunder = Annotated[User, require("finance", "money.refund")]
+Text3 = dict[Lang, Annotated[str, Field(max_length=2000)]]
+
+
+def _words(value: dict) -> dict:
+    if set(value) != {"mr", "hi", "en"} or not all(v.strip() for v in value.values()):
+        raise ValueError("all three languages are needed")
+    return value
+
+
+class ItemIn(BaseModel):
+    kind: Literal["physical", "puja"]
+    names: Text3
+    about: Text3
+    price_paise: int = Field(ge=100, le=10_000_000)
+    stock: int = Field(0, ge=0, le=100_000)
+    active: bool = False
+
+    _all = field_validator("names", "about")(_words)
+
+
+class SlotIn(BaseModel):
+    starts_at: datetime
+    capacity: int = Field(ge=1, le=500)
+
+
+class LiveIn(BaseModel):
+    titles: Text3
+    about: Text3
+    host_astrologer_id: Id
+    starts_at: datetime
+    duration_minutes: int = Field(ge=10, le=240)
+    capacity: int = Field(ge=1, le=500)
+    price_paise: int = Field(0, ge=0, le=10_000_000)
+    play_product_id: str = Field("", max_length=64)
+    apple_product_id: str = Field("", max_length=64)
+
+    _all = field_validator("titles", "about")(_words)
+
+
+class Ship(BaseModel):
+    tracking: str = Field("", max_length=120)
+    restock: bool = True  # a returned item goes back on the shelf
+
+
+def _checked(*tables: dict) -> None:
+    if content.problems(*(text for table in tables for text in table.values())):
+        raise HTTPException(422, "claimNotAllowed")
+
+
+def _utc(at: datetime) -> datetime:
+    at = at.astimezone(UTC).replace(tzinfo=None) if at.tzinfo else at
+    if at <= now():
+        raise HTTPException(422, "pastTime")
+    return at
+
+
+@router.get("/admin/store/items", dependencies=[require("admin", "store.manage")])
+def admin_items(db: DB):
+    rows = db.scalars(select(StoreItem).order_by(StoreItem.created_at))
+    return {"items": [{"id": r.id, "kind": r.kind, "name": orders.names(r, "en"), "names": json.loads(r.names),
+                       "about": json.loads(r.about), "price_paise": r.price_paise, "stock": r.stock,
+                       "active": r.active} for r in rows]}  # fmt: skip
+
+
+def _save_item(db, staff: User, row: StoreItem, body: ItemIn) -> dict:
+    _checked(body.names, body.about)
+    before = {"price_paise": row.price_paise, "stock": row.stock, "active": row.active} if row.kind else ""
+    row.kind, row.price_paise, row.stock, row.active = body.kind, body.price_paise, body.stock, body.active
+    row.names, row.about = (json.dumps(t, ensure_ascii=False) for t in (body.names, body.about))
+    db.add(row)
+    billing.audit(db, staff.id, "store_item", row.id, before,
+                  {"price_paise": row.price_paise, "stock": row.stock, "active": row.active})  # fmt: skip
+    db.commit()
+    return {"id": row.id}
+
+
+@router.post("/admin/store/items", status_code=201)
+def admin_add_item(db: DB, staff: Manager, body: ItemIn):
+    return _save_item(db, staff, StoreItem(id=new_id()), body)
+
+
+@router.put("/admin/store/items/{item_id}")
+def admin_put_item(item_id: str, db: DB, staff: Manager, body: ItemIn):
+    row = db.get(StoreItem, item_id, with_for_update=True, populate_existing=True)
+    if row is None or row.kind != body.kind:
+        raise HTTPException(404, "not found")
+    return _save_item(db, staff, row, body)
+
+
+@router.post("/admin/store/items/{item_id}/slots", status_code=201)
+def admin_add_slot(item_id: str, db: DB, staff: Manager, body: SlotIn):
+    item = db.get(StoreItem, item_id)
+    if item is None or item.kind != "puja":
+        raise HTTPException(404, "not found")
+    row = PujaSlot(id=new_id(), item_id=item_id, starts_at=_utc(body.starts_at), capacity=body.capacity)
+    db.add(row)
+    billing.audit(db, staff.id, "puja_slot", row.id, after={"item": item_id, "capacity": body.capacity})
+    db.commit()
+    return {"id": row.id}
+
+
+@router.get("/admin/store/orders", dependencies=[require("admin", "store.manage")])
+def admin_orders(db: DB, status: str = Query("paid", max_length=20)):
+    rows = db.scalars(select(StoreOrder).where(StoreOrder.status == status)
+                      .order_by(StoreOrder.created_at).limit(200))  # fmt: skip
+    return {"items": [{**order_view(db, r), "address": decrypt(r.address_enc) if r.address_enc else None,
+                       "lines": ", ".join(f"{x['name']} x{x['qty']}" for x in orders.lines_of(r))}
+                      for r in rows]}  # fmt: skip
+
+
+FULFIL = {"ship": ("physical", "paid", "shipped"), "deliver": ("physical", "shipped", "delivered"),
+          "done": ("puja", "paid", "done"), "return_reject": ("physical", "return_requested", "delivered")}  # fmt: skip
+
+
+@router.post("/admin/store/orders/{order_id}/{action}")
+def admin_fulfil(order_id: str, action: Literal["ship", "deliver", "done", "return_reject"], db: DB,
+                 staff: Manager, body: Ship):  # fmt: skip
+    _, row = orders.lock(db, order_id)
+    kind, was, becomes = FULFIL[action]
+    if row is None:
+        raise HTTPException(404, "not found")
+    if row.kind != kind or row.status != was:
+        raise HTTPException(409, "orderState")
+    row.status = becomes
+    row.tracking = body.tracking or row.tracking
+    if action == "deliver":
+        row.delivered_at = now()
+    billing.audit(db, staff.id, f"order_{action}", row.id)
+    db.commit()
+    return order_view(db, row)
+
+
+@router.post("/admin/store/refunds/{order_id}/{action}")
+def admin_refund_order(order_id: str, action: Literal["cancel", "return_accept"], db: DB, staff: Refunder,
+                       body: Ship):  # fmt: skip
+    """Staff cancels an order not yet fulfilled, or accepts a return; the whole payment goes back."""
+    payment, row = orders.lock(db, order_id)
+    if row is None:
+        raise HTTPException(404, "not found")
+    if row.user_id == staff.id:
+        raise HTTPException(403, "notYourself")
+    wanted = ("awaiting_payment", "paid") if action == "cancel" else ("return_requested",)
+    if row.status not in wanted:
+        raise HTTPException(409, "orderState")
+    if action == "return_accept" and not body.restock:
+        row.held = False  # written off: it does not go back on the shelf
+    orders.cancel_locked(db, payment, row, action)
+    billing.audit(db, staff.id, f"order_{action}", row.id, amount=payment.amount_paise if payment else 0)
+    db.commit()
+    core.settle(db, limit=5)
+    return order_view(db, db.get(StoreOrder, order_id, populate_existing=True))
+
+
+@router.get("/admin/live", dependencies=[require("admin", "store.manage")])
+def admin_live(db: DB):
+    rows = db.scalars(select(LiveSession).order_by(LiveSession.starts_at.desc()).limit(200))
+    return {"items": [{"id": r.id, "title": orders.names(r, "en"), "starts_at": _iso(r.starts_at), "state": r.state,
+                       "booked": r.booked, "capacity": r.capacity, "price_paise": r.price_paise}
+                      for r in rows]}  # fmt: skip
+
+
+@router.post("/admin/live", status_code=201)
+def admin_add_live(db: DB, staff: Manager, body: LiveIn):
+    _checked(body.titles, body.about)
+    host = db.get(Astrologer, body.host_astrologer_id)
+    if host is None or host.status != "approved":
+        raise HTTPException(422, "badHost")
+    if body.price_paise and body.price_paise < 100:
+        raise HTTPException(422, "badAmount")
+    data = body.model_dump(exclude={"titles", "about", "starts_at"})
+    row = LiveSession(id=new_id(), starts_at=_utc(body.starts_at), titles=json.dumps(body.titles, ensure_ascii=False),
+                      about=json.dumps(body.about, ensure_ascii=False), **data)  # fmt: skip
+    db.add(row)
+    billing.audit(db, staff.id, "live_add", row.id, after={"capacity": body.capacity, "price": body.price_paise})
+    db.commit()
+    return {"id": row.id}
+
+
+@router.post("/admin/live/{live_id}/{action}")
+def admin_move_live(live_id: str, action: Literal["start", "end", "cancel"], db: DB, staff: Manager):
+    billing.audit(db, staff.id, f"live_{action}", live_id)
+    row = _move_live(db, live_id, action)
+    db.commit()
+    return {"id": row.id, "state": row.state}

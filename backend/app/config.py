@@ -2,6 +2,7 @@
 
 from functools import lru_cache
 
+from pydantic import field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -109,6 +110,18 @@ class Settings(BaseSettings):
     seller_address: str = ""
     seller_gstin: str = ""
     sac_code: str = ""
+    # store goods and puja bookings have their own tax settings, to be filled by the owner; in production nothing
+    # physical is sold while the rate or the code is unset
+    store_tax_rate_bps: int | None = None
+    store_hsn_code: str = ""
+    puja_sac_code: str = ""
+    puja_cancel_hours: int = 24
+    store_return_days: int = 7
+
+    @field_validator("store_tax_rate_bps", mode="before")
+    @classmethod
+    def _unset(cls, value):
+        return None if value == "" else value  # an empty line in .env means "to be filled"
 
     @property
     def production(self) -> bool:

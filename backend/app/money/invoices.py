@@ -44,7 +44,8 @@ def issue(db: Session, payment: Payment, description_key: str) -> Invoice:
     row = Invoice(
         id=new_id(), user_id=payment.user_id, payment_id=payment.id, number=next_number(db, "KM", at),
         taxable_paise=taxable, rate_bps=quote.tax_rate_bps, inclusive=quote.tax_inclusive,
-        tax_paise=tax, total_paise=total, description_key=description_key, sac=s.sac_code,
+        tax_paise=tax, total_paise=total, description_key=description_key,
+        sac=billing.tax_setup(payment.product_type, s)[1],
         gstin=s.seller_gstin, seller_enc=encrypt({"name": s.seller_name, "address": s.seller_address}),
         buyer_enc=buyer, issued_at=at,
     )  # fmt: skip
