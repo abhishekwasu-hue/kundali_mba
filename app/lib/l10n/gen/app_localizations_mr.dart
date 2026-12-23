@@ -2643,4 +2643,173 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get ticketStatus_closed => 'बंद';
+
+  @override
+  String get askTitle => 'माझ्या कुंडलीबद्दल विचारा';
+
+  @override
+  String get askAutomated => 'हे स्वयंचलित मार्गदर्शन आहे; हा ज्योतिषाचा सल्ला नाही.';
+
+  @override
+  String get askHint => 'तुमचा प्रश्न एक-दोन वाक्यांत लिहा';
+
+  @override
+  String get askSend => 'उत्तर पाहा';
+
+  @override
+  String askRemaining(String count) {
+    return 'आज शिल्लक प्रश्न: $count';
+  }
+
+  @override
+  String get askLimit => 'आजचे प्रश्न संपले. उद्या पुन्हा विचारा.';
+
+  @override
+  String get askChoose => 'तुमचा प्रश्न कोणत्या विषयाचा आहे?';
+
+  @override
+  String get askAiConsent => 'उत्तराची मांडणी करण्यासाठी AI वापरा';
+
+  @override
+  String get askAiConsentHelp =>
+      'कुंडलीचे निष्कर्ष आणि तुम्ही लिहिलेले शब्द AI सेवेकडे (Anthropic) पाठवले जाऊ शकतात. जन्म किंवा संपर्क तपशील दिसल्यास तुमचे शब्द पाठवत नाही, पण ही ओळख पूर्ण अचूक नसते; म्हणून प्रश्नात वैयक्तिक तपशील लिहू नका.';
+
+  @override
+  String get askByAi => 'AI ने मांडणी केलेले';
+
+  @override
+  String get askByRules => 'कुंडलीच्या नियमांवरून';
+
+  @override
+  String get askAstrologer => 'ज्योतिषाशी बोला';
+
+  @override
+  String get askClear => 'जुने प्रश्न काढून टाका';
+
+  @override
+  String get con_ai_assistant => 'AI कडून उत्तराची मांडणी';
+
+  @override
+  String get con_ai_assistant_help => 'कुंडलीचे निष्कर्ष आणि तुम्ही लिहिलेले शब्द AI सेवेकडे पाठवणे.';
+
+  @override
+  String get con_whatsapp => 'WhatsApp वर सूचना';
+
+  @override
+  String get con_whatsapp_help => 'तुमच्या फोन नंबरवर WhatsApp सूचना पाठवणे.';
+
+  @override
+  String get shareCard => 'चित्र म्हणून शेअर करा';
+
+  @override
+  String get shareChartTitle => 'लग्न कुंडली';
+
+  @override
+  String get shareWhat => 'चित्रावर काय दाखवायचे?';
+
+  @override
+  String get shareName => 'नावासह';
+
+  @override
+  String get shareBirth => 'नाव आणि जन्मतपशीलासह';
+
+  @override
+  String get referTitle => 'मित्राला बोलवा';
+
+  @override
+  String get referHelp =>
+      'हा कोड मित्राला पाठवा. नवीन खाते उघडल्यावर सात दिवसांत त्यांनी तो इथे लिहावा. सध्या कोणतेही बक्षीस दिले जात नाही.';
+
+  @override
+  String referJoined(String count) {
+    return 'तुमच्या कोडने आलेले: $count';
+  }
+
+  @override
+  String get referEnter => 'मित्राचा कोड';
+
+  @override
+  String get referApply => 'कोड वापरा';
+
+  @override
+  String get referDone => 'कोड नोंदवला.';
+
+  @override
+  String get codeNotAllowed => 'या खात्यावर हा कोड वापरता येत नाही.';
+
+  @override
+  String get web_home => 'मुख्यपृष्ठ';
+
+  @override
+  String get web_tagline => 'मराठी, हिंदी आणि इंग्रजीत मोफत कुंडली आणि पंचांग';
+
+  @override
+  String get web_kundli => 'कुंडली';
+
+  @override
+  String get web_kundliIntro =>
+      'जन्मतारीख, वेळ आणि ठिकाणावरून लग्न, ग्रहस्थिती, नवमांश आणि दशा यांची गणना होते. मजकूर आत्मचिंतन आणि कृतीसाठी मार्गदर्शन म्हणून दिला जातो.';
+
+  @override
+  String get web_matching => 'गुणमिलन';
+
+  @override
+  String get web_matchingIntro =>
+      'अष्टकूट पद्धतीत वर्ण, वश्य, तारा, योनी, ग्रहमैत्री, गण, भकूट आणि नाडी या आठ कूटांचे मिळून ३६ गुण तपासले जातात; सोबत मंगळ दोषही पाहिला जातो. गुण हा निर्णयाचा फक्त एक भाग आहे.';
+
+  @override
+  String get web_panchang => 'आजचे पंचांग';
+
+  @override
+  String get web_panchangFor => 'पुणे येथील पंचांग, भारतीय प्रमाण वेळ. इतर ठिकाणांसाठी ॲप वापरा.';
+
+  @override
+  String get web_horoscope => 'राशीभविष्य';
+
+  @override
+  String get web_horoscopeIntro => 'चंद्र राशीनुसार आजचे भविष्य';
+
+  @override
+  String get web_astrologers => 'ज्योतिषी';
+
+  @override
+  String web_years(String count) {
+    return 'अनुभव: $count वर्षे';
+  }
+
+  @override
+  String get web_learn => 'शिका';
+
+  @override
+  String get web_openApp => 'ॲप उघडा';
+
+  @override
+  String get web_noTracking => 'या पानांवर कोणताही मागोवा किंवा कुकी वापरली जात नाही.';
+
+  @override
+  String get badReferral => 'हा कोड बरोबर नाही.';
+
+  @override
+  String get shareChartOnly => 'फक्त कुंडली';
+
+  @override
+  String get signInNeeded => 'यासाठी आधी साइन इन करा.';
+
+  @override
+  String get careMessage =>
+      'तुम्ही खूप कठीण काळातून जात आहात असे वाटते. तुम्ही एकटे नाही आहात. अशा वेळी कुंडली पाहण्यापेक्षा कोणाशी तरी बोलणे महत्त्वाचे आहे. तुम्ही तातडीच्या धोक्यात असाल तर आत्ताच तुमच्या भागातील आपत्कालीन सेवेशी संपर्क करा, किंवा विश्वासातील एखाद्या व्यक्तीला सांगा आणि त्यांच्यासोबत राहा.';
+
+  @override
+  String careHelpline(String helpline) {
+    return 'मदत क्रमांक: $helpline';
+  }
+
+  @override
+  String get helplineNeeded => 'आधी मदत क्रमांक (ASSISTANT_HELPLINE) भरा.';
+
+  @override
+  String get publicListing => 'माझे नाव सार्वजनिक वेबसाइटवर दाखवा';
+
+  @override
+  String get publicListingHelp => 'नाव, विषय आणि अनुभव लॉग इन न केलेल्या लोकांनाही दिसतील.';
 }

@@ -35,7 +35,8 @@ addresses, notes) are encrypted.
 | user_roles, grievances, breach_records, retention_settings | | | A, I |
 | session_preview_consents | session_id, user_id, profile_id, version, given_at, withdrawn_at | P | E |
 | appointments, session_consents, session_summaries, astrologer_notes, astrologer_strikes | | P | E |
-| assistant_questions | profile_id, text_enc, answer_enc | P | F |
+| assistant_questions | profile_id, data_enc, created_at | P | F |
+| outbox | user_id, channel, category, code, params_enc, send_after, attempts | P | H |
 | refunds, payouts, earnings | ledger txn ids, gateway refs, status | | money |
 | invoices, invoice_counters | number (gap-free per year), taxable_paise, rate, inclusive, tax_paise, sac, gstin, buyer and seller snapshot / fy, last_number | L | money |
 | subscriptions, entitlements, report_orders | user_id, plan_id or report_id, path, status, period_end | P | C, D |

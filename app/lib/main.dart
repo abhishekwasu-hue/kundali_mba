@@ -11,6 +11,7 @@ import 'screens/consult/appointments.dart';
 import 'screens/consult/astrologer.dart';
 import 'screens/consult/session.dart';
 import 'screens/consult/user.dart';
+import 'screens/engage.dart';
 import 'screens/form.dart';
 import 'screens/free/horoscope.dart';
 import 'screens/free/learn.dart';
@@ -106,6 +107,11 @@ GoRouter buildRouter() => GoRouter(
       path: '/profiles/:id/charts',
       pageBuilder: (c, s) => _page(c, s, ChartsScreen(id: s.pathParameters['id']!)),
     ),
+    GoRoute(
+      path: '/profiles/:id/ask',
+      pageBuilder: (c, s) => _page(c, s, AskScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/referral', pageBuilder: (c, s) => _page(c, s, const ReferralScreen())),
     GoRoute(path: '/reports', pageBuilder: (c, s) => _page(c, s, const CatalogueScreen())),
     GoRoute(
       path: '/reports/order/:id',

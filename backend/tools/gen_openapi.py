@@ -6,7 +6,7 @@ from pathlib import Path
 from fastapi import APIRouter, FastAPI
 from fastapi.openapi.utils import get_openapi
 
-from backend.app import accounts, engagement, free, free_profiles
+from backend.app import accounts, assistant, engagement, free, free_profiles, share
 from backend.app.consult import admin as consult_admin
 from backend.app.consult import appointments as consult_appointments
 from backend.app.consult import calls as consult_calls
@@ -20,6 +20,7 @@ PATH = FOLDER / "A.json"
 PATH_B = FOLDER / "B.json"
 PATH_C = FOLDER / "C.json"
 PATH_E = FOLDER / "E.json"
+PATH_F = FOLDER / "F.json"
 
 
 def _document(title: str, *routers: APIRouter) -> str:
@@ -51,9 +52,15 @@ def document_e() -> str:
                      consult_calls.router)  # fmt: skip
 
 
+def document_f() -> str:
+    """The M7 assistant and share cards."""
+    return _document("Assistant and share cards (M7)", assistant.router, share.router)
+
+
 if __name__ == "__main__":
     FOLDER.mkdir(parents=True, exist_ok=True)
     PATH.write_text(document(), encoding="utf-8")
     PATH_B.write_text(document_b(), encoding="utf-8")
     PATH_C.write_text(document_c(), encoding="utf-8")
     PATH_E.write_text(document_e(), encoding="utf-8")
+    PATH_F.write_text(document_f(), encoding="utf-8")

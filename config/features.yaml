@@ -24,14 +24,14 @@ consult_voice: false
 consult_video: false
 appointments: false
 live_sessions: false
-assistant: true
+assistant: false
 store: false
 puja: false
 push: false
 email_notices: false
 whatsapp: false
 referrals: false
-share_cards: true
+share_cards: false
 admin: true
 support: true
-public_site: true
+public_site: false

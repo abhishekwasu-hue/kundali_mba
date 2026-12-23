@@ -74,6 +74,10 @@ class ProfileIn(BaseModel):
     experience_years: int | None = Field(None, ge=0, le=80)
 
 
+class ListingIn(BaseModel):
+    listed: bool
+
+
 class RatesIn(BaseModel):
     """Paise per minute for each kind offered; a kind left out keeps its rate."""
 
@@ -132,6 +136,7 @@ def status_view(db, a: Astrologer) -> dict:
     return {
         "id": a.id, "status": a.status, "display_name": a.display_name, "test_done": "answers" in decrypt(app.data_enc),
         "test_passed": app.test_passed, "interview_at": iso(app.interview_at), "kyc_status": a.kyc_status,
+        "public_listing": a.public_listing,
         "agreement_version": app.agreement_version or None, "agreement_needed": consult(db)["agreement_version"],
         "online": a.online, "rates": rates_of(db, a.id), "bio": decrypt(a.bio_enc) if a.bio_enc else {},
         "languages": untag(a.languages), "skills": untag(a.skills), "photo_url": a.photo_url,
@@ -219,6 +224,14 @@ def profile(db: DB, me: Me, body: ProfileIn):
         a.languages = tags(body.languages)
     if body.skills:
         a.skills = tags(body.skills)
+    db.commit()
+    return status_view(db, a)
+
+
+@router.put("/public-listing", dependencies=[write_limit])
+def public_listing(db: DB, me: Me, body: ListingIn):
+    a = my_astrologer(db, adult(me), lock=True)
+    a.public_listing = body.listed
     db.commit()
     return status_view(db, a)
 

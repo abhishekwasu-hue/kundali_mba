@@ -478,7 +478,7 @@ void main() {
       ..side = 'astrologer'
       ..state = 'requested';
     await server.open(tester, '/astrologer');
-    await tap(tester, find.byType(Switch));
+    await tap(tester, find.byType(Switch).first);
     expect(server.bodies['PUT /astrologer/status'], {'online': true});
     await tap(tester, find.widgetWithText(FilledButton, 'Open'));
     // the server shows the chart and questions only after the request is accepted

@@ -243,6 +243,7 @@ class SettingsScreen extends ConsumerWidget {
                 link(Icons.inbox_outlined, l.inbox, '/inbox'),
                 link(Icons.notifications_outlined, l.notificationSettings, '/notification-settings'),
                 link(Icons.support_agent_outlined, l.forAstrologers, '/astrologer'),
+                if (ref.watch(flagProvider('referrals'))) link(Icons.card_giftcard, l.referTitle, '/referral'),
               ],
             ),
           ),

@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../engage.dart';
 
 /// Whether `/meta` lists a module as on. While the settings are not known (offline), only the Phase 1 pages show.
 final flagProvider = Provider.family<bool, String>(
@@ -112,11 +113,19 @@ class ProfileTools extends ConsumerWidget {
       if (on('alerts')) (Icons.notifications_none, l.upcoming, '/profiles/$id/alerts'),
       if (on('dasha_explorer')) (Icons.timeline, l.dashaExplorer, '/profiles/$id/dasha'),
       if (on('vargas')) (Icons.grid_view, l.chartViewer, '/profiles/$id/charts'),
+      if (on('assistant')) (Icons.question_answer_outlined, l.askTitle, '/profiles/$id/ask'),
     ];
-    if (tiles.isEmpty) return const SizedBox.shrink();
+    final share = on('share_cards');
+    if (tiles.isEmpty && !share) return const SizedBox.shrink();
     return Panel(
       title: l.profileTools,
-      child: TileGrid(tiles: tiles),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          TileGrid(tiles: tiles),
+          if (share) ShareChart(id: id),
+        ],
+      ),
     );
   }
 }

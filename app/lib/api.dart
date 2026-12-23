@@ -103,8 +103,8 @@ class Api {
       _decode(await _raw('POST', path, body: body, key: key, auth: true));
 
   /// A file that needs the sign-in, so a plain link cannot fetch it.
-  Future<Uint8List> download(String path, {Map<String, String>? query}) async =>
-      (await _raw('GET', path, query: query, auth: true)).bodyBytes;
+  Future<Uint8List> download(String path, {Map<String, String>? query, bool auth = true}) async =>
+      (await _raw('GET', path, query: query, auth: auth)).bodyBytes;
 
   Future<void> remove(String path) => _send('DELETE', path, auth: true);
 

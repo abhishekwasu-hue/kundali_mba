@@ -143,6 +143,14 @@ class _DeskState extends ConsumerState<_Desk> with Busy {
           RateForm(send: _send, rates: (s['rates'] as Map).cast<String, dynamic>()),
           ProfileForm(send: _send, status: s),
           HoursForm(send: _send, id: '${s['id']}'),
+          Panel(
+            child: SwitchListTile(
+              title: Text(l.publicListing),
+              subtitle: Text(l.publicListingHelp),
+              value: s['public_listing'] == true,
+              onChanged: busy ? null : (v) => _send(() => _api.put('/astrologer/public-listing', {'listed': v})),
+            ),
+          ),
         ],
         Panel(
           child: Column(

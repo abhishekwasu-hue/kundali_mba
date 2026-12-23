@@ -35,6 +35,16 @@ class Settings(BaseSettings):
     llm_model_simple: str = "claude-sonnet-5-6"
     llm_effort: str = "medium"
     usd_inr: float = 85.0
+    # "Ask about my kundli". The model is used only with a key above, a monthly cap above zero and the user's consent.
+    assistant_model: str = "claude-opus-5-6"
+    assistant_effort: str = "low"
+    assistant_monthly_cap_inr: float = 0.0
+    assistant_daily_questions: int = 5
+    assistant_daily_questions_subscriber: int = 20
+    assistant_helpline: str = ""  # shown to a person in distress. Production needs it for the assistant
+    public_base_url: str = ""  # of the public site, e.g. https://example.com: canonical links and the sitemap
+    app_url: str = ""  # where the web app is served; empty = the public pages link to no app
+    referral_max_invites: int = 50
     # Which sections are free. "*" = everything (Phase 1). Payments are not built.
     free_sections: str = "*"
 

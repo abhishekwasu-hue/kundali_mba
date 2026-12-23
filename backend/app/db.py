@@ -131,6 +131,20 @@ class Notification(Base):
     read_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
 
 
+class Outbox(Base):
+    """A message to send once the change that caused it is committed, or when quiet hours end."""
+
+    __tablename__ = "outbox"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    channel: Mapped[str] = mapped_column(String(8))  # push | email | whatsapp
+    category: Mapped[str] = mapped_column(String(32), info=PERSONAL)
+    code: Mapped[str] = mapped_column(String(32), info=PERSONAL)
+    params_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    send_after: Mapped[datetime] = mapped_column(DateTime, default=now, index=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+
+
 class NotificationSettings(Base):
     __tablename__ = "notification_settings"
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
@@ -187,6 +201,40 @@ class AlertState(Base):
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     checked_on: Mapped[date] = mapped_column(Date, index=True)
     sent_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+
+
+class AssistantQuestion(Base):
+    """One question to the assistant. The row counts towards the daily limit; its text may be cleared."""
+
+    __tablename__ = "assistant_questions"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    profile_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    data_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)  # {question, topic, answer, source, lang}
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, index=True, info=PERSONAL)
+
+
+class AssistantSpend(Base):
+    """What the AI assistant has cost in a month, for the spend cap. Holds nothing about any user."""
+
+    __tablename__ = "assistant_spend"
+    month: Mapped[str] = mapped_column(String(7), primary_key=True)
+    cost_inr: Mapped[float] = mapped_column(Float, default=0.0)
+
+
+class ReferralCode(Base):
+    __tablename__ = "referral_codes"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    code: Mapped[str] = mapped_column(String(12), unique=True, index=True, info=PERSONAL)
+
+
+class Referral(Base):
+    """`user_id` is the person who joined with a code; one referral each."""
+
+    __tablename__ = "referrals"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    referrer_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
 
 
 class FeatureFlag(Base):
