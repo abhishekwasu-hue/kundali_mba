@@ -62,6 +62,21 @@ class Settings(BaseSettings):
     run_worker_in_api: bool = True
     cors_origins: str = ""
 
+    # money (docs/modules/money_core.md). Nothing is sold until a gateway and prices are set.
+    payment_gateway: str = ""  # "razorpay", or "fake" (tests and development only)
+    razorpay_key_id: str = ""
+    razorpay_key_secret: str = ""
+    razorpay_webhook_secret: str = ""
+    billing_file: str = ""  # empty = config/billing.yaml
+    reports_file: str = ""  # empty = config/reports.yaml
+    quote_minutes: int = 15
+    tax_rate_bps: int = 1800  # 18%
+    tax_inclusive: bool = True  # catalogue prices already contain the tax
+    seller_name: str = ""
+    seller_address: str = ""
+    seller_gstin: str = ""
+    sac_code: str = ""
+
     @property
     def production(self) -> bool:
         return self.app_env == "production"

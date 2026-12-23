@@ -1,0 +1,99 @@
+"""Daily check that the books agree (docs/modules/money_core.md). It reports; it never moves money."""
+
+from datetime import datetime, timedelta
+
+from sqlalchemy import func, select, update
+from sqlalchemy.orm import Session
+
+from backend.app.db import now
+from backend.app.money.core import PAID, alert
+from backend.app.money.gateway import NotConfigured, get_gateway
+from backend.app.money.models import (
+    CreditLot,
+    Invoice,
+    LedgerEntry,
+    Payment,
+    ReconciliationAlert,
+    ReconciliationRun,
+    Refund,
+    ReportOrder,
+    Subscription,
+    Wallet,
+    WalletAccount,
+)
+from backend.app.security import new_id
+
+
+def _problems(db: Session, current: datetime):
+    total = func.sum(LedgerEntry.amount_paise)
+    for txn in db.scalars(select(LedgerEntry.txn_id).group_by(LedgerEntry.txn_id).having(total != 0)):
+        yield "unbalancedTxn", txn
+    for wallet in db.scalars(select(Wallet).execution_options(populate_existing=True)).all():
+        mine = select(WalletAccount.id).where(WalletAccount.user_id == wallet.user_id)
+        booked = db.scalar(select(func.coalesce(total, 0)).where(LedgerEntry.account_id.in_(mine)))
+        lots = db.scalar(select(func.coalesce(func.sum(CreditLot.remaining_paise), 0))
+                         .where(CreditLot.user_id == wallet.user_id))  # fmt: skip
+        if booked != wallet.cached_balance_paise:
+            yield "walletMismatch", ""
+        if lots != booked:
+            yield "lotMismatch", ""
+    uninvoiced = select(Payment.id).where(Payment.status.in_(PAID), Payment.provider != "wallet",
+                                          Payment.id.not_in(select(Invoice.payment_id)))  # fmt: skip
+    for payment_id in db.scalars(uninvoiced):
+        yield "missingInvoice", payment_id
+    for refund_id in db.scalars(select(Refund.id).where(Refund.status == "pending",
+                                                        Refund.created_at < current - timedelta(days=1))):  # fmt: skip
+        yield "refundPending", refund_id
+    stuck = select(ReportOrder.id).where(
+        ReportOrder.status == "queued", ReportOrder.created_at < current - timedelta(days=1)
+    )
+    for order_id in db.scalars(stuck):
+        yield "reportStuck", order_id
+    waiting = db.scalars(select(Payment).where(
+        Payment.provider == "razorpay", Payment.status == "created", Payment.provider_ref.startswith("order_"),
+        Payment.created_at.between(current - timedelta(days=3), current - timedelta(hours=1)))).all()  # fmt: skip
+    try:
+        gateway = get_gateway()
+    except NotConfigured:
+        return
+    for payment in waiting:
+        try:
+            if gateway.order_status(payment.provider_ref) == "paid":
+                yield "missedCapture", payment.id
+        except Exception:
+            yield "gatewayUnreachable", payment.id
+
+
+def run(db: Session, at: datetime | None = None) -> ReconciliationRun:
+    """One reconciliation, committed."""
+    current = at or now()
+    found = list(_problems(db, current))
+    record = ReconciliationRun(id=new_id(), at=current, alerts=len(found),
+                               checked=db.scalar(select(func.count()).select_from(Payment)))  # fmt: skip
+    db.add(record)
+    for code, ref in found:
+        alert(db, code, ref, record.id)
+    db.commit()
+    return record
+
+
+def daily(db: Session, at: datetime | None = None) -> bool:
+    """Called by the worker: once a day, also closing subscriptions that ran out."""
+    current = at or now()
+    last = db.scalar(select(func.max(ReconciliationRun.at)))
+    if last and current - last < timedelta(days=1):
+        return False
+    db.execute(update(Subscription).where(Subscription.status == "active",
+                                          Subscription.period_end < current - timedelta(days=3))
+               .values(status="expired"))  # fmt: skip
+    run(db, current)
+    return True
+
+
+def report(db: Session) -> dict:
+    runs = db.scalars(select(ReconciliationRun).order_by(ReconciliationRun.at.desc()).limit(10)).all()
+    alerts = db.scalars(select(ReconciliationAlert).order_by(ReconciliationAlert.id.desc()).limit(100)).all()
+    return {
+        "runs": [{"id": r.id, "at": r.at.isoformat() + "Z", "payments": r.checked, "alerts": r.alerts} for r in runs],
+        "alerts": [{"code": a.code, "ref": a.ref, "at": a.at.isoformat() + "Z"} for a in alerts],
+    }

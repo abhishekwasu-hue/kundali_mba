@@ -1,0 +1,156 @@
+"""Payment providers. The gateway is Razorpay-shaped; "fake" behaves the same without a network. The store
+adapters (Play, Apple) refuse everything until one is installed for a configured store."""
+
+import base64
+import hashlib
+import hmac
+import json
+import urllib.error
+import urllib.request
+from dataclasses import dataclass
+from typing import Protocol
+
+from backend.app.config import get_settings
+from backend.app.security import new_id
+
+
+class NotConfigured(RuntimeError):
+    pass
+
+
+class BadSignature(ValueError):
+    pass
+
+
+class Rejected(RuntimeError):
+    """The provider answered and said no: nothing happened there."""
+
+
+@dataclass
+class Event:
+    event_id: str
+    type: str  # paid|failed|refunded|sub_charged|sub_cancelled|sub_halted|ignored
+    order_ref: str = ""
+    payment_ref: str = ""
+    subscription_ref: str = ""
+    refund_ref: str = ""
+    amount_paise: int = 0
+    currency: str = "INR"
+    period_end: int | None = None  # unix seconds
+
+
+@dataclass
+class StorePurchase:
+    transaction_id: str
+    product_id: str
+    account_id: str  # obfuscatedAccountId / appAccountToken: our payment id
+    state: str = "purchased"  # purchased|pending|cancelled
+
+
+class Store(Protocol):
+    def verify(self, product_id: str, token: str) -> StorePurchase: ...
+    def acknowledge(self, product_id: str, token: str, consumable: bool) -> None: ...
+    def parse_notification(self, headers: dict, body: bytes) -> Event: ...  # raises BadSignature
+    def report_external(self, payment_id: str, amount_paise: int) -> None: ...
+
+
+# Play and Apple need service credentials and are to be confirmed against current platform documentation
+# (docs/modules/money_core.md), so no adapter is installed by default.
+STORES: dict[str, Store] = {}
+
+
+def get_store(name: str) -> Store:
+    if name not in STORES:
+        raise NotConfigured(name)
+    return STORES[name]
+
+
+def _https(key_id: str, secret: str, method: str, path: str, body: dict | None, idempotency: str) -> dict:
+    basic = base64.b64encode(f"{key_id}:{secret}".encode()).decode()
+    headers = {"Authorization": f"Basic {basic}", "Content-Type": "application/json"}
+    if idempotency:
+        headers["X-Refund-Idempotency"] = idempotency
+    data = None if body is None else json.dumps(body).encode()
+    request = urllib.request.Request(f"https://api.razorpay.com/v1{path}", data, headers, method=method)  # noqa: S310
+    try:
+        with urllib.request.urlopen(request, timeout=20) as reply:  # noqa: S310
+            return json.load(reply)
+    except urllib.error.HTTPError as error:
+        if 400 <= error.code < 500 and error.code not in (408, 409, 429):
+            raise Rejected(str(error.code)) from error
+        raise
+
+
+class Razorpay:
+    def __init__(self, key_id: str, secret: str, webhook_secret: str, call=_https) -> None:
+        self.key_id, self._secret, self._webhook_secret, self._call = key_id, secret, webhook_secret, call
+
+    def _send(self, method: str, path: str, body: dict | None = None, idempotency: str = "") -> dict:
+        return self._call(self.key_id, self._secret, method, path, body, idempotency)
+
+    def create_order(self, amount_paise: int, currency: str, receipt: str) -> str:
+        return self._send("POST", "/orders", {"amount": amount_paise, "currency": currency, "receipt": receipt})["id"]
+
+    def create_subscription(self, plan_ref: str, total_count: int) -> str:
+        return self._send("POST", "/subscriptions", {"plan_id": plan_ref, "total_count": total_count})["id"]
+
+    def cancel_subscription(self, subscription_id: str) -> None:
+        self._send("POST", f"/subscriptions/{subscription_id}/cancel", {"cancel_at_cycle_end": 1})
+
+    def refund(self, payment_id: str, amount_paise: int, idempotency: str) -> tuple[str, str]:
+        body = {"amount": amount_paise, "receipt": idempotency}
+        reply = self._send("POST", f"/payments/{payment_id}/refund", body, idempotency)
+        return reply["id"], reply.get("status", "pending")
+
+    def order_status(self, order_id: str) -> str:
+        return self._send("GET", f"/orders/{order_id}").get("status", "")
+
+    def sign(self, body: bytes) -> str:
+        return hmac.new(self._webhook_secret.encode(), body, hashlib.sha256).hexdigest()
+
+    def parse_webhook(self, headers: dict, body: bytes) -> Event:
+        given = headers.get("x-razorpay-signature", "")
+        if not hmac.compare_digest(given.encode(), self.sign(body).encode()):
+            raise BadSignature("razorpay")
+        data = json.loads(body)
+        name, payload = data.get("event", ""), data.get("payload", {})
+
+        def entity(kind: str) -> dict:
+            return payload.get(kind, {}).get("entity", {})
+
+        payment, refund, sub = entity("payment"), entity("refund"), entity("subscription")
+        event = Event(headers.get("x-razorpay-event-id") or hashlib.sha256(body).hexdigest(), "ignored")
+        event.order_ref, event.payment_ref = payment.get("order_id") or "", payment.get("id") or ""
+        event.amount_paise, event.currency = int(payment.get("amount") or 0), payment.get("currency") or "INR"
+        # a subscription's charge has its own order and invoice; it is handled by subscription.charged alone
+        if name in ("payment.captured", "order.paid") and not payment.get("invoice_id"):
+            event.type = "paid"
+        elif name == "payment.failed":
+            event.type = "failed"
+        elif name == "refund.processed":
+            event.type, event.refund_ref = "refunded", refund.get("id") or ""
+            event.payment_ref, event.amount_paise = refund.get("payment_id") or "", int(refund.get("amount") or 0)
+        elif name.startswith("subscription."):
+            event.subscription_ref, event.period_end = sub.get("id") or "", sub.get("current_end")
+            kinds = {"charged": "sub_charged", "cancelled": "sub_cancelled", "halted": "sub_halted"}
+            event.type = kinds.get(name.split(".")[1], "ignored")
+        return event
+
+
+def _fake_call(key_id, secret, method, path, body, idempotency) -> dict:
+    if path == "/orders":
+        return {"id": "order_" + new_id()[:14]}
+    if path == "/subscriptions":
+        return {"id": "sub_" + new_id()[:14]}
+    if path.endswith("/refund"):
+        return {"id": "rfnd_" + idempotency[:14], "status": "processed"}
+    return {"status": "created"}
+
+
+def get_gateway() -> Razorpay:
+    s = get_settings()
+    if s.payment_gateway == "fake" and not s.production:
+        return Razorpay("rzp_test_fake", "", s.razorpay_webhook_secret or "fake-webhook-secret", _fake_call)
+    if s.payment_gateway == "razorpay" and s.razorpay_key_id and s.razorpay_key_secret and s.razorpay_webhook_secret:
+        return Razorpay(s.razorpay_key_id, s.razorpay_key_secret, s.razorpay_webhook_secret)
+    raise NotConfigured("gateway")
