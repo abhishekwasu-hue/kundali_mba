@@ -226,7 +226,7 @@ def _edges(p: DayPanchang) -> list[datetime]:
     for x in [p.rahu_kalam, p.yamaganda, p.gulika, p.abhijit, *p.choghadiya[:8]]:
         moments += [x.start, x.end]
     first, last = p.sunrise.astimezone(UTC), p.sunset.astimezone(UTC)
-    inside = {m.astimezone(UTC) for m in moments}
+    inside = {m.astimezone(UTC).replace(microsecond=0) for m in moments}
     return sorted({first, last} | {m for m in inside if first < m < last})
 
 
