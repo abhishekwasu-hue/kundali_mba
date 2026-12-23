@@ -20,11 +20,13 @@ Update: `git pull && sudo docker compose up -d --build` (database migrations run
 
 ### Backups and restore
 
-Nightly at 02:30 (`deploy/backup.sh`): `pg_dump`, encrypted with gpg, to `/var/backups/kundli/`, kept 14 days.
+Nightly at 02:30 (`deploy/backup.sh`): `pg_dump`, encrypted with gpg, to `/var/backups/kundli/`, kept 14 days (`BACKUP_KEEP_DAYS` can only shorten this).
 Place names are left out (public data). Encryption uses `BACKUP_GPG_RECIPIENT` (a public key imported into root's
 keyring; the private key stays with the owner) or the passphrase file that `setup_vps.sh` creates in
 `/root/kundli-backup.passphrase`. **Copy that file off the server.** `BACKUP_OFFSITE` (an rsync destination) sends each
-file away; without it a lost server loses its backups too. A server set up with the earlier script has no key: run
+file away and deletes expired files there, so the destination must
+allow deleting (no object lock or versioning longer than 14 days); a failed copy is reported by `watch.sh` after 26
+hours. Without it a lost server loses its backups too. A server set up with the earlier script has no key: run
 `setup_vps.sh` again, or backups stop with an error.
 
 Restore (this **replaces** the current database):
@@ -33,6 +35,10 @@ Restore (this **replaces** the current database):
     bash deploy/restore.sh /var/backups/kundli/FILE.dump.gpg --replace
     docker compose start api
     docker compose exec -T api python -m backend.tools.load_gazetteer --data /srv/backend/data
+
+The script prints the database it will write to. The old data is dropped and the backup loaded in one transaction, so
+a backup that cannot be restored changes nothing. With a managed database (`BACKUP_DB_URL` set) the target must be
+named, or the script refuses: `RESTORE_DB_URL='postgresql://...' bash deploy/restore.sh FILE --replace`.
 
 The restore test (`python tools/restore_test.py postgresql://USER:PASSWORD@127.0.0.1:5432/postgres`) backs up,
 restores and compares every table on a local PostgreSQL, and checks that damaged or wrong-key files are refused. CI
