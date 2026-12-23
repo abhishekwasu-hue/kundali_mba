@@ -31,6 +31,8 @@ addresses, notes) are encrypted.
 | staff_totp | user_id, secret_enc, confirmed, last_step (deleted with the account, not exported) | | I |
 | grievances | user_id, ticket_id, source, status, summary_enc, received_at, ack_by, resolve_by, resolution_enc | P | I |
 | breach_records | detected_at, summary_enc, affected_count, actions_enc, notified_at (never deleted by the app) | | I |
+| user_roles, grievances, breach_records, retention_settings | | | A, I |
+| session_preview_consents | session_id, user_id, profile_id, version, given_at, withdrawn_at | P | E |
 | appointments, session_consents, session_summaries, astrologer_notes, astrologer_strikes | | P | E |
 | assistant_questions | profile_id, text_enc, answer_enc | P | F |
 | refunds, payouts, earnings | ledger txn ids, gateway refs, status | | money |

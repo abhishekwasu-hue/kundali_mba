@@ -157,6 +157,21 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
                 Text(l.consultRequest, textAlign: TextAlign.center, style: context.text.titleMedium),
               Text(perMinute(context, view['rate_paise'], lang), textAlign: TextAlign.center),
               const SizedBox(height: 16),
+              if (astrologer) ...[
+                RequestPreview(sessionId: widget.id),
+                const SizedBox(height: 16),
+              ] else if (view['preview_shared'] == true) ...[
+                Text(l.previewSharedNow, textAlign: TextAlign.center, style: context.text.bodySmall),
+                TextButton(
+                  onPressed: busy
+                      ? null
+                      : () => run(() async {
+                          await ref.read(apiProvider).remove('/sessions/${widget.id}/preview-consent');
+                          await _link.refresh();
+                        }),
+                  child: Text(l.stopPreview),
+                ),
+              ],
               if (astrologer)
                 Wrap(
                   alignment: WrapAlignment.center,
@@ -471,6 +486,43 @@ class MessageBubble extends ConsumerWidget {
 
 /// "07:45:00" -> "07:45"; empty when the time is not known.
 String _hourMinute(Object? time) => '${time ?? ''}'.split(':').take(2).join(':');
+
+/// The question and kundli summary of a request that is still waiting, if the client agreed to show them.
+class RequestPreview extends ConsumerWidget {
+  const RequestPreview({super.key, required this.sessionId});
+
+  final String sessionId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    return Loader<Map<String, dynamic>>(
+      id: sessionId,
+      load: () => ref.read(apiProvider).read('/sessions/$sessionId/preview', auth: true),
+      builder: (context, p) {
+        if (p['shared'] != true) return Text(l.previewNotShared, textAlign: TextAlign.center);
+        final h = p['summary'] as Map<String, dynamic>?;
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(l.previewTitle, style: context.text.titleSmall),
+            for (final q in p['questions'] as List) Text('• $q'),
+            if (h != null) ...[
+              if (h['lagna_sign'] != null)
+                Text('${term('terms', 'lagna', lang)}: ${signName(h['lagna_sign'] as int, lang)}'),
+              Text(
+                '${term('terms', 'moon_sign', lang)}: ${signName(h['moon_sign'] as int, lang)} · '
+                '${nakshatraName(h['nakshatra'] as int, lang)}',
+              ),
+              Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
+            ],
+          ],
+        );
+      },
+    );
+  }
+}
 
 /// The shared chart with the engine's findings, for the astrologer while the user's consent stands.
 class Workspace extends ConsumerStatefulWidget {

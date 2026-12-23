@@ -723,6 +723,18 @@
       "title": "Platform",
       "type": "string"
      },
+     "preview_consent": {
+      "anyOf": [
+       {
+        "maxLength": 8,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preview Consent"
+     },
      "profile_id": {
       "anyOf": [
        {
@@ -4903,6 +4915,102 @@
      }
     },
     "summary": "Put Notes",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/preview": {
+   "get": {
+    "description": "For the requested astrologer while the request waits: the question and a kundli summary, under consent.",
+    "operationId": "request_preview_api_v1_sessions__session_id__preview_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Request Preview",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/preview-consent": {
+   "delete": {
+    "operationId": "withdraw_preview_consent_api_v1_sessions__session_id__preview_consent_delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Withdraw Preview Consent",
     "tags": [
      "E"
     ]

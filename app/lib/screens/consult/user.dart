@@ -413,7 +413,10 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
   /// The server's `min_minutes` setting is not published to the app; this is its default.
   static const minMinutes = 5;
   String _profile = '';
-  bool _consent = false;
+  bool _consent = false, _preview = false;
+
+  /// The version of the `previewConsent` text built into this app (the server refuses an old one).
+  static const previewNotice = '1';
   final _question = TextEditingController();
   int _version = 0;
   String _key = _newKey();
@@ -445,6 +448,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
         'platform': ref.read(platformProvider),
         if (_profile.isNotEmpty) 'profile_id': _profile,
         'share_consent': _profile.isNotEmpty && _consent,
+        if (_preview && (question.isNotEmpty || _profile.isNotEmpty)) 'preview_consent': previewNotice,
         if (question.isNotEmpty)
           'questions': [
             {'text': question},
@@ -514,6 +518,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                             onChanged: (v) => redraw(() {
                               _profile = v ?? '';
                               _consent = false;
+                              _preview = false;
                             }),
                           ),
                           if (_profile.isNotEmpty)
@@ -531,7 +536,16 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                             maxLines: 3,
                             minLines: 1,
                             decoration: InputDecoration(labelText: l.consultQuestion),
+                            onChanged: (_) => redraw(() {}),
                           ),
+                          if (_profile.isNotEmpty || _question.text.trim().isNotEmpty)
+                            CheckboxListTile(
+                              contentPadding: EdgeInsets.zero,
+                              controlAffinity: ListTileControlAffinity.leading,
+                              value: _preview,
+                              title: Text(l.previewConsent),
+                              onChanged: (v) => redraw(() => _preview = v ?? false),
+                            ),
                           FilledButton(
                             onPressed: enough && rate > 0 && (_profile.isEmpty || _consent) && !busy ? _request : null,
                             child: Text(switch (widget.type) {

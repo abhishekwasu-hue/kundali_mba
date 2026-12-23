@@ -142,6 +142,19 @@ class SessionConsent(Base):
     withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
 
 
+class SessionPreviewConsent(Base):
+    """The client's consent, per request, to show the question and a kundli summary before the astrologer accepts.
+    `version` is the notice shown (preview.NOTICE_VERSION)."""
+
+    __tablename__ = "session_preview_consents"
+    session_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = _user()
+    profile_id: Mapped[str | None] = mapped_column(String(32), info=PERSONAL)
+    version: Mapped[str] = mapped_column(String(8), info=PERSONAL)
+    given_at: Mapped[datetime] = _when()
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+
+
 class Message(Base):
     __tablename__ = "messages"
     __table_args__ = (UniqueConstraint("session_id", "seq"), UniqueConstraint("session_id", "sender", "client_id"))

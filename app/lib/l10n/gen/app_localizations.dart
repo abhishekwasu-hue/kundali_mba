@@ -3342,6 +3342,12 @@ abstract class AppLocalizations {
   /// **'The astrologer is not online right now.'**
   String get astrologerOffline;
 
+  /// No description provided for @previewNoticeOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'The consent text has changed. Please update the app.'**
+  String get previewNoticeOutdated;
+
   /// No description provided for @shareConsentNeeded.
   ///
   /// In en, this message translates to:
@@ -3809,6 +3815,36 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your kundli is visible to the astrologer.'**
   String get sharedNow;
+
+  /// No description provided for @previewConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question.'**
+  String get previewConsent;
+
+  /// No description provided for @previewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this request'**
+  String get previewTitle;
+
+  /// No description provided for @previewNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'The client has not agreed to show anything before you accept.'**
+  String get previewNotShared;
+
+  /// No description provided for @previewSharedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'The astrologer can see your preview.'**
+  String get previewSharedNow;
+
+  /// No description provided for @stopPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop showing the preview'**
+  String get stopPreview;
 
   /// No description provided for @consultQuestion.
   ///
