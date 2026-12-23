@@ -11,5 +11,8 @@ The text comes from the **rules narrator**, the product's main path: no AI and n
 `backend/i18n/strings.yaml` (screen words) or `docs/language/glossary.json` (astrology terms); afterwards run
 `python tools/export_review.py` and `python tools/make_samples.py`.
 
+The calculation and interpretation rules for an astrologer: `astrology_rules.md`, written by
+`python tools/export_rules_review.py`; run it again after any change to the engine or findings rules.
+
 The whole Marathi and Hindi libraries, sentence by sentence: `library_mr.md`, `library_hi.md`. How to mark a
 correction (in Marathi and Hindi): `HOW_TO_REVIEW.md`.
