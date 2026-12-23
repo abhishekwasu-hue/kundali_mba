@@ -7,7 +7,7 @@ from pathlib import Path
 from types import SimpleNamespace
 
 import anthropic
-import httpx
+import httpx2  # the HTTP library the anthropic SDK itself uses
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
@@ -259,8 +259,8 @@ def test_erasing_stored_data_keeps_the_day_count(client, monkeypatch):
 
 
 def _status_error():
-    request = httpx.Request("POST", "http://test")
-    return anthropic.InternalServerError("x", response=httpx.Response(500, request=request), body=None)
+    request = httpx2.Request("POST", "http://test")
+    return anthropic.InternalServerError("x", response=httpx2.Response(500, request=request), body=None)
 
 
 def test_refusal_and_errors_fall_back_to_the_rules(client, monkeypatch):
@@ -272,7 +272,7 @@ def test_refusal_and_errors_fall_back_to_the_rules(client, monkeypatch):
     before = spent()
     use(monkeypatch, FakeModel(error=_status_error()))
     assert ask(client, me, pid).json()["source"] == "rules" and spent() == pytest.approx(before)
-    use(monkeypatch, FakeModel(error=anthropic.APITimeoutError(httpx.Request("POST", "http://test"))))
+    use(monkeypatch, FakeModel(error=anthropic.APITimeoutError(httpx2.Request("POST", "http://test"))))
     assert ask(client, me, pid).json()["source"] == "rules" and spent() > before  # it may have been billed
 
 
