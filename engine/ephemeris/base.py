@@ -40,3 +40,7 @@ class Ephemeris(ABC):
     @abstractmethod
     def next_sun_event(self, jd_ut: float, lat: float, lon: float, event: str) -> float | None:
         """Next 'rise' or 'set' of the centre of the Sun after jd_ut; None in polar day or night."""
+
+    @abstractmethod
+    def next_moon_event(self, jd_ut: float, lat: float, lon: float, event: str, days: float = 1.0) -> float | None:
+        """First moonrise or moonset (upper limb, refraction, parallax) within `days` after jd_ut, else None."""
