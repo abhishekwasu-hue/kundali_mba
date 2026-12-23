@@ -106,6 +106,9 @@ class Payment(Base):
     status: Mapped[str] = mapped_column(String(20), default="created", info=PERSONAL)
     platform: Mapped[str] = mapped_column(String(8), info=PERSONAL)  # as the client said
     path: Mapped[str] = mapped_column(String(16), info=PERSONAL)
+    # money that arrived but bought nothing (a second or wrong-amount charge): kept so that it can be refunded
+    ungranted: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    period_end: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)  # subscription charge: paid up to
     created_at: Mapped[datetime] = _when()
 
 
@@ -132,6 +135,7 @@ class Refund(Base):
     provider_refund_id: Mapped[str | None] = mapped_column(String(128))
     ledger_txn_id: Mapped[str] = mapped_column(String(32), default="")
     lot_id: Mapped[str | None] = mapped_column(String(32))
+    auto: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # the worker sends it
     reason_enc: Mapped[str | None] = mapped_column(Text)  # staff note, not part of the user's export
     created_at: Mapped[datetime] = _when()
 
@@ -214,6 +218,10 @@ class Subscription(Base):
     status: Mapped[str] = mapped_column(String(12), default="pending", info=PERSONAL)
     cancel_at_period_end: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
     period_end: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    # the gateway may still charge: true until the gateway has accepted a cancellation, whatever `status` says
+    mandate_live: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    mandate_cancel: Mapped[str] = mapped_column(String(12), default="", server_default="")  # now|cycle_end, wanted
+    refunded_at: Mapped[datetime | None] = mapped_column(DateTime)
     created_at: Mapped[datetime] = _when()
 
 

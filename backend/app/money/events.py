@@ -1,6 +1,6 @@
 """Verified provider events (webhooks and store notifications), stored raw and applied once."""
 
-from datetime import UTC, datetime
+from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select
 from sqlalchemy.orm import Session
@@ -11,6 +11,8 @@ from backend.app.money.gateway import Event
 from backend.app.money.ledger import insert_if_missing
 from backend.app.money.models import Payment, Subscription, WebhookEvent
 from backend.app.security import encrypt, new_id
+
+ORPHAN_AFTER = timedelta(hours=12)  # a refund still without its payment by now is reported, not asked for again
 
 
 def receive(db: Session, provider: str, event: Event, raw: bytes) -> bool:
@@ -25,7 +27,7 @@ def receive(db: Session, provider: str, event: Event, raw: bytes) -> bool:
         db.rollback()
         return False
     try:
-        apply(db, provider, event)
+        apply(db, provider, event, aged=now() - row.received_at > ORPHAN_AFTER)
         row.processed_at = now()
         db.commit()
     except Exception:
@@ -34,13 +36,15 @@ def receive(db: Session, provider: str, event: Event, raw: bytes) -> bool:
     return True
 
 
-def apply(db: Session, provider: str, e: Event) -> None:
+def apply(db: Session, provider: str, e: Event, aged: bool = False) -> None:
     if e.type == "paid":
         core.capture(db, provider, e.order_ref, e.payment_ref, e.amount_paise, e.currency)
     elif e.type == "failed":
         core.failed(db, provider, e.order_ref)
     elif e.type == "refunded":
-        core.provider_refunded(db, provider, e.payment_ref, e.refund_ref, e.amount_paise)
+        core.provider_refunded(db, provider, e.payment_ref, e.refund_ref, e.amount_paise, aged)
+    elif e.type == "refund_failed":
+        core.provider_refund_failed(db, provider, e.payment_ref, e.refund_ref, e.amount_paise)
     elif e.type.startswith("sub_"):
         _subscription(db, provider, e)
 
@@ -52,7 +56,7 @@ def _subscription(db: Session, provider: str, e: Event) -> None:
         core.alert(db, "unknownSubscription", e.subscription_ref)
         return
     if e.type == "sub_cancelled":
-        sub.cancel_at_period_end = True
+        sub.cancel_at_period_end, sub.mandate_live, sub.mandate_cancel = True, False, ""
         if sub.period_end is None or sub.period_end <= now():
             core.end_subscription(db, sub, "cancelled", revoke=False)
         return
@@ -65,7 +69,7 @@ def _subscription(db: Session, provider: str, e: Event) -> None:
         return
     first = core.locked_payment(db, Payment.target_id == sub.id, Payment.status.in_(("created", "failed")))
     if first is None:  # a renewal: a new payment on the terms of the last one
-        last = db.scalars(select(Payment).where(Payment.target_id == sub.id)
+        last = db.scalars(select(Payment).where(Payment.target_id == sub.id, Payment.ungranted.is_(False))
                           .order_by(Payment.created_at.desc())).first()  # fmt: skip
         first = Payment(
             id=new_id(), user_id=sub.user_id, quote_id=last.quote_id, provider=provider, provider_ref=e.payment_ref,

@@ -162,6 +162,8 @@ def upgrade() -> None:
     sa.Column('platform', sa.String(length=8), nullable=False),
     sa.Column('path', sa.String(length=16), nullable=False),
     sa.Column('created_at', sa.DateTime(), nullable=False),
+    sa.Column('ungranted', sa.Boolean(), server_default='0', nullable=False),
+    sa.Column('period_end', sa.DateTime(), nullable=True),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('provider', 'provider_payment_id'),
     sa.UniqueConstraint('provider', 'provider_ref')
@@ -222,6 +224,7 @@ def upgrade() -> None:
     sa.Column('lot_id', sa.String(length=32), nullable=True),
     sa.Column('reason_enc', sa.Text(), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=False),
+    sa.Column('auto', sa.Boolean(), server_default='0', nullable=False),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('provider_refund_id')
     )
@@ -260,6 +263,9 @@ def upgrade() -> None:
     sa.Column('cancel_at_period_end', sa.Boolean(), server_default='0', nullable=False),
     sa.Column('period_end', sa.DateTime(), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=False),
+    sa.Column('mandate_live', sa.Boolean(), server_default='0', nullable=False),
+    sa.Column('mandate_cancel', sa.String(length=12), server_default='', nullable=False),
+    sa.Column('refunded_at', sa.DateTime(), nullable=True),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_subscriptions_provider_ref'), 'subscriptions', ['provider_ref'], unique=False)

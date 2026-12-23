@@ -17,6 +17,7 @@ from backend.app.money.models import (
     Entitlement,
     Invoice,
     Payment,
+    Refund,
     ReportOrder,
     Subscription,
 )
@@ -91,6 +92,7 @@ class RouteIn(BaseModel):
 
 class PriceIn(BaseModel):
     kind: Literal["report", "plan"]
+    gateway_plan_id: str | None = Field(None, max_length=64)  # plans: the gateway plan that charges this price
     id: str = Field(max_length=32)
     price_paise: int | None = Field(None, ge=100, le=10_000_000)  # null = not on sale
 
@@ -191,14 +193,13 @@ def _verify(db, me: User, provider: str, payment_id: str, token: str) -> dict:
         raise HTTPException(422, "purchaseNotVerified") from error
     if (purchase.state, purchase.product_id, purchase.account_id) != ("purchased", product_id, payment.id):
         raise HTTPException(422, "purchaseNotVerified")
-    same = select(Payment).where(Payment.provider == provider, Payment.provider_payment_id == purchase.transaction_id)
-    other = db.scalars(same).first()
-    # a second purchase against one order is not acknowledged, so the store gives the money back
-    if (other and other.id != payment.id) or (payment.status in core.PAID and other is None):
-        raise HTTPException(409, "alreadyProcessed")
-    payment = core.capture(db, provider, payment.provider_ref, purchase.transaction_id, payment.amount_paise,
-                           payment.currency)  # fmt: skip
+    captured = core.capture(db, provider, payment.provider_ref, purchase.transaction_id, payment.amount_paise,
+                            payment.currency)  # fmt: skip
     db.commit()
+    # acknowledged only if this is the transaction recorded for the order; otherwise the store returns the money
+    if captured is None or captured.provider_payment_id != purchase.transaction_id:
+        raise HTTPException(409, "alreadyProcessed")
+    core.settle(db)
     try:  # after the grant; a failure is retried by verifying again
         store.acknowledge(product_id, token, consumable)
     except Exception as error:
@@ -241,6 +242,7 @@ def webhook(provider: Literal["razorpay", "play", "apple"], request: Request, db
         fresh = events.receive(db, provider, event, body)
     except core.Retry as error:
         raise HTTPException(409, "tryAgain") from error
+    core.settle(db)
     return {"ok": True, "duplicate": not fresh}
 
 
@@ -362,11 +364,14 @@ def subscribe(db: DB, me: Me, body: SubscribeIn, key: Key = None):
     buyer(me)
 
     def work() -> dict:
-        ledger.lock_wallet(db, me.id)  # one subscription at a time per person
-        running = select(Subscription.id).where(Subscription.user_id == me.id, Subscription.status == "active",
-                                                Subscription.period_end > now())  # fmt: skip
-        if db.scalar(running.limit(1)):
+        ledger.lock_wallet(db, me.id)  # one pending or live subscription per person
+        if core.running_subscription(db, me.id):
             raise HTTPException(409, "activeSubscription")
+        for old in db.scalars(select(Subscription).where(Subscription.user_id == me.id,
+                                                         Subscription.status.in_(("pending", "halted")))):  # fmt: skip
+            old.status = "cancelled"
+            if old.mandate_live:
+                old.mandate_cancel = "now"
         if body.quote_id:
             quote = billing.take_quote(db, me.id, body.quote_id, "subscription", body.plan_id)
         else:
@@ -376,10 +381,12 @@ def subscribe(db: DB, me: Me, body: SubscribeIn, key: Key = None):
         db.add(sub)
         db.flush()
         payment, intent = core.create_intent(db, me, quote, sub.id)
-        sub.provider_ref = payment.provider_ref
+        sub.provider_ref, sub.mandate_live = payment.provider_ref, quote.path == "gateway"
         return {"subscription_id": sub.id, "quote": billing.quote_view(quote), "payment": intent}
 
-    return core.idempotent(db, me.id, "subscribe", key, body.model_dump(), work)
+    reply = core.idempotent(db, me.id, "subscribe", key, body.model_dump(), work)
+    core.settle(db)  # a subscription given up for this one must not be charged
+    return reply
 
 
 def _current(db, me: User) -> Subscription | None:
@@ -407,20 +414,27 @@ def my_subscription(db: DB, me: Me):
 
 
 @router.post("/me/subscription/cancel", dependencies=[write_limit])
-def cancel_subscription(db: DB, me: Me):
-    """Stops the renewal; the paid period stays."""
-    sub = _current(db, me)
-    if sub is None or sub.status != "active":
+def cancel_subscription(db: DB, me: Me, subscription_id: str | None = Query(None, max_length=32)):
+    """Stops the renewal; the paid period stays. Without an id: whatever can still be charged, else the current."""
+    if subscription_id:
+        sub = db.get(Subscription, subscription_id)
+        sub = sub if sub and sub.user_id == me.id else None
+    else:
+        charging = select(Subscription).where(Subscription.user_id == me.id, Subscription.mandate_live)
+        sub = db.scalars(charging.order_by(Subscription.created_at.desc())).first() or _current(db, me)
+    if sub is None:
         raise HTTPException(404, "not found")
-    if sub.path != "gateway":
-        raise HTTPException(409, "cancelInStore")
-    if not sub.cancel_at_period_end:
+    if sub.mandate_live:
+        running = sub.status == "active" and sub.period_end is not None and sub.period_end > now()
         try:
-            get_gateway().cancel_subscription(sub.provider_ref)
+            core.cancel_mandate(db, sub, at_cycle_end=running)
         except Exception as error:
             raise HTTPException(503, "somethingWrong") from error
-        sub.cancel_at_period_end = True
         db.commit()
+    elif sub.status != "active":
+        raise HTTPException(404, "not found")
+    elif sub.path != "gateway":
+        raise HTTPException(409, "cancelInStore")
     return _subscription_view(db, me)
 
 
@@ -437,6 +451,8 @@ def admin_refund(db: DB, staff: Refunder, body: RefundIn, key: Key = None):
         payment = core.locked_payment(db, Payment.id == body.payment_id)
         if payment is None:
             raise HTTPException(404, "not found")
+        if payment.user_id == staff.id:
+            raise HTTPException(403, "notYourself")
         if payment.provider in ("play", "apple"):
             raise HTTPException(409, "storeRefundOnly")
         refund = core.reserve_refund(db, payment, body.amount_paise, body.reason)
@@ -446,8 +462,34 @@ def admin_refund(db: DB, staff: Refunder, body: RefundIn, key: Key = None):
 
     refund_id = core.idempotent(db, staff.id, "refund", key, body.model_dump(), work)["refund_id"]
     refund = core.send_refund(db, refund_id)
+    core.settle(db)
+    return _refund_view(db, refund)
+
+
+def _refund_view(db, refund: Refund) -> dict:
     note = db.scalars(select(CreditNote).where(CreditNote.refund_id == refund.id)).first()
     return {"refund_id": refund.id, "status": refund.status, "credit_note": note.number if note else None}
+
+
+@router.post("/admin/refunds/{refund_id}/retry")
+def admin_refund_retry(refund_id: str, db: DB, staff: Refunder, key: Key = None):
+    """For a refund left pending: asked again under the same provider key, or looked up."""
+
+    def work() -> dict:
+        refund = db.get(Refund, refund_id)
+        if refund is None:
+            raise HTTPException(404, "not found")
+        if refund.user_id == staff.id:
+            raise HTTPException(403, "notYourself")
+        if refund.status != "pending":
+            raise HTTPException(409, "refundNotPending")
+        billing.audit(db, staff.id, "refund_retry", refund.payment_id, after={"refund": refund.id})
+        return {"refund_id": refund.id}
+
+    core.idempotent(db, staff.id, "refund_retry", key, {"refund_id": refund_id}, work)
+    refund = core.retry_refund(db, refund_id)
+    core.settle(db)
+    return _refund_view(db, refund)
 
 
 @router.post("/admin/adjustments", status_code=201)
@@ -497,5 +539,7 @@ def put_price(db: DB, staff: Owner, body: PriceIn):
     if body.id not in items:
         raise HTTPException(404, "not found")
     billing.set_setting(db, staff.id, f"{body.kind}_price:{body.id}", body.price_paise)
+    if body.kind == "plan" and body.gateway_plan_id is not None:
+        billing.set_setting(db, staff.id, f"plan_gateway:{body.id}", body.gateway_plan_id)
     db.commit()
     return {"kind": body.kind, "id": body.id, "price_paise": body.price_paise}

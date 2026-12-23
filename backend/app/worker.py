@@ -5,7 +5,7 @@ import threading
 import time
 
 from backend.app import alerts, db, privacy, service
-from backend.app.money import reconcile, reports
+from backend.app.money import core, reconcile, reports
 
 log = logging.getLogger(__name__)
 
@@ -20,6 +20,7 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                     service.purge_expired(session)
                     privacy.purge(session)
                     reconcile.daily(session)
+                    core.settle(session)
                 steps = (service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
                 if any(step(session) for step in steps):
                     continue

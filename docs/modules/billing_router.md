@@ -29,3 +29,6 @@ client callback.
 - User choice billing is offered only for country `IN` and only when the setting `play_user_choice` is on
   (default off); plain Play billing is the Android default.
 - Spending rules per funding path: `money_core.md`.
+- Client platform: it is a claim and never widens a lot. A gateway recharge gets `gateway_web` (digital goods on
+  web) only while `trust_web_platform` in `config/billing.yaml` is true (default false); otherwise `gateway_app`,
+  which pays for real-time sessions only.

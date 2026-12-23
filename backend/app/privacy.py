@@ -61,10 +61,9 @@ DELETE_BLOCKERS: list[Callable[[Session, User], str | None]] = []
 # Money rows stay after deletion, under a random key, without their personal content (docs/DATA_MODEL.md).
 ANONYMISE: dict[type, dict] = {
     Wallet: {}, WalletAccount: {}, CreditLot: {}, Quote: {}, Payment: {}, Refund: {}, CreditNote: {},
-    Invoice: {"buyer_enc": None}, ReportOrder: {"data_enc": None, "document_enc": None, "profile_id": None},
+    Invoice: {"buyer_enc": None}, ReportOrder: {},
     Subscription: {}, Entitlement: {},
 }  # fmt: skip
-WIPE_REPORT = ANONYMISE[ReportOrder]
 
 
 def personal_models() -> list[type]:
@@ -202,7 +201,13 @@ def erase_stored(db: Session, user: User) -> None:
         db.execute(delete(model).where(model.user_id == user.id))
     db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.kind == "alerts"))
     user.horoscope_profile_id = None
-    db.execute(update(ReportOrder).where(ReportOrder.user_id == user.id).values(**WIPE_REPORT))
+    wipe_report_orders(db, ReportOrder.user_id == user.id)
+
+
+def wipe_report_orders(db: Session, *where) -> None:
+    from backend.app.money.core import drop_report_orders  # the money core imports this module
+
+    drop_report_orders(db, *where)
 
 
 def delete_account(db: Session, user: User) -> int:
@@ -215,6 +220,9 @@ def delete_account(db: Session, user: User) -> int:
     anonymous = new_id()
     for consent in owned(db, Consent, user_id):
         consent.user_id, consent.account_deleted_at = anonymous, now()
+    wipe_report_orders(db, ReportOrder.user_id == user_id)
+    db.execute(update(Subscription).where(Subscription.user_id == user_id, Subscription.mandate_live)
+               .values(mandate_cancel="now"))  # fmt: skip
     for model, wipe in ANONYMISE.items():
         db.execute(update(model).where(model.user_id == user_id).values(user_id=anonymous, **wipe))
     db.execute(delete(IdempotencyKey).where(IdempotencyKey.user_id == user_id))

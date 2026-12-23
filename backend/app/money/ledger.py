@@ -7,7 +7,7 @@ from sqlalchemy.orm import Session
 from backend.app.money.models import CreditLot, LedgerEntry, Wallet, WalletAccount
 from backend.app.security import new_id
 
-SYSTEM = ("gateway", "play", "storekit", "revenue", "promo", "refund_clearing")
+SYSTEM = ("gateway", "play", "storekit", "revenue", "promo", "refund_clearing", "suspense")
 REALTIME = {"realtime_session"}
 DIGITAL = {"report", "subscription", "async_consultation", "live_session"}
 
@@ -103,12 +103,13 @@ def open_lots(db: Session, user_id: str) -> list[CreditLot]:
 
 
 def spend(db: Session, user_id: str, amount: int, product_type: str, platform: str, txn_id: str,
-          other: str = "revenue", kind: str = "spend") -> None:  # fmt: skip
+          other: str = "revenue", kind: str = "spend", promo_only: bool = False) -> None:  # fmt: skip
     """Take `amount` from the lots that may pay for this. One ledger transaction per lot, `ref` = lot."""
     if amount <= 0:
         raise LedgerError("amounts are non-zero integer paise")
     lock_wallet(db, user_id)
-    usable = [lot for lot in open_lots(db, user_id) if may_buy(lot.funding_path, product_type, platform)]
+    usable = [lot for lot in open_lots(db, user_id)
+              if may_buy(lot.funding_path, product_type, platform) and (lot.promo or not promo_only)]  # fmt: skip
     if sum(lot.remaining_paise for lot in usable) < amount:
         raise LedgerError("walletBalanceLow")
     for lot in usable:

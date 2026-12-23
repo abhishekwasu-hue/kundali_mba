@@ -197,6 +197,18 @@
    },
    "PriceIn": {
     "properties": {
+     "gateway_plan_id": {
+      "anyOf": [
+       {
+        "maxLength": 64,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gateway Plan Id"
+     },
      "id": {
       "maxLength": 32,
       "title": "Id",
@@ -896,6 +908,73 @@
     ]
    }
   },
+  "/api/v1/admin/refunds/{refund_id}/retry": {
+   "post": {
+    "description": "For a refund left pending: asked again under the same provider key, or looked up.",
+    "operationId": "admin_refund_retry_api_v1_admin_refunds__refund_id__retry_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "refund_id",
+      "required": true,
+      "schema": {
+       "title": "Refund Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Refund Retry",
+    "tags": [
+     "money"
+    ]
+   }
+  },
   "/api/v1/me/invoices": {
    "get": {
     "operationId": "list_invoices_api_v1_me_invoices_get",
@@ -1058,9 +1137,26 @@
   },
   "/api/v1/me/subscription/cancel": {
    "post": {
-    "description": "Stops the renewal; the paid period stays.",
+    "description": "Stops the renewal; the paid period stays. Without an id: whatever can still be charged, else the current.",
     "operationId": "cancel_subscription_api_v1_me_subscription_cancel_post",
     "parameters": [
+     {
+      "in": "query",
+      "name": "subscription_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 32,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Subscription Id"
+      }
+     },
      {
       "in": "header",
       "name": "authorization",

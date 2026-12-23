@@ -1,12 +1,13 @@
-"""Daily check that the books agree (docs/modules/money_core.md). It reports; it never moves money."""
+"""Daily check that the books agree (docs/modules/money_core.md). It reports differences; the only things it
+changes are refunds and cancellations already asked for."""
 
 from datetime import datetime, timedelta
 
-from sqlalchemy import func, select, update
+from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
 from backend.app.db import now
-from backend.app.money.core import PAID, alert
+from backend.app.money.core import PAID, alert, poll_refund, settle
 from backend.app.money.gateway import NotConfigured, get_gateway
 from backend.app.money.models import (
     CreditLot,
@@ -37,7 +38,17 @@ def _problems(db: Session, current: datetime):
             yield "walletMismatch", ""
         if lots != booked:
             yield "lotMismatch", ""
+    for refund in db.scalars(select(Refund).where(Refund.status == "done")).all():
+        booked = db.scalar(select(func.coalesce(total, 0)).where(
+            LedgerEntry.kind == "refund", LedgerEntry.amount_paise > 0,
+            or_(LedgerEntry.ref == refund.id, LedgerEntry.txn_id == refund.id)))  # fmt: skip
+        if booked != refund.amount_paise:
+            yield "refundMismatch", refund.id
+    for sub_id in db.scalars(select(Subscription.id).where(Subscription.mandate_live,
+                                                           Subscription.mandate_cancel != "")):  # fmt: skip
+        yield "mandateNotCancelled", sub_id
     uninvoiced = select(Payment.id).where(Payment.status.in_(PAID), Payment.provider != "wallet",
+                                          Payment.ungranted.is_(False),
                                           Payment.id.not_in(select(Invoice.payment_id)))  # fmt: skip
     for payment_id in db.scalars(uninvoiced):
         yield "missingInvoice", payment_id
@@ -65,8 +76,12 @@ def _problems(db: Session, current: datetime):
 
 
 def run(db: Session, at: datetime | None = None) -> ReconciliationRun:
-    """One reconciliation, committed."""
+    """One reconciliation, committed. Pending refunds are looked up and owed cancellations tried first."""
     current = at or now()
+    waiting = select(Refund.id).where(Refund.status == "pending", Refund.provider_refund_id.is_not(None))
+    for refund_id in db.scalars(waiting).all():
+        poll_refund(db, refund_id)
+    settle(db)
     found = list(_problems(db, current))
     record = ReconciliationRun(id=new_id(), at=current, alerts=len(found),
                                checked=db.scalar(select(func.count()).select_from(Payment)))  # fmt: skip

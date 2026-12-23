@@ -457,5 +457,8 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'reportQuestionsAbout' => l.reportQuestionsAbout,
       'planMonthly' => l.planMonthly,
       'planYearly' => l.planYearly,
+      'reportPending' => l.reportPending,
+      'notYourself' => l.notYourself,
+      'refundNotPending' => l.refundNotPending,
       _ => l.somethingWrong,
     };

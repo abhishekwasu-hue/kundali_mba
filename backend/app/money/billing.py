@@ -8,7 +8,7 @@ from typing import NamedTuple
 
 import yaml
 from fastapi import HTTPException
-from sqlalchemy import func, select
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
@@ -62,7 +62,9 @@ def catalogue(db: Session) -> dict[str, dict]:
 
 
 def plans(db: Session) -> dict[str, dict]:
-    return _priced(db, billing_config(db).get("plans", {}), "plan_price:")
+    refs = _overrides(db, "plan_gateway:")
+    items = _priced(db, billing_config(db).get("plans", {}), "plan_price:")
+    return {k: {**v, "gateway_plan_id": refs.get(k, v.get("gateway_plan_id", ""))} for k, v in items.items()}
 
 
 def allowed_path(platform: str, product_type: str, path: str) -> bool:
@@ -115,8 +117,27 @@ def product(db: Session, product_type: str, product_id: str, amount: int | None)
     return item["price_paise"], item
 
 
+def coupon_rule(db: Session, code: str) -> dict | None:
+    return billing_config(db).get("coupons", {}).get(code)
+
+
+def check_coupon_uses(db: Session, user_id: str, code: str) -> None:
+    """A use counts once it is paid, and is held while an order's quote is still open."""
+    limit = (coupon_rule(db, code) or {}).get("uses_per_user")
+    if not limit:
+        return
+    held = and_(Payment.status == "created", Quote.expires_at > now())
+    used = db.scalar(
+        select(func.count()).select_from(Payment).join(Quote, Quote.id == Payment.quote_id)
+        .where(Payment.user_id == user_id, Quote.coupon == code, Payment.ungranted.is_(False),
+               or_(Payment.status.in_(("paid", "partially_refunded", "refunded")), held))
+    )  # fmt: skip
+    if used >= limit:
+        raise HTTPException(422, "badCoupon")
+
+
 def _discount(db: Session, user_id: str, code: str, product_type: str, price: int) -> int:
-    rule = billing_config(db).get("coupons", {}).get(code)
+    rule = coupon_rule(db, code)
     if (
         rule is None
         or product_type == "wallet_recharge"
@@ -124,14 +145,10 @@ def _discount(db: Session, user_id: str, code: str, product_type: str, price: in
         or (rule.get("expires_on") and date.fromisoformat(str(rule["expires_on"])) < now().date())
     ):
         raise HTTPException(422, "badCoupon")
-    if limit := rule.get("uses_per_user"):
-        used = db.scalar(
-            select(func.count()).select_from(Payment).join(Quote, Quote.id == Payment.quote_id)
-            .where(Payment.user_id == user_id, Quote.coupon == code, Payment.status != "failed",
-                   Payment.status != "created")
-        )  # fmt: skip
-        if used >= limit:
-            raise HTTPException(422, "badCoupon")
+    # a subscription is charged by the gateway from its plan: a discount exists there only as a gateway offer
+    if product_type == "subscription" and not rule.get("gateway_offer_id"):
+        raise HTTPException(422, "badCoupon")
+    check_coupon_uses(db, user_id, code)
     off = rule.get("paise_off") or price * rule.get("percent_off", 0) // 100
     return max(0, min(off, price - 100))  # a payment is at least one rupee
 
@@ -139,11 +156,14 @@ def _discount(db: Session, user_id: str, code: str, product_type: str, price: in
 def make_quote(db: Session, user_id: str, product_type: str, product_id: str = "", *, platform: str,
                country: str = "IN", coupon: str = "", amount: int | None = None,
                alternative_billing: bool = False) -> Quote:  # fmt: skip
+    s = get_settings()
+    seller = (s.seller_name, s.seller_address, s.seller_gstin, s.sac_code)
+    if s.production and s.tax_rate_bps > 0 and not all(v.strip() for v in seller):
+        raise HTTPException(503, "paymentsUnavailable")  # a tax invoice could not be issued
     price, _ = product(db, product_type, product_id, amount)
     chosen = route(platform, country, product_type, billing_config(db))
     path = "gateway" if chosen.user_choice and alternative_billing else chosen.path
     discount = _discount(db, user_id, coupon, product_type, price) if coupon else 0
-    s = get_settings()
     # a wallet is credited with exactly what was asked for, so its tax is always inside the amount
     inclusive = s.tax_inclusive or product_type == "wallet_recharge"
     taxable, tax, total = tax_of(price - discount, s.tax_rate_bps, inclusive)

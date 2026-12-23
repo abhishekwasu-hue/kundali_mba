@@ -53,7 +53,9 @@ def credit_note(db: Session, payment: Payment, refund: Refund) -> CreditNote | N
     invoice = db.scalars(select(Invoice).where(Invoice.payment_id == payment.id)).first()
     if invoice is None:
         return None
-    earlier = list(db.scalars(select(CreditNote).where(CreditNote.invoice_id == invoice.id)))
+    standing = select(CreditNote).join(Refund, Refund.id == CreditNote.refund_id).where(
+        CreditNote.invoice_id == invoice.id, Refund.status != "failed")  # fmt: skip
+    earlier = list(db.scalars(standing))
     total = refund.amount_paise
     tax = (invoice.tax_paise * total + invoice.total_paise // 2) // invoice.total_paise
     if total + sum(n.total_paise for n in earlier) >= invoice.total_paise:

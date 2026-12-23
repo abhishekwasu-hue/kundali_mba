@@ -605,5 +605,8 @@
  "reportQuestions": "Questions report",
  "reportQuestionsAbout": "Answers to up to five of your questions from your chart.",
  "planMonthly": "Monthly plan",
- "planYearly": "Yearly plan"
+ "planYearly": "Yearly plan",
+ "reportPending": "A report you paid for is not delivered yet. You can delete the account once it is ready or refunded.",
+ "notYourself": "You cannot do this on your own account.",
+ "refundNotPending": "This refund is not pending."
 }

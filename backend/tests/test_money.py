@@ -303,6 +303,8 @@ def test_razorpay_requests_have_the_expected_shape(monkeypatch):
     assert rzp.create_order(100, "INR", "r") == "x_1" and rzp.create_subscription("plan_1", 12) == "x_1"
     rzp.cancel_subscription("sub_1")
     assert rzp.refund("pay_1", 50, "rf1") == ("x_1", "paid") and rzp.order_status("order_1") == "paid"
+    assert rzp.refund_status("rf1") == "paid"
+    seen.pop()
     assert [s[0] for s in seen] == ["POST", "POST", "POST", "POST", "GET"]
     assert seen[0][1] == "https://api.razorpay.com/v1/orders" and json.loads(seen[0][2])["amount"] == 100
     assert seen[3][3]["X-refund-idempotency"] == "rf1"
@@ -525,7 +527,7 @@ def test_questions_report_and_failures(client, user, monkeypatch):
 # -- wallet ------------------------------------------------------------------------------------------------
 
 
-def test_wallet_recharge_spend_and_lot_rules(client, user, admin):
+def test_wallet_recharge_spend_and_lot_rules(client, user, admin, trusted_web):
     assert balance(client, user) == 0
     recharge(client, user, 30000, platform="ios")
     pid = profile(client, user)
@@ -688,7 +690,7 @@ def test_refund_outcomes_pending_rejected_unknown_and_from_outside(client, user,
     books_agree()
 
 
-def test_outside_refund_of_spent_credit_is_recorded_with_an_alert(client, user):
+def test_outside_refund_of_spent_credit_is_recorded_with_an_alert(client, user, trusted_web):
     pay = recharge(client, user, 20000)
     pid = profile(client, user)
     order(client, user, pid, pay_with="wallet")
@@ -707,13 +709,22 @@ def test_outside_refund_of_spent_credit_is_recorded_with_an_alert(client, user):
 # -- stores ------------------------------------------------------------------------------------------------
 
 
+def trust(data):
+    data["trust_web_platform"] = True
+
+
+@pytest.fixture
+def trusted_web(monkeypatch, tmp_path):
+    use_files(monkeypatch, tmp_path, trust)
+
+
 def with_store_ids(monkeypatch, tmp_path):
     def reports_(data):
         data["reports"]["career"] |= {"play_product_id": "career_play", "apple_product_id": "career_ios"}
 
     def billing_(data):
         data["plans"]["monthly"] |= {"play_product_id": "m_play", "apple_product_id": "m_ios",
-                                     "gateway_plan_id": "plan_m"}  # fmt: skip
+                                     "gateway_plan_id": "plan_9900"}  # fmt: skip
         data["wallet"]["store_products"] = {"20000": {"play_product_id": "w200"}}
 
     use_files(monkeypatch, tmp_path, billing_, reports_)
@@ -839,6 +850,11 @@ def test_gateway_subscription_lifecycle(client, user, admin, monkeypatch, tmp_pa
     assert mine(client, user)["subscription"]["status"] == "cancelled"
     with db.session() as s:
         first = s.scalar(select(m.Payment.id).where(m.Payment.provider_payment_id == "pay_s1"))
+    with db.session() as s:
+        first = s.scalar(select(m.Payment.id).where(m.Payment.provider_payment_id == "pay_s2"))
+        s.scalar(select(m.Subscription)).status = "active"
+        s.scalar(select(m.Subscription)).period_end = s.get(m.Payment, first).period_end
+        s.commit()
     refund(client, admin, first, 9900)
     state = mine(client, user)
     assert state["subscription"]["status"] == "refunded" and state["entitlements"] == []
@@ -1219,3 +1235,498 @@ def test_migration_matches_the_models_and_keeps_the_guards(backend, tmp_path, mo
 
 def test_openapi_c_is_current():
     assert gen_openapi.PATH_C.read_text(encoding="utf-8") == gen_openapi.document_c()
+
+
+# -- review findings ---------------------------------------------------------------------------------------------
+
+
+def settle() -> None:
+    with db.session() as s:
+        core.settle(s)
+
+
+def row(model, **where):
+    with db.session() as s:
+        return s.scalar(select(model).filter_by(**where))
+
+
+@pytest.fixture
+def plans(monkeypatch, tmp_path, store):
+    with_store_ids(monkeypatch, tmp_path)
+    return store
+
+
+@pytest.fixture
+def cancels(monkeypatch):
+    """Cancellations asked of the gateway, as (subscription id, at cycle end)."""
+    seen = []
+    monkeypatch.setattr(
+        gateway.Razorpay, "cancel_subscription", lambda self, ref, at_end=True: seen.append((ref, at_end))
+    )
+    return seen
+
+
+def live(client, user, payment="pay_1", **kwargs):
+    sub = subscribe(client, user, **kwargs)
+    charged(client, sub, payment)
+    return sub
+
+
+def test_1_a_full_refund_cancels_the_mandate_and_retries(client, user, admin, plans, monkeypatch):
+    live(client, user)
+    monkeypatch.setattr(gateway.Razorpay, "cancel_subscription", lambda *a: 1 / 0)
+    refund(client, admin, row(m.Payment, provider_payment_id="pay_1").id, 9900)
+    state = row(m.Subscription)
+    assert (state.status, state.mandate_live, state.mandate_cancel) == ("refunded", True, "now")
+    with db.session() as s:
+        assert ("mandateNotCancelled", state.id) in list(reconcile._problems(s, db.now()))
+    # a charge that still comes through is reported and sent back
+    charged(client, {"payment": {"gateway": {"subscription_id": state.provider_ref}}}, "pay_2")
+    assert "chargeAfterRefund" in alerts() and row(m.Payment, provider_payment_id="pay_2").status == "refunded"
+    assert mine(client, user)["entitlements"] == []
+    seen = []
+    monkeypatch.setattr(gateway.Razorpay, "cancel_subscription", lambda self, ref, at_end=True: seen.append(at_end))
+    settle()
+    assert seen == [False] and not row(m.Subscription).mandate_live
+    books_agree()
+
+
+def test_1_cancel_and_deletion_follow_the_mandate_not_the_status(client, user, plans, cancels):
+    sub = live(client, user)
+    hook(client, "subscription.halted", {"subscription": {"id": sub["payment"]["gateway"]["subscription_id"]}})
+    assert client.post("/api/v1/me/delete", headers=user).json()["detail"] == "activeSubscription"
+    assert client.post("/api/v1/me/subscription/cancel", headers=user).status_code == 200
+    assert cancels == [(sub["payment"]["gateway"]["subscription_id"], False)]
+    assert client.post("/api/v1/me/delete", headers=user).status_code == 202
+
+
+def test_2_subscription_price_coupon_and_plan_amount(client, user, admin, plans, monkeypatch, tmp_path):
+    def coupons(data):
+        data["plans"]["monthly"]["gateway_plan_id"] = "plan_9900"
+        data["coupons"] = {"PLAIN": {"percent_off": 10}, "OFFER": {"percent_off": 10, "gateway_offer_id": "offer_1"}}
+
+    use_files(monkeypatch, tmp_path, coupons)
+    assert subscribe(client, user, 422, coupon="PLAIN")["detail"] == "badCoupon"
+    made = subscribe(client, user, coupon="OFFER")
+    assert made["quote"]["total_paise"] == 8910
+
+    def price(**extra):
+        body = {"kind": "plan", "id": "monthly", "price_paise": 12000, **extra}
+        assert client.put("/api/v1/admin/billing/prices", json=body, headers=admin).status_code == 200
+
+    price()  # the gateway plan still charges the old price
+    assert subscribe(client, user, 409)["detail"] == "planUnavailable"
+    price(gateway_plan_id="plan_12000")
+    assert subscribe(client, user)["quote"]["total_paise"] == 12000
+    monkeypatch.setattr(gateway.Razorpay, "plan_amount", lambda *a: 1 / 0)
+    assert subscribe(client, user, 503)["detail"] == "paymentsUnavailable"
+
+
+def test_2_a_charge_of_the_wrong_amount_is_kept_and_refundable(client, user, admin, plans, cancels):
+    sub = subscribe(client, user)
+    charged(client, sub, "pay_wrong", amount=500)
+    stray = row(m.Payment, provider_payment_id="pay_wrong")
+    assert (stray.status, stray.ungranted, stray.amount_paise) == ("paid", True, 500)
+    assert "amountMismatch" in alerts() and mine(client, user)["entitlements"] == []
+    charged(client, sub, "pay_wrong", amount=500)
+    charged(client, sub, "pay_right")
+    assert mine(client, user)["entitlements"] == ["premium"]
+    assert refund(client, admin, stray.id, 500)["credit_note"] is None
+    assert mine(client, user)["entitlements"] == ["premium"]
+    books_agree()
+
+
+def test_3_wallet_refunds_never_return_more_than_was_spent(client, user, admin, trusted_web):
+    recharge(client, user, 10000)
+    recharge(client, user, 30000)
+    made = order(client, user, profile(client, user), pay_with="wallet")
+    payment_id = made["payment"]["payment_id"]
+    for amount in (15000, 4900):
+        refund(client, admin, payment_id, amount)
+    lots = sorted(x["remaining_paise"] for x in client.get("/api/v1/me/wallet", headers=user).json()["lots"])
+    assert lots == [10000, 30000]
+    books_agree()
+    with db.session() as s, pytest.raises(ledger.LedgerError):
+        core._return_to_lots(s, s.get(m.Payment, payment_id), m.Refund(id="extra", amount_paise=1))
+    with db.session() as s:
+        first = s.scalar(select(m.Refund).where(m.Refund.amount_paise == 15000))
+        first.amount_paise = 14000
+        assert ("refundMismatch", first.id) in list(reconcile._problems(s, db.now()))
+
+
+def test_4_one_pending_or_live_subscription(client, user, plans, cancels):
+    first = subscribe(client, user)
+    second = subscribe(client, user)
+    old_ref = first["payment"]["gateway"]["subscription_id"]
+    assert cancels == [(old_ref, False)] and row(m.Subscription, id=first["subscription_id"]).status == "cancelled"
+    charged(client, second, "pay_new")
+    charged(client, first, "pay_old")  # the checkout left open is paid after all
+    assert row(m.Payment, provider_payment_id="pay_old").status == "refunded" and "replacedSubscription" in alerts()
+    assert mine(client, user)["subscription"]["id"] == second["subscription_id"]
+    assert mine(client, user)["entitlements"] == ["premium"]
+    charged(client, first, "pay_old_again")
+    assert row(m.Payment, provider_payment_id="pay_old_again").status == "refunded"
+    books_agree()
+
+
+def test_4_a_second_activation_is_cancelled_and_cancel_takes_an_id(client, user, plans, cancels, monkeypatch):
+    first = live(client, user)
+    with db.session() as s:  # a second one that slipped in before the first was live
+        first_row = s.get(m.Subscription, first["subscription_id"])
+        first_row.status = "pending"
+        s.commit()
+    second = subscribe(client, user)
+    with db.session() as s:
+        s.get(m.Subscription, first["subscription_id"]).status = "active"
+        s.get(m.Subscription, first["subscription_id"]).mandate_live = True
+        s.get(m.Subscription, second["subscription_id"]).status = "pending"
+        s.commit()
+    charged(client, second, "pay_2")
+    assert "secondSubscription" in alerts() and row(m.Payment, provider_payment_id="pay_2").status == "refunded"
+    assert not row(m.Subscription, id=second["subscription_id"]).mandate_live
+    url = "/api/v1/me/subscription/cancel?subscription_id="
+    assert client.post(url + "nothing", headers=user).status_code == 404
+    assert client.post(url + second["subscription_id"], headers=user).status_code == 404
+    assert client.post(url + first["subscription_id"], headers=user).status_code == 200
+    assert not row(m.Subscription, id=first["subscription_id"]).mandate_live
+    with db.session() as s:
+        s.get(m.Subscription, first["subscription_id"]).period_end = db.now()
+        s.commit()
+    pending = subscribe(client, user)
+    assert client.post(url + pending["subscription_id"], headers=user).status_code == 200
+    assert row(m.Subscription, id=pending["subscription_id"]).status == "cancelled"
+
+
+def test_4_a_second_store_charge_is_given_and_reported(client, user, plans):
+    sub = subscribe(client, user, platform="ios")
+    account = sub["payment"]["store"]["account_id"]
+    with db.session() as s:
+        s.get(m.Subscription, sub["subscription_id"]).status = "cancelled"
+        s.commit()
+    plans.purchases["sub-token"] = gateway.StorePurchase("tx-1", "m_ios", account)
+    body = {"payment_id": account, "signed_transaction": "sub-token"}
+    assert client.post("/api/v1/payments/apple/verify", json=body, headers=user).status_code == 200
+    assert "replacedSubscription" in alerts() and mine(client, user)["entitlements"] == ["premium"]
+
+
+def test_5_refund_failed_puts_everything_back(client, user, admin, plans, cancels, monkeypatch):
+    live(client, user)
+    pay = recharge(client, user, 20000)
+    made = order(client, user, profile(client, user))
+    report_pay = captured(client, made["payment"])
+    with db.session() as s:
+        assert reports.run_one(s)
+    sub_payment = row(m.Payment, provider_payment_id="pay_1").id
+    wallet_payment, order_payment = pay["payment_id"], made["payment"]["payment_id"]
+
+    def failed(refund_id, gateway_payment, amount):
+        ref = row(m.Refund, id=refund_id).provider_refund_id
+        hook(client, "refund.failed", {"refund": {"id": ref, "payment_id": gateway_payment, "amount": amount}})
+
+    for payment_id, gateway_payment, amount in (
+        (wallet_payment, pay["pay_id"], 5000),
+        (order_payment, report_pay, 19900),
+        (sub_payment, "pay_1", 9900),
+    ):
+        done = refund(client, admin, payment_id, amount)
+        failed(done["refund_id"], gateway_payment, amount)
+        failed(done["refund_id"], gateway_payment, amount)  # told twice
+        assert row(m.Refund, id=done["refund_id"]).status == "failed"
+        assert row(m.Payment, id=payment_id).status == "paid"
+        books_agree()
+    assert balance(client, user) == 20000 and "creditNoteToReverse" in alerts()
+    assert row(m.ReportOrder).status == "ready" and mine(client, user)["entitlements"] == ["premium"]
+    # the next refund's credit note ignores the failed one
+    assert refund(client, admin, order_payment, 19900)["status"] == "done"
+    invoice = row(m.Invoice, payment_id=order_payment)
+    with db.session() as s:
+        note = s.scalars(
+            select(m.CreditNote).where(m.CreditNote.invoice_id == invoice.id).order_by(m.CreditNote.number.desc())
+        ).first()
+        assert note.tax_paise == invoice.tax_paise
+    # reported for a refund the provider had only accepted, and for one we never saw
+    monkeypatch.setattr(gateway.Razorpay, "refund", lambda self, p, a, k: ("rf_wait", "pending"))
+    waiting = refund(client, admin, wallet_payment, 1000)
+    hook(client, "refund.failed", {"refund": {"id": "rf_wait", "payment_id": pay["pay_id"], "amount": 1000}})
+    assert row(m.Refund, id=waiting["refund_id"]).status == "failed" and balance(client, user) == 20000
+    hook(client, "refund.processed", {"refund": {"id": "rf_wait", "payment_id": pay["pay_id"], "amount": 1000}})
+    assert "refundAfterFailure" in alerts()
+    for payment_id in (pay["pay_id"], "pay_unknown"):
+        hook(client, "refund.failed", {"refund": {"id": "rf_none", "payment_id": payment_id, "amount": 1}})
+    assert "orphanRefund" in alerts()
+    books_agree()
+
+
+def test_5_failed_correction_of_stray_and_overspent_refunds(client, user, admin, trusted_web):
+    pay = recharge(client, user, 20000)
+    captured(client, pay, "pay_again")
+    stray = row(m.Payment, provider_payment_id="pay_again")
+    done = refund(client, admin, stray.id, stray.amount_paise)
+    ref = row(m.Refund, id=done["refund_id"]).provider_refund_id
+    hook(client, "refund.failed", {"refund": {"id": ref, "payment_id": "pay_again", "amount": 20000}})
+    assert row(m.Payment, id=stray.id).status == "paid"
+    order(client, user, profile(client, user), pay_with="wallet")
+    for name in ("refund.processed", "refund.failed"):
+        hook(client, name, {"refund": {"id": "rf_x", "payment_id": pay["pay_id"], "amount": 20000}})
+    assert balance(client, user) == 100
+    books_agree()
+    with db.session() as s:  # everything spent: nothing was held, the whole of it is put back
+        ledger.spend(s, uid(client, user), 100, "realtime_session", "web", txn_id="s9")
+        s.commit()
+    for name in ("refund.processed", "refund.failed"):
+        hook(client, name, {"refund": {"id": "rf_y", "payment_id": pay["pay_id"], "amount": 20000}})
+    books_agree()
+
+
+def test_5_pending_refunds_are_polled_and_can_be_retried(client, user, admin, monkeypatch):
+    pay = recharge(client, user, 30000)
+    answers = {}
+    monkeypatch.setattr(gateway.Razorpay, "refund", lambda self, p, a, k: (f"rf_{a}", "pending"))
+    monkeypatch.setattr(gateway.Razorpay, "refund_status", lambda self, ref: answers[ref])
+    one, two, three = (refund(client, admin, pay["payment_id"], a)["refund_id"] for a in (1000, 2000, 3000))
+    answers.update({"rf_1000": "processed", "rf_2000": "failed", "rf_3000": "pending"})
+    with db.session() as s:
+        reconcile.run(s)
+    assert [row(m.Refund, id=i).status for i in (one, two, three)] == ["done", "failed", "pending"]
+
+    def retry(refund_id, expect=200, headers=admin):
+        reply = client.post(f"/api/v1/admin/refunds/{refund_id}/retry", headers={**headers, **key()})
+        assert reply.status_code == expect, reply.text
+        return reply.json()
+
+    retry(three, 403, user)
+    retry("nothing", 404)
+    assert retry(one, 409)["detail"] == "refundNotPending"
+    answers.clear()  # the lookup fails: it stays pending
+    assert retry(three)["status"] == "pending"
+    answers["rf_3000"] = "processed"
+    assert retry(three)["status"] == "done"
+    monkeypatch.setattr(gateway.Razorpay, "refund", lambda *a: 1 / 0)
+    lost = refund(client, admin, pay["payment_id"], 4000)["refund_id"]
+    monkeypatch.setattr(gateway.Razorpay, "refund", lambda self, p, a, k: ("rf_late", "processed"))
+    assert retry(lost)["status"] == "done"
+    books_agree()
+
+
+def test_6_refunding_a_past_period_keeps_the_current_access(client, user, admin, plans, cancels):
+    sub = live(client, user)
+    with db.session() as s:
+        s.scalar(select(m.Payment)).period_end = db.now() - timedelta(days=1)
+        s.commit()
+    charged(client, sub, "pay_2")
+    refund(client, admin, row(m.Payment, provider_payment_id="pay_1").id, 9900)
+    assert mine(client, user)["entitlements"] == ["premium"]
+    assert cancels == [(sub["payment"]["gateway"]["subscription_id"], True)]
+    books_agree()
+
+
+def test_charges_out_of_order_keep_the_later_end(client, user, plans):
+    sub = subscribe(client, user)
+    later, sooner = (int((datetime.now() + timedelta(days=d)).timestamp()) for d in (60, 30))
+    charged(client, sub, "pay_2", end=later)
+    end = row(m.Subscription).period_end
+    charged(client, sub, "pay_1", end=sooner)
+    assert row(m.Subscription).period_end == end and row(m.Payment, provider_payment_id="pay_1").period_end < end
+
+
+def test_7_store_strays_are_rows_and_orphan_refunds_are_answered(client, user, plans):
+    intent = order(client, user, profile(client, user), platform="android")["payment"]
+    plans.purchases["token-one"] = gateway.StorePurchase("tx-1", "career_play", intent["payment_id"])
+    plans.purchases["token-two"] = gateway.StorePurchase("tx-2", "career_play", intent["payment_id"])
+
+    def verify(token):
+        body = {"payment_id": intent["payment_id"], "purchase_token": token}
+        return client.post("/api/v1/payments/play/verify", json=body, headers=user).status_code
+
+    assert verify("token-one") == 200 and verify("token-two") == 409
+    assert row(m.Payment, provider_payment_id="tx-2").ungranted
+    assert [t for t, _ in plans.acknowledged] == ["token-one"]  # finding 9
+    books_agree()
+    orphan = {"refund": {"id": "rf_orphan", "payment_id": "pay_never", "amount": 100}}
+    hook(client, "refund.processed", orphan, "old", expect=409)
+    with db.session() as s:
+        s.execute(text("DROP TRIGGER webhook_events_no_update" + (" ON webhook_events" if HAS_PG else "")))
+        s.scalar(select(m.WebhookEvent).where(m.WebhookEvent.event_id == "old")).received_at -= events.ORPHAN_AFTER
+        s.commit()
+    hook(client, "refund.processed", orphan, "old")
+    assert "orphanRefund" in alerts()
+    pay = recharge(client, user, 20000)
+    hook(client, "refund.processed", {"refund": {"id": "rf_k", "payment_id": pay["pay_id"], "amount": 100}})
+    hook(client, "refund.processed", {"refund": {"id": "rf_k", "payment_id": "pay_never", "amount": 100}})
+
+
+def test_7_captures_that_cannot_be_recorded_only_alert(client, user):
+    first, second = recharge(client, user, 20000), recharge(client, user, 20000, pay=False)
+    captured(client, second, first["pay_id"])  # a transaction already used by another order
+    assert row(m.Payment, id=second["payment_id"]).status == "created"
+    payment = {"order_id": second["gateway"]["order_id"], "amount": 20000, "currency": "INR"}
+    hook(client, "payment.captured", {"payment": payment})
+    assert {"duplicatePayment", "amountMismatch"} <= alerts()
+
+
+def test_8_a_coupon_use_is_held_by_an_open_order(client, user, monkeypatch, tmp_path):
+    def coupons(data):
+        data["coupons"] = {"ONCE": {"percent_off": 10, "uses_per_user": 1}}
+
+    use_files(monkeypatch, tmp_path, coupons)
+    pid = profile(client, user)
+    quotes = [
+        client.post(
+            "/api/v1/quotes",
+            headers=user,
+            json={"product": "report", "product_id": "career", "platform": "web", "coupon": "ONCE"},
+        ).json()
+        for _ in range(2)
+    ]
+    order(client, user, pid, quote_id=quotes[0]["id"])
+    assert order(client, user, pid, quote_id=quotes[1]["id"], expect=422)["detail"] == "badCoupon"
+    order(client, user, pid, coupon="ONCE", expect=422)
+    with db.session() as s:  # the first quote runs out
+        s.get(m.Quote, quotes[0]["id"]).expires_at = db.now() - timedelta(seconds=1)
+        s.commit()
+    order(client, user, pid, quote_id=quotes[1]["id"])
+
+
+def test_8_coupon_limit_also_holds_for_wallet_orders(client, user, monkeypatch, tmp_path):
+    def coupons(data):
+        data["coupons"] = {"ONCE": {"paise_off": 100, "uses_per_user": 1}}
+        data["trust_web_platform"] = True
+
+    use_files(monkeypatch, tmp_path, coupons)
+    recharge(client, user, 50000)
+    pid = profile(client, user)
+    order(client, user, pid, coupon="ONCE", pay_with="wallet")
+    order(client, user, pid, coupon="ONCE", pay_with="wallet", expect=422)
+
+
+def test_10_orders_whose_data_is_erased_are_cancelled_or_refunded(client, user, monkeypatch):
+    first, second = profile(client, user), profile(client, user)
+    unpaid, paid = order(client, user, first), order(client, user, second)
+    captured(client, paid["payment"])
+    who = uid(client, user)
+    assert client.post("/api/v1/me/delete", headers=user).json()["detail"] == "reportPending"
+    for pid in (first, second):
+        assert client.delete(f"/api/v1/profiles/{pid}", headers=user).status_code == 204
+    assert row(m.ReportOrder, id=unpaid["order"]["id"]).status == "cancelled"
+    settle()
+    assert row(m.ReportOrder, id=paid["order"]["id"]).status == "refunded"
+    captured(client, unpaid["payment"])  # paid after it was cancelled
+    assert row(m.Payment, id=unpaid["payment"]["payment_id"]).status == "refunded" and "cancelledOrder" in alerts()
+    third = order(client, user, profile(client, user))
+    captured(client, third["payment"])
+    with db.session() as s:  # deleted all the same (as the guest route does): refunded, not lost
+        privacy.delete_account(s, s.get(db.User, who))
+    settle()
+    assert row(m.Payment, id=third["payment"]["payment_id"]).status == "refunded"
+    books_agree()
+
+
+def test_10_store_orders_are_reported_for_refund_in_the_store(client, user, plans):
+    pid = profile(client, user)
+    intent = order(client, user, pid, platform="android")["payment"]
+    plans.purchases["token-one"] = gateway.StorePurchase("tx-1", "career_play", intent["payment_id"])
+    body = {"payment_id": intent["payment_id"], "purchase_token": "token-one"}
+    assert client.post("/api/v1/payments/play/verify", json=body, headers=user).status_code == 200
+    client.delete(f"/api/v1/profiles/{pid}", headers=user)
+    assert "refundInStore" in alerts() and row(m.ReportOrder).status == "cancelled"
+    with db.session() as s:  # an order with no payment at all
+        s.scalar(select(m.ReportOrder)).status = "failed"
+        s.scalar(select(m.ReportOrder)).id  # noqa: B018
+        s.add(m.ReportOrder(id="lonely", user_id="x", report_id="career", lang="en", status="queued"))
+        s.flush()
+        core.drop_report_orders(s, m.ReportOrder.id == "lonely")
+        core.auto_refund(s, m.Payment(id="p0", provider="wallet", amount_paise=0), "nothing")
+
+
+def test_11_staff_cannot_move_their_own_money_and_debit_only_promo(client, user, admin):
+    me, who = uid(client, admin), uid(client, user)
+
+    def adjust(target, amount, expect):
+        body = {"user_id": target, "amount_paise": amount, "reason": "goodwill"}
+        reply = client.post("/api/v1/admin/adjustments", json=body, headers={**admin, **key()})
+        assert reply.status_code == expect, reply.text
+        return reply.json()
+
+    assert adjust(me, 100, 403)["detail"] == "notYourself"
+    pay = recharge(client, user, 20000)
+    adjust(who, 500, 201)
+    assert adjust(who, -600, 409)["detail"] == "walletBalanceLow"
+    adjust(who, -500, 201)
+    assert balance(client, user) == 20000
+    mine_ = recharge(client, admin, 20000)
+    assert refund(client, admin, mine_["payment_id"], 100, 403)["detail"] == "notYourself"
+    with db.session() as s:
+        s.add(m.Refund(id="own", user_id=me, payment_id=pay["payment_id"], amount_paise=1))
+        s.commit()
+    reply = client.post("/api/v1/admin/refunds/own/retry", headers={**admin, **key()})
+    assert reply.json()["detail"] == "notYourself"
+
+
+def test_12_production_sells_only_with_the_tax_details(client, user, monkeypatch):
+    who = uid(client, user)
+    monkeypatch.setattr(config.get_settings(), "app_env", "production")
+    for name in ("seller_name", "seller_address", "seller_gstin", "sac_code"):
+        monkeypatch.setattr(config.get_settings(), name, "x")
+    with db.session() as s:
+        assert billing.make_quote(s, who, "report", "career", platform="web")
+        monkeypatch.setattr(config.get_settings(), "seller_address", " ")
+        with pytest.raises(HTTPException) as refused:
+            billing.make_quote(s, who, "report", "career", platform="web")
+        assert refused.value.status_code == 503
+        monkeypatch.setattr(config.get_settings(), "tax_rate_bps", 0)
+        assert billing.make_quote(s, who, "report", "career", platform="web")
+
+
+def test_a_claimed_web_platform_does_not_widen_a_lot(client, user):
+    recharge(client, user, 30000, platform="web")
+    lots = client.get("/api/v1/me/wallet", headers=user).json()["lots"]
+    assert [x["funding"] for x in lots] == ["gateway_app"]
+    made = order(client, user, profile(client, user), pay_with="wallet", expect=409)
+    assert made["detail"] == "walletBalanceLow"
+
+
+def test_a_store_purchase_given_up_is_only_marked(client, user, plans):
+    first = subscribe(client, user, platform="ios")
+    subscribe(client, user, platform="ios")
+    assert row(m.Subscription, id=first["subscription_id"]).status == "cancelled"
+
+
+def test_rare_paths_of_settling_and_correcting(client, user, admin, plans, monkeypatch):
+    assert gateway.get_gateway().refund_status("rf") == "pending"
+    intent = order(client, user, profile(client, user))["payment"]
+    wrong = {"id": "pay_w", "order_id": intent["gateway"]["order_id"], "amount": 1, "currency": "INR"}
+    for event in ("payment.captured", "order.paid"):
+        hook(client, event, {"payment": wrong})
+    assert count(m.Payment, m.Payment.ungranted) == 1
+    live(client, user)
+    with db.session() as s:
+        s.scalar(select(m.Subscription)).mandate_cancel = "now"
+        s.commit()
+        real = s.get
+
+        def done_meanwhile(*args, **kwargs):
+            found = real(*args, **kwargs)
+            found.mandate_cancel = ""
+            return found
+
+        monkeypatch.setattr(s, "get", done_meanwhile)
+        core.settle(s)
+    assert row(m.Subscription).mandate_live
+    captured(client, intent)
+    with db.session() as s:
+        payment = s.get(m.Payment, intent["payment_id"])
+        s.get(m.ReportOrder, payment.target_id).status = "ready"
+        core._grant(s, payment)  # an order that already moved on is left alone
+        s.rollback()
+    for kind in ("report", "subscription"):
+        with db.session() as s:
+            gone = m.Payment(id=f"c-{kind}", user_id="gone", quote_id="q", provider="razorpay", product_type=kind,
+                             product_id="career", target_id="none", amount_paise=100, status="refunded",
+                             platform="web", path="gateway")  # fmt: skip
+            s.add(gone)
+            back = m.Refund(id=f"r-{kind}", user_id="gone", payment_id=gone.id, amount_paise=100, status="done")
+            s.add(back)
+            s.flush()
+            core._correct_refund(s, gone, back)
+            assert gone.status == "paid"
+            s.rollback()

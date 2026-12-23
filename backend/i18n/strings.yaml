@@ -471,3 +471,6 @@ reportQuestions: ["प्रश्नोत्तर अहवाल", "प्�
 reportQuestionsAbout: ["तुमच्या पाच प्रश्नांपर्यंत कुंडलीनुसार उत्तरे.", "आपके पाँच प्रश्नों तक के कुंडली के अनुसार उत्तर।", "Answers to up to five of your questions from your chart."]
 planMonthly: ["मासिक सदस्यता", "मासिक सदस्यता", "Monthly plan"]
 planYearly: ["वार्षिक सदस्यता", "वार्षिक सदस्यता", "Yearly plan"]
+reportPending: ["तुमचा पैसे भरलेला अहवाल अजून मिळालेला नाही. तो तयार झाल्यावर किंवा परतावा मिळाल्यावर खाते हटवता येईल.", "भुगतान की हुई रिपोर्ट अभी नहीं मिली है। रिपोर्ट बनने या रिफ़ंड मिलने के बाद खाता हटाया जा सकेगा।", "A report you paid for is not delivered yet. You can delete the account once it is ready or refunded."]
+notYourself: ["स्वतःच्या खात्यावर हा व्यवहार करता येत नाही.", "अपने खाते पर यह लेन-देन नहीं किया जा सकता।", "You cannot do this on your own account."]
+refundNotPending: ["हा परतावा प्रलंबित नाही.", "यह रिफ़ंड लंबित नहीं है।", "This refund is not pending."]

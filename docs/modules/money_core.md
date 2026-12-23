@@ -45,3 +45,16 @@ Refunds to source go to the lot's payment and cannot exceed what remains in it.
 - A store purchase is sold at the store's price, so a quote with a coupon is refused on Play and StoreKit.
 - Play and Apple answer `paymentsUnavailable` until an adapter is installed in `money/gateway.py` `STORES`.
 - Refunds of store purchases are made in the store and recorded from its notification.
+
+## Refunds, subscriptions and stray money
+
+- Money that cannot buy its order (second or wrong-amount charge) is its own paid payment (`ungranted`, held in
+  `suspense`), refundable by staff. Charges for a cancelled order, a deleted account, a replaced or second
+  subscription or after a subscription refund are refunded automatically (store charges raise `refundInStore`).
+- `refund.failed` puts a done refund back (`refund_reversal`, alert `creditNoteToReverse`). Reconciliation looks up
+  pending refunds; `POST /admin/refunds/{id}/retry` asks again.
+- `subscriptions.mandate_live` says whether the gateway can still charge, apart from `status`; cancellations that
+  fail are retried. One pending or live subscription per person; `cancel?subscription_id=`.
+- A full refund ends access only when the charge paid for the current period, and always cancels the mandate.
+- Staff cannot refund or adjust themselves; debits take promo credit only. In production nothing is sold while
+  tax applies and seller name, address, GSTIN or SAC is empty.

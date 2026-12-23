@@ -29,7 +29,7 @@ class Rejected(RuntimeError):
 @dataclass
 class Event:
     event_id: str
-    type: str  # paid|failed|refunded|sub_charged|sub_cancelled|sub_halted|ignored
+    type: str  # paid|failed|refunded|refund_failed|sub_charged|sub_cancelled|sub_halted|ignored
     order_ref: str = ""
     payment_ref: str = ""
     subscription_ref: str = ""
@@ -91,16 +91,25 @@ class Razorpay:
     def create_order(self, amount_paise: int, currency: str, receipt: str) -> str:
         return self._send("POST", "/orders", {"amount": amount_paise, "currency": currency, "receipt": receipt})["id"]
 
-    def create_subscription(self, plan_ref: str, total_count: int) -> str:
-        return self._send("POST", "/subscriptions", {"plan_id": plan_ref, "total_count": total_count})["id"]
+    def plan_amount(self, plan_ref: str) -> int:
+        """What the gateway will charge for one period of this plan."""
+        return int(self._send("GET", f"/plans/{plan_ref}")["item"]["amount"])
 
-    def cancel_subscription(self, subscription_id: str) -> None:
-        self._send("POST", f"/subscriptions/{subscription_id}/cancel", {"cancel_at_cycle_end": 1})
+    def create_subscription(self, plan_ref: str, total_count: int, offer_id: str = "") -> str:
+        body = {"plan_id": plan_ref, "total_count": total_count} | ({"offer_id": offer_id} if offer_id else {})
+        return self._send("POST", "/subscriptions", body)["id"]
+
+    def cancel_subscription(self, subscription_id: str, at_cycle_end: bool = True) -> None:
+        body = {"cancel_at_cycle_end": int(at_cycle_end)}
+        self._send("POST", f"/subscriptions/{subscription_id}/cancel", body)
 
     def refund(self, payment_id: str, amount_paise: int, idempotency: str) -> tuple[str, str]:
         body = {"amount": amount_paise, "receipt": idempotency}
         reply = self._send("POST", f"/payments/{payment_id}/refund", body, idempotency)
         return reply["id"], reply.get("status", "pending")
+
+    def refund_status(self, refund_id: str) -> str:
+        return self._send("GET", f"/refunds/{refund_id}").get("status", "")
 
     def order_status(self, order_id: str) -> str:
         return self._send("GET", f"/orders/{order_id}").get("status", "")
@@ -127,12 +136,14 @@ class Razorpay:
             event.type = "paid"
         elif name == "payment.failed":
             event.type = "failed"
-        elif name == "refund.processed":
-            event.type, event.refund_ref = "refunded", refund.get("id") or ""
+        elif name in ("refund.processed", "refund.failed"):
+            event.type = "refunded" if name == "refund.processed" else "refund_failed"
+            event.refund_ref = refund.get("id") or ""
             event.payment_ref, event.amount_paise = refund.get("payment_id") or "", int(refund.get("amount") or 0)
         elif name.startswith("subscription."):
             event.subscription_ref, event.period_end = sub.get("id") or "", sub.get("current_end")
-            kinds = {"charged": "sub_charged", "cancelled": "sub_cancelled", "halted": "sub_halted"}
+            kinds = {"charged": "sub_charged", "cancelled": "sub_cancelled", "completed": "sub_cancelled",
+                     "halted": "sub_halted"}  # fmt: skip
             event.type = kinds.get(name.split(".")[1], "ignored")
         return event
 
@@ -142,6 +153,10 @@ def _fake_call(key_id, secret, method, path, body, idempotency) -> dict:
         return {"id": "order_" + new_id()[:14]}
     if path == "/subscriptions":
         return {"id": "sub_" + new_id()[:14]}
+    if path.startswith("/plans/"):  # a fake plan is named after its amount: plan_9900
+        return {"item": {"amount": int(path.rsplit("_", 1)[-1])}}
+    if path.startswith("/refunds/"):
+        return {"status": "pending"}
     if path.endswith("/refund"):
         return {"id": "rfnd_" + idempotency[:14], "status": "processed"}
     return {"status": "created"}
