@@ -561,6 +561,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -612,6 +622,16 @@
     "parameters": [
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -651,6 +671,16 @@
    "put": {
     "operationId": "put_price_api_v1_admin_billing_prices_put",
     "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
      {
       "in": "header",
       "name": "authorization",
@@ -704,6 +734,16 @@
     "parameters": [
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -755,6 +795,16 @@
     "parameters": [
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -804,6 +854,16 @@
    "get": {
     "operationId": "reconciliation_api_v1_admin_reconciliation_get",
     "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
      {
       "in": "header",
       "name": "authorization",
@@ -859,6 +919,16 @@
         }
        ],
        "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
       }
      },
      {
@@ -936,6 +1006,16 @@
         }
        ],
        "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
       }
      },
      {

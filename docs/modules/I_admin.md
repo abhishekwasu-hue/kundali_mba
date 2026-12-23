@@ -21,3 +21,9 @@ web app served at /admin, one page per area
 
 ## Notes
 
+Built in M6. Staff sign in with the email code, then an authenticator code (`POST /admin/auth/totp/enroll`, `POST /admin/auth/totp`);
+every staff route needs the `X-Admin-Session` header it returns. Routes: `/admin/me`, `/admin/dashboard`, `/admin/users...`,
+`/admin/requests`, `/admin/money/{payments,refunds,ledger,invoices,tax.csv}`, `/admin/refunds/{id}/close`, `/admin/flags`,
+`/admin/settings`, `/admin/grievances`, `/admin/breaches`, `/admin/tickets`, `/admin/audit`, plus the M3 and M4 staff routes.
+Web files: `backend/app/staff/web/`. Not built: the content editor (`/admin/content`), banners, coupons (B107).
+

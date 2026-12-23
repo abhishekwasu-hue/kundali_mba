@@ -342,13 +342,16 @@ def get_export(export_id: str, db: DB, me: Recent):
                     headers={"Content-Disposition": 'attachment; filename="my-data.zip"'})  # fmt: skip
 
 
-def schedule_deletion(db: DB, me) -> dict:
+def schedule_deletion(db: DB, me, by_staff: bool = False) -> dict:
     if code := privacy.blocker(db, me):
         raise HTTPException(409, code)
+    if me.delete_after is not None and me.delete_by_staff and not by_staff:
+        me.delete_by_staff = False  # the person asked too: the request is now theirs
     if me.delete_after is None:
+        me.delete_by_staff = by_staff
         me.delete_after = now() + timedelta(days=get_settings().account_delete_after_days)
         notify(db, me.id, "account", "deletionScheduled", {"delete_after": me.delete_after.isoformat() + "Z"})
-        db.commit()
+    db.commit()  # also keeps the caller's audit row when nothing else changed
     return {"delete_after": me.delete_after.isoformat() + "Z"}
 
 
@@ -359,5 +362,5 @@ def request_deletion(db: DB, me: Recent):
 
 @router.delete("/me/delete", status_code=204, dependencies=[write_limit])
 def cancel_deletion(db: DB, me: Me):
-    me.delete_after = None
+    me.delete_after, me.delete_by_staff = None, False
     db.commit()

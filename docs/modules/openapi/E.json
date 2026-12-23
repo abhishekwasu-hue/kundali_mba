@@ -723,6 +723,18 @@
       "title": "Platform",
       "type": "string"
      },
+     "preview_consent": {
+      "anyOf": [
+       {
+        "maxLength": 8,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Preview Consent"
+     },
      "profile_id": {
       "anyOf": [
        {
@@ -982,6 +994,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -1032,6 +1054,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -1077,6 +1109,16 @@
       "required": true,
       "schema": {
        "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
        "type": "string"
       }
      },
@@ -1142,6 +1184,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -1197,6 +1249,16 @@
       "required": true,
       "schema": {
        "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
        "type": "string"
       }
      },
@@ -1279,6 +1341,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -1339,6 +1411,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -1388,6 +1470,16 @@
    "put": {
     "operationId": "put_settings_api_v1_admin_consult_settings_put",
     "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
      {
       "in": "header",
       "name": "authorization",
@@ -1447,6 +1539,16 @@
        "default": "open",
        "maxLength": 10,
        "title": "Status",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
        "type": "string"
       }
      },
@@ -1519,6 +1621,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -1575,6 +1687,16 @@
       "required": true,
       "schema": {
        "title": "Dispute Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
        "type": "string"
       }
      },
@@ -1644,6 +1766,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -1689,6 +1821,16 @@
       "required": true,
       "schema": {
        "title": "Flag Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
        "type": "string"
       }
      },
@@ -1762,6 +1904,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -1815,6 +1967,16 @@
         }
        ],
        "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
       }
      },
      {
@@ -1885,6 +2047,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -1951,6 +2123,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -2003,6 +2185,16 @@
      },
      {
       "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
       "name": "authorization",
       "required": false,
       "schema": {
@@ -2048,6 +2240,16 @@
       "required": true,
       "schema": {
        "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
        "type": "string"
       }
      },
@@ -4713,6 +4915,102 @@
      }
     },
     "summary": "Put Notes",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/preview": {
+   "get": {
+    "description": "For the requested astrologer while the request waits: the question and a kundli summary, under consent.",
+    "operationId": "request_preview_api_v1_sessions__session_id__preview_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Request Preview",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/preview-consent": {
+   "delete": {
+    "operationId": "withdraw_preview_consent_api_v1_sessions__session_id__preview_consent_delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Withdraw Preview Consent",
     "tags": [
      "E"
     ]

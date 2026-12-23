@@ -24,6 +24,7 @@ def client(tmp_path, monkeypatch):
     monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setenv("RUN_WORKER_IN_API", "false")
     monkeypatch.setenv("ADMIN_EMAILS", "owner@example.com")
+    monkeypatch.setenv("STAFF_TOTP", "0")  # the second step has its own tests
     config.get_settings.cache_clear()
     security.limiter.clear()
     factory = db.init_engine(f"sqlite:///{tmp_path}/test.db")

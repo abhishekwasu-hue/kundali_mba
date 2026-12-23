@@ -762,24 +762,6 @@ class AppLocalizationsHi extends AppLocalizations {
   String get needLagna => 'जन्म स्थान सूची से चुनें।';
 
   @override
-  String get admin => 'प्रबंधन आँकड़े';
-
-  @override
-  String adminReports(String n) {
-    return 'रिपोर्ट: $n';
-  }
-
-  @override
-  String adminAverage(String seconds) {
-    return 'औसत बनने का समय: $seconds सेकंड';
-  }
-
-  @override
-  String adminCost(String n) {
-    return 'AI खर्च: ₹$n';
-  }
-
-  @override
   String get topic_career => 'काम और करियर';
 
   @override
@@ -1705,6 +1687,12 @@ class AppLocalizationsHi extends AppLocalizations {
   String get astrologerOffline => 'ज्योतिषी अभी ऑनलाइन नहीं हैं।';
 
   @override
+  String get deletionCancelledByStaff => 'हमारी टीम का शुरू किया खाता हटाने का अनुरोध रद्द कर दिया गया है।';
+
+  @override
+  String get previewNoticeOutdated => 'सहमति का पाठ बदल गया है। कृपया ऐप अपडेट करें।';
+
+  @override
   String get shareConsentNeeded => 'कुंडली दिखाने के लिए आपकी सहमति चाहिए।';
 
   @override
@@ -1949,6 +1937,22 @@ class AppLocalizationsHi extends AppLocalizations {
   String get sharedNow => 'आपकी कुंडली ज्योतिषी को दिख रही है।';
 
   @override
+  String get previewConsent =>
+      'ज्योतिषी के अनुरोध स्वीकार करने से पहले मेरा प्रश्न और, कुंडली साझा करने पर, उसका लग्न, राशि, नक्षत्र व चालू दशा उन्हें दिखाने की मैं सहमति देता/देती हूँ। प्रश्न में नाम, फ़ोन नंबर या जन्म विवरण न लिखें; उन्हें छिपाने की कोशिश होती है, पर पूरी गारंटी नहीं है।';
+
+  @override
+  String get previewTitle => 'अनुरोध की झलक';
+
+  @override
+  String get previewNotShared => 'स्वीकार करने से पहले दिखाने की सहमति ग्राहक ने नहीं दी है।';
+
+  @override
+  String get previewSharedNow => 'आपकी झलक ज्योतिषी को दिख रही है।';
+
+  @override
+  String get stopPreview => 'झलक दिखाना बंद करें';
+
+  @override
   String get consultQuestion => 'आपका प्रश्न (वैकल्पिक)';
 
   @override
@@ -2184,7 +2188,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get agreementText =>
-      'मैं प्लेटफ़ॉर्म के आचार नियम मानूँगा/मानूँगी: संपर्क जानकारी नहीं माँगूँगा, डर नहीं दिखाऊँगा, पक्के दावे नहीं करूँगा।';
+      'मैं प्लेटफ़ॉर्म के आचार नियम मानूँगा/मानूँगी: संपर्क जानकारी नहीं माँगूँगा, डर नहीं दिखाऊँगा, पक्के दावे नहीं करूँगा। (नमूना: वकील से जाँच बाकी।)';
 
   @override
   String get acceptAgreement => 'अनुबंध स्वीकारें';
@@ -2543,4 +2547,100 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get extendClash => 'अगली भेंट तय होने से सत्र बढ़ाया नहीं जा सकता।';
+
+  @override
+  String get toBeFilled => 'भरा जाना है';
+
+  @override
+  String get ticketAnswered => 'आपके टिकट का उत्तर आ गया है।';
+
+  @override
+  String get helpTitle => 'सहायता';
+
+  @override
+  String get faqTitle => 'अक्सर पूछे जाने वाले प्रश्न';
+
+  @override
+  String get legalTitle => 'शर्तें और नीतियाँ';
+
+  @override
+  String get legal_terms => 'उपयोग की शर्तें';
+
+  @override
+  String get legal_privacy => 'गोपनीयता नीति';
+
+  @override
+  String get legal_refunds => 'रिफ़ंड और रद्दीकरण';
+
+  @override
+  String get legal_astrologerTerms => 'ज्योतिषी आचार संहिता';
+
+  @override
+  String get legal_disclaimer => 'अस्वीकरण';
+
+  @override
+  String get legal_grievance => 'शिकायत निवारण अधिकारी';
+
+  @override
+  String get legal_contact => 'संपर्क';
+
+  @override
+  String get myTickets => 'मेरे टिकट';
+
+  @override
+  String get newTicket => 'नया टिकट';
+
+  @override
+  String get noTickets => 'अभी कोई टिकट नहीं।';
+
+  @override
+  String get ticketCategory => 'श्रेणी';
+
+  @override
+  String get ticketSubject => 'विषय';
+
+  @override
+  String get ticketMessage => 'आपका संदेश';
+
+  @override
+  String get ticketSend => 'भेजें';
+
+  @override
+  String get ticketFromYou => 'आप';
+
+  @override
+  String get ticketFromUs => 'सहायता टीम';
+
+  @override
+  String get ticketTooShort => 'विषय और संदेश कम से कम 3 अक्षरों के लिखें।';
+
+  @override
+  String get ticketCat_account => 'खाता';
+
+  @override
+  String get ticketCat_payment => 'भुगतान';
+
+  @override
+  String get ticketCat_consultation => 'परामर्श';
+
+  @override
+  String get ticketCat_report => 'रिपोर्ट';
+
+  @override
+  String get ticketCat_privacy => 'गोपनीयता';
+
+  @override
+  String get ticketCat_grievance => 'शिकायत';
+
+  @override
+  String get ticketCat_other => 'अन्य';
+
+  @override
+  String get ticketStatus_open => 'खुला';
+
+  @override
+  String get ticketStatus_answered => 'उत्तर आया';
+
+  @override
+  String get ticketStatus_closed => 'बंद';
 }

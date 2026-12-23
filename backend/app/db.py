@@ -34,6 +34,8 @@ class User(Base):
     horoscope_profile_id: Mapped[str | None] = mapped_column(String(32), info=PERSONAL)
     age_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
     delete_after: Mapped[datetime | None] = mapped_column(DateTime, index=True, info=PERSONAL)
+    # true when staff, not the person, asked for the deletion: only such a request may be cancelled by staff
+    delete_by_staff: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     token_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     # true once the address was proven by our own email code; a provider's claim is not enough for admin
     email_proven: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
@@ -276,3 +278,4 @@ def session() -> Session:
 
 from backend.app.consult import models as _consult  # noqa: E402, F401 - the consultation tables too
 from backend.app.money import models as _money  # noqa: E402, F401 - the money tables share this metadata
+from backend.app.staff import models as _staff  # noqa: E402, F401 - support and staff tables too

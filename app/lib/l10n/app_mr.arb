@@ -303,31 +303,6 @@
  "kundliReady": "तुमची कुंडली तयार आहे.",
  "openKundli": "कुंडली पाहा",
  "needLagna": "जन्मस्थान यादीतून निवडा.",
- "admin": "व्यवस्थापन आकडेवारी",
- "adminReports": "अहवाल: {n}",
- "@adminReports": {
-  "placeholders": {
-   "n": {
-    "type": "String"
-   }
-  }
- },
- "adminAverage": "सरासरी तयार होण्याचा वेळ: {seconds} सेकंद",
- "@adminAverage": {
-  "placeholders": {
-   "seconds": {
-    "type": "String"
-   }
-  }
- },
- "adminCost": "AI खर्च: ₹{n}",
- "@adminCost": {
-  "placeholders": {
-   "n": {
-    "type": "String"
-   }
-  }
- },
  "topic_career": "काम आणि करिअर",
  "topic_money": "पैसा आणि बचत",
  "topic_trading": "व्यापार आणि गुंतवणूक",
@@ -730,6 +705,8 @@
  "badSlot": "वेळेची सुरुवात शेवटापूर्वी असावी.",
  "sessionBusy": "तुमचे किंवा ज्योतिषांचे दुसरे सत्र सुरू आहे.",
  "astrologerOffline": "ज्योतिषी सध्या ऑनलाइन नाहीत.",
+ "deletionCancelledByStaff": "आमच्या टीमने सुरू केलेली खाते हटवण्याची विनंती रद्द केली आहे.",
+ "previewNoticeOutdated": "संमतीचा मजकूर बदलला आहे. कृपया ॲप अद्ययावत करा.",
  "shareConsentNeeded": "कुंडली दाखवण्यासाठी तुमची संमती हवी.",
  "disputeNotAllowed": "या सत्रावर आता तक्रार नोंदवता येत नाही.",
  "disputeResolved": "या तक्रारीवर निर्णय झाला आहे.",
@@ -846,6 +823,11 @@
  "shareConsent": "या सत्रासाठी ही जन्म माहिती आणि कुंडली ज्योतिषांना दाखवायला मी संमती देतो/देते.",
  "stopSharing": "शेअर करणे थांबवा",
  "sharedNow": "तुमची कुंडली ज्योतिषांना दिसते आहे.",
+ "previewConsent": "ज्योतिषांनी विनंती स्वीकारण्यापूर्वी माझा प्रश्न आणि, कुंडली शेअर करत असल्यास, तिचे लग्न, राशी, नक्षत्र व चालू दशा त्यांना दाखवायला मी संमती देतो/देते. प्रश्नात नाव, फोन नंबर किंवा जन्म तपशील लिहू नका; ते लपवण्याचा प्रयत्न केला जातो, पण पूर्ण खात्री देता येत नाही.",
+ "previewTitle": "विनंतीचा आढावा",
+ "previewNotShared": "स्वीकारण्यापूर्वी दाखवायला ग्राहकाने संमती दिलेली नाही.",
+ "previewSharedNow": "तुमचा आढावा ज्योतिषांना दिसत आहे.",
+ "stopPreview": "आढावा दाखवणे थांबवा",
  "consultQuestion": "तुमचा प्रश्न (ऐच्छिक)",
  "waitingForAstrologer": "ज्योतिषांच्या उत्तराची वाट पाहत आहोत...",
  "waitingToStart": "दोघे जोडले की सत्र सुरू होईल.",
@@ -943,7 +925,7 @@
  "testHelp": "प्रत्येक कुंडलीचे तुमचे विश्लेषण लिहा (किमान २० अक्षरे).",
  "submitTest": "चाचणी पाठवा",
  "agreementTitle": "करार",
- "agreementText": "मी प्लॅटफॉर्मचे आचारनियम पाळेन: संपर्क माहिती मागणार नाही, भीती दाखवणार नाही, खात्रीचे दावे करणार नाही.",
+ "agreementText": "मी प्लॅटफॉर्मचे आचारनियम पाळेन: संपर्क माहिती मागणार नाही, भीती दाखवणार नाही, खात्रीचे दावे करणार नाही. (नमुना: वकिलाकडून तपासणी बाकी.)",
  "acceptAgreement": "करार मान्य करा",
  "appStatus_applied": "अर्ज मिळाला. चाचणी आणि करार पूर्ण करा.",
  "appStatus_test": "चाचणी तपासणीत आहे.",
@@ -1160,5 +1142,37 @@
    }
   }
  },
- "extendClash": "पुढील भेट ठरलेली असल्याने सत्र वाढवता येत नाही."
+ "extendClash": "पुढील भेट ठरलेली असल्याने सत्र वाढवता येत नाही.",
+ "toBeFilled": "भरायचे आहे",
+ "ticketAnswered": "तुमच्या तिकिटाला उत्तर आले आहे.",
+ "helpTitle": "मदत आणि सहाय्य",
+ "faqTitle": "नेहमीचे प्रश्न",
+ "legalTitle": "अटी आणि धोरणे",
+ "legal_terms": "वापराच्या अटी",
+ "legal_privacy": "गोपनीयता धोरण",
+ "legal_refunds": "परतावा आणि रद्दीकरण",
+ "legal_astrologerTerms": "ज्योतिषांची आचारसंहिता",
+ "legal_disclaimer": "अस्वीकरण",
+ "legal_grievance": "तक्रार निवारण अधिकारी",
+ "legal_contact": "संपर्क",
+ "myTickets": "माझी तिकिटे",
+ "newTicket": "नवीन तिकीट",
+ "noTickets": "अजून तिकीट नाही.",
+ "ticketCategory": "प्रकार",
+ "ticketSubject": "विषय",
+ "ticketMessage": "तुमचा संदेश",
+ "ticketSend": "पाठवा",
+ "ticketFromYou": "तुम्ही",
+ "ticketFromUs": "सहाय्य टीम",
+ "ticketTooShort": "विषय आणि संदेश किमान ३ अक्षरांचे लिहा.",
+ "ticketCat_account": "खाते",
+ "ticketCat_payment": "पेमेंट",
+ "ticketCat_consultation": "सल्लामसलत",
+ "ticketCat_report": "अहवाल",
+ "ticketCat_privacy": "गोपनीयता",
+ "ticketCat_grievance": "तक्रार",
+ "ticketCat_other": "इतर",
+ "ticketStatus_open": "खुले",
+ "ticketStatus_answered": "उत्तर आले",
+ "ticketStatus_closed": "बंद"
 }

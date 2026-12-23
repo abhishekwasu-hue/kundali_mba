@@ -21,6 +21,9 @@ from backend.app.consult import routes as consult_routes
 from backend.app.money import routes as money_routes
 from backend.app.routes import router
 from backend.app.security import _derive
+from backend.app.staff import admin as staff_admin
+from backend.app.staff import pages as staff_pages
+from backend.app.staff import support as staff_support
 from backend.realtime import ticker, ws
 
 MAX_BODY = 32_000
@@ -113,6 +116,8 @@ def create_app() -> FastAPI:
     for module in (consult_onboarding, consult_directory, consult_routes, consult_admin, consult_appointments,
                    consult_calls, ws):
         app.include_router(module.router)
+    for staff_router in (staff_support.router, staff_support.admin, staff_admin.router, staff_pages.router):
+        app.include_router(staff_router)
 
     @app.get("/api/health")
     def health():

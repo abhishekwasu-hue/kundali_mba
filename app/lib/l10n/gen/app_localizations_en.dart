@@ -763,24 +763,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get needLagna => 'Choose the birth place from the list.';
 
   @override
-  String get admin => 'Admin statistics';
-
-  @override
-  String adminReports(String n) {
-    return 'Reports: $n';
-  }
-
-  @override
-  String adminAverage(String seconds) {
-    return 'Average generation time: $seconds seconds';
-  }
-
-  @override
-  String adminCost(String n) {
-    return 'AI cost: ₹$n';
-  }
-
-  @override
   String get topic_career => 'Work and career';
 
   @override
@@ -1707,6 +1689,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get astrologerOffline => 'The astrologer is not online right now.';
 
   @override
+  String get deletionCancelledByStaff => 'The account deletion that our team started has been cancelled.';
+
+  @override
+  String get previewNoticeOutdated => 'The consent text has changed. Please update the app.';
+
+  @override
   String get shareConsentNeeded => 'Your consent is needed to share the chart.';
 
   @override
@@ -1951,6 +1939,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sharedNow => 'Your kundli is visible to the astrologer.';
 
   @override
+  String get previewConsent =>
+      'I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question; we try to hide them, but cannot guarantee it.';
+
+  @override
+  String get previewTitle => 'About this request';
+
+  @override
+  String get previewNotShared => 'The client has not agreed to show anything before you accept.';
+
+  @override
+  String get previewSharedNow => 'The astrologer can see your preview.';
+
+  @override
+  String get stopPreview => 'Stop showing the preview';
+
+  @override
   String get consultQuestion => 'Your question (optional)';
 
   @override
@@ -2186,7 +2190,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get agreementText =>
-      'I will follow the platform\'s conduct rules: no asking for contact details, no fear, no guaranteed outcomes.';
+      'I will follow the platform\'s conduct rules: no asking for contact details, no fear, no guaranteed outcomes. (Template: to be reviewed by a lawyer.)';
 
   @override
   String get acceptAgreement => 'Accept agreement';
@@ -2545,4 +2549,100 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get extendClash => 'The session cannot be extended: the next appointment is due.';
+
+  @override
+  String get toBeFilled => 'to be filled';
+
+  @override
+  String get ticketAnswered => 'Your ticket has a reply.';
+
+  @override
+  String get helpTitle => 'Help and support';
+
+  @override
+  String get faqTitle => 'Frequently asked questions';
+
+  @override
+  String get legalTitle => 'Terms and policies';
+
+  @override
+  String get legal_terms => 'Terms of use';
+
+  @override
+  String get legal_privacy => 'Privacy policy';
+
+  @override
+  String get legal_refunds => 'Refunds and cancellation';
+
+  @override
+  String get legal_astrologerTerms => 'Astrologer code of conduct';
+
+  @override
+  String get legal_disclaimer => 'Disclaimer';
+
+  @override
+  String get legal_grievance => 'Grievance Officer';
+
+  @override
+  String get legal_contact => 'Contact';
+
+  @override
+  String get myTickets => 'My tickets';
+
+  @override
+  String get newTicket => 'New ticket';
+
+  @override
+  String get noTickets => 'No tickets yet.';
+
+  @override
+  String get ticketCategory => 'Type';
+
+  @override
+  String get ticketSubject => 'Subject';
+
+  @override
+  String get ticketMessage => 'Your message';
+
+  @override
+  String get ticketSend => 'Send';
+
+  @override
+  String get ticketFromYou => 'You';
+
+  @override
+  String get ticketFromUs => 'Support team';
+
+  @override
+  String get ticketTooShort => 'Write a subject and a message of at least 3 characters.';
+
+  @override
+  String get ticketCat_account => 'Account';
+
+  @override
+  String get ticketCat_payment => 'Payment';
+
+  @override
+  String get ticketCat_consultation => 'Consultation';
+
+  @override
+  String get ticketCat_report => 'Report';
+
+  @override
+  String get ticketCat_privacy => 'Privacy';
+
+  @override
+  String get ticketCat_grievance => 'Grievance';
+
+  @override
+  String get ticketCat_other => 'Other';
+
+  @override
+  String get ticketStatus_open => 'Open';
+
+  @override
+  String get ticketStatus_answered => 'Answered';
+
+  @override
+  String get ticketStatus_closed => 'Closed';
 }

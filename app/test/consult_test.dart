@@ -38,7 +38,7 @@ class Server {
   final sockets = <FakeSocket>[];
   int balance = 100000;
   String state = 'active', side = 'user';
-  bool applied = false, favourite = false;
+  bool applied = false, favourite = false, previewShared = false;
 
   static const astrologer = {
     'id': 'a1',
@@ -66,6 +66,7 @@ class Server {
     'billed_seconds': state == 'ended' ? 120 : 0,
     'cost_paise': state == 'ended' ? 3000 : 0,
     'shared_profile': false,
+    'preview_shared': previewShared,
     'end_reason': state == 'ended' ? 'userEnded' : null,
     'created_at': '2026-12-23T10:00:00Z',
     'started_at': '2026-12-23T10:00:10Z',
@@ -149,6 +150,24 @@ class Server {
       case 'POST /sessions/s1/accept':
         state = 'accepted';
         return json(session);
+      case 'GET /sessions/s1/preview':
+        return json({
+          'shared': true,
+          'questions': [
+            {'category': 'career', 'text': 'Should I change jobs?'},
+            {'category': 'money', 'text': null},
+          ],
+          'summary': {
+            'lagna_sign': 1,
+            'moon_sign': 2,
+            'nakshatra': 3,
+            'pada': 1,
+            'dasha': ['sun', 'moon'],
+          },
+        });
+      case 'DELETE /sessions/s1/preview-consent':
+        previewShared = false;
+        return http.Response('', 204);
       case 'GET /sessions/s1/workspace':
         return json({
           'shared': false,
@@ -303,11 +322,26 @@ void main() {
     await tap(tester, find.text('Do not share'));
     await tap(tester, find.text('Asha').last);
     expect(tester.widget<FilledButton>(button).onPressed, isNull);
-    await tap(tester, find.byType(Checkbox));
+    await tap(tester, find.byType(Checkbox).first);
     await tap(tester, button);
+    expect(server.bodies['POST /sessions'], isNot(contains('preview_consent')));
     expect(server.bodies['POST /sessions'], containsPair('profile_id', 'p1'));
     expect(server.bodies['POST /sessions'], containsPair('share_consent', true));
     expect(find.text('Waiting for the astrologer to answer...'), findsOneWidget);
+    await close(tester);
+  });
+
+  testWidgets('a preview is sent only when ticked, and can be taken back while waiting', (tester) async {
+    final server = Server()..previewShared = true;
+    await server.open(tester, '/consult/request/a1');
+    await tester.enterText(find.byType(TextField).last, 'Should I change jobs?');
+    await settle(tester);
+    await tap(tester, find.byType(Checkbox));
+    await tap(tester, find.widgetWithText(FilledButton, 'Request a chat'));
+    expect(server.bodies['POST /sessions'], containsPair('preview_consent', '2'));
+    await tap(tester, find.text('Stop showing the preview'));
+    expect(server.calls, contains('DELETE /sessions/s1/preview-consent'));
+    expect(find.text('Stop showing the preview'), findsNothing);
     await close(tester);
   });
 
@@ -449,6 +483,7 @@ void main() {
     await tap(tester, find.widgetWithText(FilledButton, 'Open'));
     // the server shows the chart and questions only after the request is accepted
     expect(server.calls, isNot(contains('GET /sessions/s1/workspace')));
+    expect(find.text('• Should I change jobs?'), findsOneWidget);
     await tap(tester, find.text('Accept'));
     expect(server.calls, contains('POST /sessions/s1/accept'));
     server.sockets.last.server({'type': 'state', 'state': 'active', 'billed_seconds': 0, 'cost_paise': 0});

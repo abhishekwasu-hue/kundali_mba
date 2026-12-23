@@ -104,7 +104,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B78 | Razorpay behaviour | Built from knowledge: `refund.failed`, plan and refund lookups, offers, mandate cancel, retry window (12 h). Never run against Razorpay. | Confirm in test mode once keys exist. |
 | B79 | Subscription and charge lock order | A narrow deadlock is possible; PostgreSQL aborts one and it is retried. Untested. | Watch in load tests (M9). |
 | B80 | App gaps before payments go live | No resume or cancel for an unpaid order; recharge packs hardcoded in the app; no wallet history list; subscriptions not payable from wallet; a subscription quote does not warn about a running one. | Fix before enabling `paid_reports` or `subscriptions`. |
-| B81 | A refund the provider will never make | Retried daily; no audited close-by-hand action yet. | Add with the admin panel (M6). |
+| B81 | A refund the provider will never make | Finance closes it by hand: `paid_outside` (bank reference, used once) or `not_made` (never for automatic or ungranted refunds). Only when the provider refused it or after 7 days; never while a call runs, a provider id is held or the last answer is unknown (Retry asks again first), so a provider that never answers keeps it open. | Accountant to confirm the bookings. |
 | B82 | Recharge packs | ₹100, 200, 500, 1000; shown only when a consultation flag is on. | Owner to set. |
 | B83 | Chat images, photo upload, free first consultation, offer badges | Not built; profile photo is an https link. | Needs object storage (M7/M9). |
 | B84 | Billing start and cancel | Billing starts when both sides are connected; an unjoined session costs nothing; a cancelled request is `expired` with reason `cancelled`. | Owner to confirm. |
@@ -128,3 +128,21 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B102 | Appointment reminders | Inbox and push at 24 h and 1 h; no SMS or WhatsApp. | M8. |
 | B103 | Booking times in the app | Shown in the device's time zone, 24-hour. | Change if users expect IST. |
 | B104 | Sudden network loss on a call | Counted as on the call until LiveKit removes the participant (not measured). | Measure on the VPS; lower LiveKit's timeout or add client heartbeats. |
+| B105 | First authenticator enrolment | Whoever passes the email code of a staff address enrols it (within 10 minutes of signing in); no recovery codes; another admin resets it. A single admin who loses the phone needs a database delete of `staff_totp`. | Owner: enrol right after deployment and keep two admins. |
+| B106 | Time limits for grievances, breach notices and tickets | No legal period assumed: `grievance_ack_hours`, `grievance_resolve_days` unset; tickets purged 1095 days after closing; breach notices are recorded, not sent. | Lawyer. |
+| B107 | Content editor, banners, coupon and catalogue screens | Not built in M6; prices and settings are edited in the panel, content stays in files with review. | Later milestone if the owner wants editing in the panel. |
+| B108 | Legal pages | Templates in mr, hi, en, to be reviewed by a lawyer; company name Northbound Private Technologies; address, GSTIN, officer, contacts, jurisdiction "to be filled". The company refund windows section says the owner will fill it (edit `content/legal/`). Marathi and Hindi not checked by a native speaker. | Lawyer and owner. |
+| B109 | Astrologer sees question and kundli summary before accepting, after consent | Owner decided yes (2026-12-23). Not built in M6 (consultation change). | Build with the next consultation change. |
+
+## Owner answers, 2026-12-23
+
+- Not decided (current assumptions stay): prices and sales, commission, late and no-show fees (0), TDS/TCS (0), AI assistant (built, off), VPS and domain (calls off).
+- Company: Northbound Private Technologies. Address, GSTIN and grievance officer: to be filled.
+- Launch order: A free features and paid reports, B chat, C calls, each behind its flag.
+- Platforms: web and Android first, iOS later.
+- Before accepting a request the astrologer sees the question and a kundli summary, only with the user's consent for that request, which is recorded.
+- Export the Marathi and Hindi library and the astrology rules to `docs/review/` whenever a milestone changes them.
+- Legal pages and astrologer agreement: templates marked "to be reviewed by a lawyer".
+- Privacy: the owner has a backup of `documents/hba-b2-gahankhat` and asked for the remote branch to be deleted. The session's GitHub access refused the delete (HTTP 403), so the owner deletes it. Other branches stay until the owner decides.
+| B110 | Idle tickets and grievance retention | Answered tickets close after 30 idle days; resolved grievances are deleted after 1095 days; unanswered and unresolved ones stay. | Lawyer to confirm. |
+| B111 | Bank reference after a late provider answer | The provider id replaces the stored manual reference, so it could be typed again (the audit log keeps it). | Separate unique column later. |

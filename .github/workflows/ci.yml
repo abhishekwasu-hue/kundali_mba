@@ -37,6 +37,7 @@ jobs:
       - run: python tools/export_review.py --check  # docs/review matches the current text
       - run: python tools/export_library_review.py --check
       - run: python tools/export_free_review.py --check
+      - run: python tools/export_rules_review.py --check
 
   flutter:
     runs-on: ubuntu-latest

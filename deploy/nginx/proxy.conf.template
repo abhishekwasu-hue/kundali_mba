@@ -74,6 +74,14 @@ server {
         proxy_read_timeout 120s;
     }
 
+    # the admin web app is served by the API; its data routes are under /api/
+    location = /admin { proxy_pass http://api:8000; proxy_set_header Host $host; }
+    location /admin/ {
+        limit_req zone=api burst=30 nodelay;
+        proxy_pass http://api:8000;
+        proxy_set_header Host $host;
+    }
+
     location / {
         proxy_pass http://web:80;
         proxy_set_header Host $host;

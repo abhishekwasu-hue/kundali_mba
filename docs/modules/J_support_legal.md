@@ -17,3 +17,6 @@ help, ticket form and status, legal pages
 
 ## Notes
 
+Built in M6. Texts: `content/help/`, `content/legal/` (templates to be reviewed by a lawyer). Company details come
+from `site:` settings. The legal pages ignore the `support` flag so that they are always readable.
+

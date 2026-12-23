@@ -15,7 +15,7 @@ from sqlalchemy import select, update
 from starlette.websockets import WebSocketDisconnect
 
 from backend.app import config, db, privacy, security, worker
-from backend.app.consult import billing, earnings, moderation, retention
+from backend.app.consult import billing, earnings, moderation, preview, retention
 from backend.app.consult import models as c
 from backend.app.main import create_app
 from backend.app.money import gateway, ledger, reconcile
@@ -636,6 +636,151 @@ def test_workspace_of_a_deleted_profile(pair):
     one = start(client, user, astro, astro_id, profile_id=mine, share_consent=True)
     assert client.delete(f"{API}/profiles/{mine}", headers=user).status_code in (200, 204)
     assert ok(client.get(f"{API}/sessions/{one}/workspace", headers=astro))["shared"] is False
+
+
+def waiting(client, user, astro_id, **body):
+    return f"{API}/sessions/{request(client, user, astro_id, **body)['id']}"
+
+
+def test_preview_before_accept_needs_consent_and_hides_identity(pair, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    mine = profile(client, user)
+    with db.session() as s:
+        data = security.decrypt(s.get(db.Profile, mine).data_enc)
+    name, place = data["name"], data["birth"].get("place_name", "")
+    asked = [{"text": f"{name} 9800000000 a@b.com 15/08/1990 ०५:३० नोकरी कधी बदलावी?", "category": "career"}]
+    share = {"profile_id": mine, "share_consent": True, "questions": asked}
+    refused(client.post(f"{API}/sessions", json={"astrologer_id": astro_id, "platform": "web",
+            "preview_consent": "1"}, headers={**user, **key()}), 422, "previewNoticeOutdated")  # fmt: skip
+
+    path = waiting(client, user, astro_id, **share)  # no preview consent: nothing is shown
+    assert ok(client.get(f"{path}/preview", headers=astro)) == {"shared": False, "questions": [], "summary": None}
+    refused(client.get(f"{path}/workspace", headers=astro), 403, "forbidden")
+    ok(client.post(f"{path}/end", headers=user))
+
+    path = waiting(client, user, astro_id, preview_consent="2", **share)
+    seen = ok(client.get(f"{path}/preview", headers=astro))
+    assert set(seen) == {"shared", "questions", "summary"}
+    assert set(seen["summary"]) == {"lagna_sign", "moon_sign", "nakshatra", "pada", "dasha", "near_border",
+                                    "time_unknown"}  # fmt: skip
+    assert "नोकरी कधी बदलावी?" in seen["questions"][0]["text"]
+    text = json.dumps(seen, ensure_ascii=False)
+    for secret in (name.split()[0], "9800000000", "a@b.com", "1990", "०५:३०", place.split(",")[0] or "9800000000"):
+        assert secret not in text
+    assert detail(client, user, path.rsplit("/", 1)[1])["preview_shared"] is True
+    with db.session() as s:
+        row = s.get(c.SessionPreviewConsent, path.rsplit("/", 1)[1])
+        assert (row.version, row.given_at, row.withdrawn_at) == ("2", clock.at, None)
+
+    refused(client.get(f"{path}/preview", headers=user), 403, "forbidden")
+    other, _ = onboard(client, monkeypatch, admin, "other@example.com")
+    assert client.get(f"{path}/preview", headers=other).status_code == 404
+    assert client.delete(f"{path}/preview-consent", headers=astro).status_code == 404
+    assert client.delete(f"{path}/preview-consent", headers=user).status_code == 204
+    assert ok(client.get(f"{path}/preview", headers=astro))["questions"] == []
+    assert detail(client, user, path.rsplit("/", 1)[1])["preview_shared"] is False
+
+
+@pytest.mark.parametrize("secret", [
+    "23 March 1989", "२३ मार्च १९८९", "23 मार्च", "March 23rd, 1989", "7.45 am", "७.४५", "07:45", "7 वाजता", "7 बजे",
+    "1989", "१९८९", "@sneha_p", "x@y.co", "9800000000", "23-03-89",
+])  # fmt: skip
+def test_mask_hides_dates_times_years_and_handles(secret):
+    masked = preview.mask(f"ask {secret} now")
+    assert "•••" in masked and secret not in masked, masked
+
+
+@pytest.mark.parametrize("text", ["मेरी शादी कब होगी?", "नौकरी में बदलाव", "When may I marry?", "मेहनत का फल"])
+def test_mask_leaves_ordinary_words_that_look_like_months(text):
+    assert preview.mask(text) == text
+
+
+@pytest.mark.parametrize("secret", ["15 मे", "3 May 1990", "मई 1990"])
+def test_mask_still_hides_ambiguous_months_next_to_a_day_or_year(secret):
+    masked = preview.mask(f"ask {secret} now")
+    assert "•••" in masked and secret not in masked, masked
+
+
+@pytest.mark.parametrize("text", ["my name is Rahul Deshmukh", "माझे नाव स्नेहा पाटील", "मेरा नाम राहुल", "I am Sneha"])
+def test_an_introduction_shows_only_the_category(text):
+    assert preview.question(text, "career", ())["text"] is None
+
+
+def test_mask_short_names_on_word_boundaries_only():
+    assert preview.mask("Om asked about home", ("Om",)) == "••• asked about home"
+    assert preview.mask("ओम। नोकरी", ("ओम",)) == "•••। नोकरी"
+    assert preview.mask("अनिताला नोकरी", ("अनिता",)) == "•••ला नोकरी"  # long names are hidden inside words too
+
+
+@pytest.mark.parametrize("text", ["मी साडेसात वाजता जन्मलो, नोकरी?", "I was born at seven thirty. Job?",
+                                  "सकाळी पावणे आठ, काय होईल?", "Is flat 42 lucky?"])  # fmt: skip
+def test_a_doubtful_question_shows_only_its_category(text):
+    assert preview.question(text, "career", ()) == {"category": "career", "text": None}
+
+
+def test_preview_hides_every_profile_name_without_chart_consent(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    profile(client, user)
+    with db.session() as s:
+        data = security.decrypt(s.scalar(select(db.Profile)).data_enc)
+    first, place = data["name"].split()[0], data["birth"]["place_name"].split(",")[0]
+    asked = [{"text": f"{first} from {place}: job?", "category": "career"}]
+    path = waiting(client, user, astro_id, preview_consent="2", questions=asked)  # no chart shared
+    shown = ok(client.get(f"{path}/preview", headers=astro))["questions"][0]["text"]
+    assert shown and first not in shown and place not in shown
+    assert count(m.AuditLog, m.AuditLog.action == "preview_read") == 1
+
+
+def test_preview_question_only_and_chart_consent_withdrawn(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    asked = [{"text": "Should I change jobs?", "category": "career"}]
+    path = waiting(client, user, astro_id, preview_consent="2", questions=asked)
+    seen = ok(client.get(f"{path}/preview", headers=astro))
+    assert (seen["questions"], seen["summary"]) == ([{"category": "career", "text": "Should I change jobs?"}], None)
+    ok(client.post(f"{path}/end", headers=user))
+    path = waiting(client, user, astro_id, preview_consent="2", profile_id=profile(client, user),
+                   share_consent=True)  # fmt: skip
+    assert client.delete(f"{path}/consent", headers=user).status_code == 204
+    assert ok(client.get(f"{path}/preview", headers=astro))["summary"] is None
+
+
+@pytest.mark.parametrize("how", ["accept", "decline", "cancel", "expiry", "late", "block", "suspension"])
+def test_preview_access_ends(pair, how):
+    client, user, astro, astro_id, clock, admin = pair
+    path = waiting(client, user, astro_id, preview_consent="2",
+                   questions=[{"text": "Should I change jobs?", "category": "career"}])  # fmt: skip
+    session_id = path.rsplit("/", 1)[1]
+    assert ok(client.get(f"{path}/preview", headers=astro))["shared"]
+    if how in ("accept", "decline"):
+        act(client, astro, session_id, how)
+    elif how == "cancel":
+        act(client, user, session_id, "end")
+    elif how in ("expiry", "late"):
+        clock.pass_(3600)
+        if how == "expiry":
+            run(lambda s: billing.run_due(s))
+    elif how == "block":
+        ok(client.post(f"{API}/blocks", json={"session_id": session_id}, headers=user), 201)
+    else:
+        ok(client.post(f"{API}/admin/astrologers/{astro_id}/decision",
+                       json={"action": "suspend", "reason": "complaints"}, headers=admin))  # fmt: skip
+    assert client.get(f"{path}/preview", headers=astro).status_code == 403
+    if how in ("block", "suspension"):
+        with db.session() as s:
+            assert s.get(c.SessionPreviewConsent, session_id).withdrawn_at is not None
+
+
+def test_preview_consent_is_exported_and_deleted(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    path = waiting(client, user, astro_id, preview_consent="2")
+    ok(client.post(f"{path}/end", headers=user))
+    with db.session() as s:
+        row = s.get(c.SessionPreviewConsent, path.rsplit("/", 1)[1])
+        archive = zipfile.ZipFile(io.BytesIO(privacy.build_zip(s, row.user_id)))
+        exported = json.loads(archive.read("data.json"))["session_preview_consents"]
+        assert exported[0]["version"] == "2" and exported[0]["given_at"]
+        privacy.delete_account(s, s.get(db.User, row.user_id))
+        assert s.scalar(select(c.SessionPreviewConsent.session_id)) is None
 
 
 def test_reviews_once_after_a_paid_session_moderated_one_reply(pair):

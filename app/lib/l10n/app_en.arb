@@ -303,31 +303,6 @@
  "kundliReady": "Your kundli is ready.",
  "openKundli": "View kundli",
  "needLagna": "Choose the birth place from the list.",
- "admin": "Admin statistics",
- "adminReports": "Reports: {n}",
- "@adminReports": {
-  "placeholders": {
-   "n": {
-    "type": "String"
-   }
-  }
- },
- "adminAverage": "Average generation time: {seconds} seconds",
- "@adminAverage": {
-  "placeholders": {
-   "seconds": {
-    "type": "String"
-   }
-  }
- },
- "adminCost": "AI cost: ₹{n}",
- "@adminCost": {
-  "placeholders": {
-   "n": {
-    "type": "String"
-   }
-  }
- },
  "topic_career": "Work and career",
  "topic_money": "Money and savings",
  "topic_trading": "Trading and investing",
@@ -730,6 +705,8 @@
  "badSlot": "A slot must start before it ends.",
  "sessionBusy": "You or the astrologer already have a session in progress.",
  "astrologerOffline": "The astrologer is not online right now.",
+ "deletionCancelledByStaff": "The account deletion that our team started has been cancelled.",
+ "previewNoticeOutdated": "The consent text has changed. Please update the app.",
  "shareConsentNeeded": "Your consent is needed to share the chart.",
  "disputeNotAllowed": "A dispute can no longer be raised for this session.",
  "disputeResolved": "This dispute has already been decided.",
@@ -846,6 +823,11 @@
  "shareConsent": "I agree that the astrologer may see these birth details and kundli for this session.",
  "stopSharing": "Stop sharing",
  "sharedNow": "Your kundli is visible to the astrologer.",
+ "previewConsent": "I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question; we try to hide them, but cannot guarantee it.",
+ "previewTitle": "About this request",
+ "previewNotShared": "The client has not agreed to show anything before you accept.",
+ "previewSharedNow": "The astrologer can see your preview.",
+ "stopPreview": "Stop showing the preview",
  "consultQuestion": "Your question (optional)",
  "waitingForAstrologer": "Waiting for the astrologer to answer...",
  "waitingToStart": "The session starts when both of you are connected.",
@@ -943,7 +925,7 @@
  "testHelp": "Write your reading of each chart (at least 20 characters).",
  "submitTest": "Send test",
  "agreementTitle": "Agreement",
- "agreementText": "I will follow the platform's conduct rules: no asking for contact details, no fear, no guaranteed outcomes.",
+ "agreementText": "I will follow the platform's conduct rules: no asking for contact details, no fear, no guaranteed outcomes. (Template: to be reviewed by a lawyer.)",
  "acceptAgreement": "Accept agreement",
  "appStatus_applied": "Application received. Complete the test and agreement.",
  "appStatus_test": "Your test is being reviewed.",
@@ -1160,5 +1142,37 @@
    }
   }
  },
- "extendClash": "The session cannot be extended: the next appointment is due."
+ "extendClash": "The session cannot be extended: the next appointment is due.",
+ "toBeFilled": "to be filled",
+ "ticketAnswered": "Your ticket has a reply.",
+ "helpTitle": "Help and support",
+ "faqTitle": "Frequently asked questions",
+ "legalTitle": "Terms and policies",
+ "legal_terms": "Terms of use",
+ "legal_privacy": "Privacy policy",
+ "legal_refunds": "Refunds and cancellation",
+ "legal_astrologerTerms": "Astrologer code of conduct",
+ "legal_disclaimer": "Disclaimer",
+ "legal_grievance": "Grievance Officer",
+ "legal_contact": "Contact",
+ "myTickets": "My tickets",
+ "newTicket": "New ticket",
+ "noTickets": "No tickets yet.",
+ "ticketCategory": "Type",
+ "ticketSubject": "Subject",
+ "ticketMessage": "Your message",
+ "ticketSend": "Send",
+ "ticketFromYou": "You",
+ "ticketFromUs": "Support team",
+ "ticketTooShort": "Write a subject and a message of at least 3 characters.",
+ "ticketCat_account": "Account",
+ "ticketCat_payment": "Payment",
+ "ticketCat_consultation": "Consultation",
+ "ticketCat_report": "Report",
+ "ticketCat_privacy": "Privacy",
+ "ticketCat_grievance": "Grievance",
+ "ticketCat_other": "Other",
+ "ticketStatus_open": "Open",
+ "ticketStatus_answered": "Answered",
+ "ticketStatus_closed": "Closed"
 }

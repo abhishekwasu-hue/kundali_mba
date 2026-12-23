@@ -27,14 +27,20 @@ addresses, notes) are encrypted.
 | webhook_events | UNIQUE(provider, event_id), raw body | L | money |
 | quotes, credit_lots, credit_notes | priced totals and tax / path, payment, remaining, promo / refund documents | | money |
 | reconciliation_runs, reconciliation_alerts | | | money |
+| user_roles | user_id, role | P | A |
+| refunds.claimed_until, answer_unknown; users.delete_by_staff | a provider call in progress or unanswered; who asked for the deletion | | money, I |
+| staff_totp | user_id, secret_enc, confirmed, last_step (deleted with the account, not exported) | | I |
+| grievances | user_id, ticket_id, source, status, summary_enc, received_at, ack_by, resolve_by, resolution_enc | P | I |
+| breach_records | detected_at, summary_enc, affected_count, actions_enc, notified_at (never deleted by the app) | | I |
 | user_roles, grievances, breach_records, retention_settings | | | A, I |
+| session_preview_consents | session_id, user_id, profile_id, version, given_at, withdrawn_at | P | E |
 | appointments, session_consents, session_summaries, astrologer_notes, astrologer_strikes | | P | E |
 | assistant_questions | profile_id, text_enc, answer_enc | P | F |
 | refunds, payouts, earnings | ledger txn ids, gateway refs, status | | money |
 | invoices, invoice_counters | number (gap-free per year), taxable_paise, rate, inclusive, tax_paise, sac, gstin, buyer and seller snapshot / fy, last_number | L | money |
 | subscriptions, entitlements, report_orders | user_id, plan_id or report_id, path, status, period_end | P | C, D |
 | reviews, reports_flags, blocks, disputes | session_id, stars, text, status | P | E |
-| tickets, ticket_messages | user_id, status, body | P | J |
+| tickets, ticket_messages | user_id, category, status, subject_enc, body_enc, closed_at; kept under a random key after account deletion, purged `TICKET_RETENTION_DAYS` after closing | P | J |
 | referrals, coupons, coupon_uses | code, limits, user_id | P | H |
 | store_items, orders, order_items, addresses, shipments | | P | G |
 | content_entries, content_versions | key, lang, state draft/reviewed/published, body | | I |

@@ -500,8 +500,10 @@ def admin_adjustment(db: DB, staff: Adjuster, body: AdjustmentIn, key: Key = Non
     return core.idempotent(db, staff.id, "adjustment", key, body.model_dump(), work)
 
 
-@router.get("/admin/reconciliation", dependencies=[require("finance", "money.view")])
-def reconciliation(db: DB):
+@router.get("/admin/reconciliation")
+def reconciliation(db: DB, staff: Annotated[User, require("finance", "money.view")]):
+    billing.audit(db, staff.id, "money_read", "reconciliation")
+    db.commit()
     return reconcile.report(db)
 
 

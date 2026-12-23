@@ -138,6 +138,8 @@ class Refund(Base):
     auto: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # the worker sends it
     rejections: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # an owed one stays pending
     next_attempt_at: Mapped[datetime | None] = mapped_column(DateTime)
+    claimed_until: Mapped[datetime | None] = mapped_column(DateTime)  # a call to the provider is running
+    answer_unknown: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # asked, no answer yet
     reason_enc: Mapped[str | None] = mapped_column(Text)  # staff note, not part of the user's export
     created_at: Mapped[datetime] = _when()
 

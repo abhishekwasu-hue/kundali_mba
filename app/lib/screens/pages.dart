@@ -6,8 +6,8 @@ import 'package:material_ui/material_ui.dart';
 
 import '../api.dart';
 import '../form_model.dart';
+import '../generated/identity.g.dart';
 import '../generated/strings.g.dart';
-import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 import 'free/entry.dart';
@@ -215,51 +215,6 @@ class SavedPeople extends ConsumerWidget {
 }
 
 /// Report counts, generation time and LLM cost. The server allows only the addresses in ADMIN_EMAILS.
-class AdminScreen extends ConsumerWidget {
-  const AdminScreen({super.key});
-
-  @override
-  Widget build(BuildContext context, WidgetRef ref) {
-    final l = context.l;
-    final lang = ref.watch(settingsProvider).lang;
-    return Shell(
-      title: l.admin,
-      child: PageBody(
-        maxWidth: 700,
-        children: [
-          Loader<Map<String, dynamic>>(
-            id: lang,
-            load: () => ref.read(apiProvider).adminStats(),
-            builder: (context, stats) {
-              final reports = (stats['reports'] as Map).cast<String, int>();
-              final average = stats['average_generation_seconds'];
-              return Panel(
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      l.adminReports(digits(reports.values.fold<int>(0, (a, b) => a + b), lang)),
-                      style: context.text.titleMedium,
-                    ),
-                    for (final e in reports.entries) Text('${lookup(l, 'status_${e.key}')}: ${digits(e.value, lang)}'),
-                    if (average != null) Text(l.adminAverage(digits(average as num, lang))),
-                    Text(l.adminCost(digits(stats['total_cost_inr'] as num, lang)), style: context.text.titleMedium),
-                    for (final m in (stats['llm'] as List).cast<Map<String, dynamic>>())
-                      Text(
-                        '${m['model']}: ${m['input_tokens']} / ${m['output_tokens']} / ${m['cached_tokens']} · '
-                        '₹${m['cost_inr']}',
-                      ),
-                  ],
-                ),
-              );
-            },
-          ),
-        ],
-      ),
-    );
-  }
-}
-
 class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
@@ -327,10 +282,12 @@ class SettingsScreen extends ConsumerWidget {
                 link(Icons.shield_outlined, l.privacyCentre, '/privacy-centre'),
                 link(Icons.fact_check_outlined, l.consents, '/consents'),
                 link(Icons.description_outlined, l.privacyNotice, '/privacy'),
+                link(Icons.help_outline, l.helpTitle, '/help'),
               ],
             ),
           ),
           Text(l.dataCredits, style: context.text.bodySmall),
+          Text('© $companyName', style: context.text.bodySmall),
         ],
       ),
     );

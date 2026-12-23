@@ -1,0 +1,319 @@
+'use strict';
+// The admin web app. Data is written with textContent only; roles are decided by the server on every request.
+const API = '/api/v1';
+let S = {}, me = null, step = 'email', address = '', grievanceFrom = 0;
+const $ = (id) => document.getElementById(id);
+const t = (key) => S['adm_' + key] || key;
+const kept = (k, v) => v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v);
+
+function el(tag, attrs, ...children) {
+  const node = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (k.startsWith('on')) node.addEventListener(k.slice(2), v); else if (v !== undefined && v !== false) node.setAttribute(k, v);
+  }
+  node.append(...children.filter((c) => c !== null && c !== undefined));
+  return node;
+}
+const button = (label, fn) => el('button', {type: 'button', onclick: () => guard(fn)}, t(label));
+const say = (text) => { $('msg').textContent = text || ''; };
+async function guard(fn) {
+  say('');
+  try { await fn(); } catch (e) { say(S['adm_e_' + e.message] || t('failed') + ' (' + e.message + ')'); }
+}
+
+async function api(method, path, body, once) {
+  const headers = {};
+  if (body !== undefined) headers['content-type'] = 'application/json';
+  if (kept('token')) headers.authorization = 'Bearer ' + kept('token');
+  if (kept('second')) headers['x-admin-session'] = kept('second');
+  if (once) headers['idempotency-key'] = crypto.randomUUID ? crypto.randomUUID() : String(Date.now()) + Math.random();
+  const reply = await fetch(API + path, {method, headers, body: body === undefined ? undefined : JSON.stringify(body)});
+  if (!reply.ok) {
+    const detail = await reply.json().then((j) => j.detail, () => null);
+    if (reply.status === 401 || detail === 'secondStepNeeded') { signOut(); }
+    throw new Error(typeof detail === 'string' ? detail : String(reply.status));
+  }
+  if ((reply.headers.get('content-type') || '').startsWith('text/csv')) return reply.text();
+  return reply.status === 204 ? {} : reply.json();
+}
+const get = (path) => api('GET', path);
+const post = (path, body, once) => api('POST', path, body, once);
+const put = (path, body) => api('PUT', path, body);
+
+/* A form in a dialog. fields: [name, type, options]; resolves with the values, or null when closed. */
+function ask(title, fields) {
+  return new Promise((done) => {
+    const dialog = $('dialog'), inputs = {};
+    const form = el('form', {method: 'dialog'}, el('h2', {}, t(title)));
+    for (const [name, type, extra] of fields) {
+      let input;
+      if (type === 'select') input = el('select', {}, ...extra.map((o) => el('option', {value: o}, t(name === 'source' && o === 'email' ? 'email_source' : o))));
+      else if (type === 'textarea') input = el('textarea', {rows: 4});
+      else input = el('input', {type: type || 'text'});
+      if (extra !== undefined && type !== 'select') input.value = extra;
+      inputs[name] = input;
+      form.append(el('label', {}, t('f_' + name), input));
+    }
+    form.append(el('div', {class: 'bar'}, el('button', {value: 'ok'}, t('ok')), el('button', {value: 'no', formnovalidate: ''}, t('cancel'))));
+    dialog.replaceChildren(form);
+    dialog.onclose = () => done(dialog.returnValue === 'ok' ? Object.fromEntries(Object.entries(inputs).map(([k, i]) => [k, i.value])) : null);
+    dialog.returnValue = '';
+    dialog.showModal();
+  });
+}
+function show(title, value) {
+  const dialog = $('dialog');
+  dialog.onclose = null;
+  dialog.replaceChildren(el('h2', {}, t(title)), el('pre', {}, typeof value === 'string' ? value : JSON.stringify(value, null, 2)),
+    el('button', {type: 'button', onclick: () => dialog.close()}, t('close')));
+  dialog.showModal();
+}
+
+function cell(key, value) {
+  if (value === null || value === undefined || value === '') return '—';
+  if (key.endsWith('_paise')) return '₹' + (value / 100).toFixed(2);
+  if (typeof value === 'boolean') return t(value ? 'yes' : 'no');
+  if (/(^at|_at|_by|_after)$/.test(key) && /^\d{4}-/.test(value)) return new Date(value).toLocaleString();
+  return typeof value === 'object' ? JSON.stringify(value) : String(value);
+}
+function table(items, actions) {
+  if (!items.length) return el('p', {}, t('none'));
+  const keys = Object.keys(items[0]).filter((k) => k !== 'messages');
+  return el('div', {class: 'wrap'}, el('table', {},
+    el('thead', {}, el('tr', {}, ...keys.map((k) => el('th', {}, t('f_' + k))), actions ? el('th', {}) : null)),
+    el('tbody', {}, ...items.map((item) => el('tr', {},
+      ...keys.map((k) => el('td', {'data-label': t('f_' + k)}, cell(k, item[k]))),
+      actions ? el('td', {'data-label': ''}, el('div', {class: 'bar'}, ...actions(item).filter(Boolean).map(([label, fn]) => button(label, fn)))) : null)))));
+}
+const section = (title, ...content) => [el('h2', {}, t(title)), ...content];
+const can = (p) => me.permissions.includes(p);
+const reason = (title) => ask(title, [['reason']]);
+/* Ask, send, say "done", and draw the page again. */
+async function act(title, fields, send) {
+  const values = await ask(title, fields);
+  if (!values) return;
+  await send(values);
+  await route();
+  say(t('done'));
+}
+
+const PAGES = {
+  dashboard: ['stats.view', async () => {
+    const d = await get('/admin/dashboard');
+    return [el('div', {class: 'cards'}, ...Object.entries(d).map(([k, v]) => el('div', {class: 'card'}, t('d_' + k), el('b', {}, cell(k, v)))))];
+  }],
+  users: ['users.view', async () => {
+    const q = el('input', {placeholder: t('search_hint'), 'aria-label': t('search')});
+    const out = el('div');
+    const find = async () => {
+      const {items} = await get('/admin/users?q=' + encodeURIComponent(q.value));
+      out.replaceChildren(table(items, (u) => [
+        ['view', async () => show('view', await get('/admin/users/' + u.id))],
+        can('users.support') && ['sign_out', () => act('sign_out', [['reason']], (v) => post(`/admin/users/${u.id}/sign-out`, v))],
+        can('users.support') && ['export', () => act('export', [['reason']], (v) => post(`/admin/users/${u.id}/export`, v))],
+        can('users.support') && !u.delete_after && ['delete', () => act('delete', [['reason']], (v) => post(`/admin/users/${u.id}/delete`, v))],
+        can('users.support') && u.by_staff && u.delete_after && ['delete_cancel', () => act('delete_cancel', [['reason']], (v) => post(`/admin/users/${u.id}/delete/cancel`, v))],
+        can('roles.grant') && ['roles', () => act('roles', [['role', 'select', ['support', 'moderator', 'finance', 'admin']], ['grant', 'select', ['yes', 'no']], ['reason']],
+          (v) => put(`/admin/users/${u.id}/roles`, {role: v.role, grant: v.grant === 'yes', reason: v.reason}))],
+        can('roles.grant') && ['reset_step', () => act('reset_step', [['reason']], (v) => post(`/admin/users/${u.id}/second-step-reset`, v))],
+      ]));
+    };
+    await find();
+    const parts = [el('div', {class: 'bar'}, q, button('search', find)), out];
+    if (can('users.support')) {
+      const r = await get('/admin/requests');
+      parts.push(...section('deletions', table(r.deletions)), ...section('exports', table(r.exports)));
+    }
+    return parts;
+  }],
+  astrologers: ['astrologers.manage', async () => {
+    const {items} = await get('/admin/astrologers');
+    const url = (a, tail) => `/admin/astrologers/${a.id}/${tail}`;
+    return [table(items, (a) => [
+      ['view', async () => show('view', await get('/admin/astrologers/' + a.id))],
+      a.status === 'test' && ['test_review', () => act('test_review', [['scores', 'textarea', '{}'], ['note']], (v) => post(url(a, 'test-review'), {scores: JSON.parse(v.scores), note: v.note}))],
+      a.status === 'interview' && ['interview', () => act('interview', [['time', 'datetime-local']], (v) => post(url(a, 'interview'), {at: new Date(v.time).toISOString()}))],
+      ['decision', () => act('decision', [['action', 'select', ['approve', 'reject', 'suspend', 'reinstate']], ['reason']], (v) => post(url(a, 'decision'), v))],
+      can('money.config') && ['commission', () => act('commission', [['commission_bps', 'number']], (v) => put(url(a, 'commission'), {commission_bps: v.commission_bps === '' ? null : Number(v.commission_bps)}))],
+      can('money.payout') && ['settlement', () => act('settlement', [['action', 'select', ['pay', 'hold']], ['reason']], (v) => post(url(a, 'settlement'), v, true))],
+    ])];
+  }],
+  money: ['money.view', async () => {
+    const [p, r, inv, rec] = await Promise.all(['payments', 'refunds', 'invoices'].map((k) => get('/admin/money/' + k)).concat(get('/admin/reconciliation')));
+    const today = new Date().toISOString().slice(0, 10);
+    const from = el('input', {type: 'date', value: today.slice(0, 8) + '01', 'aria-label': t('f_start')});
+    const to = el('input', {type: 'date', value: today, 'aria-label': t('f_end')});
+    const csv = async () => {
+      const text = await get(`/admin/money/tax.csv?start=${from.value}&end=${to.value}`);
+      el('a', {href: URL.createObjectURL(new Blob([text], {type: 'text/csv'})), download: 'tax.csv'}).click();
+    };
+    const user = el('input', {placeholder: t('f_user_id'), 'aria-label': t('f_user_id')});
+    const refund = can('money.refund');
+    return [
+      el('div', {class: 'bar'}, user, button('ledger', async () => show('ledger', await get('/admin/money/ledger?user_id=' + encodeURIComponent(user.value))))),
+      el('div', {class: 'bar'}, from, to, button('tax_csv', csv)),
+      ...section('refunds', table(r.items, (x) => refund && x.status === 'pending' ? [
+        ['retry', async () => { await post(`/admin/refunds/${x.id}/retry`, undefined, true); await route(); }],
+        ['close_refund', () => act('close_refund', [['outcome', 'select', ['paid_outside', 'not_made']], ['reference'], ['reason']], (v) => post(`/admin/refunds/${x.id}/close`, v, true))],
+      ] : [])),
+      ...section('payments', table(p.items, (x) => refund ? [
+        ['refund', () => act('refund', [['rupees', 'number'], ['reason']], (v) => post('/admin/refunds', {payment_id: x.id, amount_paise: Math.round(Number(v.rupees) * 100), reason: v.reason}, true))],
+      ] : [])),
+      ...section('invoices', table(inv.items)),
+      ...section('reconciliation', table(rec.alerts)),
+    ];
+  }],
+  payouts: ['money.payout', async () => {
+    const {items} = await get('/admin/payouts');
+    const go = (path) => async () => { await post(path, undefined, true); await route(); };
+    return [el('div', {class: 'bar'}, button('payout_run', go('/admin/payouts/run'))),
+      table(items, (p) => [['release', go(`/admin/payouts/${p.id}/release`)], ['reverse', go(`/admin/payouts/${p.id}/reverse`)]])];
+  }],
+  moderation: [['reviews.moderate', 'disputes.review'], async () => {
+    const parts = [];
+    if (can('reviews.moderate')) {
+      const flags = await get('/admin/moderation');
+      const reviews = await get('/admin/reviews');
+      const mark = (id, action) => async () => { await post('/admin/moderation/' + id, {action}); await route(); };
+      const review = (id, action) => async () => { await post('/admin/reviews/' + id, {action}); await route(); };
+      parts.push(...section('flags_queue', table(flags.items, (f) => [['dismiss', mark(f.id, 'dismiss')], ['strike', mark(f.id, 'strike')]])),
+        ...section('reviews', table(reviews.items, (r) => [['publish', review(r.id, 'publish')], ['reject', review(r.id, 'reject')]])));
+    }
+    if (can('disputes.review')) {
+      const d = await get('/admin/disputes');
+      parts.push(...section('disputes', table(d.items, (x) => [
+        ['transcript', async () => show('transcript', await get(`/admin/disputes/${x.id}/transcript`))],
+        ['resolve', () => act('resolve', [['rupees', 'number', '0'], ['note']], (v) => post(`/admin/disputes/${x.id}/resolve`, {refund_paise: Math.round(Number(v.rupees) * 100), note: v.note}, true))],
+      ])));
+    }
+    return parts;
+  }],
+  tickets: ['tickets.handle', async () => {
+    const parts = [];
+    for (const status of ['open', 'answered', 'closed']) {
+      const {items} = await get('/admin/tickets?status=' + status);
+      parts.push(...section(status, table(items, (x) => [
+        ['view', async () => show('view', await get('/admin/tickets/' + x.id))],
+        ['reply', () => act('reply', [['body', 'textarea']], (v) => post(`/admin/tickets/${x.id}/messages`, v))],
+        [status === 'closed' ? 'reopen' : 'close_ticket', async () => { await post(`/admin/tickets/${x.id}/status`, {status: status === 'closed' ? 'open' : 'closed'}); await route(); }],
+      ])));
+    }
+    return parts;
+  }],
+  grievances: ['grievances.handle', async () => {
+    const {items, total} = await get('/admin/grievances?offset=' + grievanceFrom);
+    const turn = (by) => async () => { grievanceFrom += by; await route(); };
+    const move = (g, status) => () => act(status, [['note', 'textarea']], (v) => post('/admin/grievances/' + g.id, {status, note: v.note}));
+    return [el('div', {class: 'bar'}, button('add', () => act('add', [['source', 'select', ['email', 'letter', 'phone', 'other']], ['summary', 'textarea']], (v) => post('/admin/grievances', v)))),
+      table(items, (g) => g.status === 'resolved' ? [] : [g.status === 'received' && ['acknowledged', move(g, 'acknowledged')], ['resolved', move(g, 'resolved')]]),
+      el('div', {class: 'bar'}, grievanceFrom > 0 ? button('prev', turn(-50)) : null, grievanceFrom + items.length < total ? button('next', turn(50)) : null)];
+  }],
+  breaches: ['privacy.records', async () => {
+    const {items} = await get('/admin/breaches');
+    const iso = (v) => v ? new Date(v).toISOString() : null;
+    return [el('div', {class: 'bar'}, button('add', () => act('add', [['detected_at', 'datetime-local'], ['occurred_at', 'datetime-local'], ['summary', 'textarea'], ['data_types'], ['affected_count', 'number']],
+      (v) => post('/admin/breaches', {detected_at: iso(v.detected_at), occurred_at: iso(v.occurred_at), summary: v.summary, data_types: v.data_types, affected_count: v.affected_count === '' ? null : Number(v.affected_count)})))),
+      table(items, (b) => [['update', () => act('update', [['actions', 'textarea', b.actions], ['board_notified_at', 'datetime-local'], ['users_notified_at', 'datetime-local'], ['status', 'select', ['open', 'closed']]],
+        (v) => post('/admin/breaches/' + b.id, {actions: v.actions, board_notified_at: iso(v.board_notified_at), users_notified_at: iso(v.users_notified_at), status: v.status}))]])];
+  }],
+  flags: ['flags.edit', async () => {
+    const {items} = await get('/admin/flags');
+    return [table(items, (f) => [[f.enabled ? 'switch_off' : 'switch_on', () => act(f.enabled ? 'switch_off' : 'switch_on', [['reason']], (v) => put('/admin/flags/' + f.name, {enabled: !f.enabled, reason: v.reason}))]])];
+  }],
+  settings: ['site.edit', async () => {
+    const [s, b] = await Promise.all([get('/admin/settings'), get('/admin/billing')]);
+    const rows = (o) => Object.entries(o).map(([key, value]) => ({key, value}));
+    const numeric = ['grievance_ack_hours', 'grievance_resolve_days'];
+    return [
+      ...section('site', table(rows(s.site), (r) => [['edit', () => act('edit', [['value', 'text', r.value === null ? '' : r.value]],
+        (v) => put('/admin/settings/site', {key: r.key, value: v.value === '' ? null : numeric.includes(r.key) ? Number(v.value) : v.value}))]])),
+      ...section('consult', table(rows(s.consult), (r) => [['edit', () => act('edit', [['value', 'textarea', JSON.stringify(r.value)]],
+        (v) => put('/admin/consult/settings', {key: r.key, value: JSON.parse(v.value)}))]])),
+      ...section('billing', el('pre', {}, JSON.stringify(b, null, 2))),
+      el('div', {class: 'bar'}, button('price', () => act('price', [['kind', 'select', ['report', 'plan']], ['id'], ['rupees', 'number']],
+        (v) => put('/admin/billing/prices', {kind: v.kind, id: v.id, price_paise: Math.round(Number(v.rupees) * 100)})))),
+    ];
+  }],
+  audit: ['audit.view', async () => {
+    const out = el('div');
+    const actor = el('input', {placeholder: t('f_actor'), 'aria-label': t('f_actor')});
+    const action = el('input', {placeholder: t('f_action'), 'aria-label': t('f_action')});
+    const find = async () => {
+      const {items} = await get(`/admin/audit?actor=${encodeURIComponent(actor.value)}&action=${encodeURIComponent(action.value)}`);
+      out.replaceChildren(table(items));
+    };
+    await find();
+    return [el('div', {class: 'bar'}, actor, action, button('search', find)), out];
+  }],
+};
+const allowed = (name) => [].concat(PAGES[name][0]).some(can);
+
+function signOut() {
+  kept('token', null); kept('second', null); me = null; step = 'email';
+  signIn();
+}
+
+function signIn() {
+  $('out').hidden = true;
+  $('nav').replaceChildren();
+  const input = el('input', {type: step === 'email' ? 'email' : 'text', inputmode: step === 'email' ? 'email' : 'numeric',
+    autocomplete: step === 'email' ? 'email' : 'one-time-code', 'aria-label': t(step), required: ''});
+  const send = async () => {
+    const value = input.value.trim();
+    if (step === 'email') { address = value; await post('/auth/otp/request', {email: value}); step = 'code'; return signIn(); }
+    if (step === 'code') { kept('token', (await post('/auth/otp/verify', {email: address, code: value})).token); return start(); }
+    kept('second', (await post('/admin/auth/totp', {code: value})).session);
+    return start();
+  };
+  const form = el('form', {onsubmit: (e) => { e.preventDefault(); guard(send); }},
+    el('h2', {}, t(step)), el('p', {}, t(step + '_help')), el('div', {class: 'bar'}, input, el('button', {}, t('ok'))));
+  $('main').replaceChildren(form);
+  input.focus();
+}
+
+async function start() {
+  if (!kept('token')) return signIn();
+  try { me = await get('/admin/me'); } catch (e) { kept('token', null); step = 'email'; signIn(); throw e; }
+  $('out').hidden = false;
+  if (me.second_step.required && !kept('second')) {
+    step = 'totp';
+    signIn();
+    if (!me.second_step.enrolled) {
+      const s = await post('/admin/auth/totp/enroll');
+      $('main').append(el('div', {class: 'card'}, t('enroll_help'), el('pre', {}, s.secret), el('a', {href: s.uri}, t('enroll_open'))));
+    }
+    return;
+  }
+  await route();
+}
+
+async function route() {
+  if (!me) return;
+  const names = Object.keys(PAGES).filter(allowed);
+  let name = location.hash.slice(1);
+  if (!names.includes(name)) name = names[0];
+  $('nav').replaceChildren(...names.map((n) => el('a', {href: '#' + n, 'aria-current': n === name ? 'page' : false}, t('p_' + n))));
+  say('');
+  if (name) $('main').replaceChildren(...await PAGES[name][1]());
+}
+
+async function language(lang) {
+  S = await (await fetch('/admin/strings?lang=' + lang)).json();
+  document.documentElement.lang = lang;
+  document.title = t('title');
+  $('title').textContent = t('title');
+  $('out').textContent = t('sign_out');
+}
+
+window.addEventListener('hashchange', () => guard(route));
+$('lang').addEventListener('change', (e) => guard(async () => {
+  localStorage.setItem('admin_lang', e.target.value);
+  await language(e.target.value);
+  if (me && (!me.second_step.required || kept('second'))) await route(); else signIn();
+}));
+$('out').addEventListener('click', () => guard(async () => { try { await post('/auth/logout'); } finally { signOut(); } }));
+guard(async () => {
+  $('lang').value = localStorage.getItem('admin_lang') || 'en';
+  await language($('lang').value);
+  await start();
+});

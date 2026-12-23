@@ -1560,30 +1560,6 @@ abstract class AppLocalizations {
   /// **'Choose the birth place from the list.'**
   String get needLagna;
 
-  /// No description provided for @admin.
-  ///
-  /// In en, this message translates to:
-  /// **'Admin statistics'**
-  String get admin;
-
-  /// No description provided for @adminReports.
-  ///
-  /// In en, this message translates to:
-  /// **'Reports: {n}'**
-  String adminReports(String n);
-
-  /// No description provided for @adminAverage.
-  ///
-  /// In en, this message translates to:
-  /// **'Average generation time: {seconds} seconds'**
-  String adminAverage(String seconds);
-
-  /// No description provided for @adminCost.
-  ///
-  /// In en, this message translates to:
-  /// **'AI cost: ₹{n}'**
-  String adminCost(String n);
-
   /// No description provided for @topic_career.
   ///
   /// In en, this message translates to:
@@ -3366,6 +3342,18 @@ abstract class AppLocalizations {
   /// **'The astrologer is not online right now.'**
   String get astrologerOffline;
 
+  /// No description provided for @deletionCancelledByStaff.
+  ///
+  /// In en, this message translates to:
+  /// **'The account deletion that our team started has been cancelled.'**
+  String get deletionCancelledByStaff;
+
+  /// No description provided for @previewNoticeOutdated.
+  ///
+  /// In en, this message translates to:
+  /// **'The consent text has changed. Please update the app.'**
+  String get previewNoticeOutdated;
+
   /// No description provided for @shareConsentNeeded.
   ///
   /// In en, this message translates to:
@@ -3834,6 +3822,36 @@ abstract class AppLocalizations {
   /// **'Your kundli is visible to the astrologer.'**
   String get sharedNow;
 
+  /// No description provided for @previewConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question; we try to hide them, but cannot guarantee it.'**
+  String get previewConsent;
+
+  /// No description provided for @previewTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'About this request'**
+  String get previewTitle;
+
+  /// No description provided for @previewNotShared.
+  ///
+  /// In en, this message translates to:
+  /// **'The client has not agreed to show anything before you accept.'**
+  String get previewNotShared;
+
+  /// No description provided for @previewSharedNow.
+  ///
+  /// In en, this message translates to:
+  /// **'The astrologer can see your preview.'**
+  String get previewSharedNow;
+
+  /// No description provided for @stopPreview.
+  ///
+  /// In en, this message translates to:
+  /// **'Stop showing the preview'**
+  String get stopPreview;
+
   /// No description provided for @consultQuestion.
   ///
   /// In en, this message translates to:
@@ -4293,7 +4311,7 @@ abstract class AppLocalizations {
   /// No description provided for @agreementText.
   ///
   /// In en, this message translates to:
-  /// **'I will follow the platform\'s conduct rules: no asking for contact details, no fear, no guaranteed outcomes.'**
+  /// **'I will follow the platform\'s conduct rules: no asking for contact details, no fear, no guaranteed outcomes. (Template: to be reviewed by a lawyer.)'**
   String get agreementText;
 
   /// No description provided for @acceptAgreement.
@@ -4955,6 +4973,198 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The session cannot be extended: the next appointment is due.'**
   String get extendClash;
+
+  /// No description provided for @toBeFilled.
+  ///
+  /// In en, this message translates to:
+  /// **'to be filled'**
+  String get toBeFilled;
+
+  /// No description provided for @ticketAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'Your ticket has a reply.'**
+  String get ticketAnswered;
+
+  /// No description provided for @helpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Help and support'**
+  String get helpTitle;
+
+  /// No description provided for @faqTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Frequently asked questions'**
+  String get faqTitle;
+
+  /// No description provided for @legalTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms and policies'**
+  String get legalTitle;
+
+  /// No description provided for @legal_terms.
+  ///
+  /// In en, this message translates to:
+  /// **'Terms of use'**
+  String get legal_terms;
+
+  /// No description provided for @legal_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy policy'**
+  String get legal_privacy;
+
+  /// No description provided for @legal_refunds.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunds and cancellation'**
+  String get legal_refunds;
+
+  /// No description provided for @legal_astrologerTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer code of conduct'**
+  String get legal_astrologerTerms;
+
+  /// No description provided for @legal_disclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Disclaimer'**
+  String get legal_disclaimer;
+
+  /// No description provided for @legal_grievance.
+  ///
+  /// In en, this message translates to:
+  /// **'Grievance Officer'**
+  String get legal_grievance;
+
+  /// No description provided for @legal_contact.
+  ///
+  /// In en, this message translates to:
+  /// **'Contact'**
+  String get legal_contact;
+
+  /// No description provided for @myTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'My tickets'**
+  String get myTickets;
+
+  /// No description provided for @newTicket.
+  ///
+  /// In en, this message translates to:
+  /// **'New ticket'**
+  String get newTicket;
+
+  /// No description provided for @noTickets.
+  ///
+  /// In en, this message translates to:
+  /// **'No tickets yet.'**
+  String get noTickets;
+
+  /// No description provided for @ticketCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get ticketCategory;
+
+  /// No description provided for @ticketSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get ticketSubject;
+
+  /// No description provided for @ticketMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'Your message'**
+  String get ticketMessage;
+
+  /// No description provided for @ticketSend.
+  ///
+  /// In en, this message translates to:
+  /// **'Send'**
+  String get ticketSend;
+
+  /// No description provided for @ticketFromYou.
+  ///
+  /// In en, this message translates to:
+  /// **'You'**
+  String get ticketFromYou;
+
+  /// No description provided for @ticketFromUs.
+  ///
+  /// In en, this message translates to:
+  /// **'Support team'**
+  String get ticketFromUs;
+
+  /// No description provided for @ticketTooShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Write a subject and a message of at least 3 characters.'**
+  String get ticketTooShort;
+
+  /// No description provided for @ticketCat_account.
+  ///
+  /// In en, this message translates to:
+  /// **'Account'**
+  String get ticketCat_account;
+
+  /// No description provided for @ticketCat_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment'**
+  String get ticketCat_payment;
+
+  /// No description provided for @ticketCat_consultation.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation'**
+  String get ticketCat_consultation;
+
+  /// No description provided for @ticketCat_report.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get ticketCat_report;
+
+  /// No description provided for @ticketCat_privacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Privacy'**
+  String get ticketCat_privacy;
+
+  /// No description provided for @ticketCat_grievance.
+  ///
+  /// In en, this message translates to:
+  /// **'Grievance'**
+  String get ticketCat_grievance;
+
+  /// No description provided for @ticketCat_other.
+  ///
+  /// In en, this message translates to:
+  /// **'Other'**
+  String get ticketCat_other;
+
+  /// No description provided for @ticketStatus_open.
+  ///
+  /// In en, this message translates to:
+  /// **'Open'**
+  String get ticketStatus_open;
+
+  /// No description provided for @ticketStatus_answered.
+  ///
+  /// In en, this message translates to:
+  /// **'Answered'**
+  String get ticketStatus_answered;
+
+  /// No description provided for @ticketStatus_closed.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get ticketStatus_closed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
