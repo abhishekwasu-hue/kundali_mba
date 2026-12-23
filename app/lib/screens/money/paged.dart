@@ -37,7 +37,7 @@ class _PagedListState extends ConsumerState<PagedList> with Busy {
     if (!mounted) return;
     setState(() {
       _items.addAll((reply['items'] as List).cast<Map<String, dynamic>>());
-      _cursor = reply['next_cursor'] as String?;
+      _cursor = reply['next_cursor']?.toString();
       _loaded = true;
       _error = null;
     });

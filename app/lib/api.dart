@@ -106,6 +106,14 @@ class Api {
 
   Future<void> remove(String path) => _send('DELETE', path, auth: true);
 
+  Future<Map<String, dynamic>> put(String path, Object body) => _send('PUT', path, body: body, auth: true);
+
+  /// The chat socket's address; the token goes in the first frame, never in the address.
+  Uri socketUri(String path) {
+    final http = uri(path);
+    return Uri.parse('${http.scheme == 'https' ? 'wss' : 'ws'}://${http.authority}${http.path}');
+  }
+
   Future<Uri> matchingPdfUri(String id, String lang) async {
     final reply = await read('/matching/$id/pdf-key', auth: true);
     return uri('/matching/$id/pdf', {'lang': lang, 'key': reply['key'] as String});

@@ -7,6 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'generated/identity.g.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'screens/account.dart';
+import 'screens/consult/astrologer.dart';
+import 'screens/consult/session.dart';
+import 'screens/consult/user.dart';
 import 'screens/form.dart';
 import 'screens/free/horoscope.dart';
 import 'screens/free/learn.dart';
@@ -115,6 +118,22 @@ GoRouter buildRouter() => GoRouter(
       path: '/invoices/:id',
       pageBuilder: (c, s) => _page(c, s, InvoiceScreen(id: s.pathParameters['id']!)),
     ),
+    GoRoute(path: '/consult', pageBuilder: (c, s) => _page(c, s, const AstrologersScreen())),
+    GoRoute(path: '/consult/history', pageBuilder: (c, s) => _page(c, s, const ConsultHistoryScreen())),
+    GoRoute(
+      path: '/consult/astrologer/:id',
+      pageBuilder: (c, s) => _page(c, s, AstrologerScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/consult/request/:id',
+      pageBuilder: (c, s) => _page(c, s, RequestScreen(astrologerId: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/consult/session/:id',
+      pageBuilder: (c, s) => _page(c, s, SessionScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/astrologer', pageBuilder: (c, s) => _page(c, s, const AstrologerDeskScreen())),
+    GoRoute(path: '/astrologer/earnings', pageBuilder: (c, s) => _page(c, s, const EarningsScreen())),
     GoRoute(path: '/settings', pageBuilder: (c, s) => _page(c, s, const SettingsScreen())),
     GoRoute(path: '/admin', pageBuilder: (c, s) => _page(c, s, const AdminScreen())),
     GoRoute(path: '/signin', pageBuilder: (c, s) => _page(c, s, const SignInScreen())),

@@ -33,9 +33,10 @@ final holdingsProvider = FutureProvider.autoDispose<Set<String>>((ref) async {
     has('/reports/orders', items),
     has('/me/subscription', (r) => r['subscription'] != null),
     has('/me/wallet', (r) => (r['balance_paise'] as int? ?? 0) > 0),
+    has('/sessions', items),
   ]);
   return {
-    for (final (i, name) in ['invoices', 'reports', 'subscription', 'wallet'].indexed)
+    for (final (i, name) in ['invoices', 'reports', 'subscription', 'wallet', 'consults'].indexed)
       if (held[i]) name,
   };
 });
@@ -64,7 +65,10 @@ class MoneyLinks extends ConsumerWidget {
     final reports = ref.watch(flagProvider('paid_reports'));
     final plans = ref.watch(flagProvider('subscriptions'));
     final recharge = ref.watch(rechargeOpenProvider);
+    final consult = ref.watch(flagProvider('consult_chat'));
     final entries = [
+      if (consult) (Icons.forum_outlined, l.consultTitle, '/consult'),
+      if (consult || held.contains('consults')) (Icons.history, l.consultHistory, '/consult/history'),
       if (reports) (Icons.menu_book_outlined, l.paidReports, '/reports'),
       if (reports || held.contains('reports')) (Icons.library_books_outlined, l.myReports, '/reports/library'),
       if (plans) (Icons.workspace_premium_outlined, l.plans, '/plans'),
