@@ -268,3 +268,6 @@ def init_engine(url: str | None = None) -> sessionmaker[Session]:
 
 def session() -> Session:
     return (_factory or init_engine())()
+
+
+from backend.app.money import models as _money  # noqa: E402, F401 - the money tables share this metadata
