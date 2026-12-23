@@ -1707,6 +1707,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get astrologerOffline => 'The astrologer is not online right now.';
 
   @override
+  String get previewNoticeOutdated => 'The consent text has changed. Please update the app.';
+
+  @override
   String get shareConsentNeeded => 'Your consent is needed to share the chart.';
 
   @override
@@ -1949,6 +1952,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sharedNow => 'Your kundli is visible to the astrologer.';
+
+  @override
+  String get previewConsent =>
+      'I agree that, before accepting, the astrologer may see my question and, if I share a kundli, its lagna, rashi, nakshatra and current dasha. Do not write a name, phone number or birth details in the question.';
+
+  @override
+  String get previewTitle => 'About this request';
+
+  @override
+  String get previewNotShared => 'The client has not agreed to show anything before you accept.';
+
+  @override
+  String get previewSharedNow => 'The astrologer can see your preview.';
+
+  @override
+  String get stopPreview => 'Stop showing the preview';
 
   @override
   String get consultQuestion => 'Your question (optional)';

@@ -8,7 +8,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import or_, select, update
 from sqlalchemy.exc import IntegrityError
 
-from backend.app.consult import appointments, billing, calls, chat, earnings
+from backend.app.consult import appointments, billing, calls, chat, earnings, preview
 from backend.app.consult.common import Id, adult, blocked_between, iso, my_astrologer, participant
 from backend.app.consult.config import consult
 from backend.app.consult.models import (
@@ -22,6 +22,7 @@ from backend.app.consult.models import (
     Dispute,
     Review,
     SessionConsent,
+    SessionPreviewConsent,
     SessionSummary,
 )
 from backend.app.consult.onboarding import clean_public_text
@@ -48,6 +49,7 @@ class SessionIn(BaseModel):
     platform: Platform
     profile_id: Id | None = None
     share_consent: bool = False
+    preview_consent: str | None = Field(None, max_length=8)  # the version of the notice that was agreed to
     questions: list[QuestionIn] = Field([], max_length=10)
 
 
@@ -75,10 +77,10 @@ class BlockIn(BaseModel):
 
 
 def withdraw_consents(db, session_ids) -> None:
-    """A block or a suspension takes back every chart shared in these sessions."""
-    db.execute(update(SessionConsent).where(SessionConsent.session_id.in_(session_ids),
-                                            SessionConsent.withdrawn_at.is_(None))
-               .values(withdrawn_at=billing.clock()))  # fmt: skip
+    """A block or a suspension takes back every chart and preview shared in these sessions."""
+    for model in (SessionConsent, SessionPreviewConsent):
+        db.execute(update(model).where(model.session_id.in_(session_ids), model.withdrawn_at.is_(None))
+                   .values(withdrawn_at=billing.clock()))  # fmt: skip
 
 
 def done(db) -> None:
@@ -96,12 +98,14 @@ def view(db, s: ConsultSession, side: str) -> dict:
     dispute = db.scalar(select(Dispute).where(Dispute.session_id == s.id))
     review = db.scalar(select(Review).where(Review.session_id == s.id))
     consent = db.get(SessionConsent, s.id)
+    previewed = db.get(SessionPreviewConsent, s.id)
     return {
         "id": s.id, "astrologer_id": s.astrologer_id, "astrologer_name": a.display_name, "as": side, "type": s.type,
         "state": s.state, "rate_paise": s.rate_paise, "billing_unit": s.billing_unit, "hold_paise": s.hold_paise,
         "billed_seconds": seconds, "cost_paise": paise, "refunded_paise": s.refunded_paise,
         "ends_by": iso(s.end_by), "extension_minutes": s.ext_minutes if s.state in OPEN_STATES else 0,
         "shared_profile": bool(consent and consent.withdrawn_at is None), "end_reason": s.end_reason or None,
+        "preview_shared": bool(s.state == "requested" and previewed and previewed.withdrawn_at is None),
         "created_at": iso(s.created_at), "started_at": iso(s.started_at), "ended_at": iso(s.ended_at),
         "summary": decrypt(summary.text_enc) if summary else None,
         "dispute": {"status": dispute.status, "refund_paise": dispute.refund_paise} if dispute else None,
@@ -113,6 +117,8 @@ def view(db, s: ConsultSession, side: str) -> dict:
 def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
     adult(me)
     calls.require_type(db, body.type)
+    if body.preview_consent not in (None, preview.NOTICE_VERSION):
+        raise HTTPException(422, "previewNoticeOutdated")
 
     def work() -> dict:
         a = db.get(Astrologer, body.astrologer_id)
@@ -137,6 +143,9 @@ def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
             raise HTTPException(409, "sessionBusy") from error
         if body.profile_id:
             db.add(SessionConsent(session_id=s.id, user_id=me.id, profile_id=body.profile_id))
+        if body.preview_consent:
+            db.add(SessionPreviewConsent(session_id=s.id, user_id=me.id, profile_id=body.profile_id,
+                                         version=body.preview_consent, given_at=billing.clock()))  # fmt: skip
         notify(db, a.user_id, "consultations", "consultRequest", {"session_id": s.id})
         db.flush()
         return {"session_id": s.id}
@@ -204,6 +213,43 @@ def withdraw_consent(session_id: str, db: DB, me: Me):
         raise HTTPException(404, "not found")
     row.withdrawn_at = row.withdrawn_at or billing.clock()
     db.commit()
+
+
+@router.delete("/sessions/{session_id}/preview-consent", status_code=204)
+def withdraw_preview_consent(session_id: str, db: DB, me: Me):
+    s, side = participant(db, session_id, me)
+    row = db.get(SessionPreviewConsent, s.id)
+    if side != "user" or row is None:
+        raise HTTPException(404, "not found")
+    row.withdrawn_at = row.withdrawn_at or billing.clock()
+    db.commit()
+
+
+@router.get("/sessions/{session_id}/preview")
+def request_preview(session_id: str, db: DB, me: Me):
+    """For the requested astrologer while the request waits: the question and a kundli summary, under consent."""
+    s, side = participant(db, session_id, me)
+    a = db.get(Astrologer, s.astrologer_id)
+    waited = billing.clock() - s.created_at
+    if side != "astrologer" or s.state != "requested" or a.status != "approved" \
+            or waited > timedelta(seconds=consult(db)["request_timeout_seconds"]) \
+            or blocked_between(db, s.user_id, me.id):  # fmt: skip
+        raise HTTPException(403, "forbidden")
+    row = db.get(SessionPreviewConsent, s.id)
+    if row is None or row.withdrawn_at is not None:
+        return {"shared": False, "questions": [], "summary": None}
+    summary, words = None, ()
+    profile = db.get(Profile, row.profile_id) if row.profile_id else None
+    chart_consent = db.get(SessionConsent, s.id)
+    if profile and profile.user_id == s.user_id and chart_consent and chart_consent.withdrawn_at is None:
+        heavy(me.id)
+        data = decrypt(profile.data_enc)
+        chart, transits, report = engine_call(compute, BirthData(**data["birth"]), today_ist())
+        summary = preview.summary(build_part1(chart, transits, report, "en")["header"])
+        place = data["birth"].get("place_name", "").split(",")[0].strip()
+        words = (*data["name"].split(), place)
+    asked = decrypt(s.questions_enc) if s.questions_enc else []
+    return {"shared": True, "questions": [preview.mask(q["text"], words) for q in asked], "summary": summary}
 
 
 @router.get("/sessions/{session_id}/messages")

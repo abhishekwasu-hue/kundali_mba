@@ -28,6 +28,7 @@ addresses, notes) are encrypted.
 | quotes, credit_lots, credit_notes | priced totals and tax / path, payment, remaining, promo / refund documents | | money |
 | reconciliation_runs, reconciliation_alerts | | | money |
 | user_roles, grievances, breach_records, retention_settings | | | A, I |
+| session_preview_consents | session_id, user_id, profile_id, version, given_at, withdrawn_at | P | E |
 | appointments, session_consents, session_summaries, astrologer_notes, astrologer_strikes | | P | E |
 | assistant_questions | profile_id, text_enc, answer_enc | P | F |
 | refunds, payouts, earnings | ledger txn ids, gateway refs, status | | money |

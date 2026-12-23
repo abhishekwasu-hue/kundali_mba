@@ -1705,6 +1705,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get astrologerOffline => 'ज्योतिषी अभी ऑनलाइन नहीं हैं।';
 
   @override
+  String get previewNoticeOutdated => 'सहमति का पाठ बदल गया है। कृपया ऐप अपडेट करें।';
+
+  @override
   String get shareConsentNeeded => 'कुंडली दिखाने के लिए आपकी सहमति चाहिए।';
 
   @override
@@ -1947,6 +1950,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get sharedNow => 'आपकी कुंडली ज्योतिषी को दिख रही है।';
+
+  @override
+  String get previewConsent =>
+      'ज्योतिषी के अनुरोध स्वीकार करने से पहले मेरा प्रश्न और, कुंडली साझा करने पर, उसका लग्न, राशि, नक्षत्र व चालू दशा उन्हें दिखाने की मैं सहमति देता/देती हूँ। प्रश्न में नाम, फ़ोन नंबर या जन्म विवरण न लिखें।';
+
+  @override
+  String get previewTitle => 'अनुरोध की झलक';
+
+  @override
+  String get previewNotShared => 'स्वीकार करने से पहले दिखाने की सहमति ग्राहक ने नहीं दी है।';
+
+  @override
+  String get previewSharedNow => 'आपकी झलक ज्योतिषी को दिख रही है।';
+
+  @override
+  String get stopPreview => 'झलक दिखाना बंद करें';
 
   @override
   String get consultQuestion => 'आपका प्रश्न (वैकल्पिक)';

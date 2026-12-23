@@ -7,7 +7,8 @@ Milestone: M4 (chat), M5 (calls, appointments), M8 (live). Flags: flags `consult
 - `POST /astrologer/application ; /test ; /agreement ; GET status`
 - `GET /astrologers?language=&skill=&max_rate=&min_rating=&online=&sort= ; GET /astrologers/{id} ; PUT|DELETE /favourites/{id}`
 - `GET /wallet ; POST /wallet/recharges {pack_id}`
-- `POST /sessions {astrologer_id, type, profile_id?, share_consent} ; POST /sessions/{id}/accept|decline|end`
+- `POST /sessions {astrologer_id, type, profile_id?, share_consent, preview_consent?} ; POST /sessions/{id}/accept|decline|end`
+- `GET /sessions/{id}/preview ; DELETE /sessions/{id}/preview-consent`
 - `WS /realtime/sessions/{id}  (message, typing, delivered, read, tick {billed_seconds, cost_paise}, low_balance, ended)`
 - `GET /sessions, /sessions/{id}/messages ; POST /sessions/{id}/summary|review|report|dispute ; POST /blocks`
 - `GET /astrologer/earnings, /astrologer/statements ; POST /astrologer/availability`
@@ -45,6 +46,21 @@ session.
 
 Extra tables: appointments (unique astrologer + slot), session_consents, session_summaries, astrologer_notes,
 astrologer_strikes.
+
+## Preview before accept
+
+- A second, unticked consent per request (`preview_consent` = version of the notice the app showed, now `1`; another
+  value is `422 previewNoticeOutdated`). Stored in `session_preview_consents` (version, time, withdrawal time;
+  migration 0008). Exported with the person's data and deleted with the account.
+- `GET /sessions/{id}/preview` is for the requested astrologer only, while the request is `requested` and not timed
+  out: `{shared, questions[], summary}`. `summary` needs a shared profile with its chart consent standing and holds
+  only `lagna_sign` (null without a birth time), `moon_sign, nakshatra, pada, dasha, near_border, time_unknown`.
+  Never name, phone or birth date, time or place. Without consent: `shared` false and nothing else.
+- Question text is free text: contact details, numeric dates, clock times and, with a shared profile, its name and
+  place are masked. This is best effort; the notice also asks the person not to write them.
+- Access ends on accept (the workspace takes over), decline, cancel, expiry, block or suspension (the last two also
+  withdraw the consent) and on `DELETE /sessions/{id}/preview-consent`. Sessions carry `preview_shared`.
+- Booked appointments have no request to accept (the astrologer starts them), so there is no preview for them.
 
 ## As built (M4, chat)
 
