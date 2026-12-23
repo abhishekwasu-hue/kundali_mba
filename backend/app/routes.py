@@ -2,20 +2,22 @@
 
 import json
 from datetime import datetime, timedelta
-from typing import Annotated
 
-from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response
+from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
 from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from backend import i18n
-from backend.app import gazetteer, service
+from backend.app import accounts, gazetteer, notices, otp, service
+from backend.app import privacy as account_data
 from backend.app.config import get_settings
-from backend.app.db import Job, Kundli, OtpCode, Profile, ReportCost, User, now, session
+from backend.app.db import Job, Kundli, ReportCost, User, now
+from backend.app.deps import DB, Me, Recent, current_user, issue_token, require, throttle
+from backend.app.flags import flags
 from backend.app.mail import get_sender
 from backend.app.part1 import panchang_card
 from backend.app.pdf import pdf_filename, render_pdf
-from backend.app.schemas import KundliRequest, OtpRequest, OtpVerify, PreviewRequest, ProfileData, TopicChoice
+from backend.app.schemas import EmailVerify, KundliRequest, OtpRequest, PreviewRequest, TopicChoice
 from backend.app.security import (
     check_download_key,
     decrypt,
@@ -23,11 +25,9 @@ from backend.app.security import (
     keyed_hash,
     limiter,
     make_download_key,
-    make_token,
     new_id,
-    new_otp,
-    read_token,
 )
+from backend.app.signin import sign_in
 from backend.narrator.schema import Lang
 from engine import BirthInput, compute_chart
 from engine.ephemeris import EphemerisRangeError
@@ -36,32 +36,6 @@ from engine.panchang import panchang
 from engine.timezones import TimeZoneError, jd_to_datetime, resolve_time
 
 router = APIRouter(prefix="/api/v1")
-OTP_MINUTES, OTP_ATTEMPTS = 10, 5
-
-
-def database():
-    with session() as db:
-        yield db
-
-
-DB = Annotated[Session, Depends(database)]
-
-
-def current_user(db: DB, authorization: str = Header("")) -> User:
-    user_id = read_token(authorization.removeprefix("Bearer ").strip())
-    user = db.get(User, user_id) if user_id else None
-    if user is None:
-        raise HTTPException(401, "not signed in")
-    return user
-
-
-Me = Annotated[User, Depends(current_user)]
-
-
-def throttle(request: Request, name: str, limit: int) -> None:
-    client = request.client.host if request.client else "unknown"
-    if not limiter.allow(f"{name}:{client}", limit):
-        raise HTTPException(429, "rateLimited")
 
 
 def engine_call(function, *args):
@@ -82,10 +56,11 @@ REPORT_YEARS = (1900, 2100)
 
 
 @router.get("/meta")
-def meta():
+def meta(db: DB):
     s = get_settings()
     free = "*" if s.free_sections == "*" else s.free_sections.split(",")
-    return {"max_questions": s.max_questions, "privacy_email": s.privacy_contact_email, "free_sections": free}
+    return {"max_questions": s.max_questions, "privacy_email": s.privacy_contact_email, "free_sections": free,
+            "features": sorted(name for name, on in flags(db).items() if on)}
 
 
 @router.post("/places/search")
@@ -142,7 +117,7 @@ def guest(request: Request, db: DB):
     user = User(id=new_id())
     db.add(user)
     db.commit()
-    return {"token": make_token(user.id), "guest": True}
+    return {"token": issue_token(db, user), "guest": True}
 
 
 @router.post("/auth/otp/request", status_code=202)
@@ -155,64 +130,26 @@ def otp_request(request: Request, db: DB, body: OtpRequest):
         sender = get_sender()
     except RuntimeError as error:  # no SMTP relay configured outside development
         raise HTTPException(503, "somethingWrong") from error
-    code, digest = new_otp(), keyed_hash("email:" + address)
-    db.merge(OtpCode(email_hash=digest, code_hash=keyed_hash("otp:" + code),
-                     expires_at=now() + timedelta(minutes=OTP_MINUTES), attempts=0))  # fmt: skip
-    db.commit()
-    sender.send(address, code)
+    sender.send(address, otp.issue(db, keyed_hash("email:" + address)))
     return {"sent": True}
 
 
 @router.post("/auth/otp/verify")
-def otp_verify(request: Request, db: DB, body: OtpVerify, authorization: str = Header("")):
+def otp_verify(request: Request, db: DB, body: EmailVerify, authorization: str = Header("")):
     throttle(request, "otp-verify", 30)
     address = body.email.strip().lower()
     digest = keyed_hash("email:" + address)
-    row = db.get(OtpCode, digest)
-    if row is None or row.expires_at < now() or row.attempts >= OTP_ATTEMPTS:
-        raise HTTPException(400, "badCode")
-    if row.code_hash != keyed_hash("otp:" + body.code):
-        row.attempts += 1
-        db.commit()
-        raise HTTPException(400, "badCode")
-    db.delete(row)
-    user = db.scalars(select(User).where(User.email_hash == digest)).first()
-    guest_id = read_token(authorization.removeprefix("Bearer ").strip())
-    guest_user = db.get(User, guest_id) if guest_id else None
-    if user is None:
-        user = guest_user if guest_user and guest_user.is_guest else User(id=new_id())
-        user.email_hash, user.email_enc = digest, encrypt(address)
-        db.add(user)
-        db.flush()
-    elif guest_user and guest_user.is_guest:
-        for model in (Kundli, Profile):
-            for item in db.scalars(select(model).where(model.user_id == guest_user.id)):
-                item.user_id = user.id
-        db.flush()
-        db.delete(guest_user)
-    for item in db.scalars(select(Kundli).where(Kundli.user_id == user.id)):
-        item.expires_at = None
-    db.commit()
-    return {"token": make_token(user.id), "guest": False}
+    otp.redeem(db, digest, body.code)
+    return sign_in(db, authorization, "email_hash", digest, encrypted=encrypt(address), link=body.link, proven=True)
 
 
 @router.delete("/me/data")
-def delete_my_data(db: DB, me: Me):
-    ids = db.scalars(select(Kundli.id).where(Kundli.user_id == me.id)).all()
-    if ids:
-        db.execute(delete(Job).where(Job.kundli_id.in_(ids)))
-        for row in db.scalars(select(ReportCost).where(ReportCost.kundli_id.in_(ids))):
-            row.kundli_id = None
-    db.execute(delete(Kundli).where(Kundli.user_id == me.id))
-    db.execute(delete(Profile).where(Profile.user_id == me.id))
-    if me.email_hash:
-        db.execute(delete(OtpCode).where(OtpCode.email_hash == me.email_hash))
-    db.execute(delete(User).where(User.id == me.id))
-    db.commit()
-    return {"deleted": True, "kundlis": len(ids)}
-
-
-# -- profiles ----------------------------------------------------------------------------------------------
+def delete_my_data(db: DB, me: Recent, response: Response):
+    """Phase 1 route. A guest is deleted at once; a signed-in account goes through the cooling-off of /me/delete."""
+    if not me.is_guest:
+        response.status_code = 202
+        return {"deleted": False, **accounts.schedule_deletion(db, me)}
+    return {"deleted": True, "kundlis": account_data.delete_account(db, me)}
 
 
 def _owned(db: Session, model, item_id: str, me: User):
@@ -220,35 +157,6 @@ def _owned(db: Session, model, item_id: str, me: User):
     if item is None or item.user_id != me.id:
         raise HTTPException(404, "not found")
     return item
-
-
-@router.get("/profiles")
-def list_profiles(db: DB, me: Me):
-    rows = db.scalars(select(Profile).where(Profile.user_id == me.id).order_by(Profile.created_at))
-    return {"profiles": [{"id": r.id, **decrypt(r.data_enc)} for r in rows]}
-
-
-@router.post("/profiles", status_code=201)
-def create_profile(db: DB, me: Me, body: ProfileData):
-    if db.scalar(select(func.count()).select_from(Profile).where(Profile.user_id == me.id)) >= 20:
-        raise HTTPException(409, "too many profiles")
-    row = Profile(id=new_id(), user_id=me.id, data_enc=encrypt(body.model_dump(mode="json")))
-    db.add(row)
-    db.commit()
-    return {"id": row.id}
-
-
-@router.put("/profiles/{profile_id}")
-def update_profile(profile_id: str, db: DB, me: Me, body: ProfileData):
-    _owned(db, Profile, profile_id, me).data_enc = encrypt(body.model_dump(mode="json"))
-    db.commit()
-    return {"id": profile_id}
-
-
-@router.delete("/profiles/{profile_id}", status_code=204)
-def delete_profile(profile_id: str, db: DB, me: Me):
-    db.delete(_owned(db, Profile, profile_id, me))
-    db.commit()
 
 
 # -- kundli ------------------------------------------------------------------------------------------------
@@ -269,6 +177,7 @@ def create_kundli(request: Request, db: DB, me: Me, body: KundliRequest):
     ):
         raise HTTPException(422, "reportDateRange")
     throttle(request, "kundli", get_settings().generate_limit_per_hour)
+    notices.record_kundli(db, me, body)  # committed together with the kundli
     kundli = engine_call(service.create_kundli, db, me, body)
     return {"id": kundli.id, "status": kundli.status}
 
@@ -285,20 +194,9 @@ def list_kundlis(db: DB, me: Me):
     }
 
 
-def _document(row: Kundli) -> dict:
-    data, result = decrypt(row.input_enc), decrypt(row.result_enc)
-    birth = data["birth"]
-    return {
-        "id": row.id, "status": row.status, "lang": row.lang, "name": data["name"],
-        "birth": {k: birth[k] for k in ("birth_date", "birth_time", "time_accuracy", "place_name")},
-        "part1": result["part1"],
-        "sections": (result["analysis"] or {}).get("sections"),
-    }  # fmt: skip
-
-
 @router.get("/kundli/{kundli_id}")
 def get_kundli(kundli_id: str, db: DB, me: Me):
-    return _document(_owned(db, Kundli, kundli_id, me))
+    return account_data.document(_owned(db, Kundli, kundli_id, me))
 
 
 @router.post("/kundli/{kundli_id}/questions/{number}/topic", status_code=204)
@@ -342,7 +240,7 @@ def get_pdf(
             raise HTTPException(404, "not found")
     else:
         row = _owned(db, Kundli, kundli_id, current_user(db, authorization))
-    document = _document(row)
+    document = account_data.document(row)
     pdf = render_pdf(document, row.lang, theme)
     filename = pdf_filename(document["name"], row.lang)
     return Response(pdf, media_type="application/pdf",
@@ -358,11 +256,8 @@ def privacy(lang: Lang = "en"):
 # -- admin -------------------------------------------------------------------------------------------------
 
 
-@router.get("/admin/stats")
-def stats(db: DB, me: Me):
-    admins = {keyed_hash("email:" + a.strip().lower()) for a in get_settings().admin_emails.split(",") if a.strip()}
-    if me.email_hash not in admins:
-        raise HTTPException(403, "admin only")
+@router.get("/admin/stats", dependencies=[require("admin", "stats.view")])
+def stats(db: DB):
     by_status = dict(db.execute(select(Kundli.status, func.count()).group_by(Kundli.status)).all())
     durations = [
         (ready - created).total_seconds()

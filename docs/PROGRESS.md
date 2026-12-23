@@ -42,4 +42,7 @@
 | Module | Contract | Built | Tested | Reviewed | Screenshots | Flag |
 |---|---|---|---|---|---|---|
 | M0 contracts, data model, billing router, compliance map | yes | n/a | n/a | yes (15 findings, fixed in the contracts) | n/a | n/a |
-| A-L and money core | yes | no | no | no | no | `config/features.yaml` |
+| A accounts and profiles (M1) | yes | yes, except Google/Apple buttons | 379 pytest, 25 Flutter | security: 11 findings, 10 fixed, DPDP grievance/breach routes moved to M6 | `screenshots/accounts/` | `signin_*` off |
+| H notifications (M1: inbox, settings, devices) | yes | yes | with A | with A | with A | `push` off |
+| B free astrology (M2) | yes | engine part on `claude/phase2-m2` | 260 engine | astrology: 14 findings fixed | no | per feature |
+| C-G, I-L and money core | yes | no | no | no | no | `config/features.yaml` |

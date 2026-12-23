@@ -3,7 +3,7 @@
 from datetime import date, time
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 from backend.narrator.schema import Category, Lang, Topic
 from engine.models import TimeAccuracy
@@ -79,9 +79,66 @@ class OtpRequest(BaseModel):
     email: str = Field(pattern=r"^[^@\s]{1,64}@[^@\s]{1,190}\.[^@\s]{2,}$")
 
 
-class OtpVerify(OtpRequest):
-    code: str = Field(pattern=r"^\d{6}$")
+class EmailVerify(OtpRequest):
+    code: str = Field(pattern=r"^[0-9]{6}$")
+    link: bool = False  # add this address to the account that is signed in
 
 
 class TopicChoice(BaseModel):
     topic: Topic
+
+
+Phone = Annotated[str, Field(pattern=r"^\+[1-9][0-9]{7,14}$")]  # E.164
+
+
+class PhoneRequest(BaseModel):
+    phone: Phone
+
+
+class PhoneVerify(PhoneRequest):
+    code: str = Field(pattern=r"^[0-9]{6}$")
+    link: bool = False  # add this number to the account that is signed in
+
+
+class IdTokenIn(BaseModel):
+    id_token: str = Field(min_length=20, max_length=8000)
+    nonce: str = Field(min_length=20, max_length=200)
+    link: bool = False
+
+
+class MePatch(BaseModel):
+    lang: Lang | None = None
+    age_confirmed: bool | None = None
+    horoscope_profile_id: str | None = Field(None, max_length=32)
+
+
+class ProfileIn(ProfileData):
+    relation: Literal["self", "spouse", "child", "parent", "sibling", "relative", "friend", "other"] = "self"
+    permission_confirmed: bool = False  # the person has agreed that their details are kept here
+    daily_horoscope: bool = False
+
+
+class ConsentIn(BaseModel):
+    purpose: Literal["age", "terms", "privacy", "storage", "improve", "marketing"]
+    version: str = Field(pattern=r"^[A-Za-z0-9._-]{1,32}$")
+
+
+class DeviceIn(BaseModel):
+    token: str = Field(min_length=8, max_length=4096)
+    platform: Literal["android", "ios", "web"]
+
+
+Clock = Annotated[str, Field(pattern=r"^([01][0-9]|2[0-3]):[0-5][0-9]$")]
+
+
+class QuietHours(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    start: Clock = Field(alias="from")
+    end: Clock = Field(alias="to")
+
+
+class NotificationSettingsIn(BaseModel):
+    categories: dict[Literal["account", "reports", "horoscope", "alerts", "consultations", "offers"], bool] = {}
+    quiet_hours: QuietHours | None = None
+    utc_offset_minutes: int = Field(330, ge=-840, le=900)

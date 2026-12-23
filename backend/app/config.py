@@ -32,10 +32,25 @@ class Settings(BaseSettings):
     # Which sections are free. "*" = everything (Phase 1). Payments are not built.
     free_sections: str = "*"
 
+    # phone codes: "log" (development; nothing is sent, the code is never logged), "msg91" or "twilio" (stubs)
+    otp_sms_provider: str = "log"
+    # OAuth client ids accepted as `aud`, comma separated. JWKS JSON overrides fetching the provider's keys.
+    google_client_ids: str = ""
+    apple_client_ids: str = ""
+    google_jwks: str = ""
+    apple_jwks: str = ""
+    features_file: str = ""  # empty = config/features.yaml of the repository
+    export_dir: str = "backend/data/exports"
+    export_keep_days: int = 7
+    account_delete_after_days: int = 7
+    consent_retention_days: int = 1095
+
     max_questions: int = 5
     guest_retention_days: int = 7
     generate_limit_per_hour: int = 10
     otp_limit_per_hour: int = 5
+    sms_daily_cap: int = 500  # phone codes a day for everyone together (counted in memory)
+    write_limit_per_hour: int = 300  # changes per signed-in user
     pdf_workers: int = 2
     chromium_path: str = ""  # empty = the browser installed by Playwright
     run_worker_in_api: bool = True

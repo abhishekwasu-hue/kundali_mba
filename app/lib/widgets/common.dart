@@ -18,6 +18,44 @@ extension Ui on BuildContext {
   String message(Object error) => lookup(l, error is ApiException ? error.code : 'somethingWrong');
 }
 
+/// Runs a server action: one at a time, and a failure is shown as a translated message.
+mixin Busy<T extends StatefulWidget> on State<T> {
+  bool busy = false;
+
+  Future<bool> run(Future<void> Function() action, {String? done}) async {
+    if (busy) return false;
+    setState(() => busy = true);
+    try {
+      await action();
+      if (mounted && done != null) toast(done);
+      return true;
+    } catch (error) {
+      if (mounted) onFailure(error);
+      return false;
+    } finally {
+      if (mounted) setState(() => busy = false);
+    }
+  }
+
+  void onFailure(Object error) => toast(context.message(error));
+
+  void toast(String text) => ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(text)));
+}
+
+Future<bool> confirm(BuildContext context, String title, String message, String yes) async =>
+    await showDialog<bool>(
+      context: context,
+      builder: (dialog) => AlertDialog(
+        title: Text(title),
+        content: Text(message),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(context.l.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(yes)),
+        ],
+      ),
+    ) ??
+    false;
+
 /// Page frame: background gradient and stars, app bar with the language switcher, bottom or top navigation.
 class Shell extends ConsumerWidget {
   const Shell({super.key, required this.child, this.tab, this.title});

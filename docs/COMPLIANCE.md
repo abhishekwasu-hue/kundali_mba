@@ -10,7 +10,7 @@ Nothing here is legal advice; items marked (owner) need the owner's lawyer or ac
 | Android: does the consultation wallet count as digital? default yes (owner) | `config/billing.yaml` | planned | M3 |
 | Web: gateway checkout; payouts by split/linked accounts with deferred settlement | gateway adapter | planned | M3, M4 |
 | DPDP: notice before consent, purpose-wise records, easy withdrawal | `consents`, A | planned | M1 |
-| DPDP: access, correction, erasure, grievance; retention limits; breach process; named contact (owner) | A, J, jobs | planned | M1, M6 |
+| DPDP: access, correction, erasure, grievance; retention limits; breach process; named contact (owner) | A, J, jobs | planned; grievance route, breach process and audit log moved to M6 | M1, M6 |
 | Family birth data only with the account holder's confirmation of permission | `profiles.permission_confirmed_at` | planned | M1 |
 | Magic remedies law: no cure, prevention or treatment claims | content check on items, profiles, banners, notices | planned | M6, M8 |
 | GST from settings; TDS/TCS settings (owner); GSTIN on invoices | invoices | planned | M3, M4 |

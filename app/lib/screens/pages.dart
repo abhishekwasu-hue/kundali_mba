@@ -255,68 +255,36 @@ class AdminScreen extends ConsumerWidget {
   }
 }
 
-class SettingsScreen extends ConsumerStatefulWidget {
+class SettingsScreen extends ConsumerWidget {
   const SettingsScreen({super.key});
 
   @override
-  ConsumerState<SettingsScreen> createState() => _SettingsScreenState();
-}
-
-class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  final _email = TextEditingController();
-  final _code = TextEditingController();
-  bool _codeSent = false, _busy = false;
-
-  @override
-  void dispose() {
-    _email.dispose();
-    _code.dispose();
-    super.dispose();
-  }
-
-  Future<void> _run(Future<void> Function() action) async {
-    setState(() => _busy = true);
-    try {
-      await action();
-    } catch (error) {
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.message(error))));
-    } finally {
-      if (mounted) setState(() => _busy = false);
-    }
-  }
-
-  Future<void> _delete() async {
-    final l = context.l;
-    final sure = await showDialog<bool>(
-      context: context,
-      builder: (dialog) => AlertDialog(
-        title: Text(l.deleteData),
-        content: Text(l.deleteConfirm),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dialog, false), child: Text(l.cancel)),
-          FilledButton(onPressed: () => Navigator.pop(dialog, true), child: Text(l.remove)),
-        ],
-      ),
-    );
-    if (sure != true) return;
-    await _run(() async {
-      await ref.read(apiProvider).deleteMyData();
-      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l.deleted)));
-    });
-  }
-
-  @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     final settings = ref.watch(settingsProvider);
     final change = ref.read(settingsProvider.notifier).change;
-    final api = ref.read(apiProvider);
+    Widget link(IconData icon, String title, String path) => ListTile(
+      leading: Icon(icon),
+      title: Text(title),
+      trailing: const Icon(Icons.chevron_right),
+      onTap: () => context.push(path),
+    );
     return Shell(
       tab: 3,
       title: l.settings,
       child: PageBody(
         maxWidth: 700,
         children: [
+          Panel(
+            child: Column(
+              children: [
+                link(Icons.account_circle_outlined, l.signInTitle, '/signin'),
+                link(Icons.people_outline, l.profiles, '/profiles'),
+                link(Icons.inbox_outlined, l.inbox, '/inbox'),
+                link(Icons.notifications_outlined, l.notificationSettings, '/notification-settings'),
+              ],
+            ),
+          ),
           Panel(
             title: l.theme,
             child: Column(
@@ -347,57 +315,11 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
             ),
           ),
           Panel(
-            title: l.signIn,
-            child: api.signedIn
-                ? Text(l.signedIn)
-                : Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      Text(l.guestNote, style: context.text.bodySmall),
-                      const SizedBox(height: 12),
-                      TextField(
-                        controller: _email,
-                        keyboardType: TextInputType.emailAddress,
-                        decoration: InputDecoration(labelText: l.email),
-                      ),
-                      if (_codeSent) ...[
-                        const SizedBox(height: 12),
-                        TextField(
-                          controller: _code,
-                          keyboardType: TextInputType.number,
-                          decoration: InputDecoration(labelText: l.code),
-                        ),
-                      ],
-                      const SizedBox(height: 12),
-                      FilledButton(
-                        onPressed: _busy
-                            ? null
-                            : () => _run(() async {
-                                if (_codeSent) {
-                                  await api.verifyCode(_email.text.trim(), _code.text.trim());
-                                } else {
-                                  await api.requestCode(_email.text.trim());
-                                  _codeSent = true;
-                                }
-                              }),
-                        child: Text(_codeSent ? l.verify : l.sendCode),
-                      ),
-                    ],
-                  ),
-          ),
-          Panel(
             child: Column(
               children: [
-                ListTile(
-                  title: Text(l.privacyNotice),
-                  trailing: const Icon(Icons.chevron_right),
-                  onTap: () => context.push('/privacy'),
-                ),
-                ListTile(
-                  title: Text(l.deleteData),
-                  trailing: const Icon(Icons.delete_outline),
-                  onTap: _busy ? null : _delete,
-                ),
+                link(Icons.shield_outlined, l.privacyCentre, '/privacy-centre'),
+                link(Icons.fact_check_outlined, l.consents, '/consents'),
+                link(Icons.description_outlined, l.privacyNotice, '/privacy'),
               ],
             ),
           ),
