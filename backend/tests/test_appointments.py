@@ -7,10 +7,11 @@ import pytest
 from fastapi import HTTPException
 from sqlalchemy import select
 
-from backend.app import db
+from backend.app import db, worker
 from backend.app.consult import appointments, billing, earnings
 from backend.app.consult import models as c
 from backend.app.consult.privacy import delete_blocker
+from backend.app.money import ledger
 from backend.app.security import new_id
 from backend.tests.test_calls import fake, switch  # noqa: F401 - fixtures
 from backend.tests.test_consult import (  # noqa: F401 - fixtures
@@ -461,3 +462,372 @@ def test_the_clock_leaves_a_row_cancelled_meanwhile(pair, monkeypatch):
     with db.session() as s:
         appointments.run_due(s, naive(SLOT) - timedelta(minutes=50))
     assert get(row["id"]).status == "cancelled" and "appointmentReminder" not in codes(client, user)
+
+
+# -- review fixes ----------------------------------------------------------------------------------------------
+
+
+def due_sessions():
+    with db.session() as s:
+        billing.run_due(s)
+
+
+def open_at_start(pair, *joined, minutes=0, **book_args):
+    """A booked appointment with both sides in, started at the slot (plus `minutes`)."""
+    client, user, astro, astro_id, clock, admin = pair
+    row = book(client, user, astro_id, **book_args)
+    clock.at = naive(SLOT) + timedelta(minutes=minutes)
+    step(client, user, row["id"], "join")
+    step(client, astro, row["id"], "join")
+    started = step(client, astro, row["id"], "start")
+    for side in joined:
+        presence(started["session_id"], side)
+    return row["id"], started["session_id"]
+
+
+def pass_to(clock, minutes, pings=(), session_id=None):
+    while clock.at < naive(SLOT) + timedelta(minutes=minutes):
+        clock.pass_(20)
+        for side in pings:
+            presence(session_id, side)
+        due_sessions()
+
+
+def settled(appointment_id, client, user, status, fee):
+    row = get(appointment_id)
+    assert (row.status, row.fee_paise, row.held_paise) == (status, fee, 0)
+    assert balance(client, user) == 100000 - fee
+    books_agree()
+    assert not {a for a in alerts() if "Mismatch" in a}
+
+
+@pytest.mark.parametrize(
+    ("joined", "minutes", "status", "fee"),
+    [((), 0, "cancelled", 2000), (("astro",), 0, "cancelled", 2500), (("user",), 1, "cancelled", 2000),
+     ((), 30, "missed", 2000), (("astro",), 30, "no_show_user", 2500), (("user",), 30, "no_show_astrologer", 0)],
+)  # fmt: skip
+def test_a_block_at_or_after_the_start_is_never_a_free_refund(pair, joined, minutes, status, fee):
+    client, user, astro, astro_id, clock, admin = pair
+    settings(client, admin, late_cancel_fee_bps=4000, user_no_show_fee_bps=5000)
+    row = book(client, user, astro_id)
+    clock.at = naive(SLOT)
+    for side in joined:
+        step(client, {"user": user, "astro": astro}[side], row["id"], "join")
+    clock.pass_(minutes * 60)
+    ok(client.post(f"{API}/blocks", json={"astrologer_id": astro_id}, headers=user), 201)
+    settled(row["id"], client, user, status, fee)
+
+
+@pytest.mark.parametrize(
+    ("pings", "status", "fee"),
+    [(("astrologer",), "no_show_user", 2500), (("user",), "no_show_astrologer", 0), ((), "missed", 0)],
+)  # fmt: skip
+def test_a_started_appointment_with_nothing_billed_goes_by_who_was_there(pair, pings, status, fee):
+    client, user, astro, astro_id, clock, admin = pair
+    settings(client, admin, user_no_show_fee_bps=5000, astrologer_no_show_strike=True)
+    appointment_id, session_id = open_at_start(pair, *pings)
+    pass_to(clock, 8, pings, session_id)
+    assert get_session(session_id).state == "accepted"  # waited for until the no-show time, not just the grace
+    pass_to(clock, 11, pings, session_id)
+    assert get_session(session_id).state == "ended"
+    settled(appointment_id, client, user, status, fee)
+
+
+@pytest.mark.parametrize(
+    ("who", "present", "minutes", "status", "fee"),
+    [("astrologer", "astrologer", 0, "no_show_astrologer", 0), ("astrologer", "user", -5, "cancelled", 0),
+     ("user", "user", 0, "missed", 0), ("user", "astrologer", 0, "missed", 0)],
+)  # fmt: skip
+def test_a_started_appointment_ended_early(pair, who, present, minutes, status, fee):
+    client, user, astro, astro_id, clock, admin = pair
+    settings(client, admin, user_no_show_fee_bps=5000)
+    appointment_id, session_id = open_at_start(pair, present, minutes=minutes)
+    act(client, {"user": user, "astrologer": astro}[who], session_id, "end")
+    settled(appointment_id, client, user, status, fee)
+
+
+@pytest.mark.parametrize(
+    ("how", "status", "fee"),
+    [("clientBlocks", "cancelled", 2500), ("astrologerBlocks", "no_show_astrologer", 0),
+     ("suspended", "cancelled", 0), ("providerDown", "missed", 0), ("serverAway", "missed", 0)],
+)  # fmt: skip
+def test_other_ways_a_started_appointment_ends_with_nothing_billed(pair, how, status, fee):
+    client, user, astro, astro_id, clock, admin = pair
+    settings(client, admin, user_no_show_fee_bps=5000)
+    appointment_id, session_id = open_at_start(pair, "astrologer")
+    if how == "clientBlocks":
+        ok(client.post(f"{API}/blocks", json={"astrologer_id": astro_id}, headers=user), 201)
+    elif how == "astrologerBlocks":
+        ok(client.post(f"{API}/blocks", json={"session_id": session_id}, headers=astro), 201)
+    elif how == "suspended":
+        ok(client.post(f"{API}/admin/astrologers/{astro_id}/decision",
+                       json={"action": "suspend", "reason": "review"}, headers=admin))  # fmt: skip
+    elif how == "providerDown":
+        with db.session() as s:
+            s.add(c.SessionEvent(session_id=session_id, kind="provider_down", at=clock.at))
+            s.commit()
+        pass_to(clock, 11, ("astrologer",), session_id)
+    else:
+        clock.pass_(11 * 60)
+        due_sessions()
+    settled(appointment_id, client, user, status, fee)
+
+
+def test_a_late_client_is_not_the_astrologers_no_show(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    row = book(client, user, astro_id)
+    clock.at = naive(SLOT) + timedelta(minutes=9)
+    step(client, astro, row["id"], "join")
+    step(client, user, row["id"], "join")
+    clock.pass_(120)
+    run_due()
+    settled(row["id"], client, user, "missed", 0)
+
+
+@pytest.mark.parametrize(
+    ("code", "noted", "status"),
+    [("callsUnavailable", "outage", "missed"), ("walletBalanceLow", "clientBusy", "missed"),
+     ("sessionBusy", "clientBusy", "missed"), ("sessionBusy", "astrologerBusy", "no_show_astrologer"),
+     ("userNotHere", "", "no_show_user")],
+)  # fmt: skip
+def test_a_start_that_failed_is_remembered(pair, monkeypatch, code, noted, status):
+    client, user, astro, astro_id, clock, admin = pair
+    row = book(client, user, astro_id)
+    clock.at = naive(SLOT)
+    if code != "userNotHere":
+        step(client, user, row["id"], "join")
+    if noted == "clientBusy" and code == "sessionBusy":
+        with db.session() as s:
+            s.add(c.ConsultSession(id=new_id(), user_id=uid(client, user), astrologer_id=new_id(), rate_paise=RATE,
+                                   type="chat", platform="web", state="requested", billing_unit="second",
+                                   created_at=clock.at))  # fmt: skip
+            s.commit()
+
+    def fails(*_):
+        raise HTTPException(409, code)
+
+    monkeypatch.setattr(appointments, "start", fails)
+    step(client, astro, row["id"], "start", 409)
+    assert get(row["id"]).start_failed == noted and get(row["id"]).astrologer_joined_at
+    with db.session() as s:
+        s.query(c.ConsultSession).delete()
+        s.commit()
+    clock.pass_(11 * 60)
+    run_due()
+    assert get(row["id"]).status == status
+    with db.session() as s:  # outside the window nothing is noted
+        appointments.start_failed(s, row["id"], "callsUnavailable", clock.at)
+    assert get(row["id"]).start_failed == noted
+
+
+def test_the_rules_shown_at_booking_stay_and_a_fee_can_be_disputed(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    settings(client, admin, late_cancel_fee_bps=4000)
+    row, free = book(client, user, astro_id), book(client, user, astro_id, start=LATER)
+    settings(client, admin, late_cancel_fee_bps=10000, free_cancel_hours=0)
+    step(client, user, free["id"], "cancel")  # early: no fee
+    clock.at = naive(SLOT) - timedelta(hours=3)
+    assert step(client, user, row["id"], "cancel")["fee_paise"] == 2000
+    view = ok(client.get(f"{API}/appointments/{row['id']}", headers=user))
+    assert view["can_dispute"] and view["dispute"] is None
+    said = {"reason": "the astrologer asked me to cancel"}
+    step(client, astro, row["id"], "dispute", 403, json=said)
+    step(client, user, free["id"], "dispute", 409, json=said)  # nothing was charged
+    found = step(client, user, row["id"], "dispute", 201, json=said)
+    assert step(client, user, row["id"], "dispute", 201, json=said)["id"] == found["id"]
+    with db.session() as s:
+        astrologer = s.get(c.Astrologer, astro_id)
+        with pytest.raises(HTTPException) as closed:
+            earnings.settle_final(s, astrologer, "pay", clock.at + timedelta(days=60))
+        assert closed.value.detail == "disputeOpen"
+        assert earnings.create_payouts(s, clock.at + timedelta(days=60)) == []
+    path = f"{API}/admin/disputes/{found['id']}"
+    shown = ok(client.get(f"{path}/transcript", headers=admin))
+    assert shown["items"] == [] and shown["cost_paise"] == 2000
+    refused(client.post(f"{path}/resolve", json={"refund_paise": 3000, "note": "why"}, headers={**admin, **key()}), 409,
+            "refundTooLarge")  # fmt: skip
+    ok(client.post(f"{path}/resolve", json={"refund_paise": 1500, "note": "half"}, headers={**admin, **key()}))
+    refused(client.post(f"{path}/resolve", json={"refund_paise": 0, "note": "why"}, headers={**admin, **key()}), 409,
+            "disputeResolved")  # fmt: skip
+    assert balance(client, user) == 100000 - 500
+    view = ok(client.get(f"{API}/appointments/{row['id']}", headers=user))
+    assert (view["refunded_paise"], view["dispute"]["status"], view["can_dispute"]) == (1500, "refunded", False)
+    assert "disputeResolved" in codes(client, user)
+    books_agree()
+    assert not {a for a in alerts() if "Mismatch" in a}
+
+
+def test_a_fee_dispute_has_a_window(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    settings(client, admin, late_cancel_fee_bps=4000)
+    row = book(client, user, astro_id)
+    clock.at = naive(SLOT) - timedelta(hours=3)
+    step(client, user, row["id"], "cancel")
+    clock.pass_(40 * 86400)
+    step(client, user, row["id"], "dispute", 409, json={"reason": "too late"})
+
+
+def test_a_prepaid_appointment_ends_at_the_slot_unless_extended(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    appointment_id, session_id = open_at_start(pair, "user", "astrologer", pay="prepay")
+    assert detail(client, user, session_id)["ends_by"] == "2026-12-25T11:00:00Z"
+    extend = f"{API}/sessions/{session_id}/extend"
+    ok(client.post(extend, json={"minutes": 5}, headers=astro), 403)
+    pass_to(clock, 29, ("user", "astrologer"), session_id)
+    assert get_session(session_id).hold_paise == 30 * RATE and get_session(session_id).low_warned
+    headers = {**user, **key()}
+    assert ok(client.post(extend, json={"minutes": 10}, headers=headers))["ends_by"] == "2026-12-25T11:10:00Z"
+    ok(client.post(extend, json={"minutes": 10}, headers=headers))  # the same request again adds nothing
+    pass_to(clock, 39, ("user", "astrologer"), session_id)
+    assert get_session(session_id).state == "active" and get_session(session_id).hold_paise == 40 * RATE
+    pass_to(clock, 41, ("user", "astrologer"), session_id)
+    s = get_session(session_id)
+    assert (s.state, s.cost_paise) == ("ended", 40 * RATE) and s.end_reason in ("slotEnded", "reservedUsed")
+    assert balance(client, user) == 100000 - 40 * RATE and get(appointment_id).status == "completed"
+    refused(client.post(extend, json={"minutes": 5}, headers={**user, **key()}), 409, "extendNotAllowed")
+    books_agree()
+
+
+def test_a_prepaid_appointment_started_early_stops_at_the_reserved_amount(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    appointment_id, session_id = open_at_start(pair, "user", "astrologer", pay="prepay", minutes=-10)
+    pass_to(clock, 19, ("user", "astrologer"), session_id)
+    refused(client.post(f"{API}/sessions/{session_id}/extend", json={"minutes": 60}, headers={**user, **key()}),
+            409, "walletBalanceLow") if balance(client, user) < 60 * RATE else None  # fmt: skip
+    pass_to(clock, 25, ("user", "astrologer"), session_id)
+    s = get_session(session_id)
+    assert (s.state, s.cost_paise, s.end_reason) == ("ended", 30 * RATE, "reservedUsed")
+    books_agree()
+
+
+def test_an_extension_needs_the_money(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    appointment_id, session_id = open_at_start(pair, pay="prepay")
+    with db.session() as s:
+        s.get(c.ConsultSession, session_id).rate_paise = 10_000_000
+        s.commit()
+    refused(client.post(f"{API}/sessions/{session_id}/extend", json={"minutes": 5}, headers={**user, **key()}),
+            409, "walletBalanceLow")  # fmt: skip
+
+
+def test_a_raised_minimum_does_not_stop_a_booked_start(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    row = book(client, user, astro_id)
+    ok(client.put(f"{API}/admin/consult/settings", json={"key": "min_minutes", "value": 15}, headers=admin))
+    with db.session() as s:
+        ledger.spend(s, uid(client, user), 95000, "realtime_session", "web", txn_id=new_id(), other="revenue",
+                     kind="spend")  # fmt: skip
+        s.commit()
+    clock.at = naive(SLOT)
+    step(client, user, row["id"], "join")
+    session_id = step(client, astro, row["id"], "start")["session_id"]
+    assert get_session(session_id).hold_paise == 5 * RATE
+
+
+def test_one_appointment_that_fails_does_not_hold_back_the_others(pair, monkeypatch, caplog):
+    client, user, astro, astro_id, clock, admin = pair
+    first, second = book(client, user, astro_id), book(client, user, astro_id, start=LATER)
+    real = appointments._missed
+
+    def one_fails(session, row, at):
+        if row.id == first["id"]:
+            row.status = "half"
+            raise RuntimeError("secret")
+        real(session, row, at)
+
+    monkeypatch.setattr(appointments, "_missed", one_fails)
+    clock.at = naive(LATER) + timedelta(minutes=11)
+    run_due()
+    assert (get(first["id"]).status, get(second["id"]).status) == ("booked", "missed")
+    assert "could not be processed" in caplog.text and "secret" not in caplog.text
+
+
+def test_a_failing_worker_step_leaves_the_others_running(client, monkeypatch, caplog):
+    done = []
+
+    def broken(_):
+        raise RuntimeError("secret")
+
+    class Once:
+        def is_set(self):
+            return bool(done)
+
+        def wait(self, _):
+            done.append("waited")
+
+    monkeypatch.setattr(billing, "run_due", broken)
+    monkeypatch.setattr(appointments, "run_due", lambda s: done.append("appointments"))
+    worker.run_forever(Once())
+    assert done[0] == "appointments" and "worker step _bill failed" in caplog.text and "secret" not in caplog.text
+
+
+def test_the_client_is_locked_before_the_calendar_is_checked(pair, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    seen = []
+    real = appointments._taken
+    monkeypatch.setattr(appointments, "_taken", lambda *a: seen.append("check") or real(*a))
+    from sqlalchemy.orm import Session
+
+    get_ = Session.get
+
+    def spy(self, entity, ident, **kwargs):
+        if kwargs.get("with_for_update"):
+            seen.append(entity.__name__)
+        return get_(self, entity, ident, **kwargs)
+
+    monkeypatch.setattr(Session, "get", spy)
+    book(client, user, astro_id)
+    assert seen[:3] == ["User", "Astrologer", "check"]
+
+
+def test_a_prepaid_appointment_started_late_warns_of_the_slot_end(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    appointment_id, session_id = open_at_start(pair, "user", "astrologer", pay="prepay", minutes=5)
+    pass_to(clock, 29, ("user", "astrologer"), session_id)
+    assert get_session(session_id).state == "active" and get_session(session_id).low_warned
+    pass_to(clock, 31, ("user", "astrologer"), session_id)
+    s = get_session(session_id)
+    assert (s.state, s.end_reason, s.cost_paise) == ("ended", "slotEnded", 25 * RATE)
+    books_agree()
+
+
+def test_the_worker_goes_on_after_a_job_and_after_a_broken_round(client, monkeypatch, caplog):
+    rounds = []
+
+    class Twice:
+        def is_set(self):
+            return len(rounds) >= 2
+
+        def wait(self, _):
+            rounds.append("waited")
+
+    did = iter([True, False, False])
+    monkeypatch.setattr(worker.alerts, "run_one", lambda s: next(did, False))
+    real = worker.db.session
+    calls_made = []
+
+    def sometimes():
+        calls_made.append(1)
+        if len(calls_made) == 3:
+            raise RuntimeError("no database")
+        return real()
+
+    monkeypatch.setattr(worker.db, "session", sometimes)
+    worker.run_forever(Twice())
+    assert len(calls_made) >= 3 and "worker loop error" in caplog.text
+
+
+def test_nothing_starts_or_is_billed_past_the_end_of_a_prepaid_slot(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    appointment_id, session_id = open_at_start(pair, "user", pay="prepay")
+    clock.at = naive(SLOT) + timedelta(minutes=31)
+    with db.session() as s:  # the clock has not looked yet: the other side arrives after the slot
+        row = billing.locked(s, session_id)
+        row.heartbeat_at = row.user_seen_at = clock.at
+        s.commit()
+    presence(session_id, "astrologer")
+    assert get_session(session_id).state == "accepted"
+    due_sessions()
+    s = get_session(session_id)
+    assert (s.state, s.cost_paise) == ("ended", 0)
+    books_agree()

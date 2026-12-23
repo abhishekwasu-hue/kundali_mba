@@ -361,6 +361,10 @@ def transcript(dispute_id: str, db: DB, staff: Support):
     s = db.get(ConsultSession, row.session_id)
     money_billing.audit(db, staff.id, "transcript_read", row.id)
     db.commit()
+    if s is None:  # a fee on an appointment: there was no session to read
+        a = db.get(Appointment, row.session_id)
+        return {"session_id": a.id, "billed_seconds": 0, "cost_paise": a.fee_paise, "items": [],
+                "appointment": appointments.view(db, a, "user")}  # fmt: skip
     return {"session_id": s.id, "billed_seconds": s.billed_seconds, "cost_paise": s.cost_paise,
             "items": chat.history(db, s.id, 0, 5000)}  # fmt: skip
 
@@ -374,8 +378,12 @@ def resolve(dispute_id: str, db: DB, staff: Support, body: ResolveIn, key: Key =
     def work() -> dict:
         row = _dispute(db, dispute_id)
         s = billing.locked(db, row.session_id)
+        a = None if s else appointments.locked(db, row.session_id)
         row = db.get(Dispute, dispute_id, with_for_update=True, populate_existing=True)
-        earnings.resolve_dispute(db, s, row, body.refund_paise, staff.id, billing.clock())
+        if s:
+            earnings.resolve_dispute(db, s, row, body.refund_paise, staff.id, billing.clock())
+        else:
+            earnings.resolve_fee_dispute(db, a, row, body.refund_paise, staff.id, billing.clock())
         money_billing.audit(db, staff.id, "dispute_note", row.id, after={"note": body.note})
         return {"status": row.status, "refund_paise": row.refund_paise}
 

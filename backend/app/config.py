@@ -86,7 +86,7 @@ class Settings(BaseSettings):
     livekit_api_secret: str = ""
     turn_host: str = ""  # coturn's public name; empty = no TURN server is offered
     turn_secret: str = ""  # coturn static-auth-secret
-    turn_ttl_seconds: int = 14400
+    turn_ttl_seconds: int = 600
     quote_minutes: int = 15
     tax_rate_bps: int = 1800  # 18%
     tax_inclusive: bool = True  # catalogue prices already contain the tax

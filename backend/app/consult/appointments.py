@@ -1,16 +1,17 @@
 """Booked appointments (docs/modules/E_consultations.md): slots, hold or prepay, reminders, reschedule, cancel,
-no-show. Times are stored in UTC; an astrologer's hours are IST.
+no-show, fee disputes. Times are stored in UTC; an astrologer's hours are IST.
 
 booked -> started -> completed; booked -> cancelled | no_show_user | no_show_astrologer | missed.
 The reserved money sits in `session_hold` under the appointment's id. Starting the appointment gives it back to the
 wallet and, in the same transaction, holds it for the session, which then bills as any other (billing.py). Locks:
 appointment -> astrologer -> wallet. Cancelling and reading are never switched off by a flag."""
 
+import logging
 from datetime import datetime, timedelta
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query
-from pydantic import AwareDatetime, BaseModel
+from pydantic import AwareDatetime, BaseModel, Field
 from sqlalchemy import or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
@@ -20,13 +21,16 @@ from backend.app.consult.common import Id, adult, blocked_between, iso, my_astro
 from backend.app.consult.config import consult
 from backend.app.consult.models import (
     BUSY_SLOT,
+    OPEN_STATES,
     Appointment,
     Astrologer,
     AstrologerRate,
     AstrologerStrike,
     AvailabilitySlot,
     ConsultSession,
+    Dispute,
     SessionConsent,
+    SessionEvent,
 )
 from backend.app.db import Profile, User
 from backend.app.deps import DB, Me, write_limit
@@ -37,8 +41,11 @@ from backend.app.notify import notify
 from backend.app.security import new_id
 from backend.realtime.bus import publish_events
 
+log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1", tags=["E"])
 IST = timedelta(hours=5, minutes=30)
+# whoever arrives later than this before the no-show deadline leaves too little time to start: nobody is blamed
+START_MARGIN = timedelta(minutes=2)
 Type = Literal["chat", "voice", "video"]
 
 
@@ -82,7 +89,9 @@ def amount_of(db: Session, rate: int, pay: str) -> int:
 
 
 def _bookable(db: Session, me: User, astrologer_id: str, session_type: str) -> tuple[Astrologer, int]:
-    """The astrologer, locked so that two bookings of one calendar are one after the other, and their rate."""
+    """The astrologer and their rate. The client's row and then the astrologer's are locked, so that the bookings of
+    one person, and of one calendar, are made one after the other."""
+    db.get(User, me.id, with_for_update={"key_share": True})
     a = db.get(Astrologer, astrologer_id, with_for_update=True, populate_existing=True)
     rate = db.get(AstrologerRate, (astrologer_id, session_type))
     if a is None or rate is None or a.status != "approved" or a.user_id == me.id \
@@ -107,7 +116,10 @@ def book(db: Session, me: User, astrologer_id: str, session_type: str, start: da
     if pay not in settings(db)["payment_modes"]:
         raise HTTPException(422, "payModeNotAllowed")
     end = _free_slot(db, a, me.id, start, at)
-    row = Appointment(id=new_id(), user_id=me.id, astrologer_id=a.id, type=session_type, platform=platform,
+    cfg = settings(db)
+    row = Appointment(late_fee_bps=cfg["late_cancel_fee_bps"], no_show_fee_bps=cfg["user_no_show_fee_bps"],
+                      free_cancel_hours=cfg["free_cancel_hours"], no_show_minutes=cfg["no_show_minutes"],
+                      id=new_id(), user_id=me.id, astrologer_id=a.id, type=session_type, platform=platform,
                       start_at=start, end_at=end, pay=pay, rate_paise=rate, profile_id=profile_id,
                       held_paise=amount_of(db, rate, pay), created_at=at)  # fmt: skip
     db.add(row)
@@ -135,45 +147,152 @@ def locked(db: Session, appointment_id: str) -> Appointment | None:
     return db.scalars(query.execution_options(populate_existing=True)).first()
 
 
+def _fee(db: Session, row: Appointment, fee: int, at: datetime) -> None:
+    """Record a fee that is held under the appointment's id."""
+    earnings.earn(db, db.get(Astrologer, row.astrologer_id), row.id, fee, at)
+    row.fee_paise, row.fee_at = fee, at
+
+
+def _strike(db: Session, row: Appointment) -> None:
+    if settings(db)["astrologer_no_show_strike"]:
+        a = db.get(Astrologer, row.astrologer_id)
+        db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, flag_id=row.id))
+
+
 def _close(db: Session, row: Appointment, status: str, fee_bps: int, at: datetime) -> None:
     """End a booked appointment: the fee (if any) is earned, the rest goes back to the wallet. `row` is locked."""
     fee = row.held_paise * fee_bps // 10000
     ledger.lock_wallet(db, row.user_id)
     if fee:
-        earnings.earn(db, db.get(Astrologer, row.astrologer_id), row.id, fee, at)
+        _fee(db, row, fee, at)
     if row.held_paise > fee:
         billing.release(db, row.user_id, row.id, row.held_paise - fee)
-    row.status, row.fee_paise, row.held_paise = status, fee, 0
+    row.status, row.held_paise = status, 0
+    if status == "no_show_astrologer":
+        _strike(db, row)
     db.flush()
 
 
-def late(db: Session, row: Appointment, at: datetime) -> bool:
-    return row.late_locked or row.start_at - at < timedelta(hours=settings(db)["free_cancel_hours"])
+def late(row: Appointment, at: datetime) -> bool:
+    return row.late_locked or row.start_at - at < timedelta(hours=row.free_cancel_hours)
 
 
 def cancel(db: Session, row: Appointment, by: str, at: datetime) -> Appointment:
-    """By the user (the late fee applies at short notice, and not after the start time), by the astrologer or the
-    platform (everything goes back). Repeating it changes nothing."""
+    """By the user (the late fee applies at short notice; not after the start time), by the astrologer (after the
+    start time it is their no-show) or by the platform. Everything but a late fee goes back. Repeating it changes
+    nothing."""
     if row.status == "cancelled":
         return row
     if row.status != "booked" or (by == "user" and at >= row.start_at):
         raise HTTPException(409, "appointmentClosed")
-    bps = settings(db)["late_cancel_fee_bps"] if by == "user" and late(db, row, at) else 0
-    _close(db, row, "cancelled", bps, at)
+    status, bps = "cancelled", 0
+    if by == "user" and late(row, at):
+        bps = row.late_fee_bps
+    elif by == "astrologer" and at >= row.start_at:
+        status = "no_show_astrologer"
+    _close(db, row, status, bps, at)
     _tell(db, row, "appointmentCancelled")
     return row
 
 
+def _outcome(db: Session, row: Appointment) -> tuple[str, int]:
+    """Who is to blame for a booked appointment that was not started in time, and the client's fee share."""
+    deadline = row.start_at + timedelta(minutes=row.no_show_minutes)
+    user, astrologer = row.user_joined_at, row.astrologer_joined_at
+    if not enabled(db, "appointments") or not enabled(db, f"consult_{row.type}"):
+        return "missed", 0
+    if row.start_failed in ("outage", "clientBusy"):
+        return "missed", 0
+    if row.start_failed == "astrologerBusy":
+        return "no_show_astrologer", 0
+    if user and astrologer:
+        return ("missed", 0) if user > deadline - START_MARGIN else ("no_show_astrologer", 0)
+    if user:
+        return "no_show_astrologer", 0
+    if astrologer and astrologer <= deadline - START_MARGIN:
+        return "no_show_user", row.no_show_fee_bps
+    return "missed", 0
+
+
+def _blocked_after_start(db: Session, row: Appointment, at: datetime) -> None:
+    """The client blocks at or after the start time: at least the late fee, the no-show fee if that is what it was."""
+    status, bps = _outcome(db, row)
+    if at <= row.start_at + timedelta(minutes=row.no_show_minutes):
+        here = row.astrologer_joined_at and not row.user_joined_at
+        status, bps = "cancelled", max(row.late_fee_bps, row.no_show_fee_bps if here else 0)
+    elif status != "no_show_astrologer":
+        bps = max(bps, row.late_fee_bps)
+    _close(db, row, status, bps, at)
+    _tell(db, row, "appointmentCancelled")
+
+
 def cancel_between(db: Session, at: datetime, blocker: str, *where) -> None:
-    """A block or a suspension: every booked appointment matching `where` is cancelled. The fee applies only when
-    the client did the blocking (`blocker` is their id); otherwise everything goes back."""
+    """A block or a suspension: every booked appointment matching `where` is cancelled. `blocker` is the account
+    that did the blocking, or empty for the platform (everything goes back)."""
     ids = db.scalars(select(Appointment.id).where(Appointment.status == "booked", *where)).all()
     for appointment_id in ids:
         row = locked(db, appointment_id)
         if row.status != "booked":
             continue
-        by = "user" if row.user_id == blocker and at < row.start_at else "system"
-        cancel(db, row, by, at)
+        if row.user_id == blocker:
+            if at >= row.start_at:
+                _blocked_after_start(db, row, at)
+            else:
+                cancel(db, row, "user", at)
+        else:
+            theirs = db.get(Astrologer, row.astrologer_id).user_id == blocker
+            cancel(db, row, "astrologer" if theirs else "system", at)
+
+
+def _ended_without_talk(db: Session, row: Appointment, s: ConsultSession, by: str | None,
+                        at: datetime) -> tuple[str, int]:  # fmt: skip
+    """A started appointment in which nothing was billed: decided by who was really there."""
+    user, astrologer = s.user_seen_at is not None, s.astrologer_seen_at is not None
+    down = db.scalar(select(SessionEvent.id).where(SessionEvent.session_id == s.id,
+                                                   SessionEvent.kind == "provider_down").limit(1))  # fmt: skip
+    deadline = row.start_at + timedelta(minutes=row.no_show_minutes)
+    absent_client = astrologer and not user
+    if s.end_reason == "suspended":
+        return "cancelled", 0
+    if s.end_reason == "blocked" and by == "user":
+        return "cancelled", max(row.late_fee_bps, row.no_show_fee_bps if absent_client else 0)
+    if down or s.end_reason == "recovered":
+        return "missed", 0
+    if absent_client and at >= deadline:
+        return "no_show_user", row.no_show_fee_bps
+    if s.end_reason in ("astrologerEnded", "blocked"):
+        return ("no_show_astrologer" if at >= row.start_at else "cancelled"), 0
+    if user and not astrologer and (s.end_reason != "userEnded" or at >= deadline):
+        return "no_show_astrologer", 0
+    return "missed", 0
+
+
+def session_ended(db: Session, s: ConsultSession, by: str | None, at: datetime) -> None:
+    """The hook of billing.end: settle the appointment a session came from, in the same transaction. The reserved
+    money is back in the wallet by now, so a fee is taken from it at once."""
+    query = select(Appointment).where(Appointment.session_id == s.id, Appointment.status == "started")
+    row = db.scalars(query.with_for_update().execution_options(populate_existing=True)).first()
+    if row is None:
+        return
+    if s.billed_seconds:
+        row.status = "completed"
+        return
+    status, bps = _ended_without_talk(db, row, s, by, at)
+    ledger.lock_wallet(db, row.user_id)
+    # nothing was billed, so the session's hold is still just what the appointment had reserved
+    fee = min(s.hold_paise * bps // 10000, billing.balance(db, row.user_id))
+    if fee:
+        ledger.spend(db, row.user_id, fee, "realtime_session", row.platform, txn_id=row.id, other="session_hold",
+                     kind="hold")  # fmt: skip
+        _fee(db, row, fee, at)
+    row.status = status
+    if status == "no_show_astrologer":
+        _strike(db, row)
+    db.flush()
+    _tell(db, row, "appointmentNoShow")
+
+
+billing.ON_END.append(session_ended)
 
 
 def reschedule(db: Session, me: User, row: Appointment, start: datetime, at: datetime) -> Appointment:
@@ -185,7 +304,7 @@ def reschedule(db: Session, me: User, row: Appointment, start: datetime, at: dat
     if start == row.start_at:
         return row
     a, _ = _bookable(db, me, row.astrologer_id, row.type)
-    was_late = late(db, row, at)
+    was_late = late(row, at)
     row.status = "moving"  # never committed: out of the way of its own overlap check
     db.flush()
     end = _free_slot(db, a, me.id, start, at)
@@ -201,9 +320,8 @@ def reschedule(db: Session, me: User, row: Appointment, start: datetime, at: dat
 
 
 def _window(db: Session, row: Appointment, at: datetime) -> bool:
-    cfg = settings(db)
-    return (row.start_at - timedelta(minutes=cfg["early_join_minutes"]) <= at
-            <= row.start_at + timedelta(minutes=cfg["no_show_minutes"]))  # fmt: skip
+    return (row.start_at - timedelta(minutes=settings(db)["early_join_minutes"]) <= at
+            <= row.start_at + timedelta(minutes=row.no_show_minutes))  # fmt: skip
 
 
 def join(db: Session, row: Appointment, side: str, at: datetime) -> None:
@@ -235,69 +353,89 @@ def start(db: Session, row: Appointment, at: datetime) -> ConsultSession:
     billing.release(db, row.user_id, row.id, reserved)
     s = ConsultSession(id=new_id(), user_id=row.user_id, astrologer_id=a.id, type=row.type, platform=row.platform,
                        rate_paise=row.rate_paise)  # fmt: skip
+    if row.pay == "prepay":  # no further than what was paid for, unless the client extends it in the app
+        s.cap_paise, s.end_by = reserved, row.end_at
     try:
-        billing.request(db, s, at)
+        billing.request(db, s, at, hold=reserved)
     except IntegrityError as error:
         raise HTTPException(409, "sessionBusy") from error
     profile = db.get(Profile, row.profile_id) if row.profile_id else None
     if profile and profile.user_id == row.user_id:
         db.add(SessionConsent(session_id=s.id, user_id=row.user_id, profile_id=profile.id))
-    billing.accept(db, s, at)
-    # what was reserved stays reserved for this session
-    billing._extend(db, s, billing.cover_ms(s.rate_paise, s.billing_unit, reserved))
+    s.wait_until = row.start_at + timedelta(minutes=row.no_show_minutes)
+    billing.accept(db, s, at, hold=reserved)
     row.status, row.session_id, row.held_paise = "started", s.id, 0
     row.astrologer_joined_at = row.astrologer_joined_at or at
     db.flush()
     return s
 
 
+def start_failed(db: Session, appointment_id: str, code: str, at: datetime) -> None:
+    """A start the astrologer tried and that did not work: they were there, and what stood in the way is kept for
+    the no-show rules. Commits nothing."""
+    row = locked(db, appointment_id)
+    if row.status != "booked" or not _window(db, row, at):
+        return
+    row.astrologer_joined_at = row.astrologer_joined_at or at
+    if code == "callsUnavailable":
+        row.start_failed = "outage"
+    elif code == "walletBalanceLow":
+        row.start_failed = "clientBusy"
+    elif code == "sessionBusy":
+        mine = select(ConsultSession.id).where(ConsultSession.user_id == row.user_id,
+                                               ConsultSession.state.in_(OPEN_STATES))  # fmt: skip
+        row.start_failed = "clientBusy" if db.scalar(mine.limit(1)) else "astrologerBusy"
+    db.flush()
+
+
 def _missed(db: Session, row: Appointment, at: datetime) -> None:
-    """Nobody started it in time. The client pays the no-show fee only if the astrologer was here and they were not."""
-    cfg = settings(db)
-    if not enabled(db, "appointments") or not enabled(db, f"consult_{row.type}"):
-        status, bps = "missed", 0
-    elif row.user_joined_at:
-        status, bps = "no_show_astrologer", 0
-    elif row.astrologer_joined_at:
-        status, bps = "no_show_user", cfg["user_no_show_fee_bps"]
-    else:
-        status, bps = "missed", 0
+    status, bps = _outcome(db, row)
     _close(db, row, status, bps, at)
-    if status == "no_show_astrologer" and cfg["astrologer_no_show_strike"]:
-        a = db.get(Astrologer, row.astrologer_id)
-        db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, flag_id=row.id))
     _tell(db, row, "appointmentNoShow")
 
 
 def run_due(db: Session, at: datetime | None = None) -> None:
-    """Reminders, no-shows and finished sessions; one commit per appointment."""
+    """Reminders, no-shows and finished sessions; one commit per appointment, and one that fails does not hold back
+    the others."""
     at = at or billing.clock()
-    cfg = settings(db)
-    offsets = cfg["reminder_minutes"]
+    offsets = settings(db)["reminder_minutes"]
     horizon = at + timedelta(minutes=max(offsets, default=0))
-    grace = timedelta(minutes=cfg["no_show_minutes"])
-    query = select(Appointment.id, Appointment.start_at, Appointment.reminders, Appointment.status).where(
-        Appointment.status.in_(BUSY_SLOT), Appointment.start_at <= horizon)  # fmt: skip
+    query = select(Appointment.id, Appointment.start_at, Appointment.reminders, Appointment.status,
+                   Appointment.no_show_minutes).where(
+        Appointment.status == "booked", Appointment.start_at <= horizon)  # fmt: skip
     rows = db.execute(query).all()
     db.commit()
-    for appointment_id, start_at, sent, status in rows:
+    for appointment_id, start_at, sent, _, grace in rows:
         due = sum(1 << i for i, m in enumerate(offsets) if at >= start_at - timedelta(minutes=m))
-        if status == "booked" and not (due & ~sent or at > start_at + grace):
+        if not (due & ~sent or at > start_at + timedelta(minutes=grace)):
             continue
-        row = locked(db, appointment_id)
-        if row.status == "started":
-            if db.get(ConsultSession, row.session_id).state in billing.FINISHED:
-                row.status = "completed"
-        elif row.status == "booked":
-            if at > row.start_at + grace:
-                _missed(db, row, at)
-            elif due & ~row.reminders and at < row.start_at:
-                row.reminders |= due
-                _tell(db, row, "appointmentReminder")
-        db.commit()
+        try:
+            row = locked(db, appointment_id)
+            if row.status == "booked":
+                if at > row.start_at + timedelta(minutes=row.no_show_minutes):
+                    _missed(db, row, at)
+                elif due & ~row.reminders and at < row.start_at:
+                    row.reminders |= due
+                    _tell(db, row, "appointmentReminder")
+            db.commit()
+        except Exception as error:
+            db.rollback()
+            billing.take_events(db)
+            log.error("an appointment could not be processed: %s", type(error).__name__)
 
 
 # -- routes ---------------------------------------------------------------------------------------------------
+
+
+def _dispute_view(db: Session, row: Appointment) -> dict | None:
+    d = db.scalar(select(Dispute).where(Dispute.session_id == row.id))
+    return {"status": d.status, "refund_paise": d.refund_paise} if d else None
+
+
+def _can_dispute(db: Session, row: Appointment, side: str) -> bool:
+    window = timedelta(days=consult(db)["dispute_window_days"])
+    return bool(side == "user" and row.fee_paise and billing.clock() - row.fee_at <= window
+                and _dispute_view(db, row) is None)  # fmt: skip
 
 
 def view(db: Session, row: Appointment, side: str) -> dict:
@@ -306,10 +444,11 @@ def view(db: Session, row: Appointment, side: str) -> dict:
         "id": row.id, "as": side, "astrologer_id": a.id, "astrologer_name": a.display_name, "type": row.type,
         "start_at": iso(row.start_at), "end_at": iso(row.end_at), "status": row.status, "pay": row.pay,
         "rate_paise": row.rate_paise, "held_paise": row.held_paise, "fee_paise": row.fee_paise,
+        "dispute": _dispute_view(db, row), "can_dispute": _can_dispute(db, row, side),
         "session_id": row.session_id, "user_joined": row.user_joined_at is not None,
         "astrologer_joined": row.astrologer_joined_at is not None, "reschedules": row.reschedules,
-        "late_cancel_fee_paise": row.held_paise * settings(db)["late_cancel_fee_bps"] // 10000
-        if row.status == "booked" and late(db, row, billing.clock()) else 0,
+        "late_cancel_fee_paise": row.held_paise * row.late_fee_bps // 10000
+        if row.status == "booked" and late(row, billing.clock()) else 0, "refunded_paise": row.refunded_paise,
     }  # fmt: skip
 
 
@@ -436,13 +575,36 @@ def post_join(appointment_id: str, db: DB, me: Me):
     return view(db, row, side)
 
 
+class ReasonIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=500)
+
+
+@router.post("/appointments/{appointment_id}/dispute", status_code=201, dependencies=[write_limit])
+def post_dispute(appointment_id: str, db: DB, me: Me, body: ReasonIn):
+    """Never switched off by a flag."""
+    row, side = _mine(db, appointment_id, adult(me))
+    if side != "user":
+        raise HTTPException(403, "forbidden")
+    found = earnings.open_fee_dispute(db, row, body.reason, billing.clock())
+    db.commit()
+    return {"id": found.id, "status": found.status}
+
+
 @router.post("/appointments/{appointment_id}/start", dependencies=[feature("appointments"), write_limit])
 def post_start(appointment_id: str, db: DB, me: Me):
     row, side = _mine(db, appointment_id, adult(me))
     if side != "astrologer":
         raise HTTPException(403, "forbidden")
-    calls.require_type(db, row.type)
-    start(db, row, billing.clock())
+    try:
+        calls.require_type(db, row.type)
+        start(db, row, billing.clock())
+    except HTTPException as error:
+        db.rollback()
+        billing.take_events(db)
+        if error.detail in ("callsUnavailable", "sessionBusy", "walletBalanceLow", "userNotHere"):
+            start_failed(db, appointment_id, error.detail, billing.clock())
+            db.commit()
+        raise
     db.commit()
     publish_events(billing.take_events(db))
     return view(db, row, side)

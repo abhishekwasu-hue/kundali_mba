@@ -110,6 +110,13 @@ class ConsultSession(Base):
     last_seq: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
     # a call room of this session exists at the provider and must be deleted when the session is over
     room_open: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    # the provider's id of each side's current connection: a departure of an older one says nothing
+    user_sid: Mapped[str] = mapped_column(String(64), default="", server_default="")
+    astrologer_sid: Mapped[str] = mapped_column(String(64), default="", server_default="")
+    # a prepaid appointment: the most it may hold and when it stops, until the client extends it (0 / null: no limit)
+    cap_paise: Mapped[int] = _money()
+    end_by: Mapped[datetime | None] = mapped_column(DateTime)
+    wait_until: Mapped[datetime | None] = mapped_column(DateTime)  # an appointment: nobody is given up on before this
     questions_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
     created_at: Mapped[datetime] = _when()
 
@@ -292,6 +299,14 @@ class Appointment(Base):
     held_paise: Mapped[int] = _money()
     fee_paise: Mapped[int] = _money()
     status: Mapped[str] = mapped_column(String(20), default="booked", index=True, info=PERSONAL)
+    # the rules as they were shown when booking: a later change of the settings does not touch this appointment
+    late_fee_bps: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    no_show_fee_bps: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    free_cancel_hours: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    no_show_minutes: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    start_failed: Mapped[str] = mapped_column(String(16), default="", server_default="")  # why a start did not work
+    fee_at: Mapped[datetime | None] = mapped_column(DateTime)
+    refunded_paise: Mapped[int] = _money()
     session_id: Mapped[str | None] = mapped_column(String(32), index=True)
     profile_id: Mapped[str | None] = mapped_column(String(32), info=PERSONAL)
     user_joined_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)

@@ -31,7 +31,7 @@ from backend.tests.test_consult import (  # noqa: F401 - fixtures
     request,
     types,
 )
-from backend.tests.test_money import admin, books_agree, client, recharge, user  # noqa: F401 - fixtures
+from backend.tests.test_money import admin, books_agree, client, recharge, sign_in, user  # noqa: F401 - fixtures
 
 RATE = 1000
 _ids = iter(range(1, 10_000))
@@ -347,7 +347,7 @@ def test_livekit_requests_and_configuration(monkeypatch):
     config.get_settings.cache_clear()
     provider = providers.get_calls()
     provider.create_room("r1")
-    assert provider.participants("r1") == {"user"}
+    assert provider.participants("r1") == {"user": ""}
     provider.close_room("r1")
     provider.close_room("Gone")
     with pytest.raises(urllib.error.HTTPError):
@@ -377,3 +377,66 @@ def test_jwt_rejects_other_algorithms_and_old_tokens():
         providers.read_jwt(providers.sign_jwt({"exp": 1}, "k"), "k")
     with pytest.raises(ValueError, match="signature"):
         providers.read_jwt(providers.sign_jwt({"exp": 9e9}, "other"), "k")
+
+
+# -- review fixes ----------------------------------------------------------------------------------------------
+
+
+def test_a_late_departure_of_a_replaced_connection_is_ignored(pair):
+    client, user, astro, astro_id, clock, fake = pair
+    session_id = call(client, user, astro, astro_id)
+    for side in ("user", "astrologer"):
+        hook(client, fake, session_id, side, participant={"identity": side, "sid": "PA_1"})
+    hook(client, fake, session_id, "user", participant={"identity": "user", "sid": "PA_2"})  # reconnected
+    hook(client, fake, session_id, "user", "participant_left", participant={"identity": "user", "sid": "PA_1"})
+    assert get_session(session_id).state == "active" and get_session(session_id).user_present
+    hook(client, fake, session_id, "user", "participant_left", participant={"identity": "user", "sid": "PA_2"})
+    assert get_session(session_id).state == "paused"
+    # the poll records the connection it saw
+    fake.rooms[session_id].add("user")
+    fake.sids[(session_id, "user")] = "PA_3"
+    beat(5, clock)
+    assert get_session(session_id).user_sid == "PA_3"
+
+
+def test_rooms_are_deleted_first_and_the_provider_is_asked_without_a_lock(pair, monkeypatch, admin):
+    client, user, astro, astro_id, clock, fake = pair
+    over = call(client, user, astro, astro_id)
+    act(client, user, over, "end")
+    second = sign_in(client, monkeypatch, "second@example.com")
+    recharge(client, second, 50000)
+    other, other_id = onboard(client, monkeypatch, admin, address="astro2@example.com")
+    ok(client.put(f"{API}/astrologer/rates", json={"voice": RATE}, headers=other))
+    running = call(client, second, other, other_id)
+    order = []
+    real_close, real_list = fake.close_room, fake.participants
+    monkeypatch.setattr(fake, "close_room", lambda room: order.append("delete") or real_close(room))
+    monkeypatch.setattr(fake, "participants", lambda room: order.append("list") or real_list(room))
+    beat(5, clock)
+    assert order == ["delete", "list"] and running in fake.rooms
+
+    def broken(*_):
+        raise RuntimeError("secret")
+
+    monkeypatch.setattr(billing, "presence", broken)
+    fake.rooms[running].add("user")
+    beat(5, clock)  # one call that cannot be recorded does not raise
+    assert get_session(running).state == "accepted"
+
+
+def test_a_room_made_for_a_session_that_just_ended_is_not_handed_out(pair, monkeypatch):
+    client, user, astro, astro_id, clock, fake = pair
+    session_id = request(client, user, astro_id, type="voice")["id"]
+    act(client, astro, session_id, "accept")
+    real = fake.create_room
+
+    def ended_meanwhile(room):
+        real(room)
+        act(client, astro, room, "end")
+
+    monkeypatch.setattr(fake, "create_room", ended_meanwhile)
+    refused(token(client, user, session_id, expect=409), 409, "sessionNotActive")
+    with db.session() as s:
+        assert s.get(billing.ConsultSession, session_id).room_open
+    beat(5, clock)
+    assert session_id in fake.closed

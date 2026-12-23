@@ -7,7 +7,9 @@ is billed. A session that is over has its room deleted, so nobody keeps talking 
 
 import asyncio
 import logging
+from concurrent.futures import ThreadPoolExecutor
 from datetime import UTC, datetime
+from functools import partial
 
 from fastapi import APIRouter, HTTPException, Request
 from pydantic import BaseModel
@@ -31,6 +33,7 @@ log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1", tags=["E"])
 CALL_TYPES = ("voice", "video")
 JOINABLE = ("accepted", "active", "paused")
+POOL = 8
 _polled: dict[str, datetime] = {}  # session -> when its room was last asked
 
 
@@ -52,6 +55,13 @@ def _consent(db: Session, s: ConsultSession, side: str, agreed: bool) -> None:
     db.add(SessionEvent(session_id=s.id, kind=kind, at=billing.clock()))
 
 
+def _down(db: Session, session_id: str) -> None:
+    """Noted once per session: nobody is blamed for not being seen while the provider did not answer."""
+    query = select(SessionEvent.id).where(SessionEvent.session_id == session_id, SessionEvent.kind == "provider_down")
+    if db.scalar(query.limit(1)) is None:
+        db.add(SessionEvent(session_id=session_id, kind="provider_down", at=billing.clock()))
+
+
 class TokenIn(BaseModel):
     recording_consent: bool = False
 
@@ -69,12 +79,19 @@ def rtc_token(session_id: str, db: DB, me: Me, body: TokenIn):
     if recording:
         _consent(db, s, side, body.recording_consent)
     provider = providers.get_calls()
-    try:
-        provider.create_room(s.id)
-    except OSError as error:
-        raise HTTPException(503, "callsUnavailable") from error
     s.room_open = True
+    db.commit()  # the row is free before the provider is asked
+    try:
+        provider.create_room(session_id)
+    except OSError as error:
+        _down(db, session_id)
+        db.commit()
+        raise HTTPException(503, "callsUnavailable") from error
+    s = billing.locked(db, session_id)
+    s.room_open = True  # again: a sweep may have deleted an earlier room meanwhile
     db.commit()
+    if s.state not in JOINABLE:  # it ended while the room was made: the sweep deletes it
+        raise HTTPException(409, "sessionNotActive")
     return {"url": provider.url, "room": s.id, "identity": side, "token": provider.token(s.id, side, s.type == "video"),
             "video": s.type == "video", "recording": recording,
             "ice_servers": providers.ice_servers(f"{s.id}-{side}")}  # fmt: skip
@@ -94,11 +111,17 @@ def apply(db: Session, event: dict) -> None:
     kind = event.get("event")
     if kind not in ("participant_joined", "participant_left"):
         return
-    side = (event.get("participant") or {}).get("identity")
+    who = event.get("participant") or {}
+    side, sid = who.get("identity"), str(who.get("sid", ""))[:64]
     s = billing.locked(db, str((event.get("room") or {}).get("name", ""))[:32])
     if s is None or s.type not in CALL_TYPES or side not in billing.SIDES:
         return
     at, joined = billing.clock(), kind == "participant_joined"
+    known = getattr(s, f"{side}_sid")
+    if joined:
+        setattr(s, f"{side}_sid", sid)
+    elif sid and known and sid != known:
+        return  # an older connection of a side that has connected again
     if not joined:
         at = _event_time(event, getattr(s, f"{side}_seen_at"), at)
     billing.presence(db, s, side, joined, at, media=True)
@@ -131,39 +154,56 @@ async def webhook(request: Request):
     return {"ok": True}
 
 
+def _ask(job, session_id: str):
+    """One provider request in a worker thread: (session, answer, error). No database here."""
+    try:
+        return session_id, job(session_id), None
+    except Exception as error:
+        return session_id, None, error
+
+
 def sync(db: Session) -> list:
-    """Ask the provider who is in each open call, and delete the rooms of finished ones. Returns what clients must
-    be told. A provider that does not answer confirms nobody: the sides fall silent and billing stops."""
+    """Delete the rooms of finished sessions first, then ask the provider who is in each open call. The provider is
+    asked from a few threads and never under a row lock. Returns what clients must be told. A provider that does
+    not answer confirms nobody: the sides fall silent and billing stops."""
     query = select(ConsultSession.id, ConsultSession.state).where(
         ConsultSession.type.in_(CALL_TYPES), ConsultSession.room_open,
         or_(ConsultSession.state.in_(JOINABLE), ConsultSession.state.not_in(OPEN_STATES)))  # fmt: skip
     rows = db.execute(query).all()
+    every = consult(db)["call_poll_seconds"]
     db.commit()
     if not rows or not providers.calls_ready():
         return []
     provider, out = providers.get_calls(), []
-    every = consult(db)["call_poll_seconds"]
-    for session_id, state in rows:
-        try:
-            if state not in OPEN_STATES:
-                provider.close_room(session_id)
-                billing.locked(db, session_id).room_open = False
-                db.commit()
-                _polled.pop(session_id, None)
+    at = billing.clock()
+    over = [i for i, state in rows if state not in OPEN_STATES]
+    asked = [i for i, state in rows if state in OPEN_STATES
+             and not (i in _polled and (at - _polled[i]).total_seconds() < every)]  # fmt: skip
+    with ThreadPoolExecutor(max_workers=POOL) as pool:
+        for session_id, _, error in pool.map(partial(_ask, provider.close_room), over):
+            if error:
+                log.error("a call room could not be deleted: %s", type(error).__name__)
                 continue
-            at = billing.clock()
-            if session_id in _polled and (at - _polled[session_id]).total_seconds() < every:
-                continue
+            billing.locked(db, session_id).room_open = False
+            db.commit()
+            _polled.pop(session_id, None)
+        for session_id, inside, error in pool.map(partial(_ask, provider.participants), asked):
             _polled[session_id] = at
-            inside = provider.participants(session_id)
-            for side in billing.SIDES:
-                if side in inside:
-                    s = billing.locked(db, session_id)
-                    billing.presence(db, s, side, True, billing.clock(), media=True)
+            try:
+                if error:
+                    log.error("a call room could not be checked: %s", type(error).__name__)
+                    _down(db, session_id)
                     db.commit()
-                    out += billing.take_events(db)
-        except Exception as error:  # one bad room must not stop the others
-            db.rollback()
-            billing.take_events(db)
-            log.error("a call room could not be checked: %s", type(error).__name__)
+                    continue
+                for side in billing.SIDES:
+                    if side in inside:
+                        s = billing.locked(db, session_id)
+                        setattr(s, f"{side}_sid", inside[side][:64])
+                        billing.presence(db, s, side, True, billing.clock(), media=True)
+                        db.commit()
+                        out += billing.take_events(db)
+            except Exception as failure:  # one bad session must not stop the others
+                db.rollback()
+                billing.take_events(db)
+                log.error("a call could not be recorded: %s", type(failure).__name__)
     return out

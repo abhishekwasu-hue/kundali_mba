@@ -22,7 +22,7 @@ class CallProvider(Protocol):
     def token(self, room: str, identity: str, video: bool) -> str: ...
     def create_room(self, room: str) -> None: ...
     def close_room(self, room: str) -> None: ...
-    def participants(self, room: str) -> set[str]: ...
+    def participants(self, room: str) -> dict[str, str]: ...
     def event(self, body: bytes, authorization: str) -> dict: ...
 
 
@@ -86,11 +86,13 @@ class LiveKit:
             if error.code != 404:  # already gone
                 raise
 
-    def participants(self, room: str) -> set[str]:
+    def participants(self, room: str) -> dict[str, str]:
+        """Who is in: identity -> the id of that connection."""
         found = self._call("ListParticipants", {"room": room}, {"roomAdmin": True, "room": room})
         # Only someone who is in: JOINING is the default value and may be left out of the JSON, and a participant
         # that has left can linger as DISCONNECTED. Counting too little is safe, counting too much is a charge.
-        return {p["identity"] for p in found.get("participants", []) if p.get("state") in ("JOINED", "ACTIVE", 1, 2)}
+        return {p["identity"]: str(p.get("sid", "")) for p in found.get("participants", [])
+                if p.get("state") in ("JOINED", "ACTIVE", 1, 2)}  # fmt: skip
 
     def event(self, body: bytes, authorization: str) -> dict:
         """A webhook: the Authorization header is a token of our key that carries the hash of the body."""
@@ -107,6 +109,7 @@ class FakeCalls(LiveKit):
     def __init__(self) -> None:
         super().__init__("wss://calls.invalid", "http://calls.invalid", "fake-key", "fake-secret-for-tests-only-32ch")
         self.rooms: dict[str, set[str]] = {}
+        self.sids: dict[tuple[str, str], str] = {}
         self.closed: list[str] = []
         self.down = False
 
@@ -123,9 +126,9 @@ class FakeCalls(LiveKit):
         self.rooms.pop(room, None)
         self.closed.append(room)
 
-    def participants(self, room: str) -> set[str]:
+    def participants(self, room: str) -> dict[str, str]:
         self._up()
-        return set(self.rooms.get(room, set()))
+        return {i: self.sids.get((room, i), "") for i in self.rooms.get(room, set())}
 
     def signed(self, payload: dict) -> tuple[bytes, str]:
         body = json.dumps(payload).encode()
@@ -155,11 +158,14 @@ def calls_ready() -> bool:
 
 
 def ice_servers(identity: str, at: float | None = None) -> list[dict]:
-    """Short-lived TURN credentials for coturn's `use-auth-secret` (the user name is "expiry:identity")."""
+    """Short-lived TURN credentials for coturn's `use-auth-secret` (the user name is "expiry:identity"). The expiry
+    is rounded to a step, so one side of one session keeps one user name and coturn's per-user quota holds; it lies
+    between one and two lifetimes ahead."""
     settings = get_settings()
     if not (settings.turn_host and settings.turn_secret):
         return []
-    user = f"{int(at or time.time()) + settings.turn_ttl_seconds}:{identity}"
+    ttl = settings.turn_ttl_seconds
+    user = f"{(int(at or time.time()) // ttl + 2) * ttl}:{identity}"
     password = base64.b64encode(hmac.new(settings.turn_secret.encode(), user.encode(), hashlib.sha1).digest())
     host = settings.turn_host
     return [{"urls": [f"turn:{host}:3478?transport=udp", f"turn:{host}:3478?transport=tcp"],
