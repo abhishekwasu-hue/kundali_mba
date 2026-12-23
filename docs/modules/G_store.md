@@ -23,6 +23,20 @@ return, refund and joining with a ticket stay on. API: `openapi/G.json`.
 - Live sessions: host is an approved astrologer; viewers get a token that cannot publish; nothing is recorded.
   Price 0 = free.
 
+## After review
+
+- Cancelling or ending a live session can be run again; the worker finishes leftover orders and reconciliation
+  reports `liveOrderUnsettled`.
+- A refund that fails on a cancelled or returned order leaves it cancelled (`cancelled_at`) and is owed again as
+  an automatic refund. Nothing is shipped or performed while a refund of the order is pending or it is refunded.
+- Stock of an item changes only by an audited adjustment (`/admin/store/items/{id}/stock`, Idempotency-Key).
+- Unpaid orders and units per person are capped. Stock is taken after the gateway was asked.
+- Host not started: buyers may cancel after `LIVE_NO_SHOW_CANCEL_MINUTES`; after `LIVE_NO_SHOW_GRACE_MINUTES` the
+  session is called off and cannot be started. A host who is no longer approved: sessions are called off.
+- The return reason is encrypted on the order. Staff refunds of orders need an Idempotency-Key and a reason.
+- Staff see addresses only of orders still to fulfil (each look audited); they are cleared `STORE_ADDRESS_DAYS`
+  after the order is over.
+
 ## Not built
 
 Shipping partner adapter and `/webhooks/shipping` (staff enter the tracking number), shipping fees, partner-temple

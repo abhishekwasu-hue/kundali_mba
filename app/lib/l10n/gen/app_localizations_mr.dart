@@ -2937,7 +2937,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String get refundTermsPuja => 'पूजेच्या ठरलेल्या मुदतीआधी रद्द केल्यास पूर्ण परतावा.';
 
   @override
-  String get refundTermsLive => 'सत्र सुरू होण्याआधी रद्द केल्यास किंवा सत्र रद्द झाल्यास पूर्ण परतावा.';
+  String get refundTermsLive =>
+      'सत्र सुरू होण्याआधी रद्द केल्यास, सत्र रद्द झाल्यास किंवा वेळेवर सुरू न झाल्यास पूर्ण परतावा.';
 
   @override
   String get liveFree => 'मोफत';
@@ -3013,4 +3014,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get cancelOrderInStore => 'ही खरेदी अ‍ॅप स्टोअरमधूनच रद्द करा.';
+
+  @override
+  String get tooManyOrders => 'तुमच्या पेमेंट न झालेल्या ऑर्डर जास्त आहेत. आधी त्या पूर्ण करा किंवा रद्द करा.';
 }

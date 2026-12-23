@@ -1296,7 +1296,7 @@
  "liveSession": "Live session",
  "refundTermsGoods": "Full refund if cancelled before dispatch; returns are possible within the set period after delivery.",
  "refundTermsPuja": "Full refund if cancelled before the set time ahead of the puja.",
- "refundTermsLive": "Full refund if you cancel before the session starts, or if it is called off.",
+ "refundTermsLive": "Full refund if you cancel before the session starts, if it is called off, or if it does not start on time.",
  "liveFree": "Free",
  "liveRegister": "Reserve a place",
  "liveJoin": "Join the session",
@@ -1321,5 +1321,6 @@
  "claimNotAllowed": "Text may not claim cures, miracles or guarantees, or use fear.",
  "badHost": "Choose an approved astrologer.",
  "pastTime": "Choose a time in the future.",
- "cancelOrderInStore": "Cancel this purchase in the app store."
+ "cancelOrderInStore": "Cancel this purchase in the app store.",
+ "tooManyOrders": "You have too much in unpaid orders. Pay or cancel those first."
 }

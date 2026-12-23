@@ -5727,7 +5727,7 @@ abstract class AppLocalizations {
   /// No description provided for @refundTermsLive.
   ///
   /// In en, this message translates to:
-  /// **'Full refund if you cancel before the session starts, or if it is called off.'**
+  /// **'Full refund if you cancel before the session starts, if it is called off, or if it does not start on time.'**
   String get refundTermsLive;
 
   /// No description provided for @liveFree.
@@ -5879,6 +5879,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Cancel this purchase in the app store.'**
   String get cancelOrderInStore;
+
+  /// No description provided for @tooManyOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'You have too much in unpaid orders. Pay or cancel those first.'**
+  String get tooManyOrders;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

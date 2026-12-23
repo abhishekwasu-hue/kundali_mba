@@ -86,7 +86,7 @@ ANONYMISE: dict[type, dict] = {
     ConsultSession: {"questions_enc": None}, Message: {}, SessionSummary: {}, Review: {"text_enc": None},
     ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {}, Appointment: {"profile_id": None},
     Ticket: {}, TicketMessage: {}, Grievance: {},
-    StoreOrder: {"address_enc": None, "tracking": ""},
+    StoreOrder: {"address_enc": None, "tracking": "", "return_reason_enc": None},
 }  # fmt: skip
 
 

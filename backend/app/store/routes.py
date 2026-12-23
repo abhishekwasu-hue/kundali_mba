@@ -2,24 +2,24 @@
 history, cancellation, returns and refunds are always on."""
 
 import json
-from contextlib import suppress
 from datetime import UTC, datetime, timedelta
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Header, HTTPException, Query
 from pydantic import BaseModel, Field, field_validator
-from sqlalchemy import select
+from sqlalchemy import select, update
 
+from backend.app.config import get_settings
 from backend.app.consult import providers
 from backend.app.consult.common import adult
 from backend.app.consult.models import Astrologer
 from backend.app.db import User, now
 from backend.app.deps import DB, Me, require, write_limit
 from backend.app.flags import any_feature, enabled, feature
-from backend.app.money import billing, core, ledger
+from backend.app.money import billing, core
 from backend.app.money.gateway import NotConfigured
 from backend.app.money.routes import Platform, buyer, page
-from backend.app.security import decrypt, new_id
+from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store import content, orders
 from backend.app.store.models import LiveSession, PujaSlot, StoreItem, StoreOrder
 
@@ -29,7 +29,6 @@ Lang = Literal["mr", "hi", "en"]
 Id = Annotated[str, Field(max_length=32)]
 SWITCH = {"physical": "store", "puja": "puja"}
 LIVE_EARLY = timedelta(minutes=10)
-ROOM_PREFIX = "live-"
 
 
 class Line(BaseModel):
@@ -167,8 +166,11 @@ def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
         address = body.address
         if kind == "physical" and not all((address.line1, address.city, address.state, address.pincode)):
             raise HTTPException(422, "addressNeeded")
-        row = orders.create(db, me.id, kind, slot, lines, address.model_dump())
-        return _buy(db, me, row, body.platform, body.country, body.expected_total_paise)
+        orders.check_caps(db, me.id, lines)
+        row = orders.new(db, me.id, kind, slot, lines, address.model_dump())
+        reply = _buy(db, me, row, body.platform, body.country, body.expected_total_paise)
+        orders.hold(db, row)  # after the gateway was asked: the stock row is locked only until the commit
+        return reply
 
     return core.idempotent(db, me.id, "store_order", key, body.model_dump(mode="json"), work)
 
@@ -212,8 +214,8 @@ def return_order(order_id: str, db: DB, me: Me, body: Returned):
     if row.status != "return_requested":
         if not orders.return_open(row):
             raise HTTPException(409, "returnTooLate")
-        row.status = "return_requested"
-        billing.audit(db, me.id, "return_request", row.id, after={"reason": body.reason})
+        row.status, row.return_reason_enc = "return_requested", encrypt(body.reason)
+        billing.audit(db, me.id, "return_request", row.id)  # the words are personal: they stay on the order
         db.commit()
     return order_view(db, row)
 
@@ -249,7 +251,7 @@ def live_view(db, row: LiveSession, lang: str, platform: str = "web") -> dict:
 def live_list(db: DB, lang: Lang = "mr", platform: Platform = "web"):
     rows = db.scalars(select(LiveSession).where(LiveSession.state.in_(orders.LIVE_OPEN))
                       .order_by(LiveSession.starts_at).limit(50))  # fmt: skip
-    return {"items": [live_view(db, row, lang, platform) for row in rows]}
+    return {"items": [live_view(db, row, lang, platform) for row in rows if orders.host_approved(db, row)]}
 
 
 @router.post("/live/sessions/{live_id}/orders", status_code=201, dependencies=[feature("live_sessions"), write_limit])
@@ -257,20 +259,24 @@ def live_ticket(live_id: str, db: DB, me: Me, body: Ticket, key: Key = None):
     buyer(me)
 
     def work() -> dict:
-        ledger.lock_wallet(db, me.id)  # one ticket per person and session
         live = db.get(LiveSession, live_id)
-        if live is None or live.state not in orders.LIVE_OPEN:
+        line = {"item_id": live_id, "qty": 1}
+        orders.check_caps(db, me.id, [line] if live and live.price_paise else [])  # also: one ticket at a time
+        if live is None or live.state not in orders.LIVE_OPEN or not orders.host_approved(db, live):
             raise HTTPException(404, "not found")
         held = select(StoreOrder.id).where(StoreOrder.user_id == me.id, StoreOrder.ref_id == live_id,
                                            StoreOrder.status.in_(("awaiting_payment", "paid")))  # fmt: skip
         if db.scalar(held.limit(1)):
             raise HTTPException(409, "alreadyBooked")
-        line = {"item_id": live_id, "name": orders.names(live, body.lang), "qty": 1, "unit_paise": live.price_paise}
-        row = orders.create(db, me.id, "live", live_id, [line], None)
+        line |= {"name": orders.names(live, body.lang), "unit_paise": live.price_paise}
+        row = orders.new(db, me.id, "live", live_id, [line], None)
         if not live.price_paise:
             row.status = "paid"
+            orders.hold(db, row)
             return {"order": order_view(db, row), "quote": None, "payment": None}
-        return _buy(db, me, row, body.platform, body.country, body.expected_total_paise, body.pay_with == "wallet")
+        reply = _buy(db, me, row, body.platform, body.country, body.expected_total_paise, body.pay_with == "wallet")
+        orders.hold(db, row)
+        return reply
 
     reply = core.idempotent(db, me.id, "live_ticket", key, {"live": live_id, **body.model_dump()}, work)
     return reply
@@ -291,13 +297,13 @@ def live_join(live_id: str, db: DB, me: Me):
     if not host and not ticket:
         raise HTTPException(403, "ticketNeeded")
     early = live.state == "scheduled" and live.starts_at - now() <= LIVE_EARLY
-    if not (live.state == "live" or (host and early)):
+    if not (live.state == "live" or (host and early)) or not orders.host_approved(db, live):
         raise HTTPException(409, "sessionNotLive")
     try:
         provider = providers.get_calls()
     except NotConfigured as error:
         raise HTTPException(503, "callsUnavailable") from error
-    room, identity = ROOM_PREFIX + live.id, "host" if host else f"v-{ticket}"
+    room, identity = orders.ROOM_PREFIX + live.id, "host" if host else f"v-{ticket}"
     try:
         provider.create_room(room, live.capacity + 1)
     except OSError as error:
@@ -307,26 +313,25 @@ def live_join(live_id: str, db: DB, me: Me):
             "recording": False, "ice_servers": providers.ice_servers(f"{live.id}-{identity}")}  # fmt: skip
 
 
-def _close_room(live_id: str) -> None:
-    with suppress(NotConfigured, OSError):  # an empty room is dropped by the provider on its own
-        providers.get_calls().close_room(ROOM_PREFIX + live_id)
-
-
 def _move_live(db, live_id: str, action: str) -> LiveSession:
     live = db.get(LiveSession, live_id, with_for_update=True, populate_existing=True)
     if live is None:
         raise HTTPException(404, "not found")
-    wanted = {"start": ("scheduled",), "end": ("live",), "cancel": ("scheduled", "live")}[action]
+    # ending or cancelling again finishes the orders an earlier, interrupted run left
+    wanted = {"start": ("scheduled",), "end": ("live", "ended"),
+              "cancel": ("scheduled", "live", "cancelled")}[action]  # fmt: skip
     if live.state not in wanted:
         raise HTTPException(409, "sessionNotLive")
     if action == "start":
-        if live.starts_at - now() > LIVE_EARLY:
+        grace = timedelta(minutes=get_settings().live_no_show_grace_minutes)
+        late = now() - live.starts_at
+        if late < -LIVE_EARLY or late > grace or not orders.host_approved(db, live):
             raise HTTPException(409, "sessionNotLive")
         live.state = "live"
         db.commit()
     else:
         orders.end_live(db, live, "ended" if action == "end" else "cancelled")
-        _close_room(live_id)
+        orders.close_room(live_id)
         core.settle(db, limit=20)
     return db.get(LiveSession, live_id, populate_existing=True)
 
@@ -393,7 +398,16 @@ class LiveIn(BaseModel):
 
 class Ship(BaseModel):
     tracking: str = Field("", max_length=120)
+
+
+class OrderRefundIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=300)
     restock: bool = True  # a returned item goes back on the shelf
+
+
+class StockIn(BaseModel):
+    delta: int = Field(ge=-100_000, le=100_000)
+    reason: str = Field(min_length=3, max_length=300)
 
 
 def _checked(*tables: dict) -> None:
@@ -419,7 +433,9 @@ def admin_items(db: DB):
 def _save_item(db, staff: User, row: StoreItem, body: ItemIn) -> dict:
     _checked(body.names, body.about)
     before = {"price_paise": row.price_paise, "stock": row.stock, "active": row.active} if row.kind else ""
-    row.kind, row.price_paise, row.stock, row.active = body.kind, body.price_paise, body.stock, body.active
+    if not row.kind:  # later changes of stock are adjustments: a form filled earlier must not undo sales
+        row.kind, row.stock = body.kind, body.stock
+    row.price_paise, row.active = body.price_paise, body.active
     row.names, row.about = (json.dumps(t, ensure_ascii=False) for t in (body.names, body.about))
     db.add(row)
     billing.audit(db, staff.id, "store_item", row.id, before,
@@ -441,6 +457,23 @@ def admin_put_item(item_id: str, db: DB, staff: Manager, body: ItemIn):
     return _save_item(db, staff, row, body)
 
 
+@router.post("/admin/store/items/{item_id}/stock")
+def admin_adjust_stock(item_id: str, db: DB, staff: Manager, body: StockIn, key: Key = None):
+    def work() -> dict:
+        moved = db.execute(update(StoreItem).where(StoreItem.id == item_id, StoreItem.kind == "physical",
+                                                   StoreItem.stock + body.delta >= 0)
+                           .values(stock=StoreItem.stock + body.delta)
+                           .execution_options(synchronize_session=False))  # fmt: skip
+        if moved.rowcount != 1:
+            raise HTTPException(409, "outOfStock")
+        stock = db.scalar(select(StoreItem.stock).where(StoreItem.id == item_id))
+        billing.audit(db, staff.id, "store_stock", item_id,
+                      after={"delta": body.delta, "stock": stock, "reason": body.reason})  # fmt: skip
+        return {"id": item_id, "stock": stock}
+
+    return core.idempotent(db, staff.id, "store_stock", key, {"id": item_id, **body.model_dump()}, work)
+
+
 @router.post("/admin/store/items/{item_id}/slots", status_code=201)
 def admin_add_slot(item_id: str, db: DB, staff: Manager, body: SlotIn):
     item = db.get(StoreItem, item_id)
@@ -453,13 +486,23 @@ def admin_add_slot(item_id: str, db: DB, staff: Manager, body: SlotIn):
     return {"id": row.id}
 
 
-@router.get("/admin/store/orders", dependencies=[require("admin", "store.manage")])
-def admin_orders(db: DB, status: str = Query("paid", max_length=20)):
+@router.get("/admin/store/orders")
+def admin_orders(db: DB, staff: Manager, status: str = Query("paid", max_length=20)):
+    """Addresses are given out only for orders still to be fulfilled, and each look is recorded."""
     rows = db.scalars(select(StoreOrder).where(StoreOrder.status == status)
-                      .order_by(StoreOrder.created_at).limit(200))  # fmt: skip
-    return {"items": [{**order_view(db, r), "address": decrypt(r.address_enc) if r.address_enc else None,
-                       "lines": ", ".join(f"{x['name']} x{x['qty']}" for x in orders.lines_of(r))}
-                      for r in rows]}  # fmt: skip
+                      .order_by(StoreOrder.created_at).limit(200)).all()  # fmt: skip
+    items, seen = [], []
+    for r in rows:
+        show = r.status in orders.OPEN and r.address_enc
+        if show:
+            seen.append(r.id)
+        items.append({**order_view(db, r), "address": decrypt(r.address_enc) if show else None,
+                      "return_reason": decrypt(r.return_reason_enc) if r.return_reason_enc else None,
+                      "lines": ", ".join(f"{x['name']} x{x['qty']}" for x in orders.lines_of(r))})  # fmt: skip
+    if seen:
+        billing.audit(db, staff.id, "address_view", status, after=seen)
+        db.commit()
+    return {"items": items}
 
 
 FULFIL = {"ship": ("physical", "paid", "shipped"), "deliver": ("physical", "shipped", "delivered"),
@@ -469,12 +512,14 @@ FULFIL = {"ship": ("physical", "paid", "shipped"), "deliver": ("physical", "ship
 @router.post("/admin/store/orders/{order_id}/{action}")
 def admin_fulfil(order_id: str, action: Literal["ship", "deliver", "done", "return_reject"], db: DB,
                  staff: Manager, body: Ship):  # fmt: skip
-    _, row = orders.lock(db, order_id)
+    payment, row = orders.lock(db, order_id)
     kind, was, becomes = FULFIL[action]
     if row is None:
         raise HTTPException(404, "not found")
     if row.kind != kind or row.status != was:
         raise HTTPException(409, "orderState")
+    if action in ("ship", "done") and orders.refund_blocks(db, payment):
+        raise HTTPException(409, "refundPending")
     row.status = becomes
     row.tracking = body.tracking or row.tracking
     if action == "deliver":
@@ -486,21 +531,27 @@ def admin_fulfil(order_id: str, action: Literal["ship", "deliver", "done", "retu
 
 @router.post("/admin/store/refunds/{order_id}/{action}")
 def admin_refund_order(order_id: str, action: Literal["cancel", "return_accept"], db: DB, staff: Refunder,
-                       body: Ship):  # fmt: skip
+                       body: OrderRefundIn, key: Key = None):  # fmt: skip
     """Staff cancels an order not yet fulfilled, or accepts a return; the whole payment goes back."""
-    payment, row = orders.lock(db, order_id)
-    if row is None:
-        raise HTTPException(404, "not found")
-    if row.user_id == staff.id:
-        raise HTTPException(403, "notYourself")
-    wanted = ("awaiting_payment", "paid") if action == "cancel" else ("return_requested",)
-    if row.status not in wanted:
-        raise HTTPException(409, "orderState")
-    if action == "return_accept" and not body.restock:
-        row.held = False  # written off: it does not go back on the shelf
-    orders.cancel_locked(db, payment, row, action)
-    billing.audit(db, staff.id, f"order_{action}", row.id, amount=payment.amount_paise if payment else 0)
-    db.commit()
+
+    def work() -> dict:
+        payment, row = orders.lock(db, order_id)
+        if row is None:
+            raise HTTPException(404, "not found")
+        if row.user_id == staff.id:
+            raise HTTPException(403, "notYourself")
+        wanted = ("awaiting_payment", "paid") if action == "cancel" else ("return_requested",)
+        if row.status not in wanted:
+            raise HTTPException(409, "orderState")
+        if action == "return_accept" and not body.restock:
+            row.held = False  # written off: it does not go back on the shelf
+        orders.cancel_locked(db, payment, row, f"{action}: {body.reason}")
+        billing.audit(db, staff.id, f"order_{action}", row.id, after={"reason": body.reason},
+                      amount=payment.amount_paise if payment else 0)  # fmt: skip
+        return {"id": row.id}
+
+    core.idempotent(db, staff.id, "store_refund", key,
+                    {"id": order_id, "action": action, **body.model_dump()}, work)  # fmt: skip
     core.settle(db, limit=5)
     return order_view(db, db.get(StoreOrder, order_id, populate_existing=True))
 

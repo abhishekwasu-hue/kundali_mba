@@ -68,4 +68,8 @@ class StoreOrder(Base):
     hold_until: Mapped[datetime] = mapped_column(DateTime, index=True)
     tracking: Mapped[str] = mapped_column(String(120), default="", info=PERSONAL)
     delivered_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    # set when we (or the buyer) cancelled or took it back: it stays so even if the refund then fails
+    cancelled_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    closed_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)  # nothing more to fulfil since
+    return_reason_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)

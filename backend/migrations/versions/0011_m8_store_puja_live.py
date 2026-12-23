@@ -43,7 +43,8 @@ def upgrade() -> None:
         _col("ref_id", sa.String(32)), _col("lines_enc", text), _col("address_enc", text, nullable=True),
         _col("total_paise", num), _col("status", sa.String(20)), _col("held", sa.Boolean()),
         _col("hold_until", when), _col("tracking", sa.String(120)), _col("delivered_at", when, nullable=True),
-        _col("created_at", when),
+        _col("created_at", when), _col("cancelled_at", when, nullable=True), _col("closed_at", when, nullable=True),
+        _col("return_reason_enc", text, nullable=True),
     )  # fmt: skip
     for table, column in (("puja_slots", "item_id"), ("puja_slots", "starts_at"),
                           ("live_sessions", "host_astrologer_id"), ("live_sessions", "starts_at"),

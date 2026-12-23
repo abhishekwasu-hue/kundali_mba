@@ -239,25 +239,27 @@ const PAGES = {
       ...['paid', 'shipped', 'return_requested'].map((s) => get('/admin/store/orders?status=' + s))]);
     const words = (v) => [['name_mr', 'text', v.names?.mr || ''], ['name_hi', 'text', v.names?.hi || ''], ['name_en', 'text', v.names?.en || ''],
       ['about_mr', 'textarea', v.about?.mr || ''], ['about_hi', 'textarea', v.about?.hi || ''], ['about_en', 'textarea', v.about?.en || ''],
-      ['rupees', 'number', v.price_paise ? v.price_paise / 100 : ''], ['stock', 'number', v.stock || 0], ['active', 'select', v.active ? ['yes', 'no'] : ['no', 'yes']]];
+      ['rupees', 'number', v.price_paise ? v.price_paise / 100 : ''], ...(v.id ? [] : [['stock', 'number', 0]]), ['active', 'select', v.active ? ['yes', 'no'] : ['no', 'yes']]];
     const item = (kind, v) => ({kind, names: {mr: v.name_mr, hi: v.name_hi, en: v.name_en},
       about: {mr: v.about_mr, hi: v.about_hi, en: v.about_en}, price_paise: Math.round(Number(v.rupees) * 100),
-      stock: Number(v.stock), active: v.active === 'yes'});
+      stock: Number(v.stock || 0), active: v.active === 'yes'});
     const move = (o, name, url) => [name, () => act(name, [['tracking', 'text', o.tracking]], (v) => post(url, {tracking: v.tracking}))];
-    const orders = (list) => table(list.map(({lines, address, ...o}) => ({id: o.id, kind: o.kind, lines, address, status: o.status, price_paise: o.price_paise, tracking: o.tracking})), (o) => [
+    const orders = (list) => table(list.map(({lines, address, ...o}) => ({id: o.id, kind: o.kind, lines, address, return_reason: o.return_reason, status: o.status, price_paise: o.price_paise, tracking: o.tracking})), (o) => [
       o.kind === 'physical' && o.status === 'paid' && move(o, 'ship', `/admin/store/orders/${o.id}/ship`),
       o.status === 'shipped' && move(o, 'deliver', `/admin/store/orders/${o.id}/deliver`),
       o.kind === 'puja' && o.status === 'paid' && move(o, 'puja_done', `/admin/store/orders/${o.id}/done`),
-      can('money.refund') && o.status === 'paid' && ['cancel_order', () => act('cancel_order', [], () => post(`/admin/store/refunds/${o.id}/cancel`, {}))],
+      can('money.refund') && o.status === 'paid' && ['cancel_order', () => act('cancel_order', [['reason', 'textarea']], (v) => post(`/admin/store/refunds/${o.id}/cancel`, {reason: v.reason}, true))],
       o.status === 'return_requested' && move(o, 'return_reject', `/admin/store/orders/${o.id}/return_reject`),
-      can('money.refund') && o.status === 'return_requested' && ['return_accept', () => act('return_accept', [['restock', 'select', ['yes', 'no']]],
-        (v) => post(`/admin/store/refunds/${o.id}/return_accept`, {restock: v.restock === 'yes'}))],
+      can('money.refund') && o.status === 'return_requested' && ['return_accept', () => act('return_accept', [['restock', 'select', ['yes', 'no']], ['reason', 'textarea']],
+        (v) => post(`/admin/store/refunds/${o.id}/return_accept`, {restock: v.restock === 'yes', reason: v.reason}, true))],
     ]);
     return [
       el('div', {class: 'bar'}, ...['physical', 'puja'].map((kind) => button('add_' + kind, () => act('add_' + kind, words({}), (v) => post('/admin/store/items', item(kind, v)))))),
       table(items.items.map(({names, about, ...i}) => i), (i) => {
         const full = items.items.find((x) => x.id === i.id);
         return [['edit', () => act('edit', words(full), (v) => put('/admin/store/items/' + i.id, item(i.kind, v)))],
+          i.kind === 'physical' && ['stock', () => act('stock', [['delta', 'number'], ['reason']],
+            (v) => post(`/admin/store/items/${i.id}/stock`, {delta: Number(v.delta), reason: v.reason}, true))],
           i.kind === 'puja' && ['slot', () => act('slot', [['starts_at', 'datetime-local'], ['capacity', 'number']],
             (v) => post(`/admin/store/items/${i.id}/slots`, {starts_at: new Date(v.starts_at).toISOString(), capacity: Number(v.capacity)}))]];
       }),
@@ -275,7 +277,7 @@ const PAGES = {
     table(items, (s) => [
       s.state === 'scheduled' && ['start', async () => { await post(`/admin/live/${s.id}/start`); await route(); }],
       s.state === 'live' && ['end', async () => { await post(`/admin/live/${s.id}/end`); await route(); }],
-      ['scheduled', 'live'].includes(s.state) && ['cancel_live', () => act('cancel_live', [], () => post(`/admin/live/${s.id}/cancel`))],
+      ['scheduled', 'live', 'cancelled'].includes(s.state) && ['cancel_live', () => act('cancel_live', [], () => post(`/admin/live/${s.id}/cancel`))],
     ])];
   }],
   audit: ['audit.view', async () => {

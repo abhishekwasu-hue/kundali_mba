@@ -2941,7 +2941,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refundTermsPuja => 'Full refund if cancelled before the set time ahead of the puja.';
 
   @override
-  String get refundTermsLive => 'Full refund if you cancel before the session starts, or if it is called off.';
+  String get refundTermsLive =>
+      'Full refund if you cancel before the session starts, if it is called off, or if it does not start on time.';
 
   @override
   String get liveFree => 'Free';
@@ -3017,4 +3018,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancelOrderInStore => 'Cancel this purchase in the app store.';
+
+  @override
+  String get tooManyOrders => 'You have too much in unpaid orders. Pay or cancel those first.';
 }

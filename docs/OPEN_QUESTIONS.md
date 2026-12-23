@@ -159,5 +159,5 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B122 | Store tax | HSN/SAC codes and GST rates for goods and puja are empty; production refuses such sales until filled. One rate for both. | Accountant to fill; say if rates differ per item. |
 | B123 | Cancel and return windows | Goods: cancel until shipped, return within 7 days; puja: cancel until 24 hours before; full refund, no fees. | Owner to confirm; refund policy text to be reviewed by a lawyer. |
 | B124 | Shipping | No partner, no shipping fee; staff enter tracking by hand. | Owner to choose a partner and fee. |
-| B125 | Live session refunds | Full refund before start or if called off; no automatic refund if the host does not appear (staff call it off). | Owner to confirm. |
-| B126 | Retention of order addresses | Removed on account deletion; kept otherwise. | Lawyer to set a retention period. |
+| B125 | Live session refunds | Full refund before start or if called off; a buyer may cancel 10 minutes after a start that did not happen, the session is called off after 30. | Owner to confirm the minutes. |
+| B126 | Retention of order addresses | Cleared 30 days after the order is over, and on account deletion. | Lawyer to confirm the period. |

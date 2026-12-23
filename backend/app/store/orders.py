@@ -3,17 +3,21 @@ cannot be oversold. Locks are taken in the order payment -> order -> item. Nothi
 
 import json
 import logging
+from contextlib import suppress
 from datetime import datetime, timedelta
 
 from fastapi import HTTPException
-from sqlalchemy import select, update
+from sqlalchemy import or_, select, update
 from sqlalchemy.orm import Session
 
 from backend.app import privacy
 from backend.app.config import get_settings
+from backend.app.consult import providers
+from backend.app.consult.models import Astrologer
 from backend.app.db import User, now
-from backend.app.money import billing, core
-from backend.app.money.models import Payment
+from backend.app.money import billing, core, ledger
+from backend.app.money.gateway import NotConfigured
+from backend.app.money.models import Payment, Refund
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store.models import LiveSession, PujaSlot, StoreItem, StoreOrder
 
@@ -21,6 +25,9 @@ log = logging.getLogger(__name__)
 PRODUCT = {"physical": "physical_good", "puja": "physical_service", "live": "live_session"}
 OPEN = ("paid", "shipped", "return_requested")  # something is still owed to the buyer
 LIVE_OPEN = ("scheduled", "live")
+LIVE_OVER = ("ended", "cancelled")
+CLOSED = ("delivered", "done", "cancelled", "refunded")
+ROOM_PREFIX = "live-"
 
 
 def lines_of(row: StoreOrder) -> list[dict]:
@@ -79,17 +86,56 @@ def lock(db: Session, order_id: str) -> tuple[Payment | None, StoreOrder | None]
 # -- creating ------------------------------------------------------------------------------------------------
 
 
-def create(db: Session, user_id: str, kind: str, ref_id: str, lines: list[dict], address: dict | None) -> StoreOrder:
-    if not take(db, kind, ref_id, lines):
-        raise HTTPException(409, "outOfStock" if kind == "physical" else "slotFull")
+def check_caps(db: Session, user_id: str, lines: list[dict]) -> None:
+    """One person cannot sit on the stock with orders that are not paid. Counted under the person's lock."""
+    s = get_settings()
+    ledger.lock_wallet(db, user_id)
+    unpaid = db.scalars(select(StoreOrder).where(StoreOrder.user_id == user_id,
+                                                 StoreOrder.status == "awaiting_payment")).all()  # fmt: skip
+    units = sum(line["qty"] for row in unpaid for line in lines_of(row)) + sum(line["qty"] for line in lines)
+    if len(unpaid) >= s.store_max_open_orders or units > s.store_max_units:
+        raise HTTPException(409, "tooManyOrders")
+
+
+def _left(db: Session, kind: str, ref_id: str, lines: list[dict]) -> bool:
+    """A look without a lock, so that nothing is asked of the gateway for what is plainly gone."""
+    if kind == "physical":
+        return all(db.scalar(select(StoreItem.stock).where(StoreItem.id == x["item_id"])) >= x["qty"] for x in lines)
+    model = PujaSlot if kind == "puja" else LiveSession
+    return db.scalar(select(model.capacity - model.booked).where(model.id == ref_id)) >= lines[0]["qty"]
+
+
+def _full(kind: str) -> HTTPException:
+    return HTTPException(409, "outOfStock" if kind == "physical" else "slotFull")
+
+
+def new(db: Session, user_id: str, kind: str, ref_id: str, lines: list[dict], address: dict | None) -> StoreOrder:
+    """An order that holds nothing yet: `hold` takes the stock, last, so that its row lock is never kept while
+    the gateway is asked."""
+    if not _left(db, kind, ref_id, lines):
+        raise _full(kind)
     row = StoreOrder(
         id=new_id(), user_id=user_id, kind=kind, ref_id=ref_id, lines_enc=encrypt(lines),
         address_enc=encrypt(address) if address else None,
         total_paise=sum(line["qty"] * line["unit_paise"] for line in lines),
-        status="awaiting_payment", held=True, hold_until=now() + timedelta(minutes=get_settings().quote_minutes),
+        status="awaiting_payment", held=False, hold_until=now() + timedelta(minutes=get_settings().quote_minutes),
     )  # fmt: skip
     db.add(row)
     db.flush()
+    return row
+
+
+def hold(db: Session, row: StoreOrder) -> None:
+    if not take(db, row.kind, row.ref_id, lines_of(row)):
+        raise _full(row.kind)
+    row.held = True
+    db.flush()
+
+
+def create(db: Session, user_id: str, kind: str, ref_id: str, lines: list[dict], address: dict | None) -> StoreOrder:
+    """An order with its stock taken, where no gateway is involved."""
+    row = new(db, user_id, kind, ref_id, lines, address)
+    hold(db, row)
     return row
 
 
@@ -115,6 +161,17 @@ def refunded(db: Session, payment: Payment) -> None:
     row.status = "refunded"
 
 
+def refund_failed(db: Session, payment: Payment) -> bool:
+    """A refund did not happen on an order we had cancelled or taken back: it stays cancelled, and what is still
+    owed goes back by itself. False when the order was not cancelled."""
+    row = db.get(StoreOrder, payment.target_id, with_for_update=True, populate_existing=True)
+    if row is None or row.cancelled_at is None:
+        return False
+    row.status = "cancelled"
+    core.auto_refund(db, payment, "refundFailed")
+    return True
+
+
 def unrefunded(db: Session, payment: Payment) -> None:
     """The provider says a refund of staff's did not happen after all: the order stands again."""
     row = db.get(StoreOrder, payment.target_id, with_for_update=True, populate_existing=True)
@@ -136,7 +193,7 @@ def unrefunded(db: Session, payment: Payment) -> None:
 def cancel_locked(db: Session, payment: Payment | None, row: StoreOrder, reason: str) -> None:
     """Cancels an unpaid or a paid order, refunding what was paid. `core.settle` sends it after the commit."""
     release(db, row)
-    row.status = "cancelled"
+    row.status, row.cancelled_at = "cancelled", now()
     if payment and payment.status in core.PAID:
         core.auto_refund(db, payment, reason)
 
@@ -155,9 +212,26 @@ def may_cancel(db: Session, payment: Payment | None, row: StoreOrder) -> str | N
             return "cancelTooLate"
     if row.kind == "live":
         live = db.get(LiveSession, row.ref_id)
-        if live is None or live.state != "scheduled" or live.starts_at <= now():
+        if live is None or live.state != "scheduled":
+            return "cancelTooLate"
+        late = now() - live.starts_at
+        no_show = late >= timedelta(minutes=get_settings().live_no_show_cancel_minutes)
+        if late >= timedelta(0) and not no_show and host_approved(db, live):
             return "cancelTooLate"
     return None
+
+
+def host_approved(db: Session, live: LiveSession) -> bool:
+    return db.scalar(select(Astrologer.status).where(Astrologer.id == live.host_astrologer_id)) == "approved"
+
+
+def refund_blocks(db: Session, payment: Payment | None) -> bool:
+    """Money of this order is going back, or has: it is not to be shipped or performed."""
+    if payment is None or payment.status not in core.PAID:
+        return False
+    pending = select(Refund.id).where(Refund.payment_id == payment.id, Refund.status == "pending").limit(1)
+    return payment.status == "refunded" or db.scalar(pending) is not None \
+        or core.refunded_total(db, payment.id) >= payment.amount_paise  # fmt: skip
 
 
 def return_open(row: StoreOrder) -> bool:
@@ -181,19 +255,73 @@ def expire(db: Session, at: datetime | None = None) -> int:
 
 
 def end_live(db: Session, live: LiveSession, state: str) -> None:
-    """Ends or cancels a live session; the caller holds no order lock and commits afterwards."""
+    """Ends or cancels a live session and commits. Safe to run again: it finishes what was left."""
     live.state = state
     db.commit()
-    ids = db.scalars(select(StoreOrder.id).where(StoreOrder.kind == "live", StoreOrder.ref_id == live.id,
+    settle_live(db, live.id)
+
+
+def settle_live(db: Session, live_id: str) -> None:
+    """The orders of a session that is over: ended ones are done, cancelled ones refunded. One transaction each,
+    so one that fails leaves the rest done and is tried again by the worker."""
+    state = db.scalar(select(LiveSession.state).where(LiveSession.id == live_id))
+    ids = db.scalars(select(StoreOrder.id).where(StoreOrder.kind == "live", StoreOrder.ref_id == live_id,
                                                  StoreOrder.status.in_(("awaiting_payment", "paid")))
                      ).all()  # fmt: skip
     for order_id in ids:
-        payment, row = lock(db, order_id)
-        if row and row.status == "paid" and state == "ended":
-            row.status = "done"
-        elif row and row.status in ("awaiting_payment", "paid"):
-            cancel_locked(db, payment, row, "sessionCancelled")
+        try:
+            payment, row = lock(db, order_id)
+            if row and row.status == "paid" and state == "ended":
+                row.status = "done"
+            elif row and row.status in ("awaiting_payment", "paid"):
+                cancel_locked(db, payment, row, "sessionCancelled")
+            db.commit()
+        except Exception as error:
+            db.rollback()
+            log.error("a live order was not settled: %s", type(error).__name__)
+
+
+def close_room(live_id: str) -> None:
+    with suppress(NotConfigured, OSError):  # an empty room is dropped by the provider on its own
+        providers.get_calls().close_room(ROOM_PREFIX + live_id)
+
+
+def sweep_live(db: Session, at: datetime | None = None) -> None:
+    """Calls off sessions whose host did not come or may no longer host, then finishes the orders of every session
+    that is over."""
+    current = at or now()
+    late = current - timedelta(minutes=get_settings().live_no_show_grace_minutes)
+    approved = select(Astrologer.id).where(Astrologer.status == "approved")
+    due = select(LiveSession.id).where(
+        LiveSession.state.in_(LIVE_OPEN),
+        or_(LiveSession.host_astrologer_id.not_in(approved),
+            (LiveSession.state == "scheduled") & (LiveSession.starts_at < late)))  # fmt: skip
+    for live_id in db.scalars(due).all():
+        live = db.get(LiveSession, live_id, with_for_update=True, populate_existing=True)
+        # looked at again under the lock: the host may have started it meanwhile
+        no_show = live.state == "scheduled" and live.starts_at < late
+        if no_show or live.state in LIVE_OPEN and not host_approved(db, live):
+            live.state = "cancelled"
+            db.commit()
+            close_room(live_id)
         db.commit()
+    unsettled = select(StoreOrder.ref_id).join(LiveSession, LiveSession.id == StoreOrder.ref_id).where(
+        StoreOrder.kind == "live", StoreOrder.status.in_(("awaiting_payment", "paid")),
+        LiveSession.state.in_(LIVE_OVER)).distinct()  # fmt: skip
+    for live_id in db.scalars(unsettled).all():
+        settle_live(db, live_id)
+
+
+def clear_addresses(db: Session, at: datetime | None = None) -> None:
+    """An address is kept while the order is to be fulfilled, then for `store_address_days`."""
+    current, s = at or now(), get_settings()
+    keep = timedelta(days=max(s.store_address_days, s.store_return_days))  # a return still needs it
+    db.execute(update(StoreOrder).where(StoreOrder.status.not_in(CLOSED)).values(closed_at=None))
+    db.execute(update(StoreOrder).where(StoreOrder.status.in_(CLOSED), StoreOrder.closed_at.is_(None))
+               .values(closed_at=current))  # fmt: skip
+    db.execute(update(StoreOrder).where(StoreOrder.closed_at < current - keep)
+               .values(address_enc=None, return_reason_enc=None))  # fmt: skip
+    db.commit()
 
 
 # -- account deletion ----------------------------------------------------------------------------------------
@@ -209,7 +337,7 @@ def forget(db: Session, user_id: str) -> None:
     unpaid = select(StoreOrder).where(StoreOrder.user_id == user_id, StoreOrder.status == "awaiting_payment")
     for row in db.scalars(unpaid.with_for_update()):
         release(db, row)
-        row.status = "cancelled"
+        row.status, row.cancelled_at = "cancelled", now()
     db.flush()
 
 

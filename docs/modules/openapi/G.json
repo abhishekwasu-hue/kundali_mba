@@ -381,6 +381,26 @@
     "title": "OrderIn",
     "type": "object"
    },
+   "OrderRefundIn": {
+    "properties": {
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     },
+     "restock": {
+      "default": true,
+      "title": "Restock",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "title": "OrderRefundIn",
+    "type": "object"
+   },
    "Returned": {
     "properties": {
      "reason": {
@@ -398,11 +418,6 @@
    },
    "Ship": {
     "properties": {
-     "restock": {
-      "default": true,
-      "title": "Restock",
-      "type": "boolean"
-     },
      "tracking": {
       "default": "",
       "maxLength": 120,
@@ -432,6 +447,28 @@
      "capacity"
     ],
     "title": "SlotIn",
+    "type": "object"
+   },
+   "StockIn": {
+    "properties": {
+     "delta": {
+      "maximum": 100000.0,
+      "minimum": -100000.0,
+      "title": "Delta",
+      "type": "integer"
+     },
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "delta",
+     "reason"
+    ],
+    "title": "StockIn",
     "type": "object"
    },
    "Ticket": {
@@ -965,8 +1002,95 @@
     ]
    }
   },
+  "/api/v1/admin/store/items/{item_id}/stock": {
+   "post": {
+    "operationId": "admin_adjust_stock_api_v1_admin_store_items__item_id__stock_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StockIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Adjust Stock",
+    "tags": [
+     "G"
+    ]
+   }
+  },
   "/api/v1/admin/store/orders": {
    "get": {
+    "description": "Addresses are given out only for orders still to be fulfilled, and each look is recorded.",
     "operationId": "admin_orders_api_v1_admin_store_orders_get",
     "parameters": [
      {
@@ -1141,6 +1265,22 @@
      },
      {
       "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
       "name": "x-admin-session",
       "required": false,
       "schema": {
@@ -1164,7 +1304,7 @@
      "content": {
       "application/json": {
        "schema": {
-        "$ref": "#/components/schemas/Ship"
+        "$ref": "#/components/schemas/OrderRefundIn"
        }
       }
      },

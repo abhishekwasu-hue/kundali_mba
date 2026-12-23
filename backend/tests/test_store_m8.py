@@ -11,8 +11,9 @@ from sqlalchemy import select
 from backend.app import config, db, privacy
 from backend.app.consult import providers
 from backend.app.consult.models import Astrologer
-from backend.app.money import gateway
+from backend.app.money import core, gateway, reconcile
 from backend.app.money import models as m
+from backend.app.security import decrypt
 from backend.app.store import content, orders
 from backend.app.store.models import LiveSession, PujaSlot, StoreItem, StoreOrder
 from backend.tests.test_money import (  # noqa: F401  (fixtures)
@@ -27,6 +28,7 @@ from backend.tests.test_money import (  # noqa: F401  (fixtures)
     key,
     needs_pg,
     recharge,
+    refund,
     sign_in,
     store,
     uid,
@@ -87,7 +89,9 @@ def state(client, user, order_id):
 
 
 def act(client, who, path, expect=200, **body):
-    reply = client.post(f"/api/v1{path}", json=body, headers=who)
+    if "/admin/store/refunds/" in path:
+        body.setdefault("reason", "agreed with the buyer")
+    reply = client.post(f"/api/v1{path}", json=body, headers={**who, **key()})
     assert reply.status_code == expect, reply.text
     return reply.json()
 
@@ -545,3 +549,318 @@ def test_only_a_waiting_order_has_a_price(client):
     with db.session() as s, pytest.raises(HTTPException) as refused:
         billing.product(s, "physical_good", "none", None)
     assert refused.value.status_code == 404
+
+
+# -- review fixes --------------------------------------------------------------------------------------------
+
+
+def paid_goods(client, user, item, qty=1):
+    made = cart(client, user, lines=[{"item_id": item, "qty": qty}])
+    captured(client, made["payment"])
+    return made["order"]["id"], made["payment"]
+
+
+def rows(model, *where):
+    with db.session() as s:
+        return s.scalars(select(model).where(*where)).all()
+
+
+def change(model, ident, **values):
+    with db.session() as s:
+        row = s.get(model, ident)
+        for name, value in values.items():
+            setattr(row, name, value)
+        s.commit()
+
+
+def paid_live(client, admin, user, monkeypatch, **over):
+    """A paid ticket of a session that starts in five minutes."""
+    on("live_sessions")
+    host, host_id = host_of(client, monkeypatch)
+    live = add_live(client, admin, host_id, price=9900, **over)
+    made = ticket(client, user, live)
+    captured(client, made["payment"])
+    return host, live, made["order"]["id"]
+
+
+def test_an_interrupted_cancellation_is_finished(client, admin, user, monkeypatch):
+    _, live, order_id = paid_live(client, admin, user, monkeypatch)
+    real = orders.cancel_locked
+
+    def broken(*args):
+        raise RuntimeError("stopped half way")
+
+    monkeypatch.setattr(orders, "cancel_locked", broken)
+    act(client, admin, f"/admin/live/{live}/cancel")
+    assert get(StoreOrder, order_id).status == "paid"
+    with db.session() as s:
+        assert ("liveOrderUnsettled", order_id) in list(reconcile._problems(s, db.now()))
+    monkeypatch.setattr(orders, "cancel_locked", real)
+    with db.session() as s:
+        orders.sweep_live(s)  # what the worker does
+        core.settle(s)
+    assert state(client, user, order_id)["status"] == "refunded" and get(LiveSession, live).booked == 0
+    books_agree()
+    # and staff may run the cancellation again
+    change(StoreOrder, order_id, status="paid")
+    act(client, admin, f"/admin/live/{live}/cancel")
+    assert get(StoreOrder, order_id).status == "cancelled"
+    change(LiveSession, live, state="ended")
+    change(StoreOrder, order_id, status="paid")
+    act(client, admin, f"/admin/live/{live}/end")
+    assert get(StoreOrder, order_id).status == "done"
+
+
+def test_a_failed_refund_keeps_a_cancelled_order_cancelled(client, admin, user):
+    on("store")
+    item = add_item(client, admin, stock=2)
+    order_id, intent = paid_goods(client, user, item)
+    act(client, user, f"/store/orders/{order_id}/cancel")
+    assert get(StoreOrder, order_id).status == "refunded"
+    first = rows(m.Refund)[0]
+    payment = get(m.Payment, first.payment_id)
+    entity = {"id": first.provider_refund_id, "payment_id": payment.provider_payment_id,
+              "amount": first.amount_paise, "currency": "INR"}  # fmt: skip
+    hook(client, "refund.failed", {"refund": entity})
+    after = get(StoreOrder, order_id)
+    assert after.status in ("cancelled", "refunded") and after.cancelled_at and not after.held
+    assert get(StoreItem, item).stock == 2
+    with db.session() as s:
+        core.settle(s)
+    live = [r for r in rows(m.Refund) if r.status != "failed"]
+    assert [(r.auto, r.amount_paise) for r in live] == [(True, intent["amount_paise"])]
+    assert state(client, user, order_id)["status"] == "refunded"
+    # the same when it was staff's refund, asked before the order was cancelled, that fails after being booked
+    order_id, intent = paid_goods(client, user, item)
+    with db.session() as s:
+        payment = core.locked_payment(s, m.Payment.id == intent["payment_id"])
+        staff = core.reserve_refund(s, payment, intent["amount_paise"], "staff").id
+        s.commit()
+    act(client, user, f"/store/orders/{order_id}/cancel")
+    with db.session() as s:
+        core.send_refund(s, staff)
+    payment, made = get(m.Payment, intent["payment_id"]), get(m.Refund, staff)
+    assert made.status == "done" and not made.auto
+    hook(client, "refund.failed", {"refund": {"id": made.provider_refund_id, "payment_id": payment.provider_payment_id,
+                                              "amount": made.amount_paise, "currency": "INR"}})  # fmt: skip
+    assert get(StoreOrder, order_id).status in ("cancelled", "refunded")
+    with db.session() as s:
+        core.settle(s)
+    again = rows(m.Refund, m.Refund.payment_id == intent["payment_id"], m.Refund.status != "failed")
+    assert [(r.auto, r.status) for r in again] == [(True, "done")]
+    assert state(client, user, order_id)["status"] == "refunded" and get(StoreItem, item).stock == 2
+    books_agree()
+
+
+def test_a_pending_staff_refund_that_fails_is_made_up(client, admin, user, monkeypatch):
+    on("store")
+    item = add_item(client, admin, stock=1)
+    order_id, intent = paid_goods(client, user, item)
+    with db.session() as s:
+        payment = core.locked_payment(s, m.Payment.id == intent["payment_id"])
+        pending = core.reserve_refund(s, payment, 4000, "staff")
+        s.commit()
+    act(client, user, f"/store/orders/{order_id}/cancel")
+    owed = intent["amount_paise"] - 4000
+    assert sorted(r.amount_paise for r in rows(m.Refund)) == sorted([4000, owed])
+    with db.session() as s:
+        payment = core.locked_payment(s, m.Payment.id == intent["payment_id"])
+        core.fail_refund(s, payment, s.get(m.Refund, pending.id))
+        s.commit()
+        core.settle(s)
+    done = [r for r in rows(m.Refund) if r.status == "done"]
+    assert sum(r.amount_paise for r in done) == intent["amount_paise"]
+    assert state(client, user, order_id)["status"] == "refunded"
+
+
+def test_editing_an_item_leaves_its_stock(client, admin, user):
+    on("store")
+    item = add_item(client, admin, stock=5)
+    paid_goods(client, user, item)  # sold while staff had the form open
+    edit = {"kind": "physical", "names": WORDS, "about": WORDS, "price_paise": 11000, "stock": 5, "active": True}
+    assert client.put(f"/api/v1/admin/store/items/{item}", json=edit, headers=admin).status_code == 200
+    assert get(StoreItem, item).stock == 4
+    path, same = f"/api/v1/admin/store/items/{item}/stock", key()
+    for _ in range(2):
+        reply = client.post(path, json={"delta": 3, "reason": "new delivery"}, headers={**admin, **same})
+        assert reply.json() == {"id": item, "stock": 7}
+    too_many = {"delta": -8, "reason": "broken in store"}
+    assert client.post(path, json=too_many, headers={**admin, **key()}).status_code == 409
+    assert client.post(path, json=too_many, headers=admin).status_code == 400  # no key
+    assert client.post(path, json=too_many, headers={**user, **key()}).status_code == 403
+    assert get(StoreItem, item).stock == 7 and count(m.AuditLog, m.AuditLog.action == "store_stock") == 1
+
+
+def test_no_shipping_while_money_is_going_back(client, admin, user):
+    on("store", "puja")
+    item = add_item(client, admin, stock=3)
+    order_id, intent = paid_goods(client, user, item)
+    with db.session() as s:
+        payment = core.locked_payment(s, m.Payment.id == intent["payment_id"])
+        pending = core.reserve_refund(s, payment, 100, "staff")
+        s.commit()
+    reply = act(client, admin, f"/admin/store/orders/{order_id}/ship", 409)
+    assert reply["detail"] == "refundPending"
+    change(m.Refund, pending.id, status="done", amount_paise=intent["amount_paise"])
+    act(client, admin, f"/admin/store/orders/{order_id}/ship", 409)
+    change(m.Refund, pending.id, status="failed")
+    change(m.Payment, intent["payment_id"], status="refunded")
+    act(client, admin, f"/admin/store/orders/{order_id}/ship", 409)
+    change(m.Payment, intent["payment_id"], status="paid")
+    act(client, admin, f"/admin/store/orders/{order_id}/ship")
+
+
+def test_unpaid_orders_are_capped(client, admin, user, monkeypatch):
+    on("store")
+    monkeypatch.setenv("STORE_MAX_OPEN_ORDERS", "2")
+    monkeypatch.setenv("STORE_MAX_UNITS", "4")
+    config.get_settings.cache_clear()
+    item = add_item(client, admin, stock=50)
+    one = [{"item_id": item, "qty": 1}]
+    assert cart(client, user, lines=[{"item_id": item, "qty": 5}], expect=409)["detail"] == "tooManyOrders"
+    cart(client, user, lines=one)
+    cart(client, user, lines=one)
+    assert cart(client, user, lines=one, expect=409)["detail"] == "tooManyOrders"
+    assert get(StoreItem, item).stock == 48
+
+
+@needs_pg
+def test_the_gateway_is_not_asked_under_the_stock_lock(client, admin, user, monkeypatch):
+    on("store")
+    item = add_item(client, admin, stock=1)
+    fake = gateway.get_gateway()
+    real, free = fake.create_order, []
+
+    def create_order(*args):
+        with db.session() as s:  # another buyer could take the row now
+            s.execute(select(StoreItem).where(StoreItem.id == item).with_for_update(nowait=True))
+            s.rollback()
+        free.append(True)
+        return real(*args)
+
+    monkeypatch.setattr(fake, "create_order", create_order)
+    monkeypatch.setattr(gateway, "get_gateway", lambda: fake)
+    monkeypatch.setattr(core, "get_gateway", lambda: fake)
+    cart(client, user, lines=[{"item_id": item, "qty": 1}])
+    assert free == [True] and get(StoreItem, item).stock == 0
+    # gone between the look and the taking: nothing is kept
+    monkeypatch.setattr(orders, "_left", lambda *a: True)
+    cart(client, user, lines=[{"item_id": item, "qty": 1}], expect=409)
+    assert count(StoreOrder) == 1
+
+
+def test_a_host_who_does_not_come(client, admin, user, monkeypatch):
+    monkeypatch.setenv("CALL_PROVIDER", "fake")
+    config.get_settings.cache_clear()
+    host, live, order_id = paid_live(client, admin, user, monkeypatch)
+    change(LiveSession, live, starts_at=db.now() - timedelta(minutes=5))
+    act(client, user, f"/store/orders/{order_id}/cancel", 409)  # the host still has a few minutes
+    change(LiveSession, live, starts_at=db.now() - timedelta(minutes=11))
+    assert state(client, user, order_id)["can_cancel"]
+    with db.session() as s:
+        orders.sweep_live(s)
+    assert get(LiveSession, live).state == "scheduled"
+    change(LiveSession, live, starts_at=db.now() - timedelta(minutes=31))
+    act(client, host, f"/live/sessions/{live}/start", 409)  # too late
+    act(client, admin, f"/admin/live/{live}/start", 409)
+    with db.session() as s:
+        orders.sweep_live(s)
+        core.settle(s)
+    assert get(LiveSession, live).state == "cancelled"
+    assert state(client, user, order_id)["status"] == "refunded"
+
+
+def test_a_suspended_host(client, admin, user, monkeypatch):
+    monkeypatch.setenv("CALL_PROVIDER", "fake")
+    config.get_settings.cache_clear()
+    host, live, order_id = paid_live(client, admin, user, monkeypatch)
+    act(client, host, f"/live/sessions/{live}/start")
+    change(Astrologer, "host1", status="suspended")
+    assert client.get("/api/v1/live/sessions").json()["items"] == []
+    act(client, user, f"/live/sessions/{live}/join", 409)
+    other = sign_in(client, monkeypatch, "other@example.com")
+    ticket(client, other, live, expect=404, expected_total_paise=9900)
+    providers.FAKE.closed.clear()
+    with db.session() as s:
+        orders.sweep_live(s)
+        core.settle(s)
+    assert get(LiveSession, live).state == "cancelled" and providers.FAKE.closed == ["live-" + live]
+    assert state(client, user, order_id)["status"] == "refunded"
+    # before the start a buyer may leave at once
+    later_one = add_live(client, admin, "host1", expect=422) or live
+    change(LiveSession, later_one, state="scheduled", starts_at=db.now())
+    change(StoreOrder, order_id, status="paid")
+    with db.session() as s:
+        assert orders.may_cancel(s, None, s.get(StoreOrder, order_id)) is None
+
+
+def test_return_reason_is_kept_only_on_the_order(client, admin, user):
+    on("store")
+    item = add_item(client, admin, stock=1)
+    order_id, _ = paid_goods(client, user, item)
+    for step in ("ship", "deliver"):
+        act(client, admin, f"/admin/store/orders/{order_id}/{step}")
+    act(client, user, f"/store/orders/{order_id}/return", reason="it arrived cracked")
+    row = get(StoreOrder, order_id)
+    assert "cracked" not in row.return_reason_enc and decrypt(row.return_reason_enc) == "it arrived cracked"
+    assert not any("cracked" in a.after for a in rows(m.AuditLog))
+    listed = client.get("/api/v1/admin/store/orders?status=return_requested", headers=admin).json()["items"]
+    assert listed[0]["return_reason"] == "it arrived cracked"
+    act(client, admin, f"/admin/store/refunds/{order_id}/return_accept")
+    with db.session() as s:
+        privacy.delete_account(s, s.get(db.User, uid(client, user)))
+    row = get(StoreOrder, order_id)
+    assert row.return_reason_enc is None and row.address_enc is None
+
+
+def test_staff_store_refunds_need_a_key_and_a_reason(client, admin, user):
+    on("store")
+    item = add_item(client, admin, stock=1)
+    order_id, intent = paid_goods(client, user, item)
+    path = f"/api/v1/admin/store/refunds/{order_id}/cancel"
+    assert client.post(path, json={}, headers={**admin, **key()}).status_code == 422
+    assert client.post(path, json={"reason": "no stock"}, headers=admin).status_code == 400
+    same = key()
+    for _ in range(2):
+        reply = client.post(path, json={"reason": "no stock"}, headers={**admin, **same})
+        assert reply.status_code == 200 and reply.json()["status"] == "refunded"
+    assert count(m.Refund) == 1 and count(m.AuditLog, m.AuditLog.action == "order_cancel") == 1
+
+
+def test_addresses_are_shown_only_while_needed_and_then_cleared(client, admin, user):
+    on("store")
+    item = add_item(client, admin, stock=2)
+    order_id, _ = paid_goods(client, user, item)
+    listed = client.get("/api/v1/admin/store/orders?status=paid", headers=admin).json()["items"]
+    assert listed[0]["address"]["city"] == "Pune" and count(m.AuditLog, m.AuditLog.action == "address_view") == 1
+    waiting = cart(client, user, lines=[{"item_id": item, "qty": 1}])["order"]["id"]
+    unpaid = client.get("/api/v1/admin/store/orders?status=awaiting_payment", headers=admin).json()["items"]
+    assert unpaid[0]["address"] is None and count(m.AuditLog, m.AuditLog.action == "address_view") == 1
+    for step in ("ship", "deliver"):
+        act(client, admin, f"/admin/store/orders/{order_id}/{step}")
+    act(client, user, f"/store/orders/{waiting}/cancel")
+    start = db.now()
+    with db.session() as s:
+        orders.clear_addresses(s, start)
+        orders.clear_addresses(s, start + timedelta(days=29))
+    assert get(StoreOrder, order_id).address_enc
+    act(client, user, f"/store/orders/{order_id}/return", reason="broken")  # open again: the clock stops
+    with db.session() as s:
+        orders.clear_addresses(s, start + timedelta(days=31))
+    assert get(StoreOrder, order_id).address_enc and get(StoreOrder, order_id).closed_at is None
+    assert get(StoreOrder, waiting).address_enc is None
+    act(client, admin, f"/admin/store/orders/{order_id}/return_reject")
+    with db.session() as s:
+        orders.clear_addresses(s, start)
+        orders.clear_addresses(s, start + timedelta(days=31))
+    assert get(StoreOrder, order_id).address_enc is None
+
+
+def test_looked_at_again_under_the_lock(client, admin, user, monkeypatch):
+    _, live, order_id = paid_live(client, admin, user, monkeypatch)
+    change(Astrologer, "host1", status="suspended")
+    monkeypatch.setattr(orders, "host_approved", lambda *a: True)  # approved again meanwhile
+    with db.session() as s:
+        orders.sweep_live(s)
+        assert not orders.refund_blocks(s, None)
+    assert get(LiveSession, live).state == "scheduled" and get(StoreOrder, order_id).status == "paid"

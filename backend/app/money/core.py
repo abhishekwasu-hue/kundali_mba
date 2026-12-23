@@ -631,6 +631,11 @@ def fail_refund(db: Session, payment: Payment, refund: Refund) -> None:
         ledger.move_user(db, payment.user_id, held, "refund_clearing", "refund_release", ref=refund.id,
                          funding_path=lot.funding_path)  # fmt: skip
         lot.remaining_paise += held
+    if payment.product_type in STORE_NAMES and not payment.ungranted:
+        from backend.app.store import orders
+
+        db.flush()
+        orders.refund_failed(db, payment)
 
 
 def send_refund(db: Session, refund_id: str) -> Refund:
@@ -782,12 +787,13 @@ def _correct_refund(db: Session, payment: Payment, refund: Refund) -> None:
     if payment.ungranted:
         return
     alert(db, "creditNoteToReverse", refund.id)  # credit notes are append-only: the accountant issues a debit note
-    if refund.auto:
-        return
-    if was_full and payment.product_type in STORE_NAMES:
+    if payment.product_type in STORE_NAMES:
         from backend.app.store import orders
 
-        orders.unrefunded(db, payment)
+        if not orders.refund_failed(db, payment) and was_full and not refund.auto:
+            orders.unrefunded(db, payment)
+    if refund.auto:
+        return
     if was_full and payment.product_type == "report":
         order = db.get(ReportOrder, payment.target_id)
         if order and order.status == "refunded":

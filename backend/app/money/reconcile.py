@@ -24,6 +24,7 @@ from backend.app.money.models import (
     WalletAccount,
 )
 from backend.app.security import new_id
+from backend.app.store.models import LiveSession, StoreOrder
 
 
 def _problems(db: Session, current: datetime):
@@ -47,6 +48,11 @@ def _problems(db: Session, current: datetime):
             or_(LedgerEntry.ref == refund.id, LedgerEntry.txn_id == refund.id)))  # fmt: skip
         if booked != refund.amount_paise:
             yield "refundMismatch", refund.id
+    unsettled = select(StoreOrder.id).join(LiveSession, LiveSession.id == StoreOrder.ref_id).where(
+        StoreOrder.kind == "live", StoreOrder.status.in_(("awaiting_payment", "paid")),
+        LiveSession.state.in_(("ended", "cancelled")))  # fmt: skip
+    for order_id in db.scalars(unsettled):
+        yield "liveOrderUnsettled", order_id
     for sub_id in db.scalars(select(Subscription.id).where(Subscription.mandate_live,
                                                            Subscription.mandate_cancel != "")):  # fmt: skip
         yield "mandateNotCancelled", sub_id
