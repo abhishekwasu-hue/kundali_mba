@@ -45,7 +45,8 @@ def main() -> int:
             if problems:
                 failed += 1
                 print(row["id"], lang, problems[:3])
-    print(f"{len(charts)} charts x {len(NAMES)} languages = {checked} reports, {failed} with problems; {skipped} future-dated charts skipped")
+    print(f"{len(charts)} charts x {len(NAMES)} languages = {checked} reports, {failed} with problems;"
+          f" {skipped} future-dated charts skipped")
     return 1 if failed else 0
 
 

@@ -34,11 +34,13 @@ def snapshot(url) -> dict:
     """Every table's row count and a digest of its rows, and the sequences."""
     out = {}
     for (table,) in sql(url, "select tablename from pg_tables where schemaname = 'public' order by 1"):
-        out[table] = tuple(sql(url, f'select count(*), md5(coalesce(string_agg(t::text, chr(10) order by t::text), \'\'))'  # noqa: S608
-                                    f' from "{table}" t')[0])  # fmt: skip
+        digest = "md5(coalesce(string_agg(t::text, chr(10) order by t::text), ''))"
+        out[table] = tuple(sql(url, f'select count(*), {digest} from "{table}" t')[0])  # noqa: S608
     out["(sequences)"] = sql(url, "select sequencename, last_value from pg_sequences order by 1")
-    out["(constraints and indexes)"] = sql(url, "select conname from pg_constraint order by 1") + sql(
-        url, "select tablename, indexname, indexdef like 'CREATE UNIQUE%' from pg_indexes where schemaname = 'public' order by 1, 2")  # names only: PostgreSQL rewrites the casts in a reloaded partial index
+    # index names only: PostgreSQL rewrites the casts in the definition of a reloaded partial index
+    indexes = ("select tablename, indexname, indexdef like 'CREATE UNIQUE%' from pg_indexes"
+               " where schemaname = 'public' order by 1, 2")  # fmt: skip
+    out["(constraints and indexes)"] = sql(url, "select conname from pg_constraint order by 1") + sql(url, indexes)
     return out
 
 
@@ -71,7 +73,8 @@ def main() -> None:
                 sql(admin, f'create database "{url.database}"')
             subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=ROOT, env=env, check=True,  # noqa: S603
                            capture_output=True)  # fmt: skip
-            sql(source, "insert into feature_flags (name, enabled, updated_at) values (:n, true, now())", n=MARK)  # Devanagari must survive
+            flag = "insert into feature_flags (name, enabled, updated_at) values (:n, true, now())"
+            sql(source, flag, n=MARK)  # Devanagari must survive
             sql(source, "insert into places (id, name, district, state, country, latitude, longitude, population)"
                         " values (1, 'Pune', '', '', 'IN', 18.5, 73.8, 1)")  # fmt: skip
             before = snapshot(source)

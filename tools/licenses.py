@@ -1,7 +1,7 @@
 """Inventory of production dependencies and their licences, read from the installed packages.
 
     python tools/licenses.py --check    # fails if a production Python package is GPL/AGPL or of unknown licence
-    python tools/licenses.py --write    # rewrites docs/LICENSES_INVENTORY.md (Python and Dart; run `flutter pub get` first)
+    python tools/licenses.py --write    # rewrites docs/LICENSES_INVENTORY.md (run `flutter pub get` first)
 
 Python: everything the two requirements files pull in. Dart: every hosted package of app/pubspec.lock (development
 packages included, marked), the licence recognised from the text of its LICENSE file. docs/LICENSES.md holds the

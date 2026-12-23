@@ -186,7 +186,8 @@ def report(browser, admin: str, user: str) -> None:
 def consultation(browser, admin: str, user: str) -> None:
     astro = sign_in("astro@example.com")
     application = {"display_name": "Test Astrologer", "experience_years": 5, "systems": ["parashari"],
-                   "languages": ["en"], "skills": ["vedic"], "sample_work": "A plain reading of a chart. " * 3}  # fmt: skip
+                   "languages": ["en"], "skills": ["vedic"],
+                   "sample_work": "A plain reading of a chart. " * 3}  # fmt: skip
     astro_id = call("/astrologer/application", application, astro)["id"]
     charts = call("/astrologer/test", token=astro)["charts"]
     answers = [{"chart_id": c["id"], "text": "This period asks for patience, it seems."} for c in charts]

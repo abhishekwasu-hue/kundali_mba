@@ -70,7 +70,7 @@ def main() -> None:
         with engine.begin() as c:
             c.execute(text("DROP SCHEMA public CASCADE"))
             c.execute(text("CREATE SCHEMA public"))
-        subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=ROOT, env=env, check=True)
+        subprocess.run([sys.executable, "-m", "alembic", "upgrade", "head"], cwd=ROOT, env=env, check=True)  # noqa: S603
         with engine.begin() as c:
             for pid, name, local, state, lat, lon in PLACES:
                 c.execute(text("INSERT INTO places (id, name, name_mr, name_hi, district, state, country, latitude,"
@@ -81,15 +81,15 @@ def main() -> None:
         engine.dispose()
 
         log = (tmp / "api.log").open("w")
-        api = subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.app.main:app", "--port", str(API_PORT),
+        api = subprocess.Popen([sys.executable, "-m", "uvicorn", "backend.app.main:app", "--port", str(API_PORT),  # noqa: S603
                                 "--no-access-log"], cwd=ROOT, env=env, stdout=log, stderr=log)  # fmt: skip
-        site = subprocess.Popen([sys.executable, "-m", "http.server", str(WEB_PORT), "--bind", "127.0.0.1"],
+        site = subprocess.Popen([sys.executable, "-m", "http.server", str(WEB_PORT), "--bind", "127.0.0.1"],  # noqa: S603
                                 cwd=web, env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)  # fmt: skip
         try:
             wait(f"{API}/api/health", api)
             wait(WEB, site)
             for script, args in (("e2e.py", [WEB]), ("e2e_journey.py", [API, WEB])):
-                subprocess.run([sys.executable, str(ROOT / "tools" / script), *args], cwd=ROOT, env=env, check=True)
+                subprocess.run([sys.executable, str(ROOT / "tools" / script), *args], cwd=ROOT, env=env, check=True)  # noqa: S603
         except BaseException:
             print("--- API log (end) ---", *(tmp / "api.log").read_text(errors="replace").splitlines()[-40:], sep="\n")
             raise
