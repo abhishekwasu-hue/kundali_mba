@@ -60,3 +60,10 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B33 | Owner inputs (Phase 2 section 13) | Gateway test mode, "to be filled" placeholders, money flags off. | Not yet provided. M3 onward. || B34 | OpenAPI files | Each module's endpoint list is in `docs/modules/`; its OpenAPI file (`docs/modules/openapi/<module>.json`, generated from the Pydantic schemas) is written before that module's code. | Keeps one source of truth. M1 onward. |
 | B35 | Wallet balance on account deletion | Must be refunded or explicitly forfeited first. | Refund policy is the owner's. M3. |
 | B36 | Play and StoreKit server details | Confirm against current platform documentation before M3. | Not verified yet. M3. |
+| B37 | Sunrise definition for panchang | Centre of the disc without refraction (existing engine); moonrise uses upper limb and refraction. | Published panchangs often use the upper limb; a few minutes differ, also Rahu kalam. |
+| B38 | Panchang end times | Geometric positions, as the rest of the engine. | Apparent positions move them by up to a minute. |
+| B39 | Moonrise/moonset day | Civil day, midnight to midnight. | Some panchangs use sunrise to sunrise. |
+| B40 | Vashya, Yoni, Gana tables | Most common published version; `verified: false`. | Needs a check against a printed source. |
+| B41 | Cancelled Nadi/Bhakoot dosha | Score stays 0, dosha marked cancelled; Bhakoot exception only same or mutually friendly sign lords. | Some software awards full points. |
+| B42 | Manglik | Houses 1,2,4,7,8,12 from lagna, Moon, Venus; cancellations as coded; both partners = balanced. | Some traditions omit house 2. |
+| B43 | Matching with unknown birth time | Noon Moon, no warning yet; the API must warn when the nakshatra changes that day. | Module B matching. |
