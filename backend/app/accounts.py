@@ -6,7 +6,7 @@ from datetime import timedelta
 from pathlib import Path
 
 from fastapi import APIRouter, Header, HTTPException, Request, Response
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 
 from backend.app import idtoken, notices, otp, privacy
 from backend.app.config import get_settings
@@ -26,6 +26,7 @@ from backend.app.db import (
 )
 from backend.app.deps import DB, Me, Recent, roles_of, throttle, write_limit
 from backend.app.flags import feature
+from backend.app.money.models import ReportOrder
 from backend.app.notify import notify
 from backend.app.schemas import ConsentIn, IdTokenIn, MePatch, PhoneRequest, PhoneVerify, ProfileIn
 from backend.app.security import (
@@ -245,6 +246,7 @@ def delete_profile(profile_id: str, db: DB, me: Me):
     row = _owned(db, profile_id, me)
     db.execute(delete(ProfileHistory).where(ProfileHistory.profile_id == row.id))
     _drop_derived(db, row.id)
+    db.execute(update(ReportOrder).where(ReportOrder.profile_id == row.id).values(**privacy.WIPE_REPORT))
     db.execute(delete(Matching).where((Matching.a_profile_id == row.id) | (Matching.b_profile_id == row.id)))
     for search in db.scalars(select(MuhurtaSearch).where(MuhurtaSearch.user_id == me.id)):
         if row.id in decrypt(search.data_enc)["request"].get("profile_ids", []):

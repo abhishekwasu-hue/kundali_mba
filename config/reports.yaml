@@ -1,0 +1,35 @@
+# Paid report catalogue. price_paise null = not on sale (the owner sets prices; admin can override them).
+# `sections` are the sections of the composed analysis; "questions" stands for the user's question sections.
+reports:
+  career:
+    name_key: reportCareer
+    desc_key: reportCareerAbout
+    price_paise: null
+    sections: [personality, career, money, learning, coming_years, closing]
+    max_questions: 0
+    play_product_id: ""
+    apple_product_id: ""
+  family:
+    name_key: reportFamily
+    desc_key: reportFamilyAbout
+    price_paise: null
+    sections: [personality, family, health_mind, plan_12m, closing]
+    max_questions: 0
+    play_product_id: ""
+    apple_product_id: ""
+  year:
+    name_key: reportYear
+    desc_key: reportYearAbout
+    price_paise: null
+    sections: [planets_now, plan_12m, coming_years, closing]
+    max_questions: 0
+    play_product_id: ""
+    apple_product_id: ""
+  questions:
+    name_key: reportQuestions
+    desc_key: reportQuestionsAbout
+    price_paise: null
+    sections: [personality, questions, closing]
+    max_questions: 5
+    play_product_id: ""
+    apple_product_id: ""

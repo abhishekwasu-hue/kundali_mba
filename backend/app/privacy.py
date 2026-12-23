@@ -9,7 +9,7 @@ from collections.abc import Callable
 from datetime import date, datetime, timedelta
 from pathlib import Path
 
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
@@ -32,6 +32,21 @@ from backend.app.db import (
     User,
     now,
 )
+from backend.app.money.models import (
+    CreditLot,
+    CreditNote,
+    Entitlement,
+    IdempotencyKey,
+    Invoice,
+    LedgerEntry,
+    Payment,
+    Quote,
+    Refund,
+    ReportOrder,
+    Subscription,
+    Wallet,
+    WalletAccount,
+)
 from backend.app.notify import notify
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.security import decrypt, encrypt_bytes, new_id
@@ -42,6 +57,14 @@ ORPHAN_SECONDS = 3600
 # Later modules append checks that return a message code while an account must not be deleted
 # (an active session, an open dispute, a wallet balance).
 DELETE_BLOCKERS: list[Callable[[Session, User], str | None]] = []
+
+# Money rows stay after deletion, under a random key, without their personal content (docs/DATA_MODEL.md).
+ANONYMISE: dict[type, dict] = {
+    Wallet: {}, WalletAccount: {}, CreditLot: {}, Quote: {}, Payment: {}, Refund: {}, CreditNote: {},
+    Invoice: {"buyer_enc": None}, ReportOrder: {"data_enc": None, "document_enc": None, "profile_id": None},
+    Subscription: {}, Entitlement: {},
+}  # fmt: skip
+WIPE_REPORT = ANONYMISE[ReportOrder]
 
 
 def personal_models() -> list[type]:
@@ -84,6 +107,12 @@ def document(row: Kundli) -> dict:
 def build_zip(db: Session, user_id: str) -> bytes:
     data = {m.__tablename__: [_values(r) for r in owned(db, m, user_id)] for m in personal_models()}
     user = db.get(User, user_id)
+    mine = select(WalletAccount.id).where(WalletAccount.user_id == user_id)
+    entries = db.scalars(select(LedgerEntry).where(LedgerEntry.account_id.in_(mine)).order_by(LedgerEntry.id))
+    data["wallet_ledger"] = [
+        {"amount_paise": e.amount_paise, "kind": e.kind, "funding": e.funding_path, "at": e.at.isoformat()}
+        for e in entries
+    ]
     data["sign_in_methods"] = [n for n, v in (("email", user.email_hash), ("phone", user.phone_hash),
                                ("google", user.google_sub), ("apple", user.apple_sub)) if v]  # fmt: skip
     buffer = io.BytesIO()
@@ -173,6 +202,7 @@ def erase_stored(db: Session, user: User) -> None:
         db.execute(delete(model).where(model.user_id == user.id))
     db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.kind == "alerts"))
     user.horoscope_profile_id = None
+    db.execute(update(ReportOrder).where(ReportOrder.user_id == user.id).values(**WIPE_REPORT))
 
 
 def delete_account(db: Session, user: User) -> int:
@@ -185,9 +215,12 @@ def delete_account(db: Session, user: User) -> int:
     anonymous = new_id()
     for consent in owned(db, Consent, user_id):
         consent.user_id, consent.account_deleted_at = anonymous, now()
+    for model, wipe in ANONYMISE.items():
+        db.execute(update(model).where(model.user_id == user_id).values(user_id=anonymous, **wipe))
+    db.execute(delete(IdempotencyKey).where(IdempotencyKey.user_id == user_id))
     db.flush()
     for model in personal_models():
-        if model not in (User, Consent):
+        if model not in (User, Consent, *ANONYMISE):
             db.execute(delete(model).where(model.user_id == user_id))
     db.execute(delete(User).where(User.id == user_id))
     db.commit()
