@@ -38,6 +38,9 @@ class Event:
     amount_paise: int = 0
     currency: str = "INR"
     period_end: int | None = None  # unix seconds
+    product_id: str = ""  # store events: what the store says was bought
+    token: str = ""  # store events: the purchase token, to acknowledge after the grant
+    resumed: bool = False  # a cancellation was taken back in the store
 
 
 @dataclass
@@ -46,24 +49,30 @@ class StorePurchase:
     product_id: str
     account_id: str  # obfuscatedAccountId / appAccountToken: our payment id
     state: str = "purchased"  # purchased|pending|cancelled
+    period_end: datetime | None = None  # subscriptions: paid up to (naive UTC)
 
 
 class Store(Protocol):
-    def verify(self, product_id: str, token: str) -> StorePurchase: ...
+    def verify(self, product_id: str, token: str, subscription: bool) -> StorePurchase: ...
     def acknowledge(self, product_id: str, token: str, consumable: bool) -> None: ...
     def parse_notification(self, headers: dict, body: bytes) -> Event: ...  # raises BadSignature
     def report_external(self, payment_id: str, amount_paise: int) -> None: ...
+    def voided(self, since: datetime) -> list[Event]: ...  # refunds and revocations recorded by the store
 
 
-# Play and Apple need service credentials and are to be confirmed against current platform documentation
-# (docs/modules/money_core.md), so no adapter is installed by default.
+# Adapters put here replace the built-in ones (tests). Play is built from the environment (money/play.py);
+# there is no Apple adapter yet.
 STORES: dict[str, Store] = {}
 
 
 def get_store(name: str) -> Store:
-    if name not in STORES:
-        raise NotConfigured(name)
-    return STORES[name]
+    if name in STORES:
+        return STORES[name]
+    if name == "play":
+        from backend.app.money import play  # it uses this module
+
+        return play.from_settings()
+    raise NotConfigured(name)
 
 
 def _https(key_id: str, secret: str, method: str, path: str, body: dict | None, idempotency: str) -> dict:

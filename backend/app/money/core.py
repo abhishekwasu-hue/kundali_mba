@@ -31,6 +31,7 @@ from backend.app.money.models import (
 )
 from backend.app.notify import notify
 from backend.app.security import decrypt, encrypt, keyed_hash, new_id
+from backend.app.store.models import LiveSession, StoreOrder
 
 log = logging.getLogger(__name__)
 PAID = ("paid", "partially_refunded", "refunded")
@@ -98,6 +99,19 @@ def set_status(db: Session, payment: Payment, status: str, correction: bool = Fa
         raise ValueError(f"a payment cannot go from {payment.status} to {status}")
     db.add(PaymentEvent(payment_id=payment.id, from_status=payment.status, to_status=status))
     payment.status = status
+
+
+def store_product_id(db: Session, payment: Payment) -> str | None:
+    """The product this payment must have bought in its store; None when the owner has set none."""
+    if payment.product_type == "live_session":
+        live = db.get(LiveSession, getattr(db.get(StoreOrder, payment.target_id), "ref_id", ""))
+        item = {"play_product_id": live.play_product_id, "apple_product_id": live.apple_product_id} if live else {}
+    elif payment.product_type == "wallet_recharge":
+        item = billing.billing_config(db)["wallet"].get("store_products", {}).get(str(payment.amount_paise), {})
+    else:
+        items = billing.catalogue(db) if payment.product_type == "report" else billing.plans(db)
+        item = items.get(payment.product_id, {})
+    return item.get(f"{payment.provider}_product_id") or None
 
 
 def description_key(db: Session, payment: Payment) -> str:
@@ -733,6 +747,10 @@ def provider_refunded(db: Session, provider: str, payment_ref: str, refund_ref: 
         raise Retry("refund before its payment")
     known = _find_refund(db, payment, refund_ref, amount)
     if known is None:
+        if not amount and provider != "razorpay":  # a store takes a whole purchase back and names no amount
+            amount = payment.amount_paise - refunded_total(db, payment.id)
+            if not amount:
+                return
         if not 0 < amount <= payment.amount_paise - refunded_total(db, payment.id):
             alert(db, "refundTooLarge", payment.id)
             return

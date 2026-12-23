@@ -85,6 +85,12 @@ class Settings(BaseSettings):
     razorpay_key_id: str = ""
     razorpay_key_secret: str = ""
     razorpay_webhook_secret: str = ""
+    # Google Play Billing. All four are needed before anything is sold through Play.
+    play_package_name: str = ""
+    play_service_account_b64: str = ""  # the service account's JSON key file, base64
+    play_push_audience: str = ""  # audience of the authenticated Pub/Sub push subscription
+    play_push_service_account: str = ""  # the service account that subscription signs with
+    play_allow_test_purchases: bool = False  # license testers' free purchases, granted in production only when true
     billing_file: str = ""  # empty = config/billing.yaml
     reports_file: str = ""  # empty = config/reports.yaml
     consult_file: str = ""  # empty = config/consult.yaml

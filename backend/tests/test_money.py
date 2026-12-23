@@ -54,7 +54,7 @@ class FakeStore:
         self.purchases, self.acknowledged, self.external = {}, [], []
         self.fail_ack = self.fail_report = False
 
-    def verify(self, product_id, token):
+    def verify(self, product_id, token, subscription):
         if token not in self.purchases:
             raise gateway.BadSignature(token)
         return self.purchases[token]
@@ -73,6 +73,9 @@ class FakeStore:
         if self.fail_report:
             raise OSError("down")
         self.external.append(payment_id)
+
+    def voided(self, since):
+        return []
 
 
 def _reset(url):
@@ -751,7 +754,7 @@ def test_play_and_apple_purchases_are_verified_on_the_server(client, user, store
         store.purchases[token] = gateway.StorePurchase("tx-" + provider, product, "someone-else")
         verify(422)
         store.purchases[token] = gateway.StorePurchase("tx-" + provider, product, intent["payment_id"], "pending")
-        verify(422)
+        verify(409)  # not paid yet
         verify(404, payment="nothing")
         store.purchases[token] = gateway.StorePurchase("tx-" + provider, product, intent["payment_id"])
         store.fail_ack = True

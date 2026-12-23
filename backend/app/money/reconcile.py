@@ -1,6 +1,8 @@
 """Daily check that the books agree (docs/modules/money_core.md). It reports differences; the only things it
 changes are refunds and cancellations already asked for."""
 
+import logging
+from contextlib import suppress
 from datetime import datetime, timedelta
 
 from sqlalchemy import func, or_, select, update
@@ -8,8 +10,9 @@ from sqlalchemy.orm import Session
 
 from backend.app.consult import earnings, retention
 from backend.app.db import now
-from backend.app.money.core import PAID, alert, poll_refund, settle
-from backend.app.money.gateway import NotConfigured, get_gateway
+from backend.app.money import events
+from backend.app.money.core import PAID, Retry, alert, poll_refund, settle
+from backend.app.money.gateway import NotConfigured, get_gateway, get_store
 from backend.app.money.models import (
     CreditLot,
     Invoice,
@@ -25,6 +28,8 @@ from backend.app.money.models import (
 )
 from backend.app.security import new_id
 from backend.app.store.models import LiveSession, StoreOrder
+
+log = logging.getLogger(__name__)
 
 
 def _problems(db: Session, current: datetime):
@@ -87,12 +92,29 @@ def _problems(db: Session, current: datetime):
             yield "gatewayUnreachable", payment.id
 
 
+def voided_purchases(db: Session, current: datetime) -> None:
+    """Store refunds whose notification never arrived. Each is applied once, whichever way it came."""
+    try:
+        found = get_store("play").voided(current - timedelta(days=29))
+    except NotConfigured:
+        return
+    except Exception as error:
+        log.warning("voided purchases not read: %s", type(error).__name__)
+        alert(db, "storeUnreachable", "play")
+        db.commit()
+        return
+    for event in found:
+        with suppress(Retry):  # its payment is not known yet: asked again tomorrow, reported after a while
+            events.receive(db, "play", event, b"")
+
+
 def run(db: Session, at: datetime | None = None) -> ReconciliationRun:
     """One reconciliation, committed. Pending refunds are looked up and owed cancellations tried first."""
     current = at or now()
     waiting = select(Refund.id).where(Refund.status == "pending", Refund.provider_refund_id.is_not(None))
     for refund_id in db.scalars(waiting).all():
         poll_refund(db, refund_id)
+    voided_purchases(db, current)
     settle(db)
     found = list(_problems(db, current))
     record = ReconciliationRun(id=new_id(), at=current, alerts=len(found),

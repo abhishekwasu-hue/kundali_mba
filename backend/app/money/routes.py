@@ -1,6 +1,7 @@
 """Money, paid reports and subscriptions. A module flag stops new purchases only: webhooks, history, invoices,
 cancellations and refunds are always on."""
 
+import logging
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, Response
@@ -24,9 +25,9 @@ from backend.app.money.models import (
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
-from backend.app.store.models import LiveSession, StoreOrder
 from backend.narrator.schema import Lang
 
+log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1", tags=["money"])
 Key = Annotated[str | None, Header(alias="Idempotency-Key")]
 Platform = Literal["web", "android", "ios"]
@@ -181,35 +182,43 @@ def _verify(db, me: User, provider: str, payment_id: str, token: str) -> dict:
     payment = db.get(Payment, payment_id)
     if payment is None or payment.user_id != me.id or payment.provider != provider:
         raise HTTPException(404, "not found")
-    consumable = payment.product_type != "subscription"
-    items = billing.catalogue(db) if payment.product_type == "report" else billing.plans(db)
-    if payment.product_type == "live_session":
-        live = db.get(LiveSession, getattr(db.get(StoreOrder, payment.target_id), "ref_id", ""))
-        item = {"play_product_id": live.play_product_id, "apple_product_id": live.apple_product_id} if live else {}
-    elif payment.product_type == "wallet_recharge":
-        item = billing.billing_config(db)["wallet"].get("store_products", {}).get(str(payment.amount_paise), {})
-    else:
-        item = items.get(payment.product_id, {})
-    product_id = item.get(f"{provider}_product_id")
+    subscription = payment.product_type == "subscription"
+    product_id = core.store_product_id(db, payment)
+    if product_id is None:
+        raise HTTPException(409, "priceUnavailable")
     try:
-        purchase = store.verify(product_id, token)
+        purchase = store.verify(product_id, token, subscription)
     except BadSignature as error:
         raise HTTPException(422, "purchaseNotVerified") from error
-    if (purchase.state, purchase.product_id, purchase.account_id) != ("purchased", product_id, payment.id):
+    except Exception as error:  # the store did not answer: nothing is known, the app asks again
+        raise HTTPException(503, "somethingWrong") from error
+    if (purchase.product_id, purchase.account_id) != (product_id, payment.id):
         raise HTTPException(422, "purchaseNotVerified")
-    captured = core.capture(db, provider, payment.provider_ref, purchase.transaction_id, payment.amount_paise,
-                            payment.currency)  # fmt: skip
-    db.commit()
-    # acknowledged only if this is the transaction recorded for the order; otherwise the store returns the money
-    if captured is None or captured.provider_payment_id != purchase.transaction_id:
-        raise HTTPException(409, "alreadyProcessed")
-    try:  # after the grant; a failure is retried by verifying again
-        store.acknowledge(product_id, token, consumable)
+    if purchase.state == "pending":  # cash or a slow bank: granted by the store's notification when it completes
+        raise HTTPException(409, "paymentPending")
+    if purchase.state != "purchased" or not purchase.transaction_id:
+        raise HTTPException(422, "purchaseNotVerified")
+    # a later renewal of a subscription is booked from the store's notification, not from the app
+    renewal = subscription and payment.status in core.PAID and payment.provider_payment_id != purchase.transaction_id
+    if not renewal:
+        captured = core.capture(db, provider, payment.provider_ref, purchase.transaction_id, payment.amount_paise,
+                                payment.currency, period_end=purchase.period_end)  # fmt: skip
+        db.commit()
+        # acknowledged only if this is the transaction recorded for the order; else the store returns the money
+        if captured is None or captured.provider_payment_id != purchase.transaction_id:
+            raise HTTPException(409, "alreadyProcessed")
+    _acknowledge(db, store, payment, product_id, token)
+    return {"payment_id": payment.id, "status": payment.status}
+
+
+def _acknowledge(db, store, payment: Payment, product_id: str, token: str) -> None:
+    """After the grant; a failure is retried by verifying again, or by the store sending its notification again."""
+    try:
+        store.acknowledge(product_id, token, payment.product_type != "subscription")
     except Exception as error:
         core.alert(db, "notAcknowledged", payment.id)
         db.commit()
         raise HTTPException(503, "somethingWrong") from error
-    return {"payment_id": payment.id, "status": payment.status}
 
 
 @router.post("/payments/play/verify", dependencies=[write_limit])
@@ -241,10 +250,18 @@ def webhook(provider: Literal["razorpay", "play", "apple"], request: Request, db
         raise HTTPException(503, "paymentsUnavailable") from error
     except (BadSignature, ValueError, AttributeError, TypeError) as error:
         raise HTTPException(400, "badSignature") from error
+    except Exception as error:  # the store's API did not answer while reading the notification: send it again
+        log.warning("notification not read: %s", type(error).__name__)
+        raise HTTPException(503, "somethingWrong") from error
     try:
         fresh = events.receive(db, provider, event, body)
     except core.Retry as error:
         raise HTTPException(409, "tryAgain") from error
+    # a purchase the app never came back for is consumed or acknowledged from here, or Google takes it back
+    if provider == "play" and event.type in ("paid", "sub_charged"):
+        bought = core.by_transaction(db, provider, event.payment_ref)
+        if bought and bought.status in core.PAID and not bought.ungranted:
+            _acknowledge(db, get_store(provider), bought, event.product_id, event.token)
     return {"ok": True, "duplicate": not fresh}
 
 

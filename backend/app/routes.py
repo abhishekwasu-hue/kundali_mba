@@ -15,6 +15,7 @@ from backend.app.db import Job, Kundli, ReportCost, User, now
 from backend.app.deps import DB, Me, Recent, current_user, issue_token, require, throttle
 from backend.app.flags import flags
 from backend.app.mail import get_sender
+from backend.app.money.gateway import NotConfigured, get_gateway, get_store
 from backend.app.part1 import panchang_card
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import EmailVerify, KundliRequest, OtpRequest, PreviewRequest, TopicChoice
@@ -55,12 +56,24 @@ REPORT_YEARS = (1900, 2100)
 # -- public ------------------------------------------------------------------------------------------------
 
 
+def payments_ready() -> dict:
+    """Which payment providers have their keys. The app offers no pay button for one that has not."""
+    ready = {}
+    for name, build in (("gateway", get_gateway), ("play", lambda: get_store("play"))):
+        try:
+            build()
+            ready[name] = True
+        except NotConfigured:
+            ready[name] = False
+    return ready
+
+
 @router.get("/meta")
 def meta(db: DB):
     s = get_settings()
     free = "*" if s.free_sections == "*" else s.free_sections.split(",")
     return {"max_questions": s.max_questions, "privacy_email": s.privacy_contact_email, "free_sections": free,
-            "features": sorted(name for name, on in flags(db).items() if on)}
+            "features": sorted(name for name, on in flags(db).items() if on), "payments": payments_ready()}
 
 
 @router.post("/places/search")

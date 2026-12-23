@@ -36,9 +36,26 @@ def receive(db: Session, provider: str, event: Event, raw: bytes) -> bool:
     return True
 
 
+def right_product(db: Session, payment: Payment, e: Event) -> bool:
+    """A store sale must be of the product the order was for: the buyer chooses both the product and the order id
+    it carries. A cheaper product bought against a dearer order buys nothing (the store returns the money when it
+    is not acknowledged)."""
+    if payment.provider != "play" or e.product_id == core.store_product_id(db, payment):
+        return True
+    core.alert(db, "productMismatch", payment.id)
+    return False
+
+
 def apply(db: Session, provider: str, e: Event, aged: bool = False) -> None:
     if e.type == "paid":
-        core.capture(db, provider, e.order_ref, e.payment_ref, e.amount_paise, e.currency)
+        amount, currency = e.amount_paise, e.currency
+        if provider != "razorpay":  # a store notification carries no price: the order's own
+            order = core.locked_payment(db, Payment.provider == provider, Payment.provider_ref == e.order_ref)
+            if order:
+                if not right_product(db, order, e):
+                    return
+                amount, currency = amount or order.amount_paise, currency or order.currency
+        core.capture(db, provider, e.order_ref, e.payment_ref, amount, currency)
     elif e.type == "failed":
         core.failed(db, provider, e.order_ref)
     elif e.type == "refunded":
@@ -52,7 +69,7 @@ def apply(db: Session, provider: str, e: Event, aged: bool = False) -> None:
 def _subscription(db: Session, provider: str, e: Event) -> None:
     sub = db.scalars(select(Subscription).where(Subscription.provider_ref == e.subscription_ref)
                      .with_for_update()).first()  # fmt: skip
-    if sub is None:
+    if sub is None or (provider == "play" and sub.path != "play"):  # a store names only its own subscriptions
         core.alert(db, "unknownSubscription", e.subscription_ref)
         return
     if e.type == "sub_cancelled":
@@ -66,6 +83,11 @@ def _subscription(db: Session, provider: str, e: Event) -> None:
     end = datetime.fromtimestamp(e.period_end, UTC).replace(tzinfo=None) if e.period_end else None
     if db.scalars(select(Payment).where(Payment.provider == provider,
                                         Payment.provider_payment_id == e.payment_ref)).first():  # fmt: skip
+        if e.resumed and sub.status == "active":
+            sub.cancel_at_period_end = False
+        return
+    any_charge = db.scalars(select(Payment).where(Payment.target_id == sub.id)).first()
+    if any_charge and not right_product(db, any_charge, e):
         return
     first = core.locked_payment(db, Payment.target_id == sub.id, Payment.status.in_(("created", "failed")))
     if first is None:  # a renewal: a new payment on the terms of the last one
