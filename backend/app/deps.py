@@ -1,0 +1,112 @@
+"""Shared route dependencies: database, signed-in user, roles and throttling."""
+
+import time
+from datetime import timedelta
+from typing import Annotated
+
+from fastapi import Depends, Header, HTTPException, Request
+from sqlalchemy import select
+from sqlalchemy.orm import Session
+
+from backend.app.config import get_settings
+from backend.app.db import User, UserRole, now
+from backend.app.flags import database
+from backend.app.security import TOKEN_DAYS, keyed_hash, limiter, make_token, read_token
+
+RECENT_SECONDS = 600
+STAFF_SECONDS = 8 * 3600
+STAFF_ROLES = {"support", "moderator", "finance", "admin"}
+# least privilege: a role lists only what it may do; later modules add their permissions here
+ROLE_PERMISSIONS: dict[str, set[str]] = {
+    "astrologer": {"consult.serve"},
+    "support": {"tickets.handle"},
+    "moderator": {"reviews.moderate"},
+    "finance": {"money.view"},
+    "admin": {"stats.view", "roles.grant", "content.edit", "tickets.handle", "reviews.moderate", "money.view"},
+}
+
+DB = Annotated[Session, Depends(database)]
+
+
+def admin_hashes() -> set[str]:
+    return {keyed_hash("email:" + a.strip().lower()) for a in get_settings().admin_emails.split(",") if a.strip()}
+
+
+def roles_of(db: Session, user: User) -> set[str]:
+    found = set(db.scalars(select(UserRole.role).where(UserRole.user_id == user.id)))
+    if user.email_proven and user.email_hash in admin_hashes():
+        found.add("admin")
+    return found | {"guest" if user.is_guest else "user"}
+
+
+def issue_token(db: Session, user: User) -> str:
+    staff = roles_of(db, user) & STAFF_ROLES
+    return make_token(user.id, user.token_version or 0, STAFF_SECONDS if staff else TOKEN_DAYS * 86400)
+
+
+def token_user(db: Session, authorization: str) -> tuple[User, int] | None:
+    """The user of a bearer token that is genuine and not revoked, with the time of that sign-in."""
+    claims = read_token(authorization.removeprefix("Bearer ").strip())
+    if claims is None:
+        return None
+    user_id, issued, version = claims
+    user = db.get(User, user_id)
+    if user is None or (user.token_version or 0) != version:
+        return None
+    if time.time() - issued > STAFF_SECONDS and roles_of(db, user) & STAFF_ROLES:
+        return None
+    if user.last_seen_at is None or now() - user.last_seen_at > timedelta(hours=1):
+        user.last_seen_at = now()  # guests are removed after a period without use
+        db.commit()
+    return user, issued
+
+
+def current_user(db: DB, authorization: str = Header("")) -> User:
+    found = token_user(db, authorization)
+    if found is None:
+        raise HTTPException(401, "not signed in")
+    return found[0]
+
+
+Me = Annotated[User, Depends(current_user)]
+
+
+def recent_user(db: DB, authorization: str = Header("")) -> User:
+    """For export and deletion: a signed-in account must have signed in within 10 minutes. A guest cannot."""
+    found = token_user(db, authorization)
+    if found is None:
+        raise HTTPException(401, "not signed in")
+    user, issued = found
+    if not user.is_guest and time.time() - issued > RECENT_SECONDS:
+        raise HTTPException(403, "recentSignInNeeded")
+    return user
+
+
+Recent = Annotated[User, Depends(recent_user)]
+
+
+def _write_limit(me: Me) -> None:
+    if not limiter.allow(f"write:{me.id}", get_settings().write_limit_per_hour):
+        raise HTTPException(429, "rateLimited")
+
+
+write_limit = Depends(_write_limit)
+
+
+def require(role: str, permission: str):
+    """Dependency for staff routes: the user holds `role` (or is admin) and that role allows `permission`."""
+
+    def check(db: DB, me: Me) -> User:
+        held = roles_of(db, me)
+        acting = role if role in held else "admin" if "admin" in held else None
+        if acting is None or permission not in ROLE_PERMISSIONS.get(acting, set()):
+            raise HTTPException(403, "admin only" if role == "admin" else "forbidden")
+        return me
+
+    return Depends(check)
+
+
+def throttle(request: Request, name: str, limit: int) -> None:
+    client = request.client.host if request.client else "unknown"
+    if not limiter.allow(f"{name}:{client}", limit):
+        raise HTTPException(429, "rateLimited")

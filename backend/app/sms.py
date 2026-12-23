@@ -1,0 +1,36 @@
+"""Phone code delivery behind the OtpSender adapter. Codes and numbers are never logged."""
+
+import logging
+
+from backend.app.config import get_settings
+from backend.app.mail import OtpSender
+
+log = logging.getLogger(__name__)
+
+
+class LogSender:
+    """Development default: nothing is sent; only the fact is logged."""
+
+    def send(self, address: str, code: str) -> None:
+        log.info("phone sign-in code issued (log provider, not sent)")
+
+
+class Msg91Sender:
+    def send(self, address: str, code: str) -> None:
+        raise NotImplementedError("msg91 is not connected yet")
+
+
+class TwilioSender:
+    def send(self, address: str, code: str) -> None:
+        raise NotImplementedError("twilio is not connected yet")
+
+
+PROVIDERS = {"log": LogSender, "msg91": Msg91Sender, "twilio": TwilioSender}
+
+
+def get_sms_sender() -> OtpSender:
+    s = get_settings()
+    # the stubs and, in production, the log provider cannot deliver a code
+    if s.otp_sms_provider != "log" or s.production:
+        raise RuntimeError("no working phone code provider is configured")
+    return PROVIDERS["log"]()

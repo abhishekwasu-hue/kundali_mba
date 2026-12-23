@@ -35,3 +35,13 @@ sign-in, profile list and editor, consent notices, privacy centre (export, delet
   settings.
 - Deletion is refused with a clear message while a session is active or a dispute is open; a wallet balance must be
   refunded or explicitly forfeited first; subscriptions are cancelled.
+
+## Consent and sign-in rules (M1 security review)
+
+- `GET /notices` lists the current notice versions; `POST /me/consents` accepts published versions only.
+- Profiles are stored only with an active `storage` consent (`needConsent`). The kundli form's boxes are recorded in
+  `consents`. Withdrawing `storage` stops new storage and offers erasure (`DELETE /me/consents/storage?erase=true`).
+- Google joins accounts by email only for `@gmail.com` or Workspace (`hd`) addresses; otherwise the person signs in
+  with the emailed code and links Google. Admin comes only from an address proven by our own emailed code.
+- Deferred to M6: grievances, breach records, role-grant routes and the audit log.
+

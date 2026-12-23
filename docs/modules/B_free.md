@@ -24,3 +24,14 @@ today, week/month/year, panchang + month view, festival calendar, matching form 
 
 ## Notes
 
+Interface between API (`backend/app`) and text (`backend/narrator`, `content/`): the API computes with `engine` and
+passes results; the narrator returns `{title, sections: [{id, heading, items: [str]}]}` in mr, hi or en and never
+calculates.
+
+- `backend.narrator.horoscope.compose(facts: HoroscopeFacts, lang, seen: set[str]) -> (doc, used_hashes)`;
+  `HoroscopeFacts` (defined there): period, date, moon_sign, lagna sign or None, transits of the period, BAV bindus,
+  running dasha and pratyantar (None without birth time). No sentence repeats for a profile within
+  `horoscope.no_repeat_days` (30).
+- `backend.narrator.free_texts`: `matching(ashtakoota, manglik, lang)`, `panchang_labels(lang)`, `muhurta(result,
+  lang)`, `festivals(calendar, lang)`, `varshaphal(result, lang)`, `alerts(events, lang)`.
+- Learn articles: `content/learn/<lang>/<slug>.md`.

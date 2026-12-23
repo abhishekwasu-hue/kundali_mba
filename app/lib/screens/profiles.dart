@@ -1,0 +1,375 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../api.dart';
+import '../form_model.dart';
+import '../generated/strings.g.dart';
+import '../state.dart';
+import '../widgets/common.dart';
+import 'account.dart';
+import 'pages.dart';
+import 'place_field.dart';
+
+const relations = ['self', 'spouse', 'child', 'parent', 'sibling', 'relative', 'friend', 'other'];
+
+class ProfilesScreen extends ConsumerStatefulWidget {
+  const ProfilesScreen({super.key});
+
+  @override
+  ConsumerState<ProfilesScreen> createState() => _ProfilesScreenState();
+}
+
+class _ProfilesScreenState extends ConsumerState<ProfilesScreen> with Busy {
+  int _version = 0;
+
+  Future<(List<Map<String, dynamic>>, String?)> _load() async {
+    final api = ref.read(apiProvider);
+    final profiles = await api.profiles();
+    return (profiles, (await api.me())['horoscope_profile_id'] as String?);
+  }
+
+  Future<void> _open(String id) async {
+    await context.push('/profiles/$id');
+    if (mounted) setState(() => _version++);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Shell(
+      title: l.profiles,
+      child: PageBody(
+        maxWidth: 700,
+        children: [
+          Text(l.profilesHelp),
+          Loader<(List<Map<String, dynamic>>, String?)>(
+            id: '$_version',
+            load: _load,
+            builder: (context, data) {
+              final (profiles, chosen) = data;
+              if (profiles.isEmpty) return Notice(icon: Icons.people_outline, message: l.noProfiles);
+              return Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  for (final p in profiles)
+                    Card(
+                      child: ListTile(
+                        minTileHeight: 64,
+                        title: Text('${p['name']}', style: context.text.titleSmall),
+                        subtitle: Text(lookup(l, 'rel_${p['relation']}')),
+                        trailing: const Icon(Icons.chevron_right),
+                        onTap: () => _open('${p['id']}'),
+                      ),
+                    ),
+                  Panel(
+                    title: l.horoscopeFor,
+                    child: DropdownButton<String>(
+                      isExpanded: true,
+                      value: profiles.any((p) => p['id'] == chosen) ? chosen : '',
+                      items: [
+                        DropdownMenuItem(value: '', child: Text(l.nobody)),
+                        for (final p in profiles) DropdownMenuItem(value: '${p['id']}', child: Text('${p['name']}')),
+                      ],
+                      onChanged: (id) async {
+                        final api = ref.read(apiProvider);
+                        if (await run(() => api.patchMe({'horoscope_profile_id': id == '' ? null : id}))) {
+                          setState(() => _version++);
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              );
+            },
+          ),
+          const SizedBox(height: 16),
+          FilledButton.icon(
+            onPressed: () => _open('new'),
+            icon: const Icon(Icons.person_add_alt),
+            label: Text(l.addProfile),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// `id` is 'new' for a new profile.
+class ProfileEditorScreen extends ConsumerWidget {
+  const ProfileEditorScreen({super.key, required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final api = ref.read(apiProvider);
+    return Shell(
+      title: id == 'new' ? context.l.addProfile : context.l.editProfile,
+      child: PageBody(
+        maxWidth: 700,
+        children: [
+          if (id == 'new')
+            const _Editor()
+          else
+            Loader<Map<String, dynamic>?>(
+              id: id,
+              load: () async => (await api.profiles()).where((p) => p['id'] == id).firstOrNull,
+              builder: (context, profile) => profile == null
+                  ? Notice(icon: Icons.explore_off_outlined, message: context.l.somethingWrong)
+                  : _Editor(profile: profile),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _Editor extends ConsumerStatefulWidget {
+  const _Editor({this.profile});
+
+  final Map<String, dynamic>? profile;
+
+  @override
+  ConsumerState<_Editor> createState() => _EditorState();
+}
+
+class _EditorState extends ConsumerState<_Editor> with Busy {
+  late final Map<String, dynamic> d;
+  late String _relation = widget.profile?['relation'] as String? ?? 'self';
+  late bool _permission = widget.profile?['permission_confirmed'] == true;
+  late bool _horoscope = widget.profile?['daily_horoscope'] == true;
+  bool _showErrors = false;
+
+  @override
+  void initState() {
+    super.initState();
+    final s = ref.read(settingsProvider);
+    d = widget.profile == null
+        ? emptyDraft(s.lang)
+        : draftFromProfile(
+            {'karma': emptyDraft(s.lang)['karma'], 'questions': [], ...widget.profile!},
+            s.lang,
+            use24h: s.use24h,
+          );
+  }
+
+  Future<void> _save() async {
+    final use24h = ref.read(settingsProvider).use24h;
+    final birth = birthOf(d, use24h: use24h);
+    if ('${d['name']}'.trim().isEmpty || birth == null || (_relation != 'self' && !_permission)) {
+      setState(() => _showErrors = true);
+      return;
+    }
+    final old = widget.profile;
+    final oldBirth = old?['birth'] as Map<String, dynamic>?;
+    final api = ref.read(apiProvider);
+    final l = context.l;
+    Map<String, dynamic> body() => {
+      'name': '${d['name']}'.trim(),
+      'gender': d['gender'],
+      // an offset typed for the same place stays with it
+      'birth': {
+        if (oldBirth?['utc_offset_minutes'] != null && oldBirth?['longitude'] == birth['longitude'])
+          'utc_offset_minutes': oldBirth!['utc_offset_minutes'],
+        ...birth,
+      },
+      if (old != null) ...{'karma': old['karma'], 'questions': old['questions']},
+      'relation': _relation,
+      'permission_confirmed': _relation != 'self' && _permission,
+      'daily_horoscope': _horoscope,
+    };
+    var saved = false;
+    final ok = await run(() async {
+      try {
+        await api.writeProfile(old?['id'] as String?, body());
+      } on ApiException catch (e) {
+        if (e.code != 'needConsent' || !mounted) rethrow;
+        // nothing is stored without this consent: ask, and save only on a yes
+        if (!await confirm(context, l.con_storage, l.storageAsk, l.agree)) return;
+        await api.giveConsent('storage');
+        await api.writeProfile(old?['id'] as String?, body());
+      }
+      saved = true;
+    });
+    if (saved && mounted) toast(l.saved);
+    if (ok && saved && mounted) _leave();
+  }
+
+  void _leave() => context.canPop() ? context.pop() : context.go('/profiles');
+
+  Future<void> _remove() async {
+    final l = context.l;
+    if (!await confirm(context, l.deleteProfile, l.deleteProfileAsk, l.remove)) return;
+    if (await run(() => ref.read(apiProvider).deleteProfile('${widget.profile!['id']}')) && mounted) _leave();
+  }
+
+  Widget _field(String key, String label, {double? width, int? maxLength, String? error}) => SizedBox(
+    width: width,
+    child: TextFormField(
+      initialValue: '${d[key] ?? ''}',
+      maxLength: maxLength,
+      keyboardType: key == 'name' ? TextInputType.name : TextInputType.number,
+      decoration: InputDecoration(labelText: label, errorText: error, counterText: ''),
+      onChanged: (v) => setState(() => d[key] = v),
+    ),
+  );
+
+  Widget _chips<T>(List<T> options, T selected, String Function(T) label, void Function(T) pick) => Wrap(
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final o in options)
+        ChoiceChip(label: Text(label(o)), selected: o == selected, onSelected: (_) => setState(() => pick(o))),
+    ],
+  );
+
+  Widget _heading(String text) => Padding(
+    padding: const EdgeInsets.only(top: 16, bottom: 8),
+    child: Text(text, style: context.text.titleSmall),
+  );
+
+  Widget _warning(String text) => Padding(
+    padding: const EdgeInsets.only(top: 8),
+    child: Row(
+      children: [
+        Icon(Icons.warning_amber, color: context.tokens.attention),
+        const SizedBox(width: 8),
+        Expanded(child: Text(text)),
+      ],
+    ),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    final use24h = ref.watch(settingsProvider).use24h;
+    final date = parseDate('${d['day']}', '${d['month']}', '${d['year']}');
+    final time = parseTime('${d['hour']}', '${d['minute']}', pm: use24h ? null : d['pm'] as bool);
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              _field(
+                'name',
+                l.fullName,
+                maxLength: 100,
+                error: _showErrors && '${d['name']}'.trim().isEmpty ? l.required : null,
+              ),
+              _heading(l.relation),
+              _chips<String>(relations, _relation, (r) => lookup(l, 'rel_$r'), (r) => _relation = r),
+              if (_relation != 'self') ...[
+                CheckboxListTile(
+                  contentPadding: EdgeInsets.zero,
+                  controlAffinity: ListTileControlAffinity.leading,
+                  title: Text(l.permission),
+                  value: _permission,
+                  onChanged: (v) => setState(() => _permission = v ?? false),
+                ),
+                if (_showErrors && !_permission) _warning(l.needPermission),
+              ],
+              _heading(l.gender),
+              _chips<String?>(
+                ['male', 'female', null],
+                d['gender'] as String?,
+                (g) => g == 'male'
+                    ? l.male
+                    : g == 'female'
+                    ? l.female
+                    : l.preferNot,
+                (g) => d['gender'] = g,
+              ),
+              _heading(l.birthDate),
+              Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: [
+                  _field('day', l.day, width: 80, maxLength: 2),
+                  _field('month', l.month, width: 100, maxLength: 2),
+                  _field('year', l.year, width: 100, maxLength: 4),
+                ],
+              ),
+              if (date == null && _showErrors) _warning(l.badDate),
+              _heading(l.timeAccuracy),
+              _chips<String>(
+                ['exact', 'approximate_15min', 'unknown'],
+                d['time_accuracy'] as String,
+                (v) => v == 'exact'
+                    ? l.accExact
+                    : v == 'unknown'
+                    ? l.accUnknown
+                    : l.accApprox,
+                (v) => d['time_accuracy'] = v,
+              ),
+              if (d['time_accuracy'] != 'unknown') ...[
+                _heading(l.birthTime),
+                Wrap(
+                  spacing: 8,
+                  runSpacing: 8,
+                  crossAxisAlignment: WrapCrossAlignment.center,
+                  children: [
+                    _field('hour', l.hour, width: 90, maxLength: 2),
+                    _field('minute', l.minute, width: 90, maxLength: 2),
+                    if (!use24h)
+                      _chips<bool>([false, true], d['pm'] as bool, (v) => v ? l.pm : l.am, (v) => d['pm'] = v),
+                  ],
+                ),
+                if (time == null && _showErrors) _warning(l.badTime),
+              ],
+              const SizedBox(height: 16),
+              PlaceField(
+                initial: d['place'] as Map<String, dynamic>?,
+                errorText: _showErrors && d['place'] == null ? l.needLagna : null,
+                onSelected: (p) => setState(() {
+                  d['place'] = p;
+                  d['time_standard'] = null;
+                }),
+              ),
+              SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l.dailyHoroscope),
+                value: _horoscope,
+                onChanged: (v) => setState(() => _horoscope = v),
+              ),
+            ],
+          ),
+        ),
+        FilledButton(onPressed: busy ? null : _save, child: Text(l.save)),
+        if (widget.profile != null) ...[
+          Panel(
+            title: l.history,
+            child: Loader<List<Map<String, dynamic>>>(
+              id: 'history',
+              load: () => ref.read(apiProvider).profileHistory('${widget.profile!['id']}'),
+              builder: (context, items) => Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  if (items.isEmpty) Text(l.noHistory),
+                  for (final h in items)
+                    ListTile(
+                      contentPadding: EdgeInsets.zero,
+                      title: Text(
+                        '${day((h['birth'] as Map)['birth_date'], lang)} · '
+                        '${'${(h['birth'] as Map)['birth_time']}'.substring(0, 5)} · '
+                        '${(h['birth'] as Map)['place_name']}',
+                      ),
+                      subtitle: Text(l.changedOn(day(h['changed_at'], lang))),
+                    ),
+                ],
+              ),
+            ),
+          ),
+          TextButton.icon(
+            onPressed: busy ? null : _remove,
+            icon: const Icon(Icons.delete_outline),
+            label: Text(l.deleteProfile),
+          ),
+        ],
+      ],
+    );
+  }
+}

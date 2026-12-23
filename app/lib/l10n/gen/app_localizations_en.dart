@@ -366,7 +366,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badTime => 'Enter a real time (for example 07:45).';
 
   @override
-  String get needConsent => 'Both required boxes must be ticked.';
+  String get needConsent => 'We need your consent to save these details.';
 
   @override
   String get date_out_of_range => 'We can calculate births from 1850 to 2149 only.';
@@ -645,7 +645,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String privacyBody(String email) {
-    return 'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. The AI service that writes the analysis receives only your first name and the calculated data, never your email or phone. \'Delete my data\' in Settings removes everything at once. Backups expire within 14 days. Contact: $email';
+    return 'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. The AI service that writes the analysis receives only your first name and the calculated data, never your email or phone. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Backups expire within 14 days. Contact: $email';
   }
 
   @override
@@ -815,4 +815,297 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get chooseTopic => 'What is your question about?';
+
+  @override
+  String get featureOff => 'This feature is not available right now.';
+
+  @override
+  String get needPermission => 'Confirm that you have this person\'s permission to keep their details.';
+
+  @override
+  String get badIdToken => 'We could not verify the sign-in. Please try again.';
+
+  @override
+  String get recentSignInNeeded => 'For your safety, please sign in once more.';
+
+  @override
+  String get identityInUse => 'This is already linked to another account.';
+
+  @override
+  String get identityAlreadySet => 'This account already has one linked.';
+
+  @override
+  String get signInFirst => 'Please sign in first.';
+
+  @override
+  String get forbidden => 'You are not allowed to do this.';
+
+  @override
+  String get exportReady => 'The copy of your data is ready.';
+
+  @override
+  String deletionScheduled(String date) {
+    return 'Your account will be deleted on $date. You can cancel before then.';
+  }
+
+  @override
+  String get signInTitle => 'Sign in';
+
+  @override
+  String get signInWithPhone => 'Sign in with mobile number';
+
+  @override
+  String get addPhone => 'Add a mobile number';
+
+  @override
+  String get phoneNumber => 'Mobile number with +91';
+
+  @override
+  String get badPhone => 'Enter a valid mobile number with the country code.';
+
+  @override
+  String get badEmail => 'Enter a valid email address.';
+
+  @override
+  String get signOut => 'Sign out';
+
+  @override
+  String signedInAs(String who) {
+    return 'Signed in as $who.';
+  }
+
+  @override
+  String get acceptNotice => 'I am 18 or older, and I have read and accept the privacy notice.';
+
+  @override
+  String get needAccept => 'Tick this box to continue.';
+
+  @override
+  String get profiles => 'Profiles';
+
+  @override
+  String get profilesHelp => 'Keep birth details of family and friends here.';
+
+  @override
+  String get noProfiles => 'No profiles yet.';
+
+  @override
+  String get addProfile => 'Add profile';
+
+  @override
+  String get editProfile => 'Edit profile';
+
+  @override
+  String get save => 'Save';
+
+  @override
+  String get saved => 'Saved.';
+
+  @override
+  String get relation => 'Relation to you';
+
+  @override
+  String get rel_self => 'Myself';
+
+  @override
+  String get rel_spouse => 'Spouse';
+
+  @override
+  String get rel_child => 'Child';
+
+  @override
+  String get rel_parent => 'Parent';
+
+  @override
+  String get rel_sibling => 'Brother or sister';
+
+  @override
+  String get rel_relative => 'Relative';
+
+  @override
+  String get rel_friend => 'Friend';
+
+  @override
+  String get rel_other => 'Other';
+
+  @override
+  String get permission => 'This person has agreed that their details are kept here.';
+
+  @override
+  String get dailyHoroscope => 'Daily horoscope for this person';
+
+  @override
+  String get horoscopeFor => 'Whose daily horoscope to show me';
+
+  @override
+  String get nobody => 'Not chosen';
+
+  @override
+  String get history => 'Earlier changes';
+
+  @override
+  String get noHistory => 'The birth details have not been changed yet.';
+
+  @override
+  String changedOn(String date) {
+    return 'Changed on $date';
+  }
+
+  @override
+  String get deleteProfile => 'Delete profile';
+
+  @override
+  String get deleteProfileAsk => 'Delete this profile and its history?';
+
+  @override
+  String get consents => 'Consents';
+
+  @override
+  String get consentsHelp => 'You can give or withdraw a consent at any time.';
+
+  @override
+  String get con_privacy => 'Privacy notice';
+
+  @override
+  String get con_privacy_help => 'Your acceptance of how your data is used.';
+
+  @override
+  String get con_storage => 'Storing my details';
+
+  @override
+  String get con_storage_help => 'Keep my details to prepare the kundli and show it again.';
+
+  @override
+  String get con_improve => 'Improving the service';
+
+  @override
+  String get con_improve_help => 'Use my anonymised data to improve the service.';
+
+  @override
+  String get con_marketing => 'Offers and news';
+
+  @override
+  String get con_marketing_help => 'Send me messages about new features and offers.';
+
+  @override
+  String get privacyCentre => 'Privacy centre';
+
+  @override
+  String get exportData => 'A copy of my data';
+
+  @override
+  String get exportHelp => 'Your data and reports in one zip file.';
+
+  @override
+  String get exportAsk => 'Request a copy';
+
+  @override
+  String get exportPreparing => 'The copy is being prepared. Check again in a little while.';
+
+  @override
+  String get exportFailed => 'The copy could not be made. Please request it again.';
+
+  @override
+  String get exportDownload => 'Check and download';
+
+  @override
+  String get deleteAccount => 'Delete my account';
+
+  @override
+  String get deleteAccountHelp =>
+      'Your account and all data are removed for good after a few days\' waiting period. You can cancel during that time.';
+
+  @override
+  String get deleteAccountAsk => 'Ask for your account to be deleted?';
+
+  @override
+  String get cancelDeletion => 'Cancel deletion';
+
+  @override
+  String get deletionCancelled => 'Account deletion cancelled.';
+
+  @override
+  String get inbox => 'Inbox';
+
+  @override
+  String get emptyInbox => 'No messages yet.';
+
+  @override
+  String get loadMore => 'Show more';
+
+  @override
+  String get unread => 'Unread';
+
+  @override
+  String get otherMessage => 'A notice for you.';
+
+  @override
+  String get notificationSettings => 'Notification settings';
+
+  @override
+  String get nc_account => 'Account and security (always on)';
+
+  @override
+  String get nc_reports => 'Reports';
+
+  @override
+  String get nc_horoscope => 'Horoscope';
+
+  @override
+  String get nc_alerts => 'Planet alerts';
+
+  @override
+  String get nc_consultations => 'Consultations';
+
+  @override
+  String get nc_offers => 'Offers';
+
+  @override
+  String get quietHours => 'Quiet hours';
+
+  @override
+  String get quietHelp => 'No phone notifications during these hours.';
+
+  @override
+  String quietFrom(String time) {
+    return 'From $time';
+  }
+
+  @override
+  String quietTo(String time) {
+    return 'To $time';
+  }
+
+  @override
+  String get needBoxes => 'Both required boxes must be ticked.';
+
+  @override
+  String get storageAsk =>
+      'To show this again, the name and birth details will be kept on our server. Do you agree? You can withdraw this at any time.';
+
+  @override
+  String get agree => 'I agree';
+
+  @override
+  String get unknownNotice => 'The consent notice has changed. Please try again.';
+
+  @override
+  String get emailSignInNeeded => 'This email already has an account. Please sign in with the emailed code first.';
+
+  @override
+  String get storageWithdrawn =>
+      'You withdrew consent to store your details. Tap here if you want your saved profiles and kundlis deleted.';
+
+  @override
+  String get withdrawStorageAsk =>
+      'Nothing new will be saved. Keep the profiles and kundlis already saved, or delete them?';
+
+  @override
+  String get keepData => 'Keep them';
+
+  @override
+  String get eraseStored => 'Delete saved data';
+
+  @override
+  String get eraseStoredAsk => 'Delete all saved profiles and kundlis for good?';
 }

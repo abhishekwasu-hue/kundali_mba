@@ -60,6 +60,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B33 | Owner inputs (Phase 2 section 13) | Gateway test mode, "to be filled" placeholders, money flags off. | Not yet provided. M3 onward. || B34 | OpenAPI files | Each module's endpoint list is in `docs/modules/`; its OpenAPI file (`docs/modules/openapi/<module>.json`, generated from the Pydantic schemas) is written before that module's code. | Keeps one source of truth. M1 onward. |
 | B35 | Wallet balance on account deletion | Must be refunded or explicitly forfeited first. | Refund policy is the owner's. M3. |
 | B36 | Play and StoreKit server details | Confirm against current platform documentation before M3. | Not verified yet. M3. |
+<<<<<<< HEAD
 | B37 | Sunrise definition for panchang | Centre of the disc without refraction (existing engine); moonrise uses upper limb and refraction. | Published panchangs often use the upper limb; a few minutes differ, also Rahu kalam. |
 | B38 | Panchang end times | Geometric positions, as the rest of the engine. | Apparent positions move them by up to a minute. |
 | B39 | Moonrise/moonset day | Civil day, midnight to midnight. | Some panchangs use sunrise to sunrise. |
@@ -76,3 +77,14 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B50 | Varshaphal conventions | Positional friendship, Tajika decans, year lord = strongest claimant aspecting the annual lagna else Muntha lord; a Moon choice passes to the strongest planet in itthashala with her, else stays if she is trirashi lord, else her sign lord. Full Mudda periods. | Module B. |
 | B51 | Char dasha | K. N. Rao method, no exaltation/debilitation change; later cycles repeat the first one's years. | Module B. |
 | B52 | Verification of B45-B51 tables | Written from memory; an astrologer must check before release. | Module B. |
+=======
+| B53 | Old sign-in tokens after M1 | Not accepted; users and guests sign in again. | Assumes nothing is deployed. |
+| B54 | Phone sign-in provider | `log` adapter (returns 503 in production); msg91/twilio are stubs; flag off. | Owner picks the provider. |
+| B55 | Google and Apple buttons | Not built in the app; need the SDKs and the owner's client ids. Flags off. | Server side is ready. |
+| B56 | Dev email sender logs the code | Left as is for local development. | Never used in production. |
+| B57 | Consent record retention after deletion | 1095 days (`consent_retention_days`). | Needs legal confirmation. |
+| B58 | SMS daily cap and OTP limits | 500 a day, 10 checks per identity per hour; cap kept in memory. | A restart resets it; move to Redis with M3. |
+| B59 | Kundli form saves every person as `self` | Relation and permission are asked in the profile editor only. | Should the form ask too? |
+| B60 | Push devices | The app registers none until FCM/APNs exist; flag `push` off. | Owner's accounts needed. |
+| B61 | New Marathi and Hindi app text | Not reviewed by a native reader. | Review before launch. |
+>>>>>>> claude/phase2-m1

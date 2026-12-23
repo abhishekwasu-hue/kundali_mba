@@ -83,10 +83,11 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
         if (_chosen != null)
           ListTile(
             leading: Icon(Icons.check_circle, color: context.tokens.strength),
-            title: Text('${_chosen!['name']}, ${_where(_chosen!)}'),
+            title: Text(['${_chosen!['name']}', _where(_chosen!)].where((v) => v.isNotEmpty).join(', ')),
             subtitle: Text(
               '${(_chosen!['latitude'] as num).toStringAsFixed(3)}, '
-              '${(_chosen!['longitude'] as num).toStringAsFixed(3)} · ${l.timezone}: ${_chosen!['timezone'] ?? ''}',
+              '${(_chosen!['longitude'] as num).toStringAsFixed(3)}'
+              '${_chosen!['timezone'] == null ? '' : ' · ${l.timezone}: ${_chosen!['timezone']}'}',
             ),
           )
         else if (_results != null && _results!.isEmpty)
