@@ -430,6 +430,7 @@ ageNeeded: ["हे खरेदी करण्यासाठी तुमच�
 priceUnavailable: ["हे सध्या विक्रीसाठी उपलब्ध नाही.", "यह अभी बिक्री के लिए उपलब्ध नहीं है।", "This is not on sale right now."]
 paymentsUnavailable: ["पेमेंट सध्या उपलब्ध नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.", "भुगतान अभी उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।", "Payments are not available right now. Please try again later."]
 paymentPathBlocked: ["या डिव्हाइसवर ही खरेदी करता येत नाही.", "इस डिवाइस पर यह खरीद नहीं हो सकती।", "This cannot be bought on this device."]
+purchaseRefunded: ["ही खरेदी पूर्ण करता आली नाही. तुमचे पैसे परत केले जातील.", "यह खरीद पूरी नहीं हो सकी। आपका पैसा लौटा दिया जाएगा।", "This purchase could not be completed. Your money will be returned."]
 paymentCancelled: ["पेमेंट पूर्ण केले नाही.", "भुगतान पूरा नहीं किया गया।", "The payment was not completed."]
 paymentFailed: ["पेमेंट होऊ शकले नाही. पुन्हा प्रयत्न करा.", "भुगतान नहीं हो सका। फिर कोशिश करें।", "The payment could not be made. Please try again."]
 paymentPending: ["पेमेंट अजून बाकी आहे. पूर्ण झाल्यावर खरेदी आपोआप दिसेल.", "भुगतान अभी बाकी है। पूरा होने पर खरीद अपने-आप दिख जाएगी।", "The payment is still pending. The purchase appears here once it completes."]

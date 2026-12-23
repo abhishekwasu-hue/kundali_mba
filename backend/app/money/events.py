@@ -37,13 +37,17 @@ def receive(db: Session, provider: str, event: Event, raw: bytes) -> bool:
 
 
 def right_product(db: Session, payment: Payment, e: Event) -> bool:
-    """A store sale must be of the product the order was for: the buyer chooses both the product and the order id
-    it carries. A cheaper product bought against a dearer order buys nothing (the store returns the money when it
-    is not acknowledged)."""
-    if payment.provider != "play" or e.product_id == core.store_product_id(db, payment):
-        return True
-    core.alert(db, "productMismatch", payment.id)
-    return False
+    """A store sale must be of what the order was for. If it is not, it buys nothing: it is not acknowledged and
+    the money goes back."""
+    reason = core.store_mismatch(payment, e) if payment.provider == "play" else None
+    if reason:
+        core.alert(db, reason, payment.id)
+    return reason is None
+
+
+def _amount(e: Event, expected: int) -> int:
+    """What the store says was paid; where it does not tell, the order's own price."""
+    return e.amount_paise if e.amount_known else e.amount_paise or expected
 
 
 def apply(db: Session, provider: str, e: Event, aged: bool = False) -> None:
@@ -54,7 +58,7 @@ def apply(db: Session, provider: str, e: Event, aged: bool = False) -> None:
             if order:
                 if not right_product(db, order, e):
                     return
-                amount, currency = amount or order.amount_paise, currency or order.currency
+                amount, currency = _amount(e, order.amount_paise), currency or order.currency
         core.capture(db, provider, e.order_ref, e.payment_ref, amount, currency)
     elif e.type == "failed":
         core.failed(db, provider, e.order_ref)
@@ -83,8 +87,7 @@ def _subscription(db: Session, provider: str, e: Event) -> None:
     end = datetime.fromtimestamp(e.period_end, UTC).replace(tzinfo=None) if e.period_end else None
     if db.scalars(select(Payment).where(Payment.provider == provider,
                                         Payment.provider_payment_id == e.payment_ref)).first():  # fmt: skip
-        if e.resumed and sub.status == "active":
-            sub.cancel_at_period_end = False
+        _renewal_state(sub, e)
         return
     any_charge = db.scalars(select(Payment).where(Payment.target_id == sub.id)).first()
     if any_charge and not right_product(db, any_charge, e):
@@ -97,18 +100,33 @@ def _subscription(db: Session, provider: str, e: Event) -> None:
             refused = db.scalars(select(Payment).where(Payment.target_id == sub.id)).first()
             core.subscription_mismatch(db, refused, e.payment_ref, e.amount_paise or refused.amount_paise, e.currency)
             return
-        amount = e.amount_paise or last.amount_paise  # store notifications carry no price
+        amount = _amount(e, last.amount_paise)
         # the plan's own price (a first-charge coupon has ended), or what was charged last (it goes on)
         if amount not in (sub.plan_amount_paise, last.amount_paise) or e.currency != last.currency:
             core.subscription_mismatch(db, last, e.payment_ref, amount, e.currency)
             return
         first = Payment(
             id=new_id(), user_id=sub.user_id, quote_id=last.quote_id, provider=provider, provider_ref=e.payment_ref,
+            store_product_id=last.store_product_id, store_base_plan=last.store_base_plan,
             product_type="subscription", product_id=last.product_id, target_id=sub.id,
             amount_paise=amount, currency=last.currency, status="created", platform=last.platform,
             path=last.path,
         )  # fmt: skip
         db.add(first)
         db.flush()
-    amount = e.amount_paise or first.amount_paise  # store notifications carry no price
-    core.capture(db, provider, first.provider_ref, e.payment_ref, amount, e.currency, period_end=end)
+    core.capture(db, provider, first.provider_ref, e.payment_ref, _amount(e, first.amount_paise), e.currency,
+                 period_end=end)  # fmt: skip
+    _renewal_state(sub, e)
+
+
+def _renewal_state(sub: Subscription, e: Event) -> None:
+    """Whether it renews, as the store says now (not as the notification's type said then)."""
+    end = datetime.fromtimestamp(e.period_end, UTC).replace(tzinfo=None) if e.period_end else None
+    if (e.resumed or e.cancelling) and sub.status == "halted" and end and end > now():
+        sub.status, sub.period_end = "active", max(end, sub.period_end or end)  # payment recovered, same order
+    if sub.status != "active":
+        return
+    if e.cancelling:
+        sub.cancel_at_period_end, sub.mandate_live, sub.mandate_cancel = True, False, ""
+    elif e.resumed:
+        sub.cancel_at_period_end = False

@@ -40,7 +40,13 @@ class Event:
     period_end: int | None = None  # unix seconds
     product_id: str = ""  # store events: what the store says was bought
     token: str = ""  # store events: the purchase token, to acknowledge after the grant
-    resumed: bool = False  # a cancellation was taken back in the store
+    resumed: bool = False  # the store says the subscription is set to renew
+    cancelling: bool = False  # the store says it will not renew, though the paid period runs
+    amount_known: bool = False  # amount_paise is what the store says was paid; else it is not told
+    base_plan_id: str = ""
+    offer_id: str = ""
+    recurring_paise: int | None = None  # subscriptions: the price of the next periods, before tax
+    recurring_currency: str = ""
 
 
 @dataclass
@@ -50,6 +56,12 @@ class StorePurchase:
     account_id: str  # obfuscatedAccountId / appAccountToken: our payment id
     state: str = "purchased"  # purchased|pending|cancelled
     period_end: datetime | None = None  # subscriptions: paid up to (naive UTC)
+    amount_paise: int | None = None  # what was paid; None = the store does not tell
+    currency: str = "INR"
+    base_plan_id: str = ""
+    offer_id: str = ""
+    recurring_paise: int | None = None
+    recurring_currency: str = ""
 
 
 class Store(Protocol):
@@ -57,6 +69,7 @@ class Store(Protocol):
     def acknowledge(self, product_id: str, token: str, consumable: bool) -> None: ...
     def parse_notification(self, headers: dict, body: bytes) -> Event: ...  # raises BadSignature
     def report_external(self, payment_id: str, amount_paise: int) -> None: ...
+    def refund(self, order_id: str) -> None: ...  # give the money back and take the purchase away
     def voided(self, since: datetime) -> list[Event]: ...  # refunds and revocations recorded by the store
 
 

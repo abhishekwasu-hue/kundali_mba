@@ -429,6 +429,7 @@
  "priceUnavailable": "This is not on sale right now.",
  "paymentsUnavailable": "Payments are not available right now. Please try again later.",
  "paymentPathBlocked": "This cannot be bought on this device.",
+ "purchaseRefunded": "This purchase could not be completed. Your money will be returned.",
  "paymentCancelled": "The payment was not completed.",
  "paymentFailed": "The payment could not be made. Please try again.",
  "paymentPending": "The payment is still pending. The purchase appears here once it completes.",

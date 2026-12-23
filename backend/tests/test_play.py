@@ -8,6 +8,7 @@ import json
 import time
 import urllib.error
 import urllib.parse
+from datetime import timedelta
 
 import pytest
 from cryptography.hazmat.primitives import hashes, serialization
@@ -16,6 +17,7 @@ from cryptography.hazmat.primitives.asymmetric import padding, rsa
 from backend.app import config, db, idtoken
 from backend.app.money import core, gateway, play, reconcile
 from backend.app.money import models as m
+from backend.app.store import orders
 from backend.tests.test_money import (  # noqa: F401 - fixtures
     admin,
     alerts,
@@ -32,6 +34,7 @@ from backend.tests.test_money import (  # noqa: F401 - fixtures
     user,
     with_store_ids,
 )
+from backend.tests.test_store_m8 import add_live, host_of, later, on, ticket
 
 PACKAGE, AUDIENCE, PUSHER = "com.example.app", "https://example.com/push", "push@p.iam.gserviceaccount.com"
 KEY = rsa.generate_private_key(public_exponent=65537, key_size=2048)
@@ -58,12 +61,24 @@ def jwt(alg="RS256", kid="k1", **changes) -> str:
     return f"{signing}.{b64(KEY.sign(signing.encode(), padding.PKCS1v15(), hashes.SHA256()))}"
 
 
+def money(paise: int, currency="INR") -> dict:
+    return {"currencyCode": currency, "units": str(paise // 100), "nanos": paise % 100 * 10_000_000}
+
+
 class Google:
     """The parts of the Developer API the adapter calls, with Google's field names."""
 
     def __init__(self):
         self.products, self.subscriptions, self.voids, self.calls = {}, {}, [], []
-        self.down = False
+        self.down = self.no_orders = self.no_refunds = False
+        self.totals = {}  # order id -> paise, where it is not the order's own price
+
+    def total(self, order_id):
+        found = [(t["obfuscatedExternalAccountId"]) for t in self.products.values() if t["orderId"] == order_id]
+        found += [t["externalAccountIdentifiers"]["obfuscatedExternalAccountId"] for t in self.subscriptions.values()
+                  if t["lineItems"][0]["latestSuccessfulOrderId"] == order_id]  # fmt: skip
+        paid = row(m.Payment, id=found[0])
+        return self.totals.get(order_id, paid.amount_paise if paid else 100)
 
     def buy(self, token, product, account, order_id, state="PURCHASED", **extra):
         self.products[token] = {
@@ -79,7 +94,9 @@ class Google:
             "subscriptionState": f"SUBSCRIPTION_STATE_{state}",
             "acknowledgementState": "ACKNOWLEDGEMENT_STATE_PENDING",
             "externalAccountIdentifiers": {"obfuscatedExternalAccountId": account},
-            "lineItems": [{"productId": product, "latestSuccessfulOrderId": order_id, "expiryTime": end}],
+            "lineItems": [{"productId": product, "latestSuccessfulOrderId": order_id, "expiryTime": end,
+                           "offerDetails": {"basePlanId": "bp"},
+                           "autoRenewingPlan": {"recurringPrice": money(8390)}}],
         } | extra  # fmt: skip
 
     def __call__(self, method, url, headers, data):
@@ -93,8 +110,17 @@ class Google:
         assert headers["Authorization"] == "Bearer access"
         if self.down:
             raise OSError("down")
-        path = url.removeprefix(f"{play.API}{PACKAGE}/purchases/")
+        path = url.removeprefix(f"{play.API}{PACKAGE}/")
         self.calls.append(f"{method} {path}")
+        if path.startswith("orders/"):
+            if method == "POST":
+                if self.no_refunds:
+                    raise gateway.Rejected("403")
+                return {}
+            if self.no_orders:
+                raise gateway.Rejected("404")
+            return {"total": money(self.total(path.removeprefix("orders/")))}
+        path = path.removeprefix("purchases/")
         kind, _, rest = path.partition("/")
         if path.startswith("voidedpurchases"):
             query = urllib.parse.parse_qs(path.partition("?")[2])
@@ -238,14 +264,98 @@ def test_nothing_is_acknowledged_twice_and_a_failure_is_retried(client, user, go
     assert google.did(":consume") == 1 and count(m.Invoice) == 1
 
 
-def test_a_product_without_a_store_id_cannot_be_verified(client, user, google, monkeypatch, tmp_path):
+def test_the_product_saved_with_the_order_counts_not_the_settings_of_today(client, user, google, monkeypatch,
+                                                                         tmp_path):  # fmt: skip
     payment = paid_report(client, user)
+    assert row(m.Payment, id=payment).store_product_id == "career_play"
 
-    def none(data):
-        data["reports"]["career"].pop("play_product_id", None)
+    def renamed(data):
+        data["reports"]["career"]["play_product_id"] = "career_play_2"
 
-    use_files(monkeypatch, tmp_path, reports_patch=none)
-    assert verify(client, user, payment, "token-ok", 409)["detail"] == "priceUnavailable"
+    use_files(monkeypatch, tmp_path, reports_patch=renamed)
+    google.buy("token-ok", "career_play", payment, "GPA.1")
+    assert verify(client, user, payment, "token-ok")["status"] == "paid"
+    assert google.did(":consume") == 1 and google.did("revoke=true") == 0
+
+
+def test_a_token_that_no_longer_matches_a_booked_order_refunds_nothing(client, user, google):
+    payment = paid_report(client, user)
+    google.buy("token-ok", "career_play", payment, "GPA.1")
+    verify(client, user, payment, "token-ok")
+    google.products["token-ok"]["productLineItem"][0]["productId"] = "other"
+    verify(client, user, payment, "token-ok", 422)
+    assert google.did("revoke=true") == 0 and row(m.Payment, id=payment).status == "paid"
+
+
+@pytest.mark.parametrize("path", ["app", "notification"])
+def test_another_price_than_shown_is_refused_and_returned(client, user, google, path):
+    payment = paid_report(client, user)
+    google.totals["GPA.1"] = 100
+    google.buy("token-ok", "career_play", payment, "GPA.1")
+    if path == "app":
+        assert verify(client, user, payment, "token-ok", 409)["detail"] == "purchaseRefunded"
+    else:
+        push(client, bought("token-ok"))
+    assert "amountMismatch" in alerts() and row(m.Payment, id=payment).status == "created"
+    assert google.did(":consume") == 0 and google.did("orders/GPA.1:refund?revoke=true") == 1
+    push(client, voided("GPA.1"), "v1")
+    assert row(m.Payment, provider_payment_id="GPA.1").status == "refunded"
+    books_agree()
+
+
+@pytest.mark.parametrize("path", ["app", "notification"])
+def test_an_offer_or_another_product_is_returned(client, user, google, path):
+    payment = paid_report(client, user)
+    google.buy("offered0", "career_play", payment, "GPA.1")
+    google.products["offered0"]["productLineItem"][0]["productOfferDetails"]["offerId"] = "half"
+    if path == "app":
+        assert verify(client, user, payment, "offered0", 422)["detail"] == "purchaseNotVerified"
+    else:
+        push(client, bought("offered0"))
+    assert "productMismatch" in alerts() and count(m.Invoice) == 0
+    assert google.did(":consume") == 0 and google.did("orders/GPA.1:refund?revoke=true") == 1
+
+
+def test_an_order_google_cannot_show_yet_is_asked_again(client, user, google):
+    payment = paid_report(client, user)
+    google.buy("token-ok", "career_play", payment, "GPA.1")
+    google.no_orders = True
+    verify(client, user, payment, "token-ok", 503)
+    push(client, bought("token-ok"), expect=503)
+    assert row(m.Payment, id=payment).status == "created" and google.did(":consume") == 0
+
+
+@pytest.mark.parametrize("path", ["app", "notification"])
+def test_a_pending_purchase_that_completes_after_the_hold_is_returned_not_consumed(client, admin, user, google,
+                                                                                   monkeypatch, path):  # fmt: skip
+    on("live_sessions")
+    _, host_id = host_of(client, monkeypatch)
+    live = add_live(client, admin, host_id, price=9900, capacity=10, starts_at=later(days=1),
+                    play_product_id="live_1", apple_product_id="")  # fmt: skip
+    payment = ticket(client, user, live, platform="android")["payment"]["payment_id"]
+    google.buy("slow-pay", "live_1", payment, "GPA.L", "PENDING")
+    assert verify(client, user, payment, "slow-pay", 409)["detail"] == "paymentPending"
+    with db.session() as s:
+        assert orders.expire(s, at=db.now() + timedelta(days=1)) == 1
+    google.buy("slow-pay", "live_1", payment, "GPA.L")
+    google.no_refunds = True  # the refund call fails: still never consumed, and staff are told
+    if path == "app":
+        assert verify(client, user, payment, "slow-pay", 409)["detail"] == "purchaseRefunded"
+    else:
+        push(client, bought("slow-pay"))
+    assert row(m.Payment, id=payment).withheld and {"cancelledOrder", "refundInStore"} <= alerts()
+    assert google.did(":consume") == 0
+    google.no_refunds = False  # every retry, by either way, returns it and never consumes it
+    before = google.did("revoke=true")
+    assert verify(client, user, payment, "slow-pay", 409)["detail"] == "purchaseRefunded"
+    push(client, bought("slow-pay"), "again")
+    assert google.did("revoke=true") == before + 2 and google.did(":consume") == 0
+    push(client, voided("GPA.L"), "v1")
+    assert row(m.Payment, id=payment).status == "refunded"
+    assert verify(client, user, payment, "slow-pay", 409)["detail"] == "purchaseRefunded"
+    push(client, bought("slow-pay"), "late")
+    assert google.did("revoke=true") == before + 2 and google.did(":consume") == 0
+    books_agree()
 
 
 # -- notifications -----------------------------------------------------------------------------------------
@@ -341,7 +451,7 @@ def test_reconciliation_finds_a_refund_whose_notification_was_lost(client, user,
 @pytest.fixture
 def plans(monkeypatch, tmp_path, google):
     def both(data):
-        data["plans"]["monthly"] |= {"play_product_id": "m_play", "price_paise": 9900,
+        data["plans"]["monthly"] |= {"play_product_id": "m_play", "play_base_plan_id": "bp", "price_paise": 9900,
                                      "gateway_plan_id": "plan_9900"}  # fmt: skip
 
     use_files(monkeypatch, tmp_path, both)
@@ -370,19 +480,93 @@ def test_play_subscription_life(client, user, plans):
     verify(client, user, account, "sub-token")  # the app restores the renewed purchase: no second charge
     assert count(m.Payment) == 2
 
+    # the notification's type is not believed: the fetched state is
     push(client, subscribed("sub-token", 3), "s3")
-    assert subscription(sub_id).cancel_at_period_end
-    push(client, subscribed("sub-token", 7), "s4")
     assert not subscription(sub_id).cancel_at_period_end
-    google.sub("sub-token", "other", account, "GPA.S..1", days=90)
-    push(client, subscribed("sub-token", 2), "s5")
-    assert "productMismatch" in alerts() and count(m.Payment) == 2
+    google.sub("sub-token", "m_play", account, "GPA.S..0", "CANCELED", days=60)
+    push(client, subscribed("sub-token", 7), "s4")
+    assert subscription(sub_id).cancel_at_period_end and not subscription(sub_id).mandate_live
+    google.sub("sub-token", "m_play", account, "GPA.S..0", days=60)
+    push(client, subscribed("sub-token", 3), "s5")
+    assert not subscription(sub_id).cancel_at_period_end
     google.sub("sub-token", "m_play", account, "GPA.S..0", "ON_HOLD", days=-1)
-    push(client, subscribed("sub-token", 5), "s6")
+    push(client, subscribed("sub-token", 4), "s6")
     assert subscription(sub_id).status == "halted"
+    push(client, subscribed("sub-token", 5), "s7")
+    google.sub("sub-token", "m_play", account, "GPA.S..0", days=60)  # recovered without a new order
+    push(client, subscribed("sub-token", 1), "s8")
+    assert subscription(sub_id).status == "active"
+    google.sub("sub-token", "m_play", account, "GPA.S..0", "PENDING_PURCHASE_CANCELED")
+    push(client, subscribed("sub-token", 13), "s9")
+    assert subscription(sub_id).status == "active" and not subscription(sub_id).cancel_at_period_end
+    google.sub("sub-token", "m_play", account, "GPA.S..0", "CANCELED", days=-1)
+    push(client, subscribed("sub-token", 2), "s10")
+    assert subscription(sub_id).cancel_at_period_end
+    google.sub("sub-token", "m_play", account, "GPA.S..0", "EXPIRED", days=-1)
+    push(client, subscribed("sub-token", 2), "s11")
+    assert count(m.Payment) == 2
     push(client, voided("GPA.S..0"), "v1")
     assert row(m.Payment, provider_payment_id="GPA.S..0").status == "refunded"
     books_agree()
+
+
+def changes(item):
+    def offer(i):
+        i["offerDetails"]["offerId"] = "trial"
+
+    def plan(i):
+        i["offerDetails"]["basePlanId"] = "yearly"
+
+    def product(i):
+        i["productId"] = "other"
+
+    def price(i):
+        i["autoRenewingPlan"]["recurringPrice"] = money(19900)
+
+    def currency(i):
+        i["autoRenewingPlan"]["recurringPrice"] = money(100, "USD")
+
+    return {"offer": offer, "plan": plan, "product": product, "price": price, "currency": currency}[item]
+
+
+@pytest.mark.parametrize(("what", "alert"), [("offer", "productMismatch"), ("plan", "productMismatch"),
+                                             ("product", "productMismatch"), ("price", "priceMismatch"),
+                                             ("currency", "priceMismatch")])  # fmt: skip
+def test_a_subscription_that_is_not_the_one_sold_is_returned(client, user, plans, what, alert):
+    google = plans
+    made = subscribe(client, user, platform="android")
+    assert made["payment"]["store"]["base_plan_id"] == "bp"
+    account = made["payment"]["store"]["account_id"]
+    google.sub("sub-token", "m_play", account, "GPA.S")
+    changes(what)(google.subscriptions["sub-token"]["lineItems"][0])
+    verify(client, user, account, "sub-token", 422)
+    push(client, subscribed("sub-token"))
+    assert alert in alerts() and subscription(made["subscription_id"]).status == "pending"
+    assert google.did(":acknowledge") == 0 and google.did("orders/GPA.S:refund?revoke=true") >= 1
+
+
+def test_a_renewal_at_another_price_is_returned(client, user, plans):
+    google = plans
+    made = subscribe(client, user, platform="android")
+    account, sub_id = made["payment"]["store"]["account_id"], made["subscription_id"]
+    google.sub("sub-token", "m_play", account, "GPA.S")
+    verify(client, user, account, "sub-token")
+    end = subscription(sub_id).period_end
+    google.sub("sub-token", "m_play", account, "GPA.S..0", days=60)
+    google.totals["GPA.S..0"] = 19900
+    push(client, subscribed("sub-token", 2))
+    assert row(m.Payment, provider_payment_id="GPA.S..0").withheld and "amountMismatch" in alerts()
+    assert subscription(sub_id).period_end == end and google.did("orders/GPA.S..0:refund?revoke=true") == 1
+    books_agree()
+
+
+def test_a_plan_without_a_base_plan_is_not_sold_on_play(client, user, google, monkeypatch, tmp_path):
+    def none(data):
+        data["plans"]["monthly"] |= {"play_product_id": "m_play", "play_base_plan_id": "", "price_paise": 9900}
+
+    use_files(monkeypatch, tmp_path, none)
+    reply = subscribe(client, user, platform="android", expect=409)
+    assert reply["detail"] == "priceUnavailable"
 
 
 def test_a_first_subscription_charge_known_only_from_the_notification(client, user, plans):

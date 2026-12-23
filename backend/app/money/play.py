@@ -23,9 +23,10 @@ TOKEN_URL = "https://oauth2.googleapis.com/token"  # noqa: S105 - an address
 API = "https://androidpublisher.googleapis.com/androidpublisher/v3/applications/"
 # subscriptionsv2 states in which the period paid for is the user's
 OWNED = ("SUBSCRIPTION_STATE_ACTIVE", "SUBSCRIPTION_STATE_IN_GRACE_PERIOD", "SUBSCRIPTION_STATE_CANCELED")
-# RTDN subscription notification types -> our event
-SUBSCRIPTION = {1: "sub_charged", 2: "sub_charged", 4: "sub_charged", 7: "sub_charged", 3: "sub_cancelled",
-                12: "sub_cancelled", 13: "sub_cancelled", 5: "sub_halted"}  # fmt: skip
+# subscriptionsv2 state -> our event. A notification only says "look again": its type is not trusted to be current.
+STATES = {"SUBSCRIPTION_STATE_ACTIVE": "sub_charged", "SUBSCRIPTION_STATE_IN_GRACE_PERIOD": "sub_charged",
+          "SUBSCRIPTION_STATE_CANCELED": "sub_charged", "SUBSCRIPTION_STATE_ON_HOLD": "sub_halted",
+          "SUBSCRIPTION_STATE_PAUSED": "sub_halted", "SUBSCRIPTION_STATE_EXPIRED": "sub_cancelled"}  # fmt: skip
 
 
 def _http(method: str, url: str, headers: dict, data: bytes | None) -> dict:
@@ -42,6 +43,12 @@ def _http(method: str, url: str, headers: dict, data: bytes | None) -> dict:
 
 def _b64url(data: bytes) -> str:
     return base64.urlsafe_b64encode(data).rstrip(b"=").decode()
+
+
+def _paise(money: dict | None) -> tuple[int, str]:
+    """google.type.Money: whole units (a string) and billionths."""
+    money = money or {}
+    return int(money.get("units", 0)) * 100 + int(money.get("nanos", 0)) // 10_000_000, money.get("currencyCode", "")
 
 
 def _when(value: str | None) -> datetime | None:
@@ -86,8 +93,9 @@ class Play:
     def _subscription(self, token: str) -> dict:
         return self._api("GET", f"purchases/subscriptionsv2/tokens/{urllib.parse.quote(token, safe='')}")
 
-    def _purchase(self, token: str, subscription: bool) -> StorePurchase:
-        """What Google says about a token. Raises BadSignature when it is not a purchase we can act on."""
+    def _purchase(self, token: str, subscription: bool) -> tuple[StorePurchase, str]:
+        """What Google says about a token, and the subscription's state. Raises BadSignature when it is not a
+        purchase we can act on."""
         try:
             data = self._subscription(token) if subscription else self._product(token)
         except Rejected as error:
@@ -98,26 +106,48 @@ class Play:
         items = data.get("lineItems" if subscription else "productLineItem") or []
         if len(items) != 1:  # we sell one thing at a time
             raise BadSignature("line items")
-        product_id = items[0].get("productId", "")
+        item = items[0]
         if subscription:
-            end = _when(items[0].get("expiryTime"))
+            end = _when(item.get("expiryTime"))
             state = data.get("subscriptionState", "")
             owned = state in OWNED and end is not None and end > datetime.now(UTC).replace(tzinfo=None)
-            return StorePurchase(
-                items[0].get("latestSuccessfulOrderId", ""), product_id,
+            offer = item.get("offerDetails") or {}
+            plan = item.get("autoRenewingPlan")
+            recurring, currency = _paise((plan or {}).get("recurringPrice"))
+            bought = StorePurchase(
+                item.get("latestSuccessfulOrderId", ""), item.get("productId", ""),
                 (data.get("externalAccountIdentifiers") or {}).get("obfuscatedExternalAccountId", ""),
                 "purchased" if owned else "pending" if state == "SUBSCRIPTION_STATE_PENDING" else "cancelled", end,
+                base_plan_id=offer.get("basePlanId", ""), offer_id=offer.get("offerId", ""),
+                recurring_paise=None if plan is None else recurring, recurring_currency=currency,
             )  # fmt: skip
-        if (items[0].get("productOfferDetails") or {}).get("quantity", 1) != 1:
-            raise BadSignature("quantity")
-        state = (data.get("purchaseStateContext") or {}).get("purchaseState", "")
-        return StorePurchase(
-            data.get("orderId", ""), product_id, data.get("obfuscatedExternalAccountId", ""),
-            {"PURCHASED": "purchased", "PENDING": "pending"}.get(state, "cancelled"),
-        )  # fmt: skip
+        else:
+            details = item.get("productOfferDetails") or {}
+            if details.get("quantity", 1) != 1:
+                raise BadSignature("quantity")
+            state = (data.get("purchaseStateContext") or {}).get("purchaseState", "")
+            bought = StorePurchase(
+                data.get("orderId", ""), item.get("productId", ""), data.get("obfuscatedExternalAccountId", ""),
+                {"PURCHASED": "purchased", "PENDING": "pending"}.get(state, "cancelled"),
+                offer_id=details.get("offerId", ""),
+            )  # fmt: skip
+        if bought.state == "purchased" and bought.transaction_id:
+            bought.amount_paise, bought.currency = self._paid(bought.transaction_id)
+        return bought, state
+
+    def _paid(self, order_id: str) -> tuple[int, str]:
+        """What the buyer actually paid, tax and discounts included (orders.get)."""
+        try:
+            order = self._api("GET", f"orders/{urllib.parse.quote(order_id, safe='')}")
+        except Rejected as error:  # not readable yet: ask again later, never assume the price
+            raise RuntimeError("order not readable") from error
+        return _paise(order.get("total"))
+
+    def refund(self, order_id: str) -> None:
+        self._api("POST", f"orders/{urllib.parse.quote(order_id, safe='')}:refund?revoke=true")
 
     def verify(self, product_id: str, token: str, subscription: bool) -> StorePurchase:
-        return self._purchase(token, subscription)
+        return self._purchase(token, subscription)[0]
 
     def acknowledge(self, product_id: str, token: str, consumable: bool) -> None:
         """Consumes a one-time product (which also acknowledges it) or acknowledges a subscription. Safe to
@@ -176,27 +206,31 @@ class Play:
         if note := data.get("voidedPurchaseNotification"):
             # a partial refund of a quantity cannot happen: one is sold at a time
             return _void(note["orderId"]) if note.get("refundType", 1) == 1 else ignored
-        if note := data.get("subscriptionNotification"):
-            kind, subscription = SUBSCRIPTION.get(note["notificationType"]), True
-            resumed = note["notificationType"] == 7
-        elif note := data.get("oneTimeProductNotification"):
-            kind, subscription = ("paid" if note["notificationType"] == 1 else None), False
-            resumed = False
-        else:
-            return ignored
-        if kind is None:
+        subscription = "subscriptionNotification" in data
+        note = data.get("subscriptionNotification" if subscription else "oneTimeProductNotification")
+        if not note or (not subscription and note["notificationType"] != 1):
             return ignored
         token = note["purchaseToken"]
         try:
-            bought = self._purchase(token, subscription)
+            bought, state = self._purchase(token, subscription)
         except BadSignature:
             return ignored
-        if kind in ("paid", "sub_charged") and (bought.state != "purchased" or not bought.transaction_id):
+        kind = STATES.get(state) if subscription else "paid"
+        # a cancelled subscription whose period is over has ended
+        if kind == "sub_charged" and state == "SUBSCRIPTION_STATE_CANCELED" and bought.state != "purchased":
+            kind = "sub_cancelled"
+        if kind is None or (kind in ("paid", "sub_charged") and (bought.state != "purchased"
+                                                                 or not bought.transaction_id)):  # fmt: skip
             return ignored
         end = bought.period_end
+        cancelling = kind == "sub_charged" and state == "SUBSCRIPTION_STATE_CANCELED"
         return Event(
             "", kind, order_ref=bought.account_id, subscription_ref=bought.account_id,
-            payment_ref=bought.transaction_id, product_id=bought.product_id, token=token, resumed=resumed,
+            payment_ref=bought.transaction_id, product_id=bought.product_id, token=token,
+            resumed=kind == "sub_charged" and not cancelling, cancelling=cancelling,
+            amount_paise=bought.amount_paise or 0, amount_known=bought.amount_paise is not None,
+            currency=bought.currency, base_plan_id=bought.base_plan_id, offer_id=bought.offer_id,
+            recurring_paise=bought.recurring_paise, recurring_currency=bought.recurring_currency,
             period_end=int(end.replace(tzinfo=UTC).timestamp()) if end else None,
         )  # fmt: skip
 

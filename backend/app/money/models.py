@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import DDL, Boolean, DateTime, Index, Integer, String, Text, UniqueConstraint, event
+from sqlalchemy import DDL, Boolean, DateTime, Index, Integer, String, Text, UniqueConstraint, event, false
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.db import PERSONAL, Base, now
@@ -109,6 +109,11 @@ class Payment(Base):
     # money that arrived but bought nothing (a second or wrong-amount charge): kept so that it can be refunded
     ungranted: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     period_end: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)  # subscription charge: paid up to
+    # store purchases: what must have been bought, as set when the order was made
+    store_product_id: Mapped[str] = mapped_column(String(128), default="", server_default="", info=PERSONAL)
+    store_base_plan: Mapped[str] = mapped_column(String(64), default="", server_default="", info=PERSONAL)
+    # it cannot be delivered: never consumed or acknowledged, and the money goes back
+    withheld: Mapped[bool] = mapped_column(Boolean, default=False, server_default=false())
     created_at: Mapped[datetime] = _when()
 
 

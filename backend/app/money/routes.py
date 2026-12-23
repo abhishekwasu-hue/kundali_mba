@@ -183,16 +183,14 @@ def _verify(db, me: User, provider: str, payment_id: str, token: str) -> dict:
     if payment is None or payment.user_id != me.id or payment.provider != provider:
         raise HTTPException(404, "not found")
     subscription = payment.product_type == "subscription"
-    product_id = core.store_product_id(db, payment)
-    if product_id is None:
-        raise HTTPException(409, "priceUnavailable")
+    product_id = payment.store_product_id  # as saved with the order, whatever the settings say now
     try:
         purchase = store.verify(product_id, token, subscription)
     except BadSignature as error:
         raise HTTPException(422, "purchaseNotVerified") from error
     except Exception as error:  # the store did not answer: nothing is known, the app asks again
         raise HTTPException(503, "somethingWrong") from error
-    if (purchase.product_id, purchase.account_id) != (product_id, payment.id):
+    if purchase.account_id != payment.id:
         raise HTTPException(422, "purchaseNotVerified")
     if purchase.state == "pending":  # cash or a slow bank: granted by the store's notification when it completes
         raise HTTPException(409, "paymentPending")
@@ -200,25 +198,56 @@ def _verify(db, me: User, provider: str, payment_id: str, token: str) -> dict:
         raise HTTPException(422, "purchaseNotVerified")
     # a later renewal of a subscription is booked from the store's notification, not from the app
     renewal = subscription and payment.status in core.PAID and payment.provider_payment_id != purchase.transaction_id
+    wrong = core.store_mismatch(payment, purchase) if provider == "play" else None
+    if wrong or (provider != "play" and purchase.product_id != product_id):
+        if wrong and not core.by_transaction(db, provider, purchase.transaction_id):
+            core.alert(db, wrong, payment.id)
+            _give_back(db, store, payment.id, purchase.transaction_id)
+        raise HTTPException(422, "purchaseNotVerified")
     if not renewal:
-        captured = core.capture(db, provider, payment.provider_ref, purchase.transaction_id, payment.amount_paise,
-                                payment.currency, period_end=purchase.period_end)  # fmt: skip
+        amount = payment.amount_paise if purchase.amount_paise is None else purchase.amount_paise
+        captured = core.capture(db, provider, payment.provider_ref, purchase.transaction_id, amount,
+                                purchase.currency if purchase.amount_paise is not None else payment.currency,
+                                period_end=purchase.period_end)  # fmt: skip
         db.commit()
-        # acknowledged only if this is the transaction recorded for the order; else the store returns the money
+        # delivered only if this is the transaction recorded for the order; else the store returns the money
         if captured is None or captured.provider_payment_id != purchase.transaction_id:
+            row = core.by_transaction(db, provider, purchase.transaction_id)
+            if row and not _deliver(db, store, row, product_id, token):
+                raise HTTPException(409, "purchaseRefunded")
             raise HTTPException(409, "alreadyProcessed")
-    _acknowledge(db, store, payment, product_id, token)
+    bought = core.by_transaction(db, provider, purchase.transaction_id) or payment
+    if not _deliver(db, store, bought, product_id, token):
+        raise HTTPException(409, "purchaseRefunded")
     return {"payment_id": payment.id, "status": payment.status}
 
 
-def _acknowledge(db, store, payment: Payment, product_id: str, token: str) -> None:
-    """After the grant; a failure is retried by verifying again, or by the store sending its notification again."""
+def _deliver(db, store, payment: Payment, product_id: str, token: str) -> bool:
+    """Consumes or acknowledges a purchase that was granted. One that could not be, or bought nothing, is never
+    acknowledged and is given back: False. A failure to acknowledge is retried by verifying again, or by the store
+    sending its notification again."""
+    if payment.withheld or payment.ungranted:
+        if payment.provider == "play" and payment.status == "paid":
+            _give_back(db, store, payment.id, payment.provider_payment_id)
+        return False
     try:
         store.acknowledge(product_id, token, payment.product_type != "subscription")
     except Exception as error:
         core.alert(db, "notAcknowledged", payment.id)
         db.commit()
         raise HTTPException(503, "somethingWrong") from error
+    return True
+
+
+def _give_back(db, store, payment_id: str, order_id: str) -> None:
+    """Refund and revoke at once. The store's voided purchase then records it. If this fails, the store still
+    returns a purchase that is never acknowledged after three days."""
+    try:
+        store.refund(order_id)
+    except Exception as error:
+        log.warning("a store purchase was not refunded: %s", type(error).__name__)
+        core.alert(db, "refundInStore", payment_id)
+    db.commit()
 
 
 @router.post("/payments/play/verify", dependencies=[write_limit])
@@ -259,10 +288,20 @@ def webhook(provider: Literal["razorpay", "play", "apple"], request: Request, db
         raise HTTPException(409, "tryAgain") from error
     # a purchase the app never came back for is consumed or acknowledged from here, or Google takes it back
     if provider == "play" and event.type in ("paid", "sub_charged"):
-        bought = core.by_transaction(db, provider, event.payment_ref)
-        if bought and bought.status in core.PAID and not bought.ungranted:
-            _acknowledge(db, get_store(provider), bought, event.product_id, event.token)
+        _delivered_from_notification(db, event)
     return {"ok": True, "duplicate": not fresh}
+
+
+def _delivered_from_notification(db, event) -> None:
+    store, bought = get_store("play"), core.by_transaction(db, "play", event.payment_ref)
+    if bought:
+        if bought.status == "paid":  # a refunded one needs nothing more
+            _deliver(db, store, bought, event.product_id, event.token)
+        return
+    ordered = select(Payment).where(Payment.provider == "play", Payment.provider_ref == event.order_ref)
+    order = db.scalars(ordered).first()
+    if order and core.store_mismatch(order, event):  # nothing was recorded, and the money goes back
+        _give_back(db, store, order.id, event.payment_ref)
 
 
 # -- invoices ----------------------------------------------------------------------------------------------
