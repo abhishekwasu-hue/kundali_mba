@@ -51,7 +51,8 @@ if [[ "$tables" != 0 ]]; then
   [[ "$replace" == --replace ]] || { echo "The database is not empty. Add --replace to delete it and restore."; exit 1; }
   echo 'DROP SCHEMA public CASCADE; CREATE SCHEMA public;' >>"$work/all.sql"
 fi
-cat "$work/data.sql" >>"$work/all.sql"
+# A newer pg_restore than the server puts this setting in the header, and an older server rejects it.
+sed '1,40{/^SET transaction_timeout = 0;$/d}' "$work/data.sql" >>"$work/all.sql"
 echo 'COMMIT;' >>"$work/all.sql"
 run psql -v ON_ERROR_STOP=1 -q -f - <"$work/all.sql" >/dev/null
 echo "restored $file"
