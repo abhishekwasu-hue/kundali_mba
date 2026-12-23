@@ -8,6 +8,7 @@ kundli_rt_dst_*) are made and dropped again. Needs pg_dump, pg_restore, psql and
 
 import os
 import secrets
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -167,6 +168,18 @@ def main() -> None:
             for name, broken in unrestorable(env, tmp, admin, tag, libpq):
                 run("restore.sh", env, str(broken), "--replace", ok=False)
                 assert snapshot(target) == good, f"{name}: a failed --replace changed the database"
+            # the connection dies part-way, inside a table's rows: psql sees a clean end of input and must not commit
+            (tmp / "bin").mkdir()
+            wrapper, real = tmp / "bin" / "psql", shutil.which("psql")
+            cut = 'awk \'{print} rows && $0 != "\\\\." {exit} {rows = /^COPY /}\''  # stop after a first data row
+            wrapper.write_text(f'#!/bin/bash\nif [[ " $* " == *" -f - "* ]]; then {cut} | "{real}" "$@"\n'
+                               f'else exec "{real}" "$@"; fi\n')  # fmt: skip
+            wrapper.chmod(0o755)
+            path = {"PATH": f"{tmp / 'bin'}:{env['PATH']}"}
+            subprocess.run(  # noqa: S603
+                ["bash", str(ROOT / "deploy" / "restore.sh"), str(file), "--replace"],  # noqa: S607
+                env=env | path, capture_output=True, check=False)  # fmt: skip
+            assert snapshot(target) == good, "a cut-off restore changed the database"
             offsite(env, tmp)
             after = snapshot(target)
             # place names are left out of backups on purpose
