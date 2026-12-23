@@ -16,12 +16,22 @@ cannot be asked, billing stops. Time is billed only while both sides are confirm
 interval at a change that arrives by neither webhook nor list.
 
 Limits of this: when a phone loses its network without saying goodbye, LiveKit keeps the participant until its own
-timeout (some seconds to about half a minute), and that time counts as on the call. Measure it on the VPS. Rooms are
-asked one after the other in a loop of their own, so a slow LiveKit delays call checks and not the billing clock.
+timeout (some seconds to about half a minute), and that time counts as on the call. Measure it on the VPS. Finished
+rooms are deleted first and the open ones are asked from 8 threads, in a loop of their own and with no database lock
+held, so a slow LiveKit delays call checks and not the billing clock. The worker asks only when the API's ticker is
+off (`CONSULT_TICK_SECONDS=0`). A departure naming an older connection id of a side that has reconnected is ignored.
+
+## Hardening
+
+- `livekit` and `coturn` exit at start when their keys (`LIVEKIT_API_*`, `TURN_SECRET`, `TURN_PEER_IP`) are empty.
+- nginx proxies only `/livekit/rtc...`; the admin API (`/twirp`) is not reachable from outside.
+- coturn relays only to `TURN_PEER_IP` (this server's public address, where LiveKit listens), over UDP only.
+- TURN credentials live 10-20 minutes with one user name per session side. coturn checks them when a connection to
+  the relay is made, so a later reconnect needs a new `rtc-token` (leave and join). Not verified on a server.
 
 ## Setup on the VPS
 
-1. Set the `CALL_PROVIDER`, `LIVEKIT_*` and `TURN_*` values of `.env.example`.
+1. Set the `CALL_PROVIDER`, `LIVEKIT_*` and `TURN_*` values of `.env.example` (`TURN_PEER_IP` included).
 2. Open 3478/tcp and udp, 7881/tcp, 7882/udp, 49160-49400/udp (ufw, and the host's cloud firewall).
 3. `docker compose --profile calls up -d`, then switch on `consult_voice` / `consult_video` in the admin panel.
 

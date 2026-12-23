@@ -74,16 +74,26 @@ Code: `consult/calls.py`, `consult/providers.py`, `consult/appointments.py`; mig
   `POST /calls/webhook` (LiveKit, signed), `PUT /astrologer/rates {chat?, voice?, video?}`,
   `GET /appointments/slots?astrologer_id&type`, `POST /appointments` (Idempotency-Key),
   `GET /appointments?as=user|astrologer`, `GET /appointments/{id}`,
-  `POST /appointments/{id}/reschedule|cancel|join|start`.
+  `POST /appointments/{id}/reschedule|cancel|join|start|dispute {reason}`,
+  `POST /sessions/{id}/extend {minutes: 5-60}` (client, Idempotency-Key).
 - Calls use the chat state machine and money unchanged. Presence comes only from the provider (webhooks, and the
   room's participant list every `call_poll_seconds`); the app's socket and messages do not count. Finished sessions
   have their room deleted. Rooms are created only by the API.
 - A booking reserves money in `session_hold` under the appointment id (`hold` = rate x `min_minutes`, `prepay` =
   rate x slot). Two partial unique indexes (astrologer, start) and (user, start) stop double booking.
 - The astrologer starts an appointment only after the client pressed "I am here"; the reserved money moves into the
-  session's hold in one transaction. No-show: the fee is charged only if the astrologer was there and the client not.
-- Rules are the `appointments` setting; fees default to 0. Block or suspension cancels with a full refund, except
-  that a client who blocks at short notice pays the late fee.
+  session's hold in one transaction.
+- Rules are the `appointments` setting; fees default to 0. Late fee, no-show fee, free-cancel hours and no-show
+  minutes are copied to the appointment at booking.
+- No-show: the client pays only if the astrologer was there (with `START_MARGIN` to spare) and the client not. A start
+  that failed is noted: provider outage or a busy or unable client blames nobody; a busy astrologer is their no-show.
+  An astrologer who cancels after the start time is a no-show.
+- A started session with nothing billed is settled by who was seen on it; it stays open until the no-show time, not
+  just the grace period. Provider down or server away blames nobody.
+- A client who blocks at or after the start pays at least the late fee (the no-show fee if higher and due). Suspension
+  and the platform refund in full.
+- A fee can be disputed (same window and admin endpoints as sessions); an open dispute holds that earning back.
+- A prepaid appointment stops at the slot end and the reserved amount; only the client's `extend` goes further.
 - Not built: masked PSTN (stub that refuses), call recording (only the consent step exists), images in calls.
 
 After the independent review:
