@@ -11,6 +11,14 @@ permissions:
 jobs:
   python:
     runs-on: ubuntu-latest
+    services:
+      postgres:  # the money tests run against the database production uses
+        image: postgres:16-alpine
+        env: {POSTGRES_PASSWORD: postgres, POSTGRES_DB: m3check}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    env:
+      MONEY_TEST_PG_URL: postgresql+pg8000://postgres:postgres@localhost:5432/m3check
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
