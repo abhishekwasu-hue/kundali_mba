@@ -1,0 +1,37 @@
+# Module switches. The admin panel can override each one (table feature_flags). Anything that takes money stays off
+# until the owner gives keys and prices.
+accounts: true
+signin_phone: false
+signin_google: false
+signin_apple: false
+horoscope: true
+panchang: true
+calendar: true
+matching: true
+muhurta: true
+varshaphal: true
+alerts: true
+dasha_explorer: true
+vargas: true
+kp: false
+numerology: false
+tarot: false
+learn: true
+paid_reports: false
+subscriptions: false
+consult_chat: false
+consult_voice: false
+consult_video: false
+appointments: false
+live_sessions: false
+assistant: true
+store: false
+puja: false
+push: false
+email_notices: false
+whatsapp: false
+referrals: false
+share_cards: true
+admin: true
+support: true
+public_site: true

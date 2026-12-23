@@ -55,3 +55,8 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B29 | Where change order 4 is delivered | Added to the open pull request from `claude/eager-faraday-br5wkl` (not merged). | One branch is in use. |
 | B30 | Where the sample PDFs live | `docs/review/` holds Markdown and PDF; `docs/samples/` was removed. | Change order 4 asks for both in `docs/review/`. |
 | B17 | GitHub Actions stopped running (2026-12-22): "recent account payments have failed or your spending limit needs to be increased" | Fix under GitHub Settings, Billing & plans, then re-run the checks on the pull request. Last green run: commit `ca38674`; later commits change only the two deploy scripts and docs, and tests pass locally. | Only the account owner can change billing. |
+| B31 | Phase 2 `accounts` table | The existing `users` table is extended; no second table. | Avoids a data migration. M1. |
+| B32 | Branches for Phase 2 | `claude/phase2-m<N>`, one pull request per milestone; M0 starts from the Phase 1 branch until PR #2 is merged. | The prompt asks for one PR per milestone. All milestones. |
+| B33 | Owner inputs (Phase 2 section 13) | Gateway test mode, "to be filled" placeholders, money flags off. | Not yet provided. M3 onward. || B34 | OpenAPI files | Each module's endpoint list is in `docs/modules/`; its OpenAPI file (`docs/modules/openapi/<module>.json`, generated from the Pydantic schemas) is written before that module's code. | Keeps one source of truth. M1 onward. |
+| B35 | Wallet balance on account deletion | Must be refunded or explicitly forfeited first. | Refund policy is the owner's. M3. |
+| B36 | Play and StoreKit server details | Confirm against current platform documentation before M3. | Not verified yet. M3. |
