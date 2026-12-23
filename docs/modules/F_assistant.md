@@ -17,3 +17,6 @@ ask screen, labelled automated, link to astrologers
 
 ## Notes
 
+Built (M7): `GET|POST|DELETE /api/v1/profiles/{id}/ask` (openapi/F.json), tables `assistant_questions`,
+`assistant_spend`; `backend/app/assistant.py`. The model is used only with a key, a monthly cap above zero and the
+`ai_assistant` consent.

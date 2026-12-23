@@ -25,6 +25,11 @@ First name only (for grammar), the calculated chart facts, work and routine deta
 name, email, phone, birth place or exact birth time. Email addresses and phone numbers typed inside a free-text field are
 removed before sending.
 
+"Ask about my kundli" (M7, off by default) sends nothing without a separate consent. With it: first name, topic, the
+question (contact details, dates, years, other names and the birth place words hidden on a best-effort basis) and the
+sentences of the rules answer. Questions and answers are stored encrypted, are in the data export, and go with the
+profile or account. Referral codes and joins are stored with the account.
+
 ## Deleting
 
 **Settings -> Delete my data** deletes every profile and report of the account immediately and confirms on screen. Guests

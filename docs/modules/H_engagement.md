@@ -19,3 +19,6 @@ inbox, settings, referral, share
 
 ## Notes
 
+Built (M7): `GET /me/referral`, `POST /me/referral/claim`, `GET /share/horoscope/{sign}.png`,
+`GET /share/chart/{profile_id}.png?details=none|name|birth`; email and WhatsApp channels in `notify.py`.
+Not built: referral reward, first-consultation offer, coupon screen.
