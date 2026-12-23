@@ -44,7 +44,7 @@ def test_windows_avoid_the_three_periods():
         ({"tithi": 4}, "tithi"),
         ({"star": "bharani"}, "nakshatra"),
         ({"karana": "vishti"}, "karana"),
-    ],,
+    ],
 )
 def test_hard_rules(change, reason):
     windows, met = day_windows("business_start", plain_day(**change), [])
