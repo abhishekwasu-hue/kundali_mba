@@ -4,12 +4,14 @@ import json
 import logging
 import re
 from dataclasses import dataclass, field
+from datetime import timedelta
 
 import anthropic
 from pydantic import BaseModel, ValidationError
 
 from backend import i18n
 from backend.findings import Report
+from backend.findings.scoring import lord_of
 from backend.narrator.schema import Analysis, Person, section_ids
 from backend.narrator.validator import validate, word_list
 from engine.models import Chart, Transits
@@ -59,6 +61,8 @@ class Narration:
 class _Paragraph(BaseModel):
     text: str
     basis_refs: list[str]
+    planet: str
+    heading: str
 
 
 class _Section(BaseModel):
@@ -119,13 +123,52 @@ Language: {language}. {address}
 - plan_12m: one paragraph for each of the 12 months in data.months, with focus, preparation and one habit.
 - coming_years: one line for each entry of data.phases.
 - family covers family and relationships. health_mind is lifestyle only.
+- planets_now: "Planets today and in the coming months", written only from data.transits. Every paragraph has
+  "planet" (a planet id, or "key_dates") and "heading" (only the first paragraph of each group has one).
+  First every planet in data.transits.focus, in that order: 3 to 5 short paragraphs and at least 130 words each
+  planet, covering (a) what it means in this chart: the houses it rules and sits in, in plain words; (b) what it is
+  doing now and why it matters for this person (use its reasons); (c) the houses and natal planets it touches and
+  what that brings in work, money, partners and mind; (d) the date windows ahead (ingress, stations, exact hits),
+  how they fit the running dasha, and, if data.transits.comparables has it, what the earlier similar period asked
+  for and when it returns; (e) action steps. Benefit first, astrological reason in brackets.
+  Then each of the other planets: one paragraph of 1 or 2 full sentences, at least 25 words, never a fragment;
+  the Moon gets exactly one sentence.
+  Last, "key_dates": one short paragraph per date of the next 12 months, in date order, at most 15.
+- In planets_now write full dates as day, month name, year; use only dates in data.transits. Give degrees only as
+  listed there, followed by the word for degrees. In every other section leave "planet" and "heading" empty.
+- data.draft holds the finished text of every section, composed from classical rules. Your work is to reword it so
+  that it flows and reads warmly: keep every finding, fact, date, degree, sign and reason in brackets, keep the
+  headings and the "planet" of each paragraph, and add no finding, prediction or advice that is not already there.
 - closing: a short motivating message about karma, using the first name.
 - A period's "tone" is fixed by the data: never call a "prepare" period favourable or a "support" period difficult.
-- Write dates as month name and year, exactly as the month names in the style guide, separated by "-".
+- Outside planets_now, write dates as month name and year, with the month names of the style guide, separated
+  by "-".
 """
 LANGUAGE = {"mr": "Marathi", "hi": "Hindi", "en": "English"}
 ADDRESS = {"mr": "Address the reader as तुम्ही.", "hi": "Address the reader as आप.", "en": "Address the reader as you."}
-ANALYSIS_SECTIONS = ("career", "money", "question_", "plan_12m")
+ANALYSIS_SECTIONS = ("career", "money", "question_", "plan_12m", "planets_now")
+
+
+def transit_payload(chart: Chart, report: Report) -> dict | None:
+    t = report.transit
+    if t is None:
+        return None
+    year = report.as_of + timedelta(days=365)
+    return {
+        "focus": t.focus,
+        "reasons": {s.planet: [r.model_dump(exclude={"points"}) for r in s.reasons] for s in t.scores},
+        "today_positions": [
+            {**p.model_dump(mode="json"), "degree": round(p.degree, 2),
+             "house": chart.house_of_sign(p.sign)} for p in t.planets
+        ],  # fmt: skip
+        "natal": {
+            k: {"sign": p.sign, "degree": round(p.degree, 2), "house": chart.house_of_sign(p.sign),
+                "rules_houses": [n for n in range(1, 13) if lord_of(chart, n) == k]} for k, p in chart.planets.items()
+        },  # fmt: skip
+        "events_next_18_months": [e.model_dump(mode="json") for e in t.events],
+        "comparables": {k: c.model_dump(mode="json") for k, c in t.comparables.items()},
+        "key_dates_until": str(year),
+    }
 
 
 def payload(chart: Chart, transits: Transits, report: Report, person: Person) -> dict:
@@ -153,6 +196,7 @@ def payload(chart: Chart, transits: Transits, report: Report, person: Person) ->
         "months": [m.model_dump(mode="json") for m in report.months],
         "phases": [p.model_dump(mode="json") for p in report.phases],
         "saturn": [s.model_dump(mode="json") for s in transits.saturn_periods],
+        "transits": transit_payload(chart, report),
         "sign_numbering": "0 = Aries",
     }
 
@@ -211,6 +255,12 @@ class LLMNarrator:
         self, chart: Chart, transits: Transits, report: Report, person: Person, lang: str, fallback=None
     ) -> Narration:
         data, system, usage = payload(chart, transits, report, person), static_prompt(lang), []
+        draft = fallback.narrate(chart, report, person, lang) if fallback else None
+        if draft:
+            data["draft"] = [s.model_dump(exclude={"choices", "topic"}) for s in draft.sections]
+            for section in data["draft"]:  # the user's own words go out only once, redacted
+                if section["id"].startswith("question_"):
+                    section["title"] = ""
         groups: dict[str, list[str]] = {"analysis": [], "simple": []}
         for sid in section_ids(person):
             groups["analysis" if sid.startswith(ANALYSIS_SECTIONS) else "simple"].append(sid)
@@ -238,7 +288,11 @@ class LLMNarrator:
         if replaced:
             if fallback is None:
                 raise NarrationError(f"validation failed for {replaced}")
-            log.warning("sections replaced by template text: %s", replaced)
-            for s in fallback.narrate(chart, report, person, lang, only=replaced).sections:
-                sections[s.id] = s
+            log.warning("sections replaced by the rules text: %s", replaced)
+            for s in draft.sections:
+                if s.id in replaced:
+                    sections[s.id] = s
+        for s in draft.sections if draft else []:  # the topic of a question is decided by the rules, not the model
+            if s.id in sections:
+                sections[s.id].topic, sections[s.id].choices = s.topic, s.choices
         return Narration(analysis=assemble(), usage=usage, replaced_sections=replaced)

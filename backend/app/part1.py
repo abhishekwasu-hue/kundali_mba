@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 from backend import i18n
 from backend.findings import Report
-from backend.narrator.template import phrases
+from backend.narrator.composer import phrases
 from engine.constants import NAKSHATRAS, PLANETS, SEVEN, SIGNS
 from engine.models import Chart, Transits
 
@@ -78,9 +78,19 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
         "dashas": dashas,
         "pratyantar": pratyantar,
         "transits": [
-            {"id": t.id, "sign": t.sign, "degree": round(t.degree, 2), "retrograde": t.retrograde,
-             "house_from_lagna": t.house_from_lagna, "house_from_moon": t.house_from_moon, "bindus": t.bav_bindus}
-            for t in transits.planets if t.id in ("saturn", "jupiter", "rahu", "ketu")
+            {"id": t.id, "sign": t.sign, "degree": round(t.degree, 2), "nakshatra": t.nakshatra, "pada": t.pada,
+             "retrograde": t.retrograde, "house_from_lagna": t.house_from_lagna,
+             "house_from_moon": t.house_from_moon, "bindus": t.bav_bindus,
+             "hits": [{"point": h.point, "kind": h.kind} for h in t.hits]}
+            for t in transits.planets
+        ],  # fmt: skip
+        "focus": [] if report.transit is None else [
+            {"id": s.planet, "score": s.score, "reasons": [
+                {"code": r.code, "points": r.points,
+                 "targets": r.detail.split(",") if r.code == "natal_hit" else []}
+                for r in s.reasons
+            ]}
+            for planet in report.transit.focus for s in report.transit.scores if s.planet == planet
         ],  # fmt: skip
         "saturn_status": None if status is None else
             {"kind": status.kind, "start": str(status.start), "end": str(status.end)},  # fmt: skip

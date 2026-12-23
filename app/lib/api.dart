@@ -86,6 +86,9 @@ class Api {
     return reply['id'] as String;
   }
 
+  Future<void> chooseTopic(String id, int question, String topic) =>
+      _send('POST', '/kundli/$id/questions/$question/topic', body: {'topic': topic}, auth: true);
+
   /// The last copy of each report stays on the device, so it can be read offline.
   Future<Map<String, dynamic>> kundli(String id) async {
     try {

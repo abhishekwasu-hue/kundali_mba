@@ -21,7 +21,9 @@ class Settings(BaseSettings):
     smtp_password: str = ""
     smtp_from: str = ""
 
-    llm_provider: str = "anthropic"  # "anthropic" or "template"
+    # "rules": the report is composed from the interpretation library (the product's main path).
+    # "llm": Claude rewords that same text; without a key, or when the call fails, the rules text is used.
+    narrator_mode: str = "rules"
     anthropic_api_key: str = ""
     llm_model_analysis: str = "claude-opus-5-6"
     llm_model_simple: str = "claude-sonnet-5-6"

@@ -3,9 +3,9 @@ from types import SimpleNamespace
 
 import pytest
 
+from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import LLMNarrator, NarrationError, Usage, output_schema, payload, static_prompt
 from backend.narrator.schema import Person, Question
-from backend.narrator.template import TemplateNarrator
 
 PERSON = Person(
     first_name="Asha", responsibilities="mail me at a.b@example.com or +91 98765 43210",
@@ -25,7 +25,7 @@ class FakeClient:
         self.calls.append(kw)
         user = kw["messages"][0]["content"]
         ids = user.split("using exactly these ids: ")[1].split(".\n")[0].split(", ")
-        analysis = TemplateNarrator().narrate(self.chart, self.report, PERSON, "en", only=ids)
+        analysis = RulesNarrator().narrate(self.chart, self.report, PERSON, "en", only=ids)
         if self.corrupt and "career" in ids:
             self.corrupt -= 1
             next(s for s in analysis.sections if s.id == "career").paragraphs[0].text = "This is a bad period."
@@ -56,7 +56,7 @@ def narrate(cases, **kw):
     chart, transits, report = cases[0]
     client = FakeClient(chart, report, **kw)
     narrator = LLMNarrator("claude-opus-5-6", "claude-sonnet-5-6", client=client)
-    return client, narrator.narrate(chart, transits, report, PERSON, "en", fallback=TemplateNarrator())
+    return client, narrator.narrate(chart, transits, report, PERSON, "en", fallback=RulesNarrator())
 
 
 def test_routing_caching_and_costs(cases):

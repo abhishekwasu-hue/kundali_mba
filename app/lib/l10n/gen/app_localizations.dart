@@ -63,8 +63,7 @@ import 'app_localizations_mr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale)
-    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -72,8 +71,7 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate =
-      _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -84,18 +82,13 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
-      <LocalizationsDelegate<dynamic>>[
-        delegate,
-        ...GlobalMaterialLocalizations.delegates,
-      ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
+    delegate,
+    ...GlobalMaterialLocalizations.delegates,
+  ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[
-    Locale('en'),
-    Locale('hi'),
-    Locale('mr'),
-  ];
+  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hi'), Locale('mr')];
 
   /// No description provided for @appName.
   ///
@@ -805,6 +798,24 @@ abstract class AppLocalizations {
   /// **'We can calculate births from 1850 to 2149 only.'**
   String get date_out_of_range;
 
+  /// No description provided for @reportDateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The report date must be after the birth, between 1900 and 2100, and within 120 years of the birth.'**
+  String get reportDateRange;
+
+  /// No description provided for @reportDate.
+  ///
+  /// In en, this message translates to:
+  /// **'Report for which date? (optional)'**
+  String get reportDate;
+
+  /// No description provided for @today.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get today;
+
   /// No description provided for @rateLimited.
   ///
   /// In en, this message translates to:
@@ -1066,7 +1077,7 @@ abstract class AppLocalizations {
   /// No description provided for @transitsTitle.
   ///
   /// In en, this message translates to:
-  /// **'Current transits'**
+  /// **'Planets today and in the coming months'**
   String get transitsTitle;
 
   /// No description provided for @fromLagna.
@@ -1080,6 +1091,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'From Moon'**
   String get fromMoon;
+
+  /// No description provided for @colMotion.
+  ///
+  /// In en, this message translates to:
+  /// **'Motion'**
+  String get colMotion;
+
+  /// No description provided for @colBindus.
+  ///
+  /// In en, this message translates to:
+  /// **'Bindus'**
+  String get colBindus;
+
+  /// No description provided for @colHits.
+  ///
+  /// In en, this message translates to:
+  /// **'Natal points touched'**
+  String get colHits;
+
+  /// No description provided for @focusScores.
+  ///
+  /// In en, this message translates to:
+  /// **'Scores of the focus planets'**
+  String get focusScores;
+
+  /// No description provided for @score.
+  ///
+  /// In en, this message translates to:
+  /// **'Score'**
+  String get score;
+
+  /// No description provided for @scoreFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Made up of'**
+  String get scoreFrom;
+
+  /// No description provided for @score_dasha.
+  ///
+  /// In en, this message translates to:
+  /// **'dasha lord'**
+  String get score_dasha;
+
+  /// No description provided for @score_natal_hit.
+  ///
+  /// In en, this message translates to:
+  /// **'natal points touched'**
+  String get score_natal_hit;
+
+  /// No description provided for @score_own_or_exalted.
+  ///
+  /// In en, this message translates to:
+  /// **'own or exalted sign'**
+  String get score_own_or_exalted;
+
+  /// No description provided for @score_double_transit.
+  ///
+  /// In en, this message translates to:
+  /// **'double transit'**
+  String get score_double_transit;
+
+  /// No description provided for @score_bindus_high.
+  ///
+  /// In en, this message translates to:
+  /// **'high bindus'**
+  String get score_bindus_high;
+
+  /// No description provided for @score_bindus_low.
+  ///
+  /// In en, this message translates to:
+  /// **'low bindus'**
+  String get score_bindus_low;
+
+  /// No description provided for @score_natal_yoga.
+  ///
+  /// In en, this message translates to:
+  /// **'natal yoga'**
+  String get score_natal_yoga;
+
+  /// No description provided for @score_lagna_lord.
+  ///
+  /// In en, this message translates to:
+  /// **'lagna lord'**
+  String get score_lagna_lord;
+
+  /// No description provided for @score_slow_planet.
+  ///
+  /// In en, this message translates to:
+  /// **'slow planet'**
+  String get score_slow_planet;
+
+  /// No description provided for @hitConjunct.
+  ///
+  /// In en, this message translates to:
+  /// **'joined'**
+  String get hitConjunct;
+
+  /// No description provided for @hitAspect.
+  ///
+  /// In en, this message translates to:
+  /// **'aspect'**
+  String get hitAspect;
 
   /// No description provided for @saturnNote_sade_sati.
   ///
@@ -1108,7 +1221,7 @@ abstract class AppLocalizations {
   /// No description provided for @generatedOn.
   ///
   /// In en, this message translates to:
-  /// **'Generated on'**
+  /// **'Report date'**
   String get generatedOn;
 
   /// No description provided for @kundliOf.
@@ -1470,10 +1583,81 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI cost: ₹{n}'**
   String adminCost(String n);
+
+  /// No description provided for @topic_career.
+  ///
+  /// In en, this message translates to:
+  /// **'Work and career'**
+  String get topic_career;
+
+  /// No description provided for @topic_money.
+  ///
+  /// In en, this message translates to:
+  /// **'Money and savings'**
+  String get topic_money;
+
+  /// No description provided for @topic_trading.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading and investing'**
+  String get topic_trading;
+
+  /// No description provided for @topic_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Study and learning'**
+  String get topic_education;
+
+  /// No description provided for @topic_marriage.
+  ///
+  /// In en, this message translates to:
+  /// **'Marriage and partnership'**
+  String get topic_marriage;
+
+  /// No description provided for @topic_children.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get topic_children;
+
+  /// No description provided for @topic_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and property'**
+  String get topic_home;
+
+  /// No description provided for @topic_health.
+  ///
+  /// In en, this message translates to:
+  /// **'Health routine'**
+  String get topic_health;
+
+  /// No description provided for @topic_travel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get topic_travel;
+
+  /// No description provided for @topic_spiritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiritual practice'**
+  String get topic_spiritual;
+
+  /// No description provided for @topic_timing.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing'**
+  String get topic_timing;
+
+  /// No description provided for @chooseTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your question about?'**
+  String get chooseTopic;
 }
 
-class _AppLocalizationsDelegate
-    extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -1482,8 +1666,7 @@ class _AppLocalizationsDelegate
   }
 
   @override
-  bool isSupported(Locale locale) =>
-      <String>['en', 'hi', 'mr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) => <String>['en', 'hi', 'mr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

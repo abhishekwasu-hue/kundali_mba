@@ -5,7 +5,7 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, Field, field_validator
 
-from backend.narrator.schema import Category, Lang
+from backend.narrator.schema import Category, Lang, Topic
 from engine.models import TimeAccuracy
 
 Short = Annotated[str, Field(max_length=60)]
@@ -52,6 +52,7 @@ class Karma(BaseModel):
 class QuestionIn(BaseModel):
     category: Category = "other"
     text: str = Field(min_length=3, max_length=300)
+    topic: Topic | None = None
 
 
 class ProfileData(BaseModel):
@@ -64,6 +65,7 @@ class ProfileData(BaseModel):
 
 class KundliRequest(ProfileData):
     lang: Lang
+    report_date: date | None = None  # the day the report is written for; today when left out
     consent_age: bool
     consent_storage: bool
     consent_improve: bool = False
@@ -79,3 +81,7 @@ class OtpRequest(BaseModel):
 
 class OtpVerify(OtpRequest):
     code: str = Field(pattern=r"^\d{6}$")
+
+
+class TopicChoice(BaseModel):
+    topic: Topic

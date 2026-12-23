@@ -1,0 +1,11 @@
+{
+  "about": "Expected top three of the focus ranking (change order 3, item 3), each checked component by component against the rules. An astrologer has not reviewed them.",
+  "charts": [
+    {"name": "1989-03-23_pune", "report_date": "2026-12-22",
+     "birth": {"birth_date": "1989-03-23", "birth_time": "07:45", "latitude": 18.5204, "longitude": 73.8567},
+     "top3": [["jupiter", 15], ["saturn", 7], ["venus", 7]]},
+    {"name": "1942-09-01_pune", "report_date": "2026-12-22",
+     "birth": {"birth_date": "1942-09-01", "birth_time": "00:30", "latitude": 18.5204, "longitude": 73.8567},
+     "top3": [["jupiter", 10], ["saturn", 9], ["venus", 8]]}
+  ]
+}

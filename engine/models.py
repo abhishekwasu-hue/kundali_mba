@@ -140,6 +140,39 @@ class SignPeriod(BaseModel):
     end: date
 
 
+class NatalHit(BaseModel):
+    """A natal point the transiting planet is joined with or aspects."""
+
+    point: str  # "lagna" or a planet id
+    kind: Literal["conjunct", "aspect"]
+    orb: float | None = None  # degrees apart, conjunctions only
+
+
+class DegreeHit(BaseModel):
+    """A fast planet within 5 degrees of a natal point, or of an exact full aspect on it, in the coming days."""
+
+    planet: str
+    point: str
+    place: int  # 1 = conjunction, else the aspect counted in signs (7, or 4 / 8 for Mars)
+    days: int  # days from the report date to the first day it happens (0 = today)
+
+
+class SignStay(BaseModel):
+    planet: str
+    sign: int
+    start: date
+    end: date
+
+
+class TransitEvent(BaseModel):
+    planet: str
+    kind: Literal["ingress", "retrograde", "direct", "crossing"]
+    date: date
+    sign: int
+    degree: float
+    point: str = ""  # crossings: the natal point passed over
+
+
 class TransitPlanet(BaseModel):
     id: str
     sign: int
@@ -148,6 +181,9 @@ class TransitPlanet(BaseModel):
     house_from_lagna: int
     house_from_moon: int
     bav_bindus: int | None
+    nakshatra: int = 0
+    pada: int = 1
+    hits: list[NatalHit] = []
 
 
 class SaturnStatus(BaseModel):
@@ -171,6 +207,9 @@ class Transits(BaseModel):
     saturn_signs: list[SignPeriod]
     jupiter_signs: list[SignPeriod]
     double_transits: list[DoubleTransit]
+    stays: list[SignStay] = []  # every planet but the Moon, 12 months back to 18 months ahead
+    events: list[TransitEvent] = []  # the next 18 months, in date order
+    degree_hits: list[DegreeHit] = []  # Sun, Mars, Mercury and Venus over the next 60 days
 
 
 class Chart(BaseModel):

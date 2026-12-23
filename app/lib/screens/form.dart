@@ -145,10 +145,11 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       // keep the person for the next kundli; consents are asked again
       final people = (jsonDecode(prefs.getString('people') ?? '[]') as List).cast<Map<String, dynamic>>()
         ..removeWhere((p) => p['name'] == d['name'])
-        ..add({...d, 'consent_age': false, 'consent_storage': false});
+        ..add({...d, 'report_date': null, 'consent_age': false, 'consent_storage': false});
       await prefs.setString('people', jsonEncode(people));
       if (api.signedIn) {
-        final profile = requestOf(d, use24h: use24h)..removeWhere((k, _) => k == 'lang' || k.startsWith('consent'));
+        final profile = requestOf(d, use24h: use24h)
+          ..removeWhere((k, _) => k == 'lang' || k == 'report_date' || k.startsWith('consent'));
         // the kundli already exists: a failed profile save must not look like a failed kundli
         await api.saveProfile(profile).catchError((Object _) {});
       }
@@ -478,6 +479,31 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     return [
       _gap(l.reportLanguage),
       _choice<String>(languages.keys.toList(), d['lang'] as String, (x) => languages[x]!, (x) => d['lang'] = x),
+      _gap(l.reportDate),
+      Wrap(
+        spacing: 8,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          OutlinedButton.icon(
+            icon: const Icon(Icons.event),
+            label: Text(
+              d['report_date'] == null ? l.today : formatDate(d['report_date'] as String, d['lang'] as String),
+            ),
+            onPressed: () async {
+              final now = DateTime.now();
+              final picked = await showDatePicker(
+                context: context,
+                initialDate: DateTime.tryParse('${d['report_date']}') ?? now,
+                firstDate: DateTime(1900),
+                lastDate: DateTime(2100, 12, 31),
+              );
+              if (picked != null) _set(() => d['report_date'] = picked.toIso8601String().substring(0, 10));
+            },
+          ),
+          if (d['report_date'] != null)
+            TextButton(onPressed: () => _set(() => d['report_date'] = null), child: Text(l.today)),
+        ],
+      ),
       _gap(null),
       box('consent_age', l.consentAge),
       box('consent_storage', l.consentStore),

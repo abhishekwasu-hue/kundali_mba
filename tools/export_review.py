@@ -20,13 +20,15 @@ def markdown(lang: str, number: int, data, analysis) -> str:
         f"# {LANGUAGE[lang]} sample {number}: {data.name}",
         "",
         f"Fictional person; birth {data.birth.birth_date}, {data.birth.birth_time:%H:%M}, {data.birth.place_name}. "
-        f"Written as of {AS_OF} from the fixed templates (no AI).",
+        f"Written as of {AS_OF} by the rules narrator (no AI).",
         "",
         "To comment: add a line starting with `>` under the sentence, saying what to change.",
     ]
     for section in analysis.sections:
         lines += ["", f"## {section.title}", "", f"<!-- section: {section.id} -->"]
         for paragraph in section.paragraphs:
+            if paragraph.heading:
+                lines += ["", f"### {paragraph.heading}"]
             lines += ["", paragraph.text]
     return "\n".join(lines) + "\n"
 

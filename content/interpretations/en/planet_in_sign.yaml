@@ -1,0 +1,1620 @@
+sun_sign_aries:
+  basis: "Saravali (effects of signs): the Sun is exalted here, giving courage, initiative and a pioneering will."
+  verified: false
+  strong:
+    - "Fearless initiative lets you start ventures that later become the model others follow."
+    - "Your vitality rises with a fresh challenge, so keep one ambitious goal in front of you."
+    - "Honest, direct leadership comes easily and can win loyalty when you share the glory."
+  medium:
+    - "Early enthusiasm lasts to the finish when you agree on checkpoints before beginning."
+    - "Inviting objections sharpens a bold plan without dimming your conviction."
+    - "Competitive spirit serves you best when yesterday's performance is the rival."
+  weak:
+    - "Boldness can be awakened by deciding one small matter quickly and standing by it."
+    - "A brisk morning routine may stir the confidence that waits under hesitation."
+    - "Counting to five before a sharp answer keeps your courage from sounding harsh."
+sun_sign_taurus:
+  basis: "Saravali (effects of signs): the Sun in a fixed earthy sign of Venus gives steady purpose tied to resources and comfort."
+  verified: false
+  strong:
+    - "Determination and good taste help you create things of lasting value."
+    - "People rely on your steady resolve when projects stretch over many months."
+    - "Your dignity shows in practical results, so keep building what can be seen and used."
+  medium:
+    - "Flexibility about method protects the goal you are so firmly committed to."
+    - "Comfort remains a reward rather than a resting place when you schedule new challenges."
+    - "Listening to a different view about money can widen your sound instincts."
+  weak:
+    - "Inertia breaks when you start the task for just a quarter of an hour."
+    - "Self-respect grows as you care for one possession, plant or skill consistently."
+    - "Letting a small stubborn point go can restore ease with someone close."
+sun_sign_gemini:
+  basis: "Saravali (effects of signs): the Sun in a dual airy sign of Mercury gives learning, articulate expression and curiosity."
+  verified: false
+  strong:
+    - "Bright communication lets you lead by informing, explaining and connecting people."
+    - "Many subjects interest you, and that breadth can make you a valued adviser."
+    - "You can speak to varied audiences with ease, so take the chance to present."
+  medium:
+    - "Your influence deepens when one field receives sustained study beside your many interests."
+    - "Keeping a single list of commitments stops bright promises from overlapping."
+    - "Silence after making a point gives listeners room to agree."
+  weak:
+    - "Indecision eases when you write two options and choose by a set evening."
+    - "Reading a little daily can restore trust in your own opinions."
+    - "Sharing one idea in writing may feel easier than speaking and builds assurance."
+sun_sign_cancer:
+  basis: "Saravali (effects of signs): the Sun in the Moon's watery sign joins authority with care and attachment to home."
+  verified: false
+  strong:
+    - "Protective leadership is your gift, combining firm direction with real concern."
+    - "Family and team members flourish when you recognise what each one needs."
+    - "Your sense of belonging can inspire work that serves a community."
+  medium:
+    - "Feelings and duties stay distinct when you wait before answering a personal remark."
+    - "Recognition matters to you, so ask for feedback instead of expecting others to guess."
+    - "Home rituals refresh your energy for public responsibilities."
+  weak:
+    - "Hurt pride heals sooner when you say what you hoped would happen."
+    - "A small act of self-care daily gives your caring heart something to draw from."
+    - "Stepping forward for one familiar group can rebuild your willingness to lead."
+sun_sign_leo:
+  basis: "Saravali (effects of signs): the Sun in its own sign gives magnanimity, authority, loyalty and creative confidence."
+  verified: false
+  strong:
+    - "A warm, commanding presence helps people rally to your purpose."
+    - "Creative and organisational talent can shine when you take full ownership."
+    - "Generosity is natural to you, and it turns authority into lasting affection."
+  medium:
+    - "Applause becomes less necessary when you set your own standard of excellence."
+    - "Teams stay loyal when you let someone else stand at the centre sometimes."
+    - "Large gestures work best when small daily details are attended to as well."
+  weak:
+    - "Self-esteem returns through work you can be proud of, even if unseen."
+    - "A creative hour each week can rekindle your natural warmth."
+    - "Praising another person sincerely often brings your own brightness back."
+sun_sign_virgo:
+  basis: "Saravali (effects of signs): the Sun in Mercury's earthy sign gives discernment, service and skill in detail."
+  verified: false
+  strong:
+    - "Exacting standards and practical sense make your leadership dependable and useful."
+    - "You can improve any process by noticing what others overlook."
+    - "Serving a real need gives your confidence its firmest foundation."
+  medium:
+    - "Good work gets finished when you define what counts as complete at the outset."
+    - "Offering appreciation along with correction keeps helpers motivated."
+    - "Rest is part of the method, so plan it with the same care."
+  weak:
+    - "Harsh self-criticism quietens when you record three things done well each day."
+    - "Perfection worries shrink after you show a draft to someone friendly."
+    - "Organising one shelf or file can restore a feeling of capability."
+sun_sign_libra:
+  basis: "Saravali (effects of signs): the Sun is debilitated in Venus's airy sign, so confidence grows through fairness and cooperation."
+  verified: false
+  strong:
+    - "Diplomatic strength lets you guide people by balancing their interests fairly."
+    - "You can build agreements where others see only opposing camps."
+    - "Courteous confidence serves you well in roles that demand negotiation."
+  medium:
+    - "Decisions come firmer when you settle your own view before collecting opinions."
+    - "Cooperation stays healthy when you state your limits kindly."
+    - "Recognising your contribution aloud keeps modesty from hiding it."
+  weak:
+    - "Inner authority builds when you make one everyday choice without asking approval."
+    - "Saying a gentle but clear no is excellent practice for your confidence."
+    - "Morning sunlight and upright posture can support a more assured start."
+sun_sign_scorpio:
+  basis: "Saravali (effects of signs): the Sun in Mars's watery sign gives intensity, resolve and penetrating insight."
+  verified: false
+  strong:
+    - "Fierce determination helps you accomplish what requires courage and discretion."
+    - "Your insight into motives can make you an astute guide in complex situations."
+    - "Deep commitment allows you to rebuild and renew where others give up."
+  medium:
+    - "Trust grows around you when you share your intentions early."
+    - "Intensity becomes excellence if you direct it at problems rather than people."
+    - "Vigorous activity gives strong emotions a clean way to move."
+  weak:
+    - "Resentment loses hold when you write it down and decide on one constructive step."
+    - "Willpower revives through a modest discipline kept privately for a few weeks."
+    - "Confiding in someone trustworthy lightens the habit of carrying everything alone."
+sun_sign_sagittarius:
+  basis: "Saravali (effects of signs): the Sun in Jupiter's fiery sign gives principle, optimism, teaching and vision."
+  verified: false
+  strong:
+    - "Inspired vision lets you lead others toward a purpose larger than daily routine."
+    - "Teaching and advising flow naturally from your sincere enthusiasm."
+    - "Your honesty and high aim can attract the respect of learned people."
+  medium:
+    - "Grand intentions succeed when broken into steps with owners and dates."
+    - "Frankness is received warmly if you add a little tact."
+    - "Staying a student yourself keeps your guidance fresh."
+  weak:
+    - "Enthusiasm can be restored by exploring a subject that once excited you."
+    - "A short walk outdoors often reopens your sense of possibility."
+    - "Keeping one principle in practice all week strengthens faith in yourself."
+sun_sign_capricorn:
+  basis: "Saravali (effects of signs): the Sun in Saturn's earthy sign gives industrious ambition that earns authority through effort."
+  verified: false
+  strong:
+    - "Disciplined ambition can carry you steadily to positions of real responsibility."
+    - "You lead by doing the hard work yourself, which others deeply respect."
+    - "Long projects suit you because your purpose survives slow progress."
+  medium:
+    - "Warm acknowledgement of colleagues makes your high standards easier to follow."
+    - "Ambition stays healthy when a weekly rest is treated as fixed."
+    - "Sharing tasks prevents the belief that everything depends on you."
+  weak:
+    - "Doubt about your worth fades as you track completed duties over time."
+    - "Choosing one reachable milestone brings motivation back to a long climb."
+    - "Asking an elder how they managed delays can steady your patience."
+sun_sign_aquarius:
+  basis: "Saravali (effects of signs): the Sun in Saturn's airy sign turns identity toward groups, ideas and reform."
+  verified: false
+  strong:
+    - "Independent thought lets you champion improvements that benefit many people."
+    - "You can unite unlike people around a fair and forward-looking idea."
+    - "Humanitarian purpose gives your confidence its most attractive form."
+  medium:
+    - "Ideas gain support when you explain how they help people today."
+    - "Personal warmth, shown individually, keeps your public concern believable."
+    - "Staying open to older methods can strengthen your new one."
+  weak:
+    - "Feeling apart from others eases when you take a small role in a group effort."
+    - "Self-belief grows as you complete one original experiment, however tiny."
+    - "Telling a friend about your unusual idea may bring surprising encouragement."
+sun_sign_pisces:
+  basis: "Saravali (effects of signs): the Sun in Jupiter's watery sign gives compassion, imagination and a spiritual sense of purpose."
+  verified: false
+  strong:
+    - "Compassionate guidance from you can heal tension and lift a whole group."
+    - "Imagination and faith help you see a path where facts alone show none."
+    - "Work devoted to care, art or teaching may bring you quiet distinction."
+  medium:
+    - "Clear boundaries let your generosity last without exhausting you."
+    - "Dreams become achievements when a calendar holds their first steps."
+    - "Stating your own need is as worthy as serving someone else's."
+  weak:
+    - "Vague direction sharpens when you choose tomorrow's single priority tonight."
+    - "A few quiet minutes near water or in prayer can restore self-trust."
+    - "Accepting help gracefully builds strength you can later share."
+moon_sign_aries:
+  basis: "Saravali (effects of signs): the Moon in Mars's fiery sign gives quick, eager and independent emotions."
+  verified: false
+  strong:
+    - "Your feelings move you to act, which makes you a lively starter and a brave friend."
+    - "Low spirits rarely last when a new challenge appears before you."
+    - "Spontaneous enthusiasm can draw others into an adventure worth sharing."
+  medium:
+    - "Impatient moods settle if physical activity comes before an important conversation."
+    - "Giving others time to respond keeps your eagerness welcome."
+    - "Finishing yesterday's idea first brings more satisfaction than a fresh spark."
+  weak:
+    - "Quick anger cools when you splash water, breathe and return a little later."
+    - "Restless thoughts calm after a short, vigorous walk without your phone."
+    - "Naming the feeling before acting gives you a moment of real choice."
+moon_sign_taurus:
+  basis: "Saravali (effects of signs): the Moon is exalted here, giving calm, contented and persevering emotions."
+  verified: false
+  strong:
+    - "Deep emotional steadiness makes you a comfort to anyone who is anxious."
+    - "You enjoy life's simple goodness, and that contentment supports wise decisions."
+    - "Patient affection helps you nurture people, plants and projects to fullness."
+  medium:
+    - "Welcome change in small portions so that comfort does not become a fence."
+    - "Good food brings joy, especially when portions and timing stay regular."
+    - "Stating concerns early prevents quiet patience from turning into stubbornness."
+  weak:
+    - "Calm returns through familiar music, a warm meal and an unhurried evening."
+    - "Attachment to the old loosens when you try one new route or recipe."
+    - "Touching soil or tending greenery can settle an unsteady mood."
+moon_sign_gemini:
+  basis: "Saravali (effects of signs): the Moon in Mercury's airy sign gives a talkative, curious and adaptable mind."
+  verified: false
+  strong:
+    - "Talking and learning refresh you, so seek work with varied people and ideas."
+    - "Your humour can lighten tense moments and bring people back together."
+    - "Quick adjustment to new information keeps you capable in changing situations."
+  medium:
+    - "Feelings become clearer when you speak them to one person rather than many."
+    - "A notebook gathers your passing thoughts before they scatter."
+    - "Choosing when to check messages gives your attention longer stretches."
+  weak:
+    - "Nervous chatter in the mind slows with counted breathing before sleep."
+    - "Writing a letter you need not send can untangle mixed feelings."
+    - "Staying with one book to the last page trains restful concentration."
+moon_sign_cancer:
+  basis: "Saravali (effects of signs): the Moon in its own sign gives tender, protective and intuitive emotions rooted in family."
+  verified: false
+  strong:
+    - "Rich empathy lets you sense what people need and offer it gracefully."
+    - "Strong memory for kindness helps you keep relationships nourished for years."
+    - "Your instinct for care can make any place feel like a home."
+  medium:
+    - "Emotional tides are easier to ride when you keep steady daily habits."
+    - "Caring includes letting loved ones solve some problems themselves."
+    - "Protecting quiet time prevents other people's moods from filling your own."
+  weak:
+    - "Old hurts soften when you record the lesson and release the replay."
+    - "Cooking something comforting for another person can lift your own heart."
+    - "Asking directly for reassurance spares you long silent waiting."
+moon_sign_leo:
+  basis: "Saravali (effects of signs): the Moon in the Sun's fiery sign gives a proud, warm and generous temperament."
+  verified: false
+  strong:
+    - "Big-hearted warmth makes people feel celebrated in your company."
+    - "Confidence in your feelings lets you lead with courage and affection."
+    - "Creative self-expression fills you with joy that others happily share."
+  medium:
+    - "Appreciation is sweeter when you offer it freely rather than wait for it."
+    - "Sharing attention at gatherings keeps your charm welcome."
+    - "A creative outlet prevents strong feelings from becoming drama."
+  weak:
+    - "Wounded pride recovers faster when you assume no insult was intended."
+    - "Performing one generous act quietly brings a steady inner glow."
+    - "Music, dance or sunshine can coax a flat mood back to life."
+moon_sign_virgo:
+  basis: "Saravali (effects of signs): the Moon in Mercury's earthy sign gives a careful, analytical and service-minded temperament."
+  verified: false
+  strong:
+    - "Thoughtful attention to detail lets you care for others in practical ways."
+    - "Your calm analysis helps a worried person find the next workable step."
+    - "Orderly habits give you comfort and leave room for skilful work."
+  medium:
+    - "Worry reduces when each concern is turned into an action or set aside."
+    - "Imperfect help is still welcome, so offer it without waiting."
+    - "Gentle meals and a tidy bedroom support your sensitive balance."
+  weak:
+    - "Fault-finding eases when you begin the day naming something that is right."
+    - "Racing checklists in your head rest once they are written on paper."
+    - "Craft work such as stitching or sorting can soothe an uneasy mind."
+moon_sign_libra:
+  basis: "Saravali (effects of signs): the Moon in Venus's airy sign seeks harmony, fairness and companionship."
+  verified: false
+  strong:
+    - "Grace and fairness help you keep a circle of people at peace."
+    - "Beautiful surroundings and good company renew your enthusiasm quickly."
+    - "You can see both sides so well that others seek your judgement."
+  medium:
+    - "Harmony lasts when you address a difference rather than smile past it."
+    - "Time alone now and then shows you what you prefer."
+    - "A decision deadline keeps gentle weighing from stretching on."
+  weak:
+    - "Fear of displeasing lessens each time you state a modest preference."
+    - "Arranging a calm corner with colour and music restores equilibrium."
+    - "A friendly walk with one person can ease a lonely evening."
+moon_sign_scorpio:
+  basis: "Saravali (effects of signs): the Moon is debilitated here, giving intense, private feeling that matures into depth and resilience."
+  verified: false
+  strong:
+    - "Emotional courage lets you stay beside others through their hardest conversations."
+    - "Perception runs deep in you and can guide research, healing support or art."
+    - "Loyal attachment gives your chosen people a rare sense of security."
+  medium:
+    - "Strong reactions turn wise when you wait a night before deciding."
+    - "Opening one private worry to a safe person brings relief."
+    - "Exercise with rhythm, such as swimming or cycling, settles intense moods."
+  weak:
+    - "Suspicious thoughts fade when you ask for facts before drawing conclusions."
+    - "Forgiveness practised in small matters slowly frees a great deal of energy."
+    - "Support from a counsellor is a brave and sensible choice when feelings overwhelm."
+moon_sign_sagittarius:
+  basis: "Saravali (effects of signs): the Moon in Jupiter's fiery sign gives a hopeful, frank and freedom-loving temperament."
+  verified: false
+  strong:
+    - "Buoyant faith helps you recover quickly and encourage those who doubt."
+    - "Learning, travel and open skies feed your spirit and widen your plans."
+    - "Your honest good cheer makes you a trusted companion on long efforts."
+  medium:
+    - "Restlessness becomes exploration when it has a study plan attached."
+    - "Tempering a frank remark with kindness keeps friendships easy."
+    - "Keeping routine commitments protects the freedom you love."
+  weak:
+    - "Hope can be revived by reading about ideas that lift your sight."
+    - "Feeling confined eases with a day outdoors planned every fortnight."
+    - "Gratitude said before sleep brings back your natural optimism."
+moon_sign_capricorn:
+  basis: "Saravali (effects of signs): the Moon in Saturn's earthy sign gives reserved, practical and persevering emotions."
+  verified: false
+  strong:
+    - "Emotional self-command helps you stay useful when pressure is high."
+    - "Your dependable care shows in deeds that people remember."
+    - "Realistic expectations protect you from needless disappointment."
+  medium:
+    - "Warmth reaches others better when you put it into words as well as actions."
+    - "Planned leisure reminds you that joy is not a reward to be postponed."
+    - "Sharing a burden early keeps responsibility from hardening into worry."
+  weak:
+    - "A grey mood lightens with sunlight, movement and one cheerful conversation."
+    - "Harsh inner talk softens when you speak to yourself as to a young friend."
+    - "Small celebrations of progress teach your heart that effort is enough."
+moon_sign_aquarius:
+  basis: "Saravali (effects of signs): the Moon in Saturn's airy sign gives a detached, humane and idea-loving temperament."
+  verified: false
+  strong:
+    - "Cool objectivity and genuine concern make you a fair friend to many."
+    - "Original ideas come to you readily when you mix with varied people."
+    - "You can stay steady in heated groups and suggest a sensible way."
+  medium:
+    - "Close ones feel valued when you listen to feelings before analysing them."
+    - "Community work satisfies most when it leaves time for home."
+    - "Occasional flexibility about your principles helps others come nearer."
+  weak:
+    - "Aloofness thaws when you send a simple message asking how someone is."
+    - "Mental overactivity quietens with quiet breathing under the evening sky."
+    - "Joining a cause with regular meetings turns isolation into belonging."
+moon_sign_pisces:
+  basis: "Saravali (effects of signs): the Moon in Jupiter's watery sign gives compassionate, imaginative and devotional emotions."
+  verified: false
+  strong:
+    - "Gentle compassion lets you comfort people without needing many words."
+    - "Art, music and devotion can flow through you with natural beauty."
+    - "Intuition guides you kindly when you pause long enough to hear it."
+  medium:
+    - "Absorbing others' sorrow lessens when you wash up and reset after helping."
+    - "Practical lists support the lovely pictures your imagination paints."
+    - "Calm evenings without heavy screens protect your sensitive sleep."
+  weak:
+    - "Drifting feelings find shore through a fixed morning time for reflection."
+    - "Saying you cannot help today is an honest act of self-care."
+    - "Sketching or humming for a few minutes may release an unnamed sadness."
+mars_sign_aries:
+  basis: "Saravali (effects of signs): Mars in its own fiery sign gives direct courage, speed and independent action."
+  verified: false
+  strong:
+    - "Decisive energy lets you break new ground while others are still planning."
+    - "Courage is close to hand, so volunteer when a first mover is needed."
+    - "Physical stamina and frankness make you a rousing example to teammates."
+  medium:
+    - "A short plan on one page keeps your speed pointed in the right direction."
+    - "Allowing slower colleagues their rhythm multiplies what your drive achieves."
+    - "Intense exercise a few times weekly keeps your temper agreeable."
+  weak:
+    - "Initiative rekindles when you race a timer on one overdue chore."
+    - "Flashes of temper shrink if you step outside and count your breaths."
+    - "Taking up a simple active sport can give your boldness its voice again."
+mars_sign_taurus:
+  basis: "Saravali (effects of signs): Mars in Venus's earthy sign gives slower, determined effort directed at resources and possessions."
+  verified: false
+  strong:
+    - "Unshakeable perseverance helps you turn effort into tangible assets."
+    - "Once roused, you keep working until the structure stands complete."
+    - "Practical courage serves well in building, farming, finance or craft."
+  medium:
+    - "Starting promptly gives your excellent endurance more time to pay off."
+    - "Possessiveness eases when agreements about shared things are made openly."
+    - "Varying your routine prevents determination from settling into a rut."
+  weak:
+    - "Sluggish mornings improve with stretching and a definite first task."
+    - "Stubborn anger releases when you garden, knead or walk it out."
+    - "Breaking a big purchase goal into monthly steps restores eagerness."
+mars_sign_gemini:
+  basis: "Saravali (effects of signs): Mars in Mercury's airy sign gives sharp argument, technical cleverness and restless energy."
+  verified: false
+  strong:
+    - "Quick wit and nimble hands let you solve technical matters inventively."
+    - "You argue a case with vigour and can persuade through well-gathered facts."
+    - "Several active projects can thrive under your alert coordination."
+  medium:
+    - "Words hit their mark without wounding when you check tone before sending."
+    - "Ranking tasks by urgency stops effort from spreading too thinly."
+    - "Sports needing reflex and strategy can absorb surplus mental heat."
+  weak:
+    - "Unfinished starts reduce when you close one item before opening the next."
+    - "Irritable replies soften if you draft them and revisit after an hour."
+    - "Hand work such as repair or cooking gathers a fluttering mind."
+mars_sign_cancer:
+  basis: "Saravali (effects of signs): Mars is debilitated here, so drive is tied to moods and grows steady through protective purpose."
+  verified: false
+  strong:
+    - "Fierce loyalty gives you great courage when your family or team needs defending."
+    - "Emotional energy can power caring work that others find too demanding."
+    - "You pursue security with tenacity and clever indirect approaches."
+  medium:
+    - "Feelings become fuel when you name them before choosing an action."
+    - "Raising household grievances calmly keeps resentment from simmering."
+    - "Swimming or gentle strength training suits your changing energy."
+  weak:
+    - "Motivation steadies when you link each task to someone you wish to help."
+    - "Sulking gives way sooner if you ask plainly for what you want."
+    - "Keeping meals and sleep regular protects your patience and digestion."
+mars_sign_leo:
+  basis: "Saravali (effects of signs): Mars in the Sun's fiery sign gives bold, proud and commanding energy."
+  verified: false
+  strong:
+    - "Heroic energy and natural command help you carry a team through pressure."
+    - "You defend people and principles openly, which earns wholehearted support."
+    - "Creative daring can turn an ordinary event into a memorable success."
+  medium:
+    - "Respect flows when you invite advice before giving the order."
+    - "Healthy pride includes admitting an error swiftly and moving on."
+    - "Saving energy for priorities keeps your grand efforts consistent."
+  weak:
+    - "Courage returns when you take responsibility for one visible task."
+    - "Defensiveness eases after you ask what the critic was trying to help with."
+    - "A lively outdoor game can reawaken your playful strength."
+mars_sign_virgo:
+  basis: "Saravali (effects of signs): Mars in Mercury's earthy sign gives precise, methodical and critical energy."
+  verified: false
+  strong:
+    - "Meticulous action makes you excellent where accuracy and stamina are both required."
+    - "You troubleshoot with patience and leave systems better than you found them."
+    - "Practical service gives your courage a quiet, highly effective form."
+  medium:
+    - "Criticism becomes coaching when you show the improvement instead of listing faults."
+    - "A finish standard prevents endless polishing of completed work."
+    - "Short stretch breaks keep focused effort from tightening your body."
+  weak:
+    - "Frustration with detail fades when you handle it in timed, small batches."
+    - "Action resumes after you accept a good version in place of a flawless one."
+    - "Cleaning one area vigorously can convert nervous tension into satisfaction."
+mars_sign_libra:
+  basis: "Saravali (effects of signs): Mars in Venus's airy sign directs energy through partnership, negotiation and justice."
+  verified: false
+  strong:
+    - "Courage joined with charm lets you fight for fairness without making enemies."
+    - "Joint ventures gain momentum from your lively, persuasive drive."
+    - "You can act as an energetic advocate for those who need a voice."
+  medium:
+    - "Partnership runs smoothly when both agree who decides which matter."
+    - "Waiting for everyone's approval is unnecessary once the facts are clear."
+    - "Exercising with a companion keeps you committed and cheerful."
+  weak:
+    - "Hidden irritation shrinks when you voice it politely the same day."
+    - "Resolve strengthens by completing one task alone from beginning to end."
+    - "Dance or partner sport may restore flow between effort and ease."
+mars_sign_scorpio:
+  basis: "Saravali (effects of signs): Mars in its own watery sign gives concentrated will, endurance and investigative courage."
+  verified: false
+  strong:
+    - "Intense focus lets you penetrate difficult problems and see them through."
+    - "Crisis calls out your finest composure and strategic strength."
+    - "Few obstacles can outlast your commitment once your heart is engaged."
+  medium:
+    - "Power serves you well when you explain your aims to those involved."
+    - "Releasing a settled quarrel frees strength for your next achievement."
+    - "Demanding training gives your intensity a safe and rewarding channel."
+  weak:
+    - "Thoughts of getting even dissolve when you pour that heat into a personal goal."
+    - "Willpower grows from one private promise kept for twenty quiet minutes daily."
+    - "Trusting a partner with part of the task eases the strain of control."
+mars_sign_sagittarius:
+  basis: "Saravali (effects of signs): Mars in Jupiter's fiery sign gives righteous, adventurous and principled energy."
+  verified: false
+  strong:
+    - "Enthusiasm for a worthy cause gives you remarkable daring and reach."
+    - "You can train and motivate others with a coach's hearty spirit."
+    - "Travel, law, sport or advocacy may reward your ardent convictions."
+  medium:
+    - "Checking distances and costs keeps adventurous plans comfortably achievable."
+    - "Passionate debate stays friendly when you let others keep their dignity."
+    - "Long walks or cycling suit your appetite for open effort."
+  weak:
+    - "Zeal can be rekindled by signing up for a skill with a clear goal."
+    - "Preaching in anger lessens when you practise the value yourself first."
+    - "Morning movement outdoors renews a tired sense of purpose."
+mars_sign_capricorn:
+  basis: "Saravali (effects of signs): Mars is exalted here, giving disciplined, strategic and highly productive energy."
+  verified: false
+  strong:
+    - "Controlled power and excellent timing help you achieve demanding objectives."
+    - "You organise effort like a skilled commander and inspire confidence through results."
+    - "Hardship rarely stops you, because each step is chosen with care."
+  medium:
+    - "Colleagues stay willing when you thank them along the road, not only at the end."
+    - "Recovery days keep your considerable output sustainable for years."
+    - "Softening efficiency at home lets loved ones feel more than managed."
+  weak:
+    - "Drive returns when you design a ladder of small measurable targets."
+    - "Suppressed anger eases through heavy gardening, lifting or brisk climbing."
+    - "Observing a disciplined senior can show you how to pace ambition."
+mars_sign_aquarius:
+  basis: "Saravali (effects of signs): Mars in Saturn's airy sign gives energy for ideals, technology and collective effort."
+  verified: false
+  strong:
+    - "Inventive drive lets you engineer solutions that serve a large group."
+    - "You act bravely on reformist ideas and draw capable volunteers."
+    - "Persistent intellectual effort helps you crack problems of systems and networks."
+  medium:
+    - "Support widens when you bring people with you before changing the rules."
+    - "Physical activity balances the hours your energy spends in the head."
+    - "Choosing one cause at a time gives your protest real effect."
+  weak:
+    - "Rebellious impulses become useful when you propose a concrete improvement."
+    - "Flagging energy lifts by joining a team that expects you on fixed days."
+    - "Cooling off before posting strong opinions protects your relationships."
+mars_sign_pisces:
+  basis: "Saravali (effects of signs): Mars in Jupiter's watery sign gives energy moved by compassion, imagination and faith."
+  verified: false
+  strong:
+    - "Compassionate courage lets you act for people who cannot act for themselves."
+    - "Creative and intuitive energy can carry artistic or healing support work beautifully."
+    - "You adapt like water and often reach the goal by an unexpected route."
+  medium:
+    - "A written target keeps your effort from following every passing tide."
+    - "Saying directly that you are upset is healthier than quiet withdrawal."
+    - "Flowing exercise such as swimming or yoga replenishes your vigour."
+  weak:
+    - "Procrastination yields when you begin with music and a ten minute start."
+    - "Absorbed frustration drains away through movement followed by a warm bath."
+    - "Working beside a focused friend can lend your intentions a firm edge."
+mercury_sign_aries:
+  basis: "Saravali (effects of signs): Mercury in Mars's fiery sign gives quick, direct and argumentative thinking."
+  verified: false
+  strong:
+    - "Rapid thinking and frank speech help you decide while the opportunity is still open."
+    - "You pitch a new idea with infectious confidence that gets things moving."
+    - "Debate sharpens you and often reveals a solution on the spot."
+  medium:
+    - "Reading a message twice before replying saves you from avoidable corrections."
+    - "Fast conclusions hold up better when one fact is checked first."
+    - "Writing short action notes turns lively talk into follow-through."
+  weak:
+    - "Blurted words reduce when you take one breath before answering."
+    - "Attention improves by tackling study in brisk ten minute bursts."
+    - "Preparing an opening line helps you speak up without rushing."
+mercury_sign_taurus:
+  basis: "Saravali (effects of signs): Mercury in Venus's earthy sign gives practical, deliberate thought and pleasant speech."
+  verified: false
+  strong:
+    - "Sensible, measured reasoning makes your financial and practical advice valuable."
+    - "A pleasant voice and patient explanation help people accept your ideas."
+    - "What you learn slowly you retain firmly and apply to good purpose."
+  medium:
+    - "Fresh information deserves a fair hearing even when your view is settled."
+    - "Speaking in concrete examples lets your wisdom travel further."
+    - "Setting a date to decide keeps careful thought from becoming delay."
+  weak:
+    - "Slow grasp improves when you handle the material and practise with real items."
+    - "Fixed thinking loosens by asking a friend how they would approach it."
+    - "Reading aloud for a few minutes builds fluency and ease."
+mercury_sign_gemini:
+  basis: "Saravali (effects of signs): Mercury in its own airy sign gives versatility, wit, learning and excellent communication."
+  verified: false
+  strong:
+    - "Brilliant versatility lets you learn quickly and explain with charm."
+    - "Writing, teaching, trading or media can all benefit from your agile mind."
+    - "You connect people and facts in ways that create fresh possibilities."
+  medium:
+    - "Depth arrives when you pick a few interests and revisit them often."
+    - "Quiet intervals between conversations help ideas settle into judgement."
+    - "Delivering on small promises makes your eloquence more persuasive."
+  weak:
+    - "A crowded mind clears when everything is emptied onto a single page."
+    - "Confidence in speech grows by recording a short explanation and replaying it."
+    - "One screen at a time is a kindly rule for your attention."
+mercury_sign_cancer:
+  basis: "Saravali (effects of signs): Mercury in the Moon's watery sign blends thought with memory, feeling and imagination."
+  verified: false
+  strong:
+    - "Vivid memory and tactful speech help you teach and persuade through stories."
+    - "You understand the emotion behind words, which makes your advice tender."
+    - "Imaginative writing about people and places can flow from you naturally."
+  medium:
+    - "Separating what was said from how it felt keeps judgement fair."
+    - "Keeping notes prevents mood from rewriting the details of an agreement."
+    - "Family conversations gain from questions more than assumptions."
+  weak:
+    - "Worried rumination slows once you describe the matter to a calm listener."
+    - "Study feels easier in a cosy spot with familiar background sounds."
+    - "Noting your feeling beside each decision shows where it colours thought."
+mercury_sign_leo:
+  basis: "Saravali (effects of signs): Mercury in the Sun's fiery sign gives confident, expressive and authoritative speech."
+  verified: false
+  strong:
+    - "Commanding expression lets you present plans that people want to join."
+    - "You organise ideas on a grand scale and communicate them with warmth."
+    - "Stage, classroom or boardroom can be places where your words shine."
+  medium:
+    - "Asking for questions turns a fine speech into a real exchange."
+    - "Checking small details supports the impressive picture you paint."
+    - "Crediting the source of an idea raises your standing."
+  weak:
+    - "Fear of looking unsure fades when you admit one thing you are still learning."
+    - "Rehearsal in front of a friend restores ease in public speaking."
+    - "Listening without preparing your reply can teach you something valuable."
+mercury_sign_virgo:
+  basis: "Saravali (effects of signs): Mercury is exalted in its own sign here, giving superb analysis, accuracy and skill."
+  verified: false
+  strong:
+    - "Exceptional discrimination lets you sort complex information with precision."
+    - "Editing, accounting, analysis or craft can display your refined competence."
+    - "Your advice is practical enough to use the same day."
+  medium:
+    - "Sharing conclusions before every detail is polished keeps work moving."
+    - "Gentle wording makes accurate correction far easier to hear."
+    - "Breaks in nature give an analytical mind a welcome wider view."
+  weak:
+    - "Overanalysis stops sooner when you set the number of checks in advance."
+    - "Trust in your ability builds by solving one concrete problem carefully."
+    - "Calming breath before sleep loosens the grip of unfinished details."
+mercury_sign_libra:
+  basis: "Saravali (effects of signs): Mercury in Venus's airy sign gives balanced judgement, diplomacy and commercial sense."
+  verified: false
+  strong:
+    - "Balanced reasoning and graceful words make you a natural negotiator."
+    - "You present several viewpoints fairly and then guide people to agreement."
+    - "Design, law, counselling or trade may benefit from your refined judgement."
+  medium:
+    - "Your own conclusion deserves a voice after you have weighed the others."
+    - "Putting agreed points in writing keeps pleasant talk dependable."
+    - "Comparing just three options prevents tiresome indecision."
+  weak:
+    - "Wavering eases when you decide what matters most before looking at choices."
+    - "Honest feedback becomes possible with one kind sentence and one clear one."
+    - "Organising a study partner makes learning lighter and more regular."
+mercury_sign_scorpio:
+  basis: "Saravali (effects of signs): Mercury in Mars's watery sign gives a penetrating, secretive and investigative mind."
+  verified: false
+  strong:
+    - "Incisive thought uncovers causes that surface explanations completely miss."
+    - "Research, strategy or audit work can put your probing mind to fine use."
+    - "You keep confidences well and speak with precise effect."
+  medium:
+    - "Questions feel like interest, not interrogation, when your tone is soft."
+    - "Evidence gathered on both sides protects you from a suspicious first theory."
+    - "Sharing your thinking with one colleague improves a secret plan."
+  weak:
+    - "Cutting remarks reduce when you write them privately and discard them."
+    - "A looping thought breaks if you move your body and change rooms."
+    - "Studying a mystery or puzzle channels curiosity away from needless doubt."
+mercury_sign_sagittarius:
+  basis: "Saravali (effects of signs): Mercury in Jupiter's fiery sign gives broad, philosophical and candid thinking."
+  verified: false
+  strong:
+    - "Wide vision in your thinking helps you link facts to meaning."
+    - "You teach with good cheer and encourage people to think bigger."
+    - "Publishing, law, education or travel work may welcome your outlook."
+  medium:
+    - "Details deserve a careful second pass after the large idea is formed."
+    - "Keeping promises modest preserves trust in your enthusiasm."
+    - "Frank opinions are best offered when someone has asked."
+  weak:
+    - "Careless mistakes fall when you keep a short checking list beside you."
+    - "Curiosity returns through a new language or an unfamiliar subject."
+    - "Summarising each page in one line steadies a leaping mind."
+mercury_sign_capricorn:
+  basis: "Saravali (effects of signs): Mercury in Saturn's earthy sign gives organised, cautious and pragmatic thinking."
+  verified: false
+  strong:
+    - "Structured reasoning helps you plan projects that hold together under pressure."
+    - "Your concise, realistic advice is prized by people with serious duties."
+    - "Administration, engineering or finance can reward your methodical intellect."
+  medium:
+    - "Allowing a little brainstorming keeps caution from closing doors early."
+    - "Humour shared now and then makes your counsel warmer."
+    - "Regular skill study ensures experience stays current."
+  weak:
+    - "Pessimistic forecasts soften when you also list what could go right."
+    - "Hesitant speech improves by preparing figures and examples beforehand."
+    - "Learning in fixed weekly slots suits you better than sudden cramming."
+mercury_sign_aquarius:
+  basis: "Saravali (effects of signs): Mercury in Saturn's airy sign gives original, scientific and socially minded thinking."
+  verified: false
+  strong:
+    - "Inventive logic lets you see patterns that point toward better systems."
+    - "You explain new concepts objectively and attract curious collaborators."
+    - "Science, technology or social planning can use your independent mind."
+  medium:
+    - "Ideas persuade more when you connect them to someone's daily need."
+    - "Considering how others feel makes a logical point acceptable."
+    - "Prototyping quickly prevents theory from staying on the page."
+  weak:
+    - "Contrary replies lessen when you first find one point of agreement."
+    - "Scattered research gathers around a single written question."
+    - "Discussion with a study circle reawakens your confidence in your insights."
+mercury_sign_pisces:
+  basis: "Saravali (effects of signs): Mercury is debilitated here, so thought works through intuition and imagery and gains from structure."
+  verified: false
+  strong:
+    - "Poetic intuition helps you communicate what plain statements cannot."
+    - "You grasp the whole mood of a matter and can express it gently."
+    - "Imaginative writing, music or counselling may draw richly on your mind."
+  medium:
+    - "Checking figures and dates with care balances your intuitive leaps."
+    - "Saying your main point first helps listeners follow the rest."
+    - "Visual diagrams can anchor information that words let slip."
+  weak:
+    - "Muddled thinking clears after you write the question in one simple line."
+    - "Accuracy improves when you review important forms the following morning."
+    - "A fixed study desk and timer give your dreaming mind a friendly boundary."
+jupiter_sign_aries:
+  basis: "Saravali (effects of signs): Jupiter in Mars's fiery sign gives enterprising wisdom, frankness and leadership in causes."
+  verified: false
+  strong:
+    - "Bold optimism and principle help you launch efforts that uplift many."
+    - "You guide with energy, showing people they can begin today."
+    - "Generous courage may earn you a place at the head of worthy projects."
+  medium:
+    - "Consulting an experienced person first makes a daring idea wiser."
+    - "Following through steadily gives your inspiring start a worthy finish."
+    - "Giving others room to disagree enlarges your influence."
+  weak:
+    - "Faith in your judgement returns by acting on one small ethical impulse."
+    - "Rash promises decrease when you sleep before saying yes."
+    - "Learning something active, from a coach or guide, can reignite hope."
+jupiter_sign_taurus:
+  basis: "Saravali (effects of signs): Jupiter in Venus's earthy sign gives generous, practical wisdom and love of comfort."
+  verified: false
+  strong:
+    - "Sound common sense with a generous heart helps wealth and goodwill grow."
+    - "You offer advice that is both kind and financially sensible."
+    - "Cultivating land, learning or a family venture may bring rich satisfaction."
+  medium:
+    - "Moderation at the table keeps your love of good things healthy."
+    - "Sharing resources thoughtfully brings more joy than simply keeping them."
+    - "Staying open to a new method prevents comfort from limiting growth."
+  weak:
+    - "A sense of scarcity eases when you give a little, knowingly and gladly."
+    - "Slow, regular study restores an appetite for wisdom."
+    - "Planning one modest indulgence helps you resist many careless ones."
+jupiter_sign_gemini:
+  basis: "Saravali (effects of signs): Jupiter in Mercury's airy sign gives wide learning and eloquence that benefit from focus."
+  verified: false
+  strong:
+    - "Eloquent knowledge lets you teach complex matters in a lively manner."
+    - "You bridge scholarship and everyday talk to the delight of learners."
+    - "Writing and advisory work can multiply your opportunities."
+  medium:
+    - "Gathering facts is valuable, and reflecting on their meaning completes the gift."
+    - "Choosing fewer courses lets you finish each with distinction."
+    - "Practising what you explain gives your words authority."
+  weak:
+    - "Scattered optimism steadies when you keep a single main goal visible."
+    - "Ten minutes of quiet after reading helps knowledge become wisdom."
+    - "A discussion partner can help you form a firm and fair view."
+jupiter_sign_cancer:
+  basis: "Saravali (effects of signs): Jupiter is exalted here, giving abundant compassion, wisdom, devotion and prosperity of heart."
+  verified: false
+  strong:
+    - "Profound goodwill lets you nurture people into their best selves."
+    - "Wise counsel flows from you, especially on family and education."
+    - "Kindness and judgement together can bring you honour and lasting security."
+  medium:
+    - "Helping most wisely sometimes means letting a person learn by trying."
+    - "Gratitude turned into regular giving keeps your good fortune meaningful."
+    - "Healthy portions and daily movement balance a love of nourishing comforts."
+  weak:
+    - "Trust in life revives by caring for a child, animal or garden."
+    - "Homely rituals of thanks can reopen your generous spirit."
+    - "Protecting your own rest makes future kindness possible."
+jupiter_sign_leo:
+  basis: "Saravali (effects of signs): Jupiter in the Sun's fiery sign gives dignified, magnanimous and principled authority."
+  verified: false
+  strong:
+    - "Noble enthusiasm makes you a mentor whom people remember warmly."
+    - "You can lead institutions or teams with fairness and grand vision."
+    - "Encouraging creative talent in others enhances your own reputation."
+  medium:
+    - "Humility about what you do not know keeps your authority trusted."
+    - "Celebrating shared success prevents generosity from seeming like display."
+    - "A practical partner can help your noble schemes succeed."
+  weak:
+    - "Dignity returns when you stand quietly for something you believe right."
+    - "Teaching one person a skill rekindles your sense of worth."
+    - "Attending an uplifting talk or performance can reawaken your vision."
+jupiter_sign_virgo:
+  basis: "Saravali (effects of signs): Jupiter in Mercury's earthy sign gives careful, analytical wisdom expressed through service."
+  verified: false
+  strong:
+    - "Precise knowledge and a helpful spirit make your counsel very practical."
+    - "You improve lives through thoughtful systems rather than grand speeches."
+    - "Research, education or advisory service may value your conscientious judgement."
+  medium:
+    - "Looking up from details reminds you why the work matters."
+    - "Grace toward imperfection invites others to learn from you."
+    - "Accepting fair payment honours the service you provide."
+  weak:
+    - "Fault-seeking yields when you notice one sincere effort in each person."
+    - "Faith grows through steady useful acts more than through argument."
+    - "Simplifying your plan lets optimism find room to work."
+jupiter_sign_libra:
+  basis: "Saravali (effects of signs): Jupiter in Venus's airy sign gives fairness, sociable wisdom and skill in alliances."
+  verified: false
+  strong:
+    - "Just and gracious judgement helps you mediate with lasting success."
+    - "Partnerships founded on your principles can bring growth and goodwill."
+    - "You bring culture and fairness to public or commercial dealings."
+  medium:
+    - "A firm principle should remain even when keeping everyone pleased is tempting."
+    - "Accepting proposals only after quiet reflection protects your generosity."
+    - "Deep friendships deserve more time than a long list of acquaintances."
+  weak:
+    - "Uncertain values become clear when you write down what fairness means to you."
+    - "Cooperation revives by offering a small, sincere favour first."
+    - "A counsellor or mentor can help balance giving with self-respect."
+jupiter_sign_scorpio:
+  basis: "Saravali (effects of signs): Jupiter in Mars's watery sign gives searching wisdom, resolve and interest in deeper truths."
+  verified: false
+  strong:
+    - "Deep conviction and insight let you guide people through complex transformations."
+    - "Research into hidden or healing subjects can bring you real understanding."
+    - "Loyal wisdom makes you a confidant in difficult decisions."
+  medium:
+    - "Openness about your reasons helps others trust your strong views."
+    - "Ethical clarity keeps shared finances free of complication."
+    - "Lightness and laughter balance the depth of your inquiries."
+  weak:
+    - "Cynicism softens when you look for one person acting with integrity."
+    - "Quiet study of a sacred or psychological text can renew trust."
+    - "Letting go of a grudge opens room for good things to return."
+jupiter_sign_sagittarius:
+  basis: "Saravali (effects of signs): Jupiter in its own fiery sign gives dharma, teaching, generosity and optimism."
+  verified: false
+  strong:
+    - "Inspired wisdom and honesty make you a natural teacher and guide."
+    - "Opportunities often respond to your faith when effort walks beside it."
+    - "You can uphold high values cheerfully and encourage others to do likewise."
+  medium:
+    - "Grounding a vision in budgets helps it survive beyond enthusiasm."
+    - "Humble curiosity keeps certainty from turning into lecturing."
+    - "Regular physical activity carries your expansive energy well."
+  weak:
+    - "A dim outlook brightens with study, travel nearby or uplifting company."
+    - "Purpose strengthens through one weekly act of teaching or service."
+    - "Keeping a small vow you chose yourself restores inner trust."
+jupiter_sign_capricorn:
+  basis: "Saravali (effects of signs): Jupiter is debilitated here, so wisdom turns practical and grows through patient duty."
+  verified: false
+  strong:
+    - "Realistic wisdom lets you turn ideals into dependable institutions and plans."
+    - "You grow through responsibility, offering advice tested by experience."
+    - "Prudent generosity makes sure your help truly reaches its purpose."
+  medium:
+    - "Allowing hope beside caution widens what you are able to attempt."
+    - "Praising small progress keeps duty from feeling dry."
+    - "Long study pays off when you give it an unhurried timetable."
+  weak:
+    - "Doubt of good fortune eases when you record help that arrived unasked."
+    - "Seeking a respected teacher can lift a heavy, narrow outlook."
+    - "Doing one duty with a cheerful intention slowly changes how it feels."
+jupiter_sign_aquarius:
+  basis: "Saravali (effects of signs): Jupiter in Saturn's airy sign gives humane, philosophical and reforming wisdom."
+  verified: false
+  strong:
+    - "Broad humanitarian vision helps you design good things for society."
+    - "You bring thoughtful optimism to groups working for meaningful change."
+    - "Sharing knowledge freely may draw remarkable supporters to you."
+  medium:
+    - "Attention to individuals keeps your care for humanity tangible."
+    - "Testing a principle against local conditions makes reform workable."
+    - "Keeping financial commitments clear protects community projects."
+  weak:
+    - "Disappointment in society eases when you help in your own neighbourhood."
+    - "Inspiration returns through conversation with people from another field."
+    - "Reading about solutions rather than problems can refresh your faith."
+jupiter_sign_pisces:
+  basis: "Saravali (effects of signs): Jupiter in its own watery sign gives compassion, spiritual learning and gentle prosperity."
+  verified: false
+  strong:
+    - "Serene wisdom and compassion make your presence deeply reassuring."
+    - "Spiritual, creative or charitable pursuits can flourish under your care."
+    - "You inspire devotion to good causes without needing to push."
+  medium:
+    - "Discernment about who needs help lets your kindness achieve more."
+    - "Structured hours give contemplative gifts a practical outlet."
+    - "Recording charitable and household sums keeps both comfortable."
+  weak:
+    - "Faith reawakens in silence, chanting or a peaceful walk at dawn."
+    - "Feeling lost eases when you follow a trusted routine for a fortnight."
+    - "Serving a simple meal to someone can restore meaning quickly."
+venus_sign_aries:
+  basis: "Saravali (effects of signs): Venus in Mars's fiery sign gives ardent, spontaneous affection and bold taste."
+  verified: false
+  strong:
+    - "Passionate charm lets you approach people and ideas with attractive boldness."
+    - "Your fresh style can set a fashion that others are glad to adopt."
+    - "Affection expressed openly keeps relationships vivid and exciting."
+  medium:
+    - "Romance lasts beyond the chase when you value quiet constancy too."
+    - "Sleeping on a tempting purchase preserves both money and pleasure."
+    - "Sharing an active hobby keeps a partner close."
+  weak:
+    - "Quick disappointment eases if you give a new friendship more time."
+    - "Self-appeal returns through bright colours and energetic movement."
+    - "Letting someone else choose the plan can gently build harmony."
+venus_sign_taurus:
+  basis: "Saravali (effects of signs): Venus in its own earthy sign gives loyal affection, refined senses and love of comfort."
+  verified: false
+  strong:
+    - "Loyal warmth and fine taste help you build a comfortable, beautiful life."
+    - "Music, food, design or finance can profit from your sensory wisdom."
+    - "Patient love from you makes others feel secure and treasured."
+  medium:
+    - "A little adventure keeps devotion from becoming mere habit."
+    - "Enjoyment feels richer when it includes activity as well as rest."
+    - "Trusting loved ones with freedom protects the closeness you value."
+  weak:
+    - "Craving for comfort settles when you create one truly beautiful small ritual."
+    - "Affection revives through cooking together or walking among trees."
+    - "Giving away unused things makes room to enjoy what remains."
+venus_sign_gemini:
+  basis: "Saravali (effects of signs): Venus in Mercury's airy sign gives playful, communicative and artistic affection."
+  verified: false
+  strong:
+    - "Witty, friendly charm makes you delightful company in any gathering."
+    - "Words and art blend in you, favouring writing, media or design."
+    - "Varied friendships keep your heart curious and generous."
+  medium:
+    - "Depth grows when lively chat is followed by sincere listening."
+    - "Keeping a small promise to a friend matters more than a clever message."
+    - "Finishing a creative piece rewards you more than planning several."
+  weak:
+    - "Restless affection steadies when you learn something alongside the other person."
+    - "Creative boredom lifts with a new medium tried for one month."
+    - "A handwritten note can express what casual texting misses."
+venus_sign_cancer:
+  basis: "Saravali (effects of signs): Venus in the Moon's watery sign gives tender, homely and sensitive affection."
+  verified: false
+  strong:
+    - "Tender devotion lets you make loved ones feel completely at home."
+    - "Your feeling for atmosphere helps in hospitality, interiors and caring arts."
+    - "Sentimental memory gives your relationships lasting sweetness."
+  medium:
+    - "Saying what hurt, gently, keeps sensitivity from turning into distance."
+    - "Care is welcomed most when it leaves the other person some space."
+    - "Household beauty grows with small seasonal touches rather than big expense."
+  weak:
+    - "Feeling unappreciated eases when you ask for the affection you miss."
+    - "Comfort spending softens if you invite a friend home instead."
+    - "Looking through happy photographs with family can rekindle warmth."
+venus_sign_leo:
+  basis: "Saravali (effects of signs): Venus in the Sun's fiery sign gives generous, proud and dramatic affection and creativity."
+  verified: false
+  strong:
+    - "Radiant generosity makes your love and artistry memorable."
+    - "You shine at celebrations and can turn them into gifts for others."
+    - "Creative confidence may bring admiration and enjoyable earnings."
+  medium:
+    - "Loving includes noticing the other person's moment to be admired."
+    - "Celebration stays sweet when it is planned within comfortable means."
+    - "Honest critique refines your art, so invite it from someone kind."
+  weak:
+    - "Craving attention calms when you create something for the pleasure alone."
+    - "Warmth returns by paying a sincere, specific compliment."
+    - "Wearing something cheerful and going out can lift a dull mood."
+venus_sign_virgo:
+  basis: "Saravali (effects of signs): Venus is debilitated here, so affection shows through service and ripens when judgement softens."
+  verified: false
+  strong:
+    - "Practical devotion shows your love in careful and helpful actions."
+    - "A refined eye for detail makes your craft work especially elegant."
+    - "Modest charm and dependability attract sincere companions."
+  medium:
+    - "Appreciating effort before noting flaws keeps affection flowing."
+    - "Allowing yourself pleasure without earning it brings healthy balance."
+    - "Words of endearment complete the help you so willingly give."
+  weak:
+    - "Fussiness eases when you enjoy one experience without rating it."
+    - "Self-acceptance grows by writing one thing you like about yourself daily."
+    - "Playful time with a partner can matter more than a perfectly ordered home."
+venus_sign_libra:
+  basis: "Saravali (effects of signs): Venus in its own airy sign gives harmony, elegance, fair partnership and artistry."
+  verified: false
+  strong:
+    - "Elegant diplomacy helps you create harmony wherever people gather."
+    - "Art, fashion, law or client relations may flourish with your balanced taste."
+    - "Partnership comes alive under your considerate and fair attention."
+  medium:
+    - "True harmony includes your wishes, so state them with confidence."
+    - "Choosing substance over polish strengthens every alliance."
+    - "Social calendars stay joyful with a few evenings kept free."
+  weak:
+    - "Imbalance in relationships rights itself after an honest, gentle conversation."
+    - "Beauty in your surroundings can be restored one shelf at a time."
+    - "Fear of being alone lessens through an enjoyable solo outing."
+venus_sign_scorpio:
+  basis: "Saravali (effects of signs): Venus in Mars's watery sign gives intense, loyal and private affection."
+  verified: false
+  strong:
+    - "Magnetic depth lets you love wholeheartedly and protect what you cherish."
+    - "Your art can carry strong emotion that moves people deeply."
+    - "Devotion through difficulty makes your bonds unusually resilient."
+  medium:
+    - "Trust flourishes when questions replace silent testing."
+    - "Respecting a loved one's privacy keeps passion comfortable."
+    - "Channelling longing into music or writing gives it dignity."
+  weak:
+    - "Possessive feelings ease when you give real time to your own interests."
+    - "Old romantic hurt fades when you write it out and close that chapter."
+    - "Honest discussion about money and closeness restores ease between two people."
+venus_sign_sagittarius:
+  basis: "Saravali (effects of signs): Venus in Jupiter's fiery sign gives idealistic, open-hearted affection and love of culture."
+  verified: false
+  strong:
+    - "Cheerful generosity in love brings joy and widens your circle."
+    - "Culture and travel inspire art or work that others find uplifting."
+    - "You attract companions who share high ideals and good humour."
+  medium:
+    - "Ideal pictures of love gain from patience with real habits."
+    - "Booking trips within a budget keeps delight free of worry."
+    - "Freedom and commitment can coexist when expectations are spoken."
+  weak:
+    - "Restlessness in bonds eases by exploring something new together nearby."
+    - "Optimism about affection returns through learning from a happy elder."
+    - "A colourful cultural evening can refresh a tired heart."
+venus_sign_capricorn:
+  basis: "Saravali (effects of signs): Venus in Saturn's earthy sign gives reserved, faithful and practical affection."
+  verified: false
+  strong:
+    - "Faithful, mature affection helps you build bonds that deepen over time."
+    - "Classic taste and discipline can turn art into a solid profession."
+    - "Dependable courtesy earns you valuable friends in senior positions."
+  medium:
+    - "A spontaneous gift now and then reveals the warmth behind your reserve."
+    - "Partnership is more than shared plans, so schedule time for delight."
+    - "Spending a little on beauty is a fair reward for long effort."
+  weak:
+    - "Coolness in relationships thaws through one openly affectionate gesture."
+    - "Waiting for perfect security can yield to a modest step toward closeness."
+    - "Joining an art class gives structured space to loosen up."
+venus_sign_aquarius:
+  basis: "Saravali (effects of signs): Venus in Saturn's airy sign gives friendly, unconventional and broad affection."
+  verified: false
+  strong:
+    - "Open-minded warmth helps you befriend people from every background."
+    - "Original artistic taste can give your work a distinctive signature."
+    - "Companionship built on friendship may prove especially lasting for you."
+  medium:
+    - "One-to-one tenderness deserves a place beside group enjoyment."
+    - "Explaining your need for space prevents it from feeling like rejection."
+    - "Trying a partner's traditional wish can be a lovely surprise."
+  weak:
+    - "Detachment softens when you remember a date that matters to someone."
+    - "Creative spark returns through collaborating with an unusual artist or friend."
+    - "Volunteering at a cultural event can introduce you to kindred spirits."
+venus_sign_pisces:
+  basis: "Saravali (effects of signs): Venus is exalted here, giving selfless love, sublime artistry and grace."
+  verified: false
+  strong:
+    - "Boundless affection and grace let you bring beauty into other lives."
+    - "Music, poetry, dance or devotion can express your finest gifts."
+    - "Compassionate charm draws support that often arrives just when needed."
+  medium:
+    - "Loving wisely means seeing people as they are and caring still."
+    - "Gentle limits keep generosity from being taken for granted."
+    - "Practice with structure lifts natural talent into mastery."
+  weak:
+    - "Longing eases when you give your affection a concrete creative form."
+    - "Disappointed ideals soften after you appreciate a small real kindness."
+    - "Restful music and early nights can refill a tired, giving heart."
+saturn_sign_aries:
+  basis: "Saravali (effects of signs): Saturn is debilitated in this fiery sign of Mars, so patience and initiative learn to work together."
+  verified: false
+  strong:
+    - "Courage tempered by caution lets you start hard ventures and sustain them."
+    - "You can train impulsive energy into a formidable capacity for work."
+    - "Self-made progress becomes your signature when you persist through early friction."
+  medium:
+    - "Planning the first three steps keeps eagerness and prudence in agreement."
+    - "Guidance from a patient senior saves you repeated trial and error."
+    - "Regular moderate effort beats alternating bursts and pauses."
+  weak:
+    - "Impatience with delay cools when you use waiting time to practise."
+    - "Confidence to begin grows from very small trials with little at stake."
+    - "Slow breathing before action helps you choose rather than react."
+saturn_sign_taurus:
+  basis: "Saravali (effects of signs): Saturn in the friendly earthy sign of Venus gives steady accumulation, patience and endurance."
+  verified: false
+  strong:
+    - "Immense patience helps you create security that lasts for decades."
+    - "Careful stewardship of land, money or craft may reward you handsomely."
+    - "Your calm persistence reassures everyone who works beside you."
+  medium:
+    - "Updating old methods occasionally keeps your reliability valuable."
+    - "Enjoying part of what you have earned makes saving feel worthwhile."
+    - "Flexibility in family plans prevents caution from seeming rigid."
+  weak:
+    - "Fear of loss eases as a written safety plan takes shape."
+    - "Heavy routine lightens when you add music or pleasant company."
+    - "One small overdue change can prove that change is manageable."
+saturn_sign_gemini:
+  basis: "Saravali (effects of signs): Saturn in Mercury's airy sign gives disciplined thought, careful speech and technical study."
+  verified: false
+  strong:
+    - "Serious, systematic thinking lets you master intricate subjects."
+    - "You document and explain with a precision that teams rely on."
+    - "Writing developed patiently can establish your expert reputation."
+  medium:
+    - "Speaking sooner, before every doubt is resolved, keeps others informed."
+    - "Curiosity deserves a weekly hour even during heavy duties."
+    - "Sharing knowledge in plain words makes it more useful."
+  weak:
+    - "Mental heaviness lifts by alternating study with a brisk walk."
+    - "Nervousness in conversation reduces through prepared questions."
+    - "Completing one short course restores faith in your own learning."
+saturn_sign_cancer:
+  basis: "Saravali (effects of signs): Saturn in the Moon's watery sign asks emotional security to be built patiently."
+  verified: false
+  strong:
+    - "You can hold a family together with quiet, enduring responsibility."
+    - "Sensitivity joined to discipline helps in care work that lasts."
+    - "Memory of past struggle makes your help practical and kind."
+  medium:
+    - "Affection should be spoken as well as proved through duty."
+    - "Scheduling restful days keeps obligations from swallowing your softness."
+    - "Sharing household decisions lightens a protective burden."
+  weak:
+    - "A sense of loneliness eases by keeping regular contact with kind relatives."
+    - "Warm routines of food and sleep give feelings a safe container."
+    - "Speaking with a counsellor about old sorrow can be a courageous step."
+saturn_sign_leo:
+  basis: "Saravali (effects of signs): Saturn in the Sun's fiery sign asks authority to be earned through humility and steady work."
+  verified: false
+  strong:
+    - "Disciplined dignity can make you a leader people trust for the long haul."
+    - "You give creative ambitions the structure needed to complete them."
+    - "Duty carried proudly brings you respect that is well founded."
+  medium:
+    - "Recognition grows naturally when you serve the goal before your image."
+    - "Delegating with trust shows strength rather than loss of control."
+    - "Playfulness at home balances your serious public bearing."
+  weak:
+    - "Feeling overlooked lessens when you keep a record of your contributions."
+    - "Confidence rebuilds through leading one modest task with care."
+    - "Creative practice without an audience frees you from fear of judgement."
+saturn_sign_virgo:
+  basis: "Saravali (effects of signs): Saturn in Mercury's earthy sign gives thoroughness, method and patient service."
+  verified: false
+  strong:
+    - "Thorough, methodical work makes you invaluable where errors matter."
+    - "You can build procedures that serve long after you have moved on."
+    - "Modest diligence often brings you steady professional trust."
+  medium:
+    - "Accepting reasonable standards lets you finish and rest."
+    - "Offering encouragement alongside precision helps a team endure."
+    - "Desk work benefits from regular movement and eye rest."
+  weak:
+    - "Anxious checking reduces after you set a single review time."
+    - "Overwhelm shrinks when a task is split into its smallest parts."
+    - "Gentle yoga can ease a body that carries the mind's concern."
+saturn_sign_libra:
+  basis: "Saravali (effects of signs): Saturn is exalted here, giving justice, maturity, organisation and durable alliances."
+  verified: false
+  strong:
+    - "Impartial judgement and patience equip you for positions of real trust."
+    - "Agreements you shape tend to be fair and able to last."
+    - "You advance steadily by combining diplomacy with firm standards."
+  medium:
+    - "Timely decisions honour fairness as much as careful weighing does."
+    - "Warmth added to correct conduct makes partners feel cherished."
+    - "Using your influence for those with less deepens your satisfaction."
+  weak:
+    - "Delay in choosing fades when you set the criteria first."
+    - "A strained tie can heal through consistent courtesy over several weeks."
+    - "Balance returns by giving work and relationships their own fixed hours."
+saturn_sign_scorpio:
+  basis: "Saravali (effects of signs): Saturn in Mars's watery sign gives intense endurance, secrecy and strategic caution."
+  verified: false
+  strong:
+    - "Formidable resolve lets you complete difficult research or restructuring."
+    - "You guard confidences and keep your head in serious situations."
+    - "Deep persistence can transform a weak position into a strong one."
+  medium:
+    - "Sharing your reasoning builds the trust that secrecy can thin."
+    - "Releasing small grievances keeps your energy for larger aims."
+    - "Vigorous exercise helps stored tension leave the body."
+  weak:
+    - "Brooding over the past gives way to one repair you can make today."
+    - "Mistrust eases when reliability is tested with small shared tasks."
+    - "Quiet meditation builds calm strength a little at a time."
+saturn_sign_sagittarius:
+  basis: "Saravali (effects of signs): Saturn in Jupiter's fiery sign gives principled responsibility and mature judgement."
+  verified: false
+  strong:
+    - "Grounded principle makes you a respected guide in education or public duty."
+    - "You give lofty ideals a practical programme that works."
+    - "Patient study can ripen into authority that others willingly consult."
+  medium:
+    - "Holding beliefs firmly yet kindly keeps dialogue open."
+    - "Long plans benefit from a yearly review of what still inspires you."
+    - "Seeing the humour in delay preserves your good faith."
+  weak:
+    - "Loss of direction eases when you choose one value to practise this season."
+    - "A trustworthy mentor helps separate caution from discouragement."
+    - "Finishing a postponed study goal can revive self-respect."
+saturn_sign_capricorn:
+  basis: "Saravali (effects of signs): Saturn in its own earthy sign gives industry, prudence, organisation and worldly endurance."
+  verified: false
+  strong:
+    - "Exceptional perseverance and practicality help you build something substantial."
+    - "Management comes naturally, since you understand time, cost and duty."
+    - "Your dependability may raise you to a position of lasting influence."
+  medium:
+    - "Success tastes better when you pause to share it with family."
+    - "Trusting capable juniors multiplies what your system can do."
+    - "Care for joints and posture supports a long working life."
+  weak:
+    - "Grim determination softens by scheduling something purely enjoyable."
+    - "Progress is easier to feel when you chart it monthly."
+    - "Asking for support shows wisdom, so try it with one task."
+saturn_sign_aquarius:
+  basis: "Saravali (effects of signs): Saturn in its own airy sign gives steadfast ideals, social responsibility and systematic thought."
+  verified: false
+  strong:
+    - "Far-sighted discipline lets you build institutions that serve many."
+    - "You combine original thinking with the patience to carry it out."
+    - "Loyal commitment to a community can bring you honoured standing."
+  medium:
+    - "Flexible listening keeps a principled stand from becoming distance."
+    - "Close relationships ask for personal attention beyond fairness."
+    - "Pacing public commitments protects private calm."
+  weak:
+    - "Feeling detached eases by offering practical help to a neighbour."
+    - "Ideas regain momentum with a small group and a fixed schedule."
+    - "A digital rest each evening can lighten an overburdened head."
+saturn_sign_pisces:
+  basis: "Saravali (effects of signs): Saturn in Jupiter's watery sign gives devoted service, patience and reflective maturity."
+  verified: false
+  strong:
+    - "Quiet devotion and endurance let you serve noble causes faithfully."
+    - "You give form to imagination and can complete contemplative or artistic work."
+    - "Compassion tempered by realism makes your help truly useful."
+  medium:
+    - "Boundaries around your time keep service from becoming sacrifice."
+    - "A daily structure holds your sensitive energy steady."
+    - "Voicing worries to someone trusted prevents silent accumulation."
+  weak:
+    - "Vague sadness lifts when you pair a quiet practice with physical activity."
+    - "Avoided paperwork becomes easy in short, scheduled sittings."
+    - "Faith can be rebuilt patiently through repeating one peaceful ritual."
+rahu_sign_aries:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Mars-like daring and self-assertion."
+  verified: false
+  strong:
+    - "Audacious drive lets you pioneer where rules are still unwritten."
+    - "You promote your own vision with a confidence that attracts attention."
+    - "Adventurous experiments may carry you into exciting new roles."
+  medium:
+    - "Ambition is admired when it leaves fair room for other people."
+    - "A pause for risk review makes bold moves considerably wiser."
+    - "Hard physical training gives urgent desire a healthy track."
+  weak:
+    - "Impulsive restlessness settles once you finish what you started last week."
+    - "Identity feels firmer when you act on values rather than comparison."
+    - "Cooling breath and a short wait protect you from heated choices."
+rahu_sign_taurus:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies the Venusian wish for wealth and comfort."
+  verified: false
+  strong:
+    - "Keen appetite for success helps you create wealth through inventive means."
+    - "You have a flair for luxury, branding or modern produce that can pay."
+    - "Sustained desire joined with patience may bring impressive assets."
+  medium:
+    - "Deciding what counts as enough keeps enjoyment alive."
+    - "Verify the source of any unusually attractive reward before accepting."
+    - "Simple pleasures balance the pull of expensive ones."
+  weak:
+    - "Craving softens when you wait a week before acquiring something new."
+    - "Contentment grows by noting daily what already serves you well."
+    - "Mindful meals can calm an anxious urge to accumulate."
+rahu_sign_gemini:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Mercury-like cleverness and communication."
+  verified: false
+  strong:
+    - "Dazzling adaptability with words and technology opens unusual doors."
+    - "You can spot a trend early and explain it persuasively."
+    - "Multiple languages, media or networks may expand your reach."
+  medium:
+    - "Accuracy should travel with speed, so confirm before you broadcast."
+    - "Depth in one area makes your broad cleverness credible."
+    - "Planned offline hours keep curiosity from becoming compulsion."
+  weak:
+    - "Information overload eases by choosing two trusted sources."
+    - "Jumpy attention settles through breathing while counting down from twenty."
+    - "Writing honestly each night helps you hear your own view."
+rahu_sign_cancer:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies the Moon-like need for belonging and security."
+  verified: false
+  strong:
+    - "Intuition about public feeling can bring success in unconventional ways."
+    - "You create new kinds of home, care or food ventures with imagination."
+    - "A powerful wish to protect may spur you to bold achievements."
+  medium:
+    - "Checking a fear against facts keeps it in proportion."
+    - "Belonging deepens when you give without keeping score."
+    - "Steady routines help strong moods pass without steering decisions."
+  weak:
+    - "Clinging anxiety eases through a daily call with a grounded person."
+    - "Night unrest reduces when screens leave the bedroom."
+    - "Tending a plant teaches that security grows gradually."
+rahu_sign_leo:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies the solar wish for recognition and command."
+  verified: false
+  strong:
+    - "Magnetic ambition and showmanship can place you in the public eye."
+    - "Bold creative concepts from you may capture large audiences."
+    - "You seek leadership eagerly and can grow into it impressively."
+  medium:
+    - "Lasting acclaim rests on real service rather than display."
+    - "Sharing credit strengthens the position you worked to reach."
+    - "Taking criticism calmly protects a rising reputation."
+  weak:
+    - "Hunger for notice quietens when you complete good work anonymously."
+    - "Comparison loosens its grip after a break from social feeds."
+    - "Honest reflection on your motives restores a settled confidence."
+rahu_sign_virgo:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Mercury-like analysis and problem solving."
+  verified: false
+  strong:
+    - "Ingenious analysis helps you optimise processes in surprising ways."
+    - "Data, health technology or specialised service may suit your inventiveness."
+    - "You tackle complicated problems with appetite and craft."
+  medium:
+    - "Perfect information is rarely needed before a reasonable step."
+    - "Keeping methods transparent builds confidence in clever results."
+    - "Balanced habits work better than extreme health experiments."
+  weak:
+    - "Obsessive worry eases when you allot it one short slot daily."
+    - "Order returns through cleaning one area without aiming for perfection."
+    - "Reliable information and professional guidance calm speculation about symptoms."
+rahu_sign_libra:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Venusian diplomacy and hunger for alliances."
+  verified: false
+  strong:
+    - "Charm and strategic sense let you forge influential partnerships."
+    - "You excel at marketing, negotiation or creative commerce across borders."
+    - "A keen reading of public taste may bring you wide success."
+  medium:
+    - "Alliances should match your values as well as your ambitions."
+    - "Honest terms keep attractive deals from souring later."
+    - "Time for yourself prevents others' opinions from steering you."
+  weak:
+    - "Need for approval fades as you state one independent view weekly."
+    - "Confusion in partnership clears through a calm written list of expectations."
+    - "Quiet art practice can restore an inner sense of balance."
+rahu_sign_scorpio:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Mars-like intensity and fascination with secrets."
+  verified: false
+  strong:
+    - "Relentless curiosity helps you uncover what others cannot."
+    - "Investigation, cyber work or deep research may reward your intensity."
+    - "You can reinvent yourself boldly after any major change."
+  medium:
+    - "Integrity is your safeguard when influence and secrecy meet."
+    - "Releasing the urge to control keeps relationships breathing."
+    - "Demanding exercise channels obsession into stamina."
+  weak:
+    - "Suspicion calms when you ask a direct question and accept the answer."
+    - "Compulsive thoughts loosen with paced breathing and a change of scene."
+    - "Trusted professional help is wise when intense feelings stay for long."
+rahu_sign_sagittarius:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Jupiter-like seeking across belief and distance."
+  verified: false
+  strong:
+    - "Expansive curiosity carries you to foreign ideas and rich experiences."
+    - "You can modernise teaching and reach learners far away."
+    - "Daring vision may win support for unusual educational ventures."
+  medium:
+    - "Claims of certain truth deserve patient examination."
+    - "Honouring your roots keeps far horizons meaningful."
+    - "Delivering modest results supports the grand picture you describe."
+  weak:
+    - "Restless searching settles by practising one teaching for forty days."
+    - "Overpromising lessens when you confirm your schedule first."
+    - "Humble service can quiet the wish to appear wise."
+rahu_sign_capricorn:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Saturn-like ambition for worldly position."
+  verified: false
+  strong:
+    - "Shrewd persistence helps you climb quickly in large organisations."
+    - "You adopt new tools to build durable achievements."
+    - "Strategic patience combined with hunger can bring major advancement."
+  medium:
+    - "Ethics kept firm make your rise secure and satisfying."
+    - "Personal life deserves protected time during ambitious phases."
+    - "Acknowledging those who helped keeps doors open."
+  weak:
+    - "Status pressure eases when you define success in your own words."
+    - "Overwork reduces through a fixed evening cut-off."
+    - "Steady small progress can replace the search for shortcuts."
+rahu_sign_aquarius:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here joins Saturn's airy sign to amplify innovation and networks."
+  verified: false
+  strong:
+    - "Visionary ideas and technical flair can reach a very large audience."
+    - "You gather diverse networks that open exceptional possibilities."
+    - "Being ahead of your time may become a clear professional advantage."
+  medium:
+    - "Human warmth gives your futuristic plans a willing following."
+    - "Privacy and honesty online protect a growing reputation."
+    - "Grounded pilots show which bold idea deserves expansion."
+  weak:
+    - "Alienation softens by meeting friends in person rather than only online."
+    - "Too many schemes narrow to one when you rank their usefulness."
+    - "Evening quiet helps an electric mind come to rest."
+rahu_sign_pisces:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Jupiter's watery imagination and longing."
+  verified: false
+  strong:
+    - "Extraordinary imagination can create art or ventures that feel enchanting."
+    - "Global, healing or spiritual themes may offer you original work."
+    - "You sense collective longings and respond with creative solutions."
+  medium:
+    - "Inspiration should be checked against evidence before money is committed."
+    - "Clear limits keep compassion from being exploited."
+    - "A calm routine lets vivid ideas turn into finished things."
+  weak:
+    - "Escapism loosens when you schedule something real and pleasant."
+    - "Foggy thinking clears after proper sleep and morning light."
+    - "Mindful prayer with a simple focus can settle vague longing."
+ketu_sign_aries:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detached, instinctive Mars-like action."
+  verified: false
+  strong:
+    - "Instinctive courage lets you act cleanly without seeking credit."
+    - "Sudden technical or athletic skill may surface when you are focused."
+    - "You can cut through confusion with one decisive step."
+  medium:
+    - "Telling others your plan keeps quick independent action from surprising them."
+    - "A purpose beyond yourself sustains your energy."
+    - "Martial or breathing disciplines refine your raw instinct."
+  weak:
+    - "Fading drive returns when you pick a task that matters to someone else."
+    - "Sudden irritation passes if you pause and feel your feet on the floor."
+    - "Self-assurance grows by deciding small things promptly."
+ketu_sign_taurus:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detachment from possessions and settled comforts."
+  verified: false
+  strong:
+    - "Freedom from excess lets you enjoy quality without being owned by it."
+    - "An innate feel for sound, land or value may guide you well."
+    - "Calm simplicity gives your choices a restful strength."
+  medium:
+    - "Practical saving matters even when money does not excite you."
+    - "Affection through food or touch keeps loved ones reassured."
+    - "Care of the throat and regular meals is a sensible habit."
+  weak:
+    - "Dissatisfaction eases when you savour one ordinary thing slowly."
+    - "Financial neglect stops with a monthly reminder to review accounts."
+    - "Gardening can reconnect you with patient enjoyment."
+ketu_sign_gemini:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives intuitive, unconventional Mercury-like thought."
+  verified: false
+  strong:
+    - "You grasp meanings behind words and can express them with startling economy."
+    - "Coding, symbols or languages may feel strangely familiar to you."
+    - "A detached view helps you sort truth from chatter."
+  medium:
+    - "Filling in the steps of your reasoning helps listeners follow."
+    - "Replying to messages promptly prevents needless misunderstanding."
+    - "Quiet writing gives subtle insights a lasting shape."
+  weak:
+    - "Disconnected thoughts gather when you talk them through aloud."
+    - "Interest in study revives through puzzles and hands-on practice."
+    - "Reading slowly with a pencil anchors an elusive attention."
+ketu_sign_cancer:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives inward, detached Moon-like feeling."
+  verified: false
+  strong:
+    - "Deep intuition and emotional independence help you support others calmly."
+    - "You can nurture without clinging, which is a rare and kind gift."
+    - "Contemplative practice may bring remarkable inner peace."
+  medium:
+    - "Staying expressive reassures family who cannot read your silence."
+    - "Regular homely routines prevent a drifting mood."
+    - "Accepting care from others completes the circle of giving."
+  weak:
+    - "Emotional emptiness eases by cooking for and eating with someone."
+    - "Feeling unsettled reduces when you keep one treasured family custom."
+    - "Gentle journalling helps you locate what you actually feel."
+ketu_sign_leo:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detachment from applause and quiet authority."
+  verified: false
+  strong:
+    - "Unassuming confidence lets you lead from behind with great effect."
+    - "Creative or spiritual insight may flow when ego steps aside."
+    - "You give generously without needing your name attached."
+  medium:
+    - "Accepting visible responsibility sometimes lets others benefit from your gift."
+    - "Acknowledging your own successes keeps motivation warm."
+    - "Playful time with young people brings your light outward."
+  weak:
+    - "Low self-regard lifts when you display one finished piece of work."
+    - "Sunlight and confident posture can rouse a withdrawn spirit."
+    - "Purpose returns by mentoring someone who is just starting."
+ketu_sign_virgo:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives subtle, detached analytical skill."
+  verified: false
+  strong:
+    - "A fine instinct for flaws lets you correct what instruments miss."
+    - "Healing support, research or precise craft may draw on your subtle mind."
+    - "Selfless service done well gives you quiet joy."
+  medium:
+    - "Seeing the larger purpose stops detail work from feeling empty."
+    - "Sharing your checklist helps others maintain your standard."
+    - "Simple, consistent diet habits keep you comfortable."
+  weak:
+    - "Nitpicking eases when you decide which three details truly matter."
+    - "Neglected order returns through five minutes of tidying each evening."
+    - "Worries shrink when you consult someone qualified instead of guessing."
+ketu_sign_libra:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detachment within partnership and social harmony."
+  verified: false
+  strong:
+    - "Impartiality born of detachment makes you a remarkably fair adviser."
+    - "You value genuine connection over social display."
+    - "Subtle artistic balance can appear in whatever you design."
+  medium:
+    - "Partners need to hear that your calm does not mean indifference."
+    - "Committing to a decision helps balanced thinking reach the world."
+    - "Choosing a few warm social occasions keeps you connected."
+  weak:
+    - "Disinterest in company lifts through a shared creative activity."
+    - "Unclear relationships settle when you say what you can offer."
+    - "Indecision passes if you follow your first calm judgement after checking facts."
+ketu_sign_scorpio:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives penetrating, liberating Mars-like depth."
+  verified: false
+  strong:
+    - "Fearless inner sight helps you understand what lies deepest."
+    - "Occult study, research or crisis support may reveal real talent."
+    - "You shed old patterns decisively and emerge lighter."
+  medium:
+    - "Gentle delivery makes your sharp perception helpful to others."
+    - "Physical activity prevents inward intensity from becoming withdrawal."
+    - "Trusting one confidant keeps your private world balanced."
+  weak:
+    - "Dark moods thin out with light, exercise and a friendly voice."
+    - "Cutting off suddenly is avoided when you take a day before ending things."
+    - "Focused breathing can turn restless intensity into steady calm."
+ketu_sign_sagittarius:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives an inborn but independent sense of dharma."
+  verified: false
+  strong:
+    - "Innate wisdom lets you find meaning without borrowing anyone's formula."
+    - "Scriptural or philosophical study may come with unusual ease."
+    - "Your unforced integrity quietly inspires those who watch."
+  medium:
+    - "Questioning respectfully keeps good teachers within reach."
+    - "Practical application proves the worth of what you understand."
+    - "Sharing values through stories helps them reach family."
+  weak:
+    - "Disbelief softens when you serve and observe what changes."
+    - "Direction returns by choosing one book of wisdom to finish."
+    - "A morning gratitude practice can rekindle reverence."
+ketu_sign_capricorn:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives dutiful action with detachment from status."
+  verified: false
+  strong:
+    - "Capable effort without craving position makes you trustworthy with power."
+    - "You complete structural or technical duties with surprising ease."
+    - "Frugal clarity helps you simplify complex organisations."
+  medium:
+    - "Naming your ambitions prevents duty from becoming mechanical."
+    - "Keeping superiors updated ensures silent effort is understood."
+    - "Family evenings deserve presence as well as provision."
+  weak:
+    - "Indifference to work lifts when you link it to a personal value."
+    - "Procrastination yields to a simple schedule with one daily anchor."
+    - "Gentle stretching eases stiffness and restores willingness."
+ketu_sign_aquarius:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detached participation in Saturn-like collective concerns."
+  verified: false
+  strong:
+    - "Objective insight lets you guide groups without being swept along."
+    - "Unusual scientific or social understanding may arise quite naturally."
+    - "You support causes sincerely while seeking nothing for yourself."
+  medium:
+    - "Showing up consistently tells a community that you care."
+    - "Explaining a novel insight patiently earns it a hearing."
+    - "Nurturing two or three friendships keeps your freedom companionable."
+  weak:
+    - "Alienation eases when you take responsibility for one group task."
+    - "Vague idealism gains shape through a modest local project."
+    - "Time in nature can calm a mind that feels far from everyone."
+ketu_sign_pisces:
+  basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here favours surrender, meditation and intuitive compassion."
+  verified: false
+  strong:
+    - "Profound spiritual sensitivity can give you lasting serenity."
+    - "Intuition guides your art, care or contemplation beautifully."
+    - "You forgive readily and help others find release too."
+  medium:
+    - "Worldly tasks stay smooth when written down and dated."
+    - "Compassion works best with sensible personal boundaries."
+    - "Sharing reflections with a teacher keeps them grounded."
+  weak:
+    - "Feeling unanchored eases through fixed times for meals and rest."
+    - "Confused longing settles when you sit quietly and watch your breath."
+    - "Helping with a simple household chore can bring you gently back."

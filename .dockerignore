@@ -7,7 +7,7 @@ app/.dart_tool
 backend/data
 engine/ephe/*.bsp
 docs/screenshots
-docs/samples
+docs/review
 tests
 *.jks
 *.keystore

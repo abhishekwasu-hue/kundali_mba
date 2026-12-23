@@ -12,4 +12,3 @@ backend/data/
 *.jks
 *.keystore
 key.properties
-/generated_pdfs/

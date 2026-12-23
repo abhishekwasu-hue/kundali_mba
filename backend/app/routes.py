@@ -15,7 +15,7 @@ from backend.app.db import Job, Kundli, OtpCode, Profile, ReportCost, User, now,
 from backend.app.mail import get_sender
 from backend.app.part1 import panchang_card
 from backend.app.pdf import pdf_filename, render_pdf
-from backend.app.schemas import KundliRequest, OtpRequest, OtpVerify, PreviewRequest, ProfileData
+from backend.app.schemas import KundliRequest, OtpRequest, OtpVerify, PreviewRequest, ProfileData, TopicChoice
 from backend.app.security import (
     check_download_key,
     decrypt,
@@ -72,6 +72,10 @@ def engine_call(function, *args):
         raise HTTPException(422, error.code) from error
     except TimeZoneError as error:
         raise HTTPException(422, "badTime") from error
+
+
+# transits are looked at 12 months back and 10 years ahead, inside the ephemeris range
+REPORT_YEARS = (1900, 2100)
 
 
 # -- public ------------------------------------------------------------------------------------------------
@@ -256,6 +260,14 @@ def create_kundli(request: Request, db: DB, me: Me, body: KundliRequest):
         raise HTTPException(422, "needConsent")
     if len(body.questions) > get_settings().max_questions:
         raise HTTPException(422, "tooManyQuestions")
+    day = body.report_date
+    born = body.birth.birth_date
+    # past 120 years of age the Vimshottari cycle is over and there is nothing to read
+    if day and not (
+        REPORT_YEARS[0] <= day.year <= REPORT_YEARS[1]
+        and born <= day <= max(now().date(), born + timedelta(days=round(120 * 365.25)))
+    ):
+        raise HTTPException(422, "reportDateRange")
     throttle(request, "kundli", get_settings().generate_limit_per_hour)
     kundli = engine_call(service.create_kundli, db, me, body)
     return {"id": kundli.id, "status": kundli.status}
@@ -287,6 +299,16 @@ def _document(row: Kundli) -> dict:
 @router.get("/kundli/{kundli_id}")
 def get_kundli(kundli_id: str, db: DB, me: Me):
     return _document(_owned(db, Kundli, kundli_id, me))
+
+
+@router.post("/kundli/{kundli_id}/questions/{number}/topic", status_code=204)
+def choose_topic(kundli_id: str, number: int, db: DB, me: Me, body: TopicChoice):
+    kundli = _owned(db, Kundli, kundli_id, me)
+    sections = (decrypt(kundli.result_enc)["analysis"] or {}).get("sections") or []
+    chosen = next((s for s in sections if s["id"] == f"question_{number}"), None)
+    if not chosen or body.topic not in chosen.get("choices", []):
+        raise HTTPException(404, "notFound")
+    engine_call(service.choose_topic, db, kundli, number, body.topic)
 
 
 @router.delete("/kundli/{kundli_id}", status_code=204)

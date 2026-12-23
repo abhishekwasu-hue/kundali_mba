@@ -1,0 +1,270 @@
+work_job_government:
+  basis: "BPHS and Phaladeepika: tenth-house matters of duty and authority are applied through public service."
+  verified: false
+  strong:
+    - "Bring your strengths into public duty by owning a file or service until it is properly complete."
+    - "Departmental examinations or added charges can be a fitting outlet for your present momentum."
+    - "Citizens notice fair handling, so let clarity and courtesy mark every decision you make."
+  medium:
+    - "Procedures serve you best when you learn the current rules before raising a proposal."
+    - "Keep written records of instructions and actions, which makes your work easy to defend."
+    - "A respectful word with your senior about priorities can prevent many avoidable delays."
+  weak:
+    - "Start each office day with the oldest pending matter to regain a sense of control."
+    - "Patience helps in slow systems, so follow up politely on a fixed day every week."
+    - "Improve one routine process at your desk, however small, and note the time it saves."
+work_job_private:
+  basis: "BPHS and Phaladeepika: tenth-house effort and eleventh-house gain applied to employed work."
+  verified: false
+  strong:
+    - "Put your advantage to work by proposing an improvement with a clear benefit for the company."
+    - "Your results can speak loudly when you report them in plain and measurable terms."
+    - "Mentoring a newer colleague shows readiness for the larger role you may be seeking."
+  medium:
+    - "Agree on what good performance means this quarter, then check your progress against it."
+    - "Protect a daily block for focused work before messages and meetings fill the time."
+    - "Refresh one skill that employers in your field currently ask for and practise it."
+  weak:
+    - "Delivering small commitments on time is the surest way to rebuild confidence at your workplace."
+    - "Request specific feedback and act on a single point before asking for more."
+    - "Keep your profile and work samples current so that you always have choices."
+work_business:
+  basis: "Phaladeepika: seventh and tenth matters of trade and dealing applied to running a business."
+  verified: false
+  strong:
+    - "Use your momentum to deepen ties with loyal customers before chasing many new ones."
+    - "Expansion deserves a written plan that states costs, staff and a point for review."
+    - "Your judgement can create fresh offers when you listen closely to what buyers request."
+  medium:
+    - "Review cash coming in and going out each week, and act early on any gap."
+    - "Written terms with suppliers and partners protect goodwill as much as they protect money."
+    - "Delegate a repeated task with clear instructions so that you can attend to direction."
+  weak:
+    - "Strengthen your best-selling service first, since a firm core makes later growth easier."
+    - "Keep commitments within what your present team and funds can comfortably deliver."
+    - "Speak with an accountant or experienced trader before making a large change."
+work_farming:
+  basis: "Brihat Samhita and Phaladeepika: fourth-house land and the patient labour of cultivation."
+  verified: false
+  strong:
+    - "Your energy can go into improving soil, water storage or another lasting farm asset."
+    - "Sharing sound methods with neighbouring growers may raise your standing and theirs."
+    - "A carefully tried new crop on a small patch can widen your sources of income."
+  medium:
+    - "Note sowing, inputs and yields in a diary to guide the choices of coming seasons."
+    - "Check with the local agriculture office about schemes and soil testing before planning."
+    - "Spreading work across the week helps you keep equipment and body in good order."
+  weak:
+    - "Concentrate on one plot or practice this season and observe it closely."
+    - "Joining a growers' group can give you better information and shared bargaining strength."
+    - "Keep expenses modest and recorded until you see which efforts give a dependable return."
+work_profession:
+  basis: "BPHS and Saravali: tenth-house skill applied to independent professional practice."
+  verified: false
+  strong:
+    - "Build on your present strength by publishing or teaching something from your practice."
+    - "Satisfied clients can be your best introduction, so invite referrals without awkwardness."
+    - "Consider a focused speciality in which your judgement already stands out."
+  medium:
+    - "Define the scope and fee of each assignment in writing before the work begins."
+    - "Set aside weekly hours for reading developments in your field and applying them."
+    - "A simple follow-up system keeps your clients informed and your reputation steady."
+  weak:
+    - "Do a few assignments exceptionally well before trying to widen your client list."
+    - "Seek a senior practitioner's view on a difficult matter and learn their method."
+    - "Fixed consulting hours can bring order when irregular demand unsettles your days."
+work_student:
+  basis: "BPHS fifth-house chapters and Phaladeepika: learning, memory and examination effort."
+  verified: false
+  strong:
+    - "Aim your current energy at a demanding subject while understanding comes comfortably."
+    - "Explaining lessons to classmates will fix them firmly and show where gaps remain."
+    - "Enter a competition or project that lets your learning be tested in practice."
+  medium:
+    - "Study in short timed sessions with breaks, and revise the same day what you learnt."
+    - "Past question papers can show you where your preparation deserves more care."
+    - "Keep your phone in another room during study to protect your concentration."
+  weak:
+    - "Begin with just a few focused minutes on the hardest subject every single day."
+    - "Ask your teacher about one confusing idea instead of carrying it into the next chapter."
+    - "Sleep well before tests, because a rested mind recalls much more than a tired one."
+work_homemaker:
+  basis: "BPHS second and fourth house chapters: care of family, household resources and domestic peace."
+  verified: false
+  strong:
+    - "Your present strength can improve the household budget, meals or a family project."
+    - "A home-based skill or small service may give you both joy and some income."
+    - "You can set a warm tone for everyone by planning shared time on purpose."
+  medium:
+    - "Share household duties by name so that the care of the home does not rest on you alone."
+    - "Keep an hour each day that belongs to your own learning or rest."
+    - "A weekly plan for shopping and meals saves effort and reduces last-minute rush."
+  weak:
+    - "Organise one shelf or routine at a time and let that success carry you onward."
+    - "Your work has value, so ask plainly for help on the heavier days."
+    - "A regular conversation with a friend can refresh you beyond the walls of home."
+work_retired:
+  basis: "Phaladeepika ninth and twelfth house matters: guidance, service and reflective living after active work."
+  verified: false
+  strong:
+    - "Offer your experience as a mentor or volunteer where it can make a real difference."
+    - "This is a fine outlet for a long-cherished study, craft or writing project."
+    - "Younger relatives may gain much when you pass on practical lessons with patience."
+  medium:
+    - "A dependable daily timetable keeps your days purposeful without making them crowded."
+    - "Review savings and household papers periodically and keep your family suitably informed."
+    - "Walking with a companion supports both your body and your social life."
+  weak:
+    - "Choose one activity outside the home each week to renew your sense of belonging."
+    - "Start a gentle hobby that lets you see something take shape under your hands."
+    - "Tell your family which help you would welcome, and accept it with ease."
+work_looking:
+  basis: "BPHS tenth and sixth house chapters: effort, competition and securing employment."
+  verified: false
+  strong:
+    - "Apply boldly for roles that match your strengths, including ones that stretch you a little."
+    - "Contact former colleagues and teachers, as a personal introduction may carry weight now."
+    - "Prepare two clear examples of your achievements and use them in every interview."
+  medium:
+    - "Set a weekly number of thoughtful applications and track each response in one place."
+    - "Tailor your resume to the particular role rather than sending the same copy everywhere."
+    - "A short practical course can fill a gap that employers have mentioned to you."
+  weak:
+    - "Treat the search as daily work with fixed hours, followed by genuine time off."
+    - "Temporary or project work can keep your skills active while you pursue the right post."
+    - "Ask a trusted friend to rehearse interview questions with you until answers feel natural."
+work_other:
+  basis: "Phaladeepika tenth-house principle: any sincere occupation grows through steady effort."
+  verified: false
+  strong:
+    - "Direct your available momentum toward the activity where you already feel most useful."
+    - "A larger goal in your chosen occupation is worth attempting with a clear plan."
+    - "Let others see what you do well, perhaps by recording or demonstrating your work."
+  medium:
+    - "Name the main duty of your day and give it your freshest attention."
+    - "A monthly review can show which parts of your occupation deserve more time."
+    - "Learning from someone who does similar work may suggest a better method."
+  weak:
+    - "Shape your day around one dependable task and add more only when it feels easy."
+    - "Try a small version of the work you wish to do and learn from the result."
+    - "Describe your aim to a supportive person, which often makes the next step clearer."
+hours_long:
+  basis: "Phaladeepika sixth and twelfth house principle: long labour must be balanced by rest."
+  verified: false
+  strong:
+    - "Your long working day has drive behind it, so reserve its best part for meaningful tasks."
+    - "Because stamina is available, pair your extended hours with clear limits and real breaks."
+    - "Heavy schedules can yield more when you hand over tasks that others can manage."
+  medium:
+    - "With many working hours, plan short pauses for water, stretching and a few slow breaths."
+    - "Close your day with a brief list for tomorrow so that work does not follow you to bed."
+    - "Keep one evening or morning each week fully free for family and recovery."
+  weak:
+    - "When your hours are long, trimming one unnecessary task matters more than pushing harder."
+    - "Protect sleep as firmly as any appointment, even during the busiest weeks."
+    - "Talk about workload with those who can adjust it before tiredness becomes your habit."
+hours_normal:
+  basis: "Phaladeepika tenth and fifth house principle: balanced working time leaves room for growth."
+  verified: false
+  strong:
+    - "Your regular schedule leaves space to build a second skill alongside your main duties."
+    - "Use some free time for an ambitious personal project that your energy can now sustain."
+    - "A balanced day lets you contribute at home and in your community with pleasure."
+  medium:
+    - "Block a few weekly hours for improvement, or free time may quietly disappear."
+    - "Begin work with the task that needs thought and leave easy items for later."
+    - "Ending on time is useful when you give the evening a purpose you enjoy."
+  weak:
+    - "Moderate hours offer room to reset, so add one nourishing activity after work."
+    - "Start a small habit of reading or practice at the same time each day."
+    - "Notice where spare minutes go, and redirect a portion toward something you value."
+exercise_none:
+  basis: "Ayurvedic daily-routine principle: gentle regular movement supports strength and a clear mind."
+  verified: false
+  strong:
+    - "Your vigour is ready for use, and a brisk daily walk is an inviting first step."
+    - "Pick a sport or activity you enjoy so that your energy gets a regular outlet."
+    - "Starting movement now can sharpen your focus for the rest of your responsibilities."
+  medium:
+    - "A few minutes of walking after a meal is an easy way to begin moving."
+    - "Fix a time and keep your footwear ready, which removes a common excuse."
+    - "Ask a neighbour or colleague to walk with you and keep each other going."
+  weak:
+    - "Gentle stretching on waking is enough to start, and you can build from comfort."
+    - "Stand and move briefly every hour before attempting any longer routine."
+    - "Check with a qualified professional about suitable activity if you have any health concern."
+exercise_sometimes:
+  basis: "Ayurvedic daily-routine principle: regularity matters more than occasional intensity."
+  verified: false
+  strong:
+    - "You already have a start, so turn occasional sessions into fixed days on your calendar."
+    - "Your energy can support a modest goal, such as a longer walk or a new class."
+    - "Variety will keep you keen, perhaps mixing strength work, walking and flexibility."
+  medium:
+    - "Plan three sessions ahead each week and treat them as meetings with yourself."
+    - "When a day is crowded, a shortened workout keeps the thread unbroken."
+    - "Mark completed sessions where you can see them and enjoy the growing pattern."
+  weak:
+    - "Return without guilt after a gap, beginning with an easy and comfortable pace."
+    - "Attach movement to something you already do daily, like the morning tea or commute."
+    - "Choose the simplest activity available at home so that weather cannot stop you."
+exercise_daily:
+  basis: "Ayurvedic daily-routine principle: a steady exercise habit balanced with rest sustains capacity."
+  verified: false
+  strong:
+    - "Your daily practice is a fine asset, so set a fresh skill goal to stay engaged."
+    - "The discipline you show in movement can be carried into study, work and money habits."
+    - "Encourage a family member to join you and let your consistency benefit them too."
+  medium:
+    - "Alternate harder and lighter days so that your regular habit stays refreshing."
+    - "Add flexibility or balance work to round out what you already do well."
+    - "Keep your meals and water timed sensibly around the activity you enjoy."
+  weak:
+    - "Continue daily but ease the load when tired, since recovery is part of the practice."
+    - "Let your routine calm the mind as well by finishing with slow breathing."
+    - "Listen to your body and seek professional guidance if something feels unusual."
+meditation_none:
+  basis: "Yoga tradition: brief daily attention to the breath steadies the mind."
+  verified: false
+  strong:
+    - "Your mind can take to stillness readily, so try five quiet minutes after waking."
+    - "Watching your breath before key decisions may make your natural clarity even more useful."
+    - "A short guided session can open a helpful habit that suits your present energy."
+  medium:
+    - "Sit comfortably and count a few slow breaths before beginning your first task."
+    - "Choose the same chair and time so that quiet practice becomes familiar."
+    - "Writing down your thoughts for a few minutes is a friendly doorway to meditation."
+  weak:
+    - "Start with three unhurried breaths, which is small enough to manage on any day."
+    - "A silent walk without your phone can be your first form of mindful practice."
+    - "Wandering thoughts are normal, so simply return to the breath and carry on."
+meditation_sometimes:
+  basis: "Yoga tradition: repetition turns occasional stillness into a settled habit."
+  verified: false
+  strong:
+    - "You know the value of quiet already, and daily repetition can deepen it noticeably."
+    - "Lengthen your sitting by a few minutes while your interest remains lively."
+    - "Bring the same calm attention into one conversation or task each day."
+  medium:
+    - "A gentle reminder on your phone can help you keep the practice going."
+    - "Link your sitting to bathing or bedtime so that it needs less planning."
+    - "Note how you feel afterwards, which gives you a personal reason to continue."
+  weak:
+    - "Two minutes done regularly will serve you better than a long sitting now and then."
+    - "Restart kindly after missed days, without trying to make up the lost time."
+    - "Try breath counting or soft chanting and keep whichever feels easiest to repeat."
+meditation_daily:
+  basis: "Yoga tradition: established practice is carried into conduct and judgement."
+  verified: false
+  strong:
+    - "Your steady practice can guide wise action, so apply its calm to your hardest duty."
+    - "You may be ready to study the tradition behind your method with a sound teacher."
+    - "Share a simple breathing habit with someone who asks, speaking from experience."
+  medium:
+    - "Keep the practice fresh by observing your reactions during ordinary busy moments."
+    - "A short evening review can connect your morning stillness with the day's choices."
+    - "Protect your sitting time when schedules change, even if it must be briefer."
+  weak:
+    - "Your daily sitting is a dependable refuge, so let it be gentle on heavy days."
+    - "If practice feels flat, continue patiently and adjust your posture or timing."
+    - "Balance quiet time with warm company so that calm does not become withdrawal."

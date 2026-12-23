@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../charts/charts.dart';
+import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
@@ -46,6 +47,16 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
       }
     } catch (error) {
       if (mounted) setState(() => _error = error);
+    }
+  }
+
+  /// The words of a question did not settle its topic: the user picks one and that answer is written again.
+  Future<void> _choose(String section, String topic) async {
+    try {
+      await ref.read(apiProvider).chooseTopic(widget.id, int.parse(section.split('_').last), topic);
+      await _load();
+    } catch (error) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.message(error))));
     }
   }
 
@@ -178,11 +189,30 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                             children: [
                               if (!_isFree(s['id'] as String))
                                 const Align(alignment: AlignmentDirectional.centerStart, child: PremiumBadge()),
-                              for (final p in s['paragraphs'] as List)
-                                Padding(
-                                  padding: const EdgeInsets.only(bottom: 10),
-                                  child: Text('${(p as Map)['text']}'),
+                              for (final p in s['paragraphs'] as List) ...[
+                                if ('${(p as Map)['heading'] ?? ''}'.isNotEmpty)
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 6, bottom: 6),
+                                    child: Text('${p['heading']}', style: context.text.titleMedium),
+                                  ),
+                                Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
+                              ],
+                              if ((s['choices'] as List?)?.isNotEmpty ?? false) ...[
+                                Text(l.chooseTopic, style: context.text.titleSmall),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final t in (s['choices'] as List).cast<String>())
+                                      ChoiceChip(
+                                        label: Text(lookup(l, 'topic_$t')),
+                                        selected: s['topic'] == t,
+                                        onSelected: (_) => _choose(s['id'] as String, t),
+                                      ),
+                                  ],
                                 ),
+                              ],
                             ],
                           ),
                         ),
@@ -448,23 +478,66 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
   Widget _transits(Map<String, dynamic> part1, String lang) {
     final l = context.l;
     final status = part1['saturn_status'] as Map<String, dynamic>?;
+    String hit(Map<String, dynamic> h) =>
+        '${h['point'] == 'lagna' ? term('terms', 'lagna', lang) : planetName(h['point'] as String, lang)} '
+        '(${h['kind'] == 'conjunct' ? l.hitConjunct : l.hitAspect})';
+    String targets(Map<String, dynamic> r) {
+      final names = ((r['targets'] as List?) ?? const []).map(
+        (x) => x == 'lagna' ? term('terms', 'lagna', lang) : planetName(x as String, lang),
+      );
+      return names.isEmpty ? '' : ' (${names.join(', ')})';
+    }
+
+    String reason(String code) => switch (code) {
+      'dasha' => l.score_dasha,
+      'natal_hit' => l.score_natal_hit,
+      'own_or_exalted' => l.score_own_or_exalted,
+      'double_transit' => l.score_double_transit,
+      'bindus_high' => l.score_bindus_high,
+      'bindus_low' => l.score_bindus_low,
+      'natal_yoga' => l.score_natal_yoga,
+      'lagna_lord' => l.score_lagna_lord,
+      _ => l.score_slow_planet,
+    };
     return Panel(
       title: l.transitsTitle,
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _table(
-            [l.colPlanet, l.colSign, l.fromLagna, l.fromMoon],
+            [l.colPlanet, l.colSign, l.colNakshatra, l.colMotion, l.fromLagna, l.fromMoon, l.colBindus, l.colHits],
             [
               for (final x in (part1['transits'] as List).cast<Map<String, dynamic>>())
                 [
                   planetName(x['id'] as String, lang),
-                  signName(x['sign'] as int, lang),
-                  digits(x['house_from_lagna'] as int, lang),
+                  '${signName(x['sign'] as int, lang)} ${digits((x['degree'] as num).toStringAsFixed(2), lang)}°',
+                  x['nakshatra'] == null
+                      ? '-'
+                      : '${nakshatraName(x['nakshatra'] as int, lang)}-${digits(x['pada'] as int, lang)}',
+                  term('terms', x['retrograde'] == true ? 'retrograde' : 'direct', lang),
+                  (part1['header'] as Map)['time_unknown'] == true ? '-' : digits(x['house_from_lagna'] as int, lang),
                   digits(x['house_from_moon'] as int, lang),
+                  x['bindus'] == null ? '-' : digits(x['bindus'] as int, lang),
+                  ((x['hits'] as List?) ?? const []).isEmpty
+                      ? '-'
+                      : (x['hits'] as List).cast<Map<String, dynamic>>().map(hit).join(', '),
                 ],
             ],
           ),
+          if (((part1['focus'] as List?) ?? const []).isNotEmpty) ...[
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Text(l.focusScores, style: context.text.titleMedium),
+            ),
+            for (final f in (part1['focus'] as List).cast<Map<String, dynamic>>())
+              Padding(
+                padding: const EdgeInsets.only(top: 6),
+                child: Text(
+                  '${planetName(f['id'] as String, lang)} · ${l.score}: ${digits((f['score'] as num).round(), lang)}\n'
+                  '${l.scoreFrom}: ${(f['reasons'] as List).cast<Map<String, dynamic>>().map((r) => '${reason(r['code'] as String)}${targets(r)} ${digits((r['points'] as num).round(), lang)}').join(', ')}',
+                ),
+              ),
+          ],
           if (status != null)
             Text(
               '${status['kind'] == 'sade_sati' ? l.saturnNote_sade_sati : l.saturnNote_ashtama_shani} '

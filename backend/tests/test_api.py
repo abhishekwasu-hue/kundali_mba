@@ -1,4 +1,4 @@
-"""API tests on SQLite with the template narrator (no network, no LLM)."""
+"""API tests on SQLite with the rules narrator (no network, no LLM)."""
 
 from datetime import timedelta
 
@@ -21,7 +21,7 @@ BODY = {
 
 @pytest.fixture
 def client(tmp_path, monkeypatch):
-    monkeypatch.setenv("LLM_PROVIDER", "template")
+    monkeypatch.delenv("ANTHROPIC_API_KEY", raising=False)
     monkeypatch.setenv("RUN_WORKER_IN_API", "false")
     monkeypatch.setenv("ADMIN_EMAILS", "owner@example.com")
     config.get_settings.cache_clear()
@@ -112,9 +112,11 @@ def test_sign_in_keeps_guest_kundli_and_admin_is_restricted(client, monkeypatch)
 def test_failed_narration_keeps_part1_and_retries(client, monkeypatch):
     me = guest(client)
     kundli = client.post("/api/v1/kundli", json=BODY, headers=me).json()["id"]
-    monkeypatch.setenv("LLM_PROVIDER", "anthropic")
-    monkeypatch.setenv("ANTHROPIC_API_KEY", "")
-    config.get_settings.cache_clear()
+
+    def broken(*args, **kwargs):
+        raise RuntimeError("no report")
+
+    monkeypatch.setattr(service.RulesNarrator, "narrate", broken)
     assert work()
     document = client.get(f"/api/v1/kundli/{kundli}", headers=me).json()
     assert document["status"] == "delayed" and document["part1"] and document["sections"] is None

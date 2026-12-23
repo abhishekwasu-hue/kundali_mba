@@ -8,9 +8,15 @@ Lang = Literal["mr", "hi", "en"]
 Category = Literal["career", "money", "education", "family", "marriage", "health_lifestyle", "business", "other"]
 
 
+Topic = Literal[
+    "career", "money", "trading", "education", "marriage", "children", "home", "health", "travel", "spiritual", "timing"
+]
+
+
 class Question(BaseModel):
     category: Category
     text: str
+    topic: Topic | None = None  # chosen by the user when the words of the question do not settle it
 
 
 class Person(BaseModel):
@@ -35,12 +41,19 @@ class Person(BaseModel):
 class Paragraph(BaseModel):
     text: str
     basis_refs: list[str] = []
+    # Used by the planets section: which planet the paragraph is about ("key_dates" for the dated list), and the
+    # sub-heading printed above it.
+    planet: str = ""
+    heading: str = ""
 
 
 class Section(BaseModel):
     id: str
     title: str
     paragraphs: list[Paragraph]
+    # A question's section: the topic it was answered for, and the two offered when the words did not settle it.
+    topic: str = ""
+    choices: list[str] = []
 
 
 class Analysis(BaseModel):
@@ -50,4 +63,4 @@ class Analysis(BaseModel):
 def section_ids(person: Person) -> list[str]:
     questions = [f"question_{i + 1}" for i in range(len(person.questions))]
     return ["personality", "career", "money", "learning", "family", "health_mind", *questions,
-            "plan_12m", "coming_years", "closing"]  # fmt: skip
+            "plan_12m", "coming_years", "planets_now", "closing"]  # fmt: skip

@@ -88,3 +88,27 @@ glossary word (`docs/language/glossary.json`).
 - [ ] No two sections contradict each other.
 - [ ] Benefit first, reason in brackets.
 - [ ] The closing message is about karma.
+
+## 12. Today's planets (गोचर)
+
+1. **Every report includes current transits of all 9 planets. The planets that matter most for this native are
+   explained in depth, the rest briefly. Detail follows importance; never 2-3-word entries.**
+2. Which planets matter most is decided by the data (running dasha lords, natal points touched, own or exalted sign,
+   double transit, Ashtakavarga bindus, natal yogas), never by the writer. The weights are in
+   `backend/findings/weights.yaml`.
+3. The Moon is never a focus planet (it changes sign every two or three days) and gets one sentence.
+4. A focus planet gets: what it means in this chart, what it is doing now, what it touches, the dated windows ahead
+   with the running dasha, and action steps (study, routine, meditation, pranayama, planning). At least 120 words.
+5. Every other planet gets one or two full sentences (at least 20 words).
+6. A past period is mentioned as what "may have felt" more active; never state what happened to the person.
+7. Every date, degree and sign must come from the transit data.
+
+## 13. Writing without AI (the main path)
+
+1. A complete report needs no API key. It is composed from `content/interpretations/{mr,hi,en}/`: hand-written
+   sentences per finding, each with its classical `basis`, in three strength bands. The program appends the reason in
+   brackets.
+2. The same chart always reads the same. No sentence appears twice in one report.
+3. Where two findings meet or pull apart, the report states the net result and what to do.
+4. An AI model, when configured (`NARRATOR_MODE=llm`), only rewords this text. It never adds a finding.
+

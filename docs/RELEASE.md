@@ -3,9 +3,9 @@
 ## 1. Server (web and API)
 
 Needs: an Ubuntu or Debian VPS (2 vCPU, 8 GB, 100 GB), a domain whose A record points to it, SMTP details for sign-in
-codes, and an Anthropic API key (without one the analysis comes from fixed templates).
+codes, and an Anthropic API key (without one the report is written from the interpretation library).
 
-    git clone https://github.com/abhishekwasu-hue/Nse_Option_Chain.git kundli
+    git clone https://github.com/abhishekwasu-hue/kundali_mba.git kundli
     cd kundli
     sudo bash deploy/setup_vps.sh
 
@@ -51,8 +51,8 @@ Once `ANTHROPIC_API_KEY` is in `.env`, on a development machine (section 4):
     python -m backend.tools.llm_smoke --lang mr     # then hi, en
 
 It builds one full report from a golden chart with the real narrator, runs the validator, writes
-`docs/samples/llm/llm_<lang>.pdf` and prints input, output and cached tokens and the cost in INR. Without a key it says
-so and sends nothing. Exit code 1 means a section had to be replaced by template text, or the call failed.
+`docs/review/llm/llm_<lang>.pdf` and prints input, output and cached tokens and the cost in INR. Without a key it says
+so and sends nothing. Exit code 1 means a section had to be replaced by the rules text, or the call failed.
 On the server: `docker compose exec api python -m backend.tools.llm_smoke --lang mr --out /tmp/llm`, then
 `docker compose cp api:/tmp/llm ./llm`.
 
@@ -98,7 +98,7 @@ The project is created for iOS (`app/ios`), but it can only be compiled on a Mac
     python engine/tools/download_ephe.py
     # PostgreSQL 16 with a database "kundli"; then
     alembic upgrade head && python -m backend.tools.load_gazetteer
-    LLM_PROVIDER=template uvicorn backend.app.main:app --reload
+    NARRATOR_MODE=rules uvicorn backend.app.main:app --reload
     cd app && flutter run -d chrome --dart-define=API_BASE=http://127.0.0.1:8000/api/v1
     # with CORS_ORIGINS set to the address flutter prints
 
@@ -150,7 +150,7 @@ the same report and PDF read back.
 | Firewall opened port 22 whatever port SSH used | opens the port `sshd` reports |
 | Compose warned about a volume the script had created by hand | the script no longer creates it |
 | A failed certificate request gave no hint | says what to check, then stops |
-| An API key added on a second run left the analysis on templates | switches `LLM_PROVIDER` back to `anthropic` |
+| An API key added on a second run left the analysis on templates | switches `NARRATOR_MODE` to `llm` |
 | The backup file was readable by every user | written with mode 600 |
 | (found while preparing) the API image lacked the rulebook and style guides, which the Claude narrator reads | `deploy/Dockerfile.api` copies them |
 

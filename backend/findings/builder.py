@@ -13,6 +13,7 @@ from backend.findings.scoring import (
     planet_strength,
     reference_houses,
 )  # fmt: skip
+from backend.findings.transits import TransitAnalysis, analyse_transits
 from engine.models import Chart, DashaPeriod, Transits
 
 Tone = Literal["support", "prepare"]
@@ -58,6 +59,7 @@ class Report(BaseModel):
     findings: list[Finding]
     months: list[Timing]  # one per month for the next 12 months
     phases: list[Timing]  # 4-6 phases up to 10 years ahead
+    transit: TransitAnalysis | None = None  # today's planets and the focus planets; absent in old stored reports
 
     def by_id(self) -> dict[str, Finding]:
         return {f.id: f for f in self.findings}
@@ -291,4 +293,5 @@ def build(chart: Chart, transits: Transits, today: date | None = None) -> Report
         findings=findings,
         months=monthly_plan(chart, today, windows),
         phases=long_phases(chart, today),
+        transit=analyse_transits(chart, transits),
     )

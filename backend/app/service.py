@@ -12,9 +12,9 @@ from backend.app.part1 import build_part1
 from backend.app.schemas import BirthData, KundliRequest
 from backend.app.security import decrypt, encrypt, new_id
 from backend.findings import build
-from backend.narrator.llm import LLMNarrator, NarrationError
+from backend.narrator.composer import RulesNarrator
+from backend.narrator.llm import LLMNarrator
 from backend.narrator.schema import Person
-from backend.narrator.template import TemplateNarrator
 from backend.narrator.validator import validate
 from engine import BirthInput, compute_chart
 from engine.transits import compute_transits
@@ -43,7 +43,7 @@ def person_of(data: KundliRequest) -> Person:
 
 
 def create_kundli(db: Session, user: User, data: KundliRequest) -> Kundli:
-    chart, transits, report = compute(data.birth)
+    chart, transits, report = compute(data.birth, data.report_date)
     part1 = build_part1(chart, transits, report, data.lang)
     settings = get_settings()
     kundli = Kundli(
@@ -68,12 +68,14 @@ def create_kundli(db: Session, user: User, data: KundliRequest) -> Kundli:
     return kundli
 
 
-def make_narrator():
+def make_narrator() -> LLMNarrator | None:
+    """The optional Claude narrator; None means the rules text is the report."""
     s = get_settings()
-    if s.llm_provider == "template":
-        return TemplateNarrator()
+    if s.narrator_mode != "llm":
+        return None
     if not s.anthropic_api_key:
-        raise NarrationError("ANTHROPIC_API_KEY is not set")
+        log.warning("NARRATOR_MODE is llm but ANTHROPIC_API_KEY is not set: using the rules narrator")
+        return None
     return LLMNarrator(s.llm_model_analysis, s.llm_model_simple, s.llm_effort, api_key=s.anthropic_api_key)
 
 
@@ -83,23 +85,43 @@ def narrate(db: Session, kundli: Kundli) -> None:
         return
     data = KundliRequest(**decrypt(kundli.input_enc))
     chart, transits, report = compute(data.birth, date.fromisoformat(result["as_of"]))
-    person, narrator = person_of(data), make_narrator()
-    usage, replaced = [], []
-    if isinstance(narrator, TemplateNarrator):
-        analysis = narrator.narrate(chart, report, person, data.lang)
-        problems = validate(analysis, data.lang, chart, transits, report, person)
-        if problems:  # template text is fixed, so this is a programming error worth seeing
-            log.error("template narration failed validation: %s", list(problems))
-    else:
-        narration = narrator.narrate(chart, transits, report, person, data.lang, fallback=TemplateNarrator())
-        analysis, usage, replaced = narration.analysis, narration.usage, narration.replaced_sections
+    person, rules = person_of(data), RulesNarrator()
+    analysis = rules.narrate(chart, report, person, data.lang)
+    if problems := validate(analysis, data.lang, chart, transits, report, person):
+        # the library is fixed text, so this is a programming error worth seeing
+        log.error("rules narration failed validation: %s", list(problems))
+    name, usage, replaced = rules.name, [], []
+    if polisher := make_narrator():
+        try:
+            narration = polisher.narrate(chart, transits, report, person, data.lang, fallback=rules)
+        except Exception as error:  # the report must never depend on the model being there
+            log.warning("the Claude narrator failed (%s): using the rules text", type(error).__name__)
+        else:
+            analysis, usage, replaced = narration.analysis, narration.usage, narration.replaced_sections
+            name = polisher.name
     models = usage_by_model(usage, get_settings().usd_inr)
     for row in models:
         db.add(ReportCost(kundli_id=kundli.id, **row))
     result["analysis"] = analysis.model_dump()
-    result["narration"] = {"narrator": narrator.name, "models": models, "replaced_sections": replaced}
+    result["narration"] = {"narrator": name, "models": models, "replaced_sections": replaced}
     kundli.result_enc = encrypt(result)
     kundli.status, kundli.ready_at = "ready", now()
+
+
+def choose_topic(db: Session, kundli: Kundli, number: int, topic: str) -> None:
+    """The user picked a topic for a question whose words did not settle it: that section is composed again."""
+    data = KundliRequest(**decrypt(kundli.input_enc))
+    data.questions[number - 1].topic = topic
+    result = decrypt(kundli.result_enc)
+    chart, _, report = compute(data.birth, date.fromisoformat(result["as_of"]))
+    sid = f"question_{number}"
+    section = RulesNarrator().narrate(chart, report, person_of(data), data.lang, only=[sid]).sections[0]
+    result["analysis"]["sections"] = [
+        section.model_dump() if s["id"] == sid else s for s in result["analysis"]["sections"]
+    ]
+    kundli.input_enc = encrypt(data.model_dump(mode="json"))
+    kundli.result_enc = encrypt(result)
+    db.commit()
 
 
 def usage_by_model(usage, usd_inr: float) -> list[dict]:

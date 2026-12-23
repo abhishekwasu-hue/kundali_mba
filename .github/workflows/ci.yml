@@ -27,6 +27,7 @@ jobs:
       - run: pytest engine backend
       - run: python tools/make_samples.py  # validator on all samples, and every PDF renders
       - run: python tools/export_review.py --check  # docs/review matches the current text
+      - run: python tools/export_library_review.py --check
 
   flutter:
     runs-on: ubuntu-latest

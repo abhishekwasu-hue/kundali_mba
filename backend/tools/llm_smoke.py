@@ -1,6 +1,6 @@
 """One real report with the Claude narrator: validator, PDF and cost. It spends money on the configured key.
 
-    python -m backend.tools.llm_smoke --lang mr [--out docs/samples/llm]
+    python -m backend.tools.llm_smoke --lang mr [--out docs/review/llm]
 
 Exit codes: 0 = report written and every section passed, 1 = something failed, 2 = no API key.
 """
@@ -15,8 +15,8 @@ from backend.app.config import get_settings
 from backend.app.part1 import build_part1
 from backend.app.pdf import render_pdf
 from backend.app.schemas import KundliRequest
+from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import LLMNarrator, NarrationError
-from backend.narrator.template import TemplateNarrator
 from backend.narrator.validator import validate
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -43,7 +43,7 @@ def request_for(lang: str) -> KundliRequest:
 def main(argv: list[str] | None = None, narrator=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("--lang", required=True, choices=sorted(PEOPLE))
-    parser.add_argument("--out", type=Path, default=ROOT / "docs" / "samples" / "llm")
+    parser.add_argument("--out", type=Path, default=ROOT / "docs" / "review" / "llm")
     args = parser.parse_args(argv)
 
     settings = get_settings()
@@ -58,7 +58,7 @@ def main(argv: list[str] | None = None, narrator=None) -> int:
     chart, transits, report = service.compute(data.birth, AS_OF)
     person = service.person_of(data)
     try:
-        narration = narrator.narrate(chart, transits, report, person, args.lang, fallback=TemplateNarrator())
+        narration = narrator.narrate(chart, transits, report, person, args.lang, fallback=RulesNarrator())
     except NarrationError as error:
         print(f"the narrator failed: {error} ({error.__cause__ or 'no further detail'})", file=sys.stderr)
         return 1
@@ -81,7 +81,7 @@ def main(argv: list[str] | None = None, narrator=None) -> int:
     print(f"total cost: INR {total:.2f} (at {settings.usd_inr} INR per USD)")
     print(f"PDF: {path}")
     if narration.replaced_sections:
-        print(f"replaced by template text after failing twice: {', '.join(narration.replaced_sections)}")
+        print(f"replaced by the rules text after failing twice: {', '.join(narration.replaced_sections)}")
     print(f"validator: {problems or 'all sections pass'}")
     return 1 if problems or narration.replaced_sections else 0
 
