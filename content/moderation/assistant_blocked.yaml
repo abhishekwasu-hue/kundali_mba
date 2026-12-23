@@ -1,0 +1,20 @@
+# Regular expressions the assistant's AI answer must not match, on top of backend/narrator/banned.
+# Medical, legal and money instructions, guarantees, and fear. A match drops the AI answer for the rules answer.
+en:
+  - "\\b(medicine|medication|tablet|dosage|prescri\\w+|diagnos\\w+|treatment|therapy)\\b"
+  - "\\b(lawsuit|court case|litigat\\w+|sue|legal notice|sign the (contract|agreement))\\b"
+  - "\\b(invest\\w*|shares|stocks|mutual funds?|crypto\\w*|loan|borrow|lottery|bet|gambl\\w+)\\b"
+  - "\\b(guarantee\\w*|assured\\w*|for sure|certainly|definitely|surely|without doubt|will happen|you will (get|win|lose|marry))\\b"
+  - "\\b(danger\\w*|disaster|calamity|misfortune|death|die|fear|beware|ruin\\w*|curse\\w*)\\b"
+mr:
+  - "(औषध|गोळ्या|उपचार|निदान)"
+  - "(कोर्ट|न्यायालय|खटला|दावा दाखल|कायदेशीर नोटीस)"
+  - "(गुंतव|शेअर|कर्ज|लॉटरी|जुगार|सट्टा)"
+  - "(नक्की|खात्री|हमखास|गॅरंटी|निश्चितपणे|शंभर टक्के|१००)"
+  - "(धोका|धोक्या|संकट|अपघात|मृत्यू|मरण|घाबर|भीती|शाप|विनाश)"
+hi:
+  - "(दवा|दवाई|गोली|इलाज|निदान)"
+  - "(कोर्ट|अदालत|मुकदमा|कानूनी नोटिस)"
+  - "(निवेश|शेयर|कर्ज|क़र्ज़|लोन|लॉटरी|जुआ|सट्टा)"
+  - "(ज़रूर|जरूर होगा|पक्का|गारंटी|निश्चित रूप से|सौ प्रतिशत|१००)"
+  - "(ख़तरा|खतरा|खतरे|संकट|दुर्घटना|मृत्यु|मौत|डर|अभिशाप|विनाश)"

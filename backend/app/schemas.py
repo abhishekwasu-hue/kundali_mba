@@ -119,7 +119,7 @@ class ProfileIn(ProfileData):
 
 
 class ConsentIn(BaseModel):
-    purpose: Literal["age", "terms", "privacy", "storage", "improve", "marketing"]
+    purpose: Literal["age", "terms", "privacy", "storage", "improve", "marketing", "ai_assistant", "whatsapp"]
     version: str = Field(pattern=r"^[A-Za-z0-9._-]{1,32}$")
 
 
@@ -142,3 +142,7 @@ class NotificationSettingsIn(BaseModel):
     categories: dict[Literal["account", "reports", "horoscope", "alerts", "consultations", "offers"], bool] = {}
     quiet_hours: QuietHours | None = None
     utc_offset_minutes: int = Field(330, ge=-840, le=900)
+
+
+class ReferralClaim(BaseModel):
+    code: str = Field(min_length=6, max_length=12)

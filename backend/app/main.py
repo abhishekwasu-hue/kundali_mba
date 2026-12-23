@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend import i18n
-from backend.app import accounts, engagement, free, free_profiles, worker
+from backend.app import accounts, assistant, engagement, free, free_profiles, share, site, worker
 from backend.app.config import get_settings
 from backend.app.consult import admin as consult_admin
 from backend.app.consult import appointments as consult_appointments
@@ -113,6 +113,9 @@ def create_app() -> FastAPI:
     app.include_router(free.router)
     app.include_router(free_profiles.router)
     app.include_router(money_routes.router)
+    app.include_router(assistant.router)
+    app.include_router(share.router)
+    app.include_router(site.router)
     for module in (consult_onboarding, consult_directory, consult_routes, consult_admin, consult_appointments,
                    consult_calls, ws):
         app.include_router(module.router)

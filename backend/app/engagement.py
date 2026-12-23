@@ -1,16 +1,19 @@
 """Module H (M1 part): devices, inbox and notification settings."""
 
 import json
+import secrets
+from datetime import timedelta
 
 from fastapi import APIRouter, HTTPException, Query
-from sqlalchemy import and_, or_, select
+from sqlalchemy import and_, func, or_, select
 
-from backend.app.db import Device, Notification, NotificationSettings, now
+from backend.app.config import get_settings
+from backend.app.db import Device, Notification, NotificationSettings, Referral, ReferralCode, now
 from backend.app.deps import DB, Me, write_limit
 from backend.app.flags import feature
 from backend.app.notify import CATEGORIES
-from backend.app.schemas import DeviceIn, NotificationSettingsIn
-from backend.app.security import decrypt, encrypt, keyed_hash, new_id
+from backend.app.schemas import DeviceIn, NotificationSettingsIn, ReferralClaim
+from backend.app.security import decrypt, encrypt, keyed_hash, limiter, new_id
 
 router = APIRouter(prefix="/api/v1", tags=["H"])
 MAX_DEVICES = 10
@@ -86,3 +89,46 @@ def put_notification_settings(db: DB, me: Me, body: NotificationSettingsIn):
     row.utc_offset_minutes = body.utc_offset_minutes
     db.commit()
     return _settings(row)
+
+
+# -- referrals ---------------------------------------------------------------------------------------------
+
+REFERRAL = [feature("referrals")]
+CODE_LETTERS = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
+CLAIM_DAYS = 7
+
+
+def _need_account(me) -> None:
+    if me.is_guest:
+        raise HTTPException(403, "signInNeeded")
+
+
+@router.get("/me/referral", dependencies=REFERRAL)
+def my_referral(db: DB, me: Me):
+    _need_account(me)
+    row = db.get(ReferralCode, me.id)
+    if row is None:
+        row = ReferralCode(user_id=me.id, code="".join(secrets.choice(CODE_LETTERS) for _ in range(8)))
+        db.add(row)
+        db.commit()
+    joined = db.scalar(select(func.count()).select_from(Referral).where(Referral.referrer_id == me.id))
+    # no reward is paid while money is off
+    return {"code": row.code, "joined": joined, "used_a_code": db.get(Referral, me.id) is not None}
+
+
+@router.post("/me/referral/claim", status_code=204, dependencies=[*REFERRAL, write_limit])
+def claim_referral(db: DB, me: Me, body: ReferralClaim):
+    """A new account enters a friend's code, once."""
+    _need_account(me)
+    if not limiter.allow(f"referral:{me.id}", 10):
+        raise HTTPException(429, "rateLimited")
+    row = db.scalars(select(ReferralCode).where(ReferralCode.code == body.code.strip().upper())).first()
+    if row is None or row.user_id == me.id:
+        raise HTTPException(422, "badReferral")
+    if db.get(Referral, me.id) or me.created_at < now() - timedelta(days=CLAIM_DAYS):
+        raise HTTPException(409, "codeNotAllowed")
+    invited = db.scalar(select(func.count()).select_from(Referral).where(Referral.referrer_id == row.user_id))
+    if invited >= get_settings().referral_max_invites:
+        raise HTTPException(409, "codeNotAllowed")
+    db.add(Referral(user_id=me.id, referrer_id=row.user_id))
+    db.commit()

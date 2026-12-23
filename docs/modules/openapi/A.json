@@ -85,7 +85,9 @@
        "privacy",
        "storage",
        "improve",
-       "marketing"
+       "marketing",
+       "ai_assistant",
+       "whatsapp"
       ],
       "title": "Purpose",
       "type": "string"
@@ -550,6 +552,21 @@
      "to"
     ],
     "title": "QuietHours",
+    "type": "object"
+   },
+   "ReferralClaim": {
+    "properties": {
+     "code": {
+      "maxLength": 12,
+      "minLength": 6,
+      "title": "Code",
+      "type": "string"
+     }
+    },
+    "required": [
+     "code"
+    ],
+    "title": "ReferralClaim",
     "type": "object"
    },
    "ValidationError": {
@@ -1388,6 +1405,94 @@
      }
     },
     "summary": "Put Notification Settings",
+    "tags": [
+     "H"
+    ]
+   }
+  },
+  "/api/v1/me/referral": {
+   "get": {
+    "operationId": "my_referral_api_v1_me_referral_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "My Referral",
+    "tags": [
+     "H"
+    ]
+   }
+  },
+  "/api/v1/me/referral/claim": {
+   "post": {
+    "description": "A new account enters a friend's code, once.",
+    "operationId": "claim_referral_api_v1_me_referral_claim_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReferralClaim"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Claim Referral",
     "tags": [
      "H"
     ]

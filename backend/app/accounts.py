@@ -6,12 +6,13 @@ from datetime import timedelta
 from pathlib import Path
 
 from fastapi import APIRouter, Header, HTTPException, Request, Response
-from sqlalchemy import delete, func, select
+from sqlalchemy import delete, func, select, update
 
 from backend.app import idtoken, notices, otp, privacy
 from backend.app.config import get_settings
 from backend.app.db import (
     AlertState,
+    AssistantQuestion,
     Consent,
     Device,
     Export,
@@ -25,7 +26,7 @@ from backend.app.db import (
     now,
 )
 from backend.app.deps import DB, Me, Recent, roles_of, throttle, write_limit
-from backend.app.flags import feature
+from backend.app.flags import enabled, feature
 from backend.app.money.models import ReportOrder
 from backend.app.notify import notify
 from backend.app.schemas import ConsentIn, IdTokenIn, MePatch, PhoneRequest, PhoneVerify, ProfileIn
@@ -247,6 +248,8 @@ def delete_profile(profile_id: str, db: DB, me: Me):
     db.execute(delete(ProfileHistory).where(ProfileHistory.profile_id == row.id))
     _drop_derived(db, row.id)
     privacy.wipe_report_orders(db, ReportOrder.profile_id == row.id)
+    db.execute(update(AssistantQuestion).where(AssistantQuestion.profile_id == row.id)
+               .values(data_enc=None, profile_id=None))
     db.execute(delete(Matching).where((Matching.a_profile_id == row.id) | (Matching.b_profile_id == row.id)))
     for search in db.scalars(select(MuhurtaSearch).where(MuhurtaSearch.user_id == me.id)):
         if row.id in decrypt(search.data_enc)["request"].get("profile_ids", []):
@@ -284,9 +287,11 @@ def list_consents(db: DB, me: Me):
 
 
 @router.get("/notices")
-def list_notices():
+def list_notices(db: DB):
     """The current version of each consent notice; only published versions are accepted."""
-    return {"items": [{"purpose": p, "version": v[-1]} for p, v in notices.NOTICES.items()], "next_cursor": None}
+    return {"items": [{"purpose": p, "version": v[-1]} for p, v in notices.NOTICES.items()
+                      if notices.NOTICE_FLAG.get(p) is None or enabled(db, notices.NOTICE_FLAG[p])],
+            "next_cursor": None}
 
 
 @router.post("/me/consents", status_code=201, dependencies=[write_limit])

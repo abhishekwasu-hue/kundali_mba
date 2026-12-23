@@ -28,6 +28,7 @@ from backend.app.consult.models import (
 )
 from backend.app.db import (
     AlertState,
+    AssistantQuestion,
     Base,
     Consent,
     Export,
@@ -40,6 +41,7 @@ from backend.app.db import (
     OtpCode,
     Profile,
     ProfileHistory,
+    Referral,
     ReportCost,
     SentenceSeen,
     User,
@@ -216,7 +218,7 @@ def _drop_reports(db: Session, user_id: str) -> int:
 def erase_stored(db: Session, user: User) -> None:
     """After storage consent is withdrawn: saved profiles, kundlis and exports go. The caller commits."""
     _drop_reports(db, user.id)
-    saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState)
+    saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState, AssistantQuestion)
     for model in (*saved, ProfileHistory, Profile, Kundli, Export):
         db.execute(delete(model).where(model.user_id == user.id))
     db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.kind == "alerts"))
@@ -257,6 +259,7 @@ def delete_account(db: Session, user: User) -> int:
     for model in personal_models():
         if model not in (User, Consent, *ANONYMISE):
             db.execute(delete(model).where(model.user_id == user_id))
+    db.execute(delete(Referral).where(Referral.referrer_id == user_id))  # the ones this person invited
     db.execute(delete(User).where(User.id == user_id))
     db.commit()
     return reports

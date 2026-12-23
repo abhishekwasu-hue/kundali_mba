@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ title }}{% if path %} | {{ t('appName') }}{% endif %}</title>
+<meta name="description" content="{{ title }} - {{ t('web_tagline') }}">
+<link rel="canonical" href="{{ canonical }}">
+{% for x in langs %}<link rel="alternate" hreflang="{{ x }}" href="{{ base }}/{{ x }}{{ path }}">
+{% endfor %}<link rel="stylesheet" href="/site/site.css">
+</head>
+<body>
+<header>
+<a class="brand" href="/{{ lang }}">{{ t('appName') }}</a>
+<span class="langs">{% for x, label in [('mr', 'मराठी'), ('hi', 'हिंदी'), ('en', 'English')] %}<a href="/{{ x }}{{ path }}" lang="{{ x }}"{% if x == lang %} aria-current="true"{% endif %}>{{ label }}</a>{% endfor %}</span>
+<nav>{% for p, key in nav %}<a href="/{{ lang }}/{{ p }}">{{ t(key) }}</a>{% endfor %}</nav>
+</header>
+<main>
+{% if body != 'article' %}<h1>{{ title }}</h1>{% endif %}
+{% if body == 'home' %}
+<p>{{ t('web_tagline') }}</p>
+<ul class="cards">{% for p, key in nav %}<li><a href="/{{ lang }}/{{ p }}">{{ t(key) }}</a></li>{% endfor %}</ul>
+{% elif body == 'text' %}
+<p>{{ text }}</p>
+{% elif body == 'panchang' %}
+<p>{{ t('web_panchangFor') }}</p>
+<table><tr><th>{{ t('day') }}</th><td>{{ vara }}</td></tr>{% for key, value in rows %}<tr><th>{{ t(key) }}</th><td>{{ value }}</td></tr>{% endfor %}</table>
+{% elif body == 'signs' %}
+<p>{{ t('web_horoscopeIntro') }}</p>
+<ul class="cards">{% for slug, name in signs %}<li><a href="/{{ lang }}/horoscope/{{ slug }}">{{ name }}</a></li>{% endfor %}</ul>
+{% elif body == 'horoscope' %}
+{% for s in document.sections %}<h2>{{ s.heading }}</h2>{% for item in s['items'] %}<p>{{ item }}</p>{% endfor %}{% endfor %}
+{% elif body == 'astrologers' %}
+{% for a in people %}<section class="card"><h2>{{ a.name }}</h2><p>{{ t('web_years', count=num(a.years)) }}</p><p>{{ a.skills | join(', ') }}</p></section>{% endfor %}
+{% elif body == 'articles' %}
+<ul>{% for a in articles %}<li><a href="/{{ lang }}/learn/{{ a.slug }}">{{ a.title }}</a></li>{% endfor %}</ul>
+{% elif body == 'article' %}
+{{ article }}
+{% elif body == 'legal' %}
+<p class="notice">{{ document.notice }}</p>
+{% for s in document.sections %}<h2>{{ s.heading }}</h2><p>{{ s.text }}</p>{% endfor %}
+{% endif %}
+{% if app_url %}<p><a class="button" href="{{ app_url }}">{{ t('web_openApp') }}</a></p>{% endif %}
+</main>
+<footer>
+<p>{% for p, key in legal %}<a href="/{{ lang }}/legal/{{ p }}">{{ t(key) }}</a> {% endfor %}</p>
+<p>{{ t('disclaimer') }}</p>
+<p>{{ t('web_noTracking') }}</p>
+</footer>
+</body>
+</html>
