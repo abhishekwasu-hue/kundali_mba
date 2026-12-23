@@ -1,0 +1,27 @@
+# Kundli app - research log
+
+## Q: Free alternative to the Swiss Ephemeris commercial licence (CHF 700) - 22 Dec 2026
+Findings:
+- Swiss Ephemeris: licence choice (AGPL or Professional) must be made before distributing software or activating a public service; AGPL requires the whole project under AGPL/compatible. https://www.astro.com/swisseph/swephinfo_e.htm
+- Skyfield: MIT licence. https://pypi.python.org/pypi/skyfield
+- JPL DE440/DE440s: no copyright/usage restriction (public domain). https://ssd.jpl.nasa.gov/planets/eph_export.html
+- openephem: MIT, built on Skyfield, validated to arcseconds vs Swiss Ephemeris, Lahiri sidereal support. https://pypi.org/project/openephem/
+- ndastro-engine: MIT, Skyfield-based Vedic engine (lagna, Rahu/Ketu, 16 ayanamsas). https://pypi.org/project/ndastro-engine/
+- VedAstro core credits SwissEphNet / Swiss Ephemeris (licence chain not clean for closed SaaS). https://sourceforge.net/p/vedastro/code
+- vedic-astro-engine-lite: Skyfield-based but AGPL/commercial dual licence (not free for closed SaaS). https://pypi.org/project/vedic-astro-engine-lite/1.0.0/
+Decision: production engine = Skyfield + JPL DE440s + own Vedic layer (optional MIT helper after licence check). pyswisseph/PyJHora only as offline test oracles. Accuracy target 0.01 deg vs Swiss Ephemeris.
+Applied: MASTER_PROMPT_PHASE1.md section 1 (Ephemeris, Reference oracles), docs/LICENSES.md requirement, golden-test accuracy target.
+
+## Q: Phase 2 scope — what astrology apps offer, store payment rules, Indian law for a consultation marketplace - 23 Dec 2026
+Findings:
+- Market features (AstroTalk, InstaAstro, Anytime Astro, AstroCaller, AstroTime, My Pandit listings): wallet recharge + per-minute chat/call/video with astrologers, live sessions, free kundli, kundli matching, panchang, daily/weekly/monthly/yearly horoscope, first consultation free or Rs 1, remedies store, pooja booking, AI astrologer, verified astrologers via interviews. https://apps.apple.com/in/app/theastrotalk/id1208433822 , https://apps.apple.com/us/app/-/id1547565515 , https://apps.apple.com/mw/app/anytime-astro-live-chat-talk/id1536125164 , https://apps.apple.com/in/app/astrocaller-online-astrologer/id1482630971
+- AstroTalk iOS sells wallet recharges as in-app purchases. https://apps.apple.com/us/app/-/id1208433822
+- Apple 3.1.3(d): real-time person-to-person services between two individuals may use payment methods other than IAP; one-to-few / one-to-many must use IAP. https://developer.apple.com/forums/thread/723322 . Apple treats asynchronous text consults (reply later) as digital, IAP required. https://origin-devforums.apple.com/forums/profile/satek/replies
+- Google Play: Play billing required for in-app digital goods/services; not for physical goods/services; Play billing must not be used for peer-to-peer payments. https://support.google.com/googleplay/android-developer/answer/10281818 , https://support.google.com/googleplay/android-developer/answer/9858738 . No explicit live-consultation exemption found → treat consultation wallet as digital on Android unless legal review says otherwise (open question).
+- Google Play user choice billing in India: alternative billing alongside Play billing, service fee reduced by 4%. https://support.google.com/googleplay/android-developer/answer/13306652
+- Razorpay Route: split payments to Linked Accounts (marketplace one-to-many), deferred settlement, reversals and refunds. https://razorpay.com/docs/payments/route/
+- DPDP Rules 2025 notified 13/14 Nov 2025; consent, notice, security, breach intimation, retention, data principal rights effective 13 May 2027. https://pib.gov.in/PressReleasePage.aspx?PRID=2190655 , https://sg.linkedin.com/in/rick-kuus
+- Drugs and Magic Remedies (Objectionable Advertisements) Act 1954 prohibits advertising remedies claimed to have magic qualities for specified diseases/purposes. https://www.indiacode.nic.in/handle/123456789/1412
+- GST: digital/online services in India at 18% (supplier and recipient in India: normal GST). https://www.charteredclub.com/?p=14514 . Exact tax treatment (TCS/TDS for marketplace) = accountant decision.
+Decision: Phase 2 master prompt includes marketplace (chat/call/video, wallet, per-minute billing, payouts via Route), free astro features, paid reports, subscriptions, store as optional flag, admin, support, compliance; payment routing per platform rules with owner/legal open questions; no health-cure remedy claims; DPDP-ready consent.
+Applied: MASTER_PROMPT_PHASE2.md
