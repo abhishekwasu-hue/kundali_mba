@@ -10,7 +10,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend import i18n
-from backend.app import accounts, assistant, engagement, free, free_profiles, share, site, worker
+from backend.app import accounts, assistant, engagement, free, free_profiles, monitoring, share, site, worker
 from backend.app.config import get_settings
 from backend.app.consult import admin as consult_admin
 from backend.app.consult import appointments as consult_appointments
@@ -46,6 +46,7 @@ async def _read_body(request: Request) -> bytes | None:
 def create_app() -> FastAPI:
     settings = get_settings()
     if settings.production:  # fail at start, not at the first request
+        monitoring.scrub_logs()
         _derive("data", settings.data_encryption_key)
         _derive("hash", settings.secret_key)
         if file_flag("assistant") and not settings.assistant_helpline.strip():
@@ -99,11 +100,13 @@ def create_app() -> FastAPI:
         if body is None:
             return JSONResponse({"detail": "request too large"}, 413)
         path = request.url.path
-        if path == "/api/health":  # no database: never queued
-            response = await call_next(request)
-        else:
-            async with ending if END_PATH.fullmatch(path) else in_progress:
+        with monitoring.timed(request) as seen:
+            if path == "/api/health":  # no database: never queued
                 response = await call_next(request)
+            else:
+                async with ending if END_PATH.fullmatch(path) else in_progress:
+                    response = await call_next(request)
+            seen.status = response.status_code
         response.headers.update({
             "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
             "Cache-Control": "no-store", "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
@@ -115,6 +118,7 @@ def create_app() -> FastAPI:
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"],
                            expose_headers=["Content-Disposition"])  # fmt: skip
     app.include_router(router)
+    app.include_router(monitoring.router)
     app.include_router(accounts.router)
     app.include_router(engagement.router)
     app.include_router(free.router)

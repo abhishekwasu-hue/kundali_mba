@@ -77,6 +77,7 @@ class Settings(BaseSettings):
     chromium_path: str = ""  # empty = the browser installed by Playwright
     run_worker_in_api: bool = True
     cors_origins: str = ""
+    metrics_token: str = ""  # bearer token for /api/metrics; empty = the path does not exist
 
     # money (docs/modules/money_core.md). Nothing is sold until a gateway and prices are set.
     payment_gateway: str = ""  # "razorpay", or "fake" (tests and development only)

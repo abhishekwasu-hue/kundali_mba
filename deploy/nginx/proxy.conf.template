@@ -64,6 +64,9 @@ server {
         return 404;
     }
 
+    # metrics are read from inside the server only
+    location = /api/metrics { return 404; }
+
     location /api/ {
         limit_req zone=api burst=30 nodelay;
         proxy_pass http://api:8000;
