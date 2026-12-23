@@ -35,3 +35,13 @@ Each credit creates a lot (`path`, payment, remaining, promo flag). Spend order:
 | promo or referral | yes | no |
 
 Refunds to source go to the lot's payment and cannot exceed what remains in it.
+
+## As built (M3)
+
+- Payment paths also include `wallet` (digital goods paid with credit; no second tax invoice, it was issued at
+  recharge). Funding paths: `gateway_web`, `gateway_app` (real-time only), `play`, `promo`.
+- `POST /me/wallet/recharges {quote_id}` (Idempotency-Key), `GET /me/wallet`,
+  `PUT /admin/billing/routes|user-choice|prices` (role admin, audit-logged).
+- A store purchase is sold at the store's price, so a quote with a coupon is refused on Play and StoreKit.
+- Play and Apple answer `paymentsUnavailable` until an adapter is installed in `money/gateway.py` `STORES`.
+- Refunds of store purchases are made in the store and recorded from its notification.
