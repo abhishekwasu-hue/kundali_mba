@@ -265,7 +265,7 @@ def _missed(db: Session, row: Appointment, at: datetime) -> None:
     _close(db, row, status, bps, at)
     if status == "no_show_astrologer" and cfg["astrologer_no_show_strike"]:
         a = db.get(Astrologer, row.astrologer_id)
-        db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, reason="noShow"))
+        db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, flag_id=row.id))
     _tell(db, row, "appointmentNoShow")
 
 
