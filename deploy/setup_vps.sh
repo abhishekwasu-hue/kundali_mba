@@ -9,7 +9,7 @@ echo "== System packages =="
 # minimal server images lack some of these
 export DEBIAN_FRONTEND=noninteractive
 apt-get update -q
-apt-get install -y -q ca-certificates curl openssl cron ufw
+apt-get install -y -q ca-certificates curl openssl cron ufw gnupg rsync
 
 echo "== Docker =="
 command -v docker >/dev/null || curl -fsSL https://get.docker.com | sh
@@ -54,6 +54,14 @@ elif [[ -z "$had_key" ]]; then
   put NARRATOR_MODE llm  # a key given now lets Claude reword the report
 fi
 
+# backups are always encrypted: without a public key of the owner, a passphrase is made on this server
+if [[ -z "$(value BACKUP_GPG_RECIPIENT)" && -z "$(value BACKUP_PASSPHRASE_FILE)" ]]; then
+  key=/root/kundli-backup.passphrase
+  [[ -s "$key" ]] || (umask 077 && openssl rand -hex 32 >"$key")
+  grep -q '^BACKUP_PASSPHRASE_FILE=' .env || echo "BACKUP_PASSPHRASE_FILE=" >>.env
+  put BACKUP_PASSPHRASE_FILE "$key"
+fi
+
 echo "== TLS certificate =="
 if ! docker compose run --rm --entrypoint sh certbot -c "test -f /etc/letsencrypt/live/$(value DOMAIN)/fullchain.pem"; then
   docker compose run --rm -p 80:80 certbot certonly --standalone --non-interactive --agree-tos \
@@ -74,8 +82,10 @@ fi
 echo "== Nightly backup and certificate renewal =="
 cat >/etc/cron.d/kundli <<CRON
 30 2 * * * root bash $PWD/deploy/backup.sh >>/var/log/kundli-backup.log 2>&1
+*/5 * * * * root bash $PWD/deploy/watch.sh >>/var/log/kundli-watch.log 2>&1
 15 3 * * 1 root cd $PWD && docker compose run --rm certbot renew --webroot -w /var/www/certbot && docker compose exec -T nginx nginx -s reload
 CRON
 
 echo "Done: https://$(value DOMAIN)"
-echo "Keep a copy of .env somewhere safe: without DATA_ENCRYPTION_KEY the backups cannot be read."
+echo "Copy .env AND the backup passphrase (or private key) away from this server: without DATA_ENCRYPTION_KEY the"
+echo "birth details in a backup cannot be read, and without the backup key the backup cannot be opened at all."
