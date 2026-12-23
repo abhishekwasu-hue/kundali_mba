@@ -129,16 +129,16 @@ def horoscope_facts(period: str, start: date, moon_sign: int, chart=None) -> dic
         sign = point(longitude)["sign"]
         transits.append({
             "id": name, "sign": sign, "degree": round(longitude % 30, 2), "retrograde": retrograde,
-            "house_from_moon": (sign - moon_sign) % 12 + 1,
-            "house_from_lagna": None if lagna is None else (sign - lagna) % 12 + 1,
+            "house_from_moon": (sign - moon_sign) % 12 + 1, "bav_bindus": None,
+            "house_from_lagna": (sign - (moon_sign if lagna is None else lagna)) % 12 + 1,
         })  # fmt: skip
     bindus = {} if chart is None or chart.time_dependent else {
         t["id"]: chart.bav[t["id"]][t["sign"]] for t in transits if t["id"] in chart.bav
     }
     running = [] if chart is None or chart.time_dependent else [d.lord for d in chart.running_dasha(reference)]
     return {
-        "period": period, "date": start, "moon_sign": moon_sign, "lagna_sign": lagna, "transits": transits,
-        "bav": bindus, "dasha": running[:2] or None, "pratyantar": running[2] if len(running) > 2 else None,
+        "period": period, "date": start, "moon_sign": moon_sign, "lagna": lagna, "transits": transits,
+        "bav": bindus, "dasha": running[0] if running else None, "pratyantar": running[2] if len(running) > 2 else None,
     }  # fmt: skip
 
 

@@ -13,10 +13,10 @@ class HoroscopeFacts:
     period: str
     date: object
     moon_sign: int
-    lagna_sign: int | None
+    lagna: int | None
     transits: list
     bav: dict
-    dasha: list | None
+    dasha: str | None
     pratyantar: str | None
 
 

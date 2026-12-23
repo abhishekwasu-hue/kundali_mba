@@ -5,6 +5,7 @@ The API computes with `engine` and passes results in; nothing here calculates. E
 a map of group -> engine id -> name. See docs/modules/B_free.md.
 """
 
+from datetime import date
 from functools import cache
 from pathlib import Path
 
@@ -220,6 +221,11 @@ def varshaphal(result, lang: str) -> dict:
     )
 
 
+def _date(value):
+    """Events from the API carry ISO text; engine events carry a date."""
+    return date.fromisoformat(value) if isinstance(value, str) else value
+
+
 def alerts(events, lang: str) -> dict:
     """`events` are dicts or objects with `kind`, `date` and, by kind, `planet` and `sign`.
 
@@ -232,12 +238,12 @@ def alerts(events, lang: str) -> dict:
     def get(event, name):
         return event.get(name) if isinstance(event, dict) else getattr(event, name, None)
 
-    for event in sorted(events, key=lambda e: get(e, "date")):
+    for event in sorted(events, key=lambda e: _date(get(e, "date"))):
         kind, planet, sign = get(event, "kind"), get(event, "planet"), get(event, "sign")
         group = "transit" if kind in TRANSIT_KINDS else "dasha" if kind in DASHA_KINDS else "saturn"
         groups[group].append(
             t[kind].format(
-                date=i18n.fmt_date(get(event, "date"), lang),
+                date=i18n.fmt_date(_date(get(event, "date")), lang),
                 planet="" if planet is None else i18n.planet(planet, lang),
                 sign="" if sign is None else i18n.sign(sign, lang),
             )

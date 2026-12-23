@@ -67,7 +67,7 @@ def test_horoscope_by_moon_sign_is_cached(client):
     assert client.get(f"{API}/horoscope?moon_sign=3&period=week&lang=mr").json() == first.json()
     assert len(stub_narrator.CALLS) == 1
     facts = stub_narrator.CALLS[0][1]
-    assert facts.lagna_sign is None and facts.dasha is None and facts.date.weekday() == 0
+    assert facts.lagna is None and facts.dasha is None and facts.date.weekday() == 0
     assert client.get(f"{API}/horoscope").json()["detail"] == "profileNeeded"
     far = TODAY + timedelta(days=1000)
     assert client.get(f"{API}/horoscope?moon_sign=1&date={far}").json()["detail"] == "dateRange"
@@ -81,7 +81,7 @@ def test_horoscope_of_a_profile_tracks_sentences_and_checks_the_owner(client):
     assert client.get(url, headers=user(client)).status_code == 404
     assert client.get(url, headers=me).status_code == 200
     facts = stub_narrator.CALLS[-1][1]
-    assert facts.lagna_sign is not None and len(facts.dasha) == 2 and facts.pratyantar and facts.bav
+    assert facts.lagna is not None and facts.dasha and facts.pratyantar and facts.bav
     client.get(f"{url}&date={TODAY + timedelta(days=1)}", headers=me)
     assert stub_narrator.CALLS[-1][2]  # yesterday's sentence is passed as seen
     assert len(rows(db.SentenceSeen)) == 2 and len(rows(db.HoroscopeCache)) == 2
