@@ -13,6 +13,18 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
+from backend.app.consult.models import (
+    Astrologer,
+    AstrologerStrike,
+    ConsultSession,
+    Dispute,
+    Earning,
+    Message,
+    Payout,
+    ReportFlag,
+    Review,
+    SessionSummary,
+)
 from backend.app.db import (
     AlertState,
     Base,
@@ -63,6 +75,11 @@ ANONYMISE: dict[type, dict] = {
     Wallet: {}, WalletAccount: {}, CreditLot: {}, Quote: {}, Payment: {}, Refund: {}, CreditNote: {},
     Invoice: {"buyer_enc": None}, ReportOrder: {},
     Subscription: {}, Entitlement: {},
+    # consultations: earnings and sessions are kept without their words; transcripts until their retention date
+    Astrologer: {"status": "suspended", "online": False, "bio_enc": None, "display_name": "", "photo_url": "",
+                 "linked_account_id": None},
+    ConsultSession: {"questions_enc": None}, Message: {}, SessionSummary: {}, Review: {"text_enc": None},
+    ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {},
 }  # fmt: skip
 
 
@@ -218,6 +235,9 @@ def delete_account(db: Session, user: User) -> int:
         if address:
             db.execute(delete(OtpCode).where(OtpCode.email_hash == address))
     anonymous = new_id()
+    from backend.app.consult.privacy import forget  # it reads the money models through this module
+
+    forget(db, user_id)
     for consent in owned(db, Consent, user_id):
         consent.user_id, consent.account_deleted_at = anonymous, now()
     wipe_report_orders(db, ReportOrder.user_id == user_id)

@@ -1,0 +1,268 @@
+"""Consultation tables (docs/DATA_MODEL.md, module E). No foreign key to users: rows that must stay, stay under a
+random key after deletion. `user_id` on a session, message or dispute is the client; on an astrologer, earning or
+payout it is the astrologer's account."""
+
+from datetime import datetime
+
+from sqlalchemy import Boolean, DateTime, Index, Integer, String, Text, UniqueConstraint, event, text
+from sqlalchemy.orm import Mapped, mapped_column
+
+from backend.app.db import PERSONAL, Base, now
+from backend.app.money.models import APPEND_ONLY, _id, _install, _user, _when
+
+OPEN_STATES = ("requested", "accepted", "active", "paused")
+
+
+def _money() -> Mapped[int]:
+    return mapped_column(Integer, default=0, server_default="0", info=PERSONAL)
+
+
+class Astrologer(Base):
+    __tablename__ = "astrologers"
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = mapped_column(String(32), unique=True)
+    status: Mapped[str] = mapped_column(String(12), default="applied", info=PERSONAL)
+    display_name: Mapped[str] = mapped_column(String(80), info=PERSONAL)
+    bio_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)  # {"mr": ..., "hi": ..., "en": ...}
+    photo_url: Mapped[str] = mapped_column(String(300), default="", info=PERSONAL)
+    languages: Mapped[str] = mapped_column(String(64), info=PERSONAL)  # ",mr,hi,"
+    skills: Mapped[str] = mapped_column(String(200), info=PERSONAL)  # ",vedic,kp,"
+    experience_years: Mapped[int] = mapped_column(Integer, default=0, info=PERSONAL)
+    verified_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    linked_account_id: Mapped[str | None] = mapped_column(String(64), info=PERSONAL)
+    kyc_status: Mapped[str] = mapped_column(String(12), default="none", info=PERSONAL)  # none|pending|verified
+    online: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
+    commission_bps: Mapped[int | None] = mapped_column(Integer, info=PERSONAL)
+    rating_sum: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    rating_count: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    created_at: Mapped[datetime] = _when()
+
+
+class AstrologerApplication(Base):
+    __tablename__ = "astrologer_applications"
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = _user()
+    astrologer_id: Mapped[str] = mapped_column(String(32), unique=True)
+    data_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)  # application, test answers, review notes
+    test_score: Mapped[int | None] = mapped_column(Integer, info=PERSONAL)
+    test_passed: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    interview_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    agreement_version: Mapped[str] = mapped_column(String(8), default="", info=PERSONAL)
+    agreed_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    created_at: Mapped[datetime] = _when()
+
+
+class AstrologerRate(Base):
+    __tablename__ = "astrologer_rates"
+    astrologer_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    type: Mapped[str] = mapped_column(String(8), primary_key=True)
+    paise_per_minute: Mapped[int] = mapped_column(Integer)
+
+
+class AvailabilitySlot(Base):
+    __tablename__ = "availability_slots"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
+    weekday: Mapped[int] = mapped_column(Integer)  # 0 = Monday, times in IST
+    start: Mapped[str] = mapped_column(String(5))
+    end: Mapped[str] = mapped_column(String(5))
+
+
+class Favourite(Base):
+    __tablename__ = "favourites"
+    user_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    astrologer_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    created_at: Mapped[datetime] = _when()
+
+
+class ConsultSession(Base):
+    __tablename__ = "sessions"
+    __table_args__ = tuple(
+        Index(f"ux_sessions_open_{column}", column, unique=True,
+              sqlite_where=text(f"state IN {OPEN_STATES}"), postgresql_where=text(f"state IN {OPEN_STATES}"))
+        for column in ("user_id", "astrologer_id")
+    )  # fmt: skip
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = _user()
+    astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
+    type: Mapped[str] = mapped_column(String(8), default="chat", info=PERSONAL)
+    platform: Mapped[str] = mapped_column(String(8), default="web", info=PERSONAL)
+    state: Mapped[str] = mapped_column(String(10), default="requested", index=True, info=PERSONAL)
+    rate_paise: Mapped[int] = _money()  # per minute, as shown when requested
+    billing_unit: Mapped[str] = mapped_column(String(6), default="minute")
+    hold_paise: Mapped[int] = _money()
+    cost_paise: Mapped[int] = _money()
+    refunded_paise: Mapped[int] = _money()
+    active_ms: Mapped[int] = _money()  # connected time of finished stretches
+    billed_seconds: Mapped[int] = _money()
+    active_since: Mapped[datetime | None] = mapped_column(DateTime)
+    paused_at: Mapped[datetime | None] = mapped_column(DateTime)
+    accepted_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    started_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    ended_at: Mapped[datetime | None] = mapped_column(DateTime, index=True, info=PERSONAL)
+    end_reason: Mapped[str] = mapped_column(String(20), default="", info=PERSONAL)
+    heartbeat_at: Mapped[datetime | None] = mapped_column(DateTime)
+    user_present: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    astrologer_present: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    user_seen_at: Mapped[datetime | None] = mapped_column(DateTime)
+    astrologer_seen_at: Mapped[datetime | None] = mapped_column(DateTime)
+    low_warned: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    last_seq: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    questions_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
+    created_at: Mapped[datetime] = _when()
+
+
+class SessionEvent(Base):
+    """Append-only history of a session."""
+
+    __tablename__ = "session_events"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    session_id: Mapped[str] = mapped_column(String(32), index=True)
+    kind: Mapped[str] = mapped_column(String(20))
+    at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class SessionConsent(Base):
+    __tablename__ = "session_consents"
+    session_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = _user()
+    profile_id: Mapped[str] = mapped_column(String(32), info=PERSONAL)
+    given_at: Mapped[datetime] = _when()
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+
+
+class Message(Base):
+    __tablename__ = "messages"
+    __table_args__ = (UniqueConstraint("session_id", "seq"), UniqueConstraint("session_id", "sender", "client_id"))
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = _user()
+    session_id: Mapped[str] = mapped_column(String(32), index=True)
+    seq: Mapped[int] = mapped_column(Integer)
+    sender: Mapped[str] = mapped_column(String(12), info=PERSONAL)  # user|astrologer
+    client_id: Mapped[str] = mapped_column(String(40))
+    body_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    created_at: Mapped[datetime] = _when()
+    delivered_at: Mapped[datetime | None] = mapped_column(DateTime)
+    read_at: Mapped[datetime | None] = mapped_column(DateTime)
+    delete_after: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+
+
+class SessionSummary(Base):
+    __tablename__ = "session_summaries"
+    session_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = _user()
+    text_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    created_at: Mapped[datetime] = _when()
+    delete_after: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+
+
+class AstrologerNote(Base):
+    """Private to the astrologer (`user_id`); `client_id` lets them be dropped with the client's account."""
+
+    __tablename__ = "astrologer_notes"
+    session_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = _user()
+    client_id: Mapped[str] = mapped_column(String(32), index=True)
+    text_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    updated_at: Mapped[datetime] = _when()
+    delete_after: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+
+
+class Review(Base):
+    __tablename__ = "reviews"
+    id: Mapped[str] = _id()
+    session_id: Mapped[str] = mapped_column(String(32), unique=True)
+    user_id: Mapped[str] = _user()
+    astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
+    stars: Mapped[int] = mapped_column(Integer, info=PERSONAL)
+    text_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
+    reply_enc: Mapped[str | None] = mapped_column(Text)
+    status: Mapped[str] = mapped_column(String(10), default="pending", info=PERSONAL)  # pending|published|rejected
+    created_at: Mapped[datetime] = _when()
+
+
+class ReportFlag(Base):
+    """The moderator queue: reports by people and flags raised automatically."""
+
+    __tablename__ = "reports_flags"
+    id: Mapped[str] = _id()
+    session_id: Mapped[str] = mapped_column(String(32), index=True)
+    user_id: Mapped[str] = _user()  # the client of the session
+    subject: Mapped[str] = mapped_column(String(12))  # who is complained about: user|astrologer
+    source: Mapped[str] = mapped_column(String(8))  # auto|report
+    message_seq: Mapped[int | None] = mapped_column(Integer)
+    categories: Mapped[str] = mapped_column(String(80), default="", info=PERSONAL)
+    text_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
+    status: Mapped[str] = mapped_column(String(10), default="open", index=True)  # open|dismissed|struck
+    created_at: Mapped[datetime] = _when()
+
+
+class AstrologerStrike(Base):
+    __tablename__ = "astrologer_strikes"
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = _user()  # the astrologer's account
+    astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
+    flag_id: Mapped[str] = mapped_column(String(32), unique=True)
+    created_at: Mapped[datetime] = _when()
+
+
+class Block(Base):
+    __tablename__ = "blocks"
+    user_id: Mapped[str] = mapped_column(String(32), primary_key=True)  # who blocked
+    blocked_user_id: Mapped[str] = mapped_column(String(32), primary_key=True, index=True)
+    created_at: Mapped[datetime] = _when()
+
+
+class Dispute(Base):
+    __tablename__ = "disputes"
+    id: Mapped[str] = _id()
+    session_id: Mapped[str] = mapped_column(String(32), unique=True)
+    user_id: Mapped[str] = _user()
+    astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
+    reason_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
+    status: Mapped[str] = mapped_column(String(10), default="open", info=PERSONAL)  # open|refunded|rejected
+    refund_paise: Mapped[int] = _money()
+    resolved_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    created_at: Mapped[datetime] = _when()
+
+
+class Earning(Base):
+    """One per paid session. Outstanding = net - reversed - paid; it is negative after a refund of paid money."""
+
+    __tablename__ = "earnings"
+    id: Mapped[str] = _id()
+    session_id: Mapped[str] = mapped_column(String(32), unique=True)
+    user_id: Mapped[str] = _user()
+    astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
+    gross_paise: Mapped[int] = _money()
+    commission_paise: Mapped[int] = _money()
+    net_paise: Mapped[int] = _money()
+    reversed_paise: Mapped[int] = _money()
+    paid_paise: Mapped[int] = _money()
+    available_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+    created_at: Mapped[datetime] = _when()
+
+
+class Payout(Base):
+    __tablename__ = "payouts"
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = _user()
+    astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
+    amount_paise: Mapped[int] = _money()  # earnings covered
+    tds_paise: Mapped[int] = _money()
+    tcs_paise: Mapped[int] = _money()
+    status: Mapped[str] = mapped_column(String(10), default="pending", index=True, info=PERSONAL)
+    provider_ref: Mapped[str | None] = mapped_column(String(128))
+    ledger_txn_id: Mapped[str] = mapped_column(String(32), default="")
+    created_at: Mapped[datetime] = _when()
+
+
+class PayoutItem(Base):
+    __tablename__ = "payout_items"
+    payout_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    earning_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    amount_paise: Mapped[int] = mapped_column(Integer)
+
+
+APPEND_ONLY["session_events"] = ()
+event.listen(SessionEvent.__table__, "after_create", _install)

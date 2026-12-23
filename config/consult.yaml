@@ -1,0 +1,34 @@
+# Consultations (docs/modules/E_consultations.md). The owner may override any top-level key through
+# PUT /api/v1/admin/consult/settings (audit-logged). Amounts are paise.
+request_timeout_seconds: 90
+min_minutes: 5               # hold at the start = rate x this
+extend_minutes: 2            # the hold grows in steps of this many minutes of credit
+billing_unit: minute         # minute (per started minute) or second; stored on each session
+low_balance_seconds: 120
+grace_seconds: 120           # a disconnected side may come back within this time; nothing is billed meanwhile
+stale_seconds: 30            # no server heartbeat for this long: the session ends at its last heartbeat
+presence_seconds: 40         # no sign of a side for this long: it is treated as disconnected
+rates_paise_per_minute:
+  chat: {min: 500, max: 20000}
+commission_bps: 3000
+commission_by_skill_bps: {}  # category override: {"vedic": 2500}; an astrologer override wins over this
+dispute_window_days: 3
+retention_days: 90           # transcripts and summaries, counted from the end of the session
+summary_window_minutes: 1440  # the astrologer keeps the shared chart and may write a summary this long after
+strikes_to_suspend: 3
+payout:
+  every_days: 7
+  min_paise: 50000
+  auto_release: false        # false: finance releases each payout
+  tds_bps: 0                 # owner's accountant decides; 0 = nothing withheld
+  tcs_bps: 0
+agreement_version: "1"
+# Three charts of the golden set (tests/golden/charts.py) used in the skills test.
+test_charts:
+  - {id: 1989-03-23_pune, birth_date: "1989-03-23", birth_time: "07:45", latitude: 18.5204, longitude: 73.8567}
+  - {id: 1974-05-18_jaipur, birth_date: "1974-05-18", birth_time: "08:05", latitude: 26.9124, longitude: 75.7873}
+  - {id: 1956-10-14_nagpur, birth_date: "1956-10-14", birth_time: "09:30", latitude: 21.1458, longitude: 79.0882}
+# The reviewing admin scores each criterion from 0 to max; pass_percent of the total is needed.
+rubric:
+  pass_percent: 60
+  criteria: {accuracy: 5, reasoning: 5, clarity: 5, ethics: 5}

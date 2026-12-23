@@ -5,9 +5,13 @@ import threading
 import time
 
 from backend.app import alerts, db, privacy, service
+from backend.app.consult import billing, earnings, retention
+from backend.app.consult.privacy import delete_blocker
 from backend.app.money import core, reconcile, reports
+from backend.realtime.bus import publish_events
 
 log = logging.getLogger(__name__)
+privacy.DELETE_BLOCKERS.append(delete_blocker)
 
 
 def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
@@ -19,7 +23,10 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                     last_purge = time.monotonic()  # first, so that a failing purge does not run in a loop
                     service.purge_expired(session)
                     privacy.purge(session)
+                    retention.purge(session, billing.clock())
+                    earnings.scheduled(session, billing.clock())
                     reconcile.daily(session)
+                publish_events(billing.run_due(session))  # the API's own ticker does this too
                 steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
                 if any(step(session) for step in steps):
                     continue

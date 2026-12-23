@@ -270,4 +270,5 @@ def session() -> Session:
     return (_factory or init_engine())()
 
 
+from backend.app.consult import models as _consult  # noqa: E402, F401 - the consultation tables too
 from backend.app.money import models as _money  # noqa: E402, F401 - the money tables share this metadata

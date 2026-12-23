@@ -69,6 +69,9 @@ class Settings(BaseSettings):
     razorpay_webhook_secret: str = ""
     billing_file: str = ""  # empty = config/billing.yaml
     reports_file: str = ""  # empty = config/reports.yaml
+    consult_file: str = ""  # empty = config/consult.yaml
+    consult_tick_seconds: float = 1.0  # billing clock of the API process; 0 = off (the worker still runs it)
+    redis_url: str = ""  # set only when more than one API process serves chat
     quote_minutes: int = 15
     tax_rate_bps: int = 1800  # 18%
     tax_inclusive: bool = True  # catalogue prices already contain the tax
