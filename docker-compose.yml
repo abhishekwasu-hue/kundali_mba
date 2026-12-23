@@ -58,6 +58,73 @@ services:
       test: ["CMD", "nginx", "-t"]
       interval: 60s
 
+  # voice and video (docs/REALTIME.md): docker compose --profile calls up -d
+  livekit:
+    image: livekit/livekit-server:v1.8
+    profiles: ["calls"]
+    restart: unless-stopped
+    # never with an empty key: anyone could then make a token (a stack without the profile is not affected)
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ -z "$$LIVEKIT_API_KEY" ] || [ -z "$$LIVEKIT_API_SECRET" ]; then
+          echo "set LIVEKIT_API_KEY and LIVEKIT_API_SECRET in .env" >&2; exit 1
+        fi
+        exec /livekit-server
+    environment:
+      LIVEKIT_API_KEY: "${LIVEKIT_API_KEY:-}"
+      LIVEKIT_API_SECRET: "${LIVEKIT_API_SECRET:-}"
+      LIVEKIT_CONFIG: |
+        port: 7880
+        rtc:
+          tcp_port: 7881
+          udp_port: 7882
+          use_external_ip: true
+        room:
+          auto_create: false   # only the API opens rooms: an old token cannot reopen a deleted one
+        keys:
+          "${LIVEKIT_API_KEY:-}": "${LIVEKIT_API_SECRET:-}"
+        webhook:
+          api_key: "${LIVEKIT_API_KEY:-}"
+          urls: ["http://api:8000/api/v1/calls/webhook"]
+    ports: ["7881:7881/tcp", "7882:7882/udp"]
+
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    profiles: ["calls"]
+    restart: unless-stopped
+    network_mode: host  # relay ports must be reachable as they are
+    # The relay may send media to LiveKit (this server's public address) and nowhere else: every other address,
+    # private, link-local, loopback and IPv6 included, is denied, and it never opens a TCP connection to a peer.
+    entrypoint:
+      - /bin/sh
+      - -c
+      - |
+        if [ -z "$$TURN_SECRET" ] || [ -z "$$TURN_PEER_IP" ]; then
+          echo "set TURN_SECRET and TURN_PEER_IP in .env" >&2; exit 1
+        fi
+        exec turnserver "$$@" --static-auth-secret="$$TURN_SECRET" --allowed-peer-ip="$$TURN_PEER_IP"
+      - coturn
+    environment:
+      TURN_SECRET: "${TURN_SECRET:-}"
+      TURN_PEER_IP: "${TURN_PEER_IP:-}"
+    command:
+      - --use-auth-secret
+      - --realm=${DOMAIN}
+      - --listening-port=3478
+      - --min-port=49160
+      - --max-port=49400
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --no-tcp-relay
+      - --no-multicast-peers
+      - --denied-peer-ip=0.0.0.0-255.255.255.255
+      - --denied-peer-ip=::-ffff:ffff:ffff:ffff:ffff:ffff:ffff:ffff
+      - --user-quota=12
+      - --total-quota=600
+
   certbot:
     image: certbot/certbot
     profiles: ["tools"]

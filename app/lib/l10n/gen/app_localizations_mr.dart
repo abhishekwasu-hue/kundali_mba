@@ -2029,6 +2029,12 @@ class AppLocalizationsMr extends AppLocalizations {
   String get endedBy_graceExpired => 'जोडणी परत न आल्याने सत्र संपले.';
 
   @override
+  String get endedBy_slotEnded => 'ठरलेली वेळ संपल्याने सत्र संपले.';
+
+  @override
+  String get endedBy_reservedUsed => 'आगाऊ भरलेली रक्कम संपल्याने सत्र संपले.';
+
+  @override
   String get endedBy_noAnswer => 'ज्योतिषांनी उत्तर दिले नाही. पैसे कापले नाहीत.';
 
   @override
@@ -2308,4 +2314,233 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get disputeWindowOpen => 'काही सत्रांची तक्रार नोंदवण्याची मुदत अजून संपलेली नाही.';
+
+  @override
+  String get callsUnavailable => 'कॉल सेवा सध्या उपलब्ध नाही.';
+
+  @override
+  String get notACall => 'हे सत्र कॉलचे नाही.';
+
+  @override
+  String get recordingConsentNeeded => 'कॉलपूर्वी रेकॉर्डिंगला संमती लागेल.';
+
+  @override
+  String get slotTaken => 'ही वेळ आता उपलब्ध नाही.';
+
+  @override
+  String get slotNotOffered => 'ज्योतिषी या वेळी उपलब्ध नाहीत.';
+
+  @override
+  String get payModeNotAllowed => 'हा पेमेंट पर्याय उपलब्ध नाही.';
+
+  @override
+  String get appointmentClosed => 'ही भेट आता बदलता येत नाही.';
+
+  @override
+  String get appointmentNotNow => 'हे फक्त भेटीच्या वेळेच्या आसपास करता येते.';
+
+  @override
+  String get rescheduleNotAllowed => 'या भेटीची वेळ आता बदलता येत नाही.';
+
+  @override
+  String get userNotHere => 'ग्राहक अजून आलेले नाहीत.';
+
+  @override
+  String get appointmentOpen => 'ठरलेली भेट पूर्ण झाल्यावर किंवा रद्द केल्यावर खाते हटवता येईल.';
+
+  @override
+  String get appointmentBooked => 'भेटीची वेळ ठरली आहे.';
+
+  @override
+  String get appointmentReminder => 'तुमची भेट लवकरच आहे.';
+
+  @override
+  String get appointmentCancelled => 'भेट रद्द झाली आहे.';
+
+  @override
+  String get appointmentMoved => 'भेटीची वेळ बदलली आहे.';
+
+  @override
+  String get appointmentNoShow => 'ठरलेली भेट झाली नाही. तपशील पाहा.';
+
+  @override
+  String get typeChat => 'चॅट';
+
+  @override
+  String get typeVoice => 'ऑडिओ कॉल';
+
+  @override
+  String get typeVideo => 'व्हिडिओ कॉल';
+
+  @override
+  String get requestVoice => 'ऑडिओ कॉलची विनंती';
+
+  @override
+  String get requestVideo => 'व्हिडिओ कॉलची विनंती';
+
+  @override
+  String get voiceRateRupees => 'ऑडिओ कॉल दर (रुपये प्रति मिनिट)';
+
+  @override
+  String get videoRateRupees => 'व्हिडिओ कॉल दर (रुपये प्रति मिनिट)';
+
+  @override
+  String get joinCall => 'कॉलमध्ये सामील व्हा';
+
+  @override
+  String get leaveCall => 'कॉलमधून बाहेर पडा';
+
+  @override
+  String get muteMic => 'माइक बंद करा';
+
+  @override
+  String get unmuteMic => 'माइक सुरू करा';
+
+  @override
+  String get cameraOff => 'कॅमेरा बंद करा';
+
+  @override
+  String get cameraOn => 'कॅमेरा सुरू करा';
+
+  @override
+  String get callConnecting => 'कॉल जोडत आहोत...';
+
+  @override
+  String get callJoined => 'तुम्ही कॉलमध्ये आहात.';
+
+  @override
+  String get callBillingNote => 'दोघे कॉलमध्ये असतील तेव्हाच पैसे कापले जातात.';
+
+  @override
+  String get callFailed => 'कॉल जोडता आला नाही. माइक आणि कॅमेऱ्याची परवानगी व इंटरनेट तपासा.';
+
+  @override
+  String get recordingTitle => 'कॉल रेकॉर्डिंग';
+
+  @override
+  String get recordingNotice => 'हा कॉल रेकॉर्ड होऊ शकतो. तुम्हाला मान्य आहे का?';
+
+  @override
+  String get recordingAgree => 'मान्य आहे';
+
+  @override
+  String get bookAppointment => 'भेटीची वेळ ठरवा';
+
+  @override
+  String get myAppointments => 'माझ्या भेटी';
+
+  @override
+  String get calendarTitle => 'माझे वेळापत्रक';
+
+  @override
+  String get noAppointments => 'अजून एकही भेट ठरलेली नाही.';
+
+  @override
+  String get chooseSlot => 'वेळ निवडा';
+
+  @override
+  String get noSlots => 'सध्या मोकळी वेळ नाही.';
+
+  @override
+  String payHold(String amount) {
+    return 'आत्ता $amount राखून ठेवा';
+  }
+
+  @override
+  String payPrepay(String amount) {
+    return 'पूर्ण वेळेचे $amount आगाऊ भरा';
+  }
+
+  @override
+  String termsCancel(String hours, String percent) {
+    return 'भेटीच्या $hours तास आधीपर्यंत रद्द करणे मोफत. त्यानंतर राखलेल्या रकमेचा $percent% कापला जातो.';
+  }
+
+  @override
+  String termsNoShow(String minutes, String percent) {
+    return 'वेळेनंतर $minutes मिनिटांत तुम्ही आला नाहीत तर राखलेल्या रकमेचा $percent% कापला जातो.';
+  }
+
+  @override
+  String get confirmBooking => 'वेळ पक्की करा';
+
+  @override
+  String get reschedule => 'वेळ बदला';
+
+  @override
+  String get cancelAppointment => 'भेट रद्द करा';
+
+  @override
+  String cancelAppointmentAsk(String amount) {
+    return 'ही भेट रद्द करायची? कापली जाणारी रक्कम: $amount';
+  }
+
+  @override
+  String get iAmHere => 'मी आलो/आले आहे';
+
+  @override
+  String get startSession => 'सत्र सुरू करा';
+
+  @override
+  String get openSession => 'सत्र उघडा';
+
+  @override
+  String reservedAmount(String amount) {
+    return 'राखलेली रक्कम: $amount';
+  }
+
+  @override
+  String chargedFee(String amount) {
+    return 'कापलेले शुल्क: $amount';
+  }
+
+  @override
+  String get apptStatus_booked => 'ठरलेली';
+
+  @override
+  String get apptStatus_started => 'सुरू';
+
+  @override
+  String get apptStatus_completed => 'पूर्ण';
+
+  @override
+  String get apptStatus_cancelled => 'रद्द';
+
+  @override
+  String get apptStatus_no_show_user => 'ग्राहक आले नाहीत';
+
+  @override
+  String get apptStatus_no_show_astrologer => 'ज्योतिषी आले नाहीत';
+
+  @override
+  String get apptStatus_missed => 'भेट झाली नाही';
+
+  @override
+  String prepaidEndsAt(String time) {
+    return 'आगाऊ भरलेले सत्र $time वाजता संपेल.';
+  }
+
+  @override
+  String get extendSession => '१० मिनिटे वाढवा';
+
+  @override
+  String extendAsk(String amount) {
+    return 'आणखी १० मिनिटांसाठी वॉलेटमधून $amount पर्यंत कापले जातील. वाढवायचे?';
+  }
+
+  @override
+  String get extendNotAllowed => 'हे सत्र आता वाढवता येत नाही.';
+
+  @override
+  String extendWaiting(String minutes) {
+    return 'ज्योतिषांच्या होकाराची वाट पाहत आहोत ($minutes मिनिटे).';
+  }
+
+  @override
+  String extendRequest(String minutes) {
+    return 'ग्राहकाला आणखी $minutes मिनिटे हवी आहेत.';
+  }
+
+  @override
+  String get extendClash => 'पुढील भेट ठरलेली असल्याने सत्र वाढवता येत नाही.';
 }

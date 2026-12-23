@@ -10,6 +10,8 @@ import '../../widgets/common.dart';
 import '../account.dart';
 import '../money/common.dart';
 import '../pages.dart';
+import 'appointments.dart' show when;
+import 'call.dart';
 import 'common.dart';
 import 'link.dart';
 
@@ -84,6 +86,18 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
       await ref.read(apiProvider).write('/blocks', {'session_id': widget.id});
       await _link.refresh();
     }, done: l.blocked);
+  }
+
+  /// Going past what was prepaid needs the client's own yes.
+  Future<void> _extend(Map<String, dynamic> view, String lang) async {
+    final l = context.l;
+    final ask = l.extendAsk(money((view['rate_paise'] as int) * 10, lang));
+    if (!await confirm(context, l.extendSession, ask, l.extendSession)) return;
+    await run(() async {
+      await ref.read(apiProvider).write('/sessions/${widget.id}/extend', {'minutes': 10});
+      await _link.toppedUp();
+      await _link.refresh();
+    });
   }
 
   void _send() {
@@ -162,10 +176,28 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
     );
   }
 
+  /// A voice or video session has the call above the chat; it can be joined once the astrologer accepted.
+  Widget _talk(Map<String, dynamic> view) {
+    if (view['type'] != 'voice' && view['type'] != 'video') return _chat(view);
+    return LayoutBuilder(
+      builder: (context, box) => Column(
+        children: [
+          ConstrainedBox(
+            constraints: BoxConstraints(maxHeight: box.maxHeight * 0.5),
+            child: SingleChildScrollView(
+              child: CallPanel(sessionId: widget.id, video: view['type'] == 'video'),
+            ),
+          ),
+          Expanded(child: _chat(view)),
+        ],
+      ),
+    );
+  }
+
   Widget _live(Map<String, dynamic> view) {
     if (_link.side == 'user') {
       return Center(
-        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 700), child: _chat(view)),
+        child: ConstrainedBox(constraints: const BoxConstraints(maxWidth: 700), child: _talk(view)),
       );
     }
     final l = context.l;
@@ -176,7 +208,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
       return Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          Expanded(child: _chat(view)),
+          Expanded(child: _talk(view)),
           SizedBox(
             width: 460,
             child: SingleChildScrollView(
@@ -203,7 +235,7 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
               Tab(text: l.notesTab),
             ],
           ),
-          Expanded(child: TabBarView(children: [_chat(view), chart, notes])),
+          Expanded(child: TabBarView(children: [_talk(view), chart, notes])),
         ],
       ),
     );
@@ -265,7 +297,39 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
             ),
           ),
         ),
-        if (user && low != null)
+        if (!user && (view['extension_minutes'] ?? 0) > 0)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 4,
+                children: [
+                  Text(l.extendRequest(digits('${view['extension_minutes']}', lang))),
+                  FilledButton(onPressed: busy ? null : () => _act('extend/accept'), child: Text(l.acceptRequest)),
+                  OutlinedButton(onPressed: busy ? null : () => _act('extend/decline'), child: Text(l.declineRequest)),
+                ],
+              ),
+            ),
+          ),
+        if (user && (view['extension_minutes'] ?? 0) > 0)
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.hourglass_top),
+              title: Text(l.extendWaiting(digits('${view['extension_minutes']}', lang))),
+            ),
+          )
+        else if (user && view['ends_by'] != null)
+          Card(
+            child: ListTile(
+              leading: Icon(Icons.schedule, color: low == null ? null : attention),
+              title: Text(l.prepaidEndsAt(when(view['ends_by'], lang))),
+              trailing: FilledButton(onPressed: busy ? null : () => _extend(view, lang), child: Text(l.extendSession)),
+            ),
+          )
+        else if (user && low != null)
           Semantics(
             liveRegion: true,
             child: Card(

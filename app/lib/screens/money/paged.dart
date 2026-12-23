@@ -6,9 +6,16 @@ import '../../widgets/common.dart';
 
 /// A newest-first `items` / `next_cursor` list of the account, a page at a time.
 class PagedList extends ConsumerStatefulWidget {
-  const PagedList({super.key, required this.path, required this.empty, required this.itemBuilder});
+  const PagedList({
+    super.key,
+    required this.path,
+    required this.empty,
+    required this.itemBuilder,
+    this.query = const {},
+  });
 
   final String path, empty;
+  final Map<String, String> query;
   final Widget Function(BuildContext, Map<String, dynamic>) itemBuilder;
 
   @override
@@ -33,7 +40,7 @@ class _PagedListState extends ConsumerState<PagedList> with Busy {
   Future<void> _more() => run(() async {
     final reply = await ref
         .read(apiProvider)
-        .read(widget.path, query: _cursor == null ? null : {'cursor': _cursor!}, auth: true);
+        .read(widget.path, query: {...widget.query, 'cursor': ?_cursor}, auth: true);
     if (!mounted) return;
     setState(() {
       _items.addAll((reply['items'] as List).cast<Map<String, dynamic>>());

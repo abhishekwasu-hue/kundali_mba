@@ -7,11 +7,12 @@ from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
 from sqlalchemy import func, select
 
-from backend.app.consult import billing, chat, earnings
+from backend.app.consult import appointments, billing, chat, earnings
 from backend.app.consult.common import iso
 from backend.app.consult.config import PREFIX, consult
 from backend.app.consult.models import (
     OPEN_STATES,
+    Appointment,
     Astrologer,
     AstrologerStrike,
     ConsultSession,
@@ -104,6 +105,25 @@ class Limits(BaseModel):
 class Rates(BaseModel):
     model_config = ConfigDict(extra="forbid")
     chat: Limits
+    voice: Limits | None = None
+    video: Limits | None = None
+
+
+class AppointmentRules(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    slot_minutes: int = Field(ge=5, le=240)
+    horizon_days: int = Field(ge=1, le=90)
+    min_lead_minutes: int = Field(ge=0, le=10_080)
+    payment_modes: list[Literal["hold", "prepay"]] = Field(min_length=1)
+    early_join_minutes: int = Field(ge=0, le=120)
+    no_show_minutes: int = Field(ge=1, le=120)
+    reminder_minutes: list[Annotated[int, Field(ge=1, le=10_080)]] = Field(max_length=5)
+    free_cancel_hours: int = Field(ge=0, le=720)
+    late_cancel_fee_bps: int = Field(ge=0, le=10_000)
+    user_no_show_fee_bps: int = Field(ge=0, le=10_000)
+    astrologer_no_show_strike: bool
+    reschedule_min_hours: int = Field(ge=0, le=720)
+    max_reschedules: int = Field(ge=0, le=20)
 
 
 Share = Annotated[int, Field(ge=0, le=9000)]
@@ -114,14 +134,16 @@ SETTINGS = {
     "commission_by_skill_bps": TypeAdapter(dict[str, Share]), "dispute_window_days": whole(1, 30),
     "retention_days": whole(1, 3650), "rates_paise_per_minute": TypeAdapter(Rates),
     "payout": TypeAdapter(Payouts), "strikes_to_suspend": whole(1, 20),
+    "appointments": TypeAdapter(AppointmentRules), "recording": TypeAdapter(bool),
 }  # fmt: skip
 
 
 class SettingsIn(BaseModel):
     key: Literal["billing_unit", "min_minutes", "extend_minutes", "request_timeout_seconds", "grace_seconds",
                  "low_balance_seconds", "commission_bps", "commission_by_skill_bps", "dispute_window_days",
-                 "retention_days", "rates_paise_per_minute", "payout", "strikes_to_suspend"]  # fmt: skip
-    value: int | str | dict
+                 "retention_days", "rates_paise_per_minute", "payout", "strikes_to_suspend", "appointments",
+                 "recording"]  # fmt: skip
+    value: bool | int | str | dict
 
 
 class SettlementIn(BaseModel):
@@ -144,6 +166,7 @@ def suspend(db, a: Astrologer) -> None:
                                                ConsultSession.state.in_(OPEN_STATES))  # fmt: skip
     for session_id in db.scalars(open_ids).all():
         billing.end(db, billing.locked(db, session_id), "suspended", billing.clock())
+    appointments.cancel_between(db, billing.clock(), "", Appointment.astrologer_id == a.id)
 
 
 @router.get("/astrologers")
@@ -338,6 +361,10 @@ def transcript(dispute_id: str, db: DB, staff: Support):
     s = db.get(ConsultSession, row.session_id)
     money_billing.audit(db, staff.id, "transcript_read", row.id)
     db.commit()
+    if s is None:  # a fee on an appointment: there was no session to read
+        a = db.get(Appointment, row.session_id)
+        return {"session_id": a.id, "billed_seconds": 0, "cost_paise": a.fee_paise, "items": [],
+                "appointment": appointments.view(db, a, "user")}  # fmt: skip
     return {"session_id": s.id, "billed_seconds": s.billed_seconds, "cost_paise": s.cost_paise,
             "items": chat.history(db, s.id, 0, 5000)}  # fmt: skip
 
@@ -351,8 +378,12 @@ def resolve(dispute_id: str, db: DB, staff: Support, body: ResolveIn, key: Key =
     def work() -> dict:
         row = _dispute(db, dispute_id)
         s = billing.locked(db, row.session_id)
+        a = None if s else appointments.locked(db, row.session_id)
         row = db.get(Dispute, dispute_id, with_for_update=True, populate_existing=True)
-        earnings.resolve_dispute(db, s, row, body.refund_paise, staff.id, billing.clock())
+        if s:
+            earnings.resolve_dispute(db, s, row, body.refund_paise, staff.id, billing.clock())
+        else:
+            earnings.resolve_fee_dispute(db, a, row, body.refund_paise, staff.id, billing.clock())
         money_billing.audit(db, staff.id, "dispute_note", row.id, after={"note": body.note})
         return {"status": row.status, "refund_paise": row.refund_paise}
 
@@ -414,7 +445,7 @@ def put_settings(db: DB, staff: Owner, body: SettingsIn):
     except ValidationError as error:
         raise HTTPException(422, "badSetting") from error
     if isinstance(value, BaseModel):
-        value = value.model_dump()
+        value = value.model_dump(exclude_none=True)
     money_billing.set_setting(db, staff.id, PREFIX + body.key, value)
     db.commit()
     return {body.key: consult(db)[body.key]}

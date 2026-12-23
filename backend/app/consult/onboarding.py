@@ -75,7 +75,11 @@ class ProfileIn(BaseModel):
 
 
 class RatesIn(BaseModel):
-    chat: int = Field(gt=0, le=10_000_000)  # paise per minute
+    """Paise per minute for each kind offered; a kind left out keeps its rate."""
+
+    chat: int | None = Field(None, gt=0, le=10_000_000)
+    voice: int | None = Field(None, gt=0, le=10_000_000)
+    video: int | None = Field(None, gt=0, le=10_000_000)
 
 
 class OnlineIn(BaseModel):
@@ -222,14 +226,16 @@ def profile(db: DB, me: Me, body: ProfileIn):
 @router.put("/rates", dependencies=[write_limit])
 def rates(db: DB, me: Me, body: RatesIn):
     a = my_astrologer(db, adult(me), lock=True)
-    limits = consult(db)["rates_paise_per_minute"]["chat"]
-    if not limits["min"] <= body.chat <= limits["max"]:
-        raise HTTPException(422, "rateOutOfRange")
-    row = db.get(AstrologerRate, (a.id, "chat"))
-    if row is None:
-        db.add(AstrologerRate(astrologer_id=a.id, type="chat", paise_per_minute=body.chat))
-    else:
-        row.paise_per_minute = body.chat
+    all_limits = consult(db)["rates_paise_per_minute"]
+    for kind, paise in body.model_dump(exclude_none=True).items():
+        limits = all_limits.get(kind) or all_limits["chat"]  # an older override names chat only
+        if not limits["min"] <= paise <= limits["max"]:
+            raise HTTPException(422, "rateOutOfRange")
+        row = db.get(AstrologerRate, (a.id, kind))
+        if row is None:
+            db.add(AstrologerRate(astrologer_id=a.id, type=kind, paise_per_minute=paise))
+        else:
+            row.paise_per_minute = paise
     db.commit()
     return {"chat": body.chat}
 

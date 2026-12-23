@@ -87,7 +87,7 @@ class _DeskState extends ConsumerState<_Desk> with Busy {
     final s = _status;
     if (s == null) return ApplicationForm(send: _send);
     final state = '${s['status']}';
-    final open = ref.watch(flagProvider('consult_chat'));
+    final open = consultOpen(ref);
     final agreed = s['agreement_version'] == s['agreement_needed'];
     final lang = ref.watch(settingsProvider).lang;
     return Column(
@@ -140,7 +140,7 @@ class _DeskState extends ConsumerState<_Desk> with Busy {
             ),
             const IncomingList(),
           ],
-          RateForm(send: _send, paise: (s['rates'] as Map)['chat'] as int?),
+          RateForm(send: _send, rates: (s['rates'] as Map).cast<String, dynamic>()),
           ProfileForm(send: _send, status: s),
           HoursForm(send: _send, id: '${s['id']}'),
         ],
@@ -148,6 +148,7 @@ class _DeskState extends ConsumerState<_Desk> with Busy {
           child: Column(
             children: [
               for (final (icon, title, path) in [
+                (Icons.event_outlined, l.calendarTitle, '/astrologer/calendar'),
                 (Icons.currency_rupee, l.earningsTitle, '/astrologer/earnings'),
                 (Icons.history, l.consultHistory, '/consult/history'),
               ])
@@ -382,22 +383,37 @@ class _PayoutSetupState extends ConsumerState<PayoutSetup> {
 }
 
 class RateForm extends ConsumerStatefulWidget {
-  const RateForm({super.key, required this.send, required this.paise});
+  const RateForm({super.key, required this.send, required this.rates});
 
   final Send send;
-  final int? paise;
+  final Map<String, dynamic> rates;
 
   @override
   ConsumerState<RateForm> createState() => _RateFormState();
 }
 
 class _RateFormState extends ConsumerState<RateForm> {
-  late final _rate = TextEditingController(text: widget.paise == null ? '' : '${widget.paise! / 100}');
+  late final _fields = {
+    for (final type in consultTypes.keys)
+      type: TextEditingController(text: widget.rates[type] == null ? '' : '${(widget.rates[type] as int) / 100}'),
+  };
 
   @override
   void dispose() {
-    _rate.dispose();
+    for (final field in _fields.values) {
+      field.dispose();
+    }
     super.dispose();
+  }
+
+  void _save() {
+    final body = <String, int>{};
+    for (final entry in _fields.entries) {
+      final rupees = double.tryParse(entry.value.text.trim());
+      if (rupees != null && rupees > 0) body[entry.key] = (rupees * 100).round();
+    }
+    if (body.isEmpty) return;
+    widget.send(() => ref.read(apiProvider).put('/astrologer/rates', body));
   }
 
   @override
@@ -408,20 +424,22 @@ class _RateFormState extends ConsumerState<RateForm> {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextField(
-            controller: _rate,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: _label(l.rateRupees),
-          ),
-          const SizedBox(height: 12),
-          FilledButton(
-            onPressed: () {
-              final rupees = double.tryParse(_rate.text.trim());
-              if (rupees == null || rupees <= 0) return;
-              widget.send(() => ref.read(apiProvider).put('/astrologer/rates', {'chat': (rupees * 100).round()}));
-            },
-            child: Text(l.save),
-          ),
+          for (final entry in _fields.entries)
+            if (entry.key == 'chat' || ref.watch(flagProvider(consultTypes[entry.key]!)))
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: TextField(
+                  controller: entry.value,
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  decoration: _label(switch (entry.key) {
+                    'voice' => l.voiceRateRupees,
+                    'video' => l.videoRateRupees,
+                    _ => l.rateRupees,
+                  }),
+                ),
+              ),
+          const SizedBox(height: 4),
+          FilledButton(onPressed: _save, child: Text(l.save)),
         ],
       ),
     );

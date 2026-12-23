@@ -18,10 +18,11 @@ from backend.app.consult.models import (
 )
 from backend.app.consult.onboarding import rates_of, untag
 from backend.app.deps import DB, Me
-from backend.app.flags import feature
+from backend.app.flags import any_feature
 from backend.app.security import decrypt
 
-router = APIRouter(prefix="/api/v1", tags=["E"], dependencies=[feature("consult_chat")])
+router = APIRouter(prefix="/api/v1", tags=["E"], dependencies=[
+    any_feature("consult_chat", "consult_voice", "consult_video", "appointments")])  # fmt: skip
 
 
 def rating(a: Astrologer) -> float | None:

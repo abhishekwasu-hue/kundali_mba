@@ -879,6 +879,8 @@
  "endedBy_astrologerEnded": "ज्योतिषांनी सत्र संपवले.",
  "endedBy_balanceExhausted": "शिल्लक संपल्याने सत्र संपले.",
  "endedBy_graceExpired": "जोडणी परत न आल्याने सत्र संपले.",
+ "endedBy_slotEnded": "ठरलेली वेळ संपल्याने सत्र संपले.",
+ "endedBy_reservedUsed": "आगाऊ भरलेली रक्कम संपल्याने सत्र संपले.",
  "endedBy_noAnswer": "ज्योतिषांनी उत्तर दिले नाही. पैसे कापले नाहीत.",
  "endedBy_cancelled": "विनंती रद्द झाली.",
  "endedBy_declined": "विनंती स्वीकारली नाही. पैसे कापले नाहीत.",
@@ -1006,5 +1008,157 @@
   }
  },
  "noConsults": "अजून एकही सल्ला सत्र नाही.",
- "disputeWindowOpen": "काही सत्रांची तक्रार नोंदवण्याची मुदत अजून संपलेली नाही."
+ "disputeWindowOpen": "काही सत्रांची तक्रार नोंदवण्याची मुदत अजून संपलेली नाही.",
+ "callsUnavailable": "कॉल सेवा सध्या उपलब्ध नाही.",
+ "notACall": "हे सत्र कॉलचे नाही.",
+ "recordingConsentNeeded": "कॉलपूर्वी रेकॉर्डिंगला संमती लागेल.",
+ "slotTaken": "ही वेळ आता उपलब्ध नाही.",
+ "slotNotOffered": "ज्योतिषी या वेळी उपलब्ध नाहीत.",
+ "payModeNotAllowed": "हा पेमेंट पर्याय उपलब्ध नाही.",
+ "appointmentClosed": "ही भेट आता बदलता येत नाही.",
+ "appointmentNotNow": "हे फक्त भेटीच्या वेळेच्या आसपास करता येते.",
+ "rescheduleNotAllowed": "या भेटीची वेळ आता बदलता येत नाही.",
+ "userNotHere": "ग्राहक अजून आलेले नाहीत.",
+ "appointmentOpen": "ठरलेली भेट पूर्ण झाल्यावर किंवा रद्द केल्यावर खाते हटवता येईल.",
+ "appointmentBooked": "भेटीची वेळ ठरली आहे.",
+ "appointmentReminder": "तुमची भेट लवकरच आहे.",
+ "appointmentCancelled": "भेट रद्द झाली आहे.",
+ "appointmentMoved": "भेटीची वेळ बदलली आहे.",
+ "appointmentNoShow": "ठरलेली भेट झाली नाही. तपशील पाहा.",
+ "typeChat": "चॅट",
+ "typeVoice": "ऑडिओ कॉल",
+ "typeVideo": "व्हिडिओ कॉल",
+ "requestVoice": "ऑडिओ कॉलची विनंती",
+ "requestVideo": "व्हिडिओ कॉलची विनंती",
+ "voiceRateRupees": "ऑडिओ कॉल दर (रुपये प्रति मिनिट)",
+ "videoRateRupees": "व्हिडिओ कॉल दर (रुपये प्रति मिनिट)",
+ "joinCall": "कॉलमध्ये सामील व्हा",
+ "leaveCall": "कॉलमधून बाहेर पडा",
+ "muteMic": "माइक बंद करा",
+ "unmuteMic": "माइक सुरू करा",
+ "cameraOff": "कॅमेरा बंद करा",
+ "cameraOn": "कॅमेरा सुरू करा",
+ "callConnecting": "कॉल जोडत आहोत...",
+ "callJoined": "तुम्ही कॉलमध्ये आहात.",
+ "callBillingNote": "दोघे कॉलमध्ये असतील तेव्हाच पैसे कापले जातात.",
+ "callFailed": "कॉल जोडता आला नाही. माइक आणि कॅमेऱ्याची परवानगी व इंटरनेट तपासा.",
+ "recordingTitle": "कॉल रेकॉर्डिंग",
+ "recordingNotice": "हा कॉल रेकॉर्ड होऊ शकतो. तुम्हाला मान्य आहे का?",
+ "recordingAgree": "मान्य आहे",
+ "bookAppointment": "भेटीची वेळ ठरवा",
+ "myAppointments": "माझ्या भेटी",
+ "calendarTitle": "माझे वेळापत्रक",
+ "noAppointments": "अजून एकही भेट ठरलेली नाही.",
+ "chooseSlot": "वेळ निवडा",
+ "noSlots": "सध्या मोकळी वेळ नाही.",
+ "payHold": "आत्ता {amount} राखून ठेवा",
+ "@payHold": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "payPrepay": "पूर्ण वेळेचे {amount} आगाऊ भरा",
+ "@payPrepay": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "termsCancel": "भेटीच्या {hours} तास आधीपर्यंत रद्द करणे मोफत. त्यानंतर राखलेल्या रकमेचा {percent}% कापला जातो.",
+ "@termsCancel": {
+  "placeholders": {
+   "hours": {
+    "type": "String"
+   },
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "termsNoShow": "वेळेनंतर {minutes} मिनिटांत तुम्ही आला नाहीत तर राखलेल्या रकमेचा {percent}% कापला जातो.",
+ "@termsNoShow": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   },
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "confirmBooking": "वेळ पक्की करा",
+ "reschedule": "वेळ बदला",
+ "cancelAppointment": "भेट रद्द करा",
+ "cancelAppointmentAsk": "ही भेट रद्द करायची? कापली जाणारी रक्कम: {amount}",
+ "@cancelAppointmentAsk": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "iAmHere": "मी आलो/आले आहे",
+ "startSession": "सत्र सुरू करा",
+ "openSession": "सत्र उघडा",
+ "reservedAmount": "राखलेली रक्कम: {amount}",
+ "@reservedAmount": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "chargedFee": "कापलेले शुल्क: {amount}",
+ "@chargedFee": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "apptStatus_booked": "ठरलेली",
+ "apptStatus_started": "सुरू",
+ "apptStatus_completed": "पूर्ण",
+ "apptStatus_cancelled": "रद्द",
+ "apptStatus_no_show_user": "ग्राहक आले नाहीत",
+ "apptStatus_no_show_astrologer": "ज्योतिषी आले नाहीत",
+ "apptStatus_missed": "भेट झाली नाही",
+ "prepaidEndsAt": "आगाऊ भरलेले सत्र {time} वाजता संपेल.",
+ "@prepaidEndsAt": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "extendSession": "१० मिनिटे वाढवा",
+ "extendAsk": "आणखी १० मिनिटांसाठी वॉलेटमधून {amount} पर्यंत कापले जातील. वाढवायचे?",
+ "@extendAsk": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "extendNotAllowed": "हे सत्र आता वाढवता येत नाही.",
+ "extendWaiting": "ज्योतिषांच्या होकाराची वाट पाहत आहोत ({minutes} मिनिटे).",
+ "@extendWaiting": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "extendRequest": "ग्राहकाला आणखी {minutes} मिनिटे हवी आहेत.",
+ "@extendRequest": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "extendClash": "पुढील भेट ठरलेली असल्याने सत्र वाढवता येत नाही."
 }

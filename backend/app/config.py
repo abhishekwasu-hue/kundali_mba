@@ -78,6 +78,15 @@ class Settings(BaseSettings):
     ws_per_side: int = 3
     consult_tick_seconds: float = 1.0  # billing clock of the API process; 0 = off (the worker still runs it)
     redis_url: str = ""  # set only when more than one API process serves chat
+    # voice and video (docs/REALTIME.md). "livekit", or "fake" (tests and development only); empty = no calls
+    call_provider: str = ""
+    livekit_url: str = ""  # what the apps connect to (wss://...)
+    livekit_api_url: str = ""  # the room service, from the API (http://livekit:7880)
+    livekit_api_key: str = ""
+    livekit_api_secret: str = ""
+    turn_host: str = ""  # coturn's public name; empty = no TURN server is offered
+    turn_secret: str = ""  # coturn static-auth-secret
+    turn_ttl_seconds: int = 600
     quote_minutes: int = 15
     tax_rate_bps: int = 1800  # 18%
     tax_inclusive: bool = True  # catalogue prices already contain the tax

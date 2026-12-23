@@ -39,6 +39,31 @@ server {
         proxy_send_timeout 3600s;
     }
 
+    # LiveKit signalling: only the client's rtc path. The server's admin API (/twirp) is never proxied.
+    # Resolved per request, so nginx starts without the `calls` profile too.
+    location ~ ^/livekit/rtc(/v1)?(/validate)?$ {
+        limit_req zone=api burst=30 nodelay;
+        limit_conn sockets 50;
+        resolver 127.0.0.11 valid=30s;
+        set $livekit http://livekit:7880;
+        rewrite ^/livekit/(.*)$ /$1 break;
+        proxy_pass $livekit;
+        proxy_http_version 1.1;
+        proxy_set_header Upgrade $http_upgrade;
+        proxy_set_header Connection "upgrade";
+        proxy_set_header Host $host;
+        proxy_read_timeout 3600s;
+        # the access token is in the query string: keep it out of both logs (nginx has no "error_log off")
+        access_log off;
+        error_log /dev/null crit;
+    }
+
+    location /livekit/ {
+        access_log off;
+        error_log /dev/null crit;
+        return 404;
+    }
+
     location /api/ {
         limit_req zone=api burst=30 nodelay;
         proxy_pass http://api:8000;

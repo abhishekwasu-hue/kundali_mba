@@ -33,6 +33,11 @@ SIDES = ("user", "astrologer")
 FINISHED = ("ended", "disputed", "resolved", "declined", "expired")
 
 
+WAITED = timedelta(minutes=2)
+# called as hook(db, session, by, at) when a session that was accepted ends, in the same transaction
+ON_END: list = []
+
+
 def clock() -> datetime:
     return now()
 
@@ -101,6 +106,8 @@ def billable_until(s: ConsultSession, cfg: dict, at: datetime) -> datetime:
         until = min(until, seen)
     if _server_away(s, cfg, at):
         until = min(until, s.heartbeat_at)
+    if s.end_by:
+        until = min(until, s.end_by)
     return until
 
 
@@ -112,10 +119,11 @@ def balance(db: Session, user_id: str) -> int:
 # -- request, accept, decline ---------------------------------------------------------------------------------
 
 
-def request(db: Session, s: ConsultSession, at: datetime) -> ConsultSession:
-    """A new row in `requested`. Nothing is held yet, but the person must be able to pay the minimum."""
+def request(db: Session, s: ConsultSession, at: datetime, hold: int | None = None) -> ConsultSession:
+    """A new row in `requested`. Nothing is held yet, but the person must be able to pay the minimum (`hold`: the
+    amount an appointment already reserved, which stands even if the minimum was raised since)."""
     cfg = consult(db)
-    if balance(db, s.user_id) < s.rate_paise * cfg["min_minutes"]:
+    if balance(db, s.user_id) < (hold or s.rate_paise * cfg["min_minutes"]):
         raise HTTPException(409, "walletBalanceLow")
     s.state, s.created_at, s.billing_unit = "requested", at, cfg["billing_unit"]
     db.add(s)
@@ -124,14 +132,14 @@ def request(db: Session, s: ConsultSession, at: datetime) -> ConsultSession:
     return s
 
 
-def accept(db: Session, s: ConsultSession, at: datetime) -> ConsultSession:
+def accept(db: Session, s: ConsultSession, at: datetime, hold: int | None = None) -> ConsultSession:
     """Hold the minimum and start as soon as both sides are connected. Repeating it changes nothing."""
     if s.state in ("accepted", "active", "paused"):
         return s
     cfg = consult(db)
     if s.state != "requested" or at - s.created_at > timedelta(seconds=cfg["request_timeout_seconds"]):
         raise HTTPException(409, "sessionNotRequested")
-    hold = s.rate_paise * cfg["min_minutes"]
+    hold = hold or s.rate_paise * cfg["min_minutes"]
     try:
         ledger.spend(db, s.user_id, hold, "realtime_session", s.platform, txn_id=s.id, other="session_hold",
                      kind="hold")  # fmt: skip
@@ -166,8 +174,19 @@ def _expire(db: Session, s: ConsultSession, reason: str, at: datetime) -> None:
 def _start_if_both(db: Session, s: ConsultSession, at: datetime) -> None:
     if s.state not in ("accepted", "paused") or not (s.user_present and s.astrologer_present):
         return
+    if s.end_by and at >= s.end_by:  # the booked time is over: the clock ends the session, it does not start
+        return
     s.active_since, s.paused_at, s.started_at = at, None, s.started_at or at
     _move(db, s, "active", at)
+
+
+def _note_waiting(db: Session, s: ConsultSession, at: datetime) -> None:
+    """An appointment's client who stayed `WAITED` without the astrologer was there, whatever happens later."""
+    if s.wait_until is None or s.astrologer_present or at - s.user_since < WAITED:
+        return
+    query = select(SessionEvent.id).where(SessionEvent.session_id == s.id, SessionEvent.kind == "client_waited")
+    if db.scalar(query.limit(1)) is None:
+        _record(db, s, "client_waited", at)
 
 
 def _pause(db: Session, s: ConsultSession, until: datetime) -> None:
@@ -197,10 +216,12 @@ def _silence(db: Session, s: ConsultSession, cfg: dict, at: datetime) -> None:
         end(db, s, "graceExpired", until)
 
 
-def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datetime) -> ConsultSession:
-    """A side connected, sent anything (every frame and message counts) or disconnected."""
+def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datetime,
+             media: bool = False) -> ConsultSession:  # fmt: skip
+    """A side connected, sent anything (every frame and message counts) or disconnected. In a voice or video session
+    only the call provider says so (`media`, calls.py): the app's socket is not a sign of being on the call."""
     assert side in SIDES  # noqa: S101
-    if s.state not in OPEN_STATES:
+    if s.state not in OPEN_STATES or (s.type != "chat") != media:
         return s
     cfg = consult(db)
     if present:
@@ -211,8 +232,12 @@ def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datet
                 _silence(db, s, cfg, at)
                 if s.state not in OPEN_STATES:
                     return s
+        if side == "user" and not s.user_present:
+            s.user_since = at
         setattr(s, f"{side}_present", True)
         setattr(s, f"{side}_seen_at", at)
+        if side == "user":
+            _note_waiting(db, s, at)
         _start_if_both(db, s, at)
     else:
         # a connection closed after a silence is that silence: counted before the side is marked absent
@@ -235,12 +260,16 @@ def _extend(db: Session, s: ConsultSession, needed_ms: int) -> int:
     """Grow the hold from the balance until it pays for `needed_ms`, as far as the balance goes. Returns the time
     the hold now pays for."""
     covered = cover_ms(s.rate_paise, s.billing_unit, s.hold_paise)
+    if s.cap_paise:
+        needed_ms = min(needed_ms, cover_ms(s.rate_paise, s.billing_unit, s.cap_paise))
     if covered >= needed_ms:
         return covered
     ledger.lock_wallet(db, s.user_id)
     step = s.rate_paise * consult(db)["extend_minutes"]
     while covered < needed_ms:
         part = min(balance(db, s.user_id), step)
+        if s.cap_paise:
+            part = min(part, s.cap_paise - s.hold_paise)
         longer = cover_ms(s.rate_paise, s.billing_unit, s.hold_paise + part)
         if longer <= covered:
             break
@@ -252,14 +281,14 @@ def _extend(db: Session, s: ConsultSession, needed_ms: int) -> int:
     return covered
 
 
-def _release(db: Session, s: ConsultSession, amount: int) -> None:
-    """Unused credit goes back to the lots it came from, last held first."""
+def release(db: Session, user_id: str, txn_id: str, amount: int) -> None:
+    """Unused credit held under `txn_id` goes back to the lots it came from, last held first."""
     query = select(LedgerEntry).where(
-        LedgerEntry.txn_id == s.id, LedgerEntry.kind == "hold", LedgerEntry.account_id != "session_hold")
+        LedgerEntry.txn_id == txn_id, LedgerEntry.kind == "hold", LedgerEntry.account_id != "session_hold")
     for entry in db.scalars(query.order_by(LedgerEntry.id.desc())).all():
         part = min(amount, -entry.amount_paise)
         if part:
-            earnings.credit_lot(db, s.user_id, entry.ref, part, "session_hold", "release", s.id)
+            earnings.credit_lot(db, user_id, entry.ref, part, "session_hold", "release", txn_id)
             amount -= part
 
 
@@ -271,6 +300,8 @@ def end(db: Session, s: ConsultSession, reason: str, at: datetime, by: str | Non
     if s.state == "requested":
         _expire(db, s, reason, at)
         return s
+    if s.end_by:
+        at = min(at, s.end_by)
     elapsed = s.active_ms
     if s.state == "active":
         cfg = consult(db)
@@ -285,7 +316,7 @@ def end(db: Session, s: ConsultSession, reason: str, at: datetime, by: str | Non
     s.active_ms, s.active_since, s.paused_at = elapsed, None, None
     s.billed_seconds, s.cost_paise = cost_of(s.rate_paise, s.billing_unit, elapsed)
     ledger.lock_wallet(db, s.user_id)
-    _release(db, s, s.hold_paise - s.cost_paise)
+    release(db, s.user_id, s.id, s.hold_paise - s.cost_paise)
     s.ended_at, s.end_reason = at, reason
     _move(db, s, "ended", at)
     earnings.settle(db, s)
@@ -297,6 +328,8 @@ def end(db: Session, s: ConsultSession, reason: str, at: datetime, by: str | Non
     notify(db, astrologer.user_id, "consultations", "sessionEnded", {"session_id": s.id})
     emit(db, s.id, {"type": "ended", "reason": reason, "billed_seconds": s.billed_seconds,
                     "cost_paise": s.cost_paise})  # fmt: skip
+    for hook in ON_END:
+        hook(db, s, by, at)
     return s
 
 
@@ -310,18 +343,25 @@ def _stale_side(s: ConsultSession, cfg: dict, at: datetime) -> datetime | None:
     return min((t for t in seen if t < limit), default=None)
 
 
+def _awaited(s: ConsultSession, at: datetime) -> bool:
+    """An appointment nobody has talked in yet is kept open until its no-show time."""
+    return s.wait_until is not None and at < s.wait_until
+
+
 def due(s: ConsultSession, cfg: dict, at: datetime) -> bool:
     """Whether the clock has anything to do for this session; reading only."""
     if s.state == "requested":
         return at - s.created_at > timedelta(seconds=cfg["request_timeout_seconds"])
-    if _server_away(s, cfg, at) or _stale_side(s, cfg, at):
+    if _server_away(s, cfg, at) or _stale_side(s, cfg, at) or (s.end_by and at >= s.end_by):
         return True
     grace = timedelta(seconds=cfg["grace_seconds"])
     if s.state == "accepted":
-        return at - s.accepted_at > grace
+        return at - s.accepted_at > grace and not _awaited(s, at)
     if s.state == "paused":
         return at - s.paused_at > grace
     left = cover_ms(s.rate_paise, s.billing_unit, s.hold_paise) - elapsed_ms(s, at)
+    if s.end_by:
+        left = min(left, int((s.end_by - at) / timedelta(milliseconds=1)))
     return left < cfg["low_balance_seconds"] * 1000
 
 
@@ -339,19 +379,25 @@ def tick(db: Session, s: ConsultSession, at: datetime) -> ConsultSession:
         _silence(db, s, cfg, at)
         if s.state not in OPEN_STATES:
             return s
+    if s.end_by and at >= s.end_by:
+        return end(db, s, "slotEnded", s.end_by)
     grace = timedelta(seconds=cfg["grace_seconds"])
     if s.state in ("accepted", "paused"):
-        if at - (s.paused_at or s.accepted_at) > grace:
+        if at - (s.paused_at or s.accepted_at) > grace and not (s.state == "accepted" and _awaited(s, at)):
             return end(db, s, "graceExpired", at)
     else:
         used = elapsed_ms(s, at)
         wanted = used + cfg["low_balance_seconds"] * 1000
         covered = _extend(db, s, wanted)
+        reserved = bool(s.cap_paise) and covered >= cover_ms(s.rate_paise, s.billing_unit, s.cap_paise)
         if used >= covered:
-            return end(db, s, "balanceExhausted", at)
-        low = covered < wanted
+            return end(db, s, "reservedUsed" if reserved else "balanceExhausted", at)
+        left = covered - used
+        if s.end_by and (slot := int((s.end_by - at) / timedelta(milliseconds=1))) < left:
+            left, reserved = slot, True
+        low = left < cfg["low_balance_seconds"] * 1000
         if low and not s.low_warned:
-            emit(db, s.id, {"type": "low_balance", "seconds_left": (covered - used) // 1000})
+            emit(db, s.id, {"type": "low_balance", "seconds_left": left // 1000, "reserved": reserved})
         s.low_warned = low
     db.flush()
     return s

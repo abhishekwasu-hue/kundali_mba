@@ -66,6 +66,41 @@ Code: `backend/app/consult/`, `backend/realtime/`; settings `config/consult.yaml
 - Onboarding, profile, earnings, history, end, dispute and report routes ignore the `consult_chat` flag.
 - Not built: images in chat, photo upload (a `https` link is stored), free first consultation and offer badges.
 
+## As built (M5, calls and appointments)
+
+Code: `consult/calls.py`, `consult/providers.py`, `consult/appointments.py`; migration 0006; `docs/REALTIME.md`.
+
+- Endpoints: `POST /sessions {type: chat|voice|video}`, `POST /sessions/{id}/rtc-token {recording_consent?}`,
+  `POST /calls/webhook` (LiveKit, signed), `PUT /astrologer/rates {chat?, voice?, video?}`,
+  `GET /appointments/slots?astrologer_id&type`, `POST /appointments` (Idempotency-Key),
+  `GET /appointments?as=user|astrologer`, `GET /appointments/{id}`,
+  `POST /appointments/{id}/reschedule|cancel|join|start|dispute {reason}`,
+  `POST /sessions/{id}/extend {minutes: 5-60}` (client), `POST /sessions/{id}/extend/accept|decline`
+  (astrologer).
+- Calls use the chat state machine and money unchanged. Presence comes only from the provider (webhooks, and the
+  room's participant list every `call_poll_seconds`); the app's socket and messages do not count. Finished sessions
+  have their room deleted. Rooms are created only by the API.
+- A booking reserves money in `session_hold` under the appointment id (`hold` = rate x `min_minutes`, `prepay` =
+  rate x slot). Two partial unique indexes (astrologer, start) and (user, start) stop double booking.
+- The astrologer starts an appointment only after the client pressed "I am here"; the reserved money moves into the
+  session's hold in one transaction.
+- Rules are the `appointments` setting; fees default to 0. Late fee, no-show fee, free-cancel hours and no-show
+  minutes are copied to the appointment at booking.
+- No-show: the client pays only if the astrologer was there and the client not. A start that failed is noted: a
+  provider outage or a busy astrologer never costs the client; a client busy in another session at the no-show time
+  did not come. An astrologer who cancels after the start time is a no-show.
+- A started session with nothing billed is settled by who is there when it ends (at the latest the no-show time, to
+  which it is kept open), not by one sighting. A client who waited 2 minutes without the astrologer was there.
+  A client who ends it pays the late fee if due, or the no-show fee if the start time passed with the astrologer
+  there and the client never.
+- No fee when the client was there and the astrologer not, or a provider outage was recorded, block paths included.
+  Otherwise a block at or after the start costs at least the late fee. Suspension and the platform refund in full.
+- A fee can be disputed (same window and admin endpoints as sessions); an open dispute holds that earning back.
+- A prepaid appointment stops at the slot end and the reserved amount. To go further the client asks (`extend`) and
+  the astrologer accepts (`extend/accept|decline`); it is refused or shortened at either side's next booking, and the
+  appointment's end moves with it.
+- Not built: masked PSTN (stub that refuses), call recording (only the consent step exists), images in calls.
+
 After the independent review:
 - Every frame and message is a sign of life; send `ping` at least every 15 s. `end`, disconnect and the clock bill to
   one instant: now, the last heartbeat if the server was away, or a silent side's last sign. A session

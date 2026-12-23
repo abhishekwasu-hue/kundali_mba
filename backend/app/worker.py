@@ -5,13 +5,41 @@ import threading
 import time
 
 from backend.app import alerts, db, privacy, service
-from backend.app.consult import billing, earnings, retention
+from backend.app.config import get_settings
+from backend.app.consult import appointments, billing, calls, earnings, retention
 from backend.app.consult.privacy import delete_blocker
 from backend.app.money import core, reconcile, reports
 from backend.realtime.bus import publish_events
 
 log = logging.getLogger(__name__)
 privacy.DELETE_BLOCKERS.append(delete_blocker)
+
+
+def _step(session, job, default=None):
+    """One part of a round: its failure is logged and undone, and the other parts still run."""
+    try:
+        return job(session)
+    except Exception as error:
+        session.rollback()
+        billing.take_events(session)
+        log.error("worker step %s failed: %s", getattr(job, "__name__", "?"), type(error).__name__)
+        return default
+
+
+def _bill(session) -> None:
+    publish_events(billing.run_due(session))  # the API's own ticker does this too
+
+
+def _rooms(session) -> None:
+    # the API's ticker asks the provider; this process does it only when that ticker is switched off
+    if get_settings().consult_tick_seconds <= 0:
+        publish_events(calls.sync(session))
+
+
+def _purge(session) -> None:
+    for job in (service.purge_expired, privacy.purge, lambda s: retention.purge(s, billing.clock()),
+                lambda s: earnings.scheduled(s, billing.clock()), reconcile.daily):  # fmt: skip
+        _step(session, job)
 
 
 def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
@@ -21,14 +49,11 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
             with db.session() as session:
                 if time.monotonic() - last_purge > 3600:
                     last_purge = time.monotonic()  # first, so that a failing purge does not run in a loop
-                    service.purge_expired(session)
-                    privacy.purge(session)
-                    retention.purge(session, billing.clock())
-                    earnings.scheduled(session, billing.clock())
-                    reconcile.daily(session)
-                publish_events(billing.run_due(session))  # the API's own ticker does this too
+                    _step(session, _purge)
+                for job in (_rooms, _bill, appointments.run_due):
+                    _step(session, job)
                 steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
-                if any(step(session) for step in steps):
+                if any(_step(session, step) for step in steps):
                     continue
         except Exception:
             log.exception("worker loop error")

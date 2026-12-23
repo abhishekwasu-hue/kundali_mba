@@ -47,3 +47,13 @@ def feature(name: str):
             raise HTTPException(404, "featureOff")
 
     return Depends(check)
+
+
+def any_feature(*names: str):
+    """Route dependency: at least one of these modules is on."""
+
+    def check(db: Session = Depends(database)) -> None:  # noqa: B008
+        if not any(enabled(db, name) for name in names):
+            raise HTTPException(404, "featureOff")
+
+    return Depends(check)

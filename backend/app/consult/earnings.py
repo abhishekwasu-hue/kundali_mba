@@ -12,6 +12,7 @@ from backend.app.config import get_settings
 from backend.app.consult.config import consult
 from backend.app.consult.models import (
     OPEN_STATES,
+    Appointment,
     Astrologer,
     ConsultSession,
     Dispute,
@@ -54,17 +55,19 @@ def commission_bps(db: Session, astrologer: Astrologer) -> int:
 
 def settle(db: Session, s: ConsultSession) -> None:
     """Held money of an ended session becomes the platform's commission and the astrologer's earning."""
-    if not s.cost_paise:
-        return
-    astrologer = db.get(Astrologer, s.astrologer_id)
-    commission = (s.cost_paise * commission_bps(db, astrologer) + 5000) // 10000
-    net = s.cost_paise - commission
-    _post(db, [("session_hold", -s.cost_paise), ("astro_payable", net), ("revenue", commission)],
-          "session_settle", s.id)  # fmt: skip
+    if s.cost_paise:
+        earn(db, db.get(Astrologer, s.astrologer_id), s.id, s.cost_paise, s.ended_at)
+
+
+def earn(db: Session, astrologer: Astrologer, ref: str, gross: int, at: datetime) -> None:
+    """`gross` held under `ref` (a session, or an appointment with a fee) is split and recorded."""
+    commission = (gross * commission_bps(db, astrologer) + 5000) // 10000
+    net = gross - commission
+    _post(db, [("session_hold", -gross), ("astro_payable", net), ("revenue", commission)], "session_settle", ref)
     window = timedelta(days=consult(db)["dispute_window_days"])
-    db.add(Earning(id=new_id(), session_id=s.id, user_id=astrologer.user_id, astrologer_id=astrologer.id,
-                   gross_paise=s.cost_paise, commission_paise=commission, net_paise=net,
-                   available_at=s.ended_at + window, created_at=s.ended_at))  # fmt: skip
+    db.add(Earning(id=new_id(), session_id=ref, user_id=astrologer.user_id, astrologer_id=astrologer.id,
+                   gross_paise=gross, commission_paise=commission, net_paise=net, available_at=at + window,
+                   created_at=at))  # fmt: skip
     db.flush()
 
 
@@ -87,42 +90,77 @@ def open_dispute(db: Session, s: ConsultSession, reason: str, at: datetime) -> D
     return row
 
 
-def _taken_by_lot(db: Session, s: ConsultSession) -> list[tuple[str, int]]:
-    """What the session finally took from each lot, last used lot first."""
-    query = select(LedgerEntry).where(LedgerEntry.txn_id == s.id, LedgerEntry.account_id != "session_hold")
+def open_fee_dispute(db: Session, row: Appointment, reason: str, at: datetime) -> Dispute:
+    """The same for a late-cancel or no-show fee; the dispute carries the appointment's id. `row` is locked."""
+    found = db.scalar(select(Dispute).where(Dispute.session_id == row.id))
+    if found:
+        return found
+    window = timedelta(days=consult(db)["dispute_window_days"])
+    if not row.fee_paise or at - row.fee_at > window:
+        raise HTTPException(409, "disputeNotAllowed")
+    dispute = Dispute(id=new_id(), session_id=row.id, user_id=row.user_id, astrologer_id=row.astrologer_id,
+                      reason_enc=encrypt(reason), status="open", created_at=at)  # fmt: skip
+    db.add(dispute)
+    db.flush()
+    return dispute
+
+
+def _taken_by_lot(db: Session, ref: str) -> list[tuple[str, int]]:
+    """What the session or appointment finally took from each lot, last used lot first."""
+    query = select(LedgerEntry).where(LedgerEntry.txn_id == ref, LedgerEntry.account_id != "session_hold")
     taken: dict[str, int] = {}
     for entry in db.scalars(query.order_by(LedgerEntry.id)):
         taken[entry.ref] = taken.get(entry.ref, 0) - entry.amount_paise
     return [(lot, amount) for lot, amount in reversed(taken.items()) if amount > 0]
 
 
-def resolve_dispute(db: Session, s: ConsultSession, dispute: Dispute, refund: int, actor_id: str, at: datetime) -> None:
-    """Full, part or no refund to the wallet; the astrologer's share of it is reversed. `s` is locked."""
+def _refund(db: Session, ref: str, client_id: str, refund: int, dispute_id: str) -> None:
+    """Part of what was earned under `ref` goes back to the client's lots; the astrologer's share is reversed."""
+    earning = db.scalars(select(Earning).where(Earning.session_id == ref).with_for_update()
+                         .execution_options(populate_existing=True)).one()  # fmt: skip
+    share = (refund * earning.net_paise + earning.gross_paise // 2) // earning.gross_paise
+    _post(db, [("astro_payable", -share), ("revenue", share - refund), ("session_hold", refund)],
+          "session_refund", ref, dispute_id)  # fmt: skip
+    ledger.lock_wallet(db, client_id)
+    left = refund
+    for lot_id, amount in _taken_by_lot(db, ref):
+        if part := min(left, amount):
+            credit_lot(db, client_id, lot_id, part, "session_hold", "session_refund", dispute_id)
+            left -= part
+    earning.reversed_paise += share
+
+
+def _decide(db: Session, dispute: Dispute, refund: int, charged: int, actor_id: str, client_id: str,
+            astrologer_id: str, at: datetime) -> None:  # fmt: skip
     if dispute.status != "open":
         raise HTTPException(409, "disputeResolved")
-    if not 0 <= refund <= s.cost_paise:
+    if not 0 <= refund <= charged:
         raise HTTPException(409, "refundTooLarge")
-    if actor_id in (s.user_id, db.get(Astrologer, s.astrologer_id).user_id):
+    if actor_id in (client_id, db.get(Astrologer, astrologer_id).user_id):
         raise HTTPException(403, "notYourself")
     if refund:
-        earning = db.scalars(select(Earning).where(Earning.session_id == s.id).with_for_update()
-                             .execution_options(populate_existing=True)).one()  # fmt: skip
-        share = (refund * earning.net_paise + earning.gross_paise // 2) // earning.gross_paise
-        _post(db, [("astro_payable", -share), ("revenue", share - refund), ("session_hold", refund)],
-              "session_refund", s.id, dispute.id)  # fmt: skip
-        ledger.lock_wallet(db, s.user_id)
-        left = refund
-        for lot_id, amount in _taken_by_lot(db, s):
-            if part := min(left, amount):
-                credit_lot(db, s.user_id, lot_id, part, "session_hold", "session_refund", dispute.id)
-                left -= part
-        earning.reversed_paise += share
-        s.refunded_paise = refund
+        _refund(db, dispute.session_id, client_id, refund, dispute.id)
     dispute.status, dispute.refund_paise, dispute.resolved_at = "refunded" if refund else "rejected", refund, at
+    money_billing.audit(db, actor_id, "dispute", dispute.id, after={"session": dispute.session_id}, amount=refund)
+
+
+def resolve_dispute(db: Session, s: ConsultSession, dispute: Dispute, refund: int, actor_id: str, at: datetime) -> None:
+    """Full, part or no refund to the wallet; the astrologer's share of it is reversed. `s` is locked."""
+    _decide(db, dispute, refund, s.cost_paise, actor_id, s.user_id, s.astrologer_id, at)
+    s.refunded_paise = refund
     s.state = "resolved"
-    money_billing.audit(db, actor_id, "dispute", dispute.id, after={"session": s.id}, amount=refund)
     if db.get(User, s.user_id):
         notify(db, s.user_id, "consultations", "disputeResolved", {"session_id": s.id})
+    db.flush()
+
+
+def resolve_fee_dispute(db: Session, row: Appointment, dispute: Dispute, refund: int, actor_id: str,
+                        at: datetime) -> None:  # fmt: skip
+    """The same for an appointment fee. `row` is locked."""
+    _decide(db, dispute, refund, row.fee_paise, actor_id, row.user_id, row.astrologer_id, at)
+    row.refunded_paise = refund
+    # an open dispute keeps the account from being deleted, so the person is there
+    notify(db, row.user_id, "consultations", "disputeResolved", {"appointment_id": row.id})
     db.flush()
 
 
@@ -170,7 +208,7 @@ def create_payouts(db: Session, at: datetime) -> list[Payout]:
     query = select(Astrologer.id).where(Astrologer.status == "approved", Astrologer.kyc_status == "verified")
     for astrologer_id in db.scalars(query.order_by(Astrologer.id)).all():
         astrologer = db.get(Astrologer, astrologer_id, with_for_update=True, populate_existing=True)
-        disputed = select(ConsultSession.id).where(ConsultSession.state == "disputed")
+        disputed = select(Dispute.session_id).where(Dispute.status == "open")
         rows = _owed(db, astrologer.id, Earning.session_id.not_in(disputed),
                      or_(Earning.available_at <= at, Earning.net_paise - Earning.reversed_paise < Earning.paid_paise))
         total = sum(outstanding(e) for e in rows)
@@ -187,6 +225,9 @@ def settle_final(db: Session, astrologer: Astrologer, action: str, at: datetime)
                                                   ConsultSession.state.in_((*OPEN_STATES, "disputed")))  # fmt: skip
     if state := db.scalar(open_now.limit(1)):
         raise HTTPException(409, "disputeOpen" if state == "disputed" else "sessionOpen")
+    open_dispute_ = select(Dispute.id).where(Dispute.astrologer_id == astrologer.id, Dispute.status == "open")
+    if db.scalar(open_dispute_.limit(1)):
+        raise HTTPException(409, "disputeOpen")
     rows = _owed(db, astrologer.id)
     if sum(outstanding(e) for e in rows) <= 0:
         raise HTTPException(409, "nothingToSettle")
@@ -350,6 +391,12 @@ def problems(db: Session, current: datetime | None = None):
             gross = db.scalar(select(Earning.gross_paise).where(Earning.session_id == s.id))
             if gross != s.cost_paise:
                 yield "sessionEarningMismatch", s.id
+    for row in db.scalars(select(Appointment).execution_options(populate_existing=True)).all():
+        if held.pop(row.id, 0) != row.held_paise or (row.held_paise and row.status != "booked"):
+            yield "sessionHoldMismatch", row.id
+        earned = select(Earning.gross_paise).where(Earning.session_id == row.id)
+        if row.fee_paise and db.scalar(earned) != row.fee_paise:
+            yield "sessionEarningMismatch", row.id
     for session_id, amount in held.items():
         if amount:
             yield "sessionHoldMismatch", session_id

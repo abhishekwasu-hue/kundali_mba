@@ -8,11 +8,12 @@ from pydantic import BaseModel, Field
 from sqlalchemy import or_, select, update
 from sqlalchemy.exc import IntegrityError
 
-from backend.app.consult import billing, chat, earnings
+from backend.app.consult import appointments, billing, calls, chat, earnings
 from backend.app.consult.common import Id, adult, blocked_between, iso, my_astrologer, participant
 from backend.app.consult.config import consult
 from backend.app.consult.models import (
     OPEN_STATES,
+    Appointment,
     Astrologer,
     AstrologerNote,
     AstrologerRate,
@@ -26,7 +27,6 @@ from backend.app.consult.models import (
 from backend.app.consult.onboarding import clean_public_text
 from backend.app.db import Profile
 from backend.app.deps import DB, Me, write_limit
-from backend.app.flags import feature
 from backend.app.free import engine_call, heavy, today_ist
 from backend.app.money import core
 from backend.app.money.routes import Key, Platform
@@ -39,12 +39,12 @@ from backend.narrator.schema import Lang
 from backend.realtime.bus import publish_events
 
 router = APIRouter(prefix="/api/v1", tags=["E"])
-selling = [feature("consult_chat"), write_limit]
+selling = [write_limit]  # the switch of the session's type is checked inside
 
 
 class SessionIn(BaseModel):
     astrologer_id: Id
-    type: Literal["chat"] = "chat"
+    type: Literal["chat", "voice", "video"] = "chat"
     platform: Platform
     profile_id: Id | None = None
     share_consent: bool = False
@@ -100,6 +100,7 @@ def view(db, s: ConsultSession, side: str) -> dict:
         "id": s.id, "astrologer_id": s.astrologer_id, "astrologer_name": a.display_name, "as": side, "type": s.type,
         "state": s.state, "rate_paise": s.rate_paise, "billing_unit": s.billing_unit, "hold_paise": s.hold_paise,
         "billed_seconds": seconds, "cost_paise": paise, "refunded_paise": s.refunded_paise,
+        "ends_by": iso(s.end_by), "extension_minutes": s.ext_minutes if s.state in OPEN_STATES else 0,
         "shared_profile": bool(consent and consent.withdrawn_at is None), "end_reason": s.end_reason or None,
         "created_at": iso(s.created_at), "started_at": iso(s.started_at), "ended_at": iso(s.ended_at),
         "summary": decrypt(summary.text_enc) if summary else None,
@@ -111,6 +112,7 @@ def view(db, s: ConsultSession, side: str) -> dict:
 @router.post("/sessions", status_code=201, dependencies=selling)
 def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
     adult(me)
+    calls.require_type(db, body.type)
 
     def work() -> dict:
         a = db.get(Astrologer, body.astrologer_id)
@@ -171,6 +173,7 @@ def accept(session_id: str, db: DB, me: Me):
     a = db.get(Astrologer, s.astrologer_id)
     if a.status != "approved" or a.kyc_status != "verified":
         raise HTTPException(409, "notApproved")
+    calls.require_type(db, s.type)
     billing.accept(db, s, billing.clock())
     done(db)
     return view(db, s, side)
@@ -368,6 +371,9 @@ def block(db: DB, me: Me, body: BlockIn):
         raise HTTPException(409, "notYourself")
     if db.get(Block, (me.id, other)) is None:
         db.add(Block(user_id=me.id, blocked_user_id=other))
+    theirs = select(Astrologer.id).where(Astrologer.user_id.in_((me.id, other)))
+    appointments.cancel_between(db, billing.clock(), me.id, Appointment.user_id.in_((me.id, other)),
+                                Appointment.astrologer_id.in_(theirs))  # fmt: skip
     between = select(ConsultSession.id).join(Astrologer, Astrologer.id == ConsultSession.astrologer_id).where(
         or_((ConsultSession.user_id == me.id) & (Astrologer.user_id == other),
             (ConsultSession.user_id == other) & (Astrologer.user_id == me.id)))  # fmt: skip

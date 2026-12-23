@@ -2031,6 +2031,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endedBy_graceExpired => 'Ended because the connection did not return.';
 
   @override
+  String get endedBy_slotEnded => 'Ended at the end of the booked time.';
+
+  @override
+  String get endedBy_reservedUsed => 'Ended because the prepaid amount was used up.';
+
+  @override
   String get endedBy_noAnswer => 'No answer. Nothing was charged.';
 
   @override
@@ -2310,4 +2316,233 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disputeWindowOpen => 'Some sessions can still be disputed. Try again after that period ends.';
+
+  @override
+  String get callsUnavailable => 'Calls are not available right now.';
+
+  @override
+  String get notACall => 'This session is not a call.';
+
+  @override
+  String get recordingConsentNeeded => 'Agree to recording before joining the call.';
+
+  @override
+  String get slotTaken => 'That time has already been taken.';
+
+  @override
+  String get slotNotOffered => 'The astrologer does not offer that time.';
+
+  @override
+  String get payModeNotAllowed => 'That way of paying is not offered.';
+
+  @override
+  String get appointmentClosed => 'This appointment can no longer be changed.';
+
+  @override
+  String get appointmentNotNow => 'This is only possible around the appointment time.';
+
+  @override
+  String get rescheduleNotAllowed => 'This appointment cannot be moved any more.';
+
+  @override
+  String get userNotHere => 'The client has not arrived yet.';
+
+  @override
+  String get appointmentOpen => 'Cancel or finish your appointment before deleting the account.';
+
+  @override
+  String get appointmentBooked => 'An appointment has been booked.';
+
+  @override
+  String get appointmentReminder => 'Your appointment is coming up.';
+
+  @override
+  String get appointmentCancelled => 'An appointment was cancelled.';
+
+  @override
+  String get appointmentMoved => 'An appointment was moved to a new time.';
+
+  @override
+  String get appointmentNoShow => 'A booked appointment did not take place. See the details.';
+
+  @override
+  String get typeChat => 'Chat';
+
+  @override
+  String get typeVoice => 'Voice call';
+
+  @override
+  String get typeVideo => 'Video call';
+
+  @override
+  String get requestVoice => 'Ask for a voice call';
+
+  @override
+  String get requestVideo => 'Ask for a video call';
+
+  @override
+  String get voiceRateRupees => 'Voice call rate (rupees per minute)';
+
+  @override
+  String get videoRateRupees => 'Video call rate (rupees per minute)';
+
+  @override
+  String get joinCall => 'Join the call';
+
+  @override
+  String get leaveCall => 'Leave the call';
+
+  @override
+  String get muteMic => 'Mute';
+
+  @override
+  String get unmuteMic => 'Unmute';
+
+  @override
+  String get cameraOff => 'Camera off';
+
+  @override
+  String get cameraOn => 'Camera on';
+
+  @override
+  String get callConnecting => 'Connecting the call...';
+
+  @override
+  String get callJoined => 'You are on the call.';
+
+  @override
+  String get callBillingNote => 'You are charged only while both of you are on the call.';
+
+  @override
+  String get callFailed => 'The call could not connect. Check the microphone and camera permission and your internet.';
+
+  @override
+  String get recordingTitle => 'Call recording';
+
+  @override
+  String get recordingNotice => 'This call may be recorded. Do you agree?';
+
+  @override
+  String get recordingAgree => 'I agree';
+
+  @override
+  String get bookAppointment => 'Book an appointment';
+
+  @override
+  String get myAppointments => 'My appointments';
+
+  @override
+  String get calendarTitle => 'My calendar';
+
+  @override
+  String get noAppointments => 'No appointments yet.';
+
+  @override
+  String get chooseSlot => 'Choose a time';
+
+  @override
+  String get noSlots => 'No free times right now.';
+
+  @override
+  String payHold(String amount) {
+    return 'Hold $amount now';
+  }
+
+  @override
+  String payPrepay(String amount) {
+    return 'Prepay the whole slot: $amount';
+  }
+
+  @override
+  String termsCancel(String hours, String percent) {
+    return 'Free cancellation until $hours hours before. After that $percent% of the reserved amount is charged.';
+  }
+
+  @override
+  String termsNoShow(String minutes, String percent) {
+    return 'If you do not arrive within $minutes minutes of the time, $percent% of the reserved amount is charged.';
+  }
+
+  @override
+  String get confirmBooking => 'Confirm booking';
+
+  @override
+  String get reschedule => 'Change time';
+
+  @override
+  String get cancelAppointment => 'Cancel appointment';
+
+  @override
+  String cancelAppointmentAsk(String amount) {
+    return 'Cancel this appointment? Charge: $amount';
+  }
+
+  @override
+  String get iAmHere => 'I am here';
+
+  @override
+  String get startSession => 'Start the session';
+
+  @override
+  String get openSession => 'Open the session';
+
+  @override
+  String reservedAmount(String amount) {
+    return 'Reserved: $amount';
+  }
+
+  @override
+  String chargedFee(String amount) {
+    return 'Fee charged: $amount';
+  }
+
+  @override
+  String get apptStatus_booked => 'Booked';
+
+  @override
+  String get apptStatus_started => 'Started';
+
+  @override
+  String get apptStatus_completed => 'Completed';
+
+  @override
+  String get apptStatus_cancelled => 'Cancelled';
+
+  @override
+  String get apptStatus_no_show_user => 'Client did not come';
+
+  @override
+  String get apptStatus_no_show_astrologer => 'Astrologer did not come';
+
+  @override
+  String get apptStatus_missed => 'Missed';
+
+  @override
+  String prepaidEndsAt(String time) {
+    return 'This prepaid session ends at $time.';
+  }
+
+  @override
+  String get extendSession => 'Add 10 minutes';
+
+  @override
+  String extendAsk(String amount) {
+    return 'Up to $amount will be taken from your wallet for 10 more minutes. Continue?';
+  }
+
+  @override
+  String get extendNotAllowed => 'This session can no longer be extended.';
+
+  @override
+  String extendWaiting(String minutes) {
+    return 'Waiting for the astrologer to agree ($minutes minutes).';
+  }
+
+  @override
+  String extendRequest(String minutes) {
+    return 'The client asks for $minutes more minutes.';
+  }
+
+  @override
+  String get extendClash => 'The session cannot be extended: the next appointment is due.';
 }

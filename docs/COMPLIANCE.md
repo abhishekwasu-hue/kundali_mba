@@ -15,5 +15,7 @@ Nothing here is legal advice; items marked (owner) need the owner's lawyer or ac
 | Magic remedies law: no cure, prevention or treatment claims | content check on items, profiles, banners, notices | planned | M6, M8 |
 | GST from settings; TDS/TCS settings (owner); GSTIN on invoices | invoices | planned | invoices built M3; TDS/TCS M4 |
 | Seller identity, prices with tax before payment, refund policy, grievance contact | E, J | planned | M4, M6 |
+| Calls not recorded; consent on screen before any recording (both sides) | `consult.yaml` `recording`, `calls.py` | `backend/tests/test_calls.py` | built M5; no recorder |
+| Price, reserved amount and cancellation / no-show terms shown before booking | `appointments.py` slots, booking screen | `backend/tests/test_appointments.py`, `app/test/calls_test.dart` | built M5 |
 | 18+ confirmation for paid features | `users.age_confirmed_at` | `backend/tests/test_money.py`, `test_consult.py` | built M3, M4 |
 | No fear wording, no guarantees, no medical/legal/financial instructions | `backend/narrator/validator.py`; `content/moderation/` | `backend/tests/test_consult.py` | reports built; chat flags M4 (lists need native-speaker review, owner) |
