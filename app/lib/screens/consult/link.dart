@@ -232,6 +232,8 @@ class ChatLink extends ChangeNotifier {
         });
       case 'tick':
         _cost(frame);
+      case 'extension':
+        unawaited(refresh());
       case 'low_balance':
         lowSeconds = frame['seconds_left'] as int?;
       case 'ended':

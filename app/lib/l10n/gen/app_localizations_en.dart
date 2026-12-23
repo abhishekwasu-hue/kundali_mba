@@ -2532,4 +2532,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get extendNotAllowed => 'This session can no longer be extended.';
+
+  @override
+  String extendWaiting(String minutes) {
+    return 'Waiting for the astrologer to agree ($minutes minutes).';
+  }
+
+  @override
+  String extendRequest(String minutes) {
+    return 'The client asks for $minutes more minutes.';
+  }
+
+  @override
+  String get extendClash => 'The session cannot be extended: the next appointment is due.';
 }

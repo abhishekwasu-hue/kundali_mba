@@ -40,6 +40,7 @@ class CallServer extends Server {
   bool recording = false, consented = false;
   String type = 'video', status = 'booked';
   bool prepaid = false;
+  int asked = 0;
   String? dispute;
 
   Map<String, dynamic> get appointment => {
@@ -67,12 +68,23 @@ class CallServer extends Server {
     final call = '${r.method} ${r.url.path.replaceFirst('/api/v1', '')}';
     switch (call) {
       case 'GET /sessions/s1':
-        return Server.json({...session, 'type': type, if (prepaid) 'ends_by': '2026-12-25T11:00:00Z'});
+        return Server.json({
+          ...session,
+          'type': type,
+          'extension_minutes': asked,
+          if (prepaid) 'ends_by': '2026-12-25T11:00:00Z',
+        });
+      case 'POST /sessions/s1/extend/accept':
+      case 'POST /sessions/s1/extend/decline':
+        calls.add(call);
+        asked = 0;
+        return Server.json({'session_id': 's1'});
       case 'POST /sessions/s1/extend':
       case 'POST /appointments/ap1/dispute':
         calls.add(call);
         bodies[call] = Server.decode(r.body);
         if (call.endsWith('dispute')) dispute = 'open';
+        if (call.endsWith('extend')) asked = 10;
         return Server.json({'id': 'd1', 'status': 'open'}, 200);
       case 'POST /sessions/s1/rtc-token':
         calls.add(call);
@@ -212,7 +224,23 @@ void main() {
     expect(server.calls, isNot(contains('POST /sessions/s1/extend')));
     await tap(tester, find.widgetWithText(FilledButton, 'Add 10 minutes').last);
     expect(server.bodies['POST /sessions/s1/extend'], {'minutes': 10});
+    expect(find.textContaining('Waiting for the astrologer to agree (10'), findsOneWidget);
     await close(tester);
+  });
+
+  testWidgets('the astrologer accepts or declines more time', (tester) async {
+    for (final (button, answer) in [('Accept', 'accept'), ('Decline', 'decline')]) {
+      final server = CallServer()
+        ..side = 'astrologer'
+        ..prepaid = true
+        ..asked = 10;
+      await open(tester, server, '/consult/session/s1');
+      expect(find.text('The client asks for 10 more minutes.'), findsOneWidget);
+      await tap(tester, find.textContaining(button).first);
+      expect(server.calls, contains('POST /sessions/s1/extend/$answer'));
+      expect(find.text('The client asks for 10 more minutes.'), findsNothing);
+      await close(tester);
+    }
   });
 
   testWidgets('a charged appointment fee can be disputed once', (tester) async {
@@ -247,7 +275,11 @@ void main() {
         await close(tester);
       }
       for (final side in ['user', 'astrologer']) {
-        await open(tester, CallServer()..side = side, '/consult/session/s1', width: width, lang: lang);
+        final server = CallServer()
+          ..side = side
+          ..prepaid = true
+          ..asked = 10;
+        await open(tester, server, '/consult/session/s1', width: width, lang: lang);
         await close(tester);
       }
       for (final status in ['no_show_user', 'started']) {

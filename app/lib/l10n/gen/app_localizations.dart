@@ -4937,6 +4937,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This session can no longer be extended.'**
   String get extendNotAllowed;
+
+  /// No description provided for @extendWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the astrologer to agree ({minutes} minutes).'**
+  String extendWaiting(String minutes);
+
+  /// No description provided for @extendRequest.
+  ///
+  /// In en, this message translates to:
+  /// **'The client asks for {minutes} more minutes.'**
+  String extendRequest(String minutes);
+
+  /// No description provided for @extendClash.
+  ///
+  /// In en, this message translates to:
+  /// **'The session cannot be extended: the next appointment is due.'**
+  String get extendClash;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

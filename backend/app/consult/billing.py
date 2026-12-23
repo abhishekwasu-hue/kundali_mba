@@ -33,6 +33,7 @@ SIDES = ("user", "astrologer")
 FINISHED = ("ended", "disputed", "resolved", "declined", "expired")
 
 
+WAITED = timedelta(minutes=2)
 # called as hook(db, session, by, at) when a session that was accepted ends, in the same transaction
 ON_END: list = []
 
@@ -179,6 +180,15 @@ def _start_if_both(db: Session, s: ConsultSession, at: datetime) -> None:
     _move(db, s, "active", at)
 
 
+def _note_waiting(db: Session, s: ConsultSession, at: datetime) -> None:
+    """An appointment's client who stayed `WAITED` without the astrologer was there, whatever happens later."""
+    if s.wait_until is None or s.astrologer_present or at - s.user_since < WAITED:
+        return
+    query = select(SessionEvent.id).where(SessionEvent.session_id == s.id, SessionEvent.kind == "client_waited")
+    if db.scalar(query.limit(1)) is None:
+        _record(db, s, "client_waited", at)
+
+
 def _pause(db: Session, s: ConsultSession, until: datetime) -> None:
     used = elapsed_ms(s, until)
     s.active_ms = min(used, _extend(db, s, used))
@@ -222,8 +232,12 @@ def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datet
                 _silence(db, s, cfg, at)
                 if s.state not in OPEN_STATES:
                     return s
+        if side == "user" and not s.user_present:
+            s.user_since = at
         setattr(s, f"{side}_present", True)
         setattr(s, f"{side}_seen_at", at)
+        if side == "user":
+            _note_waiting(db, s, at)
         _start_if_both(db, s, at)
     else:
         # a connection closed after a silence is that silence: counted before the side is marked absent

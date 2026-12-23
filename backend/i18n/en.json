@@ -806,5 +806,8 @@
  "prepaidEndsAt": "This prepaid session ends at {time}.",
  "extendSession": "Add 10 minutes",
  "extendAsk": "Up to {amount} will be taken from your wallet for 10 more minutes. Continue?",
- "extendNotAllowed": "This session can no longer be extended."
+ "extendNotAllowed": "This session can no longer be extended.",
+ "extendWaiting": "Waiting for the astrologer to agree ({minutes} minutes).",
+ "extendRequest": "The client asks for {minutes} more minutes.",
+ "extendClash": "The session cannot be extended: the next appointment is due."
 }

@@ -4323,8 +4323,8 @@
   },
   "/api/v1/sessions/{session_id}/extend": {
    "post": {
-    "description": "The client agrees to go on past what a prepaid appointment paid for, by this many minutes.",
-    "operationId": "extend_api_v1_sessions__session_id__extend_post",
+    "description": "The client agrees to pay for up to this many more minutes; nothing changes until the astrologer accepts.",
+    "operationId": "post_extend_api_v1_sessions__session_id__extend_post",
     "parameters": [
      {
       "in": "path",
@@ -4392,7 +4392,86 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Extend",
+    "summary": "Post Extend",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/extend/{answer}": {
+   "post": {
+    "operationId": "post_extend_answer_api_v1_sessions__session_id__extend__answer__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "answer",
+      "required": true,
+      "schema": {
+       "enum": [
+        "accept",
+        "decline"
+       ],
+       "title": "Answer",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Post Extend Answer",
     "tags": [
      "E"
     ]

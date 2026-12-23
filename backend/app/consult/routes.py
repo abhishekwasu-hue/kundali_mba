@@ -22,7 +22,6 @@ from backend.app.consult.models import (
     Dispute,
     Review,
     SessionConsent,
-    SessionEvent,
     SessionSummary,
 )
 from backend.app.consult.onboarding import clean_public_text
@@ -101,7 +100,7 @@ def view(db, s: ConsultSession, side: str) -> dict:
         "id": s.id, "astrologer_id": s.astrologer_id, "astrologer_name": a.display_name, "as": side, "type": s.type,
         "state": s.state, "rate_paise": s.rate_paise, "billing_unit": s.billing_unit, "hold_paise": s.hold_paise,
         "billed_seconds": seconds, "cost_paise": paise, "refunded_paise": s.refunded_paise,
-        "ends_by": iso(s.end_by),
+        "ends_by": iso(s.end_by), "extension_minutes": s.ext_minutes if s.state in OPEN_STATES else 0,
         "shared_profile": bool(consent and consent.withdrawn_at is None), "end_reason": s.end_reason or None,
         "created_at": iso(s.created_at), "started_at": iso(s.started_at), "ended_at": iso(s.ended_at),
         "summary": decrypt(summary.text_enc) if summary else None,
@@ -195,36 +194,6 @@ def end(session_id: str, db: DB, me: Me):
     billing.end(db, s, reason, billing.clock(), by=side)
     done(db)
     return view(db, s, side)
-
-
-class ExtendIn(BaseModel):
-    minutes: int = Field(ge=5, le=60)
-
-
-@router.post("/sessions/{session_id}/extend", dependencies=[write_limit])
-def extend(session_id: str, db: DB, me: Me, body: ExtendIn, key: Key = None):
-    """The client agrees to go on past what a prepaid appointment paid for, by this many minutes."""
-    _, side = participant(db, session_id, adult(me))
-    if side != "user":
-        raise HTTPException(403, "forbidden")
-
-    def work() -> dict:
-        s = billing.locked(db, session_id)
-        at = billing.clock()
-        if s.state not in ("accepted", "active", "paused") or not s.end_by or at >= s.end_by:
-            raise HTTPException(409, "extendNotAllowed")
-        more = s.rate_paise * body.minutes
-        if billing.balance(db, me.id) < more:
-            raise HTTPException(409, "walletBalanceLow")
-        s.cap_paise += more
-        s.end_by += timedelta(minutes=body.minutes)
-        s.low_warned = False
-        db.add(SessionEvent(session_id=s.id, kind="extended", at=at))
-        db.flush()
-        return {"session_id": s.id}
-
-    core.idempotent(db, me.id, "consult_extend", key, {"id": session_id, **body.model_dump()}, work)
-    return view(db, db.get(ConsultSession, session_id, populate_existing=True), "user")
 
 
 @router.delete("/sessions/{session_id}/consent", status_code=204)

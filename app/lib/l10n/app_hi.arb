@@ -1143,5 +1143,22 @@
    }
   }
  },
- "extendNotAllowed": "यह सत्र अब बढ़ाया नहीं जा सकता।"
+ "extendNotAllowed": "यह सत्र अब बढ़ाया नहीं जा सकता।",
+ "extendWaiting": "ज्योतिषी की सहमति का इंतज़ार है ({minutes} मिनट)।",
+ "@extendWaiting": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "extendRequest": "ग्राहक {minutes} मिनट और चाहते हैं।",
+ "@extendRequest": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "extendClash": "अगली भेंट तय होने से सत्र बढ़ाया नहीं जा सकता।"
 }

@@ -117,7 +117,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B91 | Chat app gaps | `low_balance` sent once; receipts not replayed on reconnect; astrologer sees no question or chart before accepting; timeouts and minimum minutes not published to the app; weekday 0 = Monday; no unblock screen. | Fix before enabling `consult_chat`. |
 | B92 | Astrologer agreement text | Short placeholder. | Owner or lawyer wording. |
 | B93 | Late-cancel and no-show fees | 0% (`appointments` setting); 24 h free cancellation, 10 minutes to arrive. | Owner to set; blocks `appointments` revenue rules. |
-| B94 | Fee refunds and tax for no-show fees | A fee is earned like a session; no dispute route and no separate invoice (recharge was invoiced); finance adjusts by hand. | Accountant and owner. |
+| B94 | Fee disputes and tax for late-cancel and no-show fees | A fee is earned like a session. The client can dispute it within the dispute window; finance can refund it in full or part and the astrologer's share is reversed; an open dispute holds the earning back. No separate tax invoice or credit note for a fee (the recharge was invoiced). | Accountant: invoice and credit note. Owner: window. |
 | B95 | Masked PSTN provider | None; `NoPstn` refuses. | Owner picks Exotel or another. |
 | B96 | Call recording | Not built; setting `recording` false. If switched on it only shows the consent step. | Lawyer and owner before any recorder. |
 | B97 | LiveKit and coturn not run | Token, webhook and room-service shapes and the compose settings built from knowledge; tests use the fake provider. | Verify on the VPS before `consult_voice`/`consult_video`. |

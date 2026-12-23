@@ -767,5 +767,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'apptStatus_missed' => l.apptStatus_missed,
       'extendSession' => l.extendSession,
       'extendNotAllowed' => l.extendNotAllowed,
+      'extendClash' => l.extendClash,
       _ => l.somethingWrong,
     };

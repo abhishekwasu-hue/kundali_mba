@@ -811,3 +811,6 @@ prepaidEndsAt: ["आगाऊ भरलेले सत्र {time} वाज�
 extendSession: ["१० मिनिटे वाढवा", "१० मिनट बढ़ाएँ", "Add 10 minutes"]
 extendAsk: ["आणखी १० मिनिटांसाठी वॉलेटमधून {amount} पर्यंत कापले जातील. वाढवायचे?", "१० मिनट और के लिए वॉलेट से {amount} तक कटेंगे। बढ़ाएँ?", "Up to {amount} will be taken from your wallet for 10 more minutes. Continue?"]
 extendNotAllowed: ["हे सत्र आता वाढवता येत नाही.", "यह सत्र अब बढ़ाया नहीं जा सकता।", "This session can no longer be extended."]
+extendWaiting: ["ज्योतिषांच्या होकाराची वाट पाहत आहोत ({minutes} मिनिटे).", "ज्योतिषी की सहमति का इंतज़ार है ({minutes} मिनट)।", "Waiting for the astrologer to agree ({minutes} minutes)."]
+extendRequest: ["ग्राहकाला आणखी {minutes} मिनिटे हवी आहेत.", "ग्राहक {minutes} मिनट और चाहते हैं।", "The client asks for {minutes} more minutes."]
+extendClash: ["पुढील भेट ठरलेली असल्याने सत्र वाढवता येत नाही.", "अगली भेंट तय होने से सत्र बढ़ाया नहीं जा सकता।", "The session cannot be extended: the next appointment is due."]

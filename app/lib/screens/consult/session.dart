@@ -297,7 +297,31 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
             ),
           ),
         ),
-        if (user && view['ends_by'] != null)
+        if (!user && (view['extension_minutes'] ?? 0) > 0)
+          Card(
+            child: Padding(
+              padding: const EdgeInsets.all(8),
+              child: Wrap(
+                alignment: WrapAlignment.center,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                spacing: 12,
+                runSpacing: 4,
+                children: [
+                  Text(l.extendRequest(digits('${view['extension_minutes']}', lang))),
+                  FilledButton(onPressed: busy ? null : () => _act('extend/accept'), child: Text(l.acceptRequest)),
+                  OutlinedButton(onPressed: busy ? null : () => _act('extend/decline'), child: Text(l.declineRequest)),
+                ],
+              ),
+            ),
+          ),
+        if (user && (view['extension_minutes'] ?? 0) > 0)
+          Card(
+            child: ListTile(
+              leading: const Icon(Icons.hourglass_top),
+              title: Text(l.extendWaiting(digits('${view['extension_minutes']}', lang))),
+            ),
+          )
+        else if (user && view['ends_by'] != null)
           Card(
             child: ListTile(
               leading: Icon(Icons.schedule, color: low == null ? null : attention),

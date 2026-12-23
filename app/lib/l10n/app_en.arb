@@ -1143,5 +1143,22 @@
    }
   }
  },
- "extendNotAllowed": "This session can no longer be extended."
+ "extendNotAllowed": "This session can no longer be extended.",
+ "extendWaiting": "Waiting for the astrologer to agree ({minutes} minutes).",
+ "@extendWaiting": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "extendRequest": "The client asks for {minutes} more minutes.",
+ "@extendRequest": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "extendClash": "The session cannot be extended: the next appointment is due."
 }

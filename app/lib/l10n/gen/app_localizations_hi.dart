@@ -2530,4 +2530,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get extendNotAllowed => 'यह सत्र अब बढ़ाया नहीं जा सकता।';
+
+  @override
+  String extendWaiting(String minutes) {
+    return 'ज्योतिषी की सहमति का इंतज़ार है ($minutes मिनट)।';
+  }
+
+  @override
+  String extendRequest(String minutes) {
+    return 'ग्राहक $minutes मिनट और चाहते हैं।';
+  }
+
+  @override
+  String get extendClash => 'अगली भेंट तय होने से सत्र बढ़ाया नहीं जा सकता।';
 }

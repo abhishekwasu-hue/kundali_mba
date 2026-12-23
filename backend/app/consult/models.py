@@ -117,6 +117,8 @@ class ConsultSession(Base):
     cap_paise: Mapped[int] = _money()
     end_by: Mapped[datetime | None] = mapped_column(DateTime)
     wait_until: Mapped[datetime | None] = mapped_column(DateTime)  # an appointment: nobody is given up on before this
+    user_since: Mapped[datetime | None] = mapped_column(DateTime)  # since when the client has been connected
+    ext_minutes: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # asked for, not yet accepted
     questions_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
     created_at: Mapped[datetime] = _when()
 

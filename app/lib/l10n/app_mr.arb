@@ -1143,5 +1143,22 @@
    }
   }
  },
- "extendNotAllowed": "हे सत्र आता वाढवता येत नाही."
+ "extendNotAllowed": "हे सत्र आता वाढवता येत नाही.",
+ "extendWaiting": "ज्योतिषांच्या होकाराची वाट पाहत आहोत ({minutes} मिनिटे).",
+ "@extendWaiting": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "extendRequest": "ग्राहकाला आणखी {minutes} मिनिटे हवी आहेत.",
+ "@extendRequest": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "extendClash": "पुढील भेट ठरलेली असल्याने सत्र वाढवता येत नाही."
 }
