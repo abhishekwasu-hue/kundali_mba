@@ -1,0 +1,112 @@
+Applying Change Order 1 now, so the ephemeris adapter wraps Skyfield with DE440s and Swiss Ephemeris is limited to tests and tools.
+
+Excellent: the Skyfield engine agrees with the oracle to 0.0001° or better. All nakshatras, 15 vargas and BAV/SAV are exact. The Shadbala residuals need explaining component by component.
+
+The Shadbala check is done: Sthana and Naisargika match exactly, while the oracle's Dig and Paksha values fall outside possible ranges and the year, month and hour lords differ by epoch. I'll follow BPHS and Raman and record the differences, then move on to the Swiss oracle accuracy test and the dependency split.
+
+The Skyfield engine passes every accuracy target, with True Chitra the only one off by more (0.006°), which I'll note. Engine tests are next.
+
+Both yoga failures are mistakes in my test fixtures. The dasha gap is a steady 2-4 days, so it's a year-definition setting in the oracle.
+
+The oracle defaults to a "true tropical year". The spec says 365.25, so I'll configure the oracle to match.
+
+All 161 tests pass with 97% coverage; only lint remains. I'll fix that, then write the licence register and open questions.
+
+Engine is committed and pushed; next I'm adding a findings function that gives each period one tone, so every section reads the same verdict.
+
+Findings work and tests pass; I'm now building the narrator in two paths, a Claude narrator tested against a fake client and a deterministic template narrator for samples and offline use, since no API key was provided for this project.
+
+That failure is a real bug: the Hindi full stop `।` sits inside the Devanagari range, so a banned word right before it slipped through.
+
+Template narrator reads well and passes validation in all three languages. Now the Claude narrator. First I'll check the installed SDK's signatures against the current API.
+
+Narrator committed. Next is the backend. All UI and report text goes in one source file that generates both the backend JSON and the Flutter ARB files, so no language can fall out of step.
+
+Fixing a PDF crash now (a dignity name was missing from the glossary lookup), then testing the API and sample PDFs in all three languages.
+
+The sample PDFs render correctly in all three languages, but June–October 2027 is labelled a time to prepare in the health section and favourable in the 12-month plan. I'm fixing that contradiction in the findings builder, then writing tests.
+
+All backend tests pass. Now the lint fixes, database migration, `.env.example`, and a real PostgreSQL run with the full place gazetteer.
+
+Search works on PostgreSQL in both scripts. Two data problems to clean up: district names show as "Pune Division", and taluka records duplicate the town of the same name.
+
+Backend is committed and pushed. Next is the Flutter app, the largest remaining piece.
+
+Writing the Flutter app now: theme, shared widgets and charts first, then the input form and result screens, followed by screenshots in all three languages.
+
+The Flutter app compiles with only two style notes. Fixing those, then adding tests, building for web and taking screenshots against the running API.
+
+Analyzer is clean and the 9 Flutter tests pass. Now the web build, then a run against the real API and database.
+
+The reload of the gazetteer is stuck. Deleting places scans the whole names table once per row because `place_id` has no index. Adding the index and restarting it.
+
+Screens look right in both themes and all three languages, but saffron text on the light background fails WCAG AA contrast, so I'm switching to a darker saffron there while the web app rebuilds and I set up the Android release build.
+
+While the Android bundle builds, I'm writing the sample generator: three golden-set birth charts in each language. Each one is checked by the report validator before its PDF is written.
+
+Two problems surfaced. The 1912 birth crashed the findings builder, because its 120-year Vimshottari cycle has already ended. The Android build also failed on a download. Checking both.
+
+The web app and samples are done and all tests pass. I'm committing them with screenshots and sample PDFs, then writing the deployment scripts and CI while the Android bundle builds.
+
+Both builds failed on 429 rate limits from Maven Central and Docker Hub, which come from this shared sandbox rather than the project. I'm retrying through Google's public mirrors, set up only on this machine.
+
+The retry exposed two faults CI would also have hit: a reserved Java word starting the Android package name, and a missing libatomic1 in the API image. Both are fixed, and I'm rebuilding now.
+
+Both builds now succeed: the Android bundle and the API image. Running the image against PostgreSQL to check startup, a generated kundli and PDF rendering inside the container.
+
+The last commit picked up a Gradle output folder (`app/android/build/`) that shouldn't be tracked. Removing it in a follow-up commit.
+
+While CI runs, I'm doing the final read-through of the sample report text against the rulebook.
+
+The read-through turned up date-range, duplicate-yoga-sentence, and Hindi grammar faults in the template; I'm fixing those now.
+
+CI's Docker job passed, so both images build on a clean runner. The Python job failed; reading its log.
+
+CI is still running, and I've found five spec gaps: the Premium badge is never shown, the LLM cost admin page is missing, saved people don't sync to signed-in accounts, the five-question limit is hardcoded, and the PDF header lacks the report language. I'm closing all five now.
+
+I've only checked the form through the API and widget tests so far, so next I'll drive the real web UI end to end in all three languages to confirm a full report comes out.
+
+The form works visually. The click failure comes from Playwright's check on Flutter's accessibility overlay, so I'll click at screen coordinates, as a real user would.
+
+The example-question chips show on screen but didn't turn up in the accessibility tree. Screen readers depend on that tree, so I'm inspecting it.
+
+The example chips were present, but Flutter's ActionChip reads to screen readers as an unticked checkbox, so I'm swapping them for real buttons and then re-running the end-to-end test.
+
+The form and report now work end to end; only the script's handling of the PDF tab is wrong, since headless Chromium closes it. Capturing the request instead.
+
+The test failed because of a bug in the test script, not the app: the Hindi "Next" label also matches an example question, so I'm matching the label exactly.
+
+All three languages pass through the real UI: form, lagna confirmation, report and PDF. Last check is the two new screens (admin statistics and saved people when signed in), then commit.
+
+Account profiles appear under saved people. The `/admin` route never got registered, though, and the router's fallback "Page Not Found" screen is unstyled and English only. Fixing both.
+
+CI passed on `8c8ec67`. Lint flagged one line in the new end-to-end script, so I'm fixing it and waiting for CI on the final commit.
+
+Phase 1 is built and pushed to `claude/eager-faraday-br5wkl`, and all three CI jobs (Python, Flutter with web and Android builds, Docker images) pass on the last commit, `4f0bcb6`. I didn't open a pull request.
+
+**What you have**
+- The calculation engine on Skyfield and DE440s, with Swiss Ephemeris used only as a test reference.
+- The API, the web and Android app in Marathi, Hindi and English, and the PDF report.
+- Deployment scripts for one VPS.
+- A test that fills the real web form in each language, gets the report and downloads the PDF.
+- 9 sample PDFs in `docs/samples/` and screenshots in `docs/screenshots/`.
+
+**Not yet proven**
+- **AI-written analysis:** it has never run against the real Claude API, because no key for this project was configured. All samples use the simpler fixed template text.
+- **Language quality:** no native speaker has read the Marathi or Hindi.
+- **Real devices and server:** nothing has been tried on a phone or a real VPS, and iOS hasn't been compiled (no Mac).
+
+**Decisions for you** (all in `docs/OPEN_QUESTIONS.md`, with the defaults I chose)
+
+Needed before launch:
+- An Anthropic API key for this app.
+- An SMTP server for sign-in codes; production won't send them without it.
+- The privacy contact and admin email addresses.
+- The app ID `com.kundliapp.kundli`, which can't change after the first Play Store upload.
+
+Can wait:
+- A phone OTP provider.
+- Whether the Sakal font is licensed for use. I used Mukta and Tiro instead.
+- PDFs are made on request and not stored, so they aren't backed up. This differs from your spec.
+
+To go live, follow `docs/RELEASE.md`.
