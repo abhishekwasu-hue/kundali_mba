@@ -89,3 +89,9 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B63 | Choghadiya "रोग" label | Shown as `रोगप्रद` (the validator bans `रोग`). | A reader may prefer the traditional name. |
 | B64 | Regional names (Hindi festivals, Marathi yoni "केसरी") | Left as written. | Native reader to confirm. |
 | B65 | English "sensitive point" in alerts | Left; Marathi and Hindi now say "important point". | Align if wanted. |
+| B66 | Muhurta range and load | 90 days a search; at most 2 heavy computations at once; limits in settings. | In memory, so assumes one API process. |
+| B67 | Festival location | Coordinates snap to a 1-degree grid. | Enough for tithi-based dates; may differ near a boundary. |
+| B68 | KP | Only KP-ayanamsa positions; no sub-lords or Placidus cusps; flag off, no screen. | Needs an engine addition. |
+| B69 | Matching sides | `a` is the groom and `b` the bride of the classical tables. | The app labels them so. |
+| B70 | Chalit view and offline entry points | Chalit is a table; entry points are hidden when `/meta` cannot be read. | Change if wanted. |
+| B71 | Alerts coverage | Self, horoscope and daily-horoscope profiles, 3 days ahead; page shows 90 days. | Cost per user. |

@@ -22,6 +22,4 @@ commits are brought into the milestone branch by the lead.
 
 | Agent | Paths | State |
 |---|---|---|
-| none | | M1 complete |
-| content M2 (horoscope and feature texts, learn) | `content/`, `backend/narrator` | running |
-| backend M2 (free feature APIs) | `backend/app`, `backend/migrations` | running |
+| none | | M2 complete |
