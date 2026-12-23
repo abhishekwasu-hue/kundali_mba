@@ -1,5 +1,6 @@
 maha_rules_1:
   basis: "BPHS dasha chapters: the period of the first lord brings self, vitality and personal direction forward."
+  verified: false
   strong:
     - "These years invite you to shape your own direction, so decide boldly what you stand for."
     - "Personal initiative can carry you far through this long stretch when backed by healthy habits."
@@ -14,6 +15,7 @@ maha_rules_1:
     - "Let these years teach you self-respect, beginning with rest, movement and honest boundaries."
 maha_rules_2:
   basis: "BPHS dasha chapters: the period of the second lord concerns savings, speech and family."
+  verified: false
   strong:
     - "The coming years favour building lasting reserves, so give your savings a clear structure."
     - "Your voice can become a real asset during this period, especially in teaching or negotiation."
@@ -28,6 +30,7 @@ maha_rules_2:
     - "Mend family conversations patiently, one calm exchange at a time, as these years unfold."
 maha_rules_3:
   basis: "BPHS dasha chapters: the period of the third lord concerns effort, courage, skills and siblings."
+  verified: false
   strong:
     - "These are years for enterprise, when your own hands and nerve can open new ground."
     - "Develop a craft seriously now, since practice during this period may distinguish you."
@@ -42,6 +45,7 @@ maha_rules_3:
     - "Accept that early efforts may feel clumsy, and let repetition smooth them."
 maha_rules_4:
   basis: "BPHS dasha chapters: the period of the fourth lord concerns home, mother, property and contentment."
+  verified: false
   strong:
     - "Over these years you can create a home that truly supports the life you want."
     - "Plans for property or lasting comfort may mature well with patient, informed action."
@@ -56,6 +60,7 @@ maha_rules_4:
     - "You can cultivate belonging slowly by returning to people and places that nourish you."
 maha_rules_5:
   basis: "BPHS dasha chapters: the period of the fifth lord concerns intellect, creativity, children and merit."
+  verified: false
   strong:
     - "A creative and learning-rich chapter is open to you, so pursue your finest ideas."
     - "Guiding children or students during these years may become a deep source of purpose."
@@ -70,6 +75,7 @@ maha_rules_5:
     - "Let these years be a time to learn from mistakes without losing your curiosity."
 maha_rules_6:
   basis: "BPHS dasha chapters: the period of the sixth lord concerns service, competition, obligations and routine."
+  verified: false
   strong:
     - "These years can make you formidable at solving problems that others prefer to avoid."
     - "Competitive aims are worth pursuing now, supported by disciplined preparation over time."
@@ -84,6 +90,7 @@ maha_rules_6:
     - "Daily care of body and mind will help you meet demands with greater steadiness."
 maha_rules_7:
   basis: "BPHS dasha chapters: the period of the seventh lord concerns partnership, marriage and public dealings."
+  verified: false
   strong:
     - "Partnership can be a great engine of growth for you throughout these years."
     - "Public-facing ventures may prosper when you choose allies whose strengths complement yours."
@@ -98,6 +105,7 @@ maha_rules_7:
     - "Keep a life of your own while you learn to share plans generously."
 maha_rules_8:
   basis: "BPHS dasha chapters: the period of the eighth lord brings change, research and shared resources."
+  verified: false
   strong:
     - "A transforming chapter lies open, and your insight can turn change into renewal."
     - "Deep study or research undertaken in these years may yield uncommon expertise."
@@ -112,6 +120,7 @@ maha_rules_8:
     - "Release what has run its course gently, and give the new a little time."
 maha_rules_9:
   basis: "BPHS dasha chapters: the period of the ninth lord brings guidance, higher learning, fortune and journeys."
+  verified: false
   strong:
     - "Meaningful opportunity can accompany these years, especially where learning and ethics meet."
     - "Higher study, teaching or distant travel may open a generous new horizon."
@@ -126,6 +135,7 @@ maha_rules_9:
     - "Humble learning from many sources will widen your path year after year."
 maha_rules_10:
   basis: "BPHS dasha chapters: the period of the tenth lord brings work, authority and reputation forward."
+  verified: false
   strong:
     - "Your working life can take a significant step up during these years of focused ambition."
     - "Prepare to lead, because larger responsibility may suit you well in this chapter."
@@ -140,6 +150,7 @@ maha_rules_10:
     - "Define success in your own terms, then take one practical step toward it each month."
 maha_rules_11:
   basis: "BPHS dasha chapters: the period of the eleventh lord brings gains, networks and fulfilment of aims."
+  verified: false
   strong:
     - "Several long-held hopes may find support during these years if you pursue them openly."
     - "Your circle can become a powerful source of opportunity throughout this chapter."
@@ -154,6 +165,7 @@ maha_rules_11:
     - "Choose friends who encourage sound effort, and let distracting company drift."
 maha_rules_12:
   basis: "BPHS dasha chapters: the period of the twelfth lord concerns expense, retreat, foreign places and release."
+  verified: false
   strong:
     - "These years can support inner depth and fruitful links with places far from home."
     - "Purposeful spending on learning or service may bring rich returns in understanding."
@@ -168,6 +180,7 @@ maha_rules_12:
     - "Letting go of one burden at a time can leave you lighter and clearer."
 maha_in_1:
   basis: "Phaladeepika dasha chapter: a period planet placed in the first house acts through the person directly."
+  verified: false
   strong:
     - "Events of these years tend to centre on you, offering room to show your character."
     - "Your presence can make a marked impression now, so step forward with considered confidence."
@@ -182,6 +195,7 @@ maha_in_1:
     - "Move at a comfortable pace while you redefine how you wish to be seen."
 maha_in_2:
   basis: "Phaladeepika dasha chapter: placement in the second house directs the period to money, food and family."
+  verified: false
   strong:
     - "Attention during these years flows naturally to earning, storing and supporting your family."
     - "You can turn spoken or practical knowledge into a dependable stream of value."
@@ -196,6 +210,7 @@ maha_in_2:
     - "A frugal habit practised cheerfully can give you welcome breathing room."
 maha_in_3:
   basis: "Phaladeepika dasha chapter: placement in the third house directs the period to initiative and communication."
+  verified: false
   strong:
     - "Activity is the hallmark of these years, and your own drive can achieve much."
     - "Media, trade, writing or short journeys may offer lively ground for progress."
@@ -210,6 +225,7 @@ maha_in_3:
     - "Speak up once where you would usually stay silent, and repeat as comfort grows."
 maha_in_4:
   basis: "Phaladeepika dasha chapter: placement in the fourth house directs the period to home and inner life."
+  verified: false
   strong:
     - "Your energies in these years can enrich home, land and the sense of being settled."
     - "A family-centred venture or work from your own premises may suit this chapter."
@@ -224,6 +240,7 @@ maha_in_4:
     - "Small rituals of home, like a shared evening meal, can anchor you."
 maha_in_5:
   basis: "Phaladeepika dasha chapter: placement in the fifth house directs the period to creativity and counsel."
+  verified: false
   strong:
     - "Inspiration can visit often in these years, and you are well placed to act on it."
     - "Advisory, artistic or teaching pursuits may showcase your intelligence beautifully."
@@ -238,6 +255,7 @@ maha_in_5:
     - "Avoid hurried bets and give your judgement time to mature."
 maha_in_6:
   basis: "Phaladeepika dasha chapter: placement in the sixth house directs the period to work, service and overcoming."
+  verified: false
   strong:
     - "Your capacity to overcome hurdles can shine through these hard-working years."
     - "Roles involving repair, analysis, care or competition may use your strengths well."
@@ -252,6 +270,7 @@ maha_in_6:
     - "Keep clear records of dues and work, which spares you confusion over these years."
 maha_in_7:
   basis: "Phaladeepika dasha chapter: placement in the seventh house directs the period to others and commerce."
+  verified: false
   strong:
     - "Meetings and alliances can bring much of the progress these years have to offer."
     - "You may do well in work that joins people, markets or distant parties."
@@ -266,6 +285,7 @@ maha_in_7:
     - "Strengthen your own footing while relationships find their balance."
 maha_in_8:
   basis: "Phaladeepika dasha chapter: placement in the eighth house directs the period to depth and transition."
+  verified: false
   strong:
     - "Beneath the surface of these years lies room for profound learning and renewal."
     - "Investigative, technical or healing studies may absorb you productively."
@@ -280,6 +300,7 @@ maha_in_8:
     - "Move carefully with joint money and verify details before acting."
 maha_in_9:
   basis: "Phaladeepika dasha chapter: placement in the ninth house directs the period to purpose and wider horizons."
+  verified: false
   strong:
     - "Your gaze turns outward and upward in these years, inviting larger and worthier aims."
     - "Publishing, law, teaching or travel may provide fertile settings for you."
@@ -294,6 +315,7 @@ maha_in_9:
     - "Small acts that reflect your beliefs will build conviction over time."
 maha_in_10:
   basis: "Phaladeepika dasha chapter: placement in the tenth house directs the period to action and public standing."
+  verified: false
   strong:
     - "These years put your work on display, and capable action can be richly recognised."
     - "Take ownership of important tasks, since your influence may grow through them."
@@ -308,6 +330,7 @@ maha_in_10:
     - "Ask a seasoned worker how they stayed steady through demanding years."
 maha_in_11:
   basis: "Phaladeepika dasha chapter: placement in the eleventh house directs the period to gain and association."
+  verified: false
   strong:
     - "Rewards from earlier effort can gather around you during these sociable, productive years."
     - "Associations and large networks may carry your plans further than solo work."
@@ -322,6 +345,7 @@ maha_in_11:
     - "Count progress in small fulfilments, and they will encourage larger ones."
 maha_in_12:
   basis: "Phaladeepika dasha chapter: placement in the twelfth house directs the period to retreat and distance."
+  verified: false
   strong:
     - "Fulfilment in these years may come through distant ventures, research or quiet devotion."
     - "Behind-the-scenes work can let your abilities develop free from constant attention."
@@ -336,6 +360,7 @@ maha_in_12:
     - "Finish and release old matters steadily to make space for fresh energy."
 antar_rules_1:
   basis: "BPHS antardasha principle: a sub-period of the first lord briefly brings self and vitality forward."
+  verified: false
   strong:
     - "For a while your confidence is well placed, so use it to make a personal move."
     - "This shorter stretch is fine for introducing yourself where you wish to be known."
@@ -350,6 +375,7 @@ antar_rules_1:
     - "One small personal success now can lift your mood for what follows."
 antar_rules_2:
   basis: "BPHS antardasha principle: a sub-period of the second lord highlights money, speech and family."
+  verified: false
   strong:
     - "A helpful window opens for improving income or putting a firmer savings plan in place."
     - "Family discussions can go constructively now, particularly when you come prepared."
@@ -364,6 +390,7 @@ antar_rules_2:
     - "Listen patiently at home before offering solutions in the months at hand."
 antar_rules_3:
   basis: "BPHS antardasha principle: a sub-period of the third lord stirs effort and communication."
+  verified: false
   strong:
     - "Act on your idea during this lively interval, when boldness can serve you well."
     - "Pitches, applications and visits are worth attempting while your drive is high."
@@ -378,6 +405,7 @@ antar_rules_3:
     - "Keep travel and errands organised so your energy lasts the whole stretch."
 antar_rules_4:
   basis: "BPHS antardasha principle: a sub-period of the fourth lord turns attention to home and comfort."
+  verified: false
   strong:
     - "Home improvements or family plans can move nicely in this short window."
     - "You may enjoy a welcome sense of ease, ideal for gathering loved ones."
@@ -392,6 +420,7 @@ antar_rules_4:
     - "A short visit to a peaceful place can help restore your spirits."
 antar_rules_5:
   basis: "BPHS antardasha principle: a sub-period of the fifth lord brings study, creativity and children forward."
+  verified: false
   strong:
     - "Creative work can sparkle for a while, so give your best idea a first form."
     - "This is an encouraging interval for tests, presentations or performances you have prepared."
@@ -406,6 +435,7 @@ antar_rules_5:
     - "Offer a child your patience now, even when your own thoughts feel crowded."
 antar_rules_6:
   basis: "BPHS antardasha principle: a sub-period of the sixth lord calls for routine, service and settling dues."
+  verified: false
   strong:
     - "Tackle a stubborn problem now, because your fighting spirit can be highly effective."
     - "Competitive attempts during this window can reward thorough preparation."
@@ -420,6 +450,7 @@ antar_rules_6:
     - "Break a heavy backlog into daily portions and begin with the simplest."
 antar_rules_7:
   basis: "BPHS antardasha principle: a sub-period of the seventh lord highlights partners, clients and agreements."
+  verified: false
   strong:
     - "Proposals and joint ventures may receive a warmer hearing during this window."
     - "Plan quality time with your partner while goodwill comes readily."
@@ -434,6 +465,7 @@ antar_rules_7:
     - "A sincere apology or thank-you could ease a strain during these weeks."
 antar_rules_8:
   basis: "BPHS antardasha principle: a sub-period of the eighth lord brings shifts, inquiry and shared matters."
+  verified: false
   strong:
     - "Dig into a puzzle that has resisted you, as insight may come sharply now."
     - "This window can suit a well-planned change you have considered for some time."
@@ -448,6 +480,7 @@ antar_rules_8:
     - "Quiet breathing each evening can help you release the day's tension."
 antar_rules_9:
   basis: "BPHS antardasha principle: a sub-period of the ninth lord brings guidance, study and travel."
+  verified: false
   strong:
     - "Seek your mentor now, since a single conversation could open a valuable direction."
     - "Applications for study or distant opportunities are well worth preparing in this window."
@@ -462,6 +495,7 @@ antar_rules_9:
     - "Prepare quietly for larger aims, even if doors open slowly just now."
 antar_rules_10:
   basis: "BPHS antardasha principle: a sub-period of the tenth lord brings work and recognition into focus."
+  verified: false
   strong:
     - "Put yourself forward for an important task during this promising work window."
     - "Present your achievements now, when decision-makers may be ready to notice."
@@ -476,6 +510,7 @@ antar_rules_10:
     - "Ask for clear instructions rather than guessing while pressure is high."
 antar_rules_11:
   basis: "BPHS antardasha principle: a sub-period of the eleventh lord brings gains, friends and wishes."
+  verified: false
   strong:
     - "A goal within sight may be reached if you push with friends during this window."
     - "Attend gatherings in your field, where a fruitful contact could appear."
@@ -490,6 +525,7 @@ antar_rules_11:
     - "Be choosy about group demands so your own aims keep some room."
 antar_rules_12:
   basis: "BPHS antardasha principle: a sub-period of the twelfth lord calls for rest, budgeting and retreat."
+  verified: false
   strong:
     - "Take a restorative break or retreat now, and return with a clearer mind."
     - "Work linked with distant places may progress well during this window."
@@ -504,6 +540,7 @@ antar_rules_12:
     - "Let a friend know how you are, especially if you feel like retreating."
 antar_in_1:
   basis: "Phaladeepika sub-period principle: a planet in the first house makes its interval personal and direct."
+  verified: false
   strong:
     - "You are likely to feel more in command for a while, so lead with warmth."
     - "Personal matters can move quickly now when you decide and act."
@@ -518,6 +555,7 @@ antar_in_1:
     - "Reflect before making a large statement about yourself just now."
 antar_in_2:
   basis: "Phaladeepika sub-period principle: a planet in the second house turns the interval to resources and speech."
+  verified: false
   strong:
     - "Money-making efforts can find good traction during this short stretch."
     - "Your words may carry welcome weight now, so speak for what matters."
@@ -532,6 +570,7 @@ antar_in_2:
     - "Make do with what you have for a little while and rebuild your cushion."
 antar_in_3:
   basis: "Phaladeepika sub-period principle: a planet in the third house makes its interval active and communicative."
+  verified: false
   strong:
     - "Seize this energetic window to publish, call or set out on a promising errand."
     - "Your enterprise can win support when others see you moving."
@@ -546,6 +585,7 @@ antar_in_3:
     - "Rest your mind between calls and screens in these demanding weeks."
 antar_in_4:
   basis: "Phaladeepika sub-period principle: a planet in the fourth house turns the interval homeward."
+  verified: false
   strong:
     - "Enjoy this window for making your living space brighter and more useful."
     - "A heartfelt exchange with family can bring new closeness now."
@@ -560,6 +600,7 @@ antar_in_4:
     - "Speak of worries early at home instead of letting them collect."
 antar_in_5:
   basis: "Phaladeepika sub-period principle: a planet in the fifth house turns the interval to ideas and delight."
+  verified: false
   strong:
     - "Ideas arrive generously for a while, so capture and develop the best."
     - "Showcase a talent during this cheerful window and welcome the feedback."
@@ -574,6 +615,7 @@ antar_in_5:
     - "Think calmly about affections and avoid promising more than you can give."
 antar_in_6:
   basis: "Phaladeepika sub-period principle: a planet in the sixth house turns the interval to tasks and contests."
+  verified: false
   strong:
     - "Clear the decks now, as hard tasks can yield to your focused effort."
     - "Stand up for your case with good evidence during this window."
@@ -588,6 +630,7 @@ antar_in_6:
     - "Finish one small chore daily to feel on top of things again."
 antar_in_7:
   basis: "Phaladeepika sub-period principle: a planet in the seventh house turns the interval toward other people."
+  verified: false
   strong:
     - "Collaborations can spark nicely in this window, so send that invitation."
     - "Shared outings with your partner may renew a light-hearted bond."
@@ -602,6 +645,7 @@ antar_in_7:
     - "Show small kindness at home, which can steady a tender stretch."
 antar_in_8:
   basis: "Phaladeepika sub-period principle: a planet in the eighth house turns the interval to hidden and shifting matters."
+  verified: false
   strong:
     - "Research pursued in this window may uncover exactly what you were missing."
     - "You can reorganise a tangled matter with patience and clear sight now."
@@ -616,6 +660,7 @@ antar_in_8:
     - "Set large changes aside briefly until the picture grows clearer."
 antar_in_9:
   basis: "Phaladeepika sub-period principle: a planet in the ninth house turns the interval to learning and journeys."
+  verified: false
   strong:
     - "Fresh horizons beckon for a while, so book the class or plan the visit."
     - "Advice received in this window could prove unusually helpful."
@@ -630,6 +675,7 @@ antar_in_9:
     - "A modest daily reflection can restore your sense of hope."
 antar_in_10:
   basis: "Phaladeepika sub-period principle: a planet in the tenth house turns the interval to visible action."
+  verified: false
   strong:
     - "Your actions may draw notice for a while, so make them count."
     - "Request the responsibility you have been preparing for in this window."
@@ -644,6 +690,7 @@ antar_in_10:
     - "Seek support from a colleague when expectations feel heavy."
 antar_in_11:
   basis: "Phaladeepika sub-period principle: a planet in the eleventh house turns the interval to results and company."
+  verified: false
   strong:
     - "Efforts made earlier may begin paying back during this encouraging window."
     - "Rally your circle around a shared aim while enthusiasm is high."
@@ -658,6 +705,7 @@ antar_in_11:
     - "Put one hope on paper and take its easiest step."
 antar_in_12:
   basis: "Phaladeepika sub-period principle: a planet in the twelfth house turns the interval inward and far away."
+  verified: false
   strong:
     - "Quiet focus can produce fine work during this inward-looking window."
     - "Overseas contacts or distant projects may repay your attention for a while."

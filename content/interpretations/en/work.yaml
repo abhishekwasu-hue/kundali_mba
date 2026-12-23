@@ -1,5 +1,6 @@
 work_job_government:
-  basis: "BPHS ch. 11 and Phaladeepika: tenth-house matters of duty and authority are applied through public service."
+  basis: "BPHS and Phaladeepika: tenth-house matters of duty and authority are applied through public service."
+  verified: false
   strong:
     - "Bring your strengths into public duty by owning a file or service until it is properly complete."
     - "Departmental examinations or added charges can be a fitting outlet for your present momentum."
@@ -13,7 +14,8 @@ work_job_government:
     - "Patience helps in slow systems, so follow up politely on a fixed day every week."
     - "Improve one routine process at your desk, however small, and note the time it saves."
 work_job_private:
-  basis: "BPHS ch. 11 and Phaladeepika: tenth-house effort and eleventh-house gain applied to employed work."
+  basis: "BPHS and Phaladeepika: tenth-house effort and eleventh-house gain applied to employed work."
+  verified: false
   strong:
     - "Put your advantage to work by proposing an improvement with a clear benefit for the company."
     - "Your results can speak loudly when you report them in plain and measurable terms."
@@ -28,6 +30,7 @@ work_job_private:
     - "Keep your profile and work samples current so that you always have choices."
 work_business:
   basis: "Phaladeepika: seventh and tenth matters of trade and dealing applied to running a business."
+  verified: false
   strong:
     - "Use your momentum to deepen ties with loyal customers before chasing many new ones."
     - "Expansion deserves a written plan that states costs, staff and a point for review."
@@ -42,6 +45,7 @@ work_business:
     - "Speak with an accountant or experienced trader before making a large change."
 work_farming:
   basis: "Brihat Samhita and Phaladeepika: fourth-house land and the patient labour of cultivation."
+  verified: false
   strong:
     - "Your energy can go into improving soil, water storage or another lasting farm asset."
     - "Sharing sound methods with neighbouring growers may raise your standing and theirs."
@@ -55,7 +59,8 @@ work_farming:
     - "Joining a growers' group can give you better information and shared bargaining strength."
     - "Keep expenses modest and recorded until you see which efforts give a dependable return."
 work_profession:
-  basis: "BPHS ch. 11 and Saravali: tenth-house skill applied to independent professional practice."
+  basis: "BPHS and Saravali: tenth-house skill applied to independent professional practice."
+  verified: false
   strong:
     - "Build on your present strength by publishing or teaching something from your practice."
     - "Satisfied clients can be your best introduction, so invite referrals without awkwardness."
@@ -70,6 +75,7 @@ work_profession:
     - "Fixed consulting hours can bring order when irregular demand unsettles your days."
 work_student:
   basis: "BPHS fifth-house chapters and Phaladeepika: learning, memory and examination effort."
+  verified: false
   strong:
     - "Aim your current energy at a demanding subject while understanding comes comfortably."
     - "Explaining lessons to classmates will fix them firmly and show where gaps remain."
@@ -84,6 +90,7 @@ work_student:
     - "Sleep well before tests, because a rested mind recalls much more than a tired one."
 work_homemaker:
   basis: "BPHS second and fourth house chapters: care of family, household resources and domestic peace."
+  verified: false
   strong:
     - "Your present strength can improve the household budget, meals or a family project."
     - "A home-based skill or small service may give you both joy and some income."
@@ -98,6 +105,7 @@ work_homemaker:
     - "A regular conversation with a friend can refresh you beyond the walls of home."
 work_retired:
   basis: "Phaladeepika ninth and twelfth house matters: guidance, service and reflective living after active work."
+  verified: false
   strong:
     - "Offer your experience as a mentor or volunteer where it can make a real difference."
     - "This is a fine outlet for a long-cherished study, craft or writing project."
@@ -112,6 +120,7 @@ work_retired:
     - "Tell your family which help you would welcome, and accept it with ease."
 work_looking:
   basis: "BPHS tenth and sixth house chapters: effort, competition and securing employment."
+  verified: false
   strong:
     - "Apply boldly for roles that match your strengths, including ones that stretch you a little."
     - "Contact former colleagues and teachers, as a personal introduction may carry weight now."
@@ -126,6 +135,7 @@ work_looking:
     - "Ask a trusted friend to rehearse interview questions with you until answers feel natural."
 work_other:
   basis: "Phaladeepika tenth-house principle: any sincere occupation grows through steady effort."
+  verified: false
   strong:
     - "Direct your available momentum toward the activity where you already feel most useful."
     - "A larger goal in your chosen occupation is worth attempting with a clear plan."
@@ -140,6 +150,7 @@ work_other:
     - "Describe your aim to a supportive person, which often makes the next step clearer."
 hours_long:
   basis: "Phaladeepika sixth and twelfth house principle: long labour must be balanced by rest."
+  verified: false
   strong:
     - "Your long working day has drive behind it, so reserve its best part for meaningful tasks."
     - "Because stamina is available, pair your extended hours with clear limits and real breaks."
@@ -154,6 +165,7 @@ hours_long:
     - "Talk about workload with those who can adjust it before tiredness becomes your habit."
 hours_normal:
   basis: "Phaladeepika tenth and fifth house principle: balanced working time leaves room for growth."
+  verified: false
   strong:
     - "Your regular schedule leaves space to build a second skill alongside your main duties."
     - "Use some free time for an ambitious personal project that your energy can now sustain."
@@ -168,6 +180,7 @@ hours_normal:
     - "Notice where spare minutes go, and redirect a portion toward something you value."
 exercise_none:
   basis: "Ayurvedic daily-routine principle: gentle regular movement supports strength and a clear mind."
+  verified: false
   strong:
     - "Your vigour is ready for use, and a brisk daily walk is an inviting first step."
     - "Pick a sport or activity you enjoy so that your energy gets a regular outlet."
@@ -182,6 +195,7 @@ exercise_none:
     - "Check with a qualified professional about suitable activity if you have any health concern."
 exercise_sometimes:
   basis: "Ayurvedic daily-routine principle: regularity matters more than occasional intensity."
+  verified: false
   strong:
     - "You already have a start, so turn occasional sessions into fixed days on your calendar."
     - "Your energy can support a modest goal, such as a longer walk or a new class."
@@ -196,6 +210,7 @@ exercise_sometimes:
     - "Choose the simplest activity available at home so that weather cannot stop you."
 exercise_daily:
   basis: "Ayurvedic daily-routine principle: a steady exercise habit balanced with rest sustains capacity."
+  verified: false
   strong:
     - "Your daily practice is a fine asset, so set a fresh skill goal to stay engaged."
     - "The discipline you show in movement can be carried into study, work and money habits."
@@ -210,6 +225,7 @@ exercise_daily:
     - "Listen to your body and seek professional guidance if something feels unusual."
 meditation_none:
   basis: "Yoga tradition: brief daily attention to the breath steadies the mind."
+  verified: false
   strong:
     - "Your mind can take to stillness readily, so try five quiet minutes after waking."
     - "Watching your breath before key decisions may make your natural clarity even more useful."
@@ -224,6 +240,7 @@ meditation_none:
     - "Wandering thoughts are normal, so simply return to the breath and carry on."
 meditation_sometimes:
   basis: "Yoga tradition: repetition turns occasional stillness into a settled habit."
+  verified: false
   strong:
     - "You know the value of quiet already, and daily repetition can deepen it noticeably."
     - "Lengthen your sitting by a few minutes while your interest remains lively."
@@ -238,6 +255,7 @@ meditation_sometimes:
     - "Try breath counting or soft chanting and keep whichever feels easiest to repeat."
 meditation_daily:
   basis: "Yoga tradition: established practice is carried into conduct and judgement."
+  verified: false
   strong:
     - "Your steady practice can guide wise action, so apply its calm to your hardest duty."
     - "You may be ready to study the tradition behind your method with a sound teacher."

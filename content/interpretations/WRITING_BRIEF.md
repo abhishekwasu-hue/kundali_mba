@@ -6,7 +6,8 @@ These sentences ARE the report when no AI key is configured. They are read by or
 
 ```yaml
 sun_house_1:
-  basis: "BPHS ch. 24: the Sun in the first house gives vitality, self-respect and a wish to lead."
+  basis: "BPHS: the Sun in the first house gives vitality, self-respect and a wish to lead."
+  verified: false   # true only after a person has checked it against the text; no chapter or verse number until then
   strong:
     - "You can walk into a new situation and take the lead with ease."
     - "..."          # 3 to 5 sentences in every band

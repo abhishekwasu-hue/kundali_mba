@@ -1,5 +1,6 @@
 sun_from_lagna_1:
   basis: "Gochara from the ascendant: the passing Sun lights up self, vitality and bearing; Ashtakavarga support sets how easily."
+  verified: false
   strong:
     - "People notice you more readily in these weeks, so step forward with the idea you have been holding."
     - "Your presence carries natural authority now, which makes it a good time to introduce yourself where it counts."
@@ -14,6 +15,7 @@ sun_from_lagna_1:
     - "Early light, a short walk and simple meals can steady your drive during these weeks."
 sun_from_lagna_2:
   basis: "Gochara from the ascendant: the passing Sun turns attention to savings, speech and family matters."
+  verified: false
   strong:
     - "Your words about money and family carry weight now, so settle a pending arrangement with warmth."
     - "This period favours putting your finances in order, starting with a written list of what comes and goes."
@@ -28,6 +30,7 @@ sun_from_lagna_2:
     - "Your judgement about purchases sharpens when you sleep on anything that was not planned."
 sun_from_lagna_3:
   basis: "Gochara from the ascendant: the Sun in the third supports courage, initiative, siblings and communication."
+  verified: false
   strong:
     - "Bold first moves tend to open doors now, so send the message and make the call."
     - "Your courage is well placed for pitching, presenting or publishing something of your own."
@@ -42,6 +45,7 @@ sun_from_lagna_3:
     - "Checking the details of messages before sending them keeps your efforts clean this month."
 sun_from_lagna_4:
   basis: "Gochara from the ascendant: the passing Sun brings home, land, vehicles and inner comfort into view."
+  verified: false
   strong:
     - "Home matters respond to your leadership now, so plan the repair or rearrangement you have postponed."
     - "You can bring order and cheer to your household by taking charge of one shared task."
@@ -56,6 +60,7 @@ sun_from_lagna_4:
     - "A few minutes of slow breathing after returning home helps you leave work at the door."
 sun_from_lagna_5:
   basis: "Gochara from the ascendant: the passing Sun highlights learning, creativity, counsel and children."
+  verified: false
   strong:
     - "Ideas come with unusual clarity now, so capture them and build the best one into a plan."
     - "You can shine in study, teaching or creative work by sharing it with an audience."
@@ -70,6 +75,7 @@ sun_from_lagna_5:
     - "Keeping wagers and quick bets off your list protects your focus this period."
 sun_from_lagna_6:
   basis: "Gochara from the ascendant: the Sun in the sixth helps effort, service, competition and daily discipline."
+  verified: false
   strong:
     - "Backlogs give way quickly to your effort now, so begin with the hardest item."
     - "You are well equipped to compete, appear for a test or prove your reliability."
@@ -84,6 +90,7 @@ sun_from_lagna_6:
     - "Looking after meals and rest lets you meet your duties with a clearer head."
 sun_from_lagna_7:
   basis: "Gochara from the ascendant: the passing Sun brings partnership, clients and public dealings forward."
+  verified: false
   strong:
     - "Partners and clients respond to your sincerity, so propose the next stage with confidence."
     - "This is a fine stretch to meet new people whose work complements your own."
@@ -98,6 +105,7 @@ sun_from_lagna_7:
     - "Unclear terms deserve a second conversation before you accept them this period."
 sun_from_lagna_8:
   basis: "Gochara from the ascendant: the passing Sun turns the eighth toward research, shared resources and renewal."
+  verified: false
   strong:
     - "Deep research comes naturally now, so dig into a question that others have only skimmed."
     - "You can reorganise shared accounts and documents and feel far lighter afterwards."
@@ -112,6 +120,7 @@ sun_from_lagna_8:
     - "Extra care with travel plans, sleep and deadlines keeps these weeks comfortable."
 sun_from_lagna_9:
   basis: "Gochara from the ascendant: the passing Sun highlights teachers, father, principles and long journeys."
+  verified: false
   strong:
     - "Guidance from a senior or teacher can lift your plans, so ask a precise question."
     - "Your sense of purpose is bright now and can inspire those who work beside you."
@@ -126,6 +135,7 @@ sun_from_lagna_9:
     - "A short daily reflection helps you notice what deserves your loyalty."
 sun_from_lagna_10:
   basis: "Gochara from the ascendant: the Sun is strong in the tenth, supporting career, duty and public standing."
+  verified: false
   strong:
     - "Your work is highly visible now, so present results to the people who decide."
     - "Responsibility suits you in these weeks, and volunteering to lead can raise your standing."
@@ -140,6 +150,7 @@ sun_from_lagna_10:
     - "Keeping a log of completed tasks gives you solid ground for later reviews."
 sun_from_lagna_11:
   basis: "Gochara from the ascendant: the Sun in the eleventh favours gains, networks and fulfilment of aims."
+  verified: false
   strong:
     - "Contacts in high places can help now, so tell them clearly what you are building."
     - "A long held goal is within reach of a focused push in these weeks."
@@ -154,6 +165,7 @@ sun_from_lagna_11:
     - "Patient saving of effort and money prepares you for the next opening."
 sun_from_lagna_12:
   basis: "Gochara from the ascendant: the passing Sun in the twelfth turns toward retreat, expense and distant places."
+  verified: false
   strong:
     - "Work connected with distant places or quiet institutions can move well with your attention."
     - "You can gain fresh vision by stepping back and planning away from daily noise."
@@ -167,7 +179,8 @@ sun_from_lagna_12:
     - "An earlier bedtime with screens set aside can restore your morning strength."
     - "You remain in control of costs by checking bills and renewals carefully this month."
 sun_from_moon_1:
-  basis: "Phaladeepika ch. 26: the Sun over the natal Moon asks for effort and travel; it heats the mind."
+  basis: "Phaladeepika: the Sun over the natal Moon asks for effort and travel; it heats the mind."
+  verified: false
   strong:
     - "Your mood feels purposeful now, and channelling it into a fresh start brings real satisfaction."
     - "Inner drive is easy to find these weeks, so aim it at something that matters to you."
@@ -181,7 +194,8 @@ sun_from_moon_1:
     - "Cooling routines, enough water and short breaks can keep your temper easy."
     - "When the mind feels crowded, writing three lines in a journal helps it settle."
 sun_from_moon_2:
-  basis: "Phaladeepika ch. 26: the Sun second from the Moon calls for care with resources and speech."
+  basis: "Phaladeepika: the Sun second from the Moon calls for care with resources and speech."
+  verified: false
   strong:
     - "Feeling secure comes more easily as you take confident charge of your own accounts."
     - "Your heart is in providing for others now, and a thoughtful gesture will be felt."
@@ -195,7 +209,8 @@ sun_from_moon_2:
     - "A sense of shortage eases when you list what you already have before wanting more."
     - "Gentle budgeting replaces worry with a plan you can trust."
 sun_from_moon_3:
-  basis: "Phaladeepika ch. 26: the Sun third from the Moon is favoured, giving courage, recovery and success."
+  basis: "Phaladeepika: the Sun third from the Moon is favoured, giving courage, recovery and success."
+  verified: false
   strong:
     - "Your spirits are bold and bright, so attempt what you usually talk yourself out of."
     - "Hesitation fades now, making it a happy time to begin a personal venture."
@@ -209,7 +224,8 @@ sun_from_moon_3:
     - "You can coax your courage out by rehearsing the difficult moment in private."
     - "Movement clears mental fog, and even a brisk walk may restore your optimism."
 sun_from_moon_4:
-  basis: "Phaladeepika ch. 26: the Sun fourth from the Moon can disturb ease, so calm and home care help."
+  basis: "Phaladeepika: the Sun fourth from the Moon can disturb ease, so calm and home care help."
+  verified: false
   strong:
     - "Warmth at home feeds your confidence, and hosting a simple family meal suits these weeks."
     - "You can create a calm corner of your own and feel renewed by it."
@@ -223,7 +239,8 @@ sun_from_moon_4:
     - "Differences at home shrink when you let the small ones pass without comment."
     - "Grounding habits such as regular meals and early rest keep your mood even."
 sun_from_moon_5:
-  basis: "Phaladeepika ch. 26: the Sun fifth from the Moon can cloud thought, so steady review helps."
+  basis: "Phaladeepika: the Sun fifth from the Moon can cloud thought, so steady review helps."
+  verified: false
   strong:
     - "Imagination and confidence work together now, so make something that expresses who you are."
     - "Joy comes through play and learning with children or students in these weeks."
@@ -237,7 +254,8 @@ sun_from_moon_5:
     - "Calm routines before important decisions help you feel sure rather than pressed."
     - "You can stay kind to yourself on slow days and still make honest progress."
 sun_from_moon_6:
-  basis: "Phaladeepika ch. 26: the Sun sixth from the Moon is favoured, easing worry and opposition."
+  basis: "Phaladeepika: the Sun sixth from the Moon is favoured, easing worry and opposition."
+  verified: false
   strong:
     - "Worries shrink as you act on them, and you may feel unusually fit for the task."
     - "A sense of winning follows you now, so face the item you have been avoiding."
@@ -251,7 +269,8 @@ sun_from_moon_6:
     - "Criticism stings less when you sort the useful part from the noise."
     - "Regular movement releases tension and keeps your outlook hopeful."
 sun_from_moon_7:
-  basis: "Phaladeepika ch. 26: the Sun seventh from the Moon brings movement and calls for care in relationships."
+  basis: "Phaladeepika: the Sun seventh from the Moon brings movement and calls for care in relationships."
+  verified: false
   strong:
     - "Company energises you now, and an open conversation can bring you closer to someone dear."
     - "You feel ready to meet the public with a warm and dignified manner."
@@ -265,7 +284,8 @@ sun_from_moon_7:
     - "Restless feelings on journeys ease when you start early and travel prepared."
     - "Giving a loved one room to disagree can bring you surprising peace."
 sun_from_moon_8:
-  basis: "Phaladeepika ch. 26: the Sun eighth from the Moon asks for rest, caution and composure."
+  basis: "Phaladeepika: the Sun eighth from the Moon asks for rest, caution and composure."
+  verified: false
   strong:
     - "Inner resilience is close at hand, letting you meet change with a steady heart."
     - "Curiosity about hidden questions can absorb and refresh you in these weeks."
@@ -279,7 +299,8 @@ sun_from_moon_8:
     - "Low moods pass more comfortably when you keep simple routines going."
     - "You can postpone heated discussions until both of you feel rested."
 sun_from_moon_9:
-  basis: "Phaladeepika ch. 26: the Sun ninth from the Moon can dim cheer, so faith and patience help."
+  basis: "Phaladeepika: the Sun ninth from the Moon can dim cheer, so faith and patience help."
+  verified: false
   strong:
     - "A sense of meaning lifts you now, so give it shape through study or service."
     - "Visiting a teacher or a peaceful place can fill you with fresh conviction."
@@ -293,7 +314,8 @@ sun_from_moon_9:
     - "Gratitude noted each evening helps you see support that is easy to miss."
     - "Holding steady to your values brings calm while answers take their time."
 sun_from_moon_10:
-  basis: "Phaladeepika ch. 26: the Sun tenth from the Moon is favoured, giving success in undertakings."
+  basis: "Phaladeepika: the Sun tenth from the Moon is favoured, giving success in undertakings."
+  verified: false
   strong:
     - "You feel equal to your responsibilities, and finishing them may bring real pride."
     - "Ambition is bright and well aimed, so take on the challenge that stretches you."
@@ -307,7 +329,8 @@ sun_from_moon_10:
     - "Comparing yourself less frees the energy needed for your own next step."
     - "Feeling stretched is a cue to rank tasks and ask for help early."
 sun_from_moon_11:
-  basis: "Phaladeepika ch. 26: the Sun eleventh from the Moon is highly favoured, giving gains, honour and well-being."
+  basis: "Phaladeepika: the Sun eleventh from the Moon is highly favoured, giving gains, honour and well-being."
+  verified: false
   strong:
     - "Cheerfulness comes easily, and hopes that felt distant now seem worth pursuing."
     - "You may feel valued by friends and seniors, so accept the appreciation gracefully."
@@ -321,7 +344,8 @@ sun_from_moon_11:
     - "A single sincere friendship can do more for your spirits than a large gathering."
     - "Hope stays steady when your goals are small enough to start today."
 sun_from_moon_12:
-  basis: "Phaladeepika ch. 26: the Sun twelfth from the Moon brings tiring movement and expense, so conserve."
+  basis: "Phaladeepika: the Sun twelfth from the Moon brings tiring movement and expense, so conserve."
+  verified: false
   strong:
     - "Solitude feels nourishing now, offering you a chance to rest and imagine."
     - "Generosity lifts your heart, especially when you give without expecting notice."
@@ -336,6 +360,7 @@ sun_from_moon_12:
     - "You can protect your calm by saying a polite no to non-urgent demands."
 moon_from_lagna_1:
   basis: "Gochara from the ascendant: the passing Moon briefly colours self, looks and personal comfort."
+  verified: false
   strong:
     - "These days you come across as approachable, so meet the people you would like to know better."
     - "Personal care feels rewarding right now and can freshen how you present yourself."
@@ -350,6 +375,7 @@ moon_from_lagna_1:
     - "Sipping water and pausing often helps you ride out a changeable couple of days."
 moon_from_lagna_2:
   basis: "Gochara from the ascendant: the passing Moon touches food, family talk and everyday money."
+  verified: false
   strong:
     - "Sharing a meal this short spell can turn into an easy and affectionate family talk."
     - "Your way with words is soft and persuasive, ideal for a friendly request."
@@ -364,6 +390,7 @@ moon_from_lagna_2:
     - "Keeping mealtimes steady supports an even temper through this short stretch."
 moon_from_lagna_3:
   basis: "Gochara from the ascendant: the passing Moon in the third quickens messages, errands and initiative."
+  verified: false
   strong:
     - "Messages flow easily these days, so reconnect with people you have been meaning to contact."
     - "A short outing can bring a cheerful chance meeting or a useful idea."
@@ -378,6 +405,7 @@ moon_from_lagna_3:
     - "Listening fully keeps quick conversations from turning into mix-ups."
 moon_from_lagna_4:
   basis: "Gochara from the ascendant: the passing Moon over the fourth highlights home, mother and emotional rest."
+  verified: false
   strong:
     - "Home feels especially welcoming these days, so enjoy it with the people you love."
     - "Time with your mother or a motherly figure can nourish you both."
@@ -392,6 +420,7 @@ moon_from_lagna_4:
     - "A warm bath and early bed can settle a tender feeling."
 moon_from_lagna_5:
   basis: "Gochara from the ascendant: the passing Moon in the fifth stirs play, study, affection and fresh ideas."
+  verified: false
   strong:
     - "Delight is easy to find now, so make room for art, games or laughter."
     - "Children and students are receptive, and a story may teach them better than advice."
@@ -406,6 +435,7 @@ moon_from_lagna_5:
     - "You can hold off big promises until the feeling of the moment settles."
 moon_from_lagna_6:
   basis: "Gochara from the ascendant: the passing Moon in the sixth favours chores, service and daily order."
+  verified: false
   strong:
     - "Routine work goes swiftly these days, letting you clear a satisfying pile."
     - "Helping someone with a practical problem earns warm and lasting thanks."
@@ -420,6 +450,7 @@ moon_from_lagna_6:
     - "Pausing to breathe between tasks helps your patience go further."
 moon_from_lagna_7:
   basis: "Gochara from the ascendant: the passing Moon in the seventh turns attention to partners and the public."
+  verified: false
   strong:
     - "Company comes easily these days, so arrange the meeting that needs a personal touch."
     - "Your partner can feel close again through an unhurried walk or talk."
@@ -434,6 +465,7 @@ moon_from_lagna_7:
     - "Clear and simple plans reduce crossed wires with others this short spell."
 moon_from_lagna_8:
   basis: "Gochara from the ascendant: the passing Moon in the eighth deepens feeling and calls for quiet care."
+  verified: false
   strong:
     - "Insight runs deep these days, helping you understand what was left unsaid."
     - "Research, repairs behind the scenes or sorting old files can feel rewarding."
@@ -448,6 +480,7 @@ moon_from_lagna_8:
     - "An unhurried pace on the road and in speech serves you well now."
 moon_from_lagna_9:
   basis: "Gochara from the ascendant: the passing Moon in the ninth awakens faith, learning and outings."
+  verified: false
   strong:
     - "A hopeful mood opens your mind, ideal for a lecture, temple visit or nature outing."
     - "Advice from an elder lands warmly during these days, so seek it out."
@@ -462,6 +495,7 @@ moon_from_lagna_9:
     - "Offering respect before disagreeing keeps talks with seniors pleasant."
 moon_from_lagna_10:
   basis: "Gochara from the ascendant: the passing Moon in the tenth brings work and reputation into the day's mood."
+  verified: false
   strong:
     - "Your work gets friendly attention these days, so share a recent achievement."
     - "Reading the room is easy now, which helps you time a request well."
@@ -476,6 +510,7 @@ moon_from_lagna_10:
     - "Scheduling demanding presentations after proper rest gives you an easier time."
 moon_from_lagna_11:
   basis: "Gochara from the ascendant: the passing Moon in the eleventh favours friends, gains and wishes."
+  verified: false
   strong:
     - "Friends bring cheer and useful leads these days, so accept the invitation."
     - "A wish you voice now may find a willing helper sooner than expected."
@@ -490,6 +525,7 @@ moon_from_lagna_11:
     - "Treating a group disagreement lightly saves a valued bond."
 moon_from_lagna_12:
   basis: "Gochara from the ascendant: the passing Moon in the twelfth leans toward rest, solitude and spending."
+  verified: false
   strong:
     - "Restful days can be richly creative, so keep a notebook near your bed."
     - "Quiet charity or unnoticed help brings a deep sense of peace."
@@ -503,7 +539,8 @@ moon_from_lagna_12:
     - "Checking your belongings and bookings prevents small inconveniences."
     - "Writing tomorrow's tasks down at night frees your mind from holding them."
 moon_from_moon_1:
-  basis: "Phaladeepika ch. 26: the Moon over its natal place is favoured, giving comfort and good food."
+  basis: "Phaladeepika: the Moon over its natal place is favoured, giving comfort and good food."
+  verified: false
   strong:
     - "You feel at ease with yourself these days, and that warmth draws others in."
     - "Simple pleasures satisfy deeply now, so savour a favourite meal or place."
@@ -517,7 +554,8 @@ moon_from_moon_1:
     - "Comfort yourself with rest and kind words rather than endless scrolling."
     - "A few slow breaths can bring you back when feelings run ahead."
 moon_from_moon_2:
-  basis: "Phaladeepika ch. 26: the Moon second from itself asks for care with spending and patience."
+  basis: "Phaladeepika: the Moon second from itself asks for care with spending and patience."
+  verified: false
   strong:
     - "Feeling provided for comes easily now, especially around your own table."
     - "Your affection shows in thoughtful words that loved ones will remember."
@@ -531,7 +569,8 @@ moon_from_moon_2:
     - "Holding back a sharp reply today spares you an uneasy tomorrow."
     - "Window shopping without your wallet keeps desire playful and harmless."
 moon_from_moon_3:
-  basis: "Phaladeepika ch. 26: the Moon third from itself is favoured, giving confidence and success."
+  basis: "Phaladeepika: the Moon third from itself is favoured, giving confidence and success."
+  verified: false
   strong:
     - "Confidence bubbles up these days, so volunteer for something you find interesting."
     - "You feel light and capable, perfect for tackling a task you delayed."
@@ -545,7 +584,8 @@ moon_from_moon_3:
     - "Keep your goal tiny today and enjoy the pleasure of completing it."
     - "Cheerful music can give you the nudge your mind is asking for."
 moon_from_moon_4:
-  basis: "Phaladeepika ch. 26: the Moon fourth from itself can unsettle ease, so calm habits help."
+  basis: "Phaladeepika: the Moon fourth from itself can unsettle ease, so calm habits help."
+  verified: false
   strong:
     - "Deep comfort is available if you simply slow down and accept it."
     - "Caring for your home space fills you with gentle satisfaction."
@@ -559,7 +599,8 @@ moon_from_moon_4:
     - "Treat yourself softly and leave weighty decisions for a steadier morning."
     - "Sorting one drawer can give a surprising sense of order inside."
 moon_from_moon_5:
-  basis: "Phaladeepika ch. 26: the Moon fifth from itself may bring low spirits, eased by light engagement."
+  basis: "Phaladeepika: the Moon fifth from itself may bring low spirits, eased by light engagement."
+  verified: false
   strong:
     - "Creative feelings flow freely, so paint, sing or plan something joyful."
     - "Affection is easy to express now and tends to be returned."
@@ -573,7 +614,8 @@ moon_from_moon_5:
     - "Compare less and create more, even if the result stays private."
     - "Daylight and a friendly voice can do wonders for a heavy afternoon."
 moon_from_moon_6:
-  basis: "Phaladeepika ch. 26: the Moon sixth from itself is favoured, giving ease and victory over troubles."
+  basis: "Phaladeepika: the Moon sixth from itself is favoured, giving ease and victory over troubles."
+  verified: false
   strong:
     - "Problems look solvable these days, and you are in the mood to solve them."
     - "A clear and cheerful mind makes even chores feel worthwhile."
@@ -587,7 +629,8 @@ moon_from_moon_6:
     - "Rest between efforts keeps your good intentions from turning into strain."
     - "You can let others' complaints pass without carrying them home."
 moon_from_moon_7:
-  basis: "Phaladeepika ch. 26: the Moon seventh from itself is favoured, giving companionship and enjoyment."
+  basis: "Phaladeepika: the Moon seventh from itself is favoured, giving companionship and enjoyment."
+  verified: false
   strong:
     - "Togetherness feels sweet these days, so plan a meal or outing with someone dear."
     - "Charm and attentiveness come easily, making new acquaintances pleasant."
@@ -601,7 +644,8 @@ moon_from_moon_7:
     - "Expect a little less from others and you may feel more content."
     - "A calm presence matters more than perfect words this short spell."
 moon_from_moon_8:
-  basis: "Phaladeepika ch. 26: the Moon eighth from itself is the classic unsettled spell, asking for rest and caution."
+  basis: "Phaladeepika: the Moon eighth from itself is the classic unsettled spell, asking for rest and caution."
+  verified: false
   strong:
     - "Even a sensitive spell can bring wisdom, and you are well able to use it."
     - "Turning inward with journaling may reveal what you genuinely want."
@@ -615,7 +659,8 @@ moon_from_moon_8:
     - "Ask a trusted person to sit with you if thoughts keep circling."
     - "Move carefully, eat simply and give yourself an early night."
 moon_from_moon_9:
-  basis: "Phaladeepika ch. 26: the Moon ninth from itself can tire the mind, eased by faith and patience."
+  basis: "Phaladeepika: the Moon ninth from itself can tire the mind, eased by faith and patience."
+  verified: false
   strong:
     - "Inspiration arrives through stories, scripture or wise company these days."
     - "Kindness given now returns to you as a quiet glow."
@@ -629,7 +674,8 @@ moon_from_moon_9:
     - "Doubts feel softer after a walk and an honest conversation."
     - "Finishing one duty faithfully can rebuild your trust in yourself."
 moon_from_moon_10:
-  basis: "Phaladeepika ch. 26: the Moon tenth from itself is favoured, helping work succeed."
+  basis: "Phaladeepika: the Moon tenth from itself is favoured, helping work succeed."
+  verified: false
   strong:
     - "You feel motivated and seen, a lovely blend for completing visible work."
     - "Your mind handles several responsibilities with unusual grace these days."
@@ -643,7 +689,8 @@ moon_from_moon_10:
     - "Good enough and on time is a gentle standard for today."
     - "Leave work concerns in a notebook so your evening remains your own."
 moon_from_moon_11:
-  basis: "Phaladeepika ch. 26: the Moon eleventh from itself is favoured, giving gains and happiness."
+  basis: "Phaladeepika: the Moon eleventh from itself is favoured, giving gains and happiness."
+  verified: false
   strong:
     - "Happiness feels close and plentiful, so share it generously with your circle."
     - "Good news or a kind gesture may brighten these days, ready for you to welcome."
@@ -657,7 +704,8 @@ moon_from_moon_11:
     - "One honest hello to a friend can turn the day around."
     - "Keep expectations light and let small successes surprise you."
 moon_from_moon_12:
-  basis: "Phaladeepika ch. 26: the Moon twelfth from itself brings spending and tiredness, so conserve."
+  basis: "Phaladeepika: the Moon twelfth from itself brings spending and tiredness, so conserve."
+  verified: false
   strong:
     - "A dreamy, tender mood invites you to rest and create without pressure."
     - "Giving quietly to someone in need can warm you for days."
@@ -672,6 +720,7 @@ moon_from_moon_12:
     - "Gentle patience with yourself will carry you to brighter days shortly."
 mars_from_lagna_1:
   basis: "Gochara from the ascendant: passing Mars heats body and temperament, raising drive."
+  verified: false
   strong:
     - "Physical drive is plentiful in these weeks, so pour it into training or a demanding project."
     - "You can act decisively and get others moving, especially when a task has stalled."
@@ -686,6 +735,7 @@ mars_from_lagna_1:
     - "Regular rest between bursts of effort will help your strength last these weeks."
 mars_from_lagna_2:
   basis: "Gochara from the ascendant: passing Mars energises matters of speech, food and savings."
+  verified: false
   strong:
     - "You can pursue overdue money firmly and politely with good effect now."
     - "Plain speaking helps settle a family question that others keep circling."
@@ -700,6 +750,7 @@ mars_from_lagna_2:
     - "Patient bookkeeping now spares you hurried corrections later."
 mars_from_lagna_3:
   basis: "Gochara from the ascendant: Mars in the third is classically strong, giving courage and enterprise."
+  verified: false
   strong:
     - "Boldness is your asset now, so approach the client, editor or examiner you admire."
     - "Competitive efforts are well powered, and focused practice can show quick gains."
@@ -714,6 +765,7 @@ mars_from_lagna_3:
     - "Finishing what you start matters more now than starting something impressive."
 mars_from_lagna_4:
   basis: "Gochara from the ascendant: passing Mars stirs the home, property and inner calm."
+  verified: false
   strong:
     - "Repairs, renovation and household projects can move briskly under your direction."
     - "Property tasks you have delayed are easier to push through in these weeks."
@@ -728,6 +780,7 @@ mars_from_lagna_4:
     - "Big household changes go better if you gather facts before deciding."
 mars_from_lagna_5:
   basis: "Gochara from the ascendant: passing Mars fires up study, creativity, competition and children."
+  verified: false
   strong:
     - "Ambitious study goals suit you now, so set a timed challenge and meet it."
     - "Creative work gains punch and courage when you let yourself be daring."
@@ -742,6 +795,7 @@ mars_from_lagna_5:
     - "Sleeping on a passionate idea shows you which parts deserve your effort."
 mars_from_lagna_6:
   basis: "Gochara from the ascendant: Mars in the sixth is a strong position for overcoming obstacles and rivals."
+  verified: false
   strong:
     - "Obstacles yield to direct action now, so take on the problem that has lingered."
     - "Your stamina supports exams, interviews and competitive work in these weeks."
@@ -756,6 +810,7 @@ mars_from_lagna_6:
     - "Keeping receipts and written records helps you answer any query calmly."
 mars_from_lagna_7:
   basis: "Gochara from the ascendant: passing Mars brings vigour and friction to partnership and dealings."
+  verified: false
   strong:
     - "Negotiations benefit from your energy when you pair firmness with fairness."
     - "A joint venture can gather speed now if roles are stated openly."
@@ -770,6 +825,7 @@ mars_from_lagna_7:
     - "Giving others time to decide will spare you needless tussles these weeks."
 mars_from_lagna_8:
   basis: "Gochara from the ascendant: passing Mars in the eighth calls for caution, depth and measured change."
+  verified: false
   strong:
     - "Investigating a stubborn fault or hidden cause suits your energy well now."
     - "You can handle a difficult transition bravely by planning each stage."
@@ -784,6 +840,7 @@ mars_from_lagna_8:
     - "Qualified professionals are worth consulting before any weighty technical or financial step."
 mars_from_lagna_9:
   basis: "Gochara from the ascendant: passing Mars stirs beliefs, teachers, father and long travel."
+  verified: false
   strong:
     - "You can champion a principle with energy and win respect for your sincerity."
     - "Pilgrimage, field study or an adventurous journey is worth organising carefully."
@@ -798,6 +855,7 @@ mars_from_lagna_9:
     - "Humility with seniors turns a tense exchange into useful learning."
 mars_from_lagna_10:
   basis: "Gochara from the ascendant: passing Mars energises career, command and action in public."
+  verified: false
   strong:
     - "Demanding assignments are a chance to show how much you can deliver."
     - "Your leadership is brisk and clear, so take charge of the delayed project."
@@ -812,6 +870,7 @@ mars_from_lagna_10:
     - "Taking proper breaks keeps a heavy workload from fraying your patience."
 mars_from_lagna_11:
   basis: "Gochara from the ascendant: Mars in the eleventh is favoured for gains through effort and allies."
+  verified: false
   strong:
     - "Targets can be reached and passed now, so raise the bar a notch."
     - "Energetic networking brings backers for the venture you care about."
@@ -826,6 +885,7 @@ mars_from_lagna_11:
     - "Saving part of any extra income gives your next plan a base."
 mars_from_lagna_12:
   basis: "Gochara from the ascendant: passing Mars in the twelfth spends energy and money, asking restraint."
+  verified: false
   strong:
     - "Work behind the scenes or with distant places can receive a powerful push."
     - "Vigorous private practice now can prepare you for a later public test."
@@ -839,7 +899,8 @@ mars_from_lagna_12:
     - "Careful handling of valuables and documents keeps these weeks trouble free."
     - "A quiet weekend can repair energy that constant activity has drained."
 mars_from_moon_1:
-  basis: "Phaladeepika ch. 26: Mars over the natal Moon brings heat and strain, so measured action helps."
+  basis: "Phaladeepika: Mars over the natal Moon brings heat and strain, so measured action helps."
+  verified: false
   strong:
     - "Fierce motivation is available, and a worthy goal will absorb it happily."
     - "You feel ready to defend what matters, and calm words make you convincing."
@@ -853,7 +914,8 @@ mars_from_moon_1:
     - "Kindness toward yourself softens the sense that everything must happen now."
     - "Cooling breath, plain food and early sleep can calm an overheated mind."
 mars_from_moon_2:
-  basis: "Phaladeepika ch. 26: Mars second from the Moon asks care with money, speech and belongings."
+  basis: "Phaladeepika: Mars second from the Moon asks care with money, speech and belongings."
+  verified: false
   strong:
     - "You feel spirited about securing your future, so turn that into a saving rule."
     - "Saying openly what you value can leave you feeling strong and clear."
@@ -867,7 +929,8 @@ mars_from_moon_2:
     - "Silence for a moment can protect a relationship you treasure."
     - "Securing keys, wallet and passwords gives your mind one less worry."
 mars_from_moon_3:
-  basis: "Phaladeepika ch. 26: Mars third from the Moon is favoured, giving strength, courage and gain."
+  basis: "Phaladeepika: Mars third from the Moon is favoured, giving strength, courage and gain."
+  verified: false
   strong:
     - "You feel fearless in the best way, ready to attempt what once seemed large."
     - "Success tastes sweet now because your own effort clearly earned it."
@@ -881,7 +944,8 @@ mars_from_moon_3:
     - "Build momentum with small daring steps that you can repeat."
     - "Your spirit responds to movement, so walk before deciding you are too tired."
 mars_from_moon_4:
-  basis: "Phaladeepika ch. 26: Mars fourth from the Moon disturbs comfort, so patience at home helps."
+  basis: "Phaladeepika: Mars fourth from the Moon disturbs comfort, so patience at home helps."
+  verified: false
   strong:
     - "Protective instincts run warm, and caring action for family feels deeply right."
     - "Tackling a household job with your own hands can soothe you."
@@ -895,7 +959,8 @@ mars_from_moon_4:
     - "Step into the fresh air when the room feels tense."
     - "Gentle words at home will return to you as comfort."
 mars_from_moon_5:
-  basis: "Phaladeepika ch. 26: Mars fifth from the Moon can agitate thought and relations with children."
+  basis: "Phaladeepika: Mars fifth from the Moon can agitate thought and relations with children."
+  verified: false
   strong:
     - "Passionate interest makes learning thrilling, so follow a subject that excites you."
     - "Playful competition lifts your mood and sharpens your wits."
@@ -909,7 +974,8 @@ mars_from_moon_5:
     - "Calm breathing before correcting anyone keeps your heart free of regret."
     - "Let exciting impulses wait a day before you follow them."
 mars_from_moon_6:
-  basis: "Phaladeepika ch. 26: Mars sixth from the Moon is favoured, giving victory, ease and prosperity."
+  basis: "Phaladeepika: Mars sixth from the Moon is favoured, giving victory, ease and prosperity."
+  verified: false
   strong:
     - "You feel powerful and clear, well able to close a long running trouble."
     - "Anxieties give way to action, leaving a pleasant sense of mastery."
@@ -923,7 +989,8 @@ mars_from_moon_6:
     - "A single finished job can quiet a surprising amount of worry."
     - "You can stand firm without hardening your voice."
 mars_from_moon_7:
-  basis: "Phaladeepika ch. 26: Mars seventh from the Moon can stir quarrels, so tact is needed."
+  basis: "Phaladeepika: Mars seventh from the Moon can stir quarrels, so tact is needed."
+  verified: false
   strong:
     - "Warm energy can rekindle enthusiasm in a partnership when you plan something active."
     - "You feel able to discuss a delicate matter with both courage and care."
@@ -937,7 +1004,8 @@ mars_from_moon_7:
     - "Leaving a heated room for a short walk is a wise kindness."
     - "Lower your voice and you will likely feel your own tension drop."
 mars_from_moon_8:
-  basis: "Phaladeepika ch. 26: Mars eighth from the Moon asks special care against haste and strain."
+  basis: "Phaladeepika: Mars eighth from the Moon asks special care against haste and strain."
+  verified: false
   strong:
     - "Inner toughness lets you face an uncomfortable truth and grow from it."
     - "Focused solitary work can turn intensity into real skill."
@@ -951,7 +1019,8 @@ mars_from_moon_8:
     - "Rest is courage too when the body asks for it."
     - "Turn down provocations and keep your energy for people you love."
 mars_from_moon_9:
-  basis: "Phaladeepika ch. 26: Mars ninth from the Moon can drain and vex, so patience helps."
+  basis: "Phaladeepika: Mars ninth from the Moon can drain and vex, so patience helps."
+  verified: false
   strong:
     - "Zeal for a good cause can fill you with purpose, especially through service."
     - "You feel willing to travel or stretch yourself for something you believe in."
@@ -965,7 +1034,8 @@ mars_from_moon_9:
     - "Tiredness is a fair reason to shorten your list today."
     - "A humble bow to an elder can melt a surprising amount of friction."
 mars_from_moon_10:
-  basis: "Phaladeepika ch. 26: Mars tenth from the Moon brings effort and obstacles in work, met by persistence."
+  basis: "Phaladeepika: Mars tenth from the Moon brings effort and obstacles in work, met by persistence."
+  verified: false
   strong:
     - "You feel driven to excel, and a hard assignment can bring genuine joy."
     - "Stamina for long tasks is good, particularly when you can see the finish."
@@ -979,7 +1049,8 @@ mars_from_moon_10:
     - "Leave the day's annoyances at the door with three deep breaths."
     - "Ask for clarity rather than assuming criticism was intended."
 mars_from_moon_11:
-  basis: "Phaladeepika ch. 26: Mars eleventh from the Moon is favoured, giving income, health and success."
+  basis: "Phaladeepika: Mars eleventh from the Moon is favoured, giving income, health and success."
+  verified: false
   strong:
     - "Exuberance is high, and your hopes feel well within your power."
     - "You enjoy winning alongside friends, so set a goal together."
@@ -993,7 +1064,8 @@ mars_from_moon_11:
     - "Choosing companions who encourage you protects your enthusiasm."
     - "Progress may feel modest, yet counting it will lift you."
 mars_from_moon_12:
-  basis: "Phaladeepika ch. 26: Mars twelfth from the Moon brings expense and fatigue, so restraint helps."
+  basis: "Phaladeepika: Mars twelfth from the Moon brings expense and fatigue, so restraint helps."
+  verified: false
   strong:
     - "Quiet determination lets you finish private work that deserves your whole heart."
     - "Releasing old anger can feel as refreshing as a long holiday."
@@ -1008,6 +1080,7 @@ mars_from_moon_12:
     - "You owe no reply to every provocation that reaches you."
 mercury_from_lagna_1:
   basis: "Gochara from the ascendant: passing Mercury quickens wit, speech and self-presentation."
+  verified: false
   strong:
     - "Your wit is quick in these weeks, so use it to explain who you are and what you offer."
     - "Interviews and introductions suit you well now because answers come fluently."
@@ -1022,6 +1095,7 @@ mercury_from_lagna_1:
     - "Reading a message aloud before sending keeps your meaning clear."
 mercury_from_lagna_2:
   basis: "Gochara from the ascendant: passing Mercury aids accounts, speech and family discussion."
+  verified: false
   strong:
     - "Figures make sense quickly now, so prepare the budget you keep putting off."
     - "Your eloquence can win agreement on a family plan that needed the right words."
@@ -1036,6 +1110,7 @@ mercury_from_lagna_2:
     - "Writing down verbal promises keeps everyone's memory honest."
 mercury_from_lagna_3:
   basis: "Gochara from the ascendant: passing Mercury in the third favours writing, skills and short journeys."
+  verified: false
   strong:
     - "Writing, selling and presenting are all lively now, so publish something you have drafted."
     - "A short course can upgrade a practical skill with little friction."
@@ -1050,6 +1125,7 @@ mercury_from_lagna_3:
     - "Listening to the whole sentence before replying strengthens your influence."
 mercury_from_lagna_4:
   basis: "Gochara from the ascendant: passing Mercury brings thought and paperwork to home matters."
+  verified: false
   strong:
     - "Home paperwork and planning can be sorted elegantly in these weeks."
     - "Family conversations are bright, making it easy to agree on a shared schedule."
@@ -1064,6 +1140,7 @@ mercury_from_lagna_4:
     - "Mental chatter quietens when you end the day with a brief journal note."
 mercury_from_lagna_5:
   basis: "Gochara from the ascendant: passing Mercury sharpens study, advice, creativity and teaching children."
+  verified: false
   strong:
     - "Examinations, puzzles and analysis suit your sharp mind this period."
     - "Clever creative projects such as design or storytelling can flourish now."
@@ -1078,6 +1155,7 @@ mercury_from_lagna_5:
     - "Encouraging questions from a child matters more than quick correct answers."
 mercury_from_lagna_6:
   basis: "Gochara from the ascendant: passing Mercury in the sixth helps problem solving and daily systems."
+  verified: false
   strong:
     - "Debugging, auditing and troubleshooting come easily, so fix what keeps breaking."
     - "A smarter routine designed now can save you hours later."
@@ -1092,6 +1170,7 @@ mercury_from_lagna_6:
     - "Declining an extra task politely is better than rushing all of them."
 mercury_from_lagna_7:
   basis: "Gochara from the ascendant: passing Mercury favours negotiation, contracts and partner dialogue."
+  verified: false
   strong:
     - "Negotiations can end happily now because you find words both sides accept."
     - "Meeting prospective clients or collaborators is likely to be stimulating."
@@ -1106,6 +1185,7 @@ mercury_from_lagna_7:
     - "Debating less and appreciating more keeps the bond warm this period."
 mercury_from_lagna_8:
   basis: "Gochara from the ascendant: passing Mercury in the eighth aids research and careful record work."
+  verified: false
   strong:
     - "Investigative study rewards you richly now, particularly in specialised subjects."
     - "Organising shared accounts, nominations and passwords can be done efficiently."
@@ -1120,6 +1200,7 @@ mercury_from_lagna_8:
     - "Delay signing anything you have not fully understood."
 mercury_from_lagna_9:
   basis: "Gochara from the ascendant: passing Mercury supports higher study, publishing and counsel."
+  verified: false
   strong:
     - "Applications, research proposals and publications are worth preparing now."
     - "Discussions with teachers spark ideas that can shape your next year."
@@ -1134,6 +1215,7 @@ mercury_from_lagna_9:
     - "Information overload eases when you follow fewer and better sources."
 mercury_from_lagna_10:
   basis: "Gochara from the ascendant: passing Mercury in the tenth favours communication and skill at work."
+  verified: false
   strong:
     - "Presentations and written proposals can raise your profile impressively."
     - "Your adaptability lets you handle varied tasks with ease and style."
@@ -1148,6 +1230,7 @@ mercury_from_lagna_10:
     - "Focus blocks without notifications will protect the quality of your work."
 mercury_from_lagna_11:
   basis: "Gochara from the ascendant: passing Mercury in the eleventh favours gains through networks and ideas."
+  verified: false
   strong:
     - "Ideas can become income opportunities when you pitch them to the right circle."
     - "Friends share timely information, and you know how to use it."
@@ -1162,6 +1245,7 @@ mercury_from_lagna_11:
     - "Keep lending and borrowing among friends written and clear."
 mercury_from_lagna_12:
   basis: "Gochara from the ascendant: passing Mercury in the twelfth suits quiet study and calls for care with details."
+  verified: false
   strong:
     - "Quiet writing, translation or research can absorb you productively."
     - "Correspondence with distant places may bring interesting possibilities to explore."
@@ -1175,7 +1259,8 @@ mercury_from_lagna_12:
     - "Re-read forms and bookings before paying any fee."
     - "Meditating for a few minutes can quiet an overactive inner voice."
 mercury_from_moon_1:
-  basis: "Phaladeepika ch. 26: Mercury over the natal Moon asks care in speech and dealings."
+  basis: "Phaladeepika: Mercury over the natal Moon asks care in speech and dealings."
+  verified: false
   strong:
     - "Curiosity makes each day interesting, so let it lead you somewhere useful."
     - "Your humour is nimble and can lighten your own mood as well as others'."
@@ -1189,7 +1274,8 @@ mercury_from_moon_1:
     - "Words may tumble out, so choose the kinder version before speaking."
     - "Reducing news and notifications gives your mind welcome space."
 mercury_from_moon_2:
-  basis: "Phaladeepika ch. 26: Mercury second from the Moon is favoured, giving gain through speech and learning."
+  basis: "Phaladeepika: Mercury second from the Moon is favoured, giving gain through speech and learning."
+  verified: false
   strong:
     - "Pleasant words come readily, and you may enjoy how warmly they are received."
     - "A sense of prosperity grows as you manage your affairs cleverly."
@@ -1203,7 +1289,8 @@ mercury_from_moon_2:
     - "Asking is better than guessing when a relative's words confuse you."
     - "Gentle speech to yourself matters as much as gentle speech to others."
 mercury_from_moon_3:
-  basis: "Phaladeepika ch. 26: Mercury third from the Moon calls for tact amid rivals and busy exchanges."
+  basis: "Phaladeepika: Mercury third from the Moon calls for tact amid rivals and busy exchanges."
+  verified: false
   strong:
     - "Alertness and courage combine, letting you answer challenges with poise."
     - "Making a new acquaintance can feel easy and refreshing."
@@ -1217,7 +1304,8 @@ mercury_from_moon_3:
     - "Restless worry about others' opinions eases with focused practice."
     - "Sharing plans only with trusted people protects your calm."
 mercury_from_moon_4:
-  basis: "Phaladeepika ch. 26: Mercury fourth from the Moon is favoured, giving family gain and contentment."
+  basis: "Phaladeepika: Mercury fourth from the Moon is favoured, giving family gain and contentment."
+  verified: false
   strong:
     - "Domestic life feels cheerful and clever, full of good talk."
     - "You may find real contentment in learning beside loved ones."
@@ -1231,7 +1319,8 @@ mercury_from_moon_4:
     - "Simple shared games can reconnect you without heavy discussion."
     - "Contentment improves when you stop rehearsing tomorrow tonight."
 mercury_from_moon_5:
-  basis: "Phaladeepika ch. 26: Mercury fifth from the Moon can bring friction with loved ones, so speak gently."
+  basis: "Phaladeepika: Mercury fifth from the Moon can bring friction with loved ones, so speak gently."
+  verified: false
   strong:
     - "Inventiveness delights you now, and a creative hobby may blossom."
     - "You can turn a tense topic into an interesting shared inquiry."
@@ -1245,7 +1334,8 @@ mercury_from_moon_5:
     - "Overanalysing feelings can wait while you simply enjoy the company."
     - "Ask what was meant before deciding that offence was intended."
 mercury_from_moon_6:
-  basis: "Phaladeepika ch. 26: Mercury sixth from the Moon is favoured, giving success and esteem."
+  basis: "Phaladeepika: Mercury sixth from the Moon is favoured, giving success and esteem."
+  verified: false
   strong:
     - "Clarity brings calm, and you may feel pleasantly ahead of your tasks."
     - "Praise for your thinking can come naturally when you share a solution."
@@ -1259,7 +1349,8 @@ mercury_from_moon_6:
     - "Mental tiredness lifts with water, fresh air and a short walk."
     - "Sorting one category of clutter gives quick peace of mind."
 mercury_from_moon_7:
-  basis: "Phaladeepika ch. 26: Mercury seventh from the Moon can bring disagreement, so clarity helps."
+  basis: "Phaladeepika: Mercury seventh from the Moon can bring disagreement, so clarity helps."
+  verified: false
   strong:
     - "Lively exchange with a partner can leave you both inspired."
     - "Diplomacy feels natural, and you may enjoy bringing people together."
@@ -1273,7 +1364,8 @@ mercury_from_moon_7:
     - "Teasing may be misread, so keep it gentle for now."
     - "Some silence together can be more soothing than explanations."
 mercury_from_moon_8:
-  basis: "Phaladeepika ch. 26: Mercury eighth from the Moon is favoured, giving gain, joy and insight."
+  basis: "Phaladeepika: Mercury eighth from the Moon is favoured, giving gain, joy and insight."
+  verified: false
   strong:
     - "Penetrating insight brings excitement, as hidden answers reveal themselves."
     - "You feel resourceful enough to turn a change into an advantage."
@@ -1287,7 +1379,8 @@ mercury_from_moon_8:
     - "Writing fears as practical questions makes them far less daunting."
     - "Choose reliable sources when anxiety tempts you to search endlessly."
 mercury_from_moon_9:
-  basis: "Phaladeepika ch. 26: Mercury ninth from the Moon can bring hindrance, met with patience."
+  basis: "Phaladeepika: Mercury ninth from the Moon can bring hindrance, met with patience."
+  verified: false
   strong:
     - "Philosophical curiosity refreshes you, so follow a question that fascinates."
     - "You can enjoy exchanging ideas across generations with open interest."
@@ -1301,7 +1394,8 @@ mercury_from_moon_9:
     - "Postponed answers give you room to think more carefully."
     - "Return to a simple mantra or breath count when thoughts multiply."
 mercury_from_moon_10:
-  basis: "Phaladeepika ch. 26: Mercury tenth from the Moon is favoured, giving success and happiness."
+  basis: "Phaladeepika: Mercury tenth from the Moon is favoured, giving success and happiness."
+  verified: false
   strong:
     - "You feel sharp and useful, and work conversations can be truly enjoyable."
     - "Success with words or numbers may give your spirit a lift."
@@ -1315,7 +1409,8 @@ mercury_from_moon_10:
     - "Admitting a gap in knowledge can free you to learn without strain."
     - "Breathe between calls so one mood does not spill into the next."
 mercury_from_moon_11:
-  basis: "Phaladeepika ch. 26: Mercury eleventh from the Moon is favoured, giving gains and pleasant company."
+  basis: "Phaladeepika: Mercury eleventh from the Moon is favoured, giving gains and pleasant company."
+  verified: false
   strong:
     - "Delightful conversations and fresh prospects may fill you with optimism."
     - "Your social mind is in full bloom, so host or join a discussion."
@@ -1329,7 +1424,8 @@ mercury_from_moon_11:
     - "Hopes feel more solid once you research the first step."
     - "Too much chatter can tire you, so enjoy a quiet hour afterwards."
 mercury_from_moon_12:
-  basis: "Phaladeepika ch. 26: Mercury twelfth from the Moon brings expense and criticism, so reflect before reacting."
+  basis: "Phaladeepika: Mercury twelfth from the Moon brings expense and criticism, so reflect before reacting."
+  verified: false
   strong:
     - "Inner dialogue is rich, and writing it down can produce something lovely."
     - "Quiet learning late in the day feels like a gift to yourself."
@@ -1344,6 +1440,7 @@ mercury_from_moon_12:
     - "Speak sparingly when tired, and your words will feel truer."
 jupiter_from_lagna_1:
   basis: "Gochara from the ascendant: passing Jupiter over the first expands self, wisdom and goodwill."
+  verified: false
   strong:
     - "Growth in your confidence and outlook is well supported, so take on a larger role."
     - "People are inclined to trust you over these months, which rewards honest leadership."
@@ -1358,6 +1455,7 @@ jupiter_from_lagna_1:
     - "Seeking honest feedback from an elder helps you use these months well."
 jupiter_from_lagna_2:
   basis: "Gochara from the ascendant: passing Jupiter in the second nurtures family, speech and resources."
+  verified: false
   strong:
     - "Conditions favour building savings, so decide a regular amount and protect it."
     - "Family life can grow warmer and fuller, especially when you host and include."
@@ -1372,6 +1470,7 @@ jupiter_from_lagna_2:
     - "Comfortable times are a good moment to build an emergency reserve slowly."
 jupiter_from_lagna_3:
   basis: "Gochara from the ascendant: passing Jupiter in the third matures initiative, siblings and writing."
+  verified: false
   strong:
     - "Ventures built on your own skills can expand, particularly teaching, writing or advising."
     - "Encouraging a younger sibling or colleague multiplies your own influence."
@@ -1386,6 +1485,7 @@ jupiter_from_lagna_3:
     - "Humble willingness to learn a basic skill again pays off handsomely."
 jupiter_from_lagna_4:
   basis: "Gochara from the ascendant: passing Jupiter in the fourth blesses home, learning and contentment."
+  verified: false
   strong:
     - "Home can become a richer place now, so plan the improvement your family will enjoy."
     - "Property research and careful planning are well timed during these months."
@@ -1400,6 +1500,7 @@ jupiter_from_lagna_4:
     - "Patient saving for household goals is wiser than hurried borrowing."
 jupiter_from_lagna_5:
   basis: "Gochara from the ascendant: passing Jupiter in the fifth favours learning, children and sound judgement."
+  verified: false
   strong:
     - "Higher study, research or a creative work can blossom richly over these months."
     - "Joyful progress with children or students is supported by your patient guidance."
@@ -1414,6 +1515,7 @@ jupiter_from_lagna_5:
     - "Keep speculation small or set it aside, and grow through knowledge instead."
 jupiter_from_lagna_6:
   basis: "Gochara from the ascendant: passing Jupiter in the sixth aids service, repayment and healthy routine."
+  verified: false
   strong:
     - "Service-minded work can earn you a fine reputation during these months."
     - "A structured plan to reduce debts has a real chance of succeeding."
@@ -1428,6 +1530,7 @@ jupiter_from_lagna_6:
     - "Regular check-ins with a qualified professional are a sensible form of self-care."
 jupiter_from_lagna_7:
   basis: "Gochara from the ascendant: passing Jupiter in the seventh supports partnership, alliance and counsel."
+  verified: false
   strong:
     - "Meaningful partnerships can form or deepen, so be open and clear about your hopes."
     - "Clients and collaborators of good character are worth approaching now."
@@ -1442,6 +1545,7 @@ jupiter_from_lagna_7:
     - "Giving a relationship regular time matters more than perfect timing."
 jupiter_from_lagna_8:
   basis: "Gochara from the ascendant: passing Jupiter in the eighth protects through change and deepens inquiry."
+  verified: false
   strong:
     - "Profound study of psychology, philosophy or research can be life-enriching now."
     - "Sorting inheritance, insurance or shared assets with advice can proceed thoughtfully."
@@ -1456,6 +1560,7 @@ jupiter_from_lagna_8:
     - "Faithful routine is a gentle support while circumstances rearrange themselves."
 jupiter_from_lagna_9:
   basis: "Gochara from the ascendant: passing Jupiter in the ninth is highly supportive for faith, teachers and higher learning."
+  verified: false
   strong:
     - "Fortune favours preparation here, so apply for the course, grant or journey you want."
     - "A true mentor may be within reach if you show readiness to learn."
@@ -1470,6 +1575,7 @@ jupiter_from_lagna_9:
     - "Small acts of service express your beliefs better than long discussions."
 jupiter_from_lagna_10:
   basis: "Gochara from the ascendant: passing Jupiter in the tenth enlarges career responsibility and ethics."
+  verified: false
   strong:
     - "Career responsibility can widen, so prepare yourself to mentor, manage or advise."
     - "Your integrity is noticed now and may bring invitations worth weighing."
@@ -1484,6 +1590,7 @@ jupiter_from_lagna_10:
     - "Ethical patience protects your name while shortcuts look tempting to others."
 jupiter_from_lagna_11:
   basis: "Gochara from the ascendant: passing Jupiter in the eleventh favours gains, wishes and good allies."
+  verified: false
   strong:
     - "Cherished goals have fine support now, so set them high and pursue them steadily."
     - "Influential and kind friends can open routes you could not find alone."
@@ -1498,6 +1605,7 @@ jupiter_from_lagna_11:
     - "Modest, consistent additions to savings matter more than sudden chances."
 jupiter_from_lagna_12:
   basis: "Gochara from the ascendant: passing Jupiter in the twelfth favours giving, retreat and distant learning."
+  verified: false
   strong:
     - "Spiritual practice, charitable work or foreign study can be deeply fulfilling now."
     - "Money spent on learning and worthy causes may feel wisely placed."
@@ -1511,7 +1619,8 @@ jupiter_from_lagna_12:
     - "Rest and reflection are productive, even when results stay out of sight."
     - "Finishing pending duties frees your mind for what calls you next."
 jupiter_from_moon_1:
-  basis: "Phaladeepika ch. 26: Jupiter over the natal Moon can unsettle position, so wisdom and patience help."
+  basis: "Phaladeepika: Jupiter over the natal Moon can unsettle position, so wisdom and patience help."
+  verified: false
   strong:
     - "A thoughtful, hopeful mood can lead you toward a wiser version of yourself."
     - "You feel drawn to what is meaningful, and following it steadies you."
@@ -1525,7 +1634,8 @@ jupiter_from_moon_1:
     - "Resist grand decisions made only to escape boredom or unease."
     - "A wise friend can help you see that growth sometimes feels uncomfortable."
 jupiter_from_moon_2:
-  basis: "Phaladeepika ch. 26: Jupiter second from the Moon is favoured, giving wealth, family joy and respect."
+  basis: "Phaladeepika: Jupiter second from the Moon is favoured, giving wealth, family joy and respect."
+  verified: false
   strong:
     - "Abundance and belonging can fill your heart, so celebrate them with family."
     - "Your words carry kindness and authority, leaving you quietly fulfilled."
@@ -1539,7 +1649,8 @@ jupiter_from_moon_2:
     - "Patient money habits gently replace anxiety with trust."
     - "Offer one loving sentence daily and notice how your own mood follows."
 jupiter_from_moon_3:
-  basis: "Phaladeepika ch. 26: Jupiter third from the Moon asks effort, as plans may meet delay."
+  basis: "Phaladeepika: Jupiter third from the Moon asks effort, as plans may meet delay."
+  verified: false
   strong:
     - "Determined optimism helps you push past delays with good humour."
     - "Courage anchored in principle makes you feel calm and capable."
@@ -1553,7 +1664,8 @@ jupiter_from_moon_3:
     - "Delays are not refusals, and patience protects your spirit."
     - "Short walks and hopeful reading help you begin again each morning."
 jupiter_from_moon_4:
-  basis: "Phaladeepika ch. 26: Jupiter fourth from the Moon can disturb ease, so simplicity helps."
+  basis: "Phaladeepika: Jupiter fourth from the Moon can disturb ease, so simplicity helps."
+  verified: false
   strong:
     - "Inner wisdom can turn home life into a sanctuary if you slow down."
     - "Caring for elders or family gives you a deep and steady satisfaction."
@@ -1567,7 +1679,8 @@ jupiter_from_moon_4:
     - "Comfort comes from simple routines more than from new possessions."
     - "Be gentle with your expectations of family while everyone adjusts."
 jupiter_from_moon_5:
-  basis: "Phaladeepika ch. 26: Jupiter fifth from the Moon is highly favoured, giving joy, learning and good counsel."
+  basis: "Phaladeepika: Jupiter fifth from the Moon is highly favoured, giving joy, learning and good counsel."
+  verified: false
   strong:
     - "Delight in learning, love and creativity can make these months memorable."
     - "Your mind feels luminous and generous, ideal for guiding and being guided."
@@ -1581,7 +1694,8 @@ jupiter_from_moon_5:
     - "A small celebration of effort helps you keep hope alive."
     - "Teaching one simple thing can remind you how much you know."
 jupiter_from_moon_6:
-  basis: "Phaladeepika ch. 26: Jupiter sixth from the Moon can bring weariness despite comforts, so purpose helps."
+  basis: "Phaladeepika: Jupiter sixth from the Moon can bring weariness despite comforts, so purpose helps."
+  verified: false
   strong:
     - "Helping others gives your days a meaning that lifts your energy."
     - "You can face disagreements with unusual fairness and inner calm."
@@ -1595,7 +1709,8 @@ jupiter_from_moon_6:
     - "Lighten your load where you can and ask openly for help."
     - "Patience with small annoyances keeps your generous heart intact."
 jupiter_from_moon_7:
-  basis: "Phaladeepika ch. 26: Jupiter seventh from the Moon is highly favoured, giving happiness, intellect and companionship."
+  basis: "Phaladeepika: Jupiter seventh from the Moon is highly favoured, giving happiness, intellect and companionship."
+  verified: false
   strong:
     - "Companionship can feel profoundly nourishing, so invest your best hours in it."
     - "You feel articulate and gracious, and good people respond warmly."
@@ -1609,7 +1724,8 @@ jupiter_from_moon_7:
     - "Accepting help from a partner can bring unexpected comfort."
     - "Loneliness eases when you volunteer alongside like-minded people."
 jupiter_from_moon_8:
-  basis: "Phaladeepika ch. 26: Jupiter eighth from the Moon brings fatigue and hurdles, so rest and faith help."
+  basis: "Phaladeepika: Jupiter eighth from the Moon brings fatigue and hurdles, so rest and faith help."
+  verified: false
   strong:
     - "A reflective depth is available, turning difficulties into understanding."
     - "Your faith in your own resilience can be a comfort to others."
@@ -1623,7 +1739,8 @@ jupiter_from_moon_8:
     - "Travel and extra duties feel easier with generous preparation."
     - "Keep faith with small practices, and confidence will rebuild."
 jupiter_from_moon_9:
-  basis: "Phaladeepika ch. 26: Jupiter ninth from the Moon is highly favoured, giving fortune, children's joy and success."
+  basis: "Phaladeepika: Jupiter ninth from the Moon is highly favoured, giving fortune, children's joy and success."
+  verified: false
   strong:
     - "Gratitude and hope run high, a fine atmosphere for starting something worthy."
     - "You feel guided, and acting on your conscience brings real happiness."
@@ -1637,7 +1754,8 @@ jupiter_from_moon_9:
     - "Devotion to a simple practice reconnects you with purpose."
     - "Trust grows as you honour your own word in little matters."
 jupiter_from_moon_10:
-  basis: "Phaladeepika ch. 26: Jupiter tenth from the Moon can bring work disruption, so adaptability helps."
+  basis: "Phaladeepika: Jupiter tenth from the Moon can bring work disruption, so adaptability helps."
+  verified: false
   strong:
     - "Mature judgement lets you meet workplace change with dignity."
     - "Seeing your job as service restores energy and pride."
@@ -1651,7 +1769,8 @@ jupiter_from_moon_10:
     - "Changes are easier when you do not take them as a measure of your worth."
     - "Avoid leaving anything important on the strength of one frustrating day."
 jupiter_from_moon_11:
-  basis: "Phaladeepika ch. 26: Jupiter eleventh from the Moon is highly favoured, giving gain, status and happiness."
+  basis: "Phaladeepika: Jupiter eleventh from the Moon is highly favoured, giving gain, status and happiness."
+  verified: false
   strong:
     - "A joyful sense of expansion can make ambitious wishes feel natural."
     - "Recognition and friendship may warm you, so receive them with openness."
@@ -1665,7 +1784,8 @@ jupiter_from_moon_11:
     - "Celebrate modest progress, since it often grows into something larger."
     - "An optimistic companion can help you see the openings before you."
 jupiter_from_moon_12:
-  basis: "Phaladeepika ch. 26: Jupiter twelfth from the Moon brings expense and unease, so mindful giving helps."
+  basis: "Phaladeepika: Jupiter twelfth from the Moon brings expense and unease, so mindful giving helps."
+  verified: false
   strong:
     - "Letting go can feel liberating, whether of clutter, grudges or old roles."
     - "Contemplative practice may bring you an unusually sweet calm."
@@ -1680,6 +1800,7 @@ jupiter_from_moon_12:
     - "Faith can be small and still carry you through a tiring day."
 venus_from_lagna_1:
   basis: "Gochara from the ascendant: passing Venus adds grace, charm and comfort to the self."
+  verified: false
   strong:
     - "Charm comes effortlessly in these weeks, so attend the gathering where you want to be remembered."
     - "Updating your appearance or personal style can give your confidence a pleasant lift."
@@ -1694,6 +1815,7 @@ venus_from_lagna_1:
     - "Pleasing everyone is unnecessary, so choose what truly reflects your taste."
 venus_from_lagna_2:
   basis: "Gochara from the ascendant: passing Venus in the second favours sweet speech, food and resources."
+  verified: false
   strong:
     - "Family celebrations and good food can bring everyone happily together now."
     - "Gracious speech may help you agree on fair value for your work."
@@ -1708,6 +1830,7 @@ venus_from_lagna_2:
     - "Home cooked sweetness can be celebration enough this month."
 venus_from_lagna_3:
   basis: "Gochara from the ascendant: passing Venus in the third helps artful communication and friendly ties."
+  verified: false
   strong:
     - "Creative messages, designs and performances can attract welcome notice now."
     - "Siblings and friends are glad to join you in something enjoyable."
@@ -1722,6 +1845,7 @@ venus_from_lagna_3:
     - "Courteous persistence gets your message through this month."
 venus_from_lagna_4:
   basis: "Gochara from the ascendant: passing Venus in the fourth brings comfort and beauty to home life."
+  verified: false
   strong:
     - "Decorating or refreshing your home is especially satisfying in these weeks."
     - "Domestic happiness grows easily, so invite loved ones for an unhurried evening."
@@ -1736,6 +1860,7 @@ venus_from_lagna_4:
     - "Rest is a luxury you can afford by closing screens earlier."
 venus_from_lagna_5:
   basis: "Gochara from the ascendant: passing Venus in the fifth delights romance, art, study and children."
+  verified: false
   strong:
     - "Creative and romantic joy is well supported, so give it unhurried time."
     - "Performing, designing or composing may bring you admiration this period."
@@ -1750,6 +1875,7 @@ venus_from_lagna_5:
     - "Patient interest in a child's tastes opens a sweet connection."
 venus_from_lagna_6:
   basis: "Gochara from the ascendant: passing Venus in the sixth asks balance between pleasure, work and relations."
+  verified: false
   strong:
     - "Diplomacy can turn a workplace friction into cooperation now."
     - "Making your work area pleasant lifts both output and mood."
@@ -1764,6 +1890,7 @@ venus_from_lagna_6:
     - "Keep friendship and lending clearly separate to protect both."
 venus_from_lagna_7:
   basis: "Gochara from the ascendant: passing Venus in the seventh supports love, partnership and pleasing public dealings."
+  verified: false
   strong:
     - "Partnership can flourish with warmth, so plan something special together."
     - "Clients are receptive to your courtesy, making agreements pleasant to reach."
@@ -1778,6 +1905,7 @@ venus_from_lagna_7:
     - "Patience with differing tastes keeps your time together easy."
 venus_from_lagna_8:
   basis: "Gochara from the ascendant: passing Venus in the eighth brings ease through depth and shared resources."
+  verified: false
   strong:
     - "Deep and honest closeness can develop when you speak from the heart."
     - "Arrangements involving shared resources may proceed gracefully with proper advice."
@@ -1792,6 +1920,7 @@ venus_from_lagna_8:
     - "Gentle patience heals awkwardness better than dramatic gestures."
 venus_from_lagna_9:
   basis: "Gochara from the ascendant: passing Venus in the ninth favours culture, devotion and pleasant travel."
+  verified: false
   strong:
     - "A cultural journey or festival visit can fill you with fresh inspiration."
     - "Guidance from a gracious teacher may come through art or music."
@@ -1806,6 +1935,7 @@ venus_from_lagna_9:
     - "A nearby garden or museum can serve as a worthy outing."
 venus_from_lagna_10:
   basis: "Gochara from the ascendant: passing Venus in the tenth asks grace and discretion in professional life."
+  verified: false
   strong:
     - "Public image benefits from your tact, so represent your team with confidence."
     - "Work involving design, hospitality or people skills can shine now."
@@ -1820,6 +1950,7 @@ venus_from_lagna_10:
     - "Neutral, courteous replies protect you from office crosscurrents."
 venus_from_lagna_11:
   basis: "Gochara from the ascendant: passing Venus in the eleventh favours gains, friendships and fulfilled wishes."
+  verified: false
   strong:
     - "Friends and patrons may gladly support your ambitions, so share them openly."
     - "Earnings linked to creativity or relationships have promising room to grow."
@@ -1834,6 +1965,7 @@ venus_from_lagna_11:
     - "Reciprocate kindness promptly, even with a simple message."
 venus_from_lagna_12:
   basis: "Gochara from the ascendant: passing Venus in the twelfth gives comfort, retreat and pleasant spending."
+  verified: false
   strong:
     - "Restful luxury and private joys can be savoured with a clear conscience."
     - "Art created in solitude may carry unusual beauty in these weeks."
@@ -1847,7 +1979,8 @@ venus_from_lagna_12:
     - "Choose sleep over one more evening of entertainment this month."
     - "Private feelings can be explored in a diary before they are shared."
 venus_from_moon_1:
-  basis: "Phaladeepika ch. 26: Venus over the natal Moon is favoured, giving pleasures and comfort."
+  basis: "Phaladeepika: Venus over the natal Moon is favoured, giving pleasures and comfort."
+  verified: false
   strong:
     - "You feel lovable and light, and it shows in the way people smile back."
     - "Pleasure in music, fragrance and beauty can fill your days."
@@ -1861,7 +1994,8 @@ venus_from_moon_1:
     - "Choose simple delights that leave no regret behind."
     - "A favourite song can soften a rough mood surprisingly fast."
 venus_from_moon_2:
-  basis: "Phaladeepika ch. 26: Venus second from the Moon is favoured, giving wealth and family happiness."
+  basis: "Phaladeepika: Venus second from the Moon is favoured, giving wealth and family happiness."
+  verified: false
   strong:
     - "A sense of plenty warms you, inviting generous and happy moments at home."
     - "Family affection feels sweet and near, so gather everyone."
@@ -1875,7 +2009,8 @@ venus_from_moon_2:
     - "A small gift of time can mean more than an expensive one."
     - "Calm talk about wishes helps family feel included."
 venus_from_moon_3:
-  basis: "Phaladeepika ch. 26: Venus third from the Moon is favoured, giving influence, comfort and respect."
+  basis: "Phaladeepika: Venus third from the Moon is favoured, giving influence, comfort and respect."
+  verified: false
   strong:
     - "Cheerful confidence makes you persuasive and pleasant to be around."
     - "New friendships may bring a lively sense of possibility."
@@ -1889,7 +2024,8 @@ venus_from_moon_3:
     - "Small artistic efforts count, even if no one sees them."
     - "Music during chores can turn a dull hour bright."
 venus_from_moon_4:
-  basis: "Phaladeepika ch. 26: Venus fourth from the Moon is favoured, giving friends, comfort and strength."
+  basis: "Phaladeepika: Venus fourth from the Moon is favoured, giving friends, comfort and strength."
+  verified: false
   strong:
     - "Home feels like a haven of affection that restores you completely."
     - "Warm friendships add a glow to these weeks, so open your door."
@@ -1903,7 +2039,8 @@ venus_from_moon_4:
     - "Reach out to an old friend whose company feels easy."
     - "Gratitude for simple shelter and food quietly lifts the mood."
 venus_from_moon_5:
-  basis: "Phaladeepika ch. 26: Venus fifth from the Moon is favoured, giving joy, affection and gains."
+  basis: "Phaladeepika: Venus fifth from the Moon is favoured, giving joy, affection and gains."
+  verified: false
   strong:
     - "Romance and imagination can make your days feel like a celebration."
     - "Deep happiness through children, art or a beloved may be yours to notice."
@@ -1917,7 +2054,8 @@ venus_from_moon_5:
     - "Let affection be simple, without waiting for the ideal moment."
     - "Doodling or humming is a fine way back to lightness."
 venus_from_moon_6:
-  basis: "Phaladeepika ch. 26: Venus sixth from the Moon can bring friction and discontent, so moderation helps."
+  basis: "Phaladeepika: Venus sixth from the Moon can bring friction and discontent, so moderation helps."
+  verified: false
   strong:
     - "Grace under pressure lets you stay pleasant when others are tense."
     - "You can find beauty in order and enjoy arranging your routine."
@@ -1931,7 +2069,8 @@ venus_from_moon_6:
     - "Rest from social comparison, especially late at night."
     - "Step back from petty quarrels and your calm will return."
 venus_from_moon_7:
-  basis: "Phaladeepika ch. 26: Venus seventh from the Moon can strain relations, so tact and restraint help."
+  basis: "Phaladeepika: Venus seventh from the Moon can strain relations, so tact and restraint help."
+  verified: false
   strong:
     - "Thoughtful affection can deepen a bond when you lead with respect."
     - "Your sense of fairness helps you mend a delicate moment."
@@ -1945,7 +2084,8 @@ venus_from_moon_7:
     - "Give attraction and excitement time to prove their worth."
     - "A little personal space can help closeness return naturally."
 venus_from_moon_8:
-  basis: "Phaladeepika ch. 26: Venus eighth from the Moon is favoured, giving comforts, gains and relief."
+  basis: "Phaladeepika: Venus eighth from the Moon is favoured, giving comforts, gains and relief."
+  verified: false
   strong:
     - "Relief and renewed pleasure can follow as old heaviness lifts."
     - "Intimacy and trust feel rewarding, so be present with those close."
@@ -1959,7 +2099,8 @@ venus_from_moon_8:
     - "Small pleasures can carry you while larger matters settle."
     - "Allow others to care for you without feeling you must repay at once."
 venus_from_moon_9:
-  basis: "Phaladeepika ch. 26: Venus ninth from the Moon is favoured, giving virtue, happiness and fine things."
+  basis: "Phaladeepika: Venus ninth from the Moon is favoured, giving virtue, happiness and fine things."
+  verified: false
   strong:
     - "A blessed, grateful feeling may colour your days, inviting celebration."
     - "Devotion and beauty come together to lift your spirit."
@@ -1973,7 +2114,8 @@ venus_from_moon_9:
     - "Seek out people whose kindness is easy and genuine."
     - "Light a lamp of attention to ordinary blessings and notice your mood."
 venus_from_moon_10:
-  basis: "Phaladeepika ch. 26: Venus tenth from the Moon can bring quarrels or embarrassment, so discretion helps."
+  basis: "Phaladeepika: Venus tenth from the Moon can bring quarrels or embarrassment, so discretion helps."
+  verified: false
   strong:
     - "Poise lets you handle public attention with ease and dignity."
     - "Work that expresses your taste can still bring honest enjoyment."
@@ -1987,7 +2129,8 @@ venus_from_moon_10:
     - "Disappointment passes sooner when you return to your craft."
     - "Think before posting anything you might later wish to take back."
 venus_from_moon_11:
-  basis: "Phaladeepika ch. 26: Venus eleventh from the Moon is favoured, giving friends, ease and prosperity."
+  basis: "Phaladeepika: Venus eleventh from the Moon is favoured, giving friends, ease and prosperity."
+  verified: false
   strong:
     - "Happy company and rising hopes may make you feel wonderfully alive."
     - "Affection from friends can be abundant, so enjoy it wholeheartedly."
@@ -2001,7 +2144,8 @@ venus_from_moon_11:
     - "Old photographs and messages can remind you how loved you are."
     - "Enjoy the hope itself while you work toward it."
 venus_from_moon_12:
-  basis: "Phaladeepika ch. 26: Venus twelfth from the Moon is favoured, giving bed comforts, friends and gains."
+  basis: "Phaladeepika: Venus twelfth from the Moon is favoured, giving bed comforts, friends and gains."
+  verified: false
   strong:
     - "Sweet rest and tender moments can restore you richly."
     - "Losing yourself in art or music may bring blissful calm."
@@ -2016,6 +2160,7 @@ venus_from_moon_12:
     - "Longing softens when you express it through something creative."
 saturn_from_lagna_1:
   basis: "Gochara from the ascendant: passing Saturn over the first matures the self through duty and discipline."
+  verified: false
   strong:
     - "Serious self-development can take deep root over these months if you commit to a routine."
     - "Others increasingly see you as dependable, which prepares you for weightier roles."
@@ -2030,6 +2175,7 @@ saturn_from_lagna_1:
     - "Slow results still count, and a simple journal will help you see them."
 saturn_from_lagna_2:
   basis: "Gochara from the ascendant: passing Saturn in the second builds thrift, measured speech and family duty."
+  verified: false
   strong:
     - "Long-term savings built with discipline now can give you real security."
     - "Your measured words earn respect in family decisions over this period."
@@ -2044,6 +2190,7 @@ saturn_from_lagna_2:
     - "Seek qualified advice before restructuring any significant debt."
 saturn_from_lagna_3:
   basis: "Gochara from the ascendant: Saturn in the third is classically strong, rewarding persistent courage and skill."
+  verified: false
   strong:
     - "Persistent effort can bring notable achievement, so tackle an ambitious skill."
     - "Your endurance is an advantage in any venture that rewards those who stay."
@@ -2058,6 +2205,7 @@ saturn_from_lagna_3:
     - "Finishing modest tasks daily strengthens your resolve for larger ones."
 saturn_from_lagna_4:
   basis: "Gochara from the ascendant: passing Saturn in the fourth asks responsibility at home and care of peace."
+  verified: false
   strong:
     - "Solid improvements to your home can be completed through careful planning."
     - "You can become the steady support your family relies on."
@@ -2072,6 +2220,7 @@ saturn_from_lagna_4:
     - "Tenderness toward your mother or elders eases a heavy atmosphere."
 saturn_from_lagna_5:
   basis: "Gochara from the ascendant: passing Saturn in the fifth deepens serious study and calls for patience with children."
+  verified: false
   strong:
     - "Rigorous study and long creative projects can yield lasting mastery now."
     - "Your guidance gives a young person structure they will later value."
@@ -2086,6 +2235,7 @@ saturn_from_lagna_5:
     - "Encourage small progress in yourself and in those you teach."
 saturn_from_lagna_6:
   basis: "Gochara from the ascendant: Saturn in the sixth is a strong place for service, discipline and overcoming obstacles."
+  verified: false
   strong:
     - "Long standing obstacles can be dismantled through your methodical effort."
     - "Sustained service and diligence may earn you a commanding reputation."
@@ -2100,6 +2250,7 @@ saturn_from_lagna_6:
     - "Avoid prolonging disputes by sticking to documented facts."
 saturn_from_lagna_7:
   basis: "Gochara from the ascendant: passing Saturn in the seventh tests and matures partnerships and agreements."
+  verified: false
   strong:
     - "Commitments made with care can become deeply reliable partnerships."
     - "Mature, long-term clients are likely to value your consistency."
@@ -2114,6 +2265,7 @@ saturn_from_lagna_7:
     - "Warmth must be expressed deliberately while both carry heavy loads."
 saturn_from_lagna_8:
   basis: "Gochara from the ascendant: passing Saturn in the eighth asks patient endurance, research and prudence."
+  verified: false
   strong:
     - "Deep, sustained research can produce insight few others reach."
     - "Putting shared assets and records in lasting order is very achievable."
@@ -2128,6 +2280,7 @@ saturn_from_lagna_8:
     - "Avoid taking on others' financial risks during these months."
 saturn_from_lagna_9:
   basis: "Gochara from the ascendant: passing Saturn in the ninth tests beliefs and builds tested wisdom."
+  verified: false
   strong:
     - "Disciplined higher study can earn you a qualification of lasting worth."
     - "Your principles become sturdier and more practical through experience."
@@ -2142,6 +2295,7 @@ saturn_from_lagna_9:
     - "A small weekly act of service keeps your faith grounded."
 saturn_from_lagna_10:
   basis: "Gochara from the ascendant: passing Saturn in the tenth brings heavy duty and earned standing in work."
+  verified: false
   strong:
     - "Substantial responsibility can establish your authority for the long term."
     - "Excellent process and reliability may make you indispensable where you work."
@@ -2156,6 +2310,7 @@ saturn_from_lagna_10:
     - "Learning a sturdy new skill prepares you for changes at work."
 saturn_from_lagna_11:
   basis: "Gochara from the ascendant: Saturn in the eleventh is classically strong for durable gains."
+  verified: false
   strong:
     - "Rewards for past effort can begin to gather, so plan how to secure them."
     - "Senior and experienced allies may back your long-range goals."
@@ -2170,6 +2325,7 @@ saturn_from_lagna_11:
     - "Keep expectations grounded while continuing to show up."
 saturn_from_lagna_12:
   basis: "Gochara from the ascendant: passing Saturn in the twelfth asks economy, rest and service."
+  verified: false
   strong:
     - "Work linked with foreign places or institutions can grow through persistence."
     - "Meditation or retreat practised seriously may bring profound steadiness."
@@ -2183,7 +2339,8 @@ saturn_from_lagna_12:
     - "Solitude is helpful in measure, so keep one trusted person close."
     - "Review loans, renewals and fees patiently, with advice where needed."
 saturn_from_moon_1:
-  basis: "Phaladeepika ch. 26: Saturn over the natal Moon, the middle of Sade Sati, asks endurance and inner discipline."
+  basis: "Phaladeepika: Saturn over the natal Moon, the middle of Sade Sati, asks endurance and inner discipline."
+  verified: false
   strong:
     - "Emotional maturity can grow remarkably now, giving you a calm others lean on."
     - "You can meet heavy moments with patience and come away wiser."
@@ -2197,7 +2354,8 @@ saturn_from_moon_1:
     - "Lower the bar for busy days and praise yourself for continuing."
     - "A counsellor or wise elder can be good company when thoughts grow dense."
 saturn_from_moon_2:
-  basis: "Phaladeepika ch. 26: Saturn second from the Moon, the closing phase of Sade Sati, calls for care with resources and words."
+  basis: "Phaladeepika: Saturn second from the Moon, the closing phase of Sade Sati, calls for care with resources and words."
+  verified: false
   strong:
     - "Hard earned lessons can turn into wise and confident money habits."
     - "You may feel pressure easing as you organise what you have."
@@ -2211,7 +2369,8 @@ saturn_from_moon_2:
     - "Choose silence over a bitter remark, then speak when rested."
     - "Gratitude for one thing each night gently lifts your outlook."
 saturn_from_moon_3:
-  basis: "Phaladeepika ch. 26: Saturn third from the Moon is favoured, giving position, wealth and vigour."
+  basis: "Phaladeepika: Saturn third from the Moon is favoured, giving position, wealth and vigour."
+  verified: false
   strong:
     - "Relief and solid courage can return, inviting you to build boldly."
     - "You feel hardy and confident, ready for sustained effort."
@@ -2225,7 +2384,8 @@ saturn_from_moon_3:
     - "Keep moving, since action is the friend of a cautious mind."
     - "Trust that past perseverance has made you stronger than you feel."
 saturn_from_moon_4:
-  basis: "Phaladeepika ch. 26: Saturn fourth from the Moon unsettles home comfort, so grounding habits matter."
+  basis: "Phaladeepika: Saturn fourth from the Moon unsettles home comfort, so grounding habits matter."
+  verified: false
   strong:
     - "You have the depth to become a calm centre for your household."
     - "Orderly surroundings and routine can give you lasting inner ease."
@@ -2239,7 +2399,8 @@ saturn_from_moon_4:
     - "Ask for help with household burdens rather than carrying them alone."
     - "Guard your sleep and keep evenings free of heavy topics."
 saturn_from_moon_5:
-  basis: "Phaladeepika ch. 26: Saturn fifth from the Moon can cloud judgement and joy, so measured thought helps."
+  basis: "Phaladeepika: Saturn fifth from the Moon can cloud judgement and joy, so measured thought helps."
+  verified: false
   strong:
     - "Reflective intelligence lets you solve what hasty minds cannot."
     - "Commitment to a creative discipline can steady your emotions."
@@ -2253,7 +2414,8 @@ saturn_from_moon_5:
     - "Seek the company of cheerful people without forcing your own mood."
     - "Return to one simple hobby and let pleasure come slowly."
 saturn_from_moon_6:
-  basis: "Phaladeepika ch. 26: Saturn sixth from the Moon is favoured, giving victory over difficulties and relief."
+  basis: "Phaladeepika: Saturn sixth from the Moon is favoured, giving victory over difficulties and relief."
+  verified: false
   strong:
     - "A sense of relief can spread as you put old troubles to rest."
     - "Calm mastery is available, and daily work may feel rewarding."
@@ -2267,7 +2429,8 @@ saturn_from_moon_6:
     - "A little progress daily will convince your mind that things move."
     - "Forgive yourself for slowness and stay faithful to the task."
 saturn_from_moon_7:
-  basis: "Phaladeepika ch. 26: Saturn seventh from the Moon strains travel and relations, so patience helps."
+  basis: "Phaladeepika: Saturn seventh from the Moon strains travel and relations, so patience helps."
+  verified: false
   strong:
     - "Loyalty and maturity can turn a demanding bond into a dependable one."
     - "You can carry distance or busy schedules with steady affection."
@@ -2281,7 +2444,8 @@ saturn_from_moon_7:
     - "Offer patience first, and warmth tends to return."
     - "A trusted adviser can help when the same discussion keeps circling."
 saturn_from_moon_8:
-  basis: "Phaladeepika ch. 26: Saturn eighth from the Moon (Ashtama Shani) asks care, restraint and perseverance."
+  basis: "Phaladeepika: Saturn eighth from the Moon (Ashtama Shani) asks care, restraint and perseverance."
+  verified: false
   strong:
     - "Great inner resilience can be forged now through calm, steady practice."
     - "You may discover how much you can endure with grace."
@@ -2295,7 +2459,8 @@ saturn_from_moon_8:
     - "Postpone needless risks and let caution work as your friend."
     - "Low spirits deserve attention, so talk openly and seek professional help if they persist."
 saturn_from_moon_9:
-  basis: "Phaladeepika ch. 26: Saturn ninth from the Moon can dim fortune and faith, so steady effort helps."
+  basis: "Phaladeepika: Saturn ninth from the Moon can dim fortune and faith, so steady effort helps."
+  verified: false
   strong:
     - "Sober wisdom lets you hold hope without needing quick proof."
     - "Duty performed with devotion can feel quietly fulfilling."
@@ -2309,7 +2474,8 @@ saturn_from_moon_9:
     - "Disappointment softens when you help someone with less."
     - "Allow questions about meaning to unfold without demanding answers."
 saturn_from_moon_10:
-  basis: "Phaladeepika ch. 26: Saturn tenth from the Moon presses work and reputation, so conduct and persistence matter."
+  basis: "Phaladeepika: Saturn tenth from the Moon presses work and reputation, so conduct and persistence matter."
+  verified: false
   strong:
     - "Composed leadership under pressure can leave you proud of yourself."
     - "Heavy duties may reveal a capacity you had underestimated."
@@ -2323,7 +2489,8 @@ saturn_from_moon_10:
     - "Break an overwhelming duty into pieces small enough to start."
     - "Rest without apology, then return to the next honest step."
 saturn_from_moon_11:
-  basis: "Phaladeepika ch. 26: Saturn eleventh from the Moon is highly favoured, giving gains, honour and relief."
+  basis: "Phaladeepika: Saturn eleventh from the Moon is highly favoured, giving gains, honour and relief."
+  verified: false
   strong:
     - "Satisfaction can run deep as long efforts start to feel worthwhile."
     - "You feel secure and capable, and may enjoy sharing that with others."
@@ -2337,7 +2504,8 @@ saturn_from_moon_11:
     - "Trust your patient habits to keep bringing improvement."
     - "Celebrate persistence itself, which has carried you this far."
 saturn_from_moon_12:
-  basis: "Phaladeepika ch. 26: Saturn twelfth from the Moon opens Sade Sati, asking economy, rest and patience."
+  basis: "Phaladeepika: Saturn twelfth from the Moon opens Sade Sati, asking economy, rest and patience."
+  verified: false
   strong:
     - "Thoughtful preparation now can make a long testing phase far gentler."
     - "Solitary study or meditation may bring you genuine strength."
@@ -2352,6 +2520,7 @@ saturn_from_moon_12:
     - "Take matters slowly, since there is no need to solve everything this month."
 rahu_from_lagna_1:
   basis: "Gochara from the ascendant: passing Rahu over the first amplifies ambition and self-reinvention."
+  verified: false
   strong:
     - "Reinventing how you present yourself can open unfamiliar and exciting doors over these months."
     - "Boldness in unconventional paths is supported when your purpose is honest and clear."
@@ -2366,6 +2535,7 @@ rahu_from_lagna_1:
     - "Daily quiet time helps you separate your own wish from borrowed excitement."
 rahu_from_lagna_2:
   basis: "Gochara from the ascendant: passing Rahu in the second heightens appetite around money, speech and food."
+  verified: false
   strong:
     - "Unusual sources of income can be explored sensibly with proper records."
     - "Your persuasive voice may reach audiences beyond your familiar circle."
@@ -2380,6 +2550,7 @@ rahu_from_lagna_2:
     - "Secure your passwords and confirm every unfamiliar payment request."
 rahu_from_lagna_3:
   basis: "Gochara from the ascendant: Rahu in the third is considered strong for daring, media and enterprise."
+  verified: false
   strong:
     - "Daring initiatives in media, technology or sales can travel remarkably far."
     - "Your courage to try what peers avoid may give you a real edge."
@@ -2394,6 +2565,7 @@ rahu_from_lagna_3:
     - "Choose one bold project and give it patient weekly hours."
 rahu_from_lagna_4:
   basis: "Gochara from the ascendant: passing Rahu in the fourth stirs change and restlessness around home."
+  verified: false
   strong:
     - "Upgrading your home with modern methods can be planned imaginatively."
     - "A move or new neighbourhood may be worth researching with open interest."
@@ -2408,6 +2580,7 @@ rahu_from_lagna_4:
     - "Patient conversations reassure relatives who feel unsettled by new plans."
 rahu_from_lagna_5:
   basis: "Gochara from the ascendant: passing Rahu in the fifth fuels unusual ideas and calls for care with speculation."
+  verified: false
   strong:
     - "Inventive projects mixing art and technology can flourish in surprising ways."
     - "Researching an uncommon subject may set you apart from others."
@@ -2422,6 +2595,7 @@ rahu_from_lagna_5:
     - "Honest conversation with children works better than secret checking."
 rahu_from_lagna_6:
   basis: "Gochara from the ascendant: Rahu in the sixth is considered favourable for defeating competition and solving problems."
+  verified: false
   strong:
     - "Ingenious solutions can put you ahead of rivals and stubborn problems."
     - "Specialised technical work may bring you distinct recognition."
@@ -2436,6 +2610,7 @@ rahu_from_lagna_6:
     - "Steady documentation helps you answer disputes without anxiety."
 rahu_from_lagna_7:
   basis: "Gochara from the ascendant: passing Rahu in the seventh draws unfamiliar partners and public attention."
+  verified: false
   strong:
     - "Partnerships across regions or backgrounds can broaden your horizons."
     - "Public dealings through online channels may expand your market."
@@ -2450,6 +2625,7 @@ rahu_from_lagna_7:
     - "Reassure your partner with time and openness during busy months."
 rahu_from_lagna_8:
   basis: "Gochara from the ascendant: passing Rahu in the eighth intensifies hidden matters, change and research."
+  verified: false
   strong:
     - "Investigating complex or concealed problems may reveal valuable answers."
     - "Digital security and data work can be a fruitful field to learn."
@@ -2464,6 +2640,7 @@ rahu_from_lagna_8:
     - "Slow breathing and facts are good answers to sudden anxiety."
 rahu_from_lagna_9:
   basis: "Gochara from the ascendant: passing Rahu in the ninth turns toward foreign learning and questions of belief."
+  verified: false
   strong:
     - "Study, travel or work connected with other countries can be pursued with vigour."
     - "Fresh philosophies may expand your outlook in creative ways."
@@ -2478,6 +2655,7 @@ rahu_from_lagna_9:
     - "Complete travel documents early and keep copies safe."
 rahu_from_lagna_10:
   basis: "Gochara from the ascendant: passing Rahu in the tenth magnifies career ambition and visibility."
+  verified: false
   strong:
     - "Rapid visibility at work is possible for those who master new methods."
     - "An unconventional role may suit your talents better than expected."
@@ -2492,6 +2670,7 @@ rahu_from_lagna_10:
     - "Steady delivery calms the noise of office rumours."
 rahu_from_lagna_11:
   basis: "Gochara from the ascendant: Rahu in the eleventh is considered highly favourable for gains and wide networks."
+  verified: false
   strong:
     - "Large aspirations have momentum, so approach influential networks with a concrete plan."
     - "Technology and online communities may bring unexpected opportunities for income."
@@ -2506,6 +2685,7 @@ rahu_from_lagna_11:
     - "Return to your main goal whenever new temptations appear."
 rahu_from_lagna_12:
   basis: "Gochara from the ascendant: passing Rahu in the twelfth stirs foreign links, expense and imagination."
+  verified: false
   strong:
     - "Opportunities linked with distant lands can be explored with creative confidence."
     - "Night-time imagination may supply material for art or invention."
@@ -2520,6 +2700,7 @@ rahu_from_lagna_12:
     - "Meditation helps quiet a mind that keeps chasing faraway things."
 rahu_from_moon_1:
   basis: "Gochara from the Moon in classical practice: Rahu over the natal Moon can cloud and excite the mind."
+  verified: false
   strong:
     - "Fresh fascinations may energise you, and purpose will turn them into growth."
     - "You feel willing to leave old limits behind with adventurous curiosity."
@@ -2534,6 +2715,7 @@ rahu_from_moon_1:
     - "Grounding breath, bare feet on grass or gardening can steady you."
 rahu_from_moon_2:
   basis: "Gochara from the Moon in classical practice: Rahu second from the Moon stirs concern over wealth and words."
+  verified: false
   strong:
     - "A hunger to improve your circumstances can become smart, disciplined action."
     - "You feel inventive about earning and may enjoy learning new methods."
@@ -2548,6 +2730,7 @@ rahu_from_moon_2:
     - "Contentment grows when you stop measuring yourself against displayed wealth."
 rahu_from_moon_3:
   basis: "Classical gochara from the Moon treats Rahu in the third as favourable, giving courage and success."
+  verified: false
   strong:
     - "Fearless enthusiasm can carry you into ventures that once intimidated you."
     - "You feel sharp, resourceful and ready to outpace old doubts."
@@ -2562,6 +2745,7 @@ rahu_from_moon_3:
     - "Trust modest progress over dramatic fantasies of success."
 rahu_from_moon_4:
   basis: "Gochara from the Moon in classical practice: Rahu fourth from the Moon disturbs peace of home and heart."
+  verified: false
   strong:
     - "Curiosity about a different way of living can refresh your inner world."
     - "You can welcome change at home with creativity and composure."
@@ -2576,6 +2760,7 @@ rahu_from_moon_4:
     - "Warm routines and calm breathing can quiet unexplained unrest."
 rahu_from_moon_5:
   basis: "Gochara from the Moon in classical practice: Rahu fifth from the Moon can confuse judgement."
+  verified: false
   strong:
     - "Vivid imagination can produce something strikingly original."
     - "You may enjoy unusual subjects that stretch your intelligence."
@@ -2590,6 +2775,7 @@ rahu_from_moon_5:
     - "A wise teacher can help you regain clear perspective."
 rahu_from_moon_6:
   basis: "Classical gochara from the Moon treats Rahu in the sixth as favourable, easing troubles and opposition."
+  verified: false
   strong:
     - "Old worries can lose their grip as you outthink what troubled you."
     - "You feel energetic and astute, well prepared to overcome obstacles."
@@ -2604,6 +2790,7 @@ rahu_from_moon_6:
     - "Calm routine gives you the upper hand over restlessness."
 rahu_from_moon_7:
   basis: "Gochara from the Moon in classical practice: Rahu seventh from the Moon stirs uncertainty in relationships."
+  verified: false
   strong:
     - "Meeting people unlike yourself can be exhilarating and educational."
     - "You can revive a partnership by bringing fresh curiosity to it."
@@ -2618,6 +2805,7 @@ rahu_from_moon_7:
     - "A steady shared habit can reassure both hearts."
 rahu_from_moon_8:
   basis: "Gochara from the Moon in classical practice: Rahu eighth from the Moon can bring anxiety and sudden change."
+  verified: false
   strong:
     - "You can turn uncertainty into discovery through calm investigation."
     - "Interest in life's mysteries may deepen your understanding."
@@ -2632,6 +2820,7 @@ rahu_from_moon_8:
     - "Seek professional support if worry begins to crowd your sleep or work."
 rahu_from_moon_9:
   basis: "Gochara from the Moon in classical practice: Rahu ninth from the Moon unsettles faith and fortune."
+  verified: false
   strong:
     - "Questioning inherited ideas respectfully can leave you wiser."
     - "Dreams of distant places may inspire a well researched plan."
@@ -2646,6 +2835,7 @@ rahu_from_moon_9:
     - "Your own conscience is a worthy guide when voices disagree."
 rahu_from_moon_10:
   basis: "Gochara from the Moon in classical practice: Rahu tenth from the Moon stirs activity and ambition in work."
+  verified: false
   strong:
     - "Ambition can feel electrifying, so direct it toward work you respect."
     - "You may enjoy breaking new ground in your field."
@@ -2660,6 +2850,7 @@ rahu_from_moon_10:
     - "Honesty in small matters protects your peace of mind."
 rahu_from_moon_11:
   basis: "Classical gochara from the Moon treats Rahu in the eleventh as favourable for gains and fulfilled desires."
+  verified: false
   strong:
     - "Big hopes may feel thrillingly possible, and focus can make them practical."
     - "Unexpected friendships can bring delight and opportunity."
@@ -2674,6 +2865,7 @@ rahu_from_moon_11:
     - "Keep working patiently when results do not match your imagination."
 rahu_from_moon_12:
   basis: "Gochara from the Moon in classical practice: Rahu twelfth from the Moon brings restlessness, expense and disturbed rest."
+  verified: false
   strong:
     - "Rich dreams and visions can feed genuine creativity."
     - "You can use solitude to explore ideas far beyond the ordinary."
@@ -2688,6 +2880,7 @@ rahu_from_moon_12:
     - "Reach for real company when you feel adrift."
 ketu_from_lagna_1:
   basis: "Gochara from the ascendant: passing Ketu over the first turns the self inward and toward simplification."
+  verified: false
   strong:
     - "Inner clarity can grow over these months, helping you drop roles that no longer fit."
     - "Focused solitary work may reach unusual depth and quality."
@@ -2702,6 +2895,7 @@ ketu_from_lagna_1:
     - "Small acts of self-care keep you connected with your body and your goals."
 ketu_from_lagna_2:
   basis: "Gochara from the ascendant: passing Ketu in the second loosens attachment and asks care with resources and speech."
+  verified: false
   strong:
     - "Cutting wasteful habits can noticeably strengthen your financial base."
     - "Few but precise words may carry great weight in family matters."
@@ -2716,6 +2910,7 @@ ketu_from_lagna_2:
     - "Check agreements about family money patiently and seek advice where needed."
 ketu_from_lagna_3:
   basis: "Gochara from the ascendant: Ketu in the third is considered favourable for quiet courage and skilled effort."
+  verified: false
   strong:
     - "Quiet, precise courage can achieve what louder efforts miss."
     - "Mastering a technical or manual skill is well supported now."
@@ -2730,6 +2925,7 @@ ketu_from_lagna_3:
     - "Practise one craft calmly without needing applause."
 ketu_from_lagna_4:
   basis: "Gochara from the ascendant: passing Ketu in the fourth brings detachment and reflection around home."
+  verified: false
   strong:
     - "Decluttering your home thoroughly can create remarkable calm."
     - "Returning to ancestral roots or an old place may offer insight."
@@ -2744,6 +2940,7 @@ ketu_from_lagna_4:
     - "Call your mother or an elder, even when conversation feels effortful."
 ketu_from_lagna_5:
   basis: "Gochara from the ascendant: passing Ketu in the fifth favours deep intuitive study and asks care in judgement."
+  verified: false
   strong:
     - "Subjects such as mathematics, languages or philosophy may open in surprising depth."
     - "Intuition supports creative work, particularly when you refine it patiently."
@@ -2758,6 +2955,7 @@ ketu_from_lagna_5:
     - "Enjoy a creative hobby without demanding that it become anything."
 ketu_from_lagna_6:
   basis: "Gochara from the ascendant: Ketu in the sixth is considered favourable for dissolving obstacles and disputes."
+  verified: false
   strong:
     - "Persistent nuisances can be cut away cleanly, so choose one and end it."
     - "Sharp diagnostic ability helps you find root causes at work."
@@ -2772,6 +2970,7 @@ ketu_from_lagna_6:
     - "Stay patient with colleagues whose pace differs from yours."
 ketu_from_lagna_7:
   basis: "Gochara from the ascendant: passing Ketu in the seventh asks conscious attention to partnership."
+  verified: false
   strong:
     - "Relationships can become more genuine as superficial expectations fall away."
     - "Working independently while respecting partners may suit you well."
@@ -2786,6 +2985,7 @@ ketu_from_lagna_7:
     - "Patient listening repairs gaps that silence can widen."
 ketu_from_lagna_8:
   basis: "Gochara from the ascendant: passing Ketu in the eighth deepens inquiry and calls for careful handling of change."
+  verified: false
   strong:
     - "Profound research or occult study may yield genuine understanding."
     - "Letting go of an old burden can happen with surprising ease."
@@ -2800,6 +3000,7 @@ ketu_from_lagna_8:
     - "Choose qualified guidance for any intense practice or major financial step."
 ketu_from_lagna_9:
   basis: "Gochara from the ascendant: passing Ketu in the ninth turns belief from outer form to inner experience."
+  verified: false
   strong:
     - "Direct spiritual experience through practice may matter more than ever."
     - "Traditional texts or wisdom studies can reveal fresh layers."
@@ -2814,6 +3015,7 @@ ketu_from_lagna_9:
     - "Seek a grounded mentor rather than a mysterious promise."
 ketu_from_lagna_10:
   basis: "Gochara from the ascendant: passing Ketu in the tenth loosens attachment to status and refocuses work."
+  verified: false
   strong:
     - "Work of real meaning can draw out your finest precision."
     - "Specialist expertise may bring respect without any self-promotion."
@@ -2828,6 +3030,7 @@ ketu_from_lagna_10:
     - "Ask a mentor to help you connect your work with purpose."
 ketu_from_lagna_11:
   basis: "Gochara from the ascendant: Ketu in the eleventh is considered favourable for gains with light attachment."
+  verified: false
   strong:
     - "Results can arrive through focused work without much chasing."
     - "A smaller, truer circle may open meaningful opportunities."
@@ -2842,6 +3045,7 @@ ketu_from_lagna_11:
     - "Name one aspiration and give it regular effort."
 ketu_from_lagna_12:
   basis: "Gochara from the ascendant: passing Ketu in the twelfth strongly favours retreat, release and contemplation."
+  verified: false
   strong:
     - "Meditation and retreat can reach a rare depth during these months."
     - "Quiet charity or service may feel completely natural."
@@ -2856,6 +3060,7 @@ ketu_from_lagna_12:
     - "Share your inner questions with a sensible companion."
 ketu_from_moon_1:
   basis: "Gochara from the Moon in classical practice: Ketu over the natal Moon brings detachment and subtle unease."
+  verified: false
   strong:
     - "A serene distance from small dramas can leave your mind wonderfully clear."
     - "Intuition speaks quietly now, and stillness helps you hear it."
@@ -2870,6 +3075,7 @@ ketu_from_moon_1:
     - "Sunlight, movement and company help lift a foggy mood, and support is worth asking for."
 ketu_from_moon_2:
   basis: "Gochara from the Moon in classical practice: Ketu second from the Moon unsettles feelings about family and means."
+  verified: false
   strong:
     - "Freedom from excess wanting can make you feel rich already."
     - "Sincere, economical speech may earn you deep trust."
@@ -2884,6 +3090,7 @@ ketu_from_moon_2:
     - "Gentle structure with expenses prevents avoidable worry."
 ketu_from_moon_3:
   basis: "Classical gochara from the Moon treats Ketu in the third as favourable, giving courage and contentment."
+  verified: false
   strong:
     - "Unshakeable calm courage may surprise even you."
     - "You feel light, fearless and happy to act on what is right."
@@ -2898,6 +3105,7 @@ ketu_from_moon_3:
     - "Small finished actions rebuild your sense of drive."
 ketu_from_moon_4:
   basis: "Gochara from the Moon in classical practice: Ketu fourth from the Moon loosens comfort and belonging."
+  verified: false
   strong:
     - "You can find home within yourself through patient stillness."
     - "Reflecting on your upbringing may bring liberating understanding."
@@ -2912,6 +3120,7 @@ ketu_from_moon_4:
     - "Care for a plant or pet to feel gently anchored."
 ketu_from_moon_5:
   basis: "Gochara from the Moon in classical practice: Ketu fifth from the Moon can disturb clarity and ease of mind."
+  verified: false
   strong:
     - "Contemplative insight may arise when you sit quietly with a question."
     - "You can love without clinging, which brings lightness to relationships."
@@ -2926,6 +3135,7 @@ ketu_from_moon_5:
     - "Do something with your hands when the mind feels tangled."
 ketu_from_moon_6:
   basis: "Classical gochara from the Moon treats Ketu in the sixth as favourable, easing troubles and bringing gain."
+  verified: false
   strong:
     - "Troubling matters can fade, leaving you calm and capable."
     - "You feel inwardly strong, unmoved by petty rivalry."
@@ -2940,6 +3150,7 @@ ketu_from_moon_6:
     - "Patience with yourself allows relief to build steadily."
 ketu_from_moon_7:
   basis: "Gochara from the Moon in classical practice: Ketu seventh from the Moon brings distance in relationships."
+  verified: false
   strong:
     - "You can offer a partner spacious, accepting love that asks little."
     - "Solitude and togetherness may find a comfortable balance."
@@ -2954,6 +3165,7 @@ ketu_from_moon_7:
     - "Patient warmth, repeated often, can bridge the gap you sense."
 ketu_from_moon_8:
   basis: "Gochara from the Moon in classical practice: Ketu eighth from the Moon can stir obscure fears and heaviness."
+  verified: false
   strong:
     - "Meditative depth is close by, offering peace beneath the surface."
     - "You can release an old sorrow through sincere reflection."
@@ -2968,6 +3180,7 @@ ketu_from_moon_8:
     - "Regular food, rest and daylight form a gentle safety net for the mind."
 ketu_from_moon_9:
   basis: "Gochara from the Moon in classical practice: Ketu ninth from the Moon unsettles faith and encouragement."
+  verified: false
   strong:
     - "A quiet inner faith can grow that needs no outside proof."
     - "Sitting with wise silence may refresh you more than lectures."
@@ -2982,6 +3195,7 @@ ketu_from_moon_9:
     - "Let hope be rebuilt from small, observable good things."
 ketu_from_moon_10:
   basis: "Gochara from the Moon in classical practice: Ketu tenth from the Moon dims attachment to work and position."
+  verified: false
   strong:
     - "Working without craving praise can feel remarkably peaceful."
     - "Your focus sharpens on what is essential in your duties."
@@ -2996,6 +3210,7 @@ ketu_from_moon_10:
     - "Talk about your doubts with a mentor who knows your strengths."
 ketu_from_moon_11:
   basis: "Classical gochara from the Moon treats Ketu in the eleventh as favourable for gains and happiness."
+  verified: false
   strong:
     - "Deep contentment may accompany your successes, free of restlessness."
     - "Good things can feel like gifts, so receive them with gratitude."
@@ -3010,6 +3225,7 @@ ketu_from_moon_11:
     - "Let small wins please you without hurrying past them."
 ketu_from_moon_12:
   basis: "Gochara from the Moon in classical practice: Ketu twelfth from the Moon draws the mind toward release and withdrawal."
+  verified: false
   strong:
     - "Profound rest and surrender can leave you feeling cleansed."
     - "Contemplation comes easily, offering moments of real bliss."

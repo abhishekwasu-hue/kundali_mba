@@ -1,5 +1,6 @@
 sun_sign_aries:
   basis: "Saravali (effects of signs): the Sun is exalted here, giving courage, initiative and a pioneering will."
+  verified: false
   strong:
     - "Fearless initiative lets you start ventures that later become the model others follow."
     - "Your vitality rises with a fresh challenge, so keep one ambitious goal in front of you."
@@ -14,6 +15,7 @@ sun_sign_aries:
     - "Counting to five before a sharp answer keeps your courage from sounding harsh."
 sun_sign_taurus:
   basis: "Saravali (effects of signs): the Sun in a fixed earthy sign of Venus gives steady purpose tied to resources and comfort."
+  verified: false
   strong:
     - "Determination and good taste help you create things of lasting value."
     - "People rely on your steady resolve when projects stretch over many months."
@@ -28,6 +30,7 @@ sun_sign_taurus:
     - "Letting a small stubborn point go can restore ease with someone close."
 sun_sign_gemini:
   basis: "Saravali (effects of signs): the Sun in a dual airy sign of Mercury gives learning, articulate expression and curiosity."
+  verified: false
   strong:
     - "Bright communication lets you lead by informing, explaining and connecting people."
     - "Many subjects interest you, and that breadth can make you a valued adviser."
@@ -42,6 +45,7 @@ sun_sign_gemini:
     - "Sharing one idea in writing may feel easier than speaking and builds assurance."
 sun_sign_cancer:
   basis: "Saravali (effects of signs): the Sun in the Moon's watery sign joins authority with care and attachment to home."
+  verified: false
   strong:
     - "Protective leadership is your gift, combining firm direction with real concern."
     - "Family and team members flourish when you recognise what each one needs."
@@ -56,6 +60,7 @@ sun_sign_cancer:
     - "Stepping forward for one familiar group can rebuild your willingness to lead."
 sun_sign_leo:
   basis: "Saravali (effects of signs): the Sun in its own sign gives magnanimity, authority, loyalty and creative confidence."
+  verified: false
   strong:
     - "A warm, commanding presence helps people rally to your purpose."
     - "Creative and organisational talent can shine when you take full ownership."
@@ -70,6 +75,7 @@ sun_sign_leo:
     - "Praising another person sincerely often brings your own brightness back."
 sun_sign_virgo:
   basis: "Saravali (effects of signs): the Sun in Mercury's earthy sign gives discernment, service and skill in detail."
+  verified: false
   strong:
     - "Exacting standards and practical sense make your leadership dependable and useful."
     - "You can improve any process by noticing what others overlook."
@@ -84,6 +90,7 @@ sun_sign_virgo:
     - "Organising one shelf or file can restore a feeling of capability."
 sun_sign_libra:
   basis: "Saravali (effects of signs): the Sun is debilitated in Venus's airy sign, so confidence grows through fairness and cooperation."
+  verified: false
   strong:
     - "Diplomatic strength lets you guide people by balancing their interests fairly."
     - "You can build agreements where others see only opposing camps."
@@ -98,6 +105,7 @@ sun_sign_libra:
     - "Morning sunlight and upright posture can support a more assured start."
 sun_sign_scorpio:
   basis: "Saravali (effects of signs): the Sun in Mars's watery sign gives intensity, resolve and penetrating insight."
+  verified: false
   strong:
     - "Fierce determination helps you accomplish what requires courage and discretion."
     - "Your insight into motives can make you an astute guide in complex situations."
@@ -112,6 +120,7 @@ sun_sign_scorpio:
     - "Confiding in someone trustworthy lightens the habit of carrying everything alone."
 sun_sign_sagittarius:
   basis: "Saravali (effects of signs): the Sun in Jupiter's fiery sign gives principle, optimism, teaching and vision."
+  verified: false
   strong:
     - "Inspired vision lets you lead others toward a purpose larger than daily routine."
     - "Teaching and advising flow naturally from your sincere enthusiasm."
@@ -126,6 +135,7 @@ sun_sign_sagittarius:
     - "Keeping one principle in practice all week strengthens faith in yourself."
 sun_sign_capricorn:
   basis: "Saravali (effects of signs): the Sun in Saturn's earthy sign gives industrious ambition that earns authority through effort."
+  verified: false
   strong:
     - "Disciplined ambition can carry you steadily to positions of real responsibility."
     - "You lead by doing the hard work yourself, which others deeply respect."
@@ -140,6 +150,7 @@ sun_sign_capricorn:
     - "Asking an elder how they managed delays can steady your patience."
 sun_sign_aquarius:
   basis: "Saravali (effects of signs): the Sun in Saturn's airy sign turns identity toward groups, ideas and reform."
+  verified: false
   strong:
     - "Independent thought lets you champion improvements that benefit many people."
     - "You can unite unlike people around a fair and forward-looking idea."
@@ -154,6 +165,7 @@ sun_sign_aquarius:
     - "Telling a friend about your unusual idea may bring surprising encouragement."
 sun_sign_pisces:
   basis: "Saravali (effects of signs): the Sun in Jupiter's watery sign gives compassion, imagination and a spiritual sense of purpose."
+  verified: false
   strong:
     - "Compassionate guidance from you can heal tension and lift a whole group."
     - "Imagination and faith help you see a path where facts alone show none."
@@ -168,6 +180,7 @@ sun_sign_pisces:
     - "Accepting help gracefully builds strength you can later share."
 moon_sign_aries:
   basis: "Saravali (effects of signs): the Moon in Mars's fiery sign gives quick, eager and independent emotions."
+  verified: false
   strong:
     - "Your feelings move you to act, which makes you a lively starter and a brave friend."
     - "Low spirits rarely last when a new challenge appears before you."
@@ -182,6 +195,7 @@ moon_sign_aries:
     - "Naming the feeling before acting gives you a moment of real choice."
 moon_sign_taurus:
   basis: "Saravali (effects of signs): the Moon is exalted here, giving calm, contented and persevering emotions."
+  verified: false
   strong:
     - "Deep emotional steadiness makes you a comfort to anyone who is anxious."
     - "You enjoy life's simple goodness, and that contentment supports wise decisions."
@@ -196,6 +210,7 @@ moon_sign_taurus:
     - "Touching soil or tending greenery can settle an unsteady mood."
 moon_sign_gemini:
   basis: "Saravali (effects of signs): the Moon in Mercury's airy sign gives a talkative, curious and adaptable mind."
+  verified: false
   strong:
     - "Talking and learning refresh you, so seek work with varied people and ideas."
     - "Your humour can lighten tense moments and bring people back together."
@@ -210,6 +225,7 @@ moon_sign_gemini:
     - "Staying with one book to the last page trains restful concentration."
 moon_sign_cancer:
   basis: "Saravali (effects of signs): the Moon in its own sign gives tender, protective and intuitive emotions rooted in family."
+  verified: false
   strong:
     - "Rich empathy lets you sense what people need and offer it gracefully."
     - "Strong memory for kindness helps you keep relationships nourished for years."
@@ -224,6 +240,7 @@ moon_sign_cancer:
     - "Asking directly for reassurance spares you long silent waiting."
 moon_sign_leo:
   basis: "Saravali (effects of signs): the Moon in the Sun's fiery sign gives a proud, warm and generous temperament."
+  verified: false
   strong:
     - "Big-hearted warmth makes people feel celebrated in your company."
     - "Confidence in your feelings lets you lead with courage and affection."
@@ -238,6 +255,7 @@ moon_sign_leo:
     - "Music, dance or sunshine can coax a flat mood back to life."
 moon_sign_virgo:
   basis: "Saravali (effects of signs): the Moon in Mercury's earthy sign gives a careful, analytical and service-minded temperament."
+  verified: false
   strong:
     - "Thoughtful attention to detail lets you care for others in practical ways."
     - "Your calm analysis helps a worried person find the next workable step."
@@ -252,6 +270,7 @@ moon_sign_virgo:
     - "Craft work such as stitching or sorting can soothe an uneasy mind."
 moon_sign_libra:
   basis: "Saravali (effects of signs): the Moon in Venus's airy sign seeks harmony, fairness and companionship."
+  verified: false
   strong:
     - "Grace and fairness help you keep a circle of people at peace."
     - "Beautiful surroundings and good company renew your enthusiasm quickly."
@@ -266,6 +285,7 @@ moon_sign_libra:
     - "A friendly walk with one person can ease a lonely evening."
 moon_sign_scorpio:
   basis: "Saravali (effects of signs): the Moon is debilitated here, giving intense, private feeling that matures into depth and resilience."
+  verified: false
   strong:
     - "Emotional courage lets you stay beside others through their hardest conversations."
     - "Perception runs deep in you and can guide research, healing support or art."
@@ -280,6 +300,7 @@ moon_sign_scorpio:
     - "Support from a counsellor is a brave and sensible choice when feelings overwhelm."
 moon_sign_sagittarius:
   basis: "Saravali (effects of signs): the Moon in Jupiter's fiery sign gives a hopeful, frank and freedom-loving temperament."
+  verified: false
   strong:
     - "Buoyant faith helps you recover quickly and encourage those who doubt."
     - "Learning, travel and open skies feed your spirit and widen your plans."
@@ -294,6 +315,7 @@ moon_sign_sagittarius:
     - "Gratitude said before sleep brings back your natural optimism."
 moon_sign_capricorn:
   basis: "Saravali (effects of signs): the Moon in Saturn's earthy sign gives reserved, practical and persevering emotions."
+  verified: false
   strong:
     - "Emotional self-command helps you stay useful when pressure is high."
     - "Your dependable care shows in deeds that people remember."
@@ -308,6 +330,7 @@ moon_sign_capricorn:
     - "Small celebrations of progress teach your heart that effort is enough."
 moon_sign_aquarius:
   basis: "Saravali (effects of signs): the Moon in Saturn's airy sign gives a detached, humane and idea-loving temperament."
+  verified: false
   strong:
     - "Cool objectivity and genuine concern make you a fair friend to many."
     - "Original ideas come to you readily when you mix with varied people."
@@ -322,6 +345,7 @@ moon_sign_aquarius:
     - "Joining a cause with regular meetings turns isolation into belonging."
 moon_sign_pisces:
   basis: "Saravali (effects of signs): the Moon in Jupiter's watery sign gives compassionate, imaginative and devotional emotions."
+  verified: false
   strong:
     - "Gentle compassion lets you comfort people without needing many words."
     - "Art, music and devotion can flow through you with natural beauty."
@@ -336,6 +360,7 @@ moon_sign_pisces:
     - "Sketching or humming for a few minutes may release an unnamed sadness."
 mars_sign_aries:
   basis: "Saravali (effects of signs): Mars in its own fiery sign gives direct courage, speed and independent action."
+  verified: false
   strong:
     - "Decisive energy lets you break new ground while others are still planning."
     - "Courage is close to hand, so volunteer when a first mover is needed."
@@ -350,6 +375,7 @@ mars_sign_aries:
     - "Taking up a simple active sport can give your boldness its voice again."
 mars_sign_taurus:
   basis: "Saravali (effects of signs): Mars in Venus's earthy sign gives slower, determined effort directed at resources and possessions."
+  verified: false
   strong:
     - "Unshakeable perseverance helps you turn effort into tangible assets."
     - "Once roused, you keep working until the structure stands complete."
@@ -364,6 +390,7 @@ mars_sign_taurus:
     - "Breaking a big purchase goal into monthly steps restores eagerness."
 mars_sign_gemini:
   basis: "Saravali (effects of signs): Mars in Mercury's airy sign gives sharp argument, technical cleverness and restless energy."
+  verified: false
   strong:
     - "Quick wit and nimble hands let you solve technical matters inventively."
     - "You argue a case with vigour and can persuade through well-gathered facts."
@@ -378,6 +405,7 @@ mars_sign_gemini:
     - "Hand work such as repair or cooking gathers a fluttering mind."
 mars_sign_cancer:
   basis: "Saravali (effects of signs): Mars is debilitated here, so drive is tied to moods and grows steady through protective purpose."
+  verified: false
   strong:
     - "Fierce loyalty gives you great courage when your family or team needs defending."
     - "Emotional energy can power caring work that others find too demanding."
@@ -392,6 +420,7 @@ mars_sign_cancer:
     - "Keeping meals and sleep regular protects your patience and digestion."
 mars_sign_leo:
   basis: "Saravali (effects of signs): Mars in the Sun's fiery sign gives bold, proud and commanding energy."
+  verified: false
   strong:
     - "Heroic energy and natural command help you carry a team through pressure."
     - "You defend people and principles openly, which earns wholehearted support."
@@ -406,6 +435,7 @@ mars_sign_leo:
     - "A lively outdoor game can reawaken your playful strength."
 mars_sign_virgo:
   basis: "Saravali (effects of signs): Mars in Mercury's earthy sign gives precise, methodical and critical energy."
+  verified: false
   strong:
     - "Meticulous action makes you excellent where accuracy and stamina are both required."
     - "You troubleshoot with patience and leave systems better than you found them."
@@ -420,6 +450,7 @@ mars_sign_virgo:
     - "Cleaning one area vigorously can convert nervous tension into satisfaction."
 mars_sign_libra:
   basis: "Saravali (effects of signs): Mars in Venus's airy sign directs energy through partnership, negotiation and justice."
+  verified: false
   strong:
     - "Courage joined with charm lets you fight for fairness without making enemies."
     - "Joint ventures gain momentum from your lively, persuasive drive."
@@ -434,6 +465,7 @@ mars_sign_libra:
     - "Dance or partner sport may restore flow between effort and ease."
 mars_sign_scorpio:
   basis: "Saravali (effects of signs): Mars in its own watery sign gives concentrated will, endurance and investigative courage."
+  verified: false
   strong:
     - "Intense focus lets you penetrate difficult problems and see them through."
     - "Crisis calls out your finest composure and strategic strength."
@@ -448,6 +480,7 @@ mars_sign_scorpio:
     - "Trusting a partner with part of the task eases the strain of control."
 mars_sign_sagittarius:
   basis: "Saravali (effects of signs): Mars in Jupiter's fiery sign gives righteous, adventurous and principled energy."
+  verified: false
   strong:
     - "Enthusiasm for a worthy cause gives you remarkable daring and reach."
     - "You can train and motivate others with a coach's hearty spirit."
@@ -462,6 +495,7 @@ mars_sign_sagittarius:
     - "Morning movement outdoors renews a tired sense of purpose."
 mars_sign_capricorn:
   basis: "Saravali (effects of signs): Mars is exalted here, giving disciplined, strategic and highly productive energy."
+  verified: false
   strong:
     - "Controlled power and excellent timing help you achieve demanding objectives."
     - "You organise effort like a skilled commander and inspire confidence through results."
@@ -476,6 +510,7 @@ mars_sign_capricorn:
     - "Observing a disciplined senior can show you how to pace ambition."
 mars_sign_aquarius:
   basis: "Saravali (effects of signs): Mars in Saturn's airy sign gives energy for ideals, technology and collective effort."
+  verified: false
   strong:
     - "Inventive drive lets you engineer solutions that serve a large group."
     - "You act bravely on reformist ideas and draw capable volunteers."
@@ -490,6 +525,7 @@ mars_sign_aquarius:
     - "Cooling off before posting strong opinions protects your relationships."
 mars_sign_pisces:
   basis: "Saravali (effects of signs): Mars in Jupiter's watery sign gives energy moved by compassion, imagination and faith."
+  verified: false
   strong:
     - "Compassionate courage lets you act for people who cannot act for themselves."
     - "Creative and intuitive energy can carry artistic or healing support work beautifully."
@@ -504,6 +540,7 @@ mars_sign_pisces:
     - "Working beside a focused friend can lend your intentions a firm edge."
 mercury_sign_aries:
   basis: "Saravali (effects of signs): Mercury in Mars's fiery sign gives quick, direct and argumentative thinking."
+  verified: false
   strong:
     - "Rapid thinking and frank speech help you decide while the opportunity is still open."
     - "You pitch a new idea with infectious confidence that gets things moving."
@@ -518,6 +555,7 @@ mercury_sign_aries:
     - "Preparing an opening line helps you speak up without rushing."
 mercury_sign_taurus:
   basis: "Saravali (effects of signs): Mercury in Venus's earthy sign gives practical, deliberate thought and pleasant speech."
+  verified: false
   strong:
     - "Sensible, measured reasoning makes your financial and practical advice valuable."
     - "A pleasant voice and patient explanation help people accept your ideas."
@@ -532,6 +570,7 @@ mercury_sign_taurus:
     - "Reading aloud for a few minutes builds fluency and ease."
 mercury_sign_gemini:
   basis: "Saravali (effects of signs): Mercury in its own airy sign gives versatility, wit, learning and excellent communication."
+  verified: false
   strong:
     - "Brilliant versatility lets you learn quickly and explain with charm."
     - "Writing, teaching, trading or media can all benefit from your agile mind."
@@ -546,6 +585,7 @@ mercury_sign_gemini:
     - "One screen at a time is a kindly rule for your attention."
 mercury_sign_cancer:
   basis: "Saravali (effects of signs): Mercury in the Moon's watery sign blends thought with memory, feeling and imagination."
+  verified: false
   strong:
     - "Vivid memory and tactful speech help you teach and persuade through stories."
     - "You understand the emotion behind words, which makes your advice tender."
@@ -560,6 +600,7 @@ mercury_sign_cancer:
     - "Noting your feeling beside each decision shows where it colours thought."
 mercury_sign_leo:
   basis: "Saravali (effects of signs): Mercury in the Sun's fiery sign gives confident, expressive and authoritative speech."
+  verified: false
   strong:
     - "Commanding expression lets you present plans that people want to join."
     - "You organise ideas on a grand scale and communicate them with warmth."
@@ -574,6 +615,7 @@ mercury_sign_leo:
     - "Listening without preparing your reply can teach you something valuable."
 mercury_sign_virgo:
   basis: "Saravali (effects of signs): Mercury is exalted in its own sign here, giving superb analysis, accuracy and skill."
+  verified: false
   strong:
     - "Exceptional discrimination lets you sort complex information with precision."
     - "Editing, accounting, analysis or craft can display your refined competence."
@@ -588,6 +630,7 @@ mercury_sign_virgo:
     - "Calming breath before sleep loosens the grip of unfinished details."
 mercury_sign_libra:
   basis: "Saravali (effects of signs): Mercury in Venus's airy sign gives balanced judgement, diplomacy and commercial sense."
+  verified: false
   strong:
     - "Balanced reasoning and graceful words make you a natural negotiator."
     - "You present several viewpoints fairly and then guide people to agreement."
@@ -602,6 +645,7 @@ mercury_sign_libra:
     - "Organising a study partner makes learning lighter and more regular."
 mercury_sign_scorpio:
   basis: "Saravali (effects of signs): Mercury in Mars's watery sign gives a penetrating, secretive and investigative mind."
+  verified: false
   strong:
     - "Incisive thought uncovers causes that surface explanations completely miss."
     - "Research, strategy or audit work can put your probing mind to fine use."
@@ -616,6 +660,7 @@ mercury_sign_scorpio:
     - "Studying a mystery or puzzle channels curiosity away from needless doubt."
 mercury_sign_sagittarius:
   basis: "Saravali (effects of signs): Mercury in Jupiter's fiery sign gives broad, philosophical and candid thinking."
+  verified: false
   strong:
     - "Wide vision in your thinking helps you link facts to meaning."
     - "You teach with good cheer and encourage people to think bigger."
@@ -630,6 +675,7 @@ mercury_sign_sagittarius:
     - "Summarising each page in one line steadies a leaping mind."
 mercury_sign_capricorn:
   basis: "Saravali (effects of signs): Mercury in Saturn's earthy sign gives organised, cautious and pragmatic thinking."
+  verified: false
   strong:
     - "Structured reasoning helps you plan projects that hold together under pressure."
     - "Your concise, realistic advice is prized by people with serious duties."
@@ -644,6 +690,7 @@ mercury_sign_capricorn:
     - "Learning in fixed weekly slots suits you better than sudden cramming."
 mercury_sign_aquarius:
   basis: "Saravali (effects of signs): Mercury in Saturn's airy sign gives original, scientific and socially minded thinking."
+  verified: false
   strong:
     - "Inventive logic lets you see patterns that point toward better systems."
     - "You explain new concepts objectively and attract curious collaborators."
@@ -658,6 +705,7 @@ mercury_sign_aquarius:
     - "Discussion with a study circle reawakens your confidence in your insights."
 mercury_sign_pisces:
   basis: "Saravali (effects of signs): Mercury is debilitated here, so thought works through intuition and imagery and gains from structure."
+  verified: false
   strong:
     - "Poetic intuition helps you communicate what plain statements cannot."
     - "You grasp the whole mood of a matter and can express it gently."
@@ -672,6 +720,7 @@ mercury_sign_pisces:
     - "A fixed study desk and timer give your dreaming mind a friendly boundary."
 jupiter_sign_aries:
   basis: "Saravali (effects of signs): Jupiter in Mars's fiery sign gives enterprising wisdom, frankness and leadership in causes."
+  verified: false
   strong:
     - "Bold optimism and principle help you launch efforts that uplift many."
     - "You guide with energy, showing people they can begin today."
@@ -686,6 +735,7 @@ jupiter_sign_aries:
     - "Learning something active, from a coach or guide, can reignite hope."
 jupiter_sign_taurus:
   basis: "Saravali (effects of signs): Jupiter in Venus's earthy sign gives generous, practical wisdom and love of comfort."
+  verified: false
   strong:
     - "Sound common sense with a generous heart helps wealth and goodwill grow."
     - "You offer advice that is both kind and financially sensible."
@@ -700,6 +750,7 @@ jupiter_sign_taurus:
     - "Planning one modest indulgence helps you resist many careless ones."
 jupiter_sign_gemini:
   basis: "Saravali (effects of signs): Jupiter in Mercury's airy sign gives wide learning and eloquence that benefit from focus."
+  verified: false
   strong:
     - "Eloquent knowledge lets you teach complex matters in a lively manner."
     - "You bridge scholarship and everyday talk to the delight of learners."
@@ -714,6 +765,7 @@ jupiter_sign_gemini:
     - "A discussion partner can help you form a firm and fair view."
 jupiter_sign_cancer:
   basis: "Saravali (effects of signs): Jupiter is exalted here, giving abundant compassion, wisdom, devotion and prosperity of heart."
+  verified: false
   strong:
     - "Profound goodwill lets you nurture people into their best selves."
     - "Wise counsel flows from you, especially on family and education."
@@ -728,6 +780,7 @@ jupiter_sign_cancer:
     - "Protecting your own rest makes future kindness possible."
 jupiter_sign_leo:
   basis: "Saravali (effects of signs): Jupiter in the Sun's fiery sign gives dignified, magnanimous and principled authority."
+  verified: false
   strong:
     - "Noble enthusiasm makes you a mentor whom people remember warmly."
     - "You can lead institutions or teams with fairness and grand vision."
@@ -742,6 +795,7 @@ jupiter_sign_leo:
     - "Attending an uplifting talk or performance can reawaken your vision."
 jupiter_sign_virgo:
   basis: "Saravali (effects of signs): Jupiter in Mercury's earthy sign gives careful, analytical wisdom expressed through service."
+  verified: false
   strong:
     - "Precise knowledge and a helpful spirit make your counsel very practical."
     - "You improve lives through thoughtful systems rather than grand speeches."
@@ -756,6 +810,7 @@ jupiter_sign_virgo:
     - "Simplifying your plan lets optimism find room to work."
 jupiter_sign_libra:
   basis: "Saravali (effects of signs): Jupiter in Venus's airy sign gives fairness, sociable wisdom and skill in alliances."
+  verified: false
   strong:
     - "Just and gracious judgement helps you mediate with lasting success."
     - "Partnerships founded on your principles can bring growth and goodwill."
@@ -770,6 +825,7 @@ jupiter_sign_libra:
     - "A counsellor or mentor can help balance giving with self-respect."
 jupiter_sign_scorpio:
   basis: "Saravali (effects of signs): Jupiter in Mars's watery sign gives searching wisdom, resolve and interest in deeper truths."
+  verified: false
   strong:
     - "Deep conviction and insight let you guide people through complex transformations."
     - "Research into hidden or healing subjects can bring you real understanding."
@@ -784,6 +840,7 @@ jupiter_sign_scorpio:
     - "Letting go of a grudge opens room for good things to return."
 jupiter_sign_sagittarius:
   basis: "Saravali (effects of signs): Jupiter in its own fiery sign gives dharma, teaching, generosity and optimism."
+  verified: false
   strong:
     - "Inspired wisdom and honesty make you a natural teacher and guide."
     - "Opportunities often respond to your faith when effort walks beside it."
@@ -798,6 +855,7 @@ jupiter_sign_sagittarius:
     - "Keeping a small vow you chose yourself restores inner trust."
 jupiter_sign_capricorn:
   basis: "Saravali (effects of signs): Jupiter is debilitated here, so wisdom turns practical and grows through patient duty."
+  verified: false
   strong:
     - "Realistic wisdom lets you turn ideals into dependable institutions and plans."
     - "You grow through responsibility, offering advice tested by experience."
@@ -812,6 +870,7 @@ jupiter_sign_capricorn:
     - "Doing one duty with a cheerful intention slowly changes how it feels."
 jupiter_sign_aquarius:
   basis: "Saravali (effects of signs): Jupiter in Saturn's airy sign gives humane, philosophical and reforming wisdom."
+  verified: false
   strong:
     - "Broad humanitarian vision helps you design good things for society."
     - "You bring thoughtful optimism to groups working for meaningful change."
@@ -826,6 +885,7 @@ jupiter_sign_aquarius:
     - "Reading about solutions rather than problems can refresh your faith."
 jupiter_sign_pisces:
   basis: "Saravali (effects of signs): Jupiter in its own watery sign gives compassion, spiritual learning and gentle prosperity."
+  verified: false
   strong:
     - "Serene wisdom and compassion make your presence deeply reassuring."
     - "Spiritual, creative or charitable pursuits can flourish under your care."
@@ -840,6 +900,7 @@ jupiter_sign_pisces:
     - "Serving a simple meal to someone can restore meaning quickly."
 venus_sign_aries:
   basis: "Saravali (effects of signs): Venus in Mars's fiery sign gives ardent, spontaneous affection and bold taste."
+  verified: false
   strong:
     - "Passionate charm lets you approach people and ideas with attractive boldness."
     - "Your fresh style can set a fashion that others are glad to adopt."
@@ -854,6 +915,7 @@ venus_sign_aries:
     - "Letting someone else choose the plan can gently build harmony."
 venus_sign_taurus:
   basis: "Saravali (effects of signs): Venus in its own earthy sign gives loyal affection, refined senses and love of comfort."
+  verified: false
   strong:
     - "Loyal warmth and fine taste help you build a comfortable, beautiful life."
     - "Music, food, design or finance can profit from your sensory wisdom."
@@ -868,6 +930,7 @@ venus_sign_taurus:
     - "Giving away unused things makes room to enjoy what remains."
 venus_sign_gemini:
   basis: "Saravali (effects of signs): Venus in Mercury's airy sign gives playful, communicative and artistic affection."
+  verified: false
   strong:
     - "Witty, friendly charm makes you delightful company in any gathering."
     - "Words and art blend in you, favouring writing, media or design."
@@ -882,6 +945,7 @@ venus_sign_gemini:
     - "A handwritten note can express what casual texting misses."
 venus_sign_cancer:
   basis: "Saravali (effects of signs): Venus in the Moon's watery sign gives tender, homely and sensitive affection."
+  verified: false
   strong:
     - "Tender devotion lets you make loved ones feel completely at home."
     - "Your feeling for atmosphere helps in hospitality, interiors and caring arts."
@@ -896,6 +960,7 @@ venus_sign_cancer:
     - "Looking through happy photographs with family can rekindle warmth."
 venus_sign_leo:
   basis: "Saravali (effects of signs): Venus in the Sun's fiery sign gives generous, proud and dramatic affection and creativity."
+  verified: false
   strong:
     - "Radiant generosity makes your love and artistry memorable."
     - "You shine at celebrations and can turn them into gifts for others."
@@ -910,6 +975,7 @@ venus_sign_leo:
     - "Wearing something cheerful and going out can lift a dull mood."
 venus_sign_virgo:
   basis: "Saravali (effects of signs): Venus is debilitated here, so affection shows through service and ripens when judgement softens."
+  verified: false
   strong:
     - "Practical devotion shows your love in careful and helpful actions."
     - "A refined eye for detail makes your craft work especially elegant."
@@ -924,6 +990,7 @@ venus_sign_virgo:
     - "Playful time with a partner can matter more than a perfectly ordered home."
 venus_sign_libra:
   basis: "Saravali (effects of signs): Venus in its own airy sign gives harmony, elegance, fair partnership and artistry."
+  verified: false
   strong:
     - "Elegant diplomacy helps you create harmony wherever people gather."
     - "Art, fashion, law or client relations may flourish with your balanced taste."
@@ -938,6 +1005,7 @@ venus_sign_libra:
     - "Fear of being alone lessens through an enjoyable solo outing."
 venus_sign_scorpio:
   basis: "Saravali (effects of signs): Venus in Mars's watery sign gives intense, loyal and private affection."
+  verified: false
   strong:
     - "Magnetic depth lets you love wholeheartedly and protect what you cherish."
     - "Your art can carry strong emotion that moves people deeply."
@@ -952,6 +1020,7 @@ venus_sign_scorpio:
     - "Honest discussion about money and closeness restores ease between two people."
 venus_sign_sagittarius:
   basis: "Saravali (effects of signs): Venus in Jupiter's fiery sign gives idealistic, open-hearted affection and love of culture."
+  verified: false
   strong:
     - "Cheerful generosity in love brings joy and widens your circle."
     - "Culture and travel inspire art or work that others find uplifting."
@@ -966,6 +1035,7 @@ venus_sign_sagittarius:
     - "A colourful cultural evening can refresh a tired heart."
 venus_sign_capricorn:
   basis: "Saravali (effects of signs): Venus in Saturn's earthy sign gives reserved, faithful and practical affection."
+  verified: false
   strong:
     - "Faithful, mature affection helps you build bonds that deepen over time."
     - "Classic taste and discipline can turn art into a solid profession."
@@ -980,6 +1050,7 @@ venus_sign_capricorn:
     - "Joining an art class gives structured space to loosen up."
 venus_sign_aquarius:
   basis: "Saravali (effects of signs): Venus in Saturn's airy sign gives friendly, unconventional and broad affection."
+  verified: false
   strong:
     - "Open-minded warmth helps you befriend people from every background."
     - "Original artistic taste can give your work a distinctive signature."
@@ -994,6 +1065,7 @@ venus_sign_aquarius:
     - "Volunteering at a cultural event can introduce you to kindred spirits."
 venus_sign_pisces:
   basis: "Saravali (effects of signs): Venus is exalted here, giving selfless love, sublime artistry and grace."
+  verified: false
   strong:
     - "Boundless affection and grace let you bring beauty into other lives."
     - "Music, poetry, dance or devotion can express your finest gifts."
@@ -1008,6 +1080,7 @@ venus_sign_pisces:
     - "Restful music and early nights can refill a tired, giving heart."
 saturn_sign_aries:
   basis: "Saravali (effects of signs): Saturn is debilitated in this fiery sign of Mars, so patience and initiative learn to work together."
+  verified: false
   strong:
     - "Courage tempered by caution lets you start hard ventures and sustain them."
     - "You can train impulsive energy into a formidable capacity for work."
@@ -1022,6 +1095,7 @@ saturn_sign_aries:
     - "Slow breathing before action helps you choose rather than react."
 saturn_sign_taurus:
   basis: "Saravali (effects of signs): Saturn in the friendly earthy sign of Venus gives steady accumulation, patience and endurance."
+  verified: false
   strong:
     - "Immense patience helps you create security that lasts for decades."
     - "Careful stewardship of land, money or craft may reward you handsomely."
@@ -1036,6 +1110,7 @@ saturn_sign_taurus:
     - "One small overdue change can prove that change is manageable."
 saturn_sign_gemini:
   basis: "Saravali (effects of signs): Saturn in Mercury's airy sign gives disciplined thought, careful speech and technical study."
+  verified: false
   strong:
     - "Serious, systematic thinking lets you master intricate subjects."
     - "You document and explain with a precision that teams rely on."
@@ -1050,6 +1125,7 @@ saturn_sign_gemini:
     - "Completing one short course restores faith in your own learning."
 saturn_sign_cancer:
   basis: "Saravali (effects of signs): Saturn in the Moon's watery sign asks emotional security to be built patiently."
+  verified: false
   strong:
     - "You can hold a family together with quiet, enduring responsibility."
     - "Sensitivity joined to discipline helps in care work that lasts."
@@ -1064,6 +1140,7 @@ saturn_sign_cancer:
     - "Speaking with a counsellor about old sorrow can be a courageous step."
 saturn_sign_leo:
   basis: "Saravali (effects of signs): Saturn in the Sun's fiery sign asks authority to be earned through humility and steady work."
+  verified: false
   strong:
     - "Disciplined dignity can make you a leader people trust for the long haul."
     - "You give creative ambitions the structure needed to complete them."
@@ -1078,6 +1155,7 @@ saturn_sign_leo:
     - "Creative practice without an audience frees you from fear of judgement."
 saturn_sign_virgo:
   basis: "Saravali (effects of signs): Saturn in Mercury's earthy sign gives thoroughness, method and patient service."
+  verified: false
   strong:
     - "Thorough, methodical work makes you invaluable where errors matter."
     - "You can build procedures that serve long after you have moved on."
@@ -1092,6 +1170,7 @@ saturn_sign_virgo:
     - "Gentle yoga can ease a body that carries the mind's concern."
 saturn_sign_libra:
   basis: "Saravali (effects of signs): Saturn is exalted here, giving justice, maturity, organisation and durable alliances."
+  verified: false
   strong:
     - "Impartial judgement and patience equip you for positions of real trust."
     - "Agreements you shape tend to be fair and able to last."
@@ -1106,6 +1185,7 @@ saturn_sign_libra:
     - "Balance returns by giving work and relationships their own fixed hours."
 saturn_sign_scorpio:
   basis: "Saravali (effects of signs): Saturn in Mars's watery sign gives intense endurance, secrecy and strategic caution."
+  verified: false
   strong:
     - "Formidable resolve lets you complete difficult research or restructuring."
     - "You guard confidences and keep your head in serious situations."
@@ -1120,6 +1200,7 @@ saturn_sign_scorpio:
     - "Quiet meditation builds calm strength a little at a time."
 saturn_sign_sagittarius:
   basis: "Saravali (effects of signs): Saturn in Jupiter's fiery sign gives principled responsibility and mature judgement."
+  verified: false
   strong:
     - "Grounded principle makes you a respected guide in education or public duty."
     - "You give lofty ideals a practical programme that works."
@@ -1134,6 +1215,7 @@ saturn_sign_sagittarius:
     - "Finishing a postponed study goal can revive self-respect."
 saturn_sign_capricorn:
   basis: "Saravali (effects of signs): Saturn in its own earthy sign gives industry, prudence, organisation and worldly endurance."
+  verified: false
   strong:
     - "Exceptional perseverance and practicality help you build something substantial."
     - "Management comes naturally, since you understand time, cost and duty."
@@ -1148,6 +1230,7 @@ saturn_sign_capricorn:
     - "Asking for support shows wisdom, so try it with one task."
 saturn_sign_aquarius:
   basis: "Saravali (effects of signs): Saturn in its own airy sign gives steadfast ideals, social responsibility and systematic thought."
+  verified: false
   strong:
     - "Far-sighted discipline lets you build institutions that serve many."
     - "You combine original thinking with the patience to carry it out."
@@ -1162,6 +1245,7 @@ saturn_sign_aquarius:
     - "A digital rest each evening can lighten an overburdened head."
 saturn_sign_pisces:
   basis: "Saravali (effects of signs): Saturn in Jupiter's watery sign gives devoted service, patience and reflective maturity."
+  verified: false
   strong:
     - "Quiet devotion and endurance let you serve noble causes faithfully."
     - "You give form to imagination and can complete contemplative or artistic work."
@@ -1176,6 +1260,7 @@ saturn_sign_pisces:
     - "Faith can be rebuilt patiently through repeating one peaceful ritual."
 rahu_sign_aries:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Mars-like daring and self-assertion."
+  verified: false
   strong:
     - "Audacious drive lets you pioneer where rules are still unwritten."
     - "You promote your own vision with a confidence that attracts attention."
@@ -1190,6 +1275,7 @@ rahu_sign_aries:
     - "Cooling breath and a short wait protect you from heated choices."
 rahu_sign_taurus:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies the Venusian wish for wealth and comfort."
+  verified: false
   strong:
     - "Keen appetite for success helps you create wealth through inventive means."
     - "You have a flair for luxury, branding or modern produce that can pay."
@@ -1204,6 +1290,7 @@ rahu_sign_taurus:
     - "Mindful meals can calm an anxious urge to accumulate."
 rahu_sign_gemini:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Mercury-like cleverness and communication."
+  verified: false
   strong:
     - "Dazzling adaptability with words and technology opens unusual doors."
     - "You can spot a trend early and explain it persuasively."
@@ -1218,6 +1305,7 @@ rahu_sign_gemini:
     - "Writing honestly each night helps you hear your own view."
 rahu_sign_cancer:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies the Moon-like need for belonging and security."
+  verified: false
   strong:
     - "Intuition about public feeling can bring success in unconventional ways."
     - "You create new kinds of home, care or food ventures with imagination."
@@ -1232,6 +1320,7 @@ rahu_sign_cancer:
     - "Tending a plant teaches that security grows gradually."
 rahu_sign_leo:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies the solar wish for recognition and command."
+  verified: false
   strong:
     - "Magnetic ambition and showmanship can place you in the public eye."
     - "Bold creative concepts from you may capture large audiences."
@@ -1246,6 +1335,7 @@ rahu_sign_leo:
     - "Honest reflection on your motives restores a settled confidence."
 rahu_sign_virgo:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Mercury-like analysis and problem solving."
+  verified: false
   strong:
     - "Ingenious analysis helps you optimise processes in surprising ways."
     - "Data, health technology or specialised service may suit your inventiveness."
@@ -1260,6 +1350,7 @@ rahu_sign_virgo:
     - "Reliable information and professional guidance calm speculation about symptoms."
 rahu_sign_libra:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Venusian diplomacy and hunger for alliances."
+  verified: false
   strong:
     - "Charm and strategic sense let you forge influential partnerships."
     - "You excel at marketing, negotiation or creative commerce across borders."
@@ -1274,6 +1365,7 @@ rahu_sign_libra:
     - "Quiet art practice can restore an inner sense of balance."
 rahu_sign_scorpio:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Mars-like intensity and fascination with secrets."
+  verified: false
   strong:
     - "Relentless curiosity helps you uncover what others cannot."
     - "Investigation, cyber work or deep research may reward your intensity."
@@ -1288,6 +1380,7 @@ rahu_sign_scorpio:
     - "Trusted professional help is wise when intense feelings stay for long."
 rahu_sign_sagittarius:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Jupiter-like seeking across belief and distance."
+  verified: false
   strong:
     - "Expansive curiosity carries you to foreign ideas and rich experiences."
     - "You can modernise teaching and reach learners far away."
@@ -1302,6 +1395,7 @@ rahu_sign_sagittarius:
     - "Humble service can quiet the wish to appear wise."
 rahu_sign_capricorn:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Saturn-like ambition for worldly position."
+  verified: false
   strong:
     - "Shrewd persistence helps you climb quickly in large organisations."
     - "You adopt new tools to build durable achievements."
@@ -1316,6 +1410,7 @@ rahu_sign_capricorn:
     - "Steady small progress can replace the search for shortcuts."
 rahu_sign_aquarius:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here joins Saturn's airy sign to amplify innovation and networks."
+  verified: false
   strong:
     - "Visionary ideas and technical flair can reach a very large audience."
     - "You gather diverse networks that open exceptional possibilities."
@@ -1330,6 +1425,7 @@ rahu_sign_aquarius:
     - "Evening quiet helps an electric mind come to rest."
 rahu_sign_pisces:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Rahu here amplifies Jupiter's watery imagination and longing."
+  verified: false
   strong:
     - "Extraordinary imagination can create art or ventures that feel enchanting."
     - "Global, healing or spiritual themes may offer you original work."
@@ -1344,6 +1440,7 @@ rahu_sign_pisces:
     - "Mindful prayer with a simple focus can settle vague longing."
 ketu_sign_aries:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detached, instinctive Mars-like action."
+  verified: false
   strong:
     - "Instinctive courage lets you act cleanly without seeking credit."
     - "Sudden technical or athletic skill may surface when you are focused."
@@ -1358,6 +1455,7 @@ ketu_sign_aries:
     - "Self-assurance grows by deciding small things promptly."
 ketu_sign_taurus:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detachment from possessions and settled comforts."
+  verified: false
   strong:
     - "Freedom from excess lets you enjoy quality without being owned by it."
     - "An innate feel for sound, land or value may guide you well."
@@ -1372,6 +1470,7 @@ ketu_sign_taurus:
     - "Gardening can reconnect you with patient enjoyment."
 ketu_sign_gemini:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives intuitive, unconventional Mercury-like thought."
+  verified: false
   strong:
     - "You grasp meanings behind words and can express them with startling economy."
     - "Coding, symbols or languages may feel strangely familiar to you."
@@ -1386,6 +1485,7 @@ ketu_sign_gemini:
     - "Reading slowly with a pencil anchors an elusive attention."
 ketu_sign_cancer:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives inward, detached Moon-like feeling."
+  verified: false
   strong:
     - "Deep intuition and emotional independence help you support others calmly."
     - "You can nurture without clinging, which is a rare and kind gift."
@@ -1400,6 +1500,7 @@ ketu_sign_cancer:
     - "Gentle journalling helps you locate what you actually feel."
 ketu_sign_leo:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detachment from applause and quiet authority."
+  verified: false
   strong:
     - "Unassuming confidence lets you lead from behind with great effect."
     - "Creative or spiritual insight may flow when ego steps aside."
@@ -1414,6 +1515,7 @@ ketu_sign_leo:
     - "Purpose returns by mentoring someone who is just starting."
 ketu_sign_virgo:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives subtle, detached analytical skill."
+  verified: false
   strong:
     - "A fine instinct for flaws lets you correct what instruments miss."
     - "Healing support, research or precise craft may draw on your subtle mind."
@@ -1428,6 +1530,7 @@ ketu_sign_virgo:
     - "Worries shrink when you consult someone qualified instead of guessing."
 ketu_sign_libra:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detachment within partnership and social harmony."
+  verified: false
   strong:
     - "Impartiality born of detachment makes you a remarkably fair adviser."
     - "You value genuine connection over social display."
@@ -1442,6 +1545,7 @@ ketu_sign_libra:
     - "Indecision passes if you follow your first calm judgement after checking facts."
 ketu_sign_scorpio:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives penetrating, liberating Mars-like depth."
+  verified: false
   strong:
     - "Fearless inner sight helps you understand what lies deepest."
     - "Occult study, research or crisis support may reveal real talent."
@@ -1456,6 +1560,7 @@ ketu_sign_scorpio:
     - "Focused breathing can turn restless intensity into steady calm."
 ketu_sign_sagittarius:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives an inborn but independent sense of dharma."
+  verified: false
   strong:
     - "Innate wisdom lets you find meaning without borrowing anyone's formula."
     - "Scriptural or philosophical study may come with unusual ease."
@@ -1470,6 +1575,7 @@ ketu_sign_sagittarius:
     - "A morning gratitude practice can rekindle reverence."
 ketu_sign_capricorn:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives dutiful action with detachment from status."
+  verified: false
   strong:
     - "Capable effort without craving position makes you trustworthy with power."
     - "You complete structural or technical duties with surprising ease."
@@ -1484,6 +1590,7 @@ ketu_sign_capricorn:
     - "Gentle stretching eases stiffness and restores willingness."
 ketu_sign_aquarius:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here gives detached participation in Saturn-like collective concerns."
+  verified: false
   strong:
     - "Objective insight lets you guide groups without being swept along."
     - "Unusual scientific or social understanding may arise quite naturally."
@@ -1498,6 +1605,7 @@ ketu_sign_aquarius:
     - "Time in nature can calm a mind that feels far from everyone."
 ketu_sign_pisces:
   basis: "BPHS: a node takes the colour of its sign and sign lord; Ketu here favours surrender, meditation and intuitive compassion."
+  verified: false
   strong:
     - "Profound spiritual sensitivity can give you lasting serenity."
     - "Intuition guides your art, care or contemplation beautifully."

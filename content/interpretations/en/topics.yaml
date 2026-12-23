@@ -1,5 +1,6 @@
 topic_career:
   basis: "BPHS tenth-house chapters: work is judged from the tenth house, its lord and steady action."
+  verified: false
   strong:
     - "Your working life can move forward well if you name the role you want and prepare for it."
     - "Ask for a meeting about growth and bring a short list of results you have delivered."
@@ -17,6 +18,7 @@ topic_career:
     - "Ask two honest colleagues what you do well, then look for duties that call for it."
 topic_money:
   basis: "BPHS second and eleventh house chapters: savings and gains grow through care and order."
+  verified: false
   strong:
     - "Your finances can strengthen when rising income is matched by a rising share of savings."
     - "Write down goals with amounts and dates, then give each its own separate fund."
@@ -34,6 +36,7 @@ topic_money:
     - "Delay optional purchases by a few days and see how many still seem worthwhile."
 topic_trading:
   basis: "Phaladeepika fifth and eighth house principle: speculative judgement asks for restraint and records."
+  verified: false
   strong:
     - "Good judgement stays useful when you write your rules before the day begins and follow them."
     - "Decide the most you are willing to lose, and stop for the day once you reach it."
@@ -51,6 +54,7 @@ topic_trading:
     - "If the urge to act feels hard to control, seek support from a qualified counsellor."
 topic_education:
   basis: "BPHS fourth and fifth house chapters: schooling and intelligence grow with steady study."
+  verified: false
   strong:
     - "Learning is a promising road for you, so choose a course that stretches your understanding."
     - "Compare syllabi, faculty and outcomes before settling on where to study."
@@ -68,6 +72,7 @@ topic_education:
     - "Value completion over perfection, since each finished unit builds your readiness for more."
 topic_marriage:
   basis: "BPHS seventh-house chapters: partnership is supported by respect, clarity and care."
+  verified: false
   strong:
     - "Warm companionship can deepen when you express gratitude for ordinary, everyday care."
     - "If you are seeking a partner, meet people through settings that share your values."
@@ -85,6 +90,7 @@ topic_marriage:
     - "Stay clear about your own values while remaining willing to learn about theirs."
 topic_children:
   basis: "BPHS fifth-house chapters: children and their guidance are nurtured through attention and example."
+  verified: false
   strong:
     - "Your bond with children can flourish through shared stories, play and honest conversation."
     - "Encourage each child's particular interest without measuring it against another's."
@@ -102,6 +108,7 @@ topic_children:
     - "Care for your own rest too, because patience comes more readily when you are refreshed."
 topic_home:
   basis: "BPHS fourth-house chapters: home, land and vehicles are judged with patient planning."
+  verified: false
   strong:
     - "Plans for a better home can advance when you define your needs before viewing options."
     - "Examine location, documents and total costs with care before committing to any property."
@@ -119,6 +126,7 @@ topic_home:
     - "Small regular savings can bring a larger housing wish gradually within view."
 topic_health:
   basis: "BPHS first and sixth house chapters: vitality is supported by routine; medical matters belong to professionals."
+  verified: false
   strong:
     - "Make good use of your vitality with regular meals, movement and enough restful sleep."
     - "A preventive check with a qualified doctor is a sensible part of caring for yourself."
@@ -136,6 +144,7 @@ topic_health:
     - "Gentle walking and calm breathing may support your sense of ease alongside professional care."
 topic_travel:
   basis: "BPHS third, ninth and twelfth house chapters: short, long and foreign journeys."
+  verified: false
   strong:
     - "Journeys can widen your prospects when each one has a clear purpose and plan."
     - "For work or study abroad, research requirements early and keep every document current."
@@ -153,6 +162,7 @@ topic_travel:
     - "A virtual course or contact can open distant opportunities while you prepare."
 topic_spiritual:
   basis: "BPHS ninth and twelfth house chapters: faith, teachers and inner practice."
+  verified: false
   strong:
     - "Your inner life can deepen through a daily practice chosen with sincerity and understanding."
     - "Study a respected text slowly and test its advice in your ordinary conduct."
@@ -170,6 +180,7 @@ topic_spiritual:
     - "Choose what brings you honesty and calm, and move at your own pace."
 topic_timing:
   basis: "Phaladeepika dasha and transit chapters: periods colour opportunity, while effort decides use."
+  verified: false
   strong:
     - "When support runs high, put your most important request or launch on the calendar."
     - "Complete preparation beforehand so that you can act promptly when an opening appears."

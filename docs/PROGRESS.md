@@ -27,3 +27,12 @@
 - Questions are classified by keywords (`content/questions/keywords.yaml`); unclear ones offer two topics in the app.
 - Samples: `docs/review/` (Markdown and PDF). Screenshots: `docs/screenshots/question-choices-mr-{390,1280}.png`.
 
+
+## Reply to the change order 4 report (2026-12-23)
+
+- Citations: chapter numbers removed from all 2,070 `basis` fields, `verified: false` added, lint rule added; a test
+  checks that no report shows a citation.
+- Naturalness pass (AI editors, not a native reader): Marathi 3,448 and Hindi 3,908 of 6,243 sentences rewritten.
+- Review pack: `docs/review/library_mr.md`, `library_hi.md`, `HOW_TO_REVIEW.md`; CI checks they are current.
+- Repository cleanup in its own commit (`app.py`, `requirements.txt`, `fonts/`), new README; repository renamed to
+  `kundali_mba`.

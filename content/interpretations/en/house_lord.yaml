@@ -1,5 +1,6 @@
 lord_1_in_1:
   basis: "BPHS, effects of house lords: the ruler of the self placed in the self gives self-reliance and a strong constitution."
+  verified: false
   strong:
     - Your own judgement is a reliable guide, so take the lead in matters that shape your life.
     - People sense your self-assurance quickly, which helps you begin new things without waiting for permission.
@@ -14,6 +15,7 @@ lord_1_in_1:
     - Caring for your body with regular meals and movement gives your confidence a firm base.
 lord_1_in_2:
   basis: "BPHS, effects of house lords: the ruler of the self placed with wealth and family turns personal effort toward savings and kin."
+  verified: false
   strong:
     - Your own efforts can build solid savings, especially when your word and your name stand behind your work.
     - Family members are likely to value your initiative, so offer to organise shared plans and budgets.
@@ -28,6 +30,7 @@ lord_1_in_2:
     - Write down what you earn and spend for a month, and your choices will feel far more in your hands.
 lord_1_in_3:
   basis: "BPHS, effects of house lords: the ruler of the self placed with courage and siblings makes a person enterprising and self-made."
+  verified: false
   strong:
     - You can shape your own path through bold effort, so act on the idea you keep returning to.
     - Writing, selling or presenting your thoughts suits your character and can carry your name further.
@@ -42,6 +45,7 @@ lord_1_in_3:
     - A simple weekly plan of small attempts can turn hesitant effort into dependable drive.
 lord_1_in_4:
   basis: "BPHS, effects of house lords: the ruler of the self placed with home and mother gives comfort, rootedness and care for property."
+  verified: false
   strong:
     - You draw real strength from home, so build a space where your best thinking can happen.
     - Your personal effort can bring comfort, property or a settled base when you plan ahead.
@@ -56,6 +60,7 @@ lord_1_in_4:
     - Ask an elder about your early strengths, and let that memory guide how you care for yourself now.
 lord_1_in_5:
   basis: "BPHS, effects of house lords: the ruler of the self placed with intellect and children gives a creative, thoughtful and teaching nature."
+  verified: false
   strong:
     - Your intelligence is part of your identity, so put original ideas where others can see them.
     - Guiding children or students can bring out your finest qualities and give you lasting joy.
@@ -70,6 +75,7 @@ lord_1_in_5:
     - Teach someone a simple thing you know, and you may discover how much you already understand.
 lord_1_in_6:
   basis: "BPHS, effects of house lords: the ruler of the self placed with service and competition asks for disciplined habits and meets rivals by effort."
+  verified: false
   strong:
     - You can turn challenges into advantage, because solving daily problems brings out your stamina.
     - Service, competitive exams or demanding work may suit you well when you bring regular discipline.
@@ -84,6 +90,7 @@ lord_1_in_6:
     - Regular checks with a qualified health professional and steady routines help you feel equal to your tasks.
 lord_1_in_7:
   basis: "BPHS, effects of house lords: the ruler of the self placed with partnership directs identity toward marriage, clients and public dealing."
+  verified: false
   strong:
     - You come alive in partnership, so choose collaborators who bring out your generous side.
     - Dealing with clients or the public can carry your name far when you stay genuine.
@@ -98,6 +105,7 @@ lord_1_in_7:
     - Before agreeing to any joint venture, check the terms calmly and take time to reflect.
 lord_1_in_8:
   basis: "BPHS, effects of house lords: the ruler of the self placed with change and hidden matters gives depth, research ability and reinvention."
+  verified: false
   strong:
     - You have the depth to reinvent yourself, so treat change as a chance to show new strength.
     - Research, investigation or problem solving can reward your patience and sharp attention.
@@ -112,6 +120,7 @@ lord_1_in_8:
     - Sharing a heavy thought with a trusted person often turns it into a plan you can follow.
 lord_1_in_9:
   basis: "BPHS, effects of house lords: the ruler of the self placed with dharma and fortune gives good support from teachers and principled living."
+  verified: false
   strong:
     - Your principles open doors, so let what you believe in guide the direction you take.
     - Teachers, mentors or your father figure can lift you quickly when you ask and listen.
@@ -126,6 +135,7 @@ lord_1_in_9:
     - A short act of service can reconnect you with purpose and renew your hope.
 lord_1_in_10:
   basis: "BPHS, effects of house lords: the ruler of the self placed with career gives recognition earned through one's own actions."
+  verified: false
   strong:
     - Your work and your identity travel together, so take visible responsibility where you can shine.
     - Leadership roles may come naturally when you act with integrity and keep your commitments.
@@ -140,6 +150,7 @@ lord_1_in_10:
     - Define your own measure of success so that others' opinions do not shake your effort.
 lord_1_in_11:
   basis: "BPHS, effects of house lords: the ruler of the self placed with gains brings income and support through friends and personal effort."
+  verified: false
   strong:
     - Your initiative can attract gains, especially when you share your hopes with capable friends.
     - Networks respond warmly to you, so join groups where your abilities can be useful.
@@ -154,6 +165,7 @@ lord_1_in_11:
     - Offer help in a community group first, and support is likely to return to you in time.
 lord_1_in_12:
   basis: "BPHS, effects of house lords: the ruler of the self placed with expenses and distant places favours foreign links, retreat and selfless work."
+  verified: false
   strong:
     - You can thrive far from familiar ground, so consider distant places or global links with confidence.
     - Quiet reflection refills your energy and reveals choices that noisy days would hide.
@@ -168,6 +180,7 @@ lord_1_in_12:
     - Stay linked with one supportive person while you work alone, and isolation is less likely to settle in.
 lord_2_in_1:
   basis: "BPHS, effects of house lords: the ruler of wealth placed in the self ties earning and family values to one's own personality."
+  verified: false
   strong:
     - Your manner and speech can draw resources toward you, so present your skills with quiet pride.
     - Family values give you a firm identity that helps you make sound money choices.
@@ -182,6 +195,7 @@ lord_2_in_1:
     - List the abilities that others value in you, and develop one of them this month.
 lord_2_in_2:
   basis: "BPHS, effects of house lords: the ruler of wealth placed in its own field supports accumulation, family harmony and persuasive speech."
+  verified: false
   strong:
     - You have a fine instinct for keeping what you earn, so put it toward a long-range goal.
     - Your words carry weight in the family, which makes you a natural settler of shared matters.
@@ -196,6 +210,7 @@ lord_2_in_2:
     - Keep bills, receipts and documents in one place so that money matters feel simple.
 lord_2_in_3:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with effort and communication supports income through skill, writing and siblings."
+  verified: false
   strong:
     - Your communication skill can turn into income, so write, teach or present with confidence.
     - Bold and practical effort can multiply your earnings when you act promptly on good openings.
@@ -210,6 +225,7 @@ lord_2_in_3:
     - Speak up about your fair price, practising the words until they feel easy.
 lord_2_in_4:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with home favours property, vehicles and resources shared with the mother."
+  verified: false
   strong:
     - Your savings can grow into a comfortable home, so plan property goals with patient care.
     - Family support, especially from your mother's side, may help your resources take root.
@@ -224,6 +240,7 @@ lord_2_in_4:
     - Gather property and family papers into order, asking a qualified adviser where anything is unclear.
 lord_2_in_5:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with intellect links earnings to knowledge, creativity and children."
+  verified: false
   strong:
     - Your knowledge is a valuable asset, so teaching, advising or creating can reward you well.
     - Thoughtful planning lets you build resources that support your children and your own studies.
@@ -238,6 +255,7 @@ lord_2_in_5:
     - Turn a hobby into a small practice project, observing calmly whether people value it.
 lord_2_in_6:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with service and debts builds money through steady work and careful repayment."
+  verified: false
   strong:
     - Disciplined service can bring reliable earnings, and your knack for solving problems increases their value.
     - You can clear obligations skilfully by planning repayments and keeping to them.
@@ -252,6 +270,7 @@ lord_2_in_6:
     - Speak with a qualified financial adviser if repayments feel heavy, and follow a plan you understand.
 lord_2_in_7:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with partnership brings resources through marriage, trade and clients."
+  verified: false
   strong:
     - Partnerships can increase your prosperity, so choose associates whose values match your family's.
     - Persuasive speech helps you win clients and agree fair terms with ease.
@@ -266,6 +285,7 @@ lord_2_in_7:
     - Check the background of any new business associate before sharing funds or plans.
 lord_2_in_8:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with shared resources and change asks for prudent records and care with joint funds."
+  verified: false
   strong:
     - You can manage shared or inherited resources wisely by combining research with patience.
     - Skill in finding hidden value may serve you well in audits, research or insurance work.
@@ -280,6 +300,7 @@ lord_2_in_8:
     - Consult a qualified adviser on inheritance or joint money matters rather than relying on hearsay.
 lord_2_in_9:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with fortune and dharma supports prosperity through learning, guidance and fair conduct."
+  verified: false
   strong:
     - Honest earning and good guidance can lift your resources, so invite wise counsel.
     - Family values and learning may open profitable paths in teaching, publishing or travel.
@@ -294,6 +315,7 @@ lord_2_in_9:
     - Give a small amount of time or goods to others, and gratitude can steady your outlook.
 lord_2_in_10:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with career makes profession the main source of family prosperity."
+  verified: false
   strong:
     - Your career can become a dependable source of wealth when you take on responsible roles.
     - Clear and confident speech at work may earn you trust and better reward.
@@ -308,6 +330,7 @@ lord_2_in_10:
     - Save a slice of every salary before lifestyle costs can absorb it.
 lord_2_in_11:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with gains is a classic combination for steady accumulation."
+  verified: false
   strong:
     - Earnings and savings support each other well for you, so set ambitious yet practical targets.
     - Friends and associates can introduce profitable openings when you nurture those bonds.
@@ -322,6 +345,7 @@ lord_2_in_11:
     - Review subscriptions and habits, and move what you free into savings.
 lord_2_in_12:
   basis: "BPHS, effects of house lords: the ruler of wealth placed with expenses favours spending for good causes and earnings from distant places."
+  verified: false
   strong:
     - Dealings with distant places can bring earnings, provided you track each outflow carefully.
     - You can give generously and still stay secure when giving has its own budget.
@@ -336,6 +360,7 @@ lord_2_in_12:
     - Cook simple meals at home more often, which helps both health and budget.
 lord_3_in_1:
   basis: "BPHS, effects of house lords: the ruler of courage placed in the self gives a bold, self-made and communicative nature."
+  verified: false
   strong:
     - Daring is written into your manner, so volunteer for the task that others hesitate to start.
     - Your lively way of expressing yourself can win attention in writing, media or sales.
@@ -350,6 +375,7 @@ lord_3_in_1:
     - Keep a list of things you dared to try, and read it when doubt appears.
 lord_3_in_2:
   basis: "BPHS, effects of house lords: the ruler of effort placed with wealth and speech links earnings to enterprise and communication."
+  verified: false
   strong:
     - Your initiative can fill the family purse, especially through skills of speech or writing.
     - Persuasive words help you turn a good idea into a paying arrangement.
@@ -364,6 +390,7 @@ lord_3_in_2:
     - Read aloud for a few minutes daily to build a clearer and more confident voice.
 lord_3_in_3:
   basis: "BPHS, effects of house lords: the ruler of courage placed in its own field strengthens valour, siblings and skill of hand and word."
+  verified: false
   strong:
     - Your willpower is a real gift, so take on ventures that reward persistence and nerve.
     - Writing, performing or craft work can flourish when you give it serious attention.
@@ -378,6 +405,7 @@ lord_3_in_3:
     - Keep a notebook of ideas and act on the easiest one within the week.
 lord_3_in_4:
   basis: "BPHS, effects of house lords: the ruler of effort placed with home brings initiative in property, household and learning."
+  verified: false
   strong:
     - Your energy can improve your home, whether by repairs, gardening or a small home venture.
     - Effort put into property matters may repay you when you research thoroughly.
@@ -392,6 +420,7 @@ lord_3_in_4:
     - Plan any change of home step by step, checking documents before you act.
 lord_3_in_5:
   basis: "BPHS, effects of house lords: the ruler of courage placed with intellect gives inventive thinking and initiative in creative work."
+  verified: false
   strong:
     - Bold ideas come readily to you, so shape them into writing, art or a new project.
     - Your lively teaching style can inspire children and students to try for themselves.
@@ -406,6 +435,7 @@ lord_3_in_5:
     - Ask a child or young relative what they enjoy, and explore it together.
 lord_3_in_6:
   basis: "BPHS, effects of house lords: the ruler of courage placed with competition and service favours victory through persistent effort."
+  verified: false
   strong:
     - You have the grit to outlast rivals, so prepare well and enter the contest.
     - Demanding service roles can reward your quick response and practical skill.
@@ -420,6 +450,7 @@ lord_3_in_6:
     - Keep a steady sleep and meal routine so that effort does not fade halfway.
 lord_3_in_7:
   basis: "BPHS, effects of house lords: the ruler of effort placed with partnership gives enterprise in trade, travel and joint ventures."
+  verified: false
   strong:
     - You can build thriving partnerships by taking the first step and speaking frankly.
     - Trade, negotiation or public events may reward your courage and quick wit.
@@ -434,6 +465,7 @@ lord_3_in_7:
     - Begin with a small trial collaboration before agreeing to anything lasting.
 lord_3_in_8:
   basis: "BPHS, effects of house lords: the ruler of courage placed with hidden matters supports research and nerve in times of change."
+  verified: false
   strong:
     - Your courage deepens in uncertain situations, making you useful where others freeze.
     - Investigative writing, research or technical repair can suit your probing mind.
@@ -448,6 +480,7 @@ lord_3_in_8:
     - Ask for help early, because courage also shows in saying what you need.
 lord_3_in_9:
   basis: "BPHS, effects of house lords: the ruler of effort placed with fortune shows fortune earned by initiative, travel and study."
+  verified: false
   strong:
     - Your own efforts can open lucky doors, so travel, apply and ask with confidence.
     - Publishing or sharing what you learn may bring you guides and supporters.
@@ -462,6 +495,7 @@ lord_3_in_9:
     - Set a small study goal and treat finishing it as a victory of willpower.
 lord_3_in_10:
   basis: "BPHS, effects of house lords: the ruler of courage placed with career makes advancement depend on initiative and communication."
+  verified: false
   strong:
     - Proactive effort can raise your standing, so propose the improvement you have noticed.
     - Communication, media or field work may give your professional talents room to grow.
@@ -476,6 +510,7 @@ lord_3_in_10:
     - Build a single job skill through daily practice until it becomes your strength.
 lord_3_in_11:
   basis: "BPHS, effects of house lords: the ruler of effort placed with gains rewards enterprise with income and helpful companions."
+  verified: false
   strong:
     - Persistent effort can bring handsome gains, so keep pushing your best venture forward.
     - Friends and siblings may open valuable doors when you share your aims.
@@ -490,6 +525,7 @@ lord_3_in_11:
     - Do one brave act of networking each week, however small it seems.
 lord_3_in_12:
   basis: "BPHS, effects of house lords: the ruler of courage placed with expenses and distant places turns effort toward foreign links and inner work."
+  verified: false
   strong:
     - You can take initiative in distant places or online circles far from home with real success.
     - Quiet creative work behind the scenes may produce your finest writing or craft.
@@ -504,6 +540,7 @@ lord_3_in_12:
     - Sit quietly for a few minutes daily to gather courage from within.
 lord_4_in_1:
   basis: "BPHS, effects of house lords: the ruler of home placed in the self gives contentment, education and support from mother."
+  verified: false
   strong:
     - A calm and homely quality surrounds you, which helps people feel at ease in your company.
     - Your education and upbringing can support you in making confident personal choices.
@@ -518,6 +555,7 @@ lord_4_in_1:
     - Tell someone close when you feel unsettled, so that support can reach you.
 lord_4_in_2:
   basis: "BPHS, effects of house lords: the ruler of home placed with wealth and family supports property income and a comfortable household."
+  verified: false
   strong:
     - Family and property matters can add to your resources when handled with care.
     - Your warm speech carries the comfort of home and wins trust in dealings.
@@ -532,6 +570,7 @@ lord_4_in_2:
     - Keep ownership and rent papers organised, seeking qualified advice where needed.
 lord_4_in_3:
   basis: "BPHS, effects of house lords: the ruler of home placed with effort and short journeys builds comfort through one's own initiative."
+  verified: false
   strong:
     - Your own hard work can create the home comforts you wish for.
     - Writing or teaching from home may give your talents a productive outlet.
@@ -546,6 +585,7 @@ lord_4_in_3:
     - Visit or call a relative you have missed, keeping the talk light and kind.
 lord_4_in_4:
   basis: "BPHS, effects of house lords: the ruler of home placed in its own field blesses property, vehicles, mother and peace of mind."
+  verified: false
   strong:
     - You can build a deeply restful home that nourishes everyone who enters it.
     - Matters of land, property or vehicles may go well when you plan patiently.
@@ -560,6 +600,7 @@ lord_4_in_4:
     - Ask your mother or a motherly figure how she keeps peace, and try her way.
 lord_4_in_5:
   basis: "BPHS, effects of house lords: the ruler of home placed with intellect and children supports learning, creativity and joyful family life."
+  verified: false
   strong:
     - Your home can become a lively place of learning for children and adults alike.
     - Early education may give your creativity a strong foundation to build upon.
@@ -574,6 +615,7 @@ lord_4_in_5:
     - Revive a childhood hobby to reconnect with ease and delight.
 lord_4_in_6:
   basis: "BPHS, effects of house lords: the ruler of home placed with service and health habits asks for effort in household and property matters."
+  verified: false
   strong:
     - You can manage a busy household with skill, turning problems into workable routines.
     - Care work or service connected with property may suit your practical kindness.
@@ -588,6 +630,7 @@ lord_4_in_6:
     - Seek a qualified professional for legal or health concerns at home, and follow steady routines meanwhile.
 lord_4_in_7:
   basis: "BPHS, effects of house lords: the ruler of home placed with partnership brings comfort through marriage and public dealings."
+  verified: false
   strong:
     - Partnership can bring you a warm home and a welcome sense of belonging.
     - Business connected with property, food or comfort may thrive through trusted associates.
@@ -602,6 +645,7 @@ lord_4_in_7:
     - Keep work guests and private family life in separate, well-marked hours.
 lord_4_in_8:
   basis: "BPHS, effects of house lords: the ruler of home placed with change asks for care with property and inner peace during transitions."
+  verified: false
   strong:
     - You can turn a change of home into renewal by planning it with care and depth.
     - Research into ancestral property or family history may reveal something valuable.
@@ -616,6 +660,7 @@ lord_4_in_8:
     - Gentle stretching and deep breathing before bed can restore a sense of safety.
 lord_4_in_9:
   basis: "BPHS, effects of house lords: the ruler of home placed with fortune supports higher learning, devotion to mother and prosperity of property."
+  verified: false
   strong:
     - Good fortune can reach your home through learning, guidance and honest conduct.
     - Study far from your birthplace may bring growth while your roots stay strong.
@@ -630,6 +675,7 @@ lord_4_in_9:
     - Join a short course that widens your view while keeping home routines steady.
 lord_4_in_10:
   basis: "BPHS, effects of house lords: the ruler of home placed with career links profession with property, education and public trust."
+  verified: false
   strong:
     - Your career can grow in fields that care for homes, learning or community.
     - Public trust may come easily because you make people feel secure.
@@ -644,6 +690,7 @@ lord_4_in_10:
     - Share your work goals with family so that they can support you knowingly.
 lord_4_in_11:
   basis: "BPHS, effects of house lords: the ruler of home placed with gains yields property, vehicles and support from friends."
+  verified: false
   strong:
     - Gains may come through property, vehicles or contacts when you act with foresight.
     - Friends can feel like family, offering generous help toward your comforts.
@@ -658,6 +705,7 @@ lord_4_in_11:
     - Define what comfort means to you, then pursue that rather than others' standards.
 lord_4_in_12:
   basis: "BPHS, effects of house lords: the ruler of home placed with expenses and distant places points to living away and spending on comforts."
+  verified: false
   strong:
     - You can make a happy home far from your roots and carry peace with you.
     - Retreats, quiet study or spiritual practice may deepen your contentment greatly.
@@ -672,6 +720,7 @@ lord_4_in_12:
     - Practise quiet sitting each evening so that peace does not depend on place.
 lord_5_in_1:
   basis: "BPHS, effects of house lords: the ruler of intellect placed in the self gives a learned, creative and principled personality."
+  verified: false
   strong:
     - Intelligence shines through your manner, so share ideas openly and let them lead you.
     - Your creative spirit can become your signature in whatever role you take.
@@ -686,6 +735,7 @@ lord_5_in_1:
     - Sit quietly before decisions so that your better thinking has room to surface.
 lord_5_in_2:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with wealth supports earnings through knowledge and a gifted family."
+  verified: false
   strong:
     - Clever thinking can add to your wealth when you apply it with patience.
     - Your eloquent speech may bring rewards in teaching, advising or creative work.
@@ -700,6 +750,7 @@ lord_5_in_2:
     - Read a little aloud with family to improve both speech and togetherness.
 lord_5_in_3:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with effort and writing gives communicative creativity."
+  verified: false
   strong:
     - You can turn imagination into words, images or performance with real effect.
     - Brave ideas find an audience when you present them in your own style.
@@ -714,6 +765,7 @@ lord_5_in_3:
     - Finish one tiny creative effort before dreaming up a larger one.
 lord_5_in_4:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with home gives learning, contented mind and joy from children and mother."
+  verified: false
   strong:
     - A thoughtful home atmosphere can help your own mind and your children flourish.
     - Your study ability may support degrees, certificates or deep private learning.
@@ -728,6 +780,7 @@ lord_5_in_4:
     - Clear a small study table and sit there daily, even briefly.
 lord_5_in_5:
   basis: "BPHS, effects of house lords: the ruler of intellect placed in its own field gives wisdom, creative talent and happiness through children."
+  verified: false
   strong:
     - Your creative intelligence is abundant, so give it a serious project worthy of it.
     - Teaching, counselling or designing can express your gifts with great ease.
@@ -742,6 +795,7 @@ lord_5_in_5:
     - Play a thinking game with family to make learning light again.
 lord_5_in_6:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with competition and service applies the mind to solving problems."
+  verified: false
   strong:
     - Your sharp mind can win competitions and untangle difficult workplace problems.
     - Teaching practical skills or serving through analysis may suit you well.
@@ -756,6 +810,7 @@ lord_5_in_6:
     - Invite a teacher or colleague to review your method and adjust one thing.
 lord_5_in_7:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with partnership brings romance, a capable partner and success with advice."
+  verified: false
   strong:
     - Affection and shared creativity can make your partnership rich and lively.
     - Clients may value your advice, so offer it with warmth and clarity.
@@ -770,6 +825,7 @@ lord_5_in_7:
     - Think through any joint creative venture and agree on credit beforehand.
 lord_5_in_8:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with hidden matters supports research and asks for patience regarding children."
+  verified: false
   strong:
     - You can think deeply into hidden questions and find answers others miss.
     - Research, psychology or ancient studies may reward your searching mind.
@@ -784,6 +840,7 @@ lord_5_in_8:
     - A calm breathing practice before study can gather a scattered mind.
 lord_5_in_9:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with dharma is highly auspicious for wisdom, teaching and fortunate children."
+  verified: false
   strong:
     - Wisdom and good fortune work together for you, so pursue learning boldly.
     - Teaching, publishing or mentoring may bring you honour and opportunity.
@@ -798,6 +855,7 @@ lord_5_in_9:
     - Share a lesson from your own experience with someone younger.
 lord_5_in_10:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with career gives advancement through intelligence and counsel."
+  verified: false
   strong:
     - Smart planning can raise your professional standing, so bring ideas to the table.
     - Roles in advising, education or creative direction may fit you excellently.
@@ -812,6 +870,7 @@ lord_5_in_10:
     - Prepare your points before meetings so that your insight is heard.
 lord_5_in_11:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with gains brings profit from knowledge and pride in children."
+  verified: false
   strong:
     - Your ideas can earn well, especially when friends help them spread.
     - Children or students may become a source of pride and support.
@@ -826,6 +885,7 @@ lord_5_in_11:
     - Encourage a young person's ambition, and notice how it renews yours.
 lord_5_in_12:
   basis: "BPHS, effects of house lords: the ruler of intellect placed with expenses and retreat turns the mind toward contemplation and distant study."
+  verified: false
   strong:
     - Your imagination blossoms in solitude, giving rise to art or profound insight.
     - Study or creative work linked to distant lands can suit you well.
@@ -840,6 +900,7 @@ lord_5_in_12:
     - Choose one affordable course and finish it before buying another.
 lord_6_in_1:
   basis: "BPHS, effects of house lords: the ruler of service and competition placed in the self gives a fighting spirit and need for good habits."
+  verified: false
   strong:
     - You have the stamina to meet demanding work and come out ahead.
     - A natural problem solver, you can take charge where things are untidy.
@@ -854,6 +915,7 @@ lord_6_in_1:
     - Consult a qualified health professional about any concern, and keep gentle habits.
 lord_6_in_2:
   basis: "BPHS, effects of house lords: the ruler of debts and service placed with wealth calls for careful budgeting and earnings through effort."
+  verified: false
   strong:
     - You can earn by solving problems that others would rather avoid.
     - Sharp attention to accounts helps you protect family resources.
@@ -868,6 +930,7 @@ lord_6_in_2:
     - Take guidance from a qualified adviser and follow one manageable step at a time.
 lord_6_in_3:
   basis: "BPHS, effects of house lords: the ruler of competition placed with courage gives power to overcome rivals through effort."
+  verified: false
   strong:
     - Courage and persistence help you overcome obstacles with striking ease.
     - Sports, contests or fast-moving service work may show your true mettle.
@@ -882,6 +945,7 @@ lord_6_in_3:
     - Start the task you fear for just a few minutes and continue if you can.
 lord_6_in_4:
   basis: "BPHS, effects of house lords: the ruler of disputes placed with home asks for patience in household and property matters."
+  verified: false
   strong:
     - You can bring order to the home by handling problems as soon as they appear.
     - Skill in resolving property or household questions can serve your family well.
@@ -896,6 +960,7 @@ lord_6_in_4:
     - Create a restful nook where work and worry are not allowed.
 lord_6_in_5:
   basis: "BPHS, effects of house lords: the ruler of service placed with intellect applies analysis to learning and asks patience with children."
+  verified: false
   strong:
     - Analytical talent helps you excel in exams and careful research.
     - You can help children build good study habits through your own example.
@@ -910,6 +975,7 @@ lord_6_in_5:
     - Study in focused bursts with breaks, and confidence will rise steadily.
 lord_6_in_6:
   basis: "BPHS, effects of house lords: the ruler of competition placed in its own field gives the power to defeat obstacles and serve well."
+  verified: false
   strong:
     - Difficult tasks suit you, and your discipline can turn them into recognised success.
     - Competitive fields or service roles may reward you consistently.
@@ -924,6 +990,7 @@ lord_6_in_6:
     - Ask a trusted coworker to share the load when demands pile up.
 lord_6_in_7:
   basis: "BPHS, effects of house lords: the ruler of disputes placed with partnership asks for fairness and clear agreements with others."
+  verified: false
   strong:
     - You can manage demanding clients with patience and clear standards.
     - Work in mediation, service or legal support may suit your balanced firmness.
@@ -938,6 +1005,7 @@ lord_6_in_7:
     - Seek a qualified adviser before entering or contesting any formal agreement.
 lord_6_in_8:
   basis: "BPHS, effects of house lords: the ruler of obstacles placed with change can turn difficulties into unexpected strength."
+  verified: false
   strong:
     - Obstacles may dissolve into opportunity when you stay calm and resourceful.
     - Research into problems that run deep can become your special skill.
@@ -952,6 +1020,7 @@ lord_6_in_8:
     - Speak openly with someone reliable instead of carrying concerns alone.
 lord_6_in_9:
   basis: "BPHS, effects of house lords: the ruler of service placed with dharma joins hard work with ethics and learning."
+  verified: false
   strong:
     - Service guided by principle can bring you respect and lasting good fortune.
     - Legal, medical or humanitarian study may reward your practical mind.
@@ -966,6 +1035,7 @@ lord_6_in_9:
     - Set a modest study target that fits around your working day.
 lord_6_in_10:
   basis: "BPHS, effects of house lords: the ruler of competition placed with career gives advancement through struggle, service and discipline."
+  verified: false
   strong:
     - Your career can climb through competition, careful work and dependable problem solving.
     - Leading under pressure may become the quality your workplace values most.
@@ -980,6 +1050,7 @@ lord_6_in_10:
     - Take short breaks during long shifts, and concentration returns.
 lord_6_in_11:
   basis: "BPHS, effects of house lords: the ruler of competition placed with gains earns rewards by overcoming rivals and helping groups."
+  verified: false
   strong:
     - Winning against competition can bring fine gains and new admirers.
     - You can solve problems for a whole group and be rewarded for it.
@@ -994,6 +1065,7 @@ lord_6_in_11:
     - Set a realistic reward goal and record each step toward it.
 lord_6_in_12:
   basis: "BPHS, effects of house lords: the ruler of obstacles placed with expenses weakens opposition and supports service in distant or secluded settings."
+  verified: false
   strong:
     - Old rivalries can fade as you turn your energy to quieter, worthier aims.
     - Service in hospitals, retreats or distant organisations may fulfil you.
@@ -1008,6 +1080,7 @@ lord_6_in_12:
     - Keep regular rest and seek professional care when your body asks for it.
 lord_7_in_1:
   basis: "BPHS, effects of house lords: the ruler of partnership placed in the self gives attraction to companionship and skill with the public."
+  verified: false
   strong:
     - People are drawn to you, and good relationships can become part of who you are.
     - You read others well, which gives you an edge in negotiation and public dealing.
@@ -1022,6 +1095,7 @@ lord_7_in_1:
     - Care for yourself first each morning so that you bring ease to others.
 lord_7_in_2:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with wealth brings resources through marriage and trade."
+  verified: false
   strong:
     - Marriage and trade can add to your family wealth through cooperation.
     - Your pleasing speech helps you close agreements that benefit everyone.
@@ -1036,6 +1110,7 @@ lord_7_in_2:
     - Record every business exchange so that trust does not rest on memory.
 lord_7_in_3:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with effort gives enterprise in relationships and trade."
+  verified: false
   strong:
     - You can attract good collaborators by taking initiative and speaking warmly.
     - Partnerships in media, travel or sales may move forward briskly.
@@ -1050,6 +1125,7 @@ lord_7_in_3:
     - Offer help with a small task, and goodwill opens the door to talk.
 lord_7_in_4:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with home gives domestic happiness and property through spouse or trade."
+  verified: false
   strong:
     - A loving partnership can become the heart of a comfortable home.
     - Joint ventures in property or hospitality may grow on a base of trust.
@@ -1064,6 +1140,7 @@ lord_7_in_4:
     - Set a small family custom that helps both of you feel at home.
 lord_7_in_5:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with intellect brings affectionate, creative bonds and wise counsel."
+  verified: false
   strong:
     - Romance and intellect blend well for you, enriching your closest bond.
     - A partner may inspire your creativity and share joy in children.
@@ -1078,6 +1155,7 @@ lord_7_in_5:
     - Make room for light laughter after a serious discussion.
 lord_7_in_6:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with disputes asks for patience, service and clear terms."
+  verified: false
   strong:
     - You can sustain a partnership through practical support and fair problem solving.
     - Client work in service or care fields may benefit from your firm courtesy.
@@ -1092,6 +1170,7 @@ lord_7_in_6:
     - Consider a qualified counsellor if conversations keep circling without progress.
 lord_7_in_7:
   basis: "BPHS, effects of house lords: the ruler of partnership placed in its own field supports a stable marriage and successful dealings."
+  verified: false
   strong:
     - Partnership is a natural strength for you, both at home and in business.
     - Your diplomacy can unite people who might otherwise disagree.
@@ -1106,6 +1185,7 @@ lord_7_in_7:
     - Start partnerships gradually and let reliability prove itself.
 lord_7_in_8:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with shared resources and change asks for depth and honesty in bonds."
+  verified: false
   strong:
     - Your relationships can transform you for the better through honest depth.
     - Managing joint resources or research with a partner may go well.
@@ -1120,6 +1200,7 @@ lord_7_in_8:
     - A shared quiet practice such as walking can rebuild a sense of closeness.
 lord_7_in_9:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with fortune indicates a virtuous partner and success far from home."
+  verified: false
   strong:
     - A partner or associate may bring good fortune and widen your horizons.
     - Shared values can make your bond meaningful and enduring.
@@ -1134,6 +1215,7 @@ lord_7_in_9:
     - Thank your partner for one way they have helped you grow.
 lord_7_in_10:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with career brings success through business, clients and a working spouse."
+  verified: false
   strong:
     - Collaboration can lift your career, so seek partners who complement your skills.
     - Public-facing roles and negotiations may bring you notable respect.
@@ -1148,6 +1230,7 @@ lord_7_in_10:
     - Improve client follow-up with a written reminder list.
 lord_7_in_11:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with gains brings profit through alliances and a helpful spouse."
+  verified: false
   strong:
     - Alliances can bring generous gains when trust and effort are shared.
     - Your social ease may introduce you to rewarding clients and friends.
@@ -1162,6 +1245,7 @@ lord_7_in_11:
     - Reach out to a past client with sincere interest in their needs.
 lord_7_in_12:
   basis: "BPHS, effects of house lords: the ruler of partnership placed with expenses and distant places favours foreign ties and asks for attention in bonds."
+  verified: false
   strong:
     - Ties with people from distant places can bring you joy and opportunity.
     - Quiet time shared with a partner may deepen affection beautifully.
@@ -1176,6 +1260,7 @@ lord_7_in_12:
     - Say what you appreciate aloud, since silent affection may go unnoticed.
 lord_8_in_1:
   basis: "BPHS, effects of house lords: the ruler of change placed in the self gives resilience, depth and need for self-care."
+  verified: false
   strong:
     - You carry a deep resilience that helps you start again with wisdom.
     - A probing mind can make you skilled at uncovering what others overlook.
@@ -1190,6 +1275,7 @@ lord_8_in_1:
     - See a qualified professional for health concerns, and treat rest as essential.
 lord_8_in_2:
   basis: "BPHS, effects of house lords: the ruler of shared resources placed with wealth calls for careful records and prudent speech."
+  verified: false
   strong:
     - You can skilfully handle inheritance, insurance or shared funds for your family.
     - Research ability may reveal ways to protect and improve your resources.
@@ -1204,6 +1290,7 @@ lord_8_in_2:
     - Keep conversations about family property calm, factual and documented.
 lord_8_in_3:
   basis: "BPHS, effects of house lords: the ruler of change placed with courage asks effort with siblings and rewards research and nerve."
+  verified: false
   strong:
     - Your nerve in uncertain times can protect both yourself and those around you.
     - Detailed writing or technical investigation may become a notable talent.
@@ -1218,6 +1305,7 @@ lord_8_in_3:
     - Offer a sibling a calm listening ear without pressing for answers.
 lord_8_in_4:
   basis: "BPHS, effects of house lords: the ruler of change placed with home asks for care of property and peace of mind."
+  verified: false
   strong:
     - You can renovate, relocate or reorganise a home with insightful planning.
     - Family history or old property may reward careful study.
@@ -1232,6 +1320,7 @@ lord_8_in_4:
     - Ask a qualified professional to check property matters before deciding.
 lord_8_in_5:
   basis: "BPHS, effects of house lords: the ruler of hidden matters placed with intellect gives a research mind and asks patience in creative and family matters."
+  verified: false
   strong:
     - Your intellect can penetrate complex subjects with rare focus.
     - Creative work that explores deep themes may move your audience.
@@ -1246,6 +1335,7 @@ lord_8_in_5:
     - Spend a relaxed hour with a young person without giving instructions.
 lord_8_in_6:
   basis: "BPHS, effects of house lords: the ruler of change placed with obstacles can give victory over difficulties and research skill."
+  verified: false
   strong:
     - Hidden problems rarely stay hidden from you, and solving them can bring respect.
     - You may gain strength precisely where pressure and complexity are greatest.
@@ -1260,6 +1350,7 @@ lord_8_in_6:
     - Ask for support early when a duty feels larger than your time.
 lord_8_in_7:
   basis: "BPHS, effects of house lords: the ruler of change placed with partnership asks for trust, honesty and careful agreements."
+  verified: false
   strong:
     - You can build a partnership that grows deeper through every change.
     - Shared projects in research, finance or healing fields may suit you.
@@ -1274,6 +1365,7 @@ lord_8_in_7:
     - Seek qualified guidance for formal disputes and keep your tone courteous.
 lord_8_in_8:
   basis: "BPHS, effects of house lords: the ruler of change placed in its own field gives resilience and aptitude for occult or research study."
+  verified: false
   strong:
     - You possess a steady inner strength that meets change without losing direction.
     - Deep study of hidden or technical subjects can become your special gift.
@@ -1288,6 +1380,7 @@ lord_8_in_8:
     - Build a small reserve so that transitions feel less pressing.
 lord_8_in_9:
   basis: "BPHS, effects of house lords: the ruler of change placed with dharma turns research toward philosophy and asks care with mentors."
+  verified: false
   strong:
     - Searching questions can lead you to a mature and personal philosophy.
     - Advanced research or study abroad may bring surprising openings.
@@ -1302,6 +1395,7 @@ lord_8_in_9:
     - Perform a quiet act of service to reconnect with hope.
 lord_8_in_10:
   basis: "BPHS, effects of house lords: the ruler of change placed with career brings shifts in profession and success in research fields."
+  verified: false
   strong:
     - You can reshape your career successfully whenever circumstances call for it.
     - Investigation, safety, healing or finance work may use your depth well.
@@ -1316,6 +1410,7 @@ lord_8_in_10:
     - Talk with a mentor about your options before acting on frustration.
 lord_8_in_11:
   basis: "BPHS, effects of house lords: the ruler of shared resources placed with gains allows profit from research and careful joint ventures."
+  verified: false
   strong:
     - Gains may arrive through research, shared funds or unexpected connections.
     - You can sense which friendships are genuine and nurture them wisely.
@@ -1330,6 +1425,7 @@ lord_8_in_11:
     - Check any group venture carefully before adding your money to it.
 lord_8_in_12:
   basis: "BPHS, effects of house lords: the ruler of obstacles placed with expenses frees energy for retreat, research and spiritual growth."
+  verified: false
   strong:
     - Letting go comes to you with grace, leaving space for something better.
     - Retreat, meditation or research in secluded settings may reward you richly.
@@ -1344,6 +1440,7 @@ lord_8_in_12:
     - Try slow breathing at bedtime to settle a searching mind.
 lord_9_in_1:
   basis: "BPHS, effects of house lords: the ruler of fortune placed in the self gives a fortunate, principled and respected personality."
+  verified: false
   strong:
     - Good fortune walks with you when you act openly on your convictions.
     - Your hopeful and ethical nature invites help from teachers and elders.
@@ -1358,6 +1455,7 @@ lord_9_in_1:
     - A brief morning reflection can give your actions a clearer direction.
 lord_9_in_2:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with wealth brings prosperity and a cultured family."
+  verified: false
   strong:
     - Prosperity can grow through ethical dealings and the wisdom of your family.
     - Your thoughtful speech may carry the authority of learning and earn well.
@@ -1372,6 +1470,7 @@ lord_9_in_2:
     - Speak truthfully about money, even when a smoother answer tempts you.
 lord_9_in_3:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with effort shows fortune realised through initiative and siblings."
+  verified: false
   strong:
     - Your courage activates your luck, so act promptly when a door opens.
     - Writing or speaking about what you value can attract wide support.
@@ -1386,6 +1485,7 @@ lord_9_in_3:
     - Keep going for a little longer than feels comfortable, then rest.
 lord_9_in_4:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with home gives property, education and blessings from parents."
+  verified: false
   strong:
     - Home and family can be a fountain of blessings and calm for you.
     - Education and property matters may progress with welcome support.
@@ -1400,6 +1500,7 @@ lord_9_in_4:
     - Organise family papers so that future chances are easy to seize.
 lord_9_in_5:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with intellect is very auspicious for wisdom, children and creativity."
+  verified: false
   strong:
     - Wisdom flows readily through you, making you a fine teacher or counsellor.
     - Children and creative projects may bring you honour and great joy.
@@ -1414,6 +1515,7 @@ lord_9_in_5:
     - Trust that skill grows with practice and keep creating.
 lord_9_in_6:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with service asks that luck be earned through work and ethics."
+  verified: false
   strong:
     - Fortune favours you when you serve others with skill and honesty.
     - Work in law, health or social welfare may bring deserved recognition.
@@ -1428,6 +1530,7 @@ lord_9_in_6:
     - Discuss disagreements with your father or teacher gently and in private.
 lord_9_in_7:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with partnership brings prosperity after marriage and through dealings."
+  verified: false
   strong:
     - Partnership can open your fortune, so welcome trustworthy collaboration.
     - A wise partner may support your study, travel and deeper aims.
@@ -1442,6 +1545,7 @@ lord_9_in_7:
     - Attend a cultural or learning event together for fresh inspiration.
 lord_9_in_8:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with change brings fortune through research and asks patience."
+  verified: false
   strong:
     - Your good fortune may appear through deep study or an unexpected turn.
     - Inherited knowledge or research can become a meaningful asset.
@@ -1456,6 +1560,7 @@ lord_9_in_8:
     - Take one hopeful action even when the path ahead seems unclear.
 lord_9_in_9:
   basis: "BPHS, effects of house lords: the ruler of fortune placed in its own field gives great good fortune, devotion and guidance."
+  verified: false
   strong:
     - Blessings from teachers and tradition may support your boldest worthy aims.
     - Higher learning and long journeys can bring you remarkable growth.
@@ -1470,6 +1575,7 @@ lord_9_in_9:
     - Choose one principle and live it in a small way every day.
 lord_9_in_10:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with career forms a powerful support for rank and honour."
+  verified: false
   strong:
     - Fortune and career support each other, so aim for work of real significance.
     - Mentors and senior people may champion your advancement.
@@ -1484,6 +1590,7 @@ lord_9_in_10:
     - Study a little each week to qualify yourself for better work.
 lord_9_in_11:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with gains brings abundant income and noble friends."
+  verified: false
   strong:
     - Generous gains can follow when your aims benefit others as well.
     - Well-placed friends and mentors may help your hopes take form.
@@ -1498,6 +1605,7 @@ lord_9_in_11:
     - Count small gains thankfully and save them consistently.
 lord_9_in_12:
   basis: "BPHS, effects of house lords: the ruler of fortune placed with expenses favours charity, pilgrimage and fortune abroad."
+  verified: false
   strong:
     - Distant lands may hold generous opportunities for your growth.
     - Charitable giving and spiritual study can bring you deep contentment.
@@ -1512,6 +1620,7 @@ lord_9_in_12:
     - End the day with a short grateful thought to restore hope.
 lord_10_in_1:
   basis: "BPHS, effects of house lords: the ruler of career placed in the self gives a self-made reputation and drive to lead."
+  verified: false
   strong:
     - Your career can grow around your personal qualities, so put yourself forward.
     - Independent roles may suit you, because people trust your direct effort.
@@ -1526,6 +1635,7 @@ lord_10_in_1:
     - Present yourself neatly and speak of your work with quiet confidence.
 lord_10_in_2:
   basis: "BPHS, effects of house lords: the ruler of career placed with wealth brings earnings through profession and family trade."
+  verified: false
   strong:
     - Your profession can steadily enrich your family when managed with foresight.
     - Speaking, finance, food or family enterprise may offer promising work.
@@ -1540,6 +1650,7 @@ lord_10_in_2:
     - Save from each payment before new expenses arrive.
 lord_10_in_3:
   basis: "BPHS, effects of house lords: the ruler of career placed with effort builds advancement through skill, communication and initiative."
+  verified: false
   strong:
     - Self-driven effort can carry you far, especially where communication matters.
     - Work in media, marketing, transport or craft may match your energy.
@@ -1554,6 +1665,7 @@ lord_10_in_3:
     - Keep a record of tasks completed to see your progress clearly.
 lord_10_in_4:
   basis: "BPHS, effects of house lords: the ruler of career placed with home supports work from home, property, education or public welfare."
+  verified: false
   strong:
     - You can thrive in work tied to property, education, vehicles or home life.
     - A calm base gives your professional decisions unusual clarity.
@@ -1568,6 +1680,7 @@ lord_10_in_4:
     - Explain busy stretches to family so that they can support you.
 lord_10_in_5:
   basis: "BPHS, effects of house lords: the ruler of career placed with intellect favours advisory, teaching and creative professions."
+  verified: false
   strong:
     - Creative and analytical talent can distinguish you in your profession.
     - Advising, teaching or management may give your ideas real influence.
@@ -1582,6 +1695,7 @@ lord_10_in_5:
     - Keep an idea file and choose one entry to develop each month.
 lord_10_in_6:
   basis: "BPHS, effects of house lords: the ruler of career placed with service supports success in competitive and service professions."
+  verified: false
   strong:
     - Disciplined service can win you a strong and respected position.
     - Competitive fields, health, law or operations may suit your stamina.
@@ -1596,6 +1710,7 @@ lord_10_in_6:
     - Set a gentle limit on overtime and protect your rest.
 lord_10_in_7:
   basis: "BPHS, effects of house lords: the ruler of career placed with partnership brings success through business, contracts and public contact."
+  verified: false
   strong:
     - Your professional path can flourish through clients and well-chosen partners.
     - Negotiation and public relations may be among your best assets.
@@ -1610,6 +1725,7 @@ lord_10_in_7:
     - Read agreements carefully and seek qualified advice where needed.
 lord_10_in_8:
   basis: "BPHS, effects of house lords: the ruler of career placed with change brings turns in profession and aptitude for research."
+  verified: false
   strong:
     - You can find your calling where research, repair or renewal is required.
     - Career turns may lead to deeper expertise and unexpected respect.
@@ -1624,6 +1740,7 @@ lord_10_in_8:
     - Use a quiet moment daily to separate real concerns from passing worry.
 lord_10_in_9:
   basis: "BPHS, effects of house lords: the ruler of career placed with dharma gives a fortunate, ethical and advisory profession."
+  verified: false
   strong:
     - Purposeful work can bring you honour, especially in teaching, law or counsel.
     - Mentors and father figures may open helpful professional doors.
@@ -1638,6 +1755,7 @@ lord_10_in_9:
     - Read about ethics in your profession and apply one point.
 lord_10_in_10:
   basis: "BPHS, effects of house lords: the ruler of career placed in its own field gives authority, skill and lasting recognition."
+  verified: false
   strong:
     - Professional command comes naturally, so take responsibility with confidence.
     - Your consistent performance can build a reputation that opens doors.
@@ -1652,6 +1770,7 @@ lord_10_in_10:
     - Seek a role model in your field and copy one good habit.
 lord_10_in_11:
   basis: "BPHS, effects of house lords: the ruler of career placed with gains brings income, fame and helpful networks from work."
+  verified: false
   strong:
     - Your work can yield excellent gains and widen your circle of supporters.
     - Large organisations or groups may reward your professional skill.
@@ -1666,6 +1785,7 @@ lord_10_in_11:
     - Volunteer in a group project where your work can be noticed.
 lord_10_in_12:
   basis: "BPHS, effects of house lords: the ruler of career placed with expenses favours work in foreign lands, institutions or behind the scenes."
+  verified: false
   strong:
     - Work connected with distant places or institutions can suit you very well.
     - Behind-the-scenes mastery may bring deep satisfaction and quiet respect.
@@ -1680,6 +1800,7 @@ lord_10_in_12:
     - Before accepting a distant role, check costs, papers and support.
 lord_11_in_1:
   basis: "BPHS, effects of house lords: the ruler of gains placed in the self gives prosperity, optimism and a wide circle."
+  verified: false
   strong:
     - Your cheerful drive attracts gains and friends wherever you begin something new.
     - Personal initiative can turn cherished hopes into visible results.
@@ -1694,6 +1815,7 @@ lord_11_in_1:
     - Notice your recent progress, however small, and build on it.
 lord_11_in_2:
   basis: "BPHS, effects of house lords: the ruler of gains placed with wealth is favourable for accumulation and family prosperity."
+  verified: false
   strong:
     - Income can readily become lasting wealth when you plan each surplus.
     - Friends may bring profitable ideas that benefit your whole family.
@@ -1708,6 +1830,7 @@ lord_11_in_2:
     - Ask your family which shared aim is most worth funding first.
 lord_11_in_3:
   basis: "BPHS, effects of house lords: the ruler of gains placed with effort brings rewards through skill, siblings and communication."
+  verified: false
   strong:
     - Your efforts and contacts combine well, opening several routes to earning.
     - Creative communication can gather followers, customers and allies.
@@ -1722,6 +1845,7 @@ lord_11_in_3:
     - Attempt a small venture and study the result without blame.
 lord_11_in_4:
   basis: "BPHS, effects of house lords: the ruler of gains placed with home brings property, comforts and income from land or learning."
+  verified: false
   strong:
     - Gains can flow into a comfortable home and enduring family assets.
     - Friends may support property plans or educational aims generously.
@@ -1736,6 +1860,7 @@ lord_11_in_4:
     - Check the facts on any property offer before trusting hopeful talk.
 lord_11_in_5:
   basis: "BPHS, effects of house lords: the ruler of gains placed with intellect brings profit through ideas and joy from children."
+  verified: false
   strong:
     - Inventive thinking can bring handsome rewards and admiring friends.
     - Your children or students may share in your successes and add to them.
@@ -1750,6 +1875,7 @@ lord_11_in_5:
     - Set aside a little from any earning for a child's learning or your own.
 lord_11_in_6:
   basis: "BPHS, effects of house lords: the ruler of gains placed with service earns income through disciplined work and competition."
+  verified: false
   strong:
     - Hard-won contests can bring you rich rewards and growing confidence.
     - Service work may connect you with loyal supporters and steady income.
@@ -1764,6 +1890,7 @@ lord_11_in_6:
     - Review your targets monthly and adjust them to your energy.
 lord_11_in_7:
   basis: "BPHS, effects of house lords: the ruler of gains placed with partnership brings profit through spouse, trade and public."
+  verified: false
   strong:
     - Partnerships can multiply your gains when both sides are treated fairly.
     - Your friendly reach may bring clients who become lasting allies.
@@ -1778,6 +1905,7 @@ lord_11_in_7:
     - Keep a written note of who owes what in any joint effort.
 lord_11_in_8:
   basis: "BPHS, effects of house lords: the ruler of gains placed with change can give sudden shifts in income and asks for reserves."
+  verified: false
   strong:
     - You can profit from research, renewal or wise handling of shared funds.
     - Changing circumstances may reveal openings that others do not notice.
@@ -1792,6 +1920,7 @@ lord_11_in_8:
     - Ask a qualified adviser to review joint money arrangements.
 lord_11_in_9:
   basis: "BPHS, effects of house lords: the ruler of gains placed with fortune gives income through wisdom, teachers and distant links."
+  verified: false
   strong:
     - Fortunate contacts can bring gains through learning, travel or publishing.
     - Mentors may introduce you to circles where your hopes are welcomed.
@@ -1806,6 +1935,7 @@ lord_11_in_9:
     - Choose a goal that serves others too, and motivation grows.
 lord_11_in_10:
   basis: "BPHS, effects of house lords: the ruler of gains placed with career brings income and success through profession."
+  verified: false
   strong:
     - Professional effort can deliver strong rewards, so set your sights high.
     - Colleagues and influential friends may support your rise.
@@ -1820,6 +1950,7 @@ lord_11_in_10:
     - Note your successes so that confidence has something solid to rest on.
 lord_11_in_11:
   basis: "BPHS, effects of house lords: the ruler of gains placed in its own field gives abundant income and fulfilled desires."
+  verified: false
   strong:
     - Your capacity to gather support and income is a remarkable asset.
     - Large aims can be realised through your wide and loyal network.
@@ -1834,6 +1965,7 @@ lord_11_in_11:
     - Offer help without expecting return, and friendships deepen.
 lord_11_in_12:
   basis: "BPHS, effects of house lords: the ruler of gains placed with expenses favours foreign income and generous spending that needs a budget."
+  verified: false
   strong:
     - Gains from distant places or online circles can support your generous heart.
     - Money used for service, study or rest may bring lasting fulfilment.
@@ -1848,6 +1980,7 @@ lord_11_in_12:
     - Save first from each earning, and spend what remains with ease.
 lord_12_in_1:
   basis: "BPHS, effects of house lords: the ruler of expenses placed in the self gives a generous, reflective nature that needs rest."
+  verified: false
   strong:
     - Your gentle, giving nature can bring comfort to many around you.
     - Distant travel or foreign links may bring out a fuller side of you.
@@ -1862,6 +1995,7 @@ lord_12_in_1:
     - Reach out to a friend when you feel like withdrawing for long.
 lord_12_in_2:
   basis: "BPHS, effects of house lords: the ruler of expenses placed with wealth asks for budgeting and may bring income from afar."
+  verified: false
   strong:
     - Earnings connected with distant places can enrich your family's life.
     - You can give and spend with grace while still protecting your savings.
@@ -1876,6 +2010,7 @@ lord_12_in_2:
     - Talk openly with family about costs before they become a strain.
 lord_12_in_3:
   basis: "BPHS, effects of house lords: the ruler of retreat placed with effort turns courage toward quiet creative and distant work."
+  verified: false
   strong:
     - Imaginative writing or art can flow from your quieter hours.
     - Courage to explore unfamiliar places may reward you with growth.
@@ -1890,6 +2025,7 @@ lord_12_in_3:
     - Rest properly after effort, so that willpower is renewed.
 lord_12_in_4:
   basis: "BPHS, effects of house lords: the ruler of expenses placed with home brings spending on property and comfort found away."
+  verified: false
   strong:
     - You can create a serene retreat at home that restores all who live there.
     - Living or studying far from your birthplace may broaden your heart.
@@ -1904,6 +2040,7 @@ lord_12_in_4:
     - Simplify your surroundings so that the mind can rest.
 lord_12_in_5:
   basis: "BPHS, effects of house lords: the ruler of retreat placed with intellect gives a contemplative imagination and spending on learning and children."
+  verified: false
   strong:
     - Intuition and imagination can give your creative work a rare depth.
     - Spending on children's learning or your own may prove deeply worthwhile.
@@ -1918,6 +2055,7 @@ lord_12_in_5:
     - Budget a fixed sum for hobbies and enjoy it fully.
 lord_12_in_6:
   basis: "BPHS, effects of house lords: the ruler of losses placed with obstacles can turn difficulties aside and supports selfless service."
+  verified: false
   strong:
     - You can overcome obstacles quietly and free yourself from old burdens.
     - Compassionate service may give your energy a fulfilling direction.
@@ -1932,6 +2070,7 @@ lord_12_in_6:
     - Speak to a qualified professional when a worry about health persists.
 lord_12_in_7:
   basis: "BPHS, effects of house lords: the ruler of expenses placed with partnership asks for care in bonds and favours foreign ties."
+  verified: false
   strong:
     - A generous spirit can make your partnership tender and forgiving.
     - Cooperation with people from far away may expand your work and outlook.
@@ -1946,6 +2085,7 @@ lord_12_in_7:
     - Forgive a minor slip aloud and begin the conversation afresh.
 lord_12_in_8:
   basis: "BPHS, effects of house lords: the ruler of losses placed with change can release burdens and deepen spiritual insight."
+  verified: false
   strong:
     - You can let go of the past and discover surprising freedom.
     - Deep research or inner practice may bring you profound understanding.
@@ -1960,6 +2100,7 @@ lord_12_in_8:
     - Share private concerns with a trusted guide instead of holding them alone.
 lord_12_in_9:
   basis: "BPHS, effects of house lords: the ruler of expenses placed with dharma favours pilgrimage, charity and learning abroad."
+  verified: false
   strong:
     - Giving to worthy causes can bring you joy and a sense of purpose.
     - Study or journeys abroad may open a bright chapter of growth.
@@ -1974,6 +2115,7 @@ lord_12_in_9:
     - Begin an evening reflection to reconnect with your beliefs.
 lord_12_in_10:
   basis: "BPHS, effects of house lords: the ruler of expenses placed with career favours work abroad or in institutions and asks care with costs."
+  verified: false
   strong:
     - Careers linked with foreign lands, care or research can suit you.
     - Selfless dedication may bring respect that grows quietly over time.
@@ -1988,6 +2130,7 @@ lord_12_in_10:
     - Take a short silent break at work to restore attention.
 lord_12_in_11:
   basis: "BPHS, effects of house lords: the ruler of expenses placed with gains balances outflow with income and favours distant contacts."
+  verified: false
   strong:
     - Faraway friends and groups can bring welcome gains and support.
     - Charitable ambitions may gather a caring circle around you.
@@ -2002,6 +2145,7 @@ lord_12_in_11:
     - Pick one goal and remove a distraction that drains it.
 lord_12_in_12:
   basis: "BPHS, effects of house lords: the ruler of expenses placed in its own field gives good use of money, restful sleep and spiritual leaning."
+  verified: false
   strong:
     - You know how to rest, give and renew yourself with ease.
     - Distant lands or spiritual retreats may offer you rich experiences.

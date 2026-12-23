@@ -10,3 +10,6 @@ The text comes from the **rules narrator**, the product's main path: no AI and n
 `backend/narrator/phrases.yaml` and `transit_phrases.yaml` (openings, plan and transit sentences),
 `backend/i18n/strings.yaml` (screen words) or `docs/language/glossary.json` (astrology terms); afterwards run
 `python tools/export_review.py` and `python tools/make_samples.py`.
+
+The whole Marathi and Hindi libraries, sentence by sentence: `library_mr.md`, `library_hi.md`. How to mark a
+correction (in Marathi and Hindi): `HOW_TO_REVIEW.md`.

@@ -9,6 +9,7 @@ from backend.narrator import library as lib
 from backend.narrator.composer import MIN_WORDS, SENTENCE_END, RulesNarrator, fingerprint
 from backend.narrator.questions import classify, closest
 from backend.tests.test_api import auth, client, guest, work  # noqa: F401
+from tools.lint_content import basis_problems
 from tools.lint_content import main as lint
 from tools.make_samples import sample_cases
 
@@ -23,6 +24,29 @@ def samples():
 
 def test_the_library_is_complete_and_clean():
     assert lint([]) == 0
+
+
+@pytest.mark.parametrize(
+    ("entry", "expected"),
+    [
+        ({"basis": "BPHS: the Sun gives vitality.", "verified": False}, []),
+        ({"basis": "BPHS ch. 24: the Sun gives vitality.", "verified": False}, ["chapter or verse number"]),
+        ({"basis": "Phaladeepika chapter viii: houses.", "verified": False}, ["chapter or verse number"]),
+        ({"basis": "BPHS ch. 24: the Sun gives vitality.", "verified": True}, []),
+        ({"basis": "BPHS: the Sun gives vitality."}, ["verified"]),
+    ],
+)
+def test_lint_rejects_unchecked_chapter_numbers(entry, expected):
+    problems = basis_problems(entry)
+    assert len(problems) == len(expected) and all(e in p for e, p in zip(expected, problems, strict=True))
+
+
+def test_no_report_shows_a_citation(samples):
+    citation = re.compile(r"BPHS|Phaladeepika|Saravali|(?:ch\.|chapter|verse|श्लोक|अध्याय)\s*[0-9०-९]", re.IGNORECASE)
+    for lang, n, *_, analysis, _ in samples:
+        for section in analysis.sections:
+            for p in section.paragraphs:
+                assert not citation.search(p.text), (lang, n, section.id, p.text)
 
 
 def test_every_sample_passes_the_validator(samples):

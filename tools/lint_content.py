@@ -42,6 +42,22 @@ def sentence_problems(text: str, lang: str) -> list[str]:
     return problems
 
 
+# a number, or a chapter or verse word followed by a roman numeral
+CITATION_NUMBER = re.compile(r"[0-9०-९]|\b(?:ch\.?|chapter|verse|sloka|adhyaya)\s+[ivxlc]+\b", re.IGNORECASE)
+
+
+def basis_problems(entry: dict) -> list[str]:
+    """A citation nobody has checked against the text must not read as a fact: no chapter or verse number."""
+    basis = str(entry.get("basis", "")).strip()
+    if not basis:
+        return ["no basis"]
+    if not isinstance(entry.get("verified"), bool):
+        return ["no verified: true/false"]
+    if not entry["verified"] and CITATION_NUMBER.search(basis):
+        return ["chapter or verse number in an unverified basis"]
+    return []
+
+
 def lint(lang: str, names: list[str], seen: dict[str, str]) -> list[str]:
     out = []
     for name in names:
@@ -55,8 +71,7 @@ def lint(lang: str, names: list[str], seen: dict[str, str]) -> list[str]:
         out += [f"{lang}/{name}: unknown entry {k}" for k in data if k not in keys]
         for key, entry in data.items():
             at = f"{lang}/{name}:{key}"
-            if not str(entry.get("basis", "")).strip():
-                out.append(f"{at}: no basis")
+            out += [f"{at}: {p}" for p in basis_problems(entry)]
             for band in BANDS:
                 variants = entry.get(band) or []
                 if not VARIANTS[0] <= len(variants) <= VARIANTS[1]:

@@ -1,5 +1,6 @@
 sav_house_1:
   basis: "BPHS Ashtakavarga chapters: total points of the first house show support for body, confidence and self-direction."
+  verified: false
   strong:
     - "Your personal energy is well supported, so take the lead on matters that concern your life."
     - "You can present yourself with confidence and expect your presence to make a fair impression."
@@ -14,6 +15,7 @@ sav_house_1:
     - "Begin with what you can control today, and your sense of direction will firm up."
 sav_house_2:
   basis: "BPHS Ashtakavarga chapters: points of the second house show support for savings, speech and family."
+  verified: false
   strong:
     - "Your ability to gather and keep resources is well supported, especially with a clear plan."
     - "Words come usefully to you, so use them to encourage family and settle practical matters."
@@ -28,6 +30,7 @@ sav_house_2:
     - "Write down regular expenses first, and you will see where a sensible change is possible."
 sav_house_3:
   basis: "BPHS Ashtakavarga chapters: points of the third house show support for courage, effort and communication."
+  verified: false
   strong:
     - "Initiative is a ready resource for you, so act on the idea you keep returning to."
     - "You can learn practical skills quickly and share them with those around you."
@@ -42,6 +45,7 @@ sav_house_3:
     - "Ask a companion to join your effort, which makes starting far less daunting."
 sav_house_4:
   basis: "BPHS Ashtakavarga chapters: points of the fourth house show support for home, mother, property and peace of mind."
+  verified: false
   strong:
     - "Your home can be a genuine source of strength, so invest care in making it welcoming."
     - "Inner contentment is well supported, giving you a calm base for outside ambitions."
@@ -56,6 +60,7 @@ sav_house_4:
     - "You can settle your mind by ending the day without screens or unfinished arguments."
 sav_house_5:
   basis: "BPHS Ashtakavarga chapters: points of the fifth house show support for learning, creativity, children and judgement."
+  verified: false
   strong:
     - "Your creative and learning powers are well supported, so give them an ambitious project."
     - "Ideas come readily, and guiding younger people can bring you lasting satisfaction."
@@ -70,6 +75,7 @@ sav_house_5:
     - "Review lessons soon after learning them, and your memory will serve you better."
 sav_house_6:
   basis: "BPHS Ashtakavarga chapters: points of the sixth house show support for service, competition, routine and obligations."
+  verified: false
   strong:
     - "You can meet competition and daily demands with stamina when your methods are organised."
     - "Service work may bring you respect, because problems rarely frighten you into delay."
@@ -84,6 +90,7 @@ sav_house_6:
     - "Share a heavy workload openly, since asking early is a mark of good management."
 sav_house_7:
   basis: "BPHS Ashtakavarga chapters: points of the seventh house show support for partnership, marriage and public dealing."
+  verified: false
   strong:
     - "Partnerships are well supported, so collaborate where each person brings a clear strength."
     - "You can deal with clients and the public in a way that builds willing cooperation."
@@ -98,6 +105,7 @@ sav_house_7:
     - "Practise asking what the other side needs, and many differences become easier to settle."
 sav_house_8:
   basis: "BPHS Ashtakavarga chapters: points of the eighth house show support for change, research and shared resources."
+  verified: false
   strong:
     - "You can move through major change with insight and discover resources others overlook."
     - "Research and deep investigation may suit you, since you are willing to look beneath surfaces."
@@ -112,6 +120,7 @@ sav_house_8:
     - "Consult a qualified professional about complex shared matters instead of guessing alone."
 sav_house_9:
   basis: "BPHS Ashtakavarga chapters: points of the ninth house show support for guidance, higher learning, fortune and journeys."
+  verified: false
   strong:
     - "Good guidance tends to reach you, so stay open to teachers and meaningful journeys."
     - "Your principles can serve as a reliable compass for large and long-range decisions."
@@ -126,6 +135,7 @@ sav_house_9:
     - "Modest acts of service can open a sense of meaning that lifts your whole week."
 sav_house_10:
   basis: "BPHS Ashtakavarga chapters: points of the tenth house show support for work, reputation and responsibility."
+  verified: false
   strong:
     - "Your professional efforts are well supported, so aim openly for greater responsibility."
     - "Reputation can build from your work, especially when you deliver a little before time."
@@ -140,6 +150,7 @@ sav_house_10:
     - "Keep a record of completed work, which supports your confidence and future requests."
 sav_house_11:
   basis: "BPHS Ashtakavarga chapters: points of the eleventh house show support for gains, friends and fulfilment of aims."
+  verified: false
   strong:
     - "Your aims have good backing, and friends may connect you with worthwhile openings."
     - "Gains can grow through networks when you give generously as well as receive."
@@ -154,6 +165,7 @@ sav_house_11:
     - "Celebrate each modest gain, which keeps you motivated for the next stage."
 sav_house_12:
   basis: "BPHS Ashtakavarga chapters: points of the twelfth house show support for rest, spending, retreat and distant places."
+  verified: false
   strong:
     - "You can use solitude and distant connections well, turning them into fresh understanding."
     - "Generosity and spiritual practice are well supported when guided by sensible limits."

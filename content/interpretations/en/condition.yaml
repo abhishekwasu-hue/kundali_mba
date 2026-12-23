@@ -1,5 +1,6 @@
 dignity_exalted:
-  basis: "BPHS ch. 3: a planet in its exaltation gives the fullest expression of its good qualities."
+  basis: "BPHS: a planet in its exaltation gives the fullest expression of its good qualities."
+  verified: false
   strong:
     - "Your natural ability in this area runs high, so give it work that is worthy of it."
     - "People can readily see your quality here, which makes it a good place to accept visible responsibility."
@@ -13,7 +14,8 @@ dignity_exalted:
     - "Start with a small task in this area and let each finished one build your trust in yourself."
     - "Guidance from an experienced person can help you turn this promising capacity into something dependable."
 dignity_moolatrikona:
-  basis: "BPHS ch. 3: the moolatrikona portion is a planet's seat of duty, strong and purposeful."
+  basis: "BPHS: the moolatrikona portion is a planet's seat of duty, strong and purposeful."
+  verified: false
   strong:
     - "You can handle the duties of this area with a clear sense of purpose and real stamina."
     - "Structured responsibility suits you here, so step forward when a role needs someone dependable."
@@ -27,7 +29,8 @@ dignity_moolatrikona:
     - "Purpose grows here through action, so begin before you feel completely ready."
     - "You can regain focus in this field by finishing pending obligations before taking on fresh ones."
 dignity_own:
-  basis: "BPHS ch. 3: a planet in its own sign acts with ease and protects its matters."
+  basis: "BPHS: a planet in its own sign acts with ease and protects its matters."
+  verified: false
   strong:
     - "You feel at home with the matters of this area and can manage them in your own way."
     - "Self-reliance is a real asset here, letting you build something stable without waiting for permission."
@@ -41,7 +44,8 @@ dignity_own:
     - "Take ownership of a single small part of it, and confidence will gradually widen from there."
     - "Returning to fundamentals helps you here more than searching for a clever shortcut."
 dignity_friend:
-  basis: "Phaladeepika ch. 2: a planet in a friendly sign is supported and behaves agreeably."
+  basis: "Phaladeepika: a planet in a friendly sign is supported and behaves agreeably."
+  verified: false
   strong:
     - "Helpful people and favourable settings can carry your efforts further in this area."
     - "Cooperation works especially well for you here, so invite partners into your plans."
@@ -55,7 +59,8 @@ dignity_friend:
     - "Look for a friendly environment first, then practise your skill inside it without hurry."
     - "Offering help to others is a simple way to build the goodwill that this area needs."
 dignity_neutral:
-  basis: "Phaladeepika ch. 2: a planet in a neutral sign gives results according to effort and company."
+  basis: "Phaladeepika: a planet in a neutral sign gives results according to effort and company."
+  verified: false
   strong:
     - "What you achieve here follows closely from your own choices, which puts you firmly in charge."
     - "Your balanced attitude lets you weigh options in this area without being swept away."
@@ -69,7 +74,8 @@ dignity_neutral:
     - "Decide what matters to you here, because a clear preference gives your energy somewhere to go."
     - "Learning the basics from a patient teacher can turn hesitation into practical confidence."
 dignity_enemy:
-  basis: "Phaladeepika ch. 2: a planet in an unfriendly sign works against some friction and needs adaptation."
+  basis: "Phaladeepika: a planet in an unfriendly sign works against some friction and needs adaptation."
+  verified: false
   strong:
     - "Friction in this area can sharpen your skill, provided you study it instead of resisting it."
     - "You are able to succeed in unfamiliar conditions here by staying courteous and well prepared."
@@ -83,7 +89,8 @@ dignity_enemy:
     - "Simplify your commitments here, then practise the single response you most want to improve."
     - "Asking someone experienced how they handle such situations can spare you much trial and error."
 dignity_debilitated:
-  basis: "BPHS ch. 3: in debilitation a planet's qualities need support and conscious cultivation."
+  basis: "BPHS: in debilitation a planet's qualities need support and conscious cultivation."
+  verified: false
   strong:
     - "You can develop unusual depth here, because you understand what beginners find hard."
     - "Deliberate training turns this area into a source of quiet pride and practical wisdom."
@@ -97,7 +104,8 @@ dignity_debilitated:
     - "Break the matter into very small steps and let each completed step count as success."
     - "Good company and kind guidance can give this area the support that helps it flourish."
 dignity_neecha_bhanga:
-  basis: "Phaladeepika ch. 7: cancellation of debilitation turns an early weakness into later strength."
+  basis: "Phaladeepika: cancellation of debilitation turns an early weakness into later strength."
+  verified: false
   strong:
     - "An early struggle in this area can become the very foundation of your expertise."
     - "You have a talent for recovering ground, which makes you valuable when others lose heart."
@@ -112,6 +120,7 @@ dignity_neecha_bhanga:
     - "Gentle persistence matters more than speed while you rebuild your confidence in this field."
 combust:
   basis: "Saravali: a planet close to the Sun has its matters drawn under authority and ego, asking for space."
+  verified: false
   strong:
     - "You can put fierce concentration into this area while still leaving room for other voices."
     - "Working behind the scenes may suit this talent until it is ready to be shown."
@@ -126,6 +135,7 @@ combust:
     - "Begin without seeking approval, and share your work once you feel settled with it."
 retrograde:
   basis: "Phaladeepika: a retrograde planet is forceful and turns its matters back for review and reworking."
+  verified: false
   strong:
     - "You often spot what others missed in this area, so use that second look well."
     - "Reworking an old idea can bring you more here than chasing a new one."

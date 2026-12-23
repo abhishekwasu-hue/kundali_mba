@@ -1,5 +1,6 @@
 yoga_raja_kendra_trikona:
-  basis: "BPHS ch. 34 and 39: a link between lords of angles and trines supports rise through merit."
+  basis: "BPHS: a link between lords of angles and trines supports rise through merit."
+  verified: false
   strong:
     - "Your effort and your good fortune can work together, opening doors to positions of trust."
     - "Lead a project that serves others, since responsibility tends to bring out your finest abilities."
@@ -13,7 +14,8 @@ yoga_raja_kendra_trikona:
     - "Choose one skill that matters in your field and improve it patiently until others depend on it."
     - "Your prospects brighten when you keep promises, especially the ones nobody is checking."
 yoga_dhana:
-  basis: "BPHS ch. 41: links among lords of wealth, gain and the trines support earning and accumulation."
+  basis: "BPHS: links among lords of wealth, gain and the trines support earning and accumulation."
+  verified: false
   strong:
     - "You have a good eye for turning skill into income, so develop it with care."
     - "Resources can build steadily when you save a fixed share before spending the rest."
@@ -27,7 +29,8 @@ yoga_dhana:
     - "Start by listing what comes in and goes out, because clarity is your first gain."
     - "You can widen your income gradually by offering one useful service you already understand."
 yoga_ruchaka:
-  basis: "BPHS ch. 75: Mars strong in an angle gives courage, vigour and command."
+  basis: "BPHS: Mars strong in an angle gives courage, vigour and command."
+  verified: false
   strong:
     - "Courage and quick action are your gifts, especially when a situation needs someone to lead."
     - "Physical or competitive pursuits can reward your energy when you train with clear rules."
@@ -41,7 +44,8 @@ yoga_ruchaka:
     - "A simple exercise routine can awaken the determination you may not yet feel."
     - "State your position politely but clearly, which builds the firmness you are capable of."
 yoga_bhadra:
-  basis: "BPHS ch. 75: Mercury strong in an angle gives intellect, skill in speech and trade."
+  basis: "BPHS: Mercury strong in an angle gives intellect, skill in speech and trade."
+  verified: false
   strong:
     - "Your mind moves quickly and clearly, making you a natural at explaining difficult things."
     - "Writing, teaching or negotiation can become powerful tools for you when practised deliberately."
@@ -55,7 +59,8 @@ yoga_bhadra:
     - "Ask questions freely, since curiosity is the doorway to the skill you already hold."
     - "Organise one area of your work on paper, and your reasoning will grow steadier."
 yoga_hamsa:
-  basis: "BPHS ch. 75: Jupiter strong in an angle gives wisdom, good conduct and respect."
+  basis: "BPHS: Jupiter strong in an angle gives wisdom, good conduct and respect."
+  verified: false
   strong:
     - "People may turn to you for fair advice, and your example can lift their outlook."
     - "Teaching and mentoring suit you, particularly when you stay as eager to learn as before."
@@ -69,7 +74,8 @@ yoga_hamsa:
     - "Seek a teacher you respect, whose guidance can awaken your own good judgement."
     - "Reflect each evening on a choice you made, and your sense of direction will strengthen."
 yoga_malavya:
-  basis: "BPHS ch. 75: Venus strong in an angle gives grace, comfort and artistic sense."
+  basis: "BPHS: Venus strong in an angle gives grace, comfort and artistic sense."
+  verified: false
   strong:
     - "You bring beauty and ease to your surroundings, which draws people and opportunities toward you."
     - "Creative or design work can flourish when you treat your taste as a serious skill."
@@ -83,7 +89,8 @@ yoga_malavya:
     - "Make time for music, craft or nature to refresh the gentle talent within you."
     - "Express appreciation openly to someone close, because it nurtures harmony on both sides."
 yoga_shasha:
-  basis: "BPHS ch. 75: Saturn strong in an angle gives endurance, organisation and authority over people."
+  basis: "BPHS: Saturn strong in an angle gives endurance, organisation and authority over people."
+  verified: false
   strong:
     - "Your stamina and patience allow you to build institutions or systems that endure."
     - "Managing people can suit you well when fairness guides every firm decision."
@@ -97,7 +104,8 @@ yoga_shasha:
     - "A fixed wake and sleep rhythm gives your ambitions a dependable base to rest on."
     - "Serving those with less advantage can draw out your patient and responsible side."
 yoga_gajakesari:
-  basis: "BPHS ch. 36: Jupiter in an angle from the Moon supports good sense, goodwill and repute."
+  basis: "BPHS: Jupiter in an angle from the Moon supports good sense, goodwill and repute."
+  verified: false
   strong:
     - "Your calm optimism and sound judgement can win you a good name wherever you go."
     - "You recover poise quickly and can steady others, which marks you as a natural adviser."
@@ -111,7 +119,8 @@ yoga_gajakesari:
     - "Note three things that went well each evening to strengthen your confidence in yourself."
     - "Turn to a respected elder before large choices, and let their view widen yours."
 yoga_budha_aditya:
-  basis: "Saravali ch. 15: the Sun and Mercury together give intelligence and skill in work."
+  basis: "Saravali: the Sun and Mercury together give intelligence and skill in work."
+  verified: false
   strong:
     - "You combine confidence with clear thinking, a mix that serves presentations and planning well."
     - "Analytical roles can showcase your ability to see both the aim and the details."
@@ -125,7 +134,8 @@ yoga_budha_aditya:
     - "Set aside a quiet half hour for learning, and your reasoning will gain firmness."
     - "Check facts patiently before speaking, and people will come to trust your explanations."
 yoga_chandra_mangala:
-  basis: "Saravali ch. 15: the Moon joined with Mars gives enterprise and drive for earnings."
+  basis: "Saravali: the Moon joined with Mars gives enterprise and drive for earnings."
+  verified: false
   strong:
     - "You act on opportunities with energy and can turn an idea into income quickly."
     - "Enterprise comes readily to you, particularly in ventures that need both feeling and courage."
@@ -139,7 +149,8 @@ yoga_chandra_mangala:
     - "Name your feeling before acting on it, which gives you room to choose wisely."
     - "Regular walks and slow breathing help you turn restlessness into steady determination."
 yoga_neecha_bhanga:
-  basis: "Phaladeepika ch. 7: a fallen planet whose debilitation is cancelled can lift the person after early effort."
+  basis: "Phaladeepika: a fallen planet whose debilitation is cancelled can lift the person after early effort."
+  verified: false
   strong:
     - "You have the makings of a comeback story, turning former shortcomings into notable strengths."
     - "Hard-won knowledge gives you an authority that easy success could never have supplied."
@@ -153,7 +164,8 @@ yoga_neecha_bhanga:
     - "Choose encouragement over comparison, as your growth follows its own timetable."
     - "Every honest attempt adds to a reserve of strength that you can later draw upon."
 yoga_vipareeta_raja:
-  basis: "Phaladeepika ch. 6: lords of the difficult houses placed among themselves can turn adversity into gain."
+  basis: "Phaladeepika: lords of the difficult houses placed among themselves can turn adversity into gain."
+  verified: false
   strong:
     - "You can find openings in situations that others abandon as too complicated."
     - "Pressure tends to focus your talents, making you useful in turnarounds and problem solving."
@@ -167,7 +179,8 @@ yoga_vipareeta_raja:
     - "Deal with one postponed problem now, and you may discover an advantage hidden inside it."
     - "Seeking sound advice early helps you turn a tangle into a manageable piece of work."
 yoga_parivartana:
-  basis: "Phaladeepika ch. 6: two lords exchanging signs link and strengthen the matters of both houses."
+  basis: "Phaladeepika: two lords exchanging signs link and strengthen the matters of both houses."
+  verified: false
   strong:
     - "Two parts of your life can feed each other richly, so plan them as partners."
     - "A skill gained in one field may unlock progress in another that seemed unrelated."
@@ -181,7 +194,8 @@ yoga_parivartana:
     - "Attend to the neglected side first, since it may be holding back the other."
     - "Write down how these commitments affect each other, then adjust one practical detail."
 yoga_parivartana_dainya:
-  basis: "Phaladeepika ch. 6: an exchange involving a difficult house lord ties two matters and asks for care."
+  basis: "Phaladeepika: an exchange involving a difficult house lord ties two matters and asks for care."
+  verified: false
   strong:
     - "Your composure lets you manage two entangled matters and draw practical wisdom from them."
     - "Clear boundaries between your commitments can free a great deal of energy for growth."
@@ -195,7 +209,8 @@ yoga_parivartana_dainya:
     - "Keep commitments simple and recorded, so that small matters stay easy to manage."
     - "Ask a qualified person for advice when something complex needs more than your own judgement."
 yoga_kemadruma:
-  basis: "BPHS ch. 37: a Moon without planets on either side asks the person to build inner and outer support."
+  basis: "BPHS: a Moon without planets on either side asks the person to build inner and outer support."
+  verified: false
   strong:
     - "You can stand comfortably on your own, and chosen friendships enrich that independence."
     - "Time alone can become a creative strength when balanced with regular warm contact."
