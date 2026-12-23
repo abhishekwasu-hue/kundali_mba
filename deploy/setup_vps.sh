@@ -47,11 +47,11 @@ ask SMTP_USER "SMTP user"
 ask SMTP_PASSWORD "SMTP password" secret
 ask SMTP_FROM "Sender address"
 had_key=$(value ANTHROPIC_API_KEY)
-ask ANTHROPIC_API_KEY "Anthropic API key (empty = template analysis)" secret
+ask ANTHROPIC_API_KEY "Anthropic API key (empty = rules-based report)" secret
 if [[ -z "$(value ANTHROPIC_API_KEY)" ]]; then
-  put LLM_PROVIDER template
+  put NARRATOR_MODE rules
 elif [[ -z "$had_key" ]]; then
-  put LLM_PROVIDER anthropic  # a key given now switches the analysis to Claude
+  put NARRATOR_MODE llm  # a key given now lets Claude reword the report
 fi
 
 echo "== TLS certificate =="

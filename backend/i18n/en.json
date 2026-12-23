@@ -247,5 +247,17 @@
  "admin": "Admin statistics",
  "adminReports": "Reports: {n}",
  "adminAverage": "Average generation time: {seconds} seconds",
- "adminCost": "AI cost: ₹{n}"
+ "adminCost": "AI cost: ₹{n}",
+ "topic_career": "Work and career",
+ "topic_money": "Money and savings",
+ "topic_trading": "Trading and investing",
+ "topic_education": "Study and learning",
+ "topic_marriage": "Marriage and partnership",
+ "topic_children": "Children",
+ "topic_home": "Home and property",
+ "topic_health": "Health routine",
+ "topic_travel": "Travel",
+ "topic_spiritual": "Spiritual practice",
+ "topic_timing": "Timing",
+ "chooseTopic": "What is your question about?"
 }

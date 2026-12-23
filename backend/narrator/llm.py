@@ -136,6 +136,9 @@ Language: {language}. {address}
   Last, "key_dates": one short paragraph per date of the next 12 months, in date order, at most 15.
 - In planets_now write full dates as day, month name, year; use only dates in data.transits. Give degrees only as
   listed there, followed by the word for degrees. In every other section leave "planet" and "heading" empty.
+- data.draft holds the finished text of every section, composed from classical rules. Your work is to reword it so
+  that it flows and reads warmly: keep every finding, fact, date, degree, sign and reason in brackets, keep the
+  headings and the "planet" of each paragraph, and add no finding, prediction or advice that is not already there.
 - closing: a short motivating message about karma, using the first name.
 - A period's "tone" is fixed by the data: never call a "prepare" period favourable or a "support" period difficult.
 - Outside planets_now, write dates as month name and year, with the month names of the style guide, separated
@@ -252,6 +255,12 @@ class LLMNarrator:
         self, chart: Chart, transits: Transits, report: Report, person: Person, lang: str, fallback=None
     ) -> Narration:
         data, system, usage = payload(chart, transits, report, person), static_prompt(lang), []
+        draft = fallback.narrate(chart, report, person, lang) if fallback else None
+        if draft:
+            data["draft"] = [s.model_dump(exclude={"choices", "topic"}) for s in draft.sections]
+            for section in data["draft"]:  # the user's own words go out only once, redacted
+                if section["id"].startswith("question_"):
+                    section["title"] = ""
         groups: dict[str, list[str]] = {"analysis": [], "simple": []}
         for sid in section_ids(person):
             groups["analysis" if sid.startswith(ANALYSIS_SECTIONS) else "simple"].append(sid)
@@ -279,7 +288,11 @@ class LLMNarrator:
         if replaced:
             if fallback is None:
                 raise NarrationError(f"validation failed for {replaced}")
-            log.warning("sections replaced by template text: %s", replaced)
-            for s in fallback.narrate(chart, report, person, lang, only=replaced).sections:
-                sections[s.id] = s
+            log.warning("sections replaced by the rules text: %s", replaced)
+            for s in draft.sections:
+                if s.id in replaced:
+                    sections[s.id] = s
+        for s in draft.sections if draft else []:  # the topic of a question is decided by the rules, not the model
+            if s.id in sections:
+                sections[s.id].topic, sections[s.id].choices = s.topic, s.choices
         return Narration(analysis=assemble(), usage=usage, replaced_sections=replaced)

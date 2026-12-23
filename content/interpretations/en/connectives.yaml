@@ -1,0 +1,62 @@
+links:
+- 'Alongside this, '
+- 'In the same direction, '
+- 'Added to this, '
+- 'Also, '
+- 'Along the way, '
+- 'On the same note, '
+- 'What is more, '
+- 'Likewise, '
+reason:
+  house: '{planet}: {house}'
+  sign: '{planet}: {sign} sign'
+  lord: lord of the {house} in the {placed}
+  dignity: '{planet}: {value}'
+  combust: '{planet} close to the Sun'
+  retrograde: '{planet} retrograde'
+  yoga: '{yoga}: {planets}'
+  dasha: '{dasha} dasha'
+  transit_lagna: '{planet} passing through the {house}'
+  transit_moon: '{planet} passing the {house} from the Moon'
+  sav: '{house}: Sarvashtakavarga strength'
+  work: your work and routine
+  moon_sign: 'Moon: {sign} sign'
+  steps: practical step
+combine:
+  dasha_good_placed_hard:
+  - Your present period holds real strength, though it works from a quieter corner, so give it steady effort and patience ({reason}).
+  - There is solid power in this period that shows slowly, so plan in small steps and review them often ({reason}).
+  dasha_weak_placed_well:
+  - Your present period stands in a helpful place and asks you to supply the force, so keep a fixed daily effort ({reason}).
+  - The setting of this period is friendly even if its energy is modest, so lean on routine and good guidance ({reason}).
+  house_strong_lord_weak:
+  - This area has good support, while its guide needs help, so accept advice and check details before you act ({reason}).
+  - The ground here is firm but the lead is gentle, so take the initiative yourself and set clear dates ({reason}).
+  house_weak_lord_strong:
+  - This area has a capable guide but thinner support, so your skill carries it when you prepare well ({reason}).
+  - Your ability is greater than the support around it here, so build the support yourself, one habit at a time ({reason}).
+  both_strong:
+  - The signs agree that this is a strength of yours, so use it for a goal that matters to you ({reason}).
+  - Support and ability point the same way here, so take on a little more and finish it well ({reason}).
+  both_weak:
+  - This area grows through practice, so choose one small action and repeat it every week ({reason}).
+  - Results here follow patient work, so keep a simple record and improve one thing at a time ({reason}).
+question:
+  intro: Here is what your own chart and the coming periods say about {topic}.
+  choose: We could not tell for certain what your question is about; the answer here takes it as {first}, though it may be about {second}.
+  windows_good: Periods that favour this are {periods}.
+  windows_slow: Periods for preparing patiently are {periods}.
+  now: You are now in the {dasha} dasha, which runs until {until}.
+topics:
+  career: work and career
+  money: money and savings
+  trading: trading and investing
+  education: study and learning
+  marriage: marriage and partnership
+  children: children
+  home: home and property
+  health: health routine
+  travel: travel
+  spiritual: spiritual practice
+  timing: timing
+month_line: '{span}: {tone}; focus on {focus} and keep the habit of {habit}.'

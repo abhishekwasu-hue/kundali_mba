@@ -1583,6 +1583,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'AI cost: ₹{n}'**
   String adminCost(String n);
+
+  /// No description provided for @topic_career.
+  ///
+  /// In en, this message translates to:
+  /// **'Work and career'**
+  String get topic_career;
+
+  /// No description provided for @topic_money.
+  ///
+  /// In en, this message translates to:
+  /// **'Money and savings'**
+  String get topic_money;
+
+  /// No description provided for @topic_trading.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading and investing'**
+  String get topic_trading;
+
+  /// No description provided for @topic_education.
+  ///
+  /// In en, this message translates to:
+  /// **'Study and learning'**
+  String get topic_education;
+
+  /// No description provided for @topic_marriage.
+  ///
+  /// In en, this message translates to:
+  /// **'Marriage and partnership'**
+  String get topic_marriage;
+
+  /// No description provided for @topic_children.
+  ///
+  /// In en, this message translates to:
+  /// **'Children'**
+  String get topic_children;
+
+  /// No description provided for @topic_home.
+  ///
+  /// In en, this message translates to:
+  /// **'Home and property'**
+  String get topic_home;
+
+  /// No description provided for @topic_health.
+  ///
+  /// In en, this message translates to:
+  /// **'Health routine'**
+  String get topic_health;
+
+  /// No description provided for @topic_travel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get topic_travel;
+
+  /// No description provided for @topic_spiritual.
+  ///
+  /// In en, this message translates to:
+  /// **'Spiritual practice'**
+  String get topic_spiritual;
+
+  /// No description provided for @topic_timing.
+  ///
+  /// In en, this message translates to:
+  /// **'Timing'**
+  String get topic_timing;
+
+  /// No description provided for @chooseTopic.
+  ///
+  /// In en, this message translates to:
+  /// **'What is your question about?'**
+  String get chooseTopic;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

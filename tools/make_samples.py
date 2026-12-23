@@ -1,8 +1,8 @@
-"""Build 3 sample kundlis per language from the golden set, validate them and write the PDFs to docs/samples/.
+"""Build 3 sample kundlis per language from the golden set, validate them and write the PDFs to docs/review/.
 
     CHROMIUM_PATH=... python tools/make_samples.py [--check]     # --check validates without writing PDFs
 
-The text comes from the fixed templates (no LLM), so the files are reproducible for a given date.
+The text comes from the rules narrator (no LLM), so the files are reproducible for a given date.
 """
 
 import sys
@@ -16,7 +16,7 @@ from backend.app.part1 import build_part1  # noqa: E402
 from backend.app.pdf import render_pdf  # noqa: E402
 from backend.app.schemas import KundliRequest  # noqa: E402
 from backend.app.service import compute, person_of  # noqa: E402
-from backend.narrator.template import TemplateNarrator  # noqa: E402
+from backend.narrator.composer import RulesNarrator  # noqa: E402
 from backend.narrator.validator import validate  # noqa: E402
 from tests.golden.charts import CITIES  # noqa: E402
 
@@ -57,14 +57,14 @@ def sample_cases():
             )  # fmt: skip
             chart, transits, report = compute(data.birth, AS_OF)
             person = person_of(data)
-            analysis = TemplateNarrator().narrate(chart, report, person, lang)
+            analysis = RulesNarrator().narrate(chart, report, person, lang)
             problems = validate(analysis, lang, chart, transits, report, person)
             yield lang, i + 1, data, chart, transits, report, analysis, problems
 
 
 def main() -> int:
     check = "--check" in sys.argv
-    out = ROOT / "docs" / "samples"
+    out = ROOT / "docs" / "review"
     out.mkdir(parents=True, exist_ok=True)
     failures = 0
     for lang, number, data, chart, transits, report, analysis, problems in sample_cases():

@@ -1,0 +1,168 @@
+sav_house_1:
+  basis: "BPHS Ashtakavarga chapters: total points of the first house show support for body, confidence and self-direction."
+  strong:
+    - "Your personal energy is well supported, so take the lead on matters that concern your life."
+    - "You can present yourself with confidence and expect your presence to make a fair impression."
+    - "New beginnings tend to suit you when you put your own name and effort behind them."
+  medium:
+    - "Confidence holds well when you protect your sleep, meals and daily exercise."
+    - "You make progress by choosing a personal goal and reviewing your conduct toward it."
+    - "A tidy routine helps your natural vitality stay available for the things you care about."
+  weak:
+    - "Self-assurance grows for you through small promises to yourself that you actually keep."
+    - "Give your wellbeing a fixed time each day, even when other people need your attention."
+    - "Begin with what you can control today, and your sense of direction will firm up."
+sav_house_2:
+  basis: "BPHS Ashtakavarga chapters: points of the second house show support for savings, speech and family."
+  strong:
+    - "Your ability to gather and keep resources is well supported, especially with a clear plan."
+    - "Words come usefully to you, so use them to encourage family and settle practical matters."
+    - "Building a reserve can feel natural when you set money aside as soon as it arrives."
+  medium:
+    - "Savings improve with attention, so check your spending on the same day each week."
+    - "Family matters flow better when you speak gently and make shared plans in advance."
+    - "You can strengthen your reserves by dividing income between needs, goals and enjoyment."
+  weak:
+    - "A small automatic saving habit can give you firmer footing than occasional large efforts."
+    - "Pause before answering at home, because measured words protect both trust and peace."
+    - "Write down regular expenses first, and you will see where a sensible change is possible."
+sav_house_3:
+  basis: "BPHS Ashtakavarga chapters: points of the third house show support for courage, effort and communication."
+  strong:
+    - "Initiative is a ready resource for you, so act on the idea you keep returning to."
+    - "You can learn practical skills quickly and share them with those around you."
+    - "Reaching out, writing and short trips may open useful doors through your own effort."
+  medium:
+    - "Your courage builds with use, so schedule the call or visit you have been postponing."
+    - "Practising a craft several times a week turns interest into dependable ability."
+    - "Cordial contact with siblings and neighbours can make everyday undertakings much easier."
+  weak:
+    - "One brave but modest step each week is a sound way to build your boldness."
+    - "Finish a short course or small task, since completion teaches you that you can continue."
+    - "Ask a companion to join your effort, which makes starting far less daunting."
+sav_house_4:
+  basis: "BPHS Ashtakavarga chapters: points of the fourth house show support for home, mother, property and peace of mind."
+  strong:
+    - "Your home can be a genuine source of strength, so invest care in making it welcoming."
+    - "Inner contentment is well supported, giving you a calm base for outside ambitions."
+    - "Matters of family comfort and living space may respond nicely to thoughtful planning."
+  medium:
+    - "Peace at home grows when chores and responsibilities are discussed rather than assumed."
+    - "Check documents and upkeep regularly to keep your living arrangements running smoothly."
+    - "A quiet corner for reading or meditation can noticeably refresh your mind."
+  weak:
+    - "Create calm in one small space first, and let that order spread through the home."
+    - "Spend unhurried time with a parent or elder, listening more than you advise."
+    - "You can settle your mind by ending the day without screens or unfinished arguments."
+sav_house_5:
+  basis: "BPHS Ashtakavarga chapters: points of the fifth house show support for learning, creativity, children and judgement."
+  strong:
+    - "Your creative and learning powers are well supported, so give them an ambitious project."
+    - "Ideas come readily, and guiding younger people can bring you lasting satisfaction."
+    - "You can approach study with enjoyment and expect understanding to deepen steadily."
+  medium:
+    - "Regular study hours help your bright ideas mature into work you can show."
+    - "Shared play and conversation build warm bonds with children and young learners."
+    - "Test a creative plan on a small scale before devoting more time to it."
+  weak:
+    - "Curiosity returns when you read a few pages daily on something you truly enjoy."
+    - "Make room for a playful hobby with no target, which gently revives your imagination."
+    - "Review lessons soon after learning them, and your memory will serve you better."
+sav_house_6:
+  basis: "BPHS Ashtakavarga chapters: points of the sixth house show support for service, competition, routine and obligations."
+  strong:
+    - "You can meet competition and daily demands with stamina when your methods are organised."
+    - "Service work may bring you respect, because problems rarely frighten you into delay."
+    - "Clearing pending obligations is well supported, so tackle the largest one with a plan."
+  medium:
+    - "A written daily list keeps routine duties from piling up into something heavier."
+    - "Balanced meals and movement help you stay steady while handling demanding work."
+    - "Resolve workplace friction through facts and courtesy before it takes more of your time."
+  weak:
+    - "Choose one health-giving habit and repeat it until it no longer needs willpower."
+    - "Keep borrowing and promises modest, which leaves you freer to handle each day well."
+    - "Share a heavy workload openly, since asking early is a mark of good management."
+sav_house_7:
+  basis: "BPHS Ashtakavarga chapters: points of the seventh house show support for partnership, marriage and public dealing."
+  strong:
+    - "Partnerships are well supported, so collaborate where each person brings a clear strength."
+    - "You can deal with clients and the public in a way that builds willing cooperation."
+    - "Your closest relationship may thrive when appreciation is expressed as readily as concern."
+  medium:
+    - "Agreements work best for you when expectations are spoken and written down early."
+    - "Set aside regular time with your partner that is free from work talk."
+    - "Listening fully before you respond helps you keep both business and personal ties healthy."
+  weak:
+    - "Trust in partnership grows through small reliable actions more than grand declarations."
+    - "Take time to understand a person well before committing to anything shared."
+    - "Practise asking what the other side needs, and many differences become easier to settle."
+sav_house_8:
+  basis: "BPHS Ashtakavarga chapters: points of the eighth house show support for change, research and shared resources."
+  strong:
+    - "You can move through major change with insight and discover resources others overlook."
+    - "Research and deep investigation may suit you, since you are willing to look beneath surfaces."
+    - "Handling shared money or trust with openness can become one of your quiet strengths."
+  medium:
+    - "Keeping papers and joint accounts in order makes transitions much easier for you."
+    - "Reflection or journaling helps you understand strong reactions before they steer your choices."
+    - "A careful study of details pays off whenever circumstances begin to shift."
+  weak:
+    - "Prepare for change gently by building a reserve of savings, time and supportive people."
+    - "Slow breathing and patient thought can help you stay centred when plans are altered."
+    - "Consult a qualified professional about complex shared matters instead of guessing alone."
+sav_house_9:
+  basis: "BPHS Ashtakavarga chapters: points of the ninth house show support for guidance, higher learning, fortune and journeys."
+  strong:
+    - "Good guidance tends to reach you, so stay open to teachers and meaningful journeys."
+    - "Your principles can serve as a reliable compass for large and long-range decisions."
+    - "Advanced study is well supported and may broaden both your prospects and your outlook."
+  medium:
+    - "Fortune responds to preparation, so keep your qualifications and plans up to date."
+    - "A weekly hour with a serious subject can steadily enlarge your understanding."
+    - "Honour a mentor by acting on their advice and reporting back on what happened."
+  weak:
+    - "Faith in your path grows when you act on one value in a visible way."
+    - "Seek out a knowledgeable person and arrive with a specific question to discuss."
+    - "Modest acts of service can open a sense of meaning that lifts your whole week."
+sav_house_10:
+  basis: "BPHS Ashtakavarga chapters: points of the tenth house show support for work, reputation and responsibility."
+  strong:
+    - "Your professional efforts are well supported, so aim openly for greater responsibility."
+    - "Reputation can build from your work, especially when you deliver a little before time."
+    - "You have a good base for leading a team or starting something that carries your stamp."
+  medium:
+    - "Your career moves forward when you agree on clear targets and report results regularly."
+    - "Learning one tool that your workplace values can raise your standing noticeably."
+    - "Consistency earns notice, so protect your best hours for the most important duties."
+  weak:
+    - "Visible progress starts with finishing ordinary tasks carefully and telling the right person."
+    - "Ask your senior which single improvement would help most, then work on exactly that."
+    - "Keep a record of completed work, which supports your confidence and future requests."
+sav_house_11:
+  basis: "BPHS Ashtakavarga chapters: points of the eleventh house show support for gains, friends and fulfilment of aims."
+  strong:
+    - "Your aims have good backing, and friends may connect you with worthwhile openings."
+    - "Gains can grow through networks when you give generously as well as receive."
+    - "Set a bold goal and share it, because helpful allies are likely to take interest."
+  medium:
+    - "Hopes turn practical when you attach a date and a first action to each."
+    - "Staying in touch with capable acquaintances can widen your choices over time."
+    - "Review which efforts actually bring returns, then give those more of your attention."
+  weak:
+    - "Choose a single attainable aim and collect small wins before reaching further."
+    - "Join one community related to your interests and take part without rushing."
+    - "Celebrate each modest gain, which keeps you motivated for the next stage."
+sav_house_12:
+  basis: "BPHS Ashtakavarga chapters: points of the twelfth house show support for rest, spending, retreat and distant places."
+  strong:
+    - "You can use solitude and distant connections well, turning them into fresh understanding."
+    - "Generosity and spiritual practice are well supported when guided by sensible limits."
+    - "Restful retreats may renew your energy and clarify what you wish to do next."
+  medium:
+    - "Planned spending keeps enjoyment comfortable, so decide limits before the month begins."
+    - "A calm bedtime routine helps your mind recover fully from busy days."
+    - "Give quiet service in a way that leaves you refreshed rather than drained."
+  weak:
+    - "Guard your rest firmly, since a settled night supports everything that follows."
+    - "Note small leaks of money and time, then close them one at a time."
+    - "A few minutes of silent sitting each day can help you let go of clutter."

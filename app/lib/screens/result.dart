@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 import '../charts/charts.dart';
+import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
@@ -46,6 +47,16 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
       }
     } catch (error) {
       if (mounted) setState(() => _error = error);
+    }
+  }
+
+  /// The words of a question did not settle its topic: the user picks one and that answer is written again.
+  Future<void> _choose(String section, String topic) async {
+    try {
+      await ref.read(apiProvider).chooseTopic(widget.id, int.parse(section.split('_').last), topic);
+      await _load();
+    } catch (error) {
+      if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.message(error))));
     }
   }
 
@@ -185,6 +196,22 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                                     child: Text('${p['heading']}', style: context.text.titleMedium),
                                   ),
                                 Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
+                              ],
+                              if ((s['choices'] as List?)?.isNotEmpty ?? false) ...[
+                                Text(l.chooseTopic, style: context.text.titleSmall),
+                                const SizedBox(height: 8),
+                                Wrap(
+                                  spacing: 8,
+                                  runSpacing: 8,
+                                  children: [
+                                    for (final t in (s['choices'] as List).cast<String>())
+                                      ChoiceChip(
+                                        label: Text(lookup(l, 'topic_$t')),
+                                        selected: s['topic'] == t,
+                                        onSelected: (_) => _choose(s['id'] as String, t),
+                                      ),
+                                  ],
+                                ),
                               ],
                             ],
                           ),

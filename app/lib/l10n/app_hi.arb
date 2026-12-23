@@ -327,5 +327,17 @@
     "type": "String"
    }
   }
- }
+ },
+ "topic_career": "काम और करियर",
+ "topic_money": "पैसा और बचत",
+ "topic_trading": "व्यापार और निवेश",
+ "topic_education": "पढ़ाई",
+ "topic_marriage": "विवाह और साझेदारी",
+ "topic_children": "संतान",
+ "topic_home": "घर और संपत्ति",
+ "topic_health": "सेहतमंद दिनचर्या",
+ "topic_travel": "यात्रा",
+ "topic_spiritual": "आध्यात्मिक साधना",
+ "topic_timing": "सही समय",
+ "chooseTopic": "आपका प्रश्न किस बारे में है?"
 }

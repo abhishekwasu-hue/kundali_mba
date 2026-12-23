@@ -4,7 +4,7 @@ from datetime import date, timedelta
 
 from backend import i18n
 from backend.findings import Report
-from backend.narrator.template import phrases
+from backend.narrator.composer import phrases
 from engine.constants import NAKSHATRAS, PLANETS, SEVEN, SIGNS
 from engine.models import Chart, Transits
 

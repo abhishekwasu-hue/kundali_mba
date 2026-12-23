@@ -1,0 +1,140 @@
+dignity_exalted:
+  basis: "BPHS ch. 3: a planet in its exaltation gives the fullest expression of its good qualities."
+  strong:
+    - "Your natural ability in this area runs high, so give it work that is worthy of it."
+    - "People can readily see your quality here, which makes it a good place to accept visible responsibility."
+    - "Results tend to come generously when you combine this gift with humility and steady preparation."
+  medium:
+    - "You have fine potential here, and a regular practice helps it show up on ordinary days too."
+    - "High standards can serve you well in this area when you allow others time to meet them."
+    - "Choose one meaningful goal for this strength, because scattered brilliance rarely gets the chance to mature."
+  weak:
+    - "A real talent is available to you here, and patient daily use is what brings it forward."
+    - "Start with a small task in this area and let each finished one build your trust in yourself."
+    - "Guidance from an experienced person can help you turn this promising capacity into something dependable."
+dignity_moolatrikona:
+  basis: "BPHS ch. 3: the moolatrikona portion is a planet's seat of duty, strong and purposeful."
+  strong:
+    - "You can handle the duties of this area with a clear sense of purpose and real stamina."
+    - "Structured responsibility suits you here, so step forward when a role needs someone dependable."
+    - "Your effort in this field tends to be well organised, and others may rely on your judgement."
+  medium:
+    - "Clear duties bring out your best here, so write down what you are answerable for."
+    - "Steady results follow in this area when you treat it as a craft rather than a chore."
+    - "You do well by setting a routine early and reviewing it calmly as your responsibilities grow."
+  weak:
+    - "A sound base exists in this area, and defining one daily duty will help you stand on it."
+    - "Purpose grows here through action, so begin before you feel completely ready."
+    - "You can regain focus in this field by finishing pending obligations before taking on fresh ones."
+dignity_own:
+  basis: "BPHS ch. 3: a planet in its own sign acts with ease and protects its matters."
+  strong:
+    - "You feel at home with the matters of this area and can manage them in your own way."
+    - "Self-reliance is a real asset here, letting you build something stable without waiting for permission."
+    - "Trust the methods that have worked for you, then teach them to someone who is still learning."
+  medium:
+    - "Comfort comes naturally here, and a fresh target now and then keeps it from turning into habit."
+    - "You can protect your gains in this area by checking the basics at regular intervals."
+    - "Your own experience is a useful guide, especially when you also listen to one honest critic."
+  weak:
+    - "You have inner resources for this area, which quiet and consistent practice can draw out."
+    - "Take ownership of a single small part of it, and confidence will gradually widen from there."
+    - "Returning to fundamentals helps you here more than searching for a clever shortcut."
+dignity_friend:
+  basis: "Phaladeepika ch. 2: a planet in a friendly sign is supported and behaves agreeably."
+  strong:
+    - "Helpful people and favourable settings can carry your efforts further in this area."
+    - "Cooperation works especially well for you here, so invite partners into your plans."
+    - "You can gain quickly by accepting support graciously and returning it when you are able."
+  medium:
+    - "Support is within reach here, and asking for it plainly makes it far easier to receive."
+    - "Keep in touch with those who encourage you, because their advice can smooth your progress."
+    - "A shared study or work group may give your efforts in this area a welcome rhythm."
+  weak:
+    - "Even modest help can change your pace here, so tell one trusted person what you are attempting."
+    - "Look for a friendly environment first, then practise your skill inside it without hurry."
+    - "Offering help to others is a simple way to build the goodwill that this area needs."
+dignity_neutral:
+  basis: "Phaladeepika ch. 2: a planet in a neutral sign gives results according to effort and company."
+  strong:
+    - "What you achieve here follows closely from your own choices, which puts you firmly in charge."
+    - "Your balanced attitude lets you weigh options in this area without being swept away."
+    - "Set an ambitious but measurable aim, since focused work can lift this field considerably."
+  medium:
+    - "Progress here matches the time you give it, so reserve a fixed slot each week."
+    - "Good surroundings make a difference in this area, and you are free to choose better ones."
+    - "Keep a short record of what works, then repeat it instead of starting over every time."
+  weak:
+    - "This area responds to effort, and a tiny daily action is enough to set it moving."
+    - "Decide what matters to you here, because a clear preference gives your energy somewhere to go."
+    - "Learning the basics from a patient teacher can turn hesitation into practical confidence."
+dignity_enemy:
+  basis: "Phaladeepika ch. 2: a planet in an unfriendly sign works against some friction and needs adaptation."
+  strong:
+    - "Friction in this area can sharpen your skill, provided you study it instead of resisting it."
+    - "You are able to succeed in unfamiliar conditions here by staying courteous and well prepared."
+    - "Resourcefulness becomes your advantage when the usual approach does not fit this field."
+  medium:
+    - "Adjusting your method early saves effort here, so treat feedback as useful information."
+    - "You make better headway in this area after agreeing on clear expectations with those involved."
+    - "A pause before reacting helps you keep control when matters here feel awkward."
+  weak:
+    - "Patience brings this area within your reach when you work on one difficulty at a time."
+    - "Simplify your commitments here, then practise the single response you most want to improve."
+    - "Asking someone experienced how they handle such situations can spare you much trial and error."
+dignity_debilitated:
+  basis: "BPHS ch. 3: in debilitation a planet's qualities need support and conscious cultivation."
+  strong:
+    - "You can develop unusual depth here, because you understand what beginners find hard."
+    - "Deliberate training turns this area into a source of quiet pride and practical wisdom."
+    - "Your willingness to learn is a strength, so choose a good mentor and follow through."
+  medium:
+    - "Confidence in this area grows from preparation, so rehearse important moments beforehand."
+    - "A written plan supports you here on days when motivation alone feels thin."
+    - "Notice small improvements and record them, since they show that your method is working."
+  weak:
+    - "Steady growth is open to you here through one simple habit practised without harsh self-judgement."
+    - "Break the matter into very small steps and let each completed step count as success."
+    - "Good company and kind guidance can give this area the support that helps it flourish."
+dignity_neecha_bhanga:
+  basis: "Phaladeepika ch. 7: cancellation of debilitation turns an early weakness into later strength."
+  strong:
+    - "An early struggle in this area can become the very foundation of your expertise."
+    - "You have a talent for recovering ground, which makes you valuable when others lose heart."
+    - "Use what difficulty has taught you, because your lived experience can now guide other people."
+  medium:
+    - "Your progress here may gather pace with practice, so stay with it past the slow beginning."
+    - "Second attempts tend to reward you in this area when you revise the method honestly."
+    - "Support from a capable person can help turn an old doubt into a working skill."
+  weak:
+    - "A turnaround is possible for you here, and it begins with showing up regularly."
+    - "Treat earlier setbacks as study notes, then choose one lesson to apply this week."
+    - "Gentle persistence matters more than speed while you rebuild your confidence in this field."
+combust:
+  basis: "Saravali: a planet close to the Sun has its matters drawn under authority and ego, asking for space."
+  strong:
+    - "You can put fierce concentration into this area while still leaving room for other voices."
+    - "Working behind the scenes may suit this talent until it is ready to be shown."
+    - "Ambition lends drive here, and regular rest keeps that drive clear and useful."
+  medium:
+    - "Give this area its own protected time so that louder duties do not crowd it out."
+    - "You express yourself better here after separating what you want from what others expect."
+    - "Speak up calmly about your needs, because people may not guess them from your manner."
+  weak:
+    - "Quiet attention can restore this area when you step away from pressure for a while."
+    - "A private notebook helps you hear your own view before stronger opinions take over."
+    - "Begin without seeking approval, and share your work once you feel settled with it."
+retrograde:
+  basis: "Phaladeepika: a retrograde planet is forceful and turns its matters back for review and reworking."
+  strong:
+    - "You often spot what others missed in this area, so use that second look well."
+    - "Reworking an old idea can bring you more here than chasing a new one."
+    - "Your independent approach can open a fresh route when conventional methods stall."
+  medium:
+    - "Allow time for revision in this area, since your clearest answer may arrive on reflection."
+    - "Returning to unfinished matters helps you release energy for what comes next."
+    - "Explain your reasoning to colleagues or family, who may not see the path you are taking."
+  weak:
+    - "Slow review works in your favour here, so confirm the details before you commit."
+    - "You can ease repeated loops by writing down your decision and the reason for it."
+    - "Finish one postponed task in this field and notice how much lighter the next step feels."

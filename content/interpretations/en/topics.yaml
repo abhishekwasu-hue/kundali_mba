@@ -1,0 +1,187 @@
+topic_career:
+  basis: "BPHS tenth-house chapters: work is judged from the tenth house, its lord and steady action."
+  strong:
+    - "Your working life can move forward well if you name the role you want and prepare for it."
+    - "Ask for a meeting about growth and bring a short list of results you have delivered."
+    - "Accept a visible assignment that uses your best skill, after agreeing on how success will be judged."
+    - "Spend an hour each week strengthening the ties with people who know the quality of your work."
+  medium:
+    - "Career progress comes through a written plan with a skill, a deadline and a monthly review."
+    - "Compare openings carefully before moving, weighing learning and stability alongside pay."
+    - "A mentor in your field can show you which efforts actually count toward advancement."
+    - "Finish pending responsibilities well, so that any change begins on a sound footing."
+  weak:
+    - "Rebuild momentum at work by completing one meaningful task each day and recording it."
+    - "Identify a single skill gap and take a modest course that addresses it directly."
+    - "Keep your present footing while you explore, and test a new direction in spare hours."
+    - "Ask two honest colleagues what you do well, then look for duties that call for it."
+topic_money:
+  basis: "BPHS second and eleventh house chapters: savings and gains grow through care and order."
+  strong:
+    - "Your finances can strengthen when rising income is matched by a rising share of savings."
+    - "Write down goals with amounts and dates, then give each its own separate fund."
+    - "Put earning ability to fuller use by improving a skill that people willingly reward."
+    - "Review subscriptions, dues and commitments twice a year to keep your gains from leaking."
+  medium:
+    - "A simple monthly budget gives you a clear view and room to make sound choices."
+    - "Build a reserve for several months of needs before taking on larger commitments."
+    - "Keep receipts and statements together, which makes planning and questions much easier."
+    - "A qualified financial adviser can help you test a major plan against your circumstances."
+  weak:
+    - "Start by noting every expense for a month without judging yourself for any of them."
+    - "Set aside even a small sum on payday, so that the habit of saving takes hold."
+    - "List what you owe and agree on a realistic order for settling it."
+    - "Delay optional purchases by a few days and see how many still seem worthwhile."
+topic_trading:
+  basis: "Phaladeepika fifth and eighth house principle: speculative judgement asks for restraint and records."
+  strong:
+    - "Good judgement stays useful when you write your rules before the day begins and follow them."
+    - "Decide the most you are willing to lose, and stop for the day once you reach it."
+    - "Keep a journal of each decision, its reason and your mood, then study it weekly."
+    - "Success can tempt you to raise your stakes, so keep your limits unchanged after good days."
+  medium:
+    - "Practise your method on paper until your records show that you can follow it calmly."
+    - "Use only spare funds that your household does not rely on for daily needs."
+    - "Take a break after any strong emotion, whether it is excitement or disappointment."
+    - "A registered professional can explain the risks before you commit more time or money."
+  weak:
+    - "Protect your savings first by pausing while you learn the basics from reliable sources."
+    - "Never try to win back a loss in a hurry; close your screen and rest instead."
+    - "Tell a trusted person your limits and ask them to remind you of them."
+    - "If the urge to act feels hard to control, seek support from a qualified counsellor."
+topic_education:
+  basis: "BPHS fourth and fifth house chapters: schooling and intelligence grow with steady study."
+  strong:
+    - "Learning is a promising road for you, so choose a course that stretches your understanding."
+    - "Compare syllabi, faculty and outcomes before settling on where to study."
+    - "Teach what you have learnt to another person to secure it firmly in memory."
+    - "Look into scholarships or projects early, because good preparation widens your options."
+  medium:
+    - "Make a timetable that gives difficult subjects your most alert hours."
+    - "Short daily revision will serve you better than long sessions just before a test."
+    - "Speak with someone who has finished the course you are considering about its demands."
+    - "Practise answering in your own words to check whether an idea is truly clear."
+  weak:
+    - "Return to study gently with one chapter and a simple summary written afterwards."
+    - "Choose a quiet place, remove distractions and work for a short timed spell."
+    - "Ask early for tutoring or a study partner when a subject keeps slipping away."
+    - "Value completion over perfection, since each finished unit builds your readiness for more."
+topic_marriage:
+  basis: "BPHS seventh-house chapters: partnership is supported by respect, clarity and care."
+  strong:
+    - "Warm companionship can deepen when you express gratitude for ordinary, everyday care."
+    - "If you are seeking a partner, meet people through settings that share your values."
+    - "Plan a common goal together and divide the steps in a way both find fair."
+    - "Speak openly about money, work and family hopes before large decisions are made."
+  medium:
+    - "Set a calm weekly time to talk, with each person allowed to finish speaking."
+    - "Differences become easier when you discuss one issue without reopening old ones."
+    - "When considering a match, give yourselves time to see conduct in varied situations."
+    - "Small courtesies repeated daily can keep affection strong through busy periods."
+  weak:
+    - "Begin improving closeness by listening for the need beneath the complaint."
+    - "Choose a quiet moment for difficult subjects instead of raising them when tired."
+    - "A family counsellor can give both of you a safe space to be understood."
+    - "Stay clear about your own values while remaining willing to learn about theirs."
+topic_children:
+  basis: "BPHS fifth-house chapters: children and their guidance are nurtured through attention and example."
+  strong:
+    - "Your bond with children can flourish through shared stories, play and honest conversation."
+    - "Encourage each child's particular interest without measuring it against another's."
+    - "Let young people take real responsibility and praise the effort they put into it."
+    - "Your own love of learning may inspire them more than any amount of instruction."
+  medium:
+    - "A steady family routine helps children feel secure and know what is expected."
+    - "Ask open questions about their day and wait patiently for the full answer."
+    - "Agree with other caregivers on a few fair rules and apply them consistently."
+    - "For matters of having children, a qualified doctor is the right person for guidance."
+  weak:
+    - "Set aside a short daily moment when a child has your whole attention."
+    - "Respond to mistakes with a calm explanation of what can be done next time."
+    - "Seek advice from a teacher or child specialist whenever a concern stays with you."
+    - "Care for your own rest too, because patience comes more readily when you are refreshed."
+topic_home:
+  basis: "BPHS fourth-house chapters: home, land and vehicles are judged with patient planning."
+  strong:
+    - "Plans for a better home can advance when you define your needs before viewing options."
+    - "Examine location, documents and total costs with care before committing to any property."
+    - "Involve the family early so that the chosen space serves everyone who lives there."
+    - "Improving what you already own may bring much comfort while larger plans mature."
+  medium:
+    - "Build your housing fund steadily and include repairs and fees in the estimate."
+    - "Have a qualified legal professional check papers before you sign or pay anything."
+    - "Visit a place at different times of day to understand how it really feels."
+    - "Keep a list of essential and optional features to guide a level-headed choice."
+  weak:
+    - "Make your present space more restful by repairing one thing and clearing another."
+    - "Wait for clear paperwork and comfortable finances rather than acting under pressure."
+    - "Discuss expectations with relatives openly to prevent confusion about shared property."
+    - "Small regular savings can bring a larger housing wish gradually within view."
+topic_health:
+  basis: "BPHS first and sixth house chapters: vitality is supported by routine; medical matters belong to professionals."
+  strong:
+    - "Make good use of your vitality with regular meals, movement and enough restful sleep."
+    - "A preventive check with a qualified doctor is a sensible part of caring for yourself."
+    - "Choose an activity you enjoy so that healthy habits remain easy to continue."
+    - "Short breathing practice can help you notice tension before it builds through the day."
+  medium:
+    - "Fix regular times for waking, eating and sleeping and adjust them to the season."
+    - "Keep a brief note of energy and sleep to share with your doctor when useful."
+    - "Balance demanding work with pauses, water and some time in fresh air."
+    - "Bring any lasting concern to a qualified professional rather than relying on guesswork."
+  weak:
+    - "Begin with one kind habit, such as going to bed a little earlier tonight."
+    - "Speak with a doctor about anything that worries you, and follow their guidance."
+    - "Let family or friends help with heavy duties while you restore your routine."
+    - "Gentle walking and calm breathing may support your sense of ease alongside professional care."
+topic_travel:
+  basis: "BPHS third, ninth and twelfth house chapters: short, long and foreign journeys."
+  strong:
+    - "Journeys can widen your prospects when each one has a clear purpose and plan."
+    - "For work or study abroad, research requirements early and keep every document current."
+    - "Connect with people at your destination before leaving to make arrival easier."
+    - "Record what you learn while away and apply one idea soon after returning."
+  medium:
+    - "Prepare a realistic budget with a reserve for delays and changed bookings."
+    - "Check official sources for entry rules and confirm details shortly before departure."
+    - "Share your itinerary with someone close and keep copies of important papers."
+    - "Weigh how a move would affect family duties and discuss it together."
+  weak:
+    - "Start with a short, well-planned trip to build ease before attempting longer ones."
+    - "Allow generous time for applications and avoid spending heavily until approvals arrive."
+    - "Verify any agent or offer independently before handing over money or documents."
+    - "A virtual course or contact can open distant opportunities while you prepare."
+topic_spiritual:
+  basis: "BPHS ninth and twelfth house chapters: faith, teachers and inner practice."
+  strong:
+    - "Your inner life can deepen through a daily practice chosen with sincerity and understanding."
+    - "Study a respected text slowly and test its advice in your ordinary conduct."
+    - "Seek teachers whose behaviour matches their words and who welcome sensible questions."
+    - "Offer service without seeking notice, which can bring quiet meaning to your week."
+  medium:
+    - "Keep a modest, fixed time for meditation, prayer or reflection each day."
+    - "Write down what stirs your conscience and return to it after a few weeks."
+    - "Join a sincere group for study while keeping your own judgement awake."
+    - "Let practice support your duties to others instead of replacing them."
+  weak:
+    - "Begin with a single minute of silence and allow interest to grow naturally."
+    - "Notice moments of gratitude in daily life, as they are a simple entry point."
+    - "Walk in nature without hurry and give your thoughts room to settle."
+    - "Choose what brings you honesty and calm, and move at your own pace."
+topic_timing:
+  basis: "Phaladeepika dasha and transit chapters: periods colour opportunity, while effort decides use."
+  strong:
+    - "When support runs high, put your most important request or launch on the calendar."
+    - "Complete preparation beforehand so that you can act promptly when an opening appears."
+    - "Use favourable stretches for beginnings, but confirm practical readiness before choosing a day."
+    - "Review the dated windows in your report and attach one concrete action to each."
+  medium:
+    - "A supportive period rewards groundwork, so gather facts and advice in advance."
+    - "Allow some margin around any date, since real matters often unfold at their own speed."
+    - "Move in stages and check results after each before committing further."
+    - "Balance timing with circumstances, including your money, daily routine and family readiness."
+  weak:
+    - "Quieter stretches are useful for learning, repairing and strengthening your plan."
+    - "You need not wait idly, because small preparatory steps are worthwhile at any time."
+    - "Postpone an optional rush decision until you have slept on it and checked the facts."
+    - "Keep working steadily and revisit the matter when your preparation is complete."

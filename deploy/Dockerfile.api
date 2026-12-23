@@ -14,6 +14,7 @@ COPY alembic.ini .
 # the Claude narrator sends the rulebook and the style guide of the language with every request
 COPY docs/KUNDLI_RULES.md docs/KUNDLI_RULES.md
 COPY docs/language docs/language
+COPY content content
 # NASA JPL DE440s, checked against its SHA-256
 RUN python engine/tools/download_ephe.py
 

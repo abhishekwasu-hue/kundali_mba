@@ -779,4 +779,40 @@ class AppLocalizationsEn extends AppLocalizations {
   String adminCost(String n) {
     return 'AI cost: ₹$n';
   }
+
+  @override
+  String get topic_career => 'Work and career';
+
+  @override
+  String get topic_money => 'Money and savings';
+
+  @override
+  String get topic_trading => 'Trading and investing';
+
+  @override
+  String get topic_education => 'Study and learning';
+
+  @override
+  String get topic_marriage => 'Marriage and partnership';
+
+  @override
+  String get topic_children => 'Children';
+
+  @override
+  String get topic_home => 'Home and property';
+
+  @override
+  String get topic_health => 'Health routine';
+
+  @override
+  String get topic_travel => 'Travel';
+
+  @override
+  String get topic_spiritual => 'Spiritual practice';
+
+  @override
+  String get topic_timing => 'Timing';
+
+  @override
+  String get chooseTopic => 'What is your question about?';
 }

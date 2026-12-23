@@ -247,5 +247,17 @@
  "admin": "व्यवस्थापन आकडेवारी",
  "adminReports": "अहवाल: {n}",
  "adminAverage": "सरासरी तयार होण्याचा वेळ: {seconds} सेकंद",
- "adminCost": "AI खर्च: ₹{n}"
+ "adminCost": "AI खर्च: ₹{n}",
+ "topic_career": "काम आणि करिअर",
+ "topic_money": "पैसा आणि बचत",
+ "topic_trading": "व्यापार आणि गुंतवणूक",
+ "topic_education": "शिक्षण",
+ "topic_marriage": "विवाह आणि भागीदारी",
+ "topic_children": "मुले",
+ "topic_home": "घर आणि मालमत्ता",
+ "topic_health": "आरोग्यदायी दिनक्रम",
+ "topic_travel": "प्रवास",
+ "topic_spiritual": "आध्यात्मिक साधना",
+ "topic_timing": "योग्य वेळ",
+ "chooseTopic": "तुमचा प्रश्न कशाबद्दल आहे?"
 }

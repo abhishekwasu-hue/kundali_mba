@@ -4,8 +4,8 @@ from datetime import date
 import pytest
 
 from backend import i18n
+from backend.narrator.composer import RulesNarrator
 from backend.narrator.schema import Analysis, Paragraph, Person, Question, Section
-from backend.narrator.template import TemplateNarrator
 from backend.narrator.validator import Facts, _check_text, contains, signs_in, validate
 from backend.tests.conftest import make_case
 
@@ -19,9 +19,9 @@ DEVANAGARI = str.maketrans("0123456789", "०१२३४५६७८९")
 
 
 @pytest.mark.parametrize("lang", ["mr", "hi", "en"])
-def test_template_analysis_passes_the_validator(cases, lang):
+def test_rules_analysis_passes_the_validator(cases, lang):
     for chart, transits, report in cases:
-        analysis = TemplateNarrator().narrate(chart, report, PERSON, lang)
+        analysis = RulesNarrator().narrate(chart, report, PERSON, lang)
         assert [s.id for s in analysis.sections][-3:] == ["coming_years", "planets_now", "closing"]
         assert validate(analysis, lang, chart, transits, report, PERSON) == {}
         assert len(next(s for s in analysis.sections if s.id == "plan_12m").paragraphs) == 12
@@ -76,7 +76,7 @@ def test_whole_word_matching():
 @pytest.mark.parametrize("lang", ["mr", "hi", "en"])
 def test_no_repeated_sentence_and_no_period_within_one_month(cases, lang):
     for chart, _, report in cases:
-        for section in TemplateNarrator().narrate(chart, report, PERSON, lang).sections:
+        for section in RulesNarrator().narrate(chart, report, PERSON, lang).sections:
             texts = [p.text for p in section.paragraphs if "(" in p.text]
             assert len(texts) == len(set(texts)), section.id
             for p in section.paragraphs:
@@ -96,7 +96,7 @@ def test_planets_section_covers_all_nine_at_the_right_length(cases):
     for chart, _, report in cases:
         for lang in ("mr", "hi", "en"):
             section = next(
-                s for s in TemplateNarrator().narrate(chart, report, PERSON, lang).sections if s.id == "planets_now"
+                s for s in RulesNarrator().narrate(chart, report, PERSON, lang).sections if s.id == "planets_now"
             )
             words: dict[str, int] = {}
             for p in section.paragraphs:
@@ -119,7 +119,7 @@ def test_planets_section_covers_all_nine_at_the_right_length(cases):
 def test_planets_section_is_checked_against_the_transit_data(cases, planet, text, expected):
     chart, transits, report = cases[0]
     assert all(e.date != date(2027, 3, 3) for e in transits.events)
-    analysis = TemplateNarrator().narrate(chart, report, PERSON, "en")
+    analysis = RulesNarrator().narrate(chart, report, PERSON, "en")
     section = next(s for s in analysis.sections if s.id == "planets_now")
     for p in section.paragraphs:
         if p.planet == planet:
@@ -130,7 +130,7 @@ def test_planets_section_is_checked_against_the_transit_data(cases, planet, text
 
 def test_planets_section_needs_every_planet_and_the_dates(cases):
     chart, transits, report = cases[0]
-    analysis = TemplateNarrator().narrate(chart, report, PERSON, "en")
+    analysis = RulesNarrator().narrate(chart, report, PERSON, "en")
     section = next(s for s in analysis.sections if s.id == "planets_now")
     section.paragraphs = [p for p in section.paragraphs if p.planet not in ("ketu", "key_dates")]
     problems = validate(analysis, "en", chart, transits, report, PERSON)["planets_now"]
@@ -150,7 +150,7 @@ def test_a_focus_planet_may_only_use_its_own_dates_and_degrees(cases, text, expe
         f"{p.degree:.2f}" for p in transits.planets
         if p.id != planet and all(abs(p.degree - d) > 0.05 for d in mine.planet_degrees[planet])
     )  # fmt: skip
-    analysis = TemplateNarrator().narrate(chart, report, PERSON, "en")
+    analysis = RulesNarrator().narrate(chart, report, PERSON, "en")
     section = next(s for s in analysis.sections if s.id == "planets_now")
     paragraph = next(p for p in section.paragraphs if p.planet == planet)
     paragraph.text += " " + text.format(other=f"{other.day} {other:%B %Y}", degree=degree)

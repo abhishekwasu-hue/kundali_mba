@@ -15,7 +15,7 @@ from backend.app.db import Job, Kundli, OtpCode, Profile, ReportCost, User, now,
 from backend.app.mail import get_sender
 from backend.app.part1 import panchang_card
 from backend.app.pdf import pdf_filename, render_pdf
-from backend.app.schemas import KundliRequest, OtpRequest, OtpVerify, PreviewRequest, ProfileData
+from backend.app.schemas import KundliRequest, OtpRequest, OtpVerify, PreviewRequest, ProfileData, TopicChoice
 from backend.app.security import (
     check_download_key,
     decrypt,
@@ -299,6 +299,16 @@ def _document(row: Kundli) -> dict:
 @router.get("/kundli/{kundli_id}")
 def get_kundli(kundli_id: str, db: DB, me: Me):
     return _document(_owned(db, Kundli, kundli_id, me))
+
+
+@router.post("/kundli/{kundli_id}/questions/{number}/topic", status_code=204)
+def choose_topic(kundli_id: str, number: int, db: DB, me: Me, body: TopicChoice):
+    kundli = _owned(db, Kundli, kundli_id, me)
+    sections = (decrypt(kundli.result_enc)["analysis"] or {}).get("sections") or []
+    chosen = next((s for s in sections if s["id"] == f"question_{number}"), None)
+    if not chosen or body.topic not in chosen.get("choices", []):
+        raise HTTPException(404, "notFound")
+    engine_call(service.choose_topic, db, kundli, number, body.topic)
 
 
 @router.delete("/kundli/{kundli_id}", status_code=204)

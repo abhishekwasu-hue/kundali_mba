@@ -14,3 +14,16 @@
 | 9. End-to-end | `tools/e2e.py` fills the real web form, generates and downloads the PDF | mr, hi, en all pass | the same on a real phone |
 | Change order 2 | full report content stored per kundli; range edges fixed (births of early January 1850 and late December 2149 were refused); app identity in `app/identity.json`; `llm_smoke`; review pack in `docs/review/`; `SHADBALA_NOTES.md`; SMTP docs, verified TLS; VPS dry run | PDF text identical across two downloads; golden charts for 1850, 1900, 1912, 2149; clean-container setup, backup and restore (`RELEASE.md` section 5) | hand-verified charts; a real Claude run; a real VPS |
 | Change order 3 | today's nine planets (sign, degree, nakshatra, motion, houses, bindus, natal points touched); 18-month timeline of ingresses, stations and exact hits; focus-planet ranking with weights in `weights.yaml` and a score breakdown; earlier comparable period; new section in PDF, app and narrator; choice of report date | oracle comparison for positions, ingresses and stations (within 1 day); two golden top-three lists; validator checks dates, degrees, signs and length; 9 samples and review pack regenerated | native-speaker reading of the new text; astrologer review of the ranking; a real Claude run |
+
+## Change order 4: full reports without an API key (2026-12-23)
+
+- `NARRATOR_MODE=rules|llm`, default `rules`. `llm` without a key, or a failed call, uses the rules text and logs it.
+  Claude, when used, gets that text as a draft to reword.
+- Interpretation library `content/interpretations/{mr,hi,en}/`: 690 entries per language (6243 sentences each), at least 3 sentences per
+  strength band, each with a `basis`. Checked by `tools/lint_content.py`. Not yet reviewed by a native reader or an
+  astrologer.
+- Composer `backend/narrator/composer.py` replaces the old templates: seeded by the chart, no sentence twice,
+  combination sentences, one paragraph per month in the 12-month plan.
+- Questions are classified by keywords (`content/questions/keywords.yaml`); unclear ones offer two topics in the app.
+- Samples: `docs/review/` (Markdown and PDF). Screenshots: `docs/screenshots/question-choices-mr-{390,1280}.png`.
+

@@ -8,9 +8,15 @@ Lang = Literal["mr", "hi", "en"]
 Category = Literal["career", "money", "education", "family", "marriage", "health_lifestyle", "business", "other"]
 
 
+Topic = Literal[
+    "career", "money", "trading", "education", "marriage", "children", "home", "health", "travel", "spiritual", "timing"
+]
+
+
 class Question(BaseModel):
     category: Category
     text: str
+    topic: Topic | None = None  # chosen by the user when the words of the question do not settle it
 
 
 class Person(BaseModel):
@@ -45,6 +51,9 @@ class Section(BaseModel):
     id: str
     title: str
     paragraphs: list[Paragraph]
+    # A question's section: the topic it was answered for, and the two offered when the words did not settle it.
+    topic: str = ""
+    choices: list[str] = []
 
 
 class Analysis(BaseModel):

@@ -10,9 +10,9 @@ from sqlalchemy import select
 
 from backend.app import db, service
 from backend.app.security import decrypt
+from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import Narration, Usage
 from backend.narrator.schema import section_ids
-from backend.narrator.template import TemplateNarrator
 from backend.tests.test_api import BODY, client, guest, work  # noqa: F401  (client is a fixture)
 
 
@@ -24,7 +24,7 @@ class FakeClaude:
 
     def narrate(self, chart, transits, report, person, lang, fallback=None):
         FakeClaude.calls += 1
-        analysis = TemplateNarrator().narrate(chart, report, person, lang)
+        analysis = RulesNarrator().narrate(chart, report, person, lang)
         usage = [
             Usage("claude-opus-5-6", input_tokens=100, output_tokens=200, cache_write_tokens=50),
             Usage("claude-opus-5-6", input_tokens=10, output_tokens=20, cache_read_tokens=50),
