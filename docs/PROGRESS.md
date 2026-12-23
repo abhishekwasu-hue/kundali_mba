@@ -36,3 +36,10 @@
 - Review pack: `docs/review/library_mr.md`, `library_hi.md`, `HOW_TO_REVIEW.md`; CI checks they are current.
 - Repository cleanup in its own commit (`app.py`, `requirements.txt`, `fonts/`), new README; repository renamed to
   `kundali_mba`.
+
+## Phase 2
+
+| Module | Contract | Built | Tested | Reviewed | Screenshots | Flag |
+|---|---|---|---|---|---|---|
+| M0 contracts, data model, billing router, compliance map | yes | n/a | n/a | yes (15 findings, fixed in the contracts) | n/a | n/a |
+| A-L and money core | yes | no | no | no | no | `config/features.yaml` |
