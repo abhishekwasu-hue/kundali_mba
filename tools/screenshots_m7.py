@@ -104,7 +104,8 @@ def main() -> None:
                 page.on("pageerror", lambda e: errors.append(str(e)))
                 for folder, name, route in (
                     ("assistant", "ask", f"/profiles/{pid}/ask"), ("engagement", "referral", "/referral"),
-                    ("engagement", "horoscope_share", "/horoscope"), ("engagement", "profile_share", f"/profiles/{pid}"),
+                    ("engagement", "horoscope_share", "/horoscope"),
+                    ("engagement", "profile_share", f"/profiles/{pid}"),
                 ):  # fmt: skip
                     page.goto(f"{WEB}/#{route}")
                     page.wait_for_load_state("networkidle")
