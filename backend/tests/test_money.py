@@ -85,7 +85,7 @@ def _reset(url):
 @pytest.fixture
 def client(tmp_path, monkeypatch):
     for name, value in {
-        "RUN_WORKER_IN_API": "false", "ADMIN_EMAILS": "owner@example.com", "PAYMENT_GATEWAY": "fake",
+        "RUN_WORKER_IN_API": "false", "ADMIN_EMAILS": "owner@example.com", "PAYMENT_GATEWAY": "fake", "STAFF_TOTP": "0",
         "EXPORT_DIR": str(tmp_path / "exports"), "SELLER_GSTIN": "27AAAAA0000A1Z5", "SAC_CODE": "999799",
     }.items():  # fmt: skip
         monkeypatch.setenv(name, value)

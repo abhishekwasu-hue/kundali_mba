@@ -1,0 +1,106 @@
+# DRAFT text for the owner and a lawyer to review.
+draft_notice: TEMPLATE - to be reviewed by a lawyer. Do not rely on it yet. Details marked [to be filled] will be added
+  by the company.
+pages:
+  terms:
+    title: Terms of use
+    sections:
+    - - Who we are
+      - 'This service is run by {company_name}, {company_address}. GSTIN: {gstin}. These terms take effect on {legal_effective_date}.'
+    - - The service
+      - The app makes kundlis, panchang and related astrology information. Where switched on, it also sells reports
+        and connects you with astrologers for chat or calls.
+    - - Your account
+      - You can use free features as a guest or sign in. Paid features require you to confirm that you are 18 or
+        older. Keep your sign-in codes private.
+    - - Other people's details
+      - Add another person's birth details only if you have their permission.
+    - - Prices and payment
+      - The price with tax and the refund terms are shown before you pay or book.
+    - - Disputes about these terms
+      - 'Applicable law and courts: {jurisdiction}.'
+    - - Contact
+      - '{contact_email}'
+  privacy:
+    title: Privacy policy
+    sections:
+    - - Who is responsible
+      - '{company_name}, {company_address}. Contact for data questions: {data_contact_email}.'
+    - - What is stored
+      - Your sign-in email or phone number, the birth details and questions you enter, your kundlis, your orders,
+        wallet and invoices, chat messages with astrologers, and support tickets.
+    - - Protection
+      - Birth details, contact details, messages and ticket text are stored encrypted.
+    - - Consent
+      - You see a notice before giving consent, one purpose at a time, and can withdraw it in the Privacy centre.
+    - - Copy, correction and deletion
+      - In the Privacy centre you can download your data and delete your account. An account is deleted {delete_days}
+        days after you ask; you can cancel before then. Unused guest data is removed after {guest_days} days. Some
+        records, such as invoices and the money ledger, are kept without your personal details.
+    - - Calls
+      - Calls are not recorded.
+    - - Complaints
+      - Raise a ticket in Help, or write to the Grievance Officer (see the Grievance page).
+  refunds:
+    title: Refunds and cancellation
+    sections:
+    - - Before you pay
+      - The refund terms for a report, plan, wallet recharge or appointment are shown before you pay or book. Those
+        shown terms apply.
+    - - Appointments
+      - The cancellation and no-show terms in force are shown before booking.
+    - - Problems with a session
+      - You can dispute a paid session or fee within the dispute window shown in the app. Our team reviews it and
+        may refund it fully or partly.
+    - - Company refund windows
+      - '[to be filled by the owner before launch]'
+    - - Contact
+      - '{contact_email}'
+  astrologer-terms:
+    title: Astrologer code of conduct
+    sections:
+    - - Respect
+      - Speak respectfully. Do not frighten clients and do not guarantee results.
+    - - No treatment claims
+      - Do not claim that any remedy, puja or item cures, prevents or treats a disease. Do not give medical, legal
+        or financial instructions.
+    - - Stay on the platform
+      - Do not ask for or share phone numbers, payment handles or links to move a client elsewhere.
+    - - Privacy
+      - Use client details only for the session.
+    - - Action on breaches
+      - Messages may be checked. Breaches can lead to strikes or suspension.
+    - - Commission and payouts
+      - '[to be filled by the owner]'
+  disclaimer:
+    title: Disclaimer
+    sections:
+    - - Guidance only
+      - Astrology is offered as guidance, not as a guarantee of any result.
+    - - Not professional advice
+      - Nothing here is medical, legal or financial advice. For such matters consult a qualified professional.
+    - - Your decisions
+      - Decisions you take are your own.
+  grievance:
+    title: Grievance Officer
+    sections:
+    - - Grievance Officer
+      - 'Name: {grievance_name}
+
+        Email: {grievance_email}
+
+        Phone: {grievance_phone}
+
+        Address: {company_address}'
+    - - How to complain
+      - Raise a ticket of type Grievance in Help, or write to the officer. You can follow the status of your ticket
+        in the app.
+  contact:
+    title: Contact
+    sections:
+    - - Company
+      - '{company_name}
+
+        {company_address}'
+    - - Email
+      - '{contact_email}'

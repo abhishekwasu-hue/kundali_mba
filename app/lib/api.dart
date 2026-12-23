@@ -182,8 +182,6 @@ class Api {
   /// Owner settings the app follows: question limit and free sections.
   Future<Map<String, dynamic>> meta() => _send('GET', '/meta');
 
-  Future<Map<String, dynamic>> adminStats() => _send('GET', '/admin/stats', auth: true);
-
   Future<List<Map<String, dynamic>>> profiles() async =>
       ((await _send('GET', '/profiles', auth: true))['profiles'] as List).cast<Map<String, dynamic>>();
 

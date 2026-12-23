@@ -48,4 +48,5 @@
 | C reports, D subscriptions, money core (M3) | yes | yes; no payment SDK or real store adapter; never run against Razorpay | 546 pytest, 43 Flutter, money code 100% coverage | money and security: signed off after three rounds | `screenshots/money/` | `paid_reports`, `subscriptions` off |
 | E consultations, chat (M4) | yes | chat yes; images and offers not built; payouts not run against Razorpay | 627 pytest, 54 Flutter, billing and earnings 100% coverage, 200-session load test | money, security, privacy: signed off after three rounds | `screenshots/consult/` | `consult_chat` off |
 | E voice, video, appointments (M5) | yes | yes; PSTN stub only, no recorder; never run against a real LiveKit or coturn | 723 pytest, 63 Flutter, new money paths 100% branch coverage; PostgreSQL | money, security, privacy: signed off after five rounds | `screenshots/calls/` | `consult_voice`, `consult_video`, `appointments` off |
-| F, G, I-L | yes | no | no | no | no | `config/features.yaml` |
+| I admin, J support and legal (M6) | yes | yes; no content editor, banners or coupons | pytest, 67 Flutter; migration 0007 on PostgreSQL | not yet | `screenshots/admin/` | `admin`, `support` on |
+| F, G, K, L | yes | no | no | no | no | `config/features.yaml` |

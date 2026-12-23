@@ -303,31 +303,6 @@
  "kundliReady": "आपकी कुंडली तैयार है।",
  "openKundli": "कुंडली देखें",
  "needLagna": "जन्म स्थान सूची से चुनें।",
- "admin": "प्रबंधन आँकड़े",
- "adminReports": "रिपोर्ट: {n}",
- "@adminReports": {
-  "placeholders": {
-   "n": {
-    "type": "String"
-   }
-  }
- },
- "adminAverage": "औसत बनने का समय: {seconds} सेकंड",
- "@adminAverage": {
-  "placeholders": {
-   "seconds": {
-    "type": "String"
-   }
-  }
- },
- "adminCost": "AI खर्च: ₹{n}",
- "@adminCost": {
-  "placeholders": {
-   "n": {
-    "type": "String"
-   }
-  }
- },
  "topic_career": "काम और करियर",
  "topic_money": "पैसा और बचत",
  "topic_trading": "व्यापार और निवेश",
@@ -943,7 +918,7 @@
  "testHelp": "हर कुंडली का अपना विश्लेषण लिखें (कम से कम 20 अक्षर)।",
  "submitTest": "परीक्षा भेजें",
  "agreementTitle": "अनुबंध",
- "agreementText": "मैं प्लेटफ़ॉर्म के आचार नियम मानूँगा/मानूँगी: संपर्क जानकारी नहीं माँगूँगा, डर नहीं दिखाऊँगा, पक्के दावे नहीं करूँगा।",
+ "agreementText": "मैं प्लेटफ़ॉर्म के आचार नियम मानूँगा/मानूँगी: संपर्क जानकारी नहीं माँगूँगा, डर नहीं दिखाऊँगा, पक्के दावे नहीं करूँगा। (नमूना: वकील से जाँच बाकी।)",
  "acceptAgreement": "अनुबंध स्वीकारें",
  "appStatus_applied": "आवेदन मिला। परीक्षा और अनुबंध पूरा करें।",
  "appStatus_test": "परीक्षा की जाँच हो रही है।",
@@ -1160,5 +1135,37 @@
    }
   }
  },
- "extendClash": "अगली भेंट तय होने से सत्र बढ़ाया नहीं जा सकता।"
+ "extendClash": "अगली भेंट तय होने से सत्र बढ़ाया नहीं जा सकता।",
+ "toBeFilled": "भरा जाना है",
+ "ticketAnswered": "आपके टिकट का उत्तर आ गया है।",
+ "helpTitle": "सहायता",
+ "faqTitle": "अक्सर पूछे जाने वाले प्रश्न",
+ "legalTitle": "शर्तें और नीतियाँ",
+ "legal_terms": "उपयोग की शर्तें",
+ "legal_privacy": "गोपनीयता नीति",
+ "legal_refunds": "रिफ़ंड और रद्दीकरण",
+ "legal_astrologerTerms": "ज्योतिषी आचार संहिता",
+ "legal_disclaimer": "अस्वीकरण",
+ "legal_grievance": "शिकायत निवारण अधिकारी",
+ "legal_contact": "संपर्क",
+ "myTickets": "मेरे टिकट",
+ "newTicket": "नया टिकट",
+ "noTickets": "अभी कोई टिकट नहीं।",
+ "ticketCategory": "श्रेणी",
+ "ticketSubject": "विषय",
+ "ticketMessage": "आपका संदेश",
+ "ticketSend": "भेजें",
+ "ticketFromYou": "आप",
+ "ticketFromUs": "सहायता टीम",
+ "ticketTooShort": "विषय और संदेश कम से कम 3 अक्षरों के लिखें।",
+ "ticketCat_account": "खाता",
+ "ticketCat_payment": "भुगतान",
+ "ticketCat_consultation": "परामर्श",
+ "ticketCat_report": "रिपोर्ट",
+ "ticketCat_privacy": "गोपनीयता",
+ "ticketCat_grievance": "शिकायत",
+ "ticketCat_other": "अन्य",
+ "ticketStatus_open": "खुला",
+ "ticketStatus_answered": "उत्तर आया",
+ "ticketStatus_closed": "बंद"
 }

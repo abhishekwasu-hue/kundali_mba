@@ -104,7 +104,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B78 | Razorpay behaviour | Built from knowledge: `refund.failed`, plan and refund lookups, offers, mandate cancel, retry window (12 h). Never run against Razorpay. | Confirm in test mode once keys exist. |
 | B79 | Subscription and charge lock order | A narrow deadlock is possible; PostgreSQL aborts one and it is retried. Untested. | Watch in load tests (M9). |
 | B80 | App gaps before payments go live | No resume or cancel for an unpaid order; recharge packs hardcoded in the app; no wallet history list; subscriptions not payable from wallet; a subscription quote does not warn about a running one. | Fix before enabling `paid_reports` or `subscriptions`. |
-| B81 | A refund the provider will never make | Retried daily; no audited close-by-hand action yet. | Add with the admin panel (M6). |
+| B81 | A refund the provider will never make | M6: finance closes it by hand (`paid_outside` with a bank reference, or `not_made`), only when the provider refused it or after 7 days and it holds no provider id; audited. `not_made` on an ungranted payment leaves the money in suspense. | Accountant to confirm the bookings. |
 | B82 | Recharge packs | ₹100, 200, 500, 1000; shown only when a consultation flag is on. | Owner to set. |
 | B83 | Chat images, photo upload, free first consultation, offer badges | Not built; profile photo is an https link. | Needs object storage (M7/M9). |
 | B84 | Billing start and cancel | Billing starts when both sides are connected; an unjoined session costs nothing; a cancelled request is `expired` with reason `cancelled`. | Owner to confirm. |
@@ -128,6 +128,11 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B102 | Appointment reminders | Inbox and push at 24 h and 1 h; no SMS or WhatsApp. | M8. |
 | B103 | Booking times in the app | Shown in the device's time zone, 24-hour. | Change if users expect IST. |
 | B104 | Sudden network loss on a call | Counted as on the call until LiveKit removes the participant (not measured). | Measure on the VPS; lower LiveKit's timeout or add client heartbeats. |
+| B105 | First authenticator enrolment | Whoever passes the email code of a staff address enrols it (within 10 minutes of signing in); no recovery codes; another admin resets it. A single admin who loses the phone needs a database delete of `staff_totp`. | Owner: enrol right after deployment and keep two admins. |
+| B106 | Time limits for grievances, breach notices and tickets | No legal period assumed: `grievance_ack_hours`, `grievance_resolve_days` unset; tickets purged 1095 days after closing; breach notices are recorded, not sent. | Lawyer. |
+| B107 | Content editor, banners, coupon and catalogue screens | Not built in M6; prices and settings are edited in the panel, content stays in files with review. | Later milestone if the owner wants editing in the panel. |
+| B108 | Legal pages | Templates in mr, hi, en, to be reviewed by a lawyer; company name Northbound Private Technologies; address, GSTIN, officer, contacts, jurisdiction "to be filled". The company refund windows section says the owner will fill it (edit `content/legal/`). Marathi and Hindi not checked by a native speaker. | Lawyer and owner. |
+| B109 | Astrologer sees question and kundli summary before accepting, after consent | Owner decided yes (2026-12-23). Not built in M6 (consultation change). | Build with the next consultation change. |
 
 ## Owner answers, 2026-12-23
 
