@@ -32,7 +32,10 @@ jobs:
       - run: python engine/tools/check_agpl.py
       - run: python backend/tools/gen_glossary.py --check && python backend/tools/gen_i18n.py --check
       - run: playwright install --with-deps chromium  # the PDF tests render real files
-      - run: pytest engine backend
+      - run: pytest engine backend --cov=engine --cov=backend --cov-branch --cov-report=term:skip-covered
+      - run: python tools/licenses.py --check  # no GPL, AGPL or unknown licence in production
+      # a real backup, restore and table-by-table comparison (pg_dump and gpg come with the runner)
+      - run: python tools/restore_test.py postgresql://postgres:postgres@localhost:5432/postgres
       - run: python tools/make_samples.py  # validator on all samples, and every PDF renders
       - run: python tools/export_review.py --check  # docs/review matches the current text
       - run: python tools/export_library_review.py --check
@@ -55,6 +58,58 @@ jobs:
         working-directory: app
       - run: flutter build appbundle --release --dart-define=API_BASE=https://kundli.example.com/api/v1
         working-directory: app
+      # installable test build, signed with the debug key; API_BASE is a placeholder until there is a domain
+      - run: flutter build apk --debug --dart-define=API_BASE=${{ vars.API_BASE || 'https://kundli.example.com/api/v1' }}
+        working-directory: app
+      - uses: actions/upload-artifact@v4
+        with: {name: app-debug-apk, path: app/build/app/outputs/flutter-apk/app-debug.apk, retention-days: 14}
+
+  validator:  # the rules report of every golden chart in three languages
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - run: pip install -r backend/requirements.txt
+      - uses: actions/cache@v4
+        with: {path: engine/ephe/de440s.bsp, key: de440s}
+      - run: python engine/tools/download_ephe.py
+      - run: python tools/validate_all_charts.py
+
+  e2e:  # web flows in Chromium against a local stack; the flags it turns on exist only there
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: {POSTGRES_PASSWORD: postgres, POSTGRES_DB: kundli_e2e}
+        ports: ["5432:5432"]
+        options: --health-cmd pg_isready --health-interval 5s --health-retries 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip}
+      - uses: subosito/flutter-action@v2
+        with: {flutter-version: "3.50.4", channel: stable, cache: true}
+      - run: pip install -r backend/requirements.txt
+      - uses: actions/cache@v4
+        with: {path: engine/ephe/de440s.bsp, key: de440s}
+      - run: python engine/tools/download_ephe.py
+      - run: playwright install --with-deps chromium
+      - run: flutter pub get && flutter gen-l10n
+        working-directory: app
+      - run: flutter build web --release --no-web-resources-cdn --dart-define=API_BASE=http://127.0.0.1:8417/api/v1
+        working-directory: app
+      - run: python tools/e2e_stack.py postgresql+pg8000://postgres:postgres@127.0.0.1:5432/kundli_e2e
+
+  audit:  # known vulnerabilities in the Python dependencies; advisory, so a new advisory does not block other work
+    runs-on: ubuntu-latest
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install pip-audit && pip-audit -r backend/requirements.txt
 
   docker:
     runs-on: ubuntu-latest

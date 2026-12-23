@@ -1,0 +1,95 @@
+# Launch checklist
+
+Order agreed by the owner (2026-12-23): web and Android first, iOS later. Phase A = free features and paid reports,
+phase B = chat, phase C = calls; each behind its flag in `config/features.yaml` or the admin panel. Everything that
+takes money stays off until the owner gives keys and prices. A box is ticked only when someone has seen it work.
+
+## 1. The owner provides
+
+Company and legal
+- [ ] Registered address, GSTIN, SAC code of Northbound Private Technologies (`SELLER_*`, `SAC_CODE`; now empty)
+- [ ] Grievance officer and data-protection contact: name, email (admin, Settings)
+- [ ] Lawyer's review of `content/legal/` (mr, hi, en), the astrologer agreement, retention periods, refund and
+      cancellation rules, and the question whether the consultation wallet is "digital" on Google Play
+- [ ] Accountant's decision on GST rate and inclusion, TDS and TCS (both 0 now)
+
+Accounts and keys (test keys first)
+- [ ] VPS, domain with DNS, TLS email
+- [ ] SMTP relay and sender domain with SPF, DKIM, DMARC
+- [ ] Razorpay keys and webhook secret; Route (linked accounts) for payouts
+- [ ] Google Play developer account
+- [ ] SMS / OTP provider, WhatsApp provider (only if those flags go on)
+- [ ] Anthropic API key and monthly cap (only for the AI narrator or assistant), `ASSISTANT_HELPLINE`
+- [ ] Push (FCM) project: not built, the app registers no device
+
+Product
+- [ ] Final application ID and names (`app/identity.json`); **the ID cannot change after the first Play upload**
+- [ ] Icon, feature graphic and other brand assets
+- [ ] Report and plan prices, recharge packs, commission, refund windows, no-show and late-cancel fees
+- [ ] Play product ids for reports, plans and recharges (`config/reports.yaml`, `config/billing.yaml`)
+- [ ] First astrologers to onboard
+- [ ] An off-server place for backups (`BACKUP_OFFSITE`) and where alerts go (`ALERT_CMD`)
+
+## 2. Verify before switching on
+
+Server
+- [ ] `deploy/setup_vps.sh` on the real VPS; Let's Encrypt certificate and its renewal
+- [ ] A sign-in code arrives by email (inbox, not spam)
+- [ ] `bash deploy/backup.sh` writes a file; the file is copied off the server; `deploy/restore.sh` restores it on a
+      scratch machine with the stored key (the compose path of both scripts has not been run)
+- [ ] `.env` and the backup key stored away from the server
+- [ ] `deploy/watch.sh` alerts reach a person; an uptime check from outside the server watches `/api/health/ready`
+- [ ] Load on the real VPS (`tools/load_consult.py`, scratch database only) before chat opens
+
+Content
+- [ ] Native-speaker review of Marathi and Hindi (`docs/review/`, `HOW_TO_REVIEW.md`)
+- [ ] An astrologer checks the tables marked `verified: false` and the ranking (B23, B27, B52)
+
+Money (before phase A sells)
+- [ ] Razorpay test mode: purchase, webhook, refund, reconciliation; then live keys with one small real purchase
+- [ ] Play billing: **the real store adapter is not built** (M3 has the interface only), so Android cannot sell digital
+      goods yet; decide between building it and selling on the web only
+- [ ] Payouts verified in Razorpay test mode before `RAZORPAY_PAYOUTS_LIVE=true`
+
+Calls (before phase C)
+- [ ] LiveKit and coturn on the VPS: firewall ports, a call between two phones on mobile data, the measurement in
+      `docs/REALTIME.md` (all numbers there are estimates; the image tags have not been run)
+- [ ] TURN over TLS is not configured: networks that allow only port 443 cannot make calls
+
+Android
+- [ ] Upload key made and kept safe (`docs/RELEASE.md`); release `.aab` built with the real `API_BASE`
+- [ ] The debug APK from CI, then the release build, tried on real phones (sign-in, kundli, PDF, share, deep links,
+      pinch-zoom, screen reader). No device or emulator was used so far.
+
+iOS (later): the Flutter project has an `ios` folder, never compiled. Apple sign-in in the app, APNs, StoreKit and the
+App Store listing are not prepared.
+
+## 3. Google Play listing
+
+- Privacy policy URL `https://DOMAIN/#/privacy`; account-deletion URL (the privacy centre in the app and web).
+- Data safety form: fill from the lawyer-reviewed privacy text and the flags that are actually on.
+- Permissions declared by the app: camera and microphone (calls), Bluetooth (headsets). If phase A ships without
+  calls, decide whether to remove them from the manifest for that release.
+- Content rating questionnaire; target audience 18+.
+- Screenshots in three languages from `docs/screenshots/`.
+
+Draft listing text: free features only, no claim about accuracy or results. Needs native review. Add paid features
+only when their flags are on.
+
+| | Name | Short description (80 characters at most) |
+|---|---|---|
+| mr | कुंडली | जन्मकुंडली, पंचांग आणि गुणमिलन मराठी, हिंदी आणि इंग्रजीत |
+| hi | कुंडली | जन्म कुंडली, पंचांग और गुण मिलान मराठी, हिन्दी और अंग्रेज़ी में |
+| en | Kundli | Birth chart, panchang and matching in Marathi, Hindi and English |
+
+**mr:** जन्मतारीख, वेळ आणि ठिकाण देऊन तुमची कुंडली तयार करा आणि PDF उतरवून घ्या. रोजचे पंचांग, सण आणि व्रते, राशिभविष्य,
+गुणमिलन, मुहूर्त आणि ज्योतिष शिकण्यासाठी लेख. ज्योतिष हा श्रद्धेचा विषय आहे; आरोग्य, कायदा किंवा पैशांच्या
+निर्णयांसाठी तज्ज्ञांचा सल्ला घ्या.
+
+**hi:** जन्म तिथि, समय और स्थान देकर अपनी कुंडली बनाइए और PDF डाउनलोड कीजिए। दैनिक पंचांग, त्योहार और व्रत, राशिफल,
+गुण मिलान, मुहूर्त और ज्योतिष सीखने के लेख। ज्योतिष आस्था का विषय है; स्वास्थ्य, कानून या धन के निर्णयों के लिए
+विशेषज्ञ की सलाह लें।
+
+**en:** Enter a date, time and place of birth to make your kundli and download it as a PDF. Daily panchang, festivals
+and fasting days, horoscope by sign, guna matching, muhurta and articles for learning astrology. Astrology is a matter
+of belief; for health, legal or money decisions, ask a qualified professional.

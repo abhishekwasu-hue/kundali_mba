@@ -79,3 +79,14 @@ helper such as openephem or ndastro-engine had to be checked.
 PostgreSQL (PostgreSQL licence), Nginx (BSD-2-Clause), Debian/Alpine base packages (their own licences, used as
 unmodified separate programs), certbot (Apache-2.0).
 LiveKit server (Apache-2.0) and coturn (BSD-3-Clause), M5: unmodified separate programs; commercial use allowed.
+
+## Full list and checks
+
+`docs/LICENSES_INVENTORY.md` lists every production Python package and every Dart package with version and licence
+(`python tools/licenses.py --write`). CI fails on a GPL, AGPL or unknown licence in the Python production set
+(`--check`). Native Android libraries downloaded by Gradle are not listed there. GnuPG (GPL-3.0) is used by the backup
+scripts as an unmodified system program; it is not linked into or shipped with the product.
+
+Vulnerability check (2026-12-23): `pip-audit -r backend/requirements.txt` found none; pub.dev advisories for the
+packages in `app/pubspec.lock` list none that affect the locked versions. Android (Gradle) libraries were not checked.
+CI runs `pip-audit` as an advisory job.
