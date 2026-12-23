@@ -3369,7 +3369,7 @@ abstract class AppLocalizations {
   /// No description provided for @disputeResolved.
   ///
   /// In en, this message translates to:
-  /// **'This dispute has already been decided.'**
+  /// **'Your dispute has been decided.'**
   String get disputeResolved;
 
   /// No description provided for @payoutNotPending.
@@ -5451,8 +5451,20 @@ abstract class AppLocalizations {
   /// No description provided for @careMessage.
   ///
   /// In en, this message translates to:
-  /// **'It sounds as if you are going through something very hard. You are not alone. Talking to someone matters more now than a chart. If you are in immediate danger, contact your local emergency services now, or tell someone you trust and stay with them. Helpline: {helpline}'**
-  String careMessage(String helpline);
+  /// **'It sounds as if you are going through something very hard. You are not alone. Talking to someone matters more now than a chart. If you are in immediate danger, contact your local emergency services now, or tell someone you trust and stay with them.'**
+  String get careMessage;
+
+  /// No description provided for @careHelpline.
+  ///
+  /// In en, this message translates to:
+  /// **'Helpline: {helpline}'**
+  String careHelpline(String helpline);
+
+  /// No description provided for @helplineNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Set the helpline number (ASSISTANT_HELPLINE) first.'**
+  String get helplineNeeded;
 
   /// No description provided for @publicListing.
   ///

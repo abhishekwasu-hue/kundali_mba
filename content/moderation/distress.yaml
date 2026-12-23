@@ -11,3 +11,8 @@
 - "जीव (द्या|देण|देऊ|देतो|देते)|स्वत.?ला संपव|आयुष्य संपव|स्वत.?ला इजा"
 - "मर(ना| जाना) चाहत|मर जा(ऊं|ऊँ|ऊंगा|ऊँगा|ऊंगी|ऊँगी)|जीना नहीं चाहत|जीने का मन नहीं|जान (दे |देना|दे दूं|दे दूँ)|खुद को (खत्म|नुकसान|मार)|जिंदगी (खत्म|समाप्त) कर"
 - "\\b(aatmahatya|atmahatya|khudkushi|marna chaht|mar jana chaht|jeena nahi|jagaycha nahi)"
+- "feel(ing)? like (dying|ending)|end(ing)? it all|tak(e|ing) (my|his|her) own life|end(ing)? my own life|nothing (left )?to live for"
+- "मरायच|जगण्याची इच्छा नाही|जगण्यात (काहीच? )?अर्थ|जीव द्यावा"
+- "मरने (का|को) (मन|जी|दिल)|जीने (की|का) (इच्छा|मन|दिल) नहीं|जान देने|फा[ंँ]सी लगा|जहर (खा|पी) (लू|जा)"
+- "\\b(marayche|marayach|marna hai|mar ja+na|jeene ka ma+n+ na|jine ka ma+n+ na|zindagi kh?atam)"
+- "फा(श|स)ी (घ्याय|घेण|घेऊ|लावून)|जीव नकोसा"

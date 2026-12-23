@@ -2748,7 +2748,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get web_kundliIntro =>
-      'जन्म की तारीख, समय और स्थान से लग्न, ग्रह स्थिति, नवांश और दशा की गणना होती है। पाठ आत्मचिंतन और कर्म के लिए मार्गदर्शन के रूप में दिया जाता है।';
+      'जन्म की तारीख, समय और स्थान से लग्न, ग्रह स्थिति, नवांश और दशा की गणना होती है। यह जानकारी आत्मचिंतन और सही कदम उठाने के लिए मार्गदर्शन है।';
 
   @override
   String get web_matching => 'गुण मिलान';
@@ -2796,9 +2796,16 @@ class AppLocalizationsHi extends AppLocalizations {
   String get signInNeeded => 'इसके लिए पहले साइन इन करें।';
 
   @override
-  String careMessage(String helpline) {
-    return 'लगता है आप बहुत कठिन समय से गुज़र रहे हैं। आप अकेले नहीं हैं। ऐसे समय कुंडली देखने से ज़्यादा ज़रूरी है किसी से बात करना। अगर आप तुरंत संकट में हैं, तो अभी अपने इलाके की आपातकालीन सेवा से संपर्क करें, या किसी भरोसेमंद व्यक्ति को बताएँ और उनके साथ रहें। सहायता नंबर: $helpline';
+  String get careMessage =>
+      'लगता है आप बहुत कठिन समय से गुज़र रहे हैं। आप अकेले नहीं हैं। ऐसे समय कुंडली देखने से ज़्यादा ज़रूरी है किसी से बात करना। अगर आप तुरंत संकट में हैं, तो अभी अपने इलाके की आपातकालीन सेवा से संपर्क करें, या किसी भरोसेमंद व्यक्ति को बताएँ और उनके साथ रहें।';
+
+  @override
+  String careHelpline(String helpline) {
+    return 'सहायता नंबर: $helpline';
   }
+
+  @override
+  String get helplineNeeded => 'पहले सहायता नंबर (ASSISTANT_HELPLINE) भरें।';
 
   @override
   String get publicListing => 'मेरा नाम सार्वजनिक वेबसाइट पर दिखाएँ';

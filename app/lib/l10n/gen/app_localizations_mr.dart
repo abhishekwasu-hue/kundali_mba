@@ -2648,7 +2648,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get askTitle => 'माझ्या कुंडलीबद्दल विचारा';
 
   @override
-  String get askAutomated => 'हे स्वयंचलित मार्गदर्शन आहे; ज्योतिषी नाही. उत्तर तुमच्या कुंडलीच्या गणनेवरून तयार होते.';
+  String get askAutomated => 'हे स्वयंचलित मार्गदर्शन आहे; हा ज्योतिषाचा सल्ला नाही.';
 
   @override
   String get askHint => 'तुमचा प्रश्न एक-दोन वाक्यांत लिहा';
@@ -2751,7 +2751,7 @@ class AppLocalizationsMr extends AppLocalizations {
       'जन्मतारीख, वेळ आणि ठिकाणावरून लग्न, ग्रहस्थिती, नवमांश आणि दशा यांची गणना होते. मजकूर आत्मचिंतन आणि कृतीसाठी मार्गदर्शन म्हणून दिला जातो.';
 
   @override
-  String get web_matching => 'गुण मिलन';
+  String get web_matching => 'गुणमिलन';
 
   @override
   String get web_matchingIntro =>
@@ -2796,9 +2796,16 @@ class AppLocalizationsMr extends AppLocalizations {
   String get signInNeeded => 'यासाठी आधी साइन इन करा.';
 
   @override
-  String careMessage(String helpline) {
-    return 'तुम्ही खूप कठीण काळातून जात आहात असे वाटते. तुम्ही एकटे नाही आहात. अशा वेळी कुंडली पाहण्यापेक्षा कोणाशी तरी बोलणे महत्त्वाचे आहे. तुम्ही तातडीच्या धोक्यात असाल तर आत्ताच तुमच्या भागातील आपत्कालीन सेवेशी संपर्क करा, किंवा विश्वासातील एखाद्या व्यक्तीला सांगा आणि त्यांच्यासोबत राहा. मदत क्रमांक: $helpline';
+  String get careMessage =>
+      'तुम्ही खूप कठीण काळातून जात आहात असे वाटते. तुम्ही एकटे नाही आहात. अशा वेळी कुंडली पाहण्यापेक्षा कोणाशी तरी बोलणे महत्त्वाचे आहे. तुम्ही तातडीच्या धोक्यात असाल तर आत्ताच तुमच्या भागातील आपत्कालीन सेवेशी संपर्क करा, किंवा विश्वासातील एखाद्या व्यक्तीला सांगा आणि त्यांच्यासोबत राहा.';
+
+  @override
+  String careHelpline(String helpline) {
+    return 'मदत क्रमांक: $helpline';
   }
+
+  @override
+  String get helplineNeeded => 'आधी मदत क्रमांक (ASSISTANT_HELPLINE) भरा.';
 
   @override
   String get publicListing => 'माझे नाव सार्वजनिक वेबसाइटवर दाखवा';

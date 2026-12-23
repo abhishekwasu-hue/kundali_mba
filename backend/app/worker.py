@@ -43,6 +43,18 @@ def _purge(session) -> None:
         _step(session, job)
 
 
+def send_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
+    """The outbox in a loop of its own: a slow mail server holds up no billing and no report."""
+    while not stop.is_set():
+        try:
+            with db.session() as session:
+                if _step(session, notify.run_one):
+                    continue
+        except Exception as error:
+            log.error("outbox loop error: %s", type(error).__name__)
+        stop.wait(idle_seconds)
+
+
 def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
     last_purge = float("-inf")  # purge at start, however long the machine has been up
     while not stop.is_set():
@@ -53,8 +65,7 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                     _step(session, _purge)
                 for job in (_rooms, _bill, appointments.run_due, store_orders.expire):
                     _step(session, job)
-                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one,
-                         notify.run_one)  # fmt: skip
+                steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
                 if any(_step(session, step) for step in steps):
                     continue
         except Exception:
@@ -63,4 +74,6 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
 
 
 if __name__ == "__main__":
-    run_forever(threading.Event())
+    stopping = threading.Event()
+    threading.Thread(target=send_forever, args=(stopping,), name="outbox", daemon=True).start()
+    run_forever(stopping)

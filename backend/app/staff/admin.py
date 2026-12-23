@@ -493,6 +493,9 @@ def set_flag(name: str, db: DB, staff: Flagger, body: FlagIn):
         raise HTTPException(404, "not found")
     if name == "admin" and not body.enabled:
         raise HTTPException(409, "wouldLockAdmin")
+    settings = get_settings()
+    if name == "assistant" and body.enabled and settings.production and not settings.assistant_helpline.strip():
+        raise HTTPException(409, "helplineNeeded")
     before = enabled(db, name)
     row = db.get(FeatureFlag, name)
     if row is None:

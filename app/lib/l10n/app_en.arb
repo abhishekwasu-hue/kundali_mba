@@ -709,7 +709,7 @@
  "previewNoticeOutdated": "The consent text has changed. Please update the app.",
  "shareConsentNeeded": "Your consent is needed to share the chart.",
  "disputeNotAllowed": "A dispute can no longer be raised for this session.",
- "disputeResolved": "This dispute has already been decided.",
+ "disputeResolved": "Your dispute has been decided.",
  "payoutNotPending": "This payout can no longer be changed.",
  "payoutNotReady": "The payout needs approval and completed KYC.",
  "reviewNotAllowed": "You can review only after a paid session.",
@@ -1243,14 +1243,16 @@
  "badReferral": "This code is not right.",
  "shareChartOnly": "Chart only",
  "signInNeeded": "Please sign in first.",
- "careMessage": "It sounds as if you are going through something very hard. You are not alone. Talking to someone matters more now than a chart. If you are in immediate danger, contact your local emergency services now, or tell someone you trust and stay with them. Helpline: {helpline}",
- "@careMessage": {
+ "careMessage": "It sounds as if you are going through something very hard. You are not alone. Talking to someone matters more now than a chart. If you are in immediate danger, contact your local emergency services now, or tell someone you trust and stay with them.",
+ "careHelpline": "Helpline: {helpline}",
+ "@careHelpline": {
   "placeholders": {
    "helpline": {
     "type": "String"
    }
   }
  },
+ "helplineNeeded": "Set the helpline number (ASSISTANT_HELPLINE) first.",
  "publicListing": "Show me on the public website",
  "publicListingHelp": "Your name, subjects and experience become visible to people who are not signed in.",
  "storeTitle": "Shop",

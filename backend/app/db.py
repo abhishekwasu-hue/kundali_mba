@@ -142,6 +142,7 @@ class Outbox(Base):
     code: Mapped[str] = mapped_column(String(32), info=PERSONAL)
     params_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
     send_after: Mapped[datetime] = mapped_column(DateTime, default=now, index=True)
+    attempts: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
 
 
 class NotificationSettings(Base):

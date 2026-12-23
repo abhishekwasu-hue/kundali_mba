@@ -28,6 +28,7 @@ def upgrade() -> None:
         sa.Column("code", sa.String(32), nullable=False),
         sa.Column("params_enc", sa.Text(), nullable=False),
         sa.Column("send_after", sa.DateTime(), nullable=False),
+        sa.Column("attempts", sa.Integer(), nullable=False, server_default="0"),
     )
     for column in ("user_id", "send_after"):
         op.create_index(f"ix_outbox_{column}", "outbox", [column])
