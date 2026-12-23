@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -37,8 +39,14 @@ final paymentProvidersProvider = Provider<Map<String, PaymentProvider>>((ref) {
   if (shop != null) {
     final api = ref.watch(apiProvider);
     play = PlayPayment(shop, api);
-    ref.onDispose(play.dispose);
-    if (api.signedIn) play.restore(); // a purchase paid for but not yet reported
+    final found = play;
+    void restore() => unawaited(found.restore()); // a purchase paid for but not yet reported
+    api.onSignedIn = restore;
+    ref.onDispose(() {
+      api.onSignedIn = null;
+      found.dispose();
+    });
+    if (api.signedIn) restore();
   }
   return {if (checkout != null) 'gateway': GatewayPayment(checkout), 'play': ?play};
 });

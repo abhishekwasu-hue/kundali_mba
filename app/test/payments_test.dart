@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:convert';
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
@@ -10,6 +11,7 @@ import 'package:in_app_purchase_android/billing_client_wrappers.dart';
 import 'package:in_app_purchase_android/in_app_purchase_android.dart';
 import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_interface.dart';
 import 'package:kundli/api.dart';
+import 'package:kundli/main.dart';
 import 'package:kundli/pay/gateway.dart';
 import 'package:kundli/pay/play.dart';
 import 'package:kundli/payments.dart';
@@ -26,6 +28,7 @@ class FakeCheckout implements Checkout {
 class FakeShop implements PlayShop {
   final events = StreamController<PlayPurchase>.broadcast(sync: true);
   final bought = <(String, String)>[];
+  final plans = <String?>[];
   List<PlayPurchase> answer = const [];
   bool offered = true, restoreFails = false;
   int restored = 0;
@@ -34,8 +37,9 @@ class FakeShop implements PlayShop {
   Stream<PlayPurchase> get purchases => events.stream;
 
   @override
-  Future<bool> buy(String productId, String accountId) async {
+  Future<bool> buy(String productId, String accountId, {String? basePlanId}) async {
     bought.add((productId, accountId));
+    plans.add(basePlanId);
     if (offered) answer.forEach(events.add);
     return offered;
   }
@@ -257,6 +261,12 @@ void main() {
     expect(platform.bought!.applicationUserName, 'pay1');
     expect((platform.bought!.productDetails as GooglePlayProductDetails).offerToken, 'base');
 
+    platform.bought = null;
+    expect(await real.buy('m_play', 'pay1', basePlanId: 'yearly'), isFalse, reason: 'no such base plan');
+    expect(platform.bought, isNull);
+    expect(await real.buy('m_play', 'pay1', basePlanId: 'monthly'), isTrue);
+    expect((platform.bought!.productDetails as GooglePlayProductDetails).offerToken, 'base');
+
     platform.products = [
       ProductDetails(id: 'career_play', title: 't', description: 'd', price: '1', rawPrice: 1, currencyCode: 'INR'),
     ];
@@ -299,6 +309,62 @@ void main() {
     expect(await paths({'gateway': true, 'play': true}), isEmpty);
     expect(await paths({'gateway': true, 'play': true}, checkout: checkout), {'gateway'});
     expect(await paths({'gateway': true, 'play': true}, store: shop), {'play'});
+    expect(shop.restored, 1);
+  });
+
+  test('a subscription is bought on the base plan the server named', () async {
+    shop.answer = [done];
+    await play.pay({
+      'payment_id': 'pay1',
+      'store': {'product_id': 'm_play', 'account_id': 'pay1', 'base_plan_id': 'monthly'},
+    });
+    expect(shop.plans, ['monthly']);
+  });
+
+  testWidgets('purchases are listened for and restored from the start, and again after each sign-in', (tester) async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final guest = Api(
+      prefs,
+      base: 'http://test/api/v1',
+      client: MockClient(
+        (r) async => http.Response(
+          r.url.path.endsWith('/meta')
+              ? jsonEncode({
+                  'payments': {'play': true},
+                })
+              : r.url.path.endsWith('/verify') && r.url.path.contains('otp')
+              ? jsonEncode({'token': 't2'})
+              : '{}',
+          200,
+        ),
+      ),
+    );
+    tester.view
+      ..physicalSize = const Size(1280, 900)
+      ..devicePixelRatio = 1;
+    addTearDown(tester.view.reset);
+    Future<void> settle() async {
+      for (var i = 0; i < 5; i++) {
+        await tester.pump(const Duration(milliseconds: 100));
+      }
+    }
+
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          apiProvider.overrideWithValue(guest),
+          playShopProvider.overrideWithValue(shop),
+        ],
+        child: const KundliApp(),
+      ),
+    );
+    await settle();
+    expect(shop.events.hasListener, isTrue);
+    expect(shop.restored, 0, reason: 'nobody is signed in');
+    await guest.verifyCode('a@example.com', '123456');
+    await settle();
     expect(shop.restored, 1);
   });
 

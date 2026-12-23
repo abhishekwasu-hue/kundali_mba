@@ -27,6 +27,9 @@ class Api {
   final http.Client client;
   final String base;
 
+  /// Called after each sign-in (a purchase may be waiting for an account).
+  void Function()? onSignedIn;
+
   String? get token => prefs.getString('token');
   bool get signedIn => prefs.getBool('signedIn') ?? false;
 
@@ -227,6 +230,7 @@ class Api {
     final reply = await _send('POST', path, body: body);
     await prefs.setString('token', reply['token'] as String);
     await prefs.setBool('signedIn', true);
+    onSignedIn?.call();
   }
 
   Future<void> verifyCode(String email, String code) =>

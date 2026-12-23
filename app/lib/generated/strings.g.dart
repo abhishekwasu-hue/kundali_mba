@@ -419,6 +419,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'priceUnavailable' => l.priceUnavailable,
       'paymentsUnavailable' => l.paymentsUnavailable,
       'paymentPathBlocked' => l.paymentPathBlocked,
+      'purchaseRefunded' => l.purchaseRefunded,
       'paymentCancelled' => l.paymentCancelled,
       'paymentFailed' => l.paymentFailed,
       'paymentPending' => l.paymentPending,

@@ -1336,6 +1336,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get paymentPathBlocked => 'या डिव्हाइसवर ही खरेदी करता येत नाही.';
 
   @override
+  String get purchaseRefunded => 'ही खरेदी पूर्ण करता आली नाही. तुमचे पैसे परत केले जातील.';
+
+  @override
   String get paymentCancelled => 'पेमेंट पूर्ण केले नाही.';
 
   @override

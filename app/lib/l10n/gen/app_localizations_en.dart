@@ -1338,6 +1338,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get paymentPathBlocked => 'This cannot be bought on this device.';
 
   @override
+  String get purchaseRefunded => 'This purchase could not be completed. Your money will be returned.';
+
+  @override
   String get paymentCancelled => 'The payment was not completed.';
 
   @override

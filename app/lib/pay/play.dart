@@ -23,8 +23,9 @@ class PlayPurchase {
 abstract class PlayShop {
   Stream<PlayPurchase> get purchases;
 
-  /// Opens the purchase sheet. False when Play does not offer the product or cannot start.
-  Future<bool> buy(String productId, String accountId);
+  /// Opens the purchase sheet. False when Play does not offer the product (or, for a subscription, that base plan)
+  /// or cannot start.
+  Future<bool> buy(String productId, String accountId, {String? basePlanId});
 
   /// Reports purchases still owned (not yet consumed) on [purchases].
   Future<void> restore();
@@ -63,7 +64,9 @@ class PlayPayment implements PaymentProvider {
     try {
       // waited for before the sheet opens: the answer may come first
       final result = waiting.future..ignore();
-      if (!await shop.buy(store['product_id'] as String, _account)) throw ApiException('paymentFailed');
+      final product = store['product_id'] as String;
+      final plan = store['base_plan_id'] as String?;
+      if (!await shop.buy(product, _account, basePlanId: plan)) throw ApiException('paymentFailed');
       await result;
     } finally {
       _waiting = null;
@@ -101,21 +104,21 @@ class GooglePlayShop implements PlayShop {
   Stream<PlayPurchase> get purchases => _play.purchaseStream.expand((list) => list.map(playPurchase));
 
   @override
-  Future<bool> buy(String productId, String accountId) async {
+  Future<bool> buy(String productId, String accountId, {String? basePlanId}) async {
     if (!await _play.isAvailable()) return false;
-    // the plugin's list is of its own subtype, which `orElse` below could not return
-    final found = List<ProductDetails>.of((await _play.queryProductDetails({productId})).productDetails);
-    if (found.isEmpty) return false;
-    // one entry per subscription offer: the base plan, not a promotional offer
-    final product = found.firstWhere(_basePlan, orElse: () => found.first);
+    final found = (await _play.queryProductDetails({productId})).productDetails;
+    // one entry per subscription offer: only a base plan itself (the one the server named), never an offer
+    final product = found.where((p) => _wanted(p, basePlanId)).firstOrNull;
+    if (product == null) return false;
     return _play.buyNonConsumable(
       purchaseParam: PurchaseParam(productDetails: product, applicationUserName: accountId),
     );
   }
 
-  static bool _basePlan(ProductDetails p) {
-    if (p is! GooglePlayProductDetails || p.subscriptionIndex == null) return true;
-    return p.productDetails.subscriptionOfferDetails![p.subscriptionIndex!].offerId == null;
+  static bool _wanted(ProductDetails p, String? basePlanId) {
+    if (p is! GooglePlayProductDetails || p.subscriptionIndex == null) return basePlanId == null;
+    final offer = p.productDetails.subscriptionOfferDetails![p.subscriptionIndex!];
+    return offer.offerId == null && (basePlanId == null || offer.basePlanId == basePlanId);
   }
 
   @override

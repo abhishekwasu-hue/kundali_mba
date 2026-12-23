@@ -2670,6 +2670,12 @@ abstract class AppLocalizations {
   /// **'This cannot be bought on this device.'**
   String get paymentPathBlocked;
 
+  /// No description provided for @purchaseRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase could not be completed. Your money will be returned.'**
+  String get purchaseRefunded;
+
   /// No description provided for @paymentCancelled.
   ///
   /// In en, this message translates to:
