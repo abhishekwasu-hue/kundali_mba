@@ -45,3 +45,23 @@ session.
 
 Extra tables: appointments (unique astrologer + slot), session_consents, session_summaries, astrologer_notes,
 astrologer_strikes.
+
+## As built (M4, chat)
+
+Code: `backend/app/consult/`, `backend/realtime/`; settings `config/consult.yaml`; routes `openapi/E.json`; load test
+`tools/load_consult.py`.
+
+- States also: a user ending a `requested` session makes it `expired` (`end_reason` `cancelled`).
+  `accepted` holds the money; billing starts when both sides are connected, and an `accepted` session nobody joins
+  within the grace window ends at zero cost. Time is billed only while both sides are connected.
+- The rate and the billing unit are fixed at the request. The hold grows in steps while the balance allows.
+- A consultation may be paid by every credit lot. Held money sits in `session_hold`; settlement splits it between
+  `astro_payable` and `revenue`. Commission is taken on the full cost, gift credit included.
+- WebSocket: the first frame authenticates and names `last_seq`; messages are sent only while `active`.
+  `POST /sessions/{id}/messages` is the fallback. One API process needs nothing more; more need `REDIS_URL` and the
+  `redis` package (presence counts sockets per process).
+- Payouts: created after the dispute window, sent by `release` (or automatically, `payout.auto_release`), reversed by
+  `reverse`. Only the gateway's test mode has been targeted; the Route request shapes are not checked against live
+  documentation.
+- Onboarding, profile, earnings, history, end, dispute and report routes ignore the `consult_chat` flag.
+- Not built: images in chat, photo upload (a `https` link is stored), free first consultation and offer badges.
