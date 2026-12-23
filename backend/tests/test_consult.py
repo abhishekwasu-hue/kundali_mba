@@ -2,8 +2,11 @@
 """M4: astrologer onboarding, discovery, chat sessions and their money, disputes, payouts, moderation and the
 WebSocket. Shares the database and helpers of test_money.py; concurrency tests need PostgreSQL."""
 
+import asyncio
+import io
 import json
 import threading
+import zipfile
 from datetime import datetime, timedelta
 
 import pytest
@@ -11,13 +14,14 @@ from fastapi import HTTPException
 from sqlalchemy import select, update
 from starlette.websockets import WebSocketDisconnect
 
-from backend.app import db, privacy, security, worker
+from backend.app import config, db, privacy, security, worker
 from backend.app.consult import billing, earnings, moderation, retention
 from backend.app.consult import models as c
+from backend.app.main import create_app
 from backend.app.money import gateway, ledger, reconcile
 from backend.app.money import models as m
 from backend.app.security import new_id
-from backend.realtime import bus, ticker
+from backend.realtime import bus, ticker, ws
 from backend.tests.test_money import (  # noqa: F401 - fixtures
     admin,
     alerts,
@@ -53,6 +57,7 @@ class Clock:
 @pytest.fixture(autouse=True)
 def quiet_ticker(monkeypatch):
     monkeypatch.setenv("CONSULT_TICK_SECONDS", "0")
+    monkeypatch.setenv("PHOTO_HOSTS", "cdn.example, example.com")
 
 
 @pytest.fixture
@@ -1070,13 +1075,24 @@ def test_websocket_auth_messages_receipts_and_resume(pair, sockets):
     clock.pass_(5)
     ticker.once()
     assert read(again, "tick")["cost_paise"] == RATE
-    act(client, user, one, "end")
-    assert read(again, "ended")["cost_paise"] == RATE
     again.send_text("x" * 20000)
     with pytest.raises(WebSocketDisconnect):
         while True:
             again.receive_json()
-    theirs.close()
+    third = open_socket(client, user, one)
+    read(third, "state")
+    act(client, user, one, "end")
+    assert read(third, "ended")["cost_paise"] == RATE
+    assert close_code(third) == close_code(theirs) == 1000
+    late = open_socket(client, user, one)  # a finished session: its state and history, then closed
+    assert read(late, "state")["state"] == "ended" and close_code(late) == 1000
+
+
+def close_code(socket):
+    with pytest.raises(WebSocketDisconnect) as closed:
+        while True:
+            socket.receive_json()
+    return closed.value.code
 
 
 def test_websocket_closed_before_auth(pair):
@@ -1251,3 +1267,393 @@ def test_reconciliation_ignores_a_hold_that_nets_to_nothing(client):
             ledger.post(s, [(ledger.system_account(s, "session_hold"), 5 * sign),
                             (ledger.system_account(s, "revenue"), -5 * sign)], "hold", txn_id=ref)  # fmt: skip
         assert list(earnings.problems(s)) == []
+
+
+# -- regressions from the independent review ------------------------------------------------------------------
+
+
+def say(client, person, session_id, client_id, expect=201):
+    reply = client.post(f"{API}/sessions/{session_id}/messages", json={"client_id": client_id, "text": "बोला"},
+                        headers=person)  # fmt: skip
+    return ok(reply, expect)
+
+
+def test_messages_count_as_life_and_are_never_given_free(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    for n in range(6):  # neither side pings; both only write
+        beat(30, clock, step=10)
+        say(client, user, one, f"u{n}")
+        say(client, astro, one, f"a{n}")
+    assert detail(client, user, one)["state"] == "active"
+    ended = act(client, user, one, "end")
+    assert ended["billed_seconds"] == 180
+
+
+@pytest.mark.parametrize("noticed_by", ["clock", "alone", "frame"])
+def test_going_quiet_again_and_again_ends_the_session(pair, noticed_by):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    for n in range(3):
+        presence(one, "user")  # one sign of life, then silence while the astrologer writes
+        presence(one, "astrologer")
+        beat(25, clock, step=5, pings=[(one, "astrologer")])
+        say(client, astro, one, f"a{n}")
+        if noticed_by == "clock":
+            beat(30, clock, step=10, pings=[(one, "astrologer")])
+        elif noticed_by == "alone":  # the clock finds it, with no frame just before
+            clock.pass_(20)
+            with db.session() as s:
+                s.execute(update(c.ConsultSession).values(astrologer_seen_at=clock(), heartbeat_at=clock()))
+                s.commit()
+                billing.run_due(s)
+        else:
+            clock.pass_(30)
+            with db.session() as s:
+                s.execute(update(c.ConsultSession).values(astrologer_seen_at=clock(), heartbeat_at=clock()))
+                s.commit()
+            presence(one, "astrologer")
+        assert detail(client, user, one)["state"] == ("paused" if n < 2 else "ended")
+    assert detail(client, user, one)["end_reason"] == "graceExpired"
+    assert detail(client, user, one)["cost_paise"] == 0  # nothing is charged for time a side was away
+    say(client, astro, one, "more", expect=409)
+    books_agree()
+
+
+@pytest.mark.parametrize("who", ["end", "disconnect", "tick"])
+def test_end_disconnect_and_tick_bill_to_the_same_instant(pair, who):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    beat(30, clock, pings=both(one))
+    clock.pass_(45)  # the user is silent; the clock has not looked yet
+    with db.session() as s:
+        s.execute(update(c.ConsultSession).values(astrologer_seen_at=clock(), heartbeat_at=clock()))
+        s.commit()
+    if who == "end":
+        act(client, astro, one, "end")
+    elif who == "disconnect":
+        presence(one, "astrologer", False)
+    else:
+        with db.session() as s:
+            billing.run_due(s)
+    assert get_session(one).active_ms == 30_000
+
+
+def test_a_frame_after_a_silence_or_an_outage_does_not_hide_it(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    beat(10, clock, pings=both(one))
+    clock.pass_(100)
+    with db.session() as s:
+        s.execute(update(c.ConsultSession).values(astrologer_seen_at=clock(), heartbeat_at=clock()))
+        s.commit()
+    presence(one, "user")
+    row = get_session(one)
+    assert (row.state, row.active_ms) == ("active", 10_000)
+    clock.pass_(3600)  # now the server was away
+    say(client, user, one, "late", expect=409)
+    presence(one, "user")
+    ended = detail(client, user, one)
+    assert (ended["end_reason"], ended["billed_seconds"]) == ("recovered", 60)
+    books_agree()
+
+
+def released(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    settings(client, admin)
+    paid_session(client, user, astro, astro_id, clock)
+    clock.pass_(4 * 86400)
+    return make_payouts(client, admin)[0]
+
+
+def test_a_lost_answer_is_looked_up_before_any_retry(pair, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    first = released(pair)
+    sent = []
+
+    def lost(*a):
+        sent.append(a)
+        raise OSError("lost")
+
+    monkeypatch.setattr(gateway.Razorpay, "transfer", lost)
+    assert payout_action(client, admin, first, "release")["status"] == "processing"
+
+    def rejected(*a):
+        raise gateway.Rejected("400")
+
+    def unknown(*a):
+        raise OSError("down")
+
+    monkeypatch.setattr(gateway.Razorpay, "transfer", rejected)
+    monkeypatch.setattr(gateway.Razorpay, "find_transfer", unknown)  # nothing is given back on no answer
+    assert payout_action(client, admin, first, "release")["status"] == "processing"
+    answers_ = iter([None, "trf_found"])  # not there before the retry, there after its rejection
+    monkeypatch.setattr(gateway.Razorpay, "find_transfer", lambda *a: next(answers_))
+    assert payout_action(client, admin, first, "release")["status"] == "paid"
+    assert len(sent) == 1 and account("astro_payable") == 0
+    books_agree()
+
+
+def test_a_found_transfer_is_not_sent_again_and_a_late_one_is_booked(pair, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    first = released(pair)
+    with db.session() as s:
+        s.get(c.Payout, first).status = "processing"
+        s.commit()
+    monkeypatch.setattr(gateway.Razorpay, "find_transfer", lambda *a: "trf_old")
+    monkeypatch.setattr(gateway.Razorpay, "transfer", lambda *a: pytest.fail("sent again"))
+    assert payout_action(client, admin, first, "release")["status"] == "paid"
+    books_agree()
+    with db.session() as s:  # another attempt had given the earnings back, then the gateway says it did send
+        row = s.get(c.Payout, first)
+        row.status = "failed"
+        earnings._give_back(s, row)
+        ledger.post(s, earnings_lines(s, row), "payout_reversal")
+        s.commit()
+    with db.session() as s:
+        assert earnings._sent(s, first, "trf_late").status == "paid"
+    books_agree()
+
+
+def earnings_lines(s, row):
+    return [(ledger.system_account(s, a), amount) for a, amount in earnings._lines(row, -1) if amount]
+
+
+def test_live_payouts_are_off_until_verified(pair, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    first = released(pair)
+    monkeypatch.setenv("PAYMENT_GATEWAY", "razorpay")
+    config.get_settings.cache_clear()
+    with db.session() as s, pytest.raises(HTTPException) as refusal:
+        earnings.release_payout(s, first)
+    assert refusal.value.status_code == 503
+
+
+def test_transfer_calls_use_their_own_idempotency_header_and_search_by_note(monkeypatch):
+    seen = []
+
+    class Reply:
+        def __enter__(self):
+            return io.BytesIO(b"{}")
+
+        def __exit__(self, *a):
+            return None
+
+    monkeypatch.setattr("urllib.request.urlopen", lambda request, timeout: seen.append(request) or Reply())
+    gateway._https("k", "s", "POST", "/transfers", {}, "one")
+    gateway._https("k", "s", "POST", "/payments/p/refund", {}, "two")
+    assert seen[0].get_header("X-transfer-idempotency") == "one" and not seen[0].get_header("X-refund-idempotency")
+    assert seen[1].get_header("X-refund-idempotency") == "two"
+    pages = [[{"id": "x", "notes": []}] * 100, [{"id": "trf_1", "notes": {"payout": "p1"}}]]
+    found = gateway.Razorpay("k", "s", "w", lambda *a: {"items": pages[int("skip=100" in a[3])]})
+    assert found.find_transfer("p1", db.now()) == "trf_1" and found.find_transfer("p2", db.now()) is None
+    endless = gateway.Razorpay("k", "s", "w", lambda *a: {"items": [{"id": "x"}] * 100})
+    with pytest.raises(RuntimeError):
+        endless.find_transfer("p1", db.now())
+
+
+def test_finance_settles_or_holds_so_that_an_astrologer_can_leave(pair, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    theirs = uid(client, astro)
+    path = f"{API}/admin/astrologers/{astro_id}/settlement"
+
+    def settle_(action, expect=201):
+        body = {"action": action, "reason": "leaving"}
+        return ok(client.post(path, json=body, headers={**admin, **key()}), expect)
+
+    settle_("pay", expect=409)  # nothing owed
+    running = start(client, user, astro, astro_id)
+    settle_("pay", expect=409)
+    clock.pass_(10)
+    act(client, user, running, "end")
+    made = dispute(client, user, running)
+    settle_("hold", expect=409)
+    resolve(client, admin, made["id"], 0)
+    with db.session() as s:
+        s.get(c.Astrologer, astro_id).kyc_status = "pending"
+        s.commit()
+    settle_("pay", expect=409)
+    held_ = settle_("hold")
+    assert held_["status"] == "held" and account("astro_held") == 700 and account("astro_payable") == 0
+    with db.session() as s:
+        assert privacy.blocker(s, s.get(db.User, theirs)) is None
+    books_agree()
+    assert payout_action(client, admin, held_["id"], "reverse")["status"] == "reversed"
+    assert account("astro_held") == 0
+    with db.session() as s:
+        row = s.get(c.Astrologer, astro_id)
+        row.kyc_status, row.status = "verified", "suspended"
+        s.commit()
+    final = settle_("pay")  # below the minimum, inside the window, suspended: finance closes the account
+    assert payout_action(client, admin, final["id"], "release")["status"] == "paid"
+    books_agree()
+    with db.session() as s:
+        s.get(c.Astrologer, astro_id).user_id = uid(client, admin)
+        s.commit()
+    refused(client.post(path, json={"action": "pay", "reason": "mine"}, headers={**admin, **key()}), 403,
+            "notYourself")  # fmt: skip
+
+
+def test_no_chart_after_a_block_or_suspension(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    mine = profile(client, user)
+    for how in ("block", "suspend"):
+        one = start(client, user, astro, astro_id, profile_id=mine, share_consent=True)
+        path = f"{API}/sessions/{one}/workspace"
+        assert ok(client.get(path, headers=astro))["shared"]
+        if how == "block":
+            ok(client.post(f"{API}/blocks", json={"session_id": one}, headers=user), 201)
+            refused(client.get(path, headers=astro), 403, "forbidden")
+            client.delete(f"{API}/blocks?session_id={one}", headers=user)
+            assert ok(client.get(path, headers=astro))["shared"] is False
+        else:
+            url = f"{API}/admin/astrologers/{astro_id}/decision"
+            ok(client.post(url, json={"action": "suspend", "reason": "complaint"}, headers=admin))
+            refused(client.get(path, headers=astro), 403, "forbidden")
+            ok(client.post(url, json={"action": "reinstate", "reason": "cleared"}, headers=admin))
+            assert ok(client.get(path, headers=astro))["shared"] is False
+
+
+def test_public_text_and_photo_hosts(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    for url in ("https://evil.test/a.png", "https://user@cdn.example/a", "https://cdn.example.evil.test/a"):
+        refused(client.put(f"{API}/astrologer/profile", json={"photo_url": url}, headers=astro), 422,
+                "contentNotAllowed")  # fmt: skip
+    ok(client.put(f"{API}/astrologer/profile", json={"photo_url": "https://cdn.example/a.png"}, headers=astro))
+    one = paid_session(client, user, astro, astro_id, clock, seconds=10)
+    made = ok(client.post(f"{API}/sessions/{one}/review", json={"stars": 5}, headers=user), 201)
+    ok(client.post(f"{API}/admin/reviews/{made['id']}", json={"action": "publish"}, headers=admin))
+    for text in ("mail me at a@b.com", "यश नक्की होणारच, हमी", "see www.example.com"):
+        refused(client.post(f"{API}/reviews/{made['id']}/reply", json={"text": text}, headers=astro), 422,
+                "contentNotAllowed")  # fmt: skip
+
+
+def test_an_export_holds_only_what_the_person_wrote(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    ok(client.post(f"{API}/sessions/{one}/report", json={"reason": "user complains"}, headers=user), 201)
+    ok(client.post(f"{API}/sessions/{one}/report", json={"reason": "astrologer complains"}, headers=astro), 201)
+    say(client, user, one, "u")
+    body = {"client_id": "a", "text": "हमी देतो"}
+    ok(client.post(f"{API}/sessions/{one}/messages", json=body, headers=astro), 201)
+
+    def flags_of(headers):
+        with db.session() as s:
+            archive = zipfile.ZipFile(io.BytesIO(privacy.build_zip(s, uid(client, headers))))
+            return {f["text"] for f in json.loads(archive.read("data.json"))["reports_flags"]}
+
+    assert flags_of(user) == {"user complains"}
+    assert flags_of(astro) == {"astrologer complains", "हमी देतो"}
+
+
+def test_admin_settings_are_typed_and_in_range(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    payout = {"every_days": 7, "min_paise": 100, "auto_release": False, "tds_bps": 100, "tcs_bps": 0}
+    bad = [("commission_bps", 9001), ("commission_by_skill_bps", {"kp": 9001}), ("min_minutes", 0),
+           ("grace_seconds", "60"), ("payout", payout | {"tds_bps": 6000, "tcs_bps": 4001}),
+           ("payout", payout | {"min_paise": 0}), ("payout", payout | {"auto_release": "no"}),
+           ("rates_paise_per_minute", {"chat": {"min": 10, "max": 5}}),
+           ("rates_paise_per_minute", {"chat": {"min": 0, "max": 5}}), ("billing_unit", "hour")]  # fmt: skip
+    for name, value in bad:
+        reply = client.put(f"{API}/admin/consult/settings", json={"key": name, "value": value}, headers=admin)
+        refused(reply, 422, "badSetting")
+    for name, value in (("payout", payout), ("rates_paise_per_minute", {"chat": {"min": 5, "max": 10}})):
+        ok(client.put(f"{API}/admin/consult/settings", json={"key": name, "value": value}, headers=admin))
+
+
+def test_old_flags_alert_and_old_questions_are_cleared(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id, questions=[{"text": "नोकरी कधी?", "category": "career"}])
+    ok(client.post(f"{API}/sessions/{one}/report", json={"reason": "rude"}, headers=user), 201)
+    clock.pass_(10)
+    act(client, user, one, "end")
+    with db.session() as s:
+        assert "flagOverdue" not in [code for code, _ in reconcile._problems(s, db.now())]
+        later = db.now() + timedelta(days=15)
+        assert "flagOverdue" in [code for code, _ in reconcile._problems(s, later)]
+        retention.purge(s, clock() + timedelta(days=1))
+        assert s.scalar(select(c.ConsultSession.questions_enc)) is not None
+        retention.purge(s, clock() + timedelta(days=91))
+    assert get_session(one).questions_enc is None
+
+
+def test_socket_limits_and_revoked_tokens(pair, sockets, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    path = f"{API}/realtime/sessions/{one}"
+    with client.websocket_connect(path) as socket:
+        socket.send_text(json.dumps({"token": "x" * 2000}))
+        assert close_code(socket) == 4400
+    held_ = [open_socket(client, user, one) for _ in range(3)]
+    for socket in held_:
+        read(socket, "state")
+    assert close_code(open_socket(client, user, one)) == 4429
+    monkeypatch.setenv("WS_MAX_SOCKETS", "3")
+    config.get_settings.cache_clear()
+    with client.websocket_connect(path) as socket:
+        assert close_code(socket) == 4429
+    while SOCKETS:
+        SOCKETS.pop().__exit__(None, None, None)
+    monkeypatch.setattr(ws, "RECHECK_SECONDS", 0.05)
+    monkeypatch.delenv("WS_MAX_SOCKETS")
+    config.get_settings.cache_clear()
+    mine = open_socket(client, user, one)
+    read(mine, "state")
+    with db.session() as s:
+        s.get(db.User, uid_of_session(one)).token_version += 1
+        s.commit()
+    assert close_code(mine) == 4401
+    theirs = open_socket(client, astro, one)
+    read(theirs, "state")
+    with db.session() as s:  # ended by another process: no event reaches this socket
+        s.get(c.ConsultSession, one).state = "ended"
+        s.commit()
+    assert close_code(theirs) == 1000
+
+
+def uid_of_session(session_id):
+    return get_session(session_id).user_id
+
+
+def test_slow_and_oversized_bodies_hold_no_place_and_ending_never_waits(client, monkeypatch):
+    monkeypatch.setenv("BODY_TIMEOUT_SECONDS", "0.1")
+    monkeypatch.setenv("DB_POOL_SIZE", "0")  # no places at all: anything queued would wait for ever
+    config.get_settings.cache_clear()
+    app = create_app()
+
+    async def call(path, body_chunks, stall=False):
+        sent, chunks = [], list(body_chunks)
+
+        async def receive():
+            if chunks:
+                return {"type": "http.request", "body": chunks.pop(0), "more_body": bool(chunks) or stall}
+            await asyncio.sleep(5)
+
+        async def send(message):
+            sent.append(message)
+
+        scope = {"type": "http", "method": "POST", "path": path, "raw_path": path.encode(), "headers": [],
+                 "query_string": b"", "client": ("test", 1), "server": ("test", 80), "scheme": "http",
+                 "http_version": "1.1", "root_path": ""}  # fmt: skip
+        await asyncio.wait_for(app(scope, receive, send), 3)
+        return sent[0]["status"]
+
+    async def go():
+        assert await call("/api/v1/sessions/x/end", [b""]) == 401  # served although no place is free
+        assert await call("/api/v1/sessions/x/end", [b"{"], stall=True) == 408
+        assert await call("/api/v1/sessions", [b"x" * 20_000] * 3) == 413
+
+    asyncio.run(go())
+
+
+@pytest.mark.parametrize("who", ["end", "disconnect"])
+def test_after_an_outage_end_and_disconnect_bill_to_the_last_heartbeat(pair, who):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    beat(30, clock, pings=both(one))
+    clock.pass_(3600)  # nothing ran meanwhile
+    if who == "end":
+        act(client, user, one, "end")
+    else:
+        presence(one, "user", False)
+    assert get_session(one).active_ms == 30_000

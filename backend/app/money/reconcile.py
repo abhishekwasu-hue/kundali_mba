@@ -6,7 +6,7 @@ from datetime import datetime, timedelta
 from sqlalchemy import func, or_, select, update
 from sqlalchemy.orm import Session
 
-from backend.app.consult import earnings
+from backend.app.consult import earnings, retention
 from backend.app.db import now
 from backend.app.money.core import PAID, alert, poll_refund, settle
 from backend.app.money.gateway import NotConfigured, get_gateway
@@ -40,6 +40,7 @@ def _problems(db: Session, current: datetime):
         if lots != booked:
             yield "lotMismatch", ""
     yield from earnings.problems(db, current)
+    yield from retention.problems(db, current)
     for refund in db.scalars(select(Refund).where(Refund.status == "done")).all():
         booked = db.scalar(select(func.coalesce(total, 0)).where(
             LedgerEntry.kind == "refund", LedgerEntry.amount_paise > 0,

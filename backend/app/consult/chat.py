@@ -7,7 +7,7 @@ from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from backend.app.consult import billing, moderation
-from backend.app.consult.models import ConsultSession, Message, ReportFlag
+from backend.app.consult.models import Astrologer, ConsultSession, Message, ReportFlag
 from backend.app.security import decrypt, encrypt, limiter, new_id
 
 MAX_TEXT = 2000
@@ -22,10 +22,15 @@ def view(row: Message) -> dict:
 
 def flag(db: Session, s: ConsultSession, subject: str, text: str, seq: int | None = None,
          source: str = "auto") -> None:  # fmt: skip
-    """Put text in front of a moderator when the lists or patterns find something (always, for a person's report)."""
+    """Put text in front of a moderator when the lists or patterns find something (always, for a person's report).
+    The row belongs to whoever wrote the text (`user_id`): the reporter, or the sender of what was flagged."""
+    author = s.user_id
+    wrote = ("astrologer" if subject == "user" else "user") if source == "report" else subject
+    if wrote == "astrologer":
+        author = db.scalar(select(Astrologer.user_id).where(Astrologer.id == s.astrologer_id))
     found = moderation.flags(text)
     if found or source == "report":
-        db.add(ReportFlag(id=new_id(), session_id=s.id, user_id=s.user_id, subject=subject, source=source,
+        db.add(ReportFlag(id=new_id(), session_id=s.id, user_id=author, subject=subject, source=source,
                           message_seq=seq, categories=",".join(found), text_enc=encrypt(text)))  # fmt: skip
 
 

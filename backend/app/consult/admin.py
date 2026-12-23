@@ -4,7 +4,7 @@ from datetime import datetime
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
 from sqlalchemy import func, select
 
 from backend.app.consult import billing, chat, earnings
@@ -21,7 +21,7 @@ from backend.app.consult.models import (
     Review,
 )
 from backend.app.consult.onboarding import application_of, status_view
-from backend.app.consult.routes import done
+from backend.app.consult.routes import done, withdraw_consents
 from backend.app.db import User, UserRole, now
 from backend.app.deps import DB, require, roles_of
 from backend.app.money import billing as money_billing
@@ -70,11 +70,63 @@ class ResolveIn(BaseModel):
     note: str = Field(min_length=3, max_length=300)
 
 
+def whole(low: int, high: int):
+    return TypeAdapter(Annotated[int, Field(ge=low, le=high)])
+
+
+class Payouts(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    every_days: int = Field(ge=1, le=90)
+    min_paise: int = Field(ge=1, le=10_000_000)
+    auto_release: bool
+    tds_bps: int = Field(ge=0, le=10_000)
+    tcs_bps: int = Field(ge=0, le=10_000)
+
+    @model_validator(mode="after")
+    def withheld_within_the_payout(self):
+        if self.tds_bps + self.tcs_bps > 10_000:
+            raise ValueError("more than the payout would be withheld")
+        return self
+
+
+class Limits(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    min: int = Field(ge=1, le=1_000_000)
+    max: int = Field(ge=1, le=1_000_000)
+
+    @model_validator(mode="after")
+    def in_order(self):
+        if self.min > self.max:
+            raise ValueError("min is above max")
+        return self
+
+
+class Rates(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    chat: Limits
+
+
+Share = Annotated[int, Field(ge=0, le=9000)]
+SETTINGS = {
+    "billing_unit": TypeAdapter(Literal["minute", "second"]),
+    "min_minutes": whole(1, 60), "extend_minutes": whole(1, 60), "request_timeout_seconds": whole(10, 600),
+    "grace_seconds": whole(10, 600), "low_balance_seconds": whole(10, 600), "commission_bps": whole(0, 9000),
+    "commission_by_skill_bps": TypeAdapter(dict[str, Share]), "dispute_window_days": whole(1, 30),
+    "retention_days": whole(1, 3650), "rates_paise_per_minute": TypeAdapter(Rates),
+    "payout": TypeAdapter(Payouts), "strikes_to_suspend": whole(1, 20),
+}  # fmt: skip
+
+
 class SettingsIn(BaseModel):
     key: Literal["billing_unit", "min_minutes", "extend_minutes", "request_timeout_seconds", "grace_seconds",
                  "low_balance_seconds", "commission_bps", "commission_by_skill_bps", "dispute_window_days",
                  "retention_days", "rates_paise_per_minute", "payout", "strikes_to_suspend"]  # fmt: skip
     value: int | str | dict
+
+
+class SettlementIn(BaseModel):
+    action: Literal["pay", "hold"]
+    reason: str = Field(min_length=3, max_length=300)
 
 
 def _astrologer(db, astrologer_id: str) -> Astrologer:
@@ -87,6 +139,7 @@ def _astrologer(db, astrologer_id: str) -> Astrologer:
 def suspend(db, a: Astrologer) -> None:
     """Off the list at once; running sessions end with the time used."""
     a.status, a.online = "suspended", False
+    withdraw_consents(db, select(ConsultSession.id).where(ConsultSession.astrologer_id == a.id))
     open_ids = select(ConsultSession.id).where(ConsultSession.astrologer_id == a.id,
                                                ConsultSession.state.in_(OPEN_STATES))  # fmt: skip
     for session_id in db.scalars(open_ids).all():
@@ -173,6 +226,25 @@ def decision(astrologer_id: str, db: DB, staff: Manager, body: DecisionIn):
     notify(db, a.user_id, "account", "astrologerStatus", {"status": a.status})
     done(db)
     return {"status": a.status}
+
+
+@router.post("/astrologers/{astrologer_id}/settlement", status_code=201)
+def settlement(astrologer_id: str, db: DB, staff: Payer, body: SettlementIn, key: Key = None):
+    """What is still owed to an astrologer who is leaving: paid out at once, or held on the books. Either way the
+    account can then be deleted."""
+
+    def work() -> dict:
+        a = _astrologer(db, astrologer_id)
+        if a.user_id == staff.id:
+            raise HTTPException(403, "notYourself")
+        payout = earnings.settle_final(db, a, body.action, billing.clock())
+        money_billing.audit(db, staff.id, "settlement_" + body.action, payout.id, after={"reason": body.reason},
+                            amount=payout.amount_paise)  # fmt: skip
+        return {"payout_id": payout.id}
+
+    payout_id = core.idempotent(db, staff.id, "settlement", key, {"id": astrologer_id, **body.model_dump()},
+                                work)["payout_id"]  # fmt: skip
+    return _payout_view(db.get(Payout, payout_id, populate_existing=True))
 
 
 @router.put("/astrologers/{astrologer_id}/commission")
@@ -337,13 +409,12 @@ def reverse(payout_id: str, db: DB, staff: Payer, key: Key = None):
 
 @router.put("/consult/settings")
 def put_settings(db: DB, staff: Owner, body: SettingsIn):
-    current = consult(db)[body.key]
-    if type(body.value) is not type(current) or (isinstance(body.value, int) and not 0 <= body.value <= 100_000) \
-            or (body.key == "billing_unit" and body.value not in ("minute", "second")):  # fmt: skip
-        raise HTTPException(422, "badSetting")
-    if isinstance(body.value, dict) and body.key in ("payout", "rates_paise_per_minute") \
-            and set(body.value) != set(current):  # fmt: skip
-        raise HTTPException(422, "badSetting")
-    money_billing.set_setting(db, staff.id, PREFIX + body.key, body.value)
+    try:
+        value = SETTINGS[body.key].validate_python(body.value, strict=True)
+    except ValidationError as error:
+        raise HTTPException(422, "badSetting") from error
+    if isinstance(value, BaseModel):
+        value = value.model_dump()
+    money_billing.set_setting(db, staff.id, PREFIX + body.key, value)
     db.commit()
     return {body.key: consult(db)[body.key]}

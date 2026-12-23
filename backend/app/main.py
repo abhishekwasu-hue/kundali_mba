@@ -1,6 +1,7 @@
 """FastAPI application."""
 
 import asyncio
+import re
 import threading
 from contextlib import asynccontextmanager
 
@@ -21,6 +22,19 @@ from backend.app.security import _derive
 from backend.realtime import ticker, ws
 
 MAX_BODY = 32_000
+END_PATH = re.compile(r"/api/v1/sessions/[^/]+/end")
+
+
+async def _read_body(request: Request) -> bytes | None:
+    """The whole body, or None when it is longer than allowed; kept on the request for the route."""
+    chunks, size = [], 0
+    async for chunk in request.stream():
+        size += len(chunk)
+        if size > MAX_BODY:
+            return None
+        chunks.append(chunk)
+    request._body = b"".join(chunks)  # what `request.body()` would have cached
+    return request._body
 
 
 def create_app() -> FastAPI:
@@ -57,14 +71,27 @@ def create_app() -> FastAPI:
     # A request keeps its database connection while it waits for a thread. With more requests in progress than
     # connections, the threads wait for connections whose holders wait for threads, so requests are queued here.
     in_progress = asyncio.Semaphore(2 * settings.db_pool_size)
+    # ending a session stops a charge, so it has a lane of its own; it is bounded too, for the same reason
+    ending = asyncio.Semaphore(max(1, settings.db_pool_size // 2))
 
     @app.middleware("http")
     async def limits_and_headers(request: Request, call_next):
         length = request.headers.get("content-length", "0")
         if not length.isdigit() or int(length) > MAX_BODY:
             return JSONResponse({"detail": "request too large"}, 413)
-        async with in_progress:
+        # the body is taken before a place in the queue, so a slow sender holds none
+        try:
+            body = await asyncio.wait_for(_read_body(request), settings.body_timeout_seconds)
+        except TimeoutError:
+            return JSONResponse({"detail": "request timeout"}, 408)
+        if body is None:
+            return JSONResponse({"detail": "request too large"}, 413)
+        path = request.url.path
+        if path == "/api/health":  # no database: never queued
             response = await call_next(request)
+        else:
+            async with ending if END_PATH.fullmatch(path) else in_progress:
+                response = await call_next(request)
         response.headers.update({
             "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
             "Cache-Control": "no-store", "Permissions-Policy": "geolocation=(), camera=(), microphone=()",

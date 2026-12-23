@@ -8,6 +8,7 @@ from fastapi import HTTPException
 from sqlalchemy import func, or_, select
 from sqlalchemy.orm import Session
 
+from backend.app.config import get_settings
 from backend.app.consult.config import consult
 from backend.app.consult.models import (
     OPEN_STATES,
@@ -138,6 +139,30 @@ def _set_status(db: Session, payout: Payout, status: str) -> None:
     db.flush()
 
 
+def _make_payout(db: Session, astrologer: Astrologer, rows: list[Earning], status: str, at: datetime,
+                 final: bool = False) -> Payout:  # fmt: skip
+    cfg = consult(db)["payout"]
+    total = sum(outstanding(e) for e in rows)
+    held = status == "held"  # nothing is sent, so nothing is withheld yet
+    payout = Payout(id=new_id(), user_id=astrologer.user_id, astrologer_id=astrologer.id, amount_paise=total,
+                    tds_paise=0 if held else total * cfg["tds_bps"] // 10000,
+                    tcs_paise=0 if held else total * cfg["tcs_bps"] // 10000,
+                    status=status, final=final, created_at=at)  # fmt: skip
+    db.add(payout)
+    for earning in rows:
+        amount = outstanding(earning)
+        db.add(PayoutItem(payout_id=payout.id, earning_id=earning.id, amount_paise=amount))
+        earning.paid_paise += amount
+    db.flush()
+    return payout
+
+
+def _owed(db: Session, astrologer_id: str, *where) -> list[Earning]:
+    query = select(Earning).where(Earning.astrologer_id == astrologer_id,
+                                  Earning.net_paise - Earning.reversed_paise != Earning.paid_paise, *where)
+    return list(db.scalars(query.with_for_update().execution_options(populate_existing=True)))
+
+
 def create_payouts(db: Session, at: datetime) -> list[Payout]:
     """One pending payout per approved, verified astrologer with enough money past the dispute window."""
     cfg = consult(db)["payout"]
@@ -146,24 +171,31 @@ def create_payouts(db: Session, at: datetime) -> list[Payout]:
     for astrologer_id in db.scalars(query.order_by(Astrologer.id)).all():
         astrologer = db.get(Astrologer, astrologer_id, with_for_update=True, populate_existing=True)
         disputed = select(ConsultSession.id).where(ConsultSession.state == "disputed")
-        owed = select(Earning).where(
-            Earning.astrologer_id == astrologer.id, Earning.session_id.not_in(disputed),
-            Earning.net_paise - Earning.reversed_paise != Earning.paid_paise,
-            or_(Earning.available_at <= at, Earning.net_paise - Earning.reversed_paise < Earning.paid_paise))
-        rows = db.scalars(owed.with_for_update().execution_options(populate_existing=True)).all()
+        rows = _owed(db, astrologer.id, Earning.session_id.not_in(disputed),
+                     or_(Earning.available_at <= at, Earning.net_paise - Earning.reversed_paise < Earning.paid_paise))
         total = sum(outstanding(e) for e in rows)
-        if total <= 0 or total < cfg["min_paise"]:
-            continue
-        payout = Payout(id=new_id(), user_id=astrologer.user_id, astrologer_id=astrologer.id, amount_paise=total,
-                        tds_paise=total * cfg["tds_bps"] // 10000, tcs_paise=total * cfg["tcs_bps"] // 10000,
-                        status="pending", created_at=at)  # fmt: skip
-        db.add(payout)
-        for earning in rows:
-            db.add(PayoutItem(payout_id=payout.id, earning_id=earning.id, amount_paise=outstanding(earning)))
-            earning.paid_paise += outstanding(earning)
-        db.flush()
-        made.append(payout)
+        if total > 0 and total >= cfg["min_paise"]:
+            made.append(_make_payout(db, astrologer, rows, "pending", at))
     return made
+
+
+def settle_final(db: Session, astrologer: Astrologer, action: str, at: datetime) -> Payout:
+    """Finance closes the account of a leaving astrologer (`astrologer` is locked): a payout of everything owed,
+    whatever the minimum, window or status ("pay"), or the same amount moved aside on the books ("hold")."""
+    open_now = select(ConsultSession.state).where(ConsultSession.astrologer_id == astrologer.id,
+                                                  ConsultSession.state.in_((*OPEN_STATES, "disputed")))  # fmt: skip
+    if state := db.scalar(open_now.limit(1)):
+        raise HTTPException(409, "disputeOpen" if state == "disputed" else "sessionOpen")
+    rows = _owed(db, astrologer.id)
+    if sum(outstanding(e) for e in rows) <= 0:
+        raise HTTPException(409, "nothingToSettle")
+    if action == "pay" and astrologer.kyc_status != "verified":
+        raise HTTPException(409, "payoutNotReady")
+    payout = _make_payout(db, astrologer, rows, "pending" if action == "pay" else "held", at, final=True)
+    if action == "hold":
+        payout.ledger_txn_id = _post(db, [("astro_payable", -payout.amount_paise),
+                                          ("astro_held", payout.amount_paise)], "payout_hold", payout.id)  # fmt: skip
+    return payout
 
 
 def _locked_payout(db: Session, payout_id: str) -> Payout:
@@ -186,40 +218,18 @@ def _lines(payout: Payout, sign: int) -> list[tuple[str, int]]:
             ("tax_withheld", sign * withheld)]  # fmt: skip
 
 
-def release_payout(db: Session, payout_id: str) -> Payout:
-    """Send a payout through the gateway and commit. The payout id is the provider's idempotency key, so asking
-    again after a lost answer never pays twice."""
+def _take_again(db: Session, payout: Payout) -> None:
+    for item in db.scalars(select(PayoutItem).where(PayoutItem.payout_id == payout.id)):
+        earning = db.get(Earning, item.earning_id, with_for_update=True, populate_existing=True)
+        earning.paid_paise += item.amount_paise
+
+
+def _sent(db: Session, payout_id: str, reference: str) -> Payout:
+    """The gateway has the transfer: book it, also when another attempt had given the earnings back meanwhile."""
     payout = _locked_payout(db, payout_id)
-    if payout.status == "paid":
-        return payout
-    if payout.status not in ("pending", "processing"):
-        raise HTTPException(409, "payoutNotPending")
-    astrologer = db.get(Astrologer, payout.astrologer_id, populate_existing=True)
-    if astrologer.status != "approved" or astrologer.kyc_status != "verified":
-        raise HTTPException(409, "payoutNotReady")
-    try:
-        gateway = get_gateway()
-    except NotConfigured as error:
-        raise HTTPException(503, "paymentsUnavailable") from error
-    if payout.status == "pending":
-        _set_status(db, payout, "processing")
-    net = payout.amount_paise - payout.tds_paise - payout.tcs_paise
-    account = astrologer.linked_account_id
-    db.commit()
-    try:
-        reference = gateway.transfer(account, net, payout_id)
-    except Rejected:
-        payout = _locked_payout(db, payout_id)
-        if payout.status == "processing":
-            _give_back(db, payout)
-            _set_status(db, payout, "failed")
-        db.commit()
-        return payout
-    except Exception as error:  # the answer is unknown: it stays processing, and reconciliation reports it
-        log.warning("payout not confirmed: %s", type(error).__name__)
-        return _locked_payout(db, payout_id)
-    payout = _locked_payout(db, payout_id)
-    if payout.status == "processing":
+    if payout.status in ("processing", "failed"):
+        if payout.status == "failed":
+            _take_again(db, payout)
         payout.provider_ref = reference
         payout.ledger_txn_id = _post(db, _lines(payout, 1), "payout", payout.id)
         _set_status(db, payout, "paid")
@@ -228,12 +238,55 @@ def release_payout(db: Session, payout_id: str) -> Payout:
     return payout
 
 
+def release_payout(db: Session, payout_id: str) -> Payout:
+    """Send a payout through the gateway and commit. A payout left `processing` is first looked up at the gateway
+    by the note that names it, and its earnings are not given back unless that lookup finds no transfer."""
+    payout = _locked_payout(db, payout_id)
+    if payout.status == "paid":
+        return payout
+    if payout.status not in ("pending", "processing"):
+        raise HTTPException(409, "payoutNotPending")
+    astrologer = db.get(Astrologer, payout.astrologer_id, populate_existing=True)
+    if astrologer.kyc_status != "verified" or (astrologer.status != "approved" and not payout.final):
+        raise HTTPException(409, "payoutNotReady")
+    if get_settings().payment_gateway == "razorpay" and not get_settings().razorpay_payouts_live:
+        raise HTTPException(503, "paymentsUnavailable")  # not verified against the gateway's test mode yet
+    try:
+        gateway = get_gateway()
+    except NotConfigured as error:
+        raise HTTPException(503, "paymentsUnavailable") from error
+    retry = payout.status == "processing"
+    if not retry:
+        _set_status(db, payout, "processing")
+    net = payout.amount_paise - payout.tds_paise - payout.tcs_paise
+    account, since = astrologer.linked_account_id, payout.created_at
+    db.commit()
+    try:
+        if retry and (found := gateway.find_transfer(payout_id, since)):
+            return _sent(db, payout_id, found)
+        try:
+            reference = gateway.transfer(account, net, payout_id)
+        except Rejected:
+            if retry and (found := gateway.find_transfer(payout_id, since)):
+                return _sent(db, payout_id, found)
+            payout = _locked_payout(db, payout_id)
+            if payout.status == "processing":
+                _give_back(db, payout)
+                _set_status(db, payout, "failed")
+            db.commit()
+            return payout
+    except Exception as error:  # the answer is unknown: it stays processing, and reconciliation reports it
+        log.warning("payout not confirmed: %s", type(error).__name__)
+        return _locked_payout(db, payout_id)
+    return _sent(db, payout_id, reference)
+
+
 def reverse_payout(db: Session, payout_id: str) -> Payout:
-    """Take a sent payout back, and commit. A pending one is only cancelled."""
+    """Take a sent or held payout back, and commit. A pending one is only cancelled."""
     payout = _locked_payout(db, payout_id)
     if payout.status == "reversed":
         return payout
-    if payout.status not in ("pending", "paid"):
+    if payout.status not in ("pending", "paid", "held"):
         raise HTTPException(409, "payoutNotPending")
     if payout.status == "paid":
         try:
@@ -243,6 +296,9 @@ def reverse_payout(db: Session, payout_id: str) -> Payout:
             log.warning("payout not reversed: %s", type(error).__name__)
             raise HTTPException(503, "paymentsUnavailable") from error
         _post(db, _lines(payout, -1), "payout_reversal", payout.id)
+    if payout.status == "held":
+        _post(db, [("astro_held", -payout.amount_paise), ("astro_payable", payout.amount_paise)],
+              "payout_reversal", payout.id)  # fmt: skip
     _give_back(db, payout)
     _set_status(db, payout, "reversed")
     db.commit()
@@ -290,7 +346,7 @@ def problems(db: Session, current: datetime | None = None):
             yield "sessionHoldMismatch", session_id
     owed = db.scalar(select(func.coalesce(total, 0)).where(LedgerEntry.account_id == "astro_payable"))
     unpaid = db.scalar(select(func.coalesce(func.sum(Earning.net_paise - Earning.reversed_paise), 0)))
-    sent = db.scalar(select(func.coalesce(func.sum(Payout.amount_paise), 0)).where(Payout.status == "paid"))
+    sent = db.scalar(select(func.coalesce(func.sum(Payout.amount_paise), 0)).where(Payout.status.in_(("paid", "held"))))
     if owed != unpaid - sent:
         yield "earningsMismatch", ""
     stuck = select(Payout.id).where(Payout.status == "processing", Payout.created_at < current - timedelta(days=1))

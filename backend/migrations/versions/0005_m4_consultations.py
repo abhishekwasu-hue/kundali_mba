@@ -182,6 +182,7 @@ def upgrade() -> None:
     sa.Column('status', sa.String(length=10), nullable=False),
     sa.Column('provider_ref', sa.String(length=128), nullable=True),
     sa.Column('ledger_txn_id', sa.String(length=32), nullable=False),
+    sa.Column('final', sa.Boolean(), server_default='0', nullable=False),
     sa.Column('created_at', sa.DateTime(), nullable=False),
     sa.PrimaryKeyConstraint('id')
     )

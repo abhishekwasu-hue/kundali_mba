@@ -570,5 +570,6 @@
  "astrologerStatus": "The status of your application has changed.",
  "interviewScheduled": "Your interview has been scheduled.",
  "summaryTemplateGuidance": "Today we looked at these topics. Your next steps: …",
- "summaryTemplateFollowUp": "Before we meet again, try this and note what changes: …"
+ "summaryTemplateFollowUp": "Before we meet again, try this and note what changes: …",
+ "nothingToSettle": "There is nothing left to settle."
 }

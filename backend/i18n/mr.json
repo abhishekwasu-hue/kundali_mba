@@ -570,5 +570,6 @@
  "astrologerStatus": "तुमच्या अर्जाची स्थिती बदलली आहे.",
  "interviewScheduled": "तुमच्या मुलाखतीची वेळ ठरली आहे.",
  "summaryTemplateGuidance": "आज आपण हे विषय पाहिले. तुमच्यासाठी पुढील कृती: …",
- "summaryTemplateFollowUp": "पुढच्या भेटीपर्यंत हे करून पाहा आणि काय बदलले ते नोंदवा: …"
+ "summaryTemplateFollowUp": "पुढच्या भेटीपर्यंत हे करून पाहा आणि काय बदलले ते नोंदवा: …",
+ "nothingToSettle": "द्यायची कोणतीही रक्कम बाकी नाही."
 }

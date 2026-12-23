@@ -71,6 +71,11 @@ class Settings(BaseSettings):
     billing_file: str = ""  # empty = config/billing.yaml
     reports_file: str = ""  # empty = config/reports.yaml
     consult_file: str = ""  # empty = config/consult.yaml
+    photo_hosts: str = ""  # hosts an astrologer's photo link may point to, comma separated; empty = no photos
+    razorpay_payouts_live: bool = False  # only after transfers, lookup and reversal were verified in test mode
+    body_timeout_seconds: float = 10.0  # a request body that does not arrive in this time is refused
+    ws_max_sockets: int = 1000
+    ws_per_side: int = 3
     consult_tick_seconds: float = 1.0  # billing clock of the API process; 0 = off (the worker still runs it)
     redis_url: str = ""  # set only when more than one API process serves chat
     quote_minutes: int = 15

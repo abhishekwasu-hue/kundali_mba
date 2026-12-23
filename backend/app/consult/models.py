@@ -187,7 +187,7 @@ class ReportFlag(Base):
     __tablename__ = "reports_flags"
     id: Mapped[str] = _id()
     session_id: Mapped[str] = mapped_column(String(32), index=True)
-    user_id: Mapped[str] = _user()  # the client of the session
+    user_id: Mapped[str] = _user()  # who wrote the text: the reporter, or the sender of what was flagged
     subject: Mapped[str] = mapped_column(String(12))  # who is complained about: user|astrologer
     source: Mapped[str] = mapped_column(String(8))  # auto|report
     message_seq: Mapped[int | None] = mapped_column(Integer)
@@ -254,6 +254,7 @@ class Payout(Base):
     status: Mapped[str] = mapped_column(String(10), default="pending", index=True, info=PERSONAL)
     provider_ref: Mapped[str | None] = mapped_column(String(128))
     ledger_txn_id: Mapped[str] = mapped_column(String(32), default="")
+    final: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # finance closing an account
     created_at: Mapped[datetime] = _when()
 
 

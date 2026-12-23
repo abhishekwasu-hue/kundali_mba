@@ -681,6 +681,30 @@
     "title": "SettingsIn",
     "type": "object"
    },
+   "SettlementIn": {
+    "properties": {
+     "action": {
+      "enum": [
+       "pay",
+       "hold"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "reason"
+    ],
+    "title": "SettlementIn",
+    "type": "object"
+   },
    "Slot": {
     "properties": {
      "end": {
@@ -1072,6 +1096,83 @@
      }
     },
     "summary": "Interview",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/astrologers/{astrologer_id}/settlement": {
+   "post": {
+    "description": "What is still owed to an astrologer who is leaving: paid out at once, or held on the books. Either way the\naccount can then be deleted.",
+    "operationId": "settlement_api_v1_admin_astrologers__astrologer_id__settlement_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettlementIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Settlement",
     "tags": [
      "E admin"
     ]

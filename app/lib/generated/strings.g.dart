@@ -551,5 +551,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'interviewScheduled' => l.interviewScheduled,
       'summaryTemplateGuidance' => l.summaryTemplateGuidance,
       'summaryTemplateFollowUp' => l.summaryTemplateFollowUp,
+      'nothingToSettle' => l.nothingToSettle,
       _ => l.somethingWrong,
     };

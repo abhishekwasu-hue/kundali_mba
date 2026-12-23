@@ -10,7 +10,7 @@ import math
 from datetime import datetime, timedelta
 
 from fastapi import HTTPException
-from sqlalchemy import select, update
+from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from backend.app.consult import earnings
@@ -89,6 +89,21 @@ def running_cost(s: ConsultSession, at: datetime) -> tuple[int, int]:
         s.rate_paise, s.billing_unit, s.hold_paise)))  # fmt: skip
 
 
+def _server_away(s: ConsultSession, cfg: dict, at: datetime) -> bool:
+    return at - s.heartbeat_at > timedelta(seconds=cfg["stale_seconds"])
+
+
+def billable_until(s: ConsultSession, cfg: dict, at: datetime) -> datetime:
+    """The one instant an open session is billed to: now, or earlier the server's last heartbeat if it was away, or
+    a silent side's last sign of life."""
+    until = at
+    if seen := _stale_side(s, cfg, at):
+        until = min(until, seen)
+    if _server_away(s, cfg, at):
+        until = min(until, s.heartbeat_at)
+    return until
+
+
 def balance(db: Session, user_id: str) -> int:
     """Credit that may pay for a consultation: every lot may (money_core.md)."""
     return sum(lot.remaining_paise for lot in ledger.open_lots(db, user_id))
@@ -155,24 +170,55 @@ def _start_if_both(db: Session, s: ConsultSession, at: datetime) -> None:
     _move(db, s, "active", at)
 
 
-def _pause(db: Session, s: ConsultSession, at: datetime) -> None:
-    s.active_ms = min(elapsed_ms(s, at), cover_ms(s.rate_paise, s.billing_unit, s.hold_paise))
-    s.active_since, s.paused_at = None, at
-    _move(db, s, "paused", at)
+def _pause(db: Session, s: ConsultSession, until: datetime) -> None:
+    used = elapsed_ms(s, until)
+    s.active_ms = min(used, _extend(db, s, used))
+    s.paused_at = max(until, s.active_since)
+    s.active_since = None
+    _move(db, s, "paused", s.paused_at)
+
+
+def _silence(db: Session, s: ConsultSession, cfg: dict, at: datetime) -> None:
+    """A side stopped showing life: it counts as disconnected from the billable instant. Each silence gives the
+    other side's messages of the last seconds for free, so their number in one session is limited."""
+    until = billable_until(s, cfg, at)
+    seen = _stale_side(s, cfg, at)
+    for side in SIDES:
+        if getattr(s, f"{side}_present") and getattr(s, f"{side}_seen_at") <= seen:
+            setattr(s, f"{side}_present", False)
+    if s.state != "active":
+        return
+    silences = db.scalar(select(func.count()).select_from(SessionEvent).where(
+        SessionEvent.session_id == s.id, SessionEvent.kind == "silent"))  # fmt: skip
+    _record(db, s, "silent", at)
+    if silences < cfg["max_silent_pauses"]:
+        _pause(db, s, until)
+    else:
+        end(db, s, "graceExpired", until)
 
 
 def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datetime) -> ConsultSession:
-    """A side connected, showed life or disconnected."""
+    """A side connected, sent anything (every frame and message counts) or disconnected."""
     assert side in SIDES  # noqa: S101
     if s.state not in OPEN_STATES:
         return s
-    setattr(s, f"{side}_present", present)
+    cfg = consult(db)
     if present:
+        if s.state != "requested":
+            if _server_away(s, cfg, at):
+                return end(db, s, "recovered", s.heartbeat_at)
+            if _stale_side(s, cfg, at):  # settle the silence before this sign of life hides it
+                _silence(db, s, cfg, at)
+                if s.state not in OPEN_STATES:
+                    return s
+        setattr(s, f"{side}_present", True)
         setattr(s, f"{side}_seen_at", at)
         _start_if_both(db, s, at)
-    elif s.state == "active":
-        _extend(db, s, elapsed_ms(s, at))
-        _pause(db, s, at)
+    else:
+        until = billable_until(s, cfg, at) if s.state == "active" else at
+        setattr(s, f"{side}_present", False)
+        if s.state == "active":
+            _pause(db, s, until)
     db.flush()
     return s
 
@@ -219,8 +265,9 @@ def end(db: Session, s: ConsultSession, reason: str, at: datetime) -> ConsultSes
     if s.state == "requested":
         _expire(db, s, reason, at)
         return s
-    elapsed = elapsed_ms(s, at)
+    elapsed = s.active_ms
     if s.state == "active":
+        elapsed = elapsed_ms(s, billable_until(s, consult(db), at))
         elapsed = min(elapsed, _extend(db, s, elapsed))
     s.active_ms, s.active_since, s.paused_at = elapsed, None, None
     s.billed_seconds, s.cost_paise = cost_of(s.rate_paise, s.billing_unit, elapsed)
@@ -254,7 +301,7 @@ def due(s: ConsultSession, cfg: dict, at: datetime) -> bool:
     """Whether the clock has anything to do for this session; reading only."""
     if s.state == "requested":
         return at - s.created_at > timedelta(seconds=cfg["request_timeout_seconds"])
-    if at - s.heartbeat_at > timedelta(seconds=cfg["stale_seconds"]) or _stale_side(s, cfg, at):
+    if _server_away(s, cfg, at) or _stale_side(s, cfg, at):
         return True
     grace = timedelta(seconds=cfg["grace_seconds"])
     if s.state == "accepted":
@@ -272,16 +319,13 @@ def tick(db: Session, s: ConsultSession, at: datetime) -> ConsultSession:
         if due(s, cfg, at):
             _expire(db, s, "noAnswer", at)
         return s
-    if at - s.heartbeat_at > timedelta(seconds=cfg["stale_seconds"]):  # the server was away: bill to its last beat
+    if _server_away(s, cfg, at):  # the server was away: bill to its last beat
         return end(db, s, "recovered", s.heartbeat_at)
     s.heartbeat_at = at
-    if seen := _stale_side(s, cfg, at):
-        for side in SIDES:
-            if getattr(s, f"{side}_present") and getattr(s, f"{side}_seen_at") <= seen:
-                setattr(s, f"{side}_present", False)
-        if s.state == "active":
-            _extend(db, s, elapsed_ms(s, seen))
-            _pause(db, s, max(seen, s.active_since))
+    if _stale_side(s, cfg, at):
+        _silence(db, s, cfg, at)
+        if s.state not in OPEN_STATES:
+            return s
     grace = timedelta(seconds=cfg["grace_seconds"])
     if s.state in ("accepted", "paused"):
         if at - (s.paused_at or s.accepted_at) > grace:

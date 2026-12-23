@@ -5,10 +5,10 @@ from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
-from sqlalchemy import or_, select
+from sqlalchemy import or_, select, update
 from sqlalchemy.exc import IntegrityError
 
-from backend.app.consult import billing, chat, earnings, moderation
+from backend.app.consult import billing, chat, earnings
 from backend.app.consult.common import Id, adult, blocked_between, iso, my_astrologer, participant
 from backend.app.consult.config import consult
 from backend.app.consult.models import (
@@ -23,6 +23,7 @@ from backend.app.consult.models import (
     SessionConsent,
     SessionSummary,
 )
+from backend.app.consult.onboarding import clean_public_text
 from backend.app.db import Profile
 from backend.app.deps import DB, Me, write_limit
 from backend.app.flags import feature
@@ -71,6 +72,13 @@ class ReasonIn(BaseModel):
 class BlockIn(BaseModel):
     session_id: Id | None = None
     astrologer_id: Id | None = None
+
+
+def withdraw_consents(db, session_ids) -> None:
+    """A block or a suspension takes back every chart shared in these sessions."""
+    db.execute(update(SessionConsent).where(SessionConsent.session_id.in_(session_ids),
+                                            SessionConsent.withdrawn_at.is_(None))
+               .values(withdrawn_at=billing.clock()))  # fmt: skip
 
 
 def done(db) -> None:
@@ -205,8 +213,10 @@ def messages(session_id: str, db: DB, me: Me, cursor: int = Query(0, ge=0), limi
 def post_message(session_id: str, db: DB, me: Me, body: MessageIn):
     """The same as sending over the WebSocket, for a client whose socket is down."""
     _, side = participant(db, session_id, me)
-    message = chat.send(db, session_id, side, body.client_id, body.text, billing.clock())
-    db.commit()
+    at = billing.clock()
+    billing.presence(db, billing.locked(db, session_id), side, True, at)  # a message is a sign of life
+    message = chat.send(db, session_id, side, body.client_id, body.text, at)
+    done(db)
     publish_events([(session_id, message)])
     return message
 
@@ -223,7 +233,9 @@ def workspace(session_id: str, db: DB, me: Me, lang: Lang = "en"):
     """The shared chart with the engine's findings, for the astrologer of the session, while consent stands."""
     s, side = participant(db, session_id, me)
     consent = db.get(SessionConsent, s.id)
-    if side != "astrologer" or not _window_open(db, s):
+    a = db.get(Astrologer, s.astrologer_id)
+    if side != "astrologer" or not _window_open(db, s) or a.status != "approved" \
+            or blocked_between(db, s.user_id, me.id):  # fmt: skip
         raise HTTPException(403, "forbidden")
     questions = decrypt(s.questions_enc) if s.questions_enc else []
     if consent is None or consent.withdrawn_at is not None:
@@ -311,8 +323,9 @@ def reply(review_id: str, db: DB, me: Me, body: TextIn):
         raise HTTPException(404, "not found")
     if row.reply_enc:
         raise HTTPException(409, "alreadyReplied")
-    if "contact" in moderation.flags(body.text) or len(body.text) > 1000:
+    if len(body.text) > 1000:
         raise HTTPException(422, "contentNotAllowed")
+    clean_public_text(body.text)
     s = db.get(ConsultSession, row.session_id)
     chat.flag(db, s, "astrologer", body.text)
     row.reply_enc = encrypt(body.text)
@@ -354,6 +367,10 @@ def block(db: DB, me: Me, body: BlockIn):
         raise HTTPException(409, "notYourself")
     if db.get(Block, (me.id, other)) is None:
         db.add(Block(user_id=me.id, blocked_user_id=other))
+    between = select(ConsultSession.id).join(Astrologer, Astrologer.id == ConsultSession.astrologer_id).where(
+        or_((ConsultSession.user_id == me.id) & (Astrologer.user_id == other),
+            (ConsultSession.user_id == other) & (Astrologer.user_id == me.id)))  # fmt: skip
+    withdraw_consents(db, between)
     pairs = select(ConsultSession.id).join(Astrologer, Astrologer.id == ConsultSession.astrologer_id).where(
         ConsultSession.state.in_(OPEN_STATES),
         or_((ConsultSession.user_id == me.id) & (Astrologer.user_id == other),

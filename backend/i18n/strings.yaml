@@ -573,3 +573,4 @@ astrologerStatus: ["तुमच्या अर्जाची स्थित�
 interviewScheduled: ["तुमच्या मुलाखतीची वेळ ठरली आहे.", "आपके साक्षात्कार का समय तय हो गया है।", "Your interview has been scheduled."]
 summaryTemplateGuidance: ["आज आपण हे विषय पाहिले. तुमच्यासाठी पुढील कृती: …", "आज हमने इन विषयों पर बात की। आपके लिए अगले कदम: …", "Today we looked at these topics. Your next steps: …"]
 summaryTemplateFollowUp: ["पुढच्या भेटीपर्यंत हे करून पाहा आणि काय बदलले ते नोंदवा: …", "अगली मुलाकात तक यह करके देखें और क्या बदला, लिखें: …", "Before we meet again, try this and note what changes: …"]
+nothingToSettle: ["द्यायची कोणतीही रक्कम बाकी नाही.", "देने के लिए कोई राशि बाकी नहीं है।", "There is nothing left to settle."]

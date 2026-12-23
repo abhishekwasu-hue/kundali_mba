@@ -4,11 +4,13 @@ import logging
 import re
 from datetime import datetime, timedelta
 from typing import Literal
+from urllib.parse import urlsplit
 
 from fastapi import APIRouter, HTTPException, Query
 from pydantic import BaseModel, Field
 from sqlalchemy import delete, select
 
+from backend.app.config import get_settings
 from backend.app.consult import moderation
 from backend.app.consult.common import Id, adult, iso, my_astrologer
 from backend.app.consult.config import consult
@@ -197,6 +199,11 @@ def agreement(db: DB, me: Me, body: AgreementIn):
 @router.put("/profile", dependencies=[write_limit])
 def profile(db: DB, me: Me, body: ProfileIn):
     a = my_astrologer(db, adult(me), lock=True)
+    if body.photo_url:
+        hosts = {h.strip().lower() for h in get_settings().photo_hosts.split(",") if h.strip()}
+        url = urlsplit(body.photo_url)
+        if url.username or url.password or (url.hostname or "") not in hosts or "\\" in body.photo_url:
+            raise HTTPException(422, "contentNotAllowed")
     bio = body.bio.model_dump() if body.bio else {}
     clean_public_text(body.display_name or "", *bio.values())
     if body.bio:

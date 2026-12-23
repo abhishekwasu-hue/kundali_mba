@@ -65,3 +65,13 @@ Code: `backend/app/consult/`, `backend/realtime/`; settings `config/consult.yaml
   documentation.
 - Onboarding, profile, earnings, history, end, dispute and report routes ignore the `consult_chat` flag.
 - Not built: images in chat, photo upload (a `https` link is stored), free first consultation and offer badges.
+
+After the independent review:
+- Every frame and message is a sign of life; send `ping` at least every 15 s. `end`, disconnect and the clock bill to
+  one instant: now, the last heartbeat if the server was away, or a silent side's last sign. A session
+  survives `max_silent_pauses` silences; the next ends it (`graceExpired`).
+- A finished session's socket closes (1000), a revoked token's (4401); too many sockets are refused (4429).
+- `POST /admin/astrologers/{id}/settlement {action: pay|hold, reason}` (finance) settles a leaving astrologer.
+- A real gateway sends no payout until `RAZORPAY_PAYOUTS_LIVE=true`, after test-mode verification of transfers, the
+  transfer lookup by `notes.payout`, idempotency headers and reversal.
+- A block or suspension withdraws chart consent. Photo links only from `PHOTO_HOSTS`.
