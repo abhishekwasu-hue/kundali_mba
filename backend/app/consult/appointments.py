@@ -215,10 +215,8 @@ def _outcome(db: Session, row: Appointment) -> tuple[str, int]:
         return "missed", 0
     if row.start_failed == "astrologerBusy":
         return "no_show_astrologer", 0
-    if astrologer and _busy(db, row, deadline):  # the astrologer came; the client was in another session
-        return "no_show_user", row.no_show_fee_bps
-    if row.start_failed == "clientBusy":
-        return "missed", 0
+    if row.start_failed == "clientBusy":  # the astrologer tried to start; is the client still elsewhere?
+        return ("no_show_user", row.no_show_fee_bps) if _busy(db, row, deadline) else ("missed", 0)
     if user and astrologer:
         return ("missed", 0) if user > deadline - START_MARGIN else ("no_show_astrologer", 0)
     if user:
@@ -233,7 +231,8 @@ def _blocked_after_start(db: Session, row: Appointment, at: datetime) -> None:
     Nothing when the client was there and the astrologer was not, or the provider was down."""
     status, bps = _outcome(db, row)
     if at <= row.start_at + timedelta(minutes=row.no_show_minutes):
-        absent = row.astrologer_joined_at and (row.user_joined_at is None or _busy(db, row, at))
+        elsewhere = row.start_failed == "clientBusy" and _busy(db, row, at)
+        absent = row.astrologer_joined_at and (row.user_joined_at is None or elsewhere)
         status, bps = "cancelled", max(row.late_fee_bps, row.no_show_fee_bps if absent else 0)
     elif status != "no_show_astrologer":
         bps = max(bps, row.late_fee_bps)
