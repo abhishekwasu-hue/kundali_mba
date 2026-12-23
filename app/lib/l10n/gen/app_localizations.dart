@@ -3369,7 +3369,7 @@ abstract class AppLocalizations {
   /// No description provided for @disputeResolved.
   ///
   /// In en, this message translates to:
-  /// **'This dispute has already been decided.'**
+  /// **'Your dispute has been decided.'**
   String get disputeResolved;
 
   /// No description provided for @payoutNotPending.

@@ -1701,7 +1701,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disputeNotAllowed => 'A dispute can no longer be raised for this session.';
 
   @override
-  String get disputeResolved => 'This dispute has already been decided.';
+  String get disputeResolved => 'Your dispute has been decided.';
 
   @override
   String get payoutNotPending => 'This payout can no longer be changed.';

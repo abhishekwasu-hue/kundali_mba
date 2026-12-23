@@ -709,7 +709,7 @@
  "previewNoticeOutdated": "The consent text has changed. Please update the app.",
  "shareConsentNeeded": "Your consent is needed to share the chart.",
  "disputeNotAllowed": "A dispute can no longer be raised for this session.",
- "disputeResolved": "This dispute has already been decided.",
+ "disputeResolved": "Your dispute has been decided.",
  "payoutNotPending": "This payout can no longer be changed.",
  "payoutNotReady": "The payout needs approval and completed KYC.",
  "reviewNotAllowed": "You can review only after a paid session.",

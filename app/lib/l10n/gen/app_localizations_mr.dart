@@ -2648,7 +2648,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get askTitle => 'माझ्या कुंडलीबद्दल विचारा';
 
   @override
-  String get askAutomated => 'हे स्वयंचलित मार्गदर्शन आहे; ज्योतिषी नाही. उत्तर तुमच्या कुंडलीच्या गणनेवरून तयार होते.';
+  String get askAutomated => 'हे स्वयंचलित मार्गदर्शन आहे; हा ज्योतिषाचा सल्ला नाही.';
 
   @override
   String get askHint => 'तुमचा प्रश्न एक-दोन वाक्यांत लिहा';
@@ -2751,7 +2751,7 @@ class AppLocalizationsMr extends AppLocalizations {
       'जन्मतारीख, वेळ आणि ठिकाणावरून लग्न, ग्रहस्थिती, नवमांश आणि दशा यांची गणना होते. मजकूर आत्मचिंतन आणि कृतीसाठी मार्गदर्शन म्हणून दिला जातो.';
 
   @override
-  String get web_matching => 'गुण मिलन';
+  String get web_matching => 'गुणमिलन';
 
   @override
   String get web_matchingIntro =>
