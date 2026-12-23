@@ -128,3 +128,14 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B102 | Appointment reminders | Inbox and push at 24 h and 1 h; no SMS or WhatsApp. | M8. |
 | B103 | Booking times in the app | Shown in the device's time zone, 24-hour. | Change if users expect IST. |
 | B104 | Sudden network loss on a call | Counted as on the call until LiveKit removes the participant (not measured). | Measure on the VPS; lower LiveKit's timeout or add client heartbeats. |
+
+## Owner answers, 2026-12-23
+
+- Not decided (current assumptions stay): prices and sales, commission, late and no-show fees (0), TDS/TCS (0), AI assistant (built, off), VPS and domain (calls off).
+- Company: Northbound Private Technologies. Address, GSTIN and grievance officer: to be filled.
+- Launch order: A free features and paid reports, B chat, C calls, each behind its flag.
+- Platforms: web and Android first, iOS later.
+- Before accepting a request the astrologer sees the question and a kundli summary, only with the user's consent for that request, which is recorded.
+- Export the Marathi and Hindi library and the astrology rules to `docs/review/` whenever a milestone changes them.
+- Legal pages and astrologer agreement: templates marked "to be reviewed by a lawyer".
+- Privacy: the owner has a backup of `documents/hba-b2-gahankhat` and asked for the remote branch to be deleted. The session's GitHub access refused the delete (HTTP 403), so the owner deletes it. Other branches stay until the owner decides.
