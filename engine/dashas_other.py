@@ -14,7 +14,7 @@ BASIS = {
     "yogini": "BPHS tradition: Yogini dasha of thirty-six years from the Moon's nakshatra",
     "yogini_antar": "Widely published standard method: sub-periods in proportion, starting with the period's own",
     "char_order": "Jaimini tradition, widely published K. N. Rao method: direction from the ninth sign",
-    "char_years": "Jaimini tradition, widely published K. N. Rao method: count to the sign's lord, less one; no exaltation change",
+    "char_years": "Jaimini tradition, K. N. Rao method: count to the lord, less one, no dignity change",
     "char_antar": "Jaimini tradition, widely published K. N. Rao method: twelve equal parts, own sign last",
 }
 
