@@ -592,6 +592,24 @@ def test_a_client_who_waited_and_moved_on_is_not_charged_without_a_start(pair):
         assert appointments._outcome(s, s.get(c.Appointment, row["id"])) == ("no_show_astrologer", 0)
 
 
+def test_a_late_astrologer_cannot_earn_the_no_show_fee_from_a_client_who_moved_on(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    settings(client, admin, user_no_show_fee_bps=10000)
+    row = book(client, user, astro_id)
+    clock.at = naive(SLOT) - timedelta(minutes=5)
+    step(client, user, row["id"], "join")
+    clock.at = naive(SLOT) + timedelta(minutes=8)
+    with db.session() as s:
+        s.add(c.ConsultSession(id=new_id(), user_id=uid(client, user), astrologer_id=new_id(), rate_paise=RATE,
+                               type="chat", platform="web", state="requested", billing_unit="second",
+                               created_at=clock.at))  # fmt: skip
+        s.commit()
+    clock.at = naive(SLOT) + timedelta(minutes=9, seconds=54)
+    step(client, astro, row["id"], "start", 409)
+    with db.session() as s:
+        assert appointments._outcome(s, s.get(c.Appointment, row["id"])) == ("missed", 0)
+
+
 def test_a_late_client_is_not_the_astrologers_no_show(pair):
     client, user, astro, astro_id, clock, admin = pair
     row = book(client, user, astro_id)
