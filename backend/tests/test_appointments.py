@@ -453,13 +453,11 @@ def test_the_clock_leaves_a_row_cancelled_meanwhile(pair, monkeypatch):
     real = appointments.locked
 
     def cancelled_first(session, appointment_id):
+        monkeypatch.setattr(appointments, "locked", real)
         step(client, user, appointment_id, "cancel")
         return real(session, appointment_id)
 
     monkeypatch.setattr(appointments, "locked", cancelled_first)
-    clock.at = naive(SLOT) - timedelta(minutes=50)
-    monkeypatch.setattr(billing, "clock", lambda: naive(SLOT) - timedelta(days=2))  # the cancellation is early
     with db.session() as s:
-        appointments.run_due(s, clock.at)
-    monkeypatch.setattr(appointments, "locked", real)
+        appointments.run_due(s, naive(SLOT) - timedelta(minutes=50))
     assert get(row["id"]).status == "cancelled" and "appointmentReminder" not in codes(client, user)
