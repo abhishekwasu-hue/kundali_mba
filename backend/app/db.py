@@ -2,7 +2,7 @@
 
 from datetime import UTC, datetime
 
-from sqlalchemy import DateTime, Float, ForeignKey, Index, Integer, String, Text, create_engine
+from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
 from backend.app.config import get_settings
@@ -17,16 +17,29 @@ class Base(DeclarativeBase):
     pass
 
 
+# Columns tagged PERSONAL drive the data export and the account deletion (backend/app/privacy.py).
+PERSONAL = {"personal": True}
+
+
 class User(Base):
     __tablename__ = "users"
     id: Mapped[str] = mapped_column(String(32), primary_key=True)
     email_hash: Mapped[str | None] = mapped_column(String(64), unique=True)
-    email_enc: Mapped[str | None] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    email_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
+    phone_hash: Mapped[str | None] = mapped_column(String(64), unique=True, index=True)
+    phone_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
+    google_sub: Mapped[str | None] = mapped_column(String(64), unique=True, index=True)  # keyed hash of `sub`
+    apple_sub: Mapped[str | None] = mapped_column(String(64), unique=True, index=True)  # keyed hash of `sub`
+    lang: Mapped[str | None] = mapped_column(String(2), info=PERSONAL)
+    horoscope_profile_id: Mapped[str | None] = mapped_column(String(32), info=PERSONAL)
+    age_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    delete_after: Mapped[datetime | None] = mapped_column(DateTime, index=True, info=PERSONAL)
+    token_version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
 
     @property
     def is_guest(self) -> bool:
-        return self.email_hash is None
+        return not (self.email_hash or self.phone_hash or self.google_sub or self.apple_sub)
 
 
 class OtpCode(Base):
@@ -41,8 +54,90 @@ class Profile(Base):
     __tablename__ = "profiles"
     id: Mapped[str] = mapped_column(String(32), primary_key=True)
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
-    data_enc: Mapped[str] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    data_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    relation: Mapped[str] = mapped_column(String(16), default="self", server_default="self", info=PERSONAL)
+    permission_confirmed_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    daily_horoscope: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+
+
+class ProfileHistory(Base):
+    """Earlier birth details of a profile. Rows are only added, and go when the profile or the account goes."""
+
+    __tablename__ = "profile_history"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    profile_id: Mapped[str] = mapped_column(ForeignKey("profiles.id", ondelete="CASCADE"), index=True)
+    user_id: Mapped[str] = mapped_column(String(32), index=True)
+    birth_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    changed_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+
+
+class UserRole(Base):
+    __tablename__ = "user_roles"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    role: Mapped[str] = mapped_column(String(16), primary_key=True, info=PERSONAL)
+    granted_by: Mapped[str | None] = mapped_column(String(32))
+    granted_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+
+
+class Consent(Base):
+    """No foreign key: the row is kept, under a random key, after the account is gone."""
+
+    __tablename__ = "consents"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    user_id: Mapped[str] = mapped_column(String(32), index=True)
+    purpose: Mapped[str] = mapped_column(String(32), info=PERSONAL)
+    version: Mapped[str] = mapped_column(String(32), info=PERSONAL)
+    given_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+    withdrawn_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+
+
+class Export(Base):
+    __tablename__ = "exports"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    status: Mapped[str] = mapped_column(String(16), default="queued", info=PERSONAL)  # queued|running|ready|failed
+    path: Mapped[str | None] = mapped_column(Text)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+    locked_until: Mapped[datetime | None] = mapped_column(DateTime)
+    expires_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
+
+
+class Device(Base):
+    __tablename__ = "devices"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    token_hash: Mapped[str] = mapped_column(String(64), unique=True, index=True)
+    token_enc: Mapped[str] = mapped_column(Text)
+    platform: Mapped[str] = mapped_column(String(8), info=PERSONAL)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+
+
+class Notification(Base):
+    __tablename__ = "notifications"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    kind: Mapped[str] = mapped_column(String(32), info=PERSONAL)  # category
+    payload_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)  # {"code": ..., "params": ...}
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+    read_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+
+
+class NotificationSettings(Base):
+    __tablename__ = "notification_settings"
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), primary_key=True)
+    categories: Mapped[str] = mapped_column(Text, default="{}", info=PERSONAL)  # JSON {category: bool}
+    quiet_from: Mapped[str | None] = mapped_column(String(5), info=PERSONAL)
+    quiet_to: Mapped[str | None] = mapped_column(String(5), info=PERSONAL)
+    utc_offset_minutes: Mapped[int] = mapped_column(Integer, default=330, info=PERSONAL)
+
+
+class FeatureFlag(Base):
+    __tablename__ = "feature_flags"
+    name: Mapped[str] = mapped_column(String(64), primary_key=True)
+    enabled: Mapped[bool] = mapped_column(Boolean)
+    updated_by: Mapped[str | None] = mapped_column(String(32))
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
 
 class Kundli(Base):
@@ -51,9 +146,9 @@ class Kundli(Base):
     user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
     lang: Mapped[str] = mapped_column(String(2))
     status: Mapped[str] = mapped_column(String(16), default="queued")  # queued | ready | delayed
-    input_enc: Mapped[str] = mapped_column(Text)
-    result_enc: Mapped[str] = mapped_column(Text)
-    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    input_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    result_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
     ready_at: Mapped[datetime | None] = mapped_column(DateTime)
     expires_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
 

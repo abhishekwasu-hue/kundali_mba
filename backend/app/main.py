@@ -8,7 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend import i18n
-from backend.app import worker
+from backend.app import accounts, engagement, worker
 from backend.app.config import get_settings
 from backend.app.routes import router
 from backend.app.security import _derive
@@ -59,6 +59,8 @@ def create_app() -> FastAPI:
         app.add_middleware(CORSMiddleware, allow_origins=origins, allow_methods=["*"], allow_headers=["*"],
                            expose_headers=["Content-Disposition"])  # fmt: skip
     app.include_router(router)
+    app.include_router(accounts.router)
+    app.include_router(engagement.router)
 
     @app.get("/api/health")
     def health():
