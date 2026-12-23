@@ -113,12 +113,19 @@ def _words(text: str) -> list[str]:
     return [w for w in re.split(r"[^\w\u0900-\u097f]+|[।॥]", text) if w]
 
 
+def _doubtful(masked: str) -> bool:
+    """The doubt words as typed (साढ़े keeps its dot) and again without the nukta."""
+    forms = (masked.translate(_DIGITS), _plain(masked))
+    patterns = (_DOUBT, re.compile(_plain(_DOUBT.pattern), _DOUBT.flags))
+    return any(p.search(f) for p in patterns for f in (*forms, unicodedata.normalize("NFC", forms[0])))
+
+
 def shareable(text: str, private: tuple[str, ...]) -> str | None:
     """The typed question, or None when there is any doubt that it holds birth or contact details."""
     masked = mask(text, private)
     plain = _plain(masked)
     words = _words(plain.lower())
-    if (masked != plain_text(text) or HIDDEN in masked or _DOUBT.search(plain) or re.search(r"\d", plain)
+    if (masked != plain_text(text) or HIDDEN in masked or _doubtful(masked) or re.search(r"\d", plain)
             or sum(w in _NUMBER_WORDS for w in words) >= 3):  # fmt: skip
         return None
     hidden = {_sound(w) for name in private for w in _words(name)}
@@ -259,8 +266,9 @@ def ask(profile_id: str, db: DB, me: Me, body: Ask):
     profile = decrypt(owned(db, Profile, profile_id, me).data_enc)
     text = " ".join(body.text.split())
     if in_distress(text):  # before anything else: not counted, not stored, never sent anywhere
-        helpline = get_settings().assistant_helpline.strip() or f"[{i18n.t('toBeFilled', body.lang)}]"
-        message = i18n.t("careMessage", body.lang).replace("{helpline}", helpline)
+        message = i18n.t("careMessage", body.lang)
+        if helpline := get_settings().assistant_helpline.strip():  # without a number, nothing is said of one
+            message += " " + i18n.t("careHelpline", body.lang).replace("{helpline}", helpline)
         return {"question": text, "topic": None, "choices": [], "answer": [message], "source": "care",
                 **_status(db, me)}  # fmt: skip
     _need_storage(db, me)

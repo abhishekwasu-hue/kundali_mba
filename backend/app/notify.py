@@ -11,6 +11,7 @@ from sqlalchemy.orm import Session
 
 from backend import i18n
 from backend.app.config import get_settings
+from backend.app.consult.models import Appointment, ConsultSession
 from backend.app.db import Consent, Device, Notification, NotificationSettings, Outbox, User, now
 from backend.app.flags import enabled
 from backend.app.mail import send_notice
@@ -73,11 +74,28 @@ def body_of(category: str, code: str, params: dict, lang: str, offset_minutes: i
     return f"{message(code, params, lang, offset_minutes)}\n\n{i18n.t(footer, lang)}"
 
 
-def _quietly(send, *args) -> None:
+RETRIES = 3  # more tries for an account message that could not be sent
+RETRY_MINUTES = 5  # times the number of the try
+
+
+def _quietly(send, *args) -> bool:
     try:
         send(*args)
     except Exception as error:  # no address, number or text in logs
         log.warning("notice failed: %s", type(error).__name__)
+        return False
+    return True
+
+
+def _stale(db: Session, code: str, params: dict, current: datetime) -> bool:
+    """A message held back (quiet hours) that no longer says something true."""
+    if code == "consultRequest":
+        session = db.get(ConsultSession, params.get("session_id"))
+        return session is None or session.state != "requested"
+    if code == "appointmentReminder":
+        appointment = db.get(Appointment, params.get("appointment_id"))
+        return (appointment is None or appointment.status != "booked" or appointment.start_at <= current)
+    return False
 
 
 def quiet(settings: NotificationSettings | None, at: datetime) -> bool:
@@ -161,13 +179,13 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
         db.rollback()
         return False
     user_id, channel, category, code = row.user_id, row.channel, row.category, row.code
-    params = decrypt(row.params_enc)
+    params, attempts, params_enc = decrypt(row.params_enc), row.attempts, row.params_enc
     db.delete(row)
     db.commit()
     user = db.get(User, user_id)
     settings = db.get(NotificationSettings, user_id)
     # flags, choices and consent as they are now
-    if user is None or not _wanted(db, user_id, category, settings):
+    if user is None or not _wanted(db, user_id, category, settings) or _stale(db, code, params, current):
         return True
     if channel == "push":
         _push(db, user_id, category, code)
@@ -175,7 +193,12 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
         lang = user.lang or "mr"
         text = body_of(category, code, params, lang, settings.utc_offset_minutes if settings else 330)
         if channel == "email":
-            _quietly(send_notice, decrypt(user.email_enc), i18n.t("appName", lang), text)
+            sent = _quietly(send_notice, decrypt(user.email_enc), i18n.t("appName", lang), text)
         else:
-            _quietly(get_whatsapp().send, decrypt(user.phone_enc), lang, text)
+            sent = _quietly(get_whatsapp().send, decrypt(user.phone_enc), lang, text)
+        if not sent and category == "account" and attempts < RETRIES:
+            db.add(Outbox(user_id=user_id, channel=channel, category=category, code=code, params_enc=params_enc,
+                          attempts=attempts + 1,
+                          send_after=current + timedelta(minutes=RETRY_MINUTES * (attempts + 1))))  # fmt: skip
+            db.commit()
     return True

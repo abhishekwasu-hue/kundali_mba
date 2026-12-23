@@ -21,6 +21,6 @@ inbox, settings, referral, share
 
 Built (M7): `GET /me/referral`, `POST /me/referral/claim`, `GET /share/horoscope/{sign}.png`,
 `GET /share/chart/{profile_id}.png?details=none|name|birth`; email and WhatsApp channels in `notify.py`,
-sent by the worker from table `outbox` (after commit; quiet hours queue all but account messages; offers need the
+sent by the worker (a loop of its own; account messages get three retries) from table `outbox` (after commit; quiet hours queue all but account messages; offers need the
 marketing consent).
 Not built: referral reward, first-consultation offer, coupon screen.

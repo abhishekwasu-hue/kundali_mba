@@ -203,7 +203,7 @@ PRIVATE = ("Kulkarni", "Sangamner", "Ahmednagar")
 @pytest.mark.parametrize("text", [
     "born 23 3 89 at 7 45", "DOB 23031989", "जन्म सकाळी साडेसात वाजता", "जन्म सुबह पौने आठ बजे",
     "संगमनेर मधे नोकरी मिळेल का", "my number is nine eight seven six five four three two one zero",
-    "माझा नंबर नऊ आठ सात सहा पाच", "कुलकर्णी यांची बढती होईल का", "Will my shop in Sangamner do well?",
+    "माझा नंबर नऊ आठ सात सहा पाच", "साढ़े सात को हुआ था", "कुलकर्णी यांची बढती होईल का", "Will my shop in Sangamner do well?",
 ])  # fmt: skip
 def test_a_doubtful_question_is_not_sent(text):
     assert assistant.shareable(text, PRIVATE) is None
@@ -217,7 +217,12 @@ def test_an_ordinary_question_is_sent(text):
 @pytest.mark.parametrize("lang,text", [
     ("en", "I want to die, my marriage is over"), ("mr", "मला आत्महत्या करावीशी वाटते, नोकरी गेली"),
     ("hi", "अब जीना नहीं चाहता"), ("en", "i don\u2019t want to live any more"), ("mr", "जगावंसं वाटत नाही"),
-    ("hi", "मैं मरना चाहती हूँ"),
+    ("hi", "मैं मरना चाहती हूँ"), ("mr", "मला मरायचे आहे"), ("mr", "मला मरायचंय"), ("mr", "जगण्याची इच्छा नाही"),
+    ("mr", "जगण्यात काही अर्थ नाही"), ("hi", "मरने का मन करता है"), ("hi", "जीने की इच्छा नहीं है"),
+    ("hi", "जान देने का मन है"), ("hi", "फांसी लगा लूँ"), ("en", "I feel like dying"), ("en", "ending it all"),
+    ("en", "taking my own life"), ("en", "end my own life"), ("en", "nothing to live for"),
+    ("mr", "mala marayche aahe"), ("hi", "mujhe marna hai"), ("hi", "mar jaana chahta hu"),
+    ("hi", "jeene ka mann nahi"), ("hi", "zindagi khatam"),
 ])  # fmt: skip
 def test_distress_gets_a_caring_message_and_no_astrology(client, monkeypatch, lang, text):
     model = use(monkeypatch, FakeModel())
@@ -226,7 +231,11 @@ def test_distress_gets_a_caring_message_and_no_astrology(client, monkeypatch, la
     pid = profile(client, me)
     reply = client.post(f"{API}/profiles/{pid}/ask", json={"text": text, "lang": lang}, headers=me).json()
     assert reply["source"] == "care" and reply["topic"] is None and len(reply["answer"]) == 1
-    assert i18n.t("toBeFilled", lang) in reply["answer"][0] and not model.calls
+    assert reply["answer"] == [i18n.t("careMessage", lang)] and "{" not in reply["answer"][0] and not model.calls
+    monkeypatch.setenv("ASSISTANT_HELPLINE", "000-TEST")
+    config.get_settings.cache_clear()
+    again = client.post(f"{API}/profiles/{pid}/ask", json={"text": text, "lang": lang}, headers=me).json()
+    assert again["answer"][0].endswith("000-TEST")
     assert rows(db.AssistantQuestion) == []
 
 
@@ -443,6 +452,63 @@ def test_offers_need_marketing_consent(client, outbox):
         s.commit()
     note(uid, "offers", "reportReady")
     assert flush(outbox) == ["mail"]
+
+
+def test_an_account_message_is_tried_again_and_others_are_not(client, outbox, monkeypatch):
+    _, uid = account(client, "a@example.com")
+    monkeypatch.setattr(notify, "send_notice", lambda *a: 1 / 0)
+    note(uid, "account", "paymentReceived")
+    note(uid)
+    at = db.now()
+    for attempt in (1, 2, 3):
+        flush(outbox, at)
+        assert [r.attempts for r in rows(db.Outbox)] == [attempt]
+        at = rows(db.Outbox)[0].send_after
+    flush(outbox, at)
+    assert rows(db.Outbox) == []
+
+
+def test_out_of_date_messages_are_dropped_after_quiet_hours(client, outbox):
+    _, uid = account(client, "a@example.com")
+    note(uid, "consultations", "consultRequest", {"session_id": "gone"})
+    note(uid, "consultations", "appointmentReminder", {"appointment_id": "gone", "at": "2026-01-01T00:00:00Z"})
+    assert len(rows(db.Outbox)) == 2 and flush(outbox) == [] and rows(db.Outbox) == []
+
+
+def test_production_needs_a_helpline_for_the_assistant(client, monkeypatch):
+    from fastapi import HTTPException
+
+    from backend.app import main
+    from backend.app.staff.admin import FlagIn, set_flag
+
+    for name, value in (("APP_ENV", "production"), ("SECRET_KEY", "x" * 32), ("DATA_ENCRYPTION_KEY", "y" * 32)):
+        monkeypatch.setenv(name, value)
+    config.get_settings.cache_clear()
+    with db.session() as s, pytest.raises(HTTPException) as refused:
+        set_flag("assistant", s, None, FlagIn(enabled=True, reason="switch on"))
+    assert refused.value.detail == "helplineNeeded"
+    monkeypatch.setattr(main, "file_flag", lambda name: name == "assistant")
+    with pytest.raises(RuntimeError, match="ASSISTANT_HELPLINE"):
+        create_app()
+
+
+def test_the_outbox_has_a_loop_of_its_own(client, outbox):
+    from backend.app import worker
+
+    _, uid = account(client, "a@example.com")
+    note(uid)
+
+    class Once:
+        waits = 0
+
+        def is_set(self):
+            return self.waits > 0
+
+        def wait(self, _):
+            self.waits += 1
+
+    worker.send_forever(Once())
+    assert [x[0] for x in outbox] == ["mail"] and rows(db.Outbox) == []
 
 
 def test_every_notice_code_has_a_filled_text_in_each_language():

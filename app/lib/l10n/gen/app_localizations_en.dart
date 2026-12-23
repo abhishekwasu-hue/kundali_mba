@@ -2799,9 +2799,16 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signInNeeded => 'Please sign in first.';
 
   @override
-  String careMessage(String helpline) {
-    return 'It sounds as if you are going through something very hard. You are not alone. Talking to someone matters more now than a chart. If you are in immediate danger, contact your local emergency services now, or tell someone you trust and stay with them. Helpline: $helpline';
+  String get careMessage =>
+      'It sounds as if you are going through something very hard. You are not alone. Talking to someone matters more now than a chart. If you are in immediate danger, contact your local emergency services now, or tell someone you trust and stay with them.';
+
+  @override
+  String careHelpline(String helpline) {
+    return 'Helpline: $helpline';
   }
+
+  @override
+  String get helplineNeeded => 'Set the helpline number (ASSISTANT_HELPLINE) first.';
 
   @override
   String get publicListing => 'Show me on the public website';

@@ -48,16 +48,20 @@ def create_app() -> FastAPI:
     if settings.production:  # fail at start, not at the first request
         _derive("data", settings.data_encryption_key)
         _derive("hash", settings.secret_key)
+        if file_flag("assistant") and not settings.assistant_helpline.strip():
+            raise RuntimeError("ASSISTANT_HELPLINE is needed while assistant is on")
         if file_flag("public_site") and not settings.public_base_url:
             raise RuntimeError("PUBLIC_BASE_URL is needed while public_site is on")
 
     @asynccontextmanager
     async def lifespan(app: FastAPI):
         stop = threading.Event()
-        thread = None
-        if settings.run_worker_in_api:
-            thread = threading.Thread(target=worker.run_forever, args=(stop,), daemon=True)
-            thread.start()
+        threads = []
+        if settings.run_worker_in_api:  # the outbox has its own loop
+            threads = [threading.Thread(target=job, args=(stop,), daemon=True)
+                       for job in (worker.run_forever, worker.send_forever)]  # fmt: skip
+            for thread in threads:
+                thread.start()
         clock = None
         if settings.consult_tick_seconds > 0:
             clock = asyncio.create_task(ticker.run(settings.consult_tick_seconds))
@@ -65,7 +69,7 @@ def create_app() -> FastAPI:
         if clock:
             clock.cancel()
         stop.set()
-        if thread:
+        for thread in threads:
             thread.join(timeout=5)
 
     app = FastAPI(
