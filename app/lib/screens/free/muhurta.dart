@@ -81,8 +81,8 @@ class _MuhurtaState extends ConsumerState<MuhurtaScreen> with Busy {
     if (await run(() => ref.read(apiProvider).remove('/muhurta/$id'))) await _load();
   }
 
-  /// Fills the form from a saved search and runs it again, so that the text comes in the current language.
-  void _reuse(Map<String, dynamic> s) {
+  /// Fills the form from a saved search and runs it again: the saved copy has no text in the current language.
+  Future<void> _reuse(Map<String, dynamic> s) async {
     final place = s['place'] as Map<String, dynamic>;
     setState(() {
       _kind = '${s['kind']}';
@@ -94,7 +94,10 @@ class _MuhurtaState extends ConsumerState<MuhurtaScreen> with Busy {
         ..clear()
         ..addAll((s['profile_ids'] as List).cast<String>());
     });
-    _search();
+    await _search();
+    // the new run is saved as a new search: drop the old copy
+    if (!mounted || _result?['id'] == null) return;
+    if (await run(() => ref.read(apiProvider).remove('/muhurta/${s['id']}'))) await _load();
   }
 
   Future<void> _pick(bool from) async {
