@@ -605,5 +605,111 @@
  "reportQuestions": "प्रश्नोत्तर अहवाल",
  "reportQuestionsAbout": "तुमच्या पाच प्रश्नांपर्यंत कुंडलीनुसार उत्तरे.",
  "planMonthly": "मासिक सदस्यता",
- "planYearly": "वार्षिक सदस्यता"
+ "planYearly": "वार्षिक सदस्यता",
+ "paidReports": "सशुल्क अहवाल",
+ "myReports": "माझे अहवाल",
+ "orderReport": "हा अहवाल मागवा",
+ "taxAtCheckout": "कर पुढील पायरीवर दिसेल",
+ "chooseProfile": "कोणाचा अहवाल?",
+ "noProfileForReport": "अहवालासाठी आधी जन्म तपशीलांचे प्रोफाइल जतन करा.",
+ "questionShort": "प्रत्येक प्रश्न किमान ३ अक्षरांचा असावा.",
+ "couponOptional": "कूपन कोड (ऐच्छिक)",
+ "seePrice": "किंमत पाहा",
+ "priceSummary": "किंमत तपशील",
+ "price": "किंमत",
+ "discount": "सवलत",
+ "taxIncluded": "कर {percent}% (किंमतीत समाविष्ट)",
+ "@taxIncluded": {
+  "placeholders": {
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "taxAdded": "कर {percent}%",
+ "@taxAdded": {
+  "placeholders": {
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "refundTerms": "परताव्याच्या अटी",
+ "paymentsNotYet": "पेमेंट अजून सुरू झालेले नाही. तुमच्याकडून कोणतीही रक्कम घेतलेली नाही.",
+ "payAmount": "{amount} भरा",
+ "@payAmount": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "payFromWallet": "वॉलेटमधून भरा (शिल्लक {balance})",
+ "@payFromWallet": {
+  "placeholders": {
+   "balance": {
+    "type": "String"
+   }
+  }
+ },
+ "ageTitle": "वयाची खात्री",
+ "ageAsk": "खरेदी करण्यासाठी तुमचे वय १८ वर्षे किंवा अधिक असणे आवश्यक आहे.",
+ "ageYes": "माझे वय १८ किंवा अधिक आहे",
+ "noReports": "अजून एकही अहवाल मागवलेला नाही.",
+ "refresh": "ताजे करा",
+ "orderAwaitingPayment": "पेमेंटची प्रतीक्षा",
+ "orderPreparing": "तयार होत आहे",
+ "orderReady": "तयार",
+ "orderFailed": "तयार करता आला नाही",
+ "orderRefunded": "परतावा दिला",
+ "wallet": "वॉलेट",
+ "walletBalanceTitle": "शिल्लक",
+ "addMoney": "रक्कम जमा करा",
+ "creditPromo": "भेट रक्कम",
+ "creditPlay": "Google Play मधून जमा",
+ "creditAdded": "जमा केलेली रक्कम",
+ "invoices": "पावत्या",
+ "invoice": "कर पावती",
+ "noInvoices": "अजून एकही पावती नाही.",
+ "invoiceNumber": "पावती क्रमांक",
+ "date": "तारीख",
+ "seller": "विक्रेता",
+ "buyer": "ग्राहक",
+ "taxableValue": "करपात्र रक्कम",
+ "creditNote": "परतावा पावती",
+ "refunded": "परत केलेली रक्कम",
+ "plans": "सदस्यता योजना",
+ "everyDays": "दर {days} दिवसांनी",
+ "@everyDays": {
+  "placeholders": {
+   "days": {
+    "type": "String"
+   }
+  }
+ },
+ "choosePlan": "ही योजना निवडा",
+ "mySubscription": "माझी सदस्यता",
+ "noSubscription": "तुमची सध्या कोणतीही सदस्यता नाही.",
+ "subActive": "सुरू आहे",
+ "subCancelled": "रद्द झाली",
+ "subEnded": "संपली आहे",
+ "subHalted": "पेमेंट न झाल्याने थांबली आहे",
+ "renewsOn": "पुढील नूतनीकरण: {date}",
+ "@renewsOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "endsOn": "{date} रोजी संपेल",
+ "@endsOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "cancelSubscription": "सदस्यता रद्द करा",
+ "cancelSubscriptionAsk": "नूतनीकरण थांबेल. भरलेल्या कालावधीपर्यंत सदस्यता सुरू राहील."
 }

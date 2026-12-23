@@ -2669,6 +2669,594 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Place (city, taluka or village)'**
   String get placeLabel;
+
+  /// No description provided for @ageNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please confirm that you are 18 or older to buy.'**
+  String get ageNeeded;
+
+  /// No description provided for @priceUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not on sale right now.'**
+  String get priceUnavailable;
+
+  /// No description provided for @paymentsUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are not available right now. Please try again later.'**
+  String get paymentsUnavailable;
+
+  /// No description provided for @paymentPathBlocked.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be bought on this device.'**
+  String get paymentPathBlocked;
+
+  /// No description provided for @quoteExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'The price needs to be checked again. Please try once more.'**
+  String get quoteExpired;
+
+  /// No description provided for @badCoupon.
+  ///
+  /// In en, this message translates to:
+  /// **'This coupon code does not apply.'**
+  String get badCoupon;
+
+  /// No description provided for @badAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'This amount is not allowed.'**
+  String get badAmount;
+
+  /// No description provided for @badSignature.
+  ///
+  /// In en, this message translates to:
+  /// **'The request could not be verified.'**
+  String get badSignature;
+
+  /// No description provided for @tryAgain.
+  ///
+  /// In en, this message translates to:
+  /// **'Please try again in a little while.'**
+  String get tryAgain;
+
+  /// No description provided for @idempotencyKeyNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'The request is incomplete. Please update the app.'**
+  String get idempotencyKeyNeeded;
+
+  /// No description provided for @idempotencyKeyReused.
+  ///
+  /// In en, this message translates to:
+  /// **'This request was already sent with different details.'**
+  String get idempotencyKeyReused;
+
+  /// No description provided for @purchaseNotVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'The purchase could not be verified.'**
+  String get purchaseNotVerified;
+
+  /// No description provided for @alreadyProcessed.
+  ///
+  /// In en, this message translates to:
+  /// **'This transaction was already recorded.'**
+  String get alreadyProcessed;
+
+  /// No description provided for @refundTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The refund is more than what can be returned.'**
+  String get refundTooLarge;
+
+  /// No description provided for @storeRefundOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'This purchase can only be refunded through the app store.'**
+  String get storeRefundOnly;
+
+  /// No description provided for @refundPending.
+  ///
+  /// In en, this message translates to:
+  /// **'A refund is still being processed.'**
+  String get refundPending;
+
+  /// No description provided for @adjustmentTooLarge.
+  ///
+  /// In en, this message translates to:
+  /// **'The amount is over the limit.'**
+  String get adjustmentTooLarge;
+
+  /// No description provided for @walletBalanceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'There is not enough wallet credit for this purchase.'**
+  String get walletBalanceLow;
+
+  /// No description provided for @walletBalance.
+  ///
+  /// In en, this message translates to:
+  /// **'Use your wallet credit or ask for a refund before deleting the account.'**
+  String get walletBalance;
+
+  /// No description provided for @activeSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a running subscription.'**
+  String get activeSubscription;
+
+  /// No description provided for @planUnavailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan is not available right now.'**
+  String get planUnavailable;
+
+  /// No description provided for @cancelInStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this subscription in the app store.'**
+  String get cancelInStore;
+
+  /// No description provided for @reportNotReady.
+  ///
+  /// In en, this message translates to:
+  /// **'The report is not ready yet.'**
+  String get reportNotReady;
+
+  /// No description provided for @questionNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Write at least one question for this report.'**
+  String get questionNeeded;
+
+  /// No description provided for @paymentReceived.
+  ///
+  /// In en, this message translates to:
+  /// **'We have received your payment.'**
+  String get paymentReceived;
+
+  /// No description provided for @refundDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Your refund has been sent.'**
+  String get refundDone;
+
+  /// No description provided for @reportReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Your report is ready.'**
+  String get reportReady;
+
+  /// No description provided for @walletRecharge.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet recharge'**
+  String get walletRecharge;
+
+  /// No description provided for @refundTermsDigital.
+  ///
+  /// In en, this message translates to:
+  /// **'A full refund is given if the report cannot be prepared.'**
+  String get refundTermsDigital;
+
+  /// No description provided for @refundTermsSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'You can cancel at any time; it stays on until the end of the paid period.'**
+  String get refundTermsSubscription;
+
+  /// No description provided for @refundTermsWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Unused credit can be refunded.'**
+  String get refundTermsWallet;
+
+  /// No description provided for @reportCareer.
+  ///
+  /// In en, this message translates to:
+  /// **'Career report'**
+  String get reportCareer;
+
+  /// No description provided for @reportCareerAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed guidance on work, money and learning.'**
+  String get reportCareerAbout;
+
+  /// No description provided for @reportFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family report'**
+  String get reportFamily;
+
+  /// No description provided for @reportFamilyAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Guidance on family, mind and daily routine.'**
+  String get reportFamilyAbout;
+
+  /// No description provided for @reportYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year ahead report'**
+  String get reportYear;
+
+  /// No description provided for @reportYearAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Current transits and a plan for the next twelve months.'**
+  String get reportYearAbout;
+
+  /// No description provided for @reportQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions report'**
+  String get reportQuestions;
+
+  /// No description provided for @reportQuestionsAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'Answers to up to five of your questions from your chart.'**
+  String get reportQuestionsAbout;
+
+  /// No description provided for @planMonthly.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly plan'**
+  String get planMonthly;
+
+  /// No description provided for @planYearly.
+  ///
+  /// In en, this message translates to:
+  /// **'Yearly plan'**
+  String get planYearly;
+
+  /// No description provided for @paidReports.
+  ///
+  /// In en, this message translates to:
+  /// **'Detailed reports'**
+  String get paidReports;
+
+  /// No description provided for @myReports.
+  ///
+  /// In en, this message translates to:
+  /// **'My reports'**
+  String get myReports;
+
+  /// No description provided for @orderReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Order this report'**
+  String get orderReport;
+
+  /// No description provided for @taxAtCheckout.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax is shown at the next step'**
+  String get taxAtCheckout;
+
+  /// No description provided for @chooseProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Whose report?'**
+  String get chooseProfile;
+
+  /// No description provided for @noProfileForReport.
+  ///
+  /// In en, this message translates to:
+  /// **'First save a profile with birth details for the report.'**
+  String get noProfileForReport;
+
+  /// No description provided for @questionShort.
+  ///
+  /// In en, this message translates to:
+  /// **'Each question needs at least 3 characters.'**
+  String get questionShort;
+
+  /// No description provided for @couponOptional.
+  ///
+  /// In en, this message translates to:
+  /// **'Coupon code (optional)'**
+  String get couponOptional;
+
+  /// No description provided for @seePrice.
+  ///
+  /// In en, this message translates to:
+  /// **'See the price'**
+  String get seePrice;
+
+  /// No description provided for @priceSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Price details'**
+  String get priceSummary;
+
+  /// No description provided for @price.
+  ///
+  /// In en, this message translates to:
+  /// **'Price'**
+  String get price;
+
+  /// No description provided for @discount.
+  ///
+  /// In en, this message translates to:
+  /// **'Discount'**
+  String get discount;
+
+  /// No description provided for @taxIncluded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax {percent}% (included)'**
+  String taxIncluded(String percent);
+
+  /// No description provided for @taxAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax {percent}%'**
+  String taxAdded(String percent);
+
+  /// No description provided for @refundTerms.
+  ///
+  /// In en, this message translates to:
+  /// **'Refund terms'**
+  String get refundTerms;
+
+  /// No description provided for @paymentsNotYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Payments are not available yet. You have not been charged.'**
+  String get paymentsNotYet;
+
+  /// No description provided for @payAmount.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay {amount}'**
+  String payAmount(String amount);
+
+  /// No description provided for @payFromWallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Pay from wallet (balance {balance})'**
+  String payFromWallet(String balance);
+
+  /// No description provided for @ageTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirm your age'**
+  String get ageTitle;
+
+  /// No description provided for @ageAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'You must be 18 or older to buy.'**
+  String get ageAsk;
+
+  /// No description provided for @ageYes.
+  ///
+  /// In en, this message translates to:
+  /// **'I am 18 or older'**
+  String get ageYes;
+
+  /// No description provided for @noReports.
+  ///
+  /// In en, this message translates to:
+  /// **'No reports ordered yet.'**
+  String get noReports;
+
+  /// No description provided for @refresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Refresh'**
+  String get refresh;
+
+  /// No description provided for @orderAwaitingPayment.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for payment'**
+  String get orderAwaitingPayment;
+
+  /// No description provided for @orderPreparing.
+  ///
+  /// In en, this message translates to:
+  /// **'Being prepared'**
+  String get orderPreparing;
+
+  /// No description provided for @orderReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready'**
+  String get orderReady;
+
+  /// No description provided for @orderFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not be prepared'**
+  String get orderFailed;
+
+  /// No description provided for @orderRefunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get orderRefunded;
+
+  /// No description provided for @wallet.
+  ///
+  /// In en, this message translates to:
+  /// **'Wallet'**
+  String get wallet;
+
+  /// No description provided for @walletBalanceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Balance'**
+  String get walletBalanceTitle;
+
+  /// No description provided for @addMoney.
+  ///
+  /// In en, this message translates to:
+  /// **'Add money'**
+  String get addMoney;
+
+  /// No description provided for @creditPromo.
+  ///
+  /// In en, this message translates to:
+  /// **'Gift credit'**
+  String get creditPromo;
+
+  /// No description provided for @creditPlay.
+  ///
+  /// In en, this message translates to:
+  /// **'Added through Google Play'**
+  String get creditPlay;
+
+  /// No description provided for @creditAdded.
+  ///
+  /// In en, this message translates to:
+  /// **'Added credit'**
+  String get creditAdded;
+
+  /// No description provided for @invoices.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoices'**
+  String get invoices;
+
+  /// No description provided for @invoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Tax invoice'**
+  String get invoice;
+
+  /// No description provided for @noInvoices.
+  ///
+  /// In en, this message translates to:
+  /// **'No invoices yet.'**
+  String get noInvoices;
+
+  /// No description provided for @invoiceNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Invoice number'**
+  String get invoiceNumber;
+
+  /// No description provided for @date.
+  ///
+  /// In en, this message translates to:
+  /// **'Date'**
+  String get date;
+
+  /// No description provided for @seller.
+  ///
+  /// In en, this message translates to:
+  /// **'Seller'**
+  String get seller;
+
+  /// No description provided for @buyer.
+  ///
+  /// In en, this message translates to:
+  /// **'Buyer'**
+  String get buyer;
+
+  /// No description provided for @taxableValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Taxable value'**
+  String get taxableValue;
+
+  /// No description provided for @creditNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit note'**
+  String get creditNote;
+
+  /// No description provided for @refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get refunded;
+
+  /// No description provided for @plans.
+  ///
+  /// In en, this message translates to:
+  /// **'Plans'**
+  String get plans;
+
+  /// No description provided for @everyDays.
+  ///
+  /// In en, this message translates to:
+  /// **'every {days} days'**
+  String everyDays(String days);
+
+  /// No description provided for @choosePlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose this plan'**
+  String get choosePlan;
+
+  /// No description provided for @mySubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'My subscription'**
+  String get mySubscription;
+
+  /// No description provided for @noSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'You have no subscription.'**
+  String get noSubscription;
+
+  /// No description provided for @subActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get subActive;
+
+  /// No description provided for @subCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get subCancelled;
+
+  /// No description provided for @subEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended'**
+  String get subEnded;
+
+  /// No description provided for @subHalted.
+  ///
+  /// In en, this message translates to:
+  /// **'Paused because a payment failed'**
+  String get subHalted;
+
+  /// No description provided for @renewsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Renews on {date}'**
+  String renewsOn(String date);
+
+  /// No description provided for @endsOn.
+  ///
+  /// In en, this message translates to:
+  /// **'Ends on {date}'**
+  String endsOn(String date);
+
+  /// No description provided for @cancelSubscription.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel subscription'**
+  String get cancelSubscription;
+
+  /// No description provided for @cancelSubscriptionAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Renewal will stop. The plan stays on until the end of the paid period.'**
+  String get cancelSubscriptionAsk;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

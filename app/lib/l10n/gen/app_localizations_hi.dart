@@ -1340,4 +1340,312 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get placeLabel => 'स्थान (शहर, तहसील या गाँव)';
+
+  @override
+  String get ageNeeded => 'खरीदने के लिए पुष्टि करें कि आपकी उम्र १८ वर्ष या उससे अधिक है।';
+
+  @override
+  String get priceUnavailable => 'यह अभी बिक्री के लिए उपलब्ध नहीं है।';
+
+  @override
+  String get paymentsUnavailable => 'भुगतान अभी उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get paymentPathBlocked => 'इस डिवाइस पर यह खरीद नहीं हो सकती।';
+
+  @override
+  String get quoteExpired => 'कीमत दोबारा देखनी होगी। कृपया फिर कोशिश करें।';
+
+  @override
+  String get badCoupon => 'यह कूपन कोड लागू नहीं होता।';
+
+  @override
+  String get badAmount => 'यह राशि मान्य नहीं है।';
+
+  @override
+  String get badSignature => 'अनुरोध की पुष्टि नहीं हो सकी।';
+
+  @override
+  String get tryAgain => 'थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get idempotencyKeyNeeded => 'अनुरोध अधूरा है। कृपया ऐप अपडेट करें।';
+
+  @override
+  String get idempotencyKeyReused => 'यह अनुरोध पहले अलग विवरण के साथ भेजा गया था।';
+
+  @override
+  String get purchaseNotVerified => 'खरीद की पुष्टि नहीं हुई।';
+
+  @override
+  String get alreadyProcessed => 'यह लेन-देन पहले ही दर्ज हो चुका है।';
+
+  @override
+  String get refundTooLarge => 'रिफ़ंड की राशि बची हुई राशि से अधिक है।';
+
+  @override
+  String get storeRefundOnly => 'इस खरीद का रिफ़ंड ऐप स्टोर से ही मिलता है।';
+
+  @override
+  String get refundPending => 'एक रिफ़ंड अभी प्रक्रिया में है।';
+
+  @override
+  String get adjustmentTooLarge => 'यह राशि तय सीमा से बाहर है।';
+
+  @override
+  String get walletBalanceLow => 'वॉलेट में इस खरीद के लिए पर्याप्त राशि नहीं है।';
+
+  @override
+  String get walletBalance => 'खाता हटाने से पहले वॉलेट की राशि इस्तेमाल करें या रिफ़ंड माँगें।';
+
+  @override
+  String get activeSubscription => 'आपकी सदस्यता पहले से चालू है।';
+
+  @override
+  String get planUnavailable => 'यह प्लान अभी उपलब्ध नहीं है।';
+
+  @override
+  String get cancelInStore => 'यह सदस्यता ऐप स्टोर से रद्द करें।';
+
+  @override
+  String get reportNotReady => 'रिपोर्ट अभी तैयार हो रही है।';
+
+  @override
+  String get questionNeeded => 'इस रिपोर्ट के लिए कम से कम एक प्रश्न लिखें।';
+
+  @override
+  String get paymentReceived => 'आपका भुगतान मिल गया।';
+
+  @override
+  String get refundDone => 'आपका रिफ़ंड भेज दिया गया है।';
+
+  @override
+  String get reportReady => 'आपकी रिपोर्ट तैयार है।';
+
+  @override
+  String get walletRecharge => 'वॉलेट रिचार्ज';
+
+  @override
+  String get refundTermsDigital => 'रिपोर्ट तैयार न होने पर पूरा रिफ़ंड मिलता है।';
+
+  @override
+  String get refundTermsSubscription => 'सदस्यता कभी भी रद्द की जा सकती है; भुगतान की गई अवधि तक वह चालू रहती है।';
+
+  @override
+  String get refundTermsWallet => 'बची हुई राशि का रिफ़ंड माँगा जा सकता है।';
+
+  @override
+  String get reportCareer => 'करियर रिपोर्ट';
+
+  @override
+  String get reportCareerAbout => 'काम, धन और सीखने पर विस्तार से मार्गदर्शन।';
+
+  @override
+  String get reportFamily => 'परिवार रिपोर्ट';
+
+  @override
+  String get reportFamilyAbout => 'परिवार, मन और दिनचर्या पर मार्गदर्शन।';
+
+  @override
+  String get reportYear => 'आने वाला साल रिपोर्ट';
+
+  @override
+  String get reportYearAbout => 'वर्तमान गोचर और अगले बारह महीनों की योजना।';
+
+  @override
+  String get reportQuestions => 'प्रश्नोत्तर रिपोर्ट';
+
+  @override
+  String get reportQuestionsAbout => 'आपके पाँच प्रश्नों तक के कुंडली के अनुसार उत्तर।';
+
+  @override
+  String get planMonthly => 'मासिक सदस्यता';
+
+  @override
+  String get planYearly => 'वार्षिक सदस्यता';
+
+  @override
+  String get paidReports => 'सशुल्क रिपोर्ट';
+
+  @override
+  String get myReports => 'मेरी रिपोर्ट';
+
+  @override
+  String get orderReport => 'यह रिपोर्ट मँगाएँ';
+
+  @override
+  String get taxAtCheckout => 'कर अगले चरण में दिखेगा';
+
+  @override
+  String get chooseProfile => 'किसकी रिपोर्ट?';
+
+  @override
+  String get noProfileForReport => 'रिपोर्ट के लिए पहले जन्म विवरण वाली प्रोफ़ाइल सहेजें।';
+
+  @override
+  String get questionShort => 'हर प्रश्न कम से कम ३ अक्षरों का होना चाहिए।';
+
+  @override
+  String get couponOptional => 'कूपन कोड (वैकल्पिक)';
+
+  @override
+  String get seePrice => 'कीमत देखें';
+
+  @override
+  String get priceSummary => 'कीमत का विवरण';
+
+  @override
+  String get price => 'कीमत';
+
+  @override
+  String get discount => 'छूट';
+
+  @override
+  String taxIncluded(String percent) {
+    return 'कर $percent% (कीमत में शामिल)';
+  }
+
+  @override
+  String taxAdded(String percent) {
+    return 'कर $percent%';
+  }
+
+  @override
+  String get refundTerms => 'रिफ़ंड की शर्तें';
+
+  @override
+  String get paymentsNotYet => 'भुगतान अभी शुरू नहीं हुआ है। आपसे कोई राशि नहीं ली गई है।';
+
+  @override
+  String payAmount(String amount) {
+    return '$amount का भुगतान करें';
+  }
+
+  @override
+  String payFromWallet(String balance) {
+    return 'वॉलेट से भुगतान करें (शेष $balance)';
+  }
+
+  @override
+  String get ageTitle => 'उम्र की पुष्टि';
+
+  @override
+  String get ageAsk => 'खरीदने के लिए आपकी उम्र १८ वर्ष या अधिक होनी चाहिए।';
+
+  @override
+  String get ageYes => 'मेरी उम्र १८ या अधिक है';
+
+  @override
+  String get noReports => 'अभी कोई रिपोर्ट नहीं मँगाई है।';
+
+  @override
+  String get refresh => 'ताज़ा करें';
+
+  @override
+  String get orderAwaitingPayment => 'भुगतान की प्रतीक्षा';
+
+  @override
+  String get orderPreparing => 'तैयार हो रही है';
+
+  @override
+  String get orderReady => 'तैयार';
+
+  @override
+  String get orderFailed => 'तैयार नहीं हो सकी';
+
+  @override
+  String get orderRefunded => 'रिफ़ंड दिया गया';
+
+  @override
+  String get wallet => 'वॉलेट';
+
+  @override
+  String get walletBalanceTitle => 'शेष राशि';
+
+  @override
+  String get addMoney => 'राशि जोड़ें';
+
+  @override
+  String get creditPromo => 'उपहार राशि';
+
+  @override
+  String get creditPlay => 'Google Play से जमा';
+
+  @override
+  String get creditAdded => 'जमा की गई राशि';
+
+  @override
+  String get invoices => 'चालान';
+
+  @override
+  String get invoice => 'कर चालान';
+
+  @override
+  String get noInvoices => 'अभी कोई चालान नहीं है।';
+
+  @override
+  String get invoiceNumber => 'चालान संख्या';
+
+  @override
+  String get date => 'तारीख';
+
+  @override
+  String get seller => 'विक्रेता';
+
+  @override
+  String get buyer => 'ग्राहक';
+
+  @override
+  String get taxableValue => 'कर योग्य राशि';
+
+  @override
+  String get creditNote => 'क्रेडिट नोट';
+
+  @override
+  String get refunded => 'लौटाई गई राशि';
+
+  @override
+  String get plans => 'सदस्यता प्लान';
+
+  @override
+  String everyDays(String days) {
+    return 'हर $days दिन';
+  }
+
+  @override
+  String get choosePlan => 'यह प्लान चुनें';
+
+  @override
+  String get mySubscription => 'मेरी सदस्यता';
+
+  @override
+  String get noSubscription => 'अभी आपकी कोई सदस्यता नहीं है।';
+
+  @override
+  String get subActive => 'चालू है';
+
+  @override
+  String get subCancelled => 'रद्द हो गई';
+
+  @override
+  String get subEnded => 'समाप्त हो गई';
+
+  @override
+  String get subHalted => 'भुगतान न होने से रुकी है';
+
+  @override
+  String renewsOn(String date) {
+    return 'अगला नवीनीकरण: $date';
+  }
+
+  @override
+  String endsOn(String date) {
+    return '$date को समाप्त होगी';
+  }
+
+  @override
+  String get cancelSubscription => 'सदस्यता रद्द करें';
+
+  @override
+  String get cancelSubscriptionAsk => 'नवीनीकरण रुक जाएगा। भुगतान की गई अवधि तक सदस्यता चालू रहेगी।';
 }

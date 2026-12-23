@@ -605,5 +605,111 @@
  "reportQuestions": "प्रश्नोत्तर रिपोर्ट",
  "reportQuestionsAbout": "आपके पाँच प्रश्नों तक के कुंडली के अनुसार उत्तर।",
  "planMonthly": "मासिक सदस्यता",
- "planYearly": "वार्षिक सदस्यता"
+ "planYearly": "वार्षिक सदस्यता",
+ "paidReports": "सशुल्क रिपोर्ट",
+ "myReports": "मेरी रिपोर्ट",
+ "orderReport": "यह रिपोर्ट मँगाएँ",
+ "taxAtCheckout": "कर अगले चरण में दिखेगा",
+ "chooseProfile": "किसकी रिपोर्ट?",
+ "noProfileForReport": "रिपोर्ट के लिए पहले जन्म विवरण वाली प्रोफ़ाइल सहेजें।",
+ "questionShort": "हर प्रश्न कम से कम ३ अक्षरों का होना चाहिए।",
+ "couponOptional": "कूपन कोड (वैकल्पिक)",
+ "seePrice": "कीमत देखें",
+ "priceSummary": "कीमत का विवरण",
+ "price": "कीमत",
+ "discount": "छूट",
+ "taxIncluded": "कर {percent}% (कीमत में शामिल)",
+ "@taxIncluded": {
+  "placeholders": {
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "taxAdded": "कर {percent}%",
+ "@taxAdded": {
+  "placeholders": {
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "refundTerms": "रिफ़ंड की शर्तें",
+ "paymentsNotYet": "भुगतान अभी शुरू नहीं हुआ है। आपसे कोई राशि नहीं ली गई है।",
+ "payAmount": "{amount} का भुगतान करें",
+ "@payAmount": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "payFromWallet": "वॉलेट से भुगतान करें (शेष {balance})",
+ "@payFromWallet": {
+  "placeholders": {
+   "balance": {
+    "type": "String"
+   }
+  }
+ },
+ "ageTitle": "उम्र की पुष्टि",
+ "ageAsk": "खरीदने के लिए आपकी उम्र १८ वर्ष या अधिक होनी चाहिए।",
+ "ageYes": "मेरी उम्र १८ या अधिक है",
+ "noReports": "अभी कोई रिपोर्ट नहीं मँगाई है।",
+ "refresh": "ताज़ा करें",
+ "orderAwaitingPayment": "भुगतान की प्रतीक्षा",
+ "orderPreparing": "तैयार हो रही है",
+ "orderReady": "तैयार",
+ "orderFailed": "तैयार नहीं हो सकी",
+ "orderRefunded": "रिफ़ंड दिया गया",
+ "wallet": "वॉलेट",
+ "walletBalanceTitle": "शेष राशि",
+ "addMoney": "राशि जोड़ें",
+ "creditPromo": "उपहार राशि",
+ "creditPlay": "Google Play से जमा",
+ "creditAdded": "जमा की गई राशि",
+ "invoices": "चालान",
+ "invoice": "कर चालान",
+ "noInvoices": "अभी कोई चालान नहीं है।",
+ "invoiceNumber": "चालान संख्या",
+ "date": "तारीख",
+ "seller": "विक्रेता",
+ "buyer": "ग्राहक",
+ "taxableValue": "कर योग्य राशि",
+ "creditNote": "क्रेडिट नोट",
+ "refunded": "लौटाई गई राशि",
+ "plans": "सदस्यता प्लान",
+ "everyDays": "हर {days} दिन",
+ "@everyDays": {
+  "placeholders": {
+   "days": {
+    "type": "String"
+   }
+  }
+ },
+ "choosePlan": "यह प्लान चुनें",
+ "mySubscription": "मेरी सदस्यता",
+ "noSubscription": "अभी आपकी कोई सदस्यता नहीं है।",
+ "subActive": "चालू है",
+ "subCancelled": "रद्द हो गई",
+ "subEnded": "समाप्त हो गई",
+ "subHalted": "भुगतान न होने से रुकी है",
+ "renewsOn": "अगला नवीनीकरण: {date}",
+ "@renewsOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "endsOn": "{date} को समाप्त होगी",
+ "@endsOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "cancelSubscription": "सदस्यता रद्द करें",
+ "cancelSubscriptionAsk": "नवीनीकरण रुक जाएगा। भुगतान की गई अवधि तक सदस्यता चालू रहेगी।"
 }
