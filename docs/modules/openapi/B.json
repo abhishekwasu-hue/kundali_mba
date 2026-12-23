@@ -1110,6 +1110,21 @@
       }
      },
      {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
       "in": "header",
       "name": "authorization",
       "required": false,

@@ -171,7 +171,7 @@ festivals:
     purnima: "पौर्णिमा"
     amavasya: "अमावास्या"
 varshaphal:
-  title: "वर्षफल {year}"
+  title: "वर्षफळ {year}"
   head: {overview: "वर्षाचा आढावा", muntha: "मुंथा", lord: "वर्षेश", mudda: "वर्षातील कालखंड", note: "टीप"}
   muntha_line: "मुंथा {sign} राशीत, वर्षकुंडलीच्या {house}ात आहे."
   lord_line: "वर्षेश {planet} आहे."

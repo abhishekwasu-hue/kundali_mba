@@ -38,9 +38,11 @@ def test_every_text_endpoint_answers(client, monkeypatch, lang):  # noqa: F811
         "b": {"name": "Ravi", "birth": OTHER, "permission_confirmed": True},
     }))
     assert match
-    check(client.post(f"{API}/muhurta?lang={lang}", headers=headers, json={
+    found = check(client.post(f"{API}/muhurta?lang={lang}", headers=headers, json={
         "kind": "vehicle", "from": "2026-03-01", "to": "2026-03-31", "place": {"latitude": 18.52, "longitude": 73.86},
     }))
+    saved = check(client.get(f"{API}/muhurta/{found['id']}?lang={lang}", headers=headers))
+    assert saved["text"] == found["text"]
     for path in ("varshaphal?year=2026&", "alerts?", "dasha?system=yogini&", "dasha?system=char&"):
         check(client.get(f"{API}/profiles/{mine}/{path}lang={lang}", headers=headers))
     assert check(client.get(f"{API}/learn?lang={lang}"))["items"]

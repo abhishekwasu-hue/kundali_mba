@@ -10,6 +10,8 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import 'free/entry.dart';
+import 'free/panchang.dart';
 import 'place_field.dart';
 
 const _defaultPlace = {'name': 'Pune', 'latitude': 18.5204, 'longitude': 73.8567};
@@ -100,10 +102,12 @@ class _PanchangScreenState extends ConsumerState<PanchangScreen> {
     child: PageBody(
       maxWidth: 700,
       children: [
-        const PanchangCard(),
+        if (ref.watch(flagProvider('panchang'))) const PanchangDay() else const PanchangCard(),
+        const PanchangLinks(),
         Panel(
           title: context.l.panchangPlace,
           child: PlaceField(
+            label: context.l.placeLabel,
             onSelected: (place) =>
                 setState(() => ref.read(prefsProvider).setString('panchangPlace', jsonEncode(place))),
           ),

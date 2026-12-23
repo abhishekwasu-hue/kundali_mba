@@ -4,6 +4,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../state.dart';
 import '../widgets/common.dart';
+import 'free/entry.dart';
 import 'pages.dart';
 
 class HomeScreen extends ConsumerWidget {
@@ -65,7 +66,8 @@ class HomeScreen extends ConsumerWidget {
             words,
           ],
           const SizedBox(height: 32),
-          const PanchangCard(),
+          if (ref.watch(flagProvider('panchang'))) const PanchangCard(),
+          const FreeTools(),
           const SizedBox(height: 8),
           Text(l.disclaimer, style: context.text.bodySmall, textAlign: TextAlign.center),
           if (ref.watch(settingsProvider).largerText) const SizedBox(height: 24),

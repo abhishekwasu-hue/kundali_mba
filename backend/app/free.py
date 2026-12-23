@@ -32,7 +32,7 @@ from engine.festivals import festival_calendar
 from engine.manglik import ManglikMatch, manglik, manglik_match
 from engine.matching import Ashtakoota, match_charts
 from engine.models import EngineSettings
-from engine.muhurta import Kind, MoonPosition, find_muhurta
+from engine.muhurta import Kind, MoonPosition, MuhurtaResult, find_muhurta
 from engine.positions import body_positions, point
 from engine.timezones import TimeZoneError, zone_for
 
@@ -465,7 +465,8 @@ def muhurta(db: DB, me: Me, body: MuhurtaIn, lang: Lang = "en"):
     reply = {"id": None, "result": public_data(result), "text": free_narrator.text("muhurta", lang, result)}
     if notices.active(db, me, "storage"):
         row = MuhurtaSearch(id=new_id(), user_id=me.id, created_at=now(), data_enc=encrypt({
-            "request": body.model_dump(mode="json", by_alias=True), "result": reply["result"]}))  # fmt: skip
+            "request": body.model_dump(mode="json", by_alias=True), "result": reply["result"],
+            "raw": result.model_dump(mode="json")}))  # fmt: skip
         reply["id"] = row.id
         _keep(db, me, MuhurtaSearch, row)
     return reply
@@ -481,9 +482,11 @@ def list_muhurta(db: DB, me: Me):
 
 
 @router.get("/muhurta/{search_id}", dependencies=[feature("muhurta")])
-def get_muhurta(search_id: str, db: DB, me: Me):
+def get_muhurta(search_id: str, db: DB, me: Me, lang: Lang = "en"):
     row = owned(db, MuhurtaSearch, search_id, me)
-    return {"id": row.id, **decrypt(row.data_enc)}
+    data = decrypt(row.data_enc)
+    result = MuhurtaResult.model_validate(data.pop("raw"))
+    return {"id": row.id, **data, "text": free_narrator.text("muhurta", lang, result)}
 
 
 @router.delete("/muhurta/{search_id}", status_code=204, dependencies=[write_limit])

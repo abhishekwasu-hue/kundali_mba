@@ -2213,6 +2213,462 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Delete all saved profiles and kundlis for good?'**
   String get eraseStoredAsk;
+
+  /// No description provided for @profileNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a profile first.'**
+  String get profileNeeded;
+
+  /// No description provided for @dateRange.
+  ///
+  /// In en, this message translates to:
+  /// **'This date or range is not supported. Please change it.'**
+  String get dateRange;
+
+  /// No description provided for @noSunrise.
+  ///
+  /// In en, this message translates to:
+  /// **'The Sun does not rise or set at this place on that day.'**
+  String get noSunrise;
+
+  /// No description provided for @birthTimeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'This needs the birth time.'**
+  String get birthTimeNeeded;
+
+  /// No description provided for @transitAlert.
+  ///
+  /// In en, this message translates to:
+  /// **'A planetary transit change is coming up.'**
+  String get transitAlert;
+
+  /// No description provided for @busy.
+  ///
+  /// In en, this message translates to:
+  /// **'The server is busy. Please try again shortly.'**
+  String get busy;
+
+  /// No description provided for @freeTools.
+  ///
+  /// In en, this message translates to:
+  /// **'More free tools'**
+  String get freeTools;
+
+  /// No description provided for @horoscope.
+  ///
+  /// In en, this message translates to:
+  /// **'Horoscope'**
+  String get horoscope;
+
+  /// No description provided for @horoscopeOf.
+  ///
+  /// In en, this message translates to:
+  /// **'For'**
+  String get horoscopeOf;
+
+  /// No description provided for @periodDay.
+  ///
+  /// In en, this message translates to:
+  /// **'Today'**
+  String get periodDay;
+
+  /// No description provided for @periodWeek.
+  ///
+  /// In en, this message translates to:
+  /// **'Week'**
+  String get periodWeek;
+
+  /// No description provided for @periodMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get periodMonth;
+
+  /// No description provided for @periodYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get periodYear;
+
+  /// No description provided for @festivals.
+  ///
+  /// In en, this message translates to:
+  /// **'Festivals'**
+  String get festivals;
+
+  /// No description provided for @matching.
+  ///
+  /// In en, this message translates to:
+  /// **'Matching'**
+  String get matching;
+
+  /// No description provided for @muhurta.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhurta'**
+  String get muhurta;
+
+  /// No description provided for @learn.
+  ///
+  /// In en, this message translates to:
+  /// **'Learn'**
+  String get learn;
+
+  /// No description provided for @annualChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual chart'**
+  String get annualChart;
+
+  /// No description provided for @upcoming.
+  ///
+  /// In en, this message translates to:
+  /// **'Upcoming dates'**
+  String get upcoming;
+
+  /// No description provided for @dashaExplorer.
+  ///
+  /// In en, this message translates to:
+  /// **'Dasha timeline'**
+  String get dashaExplorer;
+
+  /// No description provided for @chartViewer.
+  ///
+  /// In en, this message translates to:
+  /// **'Divisional charts'**
+  String get chartViewer;
+
+  /// No description provided for @profileTools.
+  ///
+  /// In en, this message translates to:
+  /// **'For this person'**
+  String get profileTools;
+
+  /// No description provided for @monthView.
+  ///
+  /// In en, this message translates to:
+  /// **'Month view'**
+  String get monthView;
+
+  /// No description provided for @previous.
+  ///
+  /// In en, this message translates to:
+  /// **'Previous'**
+  String get previous;
+
+  /// No description provided for @nextOne.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get nextOne;
+
+  /// No description provided for @tithi.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi'**
+  String get tithi;
+
+  /// No description provided for @nakshatra.
+  ///
+  /// In en, this message translates to:
+  /// **'Nakshatra'**
+  String get nakshatra;
+
+  /// No description provided for @yogaName.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoga'**
+  String get yogaName;
+
+  /// No description provided for @karana.
+  ///
+  /// In en, this message translates to:
+  /// **'Karana'**
+  String get karana;
+
+  /// No description provided for @moonSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon sign'**
+  String get moonSign;
+
+  /// No description provided for @moonrise.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonrise'**
+  String get moonrise;
+
+  /// No description provided for @moonset.
+  ///
+  /// In en, this message translates to:
+  /// **'Moonset'**
+  String get moonset;
+
+  /// No description provided for @dayTimings.
+  ///
+  /// In en, this message translates to:
+  /// **'Times of the day'**
+  String get dayTimings;
+
+  /// No description provided for @choghadiya.
+  ///
+  /// In en, this message translates to:
+  /// **'Choghadiya'**
+  String get choghadiya;
+
+  /// No description provided for @upto.
+  ///
+  /// In en, this message translates to:
+  /// **'until {time}'**
+  String upto(String time);
+
+  /// No description provided for @traditionMr.
+  ///
+  /// In en, this message translates to:
+  /// **'Marathi (Amanta)'**
+  String get traditionMr;
+
+  /// No description provided for @traditionHi.
+  ///
+  /// In en, this message translates to:
+  /// **'Hindi (Purnimanta)'**
+  String get traditionHi;
+
+  /// No description provided for @personGroom.
+  ///
+  /// In en, this message translates to:
+  /// **'First person (groom)'**
+  String get personGroom;
+
+  /// No description provided for @personBride.
+  ///
+  /// In en, this message translates to:
+  /// **'Second person (bride)'**
+  String get personBride;
+
+  /// No description provided for @useProfile.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved profile'**
+  String get useProfile;
+
+  /// No description provided for @typeDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter details'**
+  String get typeDetails;
+
+  /// No description provided for @checkMatch.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the match'**
+  String get checkMatch;
+
+  /// No description provided for @savedMatches.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved matchings'**
+  String get savedMatches;
+
+  /// No description provided for @needBothPeople.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete the details of both people.'**
+  String get needBothPeople;
+
+  /// No description provided for @deleteItemAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this item?'**
+  String get deleteItemAsk;
+
+  /// No description provided for @muhKind.
+  ///
+  /// In en, this message translates to:
+  /// **'What for'**
+  String get muhKind;
+
+  /// No description provided for @muh_marriage.
+  ///
+  /// In en, this message translates to:
+  /// **'Marriage'**
+  String get muh_marriage;
+
+  /// No description provided for @muh_griha_pravesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Griha pravesh'**
+  String get muh_griha_pravesh;
+
+  /// No description provided for @muh_vehicle.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying a vehicle'**
+  String get muh_vehicle;
+
+  /// No description provided for @muh_business_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting a business'**
+  String get muh_business_start;
+
+  /// No description provided for @muh_naming.
+  ///
+  /// In en, this message translates to:
+  /// **'Naming'**
+  String get muh_naming;
+
+  /// No description provided for @muh_travel.
+  ///
+  /// In en, this message translates to:
+  /// **'Travel'**
+  String get muh_travel;
+
+  /// No description provided for @muh_property.
+  ///
+  /// In en, this message translates to:
+  /// **'Buying property'**
+  String get muh_property;
+
+  /// No description provided for @dateFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From {date}'**
+  String dateFrom(String date);
+
+  /// No description provided for @dateTo.
+  ///
+  /// In en, this message translates to:
+  /// **'To {date}'**
+  String dateTo(String date);
+
+  /// No description provided for @forProfiles.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the Moon for (up to 4)'**
+  String get forProfiles;
+
+  /// No description provided for @findTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'Find times'**
+  String get findTimes;
+
+  /// No description provided for @saveSearch.
+  ///
+  /// In en, this message translates to:
+  /// **'Save this search'**
+  String get saveSearch;
+
+  /// No description provided for @savedSearches.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved searches'**
+  String get savedSearches;
+
+  /// No description provided for @placeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a place first.'**
+  String get placeNeeded;
+
+  /// No description provided for @dashaVimshottari.
+  ///
+  /// In en, this message translates to:
+  /// **'Vimshottari'**
+  String get dashaVimshottari;
+
+  /// No description provided for @dashaYogini.
+  ///
+  /// In en, this message translates to:
+  /// **'Yogini'**
+  String get dashaYogini;
+
+  /// No description provided for @dashaChar.
+  ///
+  /// In en, this message translates to:
+  /// **'Char'**
+  String get dashaChar;
+
+  /// No description provided for @runningNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Running now'**
+  String get runningNow;
+
+  /// No description provided for @yogini_mangala.
+  ///
+  /// In en, this message translates to:
+  /// **'Mangala'**
+  String get yogini_mangala;
+
+  /// No description provided for @yogini_pingala.
+  ///
+  /// In en, this message translates to:
+  /// **'Pingala'**
+  String get yogini_pingala;
+
+  /// No description provided for @yogini_dhanya.
+  ///
+  /// In en, this message translates to:
+  /// **'Dhanya'**
+  String get yogini_dhanya;
+
+  /// No description provided for @yogini_bhramari.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhramari'**
+  String get yogini_bhramari;
+
+  /// No description provided for @yogini_bhadrika.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhadrika'**
+  String get yogini_bhadrika;
+
+  /// No description provided for @yogini_ulka.
+  ///
+  /// In en, this message translates to:
+  /// **'Ulka'**
+  String get yogini_ulka;
+
+  /// No description provided for @yogini_siddha.
+  ///
+  /// In en, this message translates to:
+  /// **'Siddha'**
+  String get yogini_siddha;
+
+  /// No description provided for @yogini_sankata.
+  ///
+  /// In en, this message translates to:
+  /// **'Sankata'**
+  String get yogini_sankata;
+
+  /// No description provided for @chalitChart.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhava chalit'**
+  String get chalitChart;
+
+  /// No description provided for @division.
+  ///
+  /// In en, this message translates to:
+  /// **'Division'**
+  String get division;
+
+  /// No description provided for @chalitShifted.
+  ///
+  /// In en, this message translates to:
+  /// **'House differs from the sign chart'**
+  String get chalitShifted;
+
+  /// No description provided for @placeLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Place (city, taluka or village)'**
+  String get placeLabel;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

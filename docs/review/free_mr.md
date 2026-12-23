@@ -254,7 +254,7 @@
 
 ## varshaphal
 
-- [varshaphal.title] वर्षफल {year}
+- [varshaphal.title] वर्षफळ {year}
 - [varshaphal.head.overview] वर्षाचा आढावा
 - [varshaphal.head.muntha] मुंथा
 - [varshaphal.head.lord] वर्षेश

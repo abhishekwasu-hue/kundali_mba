@@ -56,6 +56,21 @@ Future<bool> confirm(BuildContext context, String title, String message, String 
     ) ??
     false;
 
+/// Runs a save; when the server wants storage consent, asks for it and saves only on a yes.
+/// False when the person said no.
+Future<bool> withStorage(BuildContext context, Api api, Future<void> Function() save) async {
+  try {
+    await save();
+  } on ApiException catch (e) {
+    if (e.code != 'needConsent' || !context.mounted) rethrow;
+    final l = context.l;
+    if (!await confirm(context, l.con_storage, l.storageAsk, l.agree)) return false;
+    await api.giveConsent('storage');
+    await save();
+  }
+  return true;
+}
+
 /// Page frame: background gradient and stars, app bar with the language switcher, bottom or top navigation.
 class Shell extends ConsumerWidget {
   const Shell({super.key, required this.child, this.tab, this.title});
