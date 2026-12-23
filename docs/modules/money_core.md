@@ -45,18 +45,24 @@ Refunds to source go to the lot's payment and cannot exceed what remains in it.
 - A store purchase is sold at the store's price, so a quote with a coupon is refused on Play and StoreKit.
 - Play (`money/play.py`) answers `paymentsUnavailable` until every `PLAY_*` setting is there; Apple always does
   (no adapter yet).
-- Play: one-time products are verified with `purchases.productsv2`, subscriptions with `subscriptionsv2`; the server
-  consumes or acknowledges after the grant. Notifications (`/webhooks/play`, an authenticated Pub/Sub push) grant
-  and acknowledge purchases the app never reported, book renewals and record refunds; the daily reconciliation also
-  reads `voidedpurchases`. A notification's product must be the order's (alert `productMismatch`).
+- Play: one-time products are verified with `purchases.productsv2`, subscriptions with `subscriptionsv2`, and the
+  amount paid is read from `orders`. The product id and base plan are saved on the payment when the order is made
+  (migration 0012); another product or base plan, any offer, a recurring price above the order's, or another amount
+  buys nothing (alerts `productMismatch`, `priceMismatch`, `amountMismatch`).
+- The server consumes or acknowledges only after a grant. A purchase that cannot be delivered is marked
+  (`payments.withheld`, or `ungranted`), never consumed or acknowledged, and refunded with revoke (`refundInStore`
+  stays as the alert to check it). Notifications (`/webhooks/play`, an authenticated Pub/Sub push) grant and
+  acknowledge purchases the app never reported, book renewals and record refunds; the daily reconciliation also reads
+  `voidedpurchases`. A subscription's state comes from the fetched purchase, not the notification's type.
 - User choice billing is not built into the app: `play_user_choice` must stay off.
-- Refunds of store purchases are made in the store and recorded from its notification.
+- Other refunds of store purchases are made in the store and recorded from its notification.
 
 ## Refunds, subscriptions and stray money
 
 - Money that cannot buy its order (second or wrong-amount charge) is its own paid payment (`ungranted`, held in
   `suspense`), refundable by staff. Charges for a cancelled order, a deleted account, a replaced or second
-  subscription or after a subscription refund are refunded automatically (store charges raise `refundInStore`).
+  subscription or after a subscription refund are refunded automatically (Play: see above; a store subscription charge
+  for a replaced or second subscription is given, not refunded).
 - `refund.failed` puts a done refund back (`refund_reversal`, alert `creditNoteToReverse`). Reconciliation looks up
   pending refunds; `POST /admin/refunds/{id}/retry` asks again.
 - `subscriptions.mandate_live` says whether the gateway can still charge, apart from `status`; cancellations that

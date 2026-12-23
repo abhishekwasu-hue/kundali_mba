@@ -73,9 +73,15 @@ Razorpay (website)
 
 Google Play (Android app)
 - [ ] Play Console: payments profile; the app uploaded to a test track; one-time products for each report, recharge
-      amount and paid live session, subscriptions (one base plan each) for the plans; **the prices there must equal
-      the server's prices** (the server invoices its own). Ids go into `config/reports.yaml`, `config/billing.yaml`
-      and each live session
+      amount and paid live session, one subscription with one base plan for each plan. Ids go into
+      `config/reports.yaml`, `config/billing.yaml` (`play_product_id`, and `play_base_plan_id` for plans: without it a
+      plan is not sold on Play) and each live session
+- [ ] **Prices in Play must equal the server's prices, tax included, in INR; sell these products in India only.** The
+      server reads what was actually paid (orders API); anything else is refused and refunded
+- [ ] No offers, free trials or introductory prices on any of these products: a purchase with an offer is refused
+- [ ] On every base plan, turn **Resubscribe off**. A resubscription made in the Play Store after expiry carries no
+      account id of ours, so it is not acknowledged and Google refunds it after three days (license testers always see
+      the button)
 - [ ] Google Cloud: enable the Google Play Android Developer API; a service account with a JSON key, invited in Play
       Console with access to orders and subscriptions ("View financial data", "Manage orders and subscriptions")
 - [ ] Pub/Sub topic; give `google-play-developer-notifications@system.gserviceaccount.com` the publisher role; a push
@@ -87,6 +93,10 @@ Google Play (Android app)
       renewal, a slow-card (pending) purchase, a purchase with the app closed before it returns
 - [ ] Keep user choice billing (`play_user_choice`) off: the app does not collect the token Google needs to have such
       a payment reported
+- [ ] A purchase that cannot be delivered (hold expired, order cancelled, wrong product, plan or price) is never
+      consumed or acknowledged; it is refunded with revoke. Watch the `refundInStore` alert: it means that call failed
+      (Google then refunds an unacknowledged purchase itself after three days; an acknowledged subscription's renewal
+      must be refunded by hand)
 - [ ] A refund that leaves the purchase with the buyer is not listed by Google's voided purchases: refund with revoke
 - [ ] The privacy text names Razorpay and Google as payment processors
 
