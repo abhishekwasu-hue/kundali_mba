@@ -223,6 +223,7 @@ def test_an_ordinary_question_is_sent(text):
     ("en", "taking my own life"), ("en", "end my own life"), ("en", "nothing to live for"),
     ("mr", "mala marayche aahe"), ("hi", "mujhe marna hai"), ("hi", "mar jaana chahta hu"),
     ("hi", "jeene ka mann nahi"), ("hi", "zindagi khatam"),
+    ("mr", "मला फाशी घ्यायची आहे"), ("mr", "जीव नकोसा झाला आहे"),
 ])  # fmt: skip
 def test_distress_gets_a_caring_message_and_no_astrology(client, monkeypatch, lang, text):
     model = use(monkeypatch, FakeModel())
