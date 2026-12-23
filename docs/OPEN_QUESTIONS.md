@@ -68,3 +68,11 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B42 | Manglik | Houses 1,2,4,7,8,12 from lagna, Moon, Venus; cancellations as coded; both partners = balanced. | Some traditions omit house 2. |
 | B43 | Matching with unknown birth time | Noon Moon, no warning yet; the API must warn when the nakshatra changes that day. | Module B matching. |
 | B44 | Manglik match when one side is cancelled | A cancelled dosha counts as none, so present + cancelled is one-sided. | Some practitioners treat it as balanced; owner's choice. |
+| B45 | Ekadashi on two sunrises | Second day; no dashami-viddha rule, no Smarta/Bhagwat split. | Module B. |
+| B46 | Raksha Bandhan, Janmashtami | Purnima at sunrise, Bhadra not computed; midnight tithi only, Rohini ignored. | Module B. |
+| B47 | Lakshmi Puja | Amavasya at pradosh; some almanacs print the next day. | Module B. |
+| B48 | Dropped lunar month; regional festival lists | Kshaya months not handled; `mr`/`hi` lists need an astrologer. | Module B. |
+| B49 | Muhurta scope | Day windows only (no night marriage muhurta); no lagna shuddhi, disha shool, naming-day or solar-month limits; Chaturmas and kharmas block marriage and griha pravesh; lists and points need review. | Module B. |
+| B50 | Varshaphal conventions | Natural friendship, Parashari D3, year lord = strongest claimant aspecting the annual lagna else Muntha lord, full Mudda periods. | Module B. |
+| B51 | Char dasha | K. N. Rao method; later cycles repeat the first one's years. | Module B. |
+| B52 | Verification of B45-B51 tables | Written from memory; an astrologer must check before release. | Module B. |
