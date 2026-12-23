@@ -156,3 +156,9 @@ the same report and PDF read back.
 
 **Still unproven until a real server:** a real Let's Encrypt certificate and renewal, real SMTP delivery, a real
 Anthropic call, and the sizing on 2 vCPU / 8 GB.
+
+## Admin panel
+
+Served by the API at `/admin` (nginx passes it on). After the first deployment each admin in `ADMIN_EMAILS` signs in at
+once and adds the authenticator secret; keep two admins so that one can reset the other. Fill company and grievance
+officer details under Settings, and have a lawyer review `content/legal/`.
