@@ -174,6 +174,7 @@ def hook(client, event, payload, event_id=None, expect=200, signature=None):
     headers = {"x-razorpay-signature": signature, "x-razorpay-event-id": event_id or f"evt{next(numbers)}"}
     reply = client.post("/api/v1/webhooks/razorpay", content=body, headers=headers)
     assert reply.status_code == expect, reply.text
+    settle()  # what the worker does next
     return reply.json()
 
 
@@ -1287,6 +1288,11 @@ def test_1_a_full_refund_cancels_the_mandate_and_retries(client, user, admin, pl
     seen = []
     monkeypatch.setattr(gateway.Razorpay, "cancel_subscription", lambda self, ref, at_end=True: seen.append(at_end))
     settle()
+    assert seen == []  # not due yet
+    with db.session() as s:
+        s.scalar(select(m.Subscription)).mandate_retry_at = None
+        s.commit()
+    settle()
     assert seen == [False] and not row(m.Subscription).mandate_live
     books_agree()
 
@@ -1322,17 +1328,15 @@ def test_2_subscription_price_coupon_and_plan_amount(client, user, admin, plans,
     assert subscribe(client, user, 503)["detail"] == "paymentsUnavailable"
 
 
-def test_2_a_charge_of_the_wrong_amount_is_kept_and_refundable(client, user, admin, plans, cancels):
+def test_2_a_charge_of_the_wrong_amount_is_returned_and_the_mandate_cancelled(client, user, plans, cancels):
     sub = subscribe(client, user)
     charged(client, sub, "pay_wrong", amount=500)
     stray = row(m.Payment, provider_payment_id="pay_wrong")
-    assert (stray.status, stray.ungranted, stray.amount_paise) == ("paid", True, 500)
+    assert (stray.status, stray.ungranted, stray.amount_paise) == ("refunded", True, 500)
     assert "amountMismatch" in alerts() and mine(client, user)["entitlements"] == []
+    assert cancels == [(sub["payment"]["gateway"]["subscription_id"], False)]
     charged(client, sub, "pay_wrong", amount=500)
-    charged(client, sub, "pay_right")
-    assert mine(client, user)["entitlements"] == ["premium"]
-    assert refund(client, admin, stray.id, 500)["credit_note"] is None
-    assert mine(client, user)["entitlements"] == ["premium"]
+    assert count(m.Refund) == 1
     books_agree()
 
 
@@ -1698,20 +1702,6 @@ def test_rare_paths_of_settling_and_correcting(client, user, admin, plans, monke
     for event in ("payment.captured", "order.paid"):
         hook(client, event, {"payment": wrong})
     assert count(m.Payment, m.Payment.ungranted) == 1
-    live(client, user)
-    with db.session() as s:
-        s.scalar(select(m.Subscription)).mandate_cancel = "now"
-        s.commit()
-        real = s.get
-
-        def done_meanwhile(*args, **kwargs):
-            found = real(*args, **kwargs)
-            found.mandate_cancel = ""
-            return found
-
-        monkeypatch.setattr(s, "get", done_meanwhile)
-        core.settle(s)
-    assert row(m.Subscription).mandate_live
     captured(client, intent)
     with db.session() as s:
         payment = s.get(m.Payment, intent["payment_id"])
@@ -1730,3 +1720,172 @@ def test_rare_paths_of_settling_and_correcting(client, user, admin, plans, monke
             core._correct_refund(s, gone, back)
             assert gone.status == "paid"
             s.rollback()
+
+
+def make_due():
+    with db.session() as s:
+        for refund_ in s.scalars(select(m.Refund)):
+            refund_.next_attempt_at = None
+        for sub_ in s.scalars(select(m.Subscription)):
+            sub_.mandate_retry_at = None
+        s.commit()
+
+
+def test_A_a_refused_automatic_refund_stays_owed(client, user, admin, monkeypatch):
+    keys = []
+
+    def refuse(self, payment, amount, idem):
+        keys.append(idem)
+        raise gateway.Rejected("400")
+
+    monkeypatch.setattr(gateway.Razorpay, "refund", refuse)
+    pid = profile(client, user)
+    made = order(client, user, pid)
+    client.delete(f"/api/v1/profiles/{pid}", headers=user)
+    captured(client, made["payment"])
+    owed = row(m.Refund)
+    assert (owed.status, owed.rejections) == ("pending", 1) and "autoRefundFailed" in alerts()
+    settle()
+    assert len(keys) == 1  # backing off
+    make_due()
+    settle()
+    assert keys == [owed.id, f"{owed.id}-1"]
+    with db.session() as s:
+        assert ("autoRefundFailed", owed.id) in list(reconcile._problems(s, db.now()))
+    assert client.post("/api/v1/me/delete", headers=user).json()["detail"] == "refundPending"
+    # a refusal that comes as a status does the same
+    monkeypatch.setattr(gateway.Razorpay, "refund", lambda *a: ("rf_f", "failed"))
+    make_due()
+    settle()
+    assert row(m.Refund).rejections == 3 and row(m.Refund).provider_refund_id is None
+    monkeypatch.setattr(gateway.Razorpay, "refund", lambda *a: ("rf_ok", "processed"))
+    reply = client.post(f"/api/v1/admin/refunds/{owed.id}/retry", headers={**admin, **key()})
+    assert reply.json()["status"] == "done"
+    assert client.post("/api/v1/me/delete", headers=user).status_code == 202
+    # later reported as failed after all: owed again under a new refund
+    monkeypatch.setattr(gateway.Razorpay, "refund", refuse)
+    payment = row(m.Payment).provider_payment_id
+    hook(client, "refund.failed", {"refund": {"id": "rf_ok", "payment_id": payment, "amount": 19900}})
+    assert count(m.Refund, m.Refund.status == "pending", m.Refund.auto) == 1
+    assert row(m.ReportOrder).status == "refunded"
+    with db.session() as s:  # the books agree; only the refund still owed is reported
+        assert [c for c, _ in reconcile._problems(s, db.now())] == ["autoRefundFailed"]
+
+
+def test_B_a_first_charge_coupon_does_not_break_renewals(client, user, plans, cancels, monkeypatch, tmp_path):
+    def coupons(data):
+        data["plans"]["monthly"]["gateway_plan_id"] = "plan_9900"
+        data["coupons"] = {"OFFER": {"percent_off": 10, "gateway_offer_id": "offer_1", "uses_per_user": 1}}
+
+    use_files(monkeypatch, tmp_path, coupons)
+    sub = subscribe(client, user, coupon="OFFER")
+    charged(client, sub, "pay_1", amount=8910)
+    charged(client, sub, "pay_2", amount=8910)  # an offer that goes on
+    charged(client, sub, "pay_3")  # and one that has ended
+    assert mine(client, user)["entitlements"] == ["premium"] and cancels == []
+    with db.session() as s:
+        totals = sorted((i.total_paise, i.taxable_paise + i.tax_paise) for i in s.scalars(select(m.Invoice)))
+    assert totals == [(8910, 8910), (8910, 8910), (9900, 9900)]
+    charged(client, sub, "pay_4", amount=12345)
+    charged(client, sub, "pay_5", amount=0 + 777)  # and again, with the mandate already gone
+    with db.session() as s:  # nothing left to record: no row, and the mandate is not asked for twice
+        first = s.scalar(select(m.Payment).where(m.Payment.provider_payment_id == "pay_1"))
+        core.subscription_mismatch(s, first, "", 0, "INR")
+        s.rollback()
+    assert row(m.Payment, provider_payment_id="pay_4").status == "refunded"
+    assert row(m.Payment, provider_payment_id="pay_5").status == "refunded"
+    assert cancels == [(sub["payment"]["gateway"]["subscription_id"], False)] and count(m.Invoice) == 3
+    books_agree()
+
+
+def test_C_the_coupon_limit_holds_when_the_money_arrives(client, user, plans, cancels, monkeypatch, tmp_path):
+    def coupons(data):
+        data["plans"]["monthly"]["gateway_plan_id"] = "plan_9900"
+        data["coupons"] = {"ONCE": {"percent_off": 10, "uses_per_user": 1, "gateway_offer_id": "offer_1"}}
+
+    use_files(monkeypatch, tmp_path, coupons)
+    pid = profile(client, user)
+
+    def quote(product="report", product_id="career"):
+        body = {"product": product, "product_id": product_id, "platform": "web", "coupon": "ONCE"}
+        return client.post("/api/v1/quotes", headers=user, json=body).json()["id"]
+
+    second_quote, sub_quote = quote(), quote("subscription", "monthly")
+    first = order(client, user, pid, coupon="ONCE")
+    hook(client, "payment.failed", {"payment": {"id": "p0", "order_id": first["payment"]["gateway"]["order_id"]}})
+    order(client, user, pid, quote_id=second_quote, expect=422)  # a failed payment can still succeed
+
+    def expire():
+        with db.session() as s:
+            for q in s.scalars(select(m.Quote).where(m.Quote.used)):
+                q.expires_at = db.now() - timedelta(seconds=1)
+            s.commit()
+
+    expire()
+    second = order(client, user, pid, quote_id=second_quote)
+    expire()
+    third = subscribe(client, user, quote_id=sub_quote)
+    captured(client, second["payment"])
+    captured(client, first["payment"])
+    late = row(m.Payment, id=first["payment"]["payment_id"])
+    assert (late.status, late.ungranted) == ("refunded", True) and "couponOverLimit" in alerts()
+    assert row(m.ReportOrder, id=first["order"]["id"]).status == "cancelled"
+    charged(client, third, "pay_s", amount=8910)
+    assert row(m.Payment, provider_payment_id="pay_s").status == "refunded" and count(m.Invoice) == 1
+    assert cancels == [(third["payment"]["gateway"]["subscription_id"], False)]
+    books_agree()
+
+
+def test_D_a_refused_cancel_looks_at_the_gateway(client, user, plans, monkeypatch):
+    live(client, user)
+
+    def refuse(*args):
+        raise gateway.Rejected("400")
+
+    monkeypatch.setattr(gateway.Razorpay, "cancel_subscription", refuse)
+    assert client.post("/api/v1/me/subscription/cancel", headers=user).status_code == 503
+    assert row(m.Subscription).mandate_live
+    monkeypatch.setattr(gateway.Razorpay, "subscription_status", lambda *a: "cancelled")
+    assert client.post("/api/v1/me/subscription/cancel", headers=user).status_code == 200
+    assert not row(m.Subscription).mandate_live
+
+
+def test_E_webhooks_call_no_provider_for_what_is_owed(client, user, monkeypatch):
+    called = []
+    monkeypatch.setattr(gateway.Razorpay, "refund", lambda *a: called.append(1) or ("rf", "processed"))
+    pid = profile(client, user)
+    made = order(client, user, pid)
+    client.delete(f"/api/v1/profiles/{pid}", headers=user)
+    intent = made["payment"]
+    body = json.dumps(
+        {
+            "event": "payment.captured",
+            "payload": {
+                "payment": {
+                    "entity": {
+                        "id": "pay_e",
+                        "order_id": intent["gateway"]["order_id"],
+                        "amount": 19900,
+                        "currency": "INR",
+                    }
+                }
+            },
+        }
+    ).encode()
+    headers = {"x-razorpay-signature": gateway.get_gateway().sign(body)}
+    assert client.post("/api/v1/webhooks/razorpay", content=body, headers=headers).status_code == 200
+    assert called == [] and row(m.Refund).status == "pending"
+    with db.session() as s:
+        core.settle(s, limit=0)  # a bounded run does no more than its limit
+    assert called == []
+    stop = threading.Event()
+    real = core.settle_one
+
+    def once(session):
+        done = real(session)
+        stop.set()
+        return done
+
+    monkeypatch.setattr(worker.core, "settle_one", once)
+    worker.run_forever(stop, idle_seconds=0.01)
+    assert called == [1] and row(m.Refund).status == "done"

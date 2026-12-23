@@ -58,3 +58,8 @@ Refunds to source go to the lot's payment and cannot exceed what remains in it.
 - A full refund ends access only when the charge paid for the current period, and always cancels the mandate.
 - Staff cannot refund or adjust themselves; debits take promo credit only. In production nothing is sold while
   tax applies and seller name, address, GSTIN or SAC is empty.
+- An automatic refund the provider refuses stays pending (`autoRefundFailed`, retried with backoff, admin retry,
+  reported by reconciliation) and blocks account deletion. The worker sends what is owed; webhooks only record it.
+- A renewal is accepted at the plan's full price or at the last charged amount and invoiced as charged. Any other
+  subscription amount is refunded and the mandate cancelled.
+- A coupon's per-person limit is checked again when the money arrives; a payment over it is refunded.

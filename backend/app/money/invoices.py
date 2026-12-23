@@ -7,6 +7,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
 from backend.app.db import User, now
+from backend.app.money import billing
 from backend.app.money.ledger import insert_if_missing
 from backend.app.money.models import CreditNote, Invoice, InvoiceCounter, Payment, Quote, Refund
 from backend.app.security import decrypt, encrypt, new_id
@@ -32,14 +33,18 @@ def next_number(db: Session, series: str, at: datetime) -> str:
 def issue(db: Session, payment: Payment, description_key: str) -> Invoice:
     quote, s, at = db.get(Quote, payment.quote_id), get_settings(), now()
     user = db.get(User, payment.user_id)
+    taxable, tax, total = quote.taxable_paise, quote.tax_paise, quote.total_paise
+    if payment.amount_paise != total:  # a renewal charged at another price: the invoice says what was charged
+        total = payment.amount_paise
+        taxable, tax, _ = billing.tax_of(total, quote.tax_rate_bps, True)
     buyer = None
     if user:
         buyer = encrypt({"email": decrypt(user.email_enc) if user.email_enc else None,
                          "phone": decrypt(user.phone_enc) if user.phone_enc else None})  # fmt: skip
     row = Invoice(
         id=new_id(), user_id=payment.user_id, payment_id=payment.id, number=next_number(db, "KM", at),
-        taxable_paise=quote.taxable_paise, rate_bps=quote.tax_rate_bps, inclusive=quote.tax_inclusive,
-        tax_paise=quote.tax_paise, total_paise=quote.total_paise, description_key=description_key, sac=s.sac_code,
+        taxable_paise=taxable, rate_bps=quote.tax_rate_bps, inclusive=quote.tax_inclusive,
+        tax_paise=tax, total_paise=total, description_key=description_key, sac=s.sac_code,
         gstin=s.seller_gstin, seller_enc=encrypt({"name": s.seller_name, "address": s.seller_address}),
         buyer_enc=buyer, issued_at=at,
     )  # fmt: skip

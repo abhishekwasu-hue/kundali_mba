@@ -199,7 +199,6 @@ def _verify(db, me: User, provider: str, payment_id: str, token: str) -> dict:
     # acknowledged only if this is the transaction recorded for the order; otherwise the store returns the money
     if captured is None or captured.provider_payment_id != purchase.transaction_id:
         raise HTTPException(409, "alreadyProcessed")
-    core.settle(db)
     try:  # after the grant; a failure is retried by verifying again
         store.acknowledge(product_id, token, consumable)
     except Exception as error:
@@ -242,7 +241,6 @@ def webhook(provider: Literal["razorpay", "play", "apple"], request: Request, db
         fresh = events.receive(db, provider, event, body)
     except core.Retry as error:
         raise HTTPException(409, "tryAgain") from error
-    core.settle(db)
     return {"ok": True, "duplicate": not fresh}
 
 
@@ -382,10 +380,11 @@ def subscribe(db: DB, me: Me, body: SubscribeIn, key: Key = None):
         db.flush()
         payment, intent = core.create_intent(db, me, quote, sub.id)
         sub.provider_ref, sub.mandate_live = payment.provider_ref, quote.path == "gateway"
+        sub.plan_amount_paise = billing.tax_of(quote.price_paise, quote.tax_rate_bps, quote.tax_inclusive)[2]
         return {"subscription_id": sub.id, "quote": billing.quote_view(quote), "payment": intent}
 
     reply = core.idempotent(db, me.id, "subscribe", key, body.model_dump(), work)
-    core.settle(db)  # a subscription given up for this one must not be charged
+    core.settle(db, limit=5)  # a subscription given up for this one must not be charged
     return reply
 
 
@@ -462,7 +461,7 @@ def admin_refund(db: DB, staff: Refunder, body: RefundIn, key: Key = None):
 
     refund_id = core.idempotent(db, staff.id, "refund", key, body.model_dump(), work)["refund_id"]
     refund = core.send_refund(db, refund_id)
-    core.settle(db)
+    core.settle(db, limit=5)
     return _refund_view(db, refund)
 
 
@@ -488,7 +487,7 @@ def admin_refund_retry(refund_id: str, db: DB, staff: Refunder, key: Key = None)
 
     core.idempotent(db, staff.id, "refund_retry", key, {"refund_id": refund_id}, work)
     refund = core.retry_refund(db, refund_id)
-    core.settle(db)
+    core.settle(db, limit=5)
     return _refund_view(db, refund)
 
 

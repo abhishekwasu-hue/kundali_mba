@@ -225,6 +225,8 @@ def upgrade() -> None:
     sa.Column('reason_enc', sa.Text(), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=False),
     sa.Column('auto', sa.Boolean(), server_default='0', nullable=False),
+    sa.Column('rejections', sa.Integer(), server_default='0', nullable=False),
+    sa.Column('next_attempt_at', sa.DateTime(), nullable=True),
     sa.PrimaryKeyConstraint('id'),
     sa.UniqueConstraint('provider_refund_id')
     )
@@ -266,6 +268,8 @@ def upgrade() -> None:
     sa.Column('mandate_live', sa.Boolean(), server_default='0', nullable=False),
     sa.Column('mandate_cancel', sa.String(length=12), server_default='', nullable=False),
     sa.Column('refunded_at', sa.DateTime(), nullable=True),
+    sa.Column('mandate_retry_at', sa.DateTime(), nullable=True),
+    sa.Column('plan_amount_paise', sa.Integer(), server_default='0', nullable=False),
     sa.PrimaryKeyConstraint('id')
     )
     op.create_index(op.f('ix_subscriptions_provider_ref'), 'subscriptions', ['provider_ref'], unique=False)

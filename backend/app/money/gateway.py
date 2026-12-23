@@ -103,6 +103,9 @@ class Razorpay:
         body = {"cancel_at_cycle_end": int(at_cycle_end)}
         self._send("POST", f"/subscriptions/{subscription_id}/cancel", body)
 
+    def subscription_status(self, subscription_id: str) -> str:
+        return self._send("GET", f"/subscriptions/{subscription_id}").get("status", "")
+
     def refund(self, payment_id: str, amount_paise: int, idempotency: str) -> tuple[str, str]:
         body = {"amount": amount_paise, "receipt": idempotency}
         reply = self._send("POST", f"/payments/{payment_id}/refund", body, idempotency)
@@ -155,6 +158,8 @@ def _fake_call(key_id, secret, method, path, body, idempotency) -> dict:
         return {"id": "sub_" + new_id()[:14]}
     if path.startswith("/plans/"):  # a fake plan is named after its amount: plan_9900
         return {"item": {"amount": int(path.rsplit("_", 1)[-1])}}
+    if method == "GET" and path.startswith("/subscriptions/"):
+        return {"status": "active"}
     if path.startswith("/refunds/"):
         return {"status": "pending"}
     if path.endswith("/refund"):

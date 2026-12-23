@@ -136,6 +136,8 @@ class Refund(Base):
     ledger_txn_id: Mapped[str] = mapped_column(String(32), default="")
     lot_id: Mapped[str | None] = mapped_column(String(32))
     auto: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # the worker sends it
+    rejections: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # an owed one stays pending
+    next_attempt_at: Mapped[datetime | None] = mapped_column(DateTime)
     reason_enc: Mapped[str | None] = mapped_column(Text)  # staff note, not part of the user's export
     created_at: Mapped[datetime] = _when()
 
@@ -221,6 +223,8 @@ class Subscription(Base):
     # the gateway may still charge: true until the gateway has accepted a cancellation, whatever `status` says
     mandate_live: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     mandate_cancel: Mapped[str] = mapped_column(String(12), default="", server_default="")  # now|cycle_end, wanted
+    mandate_retry_at: Mapped[datetime | None] = mapped_column(DateTime)
+    plan_amount_paise: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # without any coupon
     refunded_at: Mapped[datetime | None] = mapped_column(DateTime)
     created_at: Mapped[datetime] = _when()
 

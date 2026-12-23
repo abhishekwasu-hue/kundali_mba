@@ -121,18 +121,23 @@ def coupon_rule(db: Session, code: str) -> dict | None:
     return billing_config(db).get("coupons", {}).get(code)
 
 
+def coupon_uses(db: Session, user_id: str, code: str, but_quote: str = "", held: bool = True) -> int:
+    """Quotes of this person that used the code: paid ones and, with `held`, those whose payment can still arrive
+    (waiting or failed, quote still open). Renewals share a quote, so they are one use."""
+    counted = Payment.status.in_(("paid", "partially_refunded", "refunded"))
+    if held:
+        counted = or_(counted, and_(Payment.status.in_(("created", "failed")), Quote.expires_at > now()))
+    return db.scalar(
+        select(func.count(func.distinct(Quote.id))).select_from(Payment).join(Quote, Quote.id == Payment.quote_id)
+        .where(Payment.user_id == user_id, Quote.coupon == code, Quote.id != but_quote, Payment.ungranted.is_(False),
+               counted)
+    )  # fmt: skip
+
+
 def check_coupon_uses(db: Session, user_id: str, code: str) -> None:
     """A use counts once it is paid, and is held while an order's quote is still open."""
     limit = (coupon_rule(db, code) or {}).get("uses_per_user")
-    if not limit:
-        return
-    held = and_(Payment.status == "created", Quote.expires_at > now())
-    used = db.scalar(
-        select(func.count()).select_from(Payment).join(Quote, Quote.id == Payment.quote_id)
-        .where(Payment.user_id == user_id, Quote.coupon == code, Payment.ungranted.is_(False),
-               or_(Payment.status.in_(("paid", "partially_refunded", "refunded")), held))
-    )  # fmt: skip
-    if used >= limit:
+    if limit and coupon_uses(db, user_id, code) >= limit:
         raise HTTPException(422, "badCoupon")
 
 

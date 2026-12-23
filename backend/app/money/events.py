@@ -71,10 +71,15 @@ def _subscription(db: Session, provider: str, e: Event) -> None:
     if first is None:  # a renewal: a new payment on the terms of the last one
         last = db.scalars(select(Payment).where(Payment.target_id == sub.id, Payment.ungranted.is_(False))
                           .order_by(Payment.created_at.desc())).first()  # fmt: skip
+        amount = e.amount_paise or last.amount_paise  # store notifications carry no price
+        # the plan's own price (a first-charge coupon has ended), or what was charged last (it goes on)
+        if amount not in (sub.plan_amount_paise, last.amount_paise) or e.currency != last.currency:
+            core.subscription_mismatch(db, last, e.payment_ref, amount, e.currency)
+            return
         first = Payment(
             id=new_id(), user_id=sub.user_id, quote_id=last.quote_id, provider=provider, provider_ref=e.payment_ref,
             product_type="subscription", product_id=last.product_id, target_id=sub.id,
-            amount_paise=last.amount_paise, currency=last.currency, status="created", platform=last.platform,
+            amount_paise=amount, currency=last.currency, status="created", platform=last.platform,
             path=last.path,
         )  # fmt: skip
         db.add(first)

@@ -7,7 +7,7 @@ from collections.abc import Callable
 from datetime import datetime, timedelta
 
 from fastapi import HTTPException
-from sqlalchemy import func, select
+from sqlalchemy import func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -189,13 +189,13 @@ def by_transaction(db: Session, provider: str, payment_ref: str) -> Payment | No
     return db.scalars(query).first()
 
 
-def stray(db: Session, order: Payment, payment_ref: str, amount: int, currency: str, code: str) -> None:
+def stray(db: Session, order: Payment, payment_ref: str, amount: int, currency: str, code: str) -> Payment | None:
     """Money that arrived for an order but cannot buy it: its own paid row, so that it can be refunded."""
     if not payment_ref or amount <= 0:
         alert(db, code, order.provider_ref)
-        return
+        return None
     if by_transaction(db, order.provider, payment_ref):
-        return
+        return None
     row = Payment(
         id=new_id(), user_id=order.user_id, quote_id=order.quote_id, provider=order.provider,
         provider_ref=f"stray:{payment_ref}", provider_payment_id=payment_ref, product_type=order.product_type,
@@ -204,10 +204,43 @@ def stray(db: Session, order: Payment, payment_ref: str, amount: int, currency: 
     )  # fmt: skip
     db.add(row)
     db.flush()
-    set_status(db, row, "paid")
-    source, held = ledger.system_account(db, SOURCE[row.provider]), ledger.system_account(db, "suspense")
-    ledger.post(db, [(source, -amount), (held, amount)], "stray", ref=row.id)
-    alert(db, code, row.id)
+    _hold(db, row, code)
+    return row
+
+
+def _hold(db: Session, payment: Payment, code: str) -> None:
+    """Book a paid payment that buys nothing."""
+    set_status(db, payment, "paid")
+    source, held = ledger.system_account(db, SOURCE[payment.provider]), ledger.system_account(db, "suspense")
+    ledger.post(db, [(source, -payment.amount_paise), (held, payment.amount_paise)], "stray", ref=payment.id)
+    alert(db, code, payment.id)
+
+
+def stop_mandate(db: Session, subscription_id: str) -> None:
+    sub = db.get(Subscription, subscription_id, with_for_update=True, populate_existing=True)
+    if sub and sub.mandate_live:
+        sub.mandate_cancel = "now"
+
+
+def subscription_mismatch(db: Session, order: Payment, payment_ref: str, amount: int, currency: str) -> None:
+    """A mandate that charges something we did not sell: the money goes back and no more is to be charged."""
+    row = stray(db, order, payment_ref, amount, currency, "amountMismatch")
+    if row:
+        auto_refund(db, row, "amountMismatch")
+    stop_mandate(db, order.target_id)
+
+
+def over_coupon_limit(db: Session, payment: Payment, quote: Quote) -> bool:
+    """Checked again when the money arrives, under the person's lock. Renewals of a granted charge are not uses."""
+    limit = (billing.coupon_rule(db, quote.coupon) or {}).get("uses_per_user") if quote.coupon else None
+    if not limit:
+        return False
+    ledger.lock_wallet(db, payment.user_id)
+    earlier = select(Payment.id).where(Payment.quote_id == quote.id, Payment.id != payment.id,
+                                       Payment.status.in_(PAID), Payment.ungranted.is_(False))  # fmt: skip
+    if db.scalar(earlier.limit(1)):
+        return False
+    return billing.coupon_uses(db, payment.user_id, quote.coupon, but_quote=quote.id, held=False) >= limit
 
 
 def capture(db: Session, provider: str, order_ref: str, payment_ref: str, amount: int, currency: str,
@@ -222,19 +255,31 @@ def capture(db: Session, provider: str, order_ref: str, payment_ref: str, amount
             stray(db, payment, payment_ref, amount, currency, "duplicatePayment")
         return payment
     if amount != payment.amount_paise or currency != payment.currency or not payment_ref:
-        stray(db, payment, payment_ref, amount, currency, "amountMismatch")
+        if payment.product_type == "subscription":
+            subscription_mismatch(db, payment, payment_ref, amount, currency)
+        else:
+            stray(db, payment, payment_ref, amount, currency, "amountMismatch")
         return None
     if by_transaction(db, provider, payment_ref):
         alert(db, "duplicatePayment", payment.id)
         return None
     payment.provider_payment_id = payment_ref
+    quote = db.get(Quote, payment.quote_id)
+    if over_coupon_limit(db, payment, quote):
+        payment.ungranted = True
+        _hold(db, payment, "couponOverLimit")
+        if payment.product_type == "subscription":
+            stop_mandate(db, payment.target_id)
+        else:  # a report: coupons apply to nothing else
+            db.get(ReportOrder, payment.target_id).status = "cancelled"
+        auto_refund(db, payment, "couponOverLimit")
+        return payment
     set_status(db, payment, "paid")
     db.flush()
     unwanted = _grant(db, payment, period_end)
     invoices.issue(db, payment, description_key(db, payment))
     if unwanted:
         auto_refund(db, payment, unwanted)
-    quote = db.get(Quote, payment.quote_id)
     if quote.user_choice and payment.provider == "razorpay":
         try:
             get_store("play").report_external(payment.id, payment.amount_paise)
@@ -345,29 +390,61 @@ def activate(db: Session, payment: Payment, period_end: datetime | None = None) 
     return None
 
 
+ENDED = ("cancelled", "completed", "expired")
+RETRY_CLAIM = timedelta(minutes=15)
+
+
 def cancel_mandate(db: Session, sub: Subscription, at_cycle_end: bool) -> None:
-    """Tell the gateway to charge no more. Raises when it has not accepted that."""
-    get_gateway().cancel_subscription(sub.provider_ref, at_cycle_end)
+    """Tell the gateway to charge no more. Raises when it has not accepted that and the mandate still stands."""
+    gateway = get_gateway()
+    try:
+        gateway.cancel_subscription(sub.provider_ref, at_cycle_end)
+    except Rejected:
+        if gateway.subscription_status(sub.provider_ref) not in ENDED:
+            raise
     sub.mandate_live, sub.mandate_cancel, sub.cancel_at_period_end = False, "", True
     if sub.status == "pending":
         sub.status = "cancelled"
 
 
-def settle(db: Session) -> None:
-    """Carry out what is owed to the provider: automatic refunds and mandate cancellations. Commits; what fails
-    stays wanted and is tried again (after the next webhook, and by the worker)."""
-    due = select(Refund.id).where(Refund.auto, Refund.status == "pending", Refund.provider_refund_id.is_(None))
-    for refund_id in db.scalars(due).all():
-        send_refund(db, refund_id)
-    wanted = select(Subscription.id).where(Subscription.mandate_live, Subscription.mandate_cancel != "")
-    for sub_id in db.scalars(wanted).all():
-        sub = db.get(Subscription, sub_id, with_for_update=True, populate_existing=True)
-        if sub.mandate_live and sub.mandate_cancel:
-            try:
-                cancel_mandate(db, sub, sub.mandate_cancel == "cycle_end")
-            except Exception as error:
-                log.warning("a mandate was not cancelled: %s", type(error).__name__)
+def settle_one(db: Session) -> bool:
+    """Carry out one thing owed to the provider: an automatic refund or a mandate cancellation that is due.
+    Commits. False when nothing is due; what fails is due again later."""
+    current = now()
+    refund = db.scalars(
+        select(Refund).where(Refund.auto, Refund.status == "pending", Refund.provider_refund_id.is_(None),
+                             or_(Refund.next_attempt_at.is_(None), Refund.next_attempt_at <= current))
+        .order_by(Refund.created_at).limit(1).with_for_update(skip_locked=True)
+        .execution_options(populate_existing=True)
+    ).first()  # fmt: skip
+    if refund:
+        refund.next_attempt_at = current + RETRY_CLAIM  # claimed before the call
         db.commit()
+        send_refund(db, refund.id)
+        return True
+    sub = db.scalars(
+        select(Subscription).where(Subscription.mandate_live, Subscription.mandate_cancel != "",
+                                   or_(Subscription.mandate_retry_at.is_(None),
+                                       Subscription.mandate_retry_at <= current))
+        .limit(1).with_for_update(skip_locked=True).execution_options(populate_existing=True)
+    ).first()  # fmt: skip
+    if sub is None:
+        db.commit()
+        return False
+    try:
+        cancel_mandate(db, sub, sub.mandate_cancel == "cycle_end")
+    except Exception as error:
+        log.warning("a mandate was not cancelled: %s", type(error).__name__)
+        sub.mandate_retry_at = current + timedelta(hours=1)
+    db.commit()
+    return True
+
+
+def settle(db: Session, limit: int = 100) -> None:
+    """A bounded run of `settle_one`. Webhooks and store verification leave this to the worker."""
+    for _ in range(limit):
+        if not settle_one(db):
+            return
 
 
 # -- report orders whose data is being erased ------------------------------------------------------------------
@@ -526,6 +603,14 @@ def _return_to_lots(db: Session, payment: Payment, refund: Refund) -> None:
 
 
 def fail_refund(db: Session, payment: Payment, refund: Refund) -> None:
+    """The provider did not make this refund. One that is owed by itself (`auto`) stays pending, with what it
+    holds, and is tried again later; any other is closed and staff may ask anew."""
+    if refund.auto:
+        refund.rejections += 1
+        refund.provider_refund_id = None
+        refund.next_attempt_at = now() + min(timedelta(days=1), RETRY_CLAIM * 4 ** min(refund.rejections - 1, 4))
+        alert(db, "autoRefundFailed", refund.id)
+        return
     refund.status = "failed"
     db.add(PaymentEvent(payment_id=payment.id, refund_id=refund.id, from_status="pending", to_status="failed"))
     if payment.product_type == "wallet_recharge" and (held := _held(db, refund)):
@@ -545,7 +630,9 @@ def send_refund(db: Session, refund_id: str) -> Refund:
     provider_ref, status = None, "processed"
     if payment.provider != "wallet":
         try:
-            provider_ref, status = get_gateway().refund(payment.provider_payment_id, refund.amount_paise, refund.id)
+            # the same key for a lost answer, a new one after a definite refusal
+            attempt = f"{refund.id}-{refund.rejections}" if refund.rejections else refund.id
+            provider_ref, status = get_gateway().refund(payment.provider_payment_id, refund.amount_paise, attempt)
         except Rejected:
             status = "failed"
         except Exception as error:  # the answer is unknown: it stays pending, and reconciliation reports it
@@ -659,9 +746,13 @@ def _correct_refund(db: Session, payment: Payment, refund: Refund) -> None:
     db.flush()
     set_status(db, payment, "partially_refunded" if refunded_done(db, payment.id) else "paid", correction=True)
     alert(db, "refundFailed", refund.id)
+    if refund.auto:  # still owed; nothing was to be given for this money
+        auto_refund(db, payment, "refundFailed")
     if payment.ungranted:
         return
     alert(db, "creditNoteToReverse", refund.id)  # credit notes are append-only: the accountant issues a debit note
+    if refund.auto:
+        return
     if was_full and payment.product_type == "report":
         order = db.get(ReportOrder, payment.target_id)
         if order and order.status == "refunded":

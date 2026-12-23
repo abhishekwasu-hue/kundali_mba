@@ -52,6 +52,9 @@ def _problems(db: Session, current: datetime):
                                           Payment.id.not_in(select(Invoice.payment_id)))  # fmt: skip
     for payment_id in db.scalars(uninvoiced):
         yield "missingInvoice", payment_id
+    for refund_id in db.scalars(select(Refund.id).where(Refund.auto, Refund.status == "pending",
+                                                        Refund.rejections > 0)):  # fmt: skip
+        yield "autoRefundFailed", refund_id
     for refund_id in db.scalars(select(Refund.id).where(Refund.status == "pending",
                                                         Refund.created_at < current - timedelta(days=1))):  # fmt: skip
         yield "refundPending", refund_id
