@@ -106,3 +106,10 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B80 | App gaps before payments go live | No resume or cancel for an unpaid order; recharge packs hardcoded in the app; no wallet history list; subscriptions not payable from wallet; a subscription quote does not warn about a running one. | Fix before enabling `paid_reports` or `subscriptions`. |
 | B81 | A refund the provider will never make | Retried daily; no audited close-by-hand action yet. | Add with the admin panel (M6). |
 | B82 | Recharge packs | ₹100, 200, 500, 1000; shown only when a consultation flag is on. | Owner to set. |
+| B83 | Chat images, photo upload, free first consultation, offer badges | Not built; profile photo is an https link. | Needs object storage (M7/M9). |
+| B84 | Billing start and cancel | Billing starts when both sides are connected; an unjoined session costs nothing; a cancelled request is `expired` with reason `cancelled`. | Owner to confirm. |
+| B85 | Commission on gift credit | Charged on the full cost, so the platform bears the credit. | Owner to set. |
+| B86 | TDS/TCS, commission, windows, retention | Placeholders in `config/consult.yaml`; TDS/TCS 0. | Accountant and owner. |
+| B87 | Razorpay Route | Linked account, transfer and reversal shapes built from knowledge; only the fake gateway ran. | Confirm in test mode. |
+| B88 | Several API processes | Needs `REDIS_URL` and the redis package (tested with a fake). | M9 deploy. |
+| B89 | Moderation word lists (mr, hi) | Written by an AI. | Native review. |
