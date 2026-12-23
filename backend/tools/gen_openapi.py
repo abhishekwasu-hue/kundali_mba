@@ -8,6 +8,8 @@ from fastapi.openapi.utils import get_openapi
 
 from backend.app import accounts, engagement, free, free_profiles
 from backend.app.consult import admin as consult_admin
+from backend.app.consult import appointments as consult_appointments
+from backend.app.consult import calls as consult_calls
 from backend.app.consult import directory as consult_directory
 from backend.app.consult import onboarding as consult_onboarding
 from backend.app.consult import routes as consult_routes
@@ -44,8 +46,9 @@ def document_c() -> str:
 
 def document_e() -> str:
     """M4: chat consultations (the WebSocket is described in backend/realtime/ws.py)."""
-    return _document("Consultations (M4)", consult_onboarding.router, consult_directory.router,
-                     consult_routes.router, consult_admin.router)  # fmt: skip
+    return _document("Consultations (M4, M5)", consult_onboarding.router, consult_directory.router,
+                     consult_routes.router, consult_admin.router, consult_appointments.router,
+                     consult_calls.router)  # fmt: skip
 
 
 if __name__ == "__main__":

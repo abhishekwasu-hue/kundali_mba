@@ -12,6 +12,7 @@ from backend.app.config import get_settings
 from backend.app.consult.config import consult
 from backend.app.consult.models import (
     OPEN_STATES,
+    Appointment,
     Astrologer,
     ConsultSession,
     Dispute,
@@ -54,17 +55,19 @@ def commission_bps(db: Session, astrologer: Astrologer) -> int:
 
 def settle(db: Session, s: ConsultSession) -> None:
     """Held money of an ended session becomes the platform's commission and the astrologer's earning."""
-    if not s.cost_paise:
-        return
-    astrologer = db.get(Astrologer, s.astrologer_id)
-    commission = (s.cost_paise * commission_bps(db, astrologer) + 5000) // 10000
-    net = s.cost_paise - commission
-    _post(db, [("session_hold", -s.cost_paise), ("astro_payable", net), ("revenue", commission)],
-          "session_settle", s.id)  # fmt: skip
+    if s.cost_paise:
+        earn(db, db.get(Astrologer, s.astrologer_id), s.id, s.cost_paise, s.ended_at)
+
+
+def earn(db: Session, astrologer: Astrologer, ref: str, gross: int, at: datetime) -> None:
+    """`gross` held under `ref` (a session, or an appointment with a fee) is split and recorded."""
+    commission = (gross * commission_bps(db, astrologer) + 5000) // 10000
+    net = gross - commission
+    _post(db, [("session_hold", -gross), ("astro_payable", net), ("revenue", commission)], "session_settle", ref)
     window = timedelta(days=consult(db)["dispute_window_days"])
-    db.add(Earning(id=new_id(), session_id=s.id, user_id=astrologer.user_id, astrologer_id=astrologer.id,
-                   gross_paise=s.cost_paise, commission_paise=commission, net_paise=net,
-                   available_at=s.ended_at + window, created_at=s.ended_at))  # fmt: skip
+    db.add(Earning(id=new_id(), session_id=ref, user_id=astrologer.user_id, astrologer_id=astrologer.id,
+                   gross_paise=gross, commission_paise=commission, net_paise=net, available_at=at + window,
+                   created_at=at))  # fmt: skip
     db.flush()
 
 
@@ -350,6 +353,12 @@ def problems(db: Session, current: datetime | None = None):
             gross = db.scalar(select(Earning.gross_paise).where(Earning.session_id == s.id))
             if gross != s.cost_paise:
                 yield "sessionEarningMismatch", s.id
+    for row in db.scalars(select(Appointment).execution_options(populate_existing=True)).all():
+        if held.pop(row.id, 0) != row.held_paise or (row.held_paise and row.status != "booked"):
+            yield "sessionHoldMismatch", row.id
+        earned = select(Earning.gross_paise).where(Earning.session_id == row.id)
+        if row.fee_paise and db.scalar(earned) != row.fee_paise:
+            yield "sessionEarningMismatch", row.id
     for session_id, amount in held.items():
         if amount:
             yield "sessionHoldMismatch", session_id

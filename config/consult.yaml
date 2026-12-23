@@ -14,6 +14,8 @@ max_silent_pauses: 2         # a session survives this many silences of a side; 
 flag_max_age_days: 14        # an open moderation flag older than this raises a daily alert
 rates_paise_per_minute:
   chat: {min: 500, max: 20000}
+  voice: {min: 500, max: 30000}
+  video: {min: 500, max: 40000}
 commission_bps: 3000
 commission_by_skill_bps: {}  # category override: {"vedic": 2500}; an astrologer override wins over this
 dispute_window_days: 3
@@ -27,6 +29,22 @@ payout:
   tds_bps: 0                 # owner's accountant decides; 0 = nothing withheld
   tcs_bps: 0
 agreement_version: "1"
+call_poll_seconds: 5         # how often the provider is asked who is in a call; keep well under presence_seconds
+recording: false             # calls are not recorded; true only adds the on-screen consent step (no recorder is built)
+appointments:
+  slot_minutes: 30           # grid of bookable slots inside an astrologer's hours (IST)
+  horizon_days: 14
+  min_lead_minutes: 60
+  payment_modes: [hold, prepay]  # hold = rate x min_minutes reserved; prepay = rate x the whole slot
+  early_join_minutes: 10
+  no_show_minutes: 10        # after the start time
+  reminder_minutes: [1440, 60]
+  free_cancel_hours: 24
+  late_cancel_fee_bps: 0     # share of the held amount; 0 until the owner sets it
+  user_no_show_fee_bps: 0
+  astrologer_no_show_strike: false
+  reschedule_min_hours: 2
+  max_reschedules: 2
 # Three charts of the golden set (tests/golden/charts.py) used in the skills test.
 test_charts:
   - {id: 1989-03-23_pune, birth_date: "1989-03-23", birth_time: "07:45", latitude: 18.5204, longitude: 73.8567}

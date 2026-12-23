@@ -197,10 +197,12 @@ def _silence(db: Session, s: ConsultSession, cfg: dict, at: datetime) -> None:
         end(db, s, "graceExpired", until)
 
 
-def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datetime) -> ConsultSession:
-    """A side connected, sent anything (every frame and message counts) or disconnected."""
+def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datetime,
+             media: bool = False) -> ConsultSession:  # fmt: skip
+    """A side connected, sent anything (every frame and message counts) or disconnected. In a voice or video session
+    only the call provider says so (`media`, calls.py): the app's socket is not a sign of being on the call."""
     assert side in SIDES  # noqa: S101
-    if s.state not in OPEN_STATES:
+    if s.state not in OPEN_STATES or (s.type != "chat") != media:
         return s
     cfg = consult(db)
     if present:
@@ -252,14 +254,14 @@ def _extend(db: Session, s: ConsultSession, needed_ms: int) -> int:
     return covered
 
 
-def _release(db: Session, s: ConsultSession, amount: int) -> None:
-    """Unused credit goes back to the lots it came from, last held first."""
+def release(db: Session, user_id: str, txn_id: str, amount: int) -> None:
+    """Unused credit held under `txn_id` goes back to the lots it came from, last held first."""
     query = select(LedgerEntry).where(
-        LedgerEntry.txn_id == s.id, LedgerEntry.kind == "hold", LedgerEntry.account_id != "session_hold")
+        LedgerEntry.txn_id == txn_id, LedgerEntry.kind == "hold", LedgerEntry.account_id != "session_hold")
     for entry in db.scalars(query.order_by(LedgerEntry.id.desc())).all():
         part = min(amount, -entry.amount_paise)
         if part:
-            earnings.credit_lot(db, s.user_id, entry.ref, part, "session_hold", "release", s.id)
+            earnings.credit_lot(db, user_id, entry.ref, part, "session_hold", "release", txn_id)
             amount -= part
 
 
@@ -285,7 +287,7 @@ def end(db: Session, s: ConsultSession, reason: str, at: datetime, by: str | Non
     s.active_ms, s.active_since, s.paused_at = elapsed, None, None
     s.billed_seconds, s.cost_paise = cost_of(s.rate_paise, s.billing_unit, elapsed)
     ledger.lock_wallet(db, s.user_id)
-    _release(db, s, s.hold_paise - s.cost_paise)
+    release(db, s.user_id, s.id, s.hold_paise - s.cost_paise)
     s.ended_at, s.end_reason = at, reason
     _move(db, s, "ended", at)
     earnings.settle(db, s)

@@ -176,6 +176,72 @@
     "title": "BlockIn",
     "type": "object"
    },
+   "BookIn": {
+    "properties": {
+     "astrologer_id": {
+      "maxLength": 32,
+      "title": "Astrologer Id",
+      "type": "string"
+     },
+     "pay": {
+      "default": "hold",
+      "enum": [
+       "hold",
+       "prepay"
+      ],
+      "title": "Pay",
+      "type": "string"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile Id"
+     },
+     "share_consent": {
+      "default": false,
+      "title": "Share Consent",
+      "type": "boolean"
+     },
+     "start": {
+      "format": "date-time",
+      "title": "Start",
+      "type": "string"
+     },
+     "type": {
+      "default": "chat",
+      "enum": [
+       "chat",
+       "voice",
+       "video"
+      ],
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "astrologer_id",
+     "start",
+     "platform"
+    ],
+    "title": "BookIn",
+    "type": "object"
+   },
    "CommissionIn": {
     "properties": {
      "commission_bps": {
@@ -285,6 +351,20 @@
      "text"
     ],
     "title": "MessageIn",
+    "type": "object"
+   },
+   "MoveIn": {
+    "properties": {
+     "start": {
+      "format": "date-time",
+      "title": "Start",
+      "type": "string"
+     }
+    },
+    "required": [
+     "start"
+    ],
+    "title": "MoveIn",
     "type": "object"
    },
    "OnlineIn": {
@@ -469,17 +549,48 @@
     "type": "object"
    },
    "RatesIn": {
+    "description": "Paise per minute for each kind offered; a kind left out keeps its rate.",
     "properties": {
      "chat": {
-      "exclusiveMinimum": 0.0,
-      "maximum": 10000000.0,
-      "title": "Chat",
-      "type": "integer"
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Chat"
+     },
+     "video": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Video"
+     },
+     "voice": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000000.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Voice"
      }
     },
-    "required": [
-     "chat"
-    ],
     "title": "RatesIn",
     "type": "object"
    },
@@ -624,8 +735,12 @@
       "type": "boolean"
      },
      "type": {
-      "const": "chat",
       "default": "chat",
+      "enum": [
+       "chat",
+       "voice",
+       "video"
+      ],
       "title": "Type",
       "type": "string"
      }
@@ -653,13 +768,18 @@
        "retention_days",
        "rates_paise_per_minute",
        "payout",
-       "strikes_to_suspend"
+       "strikes_to_suspend",
+       "appointments",
+       "recording"
       ],
       "title": "Key",
       "type": "string"
      },
      "value": {
       "anyOf": [
+       {
+        "type": "boolean"
+       },
        {
         "type": "integer"
        },
@@ -765,6 +885,17 @@
     "title": "TextIn",
     "type": "object"
    },
+   "TokenIn": {
+    "properties": {
+     "recording_consent": {
+      "default": false,
+      "title": "Recording Consent",
+      "type": "boolean"
+     }
+    },
+    "title": "TokenIn",
+    "type": "object"
+   },
    "ValidationError": {
     "properties": {
      "ctx": {
@@ -808,7 +939,7 @@
   }
  },
  "info": {
-  "title": "Consultations (M4)",
+  "title": "Consultations (M4, M5)",
   "version": "1"
  },
  "openapi": "3.1.0",
@@ -1952,6 +2083,475 @@
     ]
    }
   },
+  "/api/v1/appointments": {
+   "get": {
+    "operationId": "my_appointments_api_v1_appointments_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "as",
+      "required": false,
+      "schema": {
+       "default": "user",
+       "enum": [
+        "user",
+        "astrologer"
+       ],
+       "title": "As",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Cursor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 20,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "My Appointments",
+    "tags": [
+     "E"
+    ]
+   },
+   "post": {
+    "operationId": "post_appointment_api_v1_appointments_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BookIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Post Appointment",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/appointments/slots": {
+   "get": {
+    "operationId": "slots_api_v1_appointments_slots_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "maxLength": 32,
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "type",
+      "required": false,
+      "schema": {
+       "default": "chat",
+       "enum": [
+        "chat",
+        "voice",
+        "video"
+       ],
+       "title": "Type",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Slots",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/appointments/{appointment_id}": {
+   "get": {
+    "operationId": "appointment_api_v1_appointments__appointment_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "appointment_id",
+      "required": true,
+      "schema": {
+       "title": "Appointment Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Appointment",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/appointments/{appointment_id}/cancel": {
+   "post": {
+    "operationId": "post_cancel_api_v1_appointments__appointment_id__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "appointment_id",
+      "required": true,
+      "schema": {
+       "title": "Appointment Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Post Cancel",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/appointments/{appointment_id}/join": {
+   "post": {
+    "operationId": "post_join_api_v1_appointments__appointment_id__join_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "appointment_id",
+      "required": true,
+      "schema": {
+       "title": "Appointment Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Post Join",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/appointments/{appointment_id}/reschedule": {
+   "post": {
+    "operationId": "post_reschedule_api_v1_appointments__appointment_id__reschedule_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "appointment_id",
+      "required": true,
+      "schema": {
+       "title": "Appointment Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MoveIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Post Reschedule",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/appointments/{appointment_id}/start": {
+   "post": {
+    "operationId": "post_start_api_v1_appointments__appointment_id__start_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "appointment_id",
+      "required": true,
+      "schema": {
+       "title": "Appointment Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Post Start",
+    "tags": [
+     "E"
+    ]
+   }
+  },
   "/api/v1/astrologer/agreement": {
    "post": {
     "operationId": "agreement_api_v1_astrologer_agreement_post",
@@ -3003,6 +3603,25 @@
     ]
    }
   },
+  "/api/v1/calls/webhook": {
+   "post": {
+    "operationId": "webhook_api_v1_calls_webhook_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Webhook",
+    "tags": [
+     "E"
+    ]
+   }
+  },
   "/api/v1/favourites": {
    "get": {
     "operationId": "my_favourites_api_v1_favourites_get",
@@ -3983,6 +4602,66 @@
      }
     },
     "summary": "Review",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/rtc-token": {
+   "post": {
+    "operationId": "rtc_token_api_v1_sessions__session_id__rtc_token_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TokenIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Rtc Token",
     "tags": [
      "E"
     ]

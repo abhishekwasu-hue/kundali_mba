@@ -14,6 +14,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
 from backend.app.consult.models import (
+    Appointment,
     Astrologer,
     AstrologerStrike,
     ConsultSession,
@@ -79,7 +80,7 @@ ANONYMISE: dict[type, dict] = {
     Astrologer: {"status": "suspended", "online": False, "bio_enc": None, "display_name": "", "photo_url": "",
                  "linked_account_id": None},
     ConsultSession: {"questions_enc": None}, Message: {}, SessionSummary: {}, Review: {"text_enc": None},
-    ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {},
+    ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {}, Appointment: {"profile_id": None},
 }  # fmt: skip
 
 

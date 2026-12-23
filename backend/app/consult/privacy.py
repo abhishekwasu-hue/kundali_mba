@@ -6,6 +6,7 @@ from sqlalchemy.orm import Session
 from backend.app.consult.earnings import outstanding
 from backend.app.consult.models import (
     OPEN_STATES,
+    Appointment,
     Astrologer,
     AstrologerNote,
     Block,
@@ -22,6 +23,9 @@ def delete_blocker(db: Session, user: User) -> str | None:
     either = or_(ConsultSession.user_id == user.id, ConsultSession.astrologer_id.in_(mine))
     if db.scalar(select(ConsultSession.id).where(either, ConsultSession.state.in_(OPEN_STATES)).limit(1)):
         return "sessionOpen"
+    booked = or_(Appointment.user_id == user.id, Appointment.astrologer_id.in_(mine))
+    if db.scalar(select(Appointment.id).where(booked, Appointment.status == "booked").limit(1)):
+        return "appointmentBooked"
     disputed = or_(Dispute.user_id == user.id, Dispute.astrologer_id.in_(mine))
     if db.scalar(select(func.count()).select_from(Dispute).where(disputed, Dispute.status == "open")):
         return "disputeOpen"

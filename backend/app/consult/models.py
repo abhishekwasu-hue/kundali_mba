@@ -108,6 +108,8 @@ class ConsultSession(Base):
     astrologer_seen_at: Mapped[datetime | None] = mapped_column(DateTime)
     low_warned: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     last_seq: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # a call room of this session exists at the provider and must be deleted when the session is over
+    room_open: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
     questions_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
     created_at: Mapped[datetime] = _when()
 
@@ -263,6 +265,42 @@ class PayoutItem(Base):
     payout_id: Mapped[str] = mapped_column(String(32), primary_key=True)
     earning_id: Mapped[str] = mapped_column(String(32), primary_key=True)
     amount_paise: Mapped[int] = mapped_column(Integer)
+
+
+BUSY_SLOT = ("booked", "started")
+
+
+class Appointment(Base):
+    """A booked slot. `held_paise` is set aside in the ledger (txn = id) while `booked`, and 0 afterwards. The two
+    partial unique indexes make a double booking impossible, whatever the code does."""
+
+    __tablename__ = "appointments"
+    __table_args__ = tuple(
+        Index(f"ux_appointments_slot_{column}", column, "start_at", unique=True,
+              sqlite_where=text(f"status IN {BUSY_SLOT}"), postgresql_where=text(f"status IN {BUSY_SLOT}"))
+        for column in ("astrologer_id", "user_id")
+    )  # fmt: skip
+    id: Mapped[str] = _id()
+    user_id: Mapped[str] = _user()
+    astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
+    type: Mapped[str] = mapped_column(String(8), info=PERSONAL)
+    platform: Mapped[str] = mapped_column(String(8), info=PERSONAL)
+    start_at: Mapped[datetime] = mapped_column(DateTime, index=True, info=PERSONAL)  # UTC
+    end_at: Mapped[datetime] = mapped_column(DateTime)
+    pay: Mapped[str] = mapped_column(String(8), info=PERSONAL)  # hold|prepay
+    rate_paise: Mapped[int] = _money()
+    held_paise: Mapped[int] = _money()
+    fee_paise: Mapped[int] = _money()
+    status: Mapped[str] = mapped_column(String(20), default="booked", index=True, info=PERSONAL)
+    session_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    profile_id: Mapped[str | None] = mapped_column(String(32), info=PERSONAL)
+    user_joined_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
+    astrologer_joined_at: Mapped[datetime | None] = mapped_column(DateTime)
+    reminders: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # bit per reminder sent
+    reschedules: Mapped[int] = mapped_column(Integer, default=0, server_default="0")
+    # moved at short notice: a later cancellation still costs the late fee
+    late_locked: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")
+    created_at: Mapped[datetime] = _when()
 
 
 APPEND_ONLY["session_events"] = ()

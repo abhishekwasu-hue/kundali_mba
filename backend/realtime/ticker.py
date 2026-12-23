@@ -4,7 +4,7 @@ import asyncio
 import logging
 
 from backend.app import db
-from backend.app.consult import billing
+from backend.app.consult import billing, calls
 from backend.realtime.bus import publish_events
 
 log = logging.getLogger(__name__)
@@ -12,6 +12,7 @@ log = logging.getLogger(__name__)
 
 def once() -> None:
     with db.session() as session:
+        publish_events(calls.sync(session))  # first: a side the provider confirms is not silent
         publish_events(billing.run_due(session))
 
 
