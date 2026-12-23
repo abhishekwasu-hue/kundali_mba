@@ -3,15 +3,19 @@ from datetime import date
 
 import pytest
 
+from backend import i18n
 from backend.narrator.schema import Analysis, Paragraph, Person, Question, Section
 from backend.narrator.template import TemplateNarrator
-from backend.narrator.validator import Facts, _check_text, contains, validate
+from backend.narrator.validator import Facts, _check_text, contains, signs_in, validate
 from backend.tests.conftest import make_case
 
 PERSON = Person(
     first_name="Asha", activity="job_government", hours_per_day=11, days_per_week=6,
     questions=[Question(category="career", text="Will I grow at work?"), Question(category="money", text="Savings?")],
 )  # fmt: skip
+
+
+DEVANAGARI = str.maketrans("0123456789", "०१२३४५६७८९")
 
 
 @pytest.mark.parametrize("lang", ["mr", "hi", "en"])
@@ -166,3 +170,49 @@ def test_cancer_the_sign_may_be_entered(cases):
     facts = Facts(*cases[0], PERSON)
     assert not _check_text("Jupiter moves into Cancer.", "en", facts)
     assert _check_text("This may cause Cancer.", "en", facts)
+
+
+@pytest.mark.parametrize(
+    ("lang", "template"),
+    [("en", "Act on {d} June."), ("en", "Act on June {d}."), ("mr", "{d} जूनला काम करा."), ("hi", "{d} जून को काम करें।"),
+     ("mr", "{d} ते {d} जून या दिवसांत काम करा.")],
+)  # fmt: skip
+def test_a_date_without_a_year_must_be_in_the_data(cases, lang, template):
+    facts = Facts(*cases[0], PERSON)
+    day = next(d for d in range(1, 29) if (d, 6) not in facts.window_days(facts.days))
+    text = template.format(d=day if lang == "en" else str(day).translate(DEVANAGARI))
+    assert f"date not in data: {day} " in " ".join(_check_text(text, lang, facts))
+
+
+@pytest.mark.parametrize("lang", ["en", "mr", "hi"])
+def test_a_date_of_the_timeline_may_be_written_without_its_year(cases, lang):
+    chart, transits, report = cases[0]
+    facts = Facts(chart, transits, report, PERSON)
+    day = transits.events[0].date
+    month = i18n.name("months", day.month, lang)
+    text = f"{str(day.day) if lang == 'en' else str(day.day).translate(DEVANAGARI)} {month}."
+    assert not [x for x in _check_text(text, lang, facts) if x.startswith("date not in data")]
+
+
+@pytest.mark.parametrize(
+    ("lang", "written", "sign"),
+    [("mr", "गुरू मीनेत येतो.", 11), ("mr", "तो मेषात आहे.", 0), ("mr", "शनी कर्केत आहे.", 3),
+     ("mr", "तो कन्येत आहे.", 5), ("mr", "तो तुळेत आहे.", 6), ("hi", "गुरु मीन में है।", 11),
+     ("hi", "वह मेष में है।", 0), ("hi", "वह तुला में है।", 6)],
+)  # fmt: skip
+def test_a_sign_is_recognised_in_its_inflected_forms(lang, written, sign):
+    assert [index for _, index in signs_in(written, lang)] == [sign]
+
+
+@pytest.mark.parametrize(("lang", "written"), [("mr", "हे तुला सांगतो."), ("mr", "धनात वाढ होते."), ("hi", "मेषपालन")])
+def test_an_ordinary_word_is_not_taken_for_a_sign(lang, written):
+    assert not signs_in(written, lang)
+
+
+@pytest.mark.parametrize("lang", ["mr", "hi"])
+def test_a_sign_that_is_not_in_the_data_is_refused_without_the_word_for_sign(cases, lang):
+    facts = Facts(*cases[0], PERSON)
+    missing = next(i for i in range(12) if i not in facts.signs)
+    label = i18n.sign(missing, lang)
+    text = f"गुरू {label}मध्ये आहे." if lang == "mr" else f"गुरु {label} में है।"
+    assert f"sign not in data: {label}" in _check_text(text, lang, facts)

@@ -9,6 +9,7 @@ from backend import i18n
 from backend.findings import Report
 from backend.narrator.schema import Analysis, Person, section_ids
 from engine.models import Chart, Transits
+from engine.transits import DAYS_AHEAD, DAYS_BACK
 
 HERE = Path(__file__).parent
 # Devanagari without the danda (U+0964, U+0965), which ends a sentence.
@@ -38,7 +39,18 @@ def contains(text: str, phrase: str) -> bool:
 class Facts:
     """Everything the text is allowed to mention."""
 
+    def window_days(self, days: set[date]) -> set[tuple[int, int]]:
+        return {(d.day, d.month) for d in days if self.window[0] <= d <= self.window[1]}
+
+    def without_name(self, text: str) -> str:
+        """A person's name may hold a word that is also a sign (सिंह, कन्या)."""
+        for name in self.names:
+            text = re.sub(rf"(?<!{_WORD}){re.escape(name)}(?!{_WORD})", "", text)
+        return text
+
     def __init__(self, chart: Chart, transits: Transits, report: Report, person: Person) -> None:
+        self.window = (report.as_of - timedelta(days=DAYS_BACK), report.as_of + timedelta(days=DAYS_AHEAD))
+        self.names = [person.first_name]
         dates: list[date] = [chart.birth.birth_date, report.as_of]
         self.dasha_pairs: set[tuple[str, str]] = set()
 
@@ -61,6 +73,9 @@ class Facts:
         dates += [d for s in transits.saturn_periods for d in (s.start, s.end)]
         dates += [e.date for e in transits.events]
         dates += [d for s in transits.stays for d in (s.start, s.end)]
+        if report.transit:
+            dates += [d for c in report.transit.comparables.values() for w in (c.past, c.ahead) if w
+                      for d in (w.start, w.end)]  # fmt: skip
         self.days = set(dates)
         self.month_years = {(d.month, d.year) for d in dates}
         self.years = {d.year for d in dates}
@@ -113,6 +128,51 @@ def _plain(text: str, lang: str) -> str:
     return re.sub(r"(?<!\d)((?:18|19|20|21)\d\d)-(\d\d)-(\d\d)(?!\d)", iso, plain)
 
 
+# Marathi joins its case endings to the sign's name (मीनेत, मेषात, कर्केच्या); Hindi writes them apart.
+_ENDINGS = r"(?:ेत|ेतून|ेतील|ेच्या|ेचा|ेची|ेचे|ेला|ेतच|ात|ातून|ातील|ेमध्ये|ामध्ये|च्या|चा|ची|चे|ला|त|तून|तील|मध्ये)"
+_STEMS = {"mr": {"कन्या": ("कन्य",), "तूळ": ("तूळ", "तुळ"), "धनू": ("धनू", "धनु"), "सिंह": ("सिंह",)}}
+
+
+@cache
+def _sign_patterns(lang: str) -> tuple[tuple[str, int, re.Pattern], ...]:
+    out = []
+    for index in range(12):
+        label = i18n.sign(index, lang)
+        if lang == "en":
+            pattern = rf"\b{label}\b"
+        else:
+            forms = [re.escape(label)]
+            if lang == "mr":
+                forms += [f"{re.escape(stem)}{_ENDINGS}" for stem in _STEMS["mr"].get(label, (label,))]
+            pattern = rf"(?<!{_WORD})(?:{'|'.join(forms)})(?!{_WORD})"
+        out.append((label, index, re.compile(pattern)))
+    return tuple(out)
+
+
+def signs_in(text: str, lang: str) -> list[tuple[str, int]]:
+    """Every sign named in the text, in any of its forms."""
+    return [(label, index) for label, index, pattern in _sign_patterns(lang) if pattern.search(text)]
+
+
+def _yearless_dates(plain: str, lang: str) -> list[tuple[int, int, str]]:
+    """Dates written as a day and a month only: (day, month, as written)."""
+    months = {i18n.name("months", m, lang): m for m in range(1, 13)}
+    names = "|".join(months)
+    tail = rf"(?:ला|पर्यंत|पासून|च्या|चा|ची|चे|त|मध्ये)?(?!{_WORD})"
+    # full dates have been checked already
+    rest = re.sub(rf"(?<!\d)\d{{1,2}}\s+(?:{names})\s+\d{{4}}", " ", plain)
+    found = []
+    joiner = r"(?:-|–|to|and|ते|से|आणि|और)"
+    for first, day, month in re.findall(
+        rf"(?<![\d.])(?:(\d{{1,2}})\s*{joiner}\s*)?(\d{{1,2}})(?![\d.])\s+({names}){tail}", rest
+    ):
+        found += [(int(d), months[month], f"{d} {month}") for d in (first, day) if d]
+    if lang == "en":
+        for month, day in re.findall(rf"\b({names})\s+(\d{{1,2}})(?:st|nd|rd|th)?(?!\.?\d|\w)", rest):
+            found.append((int(day), months[month], f"{day} {month}"))
+    return found
+
+
 def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | None = None) -> list[str]:
     problems = []
     # Cancer the sign is not cancer the illness.
@@ -153,13 +213,13 @@ def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | No
         if not _known_degree(value, facts.degrees):
             problems.append(f"degree not in data: {value}")
 
-    signs = {i18n.sign(i, lang): i for i in range(12)}
-    # Sign names double as ordinary words (e.g. कन्या, सिंह), so only "<sign> sign / रास / राशि" is checked.
-    for label, index in signs.items():
-        if (
-            re.search(rf"(?<!{_WORD}){label}\s+(?:sign|rashi|lagna|रास|राशी|राशि|लग्न)", text)
-            and index not in (facts.signs if signs_allowed is None else signs_allowed)
-        ):
+    # a date without a year must be a date of something inside the report window
+    for day, month, written in _yearless_dates(plain, lang):
+        if (day, month) not in facts.window_days(facts.days):
+            problems.append(f"date not in data: {written}")
+
+    for label, index in signs_in(text, lang):
+        if index not in (facts.signs if signs_allowed is None else signs_allowed):
             problems.append(f"sign not in data: {label}")
     planets = {
         i18n.planet(p, lang): p
@@ -181,23 +241,23 @@ def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | No
     return problems
 
 
-SIGN_WORDS = r"(?:sign|rashi|lagna|रास|राशी|राशि|लग्न)"
 FOCUS_WORDS, OTHER_WORDS = 120, 20
 FOCUS_PARAGRAPHS, OTHER_SENTENCES = (3, 5), 2
 SENTENCES = {"moon": 1}  # the Moon gets one sentence only
 
 
-def _own_facts(planet, texts, lang, facts: Facts, signs: dict[str, int], allowed: set[int]) -> list[str]:
-    """Signs, full dates and degrees in a planet's own paragraphs must be that planet's."""
+def _own_facts(planet, texts, lang, facts: Facts, allowed: set[int]) -> list[str]:
+    """Signs, dates and degrees in a planet's own paragraphs must be that planet's."""
     problems = []
     months = {i18n.name("months", m, lang): m for m in range(1, 13)}
     for text in texts:
         plain = _plain(text, lang)
-        for label, index in signs.items():
-            # English sign names are unambiguous; in Marathi and Hindi some are ordinary words as well
-            pattern = rf"\b{label}\b" if lang == "en" else rf"(?<!{_WORD}){label}\s+{SIGN_WORDS}"
-            if re.search(pattern, text) and index not in allowed:
+        for label, index in signs_in(text, lang):
+            if index not in allowed:
                 problems.append(f"{planet} is never in {label} in the data")
+        for day, month, written in _yearless_dates(plain, lang):
+            if (day, month) not in facts.window_days(facts.planet_days[planet]):
+                problems.append(f"{written} is not a date of {planet}")
         for day, month, year in re.findall(rf"(?<!\d)(\d{{1,2}})\s+({'|'.join(months)})\s+(\d{{4}})", plain):
             stated = (int(day), months[month], int(year))
             if not any((d.day, d.month, d.year) == stated for d in facts.planet_days[planet]):
@@ -219,7 +279,6 @@ def _planet_section(section, lang: str, facts: Facts) -> list[str]:
     groups: dict[str, list[str]] = {}
     for paragraph in section.paragraphs:
         groups.setdefault(paragraph.planet, []).append(paragraph.text)
-    signs = {i18n.sign(i, lang): i for i in range(12)}
     for planet, allowed in facts.planet_signs.items():
         texts = groups.get(planet, [])
         if not texts:
@@ -237,7 +296,7 @@ def _planet_section(section, lang: str, facts: Facts) -> list[str]:
             limit = SENTENCES.get(planet, OTHER_SENTENCES)
             if sum(len(re.findall(r"[.।!?](?=\s|$)", t)) for t in texts) > limit:
                 problems.append(f"planet {planet}: at most {limit} sentence(s)")
-        problems += _own_facts(planet, texts, lang, facts, signs, allowed)
+        problems += _own_facts(planet, [facts.without_name(t) for t in texts], lang, facts, allowed)
     if "key_dates" not in groups:
         problems.append("the list of key dates is missing")
     unknown = set(groups) - set(facts.planet_signs) - {"key_dates"}
@@ -259,7 +318,7 @@ def validate(
     for section in analysis.sections:
         problems = [] if section.paragraphs else ["section is empty"]
         for paragraph in section.paragraphs:
-            text = paragraph.text
+            text = facts.without_name(paragraph.text)
             if facts.own_text.strip():
                 for own in (q.text for q in person.questions):
                     text = text.replace(own, "")
