@@ -47,8 +47,9 @@ Content
 
 Money (before phase A sells)
 - [ ] Razorpay test mode: purchase, webhook, refund, reconciliation; then live keys with one small real purchase
-- [ ] Play billing: **the real store adapter is not built** (M3 has the interface only), so Android cannot sell digital
-      goods yet; decide between building it and selling on the web only
+- [ ] **To be built first: the app has no payment SDK** (`app/lib/payments.dart` has no provider), neither Razorpay
+      checkout on the web nor Play billing on Android, and there is no real Play store adapter on the server. With keys
+      and prices alone the app still says payments are not available, so phase A can sell nothing yet.
 - [ ] Payouts verified in Razorpay test mode before `RAZORPAY_PAYOUTS_LIVE=true`
 
 Calls (before phase C)
