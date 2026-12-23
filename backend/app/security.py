@@ -39,6 +39,14 @@ def decrypt(token: str):
     return json.loads(_fernet().decrypt(token.encode()))
 
 
+def encrypt_bytes(data: bytes) -> bytes:
+    return _fernet().encrypt(data)
+
+
+def decrypt_bytes(data: bytes) -> bytes:
+    return _fernet().decrypt(data)
+
+
 def keyed_hash(value: str) -> str:
     return hmac.new(_derive("hash", get_settings().secret_key), value.encode(), hashlib.sha256).hexdigest()
 
@@ -51,16 +59,19 @@ def new_otp() -> str:
     return f"{secrets.randbelow(10**6):06d}"
 
 
-def make_token(user_id: str, days: int = TOKEN_DAYS) -> str:
-    body = f"{user_id}.{int(time.time()) + days * 86400}"
+def make_token(user_id: str, version: int = 0, seconds: int = TOKEN_DAYS * 86400) -> str:
+    issued = int(time.time())
+    body = f"{user_id}.{issued + seconds}.{issued}.{version}"
     return f"{body}.{keyed_hash('token:' + body)}"
 
 
-def read_token(token: str) -> str | None:
+def read_token(token: str) -> tuple[str, int, int] | None:
+    """(user id, issued at, token version) of a genuine, unexpired token. The version is checked by the caller."""
     try:
-        user_id, expires, signature = token.split(".")
-        good = hmac.compare_digest(signature, keyed_hash(f"token:{user_id}.{expires}"))
-        return user_id if good and int(expires) > time.time() else None
+        user_id, expires, issued, version, signature = token.split(".")
+        expected = keyed_hash(f"token:{user_id}.{expires}.{issued}.{version}")
+        good = hmac.compare_digest(signature.encode(), expected.encode())
+        return (user_id, int(issued), int(version)) if good and int(expires) > time.time() else None
     except (ValueError, TypeError):
         return None
 

@@ -1,0 +1,1742 @@
+{
+ "components": {
+  "schemas": {
+   "BirthData": {
+    "properties": {
+     "birth_date": {
+      "format": "date",
+      "title": "Birth Date",
+      "type": "string"
+     },
+     "birth_time": {
+      "default": "12:00:00",
+      "format": "time",
+      "title": "Birth Time",
+      "type": "string"
+     },
+     "latitude": {
+      "maximum": 66.5,
+      "minimum": -66.5,
+      "title": "Latitude",
+      "type": "number"
+     },
+     "longitude": {
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Longitude",
+      "type": "number"
+     },
+     "place_name": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Place Name",
+      "type": "string"
+     },
+     "time_accuracy": {
+      "default": "exact",
+      "enum": [
+       "exact",
+       "approximate_15min",
+       "unknown"
+      ],
+      "title": "Time Accuracy",
+      "type": "string"
+     },
+     "time_standard": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Time Standard"
+     },
+     "utc_offset_minutes": {
+      "anyOf": [
+       {
+        "maximum": 900.0,
+        "minimum": -840.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Utc Offset Minutes"
+     }
+    },
+    "required": [
+     "birth_date",
+     "latitude",
+     "longitude"
+    ],
+    "title": "BirthData",
+    "type": "object"
+   },
+   "ConsentIn": {
+    "properties": {
+     "purpose": {
+      "enum": [
+       "terms",
+       "privacy",
+       "storage",
+       "improve",
+       "marketing"
+      ],
+      "title": "Purpose",
+      "type": "string"
+     },
+     "version": {
+      "pattern": "^[A-Za-z0-9._-]{1,32}$",
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "purpose",
+     "version"
+    ],
+    "title": "ConsentIn",
+    "type": "object"
+   },
+   "DeviceIn": {
+    "properties": {
+     "platform": {
+      "enum": [
+       "android",
+       "ios",
+       "web"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "token": {
+      "maxLength": 4096,
+      "minLength": 8,
+      "title": "Token",
+      "type": "string"
+     }
+    },
+    "required": [
+     "token",
+     "platform"
+    ],
+    "title": "DeviceIn",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "IdTokenIn": {
+    "properties": {
+     "id_token": {
+      "maxLength": 8000,
+      "minLength": 20,
+      "title": "Id Token",
+      "type": "string"
+     },
+     "link": {
+      "default": false,
+      "title": "Link",
+      "type": "boolean"
+     },
+     "nonce": {
+      "maxLength": 200,
+      "minLength": 20,
+      "title": "Nonce",
+      "type": "string"
+     }
+    },
+    "required": [
+     "id_token",
+     "nonce"
+    ],
+    "title": "IdTokenIn",
+    "type": "object"
+   },
+   "Karma": {
+    "properties": {
+     "activity": {
+      "default": "other",
+      "enum": [
+       "job_government",
+       "job_private",
+       "business",
+       "farming",
+       "profession",
+       "student",
+       "homemaker",
+       "retired",
+       "looking",
+       "other"
+      ],
+      "title": "Activity",
+      "type": "string"
+     },
+     "days_per_week": {
+      "default": 6,
+      "maximum": 7.0,
+      "minimum": 1.0,
+      "title": "Days Per Week",
+      "type": "integer"
+     },
+     "exercise": {
+      "default": "none",
+      "enum": [
+       "none",
+       "sometimes",
+       "daily"
+      ],
+      "title": "Exercise",
+      "type": "string"
+     },
+     "goals": {
+      "default": [],
+      "items": {
+       "maxLength": 60,
+       "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Goals",
+      "type": "array"
+     },
+     "goals_text": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Goals Text",
+      "type": "string"
+     },
+     "hours_per_day": {
+      "default": 8,
+      "maximum": 16.0,
+      "minimum": 0.0,
+      "title": "Hours Per Day",
+      "type": "integer"
+     },
+     "job_title": {
+      "default": "",
+      "maxLength": 100,
+      "title": "Job Title",
+      "type": "string"
+     },
+     "meditation": {
+      "default": "none",
+      "enum": [
+       "none",
+       "sometimes",
+       "daily"
+      ],
+      "title": "Meditation",
+      "type": "string"
+     },
+     "other_activities": {
+      "default": [],
+      "items": {
+       "maxLength": 60,
+       "type": "string"
+      },
+      "maxItems": 12,
+      "title": "Other Activities",
+      "type": "array"
+     },
+     "responsibilities": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Responsibilities",
+      "type": "string"
+     },
+     "wake_time": {
+      "default": "",
+      "maxLength": 5,
+      "title": "Wake Time",
+      "type": "string"
+     }
+    },
+    "title": "Karma",
+    "type": "object"
+   },
+   "MePatch": {
+    "properties": {
+     "age_confirmed": {
+      "anyOf": [
+       {
+        "type": "boolean"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Age Confirmed"
+     },
+     "horoscope_profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Horoscope Profile Id"
+     },
+     "lang": {
+      "anyOf": [
+       {
+        "enum": [
+         "mr",
+         "hi",
+         "en"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lang"
+     }
+    },
+    "title": "MePatch",
+    "type": "object"
+   },
+   "NotificationSettingsIn": {
+    "properties": {
+     "categories": {
+      "additionalProperties": {
+       "type": "boolean"
+      },
+      "default": {},
+      "propertyNames": {
+       "enum": [
+        "account",
+        "reports",
+        "horoscope",
+        "alerts",
+        "consultations",
+        "offers"
+       ]
+      },
+      "title": "Categories",
+      "type": "object"
+     },
+     "quiet_hours": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/QuietHours"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "utc_offset_minutes": {
+      "default": 330,
+      "maximum": 900.0,
+      "minimum": -840.0,
+      "title": "Utc Offset Minutes",
+      "type": "integer"
+     }
+    },
+    "title": "NotificationSettingsIn",
+    "type": "object"
+   },
+   "PhoneRequest": {
+    "properties": {
+     "phone": {
+      "pattern": "^\\+[1-9]\\d{7,14}$",
+      "title": "Phone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "phone"
+    ],
+    "title": "PhoneRequest",
+    "type": "object"
+   },
+   "PhoneVerify": {
+    "properties": {
+     "code": {
+      "pattern": "^\\d{6}$",
+      "title": "Code",
+      "type": "string"
+     },
+     "link": {
+      "default": false,
+      "title": "Link",
+      "type": "boolean"
+     },
+     "phone": {
+      "pattern": "^\\+[1-9]\\d{7,14}$",
+      "title": "Phone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "phone",
+     "code"
+    ],
+    "title": "PhoneVerify",
+    "type": "object"
+   },
+   "ProfileIn": {
+    "properties": {
+     "birth": {
+      "$ref": "#/components/schemas/BirthData"
+     },
+     "daily_horoscope": {
+      "default": false,
+      "title": "Daily Horoscope",
+      "type": "boolean"
+     },
+     "gender": {
+      "anyOf": [
+       {
+        "enum": [
+         "male",
+         "female"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Gender"
+     },
+     "karma": {
+      "$ref": "#/components/schemas/Karma",
+      "default": {
+       "activity": "other",
+       "days_per_week": 6,
+       "exercise": "none",
+       "goals": [],
+       "goals_text": "",
+       "hours_per_day": 8,
+       "job_title": "",
+       "meditation": "none",
+       "other_activities": [],
+       "responsibilities": "",
+       "wake_time": ""
+      }
+     },
+     "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "permission_confirmed": {
+      "default": false,
+      "title": "Permission Confirmed",
+      "type": "boolean"
+     },
+     "questions": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/QuestionIn"
+      },
+      "maxItems": 10,
+      "title": "Questions",
+      "type": "array"
+     },
+     "relation": {
+      "default": "self",
+      "enum": [
+       "self",
+       "spouse",
+       "child",
+       "parent",
+       "sibling",
+       "relative",
+       "friend",
+       "other"
+      ],
+      "title": "Relation",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "birth"
+    ],
+    "title": "ProfileIn",
+    "type": "object"
+   },
+   "QuestionIn": {
+    "properties": {
+     "category": {
+      "default": "other",
+      "enum": [
+       "career",
+       "money",
+       "education",
+       "family",
+       "marriage",
+       "health_lifestyle",
+       "business",
+       "other"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Text",
+      "type": "string"
+     },
+     "topic": {
+      "anyOf": [
+       {
+        "enum": [
+         "career",
+         "money",
+         "trading",
+         "education",
+         "marriage",
+         "children",
+         "home",
+         "health",
+         "travel",
+         "spiritual",
+         "timing"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Topic"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "QuestionIn",
+    "type": "object"
+   },
+   "QuietHours": {
+    "properties": {
+     "from": {
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "From",
+      "type": "string"
+     },
+     "to": {
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "To",
+      "type": "string"
+     }
+    },
+    "required": [
+     "from",
+     "to"
+    ],
+    "title": "QuietHours",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Accounts and profiles (M1)",
+  "version": "1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/auth/apple": {
+   "post": {
+    "operationId": "apple_api_v1_auth_apple_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IdTokenIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Apple",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/auth/google": {
+   "post": {
+    "operationId": "google_api_v1_auth_google_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/IdTokenIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Google",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/auth/logout": {
+   "post": {
+    "description": "Every token of the account stops working, and its devices stop receiving pushes.",
+    "operationId": "logout_api_v1_auth_logout_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Logout",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/auth/nonce": {
+   "post": {
+    "description": "A server-made, short-lived, single-use value for the Google or Apple token.",
+    "operationId": "nonce_api_v1_auth_nonce_post",
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     }
+    },
+    "summary": "Nonce",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/auth/phone/request": {
+   "post": {
+    "operationId": "phone_request_api_v1_auth_phone_request_post",
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PhoneRequest"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Phone Request",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/auth/phone/verify": {
+   "post": {
+    "operationId": "phone_verify_api_v1_auth_phone_verify_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PhoneVerify"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Phone Verify",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/devices": {
+   "post": {
+    "operationId": "register_device_api_v1_devices_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DeviceIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Register Device",
+    "tags": [
+     "H"
+    ]
+   }
+  },
+  "/api/v1/me": {
+   "get": {
+    "operationId": "get_me_api_v1_me_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Me",
+    "tags": [
+     "A"
+    ]
+   },
+   "patch": {
+    "operationId": "patch_me_api_v1_me_patch",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MePatch"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Patch Me",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/me/consents": {
+   "get": {
+    "operationId": "list_consents_api_v1_me_consents_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Consents",
+    "tags": [
+     "A"
+    ]
+   },
+   "post": {
+    "operationId": "give_consent_api_v1_me_consents_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ConsentIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Give Consent",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/me/consents/{purpose}": {
+   "delete": {
+    "operationId": "withdraw_consent_api_v1_me_consents__purpose__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "purpose",
+      "required": true,
+      "schema": {
+       "title": "Purpose",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Withdraw Consent",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/me/delete": {
+   "delete": {
+    "operationId": "cancel_deletion_api_v1_me_delete_delete",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Deletion",
+    "tags": [
+     "A"
+    ]
+   },
+   "post": {
+    "operationId": "request_deletion_api_v1_me_delete_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Request Deletion",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/me/export": {
+   "post": {
+    "operationId": "request_export_api_v1_me_export_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Request Export",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/me/export/{export_id}": {
+   "get": {
+    "description": "The zip when it is ready; before that, the job's status.",
+    "operationId": "get_export_api_v1_me_export__export_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "export_id",
+      "required": true,
+      "schema": {
+       "title": "Export Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Export",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/me/notification-settings": {
+   "get": {
+    "operationId": "get_notification_settings_api_v1_me_notification_settings_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Notification Settings",
+    "tags": [
+     "H"
+    ]
+   },
+   "put": {
+    "operationId": "put_notification_settings_api_v1_me_notification_settings_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NotificationSettingsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Notification Settings",
+    "tags": [
+     "H"
+    ]
+   }
+  },
+  "/api/v1/notifications": {
+   "get": {
+    "operationId": "inbox_api_v1_notifications_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Inbox",
+    "tags": [
+     "H"
+    ]
+   }
+  },
+  "/api/v1/notifications/{notification_id}/read": {
+   "post": {
+    "operationId": "mark_read_api_v1_notifications__notification_id__read_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "notification_id",
+      "required": true,
+      "schema": {
+       "title": "Notification Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Mark Read",
+    "tags": [
+     "H"
+    ]
+   }
+  },
+  "/api/v1/profiles": {
+   "get": {
+    "operationId": "list_profiles_api_v1_profiles_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Profiles",
+    "tags": [
+     "A"
+    ]
+   },
+   "post": {
+    "operationId": "create_profile_api_v1_profiles_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Profile",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/profiles/{profile_id}": {
+   "delete": {
+    "operationId": "delete_profile_api_v1_profiles__profile_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Profile",
+    "tags": [
+     "A"
+    ]
+   },
+   "put": {
+    "operationId": "update_profile_api_v1_profiles__profile_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Update Profile",
+    "tags": [
+     "A"
+    ]
+   }
+  },
+  "/api/v1/profiles/{profile_id}/history": {
+   "get": {
+    "operationId": "profile_history_api_v1_profiles__profile_id__history_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Profile History",
+    "tags": [
+     "A"
+    ]
+   }
+  }
+ }
+}
