@@ -5,8 +5,8 @@ Hindu sunrise (centre of the disc, no refraction); moonrise and moonset are the 
 `basis` strings name the classical text or the standard method only; they are not for user-facing reports.
 """
 
+from datetime import UTC, datetime, time, timedelta, timezone, tzinfo
 from datetime import date as Date
-from datetime import datetime, time, timedelta, timezone, tzinfo
 from zoneinfo import ZoneInfo
 
 from pydantic import BaseModel
@@ -113,7 +113,9 @@ def hora_lords(weekday: int) -> list[str]:
 
 
 def _split(start: datetime, end: datetime, parts: int) -> list[tuple[datetime, datetime]]:
-    edges = [start + (end - start) * i / parts for i in range(parts + 1)]
+    # Split elapsed time, not wall-clock time: subtraction inside one ZoneInfo ignores a clock change.
+    first, last = start.astimezone(UTC), end.astimezone(UTC)
+    edges = [(first + (last - first) * i / parts).astimezone(start.tzinfo) for i in range(parts + 1)]
     return list(zip(edges, edges[1:], strict=False))
 
 
@@ -209,7 +211,9 @@ def day_panchang(
     def karana(index: int) -> str:
         return karana_name(index * 6 + 3)
 
-    moon_events = {e: eph.next_moon_event(midnight, lat, lon, e) for e in ("rise", "set")}
+    next_midnight = datetime.combine(day + timedelta(days=1), time(), tzinfo=tz).timestamp() / 86400 + 2440587.5
+    civil = next_midnight - midnight  # 23 or 25 hours when the clock changes
+    moon_events = {e: eph.next_moon_event(midnight, lat, lon, e, days=civil) for e in ("rise", "set")}
     weekday = _weekday(day)
     sunrise, sunset, next_sunrise = local(rise), local(sset), local(following)
     return DayPanchang(

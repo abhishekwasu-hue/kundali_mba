@@ -108,3 +108,13 @@ def test_other_zones_and_polar_dates():
     assert day_panchang(date(2026, 6, 21), *PUNE, utc_offset_minutes=0).zone == "explicit"
     with pytest.raises(ValueError):
         day_panchang(date(2026, 6, 21), 80.0, 15.0, utc_offset_minutes=60)
+
+
+def test_periods_and_moon_events_across_a_clock_change():
+    lat, lon = 40.7128, -74.0060
+    night = day_panchang(date(2026, 3, 7), lat, lon)
+    assert night.moonrise is None or night.moonrise.date() == date(2026, 3, 7)
+    short = day_panchang(date(2026, 3, 8), lat, lon)
+    assert short.moonrise is None
+    lengths = [(h.end.timestamp() - h.start.timestamp()) / 60 for h in night.hora[12:]]
+    assert max(lengths) - min(lengths) < 0.1

@@ -67,3 +67,4 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B41 | Cancelled Nadi/Bhakoot dosha | Score stays 0, dosha marked cancelled; Bhakoot exception only same or mutually friendly sign lords. | Some software awards full points. |
 | B42 | Manglik | Houses 1,2,4,7,8,12 from lagna, Moon, Venus; cancellations as coded; both partners = balanced. | Some traditions omit house 2. |
 | B43 | Matching with unknown birth time | Noon Moon, no warning yet; the API must warn when the nakshatra changes that day. | Module B matching. |
+| B44 | Manglik match when one side is cancelled | A cancelled dosha counts as none, so present + cancelled is one-sided. | Some practitioners treat it as balanced; owner's choice. |

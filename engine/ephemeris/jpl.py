@@ -154,7 +154,7 @@ class JplEphemeris(Ephemeris):
             h0 = 0.7275 * np.arcsin(EARTH_RADIUS_KM / distance.km) - np.radians(34 / 60)
             return sign * (alt - h0)
 
-        grid = jd_ut + np.linspace(0, days, int(days * 24) + 1)
+        grid = jd_ut + np.linspace(0, days, round(days * 24) + 1)
         values = height(grid)
         crossings = np.nonzero((values[:-1] < 0) & (values[1:] >= 0))[0]
         if not len(crossings):
