@@ -2808,4 +2808,206 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get publicListingHelp => 'Your name, subjects and experience become visible to people who are not signed in.';
+
+  @override
+  String get storeTitle => 'Shop';
+
+  @override
+  String get pujaTitle => 'Puja booking';
+
+  @override
+  String get liveTitle => 'Live sessions';
+
+  @override
+  String get storeOrders => 'My orders and bookings';
+
+  @override
+  String get storeEmpty => 'Nothing is available here yet.';
+
+  @override
+  String get storeSoldOut => 'Out of stock';
+
+  @override
+  String get storeQty => 'Quantity';
+
+  @override
+  String get storePlaces => 'Places';
+
+  @override
+  String get storeLess => 'Fewer';
+
+  @override
+  String get storeMore => 'More';
+
+  @override
+  String get storeSlot => 'Choose a time';
+
+  @override
+  String get storeNoSlot => 'No time is open right now.';
+
+  @override
+  String get storeAddress => 'Delivery address';
+
+  @override
+  String get storeDevotee => 'Details for the puja';
+
+  @override
+  String get storeName => 'Full name';
+
+  @override
+  String get storePhone => 'Mobile number (10 digits)';
+
+  @override
+  String get storeLine1 => 'House and street';
+
+  @override
+  String get storeLine2 => 'Area (optional)';
+
+  @override
+  String get storeCity => 'City or village';
+
+  @override
+  String get storeState => 'State';
+
+  @override
+  String get storePincode => 'PIN code';
+
+  @override
+  String get storeNote => 'Note (optional)';
+
+  @override
+  String get storeFill => 'Please fill in the needed details.';
+
+  @override
+  String get storeTracking => 'Tracking number';
+
+  @override
+  String get storeCancel => 'Cancel order';
+
+  @override
+  String get storeCancelAsk => 'Cancel this? Money paid will be returned.';
+
+  @override
+  String get storeReturn => 'Return the item';
+
+  @override
+  String get storeReturnReason => 'Reason for the return';
+
+  @override
+  String get st_awaiting_payment => 'Waiting for payment';
+
+  @override
+  String get st_paid => 'Confirmed';
+
+  @override
+  String get st_shipped => 'Shipped';
+
+  @override
+  String get st_delivered => 'Delivered';
+
+  @override
+  String get st_done => 'Completed';
+
+  @override
+  String get st_cancelled => 'Cancelled';
+
+  @override
+  String get st_return_requested => 'Return requested';
+
+  @override
+  String get st_refunded => 'Refunded';
+
+  @override
+  String get storeGoods => 'Shop goods';
+
+  @override
+  String get pujaBooking => 'Puja booking';
+
+  @override
+  String get liveSession => 'Live session';
+
+  @override
+  String get refundTermsGoods =>
+      'Full refund if cancelled before dispatch; returns are possible within the set period after delivery.';
+
+  @override
+  String get refundTermsPuja => 'Full refund if cancelled before the set time ahead of the puja.';
+
+  @override
+  String get refundTermsLive => 'Full refund if you cancel before the session starts, or if it is called off.';
+
+  @override
+  String get liveFree => 'Free';
+
+  @override
+  String get liveRegister => 'Reserve a place';
+
+  @override
+  String get liveJoin => 'Join the session';
+
+  @override
+  String get liveStart => 'Start the session';
+
+  @override
+  String get liveEnd => 'End the session';
+
+  @override
+  String get liveHosting => 'Sessions you host';
+
+  @override
+  String get liveNoRecording => 'This session is not recorded.';
+
+  @override
+  String get liveFull => 'Full';
+
+  @override
+  String get liveBooked => 'Your place is reserved. Join from your orders.';
+
+  @override
+  String get outOfStock => 'Not enough stock is left.';
+
+  @override
+  String get slotFull => 'No places are left at this time.';
+
+  @override
+  String get priceChanged => 'The price has changed. Please check it again.';
+
+  @override
+  String get badOrder => 'The order is not complete.';
+
+  @override
+  String get addressNeeded => 'Fill in the full address.';
+
+  @override
+  String get orderState => 'This cannot be done at this stage.';
+
+  @override
+  String get cancelTooLate => 'It is too late to cancel.';
+
+  @override
+  String get returnTooLate => 'The return period is over.';
+
+  @override
+  String get alreadyBooked => 'You already have a place.';
+
+  @override
+  String get ticketNeeded => 'Reserve a place for this session first.';
+
+  @override
+  String get sessionNotLive => 'The session has not started or is over.';
+
+  @override
+  String get orderPending => 'An order is still being fulfilled.';
+
+  @override
+  String get claimNotAllowed => 'Text may not claim cures, miracles or guarantees, or use fear.';
+
+  @override
+  String get badHost => 'Choose an approved astrologer.';
+
+  @override
+  String get pastTime => 'Choose a time in the future.';
+
+  @override
+  String get cancelOrderInStore => 'Cancel this purchase in the app store.';
 }

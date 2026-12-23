@@ -30,6 +30,7 @@ import 'screens/pages.dart';
 import 'screens/profiles.dart';
 import 'screens/progress.dart';
 import 'screens/result.dart';
+import 'screens/store.dart';
 import 'state.dart';
 import 'theme.dart';
 import 'widgets/common.dart';
@@ -126,6 +127,10 @@ GoRouter buildRouter() => GoRouter(
       path: '/invoices/:id',
       pageBuilder: (c, s) => _page(c, s, InvoiceScreen(id: s.pathParameters['id']!)),
     ),
+    GoRoute(path: '/store', pageBuilder: (c, s) => _page(c, s, const StoreScreen())),
+    GoRoute(path: '/puja', pageBuilder: (c, s) => _page(c, s, const StoreScreen(puja: true))),
+    GoRoute(path: '/store/orders', pageBuilder: (c, s) => _page(c, s, const StoreOrdersScreen())),
+    GoRoute(path: '/live', pageBuilder: (c, s) => _page(c, s, const LiveScreen())),
     GoRoute(path: '/consult', pageBuilder: (c, s) => _page(c, s, const AstrologersScreen())),
     GoRoute(path: '/consult/history', pageBuilder: (c, s) => _page(c, s, const ConsultHistoryScreen())),
     GoRoute(

@@ -35,9 +35,10 @@ final holdingsProvider = FutureProvider.autoDispose<Set<String>>((ref) async {
     has('/me/subscription', (r) => r['subscription'] != null),
     has('/me/wallet', (r) => (r['balance_paise'] as int? ?? 0) > 0),
     has('/sessions', items),
+    has('/store/orders', items),
   ]);
   return {
-    for (final (i, name) in ['invoices', 'reports', 'subscription', 'wallet', 'consults'].indexed)
+    for (final (i, name) in ['invoices', 'reports', 'subscription', 'wallet', 'consults', 'orders'].indexed)
       if (held[i]) name,
   };
 });
@@ -67,7 +68,14 @@ class MoneyLinks extends ConsumerWidget {
     final plans = ref.watch(flagProvider('subscriptions'));
     final recharge = ref.watch(rechargeOpenProvider);
     final consult = consultOpen(ref);
+    final store = ref.watch(flagProvider('store'));
+    final puja = ref.watch(flagProvider('puja'));
+    final live = ref.watch(flagProvider('live_sessions'));
     final entries = [
+      if (store) (Icons.storefront_outlined, l.storeTitle, '/store'),
+      if (puja) (Icons.temple_hindu_outlined, l.pujaTitle, '/puja'),
+      if (live) (Icons.live_tv_outlined, l.liveTitle, '/live'),
+      if (store || puja || held.contains('orders')) (Icons.shopping_bag_outlined, l.storeOrders, '/store/orders'),
       if (consult) (Icons.forum_outlined, l.consultTitle, '/consult'),
       if (consult || held.contains('consults')) (Icons.history, l.consultHistory, '/consult/history'),
       if (reports) (Icons.menu_book_outlined, l.paidReports, '/reports'),

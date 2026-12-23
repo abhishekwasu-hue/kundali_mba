@@ -5465,6 +5465,408 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Your name, subjects and experience become visible to people who are not signed in.'**
   String get publicListingHelp;
+
+  /// No description provided for @storeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get storeTitle;
+
+  /// No description provided for @pujaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Puja booking'**
+  String get pujaTitle;
+
+  /// No description provided for @liveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Live sessions'**
+  String get liveTitle;
+
+  /// No description provided for @storeOrders.
+  ///
+  /// In en, this message translates to:
+  /// **'My orders and bookings'**
+  String get storeOrders;
+
+  /// No description provided for @storeEmpty.
+  ///
+  /// In en, this message translates to:
+  /// **'Nothing is available here yet.'**
+  String get storeEmpty;
+
+  /// No description provided for @storeSoldOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Out of stock'**
+  String get storeSoldOut;
+
+  /// No description provided for @storeQty.
+  ///
+  /// In en, this message translates to:
+  /// **'Quantity'**
+  String get storeQty;
+
+  /// No description provided for @storePlaces.
+  ///
+  /// In en, this message translates to:
+  /// **'Places'**
+  String get storePlaces;
+
+  /// No description provided for @storeLess.
+  ///
+  /// In en, this message translates to:
+  /// **'Fewer'**
+  String get storeLess;
+
+  /// No description provided for @storeMore.
+  ///
+  /// In en, this message translates to:
+  /// **'More'**
+  String get storeMore;
+
+  /// No description provided for @storeSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time'**
+  String get storeSlot;
+
+  /// No description provided for @storeNoSlot.
+  ///
+  /// In en, this message translates to:
+  /// **'No time is open right now.'**
+  String get storeNoSlot;
+
+  /// No description provided for @storeAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivery address'**
+  String get storeAddress;
+
+  /// No description provided for @storeDevotee.
+  ///
+  /// In en, this message translates to:
+  /// **'Details for the puja'**
+  String get storeDevotee;
+
+  /// No description provided for @storeName.
+  ///
+  /// In en, this message translates to:
+  /// **'Full name'**
+  String get storeName;
+
+  /// No description provided for @storePhone.
+  ///
+  /// In en, this message translates to:
+  /// **'Mobile number (10 digits)'**
+  String get storePhone;
+
+  /// No description provided for @storeLine1.
+  ///
+  /// In en, this message translates to:
+  /// **'House and street'**
+  String get storeLine1;
+
+  /// No description provided for @storeLine2.
+  ///
+  /// In en, this message translates to:
+  /// **'Area (optional)'**
+  String get storeLine2;
+
+  /// No description provided for @storeCity.
+  ///
+  /// In en, this message translates to:
+  /// **'City or village'**
+  String get storeCity;
+
+  /// No description provided for @storeState.
+  ///
+  /// In en, this message translates to:
+  /// **'State'**
+  String get storeState;
+
+  /// No description provided for @storePincode.
+  ///
+  /// In en, this message translates to:
+  /// **'PIN code'**
+  String get storePincode;
+
+  /// No description provided for @storeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Note (optional)'**
+  String get storeNote;
+
+  /// No description provided for @storeFill.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in the needed details.'**
+  String get storeFill;
+
+  /// No description provided for @storeTracking.
+  ///
+  /// In en, this message translates to:
+  /// **'Tracking number'**
+  String get storeTracking;
+
+  /// No description provided for @storeCancel.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel order'**
+  String get storeCancel;
+
+  /// No description provided for @storeCancelAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this? Money paid will be returned.'**
+  String get storeCancelAsk;
+
+  /// No description provided for @storeReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Return the item'**
+  String get storeReturn;
+
+  /// No description provided for @storeReturnReason.
+  ///
+  /// In en, this message translates to:
+  /// **'Reason for the return'**
+  String get storeReturnReason;
+
+  /// No description provided for @st_awaiting_payment.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for payment'**
+  String get st_awaiting_payment;
+
+  /// No description provided for @st_paid.
+  ///
+  /// In en, this message translates to:
+  /// **'Confirmed'**
+  String get st_paid;
+
+  /// No description provided for @st_shipped.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipped'**
+  String get st_shipped;
+
+  /// No description provided for @st_delivered.
+  ///
+  /// In en, this message translates to:
+  /// **'Delivered'**
+  String get st_delivered;
+
+  /// No description provided for @st_done.
+  ///
+  /// In en, this message translates to:
+  /// **'Completed'**
+  String get st_done;
+
+  /// No description provided for @st_cancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancelled'**
+  String get st_cancelled;
+
+  /// No description provided for @st_return_requested.
+  ///
+  /// In en, this message translates to:
+  /// **'Return requested'**
+  String get st_return_requested;
+
+  /// No description provided for @st_refunded.
+  ///
+  /// In en, this message translates to:
+  /// **'Refunded'**
+  String get st_refunded;
+
+  /// No description provided for @storeGoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop goods'**
+  String get storeGoods;
+
+  /// No description provided for @pujaBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Puja booking'**
+  String get pujaBooking;
+
+  /// No description provided for @liveSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Live session'**
+  String get liveSession;
+
+  /// No description provided for @refundTermsGoods.
+  ///
+  /// In en, this message translates to:
+  /// **'Full refund if cancelled before dispatch; returns are possible within the set period after delivery.'**
+  String get refundTermsGoods;
+
+  /// No description provided for @refundTermsPuja.
+  ///
+  /// In en, this message translates to:
+  /// **'Full refund if cancelled before the set time ahead of the puja.'**
+  String get refundTermsPuja;
+
+  /// No description provided for @refundTermsLive.
+  ///
+  /// In en, this message translates to:
+  /// **'Full refund if you cancel before the session starts, or if it is called off.'**
+  String get refundTermsLive;
+
+  /// No description provided for @liveFree.
+  ///
+  /// In en, this message translates to:
+  /// **'Free'**
+  String get liveFree;
+
+  /// No description provided for @liveRegister.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a place'**
+  String get liveRegister;
+
+  /// No description provided for @liveJoin.
+  ///
+  /// In en, this message translates to:
+  /// **'Join the session'**
+  String get liveJoin;
+
+  /// No description provided for @liveStart.
+  ///
+  /// In en, this message translates to:
+  /// **'Start the session'**
+  String get liveStart;
+
+  /// No description provided for @liveEnd.
+  ///
+  /// In en, this message translates to:
+  /// **'End the session'**
+  String get liveEnd;
+
+  /// No description provided for @liveHosting.
+  ///
+  /// In en, this message translates to:
+  /// **'Sessions you host'**
+  String get liveHosting;
+
+  /// No description provided for @liveNoRecording.
+  ///
+  /// In en, this message translates to:
+  /// **'This session is not recorded.'**
+  String get liveNoRecording;
+
+  /// No description provided for @liveFull.
+  ///
+  /// In en, this message translates to:
+  /// **'Full'**
+  String get liveFull;
+
+  /// No description provided for @liveBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Your place is reserved. Join from your orders.'**
+  String get liveBooked;
+
+  /// No description provided for @outOfStock.
+  ///
+  /// In en, this message translates to:
+  /// **'Not enough stock is left.'**
+  String get outOfStock;
+
+  /// No description provided for @slotFull.
+  ///
+  /// In en, this message translates to:
+  /// **'No places are left at this time.'**
+  String get slotFull;
+
+  /// No description provided for @priceChanged.
+  ///
+  /// In en, this message translates to:
+  /// **'The price has changed. Please check it again.'**
+  String get priceChanged;
+
+  /// No description provided for @badOrder.
+  ///
+  /// In en, this message translates to:
+  /// **'The order is not complete.'**
+  String get badOrder;
+
+  /// No description provided for @addressNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Fill in the full address.'**
+  String get addressNeeded;
+
+  /// No description provided for @orderState.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be done at this stage.'**
+  String get orderState;
+
+  /// No description provided for @cancelTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'It is too late to cancel.'**
+  String get cancelTooLate;
+
+  /// No description provided for @returnTooLate.
+  ///
+  /// In en, this message translates to:
+  /// **'The return period is over.'**
+  String get returnTooLate;
+
+  /// No description provided for @alreadyBooked.
+  ///
+  /// In en, this message translates to:
+  /// **'You already have a place.'**
+  String get alreadyBooked;
+
+  /// No description provided for @ticketNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Reserve a place for this session first.'**
+  String get ticketNeeded;
+
+  /// No description provided for @sessionNotLive.
+  ///
+  /// In en, this message translates to:
+  /// **'The session has not started or is over.'**
+  String get sessionNotLive;
+
+  /// No description provided for @orderPending.
+  ///
+  /// In en, this message translates to:
+  /// **'An order is still being fulfilled.'**
+  String get orderPending;
+
+  /// No description provided for @claimNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Text may not claim cures, miracles or guarantees, or use fear.'**
+  String get claimNotAllowed;
+
+  /// No description provided for @badHost.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose an approved astrologer.'**
+  String get badHost;
+
+  /// No description provided for @pastTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a time in the future.'**
+  String get pastTime;
+
+  /// No description provided for @cancelOrderInStore.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this purchase in the app store.'**
+  String get cancelOrderInStore;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
