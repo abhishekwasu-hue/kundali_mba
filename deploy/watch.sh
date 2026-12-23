@@ -9,6 +9,9 @@ problems=()
 curl -fsS --max-time 15 "https://$DOMAIN/api/health/ready" >/dev/null 2>&1 || problems+=("API or database is not ready")
 backups="${BACKUP_DIR:-/var/backups/kundli}"
 [[ -n "$(find "$backups" -name 'kundli-*.dump.gpg' -mmin -1560 2>/dev/null)" ]] || problems+=("no backup in 26 hours")
+if [[ -n "${BACKUP_OFFSITE:-}" ]]; then
+  [[ -n "$(find "$backups/.last-offsite" -mmin -1560 2>/dev/null)" ]] || problems+=("no offsite backup copy in 26 hours")
+fi
 used=$(df --output=pcent . | tail -1 | tr -dc 0-9)
 [[ "$used" -lt 90 ]] || problems+=("disk is ${used}% full")
 echo | openssl s_client -connect "$DOMAIN:443" -servername "$DOMAIN" 2>/dev/null |

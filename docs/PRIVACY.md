@@ -41,6 +41,9 @@ stored with the account.
 **Settings -> Delete my data** deletes every profile and report of the account immediately and confirms on screen. Guests
 can delete the kundli on the device, which also deletes the server copy. Nightly backups expire after 14 days, so a
 deleted record can remain inside an encrypted-field backup for at most 14 days; the privacy notice says so.
+`deploy/backup.sh` deletes older files on the server and in the offsite destination, and cuts a longer
+`BACKUP_KEEP_DAYS` to 14. Copies the owner makes by other means (provider snapshots, versioned storage) need the same
+14-day rule.
 
 ## Contact
 

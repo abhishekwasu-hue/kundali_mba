@@ -112,11 +112,13 @@ def metrics(authorization: str = Header("")):
         raise HTTPException(404, "not found")
     if not hmac.compare_digest(authorization.encode(), f"Bearer {token}".encode()):
         raise HTTPException(401, "not allowed")
+    # first, and never under the lock: a dead pooled connection logs an error, and counting that record takes the lock
+    lines = [f"kundli_database_up {int(_database_up())}"]
     with _lock:
-        lines = [f"kundli_database_up {int(_database_up())}"]
-        lines += [f"kundli_http_requests_total{{{_labels(method=m, route=r, status=s)}}} {n}"
-                  for (m, r, s), n in sorted(requests.items())]  # fmt: skip
-        lines += [f"kundli_http_request_seconds_total{{{_labels(method=m, route=r)}}} {n:.3f}"
-                  for (m, r), n in sorted(seconds.items())]  # fmt: skip
-        lines += [f"kundli_errors_total{{{_labels(type=t, where=w)}}} {n}" for (t, w), n in sorted(errors.items())]
+        counted, spent, failed = dict(requests), dict(seconds), dict(errors)
+    lines += [f"kundli_http_requests_total{{{_labels(method=m, route=r, status=s)}}} {n}"
+              for (m, r, s), n in sorted(counted.items())]  # fmt: skip
+    lines += [f"kundli_http_request_seconds_total{{{_labels(method=m, route=r)}}} {n:.3f}"
+              for (m, r), n in sorted(spent.items())]  # fmt: skip
+    lines += [f"kundli_errors_total{{{_labels(type=t, where=w)}}} {n}" for (t, w), n in sorted(failed.items())]
     return PlainTextResponse("\n".join(lines) + "\n")
