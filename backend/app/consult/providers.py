@@ -88,9 +88,9 @@ class LiveKit:
 
     def participants(self, room: str) -> set[str]:
         found = self._call("ListParticipants", {"room": room}, {"roomAdmin": True, "room": room})
-        # a participant that has left can linger in the list as DISCONNECTED
-        return {p["identity"] for p in found.get("participants", []) if p.get("state", "JOINED") in
-                ("JOINED", "ACTIVE", 1, 2)}  # fmt: skip
+        # Only someone who is in: JOINING is the default value and may be left out of the JSON, and a participant
+        # that has left can linger as DISCONNECTED. Counting too little is safe, counting too much is a charge.
+        return {p["identity"] for p in found.get("participants", []) if p.get("state") in ("JOINED", "ACTIVE", 1, 2)}
 
     def event(self, body: bytes, authorization: str) -> dict:
         """A webhook: the Authorization header is a token of our key that carries the hash of the body."""

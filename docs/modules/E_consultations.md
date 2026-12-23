@@ -66,6 +66,26 @@ Code: `backend/app/consult/`, `backend/realtime/`; settings `config/consult.yaml
 - Onboarding, profile, earnings, history, end, dispute and report routes ignore the `consult_chat` flag.
 - Not built: images in chat, photo upload (a `https` link is stored), free first consultation and offer badges.
 
+## As built (M5, calls and appointments)
+
+Code: `consult/calls.py`, `consult/providers.py`, `consult/appointments.py`; migration 0006; `docs/REALTIME.md`.
+
+- Endpoints: `POST /sessions {type: chat|voice|video}`, `POST /sessions/{id}/rtc-token {recording_consent?}`,
+  `POST /calls/webhook` (LiveKit, signed), `PUT /astrologer/rates {chat?, voice?, video?}`,
+  `GET /appointments/slots?astrologer_id&type`, `POST /appointments` (Idempotency-Key),
+  `GET /appointments?as=user|astrologer`, `GET /appointments/{id}`,
+  `POST /appointments/{id}/reschedule|cancel|join|start`.
+- Calls use the chat state machine and money unchanged. Presence comes only from the provider (webhooks, and the
+  room's participant list every `call_poll_seconds`); the app's socket and messages do not count. Finished sessions
+  have their room deleted. Rooms are created only by the API.
+- A booking reserves money in `session_hold` under the appointment id (`hold` = rate x `min_minutes`, `prepay` =
+  rate x slot). Two partial unique indexes (astrologer, start) and (user, start) stop double booking.
+- The astrologer starts an appointment only after the client pressed "I am here"; the reserved money moves into the
+  session's hold in one transaction. No-show: the fee is charged only if the astrologer was there and the client not.
+- Rules are the `appointments` setting; fees default to 0. Block or suspension cancels with a full refund, except
+  that a client who blocks at short notice pays the late fee.
+- Not built: masked PSTN (stub that refuses), call recording (only the consent step exists), images in calls.
+
 After the independent review:
 - Every frame and message is a sign of life; send `ping` at least every 15 s. `end`, disconnect and the clock bill to
   one instant: now, the last heartbeat if the server was away, or a silent side's last sign. A session

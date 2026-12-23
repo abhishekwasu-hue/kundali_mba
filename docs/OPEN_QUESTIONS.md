@@ -116,3 +116,15 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B90 | Unbilled time after silence | Up to 3 windows of 25 s per session (about 75 s); the third silence ends it. | Closing it fully needs delivery receipts in the billing rule. |
 | B91 | Chat app gaps | `low_balance` sent once; receipts not replayed on reconnect; astrologer sees no question or chart before accepting; timeouts and minimum minutes not published to the app; weekday 0 = Monday; no unblock screen. | Fix before enabling `consult_chat`. |
 | B92 | Astrologer agreement text | Short placeholder. | Owner or lawyer wording. |
+| B93 | Late-cancel and no-show fees | 0% (`appointments` setting); 24 h free cancellation, 10 minutes to arrive. | Owner to set; blocks `appointments` revenue rules. |
+| B94 | Fee refunds and tax for no-show fees | A fee is earned like a session; no dispute route and no separate invoice (recharge was invoiced); finance adjusts by hand. | Accountant and owner. |
+| B95 | Masked PSTN provider | None; `NoPstn` refuses. | Owner picks Exotel or another. |
+| B96 | Call recording | Not built; setting `recording` false. If switched on it only shows the consent step. | Lawyer and owner before any recorder. |
+| B97 | LiveKit and coturn not run | Token, webhook and room-service shapes and the compose settings built from knowledge; tests use the fake provider. | Verify on the VPS before `consult_voice`/`consult_video`. |
+| B98 | Calls when LiveKit cannot be reached | Billing stops after 25 s, so talk that continues meanwhile is free. | Monitor LiveKit. |
+| B99 | TURN over TLS | Not configured. | Add certificate on 5349 if strict networks fail. |
+| B100 | Android release size and permissions | livekit_client adds camera, microphone and Bluetooth permissions and native libraries; Play data-safety form must say so. | M9. |
+| B101 | Call screen on real devices | Built for web and Android; no call made with real audio or video. | Device test on the VPS. |
+| B102 | Appointment reminders | Inbox and push at 24 h and 1 h; no SMS or WhatsApp. | M8. |
+| B103 | Booking times in the app | Shown in the device's time zone, 24-hour. | Change if users expect IST. |
+| B104 | Sudden network loss on a call | Counted as on the call until LiveKit removes the participant (not measured). | Measure on the VPS; lower LiveKit's timeout or add client heartbeats. |

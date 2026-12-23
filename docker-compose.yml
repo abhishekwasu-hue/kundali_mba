@@ -58,6 +58,53 @@ services:
       test: ["CMD", "nginx", "-t"]
       interval: 60s
 
+  # voice and video (docs/REALTIME.md): docker compose --profile calls up -d
+  livekit:
+    image: livekit/livekit-server:v1.8
+    profiles: ["calls"]
+    restart: unless-stopped
+    environment:
+      LIVEKIT_CONFIG: |
+        port: 7880
+        rtc:
+          tcp_port: 7881
+          udp_port: 7882
+          use_external_ip: true
+        room:
+          auto_create: false   # only the API opens rooms: an old token cannot reopen a deleted one
+        keys:
+          "${LIVEKIT_API_KEY:-unset}": "${LIVEKIT_API_SECRET:-unset-unset-unset-unset-unset-unset}"
+        webhook:
+          api_key: "${LIVEKIT_API_KEY:-unset}"
+          urls: ["http://api:8000/api/v1/calls/webhook"]
+    ports: ["7881:7881/tcp", "7882:7882/udp"]
+
+  coturn:
+    image: coturn/coturn:4.6-alpine
+    profiles: ["calls"]
+    restart: unless-stopped
+    network_mode: host  # relay ports must be reachable as they are
+    command:
+      - --use-auth-secret
+      - --static-auth-secret=${TURN_SECRET:-}
+      - --realm=${DOMAIN}
+      - --listening-port=3478
+      - --min-port=49160
+      - --max-port=49400
+      - --no-cli
+      - --no-tls
+      - --no-dtls
+      - --no-multicast-peers
+      - --denied-peer-ip=0.0.0.0-0.255.255.255
+      - --denied-peer-ip=10.0.0.0-10.255.255.255
+      - --denied-peer-ip=100.64.0.0-100.127.255.255
+      - --denied-peer-ip=127.0.0.0-127.255.255.255
+      - --denied-peer-ip=169.254.0.0-169.254.255.255
+      - --denied-peer-ip=172.16.0.0-172.31.255.255
+      - --denied-peer-ip=192.168.0.0-192.168.255.255
+      - --user-quota=12
+      - --total-quota=600
+
   certbot:
     image: certbot/certbot
     profiles: ["tools"]

@@ -61,6 +61,12 @@ helper such as openephem or ndastro-engine had to be checked.
 | clock, material_color_utilities | Apache-2.0 | permissive |
 | Flutter engine (`sky_engine`) bundled third-party notices | various; some notices mention GNU licences with linking exceptions | shipped by every Flutter app; the Flutter licence page lists them |
 
+| livekit_client, livekit_ffi (M5) | Apache-2.0 | permissive |
+| flutter_webrtc, dart_webrtc, webrtc_interface, dart_jsonwebtoken, sdp_transform, logger, synchronized, posix, archive, petitparser, xml, mime_type, pointycastle | MIT | permissive |
+| connectivity_plus, device_info_plus, asn1lib, convert, json_annotation, protobuf, win32_registry | BSD | permissive |
+| dbus, nm | MPL-2.0 | pulled in by connectivity_plus for Linux desktop only; not in the web or Android build |
+| libwebrtc binaries (io.github.webrtc-sdk, via flutter_webrtc) | BSD-3-Clause with bundled notices | permissive |
+
 ## Fonts and data
 
 | Item | Licence | Allowed because |
@@ -72,3 +78,4 @@ helper such as openephem or ndastro-engine had to be checked.
 
 PostgreSQL (PostgreSQL licence), Nginx (BSD-2-Clause), Debian/Alpine base packages (their own licences, used as
 unmodified separate programs), certbot (Apache-2.0).
+LiveKit server (Apache-2.0) and coturn (BSD-3-Clause), M5: unmodified separate programs; commercial use allowed.
