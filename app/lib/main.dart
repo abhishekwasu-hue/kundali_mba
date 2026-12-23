@@ -18,6 +18,7 @@ import 'screens/free/matching.dart';
 import 'screens/free/muhurta.dart';
 import 'screens/free/panchang.dart';
 import 'screens/free/tools.dart';
+import 'screens/help.dart';
 import 'screens/home.dart';
 import 'screens/inbox.dart';
 import 'screens/money/invoices.dart';
@@ -157,7 +158,17 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(path: '/astrologer', pageBuilder: (c, s) => _page(c, s, const AstrologerDeskScreen())),
     GoRoute(path: '/astrologer/earnings', pageBuilder: (c, s) => _page(c, s, const EarningsScreen())),
     GoRoute(path: '/settings', pageBuilder: (c, s) => _page(c, s, const SettingsScreen())),
-    GoRoute(path: '/admin', pageBuilder: (c, s) => _page(c, s, const AdminScreen())),
+    GoRoute(path: '/help', pageBuilder: (c, s) => _page(c, s, const HelpScreen())),
+    GoRoute(path: '/help/new', pageBuilder: (c, s) => _page(c, s, const NewTicketScreen())),
+    GoRoute(path: '/help/tickets', pageBuilder: (c, s) => _page(c, s, const TicketsScreen())),
+    GoRoute(
+      path: '/help/tickets/:id',
+      pageBuilder: (c, s) => _page(c, s, TicketScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/legal/:page',
+      pageBuilder: (c, s) => _page(c, s, LegalScreen(page: s.pathParameters['page']!)),
+    ),
     GoRoute(path: '/signin', pageBuilder: (c, s) => _page(c, s, const SignInScreen())),
     GoRoute(path: '/privacy-centre', pageBuilder: (c, s) => _page(c, s, const PrivacyCentreScreen())),
     GoRoute(path: '/consents', pageBuilder: (c, s) => _page(c, s, const ConsentsScreen())),

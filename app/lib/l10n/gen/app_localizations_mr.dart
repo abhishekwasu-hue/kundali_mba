@@ -761,24 +761,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String get needLagna => 'जन्मस्थान यादीतून निवडा.';
 
   @override
-  String get admin => 'व्यवस्थापन आकडेवारी';
-
-  @override
-  String adminReports(String n) {
-    return 'अहवाल: $n';
-  }
-
-  @override
-  String adminAverage(String seconds) {
-    return 'सरासरी तयार होण्याचा वेळ: $seconds सेकंद';
-  }
-
-  @override
-  String adminCost(String n) {
-    return 'AI खर्च: ₹$n';
-  }
-
-  @override
   String get topic_career => 'काम आणि करिअर';
 
   @override
@@ -2184,7 +2166,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get agreementText =>
-      'मी प्लॅटफॉर्मचे आचारनियम पाळेन: संपर्क माहिती मागणार नाही, भीती दाखवणार नाही, खात्रीचे दावे करणार नाही.';
+      'मी प्लॅटफॉर्मचे आचारनियम पाळेन: संपर्क माहिती मागणार नाही, भीती दाखवणार नाही, खात्रीचे दावे करणार नाही. (नमुना: वकिलाकडून तपासणी बाकी.)';
 
   @override
   String get acceptAgreement => 'करार मान्य करा';
@@ -2543,4 +2525,100 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get extendClash => 'पुढील भेट ठरलेली असल्याने सत्र वाढवता येत नाही.';
+
+  @override
+  String get toBeFilled => 'भरायचे आहे';
+
+  @override
+  String get ticketAnswered => 'तुमच्या तिकिटाला उत्तर आले आहे.';
+
+  @override
+  String get helpTitle => 'मदत आणि सहाय्य';
+
+  @override
+  String get faqTitle => 'नेहमीचे प्रश्न';
+
+  @override
+  String get legalTitle => 'अटी आणि धोरणे';
+
+  @override
+  String get legal_terms => 'वापराच्या अटी';
+
+  @override
+  String get legal_privacy => 'गोपनीयता धोरण';
+
+  @override
+  String get legal_refunds => 'परतावा आणि रद्दीकरण';
+
+  @override
+  String get legal_astrologerTerms => 'ज्योतिषांची आचारसंहिता';
+
+  @override
+  String get legal_disclaimer => 'अस्वीकरण';
+
+  @override
+  String get legal_grievance => 'तक्रार निवारण अधिकारी';
+
+  @override
+  String get legal_contact => 'संपर्क';
+
+  @override
+  String get myTickets => 'माझी तिकिटे';
+
+  @override
+  String get newTicket => 'नवीन तिकीट';
+
+  @override
+  String get noTickets => 'अजून तिकीट नाही.';
+
+  @override
+  String get ticketCategory => 'प्रकार';
+
+  @override
+  String get ticketSubject => 'विषय';
+
+  @override
+  String get ticketMessage => 'तुमचा संदेश';
+
+  @override
+  String get ticketSend => 'पाठवा';
+
+  @override
+  String get ticketFromYou => 'तुम्ही';
+
+  @override
+  String get ticketFromUs => 'सहाय्य टीम';
+
+  @override
+  String get ticketTooShort => 'विषय आणि संदेश किमान ३ अक्षरांचे लिहा.';
+
+  @override
+  String get ticketCat_account => 'खाते';
+
+  @override
+  String get ticketCat_payment => 'पेमेंट';
+
+  @override
+  String get ticketCat_consultation => 'सल्लामसलत';
+
+  @override
+  String get ticketCat_report => 'अहवाल';
+
+  @override
+  String get ticketCat_privacy => 'गोपनीयता';
+
+  @override
+  String get ticketCat_grievance => 'तक्रार';
+
+  @override
+  String get ticketCat_other => 'इतर';
+
+  @override
+  String get ticketStatus_open => 'खुले';
+
+  @override
+  String get ticketStatus_answered => 'उत्तर आले';
+
+  @override
+  String get ticketStatus_closed => 'बंद';
 }

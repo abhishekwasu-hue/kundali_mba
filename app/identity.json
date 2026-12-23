@@ -1,5 +1,6 @@
 {
   "_readme": "The app's public identity, in one place. After a change run: python backend/tools/gen_i18n.py. The application ID cannot change after the first Play Store upload.",
+  "company_name": "Northbound Private Technologies",
   "application_id": "com.kundliapp.kundli",
   "display_name": {"mr": "कुंडली", "hi": "कुंडली", "en": "Kundli"},
   "web_title": "Kundli"
