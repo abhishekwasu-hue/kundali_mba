@@ -3990,6 +3990,18 @@ abstract class AppLocalizations {
   /// **'Ended because the connection did not return.'**
   String get endedBy_graceExpired;
 
+  /// No description provided for @endedBy_slotEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended at the end of the booked time.'**
+  String get endedBy_slotEnded;
+
+  /// No description provided for @endedBy_reservedUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended because the prepaid amount was used up.'**
+  String get endedBy_reservedUsed;
+
   /// No description provided for @endedBy_noAnswer.
   ///
   /// In en, this message translates to:
@@ -4901,6 +4913,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Missed'**
   String get apptStatus_missed;
+
+  /// No description provided for @prepaidEndsAt.
+  ///
+  /// In en, this message translates to:
+  /// **'This prepaid session ends at {time}.'**
+  String prepaidEndsAt(String time);
+
+  /// No description provided for @extendSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Add 10 minutes'**
+  String get extendSession;
+
+  /// No description provided for @extendAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to {amount} will be taken from your wallet for 10 more minutes. Continue?'**
+  String extendAsk(String amount);
+
+  /// No description provided for @extendNotAllowed.
+  ///
+  /// In en, this message translates to:
+  /// **'This session can no longer be extended.'**
+  String get extendNotAllowed;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

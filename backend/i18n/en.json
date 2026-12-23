@@ -649,6 +649,8 @@
  "endedBy_astrologerEnded": "Ended by the astrologer.",
  "endedBy_balanceExhausted": "Ended because the balance ran out.",
  "endedBy_graceExpired": "Ended because the connection did not return.",
+ "endedBy_slotEnded": "Ended at the end of the booked time.",
+ "endedBy_reservedUsed": "Ended because the prepaid amount was used up.",
  "endedBy_noAnswer": "No answer. Nothing was charged.",
  "endedBy_cancelled": "The request was cancelled.",
  "endedBy_declined": "The request was declined. Nothing was charged.",
@@ -800,5 +802,9 @@
  "apptStatus_cancelled": "Cancelled",
  "apptStatus_no_show_user": "Client did not come",
  "apptStatus_no_show_astrologer": "Astrologer did not come",
- "apptStatus_missed": "Missed"
+ "apptStatus_missed": "Missed",
+ "prepaidEndsAt": "This prepaid session ends at {time}.",
+ "extendSession": "Add 10 minutes",
+ "extendAsk": "Up to {amount} will be taken from your wallet for 10 more minutes. Continue?",
+ "extendNotAllowed": "This session can no longer be extended."
 }

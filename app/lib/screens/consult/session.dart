@@ -10,6 +10,7 @@ import '../../widgets/common.dart';
 import '../account.dart';
 import '../money/common.dart';
 import '../pages.dart';
+import 'appointments.dart' show when;
 import 'call.dart';
 import 'common.dart';
 import 'link.dart';
@@ -85,6 +86,18 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
       await ref.read(apiProvider).write('/blocks', {'session_id': widget.id});
       await _link.refresh();
     }, done: l.blocked);
+  }
+
+  /// Going past what was prepaid needs the client's own yes.
+  Future<void> _extend(Map<String, dynamic> view, String lang) async {
+    final l = context.l;
+    final ask = l.extendAsk(money((view['rate_paise'] as int) * 10, lang));
+    if (!await confirm(context, l.extendSession, ask, l.extendSession)) return;
+    await run(() async {
+      await ref.read(apiProvider).write('/sessions/${widget.id}/extend', {'minutes': 10});
+      await _link.toppedUp();
+      await _link.refresh();
+    });
   }
 
   void _send() {
@@ -284,7 +297,15 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
             ),
           ),
         ),
-        if (user && low != null)
+        if (user && view['ends_by'] != null)
+          Card(
+            child: ListTile(
+              leading: Icon(Icons.schedule, color: low == null ? null : attention),
+              title: Text(l.prepaidEndsAt(when(view['ends_by'], lang))),
+              trailing: FilledButton(onPressed: busy ? null : () => _extend(view, lang), child: Text(l.extendSession)),
+            ),
+          )
+        else if (user && low != null)
           Semantics(
             liveRegion: true,
             child: Card(

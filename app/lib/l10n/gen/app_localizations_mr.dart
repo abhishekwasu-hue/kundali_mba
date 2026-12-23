@@ -2029,6 +2029,12 @@ class AppLocalizationsMr extends AppLocalizations {
   String get endedBy_graceExpired => 'जोडणी परत न आल्याने सत्र संपले.';
 
   @override
+  String get endedBy_slotEnded => 'ठरलेली वेळ संपल्याने सत्र संपले.';
+
+  @override
+  String get endedBy_reservedUsed => 'आगाऊ भरलेली रक्कम संपल्याने सत्र संपले.';
+
+  @override
   String get endedBy_noAnswer => 'ज्योतिषांनी उत्तर दिले नाही. पैसे कापले नाहीत.';
 
   @override
@@ -2508,4 +2514,20 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get apptStatus_missed => 'भेट झाली नाही';
+
+  @override
+  String prepaidEndsAt(String time) {
+    return 'आगाऊ भरलेले सत्र $time वाजता संपेल.';
+  }
+
+  @override
+  String get extendSession => '१० मिनिटे वाढवा';
+
+  @override
+  String extendAsk(String amount) {
+    return 'आणखी १० मिनिटांसाठी वॉलेटमधून $amount पर्यंत कापले जातील. वाढवायचे?';
+  }
+
+  @override
+  String get extendNotAllowed => 'हे सत्र आता वाढवता येत नाही.';
 }

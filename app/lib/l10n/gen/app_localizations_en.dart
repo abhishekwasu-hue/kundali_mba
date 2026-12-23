@@ -2031,6 +2031,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endedBy_graceExpired => 'Ended because the connection did not return.';
 
   @override
+  String get endedBy_slotEnded => 'Ended at the end of the booked time.';
+
+  @override
+  String get endedBy_reservedUsed => 'Ended because the prepaid amount was used up.';
+
+  @override
   String get endedBy_noAnswer => 'No answer. Nothing was charged.';
 
   @override
@@ -2510,4 +2516,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get apptStatus_missed => 'Missed';
+
+  @override
+  String prepaidEndsAt(String time) {
+    return 'This prepaid session ends at $time.';
+  }
+
+  @override
+  String get extendSession => 'Add 10 minutes';
+
+  @override
+  String extendAsk(String amount) {
+    return 'Up to $amount will be taken from your wallet for 10 more minutes. Continue?';
+  }
+
+  @override
+  String get extendNotAllowed => 'This session can no longer be extended.';
 }

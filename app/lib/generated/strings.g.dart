@@ -623,6 +623,8 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'endedBy_astrologerEnded' => l.endedBy_astrologerEnded,
       'endedBy_balanceExhausted' => l.endedBy_balanceExhausted,
       'endedBy_graceExpired' => l.endedBy_graceExpired,
+      'endedBy_slotEnded' => l.endedBy_slotEnded,
+      'endedBy_reservedUsed' => l.endedBy_reservedUsed,
       'endedBy_noAnswer' => l.endedBy_noAnswer,
       'endedBy_cancelled' => l.endedBy_cancelled,
       'endedBy_declined' => l.endedBy_declined,
@@ -763,5 +765,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'apptStatus_no_show_user' => l.apptStatus_no_show_user,
       'apptStatus_no_show_astrologer' => l.apptStatus_no_show_astrologer,
       'apptStatus_missed' => l.apptStatus_missed,
+      'extendSession' => l.extendSession,
+      'extendNotAllowed' => l.extendNotAllowed,
       _ => l.somethingWrong,
     };

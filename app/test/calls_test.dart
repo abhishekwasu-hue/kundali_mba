@@ -39,6 +39,8 @@ class CallServer extends Server {
 
   bool recording = false, consented = false;
   String type = 'video', status = 'booked';
+  bool prepaid = false;
+  String? dispute;
 
   Map<String, dynamic> get appointment => {
     'id': 'ap1',
@@ -56,6 +58,8 @@ class CallServer extends Server {
     'user_joined': false,
     'astrologer_joined': false,
     'late_cancel_fee_paise': 750,
+    'can_dispute': status == 'no_show_user' && dispute == null,
+    'dispute': dispute == null ? null : {'status': dispute, 'refund_paise': 1000},
   };
 
   @override
@@ -63,7 +67,13 @@ class CallServer extends Server {
     final call = '${r.method} ${r.url.path.replaceFirst('/api/v1', '')}';
     switch (call) {
       case 'GET /sessions/s1':
-        return Server.json({...session, 'type': type});
+        return Server.json({...session, 'type': type, if (prepaid) 'ends_by': '2026-12-25T11:00:00Z'});
+      case 'POST /sessions/s1/extend':
+      case 'POST /appointments/ap1/dispute':
+        calls.add(call);
+        bodies[call] = Server.decode(r.body);
+        if (call.endsWith('dispute')) dispute = 'open';
+        return Server.json({'id': 'd1', 'status': 'open'}, 200);
       case 'POST /sessions/s1/rtc-token':
         calls.add(call);
         if (recording && !r.body.contains('true')) return Server.json({'detail': 'recordingConsentNeeded'}, 409);
@@ -193,10 +203,47 @@ void main() {
     await close(tester);
   });
 
+  testWidgets('a prepaid session is extended only after the client says yes', (tester) async {
+    final server = CallServer()..prepaid = true;
+    await open(tester, server, '/consult/session/s1');
+    expect(find.textContaining('This prepaid session ends at'), findsOneWidget);
+    await tap(tester, find.text('Add 10 minutes'));
+    expect(find.textContaining('₹150.00'), findsOneWidget);
+    expect(server.calls, isNot(contains('POST /sessions/s1/extend')));
+    await tap(tester, find.widgetWithText(FilledButton, 'Add 10 minutes').last);
+    expect(server.bodies['POST /sessions/s1/extend'], {'minutes': 10});
+    await close(tester);
+  });
+
+  testWidgets('a charged appointment fee can be disputed once', (tester) async {
+    final server = CallServer()..status = 'no_show_user';
+    await open(tester, server, '/consult/appointments');
+    await tap(tester, find.text('Dispute the charge'));
+    await tester.enterText(find.byType(TextField), 'I was there');
+    await tester.pump();
+    await tap(tester, find.byType(FilledButton).last);
+    expect(server.bodies['POST /appointments/ap1/dispute'], {'reason': 'I was there'});
+    expect(find.text('The dispute is being checked.'), findsOneWidget);
+    expect(find.text('Dispute the charge'), findsNothing);
+    server.dispute = 'refunded';
+    await close(tester);
+    await open(tester, server, '/consult/appointments');
+    expect(find.textContaining('Refunded: ₹10.00'), findsOneWidget);
+    await close(tester);
+  });
+
   testWidgets('no overflow at 390 and 1280 in Marathi and Hindi', (tester) async {
     for (final (lang, width) in [('mr', 390.0), ('hi', 390.0), ('mr', 1280.0)]) {
-      for (final route in ['/consult/astrologer/a1', '/consult/book/a1?type=video', '/consult/appointments']) {
-        await open(tester, CallServer(), route, width: width, lang: lang);
+      for (final route in [
+        '/consult/astrologer/a1',
+        '/consult/book/a1?type=video',
+        '/consult/appointments',
+        '/consult/session/s1',
+      ]) {
+        final server = CallServer()
+          ..prepaid = true
+          ..status = 'no_show_user';
+        await open(tester, server, route, width: width, lang: lang);
         await close(tester);
       }
       for (final side in ['user', 'astrologer']) {

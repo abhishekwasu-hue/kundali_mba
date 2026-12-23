@@ -186,6 +186,16 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> with Bu
     if (action == 'start') context.push('/consult/session/${reply['session_id']}');
   });
 
+  Future<void> _dispute(Map<String, dynamic> a) async {
+    final l = context.l;
+    final reason = await askReason(context, l.disputeSession);
+    if (reason == null) return;
+    await run(() async {
+      await ref.read(apiProvider).write('/appointments/${a['id']}/dispute', {'reason': reason});
+      if (mounted) setState(() => _version++);
+    }, done: l.disputeSent);
+  }
+
   Future<void> _cancel(Map<String, dynamic> a, String lang) async {
     final l = context.l;
     final ask = l.cancelAppointmentAsk(money(a['late_cancel_fee_paise'], lang));
@@ -233,6 +243,12 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> with Bu
             ),
             if (booked) Text(l.reservedAmount(money(a['held_paise'], lang))),
             if (fee > 0) Text(l.chargedFee(money(fee, lang))),
+            if (!widget.astrologer && a['dispute'] != null)
+              Text(
+                a['dispute']['status'] == 'open'
+                    ? l.disputeStatus_open
+                    : l.disputeStatus_resolved(money(a['dispute']['refund_paise'], lang)),
+              ),
             Wrap(
               spacing: 8,
               runSpacing: 4,
@@ -254,6 +270,8 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> with Bu
                   ),
                 if (booked)
                   TextButton(onPressed: busy ? null : () => _cancel(a, lang), child: Text(l.cancelAppointment)),
+                if (!widget.astrologer && a['can_dispute'] == true)
+                  TextButton(onPressed: busy ? null : () => _dispute(a), child: Text(l.disputeSession)),
               ],
             ),
           ],

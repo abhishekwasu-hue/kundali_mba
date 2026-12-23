@@ -879,6 +879,8 @@
  "endedBy_astrologerEnded": "ज्योतिषी ने सत्र समाप्त किया।",
  "endedBy_balanceExhausted": "राशि खत्म होने से सत्र समाप्त हुआ।",
  "endedBy_graceExpired": "कनेक्शन वापस न आने से सत्र समाप्त हुआ।",
+ "endedBy_slotEnded": "तय समय पूरा होने से सत्र समाप्त हुआ।",
+ "endedBy_reservedUsed": "अग्रिम राशि पूरी होने से सत्र समाप्त हुआ।",
  "endedBy_noAnswer": "ज्योतिषी ने उत्तर नहीं दिया। कोई शुल्क नहीं।",
  "endedBy_cancelled": "अनुरोध रद्द हुआ।",
  "endedBy_declined": "अनुरोध स्वीकार नहीं हुआ। कोई शुल्क नहीं।",
@@ -1123,5 +1125,23 @@
  "apptStatus_cancelled": "रद्द",
  "apptStatus_no_show_user": "ग्राहक नहीं आए",
  "apptStatus_no_show_astrologer": "ज्योतिषी नहीं आए",
- "apptStatus_missed": "भेट नहीं हुई"
+ "apptStatus_missed": "भेट नहीं हुई",
+ "prepaidEndsAt": "अग्रिम भुगतान वाला सत्र {time} पर समाप्त होगा।",
+ "@prepaidEndsAt": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "extendSession": "१० मिनट बढ़ाएँ",
+ "extendAsk": "१० मिनट और के लिए वॉलेट से {amount} तक कटेंगे। बढ़ाएँ?",
+ "@extendAsk": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "extendNotAllowed": "यह सत्र अब बढ़ाया नहीं जा सकता।"
 }
