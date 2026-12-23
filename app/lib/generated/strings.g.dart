@@ -348,5 +348,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'noSunrise' => l.noSunrise,
       'birthTimeNeeded' => l.birthTimeNeeded,
       'transitAlert' => l.transitAlert,
+      'busy' => l.busy,
       _ => l.somethingWrong,
     };

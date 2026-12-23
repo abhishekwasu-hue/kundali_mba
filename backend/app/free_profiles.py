@@ -1,12 +1,12 @@
 """Module B, the profile's own pages: annual chart, alerts, dashas, divisional charts, chalit and KP."""
 
-from datetime import date
+from datetime import date, datetime
 from typing import Literal
 
 from fastapi import APIRouter, HTTPException, Query
 
 from backend.app import alerts, free_narrator
-from backend.app.db import Profile
+from backend.app.db import Profile, now
 from backend.app.deps import DB, Me
 from backend.app.flags import feature
 from backend.app.free import chart_of, engine_call, heavy, owned, public_data, today_ist
@@ -31,13 +31,28 @@ def _birth(db: DB, profile_id: str, me) -> dict:
     return birth
 
 
+def _running_year(chart):
+    """The annual chart whose solar return is the latest one: a calendar year's return may still be ahead."""
+    today = today_ist()
+    current = (now() - datetime(2000, 1, 1, 12)).total_seconds() / 86400 + 2451545.0
+    born = chart.birth.birth_date.year
+    result = engine_call(varshaphal, chart, max(today.year, born))
+    if result.start_jd > current and result.year > born:
+        return engine_call(varshaphal, chart, result.year - 1)
+    if result.end_jd <= current:  # births early in January: the next return falls in December
+        return engine_call(varshaphal, chart, result.year + 1)
+    return result
+
+
 @router.get("/varshaphal", dependencies=[feature("varshaphal")])
 def annual(profile_id: str, db: DB, me: Me, year: int | None = Query(None, ge=1850, le=2148), lang: Lang = "en"):
     chart = chart_of(_birth(db, profile_id, me))
-    year = year or today_ist().year
-    if year < chart.birth.birth_date.year:
-        raise HTTPException(422, "dateRange")
-    result = engine_call(varshaphal, chart, year)
+    if year is None:
+        result = _running_year(chart)
+    else:
+        if year < chart.birth.birth_date.year:
+            raise HTTPException(422, "dateRange")
+        result = engine_call(varshaphal, chart, year)
     data = public_data(result.model_dump(mode="json", exclude={"chart"}))
     annual_chart = result.chart
     data["chart"] = _chart_data(annual_chart, annual_chart.lagna.sign,

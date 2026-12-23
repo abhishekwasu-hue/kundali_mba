@@ -1,10 +1,15 @@
 """The free-feature API against the real text code (no stub), in all three languages."""
 
 import sys
+from datetime import date
 
 import pytest
 
+from backend.app import alerts
+from backend.app.schemas import BirthData
+from backend.narrator import free_texts
 from backend.tests.test_free import API, BIRTH, client, flag, profile, user  # noqa: F401  (client is a fixture)
+from engine import BirthInput, compute_chart
 
 OTHER = {**BIRTH, "birth_date": "1992-11-03"}
 
@@ -39,3 +44,10 @@ def test_every_text_endpoint_answers(client, monkeypatch, lang):  # noqa: F811
     for path in ("varshaphal?year=2026&", "alerts?", "dasha?system=yogini&", "dasha?system=char&"):
         check(client.get(f"{API}/profiles/{mine}/{path}lang={lang}", headers=headers))
     assert check(client.get(f"{API}/learn?lang={lang}"))["items"]
+
+
+def test_the_texts_know_every_alert_kind():
+    chart = compute_chart(BirthInput(**BirthData(**BIRTH).model_dump()))
+    events = alerts.upcoming(chart, date(2026, 12, 23), 400)
+    assert "antardasha" in {e["kind"] for e in events}
+    assert free_texts.alerts(events, "mr")["sections"]

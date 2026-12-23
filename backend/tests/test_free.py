@@ -2,15 +2,18 @@
 
 import io
 import json
+import threading
+import time
 import zipfile
-from datetime import timedelta
+from datetime import date, datetime, timedelta
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
-from backend.app import alerts, config, db, free, privacy, security
+from backend.app import alerts, config, db, free, free_profiles, heavy, privacy, security
 from backend.app.main import create_app
 from backend.tests import stub_narrator
 from backend.tools import gen_openapi
@@ -30,6 +33,8 @@ def client(tmp_path, monkeypatch):
     config.get_settings.cache_clear()
     security.limiter.clear()
     stub_narrator.install(monkeypatch)
+    free.month_cache.clear()
+    free.calendar_cache.clear()
     factory = db.init_engine(f"sqlite:///{tmp_path}/test.db")
     db.Base.metadata.create_all(factory.kw["bind"])
     with TestClient(create_app()) as test_client:
@@ -218,3 +223,134 @@ def test_learn(client, tmp_path, monkeypatch):
 def test_openapi_file_is_current():
     assert gen_openapi.PATH_B.read_text(encoding="utf-8") == gen_openapi.document_b()
     assert Path(gen_openapi.PATH).read_text(encoding="utf-8") == gen_openapi.document()
+
+
+VEHICLE = {"kind": "vehicle", "from": "2027-01-01", "to": "2027-01-10",
+           "place": {"latitude": 18.52, "longitude": 73.86}}  # fmt: skip
+
+
+def test_muhurta_range_charge_and_busy(client, monkeypatch):
+    me = user(client)
+    too_long = client.post(f"{API}/muhurta", json={**VEHICLE, "to": "2027-04-01"}, headers=me)
+    assert too_long.json()["detail"] == "dateRange"  # 91 days
+    monkeypatch.setenv("MUHURTA_DAYS_PER_HOUR", "15")
+    config.get_settings.cache_clear()
+    with heavy.slot(), heavy.slot():
+        reply = client.post(f"{API}/muhurta", json=VEHICLE, headers=me)
+        assert reply.status_code == 503 and reply.json()["detail"] == "busy"
+        assert client.get(f"{API}/festivals?year=2026").json()["detail"] == "busy"
+        assert client.get(f"{API}/panchang/month?year=2026&month=2").json()["detail"] == "busy"
+    assert client.post(f"{API}/muhurta", json=VEHICLE, headers=me).status_code == 200  # busy was not charged
+    assert client.post(f"{API}/muhurta", json=VEHICLE, headers=me).status_code == 429  # 10 + 10 days > 15
+
+
+def test_public_calculations_are_charged_only_on_a_miss(client, monkeypatch):
+    monkeypatch.setenv("PUBLIC_COMPUTE_LIMIT_PER_HOUR", "2")
+    config.get_settings.cache_clear()
+    month = f"{API}/panchang/month?year=2026&month=2"
+    assert client.get(month).status_code == 200
+    assert client.get(f"{API}/festivals?year=2026&lat=18.52&lon=73.86").status_code == 200
+    assert client.get(month).status_code == 200  # cached
+    assert client.get(f"{API}/festivals?year=2026&lat=18.9&lon=74.2").status_code == 200  # same grid cell
+    assert client.get(f"{API}/festivals?year=2027").status_code == 429
+
+
+def test_identical_requests_calculate_once():
+    shared, release, calls, out = heavy.Shared(4), threading.Event(), [], []
+
+    def compute():
+        calls.append(1)
+        release.wait(5)
+        return "value"
+
+    threads = [threading.Thread(target=lambda: out.append(shared.get("k", lambda: None, compute))) for _ in range(5)]
+    for t in threads:
+        t.start()
+    time.sleep(0.2)
+    release.set()
+    for t in threads:
+        t.join(5)
+    assert out == ["value"] * 5 and len(calls) == 1
+
+
+def alerts_of(profile_id: str) -> list:
+    found = [security.decrypt(n.payload_enc)["params"] for n in rows(db.Notification) if n.kind == "alerts"]
+    return [p for p in found if p["profile_id"] == profile_id]
+
+
+def run_alerts(at=None) -> None:
+    with db.session() as s:
+        while alerts.run_one(s, at):
+            pass
+
+
+def test_profile_delete_and_erase_remove_searches_and_alerts(client, monkeypatch):
+    monkeypatch.setattr(alerts, "NOTICE_DAYS", 400)
+    me = user(client)
+    first, second = profile(client, me), profile(client, me)
+    used = client.post(f"{API}/muhurta", json={**VEHICLE, "profile_ids": [first]}, headers=me).json()["id"]
+    kept = client.post(f"{API}/muhurta", json=VEHICLE, headers=me).json()["id"]
+    run_alerts()
+    assert alerts_of(first) and alerts_of(second)
+    assert client.delete(f"{API}/profiles/{first}", headers=me).status_code == 204
+    assert [r.id for r in rows(db.MuhurtaSearch)] == [kept] and used != kept
+    assert not alerts_of(first) and alerts_of(second)
+    client.delete(f"{API}/me/consents/storage?erase=true", headers=me)
+    assert not alerts_of(second)
+
+
+def test_birth_edit_clears_what_was_made_from_it(client):
+    me = user(client)
+    pid = profile(client, me)
+    client.get(f"{API}/horoscope?profile={pid}", headers=me)
+    run_alerts()
+    assert rows(db.HoroscopeCache) and rows(db.SentenceSeen) and rows(db.AlertState)
+    client.put(f"{API}/profiles/{pid}", json={"name": "Asha", "birth": OTHER}, headers=me)
+    assert not rows(db.HoroscopeCache) and not rows(db.SentenceSeen) and not rows(db.AlertState)
+
+
+def test_profile_horoscope_is_charged_on_a_miss(client, monkeypatch):
+    me = user(client)
+    pid = profile(client, me)
+    monkeypatch.setenv("COMPUTE_LIMIT_PER_HOUR", "1")
+    config.get_settings.cache_clear()
+    url = f"{API}/horoscope?profile={pid}"
+    assert client.get(url, headers=me).status_code == 200
+    assert client.get(url, headers=me).status_code == 200  # cached
+    assert client.get(f"{url}&period=week", headers=me).status_code == 429
+
+
+def test_bad_zone_names_and_default_date(client):
+    for tz in ("a" * 64, "Asia", "../x"):
+        assert client.get(f"{API}/panchang", params={"tz": tz}).json()["detail"] == "badTime"
+    there = datetime.now(ZoneInfo("Pacific/Kiritimati")).date()
+    reply = client.get(f"{API}/panchang?tz=Pacific/Kiritimati&lat=1.87&lon=-157.4").json()
+    assert reply["panchang"]["date"] == there.isoformat()
+
+
+def test_varshaphal_without_a_year_is_the_running_one(client, monkeypatch):
+    me = user(client)
+    pid = profile(client, me)  # born 23 March
+    monkeypatch.setattr(free_profiles, "today_ist", lambda: date(2027, 2, 1))
+    monkeypatch.setattr(free_profiles, "now", lambda: datetime(2027, 2, 1))
+    assert client.get(f"{API}/profiles/{pid}/varshaphal", headers=me).json()["varshaphal"]["year"] == 2026
+
+
+def test_alert_worker_claims_and_survives_bad_rows(client, monkeypatch):
+    monkeypatch.setattr(alerts, "NOTICE_DAYS", 400)
+    me = user(client)
+    pid = profile(client, me)
+    tomorrow = db.now() + timedelta(days=1)
+    with db.session() as s:
+        row = s.get(db.Profile, pid)
+        good, row.data_enc = row.data_enc, "broken"
+        s.commit()
+    run_alerts()  # ends: the bad profile is marked as looked at
+    assert rows(db.AlertState) and not alerts_of(pid)
+    with db.session() as s:
+        s.get(db.Profile, pid).data_enc = good
+        s.commit()
+    day = (tomorrow + timedelta(minutes=330)).date()
+    with db.session() as one, db.session() as two:
+        assert alerts._claim(one, pid, "u", day)
+        assert not alerts._claim(two, pid, "u", day)

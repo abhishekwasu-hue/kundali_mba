@@ -23,6 +23,7 @@ from backend.app.db import (
     Kundli,
     Matching,
     MuhurtaSearch,
+    Notification,
     OtpCode,
     Profile,
     ProfileHistory,
@@ -170,6 +171,7 @@ def erase_stored(db: Session, user: User) -> None:
     saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState)
     for model in (*saved, ProfileHistory, Profile, Kundli, Export):
         db.execute(delete(model).where(model.user_id == user.id))
+    db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.kind == "alerts"))
     user.horoscope_profile_id = None
 
 

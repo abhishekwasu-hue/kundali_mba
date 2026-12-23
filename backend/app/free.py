@@ -2,6 +2,7 @@
 
 import json
 import re
+from collections.abc import Callable
 from datetime import date, datetime, time, timedelta
 from functools import lru_cache
 from pathlib import Path
@@ -15,6 +16,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
 from backend.app import free_narrator, notices, pdf
+from backend.app import heavy as load
 from backend.app.config import get_settings
 from backend.app.db import HoroscopeCache, Matching, MuhurtaSearch, Profile, SentenceSeen, now
 from backend.app.deps import DB, Me, current_user, throttle, token_user, write_limit
@@ -32,7 +34,7 @@ from engine.matching import Ashtakoota, match_charts
 from engine.models import EngineSettings
 from engine.muhurta import Kind, MoonPosition, find_muhurta
 from engine.positions import body_positions, point
-from engine.timezones import TimeZoneError
+from engine.timezones import TimeZoneError, zone_for
 
 router = APIRouter(prefix="/api/v1", tags=["B"])
 CONTENT = Path(__file__).resolve().parents[2] / "content" / "learn"
@@ -173,6 +175,8 @@ def horoscope(
     cached = db.get(HoroscopeCache, key)
     if cached and cached.expires_at > now():
         return decrypt(cached.data_enc)
+    if me:
+        heavy(me.id)
 
     chart = chart_of(birth) if birth else None
     sign = chart.moon_sign if chart else moon_sign
@@ -211,7 +215,7 @@ def _offset(tz: str | None, day: date) -> float | None:
         return None
     try:
         zone = ZoneInfo(tz)
-    except (ZoneInfoNotFoundError, ValueError) as error:
+    except (ZoneInfoNotFoundError, ValueError, OSError) as error:
         raise HTTPException(422, "badTime") from error
     return datetime.combine(day, time(12), zone).utcoffset().total_seconds() / 60
 
@@ -235,8 +239,18 @@ def panchang(
     tz: str | None = Zone, lang: Lang = "en",
 ):  # fmt: skip
     throttle(request, "panchang", 600)
-    found = panchang_of(day or today_ist(), lat, lon, tz)
+    _offset(tz, today_ist())  # a bad zone name is refused before it is used
+    day = day or datetime.now(ZoneInfo(tz or zone_for(lat, lon))).date()
+    found = panchang_of(day, lat, lon, tz)
     return {"panchang": found, "labels": free_narrator.panchang_labels(lang)}
+
+
+month_cache = load.Shared(256)
+calendar_cache = load.Shared(64)
+
+
+def _charge_miss(request: Request) -> Callable[[], None]:
+    return lambda: throttle(request, "compute-miss", get_settings().public_compute_limit_per_hour)
 
 
 @router.get("/panchang/month", dependencies=[feature("panchang")])
@@ -245,20 +259,21 @@ def panchang_month(
     lon: float = Longitude, tz: str | None = Zone, lang: Lang = "en",
 ):  # fmt: skip
     throttle(request, "panchang-month", 120)
-    day, days = date(year, month, 1), []
-    while day.month == month:
-        full = panchang_of(day, lat, lon, tz)
-        days.append({k: full[k] for k in ("date", "vara", "sunrise", "sunset", "moon_sign", "tithi", "nakshatra")})
-        day += timedelta(days=1)
+    lat, lon = round(lat, 2), round(lon, 2)
+
+    def compute() -> list[dict]:
+        day, days = date(year, month, 1), []
+        while day.month == month:
+            full = panchang_of(day, lat, lon, tz)
+            days.append({k: full[k] for k in ("date", "vara", "sunrise", "sunset", "moon_sign", "tithi", "nakshatra")})
+            day += timedelta(days=1)
+        return days
+
+    days = month_cache.get((year, month, lat, lon, tz), _charge_miss(request), compute)
     return {"year": year, "month": month, "days": days, "labels": free_narrator.panchang_labels(lang)}
 
 
 # -- festivals ---------------------------------------------------------------------------------------------
-
-
-@lru_cache(maxsize=64)
-def _calendar(year: int, lat: float, lon: float, tradition: str):
-    return festival_calendar(year, lat, lon, tradition)
 
 
 @router.get("/festivals", dependencies=[feature("calendar")])
@@ -267,8 +282,12 @@ def festivals(
     lat: float = Latitude, lon: float = Longitude, lang: Lang = "en",
 ):  # fmt: skip
     throttle(request, "festivals", 120)
+    place = (float(round(lat)), float(round(lon)))  # a grid of one degree, so that a region shares one calendar
     try:
-        calendar = engine_call(_calendar, year, round(lat, 1), round(lon, 1), tradition)
+        calendar = calendar_cache.get(
+            (year, tradition, *place), _charge_miss(request),
+            lambda: engine_call(festival_calendar, year, *place, tradition),
+        )  # fmt: skip
     except ValueError as error:
         raise HTTPException(422, "noSunrise") from error
     return {"calendar": public_data(calendar), "text": free_narrator.text("festivals", lang, calendar)}
@@ -428,16 +447,19 @@ class MuhurtaIn(BaseModel):
 @router.post("/muhurta", dependencies=[feature("muhurta"), write_limit])
 def muhurta(db: DB, me: Me, body: MuhurtaIn, lang: Lang = "en"):
     """The search is saved only with storage consent; `id` is null otherwise."""
-    if not (date(1900, 1, 1) <= body.start <= body.end <= date(2100, 12, 31)) or (body.end - body.start).days >= 366:
+    days = (body.end - body.start).days + 1
+    if not (date(1900, 1, 1) <= body.start <= body.end <= date(2100, 12, 31)) or days > get_settings().muhurta_max_days:
         raise HTTPException(422, "dateRange")
-    heavy(me.id)
     moons = []
     for profile_id in body.profile_ids:
         chart = chart_of(decrypt(owned(db, Profile, profile_id, me).data_enc)["birth"])
         moons.append(MoonPosition.from_longitude(chart.planets["moon"].longitude))
     try:
-        result = engine_call(find_muhurta, body.kind, body.start, body.end, body.place.latitude,
-                             body.place.longitude, moons, body.place.utc_offset_minutes)  # fmt: skip
+        with load.slot():
+            if not limiter.allow(f"muhurta:{me.id}", get_settings().muhurta_days_per_hour, cost=days):
+                raise HTTPException(429, "rateLimited")
+            result = engine_call(find_muhurta, body.kind, body.start, body.end, body.place.latitude,
+                                 body.place.longitude, moons, body.place.utc_offset_minutes)  # fmt: skip
     except ValueError as error:
         raise HTTPException(422, "noSunrise") from error
     reply = {"id": None, "result": public_data(result), "text": free_narrator.text("muhurta", lang, result)}
