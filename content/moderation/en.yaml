@@ -1,0 +1,6 @@
+# Phrases that send a message to the moderator queue. Whole words, any case. Phone numbers, emails, payment
+# handles and links are found by pattern (backend/app/consult/moderation.py), not listed here.
+fear: [great danger, you are in danger, terrible time, you will be ruined, severe dosha, curse on you, death in the family, someone will die, serious accident, black magic]
+guarantee: [guarantee, guaranteed, "100%", sure shot, will definitely happen, money back if not]
+medical: [stop your medicine, do not take medicine, no need for a doctor, cures, cure your, instead of surgery, will heal]
+contact: [whatsapp, telegram, call me on, my number, pay me directly, outside the app]

@@ -1,5 +1,6 @@
 """FastAPI application."""
 
+import asyncio
 import threading
 from contextlib import asynccontextmanager
 
@@ -10,9 +11,14 @@ from fastapi.responses import JSONResponse
 from backend import i18n
 from backend.app import accounts, engagement, free, free_profiles, worker
 from backend.app.config import get_settings
+from backend.app.consult import admin as consult_admin
+from backend.app.consult import directory as consult_directory
+from backend.app.consult import onboarding as consult_onboarding
+from backend.app.consult import routes as consult_routes
 from backend.app.money import routes as money_routes
 from backend.app.routes import router
 from backend.app.security import _derive
+from backend.realtime import ticker, ws
 
 MAX_BODY = 32_000
 
@@ -30,7 +36,12 @@ def create_app() -> FastAPI:
         if settings.run_worker_in_api:
             thread = threading.Thread(target=worker.run_forever, args=(stop,), daemon=True)
             thread.start()
+        clock = None
+        if settings.consult_tick_seconds > 0:
+            clock = asyncio.create_task(ticker.run(settings.consult_tick_seconds))
         yield
+        if clock:
+            clock.cancel()
         stop.set()
         if thread:
             thread.join(timeout=5)
@@ -65,6 +76,8 @@ def create_app() -> FastAPI:
     app.include_router(free.router)
     app.include_router(free_profiles.router)
     app.include_router(money_routes.router)
+    for module in (consult_onboarding, consult_directory, consult_routes, consult_admin, ws):
+        app.include_router(module.router)
 
     @app.get("/api/health")
     def health():
