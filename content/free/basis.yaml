@@ -1,0 +1,28 @@
+# One basis per group, shared by the three languages. verified stays false until a person has checked it.
+h_moon_house: {basis: "Phaladeepika tradition: the passing Moon counted from the birth Moon sign", verified: false}
+h_day_open: {basis: "Original karma-centred guidance, no classical claim", verified: false}
+h_day_work: {basis: "Original karma-centred guidance, no classical claim", verified: false}
+h_day_people: {basis: "Original karma-centred guidance, no classical claim", verified: false}
+h_day_care: {basis: "Original everyday routine advice, not medical advice", verified: false}
+h_long_work: {basis: "Original karma-centred guidance, no classical claim", verified: false}
+h_long_people: {basis: "Original karma-centred guidance, no classical claim", verified: false}
+h_long_care: {basis: "Original everyday routine advice, not medical advice", verified: false}
+h_sun_house: {basis: "BPHS tradition: matters of the house the Sun is passing through", verified: false}
+h_jupiter_house: {basis: "BPHS tradition: matters of the house Jupiter is passing through", verified: false}
+h_saturn_house: {basis: "BPHS tradition: matters of the house Saturn is passing through", verified: false}
+h_support: {basis: "BPHS Ashtakavarga: bindus show how much support a passing planet has", verified: false}
+h_dasha: {basis: "BPHS Vimshottari: the themes of the running period's planet", verified: false}
+h_pratyantar: {basis: "BPHS Vimshottari: the themes of the running sub-sub-period's planet", verified: false}
+matching: {basis: "Muhurta Chintamani tradition: the widely published ashtakoota and Manglik rules", verified: false}
+panchang: {basis: "Widely published standard panchang method", verified: false}
+muhurta: {basis: "Muhurta Chintamani tradition, widely published lists", verified: false}
+festivals: {basis: "Widely published observance rules (drik almanac practice)", verified: false}
+varshaphal: {basis: "Tajika tradition: Muntha, year lord and Mudda dasha", verified: false}
+alerts: {basis: "Original notice wording for computed transit and dasha dates", verified: false}
+dasha: {basis: "BPHS tradition: Yogini dasha names and their planets", verified: false}
+learn_houses: {basis: "BPHS tradition: meanings of the twelve houses, in original wording", verified: false}
+learn_planets: {basis: "BPHS tradition: natural meanings of the nine planets, in original wording", verified: false}
+learn_signs: {basis: "BPHS tradition: the twelve signs, their elements and lords, in original wording", verified: false}
+learn_dasha: {basis: "BPHS tradition: Vimshottari dasha, in original wording", verified: false}
+learn_transits: {basis: "BPHS tradition: transits and Ashtakavarga, in original wording", verified: false}
+learn_yogas: {basis: "BPHS tradition: planetary combinations, in original wording", verified: false}

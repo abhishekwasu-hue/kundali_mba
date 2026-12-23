@@ -1,8 +1,8 @@
 """Check the interpretation library.
 
-    python tools/lint_content.py                      # everything, all languages
-    python tools/lint_content.py en transit yoga      # some files of one language
-    python tools/lint_content.py --keys dasha         # print the keys a file must hold
+python tools/lint_content.py                      # everything, all languages
+python tools/lint_content.py en transit yoga      # some files of one language
+python tools/lint_content.py --keys dasha         # print the keys a file must hold
 """
 
 import re
@@ -17,6 +17,7 @@ sys.path.insert(0, str(ROOT))
 from backend.narrator.library import BANDS, LANGS, VARIANTS, expected_keys  # noqa: E402
 from backend.narrator.library import ROOT as CONTENT  # noqa: E402
 from backend.narrator.validator import contains, signs_in, word_list  # noqa: E402
+from tools.lint_free import lint as lint_free  # noqa: E402
 
 WORDS = (6, 30)
 
@@ -94,6 +95,8 @@ def main(argv: list[str]) -> int:
     problems = []
     for lang in langs:
         problems += lint(lang, names, {})
+    if not argv[1:]:  # a full run of one or all languages also covers the free-feature texts
+        problems += lint_free(langs)
     print("\n".join(problems[:60]))
     print(f"{len(problems)} problem(s)")
     return 1 if problems else 0
