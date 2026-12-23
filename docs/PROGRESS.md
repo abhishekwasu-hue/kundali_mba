@@ -46,4 +46,5 @@
 | H notifications (M1: inbox, settings, devices) | yes | yes | with A | with A | with A | `push` off |
 | B free astrology (M2) | yes | yes; numerology and tarot not built, KP positions only | 478 pytest, 31 Flutter | astrology 14, security 8 findings fixed; language review 90 fixes | `screenshots/free/` | on, except `kp`, `numerology`, `tarot` |
 | C reports, D subscriptions, money core (M3) | yes | yes; no payment SDK or real store adapter; never run against Razorpay | 546 pytest, 43 Flutter, money code 100% coverage | money and security: signed off after three rounds | `screenshots/money/` | `paid_reports`, `subscriptions` off |
-| E-G, I-L | yes | no | no | no | no | `config/features.yaml` |
+| E consultations, chat (M4) | yes | chat yes; images and offers not built; payouts not run against Razorpay | 627 pytest, 54 Flutter, billing and earnings 100% coverage, 200-session load test | money, security, privacy: signed off after three rounds | `screenshots/consult/` | `consult_chat` off |
+| F, G, I-L and M5 calls | yes | no | no | no | no | `config/features.yaml` |

@@ -113,3 +113,6 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B87 | Razorpay Route | Linked account, transfer and reversal shapes built from knowledge; only the fake gateway ran. | Confirm in test mode. |
 | B88 | Several API processes | Needs `REDIS_URL` and the redis package (tested with a fake). | M9 deploy. |
 | B89 | Moderation word lists (mr, hi) | Written by an AI. | Native review. |
+| B90 | Unbilled time after silence | Up to 3 windows of 25 s per session (about 75 s); the third silence ends it. | Closing it fully needs delivery receipts in the billing rule. |
+| B91 | Chat app gaps | `low_balance` sent once; receipts not replayed on reconnect; astrologer sees no question or chart before accepting; timeouts and minimum minutes not published to the app; weekday 0 = Monday; no unblock screen. | Fix before enabling `consult_chat`. |
+| B92 | Astrologer agreement text | Short placeholder. | Owner or lawyer wording. |
