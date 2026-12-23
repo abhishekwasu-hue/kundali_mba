@@ -330,6 +330,9 @@ def _move_live(db, live_id: str, action: str) -> LiveSession:
         live.state = "live"
         db.commit()
     else:
+        ran = now() - live.starts_at
+        if action == "end" and live.state == "live" and ran < timedelta(minutes=live.duration_minutes) / 4:
+            core.alert(db, "liveEndedEarly", live.id)  # its tickets count as used: staff should look
         orders.end_live(db, live, "ended" if action == "end" else "cancelled")
         orders.close_room(live_id)
         core.settle(db, limit=20)

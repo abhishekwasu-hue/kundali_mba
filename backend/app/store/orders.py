@@ -7,7 +7,7 @@ from contextlib import suppress
 from datetime import datetime, timedelta
 
 from fastapi import HTTPException
-from sqlalchemy import or_, select, update
+from sqlalchemy import select, update
 from sqlalchemy.orm import Session
 
 from backend.app import privacy
@@ -286,22 +286,27 @@ def close_room(live_id: str) -> None:
         providers.get_calls().close_room(ROOM_PREFIX + live_id)
 
 
+def overdue(db: Session, live: LiveSession, current: datetime) -> str | None:
+    """The state a session left open should take now: not started (or its host may no longer host) is called off,
+    still running well past its length is ended."""
+    grace = timedelta(minutes=get_settings().live_no_show_grace_minutes)
+    if live.state == "scheduled" and live.starts_at < current - grace:
+        return "cancelled"
+    if live.state == "live" and live.starts_at + timedelta(minutes=live.duration_minutes) + grace < current:
+        return "ended"
+    return "cancelled" if live.state in LIVE_OPEN and not host_approved(db, live) else None
+
+
 def sweep_live(db: Session, at: datetime | None = None) -> None:
-    """Calls off sessions whose host did not come or may no longer host, then finishes the orders of every session
-    that is over."""
+    """Closes sessions that are overdue, then finishes the orders of every session that is over."""
     current = at or now()
-    late = current - timedelta(minutes=get_settings().live_no_show_grace_minutes)
-    approved = select(Astrologer.id).where(Astrologer.status == "approved")
-    due = select(LiveSession.id).where(
-        LiveSession.state.in_(LIVE_OPEN),
-        or_(LiveSession.host_astrologer_id.not_in(approved),
-            (LiveSession.state == "scheduled") & (LiveSession.starts_at < late)))  # fmt: skip
-    for live_id in db.scalars(due).all():
+    for live_id in db.scalars(select(LiveSession.id).where(LiveSession.state.in_(LIVE_OPEN))).all():
+        if overdue(db, db.get(LiveSession, live_id), current) is None:
+            continue
         live = db.get(LiveSession, live_id, with_for_update=True, populate_existing=True)
-        # looked at again under the lock: the host may have started it meanwhile
-        no_show = live.state == "scheduled" and live.starts_at < late
-        if no_show or live.state in LIVE_OPEN and not host_approved(db, live):
-            live.state = "cancelled"
+        state = overdue(db, live, current)  # looked at again under the lock: the host may have acted meanwhile
+        if state:
+            live.state = state
             db.commit()
             close_room(live_id)
         db.commit()
