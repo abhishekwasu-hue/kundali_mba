@@ -193,7 +193,10 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
         'pay_with': provider == null ? 'wallet' : 'new_payment',
       }, '${provider == null ? 'wallet' : 'report'}-${quote['id']}');
       await provider?.pay(reply['payment'] as Map<String, dynamic>);
-      if (mounted) context.go('/reports/library');
+      if (mounted) {
+        if (provider != null) toast(context.l.paymentConfirming);
+        context.go('/reports/library');
+      }
     });
   }
 

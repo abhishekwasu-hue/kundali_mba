@@ -46,6 +46,7 @@ class _WalletScreenState extends ConsumerState<WalletScreen> with Busy {
       await provider.pay(intent);
       // the credit appears once the server has verified the payment
       if (mounted) {
+        toast(context.l.paymentConfirming);
         setState(() {
           _quote = null;
           _version++;

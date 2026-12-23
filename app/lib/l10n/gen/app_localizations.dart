@@ -2670,6 +2670,30 @@ abstract class AppLocalizations {
   /// **'This cannot be bought on this device.'**
   String get paymentPathBlocked;
 
+  /// No description provided for @paymentCancelled.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment was not completed.'**
+  String get paymentCancelled;
+
+  /// No description provided for @paymentFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment could not be made. Please try again.'**
+  String get paymentFailed;
+
+  /// No description provided for @paymentPending.
+  ///
+  /// In en, this message translates to:
+  /// **'The payment is still pending. The purchase appears here once it completes.'**
+  String get paymentPending;
+
+  /// No description provided for @paymentConfirming.
+  ///
+  /// In en, this message translates to:
+  /// **'It appears here once the payment is confirmed.'**
+  String get paymentConfirming;
+
   /// No description provided for @quoteExpired.
   ///
   /// In en, this message translates to:

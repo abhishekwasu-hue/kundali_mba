@@ -132,7 +132,10 @@ class _CartState extends ConsumerState<_Cart> with Busy {
       };
       final reply = await ref.read(apiProvider).order('/store/orders', body, _key);
       await provider.pay(reply['payment'] as Json);
-      if (mounted) context.go('/store/orders');
+      if (mounted) {
+        toast(context.l.paymentConfirming);
+        context.go('/store/orders');
+      }
     });
   }
 
@@ -384,7 +387,7 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with Busy {
       if (provider != null) await provider.pay(reply['payment'] as Json);
       if (mounted) {
         _keys.clear();
-        toast(context.l.liveBooked);
+        toast(provider == null ? context.l.liveBooked : context.l.paymentConfirming);
         setState(() => _version++);
       }
     });

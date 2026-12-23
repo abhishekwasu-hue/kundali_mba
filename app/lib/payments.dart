@@ -1,6 +1,11 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import 'pay/gateway.dart';
+import 'pay/play.dart';
+import 'pay/web_checkout_stub.dart' if (dart.library.js_interop) 'pay/web_checkout.dart';
+import 'state.dart';
+
 /// Where the server is told the purchase is made.
 final platformProvider = Provider<String>(
   (ref) => kIsWeb ? 'web' : (defaultTargetPlatform == TargetPlatform.iOS ? 'ios' : 'android'),
@@ -12,6 +17,28 @@ abstract class PaymentProvider {
   Future<void> pay(Map<String, dynamic> intent);
 }
 
-/// The configured paths. None yet: no payment SDK is built in, so the app says that payments are not available and
-/// creates no order.
-final paymentProvidersProvider = Provider<Map<String, PaymentProvider>>((ref) => const {});
+/// Razorpay Checkout in a browser; null elsewhere.
+final checkoutProvider = Provider<Checkout?>((ref) => webCheckout());
+
+/// Google Play in the Android app; null elsewhere.
+final playShopProvider = Provider<PlayShop?>(
+  (ref) => !kIsWeb && defaultTargetPlatform == TargetPlatform.android ? GooglePlayShop() : null,
+);
+
+/// The paths this build can take money on. A path is there only when the server has that provider's keys (/meta);
+/// otherwise the app says that payments are not available and creates no order. There is no StoreKit path yet, and
+/// the Android app has no card gateway (physical goods are paid on the website).
+final paymentProvidersProvider = Provider<Map<String, PaymentProvider>>((ref) {
+  final ready = ref.watch(metaProvider).value?['payments'];
+  if (ready is! Map) return const {};
+  final checkout = ready['gateway'] == true ? ref.watch(checkoutProvider) : null;
+  final shop = ready['play'] == true ? ref.watch(playShopProvider) : null;
+  PlayPayment? play;
+  if (shop != null) {
+    final api = ref.watch(apiProvider);
+    play = PlayPayment(shop, api);
+    ref.onDispose(play.dispose);
+    if (api.signedIn) play.restore(); // a purchase paid for but not yet reported
+  }
+  return {if (checkout != null) 'gateway': GatewayPayment(checkout), 'play': ?play};
+});

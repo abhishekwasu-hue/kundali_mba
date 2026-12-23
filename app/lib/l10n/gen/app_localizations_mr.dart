@@ -1336,6 +1336,18 @@ class AppLocalizationsMr extends AppLocalizations {
   String get paymentPathBlocked => 'या डिव्हाइसवर ही खरेदी करता येत नाही.';
 
   @override
+  String get paymentCancelled => 'पेमेंट पूर्ण केले नाही.';
+
+  @override
+  String get paymentFailed => 'पेमेंट होऊ शकले नाही. पुन्हा प्रयत्न करा.';
+
+  @override
+  String get paymentPending => 'पेमेंट अजून बाकी आहे. पूर्ण झाल्यावर खरेदी आपोआप दिसेल.';
+
+  @override
+  String get paymentConfirming => 'पेमेंटची खात्री झाल्यावर ते येथे दिसेल.';
+
+  @override
   String get quoteExpired => 'किंमत पुन्हा तपासण्याची गरज आहे. कृपया पुन्हा प्रयत्न करा.';
 
   @override
