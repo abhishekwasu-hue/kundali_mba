@@ -343,5 +343,10 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'keepData' => l.keepData,
       'eraseStored' => l.eraseStored,
       'eraseStoredAsk' => l.eraseStoredAsk,
+      'profileNeeded' => l.profileNeeded,
+      'dateRange' => l.dateRange,
+      'noSunrise' => l.noSunrise,
+      'birthTimeNeeded' => l.birthTimeNeeded,
+      'transitAlert' => l.transitAlert,
       _ => l.somethingWrong,
     };

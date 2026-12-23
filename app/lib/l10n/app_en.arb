@@ -467,5 +467,10 @@
  "withdrawStorageAsk": "Nothing new will be saved. Keep the profiles and kundlis already saved, or delete them?",
  "keepData": "Keep them",
  "eraseStored": "Delete saved data",
- "eraseStoredAsk": "Delete all saved profiles and kundlis for good?"
+ "eraseStoredAsk": "Delete all saved profiles and kundlis for good?",
+ "profileNeeded": "Choose a profile first.",
+ "dateRange": "This date or range is not supported. Please change it.",
+ "noSunrise": "The Sun does not rise or set at this place on that day.",
+ "birthTimeNeeded": "This needs the birth time.",
+ "transitAlert": "A planetary transit change is coming up."
 }

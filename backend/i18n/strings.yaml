@@ -353,3 +353,8 @@ withdrawStorageAsk: ["यापुढे काहीही साठवले �
 keepData: ["ठेवा", "रहने दें", "Keep them"]
 eraseStored: ["साठवलेली माहिती हटवा", "सहेजी जानकारी हटाएँ", "Delete saved data"]
 eraseStoredAsk: ["साठवलेल्या सर्व प्रोफाइल आणि कुंडल्या कायमच्या हटवायच्या?", "सहेजी सभी प्रोफ़ाइल और कुंडलियाँ हमेशा के लिए हटाएँ?", "Delete all saved profiles and kundlis for good?"]
+profileNeeded: ["आधी एक प्रोफाइल निवडा.", "पहले एक प्रोफ़ाइल चुनें।", "Choose a profile first."]
+dateRange: ["ही तारीख किंवा कालावधी चालत नाही. कृपया बदलून पहा.", "यह तारीख या अवधि नहीं चल सकती। कृपया बदलकर देखें।", "This date or range is not supported. Please change it."]
+noSunrise: ["या ठिकाणी त्या दिवशी सूर्योदय किंवा सूर्यास्त होत नाही.", "इस जगह पर उस दिन सूर्योदय या सूर्यास्त नहीं होता।", "The Sun does not rise or set at this place on that day."]
+birthTimeNeeded: ["यासाठी जन्मवेळ लागते.", "इसके लिए जन्म का समय चाहिए।", "This needs the birth time."]
+transitAlert: ["ग्रह गोचरातील एक बदल जवळ येत आहे.", "ग्रह गोचर में एक बदलाव पास आ रहा है।", "A planetary transit change is coming up."]
