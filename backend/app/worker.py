@@ -9,6 +9,7 @@ from backend.app.config import get_settings
 from backend.app.consult import appointments, billing, calls, earnings, retention
 from backend.app.consult.privacy import delete_blocker
 from backend.app.money import core, reconcile, reports
+from backend.app.store import orders as store_orders
 from backend.realtime.bus import publish_events
 
 log = logging.getLogger(__name__)
@@ -38,7 +39,8 @@ def _rooms(session) -> None:
 
 def _purge(session) -> None:
     for job in (service.purge_expired, privacy.purge, lambda s: retention.purge(s, billing.clock()),
-                lambda s: earnings.scheduled(s, billing.clock()), reconcile.daily):  # fmt: skip
+                lambda s: earnings.scheduled(s, billing.clock()), store_orders.clear_addresses,
+                reconcile.daily):  # fmt: skip
         _step(session, job)
 
 
@@ -62,7 +64,7 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                 if time.monotonic() - last_purge > 3600:
                     last_purge = time.monotonic()  # first, so that a failing purge does not run in a loop
                     _step(session, _purge)
-                for job in (_rooms, _bill, appointments.run_due):
+                for job in (_rooms, _bill, appointments.run_due, store_orders.expire, store_orders.sweep_live):
                     _step(session, job)
                 steps = (core.settle_one, service.run_one_job, privacy.run_one_export, reports.run_one, alerts.run_one)
                 if any(_step(session, step) for step in steps):

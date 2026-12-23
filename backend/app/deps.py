@@ -27,7 +27,7 @@ ROLE_PERMISSIONS: dict[str, set[str]] = {
     "admin": {"stats.view", "roles.grant", "content.edit", "tickets.handle", "reviews.moderate", "money.view",
               "money.refund", "money.adjust", "money.config", "money.payout", "disputes.review",
               "astrologers.manage", "users.view", "users.support", "grievances.handle", "audit.view", "flags.edit",
-              "site.edit", "privacy.records"},
+              "site.edit", "privacy.records", "store.manage"},
 }
 
 DB = Annotated[Session, Depends(database)]

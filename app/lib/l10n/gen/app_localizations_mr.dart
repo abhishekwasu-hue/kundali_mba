@@ -2812,4 +2812,209 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get publicListingHelp => 'नाव, विषय आणि अनुभव लॉग इन न केलेल्या लोकांनाही दिसतील.';
+
+  @override
+  String get storeTitle => 'दुकान';
+
+  @override
+  String get pujaTitle => 'पूजा बुकिंग';
+
+  @override
+  String get liveTitle => 'थेट सत्रे';
+
+  @override
+  String get storeOrders => 'माझ्या ऑर्डर आणि बुकिंग';
+
+  @override
+  String get storeEmpty => 'सध्या येथे काहीही उपलब्ध नाही.';
+
+  @override
+  String get storeSoldOut => 'साठा संपला आहे';
+
+  @override
+  String get storeQty => 'नग';
+
+  @override
+  String get storePlaces => 'जागा';
+
+  @override
+  String get storeLess => 'कमी करा';
+
+  @override
+  String get storeMore => 'वाढवा';
+
+  @override
+  String get storeSlot => 'वेळ निवडा';
+
+  @override
+  String get storeNoSlot => 'सध्या कोणतीही वेळ उपलब्ध नाही.';
+
+  @override
+  String get storeAddress => 'पाठवण्याचा पत्ता';
+
+  @override
+  String get storeDevotee => 'पूजेसाठी तपशील';
+
+  @override
+  String get storeName => 'पूर्ण नाव';
+
+  @override
+  String get storePhone => 'मोबाइल क्रमांक (१० अंक)';
+
+  @override
+  String get storeLine1 => 'घर आणि रस्ता';
+
+  @override
+  String get storeLine2 => 'परिसर (ऐच्छिक)';
+
+  @override
+  String get storeCity => 'शहर किंवा गाव';
+
+  @override
+  String get storeState => 'राज्य';
+
+  @override
+  String get storePincode => 'पिन कोड';
+
+  @override
+  String get storeNote => 'सूचना (ऐच्छिक)';
+
+  @override
+  String get storeFill => 'कृपया आवश्यक तपशील भरा.';
+
+  @override
+  String get storeTracking => 'ट्रॅकिंग क्रमांक';
+
+  @override
+  String get storeCancel => 'ऑर्डर रद्द करा';
+
+  @override
+  String get storeCancelAsk => 'हे रद्द करायचे? भरलेली रक्कम परत केली जाईल.';
+
+  @override
+  String get storeReturn => 'वस्तू परत करा';
+
+  @override
+  String get storeReturnReason => 'परत करण्याचे कारण';
+
+  @override
+  String get st_awaiting_payment => 'पेमेंटची वाट पाहत आहे';
+
+  @override
+  String get st_paid => 'नोंद झाली';
+
+  @override
+  String get st_shipped => 'पाठवले';
+
+  @override
+  String get st_delivered => 'पोहोचले';
+
+  @override
+  String get st_done => 'पूर्ण';
+
+  @override
+  String get st_cancelled => 'रद्द';
+
+  @override
+  String get st_return_requested => 'परत करण्याची विनंती';
+
+  @override
+  String get st_refunded => 'रक्कम परत केली';
+
+  @override
+  String get storeGoods => 'दुकानातील वस्तू';
+
+  @override
+  String get pujaBooking => 'पूजा बुकिंग';
+
+  @override
+  String get liveSession => 'थेट सत्र';
+
+  @override
+  String get refundTermsGoods => 'पाठवण्याआधी रद्द केल्यास पूर्ण परतावा; पोहोचल्यावर ठरलेल्या मुदतीत परत करता येते.';
+
+  @override
+  String get refundTermsPuja => 'पूजेच्या ठरलेल्या मुदतीआधी रद्द केल्यास पूर्ण परतावा.';
+
+  @override
+  String get refundTermsLive =>
+      'सत्र सुरू होण्याआधी रद्द केल्यास, सत्र रद्द झाल्यास किंवा वेळेवर सुरू न झाल्यास पूर्ण परतावा.';
+
+  @override
+  String get liveFree => 'मोफत';
+
+  @override
+  String get liveRegister => 'जागा राखा';
+
+  @override
+  String get liveJoin => 'सत्रात सामील व्हा';
+
+  @override
+  String get liveStart => 'सत्र सुरू करा';
+
+  @override
+  String get liveEnd => 'सत्र संपवा';
+
+  @override
+  String get liveHosting => 'तुम्ही घेणार असलेली सत्रे';
+
+  @override
+  String get liveNoRecording => 'हे सत्र रेकॉर्ड केले जात नाही.';
+
+  @override
+  String get liveFull => 'जागा भरल्या आहेत';
+
+  @override
+  String get liveBooked => 'तुमची जागा राखली आहे. ऑर्डरमधून सामील व्हा.';
+
+  @override
+  String get outOfStock => 'इतका साठा उपलब्ध नाही.';
+
+  @override
+  String get slotFull => 'या वेळी जागा शिल्लक नाही.';
+
+  @override
+  String get priceChanged => 'किंमत बदलली आहे. कृपया पुन्हा पाहा.';
+
+  @override
+  String get badOrder => 'ऑर्डर पूर्ण नाही.';
+
+  @override
+  String get addressNeeded => 'पूर्ण पत्ता भरा.';
+
+  @override
+  String get orderState => 'या टप्प्यावर हे करता येत नाही.';
+
+  @override
+  String get cancelTooLate => 'रद्द करण्याची मुदत संपली आहे.';
+
+  @override
+  String get returnTooLate => 'परत करण्याची मुदत संपली आहे.';
+
+  @override
+  String get alreadyBooked => 'तुमची जागा आधीच राखलेली आहे.';
+
+  @override
+  String get ticketNeeded => 'आधी या सत्रासाठी जागा राखा.';
+
+  @override
+  String get sessionNotLive => 'सत्र अजून सुरू नाही किंवा संपले आहे.';
+
+  @override
+  String get orderPending => 'एक ऑर्डर अजून पूर्ण व्हायची आहे.';
+
+  @override
+  String get claimNotAllowed => 'मजकुरात उपचार, चमत्कार, हमी किंवा भीती दाखवणारे दावे चालत नाहीत.';
+
+  @override
+  String get badHost => 'मंजूर ज्योतिषी निवडा.';
+
+  @override
+  String get pastTime => 'भविष्यातील वेळ निवडा.';
+
+  @override
+  String get cancelOrderInStore => 'ही खरेदी अ‍ॅप स्टोअरमधूनच रद्द करा.';
+
+  @override
+  String get tooManyOrders => 'तुमच्या पेमेंट न झालेल्या ऑर्डर जास्त आहेत. आधी त्या पूर्ण करा किंवा रद्द करा.';
 }

@@ -20,7 +20,8 @@ class CallProvider(Protocol):
     url: str
 
     def token(self, room: str, identity: str, video: bool) -> str: ...
-    def create_room(self, room: str) -> None: ...
+    def create_room(self, room: str, max_participants: int = 2) -> None: ...
+    def listen_token(self, room: str, identity: str) -> str: ...
     def close_room(self, room: str) -> None: ...
     def participants(self, room: str) -> dict[str, str]: ...
     def event(self, body: bytes, authorization: str) -> dict: ...
@@ -67,6 +68,11 @@ class LiveKit:
                  "canPublishSources": ["microphone", "camera"] if video else ["microphone"]}  # fmt: skip
         return self._sign({"sub": identity, "video": grant}, self._ttl)
 
+    def listen_token(self, room: str, identity: str) -> str:
+        """A viewer of a live session: hears and sees, publishes nothing."""
+        grant = {"roomJoin": True, "room": room, "canPublish": False, "canSubscribe": True, "canPublishData": False}
+        return self._sign({"sub": identity, "video": grant}, self._ttl)
+
     def _call(self, method: str, payload: dict, grant: dict) -> dict:
         token = self._sign({"video": grant}, 60)
         request = urllib.request.Request(  # noqa: S310
@@ -76,8 +82,9 @@ class LiveKit:
         with urllib.request.urlopen(request, timeout=TIMEOUT_SECONDS) as reply:  # noqa: S310
             return json.load(reply)
 
-    def create_room(self, room: str) -> None:
-        self._call("CreateRoom", {"name": room, "max_participants": 2, "empty_timeout": 600}, {"roomCreate": True})
+    def create_room(self, room: str, max_participants: int = 2) -> None:
+        payload = {"name": room, "max_participants": max_participants, "empty_timeout": 600}
+        self._call("CreateRoom", payload, {"roomCreate": True})
 
     def close_room(self, room: str) -> None:
         try:
@@ -117,7 +124,7 @@ class FakeCalls(LiveKit):
         if self.down:
             raise OSError("provider down")
 
-    def create_room(self, room: str) -> None:
+    def create_room(self, room: str, max_participants: int = 2) -> None:
         self._up()
         self.rooms.setdefault(room, set())
 

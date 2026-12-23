@@ -14,6 +14,7 @@ from backend.app.consult import directory as consult_directory
 from backend.app.consult import onboarding as consult_onboarding
 from backend.app.consult import routes as consult_routes
 from backend.app.money import routes as money_routes
+from backend.app.store import routes as store_routes
 
 FOLDER = Path(__file__).resolve().parents[2] / "docs" / "modules" / "openapi"
 PATH = FOLDER / "A.json"
@@ -21,6 +22,7 @@ PATH_B = FOLDER / "B.json"
 PATH_C = FOLDER / "C.json"
 PATH_E = FOLDER / "E.json"
 PATH_F = FOLDER / "F.json"
+PATH_G = FOLDER / "G.json"
 
 
 def _document(title: str, *routers: APIRouter) -> str:
@@ -57,6 +59,10 @@ def document_f() -> str:
     return _document("Assistant and share cards (M7)", assistant.router, share.router)
 
 
+def document_g() -> str:
+    return _document("Store, puja booking and live sessions (M8)", store_routes.router)
+
+
 if __name__ == "__main__":
     FOLDER.mkdir(parents=True, exist_ok=True)
     PATH.write_text(document(), encoding="utf-8")
@@ -64,3 +70,4 @@ if __name__ == "__main__":
     PATH_C.write_text(document_c(), encoding="utf-8")
     PATH_E.write_text(document_e(), encoding="utf-8")
     PATH_F.write_text(document_f(), encoding="utf-8")
+    PATH_G.write_text(document_g(), encoding="utf-8")

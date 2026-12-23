@@ -12,6 +12,9 @@
 | Token counts and cost per report | to run the service | `report_costs`, no personal data | kept; the link to the report is removed on deletion |
 | Improvement consent | optional, off by default | a yes/no flag | with the report |
 
+- Store orders, puja bookings and live tickets: what was ordered and the delivery or devotee details (encrypted). The
+  address is removed when the account is deleted; the order and its invoice stay without a name.
+
 ## Protection
 
 - Application-level encryption (Fernet: AES-128-CBC with HMAC-SHA256) with `DATA_ENCRYPTION_KEY` from `.env`. A database

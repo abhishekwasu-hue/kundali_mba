@@ -1,0 +1,2067 @@
+{
+ "components": {
+  "schemas": {
+   "Address": {
+    "description": "Delivery address of goods; for a puja only the name and phone number are used.",
+    "properties": {
+     "city": {
+      "default": "",
+      "maxLength": 60,
+      "title": "City",
+      "type": "string"
+     },
+     "line1": {
+      "default": "",
+      "maxLength": 160,
+      "title": "Line1",
+      "type": "string"
+     },
+     "line2": {
+      "default": "",
+      "maxLength": 160,
+      "title": "Line2",
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 80,
+      "minLength": 2,
+      "title": "Name",
+      "type": "string"
+     },
+     "note": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Note",
+      "type": "string"
+     },
+     "phone": {
+      "pattern": "^[6-9]\\d{9}$",
+      "title": "Phone",
+      "type": "string"
+     },
+     "pincode": {
+      "default": "",
+      "pattern": "^(\\d{6})?$",
+      "title": "Pincode",
+      "type": "string"
+     },
+     "state": {
+      "default": "",
+      "maxLength": 60,
+      "title": "State",
+      "type": "string"
+     }
+    },
+    "required": [
+     "name",
+     "phone"
+    ],
+    "title": "Address",
+    "type": "object"
+   },
+   "Cart": {
+    "description": "Goods (`lines`) or places in one puja slot (`slot_id`, `places`).",
+    "properties": {
+     "country": {
+      "default": "IN",
+      "pattern": "^[A-Z]{2}$",
+      "title": "Country",
+      "type": "string"
+     },
+     "lang": {
+      "default": "mr",
+      "enum": [
+       "mr",
+       "hi",
+       "en"
+      ],
+      "title": "Lang",
+      "type": "string"
+     },
+     "lines": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/Line"
+      },
+      "maxItems": 10,
+      "title": "Lines",
+      "type": "array"
+     },
+     "places": {
+      "default": 1,
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Places",
+      "type": "integer"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "slot_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Slot Id"
+     }
+    },
+    "required": [
+     "platform"
+    ],
+    "title": "Cart",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "ItemIn": {
+    "properties": {
+     "about": {
+      "additionalProperties": {
+       "maxLength": 2000,
+       "type": "string"
+      },
+      "propertyNames": {
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ]
+      },
+      "title": "About",
+      "type": "object"
+     },
+     "active": {
+      "default": false,
+      "title": "Active",
+      "type": "boolean"
+     },
+     "kind": {
+      "enum": [
+       "physical",
+       "puja"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "names": {
+      "additionalProperties": {
+       "maxLength": 2000,
+       "type": "string"
+      },
+      "propertyNames": {
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ]
+      },
+      "title": "Names",
+      "type": "object"
+     },
+     "price_paise": {
+      "maximum": 10000000.0,
+      "minimum": 100.0,
+      "title": "Price Paise",
+      "type": "integer"
+     },
+     "stock": {
+      "default": 0,
+      "maximum": 100000.0,
+      "minimum": 0.0,
+      "title": "Stock",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "kind",
+     "names",
+     "about",
+     "price_paise"
+    ],
+    "title": "ItemIn",
+    "type": "object"
+   },
+   "Line": {
+    "properties": {
+     "item_id": {
+      "maxLength": 32,
+      "title": "Item Id",
+      "type": "string"
+     },
+     "qty": {
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Qty",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "item_id",
+     "qty"
+    ],
+    "title": "Line",
+    "type": "object"
+   },
+   "LiveIn": {
+    "properties": {
+     "about": {
+      "additionalProperties": {
+       "maxLength": 2000,
+       "type": "string"
+      },
+      "propertyNames": {
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ]
+      },
+      "title": "About",
+      "type": "object"
+     },
+     "apple_product_id": {
+      "default": "",
+      "maxLength": 64,
+      "title": "Apple Product Id",
+      "type": "string"
+     },
+     "capacity": {
+      "maximum": 500.0,
+      "minimum": 1.0,
+      "title": "Capacity",
+      "type": "integer"
+     },
+     "duration_minutes": {
+      "maximum": 240.0,
+      "minimum": 10.0,
+      "title": "Duration Minutes",
+      "type": "integer"
+     },
+     "host_astrologer_id": {
+      "maxLength": 32,
+      "title": "Host Astrologer Id",
+      "type": "string"
+     },
+     "play_product_id": {
+      "default": "",
+      "maxLength": 64,
+      "title": "Play Product Id",
+      "type": "string"
+     },
+     "price_paise": {
+      "default": 0,
+      "maximum": 10000000.0,
+      "minimum": 0.0,
+      "title": "Price Paise",
+      "type": "integer"
+     },
+     "starts_at": {
+      "format": "date-time",
+      "title": "Starts At",
+      "type": "string"
+     },
+     "titles": {
+      "additionalProperties": {
+       "maxLength": 2000,
+       "type": "string"
+      },
+      "propertyNames": {
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ]
+      },
+      "title": "Titles",
+      "type": "object"
+     }
+    },
+    "required": [
+     "titles",
+     "about",
+     "host_astrologer_id",
+     "starts_at",
+     "duration_minutes",
+     "capacity"
+    ],
+    "title": "LiveIn",
+    "type": "object"
+   },
+   "OrderIn": {
+    "properties": {
+     "address": {
+      "$ref": "#/components/schemas/Address"
+     },
+     "country": {
+      "default": "IN",
+      "pattern": "^[A-Z]{2}$",
+      "title": "Country",
+      "type": "string"
+     },
+     "expected_total_paise": {
+      "exclusiveMinimum": 0.0,
+      "title": "Expected Total Paise",
+      "type": "integer"
+     },
+     "lang": {
+      "default": "mr",
+      "enum": [
+       "mr",
+       "hi",
+       "en"
+      ],
+      "title": "Lang",
+      "type": "string"
+     },
+     "lines": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/Line"
+      },
+      "maxItems": 10,
+      "title": "Lines",
+      "type": "array"
+     },
+     "places": {
+      "default": 1,
+      "maximum": 10.0,
+      "minimum": 1.0,
+      "title": "Places",
+      "type": "integer"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "slot_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Slot Id"
+     }
+    },
+    "required": [
+     "platform",
+     "address",
+     "expected_total_paise"
+    ],
+    "title": "OrderIn",
+    "type": "object"
+   },
+   "OrderRefundIn": {
+    "properties": {
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     },
+     "restock": {
+      "default": true,
+      "title": "Restock",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "title": "OrderRefundIn",
+    "type": "object"
+   },
+   "Returned": {
+    "properties": {
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "title": "Returned",
+    "type": "object"
+   },
+   "Ship": {
+    "properties": {
+     "tracking": {
+      "default": "",
+      "maxLength": 120,
+      "title": "Tracking",
+      "type": "string"
+     }
+    },
+    "title": "Ship",
+    "type": "object"
+   },
+   "SlotIn": {
+    "properties": {
+     "capacity": {
+      "maximum": 500.0,
+      "minimum": 1.0,
+      "title": "Capacity",
+      "type": "integer"
+     },
+     "starts_at": {
+      "format": "date-time",
+      "title": "Starts At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "starts_at",
+     "capacity"
+    ],
+    "title": "SlotIn",
+    "type": "object"
+   },
+   "StockIn": {
+    "properties": {
+     "delta": {
+      "maximum": 100000.0,
+      "minimum": -100000.0,
+      "title": "Delta",
+      "type": "integer"
+     },
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "delta",
+     "reason"
+    ],
+    "title": "StockIn",
+    "type": "object"
+   },
+   "Ticket": {
+    "properties": {
+     "country": {
+      "default": "IN",
+      "pattern": "^[A-Z]{2}$",
+      "title": "Country",
+      "type": "string"
+     },
+     "expected_total_paise": {
+      "default": 0,
+      "minimum": 0.0,
+      "title": "Expected Total Paise",
+      "type": "integer"
+     },
+     "lang": {
+      "default": "mr",
+      "enum": [
+       "mr",
+       "hi",
+       "en"
+      ],
+      "title": "Lang",
+      "type": "string"
+     },
+     "pay_with": {
+      "default": "new_payment",
+      "enum": [
+       "new_payment",
+       "wallet"
+      ],
+      "title": "Pay With",
+      "type": "string"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     }
+    },
+    "required": [
+     "platform"
+    ],
+    "title": "Ticket",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Store, puja booking and live sessions (M8)",
+  "version": "1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/admin/live": {
+   "get": {
+    "operationId": "admin_live_api_v1_admin_live_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Live",
+    "tags": [
+     "G"
+    ]
+   },
+   "post": {
+    "operationId": "admin_add_live_api_v1_admin_live_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/LiveIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Add Live",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/admin/live/{live_id}/{action}": {
+   "post": {
+    "operationId": "admin_move_live_api_v1_admin_live__live_id___action__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "live_id",
+      "required": true,
+      "schema": {
+       "title": "Live Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "action",
+      "required": true,
+      "schema": {
+       "enum": [
+        "start",
+        "end",
+        "cancel"
+       ],
+       "title": "Action",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Move Live",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/admin/store/items": {
+   "get": {
+    "operationId": "admin_items_api_v1_admin_store_items_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Items",
+    "tags": [
+     "G"
+    ]
+   },
+   "post": {
+    "operationId": "admin_add_item_api_v1_admin_store_items_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Add Item",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/admin/store/items/{item_id}": {
+   "put": {
+    "operationId": "admin_put_item_api_v1_admin_store_items__item_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ItemIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Put Item",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/admin/store/items/{item_id}/slots": {
+   "post": {
+    "operationId": "admin_add_slot_api_v1_admin_store_items__item_id__slots_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SlotIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Add Slot",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/admin/store/items/{item_id}/stock": {
+   "post": {
+    "operationId": "admin_adjust_stock_api_v1_admin_store_items__item_id__stock_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/StockIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Adjust Stock",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/admin/store/orders": {
+   "get": {
+    "description": "Addresses are given out only for orders still to be fulfilled, and each look is recorded.",
+    "operationId": "admin_orders_api_v1_admin_store_orders_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "paid",
+       "maxLength": 20,
+       "title": "Status",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Orders",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/admin/store/orders/{order_id}/{action}": {
+   "post": {
+    "operationId": "admin_fulfil_api_v1_admin_store_orders__order_id___action__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_id",
+      "required": true,
+      "schema": {
+       "title": "Order Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "action",
+      "required": true,
+      "schema": {
+       "enum": [
+        "ship",
+        "deliver",
+        "done",
+        "return_reject"
+       ],
+       "title": "Action",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Ship"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Fulfil",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/admin/store/refunds/{order_id}/{action}": {
+   "post": {
+    "description": "Staff cancels an order not yet fulfilled, or accepts a return; the whole payment goes back.",
+    "operationId": "admin_refund_order_api_v1_admin_store_refunds__order_id___action__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_id",
+      "required": true,
+      "schema": {
+       "title": "Order Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "action",
+      "required": true,
+      "schema": {
+       "enum": [
+        "cancel",
+        "return_accept"
+       ],
+       "title": "Action",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderRefundIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Refund Order",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/live/sessions": {
+   "get": {
+    "operationId": "live_list_api_v1_live_sessions_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "mr",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "platform",
+      "required": false,
+      "schema": {
+       "default": "web",
+       "enum": [
+        "web",
+        "android",
+        "ios"
+       ],
+       "title": "Platform",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Live List",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/live/sessions/{live_id}/join": {
+   "post": {
+    "description": "A token for the room. Holders of a paid or free ticket and the host only; nothing is ever recorded.",
+    "operationId": "live_join_api_v1_live_sessions__live_id__join_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "live_id",
+      "required": true,
+      "schema": {
+       "title": "Live Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Live Join",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/live/sessions/{live_id}/orders": {
+   "post": {
+    "operationId": "live_ticket_api_v1_live_sessions__live_id__orders_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "live_id",
+      "required": true,
+      "schema": {
+       "title": "Live Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Ticket"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Live Ticket",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/live/sessions/{live_id}/{action}": {
+   "post": {
+    "operationId": "host_live_api_v1_live_sessions__live_id___action__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "live_id",
+      "required": true,
+      "schema": {
+       "title": "Live Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "action",
+      "required": true,
+      "schema": {
+       "enum": [
+        "start",
+        "end"
+       ],
+       "title": "Action",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "mr",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Host Live",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/me/live/hosting": {
+   "get": {
+    "operationId": "hosting_api_v1_me_live_hosting_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "mr",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Hosting",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/store/items": {
+   "get": {
+    "operationId": "items_api_v1_store_items_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "mr",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "kind",
+      "required": false,
+      "schema": {
+       "default": "physical",
+       "enum": [
+        "physical",
+        "puja"
+       ],
+       "title": "Kind",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Items",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/store/orders": {
+   "get": {
+    "operationId": "list_orders_api_v1_store_orders_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Orders",
+    "tags": [
+     "G"
+    ]
+   },
+   "post": {
+    "operationId": "create_order_api_v1_store_orders_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OrderIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Order",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/store/orders/{order_id}": {
+   "get": {
+    "operationId": "get_order_api_v1_store_orders__order_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_id",
+      "required": true,
+      "schema": {
+       "title": "Order Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Order",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/store/orders/{order_id}/cancel": {
+   "post": {
+    "operationId": "cancel_order_api_v1_store_orders__order_id__cancel_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_id",
+      "required": true,
+      "schema": {
+       "title": "Order Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Cancel Order",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/store/orders/{order_id}/return": {
+   "post": {
+    "operationId": "return_order_api_v1_store_orders__order_id__return_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_id",
+      "required": true,
+      "schema": {
+       "title": "Order Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Returned"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Return Order",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/store/price": {
+   "post": {
+    "operationId": "price_api_v1_store_price_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Cart"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Price",
+    "tags": [
+     "G"
+    ]
+   }
+  }
+ }
+}

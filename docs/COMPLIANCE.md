@@ -12,7 +12,7 @@ Nothing here is legal advice; items marked (owner) need the owner's lawyer or ac
 | DPDP: notice before consent, purpose-wise records, easy withdrawal | `consents`, A | planned | M1 |
 | DPDP: access, correction, erasure, grievance; retention limits; breach process; named contact (owner) | `privacy.py`, `staff/support.py`, `staff/admin.py` (grievances, breaches), legal pages | `test_accounts.py`, `test_admin.py` | built M6; time limits and the contact are unset until the owner gives them; board and user notification is recorded, not sent |
 | Family birth data only with the account holder's confirmation of permission | `profiles.permission_confirmed_at` | planned | M1 |
-| Magic remedies law: no cure, prevention or treatment claims | content check on items, profiles, banners, notices | planned | M6, M8 |
+| Magic remedies law: no cure, prevention or treatment claims | content check on items, live sessions (`store/content.py`) and profiles; banners and notices: planned | `backend/tests/test_store_m8.py`, `test_consult.py` | store built M8 |
 | GST from settings; TDS/TCS settings (owner); GSTIN on invoices | invoices | planned | invoices built M3; TDS/TCS M4 |
 | Seller identity, prices with tax before payment, refund policy, grievance contact | `content/legal/`, `site:` settings, E | `test_admin.py`, `test_consult.py` | templates to be reviewed by a lawyer; company name set, address, GSTIN and officer "to be filled" |
 | Calls not recorded; consent on screen before any recording (both sides) | `consult.yaml` `recording`, `calls.py` | `backend/tests/test_calls.py` | built M5; no recorder |

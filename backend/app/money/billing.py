@@ -15,6 +15,7 @@ from backend.app.config import get_settings
 from backend.app.db import now
 from backend.app.money.models import AuditLog, MoneySetting, Payment, Quote
 from backend.app.security import new_id
+from backend.app.store.models import LiveSession, StoreOrder
 
 CONFIG = Path(__file__).resolve().parents[3] / "config"
 PLATFORMS = ("web", "android", "ios")
@@ -22,7 +23,9 @@ PATHS = ("gateway", "play", "storekit", "blocked")
 PHYSICAL = {"physical_good", "physical_service"}
 IOS_DIGITAL = {"report", "subscription", "live_session", "async_consultation"}
 REFUND_TERMS = {"report": "refundTermsDigital", "subscription": "refundTermsSubscription",
-                "wallet_recharge": "refundTermsWallet"}  # fmt: skip
+                "wallet_recharge": "refundTermsWallet",
+                "physical_good": "refundTermsGoods", "physical_service": "refundTermsPuja",
+                "live_session": "refundTermsLive"}  # fmt: skip
 
 
 class PaymentPath(NamedTuple):
@@ -108,6 +111,8 @@ def product(db: Session, product_type: str, product_id: str, amount: int | None)
         if amount is None or not wallet.get("min_recharge_paise", 1) <= amount <= wallet.get("max_recharge_paise", 0):
             raise HTTPException(422, "badAmount")
         return amount, {"name_key": "walletRecharge", **wallet.get("store_products", {}).get(str(amount), {})}
+    if product_type in PHYSICAL or product_type == "live_session":
+        return _ordered(db, product_type, product_id)
     items = catalogue(db) if product_type == "report" else plans(db) if product_type == "subscription" else {}
     item = items.get(product_id)
     if item is None:
@@ -115,6 +120,26 @@ def product(db: Session, product_type: str, product_id: str, amount: int | None)
     if not item.get("price_paise"):
         raise HTTPException(409, "priceUnavailable")
     return item["price_paise"], item
+
+
+def _ordered(db: Session, product_type: str, order_id: str) -> tuple[int, dict]:
+    """A store order, puja booking or live ticket: the price the server put on the order when it took the stock."""
+    order = db.get(StoreOrder, order_id)
+    if order is None or order.status != "awaiting_payment":
+        raise HTTPException(404, "not found")
+    live = db.get(LiveSession, order.ref_id) if product_type == "live_session" else None
+    item = {"play_product_id": live.play_product_id, "apple_product_id": live.apple_product_id} if live else {}
+    return order.total_paise, item
+
+
+def tax_setup(product_type: str, s) -> tuple[int, str, bool]:
+    """(rate in basis points, HSN or SAC code, whether a tax invoice can be issued in production)."""
+    seller = all(v.strip() for v in (s.seller_name, s.seller_address, s.seller_gstin))
+    if product_type in PHYSICAL:  # the store's own settings must be filled, whatever the rate
+        code = s.store_hsn_code if product_type == "physical_good" else s.puja_sac_code
+        ready = seller and s.store_tax_rate_bps is not None and bool(code.strip())
+        return s.store_tax_rate_bps or 0, code, ready
+    return s.tax_rate_bps, s.sac_code, s.tax_rate_bps <= 0 or (seller and bool(s.sac_code.strip()))
 
 
 def coupon_rule(db: Session, code: str) -> dict | None:
@@ -162,8 +187,8 @@ def make_quote(db: Session, user_id: str, product_type: str, product_id: str = "
                country: str = "IN", coupon: str = "", amount: int | None = None,
                alternative_billing: bool = False) -> Quote:  # fmt: skip
     s = get_settings()
-    seller = (s.seller_name, s.seller_address, s.seller_gstin, s.sac_code)
-    if s.production and s.tax_rate_bps > 0 and not all(v.strip() for v in seller):
+    rate, _, ready = tax_setup(product_type, s)
+    if s.production and not ready:
         raise HTTPException(503, "paymentsUnavailable")  # a tax invoice could not be issued
     price, _ = product(db, product_type, product_id, amount)
     chosen = route(platform, country, product_type, billing_config(db))
@@ -171,11 +196,11 @@ def make_quote(db: Session, user_id: str, product_type: str, product_id: str = "
     discount = _discount(db, user_id, coupon, product_type, price) if coupon else 0
     # a wallet is credited with exactly what was asked for, so its tax is always inside the amount
     inclusive = s.tax_inclusive or product_type == "wallet_recharge"
-    taxable, tax, total = tax_of(price - discount, s.tax_rate_bps, inclusive)
+    taxable, tax, total = tax_of(price - discount, rate, inclusive)
     quote = Quote(
         id=new_id(), user_id=user_id, product_type=product_type, product_id=product_id, platform=platform,
         country=country, path=path, user_choice=chosen.user_choice, price_paise=price, discount_paise=discount,
-        coupon=coupon, taxable_paise=taxable, tax_rate_bps=s.tax_rate_bps, tax_inclusive=inclusive,
+        coupon=coupon, taxable_paise=taxable, tax_rate_bps=rate, tax_inclusive=inclusive,
         tax_paise=tax, total_paise=total, currency="INR", refund_terms=REFUND_TERMS[product_type],
         expires_at=now() + timedelta(minutes=s.quote_minutes),
     )  # fmt: skip
