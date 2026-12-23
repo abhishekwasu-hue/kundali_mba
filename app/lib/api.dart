@@ -87,6 +87,20 @@ class Api {
     await prefs.setString('token', reply['token'] as String);
   }
 
+  /// Module B routes: plain reads and writes; [auth] signs the caller in as a guest when needed.
+  Future<Map<String, dynamic>> read(String path, {Map<String, String>? query, bool auth = false}) =>
+      _send('GET', path, query: query, auth: auth);
+
+  Future<Map<String, dynamic>> write(String path, Object body, {Map<String, String>? query}) =>
+      _send('POST', path, body: body, query: query, auth: true);
+
+  Future<void> remove(String path) => _send('DELETE', path, auth: true);
+
+  Future<Uri> matchingPdfUri(String id, String lang) async {
+    final reply = await read('/matching/$id/pdf-key', auth: true);
+    return uri('/matching/$id/pdf', {'lang': lang, 'key': reply['key'] as String});
+  }
+
   Future<List<Map<String, dynamic>>> searchPlaces(String q, String lang) async {
     final reply = await _send('POST', '/places/search', query: {'q': q, 'lang': lang});
     return (reply['results'] as List).cast<Map<String, dynamic>>();

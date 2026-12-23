@@ -1108,4 +1108,235 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get eraseStoredAsk => 'Delete all saved profiles and kundlis for good?';
+
+  @override
+  String get profileNeeded => 'Choose a profile first.';
+
+  @override
+  String get dateRange => 'This date or range is not supported. Please change it.';
+
+  @override
+  String get noSunrise => 'The Sun does not rise or set at this place on that day.';
+
+  @override
+  String get birthTimeNeeded => 'This needs the birth time.';
+
+  @override
+  String get transitAlert => 'A planetary transit change is coming up.';
+
+  @override
+  String get freeTools => 'More free tools';
+
+  @override
+  String get horoscope => 'Horoscope';
+
+  @override
+  String get horoscopeOf => 'For';
+
+  @override
+  String get periodDay => 'Today';
+
+  @override
+  String get periodWeek => 'Week';
+
+  @override
+  String get periodMonth => 'Month';
+
+  @override
+  String get periodYear => 'Year';
+
+  @override
+  String get festivals => 'Festivals';
+
+  @override
+  String get matching => 'Matching';
+
+  @override
+  String get muhurta => 'Muhurta';
+
+  @override
+  String get learn => 'Learn';
+
+  @override
+  String get annualChart => 'Annual chart';
+
+  @override
+  String get upcoming => 'Upcoming dates';
+
+  @override
+  String get dashaExplorer => 'Dasha timeline';
+
+  @override
+  String get chartViewer => 'Divisional charts';
+
+  @override
+  String get profileTools => 'For this person';
+
+  @override
+  String get monthView => 'Month view';
+
+  @override
+  String get previous => 'Previous';
+
+  @override
+  String get nextOne => 'Next';
+
+  @override
+  String get tithi => 'Tithi';
+
+  @override
+  String get nakshatra => 'Nakshatra';
+
+  @override
+  String get yogaName => 'Yoga';
+
+  @override
+  String get karana => 'Karana';
+
+  @override
+  String get moonSign => 'Moon sign';
+
+  @override
+  String get moonrise => 'Moonrise';
+
+  @override
+  String get moonset => 'Moonset';
+
+  @override
+  String get dayTimings => 'Times of the day';
+
+  @override
+  String get choghadiya => 'Choghadiya';
+
+  @override
+  String upto(String time) {
+    return 'until $time';
+  }
+
+  @override
+  String get traditionMr => 'Marathi (Amanta)';
+
+  @override
+  String get traditionHi => 'Hindi (Purnimanta)';
+
+  @override
+  String get personGroom => 'First person (groom)';
+
+  @override
+  String get personBride => 'Second person (bride)';
+
+  @override
+  String get useProfile => 'Saved profile';
+
+  @override
+  String get typeDetails => 'Enter details';
+
+  @override
+  String get checkMatch => 'Check the match';
+
+  @override
+  String get savedMatches => 'Saved matchings';
+
+  @override
+  String get needBothPeople => 'Complete the details of both people.';
+
+  @override
+  String get deleteItemAsk => 'Delete this item?';
+
+  @override
+  String get muhKind => 'What for';
+
+  @override
+  String get muh_marriage => 'Marriage';
+
+  @override
+  String get muh_griha_pravesh => 'Griha pravesh';
+
+  @override
+  String get muh_vehicle => 'Buying a vehicle';
+
+  @override
+  String get muh_business_start => 'Starting a business';
+
+  @override
+  String get muh_naming => 'Naming';
+
+  @override
+  String get muh_travel => 'Travel';
+
+  @override
+  String get muh_property => 'Buying property';
+
+  @override
+  String dateFrom(String date) {
+    return 'From $date';
+  }
+
+  @override
+  String dateTo(String date) {
+    return 'To $date';
+  }
+
+  @override
+  String get forProfiles => 'Check the Moon for (up to 4)';
+
+  @override
+  String get findTimes => 'Find times';
+
+  @override
+  String get saveSearch => 'Save this search';
+
+  @override
+  String get savedSearches => 'Saved searches';
+
+  @override
+  String get placeNeeded => 'Choose a place first.';
+
+  @override
+  String get dashaVimshottari => 'Vimshottari';
+
+  @override
+  String get dashaYogini => 'Yogini';
+
+  @override
+  String get dashaChar => 'Char';
+
+  @override
+  String get runningNow => 'Running now';
+
+  @override
+  String get yogini_mangala => 'Mangala';
+
+  @override
+  String get yogini_pingala => 'Pingala';
+
+  @override
+  String get yogini_dhanya => 'Dhanya';
+
+  @override
+  String get yogini_bhramari => 'Bhramari';
+
+  @override
+  String get yogini_bhadrika => 'Bhadrika';
+
+  @override
+  String get yogini_ulka => 'Ulka';
+
+  @override
+  String get yogini_siddha => 'Siddha';
+
+  @override
+  String get yogini_sankata => 'Sankata';
+
+  @override
+  String get chalitChart => 'Bhava chalit';
+
+  @override
+  String get division => 'Division';
+
+  @override
+  String get chalitShifted => 'House differs from the sign chart';
+
+  @override
+  String get placeLabel => 'Place (city, taluka or village)';
 }
