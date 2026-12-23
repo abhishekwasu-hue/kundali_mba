@@ -11,9 +11,6 @@
 /tests/golden      golden charts (JSON) and the oracle generator
 ```
 
-The repository also holds an older, unrelated Streamlit program (`app.py`, `requirements.txt`, `fonts/`). Nothing here
-imports it and nothing here changes it.
-
 ## 2. Data flow
 
 ```

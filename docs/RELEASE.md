@@ -3,7 +3,7 @@
 ## 1. Server (web and API)
 
 Needs: an Ubuntu or Debian VPS (2 vCPU, 8 GB, 100 GB), a domain whose A record points to it, SMTP details for sign-in
-codes, and an Anthropic API key (without one the analysis comes from fixed templates).
+codes, and an Anthropic API key (without one the report is written from the interpretation library).
 
     git clone https://github.com/abhishekwasu-hue/Nse_Option_Chain.git kundli
     cd kundli
@@ -52,7 +52,7 @@ Once `ANTHROPIC_API_KEY` is in `.env`, on a development machine (section 4):
 
 It builds one full report from a golden chart with the real narrator, runs the validator, writes
 `docs/review/llm/llm_<lang>.pdf` and prints input, output and cached tokens and the cost in INR. Without a key it says
-so and sends nothing. Exit code 1 means a section had to be replaced by template text, or the call failed.
+so and sends nothing. Exit code 1 means a section had to be replaced by the rules text, or the call failed.
 On the server: `docker compose exec api python -m backend.tools.llm_smoke --lang mr --out /tmp/llm`, then
 `docker compose cp api:/tmp/llm ./llm`.
 
