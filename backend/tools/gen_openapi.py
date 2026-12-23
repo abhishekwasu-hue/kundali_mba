@@ -1,4 +1,4 @@
-"""Write docs/modules/openapi/A.json, B.json and C.json from the app: `python -m backend.tools.gen_openapi`."""
+"""Write docs/modules/openapi/A.json, B.json, C.json and E.json from the app: `python -m backend.tools.gen_openapi`."""
 
 import json
 from pathlib import Path
@@ -7,12 +7,17 @@ from fastapi import APIRouter, FastAPI
 from fastapi.openapi.utils import get_openapi
 
 from backend.app import accounts, engagement, free, free_profiles
+from backend.app.consult import admin as consult_admin
+from backend.app.consult import directory as consult_directory
+from backend.app.consult import onboarding as consult_onboarding
+from backend.app.consult import routes as consult_routes
 from backend.app.money import routes as money_routes
 
 FOLDER = Path(__file__).resolve().parents[2] / "docs" / "modules" / "openapi"
 PATH = FOLDER / "A.json"
 PATH_B = FOLDER / "B.json"
 PATH_C = FOLDER / "C.json"
+PATH_E = FOLDER / "E.json"
 
 
 def _document(title: str, *routers: APIRouter) -> str:
@@ -37,8 +42,15 @@ def document_c() -> str:
     return _document("Money, paid reports and subscriptions (M3)", money_routes.router)
 
 
+def document_e() -> str:
+    """M4: chat consultations (the WebSocket is described in backend/realtime/ws.py)."""
+    return _document("Consultations (M4)", consult_onboarding.router, consult_directory.router,
+                     consult_routes.router, consult_admin.router)  # fmt: skip
+
+
 if __name__ == "__main__":
     FOLDER.mkdir(parents=True, exist_ok=True)
     PATH.write_text(document(), encoding="utf-8")
     PATH_B.write_text(document_b(), encoding="utf-8")
     PATH_C.write_text(document_c(), encoding="utf-8")
+    PATH_E.write_text(document_e(), encoding="utf-8")

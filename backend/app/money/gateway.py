@@ -8,6 +8,7 @@ import json
 import urllib.error
 import urllib.request
 from dataclasses import dataclass
+from datetime import UTC, datetime
 from typing import Protocol
 
 from backend.app.config import get_settings
@@ -69,9 +70,11 @@ def _https(key_id: str, secret: str, method: str, path: str, body: dict | None, 
     basic = base64.b64encode(f"{key_id}:{secret}".encode()).decode()
     headers = {"Authorization": f"Basic {basic}", "Content-Type": "application/json"}
     if idempotency:
-        headers["X-Refund-Idempotency"] = idempotency
+        refund = path.endswith("/refund")
+        headers["X-Refund-Idempotency" if refund else "X-Transfer-Idempotency"] = idempotency
     data = None if body is None else json.dumps(body).encode()
-    request = urllib.request.Request(f"https://api.razorpay.com/v1{path}", data, headers, method=method)  # noqa: S310
+    base = "https://api.razorpay.com" if path.startswith("/v2/") else "https://api.razorpay.com/v1"
+    request = urllib.request.Request(f"{base}{path}", data, headers, method=method)  # noqa: S310
     try:
         with urllib.request.urlopen(request, timeout=20) as reply:  # noqa: S310
             return json.load(reply)
@@ -117,6 +120,36 @@ class Razorpay:
     def order_status(self, order_id: str) -> str:
         return self._send("GET", f"/orders/{order_id}").get("status", "")
 
+    # -- payouts to astrologers (Route). The bank and identity details stay with the gateway's KYC.
+
+    def create_linked_account(self, reference: str, name: str, email: str, phone: str) -> str:
+        body = {"type": "route", "reference_id": reference, "legal_business_name": name, "contact_name": name,
+                "business_type": "individual", "email": email, "phone": phone}  # fmt: skip
+        return self._send("POST", "/v2/accounts", body)["id"]
+
+    def linked_account_status(self, account_id: str) -> str:
+        return self._send("GET", f"/v2/accounts/{account_id}").get("status", "")
+
+    def transfer(self, account_id: str, amount_paise: int, idempotency: str) -> str:
+        body = {"account": account_id, "amount": amount_paise, "currency": "INR", "notes": {"payout": idempotency}}
+        return self._send("POST", "/transfers", body, idempotency)["id"]
+
+    def find_transfer(self, reference: str, since: datetime) -> str | None:
+        """The transfer whose note names this payout. None only when all transfers since then were looked through."""
+        start = int(since.replace(tzinfo=UTC).timestamp()) - 3600
+        for skip in range(0, 2000, 100):
+            items = self._send("GET", f"/transfers?from={start}&count=100&skip={skip}")["items"]
+            for item in items:
+                notes = item.get("notes")
+                if isinstance(notes, dict) and notes.get("payout") == reference:
+                    return item["id"]
+            if len(items) < 100:
+                return None
+        raise RuntimeError("too many transfers to search")
+
+    def reverse_transfer(self, transfer_id: str, idempotency: str) -> None:
+        self._send("POST", f"/transfers/{transfer_id}/reversals", {}, idempotency)
+
     def sign(self, body: bytes) -> str:
         return hmac.new(self._webhook_secret.encode(), body, hashlib.sha256).hexdigest()
 
@@ -152,6 +185,16 @@ class Razorpay:
 
 
 def _fake_call(key_id, secret, method, path, body, idempotency) -> dict:
+    if path == "/v2/accounts":
+        return {"id": "acc_" + new_id()[:14]}
+    if path.startswith("/v2/accounts/"):
+        return {"status": "activated"}
+    if method == "GET" and path.startswith("/transfers?"):
+        return {"items": []}
+    if path == "/transfers":
+        return {"id": "trf_" + idempotency[:14]}
+    if path.startswith("/transfers/"):
+        return {"id": "rvrsl_" + idempotency[:14]}
     if path == "/orders":
         return {"id": "order_" + new_id()[:14]}
     if path == "/subscriptions":

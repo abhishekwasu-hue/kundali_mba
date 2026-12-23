@@ -19,11 +19,12 @@ STAFF_ROLES = {"support", "moderator", "finance", "admin"}
 # least privilege: a role lists only what it may do; later modules add their permissions here
 ROLE_PERMISSIONS: dict[str, set[str]] = {
     "astrologer": {"consult.serve"},
-    "support": {"tickets.handle"},
-    "moderator": {"reviews.moderate"},
-    "finance": {"money.view", "money.refund", "money.adjust"},
+    "support": {"tickets.handle", "disputes.review"},
+    "moderator": {"reviews.moderate", "astrologers.manage"},
+    "finance": {"money.view", "money.refund", "money.adjust", "money.payout", "disputes.review"},
     "admin": {"stats.view", "roles.grant", "content.edit", "tickets.handle", "reviews.moderate", "money.view",
-              "money.refund", "money.adjust", "money.config"},
+              "money.refund", "money.adjust", "money.config", "money.payout", "disputes.review",
+              "astrologers.manage"},
 }
 
 DB = Annotated[Session, Depends(database)]

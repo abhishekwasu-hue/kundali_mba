@@ -1,0 +1,4118 @@
+{
+ "components": {
+  "schemas": {
+   "AgreementIn": {
+    "properties": {
+     "accept": {
+      "title": "Accept",
+      "type": "boolean"
+     },
+     "version": {
+      "maxLength": 8,
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "version",
+     "accept"
+    ],
+    "title": "AgreementIn",
+    "type": "object"
+   },
+   "Answer": {
+    "properties": {
+     "chart_id": {
+      "maxLength": 40,
+      "title": "Chart Id",
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 2500,
+      "minLength": 20,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "chart_id",
+     "text"
+    ],
+    "title": "Answer",
+    "type": "object"
+   },
+   "ApplicationIn": {
+    "properties": {
+     "display_name": {
+      "maxLength": 80,
+      "minLength": 2,
+      "title": "Display Name",
+      "type": "string"
+     },
+     "experience_years": {
+      "maximum": 80.0,
+      "minimum": 0.0,
+      "title": "Experience Years",
+      "type": "integer"
+     },
+     "languages": {
+      "items": {
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "type": "string"
+      },
+      "maxItems": 3,
+      "minItems": 1,
+      "title": "Languages",
+      "type": "array"
+     },
+     "sample_work": {
+      "maxLength": 4000,
+      "minLength": 20,
+      "title": "Sample Work",
+      "type": "string"
+     },
+     "skills": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Skills",
+      "type": "array"
+     },
+     "systems": {
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 10,
+      "minItems": 1,
+      "title": "Systems",
+      "type": "array"
+     }
+    },
+    "required": [
+     "display_name",
+     "experience_years",
+     "systems",
+     "languages",
+     "skills",
+     "sample_work"
+    ],
+    "title": "ApplicationIn",
+    "type": "object"
+   },
+   "AvailabilityIn": {
+    "properties": {
+     "slots": {
+      "items": {
+       "$ref": "#/components/schemas/Slot"
+      },
+      "maxItems": 50,
+      "title": "Slots",
+      "type": "array"
+     }
+    },
+    "required": [
+     "slots"
+    ],
+    "title": "AvailabilityIn",
+    "type": "object"
+   },
+   "Bio": {
+    "properties": {
+     "en": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "En",
+      "type": "string"
+     },
+     "hi": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Hi",
+      "type": "string"
+     },
+     "mr": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Mr",
+      "type": "string"
+     }
+    },
+    "title": "Bio",
+    "type": "object"
+   },
+   "BlockIn": {
+    "properties": {
+     "astrologer_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Astrologer Id"
+     },
+     "session_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Session Id"
+     }
+    },
+    "title": "BlockIn",
+    "type": "object"
+   },
+   "CommissionIn": {
+    "properties": {
+     "commission_bps": {
+      "anyOf": [
+       {
+        "maximum": 9000.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Commission Bps"
+     }
+    },
+    "title": "CommissionIn",
+    "type": "object"
+   },
+   "DecisionIn": {
+    "properties": {
+     "action": {
+      "enum": [
+       "approve",
+       "reject",
+       "suspend",
+       "reinstate"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "reason"
+    ],
+    "title": "DecisionIn",
+    "type": "object"
+   },
+   "FlagIn": {
+    "properties": {
+     "action": {
+      "enum": [
+       "dismiss",
+       "strike"
+      ],
+      "title": "Action",
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "title": "FlagIn",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "InterviewIn": {
+    "properties": {
+     "at": {
+      "format": "date-time",
+      "title": "At",
+      "type": "string"
+     }
+    },
+    "required": [
+     "at"
+    ],
+    "title": "InterviewIn",
+    "type": "object"
+   },
+   "MessageIn": {
+    "properties": {
+     "client_id": {
+      "maxLength": 40,
+      "minLength": 1,
+      "title": "Client Id",
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 2000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "client_id",
+     "text"
+    ],
+    "title": "MessageIn",
+    "type": "object"
+   },
+   "OnlineIn": {
+    "properties": {
+     "online": {
+      "title": "Online",
+      "type": "boolean"
+     }
+    },
+    "required": [
+     "online"
+    ],
+    "title": "OnlineIn",
+    "type": "object"
+   },
+   "PayoutAccountIn": {
+    "properties": {
+     "email": {
+      "maxLength": 120,
+      "minLength": 5,
+      "pattern": "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$",
+      "title": "Email",
+      "type": "string"
+     },
+     "phone": {
+      "pattern": "^\\+?\\d{10,13}$",
+      "title": "Phone",
+      "type": "string"
+     }
+    },
+    "required": [
+     "email",
+     "phone"
+    ],
+    "title": "PayoutAccountIn",
+    "type": "object"
+   },
+   "ProfileIn": {
+    "properties": {
+     "bio": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Bio"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "display_name": {
+      "anyOf": [
+       {
+        "maxLength": 80,
+        "minLength": 2,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Display Name"
+     },
+     "experience_years": {
+      "anyOf": [
+       {
+        "maximum": 80.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Experience Years"
+     },
+     "languages": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "mr",
+          "hi",
+          "en"
+         ],
+         "type": "string"
+        },
+        "maxItems": 3,
+        "minItems": 1,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Languages"
+     },
+     "photo_url": {
+      "anyOf": [
+       {
+        "maxLength": 300,
+        "pattern": "^(https://\\S+)?$",
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Photo Url"
+     },
+     "skills": {
+      "anyOf": [
+       {
+        "items": {
+         "type": "string"
+        },
+        "maxItems": 10,
+        "minItems": 1,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Skills"
+     }
+    },
+    "title": "ProfileIn",
+    "type": "object"
+   },
+   "QuestionIn": {
+    "properties": {
+     "category": {
+      "default": "other",
+      "enum": [
+       "career",
+       "money",
+       "education",
+       "family",
+       "marriage",
+       "health_lifestyle",
+       "business",
+       "other"
+      ],
+      "title": "Category",
+      "type": "string"
+     },
+     "text": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Text",
+      "type": "string"
+     },
+     "topic": {
+      "anyOf": [
+       {
+        "enum": [
+         "career",
+         "money",
+         "trading",
+         "education",
+         "marriage",
+         "children",
+         "home",
+         "health",
+         "travel",
+         "spiritual",
+         "timing"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Topic"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "QuestionIn",
+    "type": "object"
+   },
+   "RatesIn": {
+    "properties": {
+     "chat": {
+      "exclusiveMinimum": 0.0,
+      "maximum": 10000000.0,
+      "title": "Chat",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "chat"
+    ],
+    "title": "RatesIn",
+    "type": "object"
+   },
+   "ReasonIn": {
+    "properties": {
+     "reason": {
+      "maxLength": 500,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "title": "ReasonIn",
+    "type": "object"
+   },
+   "ResolveIn": {
+    "properties": {
+     "note": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Note",
+      "type": "string"
+     },
+     "refund_paise": {
+      "maximum": 10000000.0,
+      "minimum": 0.0,
+      "title": "Refund Paise",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "refund_paise",
+     "note"
+    ],
+    "title": "ResolveIn",
+    "type": "object"
+   },
+   "ReviewActionIn": {
+    "properties": {
+     "action": {
+      "enum": [
+       "publish",
+       "reject"
+      ],
+      "title": "Action",
+      "type": "string"
+     }
+    },
+    "required": [
+     "action"
+    ],
+    "title": "ReviewActionIn",
+    "type": "object"
+   },
+   "ReviewIn": {
+    "properties": {
+     "stars": {
+      "maximum": 5.0,
+      "minimum": 1.0,
+      "title": "Stars",
+      "type": "integer"
+     },
+     "text": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "stars"
+    ],
+    "title": "ReviewIn",
+    "type": "object"
+   },
+   "ScoresIn": {
+    "properties": {
+     "note": {
+      "default": "",
+      "maxLength": 1000,
+      "title": "Note",
+      "type": "string"
+     },
+     "scores": {
+      "additionalProperties": {
+       "type": "integer"
+      },
+      "maxProperties": 10,
+      "title": "Scores",
+      "type": "object"
+     }
+    },
+    "required": [
+     "scores"
+    ],
+    "title": "ScoresIn",
+    "type": "object"
+   },
+   "SessionIn": {
+    "properties": {
+     "astrologer_id": {
+      "maxLength": 32,
+      "title": "Astrologer Id",
+      "type": "string"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile Id"
+     },
+     "questions": {
+      "default": [],
+      "items": {
+       "$ref": "#/components/schemas/QuestionIn"
+      },
+      "maxItems": 10,
+      "title": "Questions",
+      "type": "array"
+     },
+     "share_consent": {
+      "default": false,
+      "title": "Share Consent",
+      "type": "boolean"
+     },
+     "type": {
+      "const": "chat",
+      "default": "chat",
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "astrologer_id",
+     "platform"
+    ],
+    "title": "SessionIn",
+    "type": "object"
+   },
+   "SettingsIn": {
+    "properties": {
+     "key": {
+      "enum": [
+       "billing_unit",
+       "min_minutes",
+       "extend_minutes",
+       "request_timeout_seconds",
+       "grace_seconds",
+       "low_balance_seconds",
+       "commission_bps",
+       "commission_by_skill_bps",
+       "dispute_window_days",
+       "retention_days",
+       "rates_paise_per_minute",
+       "payout",
+       "strikes_to_suspend"
+      ],
+      "title": "Key",
+      "type": "string"
+     },
+     "value": {
+      "anyOf": [
+       {
+        "type": "integer"
+       },
+       {
+        "type": "string"
+       },
+       {
+        "additionalProperties": true,
+        "type": "object"
+       }
+      ],
+      "title": "Value"
+     }
+    },
+    "required": [
+     "key",
+     "value"
+    ],
+    "title": "SettingsIn",
+    "type": "object"
+   },
+   "SettlementIn": {
+    "properties": {
+     "action": {
+      "enum": [
+       "pay",
+       "hold"
+      ],
+      "title": "Action",
+      "type": "string"
+     },
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "action",
+     "reason"
+    ],
+    "title": "SettlementIn",
+    "type": "object"
+   },
+   "Slot": {
+    "properties": {
+     "end": {
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "End",
+      "type": "string"
+     },
+     "start": {
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$",
+      "title": "Start",
+      "type": "string"
+     },
+     "weekday": {
+      "maximum": 6.0,
+      "minimum": 0.0,
+      "title": "Weekday",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "weekday",
+     "start",
+     "end"
+    ],
+    "title": "Slot",
+    "type": "object"
+   },
+   "TestIn": {
+    "properties": {
+     "answers": {
+      "items": {
+       "$ref": "#/components/schemas/Answer"
+      },
+      "maxItems": 3,
+      "minItems": 3,
+      "title": "Answers",
+      "type": "array"
+     }
+    },
+    "required": [
+     "answers"
+    ],
+    "title": "TestIn",
+    "type": "object"
+   },
+   "TextIn": {
+    "properties": {
+     "text": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "TextIn",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Consultations (M4)",
+  "version": "1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/admin/astrologers": {
+   "get": {
+    "operationId": "astrologers_api_v1_admin_astrologers_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 12,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Astrologers",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/astrologers/{astrologer_id}": {
+   "get": {
+    "operationId": "astrologer_api_v1_admin_astrologers__astrologer_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Astrologer",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/astrologers/{astrologer_id}/commission": {
+   "put": {
+    "operationId": "commission_api_v1_admin_astrologers__astrologer_id__commission_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CommissionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Commission",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/astrologers/{astrologer_id}/decision": {
+   "post": {
+    "operationId": "decision_api_v1_admin_astrologers__astrologer_id__decision_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/DecisionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Decision",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/astrologers/{astrologer_id}/interview": {
+   "post": {
+    "operationId": "interview_api_v1_admin_astrologers__astrologer_id__interview_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/InterviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Interview",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/astrologers/{astrologer_id}/settlement": {
+   "post": {
+    "description": "What is still owed to an astrologer who is leaving: paid out at once, or held on the books. Either way the\naccount can then be deleted.",
+    "operationId": "settlement_api_v1_admin_astrologers__astrologer_id__settlement_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettlementIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Settlement",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/astrologers/{astrologer_id}/test-review": {
+   "post": {
+    "operationId": "test_review_api_v1_admin_astrologers__astrologer_id__test_review_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ScoresIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Test Review",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/consult/settings": {
+   "put": {
+    "operationId": "put_settings_api_v1_admin_consult_settings_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SettingsIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Settings",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/disputes": {
+   "get": {
+    "operationId": "disputes_api_v1_admin_disputes_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "open",
+       "maxLength": 10,
+       "title": "Status",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Disputes",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/disputes/{dispute_id}/resolve": {
+   "post": {
+    "description": "Support may refuse a dispute; giving money back needs the finance permission.",
+    "operationId": "resolve_api_v1_admin_disputes__dispute_id__resolve_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dispute_id",
+      "required": true,
+      "schema": {
+       "title": "Dispute Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ResolveIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Resolve",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/disputes/{dispute_id}/transcript": {
+   "get": {
+    "description": "Reading a transcript is written to the audit log.",
+    "operationId": "transcript_api_v1_admin_disputes__dispute_id__transcript_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "dispute_id",
+      "required": true,
+      "schema": {
+       "title": "Dispute Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Transcript",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/moderation": {
+   "get": {
+    "operationId": "queue_api_v1_admin_moderation_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "open",
+       "maxLength": 10,
+       "title": "Status",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 50,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Queue",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/moderation/{flag_id}": {
+   "post": {
+    "operationId": "moderate_api_v1_admin_moderation__flag_id__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "flag_id",
+      "required": true,
+      "schema": {
+       "title": "Flag Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FlagIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Moderate",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payouts": {
+   "get": {
+    "operationId": "payouts_api_v1_admin_payouts_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 10,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Status"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Payouts",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payouts/run": {
+   "post": {
+    "operationId": "run_payouts_api_v1_admin_payouts_run_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Run Payouts",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payouts/{payout_id}/release": {
+   "post": {
+    "operationId": "release_api_v1_admin_payouts__payout_id__release_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "payout_id",
+      "required": true,
+      "schema": {
+       "title": "Payout Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Release",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payouts/{payout_id}/reverse": {
+   "post": {
+    "operationId": "reverse_api_v1_admin_payouts__payout_id__reverse_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "payout_id",
+      "required": true,
+      "schema": {
+       "title": "Payout Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reverse",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/reviews": {
+   "get": {
+    "operationId": "reviews_api_v1_admin_reviews_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "status",
+      "required": false,
+      "schema": {
+       "default": "pending",
+       "maxLength": 10,
+       "title": "Status",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reviews",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/reviews/{review_id}": {
+   "post": {
+    "operationId": "moderate_review_api_v1_admin_reviews__review_id__post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviewActionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Moderate Review",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/astrologer/agreement": {
+   "post": {
+    "operationId": "agreement_api_v1_astrologer_agreement_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AgreementIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Agreement",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/application": {
+   "post": {
+    "description": "One application per account; a rejected one may be sent again.",
+    "operationId": "apply_api_v1_astrologer_application_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ApplicationIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Apply",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/availability": {
+   "post": {
+    "description": "The weekly calendar, replaced as a whole (times in IST).",
+    "operationId": "availability_api_v1_astrologer_availability_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AvailabilityIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Availability",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/earnings": {
+   "get": {
+    "operationId": "earnings_list_api_v1_astrologer_earnings_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 32,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Cursor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 30,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Earnings List",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/payout-account": {
+   "post": {
+    "description": "Create the gateway's linked account once; identity and bank details are given to the gateway, not to us.",
+    "operationId": "payout_account_api_v1_astrologer_payout_account_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PayoutAccountIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Payout Account",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/profile": {
+   "put": {
+    "operationId": "profile_api_v1_astrologer_profile_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ProfileIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Profile",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/rates": {
+   "put": {
+    "operationId": "rates_api_v1_astrologer_rates_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/RatesIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Rates",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/sessions": {
+   "get": {
+    "description": "Requests and running sessions waiting for this astrologer.",
+    "operationId": "incoming_api_v1_astrologer_sessions_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Incoming",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/statements": {
+   "get": {
+    "description": "One calendar month (IST), by the day each session ended.",
+    "operationId": "statement_api_v1_astrologer_statements_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "month",
+      "required": true,
+      "schema": {
+       "pattern": "^20\\d\\d-(0[1-9]|1[0-2])$",
+       "title": "Month",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Statement",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/status": {
+   "get": {
+    "operationId": "status_api_v1_astrologer_status_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Status",
+    "tags": [
+     "E"
+    ]
+   },
+   "put": {
+    "operationId": "online_api_v1_astrologer_status_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/OnlineIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Online",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/summary-templates": {
+   "get": {
+    "operationId": "templates_api_v1_astrologer_summary_templates_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Templates",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologer/test": {
+   "get": {
+    "operationId": "test_charts_api_v1_astrologer_test_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Test Charts",
+    "tags": [
+     "E"
+    ]
+   },
+   "post": {
+    "operationId": "take_test_api_v1_astrologer_test_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TestIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Take Test",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologers": {
+   "get": {
+    "operationId": "search_api_v1_astrologers_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "language",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "pattern": "^(mr|hi|en)$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Language"
+      }
+     },
+     {
+      "in": "query",
+      "name": "skill",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 24,
+         "pattern": "^[a-z_-]+$",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Skill"
+      }
+     },
+     {
+      "in": "query",
+      "name": "max_rate",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "minimum": 1,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Max Rate"
+      }
+     },
+     {
+      "in": "query",
+      "name": "min_rating",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 5,
+         "minimum": 0,
+         "type": "number"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Min Rating"
+      }
+     },
+     {
+      "in": "query",
+      "name": "online",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Online",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "favourites",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Favourites",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "q",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 40,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Q"
+      }
+     },
+     {
+      "in": "query",
+      "name": "sort",
+      "required": false,
+      "schema": {
+       "default": "rating",
+       "enum": [
+        "rating",
+        "price_low",
+        "price_high",
+        "experience"
+       ],
+       "title": "Sort",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Cursor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 20,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Search",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/astrologers/{astrologer_id}": {
+   "get": {
+    "operationId": "astrologer_api_v1_astrologers__astrologer_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Astrologer",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/blocks": {
+   "delete": {
+    "operationId": "unblock_api_v1_blocks_delete",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "session_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 32,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Session Id"
+      }
+     },
+     {
+      "in": "query",
+      "name": "astrologer_id",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 32,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Astrologer Id"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Unblock",
+    "tags": [
+     "E"
+    ]
+   },
+   "post": {
+    "description": "Neither side finds or reaches the other afterwards; a running session between them ends.",
+    "operationId": "block_api_v1_blocks_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/BlockIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Block",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/favourites": {
+   "get": {
+    "operationId": "my_favourites_api_v1_favourites_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "My Favourites",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/favourites/{astrologer_id}": {
+   "delete": {
+    "operationId": "drop_favourite_api_v1_favourites__astrologer_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Drop Favourite",
+    "tags": [
+     "E"
+    ]
+   },
+   "put": {
+    "operationId": "add_favourite_api_v1_favourites__astrologer_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Add Favourite",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/reviews/{review_id}/reply": {
+   "post": {
+    "operationId": "reply_api_v1_reviews__review_id__reply_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "review_id",
+      "required": true,
+      "schema": {
+       "title": "Review Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TextIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reply",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions": {
+   "get": {
+    "operationId": "sessions_api_v1_sessions_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Cursor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 20,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Sessions",
+    "tags": [
+     "E"
+    ]
+   },
+   "post": {
+    "operationId": "request_session_api_v1_sessions_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/SessionIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Request Session",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}": {
+   "get": {
+    "operationId": "session_detail_api_v1_sessions__session_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Session Detail",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/accept": {
+   "post": {
+    "operationId": "accept_api_v1_sessions__session_id__accept_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Accept",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/consent": {
+   "delete": {
+    "operationId": "withdraw_consent_api_v1_sessions__session_id__consent_delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Withdraw Consent",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/decline": {
+   "post": {
+    "operationId": "decline_api_v1_sessions__session_id__decline_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Decline",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/dispute": {
+   "post": {
+    "operationId": "dispute_api_v1_sessions__session_id__dispute_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReasonIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Dispute",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/end": {
+   "post": {
+    "operationId": "end_api_v1_sessions__session_id__end_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "End",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/messages": {
+   "get": {
+    "operationId": "messages_api_v1_sessions__session_id__messages_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "cursor",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Cursor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "limit",
+      "required": false,
+      "schema": {
+       "default": 100,
+       "maximum": 100,
+       "minimum": 1,
+       "title": "Limit",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Messages",
+    "tags": [
+     "E"
+    ]
+   },
+   "post": {
+    "description": "The same as sending over the WebSocket, for a client whose socket is down.",
+    "operationId": "post_message_api_v1_sessions__session_id__messages_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MessageIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Post Message",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/notes": {
+   "get": {
+    "operationId": "get_notes_api_v1_sessions__session_id__notes_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Notes",
+    "tags": [
+     "E"
+    ]
+   },
+   "put": {
+    "description": "Private to the astrologer.",
+    "operationId": "put_notes_api_v1_sessions__session_id__notes_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TextIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Notes",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/report": {
+   "post": {
+    "operationId": "report_api_v1_sessions__session_id__report_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReasonIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Report",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/review": {
+   "post": {
+    "description": "One per paid session, shown after a moderator has read it.",
+    "operationId": "review_api_v1_sessions__session_id__review_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReviewIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Review",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/summary": {
+   "post": {
+    "operationId": "summary_api_v1_sessions__session_id__summary_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/TextIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Summary",
+    "tags": [
+     "E"
+    ]
+   }
+  },
+  "/api/v1/sessions/{session_id}/workspace": {
+   "get": {
+    "description": "The shared chart with the engine's findings, for the astrologer of the session, while consent stands.",
+    "operationId": "workspace_api_v1_sessions__session_id__workspace_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Workspace",
+    "tags": [
+     "E"
+    ]
+   }
+  }
+ }
+}

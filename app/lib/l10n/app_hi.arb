@@ -714,5 +714,297 @@
   }
  },
  "cancelSubscription": "सदस्यता रद्द करें",
- "cancelSubscriptionAsk": "नवीनीकरण रुक जाएगा। भुगतान की गई अवधि तक सदस्यता चालू रहेगी।"
+ "cancelSubscriptionAsk": "नवीनीकरण रुक जाएगा। भुगतान की गई अवधि तक सदस्यता चालू रहेगी।",
+ "sessionNotRequested": "यह अनुरोध अब उपलब्ध नहीं है।",
+ "sessionNotActive": "परामर्श सत्र अभी चालू नहीं है।",
+ "badMessage": "यह संदेश नहीं भेजा जा सका।",
+ "notAstrologer": "यह सुविधा केवल ज्योतिषियों के लिए है।",
+ "alreadyApplied": "आपका आवेदन पहले ही मिल चुका है।",
+ "badSkill": "विषय का नाम पहचाना नहीं गया।",
+ "contentNotAllowed": "इसमें संपर्क विवरण, गारंटी या इलाज का दावा नहीं हो सकता।",
+ "wrongStatus": "मौजूदा चरण में यह नहीं किया जा सकता।",
+ "badTest": "तीनों कुंडलियों के उत्तर दें।",
+ "agreementNeeded": "मौजूदा समझौता पढ़कर स्वीकार करें।",
+ "rateOutOfRange": "दर तय सीमा के भीतर रखें।",
+ "notApproved": "मंज़ूरी और KYC पूरी होने पर ही यह किया जा सकता है।",
+ "badSlot": "समय की शुरुआत अंत से पहले होनी चाहिए।",
+ "sessionBusy": "आपका या ज्योतिषी का दूसरा सत्र चल रहा है।",
+ "astrologerOffline": "ज्योतिषी अभी ऑनलाइन नहीं हैं।",
+ "shareConsentNeeded": "कुंडली दिखाने के लिए आपकी सहमति चाहिए।",
+ "disputeNotAllowed": "इस सत्र पर अब विवाद दर्ज नहीं किया जा सकता।",
+ "disputeResolved": "इस विवाद पर निर्णय हो चुका है।",
+ "payoutNotPending": "यह भुगतान अब बदला नहीं जा सकता।",
+ "payoutNotReady": "भुगतान भेजने के लिए मंज़ूरी और KYC चाहिए।",
+ "reviewNotAllowed": "भुगतान वाले सत्र के बाद ही समीक्षा दी जा सकती है।",
+ "alreadyReviewed": "इस सत्र की समीक्षा पहले ही दी जा चुकी है।",
+ "alreadyReplied": "उत्तर पहले ही दिया जा चुका है।",
+ "summaryNotAllowed": "अब सारांश नहीं भेजा जा सकता।",
+ "approvalIncomplete": "परीक्षा, साक्षात्कार और समझौता पूरे होने चाहिए।",
+ "badScores": "हर मापदंड के अंक सीमा के भीतर दें।",
+ "badSetting": "यह सेटिंग सही नहीं है।",
+ "sessionOpen": "परामर्श सत्र खत्म होने पर खाता हटाया जा सकेगा।",
+ "disputeOpen": "विवाद का निर्णय होने पर खाता हटाया जा सकेगा।",
+ "earningsPending": "आपकी बकाया राशि मिलने पर खाता हटाया जा सकेगा।",
+ "sessionAccepted": "ज्योतिषी ने आपका अनुरोध स्वीकार कर लिया है।",
+ "sessionDeclined": "ज्योतिषी अभी उपलब्ध नहीं हैं।",
+ "sessionExpired": "अनुरोध का उत्तर नहीं मिला। कोई राशि नहीं कटी।",
+ "sessionEnded": "परामर्श सत्र समाप्त हो गया है।",
+ "consultRequest": "परामर्श के लिए नया अनुरोध आया है।",
+ "summaryReady": "आपके सत्र का सारांश तैयार है।",
+ "payoutPaid": "आपका भुगतान भेज दिया गया है।",
+ "astrologerStatus": "आपके आवेदन की स्थिति बदल गई है।",
+ "interviewScheduled": "आपके साक्षात्कार का समय तय हो गया है।",
+ "summaryTemplateGuidance": "आज हमने इन विषयों पर बात की। आपके लिए अगले कदम: …",
+ "summaryTemplateFollowUp": "अगली मुलाकात तक यह करके देखें और क्या बदला, लिखें: …",
+ "nothingToSettle": "देने के लिए कोई राशि बाकी नहीं है।",
+ "consultTitle": "ज्योतिषी से बात करें",
+ "consultHistory": "मेरे परामर्श सत्र",
+ "forAstrologers": "ज्योतिषी के रूप में काम करें",
+ "consultOff": "परामर्श सेवा अभी बंद है।",
+ "filters": "फ़िल्टर",
+ "searchName": "नाम से खोजें",
+ "anyLanguage": "कोई भी भाषा",
+ "anySkill": "कोई भी विषय",
+ "anyPrice": "कोई भी दर",
+ "upToRate": "{rate}/मिनट तक",
+ "@upToRate": {
+  "placeholders": {
+   "rate": {
+    "type": "String"
+   }
+  }
+ },
+ "anyRating": "कोई भी रेटिंग",
+ "ratingAtLeast": "{stars}★ और ऊपर",
+ "@ratingAtLeast": {
+  "placeholders": {
+   "stars": {
+    "type": "String"
+   }
+  }
+ },
+ "onlineOnly": "केवल ऑनलाइन",
+ "favouritesOnly": "पसंदीदा",
+ "sortBy": "क्रम",
+ "sortRating": "रेटिंग",
+ "sortPriceLow": "कम दर पहले",
+ "sortPriceHigh": "अधिक दर पहले",
+ "sortExperience": "अनुभव",
+ "noAstrologers": "इस चुनाव में कोई ज्योतिषी नहीं है।",
+ "statusOnline": "ऑनलाइन",
+ "statusBusy": "व्यस्त",
+ "statusOffline": "ऑफ़लाइन",
+ "verified": "सत्यापित",
+ "perMinute": "{rate} प्रति मिनट",
+ "@perMinute": {
+  "placeholders": {
+   "rate": {
+    "type": "String"
+   }
+  }
+ },
+ "yearsExperience": "अनुभव: {years} वर्ष",
+ "@yearsExperience": {
+  "placeholders": {
+   "years": {
+    "type": "String"
+   }
+  }
+ },
+ "noRating": "अभी कोई रेटिंग नहीं",
+ "addFavourite": "पसंदीदा में जोड़ें",
+ "removeFavourite": "पसंदीदा से हटाएँ",
+ "reviews": "समीक्षाएँ",
+ "noReviews": "अभी कोई समीक्षा नहीं।",
+ "replyFromAstrologer": "ज्योतिषी का उत्तर",
+ "availability": "उपलब्ध समय (भारतीय समय)",
+ "day0": "सोमवार",
+ "day1": "मंगलवार",
+ "day2": "बुधवार",
+ "day3": "गुरुवार",
+ "day4": "शुक्रवार",
+ "day5": "शनिवार",
+ "day6": "रविवार",
+ "skill_vedic": "वैदिक",
+ "skill_kp": "के.पी. पद्धति",
+ "skill_jaimini": "जैमिनी",
+ "skill_lal_kitab": "लाल किताब",
+ "requestChat": "चैट का अनुरोध करें",
+ "minimumNeeded": "शुरू करने के लिए कम से कम {minutes} मिनट की राशि ({amount}) चाहिए।",
+ "@minimumNeeded": {
+  "placeholders": {
+   "minutes": {
+    "type": "String"
+   },
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "shareChart": "कुंडली साझा करें",
+ "shareNone": "साझा न करें",
+ "shareConsent": "इस सत्र के लिए यह जन्म विवरण और कुंडली ज्योतिषी को दिखाने की मैं सहमति देता/देती हूँ।",
+ "stopSharing": "साझा करना बंद करें",
+ "sharedNow": "आपकी कुंडली ज्योतिषी को दिख रही है।",
+ "consultQuestion": "आपका प्रश्न (वैकल्पिक)",
+ "waitingForAstrologer": "ज्योतिषी के उत्तर की प्रतीक्षा है...",
+ "waitingToStart": "दोनों के जुड़ने पर सत्र शुरू होगा।",
+ "sessionPaused": "कनेक्शन टूट गया है। तब तक कोई शुल्क नहीं लगता।",
+ "reconnecting": "फिर से जोड़ रहे हैं...",
+ "cancelRequest": "अनुरोध रद्द करें",
+ "acceptRequest": "स्वीकार करें",
+ "declineRequest": "अस्वीकार करें",
+ "endSession": "सत्र समाप्त करें",
+ "endSessionAsk": "यह सत्र अभी समाप्त करें?",
+ "billedTime": "समय",
+ "runningCost": "खर्च",
+ "balanceLeft": "उपलब्ध राशि",
+ "lowBalance": "राशि कम है। लगभग {time} शेष।",
+ "@lowBalance": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "topUp": "राशि भरें",
+ "typingNow": "लिख रहे हैं...",
+ "messageHint": "संदेश लिखें",
+ "sendMessage": "भेजें",
+ "msgSending": "भेज रहे हैं",
+ "msgSent": "भेजा गया",
+ "msgDelivered": "पहुँच गया",
+ "msgRead": "पढ़ लिया",
+ "endedBy_userEnded": "उपयोगकर्ता ने सत्र समाप्त किया।",
+ "endedBy_astrologerEnded": "ज्योतिषी ने सत्र समाप्त किया।",
+ "endedBy_balanceExhausted": "राशि खत्म होने से सत्र समाप्त हुआ।",
+ "endedBy_graceExpired": "कनेक्शन वापस न आने से सत्र समाप्त हुआ।",
+ "endedBy_noAnswer": "ज्योतिषी ने उत्तर नहीं दिया। कोई शुल्क नहीं।",
+ "endedBy_cancelled": "अनुरोध रद्द हुआ।",
+ "endedBy_declined": "अनुरोध स्वीकार नहीं हुआ। कोई शुल्क नहीं।",
+ "endedBy_other": "सत्र समाप्त हुआ।",
+ "transcript": "बातचीत",
+ "noMessages": "इस सत्र में कोई संदेश नहीं।",
+ "summaryTitle": "ज्योतिषी का सारांश",
+ "noSummary": "सारांश अभी नहीं आया।",
+ "writeSummary": "सारांश लिखें",
+ "sendSummary": "सारांश भेजें",
+ "useTemplate": "नमूना उपयोग करें",
+ "rateSession": "अपना अनुभव बताएँ",
+ "starsN": "{stars} सितारे",
+ "@starsN": {
+  "placeholders": {
+   "stars": {
+    "type": "String"
+   }
+  }
+ },
+ "reviewText": "समीक्षा (वैकल्पिक)",
+ "sendReview": "समीक्षा भेजें",
+ "reviewSent": "समीक्षा जाँच के बाद दिखेगी।",
+ "replyToReview": "समीक्षा का उत्तर",
+ "reportSession": "शिकायत करें",
+ "disputeSession": "शुल्क पर आपत्ति",
+ "reasonLabel": "कारण (कम से कम 3 अक्षर)",
+ "reportSent": "शिकायत मिल गई।",
+ "disputeSent": "आपत्ति दर्ज हुई।",
+ "disputeStatus_open": "आपत्ति की जाँच हो रही है।",
+ "disputeStatus_resolved": "आपत्ति का निपटारा हुआ। वापसी: {amount}",
+ "@disputeStatus_resolved": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "blockPerson": "ब्लॉक करें",
+ "blockAsk": "इसके बाद आप एक-दूसरे को नहीं मिलेंगे। ब्लॉक करें?",
+ "blocked": "ब्लॉक कर दिया।",
+ "chartTab": "कुंडली",
+ "chatTab": "चैट",
+ "notesTab": "नोट्स",
+ "notShared": "उपयोगकर्ता ने कुंडली साझा नहीं की है।",
+ "questionsAsked": "पूछे गए प्रश्न",
+ "findings": "निष्कर्ष",
+ "privateNotes": "निजी नोट्स (केवल आपको दिखते हैं)",
+ "dashboard": "ज्योतिषी कक्ष",
+ "applyTitle": "ज्योतिषी आवेदन",
+ "displayName": "दिखाने का नाम",
+ "experienceYears": "अनुभव (वर्ष)",
+ "systemsLabel": "पद्धतियाँ",
+ "languagesLabel": "भाषाएँ",
+ "skillsLabel": "विषय",
+ "sampleWork": "अपने काम का नमूना (कम से कम 20 अक्षर)",
+ "submitApplication": "आवेदन भेजें",
+ "checkFields": "सभी जानकारी पूरी भरें।",
+ "skillsTest": "कौशल परीक्षा",
+ "testHelp": "हर कुंडली का अपना विश्लेषण लिखें (कम से कम 20 अक्षर)।",
+ "submitTest": "परीक्षा भेजें",
+ "agreementTitle": "अनुबंध",
+ "agreementText": "मैं प्लेटफ़ॉर्म के आचार नियम मानूँगा/मानूँगी: संपर्क जानकारी नहीं माँगूँगा, डर नहीं दिखाऊँगा, पक्के दावे नहीं करूँगा।",
+ "acceptAgreement": "अनुबंध स्वीकारें",
+ "appStatus_applied": "आवेदन मिला। परीक्षा और अनुबंध पूरा करें।",
+ "appStatus_test": "परीक्षा की जाँच हो रही है।",
+ "appStatus_interview": "साक्षात्कार तय हुआ है।",
+ "appStatus_approved": "आप स्वीकृत ज्योतिषी हैं।",
+ "appStatus_rejected": "आवेदन स्वीकार नहीं हुआ। आप फिर आवेदन कर सकते हैं।",
+ "appStatus_suspended": "खाता निलंबित है।",
+ "interviewAt": "साक्षात्कार: {when}",
+ "@interviewAt": {
+  "placeholders": {
+   "when": {
+    "type": "String"
+   }
+  }
+ },
+ "payoutSetup": "भुगतान खाता (KYC)",
+ "payoutHelp": "पहचान और बैंक विवरण भुगतान गेटवे को दिए जाते हैं, हमें नहीं।",
+ "phoneLabel": "फ़ोन (10-13 अंक)",
+ "emailAddress": "ईमेल",
+ "kyc_none": "KYC बाकी",
+ "kyc_pending": "KYC जाँच में",
+ "kyc_verified": "KYC पूरा",
+ "goOnline": "ऑनलाइन रहें",
+ "incoming": "आए अनुरोध और चालू सत्र",
+ "noIncoming": "अभी कोई अनुरोध नहीं।",
+ "ratesTitle": "आपकी दर",
+ "rateRupees": "चैट दर (रुपये प्रति मिनट)",
+ "profileTitle": "सार्वजनिक प्रोफ़ाइल",
+ "bioIn": "परिचय ({language})",
+ "@bioIn": {
+  "placeholders": {
+   "language": {
+    "type": "String"
+   }
+  }
+ },
+ "photoLink": "फ़ोटो का https लिंक (वैकल्पिक)",
+ "addSlot": "समय जोड़ें",
+ "slotFrom": "से (घंटा:मिनट)",
+ "slotTo": "तक (घंटा:मिनट)",
+ "earningsTitle": "कमाई",
+ "outstanding": "बकाया",
+ "noEarnings": "अभी कोई कमाई नहीं।",
+ "grossAmount": "कुल शुल्क",
+ "commissionAmount": "कमीशन",
+ "netAmount": "आपका हिस्सा",
+ "reversedAmount": "वापस लिया गया",
+ "payoutsTitle": "भुगतान",
+ "payoutStatus_pending": "लंबित",
+ "payoutStatus_paid": "भुगतान हुआ",
+ "payoutStatus_reversed": "वापस लिया",
+ "statementMonth": "महीने का विवरण",
+ "tdsTcs": "TDS {tds} · TCS {tcs}",
+ "@tdsTcs": {
+  "placeholders": {
+   "tds": {
+    "type": "String"
+   },
+   "tcs": {
+    "type": "String"
+   }
+  }
+ },
+ "noConsults": "अभी कोई परामर्श सत्र नहीं।",
+ "disputeWindowOpen": "कुछ सत्रों पर शिकायत दर्ज करने की अवधि अभी पूरी नहीं हुई है।"
 }

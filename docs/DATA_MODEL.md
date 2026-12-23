@@ -16,6 +16,7 @@ addresses, notes) are encrypted.
 | horoscope_cache, horoscope_sentences_seen | profile_id, period, date, lang / sentence_hash, shown_on | P | B |
 | matchings, muhurta_searches | user_id, input_enc, result_enc | P | B |
 | astrologers, astrologer_applications | user_id, status, bio, languages, skills, verified_at, linked_account_id | P | E |
+| payout_items | payout_id, earning_id, amount_paise | | money |
 | astrologer_rates, availability_slots, favourites | astrologer_id, type, paise_per_minute / from, to / user_id | | E |
 | sessions | user_id, astrologer_id, type, state, rate_paise, hold_paise, started_at, ended_at, billed_seconds | P | E |
 | session_events | session_id, kind, at | L | E |

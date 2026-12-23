@@ -42,6 +42,9 @@ class _InboxScreenState extends ConsumerState<InboxScreen> with Busy {
       setState(() => n['read_at'] = DateTime.now().toUtc().toIso8601String());
     }
     if (!mounted) return;
+    final sessionId = (n['params'] as Map?)?['session_id'];
+    if (sessionId != null) context.push('/consult/session/$sessionId');
+    if (n['code'] == 'astrologerStatus' || n['code'] == 'interviewScheduled') context.push('/astrologer');
     final exportId = (n['params'] as Map?)?['export_id'];
     if (n['code'] == 'exportReady' && exportId != null) await api.prefs.setString('exportId', '$exportId');
     if (!mounted) return;

@@ -45,3 +45,37 @@ session.
 
 Extra tables: appointments (unique astrologer + slot), session_consents, session_summaries, astrologer_notes,
 astrologer_strikes.
+
+## As built (M4, chat)
+
+Code: `backend/app/consult/`, `backend/realtime/`; settings `config/consult.yaml`; routes `openapi/E.json`; load test
+`tools/load_consult.py`.
+
+- States also: a user ending a `requested` session makes it `expired` (`end_reason` `cancelled`).
+  `accepted` holds the money; billing starts when both sides are connected, and an `accepted` session nobody joins
+  within the grace window ends at zero cost. Time is billed only while both sides are connected.
+- The rate and the billing unit are fixed at the request. The hold grows in steps while the balance allows.
+- A consultation may be paid by every credit lot. Held money sits in `session_hold`; settlement splits it between
+  `astro_payable` and `revenue`. Commission is taken on the full cost, gift credit included.
+- WebSocket: the first frame authenticates and names `last_seq`; messages are sent only while `active`.
+  `POST /sessions/{id}/messages` is the fallback. One API process needs nothing more; more need `REDIS_URL` and the
+  `redis` package (presence counts sockets per process).
+- Payouts: created after the dispute window, sent by `release` (or automatically, `payout.auto_release`), reversed by
+  `reverse`. Only the gateway's test mode has been targeted; the Route request shapes are not checked against live
+  documentation.
+- Onboarding, profile, earnings, history, end, dispute and report routes ignore the `consult_chat` flag.
+- Not built: images in chat, photo upload (a `https` link is stored), free first consultation and offer badges.
+
+After the independent review:
+- Every frame and message is a sign of life; send `ping` at least every 15 s. `end`, disconnect and the clock bill to
+  one instant: now, the last heartbeat if the server was away, or a silent side's last sign. A session
+  survives `max_silent_pauses` silences; the next ends it (`graceExpired`).
+- A finished session's socket closes (1000), a revoked token's (4401); too many sockets are refused (4429).
+- `POST /admin/astrologers/{id}/settlement {action: pay|hold, reason}` (finance) settles a leaving astrologer.
+- A real gateway sends no payout until `RAZORPAY_PAYOUTS_LIVE=true`, after test-mode verification of transfers, the
+  transfer lookup by `notes.payout`, idempotency headers and reversal.
+- A block or suspension withdraws chart consent. Photo links only from `PHOTO_HOSTS`.
+- Second re-check: a close after a silence counts as that silence (`presence_seconds` 25). When one side ends and the
+  other was quiet over `end_silence_seconds`, billing stops at its last sign. Final settlement `pay` waits for the
+  dispute window (`disputeWindowOpen`). A processing payout is not retried for `payout_retry_seconds`. Open flag text
+  is cleared at twice `retention_days`.

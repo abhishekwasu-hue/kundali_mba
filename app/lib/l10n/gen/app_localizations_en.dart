@@ -1660,4 +1660,654 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get cancelSubscriptionAsk => 'Renewal will stop. The plan stays on until the end of the paid period.';
+
+  @override
+  String get sessionNotRequested => 'This request is no longer open.';
+
+  @override
+  String get sessionNotActive => 'The session is not running right now.';
+
+  @override
+  String get badMessage => 'That message could not be sent.';
+
+  @override
+  String get notAstrologer => 'This is only for astrologers.';
+
+  @override
+  String get alreadyApplied => 'You have already applied.';
+
+  @override
+  String get badSkill => 'That specialisation name is not valid.';
+
+  @override
+  String get contentNotAllowed => 'Contact details, guarantees and claims of cure are not allowed here.';
+
+  @override
+  String get wrongStatus => 'This cannot be done at the current stage.';
+
+  @override
+  String get badTest => 'Please answer for all three charts.';
+
+  @override
+  String get agreementNeeded => 'Please read and accept the current agreement.';
+
+  @override
+  String get rateOutOfRange => 'The rate must be within the allowed limits.';
+
+  @override
+  String get notApproved => 'This needs approval and completed KYC.';
+
+  @override
+  String get badSlot => 'A slot must start before it ends.';
+
+  @override
+  String get sessionBusy => 'You or the astrologer already have a session in progress.';
+
+  @override
+  String get astrologerOffline => 'The astrologer is not online right now.';
+
+  @override
+  String get shareConsentNeeded => 'Your consent is needed to share the chart.';
+
+  @override
+  String get disputeNotAllowed => 'A dispute can no longer be raised for this session.';
+
+  @override
+  String get disputeResolved => 'This dispute has already been decided.';
+
+  @override
+  String get payoutNotPending => 'This payout can no longer be changed.';
+
+  @override
+  String get payoutNotReady => 'The payout needs approval and completed KYC.';
+
+  @override
+  String get reviewNotAllowed => 'You can review only after a paid session.';
+
+  @override
+  String get alreadyReviewed => 'You have already reviewed this session.';
+
+  @override
+  String get alreadyReplied => 'You have already replied.';
+
+  @override
+  String get summaryNotAllowed => 'A summary cannot be sent now.';
+
+  @override
+  String get approvalIncomplete => 'The test, interview and agreement must be complete.';
+
+  @override
+  String get badScores => 'Score every criterion within its range.';
+
+  @override
+  String get badSetting => 'That setting is not valid.';
+
+  @override
+  String get sessionOpen => 'End your session before deleting the account.';
+
+  @override
+  String get disputeOpen => 'The account can be deleted once the dispute is decided.';
+
+  @override
+  String get earningsPending => 'The account can be deleted after your earnings are paid.';
+
+  @override
+  String get sessionAccepted => 'The astrologer accepted your request.';
+
+  @override
+  String get sessionDeclined => 'The astrologer cannot take your request right now.';
+
+  @override
+  String get sessionExpired => 'The request was not answered. Nothing was charged.';
+
+  @override
+  String get sessionEnded => 'The session has ended.';
+
+  @override
+  String get consultRequest => 'You have a new consultation request.';
+
+  @override
+  String get summaryReady => 'The summary of your session is ready.';
+
+  @override
+  String get payoutPaid => 'Your payout has been sent.';
+
+  @override
+  String get astrologerStatus => 'The status of your application has changed.';
+
+  @override
+  String get interviewScheduled => 'Your interview has been scheduled.';
+
+  @override
+  String get summaryTemplateGuidance => 'Today we looked at these topics. Your next steps: …';
+
+  @override
+  String get summaryTemplateFollowUp => 'Before we meet again, try this and note what changes: …';
+
+  @override
+  String get nothingToSettle => 'There is nothing left to settle.';
+
+  @override
+  String get consultTitle => 'Talk to an astrologer';
+
+  @override
+  String get consultHistory => 'My consultations';
+
+  @override
+  String get forAstrologers => 'Work as an astrologer';
+
+  @override
+  String get consultOff => 'Consultations are not open at the moment.';
+
+  @override
+  String get filters => 'Filters';
+
+  @override
+  String get searchName => 'Search by name';
+
+  @override
+  String get anyLanguage => 'Any language';
+
+  @override
+  String get anySkill => 'Any subject';
+
+  @override
+  String get anyPrice => 'Any rate';
+
+  @override
+  String upToRate(String rate) {
+    return 'Up to $rate/min';
+  }
+
+  @override
+  String get anyRating => 'Any rating';
+
+  @override
+  String ratingAtLeast(String stars) {
+    return '$stars★ and up';
+  }
+
+  @override
+  String get onlineOnly => 'Online only';
+
+  @override
+  String get favouritesOnly => 'Favourites';
+
+  @override
+  String get sortBy => 'Sort by';
+
+  @override
+  String get sortRating => 'Rating';
+
+  @override
+  String get sortPriceLow => 'Lowest rate';
+
+  @override
+  String get sortPriceHigh => 'Highest rate';
+
+  @override
+  String get sortExperience => 'Experience';
+
+  @override
+  String get noAstrologers => 'No astrologer matches these filters.';
+
+  @override
+  String get statusOnline => 'Online';
+
+  @override
+  String get statusBusy => 'Busy';
+
+  @override
+  String get statusOffline => 'Offline';
+
+  @override
+  String get verified => 'Verified';
+
+  @override
+  String perMinute(String rate) {
+    return '$rate per minute';
+  }
+
+  @override
+  String yearsExperience(String years) {
+    return 'Experience: $years years';
+  }
+
+  @override
+  String get noRating => 'No ratings yet';
+
+  @override
+  String get addFavourite => 'Add to favourites';
+
+  @override
+  String get removeFavourite => 'Remove from favourites';
+
+  @override
+  String get reviews => 'Reviews';
+
+  @override
+  String get noReviews => 'No reviews yet.';
+
+  @override
+  String get replyFromAstrologer => 'Astrologer\'s reply';
+
+  @override
+  String get availability => 'Available hours (IST)';
+
+  @override
+  String get day0 => 'Monday';
+
+  @override
+  String get day1 => 'Tuesday';
+
+  @override
+  String get day2 => 'Wednesday';
+
+  @override
+  String get day3 => 'Thursday';
+
+  @override
+  String get day4 => 'Friday';
+
+  @override
+  String get day5 => 'Saturday';
+
+  @override
+  String get day6 => 'Sunday';
+
+  @override
+  String get skill_vedic => 'Vedic';
+
+  @override
+  String get skill_kp => 'KP';
+
+  @override
+  String get skill_jaimini => 'Jaimini';
+
+  @override
+  String get skill_lal_kitab => 'Lal Kitab';
+
+  @override
+  String get requestChat => 'Request a chat';
+
+  @override
+  String minimumNeeded(String minutes, String amount) {
+    return 'Starting needs credit for at least $minutes minutes ($amount).';
+  }
+
+  @override
+  String get shareChart => 'Share a kundli';
+
+  @override
+  String get shareNone => 'Do not share';
+
+  @override
+  String get shareConsent => 'I agree that the astrologer may see these birth details and kundli for this session.';
+
+  @override
+  String get stopSharing => 'Stop sharing';
+
+  @override
+  String get sharedNow => 'Your kundli is visible to the astrologer.';
+
+  @override
+  String get consultQuestion => 'Your question (optional)';
+
+  @override
+  String get waitingForAstrologer => 'Waiting for the astrologer to answer...';
+
+  @override
+  String get waitingToStart => 'The session starts when both of you are connected.';
+
+  @override
+  String get sessionPaused => 'The connection dropped. Nothing is charged meanwhile.';
+
+  @override
+  String get reconnecting => 'Reconnecting...';
+
+  @override
+  String get cancelRequest => 'Cancel request';
+
+  @override
+  String get acceptRequest => 'Accept';
+
+  @override
+  String get declineRequest => 'Decline';
+
+  @override
+  String get endSession => 'End session';
+
+  @override
+  String get endSessionAsk => 'End this session now?';
+
+  @override
+  String get billedTime => 'Time';
+
+  @override
+  String get runningCost => 'Cost';
+
+  @override
+  String get balanceLeft => 'Available';
+
+  @override
+  String lowBalance(String time) {
+    return 'Low balance. About $time left.';
+  }
+
+  @override
+  String get topUp => 'Top up';
+
+  @override
+  String get typingNow => 'Typing...';
+
+  @override
+  String get messageHint => 'Write a message';
+
+  @override
+  String get sendMessage => 'Send';
+
+  @override
+  String get msgSending => 'Sending';
+
+  @override
+  String get msgSent => 'Sent';
+
+  @override
+  String get msgDelivered => 'Delivered';
+
+  @override
+  String get msgRead => 'Read';
+
+  @override
+  String get endedBy_userEnded => 'Ended by the user.';
+
+  @override
+  String get endedBy_astrologerEnded => 'Ended by the astrologer.';
+
+  @override
+  String get endedBy_balanceExhausted => 'Ended because the balance ran out.';
+
+  @override
+  String get endedBy_graceExpired => 'Ended because the connection did not return.';
+
+  @override
+  String get endedBy_noAnswer => 'No answer. Nothing was charged.';
+
+  @override
+  String get endedBy_cancelled => 'The request was cancelled.';
+
+  @override
+  String get endedBy_declined => 'The request was declined. Nothing was charged.';
+
+  @override
+  String get endedBy_other => 'The session has ended.';
+
+  @override
+  String get transcript => 'Transcript';
+
+  @override
+  String get noMessages => 'No messages in this session.';
+
+  @override
+  String get summaryTitle => 'Astrologer\'s summary';
+
+  @override
+  String get noSummary => 'No summary yet.';
+
+  @override
+  String get writeSummary => 'Write the summary';
+
+  @override
+  String get sendSummary => 'Send summary';
+
+  @override
+  String get useTemplate => 'Use a template';
+
+  @override
+  String get rateSession => 'Rate this session';
+
+  @override
+  String starsN(String stars) {
+    return '$stars stars';
+  }
+
+  @override
+  String get reviewText => 'Review (optional)';
+
+  @override
+  String get sendReview => 'Send review';
+
+  @override
+  String get reviewSent => 'Your review appears after it is checked.';
+
+  @override
+  String get replyToReview => 'Reply to the review';
+
+  @override
+  String get reportSession => 'Report';
+
+  @override
+  String get disputeSession => 'Dispute the charge';
+
+  @override
+  String get reasonLabel => 'Reason (at least 3 characters)';
+
+  @override
+  String get reportSent => 'Report received.';
+
+  @override
+  String get disputeSent => 'Dispute recorded.';
+
+  @override
+  String get disputeStatus_open => 'The dispute is being checked.';
+
+  @override
+  String disputeStatus_resolved(String amount) {
+    return 'Dispute resolved. Refunded: $amount';
+  }
+
+  @override
+  String get blockPerson => 'Block';
+
+  @override
+  String get blockAsk => 'You will not reach each other again. Block?';
+
+  @override
+  String get blocked => 'Blocked.';
+
+  @override
+  String get chartTab => 'Chart';
+
+  @override
+  String get chatTab => 'Chat';
+
+  @override
+  String get notesTab => 'Notes';
+
+  @override
+  String get notShared => 'No kundli has been shared.';
+
+  @override
+  String get questionsAsked => 'Questions asked';
+
+  @override
+  String get findings => 'Findings';
+
+  @override
+  String get privateNotes => 'Private notes (only you see them)';
+
+  @override
+  String get dashboard => 'Astrologer desk';
+
+  @override
+  String get applyTitle => 'Astrologer application';
+
+  @override
+  String get displayName => 'Display name';
+
+  @override
+  String get experienceYears => 'Experience (years)';
+
+  @override
+  String get systemsLabel => 'Systems';
+
+  @override
+  String get languagesLabel => 'Languages';
+
+  @override
+  String get skillsLabel => 'Subjects';
+
+  @override
+  String get sampleWork => 'A sample of your work (at least 20 characters)';
+
+  @override
+  String get submitApplication => 'Send application';
+
+  @override
+  String get checkFields => 'Please complete every field.';
+
+  @override
+  String get skillsTest => 'Skills test';
+
+  @override
+  String get testHelp => 'Write your reading of each chart (at least 20 characters).';
+
+  @override
+  String get submitTest => 'Send test';
+
+  @override
+  String get agreementTitle => 'Agreement';
+
+  @override
+  String get agreementText =>
+      'I will follow the platform\'s conduct rules: no asking for contact details, no fear, no guaranteed outcomes.';
+
+  @override
+  String get acceptAgreement => 'Accept agreement';
+
+  @override
+  String get appStatus_applied => 'Application received. Complete the test and agreement.';
+
+  @override
+  String get appStatus_test => 'Your test is being reviewed.';
+
+  @override
+  String get appStatus_interview => 'An interview is scheduled.';
+
+  @override
+  String get appStatus_approved => 'You are an approved astrologer.';
+
+  @override
+  String get appStatus_rejected => 'Not accepted. You may apply again.';
+
+  @override
+  String get appStatus_suspended => 'Your account is suspended.';
+
+  @override
+  String interviewAt(String when) {
+    return 'Interview: $when';
+  }
+
+  @override
+  String get payoutSetup => 'Payout account (KYC)';
+
+  @override
+  String get payoutHelp => 'Identity and bank details go to the payment gateway, not to us.';
+
+  @override
+  String get phoneLabel => 'Phone (10-13 digits)';
+
+  @override
+  String get emailAddress => 'Email';
+
+  @override
+  String get kyc_none => 'KYC not started';
+
+  @override
+  String get kyc_pending => 'KYC pending';
+
+  @override
+  String get kyc_verified => 'KYC verified';
+
+  @override
+  String get goOnline => 'Available for chats';
+
+  @override
+  String get incoming => 'Requests and running sessions';
+
+  @override
+  String get noIncoming => 'No requests right now.';
+
+  @override
+  String get ratesTitle => 'Your rate';
+
+  @override
+  String get rateRupees => 'Chat rate (rupees per minute)';
+
+  @override
+  String get profileTitle => 'Public profile';
+
+  @override
+  String bioIn(String language) {
+    return 'About you ($language)';
+  }
+
+  @override
+  String get photoLink => 'Photo link, https (optional)';
+
+  @override
+  String get addSlot => 'Add hours';
+
+  @override
+  String get slotFrom => 'From (HH:MM)';
+
+  @override
+  String get slotTo => 'To (HH:MM)';
+
+  @override
+  String get earningsTitle => 'Earnings';
+
+  @override
+  String get outstanding => 'Outstanding';
+
+  @override
+  String get noEarnings => 'No earnings yet.';
+
+  @override
+  String get grossAmount => 'Charged';
+
+  @override
+  String get commissionAmount => 'Commission';
+
+  @override
+  String get netAmount => 'Your share';
+
+  @override
+  String get reversedAmount => 'Reversed';
+
+  @override
+  String get payoutsTitle => 'Payouts';
+
+  @override
+  String get payoutStatus_pending => 'Pending';
+
+  @override
+  String get payoutStatus_paid => 'Paid';
+
+  @override
+  String get payoutStatus_reversed => 'Reversed';
+
+  @override
+  String get statementMonth => 'Monthly statement';
+
+  @override
+  String tdsTcs(String tds, String tcs) {
+    return 'TDS $tds · TCS $tcs';
+  }
+
+  @override
+  String get noConsults => 'No consultations yet.';
+
+  @override
+  String get disputeWindowOpen => 'Some sessions can still be disputed. Try again after that period ends.';
 }

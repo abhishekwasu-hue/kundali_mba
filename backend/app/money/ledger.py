@@ -7,7 +7,10 @@ from sqlalchemy.orm import Session
 from backend.app.money.models import CreditLot, LedgerEntry, Wallet, WalletAccount
 from backend.app.security import new_id
 
-SYSTEM = ("gateway", "play", "storekit", "revenue", "promo", "refund_clearing", "suspense")
+SYSTEM = (
+    "gateway", "play", "storekit", "revenue", "promo", "refund_clearing", "suspense",
+    "session_hold", "astro_payable", "tax_withheld", "astro_held",
+)  # fmt: skip
 REALTIME = {"realtime_session"}
 DIGITAL = {"report", "subscription", "async_consultation", "live_session"}
 
