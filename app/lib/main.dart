@@ -16,6 +16,10 @@ import 'screens/free/panchang.dart';
 import 'screens/free/tools.dart';
 import 'screens/home.dart';
 import 'screens/inbox.dart';
+import 'screens/money/invoices.dart';
+import 'screens/money/plans.dart';
+import 'screens/money/reports.dart';
+import 'screens/money/wallet.dart';
 import 'screens/pages.dart';
 import 'screens/profiles.dart';
 import 'screens/progress.dart';
@@ -96,6 +100,20 @@ GoRouter buildRouter() => GoRouter(
     GoRoute(
       path: '/profiles/:id/charts',
       pageBuilder: (c, s) => _page(c, s, ChartsScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/reports', pageBuilder: (c, s) => _page(c, s, const CatalogueScreen())),
+    GoRoute(
+      path: '/reports/order/:id',
+      pageBuilder: (c, s) => _page(c, s, OrderScreen(reportId: s.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/reports/library', pageBuilder: (c, s) => _page(c, s, const LibraryScreen())),
+    GoRoute(path: '/wallet', pageBuilder: (c, s) => _page(c, s, const WalletScreen())),
+    GoRoute(path: '/plans', pageBuilder: (c, s) => _page(c, s, const PlansScreen())),
+    GoRoute(path: '/subscription', pageBuilder: (c, s) => _page(c, s, const SubscriptionScreen())),
+    GoRoute(path: '/invoices', pageBuilder: (c, s) => _page(c, s, const InvoicesScreen())),
+    GoRoute(
+      path: '/invoices/:id',
+      pageBuilder: (c, s) => _page(c, s, InvoiceScreen(id: s.pathParameters['id']!)),
     ),
     GoRoute(path: '/settings', pageBuilder: (c, s) => _page(c, s, const SettingsScreen())),
     GoRoute(path: '/admin', pageBuilder: (c, s) => _page(c, s, const AdminScreen())),

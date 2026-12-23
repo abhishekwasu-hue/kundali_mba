@@ -50,6 +50,7 @@ class Api {
     String path, {
     Object? body,
     Map<String, String>? query,
+    String? key,
     bool auth = false,
     bool retried = false,
   }) async {
@@ -59,6 +60,7 @@ class Api {
       request.headers['content-type'] = 'application/json';
       request.body = jsonEncode(body);
     }
+    if (key != null) request.headers['idempotency-key'] = key;
     final sent = token;
     if (sent != null) request.headers['authorization'] = 'Bearer $sent';
     http.Response response;
@@ -70,7 +72,7 @@ class Api {
     if (response.statusCode == 401 && auth && !retried) {
       // the token is revoked or expired: carry on as a new guest (another request may have made one already)
       if (token == sent) await _forget(const ['token', 'signedIn']);
-      return _raw(method, path, body: body, query: query, auth: auth, retried: true);
+      return _raw(method, path, body: body, query: query, key: key, auth: auth, retried: true);
     }
     if (response.statusCode >= 400) {
       Object? detail;
@@ -93,6 +95,14 @@ class Api {
 
   Future<Map<String, dynamic>> write(String path, Object body, {Map<String, String>? query}) =>
       _send('POST', path, body: body, query: query, auth: true);
+
+  /// A purchase: [key] makes a repeated request count once.
+  Future<Map<String, dynamic>> order(String path, Object body, String key) async =>
+      _decode(await _raw('POST', path, body: body, key: key, auth: true));
+
+  /// A file that needs the sign-in, so a plain link cannot fetch it.
+  Future<Uint8List> download(String path, {Map<String, String>? query}) async =>
+      (await _raw('GET', path, query: query, auth: true)).bodyBytes;
 
   Future<void> remove(String path) => _send('DELETE', path, auth: true);
 

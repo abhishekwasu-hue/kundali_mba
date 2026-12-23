@@ -1,0 +1,199 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../api.dart';
+import '../../generated/strings.g.dart';
+import '../../names.dart';
+import '../../payments.dart';
+import '../../state.dart';
+import '../../widgets/common.dart';
+import '../account.dart';
+import '../free/entry.dart';
+
+const rechargeFlags = ['consult_chat', 'consult_voice', 'consult_video', 'appointments', 'live_sessions'];
+
+final rechargeOpenProvider = Provider<bool>((ref) => rechargeFlags.any((f) => ref.watch(flagProvider(f))));
+
+/// What the account already holds. It stays reachable with the module switched off. A guest holds nothing.
+final holdingsProvider = FutureProvider.autoDispose<Set<String>>((ref) async {
+  final api = ref.watch(apiProvider);
+  if (!api.signedIn) return {};
+  Future<bool> has(String path, bool Function(Map<String, dynamic>) found) async {
+    try {
+      return found(await api.read(path, auth: true));
+    } on ApiException {
+      return false;
+    }
+  }
+
+  bool items(Map<String, dynamic> r) => (r['items'] as List? ?? const []).isNotEmpty;
+  final held = await Future.wait([
+    has('/me/invoices', items),
+    has('/reports/orders', items),
+    has('/me/subscription', (r) => r['subscription'] != null),
+    has('/me/wallet', (r) => (r['balance_paise'] as int? ?? 0) > 0),
+  ]);
+  return {
+    for (final (i, name) in ['invoices', 'reports', 'subscription', 'wallet'].indexed)
+      if (held[i]) name,
+  };
+});
+
+/// Rupees in the reader's digits.
+String money(Object? paise, String lang) {
+  final value = paise as int? ?? 0;
+  final sign = value < 0 ? '-' : '';
+  return '$sign₹${digits((value.abs() / 100).toStringAsFixed(2), lang)}';
+}
+
+/// 'career' -> the string key 'reportCareer'; used where the server sends only an id.
+String itemKey(String kind, Object? id) {
+  final s = '$id';
+  return s.isEmpty ? kind : '$kind${s[0].toUpperCase()}${s.substring(1)}';
+}
+
+/// The entries to money screens: nothing for a module that is off, unless the account already holds something there.
+class MoneyLinks extends ConsumerWidget {
+  const MoneyLinks({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final held = ref.watch(holdingsProvider).value ?? const <String>{};
+    final reports = ref.watch(flagProvider('paid_reports'));
+    final plans = ref.watch(flagProvider('subscriptions'));
+    final recharge = ref.watch(rechargeOpenProvider);
+    final entries = [
+      if (reports) (Icons.menu_book_outlined, l.paidReports, '/reports'),
+      if (reports || held.contains('reports')) (Icons.library_books_outlined, l.myReports, '/reports/library'),
+      if (plans) (Icons.workspace_premium_outlined, l.plans, '/plans'),
+      if (held.contains('subscription')) (Icons.autorenew, l.mySubscription, '/subscription'),
+      if (recharge || held.contains('wallet')) (Icons.account_balance_wallet_outlined, l.wallet, '/wallet'),
+      if (held.contains('invoices')) (Icons.receipt_long_outlined, l.invoices, '/invoices'),
+    ];
+    if (entries.isEmpty) return const SizedBox.shrink();
+    return Panel(
+      child: Column(
+        children: [
+          for (final (icon, title, path) in entries)
+            ListTile(
+              leading: Icon(icon),
+              title: Text(title),
+              trailing: const Icon(Icons.chevron_right),
+              onTap: () => context.push(path),
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Buying needs an account. Shows the sign-in form until there is one.
+class AccountGate extends ConsumerStatefulWidget {
+  const AccountGate({super.key, required this.builder});
+
+  final WidgetBuilder builder;
+
+  @override
+  ConsumerState<AccountGate> createState() => _AccountGateState();
+}
+
+class _AccountGateState extends ConsumerState<AccountGate> {
+  @override
+  Widget build(BuildContext context) => ref.read(apiProvider).signedIn
+      ? widget.builder(context)
+      : Panel(
+          title: context.l.signInFirst,
+          child: SignInForm(onDone: () => setState(() {})),
+        );
+}
+
+/// Asks a signed-in person once to confirm being 18 or older. False when they did not.
+Future<bool> confirmAdult(BuildContext context, Api api) async {
+  if ((await api.me())['age_confirmed'] == true) return true;
+  if (!context.mounted) return false;
+  final l = context.l;
+  if (!await confirm(context, l.ageTitle, l.ageAsk, l.ageYes)) return false;
+  await api.patchMe({'age_confirmed': true});
+  return true;
+}
+
+/// The server's quote: price, tax, total and refund terms, all shown before anything is paid.
+class QuotePanel extends ConsumerWidget {
+  const QuotePanel({super.key, required this.quote, required this.child});
+
+  final Map<String, dynamic> quote;
+
+  /// The pay step.
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    Widget row(String label, String value, {bool bold = false}) => Padding(
+      padding: const EdgeInsets.symmetric(vertical: 4),
+      child: Row(
+        children: [
+          Expanded(child: Text(label, style: bold ? context.text.titleMedium : null)),
+          const SizedBox(width: 12),
+          Text(value, style: bold ? context.text.titleMedium : null),
+        ],
+      ),
+    );
+    final rate = (quote['tax_rate_bps'] as int? ?? 0) / 100;
+    final percent = digits(rate == rate.roundToDouble() ? rate.toInt() : rate, lang);
+    final discount = quote['discount_paise'] as int? ?? 0;
+    return Panel(
+      title: l.priceSummary,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          row(l.price, money(quote['price_paise'], lang)),
+          if (discount > 0) row(l.discount, money(-discount, lang)),
+          row(
+            quote['tax_inclusive'] == true ? l.taxIncluded(percent) : l.taxAdded(percent),
+            money(quote['tax_paise'], lang),
+          ),
+          const Divider(),
+          row(l.total, money(quote['total_paise'], lang), bold: true),
+          const SizedBox(height: 8),
+          Text(l.refundTerms, style: context.text.titleSmall),
+          Text(lookup(l, '${quote['refund_terms']}')),
+          const SizedBox(height: 16),
+          child,
+        ],
+      ),
+    );
+  }
+}
+
+/// The pay button for the quote's path, or the plain statement that this path cannot take money yet.
+class PayStep extends ConsumerWidget {
+  const PayStep({super.key, required this.quote, required this.onPay});
+
+  final Map<String, dynamic> quote;
+  final ValueChanged<PaymentProvider>? onPay;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    final path = '${quote['path']}';
+    final provider = ref.watch(paymentProvidersProvider)[path];
+    if (provider == null) {
+      return Row(
+        children: [
+          const Icon(Icons.info_outline),
+          const SizedBox(width: 8),
+          Expanded(child: Text(path == 'blocked' ? l.paymentPathBlocked : l.paymentsNotYet)),
+        ],
+      );
+    }
+    return FilledButton(
+      onPressed: onPay == null ? null : () => onPay!(provider),
+      child: Text(l.payAmount(money(quote['total_paise'], lang))),
+    );
+  }
+}

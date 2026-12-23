@@ -1,0 +1,358 @@
+import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:share_plus/share_plus.dart';
+
+import '../../api.dart';
+import '../../generated/strings.g.dart';
+import '../../payments.dart';
+import '../../state.dart';
+import '../../widgets/common.dart';
+import '../account.dart';
+import '../pages.dart';
+import 'common.dart';
+import 'paged.dart';
+
+/// Hands a finished PDF to the browser (download) or the phone (share sheet).
+final savePdfProvider = Provider<Future<void> Function(Uint8List, String)>(
+  (ref) => (bytes, name) async {
+    await SharePlus.instance.share(
+      ShareParams(
+        files: [XFile.fromData(bytes, mimeType: 'application/pdf')],
+        fileNameOverrides: [name],
+        downloadFallbackEnabled: true,
+      ),
+    );
+  },
+);
+
+class CatalogueScreen extends ConsumerWidget {
+  const CatalogueScreen({super.key});
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    return Shell(
+      title: l.paidReports,
+      child: PageBody(
+        maxWidth: 700,
+        children: [
+          Loader<Map<String, dynamic>>(
+            id: '',
+            load: () => ref.read(apiProvider).read('/reports/catalogue'),
+            builder: (context, reply) => Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                for (final item in (reply['items'] as List).cast<Map<String, dynamic>>())
+                  Panel(
+                    title: lookup(l, '${item['name']}'),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.stretch,
+                      children: [
+                        Text(lookup(l, '${item['about']}')),
+                        const SizedBox(height: 12),
+                        if (item['on_sale'] == true) ...[
+                          Text(
+                            '${money(item['price_paise'], lang)} · ${l.taxAtCheckout}',
+                            style: context.text.titleSmall,
+                          ),
+                          const SizedBox(height: 8),
+                          FilledButton(
+                            key: ValueKey('buy_${item['id']}'),
+                            onPressed: () => context.push('/reports/order/${item['id']}'),
+                            child: Text(l.orderReport),
+                          ),
+                        ] else
+                          Text(l.priceUnavailable),
+                      ],
+                    ),
+                  ),
+              ],
+            ),
+          ),
+          TextButton(onPressed: () => context.push('/reports/library'), child: Text(l.myReports)),
+        ],
+      ),
+    );
+  }
+}
+
+class OrderScreen extends ConsumerWidget {
+  const OrderScreen({super.key, required this.reportId});
+
+  final String reportId;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    return Shell(
+      title: lookup(l, itemKey('report', reportId)),
+      child: PageBody(
+        maxWidth: 700,
+        children: [
+          AccountGate(
+            builder: (context) => Loader<(Map<String, dynamic>, List<Map<String, dynamic>>, int)>(
+              id: reportId,
+              load: () async {
+                final api = ref.read(apiProvider);
+                final items = ((await api.read('/reports/catalogue'))['items'] as List).cast<Map<String, dynamic>>();
+                final item = items.firstWhere(
+                  (i) => i['id'] == reportId,
+                  orElse: () => throw ApiException('featureOff'),
+                );
+                final wallet = await api.read('/me/wallet', auth: true);
+                return (item, await api.profiles(), wallet['balance_paise'] as int? ?? 0);
+              },
+              builder: (context, data) => _OrderForm(item: data.$1, profiles: data.$2, balance: data.$3),
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+class _OrderForm extends ConsumerStatefulWidget {
+  const _OrderForm({required this.item, required this.profiles, required this.balance});
+
+  final Map<String, dynamic> item;
+  final List<Map<String, dynamic>> profiles;
+  final int balance;
+
+  @override
+  ConsumerState<_OrderForm> createState() => _OrderFormState();
+}
+
+class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
+  late String? _profile = widget.profiles.firstOrNull?['id'] as String?;
+  final _questions = [TextEditingController()];
+  final _coupon = TextEditingController();
+  Map<String, dynamic>? _quote;
+  int get _max => widget.item['max_questions'] as int? ?? 0;
+
+  @override
+  void dispose() {
+    for (final c in [..._questions, _coupon]) {
+      c.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  void onFailure(Object error) {
+    if (error is ApiException && error.code == 'quoteExpired') setState(() => _quote = null);
+    super.onFailure(error);
+  }
+
+  List<String> get _asked => [
+    for (final c in _questions)
+      if (_max > 0 && c.text.trim().isNotEmpty) c.text.trim(),
+  ];
+
+  /// Null when the order is complete, otherwise what is missing.
+  String? get _missing {
+    final l = context.l;
+    if (_profile == null) return l.chooseProfile;
+    if (_max > 0 && _asked.isEmpty) return l.questionNeeded;
+    if (_asked.any((q) => q.length < 3)) return l.questionShort;
+    return null;
+  }
+
+  Future<void> _price() async {
+    if (_missing case final missing?) return toast(missing);
+    final api = ref.read(apiProvider);
+    await run(() async {
+      if (!await confirmAdult(context, api)) return;
+      final quote = await api.write('/quotes', {
+        'platform': ref.read(platformProvider),
+        'product': 'report',
+        'product_id': widget.item['id'],
+        'coupon': _coupon.text.trim(),
+      });
+      if (mounted) setState(() => _quote = quote);
+    });
+  }
+
+  /// [provider] is null when the wallet pays.
+  Future<void> _order(PaymentProvider? provider) async {
+    if (_missing case final missing?) return toast(missing);
+    final quote = _quote!;
+    await run(() async {
+      final reply = await ref.read(apiProvider).order('/reports/orders', {
+        'platform': ref.read(platformProvider),
+        'report_id': widget.item['id'],
+        'profile_ids': [_profile],
+        'questions': [
+          for (final q in _asked) {'text': q},
+        ],
+        'coupon': _coupon.text.trim(),
+        'lang': ref.read(settingsProvider).lang,
+        'quote_id': quote['id'],
+        'pay_with': provider == null ? 'wallet' : 'new_payment',
+      }, '${provider == null ? 'wallet' : 'report'}-${quote['id']}');
+      await provider?.pay(reply['payment'] as Map<String, dynamic>);
+      if (mounted) context.go('/reports/library');
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    final quote = _quote;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        Panel(
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              if (widget.profiles.isEmpty) ...[
+                Text(l.noProfileForReport),
+                const SizedBox(height: 8),
+                OutlinedButton(onPressed: () => context.push('/profiles/new'), child: Text(l.profiles)),
+              ] else
+                DropdownButtonFormField<String>(
+                  initialValue: _profile,
+                  isExpanded: true,
+                  decoration: InputDecoration(labelText: l.chooseProfile),
+                  items: [
+                    for (final p in widget.profiles) DropdownMenuItem(value: '${p['id']}', child: Text('${p['name']}')),
+                  ],
+                  onChanged: (v) => setState(() => _profile = v),
+                ),
+              if (_max > 0) ...[
+                for (var i = 0; i < _questions.length; i++)
+                  Padding(
+                    padding: const EdgeInsets.only(top: 12),
+                    child: TextField(
+                      controller: _questions[i],
+                      maxLength: 300,
+                      minLines: 1,
+                      maxLines: 4,
+                      decoration: InputDecoration(labelText: l.yourQuestion),
+                    ),
+                  ),
+                if (_questions.length < _max)
+                  TextButton.icon(
+                    onPressed: () => setState(() => _questions.add(TextEditingController())),
+                    icon: const Icon(Icons.add),
+                    label: Text(l.addQuestion),
+                  ),
+              ],
+              const SizedBox(height: 12),
+              TextField(
+                controller: _coupon,
+                maxLength: 32,
+                decoration: InputDecoration(labelText: l.couponOptional),
+                onChanged: (_) {
+                  if (_quote != null) setState(() => _quote = null);
+                },
+              ),
+              const SizedBox(height: 8),
+              FilledButton(onPressed: busy || widget.profiles.isEmpty ? null : _price, child: Text(l.seePrice)),
+            ],
+          ),
+        ),
+        if (quote != null)
+          QuotePanel(
+            quote: quote,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                PayStep(quote: quote, onPay: busy ? null : _order),
+                if (widget.balance >= (quote['total_paise'] as int)) ...[
+                  const SizedBox(height: 12),
+                  OutlinedButton.icon(
+                    onPressed: busy ? null : () => _order(null),
+                    icon: const Icon(Icons.account_balance_wallet_outlined),
+                    label: Text(l.payFromWallet(money(widget.balance, lang))),
+                  ),
+                ],
+              ],
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Every report this account ordered, with the PDF of the finished ones. Open with the module off too.
+class LibraryScreen extends ConsumerStatefulWidget {
+  const LibraryScreen({super.key});
+
+  @override
+  ConsumerState<LibraryScreen> createState() => _LibraryScreenState();
+}
+
+class _LibraryScreenState extends ConsumerState<LibraryScreen> with Busy {
+  static const _status = {
+    'awaiting_payment': 'orderAwaitingPayment',
+    'queued': 'orderPreparing',
+    'ready': 'orderReady',
+    'failed': 'orderFailed',
+    'refunded': 'orderRefunded',
+  };
+  int _version = 0;
+
+  Future<void> _pdf(Map<String, dynamic> order) => run(() async {
+    final dark = ref.read(settingsProvider).theme == ThemeMode.dark;
+    final bytes = await ref
+        .read(apiProvider)
+        .download('/reports/orders/${order['id']}/pdf', query: {'theme': dark ? 'dark' : 'light'});
+    await ref.read(savePdfProvider)(bytes, 'report-${order['report_id']}.pdf');
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    return Shell(
+      title: l.myReports,
+      child: PageBody(
+        maxWidth: 700,
+        children: [
+          if (!ref.read(apiProvider).signedIn)
+            Panel(
+              title: l.signInFirst,
+              child: SignInForm(onDone: () => setState(() => _version++)),
+            )
+          else ...[
+            Align(
+              alignment: AlignmentDirectional.centerEnd,
+              child: TextButton.icon(
+                onPressed: () => setState(() => _version++),
+                icon: const Icon(Icons.refresh),
+                label: Text(l.refresh),
+              ),
+            ),
+            PagedList(
+              key: ValueKey(_version),
+              path: '/reports/orders',
+              empty: l.noReports,
+              itemBuilder: (context, o) => Panel(
+                title: lookup(l, itemKey('report', o['report_id'])),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    Text('${day(o['created_at'], lang)} · ${lookup(l, _status[o['status']] ?? 'somethingWrong')}'),
+                    if (o['status'] == 'ready') ...[
+                      const SizedBox(height: 8),
+                      FilledButton.icon(
+                        onPressed: busy ? null : () => _pdf(o),
+                        icon: const Icon(Icons.picture_as_pdf_outlined),
+                        label: Text(l.downloadPdf),
+                      ),
+                    ],
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ],
+      ),
+    );
+  }
+}
