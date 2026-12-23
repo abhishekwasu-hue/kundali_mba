@@ -1,0 +1,1765 @@
+{
+ "components": {
+  "schemas": {
+   "BirthData": {
+    "properties": {
+     "birth_date": {
+      "format": "date",
+      "title": "Birth Date",
+      "type": "string"
+     },
+     "birth_time": {
+      "default": "12:00:00",
+      "format": "time",
+      "title": "Birth Time",
+      "type": "string"
+     },
+     "latitude": {
+      "maximum": 66.5,
+      "minimum": -66.5,
+      "title": "Latitude",
+      "type": "number"
+     },
+     "longitude": {
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Longitude",
+      "type": "number"
+     },
+     "place_name": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Place Name",
+      "type": "string"
+     },
+     "time_accuracy": {
+      "default": "exact",
+      "enum": [
+       "exact",
+       "approximate_15min",
+       "unknown"
+      ],
+      "title": "Time Accuracy",
+      "type": "string"
+     },
+     "time_standard": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Time Standard"
+     },
+     "utc_offset_minutes": {
+      "anyOf": [
+       {
+        "maximum": 900.0,
+        "minimum": -840.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Utc Offset Minutes"
+     }
+    },
+    "required": [
+     "birth_date",
+     "latitude",
+     "longitude"
+    ],
+    "title": "BirthData",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "MatchingIn": {
+    "properties": {
+     "a": {
+      "$ref": "#/components/schemas/Person"
+     },
+     "b": {
+      "$ref": "#/components/schemas/Person"
+     }
+    },
+    "required": [
+     "a",
+     "b"
+    ],
+    "title": "MatchingIn",
+    "type": "object"
+   },
+   "MuhurtaIn": {
+    "properties": {
+     "from": {
+      "format": "date",
+      "title": "From",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "marriage",
+       "griha_pravesh",
+       "vehicle",
+       "business_start",
+       "naming",
+       "travel",
+       "property"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "place": {
+      "$ref": "#/components/schemas/PlaceIn"
+     },
+     "profile_ids": {
+      "default": [],
+      "items": {
+       "type": "string"
+      },
+      "maxItems": 4,
+      "title": "Profile Ids",
+      "type": "array"
+     },
+     "to": {
+      "format": "date",
+      "title": "To",
+      "type": "string"
+     }
+    },
+    "required": [
+     "kind",
+     "from",
+     "to",
+     "place"
+    ],
+    "title": "MuhurtaIn",
+    "type": "object"
+   },
+   "Person": {
+    "description": "A saved profile, or details typed for this matching.",
+    "properties": {
+     "birth": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/BirthData"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "name": {
+      "anyOf": [
+       {
+        "maxLength": 100,
+        "minLength": 1,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Name"
+     },
+     "permission_confirmed": {
+      "default": false,
+      "title": "Permission Confirmed",
+      "type": "boolean"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile Id"
+     }
+    },
+    "title": "Person",
+    "type": "object"
+   },
+   "PlaceIn": {
+    "properties": {
+     "latitude": {
+      "maximum": 66.5,
+      "minimum": -66.5,
+      "title": "Latitude",
+      "type": "number"
+     },
+     "longitude": {
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Longitude",
+      "type": "number"
+     },
+     "place_name": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Place Name",
+      "type": "string"
+     },
+     "utc_offset_minutes": {
+      "anyOf": [
+       {
+        "maximum": 900.0,
+        "minimum": -840.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Utc Offset Minutes"
+     }
+    },
+    "required": [
+     "latitude",
+     "longitude"
+    ],
+    "title": "PlaceIn",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Free astrology (M2)",
+  "version": "1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/festivals": {
+   "get": {
+    "operationId": "festivals_api_v1_festivals_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "year",
+      "required": true,
+      "schema": {
+       "maximum": 2100,
+       "minimum": 1900,
+       "title": "Year",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "tradition",
+      "required": false,
+      "schema": {
+       "default": "mr",
+       "enum": [
+        "mr",
+        "hi"
+       ],
+       "title": "Tradition",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lat",
+      "required": false,
+      "schema": {
+       "default": 18.52,
+       "maximum": 66.5,
+       "minimum": -66.5,
+       "title": "Lat",
+       "type": "number"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": false,
+      "schema": {
+       "default": 73.86,
+       "maximum": 180,
+       "minimum": -180,
+       "title": "Lon",
+       "type": "number"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Festivals",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/horoscope": {
+   "get": {
+    "operationId": "horoscope_api_v1_horoscope_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "profile",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 32,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Profile"
+      }
+     },
+     {
+      "in": "query",
+      "name": "moon_sign",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 11,
+         "minimum": 0,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Moon Sign"
+      }
+     },
+     {
+      "in": "query",
+      "name": "period",
+      "required": false,
+      "schema": {
+       "default": "day",
+       "enum": [
+        "day",
+        "week",
+        "month",
+        "year"
+       ],
+       "title": "Period",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "date",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Horoscope",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/learn": {
+   "get": {
+    "operationId": "learn_api_v1_learn_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Learn",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/learn/{slug}": {
+   "get": {
+    "operationId": "learn_article_api_v1_learn__slug__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "slug",
+      "required": true,
+      "schema": {
+       "title": "Slug",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Learn Article",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/matching": {
+   "get": {
+    "operationId": "list_matchings_api_v1_matching_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Matchings",
+    "tags": [
+     "B"
+    ]
+   },
+   "post": {
+    "operationId": "create_matching_api_v1_matching_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MatchingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Matching",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/matching/{matching_id}": {
+   "delete": {
+    "operationId": "delete_matching_api_v1_matching__matching_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "matching_id",
+      "required": true,
+      "schema": {
+       "title": "Matching Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Matching",
+    "tags": [
+     "B"
+    ]
+   },
+   "get": {
+    "operationId": "get_matching_api_v1_matching__matching_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "matching_id",
+      "required": true,
+      "schema": {
+       "title": "Matching Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Matching",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/matching/{matching_id}/pdf": {
+   "get": {
+    "operationId": "matching_pdf_api_v1_matching__matching_id__pdf_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "matching_id",
+      "required": true,
+      "schema": {
+       "title": "Matching Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 200,
+       "title": "Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Matching Pdf",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/matching/{matching_id}/pdf-key": {
+   "get": {
+    "operationId": "matching_pdf_key_api_v1_matching__matching_id__pdf_key_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "matching_id",
+      "required": true,
+      "schema": {
+       "title": "Matching Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Matching Pdf Key",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/muhurta": {
+   "get": {
+    "operationId": "list_muhurta_api_v1_muhurta_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Muhurta",
+    "tags": [
+     "B"
+    ]
+   },
+   "post": {
+    "description": "The search is saved only with storage consent; `id` is null otherwise.",
+    "operationId": "muhurta_api_v1_muhurta_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MuhurtaIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Muhurta",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/muhurta/{search_id}": {
+   "delete": {
+    "operationId": "delete_muhurta_api_v1_muhurta__search_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "search_id",
+      "required": true,
+      "schema": {
+       "title": "Search Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Muhurta",
+    "tags": [
+     "B"
+    ]
+   },
+   "get": {
+    "operationId": "get_muhurta_api_v1_muhurta__search_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "search_id",
+      "required": true,
+      "schema": {
+       "title": "Search Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Muhurta",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/panchang": {
+   "get": {
+    "operationId": "panchang_api_v1_panchang_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "date",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Date"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lat",
+      "required": false,
+      "schema": {
+       "default": 18.52,
+       "maximum": 66.5,
+       "minimum": -66.5,
+       "title": "Lat",
+       "type": "number"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": false,
+      "schema": {
+       "default": 73.86,
+       "maximum": 180,
+       "minimum": -180,
+       "title": "Lon",
+       "type": "number"
+      }
+     },
+     {
+      "in": "query",
+      "name": "tz",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tz"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Panchang",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/panchang/month": {
+   "get": {
+    "operationId": "panchang_month_api_v1_panchang_month_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "year",
+      "required": true,
+      "schema": {
+       "maximum": 2100,
+       "minimum": 1900,
+       "title": "Year",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "month",
+      "required": true,
+      "schema": {
+       "maximum": 12,
+       "minimum": 1,
+       "title": "Month",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lat",
+      "required": false,
+      "schema": {
+       "default": 18.52,
+       "maximum": 66.5,
+       "minimum": -66.5,
+       "title": "Lat",
+       "type": "number"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lon",
+      "required": false,
+      "schema": {
+       "default": 73.86,
+       "maximum": 180,
+       "minimum": -180,
+       "title": "Lon",
+       "type": "number"
+      }
+     },
+     {
+      "in": "query",
+      "name": "tz",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maxLength": 64,
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Tz"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Panchang Month",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/profiles/{profile_id}/alerts": {
+   "get": {
+    "operationId": "upcoming_alerts_api_v1_profiles__profile_id__alerts_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upcoming Alerts",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/profiles/{profile_id}/chalit": {
+   "get": {
+    "operationId": "chalit_api_v1_profiles__profile_id__chalit_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Chalit",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/profiles/{profile_id}/dasha": {
+   "get": {
+    "operationId": "dasha_api_v1_profiles__profile_id__dasha_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "system",
+      "required": false,
+      "schema": {
+       "default": "vimshottari",
+       "enum": [
+        "vimshottari",
+        "yogini",
+        "char"
+       ],
+       "title": "System",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "level",
+      "required": false,
+      "schema": {
+       "default": 2,
+       "maximum": 3,
+       "minimum": 1,
+       "title": "Level",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "at",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "format": "date",
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "At"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Dasha",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/profiles/{profile_id}/kp": {
+   "get": {
+    "description": "Positions under the KP ayanamsa. Sub-lords and Placidus cusps are not in the engine yet.",
+    "operationId": "kp_api_v1_profiles__profile_id__kp_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Kp",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/profiles/{profile_id}/vargas/{division}": {
+   "get": {
+    "operationId": "varga_api_v1_profiles__profile_id__vargas__division__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "division",
+      "required": true,
+      "schema": {
+       "title": "Division",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Varga",
+    "tags": [
+     "B"
+    ]
+   }
+  },
+  "/api/v1/profiles/{profile_id}/varshaphal": {
+   "get": {
+    "operationId": "annual_api_v1_profiles__profile_id__varshaphal_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "profile_id",
+      "required": true,
+      "schema": {
+       "title": "Profile Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "year",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 2148,
+         "minimum": 1850,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Year"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Annual",
+    "tags": [
+     "B"
+    ]
+   }
+  }
+ }
+}

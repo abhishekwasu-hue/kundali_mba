@@ -10,7 +10,18 @@ from sqlalchemy import delete, func, select
 
 from backend.app import idtoken, notices, otp, privacy
 from backend.app.config import get_settings
-from backend.app.db import Consent, Device, Export, Profile, ProfileHistory, now
+from backend.app.db import (
+    AlertState,
+    Consent,
+    Device,
+    Export,
+    HoroscopeCache,
+    Matching,
+    Profile,
+    ProfileHistory,
+    SentenceSeen,
+    now,
+)
 from backend.app.deps import DB, Me, Recent, roles_of, throttle, write_limit
 from backend.app.flags import feature
 from backend.app.notify import notify
@@ -224,6 +235,9 @@ def update_profile(profile_id: str, db: DB, me: Me, body: ProfileIn):
 def delete_profile(profile_id: str, db: DB, me: Me):
     row = _owned(db, profile_id, me)
     db.execute(delete(ProfileHistory).where(ProfileHistory.profile_id == row.id))
+    for model in (HoroscopeCache, SentenceSeen, AlertState):  # what was made from this person's details
+        db.execute(delete(model).where(model.profile_id == row.id))
+    db.execute(delete(Matching).where((Matching.a_profile_id == row.id) | (Matching.b_profile_id == row.id)))
     if me.horoscope_profile_id == row.id:
         me.horoscope_profile_id = None
     db.delete(row)

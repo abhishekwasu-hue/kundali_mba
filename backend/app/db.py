@@ -1,8 +1,8 @@
 """Database tables (SQLAlchemy 2). PostgreSQL in production; SQLite is accepted for unit tests."""
 
-from datetime import UTC, datetime
+from datetime import UTC, date, datetime
 
-from sqlalchemy import Boolean, DateTime, Float, ForeignKey, Index, Integer, String, Text, create_engine
+from sqlalchemy import Boolean, Date, DateTime, Float, ForeignKey, Index, Integer, String, Text, create_engine
 from sqlalchemy.orm import DeclarativeBase, Mapped, Session, mapped_column, sessionmaker
 
 from backend.app.config import get_settings
@@ -136,6 +136,55 @@ class NotificationSettings(Base):
     quiet_from: Mapped[str | None] = mapped_column(String(5), info=PERSONAL)
     quiet_to: Mapped[str | None] = mapped_column(String(5), info=PERSONAL)
     utc_offset_minutes: Mapped[int] = mapped_column(Integer, default=330, info=PERSONAL)
+
+
+class HoroscopeCache(Base):
+    """A composed horoscope. Rows of a moon sign have no owner; rows of a profile are personal."""
+
+    __tablename__ = "horoscope_cache"
+    key: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str | None] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    profile_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    data_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    expires_at: Mapped[datetime] = mapped_column(DateTime, index=True)
+
+
+class SentenceSeen(Base):
+    """Sentences already shown for a profile, so that none comes back soon."""
+
+    __tablename__ = "horoscope_sentences_seen"
+    profile_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    sentence_hash: Mapped[str] = mapped_column(String(64), primary_key=True, info=PERSONAL)
+    seen_on: Mapped[date] = mapped_column(Date, primary_key=True, info=PERSONAL)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+
+
+class Matching(Base):
+    __tablename__ = "matchings"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    a_profile_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    b_profile_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    data_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+
+
+class MuhurtaSearch(Base):
+    __tablename__ = "muhurta_searches"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    data_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+
+
+class AlertState(Base):
+    """When a profile's transit alerts were last looked at, and which events were already sent."""
+
+    __tablename__ = "alert_states"
+    profile_id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    checked_on: Mapped[date] = mapped_column(Date, index=True)
+    sent_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)
 
 
 class FeatureFlag(Base):

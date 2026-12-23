@@ -4,7 +4,7 @@ import logging
 import threading
 import time
 
-from backend.app import db, privacy, service
+from backend.app import alerts, db, privacy, service
 
 log = logging.getLogger(__name__)
 
@@ -18,7 +18,7 @@ def run_forever(stop: threading.Event, idle_seconds: float = 2.0) -> None:
                     last_purge = time.monotonic()  # first, so that a failing purge does not run in a loop
                     service.purge_expired(session)
                     privacy.purge(session)
-                if service.run_one_job(session) or privacy.run_one_export(session):
+                if service.run_one_job(session) or privacy.run_one_export(session) or alerts.run_one(session):
                     continue
         except Exception:
             log.exception("worker loop error")

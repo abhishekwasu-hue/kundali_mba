@@ -1,0 +1,494 @@
+"""Module B, free astrology without a profile: horoscope, panchang, festivals, matching, muhurta and learn."""
+
+import json
+import re
+from datetime import date, datetime, time, timedelta
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal
+from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
+
+from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
+from markupsafe import escape
+from pydantic import BaseModel, Field, model_validator
+from sqlalchemy import select
+from sqlalchemy.exc import IntegrityError
+
+from backend.app import free_narrator, notices, pdf
+from backend.app.config import get_settings
+from backend.app.db import HoroscopeCache, Matching, MuhurtaSearch, Profile, SentenceSeen, now
+from backend.app.deps import DB, Me, current_user, throttle, token_user, write_limit
+from backend.app.flags import feature
+from backend.app.schemas import BirthData
+from backend.app.security import check_download_key, decrypt, encrypt, keyed_hash, limiter, make_download_key, new_id
+from backend.app.service import birth_input
+from backend.narrator.schema import Lang
+from engine import compute_chart
+from engine.daily import day_panchang
+from engine.ephemeris import EphemerisRangeError
+from engine.festivals import festival_calendar
+from engine.manglik import ManglikMatch, manglik, manglik_match
+from engine.matching import Ashtakoota, match_charts
+from engine.models import EngineSettings
+from engine.muhurta import Kind, MoonPosition, find_muhurta
+from engine.positions import body_positions, point
+from engine.timezones import TimeZoneError
+
+router = APIRouter(prefix="/api/v1", tags=["B"])
+CONTENT = Path(__file__).resolve().parents[2] / "content" / "learn"
+MAX_SAVED = 50  # matchings and muhurta searches kept per account; the oldest go first
+HOROSCOPE_DAYS = 400  # how far from today a horoscope may be asked for
+SLUG = re.compile(r"[a-z0-9][a-z0-9-]{0,79}")
+
+Period = Literal["day", "week", "month", "year"]
+
+
+def engine_call(function, *args, **kwargs):
+    try:
+        return function(*args, **kwargs)
+    except EphemerisRangeError as error:
+        raise HTTPException(422, error.code) from error
+    except TimeZoneError as error:
+        raise HTTPException(422, "badTime") from error
+
+
+def public_data(value):
+    """Engine results as JSON data, without the `basis` notes, which are not for users."""
+    if isinstance(value, BaseModel):
+        value = value.model_dump(mode="json")
+    if isinstance(value, dict):
+        return {k: public_data(v) for k, v in value.items() if k not in ("basis", "month_basis")}
+    if isinstance(value, list):
+        return [public_data(v) for v in value]
+    return value
+
+
+def heavy(key: str) -> None:
+    if not limiter.allow(f"compute:{key}", get_settings().compute_limit_per_hour):
+        raise HTTPException(429, "rateLimited")
+
+
+def owned(db: DB, model, item_id: str, me):
+    row = db.get(model, item_id)
+    if row is None or row.user_id != me.id:
+        raise HTTPException(404, "not found")
+    return row
+
+
+def chart_of(birth: dict):
+    return engine_call(lambda: compute_chart(birth_input(BirthData(**birth))))
+
+
+Latitude = Query(18.52, ge=-66.5, le=66.5)
+Longitude = Query(73.86, ge=-180, le=180)
+Zone = Query(None, max_length=64)
+Day = Query(None, alias="date")
+
+
+# -- horoscope ---------------------------------------------------------------------------------------------
+
+
+def period_start(period: str, day: date) -> date:
+    if period == "week":
+        return day - timedelta(days=day.weekday())
+    if period == "month":
+        return day.replace(day=1)
+    if period == "year":
+        return day.replace(month=1, day=1)
+    return day
+
+
+def period_end(period: str, start: date) -> date:
+    if period == "week":
+        return start + timedelta(days=6)
+    if period == "month":
+        return (start + timedelta(days=31)).replace(day=1) - timedelta(days=1)
+    if period == "year":
+        return start.replace(month=12, day=31)
+    return start
+
+
+def today_ist() -> date:
+    return (now() + timedelta(minutes=330)).date()
+
+
+@lru_cache(maxsize=512)
+def _sky(day: date) -> list[tuple[str, float, bool]]:
+    """Longitudes at noon IST of a day."""
+    jd = day.toordinal() + 1721424.5 + 6.5 / 24
+    positions = body_positions(jd, EngineSettings())
+    return [(name, p.longitude, p.speed < 0) for name, p in positions.items()]
+
+
+def horoscope_facts(period: str, start: date, moon_sign: int, chart=None) -> dict:
+    """The transits are those of the middle of the period (the day itself for `day`)."""
+    reference = start + (period_end(period, start) - start) // 2
+    lagna = None if chart is None or chart.time_dependent else chart.lagna.sign
+    transits = []
+    for name, longitude, retrograde in engine_call(_sky, reference):
+        sign = point(longitude)["sign"]
+        transits.append({
+            "id": name, "sign": sign, "degree": round(longitude % 30, 2), "retrograde": retrograde,
+            "house_from_moon": (sign - moon_sign) % 12 + 1,
+            "house_from_lagna": None if lagna is None else (sign - lagna) % 12 + 1,
+        })  # fmt: skip
+    bindus = {} if chart is None or chart.time_dependent else {
+        t["id"]: chart.bav[t["id"]][t["sign"]] for t in transits if t["id"] in chart.bav
+    }
+    running = [] if chart is None or chart.time_dependent else [d.lord for d in chart.running_dasha(reference)]
+    return {
+        "period": period, "date": start, "moon_sign": moon_sign, "lagna_sign": lagna, "transits": transits,
+        "bav": bindus, "dasha": running[:2] or None, "pratyantar": running[2] if len(running) > 2 else None,
+    }  # fmt: skip
+
+
+@router.get("/horoscope", dependencies=[feature("horoscope")])
+def horoscope(
+    request: Request,
+    db: DB,
+    profile: str | None = Query(None, max_length=32),
+    moon_sign: int | None = Query(None, ge=0, le=11),
+    period: Period = "day",
+    day: date | None = Day,
+    lang: Lang = "en",
+    authorization: str = Header(""),
+):
+    throttle(request, "horoscope", 600)
+    day = day or today_ist()
+    if abs((day - today_ist()).days) > HOROSCOPE_DAYS:
+        raise HTTPException(422, "dateRange")
+    start = period_start(period, day)
+    me = row = birth = None
+    if profile:
+        found = token_user(db, authorization)
+        if found is None:
+            raise HTTPException(401, "not signed in")
+        me = found[0]
+        row = owned(db, Profile, profile, me)
+        birth = decrypt(row.data_enc)["birth"]
+    elif moon_sign is None:
+        raise HTTPException(422, "profileNeeded")
+    identity = f"{row.id}|{json.dumps(birth, sort_keys=True)}" if row else f"moon{moon_sign}"
+    key = keyed_hash(f"horoscope|{identity}|{period}|{start}|{lang}")
+    cached = db.get(HoroscopeCache, key)
+    if cached and cached.expires_at > now():
+        return decrypt(cached.data_enc)
+
+    chart = chart_of(birth) if birth else None
+    sign = chart.moon_sign if chart else moon_sign
+    seen: set[str] = set()
+    if row:
+        span = timedelta(days=get_settings().horoscope_no_repeat_days)  # both ways: dates come in any order
+        query = select(SentenceSeen.sentence_hash).where(
+            SentenceSeen.profile_id == row.id, SentenceSeen.seen_on > start - span, SentenceSeen.seen_on < start + span
+        )
+        seen = set(db.scalars(query))
+    document, used = free_narrator.compose_horoscope(horoscope_facts(period, start, sign, chart), lang, seen)
+    reply = {"period": period, "date": start.isoformat(), "end": period_end(period, start).isoformat(),
+             "moon_sign": sign, "text": document}  # fmt: skip
+    if me and not notices.active(db, me, "storage"):
+        return reply  # nothing new is kept after the consent is withdrawn
+    if cached:
+        db.delete(cached)
+        db.flush()
+    db.add(HoroscopeCache(key=key, user_id=me.id if me else None, profile_id=row.id if row else None,
+                          data_enc=encrypt(reply), expires_at=now() + timedelta(days=35)))  # fmt: skip
+    if row:
+        for digest in set(used):
+            db.merge(SentenceSeen(profile_id=row.id, user_id=me.id, sentence_hash=digest, seen_on=start))
+    try:
+        db.commit()
+    except IntegrityError:  # the same horoscope was asked for twice at once
+        db.rollback()
+    return reply
+
+
+# -- panchang ----------------------------------------------------------------------------------------------
+
+
+def _offset(tz: str | None, day: date) -> float | None:
+    if not tz:
+        return None
+    try:
+        zone = ZoneInfo(tz)
+    except (ZoneInfoNotFoundError, ValueError) as error:
+        raise HTTPException(422, "badTime") from error
+    return datetime.combine(day, time(12), zone).utcoffset().total_seconds() / 60
+
+
+@lru_cache(maxsize=2048)
+def _day(day: date, lat: float, lon: float, offset: float | None) -> dict:
+    return public_data(day_panchang(day, lat, lon, offset))
+
+
+def panchang_of(day: date, lat: float, lon: float, tz: str | None) -> dict:
+    # about 1 km: near enough for sunrise, and it lets people of one town share the cache
+    try:
+        return engine_call(_day, day, round(lat, 2), round(lon, 2), _offset(tz, day))
+    except ValueError as error:
+        raise HTTPException(422, "noSunrise") from error
+
+
+@router.get("/panchang", dependencies=[feature("panchang")])
+def panchang(
+    request: Request, day: date | None = Day, lat: float = Latitude, lon: float = Longitude,
+    tz: str | None = Zone, lang: Lang = "en",
+):  # fmt: skip
+    throttle(request, "panchang", 600)
+    found = panchang_of(day or today_ist(), lat, lon, tz)
+    return {"panchang": found, "labels": free_narrator.panchang_labels(lang)}
+
+
+@router.get("/panchang/month", dependencies=[feature("panchang")])
+def panchang_month(
+    request: Request, year: int = Query(ge=1900, le=2100), month: int = Query(ge=1, le=12), lat: float = Latitude,
+    lon: float = Longitude, tz: str | None = Zone, lang: Lang = "en",
+):  # fmt: skip
+    throttle(request, "panchang-month", 120)
+    day, days = date(year, month, 1), []
+    while day.month == month:
+        full = panchang_of(day, lat, lon, tz)
+        days.append({k: full[k] for k in ("date", "vara", "sunrise", "sunset", "moon_sign", "tithi", "nakshatra")})
+        day += timedelta(days=1)
+    return {"year": year, "month": month, "days": days, "labels": free_narrator.panchang_labels(lang)}
+
+
+# -- festivals ---------------------------------------------------------------------------------------------
+
+
+@lru_cache(maxsize=64)
+def _calendar(year: int, lat: float, lon: float, tradition: str):
+    return festival_calendar(year, lat, lon, tradition)
+
+
+@router.get("/festivals", dependencies=[feature("calendar")])
+def festivals(
+    request: Request, year: int = Query(ge=1900, le=2100), tradition: Literal["mr", "hi"] = "mr",
+    lat: float = Latitude, lon: float = Longitude, lang: Lang = "en",
+):  # fmt: skip
+    throttle(request, "festivals", 120)
+    try:
+        calendar = engine_call(_calendar, year, round(lat, 1), round(lon, 1), tradition)
+    except ValueError as error:
+        raise HTTPException(422, "noSunrise") from error
+    return {"calendar": public_data(calendar), "text": free_narrator.text("festivals", lang, calendar)}
+
+
+# -- matching ----------------------------------------------------------------------------------------------
+
+
+class Person(BaseModel):
+    """A saved profile, or details typed for this matching."""
+
+    profile_id: str | None = Field(None, max_length=32)
+    name: str | None = Field(None, min_length=1, max_length=100)
+    birth: BirthData | None = None
+    permission_confirmed: bool = False
+
+    @model_validator(mode="after")
+    def one_source(self):
+        if bool(self.profile_id) == bool(self.name and self.birth):
+            raise ValueError("give either profile_id or name and birth")
+        return self
+
+
+class MatchingIn(BaseModel):
+    a: Person  # the groom's side of the classical tables
+    b: Person
+
+
+def _person(db: DB, me, person: Person) -> tuple[str, dict]:
+    if person.profile_id:
+        data = decrypt(owned(db, Profile, person.profile_id, me).data_enc)
+        return data["name"], data["birth"]
+    if not person.permission_confirmed:
+        raise HTTPException(422, "needPermission")
+    return person.name, person.birth.model_dump(mode="json")
+
+
+def _keep(db: DB, me, model, row) -> None:
+    db.add(row)
+    db.flush()
+    query = select(model).where(model.user_id == me.id).order_by(model.created_at.desc()).offset(MAX_SAVED)
+    for old in db.scalars(query):
+        db.delete(old)
+    db.commit()
+
+
+def _matching(row: Matching, lang: str) -> dict:
+    data = decrypt(row.data_enc)
+    koota = Ashtakoota.model_validate(data["ashtakoota"])
+    dosha = ManglikMatch.model_validate(data["manglik"])
+    return {
+        "id": row.id, "created_at": row.created_at.isoformat() + "Z", "a": data["a"], "b": data["b"],
+        "time_unknown": data["time_unknown"], "ashtakoota": public_data(koota), "manglik": public_data(dosha),
+        "text": free_narrator.text("matching", lang, koota, dosha),
+    }  # fmt: skip
+
+
+@router.post("/matching", status_code=201, dependencies=[feature("matching"), write_limit])
+def create_matching(db: DB, me: Me, body: MatchingIn, lang: Lang = "en"):
+    if not notices.active(db, me, "storage"):
+        raise HTTPException(422, "needConsent")
+    heavy(me.id)
+    (name_a, birth_a), (name_b, birth_b) = _person(db, me, body.a), _person(db, me, body.b)
+    groom, bride = chart_of(birth_a), chart_of(birth_b)
+    data = {
+        "a": {"name": name_a, "birth": birth_a, "profile_id": body.a.profile_id},
+        "b": {"name": name_b, "birth": birth_b, "profile_id": body.b.profile_id},
+        "time_unknown": [chart.time_dependent for chart in (groom, bride)],
+        "ashtakoota": match_charts(groom, bride).model_dump(mode="json"),
+        "manglik": manglik_match(manglik(groom), manglik(bride)).model_dump(mode="json"),
+    }
+    row = Matching(id=new_id(), user_id=me.id, a_profile_id=body.a.profile_id, b_profile_id=body.b.profile_id,
+                   data_enc=encrypt(data), created_at=now())  # fmt: skip
+    reply = _matching(row, lang)  # before saving, so that a text failure leaves nothing behind
+    _keep(db, me, Matching, row)
+    return reply
+
+
+@router.get("/matching", dependencies=[feature("matching")])
+def list_matchings(db: DB, me: Me):
+    rows = db.scalars(select(Matching).where(Matching.user_id == me.id).order_by(Matching.created_at.desc()))
+    items = []
+    for row in rows:
+        data = decrypt(row.data_enc)
+        items.append({"id": row.id, "created_at": row.created_at.isoformat() + "Z", "a": data["a"]["name"],
+                      "b": data["b"]["name"], "total": data["ashtakoota"]["total"]})  # fmt: skip
+    return {"items": items, "next_cursor": None}
+
+
+@router.get("/matching/{matching_id}", dependencies=[feature("matching")])
+def get_matching(matching_id: str, db: DB, me: Me, lang: Lang = "en"):
+    return _matching(owned(db, Matching, matching_id, me), lang)
+
+
+@router.delete("/matching/{matching_id}", status_code=204, dependencies=[write_limit])
+def delete_matching(matching_id: str, db: DB, me: Me):
+    db.delete(owned(db, Matching, matching_id, me))
+    db.commit()
+
+
+@router.get("/matching/{matching_id}/pdf-key", dependencies=[feature("matching")])
+def matching_pdf_key(matching_id: str, db: DB, me: Me):
+    owned(db, Matching, matching_id, me)
+    return {"key": make_download_key(matching_id)}
+
+
+def matching_html(data: dict, lang: str) -> str:
+    """Every word comes from the narrator document; the names are the user's."""
+    document = data["text"]
+    parts = [
+        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><style>{pdf._font_css()}'
+        "@page{size:A4;margin:16mm}body{font-family:'Inter','Mukta',sans-serif;font-size:11pt;line-height:1.5}"
+        "h1{font-size:18pt}h2{font-size:13pt;margin-top:14pt}</style></head><body>"
+        f"<h1>{escape(document['title'])}</h1><p>{escape(data['a']['name'])} &amp; {escape(data['b']['name'])}</p>"
+    ]
+    for section in document["sections"]:
+        items = "".join(f"<li>{escape(item)}</li>" for item in section["items"])
+        parts.append(f"<h2>{escape(section['heading'])}</h2><ul>{items}</ul>")
+    return "".join(parts) + "</body></html>"
+
+
+@router.get("/matching/{matching_id}/pdf", dependencies=[feature("matching")])
+def matching_pdf(
+    request: Request, matching_id: str, db: DB, lang: Lang = "en", key: str = Query("", max_length=200),
+    authorization: str = Header(""),
+):  # fmt: skip
+    throttle(request, "matching-pdf", 60)
+    if key:
+        row = db.get(Matching, matching_id) if check_download_key(key, matching_id) else None
+        if row is None:
+            raise HTTPException(401, "not signed in")
+    else:
+        row = owned(db, Matching, matching_id, current_user(db, authorization))
+    content = pdf.html_to_pdf(matching_html(_matching(row, lang), lang))
+    return Response(content, media_type="application/pdf",
+                    headers={"Content-Disposition": f'attachment; filename="Matching_{lang}.pdf"'})  # fmt: skip
+
+
+# -- muhurta -----------------------------------------------------------------------------------------------
+
+
+class PlaceIn(BaseModel):
+    latitude: float = Field(ge=-66.5, le=66.5)
+    longitude: float = Field(ge=-180, le=180)
+    place_name: str = Field("", max_length=200)
+    utc_offset_minutes: float | None = Field(None, ge=-840, le=900)
+
+
+class MuhurtaIn(BaseModel):
+    kind: Kind
+    start: date = Field(alias="from")
+    end: date = Field(alias="to")
+    place: PlaceIn
+    profile_ids: list[str] = Field([], max_length=4)
+
+
+@router.post("/muhurta", dependencies=[feature("muhurta"), write_limit])
+def muhurta(db: DB, me: Me, body: MuhurtaIn, lang: Lang = "en"):
+    """The search is saved only with storage consent; `id` is null otherwise."""
+    if not (date(1900, 1, 1) <= body.start <= body.end <= date(2100, 12, 31)) or (body.end - body.start).days >= 366:
+        raise HTTPException(422, "dateRange")
+    heavy(me.id)
+    moons = []
+    for profile_id in body.profile_ids:
+        chart = chart_of(decrypt(owned(db, Profile, profile_id, me).data_enc)["birth"])
+        moons.append(MoonPosition.from_longitude(chart.planets["moon"].longitude))
+    try:
+        result = engine_call(find_muhurta, body.kind, body.start, body.end, body.place.latitude,
+                             body.place.longitude, moons, body.place.utc_offset_minutes)  # fmt: skip
+    except ValueError as error:
+        raise HTTPException(422, "noSunrise") from error
+    reply = {"id": None, "result": public_data(result), "text": free_narrator.text("muhurta", lang, result)}
+    if notices.active(db, me, "storage"):
+        row = MuhurtaSearch(id=new_id(), user_id=me.id, created_at=now(), data_enc=encrypt({
+            "request": body.model_dump(mode="json", by_alias=True), "result": reply["result"]}))  # fmt: skip
+        reply["id"] = row.id
+        _keep(db, me, MuhurtaSearch, row)
+    return reply
+
+
+@router.get("/muhurta", dependencies=[feature("muhurta")])
+def list_muhurta(db: DB, me: Me):
+    rows = db.scalars(select(MuhurtaSearch).where(MuhurtaSearch.user_id == me.id)
+                      .order_by(MuhurtaSearch.created_at.desc()))  # fmt: skip
+    items = [{"id": r.id, "created_at": r.created_at.isoformat() + "Z", **decrypt(r.data_enc)["request"]}
+             for r in rows]  # fmt: skip
+    return {"items": items, "next_cursor": None}
+
+
+@router.get("/muhurta/{search_id}", dependencies=[feature("muhurta")])
+def get_muhurta(search_id: str, db: DB, me: Me):
+    row = owned(db, MuhurtaSearch, search_id, me)
+    return {"id": row.id, **decrypt(row.data_enc)}
+
+
+@router.delete("/muhurta/{search_id}", status_code=204, dependencies=[write_limit])
+def delete_muhurta(search_id: str, db: DB, me: Me):
+    db.delete(owned(db, MuhurtaSearch, search_id, me))
+    db.commit()
+
+
+# -- learn -------------------------------------------------------------------------------------------------
+
+
+def _article(path: Path) -> dict:
+    body = path.read_text(encoding="utf-8")
+    title = next((line[2:].strip() for line in body.splitlines() if line.startswith("# ")), path.stem)
+    return {"slug": path.stem, "title": title, "body": body}
+
+
+@router.get("/learn", dependencies=[feature("learn")])
+def learn(lang: Lang = "en"):
+    folder = CONTENT / lang
+    items = [{k: a[k] for k in ("slug", "title")} for a in map(_article, sorted(folder.glob("*.md")))]
+    return {"items": items, "next_cursor": None}
+
+
+@router.get("/learn/{slug}", dependencies=[feature("learn")])
+def learn_article(slug: str, lang: Lang = "en"):
+    path = CONTENT / lang / f"{slug}.md"
+    if not SLUG.fullmatch(slug) or not path.is_file():
+        raise HTTPException(404, "not found")
+    return _article(path)
