@@ -181,7 +181,8 @@ def create_payouts(db: Session, at: datetime) -> list[Payout]:
 
 def settle_final(db: Session, astrologer: Astrologer, action: str, at: datetime) -> Payout:
     """Finance closes the account of a leaving astrologer (`astrologer` is locked): a payout of everything owed,
-    whatever the minimum, window or status ("pay"), or the same amount moved aside on the books ("hold")."""
+    whatever the minimum or status ("pay", once no dispute can be opened any more), or the same amount moved aside
+    on the books ("hold")."""
     open_now = select(ConsultSession.state).where(ConsultSession.astrologer_id == astrologer.id,
                                                   ConsultSession.state.in_((*OPEN_STATES, "disputed")))  # fmt: skip
     if state := db.scalar(open_now.limit(1)):
@@ -191,6 +192,8 @@ def settle_final(db: Session, astrologer: Astrologer, action: str, at: datetime)
         raise HTTPException(409, "nothingToSettle")
     if action == "pay" and astrologer.kyc_status != "verified":
         raise HTTPException(409, "payoutNotReady")
+    if action == "pay" and any(outstanding(e) > 0 and e.available_at > at for e in rows):
+        raise HTTPException(409, "disputeWindowOpen")
     payout = _make_payout(db, astrologer, rows, "pending" if action == "pay" else "held", at, final=True)
     if action == "hold":
         payout.ledger_txn_id = _post(db, [("astro_payable", -payout.amount_paise),
@@ -256,7 +259,13 @@ def release_payout(db: Session, payout_id: str) -> Payout:
     except NotConfigured as error:
         raise HTTPException(503, "paymentsUnavailable") from error
     retry = payout.status == "processing"
-    if not retry:
+    if retry:  # the first attempt may still be on its way, and the gateway may not list its transfer yet
+        began = db.scalar(select(func.max(PaymentEvent.at)).where(
+            PaymentEvent.payment_id == payout.id, PaymentEvent.to_status == "processing"))  # fmt: skip
+        if began and now() - began < timedelta(seconds=consult(db)["payout_retry_seconds"]):
+            db.commit()
+            return payout
+    else:
         _set_status(db, payout, "processing")
     net = payout.amount_paise - payout.tds_paise - payout.tcs_paise
     account, since = astrologer.linked_account_id, payout.created_at

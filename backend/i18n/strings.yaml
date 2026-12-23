@@ -574,3 +574,4 @@ interviewScheduled: ["तुमच्या मुलाखतीची वे�
 summaryTemplateGuidance: ["आज आपण हे विषय पाहिले. तुमच्यासाठी पुढील कृती: …", "आज हमने इन विषयों पर बात की। आपके लिए अगले कदम: …", "Today we looked at these topics. Your next steps: …"]
 summaryTemplateFollowUp: ["पुढच्या भेटीपर्यंत हे करून पाहा आणि काय बदलले ते नोंदवा: …", "अगली मुलाकात तक यह करके देखें और क्या बदला, लिखें: …", "Before we meet again, try this and note what changes: …"]
 nothingToSettle: ["द्यायची कोणतीही रक्कम बाकी नाही.", "देने के लिए कोई राशि बाकी नहीं है।", "There is nothing left to settle."]
+disputeWindowOpen: ["काही सत्रांची तक्रार नोंदवण्याची मुदत अजून संपलेली नाही.", "कुछ सत्रों पर शिकायत दर्ज करने की अवधि अभी पूरी नहीं हुई है।", "Some sessions can still be disputed. Try again after that period ends."]

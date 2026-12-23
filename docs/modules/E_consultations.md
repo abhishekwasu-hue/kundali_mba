@@ -75,3 +75,7 @@ After the independent review:
 - A real gateway sends no payout until `RAZORPAY_PAYOUTS_LIVE=true`, after test-mode verification of transfers, the
   transfer lookup by `notes.payout`, idempotency headers and reversal.
 - A block or suspension withdraws chart consent. Photo links only from `PHOTO_HOSTS`.
+- Second re-check: a close after a silence counts as that silence (`presence_seconds` 25). When one side ends and the
+  other was quiet over `end_silence_seconds`, billing stops at its last sign. Final settlement `pay` waits for the
+  dispute window (`disputeWindowOpen`). A processing payout is not retried for `payout_retry_seconds`. Open flag text
+  is cleared at twice `retention_days`.

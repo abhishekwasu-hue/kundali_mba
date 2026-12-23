@@ -187,7 +187,8 @@ def decline(session_id: str, db: DB, me: Me):
 @router.post("/sessions/{session_id}/end")
 def end(session_id: str, db: DB, me: Me):
     s, side = _transition(db, me, session_id, None)
-    billing.end(db, s, "cancelled" if s.state == "requested" else f"{side}Ended", billing.clock())
+    reason = "cancelled" if s.state == "requested" else f"{side}Ended"
+    billing.end(db, s, reason, billing.clock(), by=side)
     done(db)
     return view(db, s, side)
 
@@ -376,7 +377,8 @@ def block(db: DB, me: Me, body: BlockIn):
         or_((ConsultSession.user_id == me.id) & (Astrologer.user_id == other),
             (ConsultSession.user_id == other) & (Astrologer.user_id == me.id)))  # fmt: skip
     for session_id in db.scalars(pairs).all():
-        billing.end(db, billing.locked(db, session_id), "blocked", billing.clock())
+        s = billing.locked(db, session_id)
+        billing.end(db, s, "blocked", billing.clock(), by="user" if s.user_id == me.id else "astrologer")
     done(db)
     return {"ok": True}
 

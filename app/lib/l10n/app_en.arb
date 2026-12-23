@@ -756,5 +756,6 @@
  "interviewScheduled": "Your interview has been scheduled.",
  "summaryTemplateGuidance": "Today we looked at these topics. Your next steps: …",
  "summaryTemplateFollowUp": "Before we meet again, try this and note what changes: …",
- "nothingToSettle": "There is nothing left to settle."
+ "nothingToSettle": "There is nothing left to settle.",
+ "disputeWindowOpen": "Some sessions can still be disputed. Try again after that period ends."
 }

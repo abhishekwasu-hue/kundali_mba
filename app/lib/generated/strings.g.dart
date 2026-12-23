@@ -552,5 +552,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'summaryTemplateGuidance' => l.summaryTemplateGuidance,
       'summaryTemplateFollowUp' => l.summaryTemplateFollowUp,
       'nothingToSettle' => l.nothingToSettle,
+      'disputeWindowOpen' => l.disputeWindowOpen,
       _ => l.somethingWrong,
     };

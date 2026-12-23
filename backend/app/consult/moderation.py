@@ -22,17 +22,23 @@ PATTERNS = {"phone": _PHONE, "email": _EMAIL, "payment": _HANDLE, "link": _LINK}
 PROFILE_REFUSED = {"phone", "email", "payment", "link", "guarantee", "medical", "contact"}
 
 
+def plain_text(text: str) -> str:
+    """Compatibility forms folded and invisible format characters (category Cf) removed, so neither hides a match."""
+    folded = unicodedata.normalize("NFKC", text)
+    return unicodedata.normalize("NFKC", "".join(ch for ch in folded if unicodedata.category(ch) != "Cf"))
+
+
 @cache
 def phrases() -> dict[str, tuple[str, ...]]:
     found: dict[str, list[str]] = {}
     for lang in ("mr", "hi", "en"):
         for category, values in yaml.safe_load((FOLDER / f"{lang}.yaml").read_text(encoding="utf-8")).items():
-            found.setdefault(category, []).extend(unicodedata.normalize("NFC", str(v)) for v in values)
+            found.setdefault(category, []).extend(plain_text(str(v)) for v in values)
     return {k: tuple(v) for k, v in found.items()}
 
 
 def flags(text: str) -> list[str]:
-    plain = unicodedata.normalize("NFC", text).replace("\u200c", "").replace("\u200d", "")
+    plain = plain_text(text)
     digits = plain.translate(_DIGITS)
     found = {name for name, pattern in PATTERNS.items() if pattern.search(digits)}
     found |= {name for name, listed in phrases().items() if any(contains(plain, p) for p in listed)}
