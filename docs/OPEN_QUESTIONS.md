@@ -60,6 +60,22 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B33 | Owner inputs (Phase 2 section 13) | Gateway test mode, "to be filled" placeholders, money flags off. | Not yet provided. M3 onward. || B34 | OpenAPI files | Each module's endpoint list is in `docs/modules/`; its OpenAPI file (`docs/modules/openapi/<module>.json`, generated from the Pydantic schemas) is written before that module's code. | Keeps one source of truth. M1 onward. |
 | B35 | Wallet balance on account deletion | Must be refunded or explicitly forfeited first. | Refund policy is the owner's. M3. |
 | B36 | Play and StoreKit server details | Confirm against current platform documentation before M3. | Not verified yet. M3. |
+| B37 | Sunrise definition for panchang | Centre of the disc without refraction (existing engine); moonrise uses upper limb and refraction. | Published panchangs often use the upper limb; a few minutes differ, also Rahu kalam. |
+| B38 | Panchang end times | Geometric positions, as the rest of the engine. | Apparent positions move them by up to a minute. |
+| B39 | Moonrise/moonset day | Civil day, midnight to midnight. | Some panchangs use sunrise to sunrise. |
+| B40 | Vashya, Yoni, Gana tables | Most common published version; `verified: false`. | Needs a check against a printed source. |
+| B41 | Cancelled Nadi/Bhakoot dosha | Score stays 0, dosha marked cancelled; Bhakoot exception only same or mutually friendly sign lords. | Some software awards full points. |
+| B42 | Manglik | Houses 1,2,4,7,8,12 from lagna, Moon, Venus; cancellations as coded; both partners = balanced. | Some traditions omit house 2. |
+| B43 | Matching with unknown birth time | Noon Moon, no warning yet; the API must warn when the nakshatra changes that day. | Module B matching. |
+| B44 | Manglik match when one side is cancelled | A cancelled dosha counts as none, so present + cancelled is one-sided. | Some practitioners treat it as balanced; owner's choice. |
+| B45 | Ekadashi on two sunrises | Second day; no dashami-viddha rule, no Smarta/Bhagwat split. | Module B. |
+| B46 | Raksha Bandhan, Janmashtami | Purnima at sunrise, Bhadra not computed; midnight tithi only, Rohini ignored, second (sunrise) day when midnight misses it on both days. | Module B. |
+| B47 | Lakshmi Puja | Amavasya at pradosh (mr 2025: 20 October). Some Maharashtra almanacs print 21 October; a convention choice, kept. | Module B. |
+| B48 | Dropped lunar month; regional festival lists | A kshaya month carries both names, so its observances are kept (flag `kshaya_month`); `mr`/`hi` lists need an astrologer. | Module B. |
+| B49 | Muhurta scope | Day windows only (no night marriage muhurta); no lagna shuddhi, disha shool, naming-day or solar-month limits; Chaturmas and kharmas block marriage and griha pravesh; lists and points need review. | Module B. |
+| B50 | Varshaphal conventions | Positional friendship, Tajika decans, year lord = strongest claimant aspecting the annual lagna else Muntha lord; a Moon choice passes to the strongest planet in itthashala with her, else stays if she is trirashi lord, else her sign lord. Full Mudda periods. | Module B. |
+| B51 | Char dasha | K. N. Rao method, no exaltation/debilitation change; later cycles repeat the first one's years. | Module B. |
+| B52 | Verification of B45-B51 tables | Written from memory; an astrologer must check before release. | Module B. |
 | B53 | Old sign-in tokens after M1 | Not accepted; users and guests sign in again. | Assumes nothing is deployed. |
 | B54 | Phone sign-in provider | `log` adapter (returns 503 in production); msg91/twilio are stubs; flag off. | Owner picks the provider. |
 | B55 | Google and Apple buttons | Not built in the app; need the SDKs and the owner's client ids. Flags off. | Server side is ready. |
@@ -69,3 +85,13 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B59 | Kundli form saves every person as `self` | Relation and permission are asked in the profile editor only. | Should the form ask too? |
 | B60 | Push devices | The app registers none until FCM/APNs exist; flag `push` off. | Owner's accounts needed. |
 | B61 | New Marathi and Hindi app text | Not reviewed by a native reader. | Review before launch. |
+| B62 | Marathi future form in free texts | `करील / लावील` kept. | `करेल / लावेल` is more common today; owner's house style. |
+| B63 | Choghadiya "रोग" label | Shown as `रोगप्रद` (the validator bans `रोग`). | A reader may prefer the traditional name. |
+| B64 | Regional names (Hindi festivals, Marathi yoni "केसरी") | Left as written. | Native reader to confirm. |
+| B65 | English "sensitive point" in alerts | Left; Marathi and Hindi now say "important point". | Align if wanted. |
+| B66 | Muhurta range and load | 90 days a search; at most 2 heavy computations at once; limits in settings. | In memory, so assumes one API process. |
+| B67 | Festival location | Coordinates snap to a 1-degree grid. | Enough for tithi-based dates; may differ near a boundary. |
+| B68 | KP | Only KP-ayanamsa positions; no sub-lords or Placidus cusps; flag off, no screen. | Needs an engine addition. |
+| B69 | Matching sides | `a` is the groom and `b` the bride of the classical tables. | The app labels them so. |
+| B70 | Chalit view and offline entry points | Chalit is a table; entry points are hidden when `/meta` cannot be read. | Change if wanted. |
+| B71 | Alerts coverage | Self, horoscope and daily-horoscope profiles, 3 days ahead; page shows 90 days. | Cost per user. |

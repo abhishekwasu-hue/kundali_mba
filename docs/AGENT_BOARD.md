@@ -22,4 +22,4 @@ commits are brought into the milestone branch by the lead.
 
 | Agent | Paths | State |
 |---|---|---|
-| none | | M1 complete |
+| none | | M2 complete |

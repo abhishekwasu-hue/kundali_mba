@@ -467,5 +467,102 @@
  "withdrawStorageAsk": "यापुढे काहीही साठवले जाणार नाही. आधी साठवलेल्या प्रोफाइल आणि कुंडल्या ठेवायच्या की हटवायच्या?",
  "keepData": "ठेवा",
  "eraseStored": "साठवलेली माहिती हटवा",
- "eraseStoredAsk": "साठवलेल्या सर्व प्रोफाइल आणि कुंडल्या कायमच्या हटवायच्या?"
+ "eraseStoredAsk": "साठवलेल्या सर्व प्रोफाइल आणि कुंडल्या कायमच्या हटवायच्या?",
+ "profileNeeded": "आधी एक प्रोफाइल निवडा.",
+ "dateRange": "ही तारीख किंवा कालावधी चालत नाही. कृपया बदलून पहा.",
+ "noSunrise": "या ठिकाणी त्या दिवशी सूर्योदय किंवा सूर्यास्त होत नाही.",
+ "birthTimeNeeded": "यासाठी जन्मवेळ लागते.",
+ "transitAlert": "ग्रह गोचरातील एक बदल जवळ येत आहे.",
+ "busy": "सर्व्हर सध्या व्यस्त आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.",
+ "freeTools": "आणखी मोफत सेवा",
+ "horoscope": "राशिभविष्य",
+ "horoscopeOf": "कोणासाठी",
+ "periodDay": "आज",
+ "periodWeek": "आठवडा",
+ "periodMonth": "महिना",
+ "periodYear": "वर्ष",
+ "festivals": "सण आणि व्रते",
+ "matching": "गुणमिलन",
+ "muhurta": "मुहूर्त",
+ "learn": "शिका",
+ "annualChart": "वर्षफळ",
+ "upcoming": "आगामी तारखा",
+ "dashaExplorer": "दशा क्रम",
+ "chartViewer": "वर्ग कुंडल्या",
+ "profileTools": "या व्यक्तीसाठी",
+ "monthView": "महिन्याचे पंचांग",
+ "previous": "मागील",
+ "nextOne": "पुढील",
+ "tithi": "तिथी",
+ "nakshatra": "नक्षत्र",
+ "yogaName": "योग",
+ "karana": "करण",
+ "moonSign": "चंद्र रास",
+ "moonrise": "चंद्रोदय",
+ "moonset": "चंद्रास्त",
+ "dayTimings": "दिवसातील वेळा",
+ "choghadiya": "चौघडिया",
+ "upto": "{time} पर्यंत",
+ "@upto": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "traditionMr": "मराठी पद्धत (अमान्त)",
+ "traditionHi": "हिंदी पद्धत (पौर्णिमान्त)",
+ "personGroom": "पहिली व्यक्ती (वर)",
+ "personBride": "दुसरी व्यक्ती (वधू)",
+ "useProfile": "साठवलेली प्रोफाइल",
+ "typeDetails": "तपशील भरा",
+ "checkMatch": "गुण जुळवा",
+ "savedMatches": "साठवलेली गुणमिलने",
+ "needBothPeople": "दोन्ही व्यक्तींचा तपशील पूर्ण करा.",
+ "deleteItemAsk": "हे हटवायचे?",
+ "muhKind": "कशासाठी",
+ "muh_marriage": "विवाह",
+ "muh_griha_pravesh": "गृहप्रवेश",
+ "muh_vehicle": "वाहन खरेदी",
+ "muh_business_start": "व्यवसाय आरंभ",
+ "muh_naming": "नामकरण",
+ "muh_travel": "प्रवास",
+ "muh_property": "मालमत्ता खरेदी",
+ "dateFrom": "पासून: {date}",
+ "@dateFrom": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "dateTo": "पर्यंत: {date}",
+ "@dateTo": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "forProfiles": "कोणाच्या चंद्रबळासह (जास्तीत जास्त ४)",
+ "findTimes": "मुहूर्त शोधा",
+ "saveSearch": "हा शोध साठवा",
+ "savedSearches": "साठवलेले शोध",
+ "placeNeeded": "आधी ठिकाण निवडा.",
+ "dashaVimshottari": "विंशोत्तरी",
+ "dashaYogini": "योगिनी",
+ "dashaChar": "चर",
+ "runningNow": "सध्या सुरू",
+ "yogini_mangala": "मंगला",
+ "yogini_pingala": "पिंगला",
+ "yogini_dhanya": "धान्या",
+ "yogini_bhramari": "भ्रामरी",
+ "yogini_bhadrika": "भद्रिका",
+ "yogini_ulka": "उल्का",
+ "yogini_siddha": "सिद्धा",
+ "yogini_sankata": "संकटा",
+ "chalitChart": "भाव चलित",
+ "division": "वर्ग",
+ "chalitShifted": "राशी कुंडलीपेक्षा स्थान बदलले",
+ "placeLabel": "ठिकाण (शहर, तालुका किंवा गाव)"
 }

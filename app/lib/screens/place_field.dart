@@ -8,11 +8,14 @@ import '../widgets/common.dart';
 
 /// Place search with suggestions; accepts Marathi, Hindi and English names.
 class PlaceField extends ConsumerStatefulWidget {
-  const PlaceField({super.key, required this.onSelected, this.initial, this.errorText});
+  const PlaceField({super.key, required this.onSelected, this.initial, this.errorText, this.label});
 
   final void Function(Map<String, dynamic>?) onSelected;
   final Map<String, dynamic>? initial;
   final String? errorText;
+
+  /// The place of birth unless said otherwise.
+  final String? label;
 
   @override
   ConsumerState<PlaceField> createState() => _PlaceFieldState();
@@ -73,7 +76,7 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
           onChanged: _changed,
           maxLength: 60,
           decoration: InputDecoration(
-            labelText: l.birthPlace,
+            labelText: widget.label ?? l.birthPlace,
             helperText: l.placeHint,
             counterText: '',
             errorText: _error ?? widget.errorText,

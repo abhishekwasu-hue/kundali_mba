@@ -10,7 +10,20 @@ from sqlalchemy import delete, func, select
 
 from backend.app import idtoken, notices, otp, privacy
 from backend.app.config import get_settings
-from backend.app.db import Consent, Device, Export, Profile, ProfileHistory, now
+from backend.app.db import (
+    AlertState,
+    Consent,
+    Device,
+    Export,
+    HoroscopeCache,
+    Matching,
+    MuhurtaSearch,
+    Notification,
+    Profile,
+    ProfileHistory,
+    SentenceSeen,
+    now,
+)
 from backend.app.deps import DB, Me, Recent, roles_of, throttle, write_limit
 from backend.app.flags import feature
 from backend.app.notify import notify
@@ -203,6 +216,12 @@ def create_profile(db: DB, me: Me, body: ProfileIn):
     return {"id": row.id}
 
 
+def _drop_derived(db: DB, profile_id: str) -> None:
+    """What was made from a profile's birth details."""
+    for model in (HoroscopeCache, SentenceSeen, AlertState):
+        db.execute(delete(model).where(model.profile_id == profile_id))
+
+
 @router.put("/profiles/{profile_id}", dependencies=[write_limit])
 def update_profile(profile_id: str, db: DB, me: Me, body: ProfileIn):
     row = _owned(db, profile_id, me)
@@ -210,6 +229,7 @@ def update_profile(profile_id: str, db: DB, me: Me, body: ProfileIn):
     before = decrypt(row.data_enc)["birth"]
     _apply(row, body)
     if before != body.birth.model_dump(mode="json"):
+        _drop_derived(db, row.id)
         db.add(ProfileHistory(profile_id=row.id, user_id=me.id, birth_enc=encrypt(before)))
         db.flush()
         old = db.scalars(select(ProfileHistory.id).where(ProfileHistory.profile_id == row.id)
@@ -224,6 +244,14 @@ def update_profile(profile_id: str, db: DB, me: Me, body: ProfileIn):
 def delete_profile(profile_id: str, db: DB, me: Me):
     row = _owned(db, profile_id, me)
     db.execute(delete(ProfileHistory).where(ProfileHistory.profile_id == row.id))
+    _drop_derived(db, row.id)
+    db.execute(delete(Matching).where((Matching.a_profile_id == row.id) | (Matching.b_profile_id == row.id)))
+    for search in db.scalars(select(MuhurtaSearch).where(MuhurtaSearch.user_id == me.id)):
+        if row.id in decrypt(search.data_enc)["request"].get("profile_ids", []):
+            db.delete(search)
+    for note in db.scalars(select(Notification).where(Notification.user_id == me.id, Notification.kind == "alerts")):
+        if decrypt(note.payload_enc)["params"].get("profile_id") == row.id:
+            db.delete(note)
     if me.horoscope_profile_id == row.id:
         me.horoscope_profile_id = None
     db.delete(row)

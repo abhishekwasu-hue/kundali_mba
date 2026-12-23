@@ -8,6 +8,12 @@ import 'generated/identity.g.dart';
 import 'l10n/gen/app_localizations.dart';
 import 'screens/account.dart';
 import 'screens/form.dart';
+import 'screens/free/horoscope.dart';
+import 'screens/free/learn.dart';
+import 'screens/free/matching.dart';
+import 'screens/free/muhurta.dart';
+import 'screens/free/panchang.dart';
+import 'screens/free/tools.dart';
 import 'screens/home.dart';
 import 'screens/inbox.dart';
 import 'screens/pages.dart';
@@ -61,6 +67,36 @@ GoRouter buildRouter() => GoRouter(
     ),
     GoRoute(path: '/kundlis', pageBuilder: (c, s) => _page(c, s, const KundlisScreen())),
     GoRoute(path: '/panchang', pageBuilder: (c, s) => _page(c, s, const PanchangScreen())),
+    GoRoute(path: '/panchang/month', pageBuilder: (c, s) => _page(c, s, const PanchangMonthScreen())),
+    GoRoute(path: '/festivals', pageBuilder: (c, s) => _page(c, s, const FestivalsScreen())),
+    GoRoute(path: '/horoscope', pageBuilder: (c, s) => _page(c, s, const HoroscopeScreen())),
+    GoRoute(path: '/matching', pageBuilder: (c, s) => _page(c, s, const MatchingScreen())),
+    GoRoute(
+      path: '/matching/:id',
+      pageBuilder: (c, s) => _page(c, s, MatchingResultScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(path: '/muhurta', pageBuilder: (c, s) => _page(c, s, const MuhurtaScreen())),
+    GoRoute(path: '/learn', pageBuilder: (c, s) => _page(c, s, const LearnScreen())),
+    GoRoute(
+      path: '/learn/:slug',
+      pageBuilder: (c, s) => _page(c, s, ArticleScreen(slug: s.pathParameters['slug']!)),
+    ),
+    GoRoute(
+      path: '/profiles/:id/varshaphal',
+      pageBuilder: (c, s) => _page(c, s, VarshaphalScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/profiles/:id/alerts',
+      pageBuilder: (c, s) => _page(c, s, AlertsScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/profiles/:id/dasha',
+      pageBuilder: (c, s) => _page(c, s, DashaScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/profiles/:id/charts',
+      pageBuilder: (c, s) => _page(c, s, ChartsScreen(id: s.pathParameters['id']!)),
+    ),
     GoRoute(path: '/settings', pageBuilder: (c, s) => _page(c, s, const SettingsScreen())),
     GoRoute(path: '/admin', pageBuilder: (c, s) => _page(c, s, const AdminScreen())),
     GoRoute(path: '/signin', pageBuilder: (c, s) => _page(c, s, const SignInScreen())),

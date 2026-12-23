@@ -1106,4 +1106,238 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get eraseStoredAsk => 'सहेजी सभी प्रोफ़ाइल और कुंडलियाँ हमेशा के लिए हटाएँ?';
+
+  @override
+  String get profileNeeded => 'पहले एक प्रोफ़ाइल चुनें।';
+
+  @override
+  String get dateRange => 'यह तारीख या अवधि नहीं चल सकती। कृपया बदलकर देखें।';
+
+  @override
+  String get noSunrise => 'इस जगह पर उस दिन सूर्योदय या सूर्यास्त नहीं होता।';
+
+  @override
+  String get birthTimeNeeded => 'इसके लिए जन्म का समय चाहिए।';
+
+  @override
+  String get transitAlert => 'ग्रह गोचर में एक बदलाव पास आ रहा है।';
+
+  @override
+  String get busy => 'सर्वर अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।';
+
+  @override
+  String get freeTools => 'और मुफ़्त सेवाएँ';
+
+  @override
+  String get horoscope => 'राशिफल';
+
+  @override
+  String get horoscopeOf => 'किसके लिए';
+
+  @override
+  String get periodDay => 'आज';
+
+  @override
+  String get periodWeek => 'सप्ताह';
+
+  @override
+  String get periodMonth => 'महीना';
+
+  @override
+  String get periodYear => 'वर्ष';
+
+  @override
+  String get festivals => 'त्योहार और व्रत';
+
+  @override
+  String get matching => 'गुण मिलान';
+
+  @override
+  String get muhurta => 'मुहूर्त';
+
+  @override
+  String get learn => 'सीखें';
+
+  @override
+  String get annualChart => 'वर्षफल';
+
+  @override
+  String get upcoming => 'आने वाली तारीखें';
+
+  @override
+  String get dashaExplorer => 'दशा क्रम';
+
+  @override
+  String get chartViewer => 'वर्ग कुंडलियाँ';
+
+  @override
+  String get profileTools => 'इस व्यक्ति के लिए';
+
+  @override
+  String get monthView => 'महीने का पंचांग';
+
+  @override
+  String get previous => 'पिछला';
+
+  @override
+  String get nextOne => 'अगला';
+
+  @override
+  String get tithi => 'तिथि';
+
+  @override
+  String get nakshatra => 'नक्षत्र';
+
+  @override
+  String get yogaName => 'योग';
+
+  @override
+  String get karana => 'करण';
+
+  @override
+  String get moonSign => 'चंद्र राशि';
+
+  @override
+  String get moonrise => 'चंद्रोदय';
+
+  @override
+  String get moonset => 'चंद्रास्त';
+
+  @override
+  String get dayTimings => 'दिन के समय';
+
+  @override
+  String get choghadiya => 'चौघड़िया';
+
+  @override
+  String upto(String time) {
+    return '$time तक';
+  }
+
+  @override
+  String get traditionMr => 'मराठी पद्धति (अमांत)';
+
+  @override
+  String get traditionHi => 'हिंदी पद्धति (पूर्णिमांत)';
+
+  @override
+  String get personGroom => 'पहला व्यक्ति (वर)';
+
+  @override
+  String get personBride => 'दूसरा व्यक्ति (वधू)';
+
+  @override
+  String get useProfile => 'सहेजी प्रोफ़ाइल';
+
+  @override
+  String get typeDetails => 'विवरण भरें';
+
+  @override
+  String get checkMatch => 'गुण मिलाएँ';
+
+  @override
+  String get savedMatches => 'सहेजे गए गुण मिलान';
+
+  @override
+  String get needBothPeople => 'दोनों व्यक्तियों का विवरण पूरा करें।';
+
+  @override
+  String get deleteItemAsk => 'इसे हटाएँ?';
+
+  @override
+  String get muhKind => 'किस काम के लिए';
+
+  @override
+  String get muh_marriage => 'विवाह';
+
+  @override
+  String get muh_griha_pravesh => 'गृह प्रवेश';
+
+  @override
+  String get muh_vehicle => 'वाहन खरीद';
+
+  @override
+  String get muh_business_start => 'व्यवसाय आरंभ';
+
+  @override
+  String get muh_naming => 'नामकरण';
+
+  @override
+  String get muh_travel => 'यात्रा';
+
+  @override
+  String get muh_property => 'संपत्ति खरीद';
+
+  @override
+  String dateFrom(String date) {
+    return 'से: $date';
+  }
+
+  @override
+  String dateTo(String date) {
+    return 'तक: $date';
+  }
+
+  @override
+  String get forProfiles => 'किनके चंद्रबल के साथ (अधिकतम 4)';
+
+  @override
+  String get findTimes => 'मुहूर्त खोजें';
+
+  @override
+  String get saveSearch => 'यह खोज सहेजें';
+
+  @override
+  String get savedSearches => 'सहेजी गई खोजें';
+
+  @override
+  String get placeNeeded => 'पहले स्थान चुनें।';
+
+  @override
+  String get dashaVimshottari => 'विंशोत्तरी';
+
+  @override
+  String get dashaYogini => 'योगिनी';
+
+  @override
+  String get dashaChar => 'चर';
+
+  @override
+  String get runningNow => 'अभी चल रही';
+
+  @override
+  String get yogini_mangala => 'मंगला';
+
+  @override
+  String get yogini_pingala => 'पिंगला';
+
+  @override
+  String get yogini_dhanya => 'धान्या';
+
+  @override
+  String get yogini_bhramari => 'भ्रामरी';
+
+  @override
+  String get yogini_bhadrika => 'भद्रिका';
+
+  @override
+  String get yogini_ulka => 'उल्का';
+
+  @override
+  String get yogini_siddha => 'सिद्धा';
+
+  @override
+  String get yogini_sankata => 'संकटा';
+
+  @override
+  String get chalitChart => 'भाव चलित';
+
+  @override
+  String get division => 'वर्ग';
+
+  @override
+  String get chalitShifted => 'राशि कुंडली से भाव बदला';
+
+  @override
+  String get placeLabel => 'स्थान (शहर, तहसील या गाँव)';
 }

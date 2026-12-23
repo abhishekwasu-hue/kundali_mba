@@ -2,12 +2,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
-import '../api.dart';
 import '../form_model.dart';
 import '../generated/strings.g.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 import 'account.dart';
+import 'free/entry.dart';
 import 'pages.dart';
 import 'place_field.dart';
 
@@ -181,16 +181,7 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
     };
     var saved = false;
     final ok = await run(() async {
-      try {
-        await api.writeProfile(old?['id'] as String?, body());
-      } on ApiException catch (e) {
-        if (e.code != 'needConsent' || !mounted) rethrow;
-        // nothing is stored without this consent: ask, and save only on a yes
-        if (!await confirm(context, l.con_storage, l.storageAsk, l.agree)) return;
-        await api.giveConsent('storage');
-        await api.writeProfile(old?['id'] as String?, body());
-      }
-      saved = true;
+      saved = await withStorage(context, api, () => api.writeProfile(old?['id'] as String?, body()));
     });
     if (saved && mounted) toast(l.saved);
     if (ok && saved && mounted) _leave();
@@ -340,6 +331,7 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
         ),
         FilledButton(onPressed: busy ? null : _save, child: Text(l.save)),
         if (widget.profile != null) ...[
+          ProfileTools(id: '${widget.profile!['id']}'),
           Panel(
             title: l.history,
             child: Loader<List<Map<String, dynamic>>>(

@@ -1,0 +1,225 @@
+horoscope:
+  title: {day: "Today", week: "This week", month: "This month", year: "This year"}
+  head: {overview: "Overview", work: "Work and study", people: "Family and people", care: "Daily routine", period: "The longer view", timing: "Your running period"}
+matching:
+  title: "Guna milan report"
+  head: {score: "Score", strengths: "Strengths of this match", attention: "Areas to talk through", doshas: "Nadi and Bhakoot", manglik: "Manglik", closing: "A closing word"}
+  total: "{total} out of {max} points."
+  koota_line: "{name}: {points} out of {max} (groom: {groom}, bride: {bride}). {text}"
+  band:
+    below_minimum: "The points are below the usual guideline, so take time, talk openly and consult a knowledgeable person together."
+    acceptable: "The points meet the usual guideline, and mutual effort can build on this."
+    good: "The points show good natural harmony."
+    very_good: "The points show very good natural harmony."
+  koota:
+    varna: {name: "Varna", strong: "Your approaches to duty sit comfortably together.", care: "Respect each other's way of working and share duties fairly."}
+    vashya: {name: "Vashya", strong: "Mutual influence and attraction come easily.", care: "Decide together and give each other equal say."}
+    tara: {name: "Tara", strong: "Your birth stars support each other's well being.", care: "Look out for each other and keep routines considerate."}
+    yoni: {name: "Yoni", strong: "Comfort and closeness can grow naturally.", care: "Give closeness time and speak gently about needs."}
+    graha_maitri: {name: "Graha maitri", strong: "Your ways of thinking are friendly to each other.", care: "When views differ, listen first and then look for common ground."}
+    gana: {name: "Gana", strong: "Your temperaments blend well.", care: "Temperaments differ, so patience and humour will help."}
+    bhakoot: {name: "Bhakoot", strong: "Your Moon signs support family growth and shared plans.", care: "Plan money and family matters together with clarity."}
+    nadi: {name: "Nadi", strong: "The birth star groups are well balanced.", care: "Care for each other's daily routine and discuss family plans openly."}
+  group:
+    shudra: "Shudra"
+    vaishya: "Vaishya"
+    kshatriya: "Kshatriya"
+    brahmin: "Brahmin"
+    chatushpada: "Chatushpada"
+    manava: "Manava"
+    jalachara: "Jalachara"
+    vanachara: "Vanachara"
+    keeta: "Keeta"
+    horse: "Horse"
+    elephant: "Elephant"
+    sheep: "Sheep"
+    serpent: "Serpent"
+    dog: "Dog"
+    cat: "Cat"
+    rat: "Rat"
+    cow: "Cow"
+    buffalo: "Buffalo"
+    tiger: "Tiger"
+    deer: "Deer"
+    monkey: "Monkey"
+    mongoose: "Mongoose"
+    lion: "Lion"
+    deva: "Deva"
+    manushya: "Manushya"
+    rakshasa: "Rakshasa"
+    adi: "Adi"
+    madhya: "Madhya"
+    antya: "Antya"
+  dosha_name: {nadi: "Nadi", bhakoot: "Bhakoot"}
+  dosha:
+    absent: "{name} dosha does not arise."
+    active: "{name} dosha arises by the usual rule; it is one point to discuss calmly and, if you wish, with an experienced astrologer."
+    cancelled: "{name} dosha arises but is set aside: {reason}."
+  cancel:
+    same_sign_lord: "both Moon signs have the same lord"
+    sign_lords_friends: "the two sign lords are friends"
+    same_sign_different_nakshatra: "one Moon sign with two different birth stars"
+    same_nakshatra_different_sign: "one birth star in two different Moon signs"
+    same_nakshatra_different_pada: "one birth star in two different quarters"
+    mars_own_sign: "Mars is in its own sign"
+    mars_exalted: "Mars is exalted"
+    mars_in_leo: "Mars is in a friendly fiery sign"
+    mars_in_aquarius: "Mars is in the sign listed as an exception"
+    house_sign_exception: "the sign of this house is a listed exception"
+    jupiter_conjunct: "Jupiter is with Mars"
+    jupiter_aspect: "Jupiter looks on Mars"
+    moon_conjunct: "the Moon is with Mars"
+  person: {groom: "Groom", bride: "Bride"}
+  manglik_person:
+    absent: "{who}: no Manglik dosha."
+    present: "{who}: Manglik dosha is noted by the usual rule."
+    cancelled: "{who}: Manglik placement is set aside because {reason}."
+  manglik_pair:
+    none: "Neither chart carries an active Manglik dosha."
+    one_sided: "One chart carries Manglik dosha, so discuss it with understanding and, if you wish, seek an experienced view."
+    balanced: "Both charts carry Manglik dosha, which traditionally balances it for the match."
+  closing:
+    - "A match score is one input; respect, honest talk and shared effort shape a life together."
+    - "Meet, talk about hopes and expectations, and decide with your families in your own time."
+panchang:
+  title: "Panchang"
+  head: {limbs: "The five limbs", tithi: "Tithi", nakshatra: "Nakshatra", yoga: "Yoga", karana: "Karana", vara: "Weekday", paksha: "Fortnight", month: "Lunar month", timing: "Sun, Moon and day periods", choghadiya: "Choghadiya", quality: "Quality"}
+  paksha: {shukla: "Shukla", krishna: "Krishna"}
+  month: {chaitra: "Chaitra", vaishakha: "Vaishakha", jyeshtha: "Jyeshtha", ashadha: "Ashadha", shravana: "Shravana", bhadrapada: "Bhadrapada", ashwina: "Ashwina", kartika: "Kartika", margashirsha: "Margashirsha", pausha: "Pausha", magha: "Magha", phalguna: "Phalguna"}
+  timing: {sunrise: "Sunrise", sunset: "Sunset", moonrise: "Moonrise", moonset: "Moonset", rahu_kalam: "Rahu Kalam", yamaganda: "Yamaganda", gulika: "Gulika Kalam", abhijit: "Abhijit Muhurta", hora: "Hora"}
+  choghadiya: {udveg: "Udveg", char: "Char", labh: "Labh", amrit: "Amrit", kaal: "Kaal", shubh: "Shubh", rog: "Rog"}
+  quality: {good: "Favoured", neutral: "Fair", bad: "Usually avoided"}
+muhurta:
+  title: "Muhurta for {kind}"
+  head: {summary: "Summary", windows: "Suggested time windows", rejected: "Why some days were left out"}
+  kind: {marriage: "marriage", griha_pravesh: "house entry", vehicle: "buying a vehicle", business_start: "starting a business", naming: "naming ceremony", travel: "travel", property: "property dealings"}
+  found: "Time windows found: {count}."
+  none: "No window passed all the checks in this range, so try a wider range of dates."
+  window: "{date}, {start} to {end}. Supporting points: {reasons}."
+  caution: "Cautions: {reasons}."
+  note: "Choose a time that also suits your family, travel and practical arrangements."
+  person: " (person {n})"
+  reason:
+    good_nakshatra: "suitable birth star"
+    good_weekday: "suitable weekday"
+    good_tithi: "suitable tithi"
+    abhijit: "Abhijit muhurta"
+    good_choghadiya: "favoured choghadiya"
+    bad_choghadiya: "choghadiya usually avoided"
+    tara_bala: "good Tara bala"
+    tara_vipat: "Vipat tara"
+    tara_pratyak: "Pratyak tara"
+    tara_naidhana: "Naidhana tara"
+    chandra_bala: "good Chandra bala"
+    chandra_ashtama: "Moon in the eighth from birth sign"
+  rejected:
+    weekday: "Weekday not suited"
+    guru_shukra_asta: "Jupiter or Venus too close to the Sun"
+    kharmas: "Kharmas period"
+    adhik_maas: "Adhik month"
+    chaturmas: "Chaturmas"
+    nakshatra: "Birth star of the day not suited"
+    tithi: "Tithi not suited"
+    yoga: "Nitya yoga not suited"
+    karana: "Vishti karana"
+    rahu_kalam: "Rahu Kalam"
+    yamaganda: "Yamaganda"
+    gulika: "Gulika Kalam"
+  rejected_line: "{reason} - days: {count}."
+festivals:
+  title: "Festivals and vrats {year}"
+  adhik: "adhik month"
+  flag: {angarki: "Angarki", tithi_missed_moment: "date follows the fallback rule", kshaya_month: "kshaya month"}
+  name:
+    gudi_padwa: "Gudi Padwa"
+    ram_navami: "Ram Navami"
+    hanuman_jayanti: "Hanuman Jayanti"
+    akshaya_tritiya: "Akshaya Tritiya"
+    buddha_purnima: "Buddha Purnima"
+    vat_savitri: "Vat Savitri"
+    vat_purnima: "Vat Purnima"
+    ashadhi_ekadashi: "Ashadhi Ekadashi"
+    guru_purnima: "Guru Purnima"
+    nag_panchami: "Nag Panchami"
+    raksha_bandhan: "Raksha Bandhan"
+    janmashtami: "Janmashtami"
+    hartalika: "Hartalika"
+    ganesh_chaturthi: "Ganesh Chaturthi"
+    ghatasthapana: "Ghatasthapana"
+    durga_ashtami: "Durga Ashtami"
+    dussehra: "Dussehra"
+    kojagiri_purnima: "Kojagiri Purnima"
+    karwa_chauth: "Karwa Chauth"
+    dhanteras: "Dhanteras"
+    naraka_chaturdashi: "Naraka Chaturdashi"
+    lakshmi_puja: "Lakshmi Puja"
+    bali_pratipada: "Bali Pratipada"
+    bhau_beej: "Bhau Beej"
+    prabodhini_ekadashi: "Prabodhini Ekadashi"
+    tulsi_vivah: "Tulsi Vivah"
+    tripuri_purnima: "Tripuri Purnima"
+    datta_jayanti: "Datta Jayanti"
+    vasant_panchami: "Vasant Panchami"
+    maha_shivratri: "Maha Shivratri"
+    holika_dahan: "Holika Dahan"
+    dhulivandan: "Dhulivandan"
+    makar_sankranti: "Makar Sankranti"
+    ekadashi: "Ekadashi"
+    sankashti_chaturthi: "Sankashti Chaturthi"
+    vinayaki_chaturthi: "Vinayaki Chaturthi"
+    pradosh: "Pradosh"
+    purnima: "Purnima"
+    amavasya: "Amavasya"
+varshaphal:
+  title: "Annual chart {year}"
+  head: {overview: "The year at a glance", muntha: "Muntha", lord: "Year lord", mudda: "Periods within the year", note: "Note"}
+  muntha_line: "Muntha is in {sign}, in the {house} of the annual chart."
+  lord_line: "The year lord is {planet}."
+  mudda_line: "{planet}: {start} to {end}. {text}"
+  time_unknown: "The birth time is unknown, so the annual lagna and the house based points are only indicative."
+  muntha:
+    1: "A year to work on yourself and set a personal example."
+    2: "A year to build savings and nurture family speech."
+    3: "A year in which your own initiative counts."
+    4: "A year to give care to home and inner calm."
+    5: "A year for learning, creativity and children."
+    6: "A year to strengthen discipline and clear pending work."
+    7: "A year centred on partnership and fair dealings."
+    8: "A year for care, research and unhurried decisions."
+    9: "A year of guidance, study and good conduct."
+    10: "A year of responsibility and visible work."
+    11: "A year to grow with friends and shared goals."
+    12: "A year to spend mindfully, rest well and reflect."
+  planet:
+    sun: "Take the lead with humility and keep your duties clear."
+    moon: "Care for your mind and the people close to you."
+    mars: "Channel energy into disciplined action and avoid haste."
+    mercury: "Learn, communicate and keep good records."
+    jupiter: "Seek wise counsel and share what you know."
+    venus: "Nurture relationships, art and pleasant surroundings."
+    saturn: "Work patiently and finish what you begin."
+    rahu: "Explore new ground but check facts first."
+    ketu: "Simplify and focus on one deep skill."
+alerts:
+  title: "Upcoming dates"
+  head: {transit: "Planet movements", dasha: "Your dasha changes", saturn: "Saturn phases"}
+  none: "No notable dates are coming up in this range."
+  ingress: "{date}: {planet} enters {sign}. A good moment to review your plans in this area."
+  retrograde: "{date}: {planet} turns retrograde. Revisit and refine what is already under way."
+  direct: "{date}: {planet} turns direct. Pending matters can be taken forward steadily."
+  crossing: "{date}: {planet} passes a sensitive point of your chart. Keep a thoughtful pace."
+  mahadasha: "{date}: your {planet} mahadasha begins. A new chapter asks for fresh goals."
+  antardasha: "{date}: your {planet} antardasha begins. Adjust your priorities calmly."
+  sade_sati: "{date}: a Sade Sati phase begins. Steady routine and patient work will serve you."
+  ashtama_shani: "{date}: an Ashtama Shani phase begins. Keep affairs orderly and allow extra margin."
+dasha:
+  title: "Dasha explorer"
+  yogini:
+    mangala: "Mangala (Moon): a gentle period for good beginnings."
+    pingala: "Pingala (Sun): put energy into duty and self reliance."
+    dhanya: "Dhanya (Jupiter): learning and gratitude support growth."
+    bhramari: "Bhramari (Mars): movement and courage, guided by patience."
+    bhadrika: "Bhadrika (Mercury): skills, communication and friendships."
+    ulka: "Ulka (Saturn): responsibility and steady effort."
+    siddha: "Siddha (Venus): harmony, craft and fulfilment through work."
+    sankata: "Sankata (Rahu): simplify, plan ahead and seek good counsel."

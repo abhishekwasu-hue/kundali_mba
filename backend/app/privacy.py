@@ -14,15 +14,21 @@ from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
 from backend.app.db import (
+    AlertState,
     Base,
     Consent,
     Export,
+    HoroscopeCache,
     Job,
     Kundli,
+    Matching,
+    MuhurtaSearch,
+    Notification,
     OtpCode,
     Profile,
     ProfileHistory,
     ReportCost,
+    SentenceSeen,
     User,
     now,
 )
@@ -162,8 +168,10 @@ def _drop_reports(db: Session, user_id: str) -> int:
 def erase_stored(db: Session, user: User) -> None:
     """After storage consent is withdrawn: saved profiles, kundlis and exports go. The caller commits."""
     _drop_reports(db, user.id)
-    for model in (ProfileHistory, Profile, Kundli, Export):
+    saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState)
+    for model in (*saved, ProfileHistory, Profile, Kundli, Export):
         db.execute(delete(model).where(model.user_id == user.id))
+    db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.kind == "alerts"))
     user.horoscope_profile_id = None
 
 
@@ -226,6 +234,9 @@ def purge(db: Session, at: datetime | None = None) -> None:
     for export in db.scalars(select(Export).where(Export.expires_at < current)).all():
         _remove_file(export.path)
         db.delete(export)
+    db.execute(delete(HoroscopeCache).where(HoroscopeCache.expires_at < current))
+    old = current.date() - timedelta(days=settings.horoscope_seen_keep_days)
+    db.execute(delete(SentenceSeen).where(SentenceSeen.seen_on < old))
     limit = current - timedelta(days=settings.consent_retention_days)
     db.execute(delete(Consent).where((Consent.withdrawn_at < limit) | (Consent.account_deleted_at < limit)))
     db.commit()

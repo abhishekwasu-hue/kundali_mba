@@ -25,6 +25,7 @@ TARGETS = {
 }  # fmt: skip
 LIGHT_SPEED_AU_PER_DAY = 173.1446326846693
 HALF_STEP = 0.02  # days, for the numerical speed
+EARTH_RADIUS_KM = 6378.14
 
 
 class JplEphemeris(Ephemeris):
@@ -139,6 +140,30 @@ class JplEphemeris(Ephemeris):
             if jd > jd_ut:
                 return jd
         return None
+
+    def next_moon_event(self, jd_ut, lat, lon, event, days=1.0):
+        """Upper limb on the refracted horizon: h0 = 0.7275 x horizontal parallax - 34 arcmin. Meeus ch. 15."""
+        sign, phi = (1 if event == "rise" else -1), np.radians(lat)
+
+        def height(jd):
+            t = self._time(jd)
+            ra, dec, distance = self._earth.at(t).observe(self._kernel["moon"]).apparent().radec(epoch="date")
+            hour = np.radians(t.gast * 15 + lon - ra.hours * 15)
+            d = dec.radians
+            alt = np.arcsin(np.sin(phi) * np.sin(d) + np.cos(phi) * np.cos(d) * np.cos(hour))
+            h0 = 0.7275 * np.arcsin(EARTH_RADIUS_KM / distance.km) - np.radians(34 / 60)
+            return sign * (alt - h0)
+
+        grid = jd_ut + np.linspace(0, days, round(days * 24) + 1)
+        values = height(grid)
+        crossings = np.nonzero((values[:-1] < 0) & (values[1:] >= 0))[0]
+        if not len(crossings):
+            return None
+        low, high = float(grid[crossings[0]]), float(grid[crossings[0] + 1])
+        for _ in range(14):  # an hour halved 14 times is under a quarter of a second
+            mid = (low + high) / 2
+            low, high = (mid, high) if height(mid) < 0 else (low, mid)
+        return high
 
 
 def mean_node(jd_tt: float) -> float:
