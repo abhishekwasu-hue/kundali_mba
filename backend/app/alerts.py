@@ -4,7 +4,7 @@ import json
 import logging
 from datetime import date, datetime, timedelta
 
-from sqlalchemy import or_, select
+from sqlalchemy import or_, select, update
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -39,7 +39,8 @@ def upcoming(chart, today: date, days: int) -> list[dict]:
     ]
     if not chart.time_dependent:
         events += [
-            {"kind": "dasha", "planet": sub.lord, "date": sub.start.isoformat(), "maha": maha.lord}
+            {"kind": "mahadasha" if sub.start == maha.start else "antardasha", "planet": sub.lord,
+             "date": sub.start.isoformat(), "maha": maha.lord}
             for maha in chart.timeline
             for sub in maha.children
             if today <= sub.start <= until
@@ -66,6 +67,25 @@ def _due(db: Session, today: date) -> Profile | None:
     return db.scalars(query).first()
 
 
+def _claim(db: Session, profile_id: str, user_id: str, today: date) -> bool:
+    """Mark the profile as looked at today before any work, so that only one worker sends its alerts."""
+    if db.get(AlertState, profile_id) is None:
+        db.add(AlertState(profile_id=profile_id, user_id=user_id, checked_on=today, sent_enc=encrypt([])))
+        try:
+            db.commit()
+        except IntegrityError:
+            db.rollback()
+            return False
+        return True
+    taken = db.execute(
+        update(AlertState)
+        .where(AlertState.profile_id == profile_id, AlertState.checked_on < today)
+        .values(checked_on=today)
+    ).rowcount
+    db.commit()
+    return taken == 1
+
+
 def run_one(db: Session, at: datetime | None = None) -> bool:
     """Look at one profile. Returns False when there is none left for today."""
     if not enabled(db, "alerts"):
@@ -75,30 +95,32 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
     profile = _due(db, today)
     if profile is None:
         return False
-    profile_id, user_id = profile.id, profile.user_id
-    state = db.get(AlertState, profile_id)
-    sent = set(decrypt(state.sent_enc)) if state else set()
+    profile_id, user_id, data_enc = profile.id, profile.user_id, profile.data_enc
+    if not _claim(db, profile_id, user_id, today):
+        return True
     user = db.get(User, user_id)
     settings = db.get(NotificationSettings, user_id)
-    wanted = (json.loads(settings.categories) if settings else {}).get("alerts", True)
-    events = []
-    if wanted and user.delete_after is None and notices.active(db, user, "storage"):
-        try:
-            chart = compute_chart(BirthInput(**BirthData(**decrypt(profile.data_enc)["birth"]).model_dump()))
+    events: list[dict] = []
+    try:
+        wanted = (json.loads(settings.categories) if settings else {}).get("alerts", True)
+        if wanted and user.delete_after is None and notices.active(db, user, "storage"):
+            chart = compute_chart(BirthInput(**BirthData(**decrypt(data_enc)["birth"]).model_dump()))
             events = upcoming(chart, today, NOTICE_DAYS)
-        except Exception as error:  # one bad profile must not stop the others
-            log.warning("alerts failed for one profile: %s", type(error).__name__)
+    except Exception as error:  # one bad profile must not stop the others
+        log.warning("alerts failed for one profile: %s", type(error).__name__)
+    # the profile may have been edited or deleted meanwhile: its row is then gone and nothing is sent
+    state = db.get(AlertState, profile_id, populate_existing=True)
+    if state is None:
+        return True
+    try:
+        sent = set(decrypt(state.sent_enc))
+    except Exception as error:
+        log.warning("alert history could not be read: %s", type(error).__name__)
+        sent = set()
     for event in events:
         if _key(event) not in sent:
             notify(db, user_id, "alerts", "transitAlert", {"profile_id": profile_id, **event})
             sent.add(_key(event))
-    if state is None:
-        state = AlertState(profile_id=profile_id, user_id=user_id)
-        db.add(state)
-    state.checked_on = today
     state.sent_enc = encrypt(sorted(k for k in sent if k[:10] >= today.isoformat()))
-    try:
-        db.commit()
-    except IntegrityError:  # another worker did this profile
-        db.rollback()
+    db.commit()
     return True

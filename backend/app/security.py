@@ -98,7 +98,7 @@ class RateLimiter:
         self._calls = 0
         self._lock = Lock()
 
-    def allow(self, key: str, limit: int, window: float = 3600) -> bool:
+    def allow(self, key: str, limit: int, window: float = 3600, cost: int = 1) -> bool:
         current = time.monotonic()
         with self._lock:
             self._calls += 1
@@ -108,9 +108,9 @@ class RateLimiter:
             hits = self._hits[key][0] if key in self._hits else deque()
             while hits and hits[0] <= current - window:
                 hits.popleft()
-            allowed = len(hits) < limit
+            allowed = len(hits) + cost <= limit
             if allowed:
-                hits.append(current)
+                hits.extend([current] * cost)
             if hits:
                 self._hits[key] = (hits, window)
             else:

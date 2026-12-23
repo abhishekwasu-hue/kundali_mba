@@ -48,6 +48,9 @@ class Settings(BaseSettings):
     horoscope_no_repeat_days: int = 30
     horoscope_seen_keep_days: int = 430  # past the furthest date a horoscope can be asked for
     compute_limit_per_hour: int = 120  # heavy calculations per user or address
+    public_compute_limit_per_hour: int = 20  # festival years and panchang months not in the cache, per address
+    muhurta_max_days: int = 90  # longest range of one search; the app's date picker must match
+    muhurta_days_per_hour: int = 720  # days searched per user
     max_questions: int = 5
     guest_retention_days: int = 7
     generate_limit_per_hour: int = 10
