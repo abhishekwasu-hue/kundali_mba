@@ -161,3 +161,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B124 | Shipping | No partner, no shipping fee; staff enter tracking by hand. | Owner to choose a partner and fee. |
 | B125 | Live session refunds | Full refund before start or if called off; a buyer may cancel 10 minutes after a start that did not happen, the session is called off after 30. A host can start and end at once, which marks tickets done with no refund; an alert `liveEndedEarly` is raised when a session is ended before a quarter of its length. | Owner to confirm the minutes, and decide whether such a session is refunded. |
 | B126 | Retention of order addresses | Cleared 30 days after the order is over, and on account deletion. | Lawyer to confirm the period. |
+| B130 | Backup encryption key and offsite copy | Passphrase file made by `setup_vps.sh`; no offsite target. | Owner to keep a copy of the key off the server, or give a public key and set `BACKUP_OFFSITE`. |
+| B131 | Where alerts and errors go | Log files only (`ALERT_CMD` empty, no error service). | An outside uptime check and an alert channel are the owner's choice. |
+| B132 | Android camera and microphone permissions in a release without calls | Left in the manifest. | Decide before the phase A upload (`docs/LAUNCH.md`). |
+| B133 | Android end-to-end test on an emulator (section 12) | Not built: CI builds a debug APK only; web flows are tested end to end. | No emulator available while building; test on real phones. |

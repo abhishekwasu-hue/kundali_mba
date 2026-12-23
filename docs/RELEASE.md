@@ -18,13 +18,56 @@ If the certificate step fails, the script says so and stops: fix the DNS record 
 
 Update: `git pull && sudo docker compose up -d --build` (database migrations run when `api` starts).
 
-Backups: `/var/backups/kundli/`, 14 days, readable by root only. To restore (this **replaces** the current database):
+### Backups and restore
+
+Nightly at 02:30 (`deploy/backup.sh`): `pg_dump`, encrypted with gpg, to `/var/backups/kundli/`, kept 14 days (`BACKUP_KEEP_DAYS` can only shorten this).
+Place names are left out (public data). Encryption uses `BACKUP_GPG_RECIPIENT` (a public key imported into root's
+keyring; the private key stays with the owner) or the passphrase file that `setup_vps.sh` creates in
+`/root/kundli-backup.passphrase`. **Copy that file off the server.** `BACKUP_OFFSITE` (an rsync destination) sends each
+file away and deletes expired files there, so the destination must
+allow deleting (no object lock or versioning longer than 14 days); a failed copy is reported by `watch.sh` after 26
+hours. Without it a lost server loses its backups too. A server set up with the earlier script has no key: run
+`setup_vps.sh` again, or backups stop with an error.
+
+Restore (this **replaces** the current database):
 
     docker compose stop api
-    docker compose exec -T db sh -c 'dropdb -U $POSTGRES_USER $POSTGRES_DB && createdb -U $POSTGRES_USER $POSTGRES_DB'
-    gunzip -c FILE.sql.gz | docker compose exec -T db sh -c 'psql -v ON_ERROR_STOP=1 -U $POSTGRES_USER -d $POSTGRES_DB'
+    bash deploy/restore.sh /var/backups/kundli/FILE.dump.gpg --replace
     docker compose start api
     docker compose exec -T api python -m backend.tools.load_gazetteer --data /srv/backend/data
+
+The script prints the database it will write to. The old data is dropped and the backup loaded in one transaction, so
+a backup that cannot be restored changes nothing. With a managed database (`BACKUP_DB_URL` set) the target must be
+named, or the script refuses: `RESTORE_DB_URL='postgresql://...' bash deploy/restore.sh FILE --replace`.
+
+The restore test (`python tools/restore_test.py postgresql://USER:PASSWORD@127.0.0.1:5432/postgres`) backs up,
+restores and compares every table on a local PostgreSQL, and checks that damaged or wrong-key files are refused. CI
+runs it. It uses the scripts' direct-connection path, not `docker compose exec`: run one restore by hand on the VPS.
+
+### Monitoring
+
+- `GET /api/health` (process up), `GET /api/health/ready` (200 only when the database answers).
+- `deploy/watch.sh`, every 5 minutes: readiness, a backup in the last 26 hours, disk under 90%, certificate over 14
+  days. Problems go to `/var/log/kundli-watch.log` and to the command in `ALERT_CMD`.
+- Metrics (Prometheus text): set `METRICS_TOKEN`, then inside the server
+  `docker compose exec api python -c "import os,urllib.request as u; print(u.urlopen(u.Request('http://127.0.0.1:8000/api/metrics', headers={'Authorization': 'Bearer '+os.environ['METRICS_TOKEN']})).read().decode())"`.
+  Nginx answers 404 for the path from outside. Counters start at zero after a restart.
+- Errors: with `APP_ENV=production` every logged exception keeps its type and code lines, not its message, and is
+  counted in `kundli_errors_total`. Read them with `docker compose logs api`. No error service is installed; a
+  self-hosted Sentry-compatible one can be added later. Text that code puts into a log message itself is not filtered.
+
+### Splitting the server
+
+One VPS is the default. Thresholds below are starting points, **not measured**:
+
+- Media first: move LiveKit and coturn to their own server when peak CPU passes 60% or peak traffic 50% of the line
+  (`docs/REALTIME.md`); change `LIVEKIT_*` and `TURN_*`.
+- Managed database: when disk or memory pressure comes from PostgreSQL. Set `DATABASE_URL` for `api` in
+  `docker-compose.yml`, keep `DB_POOL_SIZE` x 3 under the database's connection limit, and set `BACKUP_DB_URL` (a libpq
+  URL; `pg_dump` of the same or a newer major version must be installed on the app server).
+- More than one API process needs `REDIS_URL` for chat, and moves the in-memory rate limits to per-process (B8).
+
+The stored launch steps are in `docs/LAUNCH.md`.
 
 Usage and LLM cost: sign in with an admin email, then `GET /api/v1/admin/stats` with that token.
 
@@ -87,9 +130,13 @@ Play Console:
 
 Increase `version:` in `app/pubspec.yaml` for every upload.
 
+CI builds a debug APK on every push (artifact `app-debug-apk`, 14 days) for trying on phones. Set the repository
+variable `API_BASE` to point it at a server; without it the API address is a placeholder.
+
 ## 3. iOS
 
-The project is created for iOS (`app/ios`), but it can only be compiled on a Mac with Xcode. This has not been done.
+Later (owner, 2026-12-23). The Flutter `ios` folder exists; it can only be compiled on a Mac with Xcode, which has
+not been done, and nothing iOS-specific is prepared.
 
 ## 4. Local development
 
@@ -139,7 +186,7 @@ else installed (no Docker, curl, cron or firewall). Not a real VPS.
 
 **Checked on the running stack:** web page over HTTPS 200; HTTP redirects (301); `/api/health` ok; `/api/docs` 404;
 place search in Marathi; a guest kundli to `ready`; its PDF downloaded; all four containers healthy; firewall open on
-22, 80 and 443 only; the renewal command from cron runs; backup written, then restored with the steps in section 1 and
+22, 80 and 443 only; the renewal command from cron runs; backup written, then restored (with the unencrypted backup of that date) and
 the same report and PDF read back.
 
 **Problems found and fixed:**
