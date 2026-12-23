@@ -35,9 +35,9 @@ def test_yogini_periods(chart):
 
 def test_char_years():
     assert char_years(0, signs(mars=0)) == 12  # Aries lord at home
-    assert char_years(0, signs(mars=3)) == 2  # 4th from Aries, debilitated in Cancer: 3 - 1
-    assert char_years(0, signs(mars=9)) == 10  # 10th, exalted: 9 + 1
-    assert char_years(3, signs(moon=1)) == 3  # Cancer counts backwards: 3rd sign, Moon exalted: 2 + 1
+    assert char_years(0, signs(mars=3)) == 3  # 4th from Aries; debilitation changes nothing
+    assert char_years(0, signs(mars=9)) == 9  # 10th; exaltation changes nothing
+    assert char_years(3, signs(moon=1)) == 2  # Cancer counts backwards: 3rd sign
     assert char_years(7, signs(mars=7, ketu=7)) == 12
     assert char_years(7, signs(mars=7, ketu=9)) == 2  # only Ketu is away: Scorpio to Capricorn
     assert char_years(10, signs(saturn=11, rahu=2, sun=2)) == 8  # Rahu has company: 9th, backwards

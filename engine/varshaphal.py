@@ -1,5 +1,8 @@
 """Tajika annual chart: the solar return, Muntha, the year lord and the Mudda dasha.
 
+The return that belongs to a calendar year can fall a little outside it: for a birth in early January the year's
+return may be on 31 December of the previous year.
+
 `basis` strings name the source only; they are not for user-facing reports.
 """
 
@@ -12,7 +15,6 @@ from engine.constants import EXALTATION, SEVEN, SIGN_LORDS, VIMSHOTTARI
 from engine.daily import _zone
 from engine.ephemeris import EphemerisRangeError, get_ephemeris
 from engine.models import BirthInput, Chart, DashaPeriod
-from engine.positions import natural_relation
 from engine.timezones import jd_to_datetime
 from engine.vargas import varga_sign
 
@@ -22,7 +24,10 @@ BASIS = {
     "muntha": f"{TAJIKA}: the lagna moved forward one sign for each completed year",
     "office_bearers": f"{TAJIKA}: the five claimants to the lordship of the year",
     "strength": f"{TAJIKA}: Pancha-vargiya bala (sign, exaltation, hadda, drekkana, navamsa)",
+    "friendship": f"{TAJIKA}: friends and enemies by position in the annual chart",
+    "drekkana": f"{TAJIKA}: decans ruled in weekday-lord order from Mars in Aries",
     "year_lord": f"{TAJIKA}: the strongest claimant that aspects the annual lagna, else the Muntha lord",
+    "moon_year_lord": f"{TAJIKA}: the Moon hands the year to the planet in itthashala with her, else her sign lord",
     "mudda": "Widely published standard method: Mudda dasha, Vimshottari proportions over one year",
 }
 
@@ -43,7 +48,7 @@ jupiter 6 venus 11 saturn 18 mercury 24 mars 30
 mercury 7 venus 17 jupiter 21 mars 28 saturn 30
 saturn 6 mercury 14 jupiter 21 venus 28 mars 30
 mars 7 venus 11 mercury 19 jupiter 24 saturn 30
-jupiter 12 venus 17 mercury 21 saturn 26 mars 30
+jupiter 12 venus 17 mercury 21 mars 26 saturn 30
 mercury 7 jupiter 14 venus 22 saturn 26 mars 30
 mercury 7 venus 13 jupiter 20 mars 25 saturn 30
 venus 12 jupiter 16 mercury 19 mars 28 saturn 30
@@ -52,6 +57,10 @@ HADDA = [[(w[i], int(w[i + 1])) for i in range(0, 10, 2)] for w in (r.split() fo
 # Mudda dasha order: the remainder of (birth nakshatra number + completed years - 2) by nine, 1 = Sun ... 0 = Venus.
 MUDDA_ORDER = ["sun", "moon", "mars", "rahu", "jupiter", "saturn", "mercury", "ketu", "venus"]
 _VIMSHOTTARI_YEARS = dict(VIMSHOTTARI)
+# Lords of the thirty-six decans from 0 Aries, repeating.
+DECAN_LORDS = ["mars", "sun", "venus", "mercury", "moon", "saturn", "jupiter"]
+# Deeptamsha: the orb of each planet in degrees.
+DEEPTAMSHA = {"sun": 15, "moon": 12, "mars": 8, "mercury": 7, "jupiter": 9, "venus": 7, "saturn": 9}
 
 
 class Strength(BaseModel):
@@ -91,25 +100,30 @@ def solar_return(natal_sun: float, near_jd: float, ayanamsa: str, apparent: bool
     return jd
 
 
-def _relation(planet: str, lord: str, own: float) -> float:
-    """Share of the full points: own 1, friend 3/4, neutral 1/2, enemy 1/4."""
+def decan_lord(longitude: float) -> str:
+    return DECAN_LORDS[int(longitude % 360 // 10) % 7]
+
+
+def _relation(planet: str, lord: str, own: float, signs: dict[str, int]) -> float:
+    """Share of the full points: own 1, friend 3/4, neutral 1/2, enemy 1/4, by where the lord stands."""
     if planet == lord:
         return own
-    return own * {1: 0.75, 0: 0.5, -1: 0.25}[natural_relation(planet, lord)]
+    place = (signs[lord] - signs[planet]) % 12 + 1
+    return own * (0.75 if place in (3, 5, 9, 11) else 0.25 if place in (1, 4, 7, 10) else 0.5)
 
 
-def pancha_vargiya(planet: str, longitude: float) -> float:
-    """Five-fold strength of one of the seven planets, out of 20."""
+def pancha_vargiya(planet: str, longitude: float, signs: dict[str, int]) -> float:
+    """Five-fold strength of one of the seven planets, out of 20. `signs` are those of the annual chart."""
     sign, degree = int(longitude % 360 // 30), longitude % 30
     hadda = next(lord for lord, limit in HADDA[sign] if degree < limit)
     exalted_sign, exalted_degree = EXALTATION[planet]
     from_fall = abs((longitude - (exalted_sign * 30 + exalted_degree + 180) + 180) % 360 - 180)
     total = (
-        _relation(planet, SIGN_LORDS[sign], 30)
+        _relation(planet, SIGN_LORDS[sign], 30, signs)
         + from_fall / 9  # 20 at deep exaltation, 0 at deep debilitation
-        + _relation(planet, hadda, 15)
-        + _relation(planet, SIGN_LORDS[varga_sign(longitude, 3)], 10)
-        + _relation(planet, SIGN_LORDS[varga_sign(longitude, 9)], 5)
+        + _relation(planet, hadda, 15, signs)
+        + _relation(planet, decan_lord(longitude), 10, signs)
+        + _relation(planet, SIGN_LORDS[varga_sign(longitude, 9)], 5, signs)
     )
     return total / 4
 
@@ -117,6 +131,23 @@ def pancha_vargiya(planet: str, longitude: float) -> float:
 def aspects_sign(from_sign: int, to_sign: int) -> bool:
     """Tajika aspect by sign: all places but the 2nd, 6th, 8th and 12th."""
     return (to_sign - from_sign) % 12 + 1 not in (2, 6, 8, 12)
+
+
+def itthashala(fast: str, fast_longitude: float, slow: str, slow_longitude: float) -> bool:
+    """The faster planet aspects the slower one, is behind it in degree and within the mean of their orbs."""
+    behind = slow_longitude % 30 - fast_longitude % 30
+    in_aspect = aspects_sign(int(fast_longitude % 360 // 30), int(slow_longitude % 360 // 30))
+    return in_aspect and 0 <= behind <= (DEEPTAMSHA[fast] + DEEPTAMSHA[slow]) / 2
+
+
+def moon_year_lord(longitudes: dict[str, float], signs: dict[str, int], trirashi_lord: str) -> str:
+    """Who rules the year when the choice falls on the Moon."""
+    partners = [p for p in SEVEN if p != "moon" and itthashala("moon", longitudes["moon"], p, longitudes[p])]
+    if partners:
+        return max(partners, key=lambda p: pancha_vargiya(p, longitudes[p], signs))
+    if trirashi_lord == "moon":
+        return "moon"
+    return SIGN_LORDS[signs["moon"]]  # the Moon herself when she is in Cancer
 
 
 def mudda_lord(birth_nakshatra: int, completed_years: int) -> str:
@@ -185,11 +216,13 @@ def varshaphal(natal: Chart, year: int, latitude: float | None = None, longitude
         "trirashi_lord": (TRIRASHI_DAY if day_return else TRIRASHI_NIGHT)[lagna],
         "day_night_lord": SIGN_LORDS[chart.planets[moon_or_sun].sign],
     }
+    signs = {name: p.sign for name, p in chart.planets.items()}
+    longitudes = {name: p.longitude for name, p in chart.planets.items()}
     claimants = [
         Strength(
             planet=p,
             offices=[name for name, lord in offices.items() if lord == p],
-            bala=round(pancha_vargiya(p, chart.planets[p].longitude), 2),
+            bala=round(pancha_vargiya(p, longitudes[p], signs), 2),
             aspects_lagna=aspects_sign(chart.planets[p].sign, lagna),
         )
         for p in SEVEN
@@ -197,6 +230,8 @@ def varshaphal(natal: Chart, year: int, latitude: float | None = None, longitude
     ]
     claimants.sort(key=lambda c: (-c.bala, -len(c.offices)))
     year_lord = next((c.planet for c in claimants if c.aspects_lagna), offices["muntha_lord"])
+    if year_lord == "moon":
+        year_lord = moon_year_lord(longitudes, signs, offices["trirashi_lord"])
     return Varshaphal(
         year=year,
         completed_years=years,

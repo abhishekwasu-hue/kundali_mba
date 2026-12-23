@@ -34,6 +34,7 @@ def on(calendar, name):
         ("dhanteras", date(2025, 10, 18)),
         ("bali_pratipada", date(2025, 10, 22)),
         ("tripuri_purnima", date(2025, 11, 5)),
+        ("lakshmi_puja", date(2025, 10, 20)),  # a convention choice: some Maharashtra almanacs print the 21st
     ],
 )
 def test_published_dates(mr_2025, name, day):
@@ -64,3 +65,22 @@ def test_month_systems_differ_only_in_the_dark_half():
     janmashtami = next(f for f in hi.festivals if f.id == "janmashtami")
     assert janmashtami.month == "bhadrapada" and janmashtami.date == date(2025, 8, 15)
     assert on(hi, "karwa_chauth") == [date(2025, 10, 10)] and on(hi, "vat_purnima") == []
+
+
+def test_published_dates_of_2026():
+    cal = festival_calendar(2026, *PUNE, "mr")
+    assert on(cal, "janmashtami") == [date(2026, 9, 4)]  # midnight misses the tithi on both days
+    assert on(cal, "akshaya_tritiya") == [date(2026, 4, 19)]
+    assert on(cal, "bhau_beej") == [date(2026, 11, 11)]
+    pradosh = on(cal, "pradosh")
+    assert date(2026, 3, 1) in pradosh and date(2026, 2, 28) not in pradosh
+
+
+def test_kshaya_month_keeps_the_festivals_of_both_names():
+    found = []
+    for year in (1982, 1983):
+        cal = festival_calendar(year, *PUNE)
+        found += [f for f in cal.festivals if "kshaya_month" in f.flags]
+        for name in ("vasant_panchami", "maha_shivratri", "datta_jayanti"):
+            assert len(on(cal, name)) == 1, (year, name)
+    assert found and len({f.date.month for f in found}) <= 2

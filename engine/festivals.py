@@ -1,8 +1,10 @@
 """Festival and vrat calendar for a civil year and a place.
 
 Each festival is a lunar month, a tithi and the moment of the day at which that tithi has to be running. If it is
-running at that moment on two days, the first is taken (the second for Ekadashi); if on neither, the
-sunrise-to-sunrise day on which the tithi begins (for moonrise rules, the day that has it at sunrise).
+running at that moment on two days, the first is taken (the second for Ekadashi and Bhau Beej); if on neither, the
+sunrise-to-sunrise day on which the tithi begins (for moonrise and night rules, the day that has it at sunrise,
+which is the second). Pradosh and Vinayaki use a whole period of the day and take the day on which the tithi covers
+more of it.
 `month` in the rules is always the amanta month; the setting only changes the name that is reported.
 `basis` strings name the source only; they are not for user-facing reports.
 """
@@ -19,7 +21,13 @@ from engine.lunar import MONTH_BASIS, MONTHS, MonthSystem, Tithi, month_name, ti
 from engine.models import EngineSettings
 
 Tradition = Literal["mr", "hi"]
-Moment = Literal["sunrise", "madhyahna", "aparahna", "pradosh", "nishita", "moonrise"]
+Moment = Literal[
+    "sunrise", "purvahna", "madhyahna", "aparahna", "pradosh", "nishita", "moonrise", "madhyahna_kaal", "pradosh_kaal"
+]
+NIGHT = ("pradosh", "nishita", "moonrise", "pradosh_kaal")
+# Periods as fractions of the day (sunrise to sunset) or of the night (sunset to sunrise).
+DAY_PERIODS = {"madhyahna_kaal": (0.4, 0.6)}  # the third fifth of the day
+NIGHT_PERIODS = {"pradosh_kaal": (0.0, 0.2)}  # the first fifth of the night
 
 STANDARD = "Widely published standard method (drik almanac practice)"
 CHINTAMANI = "Muhurta Chintamani tradition, widely published observance rule"
@@ -40,7 +48,7 @@ FESTIVALS = [
     Rule("gudi_padwa", "chaitra", 1, "sunrise"),
     Rule("ram_navami", "chaitra", 9, "madhyahna"),  # birth at midday
     Rule("hanuman_jayanti", "chaitra", 15, "sunrise"),
-    Rule("akshaya_tritiya", "vaishakha", 3, "sunrise", CHINTAMANI),
+    Rule("akshaya_tritiya", "vaishakha", 3, "purvahna", CHINTAMANI),
     Rule("buddha_purnima", "vaishakha", 15, "sunrise"),
     Rule("vat_savitri", "vaishakha", 30, "madhyahna", traditions=("hi",)),  # purnimanta Jyeshtha amavasya
     Rule("vat_purnima", "jyeshtha", 15, "madhyahna", traditions=("mr",)),
@@ -60,7 +68,7 @@ FESTIVALS = [
     Rule("naraka_chaturdashi", "ashwina", 29, "sunrise"),
     Rule("lakshmi_puja", "ashwina", 30, "pradosh"),
     Rule("bali_pratipada", "kartika", 1, "sunrise"),
-    Rule("bhau_beej", "kartika", 2, "aparahna"),
+    Rule("bhau_beej", "kartika", 2, "aparahna", later=True),
     Rule("prabodhini_ekadashi", "kartika", 11, "sunrise", later=True),
     Rule("tulsi_vivah", "kartika", 12, "pradosh"),
     Rule("tripuri_purnima", "kartika", 15, "pradosh"),
@@ -74,9 +82,9 @@ VRATS = [
     Rule("ekadashi", "", 11, "sunrise", later=True),
     Rule("ekadashi", "", 26, "sunrise", later=True),
     Rule("sankashti_chaturthi", "", 19, "moonrise"),
-    Rule("vinayaki_chaturthi", "", 4, "madhyahna"),
-    Rule("pradosh", "", 13, "pradosh"),
-    Rule("pradosh", "", 28, "pradosh"),
+    Rule("vinayaki_chaturthi", "", 4, "madhyahna_kaal"),
+    Rule("pradosh", "", 13, "pradosh_kaal"),
+    Rule("pradosh", "", 28, "pradosh_kaal"),
     Rule("purnima", "", 15, "sunrise"),
     Rule("amavasya", "", 30, "sunrise"),
 ]
@@ -91,7 +99,7 @@ class Festival(BaseModel):
     tithi: str = ""
     rule: str  # the moment of the day the tithi was tested at
     basis: str
-    flags: list[str] = []  # "angarki" (Sankashti on a Tuesday), "tithi_missed_moment"
+    flags: list[str] = []  # "angarki" (Sankashti on a Tuesday), "tithi_missed_moment", "kshaya_month"
 
 
 class FestivalCalendar(BaseModel):
@@ -124,6 +132,15 @@ class _Days:
             self._sun[day] = (rise, sset, following)
         return self._sun[day]
 
+    def overlap(self, day: Date, name: Moment, tithi: Tithi) -> float:
+        """Days of the named period that the tithi covers."""
+        rise, sset, following = self.sun(day)
+        if name in DAY_PERIODS:
+            (a, b), start, length = DAY_PERIODS[name], rise, sset - rise
+        else:
+            (a, b), start, length = NIGHT_PERIODS[name], sset, following - sset
+        return max(0.0, min(tithi.end, start + b * length) - max(tithi.start, start + a * length))
+
     def moment(self, day: Date, name: Moment) -> float:
         rise, sset, following = self.sun(day)
         if name == "moonrise":
@@ -131,6 +148,7 @@ class _Days:
             return sset if moon is None else moon
         return {
             "sunrise": rise,
+            "purvahna": rise + (sset - rise) * 0.4,  # late in the forenoon
             "madhyahna": rise + (sset - rise) / 2,
             "aparahna": rise + (sset - rise) * 0.7,  # middle of the fourth fifth of the day
             "pradosh": sset + (following - sset) * 0.05,  # early in the first fifth of the night
@@ -142,20 +160,20 @@ def _observed(days: _Days, tithi: Tithi, moment: Moment, later: bool = False) ->
     """(date, whether the tithi was running at the moment on that date)."""
     start = datetime(2000, 1, 1) + timedelta(days=tithi.start - 2451544.5)
     first = start.date() - timedelta(days=2)
-    hits = [
-        day
-        for day in (first + timedelta(days=k) for k in range(5))
-        if tithi.start <= days.moment(day, moment) < tithi.end
-    ]
-    if hits:
-        return hits[-1 if later else 0], True
-    if moment == "moonrise":  # then the day that has the tithi at sunrise
-        for k in range(5):
-            day = first + timedelta(days=k)
+    around = [first + timedelta(days=k) for k in range(5)]
+    if moment in DAY_PERIODS or moment in NIGHT_PERIODS:
+        covered = [days.overlap(day, moment, tithi) for day in around]
+        if max(covered) > 0:
+            return around[covered.index(max(covered))], True
+    else:
+        hits = [day for day in around if tithi.start <= days.moment(day, moment) < tithi.end]
+        if hits:
+            return hits[-1 if later else 0], True
+    if moment in NIGHT:  # then the day that has the tithi at sunrise
+        for day in around:
             if tithi.start <= days.sun(day)[0] < tithi.end:
                 return day, False
-    for k in range(5):
-        day = first + timedelta(days=k)
+    for day in around:
         rise, _, following = days.sun(day)
         if rise <= tithi.start < following:
             return day, False
@@ -181,16 +199,19 @@ def festival_calendar(
     out: list[Festival] = []
 
     def add(rule: Rule, tithi: Tithi, kind: str) -> None:
+        month = MONTHS.index(rule.month) if rule.month else tithi.month
         day, hit = _observed(days, tithi, rule.moment, rule.later)
         flags = [] if hit else ["tithi_missed_moment"]
         if rule.id == "sankashti_chaturthi" and day.weekday() == 1:
             flags.append("angarki")
+        if tithi.also is not None:
+            flags.append("kshaya_month")
         out.append(
             Festival(
                 id=rule.id,
                 date=day,
                 kind=kind,
-                month=month_name(tithi.month, tithi.adhik, tithi.number, system),
+                month=month_name(month, tithi.adhik, tithi.number, system),
                 adhik=tithi.adhik,
                 tithi=TITHIS[tithi.number - 1],
                 rule=rule.moment,
@@ -206,7 +227,8 @@ def festival_calendar(
             if rule.tithi == tithi.number:
                 add(rule, tithi, "vrat")
         for rule in yearly:
-            if rule.tithi == tithi.number and MONTHS.index(rule.month) == tithi.month and not tithi.adhik:
+            in_month = MONTHS.index(rule.month) in (tithi.month, tithi.also)
+            if rule.tithi == tithi.number and in_month and not tithi.adhik:
                 add(rule, tithi, "festival")
 
     # Makar Sankranti: the Sun enters sidereal Capricorn; after sunset the observance moves to the next day.

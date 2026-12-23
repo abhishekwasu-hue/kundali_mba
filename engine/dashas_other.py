@@ -5,7 +5,7 @@
 
 from datetime import date, timedelta
 
-from engine.constants import EXALTATION, NODE_EXALTATION, SIGN_LORDS, SIGNS
+from engine.constants import SIGN_LORDS, SIGNS
 from engine.models import Chart, DashaPeriod
 from engine.positions import NAK
 from engine.timezones import jd_to_datetime
@@ -14,7 +14,7 @@ BASIS = {
     "yogini": "BPHS tradition: Yogini dasha of thirty-six years from the Moon's nakshatra",
     "yogini_antar": "Widely published standard method: sub-periods in proportion, starting with the period's own",
     "char_order": "Jaimini tradition, widely published K. N. Rao method: direction from the ninth sign",
-    "char_years": "Jaimini tradition, widely published K. N. Rao method: count from the sign to its lord, less one",
+    "char_years": "Jaimini tradition, widely published K. N. Rao method: count to the sign's lord, less one; no exaltation change",
     "char_antar": "Jaimini tradition, widely published K. N. Rao method: twelve equal parts, own sign last",
 }
 
@@ -67,19 +67,9 @@ def _count(sign: int, to: int) -> int:
     return ((to - sign) if sign in DIRECT_SIGNS else (sign - to)) % 12 + 1
 
 
-def _exaltation(planet: str) -> int:
-    return NODE_EXALTATION[planet] if planet in NODE_EXALTATION else EXALTATION[planet][0]
-
-
 def _years_to(sign: int, lord: str, signs: dict[str, int]) -> int:
-    at = signs[lord]
-    years = _count(sign, at) - 1 or 12  # lord in its own sign: twelve years
-    if at != sign:
-        if at == _exaltation(lord):
-            years += 1
-        elif at == (_exaltation(lord) + 6) % 12:
-            years -= 1
-    return max(years, 1)
+    # K. N. Rao: nothing is added or taken away for an exalted or debilitated lord.
+    return _count(sign, signs[lord]) - 1 or 12  # lord in its own sign: twelve years
 
 
 def char_years(sign: int, signs: dict[str, int]) -> int:

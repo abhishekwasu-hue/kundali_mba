@@ -1,7 +1,8 @@
 """Tithi boundaries over a long span, and the lunar month each tithi belongs to.
 
 Months are named by the amanta rule: the sidereal sign of the Sun at the new moon that opens the month (Sun in Pisces
-opens Chaitra). A month with no solar ingress is adhik and carries the name of the one after it.
+opens Chaitra). A month with no solar ingress is adhik and carries the name of the one after it. A month with two
+ingresses is kshaya: it carries its own name and the next one, so that neither name's observances are lost.
 """
 
 from typing import Literal, NamedTuple
@@ -24,6 +25,7 @@ class Tithi(NamedTuple):
     end: float
     month: int  # amanta, 0 = chaitra
     adhik: bool
+    also: int | None = None  # the second month name of a kshaya month
 
 
 def _elongation(jds, ayanamsa: str) -> np.ndarray:
@@ -54,7 +56,8 @@ def tithi_span(first_jd: float, last_jd: float, ayanamsa: str = "lahiri") -> lis
         start, end = float(edges[i]), float(edges[i + 1])
         if end < first_jd or start > last_jd:
             continue
-        out.append(Tithi(int(number), start, end, (signs[k] + 1) % 12, signs[k] == signs[k + 1]))
+        also = (signs[k] + 2) % 12 if (signs[k + 1] - signs[k]) % 12 == 2 else None
+        out.append(Tithi(int(number), start, end, (signs[k] + 1) % 12, signs[k] == signs[k + 1], also))
     return out
 
 

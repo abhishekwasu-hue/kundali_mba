@@ -4,7 +4,16 @@ import pytest
 
 from engine.chart import compute_chart
 from engine.models import BirthInput
-from engine.varshaphal import HADDA, aspects_sign, mudda_dasha, mudda_lord, pancha_vargiya, varshaphal
+from engine.varshaphal import (
+    HADDA,
+    aspects_sign,
+    decan_lord,
+    moon_year_lord,
+    mudda_dasha,
+    mudda_lord,
+    pancha_vargiya,
+    varshaphal,
+)
 
 BIRTH = BirthInput(birth_date=date(1990, 8, 15), birth_time=time(10, 30), latitude=18.52, longitude=73.86)
 
@@ -32,7 +41,7 @@ def test_solar_return_and_muntha(natal):
     assert 365.2 < v.end_jd - v.start_jd < 365.3
     assert v.completed_years == 36 and v.muntha_sign == natal.lagna.sign  # 36 is three full rounds
     assert abs((v.chart.birth.birth_date - date(2026, 8, 15)).days) <= 2
-    assert v.year_lord in [c.planet for c in v.claimants] or v.year_lord == v.muntha_lord
+    assert v.year_lord != "moon" or v.chart.planets["moon"].sign == 3
     assert v.mudda[0].start == v.chart.birth.birth_date
     assert abs(v.mudda[-1].end - (v.mudda[0].start + timedelta(days=365))) <= timedelta(days=1)
 
@@ -44,11 +53,31 @@ def test_mudda_order():
     assert [(p.end - p.start).days for p in periods][:3] == [18, 30, 21]
 
 
+def test_tajika_decans_and_sagittarius_hadda():
+    assert [decan_lord(x) for x in (0, 10, 20)] == ["mars", "sun", "venus"]
+    assert [decan_lord(x) for x in (30, 40, 50)] == ["mercury", "moon", "saturn"]
+    assert [decan_lord(x) for x in (60, 70, 80)] == ["jupiter", "mars", "sun"]
+    assert HADDA[8] == [("jupiter", 12), ("venus", 17), ("mercury", 21), ("mars", 26), ("saturn", 30)]
+
+
 def test_strength_and_aspect():
-    # Sun at deep exaltation, 10 Aries: sign of a friend (22.5), 20, Venus hadda (enemy, 3.75),
-    # second drekkana Leo, its own (10), navamsa Cancer (friend, 3.75).
-    assert pancha_vargiya("sun", 10.0) == pytest.approx((22.5 + 20 + 3.75 + 10 + 3.75) / 4)
+    # Sun at deep exaltation, 10 Aries. Mars (sign) in the 3rd from him: friend, 22.5. Exaltation 20. Venus (hadda)
+    # in the 2nd: neutral, 7.5. The second decan is his own, 10. Moon (navamsa Cancer) in the 4th: enemy, 1.25.
+    signs = {"sun": 0, "mars": 2, "venus": 1, "moon": 3}
+    assert pancha_vargiya("sun", 10.0, signs) == pytest.approx((22.5 + 20 + 7.5 + 10 + 1.25) / 4)
     assert aspects_sign(0, 6) and not aspects_sign(0, 5)
+
+
+def test_moon_as_year_lord():
+    def lord(moon, jupiter, trirashi="sun"):
+        longitudes = dict.fromkeys(["sun", "mars", "mercury", "venus", "saturn"], 0.0)  # all behind the Moon
+        longitudes |= {"moon": moon, "jupiter": jupiter}
+        return moon_year_lord(longitudes, {p: int(x // 30) for p, x in longitudes.items()}, trirashi)
+
+    assert lord(35, 100) == "jupiter"  # Moon 5 Taurus applies to Jupiter 10 Cancer
+    assert lord(45, 100) == "venus"  # past him: the Moon's sign lord
+    assert lord(45, 100, "moon") == "moon"
+    assert lord(105, 0) == "moon"  # in Cancer
 
 
 def test_year_before_birth(natal):
