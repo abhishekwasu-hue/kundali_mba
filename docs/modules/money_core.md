@@ -43,7 +43,13 @@ Refunds to source go to the lot's payment and cannot exceed what remains in it.
 - `POST /me/wallet/recharges {quote_id}` (Idempotency-Key), `GET /me/wallet`,
   `PUT /admin/billing/routes|user-choice|prices` (role admin, audit-logged).
 - A store purchase is sold at the store's price, so a quote with a coupon is refused on Play and StoreKit.
-- Play and Apple answer `paymentsUnavailable` until an adapter is installed in `money/gateway.py` `STORES`.
+- Play (`money/play.py`) answers `paymentsUnavailable` until every `PLAY_*` setting is there; Apple always does
+  (no adapter yet).
+- Play: one-time products are verified with `purchases.productsv2`, subscriptions with `subscriptionsv2`; the server
+  consumes or acknowledges after the grant. Notifications (`/webhooks/play`, an authenticated Pub/Sub push) grant
+  and acknowledge purchases the app never reported, book renewals and record refunds; the daily reconciliation also
+  reads `voidedpurchases`. A notification's product must be the order's (alert `productMismatch`).
+- User choice billing is not built into the app: `play_user_choice` must stay off.
 - Refunds of store purchases are made in the store and recorded from its notification.
 
 ## Refunds, subscriptions and stray money

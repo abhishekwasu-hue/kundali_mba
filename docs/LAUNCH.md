@@ -49,10 +49,46 @@ Content
 
 Money (before phase A sells)
 - [ ] Razorpay test mode: purchase, webhook, refund, reconciliation; then live keys with one small real purchase
-- [ ] **To be built first: the app has no payment SDK** (`app/lib/payments.dart` has no provider), neither Razorpay
-      checkout on the web nor Play billing on Android, and there is no real Play store adapter on the server. With keys
-      and prices alone the app still says payments are not available, so phase A can sell nothing yet.
+- [ ] The app has both checkouts now (Razorpay on the web, Google Play in the Android app) and the server has the
+      Play adapter, built from the providers' documentation and tested against stand-ins only. Set up as in section 2a.
+- [ ] Android app: physical goods and puja bookings go to the card gateway by the routing rules, and the app has no
+      card gateway (only the website has). Sell them on the web, or have the Razorpay Android SDK added.
 - [ ] Payouts verified in Razorpay test mode before `RAZORPAY_PAYOUTS_LIVE=true`
+
+## 2a. Setting up the payment providers
+
+Nothing is offered until the keys are there: `/api/v1/meta` shows `payments: {gateway, play}`.
+
+Razorpay (website)
+- [ ] `.env`: `PAYMENT_GATEWAY=razorpay`, `RAZORPAY_KEY_ID`, `RAZORPAY_KEY_SECRET`, `RAZORPAY_WEBHOOK_SECRET`; then
+      `docker compose up -d` (the web container adds Razorpay to its content security policy from these)
+- [ ] Dashboard webhook `https://DOMAIN/api/v1/webhooks/razorpay` with that secret: `payment.captured`,
+      `payment.failed`, `order.paid`, `refund.processed`, `refund.failed`, `subscription.charged`,
+      `subscription.cancelled`, `subscription.completed`, `subscription.halted`
+- [ ] Automatic capture on; website and business details approved by Razorpay; a plan per subscription price
+- [ ] In a test-mode payment (card, UPI, netbanking, one subscription), watch the browser console: Razorpay publishes
+      no content-security-policy list, so a blocked host must be added to `deploy/nginx/web-csp.sh`
+- [ ] The web app now has a content security policy (only its start page was tried under it): with the console open,
+      see astrologer photos (`PHOTO_HOSTS`), a voice and a video call, a PDF download and share
+
+Google Play (Android app)
+- [ ] Play Console: payments profile; the app uploaded to a test track; one-time products for each report, recharge
+      amount and paid live session, subscriptions (one base plan each) for the plans; **the prices there must equal
+      the server's prices** (the server invoices its own). Ids go into `config/reports.yaml`, `config/billing.yaml`
+      and each live session
+- [ ] Google Cloud: enable the Google Play Android Developer API; a service account with a JSON key, invited in Play
+      Console with access to orders and subscriptions ("View financial data", "Manage orders and subscriptions")
+- [ ] Pub/Sub topic; give `google-play-developer-notifications@system.gserviceaccount.com` the publisher role; a push
+      subscription to `https://DOMAIN/api/v1/webhooks/play` with authentication on (its own service account; audience =
+      that URL). In Play Console, Monetisation setup: the topic, "subscriptions, voided purchases and all one-time
+      products"; send a test notification
+- [ ] `.env`: `PLAY_PACKAGE_NAME`, `PLAY_SERVICE_ACCOUNT_B64`, `PLAY_PUSH_AUDIENCE`, `PLAY_PUSH_SERVICE_ACCOUNT`
+- [ ] License testers; `PLAY_ALLOW_TEST_PURCHASES=true` only while testing. Buy, cancel, refund with revoke, a
+      renewal, a slow-card (pending) purchase, a purchase with the app closed before it returns
+- [ ] Keep user choice billing (`play_user_choice`) off: the app does not collect the token Google needs to have such
+      a payment reported
+- [ ] A refund that leaves the purchase with the buyer is not listed by Google's voided purchases: refund with revoke
+- [ ] The privacy text names Razorpay and Google as payment processors
 
 Calls (before phase C)
 - [ ] LiveKit and coturn on the VPS: firewall ports, a call between two phones on mobile data, the measurement in
