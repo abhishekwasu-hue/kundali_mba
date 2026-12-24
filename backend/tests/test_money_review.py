@@ -166,6 +166,15 @@ def test_promotional_credit_owes_nothing_when_it_returns(pair):
     books_agree()
 
 
+def test_a_rejected_refund_of_stray_money_touches_no_lot(client, user, admin, monkeypatch):
+    paid = recharge(client, user, 30000)
+    captured(client, paid, "pay_second")  # a second charge on the same order buys nothing
+    monkeypatch.setattr(gateway.Razorpay, "refund", lambda *a: ("rfnd_no", "failed"))
+    refund(client, admin, payment_of("pay_second").id, 30000)
+    assert balance(client, user) == 30000
+    books_agree()
+
+
 # -- MON-02: chargebacks ------------------------------------------------------------------------------------
 
 
