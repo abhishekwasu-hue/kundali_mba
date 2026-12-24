@@ -1,13 +1,16 @@
 """Regression tests for the independent review of 24-12-2026: SEC-01, SEC-02, RPT-08 and UI-02."""
 
 import threading
+import time
 from datetime import date, datetime
 
+import pytest
 from fastapi.testclient import TestClient
+from sqlalchemy import select
 
 from backend import i18n
-from backend.app import config, db, free, heavy, routes, site
-from backend.tests.test_free import PERSON, client, profile, user  # noqa: F401 - `client` is a fixture
+from backend.app import accounts, config, db, free, heavy, routes, site
+from backend.tests.test_free import PERSON, client, flag, profile, user  # noqa: F401 - `client` is a fixture
 
 API = "/api/v1"
 KUNDLI = {"name": "Asha", "lang": "en", "consent_age": True, "consent_storage": True,
@@ -63,7 +66,8 @@ def test_sec01_pdf_hourly_limit_and_full_queue(client, monkeypatch):  # noqa: F8
     assert [client.get(url, headers=me).status_code for _ in range(3)] == [200, 200, 429]  # busy was not counted
 
 
-def test_sec01_matching_pdf_and_report_calculations_have_a_cap(client):  # noqa: F811
+def test_sec01_matching_pdf_and_report_calculations_have_a_cap(client, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(heavy, "CALC_WAIT_SECONDS", 0.05)
     me = user(client)
     made = client.post(f"{API}/matching", json={"a": {"profile_id": profile(client, me)}, "b": PERSON}, headers=me)
     mine = uid(client, me)
@@ -142,3 +146,131 @@ def test_ui02_public_panchang_page_shows_the_weekday_of_its_date(client, monkeyp
     assert i18n.name("weekdays", "thursday", "mr") in page.text and i18n.fmt_date(day, "mr") in page.text
     assert i18n.name("nakshatras", full["nakshatra"][0]["id"], "mr") in page.text
     assert full["vara"] == "thursday"
+
+
+# -- the verification review of the fixes ------------------------------------------------------------------
+
+
+def test_kundlis_asked_for_together_wait_their_turn(client, monkeypatch):  # noqa: F811
+    people = [user(client) for _ in range(6)]
+    # admission only: SQLite, unlike the server's PostgreSQL, refuses writers that come together
+    made = type("Made", (), {"id": "k", "status": "queued"})
+    monkeypatch.setattr(routes.service, "create_kundli", lambda *args: made)
+    monkeypatch.setattr(routes.notices, "record_kundli", lambda *args: None)
+    held = [heavy.calculation() for _ in range(heavy.CALCS_AT_ONCE)]
+    for gate in held:
+        gate.__enter__()
+    statuses = []
+    running = [threading.Thread(target=lambda h=h: statuses.append(
+        client.post(f"{API}/kundli", json=KUNDLI, headers=h).status_code)) for h in people]  # fmt: skip
+    try:
+        for thread in running:
+            thread.start()
+        deadline = time.monotonic() + 10
+        while heavy._calc_waiting < 6 and time.monotonic() < deadline:
+            time.sleep(0.01)
+        assert heavy._calc_waiting == 6 and not statuses
+    finally:
+        for gate in held:
+            gate.__exit__(None, None, None)
+        for thread in running:
+            thread.join(20)
+    assert statuses == [202] * 6 and heavy._calc_waiting == 0
+
+
+def test_the_wait_for_a_calculation_is_bounded(client, monkeypatch):  # noqa: F811
+    me = user(client)
+    held = [heavy.calculation() for _ in range(heavy.CALCS_AT_ONCE)]
+    for gate in held:
+        gate.__enter__()
+    try:
+        for waiters, wait in ((0, 30), (1, 0.05)):  # no room to wait; waited in vain
+            monkeypatch.setattr(heavy, "CALC_WAITERS", waiters)
+            monkeypatch.setattr(heavy, "CALC_WAIT_SECONDS", wait)
+            began = time.monotonic()
+            reply = client.post(f"{API}/kundli", json=KUNDLI, headers=me)
+            assert (reply.status_code, reply.json()["detail"]) == (503, "busy")
+            assert time.monotonic() - began < 5 and heavy._calc_waiting == 0
+    finally:
+        for gate in held:
+            gate.__exit__(None, None, None)
+
+
+@pytest.mark.parametrize(("path", "body", "module", "name"), [
+    ("otp", {"email": "owner@example.org"}, routes, "get_sender"),
+    ("phone", {"phone": "+919800000001"}, accounts, "get_sms_sender"),
+])  # fmt: skip
+def test_a_stranger_cannot_use_up_the_owners_codes(client, monkeypatch, path, body, module, name):  # noqa: F811
+    flag("signin_phone", True)
+    sent = []
+    monkeypatch.setattr(module, name, type("Sender", (), {"send": lambda self, to, code: sent.append(code)}))
+
+    def ask(address: str) -> int:
+        other = TestClient(client.app, client=(address, 1234))
+        return other.post(f"{API}/auth/{path}/request", json=body).status_code
+
+    assert [ask("10.0.0.9") for _ in range(6)] == [202] * 3 + [429] * 3
+    assert ask("10.0.0.1") == 202  # the owner, from elsewhere
+    # bombing stays bounded however many addresses are used
+    statuses = [ask(f"10.0.2.{n}") for n in range(30) for _ in range(3)]
+    assert statuses.count(202) == config.get_settings().otp_identity_limit_per_hour - 4
+    assert len(sent) == config.get_settings().otp_identity_limit_per_hour
+
+
+def test_a_code_that_had_all_its_tries_stays_dead_beside_a_newer_one(client, monkeypatch):  # noqa: F811
+    sent = []
+    monkeypatch.setattr(routes, "get_sender",
+                        type("Sender", (), {"send": lambda self, to, code: sent.append(code)}))  # fmt: skip
+    body = {"email": "third@example.org"}
+    client.post(f"{API}/auth/otp/request", json=body)
+    wrong = "000000" if sent[0] != "000000" else "111111"
+    for n in range(4):
+        other = TestClient(client.app, client=(f"10.0.3.{n}", 1234))
+        for _ in range(5):
+            other.post(f"{API}/auth/otp/verify", json={**body, "code": wrong})
+    with db.session() as s:
+        dead = s.scalars(select(db.OtpCode)).one()
+        identity, code_hash, expires = dead.email_hash, dead.code_hash, dead.expires_at
+    client.post(f"{API}/auth/otp/request", json=body)
+    with db.session() as s:  # the old one again, as if it had its last try after the new one was made
+        s.add(db.OtpCode(email_hash=identity, code_hash=code_hash, expires_at=expires, attempts=20))
+        s.commit()
+    assert client.post(f"{API}/auth/otp/verify", json={**body, "code": sent[0]}).status_code == 400
+    assert client.post(f"{API}/auth/otp/verify", json={**body, "code": sent[1]}).status_code == 200
+
+
+def test_guests_of_one_address_cannot_fill_the_render_queue(client, monkeypatch):  # noqa: F811
+    monkeypatch.setattr(routes, "render_pdf", lambda *args: b"%PDF-test")
+
+    def pdf_from(address: str) -> int:
+        there = TestClient(client.app, client=(address, 1234))
+        me = user(there)
+        made = there.post(f"{API}/kundli", json=KUNDLI, headers=me).json()["id"]
+        return there.get(f"{API}/kundli/{made}/pdf", headers=me).status_code
+
+    with heavy.render("g1", "10.0.0.9"), heavy.render("g1", "10.0.0.9"), heavy.render("g2", "10.0.0.9"):
+        assert pdf_from("10.0.0.9") == 429
+        assert pdf_from("10.0.0.1") == 200
+    assert pdf_from("10.0.0.9") == 200 and not heavy._addresses and not heavy._renders
+
+
+def test_a_refused_pdf_link_shows_a_page_in_the_readers_language(client):  # noqa: F811
+    me = user(client)
+    made = client.post(f"{API}/kundli", json=KUNDLI, headers=me).json()["id"]
+    key = client.get(f"{API}/kundli/{made}/pdf-key", headers=me).json()["key"]
+    browser = {"Accept": "text/html,application/xhtml+xml,*/*;q=0.8", "Accept-Language": "hi-IN,hi;q=0.9"}
+    full = [heavy.render(f"other{n}") for n in range(config.get_settings().pdf_workers + heavy.RENDER_QUEUE)]
+    for held in full:
+        held.__enter__()
+    try:
+        url = f"{API}/kundli/{made}/pdf?key={key}"
+        for extra, lang in (("&lang=mr", "mr"), ("", "hi")):
+            page = client.get(url + extra, headers=browser)
+            assert page.status_code == 503 and page.headers["content-type"].startswith("text/html")
+            assert i18n.t("busy", lang) in page.text and f'<html lang="{lang}">' in page.text
+        assert client.get(url, headers=me).json() == {"detail": "busy"}  # the app still reads the code
+    finally:
+        for held in full:
+            held.__exit__(None, None, None)
+    expired = client.get(f"{API}/kundli/{made}/pdf?key=old&lang=en", headers=browser)
+    assert expired.status_code == 401 and i18n.t("linkExpired", "en") in expired.text

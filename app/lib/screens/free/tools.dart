@@ -216,13 +216,10 @@ class _ChartsState extends ConsumerState<ChartsScreen> {
           onChanged: (v) => setState(() => _division = v!),
         ),
         if (_division != 0)
-          SegmentedButton<bool>(
-            segments: [
-              ButtonSegment(value: false, label: Text(l.northIndian)),
-              ButtonSegment(value: true, label: Text(l.southIndian)),
-            ],
-            selected: {_south},
-            onSelectionChanged: (v) => setState(() => _south = v.first),
+          Choices<bool>(
+            options: {false: l.northIndian, true: l.southIndian},
+            selected: _south,
+            onSelected: (v) => setState(() => _south = v),
           ),
         const SizedBox(height: 12),
         Loader<(int, Map<String, dynamic>)>(

@@ -245,20 +245,10 @@ class _FestivalsState extends ConsumerState<FestivalsScreen> {
       child: PageBody(
         maxWidth: 700,
         children: [
-          SegmentedButton<String>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(
-                value: 'mr',
-                label: Text(l.traditionMr, textAlign: TextAlign.center),
-              ),
-              ButtonSegment(
-                value: 'hi',
-                label: Text(l.traditionHi, textAlign: TextAlign.center),
-              ),
-            ],
-            selected: {tradition},
-            onSelectionChanged: (v) => setState(() => _tradition = v.first),
+          Choices<String>(
+            options: {'mr': l.traditionMr, 'hi': l.traditionHi},
+            selected: tradition,
+            onSelected: (v) => setState(() => _tradition = v),
           ),
           Pager(label: digits(_year, lang), step: (n) => setState(() => _year += n)),
           Loader<Map<String, dynamic>>(

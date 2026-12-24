@@ -10,7 +10,7 @@ from sqlalchemy import and_, or_, select
 
 from backend.app import heavy as load
 from backend.app.db import Profile, User, now
-from backend.app.deps import DB, Me, require, write_limit
+from backend.app.deps import DB, Me, client_of, require, write_limit
 from backend.app.flags import enabled, feature
 from backend.app.money import billing, core, events, invoices, ledger, reconcile
 from backend.app.money.gateway import BadSignature, NotConfigured, Rejected, get_gateway, get_store
@@ -403,13 +403,13 @@ def get_order(order_id: str, db: DB, me: Me):
 
 
 @router.get("/reports/orders/{order_id}/pdf")
-def order_pdf(order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$")):
+def order_pdf(request: Request, order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$")):
     row = _order(db, me, order_id)
     if row.status != "ready" or not row.document_enc:
         raise HTTPException(409, "reportNotReady")
     document = decrypt(row.document_enc)
     filename = pdf_filename(document["name"], row.lang)
-    with load.pdf_slot(me.id):
+    with load.pdf_slot(me.id, client_of(request)):
         content = render_pdf(document, row.lang, theme)
     return Response(content, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})  # fmt: skip

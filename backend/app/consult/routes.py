@@ -252,7 +252,7 @@ def request_preview(session_id: str, db: DB, me: Me):
     data = shared.get(row.profile_id)
     if data and chart_consent and chart_consent.withdrawn_at is None:
         heavy(me.id)
-        with load.calculation():
+        with load.calculation(db):
             chart, transits, report = engine_call(compute, BirthData(**data["birth"]), today_ist())
         summary = preview.summary(build_part1(chart, transits, report, "en")["header"])
     asked = decrypt(s.questions_enc) if s.questions_enc else []
@@ -305,7 +305,7 @@ def workspace(session_id: str, db: DB, me: Me, lang: Lang = "en"):
         return {"shared": False, "questions": questions}
     heavy(me.id)
     data = decrypt(profile.data_enc)
-    with load.calculation():
+    with load.calculation(db):
         chart, transits, report = engine_call(compute, BirthData(**data["birth"]), today_ist())
     return {
         "shared": True, "name": data["name"], "gender": data.get("gender"), "birth": data["birth"],

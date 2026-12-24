@@ -79,7 +79,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
 
   Future<void> _download(String theme) async {
     try {
-      final url = await ref.read(apiProvider).pdfUri(widget.id, theme);
+      final url = await ref.read(apiProvider).pdfUri(widget.id, theme, ref.read(settingsProvider).lang);
       await launchUrl(url, mode: LaunchMode.externalApplication);
     } catch (error) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.message(error))));
