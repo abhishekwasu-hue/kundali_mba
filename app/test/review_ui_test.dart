@@ -250,7 +250,18 @@ void main() {
       {...draft},
       {...draft, 'name': 'Ravi'},
     ];
-    await open(tester, '/profiles/p1', stored: {'people': jsonEncode(people), 'draft': jsonEncode(draft)});
+    final other = {...birth, 'birth_date': '1985-01-01'};
+    await open(
+      tester,
+      '/profiles/p1',
+      stored: {
+        'people': jsonEncode(people),
+        'draft': jsonEncode(draft),
+        'doc_named': jsonEncode({'name': 'Asha', 'birth': other}),
+        'doc_renamed': jsonEncode({'name': 'Asha P', 'birth': birth}),
+        'doc_other': jsonEncode({'name': 'Ravi', 'birth': other}),
+      },
+    );
     await tester.ensureVisible(find.text('Delete profile'));
     await tester.tap(find.text('Delete profile'));
     await tester.pumpAndSettle();
@@ -258,6 +269,7 @@ void main() {
     await tester.pumpAndSettle();
     expect([for (final p in jsonDecode(prefs.getString('people')!) as List) (p as Map)['name']], ['Ravi']);
     expect(prefs.getString('draft'), isNull);
+    expect(prefs.getKeys().where((k) => k.startsWith('doc_')), ['doc_other']);
   });
 
   testWidgets('GEN-1: a dispute decided without a refund no longer says it is being checked', (tester) async {

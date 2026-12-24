@@ -116,6 +116,23 @@ Future<void> _onDevice(SharedPreferences prefs, String name, {String? rename}) a
   }
 }
 
+/// The offline copies of this person's reports hold the birth data: those under the name, or born when and where
+/// the person was (a report made before a rename).
+Future<void> _dropReports(SharedPreferences prefs, Map<String, dynamic> profile) async {
+  String born(Object? birth) {
+    final b = birth is Map ? birth : const {};
+    final time = '${b['birth_time']}'.split(':').take(2).join(':');
+    return '${b['birth_date']} $time ${b['latitude']} ${b['longitude']}';
+  }
+
+  for (final key in prefs.getKeys().where((k) => k.startsWith('doc_')).toList()) {
+    final report = jsonDecode(prefs.getString(key)!) as Map<String, dynamic>;
+    if ('${report['name']}'.trim() == '${profile['name']}'.trim() || born(report['birth']) == born(profile['birth'])) {
+      await prefs.remove(key);
+    }
+  }
+}
+
 /// `id` is 'new' for a new profile.
 class ProfileEditorScreen extends ConsumerWidget {
   const ProfileEditorScreen({super.key, required this.id});
@@ -222,6 +239,7 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
     final deleted = await run(() async {
       await ref.read(apiProvider).deleteProfile('${widget.profile!['id']}');
       await _onDevice(prefs, '${widget.profile!['name']}');
+      await _dropReports(prefs, widget.profile!);
     });
     if (deleted && mounted) _leave();
   }
