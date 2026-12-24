@@ -153,6 +153,41 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get timeUnknownNote =>
+      'The birth time is not known. So all houses are counted from the Moon sign, and no lagna, navamsa or dashamsha chart is shown. The nakshatra pada, the dashas and their dates are worked out for 12 noon and are approximate.';
+
+  @override
+  String timeUnknownDiffers(String items) {
+    return 'On your birth day these change with the hour: $items.';
+  }
+
+  @override
+  String timeApproxDiffers(String items) {
+    return 'Your birth time is approximate. 15 minutes earlier or later, these change: $items. Please check the time once.';
+  }
+
+  @override
+  String get sens_lagna => 'lagna sign';
+
+  @override
+  String get sens_d9_lagna => 'navamsa (D9) lagna';
+
+  @override
+  String get sens_d10_lagna => 'dashamsha (D10) lagna';
+
+  @override
+  String get sens_moon_sign => 'Moon sign';
+
+  @override
+  String get sens_nakshatra => 'nakshatra';
+
+  @override
+  String get sens_pada => 'nakshatra pada';
+
+  @override
+  String get sens_dasha => 'dasha dates';
+
+  @override
   String get checkTime =>
       'Your lagna is close to a sign border. A small time difference changes it. Please check the birth time once.';
 

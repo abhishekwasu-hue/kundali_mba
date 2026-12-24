@@ -219,6 +219,8 @@ class Chart(BaseModel):
     ayanamsa_degrees: float
     time_dependent: bool  # True when the birth time is unknown: lagna / house results are provisional
     analysis_reference: Literal["lagna", "moon"]
+    # values that change within the doubt about the birth time (approximate or unknown)
+    time_sensitive: list[str] = []
     lagna: Lagna
     planets: dict[str, Planet]
     houses: list[House]

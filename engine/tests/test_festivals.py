@@ -84,3 +84,11 @@ def test_kshaya_month_keeps_the_festivals_of_both_names():
         for name in ("vasant_panchami", "maha_shivratri", "datta_jayanti"):
             assert len(on(cal, name)) == 1, (year, name)
     assert found and len({f.date.month for f in found}) <= 2
+
+
+@pytest.mark.parametrize(
+    ("year", "name", "day"),
+    [(2027, "ganesh_chaturthi", date(2027, 9, 4)), (2024, "vasant_panchami", date(2024, 2, 14))],
+)
+def test_astro4_midday_period_and_not_the_midday_point(year, name, day):
+    assert on(festival_calendar(year, *PUNE, "mr"), name) == [day]

@@ -372,6 +372,66 @@ abstract class AppLocalizations {
   /// **'Your lagna is {sign} ({degree}°)'**
   String yourLagna(String sign, String degree);
 
+  /// No description provided for @timeUnknownNote.
+  ///
+  /// In en, this message translates to:
+  /// **'The birth time is not known. So all houses are counted from the Moon sign, and no lagna, navamsa or dashamsha chart is shown. The nakshatra pada, the dashas and their dates are worked out for 12 noon and are approximate.'**
+  String get timeUnknownNote;
+
+  /// No description provided for @timeUnknownDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'On your birth day these change with the hour: {items}.'**
+  String timeUnknownDiffers(String items);
+
+  /// No description provided for @timeApproxDiffers.
+  ///
+  /// In en, this message translates to:
+  /// **'Your birth time is approximate. 15 minutes earlier or later, these change: {items}. Please check the time once.'**
+  String timeApproxDiffers(String items);
+
+  /// No description provided for @sens_lagna.
+  ///
+  /// In en, this message translates to:
+  /// **'lagna sign'**
+  String get sens_lagna;
+
+  /// No description provided for @sens_d9_lagna.
+  ///
+  /// In en, this message translates to:
+  /// **'navamsa (D9) lagna'**
+  String get sens_d9_lagna;
+
+  /// No description provided for @sens_d10_lagna.
+  ///
+  /// In en, this message translates to:
+  /// **'dashamsha (D10) lagna'**
+  String get sens_d10_lagna;
+
+  /// No description provided for @sens_moon_sign.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon sign'**
+  String get sens_moon_sign;
+
+  /// No description provided for @sens_nakshatra.
+  ///
+  /// In en, this message translates to:
+  /// **'nakshatra'**
+  String get sens_nakshatra;
+
+  /// No description provided for @sens_pada.
+  ///
+  /// In en, this message translates to:
+  /// **'nakshatra pada'**
+  String get sens_pada;
+
+  /// No description provided for @sens_dasha.
+  ///
+  /// In en, this message translates to:
+  /// **'dasha dates'**
+  String get sens_dasha;
+
   /// No description provided for @checkTime.
   ///
   /// In en, this message translates to:

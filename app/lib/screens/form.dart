@@ -9,6 +9,7 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import 'result.dart';
 import 'place_field.dart';
 import 'progress.dart';
 
@@ -322,13 +323,18 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           child: ListTile(
             leading: Icon(Icons.brightness_high, color: context.tokens.primary),
             title: Text(
-              l.yourLagna(
-                signName(_preview!['lagna_sign'] as int, lang),
-                digits((_preview!['lagna_degree'] as num).toStringAsFixed(2), lang),
-              ),
+              _preview!['time_unknown'] == true
+                  ? '${term('terms', 'moon_sign', lang)}: ${signName(_preview!['moon_sign'] as int, lang)}'
+                  : l.yourLagna(
+                      signName(_preview!['lagna_sign'] as int, lang),
+                      digits((_preview!['lagna_degree'] as num).toStringAsFixed(2), lang),
+                    ),
               style: context.text.titleMedium,
             ),
-            subtitle: _preview!['near_border'] == true ? Text(l.checkTime) : null,
+            subtitle: switch (timeNote(context, _preview!) ?? (_preview!['near_border'] == true ? l.checkTime : null)) {
+              final note? => Text(note),
+              null => null,
+            },
           ),
         ),
       ],

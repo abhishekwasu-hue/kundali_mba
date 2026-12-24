@@ -39,20 +39,29 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
         for m in chart.timeline for a in m.children for p in a.children if p.end > today and p.start < year_end
     ]  # fmt: skip
     status = next((s for s in transits.saturn_periods if s.current), None)
+    unknown = chart.time_dependent
+    # no birth time: no lagna and no lagna chart is given out, the Moon chart leads
+    base = chart.moon_sign if unknown else chart.lagna.sign
+    signs = {p: chart.planets[p].sign for p in PLANETS}
+    charts = {"moon": _chart_data(chart, chart.moon_sign, signs)}
+    if not unknown:
+        charts = {
+            "d1": _chart_data(chart, chart.lagna.sign, signs),
+            **charts,
+            "d9": _chart_data(chart, chart.vargas["D9"]["lagna"], chart.vargas["D9"]),
+            "d10": _chart_data(chart, chart.vargas["D10"]["lagna"], chart.vargas["D10"]),
+        }
     return {
         "header": {
-            "lagna_sign": chart.lagna.sign, "lagna_degree": round(chart.lagna.degree, 2),
+            "lagna_sign": None if unknown else chart.lagna.sign,
+            "lagna_degree": None if unknown else round(chart.lagna.degree, 2),
             "moon_sign": chart.moon_sign, "nakshatra": chart.planets["moon"].nakshatra,
             "pada": chart.planets["moon"].pada,
             "dasha": [d.lord for d in chart.running_dasha(today)][:2],
-            "generated": str(today), "near_border": chart.lagna.near_border, "time_unknown": chart.time_dependent,
+            "generated": str(today), "near_border": chart.lagna.near_border, "time_unknown": unknown,
+            "time_sensitive": chart.time_sensitive,
         },  # fmt: skip
-        "charts": {
-            "d1": _chart_data(chart, chart.lagna.sign, {p: chart.planets[p].sign for p in PLANETS}),
-            "moon": _chart_data(chart, chart.moon_sign, {p: chart.planets[p].sign for p in PLANETS}),
-            "d9": _chart_data(chart, chart.vargas["D9"]["lagna"], chart.vargas["D9"]),
-            "d10": _chart_data(chart, chart.vargas["D10"]["lagna"], chart.vargas["D10"]),
-        },
+        "charts": charts,
         "planets": [
             {
                 "id": p.id, "sign": p.sign, "degree": round(p.degree, 2), "nakshatra": p.nakshatra, "pada": p.pada,
@@ -63,7 +72,7 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
             }  # fmt: skip
             for p in chart.planets.values()
         ],
-        "sav": {"by_house": chart.sav, "total": sum(chart.sav), "lagna_sign": chart.lagna.sign},
+        "sav": {"by_house": chart.sav, "total": sum(chart.sav), "lagna_sign": base},
         "shadbala": [{"id": p, "ratio": round(chart.shadbala[p].ratio, 2)} for p in SEVEN],
         "house_scores": [
             {"house": n, "sav": chart.sav_by_sign[_sign_of(chart, n)], "score": score,
