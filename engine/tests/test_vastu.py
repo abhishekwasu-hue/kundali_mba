@@ -72,6 +72,8 @@ def satisfying(node) -> dict:
         for part in node["all"]:
             out |= satisfying(part)
         return out
+    if "not" in node:  # met by the plan that the other parts of the `all` describe
+        return {}
     fact = node["fact"]
     if fact in ("room_zone", "room_in_center", "room_on_marma"):
         spot = {"room_in_center": (45, 45), "room_on_marma": (45, 25)}.get(fact) or SPOTS[node["in"][0]]
@@ -453,7 +455,7 @@ def test_a_sloping_side_gives_one_finding_and_none_at_a_square_corner(slope):
     assert found["cut"] == [] and found["extended"] == ["NW"]
     assert found["extended_towards"] == {"NW": ["N"]}
     out = bands(evaluate(LIB, plan(outline=[[0, 0], [100, slope], [100, 100], [0, 100]])), "shape")
-    assert out == {"bs53.shape.irregular": "needs_attention", "bs53.shape.extended_nw_north": "neutral"}
+    assert out == {"bs53.shape.irregular": "needs_attention", "bs53.shape.extended_nw_north": "needs_attention"}
 
 
 def test_two_sloping_sides_give_at_most_two_findings():
@@ -463,9 +465,9 @@ def test_two_sloping_sides_give_at_most_two_findings():
 
 @pytest.mark.parametrize(
     "quarters,towards,expected",
-    [(0, "N", "neutral"), (1, "E", "neutral"), (2, "S", "needs_attention"), (3, "W", "needs_attention")],
+    [(q, t, "needs_attention") for q, t in enumerate("NESW")],
 )
-def test_growth_towards_north_or_east_is_allowed(quarters, towards, expected):
+def test_growth_on_one_side_needs_attention_in_every_direction(quarters, towards, expected):
     out = evaluate(LIB, plan(outline=turned(BUMP_NE, quarters)))
     found = [r for r in out["results"] if "extended" in r["rule_id"]]
     assert [(r["band"], r["basis"]["verse"]) for r in found] == [(expected, "116-117")]
@@ -561,3 +563,48 @@ def test_variants_are_safe_to_show():
 
     walk([LIB.rules, LIB.ayadi, LIB.mandala, LIB.muhurta])
     assert seen > 100
+
+
+@pytest.mark.parametrize("north", [0, 30])
+@pytest.mark.parametrize("east", [5, 6, 9, 10, 15, 20, 25, 30])
+@pytest.mark.parametrize("top", [5, 6, 10, 15, 20, 25, 30])
+def test_two_sloping_sides_leave_the_straight_walls_alone(top, east, north):
+    # west and south are straight and meet at a right angle; north and east slope
+    outline = [[0, 0], [100, top], [100 - east, 100], [0, 100]]
+    # as the plan engine sees it: turned north-up, the drawing's grid turned with it
+    a = math.radians(-north)
+    up = [[x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)] for x, y in outline]
+    found = shape(up, drawn=-north)
+    assert "SW" not in found["extended"] + found["cut"]
+    assert all(set(t) <= {"N", "E"} for t in found["extended_towards"].values()), found
+    out = evaluate(LIB, plan(outline=outline, north_deg=0))
+    assert not [r for r in out["results"] if r["rule_id"] in ("ss48.shape.extended_sw", "bs53.shape.cut_sw")]
+
+
+@pytest.mark.parametrize("outline,corner", [
+    ([[0, 0], [40, 0], [40, 30], [100, 30], [100, 100], [30, 100], [30, 40], [0, 40]], "NW"),
+    ([[0, 0], [70, 0], [70, 60], [100, 60], [100, 100], [60, 100], [60, 70], [0, 70]], "SE"),
+])  # fmt: skip
+def test_one_corner_gets_one_verdict(outline, corner):
+    assert len(shape(outline)["extended_towards"][corner]) == 2
+    out = evaluate(LIB, plan(outline=outline))
+    assert len([r for r in out["results"] if f"extended_{corner.lower()}" in r["rule_id"]]) == 1
+
+
+def test_a_crossing_outline_is_not_judged():
+    bow = [[0, 0], [90, 90], [90, 0], [0, 60]]
+    with pytest.raises(ValueError):
+        shape(bow)
+    drawn = plan(outline=bow, entrance={"point": [45, 0]}, rooms=[{"type": "puja", "polygon": box(70, 20)}])
+    out = evaluate(LIB, drawn)
+    assert not [r for r in out["results"] if r["category"] in ("shape", "entrance", "room_placement")]
+    assert any("outline" in n["missing"] for n in out["not_checked"])
+    with pytest.raises(ValueError):
+        mandala_overlay(LIB, plan(outline=bow))
+
+
+@pytest.mark.parametrize("point", [[0, 0], [90, 0], [90, 90], [0, 90]])
+def test_a_door_on_a_corner_is_unclear(point):
+    p = plan(entrance={"point": point})
+    assert bands(evaluate(LIB, p), "entrance") == {"app.entrance.measure_again": "neutral"}
+    assert mandala_overlay(LIB, p)["entrance_unclear"]

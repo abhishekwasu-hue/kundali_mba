@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../api.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
@@ -52,6 +53,7 @@ class _Tabs extends ConsumerStatefulWidget {
 class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
   final _plans = <int, PlanController>{};
   int _floor = 0;
+  late Json _property = widget.property;
   late final VastuLeave _leave;
   late final void Function() _stopWarning;
 
@@ -86,6 +88,70 @@ class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
     return true;
   }
 
+  Future<void> _editProperty() async {
+    await context.push('/vastu/property/${widget.id}/edit');
+    if (!mounted) return;
+    try {
+      final reply = await ref.read(vastuApiProvider).property(widget.id);
+      if (mounted) setState(() => _property = asJson(reply['property'] ?? reply));
+    } catch (_) {
+      // the old name stays until the screen is opened again
+    }
+  }
+
+  Future<void> _reload(PlanController plan) async {
+    final l = context.l;
+    if (!await confirm(context, l.vastuReload, l.vastuReloadAsk, l.vastuReload)) return;
+    await plan.load();
+  }
+
+  /// What did not reach the server, for any floor, above every tab.
+  Widget _unsavedBanner(BuildContext context, PlanController plan, String lang) {
+    final l = context.l;
+    final error = plan.error;
+    final conflict = plan.state == SaveState.conflict;
+    final refused = error is ApiException && error.status == 422 && error.code == 'somethingWrong';
+    final part = switch (error is ApiException ? error.field : null) {
+      'outline' => l.vastuToolOutline,
+      'rooms' => l.vastuRoomList,
+      'water' => l.vastuToolWater,
+      'trees' => l.vastuToolTree,
+      'entrance' => l.vastuDoor,
+      'north_deg' => l.vastuToolNorth,
+      'building_height' => l.vastuBuildingHeight,
+      'entrance_obstruction_distance' => l.vastuObstructionDistance,
+      _ => l.vastuPartOther,
+    };
+    final reason = conflict
+        ? l.vastuConflictHelp
+        : refused
+        ? l.vastuNotAccepted(part)
+        : context.message(error ?? l.vastuSaveFailed);
+    return Semantics(
+      liveRegion: true,
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+        child: Row(
+          children: [
+            Icon(conflict ? Icons.sync_problem_outlined : Icons.cloud_off_outlined, color: context.tokens.attention),
+            const SizedBox(width: 8),
+            Expanded(
+              child: Text(
+                l.vastuFloorNotSaved(_floorName(context, plan.floor, lang), reason),
+                style: context.text.bodySmall,
+              ),
+            ),
+            // a refused plan is not sent again as it is: it is saved when it has been changed
+            if (conflict)
+              FilledButton(onPressed: () => _reload(plan), child: Text(l.vastuReload))
+            else if (!refused)
+              TextButton(onPressed: plan.flush, child: Text(l.retry)),
+          ],
+        ),
+      ),
+    );
+  }
+
   PlanController get _plan => _plans.putIfAbsent(_floor, () {
     final plan = PlanController(ref.read(vastuApiProvider), widget.id, _floor);
     plan.load();
@@ -109,7 +175,7 @@ class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
     final lang = ref.watch(settingsProvider).lang;
     final report = ref.watch(flagProvider('vastu_report')), experts = ref.watch(flagProvider('vastu_experts'));
     final plan = _plan;
-    final owner = widget.property['owner_profile_id'] as String?;
+    final owner = _property['owner_profile_id'] as String?;
     final tabs = <(String, IconData, String, Widget)>[
       ('plan', Icons.architecture, l.vastuTabPlan, PlanTab(key: ValueKey('plan$_floor'), plan: plan)),
       ('compass', Icons.explore_outlined, l.vastuTabCompass, CompassTab(plan: plan)),
@@ -131,7 +197,7 @@ class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
               children: [
                 Expanded(
                   child: Text(
-                    '${widget.property['name']}',
+                    '${_property['name']}',
                     style: context.text.titleMedium,
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,
@@ -172,10 +238,26 @@ class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
                 ),
                 IconButton(
                   tooltip: l.vastuEditProperty,
-                  onPressed: () => context.push('/vastu/property/${widget.id}/edit'),
+                  onPressed: _editProperty,
                   icon: const Icon(Icons.edit_outlined),
                 ),
               ],
+            ),
+          ),
+          ListenableBuilder(
+            listenable: Listenable.merge(_plans.values.toList()),
+            // no more than a third of the screen, however many floors wait
+            builder: (context, _) => ConstrainedBox(
+              constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height / 3),
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    for (final p in _plans.values)
+                      if (p.state == SaveState.conflict || (p.state == SaveState.failed && p.ready))
+                        _unsavedBanner(context, p, lang),
+                  ],
+                ),
+              ),
             ),
           ),
           TabBar(

@@ -868,9 +868,15 @@
       "type": "array"
      },
      "species": {
-      "maxLength": 30,
-      "minLength": 1,
-      "pattern": "^[a-z_]+$",
+      "enum": [
+       "peepal",
+       "banyan",
+       "udumbara",
+       "plaksha",
+       "thorny",
+       "milky",
+       "fruit"
+      ],
       "title": "Species",
       "type": "string"
      }

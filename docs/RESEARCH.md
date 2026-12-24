@@ -58,7 +58,7 @@ The two answer keys give the expected values: L24 B16 P80 → 12, 4, 3, 8, 6, 30
 | Treasury, grain store | BS NW; Mayamata treasury N, grain SE | both favourable |
 | Door W3 | Editions differ between gain and lack of wealth and sons | neutral |
 | Door S6 (Gandharva) | BS and Samarangana 39.62-66 not favourable; Samarangana 39.60 among the best | neutral |
-| BS 53.116-117 | "Raise" in English; the Sanskrit verb can mean "extend" | used for level ground and extended corners |
+| BS 53.116-117 | "Raise" in English; GRETIL 52.114-115 reads *gṛha-vṛddhi*, enlarging the house: one-sided growth is a fault (*ekoddeśe doṣaḥ*), east or north if at all, and 52.115 names an ill result for growth on each of the four sides, east and north included | level ground: favourable ("equally on all sides"); every extended corner: needs attention |
 | BS 53.68 | English "senses"; Sanskrit 52.66 "feet" | south-west corner |
 
 **No source found** in the texts read for: staircase, overhead tank, septic tank (other than the centre and marmas), living room, study, guest room, parking, balcony, or colours and materials. No rule was written. Rules by caste or about women are left out.
@@ -117,7 +117,7 @@ Read on page images for this round: Samarangana 35.1-3 (p.200), 48.43-55 (p.249)
 
 | Point | Finding | Change |
 |---|---|---|
-| SS 48.48-51 | The verses speak of a corner running outward *while it is built* (cīyamāna), not of a planned projection | Extended corners now cite BS 53.116-117 (Sanskrit 52.114-115, enlarging a house), with "if only one side, east or north": growth to N or E is neutral, to S or W needs attention. Our reading; see V1 |
+| SS 48.48-51 | The verses speak of a corner running outward *while it is built* (cīyamāna), not of a planned projection | Extended corners now cite BS 53.116-117 (Sanskrit 52.114-115, enlarging a house), with "if only one side, east or north": growth on any one side needs attention, because the next verse names an ill result for each of the four sides. Our reading; see V1 |
 | SS 35.1-3 | Stars for the first stone: Pushya, Ashwini, Rohini, the three Uttaras, Revati, Shravana, Hasta; bright half of the Sun's northern course | Recorded as `verified: true`; Pushya added to the bhoomi puja list |
 | BS 53.79 (Skt 52.77) | "nīce" answers "mānādhike": a door below the measure. Iyer: "gate in a low ground" | Text says the door is lower than the proportion; the 1884 reading is a variant |
 | BS 53.80 and SS 48.77-80 | BS does not favour a door above a door; SS keeps upper doors in line with the main door | BS stays the result; "texts differ" line; own fix text |

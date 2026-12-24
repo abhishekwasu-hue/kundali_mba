@@ -8649,8 +8649,68 @@ abstract class AppLocalizations {
   /// No description provided for @vastuEntranceUnclear.
   ///
   /// In en, this message translates to:
-  /// **'The door wall faces almost exactly between two directions, so no place can be given for the door yet. Please measure the direction again.'**
+  /// **'No place can be given for the door yet: its wall faces almost exactly between two directions, or the door is marked on a corner. Please check the door point and the direction again.'**
   String get vastuEntranceUnclear;
+
+  /// No description provided for @vastuHeightRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The height must be more than 0 and at most 10000.'**
+  String get vastuHeightRange;
+
+  /// No description provided for @vastuDistanceRange.
+  ///
+  /// In en, this message translates to:
+  /// **'The distance must be 0 or more and at most 100000.'**
+  String get vastuDistanceRange;
+
+  /// No description provided for @vastuMaxRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'A floor can hold at most 40 rooms. Remove one to add another.'**
+  String get vastuMaxRooms;
+
+  /// No description provided for @vastuMaxWater.
+  ///
+  /// In en, this message translates to:
+  /// **'A floor can hold at most 10 water points. Remove one to add another.'**
+  String get vastuMaxWater;
+
+  /// No description provided for @vastuMaxTrees.
+  ///
+  /// In en, this message translates to:
+  /// **'A floor can hold at most 40 trees. Remove one to add another.'**
+  String get vastuMaxTrees;
+
+  /// No description provided for @vastuMaxCorners.
+  ///
+  /// In en, this message translates to:
+  /// **'An outline can have at most 60 corners. Finish the outline now.'**
+  String get vastuMaxCorners;
+
+  /// No description provided for @vastuOutlineCrosses.
+  ///
+  /// In en, this message translates to:
+  /// **'The sides of the outline cross each other. Draw it again without crossing lines.'**
+  String get vastuOutlineCrosses;
+
+  /// No description provided for @vastuNotAccepted.
+  ///
+  /// In en, this message translates to:
+  /// **'The server did not accept this part: {part}. Change it and the plan will be saved again.'**
+  String vastuNotAccepted(String part);
+
+  /// No description provided for @vastuPartOther.
+  ///
+  /// In en, this message translates to:
+  /// **'something in the plan'**
+  String get vastuPartOther;
+
+  /// No description provided for @vastuFloorNotSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'{floor}: changes are not saved. {reason}'**
+  String vastuFloorNotSaved(String floor, String reason);
 
   /// No description provided for @vastuFact_entrance_unclear.
   ///

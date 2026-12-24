@@ -144,13 +144,23 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
 
   /// Leaving the outline tool saves what can be saved.
   void _choose(PlanTool tool) {
-    if (_tool == PlanTool.outline && tool != _tool && plan.closeDraft()) toast(context.l.vastuOutlineSaved);
+    if (_tool == PlanTool.outline && tool != _tool) {
+      if (plan.closeDraft()) {
+        toast(context.l.vastuOutlineSaved);
+      } else if (plan.draft.length >= 3) {
+        toast(context.l.vastuOutlineCrosses);
+      }
+    }
     setState(() => _tool = tool);
   }
 
   /// A plain rectangle from two measured sides: the quickest start.
   Future<void> _rectangle() async {
-    final size = await showDialog<(double, double)>(context: context, builder: (_) => const _SizeDialog());
+    final metres = plan.data['units'] == 'm';
+    final size = await showDialog<(double, double)>(
+      context: context,
+      builder: (_) => _SizeDialog(metres: metres),
+    );
     if (size == null) return;
     final (w, d) = size;
     plan.draft = const [];
@@ -183,7 +193,10 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
     return ListenableBuilder(
       listenable: plan,
       builder: (context, _) {
-        if (plan.state == SaveState.loading) return const Skeleton(rows: 4);
+        if (plan.state == SaveState.loading) {
+          _picked = null;
+          return const SingleChildScrollView(child: Skeleton(rows: 4));
+        }
         if (!plan.ready) {
           return Notice(
             icon: Icons.cloud_off_outlined,
@@ -202,7 +215,7 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
           PlanTool.tree: (Icons.park_outlined, l.vastuToolTree),
           PlanTool.north: (Icons.navigation_outlined, l.vastuToolNorth),
         };
-        return Column(
+        final column = Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
             _Strip(
@@ -217,18 +230,6 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
                   ),
               ],
             ),
-            if (plan.state == SaveState.conflict)
-              Padding(
-                padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
-                child: Row(
-                  children: [
-                    Icon(Icons.sync_problem_outlined, color: context.tokens.attention),
-                    const SizedBox(width: 8),
-                    Expanded(child: Text(l.vastuConflictHelp, style: context.text.bodySmall)),
-                    FilledButton(onPressed: _reload, child: Text(l.vastuReload)),
-                  ],
-                ),
-              ),
             // one fixed height for every tool, so that the drawing below does not move
             SizedBox(
               height: 56 * max(1.0, MediaQuery.textScalerOf(context).scale(14) / 14),
@@ -237,7 +238,12 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
                   // first, so that they are on the screen of a narrow phone
                   if (_tool == PlanTool.outline) ...[
                     if (plan.draft.length >= 3)
-                      FilledButton(onPressed: plan.closeDraft, child: Text(l.vastuFinishOutline)),
+                      FilledButton(
+                        onPressed: () {
+                          if (!plan.closeDraft()) toast(l.vastuOutlineCrosses);
+                        },
+                        child: Text(l.vastuFinishOutline),
+                      ),
                     if (plan.draft.isNotEmpty)
                       IconButton(
                         tooltip: l.cancel,
@@ -282,7 +288,7 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
                       ],
                       onChanged: (v) => setState(() => _species = v ?? _species),
                     ),
-                  _SaveStatus(plan, onReload: _reload),
+                  _SaveStatus(plan),
                 ],
               ),
             ),
@@ -310,6 +316,7 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
                 picked: picked,
                 onPicked: (p) => setState(() => _picked = p),
                 onDraft: plan.setDraft,
+                onRefused: toast,
                 backdrop: _image,
                 backdropWidth: _imageWidth * (plan.data['units'] == 'm' ? feetInMetres : 1),
               ),
@@ -379,6 +386,14 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
             ),
           ],
         );
+        // with a keyboard or a warning above there may be too little room for the rows and a drawing: then it scrolls
+        final least = 380.0 * max(1.0, MediaQuery.textScalerOf(context).scale(14) / 14);
+        return LayoutBuilder(
+          builder: (context, box) => SingleChildScrollView(
+            physics: const ClampingScrollPhysics(),
+            child: SizedBox(height: max(box.maxHeight, least), child: column),
+          ),
+        );
       },
     );
   }
@@ -387,13 +402,6 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
   void _history(void Function() step) {
     step();
     setState(() => _picked = null);
-  }
-
-  Future<void> _reload() async {
-    final l = context.l;
-    if (!await confirm(context, l.vastuReload, l.vastuReloadAsk, l.vastuReload)) return;
-    setState(() => _picked = null);
-    await plan.load();
   }
 
   bool _exists(Picked p) => switch (p.kind) {
@@ -453,15 +461,16 @@ class _StripState extends State<_Strip> {
 }
 
 class _SaveStatus extends StatelessWidget {
-  const _SaveStatus(this.plan, {required this.onReload});
+  const _SaveStatus(this.plan);
 
   final PlanController plan;
-  final VoidCallback onReload;
 
   @override
   Widget build(BuildContext context) {
     final l = context.l;
     final (icon, text) = switch (plan.state) {
+      // a half-drawn outline is not saved yet, whatever the rest is
+      SaveState.saved when plan.draft.isNotEmpty => (Icons.edit_outlined, l.vastuUnsaved),
       SaveState.saved => (Icons.cloud_done_outlined, l.saved),
       SaveState.saving || SaveState.loading => (Icons.cloud_sync_outlined, l.vastuSaving),
       SaveState.dirty => (Icons.edit_outlined, l.vastuUnsaved),
@@ -475,7 +484,6 @@ class _SaveStatus extends StatelessWidget {
           Icon(icon, size: 18),
           const SizedBox(width: 4),
           Text(text, style: context.text.bodySmall),
-          if (plan.state == SaveState.failed) TextButton(onPressed: plan.flush, child: Text(l.retry)),
         ],
       ),
     );
@@ -483,14 +491,17 @@ class _SaveStatus extends StatelessWidget {
 }
 
 class _SizeDialog extends StatefulWidget {
-  const _SizeDialog();
+  const _SizeDialog({required this.metres});
+
+  final bool metres;
 
   @override
   State<_SizeDialog> createState() => _SizeDialogState();
 }
 
 class _SizeDialogState extends State<_SizeDialog> {
-  final _width = TextEditingController(text: '30'), _depth = TextEditingController(text: '40');
+  late final _width = TextEditingController(text: widget.metres ? '9' : '30'),
+      _depth = TextEditingController(text: widget.metres ? '12' : '40');
 
   @override
   void dispose() {
@@ -601,10 +612,11 @@ class _Details extends ConsumerWidget {
       child: Semantics(header: true, child: Text(text, style: context.text.titleSmall)),
     );
 
+    final keyboard = MediaQuery.viewInsetsOf(context).bottom;
     return ConstrainedBox(
       constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .75),
       child: SingleChildScrollView(
-        padding: const EdgeInsets.all(16),
+        padding: EdgeInsets.fromLTRB(16, 16, 16, 16 + keyboard),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
           children: [
@@ -654,21 +666,24 @@ class _Details extends ConsumerWidget {
             chips('obstructions', obstructionKinds, 'vastuObstruction'),
             heading(l.vastuDoorFaults),
             chips('door_faults', doorFaultKinds, 'vastuDoorFault'),
-            for (final (key, label) in [
-              ('entrance_obstruction_distance', l.vastuObstructionDistance),
-              ('building_height', l.vastuBuildingHeight),
+            for (final (key, label, wrong, fits) in <(String, String, String, bool Function(double))>[
+              (
+                'entrance_obstruction_distance',
+                l.vastuObstructionDistance,
+                l.vastuDistanceRange,
+                (n) => n >= 0 && n <= maxDistance,
+              ),
+              ('building_height', l.vastuBuildingHeight, l.vastuHeightRange, (n) => n > 0 && n <= maxHeight),
             ])
               Padding(
                 padding: const EdgeInsets.only(top: 12),
-                child: TextFormField(
+                child: _NumberField(
                   key: ValueKey('$key${plan.data['units']}'),
-                  initialValue: '${plan.data[key] ?? ''}',
-                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
-                  decoration: InputDecoration(labelText: label),
-                  onChanged: (v) => plan.edit((d) {
-                    final n = number(v);
-                    n == null ? d.remove(key) : d[key] = n;
-                  }),
+                  plan: plan,
+                  name: key,
+                  label: label,
+                  wrong: wrong,
+                  fits: fits,
                 ),
               ),
           ],
@@ -676,4 +691,49 @@ class _Details extends ConsumerWidget {
       ),
     );
   }
+}
+
+/// A measurement of the site. A value the server would refuse is said at the field and not put in the plan.
+class _NumberField extends StatefulWidget {
+  const _NumberField({
+    super.key,
+    required this.plan,
+    required this.name,
+    required this.label,
+    required this.wrong,
+    required this.fits,
+  });
+
+  final PlanController plan;
+  final String name, label, wrong;
+  final bool Function(double) fits;
+
+  @override
+  State<_NumberField> createState() => _NumberFieldState();
+}
+
+class _NumberFieldState extends State<_NumberField> {
+  bool _bad = false;
+
+  String get _initial {
+    final v = widget.plan.data[widget.name];
+    if (v is! num) return '';
+    // two decimals are enough to read; the plan keeps the exact number
+    final short = (v * 100).round() / 100;
+    return short == short.roundToDouble() && short != 0 ? '${short.round()}' : '${short == 0 ? v : short}';
+  }
+
+  @override
+  Widget build(BuildContext context) => TextFormField(
+    key: ValueKey('field_${widget.name}'),
+    initialValue: _initial,
+    keyboardType: const TextInputType.numberWithOptions(decimal: true),
+    decoration: InputDecoration(labelText: widget.label, errorText: _bad ? widget.wrong : null, errorMaxLines: 3),
+    onChanged: (v) {
+      final n = number(v);
+      final ok = n != null && widget.fits(n);
+      setState(() => _bad = v.trim().isNotEmpty && !ok);
+      widget.plan.edit((d) => ok ? d[widget.name] = n : d.remove(widget.name));
+    },
+  );
 }

@@ -4496,7 +4496,41 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vastuEntranceUnclear =>
-      'दरवाज़े की दीवार दो दिशाओं के बीचोंबीच पड़ती है, इसलिए दरवाज़े का पद अभी तय नहीं हो सकता। दिशा दोबारा नापें।';
+      'दरवाज़े की जगह अभी नहीं बताई जा सकती: दरवाज़े की दीवार दो दिशाओं के लगभग बीच में है, या दरवाज़ा कोने पर दर्ज है। दरवाज़े का बिंदु और दिशा फिर से जाँचें।';
+
+  @override
+  String get vastuHeightRange => 'ऊँचाई ० से ज़्यादा हो और १०००० से अधिक न हो।';
+
+  @override
+  String get vastuDistanceRange => 'दूरी ० या उससे ज़्यादा हो, पर १००००० तक।';
+
+  @override
+  String get vastuMaxRooms => 'एक मंज़िल पर अधिक से अधिक ४० कमरे रख सकते हैं। नया जोड़ने के लिए एक हटाएँ।';
+
+  @override
+  String get vastuMaxWater => 'एक मंज़िल पर अधिक से अधिक १० पानी के बिंदु रख सकते हैं। नया जोड़ने के लिए एक हटाएँ।';
+
+  @override
+  String get vastuMaxTrees => 'एक मंज़िल पर अधिक से अधिक ४० पेड़ रख सकते हैं। नया जोड़ने के लिए एक हटाएँ।';
+
+  @override
+  String get vastuMaxCorners => 'बाहरी रेखा में अधिक से अधिक ६० कोने हो सकते हैं। अब रेखा पूरी करें।';
+
+  @override
+  String get vastuOutlineCrosses => 'बाहरी रेखा की भुजाएँ एक-दूसरे को काटती हैं। बिना काटे फिर से बनाएँ।';
+
+  @override
+  String vastuNotAccepted(String part) {
+    return 'सर्वर ने यह हिस्सा स्वीकार नहीं किया: $part। इसे बदलें; फिर नक्शा अपने आप सहेजा जाएगा।';
+  }
+
+  @override
+  String get vastuPartOther => 'नक्शे की जानकारी';
+
+  @override
+  String vastuFloorNotSaved(String floor, String reason) {
+    return '$floor: बदलाव सहेजे नहीं गए। $reason';
+  }
 
   @override
   String get vastuFact_entrance_unclear => 'दरवाज़े की अस्पष्ट दिशा';

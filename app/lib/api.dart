@@ -8,7 +8,10 @@ import 'package:shared_preferences/shared_preferences.dart';
 const apiBase = String.fromEnvironment('API_BASE', defaultValue: '/api/v1');
 
 class ApiException implements Exception {
-  ApiException(this.code, [this.status = 0]);
+  ApiException(this.code, [this.status = 0, this.field]);
+
+  /// The part of a plan that a validation error names, when it names one.
+  final String? field;
 
   /// A translation key when the server sends one, otherwise 'offline' or 'somethingWrong'.
   final String code;
@@ -105,10 +108,15 @@ class Api {
     if (response.statusCode == 408) throw ApiException('offline', 408);
     if (response.statusCode >= 400) {
       Object? detail;
+      String? field;
       try {
         detail = (jsonDecode(utf8.decode(response.bodyBytes)) as Map)['detail'];
+        if (detail is List) {
+          final loc = (detail.first as Map)['loc'] as List;
+          if (loc.length > 2 && loc[1] == 'plan') field = '${loc[2]}';
+        }
       } catch (_) {}
-      throw ApiException(detail is String ? detail : 'somethingWrong', response.statusCode);
+      throw ApiException(detail is String ? detail : 'somethingWrong', response.statusCode, field);
     }
     return response;
   }

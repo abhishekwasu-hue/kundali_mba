@@ -4495,7 +4495,41 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get vastuEntranceUnclear =>
-      'दाराची भिंत दोन दिशांच्या मधोमध येते, म्हणून दाराचे पद आत्ता ठरवता येत नाही. दिशा पुन्हा मोजा.';
+      'दाराची जागा अजून सांगता येत नाही: दाराची भिंत दोन दिशांच्या जवळजवळ मधोमध आहे, किंवा दार कोपऱ्यावर नोंदवले आहे. दाराचा बिंदू आणि दिशा पुन्हा तपासा.';
+
+  @override
+  String get vastuHeightRange => 'उंची ० पेक्षा जास्त आणि १०००० पेक्षा जास्त नसावी.';
+
+  @override
+  String get vastuDistanceRange => 'अंतर ० किंवा त्यापेक्षा जास्त, पण १००००० पर्यंत असावे.';
+
+  @override
+  String get vastuMaxRooms => 'एका मजल्यावर जास्तीत जास्त ४० खोल्या ठेवता येतात. नवीन घालण्यासाठी एक काढा.';
+
+  @override
+  String get vastuMaxWater => 'एका मजल्यावर जास्तीत जास्त १० पाण्याचे बिंदू ठेवता येतात. नवीन घालण्यासाठी एक काढा.';
+
+  @override
+  String get vastuMaxTrees => 'एका मजल्यावर जास्तीत जास्त ४० झाडे ठेवता येतात. नवीन घालण्यासाठी एक काढा.';
+
+  @override
+  String get vastuMaxCorners => 'बाह्यरेषेला जास्तीत जास्त ६० कोपरे असू शकतात. आता बाह्यरेषा पूर्ण करा.';
+
+  @override
+  String get vastuOutlineCrosses => 'बाह्यरेषेच्या बाजू एकमेकांना छेदतात. रेषा न छेदता पुन्हा काढा.';
+
+  @override
+  String vastuNotAccepted(String part) {
+    return 'सर्व्हरने हा भाग स्वीकारला नाही: $part. तो बदला; मग नकाशा आपोआप जतन होईल.';
+  }
+
+  @override
+  String get vastuPartOther => 'नकाशातील माहिती';
+
+  @override
+  String vastuFloorNotSaved(String floor, String reason) {
+    return '$floor: बदल जतन झालेले नाहीत. $reason';
+  }
 
   @override
   String get vastuFact_entrance_unclear => 'दाराची अस्पष्ट दिशा';
