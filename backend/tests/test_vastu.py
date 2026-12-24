@@ -15,6 +15,7 @@ from sqlalchemy import select
 
 from backend import i18n
 from backend.app import db, heavy, privacy
+from backend.app.consult import billing
 from backend.app.consult import models as c
 from backend.app.vastu import content
 from backend.app.vastu import models as v
@@ -52,10 +53,12 @@ def room(kind, *corners) -> dict:
 
 # (a) 30 x 40 ft east-facing house: kitchen SE, puja NE, master bedroom SW; plan "up" is north
 HOUSE = {"units": "ft", "north_deg": 0, "outline": box(0, 0, 30, 40), "entrance": {"point": [30, 12]},
-         "rooms": [room("kitchen", 20, 30, 30, 40), room("puja", 22, 0, 30, 8), room("master_bedroom", 0, 28, 12, 40)]}  # fmt: skip
+         "rooms": [room("kitchen", 20, 30, 30, 40),
+                  room("puja", 22, 0, 30, 8), room("master_bedroom", 0, 28, 12, 40)]}  # fmt: skip
 # (b) 2BHK flat facing north-west with the kitchen in the north-east: north is 45 degrees clockwise from "up"
 FLAT = {"units": "ft", "north_deg": 45, "outline": box(0, 0, 30, 30), "entrance": {"point": [15, 0]},
-        "rooms": [room("kitchen", 22, 11, 30, 19), room("master_bedroom", 0, 11, 8, 19), room("bedroom", 10, 22, 20, 30),
+        "rooms": [room("kitchen", 22, 11, 30, 19),
+                  room("master_bedroom", 0, 11, 8, 19), room("bedroom", 10, 22, 20, 30),
                   room("living", 8, 2, 22, 12), room("toilet", 0, 22, 8, 30)]}  # fmt: skip
 # (c) L-shaped plot with the north-east corner cut
 PLOT = {"units": "ft", "north_deg": 0, "outline": [[0, 0], [20, 0], [20, 10], [30, 10], [30, 40], [0, 40]]}
@@ -98,7 +101,8 @@ def save_plan(client, person, property_id, plan, floor=0, version=0):
 
 def owner_profile(client, person) -> str:
     ok(client.post(f"{API}/me/consents", json={"purpose": "storage", "version": "1"}, headers=person), 201)
-    return ok(client.post(f"{API}/profiles", json={"name": "Rohan Deshpande", "birth": ROHAN}, headers=person), 201)["id"]
+    body = {"name": "Rohan Deshpande", "birth": ROHAN}
+    return ok(client.post(f"{API}/profiles", json=body, headers=person), 201)["id"]
 
 
 def put_image(client, person, property_id, data=PNG, kind="image/png", floor=0):
@@ -143,6 +147,24 @@ def test_admin_sees_the_vastu_flags_and_their_defaults(client, admin):
 
 
 # -- properties and plans ----------------------------------------------------------------------------------
+
+
+def test_the_learn_articles_go_with_the_module(client, user):
+    def slugs():
+        return [a["slug"] for a in ok(client.get(f"{API}/learn?lang=mr"))["items"]]
+
+    assert "vastu-what" in slugs()
+    flags(vastu=False)
+    assert not [s for s in slugs() if s.startswith("vastu-")] and slugs()
+    assert client.get(f"{API}/learn/vastu-what").status_code == 404
+
+
+def test_the_editor_sends_empty_lists_and_they_say_nothing(client, user):
+    pid = new_property(client, user)
+    empty = {"units": "ft", "north_deg": 0, "outline": [], "rooms": [], "entrance": None, "obstructions": [],
+             "door_faults": [], "water": [], "trees": [], "slope_down": None, "site_tests": {}}  # fmt: skip
+    ok(save_plan(client, user, pid, empty))
+    assert save_plan(client, user, pid, {"outline": [[0, 0], [1, 1]]}, version=1).status_code == 422
 
 
 def test_properties_need_consent_once_and_keep_a_history(client, user, monkeypatch):
@@ -246,7 +268,7 @@ def test_export_holds_every_table_and_the_images(client, user):
     assert archive.read("vastu/plan-1-floor0.png") == PNG
 
 
-@pytest.mark.parametrize("how", ["account", "storage", "vastu"])
+@pytest.mark.parametrize("how", ["account", "storage"])
 def test_deletion_and_withdrawal_remove_everything(client, user, how):
     ok(client.post(f"{API}/me/consents", json={"purpose": "storage", "version": "1"}, headers=user), 201)
     stored_property(client, user)
@@ -283,7 +305,7 @@ def test_retention_deletes_only_what_is_old_and_only_when_set(client, user, monk
 @pytest.mark.parametrize("lang", ["mr", "hi", "en"])
 def test_site_guide(client, user, lang):
     guide = ok(client.get(f"{V}/guide/site?lang={lang}", headers=user))
-    assert guide["title"] and guide["engineer_note"] and guide["disclaimer"] == i18n.t("vastuRptDisclaimer", lang)
+    assert guide["title"] and guide["engineer_note"] and guide["disclaimer"] == i18n.t("vastuDisclaimer", lang)
     assert {s["site_test"] for s in guide["steps"]} >= {"pit_refill", "pit_water", "soil_smell"}
     for step in guide["steps"]:
         assert step["title"] and step["how"] and all(o["label"] for o in step["options"])
@@ -309,7 +331,8 @@ def test_the_validator_refuses_fear_cure_and_guarantee(lang, text):
 @pytest.mark.parametrize("lang,text", [
     ("en", "The kitchen is in the south-east, which the texts prefer."), ("en", "Dhana (wealth). A preferred part."),
     ("mr", "सकाळी नाश्ता करण्याची जागा पूर्वेला ठेवा."), ("mr", "बाजारात जा आणि स्मरण ठेवा."),
-    ("hi", "हमें यह जगह साफ़ रखनी चाहिए।"), ("mr", "हे वायव्येचे पद (रोग) आहे."),
+    ("hi", "हमें यह जगह साफ़ रखनी चाहिए।"), ("mr", "निरोगी झाड तोडू नका."), ("mr", "समाधानाशी जोडलेले, नेहमी."),
+    ("mr", "रोग"), ("mr", "हे वायव्येचे पद (रोग) आहे."),
 ])  # fmt: skip
 def test_the_validator_lets_ordinary_words_pass(lang, text):
     assert vastu_problems(text, lang) == []
@@ -324,7 +347,7 @@ def test_every_vastu_text_passes_the_wording_check():
             # a disclaimer says that nothing is promised, and may use the very words to say so
             if not key.lower().endswith("disclaimer"):
                 assert not vastu_problems(text, lang), (lang, key, text)
-        assert not vastu_problems(i18n.t("vastuRptDisclaimer", lang), lang)
+        assert not vastu_problems(i18n.t("vastuDisclaimer", lang), lang)
 
 
 def test_citations_lose_words_of_fear():
@@ -400,6 +423,8 @@ def test_a_property_without_a_plan_has_nothing_to_check(client, user):
     pid = new_property(client, user)
     checks = ok(client.get(f"{V}/properties/{pid}/checks", headers=user))
     assert checks["results"] == [] and checks["not_checked"] and checks["floor"] is None
+    ok(save_plan(client, user, pid, {"outline": [], "obstructions": [], "door_faults": []}, floor=1))
+    assert ok(client.get(f"{V}/properties/{pid}/checks?floor=1", headers=user))["results"] == []
     refused(client.get(f"{V}/properties/{pid}/mandala", headers=user), 422, "vastuPlanNeeded")
     ok(save_plan(client, user, pid, {"rooms": []}, floor=2))
     refused(client.get(f"{V}/properties/{pid}/mandala", headers=user), 422, "vastuPlanNeeded")
@@ -425,7 +450,7 @@ def test_ayadi_takes_the_birth_star_from_the_profile(client, user):
     profile = owner_profile(client, user)
     body = {"length": 30, "breadth": 20, "unit": "ft", "profile_id": profile, "spouse_profile_id": profile}
     found = ok(client.post(f"{V}/ayadi", json=body, headers=user))
-    assert found["nakshatra"] == 3  # Rohini
+    assert found["nakshatra"] == 4  # Rohini
     assert found["nakshatra_relation"]["birth_star"] == 4
     assert found["spouse_nakshatra_relation"] == found["nakshatra_relation"]
     search = ok(client.post(f"{V}/ayadi/find", json=body, headers=user))
@@ -485,13 +510,13 @@ def test_the_report_pdf(client, user, monkeypatch, lang):
     assert reply.status_code == 200 and reply.content.startswith(b"%PDF"), reply.text
     assert f"_Vastu_{lang}.pdf" in reply.headers["content-disposition"]
     page = pages[0]
-    assert "<svg" in page and i18n.t("vastuRptDisclaimer", lang) in page
+    assert "<svg" in page and i18n.t("vastuDisclaimer", lang) in page
     for key in ("vastuRptCompass", "vastuRptAyadi", "vastuRptMuhurta", "vastuRptAppendix"):
         assert i18n.t(key, lang) in page, key
     assert "None" not in page and "vastu.rule" not in page
     # the drawing holds the deity names of the mandala, one of which is Roga
     visible = re.sub(r"<svg.*?</svg>", "", page[page.index("<body>") :], flags=re.S)
-    visible = visible.replace(i18n.t("vastuRptDisclaimer", lang), "")
+    visible = visible.replace(i18n.t("vastuDisclaimer", lang), "")
     assert not vastu_problems(visible, lang), vastu_problems(visible, lang)
     link = ok(client.get(f"{V}/properties/{pid}/report/pdf-key", headers=user))["key"]
     assert client.get(f"{V}/properties/{pid}/report/pdf?demo=1&lang={lang}&key={link}").status_code == 200
@@ -527,29 +552,46 @@ def test_sharing_with_an_expert_takes_consent_per_session(client, monkeypatch, a
 
     ok(client.post(f"{V}/properties/{pid}/share", json=body, headers=user), 201)
     seen = ok(client.get(f"{V}/shares/{session}?lang=mr", headers=expert))
-    assert seen["shared"] and seen["snapshot"]["plan"]["north_deg"] == 0 and seen["snapshot"]["checks"]["results"]
-    assert "Secret lane" not in json.dumps(seen) and "latitude" not in seen["snapshot"]["property"]
+    assert seen["shared"] and seen["plan"]["north_deg"] == 0 and seen["checks"]["results"]
+    assert "Secret lane" not in json.dumps(seen) and "latitude" not in seen["property"]
     assert client.get(f"{V}/shares/{session}", headers=other).status_code == 404
     assert client.get(f"{V}/properties/{pid}", headers=expert).status_code == 404  # the snapshot, nothing else
 
+    assert seen["as"] == "astrologer" and seen["notes"] == [] and seen["checks"]["summary"]["counts"]
     notes = f"{V}/shares/{session}/notes"
-    refused(client.put(notes, json={"text": "This will cure illness."}, headers=expert), 422, "contentNotAllowed")
-    refused(client.put(notes, json={"text": "आजार होईल."}, headers=expert), 422, "contentNotAllowed")
-    assert client.put(notes, json={"text": "Keep the north-east open."}, headers=user).status_code == 403
-    ok(client.put(notes, json={"text": "Keep the north-east open."}, headers=expert))
-    assert ok(client.get(f"{V}/shares/{session}", headers=user))["notes"] == "Keep the north-east open."
+    refused(client.post(notes, json={"text": "This will cure illness."}, headers=expert), 422, "contentNotAllowed")
+    refused(client.post(notes, json={"text": "आजार होईल."}, headers=expert), 422, "contentNotAllowed")
+    assert client.post(notes, json={"text": "Keep the north-east open."}, headers=user).status_code == 403
+    ok(client.post(notes, json={"text": "Keep the north-east open."}, headers=expert), 201)
+    kept = ok(client.get(f"{V}/shares/{session}", headers=user))
+    assert [n["text"] for n in kept["notes"]] == ["Keep the north-east open."] and kept["as"] == "user"
 
     data = json.loads(export_of(uid(client, user)).read("data.json"))
-    assert data["vastu_shares"][0]["notes"] == "Keep the north-east open."
+    assert data["vastu_shares"][0]["notes"][0]["text"] == "Keep the north-east open."
 
     assert client.delete(f"{V}/shares/{session}", headers=expert).status_code == 404
     ok(client.delete(f"{V}/shares/{session}", headers=user), 204)
     assert client.get(f"{V}/shares/{session}", headers=expert).status_code == 403
     kept = ok(client.get(f"{V}/shares/{session}", headers=user))
-    assert not kept["shared"] and kept["snapshot"] is None and kept["notes"]
+    assert not kept["shared"] and "plan" not in kept and kept["notes"]
 
     # a share needs an open session with a Vastu expert, and ends with the session's window
     ok(client.post(f"{V}/properties/{pid}/share", json=body, headers=user), 201)
+    with db.session() as s:  # ended after it had started: the expert keeps the view for the summary window
+        row = s.get(c.ConsultSession, session)
+        was = row.state, row.started_at, row.ended_at
+        row.state, row.started_at, row.ended_at = "ended", billing.clock(), billing.clock()
+        s.commit()
+    assert client.get(f"{V}/shares/{session}", headers=expert).status_code == 200
+    with db.session() as s:
+        row = s.get(c.ConsultSession, session)
+        row.ended_at = billing.clock() - timedelta(days=2)
+        s.commit()
+    assert client.get(f"{V}/shares/{session}", headers=expert).status_code == 403
+    with db.session() as s:
+        row = s.get(c.ConsultSession, session)
+        row.state, row.started_at, row.ended_at = was
+        s.commit()
     act(client, user, session, "end")
     refused(client.post(f"{V}/properties/{pid}/share", json=body, headers=user), 409, "vastuSessionClosed")
     assert client.get(f"{V}/shares/{session}", headers=expert).status_code == 403

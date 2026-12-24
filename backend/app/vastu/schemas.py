@@ -3,7 +3,7 @@
 from datetime import date
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, field_validator
 
 PropertyType = Literal["house", "flat", "plot", "shop", "office", "factory"]
 Direction = Literal["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
@@ -64,7 +64,7 @@ class Tree(Spot):
 class Plan(Strict):
     units: Unit = "ft"
     north_deg: float | None = Field(None, ge=0, lt=360)
-    outline: Polygon | None = None
+    outline: list[Point] | None = Field(None, max_length=60)  # empty while nothing is drawn
     rooms: list[Room] | None = Field(None, max_length=40)
     entrance: Spot | None = None
     obstructions: list[Obstruction] | None = Field(None, max_length=20)
@@ -75,6 +75,13 @@ class Plan(Strict):
     site_tests: dict[SiteTest, Annotated[str, Field(max_length=20)]] | None = None
     entrance_obstruction_distance: float | None = Field(None, ge=0, le=100_000)
     building_height: float | None = Field(None, gt=0, le=10_000)
+
+    @field_validator("outline")
+    @classmethod
+    def a_shape_or_nothing(cls, value):
+        if value and len(value) < 3:
+            raise ValueError("an outline has at least three corners")
+        return value
 
 
 class PlanIn(Strict):
@@ -95,7 +102,7 @@ class AyadiIn(Strict):
     length: float = Field(gt=0, le=100_000, allow_inf_nan=False)
     breadth: float = Field(gt=0, le=100_000, allow_inf_nan=False)
     unit: Literal["hasta", "prajapatya", "dhanurmushti", "dhanurgraha", "ft", "m"] = "hasta"
-    nakshatra: int | None = Field(None, ge=0, le=26)  # 0 = Ashwini; or take it from `profile_id`
+    nakshatra: int | None = Field(None, ge=1, le=27)  # 1 = Ashwini; or take it from `profile_id`
     profile_id: str | None = Field(None, max_length=32)
     spouse_profile_id: str | None = Field(None, max_length=32)
 

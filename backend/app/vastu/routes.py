@@ -4,7 +4,7 @@ The rules and calculations are engine.vastu; nothing here states anything about 
 from datetime import date
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from sqlalchemy import func, select, update
 from sqlalchemy.exc import IntegrityError
 
@@ -24,7 +24,6 @@ MAX_PROPERTIES = 50
 MAX_READINGS = 50  # kept per property; the oldest go first
 MAX_IMAGE = 5 * 1024 * 1024
 IMAGE_KINDS = {"image/png": b"\x89PNG\r\n\x1a\n", "image/jpeg": b"\xff\xd8\xff", "application/pdf": b"%PDF-"}
-CONSENT_VERSION = notices.NOTICES["vastu"][-1]
 
 
 def account(me: Me) -> User:
@@ -75,10 +74,10 @@ def touch(row: VastuProperty) -> None:
 
 @router.post("/properties", status_code=201, dependencies=[write_limit])
 def create_property(db: DB, me: Me, body: NewPropertyIn, lang: Lang = "en"):
-    if not notices.active(db, me, "vastu"):
+    if not notices.active(db, me, "storage"):  # the consent the app asks for before anything is saved
         if not body.consent:
             raise HTTPException(422, "needConsent")
-        notices.give(db, me, "vastu", CONSENT_VERSION)
+        notices.give(db, me, "storage", notices.NOTICES["storage"][-1])
     _profiles_owned(db, me, body)
     db.execute(select(User.id).where(User.id == me.id).with_for_update())  # the limit holds for two at once
     count = db.scalar(select(func.count()).select_from(VastuProperty).where(VastuProperty.user_id == me.id))
@@ -247,7 +246,13 @@ def chosen_plan(db, row: VastuProperty, floor: int | None) -> tuple[int | None, 
         floor = own if own in drawn else min(drawn, default=None)
     elif floor not in drawn:
         raise HTTPException(404, "not found")
-    return floor, decrypt(drawn[floor].data_enc) if floor is not None else {}
+    return floor, facts(decrypt(drawn[floor].data_enc)) if floor is not None else {}
+
+
+def facts(plan: dict) -> dict:
+    """The plan as the engine reads it. The editor sends every list and map, empty when nothing was marked, and
+    nothing marked does not say that there is nothing: such a fact stays "not checked"."""
+    return {k: v for k, v in plan.items() if v not in ([], {})}
 
 
 # -- compass -----------------------------------------------------------------------------------------------
@@ -349,15 +354,15 @@ def checks(property_id: str, db: DB, me: Me, floor: Floor | None = None, lang: L
 
 
 def nakshatra_of(db, me: User, profile_id: str) -> int:
-    return free.moon_of(db, me, profile_id).nakshatra
+    return free.moon_of(db, me, profile_id).nakshatra + 1
 
 
 def star_id(index: int | None) -> str | None:
-    return None if index is None else NAKSHATRAS[index]
+    return None if index is None else NAKSHATRAS[index - 1]
 
 
 def ayadi_values(length: float, breadth: float, unit: str, nakshatra: int | None, lang: str) -> dict:
-    """`nakshatra` is 0 (Ashwini) to 26."""
+    """`nakshatra` is 1 (Ashwini) to 27."""
     try:
         result = content.engine().ayadi(length, breadth, unit, nakshatra=star_id(nakshatra))
     except ValueError as error:
@@ -392,7 +397,8 @@ def ayadi_find(db: DB, me: Me, body: AyadiIn, lang: Lang = "en"):
             found = content.engine().find_dimensions(body.length, body.breadth, body.unit, nakshatra=star_id(star))
     except ValueError as error:
         raise HTTPException(422, "vastuDimensions") from error
-    return {"items": [content.ayadi_view(f, lang) for f in found], "nakshatra": star, "disclaimer": content.disclaimer(lang)}
+    items = [content.ayadi_view(f, lang) for f in found]
+    return {"items": items, "nakshatra": star, "disclaimer": content.disclaimer(lang)}
 
 
 # -- muhurta and site guide --------------------------------------------------------------------------------
@@ -420,5 +426,5 @@ def muhurta(property_id: str, db: DB, me: Me, body: MuhurtaIn, lang: Lang = "en"
 
 
 @router.get("/guide/site")
-def guide(lang: Lang = Query("en")):
+def guide(lang: Lang = "en"):
     return content.site_guide(lang) | {"disclaimer": content.disclaimer(lang)}

@@ -3170,10 +3170,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuRptTitle => 'Vastu report';
 
   @override
-  String get vastuRptDisclaimer =>
-      'This is traditional guidance. It is not engineering, medical, legal or financial advice, and it promises no result.';
-
-  @override
   String get vastuRptProperty => 'Property details';
 
   @override
@@ -3486,7 +3482,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuIntro => 'Draw the plan of your home, flat or shop and see what matches the tradition.';
 
   @override
-  String get vastuDisclaimer => 'Traditional guidance; not engineering, medical, legal or financial advice.';
+  String get vastuDisclaimer =>
+      'Traditional guidance; not engineering, medical, legal or financial advice, and no promise of any result.';
 
   @override
   String get vastuAddProperty => 'Add a property';

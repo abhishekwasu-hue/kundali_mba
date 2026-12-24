@@ -173,6 +173,9 @@
 - [muhurta.kind.naming] नामकरण
 - [muhurta.kind.travel] प्रवास
 - [muhurta.kind.property] मालमत्तेचा व्यवहार
+- [muhurta.kind.bhoomi_puja] भूमिपूजन
+- [muhurta.kind.door_fixing] दाराची चौकट बसविणे
+- [muhurta.kind.griha_pravesh_renovation] दुरुस्तीनंतरचा गृहप्रवेश
 - [muhurta.found] सापडलेले मुहूर्त: {count}.
 - [muhurta.none] या कालावधीत सर्व निकषांत बसणारा मुहूर्त नाही, म्हणून तारखांचा पल्ला वाढवून पाहा.
 - [muhurta.window] {date}, {start} ते {end}. अनुकूल बाबी: {reasons}.
@@ -191,6 +194,8 @@
 - [muhurta.reason.tara_naidhana] नैधन तारा
 - [muhurta.reason.chandra_bala] चंद्रबळ चांगले
 - [muhurta.reason.chandra_ashtama] जन्मराशीपासून आठवा चंद्र
+- [muhurta.rejected.month] बांधकामासाठी महिना योग्य नाही
+- [muhurta.rejected.sun_sign] बांधकामासाठी सूर्याची रास योग्य नाही
 - [muhurta.rejected.weekday] वार योग्य नाही
 - [muhurta.rejected.guru_shukra_asta] गुरू किंवा शुक्राचा अस्त
 - [muhurta.rejected.kharmas] खरमास

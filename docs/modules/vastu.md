@@ -97,6 +97,11 @@ module uses or `verified: false`.
 | `GET /properties/{id}/report/pdf?lang=` | flag `vastu_report`; free of charge only when a price is 0 is NOT allowed: off until priced; `?demo=1` in non-production for tests |
 | `POST /properties/{id}/share {session_id, consent}`, `GET /shares/{session_id}` (expert), expert notes | flag `vastu_experts`; per-session consent, snapshot of plan and results |
 
+Shapes: saving a property needs the storage consent (`needConsent`); `nakshatra` is 1 (Ashwini) to 27; `GET
+/shares/{session_id}` answers `{as, shared, property, floor, plan, checks, compass, notes: [{text, at}]}`; the expert
+adds a note with `POST /shares/{session_id}/notes {text}`; `/learn` hides the `vastu-*` articles while `vastu` is off.
+Screenshots and sample reports: `python tools/screenshots_vastu.py <e2e database>`.
+
 Export and deletion of an account include every table; `vastu_retention_days` setting (0 = keep while the account lives).
 
 Tables (migration 0016, after bank payouts 0015): `vastu_properties`, `vastu_property_changes`, `vastu_plans`,

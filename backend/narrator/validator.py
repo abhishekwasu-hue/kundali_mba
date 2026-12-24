@@ -43,6 +43,8 @@ def vastu_problems(text: str, lang: str) -> list[str]:
     # invisible characters inside a word must not hide it
     plain = "".join(c for c in unicodedata.normalize("NFC", text) if unicodedata.category(c) != "Cf")
     found = [p for p in word_list("banned_vastu", "en") if contains(plain, p)]
+    if text.strip() == "रोग":  # the deity's name on its own, as the mandala lists it
+        return []
     if lang != "en":
         # one of the 45 deities of the mandala is named Roga; in brackets it is that name, not an illness
         plain = plain.replace("(रोग)", "")

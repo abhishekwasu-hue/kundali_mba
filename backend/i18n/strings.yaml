@@ -1377,7 +1377,6 @@ adm_e_onlyTaxBooked: ["पाठवायची रक्कम नाही: �
 adm_e_payoutNotPaid: ["हे पेआउट दिलेले म्हणून नोंदलेले नाही.", "यह भुगतान 'दिया गया' दर्ज नहीं है।", "This payout is not recorded as paid."]
 adm_e_accountDeleted: ["हे खाते हटवले आहे.", "यह खाता हटा दिया गया है।", "This account has been deleted."]
 vastuRptTitle: ["वास्तु अहवाल", "वास्तु रिपोर्ट", "Vastu report"]
-vastuRptDisclaimer: ["हे परंपरागत मार्गदर्शन आहे. हा अभियांत्रिकी, वैद्यकीय, कायदेविषयक किंवा आर्थिक सल्ला नाही आणि कोणत्याही निकालाचे आश्वासन नाही.", "यह परंपरागत मार्गदर्शन है। यह इंजीनियरिंग, चिकित्सा, कानूनी या आर्थिक सलाह नहीं है और किसी परिणाम का वादा नहीं है।", "This is traditional guidance. It is not engineering, medical, legal or financial advice, and it promises no result."]
 vastuRptProperty: ["मालमत्तेची माहिती", "संपत्ति का विवरण", "Property details"]
 vastuRptName: ["नाव", "नाम", "Name"]
 vastuRptType: ["प्रकार", "प्रकार", "Type"]
@@ -1481,7 +1480,7 @@ vastuAlreadyShared: ["या सत्रात दुसरी मालमत�
 # Vastu module (app)
 vastu: ["वास्तु", "वास्तु", "Vastu"]
 vastuIntro: ["घर, फ्लॅट किंवा दुकानाचा नकाशा काढा आणि परंपरेनुसार काय जुळते ते पाहा.", "घर, फ़्लैट या दुकान का नक्शा बनाएँ और देखें कि परंपरा के अनुसार क्या मेल खाता है।", "Draw the plan of your home, flat or shop and see what matches the tradition."]
-vastuDisclaimer: ["पारंपरिक मार्गदर्शन; अभियांत्रिकी, वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.", "पारंपरिक मार्गदर्शन; इंजीनियरिंग, चिकित्सा, कानूनी या वित्तीय सलाह नहीं।", "Traditional guidance; not engineering, medical, legal or financial advice."]
+vastuDisclaimer: ["पारंपरिक मार्गदर्शन; अभियांत्रिकी, वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही आणि कोणत्याही निकालाचे आश्वासन नाही.", "पारंपरिक मार्गदर्शन; इंजीनियरिंग, चिकित्सा, कानूनी या वित्तीय सलाह नहीं और किसी परिणाम का वादा नहीं।", "Traditional guidance; not engineering, medical, legal or financial advice, and no promise of any result."]
 vastuAddProperty: ["नवीन वास्तू जोडा", "नई संपत्ति जोड़ें", "Add a property"]
 vastuEditProperty: ["वास्तूची माहिती बदला", "संपत्ति की जानकारी बदलें", "Edit property"]
 vastuDeleteProperty: ["ही वास्तू हटवा", "यह संपत्ति हटाएँ", "Delete this property"]

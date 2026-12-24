@@ -965,7 +965,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'bankPayoutsOff' => l.bankPayoutsOff,
       'bankDetailsSet' => l.bankDetailsSet,
       'vastuRptTitle' => l.vastuRptTitle,
-      'vastuRptDisclaimer' => l.vastuRptDisclaimer,
       'vastuRptProperty' => l.vastuRptProperty,
       'vastuRptName' => l.vastuRptName,
       'vastuRptType' => l.vastuRptType,

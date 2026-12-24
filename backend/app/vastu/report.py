@@ -73,12 +73,14 @@ def plan_svg(plan: dict, overlay: dict | None, lang: str) -> str:
 
     body = [f'<polygon points="{path(r["polygon"])}" class="room"/>' for r in plan.get("rooms") or []]
     for square in (overlay or {}).get("squares", []):
-        body.append(f'<polygon points="{path(square["polygon"])}" class="{"brahma" if square.get("brahma") else "cell"}"/>')
+        kind = "brahma" if square.get("brahma") else "cell"
+        body.append(f'<polygon points="{path(square["polygon"])}" class="{kind}"/>')
         for i, name in enumerate(square.get("names", [])[:2]):
             x, y = at(_centre(square["polygon"]))
             body.append(label((x, y + i * 8), name, "deity"))
     body.append(f'<polygon points="{path(outline)}" class="outline"/>')
-    body += [label(at(_centre(r["polygon"])), _room_label(r["type"], lang), "roomname") for r in plan.get("rooms") or []]
+    for r in plan.get("rooms") or []:
+        body.append(label(at(_centre(r["polygon"])), _room_label(r["type"], lang), "roomname"))
     if door := (plan.get("entrance") or {}).get("point"):
         x, y = at(door)
         body.append(f'<circle cx="{_fmt(x)}" cy="{_fmt(y)}" r="7" class="door"/>')
@@ -102,7 +104,7 @@ def _sides(plan: dict) -> tuple[float, float] | None:
         return None
     sides = [max(p[i] for p in outline) - min(p[i] for p in outline) for i in (0, 1)]
     long, short = max(sides), min(sides)
-    return (long, short) if 0 < short and long <= MAX_AYADI_SIDE else None
+    return (long, short) if short > 0 and long <= MAX_AYADI_SIDE else None
 
 
 def _muhurta(db, me, row: VastuProperty, kind: str, lang: str, today: date) -> dict | None:

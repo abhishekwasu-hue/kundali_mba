@@ -40,7 +40,6 @@ from backend.app.security import (
 )
 from backend.app.signin import sign_in
 from backend.app.sms import get_sms_sender
-from backend.app.vastu import privacy as vastu_privacy
 
 router = APIRouter(prefix="/api/v1", tags=["A"])
 NONCE_SECONDS = 600
@@ -304,17 +303,14 @@ def give_consent(db: DB, me: Me, body: ConsentIn):
 
 @router.delete("/me/consents/{purpose}", status_code=204, dependencies=[write_limit])
 def withdraw_consent(purpose: str, db: DB, me: Me, erase: bool = False):
-    """Withdrawing `storage` stops new storage; `erase=true` also removes the saved profiles and kundlis. With
-    `vastu`, `erase=true` removes the properties and their plans."""
+    """Withdrawing `storage` stops new storage; `erase=true` also removes the saved profiles and kundlis."""
     rows = notices.active(db, me, purpose)
-    erasing = erase and purpose in ("storage", "vastu")
+    erasing = erase and purpose == "storage"
     if not rows and not erasing:
         raise HTTPException(404, "not found")
     for row in rows:
         row.withdrawn_at = now()
-    if erasing and purpose == "vastu":
-        vastu_privacy.erase(db, me.id)
-    elif erasing:
+    if erasing:
         privacy.erase_stored(db, me)
     elif purpose == "storage":
         notify(db, me.id, "account", "storageWithdrawn")  # the app offers erasure

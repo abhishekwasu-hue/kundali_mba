@@ -1099,7 +1099,7 @@
   },
   "/api/v1/me/consents/{purpose}": {
    "delete": {
-    "description": "Withdrawing `storage` stops new storage; `erase=true` also removes the saved profiles and kundlis. With\n`vastu`, `erase=true` removes the properties and their plans.",
+    "description": "Withdrawing `storage` stops new storage; `erase=true` also removes the saved profiles and kundlis.",
     "operationId": "withdraw_consent_api_v1_me_consents__purpose__delete",
     "parameters": [
      {

@@ -40,7 +40,7 @@ def text(text_id: str | None, lang: str) -> str:
 
 
 def disclaimer(lang: str) -> str:
-    return i18n.t("vastuRptDisclaimer", lang)
+    return i18n.t("vastuDisclaimer", lang)
 
 
 def clean_basis(basis):
@@ -63,9 +63,11 @@ def resolve(value, lang: str):
     if not isinstance(value, dict):
         return value
     out = {k: clean_basis(v) if k == "basis" else resolve(v, lang) for k, v in value.items()}
-    for key, to in (("text_id", "text"), ("step_text_id", "step_text"), ("fear_rewrite", "fix_text")):
+    for key, to in (("text_id", "text"), ("step_text_id", "step_text"), ("fear_rewrite", "fear_rewrite_text")):
         if value.get(key):
             out[to] = text(value[key], lang)
+    if value.get("step_text_id") and value.get("step_text_id") == value.get("fear_rewrite"):
+        out.pop("fear_rewrite_text")  # the practical step is that very text
     return out
 
 
@@ -120,4 +122,7 @@ def ayadi_view(result: dict, lang: str) -> dict:
         {"rule_id": i, "text": text(rules[i]["text_id"], lang), "basis": clean_basis(rules[i]["basis"])}
         for i in result.get("rule_ids", []) if i in rules
     ]
+    if relation := result.get("nakshatra_relation"):
+        rule = rules.get(relation.get("rule_id"))
+        result = result | {"nakshatra_relation": relation | ({"text": text(rule["text_id"], lang)} if rule else {})}
     return resolve(result | {"values": values}, lang) | {"notes": notes}

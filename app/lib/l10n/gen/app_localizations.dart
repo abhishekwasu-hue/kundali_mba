@@ -6162,12 +6162,6 @@ abstract class AppLocalizations {
   /// **'Vastu report'**
   String get vastuRptTitle;
 
-  /// No description provided for @vastuRptDisclaimer.
-  ///
-  /// In en, this message translates to:
-  /// **'This is traditional guidance. It is not engineering, medical, legal or financial advice, and it promises no result.'**
-  String get vastuRptDisclaimer;
-
   /// No description provided for @vastuRptProperty.
   ///
   /// In en, this message translates to:
@@ -6783,7 +6777,7 @@ abstract class AppLocalizations {
   /// No description provided for @vastuDisclaimer.
   ///
   /// In en, this message translates to:
-  /// **'Traditional guidance; not engineering, medical, legal or financial advice.'**
+  /// **'Traditional guidance; not engineering, medical, legal or financial advice, and no promise of any result.'**
   String get vastuDisclaimer;
 
   /// No description provided for @vastuAddProperty.

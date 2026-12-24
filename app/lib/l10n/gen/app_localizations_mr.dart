@@ -3166,10 +3166,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String get vastuRptTitle => 'वास्तु अहवाल';
 
   @override
-  String get vastuRptDisclaimer =>
-      'हे परंपरागत मार्गदर्शन आहे. हा अभियांत्रिकी, वैद्यकीय, कायदेविषयक किंवा आर्थिक सल्ला नाही आणि कोणत्याही निकालाचे आश्वासन नाही.';
-
-  @override
   String get vastuRptProperty => 'मालमत्तेची माहिती';
 
   @override
@@ -3482,7 +3478,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String get vastuIntro => 'घर, फ्लॅट किंवा दुकानाचा नकाशा काढा आणि परंपरेनुसार काय जुळते ते पाहा.';
 
   @override
-  String get vastuDisclaimer => 'पारंपरिक मार्गदर्शन; अभियांत्रिकी, वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.';
+  String get vastuDisclaimer =>
+      'पारंपरिक मार्गदर्शन; अभियांत्रिकी, वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही आणि कोणत्याही निकालाचे आश्वासन नाही.';
 
   @override
   String get vastuAddProperty => 'नवीन वास्तू जोडा';

@@ -111,7 +111,13 @@ class Fake {
     },
   };
 
-  static const property = {'id': 'v1', 'type': 'house', 'name': 'Our home', 'place': 'Pune', 'owner_profile_id': 'p1'};
+  static const property = {
+    'id': 'v1',
+    'type': 'house',
+    'name': 'Our home',
+    'place_name': 'Pune',
+    'owner_profile_id': 'p1',
+  };
 
   Map<String, dynamic> get mandala => {
     'grid': 81,
@@ -350,7 +356,8 @@ Future<void> tap(WidgetTester tester, Finder finder) async {
 
 Future<void> openTab(WidgetTester tester, String tab) => tap(tester, find.byKey(ValueKey('tab_$tab')));
 
-const disclaimer = 'Traditional guidance; not engineering, medical, legal or financial advice.';
+const disclaimer =
+    'Traditional guidance; not engineering, medical, legal or financial advice, and no promise of any result.';
 
 void main() {
   test('the heading of the top edge, flat and tilted', () {

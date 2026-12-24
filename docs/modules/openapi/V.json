@@ -19,8 +19,8 @@
      "nakshatra": {
       "anyOf": [
        {
-        "maximum": 26.0,
-        "minimum": 0.0,
+        "maximum": 27.0,
+        "minimum": 1.0,
         "type": "integer"
        },
        {
@@ -437,7 +437,6 @@
          "type": "array"
         },
         "maxItems": 60,
-        "minItems": 3,
         "type": "array"
        },
        {
@@ -2450,6 +2449,7 @@
     ]
    },
    "get": {
+    "description": "`property`, `plan` and `checks` are the snapshot, absent once the consent is withdrawn.",
     "operationId": "get_share_api_v1_vastu_shares__session_id__get",
     "parameters": [
      {
@@ -2514,9 +2514,9 @@
    }
   },
   "/api/v1/vastu/shares/{session_id}/notes": {
-   "put": {
-    "description": "The expert's notes for the client. No wording of fear, cure or guarantee.",
-    "operationId": "put_notes_api_v1_vastu_shares__session_id__notes_put",
+   "post": {
+    "description": "A note of the expert for the client. No wording of fear, cure or guarantee.",
+    "operationId": "add_note_api_v1_vastu_shares__session_id__notes_post",
     "parameters": [
      {
       "in": "path",
@@ -2549,7 +2549,7 @@
      "required": true
     },
     "responses": {
-     "200": {
+     "201": {
       "content": {
        "application/json": {
         "schema": {}
@@ -2568,7 +2568,7 @@
       "description": "Validation Error"
      }
     },
-    "summary": "Put Notes",
+    "summary": "Add Note",
     "tags": [
      "V"
     ]

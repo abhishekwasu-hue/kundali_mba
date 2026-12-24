@@ -5,14 +5,13 @@ from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
 
-from backend.app.consult import chat, moderation
+from backend.app.consult import billing, chat, moderation
 from backend.app.consult.common import adult, blocked_between, participant
 from backend.app.consult.config import consult
 from backend.app.consult.models import OPEN_STATES, Astrologer, ConsultSession
 from backend.app.db import now
 from backend.app.deps import DB, Me, write_limit
 from backend.app.flags import any_feature, feature
-from backend.app.money import billing
 from backend.app.notify import notify
 from backend.app.security import decrypt, encrypt
 from backend.app.vastu import content, routes
@@ -22,6 +21,7 @@ from backend.narrator.schema import Lang
 from backend.narrator.validator import vastu_problems
 
 SKILL = "vastu"
+MAX_NOTES = 20
 SHARED_FIELDS = ("type", "name", "place_name", "year", "floor", "entrance_facing")  # no address, no coordinates
 selling = [feature("vastu"), feature("vastu_experts"), any_feature("consult_chat", "consult_voice", "consult_video")]
 
@@ -80,30 +80,40 @@ def _share(db, session_id: str, me) -> tuple[ConsultSession, str, VastuShare]:
     return s, side, held
 
 
+def _notes(held: VastuShare) -> list[dict]:
+    return decrypt(held.notes_enc) if held.notes_enc else []
+
+
 @router.get("/shares/{session_id}", dependencies=selling)
 def get_share(session_id: str, db: DB, me: Me, lang: Lang = "en"):
+    """`property`, `plan` and `checks` are the snapshot, absent once the consent is withdrawn."""
     s, side, held = _share(db, session_id, me)
-    snapshot = decrypt(held.snapshot_enc) if held.snapshot_enc else None
-    if snapshot:
-        snapshot["checks"] = content.resolve(snapshot["checks"], lang)
-        snapshot["summary"] = content.resolve(snapshot["summary"], lang)
-    return {
-        "session_id": s.id, "shared": snapshot is not None, "snapshot": snapshot,
-        "notes": decrypt(held.notes_enc) if held.notes_enc else "",
+    reply = {
+        "session_id": s.id, "as": side, "shared": held.snapshot_enc is not None, "notes": _notes(held),
         "consented_at": held.consented_at.isoformat() + "Z", "disclaimer": content.disclaimer(lang),
     }  # fmt: skip
+    if held.snapshot_enc:
+        snapshot = decrypt(held.snapshot_enc)
+        checks = snapshot["checks"] | {"summary": snapshot["summary"]}
+        reply |= {k: snapshot[k] for k in ("property", "floor", "plan", "compass")}
+        reply["checks"] = content.resolve(checks, lang)
+    return reply
 
 
-@router.put("/shares/{session_id}/notes", dependencies=[*selling, write_limit])
-def put_notes(session_id: str, db: DB, me: Me, body: NotesIn):
-    """The expert's notes for the client. No wording of fear, cure or guarantee."""
+@router.post("/shares/{session_id}/notes", status_code=201, dependencies=[*selling, write_limit])
+def add_note(session_id: str, db: DB, me: Me, body: NotesIn):
+    """A note of the expert for the client. No wording of fear, cure or guarantee."""
     s, side, held = _share(db, session_id, me)
     if side != "astrologer":
         raise HTTPException(403, "forbidden")
     refused = moderation.PROFILE_REFUSED & set(moderation.flags(body.text))
     if refused or any(vastu_problems(body.text, lang) for lang in ("mr", "hi", "en")):
         raise HTTPException(422, "contentNotAllowed")
-    held.notes_enc = encrypt(body.text)
+    db.refresh(held, with_for_update=True)
+    notes = _notes(held)
+    if len(notes) >= MAX_NOTES:
+        raise HTTPException(409, "vastuLimit")
+    held.notes_enc = encrypt([*notes, {"text": body.text, "at": now().isoformat() + "Z"}])
     chat.flag(db, s, "astrologer", body.text)
     notify(db, s.user_id, "consultations", "summaryReady", {"session_id": s.id})
     db.commit()

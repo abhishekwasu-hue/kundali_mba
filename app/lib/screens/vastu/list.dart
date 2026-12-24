@@ -72,7 +72,7 @@ class _ListState extends ConsumerState<VastuListScreen> {
                             subtitle: Text(
                               [
                                 vk(context, 'vastuType', p['type']),
-                                p['place'],
+                                p['place_name'],
                               ].where((v) => v != null && '$v'.isNotEmpty).join(' · '),
                             ),
                             trailing: const Icon(Icons.chevron_right),
@@ -132,12 +132,16 @@ class _FormState extends ConsumerState<_Form> with Busy {
   late final _year = TextEditingController(text: '${widget.property['year'] ?? ''}');
   late final _floor = TextEditingController(text: '${widget.property['floor'] ?? ''}');
   late String _type = widget.property['type'] as String? ?? 'house';
-  late String? _facing = widget.property['facing'] as String?;
+  late String? _facing = widget.property['entrance_facing'] as String?;
   late String? _owner = widget.property['owner_profile_id'] as String?;
   late String? _spouse = widget.property['spouse_profile_id'] as String?;
-  late Json? _place = widget.property['place'] == null
+  late Json? _place = (widget.property['place_name'] as String? ?? '').isEmpty
       ? null
-      : {'name': widget.property['place'], 'latitude': widget.property['lat'], 'longitude': widget.property['lon']};
+      : {
+          'name': widget.property['place_name'],
+          'latitude': widget.property['latitude'],
+          'longitude': widget.property['longitude'],
+        };
   bool _tried = false;
 
   @override
@@ -155,14 +159,14 @@ class _FormState extends ConsumerState<_Form> with Busy {
     final body = <String, dynamic>{
       'type': _type,
       'name': _name.text.trim(),
-      'place': _place?['name'],
-      'lat': _place?['latitude'],
-      'lon': _place?['longitude'],
+      'place_name': _place?['name'] ?? '',
+      'latitude': _place?['latitude'],
+      'longitude': _place?['longitude'],
       'owner_profile_id': _owner,
       'spouse_profile_id': _spouse,
       'year': int.tryParse(westernDigits(_year.text.trim())),
       'floor': int.tryParse(westernDigits(_floor.text.trim())),
-      'facing': _facing,
+      'entrance_facing': _facing,
     };
     String? saved = widget.id;
     await run(() async {

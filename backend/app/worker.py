@@ -10,8 +10,8 @@ from backend.app.consult import appointments, billing, calls, earnings, retentio
 from backend.app.consult.privacy import delete_blocker
 from backend.app.money import core, reconcile, reports
 from backend.app.store import orders as store_orders
-from backend.realtime.bus import publish_events
 from backend.app.vastu import privacy as vastu_privacy
+from backend.realtime.bus import publish_events
 
 log = logging.getLogger(__name__)
 privacy.DELETE_BLOCKERS.append(delete_blocker)

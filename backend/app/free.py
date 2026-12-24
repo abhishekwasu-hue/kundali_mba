@@ -20,7 +20,7 @@ from backend.app import heavy as load
 from backend.app.config import get_settings
 from backend.app.db import HoroscopeCache, Matching, MuhurtaSearch, Profile, SentenceSeen, now
 from backend.app.deps import DB, Me, client_of, current_user, throttle, token_user, write_limit
-from backend.app.flags import feature
+from backend.app.flags import enabled, feature
 from backend.app.schemas import BirthData
 from backend.app.security import check_download_key, decrypt, encrypt, keyed_hash, limiter, make_download_key, new_id
 from backend.app.service import birth_input
@@ -521,9 +521,14 @@ def _article(db, lang: str, path: Path) -> dict:
     return {"slug": path.stem, "title": title, "body": body}
 
 
+def _shown(db, slug: str) -> bool:
+    """The articles about Vastu go with that module."""
+    return not slug.startswith("vastu-") or enabled(db, "vastu")
+
+
 @router.get("/learn", dependencies=[feature("learn")])
 def learn(db: DB, lang: Lang = "en"):
-    articles = (_article(db, lang, p) for p in sorted((CONTENT / lang).glob("*.md")))
+    articles = (_article(db, lang, p) for p in sorted((CONTENT / lang).glob("*.md")) if _shown(db, p.stem))
     items = [{k: a[k] for k in ("slug", "title")} for a in articles]
     return {"items": items, "next_cursor": None}
 
@@ -531,6 +536,6 @@ def learn(db: DB, lang: Lang = "en"):
 @router.get("/learn/{slug}", dependencies=[feature("learn")])
 def learn_article(slug: str, db: DB, lang: Lang = "en"):
     path = CONTENT / lang / f"{slug}.md"
-    if not SLUG.fullmatch(slug) or not path.is_file():
+    if not SLUG.fullmatch(slug) or not path.is_file() or not _shown(db, slug):
         raise HTTPException(404, "not found")
     return _article(db, lang, path)

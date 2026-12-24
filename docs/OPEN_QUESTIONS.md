@@ -208,5 +208,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | V16 | Vastu and the law | Maharashtra Act 2013 s.12(7) exempts advice on vastushastra; fear, miracles and health claims stay forbidden. | Lawyer to confirm. |
 | V17 | Bhoomi puja and door fixing in an adhik month | Left out (the engine already leaves adhik months out of marriage and house entry). The Vastu data does not say. | Astrologer. |
 | V18 | Vastu plan geometry thresholds | A room is "in" a square when it covers a tenth of it; cut and extended corners by the half-of-a-side method (RESEARCH V10); the grid follows the cardinal directions, not the walls. | Vastu expert. |
+| V19 | Buying the Vastu report | Not wired: with `vastu_report` on, the download answers "price not available" (`?demo=1` works outside production only). The flag stays off. | Owner: price, then the payment flow. |
+| V20 | Consent for properties | The same storage consent as for saved kundlis; withdrawing it with erasure removes the properties too. | Lawyer, if a separate notice is wanted. |
 
 Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH.md`.
