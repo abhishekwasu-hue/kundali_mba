@@ -110,9 +110,9 @@ Sleep on time and breathe deeply for 10 minutes; see a doctor about any health c
 
 Here is what your own chart and the coming periods say about money and savings.
 
-Test a creative idea on a small scale before committing larger sums to it (lord of the house of wealth in the house of intellect). Alongside this, move every extra sum into savings before it blends into daily spending (lord of the house of gains in the house of wealth). In the same direction, home can become a richer place now, so plan the improvement your family will enjoy (Jupiter passing through the house of home and comfort).
+Your knowledge is a valuable asset, so teaching, advising or creating can reward you well (lord of the house of wealth in the house of intellect). Alongside this, move every extra sum into savings before it blends into daily spending (lord of the house of gains in the house of wealth). In the same direction, patient saving for household goals is wiser than hurried borrowing (Jupiter passing through the house of home and comfort).
 
-Large ambitions progress best through yearly and monthly milestones (Saturn passing through the house of gains). Added to this, keep accounts in good order through this stretch, which makes larger goals manageable (Mercury dasha).
+Steady income building through disciplined systems is well supported (Saturn passing through the house of gains). Added to this, the coming years favour building lasting reserves, so give your savings a clear structure (Mercury dasha).
 
 You are now in the Mercury-Ketu dasha, which runs until December 2026.
 
@@ -128,13 +128,13 @@ January 2027: a time to prepare and plan; focus on relationships, creativity and
 
 February 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. You have a good base for leading a team or starting something that carries your stamp (house of work: Sarvashtakavarga strength).
 
-March 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Building a reserve can feel natural when you set money aside as soon as it arrives (house of wealth: Sarvashtakavarga strength).
+March 2027: a time to prepare and plan. Keep the same direction, and write down what has moved forward so far. Building a reserve can feel natural when you set money aside as soon as it arrives (house of wealth: Sarvashtakavarga strength).
 
-April 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. You can present yourself with confidence and expect your presence to make a fair impression (house of self: Sarvashtakavarga strength).
+April 2027: a time to prepare and plan. Ask someone you trust for honest feedback on your progress, then adjust one thing. You can present yourself with confidence and expect your presence to make a fair impression (house of self: Sarvashtakavarga strength).
 
-May 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Test a creative plan on a small scale before devoting more time to it (house of intellect: Sarvashtakavarga strength).
+May 2027: a time to prepare and plan. Finish one pending piece of work before you start anything new. Test a creative plan on a small scale before devoting more time to it (house of intellect: Sarvashtakavarga strength).
 
-June 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Check documents and upkeep regularly to keep your living arrangements running smoothly (house of home and comfort: Sarvashtakavarga strength).
+June 2027: a time to prepare and plan. Look at your weekly routine and protect one hour for what matters most. Check documents and upkeep regularly to keep your living arrangements running smoothly (house of home and comfort: Sarvashtakavarga strength).
 
 July 2027: a time to prepare and plan; focus on leadership and clear decisions and keep the habit of a regular early start. Explore property or vehicle options thoughtfully while clarity is on your side (Sun dasha).
 
@@ -142,7 +142,7 @@ August 2027: a time to prepare and plan; focus on peace of mind and home and kee
 
 September 2027: a time to prepare and plan; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Fortune responds to preparation, so keep your qualifications and plans up to date (house of fortune: Sarvashtakavarga strength).
 
-October 2027: a time to prepare and plan; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Set a bold goal and share it, because helpful allies are likely to take interest (house of gains: Sarvashtakavarga strength).
+October 2027: a time to prepare and plan. Break your main goal into two smaller steps and complete the first. Set a bold goal and share it, because helpful allies are likely to take interest (house of gains: Sarvashtakavarga strength).
 
 November 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of daily exercise. Proposals and joint ventures may receive a warmer hearing during this window (Mars dasha).
 
@@ -150,7 +150,7 @@ November 2027: a time to prepare and plan; focus on action and finishing pending
 
 <!-- section: coming_years -->
 
-December 2026 to October 2029: a favourable time to move ahead; work on relationships, creativity and balance. Read messages fully before replying in the coming stretch (Venus dasha).
+December 2027 to October 2029: a favourable time to move ahead; work on relationships, creativity and balance. Read messages fully before replying in the coming stretch (Venus dasha).
 
 October 2029 to September 2030: a favourable time to move ahead; work on leadership and clear decisions. Enjoy this window for making your living space brighter and more useful (Sun dasha).
 
@@ -170,7 +170,7 @@ August 2035 to December 2036: a time to prepare and plan; work on knowledge, gui
 
 Asha, Jupiter is the planet that gives you knowledge, guidance and growth. In your birth chart it sits in the field of money, savings and family talk, and it also governs these areas: change, research and shared money; also income, friends and wishes fulfilled, so its movement can be clearly felt in your daily life (Jupiter: placed in the house of wealth; rules the house of transformation and house of gains).
 
-Right now it is stirring home, mother and peace of mind (Leo sign, 2.65 degrees). Good advice, chances to learn and room to expand come your way. Within the coming year it moves to the Cancer sign, its own or exalted sign in a helpful house, which will give it good strength then. It moves slowly, so its effect lasts for months. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. It is retrograde now, so it pays to revisit and complete what was left half done. Property research and careful planning are well timed during these months (Jupiter passing through the house of home and comfort). Your mind feels luminous and generous, ideal for guiding and being guided (Jupiter passing the house of intellect from the Moon).
+Right now it is stirring home, mother and peace of mind (Leo sign, 2.65 degrees). Good advice, chances to learn and room to expand come your way. Within the coming year it moves to the Cancer sign, its own or exalted sign in a helpful house, which will give it good strength then. It moves slowly, so its effect lasts for months. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. It is retrograde now, so it pays to revisit and complete what was left half done. Home can become a richer place now, so plan the improvement your family will enjoy (Jupiter passing through the house of home and comfort). Your mind feels luminous and generous, ideal for guiding and being guided (Jupiter passing the house of intellect from the Moon).
 
 It connects directly with your mind, feelings and the mood at home; also inner reflection and letting go, so these sides of work, money, partnership and mind come forward (your birth Moon, your birth Ketu). It also looks towards career, responsibility and public standing; also change, research and shared money; also spending, rest and quiet time, so give these some attention too.
 
@@ -182,7 +182,7 @@ To use it well: Talk openly with an experienced person once a month. Choose one 
 
 Asha, Saturn is the planet that gives you discipline, patience and responsibility. In your birth chart it sits in the field of your energy, confidence and way of being, and it also governs these areas: faith, teachers and long journeys; also career, responsibility and public standing, so its movement can be clearly felt in your daily life (Saturn: placed in the house of self; rules the house of fortune and house of work).
 
-Right now it is stirring income, friends and wishes fulfilled (Pisces sign, 13.81 degrees). Steady effort builds a foundation that lasts. Within the coming year it moves to the Aries sign, where its points are few, so plan before that. Loyal friendships deserve regular, unhurried attention this period (Saturn passing through the house of gains). Service to others gives restless feelings a worthy direction (Saturn passing the house of spending and rest from the Moon).
+Right now it is stirring income, friends and wishes fulfilled (Pisces sign, 13.81 degrees). Steady effort builds a foundation that lasts. Within the coming year it moves to the Aries sign, where its points are few, so plan before that. Large ambitions progress best through yearly and monthly milestones (Saturn passing through the house of gains). Service to others gives restless feelings a worthy direction (Saturn passing the house of spending and rest from the Moon).
 
 It connects directly with your own direction and energy; also dealings, writing and communication, so these sides of work, money, partnership and mind come forward (your lagna, your birth Mercury). It also looks towards thinking, study and matters of children; also your energy, confidence and way of being; also change, research and shared money, so give these some attention too.
 

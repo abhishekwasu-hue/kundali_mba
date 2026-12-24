@@ -28,7 +28,7 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
     house_lines = phrases()["house"]
     horizon = today + timedelta(days=int(10 * 365.25))
     dashas = [
-        {"lords": [m.lord, a.lord], "start": str(max(a.start, today)), "end": str(min(a.end, horizon)),
+        {"lords": [m.lord, a.lord], "start": str(a.start), "end": str(min(a.end, horizon)),
          "current": a.start <= today < a.end}
         for m in chart.timeline for a in m.children if a.end > today and a.start < horizon
     ]  # fmt: skip
@@ -67,14 +67,10 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
         "shadbala": [{"id": p, "ratio": round(chart.shadbala[p].ratio, 2)} for p in SEVEN],
         "house_scores": [
             {"house": n, "sav": chart.sav_by_sign[_sign_of(chart, n)], "score": score,
-             "line": house_lines["strength" if score >= 5 else "attention"][lang]}
+             "line": house_lines[_house_band(chart.sav_by_sign[_sign_of(chart, n)])][lang]}
             for n, score in enumerate(report.house_scores, 1)
         ],  # fmt: skip
-        "yogas": [
-            {"id": y.id, "planets": y.planets, "source": y.source,
-             "line": phrases()["yoga"]["dainya" if y.detail == "dainya" else y.id][lang]}
-            for y in chart.yogas if y.status == "present"
-        ],  # fmt: skip
+        "yogas": _yoga_rows(chart, lang),
         "dashas": dashas,
         "pratyantar": pratyantar,
         "transits": [
@@ -95,6 +91,24 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
         "saturn_status": None if status is None else
             {"kind": status.kind, "start": str(status.start), "end": str(status.end)},  # fmt: skip
     }
+
+
+def _house_band(sav: int) -> str:
+    """The same limits as the legend of the Sarvashtakavarga chart: 30 or more, 25 to 29, below 25."""
+    return "strength" if sav >= 30 else "middle" if sav >= 25 else "attention"
+
+
+def _yoga_rows(chart: Chart, lang: str) -> list[dict]:
+    """One entry per yoga: a yoga formed by several pairs of planets is told once, naming all of them."""
+    rows: dict[str, dict] = {}
+    for y in chart.yogas:
+        if y.status != "present":
+            continue
+        key = "dainya" if y.detail == "dainya" else y.id
+        row = rows.setdefault(key, {"id": y.id, "planets": [], "source": y.source,
+                                    "line": phrases()["yoga"][key][lang]})  # fmt: skip
+        row["planets"] += [p for p in y.planets if p not in row["planets"]]
+    return list(rows.values())
 
 
 def _sign_of(chart: Chart, n: int) -> int:

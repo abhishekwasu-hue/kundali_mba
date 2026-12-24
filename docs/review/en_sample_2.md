@@ -110,17 +110,17 @@ Sleep on time and breathe deeply for 10 minutes; see a doctor about any health c
 
 Here is what your own chart and the coming periods say about study and learning.
 
-Intelligence shines through your manner, so share ideas openly and let them lead you (lord of the house of intellect in the house of self). What is more, children and students can flourish with the values and encouragement you offer (Jupiter: house of intellect). Likewise, family life can grow warmer and fuller, especially when you host and include (Jupiter passing through the house of wealth).
+For study and learning, the periods that stand out in the next five years are July 2028 - November 2028, October 2029 - August 2030. They can support your effort, though no result is promised.
 
-Your principles become sturdier and more practical through experience (Saturn passing through the house of fortune).
+Learn one small thing each day and tell someone about it (lord of the house of intellect in the house of self). What is more, wisdom stays fresh when you let younger people teach you something too (Jupiter: house of intellect). Likewise, teaching family members about money creates shared responsibility (Jupiter passing through the house of wealth).
+
+Serving a teacher or institution steadily can bring respected standing (Saturn passing through the house of fortune).
 
 Your ability is greater than the support around it here, so build the support yourself, one habit at a time (house of intellect, Mars).
 
 You are now in the Venus-Ketu dasha, which runs until October 2027.
 
-Periods that favour this are July 2028 - November 2028, October 2029 - August 2030.
-
-Periods for preparing patiently are October 2027 - January 2028, August 2030 - May 2032.
+Periods for preparing patiently are August 2030 - May 2032.
 
 Speak with someone who has finished the course you are considering about its demands (practical step). Make a timetable that gives difficult subjects your most alert hours (practical step). Practise answering in your own words to check whether an idea is truly clear (practical step).
 
@@ -150,23 +150,23 @@ September 2027: a favourable time to move ahead; focus on learning, writing and 
 
 October 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. A brief reset of sleep and exercise will help this interval go well (Moon dasha).
 
-November 2027: a favourable time to move ahead; focus on knowledge, guidance and growth and keep the habit of 20 minutes of daily reading. Clear a long-standing obligation while you have the focus to finish it (Jupiter dasha).
+November 2027: a favourable time to move ahead. Keep the same direction, and write down what has moved forward so far. Clear a long-standing obligation while you have the focus to finish it (Jupiter dasha).
 
 ## Coming years
 
 <!-- section: coming_years -->
 
-December 2026 to November 2028: a favourable time to move ahead; work on peace of mind and home. Stay courteous with the public even when requests pile up (Moon dasha).
+December 2027 to January 2028: a time to prepare and plan; work on leadership and clear decisions. Track money owed to you and remind people courteously (Sun dasha).
 
-November 2028 to August 2030: a time to prepare and plan; work on trying new things thoughtfully. Prepare thoroughly for any interview about study or travel in this interval (Rahu dasha).
+January 2028 to November 2028: a favourable time to move ahead; work on peace of mind and home. Stay courteous with the public even when requests pile up (Moon dasha).
 
-August 2030 to October 2032: a time to prepare and plan; work on learning, writing and communication. Track money owed to you and remind people courteously (Mercury dasha).
+November 2028 to October 2029: a time to prepare and plan; work on trying new things thoughtfully. Prepare thoroughly for any interview about study or travel in this interval (Rahu dasha).
 
-October 2032 to October 2033: a favourable time to move ahead; work on relationships, creativity and balance. Ask for the introduction you want, since help may come readily (Venus dasha).
+October 2029 to August 2030: a favourable time to move ahead; work on knowledge, guidance and growth. Study can feel unusually rewarding now, especially in a favourite subject (Jupiter dasha).
 
-October 2033 to March 2035: a favourable time to move ahead; work on peace of mind and home. Confirm expectations with partners before this busy interval gets under way (Moon dasha).
+August 2030 to October 2032: a time to prepare and plan; work on learning, writing and communication. Sort invitations by usefulness in this interval and decline the rest kindly (Mercury dasha).
 
-March 2035 to December 2036: a favourable time to move ahead; work on trying new things thoughtfully. Give some weekend hours to a subject that enlarges your view (Rahu dasha).
+October 2032 to December 2036: a favourable time to move ahead; work on peace of mind and home. Confirm expectations with partners before this busy interval gets under way (Moon dasha).
 
 ## Planets today and in the coming months
 
@@ -176,7 +176,7 @@ March 2035 to December 2036: a favourable time to move ahead; work on trying new
 
 Vinay, Jupiter is the planet that gives you knowledge, guidance and growth. In your birth chart it sits in the field of thinking, study and matters of children, and it also governs these areas: daily work, service and routine; also faith, teachers and long journeys, so its movement can be clearly felt in your daily life (Jupiter: placed in the house of intellect; rules the house of service and routine and house of fortune).
 
-Right now it is stirring money, savings and family talk (Leo sign, 2.65 degrees). Good advice, chances to learn and room to expand come your way. Within the coming year it moves to the Cancer sign, its own or exalted sign in a helpful house, which will give it good strength then. It moves slowly, so its effect lasts for months. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. It is retrograde now, so it pays to revisit and complete what was left half done. Your counsel is respected now, and thoughtful words can open valuable doors (Jupiter passing through the house of wealth). Your faith in your own resilience can be a comfort to others (Jupiter passing the house of transformation from the Moon).
+Right now it is stirring money, savings and family talk (Leo sign, 2.65 degrees). Good advice, chances to learn and room to expand come your way. Within the coming year it moves to the Cancer sign, its own or exalted sign in a helpful house, which will give it good strength then. It moves slowly, so its effect lasts for months. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. It is retrograde now, so it pays to revisit and complete what was left half done. Family life can grow warmer and fuller, especially when you host and include (Jupiter passing through the house of wealth). Your faith in your own resilience can be a comfort to others (Jupiter passing the house of transformation from the Moon).
 
 It is not touching any birth point directly now, so its effect shows mainly in money, savings and family talk. It also looks towards change, research and shared money; also daily work, service and routine; also career, responsibility and public standing, so give these some attention too.
 
@@ -200,7 +200,7 @@ To use it well: Each week, drop one habit or thing you do not need. Meditate for
 
 Vinay, Saturn is the planet that gives you discipline, patience and responsibility. In your birth chart it sits in the field of income, friends and wishes fulfilled, and it also governs these areas: partner, partnerships and agreements; also change, research and shared money, so its movement can be clearly felt in your daily life (Saturn: placed in the house of gains; rules the house of partnership and house of transformation).
 
-Right now it is stirring faith, teachers and long journeys (Pisces sign, 13.81 degrees). Steady effort builds a foundation that lasts. It has good Ashtakavarga points in this sign, so effort can meet less resistance. Serving a teacher or institution steadily can bring respected standing (Saturn passing through the house of fortune). You feel hardy and confident, ready for sustained effort (Saturn passing the house of courage from the Moon).
+Right now it is stirring faith, teachers and long journeys (Pisces sign, 13.81 degrees). Steady effort builds a foundation that lasts. It has good Ashtakavarga points in this sign, so effort can meet less resistance. Your principles become sturdier and more practical through experience (Saturn passing through the house of fortune). You feel hardy and confident, ready for sustained effort (Saturn passing the house of courage from the Moon).
 
 It connects directly with confidence, authority and your tie with your father; also your partner, relationships and comforts; also inner reflection and letting go, so these sides of work, money, partnership and mind come forward (your birth Sun, your birth Venus, your birth Ketu). It also looks towards courage, contacts and your own effort; also income, friends and wishes fulfilled; also daily work, service and routine, so give these some attention too.
 
