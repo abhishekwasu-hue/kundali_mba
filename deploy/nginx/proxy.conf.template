@@ -3,6 +3,8 @@
 log_format plain '$remote_addr [$time_local] "$request_method $uri" $status $body_bytes_sent';
 limit_req_zone $binary_remote_addr zone=api:10m rate=10r/s;
 limit_conn_zone $binary_remote_addr zone=sockets:10m;
+upstream kundli_api { server api:8000; }
+upstream kundli_web { server web:80; }
 
 server {
     listen 80;
@@ -23,21 +25,6 @@ server {
     client_max_body_size 64k;
 
     add_header Strict-Transport-Security "max-age=31536000" always;
-
-    # chat: an upgraded connection that stays open; many people may share one mobile address
-    location /api/v1/realtime/ {
-        limit_req zone=api burst=30 nodelay;
-        limit_conn sockets 50;
-        proxy_pass http://api:8000;
-        proxy_http_version 1.1;
-        proxy_set_header Upgrade $http_upgrade;
-        proxy_set_header Connection "upgrade";
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_set_header X-Forwarded-Proto https;
-        proxy_read_timeout 3600s;
-        proxy_send_timeout 3600s;
-    }
 
     # LiveKit signalling: only the client's rtc path. The server's admin API (/twirp) is never proxied.
     # Resolved per request, so nginx starts without the `calls` profile too.
@@ -64,38 +51,5 @@ server {
         return 404;
     }
 
-    # metrics are read from inside the server only
-    location = /api/metrics { return 404; }
-
-    location /api/ {
-        limit_req zone=api burst=30 nodelay;
-        proxy_pass http://api:8000;
-        proxy_set_header Host $host;
-        # replaced, never appended, so a client cannot choose the address the rate limit sees
-        proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_set_header X-Forwarded-Proto https;
-        proxy_read_timeout 120s;
-    }
-
-    # the admin web app is served by the API; its data routes are under /api/
-    location = /admin { proxy_pass http://api:8000; proxy_set_header Host $host; }
-    location /admin/ {
-        limit_req zone=api burst=30 nodelay;
-        proxy_pass http://api:8000;
-        proxy_set_header Host $host;
-    }
-
-    # the public site (flag `public_site`) is rendered by the API
-    location ~ ^/((mr|hi|en|site)(/.*)?|sitemap\.xml|robots\.txt)$ {
-        limit_req zone=api burst=30 nodelay;
-        proxy_pass http://api:8000;
-        proxy_set_header Host $host;
-        proxy_set_header X-Forwarded-For $remote_addr;
-        proxy_set_header X-Forwarded-Proto https;
-    }
-
-    location / {
-        proxy_pass http://web:80;
-        proxy_set_header Host $host;
-    }
+    include /etc/nginx/kundli/locations.inc;
 }
