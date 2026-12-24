@@ -22,6 +22,13 @@ class PlansScreen extends ConsumerStatefulWidget {
 
 class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
   Map<String, dynamic>? _quote;
+  final _coupon = TextEditingController();
+
+  @override
+  void dispose() {
+    _coupon.dispose();
+    super.dispose();
+  }
 
   @override
   void onFailure(Object error) {
@@ -37,6 +44,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
         'platform': ref.read(platformProvider),
         'product': 'subscription',
         'product_id': plan,
+        'coupon': _coupon.text.trim(),
       });
       if (mounted) setState(() => _quote = quote);
     });
@@ -49,6 +57,7 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
         'platform': ref.read(platformProvider),
         'plan_id': quote['product_id'],
         'quote_id': quote['id'],
+        'coupon': quote['coupon'] ?? '',
       }, 'subscribe-${quote['id']}');
       await provider.pay(reply['payment'] as Map<String, dynamic>);
       if (mounted) {
@@ -102,6 +111,15 @@ class _PlansScreenState extends ConsumerState<PlansScreen> with Busy {
               ],
             ),
           ),
+          if (signedIn && ref.watch(flagProvider('coupons')))
+            TextField(
+              controller: _coupon,
+              maxLength: 32,
+              decoration: InputDecoration(labelText: l.couponOptional),
+              onChanged: (_) {
+                if (_quote != null) setState(() => _quote = null);
+              },
+            ),
           if (!signedIn)
             Panel(
               title: l.signInFirst,

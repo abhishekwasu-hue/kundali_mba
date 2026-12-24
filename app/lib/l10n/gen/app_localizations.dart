@@ -5915,6 +5915,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have too much in unpaid orders. Pay or cancel those first.'**
   String get tooManyOrders;
+
+  /// No description provided for @couponNotHere.
+  ///
+  /// In en, this message translates to:
+  /// **'Payment here goes through the app store, so coupons cannot be used.'**
+  String get couponNotHere;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

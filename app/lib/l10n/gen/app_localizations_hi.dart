@@ -3032,4 +3032,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tooManyOrders => 'आपके बिना भुगतान वाले ऑर्डर अधिक हैं। पहले उन्हें पूरा या रद्द करें।';
+
+  @override
+  String get couponNotHere => 'यहाँ भुगतान ऐप स्टोर से होता है; कूपन नहीं लग सकता।';
 }

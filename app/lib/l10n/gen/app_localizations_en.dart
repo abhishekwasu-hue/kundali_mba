@@ -3036,4 +3036,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tooManyOrders => 'You have too much in unpaid orders. Pay or cancel those first.';
+
+  @override
+  String get couponNotHere => 'Payment here goes through the app store, so coupons cannot be used.';
 }
