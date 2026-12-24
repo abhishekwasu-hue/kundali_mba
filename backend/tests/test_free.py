@@ -88,7 +88,9 @@ def test_horoscope_of_a_profile_tracks_sentences_and_checks_the_owner(client):
     assert client.get(url, headers=me).status_code == 200
     facts = stub_narrator.CALLS[-1][1]
     assert facts.lagna is not None and facts.dasha and facts.pratyantar and facts.bav
-    client.get(f"{url}&date={TODAY + timedelta(days=1)}", headers=me)
+    # relative to the day the first reply used, not to import time: the run may cross midnight in India
+    first_day = stub_narrator.CALLS[-1][1].date
+    client.get(f"{url}&date={first_day + timedelta(days=1)}", headers=me)
     assert stub_narrator.CALLS[-1][2]  # yesterday's sentence is passed as seen
     assert len(rows(db.SentenceSeen)) == 2 and len(rows(db.HoroscopeCache)) == 2
     assert client.delete(f"{API}/profiles/{pid}", headers=me).status_code == 204
