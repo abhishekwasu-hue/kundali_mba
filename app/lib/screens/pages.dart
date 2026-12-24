@@ -8,6 +8,7 @@ import '../api.dart';
 import '../form_model.dart';
 import '../generated/identity.g.dart';
 import '../generated/strings.g.dart';
+import '../server.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 import 'free/entry.dart';
@@ -284,6 +285,7 @@ class SettingsScreen extends ConsumerWidget {
                 link(Icons.fact_check_outlined, l.consents, '/consents'),
                 link(Icons.description_outlined, l.privacyNotice, '/privacy'),
                 link(Icons.help_outline, l.helpTitle, '/help'),
+                if (ref.watch(serverSetupProvider)) link(Icons.dns_outlined, l.serverTitle, '/server'),
               ],
             ),
           ),

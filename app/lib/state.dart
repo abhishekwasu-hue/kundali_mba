@@ -4,11 +4,35 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import 'api.dart';
+import 'server.dart';
 
 const languages = {'mr': 'मराठी', 'hi': 'हिंदी', 'en': 'English'};
 
 final prefsProvider = Provider<SharedPreferences>((ref) => throw UnimplementedError('set in main'));
-final apiProvider = Provider<Api>((ref) => Api(ref.watch(prefsProvider)));
+final apiProvider = Provider<Api>((ref) {
+  final prefs = ref.watch(prefsProvider);
+  final chosen = ref.watch(serverSetupProvider) ? ref.watch(serverUrlProvider) : null;
+  return chosen == null ? Api(prefs) : Api(prefs, base: '$chosen/api/v1');
+});
+
+/// The server the user of a test build chose.
+class ServerUrlNotifier extends Notifier<String?> {
+  @override
+  String? build() => ref.watch(prefsProvider).getString('serverUrl');
+
+  /// Another server knows nothing of this sign-in, and must not be sent its token.
+  Future<void> set(String address) async {
+    if (address == state) return;
+    final prefs = ref.read(prefsProvider);
+    for (final key in prefs.getKeys().toList()) {
+      if (key == 'token' || key == 'signedIn' || key == 'exportId' || key.startsWith('doc_')) await prefs.remove(key);
+    }
+    await prefs.setString('serverUrl', address);
+    state = address;
+  }
+}
+
+final serverUrlProvider = NotifierProvider<ServerUrlNotifier, String?>(ServerUrlNotifier.new);
 
 @immutable
 class AppSettings {

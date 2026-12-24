@@ -1239,5 +1239,11 @@
  "adm_puja_done": "Puja done",
  "tooManyOrders": "You have too much in unpaid orders. Pay or cancel those first.",
  "adm_stock": "Adjust stock",
- "adm_f_delta": "Add (+) or remove (-)"
+ "adm_f_delta": "Add (+) or remove (-)",
+ "serverTitle": "Server address",
+ "serverHint": "Enter an address starting with https://. Changing it signs you out.",
+ "serverSave": "Check and save",
+ "serverNotSet": "No server address is set.",
+ "serverUnreachable": "The server cannot be reached. Check your internet and the address.",
+ "serverBadAddress": "This is not an https address."
 }
