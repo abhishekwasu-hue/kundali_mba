@@ -36,6 +36,7 @@ Product
 
 Server
 - [ ] `deploy/setup_vps.sh` on the real VPS; Let's Encrypt certificate and its renewal
+- [ ] On a server shared with other apps: `docs/DEPLOY_SHARED.md` instead of `setup_vps.sh`
 - [ ] A sign-in code arrives by email (inbox, not spam)
 - [ ] `bash deploy/backup.sh` writes a file; the file is copied off the server; `deploy/restore.sh` restores it on a
       scratch machine with the stored key (the compose path of both scripts has not been run)

@@ -53,6 +53,7 @@ services:
     ports: ["80:80", "443:443"]
     volumes:
       - ./deploy/nginx/proxy.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./deploy/nginx/locations.inc:/etc/nginx/kundli/locations.inc:ro
       - letsencrypt:/etc/letsencrypt:ro
       - certbot_www:/var/www/certbot:ro
     depends_on:
