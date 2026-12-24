@@ -31,7 +31,7 @@ Lang = Literal["mr", "hi", "en"]
 # the pages of the app a banner may open; nothing outside the app
 LINKS = ("/new", "/kundlis", "/panchang", "/festivals", "/horoscope", "/matching", "/muhurta", "/learn", "/reports",
          "/plans", "/wallet", "/consult", "/store", "/puja", "/live", "/help", "/referral")  # fmt: skip
-MARKUP = re.compile(r"[<>\x00-\x08\x0b-\x1f\x7f]|javascript:|data:text", re.I)
+MARKUP = re.compile(r"[<>\x00-\x08\x0b-\x1f\x7f\ud800-\udfff]|javascript:|data:text", re.I)
 FIELDS = re.compile(r"\{[^{}]*\}")
 PLACEHOLDERS = {"{company_name}", "{company_address}", "{gstin}", "{contact_email}", "{grievance_name}",
                 "{grievance_email}", "{grievance_phone}", "{data_contact_email}", "{legal_effective_date}",
@@ -41,6 +41,16 @@ PLACEHOLDERS = {"{company_name}", "{company_address}", "{gstin}", "{contact_emai
 def _plain(*texts: str) -> None:
     if any(MARKUP.search(text) for text in texts):
         raise HTTPException(422, "plainTextOnly")
+
+
+def _date(value: datetime | None) -> datetime | None:
+    try:
+        value = _naive(value)
+    except OverflowError as error:  # a time at the edge of the calendar, with an offset
+        raise HTTPException(422, "badContent") from error
+    if value and not 2000 <= value.year <= 2100:
+        raise HTTPException(422, "badContent")
+    return value
 
 
 def _claims(*texts: str) -> None:
@@ -152,14 +162,17 @@ class DraftIn(BaseModel):
 @router.put("/content/{key}/{lang}")
 def save_draft(key: str, lang: Lang, db: DB, staff: Writer, data: DraftIn):
     clean = json.dumps(_clean(_known(key), data.body), ensure_ascii=False)
-    row = next((r for r in _rows(db, key, lang) if r.version == 0), None)
+    rows = _rows(db, key, lang)
+    row = next((r for r in rows if r.version == 0), None)
     if (row.revision if row else 0) != data.revision:
         raise HTTPException(409, "changedMeanwhile")
     if row is None:
         row = ContentVersion(key=key, lang=lang, version=0, status="draft", revision=0)
         db.add(row)
     before = json.loads(row.body) if row.body else None
-    row.body, row.revision, row.updated_by, row.updated_at = clean, row.revision + 1, staff.id, now()
+    # never used before for this page, so a screen opened before a publish cannot publish a later draft unseen
+    row.revision = max((r.revision or 0 for r in rows), default=0) + 1
+    row.body, row.updated_by, row.updated_at = clean, staff.id, now()
     billing.audit(db, staff.id, "content_draft", f"{key}/{lang}", before, json.loads(clean))
     _commit(db)
     return {"revision": row.revision}
@@ -220,7 +233,7 @@ def _write_banner(db, staff: User, row: Banner, data: BannerIn, before) -> dict:
     _claims(title, body)
     if data.link and data.link not in LINKS:
         raise HTTPException(422, "badLink")
-    row.starts_at, row.ends_at = _naive(data.starts_at), _naive(data.ends_at)
+    row.starts_at, row.ends_at = _date(data.starts_at), _date(data.ends_at)
     if not title or row.ends_at <= row.starts_at:
         raise HTTPException(422, "badContent")
     row.lang, row.title, row.body, row.link, row.active = data.lang, title, body, data.link, data.active
@@ -279,7 +292,7 @@ def _coupon_view(db, c: Coupon) -> dict:
 
 
 def _rules(row: Coupon, data: CouponRules) -> None:
-    row.starts_at, row.ends_at = _naive(data.starts_at), _naive(data.ends_at)
+    row.starts_at, row.ends_at = _date(data.starts_at), _date(data.ends_at)
     if row.starts_at and row.ends_at and row.ends_at <= row.starts_at:
         raise HTTPException(422, "badContent")
     row.total_uses, row.uses_per_user, row.active = data.total_uses, data.uses_per_user, data.active

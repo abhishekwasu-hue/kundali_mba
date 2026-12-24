@@ -172,9 +172,14 @@ def coupon_used_up(db: Session, rule: Coupon, user_id: str, but_quote: str = "",
 
 
 def check_coupon_uses(db: Session, user_id: str, code: str, lock: bool = False) -> None:
-    """A use counts once it is paid, and is held while an order's quote is still open."""
-    rule = coupon_rule(db, code, lock)
-    if rule is None or coupon_used_up(db, rule, user_id):
+    """The coupon is still on, and has a use left: one counts once it is paid, and is held while an order's quote is
+    still open. With `lock` (when the order is written; never across a call to a provider) a limited coupon's row is
+    held until commit."""
+    rule = coupon_rule(db, code)
+    limited = rule is not None and (rule.total_uses, rule.uses_per_user) != (None, None)
+    if lock and limited:
+        rule = coupon_rule(db, code, lock=True)
+    if not enabled(db, "coupons") or rule is None or not rule.active or (limited and coupon_used_up(db, rule, user_id)):
         raise HTTPException(422, "badCoupon")
 
 

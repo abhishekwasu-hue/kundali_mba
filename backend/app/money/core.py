@@ -146,9 +146,8 @@ def create_intent(db: Session, user: User, quote: Quote, target_id: str = "") ->
              "amount_paise": quote.total_paise, "currency": quote.currency}  # fmt: skip
     if quote.path == "blocked":
         raise HTTPException(409, "paymentPathBlocked")
-    if quote.coupon:  # the per-person limit is decided under the person's lock
-        ledger.lock_wallet(db, user.id)
-        billing.check_coupon_uses(db, user.id, quote.coupon, lock=True)
+    if quote.coupon:  # before the provider is asked, without a lock
+        billing.check_coupon_uses(db, user.id, quote.coupon)
     try:
         if quote.path == "gateway":
             gateway = get_gateway()
@@ -187,6 +186,9 @@ def create_intent(db: Session, user: User, quote: Quote, target_id: str = "") ->
                 reply["store"]["base_plan_id"] = plan
     except NotConfigured as error:
         raise HTTPException(503, "paymentsUnavailable") from error
+    if quote.coupon:  # decided under the locks, now that no call is waiting; a refusal leaves an unused gateway order
+        ledger.lock_wallet(db, user.id)
+        billing.check_coupon_uses(db, user.id, quote.coupon, lock=True)
     db.add(payment)
     db.flush()
     return payment, reply

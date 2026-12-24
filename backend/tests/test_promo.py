@@ -1,12 +1,15 @@
 # ruff: noqa: F811 - fixtures imported from test_money are parameter names here
 """Coupons (the money path), banners and the content editor."""
 
+import json
+import threading
 from datetime import timedelta
 
+import pytest
 from sqlalchemy import select
 
 from backend.app import db
-from backend.app.money import billing
+from backend.app.money import billing, gateway
 from backend.app.money import models as m
 from backend.tests.test_money import (  # noqa: F401 - fixtures
     admin,
@@ -275,3 +278,75 @@ def test_content_keeps_the_draft_marking_and_takes_plain_text_only(client, admin
 def test_content_editor_starts_from_the_file_text(client, admin):
     for key_ in ("learn:dasha", "legal:terms"):
         assert client.get(f"{API}/content/{key_}/hi", headers=admin).json()["live"], key_
+
+
+@needs_pg
+@pytest.mark.parametrize("limits", [{"total_uses": 1}, {}])
+def test_no_coupon_lock_is_held_while_the_gateway_is_asked(client, admin, monkeypatch, limits):
+    coupons({"SLOW": {"paise_off": 100, **limits}})
+    buyers = [sign_in(client, monkeypatch, f"b{i}@example.com") for i in range(2)]
+    ready = [(who, profile(client, who), quote(client, who, coupon="SLOW")["id"]) for who in buyers]
+    asked, release, answers = threading.Event(), threading.Event(), []
+    create = gateway.Razorpay.create_order
+
+    def slow(self, *args):
+        if not asked.is_set():
+            asked.set()
+            assert release.wait(30)
+        return create(self, *args)
+
+    monkeypatch.setattr(gateway.Razorpay, "create_order", slow)
+
+    def buy(who, pid, quote_id):
+        body = {"report_id": "career", "profile_ids": [pid], "platform": "web", "coupon": "SLOW", "quote_id": quote_id}
+        answers.append(client.post("/api/v1/reports/orders", json=body, headers={**who, **key()}).status_code)
+
+    first = threading.Thread(target=buy, args=ready[0])
+    first.start()
+    assert asked.wait(30)
+    second = threading.Thread(target=buy, args=ready[1])
+    second.start()
+    second.join(30)
+    done = list(answers)
+    release.set()
+    first.join(30)
+    assert done == [201]  # the second did not wait for the first one's gateway call
+    assert answers == ([201, 422] if limits else [201, 201]) and count(m.Payment) == len(answers) - bool(limits)
+
+
+@pytest.mark.parametrize("off", ["coupon", "module"])
+def test_a_quote_does_not_outlive_a_coupon_switched_off(client, admin, user, off):
+    coupons({"TEN": {"percent_off": 10, "gateway_offer_id": "offer_1"}})
+    pid = profile(client, user)
+    made = quote(client, user, coupon="TEN")["id"]
+    if off == "coupon":
+        assert client.put(f"{API}/coupons/TEN", json={"active": False}, headers=admin).status_code == 200
+    else:
+        switch(client, admin, "coupons", on=False)
+    for pay_with in ("new_payment", "wallet"):
+        reply = order(client, user, pid, coupon="TEN", quote_id=made, pay_with=pay_with, expect=422)
+        assert reply["detail"] == "badCoupon"
+    assert count(m.Payment) == 0
+
+
+def test_a_revision_is_never_reused_after_a_publish(client, admin):
+    url = f"{API}/content/help/en"
+    body = {"items": [{"q": "a?", "a": "first"}]}
+    seen = draft(client, admin, "help", body)["revision"]
+    assert client.post(f"{url}/publish", json={"revision": seen}, headers=admin).status_code == 200
+    later = draft(client, admin, "help", {"items": [{"q": "a?", "a": "unseen"}]})["revision"]
+    assert later > seen
+    assert client.post(f"{url}/publish", json={"revision": seen}, headers=admin).status_code == 409
+    draft(client, admin, "help", body, revision=seen, expect=409)
+
+
+def test_unstorable_text_and_times_are_refused_not_errors(client, admin):
+    raw = {**admin, "content-type": "application/json"}
+    content = '{"body": {"items": [{"q": "a", "a": "x\\ud800"}]}, "revision": 0}'
+    assert client.put(f"{API}/content/help/en", content=content, headers=raw).status_code == 422
+    for name in ("title", "body", "link"):
+        text = json.dumps(banner(**{name: "x\ud800"}))
+        assert client.post(f"{API}/banners", content=text, headers=raw).status_code == 422, name
+    for when in ("9999-12-31T23:00:00-05:00", "0001-01-01T00:00:00+05:00", "9999-12-31T00:00:00Z"):
+        assert client.post(f"{API}/banners", json=banner(ends_at=when), headers=admin).status_code == 422, when
+        make(client, admin, 422, ends_at=when)
