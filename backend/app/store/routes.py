@@ -17,7 +17,7 @@ from backend.app.db import User, now
 from backend.app.deps import DB, Me, require, write_limit
 from backend.app.flags import any_feature, enabled, feature
 from backend.app.money import billing, core
-from backend.app.money.gateway import NotConfigured
+from backend.app.money.gateway import NotConfigured, get_gateway
 from backend.app.money.routes import Platform, buyer, page
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store import content, orders
@@ -129,11 +129,14 @@ def order_view(db, row: StoreOrder) -> dict:
     session = db.get(PujaSlot, row.ref_id) if row.kind == "puja" else None
     live = db.get(LiveSession, row.ref_id) if row.kind == "live" else None
     at = session.starts_at if session else live.starts_at if live else None
+    payment = _payment(db, row)
+    owed = payment.amount_paise if orders.pay_left(payment, row) else None
     return {
         "id": row.id, "kind": row.kind, "status": row.status, "lines": orders.lines_of(row),
         "price_paise": row.total_paise, "tracking": row.tracking, "starts_at": _iso(at),
         "live_id": row.ref_id if live else None, "created_at": _iso(row.created_at),
-        "can_cancel": orders.may_cancel(db, _payment(db, row), row) is None, "can_return": orders.return_open(row),
+        "can_cancel": orders.may_cancel(db, payment, row) is None, "can_return": orders.return_open(row),
+        "product": orders.PRODUCT[row.kind], "can_pay": owed is not None, "pay_paise": owed,
     }  # fmt: skip
 
 
@@ -157,6 +160,19 @@ def _buy(db, me: User, row: StoreOrder, platform: str, country: str, expected: i
     return {"order": order_view(db, row), "quote": billing.quote_view(quote), "payment": intent}
 
 
+def _still_open(db, reply: dict) -> dict:
+    """Run on a first reply and on a replayed one: money is asked for only while the order waits for it, and the
+    payment sheet is told how long that is."""
+    intent = reply["payment"]
+    if intent is None or intent["path"] == "wallet":
+        return reply
+    row = db.get(StoreOrder, reply["order"]["id"], populate_existing=True)
+    left = int((row.hold_until - now()).total_seconds()) if row and row.status == "awaiting_payment" else 0
+    if left <= 0:
+        raise HTTPException(409, "orderState")
+    return {**reply, "payment": {**intent, "expires_in": left}}
+
+
 @router.post("/store/orders", status_code=201, dependencies=[any_feature("store", "puja"), write_limit])
 def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
     buyer(me)
@@ -172,7 +188,7 @@ def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
         orders.hold(db, row)  # after the gateway was asked: the stock row is locked only until the commit
         return reply
 
-    return core.idempotent(db, me.id, "store_order", key, body.model_dump(mode="json"), work)
+    return _still_open(db, core.idempotent(db, me.id, "store_order", key, body.model_dump(mode="json"), work))
 
 
 @router.get("/store/orders")
@@ -193,6 +209,25 @@ def get_order(order_id: str, db: DB, me: Me):
     if row is None or row.user_id != me.id:
         raise HTTPException(404, "not found")
     return {**order_view(db, row), "address": decrypt(row.address_enc) if row.address_enc else None}
+
+
+@router.post("/store/orders/{order_id}/pay",
+             dependencies=[any_feature("store", "puja", "live_sessions"), write_limit])  # fmt: skip
+def pay_order(order_id: str, db: DB, me: Me):
+    """The unpaid order's own gateway order again, after a sheet that closed without paying. Nothing new is made."""
+    buyer(me)
+    payment, row = _mine(db, me, order_id)
+    left = orders.pay_left(payment, row)
+    if not left:
+        raise HTTPException(409, "orderState")
+    try:
+        gateway = get_gateway()
+    except NotConfigured as error:
+        raise HTTPException(503, "paymentsUnavailable") from error
+    intent = {"payment_id": payment.id, "path": "gateway", "amount_paise": payment.amount_paise,
+              "currency": payment.currency, "expires_in": left,
+              "gateway": {"key_id": gateway.key_id, "order_id": payment.provider_ref}}  # fmt: skip
+    return {"order": order_view(db, row), "payment": intent}
 
 
 @router.post("/store/orders/{order_id}/cancel", dependencies=[write_limit])
@@ -279,7 +314,7 @@ def live_ticket(live_id: str, db: DB, me: Me, body: Ticket, key: Key = None):
         return reply
 
     reply = core.idempotent(db, me.id, "live_ticket", key, {"live": live_id, **body.model_dump()}, work)
-    return reply
+    return _still_open(db, reply)
 
 
 @router.post("/live/sessions/{live_id}/join", dependencies=[write_limit])

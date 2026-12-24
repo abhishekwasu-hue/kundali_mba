@@ -3032,4 +3032,22 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get tooManyOrders => 'तुमच्या पेमेंट न झालेल्या ऑर्डर जास्त आहेत. आधी त्या पूर्ण करा किंवा रद्द करा.';
+
+  @override
+  String get serverTitle => 'सर्व्हर पत्ता';
+
+  @override
+  String get serverHint => 'https:// ने सुरू होणारा पत्ता लिहा. पत्ता बदलल्यास पुन्हा साइन इन करावे लागेल.';
+
+  @override
+  String get serverSave => 'तपासा आणि जतन करा';
+
+  @override
+  String get serverNotSet => 'सर्व्हर पत्ता दिलेला नाही.';
+
+  @override
+  String get serverUnreachable => 'सर्व्हरशी संपर्क होत नाही. इंटरनेट आणि पत्ता तपासा.';
+
+  @override
+  String get serverBadAddress => 'हा https पत्ता नाही.';
 }

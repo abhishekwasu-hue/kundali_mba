@@ -5915,6 +5915,42 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have too much in unpaid orders. Pay or cancel those first.'**
   String get tooManyOrders;
+
+  /// No description provided for @serverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Server address'**
+  String get serverTitle;
+
+  /// No description provided for @serverHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter an address starting with https://. Changing it signs you out.'**
+  String get serverHint;
+
+  /// No description provided for @serverSave.
+  ///
+  /// In en, this message translates to:
+  /// **'Check and save'**
+  String get serverSave;
+
+  /// No description provided for @serverNotSet.
+  ///
+  /// In en, this message translates to:
+  /// **'No server address is set.'**
+  String get serverNotSet;
+
+  /// No description provided for @serverUnreachable.
+  ///
+  /// In en, this message translates to:
+  /// **'The server cannot be reached. Check your internet and the address.'**
+  String get serverUnreachable;
+
+  /// No description provided for @serverBadAddress.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not an https address.'**
+  String get serverBadAddress;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

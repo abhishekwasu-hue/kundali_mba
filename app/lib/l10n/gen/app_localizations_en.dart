@@ -3036,4 +3036,22 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tooManyOrders => 'You have too much in unpaid orders. Pay or cancel those first.';
+
+  @override
+  String get serverTitle => 'Server address';
+
+  @override
+  String get serverHint => 'Enter an address starting with https://. Changing it signs you out.';
+
+  @override
+  String get serverSave => 'Check and save';
+
+  @override
+  String get serverNotSet => 'No server address is set.';
+
+  @override
+  String get serverUnreachable => 'The server cannot be reached. Check your internet and the address.';
+
+  @override
+  String get serverBadAddress => 'This is not an https address.';
 }

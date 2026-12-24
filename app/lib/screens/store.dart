@@ -25,6 +25,30 @@ String when(Object? iso, String lang) {
   return digits('${two(at.day)}-${two(at.month)}-${at.year} ${two(at.hour)}:${two(at.minute)}', lang);
 }
 
+/// Pays an order that is already made. When that does not succeed the order may still be open (it can be paid from
+/// My orders), so the reader is told how it stands on the server, and taken there.
+Future<void> _payOrder(BuildContext context, Api api, PaymentProvider provider, Json reply) async {
+  try {
+    await provider.pay(reply['payment'] as Json);
+  } on ApiException catch (error) {
+    var paid = false;
+    try {
+      paid = (await api.read('/store/orders/${(reply['order'] as Json)['id']}', auth: true))['status'] == 'paid';
+    } on ApiException {
+      // not reachable just now: My orders reads it again
+    }
+    if (!context.mounted) return;
+    final messenger = ScaffoldMessenger.of(context);
+    final text = paid ? context.l.paymentConfirming : context.message(error);
+    context.go('/store/orders');
+    messenger.showSnackBar(SnackBar(content: Text(text)));
+    return;
+  }
+  if (!context.mounted) return;
+  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l.paymentConfirming)));
+  context.go('/store/orders');
+}
+
 /// Goods, or puja booking. Prices, stock and places are the server's.
 class StoreScreen extends ConsumerWidget {
   const StoreScreen({super.key, this.puja = false});
@@ -83,7 +107,10 @@ class _CartState extends ConsumerState<_Cart> with Busy {
 
   @override
   void onFailure(Object error) {
-    if (error is ApiException && error.code == 'priceChanged') setState(() => _quote = null);
+    // a new price is asked for, and with it a new order
+    if (error is ApiException && const {'priceChanged', 'orderState'}.contains(error.code)) {
+      setState(() => _quote = null);
+    }
     super.onFailure(error);
   }
 
@@ -130,12 +157,9 @@ class _CartState extends ConsumerState<_Cart> with Busy {
         'address': {for (final e in _address.entries) e.key: e.value.text.trim()},
         'expected_total_paise': _quote!['total_paise'],
       };
-      final reply = await ref.read(apiProvider).order('/store/orders', body, _key);
-      await provider.pay(reply['payment'] as Json);
-      if (mounted) {
-        toast(context.l.paymentConfirming);
-        context.go('/store/orders');
-      }
+      final api = ref.read(apiProvider);
+      final reply = await api.order('/store/orders', body, _key);
+      if (mounted) await _payOrder(context, api, provider, reply);
     });
   }
 
@@ -275,6 +299,19 @@ class StoreOrdersScreen extends ConsumerStatefulWidget {
 class _StoreOrdersState extends ConsumerState<StoreOrdersScreen> with Busy {
   int _version = 0;
 
+  /// The same order, with the gateway order it already has.
+  Future<void> _resume(Json order, PaymentProvider provider) async {
+    await run(() async {
+      try {
+        final reply = await ref.read(apiProvider).write('/store/orders/${order['id']}/pay', const {});
+        await provider.pay(reply['payment'] as Json);
+        if (mounted) toast(context.l.paymentConfirming);
+      } finally {
+        if (mounted) setState(() => _version++);
+      }
+    });
+  }
+
   Future<void> _cancel(Json order) async {
     final l = context.l;
     if (!await confirm(context, l.storeCancel, l.storeCancelAsk, l.storeCancel)) return;
@@ -342,6 +379,16 @@ class _StoreOrdersState extends ConsumerState<StoreOrdersScreen> with Busy {
                             if ('${order['tracking']}'.isNotEmpty) Text('${l.storeTracking}: ${order['tracking']}'),
                             if (order['live_id'] != null && order['status'] == 'paid')
                               LiveJoin(liveId: '${order['live_id']}'),
+                            if (order['can_pay'] == true)
+                              if (providerFor(ref.watch(paymentProvidersProvider), {
+                                    'path': 'gateway',
+                                    'product': order['product'],
+                                  }, ref.watch(platformProvider))
+                                  case final provider?)
+                                FilledButton(
+                                  onPressed: busy ? null : () => _resume(order, provider),
+                                  child: Text(l.payAmount(money(order['pay_paise'], lang))),
+                                ),
                             if (order['can_cancel'] == true)
                               TextButton(onPressed: busy ? null : () => _cancel(order), child: Text(l.storeCancel)),
                             if (order['can_return'] == true)
@@ -384,10 +431,11 @@ class _LiveScreenState extends ConsumerState<LiveScreen> with Busy {
         'lang': ref.read(settingsProvider).lang,
         'expected_total_paise': total,
       }, _keys.putIfAbsent('${session['id']}-$total', () => 'live-${DateTime.now().microsecondsSinceEpoch}'));
-      if (provider != null) await provider.pay(reply['payment'] as Json);
-      if (mounted) {
-        _keys.clear();
-        toast(provider == null ? context.l.liveBooked : context.l.paymentConfirming);
+      _keys.clear();
+      if (!mounted) return;
+      if (provider != null) await _payOrder(context, api, provider, reply);
+      if (provider == null && mounted) {
+        toast(context.l.liveBooked);
         setState(() => _version++);
       }
     });
