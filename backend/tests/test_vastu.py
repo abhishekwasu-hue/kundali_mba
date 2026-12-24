@@ -6,11 +6,13 @@ import importlib.util
 import io
 import json
 import re
+import unicodedata
 import zipfile
 from datetime import timedelta
 
 import pytest
 import yaml
+from markupsafe import escape
 from sqlalchemy import select
 
 from backend import i18n
@@ -551,6 +553,18 @@ def test_sharing_with_an_expert_takes_consent_per_session(client, monkeypatch, a
     assert client.get(f"{V}/shares/{session}", headers=expert).status_code == 404  # nothing before the consent
 
     ok(client.post(f"{V}/properties/{pid}/share", json=body, headers=user), 201)
+    # nothing for the expert before the session is accepted
+    refused(client.get(f"{V}/shares/{session}", headers=expert), 403, "forbidden")
+    refused(client.post(f"{V}/shares/{session}/notes", json={"text": "x"}, headers=expert), 403, "forbidden")
+    act(client, expert, session, "accept")
+    with db.session() as s:  # nor while the client's account is waiting to be deleted
+        s.get(db.User, uid(client, user)).delete_after = db.now() + timedelta(days=7)
+        s.commit()
+    refused(client.get(f"{V}/shares/{session}", headers=expert), 403, "forbidden")
+    refused(client.post(f"{V}/shares/{session}/notes", json={"text": "x"}, headers=expert), 403, "forbidden")
+    with db.session() as s:
+        s.get(db.User, uid(client, user)).delete_after = None
+        s.commit()
     seen = ok(client.get(f"{V}/shares/{session}?lang=mr", headers=expert))
     assert seen["shared"] and seen["plan"]["north_deg"] == 0 and seen["checks"]["results"]
     assert "Secret lane" not in json.dumps(seen) and "latitude" not in seen["property"]
@@ -606,3 +620,169 @@ def test_sharing_with_an_expert_takes_consent_per_session(client, monkeypatch, a
     assert count(v.VastuShare) == 0
     flags(consult_chat=False)
     refused(client.get(f"{V}/shares/{session}", headers=user), 404, "featureOff")
+
+
+# -- review fixes ------------------------------------------------------------------------------------------
+
+
+def test_images_are_limited_per_account_and_never_loaded_by_a_listing(client, user, monkeypatch):
+    from sqlalchemy import inspect
+
+    from backend.app.vastu import routes
+
+    pid = new_property(client, user)
+    monkeypatch.setattr(routes, "MAX_IMAGES", 2)
+    ok(put_image(client, user, pid, floor=0), 201)
+    ok(put_image(client, user, pid, floor=1), 201)
+    refused(put_image(client, user, pid, floor=2), 409, "vastuImageLimit")
+    ok(put_image(client, user, pid, floor=1), 201)  # replacing is not a new file
+    monkeypatch.setattr(routes, "MAX_IMAGES", 30)
+    with db.session() as s:
+        used = sum(len(p.image) for p in s.scalars(select(v.VastuPlan)))
+    monkeypatch.setattr(routes, "MAX_IMAGE_BYTES", used + 10)
+    refused(put_image(client, user, pid, floor=2), 409, "vastuImageLimit")
+    for floor in (-1, 6):  # the floors the app draws
+        assert put_image(client, user, pid, floor=floor).status_code == 422
+        assert save_plan(client, user, pid, HOUSE, floor=floor).status_code == 422
+    with db.session() as s:
+        row = s.get(v.VastuProperty, pid)
+        assert all("image" in inspect(p).unloaded for p in routes.plan_rows(s, row))
+    names = export_of(uid(client, user)).namelist()
+    assert {"vastu/plan-1-floor0.png", "vastu/plan-2-floor1.png"} <= set(names)
+
+
+def test_without_the_storage_consent_nothing_of_vastu_is_written(client, monkeypatch, admin, user, clock):
+    flags(vastu_experts=True)
+    expert, expert_id = onboard(client, monkeypatch, admin, skills=["vastu"])
+    recharge(client, user, 50000)
+    pid = new_property(client, user)
+    ok(save_plan(client, user, pid, HOUSE))
+    session = request(client, user, expert_id)["id"]
+    body = {"session_id": session, "consent": True}
+    ok(client.post(f"{V}/properties/{pid}/share", json=body, headers=user), 201)
+    act(client, expert, session, "accept")
+    ok(client.delete(f"{API}/me/consents/storage", headers=user), 204)
+
+    change = {"type": "house", "name": "New", **PUNE}
+    refused(client.put(f"{V}/properties/{pid}", json=change, headers=user), 422, "needConsent")
+    refused(save_plan(client, user, pid, HOUSE, version=1), 422, "needConsent")
+    refused(put_image(client, user, pid), 422, "needConsent")
+    reading = {"readings": [{"heading": 1}]}
+    refused(client.post(f"{V}/properties/{pid}/compass", json=reading, headers=user), 422, "needConsent")
+    refused(client.post(f"{V}/properties/{pid}/share", json=body, headers=user), 422, "needConsent")
+    refused(client.post(f"{V}/shares/{session}/notes", json={"text": "Keep it open."}, headers=expert), 403,
+            "forbidden")  # fmt: skip
+    assert client.get(f"{V}/shares/{session}", headers=expert).status_code == 403
+    with db.session() as s:
+        held = s.get(v.VastuShare, session)
+        assert held.snapshot_enc is None and held.withdrawn_at and held.notes_enc is None
+
+
+def test_a_note_checks_the_consent_again_after_the_lock(client, monkeypatch, admin, user, clock):
+    from backend.app.vastu import shares
+
+    flags(vastu_experts=True)
+    expert, expert_id = onboard(client, monkeypatch, admin, skills=["vastu"])
+    recharge(client, user, 50000)
+    pid = new_property(client, user)
+    session = request(client, user, expert_id)["id"]
+    ok(client.post(f"{V}/properties/{pid}/share", json={"session_id": session, "consent": True}, headers=user), 201)
+    act(client, expert, session, "accept")
+    real = shares.moderation.flags
+
+    def withdraws_meanwhile(value):
+        ok(client.delete(f"{V}/shares/{session}", headers=user), 204)
+        return real(value)
+
+    monkeypatch.setattr(shares.moderation, "flags", withdraws_meanwhile)
+    refused(client.post(f"{V}/shares/{session}/notes", json={"text": "Keep it open."}, headers=expert), 403,
+            "forbidden")  # fmt: skip
+
+
+def test_a_latitude_that_is_no_number_is_refused(client, user):
+    headers = {**user, "Content-Type": "application/json"}
+    body = '{"type": "house", "name": "x", "latitude": NaN, "longitude": 73.8, "consent": true}'
+    assert client.post(f"{V}/properties", content=body, headers=headers).status_code == 422
+
+
+def test_the_name_in_the_page_header_is_plain_css():
+    from backend.app.vastu import report
+
+    value = report.css_text('A\x00\r\n\x1b"B\\ \' & </style> \u202e घर‍')
+    assert not any(ord(c) < 32 for c in value) and "\u202e" not in value
+    assert value == 'A    \\"B\\\\ \' & \\3C /style>   घर‍'
+
+
+def test_citations_show_no_notes_and_only_what_was_read():
+    basis = {"text": "mayamata", "chapter": 9, "verse": "a note", "quote": "words", "verified": True, "variants": [
+        {"text": "brihat_samhita", "ref": "53.54, pp.1-2", "says": "see docs/OPEN_QUESTIONS.md", "verified": True},
+        {"text": "manasara", "ref": "IX 75-77", "says": "x", "verified": False},
+        {"text": "open_point", "ref": "docs/OPEN_QUESTIONS.md V3", "verified": True},
+    ]}  # fmt: skip
+    assert content.clean_basis(basis, "mr") == {
+        "text": "mayamata", "chapter": 9, "verified": True,
+        "variants": [{"text": "brihat_samhita", "ref": "53.54", "verified": True}],
+    }  # fmt: skip
+    assert "says" not in json.dumps(content.clean_basis(basis, "en"))
+    unread = content.clean_basis({"text": "manasara", "chapter": 9, "verse": "68", "verified": False}, "en")
+    assert unread == {"text": "manasara", "verified": False, "variants": []}
+
+
+@needs_engine
+@pytest.mark.parametrize("lang", ["mr", "hi", "en"])
+def test_the_report_text(client, user, monkeypatch, lang):
+    from backend.app.vastu import report, routes
+
+    with db.session() as s:
+        s.merge(db.Place(id=1, name="Pune", name_mr="पुणे", name_hi="पुणे", state="", country="IN",
+                         latitude=18.52, longitude=73.86))  # fmt: skip
+        s.flush()
+        s.merge(db.PlaceName(name_norm="pune", place_id=1))
+        s.commit()
+    pid = new_property(client, user, owner_profile_id=owner_profile(client, user), floor=0, name="O'Neil & Co")
+    plan = {**HOUSE, "rooms": [*HOUSE["rooms"], room("toilet", 22, 0, 28, 6)]}
+    ok(save_plan(client, user, pid, plan))
+    flags(muhurta=False)
+    monkeypatch.setattr(routes, "muhurta_of", lambda *a, **k: pytest.fail("muhurta is off"))
+    with db.session() as s:
+        row = s.get(v.VastuProperty, pid)
+        me = s.get(db.User, row.user_id)
+        data = report.report_data(s, me, row, lang, None)
+    page = report.render_html(data, lang)
+    body = page[page.index("<body>") :]
+    style = page[page.index("<style>") : page.index("</style>")]
+    assert 'content: "O\'Neil & Co"' in style and "&#" not in style and "&amp;" not in style
+    assert f'content: "{i18n.t("vastuRptTitle", lang)}"' in style
+    assert not re.search(r"\b(bs\d+|mm\d+|ss\d+|trad)\.", body) and "OPEN_QUESTIONS" not in body
+    assert i18n.t("vastuRptMuhurta", lang) not in body
+    for key in ("vastuRptFormulaNote", "vastuRptClosing", "vastuGroundFloor"):
+        assert i18n.t(key, lang) in body, key
+    assert data["property"]["place_name"] == ("Pune" if lang == "en" else "पुणे")
+    counts, plain = data["summary"]["counts"], data["ayadi_counts"]
+    assert plain["needs_attention"] and counts["needs_attention"] >= plain["needs_attention"]
+    assert sum(counts[b] for b in report.BANDS) == len(data["citations"]) - len(data["ayadi"]["notes"]) + sum(
+        plain.values())  # fmt: skip
+    assert i18n.num(data["ayadi"]["base"]["length"], lang) in body and str(escape(data["ayadi_step"])) in body
+
+
+@needs_engine
+@pytest.mark.parametrize("lang", ["mr", "hi", "en"])
+def test_the_drawing_uses_short_names_that_do_not_overlap(lang):
+    from backend.app.vastu import report, routes
+
+    for plan in (HOUSE, FLAT, PLOT, SHOP):
+        svg = report.plan_svg(plan, routes.overlay(plan, 81, lang), lang)
+        boxes = []
+        for x, y, size, value in re.findall(
+                r'<text x="([-\d.]+)" y="([-\d.]+)" class="(?:deity|roomname)" style="font-size:([\d.]+)px" '
+                r'text-anchor="middle">([^<]*)</text>', svg):  # fmt: skip
+            assert "(" not in value
+            x, y, size = float(x), float(y), float(size)
+            wide = sum(unicodedata.category(c) != "Mn" for c in value) * size * 0.6
+            boxes.append((x - wide / 2, y - size * 0.8, x + wide / 2, y + size * 0.1, value))
+        assert len(boxes) > 20
+        deity = [b for b in boxes if b[4] not in {i18n.t(f"vastuRoom_{r['type']}", lang)
+                                                  for r in plan.get("rooms", [])}]  # fmt: skip
+        for i, a in enumerate(deity):
+            for b in deity[i + 1 :]:
+                assert a[2] <= b[0] or a[0] >= b[2] or a[3] <= b[1] or a[1] >= b[3], (a, b)

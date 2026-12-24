@@ -5,11 +5,12 @@ from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
 
+from backend.app import notices
 from backend.app.consult import billing, chat, moderation
 from backend.app.consult.common import adult, blocked_between, participant
 from backend.app.consult.config import consult
 from backend.app.consult.models import OPEN_STATES, Astrologer, ConsultSession
-from backend.app.db import now
+from backend.app.db import User, now
 from backend.app.deps import DB, Me, write_limit
 from backend.app.flags import any_feature, feature
 from backend.app.notify import notify
@@ -31,7 +32,7 @@ router = APIRouter(prefix="/api/v1/vastu", tags=["V"], dependencies=[Depends(rou
 @router.post("/properties/{property_id}/share", status_code=201, dependencies=[*selling, write_limit])
 def share(property_id: str, db: DB, me: Me, body: ShareIn):
     adult(me)
-    row = routes.property_of(db, me, property_id, lock=True)
+    row = routes.writable(db, me, property_id)
     s = db.get(ConsultSession, body.session_id)
     if s is None or s.user_id != me.id:
         raise HTTPException(404, "not found")
@@ -73,11 +74,17 @@ def _share(db, session_id: str, me) -> tuple[ConsultSession, str, VastuShare]:
     if held is None:
         raise HTTPException(404, "not found")
     if side == "astrologer":
-        expert = db.get(Astrologer, s.astrologer_id)
-        if (held.snapshot_enc is None or not _window_open(db, s) or expert.status != "approved"
-                or blocked_between(db, s.user_id, me.id)):  # fmt: skip
-            raise HTTPException(403, "forbidden")
+        _expert_may_see(db, s, me, held)
     return s, side, held
+
+
+def _expert_may_see(db, s: ConsultSession, me, held: VastuShare) -> None:
+    """Only the expert who took the session, while the consent stands and the client's account stays."""
+    expert, client = db.get(Astrologer, s.astrologer_id), db.get(User, s.user_id, populate_existing=True)
+    if (held.snapshot_enc is None or s.accepted_at is None or not _window_open(db, s) or expert.status != "approved"
+            or client is None or client.delete_after is not None
+            or blocked_between(db, s.user_id, me.id)):  # fmt: skip
+        raise HTTPException(403, "forbidden")
 
 
 def _notes(held: VastuShare) -> list[dict]:
@@ -109,7 +116,12 @@ def add_note(session_id: str, db: DB, me: Me, body: NotesIn):
     refused = moderation.PROFILE_REFUSED & set(moderation.flags(body.text))
     if refused or any(vastu_problems(body.text, lang) for lang in ("mr", "hi", "en")):
         raise HTTPException(422, "contentNotAllowed")
+    # the client may have withdrawn since the first look: consent and share are read again, locked
+    if not notices.holds(db, s.user_id, "storage"):
+        raise HTTPException(403, "forbidden")
     db.refresh(held, with_for_update=True)
+    db.refresh(s)
+    _expert_may_see(db, s, me, held)
     notes = _notes(held)
     if len(notes) >= MAX_NOTES:
         raise HTTPException(409, "vastuLimit")

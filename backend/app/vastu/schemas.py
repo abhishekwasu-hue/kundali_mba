@@ -24,6 +24,7 @@ Polygon = Annotated[list[Point], Field(min_length=3, max_length=60)]
 Unit = Literal["ft", "m"]
 SiteTest = Literal["pit_refill", "pit_water", "lamp", "flower", "soil_colour", "soil_smell"]
 Floor = Annotated[int, Field(ge=-5, le=100)]
+PlanFloor = Annotated[int, Field(ge=0, le=5)]  # the floors the app draws
 
 
 class Strict(BaseModel):

@@ -1,6 +1,7 @@
 """Texts and data of content/vastu, the engine behind them, and the wording check on what leaves the server."""
 
 import importlib
+import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -11,6 +12,8 @@ from backend import i18n
 from backend.narrator.validator import vastu_problems
 
 ROOT = Path(__file__).resolve().parents[3] / "content" / "vastu"
+# chapter and verse of a reference, without the page and the words around them
+_VERSE = re.compile(r"(?:[IVXLC]+ )?\d[\d.\-]*(?:, ?\d+\.[\d\-]+)*")
 
 
 def engine():
@@ -43,8 +46,10 @@ def disclaimer(lang: str) -> str:
     return i18n.t("vastuDisclaimer", lang)
 
 
-def clean_basis(basis):
-    """A citation without source words that the wording check refuses (a source may state a fear)."""
+def clean_basis(basis, lang: str = "en"):
+    """A citation as it may leave the server: never the research notes, nor source words that the wording check
+    refuses (a source may state a fear). What was not checked in the source carries no chapter or verse, and an
+    unchecked other source is left out. In Marathi and Hindi only the text, chapter and verse remain."""
     if not isinstance(basis, dict):
         return basis
 
@@ -52,8 +57,23 @@ def clean_basis(basis):
         return not (isinstance(value, str) and vastu_problems(value, "en"))
 
     out = {k: v for k, v in basis.items() if k != "variants" and ok(v)}
-    out["variants"] = [{k: v for k, v in item.items() if ok(v)} for item in basis.get("variants") or []]
-    return out
+    if not basis.get("verified", True):
+        out = {k: v for k, v in out.items() if k not in ("chapter", "verse", "page", "quote")}
+    if lang != "en":
+        out.pop("quote", None)
+        if not str(out.get("verse") or "0")[0].isdigit():
+            out.pop("verse")
+    variants = []
+    for item in basis.get("variants") or []:
+        if item.get("verified") is False or item.get("text") == "open_point":
+            continue
+        kept = {k: v for k, v in item.items() if k in ("text", "ref", "verified") and ok(v)}
+        if lang != "en" and "ref" in kept:
+            found = _VERSE.match(str(kept.pop("ref")))
+            if found:
+                kept["ref"] = found.group().rstrip(".-")
+        variants.append(kept)
+    return out | {"variants": variants}
 
 
 def resolve(value, lang: str):
@@ -62,7 +82,7 @@ def resolve(value, lang: str):
         return [resolve(v, lang) for v in value]
     if not isinstance(value, dict):
         return value
-    out = {k: clean_basis(v) if k == "basis" else resolve(v, lang) for k, v in value.items()}
+    out = {k: clean_basis(v, lang) if k == "basis" else resolve(v, lang) for k, v in value.items()}
     for key, to in (("text_id", "text"), ("step_text_id", "step_text"), ("fear_rewrite", "fear_rewrite_text")):
         if value.get(key):
             out[to] = text(value[key], lang)
@@ -95,7 +115,7 @@ def site_guide(lang: str) -> dict:
                     {
                         "rule_id": i,
                         "text": text(rules[i]["text_id"], lang),
-                        "basis": clean_basis(rules[i]["basis"]),
+                        "basis": clean_basis(rules[i]["basis"], lang),
                         "source_type": rules[i]["source_type"],
                     }
                     for i in step["rule_ids"]
@@ -119,7 +139,8 @@ def ayadi_view(result: dict, lang: str) -> dict:
             "text": text(value.get("name_key"), lang),
         }
     notes = [
-        {"rule_id": i, "text": text(rules[i]["text_id"], lang), "basis": clean_basis(rules[i]["basis"])}
+        {"rule_id": i, "text": text(rules[i]["text_id"], lang), "basis": clean_basis(rules[i]["basis"], lang),
+         "source_type": rules[i]["source_type"]}
         for i in result.get("rule_ids", []) if i in rules
     ]
     if relation := result.get("nakshatra_relation"):

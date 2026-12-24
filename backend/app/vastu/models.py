@@ -49,7 +49,8 @@ class VastuPlan(Base):
     floor: Mapped[int] = mapped_column(Integer, info=PERSONAL)
     version: Mapped[int] = mapped_column(Integer, default=0, server_default="0")  # 0: an image but no drawing
     data_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
-    image: Mapped[bytes | None] = mapped_column(LargeBinary)  # encrypted; goes into the export as a file
+    # encrypted; goes into the export as a file. Deferred: listing plans never loads the files.
+    image: Mapped[bytes | None] = mapped_column(LargeBinary, deferred=True)
     image_type: Mapped[str | None] = mapped_column(String(20), info=PERSONAL)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
 
