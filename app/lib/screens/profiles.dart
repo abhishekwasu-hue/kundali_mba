@@ -1,6 +1,9 @@
+import 'dart:convert';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 import '../form_model.dart';
 import '../generated/strings.g.dart';
@@ -95,6 +98,24 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> with Busy {
   }
 }
 
+/// The copy of a person kept on this device (the saved list and an unfinished form): removed, or renamed.
+Future<void> _onDevice(SharedPreferences prefs, String name, {String? rename}) async {
+  bool same(Object? person) => '${(person as Map)['name']}'.trim() == name.trim();
+  final people = jsonDecode(prefs.getString('people') ?? '[]') as List;
+  if (people.any(same)) {
+    for (final person in people.where(same)) {
+      if (rename != null) (person as Map)['name'] = rename;
+    }
+    if (rename == null) people.removeWhere(same);
+    await prefs.setString('people', jsonEncode(people));
+  }
+  final stored = prefs.getString('draft');
+  if (stored != null && same(jsonDecode(stored))) {
+    final draft = jsonDecode(stored) as Map<String, dynamic>;
+    await (rename == null ? prefs.remove('draft') : prefs.setString('draft', jsonEncode(draft..['name'] = rename)));
+  }
+}
+
 /// `id` is 'new' for a new profile.
 class ProfileEditorScreen extends ConsumerWidget {
   const ProfileEditorScreen({super.key, required this.id});
@@ -180,9 +201,14 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
       'daily_horoscope': _horoscope,
     };
     var saved = false;
+    final prefs = ref.read(prefsProvider);
     final ok = await run(() async {
       saved = await withStorage(context, api, () => api.writeProfile(old?['id'] as String?, body()));
     });
+    // a renamed person must not stay on the device under the old name, where deleting would miss it
+    if (saved && old != null && old['name'] != body()['name']) {
+      await _onDevice(prefs, '${old['name']}', rename: '${body()['name']}');
+    }
     if (saved && mounted) toast(l.saved);
     if (ok && saved && mounted) _leave();
   }
@@ -192,7 +218,12 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
   Future<void> _remove() async {
     final l = context.l;
     if (!await confirm(context, l.deleteProfile, l.deleteProfileAsk, l.remove)) return;
-    if (await run(() => ref.read(apiProvider).deleteProfile('${widget.profile!['id']}')) && mounted) _leave();
+    final prefs = ref.read(prefsProvider);
+    final deleted = await run(() async {
+      await ref.read(apiProvider).deleteProfile('${widget.profile!['id']}');
+      await _onDevice(prefs, '${widget.profile!['name']}');
+    });
+    if (deleted && mounted) _leave();
   }
 
   Widget _field(String key, String label, {double? width, int? maxLength, String? error}) => SizedBox(

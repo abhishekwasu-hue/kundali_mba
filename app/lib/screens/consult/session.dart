@@ -752,12 +752,7 @@ class _SessionRecordState extends ConsumerState<SessionRecord> with Busy {
               Text(
                 '${l.runningCost}: ${money(view['cost_paise'], lang)} · ${perMinute(context, view['rate_paise'], lang)}',
               ),
-              if (dispute != null)
-                Text(
-                  dispute['status'] == 'resolved'
-                      ? l.disputeStatus_resolved(money(dispute['refund_paise'], lang))
-                      : l.disputeStatus_open,
-                ),
+              if (dispute != null) Text(disputeText(l, dispute, lang)),
             ],
           ),
         ),

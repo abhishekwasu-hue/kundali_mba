@@ -2125,6 +2125,9 @@ class AppLocalizationsHi extends AppLocalizations {
   String get disputeStatus_open => 'आपत्ति की जाँच हो रही है।';
 
   @override
+  String get disputeStatus_rejected => 'आपत्ति पर निर्णय हो चुका है। कोई राशि वापस नहीं की गई।';
+
+  @override
   String disputeStatus_resolved(String amount) {
     return 'आपत्ति का निपटारा हुआ। वापसी: $amount';
   }

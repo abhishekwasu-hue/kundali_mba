@@ -2125,6 +2125,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get disputeStatus_open => 'आक्षेप तपासणीत आहे.';
 
   @override
+  String get disputeStatus_rejected => 'आक्षेपावर निर्णय झाला आहे. परतावा दिलेला नाही.';
+
+  @override
   String disputeStatus_resolved(String amount) {
     return 'आक्षेप निकाली निघाला. परतावा: $amount';
   }

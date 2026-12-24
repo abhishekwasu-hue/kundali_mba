@@ -154,7 +154,8 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         await api.saveProfile(profile).catchError((Object _) {});
       }
       await prefs.remove('draft');
-      if (mounted) context.go('/progress/$id');
+      // the finished form is replaced in the history: Back from the kundli does not reopen it
+      if (mounted) Router.neglect(context, () => context.go('/progress/$id'));
     } catch (error) {
       if (mounted) {
         setState(() {
@@ -523,7 +524,14 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     final l = context.l;
     if (_sending) return Shell(child: PageBody(children: [const Stages(done: 1)]));
     final titles = [l.stepBirth, l.stepWork, l.stepQuestions, l.stepGenerate];
-    return Shell(
+    final canPop = step == 0 && Navigator.canPop(context);
+    // system Back goes one step back, like the button below
+    void back() => step > 0
+        ? setState(() => step--)
+        : Navigator.canPop(context)
+        ? Navigator.pop(context)
+        : context.go('/');
+    final page = Shell(
       title: titles[step],
       child: Column(
         children: [
@@ -552,10 +560,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
               constraints: const BoxConstraints(maxWidth: 700),
               child: Row(
                 children: [
-                  OutlinedButton(
-                    onPressed: () => step == 0 ? context.go('/') : setState(() => step--),
-                    child: Text(l.back),
-                  ),
+                  OutlinedButton(onPressed: back, child: Text(l.back)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: FilledButton(onPressed: _forward, child: Text(step == 3 ? l.generate : l.next)),
@@ -566,6 +571,13 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           ),
         ],
       ),
+    );
+    return PopScope(
+      canPop: canPop,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) back();
+      },
+      child: page,
     );
   }
 }

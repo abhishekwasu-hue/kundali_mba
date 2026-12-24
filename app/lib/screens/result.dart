@@ -87,6 +87,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final doc = _doc;
     if (doc == null) {
       return Shell(
+        tab: 1,
+        back: '/kundlis',
         child: _error == null
             ? const PageBody(children: [Skeleton()])
             : Notice(
@@ -112,6 +114,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
       for (final s in sections ?? const <Map<String, dynamic>>[]) (s['id'] as String, s['title'] as String),
     ];
     return Shell(
+      tab: 1,
+      back: '/kundlis',
       title: '${doc['name']}',
       child: Column(
         children: [
@@ -283,13 +287,10 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     return Panel(
       child: Column(
         children: [
-          SegmentedButton<bool>(
-            segments: [
-              ButtonSegment(value: false, label: Text(l.northIndian)),
-              ButtonSegment(value: true, label: Text(l.southIndian)),
-            ],
-            selected: {_south},
-            onSelectionChanged: (v) => setState(() => _south = v.first),
+          Choices<bool>(
+            options: {false: l.northIndian, true: l.southIndian},
+            selected: _south,
+            onSelected: (v) => setState(() => _south = v),
           ),
           const SizedBox(height: 12),
           chart('d1', l.lagnaChart),

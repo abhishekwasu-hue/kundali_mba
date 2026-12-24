@@ -73,11 +73,14 @@ Future<bool> withStorage(BuildContext context, Api api, Future<void> Function() 
 
 /// Page frame: background gradient and stars, app bar with the language switcher, bottom or top navigation.
 class Shell extends ConsumerWidget {
-  const Shell({super.key, required this.child, this.tab, this.title});
+  const Shell({super.key, required this.child, this.tab, this.title, this.back});
 
   final Widget child;
   final int? tab;
   final String? title;
+
+  /// Where Back leads when the screen was opened without one below it (`go`, a reload, a link).
+  final String? back;
 
   static const _paths = ['/', '/kundlis', '/panchang', '/settings'];
 
@@ -108,7 +111,9 @@ class Shell extends ConsumerWidget {
         ),
       ),
     );
-    return DecoratedBox(
+    final canPop = Navigator.canPop(context);
+    void goBack() => canPop ? Navigator.pop(context) : context.go(back!);
+    final page = DecoratedBox(
       decoration: BoxDecoration(
         gradient: LinearGradient(
           begin: Alignment.topCenter,
@@ -121,6 +126,7 @@ class Shell extends ConsumerWidget {
           if (Theme.of(context).brightness == Brightness.dark) const Positioned.fill(child: Stars()),
           Scaffold(
             appBar: AppBar(
+              leading: back == null ? null : BackButton(onPressed: goBack),
               title: Text(title ?? l.appName, style: context.text.titleLarge),
               actions: [
                 if (wide)
@@ -138,9 +144,9 @@ class Shell extends ConsumerWidget {
             ),
             bottomNavigationBar: wide || tab == null
                 ? null
-                : NavigationBar(
-                    selectedIndex: tab!,
-                    onDestinationSelected: (i) => context.go(_paths[i]),
+                : _BottomBar(
+                    selected: tab!,
+                    onSelected: (i) => context.go(_paths[i]),
                     destinations: [for (final i in items) NavigationDestination(icon: Icon(i.$1), label: i.$2)],
                   ),
             body: SafeArea(child: child),
@@ -148,7 +154,60 @@ class Shell extends ConsumerWidget {
         ],
       ),
     );
+    return back == null
+        ? page
+        : PopScope(
+            canPop: canPop,
+            onPopInvokedWithResult: (popped, _) {
+              if (!popped) context.go(back!);
+            },
+            child: page,
+          );
   }
+}
+
+/// Four labels share the width of a phone, so their text grows less than the page's and may take two lines,
+/// broken only between words.
+class _BottomBar extends StatelessWidget {
+  const _BottomBar({required this.selected, required this.onSelected, required this.destinations});
+
+  static const _maxScale = 1.15;
+
+  final int selected;
+  final ValueChanged<int> onSelected;
+  final List<Widget> destinations;
+
+  @override
+  Widget build(BuildContext context) => MediaQuery.withClampedTextScaling(
+    maxScaleFactor: _maxScale,
+    child: NavigationBar(
+      height: 96,
+      labelTextStyle: WidgetStatePropertyAll(context.text.labelSmall!.copyWith(height: 1.3)),
+      selectedIndex: selected,
+      onDestinationSelected: onSelected,
+      destinations: destinations,
+    ),
+  );
+}
+
+/// One of a few, as chips that move to the next line. Segments of equal width cut words on a narrow phone.
+class Choices<T> extends StatelessWidget {
+  const Choices({super.key, required this.options, required this.selected, required this.onSelected});
+
+  final Map<T, String> options;
+  final T selected;
+  final ValueChanged<T> onSelected;
+
+  @override
+  Widget build(BuildContext context) => Wrap(
+    alignment: WrapAlignment.center,
+    spacing: 8,
+    runSpacing: 8,
+    children: [
+      for (final e in options.entries)
+        ChoiceChip(label: Text(e.value), selected: e.key == selected, onSelected: (_) => onSelected(e.key)),
+    ],
+  );
 }
 
 /// Centred column of at most 1100 px that scrolls.

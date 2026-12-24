@@ -71,16 +71,10 @@ class _HoroscopeState extends ConsumerState<HoroscopeScreen> {
                     ),
                   ),
                   const SizedBox(height: 12),
-                  SegmentedButton<String>(
-                    showSelectedIcon: false,
-                    segments: [
-                      ButtonSegment(value: 'day', label: Text(l.periodDay)),
-                      ButtonSegment(value: 'week', label: Text(l.periodWeek)),
-                      ButtonSegment(value: 'month', label: Text(l.periodMonth)),
-                      ButtonSegment(value: 'year', label: Text(l.periodYear)),
-                    ],
-                    selected: {_period},
-                    onSelectionChanged: (v) => setState(() => _period = v.first),
+                  Choices<String>(
+                    options: {'day': l.periodDay, 'week': l.periodWeek, 'month': l.periodMonth, 'year': l.periodYear},
+                    selected: _period,
+                    onSelected: (v) => setState(() => _period = v),
                   ),
                   const SizedBox(height: 16),
                   Loader<Map<String, dynamic>>(

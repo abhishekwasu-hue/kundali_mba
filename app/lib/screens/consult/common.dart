@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../generated/strings.g.dart';
+import '../../l10n/gen/app_localizations.dart';
 import '../../names.dart';
 import '../free/entry.dart';
 import '../../widgets/common.dart';
@@ -134,3 +135,10 @@ Future<String?> askReason(BuildContext context, String title, {int min = 3}) => 
     );
   },
 );
+
+/// Where a dispute stands; decided with no refund is decided too.
+String disputeText(AppLocalizations l, Map<dynamic, dynamic> dispute, String lang) => switch (dispute['status']) {
+  'open' => l.disputeStatus_open,
+  'rejected' => l.disputeStatus_rejected,
+  _ => l.disputeStatus_resolved(money(dispute['refund_paise'], lang)),
+};

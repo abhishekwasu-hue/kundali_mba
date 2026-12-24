@@ -192,8 +192,8 @@ class KundliChart extends StatelessWidget {
                   '${digits(points![house] as int, lang)} ${context.l.points}'
             : context.l.chartDescription(
                 digits(house + 1, lang),
-                _planetsIn((lagna + house) % 12, context),
                 signName((lagna + house) % 12, lang),
+                _planetsIn((lagna + house) % 12, context),
               ),
     ].join('. ');
   }

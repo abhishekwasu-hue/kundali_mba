@@ -4188,6 +4188,12 @@ abstract class AppLocalizations {
   /// **'The dispute is being checked.'**
   String get disputeStatus_open;
 
+  /// No description provided for @disputeStatus_rejected.
+  ///
+  /// In en, this message translates to:
+  /// **'The dispute was decided. No refund was given.'**
+  String get disputeStatus_rejected;
+
   /// No description provided for @disputeStatus_resolved.
   ///
   /// In en, this message translates to:

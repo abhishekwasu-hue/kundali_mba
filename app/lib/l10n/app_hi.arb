@@ -898,6 +898,7 @@
  "reportSent": "शिकायत मिल गई।",
  "disputeSent": "आपत्ति दर्ज हुई।",
  "disputeStatus_open": "आपत्ति की जाँच हो रही है।",
+ "disputeStatus_rejected": "आपत्ति पर निर्णय हो चुका है। कोई राशि वापस नहीं की गई।",
  "disputeStatus_resolved": "आपत्ति का निपटारा हुआ। वापसी: {amount}",
  "@disputeStatus_resolved": {
   "placeholders": {

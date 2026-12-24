@@ -658,6 +658,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'reportSent' => l.reportSent,
       'disputeSent' => l.disputeSent,
       'disputeStatus_open' => l.disputeStatus_open,
+      'disputeStatus_rejected' => l.disputeStatus_rejected,
       'blockPerson' => l.blockPerson,
       'blockAsk' => l.blockAsk,
       'blocked' => l.blocked,

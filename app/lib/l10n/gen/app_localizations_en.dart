@@ -2127,6 +2127,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disputeStatus_open => 'The dispute is being checked.';
 
   @override
+  String get disputeStatus_rejected => 'The dispute was decided. No refund was given.';
+
+  @override
   String disputeStatus_resolved(String amount) {
     return 'Dispute resolved. Refunded: $amount';
   }

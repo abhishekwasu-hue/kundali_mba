@@ -898,6 +898,7 @@
  "reportSent": "Report received.",
  "disputeSent": "Dispute recorded.",
  "disputeStatus_open": "The dispute is being checked.",
+ "disputeStatus_rejected": "The dispute was decided. No refund was given.",
  "disputeStatus_resolved": "Dispute resolved. Refunded: {amount}",
  "@disputeStatus_resolved": {
   "placeholders": {

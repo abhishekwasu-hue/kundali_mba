@@ -898,6 +898,7 @@
  "reportSent": "तक्रार मिळाली.",
  "disputeSent": "आक्षेप नोंदवला.",
  "disputeStatus_open": "आक्षेप तपासणीत आहे.",
+ "disputeStatus_rejected": "आक्षेपावर निर्णय झाला आहे. परतावा दिलेला नाही.",
  "disputeStatus_resolved": "आक्षेप निकाली निघाला. परतावा: {amount}",
  "@disputeStatus_resolved": {
   "placeholders": {

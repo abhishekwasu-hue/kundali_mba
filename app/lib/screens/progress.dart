@@ -66,12 +66,15 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
     try {
       final document = await ref.read(apiProvider).kundli(widget.id);
       if (!mounted) return;
-      if (document['status'] != 'queued') return context.go('/kundli/${widget.id}');
+      if (document['status'] != 'queued') return _open();
     } catch (_) {
       if (!mounted) return;
     }
     _timer = Timer(const Duration(seconds: 3), _poll);
   }
+
+  /// Takes this page's place in the browser history: Back must not come here only to be sent forward again.
+  void _open() => Router.neglect(context, () => context.go('/kundli/${widget.id}'));
 
   @override
   void dispose() {
@@ -81,12 +84,14 @@ class _ProgressScreenState extends ConsumerState<ProgressScreen> {
 
   @override
   Widget build(BuildContext context) => Shell(
+    tab: 1,
+    back: '/kundlis',
     child: PageBody(
       maxWidth: 600,
       children: [
         const Stages(done: 2),
         const SizedBox(height: 16),
-        OutlinedButton(onPressed: () => context.go('/kundli/${widget.id}'), child: Text(context.l.openKundli)),
+        OutlinedButton(onPressed: _open, child: Text(context.l.openKundli)),
       ],
     ),
   );
