@@ -80,6 +80,10 @@ def satisfying(node) -> dict:
         return plan(entrance={"point": door(node["in"][0])})
     if fact == "entrance_obstruction":
         return plan(obstructions=[node["in"][0]])
+    if fact == "entrance_unclear":
+        return plan(north_deg=45, entrance={"point": [45, 0]})
+    if fact == "obstruction_far":
+        return plan(obstructions=["tree"], building_height=10, entrance_obstruction_distance=30)
     if fact == "door_fault":
         return plan(door_faults=[node["in"][0]])
     if fact == "water_zone":
@@ -95,7 +99,11 @@ def satisfying(node) -> dict:
         return plan(outline={"square": SQUARE, "rectangle": [[0, 0], [60, 0], [60, 90], [0, 90]],
                              "irregular": NOTCH_NE}[node["in"][0]])  # fmt: skip
     quarters = ("NE", "SE", "SW", "NW").index(node["zone"])
-    return plan(outline=turned(NOTCH_NE if node["state"] == "cut" else BUMP_NE, quarters))
+    outline = turned(NOTCH_NE if node["state"] == "cut" else BUMP_NE, quarters)
+    if "towards" in node and not set(node["towards"]) & set(shape(outline)["extended_towards"][node["zone"]]):
+        mirrored = [[90 - y, 90 - x] for x, y in BUMP_NE]  # the same tab, sticking out to the east
+        outline = turned(mirrored, quarters)
+    return plan(outline=outline)
 
 
 def falsifying(node) -> dict:
@@ -259,7 +267,7 @@ def test_cut_and_extended_corners(quarters):
 
 
 def test_regular_shapes_have_no_corner_faults():
-    assert shape(SQUARE) == {"kind": "square", "centroid": [45, 45], "cut": [], "extended": []}
+    assert shape(SQUARE) == {"kind": "square", "centroid": [45, 45], "cut": [], "extended": [], "extended_towards": {}}
     a = math.radians(20)
     tilted = [[x * math.cos(a) - y * math.sin(a), x * math.sin(a) + y * math.cos(a)] for x, y in
               [(0, 0), (60, 0), (60, 90), (0, 90)]]  # fmt: skip
@@ -357,18 +365,29 @@ def rooms(**polygons):
 
 SAMPLES = {
     "house": plan(
-        outline=rectangle(0, 0, 30, 40), entrance={"point": [30, 17]},
-        rooms=rooms(kitchen=rectangle(20, 30, 30, 40), puja=rectangle(22, 0, 30, 8),
-                    master_bedroom=rectangle(0, 28, 12, 40)),
-        obstructions=[], door_faults=[], water=[{"point": [27, 2]}], trees=[], slope_down="NE",
+        outline=rectangle(0, 0, 30, 40),
+        entrance={"point": [30, 17]},
+        rooms=rooms(
+            kitchen=rectangle(20, 30, 30, 40), puja=rectangle(22, 0, 30, 8), master_bedroom=rectangle(0, 28, 12, 40)
+        ),
+        obstructions=[],
+        door_faults=[],
+        water=[{"point": [27, 2]}],
+        trees=[],
+        slope_down="NE",
     ),
     "flat": plan(
         # north is up and to the left, so the door in the left wall faces north-west and the top is north-east
-        north_deg=315, outline=rectangle(0, 0, 30, 30), entrance={"point": [0, 15]},
+        north_deg=315,
+        outline=rectangle(0, 0, 30, 30),
+        entrance={"point": [0, 15]},
         rooms=rooms(kitchen=rectangle(11, 1, 19, 9), toilet=rectangle(1, 21, 9, 29)),
     ),
-    "plot": plan(outline=[[0, 0], [40, 0], [40, 20], [60, 20], [60, 60], [0, 60]], slope_down="SW",
-                 site_tests={"pit_refill": "deficit"}),  # fmt: skip
+    "plot": plan(
+        outline=[[0, 0], [40, 0], [40, 20], [60, 20], [60, 60], [0, 60]],
+        slope_down="SW",
+        site_tests={"pit_refill": "deficit"},
+    ),  # fmt: skip
     "shop": plan(outline=rectangle(0, 0, 20, 30), entrance={"point": [10, 30]}, obstructions=["pillar"]),
 }
 
@@ -422,3 +441,123 @@ def test_renovation_entry_is_open_in_shravana():
     renovated = find_muhurta("griha_pravesh_renovation", *args)
     assert new.windows == [] and new.rejected_days["chaturmas"] > 20
     assert "chaturmas" not in renovated.rejected_days and renovated.windows
+
+
+def bands(evaluation, category):
+    return {r["rule_id"]: r["band"] for r in evaluation["results"] if r["category"] == category}
+
+
+@pytest.mark.parametrize("slope", [6, 8, 10, 20, 30])
+def test_a_sloping_side_gives_one_finding_and_none_at_a_square_corner(slope):
+    found = shape([[0, 0], [100, slope], [100, 100], [0, 100]])
+    assert found["cut"] == [] and found["extended"] == ["NW"]
+    assert found["extended_towards"] == {"NW": ["N"]}
+    out = bands(evaluate(LIB, plan(outline=[[0, 0], [100, slope], [100, 100], [0, 100]])), "shape")
+    assert out == {"bs53.shape.irregular": "needs_attention", "bs53.shape.extended_nw_north": "neutral"}
+
+
+def test_two_sloping_sides_give_at_most_two_findings():
+    found = shape([[5, 0], [35, 0], [40, 40], [0, 40]])
+    assert len(found["cut"] + found["extended"]) == 2
+
+
+@pytest.mark.parametrize(
+    "quarters,towards,expected",
+    [(0, "N", "neutral"), (1, "E", "neutral"), (2, "S", "needs_attention"), (3, "W", "needs_attention")],
+)
+def test_growth_towards_north_or_east_is_allowed(quarters, towards, expected):
+    out = evaluate(LIB, plan(outline=turned(BUMP_NE, quarters)))
+    found = [r for r in out["results"] if "extended" in r["rule_id"]]
+    assert [(r["band"], r["basis"]["verse"]) for r in found] == [(expected, "116-117")]
+
+
+L_PLOT = [[0, 0], [55, 0], [55, 85], [100, 85], [100, 100], [0, 100]]
+
+
+def test_the_centroid_is_the_brahmasthana_on_an_irregular_plot():
+    centre = shape(L_PLOT)["centroid"]
+    room = plan(outline=L_PLOT, rooms=[{"type": "toilet", "polygon": box(*centre, half=2)}])
+    assert result(evaluate(LIB, room), "bs53.mandala.centre_clean")["band"] == "needs_attention"
+    store = plan(outline=L_PLOT, rooms=[{"type": "treasury", "polygon": box(*centre, half=2)}])
+    assert result(evaluate(LIB, store), "bs53.room.treasury_nw") is None
+    well = evaluate(LIB, plan(outline=L_PLOT, water=[{"point": centre}]))
+    assert bands(well, "water") == {"bs53.water.center": "neutral"}
+
+
+@pytest.mark.parametrize("north", [41, 44, 45, 46, 49, 135, 225, 315])
+def test_a_door_near_a_diagonal_gets_no_pada(north):
+    p = plan(north_deg=north, entrance={"point": [45, 0]})
+    out = evaluate(LIB, p)
+    assert bands(out, "entrance") == {"app.entrance.measure_again": "neutral"}
+    overlay = mandala_overlay(LIB, p)
+    assert overlay["entrance_unclear"] and overlay["entrance_pada"] is None and overlay["entrance_cell"] is None
+
+
+@pytest.mark.parametrize("north,side", [(39, "N"), (51, "W")])
+def test_the_pada_names_the_square_that_the_overlay_marks(north, side):
+    overlay = mandala_overlay(LIB, plan(north_deg=north, entrance={"point": [45, 0]}))
+    row, col = overlay["entrance_cell"]
+    assert not overlay["entrance_unclear"] and overlay["entrance_pada"].startswith(side)
+    assert (row == 0) if side == "N" else (col == 0)
+
+
+def test_every_room_of_a_type_is_judged():
+    rooms = [{"type": "kitchen", "polygon": box(*SPOTS[z])} for z in ("SE", "NW")]
+    out = evaluate(LIB, plan(rooms=rooms))
+    found = [r for r in out["results"] if r["rule_id"] == "bs53.room.kitchen_se"]
+    assert [(r["band"], r["room_indices"]) for r in found] == [("favourable", [0]), ("neutral", [1])]
+    assert found[0]["text_id"] != found[1]["text_id"]
+
+
+def test_rooms_without_a_rule_or_a_word_are_listed():
+    rooms = [{"type": t, "polygon": box(*SPOTS["NW"])} for t in ("living", "toilet", "balcony")]
+    out = evaluate(LIB, plan(rooms=rooms))
+    assert out["no_rule_rooms"] == ["balcony", "living"]
+    assert out["silent_rooms"] == [{"type": "toilet", "index": 1}]
+
+
+def test_no_answer_vanishes():
+    out = evaluate(LIB, plan(site_tests={"flower": "faded", "soil_colour": "mixed"}, water=[{"point": [45, 45]}],
+                             obstructions=["tree"], building_height=10, entrance_obstruction_distance=21,
+                             trees=[{"species": "peepal", "point": [45, 8]}]))  # fmt: skip
+    ids = {r["rule_id"] for r in out["results"]}
+    assert {"bs53.soil.flower_faded", "ss8.soil.colour_mixed", "bs53.water.center", "bs53.obstruction.far"} <= ids
+    assert out["silent_trees"] == [{"species": "peepal", "index": 0}]
+
+
+@pytest.mark.parametrize("zone", ["SE", "S", "SW", "W", "NW"])
+def test_the_slope_result_names_the_direction(zone):
+    out = evaluate(LIB, plan(slope_down=zone))
+    found = [r for r in out["results"] if r["category"] == "slope"]
+    assert [r["rule_id"] for r in found] == [f"ss48.slope.down_{zone.lower()}"]
+
+
+def test_ayadi_flags_a_length_shorter_than_the_breadth():
+    assert ayadi(30, 40, "ft")["length_shorter"] and not ayadi(40, 30, "ft")["length_shorter"]
+
+
+def test_first_stone_stars_include_pushya():
+    stars = LIB.muhurta["kinds"]["bhoomi_puja"]
+    assert stars["first_stone_basis"]["verified"] and "pushya" in kind_rule("bhoomi_puja").nakshatras
+    assert set(stars["first_stone_nakshatras"]) <= set(stars["nakshatras"])
+
+
+def test_variants_are_safe_to_show():
+    seen = 0
+
+    def walk(node):
+        nonlocal seen
+        if isinstance(node, dict):
+            for v in node.get("variants", []):
+                seen += 1
+                assert v.get("internal") or set(v["says"]) == {"mr", "hi", "en"}, v
+                if v["text"] in ("open_point", "muhurta_tradition", "manasara"):
+                    assert v["verified"] is False, v
+            for value in node.values():
+                walk(value)
+        elif isinstance(node, list):
+            for value in node:
+                walk(value)
+
+    walk([LIB.rules, LIB.ayadi, LIB.mandala, LIB.muhurta])
+    assert seen > 100

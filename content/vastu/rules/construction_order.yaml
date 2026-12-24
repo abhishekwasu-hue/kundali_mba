@@ -9,8 +9,7 @@
   result_band: favourable
   else_band: null
   text_id: vastu.rule.order_prepare
-  basis: {text: brihat_samhita, chapter: 53, verse: '98', page: 39, quote: null, verified: true, variants: [{text: mayamata,
-        ref: '4.3-9, p.7', says: the same steps, verified: true}]}
+  basis: {text: brihat_samhita, chapter: 53, verse: '98', page: 39, quote: null, verified: true, variants: [{text: mayamata, ref: 4.3-9, pages: '7', says: {mr: याच पायऱ्या, hi: यही क्रम, en: the same steps}, verified: true}]}
   source_type: classical
   fear_rewrite: null
 
@@ -22,8 +21,10 @@
   else_band: null
   text_id: vastu.rule.order_first_stone
   basis: {text: samarangana_sutradhara, chapter: 35, verse: '35.14, 35.27-28', page: 201, quote: āgneyyām ādito nandāṃ sthāpayet,
-    verified: true, variants: [{text: brihat_samhita, ref: '53.112, p.41', says: the 1884 English says north-east, verified: true},
-      {text: brihat_samhita, ref: Sanskrit 52.110, says: '"dakṣiṇapūrve koṇe": south-east', verified: true}]}
+    verified: true, variants: [{text: brihat_samhita, ref: '53.112', pages: '41', says: {mr: १८८४ च्या इंग्रजी भाषांतरात ईशान्य आहे, hi: १८८४ के
+          अंग्रेज़ी अनुवाद में उत्तर-पूर्व (ईशान) है, en: the 1884 English says north-east}, verified: true},
+      {text: brihat_samhita, ref: '53.112', says: {mr: संस्कृत पाठात आग्नेय कोपरा आहे, hi: संस्कृत पाठ में दक्षिण-पूर्व
+            (आग्नेय) कोना है, en: the Sanskrit reads the south-east corner}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.order
 
@@ -35,8 +36,8 @@
   else_band: null
   text_id: vastu.rule.order_pillars
   basis: {text: brihat_samhita, chapter: 53, verse: '112', page: 41, quote: 'pillars shall also be erected, in the same
-      order', verified: true, variants: [{text: samarangana_sutradhara, ref: '35.45, p.203', says: the same order for stones
-          and pillars, verified: true}]}
+      order', verified: true, variants: [{text: samarangana_sutradhara, ref: '35.45', pages: '203', says: {mr: शिळा आणि खांब यांचा क्रम एकच, hi: शिलाओं और
+            खंभों का क्रम एक ही, en: the same order for stones and pillars}, verified: true}]}
   source_type: classical
   fear_rewrite: null
 

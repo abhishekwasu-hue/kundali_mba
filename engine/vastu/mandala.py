@@ -6,6 +6,7 @@ from engine.vastu.compass import zone_of
 
 OVERLAP = 0.1  # share of one square that a room must cover to count as being in it (provisional)
 SIDES = ("N", "E", "S", "W")
+DIAGONAL = 5.0  # a door wall facing within this many degrees of NE, SE, SW or NW gets no pada (provisional)
 
 
 class Frame:
@@ -61,19 +62,33 @@ class Frame:
                     out.append((row, col))
         return out
 
+    def covers_centre(self, polygon: list) -> bool:
+        """Whether the area covers the centroid of the outline. On an irregular plot this can be outside the middle
+        squares of the grid, and it is the Brahmasthana too."""
+        return self.outline is not None and geometry.inside(self.origin, polygon)
+
+    def point_in_centre(self, point) -> bool:
+        """A north-up point (a well, a tap) in a middle square of the grid, or within half a square of the centroid."""
+        half = (self.width / self.size / 2, self.height / self.size / 2)
+        near = all(abs(point[i] - self.origin[i]) <= half[i] for i in (0, 1))
+        return near or self.cell(point) in self.brahma
+
     def room_zone(self, polygon: list, zones: int = 8) -> str:
-        """Zone of the room's centroid; `center` inside the Brahmasthana."""
+        """Zone of the room's centroid; `center` inside the Brahmasthana or over the centroid of the outline."""
         middle = geometry.centroid(polygon)
-        return "center" if self.cell(middle) in self.brahma else self.direction(middle, zones)
+        if self.covers_centre(polygon) or self.cell(middle) in self.brahma:
+            return "center"
+        return self.direction(middle, zones)
 
     def in_center(self, polygon: list) -> bool:
-        return any(c in self.brahma for c in self.cells(polygon))
+        return self.covers_centre(polygon) or any(c in self.brahma for c in self.cells(polygon))
 
     def on_marma(self, polygon: list) -> bool:
         return any(geometry.inside(self.at(row, col), polygon) for row, col in self.spec["marma_points"])
 
-    def pada(self, point) -> str:
-        """Outer square of a door: the side its wall faces and its place along that side."""
+    def door_square(self, point) -> tuple[str, int, int] | None:
+        """(side, row, col) of the outer square of a door: the side its wall faces and its place along that side.
+        None when the wall faces so near a diagonal that a small compass error would change the side."""
         door = self.turn(point)
         edges = list(zip(self.outline, self.outline[1:] + self.outline[:1], strict=True))
         a, b = min(edges, key=lambda e: geometry.segment_distance(door, *e)[0])
@@ -81,9 +96,18 @@ class Frame:
         dx, dy = b[0] - a[0], b[1] - a[1]
         sign = 1 if geometry.signed_area(self.outline) > 0 else -1
         facing = geometry.bearing((0, 0), (sign * dy, -sign * dx))
-        side = SIDES[int(((facing + 45 + 1e-6) % 360) // 90)]
+        if abs(facing % 90 - 45) <= DIAGONAL + 1e-6:
+            return None
+        side = SIDES[int(((facing + 45) % 360) // 90)]
         row, col = self.cell(foot)
         row, col = {"N": (0, col), "E": (row, self.size - 1), "S": (self.size - 1, col), "W": (row, 0)}[side]
+        return side, row, col
+
+    def pada(self, point) -> str | None:
+        square = self.door_square(point)
+        if square is None:
+            return None
+        side, row, col = square
         if self.size == 9:  # nine squares, eight names: each corner square belongs to the side it starts
             return next(name for name, c in self.spec["side_padas"]["cells"].items() if tuple(c) == (row, col))
         place = {"N": col + 1, "E": row + 1, "S": self.size - col, "W": self.size - row}[side]
@@ -104,6 +128,7 @@ def mandala_overlay(library, plan: dict, grid: int = 81) -> dict:
             deities.setdefault(tuple(cell), []).append(dict(base))
         for half in d.get("half_cells", []):
             deities.setdefault(tuple(half["cell"]), []).append({**base, "half": True, "side": half["side"]})
+
     def corners(row: int, col: int) -> list:
         return [frame.back(frame.at(row + r, col + c)) for r, c in ((0, 0), (0, 1), (1, 1), (1, 0))]
 
@@ -124,6 +149,7 @@ def mandala_overlay(library, plan: dict, grid: int = 81) -> dict:
         if (polygon := frame.polygon(room))
     ]
     point = (plan.get("entrance") or {}).get("point")
+    square = frame.door_square(point) if point else None
     return {
         "grid": grid,
         "outline": [frame.back(p) for p in frame.outline],
@@ -132,4 +158,7 @@ def mandala_overlay(library, plan: dict, grid: int = 81) -> dict:
         "diagonals": [[frame.back(frame.at(r, c)) for r, c in line["points"]] for line in frame.spec["vamsas"]],
         "rooms": rooms,
         "entrance_pada": frame.pada(point) if point else None,
+        # the square to highlight: at a corner of the 81 grid it can carry the name of the side that starts there
+        "entrance_cell": [square[1], square[2]] if square else None,
+        "entrance_unclear": bool(point) and square is None,
     }

@@ -9,10 +9,10 @@
   result_band: favourable
   else_band: null
   text_id: vastu.rule.slope_north_east
-  basis: {text: mayamata, chapter: 3, verse: '3.20', page: 6, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '8.65-66, p.33', says: 'slope to N, E or NE (or all round) is good', verified: true}, {text: brihat_samhita,
-        ref: '53.91, p.38 / Sanskrit 52.89', says: 'Sanskrit "udagādiplavam iṣṭam" calls a fall to N, E, S, W desirable
-          for four groups in turn; the 1884 English says the opposite', verified: true}]}
+  basis: {text: mayamata, chapter: 3, verse: '3.20', page: 6, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 8.65-66, pages: '33', says: {mr: 'उत्तर, पूर्व, ईशान्य (किंवा सर्व बाजूंना)
+        उतार चांगला', hi: 'उत्तर, पूर्व, उत्तर-पूर्व (या चारों ओर) ढलान अच्छी', en: 'slope to N, E or NE (or all round)
+        is good'}, verified: true}, {text: brihat_samhita, ref: '53.91, p.38', says: 'Sanskrit "udagādiplavam iṣṭam" calls a fall to N, E, S, W desirable
+              for four groups in turn; the 1884 English says the opposite', internal: true, verified: true}]}
   source_type: classical
   fear_rewrite: null
 
@@ -24,21 +24,98 @@
   else_band: null
   text_id: vastu.rule.slope_level
   basis: {text: brihat_samhita, chapter: 53, verse: '116', page: 42, quote: equally on all sides, verified: true, variants: [
-      {text: brihat_samhita, ref: Sanskrit 52.114, says: 'the verb can also mean enlarging the house, not raising the ground',
-        verified: true}]}
+      {text: brihat_samhita, ref: '53.116', says: {mr: 'संस्कृत क्रियापदाचा अर्थ जमीन उंच करणे नव्हे, घर वाढवणे असाही
+            होतो', hi: 'संस्कृत क्रिया का अर्थ ज़मीन ऊँची करना नहीं, घर बढ़ाना भी होता है', en: 'the verb can also mean
+            enlarging the house, not raising the ground'}, verified: true}]}
   source_type: classical
   fear_rewrite: null
 
 - id: ss48.slope.other
   category: slope
   inputs: [slope]
-  when: {fact: slope_down, in: [SE, S, SW, W, NW]}
+  when: null
   result_band: needs_attention
   else_band: null
   text_id: vastu.rule.slope_other
   basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.2-4, page: 245, quote: null, verified: true, variants: [
-      {text: brihat_samhita, ref: '53.115-117, p.42', says: 'prefers N and E not higher than the rest, and allows them slightly
-          higher if unavoidable', verified: true}, {text: samarangana_sutradhara, ref: '20.1-7, p.109', says: another system
-          counts levels from the door, verified: true}]}
+      {text: brihat_samhita, ref: 53.115-117, pages: '42', says: {mr: उत्तर आणि पूर्व इतरांपेक्षा उंच नसणे पसंत; नाइलाज
+            असल्यास थोडे उंच चालते, hi: उत्तर और पूर्व बाकी से ऊँचे न हों; मजबूरी में थोड़ा ऊँचा चलता है, en: 'prefers
+            N and E not higher than the rest, and allows them slightly higher if unavoidable'}, verified: true}, {text: samarangana_sutradhara, ref: 20.1-7, pages: '109', says: {mr: दुसरी पद्धत उंची दारापासून मोजते, hi: दूसरी
+                पद्धति ऊँचाई दरवाज़े से गिनती है, en: another system counts levels from the door}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.slope
+
+- id: ss48.slope.down_se
+  category: slope
+  inputs: [slope]
+  when: {fact: slope_down, in: [SE]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.slope_down_se
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.2-4, page: 245, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: 53.115-117, pages: '42', says: {mr: उत्तर आणि पूर्व इतरांपेक्षा उंच नसणे पसंत; नाइलाज
+            असल्यास थोडे उंच चालते, hi: उत्तर और पूर्व बाकी से ऊँचे न हों; मजबूरी में थोड़ा ऊँचा चलता है, en: 'prefers
+            N and E not higher than the rest, and allows them slightly higher if unavoidable'}, verified: true}, {text: samarangana_sutradhara, ref: 20.1-7, pages: '109', says: {mr: दुसरी पद्धत उंची दारापासून मोजते, hi: दूसरी
+                पद्धति ऊँचाई दरवाज़े से गिनती है, en: another system counts levels from the door}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.slope
+
+- id: ss48.slope.down_s
+  category: slope
+  inputs: [slope]
+  when: {fact: slope_down, in: [S]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.slope_down_s
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.2-4, page: 245, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: 53.115-117, pages: '42', says: {mr: उत्तर आणि पूर्व इतरांपेक्षा उंच नसणे पसंत; नाइलाज
+            असल्यास थोडे उंच चालते, hi: उत्तर और पूर्व बाकी से ऊँचे न हों; मजबूरी में थोड़ा ऊँचा चलता है, en: 'prefers
+            N and E not higher than the rest, and allows them slightly higher if unavoidable'}, verified: true}, {text: samarangana_sutradhara, ref: 20.1-7, pages: '109', says: {mr: दुसरी पद्धत उंची दारापासून मोजते, hi: दूसरी
+                पद्धति ऊँचाई दरवाज़े से गिनती है, en: another system counts levels from the door}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.slope
+
+- id: ss48.slope.down_sw
+  category: slope
+  inputs: [slope]
+  when: {fact: slope_down, in: [SW]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.slope_down_sw
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.2-4, page: 245, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: 53.115-117, pages: '42', says: {mr: उत्तर आणि पूर्व इतरांपेक्षा उंच नसणे पसंत; नाइलाज
+            असल्यास थोडे उंच चालते, hi: उत्तर और पूर्व बाकी से ऊँचे न हों; मजबूरी में थोड़ा ऊँचा चलता है, en: 'prefers
+            N and E not higher than the rest, and allows them slightly higher if unavoidable'}, verified: true}, {text: samarangana_sutradhara, ref: 20.1-7, pages: '109', says: {mr: दुसरी पद्धत उंची दारापासून मोजते, hi: दूसरी
+                पद्धति ऊँचाई दरवाज़े से गिनती है, en: another system counts levels from the door}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.slope
+
+- id: ss48.slope.down_w
+  category: slope
+  inputs: [slope]
+  when: {fact: slope_down, in: [W]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.slope_down_w
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.2-4, page: 245, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: 53.115-117, pages: '42', says: {mr: उत्तर आणि पूर्व इतरांपेक्षा उंच नसणे पसंत; नाइलाज
+            असल्यास थोडे उंच चालते, hi: उत्तर और पूर्व बाकी से ऊँचे न हों; मजबूरी में थोड़ा ऊँचा चलता है, en: 'prefers
+            N and E not higher than the rest, and allows them slightly higher if unavoidable'}, verified: true}, {text: samarangana_sutradhara, ref: 20.1-7, pages: '109', says: {mr: दुसरी पद्धत उंची दारापासून मोजते, hi: दूसरी
+                पद्धति ऊँचाई दरवाज़े से गिनती है, en: another system counts levels from the door}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.slope
+
+- id: ss48.slope.down_nw
+  category: slope
+  inputs: [slope]
+  when: {fact: slope_down, in: [NW]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.slope_down_nw
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.2-4, page: 245, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: 53.115-117, pages: '42', says: {mr: उत्तर आणि पूर्व इतरांपेक्षा उंच नसणे पसंत; नाइलाज
+            असल्यास थोडे उंच चालते, hi: उत्तर और पूर्व बाकी से ऊँचे न हों; मजबूरी में थोड़ा ऊँचा चलता है, en: 'prefers
+            N and E not higher than the rest, and allows them slightly higher if unavoidable'}, verified: true}, {text: samarangana_sutradhara, ref: 20.1-7, pages: '109', says: {mr: दुसरी पद्धत उंची दारापासून मोजते, hi: दूसरी
+                पद्धति ऊँचाई दरवाज़े से गिनती है, en: another system counts levels from the door}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.slope

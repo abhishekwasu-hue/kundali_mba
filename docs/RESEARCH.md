@@ -111,3 +111,18 @@ None of the chapters read has such a rule, apart from the owner's birth star (Ay
 - **Entrance.** The side is the one the door's wall faces; on the 81 grid the place along it uses `side_padas.cells`.
 - **Thresholds (provisional).** A room is in a square when it covers a tenth of it; a marma is covered when its point is strictly inside the room; water inside the Brahmasthana has no direction.
 
+## V11. Fixes after the source review (24-12-2026)
+
+Read on page images for this round: Samarangana 35.1-3 (p.200), 48.43-55 (p.249), 48.70-82 (p.251); Mayamata 4.10-18 (p.8) and the page numbers of 3.1, 3.13-19, 9.21-30 and 26.207-208. Sanskrit of Brihat Samhita from GRETIL.
+
+| Point | Finding | Change |
+|---|---|---|
+| SS 48.48-51 | The verses speak of a corner running outward *while it is built* (cīyamāna), not of a planned projection | Extended corners now cite BS 53.116-117 (Sanskrit 52.114-115, enlarging a house), with "if only one side, east or north": growth to N or E is neutral, to S or W needs attention. Our reading; see V1 |
+| SS 35.1-3 | Stars for the first stone: Pushya, Ashwini, Rohini, the three Uttaras, Revati, Shravana, Hasta; bright half of the Sun's northern course | Recorded as `verified: true`; Pushya added to the bhoomi puja list |
+| BS 53.79 (Skt 52.77) | "nīce" answers "mānādhike": a door below the measure. Iyer: "gate in a low ground" | Text says the door is lower than the proportion; the 1884 reading is a variant |
+| BS 53.80 and SS 48.77-80 | BS does not favour a door above a door; SS keeps upper doors in line with the main door | BS stays the result; "texts differ" line; own fix text |
+| MM 4.16-17 | Water left standing is good; a merely damp pit is not preferred | Variant on the "partial" water result |
+| Mayamata pages | 3.1 is p.4, 3.18 p.6, 9.22 p.27, 26.208-209 p.213 | Corrected |
+
+Method choices (not from a text): the wall direction of an outline is taken from the walls that agree within 3 degrees, so a sloping side does not tilt the plan; a room or water over the centroid counts as the Brahmasthana; a door wall within 5 degrees of a diagonal gets no pada ("measure again").
+

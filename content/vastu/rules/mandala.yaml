@@ -9,10 +9,11 @@
   result_band: neutral
   else_band: null
   text_id: vastu.rule.mandala_grid81
-  basis: {text: brihat_samhita, chapter: 53, verse: 42-50, page: 31, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '11.1-14, pp.50-51', says: 'same grid, but other squares per deity: the four around Brahma have 6 each and
-          8 outer deities 2 each', verified: true}, {text: samarangana_sutradhara, ref: '13.3, p.56', says: 81 squares for
-          houses, verified: true}]}
+  basis: {text: brihat_samhita, chapter: 53, verse: 42-50, page: 31, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 11.1-14, pages: 50-51, says: {mr: 'हेच मंडल, पण देवतांचे चौकोन वेगळे: ब्रह्माभोवतीच्या
+        चार देवतांना प्रत्येकी ६, आठ बाह्य देवतांना २', hi: 'वही मंडल, पर देवताओं के खाने अलग: ब्रह्मा के चारों ओर
+        के देवताओं के ६-६, आठ बाहरी देवताओं के २-२', en: 'same grid, but other squares per deity: the four around
+        Brahma have 6 each and 8 outer deities 2 each'}, verified: true}, {text: samarangana_sutradhara, ref: '13.3', pages: '56', says: {mr: घरांसाठी ८१ चौकोन, hi: घरों के लिए ८१ खाने,
+                en: 81 squares for houses}, verified: true}]}
   source_type: classical
   fear_rewrite: null
 
@@ -23,9 +24,10 @@
   result_band: neutral
   else_band: null
   text_id: vastu.rule.mandala_grid64
-  basis: {text: brihat_samhita, chapter: 53, verse: 55-56, page: 32, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '11.21-25, p.52', says: same shares as Brihat Samhita, verified: true}, {text: mayamata, ref: '7.43-47, p.20',
-        says: 'other shares: 3 each around Brahma, 2 or 1 on the sides, half at the corners', verified: true}]}
+  basis: {text: brihat_samhita, chapter: 53, verse: 55-56, page: 32, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 11.21-25, pages: '52', says: {mr: बृहत्संहितेसारखीच विभागणी, hi: बृहत्संहिता
+        जैसा ही बँटवारा, en: same shares as Brihat Samhita}, verified: true}, {text: mayamata, ref: 7.43-47, pages: '20', says: {mr: 'विभागणी वेगळी: ब्रह्माभोवती प्रत्येकी ३, बाजूंना २ किंवा
+              १, कोपऱ्यांत अर्धा', hi: 'बँटवारा अलग: ब्रह्मा के चारों ओर ३-३, किनारों पर २ या १, कोनों में आधा', en: 'other
+              shares: 3 each around Brahma, 2 or 1 on the sides, half at the corners'}, verified: true}]}
   source_type: classical
   fear_rewrite: null
 
@@ -36,8 +38,8 @@
   result_band: neutral
   else_band: null
   text_id: vastu.rule.mandala_types
-  basis: {text: mayamata, chapter: 7, verse: 7.1-32, page: 15, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '12.1-7, p.53', says: describes a 16-square grid, verified: true}]}
+  basis: {text: mayamata, chapter: 7, verse: 7.1-32, page: 15, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 12.1-7, pages: '53', says: {mr: १६ चौकोनांचे मंडल सांगितले आहे, hi: १६ खानों
+        का मंडल बताया है, en: describes a 16-square grid}, verified: true}]}
   source_type: classical
   fear_rewrite: null
 
@@ -60,7 +62,8 @@
   else_band: null
   text_id: vastu.rule.mandala_centre_clean
   basis: {text: brihat_samhita, chapter: 53, verse: '66', page: 35, quote: is the seat of Brahma, verified: true, variants: [
-      {text: mayamata, ref: '27.96, p.222', says: the floor of the Brahmasthana is kept low, verified: true}]}
+      {text: mayamata, ref: '27.96', pages: '222', says: {mr: ब्रह्मस्थानाची जमीन थोडी खाली ठेवतात, hi: ब्रह्मस्थान का
+            फ़र्श थोड़ा नीचा रखते हैं, en: the floor of the Brahmasthana is kept low}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.centre_clean
 
@@ -71,9 +74,11 @@
   result_band: needs_attention
   else_band: null
   text_id: vastu.rule.mandala_marma
-  basis: {text: brihat_samhita, chapter: 53, verse: 57-58, page: 34, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '12.24-37, pp.55-56', says: marmas are line crossings; centres of squares are upamarmas, verified: true}, {
-        text: samarangana_sutradhara, ref: '13.7, p.57', says: 'six great marmas: face, heart, navel, head and the two breasts',
-        verified: true}, {text: mayamata, ref: '27.16-18, p.215', says: no building parts on line crossings, verified: true}]}
+  basis: {text: brihat_samhita, chapter: 53, verse: 57-58, page: 34, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 12.24-37, pages: 55-56, says: {mr: रेषांचे छेद मर्म; चौकोनांचे मध्य उपमर्म,
+        hi: रेखाओं के कटान मर्म; खानों के मध्य उपमर्म, en: marmas are line crossings; centres of squares are upamarmas},
+        verified: true}, {text: samarangana_sutradhara, ref: '13.7', pages: '57', says: {mr: 'सहा महामर्मे: मुख, हृदय, नाभी, मस्तक आणि दोन्ही
+              स्तन', hi: 'छह महामर्म: मुख, हृदय, नाभि, मस्तक और दोनों स्तन', en: 'six great marmas: face, heart, navel,
+              head and the two breasts'}, verified: true}, {text: mayamata, ref: 27.16-18, pages: '215', says: {mr: रेषांच्या छेदांवर बांधकामाचे भाग नसावेत, hi: रेखाओं के
+              कटान पर निर्माण के हिस्से न हों, en: no building parts on line crossings}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.marma

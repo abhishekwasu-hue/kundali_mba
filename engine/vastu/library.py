@@ -45,14 +45,16 @@ FACTS = {
     "room_in_center": ({"room"}, set()),
     "room_on_marma": ({"room"}, set()),
     "entrance_pada": ({"in"}, set()),
+    "entrance_unclear": (set(), set()),
     "entrance_obstruction": ({"in"}, set()),
+    "obstruction_far": (set(), set()),
     "door_fault": ({"in"}, set()),
     "water_zone": ({"in"}, set()),
     "tree": ({"species", "side"}, set()),
     "slope_down": ({"in"}, set()),
     "site_test": ({"name", "equals"}, set()),
     "shape": ({"in"}, set()),
-    "corner": ({"zone", "state"}, set()),
+    "corner": ({"zone", "state"}, {"towards"}),
 }
 
 
@@ -97,7 +99,7 @@ def check_condition(node: dict) -> None:
     elif fact == "door_fault":
         _check(node["in"], DOOR_FAULTS, "door fault")
     elif fact == "water_zone":
-        _check(node["in"], ZONES_8, "zone")
+        _check(node["in"], (*ZONES_8, "center"), "zone")
     elif fact == "tree":
         _check(node["side"], ZONES_8, "side")
     elif fact == "slope_down":
@@ -113,6 +115,10 @@ def check_condition(node: dict) -> None:
     elif fact == "corner":
         _check([node["zone"]], ("NE", "SE", "SW", "NW"), "corner")
         _check([node["state"]], ("cut", "extended"), "state")
+        if "towards" in node:
+            _check(node["towards"], ("N", "E", "S", "W"), "towards")
+            if node["state"] != "extended":
+                raise ValueError("corner: `towards` goes with an extended corner")
 
 
 class Basis(BaseModel):
@@ -135,6 +141,7 @@ class Rule(BaseModel):
     result_band: Literal["favourable", "neutral", "needs_attention"]
     else_band: Literal["favourable", "neutral", "needs_attention"] | None
     text_id: str
+    else_text_id: str | None = None  # text of the `else_band` result, when `text_id` would not be true there
     basis: Basis
     source_type: Literal["classical", "traditional", "modern"]
     fear_rewrite: str | None

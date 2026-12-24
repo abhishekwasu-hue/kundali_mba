@@ -9,10 +9,10 @@
   result_band: favourable
   else_band: null
   text_id: vastu.rule.ayadi_aya_more
-  basis: {text: mayamata, chapter: 9, verse: '9.24', page: 27, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '26.35-37, pp.144-145', says: 'names three kinds: expense equal to, more than, or less than gain; less is best',
-        verified: true}, {text: manasara, ref: IX 75-77, says: same rule; also calls no remainder in either auspicious,
-        verified: false}]}
+  basis: {text: mayamata, chapter: 9, verse: '9.24', page: 27, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 26.35-37, pages: 144-145, says: {mr: 'तीन प्रकार: व्यय आयाइतका, जास्त किंवा
+        कमी; कमी व्यय सर्वोत्तम', hi: 'तीन प्रकार: व्यय आय के बराबर, अधिक या कम; कम व्यय सबसे अच्छा', en: 'names three
+        kinds: expense equal to, more than, or less than gain; less is best'}, verified: true}, {text: manasara, ref: 9.75-77, says: {mr: हाच नियम; दोन्हींत बाकी न उरणेही शुभ सांगितले आहे, hi: यही नियम; दोनों
+              में शेष न बचना भी शुभ कहा है, en: same rule; also calls no remainder in either auspicious}, verified: false}]}
   source_type: classical
   fear_rewrite: null
 
@@ -23,8 +23,8 @@
   result_band: needs_attention
   else_band: null
   text_id: vastu.rule.ayadi_vyaya_more
-  basis: {text: mayamata, chapter: 9, verse: '9.24', page: 27, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '26.49-51, p.146', says: a house should not have equal or larger expense, verified: true}]}
+  basis: {text: mayamata, chapter: 9, verse: '9.24', page: 27, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 26.49-51, pages: '146', says: {mr: घरात व्यय आयाइतका किंवा जास्त नसावा, hi: घर
+        में व्यय आय के बराबर या अधिक न हो, en: a house should not have equal or larger expense}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.ayadi_change
 
@@ -35,9 +35,8 @@
   result_band: favourable
   else_band: null
   text_id: vastu.rule.ayadi_yoni_good
-  basis: {text: mayamata, chapter: 9, verse: '9.22', page: 26, quote: null, verified: true, variants: [{text: mayamata,
-        ref: '26.203-204, p.212', says: same four, verified: true}, {text: samarangana_sutradhara, ref: '26.17-23, p.143',
-        says: 'same four, there called aya', verified: true}]}
+  basis: {text: mayamata, chapter: 9, verse: '9.22', page: 27, quote: null, verified: true, variants: [{text: mayamata, ref: 26.203-204, pages: '212', says: {mr: याच चार योनी, hi: यही चार योनियाँ, en: same four}, verified: true}, {text: samarangana_sutradhara, ref: 26.17-23, pages: '143', says: {mr: याच चार; तिथे त्यांना आय म्हटले आहे, hi: यही
+              चार; वहाँ इन्हें आय कहा है, en: 'same four, there called aya'}, verified: true}]}
   source_type: classical
   fear_rewrite: null
 
@@ -48,8 +47,8 @@
   result_band: needs_attention
   else_band: null
   text_id: vastu.rule.ayadi_yoni_other
-  basis: {text: mayamata, chapter: 9, verse: '9.22', page: 26, quote: null, verified: true, variants: [{text: mayamata,
-        ref: '26.203-204, p.212', says: the others are not preferred, verified: true}]}
+  basis: {text: mayamata, chapter: 9, verse: '9.22', page: 27, quote: null, verified: true, variants: [{text: mayamata, ref: 26.203-204, pages: '212', says: {mr: इतर योनी पसंत नाहीत, hi: बाकी योनियाँ पसंदीदा नहीं, en: the
+        others are not preferred}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.ayadi_change
 
@@ -61,7 +60,8 @@
   else_band: null
   text_id: vastu.rule.ayadi_tara_good
   basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.40-43, page: 145, quote: null, verified: true, variants: [
-      {text: mayamata, ref: '9.19, p.26', says: the size must not go against the birth star, verified: true}]}
+      {text: mayamata, ref: '9.19', pages: '26', says: {mr: घराचे माप जन्मनक्षत्राच्या विरुद्ध जाऊ नये, hi: घर का माप
+            जन्म नक्षत्र के विरुद्ध न हो, en: the size must not go against the birth star}, verified: true}]}
   source_type: classical
   fear_rewrite: null
 
@@ -84,7 +84,8 @@
   else_band: null
   text_id: vastu.rule.ayadi_tara_avoid
   basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.40-43, page: 145, quote: null, verified: true, variants: [
-      {text: samarangana_sutradhara, ref: '48.66, p.250', says: 'the 3rd, 5th and 7th are not preferred', verified: true}]}
+      {text: samarangana_sutradhara, ref: '48.66', pages: '250', says: {mr: 'तिसरे, पाचवे आणि सातवे स्थान पसंत नाही',
+            hi: 'तीसरा, पाँचवाँ और सातवाँ स्थान पसंदीदा नहीं', en: 'the 3rd, 5th and 7th are not preferred'}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.ayadi_change
 

@@ -125,16 +125,30 @@ def _is_rectangle(points: list[Point]) -> bool:
 
 
 def wall_angle(points: list[Point]) -> float:
-    """Turn (-45 to 45 degrees) of the walls against the axes: the direction that most of the outline follows."""
-    x = y = 0.0
+    """Turn (-45 to 45 degrees) of the walls against the axes: the direction that most of the outline follows.
+
+    Only the walls that agree with each other (within RIGHT_ANGLE, square to each other counting as agreeing) set it.
+    An average over all sides would let one sloping side tilt the whole plan and make square corners look cut or
+    extended.
+    """
+    sides = []  # (length, direction of the side folded into -45..45)
     for a, b in zip(points, points[1:] + points[:1], strict=True):
-        length, angle = math.dist(a, b), math.atan2(b[1] - a[1], b[0] - a[0])
-        x += length * math.cos(4 * angle)
-        y += length * math.sin(4 * angle)
+        angle = math.degrees(math.atan2(b[1] - a[1], b[0] - a[0]))
+        sides.append((math.dist(a, b), (angle + 45) % 90 - 45))
+    if not sides:
+        return 0.0
+
+    def near(angle: float) -> list:
+        return [(n, a) for n, a in sides if abs((a - angle + 45) % 90 - 45) <= RIGHT_ANGLE]
+
+    # most wall length first; of equals, the direction closest to the axes
+    best = max((a for _, a in sides), key=lambda c: (round(sum(n for n, _ in near(c)), 6), -abs(c)))
+    x = sum(n * math.cos(math.radians(4 * a)) for n, a in near(best))
+    y = sum(n * math.sin(math.radians(4 * a)) for n, a in near(best))
     return math.degrees(math.atan2(y, x)) / 4 if math.hypot(x, y) > EPS else 0.0
 
 
-def _corners(points: list[Point]) -> tuple[list[str], list[str]]:
+def _corners(points: list[Point]) -> tuple[list[str], list[str], dict[str, list[str]]]:
     """Cut and extended corners of an irregular outline whose up is north (docs/RESEARCH.md, outline corners).
 
     A corner of the bounding rectangle that the outline does not reach is a gap. When the gap takes more than half of
@@ -165,33 +179,50 @@ def _corners(points: list[Point]) -> tuple[list[str], list[str]]:
         if side - gaps[a][i] - gaps[b][i] < side / 2 and max(gaps[a][i], gaps[b][i]) <= side / 2:
             skip |= {a, b}
     cut, extended = set(), set()
+    towards: dict[str, set] = {}  # extended corner -> side(s) the extra part sticks out to
     for zone, (gx, gy) in gaps.items():
         if zone in skip:
             continue
         long_x, long_y = gx > width / 2, gy > height / 2
         if long_x and not long_y:
-            extended.add(zone[0] + ("E" if zone[1] == "W" else "W"))
+            corner = zone[0] + ("E" if zone[1] == "W" else "W")
+            extended.add(corner)
+            towards.setdefault(corner, set()).add(zone[0])
         elif long_y and not long_x:
-            extended.add(("S" if zone[0] == "N" else "N") + zone[1])
+            corner = ("S" if zone[0] == "N" else "N") + zone[1]
+            extended.add(corner)
+            towards.setdefault(corner, set()).add(zone[1])
         else:
             cut.add(zone)
     order = ["NE", "SE", "SW", "NW"]
-    return [z for z in order if z in cut - extended], [z for z in order if z in extended]
+    return (
+        [z for z in order if z in cut - extended],
+        [z for z in order if z in extended],
+        {z: sorted(towards[z]) for z in order if z in extended},
+    )
 
 
 def shape(outline) -> dict:
-    """{kind: square|rectangle|irregular, centroid, cut: [zones], extended: [zones]}; the outline's up is north."""
+    """{kind: square|rectangle|irregular, centroid, cut: [zones], extended: [zones], extended_towards: {zone: [sides]}};
+    the outline's up is north."""
     points = clean(outline)
     if area(points) <= EPS:
         raise ValueError("the outline needs at least three points that enclose an area")
     centre = centroid(points)
     cut: list[str] = []
     extended: list[str] = []
+    towards: dict[str, list[str]] = {}
     if _is_rectangle(points):
         a, b = math.dist(points[0], points[1]), math.dist(points[1], points[2])
         kind = "square" if abs(a - b) <= SQUARE * max(a, b) else "rectangle"
     else:
         kind = "irregular"
         angle = wall_angle(points)
-        cut, extended = _corners([rotate(p, -angle, centre) for p in points])
-    return {"kind": kind, "centroid": [centre[0], centre[1]], "cut": cut, "extended": extended}
+        cut, extended, towards = _corners([rotate(p, -angle, centre) for p in points])
+    return {
+        "kind": kind,
+        "centroid": [centre[0], centre[1]],
+        "cut": cut,
+        "extended": extended,
+        "extended_towards": towards,
+    }
