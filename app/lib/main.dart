@@ -33,6 +33,10 @@ import 'screens/progress.dart';
 import 'screens/result.dart';
 import 'screens/server.dart';
 import 'screens/store.dart';
+import 'screens/vastu/detail.dart';
+import 'screens/vastu/guide.dart';
+import 'screens/vastu/list.dart';
+import 'screens/vastu/shared.dart';
 import 'server.dart';
 import 'state.dart';
 import 'theme.dart';
@@ -91,6 +95,21 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
       pageBuilder: (c, s) => _page(c, s, MatchingResultScreen(id: s.pathParameters['id']!)),
     ),
     GoRoute(path: '/muhurta', pageBuilder: (c, s) => _page(c, s, const MuhurtaScreen())),
+    GoRoute(path: '/vastu', pageBuilder: (c, s) => _page(c, s, const VastuListScreen())),
+    GoRoute(path: '/vastu/new', pageBuilder: (c, s) => _page(c, s, const PropertyFormScreen())),
+    GoRoute(path: '/vastu/guide', pageBuilder: (c, s) => _page(c, s, const SiteGuideScreen())),
+    GoRoute(
+      path: '/vastu/property/:id',
+      pageBuilder: (c, s) => _page(c, s, PropertyScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/vastu/property/:id/edit',
+      pageBuilder: (c, s) => _page(c, s, PropertyFormScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/vastu/shared/:sessionId',
+      pageBuilder: (c, s) => _page(c, s, SharedScreen(sessionId: s.pathParameters['sessionId']!)),
+    ),
     GoRoute(path: '/learn', pageBuilder: (c, s) => _page(c, s, const LearnScreen())),
     GoRoute(
       path: '/learn/:slug',

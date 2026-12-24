@@ -1,4 +1,4 @@
-# Vastu texts, English (proposed by the source agent; the content agent owns this file and writes mr.yaml and hi.yaml with the same keys).
+# Vastu texts, English. The same keys in mr, hi and en (backend/tests/test_vastu_texts.py).
 # vastu.rule.* = what the texts say; vastu.fix.* = action shown in place of any fear statement in a source (rules: fear_rewrite).
 vastu.ayadi.amsha: One of nine parts. Six are preferred.
 vastu.ayadi.amsha_1: Taskara, the first part. The text prefers another part.
@@ -12,7 +12,8 @@ vastu.ayadi.amsha_8: Vipat, the eighth part. The text prefers another part.
 vastu.ayadi.amsha_9: Samriddhi (prosperity). A preferred part.
 vastu.ayadi.aya: Aya means gain. It is compared with the vyaya; a larger aya is preferred.
 vastu.ayadi.riksha: The star of the house, counted from Ashwini. It is read together with the birth star of the owner.
-vastu.ayadi.tithi: The lunar day of the house. All are accepted except the 8th, the 9th and the new moon.
+vastu.ayadi.tithi: The lunar day of the house. By a traditional guideline, all are accepted except the 8th, the 9th and
+  the new moon.
 vastu.ayadi.vara: The weekday of the house, counted from Sunday. Monday, Wednesday, Thursday and Friday are preferred.
 vastu.ayadi.vyaya: Vyaya means expense. A vyaya smaller than the aya is preferred.
 vastu.ayadi.yoni: The yoni links the size with one of the eight directions.
@@ -26,42 +27,41 @@ vastu.ayadi.yoni_7: Gaja (elephant), linked with the north. A preferred result.
 vastu.ayadi.yoni_8: Dhvanksha (crow), linked with the north-east. Not among the preferred four.
 vastu.ayadi.zero: When nothing remains, this app counts the last value of the cycle. The texts do not settle this fully.
 vastu.fix.ayadi_change: Treat this as one traditional check. A small change in the length or breadth often gives a better
-  set; use "Find dimensions", and keep to what your architect and building rules allow.
+  set. Use "Find dimensions", and keep to what your architect and building rules allow.
 vastu.fix.centre_clean: Keep the middle of the house clean, open and easy to walk through. If plumbing sits there, look
-  after it well; ask an architect before moving anything.
-vastu.fix.corner_cut: Nothing needs to be broken. Keep this side tidy, lit and in use, and even out the outline only if
-  you are building or extending anyway, with an architect.
+  after it well. Consult a qualified architect before moving anything.
+vastu.fix.corner_cut: Nothing needs to be broken. Keep this side tidy, lit and in use. If you are building or extending
+  anyway, consult a qualified architect about evening out the outline.
 vastu.fix.corner_extended: Use the extra part as a separate, light area such as a garden or parking, so that the main outline
-  stays square. Change walls only with an architect.
+  stays square. For any change to walls, consult a qualified architect.
 vastu.fix.door_centre: For a new plan, ask the architect to move the door slightly to one side. In a finished house, a small
   screen, plant or rug inside the door marks the entry and keeps the middle calm.
 vastu.fix.door_repair: Ask a carpenter to adjust the hinges, frame and latch, so that the door opens easily, stays where
   you leave it and shuts well.
 vastu.fix.door_size: When the door is next replaced, choose a size in proportion to the wall and comfortable for everyone.
-  Ask an engineer before cutting a wall.
-vastu.fix.entrance_east: If you are still planning, look at the third or fourth of the eight parts of the east side, counted
-  from the north-east with your architect. In a finished house, keep the entrance clean, well lit and easy to open.
-vastu.fix.entrance_north: If you are still planning, look at the third, fourth or fifth of the eight parts of the north
-  side, counted from the north-west with your architect. In a finished house, keep the entrance clean, well lit and easy
-  to open.
-vastu.fix.entrance_south: If you are still planning, look at the fourth of the eight parts of the south side, counted from
-  the south-east with your architect. In a finished house, keep the entrance clean, well lit and easy to open.
-vastu.fix.entrance_west: If you are still planning, look at the fourth or fifth of the eight parts of the west side, counted
-  from the south-west with your architect. In a finished house, keep the entrance clean, well lit and easy to open.
-vastu.fix.ground_care: Have the ground checked and treated for termites and old pits, fill hollows properly, and let the
+  If the wall would need a change, consult a qualified engineer first.
+vastu.fix.entrance_east: For a new plan, look with your architect at the third or fourth of the eight parts of the east
+  side (counted from the north-east). In a finished house, keep the entrance clean, well lit and easy to open.
+vastu.fix.entrance_north: For a new plan, look with your architect at the third, fourth or fifth of the eight parts of the
+  north side (counted from the north-west). In a finished house, keep the entrance clean, well lit and easy to open.
+vastu.fix.entrance_south: For a new plan, look with your architect at the fourth of the eight parts of the south side (counted
+  from the south-east). In a finished house, keep the entrance clean, well lit and easy to open.
+vastu.fix.entrance_west: For a new plan, look with your architect at the fourth or fifth of the eight parts of the west
+  side (counted from the south-west). In a finished house, keep the entrance clean, well lit and easy to open.
+vastu.fix.ground_care: Have the ground checked for termites and old pits. Have hollows filled properly, and let a qualified
   engineer decide the foundation.
-vastu.fix.marma: Keep this spot clean and lightly used. In a new plan, ask the architect whether the toilet, tank or pillar
-  can move a little to one side.
-vastu.fix.mud_drain: Repair the drain or leak, let the water run away from the door, and pave the approach so that it stays
-  dry.
+vastu.fix.marma: Keep this spot clean and lightly used. In a new plan, ask a qualified architect whether the toilet, tank
+  or pillar can sit a little to one side.
+vastu.fix.mud_drain: Have a plumber repair the drain or leak. See that water runs away from the door and the approach stays
+  dry. To move a drain, consult an engineer and check local rules.
 vastu.fix.obstruction: Keep the way to the door clear and well lit. A low hedge, a screen or a small turn in the path can
   help. The text itself sets this aside when the object is farther away than twice the height of the house.
 vastu.fix.order: Follow the engineer for the building work and your family priest for the ceremony; both can be planned
   on the same day.
 vastu.fix.shape: Plan the house itself as a clear square or rectangle and use the leftover strips as garden or parking.
-  An architect can show the options.
-vastu.fix.sleep: Move the bed a little so that no beam is right above it, and turn the head side to the east or south if
-  the room allows.
+  A qualified architect can show the options.
+vastu.fix.sleep: Move the bed a little so that no beam is right above it. Turn the head side to the east or south if the
+  room allows.
 vastu.fix.slope: Keep the plot well drained. When you level the ground, ask the engineer whether a slight fall to the north
   or east is practical and allowed.
 vastu.fix.soil_engineer: Order a soil test from a civil engineer before you build. The report decides the foundation; this
@@ -70,8 +70,8 @@ vastu.fix.soil_smell: Find out why the ground smells (a drain, waste or standing
   engineer to test the soil.
 vastu.fix.surroundings: Visit at different times of day. Check noise, traffic, drainage and access, and plan a boundary,
   trees or a quieter side for the main rooms.
-vastu.fix.tree: Do not cut a healthy tree for this. Check that roots and branches are safe for the building, follow the
-  local tree rules, and plant other good trees in between, as the text itself suggests.
+vastu.fix.tree: Do not cut a healthy tree for this. Check that roots and branches are safe for the building, and follow
+  the local tree rules. Plant other good trees in between, as the text itself suggests.
 vastu.fix.water_side: Keep the tank or well covered, clean and leak-free. For new work, look first at the north or north-east,
   and follow the engineer and local rules.
 vastu.guide.disclaimer: Traditional guidance. Not engineering, medical, legal or financial advice, and no promise of any
@@ -243,14 +243,14 @@ vastu.rule.mandala_marma: A toilet or septic tank covers a marma, a sensitive cr
   to keep pillars, pegs and waste away from these points.
 vastu.rule.mandala_types: Mayamata names 32 grids, from 1 square to 1,024. Among them are 9, 16, 25, 36, 49, 64 and 81;
   the 64 and 81 grids serve every purpose.
-vastu.rule.muhurta_bhoomi_puja_stars: Published lists prefer Ashwini, Rohini, Mrigashira, Punarvasu, the three Uttaras,
-  Hasta, Chitra, Swati, Anuradha, Shravana, Dhanishta, Shatabhisha and Revati for bhoomi puja.
+vastu.rule.muhurta_bhoomi_puja_stars: A traditional guideline prefers Ashwini, Rohini, Mrigashira, Punarvasu, the three
+  Uttaras, Hasta, Chitra, Swati, Anuradha, Shravana, Dhanishta, Shatabhisha and Revati for bhoomi puja.
 vastu.rule.muhurta_entry: Enter the new house on a day with a good nakshatra, tithi, weekday, karana, lagna and muhurta,
   after the house is complete.
 vastu.rule.muhurta_months: The bright half of Vaishakha, Shravana, Margashirsha, Pausha or Phalguna is preferred for starting
   a house.
 vastu.rule.muhurta_owner_strength: The owner's tara bala and chandra bala should be good on the chosen day.
-vastu.rule.muhurta_renovation_months: For rebuilding an old or damaged house, a traditional verse also allows Shravana,
+vastu.rule.muhurta_renovation_months: For rebuilding an old or damaged house, a traditional guideline also allows Shravana,
   Kartika and Magha.
 vastu.rule.muhurta_start_hour: Begin the building work at an auspicious hour found by an astrologer.
 vastu.rule.muhurta_sun_facing: One text also looks at the Sun's sign for each side the house faces before starting.
@@ -265,12 +265,13 @@ vastu.rule.obstruction_temple: A shrine or temple is right in front of the main 
 vastu.rule.obstruction_tree: A tree stands right in front of the main door. The text prefers an open approach.
 vastu.rule.obstruction_water_drain: A drain or water outlet is in front of the main door. The text prefers an open approach.
 vastu.rule.obstruction_well: A well is right in front of the main door. The text prefers an open approach.
-vastu.rule.order_beams: Keep upper-floor walls and doors in line with those below. Your engineer checks the load path.
+vastu.rule.order_beams: The text keeps upper-floor walls and doors in line with those below. Let a qualified engineer decide
+  how the building carries its load.
 vastu.rule.order_complete_first: Move in when the house is complete, and do not leave a finished house empty for long.
 vastu.rule.order_door: Set up the main door posts with care and a small ceremony of flowers, cloth and incense.
 vastu.rule.order_first_stone: Lay the first foundation stone after worship, then the others clockwise. Two Sanskrit texts
   say south-east first; one English translation says north-east. Ask your family priest.
-vastu.rule.order_pillars: Raise the pillars in the same clockwise order as the stones.
+vastu.rule.order_pillars: The text raises the pillars in the same clockwise order as the stones.
 vastu.rule.order_prepare: 'First prepare the ground: plough it, sow seeds and let cows stay there, then begin.'
 vastu.rule.room_bath_ne: Mayamata places the well and the bathing place in the north-east.
 vastu.rule.room_dining_s: Mayamata places the dining hall in the south.

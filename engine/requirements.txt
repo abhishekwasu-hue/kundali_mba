@@ -5,3 +5,5 @@ tzdata
 skyfield>=1.49
 jplephem
 numpy
+# World Magnetic Model WMM2025 (magnetic declination for Vastu); coefficients are bundled, public domain
+pygeomag==1.1.0

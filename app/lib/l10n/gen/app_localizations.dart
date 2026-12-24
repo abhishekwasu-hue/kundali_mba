@@ -6732,12 +6732,6 @@ abstract class AppLocalizations {
   /// **'First choose the place of this property.'**
   String get vastuPlaceNeeded;
 
-  /// No description provided for @vastuBadFile.
-  ///
-  /// In en, this message translates to:
-  /// **'Choose a PNG, JPG or PDF file of up to 5 MB.'**
-  String get vastuBadFile;
-
   /// No description provided for @vastuLimit.
   ///
   /// In en, this message translates to:
@@ -6773,6 +6767,1746 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Another property is already shared in this consultation.'**
   String get vastuAlreadyShared;
+
+  /// No description provided for @vastu.
+  ///
+  /// In en, this message translates to:
+  /// **'Vastu'**
+  String get vastu;
+
+  /// No description provided for @vastuIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw the plan of your home, flat or shop and see what matches the tradition.'**
+  String get vastuIntro;
+
+  /// No description provided for @vastuDisclaimer.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional guidance; not engineering, medical, legal or financial advice.'**
+  String get vastuDisclaimer;
+
+  /// No description provided for @vastuAddProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a property'**
+  String get vastuAddProperty;
+
+  /// No description provided for @vastuEditProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Edit property'**
+  String get vastuEditProperty;
+
+  /// No description provided for @vastuDeleteProperty.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this property'**
+  String get vastuDeleteProperty;
+
+  /// No description provided for @vastuNoProperties.
+  ///
+  /// In en, this message translates to:
+  /// **'No property yet. Add your first one to begin.'**
+  String get vastuNoProperties;
+
+  /// No description provided for @vastuSiteGuide.
+  ///
+  /// In en, this message translates to:
+  /// **'Choosing a site and soil tests'**
+  String get vastuSiteGuide;
+
+  /// No description provided for @vastuType.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get vastuType;
+
+  /// No description provided for @vastuType_house.
+  ///
+  /// In en, this message translates to:
+  /// **'House'**
+  String get vastuType_house;
+
+  /// No description provided for @vastuType_flat.
+  ///
+  /// In en, this message translates to:
+  /// **'Flat'**
+  String get vastuType_flat;
+
+  /// No description provided for @vastuType_plot.
+  ///
+  /// In en, this message translates to:
+  /// **'Plot'**
+  String get vastuType_plot;
+
+  /// No description provided for @vastuType_shop.
+  ///
+  /// In en, this message translates to:
+  /// **'Shop'**
+  String get vastuType_shop;
+
+  /// No description provided for @vastuType_office.
+  ///
+  /// In en, this message translates to:
+  /// **'Office'**
+  String get vastuType_office;
+
+  /// No description provided for @vastuType_factory.
+  ///
+  /// In en, this message translates to:
+  /// **'Factory or godown'**
+  String get vastuType_factory;
+
+  /// No description provided for @vastuName.
+  ///
+  /// In en, this message translates to:
+  /// **'Name (for example, Our home)'**
+  String get vastuName;
+
+  /// No description provided for @vastuPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'City or place'**
+  String get vastuPlace;
+
+  /// No description provided for @vastuOwner.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner\'s profile'**
+  String get vastuOwner;
+
+  /// No description provided for @vastuSpouse.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse\'s profile (optional)'**
+  String get vastuSpouse;
+
+  /// No description provided for @vastuNobody.
+  ///
+  /// In en, this message translates to:
+  /// **'None chosen'**
+  String get vastuNobody;
+
+  /// No description provided for @vastuYear.
+  ///
+  /// In en, this message translates to:
+  /// **'Year built or planned'**
+  String get vastuYear;
+
+  /// No description provided for @vastuFloorOfHome.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor number (optional)'**
+  String get vastuFloorOfHome;
+
+  /// No description provided for @vastuFacing.
+  ///
+  /// In en, this message translates to:
+  /// **'Main door faces'**
+  String get vastuFacing;
+
+  /// No description provided for @vastuNotKnown.
+  ///
+  /// In en, this message translates to:
+  /// **'Not known'**
+  String get vastuNotKnown;
+
+  /// No description provided for @vastuHistory.
+  ///
+  /// In en, this message translates to:
+  /// **'Change history'**
+  String get vastuHistory;
+
+  /// No description provided for @vastuField_type.
+  ///
+  /// In en, this message translates to:
+  /// **'Type'**
+  String get vastuField_type;
+
+  /// No description provided for @vastuField_name.
+  ///
+  /// In en, this message translates to:
+  /// **'Name'**
+  String get vastuField_name;
+
+  /// No description provided for @vastuField_place.
+  ///
+  /// In en, this message translates to:
+  /// **'Place'**
+  String get vastuField_place;
+
+  /// No description provided for @vastuField_lat.
+  ///
+  /// In en, this message translates to:
+  /// **'Latitude'**
+  String get vastuField_lat;
+
+  /// No description provided for @vastuField_lon.
+  ///
+  /// In en, this message translates to:
+  /// **'Longitude'**
+  String get vastuField_lon;
+
+  /// No description provided for @vastuField_owner_profile_id.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner\'s profile'**
+  String get vastuField_owner_profile_id;
+
+  /// No description provided for @vastuField_spouse_profile_id.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse\'s profile'**
+  String get vastuField_spouse_profile_id;
+
+  /// No description provided for @vastuField_year.
+  ///
+  /// In en, this message translates to:
+  /// **'Year'**
+  String get vastuField_year;
+
+  /// No description provided for @vastuField_floor.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor'**
+  String get vastuField_floor;
+
+  /// No description provided for @vastuField_facing.
+  ///
+  /// In en, this message translates to:
+  /// **'Door direction'**
+  String get vastuField_facing;
+
+  /// No description provided for @vastuZone_N.
+  ///
+  /// In en, this message translates to:
+  /// **'North'**
+  String get vastuZone_N;
+
+  /// No description provided for @vastuZone_NE.
+  ///
+  /// In en, this message translates to:
+  /// **'North-east'**
+  String get vastuZone_NE;
+
+  /// No description provided for @vastuZone_E.
+  ///
+  /// In en, this message translates to:
+  /// **'East'**
+  String get vastuZone_E;
+
+  /// No description provided for @vastuZone_SE.
+  ///
+  /// In en, this message translates to:
+  /// **'South-east'**
+  String get vastuZone_SE;
+
+  /// No description provided for @vastuZone_S.
+  ///
+  /// In en, this message translates to:
+  /// **'South'**
+  String get vastuZone_S;
+
+  /// No description provided for @vastuZone_SW.
+  ///
+  /// In en, this message translates to:
+  /// **'South-west'**
+  String get vastuZone_SW;
+
+  /// No description provided for @vastuZone_W.
+  ///
+  /// In en, this message translates to:
+  /// **'West'**
+  String get vastuZone_W;
+
+  /// No description provided for @vastuZone_NW.
+  ///
+  /// In en, this message translates to:
+  /// **'North-west'**
+  String get vastuZone_NW;
+
+  /// No description provided for @vastuZone_center.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre'**
+  String get vastuZone_center;
+
+  /// No description provided for @vastuFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose floor'**
+  String get vastuFloor;
+
+  /// No description provided for @vastuGroundFloor.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground floor'**
+  String get vastuGroundFloor;
+
+  /// No description provided for @vastuFloorN.
+  ///
+  /// In en, this message translates to:
+  /// **'Floor {n}'**
+  String vastuFloorN(String n);
+
+  /// No description provided for @vastuTabPlan.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan'**
+  String get vastuTabPlan;
+
+  /// No description provided for @vastuTabCompass.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass'**
+  String get vastuTabCompass;
+
+  /// No description provided for @vastuTabMandala.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandala'**
+  String get vastuTabMandala;
+
+  /// No description provided for @vastuTabChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'Checks'**
+  String get vastuTabChecks;
+
+  /// No description provided for @vastuTabAyadi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayadi'**
+  String get vastuTabAyadi;
+
+  /// No description provided for @vastuToolSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Select / move'**
+  String get vastuToolSelect;
+
+  /// No description provided for @vastuToolOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Outline'**
+  String get vastuToolOutline;
+
+  /// No description provided for @vastuToolRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Room'**
+  String get vastuToolRoom;
+
+  /// No description provided for @vastuDoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Main door'**
+  String get vastuDoor;
+
+  /// No description provided for @vastuToolWater.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get vastuToolWater;
+
+  /// No description provided for @vastuToolTree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree'**
+  String get vastuToolTree;
+
+  /// No description provided for @vastuToolNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'North arrow'**
+  String get vastuToolNorth;
+
+  /// No description provided for @vastuNorthShort.
+  ///
+  /// In en, this message translates to:
+  /// **'N'**
+  String get vastuNorthShort;
+
+  /// No description provided for @vastuRectangle.
+  ///
+  /// In en, this message translates to:
+  /// **'Rectangle outline'**
+  String get vastuRectangle;
+
+  /// No description provided for @vastuFinishOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Finish outline'**
+  String get vastuFinishOutline;
+
+  /// No description provided for @vastuWidth.
+  ///
+  /// In en, this message translates to:
+  /// **'Width (across)'**
+  String get vastuWidth;
+
+  /// No description provided for @vastuDepth.
+  ///
+  /// In en, this message translates to:
+  /// **'Depth (top to bottom)'**
+  String get vastuDepth;
+
+  /// No description provided for @vastuUndo.
+  ///
+  /// In en, this message translates to:
+  /// **'Undo'**
+  String get vastuUndo;
+
+  /// No description provided for @vastuRedo.
+  ///
+  /// In en, this message translates to:
+  /// **'Redo'**
+  String get vastuRedo;
+
+  /// No description provided for @vastuZoomIn.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom in'**
+  String get vastuZoomIn;
+
+  /// No description provided for @vastuZoomOut.
+  ///
+  /// In en, this message translates to:
+  /// **'Zoom out'**
+  String get vastuZoomOut;
+
+  /// No description provided for @vastuFit.
+  ///
+  /// In en, this message translates to:
+  /// **'Show whole plan'**
+  String get vastuFit;
+
+  /// No description provided for @vastuSnap.
+  ///
+  /// In en, this message translates to:
+  /// **'Snap to grid'**
+  String get vastuSnap;
+
+  /// No description provided for @vastuDetails.
+  ///
+  /// In en, this message translates to:
+  /// **'Site details'**
+  String get vastuDetails;
+
+  /// No description provided for @vastuRoomList.
+  ///
+  /// In en, this message translates to:
+  /// **'Room list'**
+  String get vastuRoomList;
+
+  /// No description provided for @vastuUpload.
+  ///
+  /// In en, this message translates to:
+  /// **'Add plan image'**
+  String get vastuUpload;
+
+  /// No description provided for @vastuRemoveImage.
+  ///
+  /// In en, this message translates to:
+  /// **'Remove image'**
+  String get vastuRemoveImage;
+
+  /// No description provided for @vastuImageSmaller.
+  ///
+  /// In en, this message translates to:
+  /// **'Smaller image'**
+  String get vastuImageSmaller;
+
+  /// No description provided for @vastuImageLarger.
+  ///
+  /// In en, this message translates to:
+  /// **'Larger image'**
+  String get vastuImageLarger;
+
+  /// No description provided for @vastuPdfStored.
+  ///
+  /// In en, this message translates to:
+  /// **'PDF saved; add a PNG or JPG to trace over it.'**
+  String get vastuPdfStored;
+
+  /// No description provided for @vastuBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PNG, JPG or PDF file up to 5 MB.'**
+  String get vastuBadFile;
+
+  /// No description provided for @vastuSaving.
+  ///
+  /// In en, this message translates to:
+  /// **'Saving'**
+  String get vastuSaving;
+
+  /// No description provided for @vastuUnsaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved yet'**
+  String get vastuUnsaved;
+
+  /// No description provided for @vastuSaveFailed.
+  ///
+  /// In en, this message translates to:
+  /// **'Not saved'**
+  String get vastuSaveFailed;
+
+  /// No description provided for @vastuConflict.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan changed elsewhere'**
+  String get vastuConflict;
+
+  /// No description provided for @vastuReload.
+  ///
+  /// In en, this message translates to:
+  /// **'Load latest'**
+  String get vastuReload;
+
+  /// No description provided for @vastuHintSelect.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a room; drag to move. Pinch to zoom.'**
+  String get vastuHintSelect;
+
+  /// No description provided for @vastuHintOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the corners in order, or use a rectangle.'**
+  String get vastuHintOutline;
+
+  /// No description provided for @vastuHintRoom.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag to draw a room, or tap.'**
+  String get vastuHintRoom;
+
+  /// No description provided for @vastuHintPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap the place on the plan.'**
+  String get vastuHintPoint;
+
+  /// No description provided for @vastuHintNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Drag towards north ({deg}°).'**
+  String vastuHintNorth(String deg);
+
+  /// No description provided for @vastuNoRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'No rooms drawn yet.'**
+  String get vastuNoRooms;
+
+  /// No description provided for @vastuPlanSummary.
+  ///
+  /// In en, this message translates to:
+  /// **'Plan: {corners} corners; rooms: {rooms}; north {north}°'**
+  String vastuPlanSummary(String corners, String rooms, String north);
+
+  /// No description provided for @vastuRoom_entrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Entrance'**
+  String get vastuRoom_entrance;
+
+  /// No description provided for @vastuRoom_kitchen.
+  ///
+  /// In en, this message translates to:
+  /// **'Kitchen'**
+  String get vastuRoom_kitchen;
+
+  /// No description provided for @vastuRoom_puja.
+  ///
+  /// In en, this message translates to:
+  /// **'Puja room'**
+  String get vastuRoom_puja;
+
+  /// No description provided for @vastuRoom_master_bedroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Master bedroom'**
+  String get vastuRoom_master_bedroom;
+
+  /// No description provided for @vastuRoom_bedroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bedroom'**
+  String get vastuRoom_bedroom;
+
+  /// No description provided for @vastuRoom_toilet.
+  ///
+  /// In en, this message translates to:
+  /// **'Toilet'**
+  String get vastuRoom_toilet;
+
+  /// No description provided for @vastuRoom_bathroom.
+  ///
+  /// In en, this message translates to:
+  /// **'Bathroom'**
+  String get vastuRoom_bathroom;
+
+  /// No description provided for @vastuRoom_living.
+  ///
+  /// In en, this message translates to:
+  /// **'Living room'**
+  String get vastuRoom_living;
+
+  /// No description provided for @vastuRoom_dining.
+  ///
+  /// In en, this message translates to:
+  /// **'Dining'**
+  String get vastuRoom_dining;
+
+  /// No description provided for @vastuRoom_store.
+  ///
+  /// In en, this message translates to:
+  /// **'Store'**
+  String get vastuRoom_store;
+
+  /// No description provided for @vastuRoom_staircase.
+  ///
+  /// In en, this message translates to:
+  /// **'Staircase'**
+  String get vastuRoom_staircase;
+
+  /// No description provided for @vastuRoom_overhead_tank.
+  ///
+  /// In en, this message translates to:
+  /// **'Overhead tank'**
+  String get vastuRoom_overhead_tank;
+
+  /// No description provided for @vastuRoom_underground_tank.
+  ///
+  /// In en, this message translates to:
+  /// **'Underground tank or borewell'**
+  String get vastuRoom_underground_tank;
+
+  /// No description provided for @vastuRoom_septic_tank.
+  ///
+  /// In en, this message translates to:
+  /// **'Septic tank'**
+  String get vastuRoom_septic_tank;
+
+  /// No description provided for @vastuRoom_balcony.
+  ///
+  /// In en, this message translates to:
+  /// **'Balcony'**
+  String get vastuRoom_balcony;
+
+  /// No description provided for @vastuRoom_open_space.
+  ///
+  /// In en, this message translates to:
+  /// **'Open space'**
+  String get vastuRoom_open_space;
+
+  /// No description provided for @vastuRoom_parking.
+  ///
+  /// In en, this message translates to:
+  /// **'Parking'**
+  String get vastuRoom_parking;
+
+  /// No description provided for @vastuRoom_study.
+  ///
+  /// In en, this message translates to:
+  /// **'Study or office'**
+  String get vastuRoom_study;
+
+  /// No description provided for @vastuRoom_guest_room.
+  ///
+  /// In en, this message translates to:
+  /// **'Guest room'**
+  String get vastuRoom_guest_room;
+
+  /// No description provided for @vastuRoom_utensil_store.
+  ///
+  /// In en, this message translates to:
+  /// **'Utensil store'**
+  String get vastuRoom_utensil_store;
+
+  /// No description provided for @vastuRoom_treasury.
+  ///
+  /// In en, this message translates to:
+  /// **'Treasury / granary'**
+  String get vastuRoom_treasury;
+
+  /// No description provided for @vastuTree_peepal.
+  ///
+  /// In en, this message translates to:
+  /// **'Peepal'**
+  String get vastuTree_peepal;
+
+  /// No description provided for @vastuTree_banyan.
+  ///
+  /// In en, this message translates to:
+  /// **'Banyan'**
+  String get vastuTree_banyan;
+
+  /// No description provided for @vastuTree_udumbara.
+  ///
+  /// In en, this message translates to:
+  /// **'Udumbara (cluster fig)'**
+  String get vastuTree_udumbara;
+
+  /// No description provided for @vastuTree_plaksha.
+  ///
+  /// In en, this message translates to:
+  /// **'Plaksha'**
+  String get vastuTree_plaksha;
+
+  /// No description provided for @vastuTree_thorny.
+  ///
+  /// In en, this message translates to:
+  /// **'Thorny tree'**
+  String get vastuTree_thorny;
+
+  /// No description provided for @vastuTree_milky.
+  ///
+  /// In en, this message translates to:
+  /// **'Milky tree'**
+  String get vastuTree_milky;
+
+  /// No description provided for @vastuTree_fruit.
+  ///
+  /// In en, this message translates to:
+  /// **'Fruit tree'**
+  String get vastuTree_fruit;
+
+  /// No description provided for @vastuUnits.
+  ///
+  /// In en, this message translates to:
+  /// **'Unit'**
+  String get vastuUnits;
+
+  /// No description provided for @vastuUnit_ft.
+  ///
+  /// In en, this message translates to:
+  /// **'Feet'**
+  String get vastuUnit_ft;
+
+  /// No description provided for @vastuUnit_m.
+  ///
+  /// In en, this message translates to:
+  /// **'Metres'**
+  String get vastuUnit_m;
+
+  /// No description provided for @vastuUnit_hasta.
+  ///
+  /// In en, this message translates to:
+  /// **'Hasta'**
+  String get vastuUnit_hasta;
+
+  /// No description provided for @vastuNorthDegrees.
+  ///
+  /// In en, this message translates to:
+  /// **'North, clockwise from the plan\'s top (degrees)'**
+  String get vastuNorthDegrees;
+
+  /// No description provided for @vastuSlope.
+  ///
+  /// In en, this message translates to:
+  /// **'Ground falls towards'**
+  String get vastuSlope;
+
+  /// No description provided for @vastuLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'Level'**
+  String get vastuLevel;
+
+  /// No description provided for @vastuSiteTests.
+  ///
+  /// In en, this message translates to:
+  /// **'Site tests'**
+  String get vastuSiteTests;
+
+  /// No description provided for @vastuTest_pit_refill.
+  ///
+  /// In en, this message translates to:
+  /// **'Pit refill test'**
+  String get vastuTest_pit_refill;
+
+  /// No description provided for @vastuTest_pit_water.
+  ///
+  /// In en, this message translates to:
+  /// **'Water test'**
+  String get vastuTest_pit_water;
+
+  /// No description provided for @vastuTest_flower.
+  ///
+  /// In en, this message translates to:
+  /// **'Flower test'**
+  String get vastuTest_flower;
+
+  /// No description provided for @vastuTest_soil_colour.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil colour'**
+  String get vastuTest_soil_colour;
+
+  /// No description provided for @vastuTest_soil_smell.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil smell'**
+  String get vastuTest_soil_smell;
+
+  /// No description provided for @vastuResult_surplus.
+  ///
+  /// In en, this message translates to:
+  /// **'Earth left over'**
+  String get vastuResult_surplus;
+
+  /// No description provided for @vastuResult_equal.
+  ///
+  /// In en, this message translates to:
+  /// **'Just fills the pit'**
+  String get vastuResult_equal;
+
+  /// No description provided for @vastuResult_deficit.
+  ///
+  /// In en, this message translates to:
+  /// **'Earth falls short'**
+  String get vastuResult_deficit;
+
+  /// No description provided for @vastuResult_full.
+  ///
+  /// In en, this message translates to:
+  /// **'Level hardly falls'**
+  String get vastuResult_full;
+
+  /// No description provided for @vastuResult_partial.
+  ///
+  /// In en, this message translates to:
+  /// **'Falls a little'**
+  String get vastuResult_partial;
+
+  /// No description provided for @vastuResult_dry.
+  ///
+  /// In en, this message translates to:
+  /// **'Pit is dry'**
+  String get vastuResult_dry;
+
+  /// No description provided for @vastuResult_fresh.
+  ///
+  /// In en, this message translates to:
+  /// **'Flowers stay fresh'**
+  String get vastuResult_fresh;
+
+  /// No description provided for @vastuResult_faded.
+  ///
+  /// In en, this message translates to:
+  /// **'Flowers fade'**
+  String get vastuResult_faded;
+
+  /// No description provided for @vastuResult_white.
+  ///
+  /// In en, this message translates to:
+  /// **'White'**
+  String get vastuResult_white;
+
+  /// No description provided for @vastuResult_red.
+  ///
+  /// In en, this message translates to:
+  /// **'Red'**
+  String get vastuResult_red;
+
+  /// No description provided for @vastuResult_yellow.
+  ///
+  /// In en, this message translates to:
+  /// **'Yellow'**
+  String get vastuResult_yellow;
+
+  /// No description provided for @vastuResult_black.
+  ///
+  /// In en, this message translates to:
+  /// **'Black'**
+  String get vastuResult_black;
+
+  /// No description provided for @vastuResult_mixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get vastuResult_mixed;
+
+  /// No description provided for @vastuResult_pleasant.
+  ///
+  /// In en, this message translates to:
+  /// **'Pleasant'**
+  String get vastuResult_pleasant;
+
+  /// No description provided for @vastuResult_unpleasant.
+  ///
+  /// In en, this message translates to:
+  /// **'Unpleasant'**
+  String get vastuResult_unpleasant;
+
+  /// No description provided for @vastuObstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'Opposite the main door'**
+  String get vastuObstructions;
+
+  /// No description provided for @vastuObstruction_tree.
+  ///
+  /// In en, this message translates to:
+  /// **'Tree'**
+  String get vastuObstruction_tree;
+
+  /// No description provided for @vastuObstruction_road.
+  ///
+  /// In en, this message translates to:
+  /// **'Road'**
+  String get vastuObstruction_road;
+
+  /// No description provided for @vastuObstruction_corner.
+  ///
+  /// In en, this message translates to:
+  /// **'Building corner'**
+  String get vastuObstruction_corner;
+
+  /// No description provided for @vastuObstruction_well.
+  ///
+  /// In en, this message translates to:
+  /// **'Well'**
+  String get vastuObstruction_well;
+
+  /// No description provided for @vastuObstruction_pillar.
+  ///
+  /// In en, this message translates to:
+  /// **'Pillar'**
+  String get vastuObstruction_pillar;
+
+  /// No description provided for @vastuObstruction_temple.
+  ///
+  /// In en, this message translates to:
+  /// **'Temple'**
+  String get vastuObstruction_temple;
+
+  /// No description provided for @vastuObstruction_water_drain.
+  ///
+  /// In en, this message translates to:
+  /// **'Water drain'**
+  String get vastuObstruction_water_drain;
+
+  /// No description provided for @vastuObstruction_mud.
+  ///
+  /// In en, this message translates to:
+  /// **'Mud'**
+  String get vastuObstruction_mud;
+
+  /// No description provided for @vastuObstruction_crossroad.
+  ///
+  /// In en, this message translates to:
+  /// **'Crossroad'**
+  String get vastuObstruction_crossroad;
+
+  /// No description provided for @vastuDoorFaults.
+  ///
+  /// In en, this message translates to:
+  /// **'About the door'**
+  String get vastuDoorFaults;
+
+  /// No description provided for @vastuDoorFault_self_opening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opens by itself'**
+  String get vastuDoorFault_self_opening;
+
+  /// No description provided for @vastuDoorFault_self_closing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closes by itself'**
+  String get vastuDoorFault_self_closing;
+
+  /// No description provided for @vastuDoorFault_too_large.
+  ///
+  /// In en, this message translates to:
+  /// **'Too large'**
+  String get vastuDoorFault_too_large;
+
+  /// No description provided for @vastuDoorFault_too_low.
+  ///
+  /// In en, this message translates to:
+  /// **'Too low'**
+  String get vastuDoorFault_too_low;
+
+  /// No description provided for @vastuDoorFault_door_over_door.
+  ///
+  /// In en, this message translates to:
+  /// **'A door above a door'**
+  String get vastuDoorFault_door_over_door;
+
+  /// No description provided for @vastuDoorFault_narrow.
+  ///
+  /// In en, this message translates to:
+  /// **'Narrow'**
+  String get vastuDoorFault_narrow;
+
+  /// No description provided for @vastuDoorFault_not_closing.
+  ///
+  /// In en, this message translates to:
+  /// **'Does not close'**
+  String get vastuDoorFault_not_closing;
+
+  /// No description provided for @vastuDoorFault_crooked.
+  ///
+  /// In en, this message translates to:
+  /// **'Crooked'**
+  String get vastuDoorFault_crooked;
+
+  /// No description provided for @vastuDoorFault_bent_in.
+  ///
+  /// In en, this message translates to:
+  /// **'Bent inwards'**
+  String get vastuDoorFault_bent_in;
+
+  /// No description provided for @vastuDoorFault_bent_out.
+  ///
+  /// In en, this message translates to:
+  /// **'Bent outwards'**
+  String get vastuDoorFault_bent_out;
+
+  /// No description provided for @vastuDoorFault_centre.
+  ///
+  /// In en, this message translates to:
+  /// **'Exactly at the centre of the wall'**
+  String get vastuDoorFault_centre;
+
+  /// No description provided for @vastuObstructionDistance.
+  ///
+  /// In en, this message translates to:
+  /// **'Distance to the thing opposite'**
+  String get vastuObstructionDistance;
+
+  /// No description provided for @vastuBuildingHeight.
+  ///
+  /// In en, this message translates to:
+  /// **'Height of the building'**
+  String get vastuBuildingHeight;
+
+  /// No description provided for @vastuCompassHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Hold the phone flat, its top pointing the way the top of your plan points. Read at two or three places.'**
+  String get vastuCompassHow;
+
+  /// No description provided for @vastuFigure8.
+  ///
+  /// In en, this message translates to:
+  /// **'For accuracy, move the phone in a figure of 8 a few times.'**
+  String get vastuFigure8;
+
+  /// No description provided for @vastuWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting the compass'**
+  String get vastuWaiting;
+
+  /// No description provided for @vastuAccuracy.
+  ///
+  /// In en, this message translates to:
+  /// **'Estimated accuracy: ±{deg}°'**
+  String vastuAccuracy(String deg);
+
+  /// No description provided for @vastuMetalWarning.
+  ///
+  /// In en, this message translates to:
+  /// **'Metal or an appliance seems close; move a little away.'**
+  String get vastuMetalWarning;
+
+  /// No description provided for @vastuMetalHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Stand away from iron, the fridge, motors and magnets.'**
+  String get vastuMetalHint;
+
+  /// No description provided for @vastuDegrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass degrees (0 to 360)'**
+  String get vastuDegrees;
+
+  /// No description provided for @vastuDegreesHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the direction of the plan\'s top on a compass. Or turn the north arrow in the Plan tab.'**
+  String get vastuDegreesHelp;
+
+  /// No description provided for @vastuBadDegrees.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter degrees from 0 to 360.'**
+  String get vastuBadDegrees;
+
+  /// No description provided for @vastuTakeReading.
+  ///
+  /// In en, this message translates to:
+  /// **'Take a reading'**
+  String get vastuTakeReading;
+
+  /// No description provided for @vastuReadingN.
+  ///
+  /// In en, this message translates to:
+  /// **'Reading {n}: {deg}'**
+  String vastuReadingN(String n, String deg);
+
+  /// No description provided for @vastuMoreReadings.
+  ///
+  /// In en, this message translates to:
+  /// **'One more place makes it more reliable.'**
+  String get vastuMoreReadings;
+
+  /// No description provided for @vastuCalculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate'**
+  String get vastuCalculate;
+
+  /// No description provided for @vastuDirection.
+  ///
+  /// In en, this message translates to:
+  /// **'Direction'**
+  String get vastuDirection;
+
+  /// No description provided for @vastuMagnetic.
+  ///
+  /// In en, this message translates to:
+  /// **'Magnetic: {deg}'**
+  String vastuMagnetic(String deg);
+
+  /// No description provided for @vastuDeclination.
+  ///
+  /// In en, this message translates to:
+  /// **'Declination: {deg}'**
+  String vastuDeclination(String deg);
+
+  /// No description provided for @vastuTrue.
+  ///
+  /// In en, this message translates to:
+  /// **'True direction: {deg}'**
+  String vastuTrue(String deg);
+
+  /// No description provided for @vastuSpread.
+  ///
+  /// In en, this message translates to:
+  /// **'Spread of readings: {deg}'**
+  String vastuSpread(String deg);
+
+  /// No description provided for @vastuZone8.
+  ///
+  /// In en, this message translates to:
+  /// **'Of 8 directions: {zone}'**
+  String vastuZone8(String zone);
+
+  /// No description provided for @vastuZone16.
+  ///
+  /// In en, this message translates to:
+  /// **'Of 16 directions: {zone}'**
+  String vastuZone16(String zone);
+
+  /// No description provided for @vastuZone32.
+  ///
+  /// In en, this message translates to:
+  /// **'Of 32 sectors: {zone}'**
+  String vastuZone32(String zone);
+
+  /// No description provided for @vastuUseNorthHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'If you pointed the way the plan\'s top points, use this on the plan.'**
+  String get vastuUseNorthHelp;
+
+  /// No description provided for @vastuUseNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'Use on the plan'**
+  String get vastuUseNorth;
+
+  /// No description provided for @vastuNorthSet.
+  ///
+  /// In en, this message translates to:
+  /// **'North is set on the plan.'**
+  String get vastuNorthSet;
+
+  /// No description provided for @vastuGrid.
+  ///
+  /// In en, this message translates to:
+  /// **'{n} squares'**
+  String vastuGrid(String n);
+
+  /// No description provided for @vastuLayer_grid.
+  ///
+  /// In en, this message translates to:
+  /// **'Grid'**
+  String get vastuLayer_grid;
+
+  /// No description provided for @vastuLayer_deities.
+  ///
+  /// In en, this message translates to:
+  /// **'Deities'**
+  String get vastuLayer_deities;
+
+  /// No description provided for @vastuLayer_brahma.
+  ///
+  /// In en, this message translates to:
+  /// **'Brahmasthana'**
+  String get vastuLayer_brahma;
+
+  /// No description provided for @vastuLayer_marmas.
+  ///
+  /// In en, this message translates to:
+  /// **'Marma points'**
+  String get vastuLayer_marmas;
+
+  /// No description provided for @vastuLayer_diagonals.
+  ///
+  /// In en, this message translates to:
+  /// **'Diagonals'**
+  String get vastuLayer_diagonals;
+
+  /// No description provided for @vastuLayer_rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'Rooms'**
+  String get vastuLayer_rooms;
+
+  /// No description provided for @vastuNeedOutline.
+  ///
+  /// In en, this message translates to:
+  /// **'Draw the outline in the Plan tab first.'**
+  String get vastuNeedOutline;
+
+  /// No description provided for @vastuSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Row {row}, column {col}'**
+  String vastuSquare(String row, String col);
+
+  /// No description provided for @vastuTapSquare.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a square for details; pinch to enlarge.'**
+  String get vastuTapSquare;
+
+  /// No description provided for @vastuInSquares.
+  ///
+  /// In en, this message translates to:
+  /// **'What falls where'**
+  String get vastuInSquares;
+
+  /// No description provided for @vastuEntrancePada.
+  ///
+  /// In en, this message translates to:
+  /// **'Main door square: {pada}'**
+  String vastuEntrancePada(String pada);
+
+  /// No description provided for @vastuRoomSquares.
+  ///
+  /// In en, this message translates to:
+  /// **'{room}: {count} squares'**
+  String vastuRoomSquares(String room, String count);
+
+  /// No description provided for @vastuBand_favourable.
+  ///
+  /// In en, this message translates to:
+  /// **'Favourable'**
+  String get vastuBand_favourable;
+
+  /// No description provided for @vastuBand_needs_attention.
+  ///
+  /// In en, this message translates to:
+  /// **'Needs attention'**
+  String get vastuBand_needs_attention;
+
+  /// No description provided for @vastuBand_neutral.
+  ///
+  /// In en, this message translates to:
+  /// **'Neutral'**
+  String get vastuBand_neutral;
+
+  /// No description provided for @vastuBand_not_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'Not checked'**
+  String get vastuBand_not_checked;
+
+  /// No description provided for @vastuStrengths.
+  ///
+  /// In en, this message translates to:
+  /// **'Strengths of your place'**
+  String get vastuStrengths;
+
+  /// No description provided for @vastuLookAt.
+  ///
+  /// In en, this message translates to:
+  /// **'Things to look at'**
+  String get vastuLookAt;
+
+  /// No description provided for @vastuSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Order of steps'**
+  String get vastuSteps;
+
+  /// No description provided for @vastuStep_no_cost.
+  ///
+  /// In en, this message translates to:
+  /// **'No cost'**
+  String get vastuStep_no_cost;
+
+  /// No description provided for @vastuStep_low_cost.
+  ///
+  /// In en, this message translates to:
+  /// **'Low cost'**
+  String get vastuStep_low_cost;
+
+  /// No description provided for @vastuStep_professional.
+  ///
+  /// In en, this message translates to:
+  /// **'Consult an architect or engineer'**
+  String get vastuStep_professional;
+
+  /// No description provided for @vastuCategory_site.
+  ///
+  /// In en, this message translates to:
+  /// **'Site'**
+  String get vastuCategory_site;
+
+  /// No description provided for @vastuCategory_slope.
+  ///
+  /// In en, this message translates to:
+  /// **'Slope'**
+  String get vastuCategory_slope;
+
+  /// No description provided for @vastuCategory_soil_test.
+  ///
+  /// In en, this message translates to:
+  /// **'Soil test'**
+  String get vastuCategory_soil_test;
+
+  /// No description provided for @vastuCategory_shape.
+  ///
+  /// In en, this message translates to:
+  /// **'Shape'**
+  String get vastuCategory_shape;
+
+  /// No description provided for @vastuCategory_mandala.
+  ///
+  /// In en, this message translates to:
+  /// **'Mandala'**
+  String get vastuCategory_mandala;
+
+  /// No description provided for @vastuCategory_entrance.
+  ///
+  /// In en, this message translates to:
+  /// **'Entrance'**
+  String get vastuCategory_entrance;
+
+  /// No description provided for @vastuCategory_room_placement.
+  ///
+  /// In en, this message translates to:
+  /// **'Room placement'**
+  String get vastuCategory_room_placement;
+
+  /// No description provided for @vastuCategory_water.
+  ///
+  /// In en, this message translates to:
+  /// **'Water'**
+  String get vastuCategory_water;
+
+  /// No description provided for @vastuCategory_trees.
+  ///
+  /// In en, this message translates to:
+  /// **'Trees'**
+  String get vastuCategory_trees;
+
+  /// No description provided for @vastuCategory_ayadi.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayadi'**
+  String get vastuCategory_ayadi;
+
+  /// No description provided for @vastuCategory_muhurta.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhurta'**
+  String get vastuCategory_muhurta;
+
+  /// No description provided for @vastuCategory_construction_order.
+  ///
+  /// In en, this message translates to:
+  /// **'Order of building'**
+  String get vastuCategory_construction_order;
+
+  /// No description provided for @vastuFact_north.
+  ///
+  /// In en, this message translates to:
+  /// **'north'**
+  String get vastuFact_north;
+
+  /// No description provided for @vastuFact_outline.
+  ///
+  /// In en, this message translates to:
+  /// **'outline'**
+  String get vastuFact_outline;
+
+  /// No description provided for @vastuFact_rooms.
+  ///
+  /// In en, this message translates to:
+  /// **'rooms'**
+  String get vastuFact_rooms;
+
+  /// No description provided for @vastuFact_entrance.
+  ///
+  /// In en, this message translates to:
+  /// **'main door'**
+  String get vastuFact_entrance;
+
+  /// No description provided for @vastuFact_obstructions.
+  ///
+  /// In en, this message translates to:
+  /// **'things opposite the door'**
+  String get vastuFact_obstructions;
+
+  /// No description provided for @vastuFact_door_faults.
+  ///
+  /// In en, this message translates to:
+  /// **'notes on the door'**
+  String get vastuFact_door_faults;
+
+  /// No description provided for @vastuFact_water.
+  ///
+  /// In en, this message translates to:
+  /// **'water place'**
+  String get vastuFact_water;
+
+  /// No description provided for @vastuFact_trees.
+  ///
+  /// In en, this message translates to:
+  /// **'trees'**
+  String get vastuFact_trees;
+
+  /// No description provided for @vastuFact_slope_down.
+  ///
+  /// In en, this message translates to:
+  /// **'slope of the ground'**
+  String get vastuFact_slope_down;
+
+  /// No description provided for @vastuFact_site_tests.
+  ///
+  /// In en, this message translates to:
+  /// **'site tests'**
+  String get vastuFact_site_tests;
+
+  /// No description provided for @vastuMissing.
+  ///
+  /// In en, this message translates to:
+  /// **'To check this, add: {facts}'**
+  String vastuMissing(String facts);
+
+  /// No description provided for @vastuSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Source'**
+  String get vastuSource;
+
+  /// No description provided for @vastuTraditional.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional guideline'**
+  String get vastuTraditional;
+
+  /// No description provided for @vastuText_brihat_samhita.
+  ///
+  /// In en, this message translates to:
+  /// **'Brihat Samhita'**
+  String get vastuText_brihat_samhita;
+
+  /// No description provided for @vastuText_mayamata.
+  ///
+  /// In en, this message translates to:
+  /// **'Mayamata'**
+  String get vastuText_mayamata;
+
+  /// No description provided for @vastuText_samarangana_sutradhara.
+  ///
+  /// In en, this message translates to:
+  /// **'Samarangana Sutradhara'**
+  String get vastuText_samarangana_sutradhara;
+
+  /// No description provided for @vastuText_manasara.
+  ///
+  /// In en, this message translates to:
+  /// **'Manasara'**
+  String get vastuText_manasara;
+
+  /// No description provided for @vastuText_muhurta_tradition.
+  ///
+  /// In en, this message translates to:
+  /// **'Muhurta tradition'**
+  String get vastuText_muhurta_tradition;
+
+  /// No description provided for @vastuText_open_point.
+  ///
+  /// In en, this message translates to:
+  /// **'Open point'**
+  String get vastuText_open_point;
+
+  /// No description provided for @vastuChapter.
+  ///
+  /// In en, this message translates to:
+  /// **'chapter {n}'**
+  String vastuChapter(String n);
+
+  /// No description provided for @vastuVerse.
+  ///
+  /// In en, this message translates to:
+  /// **'verse {n}'**
+  String vastuVerse(String n);
+
+  /// No description provided for @vastuPageNo.
+  ///
+  /// In en, this message translates to:
+  /// **'page {n}'**
+  String vastuPageNo(String n);
+
+  /// No description provided for @vastuVariant.
+  ///
+  /// In en, this message translates to:
+  /// **'Another reading: {text}'**
+  String vastuVariant(String text);
+
+  /// No description provided for @vastuAyadiIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'See the seven traditional Ayadi values for a length and breadth.'**
+  String get vastuAyadiIntro;
+
+  /// No description provided for @vastuLength.
+  ///
+  /// In en, this message translates to:
+  /// **'Length'**
+  String get vastuLength;
+
+  /// No description provided for @vastuBreadth.
+  ///
+  /// In en, this message translates to:
+  /// **'Breadth'**
+  String get vastuBreadth;
+
+  /// No description provided for @vastuStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Owner\'s birth star'**
+  String get vastuStar;
+
+  /// No description provided for @vastuStarFromKundli.
+  ///
+  /// In en, this message translates to:
+  /// **'From the kundli'**
+  String get vastuStarFromKundli;
+
+  /// No description provided for @vastuFindSizes.
+  ///
+  /// In en, this message translates to:
+  /// **'Find dimensions'**
+  String get vastuFindSizes;
+
+  /// No description provided for @vastuNoSizes.
+  ///
+  /// In en, this message translates to:
+  /// **'No nearby size meets every condition; try a slightly different one.'**
+  String get vastuNoSizes;
+
+  /// No description provided for @vastuSize.
+  ///
+  /// In en, this message translates to:
+  /// **'{length} × {breadth}'**
+  String vastuSize(String length, String breadth);
+
+  /// No description provided for @vastuSizeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the length and breadth.'**
+  String get vastuSizeNeeded;
+
+  /// No description provided for @vastuResult.
+  ///
+  /// In en, this message translates to:
+  /// **'Result'**
+  String get vastuResult;
+
+  /// No description provided for @vastuNoVerdict.
+  ///
+  /// In en, this message translates to:
+  /// **'No verdict in the texts'**
+  String get vastuNoVerdict;
+
+  /// No description provided for @vastuAyaMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Aya is more than vyaya'**
+  String get vastuAyaMore;
+
+  /// No description provided for @vastuAyaNotMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Aya is not more than vyaya; try another size'**
+  String get vastuAyaNotMore;
+
+  /// No description provided for @vastuStarRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Star relation: {value}'**
+  String vastuStarRelation(String value);
+
+  /// No description provided for @vastuAllFavourable.
+  ///
+  /// In en, this message translates to:
+  /// **'All conditions are favourable'**
+  String get vastuAllFavourable;
+
+  /// No description provided for @vastuAyadi_aya.
+  ///
+  /// In en, this message translates to:
+  /// **'Aya'**
+  String get vastuAyadi_aya;
+
+  /// No description provided for @vastuAyadi_vyaya.
+  ///
+  /// In en, this message translates to:
+  /// **'Vyaya'**
+  String get vastuAyadi_vyaya;
+
+  /// No description provided for @vastuAyadi_riksha.
+  ///
+  /// In en, this message translates to:
+  /// **'House star'**
+  String get vastuAyadi_riksha;
+
+  /// No description provided for @vastuAyadi_yoni.
+  ///
+  /// In en, this message translates to:
+  /// **'Yoni'**
+  String get vastuAyadi_yoni;
+
+  /// No description provided for @vastuAyadi_vara.
+  ///
+  /// In en, this message translates to:
+  /// **'Weekday'**
+  String get vastuAyadi_vara;
+
+  /// No description provided for @vastuAyadi_tithi.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi'**
+  String get vastuAyadi_tithi;
+
+  /// No description provided for @vastuAyadi_amsha.
+  ///
+  /// In en, this message translates to:
+  /// **'Amsha'**
+  String get vastuAyadi_amsha;
+
+  /// No description provided for @vastuMuhurtaIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Find a time for the auspicious steps of building.'**
+  String get vastuMuhurtaIntro;
+
+  /// No description provided for @vastuMuhurta_bhoomi_puja.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhoomi puja'**
+  String get vastuMuhurta_bhoomi_puja;
+
+  /// No description provided for @vastuMuhurta_door_fixing.
+  ///
+  /// In en, this message translates to:
+  /// **'Door fixing'**
+  String get vastuMuhurta_door_fixing;
+
+  /// No description provided for @vastuMuhurta_griha_pravesh.
+  ///
+  /// In en, this message translates to:
+  /// **'Griha pravesh'**
+  String get vastuMuhurta_griha_pravesh;
+
+  /// No description provided for @vastuMuhurta_griha_pravesh_renovation.
+  ///
+  /// In en, this message translates to:
+  /// **'Griha pravesh after renovation'**
+  String get vastuMuhurta_griha_pravesh_renovation;
+
+  /// No description provided for @vastuReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Report'**
+  String get vastuReport;
+
+  /// No description provided for @vastuReportHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'A PDF report with the plan, direction, checks and steps.'**
+  String get vastuReportHelp;
+
+  /// No description provided for @vastuDownloadReport.
+  ///
+  /// In en, this message translates to:
+  /// **'Get the PDF report'**
+  String get vastuDownloadReport;
+
+  /// No description provided for @vastuShareExpert.
+  ///
+  /// In en, this message translates to:
+  /// **'Share with a Vastu expert'**
+  String get vastuShareExpert;
+
+  /// No description provided for @vastuShareHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'You can show the plan and results for one consultation.'**
+  String get vastuShareHelp;
+
+  /// No description provided for @vastuNoSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Start a consultation with an expert first.'**
+  String get vastuNoSession;
+
+  /// No description provided for @vastuSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Consultation'**
+  String get vastuSession;
+
+  /// No description provided for @vastuShareConsent.
+  ///
+  /// In en, this message translates to:
+  /// **'I agree to show my plan and results to the expert of this consultation.'**
+  String get vastuShareConsent;
+
+  /// No description provided for @vastuShared.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared with the expert.'**
+  String get vastuShared;
+
+  /// No description provided for @vastuSharedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shared property'**
+  String get vastuSharedTitle;
+
+  /// No description provided for @vastuExpertNotes.
+  ///
+  /// In en, this message translates to:
+  /// **'Expert\'s notes'**
+  String get vastuExpertNotes;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

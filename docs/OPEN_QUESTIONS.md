@@ -206,5 +206,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | V14 | Reference rules | 37 rules have `when: null` (muhurta, Ayadi, building order, surroundings): shown in guides, never evaluated on a plan. | Engine agent. |
 | V15 | Vastu map tiles | Off. Commercial satellite tiles need an agreement and a key. | Owner, if wanted. |
 | V16 | Vastu and the law | Maharashtra Act 2013 s.12(7) exempts advice on vastushastra; fear, miracles and health claims stay forbidden. | Lawyer to confirm. |
+| V17 | Bhoomi puja and door fixing in an adhik month | Left out (the engine already leaves adhik months out of marriage and house entry). The Vastu data does not say. | Astrologer. |
+| V18 | Vastu plan geometry thresholds | A room is "in" a square when it covers a tenth of it; cut and extended corners by the half-of-a-side method (RESEARCH V10); the grid follows the cardinal directions, not the walls. | Vastu expert. |
 
 Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH.md`.
