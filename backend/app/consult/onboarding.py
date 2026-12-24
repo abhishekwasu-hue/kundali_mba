@@ -7,7 +7,7 @@ from typing import Literal
 from urllib.parse import urlsplit
 
 from fastapi import APIRouter, HTTPException, Query
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import delete, select
 
 from backend.app.config import get_settings
@@ -108,10 +108,20 @@ class PayoutAccountIn(BaseModel):
 
 
 class AstrologerBankIn(BankIn):
-    """No Aadhaar. A PAN left empty keeps the one on record."""
+    """An account with its IFSC, or a UPI id, not both. Plain ASCII, as banks have it. No Aadhaar. A PAN left empty
+    keeps the one on record."""
 
-    account_name: str = Field(min_length=2, max_length=120, pattern=r"^[^\x00-\x1f\x7f]+$")
+    account_name: str = Field(min_length=2, max_length=120, pattern=r"^[ -~]*[A-Za-z][ -~]*$")
+    account_number: str = Field("", pattern=r"^([0-9]{6,20})?$")
+    upi: str = Field("", pattern=r"^([A-Za-z0-9._-]{2,64}@[A-Za-z]{2,32})?$")
     pan: str = Field("", pattern=r"^([A-Z]{5}[0-9]{4}[A-Z])?$")
+
+    @model_validator(mode="after")
+    def one_way_to_pay(self):
+        account = bool(self.account_number), bool(self.ifsc)
+        if account != ((False, False) if self.upi else (True, True)):
+            raise ValueError("an account with IFSC, or a UPI id")
+        return self
 
 
 def tags(values: list[str]) -> str:

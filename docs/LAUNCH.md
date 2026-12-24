@@ -58,7 +58,7 @@ Money (before phase A sells)
 - [ ] Or astrologer payouts by bank transfer (no Route): lawyer and CA confirm that the company is the seller and the
       TDS rate, yearly threshold and no-PAN rate (B153-B155); set them under consultation settings `payout`; set
       `BANK_PAYOUTS_ENABLED=true`. Then: astrologer enters bank details, finance verifies them, run payouts, export
-      the CSV, make the transfers, record each UTR. Try the CSV with the bank and one small transfer first.
+      the XLSX, make the transfers, record each UTR. Try the file with the bank and one small transfer first.
 
 ## 2a. Setting up the payment providers
 

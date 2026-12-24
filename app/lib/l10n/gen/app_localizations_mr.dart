@@ -13,8 +13,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get appName => 'कुंडली';
 
   @override
-  String get promise =>
-      'तुमची कुंडली, तुमच्या भाषेत, कृतीसाठी स्पष्ट मार्गदर्शनासह';
+  String get promise => 'तुमची कुंडली, तुमच्या भाषेत, कृतीसाठी स्पष्ट मार्गदर्शनासह';
 
   @override
   String get createKundli => 'मोफत कुंडली बनवा';
@@ -189,12 +188,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get sens_dasha => 'दशांच्या तारखा';
 
   @override
-  String get checkTime =>
-      'लग्न दोन राशींच्या सीमेजवळ आहे. थोड्या वेळेच्या फरकाने ते बदलते. कृपया जन्मवेळ एकदा तपासा.';
+  String get checkTime => 'लग्न दोन राशींच्या सीमेजवळ आहे. थोड्या वेळेच्या फरकाने ते बदलते. कृपया जन्मवेळ एकदा तपासा.';
 
   @override
-  String get whyWork =>
-      'तुमची कुंडली शक्यता दाखवते; तुमचे रोजचे काम निकाल ठरवते. म्हणून ही माहिती विचारतो.';
+  String get whyWork => 'तुमची कुंडली शक्यता दाखवते; तुमचे रोजचे काम निकाल ठरवते. म्हणून ही माहिती विचारतो.';
 
   @override
   String get mainActivity => 'सध्याचे मुख्य काम';
@@ -318,8 +315,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get habit_daily => 'रोज';
 
   @override
-  String get questionsHelp =>
-      'प्रत्येक प्रश्नाला तुमच्या कुंडलीत स्वतंत्र सविस्तर विभाग मिळतो.';
+  String get questionsHelp => 'प्रत्येक प्रश्नाला तुमच्या कुंडलीत स्वतंत्र सविस्तर विभाग मिळतो.';
 
   @override
   String get addQuestion => 'प्रश्न जोडा';
@@ -379,19 +375,16 @@ class AppLocalizationsMr extends AppLocalizations {
   String get consentAge => 'माझे वय १८ किंवा त्याहून अधिक आहे.';
 
   @override
-  String get consentStore =>
-      'कुंडली तयार करण्यासाठी माझे तपशील साठवण्यास मी संमती देतो/देते.';
+  String get consentStore => 'कुंडली तयार करण्यासाठी माझे तपशील साठवण्यास मी संमती देतो/देते.';
 
   @override
-  String get consentImprove =>
-      'सेवा सुधारण्यासाठी माझी निनावी माहिती वापरा (ऐच्छिक).';
+  String get consentImprove => 'सेवा सुधारण्यासाठी माझी निनावी माहिती वापरा (ऐच्छिक).';
 
   @override
   String get privacyNotice => 'गोपनीयता सूचना';
 
   @override
-  String get disclaimer =>
-      'हे आत्मचिंतन आणि कृतीसाठी मार्गदर्शन आहे; वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.';
+  String get disclaimer => 'हे आत्मचिंतन आणि कृतीसाठी मार्गदर्शन आहे; वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही.';
 
   @override
   String get generate => 'माझी कुंडली बनवा';
@@ -409,8 +402,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get needConsent => 'हे तपशील साठवण्यासाठी तुमची संमती आवश्यक आहे.';
 
   @override
-  String get date_out_of_range =>
-      '१८५० ते २१४९ या वर्षांतील जन्मांसाठीच गणना शक्य आहे.';
+  String get date_out_of_range => '१८५० ते २१४९ या वर्षांतील जन्मांसाठीच गणना शक्य आहे.';
 
   @override
   String get reportDateRange =>
@@ -614,12 +606,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get hitAspect => 'दृष्टी';
 
   @override
-  String get saturnNote_sade_sati =>
-      'साडेसातीचा टप्पा: संयम आणि नियोजनाचा काळ.';
+  String get saturnNote_sade_sati => 'साडेसातीचा टप्पा: संयम आणि नियोजनाचा काळ.';
 
   @override
-  String get saturnNote_ashtama_shani =>
-      'अष्टम शनीचा टप्पा: तयारी आणि शिस्तीचा काळ.';
+  String get saturnNote_ashtama_shani => 'अष्टम शनीचा टप्पा: तयारी आणि शिस्तीचा काळ.';
 
   @override
   String get birthDetails => 'जन्म तपशील';
@@ -675,8 +665,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get signedIn => 'तुम्ही साइन इन केले आहे.';
 
   @override
-  String get guestNote =>
-      'पाहुणे म्हणून बनवलेल्या कुंडल्या सर्व्हरवरून ७ दिवसांनी काढल्या जातात.';
+  String get guestNote => 'पाहुणे म्हणून बनवलेल्या कुंडल्या सर्व्हरवरून ७ दिवसांनी काढल्या जातात.';
 
   @override
   String get deleteData => 'माझी माहिती काढून टाका';
@@ -846,12 +835,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get featureOff => 'ही सुविधा सध्या बंद आहे.';
 
   @override
-  String get needPermission =>
-      'दुसऱ्या व्यक्तीचे तपशील ठेवण्यासाठी त्यांची परवानगी असल्याचे निवडा.';
+  String get needPermission => 'दुसऱ्या व्यक्तीचे तपशील ठेवण्यासाठी त्यांची परवानगी असल्याचे निवडा.';
 
   @override
-  String get badIdToken =>
-      'साइन इन पडताळता आले नाही. कृपया पुन्हा प्रयत्न करा.';
+  String get badIdToken => 'साइन इन पडताळता आले नाही. कृपया पुन्हा प्रयत्न करा.';
 
   @override
   String get recentSignInNeeded => 'सुरक्षिततेसाठी पुन्हा एकदा साइन इन करा.';
@@ -903,8 +890,7 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
-  String get acceptNotice =>
-      'माझे वय १८ किंवा अधिक आहे आणि मी गोपनीयता सूचना वाचून मान्य केली आहे.';
+  String get acceptNotice => 'माझे वय १८ किंवा अधिक आहे आणि मी गोपनीयता सूचना वाचून मान्य केली आहे.';
 
   @override
   String get needAccept => 'पुढे जाण्यासाठी ही चौकट निवडा.';
@@ -958,8 +944,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get rel_other => 'इतर';
 
   @override
-  String get permission =>
-      'या व्यक्तीचे तपशील येथे ठेवण्यास त्यांनी परवानगी दिली आहे.';
+  String get permission => 'या व्यक्तीचे तपशील येथे ठेवण्यास त्यांनी परवानगी दिली आहे.';
 
   @override
   String get dailyHoroscope => 'या व्यक्तीचे रोजचे राशिभविष्य हवे';
@@ -1003,15 +988,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get con_storage => 'माहिती साठवणे';
 
   @override
-  String get con_storage_help =>
-      'कुंडली तयार करून पुन्हा दाखवण्यासाठी तपशील साठवणे.';
+  String get con_storage_help => 'कुंडली तयार करून पुन्हा दाखवण्यासाठी तपशील साठवणे.';
 
   @override
   String get con_improve => 'सेवा सुधारण्यासाठी वापर';
 
   @override
-  String get con_improve_help =>
-      'ओळख काढून टाकलेली माहिती सेवा सुधारण्यासाठी वापरणे.';
+  String get con_improve_help => 'ओळख काढून टाकलेली माहिती सेवा सुधारण्यासाठी वापरणे.';
 
   @override
   String get con_marketing => 'ऑफर आणि बातम्या';
@@ -1119,12 +1102,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get agree => 'संमती द्या';
 
   @override
-  String get unknownNotice =>
-      'संमतीची सूचना बदलली आहे. कृपया पुन्हा प्रयत्न करा.';
+  String get unknownNotice => 'संमतीची सूचना बदलली आहे. कृपया पुन्हा प्रयत्न करा.';
 
   @override
-  String get emailSignInNeeded =>
-      'या ईमेलचे खाते आधीच आहे. आधी ईमेलवर येणाऱ्या कोडने साइन इन करा.';
+  String get emailSignInNeeded => 'या ईमेलचे खाते आधीच आहे. आधी ईमेलवर येणाऱ्या कोडने साइन इन करा.';
 
   @override
   String get storageWithdrawn =>
@@ -1141,8 +1122,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get eraseStored => 'साठवलेली माहिती हटवा';
 
   @override
-  String get eraseStoredAsk =>
-      'साठवलेल्या सर्व प्रोफाइल आणि कुंडल्या कायमच्या हटवायच्या?';
+  String get eraseStoredAsk => 'साठवलेल्या सर्व प्रोफाइल आणि कुंडल्या कायमच्या हटवायच्या?';
 
   @override
   String get profileNeeded => 'आधी एक प्रोफाइल निवडा.';
@@ -1151,8 +1131,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get dateRange => 'ही तारीख किंवा कालावधी चालत नाही. कृपया बदलून पहा.';
 
   @override
-  String get noSunrise =>
-      'या ठिकाणी त्या दिवशी सूर्योदय किंवा सूर्यास्त होत नाही.';
+  String get noSunrise => 'या ठिकाणी त्या दिवशी सूर्योदय किंवा सूर्यास्त होत नाही.';
 
   @override
   String get birthTimeNeeded => 'यासाठी जन्मवेळ लागते.';
@@ -1167,12 +1146,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get deletePerson => 'व्यक्ती हटवा';
 
   @override
-  String get deletePersonAsk =>
-      'ही जतन केलेली व्यक्ती आणि या उपकरणावरील तिचे अहवाल हटवायचे?';
+  String get deletePersonAsk => 'ही जतन केलेली व्यक्ती आणि या उपकरणावरील तिचे अहवाल हटवायचे?';
 
   @override
-  String get busy =>
-      'सर्व्हर सध्या व्यस्त आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.';
+  String get busy => 'सर्व्हर सध्या व्यस्त आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.';
 
   @override
   String get freeTools => 'आणखी मोफत सेवा';
@@ -1398,22 +1375,19 @@ class AppLocalizationsMr extends AppLocalizations {
   String get placeLabel => 'ठिकाण (शहर, तालुका किंवा गाव)';
 
   @override
-  String get ageNeeded =>
-      'हे खरेदी करण्यासाठी तुमचे वय १८ वर्षे किंवा अधिक असल्याची खात्री द्या.';
+  String get ageNeeded => 'हे खरेदी करण्यासाठी तुमचे वय १८ वर्षे किंवा अधिक असल्याची खात्री द्या.';
 
   @override
   String get priceUnavailable => 'हे सध्या विक्रीसाठी उपलब्ध नाही.';
 
   @override
-  String get paymentsUnavailable =>
-      'पेमेंट सध्या उपलब्ध नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.';
+  String get paymentsUnavailable => 'पेमेंट सध्या उपलब्ध नाही. थोड्या वेळाने पुन्हा प्रयत्न करा.';
 
   @override
   String get paymentPathBlocked => 'या डिव्हाइसवर ही खरेदी करता येत नाही.';
 
   @override
-  String get purchaseRefunded =>
-      'ही खरेदी पूर्ण करता आली नाही. तुमचे पैसे परत केले जातील.';
+  String get purchaseRefunded => 'ही खरेदी पूर्ण करता आली नाही. तुमचे पैसे परत केले जातील.';
 
   @override
   String get paymentCancelled => 'पेमेंट पूर्ण केले नाही.';
@@ -1422,15 +1396,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get paymentFailed => 'पेमेंट होऊ शकले नाही. पुन्हा प्रयत्न करा.';
 
   @override
-  String get paymentPending =>
-      'पेमेंट अजून बाकी आहे. पूर्ण झाल्यावर खरेदी आपोआप दिसेल.';
+  String get paymentPending => 'पेमेंट अजून बाकी आहे. पूर्ण झाल्यावर खरेदी आपोआप दिसेल.';
 
   @override
   String get paymentConfirming => 'पेमेंटची खात्री झाल्यावर ते येथे दिसेल.';
 
   @override
-  String get quoteExpired =>
-      'किंमत पुन्हा तपासण्याची गरज आहे. कृपया पुन्हा प्रयत्न करा.';
+  String get quoteExpired => 'किंमत पुन्हा तपासण्याची गरज आहे. कृपया पुन्हा प्रयत्न करा.';
 
   @override
   String get badCoupon => 'हा कूपन कोड लागू होत नाही.';
@@ -1445,12 +1417,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get tryAgain => 'थोड्या वेळाने पुन्हा प्रयत्न करा.';
 
   @override
-  String get idempotencyKeyNeeded =>
-      'विनंती अपूर्ण आहे. कृपया अॅप अद्ययावत करा.';
+  String get idempotencyKeyNeeded => 'विनंती अपूर्ण आहे. कृपया अॅप अद्ययावत करा.';
 
   @override
-  String get idempotencyKeyReused =>
-      'ही विनंती आधीच वेगळ्या तपशिलांसह पाठवली होती.';
+  String get idempotencyKeyReused => 'ही विनंती आधीच वेगळ्या तपशिलांसह पाठवली होती.';
 
   @override
   String get purchaseNotVerified => 'खरेदीची खात्री झाली नाही.';
@@ -1474,8 +1444,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get walletBalanceLow => 'वॉलेटमध्ये या खरेदीसाठी पुरेशी शिल्लक नाही.';
 
   @override
-  String get walletBalance =>
-      'खाते हटवण्यापूर्वी वॉलेटमधील शिल्लक वापरा किंवा परतावा मागा.';
+  String get walletBalance => 'खाते हटवण्यापूर्वी वॉलेटमधील शिल्लक वापरा किंवा परतावा मागा.';
 
   @override
   String get activeSubscription => 'तुमची सदस्यता आधीच सुरू आहे.';
@@ -1508,8 +1477,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get refundTermsDigital => 'अहवाल तयार न झाल्यास पूर्ण परतावा मिळतो.';
 
   @override
-  String get refundTermsSubscription =>
-      'सदस्यता कधीही रद्द करता येते; भरलेल्या कालावधीपर्यंत ती सुरू राहते.';
+  String get refundTermsSubscription => 'सदस्यता कधीही रद्द करता येते; भरलेल्या कालावधीपर्यंत ती सुरू राहते.';
 
   @override
   String get refundTermsWallet => 'वापरलेली नसलेली रक्कम परत मागता येते.';
@@ -1518,8 +1486,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get reportCareer => 'करिअर अहवाल';
 
   @override
-  String get reportCareerAbout =>
-      'काम, पैसा आणि शिकणे यांवर सविस्तर मार्गदर्शन.';
+  String get reportCareerAbout => 'काम, पैसा आणि शिकणे यांवर सविस्तर मार्गदर्शन.';
 
   @override
   String get reportFamily => 'कुटुंब अहवाल';
@@ -1531,15 +1498,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get reportYear => 'पुढील वर्ष अहवाल';
 
   @override
-  String get reportYearAbout =>
-      'सध्याचे ग्रहमान आणि पुढील बारा महिन्यांची योजना.';
+  String get reportYearAbout => 'सध्याचे ग्रहमान आणि पुढील बारा महिन्यांची योजना.';
 
   @override
   String get reportQuestions => 'प्रश्नोत्तर अहवाल';
 
   @override
-  String get reportQuestionsAbout =>
-      'तुमच्या पाच प्रश्नांपर्यंत कुंडलीनुसार उत्तरे.';
+  String get reportQuestionsAbout => 'तुमच्या पाच प्रश्नांपर्यंत कुंडलीनुसार उत्तरे.';
 
   @override
   String get planMonthly => 'मासिक सदस्यता';
@@ -1573,8 +1538,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get chooseProfile => 'कोणाचा अहवाल?';
 
   @override
-  String get noProfileForReport =>
-      'अहवालासाठी आधी जन्म तपशीलांचे प्रोफाइल जतन करा.';
+  String get noProfileForReport => 'अहवालासाठी आधी जन्म तपशीलांचे प्रोफाइल जतन करा.';
 
   @override
   String get questionShort => 'प्रत्येक प्रश्न किमान ३ अक्षरांचा असावा.';
@@ -1608,8 +1572,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get refundTerms => 'परताव्याच्या अटी';
 
   @override
-  String get paymentsNotYet =>
-      'पेमेंट अजून सुरू झालेले नाही. तुमच्याकडून कोणतीही रक्कम घेतलेली नाही.';
+  String get paymentsNotYet => 'पेमेंट अजून सुरू झालेले नाही. तुमच्याकडून कोणतीही रक्कम घेतलेली नाही.';
 
   @override
   String payAmount(String amount) {
@@ -1625,8 +1588,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get ageTitle => 'वयाची खात्री';
 
   @override
-  String get ageAsk =>
-      'खरेदी करण्यासाठी तुमचे वय १८ वर्षे किंवा अधिक असणे आवश्यक आहे.';
+  String get ageAsk => 'खरेदी करण्यासाठी तुमचे वय १८ वर्षे किंवा अधिक असणे आवश्यक आहे.';
 
   @override
   String get ageYes => 'माझे वय १८ किंवा अधिक आहे';
@@ -1743,8 +1705,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get cancelSubscription => 'सदस्यता रद्द करा';
 
   @override
-  String get cancelSubscriptionAsk =>
-      'नूतनीकरण थांबेल. भरलेल्या कालावधीपर्यंत सदस्यता सुरू राहील.';
+  String get cancelSubscriptionAsk => 'नूतनीकरण थांबेल. भरलेल्या कालावधीपर्यंत सदस्यता सुरू राहील.';
 
   @override
   String get sessionNotRequested => 'ही विनंती आता उपलब्ध नाही.';
@@ -1765,8 +1726,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get badSkill => 'विषयाचे नाव ओळखता आले नाही.';
 
   @override
-  String get contentNotAllowed =>
-      'यात संपर्क तपशील, हमी किंवा उपचाराचा दावा असू शकत नाही.';
+  String get contentNotAllowed => 'यात संपर्क तपशील, हमी किंवा उपचाराचा दावा असू शकत नाही.';
 
   @override
   String get wrongStatus => 'सध्याच्या टप्प्यावर हे करता येत नाही.';
@@ -1793,12 +1753,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get astrologerOffline => 'ज्योतिषी सध्या ऑनलाइन नाहीत.';
 
   @override
-  String get deletionCancelledByStaff =>
-      'आमच्या टीमने सुरू केलेली खाते हटवण्याची विनंती रद्द केली आहे.';
+  String get deletionCancelledByStaff => 'आमच्या टीमने सुरू केलेली खाते हटवण्याची विनंती रद्द केली आहे.';
 
   @override
-  String get previewNoticeOutdated =>
-      'संमतीचा मजकूर बदलला आहे. कृपया ॲप अद्ययावत करा.';
+  String get previewNoticeOutdated => 'संमतीचा मजकूर बदलला आहे. कृपया ॲप अद्ययावत करा.';
 
   @override
   String get shareConsentNeeded => 'कुंडली दाखवण्यासाठी तुमची संमती हवी.';
@@ -1852,8 +1810,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get sessionDeclined => 'ज्योतिषांना सध्या वेळ नाही.';
 
   @override
-  String get sessionExpired =>
-      'विनंतीला उत्तर मिळाले नाही. पैसे कापलेले नाहीत.';
+  String get sessionExpired => 'विनंतीला उत्तर मिळाले नाही. पैसे कापलेले नाहीत.';
 
   @override
   String get sessionEnded => 'सल्ला सत्र संपले आहे.';
@@ -1874,12 +1831,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get interviewScheduled => 'तुमच्या मुलाखतीची वेळ ठरली आहे.';
 
   @override
-  String get summaryTemplateGuidance =>
-      'आज आपण हे विषय पाहिले. तुमच्यासाठी पुढील कृती: …';
+  String get summaryTemplateGuidance => 'आज आपण हे विषय पाहिले. तुमच्यासाठी पुढील कृती: …';
 
   @override
-  String get summaryTemplateFollowUp =>
-      'पुढच्या भेटीपर्यंत हे करून पाहा आणि काय बदलले ते नोंदवा: …';
+  String get summaryTemplateFollowUp => 'पुढच्या भेटीपर्यंत हे करून पाहा आणि काय बदलले ते नोंदवा: …';
 
   @override
   String get nothingToSettle => 'द्यायची कोणतीही रक्कम बाकी नाही.';
@@ -2039,8 +1994,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get shareNone => 'शेअर करू नका';
 
   @override
-  String get shareConsent =>
-      'या सत्रासाठी ही जन्म माहिती आणि कुंडली ज्योतिषांना दाखवायला मी संमती देतो/देते.';
+  String get shareConsent => 'या सत्रासाठी ही जन्म माहिती आणि कुंडली ज्योतिषांना दाखवायला मी संमती देतो/देते.';
 
   @override
   String get stopSharing => 'शेअर करणे थांबवा';
@@ -2056,8 +2010,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get previewTitle => 'विनंतीचा आढावा';
 
   @override
-  String get previewNotShared =>
-      'स्वीकारण्यापूर्वी दाखवायला ग्राहकाने संमती दिलेली नाही.';
+  String get previewNotShared => 'स्वीकारण्यापूर्वी दाखवायला ग्राहकाने संमती दिलेली नाही.';
 
   @override
   String get previewSharedNow => 'तुमचा आढावा ज्योतिषांना दिसत आहे.';
@@ -2152,8 +2105,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get endedBy_reservedUsed => 'आगाऊ भरलेली रक्कम संपल्याने सत्र संपले.';
 
   @override
-  String get endedBy_noAnswer =>
-      'ज्योतिषांनी उत्तर दिले नाही. पैसे कापले नाहीत.';
+  String get endedBy_noAnswer => 'ज्योतिषांनी उत्तर दिले नाही. पैसे कापले नाहीत.';
 
   @override
   String get endedBy_cancelled => 'विनंती रद्द झाली.';
@@ -2224,8 +2176,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get disputeStatus_open => 'आक्षेप तपासणीत आहे.';
 
   @override
-  String get disputeStatus_rejected =>
-      'आक्षेपावर निर्णय झाला आहे. परतावा दिलेला नाही.';
+  String get disputeStatus_rejected => 'आक्षेपावर निर्णय झाला आहे. परतावा दिलेला नाही.';
 
   @override
   String disputeStatus_resolved(String amount) {
@@ -2296,8 +2247,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get skillsTest => 'कौशल्य चाचणी';
 
   @override
-  String get testHelp =>
-      'प्रत्येक कुंडलीचे तुमचे विश्लेषण लिहा (किमान २० अक्षरे).';
+  String get testHelp => 'प्रत्येक कुंडलीचे तुमचे विश्लेषण लिहा (किमान २० अक्षरे).';
 
   @override
   String get submitTest => 'चाचणी पाठवा';
@@ -2325,8 +2275,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get appStatus_approved => 'तुम्ही मान्यताप्राप्त ज्योतिषी आहात.';
 
   @override
-  String get appStatus_rejected =>
-      'अर्ज मान्य झाला नाही. पुन्हा अर्ज करू शकता.';
+  String get appStatus_rejected => 'अर्ज मान्य झाला नाही. पुन्हा अर्ज करू शकता.';
 
   @override
   String get appStatus_suspended => 'खाते स्थगित आहे.';
@@ -2340,8 +2289,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get payoutSetup => 'मानधन खाते (KYC)';
 
   @override
-  String get payoutHelp =>
-      'ओळख आणि बँक तपशील पेमेंट गेटवेकडे दिले जातात, आमच्याकडे नाहीत.';
+  String get payoutHelp => 'ओळख आणि बँक तपशील पेमेंट गेटवेकडे दिले जातात, आमच्याकडे नाहीत.';
 
   @override
   String get phoneLabel => 'फोन (१०-१३ अंक)';
@@ -2438,8 +2386,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get noConsults => 'अजून एकही सल्ला सत्र नाही.';
 
   @override
-  String get disputeWindowOpen =>
-      'काही सत्रांची तक्रार नोंदवण्याची मुदत अजून संपलेली नाही.';
+  String get disputeWindowOpen => 'काही सत्रांची तक्रार नोंदवण्याची मुदत अजून संपलेली नाही.';
 
   @override
   String get callsUnavailable => 'कॉल सेवा सध्या उपलब्ध नाही.';
@@ -2472,8 +2419,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get userNotHere => 'ग्राहक अजून आलेले नाहीत.';
 
   @override
-  String get appointmentOpen =>
-      'ठरलेली भेट पूर्ण झाल्यावर किंवा रद्द केल्यावर खाते हटवता येईल.';
+  String get appointmentOpen => 'ठरलेली भेट पूर्ण झाल्यावर किंवा रद्द केल्यावर खाते हटवता येईल.';
 
   @override
   String get appointmentBooked => 'भेटीची वेळ ठरली आहे.';
@@ -2539,15 +2485,13 @@ class AppLocalizationsMr extends AppLocalizations {
   String get callBillingNote => 'दोघे कॉलमध्ये असतील तेव्हाच पैसे कापले जातात.';
 
   @override
-  String get callFailed =>
-      'कॉल जोडता आला नाही. माइक आणि कॅमेऱ्याची परवानगी व इंटरनेट तपासा.';
+  String get callFailed => 'कॉल जोडता आला नाही. माइक आणि कॅमेऱ्याची परवानगी व इंटरनेट तपासा.';
 
   @override
   String get recordingTitle => 'कॉल रेकॉर्डिंग';
 
   @override
-  String get recordingNotice =>
-      'हा कॉल रेकॉर्ड होऊ शकतो. तुम्हाला मान्य आहे का?';
+  String get recordingNotice => 'हा कॉल रेकॉर्ड होऊ शकतो. तुम्हाला मान्य आहे का?';
 
   @override
   String get recordingAgree => 'मान्य आहे';
@@ -2773,8 +2717,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get askTitle => 'माझ्या कुंडलीबद्दल विचारा';
 
   @override
-  String get askAutomated =>
-      'हे स्वयंचलित मार्गदर्शन आहे; हा ज्योतिषाचा सल्ला नाही.';
+  String get askAutomated => 'हे स्वयंचलित मार्गदर्शन आहे; हा ज्योतिषाचा सल्ला नाही.';
 
   @override
   String get askHint => 'तुमचा प्रश्न एक-दोन वाक्यांत लिहा';
@@ -2816,8 +2759,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get con_ai_assistant => 'AI कडून उत्तराची मांडणी';
 
   @override
-  String get con_ai_assistant_help =>
-      'कुंडलीचे निष्कर्ष आणि तुम्ही लिहिलेले शब्द AI सेवेकडे पाठवणे.';
+  String get con_ai_assistant_help => 'कुंडलीचे निष्कर्ष आणि तुम्ही लिहिलेले शब्द AI सेवेकडे पाठवणे.';
 
   @override
   String get con_whatsapp => 'WhatsApp वर सूचना';
@@ -2888,8 +2830,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get web_panchang => 'आजचे पंचांग';
 
   @override
-  String get web_panchangFor =>
-      'पुणे येथील पंचांग, भारतीय प्रमाण वेळ. इतर ठिकाणांसाठी ॲप वापरा.';
+  String get web_panchangFor => 'पुणे येथील पंचांग, भारतीय प्रमाण वेळ. इतर ठिकाणांसाठी ॲप वापरा.';
 
   @override
   String get web_horoscope => 'राशीभविष्य';
@@ -2912,8 +2853,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get web_openApp => 'ॲप उघडा';
 
   @override
-  String get web_noTracking =>
-      'या पानांवर कोणताही मागोवा किंवा कुकी वापरली जात नाही.';
+  String get web_noTracking => 'या पानांवर कोणताही मागोवा किंवा कुकी वापरली जात नाही.';
 
   @override
   String get badReferral => 'हा कोड बरोबर नाही.';
@@ -2940,8 +2880,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get publicListing => 'माझे नाव सार्वजनिक वेबसाइटवर दाखवा';
 
   @override
-  String get publicListingHelp =>
-      'नाव, विषय आणि अनुभव लॉग इन न केलेल्या लोकांनाही दिसतील.';
+  String get publicListingHelp => 'नाव, विषय आणि अनुभव लॉग इन न केलेल्या लोकांनाही दिसतील.';
 
   @override
   String get storeTitle => 'दुकान';
@@ -3061,12 +3000,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get liveSession => 'थेट सत्र';
 
   @override
-  String get refundTermsGoods =>
-      'पाठवण्याआधी रद्द केल्यास पूर्ण परतावा; पोहोचल्यावर ठरलेल्या मुदतीत परत करता येते.';
+  String get refundTermsGoods => 'पाठवण्याआधी रद्द केल्यास पूर्ण परतावा; पोहोचल्यावर ठरलेल्या मुदतीत परत करता येते.';
 
   @override
-  String get refundTermsPuja =>
-      'पूजेच्या ठरलेल्या मुदतीआधी रद्द केल्यास पूर्ण परतावा.';
+  String get refundTermsPuja => 'पूजेच्या ठरलेल्या मुदतीआधी रद्द केल्यास पूर्ण परतावा.';
 
   @override
   String get refundTermsLive =>
@@ -3136,8 +3073,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get orderPending => 'एक ऑर्डर अजून पूर्ण व्हायची आहे.';
 
   @override
-  String get claimNotAllowed =>
-      'मजकुरात उपचार, चमत्कार, हमी किंवा भीती दाखवणारे दावे चालत नाहीत.';
+  String get claimNotAllowed => 'मजकुरात उपचार, चमत्कार, हमी किंवा भीती दाखवणारे दावे चालत नाहीत.';
 
   @override
   String get badHost => 'मंजूर ज्योतिषी निवडा.';
@@ -3149,22 +3085,19 @@ class AppLocalizationsMr extends AppLocalizations {
   String get cancelOrderInStore => 'ही खरेदी अ‍ॅप स्टोअरमधूनच रद्द करा.';
 
   @override
-  String get tooManyOrders =>
-      'तुमच्या पेमेंट न झालेल्या ऑर्डर जास्त आहेत. आधी त्या पूर्ण करा किंवा रद्द करा.';
+  String get tooManyOrders => 'तुमच्या पेमेंट न झालेल्या ऑर्डर जास्त आहेत. आधी त्या पूर्ण करा किंवा रद्द करा.';
 
   @override
   String get storeShippingFee => 'वाहतूक शुल्क';
 
   @override
-  String get couponNotHere =>
-      'इथे अ‍ॅप स्टोअरमार्फत पैसे भरले जातात; कूपन वापरता येत नाही.';
+  String get couponNotHere => 'इथे अ‍ॅप स्टोअरमार्फत पैसे भरले जातात; कूपन वापरता येत नाही.';
 
   @override
   String get serverTitle => 'सर्व्हर पत्ता';
 
   @override
-  String get serverHint =>
-      'https:// ने सुरू होणारा पत्ता लिहा. पत्ता बदलल्यास पुन्हा साइन इन करावे लागेल.';
+  String get serverHint => 'https:// ने सुरू होणारा पत्ता लिहा. पत्ता बदलल्यास पुन्हा साइन इन करावे लागेल.';
 
   @override
   String get serverSave => 'तपासा आणि जतन करा';
@@ -3173,8 +3106,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get serverNotSet => 'सर्व्हर पत्ता दिलेला नाही.';
 
   @override
-  String get serverUnreachable =>
-      'सर्व्हरशी संपर्क होत नाही. इंटरनेट आणि पत्ता तपासा.';
+  String get serverUnreachable => 'सर्व्हरशी संपर्क होत नाही. इंटरनेट आणि पत्ता तपासा.';
 
   @override
   String get serverBadAddress => 'हा https पत्ता नाही.';
@@ -3184,15 +3116,13 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get bankHelp =>
-      'तुमचे मानधन थेट बँक किंवा UPI ने पाठवले जाते. खाते क्रमांक व IFSC, किंवा UPI आयडी द्या. आधार देऊ नका.';
+      'तुमचे मानधन थेट बँक किंवा UPI ने पाठवले जाते. खाते क्रमांक व IFSC, किंवा UPI आयडी द्या (दोन्ही नाही). नाव बँकेत आहे तसे इंग्रजी अक्षरांत लिहा. आधार देऊ नका.';
 
   @override
-  String get bankChangeNote =>
-      'तपशील बदलल्यास तपासणी होईपर्यंत नवीन सल्लामसलत आणि देयके थांबतात.';
+  String get bankChangeNote => 'तपशील बदलल्यास तपासणी होईपर्यंत नवीन सल्लामसलत आणि देयके थांबतात.';
 
   @override
-  String get bankSavedAlready =>
-      'बँक तपशील नोंदवले आहेत. बदलण्यासाठी पुन्हा सर्व भरा.';
+  String get bankSavedAlready => 'बँक तपशील नोंदवले आहेत. बदलण्यासाठी पुन्हा सर्व भरा.';
 
   @override
   String get accountHolder => 'खातेदाराचे नाव';
@@ -3230,6 +3160,5 @@ class AppLocalizationsMr extends AppLocalizations {
   String get bankPayoutsOff => 'बँक हस्तांतरणाने देयके सध्या बंद आहेत.';
 
   @override
-  String get bankDetailsSet =>
-      'तुमचे मानधन बँक हस्तांतरणाने दिले जाते; गेटवे खाते लागू नाही.';
+  String get bankDetailsSet => 'तुमचे मानधन बँक हस्तांतरणाने दिले जाते; गेटवे खाते लागू नाही.';
 }

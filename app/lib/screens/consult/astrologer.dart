@@ -425,7 +425,10 @@ class _BankFormState extends ConsumerState<BankForm> {
   Future<void> _save() async {
     final holder = _holder.text.trim(), account = _account.text.trim(), upi = _upi.text.trim();
     final ifsc = _ifsc.text.trim().toUpperCase(), pan = _pan.text.trim().toUpperCase();
-    if (holder.length < 2 || ((account.isEmpty || ifsc.isEmpty) && upi.isEmpty)) {
+    final byUpi = upi.isNotEmpty && account.isEmpty && ifsc.isEmpty;
+    final byAccount = upi.isEmpty && account.isNotEmpty && ifsc.isNotEmpty;
+    final ascii = RegExp(r'^[ -~]*[A-Za-z][ -~]*$');
+    if (holder.length < 2 || !ascii.hasMatch(holder) || !(byUpi || byAccount)) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l.checkFields)));
       return;
     }

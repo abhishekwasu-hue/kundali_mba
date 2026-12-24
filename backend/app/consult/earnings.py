@@ -27,7 +27,7 @@ from backend.app.money import ledger
 from backend.app.money.gateway import NotConfigured, Rejected, get_gateway
 from backend.app.money.models import CreditLot, LedgerEntry, PaymentEvent, ReconciliationAlert
 from backend.app.notify import notify
-from backend.app.security import encrypt, new_id
+from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store.payouts import normalised
 
 log = logging.getLogger(__name__)
@@ -206,12 +206,27 @@ def _tds(db: Session, astrologer: Astrologer, method: str, total: int, cfg: dict
     return max(0, (before + total) * rate // 10000 - withheld)
 
 
+def _was_paid_by_bank(db: Session, astrologer: Astrologer) -> bool:
+    """True also once account deletion has cleared the bank details."""
+    query = select(Payout.id).where(Payout.astrologer_id == astrologer.id, Payout.method == "bank")
+    return not astrologer.linked_account_id and db.scalar(query.limit(1)) is not None
+
+
+def deleted(db: Session, payout_or_astrologer) -> bool:
+    """The account is gone; its money rows stay under a random key."""
+    return db.get(User, payout_or_astrologer.user_id) is None
+
+
+def net_paise(payout: Payout) -> int:
+    return payout.amount_paise - payout.tds_paise - payout.tcs_paise
+
+
 def _make_payout(db: Session, astrologer: Astrologer, rows: list[Earning], status: str, at: datetime,
                  final: bool = False) -> Payout:  # fmt: skip
     cfg = consult(db)["payout"]
     total = sum(outstanding(e) for e in rows)
     held = status == "held"  # nothing is sent, so nothing is withheld yet
-    method = "bank" if astrologer.bank_enc else "route"
+    method = "bank" if astrologer.bank_enc or _was_paid_by_bank(db, astrologer) else "route"
     tcs = 0 if held else total * cfg["tcs_bps"] // 10000
     tds = 0 if held else min(_tds(db, astrologer, method, total, cfg, at), total - tcs)
     payout = Payout(id=new_id(), user_id=astrologer.user_id, astrologer_id=astrologer.id, amount_paise=total,
@@ -265,6 +280,8 @@ def settle_final(db: Session, astrologer: Astrologer, action: str, at: datetime)
     rows = _owed(db, astrologer.id)
     if sum(outstanding(e) for e in rows) <= 0:
         raise HTTPException(409, "nothingToSettle")
+    if action == "pay" and deleted(db, astrologer):
+        raise HTTPException(409, "accountDeleted")
     if action == "pay" and astrologer.kyc_status != "verified":
         raise HTTPException(409, "payoutNotReady")
     if action == "pay" and astrologer.bank_enc and not get_settings().bank_payouts_enabled:
@@ -368,6 +385,11 @@ def release_payout(db: Session, payout_id: str) -> Payout:
     astrologer = db.get(Astrologer, payout.astrologer_id, populate_existing=True)
     if astrologer.kyc_status != "verified" or (astrologer.status != "approved" and not payout.final):
         raise HTTPException(409, "payoutNotReady")
+    if payout.status == "pending" and not net_paise(payout):  # all of it is tax: nothing to send
+        _set_status(db, payout, "processing")
+        _book_tax_only(db, payout)
+        db.commit()
+        return payout
     if get_settings().payment_gateway == "razorpay" and not get_settings().razorpay_payouts_live:
         raise HTTPException(503, "paymentsUnavailable")  # not verified against the gateway's test mode yet
     try:
@@ -414,6 +436,11 @@ def release_payout(db: Session, payout_id: str) -> Payout:
     return _sent(db, payout_id, reference, status)
 
 
+def _book_tax_only(db: Session, payout: Payout) -> None:
+    payout.ledger_txn_id = _post(db, _lines(payout, 1), "payout", payout.id)
+    _set_status(db, payout, "paid")
+
+
 def reverse_payout(db: Session, payout_id: str, return_reference: str = "") -> Payout:
     """Take a sent or held payout back, and commit. A pending one is only cancelled. A paid bank transfer is only
     booked back, once it has returned, under the bank's reference of the return."""
@@ -425,9 +452,9 @@ def reverse_payout(db: Session, payout_id: str, return_reference: str = "") -> P
     if payout.status == "paid":
         if payout.method == "bank":
             payout.return_reference = normalised(return_reference)
-            if len(payout.return_reference) < 4:
+            if net_paise(payout) and len(payout.return_reference) < 4:
                 raise HTTPException(422, "returnReferenceNeeded")
-        else:
+        elif net_paise(payout):
             try:
                 get_gateway().reverse_transfer(payout.provider_ref, payout.id)
             except Exception as error:
@@ -440,6 +467,8 @@ def reverse_payout(db: Session, payout_id: str, return_reference: str = "") -> P
               "payout_reversal", payout.id)  # fmt: skip
     _give_back(db, payout)
     _set_status(db, payout, "reversed")
+    if payout.method == "bank" and deleted(db, payout):
+        db.add(ReconciliationAlert(code="payoutOwedToDeletedAccount", ref=payout.id))
     db.commit()
     return payout
 
@@ -447,18 +476,37 @@ def reverse_payout(db: Session, payout_id: str, return_reference: str = "") -> P
 # -- bank transfers made by hand ------------------------------------------------------------------------------
 
 
+def bank_changed(db: Session, payout: Payout, lock: bool = False) -> bool:
+    """Whether a refund, made or under way, touched what an unsent payout covers since it was created (as
+    `store.payouts.changed`). With `lock`, the earnings are locked, so that none can be made meanwhile."""
+    query = select(PayoutItem.amount_paise, PayoutItem.earning_id).where(PayoutItem.payout_id == payout.id)
+    found = False
+    for amount, earning_id in db.execute(query.order_by(PayoutItem.earning_id)).all():
+        earning = db.get(Earning, earning_id, with_for_update=lock, populate_existing=True)
+        disputed = select(Dispute.id).where(Dispute.session_id == earning.session_id, Dispute.status == "open")
+        found |= outstanding(earning) < 0 or (amount > 0 and db.scalar(disputed.limit(1)) is not None)
+    return found
+
+
 def export_bank(db: Session, staff_id: str) -> list[Payout]:
     """Every pending bank payout that may be paid now moves to `processing`, from where it can be neither cancelled
-    nor exported again. One whose bank details await verification, or the exporter's own, stays pending."""
+    nor exported again, and keeps the account it was exported for. One that is all tax is booked at once. One whose
+    bank details await verification, that a refund or dispute touched, or the exporter's own, stays pending."""
     if not get_settings().bank_payouts_enabled:
         raise HTTPException(409, "bankPayoutsOff")
     query = select(Payout).where(Payout.method == "bank", Payout.status == "pending", Payout.user_id != staff_id)
     moved = []
     for payout in db.scalars(query.order_by(Payout.id).with_for_update().execution_options(populate_existing=True)):
         astrologer = db.get(Astrologer, payout.astrologer_id, with_for_update=True, populate_existing=True)
-        if astrologer.kyc_status == "verified" and (astrologer.status == "approved" or payout.final):
-            _set_status(db, payout, "processing")
-            moved.append(payout)
+        if astrologer.kyc_status != "verified" or (astrologer.status != "approved" and not payout.final):
+            continue
+        if bank_changed(db, payout, lock=True):
+            continue
+        payout.export_enc = astrologer.bank_enc
+        _set_status(db, payout, "processing")
+        if not net_paise(payout):
+            _book_tax_only(db, payout)
+        moved.append(payout)
     return moved
 
 
@@ -469,22 +517,70 @@ def _bank_payout(db: Session, payout_id: str) -> Payout:
     return payout
 
 
-def mark_bank_paid(db: Session, payout_id: str, reference: str) -> Payout:
-    """The bank has made an exported transfer: book it under its UTR. Repeating changes nothing. The caller commits."""
-    payout, reference = _bank_payout(db, payout_id), normalised(reference)
+def _utr(reference: str) -> str:
+    reference = normalised(reference)
     if len(reference) < 4:
         raise HTTPException(422, "badReference")
-    if payout.status == "paid" and payout.provider_ref == reference:
-        return payout
-    if payout.status != "processing":
-        raise HTTPException(409, "payoutNotExported")
+    return reference
+
+
+def _set_utr(db: Session, payout: Payout, reference: str) -> None:
     payout.provider_ref = reference
     try:
-        _set_status(db, payout, "paid")
+        db.flush()
     except IntegrityError as error:
         raise HTTPException(409, "duplicateReference") from error
+
+
+def _take_back(db: Session, payout: Payout) -> None:
+    """A payout marked as refused had been paid after all: its earnings are covered again. A payout made since then
+    for the same earnings is cancelled if it was not sent; otherwise finance is told."""
+    db.get(Astrologer, payout.astrologer_id, with_for_update=True)  # no payout run meanwhile
+    earning_ids = select(PayoutItem.earning_id).where(PayoutItem.payout_id == payout.id)
+    query = select(Payout).where(
+        Payout.id != payout.id, Payout.status.in_(("pending", "processing", "paid")),
+        Payout.id.in_(select(PayoutItem.payout_id).where(PayoutItem.earning_id.in_(earning_ids))))  # fmt: skip
+    for later in db.scalars(query.order_by(Payout.id).with_for_update().execution_options(populate_existing=True)):
+        if later.status == "pending":
+            _give_back(db, later)
+            _set_status(db, later, "reversed")
+        else:
+            db.add(ReconciliationAlert(code="payoutPaidTwice", ref=later.id))
+    _take_again(db, payout)
+
+
+def mark_bank_paid(db: Session, payout_id: str, reference: str) -> Payout:
+    """The bank has made an exported transfer: book it under its UTR, also one marked as refused by mistake.
+    Repeating changes nothing. The caller commits."""
+    payout, reference = _bank_payout(db, payout_id), _utr(reference)
+    if payout.status == "paid" and payout.provider_ref == reference:
+        return payout
+    if payout.status not in ("processing", "failed"):
+        raise HTTPException(409, "payoutNotExported")
+    _set_utr(db, payout, reference)
+    if payout.status == "failed":
+        _take_back(db, payout)
     payout.ledger_txn_id = _post(db, _lines(payout, 1), "payout", payout.id)
-    notify(db, payout.user_id, "consultations", "payoutPaid", {"payout_id": payout.id})
+    _set_status(db, payout, "paid")
+    if not deleted(db, payout):
+        notify(db, payout.user_id, "consultations", "payoutPaid", {"payout_id": payout.id})
+    return payout
+
+
+def correct_bank_reference(db: Session, payout_id: str, reference: str) -> Payout:
+    """A paid bank payout was booked wrongly: give it the right UTR, or, with none, take it back to `processing`
+    because this was not the transfer that was made. The caller commits."""
+    payout = _bank_payout(db, payout_id)
+    if payout.status != "paid" or not payout.provider_ref:
+        raise HTTPException(409, "payoutNotPaid")
+    if reference:
+        _set_utr(db, payout, _utr(reference))
+        return payout
+    if deleted(db, payout):
+        raise HTTPException(409, "accountDeleted")
+    payout.provider_ref = None
+    _post(db, _lines(payout, -1), "payout_reversal", payout.id)
+    _set_status(db, payout, "processing")
     return payout
 
 
@@ -497,7 +593,14 @@ def mark_bank_failed(db: Session, payout_id: str) -> Payout:
         raise HTTPException(409, "payoutNotExported")
     _give_back(db, payout)
     _set_status(db, payout, "failed")
+    if deleted(db, payout):
+        db.add(ReconciliationAlert(code="payoutOwedToDeletedAccount", ref=payout.id))
     return payout
+
+
+def bank_file_rows(db: Session, payouts: list[Payout]) -> list[tuple[Payout, dict]]:
+    """What goes into the bank file: exported transfers not yet settled, with the account they were exported for."""
+    return [(p, decrypt(p.export_enc)) for p in payouts if p.status == "processing" and net_paise(p)]
 
 
 def scheduled(db: Session, at: datetime) -> None:

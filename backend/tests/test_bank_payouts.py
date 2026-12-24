@@ -1,10 +1,11 @@
 # ruff: noqa: F811 - fixtures imported from the money tests are parameter names here
 """Astrologer payouts by bank transfer made by hand. Concurrency tests need PostgreSQL."""
 
-import csv
 import io
 import threading
-from datetime import datetime
+import zipfile
+from datetime import datetime, timedelta
+from xml.etree import ElementTree
 
 import pytest
 from sqlalchemy import select
@@ -12,13 +13,14 @@ from sqlalchemy import select
 from backend.app import config, db, privacy
 from backend.app.consult import earnings
 from backend.app.consult import models as c
-from backend.app.consult.admin import csv_cell
+from backend.app.db import Notification
 from backend.app.money import gateway, reconcile
 from backend.app.money import models as m
 from backend.app.security import decrypt
 from backend.tests.test_consult import (  # noqa: F401 - fixtures
     API,
     clock,
+    dispute,
     make_payouts,
     ok,
     onboard,
@@ -27,6 +29,7 @@ from backend.tests.test_consult import (  # noqa: F401 - fixtures
     payout_action,
     quiet_ticker,
     refused,
+    resolve,
     settings,
     together,
 )
@@ -77,10 +80,54 @@ def bank_ready(client, staff, astro, astro_id, **over):
     ok(client.put(f"{API}/astrologer/status", json={"online": True}, headers=astro))
 
 
-def export(client, staff, headers=None) -> list[dict]:
-    reply = client.post(f"{ADMIN}/payouts/bank-export", headers={**staff, **(headers or key())})
-    assert reply.status_code == 200 and reply.headers["content-type"].startswith("text/csv"), reply.text
-    return list(csv.DictReader(io.StringIO(reply.text)))
+def sheet(content: bytes) -> list[dict]:
+    """The rows of the bank file. Every cell but the amount must be a text cell."""
+    ns = {"x": "http://schemas.openxmlformats.org/spreadsheetml/2006/main"}
+    with zipfile.ZipFile(io.BytesIO(content)) as archive:
+        for name in archive.namelist():
+            ElementTree.fromstring(archive.read(name))  # every part is well-formed
+        root = ElementTree.fromstring(archive.read("xl/worksheets/sheet1.xml"))
+    rows = []
+    for row in root.iterfind("x:sheetData/x:row", ns):
+        values = []
+        for number, cell in enumerate(row.iterfind("x:c", ns)):
+            assert cell.find("x:f", ns) is None
+            if cell.get("t") == "inlineStr":
+                values.append(cell.findtext("x:is/x:t", namespaces=ns) or "")
+            else:
+                assert number == 5
+                values.append(cell.findtext("x:v", namespaces=ns))
+        rows.append(values)
+    return [dict(zip(rows[0], values, strict=True)) for values in rows[1:]]
+
+
+def export(client, staff, headers=None, path="bank-export") -> list[dict]:
+    reply = client.post(f"{ADMIN}/payouts/{path}", headers={**staff, **(headers or key())})
+    if reply.status_code == 409 and reply.json()["detail"] == "nothingToExport":
+        return []
+    assert reply.status_code == 200, reply.text
+    assert reply.headers["content-disposition"].endswith("bank-payouts.xlsx")
+    return sheet(reply.content)
+
+
+def again(client, staff) -> list[dict]:
+    return export(client, staff, path="bank-export/again")
+
+
+def correct(client, staff, payout_id, reference="", expect=200, headers=None):
+    reply = client.post(f"{ADMIN}/payouts/{payout_id}/correct", json={"reference": reference, "reason": "wrong row"},
+                        headers={**staff, **(headers or key())})  # fmt: skip
+    return ok(reply, expect)
+
+
+def listed(client, staff, payout_id) -> dict:
+    items = ok(client.get(f"{ADMIN}/payouts", headers=staff))["items"]
+    return next(p for p in items if p["id"] == payout_id)
+
+
+def alerted() -> list[tuple[str, str]]:
+    with db.session() as s:
+        return [(a.code, a.ref) for a in s.scalars(select(m.ReconciliationAlert))]
 
 
 def mark(client, staff, payout_id, reference="UTR 0001-23", expect=200):
@@ -210,9 +257,15 @@ def test_nobody_verifies_or_pays_themselves(banked):
         s.commit()
     refused(verify(client, admin, astro_id), 403, "notYourself")
     assert export(client, admin) == [] and payout(payout_id).status == "pending"
-    for path, body in (("paid", {"reference": "UTR99999"}), ("failed", {"reason": "nothing"}), ("reverse", None)):
+    for path, body in (("paid", {"reference": "UTR99999"}), ("failed", {"reason": "nothing"}), ("reverse", None),
+                       ("correct", {"reason": "nothing"})):  # fmt: skip
         reply = client.post(f"{ADMIN}/payouts/{payout_id}/{path}", json=body, headers={**admin, **key()})
         refused(reply, 403, "notYourself")
+    with db.session() as s:
+        row = s.get(c.Payout, payout_id)
+        row.status, row.export_enc = "processing", s.get(c.Astrologer, astro_id).bank_enc
+        s.commit()
+    assert again(client, admin) == []
 
 
 # -- the transfer ---------------------------------------------------------------------------------------------
@@ -220,7 +273,7 @@ def test_nobody_verifies_or_pays_themselves(banked):
 
 def test_export_pay_and_return(banked, monkeypatch):
     client, user, astro, astro_id, clock, admin = banked
-    bank_ready(client, admin, astro, astro_id, account_name="=HYPERLINK(1)", upi="-meera@okbank")
+    bank_ready(client, admin, astro, astro_id, account_name="=HYPERLINK(1)", account_number="000123456789012345")
     payout_id = due(banked)
     assert (payout(payout_id).method, payout(payout_id).tds_paise) == ("bank", 21)
 
@@ -239,8 +292,8 @@ def test_export_pay_and_return(banked, monkeypatch):
     fail(client, admin, payout_id, 409)
     once = key()
     (row,) = export(client, admin, once)
-    assert row == {"payout_id": payout_id, "account_name": "'=HYPERLINK(1)", "account_number": "123456789012",
-                   "ifsc": "SBIN0001234", "upi": "'-meera@okbank", "amount_rupees": "20.79"}  # fmt: skip
+    assert row == {"payout_id": payout_id, "account_name": "=HYPERLINK(1)", "account_number": "000123456789012345",
+                   "ifsc": "SBIN0001234", "upi": "", "amount_rupees": "20.79"}  # fmt: skip
     assert export(client, admin, once) == [row] and export(client, admin) == []
     refused(client.post(f"{ADMIN}/payouts/{payout_id}/reverse", headers={**admin, **key()}), 409, "payoutNotPending")
     assert booked("bank") == 0
@@ -285,7 +338,7 @@ def test_a_refused_transfer_is_owed_again_and_a_stuck_one_is_reported(banked):
     assert not stuck(db.now()) and stuck(db.now() + timedelta(days=2))
     assert fail(client, admin, first)["status"] == "failed"
     assert fail(client, admin, first)["status"] == "failed"
-    mark(client, admin, first, expect=409)
+    correct(client, admin, first, expect=409)
     assert owed(astro_id) == 2100
     books_agree()
     (second,) = make_payouts(client, admin)
@@ -296,13 +349,213 @@ def test_changed_details_hold_back_the_export(banked):
     client, user, astro, astro_id, clock, admin = banked
     payout_id = due(banked)
     put_bank(client, astro, account_number="555555555")
-    assert export(client, admin) == []
+    assert export(client, admin) == [] and listed(client, admin, payout_id)["account"] == "XXXX5555 SBIN0001234"
     ok(verify(client, admin, astro_id))
     once = key()
     assert export(client, admin, once)[0]["account_number"] == "555555555"
     put_bank(client, astro, account_number="666666666")
-    assert export(client, admin, once) == []  # unverified numbers are never listed
-    assert mark(client, admin, payout_id)["status"] == "paid"  # the transfer had been made
+    ok(verify(client, admin, astro_id))
+    # the same request, or the file again, gives the account it was exported for, not today's
+    assert export(client, admin, once)[0]["account_number"] == "555555555"
+    assert again(client, admin)[0]["account_number"] == "555555555"
+    view = listed(client, admin, payout_id)
+    assert (view["account"], view["name"]) == ("XXXX5555 SBIN0001234", "आचार्य जोशी")
+    with db.session() as s:
+        assert "555555555" not in s.get(c.Payout, payout_id).export_enc
+    assert mark(client, admin, payout_id)["status"] == "paid"
+    assert again(client, admin) == []
+
+
+def test_a_lost_file_is_downloaded_again(banked):
+    client, user, astro, astro_id, clock, admin = banked
+    refused(client.post(f"{ADMIN}/payouts/bank-export", headers={**admin, **key()}), 409, "nothingToExport")
+    refused(client.post(f"{ADMIN}/payouts/bank-export/again", headers=admin), 409, "nothingToExport")
+    payout_id = due(banked)
+    once = key()
+    (first,) = export(client, admin)
+    assert again(client, admin) == [first] and again(client, admin) == [first]
+    refused(client.post(f"{ADMIN}/payouts/bank-export", headers={**admin, **once}), 409, "nothingToExport")
+    assert "payout_bank_export_again" in _audit() and payout(payout_id).status == "processing"
+
+
+def test_a_payout_marked_refused_by_mistake_is_booked_as_paid(banked):
+    client, user, astro, astro_id, clock, admin = banked
+    first = due(banked)
+    export(client, admin)
+    fail(client, admin, first)
+    (second,) = make_payouts(client, admin)  # made again, not yet sent
+    sent = mark(client, admin, first, "LATE0001")
+    assert (sent["status"], owed(astro_id)) == ("paid", 0)
+    assert payout(second).status == "reversed" and export(client, admin) == [] and alerted() == []
+    books_agree()
+
+
+def test_paid_twice_is_reported(banked):
+    client, user, astro, astro_id, clock, admin = banked
+    first = due(banked)
+    export(client, admin)
+    fail(client, admin, first)
+    (second,) = make_payouts(client, admin)
+    export(client, admin)
+    mark(client, admin, first, "LATE0001")
+    assert ("payoutPaidTwice", second) in alerted() and owed(astro_id) == -2100
+    mark(client, admin, second, "LATE0002")
+    books_agree()
+    with db.session() as s:
+        assert list(earnings.problems(s, db.now())) == []
+
+
+def test_a_utr_is_never_used_again(banked):
+    client, user, astro, astro_id, clock, admin = banked
+    first = due(banked)
+    export(client, admin)
+    mark(client, admin, first, "SAME0001")
+    came_back(client, admin, first, "RET00001")
+    (second,) = make_payouts(client, admin)
+    export(client, admin)
+    mark(client, admin, second, "same-0001", 409)
+    assert payout(second).status == "processing" and booked("bank") == 0
+    books_agree()
+
+
+def test_a_wrong_utr_or_row_is_corrected(banked, monkeypatch):
+    client, user, astro, astro_id, clock, admin = banked
+    first = due(banked)
+    second = _another(banked, monkeypatch)
+    export(client, admin)
+    correct(client, admin, first, "REAL0001", 409)  # not recorded as paid
+    mark(client, admin, first, "0000")
+    mark(client, admin, second, "OTHER001")
+    before = len(_audit())
+    correct(client, admin, first, "other-001", 409)
+    correct(client, admin, first, "- 1 -", 422)
+    assert len(_audit()) == before  # a refused action leaves no line saying it was done
+    assert correct(client, admin, first, "REAL 0001")["utr"] == "REAL0001"
+    assert booked("bank") == 2 * 2079
+    once = key()
+    assert correct(client, admin, first, headers=once)["status"] == "processing"
+    assert correct(client, admin, first, headers=once)["status"] == "processing"  # a repeat of the request
+    assert (payout(first).provider_ref, booked("bank"), owed(astro_id)) == (None, 2079, 0)
+    assert [r["payout_id"] for r in again(client, admin)] == [first]
+    books_agree()
+    assert mark(client, admin, first, "REAL0001")["status"] == "paid"
+    books_agree()
+    with db.session() as s:
+        rows = list(s.scalars(select(m.AuditLog).where(m.AuditLog.action == "payout_bank_correct")))
+    assert len(rows) == 2 and '"utr": "0000"' in rows[0].before and '"utr": "REAL0001"' in rows[0].after
+
+
+def test_a_later_dispute_holds_back_the_export(banked):
+    client, user, astro, astro_id, clock, admin = banked
+    one = paid_session(client, user, astro, astro_id, clock)
+    clock.pass_(4 * 86400)
+    (payout_id,) = make_payouts(client, admin)
+    ok(client.put(f"{ADMIN}/consult/settings", json={"key": "dispute_window_days", "value": 7}, headers=admin))
+    assert listed(client, admin, payout_id)["changed"] is False
+    made = dispute(client, user, one)
+    assert export(client, admin) == [] and listed(client, admin, payout_id)["changed"] is True
+    resolve(client, admin, made["id"], 1000)
+    assert export(client, admin) == [] and payout(payout_id).status == "pending"
+    came_back(client, admin, payout_id)
+    (fresh,) = make_payouts(client, admin)
+    assert payout(fresh).amount_paise < 2100 and [r["payout_id"] for r in export(client, admin)] == [fresh]
+
+
+def test_a_payout_that_is_all_tax_is_not_sent(banked, monkeypatch):
+    client, user, astro, astro_id, clock, admin = banked
+    settings(client, admin, tds_bps=10_000)
+    first = due(banked)
+    refused(client.post(f"{ADMIN}/payouts/bank-export", headers={**admin, **key()}), 409, "onlyTaxBooked")
+    assert (payout(first).status, payout(first).provider_ref) == ("paid", None)
+    assert (booked("bank"), booked("tax_withheld"), booked("astro_payable")) == (0, 2100, 0)
+    correct(client, admin, first, "UTR00001", 409)
+    books_agree()
+    assert came_back(client, admin, first)["status"] == "reversed"  # no transfer, so no bank reference
+    assert (booked("tax_withheld"), owed(astro_id)) == (0, 2100)
+    (second,) = make_payouts(client, admin)
+    settings(client, admin, tds_bps=0)
+    other = _another(banked, monkeypatch)
+    assert [r["payout_id"] for r in export(client, admin)] == [other] and payout(second).status == "paid"
+    books_agree()
+
+
+def test_a_route_payout_that_is_all_tax_does_not_reach_the_gateway(pair, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    settings(client, admin, tds_bps=10_000)
+    paid_session(client, user, astro, astro_id, clock)
+    clock.pass_(4 * 86400)
+    (payout_id,) = make_payouts(client, admin)
+
+    def never(*a):
+        raise AssertionError("nothing to send")
+
+    for name in ("transfer", "reverse_transfer"):
+        monkeypatch.setattr(gateway.Razorpay, name, never)
+    assert payout_action(client, admin, payout_id, "release")["status"] == "paid"
+    assert booked("tax_withheld") == 2100
+    books_agree()
+    assert payout_action(client, admin, payout_id, "reverse")["status"] == "reversed"
+    books_agree()
+
+
+def test_nothing_goes_to_a_deleted_account(banked):
+    client, user, astro, astro_id, clock, admin = banked
+    first = due(banked)
+    person = uid(client, astro)
+    export(client, admin)
+    mark(client, admin, first)
+    with db.session() as s:
+        privacy.delete_account(s, s.get(db.User, person))
+        row = s.get(c.Astrologer, astro_id)
+        assert (row.kyc_status, row.bank_enc) == ("none", None)
+        assert s.get(c.Payout, first).export_enc is None
+    correct(client, admin, first, expect=409)
+    assert correct(client, admin, first, "FIXED001")["account"] == ""
+    assert came_back(client, admin, first, "RET00001")["status"] == "reversed"
+    assert ("payoutOwedToDeletedAccount", first) in alerted() and owed(astro_id) == 2100
+    assert make_payouts(client, admin) == []
+    url = f"{ADMIN}/astrologers/{astro_id}/settlement"
+    refused(client.post(url, json={"action": "pay", "reason": "leaving"}, headers={**admin, **key()}),
+            409, "accountDeleted")  # fmt: skip
+    held = ok(client.post(url, json={"action": "hold", "reason": "gone"}, headers={**admin, **key()}), 201)
+    assert (held["method"], held["status"]) == ("bank", "held")
+    books_agree()
+
+
+@pytest.mark.parametrize("outcome", ["paid", "failed"])
+def test_settling_a_transfer_of_a_deleted_account(banked, outcome):
+    """Deletion waits for a transfer under way; should an account be gone all the same, nobody is notified."""
+    client, user, astro, astro_id, clock, admin = banked
+    first = due(banked)
+    export(client, admin)
+    with db.session() as s:
+        s.get(c.Payout, first).user_id = "gone"
+        s.commit()
+        told = len(list(s.scalars(select(Notification))))
+    if outcome == "paid":
+        mark(client, admin, first)
+    else:
+        fail(client, admin, first)
+        assert ("payoutOwedToDeletedAccount", first) in alerted()
+    with db.session() as s:
+        assert len(list(s.scalars(select(Notification)))) == told
+
+
+def test_the_list_is_filtered_and_paged(banked):
+    client, user, astro, astro_id, clock, admin = banked
+    first = due(banked)
+    with db.session() as s:
+        for i in range(100):
+            s.add(c.Payout(id=f"x{i:031d}", user_id="u", astrologer_id="z", amount_paise=1, tds_paise=0, tcs_paise=0,
+                           method="bank", status="reversed", created_at=db.now() + timedelta(days=30)))  # fmt: skip
+        s.commit()
+
+    def get(query):
+        return ok(client.get(f"{ADMIN}/payouts{query}", headers=admin))
+
+    assert get("")["total"] == 101 and first not in [p["id"] for p in get("")["items"]]
+    assert [p["id"] for p in get("?offset=100")["items"]] == [first]
+    assert [p["id"] for p in get("?status=pending")["items"]] == [first]
 
 
 def test_a_suspended_astrologer_is_paid_only_by_settlement(banked):
@@ -326,6 +579,7 @@ def test_a_route_payout_is_not_marked_by_hand(pair):
     (payout_id,) = make_payouts(client, admin)
     assert payout(payout_id).method == "route" and export(client, admin) == []
     mark(client, admin, payout_id, expect=409)
+    correct(client, admin, payout_id, expect=409)
     fail(client, admin, payout_id, 409)
     assert payout_action(client, admin, payout_id, "release")["status"] == "paid"
 
@@ -413,10 +667,21 @@ def test_deletion_clears_bank_details_and_keeps_the_pan_only_for_tax_withheld(ba
     assert payout(payout_id).provider_ref == "UTR000123"
 
 
-def test_formula_cells():
-    for risky in ("=1", "+1", "-1", "@x", "  =1", "\tx", "\rx", "\nx"):
-        assert csv_cell(risky) == "'" + risky
-    assert csv_cell("Meera = Joshi") == "Meera = Joshi" and csv_cell("") == ""
+def test_bank_details_are_plain_ascii_and_one_way_to_pay(pair):
+    client, user, astro, astro_id, clock, admin = pair
+    upi = {"account_number": "", "ifsc": "", "upi": "meera@okbank"}
+    for bad in ({"account_number": "१२३४५६७८९"}, {"account_name": "Meera\u202eihsoJ"}, {"account_name": "＝1+1"},
+                {"account_name": "Meera\u2028x"}, {"account_name": "१२"}, upi | {"upi": "a\u0430@okbank"},
+                {"upi": "meera@okbank"}, {"ifsc": ""}, {"account_number": ""}, upi | {"ifsc": "SBIN0001234"},
+                upi | {"upi": ""}):  # fmt: skip
+        put_bank(client, astro, 422, **bad)
+    put_bank(client, astro, **upi)
+    bank_ready(client, admin, astro, astro_id, **upi)
+    settings(client, admin)
+    payout_id = due(pair)
+    assert listed(client, admin, payout_id)["account"] == "me***@okbank"
+    (row,) = export(client, admin)
+    assert (row["upi"], row["account_number"], row["ifsc"]) == ("meera@okbank", "", "")
 
 
 # -- at the same time (PostgreSQL) ----------------------------------------------------------------------------

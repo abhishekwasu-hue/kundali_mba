@@ -274,9 +274,8 @@ class Earning(Base):
 
 class Payout(Base):
     __tablename__ = "payouts"
-    __table_args__ = (Index("ux_payouts_paid_utr", "provider_ref", unique=True,
-                            sqlite_where=text("method = 'bank' AND status = 'paid'"),
-                            postgresql_where=text("method = 'bank' AND status = 'paid'")),)  # fmt: skip
+    __table_args__ = (Index("ux_payouts_bank_utr", "provider_ref", unique=True, sqlite_where=text("method = 'bank'"),
+                            postgresql_where=text("method = 'bank'")),)  # fmt: skip
     id: Mapped[str] = _id()
     user_id: Mapped[str] = _user()
     astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
@@ -287,6 +286,8 @@ class Payout(Base):
     method: Mapped[str] = mapped_column(String(5), default="route", server_default="route")  # route|bank
     provider_ref: Mapped[str | None] = mapped_column(String(128))  # the gateway's transfer id, or the bank's UTR
     return_reference: Mapped[str] = mapped_column(String(64), default="", server_default="")  # of a returned transfer
+    # the account a bank payout was exported for: the file can be downloaded again exactly as it was
+    export_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
     ledger_txn_id: Mapped[str] = mapped_column(String(32), default="")
     final: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # finance closing an account
     created_at: Mapped[datetime] = _when()

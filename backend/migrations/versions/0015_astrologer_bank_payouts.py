@@ -18,14 +18,16 @@ def upgrade():
     op.add_column("astrologers", sa.Column("pan_enc", sa.Text))
     op.add_column("payouts", sa.Column("method", sa.String(5), nullable=False, server_default="route"))
     op.add_column("payouts", sa.Column("return_reference", sa.String(64), nullable=False, server_default=""))
-    paid = sa.text("method = 'bank' AND status = 'paid'")
-    op.create_index("ux_payouts_paid_utr", "payouts", ["provider_ref"], unique=True, sqlite_where=paid,
-                    postgresql_where=paid)  # fmt: skip
+    op.add_column("payouts", sa.Column("export_enc", sa.Text))
+    bank = sa.text("method = 'bank'")
+    op.create_index("ux_payouts_bank_utr", "payouts", ["provider_ref"], unique=True, sqlite_where=bank,
+                    postgresql_where=bank)  # fmt: skip
 
 
 def downgrade():
-    op.drop_index("ux_payouts_paid_utr", "payouts")
+    op.drop_index("ux_payouts_bank_utr", "payouts")
     with op.batch_alter_table("payouts") as batch:
+        batch.drop_column("export_enc")
         batch.drop_column("return_reference")
         batch.drop_column("method")
     with op.batch_alter_table("astrologers") as batch:

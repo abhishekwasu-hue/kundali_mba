@@ -1,7 +1,5 @@
 """Staff: astrologer review, moderation queue, disputes, payouts, commission and settings."""
 
-import csv
-import io
 import json
 from datetime import datetime
 from typing import Annotated, Literal
@@ -11,7 +9,7 @@ from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError,
 from sqlalchemy import func, select
 
 from backend.app.config import get_settings
-from backend.app.consult import appointments, billing, chat, earnings
+from backend.app.consult import appointments, billing, chat, earnings, xlsx
 from backend.app.consult.common import iso
 from backend.app.consult.config import PREFIX, consult
 from backend.app.consult.models import (
@@ -88,6 +86,11 @@ class PaidIn(BaseModel):
 
 
 class FailedIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=300)
+
+
+class CorrectIn(BaseModel):
+    reference: str = Field("", max_length=64)  # empty: this payout was not the one paid
     reason: str = Field(min_length=3, max_length=300)
 
 
@@ -300,7 +303,7 @@ def settlement(astrologer_id: str, db: DB, staff: Payer, body: SettlementIn, key
 
     payout_id = core.idempotent(db, staff.id, "settlement", key, {"id": astrologer_id, **body.model_dump()},
                                 work)["payout_id"]  # fmt: skip
-    return _payout_view(db.get(Payout, payout_id, populate_existing=True))
+    return _payout_view(db, db.get(Payout, payout_id, populate_existing=True))
 
 
 @router.put("/astrologers/{astrologer_id}/commission")
@@ -430,21 +433,35 @@ def resolve(dispute_id: str, db: DB, staff: Support, body: ResolveIn, key: Key =
     return core.idempotent(db, staff.id, "dispute", key, {"id": dispute_id, **body.model_dump()}, work)
 
 
-def _payout_view(p: Payout) -> dict:
-    return {"id": p.id, "astrologer_id": p.astrologer_id, "amount_paise": p.amount_paise, "tds_paise": p.tds_paise,
-            "tcs_paise": p.tcs_paise, "net_paise": p.amount_paise - p.tds_paise - p.tcs_paise, "status": p.status,
-            "method": p.method, "utr": (p.provider_ref or "") if p.method == "bank" else "",
-            "return_reference": p.return_reference, "at": iso(p.created_at)}  # fmt: skip
+def masked(bank: dict) -> str:
+    """Enough to tell accounts apart; never the whole number."""
+    if bank["account_number"]:
+        return f"XXXX{bank['account_number'][-4:]} {bank['ifsc']}"
+    name, _, handle = bank["upi"].partition("@")
+    return f"{name[:2]}***@{handle}"
+
+
+def _payout_view(db, p: Payout) -> dict:
+    a = db.get(Astrologer, p.astrologer_id)
+    details = p.export_enc or (a and a.bank_enc) if p.method == "bank" else None
+    return {"id": p.id, "astrologer_id": p.astrologer_id, "name": a.display_name if a else "",
+            "account": masked(decrypt(details)) if details else "", "amount_paise": p.amount_paise,
+            "tds_paise": p.tds_paise, "tcs_paise": p.tcs_paise, "net_paise": earnings.net_paise(p),
+            "status": p.status, "changed": p.status == "pending" and earnings.bank_changed(db, p), "method": p.method,
+            "utr": (p.provider_ref or "") if p.method == "bank" else "", "return_reference": p.return_reference,
+            "at": iso(p.created_at)}  # fmt: skip
 
 
 @router.get("/payouts")
-def payouts(db: DB, staff: Payer, status: str | None = Query(None, max_length=10)):
-    query = select(Payout).order_by(Payout.created_at.desc()).limit(100)
+def payouts(db: DB, staff: Payer, status: str | None = Query(None, max_length=10), offset: int = Query(0, ge=0)):
+    query = select(Payout)
     if status:
         query = query.where(Payout.status == status)
+    total = db.scalar(select(func.count()).select_from(query.subquery()))
     money_billing.audit(db, staff.id, "payouts_read", status or "")
     db.commit()
-    return {"items": [_payout_view(p) for p in db.scalars(query)]}
+    rows = db.scalars(query.order_by(Payout.created_at.desc(), Payout.id).offset(offset).limit(100))
+    return {"items": [_payout_view(db, p) for p in rows], "total": total}
 
 
 @router.post("/payouts/run", status_code=201)
@@ -458,18 +475,42 @@ def run_payouts(db: DB, staff: Payer, key: Key = None):
     return core.idempotent(db, staff.id, "payout_run", key, {}, work)
 
 
+def _own_payout(db, staff: User, payout_id: str) -> Payout:
+    row = db.get(Payout, payout_id, populate_existing=True)
+    if row is None:
+        raise HTTPException(404, "not found")
+    if row.user_id == staff.id:
+        raise HTTPException(403, "notYourself")
+    return row
+
+
 def _payout_action(db, staff: User, key, action: str, payout_id: str, run, request: dict | None = None) -> dict:
+    """For actions that commit by themselves (they talk to the gateway): audited once something was done."""
+    row = _own_payout(db, staff, payout_id)
+    core.idempotent(db, staff.id, action, key, {"id": payout_id, **(request or {})}, dict)
+    before = row.status
+    payout = run(db, payout_id)
+    if payout.status != before or payout.status == "processing":
+        money_billing.audit(db, staff.id, action, payout_id, before, {"status": payout.status, **(request or {})},
+                            amount=payout.amount_paise)  # fmt: skip
+        db.commit()
+    return _payout_view(db, payout)
+
+
+def _bank_action(db, staff: User, key, action: str, payout_id: str, request: dict, run) -> dict:
+    """The change and its audit line are one transaction: a refused action leaves neither."""
+
     def work() -> dict:
-        row = db.get(Payout, payout_id)
-        if row is None:
-            raise HTTPException(404, "not found")
-        if row.user_id == staff.id:
-            raise HTTPException(403, "notYourself")
-        money_billing.audit(db, staff.id, action, payout_id, after=request or "", amount=row.amount_paise)
+        row = _own_payout(db, staff, payout_id)
+        before = {"status": row.status, "utr": row.provider_ref or ""}
+        payout = run(db, payout_id)
+        after = {"status": payout.status, "utr": payout.provider_ref or ""}
+        if after != before:
+            money_billing.audit(db, staff.id, action, payout_id, before, after | request, amount=payout.amount_paise)
         return {}
 
-    core.idempotent(db, staff.id, action, key, {"id": payout_id, **(request or {})}, work)
-    return _payout_view(run(db, payout_id))
+    core.idempotent(db, staff.id, action, key, {"id": payout_id, **request}, work)
+    return _payout_view(db, db.get(Payout, payout_id, populate_existing=True))
 
 
 @router.post("/payouts/{payout_id}/release")
@@ -488,63 +529,67 @@ def reverse(payout_id: str, db: DB, staff: Payer, body: ReturnIn | None = None, 
 # -- bank transfers made by hand ------------------------------------------------------------------------------
 
 
-def _committed(db, payout: Payout) -> Payout:
-    db.commit()
-    return payout
-
-
 @router.post("/payouts/{payout_id}/paid")
 def paid(payout_id: str, db: DB, staff: Payer, body: PaidIn, key: Key = None):
-    return _payout_action(db, staff, key, "payout_bank_paid", payout_id,
-                          lambda db, ident: _committed(db, earnings.mark_bank_paid(db, ident, body.reference)),
-                          body.model_dump())  # fmt: skip
+    return _bank_action(db, staff, key, "payout_bank_paid", payout_id, body.model_dump(),
+                        lambda db, ident: earnings.mark_bank_paid(db, ident, body.reference))  # fmt: skip
 
 
 @router.post("/payouts/{payout_id}/failed")
 def failed(payout_id: str, db: DB, staff: Payer, body: FailedIn, key: Key = None):
-    return _payout_action(db, staff, key, "payout_bank_failed", payout_id,
-                          lambda db, ident: _committed(db, earnings.mark_bank_failed(db, ident)),
-                          body.model_dump())  # fmt: skip
+    return _bank_action(db, staff, key, "payout_bank_failed", payout_id, body.model_dump(),
+                        lambda db, ident: earnings.mark_bank_failed(db, ident))  # fmt: skip
 
 
-def csv_cell(value: str) -> str:
-    """A spreadsheet must not read a person's text as a formula."""
-    risky = value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n"))
-    return "'" + value if risky else value
+@router.post("/payouts/{payout_id}/correct")
+def correct(payout_id: str, db: DB, staff: Payer, body: CorrectIn, key: Key = None):
+    """A wrong UTR (give the right one), or the wrong row marked as paid (leave it empty)."""
+    return _bank_action(db, staff, key, "payout_bank_correct", payout_id, body.model_dump(),
+                        lambda db, ident: earnings.correct_bank_reference(db, ident, body.reference))  # fmt: skip
 
 
-def _bank_csv(db, staff: User, payout_ids: list[str]) -> str:
-    out = io.StringIO()
-    sheet = csv.writer(out)
-    sheet.writerow(["payout_id", "account_name", "account_number", "ifsc", "upi", "amount_rupees"])
-    for payout_id in payout_ids:
-        p = db.get(Payout, payout_id, populate_existing=True)
-        a = db.get(Astrologer, p.astrologer_id, populate_existing=True)
-        if p.status != "processing" or a.kyc_status != "verified":  # a repeat of the request, long after
-            continue
-        bank = decrypt(a.bank_enc)
-        money_billing.audit(db, staff.id, "astrologer_bank_read", a.id)
-        net = p.amount_paise - p.tds_paise - p.tcs_paise
-        sheet.writerow([p.id, *(csv_cell(bank[k]) for k in ("account_name", "account_number", "ifsc", "upi")),
-                        f"{net // 100}.{net % 100:02d}"])  # fmt: skip
+def _bank_file(db, staff: User, rows: list[Payout]) -> Response:
+    """An XLSX with every cell but the amount typed as text: account numbers keep their zeros and all their digits,
+    and nothing a person typed can run as a formula. Never an empty file."""
+    found = earnings.bank_file_rows(db, rows)
+    if not found:
+        booked = any(p.status == "paid" and not earnings.net_paise(p) for p in rows)
+        raise HTTPException(409, "onlyTaxBooked" if booked else "nothingToExport")
+    sheet = [["payout_id", "account_name", "account_number", "ifsc", "upi", "amount_rupees"]]
+    for p, bank in found:
+        money_billing.audit(db, staff.id, "astrologer_bank_read", p.astrologer_id)
+        net = earnings.net_paise(p)
+        sheet.append([p.id, bank["account_name"], bank["account_number"], bank["ifsc"], bank["upi"],
+                      xlsx.Amount(f"{net // 100}.{net % 100:02d}")])  # fmt: skip
     db.commit()
-    return out.getvalue()
+    return Response(xlsx.book(sheet), media_type=xlsx.MEDIA_TYPE,
+                    headers={"Content-Disposition": "attachment; filename=bank-payouts.xlsx"})  # fmt: skip
 
 
 @router.post("/payouts/bank-export")
 def bank_export(db: DB, staff: Payer, key: Key = None):
-    """The transfers to make, as CSV; the payouts move to `processing`. The same request key gives the same list."""
+    """The transfers to make; the payouts move to `processing`. The same request key gives the same list."""
 
     def work() -> dict:
         made = earnings.export_bank(db, staff.id)
+        if not made:
+            raise HTTPException(409, "nothingToExport")
         ids = [p.id for p in made]
         money_billing.audit(db, staff.id, "payout_bank_export", "", after=ids,
                             amount=sum(p.amount_paise for p in made))  # fmt: skip
         return {"payout_ids": ids}
 
     ids = core.idempotent(db, staff.id, "payout_bank_export", key, {}, work)["payout_ids"]
-    return Response(_bank_csv(db, staff, ids), media_type="text/csv",
-                    headers={"Content-Disposition": "attachment; filename=bank-payouts.csv"})  # fmt: skip
+    return _bank_file(db, staff, [db.get(Payout, i, populate_existing=True) for i in ids])
+
+
+@router.post("/payouts/bank-export/again")
+def bank_export_again(db: DB, staff: Payer):
+    """The file again, for every exported transfer not yet marked paid or refused (a lost download)."""
+    query = select(Payout).where(Payout.method == "bank", Payout.status == "processing", Payout.user_id != staff.id)
+    rows = list(db.scalars(query.order_by(Payout.id)))
+    money_billing.audit(db, staff.id, "payout_bank_export_again", "", after=[p.id for p in rows])
+    return _bank_file(db, staff, rows)
 
 
 def _details_version(a: Astrologer) -> str:
