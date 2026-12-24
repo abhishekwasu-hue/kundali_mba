@@ -27,8 +27,10 @@ from backend.app.consult.models import (
 )
 from backend.app.db import now
 from backend.app.deps import DB, Me, write_limit
+from backend.app.money import billing as money_billing
 from backend.app.money.gateway import NotConfigured, get_gateway
 from backend.app.security import decrypt, encrypt, new_id
+from backend.app.store.partners import BankIn
 
 log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1/astrologer", tags=["E"])
@@ -105,6 +107,13 @@ class PayoutAccountIn(BaseModel):
     phone: str = Field(pattern=r"^\+?\d{10,13}$")
 
 
+class AstrologerBankIn(BankIn):
+    """No Aadhaar. A PAN left empty keeps the one on record."""
+
+    account_name: str = Field(min_length=2, max_length=120, pattern=r"^[^\x00-\x1f\x7f]+$")
+    pan: str = Field("", pattern=r"^([A-Z]{5}[0-9]{4}[A-Z])?$")
+
+
 def tags(values: list[str]) -> str:
     cleaned = sorted({v.strip().lower() for v in values})
     if any(not re.fullmatch(r"[a-z][a-z_-]{1,23}", v) for v in cleaned):
@@ -136,7 +145,8 @@ def status_view(db, a: Astrologer) -> dict:
     return {
         "id": a.id, "status": a.status, "display_name": a.display_name, "test_done": "answers" in decrypt(app.data_enc),
         "test_passed": app.test_passed, "interview_at": iso(app.interview_at), "kyc_status": a.kyc_status,
-        "public_listing": a.public_listing,
+        "public_listing": a.public_listing, "has_bank": bool(a.bank_enc), "has_pan": bool(a.pan_enc),
+        "bank_payouts": get_settings().bank_payouts_enabled,
         "agreement_version": app.agreement_version or None, "agreement_needed": consult(db)["agreement_version"],
         "online": a.online, "rates": rates_of(db, a.id), "bio": decrypt(a.bio_enc) if a.bio_enc else {},
         "languages": untag(a.languages), "skills": untag(a.skills), "photo_url": a.photo_url,
@@ -283,6 +293,8 @@ def availability(db: DB, me: Me, body: AvailabilityIn):
 def payout_account(db: DB, me: Me, body: PayoutAccountIn):
     """Create the gateway's linked account once; identity and bank details are given to the gateway, not to us."""
     a = my_astrologer(db, adult(me), lock=True)
+    if a.bank_enc:  # the gateway's KYC says nothing about the bank details staff have to verify
+        raise HTTPException(409, "bankDetailsSet")
     try:
         gateway = get_gateway()
     except NotConfigured as error:
@@ -302,6 +314,28 @@ def payout_account(db: DB, me: Me, body: PayoutAccountIn):
     return {"kyc_status": a.kyc_status}
 
 
+@router.put("/bank", dependencies=[write_limit])
+def put_bank(db: DB, me: Me, body: AstrologerBankIn):
+    """Where payouts by bank transfer go. New or changed details wait for staff to verify them; until then nothing
+    is paid and no new consultation starts."""
+    if not get_settings().bank_payouts_enabled:
+        raise HTTPException(409, "bankPayoutsOff")
+    a = my_astrologer(db, adult(me), lock=True)
+    if a.status == "rejected":
+        raise HTTPException(409, "wrongStatus")
+    bank = body.model_dump(exclude={"pan"})
+    changed = not a.bank_enc or decrypt(a.bank_enc) != bank
+    if changed:
+        a.bank_enc = encrypt(bank)
+    if body.pan and (not a.pan_enc or decrypt(a.pan_enc) != body.pan):
+        a.pan_enc, changed = encrypt(body.pan), True
+    if changed:
+        a.kyc_status, a.online = "pending", False
+        money_billing.audit(db, me.id, "astrologer_bank", a.id)  # never the numbers
+    db.commit()
+    return {"kyc_status": a.kyc_status, "has_bank": True, "has_pan": bool(a.pan_enc)}
+
+
 @router.get("/sessions")
 def incoming(db: DB, me: Me):
     """Requests and running sessions waiting for this astrologer."""
@@ -309,6 +343,13 @@ def incoming(db: DB, me: Me):
     query = select(ConsultSession).where(ConsultSession.astrologer_id == a.id, ConsultSession.state.in_(OPEN_STATES))
     return {"items": [{"id": s.id, "state": s.state, "type": s.type, "rate_paise": s.rate_paise,
                        "created_at": iso(s.created_at)} for s in db.scalars(query)]}  # fmt: skip
+
+
+def _payout_view(p: Payout) -> dict:
+    return {"id": p.id, "at": iso(p.created_at), "amount_paise": p.amount_paise, "tds_paise": p.tds_paise,
+            "tcs_paise": p.tcs_paise, "net_paise": p.amount_paise - p.tds_paise - p.tcs_paise, "status": p.status,
+            "method": p.method, "utr": (p.provider_ref or "") if p.method == "bank" else "",
+            "return_reference": p.return_reference}  # fmt: skip
 
 
 def _earning_view(e: Earning) -> dict:
@@ -328,14 +369,13 @@ def earnings_list(db: DB, me: Me, cursor: Id | None = None, limit: int = Query(3
     return {
         "outstanding_paise": sum(outstanding(e) for e in rows), "items": [_earning_view(e) for e in page],
         "next_cursor": page[-1].id if page and start + limit < len(rows) else None,
-        "payouts": [{"id": p.id, "at": iso(p.created_at), "amount_paise": p.amount_paise, "tds_paise": p.tds_paise,
-                     "tcs_paise": p.tcs_paise, "status": p.status} for p in payouts],
+        "payouts": [_payout_view(p) for p in payouts],
     }  # fmt: skip
 
 
 @router.get("/statements")
 def statement(db: DB, me: Me, month: str = Query(pattern=r"^20\d\d-(0[1-9]|1[0-2])$")):
-    """One calendar month (IST), by the day each session ended."""
+    """One calendar month (IST): earnings by the day each session ended, payouts by the day they were created."""
     a = my_astrologer(db, me)
     year, number = int(month[:4]), int(month[5:])
     ist = timedelta(minutes=330)
@@ -347,7 +387,11 @@ def statement(db: DB, me: Me, month: str = Query(pattern=r"^20\d\d-(0[1-9]|1[0-2
     rows = db.scalars(query).all()
     totals = {name: sum(getattr(e, name) for e in rows)
               for name in ("gross_paise", "commission_paise", "net_paise", "reversed_paise")}  # fmt: skip
-    return {"month": month, "totals": totals, "items": [_earning_view(e) for e in rows]}
+    sent = db.scalars(select(Payout).where(
+        Payout.astrologer_id == a.id, Payout.created_at >= start,
+        Payout.created_at < end).order_by(Payout.created_at))  # fmt: skip
+    return {"month": month, "totals": totals, "items": [_earning_view(e) for e in rows],
+            "payouts": [_payout_view(p) for p in sent]}  # fmt: skip
 
 
 TEMPLATES = ("summaryTemplateGuidance", "summaryTemplateFollowUp")

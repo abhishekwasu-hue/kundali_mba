@@ -40,7 +40,7 @@ astrologer):
 Billing unit (started minute or second) is a setting, stored on the session.
 
 Also: `PUT /astrologer/rates` (within admin limits), `PUT /astrologer/status`, `PUT /astrologer/profile`,
-`POST /astrologer/payout-account` (gateway KYC), `POST /reviews/{id}/reply`, `PUT /sessions/{id}/notes` (private).
+`POST /astrologer/payout-account` (gateway KYC) or `PUT /astrologer/bank` (bank transfer), `POST /reviews/{id}/reply`, `PUT /sessions/{id}/notes` (private).
 Going online and payouts need status `approved` and completed KYC. Sharing a profile is a `session_consents` row per
 session.
 
@@ -82,6 +82,27 @@ Code: `backend/app/consult/`, `backend/realtime/`; settings `config/consult.yaml
   documentation.
 - Onboarding, profile, earnings, history, end, dispute and report routes ignore the `consult_chat` flag.
 - Not built: images in chat, photo upload (a `https` link is stored), free first consultation and offer badges.
+
+## Payouts by bank transfer (no Razorpay Route)
+
+Off unless `BANK_PAYOUTS_ENABLED=true`; `RAZORPAY_PAYOUTS_LIVE` plays no part. Migration 0015. The company is the
+seller and the astrologer its service provider (B153).
+
+- `PUT /astrologer/bank`: account with IFSC, or UPI id, and PAN (optional; empty keeps the one on record). No
+  Aadhaar. Stored encrypted. New or changed details set `kyc_status` to `pending`: the astrologer goes offline, takes
+  no new consultation and nothing is exported until verified.
+- Finance (`money.payout`, audited): `GET /admin/bank-accounts[/{id}]`, `POST /admin/bank-accounts/{id}/verify` with
+  the `version` that was looked at (`bankChanged` otherwise). Only the astrologer can change the details, and nobody
+  verifies, exports or books their own.
+- A payout run gives such astrologers payouts with `method=bank`. `POST /admin/payouts/bank-export` (CSV, formula
+  safe) moves the verified ones to `processing`: they can then be neither cancelled nor exported again. The same
+  `Idempotency-Key` returns the same list.
+- `POST /admin/payouts/{id}/paid {reference}` books the UTR (compared without spaces, punctuation or case; unique),
+  `astro_payable -> bank + tax_withheld`. `/failed {reason}`: refused by the bank, earnings owed again.
+  `/reverse {return_reference}`: a paid transfer that came back, earnings owed again. `release`, automatic release,
+  reversal and gateway webhooks never touch a bank payout.
+- TDS: `payout.tds_bps`, `tds_threshold_paise`, `tds_no_pan_bps` (all 0; B154). The statement lists payouts with TDS
+  and UTR. Account deletion: B155.
 
 ## As built (M5, calls and appointments)
 

@@ -1,12 +1,16 @@
 """Staff: astrologer review, moderation queue, disputes, payouts, commission and settings."""
 
+import csv
+import io
+import json
 from datetime import datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, HTTPException, Query
+from fastapi import APIRouter, HTTPException, Query, Response
 from pydantic import BaseModel, ConfigDict, Field, TypeAdapter, ValidationError, model_validator
 from sqlalchemy import func, select
 
+from backend.app.config import get_settings
 from backend.app.consult import appointments, billing, chat, earnings
 from backend.app.consult.common import iso
 from backend.app.consult.config import PREFIX, consult
@@ -29,7 +33,7 @@ from backend.app.money import billing as money_billing
 from backend.app.money import core
 from backend.app.money.routes import Key
 from backend.app.notify import notify
-from backend.app.security import decrypt, encrypt, new_id
+from backend.app.security import decrypt, encrypt, keyed_hash, new_id
 
 router = APIRouter(prefix="/api/v1/admin", tags=["E admin"])
 Manager = Annotated[User, require("moderator", "astrologers.manage")]
@@ -71,6 +75,22 @@ class ResolveIn(BaseModel):
     note: str = Field(min_length=3, max_length=300)
 
 
+class VerifyIn(BaseModel):
+    version: str = Field(max_length=32)
+
+
+class ReturnIn(BaseModel):
+    return_reference: str = Field("", max_length=64)  # needed when a bank transfer that was paid has returned
+
+
+class PaidIn(BaseModel):
+    reference: str = Field(min_length=4, max_length=64)  # the bank's UTR
+
+
+class FailedIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=300)
+
+
 def whole(low: int, high: int):
     return TypeAdapter(Annotated[int, Field(ge=low, le=high)])
 
@@ -82,10 +102,12 @@ class Payouts(BaseModel):
     auto_release: bool
     tds_bps: int = Field(ge=0, le=10_000)
     tcs_bps: int = Field(ge=0, le=10_000)
+    tds_threshold_paise: int = Field(0, ge=0, le=1_000_000_000)  # yearly; 0 = off
+    tds_no_pan_bps: int = Field(0, ge=0, le=10_000)  # 0 = off
 
     @model_validator(mode="after")
     def withheld_within_the_payout(self):
-        if self.tds_bps + self.tcs_bps > 10_000:
+        if max(self.tds_bps, self.tds_no_pan_bps) + self.tcs_bps > 10_000:
             raise ValueError("more than the payout would be withheld")
         return self
 
@@ -410,7 +432,9 @@ def resolve(dispute_id: str, db: DB, staff: Support, body: ResolveIn, key: Key =
 
 def _payout_view(p: Payout) -> dict:
     return {"id": p.id, "astrologer_id": p.astrologer_id, "amount_paise": p.amount_paise, "tds_paise": p.tds_paise,
-            "tcs_paise": p.tcs_paise, "status": p.status, "at": iso(p.created_at)}  # fmt: skip
+            "tcs_paise": p.tcs_paise, "net_paise": p.amount_paise - p.tds_paise - p.tcs_paise, "status": p.status,
+            "method": p.method, "utr": (p.provider_ref or "") if p.method == "bank" else "",
+            "return_reference": p.return_reference, "at": iso(p.created_at)}  # fmt: skip
 
 
 @router.get("/payouts")
@@ -434,17 +458,17 @@ def run_payouts(db: DB, staff: Payer, key: Key = None):
     return core.idempotent(db, staff.id, "payout_run", key, {}, work)
 
 
-def _payout_action(db, staff: User, key, action: str, payout_id: str, run) -> dict:
+def _payout_action(db, staff: User, key, action: str, payout_id: str, run, request: dict | None = None) -> dict:
     def work() -> dict:
         row = db.get(Payout, payout_id)
         if row is None:
             raise HTTPException(404, "not found")
         if row.user_id == staff.id:
             raise HTTPException(403, "notYourself")
-        money_billing.audit(db, staff.id, action, payout_id, amount=row.amount_paise)
+        money_billing.audit(db, staff.id, action, payout_id, after=request or "", amount=row.amount_paise)
         return {}
 
-    core.idempotent(db, staff.id, action, key, {"id": payout_id}, work)
+    core.idempotent(db, staff.id, action, key, {"id": payout_id, **(request or {})}, work)
     return _payout_view(run(db, payout_id))
 
 
@@ -454,8 +478,115 @@ def release(payout_id: str, db: DB, staff: Payer, key: Key = None):
 
 
 @router.post("/payouts/{payout_id}/reverse")
-def reverse(payout_id: str, db: DB, staff: Payer, key: Key = None):
-    return _payout_action(db, staff, key, "payout_reverse", payout_id, earnings.reverse_payout)
+def reverse(payout_id: str, db: DB, staff: Payer, body: ReturnIn | None = None, key: Key = None):
+    back = body.return_reference if body else ""
+    return _payout_action(db, staff, key, "payout_reverse", payout_id,
+                          lambda db, ident: earnings.reverse_payout(db, ident, back),
+                          {"return_reference": back} if back else None)  # fmt: skip
+
+
+# -- bank transfers made by hand ------------------------------------------------------------------------------
+
+
+def _committed(db, payout: Payout) -> Payout:
+    db.commit()
+    return payout
+
+
+@router.post("/payouts/{payout_id}/paid")
+def paid(payout_id: str, db: DB, staff: Payer, body: PaidIn, key: Key = None):
+    return _payout_action(db, staff, key, "payout_bank_paid", payout_id,
+                          lambda db, ident: _committed(db, earnings.mark_bank_paid(db, ident, body.reference)),
+                          body.model_dump())  # fmt: skip
+
+
+@router.post("/payouts/{payout_id}/failed")
+def failed(payout_id: str, db: DB, staff: Payer, body: FailedIn, key: Key = None):
+    return _payout_action(db, staff, key, "payout_bank_failed", payout_id,
+                          lambda db, ident: _committed(db, earnings.mark_bank_failed(db, ident)),
+                          body.model_dump())  # fmt: skip
+
+
+def csv_cell(value: str) -> str:
+    """A spreadsheet must not read a person's text as a formula."""
+    risky = value.lstrip().startswith(("=", "+", "-", "@")) or value.startswith(("\t", "\r", "\n"))
+    return "'" + value if risky else value
+
+
+def _bank_csv(db, staff: User, payout_ids: list[str]) -> str:
+    out = io.StringIO()
+    sheet = csv.writer(out)
+    sheet.writerow(["payout_id", "account_name", "account_number", "ifsc", "upi", "amount_rupees"])
+    for payout_id in payout_ids:
+        p = db.get(Payout, payout_id, populate_existing=True)
+        a = db.get(Astrologer, p.astrologer_id, populate_existing=True)
+        if p.status != "processing" or a.kyc_status != "verified":  # a repeat of the request, long after
+            continue
+        bank = decrypt(a.bank_enc)
+        money_billing.audit(db, staff.id, "astrologer_bank_read", a.id)
+        net = p.amount_paise - p.tds_paise - p.tcs_paise
+        sheet.writerow([p.id, *(csv_cell(bank[k]) for k in ("account_name", "account_number", "ifsc", "upi")),
+                        f"{net // 100}.{net % 100:02d}"])  # fmt: skip
+    db.commit()
+    return out.getvalue()
+
+
+@router.post("/payouts/bank-export")
+def bank_export(db: DB, staff: Payer, key: Key = None):
+    """The transfers to make, as CSV; the payouts move to `processing`. The same request key gives the same list."""
+
+    def work() -> dict:
+        made = earnings.export_bank(db, staff.id)
+        ids = [p.id for p in made]
+        money_billing.audit(db, staff.id, "payout_bank_export", "", after=ids,
+                            amount=sum(p.amount_paise for p in made))  # fmt: skip
+        return {"payout_ids": ids}
+
+    ids = core.idempotent(db, staff.id, "payout_bank_export", key, {}, work)["payout_ids"]
+    return Response(_bank_csv(db, staff, ids), media_type="text/csv",
+                    headers={"Content-Disposition": "attachment; filename=bank-payouts.csv"})  # fmt: skip
+
+
+def _details_version(a: Astrologer) -> str:
+    """Changes with every change of the bank details or PAN."""
+    return keyed_hash("bank:" + json.dumps([a.bank_enc, a.pan_enc]))[:32]
+
+
+@router.get("/bank-accounts")
+def bank_accounts(db: DB, staff: Payer):
+    query = select(Astrologer).where(Astrologer.bank_enc.is_not(None)).order_by(Astrologer.kyc_status, Astrologer.id)
+    money_billing.audit(db, staff.id, "bank_accounts_read", "")
+    db.commit()
+    return {"enabled": get_settings().bank_payouts_enabled,
+            "items": [{"astrologer_id": a.id, "name": a.display_name, "kyc_status": a.kyc_status}
+                      for a in db.scalars(query)]}  # fmt: skip
+
+
+@router.get("/bank-accounts/{astrologer_id}")
+def bank_account(astrologer_id: str, db: DB, staff: Payer):
+    a = _astrologer(db, astrologer_id)
+    if not a.bank_enc:
+        raise HTTPException(404, "not found")
+    money_billing.audit(db, staff.id, "astrologer_bank_read", a.id)
+    db.commit()
+    return {**decrypt(a.bank_enc), "pan": decrypt(a.pan_enc) if a.pan_enc else "", "kyc_status": a.kyc_status,
+            "version": _details_version(a)}  # fmt: skip
+
+
+@router.post("/bank-accounts/{astrologer_id}/verify")
+def verify_bank(astrologer_id: str, db: DB, staff: Payer, body: VerifyIn):
+    """`version` names the details that were looked at: a change since then is not verified by this."""
+    a = _astrologer(db, astrologer_id)
+    _not_party(staff, a.user_id)
+    if not a.bank_enc:
+        raise HTTPException(404, "not found")
+    if body.version != _details_version(a):
+        raise HTTPException(409, "bankChanged")
+    if a.kyc_status != "verified":
+        a.kyc_status = "verified"
+        money_billing.audit(db, staff.id, "astrologer_bank_verify", a.id, after=body.version)
+        db.commit()
+    return {"kyc_status": a.kyc_status}
 
 
 @router.put("/consult/settings")

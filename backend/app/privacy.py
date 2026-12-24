@@ -82,7 +82,7 @@ ANONYMISE: dict[type, dict] = {
     Subscription: {}, Entitlement: {},
     # consultations: earnings and sessions are kept without their words; transcripts until their retention date
     Astrologer: {"status": "suspended", "online": False, "bio_enc": None, "display_name": "", "photo_url": "",
-                 "linked_account_id": None, "public_listing": False},
+                 "linked_account_id": None, "public_listing": False, "bank_enc": None},  # pan_enc: consult/privacy.py
     ConsultSession: {"questions_enc": None}, Message: {}, SessionSummary: {}, Review: {"text_enc": None},
     ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {}, Appointment: {"profile_id": None},
     Ticket: {}, TicketMessage: {}, Grievance: {},

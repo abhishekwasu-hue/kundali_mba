@@ -164,10 +164,33 @@ const PAGES = {
     ];
   }],
   payouts: ['money.payout', async () => {
-    const {items} = await get('/admin/payouts');
+    const [{items}, accounts] = await Promise.all([get('/admin/payouts'), get('/admin/bank-accounts')]);
     const go = (path) => async () => { await post(path, undefined, true); await route(); };
-    return [el('div', {class: 'bar'}, button('payout_run', go('/admin/payouts/run'))),
-      table(items, (p) => [['release', go(`/admin/payouts/${p.id}/release`)], ['reverse', go(`/admin/payouts/${p.id}/reverse`)]])];
+    const bankExport = async () => {
+      const text = await api('POST', '/admin/payouts/bank-export', undefined, true);
+      el('a', {href: URL.createObjectURL(new Blob([text], {type: 'text/csv'})), download: 'bank-payouts.csv'}).click();
+      await route();
+    };
+    const look = (a) => async () => {
+      const d = await get('/admin/bank-accounts/' + a.astrologer_id);
+      const {version, ...details} = d;
+      show('bank_view', details);
+      // what is verified is what was looked at
+      if (d.kyc_status !== 'verified') $('dialog').append(button('verify', async () => {
+        $('dialog').close();
+        await post(`/admin/bank-accounts/${a.astrologer_id}/verify`, {version});
+        await route();
+      }));
+    };
+    return [el('div', {class: 'bar'}, button('payout_run', go('/admin/payouts/run')),
+      accounts.enabled ? button('bank_export', bankExport) : null),
+    table(items, (p) => p.method === 'bank' ? [
+      p.status === 'processing' && ['mark_paid', () => act('mark_paid', [['reference']], (v) => post(`/admin/payouts/${p.id}/paid`, v, true))],
+      p.status === 'processing' && ['bank_failed', () => act('bank_failed', [['reason']], (v) => post(`/admin/payouts/${p.id}/failed`, v, true))],
+      p.status === 'paid' && ['returned', () => act('returned', [['return_reference']], (v) => post(`/admin/payouts/${p.id}/reverse`, v, true))],
+      ['pending', 'held'].includes(p.status) && ['reverse', go(`/admin/payouts/${p.id}/reverse`)],
+    ] : [['release', go(`/admin/payouts/${p.id}/release`)], ['reverse', go(`/admin/payouts/${p.id}/reverse`)]]),
+    ...section('bank_accounts', table(accounts.items, (a) => [['bank_view', look(a)]]))];
   }],
   moderation: [['reviews.moderate', 'disputes.review'], async () => {
     const parts = [];

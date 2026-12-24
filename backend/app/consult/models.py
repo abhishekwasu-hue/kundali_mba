@@ -31,6 +31,9 @@ class Astrologer(Base):
     verified_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
     linked_account_id: Mapped[str | None] = mapped_column(String(64), info=PERSONAL)
     kyc_status: Mapped[str] = mapped_column(String(12), default="none", info=PERSONAL)  # none|pending|verified
+    # for payouts by bank transfer (no Aadhaar): what `BankIn` holds, and the PAN
+    bank_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
+    pan_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
     online: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
     # the astrologer's own yes to being named on the public website
     public_listing: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0", info=PERSONAL)
@@ -271,6 +274,9 @@ class Earning(Base):
 
 class Payout(Base):
     __tablename__ = "payouts"
+    __table_args__ = (Index("ux_payouts_paid_utr", "provider_ref", unique=True,
+                            sqlite_where=text("method = 'bank' AND status = 'paid'"),
+                            postgresql_where=text("method = 'bank' AND status = 'paid'")),)  # fmt: skip
     id: Mapped[str] = _id()
     user_id: Mapped[str] = _user()
     astrologer_id: Mapped[str] = mapped_column(String(32), index=True)
@@ -278,7 +284,9 @@ class Payout(Base):
     tds_paise: Mapped[int] = _money()
     tcs_paise: Mapped[int] = _money()
     status: Mapped[str] = mapped_column(String(10), default="pending", index=True, info=PERSONAL)
-    provider_ref: Mapped[str | None] = mapped_column(String(128))
+    method: Mapped[str] = mapped_column(String(5), default="route", server_default="route")  # route|bank
+    provider_ref: Mapped[str | None] = mapped_column(String(128))  # the gateway's transfer id, or the bank's UTR
+    return_reference: Mapped[str] = mapped_column(String(64), default="", server_default="")  # of a returned transfer
     ledger_txn_id: Mapped[str] = mapped_column(String(32), default="")
     final: Mapped[bool] = mapped_column(Boolean, default=False, server_default="0")  # finance closing an account
     created_at: Mapped[datetime] = _when()

@@ -1,6 +1,6 @@
 """What account deletion means for consultations (docs/DATA_MODEL.md)."""
 
-from sqlalchemy import delete, func, or_, select
+from sqlalchemy import delete, func, or_, select, update
 from sqlalchemy.orm import Session
 
 from backend.app.consult.earnings import outstanding
@@ -36,5 +36,10 @@ def delete_blocker(db: Session, user: User) -> str | None:
 
 def forget(db: Session, user_id: str) -> None:
     """Rows about this person that their own `user_id` does not reach."""
+    # the PAN stays only where tax was withheld from a transfer made: the TDS returns name it
+    withheld = select(Payout.astrologer_id).where(Payout.user_id == user_id, Payout.status == "paid",
+                                                  Payout.tds_paise > 0)  # fmt: skip
+    db.execute(update(Astrologer).where(Astrologer.user_id == user_id, Astrologer.id.not_in(withheld))
+               .values(pan_enc=None))  # fmt: skip
     db.execute(delete(AstrologerNote).where(AstrologerNote.client_id == user_id))
     db.execute(delete(Block).where(Block.blocked_user_id == user_id))
