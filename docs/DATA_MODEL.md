@@ -42,7 +42,10 @@ addresses, notes) are encrypted.
 | subscriptions, entitlements, report_orders | user_id, plan_id or report_id, path, status, period_end | P | C, D |
 | reviews, reports_flags, blocks, disputes | session_id, stars, text, status | P | E |
 | tickets, ticket_messages | user_id, category, status, subject_enc, body_enc, closed_at; kept under a random key after account deletion, purged `TICKET_RETENTION_DAYS` after closing | P | J |
-| referrals, coupons, coupon_uses | code, limits, user_id | P | H |
+| referrals | user_id | P | H |
+| coupons | code, percent_off or paise_off, products, gateway_offer_id, starts_at, ends_at, total_uses, uses_per_user, active (uses are counted from payments and quotes) | | H, money |
+| banners | lang, title, body, link (in-app page), starts_at, ends_at, active | | I |
+| content_versions | key, lang, version (0 = draft), status, revision, body, updated_by, published_by | | I, J |
 | store_items, puja_slots, live_sessions | catalogue written by staff; prices, stock, seats | | G |
 | puja_partners | temple or pandit: name, contact_enc, bank_enc (encrypted), commission_bps; written by staff | | | G |
 | partner_earnings, partner_payouts, partner_payout_items | a partner's share per performed puja and finance's manual transfers; no user data | | | G |

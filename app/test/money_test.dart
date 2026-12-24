@@ -183,6 +183,7 @@ class Server {
           prefsProvider.overrideWithValue(prefs),
           apiProvider.overrideWithValue(Api(prefs, client: MockClient(handle), base: 'http://test/api/v1')),
           paymentProvidersProvider.overrideWithValue({if (gateway) 'gateway': pay}),
+          platformProvider.overrideWithValue('web'),
           savePdfProvider.overrideWithValue((Uint8List bytes, name) async => saved.add(name)),
         ],
         child: const MediaQuery(data: MediaQueryData(disableAnimations: true), child: KundliApp()),

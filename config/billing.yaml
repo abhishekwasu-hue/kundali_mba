@@ -29,9 +29,7 @@ caps:
   adjustment_paise: 100000       # one adjustment
   adjustment_day_paise: 500000   # all adjustments of one staff member in a day
 
-# code: {percent_off: 10} or {paise_off: 5000}; optional products, expires_on (YYYY-MM-DD), uses_per_user.
-# A subscription coupon also needs gateway_offer_id, an offer at the gateway giving the same discount.
-coupons: {}
+# Coupons are not configured here: an admin makes them in the panel (flag `coupons`).
 
 # plan_id: price_paise null = not on sale. gateway_plan_id must charge exactly that price (checked at sale).
 plans:

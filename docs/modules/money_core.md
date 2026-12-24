@@ -98,3 +98,12 @@ Refunds to source go to the lot's payment and cannot exceed what remains in it.
 - A renewal is accepted at the plan's full price or at the last charged amount and invoiced as charged. Any other
   subscription amount is refunded and the mandate cancelled.
 - A coupon's per-person limit is checked again when the money arrives; a payment over it is refunded.
+
+## Coupons
+
+Made by an admin (`coupons` table), usable only while flag `coupons` is on. Percent or amount off, on reports and
+subscriptions only (a subscription also needs a gateway offer), between `starts_at` and `ends_at`, with a total and a
+per-person limit. The server computes the discount from its own price; a payment is at least one rupee. A quote on a
+store path (Play, StoreKit) is refused (`couponNotHere`). Limits count paid uses and open orders, under a lock on the
+coupon's row, and are checked again when the money arrives (over the limit: refunded). A refund gives back only what
+was paid and does not give the use back. The discount of a coupon cannot be edited; limits, window and on/off can.

@@ -86,6 +86,24 @@ class Quote(Base):
     created_at: Mapped[datetime] = _when()
 
 
+class Coupon(Base):
+    """Made by an admin; no coupon exists until then. What it takes off never changes after it is made."""
+
+    __tablename__ = "coupons"
+    code: Mapped[str] = mapped_column(String(32), primary_key=True)
+    percent_off: Mapped[int] = mapped_column(Integer, default=0)  # exactly one of the two is set
+    paise_off: Mapped[int] = mapped_column(Integer, default=0)
+    products: Mapped[str] = mapped_column(String(64))  # comma separated: report, subscription
+    gateway_offer_id: Mapped[str] = mapped_column(String(64), default="")  # needed for a subscription
+    starts_at: Mapped[datetime | None] = mapped_column(DateTime)
+    ends_at: Mapped[datetime | None] = mapped_column(DateTime)  # no use from this moment on
+    total_uses: Mapped[int | None] = mapped_column(Integer)  # null: no limit
+    uses_per_user: Mapped[int | None] = mapped_column(Integer)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_by: Mapped[str] = mapped_column(String(32))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
 class Payment(Base):
     __tablename__ = "payments"
     __table_args__ = (

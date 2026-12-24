@@ -15,9 +15,13 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 class Pay extends PaymentProvider {
   final paid = <Map<String, dynamic>>[];
+  String? fails;
 
   @override
-  Future<void> pay(Map<String, dynamic> intent) async => paid.add(intent);
+  Future<void> pay(Map<String, dynamic> intent) async {
+    paid.add(intent);
+    if (fails case final code?) throw ApiException(code);
+  }
 }
 
 class Media extends CallMedia {
@@ -54,6 +58,7 @@ const quote = {
   'tax_inclusive': false,
   'tax_paise': 500,
   'total_paise': 10500,
+  'product': 'physical_good',
   'path': 'gateway',
   'refund_terms': 'refundTermsGoods',
 };
@@ -64,6 +69,7 @@ class Server {
   final List<String> features;
   final calls = <String>[];
   final bodies = <String, dynamic>{};
+  bool unpaid = false;
 
   http.Response _json(Object body, [int status = 200]) => http.Response.bytes(
     utf8.encode(jsonEncode(body)),
@@ -102,11 +108,35 @@ class Server {
         return _json(quote);
       case 'POST /store/orders':
         return _json({
+          'order': {'id': 'o0'},
           'payment': {'path': 'gateway', 'payment_id': 'p1'},
         }, 201);
+      case 'GET /store/orders/o0':
+        return _json({'status': 'awaiting_payment'});
+      case 'POST /store/orders/o0/pay':
+        return _json({
+          'payment': {'path': 'gateway', 'payment_id': 'p0'},
+        });
       case 'GET /store/orders':
         return _json({
           'items': [
+            if (unpaid)
+              {
+                'id': 'o0',
+                'status': 'awaiting_payment',
+                'lines': [
+                  {'name': 'Brass lamp'},
+                ],
+                'price_paise': 10000,
+                'tracking': '',
+                'can_cancel': true,
+                'can_return': false,
+                'can_pay': true,
+                'pay_paise': 10500,
+                'product': 'physical_good',
+                'starts_at': null,
+                'live_id': null,
+              },
             {
               'id': 'o1',
               'status': 'delivered',
@@ -210,6 +240,25 @@ Future<void> tap(WidgetTester tester, Finder finder) async {
 }
 
 void main() {
+  testWidgets('a closed payment sheet leads to the same order in My orders, where it is paid', (tester) async {
+    final server = Server()..unpaid = true;
+    final (pay, _) = await start(tester, server, '/store');
+    pay.fails = 'paymentCancelled';
+    await tap(tester, find.byTooltip('More'));
+    await tap(tester, find.text('See the price'));
+    for (final field in ['name', 'phone', 'line1', 'city', 'state', 'pincode']) {
+      await tester.enterText(find.byKey(ValueKey('address_$field')), '411001');
+    }
+    await tap(tester, find.textContaining('105.00').last);
+    expect(server.calls, contains('GET /store/orders/o0'));
+    expect(find.text('The payment was not completed.'), findsOneWidget);
+    pay.fails = null;
+    await tap(tester, find.widgetWithText(FilledButton, 'Pay ₹105.00'));
+    expect(server.calls, contains('POST /store/orders/o0/pay'));
+    expect(server.calls.where((c) => c == 'POST /store/orders'), hasLength(1));
+    expect(pay.paid.last['payment_id'], 'p0');
+  });
+
   testWidgets('goods: price with tax and refund terms first, then an order with the address', (tester) async {
     final server = Server();
     final (pay, _) = await start(tester, server, '/store');

@@ -928,5 +928,12 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'cancelOrderInStore' => l.cancelOrderInStore,
       'tooManyOrders' => l.tooManyOrders,
       'storeShippingFee' => l.storeShippingFee,
+      'couponNotHere' => l.couponNotHere,
+      'serverTitle' => l.serverTitle,
+      'serverHint' => l.serverHint,
+      'serverSave' => l.serverSave,
+      'serverNotSet' => l.serverNotSet,
+      'serverUnreachable' => l.serverUnreachable,
+      'serverBadAddress' => l.serverBadAddress,
       _ => l.somethingWrong,
     };

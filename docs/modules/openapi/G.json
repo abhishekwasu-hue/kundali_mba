@@ -2035,6 +2035,57 @@
     ]
    }
   },
+  "/api/v1/store/orders/{order_id}/pay": {
+   "post": {
+    "description": "The unpaid order's own gateway order again, after a sheet that closed without paying. Nothing new is made.",
+    "operationId": "pay_order_api_v1_store_orders__order_id__pay_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_id",
+      "required": true,
+      "schema": {
+       "title": "Order Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Pay Order",
+    "tags": [
+     "G"
+    ]
+   }
+  },
   "/api/v1/store/orders/{order_id}/return": {
    "post": {
     "operationId": "return_order_api_v1_store_orders__order_id__return_post",

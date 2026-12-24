@@ -24,6 +24,9 @@ client callback.
 
 ## Corrections after review
 
+- The Android app opens the gateway (Razorpay's SDK) only for `physical_good` and `physical_service`, whatever an
+  override says for another product (user choice billing is not built into the app).
+
 - Signature: `route(platform, country, product_type, settings)`. `platform` is client input: it is recorded on the
   payment and never widens what a credit lot may buy. Unknown combinations return `blocked`.
 - User choice billing is offered only for country `IN` and only when the setting `play_user_choice` is on

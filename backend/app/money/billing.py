@@ -1,7 +1,7 @@
 """BillingRouter, the price lists, tax and quotes (docs/modules/billing_router.md)."""
 
 import json
-from datetime import date, timedelta
+from datetime import timedelta
 from functools import lru_cache
 from pathlib import Path
 from typing import NamedTuple
@@ -13,7 +13,8 @@ from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
 from backend.app.db import now
-from backend.app.money.models import AuditLog, MoneySetting, Payment, Quote
+from backend.app.flags import enabled
+from backend.app.money.models import AuditLog, Coupon, MoneySetting, Payment, Quote
 from backend.app.security import new_id
 from backend.app.store.models import LiveSession, StoreOrder
 
@@ -142,44 +143,64 @@ def tax_setup(product_type: str, s) -> tuple[int, str, bool]:
     return s.tax_rate_bps, s.sac_code, s.tax_rate_bps <= 0 or (seller and bool(s.sac_code.strip()))
 
 
-def coupon_rule(db: Session, code: str) -> dict | None:
-    return billing_config(db).get("coupons", {}).get(code)
+def coupon_rule(db: Session, code: str, lock: bool = False) -> Coupon | None:
+    """With `lock` the coupon's row is held until commit: uses are then counted by one buyer at a time."""
+    query = select(Coupon).where(Coupon.code == code)
+    if lock:
+        query = query.with_for_update().execution_options(populate_existing=True)
+    return db.scalars(query).first()
 
 
-def coupon_uses(db: Session, user_id: str, code: str, but_quote: str = "", held: bool = True) -> int:
-    """Quotes of this person that used the code: paid ones and, with `held`, those whose payment can still arrive
-    (waiting or failed, quote still open). Renewals share a quote, so they are one use."""
+def coupon_uses(db: Session, user_id: str | None, code: str, but_quote: str = "", held: bool = True) -> int:
+    """Quotes that used the code (of one person, or of everyone): paid ones and, with `held`, those whose payment can
+    still arrive (waiting or failed, quote still open). Renewals share a quote, so they are one use."""
     counted = Payment.status.in_(("paid", "partially_refunded", "refunded"))
     if held:
         counted = or_(counted, and_(Payment.status.in_(("created", "failed")), Quote.expires_at > now()))
-    return db.scalar(
+    query = (
         select(func.count(func.distinct(Quote.id))).select_from(Payment).join(Quote, Quote.id == Payment.quote_id)
-        .where(Payment.user_id == user_id, Quote.coupon == code, Quote.id != but_quote, Payment.ungranted.is_(False),
-               counted)
+        .where(Quote.coupon == code, Quote.id != but_quote, Payment.ungranted.is_(False), counted)
     )  # fmt: skip
+    return db.scalar(query if user_id is None else query.where(Payment.user_id == user_id))
 
 
-def check_coupon_uses(db: Session, user_id: str, code: str) -> None:
-    """A use counts once it is paid, and is held while an order's quote is still open."""
-    limit = (coupon_rule(db, code) or {}).get("uses_per_user")
-    if limit and coupon_uses(db, user_id, code) >= limit:
+def coupon_used_up(db: Session, rule: Coupon, user_id: str, but_quote: str = "", held: bool = True) -> bool:
+    return any(
+        limit is not None and coupon_uses(db, who, rule.code, but_quote, held) >= limit
+        for who, limit in ((user_id, rule.uses_per_user), (None, rule.total_uses))
+    )
+
+
+def check_coupon_uses(db: Session, user_id: str, code: str, lock: bool = False) -> None:
+    """The coupon is still on, and has a use left: one counts once it is paid, and is held while an order's quote is
+    still open. With `lock` (when the order is written; never across a call to a provider) a limited coupon's row is
+    held until commit."""
+    rule = coupon_rule(db, code)
+    limited = rule is not None and (rule.total_uses, rule.uses_per_user) != (None, None)
+    if lock and limited:
+        rule = coupon_rule(db, code, lock=True)
+    if not enabled(db, "coupons") or rule is None or not rule.active or (limited and coupon_used_up(db, rule, user_id)):
         raise HTTPException(422, "badCoupon")
 
 
-def _discount(db: Session, user_id: str, code: str, product_type: str, price: int) -> int:
+def _discount(db: Session, user_id: str, code: str, product_type: str, path: str, price: int) -> int:
     rule = coupon_rule(db, code)
+    at = now()
     if (
-        rule is None
-        or product_type == "wallet_recharge"
-        or product_type not in rule.get("products", [product_type])
-        or (rule.get("expires_on") and date.fromisoformat(str(rule["expires_on"])) < now().date())
+        not enabled(db, "coupons")
+        or rule is None
+        or not rule.active
+        or product_type not in rule.products.split(",")
+        or (rule.starts_at and at < rule.starts_at)
+        or (rule.ends_at and at >= rule.ends_at)
+        # a subscription is charged by the gateway from its plan: a discount exists there only as a gateway offer
+        or (product_type == "subscription" and not rule.gateway_offer_id)
     ):
         raise HTTPException(422, "badCoupon")
-    # a subscription is charged by the gateway from its plan: a discount exists there only as a gateway offer
-    if product_type == "subscription" and not rule.get("gateway_offer_id"):
-        raise HTTPException(422, "badCoupon")
+    if path in ("play", "storekit"):  # a store sells at its own price
+        raise HTTPException(422, "couponNotHere")
     check_coupon_uses(db, user_id, code)
-    off = rule.get("paise_off") or price * rule.get("percent_off", 0) // 100
+    off = rule.paise_off or price * rule.percent_off // 100
     return max(0, min(off, price - 100))  # a payment is at least one rupee
 
 
@@ -193,7 +214,8 @@ def make_quote(db: Session, user_id: str, product_type: str, product_id: str = "
     price, _ = product(db, product_type, product_id, amount)
     chosen = route(platform, country, product_type, billing_config(db))
     path = "gateway" if chosen.user_choice and alternative_billing else chosen.path
-    discount = _discount(db, user_id, coupon, product_type, price) if coupon else 0
+    coupon = coupon.strip().upper()
+    discount = _discount(db, user_id, coupon, product_type, path, price) if coupon else 0
     # a wallet is credited with exactly what was asked for, so its tax is always inside the amount
     inclusive = s.tax_inclusive or product_type == "wallet_recharge"
     taxable, tax, total = tax_of(price - discount, rate, inclusive)

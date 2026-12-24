@@ -93,3 +93,10 @@ scripts as an unmodified system program; it is not linked into or shipped with t
 Vulnerability check (2026-12-23): `pip-audit -r backend/requirements.txt` found none; pub.dev advisories for the
 packages in `app/pubspec.lock` list none that affect the locked versions. Android (Gradle) libraries were not checked.
 CI runs `pip-audit` as an advisory job.
+
+## Payment SDK in the app
+
+| Item | Licence | Allowed because |
+|---|---|---|
+| razorpay_flutter 1.4.7 (plugin) | MIT | permissive |
+| Razorpay Android SDK `com.razorpay:checkout` 1.6.41 (pinned), with `standard-core` and `core` | **Proprietary** (Razorpay) | not open source; used unmodified under Razorpay's merchant terms, which the owner accepts with the account; approved by the owner for Android payments (2026-12-24) |

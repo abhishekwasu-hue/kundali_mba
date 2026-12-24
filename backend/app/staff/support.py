@@ -11,6 +11,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import delete, select, update
 
 from backend import i18n
+from backend.app import cms
 from backend.app.config import get_settings
 from backend.app.consult.common import iso
 from backend.app.db import User, now
@@ -38,8 +39,8 @@ def _content(folder: str, lang: str) -> dict:
 
 
 @router.get("/help", dependencies=ON)
-def help_centre(lang: Lang = "en"):
-    return {"items": _content("help", lang)["items"]}
+def help_centre(db: DB, lang: Lang = "en"):
+    return {"items": (cms.live(db, "help", lang) or _content("help", lang))["items"]}
 
 
 # the legal pages have no flag: they must be readable whatever is switched off
@@ -58,7 +59,7 @@ def legal(page: PageName, db: DB, lang: Lang = "en"):
             value = value.replace("{" + key + "}", replacement)
         return value
 
-    body = text["pages"][page]
+    body = cms.live(db, f"legal:{page}", lang) or text["pages"][page]
     return {"page": page, "title": body["title"], "draft": True, "notice": text["draft_notice"],
             "company": known["company_name"],
             "sections": [{"heading": fill(h), "text": fill(t)} for h, t in body["sections"]]}  # fmt: skip

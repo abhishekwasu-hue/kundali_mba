@@ -174,7 +174,7 @@ def _pages(lang: str) -> APIRouter:
     @pages.get("/learn")
     def learn(request: Request, db: DB):
         _need(db, "learn")
-        articles = [_article(p) for p in sorted((CONTENT / lang).glob("*.md"))]
+        articles = [_article(db, lang, p) for p in sorted((CONTENT / lang).glob("*.md"))]
         return render(request, db, lang, "learn", i18n.t("web_learn", lang), "articles", articles=articles)
 
     @pages.get("/learn/{slug}")
@@ -183,7 +183,7 @@ def _pages(lang: str) -> APIRouter:
         path = CONTENT / lang / f"{slug}.md"
         if not SLUG.fullmatch(slug) or not path.is_file():
             raise HTTPException(404, "not found")
-        found = _article(path)
+        found = _article(db, lang, path)
         return render(request, db, lang, f"learn/{slug}", found["title"], "article",
                       article=markdown(found["body"]))  # fmt: skip
 

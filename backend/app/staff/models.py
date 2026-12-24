@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, String, Text, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.db import PERSONAL, Base, now
@@ -58,6 +58,41 @@ class Grievance(Base):
     acknowledged_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
     resolved_at: Mapped[datetime | None] = mapped_column(DateTime, info=PERSONAL)
     resolution_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)
+
+
+class Banner(Base):
+    """A short notice in one language, shown in the app between two times. Plain text and an in-app link only."""
+
+    __tablename__ = "banners"
+    id: Mapped[str] = mapped_column(String(32), primary_key=True)
+    lang: Mapped[str] = mapped_column(String(2), index=True)
+    title: Mapped[str] = mapped_column(String(80))
+    body: Mapped[str] = mapped_column(String(200), default="")
+    link: Mapped[str] = mapped_column(String(64), default="")
+    starts_at: Mapped[datetime] = mapped_column(DateTime)
+    ends_at: Mapped[datetime] = mapped_column(DateTime)
+    active: Mapped[bool] = mapped_column(Boolean, default=True)
+    created_by: Mapped[str] = mapped_column(String(32))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+
+
+class ContentVersion(Base):
+    """Edited text of a help, learn or legal page. Version 0 is the one draft; published and withdrawn rows are the
+    history and are not changed. The highest version is what readers get."""
+
+    __tablename__ = "content_versions"
+    __table_args__ = (UniqueConstraint("key", "lang", "version"),)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    key: Mapped[str] = mapped_column(String(48))  # help | learn:<slug> | legal:<page>
+    lang: Mapped[str] = mapped_column(String(2))
+    version: Mapped[int] = mapped_column(Integer)
+    status: Mapped[str] = mapped_column(String(10))  # draft | published | withdrawn
+    revision: Mapped[int] = mapped_column(Integer, default=1)  # of the draft: what is published is what was seen
+    body: Mapped[str] = mapped_column(Text)  # JSON
+    updated_by: Mapped[str] = mapped_column(String(32))
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now)
+    published_by: Mapped[str] = mapped_column(String(32), default="")
+    published_at: Mapped[datetime | None] = mapped_column(DateTime)
 
 
 class BreachRecord(Base):

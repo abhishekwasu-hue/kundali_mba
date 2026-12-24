@@ -6,11 +6,13 @@ import threading
 from contextlib import asynccontextmanager
 
 from fastapi import FastAPI, Request
+from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import JSONResponse
 
 from backend import i18n
-from backend.app import accounts, assistant, engagement, free, free_profiles, monitoring, share, site, worker
+from backend.app import accounts, assistant, cms, engagement, free, free_profiles, monitoring, share, site, worker
 from backend.app.config import get_settings
 from backend.app.consult import admin as consult_admin
 from backend.app.consult import appointments as consult_appointments
@@ -24,6 +26,7 @@ from backend.app.routes import router
 from backend.app.security import _derive
 from backend.app.staff import admin as staff_admin
 from backend.app.staff import pages as staff_pages
+from backend.app.staff import promo as staff_promo
 from backend.app.staff import support as staff_support
 from backend.app.store import partners as store_partners
 from backend.app.store import routes as store_routes
@@ -84,6 +87,13 @@ def create_app() -> FastAPI:
         openapi_url=None if settings.production else "/api/openapi.json",
     )
 
+    @app.exception_handler(RequestValidationError)
+    async def invalid_request(request: Request, error: RequestValidationError):
+        try:
+            return await request_validation_exception_handler(request, error)
+        except UnicodeEncodeError:  # the refused input is echoed, and a lone surrogate cannot be written out
+            return JSONResponse({"detail": "badContent"}, 422)
+
     # A request keeps its database connection while it waits for a thread. With more requests in progress than
     # connections, the threads wait for connections whose holders wait for threads, so requests are queued here.
     in_progress = asyncio.Semaphore(2 * settings.db_pool_size)
@@ -133,6 +143,8 @@ def create_app() -> FastAPI:
     app.include_router(site.router)
     app.include_router(store_routes.router)
     app.include_router(store_partners.router)
+    app.include_router(cms.router)
+    app.include_router(staff_promo.router)
     for module in (consult_onboarding, consult_directory, consult_routes, consult_admin, consult_appointments,
                    consult_calls, ws):
         app.include_router(module.router)

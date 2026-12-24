@@ -58,7 +58,7 @@ Written by `python tools/licenses.py --write`; do not edit by hand.
 | watchfiles | 1.3.0 | MIT License |
 | websockets | 17.4 | BSD-3-Clause |
 
-## Dart and Flutter (116)
+## Dart and Flutter (118)
 
 | Package | Version | Licence |
 |---|---|---|
@@ -84,6 +84,7 @@ Written by `python tools/licenses.py --write`; do not edit by hand.
 | dbus | 0.8.1 | MPL-2.0 |
 | device_info_plus | 13.3.0 | BSD-3-Clause |
 | device_info_plus_platform_interface | 8.1.0 | BSD-3-Clause |
+| eventify | 1.0.1 | MIT |
 | fake_async | 1.3.3 | Apache-2.0 |
 | ffi | 2.2.0 | BSD-3-Clause |
 | ffi_leak_tracker | 0.1.2 | BSD-3-Clause |
@@ -137,6 +138,7 @@ Written by `python tools/licenses.py --write`; do not edit by hand.
 | posix | 6.5.4 | MIT |
 | protobuf | 6.1.0 | BSD-3-Clause |
 | pub_semver | 2.2.1 | BSD-3-Clause |
+| razorpay_flutter | 1.4.7 | MIT |
 | record_use | 1.1.1 | BSD-3-Clause |
 | riverpod | 3.5.0 | MIT |
 | sdp_transform | 0.4.0 | MIT |
