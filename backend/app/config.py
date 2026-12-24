@@ -2,7 +2,7 @@
 
 from functools import lru_cache
 
-from pydantic import field_validator
+from pydantic import Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -123,6 +123,13 @@ class Settings(BaseSettings):
     store_hsn_code: str = ""
     puja_sac_code: str = ""
     puja_cancel_hours: int = 24
+    # puja partners: our share of a puja's price before tax; unset = nothing is recorded or paid out
+    puja_commission_bps: int | None = Field(None, ge=0, le=9000)
+    # delivery of goods (docs/modules/money_core.md). "manual" = staff enter tracking; "fake" for tests only
+    shipping_provider: str = "manual"
+    shipping_webhook_secret: str = ""
+    shipping_fee_paise: int = Field(0, ge=0, le=1_000_000)  # added to an order of goods
+    shipping_free_above_paise: int | None = Field(None, ge=0)  # no fee from this goods total; unset = always
     store_return_days: int = 7
     store_max_open_orders: int = 3  # unpaid orders one person may hold at once
     store_max_units: int = 20  # units, places or tickets held in those unpaid orders
@@ -130,7 +137,7 @@ class Settings(BaseSettings):
     live_no_show_cancel_minutes: int = 10  # after this a buyer may cancel a session that has not started
     live_no_show_grace_minutes: int = 30  # after this it is called off and can no longer be started
 
-    @field_validator("store_tax_rate_bps", mode="before")
+    @field_validator("store_tax_rate_bps", "puja_commission_bps", "shipping_free_above_paise", mode="before")
     @classmethod
     def _unset(cls, value):
         return None if value == "" else value  # an empty line in .env means "to be filled"

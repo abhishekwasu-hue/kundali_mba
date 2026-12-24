@@ -47,6 +47,8 @@ addresses, notes) are encrypted.
 | banners | lang, title, body, link (in-app page), starts_at, ends_at, active | | I |
 | content_versions | key, lang, version (0 = draft), status, revision, body, updated_by, published_by | | I, J |
 | store_items, puja_slots, live_sessions | catalogue written by staff; prices, stock, seats | | G |
+| puja_partners | temple or pandit: name, contact_enc, bank_enc (encrypted), commission_bps; written by staff | | | G |
+| partner_earnings, partner_payouts, partner_payout_items | a partner's share per performed puja and finance's manual transfers; no user data | | | G |
 | store_orders | user_id, kind, ref_id, lines_enc, address_enc, return_reason_enc (both cleared on deletion and N days after completion), total_paise, status, tracking, cancelled_at, closed_at | P | G |
 | content_entries, content_versions | key, lang, state draft/reviewed/published, body | | I |
 | feature_flags, settings, audit_log | who, what, when, before, after | L (audit) | I |

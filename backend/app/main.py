@@ -28,7 +28,9 @@ from backend.app.staff import admin as staff_admin
 from backend.app.staff import pages as staff_pages
 from backend.app.staff import promo as staff_promo
 from backend.app.staff import support as staff_support
+from backend.app.store import partners as store_partners
 from backend.app.store import routes as store_routes
+from backend.app.store import shipping as store_shipping
 from backend.realtime import ticker, ws
 
 MAX_BODY = 32_000
@@ -134,11 +136,13 @@ def create_app() -> FastAPI:
     app.include_router(engagement.router)
     app.include_router(free.router)
     app.include_router(free_profiles.router)
+    app.include_router(store_shipping.router)  # before /webhooks/{provider}
     app.include_router(money_routes.router)
     app.include_router(assistant.router)
     app.include_router(share.router)
     app.include_router(site.router)
     app.include_router(store_routes.router)
+    app.include_router(store_partners.router)
     app.include_router(cms.router)
     app.include_router(staff_promo.router)
     for module in (consult_onboarding, consult_directory, consult_routes, consult_admin, consult_appointments,

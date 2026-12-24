@@ -59,6 +59,18 @@
     "title": "Address",
     "type": "object"
    },
+   "Assign": {
+    "properties": {
+     "partner_id": {
+      "default": "",
+      "maxLength": 32,
+      "title": "Partner Id",
+      "type": "string"
+     }
+    },
+    "title": "Assign",
+    "type": "object"
+   },
    "Cart": {
     "description": "Goods (`lines`) or places in one puja slot (`slot_id`, `places`).",
     "properties": {
@@ -927,6 +939,77 @@
      }
     },
     "summary": "Admin Put Item",
+    "tags": [
+     "G"
+    ]
+   }
+  },
+  "/api/v1/admin/store/items/{item_id}/partner": {
+   "put": {
+    "description": "Who performs this puja. An order keeps the partner that was assigned when it was marked done.",
+    "operationId": "admin_assign_partner_api_v1_admin_store_items__item_id__partner_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "item_id",
+      "required": true,
+      "schema": {
+       "title": "Item Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/Assign"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Assign Partner",
     "tags": [
      "G"
     ]
