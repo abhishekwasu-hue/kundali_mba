@@ -80,10 +80,26 @@ Birth-time sensitivity note (Rohan, Sara): not shown, because the rule's limit i
 | UI-01, 03, 04, 05, 06, GEN-1, SEC-04 | `a8daf1d`, `3745019` | `app/test/review_ui_test.dart` |
 | MON-01 to MON-07 | `11df65c`, `d34fbeb` | `backend/tests/test_money_review.py` |
 
+## Second round (fresh verification reviewers)
+
+Two new reviewers checked the fixes by running the code. ASTRO-1, ASTRO-3, RPT-02, 04, 05, 06, 07, 09, UI-01 to 06, UI-11, UI-02, RPT-08, GEN-1 and SEC-01 to 04 passed their reported steps. They also found the items below, fixed now.
+
+| Found | Severity | Fixed in |
+|---|---|---|
+| Unknown time: dasha warning said "months", dates can be years off; six dated sections had no note | major | `8078ff9` (no dasha without a birth time) |
+| Vasant Panchami 2023 one day early; question words missed; off-topic lines; noon lagna still returned by `/vargas`, `/kp`, preview | medium/minor | `8078ff9` |
+| More than 4 kundlis created at once got "busy" (introduced by the SEC-01 fix) | major | `46cab80` |
+| A stranger could lock an owner out by requesting login codes | major | `46cab80` |
+| Guests could fill the PDF queue; raw "busy" page; guest could not delete a saved person; segmented buttons and form Back | minor | `46cab80` |
+
+The second-round fixes are covered by tests but were not re-reviewed by a third agent.
+
 Choices made while fixing (owner may change them):
 - RPT-02: a dasha or period line may appear again under a later question, so each answer keeps its dates.
 - SEC-02: the wrong-code limit is now per account and address; a code dies after 20 wrong tries in total.
 - MON-06: a client's own disconnects give at most 5 minutes of unbilled time per session.
+- Unknown birth time: no dasha, no yearly (Varshaphal) chart; monthly guidance comes from transits over the Moon sign by a rule an astrologer must confirm (OPEN_QUESTIONS B149).
+- Login codes: 3 per address and IP, 20 per address per hour.
 - Razorpay event names and transfer statuses used by MON-02 to MON-04 were not checked against gateway test mode.
 
 ## Minor defects (logged, not fixed in this round; UI-11 was fixed)
