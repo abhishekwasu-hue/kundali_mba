@@ -54,6 +54,7 @@ const quote = {
   'tax_inclusive': false,
   'tax_paise': 500,
   'total_paise': 10500,
+  'product': 'physical_good',
   'path': 'gateway',
   'refund_terms': 'refundTermsGoods',
 };

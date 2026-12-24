@@ -4,6 +4,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import 'pay/gateway.dart';
+import 'pay/native_checkout.dart';
 import 'pay/play.dart';
 import 'pay/web_checkout_stub.dart' if (dart.library.js_interop) 'pay/web_checkout.dart';
 import 'state.dart';
@@ -19,8 +20,20 @@ abstract class PaymentProvider {
   Future<void> pay(Map<String, dynamic> intent);
 }
 
-/// Razorpay Checkout in a browser; null elsewhere.
-final checkoutProvider = Provider<Checkout?>((ref) => webCheckout());
+/// Razorpay Checkout in a browser and in the Android app; null elsewhere.
+final checkoutProvider = Provider<Checkout?>(
+  (ref) => !kIsWeb && defaultTargetPlatform == TargetPlatform.android ? NativeCheckout() : webCheckout(),
+);
+
+/// What the Android app may pay with the card gateway (docs/modules/billing_router.md). Everything digital goes
+/// through Google Play there, whatever a server's configuration says.
+const physicalProducts = {'physical_good', 'physical_service'};
+
+/// The provider for a server quote, or null when this build must not or cannot take that money.
+PaymentProvider? providerFor(Map<String, PaymentProvider> providers, Map<String, dynamic> quote, String platform) {
+  if (platform == 'android' && quote['path'] == 'gateway' && !physicalProducts.contains(quote['product'])) return null;
+  return providers[quote['path']];
+}
 
 /// Google Play in the Android app; null elsewhere.
 final playShopProvider = Provider<PlayShop?>(
@@ -28,8 +41,7 @@ final playShopProvider = Provider<PlayShop?>(
 );
 
 /// The paths this build can take money on. A path is there only when the server has that provider's keys (/meta);
-/// otherwise the app says that payments are not available and creates no order. There is no StoreKit path yet, and
-/// the Android app has no card gateway (physical goods are paid on the website).
+/// otherwise the app says that payments are not available and creates no order. There is no StoreKit path yet.
 final paymentProvidersProvider = Provider<Map<String, PaymentProvider>>((ref) {
   final ready = ref.watch(metaProvider).value?['payments'];
   if (ready is! Map) return const {};

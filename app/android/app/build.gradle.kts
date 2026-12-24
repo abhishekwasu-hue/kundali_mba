@@ -59,6 +59,11 @@ kotlin {
     }
 }
 
+// razorpay_flutter asks for "1.6.+": the reviewed SDK is pinned, so a build never picks up another one by itself
+configurations.all {
+    resolutionStrategy.force("com.razorpay:checkout:1.6.41")
+}
+
 flutter {
     source = "../.."
 }

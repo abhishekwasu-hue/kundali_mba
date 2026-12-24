@@ -13,6 +13,7 @@ import 'package:in_app_purchase_platform_interface/in_app_purchase_platform_inte
 import 'package:kundli/api.dart';
 import 'package:kundli/main.dart';
 import 'package:kundli/pay/gateway.dart';
+import 'package:kundli/pay/native_checkout.dart';
 import 'package:kundli/pay/play.dart';
 import 'package:kundli/payments.dart';
 import 'package:kundli/state.dart';
@@ -368,12 +369,12 @@ void main() {
     expect(shop.restored, 1);
   });
 
-  test('the Android app has Play, a test machine has no gateway sheet', () {
+  test('the Android app has Play, the native gateway sheet', () {
     final container = ProviderContainer();
     addTearDown(container.dispose);
     debugDefaultTargetPlatformOverride = TargetPlatform.android;
     expect(container.read(playShopProvider), isA<GooglePlayShop>());
-    expect(container.read(checkoutProvider), isNull);
+    expect(container.read(checkoutProvider), isA<NativeCheckout>());
     debugDefaultTargetPlatformOverride = null;
   });
 }

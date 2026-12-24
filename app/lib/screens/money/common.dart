@@ -194,7 +194,7 @@ class PayStep extends ConsumerWidget {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     final path = '${quote['path']}';
-    final provider = ref.watch(paymentProvidersProvider)[path];
+    final provider = providerFor(ref.watch(paymentProvidersProvider), quote, ref.watch(platformProvider));
     if (provider == null) {
       return Row(
         children: [
