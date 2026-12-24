@@ -3187,7 +3187,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuRptFloor => 'मंज़िल';
 
   @override
-  String get vastuRptFacing => 'मुख्य द्वार की दिशा';
+  String get vastuRptFacing => 'मुख्य दरवाज़े की दिशा';
 
   @override
   String get vastuRptSummary => 'सारांश';
@@ -3236,7 +3236,7 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get vastuRptNoStar => 'जन्म नक्षत्र से तुलना के लिए स्वामी की कुंडली जोड़ें।';
+  String get vastuRptNoStar => 'जन्म नक्षत्र से तुलना के लिए मालिक की कुंडली जोड़ें।';
 
   @override
   String get vastuRptMuhurta => 'मुहूर्त';
@@ -3257,7 +3257,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vastuRptLadder3 =>
-      'ढाँचे में बदलाव के लिए योग्य आर्किटेक्ट या इंजीनियर से सलाह लें और स्थानीय निर्माण नियम मानें।';
+      'ढाँचे में बदलाव के लिए योग्य वास्तुकार या इंजीनियर से सलाह लें और स्थानीय निर्माण नियम मानें।';
 
   @override
   String get vastuRptAppendix => 'ग्रंथ संदर्भ';
@@ -3347,7 +3347,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuRptDir_NW => 'वायव्य';
 
   @override
-  String get vastuRptRoom_entrance => 'मुख्य द्वार';
+  String get vastuRptRoom_entrance => 'मुख्य दरवाज़ा';
 
   @override
   String get vastuRptRoom_kitchen => 'रसोई';
@@ -3480,7 +3480,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vastuDisclaimer =>
-      'पारंपरिक मार्गदर्शन; इंजीनियरिंग, चिकित्सा, कानूनी या वित्तीय सलाह नहीं और किसी परिणाम का वादा नहीं।';
+      'पारंपरिक मार्गदर्शन; इंजीनियरिंग, चिकित्सा, कानूनी या आर्थिक सलाह नहीं और किसी परिणाम का वादा नहीं।';
 
   @override
   String get vastuAddProperty => 'नई संपत्ति जोड़ें';
@@ -3540,7 +3540,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuFloorOfHome => 'मंज़िल संख्या (वैकल्पिक)';
 
   @override
-  String get vastuFacing => 'मुख्य द्वार की दिशा';
+  String get vastuFacing => 'मुख्य दरवाज़े की दिशा';
 
   @override
   String get vastuNotKnown => 'पता नहीं';
@@ -3576,31 +3576,31 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuField_floor => 'मंज़िल';
 
   @override
-  String get vastuField_facing => 'द्वार की दिशा';
+  String get vastuField_facing => 'दरवाज़े की दिशा';
 
   @override
   String get vastuZone_N => 'उत्तर';
 
   @override
-  String get vastuZone_NE => 'ईशान';
+  String get vastuZone_NE => 'उत्तर-पूर्व (ईशान)';
 
   @override
   String get vastuZone_E => 'पूर्व';
 
   @override
-  String get vastuZone_SE => 'आग्नेय';
+  String get vastuZone_SE => 'दक्षिण-पूर्व (आग्नेय)';
 
   @override
   String get vastuZone_S => 'दक्षिण';
 
   @override
-  String get vastuZone_SW => 'नैऋत्य';
+  String get vastuZone_SW => 'दक्षिण-पश्चिम (नैऋत्य)';
 
   @override
   String get vastuZone_W => 'पश्चिम';
 
   @override
-  String get vastuZone_NW => 'वायव्य';
+  String get vastuZone_NW => 'उत्तर-पश्चिम (वायव्य)';
 
   @override
   String get vastuZone_center => 'मध्य भाग';
@@ -3641,7 +3641,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuToolRoom => 'कमरा';
 
   @override
-  String get vastuDoor => 'मुख्य द्वार';
+  String get vastuDoor => 'मुख्य दरवाज़ा';
 
   @override
   String get vastuToolWater => 'पानी';
@@ -3662,7 +3662,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuFinishOutline => 'रेखा पूरी करें';
 
   @override
-  String get vastuWidth => 'चौड़ाई (पूर्व-पश्चिम)';
+  String get vastuWidth => 'चौड़ाई (बाएँ-दाएँ)';
 
   @override
   String get vastuDepth => 'गहराई (ऊपर-नीचे)';
@@ -3728,7 +3728,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuHintSelect => 'कमरे पर टैप करें; खींचकर खिसकाएँ। दो उँगलियों से ज़ूम करें।';
 
   @override
-  String get vastuHintOutline => 'कोनों पर क्रम से टैप करें, या आयत चुनें।';
+  String get vastuHintOutline => 'कोनों पर क्रम से टैप करें (कम से कम ३), या आयत चुनें।';
 
   @override
   String get vastuHintRoom => 'खींचकर कमरा बनाएँ या टैप करें।';
@@ -3777,7 +3777,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuRoom_dining => 'भोजन कक्ष';
 
   @override
-  String get vastuRoom_store => 'भंडार';
+  String get vastuRoom_store => 'अन्न भंडार';
 
   @override
   String get vastuRoom_staircase => 'सीढ़ी';
@@ -3810,7 +3810,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuRoom_utensil_store => 'बर्तन कक्ष';
 
   @override
-  String get vastuRoom_treasury => 'कोषागार / अन्न भंडार';
+  String get vastuRoom_treasury => 'तिजोरी कक्ष';
 
   @override
   String get vastuTree_peepal => 'पीपल';
@@ -3918,7 +3918,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuResult_unpleasant => 'अप्रिय';
 
   @override
-  String get vastuObstructions => 'द्वार के सामने क्या है';
+  String get vastuObstructions => 'दरवाज़े के सामने क्या है';
 
   @override
   String get vastuObstruction_tree => 'पेड़';
@@ -3948,7 +3948,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuObstruction_crossroad => 'चौराहा';
 
   @override
-  String get vastuDoorFaults => 'द्वार के बारे में देखी बातें';
+  String get vastuDoorFaults => 'दरवाज़े के बारे में देखी बातें';
 
   @override
   String get vastuDoorFault_self_opening => 'अपने आप खुलता है';
@@ -3963,7 +3963,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuDoorFault_too_low => 'बहुत नीचा';
 
   @override
-  String get vastuDoorFault_door_over_door => 'द्वार के ऊपर द्वार';
+  String get vastuDoorFault_door_over_door => 'दरवाज़े के ऊपर दरवाज़ा';
 
   @override
   String get vastuDoorFault_narrow => 'सँकरा';
@@ -3984,7 +3984,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuDoorFault_centre => 'दीवार के ठीक बीच में';
 
   @override
-  String get vastuObstructionDistance => 'द्वार के सामने की वस्तु की दूरी';
+  String get vastuObstructionDistance => 'दरवाज़े के सामने की वस्तु की दूरी';
 
   @override
   String get vastuBuildingHeight => 'इमारत की ऊँचाई';
@@ -4011,14 +4011,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuMetalHint => 'लोहे, फ़्रिज, मोटर और चुंबक से दूर खड़े हों।';
 
   @override
-  String get vastuDegrees => 'दिशा-सूचक के अंश (0 से 360)';
+  String get vastuDegrees => 'दिशा-सूचक के अंश (० से ३६०)';
 
   @override
   String get vastuDegreesHelp =>
       'नक्शे के ऊपरी भाग की दिशा दिशा-सूचक पर पढ़कर लिखें। या नक्शा टैब में उत्तर का तीर घुमाएँ।';
 
   @override
-  String get vastuBadDegrees => '0 से 360 के बीच अंश लिखें।';
+  String get vastuBadDegrees => '० से ३६० के बीच अंश लिखें।';
 
   @override
   String get vastuTakeReading => 'नाप दर्ज करें';
@@ -4068,11 +4068,6 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String vastuZone32(String zone) {
-    return '३२ भागों में: $zone';
-  }
-
-  @override
   String get vastuUseNorthHelp => 'फ़ोन नक्शे के ऊपरी भाग की ओर रहा हो तो यह दिशा नक्शे पर लगाएँ।';
 
   @override
@@ -4113,14 +4108,14 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
-  String get vastuTapSquare => 'पद का विवरण देखने के लिए टैप करें; दो उँगलियों से बड़ा करें।';
+  String get vastuTapSquare => 'पद (खाना) का विवरण देखने के लिए टैप करें; दो उँगलियों से बड़ा करें।';
 
   @override
   String get vastuInSquares => 'किस पद में क्या';
 
   @override
   String vastuEntrancePada(String pada) {
-    return 'मुख्य द्वार का पद: $pada';
+    return 'मुख्य दरवाज़े का पद (खाना): $pada';
   }
 
   @override
@@ -4174,7 +4169,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuCategory_mandala => 'मंडल';
 
   @override
-  String get vastuCategory_entrance => 'प्रवेश द्वार';
+  String get vastuCategory_entrance => 'प्रवेश दरवाज़ा';
 
   @override
   String get vastuCategory_room_placement => 'कमरों का स्थान';
@@ -4204,13 +4199,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuFact_rooms => 'कमरे';
 
   @override
-  String get vastuFact_entrance => 'मुख्य द्वार';
+  String get vastuFact_entrance => 'मुख्य दरवाज़ा';
 
   @override
-  String get vastuFact_obstructions => 'द्वार के सामने की चीज़ें';
+  String get vastuFact_obstructions => 'दरवाज़े के सामने की चीज़ें';
 
   @override
-  String get vastuFact_door_faults => 'द्वार का निरीक्षण';
+  String get vastuFact_door_faults => 'दरवाज़े का निरीक्षण';
 
   @override
   String get vastuFact_water => 'पानी का स्थान';
@@ -4233,7 +4228,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuSource => 'आधार';
 
   @override
-  String get vastuTraditional => 'पारंपरिक मार्गदर्शक नियम';
+  String get vastuTraditional => 'पारंपरिक मान्यता';
 
   @override
   String get vastuText_brihat_samhita => 'बृहत्संहिता';
@@ -4277,7 +4272,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuAyadiIntro => 'लंबाई और चौड़ाई से पारंपरिक सात आयादि मान देखें।';
 
   @override
-  String get vastuLength => 'लंबाई';
+  String get vastuLength => 'लंबाई (बड़ी भुजा)';
 
   @override
   String get vastuBreadth => 'चौड़ाई';
@@ -4350,7 +4345,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuMuhurta_bhoomi_puja => 'भूमि पूजन';
 
   @override
-  String get vastuMuhurta_door_fixing => 'द्वार स्थापना';
+  String get vastuMuhurta_door_fixing => 'दरवाज़ा स्थापना';
 
   @override
   String get vastuMuhurta_griha_pravesh => 'गृह प्रवेश';
@@ -4390,4 +4385,86 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vastuExpertNotes => 'विशेषज्ञ की टिप्पणियाँ';
+
+  @override
+  String get vastuOutlineSaved => 'बाहरी रेखा पूरी करके सहेज ली।';
+
+  @override
+  String get vastuLeaveTitle => 'सहेजे बिना बाहर जाएँ?';
+
+  @override
+  String get vastuLeaveAsk => 'आपके हाल के बदलाव अभी सहेजे नहीं गए हैं। बाहर जाने पर वे मिट जाएँगे।';
+
+  @override
+  String get vastuLeaveYes => 'बाहर जाएँ';
+
+  @override
+  String get vastuReloadAsk => 'इस स्क्रीन के बिना सहेजे बदलाव मिट जाएँगे।';
+
+  @override
+  String get vastuConflictHelp => 'नक्शा कहीं और बदला गया है। यहाँ के आपके बदलाव सहेजे नहीं गए।';
+
+  @override
+  String get vastuShowsSaved => 'सभी बदलाव सहेजे नहीं गए हैं। यहाँ सहेजा हुआ नक्शा दिखाया गया है।';
+
+  @override
+  String get vastuAyadiNote => 'ये सूत्र पारंपरिक मान्यता हैं; मूल ग्रंथ में जाँचे नहीं गए।';
+
+  @override
+  String vastuPadaName(String side, String n) {
+    return '$side ओर, क्रमांक $n';
+  }
+
+  @override
+  String get vastuZone_NNE => 'उत्तर-ईशान';
+
+  @override
+  String get vastuZone_ENE => 'पूर्व-ईशान';
+
+  @override
+  String get vastuZone_ESE => 'पूर्व-आग्नेय';
+
+  @override
+  String get vastuZone_SSE => 'दक्षिण-आग्नेय';
+
+  @override
+  String get vastuZone_SSW => 'दक्षिण-नैऋत्य';
+
+  @override
+  String get vastuZone_WSW => 'पश्चिम-नैऋत्य';
+
+  @override
+  String get vastuZone_WNW => 'पश्चिम-वायव्य';
+
+  @override
+  String get vastuZone_NNW => 'उत्तर-वायव्य';
+
+  @override
+  String vastuShortPage(String n) {
+    return 'पृ. $n';
+  }
+
+  @override
+  String get vastuNoRuleTitle => 'जिनके बारे में कुछ नहीं कहा गया';
+
+  @override
+  String vastuNoRuleRooms(String rooms) {
+    return 'इन कमरों के बारे में कोई नियम नहीं: $rooms';
+  }
+
+  @override
+  String vastuSilentHere(String name) {
+    return '$name: इस स्थान के बारे में कुछ नहीं कहा गया।';
+  }
+
+  @override
+  String get vastuLengthShorter =>
+      'लंबाई यानी बड़ी भुजा। यहाँ लंबाई चौड़ाई से कम दी गई है; जाँच लें कि दोनों माप आपस में बदल तो नहीं गए।';
+
+  @override
+  String get vastuEntranceUnclear =>
+      'दरवाज़े की दीवार दो दिशाओं के बीचोंबीच पड़ती है, इसलिए दरवाज़े का पद अभी तय नहीं हो सकता। दिशा दोबारा नापें।';
+
+  @override
+  String get vastuFact_entrance_unclear => 'दरवाज़े की अस्पष्ट दिशा';
 }

@@ -20,9 +20,12 @@ class ChecksTab extends ConsumerWidget {
     return PageBody(
       maxWidth: 700,
       children: [
+        SavedNote(plan),
         Loader<Json>(
           id: lang,
           load: () async {
+            // not during the build that started this load: saving tells its listeners at once
+            await null;
             await plan.flush();
             return ref.read(vastuApiProvider).checks(plan.propertyId, lang);
           },
@@ -31,6 +34,29 @@ class ChecksTab extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Says so when what is shown comes from the saved plan while the screen holds other changes.
+class SavedNote extends StatelessWidget {
+  const SavedNote(this.plan, {super.key});
+
+  final PlanController plan;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: plan,
+    builder: (context, _) => plan.state == SaveState.failed || plan.state == SaveState.conflict
+        ? Panel(
+            child: Row(
+              children: [
+                Icon(Icons.sync_problem_outlined, color: context.tokens.attention),
+                const SizedBox(width: 8),
+                Expanded(child: Text(context.l.vastuShowsSaved)),
+              ],
+            ),
+          )
+        : const SizedBox.shrink(),
+  );
 }
 
 /// The reply of `GET /checks` (also the snapshot an expert sees): counts first, strengths, then what to look at.
@@ -94,6 +120,21 @@ class ChecksView extends ConsumerWidget {
               ],
             ),
           ),
+        if ([data['no_rule_rooms'], data['silent_rooms'], data['silent_trees']].any((v) => v is List && v.isNotEmpty))
+          Panel(
+            title: l.vastuNoRuleTitle,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                if (data['no_rule_rooms'] case final List<dynamic> types when types.isNotEmpty)
+                  Text(l.vastuNoRuleRooms([for (final t in types) vk(context, 'vastuRoom', t)].join(', '))),
+                for (final r in jsonList(data['silent_rooms']))
+                  Text(l.vastuSilentHere(_numbered(context, 'vastuRoom', r['type'], r['index'], lang))),
+                for (final t in jsonList(data['silent_trees']))
+                  Text(l.vastuSilentHere(_numbered(context, 'vastuTree', t['species'], t['index'], lang))),
+              ],
+            ),
+          ),
         for (final band in ['favourable', 'needs_attention', 'neutral'])
           if (results.any((r) => r['band'] == band))
             Card(
@@ -132,6 +173,10 @@ class ChecksView extends ConsumerWidget {
     );
   }
 }
+
+/// "Kitchen (2)": the number is the place in the room or tree list, as the mandala tab numbers them.
+String _numbered(BuildContext context, String group, Object? id, Object? index, String lang) =>
+    '${vk(context, group, id)}${index is int ? ' (${digits(index + 1, lang)})' : ''}';
 
 class _Result extends StatelessWidget {
   const _Result(this.result, this.band, {this.step = false});

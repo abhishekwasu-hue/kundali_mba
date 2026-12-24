@@ -67,7 +67,11 @@ class _GuideState extends ConsumerState<SiteGuideScreen> {
                             if (r['basis'] != null)
                               Padding(
                                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                                child: Citation(basis: asJson(r['basis']), sourceType: r['source_type'] as String?),
+                                child: Citation(
+                                  basis: asJson(r['basis']),
+                                  sourceType: r['source_type'] as String?,
+                                  about: r['text'] as String?,
+                                ),
                               ),
                         ],
                       ),

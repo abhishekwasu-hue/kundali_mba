@@ -3731,7 +3731,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuHintSelect => 'Tap a room; drag to move. Pinch to zoom.';
 
   @override
-  String get vastuHintOutline => 'Tap the corners in order, or use a rectangle.';
+  String get vastuHintOutline => 'Tap the corners in order (at least 3), or use a rectangle.';
 
   @override
   String get vastuHintRoom => 'Drag to draw a room, or tap.';
@@ -3780,7 +3780,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuRoom_dining => 'Dining';
 
   @override
-  String get vastuRoom_store => 'Store';
+  String get vastuRoom_store => 'Grain store';
 
   @override
   String get vastuRoom_staircase => 'Staircase';
@@ -3813,7 +3813,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuRoom_utensil_store => 'Utensil store';
 
   @override
-  String get vastuRoom_treasury => 'Treasury / granary';
+  String get vastuRoom_treasury => 'Treasury';
 
   @override
   String get vastuTree_peepal => 'Peepal';
@@ -4071,11 +4071,6 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String vastuZone32(String zone) {
-    return 'Of 32 sectors: $zone';
-  }
-
-  @override
   String get vastuUseNorthHelp => 'If you pointed the way the plan\'s top points, use this on the plan.';
 
   @override
@@ -4116,7 +4111,7 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get vastuTapSquare => 'Tap a square for details; pinch to enlarge.';
+  String get vastuTapSquare => 'Tap a square to see its details; pinch to zoom.';
 
   @override
   String get vastuInSquares => 'What falls where';
@@ -4280,7 +4275,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuAyadiIntro => 'See the seven traditional Ayadi values for a length and breadth.';
 
   @override
-  String get vastuLength => 'Length';
+  String get vastuLength => 'Length (longer side)';
 
   @override
   String get vastuBreadth => 'Breadth';
@@ -4393,4 +4388,87 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vastuExpertNotes => 'Expert\'s notes';
+
+  @override
+  String get vastuOutlineSaved => 'The outline was closed and kept.';
+
+  @override
+  String get vastuLeaveTitle => 'Leave without saving?';
+
+  @override
+  String get vastuLeaveAsk => 'Your latest changes are not saved yet. They are lost if you leave.';
+
+  @override
+  String get vastuLeaveYes => 'Leave';
+
+  @override
+  String get vastuReloadAsk => 'The changes on this screen that are not saved will be lost.';
+
+  @override
+  String get vastuConflictHelp => 'This plan was changed elsewhere. Your changes here are not saved.';
+
+  @override
+  String get vastuShowsSaved => 'Not all changes are saved. This shows the saved plan.';
+
+  @override
+  String get vastuAyadiNote =>
+      'These formulas are traditional beliefs; they have not been checked in the original text.';
+
+  @override
+  String vastuPadaName(String side, String n) {
+    return '$side side, number $n';
+  }
+
+  @override
+  String get vastuZone_NNE => 'North-north-east';
+
+  @override
+  String get vastuZone_ENE => 'East-north-east';
+
+  @override
+  String get vastuZone_ESE => 'East-south-east';
+
+  @override
+  String get vastuZone_SSE => 'South-south-east';
+
+  @override
+  String get vastuZone_SSW => 'South-south-west';
+
+  @override
+  String get vastuZone_WSW => 'West-south-west';
+
+  @override
+  String get vastuZone_WNW => 'West-north-west';
+
+  @override
+  String get vastuZone_NNW => 'North-north-west';
+
+  @override
+  String vastuShortPage(String n) {
+    return 'p. $n';
+  }
+
+  @override
+  String get vastuNoRuleTitle => 'Where nothing is said';
+
+  @override
+  String vastuNoRuleRooms(String rooms) {
+    return 'No rule is about these rooms: $rooms';
+  }
+
+  @override
+  String vastuSilentHere(String name) {
+    return '$name: nothing is said about this place.';
+  }
+
+  @override
+  String get vastuLengthShorter =>
+      'Length means the longer side. Here the length is smaller than the breadth; please check that the two are not swapped.';
+
+  @override
+  String get vastuEntranceUnclear =>
+      'The door wall faces almost exactly between two directions, so no place can be given for the door yet. Please measure the direction again.';
+
+  @override
+  String get vastuFact_entrance_unclear => 'unclear door direction';
 }

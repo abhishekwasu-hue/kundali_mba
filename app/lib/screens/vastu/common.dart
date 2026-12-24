@@ -115,16 +115,32 @@ class BandTag extends StatelessWidget {
 
 /// Where a rule comes from, behind an expander.
 class Citation extends ConsumerWidget {
-  const Citation({super.key, required this.basis, this.sourceType});
+  const Citation({super.key, required this.basis, this.sourceType, this.about});
 
   final Json basis;
   final String? sourceType;
+
+  /// The rule the source belongs to, where the screen does not already show it above.
+  final String? about;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     final verified = basis['verified'] == true && sourceType != 'modern';
+    final variants = [
+      for (final v in jsonList(basis['variants']))
+        if (v['internal'] != true)
+          if (asJson(v['says'])[lang] case final String says)
+            if (says.isNotEmpty)
+              // an unverified reading is a traditional guideline: no book, verse or page is named for it
+              v['verified'] == false
+                  ? '${l.vastuTraditional}: $says'
+                  : l.vastuVariant(
+                      '${vk(context, 'vastuText', v['text'])} ${digits(v['ref'] ?? '', lang)}'
+                      '${v['pages'] == null ? '' : ', ${l.vastuShortPage(digits(v['pages'], lang))}'}: $says',
+                    ),
+    ];
     final where = [
       vk(context, 'vastuText', basis['text']),
       if (basis['chapter'] != null) l.vastuChapter(digits('${basis['chapter']}', lang)),
@@ -135,15 +151,12 @@ class Citation extends ConsumerWidget {
       tilePadding: EdgeInsets.zero,
       childrenPadding: const EdgeInsets.only(bottom: 8),
       expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-      title: Text(l.vastuSource, style: context.text.labelMedium),
+      title: Text(about == null ? l.vastuSource : '${l.vastuSource}: $about', style: context.text.labelMedium),
       children: [
         Text(verified ? where : l.vastuTraditional, style: context.text.bodySmall),
-        if (verified && basis['quote'] != null) Text('“${basis['quote']}”', style: context.text.bodySmall),
-        for (final v in jsonList(basis['variants']))
-          Text(
-            l.vastuVariant('${vk(context, 'vastuText', v['text'])} ${v['ref'] ?? ''}: ${v['says'] ?? ''}'),
-            style: context.text.bodySmall,
-          ),
+        if (verified && lang == 'en' && basis['quote'] is String)
+          Text('“${basis['quote']}”', style: context.text.bodySmall),
+        for (final line in variants) Text(line, style: context.text.bodySmall),
       ],
     );
   }
@@ -159,15 +172,18 @@ class Pick<T> extends StatelessWidget {
   final ValueChanged<T?> onChanged;
 
   @override
-  Widget build(BuildContext context) => InputDecorator(
-    decoration: InputDecoration(labelText: label),
-    child: DropdownButtonHideUnderline(
-      child: DropdownButton<T>(
-        isExpanded: true,
-        itemHeight: null,
-        value: options.containsKey(value) ? value : null,
-        items: [for (final e in options.entries) DropdownMenuItem<T>(value: e.key, child: Text(e.value))],
-        onChanged: onChanged,
+  // merged, so that a screen reader says the label with the chosen value
+  Widget build(BuildContext context) => MergeSemantics(
+    child: InputDecorator(
+      decoration: InputDecoration(labelText: label),
+      child: DropdownButtonHideUnderline(
+        child: DropdownButton<T>(
+          isExpanded: true,
+          itemHeight: null,
+          value: options.containsKey(value) ? value : null,
+          items: [for (final e in options.entries) DropdownMenuItem<T>(value: e.key, child: Text(e.value))],
+          onChanged: onChanged,
+        ),
       ),
     ),
   );

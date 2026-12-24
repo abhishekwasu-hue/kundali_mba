@@ -8,7 +8,9 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kundli/api.dart';
+import 'package:kundli/l10n/gen/app_localizations.dart';
 import 'package:kundli/main.dart';
+import 'package:kundli/screens/vastu/common.dart';
 import 'package:kundli/screens/vastu/compass.dart';
 import 'package:kundli/screens/vastu/plan_tab.dart';
 import 'package:kundli/screens/vastu/report.dart';
@@ -21,9 +23,10 @@ class Fake {
   Fake({this.features = const ['vastu', 'vastu_report', 'vastu_experts']});
 
   List<String> features;
+  Map<String, dynamic> extraChecks = {}, extraAyadi = {}, extraMandala = {};
   final calls = <String>[];
   final bodies = <String, Object?>{};
-  bool needConsent = false, conflict = false, hasPlan = true;
+  bool needConsent = false, conflict = false, hasPlan = true, offline = false;
   Uint8List? image;
 
   Map<String, dynamic> plan = {
@@ -212,6 +215,7 @@ class Fake {
       case 'GET /vastu/properties/v1/plans/0':
         return hasPlan ? _json({'version': 3, 'plan': plan}) : _json({'detail': 'not found'}, 404);
       case 'PUT /vastu/properties/v1/plans/0':
+        if (offline) throw http.ClientException('offline');
         if (conflict) return _json({'detail': 'conflict'}, 409);
         plan = (bodies[key] as Map)['plan'] as Map<String, dynamic>;
         return _json({'version': 4});
@@ -231,9 +235,9 @@ class Fake {
           'accuracy': 5,
         });
       case 'GET /vastu/properties/v1/mandala':
-        return _json(mandala);
+        return _json({...mandala, ...extraMandala});
       case 'GET /vastu/properties/v1/checks':
-        return _json(checks);
+        return _json({...checks, ...extraChecks});
       case 'POST /vastu/ayadi':
         return _json({
           'values': {
@@ -247,6 +251,7 @@ class Fake {
           'aya_gt_vyaya': true,
           'nakshatra_relation': {'name': 'sampat', 'favourable': true},
           'all_favourable': false,
+          ...extraAyadi,
         });
       case 'POST /vastu/ayadi/find':
         return _json({
@@ -475,8 +480,12 @@ void main() {
     expect((server.bodies['PUT /vastu/properties/v1/plans/0'] as Map)['version'], 3);
     expect((server.bodies['PUT /vastu/properties/v1/plans/0'] as Map)['plan']['obstructions'], ['road']);
     expect(find.text('Plan changed elsewhere'), findsOneWidget);
+    expect(find.textContaining('Your changes here are not saved'), findsOneWidget);
     server.conflict = false;
-    await tap(tester, find.text('Load latest'));
+    await tap(tester, find.text('Load latest').first);
+    // asked before the changes are thrown away
+    expect(find.textContaining('will be lost'), findsOneWidget);
+    await tap(tester, find.widgetWithText(FilledButton, 'Load latest').last);
     expect(find.text('Saved.'), findsOneWidget);
   });
 
@@ -526,7 +535,8 @@ void main() {
     await openTab(tester, 'mandala');
     expect(server.calls.any((c) => c.startsWith('GET /vastu/properties/v1/mandala?grid=81&floor=0')), isTrue);
     expect(find.semantics.byLabel('Row 1, column 9; Agni'), findsOne);
-    expect(find.text('Main door square: N5'), findsOneWidget);
+    expect(find.textContaining('North side, number 5'), findsOneWidget);
+    expect(find.textContaining('N5'), findsNothing);
     await tap(tester, find.byKey(const ValueKey('layer_deities')));
     await tap(tester, find.text('64 squares'));
     expect(server.calls.any((c) => c.contains('grid=64')), isTrue);
@@ -544,7 +554,8 @@ void main() {
     await tap(tester, find.byKey(const ValueKey('ayCalculate')));
     expect(server.bodies['POST /vastu/ayadi'], {'length': 24.0, 'breadth': 16.0, 'unit': 'hasta', 'profile_id': 'p1'});
     expect(find.text('Aya: 12'), findsOneWidget);
-    expect(find.text('Crow'), findsOneWidget);
+    expect(find.text('Yoni: 8 · Crow'), findsOneWidget);
+    expect(find.textContaining('not been checked in the original text'), findsOneWidget);
     await tap(tester, find.byKey(const ValueKey('ayFind')));
     expect(find.text('25 × 17'), findsOneWidget);
 
@@ -577,6 +588,273 @@ void main() {
     await tester.enterText(find.byType(TextField), 'Keep the centre open.');
     await tap(tester, find.widgetWithText(FilledButton, 'Save'));
     expect(server.bodies['POST /vastu/shares/s1/notes'], {'text': 'Keep the centre open.'});
+    expect(find.text(disclaimer), findsOneWidget);
+  });
+
+  Map<String, dynamic> saved(Fake server) =>
+      (server.bodies['PUT /vastu/properties/v1/plans/0'] as Map)['plan'] as Map<String, dynamic>;
+
+  Future<void> closeSheet(WidgetTester tester) async {
+    await tester.tapAt(const Offset(5, 5));
+    await settle(tester);
+  }
+
+  void go(WidgetTester tester, String path) => GoRouter.of(tester.element(find.byType(Scaffold).first)).go(path);
+
+  /// Taps the corners of an outline on an empty plan.
+  Future<void> drawCorners(WidgetTester tester, int count) async {
+    await tap(tester, find.byKey(const ValueKey('tool_outline')));
+    final centre = tester.getCenter(find.byKey(const ValueKey('vastuCanvas')));
+    const corners = [Offset(-80, -80), Offset(80, -80), Offset(80, 80), Offset(-80, 80)];
+    for (final c in corners.take(count)) {
+      await tester.tapAt(centre + c);
+      await settle(tester);
+    }
+  }
+
+  testWidgets('the room list follows every change, and removes the room that was tapped', (tester) async {
+    final server = Fake();
+    server.plan['rooms'] = [
+      for (final type in ['kitchen', 'puja', 'toilet'])
+        {
+          'type': type,
+          'polygon': [
+            [0, 0],
+            [5, 0],
+            [5, 5],
+          ],
+        },
+    ];
+    await start(tester, server, '/vastu/property/v1', size: const Size(390, 900));
+    await tap(tester, find.text('Room list'));
+    await tap(tester, find.byTooltip('Remove: Kitchen'));
+    expect(find.byTooltip('Remove: Kitchen'), findsNothing);
+    await tap(tester, find.byTooltip('Remove: Toilet'));
+    await settle(tester);
+    expect([for (final r in saved(server)['rooms'] as List) r['type']], ['puja']);
+  });
+
+  testWidgets('several choices in the site details are all kept', (tester) async {
+    final server = Fake();
+    await start(tester, server, '/vastu/property/v1', size: const Size(390, 900));
+    await tap(tester, find.byKey(const ValueKey('siteDetails')));
+    await tap(tester, find.widgetWithText(FilterChip, 'Road'));
+    await tap(tester, find.widgetWithText(FilterChip, 'Well'));
+    await settle(tester);
+    expect(saved(server)['obstructions'], ['road', 'well']);
+    expect(tester.widget<FilterChip>(find.widgetWithText(FilterChip, 'Road')).selected, isTrue);
+  });
+
+  testWidgets('a typed north is kept when the sheet is closed without pressing done', (tester) async {
+    final server = Fake();
+    await start(tester, server, '/vastu/property/v1', size: const Size(390, 900));
+    await tap(tester, find.byKey(const ValueKey('siteDetails')));
+    await tester.enterText(find.byKey(const ValueKey('northDegrees')), '135');
+    await closeSheet(tester);
+    await settle(tester);
+    expect(saved(server)['north_deg'], 135);
+  });
+
+  testWidgets('changing the unit converts the numbers', (tester) async {
+    final server = Fake();
+    server.plan['building_height'] = 10;
+    await start(tester, server, '/vastu/property/v1', size: const Size(390, 900));
+    await tap(tester, find.byKey(const ValueKey('siteDetails')));
+    await tap(tester, find.text('Feet'));
+    await tap(tester, find.text('Metres').last);
+    await settle(tester);
+    expect(saved(server)['units'], 'm');
+    expect((saved(server)['outline'] as List)[2], [9.14, 12.19]);
+    expect((saved(server)['entrance'] as Map)['point'], [4.57, 0.0]);
+    expect(saved(server)['building_height'], 3.05);
+  });
+
+  testWidgets('the drawing keeps its place when the row of controls changes', (tester) async {
+    await start(tester, Fake(), '/vastu/property/v1', size: const Size(360, 740));
+    final canvas = find.byKey(const ValueKey('vastuCanvas'));
+    final before = tester.getRect(canvas);
+    for (final tool in ['outline', 'room', 'tree', 'north', 'select']) {
+      await tap(tester, find.byKey(ValueKey('tool_$tool')));
+      expect(tester.getRect(canvas), before, reason: tool);
+    }
+  });
+
+  testWidgets('finish and cancel of an outline are on a narrow screen', (tester) async {
+    for (final lang in ['mr', 'hi', 'en']) {
+      final server = Fake()..hasPlan = false;
+      await start(tester, server, '/vastu/property/v1', size: const Size(360, 740), lang: lang);
+      await drawCorners(tester, 3);
+      expect(tester.getRect(find.byType(FilledButton).first).right, lessThanOrEqualTo(360), reason: lang);
+      expect(tester.getRect(find.byIcon(Icons.close)).right, lessThanOrEqualTo(360), reason: lang);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('a half drawn outline is closed and saved on another tool, tab or screen', (tester) async {
+    for (final leave in ['tool', 'tab', 'screen']) {
+      final server = Fake()..hasPlan = false;
+      await start(tester, server, '/vastu/property/v1', size: const Size(390, 900));
+      await drawCorners(tester, 3);
+      expect(server.calls.where((c) => c.startsWith('PUT')), isEmpty);
+      switch (leave) {
+        case 'tool':
+          await tap(tester, find.byKey(const ValueKey('tool_room')));
+        case 'tab':
+          await openTab(tester, 'checks');
+        default:
+          go(tester, '/vastu');
+          await settle(tester);
+      }
+      await settle(tester);
+      expect((saved(server)['outline'] as List).length, 3, reason: leave);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('offline: warned before leaving, and saved by itself when back', (tester) async {
+    final server = Fake()..offline = true;
+    await start(tester, server, '/vastu/property/v1', size: const Size(390, 900));
+    await tap(tester, find.byKey(const ValueKey('siteDetails')));
+    await tap(tester, find.widgetWithText(FilterChip, 'Road'));
+    await closeSheet(tester);
+    expect(find.text('Not saved'), findsOneWidget);
+    go(tester, '/vastu');
+    await settle(tester);
+    expect(find.text('Leave without saving?'), findsOneWidget);
+    await tap(tester, find.text('Cancel'));
+    expect(find.byKey(const ValueKey('vastuCanvas')), findsOneWidget);
+    await openTab(tester, 'checks');
+    expect(find.textContaining('shows the saved plan'), findsOneWidget);
+    server.offline = false;
+    await tester.pump(const Duration(seconds: 31));
+    await settle(tester);
+    expect(saved(server)['obstructions'], ['road']);
+    expect(find.textContaining('shows the saved plan'), findsNothing);
+    go(tester, '/vastu');
+    await settle(tester);
+    expect(find.text('Leave without saving?'), findsNothing);
+  });
+
+  testWidgets('leaving anyway drops the unsaved change', (tester) async {
+    final server = Fake()..conflict = true;
+    await start(tester, server, '/vastu/property/v1', size: const Size(390, 900));
+    await tap(tester, find.byKey(const ValueKey('siteDetails')));
+    await tap(tester, find.widgetWithText(FilterChip, 'Road'));
+    await closeSheet(tester);
+    go(tester, '/vastu');
+    await settle(tester);
+    await tap(tester, find.widgetWithText(FilledButton, 'Leave'));
+    expect(find.text('Add a property'), findsOneWidget);
+  });
+
+  testWidgets('tab switches keep readings, Ayadi input and results', (tester) async {
+    await start(tester, Fake(), '/vastu/property/v1', size: const Size(390, 1600));
+    await openTab(tester, 'compass');
+    await tester.enterText(find.byKey(const ValueKey('degrees')), '90');
+    await tap(tester, find.byKey(const ValueKey('takeReading')));
+    await openTab(tester, 'ayadi');
+    await tester.enterText(find.byKey(const ValueKey('ayLength')), '24');
+    await tester.enterText(find.byKey(const ValueKey('ayBreadth')), '16');
+    await tap(tester, find.byKey(const ValueKey('ayCalculate')));
+    await openTab(tester, 'muhurta');
+    await tap(tester, find.byKey(const ValueKey('muhFind')));
+    await openTab(tester, 'plan');
+    await openTab(tester, 'compass');
+    expect(find.textContaining('Reading 1'), findsOneWidget);
+    await openTab(tester, 'ayadi');
+    expect(find.text('24'), findsOneWidget);
+    expect(find.text('Yoni: 8 · Crow'), findsOneWidget);
+    await openTab(tester, 'muhurta');
+    expect(find.text('10 January'), findsOneWidget);
+  });
+
+  testWidgets('other readings are shown in the reader\'s language only', (tester) async {
+    Map<String, dynamic> basis(List<Map<String, dynamic>> variants) => {
+      'text': 'brihat_samhita',
+      'verified': true,
+      'quote': 'an English quote',
+      'variants': variants,
+    };
+    final data = basis([
+      {
+        'text': 'mayamata',
+        'ref': '1',
+        'pages': 26,
+        'says': {'mr': 'दुसरे', 'en': 'second view'},
+      },
+      {'text': 'manasara', 'ref': '2', 'says': 'raw english only'},
+      {'text': 'open_point', 'ref': 'V3', 'says': 'internal note', 'internal': true},
+      {
+        'text': 'manasara',
+        'ref': '3',
+        'says': {'mr': 'तिसरे', 'en': 'third view'},
+        'verified': false,
+      },
+    ]);
+    for (final lang in ['mr', 'en']) {
+      final server = Fake();
+      final prefs = await (() async {
+        SharedPreferences.setMockInitialValues({'lang': lang});
+        return SharedPreferences.getInstance();
+      })();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            apiProvider.overrideWithValue(Api(prefs, client: MockClient(server.handle), base: 'http://x/api/v1')),
+          ],
+          child: MaterialApp(
+            localizationsDelegates: AppLocalizations.localizationsDelegates,
+            supportedLocales: AppLocalizations.supportedLocales,
+            locale: Locale(lang),
+            home: Scaffold(
+              body: ListView(children: [Citation(basis: data)]),
+            ),
+          ),
+        ),
+      );
+      await settle(tester);
+      await tester.tap(find.byType(ExpansionTile));
+      await settle(tester);
+      expect(find.textContaining('raw english'), findsNothing, reason: lang);
+      expect(find.textContaining(lang == 'mr' ? 'पृ. २६: दुसरे' : 'p. 26: second view'), findsOneWidget);
+      expect(find.textContaining('internal note'), findsNothing, reason: lang);
+      expect(find.textContaining('English quote'), lang == 'en' ? findsOneWidget : findsNothing, reason: lang);
+      // no book or verse is named for an unverified reading
+      expect(find.text(lang == 'mr' ? 'पारंपरिक संकेत: तिसरे' : 'Traditional guideline: third view'), findsOneWidget);
+      await tester.pumpWidget(const SizedBox());
+    }
+  });
+
+  testWidgets('rooms without a rule, a short length and an unclear door are all said', (tester) async {
+    final server = Fake();
+    server.extraChecks = {
+      'no_rule_rooms': ['balcony'],
+      'silent_rooms': [
+        {'type': 'toilet', 'index': 1},
+      ],
+      'silent_trees': [
+        {'species': 'peepal', 'index': 0},
+      ],
+    };
+    server.extraAyadi = {'length_shorter': true};
+    server.extraMandala = {'entrance_pada': null, 'entrance_cell': null, 'entrance_unclear': true};
+    await start(tester, server, '/vastu/property/v1', size: const Size(390, 2400));
+    await openTab(tester, 'mandala');
+    expect(find.textContaining('no place can be given'), findsOneWidget);
+    await openTab(tester, 'checks');
+    expect(find.text('No rule is about these rooms: Balcony'), findsOneWidget);
+    expect(find.text('Toilet (2): nothing is said about this place.'), findsOneWidget);
+    expect(find.text('Peepal (1): nothing is said about this place.'), findsOneWidget);
+    await openTab(tester, 'ayadi');
+    await tester.enterText(find.byKey(const ValueKey('ayLength')), '10');
+    await tester.enterText(find.byKey(const ValueKey('ayBreadth')), '16');
+    await tap(tester, find.byKey(const ValueKey('ayCalculate')));
+    expect(find.textContaining('Length means the longer side'), findsOneWidget);
+  });
+
+  testWidgets('articles of the module carry its disclaimer', (tester) async {
+    await start(tester, Fake(features: const ['vastu', 'learn']), '/learn/vastu-what');
     expect(find.text(disclaimer), findsOneWidget);
   });
 

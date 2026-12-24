@@ -86,7 +86,11 @@ class CompassTab extends ConsumerStatefulWidget {
   ConsumerState<CompassTab> createState() => _CompassState();
 }
 
-class _CompassState extends ConsumerState<CompassTab> with Busy {
+class _CompassState extends ConsumerState<CompassTab> with Busy, AutomaticKeepAliveClientMixin {
+  // readings survive a visit to another tab
+  @override
+  bool get wantKeepAlive => true;
+
   StreamSubscription<Heading>? _sub;
   final _recent = <double>[];
   Heading? _now;
@@ -153,13 +157,21 @@ class _CompassState extends ConsumerState<CompassTab> with Busy {
     final done = context.l.vastuNorthSet;
     if (widget.plan.state == SaveState.loading) await widget.plan.load();
     // the plan's top pointed this way, so true north is that far the other way round
+    if (!mounted) return;
+    if (!widget.plan.ready) return toast(context.message(widget.plan.error!));
     widget.plan.edit((d) => d['north_deg'] = ((360 - trueHeading) % 360 * 10).round() / 10);
     await widget.plan.flush();
-    if (mounted) toast(done);
+    if (!mounted) return;
+    toast(switch (widget.plan.state) {
+      SaveState.saved => done,
+      SaveState.conflict => context.l.vastuConflictHelp,
+      _ => context.l.vastuSaveFailed,
+    });
   }
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     final now = _now;
@@ -246,8 +258,7 @@ class _CompassState extends ConsumerState<CompassTab> with Busy {
                 Text(l.vastuTrue(deg(result['true'])), style: context.text.titleMedium),
                 Text(l.vastuSpread(deg(result['spread']))),
                 Text(l.vastuZone8(zoneName(context, result['zone8']))),
-                Text(l.vastuZone16('${result['zone16']}')),
-                if (result['zone32'] != null) Text(l.vastuZone32('${result['zone32']}')),
+                Text(l.vastuZone16(zoneName(context, result['zone16']))),
                 const SizedBox(height: 8),
                 Text(l.vastuUseNorthHelp, style: context.text.bodySmall),
                 if (result['true'] is num)
