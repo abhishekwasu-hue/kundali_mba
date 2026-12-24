@@ -114,7 +114,7 @@ def create_app() -> FastAPI:
     async def invalid_request(request: Request, error: RequestValidationError):
         try:
             return await request_validation_exception_handler(request, error)
-        except UnicodeEncodeError:  # the refused input is echoed, and a lone surrogate cannot be written out
+        except ValueError:  # the refused input is echoed, and a lone surrogate or NaN cannot be written out
             return JSONResponse({"detail": "badContent"}, 422)
 
     @app.exception_handler(StarletteHTTPException)

@@ -3211,7 +3211,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get vastuRptMagnetic => 'चुंबकीय दिशा';
 
   @override
-  String get vastuRptDeclination => 'चुंबकीय तफावत';
+  String get vastuRptDeclination => 'चुंबकीय विचलन';
 
   @override
   String get vastuRptTrue => 'खरी दिशा';
@@ -3271,7 +3271,101 @@ class AppLocalizationsMr extends AppLocalizations {
   String get vastuRptVerified => 'मूळ ग्रंथात पडताळले';
 
   @override
-  String get vastuRptUnverified => 'पडताळणी बाकी';
+  String get vastuRptTraditional => 'पारंपरिक मार्गदर्शक तत्त्व';
+
+  @override
+  String get vastuRptUnit_ft => 'फूट';
+
+  @override
+  String get vastuRptUnit_m => 'मीटर';
+
+  @override
+  String vastuRptAyadiHasta(String length, String breadth, String cm) {
+    return 'मोजणी पूर्ण हस्तांत: $length × $breadth हस्त (१ हस्त = $cm सेंमी).';
+  }
+
+  @override
+  String vastuRptAyaMore(String aya, String vyaya) {
+    return 'आय ($aya) व्ययापेक्षा ($vyaya) जास्त आहे.';
+  }
+
+  @override
+  String vastuRptAyaNotMore(String aya, String vyaya) {
+    return 'आय ($aya) व्ययापेक्षा ($vyaya) जास्त नाही.';
+  }
+
+  @override
+  String get vastuRptAyaVyaya => 'आय आणि व्यय';
+
+  @override
+  String vastuRptBirthStar(String birth, String house) {
+    return 'जन्मनक्षत्र: $birth; घराचे नक्षत्र: $house.';
+  }
+
+  @override
+  String get vastuRptBirthRelation => 'जन्मनक्षत्राशी तुलना';
+
+  @override
+  String get vastuRptFormulaNote => 'ही सूत्रे पारंपरिक संकेत आहेत; मूळ ग्रंथात पडताळलेली नाहीत.';
+
+  @override
+  String vastuRptAyadiCounts(String favourable, String neutral, String attention) {
+    return 'वरील मोजणीत आयादि तपासण्या धरल्या आहेत: अनुकूल $favourable, सामान्य $neutral, लक्ष द्या $attention.';
+  }
+
+  @override
+  String vastuRptAyadiLook(String what) {
+    return 'आयादि गणितात लक्ष देण्यासारखे: $what.';
+  }
+
+  @override
+  String vastuRptCornerCut(String corner) {
+    return '$corner कोपरा कमी';
+  }
+
+  @override
+  String vastuRptCornerExtended(String corner) {
+    return '$corner कोपरा वाढलेला';
+  }
+
+  @override
+  String get vastuRptCentre => 'मंडलाचा मध्य भाग';
+
+  @override
+  String get vastuRptMarma => 'मर्म स्थाने';
+
+  @override
+  String get vastuRptCategory => 'विभाग';
+
+  @override
+  String vastuRptPage(String page) {
+    return 'पान $page';
+  }
+
+  @override
+  String get vastuRptMiddle => 'मध्यभाग';
+
+  @override
+  String vastuRptNoRuleRooms(String what) {
+    return 'या खोल्यांबद्दल ग्रंथांतील कोणताही नियम या अ‍ॅपमध्ये नाही: $what.';
+  }
+
+  @override
+  String vastuRptSilentRooms(String what) {
+    return 'या खोल्या आता जिथे आहेत त्या जागेबद्दल कोणताही नियम नाही: $what.';
+  }
+
+  @override
+  String vastuRptSilentTrees(String what) {
+    return 'ही झाडे आता जिथे आहेत त्या बाजूबद्दल कोणताही नियम नाही: $what.';
+  }
+
+  @override
+  String get vastuRptSubject => 'विषय';
+
+  @override
+  String get vastuRptClosing =>
+      'घर स्वच्छ, मोकळे आणि आनंदी ठेवण्यासाठी तुमची स्वतःची काळजी आणि प्रयत्न सर्वात महत्त्वाचे आहेत.';
 
   @override
   String get vastuRptText_brihat_samhita => 'बृहत्संहिता';
@@ -3346,69 +3440,6 @@ class AppLocalizationsMr extends AppLocalizations {
   String get vastuRptDir_NW => 'वायव्य';
 
   @override
-  String get vastuRptRoom_entrance => 'मुख्य दार';
-
-  @override
-  String get vastuRptRoom_kitchen => 'स्वयंपाकघर';
-
-  @override
-  String get vastuRptRoom_puja => 'देवघर';
-
-  @override
-  String get vastuRptRoom_master_bedroom => 'मुख्य शयनकक्ष';
-
-  @override
-  String get vastuRptRoom_bedroom => 'शयनकक्ष';
-
-  @override
-  String get vastuRptRoom_toilet => 'शौचालय';
-
-  @override
-  String get vastuRptRoom_bathroom => 'स्नानगृह';
-
-  @override
-  String get vastuRptRoom_living => 'दिवाणखाना';
-
-  @override
-  String get vastuRptRoom_dining => 'जेवणाची खोली';
-
-  @override
-  String get vastuRptRoom_store => 'कोठीघर';
-
-  @override
-  String get vastuRptRoom_staircase => 'जिना';
-
-  @override
-  String get vastuRptRoom_overhead_tank => 'वरची पाण्याची टाकी';
-
-  @override
-  String get vastuRptRoom_underground_tank => 'भूमिगत पाण्याची टाकी';
-
-  @override
-  String get vastuRptRoom_septic_tank => 'सेप्टिक टाकी';
-
-  @override
-  String get vastuRptRoom_balcony => 'बाल्कनी';
-
-  @override
-  String get vastuRptRoom_open_space => 'मोकळी जागा';
-
-  @override
-  String get vastuRptRoom_parking => 'पार्किंग';
-
-  @override
-  String get vastuRptRoom_study => 'अभ्यासिका / कार्यालय';
-
-  @override
-  String get vastuRptRoom_guest_room => 'पाहुण्यांची खोली';
-
-  @override
-  String get vastuRptRoom_utensil_store => 'भांड्यांची खोली';
-
-  @override
-  String get vastuRptRoom_treasury => 'तिजोरीची खोली';
-
-  @override
   String get vastuRptCat_site => 'जागा';
 
   @override
@@ -3455,6 +3486,9 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get vastuLimit => 'जास्तीत जास्त मालमत्ता जोडून झाल्या आहेत. नवीन जोडण्यासाठी एखादी काढा.';
+
+  @override
+  String get vastuImageLimit => 'साठवलेल्या नकाशा-फाइलींची मर्यादा पूर्ण झाली आहे. नवीन जोडण्यासाठी एखादी काढा.';
 
   @override
   String get vastuReadings => 'दिशेची नोंद जुळत नाही. पुन्हा मोजा.';

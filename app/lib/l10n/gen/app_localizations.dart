@@ -6360,11 +6360,149 @@ abstract class AppLocalizations {
   /// **'checked in the source'**
   String get vastuRptVerified;
 
-  /// No description provided for @vastuRptUnverified.
+  /// No description provided for @vastuRptTraditional.
   ///
   /// In en, this message translates to:
-  /// **'not yet checked in the source'**
-  String get vastuRptUnverified;
+  /// **'traditional guideline'**
+  String get vastuRptTraditional;
+
+  /// No description provided for @vastuRptUnit_ft.
+  ///
+  /// In en, this message translates to:
+  /// **'ft'**
+  String get vastuRptUnit_ft;
+
+  /// No description provided for @vastuRptUnit_m.
+  ///
+  /// In en, this message translates to:
+  /// **'m'**
+  String get vastuRptUnit_m;
+
+  /// No description provided for @vastuRptAyadiHasta.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted in whole hasta: {length} × {breadth} hasta (1 hasta = {cm} cm).'**
+  String vastuRptAyadiHasta(String length, String breadth, String cm);
+
+  /// No description provided for @vastuRptAyaMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Aya ({aya}) is more than vyaya ({vyaya}).'**
+  String vastuRptAyaMore(String aya, String vyaya);
+
+  /// No description provided for @vastuRptAyaNotMore.
+  ///
+  /// In en, this message translates to:
+  /// **'Aya ({aya}) is not more than vyaya ({vyaya}).'**
+  String vastuRptAyaNotMore(String aya, String vyaya);
+
+  /// No description provided for @vastuRptAyaVyaya.
+  ///
+  /// In en, this message translates to:
+  /// **'Aya and vyaya'**
+  String get vastuRptAyaVyaya;
+
+  /// No description provided for @vastuRptBirthStar.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth star: {birth}; star of the house: {house}.'**
+  String vastuRptBirthStar(String birth, String house);
+
+  /// No description provided for @vastuRptBirthRelation.
+  ///
+  /// In en, this message translates to:
+  /// **'Relation to the birth star'**
+  String get vastuRptBirthRelation;
+
+  /// No description provided for @vastuRptFormulaNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These formulas are a traditional guideline; they have not been checked in the source text.'**
+  String get vastuRptFormulaNote;
+
+  /// No description provided for @vastuRptAyadiCounts.
+  ///
+  /// In en, this message translates to:
+  /// **'The counts above include the Ayadi checks: favourable {favourable}, neutral {neutral}, needs attention {attention}.'**
+  String vastuRptAyadiCounts(String favourable, String neutral, String attention);
+
+  /// No description provided for @vastuRptAyadiLook.
+  ///
+  /// In en, this message translates to:
+  /// **'To look at in the Ayadi calculation: {what}.'**
+  String vastuRptAyadiLook(String what);
+
+  /// No description provided for @vastuRptCornerCut.
+  ///
+  /// In en, this message translates to:
+  /// **'{corner} corner cut'**
+  String vastuRptCornerCut(String corner);
+
+  /// No description provided for @vastuRptCornerExtended.
+  ///
+  /// In en, this message translates to:
+  /// **'{corner} corner extended'**
+  String vastuRptCornerExtended(String corner);
+
+  /// No description provided for @vastuRptCentre.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre of the mandala'**
+  String get vastuRptCentre;
+
+  /// No description provided for @vastuRptMarma.
+  ///
+  /// In en, this message translates to:
+  /// **'Marma points'**
+  String get vastuRptMarma;
+
+  /// No description provided for @vastuRptCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'Category'**
+  String get vastuRptCategory;
+
+  /// No description provided for @vastuRptPage.
+  ///
+  /// In en, this message translates to:
+  /// **'p. {page}'**
+  String vastuRptPage(String page);
+
+  /// No description provided for @vastuRptMiddle.
+  ///
+  /// In en, this message translates to:
+  /// **'Centre'**
+  String get vastuRptMiddle;
+
+  /// No description provided for @vastuRptNoRuleRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'This app has no rule from the texts about these rooms: {what}.'**
+  String vastuRptNoRuleRooms(String what);
+
+  /// No description provided for @vastuRptSilentRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'No rule speaks about these rooms where they are now: {what}.'**
+  String vastuRptSilentRooms(String what);
+
+  /// No description provided for @vastuRptSilentTrees.
+  ///
+  /// In en, this message translates to:
+  /// **'No rule speaks about these trees where they stand: {what}.'**
+  String vastuRptSilentTrees(String what);
+
+  /// No description provided for @vastuRptSubject.
+  ///
+  /// In en, this message translates to:
+  /// **'Subject'**
+  String get vastuRptSubject;
+
+  /// No description provided for @vastuRptClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Your own care and effort matter most in keeping a home clean, open and happy.'**
+  String get vastuRptClosing;
 
   /// No description provided for @vastuRptText_brihat_samhita.
   ///
@@ -6510,132 +6648,6 @@ abstract class AppLocalizations {
   /// **'North-west'**
   String get vastuRptDir_NW;
 
-  /// No description provided for @vastuRptRoom_entrance.
-  ///
-  /// In en, this message translates to:
-  /// **'Entrance'**
-  String get vastuRptRoom_entrance;
-
-  /// No description provided for @vastuRptRoom_kitchen.
-  ///
-  /// In en, this message translates to:
-  /// **'Kitchen'**
-  String get vastuRptRoom_kitchen;
-
-  /// No description provided for @vastuRptRoom_puja.
-  ///
-  /// In en, this message translates to:
-  /// **'Puja room'**
-  String get vastuRptRoom_puja;
-
-  /// No description provided for @vastuRptRoom_master_bedroom.
-  ///
-  /// In en, this message translates to:
-  /// **'Master bedroom'**
-  String get vastuRptRoom_master_bedroom;
-
-  /// No description provided for @vastuRptRoom_bedroom.
-  ///
-  /// In en, this message translates to:
-  /// **'Bedroom'**
-  String get vastuRptRoom_bedroom;
-
-  /// No description provided for @vastuRptRoom_toilet.
-  ///
-  /// In en, this message translates to:
-  /// **'Toilet'**
-  String get vastuRptRoom_toilet;
-
-  /// No description provided for @vastuRptRoom_bathroom.
-  ///
-  /// In en, this message translates to:
-  /// **'Bathroom'**
-  String get vastuRptRoom_bathroom;
-
-  /// No description provided for @vastuRptRoom_living.
-  ///
-  /// In en, this message translates to:
-  /// **'Living room'**
-  String get vastuRptRoom_living;
-
-  /// No description provided for @vastuRptRoom_dining.
-  ///
-  /// In en, this message translates to:
-  /// **'Dining'**
-  String get vastuRptRoom_dining;
-
-  /// No description provided for @vastuRptRoom_store.
-  ///
-  /// In en, this message translates to:
-  /// **'Store'**
-  String get vastuRptRoom_store;
-
-  /// No description provided for @vastuRptRoom_staircase.
-  ///
-  /// In en, this message translates to:
-  /// **'Staircase'**
-  String get vastuRptRoom_staircase;
-
-  /// No description provided for @vastuRptRoom_overhead_tank.
-  ///
-  /// In en, this message translates to:
-  /// **'Overhead tank'**
-  String get vastuRptRoom_overhead_tank;
-
-  /// No description provided for @vastuRptRoom_underground_tank.
-  ///
-  /// In en, this message translates to:
-  /// **'Underground tank'**
-  String get vastuRptRoom_underground_tank;
-
-  /// No description provided for @vastuRptRoom_septic_tank.
-  ///
-  /// In en, this message translates to:
-  /// **'Septic tank'**
-  String get vastuRptRoom_septic_tank;
-
-  /// No description provided for @vastuRptRoom_balcony.
-  ///
-  /// In en, this message translates to:
-  /// **'Balcony'**
-  String get vastuRptRoom_balcony;
-
-  /// No description provided for @vastuRptRoom_open_space.
-  ///
-  /// In en, this message translates to:
-  /// **'Open space'**
-  String get vastuRptRoom_open_space;
-
-  /// No description provided for @vastuRptRoom_parking.
-  ///
-  /// In en, this message translates to:
-  /// **'Parking'**
-  String get vastuRptRoom_parking;
-
-  /// No description provided for @vastuRptRoom_study.
-  ///
-  /// In en, this message translates to:
-  /// **'Study / office'**
-  String get vastuRptRoom_study;
-
-  /// No description provided for @vastuRptRoom_guest_room.
-  ///
-  /// In en, this message translates to:
-  /// **'Guest room'**
-  String get vastuRptRoom_guest_room;
-
-  /// No description provided for @vastuRptRoom_utensil_store.
-  ///
-  /// In en, this message translates to:
-  /// **'Utensil store'**
-  String get vastuRptRoom_utensil_store;
-
-  /// No description provided for @vastuRptRoom_treasury.
-  ///
-  /// In en, this message translates to:
-  /// **'Treasury'**
-  String get vastuRptRoom_treasury;
-
   /// No description provided for @vastuRptCat_site.
   ///
   /// In en, this message translates to:
@@ -6731,6 +6743,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'The largest number of properties is saved. Remove one to add another.'**
   String get vastuLimit;
+
+  /// No description provided for @vastuImageLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'The limit of saved plan files is reached. Remove one to add another.'**
+  String get vastuImageLimit;
 
   /// No description provided for @vastuReadings.
   ///

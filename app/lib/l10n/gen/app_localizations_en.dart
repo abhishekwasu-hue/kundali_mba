@@ -3275,7 +3275,101 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuRptVerified => 'checked in the source';
 
   @override
-  String get vastuRptUnverified => 'not yet checked in the source';
+  String get vastuRptTraditional => 'traditional guideline';
+
+  @override
+  String get vastuRptUnit_ft => 'ft';
+
+  @override
+  String get vastuRptUnit_m => 'm';
+
+  @override
+  String vastuRptAyadiHasta(String length, String breadth, String cm) {
+    return 'Counted in whole hasta: $length × $breadth hasta (1 hasta = $cm cm).';
+  }
+
+  @override
+  String vastuRptAyaMore(String aya, String vyaya) {
+    return 'Aya ($aya) is more than vyaya ($vyaya).';
+  }
+
+  @override
+  String vastuRptAyaNotMore(String aya, String vyaya) {
+    return 'Aya ($aya) is not more than vyaya ($vyaya).';
+  }
+
+  @override
+  String get vastuRptAyaVyaya => 'Aya and vyaya';
+
+  @override
+  String vastuRptBirthStar(String birth, String house) {
+    return 'Birth star: $birth; star of the house: $house.';
+  }
+
+  @override
+  String get vastuRptBirthRelation => 'Relation to the birth star';
+
+  @override
+  String get vastuRptFormulaNote =>
+      'These formulas are a traditional guideline; they have not been checked in the source text.';
+
+  @override
+  String vastuRptAyadiCounts(String favourable, String neutral, String attention) {
+    return 'The counts above include the Ayadi checks: favourable $favourable, neutral $neutral, needs attention $attention.';
+  }
+
+  @override
+  String vastuRptAyadiLook(String what) {
+    return 'To look at in the Ayadi calculation: $what.';
+  }
+
+  @override
+  String vastuRptCornerCut(String corner) {
+    return '$corner corner cut';
+  }
+
+  @override
+  String vastuRptCornerExtended(String corner) {
+    return '$corner corner extended';
+  }
+
+  @override
+  String get vastuRptCentre => 'Centre of the mandala';
+
+  @override
+  String get vastuRptMarma => 'Marma points';
+
+  @override
+  String get vastuRptCategory => 'Category';
+
+  @override
+  String vastuRptPage(String page) {
+    return 'p. $page';
+  }
+
+  @override
+  String get vastuRptMiddle => 'Centre';
+
+  @override
+  String vastuRptNoRuleRooms(String what) {
+    return 'This app has no rule from the texts about these rooms: $what.';
+  }
+
+  @override
+  String vastuRptSilentRooms(String what) {
+    return 'No rule speaks about these rooms where they are now: $what.';
+  }
+
+  @override
+  String vastuRptSilentTrees(String what) {
+    return 'No rule speaks about these trees where they stand: $what.';
+  }
+
+  @override
+  String get vastuRptSubject => 'Subject';
+
+  @override
+  String get vastuRptClosing => 'Your own care and effort matter most in keeping a home clean, open and happy.';
 
   @override
   String get vastuRptText_brihat_samhita => 'Brihat Samhita';
@@ -3350,69 +3444,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuRptDir_NW => 'North-west';
 
   @override
-  String get vastuRptRoom_entrance => 'Entrance';
-
-  @override
-  String get vastuRptRoom_kitchen => 'Kitchen';
-
-  @override
-  String get vastuRptRoom_puja => 'Puja room';
-
-  @override
-  String get vastuRptRoom_master_bedroom => 'Master bedroom';
-
-  @override
-  String get vastuRptRoom_bedroom => 'Bedroom';
-
-  @override
-  String get vastuRptRoom_toilet => 'Toilet';
-
-  @override
-  String get vastuRptRoom_bathroom => 'Bathroom';
-
-  @override
-  String get vastuRptRoom_living => 'Living room';
-
-  @override
-  String get vastuRptRoom_dining => 'Dining';
-
-  @override
-  String get vastuRptRoom_store => 'Store';
-
-  @override
-  String get vastuRptRoom_staircase => 'Staircase';
-
-  @override
-  String get vastuRptRoom_overhead_tank => 'Overhead tank';
-
-  @override
-  String get vastuRptRoom_underground_tank => 'Underground tank';
-
-  @override
-  String get vastuRptRoom_septic_tank => 'Septic tank';
-
-  @override
-  String get vastuRptRoom_balcony => 'Balcony';
-
-  @override
-  String get vastuRptRoom_open_space => 'Open space';
-
-  @override
-  String get vastuRptRoom_parking => 'Parking';
-
-  @override
-  String get vastuRptRoom_study => 'Study / office';
-
-  @override
-  String get vastuRptRoom_guest_room => 'Guest room';
-
-  @override
-  String get vastuRptRoom_utensil_store => 'Utensil store';
-
-  @override
-  String get vastuRptRoom_treasury => 'Treasury';
-
-  @override
   String get vastuRptCat_site => 'Site';
 
   @override
@@ -3459,6 +3490,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vastuLimit => 'The largest number of properties is saved. Remove one to add another.';
+
+  @override
+  String get vastuImageLimit => 'The limit of saved plan files is reached. Remove one to add another.';
 
   @override
   String get vastuReadings => 'The readings do not agree. Please measure again.';

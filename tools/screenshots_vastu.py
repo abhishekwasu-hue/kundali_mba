@@ -94,6 +94,9 @@ def seed() -> dict:
     call(f"/vastu/properties/{pid}/plans/0", {"version": 0, "plan": PLAN}, token, "PUT")
     call(f"/vastu/properties/{pid}/compass", {"readings": [{"heading": h, "accuracy": 5} for h in (1, 2, 0)]}, token)
     call(f"/vastu/properties/{pid}/share", {"session_id": state["session"], "consent": True}, token)
+    with db.session() as s:  # the expert takes the session before seeing anything
+        s.get(ConsultSession, state["session"]).accepted_at = db.now()
+        s.commit()
     call(f"/vastu/shares/{state['session']}/notes",
          {"text": "ईशान्य कोपरा मोकळा आणि स्वच्छ ठेवा."}, state["expert"])  # fmt: skip
     return state | {"property": pid}
@@ -169,6 +172,7 @@ def keep_window_open(state: dict) -> None:
     with db.session() as s:
         session = s.get(ConsultSession, state["session"])
         session.state, session.started_at, session.ended_at = "ended", db.now(), db.now() + timedelta(hours=1)
+        session.accepted_at = session.accepted_at or db.now()
         s.commit()
 
 

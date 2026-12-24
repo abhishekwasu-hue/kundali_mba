@@ -9,16 +9,16 @@
   --green: #2E7D32; --amber: #8A5A00; }
 @page {
   size: A4; margin: 18mm 15mm 18mm;
-  @top-left { content: "{{ t('appName') }}"; font: 10pt Mukta; color: var(--muted); }
-  @top-right { content: "{{ property.name | replace('\\', ' ') | replace('"', "'") | replace('\n', ' ') }}"; font: 10pt Mukta; color: var(--muted); }
-  @bottom-left { content: "{{ t('shortDisclaimer') }}"; font: 9pt Mukta; color: var(--muted); }
-  @bottom-right { content: "{{ t('page') }} " counter(page{{ ", devanagari" if lang != "en" }}); font: 9pt Mukta; color: var(--muted); }
+  @top-left { content: "{{ css(t('vastuRptTitle')) }}"; font: 10pt Mukta; color: var(--muted); }
+  @top-right { content: "{{ css(property.name) }}"; font: 10pt Mukta; color: var(--muted); }
+  @bottom-left { content: "{{ css(t('shortDisclaimer')) }}"; font: 9pt Mukta; color: var(--muted); }
+  @bottom-right { content: "{{ css(t('page')) }} " counter(page{{ ", devanagari" if lang != "en" }}); font: 9pt Mukta; color: var(--muted); }
 }
 html { -webkit-print-color-adjust: exact; }
 body { margin: 0; color: var(--text); line-height: 1.55;
   font-family: {{ "Inter, Mukta" if lang == "en" else "Mukta, Inter" }}, sans-serif;
   font-size: {{ "11.5pt" if lang == "en" else "13pt" }}; }
-h1, h2, h3 { font-family: {{ "Inter" if lang == "en" else "'Tiro " ~ lang ~ "', Mukta" }}, serif; line-height: 1.35;
+h1, h2, h3 { font-family: {{ "Inter" if lang == "en" else ("'Tiro " ~ lang ~ "', Mukta") | safe }}, serif; line-height: 1.35;
   break-after: avoid; }
 h1 { color: var(--primary); font-size: 1.7em; margin: 0 0 .4em; }
 h2 { color: var(--teal); font-size: 1.3em; margin: 1.1em 0 .4em; border-bottom: 2px solid var(--line); }
@@ -38,7 +38,7 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
 .room { fill: #FFF1DC; stroke: var(--teal); stroke-width: 1.5; }
 .cell { fill: none; stroke: #9A9DB5; stroke-width: .6; }
 .brahma { fill: #00727F; fill-opacity: .12; stroke: #9A9DB5; stroke-width: .6; }
-.deity { fill: var(--muted); font-size: 7px; }
+.deity { fill: var(--muted); }
 .roomname { fill: var(--text); font-size: 14px; font-weight: 700; paint-order: stroke; stroke: #FFFFFF; stroke-width: 3px; }
 .door { fill: var(--primary); } .arrow { fill: var(--primary); }
 </style>
@@ -51,10 +51,10 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
 <table>
   <tr><th>{{ t("vastuRptName") }}</th><td>{{ property.name }}</td></tr>
   <tr><th>{{ t("vastuRptType") }}</th><td>{{ t("vastuRptType_" ~ property.type) }}</td></tr>
-  {% if property.address %}<tr><th>{{ t("vastuRptAddress") }}</th><td>{{ property.address }}</td></tr>{% endif %}
+  {% if property.address %}<tr><th>{{ t("vastuRptAddress") }}</th><td>{{ n(property.address) }}</td></tr>{% endif %}
   {% if property.place_name %}<tr><th>{{ t("vastuRptPlace") }}</th><td>{{ property.place_name }}</td></tr>{% endif %}
   {% if property.year %}<tr><th>{{ t("vastuRptYear") }}</th><td>{{ n(property.year) }}</td></tr>{% endif %}
-  {% if floor is not none %}<tr><th>{{ t("vastuRptFloor") }}</th><td>{{ n(floor) }}</td></tr>{% endif %}
+  {% if floor is not none %}<tr><th>{{ t("vastuRptFloor") }}</th><td>{{ t("vastuGroundFloor") if floor == 0 else n(floor) }}</td></tr>{% endif %}
   {% if property.entrance_facing %}<tr><th>{{ t("vastuRptFacing") }}</th><td>{{ t("vastuRptDir_" ~ property.entrance_facing) }}</td></tr>{% endif %}
   <tr><th>{{ t("generatedOn") }}</th><td>{{ d(today) }}</td></tr>
 </table>
@@ -63,6 +63,7 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
 <p>
   {% for band in ("favourable", "neutral", "needs_attention", "not_checked") %}<span class="{{ band }}">{{ t("vastuRptBand_" ~ band) }}: {{ n(summary.counts[band]) }}</span>{{ " · " if not loop.last }}{% endfor %}
 </p>
+{% if ayadi %}<p class="legend">{{ t("vastuRptAyadiCounts", favourable=n(ayadi_counts.favourable), neutral=n(ayadi_counts.neutral), attention=n(ayadi_counts.needs_attention)) }}</p>{% endif %}
 {% if summary.strengths %}<h3>{{ t("vastuRptStrengths") }}</h3>
 <ul>{% for r in summary.strengths %}<li>{{ r.text }}</li>{% endfor %}</ul>{% endif %}
 {% if summary.look_at %}<h3>{{ t("vastuRptLookAt") }}</h3>
@@ -87,33 +88,45 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
 <div class="item"><span class="{{ r.band }}">{{ t("vastuRptBand_" ~ r.band) }}</span> · {{ r.text }}{% if r.fear_rewrite_text %}<br>{{ r.fear_rewrite_text }}{% endif %}</div>
 {% endfor %}
 {% endfor %}
+{% for line in unjudged %}<p class="legend">{{ line }}</p>{% endfor %}
 {% if not_checked %}<p class="legend">{{ t("vastuRptNotChecked", count=n(not_checked)) }}</p>{% endif %}
 
 {% if ayadi %}
 <h2>{{ t("vastuRptAyadi") }}</h2>
-<p class="legend">{{ t("vastuRptAyadiNote", length=n("%g"|format(sides[0])), breadth=n("%g"|format(sides[1]))) }}{% if star is none %} {{ t("vastuRptNoStar") }}{% endif %}</p>
+<p class="legend">{{ t("vastuRptAyadiNote", length=n("%g"|format(sides[0])) ~ " " ~ t("vastuRptUnit_" ~ plan.get("units", "ft")), breadth=n("%g"|format(sides[1])) ~ " " ~ t("vastuRptUnit_" ~ plan.get("units", "ft"))) }} {{ t("vastuRptAyadiHasta", length=n(ayadi.base.length), breadth=n(ayadi.base.breadth), cm=n(hasta_cm)) }}{% if star is none %} {{ t("vastuRptNoStar") }}{% endif %}</p>
 <table>
   {% for key, v in ayadi["values"].items() %}
   <tr><th>{{ v.label }}</th><td>{{ n(v.value) }}</td><td>{{ v.name }}</td>
     <td>{% if v.favourable is sameas true %}<span class="favourable">{{ t("vastuRptBand_favourable") }}</span>{% elif v.favourable is sameas false %}<span class="needs_attention">{{ t("vastuRptBand_needs_attention") }}</span>{% endif %}</td></tr>
   {% endfor %}
 </table>
+<p class="legend">{{ t("vastuRptFormulaNote") }}</p>
+{% set gain = "favourable" if ayadi.aya_gt_vyaya else "needs_attention" %}
+<div class="item"><span class="{{ gain }}">{{ t("vastuRptBand_" ~ gain) }}</span> · {{ t("vastuRptAyaMore" if ayadi.aya_gt_vyaya else "vastuRptAyaNotMore", aya=n(ayadi["values"].aya.value), vyaya=n(ayadi["values"].vyaya.value)) }}</div>
+{% if ayadi.nakshatra_relation %}{% set rel = ayadi.nakshatra_relation %}
+<div class="item"><span class="{{ rel.band }}">{{ t("vastuRptBand_" ~ rel.band) }}</span> · {{ t("vastuRptBirthStar", birth=star_name(rel.birth_star), house=star_name(rel.house_star)) }} {{ rel.text }}</div>
+{% endif %}
+{% if ayadi_step %}<p>{{ ayadi_step }}</p>{% endif %}
 {% endif %}
 
+{% if muhurta_on %}
 <h2>{{ t("vastuRptMuhurta") }}</h2>
 {% if muhurta and muhurta["items"] %}<h3>{{ muhurta.title }}</h3>
 <ul>{% for line in muhurta["items"] %}<li>{{ line }}</li>{% endfor %}</ul>
 {% else %}<p>{{ t("vastuRptNoMuhurta") }}</p>{% endif %}
+{% endif %}
 
 <h2>{{ t("vastuRptLadder") }}</h2>
 <ol><li>{{ t("vastuRptLadder1") }}</li><li>{{ t("vastuRptLadder2") }}</li><li>{{ t("vastuRptLadder3") }}</li></ol>
 
 <h2>{{ t("vastuRptAppendix") }}</h2>
 <table>
-  {% for category, rows in results.items() %}{% for r in rows %}
-  <tr><td>{{ r.rule_id }}</td><td>{{ cite(r.basis) }}</td></tr>
-  {% endfor %}{% endfor %}
+  <tr><th>{{ t("vastuRptCategory") }}</th><th>{{ t("vastuRptSubject") }}</th><th>{{ t("vastuRptAppendix") }}</th></tr>
+  {% for c in citations %}
+  <tr><td>{{ t("vastuRptCat_" ~ c.category) }}</td><td>{{ c.subject }}</td><td>{% for line in cite(c.basis, c.source_type) %}{% if loop.first %}{{ line }}{% else %}<div class="legend">{{ line }}</div>{% endif %}{% endfor %}</td></tr>
+  {% endfor %}
 </table>
+<p>{{ t("vastuRptClosing") }}</p>
 <p class="note">{{ t("vastuDisclaimer") }}</p>
 </body>
 </html>

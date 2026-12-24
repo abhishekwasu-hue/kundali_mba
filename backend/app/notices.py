@@ -24,6 +24,14 @@ def active(db: Session, user: User, purpose: str) -> list[Consent]:
         Consent.user_id == user.id, Consent.purpose == purpose, Consent.withdrawn_at.is_(None))))  # fmt: skip
 
 
+def holds(db: Session, user_id: str, purpose: str) -> bool:
+    """Whether the consent stands, locked until the caller commits: a withdrawal waits for the write made under it,
+    and a write that comes after a withdrawal sees it."""
+    query = select(Consent.id).where(Consent.user_id == user_id, Consent.purpose == purpose,
+                                     Consent.withdrawn_at.is_(None)).with_for_update(read=True)  # fmt: skip
+    return bool(db.scalars(query).all())
+
+
 def give(db: Session, user: User, purpose: str, version: str) -> None:
     rows = active(db, user, purpose)
     if any(r.version == version for r in rows):

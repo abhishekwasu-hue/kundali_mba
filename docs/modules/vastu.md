@@ -156,3 +156,20 @@ height does not count (BS 53.76): `entrance_obstruction_distance` and `building_
 
 API replies return these shapes, with every `text_id` also resolved to `text` in the requested language, and
 `{"disclaimer": "..."}`. `compass` returns `{magnetic, declination, true, zone8, zone16, zone32, spread, accuracy}`.
+
+## Reply keys, citations and new facts
+
+- `checks` (and a share's `checks`): besides `results`, `not_checked` and `summary`, `no_rule_rooms: [room type]`,
+  `silent_rooms: [{type, index}]`, `silent_trees: [{species, index}]`. Each result has `rooms` and `room_indices`
+  (places in the plan's room list); one rule id can appear twice (the rooms that meet it and those that do not).
+- `mandala`: `entrance_cell: [row, col] | null`, `entrance_unclear: bool` and, when true, `entrance_unclear_text`.
+- `ayadi`: `length_shorter: bool` and, when true, `length_text`.
+- Facts `entrance_unclear` and `obstruction_far` (no extra keys); `corner` may name `towards: [N|E|S|W]`; `water_zone`
+  may be `center`; a rule may have `else_text_id`.
+- `basis` in replies: `{text, chapter, verse, page, quote (English replies only), verified, variants: [{text, ref,
+  pages, says: {mr, hi, en}, verified}]}`. Variants marked `internal: true` never leave the server, nor words the
+  wording check refuses. Unverified: no chapter, verse, pages, ref or quote; clients show it as "traditional guideline".
+- Writes (property PUT, plan, image, compass, share, expert note) need the storage consent; withdrawing it also
+  withdraws every share. An expert sees a share only after accepting the session, and not while the client's account
+  waits to be deleted.
+- Images: floors 0 to 5, 30 files and 70 MiB (as stored) per account (`vastuImageLimit`).

@@ -1,20 +1,24 @@
 """The Vastu report PDF. It is not on sale: the flag is off until the owner sets a price and the purchase is built,
 so outside production `?demo=1` is the only way to make one."""
 
+import unicodedata
 from datetime import date, timedelta
 from functools import lru_cache
 from html import escape
 
 from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
 from markupsafe import Markup
+from sqlalchemy import select
 
 from backend import i18n
 from backend.app import heavy as load
 from backend.app import pdf
 from backend.app.config import get_settings
+from backend.app.db import Place, PlaceName
 from backend.app.deps import DB, Me, client_of, current_user, throttle
-from backend.app.flags import feature
+from backend.app.flags import enabled, feature
 from backend.app.free import today_ist
+from backend.app.gazetteer import normalise
 from backend.app.security import check_download_key, decrypt, make_download_key
 from backend.app.vastu import content, routes
 from backend.app.vastu.models import VastuProperty
@@ -34,7 +38,15 @@ def _template():
 
 
 def _room_label(kind: str, lang: str) -> str:
-    return i18n.t(f"vastuRptRoom_{kind}", lang)
+    return i18n.t(f"vastuRoom_{kind}", lang)  # the names the app uses
+
+
+def css_text(value: str) -> Markup:
+    """`value` for a quoted CSS string: no control characters, and CSS escapes, since a style element reads no
+    HTML entities. `<` is escaped so that nothing can close the element."""
+    bidi = "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+    value = "".join(" " if unicodedata.category(c) in ("Cc", "Cs", "Zl", "Zp") or c in bidi else c for c in value)
+    return Markup(value.replace("\\", "\\\\").replace('"', '\\"').replace("<", "\\3C "))  # noqa: S704
 
 
 def _fmt(value: float) -> str:
@@ -47,6 +59,30 @@ def _points(polygon) -> str:
 
 def _centre(polygon) -> tuple[float, float]:
     return sum(p[0] for p in polygon) / len(polygon), sum(p[1] for p in polygon) / len(polygon)
+
+
+class Labels:
+    """Texts of the drawing, each placed where it covers none of those placed before it."""
+
+    def __init__(self) -> None:
+        self.boxes: list[tuple[float, float, float, float]] = []
+
+    def place(self, spots, value: str, size: float, cls: str, force: bool = False) -> str:
+        """The first free spot of `spots` (centre of the baseline); "" when there is none, unless `force`."""
+        letters = sum(not unicodedata.combining(c) and unicodedata.category(c) != "Mn" for c in value)
+        wide, high = letters * size * 0.62, size * 1.15
+        for x, y in spots:
+            box = (x - wide / 2, y - size * 0.9, x + wide / 2, y - size * 0.9 + high)
+            if all(box[2] <= b[0] or box[0] >= b[2] or box[3] <= b[1] or box[1] >= b[3] for b in self.boxes):
+                break
+        else:
+            if not force:
+                return ""
+            x, y = spots[0]
+            box = (x - wide / 2, y - size * 0.9, x + wide / 2, y - size * 0.9 + high)
+        self.boxes.append(box)
+        return (f'<text x="{_fmt(x)}" y="{_fmt(y)}" class="{cls}" style="font-size:{_fmt(size)}px" '
+                f'text-anchor="middle">{escape(value)}</text>')  # fmt: skip
 
 
 def plan_svg(plan: dict, overlay: dict | None, lang: str) -> str:
@@ -67,24 +103,37 @@ def plan_svg(plan: dict, overlay: dict | None, lang: str) -> str:
     def path(polygon):
         return _points([at(p) for p in polygon])
 
-    def label(point, value, cls):
-        x, y = point
-        return f'<text x="{_fmt(x)}" y="{_fmt(y)}" class="{cls}" text-anchor="middle">{escape(value)}</text>'
-
     body = [f'<polygon points="{path(r["polygon"])}" class="room"/>' for r in plan.get("rooms") or []]
+    deities: dict[str, tuple[str, list]] = {}  # each name once, over the squares it holds
+    cell = 500.0
     for square in (overlay or {}).get("squares", []):
         kind = "brahma" if square.get("brahma") else "cell"
         body.append(f'<polygon points="{path(square["polygon"])}" class="{kind}"/>')
-        for i, name in enumerate(square.get("names", [])[:2]):
-            x, y = at(_centre(square["polygon"]))
-            body.append(label((x, y + i * 8), name, "deity"))
+        corners = [at(p) for p in square["polygon"]]
+        cell = min(cell, max(p[0] for p in corners) - min(p[0] for p in corners))
+        for deity, name in zip(square.get("deities", []), square.get("names", []), strict=False):
+            short = name.split(" (")[0]
+            deities.setdefault(deity.get("id", short), (short, []))[1].append(at(_centre(square["polygon"])))
     body.append(f'<polygon points="{path(outline)}" class="outline"/>')
-    for r in plan.get("rooms") or []:
-        body.append(label(at(_centre(r["polygon"])), _room_label(r["type"], lang), "roomname"))
-    if door := (plan.get("entrance") or {}).get("point"):
+    labels, words = Labels(), []
+    near = (0, -16, 16, -30, 30)
+    door = (plan.get("entrance") or {}).get("point")
+    if door:
         x, y = at(door)
         body.append(f'<circle cx="{_fmt(x)}" cy="{_fmt(y)}" r="7" class="door"/>')
-        body.append(label((x, y - 11), _room_label("entrance", lang), "roomname"))
+        labels.boxes.append((x - 7, y - 7, x + 7, y + 7))
+        words.append(labels.place([(x, y + d) for d in (-12, 22, -28, 38)], _room_label("entrance", lang), 14,
+                                  "roomname", force=True))  # fmt: skip
+    for r in plan.get("rooms") or []:
+        x, y = at(_centre(r["polygon"]))
+        words.append(labels.place([(x, y + d) for d in near], _room_label(r["type"], lang), 14, "roomname",
+                                  force=True))  # fmt: skip
+    for name, spots in deities.values():
+        middle = _centre(spots)
+        size = max(5.0, min(8.0, cell / (0.62 * max(len(name), 1)) if cell else 8.0))
+        choices = [(x, y + d) for x, y in (middle, *spots) for d in (3, -9, 15)]
+        words.append(labels.place(choices, name, size, "deity"))
+    body += words
     width, height = (max(xs) - min(xs)) * scale, (max(ys) - min(ys)) * scale
     if (north := plan.get("north_deg")) is not None:
         cx = width + 45
@@ -92,9 +141,72 @@ def plan_svg(plan: dict, overlay: dict | None, lang: str) -> str:
             f'<g transform="rotate({_fmt(north)} {_fmt(cx)} 45)"><path d="M{_fmt(cx)} 15 L{_fmt(cx - 9)} 70 '
             f'L{_fmt(cx)} 58 L{_fmt(cx + 9)} 70 Z" class="arrow"/></g>'
         )
-        body.append(label((cx, 90), i18n.t("vastuRptDir_N", lang), "roomname"))
-    return (f'<svg viewBox="-20 -20 {_fmt(width + 110)} {_fmt(max(height, 100) + 40)}" '
+        body.append(f'<text x="{_fmt(cx)}" y="90.0" class="roomname" text-anchor="middle">'
+                    f'{escape(i18n.t("vastuRptDir_N", lang))}</text>')  # fmt: skip
+    return (f'<svg viewBox="-30 -36 {_fmt(width + 120)} {_fmt(max(height, 100) + 72)}" '
             f'xmlns="http://www.w3.org/2000/svg">{"".join(body)}</svg>')  # fmt: skip
+
+
+def place_name(db, data: dict, lang: str) -> str:
+    """The town as the gazetteer writes it in the report's language, when the typed name is one it knows."""
+    typed = data.get("place_name") or ""
+    column = {"mr": Place.name_mr, "hi": Place.name_hi}.get(lang)
+    if not typed or column is None:
+        return typed
+    query = (select(column, Place.latitude, Place.longitude).join(PlaceName, PlaceName.place_id == Place.id)
+             .where(PlaceName.name_norm == normalise(typed)).order_by(Place.population.desc()).limit(50))  # fmt: skip
+    for local, latitude, longitude in db.execute(query):
+        here = data.get("latitude"), data.get("longitude")
+        if local and (None in here or (abs(latitude - here[0]) < 0.5 and abs(longitude - here[1]) < 0.5)):
+            return local
+    return typed
+
+
+def subject(rule_id: str, lang: str) -> str:
+    """What a rule is about, in a few words of the report's language: never its id."""
+    rule = content.rules_by_id().get(rule_id) or {}
+    node = rule.get("when") or {}
+    while joined := node.get("all") or node.get("any"):
+        node = joined[0]
+    fact, values = node.get("fact"), node.get("in") or []
+    first = values[0] if values else None
+    t = lambda key: i18n.t(key, lang)  # noqa: E731
+    if fact == "room_zone":
+        return f"{_room_label(node['room'], lang)}: {t('vastuRptDir_' + first)}"
+    if fact == "room_in_center":
+        return t("vastuRptCentre")
+    if fact == "room_on_marma":
+        return t("vastuRptMarma")
+    if fact == "entrance_unclear":
+        return t("vastuDoor")
+    if fact == "obstruction_far":
+        return t("vastuObstructions")
+    if fact == "entrance_pada":
+        return f"{t('vastuDoor')}: {t('vastuRptDir_' + first[0])} {i18n.num(first[1:], lang)}"
+    if fact == "entrance_obstruction":
+        return f"{t('vastuObstructions')}: {t('vastuObstruction_' + first)}"
+    if fact == "door_fault":
+        return f"{t('vastuDoor')}: {t('vastuDoorFault_' + first)}"
+    if fact == "water_zone":
+        where = t("vastuRptMiddle") if first == "center" else t("vastuRptDir_" + first)
+        return f"{t('vastuFact_water')}: {where}"
+    if fact == "tree":
+        side = node["side"]
+        return t("vastuTree_" + node["species"]) + (f": {t('vastuRptDir_' + side[0])}" if len(side) == 1 else "")
+    if fact == "slope_down":
+        return t("vastuFact_slope_down")
+    if fact == "corner":
+        key = "vastuRptCornerCut" if node["state"] == "cut" else "vastuRptCornerExtended"
+        return t(key).replace("{corner}", t("vastuRptDir_" + node["zone"]))
+    if fact == "shape":
+        return t("vastuFact_outline")
+    if fact == "site_test":
+        for step in content.site_guide(lang)["steps"]:
+            if step["site_test"] == node["name"]:
+                return step["title"]
+        return t("vastuFact_site_tests")
+    words = content.text(rule.get("text_id"), lang)
+    return words if len(words) <= 60 else words[:60].rsplit(" ", 1)[0] + "…"
 
 
 def _sides(plan: dict) -> tuple[float, float] | None:
@@ -121,6 +233,44 @@ def _muhurta(db, me, row: VastuProperty, kind: str, lang: str, today: date) -> d
     return {"title": found["text"]["title"], "items": sections.get("windows", {}).get("items", [])[:MUHURTA_SHOWN]}
 
 
+def _sentence(words: str) -> str:
+    return words[:1].upper() + words[1:]
+
+
+def ayadi_checks(ayadi: dict, lang: str) -> tuple[dict, list[str]]:
+    """The counts of the Ayadi checks by band, and the names of those that need attention."""
+    counts, look = dict.fromkeys(BANDS, 0), []
+    found = [(i18n.t("vastuRptAyaVyaya", lang), "favourable" if ayadi["aya_gt_vyaya"] else "needs_attention")]
+    for key, value in ayadi["values"].items():
+        if key not in ("aya", "vyaya") and value["favourable"] is not None:
+            found.append((value["label"], "favourable" if value["favourable"] else "needs_attention"))
+    if relation := ayadi.get("nakshatra_relation"):
+        found.append((i18n.t("vastuRptBirthRelation", lang), relation["band"]))
+    for name, band in found:
+        counts[band] += 1
+        if band == "needs_attention":
+            look.append(name)
+    return counts, look
+
+
+def unjudged(found: dict, lang: str) -> list[str]:
+    """One line each for the rooms and trees that no rule speaks about, so that silence is not read as approval."""
+
+    def names(prefix: str, ids) -> str:
+        known = i18n.strings()[lang]
+        return ", ".join(dict.fromkeys(known.get(prefix + i, i) for i in ids if i))
+
+    lines = []
+    for key, prefix, ids in (
+        ("vastuRptNoRuleRooms", "vastuRoom_", found.get("no_rule_rooms", [])),
+        ("vastuRptSilentRooms", "vastuRoom_", [r["type"] for r in found.get("silent_rooms", [])]),
+        ("vastuRptSilentTrees", "vastuTree_", [r["species"] for r in found.get("silent_trees", [])]),
+    ):
+        if ids:
+            lines.append(i18n.t(key, lang).replace("{what}", names(prefix, ids)))
+    return lines
+
+
 def report_data(db, me, row: VastuProperty, lang: str, floor: int | None) -> dict:
     data = decrypt(row.data_enc)
     floor, plan = routes.chosen_plan(db, row, floor)
@@ -132,20 +282,44 @@ def report_data(db, me, row: VastuProperty, lang: str, floor: int | None) -> dic
     grouped: dict[str, list] = {}
     for result in sorted(found["results"], key=lambda r: (r["category"], BANDS.index(r["band"]))):
         grouped.setdefault(result["category"], []).append(result)
+    citations = []
+    for result in (r for rows in grouped.values() for r in rows):  # a rule with two results is cited once
+        cited = {"category": result["category"], "subject": _sentence(subject(result["rule_id"], lang)),
+                 "basis": result["basis"], "source_type": result["source_type"]}  # fmt: skip
+        if cited not in citations:
+            citations.append(cited)
     owner = data.get("owner_profile_id")
     profile = db.get(routes.Profile, owner) if owner else None
     star = routes.nakshatra_of(db, me, owner) if profile is not None and profile.user_id == me.id else None
     sides = _sides(plan)
-    ayadi = None
+    ayadi, counted, step = None, None, ""
     if sides:
         ayadi = routes.ayadi_values(sides[0], sides[1], plan.get("units", "ft"), star, lang)
+        counted, look = ayadi_checks(ayadi, lang)
+        summary["counts"] = summary["counts"] | {b: summary["counts"][b] + counted[b] for b in BANDS}
+        if look:
+            step = content.text("vastu.fix.ayadi_change", lang)
+            line = i18n.t("vastuRptAyadiLook", lang).replace("{what}", ", ".join(look))
+            summary["look_at"] = [*summary["look_at"], {"text": line, "step_text": step}]
+        subjects = [i18n.t("vastuRptAyaVyaya", lang), ayadi["values"]["yoni"]["label"],
+                    i18n.t("vastuRptBirthRelation", lang)]  # fmt: skip
+        citations += [
+            {"category": "ayadi", "subject": name, "basis": note["basis"], "source_type": note["source_type"]}
+            for name, note in zip(subjects, ayadi["notes"], strict=False)
+        ]
     today = today_ist()
-    kind = "bhoomi_puja" if data["type"] == "plot" else "griha_pravesh"
+    muhurta = None
+    muhurta_on = enabled(db, "muhurta")
+    if muhurta_on:
+        kind = "bhoomi_puja" if data["type"] == "plot" else "griha_pravesh"
+        muhurta = _muhurta(db, me, row, kind, lang, today)
     return {
-        "property": data, "floor": floor, "plan": plan, "svg": plan_svg(plan, overlay, lang),
-        "compass": routes.latest_compass(db, row), "results": grouped, "summary": summary,
-        "not_checked": len(found["not_checked"]), "ayadi": ayadi, "sides": sides, "star": star,
-        "muhurta": _muhurta(db, me, row, kind, lang, today), "today": today,
+        "property": data | {"place_name": place_name(db, data, lang)}, "floor": floor, "plan": plan,
+        "svg": plan_svg(plan, overlay, lang), "compass": routes.latest_compass(db, row), "results": grouped,
+        "summary": summary, "citations": citations, "not_checked": len(found["not_checked"]), "ayadi": ayadi,
+        "ayadi_counts": counted, "ayadi_step": step, "sides": sides, "star": star,
+        "hasta_cm": content.library().ayadi["units"]["length"]["hasta_cm"], "muhurta_on": muhurta_on,
+        "muhurta": muhurta, "today": today, "unjudged": unjudged(found, lang),
     }  # fmt: skip
 
 
@@ -156,20 +330,44 @@ def render_html(data: dict, lang: str) -> str:
             text = text.replace("{" + k + "}", str(v))
         return text
 
-    def cite(basis: dict) -> str:
-        parts = [t(f"vastuRptText_{basis['text']}") if basis.get("text") else ""]
-        if basis.get("chapter") is not None:
-            parts.append(f"{t('vastuRptChapter')} {i18n.num(basis['chapter'], lang)}")
-        # a verse reference is a number; a note in words (on unverified lists) is left out of other languages
-        verse = str(basis.get("verse") or "")
-        if verse and (lang == "en" or verse[0].isdigit()):
-            parts.append(f"{t('vastuRptVerse')} {i18n.num(basis['verse'], lang)}")
-        parts.append(t("vastuRptVerified" if basis.get("verified") else "vastuRptUnverified"))
-        return ", ".join(p for p in parts if p)
+    def cite(basis: dict, source_type: str) -> list[str]:
+        """The citation, then one line for each other source. Nothing unread is attributed to a text."""
+
+        def named(source: dict) -> str:
+            return t(f"vastuRptText_{source['text']}") if source.get("text") else ""
+
+        def pages(value) -> str:
+            return t("vastuRptPage", page=i18n.num(value, lang)) if value else ""
+
+        if not basis.get("verified") or source_type == "modern":
+            lines = [t("vastuRptTraditional")]
+        else:
+            parts = [named(basis)]
+            if basis.get("chapter") is not None:
+                parts.append(f"{t('vastuRptChapter')} {i18n.num(basis['chapter'], lang)}")
+            # a verse reference is a number; a note in words is left out of other languages
+            verse = str(basis.get("verse") or "")
+            if verse and (lang == "en" or verse[0].isdigit()):
+                parts.append(f"{t('vastuRptVerse')} {i18n.num(basis['verse'], lang)}")
+            parts += [pages(basis.get("page")), t("vastuRptVerified")]
+            if lang == "en" and basis.get("quote"):
+                parts.append(f"\u201c{basis['quote']}\u201d")
+            lines = [", ".join(p for p in parts if p)]
+        for other in basis.get("variants") or []:
+            says = (other.get("says") or {}).get(lang, "")
+            if other.get("verified") is False:
+                head = t("vastuRptTraditional")
+            else:
+                ref = i18n.num(other["ref"], lang) if other.get("ref") else ""
+                head = ", ".join(p for p in (f"{named(other)} {ref}".strip(), pages(other.get("pages"))) if p)
+            if says:
+                lines.append(f"{head}: {says}")
+        return lines
 
     html = _template().render(
         lang=lang, font_css=Markup(pdf._font_css()), t=t, n=lambda v: i18n.num(v, lang), cite=cite,  # noqa: S704
-        d=lambda v: i18n.fmt_date(v, lang), svg=Markup(data["svg"]), **{k: v for k, v in data.items() if k != "svg"},  # noqa: S704
+        d=lambda v: i18n.fmt_date(v, lang), svg=Markup(data["svg"]), css=css_text,  # noqa: S704
+        star_name=lambda index: i18n.nakshatra(index - 1, lang), **{k: v for k, v in data.items() if k != "svg"},
     )  # fmt: skip
     return pdf._plain_dashes(html, lang)
 

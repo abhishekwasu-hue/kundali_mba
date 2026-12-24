@@ -1946,8 +1946,8 @@
       "name": "floor",
       "required": true,
       "schema": {
-       "maximum": 100,
-       "minimum": -5,
+       "maximum": 5,
+       "minimum": 0,
        "title": "Floor",
        "type": "integer"
       }
@@ -2146,8 +2146,8 @@
       "name": "floor",
       "required": true,
       "schema": {
-       "maximum": 100,
-       "minimum": -5,
+       "maximum": 5,
+       "minimum": 0,
        "title": "Floor",
        "type": "integer"
       }

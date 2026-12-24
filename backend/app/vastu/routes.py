@@ -16,13 +16,15 @@ from backend.app.flags import enabled, feature
 from backend.app.security import decrypt, decrypt_bytes, encrypt, encrypt_bytes, new_id
 from backend.app.vastu import content
 from backend.app.vastu.models import VastuPlan, VastuProperty, VastuPropertyChange, VastuReading
-from backend.app.vastu.schemas import AyadiIn, CompassIn, Floor, MuhurtaIn, NewPropertyIn, PlanIn, PropertyIn
+from backend.app.vastu.schemas import AyadiIn, CompassIn, Floor, MuhurtaIn, NewPropertyIn, PlanFloor, PlanIn, PropertyIn
 from backend.narrator.schema import Lang
 from engine.constants import NAKSHATRAS
 
 MAX_PROPERTIES = 50
 MAX_READINGS = 50  # kept per property; the oldest go first
 MAX_IMAGE = 5 * 1024 * 1024
+MAX_IMAGES = 30  # per account
+MAX_IMAGE_BYTES = 70 * 1024 * 1024  # per account, as stored (encryption adds a third): about 50 MB of files
 IMAGE_KINDS = {"image/png": b"\x89PNG\r\n\x1a\n", "image/jpeg": b"\xff\xd8\xff", "application/pdf": b"%PDF-"}
 
 
@@ -34,6 +36,19 @@ def account(me: Me) -> User:
 
 
 router = APIRouter(prefix="/api/v1/vastu", tags=["V"], dependencies=[feature("vastu"), Depends(account)])
+
+
+def need_storage(db, user_id: str) -> None:
+    """Every Vastu write needs the storage consent. Call it before any row is locked."""
+    if not notices.holds(db, user_id, "storage"):
+        raise HTTPException(422, "needConsent")
+
+
+def writable(db, me: User, property_id: str) -> VastuProperty:
+    """The person's property, locked for a write made under the storage consent."""
+    property_of(db, me, property_id)  # "not found" before any question of consent
+    need_storage(db, me.id)
+    return property_of(db, me, property_id, lock=True)
 
 
 def property_of(db, me: User, property_id: str, lock: bool = False) -> VastuProperty:
@@ -74,7 +89,7 @@ def touch(row: VastuProperty) -> None:
 
 @router.post("/properties", status_code=201, dependencies=[write_limit])
 def create_property(db: DB, me: Me, body: NewPropertyIn, lang: Lang = "en"):
-    if not notices.active(db, me, "storage"):  # the consent the app asks for before anything is saved
+    if not notices.holds(db, me.id, "storage"):  # the consent the app asks for before anything is saved
         if not body.consent:
             raise HTTPException(422, "needConsent")
         notices.give(db, me, "storage", notices.NOTICES["storage"][-1])
@@ -104,7 +119,7 @@ def get_property(property_id: str, db: DB, me: Me, lang: Lang = "en"):
 
 @router.put("/properties/{property_id}", dependencies=[write_limit])
 def put_property(property_id: str, db: DB, me: Me, body: PropertyIn, lang: Lang = "en"):
-    row = property_of(db, me, property_id, lock=True)
+    row = writable(db, me, property_id)
     _profiles_owned(db, me, body)
     before, data = decrypt(row.data_enc), body.model_dump(mode="json")
     changed = sorted(k for k in data if data[k] != before.get(k))
@@ -161,9 +176,9 @@ def get_plan(property_id: str, floor: Floor, db: DB, me: Me, lang: Lang = "en"):
 
 
 @router.put("/properties/{property_id}/plans/{floor}", dependencies=[write_limit])
-def put_plan(property_id: str, floor: Floor, db: DB, me: Me, body: PlanIn, lang: Lang = "en"):
+def put_plan(property_id: str, floor: PlanFloor, db: DB, me: Me, body: PlanIn, lang: Lang = "en"):
     """Saved only over the version the change was made on, so that two devices do not undo each other."""
-    row = property_of(db, me, property_id, lock=True)
+    row = writable(db, me, property_id)
     plan = _plan_row(db, row, floor)
     if (plan.version if plan else 0) != body.version:
         raise HTTPException(409, "vastuVersionConflict")
@@ -196,7 +211,7 @@ def delete_plan(property_id: str, floor: Floor, db: DB, me: Me):
 
 
 @router.post("/properties/{property_id}/plans/{floor}/image", status_code=201, dependencies=[write_limit])
-async def put_image(property_id: str, floor: Floor, request: Request, db: DB, me: Me):
+async def put_image(property_id: str, floor: PlanFloor, request: Request, db: DB, me: Me):
     """The file itself is the body (main.py allows it the larger size); its first bytes must be of the named kind."""
     kind = request.headers.get("content-type", "").split(";")[0].strip().lower()
     body = await request.body()
@@ -204,9 +219,20 @@ async def put_image(property_id: str, floor: Floor, request: Request, db: DB, me
         raise HTTPException(413, "vastuBadFile")
     if kind not in IMAGE_KINDS or not body.startswith(IMAGE_KINDS[kind]):
         raise HTTPException(415, "vastuBadFile")
+    property_of(db, me, property_id)
+    need_storage(db, me.id)
+    # the account's limits hold for two uploads at once
+    db.execute(select(User.id).where(User.id == me.id).with_for_update(key_share=True))
     row = property_of(db, me, property_id, lock=True)
     plan = _plan_row(db, row, floor) or _new_plan_row(db, row, floor)
-    plan.image, plan.image_type, plan.updated_at = encrypt_bytes(body), kind, now()
+    stored = encrypt_bytes(body)
+    count, size = db.execute(
+        select(func.count(), func.coalesce(func.sum(func.length(VastuPlan.image)), 0))
+        .where(VastuPlan.user_id == me.id, VastuPlan.image.is_not(None), VastuPlan.id != plan.id)
+    ).one()  # fmt: skip
+    if count >= MAX_IMAGES or size + len(stored) > MAX_IMAGE_BYTES:
+        raise HTTPException(409, "vastuImageLimit")
+    plan.image, plan.image_type, plan.updated_at = stored, kind, now()
     touch(row)
     try:
         db.commit()
@@ -219,7 +245,7 @@ async def put_image(property_id: str, floor: Floor, request: Request, db: DB, me
 @router.get("/properties/{property_id}/plans/{floor}/image")
 def get_image(property_id: str, floor: Floor, db: DB, me: Me):
     plan = _plan_row(db, property_of(db, me, property_id), floor)
-    if plan is None or plan.image is None:
+    if plan is None or plan.image_type is None:
         raise HTTPException(404, "not found")
     return Response(decrypt_bytes(plan.image), media_type=plan.image_type,
                     headers={"Content-Disposition": "attachment", "Content-Security-Policy": "sandbox"})  # fmt: skip
@@ -229,7 +255,7 @@ def get_image(property_id: str, floor: Floor, db: DB, me: Me):
 def delete_image(property_id: str, floor: Floor, db: DB, me: Me):
     row = property_of(db, me, property_id, lock=True)
     plan = _plan_row(db, row, floor)
-    if plan is None or plan.image is None:
+    if plan is None or plan.image_type is None:
         raise HTTPException(404, "not found")
     plan.image = plan.image_type = None
     if plan.data_enc is None:
@@ -284,7 +310,7 @@ def latest_compass(db, row: VastuProperty) -> dict | None:
 
 @router.post("/properties/{property_id}/compass", dependencies=[write_limit])
 def compass(property_id: str, db: DB, me: Me, body: CompassIn, lang: Lang = "en"):
-    row = property_of(db, me, property_id, lock=True)
+    row = writable(db, me, property_id)
     data = decrypt(row.data_enc)
     if data.get("latitude") is None or data.get("longitude") is None:
         raise HTTPException(422, "vastuPlaceNeeded")
@@ -313,6 +339,8 @@ def overlay(plan: dict, grid: int, lang: str) -> dict:
         result = content.engine().mandala_overlay(content.library(), plan, grid=grid)
     except ValueError as error:
         raise HTTPException(422, "vastuPlanNeeded") from error
+    if result.get("entrance_unclear"):  # the door's wall faces between two directions: measure again
+        result["entrance_unclear_text"] = content.text("vastu.rule.entrance_unclear", lang)
     for square in result["squares"]:
         square["names"] = [d["names"].get(lang) or d["names"]["en"] for d in square["deities"]]
     return result

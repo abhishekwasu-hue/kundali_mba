@@ -43,17 +43,37 @@ def disclaimer(lang: str) -> str:
     return i18n.t("vastuDisclaimer", lang)
 
 
-def clean_basis(basis):
-    """A citation without source words that the wording check refuses (a source may state a fear)."""
+def clean_basis(basis, lang: str = "en"):
+    """A citation as it may leave the server: never a variant marked `internal`, nor words that the wording check
+    refuses (a source may state a fear). What was not checked in the source carries no chapter, verse or pages, so
+    that it can be shown as a traditional guideline only. The source's own words (`quote`) are English, so only an
+    English reply has them. `says` of a variant stays `{mr, hi, en}`."""
     if not isinstance(basis, dict):
         return basis
 
-    def ok(value) -> bool:
-        return not (isinstance(value, str) and vastu_problems(value, "en"))
+    def ok(value, language: str = "en") -> bool:
+        return not (isinstance(value, str) and vastu_problems(value, language))
 
+    unread = ("chapter", "verse", "page", "pages", "quote")
     out = {k: v for k, v in basis.items() if k != "variants" and ok(v)}
-    out["variants"] = [{k: v for k, v in item.items() if ok(v)} for item in basis.get("variants") or []]
-    return out
+    if not basis.get("verified", True):
+        out = {k: v for k, v in out.items() if k not in unread}
+    if lang != "en":
+        out.pop("quote", None)
+        if not str(out.get("verse") or "0")[0].isdigit():
+            out.pop("verse")
+    variants = []
+    for item in basis.get("variants") or []:
+        if item.get("internal") or item.get("text") == "open_point":
+            continue
+        kept = {k: v for k, v in item.items() if k in ("text", "ref", "pages", "verified") and ok(v)}
+        if item.get("verified") is False:
+            kept = {k: v for k, v in kept.items() if k not in ("ref", "pages")}
+        says = item.get("says")
+        if isinstance(says, dict):
+            kept["says"] = {language: words for language, words in says.items() if ok(words, language)}
+        variants.append(kept)
+    return out | {"variants": variants}
 
 
 def resolve(value, lang: str):
@@ -62,7 +82,7 @@ def resolve(value, lang: str):
         return [resolve(v, lang) for v in value]
     if not isinstance(value, dict):
         return value
-    out = {k: clean_basis(v) if k == "basis" else resolve(v, lang) for k, v in value.items()}
+    out = {k: clean_basis(v, lang) if k == "basis" else resolve(v, lang) for k, v in value.items()}
     for key, to in (("text_id", "text"), ("step_text_id", "step_text"), ("fear_rewrite", "fear_rewrite_text")):
         if value.get(key):
             out[to] = text(value[key], lang)
@@ -95,7 +115,7 @@ def site_guide(lang: str) -> dict:
                     {
                         "rule_id": i,
                         "text": text(rules[i]["text_id"], lang),
-                        "basis": clean_basis(rules[i]["basis"]),
+                        "basis": clean_basis(rules[i]["basis"], lang),
                         "source_type": rules[i]["source_type"],
                     }
                     for i in step["rule_ids"]
@@ -119,10 +139,13 @@ def ayadi_view(result: dict, lang: str) -> dict:
             "text": text(value.get("name_key"), lang),
         }
     notes = [
-        {"rule_id": i, "text": text(rules[i]["text_id"], lang), "basis": clean_basis(rules[i]["basis"])}
+        {"rule_id": i, "text": text(rules[i]["text_id"], lang), "basis": clean_basis(rules[i]["basis"], lang),
+         "source_type": rules[i]["source_type"]}
         for i in result.get("rule_ids", []) if i in rules
     ]
     if relation := result.get("nakshatra_relation"):
         rule = rules.get(relation.get("rule_id"))
         result = result | {"nakshatra_relation": relation | ({"text": text(rule["text_id"], lang)} if rule else {})}
+    if result.get("length_shorter"):
+        result = result | {"length_text": text("vastu.ayadi.length_breadth", lang)}
     return resolve(result | {"values": values}, lang) | {"notes": notes}
