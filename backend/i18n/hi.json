@@ -1261,5 +1261,6 @@
  "adm_e_shippingUnavailable": "शिपिंग सेवा उपलब्ध नहीं है।",
  "adm_e_badPartner": "यह भागीदार नहीं चुना जा सकता।",
  "storeShippingFee": "शिपिंग शुल्क",
- "adm_p_partners": "पूजा भागीदार"
+ "adm_p_partners": "पूजा भागीदार",
+ "adm_payouts": "पेआउट"
 }

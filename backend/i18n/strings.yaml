@@ -1269,3 +1269,4 @@ adm_e_shippingUnavailable: ["वाहतूक सेवा उपलब्ध 
 adm_e_badPartner: ["हा भागीदार निवडता येत नाही.", "यह भागीदार नहीं चुना जा सकता।", "That partner cannot be assigned."]
 storeShippingFee: ["वाहतूक शुल्क", "शिपिंग शुल्क", "Shipping fee"]
 adm_p_partners: ["पूजा भागीदार", "पूजा भागीदार", "Puja partners"]
+adm_payouts: ["पेआउट", "पेआउट", "Payouts"]

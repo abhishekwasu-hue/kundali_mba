@@ -1261,5 +1261,6 @@
  "adm_e_shippingUnavailable": "वाहतूक सेवा उपलब्ध नाही.",
  "adm_e_badPartner": "हा भागीदार निवडता येत नाही.",
  "storeShippingFee": "वाहतूक शुल्क",
- "adm_p_partners": "पूजा भागीदार"
+ "adm_p_partners": "पूजा भागीदार",
+ "adm_payouts": "पेआउट"
 }

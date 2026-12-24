@@ -1261,5 +1261,6 @@
  "adm_e_shippingUnavailable": "Shipping is not available.",
  "adm_e_badPartner": "That partner cannot be assigned.",
  "storeShippingFee": "Shipping fee",
- "adm_p_partners": "Puja partners"
+ "adm_p_partners": "Puja partners",
+ "adm_payouts": "Payouts"
 }
