@@ -339,6 +339,8 @@ def overlay(plan: dict, grid: int, lang: str) -> dict:
         result = content.engine().mandala_overlay(content.library(), plan, grid=grid)
     except ValueError as error:
         raise HTTPException(422, "vastuPlanNeeded") from error
+    if result.get("entrance_unclear"):  # the door's wall faces between two directions: measure again
+        result["entrance_unclear_text"] = content.text("vastu.rule.entrance_unclear", lang)
     for square in result["squares"]:
         square["names"] = [d["names"].get(lang) or d["names"]["en"] for d in square["deities"]]
     return result

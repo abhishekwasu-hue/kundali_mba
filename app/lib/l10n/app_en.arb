@@ -1534,6 +1534,39 @@
  "vastuRptCentre": "Centre of the mandala",
  "vastuRptMarma": "Marma points",
  "vastuRptCategory": "Category",
+ "vastuRptPage": "p. {page}",
+ "@vastuRptPage": {
+  "placeholders": {
+   "page": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuRptMiddle": "Centre",
+ "vastuRptNoRuleRooms": "This app has no rule from the texts about these rooms: {what}.",
+ "@vastuRptNoRuleRooms": {
+  "placeholders": {
+   "what": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuRptSilentRooms": "No rule speaks about these rooms where they are now: {what}.",
+ "@vastuRptSilentRooms": {
+  "placeholders": {
+   "what": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuRptSilentTrees": "No rule speaks about these trees where they stand: {what}.",
+ "@vastuRptSilentTrees": {
+  "placeholders": {
+   "what": {
+    "type": "String"
+   }
+  }
+ },
  "vastuRptSubject": "Subject",
  "vastuRptClosing": "Your own care and effort matter most in keeping a home clean, open and happy.",
  "vastuRptText_brihat_samhita": "Brihat Samhita",

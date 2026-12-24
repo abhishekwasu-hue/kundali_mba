@@ -1005,6 +1005,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'vastuRptCentre' => l.vastuRptCentre,
       'vastuRptMarma' => l.vastuRptMarma,
       'vastuRptCategory' => l.vastuRptCategory,
+      'vastuRptMiddle' => l.vastuRptMiddle,
       'vastuRptSubject' => l.vastuRptSubject,
       'vastuRptClosing' => l.vastuRptClosing,
       'vastuRptText_brihat_samhita' => l.vastuRptText_brihat_samhita,

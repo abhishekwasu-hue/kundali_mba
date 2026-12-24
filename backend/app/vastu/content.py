@@ -1,7 +1,6 @@
 """Texts and data of content/vastu, the engine behind them, and the wording check on what leaves the server."""
 
 import importlib
-import re
 from functools import lru_cache
 from pathlib import Path
 
@@ -12,8 +11,6 @@ from backend import i18n
 from backend.narrator.validator import vastu_problems
 
 ROOT = Path(__file__).resolve().parents[3] / "content" / "vastu"
-# chapter and verse of a reference, without the page and the words around them
-_VERSE = re.compile(r"(?:[IVXLC]+ )?\d[\d.\-]*(?:, ?\d+\.[\d\-]+)*")
 
 
 def engine():
@@ -47,31 +44,34 @@ def disclaimer(lang: str) -> str:
 
 
 def clean_basis(basis, lang: str = "en"):
-    """A citation as it may leave the server: never the research notes, nor source words that the wording check
-    refuses (a source may state a fear). What was not checked in the source carries no chapter or verse, and an
-    unchecked other source is left out. In Marathi and Hindi only the text, chapter and verse remain."""
+    """A citation as it may leave the server: never a variant marked `internal`, nor words that the wording check
+    refuses (a source may state a fear). What was not checked in the source carries no chapter, verse or pages, so
+    that it can be shown as a traditional guideline only. The source's own words (`quote`) are English, so only an
+    English reply has them. `says` of a variant stays `{mr, hi, en}`."""
     if not isinstance(basis, dict):
         return basis
 
-    def ok(value) -> bool:
-        return not (isinstance(value, str) and vastu_problems(value, "en"))
+    def ok(value, language: str = "en") -> bool:
+        return not (isinstance(value, str) and vastu_problems(value, language))
 
+    unread = ("chapter", "verse", "page", "pages", "quote")
     out = {k: v for k, v in basis.items() if k != "variants" and ok(v)}
     if not basis.get("verified", True):
-        out = {k: v for k, v in out.items() if k not in ("chapter", "verse", "page", "quote")}
+        out = {k: v for k, v in out.items() if k not in unread}
     if lang != "en":
         out.pop("quote", None)
         if not str(out.get("verse") or "0")[0].isdigit():
             out.pop("verse")
     variants = []
     for item in basis.get("variants") or []:
-        if item.get("verified") is False or item.get("text") == "open_point":
+        if item.get("internal") or item.get("text") == "open_point":
             continue
-        kept = {k: v for k, v in item.items() if k in ("text", "ref", "verified") and ok(v)}
-        if lang != "en" and "ref" in kept:
-            found = _VERSE.match(str(kept.pop("ref")))
-            if found:
-                kept["ref"] = found.group().rstrip(".-")
+        kept = {k: v for k, v in item.items() if k in ("text", "ref", "pages", "verified") and ok(v)}
+        if item.get("verified") is False:
+            kept = {k: v for k, v in kept.items() if k not in ("ref", "pages")}
+        says = item.get("says")
+        if isinstance(says, dict):
+            kept["says"] = {language: words for language, words in says.items() if ok(words, language)}
         variants.append(kept)
     return out | {"variants": variants}
 
@@ -146,4 +146,6 @@ def ayadi_view(result: dict, lang: str) -> dict:
     if relation := result.get("nakshatra_relation"):
         rule = rules.get(relation.get("rule_id"))
         result = result | {"nakshatra_relation": relation | ({"text": text(rule["text_id"], lang)} if rule else {})}
+    if result.get("length_shorter"):
+        result = result | {"length_text": text("vastu.ayadi.length_breadth", lang)}
     return resolve(result | {"values": values}, lang) | {"notes": notes}

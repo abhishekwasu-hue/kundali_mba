@@ -353,8 +353,11 @@ def test_every_vastu_text_passes_the_wording_check():
 
 
 def test_citations_lose_words_of_fear():
-    basis = {"text": "brihat_samhita", "quote": "brings death", "variants": [{"says": "causes disease", "ref": "1"}]}
-    assert content.clean_basis(basis) == {"text": "brihat_samhita", "variants": [{"ref": "1"}]}
+    says = {"en": "causes disease", "mr": "मुख्य दार", "hi": "मुख्य द्वार"}
+    basis = {"text": "brihat_samhita", "quote": "brings death", "variants": [{"says": says, "ref": "1"}]}
+    assert content.clean_basis(basis) == {
+        "text": "brihat_samhita", "variants": [{"ref": "1", "says": {"mr": "मुख्य दार", "hi": "मुख्य द्वार"}}],
+    }  # fmt: skip
 
 
 def test_openapi_v_is_current():
@@ -713,19 +716,47 @@ def test_the_name_in_the_page_header_is_plain_css():
     assert value == 'A    \\"B\\\\ \' & \\3C /style>   घर‍'
 
 
-def test_citations_show_no_notes_and_only_what_was_read():
+def test_citations_show_no_internal_notes_and_only_what_was_read():
+    says = {"mr": "तीच यादी", "hi": "वही सूची", "en": "the same list"}
     basis = {"text": "mayamata", "chapter": 9, "verse": "a note", "quote": "words", "verified": True, "variants": [
-        {"text": "brihat_samhita", "ref": "53.54, pp.1-2", "says": "see docs/OPEN_QUESTIONS.md", "verified": True},
-        {"text": "manasara", "ref": "IX 75-77", "says": "x", "verified": False},
-        {"text": "open_point", "ref": "docs/OPEN_QUESTIONS.md V3", "verified": True},
+        {"text": "brihat_samhita", "ref": "53.54", "pages": "1-2", "says": says, "verified": True},
+        {"text": "manasara", "ref": "9.75", "says": says, "verified": False},
+        {"text": "brihat_samhita", "ref": "1", "says": "a research note", "internal": True, "verified": True},
     ]}  # fmt: skip
     assert content.clean_basis(basis, "mr") == {
         "text": "mayamata", "chapter": 9, "verified": True,
-        "variants": [{"text": "brihat_samhita", "ref": "53.54", "verified": True}],
+        "variants": [{"text": "brihat_samhita", "ref": "53.54", "pages": "1-2", "verified": True, "says": says},
+                     {"text": "manasara", "verified": False, "says": says}],
     }  # fmt: skip
-    assert "says" not in json.dumps(content.clean_basis(basis, "en"))
+    assert content.clean_basis(basis, "en")["quote"] == "words"
     unread = content.clean_basis({"text": "manasara", "chapter": 9, "verse": "68", "verified": False}, "en")
     assert unread == {"text": "manasara", "verified": False, "variants": []}
+
+
+@needs_engine
+@pytest.mark.parametrize("lang", ["mr", "hi", "en"])
+def test_new_facts_reach_the_replies_and_the_report(client, user, lang):
+    from backend.app.vastu import report
+
+    pid = new_property(client, user)
+    plan = {"units": "ft", "north_deg": 45, "outline": box(0, 0, 30, 30), "entrance": {"point": [15, 0]},
+            "rooms": [room("kitchen", 22, 11, 30, 19), room("kitchen", 0, 0, 8, 8), room("balcony", 10, 0, 20, 4)],
+            "water": [{"point": [15, 15]}]}  # fmt: skip
+    ok(save_plan(client, user, pid, plan))
+    checks = ok(client.get(f"{V}/properties/{pid}/checks?lang={lang}", headers=user))
+    assert "balcony" in checks["no_rule_rooms"] and checks["silent_rooms"] == [] and checks["silent_trees"] == []
+    assert all("room_indices" in r for r in checks["results"])
+    assert {"app.entrance.measure_again", "bs53.water.center"} <= {r["rule_id"] for r in checks["results"]}
+    overlay = ok(client.get(f"{V}/properties/{pid}/mandala?lang={lang}", headers=user))
+    assert overlay["entrance_unclear"] and overlay["entrance_unclear_text"] and overlay["entrance_cell"] is None
+    sums = ok(client.post(f"{V}/ayadi?lang={lang}", json={"length": 16, "breadth": 24}, headers=user))
+    assert sums["length_shorter"] and sums["length_text"]
+    with db.session() as s:
+        row = s.get(v.VastuProperty, pid)
+        data = report.report_data(s, s.get(db.User, row.user_id), row, lang, None)
+    page = report.render_html(data, lang)
+    assert i18n.t("vastuRoom_balcony", lang) in data["unjudged"][0] and str(escape(data["unjudged"][0])) in page
+    assert len(data["citations"]) == len({json.dumps(c, sort_keys=True) for c in data["citations"]})
 
 
 @needs_engine
@@ -760,8 +791,8 @@ def test_the_report_text(client, user, monkeypatch, lang):
     assert data["property"]["place_name"] == ("Pune" if lang == "en" else "पुणे")
     counts, plain = data["summary"]["counts"], data["ayadi_counts"]
     assert plain["needs_attention"] and counts["needs_attention"] >= plain["needs_attention"]
-    assert sum(counts[b] for b in report.BANDS) == len(data["citations"]) - len(data["ayadi"]["notes"]) + sum(
-        plain.values())  # fmt: skip
+    found = sum(len(rows) for rows in data["results"].values())
+    assert sum(counts[b] for b in report.BANDS) == found + sum(plain.values())
     assert i18n.num(data["ayadi"]["base"]["length"], lang) in body and str(escape(data["ayadi_step"])) in body
 
 

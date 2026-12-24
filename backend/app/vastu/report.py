@@ -177,6 +177,10 @@ def subject(rule_id: str, lang: str) -> str:
         return t("vastuRptCentre")
     if fact == "room_on_marma":
         return t("vastuRptMarma")
+    if fact == "entrance_unclear":
+        return t("vastuDoor")
+    if fact == "obstruction_far":
+        return t("vastuObstructions")
     if fact == "entrance_pada":
         return f"{t('vastuDoor')}: {t('vastuRptDir_' + first[0])} {i18n.num(first[1:], lang)}"
     if fact == "entrance_obstruction":
@@ -184,7 +188,8 @@ def subject(rule_id: str, lang: str) -> str:
     if fact == "door_fault":
         return f"{t('vastuDoor')}: {t('vastuDoorFault_' + first)}"
     if fact == "water_zone":
-        return f"{t('vastuFact_water')}: {t('vastuRptDir_' + first)}"
+        where = t("vastuRptMiddle") if first == "center" else t("vastuRptDir_" + first)
+        return f"{t('vastuFact_water')}: {where}"
     if fact == "tree":
         side = node["side"]
         return t("vastuTree_" + node["species"]) + (f": {t('vastuRptDir_' + side[0])}" if len(side) == 1 else "")
@@ -248,6 +253,24 @@ def ayadi_checks(ayadi: dict, lang: str) -> tuple[dict, list[str]]:
     return counts, look
 
 
+def unjudged(found: dict, lang: str) -> list[str]:
+    """One line each for the rooms and trees that no rule speaks about, so that silence is not read as approval."""
+
+    def names(prefix: str, ids) -> str:
+        known = i18n.strings()[lang]
+        return ", ".join(dict.fromkeys(known.get(prefix + i, i) for i in ids if i))
+
+    lines = []
+    for key, prefix, ids in (
+        ("vastuRptNoRuleRooms", "vastuRoom_", found.get("no_rule_rooms", [])),
+        ("vastuRptSilentRooms", "vastuRoom_", [r["type"] for r in found.get("silent_rooms", [])]),
+        ("vastuRptSilentTrees", "vastuTree_", [r["species"] for r in found.get("silent_trees", [])]),
+    ):
+        if ids:
+            lines.append(i18n.t(key, lang).replace("{what}", names(prefix, ids)))
+    return lines
+
+
 def report_data(db, me, row: VastuProperty, lang: str, floor: int | None) -> dict:
     data = decrypt(row.data_enc)
     floor, plan = routes.chosen_plan(db, row, floor)
@@ -259,10 +282,12 @@ def report_data(db, me, row: VastuProperty, lang: str, floor: int | None) -> dic
     grouped: dict[str, list] = {}
     for result in sorted(found["results"], key=lambda r: (r["category"], BANDS.index(r["band"]))):
         grouped.setdefault(result["category"], []).append(result)
-    citations = [
-        {"category": r["category"], "subject": _sentence(subject(r["rule_id"], lang)), "basis": r["basis"],
-         "source_type": r["source_type"]} for rows in grouped.values() for r in rows
-    ]  # fmt: skip
+    citations = []
+    for result in (r for rows in grouped.values() for r in rows):  # a rule with two results is cited once
+        cited = {"category": result["category"], "subject": _sentence(subject(result["rule_id"], lang)),
+                 "basis": result["basis"], "source_type": result["source_type"]}  # fmt: skip
+        if cited not in citations:
+            citations.append(cited)
     owner = data.get("owner_profile_id")
     profile = db.get(routes.Profile, owner) if owner else None
     star = routes.nakshatra_of(db, me, owner) if profile is not None and profile.user_id == me.id else None
@@ -294,7 +319,7 @@ def report_data(db, me, row: VastuProperty, lang: str, floor: int | None) -> dic
         "summary": summary, "citations": citations, "not_checked": len(found["not_checked"]), "ayadi": ayadi,
         "ayadi_counts": counted, "ayadi_step": step, "sides": sides, "star": star,
         "hasta_cm": content.library().ayadi["units"]["length"]["hasta_cm"], "muhurta_on": muhurta_on,
-        "muhurta": muhurta, "today": today,
+        "muhurta": muhurta, "today": today, "unjudged": unjudged(found, lang),
     }  # fmt: skip
 
 
@@ -305,18 +330,39 @@ def render_html(data: dict, lang: str) -> str:
             text = text.replace("{" + k + "}", str(v))
         return text
 
-    def cite(basis: dict, source_type: str) -> str:
-        if not basis.get("verified") or source_type == "modern":  # never attributed to a text that was not read
-            return t("vastuRptTraditional")
-        parts = [t(f"vastuRptText_{basis['text']}") if basis.get("text") else ""]
-        if basis.get("chapter") is not None:
-            parts.append(f"{t('vastuRptChapter')} {i18n.num(basis['chapter'], lang)}")
-        # a verse reference is a number; a note in words is left out of other languages
-        verse = str(basis.get("verse") or "")
-        if verse and (lang == "en" or verse[0].isdigit()):
-            parts.append(f"{t('vastuRptVerse')} {i18n.num(basis['verse'], lang)}")
-        parts.append(t("vastuRptVerified"))
-        return ", ".join(p for p in parts if p)
+    def cite(basis: dict, source_type: str) -> list[str]:
+        """The citation, then one line for each other source. Nothing unread is attributed to a text."""
+
+        def named(source: dict) -> str:
+            return t(f"vastuRptText_{source['text']}") if source.get("text") else ""
+
+        def pages(value) -> str:
+            return t("vastuRptPage", page=i18n.num(value, lang)) if value else ""
+
+        if not basis.get("verified") or source_type == "modern":
+            lines = [t("vastuRptTraditional")]
+        else:
+            parts = [named(basis)]
+            if basis.get("chapter") is not None:
+                parts.append(f"{t('vastuRptChapter')} {i18n.num(basis['chapter'], lang)}")
+            # a verse reference is a number; a note in words is left out of other languages
+            verse = str(basis.get("verse") or "")
+            if verse and (lang == "en" or verse[0].isdigit()):
+                parts.append(f"{t('vastuRptVerse')} {i18n.num(basis['verse'], lang)}")
+            parts += [pages(basis.get("page")), t("vastuRptVerified")]
+            if lang == "en" and basis.get("quote"):
+                parts.append(f"\u201c{basis['quote']}\u201d")
+            lines = [", ".join(p for p in parts if p)]
+        for other in basis.get("variants") or []:
+            says = (other.get("says") or {}).get(lang, "")
+            if other.get("verified") is False:
+                head = t("vastuRptTraditional")
+            else:
+                ref = i18n.num(other["ref"], lang) if other.get("ref") else ""
+                head = ", ".join(p for p in (f"{named(other)} {ref}".strip(), pages(other.get("pages"))) if p)
+            if says:
+                lines.append(f"{head}: {says}")
+        return lines
 
     html = _template().render(
         lang=lang, font_css=Markup(pdf._font_css()), t=t, n=lambda v: i18n.num(v, lang), cite=cite,  # noqa: S704

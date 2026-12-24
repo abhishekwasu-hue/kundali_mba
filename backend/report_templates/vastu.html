@@ -88,6 +88,7 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
 <div class="item"><span class="{{ r.band }}">{{ t("vastuRptBand_" ~ r.band) }}</span> · {{ r.text }}{% if r.fear_rewrite_text %}<br>{{ r.fear_rewrite_text }}{% endif %}</div>
 {% endfor %}
 {% endfor %}
+{% for line in unjudged %}<p class="legend">{{ line }}</p>{% endfor %}
 {% if not_checked %}<p class="legend">{{ t("vastuRptNotChecked", count=n(not_checked)) }}</p>{% endif %}
 
 {% if ayadi %}
@@ -122,7 +123,7 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
 <table>
   <tr><th>{{ t("vastuRptCategory") }}</th><th>{{ t("vastuRptSubject") }}</th><th>{{ t("vastuRptAppendix") }}</th></tr>
   {% for c in citations %}
-  <tr><td>{{ t("vastuRptCat_" ~ c.category) }}</td><td>{{ c.subject }}</td><td>{{ cite(c.basis, c.source_type) }}</td></tr>
+  <tr><td>{{ t("vastuRptCat_" ~ c.category) }}</td><td>{{ c.subject }}</td><td>{% for line in cite(c.basis, c.source_type) %}{% if loop.first %}{{ line }}{% else %}<div class="legend">{{ line }}</div>{% endif %}{% endfor %}</td></tr>
   {% endfor %}
 </table>
 <p>{{ t("vastuRptClosing") }}</p>
