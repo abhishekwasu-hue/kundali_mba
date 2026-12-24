@@ -1,0 +1,1793 @@
+{
+ "id": "a1c59113bf7ce96e760811c390827da1",
+ "status": "ready",
+ "lang": "en",
+ "name": "Sara Khan",
+ "birth": {
+  "birth_date": "2001-03-11",
+  "birth_time": "23:58:00",
+  "time_accuracy": "exact",
+  "place_name": "London"
+ },
+ "part1": {
+  "header": {
+   "lagna_sign": 7,
+   "lagna_degree": 1.66,
+   "moon_sign": 5,
+   "nakshatra": 13,
+   "pada": 2,
+   "dasha": [
+    "jupiter",
+    "saturn"
+   ],
+   "generated": "2026-12-24",
+   "near_border": false,
+   "time_unknown": false
+  },
+  "charts": {
+   "d1": {
+    "lagna_sign": 7,
+    "planets_by_sign": [
+     [],
+     [
+      {
+       "id": "jupiter",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      },
+      {
+       "id": "saturn",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "rahu",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [],
+     [
+      {
+       "id": "moon",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [
+      {
+       "id": "mars",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "ketu",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [
+      {
+       "id": "sun",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      },
+      {
+       "id": "mercury",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "venus",
+       "retrograde": true,
+       "combust": false,
+       "exalted": true
+      }
+     ]
+    ]
+   },
+   "moon": {
+    "lagna_sign": 5,
+    "planets_by_sign": [
+     [],
+     [
+      {
+       "id": "jupiter",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      },
+      {
+       "id": "saturn",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "rahu",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [],
+     [
+      {
+       "id": "moon",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [
+      {
+       "id": "mars",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "ketu",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [
+      {
+       "id": "sun",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      },
+      {
+       "id": "mercury",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "venus",
+       "retrograde": true,
+       "combust": false,
+       "exalted": true
+      }
+     ]
+    ]
+   },
+   "d9": {
+    "lagna_sign": 3,
+    "planets_by_sign": [
+     [
+      {
+       "id": "jupiter",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [
+      {
+       "id": "sun",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [],
+     [
+      {
+       "id": "moon",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      },
+      {
+       "id": "ketu",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "mercury",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [
+      {
+       "id": "mars",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "saturn",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "venus",
+       "retrograde": true,
+       "combust": false,
+       "exalted": true
+      }
+     ],
+     [
+      {
+       "id": "rahu",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ]
+    ]
+   },
+   "d10": {
+    "lagna_sign": 3,
+    "planets_by_sign": [
+     [
+      {
+       "id": "jupiter",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [
+      {
+       "id": "venus",
+       "retrograde": true,
+       "combust": false,
+       "exalted": true
+      },
+      {
+       "id": "ketu",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [],
+     [],
+     [],
+     [],
+     [
+      {
+       "id": "sun",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "rahu",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "mars",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      },
+      {
+       "id": "saturn",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     [
+      {
+       "id": "moon",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      },
+      {
+       "id": "mercury",
+       "retrograde": false,
+       "combust": false,
+       "exalted": false
+      }
+     ],
+     []
+    ]
+   }
+  },
+  "planets": [
+   {
+    "id": "sun",
+    "sign": 10,
+    "degree": 27.61,
+    "nakshatra": 24,
+    "pada": 3,
+    "house": 4,
+    "lord_of": [
+     10
+    ],
+    "dignity": "enemy_sign",
+    "retrograde": false,
+    "combust": false,
+    "strong": false
+   },
+   {
+    "id": "moon",
+    "sign": 5,
+    "degree": 28.65,
+    "nakshatra": 13,
+    "pada": 2,
+    "house": 11,
+    "lord_of": [
+     9
+    ],
+    "dignity": "friend_sign",
+    "retrograde": false,
+    "combust": false,
+    "strong": true
+   },
+   {
+    "id": "mars",
+    "sign": 7,
+    "degree": 18.53,
+    "nakshatra": 17,
+    "pada": 1,
+    "house": 1,
+    "lord_of": [
+     6,
+     1
+    ],
+    "dignity": "own_sign",
+    "retrograde": false,
+    "combust": false,
+    "strong": true
+   },
+   {
+    "id": "mercury",
+    "sign": 10,
+    "degree": 0.17,
+    "nakshatra": 22,
+    "pada": 3,
+    "house": 4,
+    "lord_of": [
+     8,
+     11
+    ],
+    "dignity": "neutral_sign",
+    "retrograde": false,
+    "combust": false,
+    "strong": false
+   },
+   {
+    "id": "jupiter",
+    "sign": 1,
+    "degree": 10.62,
+    "nakshatra": 3,
+    "pada": 1,
+    "house": 7,
+    "lord_of": [
+     2,
+     5
+    ],
+    "dignity": "enemy_sign",
+    "retrograde": false,
+    "combust": false,
+    "strong": false
+   },
+   {
+    "id": "venus",
+    "sign": 11,
+    "degree": 23.68,
+    "nakshatra": 26,
+    "pada": 3,
+    "house": 5,
+    "lord_of": [
+     7,
+     12
+    ],
+    "dignity": "exalted",
+    "retrograde": true,
+    "combust": false,
+    "strong": true
+   },
+   {
+    "id": "saturn",
+    "sign": 1,
+    "degree": 2.09,
+    "nakshatra": 2,
+    "pada": 2,
+    "house": 7,
+    "lord_of": [
+     3,
+     4
+    ],
+    "dignity": "friend_sign",
+    "retrograde": false,
+    "combust": false,
+    "strong": true
+   },
+   {
+    "id": "rahu",
+    "sign": 2,
+    "degree": 18.11,
+    "nakshatra": 5,
+    "pada": 4,
+    "house": 8,
+    "lord_of": [],
+    "dignity": "neutral_sign",
+    "retrograde": true,
+    "combust": false,
+    "strong": null
+   },
+   {
+    "id": "ketu",
+    "sign": 8,
+    "degree": 18.11,
+    "nakshatra": 19,
+    "pada": 2,
+    "house": 2,
+    "lord_of": [],
+    "dignity": "neutral_sign",
+    "retrograde": true,
+    "combust": false,
+    "strong": null
+   }
+  ],
+  "sav": {
+   "by_house": [
+    33,
+    35,
+    27,
+    32,
+    25,
+    26,
+    21,
+    24,
+    30,
+    28,
+    32,
+    24
+   ],
+   "total": 337,
+   "lagna_sign": 7
+  },
+  "shadbala": [
+   {
+    "id": "sun",
+    "ratio": 0.98
+   },
+   {
+    "id": "moon",
+    "ratio": 1.07
+   },
+   {
+    "id": "mars",
+    "ratio": 1.2
+   },
+   {
+    "id": "mercury",
+    "ratio": 0.98
+   },
+   {
+    "id": "jupiter",
+    "ratio": 0.92
+   },
+   {
+    "id": "venus",
+    "ratio": 1.54
+   },
+   {
+    "id": "saturn",
+    "ratio": 1.13
+   }
+  ],
+  "house_scores": [
+   {
+    "house": 1,
+    "sav": 33,
+    "score": 7.5,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 2,
+    "sav": 35,
+    "score": 6.2,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 3,
+    "sav": 27,
+    "score": 6.4,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 4,
+    "sav": 32,
+    "score": 7.2,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 5,
+    "sav": 25,
+    "score": 5.3,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 6,
+    "sav": 26,
+    "score": 6.4,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 7,
+    "sav": 21,
+    "score": 6.3,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 8,
+    "sav": 24,
+    "score": 4.9,
+    "line": "A little planning here will repay you well."
+   },
+   {
+    "house": 9,
+    "sav": 30,
+    "score": 6.0,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 10,
+    "sav": 28,
+    "score": 5.6,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 11,
+    "sav": 32,
+    "score": 6.9,
+    "line": "This part of life has good natural support."
+   },
+   {
+    "house": 12,
+    "sav": 24,
+    "score": 6.8,
+    "line": "This part of life has good natural support."
+   }
+  ],
+  "yogas": [
+   {
+    "id": "raja_kendra_trikona",
+    "planets": [
+     "mars",
+     "jupiter"
+    ],
+    "source": "BPHS ch. 34 and 39",
+    "line": "When you take initiative, you have a good chance of respect and responsibility."
+   },
+   {
+    "id": "raja_kendra_trikona",
+    "planets": [
+     "saturn",
+     "mars"
+    ],
+    "source": "BPHS ch. 34 and 39",
+    "line": "When you take initiative, you have a good chance of respect and responsibility."
+   },
+   {
+    "id": "raja_kendra_trikona",
+    "planets": [
+     "saturn",
+     "jupiter"
+    ],
+    "source": "BPHS ch. 34 and 39",
+    "line": "When you take initiative, you have a good chance of respect and responsibility."
+   },
+   {
+    "id": "raja_kendra_trikona",
+    "planets": [
+     "venus",
+     "jupiter"
+    ],
+    "source": "BPHS ch. 34 and 39",
+    "line": "When you take initiative, you have a good chance of respect and responsibility."
+   },
+   {
+    "id": "raja_kendra_trikona",
+    "planets": [
+     "venus",
+     "moon"
+    ],
+    "source": "BPHS ch. 34 and 39",
+    "line": "When you take initiative, you have a good chance of respect and responsibility."
+   },
+   {
+    "id": "dhana",
+    "planets": [
+     "jupiter",
+     "mars"
+    ],
+    "source": "BPHS ch. 41",
+    "line": "You have a good capacity to build earnings and savings through effort."
+   },
+   {
+    "id": "ruchaka",
+    "planets": [
+     "mars"
+    ],
+    "source": "BPHS ch. 75",
+    "line": "Courage and action are great strengths of yours."
+   },
+   {
+    "id": "malavya",
+    "planets": [
+     "venus"
+    ],
+    "source": "BPHS ch. 75",
+    "line": "You are gifted with good taste and the art of keeping relationships."
+   },
+   {
+    "id": "budha_aditya",
+    "planets": [
+     "sun",
+     "mercury"
+    ],
+    "source": "Saravali ch. 15",
+    "line": "Your ability to analyse and explain serves you well."
+   },
+   {
+    "id": "parivartana",
+    "planets": [
+     "jupiter",
+     "venus"
+    ],
+    "source": "Phaladeepika ch. 6 v. 32",
+    "line": "Two areas of your life strengthen each other."
+   }
+  ],
+  "dashas": [
+   {
+    "lords": [
+     "jupiter",
+     "saturn"
+    ],
+    "start": "2026-12-24",
+    "end": "2028-01-27",
+    "current": true
+   },
+   {
+    "lords": [
+     "jupiter",
+     "mercury"
+    ],
+    "start": "2028-01-27",
+    "end": "2030-05-03",
+    "current": false
+   },
+   {
+    "lords": [
+     "jupiter",
+     "ketu"
+    ],
+    "start": "2030-05-03",
+    "end": "2031-04-09",
+    "current": false
+   },
+   {
+    "lords": [
+     "jupiter",
+     "venus"
+    ],
+    "start": "2031-04-09",
+    "end": "2033-12-08",
+    "current": false
+   },
+   {
+    "lords": [
+     "jupiter",
+     "sun"
+    ],
+    "start": "2033-12-08",
+    "end": "2034-09-27",
+    "current": false
+   },
+   {
+    "lords": [
+     "jupiter",
+     "moon"
+    ],
+    "start": "2034-09-27",
+    "end": "2036-01-27",
+    "current": false
+   },
+   {
+    "lords": [
+     "jupiter",
+     "mars"
+    ],
+    "start": "2036-01-27",
+    "end": "2036-12-23",
+    "current": false
+   }
+  ],
+  "pratyantar": [
+   {
+    "lords": [
+     "jupiter",
+     "saturn",
+     "sun"
+    ],
+    "start": "2026-11-13",
+    "end": "2026-12-29",
+    "current": true
+   },
+   {
+    "lords": [
+     "jupiter",
+     "saturn",
+     "moon"
+    ],
+    "start": "2026-12-29",
+    "end": "2027-03-16",
+    "current": false
+   },
+   {
+    "lords": [
+     "jupiter",
+     "saturn",
+     "mars"
+    ],
+    "start": "2027-03-16",
+    "end": "2027-05-09",
+    "current": false
+   },
+   {
+    "lords": [
+     "jupiter",
+     "saturn",
+     "rahu"
+    ],
+    "start": "2027-05-09",
+    "end": "2027-09-25",
+    "current": false
+   },
+   {
+    "lords": [
+     "jupiter",
+     "saturn",
+     "jupiter"
+    ],
+    "start": "2027-09-25",
+    "end": "2028-01-27",
+    "current": false
+   }
+  ],
+  "transits": [
+   {
+    "id": "sun",
+    "sign": 8,
+    "degree": 8.45,
+    "nakshatra": 18,
+    "pada": 3,
+    "retrograde": false,
+    "house_from_lagna": 2,
+    "house_from_moon": 4,
+    "bindus": 4,
+    "hits": [
+     {
+      "point": "rahu",
+      "kind": "aspect"
+     }
+    ]
+   },
+   {
+    "id": "moon",
+    "sign": 2,
+    "degree": 14.72,
+    "nakshatra": 5,
+    "pada": 3,
+    "retrograde": false,
+    "house_from_lagna": 8,
+    "house_from_moon": 10,
+    "bindus": 4,
+    "hits": [
+     {
+      "point": "rahu",
+      "kind": "conjunct"
+     },
+     {
+      "point": "ketu",
+      "kind": "aspect"
+     }
+    ]
+   },
+   {
+    "id": "mars",
+    "sign": 4,
+    "degree": 14.48,
+    "nakshatra": 10,
+    "pada": 1,
+    "retrograde": false,
+    "house_from_lagna": 10,
+    "house_from_moon": 12,
+    "bindus": 4,
+    "hits": [
+     {
+      "point": "lagna",
+      "kind": "aspect"
+     },
+     {
+      "point": "sun",
+      "kind": "aspect"
+     },
+     {
+      "point": "mars",
+      "kind": "aspect"
+     },
+     {
+      "point": "mercury",
+      "kind": "aspect"
+     },
+     {
+      "point": "venus",
+      "kind": "aspect"
+     }
+    ]
+   },
+   {
+    "id": "mercury",
+    "sign": 8,
+    "degree": 3.79,
+    "nakshatra": 18,
+    "pada": 2,
+    "retrograde": false,
+    "house_from_lagna": 2,
+    "house_from_moon": 4,
+    "bindus": 7,
+    "hits": [
+     {
+      "point": "rahu",
+      "kind": "aspect"
+     }
+    ]
+   },
+   {
+    "id": "jupiter",
+    "sign": 4,
+    "degree": 2.57,
+    "nakshatra": 9,
+    "pada": 1,
+    "retrograde": true,
+    "house_from_lagna": 10,
+    "house_from_moon": 12,
+    "bindus": 5,
+    "hits": [
+     {
+      "point": "sun",
+      "kind": "aspect"
+     },
+     {
+      "point": "mercury",
+      "kind": "aspect"
+     },
+     {
+      "point": "ketu",
+      "kind": "aspect"
+     }
+    ]
+   },
+   {
+    "id": "venus",
+    "sign": 6,
+    "degree": 21.99,
+    "nakshatra": 15,
+    "pada": 1,
+    "retrograde": false,
+    "house_from_lagna": 12,
+    "house_from_moon": 2,
+    "bindus": 4,
+    "hits": []
+   },
+   {
+    "id": "saturn",
+    "sign": 11,
+    "degree": 13.86,
+    "nakshatra": 25,
+    "pada": 4,
+    "retrograde": false,
+    "house_from_lagna": 5,
+    "house_from_moon": 7,
+    "bindus": 4,
+    "hits": [
+     {
+      "point": "moon",
+      "kind": "aspect"
+     },
+     {
+      "point": "jupiter",
+      "kind": "aspect"
+     },
+     {
+      "point": "saturn",
+      "kind": "aspect"
+     },
+     {
+      "point": "ketu",
+      "kind": "aspect"
+     }
+    ]
+   },
+   {
+    "id": "rahu",
+    "sign": 9,
+    "degree": 29.0,
+    "nakshatra": 22,
+    "pada": 2,
+    "retrograde": true,
+    "house_from_lagna": 3,
+    "house_from_moon": 5,
+    "bindus": null,
+    "hits": []
+   },
+   {
+    "id": "ketu",
+    "sign": 3,
+    "degree": 29.0,
+    "nakshatra": 8,
+    "pada": 4,
+    "retrograde": true,
+    "house_from_lagna": 9,
+    "house_from_moon": 11,
+    "bindus": null,
+    "hits": []
+   }
+  ],
+  "focus": [
+   {
+    "id": "jupiter",
+    "score": 14.0,
+    "reasons": [
+     {
+      "code": "dasha",
+      "points": 3.0,
+      "targets": []
+     },
+     {
+      "code": "natal_hit",
+      "points": 4.0,
+      "targets": [
+       "lagna",
+       "moon",
+       "sun",
+       "mars",
+       "jupiter",
+       "saturn"
+      ]
+     },
+     {
+      "code": "own_or_exalted",
+      "points": 2.0,
+      "targets": []
+     },
+     {
+      "code": "double_transit",
+      "points": 1.0,
+      "targets": []
+     },
+     {
+      "code": "bindus_high",
+      "points": 1.0,
+      "targets": []
+     },
+     {
+      "code": "natal_yoga",
+      "points": 1.0,
+      "targets": []
+     },
+     {
+      "code": "slow_planet",
+      "points": 2.0,
+      "targets": []
+     }
+    ]
+   },
+   {
+    "id": "saturn",
+    "score": 11.0,
+    "reasons": [
+     {
+      "code": "dasha",
+      "points": 3.0,
+      "targets": []
+     },
+     {
+      "code": "natal_hit",
+      "points": 4.0,
+      "targets": [
+       "moon",
+       "jupiter",
+       "saturn"
+      ]
+     },
+     {
+      "code": "double_transit",
+      "points": 1.0,
+      "targets": []
+     },
+     {
+      "code": "natal_yoga",
+      "points": 1.0,
+      "targets": []
+     },
+     {
+      "code": "slow_planet",
+      "points": 2.0,
+      "targets": []
+     }
+    ]
+   }
+  ],
+  "saturn_status": null
+ },
+ "sections": [
+  {
+   "id": "personality",
+   "title": "Your personality and strengths",
+   "paragraphs": [
+    {
+     "text": "Sara, your nature carries good confidence and the courage to take the first step (Mars-Jupiter-Saturn - house of self).",
+     "basis_refs": [
+      "personality_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "People sense your self-assurance quickly, which helps you begin new things without waiting for permission (lord of the house of self in the house of self). In the same direction, you create unusual value by building bridges between your different responsibilities (Parivartana yoga: Jupiter-Venus). Added to this, orderly habits give you comfort and leave room for skilful work (Moon: Virgo sign).",
+     "basis_refs": [
+      "personality_yoga_parivartana_16"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "You protect others well, and using strength calmly earns deep and lasting respect (Ruchaka yoga: Mars). Also, few obstacles can outlast your commitment once your heart is engaged (Mars: Scorpio sign).",
+     "basis_refs": [
+      "personality_yoga_ruchaka_6"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "The signs agree that this is a strength of yours, so use it for a goal that matters to you (house of self, Mars). Your present period stands in a helpful place and asks you to supply the force, so keep a fixed daily effort (Jupiter dasha, house of partnership).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Good periods to move ahead: December 2026 - May 2027, November 2027 - January 2028.",
+     "basis_refs": [
+      "personality_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "This week, pick one of your strengths and use it every day.",
+     "basis_refs": [
+      "personality_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  },
+  {
+   "id": "career",
+   "title": "Career and work direction",
+   "paragraphs": [
+    {
+     "text": "Taking responsibility at work can bring you recognition and growth (Sun-Mars-Saturn - house of work, house of service and routine).",
+     "basis_refs": [
+      "career_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Explain busy stretches to family so that they can support you (lord of the house of work in the house of home and comfort). Along the way, opportunities to rise are present, and timely preparation helps you make use of them (Raja yoga: Saturn-Jupiter). On the same note, you have the stamina to meet demanding work and come out ahead (lord of the house of service and routine in the house of self).",
+     "basis_refs": [
+      "career_yoga_raja_kendra_trikona_2"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Past question papers can show you where your preparation deserves more care (your work and routine). What is more, loyalty and maturity help you build partnerships that stand the test of years (Saturn: house of partnership). Likewise, a meaningful redesign of your work can be planned with long vision (Jupiter passing through the house of work).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Block a few weekly hours for improvement, or free time may quietly disappear (your work and routine). Alongside this, learning one tool that your workplace values can raise your standing noticeably (house of work: Sarvashtakavarga strength).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Spend 20 minutes a day building one skill your work needs.",
+     "basis_refs": [
+      "career_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  },
+  {
+   "id": "money",
+   "title": "Money and financial growth",
+   "paragraphs": [
+    {
+     "text": "With discipline, your savings and financial steadiness can grow (Jupiter-Mercury - house of wealth, house of gains).",
+     "basis_refs": [
+      "money_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Keep your own account of shared expenses and review it together without blame (lord of the house of wealth in the house of partnership). In the same direction, earning potential responds well when you track money weekly and adjust without delay (Dhana yoga: Jupiter-Mars). Added to this, direct surplus income toward improvements that add real value (lord of the house of gains in the house of home and comfort).",
+     "basis_refs": [
+      "money_yoga_dhana_5"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Attending family occasions keeps bonds warm even when you prefer quiet (Ketu: house of wealth). Also, friendships form easily around you and can bring both joy and useful opportunities (Moon: house of gains).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "This area has good support, while its guide needs help, so accept advice and check details before you act (house of wealth, Jupiter). The setting of this period is friendly even if its energy is modest, so lean on routine and good guidance (Jupiter dasha, house of partnership).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Good periods to move ahead: April 2031 - December 2033.",
+     "basis_refs": [
+      "money_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Start recording expenses this month, and ask a qualified adviser before big decisions.",
+     "basis_refs": [
+      "money_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  },
+  {
+   "id": "learning",
+   "title": "Learning and education",
+   "paragraphs": [
+    {
+     "text": "You understand and pick up new things well (Jupiter-Saturn-Mercury - house of intellect, house of home and comfort).",
+     "basis_refs": [
+      "learning_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Praise what you admire in the other person, and closeness can grow (lord of the house of intellect in the house of partnership). Along the way, you make clients feel at home, which encourages them to return (lord of the house of home and comfort in the house of partnership). On the same note, imagination and taste combine in you to create work that delights people (Venus: house of intellect).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Restlessness at home can be calmed through one quiet corner and a fixed time to sit there (Sun: house of home and comfort). What is more, let these years be a time to learn from mistakes without losing your curiosity (Jupiter dasha). Likewise, this phase invites you to practise patience in dealings and to choose company carefully (Jupiter dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Explore property or vehicle options thoughtfully while clarity is on your side (Saturn dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Good periods to move ahead: December 2026 - May 2027, November 2027 - January 2028, April 2031 - December 2033.",
+     "basis_refs": [
+      "learning_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Choose one subject and study it for 30 minutes, three times a week.",
+     "basis_refs": [
+      "learning_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  },
+  {
+   "id": "family",
+   "title": "Family and relationships",
+   "paragraphs": [
+    {
+     "text": "Warmth at home and close relationships give you support (Saturn-Jupiter-Moon - house of home and comfort, house of wealth).",
+     "basis_refs": [
+      "family_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Business connected with property, food or comfort may thrive through trusted associates (lord of the house of home and comfort in the house of partnership). Alongside this, check the background of any new business associate before sharing funds or plans (lord of the house of wealth in the house of partnership). In the same direction, asking what your family needs, before deciding for them, gradually builds a restful household (Sun: house of home and comfort).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Sorting papers once a month saves hurried searching when they are needed (Mercury: house of home and comfort).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Support and ability point the same way here, so take on a little more and finish it well (house of home and comfort, Saturn).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Keep one evening a week fully for your family.",
+     "basis_refs": [
+      "family_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "You have a good ability to build trust with a partner (Venus-Jupiter-Saturn - house of partnership).",
+     "basis_refs": [
+      "relationships_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Romance and intellect blend well for you, enriching your closest bond (lord of the house of partnership in the house of intellect). Added to this, you bring beauty and ease to your surroundings, which draws people and opportunities toward you (Malavya yoga: Venus). Also, taking counsel from a trusted elder can help two people find common values (Jupiter: house of partnership).",
+     "basis_refs": [
+      "relationships_yoga_malavya_9"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Clients and associates may trust you for honouring agreements precisely (Saturn: house of partnership).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "This area has a capable guide but thinner support, so your skill carries it when you prepare well (house of partnership, Venus).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Once a week, listen to your partner fully without interrupting.",
+     "basis_refs": [
+      "relationships_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  },
+  {
+   "id": "health_mind",
+   "title": "Health habits, mind and daily routine",
+   "paragraphs": [
+    {
+     "text": "A steady routine keeps your energy and peace of mind (Mars-Jupiter-Saturn - house of self, house of service and routine).",
+     "basis_refs": [
+      "health_mind_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Your own judgement is a reliable guide, so take the lead in matters that shape your life (lord of the house of self in the house of self). Along the way, a natural problem solver, you can take charge where things are untidy (lord of the house of service and routine in the house of self). On the same note, ask a neighbour or colleague to walk with you and keep each other going (your work and routine).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Writing down your thoughts for a few minutes is a friendly doorway to meditation (your work and routine). What is more, mend family conversations patiently, one calm exchange at a time, as these years unfold (Jupiter dasha). Likewise, ask for clarification instead of assuming what another person meant (Jupiter dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Pitches, applications and visits are worth attempting while your drive is high (Saturn dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "This is a time to move forward with preparation and discipline, without hurry (Ashtama Shani: June 2027 - October 2027).",
+     "basis_refs": [
+      "saturn_ashtama_shani_1_202706"
+     ],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Sleep on time and breathe deeply for 10 minutes; see a doctor about any health concern.",
+     "basis_refs": [
+      "health_mind_overall"
+     ],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  },
+  {
+   "id": "question_1",
+   "title": "Your question: What should I focus on in my studies?",
+   "paragraphs": [
+    {
+     "text": "Here is what your own chart and the coming periods say about study and learning.",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Think through any joint creative venture and agree on credit beforehand (lord of the house of intellect in the house of partnership). Alongside this, partnership can bring you a warm home and a welcome sense of belonging (lord of the house of home and comfort in the house of partnership). In the same direction, career responsibility can widen, so prepare yourself to mentor, manage or advise (Jupiter passing through the house of work).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Creative work improves through revision during these months (Saturn passing through the house of intellect).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "You are now in the Jupiter-Saturn dasha, which runs until January 2028.",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Periods that favour this are December 2026 - May 2027, November 2027 - January 2028, April 2031 - December 2033.",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Periods for preparing patiently are January 2028 - May 2030.",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "Practise answering in your own words to check whether an idea is truly clear (practical step). Make a timetable that gives difficult subjects your most alert hours (practical step). Short daily revision will serve you better than long sessions just before a test (practical step).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "education",
+   "choices": []
+  },
+  {
+   "id": "plan_12m",
+   "title": "Your next 12 months",
+   "paragraphs": [
+    {
+     "text": "December 2026: a favourable time to move ahead; focus on leadership and clear decisions and keep the habit of a regular early start. Ask for clear instructions rather than guessing while pressure is high (Sun dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "January 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Applications for study or distant opportunities are well worth preparing in this window (Moon dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "February 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Consistency earns notice, so protect your best hours for the most important duties (house of work: Sarvashtakavarga strength).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "March 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Building a reserve can feel natural when you set money aside as soon as it arrives (house of wealth: Sarvashtakavarga strength).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "April 2027: a favourable time to move ahead; focus on action and finishing pending work and keep the habit of daily exercise. Fresh energy can help you restart something that depends entirely on your initiative (Mars dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "May 2027: a time to prepare and plan; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Keep a reserve handy for unplanned household needs in the weeks ahead (Rahu dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "June 2027: a time to prepare and plan; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. New beginnings tend to suit you when you put your own name and effort behind them (house of self: Sarvashtakavarga strength).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "July 2027: a time to prepare and plan; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Shared play and conversation build warm bonds with children and young learners (house of intellect: Sarvashtakavarga strength).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "August 2027: a time to prepare and plan; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Matters of family comfort and living space may respond nicely to thoughtful planning (house of home and comfort: Sarvashtakavarga strength).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "September 2027: a time to prepare and plan; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Good guidance tends to reach you, so stay open to teachers and meaningful journeys (house of fortune: Sarvashtakavarga strength).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "October 2027: a time to prepare and plan; focus on knowledge, guidance and growth and keep the habit of 20 minutes of daily reading. Gather bills and dates in one place so that nothing catches you unprepared (Jupiter dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "November 2027: a favourable time to move ahead; focus on knowledge, guidance and growth and keep the habit of 20 minutes of daily reading. Your aims have good backing, and friends may connect you with worthwhile openings (house of gains: Sarvashtakavarga strength).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  },
+  {
+   "id": "coming_years",
+   "title": "Coming years",
+   "paragraphs": [
+    {
+     "text": "December 2026 to January 2028: a favourable time to move ahead; work on discipline, consistency and duty. Collaborations can spark nicely in this window, so send that invitation (Saturn dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "January 2028 to May 2030: a time to prepare and plan; work on learning, writing and communication. Household needs may call on you more in this interval, so plan ahead (Mercury dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "May 2030 to April 2031: a time to prepare and plan; work on simplicity, reflection and tidying up. Plan a family conversation about shared expenses while the topic is fresh (Ketu dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "April 2031 to December 2033: a favourable time to move ahead; work on relationships, creativity and balance. Ideas arrive generously for a while, so capture and develop the best (Venus dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "December 2033 to January 2036: a favourable time to move ahead; work on peace of mind and home. Ask for the introduction you want, since help may come readily (Moon dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    },
+    {
+     "text": "January 2036 to December 2036: a favourable time to move ahead; work on action and finishing pending work. Refresh how you present yourself during this window and enjoy the response (Mars dasha).",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  },
+  {
+   "id": "planets_now",
+   "title": "Planets today and in the coming months",
+   "paragraphs": [
+    {
+     "text": "Sara, Jupiter is the planet that gives you knowledge, guidance and growth. In your birth chart it sits in the field of partner, partnerships and agreements, and it also governs these areas: money, savings and family talk; also thinking, study and matters of children, so its movement can be clearly felt in your daily life (Jupiter: placed in the house of partnership; rules the house of wealth and house of intellect).",
+     "basis_refs": [],
+     "planet": "jupiter",
+     "heading": "Jupiter: an important planet for you now"
+    },
+    {
+     "text": "Right now it is stirring career, responsibility and public standing (Leo sign, 2.57 degrees). Good advice, chances to learn and room to expand come your way. Its own dasha is running, which makes this matter more. Within the coming year it moves to the Cancer sign, its own or exalted sign in a helpful house, which will give it good strength then. It moves slowly, so its effect lasts for months. It is retrograde now, so it pays to revisit and complete what was left half done. Your integrity is noticed now and may bring invitations worth weighing (Jupiter passing through the house of work). Kindness offered privately gives your heart a lasting lift (Jupiter passing the house of spending and rest from the Moon).",
+     "basis_refs": [],
+     "planet": "jupiter",
+     "heading": ""
+    },
+    {
+     "text": "It connects directly with confidence, authority and your tie with your father, so these sides of work, money, partnership and mind come forward (your birth Sun). It also looks towards home, mother and peace of mind; also money, savings and family talk; also daily work, service and routine, so give these some attention too.",
+     "basis_refs": [],
+     "planet": "jupiter",
+     "heading": ""
+    },
+    {
+     "text": "Keep these dates in mind: on 24 January 2027 Jupiter enters the Cancer sign; on 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign; on 25 June 2027 Jupiter enters the Leo sign; on 26 November 2027 Jupiter enters the Virgo sign; on 12 January 2028 Jupiter turns retrograde at 3.26 degrees of the Virgo sign; on 28 February 2028 Jupiter enters the Leo sign; on 13 May 2028 Jupiter turns direct at 23.28 degrees of the Leo sign. The Jupiter-Saturn dasha is running now (until January 2028), so read each date with the dasha of its time. This planet is itself a lord of the running dasha, so what changes on these dates may stand out more for you. From January 2028 the Jupiter-Mercury dasha takes over (until May 2030), for the dates that fall in it. From 1 June 2026 to 31 October 2026 a similar pattern was present; your own direction and energy may have felt more active then. This pattern returns from 24 January 2027 to 25 June 2027, so put to use what that experience taught you.",
+     "basis_refs": [],
+     "planet": "jupiter",
+     "heading": ""
+    },
+    {
+     "text": "To use it well: Talk openly with an experienced person once a month. Choose one course or book and write a timetable to finish it. Meditate for a few minutes each day. Decide on one small step before the dates arrive.",
+     "basis_refs": [],
+     "planet": "jupiter",
+     "heading": ""
+    },
+    {
+     "text": "Sara, Saturn is the planet that gives you discipline, patience and responsibility. In your birth chart it sits in the field of partner, partnerships and agreements, and it also governs these areas: courage, contacts and your own effort; also home, mother and peace of mind, so its movement can be clearly felt in your daily life (Saturn: placed in the house of partnership; rules the house of courage and house of home and comfort).",
+     "basis_refs": [],
+     "planet": "saturn",
+     "heading": "Saturn: an important planet for you now"
+    },
+    {
+     "text": "Right now it is stirring thinking, study and matters of children (Pisces sign, 13.86 degrees). Steady effort builds a foundation that lasts. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. A syllabus with weekly targets keeps learning on course (Saturn passing through the house of intellect). Small reliable gestures reassure both of you (Saturn passing the house of partnership from the Moon).",
+     "basis_refs": [],
+     "planet": "saturn",
+     "heading": ""
+    },
+    {
+     "text": "It connects directly with your mind, feelings and the mood at home; also learning, guidance and growth in income; also duties and long-term work, so these sides of work, money, partnership and mind come forward (your birth Moon, your birth Jupiter, your birth Saturn). It also looks towards income, friends and wishes fulfilled; also partner, partnerships and agreements; also money, savings and family talk, so give these some attention too.",
+     "basis_refs": [],
+     "planet": "saturn",
+     "heading": ""
+    },
+    {
+     "text": "Keep these dates in mind: on 2 June 2027 Saturn enters the Aries sign; on 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign; on 20 October 2027 Saturn enters the Pisces sign; on 24 December 2027 Saturn turns direct at 26.77 degrees of the Pisces sign; on 23 February 2028 Saturn enters the Aries sign. The last twelve months held no comparable period, so treat this one as fresh and note what you observe.",
+     "basis_refs": [],
+     "planet": "saturn",
+     "heading": ""
+    },
+    {
+     "text": "To use it well: Break one large task into small stages and note your progress weekly. Keep regular hours for sleep and work.",
+     "basis_refs": [],
+     "planet": "saturn",
+     "heading": ""
+    },
+    {
+     "text": "Sun is now at 8.45 degrees of the Sagittarius sign, passing through the field of money, savings and family talk (house of wealth). You get a chance to step forward and own your work.",
+     "basis_refs": [],
+     "planet": "sun",
+     "heading": "Sun"
+    },
+    {
+     "text": "The Moon is now at 14.72 degrees of the Gemini sign, passing through the field of change, research and shared money (house of transformation), and because it changes sign every two or three days this mood lasts only briefly.",
+     "basis_refs": [],
+     "planet": "moon",
+     "heading": "Moon"
+    },
+    {
+     "text": "Mars is now at 14.48 degrees of the Leo sign, passing through the field of career, responsibility and public standing (house of work). You find the strength to take up pending work and finish it.",
+     "basis_refs": [],
+     "planet": "mars",
+     "heading": "Mars"
+    },
+    {
+     "text": "Mercury is now at 3.79 degrees of the Sagittarius sign, passing through the field of money, savings and family talk (house of wealth). Learning, writing and discussions gain pace.",
+     "basis_refs": [],
+     "planet": "mercury",
+     "heading": "Mercury"
+    },
+    {
+     "text": "Venus is now at 21.99 degrees of the Libra sign, passing through the field of spending, rest and quiet time (house of spending and rest). You get a chance to warm your relationships and show your creative side.",
+     "basis_refs": [],
+     "planet": "venus",
+     "heading": "Venus"
+    },
+    {
+     "text": "Rahu is now at 29.00 degrees of the Capricorn sign, passing through the field of courage, contacts and your own effort (house of courage). You feel drawn to new tools, new people and fresh experiments.",
+     "basis_refs": [],
+     "planet": "rahu",
+     "heading": "Rahu"
+    },
+    {
+     "text": "Ketu is now at 29.00 degrees of the Cancer sign, passing through the field of faith, teachers and long journeys (house of fortune). It becomes easier to set aside extras and attend to what matters.",
+     "basis_refs": [],
+     "planet": "ketu",
+     "heading": "Ketu"
+    },
+    {
+     "text": "On 10 January 2027 Mars turns retrograde at 16.19 degrees of the Leo sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": "Key dates in the next 12 months"
+    },
+    {
+     "text": "On 24 January 2027 Jupiter enters the Cancer sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 9 March 2027 Mars enters the Cancer sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 1 April 2027 Mars turns direct at 26.69 degrees of the Cancer sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 26 April 2027 Mars enters the Leo sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 2 June 2027 Saturn enters the Aries sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 25 June 2027 Jupiter enters the Leo sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 4 July 2027 Mars enters the Virgo sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 22 August 2027 Mars passes over your birth Moon at 28.65 degrees of the Virgo sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 24 August 2027 Mars enters the Libra sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 7 October 2027 Mars enters the Scorpio sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 20 October 2027 Saturn enters the Pisces sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    },
+    {
+     "text": "On 26 November 2027 Jupiter enters the Virgo sign.",
+     "basis_refs": [],
+     "planet": "key_dates",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  },
+  {
+   "id": "closing",
+   "title": "A closing word for you",
+   "paragraphs": [
+    {
+     "text": "Sara, your kundli shows possibilities; your karma turns them into results. Take one small step today and keep going.",
+     "basis_refs": [],
+     "planet": "",
+     "heading": ""
+    }
+   ],
+   "topic": "",
+   "choices": []
+  }
+ ]
+}

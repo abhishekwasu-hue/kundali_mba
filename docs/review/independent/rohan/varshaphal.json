@@ -1,0 +1,224 @@
+{
+ "varshaphal": {
+  "year": 2026,
+  "completed_years": 36,
+  "start_jd": 2461267.933691724,
+  "end_jd": 2461633.192913986,
+  "time_dependent": false,
+  "day_return": true,
+  "muntha_sign": 5,
+  "muntha_house": 10,
+  "muntha_lord": "mercury",
+  "claimants": [
+   {
+    "planet": "mercury",
+    "offices": [
+     "muntha_lord",
+     "birth_lagna_lord"
+    ],
+    "bala": 15.86,
+    "aspects_lagna": false
+   },
+   {
+    "planet": "jupiter",
+    "offices": [
+     "year_lagna_lord"
+    ],
+    "bala": 12.51,
+    "aspects_lagna": false
+   },
+   {
+    "planet": "moon",
+    "offices": [
+     "day_night_lord"
+    ],
+    "bala": 12.28,
+    "aspects_lagna": true
+   },
+   {
+    "planet": "saturn",
+    "offices": [
+     "trirashi_lord"
+    ],
+    "bala": 9.27,
+    "aspects_lagna": true
+   }
+  ],
+  "year_lord": "mars",
+  "mudda": [
+   {
+    "lord": "moon",
+    "start": "2026-08-15",
+    "end": "2026-09-15",
+    "children": []
+   },
+   {
+    "lord": "mars",
+    "start": "2026-09-15",
+    "end": "2026-10-06",
+    "children": []
+   },
+   {
+    "lord": "rahu",
+    "start": "2026-10-06",
+    "end": "2026-11-30",
+    "children": []
+   },
+   {
+    "lord": "jupiter",
+    "start": "2026-11-30",
+    "end": "2027-01-17",
+    "children": []
+   },
+   {
+    "lord": "saturn",
+    "start": "2027-01-17",
+    "end": "2027-03-16",
+    "children": []
+   },
+   {
+    "lord": "mercury",
+    "start": "2027-03-16",
+    "end": "2027-05-07",
+    "children": []
+   },
+   {
+    "lord": "ketu",
+    "start": "2027-05-07",
+    "end": "2027-05-28",
+    "children": []
+   },
+   {
+    "lord": "venus",
+    "start": "2027-05-28",
+    "end": "2027-07-28",
+    "children": []
+   },
+   {
+    "lord": "sun",
+    "start": "2027-07-28",
+    "end": "2027-08-15",
+    "children": []
+   }
+  ],
+  "chart": {
+   "lagna_sign": 8,
+   "planets_by_sign": [
+    [],
+    [],
+    [
+     {
+      "id": "mars",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     }
+    ],
+    [
+     {
+      "id": "sun",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     },
+     {
+      "id": "mercury",
+      "retrograde": false,
+      "combust": true,
+      "exalted": false
+     },
+     {
+      "id": "jupiter",
+      "retrograde": false,
+      "combust": false,
+      "exalted": true
+     }
+    ],
+    [
+     {
+      "id": "ketu",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     }
+    ],
+    [
+     {
+      "id": "moon",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     },
+     {
+      "id": "venus",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "id": "rahu",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     }
+    ],
+    [
+     {
+      "id": "saturn",
+      "retrograde": true,
+      "combust": false,
+      "exalted": false
+     }
+    ]
+   ]
+  }
+ },
+ "text": {
+  "title": "वर्षफळ २०२६",
+  "sections": [
+   {
+    "id": "overview",
+    "heading": "वर्षाचा आढावा",
+    "items": [
+     "जबाबदारी आणि नजरेत भरणाऱ्या कामाचे वर्ष."
+    ]
+   },
+   {
+    "id": "muntha",
+    "heading": "मुंथा",
+    "items": [
+     "मुंथा कन्या राशीत, वर्षकुंडलीच्या कर्म स्थानात आहे."
+    ]
+   },
+   {
+    "id": "year_lord",
+    "heading": "वर्षेश",
+    "items": [
+     "वर्षेश मंगळ आहे.",
+     "उत्साह शिस्तबद्ध कामात लावा आणि घाई टाळा."
+    ]
+   },
+   {
+    "id": "mudda",
+    "heading": "वर्षातील कालखंड",
+    "items": [
+     "चंद्र: १५ ऑगस्ट २०२६ ते १५ सप्टेंबर २०२६. मनाची आणि जवळच्या माणसांची काळजी घ्या.",
+     "मंगळ: १५ सप्टेंबर २०२६ ते ६ ऑक्टोबर २०२६. उत्साह शिस्तबद्ध कामात लावा आणि घाई टाळा.",
+     "राहू: ६ ऑक्टोबर २०२६ ते ३० नोव्हेंबर २०२६. नवे क्षेत्र धुंडाळा, पण आधी माहिती तपासा.",
+     "गुरू: ३० नोव्हेंबर २०२६ ते १७ जानेवारी २०२७. जाणत्यांचा सल्ला घ्या आणि आपले ज्ञान वाटा.",
+     "शनी: १७ जानेवारी २०२७ ते १६ मार्च २०२७. धीराने काम करा आणि सुरू केलेले पूर्ण करा.",
+     "बुध: १६ मार्च २०२७ ते ७ मे २०२७. शिका, संवाद साधा आणि नीट नोंदी ठेवा.",
+     "केतू: ७ मे २०२७ ते २८ मे २०२७. साधेपणा ठेवा आणि एका कौशल्यात खोल उतरा.",
+     "शुक्र: २८ मे २०२७ ते २८ जुलै २०२७. नाती, कला आणि प्रसन्न वातावरण जपा.",
+     "रवी: २८ जुलै २०२७ ते १५ ऑगस्ट २०२७. नम्रतेने नेतृत्व करा आणि कर्तव्ये स्पष्ट ठेवा."
+    ]
+   }
+  ]
+ }
+}

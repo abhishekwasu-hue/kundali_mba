@@ -1,0 +1,54 @@
+{
+ "period": "month",
+ "date": "2026-12-01",
+ "end": "2026-12-31",
+ "moon_sign": 7,
+ "text": {
+  "title": "This month",
+  "sections": [
+   {
+    "id": "overview",
+    "heading": "Overview",
+    "items": [
+     "Partnerships and public dealings grow through open discussion this month."
+    ]
+   },
+   {
+    "id": "work",
+    "heading": "Work and study",
+    "items": [
+     "Choose one goal for this stretch and give it a fixed slot in your routine."
+    ]
+   },
+   {
+    "id": "people",
+    "heading": "Family and people",
+    "items": [
+     "Renew a friendship with a simple invitation."
+    ]
+   },
+   {
+    "id": "care",
+    "heading": "Daily routine",
+    "items": [
+     "Choose home cooked meals on most days."
+    ]
+   },
+   {
+    "id": "period",
+    "heading": "The longer view",
+    "items": [
+     "Study regularly and weigh choices calmly during this longer phase.",
+     "Strengthen the basics before you take up anything larger."
+    ]
+   },
+   {
+    "id": "timing",
+    "heading": "Your running period",
+    "items": [
+     "Your longer running period brings attention to relationships, art and comfort."
+    ]
+   }
+  ]
+ }
+}

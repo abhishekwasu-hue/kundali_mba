@@ -1,0 +1,224 @@
+{
+ "varshaphal": {
+  "year": 2026,
+  "completed_years": 31,
+  "start_jd": 2461066.4640631806,
+  "end_jd": 2461431.7217096435,
+  "time_dependent": false,
+  "day_return": false,
+  "muntha_sign": 3,
+  "muntha_house": 8,
+  "muntha_lord": "moon",
+  "claimants": [
+   {
+    "planet": "mars",
+    "offices": [
+     "day_night_lord"
+    ],
+    "bala": 13.81,
+    "aspects_lagna": false
+   },
+   {
+    "planet": "jupiter",
+    "offices": [
+     "birth_lagna_lord",
+     "year_lagna_lord"
+    ],
+    "bala": 12.19,
+    "aspects_lagna": true
+   },
+   {
+    "planet": "saturn",
+    "offices": [
+     "trirashi_lord"
+    ],
+    "bala": 9.41,
+    "aspects_lagna": true
+   },
+   {
+    "planet": "moon",
+    "offices": [
+     "muntha_lord"
+    ],
+    "bala": 8.08,
+    "aspects_lagna": true
+   }
+  ],
+  "year_lord": "jupiter",
+  "mudda": [
+   {
+    "lord": "sun",
+    "start": "2026-01-26",
+    "end": "2026-02-13",
+    "children": []
+   },
+   {
+    "lord": "moon",
+    "start": "2026-02-13",
+    "end": "2026-03-15",
+    "children": []
+   },
+   {
+    "lord": "mars",
+    "start": "2026-03-15",
+    "end": "2026-04-06",
+    "children": []
+   },
+   {
+    "lord": "rahu",
+    "start": "2026-04-06",
+    "end": "2026-05-30",
+    "children": []
+   },
+   {
+    "lord": "jupiter",
+    "start": "2026-05-30",
+    "end": "2026-07-18",
+    "children": []
+   },
+   {
+    "lord": "saturn",
+    "start": "2026-07-18",
+    "end": "2026-09-14",
+    "children": []
+   },
+   {
+    "lord": "mercury",
+    "start": "2026-09-14",
+    "end": "2026-11-05",
+    "children": []
+   },
+   {
+    "lord": "ketu",
+    "start": "2026-11-05",
+    "end": "2026-11-26",
+    "children": []
+   },
+   {
+    "lord": "venus",
+    "start": "2026-11-26",
+    "end": "2027-01-26",
+    "children": []
+   }
+  ],
+  "chart": {
+   "lagna_sign": 8,
+   "planets_by_sign": [
+    [
+     {
+      "id": "moon",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     }
+    ],
+    [],
+    [
+     {
+      "id": "jupiter",
+      "retrograde": true,
+      "combust": false,
+      "exalted": false
+     }
+    ],
+    [],
+    [
+     {
+      "id": "ketu",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     }
+    ],
+    [],
+    [],
+    [],
+    [],
+    [
+     {
+      "id": "sun",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     },
+     {
+      "id": "mars",
+      "retrograde": false,
+      "combust": true,
+      "exalted": true
+     },
+     {
+      "id": "mercury",
+      "retrograde": false,
+      "combust": true,
+      "exalted": false
+     },
+     {
+      "id": "venus",
+      "retrograde": false,
+      "combust": true,
+      "exalted": false
+     }
+    ],
+    [
+     {
+      "id": "rahu",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     }
+    ],
+    [
+     {
+      "id": "saturn",
+      "retrograde": false,
+      "combust": false,
+      "exalted": false
+     }
+    ]
+   ]
+  }
+ },
+ "text": {
+  "title": "वर्षफल २०२६",
+  "sections": [
+   {
+    "id": "overview",
+    "heading": "साल की झलक",
+    "items": [
+     "सावधानी, अध्ययन और बिना जल्दबाज़ी के फ़ैसले लेने का साल।"
+    ]
+   },
+   {
+    "id": "muntha",
+    "heading": "मुंथा",
+    "items": [
+     "मुंथा कर्क राशि में, वर्ष कुंडली के परिवर्तन भाव में है।"
+    ]
+   },
+   {
+    "id": "year_lord",
+    "heading": "वर्षेश",
+    "items": [
+     "वर्षेश गुरु है।",
+     "जानकार की सलाह लें और अपना ज्ञान बाँटें।"
+    ]
+   },
+   {
+    "id": "mudda",
+    "heading": "साल के भीतर के दौर",
+    "items": [
+     "सूर्य: २६ जनवरी २०२६ से १३ फरवरी २०२६। विनम्रता से अगुवाई करें और कर्तव्य साफ़ रखें।",
+     "चंद्र: १३ फरवरी २०२६ से १५ मार्च २०२६। अपने मन और करीबी लोगों का ख़याल रखें।",
+     "मंगल: १५ मार्च २०२६ से ६ अप्रैल २०२६। जोश को अनुशासित काम में लगाएँ और जल्दबाज़ी से बचें।",
+     "राहु: ६ अप्रैल २०२६ से ३० मई २०२६। नई राह टटोलें, पर पहले तथ्य जाँचें।",
+     "गुरु: ३० मई २०२६ से १८ जुलाई २०२६। जानकार की सलाह लें और अपना ज्ञान बाँटें।",
+     "शनि: १८ जुलाई २०२६ से १४ सितंबर २०२६। धीरज से काम करें और शुरू किया पूरा करें।",
+     "बुध: १४ सितंबर २०२६ से ५ नवंबर २०२६। सीखें, संवाद करें और हिसाब ठीक रखें।",
+     "केतु: ५ नवंबर २०२६ से २६ नवंबर २०२६। सादगी रखें और किसी एक हुनर में गहराई लाएँ।",
+     "शुक्र: २६ नवंबर २०२६ से २६ जनवरी २०२७। रिश्ते, कला और खुशनुमा माहौल सँजोएँ।"
+    ]
+   }
+  ]
+ }
+}
