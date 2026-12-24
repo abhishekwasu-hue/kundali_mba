@@ -58,7 +58,7 @@ FESTIVALS = [
     Rule("raksha_bandhan", "shravana", 15, "sunrise"),  # keeps clear of Bhadra
     Rule("janmashtami", "shravana", 23, "nishita"),  # birth at midnight (smarta practice)
     Rule("hartalika", "bhadrapada", 3, "sunrise"),
-    Rule("ganesh_chaturthi", "bhadrapada", 4, "madhyahna"),
+    Rule("ganesh_chaturthi", "bhadrapada", 4, "madhyahna_kaal"),
     Rule("ghatasthapana", "ashwina", 1, "sunrise"),
     Rule("durga_ashtami", "ashwina", 8, "sunrise"),
     Rule("dussehra", "ashwina", 10, "aparahna"),
@@ -73,7 +73,7 @@ FESTIVALS = [
     Rule("tulsi_vivah", "kartika", 12, "pradosh"),
     Rule("tripuri_purnima", "kartika", 15, "pradosh"),
     Rule("datta_jayanti", "margashirsha", 15, "pradosh"),
-    Rule("vasant_panchami", "magha", 5, "madhyahna"),
+    Rule("vasant_panchami", "magha", 5, "madhyahna_kaal"),
     Rule("maha_shivratri", "magha", 29, "nishita"),
     Rule("holika_dahan", "phalguna", 15, "pradosh", CHINTAMANI),
 ]
