@@ -65,6 +65,8 @@ answer:
   when_none: For {topic}, no period stands out clearly in the next five years of your chart. Prepare steadily and act when your own groundwork is ready.
   year_found: 'For {topic}, these stretches stand out in the next {months} months: {periods}. Your effort then can count for more, though no result is promised.'
   year_none: For {topic}, no stretch stands out as especially favourable in the next {months} months. Use the time to prepare, learn and build.
+  in_year_found: 'For {topic}, these stretches stand out in {year}: {periods}. Your effort then can count for more, though no result is promised.'
+  in_year_none: For {topic}, no stretch stands out as especially favourable in {year}. Use the time to prepare, learn and build.
   months_found: For {topic}, the months that stand out in the next twelve are {periods}. Treat them as good times to act, not as a promise of a result.
   months_all: 'For {topic}, no single month stands out: all of the next twelve are marked alike as favourable, so choose by how ready you are.'
   months_none: For {topic}, no month in the next twelve stands out clearly. Choose your time by how ready you are, and keep preparing.

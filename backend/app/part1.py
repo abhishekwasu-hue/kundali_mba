@@ -12,7 +12,7 @@ from engine.models import Chart, Transits
 _DIGNITY = {"own": "own_sign", "friend": "friend_sign", "enemy": "enemy_sign", "neutral": "neutral_sign"}
 
 
-def _chart_data(chart: Chart, lagna_sign: int, signs: dict[str, int]) -> dict:
+def _chart_data(chart: Chart, lagna_sign: int | None, signs: dict[str, int]) -> dict:
     cells: list[list[dict]] = [[] for _ in range(12)]
     for name in PLANETS:
         p = chart.planets[name]
@@ -27,19 +27,21 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
     today = report.as_of
     house_lines = phrases()["house"]
     horizon = today + timedelta(days=int(10 * 365.25))
+    # without a birth time the dasha can be off by years: no current dasha and no dated table
+    unknown = chart.time_dependent
+    timeline = [] if unknown else chart.timeline
     dashas = [
         {"lords": [m.lord, a.lord], "start": str(a.start), "end": str(min(a.end, horizon)),
          "current": a.start <= today < a.end}
-        for m in chart.timeline for a in m.children if a.end > today and a.start < horizon
+        for m in timeline for a in m.children if a.end > today and a.start < horizon
     ]  # fmt: skip
     year_end = today + timedelta(days=365)
     pratyantar = [
         {"lords": [m.lord, a.lord, p.lord], "start": str(p.start), "end": str(p.end),
          "current": p.start <= today < p.end}
-        for m in chart.timeline for a in m.children for p in a.children if p.end > today and p.start < year_end
+        for m in timeline for a in m.children for p in a.children if p.end > today and p.start < year_end
     ]  # fmt: skip
     status = next((s for s in transits.saturn_periods if s.current), None)
-    unknown = chart.time_dependent
     # no birth time: no lagna and no lagna chart is given out, the Moon chart leads
     base = chart.moon_sign if unknown else chart.lagna.sign
     signs = {p: chart.planets[p].sign for p in PLANETS}
@@ -57,7 +59,7 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
             "lagna_degree": None if unknown else round(chart.lagna.degree, 2),
             "moon_sign": chart.moon_sign, "nakshatra": chart.planets["moon"].nakshatra,
             "pada": chart.planets["moon"].pada,
-            "dasha": [d.lord for d in chart.running_dasha(today)][:2],
+            "dasha": [] if unknown else [d.lord for d in chart.running_dasha(today)][:2],
             "generated": str(today), "near_border": chart.lagna.near_border, "time_unknown": unknown,
             "time_sensitive": chart.time_sensitive,
         },  # fmt: skip

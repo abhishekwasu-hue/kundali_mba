@@ -46,7 +46,7 @@
  "std_civil": "Time before the clock change",
  "std_civil_after_change": "Time after the clock change",
  "yourLagna": "Your lagna is {sign} ({degree}°)",
- "timeUnknownNote": "The birth time is not known. So all houses are counted from the Moon sign, and no lagna, navamsa or dashamsha chart is shown. The nakshatra pada, the dashas and their dates are worked out for 12 noon and are approximate.",
+ "timeUnknownNote": "The birth time is not known. So all houses are counted from the Moon sign, and no lagna, navamsa or dashamsha chart is shown. The nakshatra pada is worked out for 12 noon and is approximate. Dasha needs the birth time, so no current dasha and no dasha dates are given.",
  "timeUnknownDiffers": "On your birth day these change with the hour: {items}.",
  "timeApproxDiffers": "Your birth time is approximate. 15 minutes earlier or later, these change: {items}. Please check the time once.",
  "sens_lagna": "lagna sign",

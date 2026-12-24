@@ -122,6 +122,8 @@ Language: {language}. {address}
   preparation periods with their dates, practical steps, and one or two clearly illustrative generic examples.
 - plan_12m: one paragraph for each of the 12 months in data.months, with focus, preparation and one habit.
 - coming_years: one line for each entry of data.phases.
+- If data.chart.time_unknown is true: name no dasha anywhere; keep the draft's month and year lines (there are no
+  data.phases) and its note that dasha needs the birth time.
 - family covers family and relationships. health_mind is lifestyle only.
 - planets_now: "Planets today and in the coming months", written only from data.transits. Every paragraph has
   "planet" (a planet id, or "key_dates") and "heading" (only the first paragraph of each group has one).
@@ -189,7 +191,9 @@ def payload(chart: Chart, transits: Transits, report: Report, person: Person) ->
             "lagna_sign": None if chart.time_dependent else chart.lagna.sign,  # a noon lagna is not theirs
             "moon_sign": chart.moon_sign,
             "planets": {k: {"sign": p.sign, "house": p.house, "dignity": p.dignity} for k, p in chart.planets.items()},
-            "current_dasha": [{"lord": d.lord, "until": str(d.end)} for d in chart.running_dasha(today)],
+            # not known without a birth time
+            "current_dasha": [] if chart.time_dependent else
+                [{"lord": d.lord, "until": str(d.end)} for d in chart.running_dasha(today)],
         },
         "house_scores_out_of_10": report.house_scores,
         "findings": [f.model_dump(mode="json", exclude_defaults=False) for f in report.findings],

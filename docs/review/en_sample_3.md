@@ -112,7 +112,7 @@ Here is what your own chart and the coming periods say about work and career.
 
 For work and career, the periods that stand out in the next five years are November 2028 - March 2033. They can support your effort, though no result is promised.
 
-Separate business money from household money and record both (lord of the house of work in the house of wealth). Alongside this, pair a course of study with hands-on work to test what you learn (lord of the house of service and routine in the house of fortune). In the same direction, a certification in your craft can quietly widen your choices (Jupiter passing through the house of courage).
+A trustworthy word at work can raise both respect and reward (lord of the house of work in the house of wealth). Alongside this, pair a course of study with hands-on work to test what you learn (lord of the house of service and routine in the house of fortune). In the same direction, a certification in your craft can quietly widen your choices (Jupiter passing through the house of courage).
 
 Seniors value realistic timelines that you then honour (Saturn passing through the house of work).
 

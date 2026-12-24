@@ -32,8 +32,11 @@ def test_scores_areas_months_phases(cases):
         assert len(report.house_scores) == 12 and all(0 <= s <= 10 for s in report.house_scores)
         assert set(report.areas) == set(config()["areas"])
         assert len(report.months) == 12 and report.months[0].start == date(2026, 12, 1)
-        assert 4 <= len(report.phases) <= 6 and report.phases[0].start == TODAY
-        assert all(a.end == b.start for a, b in zip(report.phases, report.phases[1:], strict=False))
+        if chart.time_dependent:  # phases are dasha periods: none without a birth time
+            assert report.phases == []
+        else:
+            assert 4 <= len(report.phases) <= 6 and report.phases[0].start == TODAY
+            assert all(a.end == b.start for a, b in zip(report.phases, report.phases[1:], strict=False))
         assert house_score(chart, 1) == report.house_scores[0]
 
 

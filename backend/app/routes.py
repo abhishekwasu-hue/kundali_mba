@@ -93,10 +93,11 @@ def preview(request: Request, body: PreviewRequest):
         return chart, resolve_time(birth)
 
     chart, resolved = engine_call(run)
+    unknown = chart.time_dependent  # no birth time: no noon lagna is given out
     return {
-        "lagna_sign": chart.lagna.sign,
-        "lagna_degree": round(chart.lagna.degree, 2),
-        "near_border": chart.lagna.near_border,
+        "lagna_sign": None if unknown else chart.lagna.sign,
+        "lagna_degree": None if unknown else round(chart.lagna.degree, 2),
+        "near_border": not unknown and chart.lagna.near_border,
         "moon_sign": chart.moon_sign,
         "nakshatra": chart.planets["moon"].nakshatra,
         "pada": chart.planets["moon"].pada,

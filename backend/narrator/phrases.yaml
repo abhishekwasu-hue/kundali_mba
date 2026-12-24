@@ -220,9 +220,17 @@ text:
     hi: "जन्म का समय पता न होने से यह आकलन चंद्र राशि के आधार पर किया गया है।"
     en: "Because the birth time is not known, this analysis is read from the Moon sign."
   unknown_dates:
-    mr: "जन्मवेळ माहीत नसल्याने येथील दशा-काळ आणि तारखा अंदाजे आहेत; त्या महिन्यांनी पुढे-मागे होऊ शकतात."
-    hi: "जन्म का समय पता न होने से यहाँ की दशा और तारीखें अनुमानित हैं; वे महीनों आगे-पीछे हो सकती हैं।"
-    en: "The birth time is not known, so the dasha periods and dates here are approximate and can be off by months."
+    mr: "जन्मवेळ माहीत नसल्याने दशा सांगता येत नाही, कारण दशेसाठी अचूक जन्मवेळ लागते. येथील महिने व वर्षे फक्त चंद्रराशीवरील ग्रह-गोचरावर आधारित आहेत."
+    hi: "जन्म का समय पता न होने से दशा नहीं बताई जा सकती, क्योंकि दशा के लिए सही जन्म-समय चाहिए। यहाँ के महीने और वर्ष केवल चंद्र राशि पर ग्रह-गोचर से लिए गए हैं।"
+    en: "Dasha needs the birth time, which is not known, so no dasha is given. The months and years here come only from transits over the Moon sign."
+  month_transit:
+    mr: "{span}: {tone}."
+    hi: "{span}: {tone}।"
+    en: "{span}: {tone}."
+  year_transit:
+    mr: "{start} ते {end}: {tone}."
+    hi: "{start} से {end}: {tone}।"
+    en: "{start} to {end}: {tone}."
   near_border:
     mr: "तुमचे लग्न दोन राशींच्या सीमेजवळ आहे. जन्मवेळेत थोडा फरक लग्न बदलू शकतो, म्हणून वेळ एकदा तपासा."
     hi: "आपका लग्न दो राशियों की सीमा के पास है। जन्म के समय में थोड़े-से फ़र्क से भी लग्न बदल सकता है, इसलिए समय एक बार जाँच लें।"

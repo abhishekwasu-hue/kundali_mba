@@ -187,7 +187,7 @@
 ### जन्मवेळ माहीत नसल्यास
 
 - ओळख-क्रमांक: `base.unknown_time`
-- अट: वेळ दुपारी 12 धरतात; स्थाने, स्थानाधिपती, योग व अष्टकवर्गातील लग्नाचा भाग चंद्र राशीवरून; लग्न, D9, D10 कुंडली दाखवत नाहीत; चरण व दशा-तारखा अंदाजे असल्याचे सांगतात.
+- अट: वेळ दुपारी 12 धरतात; स्थाने, स्थानाधिपती, योग व अष्टकवर्गातील लग्नाचा भाग चंद्र राशीवरून; लग्न, D9, D10 कुंडली दाखवत नाहीत; चरण अंदाजे असल्याचे सांगतात. चालू दशा, दशा-तारखा व दशेवरील काळ देत नाहीत; महिने व वर्षे चंद्रराशीवरील रवी, गुरू व शनीच्या गोचरावरून (रवी ३,६,१०,११ किंवा गुरू २,५,७,९,११ स्थानी अनुकूल).
 - स्रोत: स्रोत नोंदलेला नाही
 - verified: false
 
@@ -1129,7 +1129,7 @@ third_planet_ratio: 0.8
 
 - ओळख-क्रमांक: `festival.day_choice`
 - अट: रात्रीच्या नियमांत सूर्योदयाला तिथी असलेला दिवस; अन्यथा ज्या सूर्योदय-दिवसात तिथी सुरू होते तो. प्रदोष व विनायकी, गणेश चतुर्थी व वसंत पंचमीसाठी ज्या दिवशी तिथी त्या काळाचा अधिक भाग व्यापते तो.
-- वापरलेले आकडे: मध्यान्ह काळ = दिनमानाचा (0.4, 0.6) भाग; प्रदोष काळ = रात्रीमानाचा (0.0, 0.2) भाग
+- वापरलेले आकडे: मध्यान्ह काळ = दिनमानाचा (0.4, 0.6) भाग; पूर्वाह्ण काळ = दिनमानाचा (0.0, 0.5) भाग; प्रदोष काळ = रात्रीमानाचा (0.0, 0.2) भाग
 - स्रोत: स्रोत नोंदलेला नाही
 - verified: false
 
@@ -1388,7 +1388,7 @@ third_planet_ratio: 0.8
 ### वसंत पंचमी
 
 - ओळख-क्रमांक: `festival.vasant_panchami`
-- अट: माघ, शुक्ल पंचमी (5); तपासण्याचा क्षण: मध्यान्ह काळ.
+- अट: माघ, शुक्ल पंचमी (5); तपासण्याचा क्षण: पूर्वाह्ण काळ (सूर्योदय ते मध्यान्ह).
 - स्रोत: Widely published standard method (drik almanac practice)
 - verified: false
 
@@ -2497,15 +2497,15 @@ health_mind:
 | `engine/daily.py` | 6dc4e4d14fcc |
 | `engine/lunar.py` | 1f94bbdd53aa |
 | `engine/muhurta.py` | 87e13b02e223 |
-| `engine/festivals.py` | 2c8c1bb2159a |
+| `engine/festivals.py` | dcb4582ab4d7 |
 | `engine/varshaphal.py` | 5ea645e03622 |
 | `engine/timezones.py` | 62a0b451fd57 |
 | `engine/ephemeris/ayanamsa.py` | acc578212da0 |
 | `backend/findings/weights.yaml` | 40b3fadcbb1c |
 | `backend/narrator/horoscope.py` | 836ca82b079d |
 | `backend/narrator/free_texts.py` | 038915d15d6f |
-| `backend/app/part1.py` | 0ea4d37f1038 |
-| `backend/narrator/composer.py` | 7e62259aa057 |
+| `backend/app/part1.py` | f5eccc37da25 |
+| `backend/narrator/composer.py` | 023fbb578574 |
 | `backend/findings/scoring.py` | 7670832f2ce2 |
-| `backend/findings/builder.py` | 4f804e860d40 |
-| `backend/findings/transits.py` | 473f95fb327f |
+| `backend/findings/builder.py` | 92b497d5d04c |
+| `backend/findings/transits.py` | 29592122f5ff |

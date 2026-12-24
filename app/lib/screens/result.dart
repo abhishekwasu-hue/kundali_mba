@@ -267,7 +267,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             '${term('terms', 'moon_sign', lang)}: ${signName(h['moon_sign'] as int, lang)} · '
             '${nakshatraName(h['nakshatra'] as int, lang)}-${digits(h['pada'] as int, lang)}',
           ),
-          Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
+          if (h['time_unknown'] != true) Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
           Text(
             '${l.reportLanguage}: ${languages[lang]} · ${l.generatedOn}: ${formatDate(h['generated'] as String, lang)}',
             style: context.text.bodySmall,
@@ -491,8 +491,11 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
       if (_dashaNote(part1['header'] as Map<String, dynamic>) case final note?) Panel(child: Text(note)),
-      Panel(title: context.l.dashaTimeline, child: _periods(part1['dashas'] as List, lang)),
-      Panel(title: context.l.pratyantarList, child: _periods(part1['pratyantar'] as List, lang)),
+      // without a birth time there is no dasha to show: the note above says so
+      if ((part1['header'] as Map)['time_unknown'] != true) ...[
+        Panel(title: context.l.dashaTimeline, child: _periods(part1['dashas'] as List, lang)),
+        Panel(title: context.l.pratyantarList, child: _periods(part1['pratyantar'] as List, lang)),
+      ],
     ],
   );
 

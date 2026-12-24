@@ -60,6 +60,8 @@ def watched_points(chart: Chart, today: date) -> list[str]:
     and of the coming (within 12 months) dasha periods."""
     points = [] if chart.time_dependent else ["lagna"]
     points += ["moon", "sun", lord_of(chart, 1)]
+    if chart.time_dependent:  # the dasha lords are not known without a birth time
+        return list(dict.fromkeys(points))
     points += [d.lord for d in chart.running_dasha(today)]
     year = today + timedelta(days=365)
     points += [a.lord for m in chart.timeline for a in m.children if today < a.start <= year]
@@ -121,8 +123,9 @@ def score_planets(chart: Chart, transits: Transits) -> list[PlanetScore]:
     year = today + timedelta(days=cfg["horizon_days"])
     base = chart.moon_sign if chart.analysis_reference == "moon" else chart.lagna.sign
     points = watched_points(chart, today)
-    dasha = chart.running_dasha(today)
-    antardashas = [a for m in chart.timeline for a in m.children if today < a.start <= year]
+    dasha = [] if chart.time_dependent else chart.running_dasha(today)
+    timeline = [] if chart.time_dependent else chart.timeline
+    antardashas = [a for m in timeline for a in m.children if today < a.start <= year]
     slow = cfg["slow_planets"]
 
     saturn = [s for s in transits.stays if s.planet == "saturn"]

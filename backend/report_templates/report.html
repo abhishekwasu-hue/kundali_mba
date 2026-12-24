@@ -64,7 +64,7 @@ svg { width: 100%; height: auto; }
 <div class="card">
   <p>{{ t("birthDetails") }}: {{ d(birth.birth_date) }}{% if birth.time_accuracy != "unknown" %}, {{ n(birth.birth_time[:5]) }}{% endif %}{% if birth.place_name %}, {{ birth.place_name }}{% endif %}</p>
   <p>{% if not unknown %}{{ t("yourLagna", sign=i18n.sign(header.lagna_sign, lang), degree=n("%.2f"|format(header.lagna_degree))) }} · {% endif %}{{ i18n.name("terms", "moon_sign", lang) }}: {{ i18n.sign(header.moon_sign, lang) }} · {{ i18n.nakshatra(header.nakshatra, lang) }}-{{ n(header.pada) }}</p>
-  <p>{{ t("currentDasha") }}: {{ i18n.dasha_label(header.dasha, lang) }} · {{ t("generatedOn") }}: {{ d(header.generated) }} · {{ t("reportLanguage") }}: {{ {"mr": "मराठी", "hi": "हिंदी", "en": "English"}[lang] }}</p>
+  <p>{% if not unknown %}{{ t("currentDasha") }}: {{ i18n.dasha_label(header.dasha, lang) }} · {% endif %}{{ t("generatedOn") }}: {{ d(header.generated) }} · {{ t("reportLanguage") }}: {{ {"mr": "मराठी", "hi": "हिंदी", "en": "English"}[lang] }}</p>
   {% if header.near_border and "lagna" not in changing %}<p>{{ t("checkTime") }}</p>{% endif %}
   {% if unknown %}<p>{{ t("timeUnknownNote") }}{% if changing %} {{ t("timeUnknownDiffers", items=items) }}{% endif %}</p>
   {% elif changing %}<p>{{ t("timeApproxDiffers", items=items) }}</p>{% endif %}
@@ -115,6 +115,7 @@ svg { width: 100%; height: auto; }
 
 <h2>{{ t("dashaTimeline") }}</h2>
 {% if unknown %}<p>{{ t("timeUnknownNote") }}</p>{% elif "dasha" in changing %}<p>{{ t("timeApproxDiffers", items=items) }}</p>{% endif %}
+{% if not unknown %}
 <table>
 {% for row in part1.dashas %}
 <tr{% if row.current %} class="current"{% endif %}><td>{{ i18n.dasha_label(row.lords, lang) }}{% if row.current %} ({{ t("currentPeriod") }}){% endif %}</td><td>{{ d(row.start) }} - {{ d(row.end) }}</td></tr>
@@ -126,6 +127,7 @@ svg { width: 100%; height: auto; }
 <tr{% if row.current %} class="current"{% endif %}><td>{{ i18n.dasha_label(row.lords, lang) }}</td><td>{{ d(row.start) }} - {{ d(row.end) }}</td></tr>
 {% endfor %}
 </table>
+{% endif %}
 
 <h2>{{ t("transitsTitle") }}</h2>
 <table class="transits">

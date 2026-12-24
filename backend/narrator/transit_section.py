@@ -152,6 +152,12 @@ class _Writer:
             # stations and exact hits first, then the sign changes
             events = sorted(events, key=lambda e: (e.kind == "ingress", e.date))[:8]
         events = sorted(events, key=lambda e: e.date)[: 8 if planet in CROSSING_PLANETS else 4]
+        if self.chart.time_dependent:  # no dasha without a birth time: the dates alone
+            if events:
+                text = self.say("focus", "dates_only").format(events="; ".join(event_text(e, lang) for e in events))
+            else:
+                text = self.say("focus", "no_dates_only")
+            return text + " " + self.comparable(planet)
         dasha = self.chart.running_dasha(self.today)[:2]
         label = i18n.dasha_label([d.lord for d in dasha], lang)
         values = {"dasha": label, "until": i18n.month_year(dasha[-1].end, lang)}
@@ -178,11 +184,12 @@ class _Writer:
                 start=i18n.month_year(end, lang), until=i18n.month_year(following[-1].end, lang),
             )  # fmt: skip
             end = following[-1].end
-        if comparable := self.transit.comparables.get(planet):
-            text += " " + self.past(comparable.past, comparable.ahead)
-        else:
-            text += " " + self.say("focus", "past_none")
-        return text
+        return text + " " + self.comparable(planet)
+
+    def comparable(self, planet: str) -> str:
+        if found := self.transit.comparables.get(planet):
+            return self.past(found.past, found.ahead)
+        return self.say("focus", "past_none")
 
     def past(self, past: Window, ahead: Window | None) -> str:
         lang = self.lang

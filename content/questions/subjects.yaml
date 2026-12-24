@@ -1,19 +1,19 @@
 # Words that show a chart sentence speaks of a question's subject. A sentence without any of them is left out of
 # that question's answer, whatever house it was written for. A word matches at its start.
 en:
-  career: [work, job, career, office, colleague, senior, skill, role, employ, profession, business, promot, leader, team, responsib, venture, recogni, craft]
-  money: [money, saving, save, income, earn, spend, financ, wealth, budget, gain, expense, debt, loan, funds, fund, reward]
-  trading: [trad, invest, risk, speculat, loss, limit, record, savings, financ]
-  education: [study, studi, learn, course, exam, teach, read, knowledge, lesson, subject, revis, scholar, understand, skill]
-  marriage: [marri, partner, spouse, relationship, companion, couple, affection, love, match]
-  children: [child, children, young, parent, family]
-  home: [home, house, property, land, vehicle, famil, live, household]
-  health: [health, sleep, rest, routine, stress, breath, energy, exercis, food, meal, walk, calm, habit, meditat, body, tired, pause]
-  travel: [travel, journey, trip, abroad, foreign, distan, away, visit, relocat]
-  spiritual: [spiritual, meditat, prayer, faith, reflect, quiet, silence, inner, teacher, service]
-  timing: [timing, decid, decision, deadline, postpone, right moment, dates]
+  career: [work, working, workplace, job, career, office, colleague, senior, skill, role, employ*, profession, professional, business, promot*, leader, leadership, team, responsib*, venture, recogni*, craft]
+  money: [money, saving, save, income, earn, earnings, spend, financ*, wealth, budget, gain, expense, debt, loan, funds, fund, reward]
+  trading: [trade, trading, trader, invest*, risk, risky, speculat*, loss, limit, record, savings, financ*]
+  education: [study, studies, studying, studied, learn, course, exam, examination, teach, teacher, read, reading, knowledge, lesson, subject, revise, revision, scholar*, understand, understanding, skill]
+  marriage: [marri*, partner, partnership, spouse, relationship, companion*, couple, affection*, love, loving, match]
+  children: [child, children, childhood, young, parent, parenting, family, families]
+  home: [home, house, household, property, properties, land, vehicle, family, families, familiar, live, living]
+  health: [health, healthy, sleep, rest, restful, routine, stress*, breath, breathe, breathing, energy, energetic, exercis*, food, meal, walk, calm, calmness, habit, meditat*, body, tired, tiredness, pause]
+  travel: [travel, travelling, traveller, journey, trip, abroad, foreign, distan*, away, visit, visitor, relocat*]
+  spiritual: [spiritual*, meditat*, prayer, faith, reflect, reflection, quiet, silence, inner, teacher, service]
+  timing: [timing, decid*, decision, deadline, postpone, right moment, dates]
 mr:
-  career: [काम, नोकरी, करिअर, कारकीर्द, कारकिर्दी, कार्यालय, ऑफिस, सहकाऱ, वरिष्ठ, कौशल्य, पद, व्यवसाय, बढत, नेतृत्व, गट, जबाबदार, उपक्रम, प्रगती]
+  career: [काम, नोकरी, करिअर, कारकीर्द, कारकिर्दी, कार्यालय, ऑफिस, सहकाऱ, वरिष्ठ, कौशल्य, पद=, पदा, पदोन्न, व्यवसाय, बढत, नेतृत्व, गट, जबाबदार, उपक्रम, प्रगती]
   money: [पैस, बचत, उत्पन्न, कमाई, खर्च, आर्थिक, संपत्त, अंदाजपत्रक, लाभ, कर्ज, रक्कम, वर्गण]
   trading: [ट्रेड, गुंतवणूक, जोखीम, तोटा, मर्यादा, नोंद, बचत]
   education: [अभ्यास, शिक, शिक्षण, कोर्स, परीक्षा, वाचन, ज्ञान, विषय, विद्यार्थ, समजून, कौशल्य, मार्गदर्शक]
@@ -25,7 +25,7 @@ mr:
   spiritual: [आध्यात्म, ध्यान, प्रार्थना, श्रद्धा, साधना, शांत, मौन, सेवा, गुरू]
   timing: [तारीख, निर्णय, मुदत, योग्य वेळ, मुहूर्त]
 hi:
-  career: [काम, नौकरी, करियर, कार्यालय, दफ़्तर, सहकर्म, वरिष्ठ, कौशल, हुनर, पद, व्यवसाय, तरक्की, पदोन्नति, नेतृत्व, टीम, ज़िम्मेदार, उद्यम, प्रगति]
+  career: [काम, नौकरी, करियर, कार्यालय, दफ़्तर, सहकर्म, वरिष्ठ, कौशल, हुनर, पद=, पदों, पदोन्न, व्यवसाय, तरक्की, पदोन्नति, नेतृत्व, टीम, ज़िम्मेदार, उद्यम, प्रगति]
   money: [पैस, बचत, आमदनी, कमाई, खर्च, आर्थिक, धन, बजट, लाभ, कर्ज, रकम]
   trading: [ट्रेड, निवेश, जोखिम, घाट, सीमा, बचत]
   education: [पढ़, पढ़ाई, सीख, शिक्षा, कोर्स, परीक्षा, ज्ञान, विषय, विद्यार्थ, समझने, कौशल, गुरु, अध्ययन]
@@ -36,3 +36,11 @@ hi:
   travel: [यात्रा, विदेश, परदेस, दूर, सफ़र, प्रवास]
   spiritual: [आध्यात्म, ध्यान, प्रार्थना, आस्था, साधना, शांत, मौन, सेवा, गुरु]
   timing: [तारीख, निर्णय, समय-सीमा, सही समय, मुहूर्त]
+# A sentence that also speaks of one of these is about something else and is left out of that topic's answer.
+exclude:
+  en:
+    career: [relationship, spouse, affection*, couple, romance, sleep, bedtime, home, household, family, families, children, meal, food]
+  mr:
+    career: [नाते, नात्या, नाती, जोडीदार, प्रेम, लग्न, झोप, घर, कुटुंब, मुलां, आहार, जेवण]
+  hi:
+    career: [रिश्त, जीवनसाथी, प्रेम, प्यार, शादी, नींद, सोने, घर, परिवार, बच्च, आहार, भोजन]

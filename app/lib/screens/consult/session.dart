@@ -518,7 +518,7 @@ class RequestPreview extends ConsumerWidget {
                 '${term('terms', 'moon_sign', lang)}: ${signName(h['moon_sign'] as int, lang)} · '
                 '${nakshatraName(h['nakshatra'] as int, lang)}',
               ),
-              Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
+              if (h['time_unknown'] != true) Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
             ],
           ],
         );
@@ -606,7 +606,7 @@ class _WorkspaceState extends ConsumerState<Workspace> with AutomaticKeepAliveCl
                     '${term('terms', 'moon_sign', lang)}: ${signName(h['moon_sign'] as int, lang)} · '
                     '${nakshatraName(h['nakshatra'] as int, lang)}',
                   ),
-                  Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
+                  if (h['time_unknown'] != true) Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
                   if (h['time_unknown'] == true)
                     KundliChart(data: charts['moon'] as Map<String, dynamic>, lang: lang, title: l.moonChart)
                   else ...[

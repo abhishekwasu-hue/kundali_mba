@@ -13,7 +13,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appName => 'Kundli';
 
   @override
-  String get promise => 'Your kundli, in your language, with clear guidance for action';
+  String get promise =>
+      'Your kundli, in your language, with clear guidance for action';
 
   @override
   String get createKundli => 'Create free kundli';
@@ -154,7 +155,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get timeUnknownNote =>
-      'The birth time is not known. So all houses are counted from the Moon sign, and no lagna, navamsa or dashamsha chart is shown. The nakshatra pada, the dashas and their dates are worked out for 12 noon and are approximate.';
+      'The birth time is not known. So all houses are counted from the Moon sign, and no lagna, navamsa or dashamsha chart is shown. The nakshatra pada is worked out for 12 noon and is approximate. Dasha needs the birth time, so no current dasha and no dasha dates are given.';
 
   @override
   String timeUnknownDiffers(String items) {
@@ -317,7 +318,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get habit_daily => 'Daily';
 
   @override
-  String get questionsHelp => 'Each question gets its own detailed section in your kundli.';
+  String get questionsHelp =>
+      'Each question gets its own detailed section in your kundli.';
 
   @override
   String get addQuestion => 'Add a question';
@@ -377,16 +379,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get consentAge => 'I am 18 or older.';
 
   @override
-  String get consentStore => 'I agree to the privacy notice for storing my details to prepare the kundli.';
+  String get consentStore =>
+      'I agree to the privacy notice for storing my details to prepare the kundli.';
 
   @override
-  String get consentImprove => 'Use my anonymised data to improve the service (optional).';
+  String get consentImprove =>
+      'Use my anonymised data to improve the service (optional).';
 
   @override
   String get privacyNotice => 'Privacy notice';
 
   @override
-  String get disclaimer => 'Guidance for self-reflection and action; not medical, legal or financial advice.';
+  String get disclaimer =>
+      'Guidance for self-reflection and action; not medical, legal or financial advice.';
 
   @override
   String get generate => 'Generate my kundli';
@@ -404,7 +409,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get needConsent => 'We need your consent to save these details.';
 
   @override
-  String get date_out_of_range => 'We can calculate births from 1850 to 2149 only.';
+  String get date_out_of_range =>
+      'We can calculate births from 1850 to 2149 only.';
 
   @override
   String get reportDateRange =>
@@ -608,10 +614,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get hitAspect => 'aspect';
 
   @override
-  String get saturnNote_sade_sati => 'A Sade Sati phase: a time for patience and planning.';
+  String get saturnNote_sade_sati =>
+      'A Sade Sati phase: a time for patience and planning.';
 
   @override
-  String get saturnNote_ashtama_shani => 'An Ashtama Shani phase: a time for preparation and discipline.';
+  String get saturnNote_ashtama_shani =>
+      'An Ashtama Shani phase: a time for preparation and discipline.';
 
   @override
   String get birthDetails => 'Birth details';
@@ -667,7 +675,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get signedIn => 'You are signed in.';
 
   @override
-  String get guestNote => 'Guest kundlis are removed from the server after 7 days.';
+  String get guestNote =>
+      'Guest kundlis are removed from the server after 7 days.';
 
   @override
   String get deleteData => 'Delete my data';
@@ -837,7 +846,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get featureOff => 'This feature is not available right now.';
 
   @override
-  String get needPermission => 'Confirm that you have this person\'s permission to keep their details.';
+  String get needPermission =>
+      'Confirm that you have this person\'s permission to keep their details.';
 
   @override
   String get badIdToken => 'We could not verify the sign-in. Please try again.';
@@ -892,7 +902,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get acceptNotice => 'I am 18 or older, and I have read and accept the privacy notice.';
+  String get acceptNotice =>
+      'I am 18 or older, and I have read and accept the privacy notice.';
 
   @override
   String get needAccept => 'Tick this box to continue.';
@@ -946,7 +957,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get rel_other => 'Other';
 
   @override
-  String get permission => 'This person has agreed that their details are kept here.';
+  String get permission =>
+      'This person has agreed that their details are kept here.';
 
   @override
   String get dailyHoroscope => 'Daily horoscope for this person';
@@ -990,19 +1002,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get con_storage => 'Storing my details';
 
   @override
-  String get con_storage_help => 'Keep my details to prepare the kundli and show it again.';
+  String get con_storage_help =>
+      'Keep my details to prepare the kundli and show it again.';
 
   @override
   String get con_improve => 'Improving the service';
 
   @override
-  String get con_improve_help => 'Use my anonymised data to improve the service.';
+  String get con_improve_help =>
+      'Use my anonymised data to improve the service.';
 
   @override
   String get con_marketing => 'Offers and news';
 
   @override
-  String get con_marketing_help => 'Send me messages about new features and offers.';
+  String get con_marketing_help =>
+      'Send me messages about new features and offers.';
 
   @override
   String get privacyCentre => 'Privacy centre';
@@ -1017,10 +1032,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get exportAsk => 'Request a copy';
 
   @override
-  String get exportPreparing => 'The copy is being prepared. Check again in a little while.';
+  String get exportPreparing =>
+      'The copy is being prepared. Check again in a little while.';
 
   @override
-  String get exportFailed => 'The copy could not be made. Please request it again.';
+  String get exportFailed =>
+      'The copy could not be made. Please request it again.';
 
   @override
   String get exportDownload => 'Check and download';
@@ -1104,10 +1121,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get agree => 'I agree';
 
   @override
-  String get unknownNotice => 'The consent notice has changed. Please try again.';
+  String get unknownNotice =>
+      'The consent notice has changed. Please try again.';
 
   @override
-  String get emailSignInNeeded => 'This email already has an account. Please sign in with the emailed code first.';
+  String get emailSignInNeeded =>
+      'This email already has an account. Please sign in with the emailed code first.';
 
   @override
   String get storageWithdrawn =>
@@ -1124,16 +1143,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get eraseStored => 'Delete saved data';
 
   @override
-  String get eraseStoredAsk => 'Delete all saved profiles and kundlis for good?';
+  String get eraseStoredAsk =>
+      'Delete all saved profiles and kundlis for good?';
 
   @override
   String get profileNeeded => 'Choose a profile first.';
 
   @override
-  String get dateRange => 'This date or range is not supported. Please change it.';
+  String get dateRange =>
+      'This date or range is not supported. Please change it.';
 
   @override
-  String get noSunrise => 'The Sun does not rise or set at this place on that day.';
+  String get noSunrise =>
+      'The Sun does not rise or set at this place on that day.';
 
   @override
   String get birthTimeNeeded => 'This needs the birth time.';
@@ -1367,28 +1389,34 @@ class AppLocalizationsEn extends AppLocalizations {
   String get priceUnavailable => 'This is not on sale right now.';
 
   @override
-  String get paymentsUnavailable => 'Payments are not available right now. Please try again later.';
+  String get paymentsUnavailable =>
+      'Payments are not available right now. Please try again later.';
 
   @override
   String get paymentPathBlocked => 'This cannot be bought on this device.';
 
   @override
-  String get purchaseRefunded => 'This purchase could not be completed. Your money will be returned.';
+  String get purchaseRefunded =>
+      'This purchase could not be completed. Your money will be returned.';
 
   @override
   String get paymentCancelled => 'The payment was not completed.';
 
   @override
-  String get paymentFailed => 'The payment could not be made. Please try again.';
+  String get paymentFailed =>
+      'The payment could not be made. Please try again.';
 
   @override
-  String get paymentPending => 'The payment is still pending. The purchase appears here once it completes.';
+  String get paymentPending =>
+      'The payment is still pending. The purchase appears here once it completes.';
 
   @override
-  String get paymentConfirming => 'It appears here once the payment is confirmed.';
+  String get paymentConfirming =>
+      'It appears here once the payment is confirmed.';
 
   @override
-  String get quoteExpired => 'The price needs to be checked again. Please try once more.';
+  String get quoteExpired =>
+      'The price needs to be checked again. Please try once more.';
 
   @override
   String get badCoupon => 'This coupon code does not apply.';
@@ -1403,10 +1431,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get tryAgain => 'Please try again in a little while.';
 
   @override
-  String get idempotencyKeyNeeded => 'The request is incomplete. Please update the app.';
+  String get idempotencyKeyNeeded =>
+      'The request is incomplete. Please update the app.';
 
   @override
-  String get idempotencyKeyReused => 'This request was already sent with different details.';
+  String get idempotencyKeyReused =>
+      'This request was already sent with different details.';
 
   @override
   String get purchaseNotVerified => 'The purchase could not be verified.';
@@ -1418,7 +1448,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refundTooLarge => 'The refund is more than what can be returned.';
 
   @override
-  String get storeRefundOnly => 'This purchase can only be refunded through the app store.';
+  String get storeRefundOnly =>
+      'This purchase can only be refunded through the app store.';
 
   @override
   String get refundPending => 'A refund is still being processed.';
@@ -1427,10 +1458,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get adjustmentTooLarge => 'The amount is over the limit.';
 
   @override
-  String get walletBalanceLow => 'There is not enough wallet credit for this purchase.';
+  String get walletBalanceLow =>
+      'There is not enough wallet credit for this purchase.';
 
   @override
-  String get walletBalance => 'Use your wallet credit or ask for a refund before deleting the account.';
+  String get walletBalance =>
+      'Use your wallet credit or ask for a refund before deleting the account.';
 
   @override
   String get activeSubscription => 'You already have a running subscription.';
@@ -1460,10 +1493,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get walletRecharge => 'Wallet recharge';
 
   @override
-  String get refundTermsDigital => 'A full refund is given if the report cannot be prepared.';
+  String get refundTermsDigital =>
+      'A full refund is given if the report cannot be prepared.';
 
   @override
-  String get refundTermsSubscription => 'You can cancel at any time; it stays on until the end of the paid period.';
+  String get refundTermsSubscription =>
+      'You can cancel at any time; it stays on until the end of the paid period.';
 
   @override
   String get refundTermsWallet => 'Unused credit can be refunded.';
@@ -1472,7 +1507,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportCareer => 'Career report';
 
   @override
-  String get reportCareerAbout => 'Detailed guidance on work, money and learning.';
+  String get reportCareerAbout =>
+      'Detailed guidance on work, money and learning.';
 
   @override
   String get reportFamily => 'Family report';
@@ -1484,13 +1520,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportYear => 'Year ahead report';
 
   @override
-  String get reportYearAbout => 'Current transits and a plan for the next twelve months.';
+  String get reportYearAbout =>
+      'Current transits and a plan for the next twelve months.';
 
   @override
   String get reportQuestions => 'Questions report';
 
   @override
-  String get reportQuestionsAbout => 'Answers to up to five of your questions from your chart.';
+  String get reportQuestionsAbout =>
+      'Answers to up to five of your questions from your chart.';
 
   @override
   String get planMonthly => 'Monthly plan';
@@ -1524,7 +1562,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get chooseProfile => 'Whose report?';
 
   @override
-  String get noProfileForReport => 'First save a profile with birth details for the report.';
+  String get noProfileForReport =>
+      'First save a profile with birth details for the report.';
 
   @override
   String get questionShort => 'Each question needs at least 3 characters.';
@@ -1558,7 +1597,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get refundTerms => 'Refund terms';
 
   @override
-  String get paymentsNotYet => 'Payments are not available yet. You have not been charged.';
+  String get paymentsNotYet =>
+      'Payments are not available yet. You have not been charged.';
 
   @override
   String payAmount(String amount) {
@@ -1691,7 +1731,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelSubscription => 'Cancel subscription';
 
   @override
-  String get cancelSubscriptionAsk => 'Renewal will stop. The plan stays on until the end of the paid period.';
+  String get cancelSubscriptionAsk =>
+      'Renewal will stop. The plan stays on until the end of the paid period.';
 
   @override
   String get sessionNotRequested => 'This request is no longer open.';
@@ -1712,7 +1753,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badSkill => 'That specialisation name is not valid.';
 
   @override
-  String get contentNotAllowed => 'Contact details, guarantees and claims of cure are not allowed here.';
+  String get contentNotAllowed =>
+      'Contact details, guarantees and claims of cure are not allowed here.';
 
   @override
   String get wrongStatus => 'This cannot be done at the current stage.';
@@ -1733,22 +1775,26 @@ class AppLocalizationsEn extends AppLocalizations {
   String get badSlot => 'A slot must start before it ends.';
 
   @override
-  String get sessionBusy => 'You or the astrologer already have a session in progress.';
+  String get sessionBusy =>
+      'You or the astrologer already have a session in progress.';
 
   @override
   String get astrologerOffline => 'The astrologer is not online right now.';
 
   @override
-  String get deletionCancelledByStaff => 'The account deletion that our team started has been cancelled.';
+  String get deletionCancelledByStaff =>
+      'The account deletion that our team started has been cancelled.';
 
   @override
-  String get previewNoticeOutdated => 'The consent text has changed. Please update the app.';
+  String get previewNoticeOutdated =>
+      'The consent text has changed. Please update the app.';
 
   @override
   String get shareConsentNeeded => 'Your consent is needed to share the chart.';
 
   @override
-  String get disputeNotAllowed => 'A dispute can no longer be raised for this session.';
+  String get disputeNotAllowed =>
+      'A dispute can no longer be raised for this session.';
 
   @override
   String get disputeResolved => 'Your dispute has been decided.';
@@ -1772,7 +1818,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get summaryNotAllowed => 'A summary cannot be sent now.';
 
   @override
-  String get approvalIncomplete => 'The test, interview and agreement must be complete.';
+  String get approvalIncomplete =>
+      'The test, interview and agreement must be complete.';
 
   @override
   String get badScores => 'Score every criterion within its range.';
@@ -1784,19 +1831,23 @@ class AppLocalizationsEn extends AppLocalizations {
   String get sessionOpen => 'End your session before deleting the account.';
 
   @override
-  String get disputeOpen => 'The account can be deleted once the dispute is decided.';
+  String get disputeOpen =>
+      'The account can be deleted once the dispute is decided.';
 
   @override
-  String get earningsPending => 'The account can be deleted after your earnings are paid.';
+  String get earningsPending =>
+      'The account can be deleted after your earnings are paid.';
 
   @override
   String get sessionAccepted => 'The astrologer accepted your request.';
 
   @override
-  String get sessionDeclined => 'The astrologer cannot take your request right now.';
+  String get sessionDeclined =>
+      'The astrologer cannot take your request right now.';
 
   @override
-  String get sessionExpired => 'The request was not answered. Nothing was charged.';
+  String get sessionExpired =>
+      'The request was not answered. Nothing was charged.';
 
   @override
   String get sessionEnded => 'The session has ended.';
@@ -1817,10 +1868,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get interviewScheduled => 'Your interview has been scheduled.';
 
   @override
-  String get summaryTemplateGuidance => 'Today we looked at these topics. Your next steps: …';
+  String get summaryTemplateGuidance =>
+      'Today we looked at these topics. Your next steps: …';
 
   @override
-  String get summaryTemplateFollowUp => 'Before we meet again, try this and note what changes: …';
+  String get summaryTemplateFollowUp =>
+      'Before we meet again, try this and note what changes: …';
 
   @override
   String get nothingToSettle => 'There is nothing left to settle.';
@@ -1980,7 +2033,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get shareNone => 'Do not share';
 
   @override
-  String get shareConsent => 'I agree that the astrologer may see these birth details and kundli for this session.';
+  String get shareConsent =>
+      'I agree that the astrologer may see these birth details and kundli for this session.';
 
   @override
   String get stopSharing => 'Stop sharing';
@@ -1996,7 +2050,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get previewTitle => 'About this request';
 
   @override
-  String get previewNotShared => 'The client has not agreed to show anything before you accept.';
+  String get previewNotShared =>
+      'The client has not agreed to show anything before you accept.';
 
   @override
   String get previewSharedNow => 'The astrologer can see your preview.';
@@ -2011,10 +2066,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get waitingForAstrologer => 'Waiting for the astrologer to answer...';
 
   @override
-  String get waitingToStart => 'The session starts when both of you are connected.';
+  String get waitingToStart =>
+      'The session starts when both of you are connected.';
 
   @override
-  String get sessionPaused => 'The connection dropped. Nothing is charged meanwhile.';
+  String get sessionPaused =>
+      'The connection dropped. Nothing is charged meanwhile.';
 
   @override
   String get reconnecting => 'Reconnecting...';
@@ -2082,13 +2139,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endedBy_balanceExhausted => 'Ended because the balance ran out.';
 
   @override
-  String get endedBy_graceExpired => 'Ended because the connection did not return.';
+  String get endedBy_graceExpired =>
+      'Ended because the connection did not return.';
 
   @override
   String get endedBy_slotEnded => 'Ended at the end of the booked time.';
 
   @override
-  String get endedBy_reservedUsed => 'Ended because the prepaid amount was used up.';
+  String get endedBy_reservedUsed =>
+      'Ended because the prepaid amount was used up.';
 
   @override
   String get endedBy_noAnswer => 'No answer. Nothing was charged.';
@@ -2097,7 +2156,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get endedBy_cancelled => 'The request was cancelled.';
 
   @override
-  String get endedBy_declined => 'The request was declined. Nothing was charged.';
+  String get endedBy_declined =>
+      'The request was declined. Nothing was charged.';
 
   @override
   String get endedBy_other => 'The session has ended.';
@@ -2162,7 +2222,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get disputeStatus_open => 'The dispute is being checked.';
 
   @override
-  String get disputeStatus_rejected => 'The dispute was decided. No refund was given.';
+  String get disputeStatus_rejected =>
+      'The dispute was decided. No refund was given.';
 
   @override
   String disputeStatus_resolved(String amount) {
@@ -2233,7 +2294,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get skillsTest => 'Skills test';
 
   @override
-  String get testHelp => 'Write your reading of each chart (at least 20 characters).';
+  String get testHelp =>
+      'Write your reading of each chart (at least 20 characters).';
 
   @override
   String get submitTest => 'Send test';
@@ -2249,7 +2311,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get acceptAgreement => 'Accept agreement';
 
   @override
-  String get appStatus_applied => 'Application received. Complete the test and agreement.';
+  String get appStatus_applied =>
+      'Application received. Complete the test and agreement.';
 
   @override
   String get appStatus_test => 'Your test is being reviewed.';
@@ -2275,7 +2338,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payoutSetup => 'Payout account (KYC)';
 
   @override
-  String get payoutHelp => 'Identity and bank details go to the payment gateway, not to us.';
+  String get payoutHelp =>
+      'Identity and bank details go to the payment gateway, not to us.';
 
   @override
   String get phoneLabel => 'Phone (10-13 digits)';
@@ -2372,7 +2436,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get noConsults => 'No consultations yet.';
 
   @override
-  String get disputeWindowOpen => 'Some sessions can still be disputed. Try again after that period ends.';
+  String get disputeWindowOpen =>
+      'Some sessions can still be disputed. Try again after that period ends.';
 
   @override
   String get callsUnavailable => 'Calls are not available right now.';
@@ -2381,7 +2446,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get notACall => 'This session is not a call.';
 
   @override
-  String get recordingConsentNeeded => 'Agree to recording before joining the call.';
+  String get recordingConsentNeeded =>
+      'Agree to recording before joining the call.';
 
   @override
   String get slotTaken => 'That time has already been taken.';
@@ -2396,16 +2462,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentClosed => 'This appointment can no longer be changed.';
 
   @override
-  String get appointmentNotNow => 'This is only possible around the appointment time.';
+  String get appointmentNotNow =>
+      'This is only possible around the appointment time.';
 
   @override
-  String get rescheduleNotAllowed => 'This appointment cannot be moved any more.';
+  String get rescheduleNotAllowed =>
+      'This appointment cannot be moved any more.';
 
   @override
   String get userNotHere => 'The client has not arrived yet.';
 
   @override
-  String get appointmentOpen => 'Cancel or finish your appointment before deleting the account.';
+  String get appointmentOpen =>
+      'Cancel or finish your appointment before deleting the account.';
 
   @override
   String get appointmentBooked => 'An appointment has been booked.';
@@ -2420,7 +2489,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get appointmentMoved => 'An appointment was moved to a new time.';
 
   @override
-  String get appointmentNoShow => 'A booked appointment did not take place. See the details.';
+  String get appointmentNoShow =>
+      'A booked appointment did not take place. See the details.';
 
   @override
   String get typeChat => 'Chat';
@@ -2468,10 +2538,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get callJoined => 'You are on the call.';
 
   @override
-  String get callBillingNote => 'You are charged only while both of you are on the call.';
+  String get callBillingNote =>
+      'You are charged only while both of you are on the call.';
 
   @override
-  String get callFailed => 'The call could not connect. Check the microphone and camera permission and your internet.';
+  String get callFailed =>
+      'The call could not connect. Check the microphone and camera permission and your internet.';
 
   @override
   String get recordingTitle => 'Call recording';
@@ -2601,7 +2673,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get extendClash => 'The session cannot be extended: the next appointment is due.';
+  String get extendClash =>
+      'The session cannot be extended: the next appointment is due.';
 
   @override
   String get toBeFilled => 'to be filled';
@@ -2667,7 +2740,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get ticketFromUs => 'Support team';
 
   @override
-  String get ticketTooShort => 'Write a subject and a message of at least 3 characters.';
+  String get ticketTooShort =>
+      'Write a subject and a message of at least 3 characters.';
 
   @override
   String get ticketCat_account => 'Account';
@@ -2718,7 +2792,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get askLimit => 'You have used today\'s questions. Please ask again tomorrow.';
+  String get askLimit =>
+      'You have used today\'s questions. Please ask again tomorrow.';
 
   @override
   String get askChoose => 'Which subject is your question about?';
@@ -2746,13 +2821,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get con_ai_assistant => 'Answers arranged by AI';
 
   @override
-  String get con_ai_assistant_help => 'Sending your chart findings and the words you type to an AI service.';
+  String get con_ai_assistant_help =>
+      'Sending your chart findings and the words you type to an AI service.';
 
   @override
   String get con_whatsapp => 'Messages on WhatsApp';
 
   @override
-  String get con_whatsapp_help => 'Sending notices to your phone number on WhatsApp.';
+  String get con_whatsapp_help =>
+      'Sending notices to your phone number on WhatsApp.';
 
   @override
   String get shareCard => 'Share as a picture';
@@ -2797,7 +2874,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get web_home => 'Home';
 
   @override
-  String get web_tagline => 'Free kundli and panchang in Marathi, Hindi and English';
+  String get web_tagline =>
+      'Free kundli and panchang in Marathi, Hindi and English';
 
   @override
   String get web_kundli => 'Kundli';
@@ -2817,7 +2895,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get web_panchang => 'Today\'s panchang';
 
   @override
-  String get web_panchangFor => 'Panchang for Pune, Indian Standard Time. Use the app for other places.';
+  String get web_panchangFor =>
+      'Panchang for Pune, Indian Standard Time. Use the app for other places.';
 
   @override
   String get web_horoscope => 'Horoscope';
@@ -2861,13 +2940,15 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String get helplineNeeded => 'Set the helpline number (ASSISTANT_HELPLINE) first.';
+  String get helplineNeeded =>
+      'Set the helpline number (ASSISTANT_HELPLINE) first.';
 
   @override
   String get publicListing => 'Show me on the public website';
 
   @override
-  String get publicListingHelp => 'Your name, subjects and experience become visible to people who are not signed in.';
+  String get publicListingHelp =>
+      'Your name, subjects and experience become visible to people who are not signed in.';
 
   @override
   String get storeTitle => 'Shop';
@@ -2991,7 +3072,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Full refund if cancelled before dispatch; returns are possible within the set period after delivery.';
 
   @override
-  String get refundTermsPuja => 'Full refund if cancelled before the set time ahead of the puja.';
+  String get refundTermsPuja =>
+      'Full refund if cancelled before the set time ahead of the puja.';
 
   @override
   String get refundTermsLive =>
@@ -3061,7 +3143,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get orderPending => 'An order is still being fulfilled.';
 
   @override
-  String get claimNotAllowed => 'Text may not claim cures, miracles or guarantees, or use fear.';
+  String get claimNotAllowed =>
+      'Text may not claim cures, miracles or guarantees, or use fear.';
 
   @override
   String get badHost => 'Choose an approved astrologer.';
@@ -3073,19 +3156,22 @@ class AppLocalizationsEn extends AppLocalizations {
   String get cancelOrderInStore => 'Cancel this purchase in the app store.';
 
   @override
-  String get tooManyOrders => 'You have too much in unpaid orders. Pay or cancel those first.';
+  String get tooManyOrders =>
+      'You have too much in unpaid orders. Pay or cancel those first.';
 
   @override
   String get storeShippingFee => 'Shipping fee';
 
   @override
-  String get couponNotHere => 'Payment here goes through the app store, so coupons cannot be used.';
+  String get couponNotHere =>
+      'Payment here goes through the app store, so coupons cannot be used.';
 
   @override
   String get serverTitle => 'Server address';
 
   @override
-  String get serverHint => 'Enter an address starting with https://. Changing it signs you out.';
+  String get serverHint =>
+      'Enter an address starting with https://. Changing it signs you out.';
 
   @override
   String get serverSave => 'Check and save';
@@ -3094,7 +3180,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get serverNotSet => 'No server address is set.';
 
   @override
-  String get serverUnreachable => 'The server cannot be reached. Check your internet and the address.';
+  String get serverUnreachable =>
+      'The server cannot be reached. Check your internet and the address.';
 
   @override
   String get serverBadAddress => 'This is not an https address.';

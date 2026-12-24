@@ -28,6 +28,8 @@ const birth = {
   'longitude': 73.86,
 };
 
+var unknownTime = false;
+
 Map<String, Object?> kundli() {
   final chart = {
     'lagna_sign': 0,
@@ -46,7 +48,8 @@ Map<String, Object?> kundli() {
         'moon_sign': 1,
         'nakshatra': 3,
         'pada': 2,
-        'dasha': ['jupiter', 'venus'],
+        'dasha': unknownTime ? <String>[] : ['jupiter', 'venus'],
+        'time_unknown': unknownTime,
         'generated': '2026-12-24',
       },
       'charts': {'d1': chart, 'd9': chart, 'd10': chart, 'moon': chart},
@@ -171,6 +174,15 @@ void main() {
       await tester.pumpAndSettle();
       expect(path(router), '/kundlis');
     }
+  });
+
+  testWidgets('N1: without a birth time a kundli shows no current dasha and no dasha tables', (tester) async {
+    unknownTime = true;
+    addTearDown(() => unknownTime = false);
+    await open(tester, '/kundli/k1', size: const Size(390, 6000));
+    expect(tester.takeException(), isNull);
+    expect(find.textContaining('Current dasha'), findsNothing);
+    expect(find.textContaining('Pratyantar'), findsNothing);
   });
 
   testWidgets('UI-01: the progress page is replaced in the history, so Back does not loop', (tester) async {
