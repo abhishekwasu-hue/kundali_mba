@@ -2520,6 +2520,18 @@ abstract class AppLocalizations {
   /// **'Check the match'**
   String get checkMatch;
 
+  /// No description provided for @matchingNoteHeading.
+  ///
+  /// In en, this message translates to:
+  /// **'Please note'**
+  String get matchingNoteHeading;
+
+  /// No description provided for @matchingStarUncertain.
+  ///
+  /// In en, this message translates to:
+  /// **'Without an exact birth time the birth star or Moon sign may differ, so this score is approximate. Check the birth time and match again.'**
+  String get matchingStarUncertain;
+
   /// No description provided for @savedMatches.
   ///
   /// In en, this message translates to:

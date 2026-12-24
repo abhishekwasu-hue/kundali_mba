@@ -24,6 +24,7 @@ from backend.app.flags import feature
 from backend.app.schemas import BirthData
 from backend.app.security import check_download_key, decrypt, encrypt, keyed_hash, limiter, make_download_key, new_id
 from backend.app.service import birth_input
+from backend.i18n import t
 from backend.narrator.schema import Lang
 from engine import compute_chart
 from engine.daily import day_panchang
@@ -338,10 +339,15 @@ def _matching(row: Matching, lang: str) -> dict:
     data = decrypt(row.data_enc)
     koota = Ashtakoota.model_validate(data["ashtakoota"])
     dosha = ManglikMatch.model_validate(data["manglik"])
+    text = free_narrator.text("matching", lang, koota, dosha)
+    uncertain = data.get("star_uncertain", [False, False])
+    if any(uncertain):  # shown before the score, on screen and in the PDF
+        note = {"heading": t("matchingNoteHeading", lang), "items": [t("matchingStarUncertain", lang)]}
+        text = {**text, "sections": [note, *text["sections"]]}
     return {
         "id": row.id, "created_at": row.created_at.isoformat() + "Z", "a": data["a"], "b": data["b"],
-        "time_unknown": data["time_unknown"], "ashtakoota": public_data(koota), "manglik": public_data(dosha),
-        "text": free_narrator.text("matching", lang, koota, dosha),
+        "time_unknown": data["time_unknown"], "star_uncertain": uncertain, "ashtakoota": public_data(koota),
+        "manglik": public_data(dosha), "text": text,
     }  # fmt: skip
 
 
@@ -356,6 +362,7 @@ def create_matching(db: DB, me: Me, body: MatchingIn, lang: Lang = "en"):
         "a": {"name": name_a, "birth": birth_a, "profile_id": body.a.profile_id},
         "b": {"name": name_b, "birth": birth_b, "profile_id": body.b.profile_id},
         "time_unknown": [chart.time_dependent for chart in (groom, bride)],
+        "star_uncertain": [bool({"nakshatra", "moon_sign"} & set(chart.time_sensitive)) for chart in (groom, bride)],
         "ashtakoota": match_charts(groom, bride).model_dump(mode="json"),
         "manglik": manglik_match(manglik(groom), manglik(bride)).model_dump(mode="json"),
     }

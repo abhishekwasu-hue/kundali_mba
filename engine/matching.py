@@ -52,9 +52,9 @@ NAKSHATRA_GANA = [
 ]  # fmt: skip
 # (groom, bride) -> points.
 GANA_POINTS = {
-    (_D, _D): 6, (_D, _M): 6, (_D, _R): 0,
-    (_M, _D): 5, (_M, _M): 6, (_M, _R): 0,
-    (_R, _D): 1, (_R, _M): 0, (_R, _R): 6,
+    (_D, _D): 6, (_D, _M): 5, (_D, _R): 1,
+    (_M, _D): 6, (_M, _M): 6, (_M, _R): 0,
+    (_R, _D): 0, (_R, _M): 0, (_R, _R): 6,
 }  # fmt: skip
 
 NADIS = ["adi", "madhya", "antya"]

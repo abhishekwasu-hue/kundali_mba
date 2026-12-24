@@ -404,6 +404,8 @@
  "useProfile": "Saved profile",
  "typeDetails": "Enter details",
  "checkMatch": "Check the match",
+ "matchingNoteHeading": "Please note",
+ "matchingStarUncertain": "Without an exact birth time the birth star or Moon sign may differ, so this score is approximate. Check the birth time and match again.",
  "savedMatches": "Saved matchings",
  "needBothPeople": "Complete the details of both people.",
  "deleteItemAsk": "Delete this item?",

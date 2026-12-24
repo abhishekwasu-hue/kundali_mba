@@ -43,6 +43,7 @@ class Rule(NamedTuple):
     basis: str = STANDARD
     traditions: tuple[str, ...] = ("mr", "hi")
     later: bool = False  # running at the moment on two days: take the second
+    min_after: int = 0  # fifteenths of the day the tithi must last past sunrise, else the day before
 
 
 # Yearly festivals. They are kept in the true (nija) month, never in an adhik one.
@@ -57,7 +58,9 @@ FESTIVALS = [
     Rule("ashadhi_ekadashi", "ashadha", 11, "sunrise", later=True),
     Rule("guru_purnima", "ashadha", 15, "sunrise"),
     Rule("nag_panchami", "shravana", 5, "sunrise"),
-    Rule("raksha_bandhan", "shravana", 15, "sunrise"),  # keeps clear of Bhadra
+    # Bhadra fills the first half of the Purnima. If less than three muhurtas of it are left after sunrise, the
+    # thread is tied the evening before, once Bhadra is over.
+    Rule("raksha_bandhan", "shravana", 15, "sunrise", min_after=3),
     Rule("janmashtami", "shravana", 23, "nishita"),  # birth at midnight (smarta practice)
     Rule("hartalika", "bhadrapada", 3, "sunrise"),
     Rule("ganesh_chaturthi", "bhadrapada", 4, "madhyahna_kaal"),
@@ -203,6 +206,10 @@ def festival_calendar(
     def add(rule: Rule, tithi: Tithi, kind: str) -> None:
         month = MONTHS.index(rule.month) if rule.month else tithi.month
         day, hit = _observed(days, tithi, rule.moment, rule.later)
+        if hit and rule.min_after:
+            rise, sset, _ = days.sun(day)
+            if tithi.end - rise < (sset - rise) * rule.min_after / 15:
+                day -= timedelta(days=1)
         flags = [] if hit else ["tithi_missed_moment"]
         if rule.id == "sankashti_chaturthi" and day.weekday() == 1:
             flags.append("angarki")

@@ -270,8 +270,8 @@ def _take_again(db: Session, payout: Payout) -> None:
 
 
 def _book_transfer(db: Session, payout: Payout, reference: str, status: str) -> None:
-    """What the gateway says of a payout's transfer (`payout` is locked). Only "processed" is paid; "failed" owes
-    the earnings again, also when it was booked as paid; anything else is still on its way."""
+    """What the gateway says of a payout's transfer (`payout` is locked). Only "processed" is paid; "failed" and
+    "reversed" owe the earnings again, also when it was booked as paid; anything else is still on its way."""
     if status == "processed":
         if payout.status in ("processing", "failed"):  # "failed": another attempt had given the earnings back
             if payout.status == "failed":
@@ -280,7 +280,13 @@ def _book_transfer(db: Session, payout: Payout, reference: str, status: str) -> 
             payout.ledger_txn_id = _post(db, _lines(payout, 1), "payout", payout.id)
             _set_status(db, payout, "paid")
             notify(db, payout.user_id, "consultations", "payoutPaid", {"payout_id": payout.id})
-    elif status == "failed":
+    elif status == "partially_reversed":  # an amount we cannot book by ourselves: finance decides
+        seen = select(ReconciliationAlert.id).where(
+            ReconciliationAlert.code == "payoutPartlyReversed", ReconciliationAlert.ref == payout.id)  # fmt: skip
+        if db.scalar(seen.limit(1)) is None:
+            db.add(ReconciliationAlert(code="payoutPartlyReversed", ref=payout.id))
+        payout.provider_ref = reference
+    elif status in ("failed", "reversed"):  # "reversed": the money came back from the astrologer's account
         if payout.status == "paid" and payout.provider_ref == reference:
             _post(db, _lines(payout, -1), "payout_reversal", payout.id)
         elif payout.status != "processing":

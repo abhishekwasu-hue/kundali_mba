@@ -1728,9 +1728,11 @@ def test_old_flags_alert_and_old_questions_are_cleared(pair):
         assert "flagOverdue" in [code for code, _ in reconcile._problems(s, later)]
         retention.purge(s, clock() + timedelta(days=1))
         assert s.scalar(select(c.ConsultSession.questions_enc)) is not None
-        retention.purge(s, clock() + timedelta(days=91))
+        # the flag is stamped with the real time, the session with the test's clock: count from the later one
+        base = max(clock(), db.now())
+        retention.purge(s, base + timedelta(days=91))
         assert s.scalar(select(c.ReportFlag.text_enc)) is not None  # still open
-        retention.purge(s, clock() + timedelta(days=181))
+        retention.purge(s, base + timedelta(days=181))
         assert s.scalar(select(c.ReportFlag.text_enc)) is None
     assert get_session(one).questions_enc is None
 

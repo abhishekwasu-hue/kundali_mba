@@ -182,7 +182,14 @@ class Razorpay:
         raise RuntimeError("too many transfers to search")
 
     def reverse_transfer(self, transfer_id: str, idempotency: str) -> None:
-        self._send("POST", f"/transfers/{transfer_id}/reversals", {}, idempotency)
+        """Take back what is still with the astrologer. Razorpay does not deduplicate reversals, so the transfer is
+        read first: a repeat after a lost reply finds nothing left and does nothing."""
+        transfer = self._send("GET", f"/transfers/{transfer_id}")
+        amount, reversed_ = int(transfer.get("amount") or 0), int(transfer.get("amount_reversed") or 0)
+        if transfer.get("status") == "reversed" or (amount and reversed_ >= amount):
+            return
+        body = {"amount": amount - reversed_} if reversed_ else {}
+        self._send("POST", f"/transfers/{transfer_id}/reversals", body, idempotency)
 
     def sign(self, body: bytes) -> str:
         return hmac.new(self._webhook_secret.encode(), body, hashlib.sha256).hexdigest()
