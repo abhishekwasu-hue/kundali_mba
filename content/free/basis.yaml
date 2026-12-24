@@ -26,3 +26,10 @@ learn_signs: {basis: "BPHS tradition: the twelve signs, their elements and lords
 learn_dasha: {basis: "BPHS tradition: Vimshottari dasha, in original wording", verified: false}
 learn_transits: {basis: "BPHS tradition: transits and Ashtakavarga, in original wording", verified: false}
 learn_yogas: {basis: "BPHS tradition: planetary combinations, in original wording", verified: false}
+learn_vastu-what: {basis: "General introduction to the Vastu tradition, in original wording", verified: false}
+learn_vastu-texts: {basis: "Brihat Samhita, Mayamata, Samarangana Sutradhara and Manasara, described, in original wording", verified: false}
+learn_vastu-mandala: {basis: "Brihat Samhita tradition: the mandala of a house, in original wording", verified: false}
+learn_vastu-directions: {basis: "Brihat Samhita and Mayamata: places of rooms, water and trees, in original wording", verified: false}
+learn_vastu-ayadi: {basis: "Traditional guideline: the Ayadi formulas as given in Manasara, in original wording", verified: false}
+learn_vastu-using-the-app: {basis: "Original help text, no classical claim", verified: false}
+learn_vastu-limits: {basis: "Original guidance, no classical claim", verified: false}

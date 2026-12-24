@@ -1,4 +1,4 @@
-"""Checks for the free-feature texts (content/free) and the learn articles (content/learn).
+"""Checks for the texts in content/free, content/learn and content/vastu/text.
 
 Run through `python tools/lint_content.py`, or on its own: `python tools/lint_free.py [lang...]`.
 """
@@ -24,7 +24,11 @@ from engine.manglik import CANCELLING_SIGNS  # noqa: E402
 from engine.matching import NADIS, VARNAS, VASHYAS, YONIS  # noqa: E402
 from engine.muhurta import BAD_TARA, RULES  # noqa: E402
 
-LEARN = ("houses", "planets", "signs", "dasha", "transits", "yogas")
+LEARN = (
+    "houses", "planets", "signs", "dasha", "transits", "yogas",
+    "vastu-what", "vastu-texts", "vastu-mandala", "vastu-directions", "vastu-ayadi", "vastu-using-the-app",
+    "vastu-limits",
+)  # fmt: skip
 KOOTAS = ("varna", "vashya", "tara", "yoni", "graha_maitri", "gana", "bhakoot", "nadi")
 CANCEL = (
     "same_sign_lord", "sign_lords_friends", "same_sign_different_nakshatra", "same_nakshatra_different_sign",
@@ -79,6 +83,10 @@ def leaves(node, path=()):
             yield from leaves(value, (*path, i))
     else:
         yield path, str(node)
+
+
+def vastu_texts(lang: str) -> dict[str, str]:
+    return yaml.safe_load((CONTENT / "vastu" / "text" / f"{lang}.yaml").read_text(encoding="utf-8"))
 
 
 def _fields(text: str) -> set[str]:
@@ -144,6 +152,8 @@ def lint(langs: list[str]) -> list[str]:
                 if text in seen:
                     out.append(f"{at}: same sentence as {seen[text]}")
                 seen[text] = at
+        for key, text in vastu_texts(lang).items():
+            out += [f"{lang}/vastu:{key}: {p}" for p in word_problems(text, lang)]
         for slug in LEARN:
             file = CONTENT / "learn" / lang / f"{slug}.md"
             if not file.exists():
@@ -152,7 +162,7 @@ def lint(langs: list[str]) -> list[str]:
             body = file.read_text(encoding="utf-8")
             if not body.startswith("# "):
                 out.append(f"{lang}/learn/{slug}: no title")
-            if lang == "en":  # the numbered list of houses
+            if lang == "en":  # numbered lists
                 body = re.sub(r"(?m)^\d+\. ", "", body)
             out += [f"{lang}/learn/{slug}: {p}" for line in body.splitlines() for p in word_problems(line, lang)]
     return out
