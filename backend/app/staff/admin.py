@@ -404,19 +404,23 @@ def invoices(db: DB, staff: Viewer, user_id: str = Query("", max_length=32)):
 
 @router.get("/money/tax.csv")
 def tax_csv(db: DB, staff: Viewer, start: date, end: date):
-    """Invoices and credit notes of the period (UTC dates), for the accountant. No buyer details."""
-    low, high = datetime.combine(start, datetime.min.time()), datetime.combine(end, datetime.max.time())
+    """Invoices and credit notes of the period (India dates, as the invoice numbers go), for the accountant. No
+    buyer details."""
+    india = timedelta(hours=5, minutes=30)  # stored times are UTC
+    low = datetime.combine(start, datetime.min.time()) - india
+    high = datetime.combine(end, datetime.max.time()) - india
     out = io.StringIO()
     sheet = csv.writer(out)
     sheet.writerow(["type", "number", "invoice_number", "date", "taxable_paise", "rate_bps", "tax_paise",
                     "total_paise", "sac", "gstin"])  # fmt: skip
     for i in db.scalars(select(Invoice).where(Invoice.issued_at.between(low, high)).order_by(Invoice.issued_at)):
-        sheet.writerow(["invoice", i.number, "", i.issued_at.date(), i.taxable_paise, i.rate_bps, i.tax_paise,
+        sheet.writerow(["invoice", i.number, "", (i.issued_at + india).date(), i.taxable_paise, i.rate_bps, i.tax_paise,
                         i.total_paise, i.sac, i.gstin])  # fmt: skip
     notes = (select(CreditNote, Invoice).join(Invoice, Invoice.id == CreditNote.invoice_id)
              .where(CreditNote.issued_at.between(low, high)).order_by(CreditNote.issued_at))  # fmt: skip
     for note, i in db.execute(notes):
-        sheet.writerow(["credit_note", note.number, i.number, note.issued_at.date(), note.taxable_paise, i.rate_bps,
+        day = (note.issued_at + india).date()
+        sheet.writerow(["credit_note", note.number, i.number, day, note.taxable_paise, i.rate_bps,
                         note.tax_paise, note.total_paise, i.sac, i.gstin])  # fmt: skip
     log_it(db, staff.id, "tax_export", f"{start}..{end}")
     db.commit()

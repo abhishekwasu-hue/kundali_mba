@@ -34,7 +34,9 @@ Each credit creates a lot (`path`, payment, remaining, promo flag). Spend order:
 | play | yes | yes, Android and web |
 | promo or referral | yes | no |
 
-Refunds to source go to the lot's payment and cannot exceed what remains in it.
+Refunds to source go to the lot's payment and cannot exceed what remains in it. A refund or chargeback made by the
+provider while that credit is held or spent is owed: whatever later returns to the lot goes to `suspense` (ledger kind
+`clawback`), and no appointment fee is taken out of it.
 
 ## As built (M3)
 
@@ -98,6 +100,17 @@ Refunds to source go to the lot's payment and cannot exceed what remains in it.
 - A renewal is accepted at the plan's full price or at the last charged amount and invoiced as charged. Any other
   subscription amount is refunded and the mandate cancelled.
 - A coupon's per-person limit is checked again when the money arrives; a payment over it is refunded.
+
+## Chargebacks, missed webhooks, payouts
+
+- Gateway disputes (`payment.dispute.*`): `created` and the like set the money aside (a pending refund row,
+  `dispute:<id>`), `lost` books it as a refund, `won` or `closed` puts everything back; each once per dispute id.
+- A capture whose webhook never came is taken from the gateway's own answer (`orders/<id>/payments`), by the daily
+  reconciliation or by `POST /admin/payments/{id}/check` (finance).
+- A payout is `paid` only when its transfer is `processed`; `failed` owes the earnings again (also after `paid`),
+  anything else stays `processing` and is looked up. Webhooks `transfer.processed|failed`.
+- A new real-time session or appointment is refused (`paymentPathBlocked`) when the billing router blocks the
+  platform. The tax export takes India dates.
 
 ## Coupons
 

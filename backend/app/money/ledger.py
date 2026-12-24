@@ -1,10 +1,10 @@
 """Double-entry wallet ledger in integer paise. A balance changes only while its wallet row is locked."""
 
-from sqlalchemy import select
+from sqlalchemy import func, or_, select
 from sqlalchemy.dialects import postgresql, sqlite
 from sqlalchemy.orm import Session
 
-from backend.app.money.models import CreditLot, LedgerEntry, Wallet, WalletAccount
+from backend.app.money.models import CreditLot, LedgerEntry, Refund, Wallet, WalletAccount
 from backend.app.security import new_id
 
 SYSTEM = (
@@ -13,6 +13,9 @@ SYSTEM = (
 )  # fmt: skip
 REALTIME = {"realtime_session"}
 DIGITAL = {"report", "subscription", "async_consultation", "live_session"}
+
+
+CHARGEBACK = "dispute:"  # a refund row with this provider id is the gateway's dispute: the money is taken or at stake
 
 
 class LedgerError(ValueError):
@@ -120,3 +123,45 @@ def spend(db: Session, user_id: str, amount: int, product_type: str, platform: s
             lot.remaining_paise -= part
             move_user(db, user_id, -part, other, kind, ref=lot.id, txn_id=txn_id, funding_path=lot.funding_path)
             amount -= part
+
+
+def owed_back(db: Session, lot: CreditLot) -> int:
+    """Money of this lot's payment that the provider has returned (or holds for a dispute) while the credit was held
+    or spent, less what has since been taken back. Negative: more was taken than is now owed."""
+    if lot.payment_id is None:
+        return 0
+    refunds = db.scalars(select(Refund).where(Refund.payment_id == lot.payment_id, or_(
+        Refund.status == "done",
+        (Refund.status == "pending") & Refund.provider_refund_id.startswith(CHARGEBACK)))).all()  # fmt: skip
+    shortfall = 0
+    for refund in refunds:
+        held = db.scalar(select(func.coalesce(func.sum(LedgerEntry.amount_paise), 0)).where(
+            LedgerEntry.txn_id == refund.ledger_txn_id, LedgerEntry.account_id == "refund_clearing"))  # fmt: skip
+        shortfall += refund.amount_paise - held
+    taken = db.scalar(select(func.coalesce(func.sum(LedgerEntry.amount_paise), 0)).where(
+        LedgerEntry.account_id == "suspense", LedgerEntry.kind == "clawback", LedgerEntry.ref == lot.id))  # fmt: skip
+    return shortfall - taken
+
+
+def claw_back(db: Session, user_id: str, lot: CreditLot) -> None:
+    """Call after credit returns to a lot: what the provider already returned never becomes spendable again."""
+    lock_wallet(db, user_id)
+    db.flush()
+    part = min(owed_back(db, lot), lot.remaining_paise)
+    if part:
+        lot.remaining_paise -= part
+        move_user(db, user_id, -part, "suspense", "clawback", ref=lot.id, funding_path=lot.funding_path)
+
+
+def returned_of(db: Session, txn_id: str) -> int:
+    """How much of what is held under `txn_id` is money the provider has already returned."""
+    lots: dict[str, int] = {}
+    for entry in db.scalars(select(LedgerEntry).where(
+            LedgerEntry.txn_id == txn_id, LedgerEntry.kind.in_(("hold", "release")),
+            LedgerEntry.account_id != "session_hold")):  # fmt: skip
+        lots[entry.ref] = lots.get(entry.ref, 0) - entry.amount_paise
+    total = 0
+    for lot_id, amount in lots.items():
+        lot = db.get(CreditLot, lot_id, populate_existing=True)
+        total += max(0, min(amount, owed_back(db, lot)))
+    return total

@@ -122,6 +122,7 @@ def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
         raise HTTPException(422, "previewNoticeOutdated")
 
     def work() -> dict:
+        billing.require_route(db, body.platform)
         a = db.get(Astrologer, body.astrologer_id)
         rate = db.get(AstrologerRate, (body.astrologer_id, body.type))
         if a is None or rate is None or a.status != "approved" or a.user_id == me.id \

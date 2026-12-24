@@ -30,7 +30,7 @@ class Rejected(RuntimeError):
 @dataclass
 class Event:
     event_id: str
-    type: str  # paid|failed|refunded|refund_failed|sub_charged|sub_cancelled|sub_halted|ignored
+    type: str  # paid|failed|refunded|refund_failed|chargeback_*|transfer_*|sub_charged|sub_cancelled|sub_halted|ignored
     order_ref: str = ""
     payment_ref: str = ""
     subscription_ref: str = ""
@@ -144,6 +144,11 @@ class Razorpay:
     def order_status(self, order_id: str) -> str:
         return self._send("GET", f"/orders/{order_id}").get("status", "")
 
+    def captured_payments(self, order_id: str) -> list[tuple[str, int, str]]:
+        """(payment id, amount, currency) of every payment of this order that the gateway has captured."""
+        items = self._send("GET", f"/orders/{order_id}/payments").get("items", [])
+        return [(p["id"], int(p["amount"]), p.get("currency") or "INR") for p in items if p.get("status") == "captured"]
+
     # -- payouts to astrologers (Route). The bank and identity details stay with the gateway's KYC.
 
     def create_linked_account(self, reference: str, name: str, email: str, phone: str) -> str:
@@ -154,11 +159,16 @@ class Razorpay:
     def linked_account_status(self, account_id: str) -> str:
         return self._send("GET", f"/v2/accounts/{account_id}").get("status", "")
 
-    def transfer(self, account_id: str, amount_paise: int, idempotency: str) -> str:
+    def transfer(self, account_id: str, amount_paise: int, idempotency: str) -> tuple[str, str]:
+        """(transfer id, status). Only "processed" means the money went."""
         body = {"account": account_id, "amount": amount_paise, "currency": "INR", "notes": {"payout": idempotency}}
-        return self._send("POST", "/transfers", body, idempotency)["id"]
+        reply = self._send("POST", "/transfers", body, idempotency)
+        return reply["id"], reply.get("status") or ""
 
-    def find_transfer(self, reference: str, since: datetime) -> str | None:
+    def transfer_status(self, transfer_id: str) -> str:
+        return self._send("GET", f"/transfers/{transfer_id}").get("status") or ""
+
+    def find_transfer(self, reference: str, since: datetime) -> tuple[str, str] | None:
         """The transfer whose note names this payout. None only when all transfers since then were looked through."""
         start = int(since.replace(tzinfo=UTC).timestamp()) - 3600
         for skip in range(0, 2000, 100):
@@ -166,7 +176,7 @@ class Razorpay:
             for item in items:
                 notes = item.get("notes")
                 if isinstance(notes, dict) and notes.get("payout") == reference:
-                    return item["id"]
+                    return item["id"], item.get("status") or ""
             if len(items) < 100:
                 return None
         raise RuntimeError("too many transfers to search")
@@ -200,6 +210,17 @@ class Razorpay:
             event.type = "refunded" if name == "refund.processed" else "refund_failed"
             event.refund_ref = refund.get("id") or ""
             event.payment_ref, event.amount_paise = refund.get("payment_id") or "", int(refund.get("amount") or 0)
+        elif name.startswith("payment.dispute."):
+            dispute, stage = entity("dispute"), name.rsplit(".", 1)[1]
+            event.type = "chargeback_" + {"lost": "lost", "won": "won", "closed": "won"}.get(stage, "open")
+            event.refund_ref = dispute.get("id") or ""
+            event.payment_ref = dispute.get("payment_id") or event.payment_ref
+            event.amount_paise = int(dispute.get("amount") or 0)
+        elif name in ("transfer.processed", "transfer.failed"):
+            transfer, notes = entity("transfer"), entity("transfer").get("notes")
+            event.type = "transfer_" + name.rsplit(".", 1)[1]
+            event.payment_ref = transfer.get("id") or ""
+            event.order_ref = (notes.get("payout") or "") if isinstance(notes, dict) else ""
         elif name.startswith("subscription."):
             event.subscription_ref, event.period_end = sub.get("id") or "", sub.get("current_end")
             kinds = {"charged": "sub_charged", "cancelled": "sub_cancelled", "completed": "sub_cancelled",
@@ -216,9 +237,13 @@ def _fake_call(key_id, secret, method, path, body, idempotency) -> dict:
     if method == "GET" and path.startswith("/transfers?"):
         return {"items": []}
     if path == "/transfers":
-        return {"id": "trf_" + idempotency[:14]}
+        return {"id": "trf_" + idempotency[:14], "status": "processed"}
+    if method == "GET" and path.startswith("/transfers/"):
+        return {"status": "processed"}
     if path.startswith("/transfers/"):
         return {"id": "rvrsl_" + idempotency[:14]}
+    if path.startswith("/orders/") and path.endswith("/payments"):
+        return {"items": []}
     if path == "/orders":
         return {"id": "order_" + new_id()[:14]}
     if path == "/subscriptions":

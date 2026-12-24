@@ -511,6 +511,28 @@ Adjuster = Annotated[User, require("finance", "money.adjust")]
 Owner = Annotated[User, require("admin", "money.config")]
 
 
+@router.post("/admin/payments/{payment_id}/check")
+def admin_check_payment(payment_id: str, db: DB, staff: Refunder):
+    """For money the buyer says they paid and we did not get told of: the gateway is asked, and what it has captured
+    is applied exactly as its webhook would have. Safe to repeat."""
+    payment = db.get(Payment, payment_id)
+    if payment is None:
+        raise HTTPException(404, "not found")
+    if payment.user_id == staff.id:
+        raise HTTPException(403, "notYourself")
+    if payment.provider != "razorpay" or not (payment.provider_ref or "").startswith("order_"):
+        raise HTTPException(409, "notGatewayOrder")
+    billing.audit(db, staff.id, "payment_check", payment.id)
+    db.commit()
+    try:
+        found = reconcile.recover(db, payment_id)
+    except Exception as error:
+        db.rollback()
+        raise HTTPException(503, "paymentsUnavailable") from error
+    core.settle(db, limit=5)
+    return {"payment_id": payment_id, "captured": found, "status": db.get(Payment, payment_id).status}
+
+
 @router.post("/admin/refunds", status_code=201)
 def admin_refund(db: DB, staff: Refunder, body: RefundIn, key: Key = None):
     def work() -> dict:

@@ -850,6 +850,67 @@
     ]
    }
   },
+  "/api/v1/admin/payments/{payment_id}/check": {
+   "post": {
+    "description": "For money the buyer says they paid and we did not get told of: the gateway is asked, and what it has captured\nis applied exactly as its webhook would have. Safe to repeat.",
+    "operationId": "admin_check_payment_api_v1_admin_payments__payment_id__check_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "payment_id",
+      "required": true,
+      "schema": {
+       "title": "Payment Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Admin Check Payment",
+    "tags": [
+     "money"
+    ]
+   }
+  },
   "/api/v1/admin/reconciliation": {
    "get": {
     "operationId": "reconciliation_api_v1_admin_reconciliation_get",

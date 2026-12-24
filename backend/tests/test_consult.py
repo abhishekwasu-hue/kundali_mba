@@ -1006,7 +1006,7 @@ def test_payout_answers_that_arrive_after_someone_else_decided(pair, monkeypatch
                 s.commit()
             if result:
                 raise result
-            return "trf_x"
+            return "trf_x", "processed"
 
         monkeypatch.setattr(gateway.Razorpay, "transfer", transfer)
 
@@ -1540,7 +1540,7 @@ def test_a_lost_answer_is_looked_up_before_any_retry(pair, monkeypatch):
     monkeypatch.setattr(gateway.Razorpay, "transfer", rejected)
     monkeypatch.setattr(gateway.Razorpay, "find_transfer", unknown)  # nothing is given back on no answer
     assert payout_action(client, admin, first, "release")["status"] == "processing"
-    answers_ = iter([None, "trf_found"])  # not there before the retry, there after its rejection
+    answers_ = iter([None, ("trf_found", "processed")])  # not there before the retry, there after its rejection
     monkeypatch.setattr(gateway.Razorpay, "find_transfer", lambda *a: next(answers_))
     assert payout_action(client, admin, first, "release")["status"] == "paid"
     assert len(sent) == 1 and account("astro_payable") == 0
@@ -1553,7 +1553,7 @@ def test_a_found_transfer_is_not_sent_again_and_a_late_one_is_booked(pair, monke
     with db.session() as s:
         s.get(c.Payout, first).status = "processing"
         s.commit()
-    monkeypatch.setattr(gateway.Razorpay, "find_transfer", lambda *a: "trf_old")
+    monkeypatch.setattr(gateway.Razorpay, "find_transfer", lambda *a: ("trf_old", "processed"))
     monkeypatch.setattr(gateway.Razorpay, "transfer", lambda *a: pytest.fail("sent again"))
     assert payout_action(client, admin, first, "release")["status"] == "paid"
     books_agree()
@@ -1564,7 +1564,7 @@ def test_a_found_transfer_is_not_sent_again_and_a_late_one_is_booked(pair, monke
         ledger.post(s, earnings_lines(s, row), "payout_reversal")
         s.commit()
     with db.session() as s:
-        assert earnings._sent(s, first, "trf_late").status == "paid"
+        assert earnings._sent(s, first, "trf_late", "processed").status == "paid"
     books_agree()
 
 
@@ -1599,7 +1599,7 @@ def test_transfer_calls_use_their_own_idempotency_header_and_search_by_note(monk
     assert seen[1].get_header("X-refund-idempotency") == "two"
     pages = [[{"id": "x", "notes": []}] * 100, [{"id": "trf_1", "notes": {"payout": "p1"}}]]
     found = gateway.Razorpay("k", "s", "w", lambda *a: {"items": pages[int("skip=100" in a[3])]})
-    assert found.find_transfer("p1", db.now()) == "trf_1" and found.find_transfer("p2", db.now()) is None
+    assert found.find_transfer("p1", db.now()) == ("trf_1", "") and found.find_transfer("p2", db.now()) is None
     endless = gateway.Razorpay("k", "s", "w", lambda *a: {"items": [{"id": "x"}] * 100})
     with pytest.raises(RuntimeError):
         endless.find_transfer("p1", db.now())

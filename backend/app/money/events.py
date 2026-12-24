@@ -5,6 +5,7 @@ from datetime import UTC, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
+from backend.app.consult import earnings
 from backend.app.db import now
 from backend.app.money import core
 from backend.app.money.gateway import Event
@@ -68,6 +69,12 @@ def apply(db: Session, provider: str, e: Event, aged: bool = False) -> None:
         core.provider_refunded(db, provider, e.payment_ref, e.refund_ref, e.amount_paise, aged)
     elif e.type == "refund_failed":
         core.provider_refund_failed(db, provider, e.payment_ref, e.refund_ref, e.amount_paise)
+    elif e.type.startswith("chargeback_"):
+        core.chargeback(db, provider, e.payment_ref, e.refund_ref, e.amount_paise, e.type.removeprefix("chargeback_"),
+                        aged)  # fmt: skip
+    elif e.type.startswith("transfer_"):
+        if not earnings.transfer_event(db, e.order_ref, e.payment_ref, e.type.removeprefix("transfer_")):
+            core.alert(db, "unknownTransfer", e.payment_ref)
     elif e.type.startswith("sub_"):
         _subscription(db, provider, e)
 

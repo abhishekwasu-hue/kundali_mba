@@ -24,7 +24,7 @@ from backend.app.db import User, now
 from backend.app.money import billing as money_billing
 from backend.app.money import ledger
 from backend.app.money.gateway import NotConfigured, Rejected, get_gateway
-from backend.app.money.models import CreditLot, LedgerEntry, PaymentEvent
+from backend.app.money.models import CreditLot, LedgerEntry, PaymentEvent, ReconciliationAlert
 from backend.app.notify import notify
 from backend.app.security import encrypt, new_id
 
@@ -42,6 +42,7 @@ def credit_lot(db: Session, user_id: str, lot_id: str, amount: int, source: str,
     lot = db.get(CreditLot, lot_id, populate_existing=True)
     lot.remaining_paise += amount
     ledger.move_user(db, user_id, amount, source, kind, ref=lot.id, txn_id=txn_id, funding_path=lot.funding_path)
+    ledger.claw_back(db, user_id, lot)
 
 
 def commission_bps(db: Session, astrologer: Astrologer) -> int:
@@ -268,16 +269,45 @@ def _take_again(db: Session, payout: Payout) -> None:
         earning.paid_paise += item.amount_paise
 
 
-def _sent(db: Session, payout_id: str, reference: str) -> Payout:
-    """The gateway has the transfer: book it, also when another attempt had given the earnings back meanwhile."""
-    payout = _locked_payout(db, payout_id)
-    if payout.status in ("processing", "failed"):
-        if payout.status == "failed":
-            _take_again(db, payout)
+def _book_transfer(db: Session, payout: Payout, reference: str, status: str) -> None:
+    """What the gateway says of a payout's transfer (`payout` is locked). Only "processed" is paid; "failed" owes
+    the earnings again, also when it was booked as paid; anything else is still on its way."""
+    if status == "processed":
+        if payout.status in ("processing", "failed"):  # "failed": another attempt had given the earnings back
+            if payout.status == "failed":
+                _take_again(db, payout)
+            payout.provider_ref = reference
+            payout.ledger_txn_id = _post(db, _lines(payout, 1), "payout", payout.id)
+            _set_status(db, payout, "paid")
+            notify(db, payout.user_id, "consultations", "payoutPaid", {"payout_id": payout.id})
+    elif status == "failed":
+        if payout.status == "paid" and payout.provider_ref == reference:
+            _post(db, _lines(payout, -1), "payout_reversal", payout.id)
+        elif payout.status != "processing":
+            return
         payout.provider_ref = reference
-        payout.ledger_txn_id = _post(db, _lines(payout, 1), "payout", payout.id)
-        _set_status(db, payout, "paid")
-        notify(db, payout.user_id, "consultations", "payoutPaid", {"payout_id": payout.id})
+        _give_back(db, payout)
+        _set_status(db, payout, "failed")
+        db.add(ReconciliationAlert(code="payoutFailed", ref=payout.id))
+    elif payout.status == "processing":
+        payout.provider_ref = reference
+    db.flush()
+
+
+def transfer_event(db: Session, payout_id: str, transfer_id: str, status: str) -> bool:
+    """A transfer webhook, found by the payout named in its note, else by its id. False: no payout of ours."""
+    query = select(Payout.id).where(or_(Payout.id == payout_id, Payout.provider_ref == transfer_id))
+    found = db.scalar(query.limit(1))
+    if found is None:
+        return False
+    _book_transfer(db, _locked_payout(db, found), transfer_id, status)
+    return True
+
+
+def _sent(db: Session, payout_id: str, reference: str, status: str) -> Payout:
+    """The gateway has the transfer: book what it says of it, and commit."""
+    payout = _locked_payout(db, payout_id)
+    _book_transfer(db, payout, reference, status)
     db.commit()
     return payout
 
@@ -300,6 +330,14 @@ def release_payout(db: Session, payout_id: str) -> Payout:
     except NotConfigured as error:
         raise HTTPException(503, "paymentsUnavailable") from error
     retry = payout.status == "processing"
+    if retry and (known := payout.provider_ref):  # the gateway has it: only ask what became of it
+        db.commit()
+        try:
+            status = gateway.transfer_status(known)
+        except Exception as error:
+            log.warning("payout not confirmed: %s", type(error).__name__)
+            return _locked_payout(db, payout_id)
+        return _sent(db, payout_id, known, status)
     if retry:  # the first attempt may still be on its way, and the gateway may not list its transfer yet
         began = db.scalar(select(func.max(PaymentEvent.at)).where(
             PaymentEvent.payment_id == payout.id, PaymentEvent.to_status == "processing"))  # fmt: skip
@@ -313,12 +351,12 @@ def release_payout(db: Session, payout_id: str) -> Payout:
     db.commit()
     try:
         if retry and (found := gateway.find_transfer(payout_id, since)):
-            return _sent(db, payout_id, found)
+            return _sent(db, payout_id, *found)
         try:
-            reference = gateway.transfer(account, net, payout_id)
+            reference, status = gateway.transfer(account, net, payout_id)
         except Rejected:
             if retry and (found := gateway.find_transfer(payout_id, since)):
-                return _sent(db, payout_id, found)
+                return _sent(db, payout_id, *found)
             payout = _locked_payout(db, payout_id)
             if payout.status == "processing":
                 _give_back(db, payout)
@@ -328,7 +366,7 @@ def release_payout(db: Session, payout_id: str) -> Payout:
     except Exception as error:  # the answer is unknown: it stays processing, and reconciliation reports it
         log.warning("payout not confirmed: %s", type(error).__name__)
         return _locked_payout(db, payout_id)
-    return _sent(db, payout_id, reference)
+    return _sent(db, payout_id, reference, status)
 
 
 def reverse_payout(db: Session, payout_id: str) -> Payout:
