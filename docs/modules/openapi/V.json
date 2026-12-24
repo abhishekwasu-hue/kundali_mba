@@ -1,0 +1,2578 @@
+{
+ "components": {
+  "schemas": {
+   "AyadiIn": {
+    "additionalProperties": false,
+    "properties": {
+     "breadth": {
+      "exclusiveMinimum": 0.0,
+      "maximum": 100000.0,
+      "title": "Breadth",
+      "type": "number"
+     },
+     "length": {
+      "exclusiveMinimum": 0.0,
+      "maximum": 100000.0,
+      "title": "Length",
+      "type": "number"
+     },
+     "nakshatra": {
+      "anyOf": [
+       {
+        "maximum": 26.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Nakshatra"
+     },
+     "profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Profile Id"
+     },
+     "spouse_profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Spouse Profile Id"
+     },
+     "unit": {
+      "default": "hasta",
+      "enum": [
+       "hasta",
+       "prajapatya",
+       "dhanurmushti",
+       "dhanurgraha",
+       "ft",
+       "m"
+      ],
+      "title": "Unit",
+      "type": "string"
+     }
+    },
+    "required": [
+     "length",
+     "breadth"
+    ],
+    "title": "AyadiIn",
+    "type": "object"
+   },
+   "CompassIn": {
+    "additionalProperties": false,
+    "properties": {
+     "readings": {
+      "items": {
+       "$ref": "#/components/schemas/Reading"
+      },
+      "maxItems": 20,
+      "minItems": 1,
+      "title": "Readings",
+      "type": "array"
+     }
+    },
+    "required": [
+     "readings"
+    ],
+    "title": "CompassIn",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "MuhurtaIn": {
+    "additionalProperties": false,
+    "properties": {
+     "from": {
+      "format": "date",
+      "title": "From",
+      "type": "string"
+     },
+     "kind": {
+      "enum": [
+       "bhoomi_puja",
+       "door_fixing",
+       "griha_pravesh",
+       "griha_pravesh_renovation"
+      ],
+      "title": "Kind",
+      "type": "string"
+     },
+     "to": {
+      "format": "date",
+      "title": "To",
+      "type": "string"
+     },
+     "utc_offset_minutes": {
+      "anyOf": [
+       {
+        "maximum": 900.0,
+        "minimum": -840.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Utc Offset Minutes"
+     }
+    },
+    "required": [
+     "kind",
+     "from",
+     "to"
+    ],
+    "title": "MuhurtaIn",
+    "type": "object"
+   },
+   "NewPropertyIn": {
+    "additionalProperties": false,
+    "properties": {
+     "address": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Address",
+      "type": "string"
+     },
+     "consent": {
+      "default": false,
+      "title": "Consent",
+      "type": "boolean"
+     },
+     "entrance_facing": {
+      "anyOf": [
+       {
+        "enum": [
+         "N",
+         "NE",
+         "E",
+         "SE",
+         "S",
+         "SW",
+         "W",
+         "NW"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Entrance Facing"
+     },
+     "floor": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": -5.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Floor"
+     },
+     "latitude": {
+      "anyOf": [
+       {
+        "maximum": 66.5,
+        "minimum": -66.5,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Latitude"
+     },
+     "longitude": {
+      "anyOf": [
+       {
+        "maximum": 180.0,
+        "minimum": -180.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Longitude"
+     },
+     "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "owner_profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Owner Profile Id"
+     },
+     "place_name": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Place Name",
+      "type": "string"
+     },
+     "spouse_profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Spouse Profile Id"
+     },
+     "type": {
+      "enum": [
+       "house",
+       "flat",
+       "plot",
+       "shop",
+       "office",
+       "factory"
+      ],
+      "title": "Type",
+      "type": "string"
+     },
+     "year": {
+      "anyOf": [
+       {
+        "maximum": 2200.0,
+        "minimum": 1700.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Year"
+     }
+    },
+    "required": [
+     "type",
+     "name"
+    ],
+    "title": "NewPropertyIn",
+    "type": "object"
+   },
+   "NotesIn": {
+    "additionalProperties": false,
+    "properties": {
+     "text": {
+      "maxLength": 4000,
+      "minLength": 1,
+      "title": "Text",
+      "type": "string"
+     }
+    },
+    "required": [
+     "text"
+    ],
+    "title": "NotesIn",
+    "type": "object"
+   },
+   "Plan": {
+    "additionalProperties": false,
+    "properties": {
+     "building_height": {
+      "anyOf": [
+       {
+        "exclusiveMinimum": 0.0,
+        "maximum": 10000.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Building Height"
+     },
+     "door_faults": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "self_opening",
+          "self_closing",
+          "too_large",
+          "too_low",
+          "door_over_door",
+          "narrow",
+          "not_closing",
+          "crooked",
+          "bent_in",
+          "bent_out",
+          "centre"
+         ],
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Door Faults"
+     },
+     "entrance": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/Spot"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
+     "entrance_obstruction_distance": {
+      "anyOf": [
+       {
+        "maximum": 100000.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Entrance Obstruction Distance"
+     },
+     "north_deg": {
+      "anyOf": [
+       {
+        "exclusiveMaximum": 360.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "North Deg"
+     },
+     "obstructions": {
+      "anyOf": [
+       {
+        "items": {
+         "enum": [
+          "tree",
+          "road",
+          "corner",
+          "well",
+          "pillar",
+          "temple",
+          "water_drain",
+          "mud",
+          "crossroad"
+         ],
+         "type": "string"
+        },
+        "maxItems": 20,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Obstructions"
+     },
+     "outline": {
+      "anyOf": [
+       {
+        "items": {
+         "maxItems": 2,
+         "minItems": 2,
+         "prefixItems": [
+          {
+           "maximum": 100000.0,
+           "minimum": -100000.0,
+           "type": "number"
+          },
+          {
+           "maximum": 100000.0,
+           "minimum": -100000.0,
+           "type": "number"
+          }
+         ],
+         "type": "array"
+        },
+        "maxItems": 60,
+        "minItems": 3,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Outline"
+     },
+     "rooms": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Room"
+        },
+        "maxItems": 40,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rooms"
+     },
+     "site_tests": {
+      "anyOf": [
+       {
+        "additionalProperties": {
+         "maxLength": 20,
+         "type": "string"
+        },
+        "propertyNames": {
+         "enum": [
+          "pit_refill",
+          "pit_water",
+          "lamp",
+          "flower",
+          "soil_colour",
+          "soil_smell"
+         ]
+        },
+        "type": "object"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Site Tests"
+     },
+     "slope_down": {
+      "anyOf": [
+       {
+        "enum": [
+         "N",
+         "NE",
+         "E",
+         "SE",
+         "S",
+         "SW",
+         "W",
+         "NW",
+         "level"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Slope Down"
+     },
+     "trees": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Tree"
+        },
+        "maxItems": 40,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Trees"
+     },
+     "units": {
+      "default": "ft",
+      "enum": [
+       "ft",
+       "m"
+      ],
+      "title": "Units",
+      "type": "string"
+     },
+     "water": {
+      "anyOf": [
+       {
+        "items": {
+         "$ref": "#/components/schemas/Spot"
+        },
+        "maxItems": 10,
+        "type": "array"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Water"
+     }
+    },
+    "title": "Plan",
+    "type": "object"
+   },
+   "PlanIn": {
+    "additionalProperties": false,
+    "properties": {
+     "plan": {
+      "$ref": "#/components/schemas/Plan"
+     },
+     "version": {
+      "minimum": 0.0,
+      "title": "Version",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "version",
+     "plan"
+    ],
+    "title": "PlanIn",
+    "type": "object"
+   },
+   "PropertyIn": {
+    "additionalProperties": false,
+    "properties": {
+     "address": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Address",
+      "type": "string"
+     },
+     "entrance_facing": {
+      "anyOf": [
+       {
+        "enum": [
+         "N",
+         "NE",
+         "E",
+         "SE",
+         "S",
+         "SW",
+         "W",
+         "NW"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Entrance Facing"
+     },
+     "floor": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": -5.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Floor"
+     },
+     "latitude": {
+      "anyOf": [
+       {
+        "maximum": 66.5,
+        "minimum": -66.5,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Latitude"
+     },
+     "longitude": {
+      "anyOf": [
+       {
+        "maximum": 180.0,
+        "minimum": -180.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Longitude"
+     },
+     "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "owner_profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Owner Profile Id"
+     },
+     "place_name": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Place Name",
+      "type": "string"
+     },
+     "spouse_profile_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Spouse Profile Id"
+     },
+     "type": {
+      "enum": [
+       "house",
+       "flat",
+       "plot",
+       "shop",
+       "office",
+       "factory"
+      ],
+      "title": "Type",
+      "type": "string"
+     },
+     "year": {
+      "anyOf": [
+       {
+        "maximum": 2200.0,
+        "minimum": 1700.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Year"
+     }
+    },
+    "required": [
+     "type",
+     "name"
+    ],
+    "title": "PropertyIn",
+    "type": "object"
+   },
+   "Reading": {
+    "additionalProperties": false,
+    "properties": {
+     "accuracy": {
+      "anyOf": [
+       {
+        "maximum": 360.0,
+        "minimum": 0.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Accuracy"
+     },
+     "heading": {
+      "maximum": 360.0,
+      "minimum": 0.0,
+      "title": "Heading",
+      "type": "number"
+     }
+    },
+    "required": [
+     "heading"
+    ],
+    "title": "Reading",
+    "type": "object"
+   },
+   "Room": {
+    "additionalProperties": false,
+    "properties": {
+     "polygon": {
+      "items": {
+       "maxItems": 2,
+       "minItems": 2,
+       "prefixItems": [
+        {
+         "maximum": 100000.0,
+         "minimum": -100000.0,
+         "type": "number"
+        },
+        {
+         "maximum": 100000.0,
+         "minimum": -100000.0,
+         "type": "number"
+        }
+       ],
+       "type": "array"
+      },
+      "maxItems": 60,
+      "minItems": 3,
+      "title": "Polygon",
+      "type": "array"
+     },
+     "type": {
+      "enum": [
+       "entrance",
+       "kitchen",
+       "puja",
+       "master_bedroom",
+       "bedroom",
+       "toilet",
+       "bathroom",
+       "living",
+       "dining",
+       "store",
+       "staircase",
+       "overhead_tank",
+       "underground_tank",
+       "septic_tank",
+       "balcony",
+       "open_space",
+       "parking",
+       "study",
+       "guest_room",
+       "utensil_store",
+       "treasury"
+      ],
+      "title": "Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "type",
+     "polygon"
+    ],
+    "title": "Room",
+    "type": "object"
+   },
+   "ShareIn": {
+    "additionalProperties": false,
+    "properties": {
+     "consent": {
+      "default": false,
+      "title": "Consent",
+      "type": "boolean"
+     },
+     "session_id": {
+      "maxLength": 32,
+      "minLength": 1,
+      "title": "Session Id",
+      "type": "string"
+     }
+    },
+    "required": [
+     "session_id"
+    ],
+    "title": "ShareIn",
+    "type": "object"
+   },
+   "Spot": {
+    "additionalProperties": false,
+    "properties": {
+     "point": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "maximum": 100000.0,
+        "minimum": -100000.0,
+        "type": "number"
+       },
+       {
+        "maximum": 100000.0,
+        "minimum": -100000.0,
+        "type": "number"
+       }
+      ],
+      "title": "Point",
+      "type": "array"
+     }
+    },
+    "required": [
+     "point"
+    ],
+    "title": "Spot",
+    "type": "object"
+   },
+   "Tree": {
+    "additionalProperties": false,
+    "properties": {
+     "point": {
+      "maxItems": 2,
+      "minItems": 2,
+      "prefixItems": [
+       {
+        "maximum": 100000.0,
+        "minimum": -100000.0,
+        "type": "number"
+       },
+       {
+        "maximum": 100000.0,
+        "minimum": -100000.0,
+        "type": "number"
+       }
+      ],
+      "title": "Point",
+      "type": "array"
+     },
+     "species": {
+      "maxLength": 30,
+      "minLength": 1,
+      "pattern": "^[a-z_]+$",
+      "title": "Species",
+      "type": "string"
+     }
+    },
+    "required": [
+     "point",
+     "species"
+    ],
+    "title": "Tree",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Vastu (V)",
+  "version": "1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/vastu/ayadi": {
+   "post": {
+    "operationId": "ayadi_api_v1_vastu_ayadi_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AyadiIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ayadi",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/ayadi/find": {
+   "post": {
+    "operationId": "ayadi_find_api_v1_vastu_ayadi_find_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AyadiIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Ayadi Find",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/guide/site": {
+   "get": {
+    "operationId": "guide_api_v1_vastu_guide_site_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Guide",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties": {
+   "get": {
+    "operationId": "list_properties_api_v1_vastu_properties_get",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Properties",
+    "tags": [
+     "V"
+    ]
+   },
+   "post": {
+    "operationId": "create_property_api_v1_vastu_properties_post",
+    "parameters": [
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NewPropertyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Property",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}": {
+   "delete": {
+    "operationId": "delete_property_api_v1_vastu_properties__property_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Property",
+    "tags": [
+     "V"
+    ]
+   },
+   "get": {
+    "operationId": "get_property_api_v1_vastu_properties__property_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Property",
+    "tags": [
+     "V"
+    ]
+   },
+   "put": {
+    "operationId": "put_property_api_v1_vastu_properties__property_id__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PropertyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Property",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/checks": {
+   "get": {
+    "operationId": "checks_api_v1_vastu_properties__property_id__checks_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "floor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 100,
+         "minimum": -5,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Floor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Checks",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/compass": {
+   "post": {
+    "operationId": "compass_api_v1_vastu_properties__property_id__compass_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CompassIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Compass",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/history": {
+   "get": {
+    "operationId": "history_api_v1_vastu_properties__property_id__history_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "History",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/mandala": {
+   "get": {
+    "operationId": "mandala_api_v1_vastu_properties__property_id__mandala_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "grid",
+      "required": false,
+      "schema": {
+       "default": "81",
+       "enum": [
+        "81",
+        "64"
+       ],
+       "title": "Grid",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "floor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 100,
+         "minimum": -5,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Floor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Mandala",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/muhurta": {
+   "post": {
+    "operationId": "muhurta_api_v1_vastu_properties__property_id__muhurta_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/MuhurtaIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Muhurta",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/plans/{floor}": {
+   "delete": {
+    "operationId": "delete_plan_api_v1_vastu_properties__property_id__plans__floor__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "floor",
+      "required": true,
+      "schema": {
+       "maximum": 100,
+       "minimum": -5,
+       "title": "Floor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Plan",
+    "tags": [
+     "V"
+    ]
+   },
+   "get": {
+    "operationId": "get_plan_api_v1_vastu_properties__property_id__plans__floor__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "floor",
+      "required": true,
+      "schema": {
+       "maximum": 100,
+       "minimum": -5,
+       "title": "Floor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Plan",
+    "tags": [
+     "V"
+    ]
+   },
+   "put": {
+    "description": "Saved only over the version the change was made on, so that two devices do not undo each other.",
+    "operationId": "put_plan_api_v1_vastu_properties__property_id__plans__floor__put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "floor",
+      "required": true,
+      "schema": {
+       "maximum": 100,
+       "minimum": -5,
+       "title": "Floor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PlanIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Plan",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/plans/{floor}/image": {
+   "delete": {
+    "operationId": "delete_image_api_v1_vastu_properties__property_id__plans__floor__image_delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "floor",
+      "required": true,
+      "schema": {
+       "maximum": 100,
+       "minimum": -5,
+       "title": "Floor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Image",
+    "tags": [
+     "V"
+    ]
+   },
+   "get": {
+    "operationId": "get_image_api_v1_vastu_properties__property_id__plans__floor__image_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "floor",
+      "required": true,
+      "schema": {
+       "maximum": 100,
+       "minimum": -5,
+       "title": "Floor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Image",
+    "tags": [
+     "V"
+    ]
+   },
+   "post": {
+    "description": "The file itself is the body (main.py allows it the larger size); its first bytes must be of the named kind.",
+    "operationId": "put_image_api_v1_vastu_properties__property_id__plans__floor__image_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "floor",
+      "required": true,
+      "schema": {
+       "maximum": 100,
+       "minimum": -5,
+       "title": "Floor",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Image",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/report/pdf": {
+   "get": {
+    "operationId": "report_pdf_api_v1_vastu_properties__property_id__report_pdf_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "floor",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "maximum": 100,
+         "minimum": -5,
+         "type": "integer"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Floor"
+      }
+     },
+     {
+      "in": "query",
+      "name": "demo",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Demo",
+       "type": "boolean"
+      }
+     },
+     {
+      "in": "query",
+      "name": "key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 200,
+       "title": "Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Report Pdf",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/report/pdf-key": {
+   "get": {
+    "operationId": "pdf_key_api_v1_vastu_properties__property_id__report_pdf_key_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Pdf Key",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/share": {
+   "post": {
+    "operationId": "share_api_v1_vastu_properties__property_id__share_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ShareIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Share",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/shares/{session_id}": {
+   "delete": {
+    "description": "The client's consent ends: the snapshot is deleted at once; the expert's notes stay with the client.",
+    "operationId": "withdraw_api_v1_vastu_shares__session_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Withdraw",
+    "tags": [
+     "V"
+    ]
+   },
+   "get": {
+    "operationId": "get_share_api_v1_vastu_shares__session_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Share",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/shares/{session_id}/notes": {
+   "put": {
+    "description": "The expert's notes for the client. No wording of fear, cure or guarantee.",
+    "operationId": "put_notes_api_v1_vastu_shares__session_id__notes_put",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "session_id",
+      "required": true,
+      "schema": {
+       "title": "Session Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/NotesIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Notes",
+    "tags": [
+     "V"
+    ]
+   }
+  }
+ }
+}

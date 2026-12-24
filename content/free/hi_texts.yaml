@@ -92,7 +92,7 @@ panchang:
 muhurta:
   title: "{kind} - मुहूर्त"
   head: {summary: "सार", windows: "सुझाए गए समय", rejected: "कुछ दिन क्यों छोड़े गए"}
-  kind: {marriage: "विवाह", griha_pravesh: "गृह प्रवेश", vehicle: "वाहन खरीद", business_start: "व्यापार की शुरुआत", naming: "नामकरण", travel: "यात्रा", property: "संपत्ति का लेन-देन"}
+  kind: {marriage: "विवाह", griha_pravesh: "गृह प्रवेश", vehicle: "वाहन खरीद", business_start: "व्यापार की शुरुआत", naming: "नामकरण", travel: "यात्रा", property: "संपत्ति का लेन-देन", bhoomi_puja: "भूमि पूजन", door_fixing: "दरवाज़े की चौखट लगाना", griha_pravesh_renovation: "मरम्मत के बाद गृह प्रवेश"}
   found: "मिले हुए मुहूर्त: {count}।"
   none: "इस अवधि में सभी कसौटियों पर खरा उतरने वाला कोई मुहूर्त नहीं है, इसलिए तारीखों का दायरा बढ़ाकर देखें।"
   window: "{date}, {start} से {end}। अनुकूल बातें: {reasons}।"
@@ -113,6 +113,8 @@ muhurta:
     chandra_bala: "चंद्र बल अच्छा"
     chandra_ashtama: "जन्म राशि से आठवाँ चंद्र"
   rejected:
+    month: "निर्माण के लिए महीना उपयुक्त नहीं"
+    sun_sign: "निर्माण के लिए सूर्य की राशि उपयुक्त नहीं"
     weekday: "वार उपयुक्त नहीं"
     guru_shukra_asta: "गुरु या शुक्र अस्त"
     kharmas: "खरमास"

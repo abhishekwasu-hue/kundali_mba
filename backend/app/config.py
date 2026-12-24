@@ -61,6 +61,7 @@ class Settings(BaseSettings):
     export_keep_days: int = 7
     account_delete_after_days: int = 7
     consent_retention_days: int = 1095
+    vastu_retention_days: int = 0  # properties unchanged this long are deleted; 0 = kept while the account lives
 
     horoscope_no_repeat_days: int = 30
     horoscope_seen_keep_days: int = 430  # past the furthest date a horoscope can be asked for

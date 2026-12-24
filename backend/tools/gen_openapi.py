@@ -15,6 +15,9 @@ from backend.app.consult import onboarding as consult_onboarding
 from backend.app.consult import routes as consult_routes
 from backend.app.money import routes as money_routes
 from backend.app.store import routes as store_routes
+from backend.app.vastu import report as vastu_report
+from backend.app.vastu import routes as vastu_routes
+from backend.app.vastu import shares as vastu_shares
 
 FOLDER = Path(__file__).resolve().parents[2] / "docs" / "modules" / "openapi"
 PATH = FOLDER / "A.json"
@@ -23,6 +26,7 @@ PATH_C = FOLDER / "C.json"
 PATH_E = FOLDER / "E.json"
 PATH_F = FOLDER / "F.json"
 PATH_G = FOLDER / "G.json"
+PATH_V = FOLDER / "V.json"
 
 
 def _document(title: str, *routers: APIRouter) -> str:
@@ -63,6 +67,10 @@ def document_g() -> str:
     return _document("Store, puja booking and live sessions (M8)", store_routes.router)
 
 
+def document_v() -> str:
+    return _document("Vastu (V)", vastu_routes.router, vastu_shares.router, vastu_report.router)
+
+
 if __name__ == "__main__":
     FOLDER.mkdir(parents=True, exist_ok=True)
     PATH.write_text(document(), encoding="utf-8")
@@ -71,3 +79,4 @@ if __name__ == "__main__":
     PATH_E.write_text(document_e(), encoding="utf-8")
     PATH_F.write_text(document_f(), encoding="utf-8")
     PATH_G.write_text(document_g(), encoding="utf-8")
+    PATH_V.write_text(document_v(), encoding="utf-8")

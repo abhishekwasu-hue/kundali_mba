@@ -3161,4 +3161,321 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get bankDetailsSet => 'आपका भुगतान बैंक हस्तांतरण से होता है; गेटवे खाता लागू नहीं।';
+
+  @override
+  String get vastuRptTitle => 'वास्तु रिपोर्ट';
+
+  @override
+  String get vastuRptDisclaimer =>
+      'यह परंपरागत मार्गदर्शन है। यह इंजीनियरिंग, चिकित्सा, कानूनी या आर्थिक सलाह नहीं है और किसी परिणाम का वादा नहीं है।';
+
+  @override
+  String get vastuRptProperty => 'संपत्ति का विवरण';
+
+  @override
+  String get vastuRptName => 'नाम';
+
+  @override
+  String get vastuRptType => 'प्रकार';
+
+  @override
+  String get vastuRptAddress => 'पता';
+
+  @override
+  String get vastuRptPlace => 'गाँव / शहर';
+
+  @override
+  String get vastuRptYear => 'निर्माण का वर्ष';
+
+  @override
+  String get vastuRptFloor => 'मंज़िल';
+
+  @override
+  String get vastuRptFacing => 'मुख्य द्वार की दिशा';
+
+  @override
+  String get vastuRptSummary => 'सारांश';
+
+  @override
+  String get vastuRptStrengths => 'अच्छे पक्ष';
+
+  @override
+  String get vastuRptLookAt => 'ध्यान देने की बातें';
+
+  @override
+  String get vastuRptPlan => 'नक्शा और वास्तुपुरुष मंडल';
+
+  @override
+  String get vastuRptNoPlan => 'नक्शा नहीं बना है। नक्शा और उत्तर दिशा भरने पर यह भाग बनेगा।';
+
+  @override
+  String get vastuRptCompass => 'दिशा माप';
+
+  @override
+  String get vastuRptMagnetic => 'चुंबकीय दिशा';
+
+  @override
+  String get vastuRptDeclination => 'चुंबकीय झुकाव (डेक्लिनेशन)';
+
+  @override
+  String get vastuRptTrue => 'वास्तविक दिशा';
+
+  @override
+  String get vastuRptNoCompass => 'दिशा माप दर्ज नहीं है।';
+
+  @override
+  String get vastuRptChecks => 'वर्ग के अनुसार जाँच';
+
+  @override
+  String vastuRptNotChecked(String count) {
+    return 'जानकारी न होने से जो नियम नहीं जाँचे गए: $count।';
+  }
+
+  @override
+  String get vastuRptAyadi => 'आयादि गणना';
+
+  @override
+  String vastuRptAyadiNote(String length, String breadth) {
+    return 'नक्शे के बाहरी आयत से: लंबाई $length, चौड़ाई $breadth।';
+  }
+
+  @override
+  String get vastuRptNoStar => 'जन्म नक्षत्र से तुलना के लिए स्वामी की कुंडली जोड़ें।';
+
+  @override
+  String get vastuRptMuhurta => 'मुहूर्त';
+
+  @override
+  String get vastuRptNoMuhurta =>
+      'इस रिपोर्ट के लिए मुहूर्त नहीं निकाला गया। ऐप के मुहूर्त भाग में तारीखें चुनकर देखें।';
+
+  @override
+  String get vastuRptLadder => 'सुझाया गया क्रम';
+
+  @override
+  String get vastuRptLadder1 =>
+      'पहले बिना खर्च के बदलाव: कौन-सा कमरा किस काम के लिए, फ़र्नीचर की व्यवस्था, जगह साफ़ और खुली रखना।';
+
+  @override
+  String get vastuRptLadder2 => 'फिर कम खर्च वाले और ढाँचे को न छूने वाले बदलाव।';
+
+  @override
+  String get vastuRptLadder3 =>
+      'ढाँचे में बदलाव के लिए योग्य आर्किटेक्ट या इंजीनियर से सलाह लें और स्थानीय निर्माण नियम मानें।';
+
+  @override
+  String get vastuRptAppendix => 'ग्रंथ संदर्भ';
+
+  @override
+  String get vastuRptChapter => 'अध्याय';
+
+  @override
+  String get vastuRptVerse => 'श्लोक';
+
+  @override
+  String get vastuRptVerified => 'मूल ग्रंथ में जाँचा गया';
+
+  @override
+  String get vastuRptUnverified => 'जाँच बाकी';
+
+  @override
+  String get vastuRptText_brihat_samhita => 'बृहत्संहिता';
+
+  @override
+  String get vastuRptText_mayamata => 'मयमत';
+
+  @override
+  String get vastuRptText_manasara => 'मानसार';
+
+  @override
+  String get vastuRptText_samarangana_sutradhara => 'समरांगण सूत्रधार';
+
+  @override
+  String get vastuRptText_muhurta_tradition => 'प्रचलित मुहूर्त परंपरा';
+
+  @override
+  String get vastuRptText_modern_convention => 'आधुनिक चलन';
+
+  @override
+  String get vastuRptBand_favourable => 'अनुकूल';
+
+  @override
+  String get vastuRptBand_neutral => 'सामान्य';
+
+  @override
+  String get vastuRptBand_needs_attention => 'ध्यान दें';
+
+  @override
+  String get vastuRptBand_not_checked => 'नहीं जाँचा';
+
+  @override
+  String get vastuRptType_house => 'घर';
+
+  @override
+  String get vastuRptType_flat => 'फ़्लैट';
+
+  @override
+  String get vastuRptType_plot => 'भूखंड';
+
+  @override
+  String get vastuRptType_shop => 'दुकान';
+
+  @override
+  String get vastuRptType_office => 'कार्यालय';
+
+  @override
+  String get vastuRptType_factory => 'कारखाना / गोदाम';
+
+  @override
+  String get vastuRptDir_N => 'उत्तर';
+
+  @override
+  String get vastuRptDir_NE => 'ईशान';
+
+  @override
+  String get vastuRptDir_E => 'पूर्व';
+
+  @override
+  String get vastuRptDir_SE => 'आग्नेय';
+
+  @override
+  String get vastuRptDir_S => 'दक्षिण';
+
+  @override
+  String get vastuRptDir_SW => 'नैऋत्य';
+
+  @override
+  String get vastuRptDir_W => 'पश्चिम';
+
+  @override
+  String get vastuRptDir_NW => 'वायव्य';
+
+  @override
+  String get vastuRptRoom_entrance => 'मुख्य द्वार';
+
+  @override
+  String get vastuRptRoom_kitchen => 'रसोई';
+
+  @override
+  String get vastuRptRoom_puja => 'पूजा घर';
+
+  @override
+  String get vastuRptRoom_master_bedroom => 'मुख्य शयनकक्ष';
+
+  @override
+  String get vastuRptRoom_bedroom => 'शयनकक्ष';
+
+  @override
+  String get vastuRptRoom_toilet => 'शौचालय';
+
+  @override
+  String get vastuRptRoom_bathroom => 'स्नानघर';
+
+  @override
+  String get vastuRptRoom_living => 'बैठक';
+
+  @override
+  String get vastuRptRoom_dining => 'भोजन कक्ष';
+
+  @override
+  String get vastuRptRoom_store => 'भंडार';
+
+  @override
+  String get vastuRptRoom_staircase => 'सीढ़ी';
+
+  @override
+  String get vastuRptRoom_overhead_tank => 'ऊपर की पानी की टंकी';
+
+  @override
+  String get vastuRptRoom_underground_tank => 'भूमिगत पानी की टंकी';
+
+  @override
+  String get vastuRptRoom_septic_tank => 'सेप्टिक टैंक';
+
+  @override
+  String get vastuRptRoom_balcony => 'बालकनी';
+
+  @override
+  String get vastuRptRoom_open_space => 'खुली जगह';
+
+  @override
+  String get vastuRptRoom_parking => 'पार्किंग';
+
+  @override
+  String get vastuRptRoom_study => 'अध्ययन / कार्यालय';
+
+  @override
+  String get vastuRptRoom_guest_room => 'अतिथि कक्ष';
+
+  @override
+  String get vastuRptRoom_utensil_store => 'बर्तन कक्ष';
+
+  @override
+  String get vastuRptRoom_treasury => 'तिजोरी कक्ष';
+
+  @override
+  String get vastuRptCat_site => 'भूमि';
+
+  @override
+  String get vastuRptCat_slope => 'ढलान';
+
+  @override
+  String get vastuRptCat_soil_test => 'मिट्टी परीक्षा (परंपरागत)';
+
+  @override
+  String get vastuRptCat_shape => 'आकार';
+
+  @override
+  String get vastuRptCat_mandala => 'मंडल';
+
+  @override
+  String get vastuRptCat_entrance => 'मुख्य प्रवेश';
+
+  @override
+  String get vastuRptCat_room_placement => 'कमरों की व्यवस्था';
+
+  @override
+  String get vastuRptCat_water => 'जल';
+
+  @override
+  String get vastuRptCat_trees => 'पेड़';
+
+  @override
+  String get vastuRptCat_ayadi => 'आयादि';
+
+  @override
+  String get vastuRptCat_muhurta => 'मुहूर्त';
+
+  @override
+  String get vastuRptCat_construction_order => 'निर्माण का क्रम';
+
+  @override
+  String get vastuPlanNeeded => 'पहले नक्शे की बाहरी रेखा और उत्तर दिशा भरें।';
+
+  @override
+  String get vastuVersionConflict => 'यह नक्शा कहीं और से बदला गया है। दोबारा खोलकर बदलाव करें।';
+
+  @override
+  String get vastuPlaceNeeded => 'पहले इस संपत्ति का स्थान चुनें।';
+
+  @override
+  String get vastuBadFile => 'PNG, JPG या PDF फ़ाइल चुनें (5 MB तक)।';
+
+  @override
+  String get vastuLimit => 'अधिकतम संपत्तियाँ जुड़ चुकी हैं। नई जोड़ने के लिए कोई एक हटाएँ।';
+
+  @override
+  String get vastuReadings => 'दिशा के माप मेल नहीं खाते। दोबारा मापें।';
+
+  @override
+  String get vastuDimensions => 'ये माप काम नहीं आते। बदलकर देखें।';
+
+  @override
+  String get vastuSessionClosed => 'संपत्ति केवल चालू परामर्श सत्र में ही दिखाई जा सकती है।';
+
+  @override
+  String get vastuExpertNeeded => 'वास्तु विशेषज्ञ चुनें।';
+
+  @override
+  String get vastuAlreadyShared => 'इस सत्र में दूसरी संपत्ति पहले ही दिखाई गई है।';
 }

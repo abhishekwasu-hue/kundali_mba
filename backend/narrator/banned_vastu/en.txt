@@ -1,0 +1,40 @@
+# Wording refused in any Vastu output (docs/modules/vastu.md). One phrase per line, matched as whole words.
+death
+deaths
+die
+dies
+died
+dying
+dead
+fatal
+kill
+kills
+killed
+disease
+diseases
+illness
+illnesses
+sickness
+sick
+ill health
+cancer
+heart attack
+accident
+accidents
+poverty
+bankruptcy
+bankrupt
+cure
+cures
+cured
+curing
+guarantee
+guarantees
+guaranteed
+destroy
+destroys
+destroyed
+destruction
+ruin
+ruins
+ruined

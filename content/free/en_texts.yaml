@@ -92,7 +92,7 @@ panchang:
 muhurta:
   title: "Muhurta for {kind}"
   head: {summary: "Summary", windows: "Suggested time windows", rejected: "Why some days were left out"}
-  kind: {marriage: "marriage", griha_pravesh: "house entry", vehicle: "buying a vehicle", business_start: "starting a business", naming: "naming ceremony", travel: "travel", property: "property dealings"}
+  kind: {marriage: "marriage", griha_pravesh: "house entry", vehicle: "buying a vehicle", business_start: "starting a business", naming: "naming ceremony", travel: "travel", property: "property dealings", bhoomi_puja: "ground-breaking (bhoomi puja)", door_fixing: "fixing the door frame", griha_pravesh_renovation: "house entry after renovation"}
   found: "Time windows found: {count}."
   none: "No window passed all the checks in this range, so try a wider range of dates."
   window: "{date}, {start} to {end}. Supporting points: {reasons}."
@@ -113,6 +113,8 @@ muhurta:
     chandra_bala: "good Chandra bala"
     chandra_ashtama: "Moon in the eighth from birth sign"
   rejected:
+    month: "Month not suited for building"
+    sun_sign: "Sun's sign not suited for building"
     weekday: "Weekday not suited"
     guru_shukra_asta: "Jupiter or Venus too close to the Sun"
     kharmas: "Kharmas period"

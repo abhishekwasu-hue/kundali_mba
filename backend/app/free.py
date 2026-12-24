@@ -452,24 +452,32 @@ class MuhurtaIn(BaseModel):
     profile_ids: list[str] = Field([], max_length=4)
 
 
-@router.post("/muhurta", dependencies=[feature("muhurta"), write_limit])
-def muhurta(db: DB, me: Me, body: MuhurtaIn, lang: Lang = "en"):
-    """The search is saved only with storage consent; `id` is null otherwise."""
-    days = (body.end - body.start).days + 1
-    if not (date(1900, 1, 1) <= body.start <= body.end <= date(2100, 12, 31)) or days > get_settings().muhurta_max_days:
+def moon_of(db, me, profile_id: str) -> MoonPosition:
+    chart = chart_of(decrypt(owned(db, Profile, profile_id, me).data_enc)["birth"])
+    return MoonPosition.from_longitude(chart.planets["moon"].longitude)
+
+
+def muhurta_search(me, kind: str, start: date, end: date, latitude: float, longitude: float, moons: list,
+                   utc_offset_minutes: float | None) -> MuhurtaResult:  # fmt: skip
+    """One search, within the limits every search of a person counts against."""
+    days = (end - start).days + 1
+    if not (date(1900, 1, 1) <= start <= end <= date(2100, 12, 31)) or days > get_settings().muhurta_max_days:
         raise HTTPException(422, "dateRange")
-    moons = []
-    for profile_id in body.profile_ids:
-        chart = chart_of(decrypt(owned(db, Profile, profile_id, me).data_enc)["birth"])
-        moons.append(MoonPosition.from_longitude(chart.planets["moon"].longitude))
     try:
         with load.slot():
             if not limiter.allow(f"muhurta:{me.id}", get_settings().muhurta_days_per_hour, cost=days):
                 raise HTTPException(429, "rateLimited")
-            result = engine_call(find_muhurta, body.kind, body.start, body.end, body.place.latitude,
-                                 body.place.longitude, moons, body.place.utc_offset_minutes)  # fmt: skip
+            return engine_call(find_muhurta, kind, start, end, latitude, longitude, moons, utc_offset_minutes)
     except ValueError as error:
         raise HTTPException(422, "noSunrise") from error
+
+
+@router.post("/muhurta", dependencies=[feature("muhurta"), write_limit])
+def muhurta(db: DB, me: Me, body: MuhurtaIn, lang: Lang = "en"):
+    """The search is saved only with storage consent; `id` is null otherwise."""
+    moons = [moon_of(db, me, profile_id) for profile_id in body.profile_ids]
+    result = muhurta_search(me, body.kind, body.start, body.end, body.place.latitude, body.place.longitude, moons,
+                            body.place.utc_offset_minutes)  # fmt: skip
     reply = {"id": None, "result": public_data(result), "text": free_narrator.text("muhurta", lang, result)}
     if notices.active(db, me, "storage"):
         row = MuhurtaSearch(id=new_id(), user_id=me.id, created_at=now(), data_enc=encrypt({
