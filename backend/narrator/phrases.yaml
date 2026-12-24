@@ -109,6 +109,10 @@ house:
     mr: "या बाबतीत तुम्हाला चांगली साथ आहे."
     hi: "जीवन का यह हिस्सा अपने आप में मज़बूत है।"
     en: "This part of life has good natural support."
+  middle:
+    mr: "या बाबतीत थोडे लक्ष दिल्यास चांगली साथ मिळू शकते."
+    hi: "इस क्षेत्र पर थोड़ा ध्यान दें, तो अच्छा साथ मिल सकता है।"
+    en: "Give this part of life some attention and it can support you well."
   attention:
     mr: "या बाबतीत थोडे नियोजन केल्यास तुम्हाला चांगले फळ मिळेल."
     hi: "इस क्षेत्र में थोड़ी योजना से आपको अच्छा फल मिलेगा।"

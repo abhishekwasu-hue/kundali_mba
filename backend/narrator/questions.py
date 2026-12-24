@@ -34,6 +34,29 @@ def _found(word: str, text: str, lang: str) -> bool:
     return re.search(start + re.escape(word.lower()) + end, text) is not None
 
 
+@cache
+def _data(name: str) -> dict:
+    return yaml.safe_load((KEYWORDS.parent / name).read_text(encoding="utf-8"))
+
+
+def intent(text: str, lang: str) -> tuple[str | None, int]:
+    """What the question asks for: "months", "year" (with the months it spans), "when", or None."""
+    text = text.lower()
+    asked = {
+        kind: any(_found(w, text, "mr" if lang == "mr" else lang) for w in words)
+        for kind, words in _data("keywords.yaml")["intents"][lang].items()
+    }
+    kind = next((k for k in ("months", "year", "when") if asked[k]), None)
+    return kind, 24 if asked["two_years"] else 12
+
+
+def on_subject(sentence: str, topic: str, lang: str) -> bool:
+    """Whether a sentence speaks of the topic itself (content/questions/subjects.yaml)."""
+    start = r"\b" if lang == "en" else rf"(?<!{_WORD})"
+    words = _data("subjects.yaml")[lang][topic]
+    return any(re.search(start + re.escape(w), sentence.lower()) for w in words)
+
+
 def scores(text: str, lang: str) -> dict[str, int]:
     """Matched keywords per topic; a longer phrase counts for more."""
     text = text.lower()
