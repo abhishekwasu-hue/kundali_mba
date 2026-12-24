@@ -1,0 +1,85 @@
+# Vastu rules: site. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: bs53.site.good_ground
+  category: site
+  inputs: [site_guide]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.site_good_ground
+  basis: {text: brihat_samhita, chapter: 53, verse: '88', page: 38, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.site.liking
+  category: site
+  inputs: [site_guide]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.site_liking
+  basis: {text: brihat_samhita, chapter: 53, verse: '95', page: 39, quote: 'Generally a ground is fit to live in, if a person
+      has a special liking for it.', verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.site.crossroads
+  category: site
+  inputs: [site_guide]
+  when: null
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.site_crossroads
+  basis: {text: brihat_samhita, chapter: 53, verse: '89', page: 38, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.surroundings
+
+- id: bs53.site.temple_near
+  category: site
+  inputs: [site_guide]
+  when: null
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.site_temple_near
+  basis: {text: brihat_samhita, chapter: 53, verse: 89-90, page: 38, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.surroundings
+
+- id: bs53.site.anthills_pits
+  category: site
+  inputs: [site_guide]
+  when: null
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.site_anthills_pits
+  basis: {text: brihat_samhita, chapter: 53, verse: '90', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '8.53-62, pp.32-33', says: 'also lists ash, coal, bones, gravel and dry ground', verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.ground_care
+
+- id: mm3.site.road_through
+  category: site
+  inputs: [site_guide]
+  when: null
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.site_road_through
+  basis: {text: mayamata, chapter: 3, verse: '3.18', page: 5, quote: mārgaviddhaṃ ca garhitam, verified: true, variants: [
+      {text: samarangana_sutradhara, ref: '48.23-24, p.247', says: also names roads running through or along both sides,
+        verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.surroundings
+
+- id: mm3.site.free_of_debris
+  category: site
+  inputs: [site_guide]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.site_free_of_debris
+  basis: {text: mayamata, chapter: 3, verse: '3.20', page: 6, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '48.5, p.246', says: 'same advice: no husk, bones, hair, shells, ash or salty soil', verified: true}]}
+  source_type: classical
+  fear_rewrite: null

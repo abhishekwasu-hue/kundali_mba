@@ -1,0 +1,79 @@
+# Vastu rules: mandala. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: bs53.mandala.grid81
+  category: mandala
+  inputs: [outline, north]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.mandala_grid81
+  basis: {text: brihat_samhita, chapter: 53, verse: 42-50, page: 31, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '11.1-14, pp.50-51', says: 'same grid, but other squares per deity: the four around Brahma have 6 each and
+          8 outer deities 2 each', verified: true}, {text: samarangana_sutradhara, ref: '13.3, p.56', says: 81 squares for
+          houses, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.mandala.grid64
+  category: mandala
+  inputs: [outline, north]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.mandala_grid64
+  basis: {text: brihat_samhita, chapter: 53, verse: 55-56, page: 32, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '11.21-25, p.52', says: same shares as Brihat Samhita, verified: true}, {text: mayamata, ref: '7.43-47, p.20',
+        says: 'other shares: 3 each around Brahma, 2 or 1 on the sides, half at the corners', verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm7.mandala.types
+  category: mandala
+  inputs: [outline]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.mandala_types
+  basis: {text: mayamata, chapter: 7, verse: 7.1-32, page: 15, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '12.1-7, p.53', says: describes a 16-square grid, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.mandala.complete
+  category: mandala
+  inputs: [outline, north]
+  when: {all: [{fact: shape, in: [square, rectangle]}]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.mandala_complete
+  basis: {text: brihat_samhita, chapter: 53, verse: '68', page: 35, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.mandala.centre_clean
+  category: mandala
+  inputs: [rooms, north]
+  when: {any: [{fact: room_in_center, room: toilet}, {fact: room_in_center, room: bathroom}, {fact: room_in_center, room: septic_tank}]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.mandala_centre_clean
+  basis: {text: brihat_samhita, chapter: 53, verse: '66', page: 35, quote: is the seat of Brahma, verified: true, variants: [
+      {text: mayamata, ref: '27.96, p.222', says: the floor of the Brahmasthana is kept low, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.centre_clean
+
+- id: bs53.mandala.marma
+  category: mandala
+  inputs: [rooms, north]
+  when: {any: [{fact: room_on_marma, room: toilet}, {fact: room_on_marma, room: septic_tank}]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.mandala_marma
+  basis: {text: brihat_samhita, chapter: 53, verse: 57-58, page: 34, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '12.24-37, pp.55-56', says: marmas are line crossings; centres of squares are upamarmas, verified: true}, {
+        text: samarangana_sutradhara, ref: '13.7, p.57', says: 'six great marmas: face, heart, navel, head and the two breasts',
+        verified: true}, {text: mayamata, ref: '27.16-18, p.215', says: no building parts on line crossings, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.marma

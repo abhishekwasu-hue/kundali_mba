@@ -180,4 +180,25 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B151 | Razorpay linked-account onboarding | Not changed: it needs the stakeholder, product and bank-detail steps and Razorpay must enable Direct Transfers. | Build before any payout; needs the gateway account. |
 | B152 | Births before 1906 in Bombay or Calcutta | Madras Time or local mean time offered; the city's own civil time is not. | Likely worth adding (one source); astrologer to say which should be the default. |
 
-Answers found by web research: `docs/RESEARCH_ANSWERS.md`.
+## Vastu module (sources; details in `docs/RESEARCH.md`)
+
+| No. | Point | Default used | Who / what is needed |
+|---|---|---|---|
+| V1 | Vastu: readings of the Sanskrit | Mayamata and Samarangana rules are our own reading of the printed Sanskrit, marked `verified: true` because the verse was seen. | Sanskrit scholar or Vastu expert to check before the paid report. |
+| V2 | Ayadi: remainder 0 | Counts as the last value of the cycle. Manasara calls no remainder in aya or in vyaya auspicious; Samarangana 26.51 rejects a house without vyaya. With this default, vyaya 0 becomes 10, the largest expense. | Vastu expert to decide, mainly for vyaya. |
+| V3 | Ayadi: which base, and no names for aya and vyaya | Manasara's formulas (length, breadth, perimeter). Mayamata uses length + breadth, Samarangana the area. The 12 aya and 10 vyaya values are plain numbers. | Expert to confirm; a printed Manasara or Acharya's dictionary may give names. |
+| V4 | Ayadi: unit | Hasta of 24 angula = 45.72 cm (18 inches), adjustable. The texts give no fixed length; Mayamata names 26 angula for buildings. | Owner or expert to choose the default. |
+| V5 | Doors W3 and S6 | Neutral, because editions or texts disagree. E2 is also neutral. | Vastu expert. |
+| V6 | Marma points on the 64 grid | Only the crossing of the two diagonals is used; marma checks run on the 81 grid. Which deity has which half of the inner corner squares is not stated. | Expert, if the 64 grid is to be used for checks. |
+| V7 | Foundation stone: SE or NE | Two Sanskrit texts say south-east, the 1884 English north-east. Shown as neutral. | Family priest or expert. |
+| V8 | Muhurta: door fixing and entry after renovation | Door fixing uses the bhoomi puja list. Renovation entry uses the griha pravesh rules, and also allows Shravana and Kartika. No direct source found. | Astrologer to give the lists; Muhurta Chintamani verses needed. |
+| V9 | Muhurta: bhoomi puja stars | A published 15-star list, `verified: false`; Pushya is not in it. Months: the five of Samarangana 26. The 9th tithi is left out although that text allows it. Weekdays as for griha pravesh. | Astrologer. |
+| V10 | Kitchen in the north-east | Neutral: Mayamata 27.100 accepts it, Brihat Samhita prefers the south-east. | Vastu expert. |
+| V11 | Rooms without a source | No rule for staircase, overhead tank, living room, study, guest room, parking or balcony; the app says it has no classical rule for them. | Owner to say if `modern` rules are wanted (flag `vastu_modern`). |
+| V12 | Caste, gender and class statements in the sources | Left out: directions, colours and smells by caste, and statements about women. The lamp test is described without a result for the same reason. | Owner to confirm. |
+| V13 | Corner squares on the 81 grid | A side has nine squares but eight named places; each corner square belongs to the side it starts (E1, S1, W1, N1). | - |
+| V14 | Reference rules | 37 rules have `when: null` (muhurta, Ayadi, building order, surroundings): shown in guides, never evaluated on a plan. | Engine agent. |
+| V15 | Vastu map tiles | Off. Commercial satellite tiles need an agreement and a key. | Owner, if wanted. |
+| V16 | Vastu and the law | Maharashtra Act 2013 s.12(7) exempts advice on vastushastra; fear, miracles and health claims stay forbidden. | Lawyer to confirm. |
+
+Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH.md`.

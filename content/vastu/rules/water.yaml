@@ -1,0 +1,92 @@
+# Vastu rules: water. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: bs53.water.n
+  category: water
+  inputs: [water, north]
+  when: {fact: water_zone, in: [N]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.water_n
+  basis: {text: brihat_samhita, chapter: 53, verse: '119', page: 42, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.water.ne
+  category: water
+  inputs: [water, north]
+  when: {fact: water_zone, in: [NE]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.water_ne
+  basis: {text: brihat_samhita, chapter: 53, verse: '119', page: 42, quote: null, verified: true, variants: [{text: mayamata,
+        ref: '26.207-209, p.212; 27.114-119, pp.224-225', says: well in the north-east, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.water.e
+  category: water
+  inputs: [water, north]
+  when: {fact: water_zone, in: [E]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.water_e
+  basis: {text: brihat_samhita, chapter: 53, verse: '119', page: 42, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.water_side
+
+- id: bs53.water.se
+  category: water
+  inputs: [water, north]
+  when: {fact: water_zone, in: [SE]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.water_se
+  basis: {text: brihat_samhita, chapter: 53, verse: '119', page: 42, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.water_side
+
+- id: bs53.water.s
+  category: water
+  inputs: [water, north]
+  when: {fact: water_zone, in: [S]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.water_s
+  basis: {text: brihat_samhita, chapter: 53, verse: '119', page: 42, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.water_side
+
+- id: bs53.water.sw
+  category: water
+  inputs: [water, north]
+  when: {fact: water_zone, in: [SW]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.water_sw
+  basis: {text: brihat_samhita, chapter: 53, verse: '119', page: 42, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.water_side
+
+- id: bs53.water.w
+  category: water
+  inputs: [water, north]
+  when: {fact: water_zone, in: [W]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.water_w
+  basis: {text: brihat_samhita, chapter: 53, verse: '119', page: 42, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.water_side
+
+- id: bs53.water.nw
+  category: water
+  inputs: [water, north]
+  when: {fact: water_zone, in: [NW]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.water_nw
+  basis: {text: brihat_samhita, chapter: 53, verse: '119', page: 42, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.water_side

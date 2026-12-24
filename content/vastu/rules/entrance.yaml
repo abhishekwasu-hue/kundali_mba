@@ -1,0 +1,657 @@
+# Vastu rules: entrance. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: bs53.entrance.e1
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [E1]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_e1
+  basis: {text: brihat_samhita, chapter: 53, verse: '72', page: 35, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_east
+
+- id: bs53.entrance.e2
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [E2]}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.entrance_e2
+  basis: {text: brihat_samhita, chapter: 53, verse: '72', page: 35, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_east
+
+- id: bs53.entrance.e3
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [E3]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.entrance_e3
+  basis: {text: brihat_samhita, chapter: 53, verse: '72', page: 35, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.entrance.e4
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [E4]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.entrance_e4
+  basis: {text: brihat_samhita, chapter: 53, verse: '72', page: 35, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}, {text: mayamata, ref: '27.126,
+          p.225', says: names this door place as auspicious, verified: true}, {text: samarangana_sutradhara, ref: '39.59-61,
+          p.219', says: among the best door places, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.entrance.e5
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [E5]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_e5
+  basis: {text: brihat_samhita, chapter: 53, verse: '72', page: 35, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_east
+
+- id: bs53.entrance.e6
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [E6]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_e6
+  basis: {text: brihat_samhita, chapter: 53, verse: '72', page: 35, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_east
+
+- id: bs53.entrance.e7
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [E7]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_e7
+  basis: {text: brihat_samhita, chapter: 53, verse: '72', page: 35, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_east
+
+- id: bs53.entrance.e8
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [E8]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_e8
+  basis: {text: brihat_samhita, chapter: 53, verse: '72', page: 35, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_east
+
+- id: bs53.entrance.s1
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [S1]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_s1
+  basis: {text: brihat_samhita, chapter: 53, verse: '73', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_south
+
+- id: bs53.entrance.s2
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [S2]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_s2
+  basis: {text: brihat_samhita, chapter: 53, verse: '73', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_south
+
+- id: bs53.entrance.s3
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [S3]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_s3
+  basis: {text: brihat_samhita, chapter: 53, verse: '73', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_south
+
+- id: bs53.entrance.s4
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [S4]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.entrance_s4
+  basis: {text: brihat_samhita, chapter: 53, verse: '73', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}, {text: mayamata, ref: '27.126,
+          p.225', says: names this door place as auspicious, verified: true}, {text: samarangana_sutradhara, ref: '39.59-61,
+          p.219', says: among the best door places, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.entrance.s5
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [S5]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_s5
+  basis: {text: brihat_samhita, chapter: 53, verse: '73', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_south
+
+- id: bs53.entrance.s6
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [S6]}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.entrance_s6
+  basis: {text: brihat_samhita, chapter: 53, verse: '73', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.59-61, p.219', says: Gandharva is named among the best south doors, verified: true}, {text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_south
+
+- id: bs53.entrance.s7
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [S7]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_s7
+  basis: {text: brihat_samhita, chapter: 53, verse: '73', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_south
+
+- id: bs53.entrance.s8
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [S8]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_s8
+  basis: {text: brihat_samhita, chapter: 53, verse: '73', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_south
+
+- id: bs53.entrance.w1
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [W1]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_w1
+  basis: {text: brihat_samhita, chapter: 53, verse: '74', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_west
+
+- id: bs53.entrance.w2
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [W2]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_w2
+  basis: {text: brihat_samhita, chapter: 53, verse: '74', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_west
+
+- id: bs53.entrance.w3
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [W3]}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.entrance_w3
+  basis: {text: brihat_samhita, chapter: 53, verse: '74', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}, {text: brihat_samhita, ref: Kern's
+          edition (GRETIL note to 52.72), says: reads gain of wealth and children instead of the opposite, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_west
+
+- id: bs53.entrance.w4
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [W4]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.entrance_w4
+  basis: {text: brihat_samhita, chapter: 53, verse: '74', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}, {text: mayamata, ref: '27.126,
+          p.225', says: names this door place as auspicious, verified: true}, {text: samarangana_sutradhara, ref: '39.59-61,
+          p.219', says: among the best door places, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.entrance.w5
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [W5]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.entrance_w5
+  basis: {text: brihat_samhita, chapter: 53, verse: '74', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.entrance.w6
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [W6]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_w6
+  basis: {text: brihat_samhita, chapter: 53, verse: '74', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_west
+
+- id: bs53.entrance.w7
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [W7]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_w7
+  basis: {text: brihat_samhita, chapter: 53, verse: '74', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_west
+
+- id: bs53.entrance.w8
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [W8]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_w8
+  basis: {text: brihat_samhita, chapter: 53, verse: '74', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_west
+
+- id: bs53.entrance.n1
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [N1]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_n1
+  basis: {text: brihat_samhita, chapter: 53, verse: '75', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}, {text: brihat_samhita, ref: Sanskrit
+          52.73, says: wording differs from the 1884 English; neither is favourable, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_north
+
+- id: bs53.entrance.n2
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [N2]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_n2
+  basis: {text: brihat_samhita, chapter: 53, verse: '75', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_north
+
+- id: bs53.entrance.n3
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [N3]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.entrance_n3
+  basis: {text: brihat_samhita, chapter: 53, verse: '75', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.entrance.n4
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [N4]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.entrance_n4
+  basis: {text: brihat_samhita, chapter: 53, verse: '75', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}, {text: mayamata, ref: '27.126,
+          p.225', says: names this door place as auspicious, verified: true}, {text: samarangana_sutradhara, ref: '39.59-61,
+          p.219', says: among the best door places, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.entrance.n5
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [N5]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.entrance_n5
+  basis: {text: brihat_samhita, chapter: 53, verse: '75', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.entrance.n6
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [N6]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_n6
+  basis: {text: brihat_samhita, chapter: 53, verse: '75', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_north
+
+- id: bs53.entrance.n7
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [N7]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_n7
+  basis: {text: brihat_samhita, chapter: 53, verse: '75', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_north
+
+- id: bs53.entrance.n8
+  category: entrance
+  inputs: [entrance, north]
+  when: {fact: entrance_pada, in: [N8]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.entrance_n8
+  basis: {text: brihat_samhita, chapter: 53, verse: '75', page: 36, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.62-66, pp.219-220', says: the same list of 32 results, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.entrance_north
+
+- id: bs53.obstruction.road
+  category: entrance
+  inputs: [obstructions]
+  when: {fact: entrance_obstruction, in: [road]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.obstruction_road
+  basis: {text: brihat_samhita, chapter: 53, verse: 76-77, page: 36, quote: beyond a distance of double the height of the
+      house, verified: true, variants: [{text: samarangana_sutradhara, ref: '39.39-40, p.218; 48.81-86, pp.251-252', says: similar
+          list of objects facing a door, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.obstruction
+
+- id: bs53.obstruction.tree
+  category: entrance
+  inputs: [obstructions]
+  when: {fact: entrance_obstruction, in: [tree]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.obstruction_tree
+  basis: {text: brihat_samhita, chapter: 53, verse: 76-77, page: 36, quote: beyond a distance of double the height of the
+      house, verified: true, variants: [{text: samarangana_sutradhara, ref: '39.39-40, p.218; 48.81-86, pp.251-252', says: similar
+          list of objects facing a door, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.obstruction
+
+- id: bs53.obstruction.corner
+  category: entrance
+  inputs: [obstructions]
+  when: {fact: entrance_obstruction, in: [corner]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.obstruction_corner
+  basis: {text: brihat_samhita, chapter: 53, verse: '76', page: 36, quote: beyond a distance of double the height of the
+      house, verified: true, variants: [{text: samarangana_sutradhara, ref: '39.39-40, p.218; 48.81-86, pp.251-252', says: similar
+          list of objects facing a door, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.obstruction
+
+- id: bs53.obstruction.well
+  category: entrance
+  inputs: [obstructions]
+  when: {fact: entrance_obstruction, in: [well]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.obstruction_well
+  basis: {text: brihat_samhita, chapter: 53, verse: '76, 78', page: 36, quote: beyond a distance of double the height of
+      the house, verified: true, variants: [{text: samarangana_sutradhara, ref: '39.39-40, p.218; 48.81-86, pp.251-252',
+        says: similar list of objects facing a door, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.obstruction
+
+- id: bs53.obstruction.pillar
+  category: entrance
+  inputs: [obstructions]
+  when: {fact: entrance_obstruction, in: [pillar]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.obstruction_pillar
+  basis: {text: brihat_samhita, chapter: 53, verse: '76, 78', page: 36, quote: beyond a distance of double the height of
+      the house, verified: true, variants: [{text: samarangana_sutradhara, ref: '39.39-40, p.218; 48.81-86, pp.251-252',
+        says: similar list of objects facing a door, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.obstruction
+
+- id: bs53.obstruction.temple
+  category: entrance
+  inputs: [obstructions]
+  when: {fact: entrance_obstruction, in: [temple]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.obstruction_temple
+  basis: {text: brihat_samhita, chapter: 53, verse: '78', page: 36, quote: beyond a distance of double the height of the
+      house, verified: true, variants: [{text: samarangana_sutradhara, ref: '39.39-40, p.218; 48.81-86, pp.251-252', says: similar
+          list of objects facing a door, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.obstruction
+
+- id: bs53.obstruction.water_drain
+  category: entrance
+  inputs: [obstructions]
+  when: {fact: entrance_obstruction, in: [water_drain]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.obstruction_water_drain
+  basis: {text: brihat_samhita, chapter: 53, verse: 76-77, page: 36, quote: beyond a distance of double the height of the
+      house, verified: true, variants: [{text: samarangana_sutradhara, ref: '39.39-40, p.218; 48.81-86, pp.251-252', says: similar
+          list of objects facing a door, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.mud_drain
+
+- id: bs53.obstruction.mud
+  category: entrance
+  inputs: [obstructions]
+  when: {fact: entrance_obstruction, in: [mud]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.obstruction_mud
+  basis: {text: brihat_samhita, chapter: 53, verse: '77', page: 36, quote: beyond a distance of double the height of the
+      house, verified: true, variants: [{text: samarangana_sutradhara, ref: '39.39-40, p.218; 48.81-86, pp.251-252', says: similar
+          list of objects facing a door, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.mud_drain
+
+- id: ss39.obstruction.crossroad
+  category: entrance
+  inputs: [obstructions]
+  when: {fact: entrance_obstruction, in: [crossroad]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.obstruction_crossroad
+  basis: {text: samarangana_sutradhara, chapter: 39, verse: 39.39-40, page: 218, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.obstruction
+
+- id: bs53.door.self_opening
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [self_opening]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_self_opening
+  basis: {text: brihat_samhita, chapter: 53, verse: '79', page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_repair
+
+- id: bs53.door.self_closing
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [self_closing]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_self_closing
+  basis: {text: brihat_samhita, chapter: 53, verse: '79', page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_repair
+
+- id: bs53.door.too_large
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [too_large]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_too_large
+  basis: {text: brihat_samhita, chapter: 53, verse: '79', page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_size
+
+- id: bs53.door.too_low
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [too_low]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_too_low
+  basis: {text: brihat_samhita, chapter: 53, verse: '79', page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_size
+
+- id: bs53.door.door_over_door
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [door_over_door]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_door_over_door
+  basis: {text: brihat_samhita, chapter: 53, verse: '80', page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_size
+
+- id: bs53.door.narrow
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [narrow]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_narrow
+  basis: {text: brihat_samhita, chapter: 53, verse: 80-81, page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_size
+
+- id: bs53.door.not_closing
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [not_closing]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_not_closing
+  basis: {text: brihat_samhita, chapter: 53, verse: '80', page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_repair
+
+- id: bs53.door.crooked
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [crooked]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_crooked
+  basis: {text: brihat_samhita, chapter: 53, verse: '80', page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_repair
+
+- id: bs53.door.bent_in
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [bent_in]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_bent_in
+  basis: {text: brihat_samhita, chapter: 53, verse: '81', page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_repair
+
+- id: bs53.door.bent_out
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [bent_out]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_bent_out
+  basis: {text: brihat_samhita, chapter: 53, verse: '81', page: 37, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '39.52-56, p.219; 48.73-74, p.251; 48.91-94, p.252', says: the same kind of door faults, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_repair
+
+- id: ss39.door.centre
+  category: entrance
+  inputs: [door_faults]
+  when: {fact: door_fault, in: [centre]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.door_centre
+  basis: {text: samarangana_sutradhara, chapter: 39, verse: 39.47-48, page: 218, quote: null, verified: true, variants: [
+      {text: samarangana_sutradhara, ref: '48.58, p.250', says: no door in the middle, verified: true}, {text: brihat_samhita,
+        ref: '53.78, p.36', says: the door should not face the squares of Brahma, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.door_centre
+
+- id: bs53.door.distinct
+  category: entrance
+  inputs: [entrance]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.door_distinct
+  basis: {text: brihat_samhita, chapter: 53, verse: '82', page: 37, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null

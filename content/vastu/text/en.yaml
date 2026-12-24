@@ -1,0 +1,353 @@
+# Vastu texts, English (proposed by the source agent; the content agent owns this file and writes mr.yaml and hi.yaml with the same keys).
+# vastu.rule.* = what the texts say; vastu.fix.* = action shown in place of any fear statement in a source (rules: fear_rewrite).
+vastu.ayadi.amsha: One of nine parts. Six are preferred.
+vastu.ayadi.amsha_1: Taskara, the first part. The text prefers another part.
+vastu.ayadi.amsha_2: Bhukti (enjoyment). A preferred part.
+vastu.ayadi.amsha_3: Shakti (strength). A preferred part.
+vastu.ayadi.amsha_4: Dhana (wealth). A preferred part.
+vastu.ayadi.amsha_5: Raja (royal). A preferred part.
+vastu.ayadi.amsha_6: Shanda, the sixth part. The text prefers another part.
+vastu.ayadi.amsha_7: Abhaya (freedom from fear). A preferred part.
+vastu.ayadi.amsha_8: Vipat, the eighth part. The text prefers another part.
+vastu.ayadi.amsha_9: Samriddhi (prosperity). A preferred part.
+vastu.ayadi.aya: Aya means gain. It is compared with the vyaya; a larger aya is preferred.
+vastu.ayadi.riksha: The star of the house, counted from Ashwini. It is read together with the birth star of the owner.
+vastu.ayadi.tithi: The lunar day of the house. All are accepted except the 8th, the 9th and the new moon.
+vastu.ayadi.vara: The weekday of the house, counted from Sunday. Monday, Wednesday, Thursday and Friday are preferred.
+vastu.ayadi.vyaya: Vyaya means expense. A vyaya smaller than the aya is preferred.
+vastu.ayadi.yoni: The yoni links the size with one of the eight directions.
+vastu.ayadi.yoni_1: Dhvaja (flag), linked with the east. A preferred result that suits every side.
+vastu.ayadi.yoni_2: Dhuma (smoke), linked with the south-east. Not among the preferred four.
+vastu.ayadi.yoni_3: Simha (lion), linked with the south. A preferred result.
+vastu.ayadi.yoni_4: Shvan (dog), linked with the south-west. Not among the preferred four.
+vastu.ayadi.yoni_5: Vrishabha (bull), linked with the west. A preferred result.
+vastu.ayadi.yoni_6: Khara (donkey), linked with the north-west. Not among the preferred four.
+vastu.ayadi.yoni_7: Gaja (elephant), linked with the north. A preferred result.
+vastu.ayadi.yoni_8: Dhvanksha (crow), linked with the north-east. Not among the preferred four.
+vastu.ayadi.zero: When nothing remains, this app counts the last value of the cycle. The texts do not settle this fully.
+vastu.fix.ayadi_change: Treat this as one traditional check. A small change in the length or breadth often gives a better
+  set; use "Find dimensions", and keep to what your architect and building rules allow.
+vastu.fix.centre_clean: Keep the middle of the house clean, open and easy to walk through. If plumbing sits there, look
+  after it well; ask an architect before moving anything.
+vastu.fix.corner_cut: Nothing needs to be broken. Keep this side tidy, lit and in use, and even out the outline only if
+  you are building or extending anyway, with an architect.
+vastu.fix.corner_extended: Use the extra part as a separate, light area such as a garden or parking, so that the main outline
+  stays square. Change walls only with an architect.
+vastu.fix.door_centre: For a new plan, ask the architect to move the door slightly to one side. In a finished house, a small
+  screen, plant or rug inside the door marks the entry and keeps the middle calm.
+vastu.fix.door_repair: Ask a carpenter to adjust the hinges, frame and latch, so that the door opens easily, stays where
+  you leave it and shuts well.
+vastu.fix.door_size: When the door is next replaced, choose a size in proportion to the wall and comfortable for everyone.
+  Ask an engineer before cutting a wall.
+vastu.fix.entrance_east: If you are still planning, look at the third or fourth of the eight parts of the east side, counted
+  from the north-east with your architect. In a finished house, keep the entrance clean, well lit and easy to open.
+vastu.fix.entrance_north: If you are still planning, look at the third, fourth or fifth of the eight parts of the north
+  side, counted from the north-west with your architect. In a finished house, keep the entrance clean, well lit and easy
+  to open.
+vastu.fix.entrance_south: If you are still planning, look at the fourth of the eight parts of the south side, counted from
+  the south-east with your architect. In a finished house, keep the entrance clean, well lit and easy to open.
+vastu.fix.entrance_west: If you are still planning, look at the fourth or fifth of the eight parts of the west side, counted
+  from the south-west with your architect. In a finished house, keep the entrance clean, well lit and easy to open.
+vastu.fix.ground_care: Have the ground checked and treated for termites and old pits, fill hollows properly, and let the
+  engineer decide the foundation.
+vastu.fix.marma: Keep this spot clean and lightly used. In a new plan, ask the architect whether the toilet, tank or pillar
+  can move a little to one side.
+vastu.fix.mud_drain: Repair the drain or leak, let the water run away from the door, and pave the approach so that it stays
+  dry.
+vastu.fix.obstruction: Keep the way to the door clear and well lit. A low hedge, a screen or a small turn in the path can
+  help. The text itself sets this aside when the object is farther away than twice the height of the house.
+vastu.fix.order: Follow the engineer for the building work and your family priest for the ceremony; both can be planned
+  on the same day.
+vastu.fix.shape: Plan the house itself as a clear square or rectangle and use the leftover strips as garden or parking.
+  An architect can show the options.
+vastu.fix.sleep: Move the bed a little so that no beam is right above it, and turn the head side to the east or south if
+  the room allows.
+vastu.fix.slope: Keep the plot well drained. When you level the ground, ask the engineer whether a slight fall to the north
+  or east is practical and allowed.
+vastu.fix.soil_engineer: Order a soil test from a civil engineer before you build. The report decides the foundation; this
+  old test is only a first look.
+vastu.fix.soil_smell: Find out why the ground smells (a drain, waste or standing water), clear the cause, then ask a civil
+  engineer to test the soil.
+vastu.fix.surroundings: Visit at different times of day. Check noise, traffic, drainage and access, and plan a boundary,
+  trees or a quieter side for the main rooms.
+vastu.fix.tree: Do not cut a healthy tree for this. Check that roots and branches are safe for the building, follow the
+  local tree rules, and plant other good trees in between, as the text itself suggests.
+vastu.fix.water_side: Keep the tank or well covered, clean and leak-free. For new work, look first at the north or north-east,
+  and follow the engineer and local rules.
+vastu.guide.disclaimer: Traditional guidance. Not engineering, medical, legal or financial advice, and no promise of any
+  result.
+vastu.guide.engineer: Before you build, have a civil engineer test the soil. Only that test can tell you which foundation
+  is safe.
+vastu.guide.flower.faded: The flowers faded
+vastu.guide.flower.fresh: The flowers stayed fresh
+vastu.guide.flower.how: Leave fresh flowers in the pit overnight. The texts also describe a lamp in a clay pot; only watch
+  it with someone present.
+vastu.guide.flower.meaning: Flowers that stay fresh were taken as a good sign.
+vastu.guide.flower.title: Flower and lamp
+vastu.guide.intro: These steps come from old building texts. They help you look at a plot carefully. They are tradition,
+  not a ground test.
+vastu.guide.papers: Also check the title papers, the permitted use of the land and the building rules with a lawyer and
+  the local office.
+vastu.guide.pit_refill.deficit: The earth does not fill the pit
+vastu.guide.pit_refill.equal: The earth just fills the pit
+vastu.guide.pit_refill.how: Dig a pit one hasta (about 45 cm) deep, long and wide, in the middle of the plot. Put the same
+  earth back in. Cover the pit afterwards.
+vastu.guide.pit_refill.meaning: Earth left over suggests dense soil; too little suggests loose soil.
+vastu.guide.pit_refill.surplus: Earth is left over
+vastu.guide.pit_refill.title: Pit test
+vastu.guide.pit_water.dry: The pit is dry
+vastu.guide.pit_water.full: The level has hardly fallen
+vastu.guide.pit_water.how: Fill the pit with water, walk a hundred steps away and come back. (Mayamata leaves the water
+  overnight.) Keep children away from the pit.
+vastu.guide.pit_water.meaning: Water that stays suggests soil that does not drain away quickly.
+vastu.guide.pit_water.partial: It has fallen a little
+vastu.guide.pit_water.title: Water test
+vastu.guide.prepare.how: Clear the ground, plough it and sow quick-growing seeds. Choose a good day to begin.
+vastu.guide.prepare.meaning: The texts start with living, cared-for ground and an auspicious hour.
+vastu.guide.prepare.title: Prepare and begin
+vastu.guide.shape.how: Measure the sides and corners. Is the plot a square or a rectangle?
+vastu.guide.shape.meaning: A regular shape makes planning easier, and the texts prefer it.
+vastu.guide.shape.title: Check the shape
+vastu.guide.slope.how: Pour a little water, or use a level, and note where it runs.
+vastu.guide.slope.meaning: A fall to the north or east is preferred. Good drainage matters on every plot.
+vastu.guide.slope.title: See which way the ground falls
+vastu.guide.soil_colour.black: Black
+vastu.guide.soil_colour.how: Look at fresh soil from the pit.
+vastu.guide.soil_colour.meaning: White, red, yellow and black soils are all accepted.
+vastu.guide.soil_colour.mixed: Mixed or other
+vastu.guide.soil_colour.red: Red
+vastu.guide.soil_colour.title: Colour of the soil
+vastu.guide.soil_colour.white: White
+vastu.guide.soil_colour.yellow: Yellow
+vastu.guide.soil_smell.how: Smell a handful of moist soil. Do not taste it.
+vastu.guide.soil_smell.meaning: A pleasant smell is praised. An unpleasant one is a reason to look for a drain or waste.
+vastu.guide.soil_smell.pleasant: Pleasant or none
+vastu.guide.soil_smell.title: Smell of the soil
+vastu.guide.soil_smell.unpleasant: Unpleasant
+vastu.guide.surroundings.how: Note busy crossings, a road that runs through the plot or straight at it, and shrines close
+  by.
+vastu.guide.surroundings.meaning: The texts prefer a quiet, open setting for a home.
+vastu.guide.surroundings.title: Look around the plot
+vastu.guide.title: 'Choosing a plot: a traditional checklist'
+vastu.guide.walk.how: Look for smooth, firm ground, healthy plants and a pleasant feel. Note holes, ant-hills, rubbish and
+  ditches.
+vastu.guide.walk.meaning: The texts praise ground where a tired traveller would like to rest.
+vastu.guide.walk.title: Walk over the ground
+vastu.rule.ayadi_aya_more: The aya (gain) is more than the vyaya (expense). The texts prefer this.
+vastu.rule.ayadi_count: 'Samarangana Sutradhara looks at six checks: three good ones make a good house, four or more a very
+  good one.'
+vastu.rule.ayadi_tara_avoid: Counted from your birth star, the house star falls in the 3rd, 5th or 7th place. The texts
+  prefer another size.
+vastu.rule.ayadi_tara_good: Counted from your birth star, the house star falls in the 4th, 6th or 9th place, the best places
+  in the text.
+vastu.rule.ayadi_tara_middle: 'Counted from your birth star, the house star falls in the 1st, 2nd or 8th place: a middle
+  result.'
+vastu.rule.ayadi_vyaya_more: The vyaya (expense) is equal to or more than the aya (gain). The texts prefer the gain to be
+  more.
+vastu.rule.ayadi_yoni_good: 'The yoni is dhvaja, simha, vrishabha or gaja: the four the texts prefer.'
+vastu.rule.ayadi_yoni_other: The yoni is not one of the four preferred ones.
+vastu.rule.door_bent_in: The door leaf or frame leans inwards. The text prefers a door of good size that is straight and
+  moves easily.
+vastu.rule.door_bent_out: The door leaf or frame leans outwards. The text prefers a door of good size that is straight and
+  moves easily.
+vastu.rule.door_centre: The main door is exactly in the middle of the wall. The text prefers a door a little to one side.
+vastu.rule.door_crooked: The main door or its frame is crooked. The text prefers a door of good size that is straight and
+  moves easily.
+vastu.rule.door_distinct: The main door should look different from the inner doors and be decorated with auspicious things
+  such as pots, fruit and leaves.
+vastu.rule.door_door_over_door: One door stands directly above another. The text prefers a door of good size that is straight
+  and moves easily.
+vastu.rule.door_narrow: The entrance is narrow or hard to pass through. The text prefers a door of good size that is straight
+  and moves easily.
+vastu.rule.door_not_closing: The main door does not close fully. The text prefers a door of good size that is straight and
+  moves easily.
+vastu.rule.door_self_closing: The main door shuts by itself. The text prefers a door of good size that is straight and moves
+  easily.
+vastu.rule.door_self_opening: The main door swings open by itself. The text prefers a door of good size that is straight
+  and moves easily.
+vastu.rule.door_too_large: The main door is larger than the proportions the text gives. The text prefers a door of good
+  size that is straight and moves easily.
+vastu.rule.door_too_low: The main door is low. The text prefers a door of good size that is straight and moves easily.
+vastu.rule.entrance_e1: The main door is in the first part of the east side (Agni), counted from the north-east. It is not
+  one of the preferred places in the text.
+vastu.rule.entrance_e2: The main door is in the second part of the east side (Parjanya), counted from the north-east. The
+  text gives it no special merit; it is a middle place.
+vastu.rule.entrance_e3: The main door is in the third part of the east side (Jayanta), counted from the north-east. This
+  is a preferred place; the text links it with wealth.
+vastu.rule.entrance_e4: The main door is in the fourth part of the east side (Indra), counted from the north-east. This
+  is a preferred place; the text links it with friendship with people in authority.
+vastu.rule.entrance_e5: The main door is in the fifth part of the east side (Surya), counted from the north-east. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_e6: The main door is in the sixth part of the east side (Satya), counted from the north-east. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_e7: The main door is in the seventh part of the east side (Bhrisha), counted from the north-east. It
+  is not one of the preferred places in the text.
+vastu.rule.entrance_e8: The main door is in the eighth part of the east side (Antariksha), counted from the north-east.
+  It is not one of the preferred places in the text.
+vastu.rule.entrance_n1: The main door is in the first part of the north side (Roga), counted from the north-west. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_n2: The main door is in the second part of the north side (Naga), counted from the north-west. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_n3: The main door is in the third part of the north side (Mukhya), counted from the north-west. This
+  is a preferred place; the text links it with wealth and family.
+vastu.rule.entrance_n4: The main door is in the fourth part of the north side (Bhallata), counted from the north-west. This
+  is a preferred place; the text links it with all good qualities.
+vastu.rule.entrance_n5: The main door is in the fifth part of the north side (Soma), counted from the north-west. This is
+  a preferred place; the text links it with family and wealth.
+vastu.rule.entrance_n6: The main door is in the sixth part of the north side (Bhujaga), counted from the north-west. It
+  is not one of the preferred places in the text.
+vastu.rule.entrance_n7: The main door is in the seventh part of the north side (Aditi), counted from the north-west. It
+  is not one of the preferred places in the text.
+vastu.rule.entrance_n8: The main door is in the eighth part of the north side (Diti), counted from the north-west. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_s1: The main door is in the first part of the south side (Anila), counted from the south-east. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_s2: The main door is in the second part of the south side (Pusha), counted from the south-east. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_s3: The main door is in the third part of the south side (Vitatha), counted from the south-east. It
+  is not one of the preferred places in the text.
+vastu.rule.entrance_s4: The main door is in the fourth part of the south side (Brihatkshata), counted from the south-east.
+  This is a preferred place; the text links it with plenty of food and a growing family.
+vastu.rule.entrance_s5: The main door is in the fifth part of the south side (Yama), counted from the south-east. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_s6: 'The main door is in the sixth part of the south side (Gandharva), counted from the south-east.
+  The texts differ: one lists it among the good doors, another does not. This app counts it as neutral.'
+vastu.rule.entrance_s7: The main door is in the seventh part of the south side (Bhringaraja), counted from the south-east.
+  It is not one of the preferred places in the text.
+vastu.rule.entrance_s8: The main door is in the eighth part of the south side (Mriga), counted from the south-east. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_w1: The main door is in the first part of the west side (Pitri), counted from the south-west. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_w2: The main door is in the second part of the west side (Dauvarika), counted from the south-west. It
+  is not one of the preferred places in the text.
+vastu.rule.entrance_w3: The main door is in the third part of the west side (Sugriva), counted from the south-west. The
+  manuscripts differ here, so this app counts it as neutral.
+vastu.rule.entrance_w4: The main door is in the fourth part of the west side (Pushpadanta), counted from the south-west.
+  This is a preferred place; the text links it with family, wealth and strength.
+vastu.rule.entrance_w5: The main door is in the fifth part of the west side (Varuna), counted from the south-west. This
+  is a preferred place; the text links it with prosperity.
+vastu.rule.entrance_w6: The main door is in the sixth part of the west side (Asura), counted from the south-west. It is
+  not one of the preferred places in the text.
+vastu.rule.entrance_w7: The main door is in the seventh part of the west side (Shosha), counted from the south-west. It
+  is not one of the preferred places in the text.
+vastu.rule.entrance_w8: The main door is in the eighth part of the west side (Papayakshma), counted from the south-west.
+  It is not one of the preferred places in the text.
+vastu.rule.mandala_centre_clean: A wet or waste area lies in the middle of the house (Brahmasthana). The text asks the owner
+  to take special care to keep the middle clean.
+vastu.rule.mandala_complete: The outline holds the whole figure of the Vastu Purusha. The text links a complete figure with
+  respect, comfort and well-being.
+vastu.rule.mandala_grid64: Another division has 64 squares, with Brahma on the four squares in the middle.
+vastu.rule.mandala_grid81: 'The house is divided into 81 squares. Forty-five deities have their places: 32 on the outside
+  and 13 inside, with Brahma on the nine squares in the middle.'
+vastu.rule.mandala_marma: A toilet or septic tank covers a marma, a sensitive crossing point of the mandala. The text asks
+  to keep pillars, pegs and waste away from these points.
+vastu.rule.mandala_types: Mayamata names 32 grids, from 1 square to 1,024. Among them are 9, 16, 25, 36, 49, 64 and 81;
+  the 64 and 81 grids serve every purpose.
+vastu.rule.muhurta_bhoomi_puja_stars: Published lists prefer Ashwini, Rohini, Mrigashira, Punarvasu, the three Uttaras,
+  Hasta, Chitra, Swati, Anuradha, Shravana, Dhanishta, Shatabhisha and Revati for bhoomi puja.
+vastu.rule.muhurta_entry: Enter the new house on a day with a good nakshatra, tithi, weekday, karana, lagna and muhurta,
+  after the house is complete.
+vastu.rule.muhurta_months: The bright half of Vaishakha, Shravana, Margashirsha, Pausha or Phalguna is preferred for starting
+  a house.
+vastu.rule.muhurta_owner_strength: The owner's tara bala and chandra bala should be good on the chosen day.
+vastu.rule.muhurta_renovation_months: For rebuilding an old or damaged house, a traditional verse also allows Shravana,
+  Kartika and Magha.
+vastu.rule.muhurta_start_hour: Begin the building work at an auspicious hour found by an astrologer.
+vastu.rule.muhurta_sun_facing: One text also looks at the Sun's sign for each side the house faces before starting.
+vastu.rule.muhurta_tithis: The 2nd, 5th, 7th, 11th and 13th tithis are preferred for starting, for laying stones and for
+  raising the door and pillars.
+vastu.rule.obstruction_corner: The corner of a street or building points at the main door. The text prefers an open approach.
+vastu.rule.obstruction_crossroad: A crossing of roads is right in front of the main door. The text prefers a quieter approach.
+vastu.rule.obstruction_mud: There is lasting mud or standing water in front of the main door. The text prefers an open approach.
+vastu.rule.obstruction_pillar: A pillar or pole stands right in front of the main door. The text prefers an open approach.
+vastu.rule.obstruction_road: A road runs straight towards the main door. The text prefers an open approach.
+vastu.rule.obstruction_temple: A shrine or temple is right in front of the main door. The text prefers an open approach.
+vastu.rule.obstruction_tree: A tree stands right in front of the main door. The text prefers an open approach.
+vastu.rule.obstruction_water_drain: A drain or water outlet is in front of the main door. The text prefers an open approach.
+vastu.rule.obstruction_well: A well is right in front of the main door. The text prefers an open approach.
+vastu.rule.order_beams: Keep upper-floor walls and doors in line with those below. Your engineer checks the load path.
+vastu.rule.order_complete_first: Move in when the house is complete, and do not leave a finished house empty for long.
+vastu.rule.order_door: Set up the main door posts with care and a small ceremony of flowers, cloth and incense.
+vastu.rule.order_first_stone: Lay the first foundation stone after worship, then the others clockwise. Two Sanskrit texts
+  say south-east first; one English translation says north-east. Ask your family priest.
+vastu.rule.order_pillars: Raise the pillars in the same clockwise order as the stones.
+vastu.rule.order_prepare: 'First prepare the ground: plough it, sow seeds and let cows stay there, then begin.'
+vastu.rule.room_bath_ne: Mayamata places the well and the bathing place in the north-east.
+vastu.rule.room_dining_s: Mayamata places the dining hall in the south.
+vastu.rule.room_kitchen_ne: The kitchen is in the north-east. Mayamata accepts this place, while Brihat Samhita prefers
+  the south-east.
+vastu.rule.room_kitchen_se: Brihat Samhita places the kitchen in the south-east.
+vastu.rule.room_master_s: Mayamata places the owner's living quarters in the south.
+vastu.rule.room_puja_ne: Brihat Samhita places the prayer room in the north-east.
+vastu.rule.room_sleep: For sleep, the text advises not lying directly under a beam and not turning the head to the north
+  or west.
+vastu.rule.room_store_nw: Brihat Samhita places the grain store in the north-west.
+vastu.rule.room_store_se: Mayamata places the grain store in the south-east.
+vastu.rule.room_toilet_sw: Mayamata places the latrine in the south-west.
+vastu.rule.room_treasury_n: Mayamata places the treasury in the north.
+vastu.rule.room_treasury_nw: Brihat Samhita places the treasury in the north-west.
+vastu.rule.room_utensils_sw: Brihat Samhita places the room for household utensils in the south-west.
+vastu.rule.shape_cut_ne: The north-east corner is missing from the outline. In the mandala this is the place of the head
+  of the Vastu Purusha, and the text prefers a complete figure.
+vastu.rule.shape_cut_nw: The north-west corner is missing from the outline. In the mandala this is the place of the left
+  arm of the Vastu Purusha, and the text prefers a complete figure.
+vastu.rule.shape_cut_se: The south-east corner is missing from the outline. In the mandala this is the place of the right
+  arm of the Vastu Purusha, and the text prefers a complete figure.
+vastu.rule.shape_cut_sw: The south-west corner is missing from the outline. In the mandala this is the place of the feet
+  of the Vastu Purusha, and the text prefers a complete figure.
+vastu.rule.shape_extended_ne: The north-east corner sticks out beyond the main outline. The text prefers even corners.
+vastu.rule.shape_extended_nw: The north-west corner sticks out beyond the main outline. The text prefers even corners.
+vastu.rule.shape_extended_se: The south-east corner sticks out beyond the main outline. The text prefers even corners.
+vastu.rule.shape_extended_sw: The south-west corner sticks out beyond the main outline. The text prefers even corners.
+vastu.rule.shape_irregular: The outline is irregular. The texts prefer a complete square or rectangle.
+vastu.rule.shape_regular: The outline is a square or rectangle, the shape the texts praise for a home.
+vastu.rule.site_anthills_pits: Ground with ant-hills, holes, hollows or ditches is listed as needing care.
+vastu.rule.site_crossroads: A busy crossing close by is listed as less suitable for a home.
+vastu.rule.site_free_of_debris: Choose ground free of loose stones, husk, bones and thorns.
+vastu.rule.site_good_ground: Smooth, firm ground without holes, with sweet, pleasant-smelling soil and healthy plants, is
+  praised as comfortable to live on.
+vastu.rule.site_liking: 'The text adds a simple test: ground suits you if you truly feel at ease there.'
+vastu.rule.site_road_through: A plot that a road runs through is not recommended.
+vastu.rule.site_temple_near: The text prefers some distance between a house and a temple or shrine.
+vastu.rule.slope_level: The ground is level. The text advises raising a house site equally on all sides.
+vastu.rule.slope_north_east: The ground falls towards the north or east, the slope the texts prefer.
+vastu.rule.slope_other: The ground falls towards the south or west side. The texts prefer it higher there and lower in the
+  north and east.
+vastu.rule.soil_colour_any: White, red, yellow and black soils are all named as suitable. The colour alone does not decide.
+vastu.rule.soil_flower_fresh: The flowers left in the pit kept their freshness. The old test counts this as a good sign.
+vastu.rule.soil_lamp: A lamp was lit in an unbaked clay pot inside the pit and the flame was watched. The text links the
+  direction of the flame to groups of people, so this app shows no result from it.
+vastu.rule.soil_pit_refill_deficit: The earth does not fill the pit. The old test counts this as loose soil that needs a
+  closer look.
+vastu.rule.soil_pit_refill_equal: The earth just fills the pit. The old test counts this as a middle result.
+vastu.rule.soil_pit_refill_surplus: The earth more than fills the pit it came from. The old test counts this as the best
+  result (firm, dense soil).
+vastu.rule.soil_pit_water_dry: The water has soaked away. The old test takes this as open, thirsty soil that needs a closer
+  look.
+vastu.rule.soil_pit_water_full: The water level in the pit has hardly fallen. The old test counts this as a good result.
+vastu.rule.soil_pit_water_partial: The water has fallen a little. This is a middle result.
+vastu.rule.soil_smell_pleasant: The soil smells fresh and pleasant, which the text praises.
+vastu.rule.soil_smell_unpleasant: The ground has an unpleasant smell. The text asks for care here.
+vastu.rule.tree_banyan_e: The banyan tree is on the east side, which the text prefers for it.
+vastu.rule.tree_banyan_w: The banyan tree is on the west side. The text prefers it on the east side.
+vastu.rule.tree_fruit: Fruit trees stand close to the house. The text prefers them farther away.
+vastu.rule.tree_milky: Trees with milky sap stand close to the house. The text prefers them farther away.
+vastu.rule.tree_peepal_e: The peepal tree is on the east side. The text prefers it on the west side.
+vastu.rule.tree_peepal_w: The peepal tree is on the west side, which the text prefers for it.
+vastu.rule.tree_plaksha_n: The plaksha (a wild fig) tree is on the north side, which the text prefers for it.
+vastu.rule.tree_plaksha_s: The plaksha (a wild fig) tree is on the south side. The text prefers it on the north side.
+vastu.rule.tree_remedy: 'The text gives its own gentle answer: plant good trees in between, such as punnaga, ashoka, arishta
+  (soap-nut), bakula, jackfruit, shami and sal.'
+vastu.rule.tree_thorny: Thorny trees stand close to the house. The text prefers them farther away.
+vastu.rule.tree_timber: For timber, the text leaves out trees with nesting birds, sacred trees, and broken, dried or burnt
+  trees.
+vastu.rule.tree_udumbara_n: The udumbara (cluster fig) tree is on the north side. The text prefers it on the south side.
+vastu.rule.tree_udumbara_s: The udumbara (cluster fig) tree is on the south side, which the text prefers for it.
+vastu.rule.water_e: The water source is in the east. The text prefers water in the north or north-east.
+vastu.rule.water_n: The water source is in the north. The text prefers this side for water.
+vastu.rule.water_ne: The water source is in the north-east. The text prefers this side for water.
+vastu.rule.water_nw: The water source is in the north-west. The text prefers water in the north or north-east.
+vastu.rule.water_s: The water source is in the south. The text prefers water in the north or north-east.
+vastu.rule.water_se: The water source is in the south-east. The text prefers water in the north or north-east.
+vastu.rule.water_sw: The water source is in the south-west. The text prefers water in the north or north-east.
+vastu.rule.water_w: The water source is in the west. The text prefers water in the north or north-east.

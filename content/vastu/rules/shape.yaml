@@ -1,0 +1,124 @@
+# Vastu rules: shape. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: mm3.shape.regular
+  category: shape
+  inputs: [outline]
+  when: {fact: shape, in: [square, rectangle]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.shape_regular
+  basis: {text: mayamata, chapter: 3, verse: '3.1', page: 5, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.shape.irregular
+  category: shape
+  inputs: [outline]
+  when: {fact: shape, in: [irregular]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_irregular
+  basis: {text: brihat_samhita, chapter: 53, verse: '115', page: 42, quote: null, verified: true, variants: [{text: mayamata,
+        ref: '3.12-19, p.5', says: round and other irregular shapes avoided, verified: true}, {text: samarangana_sutradhara,
+        ref: '48.14-15, p.246', says: cut or cornerless ground avoided, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.shape
+
+- id: bs53.shape.cut_ne
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: NE, state: cut}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_cut_ne
+  basis: {text: brihat_samhita, chapter: 53, verse: '67', page: 35, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_cut
+
+- id: ss48.shape.extended_ne
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: NE, state: extended}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_extended_ne
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.44-51, page: 249, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: 53.117 / Sanskrit 52.115, says: a side made larger (or higher) than the others is also
+          not preferred, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_extended
+
+- id: bs53.shape.cut_nw
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: NW, state: cut}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_cut_nw
+  basis: {text: brihat_samhita, chapter: 53, verse: '67', page: 35, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_cut
+
+- id: ss48.shape.extended_nw
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: NW, state: extended}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_extended_nw
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.44-51, page: 249, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: 53.117 / Sanskrit 52.115, says: a side made larger (or higher) than the others is also
+          not preferred, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_extended
+
+- id: bs53.shape.cut_se
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: SE, state: cut}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_cut_se
+  basis: {text: brihat_samhita, chapter: 53, verse: '67', page: 35, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_cut
+
+- id: ss48.shape.extended_se
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: SE, state: extended}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_extended_se
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.44-51, page: 249, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: 53.117 / Sanskrit 52.115, says: a side made larger (or higher) than the others is also
+          not preferred, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_extended
+
+- id: bs53.shape.cut_sw
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: SW, state: cut}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_cut_sw
+  basis: {text: brihat_samhita, chapter: 53, verse: '68', page: 35, quote: null, verified: true, variants: [{text: brihat_samhita,
+        ref: Sanskrit 52.66, says: reads "caraṇa" (feet); the 1884 English has "senses", verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_cut
+
+- id: ss48.shape.extended_sw
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: SW, state: extended}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_extended_sw
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.44-51, page: 249, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: 53.117 / Sanskrit 52.115, says: a side made larger (or higher) than the others is also
+          not preferred, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_extended

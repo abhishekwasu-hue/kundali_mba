@@ -1,0 +1,44 @@
+# Vastu rules: slope. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: mm3.slope.north_east
+  category: slope
+  inputs: [slope]
+  when: {fact: slope_down, in: [N, NE, E]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.slope_north_east
+  basis: {text: mayamata, chapter: 3, verse: '3.20', page: 6, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '8.65-66, p.33', says: 'slope to N, E or NE (or all round) is good', verified: true}, {text: brihat_samhita,
+        ref: '53.91, p.38 / Sanskrit 52.89', says: 'Sanskrit "udagādiplavam iṣṭam" calls a fall to N, E, S, W desirable
+          for four groups in turn; the 1884 English says the opposite', verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.slope.level
+  category: slope
+  inputs: [slope]
+  when: {fact: slope_down, in: [level]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.slope_level
+  basis: {text: brihat_samhita, chapter: 53, verse: '116', page: 42, quote: equally on all sides, verified: true, variants: [
+      {text: brihat_samhita, ref: Sanskrit 52.114, says: 'the verb can also mean enlarging the house, not raising the ground',
+        verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: ss48.slope.other
+  category: slope
+  inputs: [slope]
+  when: {fact: slope_down, in: [SE, S, SW, W, NW]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.slope_other
+  basis: {text: samarangana_sutradhara, chapter: 48, verse: 48.2-4, page: 245, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: '53.115-117, p.42', says: 'prefers N and E not higher than the rest, and allows them slightly
+          higher if unavoidable', verified: true}, {text: samarangana_sutradhara, ref: '20.1-7, p.109', says: another system
+          counts levels from the door, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.slope

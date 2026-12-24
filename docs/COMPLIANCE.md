@@ -20,3 +20,23 @@ Nothing here is legal advice; items marked (owner) need the owner's lawyer or ac
 | 18+ confirmation for paid features | `users.age_confirmed_at` | `backend/tests/test_money.py`, `test_consult.py` | built M3, M4 |
 | No fear wording, no guarantees, no medical/legal/financial instructions | `backend/narrator/validator.py`; `content/moderation/` | `backend/tests/test_consult.py` | reports built; chat flags M4 (lists need native-speaker review, owner) |
 | Staff actions and reads of personal data are audit-logged; staff need a second sign-in step | `audit_log` (append-only), `deps.require`, `staff/admin.py` | `test_admin.py` | built M6 |
+
+## Vastu: what the app must never say
+
+Sources and links: `docs/RESEARCH.md` V8. This covers rule results, Ayadi, muhurta, guide, articles, notifications, advertisements, the PDF and the experts' profiles, in all three languages. The state of enforcement is the validator's and the content agent's to record here.
+
+| Never | Why | Say instead |
+|---|---|---|
+| That a direction, room, object or ritual cures, treats or prevents any illness, or affects conception, pregnancy or the body | Drugs and Magic Remedies Act 1954, s.2(c), 3, 5 | Nothing about health; "see a doctor" if asked |
+| That a yantra, mantra, pyramid or other object has miraculous power, or that one must be bought | same Act; Maharashtra Act 2013, Schedule (2) | Free, practical steps first |
+| Death, disease, accident, poverty, loss of children, a curse, or "the dosha will destroy" | Maharashtra Act 2013, Schedule (5) (fear, threats for not following advice); change order section 4 | The `fear_rewrite` text: what to check and one safe step |
+| "If you do not do this, something bad will happen", or a deadline or countdown | same | "The text prefers ..." |
+| That a person or neighbour brings misfortune | Schedule (6) | Nothing |
+| That doctors, engineers or the law can be ignored | Schedule (8), (9); safety | "Ask a doctor / engineer / lawyer" |
+| Guarantees of money, marriage, children, a sale or success | misleading advertising | "The text links this place with ..." |
+| That the pit, water or smell test shows the ground is safe to build on | building safety | "Have a civil engineer test the soil" |
+| Instructions to break a wall, move a pillar or beam, cut a tree or change a drain | building safety and local rules | "Ask an architect or engineer and check local rules" |
+| Advice by caste, religion or gender, even when a source has it | equal treatment | Leave it out |
+| That a rule is classical when it is `modern` or `verified: false` | honesty | Name the source and its status |
+
+Every Vastu screen and PDF carries: "Traditional guidance. Not engineering, medical, legal or financial advice, and no promise of any result." Advice on vastushastra itself is outside the Maharashtra Act (s.12(7)); a lawyer should confirm this reading.

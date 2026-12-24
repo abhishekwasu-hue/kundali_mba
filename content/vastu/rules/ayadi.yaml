@@ -1,0 +1,100 @@
+# Vastu rules: ayadi. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: mm9.ayadi.aya_more
+  category: ayadi
+  inputs: [length, breadth]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.ayadi_aya_more
+  basis: {text: mayamata, chapter: 9, verse: '9.24', page: 27, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '26.35-37, pp.144-145', says: 'names three kinds: expense equal to, more than, or less than gain; less is best',
+        verified: true}, {text: manasara, ref: IX 75-77, says: same rule; also calls no remainder in either auspicious,
+        verified: false}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm9.ayadi.vyaya_more
+  category: ayadi
+  inputs: [length, breadth]
+  when: null
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.ayadi_vyaya_more
+  basis: {text: mayamata, chapter: 9, verse: '9.24', page: 27, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
+        ref: '26.49-51, p.146', says: a house should not have equal or larger expense, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.ayadi_change
+
+- id: mm9.ayadi.yoni_good
+  category: ayadi
+  inputs: [breadth]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.ayadi_yoni_good
+  basis: {text: mayamata, chapter: 9, verse: '9.22', page: 26, quote: null, verified: true, variants: [{text: mayamata,
+        ref: '26.203-204, p.212', says: same four, verified: true}, {text: samarangana_sutradhara, ref: '26.17-23, p.143',
+        says: 'same four, there called aya', verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm9.ayadi.yoni_other
+  category: ayadi
+  inputs: [breadth]
+  when: null
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.ayadi_yoni_other
+  basis: {text: mayamata, chapter: 9, verse: '9.22', page: 26, quote: null, verified: true, variants: [{text: mayamata,
+        ref: '26.203-204, p.212', says: the others are not preferred, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.ayadi_change
+
+- id: ss26.ayadi.tara_good
+  category: ayadi
+  inputs: [length, nakshatra]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.ayadi_tara_good
+  basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.40-43, page: 145, quote: null, verified: true, variants: [
+      {text: mayamata, ref: '9.19, p.26', says: the size must not go against the birth star, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: ss26.ayadi.tara_middle
+  category: ayadi
+  inputs: [length, nakshatra]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.ayadi_tara_middle
+  basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.40-43, page: 145, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: ss26.ayadi.tara_avoid
+  category: ayadi
+  inputs: [length, nakshatra]
+  when: null
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.ayadi_tara_avoid
+  basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.40-43, page: 145, quote: null, verified: true, variants: [
+      {text: samarangana_sutradhara, ref: '48.66, p.250', says: 'the 3rd, 5th and 7th are not preferred', verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.ayadi_change
+
+- id: ss26.ayadi.count
+  category: ayadi
+  inputs: [length, breadth]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.ayadi_count
+  basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.49-51, page: 146, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
