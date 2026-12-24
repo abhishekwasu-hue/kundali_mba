@@ -234,6 +234,7 @@ class _Composer:
 
     def transit_item(self, planet: str, reference: str, rank: int = 4) -> Item:
         now = next(x for x in self.report.transit.planets if x.id == planet)
+        reference = "moon" if self.chart.time_dependent else reference
         base = self.chart.moon_sign if reference == "moon" else self.sign_of(1)
         n = (now.sign - base) % 12 + 1
         bindus = now.bav_bindus
@@ -546,6 +547,10 @@ class RulesNarrator:
         # every section is composed, so that a single section reads the same as inside the whole report
         sections = [composer.section(sid) for sid in section_ids(person)]
         composer.once_only(sections)
+        if chart.time_dependent:  # every section that gives dasha dates says how far they can be trusted
+            for s in sections:
+                if s.id in ("plan_12m", "coming_years") or s.id.startswith("question_"):
+                    s.paragraphs[0].text = f'{composer.phrase("text", "unknown_dates")} {s.paragraphs[0].text}'
         return Analysis(sections=[s for s in sections if not only or s.id in only])
 
 

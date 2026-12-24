@@ -105,6 +105,7 @@ def preview(request: Request, body: PreviewRequest):
         "ambiguous": resolved.ambiguous,
         "options": [o.model_dump() for o in resolved.options],
         "time_unknown": chart.time_dependent,
+        "time_sensitive": chart.time_sensitive,
     }
 
 

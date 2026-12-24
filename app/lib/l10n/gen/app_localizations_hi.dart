@@ -153,6 +153,41 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get timeUnknownNote =>
+      'जन्म का समय पता नहीं है। इसलिए सभी भाव चंद्र राशि से गिने गए हैं और लग्न, नवांश व दशमांश कुंडली नहीं दी गई है। नक्षत्र चरण, दशा और उनकी तारीखें दोपहर 12 बजे मानकर निकाली गई हैं, इसलिए अनुमानित हैं।';
+
+  @override
+  String timeUnknownDiffers(String items) {
+    return 'जन्म के दिन समय के साथ ये बदलते हैं: $items।';
+  }
+
+  @override
+  String timeApproxDiffers(String items) {
+    return 'जन्म का समय अनुमानित है। 15 मिनट पहले या बाद मानने पर ये बदलते हैं: $items। कृपया समय एक बार जाँचें।';
+  }
+
+  @override
+  String get sens_lagna => 'लग्न राशि';
+
+  @override
+  String get sens_d9_lagna => 'नवांश लग्न';
+
+  @override
+  String get sens_d10_lagna => 'दशमांश लग्न';
+
+  @override
+  String get sens_moon_sign => 'चंद्र राशि';
+
+  @override
+  String get sens_nakshatra => 'नक्षत्र';
+
+  @override
+  String get sens_pada => 'नक्षत्र चरण';
+
+  @override
+  String get sens_dasha => 'दशा की तारीखें';
+
+  @override
   String get checkTime =>
       'लग्न दो राशियों की सीमा के पास है। थोड़े समय के अंतर से यह बदल जाता है। कृपया जन्म समय एक बार जाँचें।';
 

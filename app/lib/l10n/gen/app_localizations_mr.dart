@@ -153,6 +153,41 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String get timeUnknownNote =>
+      'जन्मवेळ माहीत नाही. म्हणून सर्व स्थाने चंद्रराशीवरून मोजली आहेत आणि लग्न, नवांश व दशमांश कुंडली दिलेली नाही. नक्षत्र चरण, दशा आणि त्यांच्या तारखा दुपारी १२ वाजता धरून काढल्या असल्याने अंदाजे आहेत.';
+
+  @override
+  String timeUnknownDiffers(String items) {
+    return 'जन्मदिवशी वेळेनुसार हे बदलते: $items.';
+  }
+
+  @override
+  String timeApproxDiffers(String items) {
+    return 'जन्मवेळ अंदाजे आहे. १५ मिनिटे आधी किंवा नंतर धरल्यास हे बदलते: $items. कृपया वेळ एकदा तपासा.';
+  }
+
+  @override
+  String get sens_lagna => 'लग्न राशी';
+
+  @override
+  String get sens_d9_lagna => 'नवांश लग्न';
+
+  @override
+  String get sens_d10_lagna => 'दशमांश लग्न';
+
+  @override
+  String get sens_moon_sign => 'चंद्रराशी';
+
+  @override
+  String get sens_nakshatra => 'नक्षत्र';
+
+  @override
+  String get sens_pada => 'नक्षत्र चरण';
+
+  @override
+  String get sens_dasha => 'दशांच्या तारखा';
+
+  @override
   String get checkTime => 'लग्न दोन राशींच्या सीमेजवळ आहे. थोड्या वेळेच्या फरकाने ते बदलते. कृपया जन्मवेळ एकदा तपासा.';
 
   @override
