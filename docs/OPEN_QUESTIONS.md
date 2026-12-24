@@ -211,9 +211,9 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | V19 | Buying the Vastu report | Not wired: with `vastu_report` on, the download answers "price not available" (`?demo=1` works outside production only). The flag stays off. | Owner: price, then the payment flow. |
 | V20 | Door S6 (Gandharva) band | Neutral. BS 53.73 and SS 39.64 name an ill result, SS 39.60 lists it among the best; the "oldest primary text decides" rule would make it needs attention. | Vastu expert to confirm neutral. |
 | V21 | First stone: stars and season | SS 35.1-3 is the verified list and Pushya is added; the other stars stay from the published list (`verified: false`). SS 35 wants the Sun's northern course, SS 26 allows Shravana and Margashirsha: the app keeps the SS 26 months. | Astrologer. |
-| V22 | Extended corners | Judged by BS 53.116-117 on enlarging a house: growth to the north or east neutral, south or west needs attention. A projecting corner is our mapping of "enlarging". | Sanskrit scholar or Vastu expert. |
+| V22 | Extended corners | BS 53.116-117 (Sanskrit 52.114-115, checked on GRETIL) is about enlarging a house: growth on one side is called a fault, east or north if it must be, and an unwelcome result is named for all four sides. So every extended corner needs attention. A projecting corner is our mapping of "enlarging". | Sanskrit scholar or Vastu expert. |
 | V23 | Doors near a diagonal | No pada within 5 degrees of NE, SE, SW or NW; the user is asked to measure again. A house that truly faces a corner direction therefore gets no entrance result. | Vastu expert: threshold, or a method for corner-facing houses. |
 | V24 | Ayadi: length and breadth | Length means the longer side; the app warns when it is shorter and computes as given. | Vastu expert. |
-| V20 | Consent for properties | The same storage consent as for saved kundlis; withdrawing it with erasure removes the properties too. | Lawyer, if a separate notice is wanted. |
+| V25 | Consent for properties | The same storage consent as for saved kundlis; withdrawing it with erasure removes the properties too. | Lawyer, if a separate notice is wanted. |
 
 Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH.md`.

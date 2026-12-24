@@ -1,11 +1,14 @@
 """The Vastu Purusha Mandala laid over a plan: the outline is turned so that north is up, and the grid fills its
 bounding rectangle."""
 
+import math
+
 from engine.vastu import geometry
 from engine.vastu.compass import zone_of
 
 OVERLAP = 0.1  # share of one square that a room must cover to count as being in it (provisional)
 SIDES = ("N", "E", "S", "W")
+ON_CORNER = 0.001  # share of the longer side: a door this close to a corner is on it
 DIAGONAL = 5.0  # a door wall facing within this many degrees of NE, SE, SW or NW gets no pada (provisional)
 
 
@@ -19,7 +22,7 @@ class Frame:
         points = geometry.clean(plan.get("outline") or [])
         self.outline = None
         self.origin = (0.0, 0.0)
-        if geometry.area(points) > geometry.EPS:
+        if geometry.area(points) > geometry.EPS and geometry.is_simple(points):
             self.origin = geometry.centroid(points)
             self.outline = [self.turn(p) for p in points]
             x0, y0, x1, y1 = geometry.bounding_rectangle(self.outline)
@@ -88,8 +91,11 @@ class Frame:
 
     def door_square(self, point) -> tuple[str, int, int] | None:
         """(side, row, col) of the outer square of a door: the side its wall faces and its place along that side.
-        None when the wall faces so near a diagonal that a small compass error would change the side."""
+        None when the wall faces so near a diagonal that a small compass error would change the side, or when the door
+        is on a corner and so on two walls."""
         door = self.turn(point)
+        if any(math.dist(door, corner) <= ON_CORNER * max(self.width, self.height) for corner in self.outline):
+            return None
         edges = list(zip(self.outline, self.outline[1:] + self.outline[:1], strict=True))
         a, b = min(edges, key=lambda e: geometry.segment_distance(door, *e)[0])
         foot = geometry.segment_distance(door, a, b)[1]

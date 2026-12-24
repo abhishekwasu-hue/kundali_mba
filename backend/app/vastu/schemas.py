@@ -5,6 +5,8 @@ from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field, field_validator
 
+from engine.vastu import geometry
+
 PropertyType = Literal["house", "flat", "plot", "shop", "office", "factory"]
 Direction = Literal["N", "NE", "E", "SE", "S", "SW", "W", "NW"]
 RoomType = Literal[
@@ -17,7 +19,7 @@ DoorFault = Literal[
     "self_opening", "self_closing", "too_large", "too_low", "door_over_door", "narrow", "not_closing", "crooked",
     "bent_in", "bent_out", "centre",
 ]  # fmt: skip
-Species = Annotated[str, Field(min_length=1, max_length=30, pattern=r"^[a-z_]+$")]
+Species = Literal["peepal", "banyan", "udumbara", "plaksha", "thorny", "milky", "fruit"]
 Coordinate = Annotated[float, Field(ge=-100_000, le=100_000, allow_inf_nan=False)]
 Point = tuple[Coordinate, Coordinate]
 Polygon = Annotated[list[Point], Field(min_length=3, max_length=60)]
@@ -82,6 +84,9 @@ class Plan(Strict):
     def a_shape_or_nothing(cls, value):
         if value and len(value) < 3:
             raise ValueError("an outline has at least three corners")
+        points = geometry.clean(value or [])
+        if len(points) > 3 and not geometry.is_simple(points):
+            raise ValueError("the sides of an outline must not cross")
         return value
 
 

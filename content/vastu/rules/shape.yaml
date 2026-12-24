@@ -41,14 +41,14 @@
   category: shape
   inputs: [outline, north]
   when: {fact: corner, zone: NE, state: extended}
-  result_band: neutral
+  result_band: needs_attention
   else_band: null
   text_id: vastu.rule.shape_extended_ne
   basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
-      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: brihat_samhita, ref: '53.116-117', says: {mr: 'एकच बाजू वाढवणे ग्रंथ दोष मानतो; नाइलाज असेल तर पूर्व किंवा उत्तर, असे म्हणतो. पण पुढच्या श्लोकात चारही बाजूंच्या वाढीला प्रतिकूल फल सांगतो', hi: 'एक ही तरफ़ बढ़ाने को ग्रंथ दोष मानता है; मजबूरी हो तो पूर्व या उत्तर कहता है। पर अगले श्लोक में चारों तरफ़ की बढ़त का प्रतिकूल फल बताता है', en: 'the text calls growth on one side a fault, and says east or north if it must be; the next verse still names an unwelcome result for each of the four sides'}, verified: true},
       {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
   source_type: classical
-  fear_rewrite: null
+  fear_rewrite: vastu.fix.corner_extended
 
 - id: bs53.shape.cut_nw
   category: shape
@@ -69,7 +69,7 @@
   else_band: null
   text_id: vastu.rule.shape_extended_nw
   basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
-      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: brihat_samhita, ref: '53.116-117', says: {mr: 'एकच बाजू वाढवणे ग्रंथ दोष मानतो; नाइलाज असेल तर पूर्व किंवा उत्तर, असे म्हणतो. पण पुढच्या श्लोकात चारही बाजूंच्या वाढीला प्रतिकूल फल सांगतो', hi: 'एक ही तरफ़ बढ़ाने को ग्रंथ दोष मानता है; मजबूरी हो तो पूर्व या उत्तर कहता है। पर अगले श्लोक में चारों तरफ़ की बढ़त का प्रतिकूल फल बताता है', en: 'the text calls growth on one side a fault, and says east or north if it must be; the next verse still names an unwelcome result for each of the four sides'}, verified: true},
       {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.corner_extended
@@ -77,15 +77,16 @@
 - id: bs53.shape.extended_nw_north
   category: shape
   inputs: [outline, north]
-  when: {fact: corner, zone: NW, state: extended, towards: [N]}
-  result_band: neutral
+  when: {all: [{fact: corner, zone: NW, state: extended, towards: [N]},
+                {not: {fact: corner, zone: NW, state: extended, towards: [W]}}]}
+  result_band: needs_attention
   else_band: null
   text_id: vastu.rule.shape_extended_nw_north
   basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
-      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: brihat_samhita, ref: '53.116-117', says: {mr: 'एकच बाजू वाढवणे ग्रंथ दोष मानतो; नाइलाज असेल तर पूर्व किंवा उत्तर, असे म्हणतो. पण पुढच्या श्लोकात चारही बाजूंच्या वाढीला प्रतिकूल फल सांगतो', hi: 'एक ही तरफ़ बढ़ाने को ग्रंथ दोष मानता है; मजबूरी हो तो पूर्व या उत्तर कहता है। पर अगले श्लोक में चारों तरफ़ की बढ़त का प्रतिकूल फल बताता है', en: 'the text calls growth on one side a fault, and says east or north if it must be; the next verse still names an unwelcome result for each of the four sides'}, verified: true},
       {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
   source_type: classical
-  fear_rewrite: null
+  fear_rewrite: vastu.fix.corner_extended
 
 - id: bs53.shape.cut_se
   category: shape
@@ -106,7 +107,7 @@
   else_band: null
   text_id: vastu.rule.shape_extended_se
   basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
-      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: brihat_samhita, ref: '53.116-117', says: {mr: 'एकच बाजू वाढवणे ग्रंथ दोष मानतो; नाइलाज असेल तर पूर्व किंवा उत्तर, असे म्हणतो. पण पुढच्या श्लोकात चारही बाजूंच्या वाढीला प्रतिकूल फल सांगतो', hi: 'एक ही तरफ़ बढ़ाने को ग्रंथ दोष मानता है; मजबूरी हो तो पूर्व या उत्तर कहता है। पर अगले श्लोक में चारों तरफ़ की बढ़त का प्रतिकूल फल बताता है', en: 'the text calls growth on one side a fault, and says east or north if it must be; the next verse still names an unwelcome result for each of the four sides'}, verified: true},
       {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.corner_extended
@@ -114,15 +115,16 @@
 - id: bs53.shape.extended_se_east
   category: shape
   inputs: [outline, north]
-  when: {fact: corner, zone: SE, state: extended, towards: [E]}
-  result_band: neutral
+  when: {all: [{fact: corner, zone: SE, state: extended, towards: [E]},
+                {not: {fact: corner, zone: SE, state: extended, towards: [S]}}]}
+  result_band: needs_attention
   else_band: null
   text_id: vastu.rule.shape_extended_se_east
   basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
-      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: brihat_samhita, ref: '53.116-117', says: {mr: 'एकच बाजू वाढवणे ग्रंथ दोष मानतो; नाइलाज असेल तर पूर्व किंवा उत्तर, असे म्हणतो. पण पुढच्या श्लोकात चारही बाजूंच्या वाढीला प्रतिकूल फल सांगतो', hi: 'एक ही तरफ़ बढ़ाने को ग्रंथ दोष मानता है; मजबूरी हो तो पूर्व या उत्तर कहता है। पर अगले श्लोक में चारों तरफ़ की बढ़त का प्रतिकूल फल बताता है', en: 'the text calls growth on one side a fault, and says east or north if it must be; the next verse still names an unwelcome result for each of the four sides'}, verified: true},
       {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
   source_type: classical
-  fear_rewrite: null
+  fear_rewrite: vastu.fix.corner_extended
 
 - id: bs53.shape.cut_sw
   category: shape
@@ -145,7 +147,7 @@
   else_band: null
   text_id: vastu.rule.shape_extended_sw
   basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
-      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: brihat_samhita, ref: '53.116-117', says: {mr: 'एकच बाजू वाढवणे ग्रंथ दोष मानतो; नाइलाज असेल तर पूर्व किंवा उत्तर, असे म्हणतो. पण पुढच्या श्लोकात चारही बाजूंच्या वाढीला प्रतिकूल फल सांगतो', hi: 'एक ही तरफ़ बढ़ाने को ग्रंथ दोष मानता है; मजबूरी हो तो पूर्व या उत्तर कहता है। पर अगले श्लोक में चारों तरफ़ की बढ़त का प्रतिकूल फल बताता है', en: 'the text calls growth on one side a fault, and says east or north if it must be; the next verse still names an unwelcome result for each of the four sides'}, verified: true},
       {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.corner_extended

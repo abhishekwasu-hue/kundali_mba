@@ -56,6 +56,49 @@ const siteTestOptions = {
 
 const feetInMetres = 0.3048;
 
+/// The most that one floor holds (backend/app/vastu/schemas.py).
+const maxRooms = 40, maxWater = 10, maxTrees = 40, maxCorners = 60;
+const maxHeight = 10000.0, maxDistance = 100000.0;
+
+double _turn(Offset a, Offset b, Offset c) => (b.dx - a.dx) * (c.dy - a.dy) - (b.dy - a.dy) * (c.dx - a.dx);
+
+bool _onSide(Offset p, Offset a, Offset b) =>
+    _turn(a, b, p).abs() <= 1e-6 * max((b - a).distance, 1) &&
+    p.dx >= min(a.dx, b.dx) - 1e-6 &&
+    p.dx <= max(a.dx, b.dx) + 1e-6 &&
+    p.dy >= min(a.dy, b.dy) - 1e-6 &&
+    p.dy <= max(a.dy, b.dy) + 1e-6;
+
+/// Whether two sides of a closed outline that do not follow each other cross or touch.
+bool sidesCross(List<Offset> corners) {
+  final points = <Offset>[];
+  for (final p in corners) {
+    if (points.isEmpty || points.last != p) points.add(p);
+  }
+  if (points.length > 1 && points.first == points.last) points.removeLast();
+  final n = points.length;
+  for (var i = 0; i < n; i++) {
+    final a = points[i], b = points[(i + 1) % n];
+    for (var j = i + 2; j < n - (i == 0 ? 1 : 0); j++) {
+      final c = points[j], d = points[(j + 1) % n];
+      if (_turn(a, b, c) * _turn(a, b, d) < 0 && _turn(c, d, a) * _turn(c, d, b) < 0) return true;
+      if (_onSide(c, a, b) || _onSide(d, a, b) || _onSide(a, c, d) || _onSide(b, c, d)) return true;
+    }
+  }
+  return false;
+}
+
+/// The same plan, whatever the server left out (empty values) or wrote differently (0 and 0.0).
+bool samePlan(Object? a, Object? b) {
+  bool empty(Object? v) => v == null || (v is Iterable && v.isEmpty) || (v is Map && v.isEmpty);
+  if (empty(a) || empty(b)) return empty(a) && empty(b);
+  if (a is Map && b is Map) return {...a.keys, ...b.keys}.every((k) => samePlan(a[k], b[k]));
+  if (a is List && b is List) {
+    return a.length == b.length && [for (var i = 0; i < a.length; i++) i].every((i) => samePlan(a[i], b[i]));
+  }
+  return a == b;
+}
+
 List<double> pt(Offset p) => [_round(p.dx), _round(p.dy)];
 double _round(double v) => (v * 100).roundToDouble() / 100;
 Offset off(Object? p) {
@@ -157,9 +200,13 @@ class PlanController extends ChangeNotifier {
     _notify();
   }
 
-  /// Makes the outline from the corners tapped so far; fewer than three are no outline and stay as they are.
+  /// Saves that were sent and not answered: the server may hold one of them.
+  final _unanswered = <String>[];
+
+  /// Makes the outline from the corners tapped so far; fewer than three are no outline, and sides that cross none
+  /// either: those corners stay as they are.
   bool closeDraft() {
-    if (draft.length < 3) return false;
+    if (draft.length < 3 || sidesCross(draft)) return false;
     final points = draft;
     draft = const [];
     edit((d) => d['outline'] = [for (final c in points) pt(c)]);
@@ -178,8 +225,15 @@ class PlanController extends ChangeNotifier {
     final from = data['units'] ?? 'ft';
     if (units == from) return;
     final factor = units == 'm' ? feetInMetres : 1 / feetInMetres;
+    draft = [for (final c in draft) c * factor];
     edit((d) {
-      List<double> scaled(Object? p) => pt(off(p) * factor);
+      // kept finer than what is drawn, so that changing back gives the same numbers
+      double fine(double v) => (v * 1e6).roundToDouble() / 1e6;
+      List<double> scaled(Object? p) {
+        final o = off(p) * factor;
+        return [fine(o.dx), fine(o.dy)];
+      }
+
       d['units'] = units;
       d['outline'] = [for (final p in d['outline'] as List) scaled(p)];
       for (final r in d['rooms'] as List) {
@@ -188,11 +242,18 @@ class PlanController extends ChangeNotifier {
       for (final m in [d['entrance'], ...d['water'] as List, ...d['trees'] as List]) {
         if (m is Map) m['point'] = scaled(m['point']);
       }
-      for (final key in ['entrance_obstruction_distance', 'building_height']) {
-        final v = d[key];
-        if (v is num) d[key] = _round(v * factor);
-      }
+      final height = d['building_height'], distance = d['entrance_obstruction_distance'];
+      if (height is num) d['building_height'] = min(maxHeight, max(1e-6, fine(height * factor)));
+      if (distance is num) d['entrance_obstruction_distance'] = min(maxDistance, fine(distance * factor));
     });
+  }
+
+  /// The half-drawn outline is not part of the history, but it is measured in the plan's unit.
+  void _scaleDraft(Object? from) {
+    final units = data['units'] ?? 'ft';
+    if (units == (from ?? 'ft')) return;
+    final factor = units == 'm' ? feetInMetres : 1 / feetInMetres;
+    draft = [for (final c in draft) c * factor];
   }
 
   void _notify() {
@@ -213,6 +274,7 @@ class PlanController extends ChangeNotifier {
       }
       data['site_tests'] = {...asJson(data['site_tests'])};
       version = reply?['version'] as int? ?? 0;
+      _unanswered.clear();
       _undo.clear();
       _redo.clear();
       _loaded = true;
@@ -259,7 +321,9 @@ class PlanController extends ChangeNotifier {
   void _step(List<String> from, List<String> to) {
     if (from.isEmpty) return;
     to.add(jsonEncode(data));
+    final units = data['units'];
     data = asJson(jsonDecode(from.removeLast()));
+    _scaleDraft(units);
     _changed();
   }
 
@@ -288,14 +352,12 @@ class PlanController extends ChangeNotifier {
     final sent = jsonEncode(data);
     try {
       version = await api.savePlan(propertyId, floor, version, asJson(jsonDecode(sent)));
-      // something may have changed while the request was on the way
-      state = jsonEncode(data) == sent ? SaveState.saved : SaveState.dirty;
-      error = null;
-      _failures = 0;
-      if (state == SaveState.dirty && !_disposed) _timer = Timer(delay, flush);
+      _saved(sent);
     } catch (e) {
       error = e;
       final status = e is ApiException ? e.status : 0;
+      if (status == 409 && await _wasOurs(sent)) return;
+      if (status == 0 || status >= 500 || status == 408) _unanswered.add(sent);
       state = status == 409 ? SaveState.conflict : SaveState.failed;
       // offline or a busy server: try again by itself, waiting longer each time (at most half a minute)
       if (!_disposed && (status == 0 || status == 429 || status >= 500)) {
@@ -304,6 +366,33 @@ class PlanController extends ChangeNotifier {
       }
     }
     _notify();
+  }
+
+  void _saved(String stored) {
+    // something may have changed while the request was on the way
+    state = jsonEncode(data) == stored ? SaveState.saved : SaveState.dirty;
+    error = null;
+    _failures = 0;
+    _unanswered.clear();
+    if (state == SaveState.dirty && !_disposed) _timer = Timer(delay, flush);
+  }
+
+  /// A conflict after a lost reply: when the server holds what was sent from here, nobody else changed the plan.
+  Future<bool> _wasOurs(String sent) async {
+    if (_unanswered.isEmpty) return false;
+    try {
+      final reply = await api.plan(propertyId, floor);
+      for (final mine in [sent, ..._unanswered.reversed]) {
+        if (!samePlan(reply?['plan'], jsonDecode(mine))) continue;
+        version = reply?['version'] as int? ?? version;
+        _saved(mine);
+        _notify();
+        return true;
+      }
+    } catch (_) {
+      // not known: treated as changed elsewhere, and nothing is overwritten
+    }
+    return false;
   }
 
   @override

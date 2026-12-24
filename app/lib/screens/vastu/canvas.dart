@@ -28,6 +28,7 @@ class PlanCanvas extends StatefulWidget {
     required this.onDraft,
     this.backdrop,
     this.backdropWidth = 40,
+    required this.onRefused,
   });
 
   final PlanController plan;
@@ -42,6 +43,9 @@ class PlanCanvas extends StatefulWidget {
   final ValueChanged<List<Offset>> onDraft;
   final Uint8List? backdrop;
   final double backdropWidth;
+
+  /// Says why something was not added or changed.
+  final ValueChanged<String> onRefused;
 
   @override
   State<PlanCanvas> createState() => PlanCanvasState();
@@ -124,8 +128,10 @@ class PlanCanvasState extends State<PlanCanvas> {
       case PlanTool.outline:
         final draft = widget.draft;
         if (draft.length >= 3 && (toScreen(draft.first) - at).distance < 24) {
-          plan.edit((d) => d['outline'] = [for (final c in draft) pt(c)]);
+          if (!plan.closeDraft()) return widget.onRefused(context.l.vastuOutlineCrosses);
           widget.onDraft(const []);
+        } else if (draft.length >= maxCorners) {
+          widget.onRefused(context.l.vastuMaxCorners);
         } else {
           widget.onDraft([...draft, p]);
         }
@@ -138,8 +144,10 @@ class PlanCanvasState extends State<PlanCanvas> {
         final point = outline.length < 3 ? p : nearestOnOutline(toPlan(at), outline);
         plan.edit((d) => d['entrance'] = {'point': pt(point)});
       case PlanTool.water:
+        if (plan.water.length >= maxWater) return widget.onRefused(context.l.vastuMaxWater);
         plan.edit((d) => (d['water'] as List).add({'point': pt(p)}));
       case PlanTool.tree:
+        if (plan.trees.length >= maxTrees) return widget.onRefused(context.l.vastuMaxTrees);
         plan.edit((d) => (d['trees'] as List).add({'species': widget.species, 'point': pt(p)}));
       case PlanTool.north:
         plan.begin();
@@ -149,6 +157,7 @@ class PlanCanvasState extends State<PlanCanvas> {
   }
 
   void _addRoom(Rect r) {
+    if (plan.rooms.length >= maxRooms) return widget.onRefused(context.l.vastuMaxRooms);
     plan.edit(
       (d) => (d['rooms'] as List).add({
         'type': widget.roomType,
@@ -248,6 +257,10 @@ class PlanCanvasState extends State<PlanCanvas> {
     if (d.pointerCount == 0 && _drag == 'draw' && rect != null && rect.width > 0 && rect.height > 0) {
       _addRoom(rect);
     }
+    if (_drag == 'vertex' && sidesCross(plan.outline)) {
+      plan.update((d) => d['outline'] = [for (final p in _was) pt(p)]);
+      widget.onRefused(context.l.vastuOutlineCrosses);
+    }
     plan.commit();
     _drag = null;
     if (_rect != null) setState(() => _rect = null);
@@ -316,6 +329,12 @@ class PlanCanvasState extends State<PlanCanvas> {
   );
 }
 
+/// Lays a label out as wide as [width], or as its longest word where that is wider: a word is never broken in two.
+void layoutLabel(TextPainter painter, double width) {
+  painter.layout();
+  painter.layout(maxWidth: max(max(width, 24), painter.minIntrinsicWidth.ceilToDouble()));
+}
+
 class _PlanPainter extends CustomPainter {
   _PlanPainter(this.view, this.host, {required this.draft, required this.picked, required this.rect})
     : scaler = MediaQuery.textScalerOf(host);
@@ -338,7 +357,8 @@ class _PlanPainter extends CustomPainter {
       textScaler: scaler,
       maxLines: 2,
       ellipsis: '…',
-    )..layout(maxWidth: max(width, 24));
+    );
+    layoutLabel(painter, width);
     painter.paint(canvas, centre - Offset(painter.width / 2, painter.height / 2));
   }
 

@@ -7,6 +7,8 @@ EPS = 1e-9
 TOLERANCE = 0.02  # share of a side below which a corner is neither cut nor extended
 RIGHT_ANGLE = 3.0  # degrees off a right angle that a drawn rectangle may be
 SQUARE = 0.02  # relative difference of sides that still counts as a square
+TRUE_CORNER = 0.1  # degrees: a corner drawn this close to 90 was meant square
+DRAWN = 0.5  # degrees: a wall this close to the drawing's grid was drawn along it
 
 
 def clean(points) -> list[Point]:
@@ -112,6 +114,27 @@ def overlap_area(subject: list[Point], x0: float, y0: float, x1: float, y1: floa
     return area(poly)
 
 
+def is_simple(points: list[Point]) -> bool:
+    """False when two sides that do not follow each other cross or touch."""
+    n = len(points)
+    size = max((abs(c) for p in points for c in p), default=1.0) or 1.0
+    near = 1e-7 * size
+
+    def turn(a: Point, b: Point, c: Point) -> float:
+        return (b[0] - a[0]) * (c[1] - a[1]) - (b[1] - a[1]) * (c[0] - a[0])
+
+    for i in range(n):
+        a, b = points[i], points[(i + 1) % n]
+        for j in range(i + 2, n - (i == 0)):
+            c, d = points[j], points[(j + 1) % n]
+            if turn(a, b, c) * turn(a, b, d) < 0 and turn(c, d, a) * turn(c, d, b) < 0:
+                return False
+            ends = ((c, a, b), (d, a, b), (a, c, d), (b, c, d))
+            if any(segment_distance(p, q, r)[0] <= near for p, q, r in ends):
+                return False
+    return True
+
+
 def _is_rectangle(points: list[Point]) -> bool:
     if len(points) != 4:
         return False
@@ -124,9 +147,27 @@ def _is_rectangle(points: list[Point]) -> bool:
     return True
 
 
-def wall_angle(points: list[Point]) -> float:
-    """Turn (-45 to 45 degrees) of the walls against the axes: the direction that most of the outline follows.
+def _off(a: float, b: float) -> float:
+    """Degrees between two wall directions, square walls counting as the same."""
+    return abs((a - b + 45) % 90 - 45)
 
+
+def _square_corner(sides: list, drawn: float) -> float | None:
+    """Direction of the walls of a true right-angle corner: one drawn along the drawing's grid first, then the one with
+    the longest walls. None when no corner is truly square."""
+    found = []
+    for (m, a), (n, b) in zip(sides, sides[1:] + sides[:1], strict=True):
+        if _off(a, b) <= TRUE_CORNER:
+            angle = (a + ((b - a + 45) % 90 - 45) * n / (m + n) + 45) % 90 - 45
+            found.append((max(_off(a, drawn), _off(b, drawn)) <= DRAWN, round(m + n, 6), -abs(angle), angle))
+    return max(found)[3] if found else None
+
+
+def wall_angle(points: list[Point], drawn: float = 0.0) -> float:
+    """Turn (-45 to 45 degrees) of the walls against the axes: that of a true right-angle corner, and failing that the
+    direction that most of the outline follows. `drawn` is the direction of the drawing's own grid.
+
+    Two sloping sides may be longer than the two straight ones, so length alone would call the straight walls slanted.
     Only the walls that agree with each other (within RIGHT_ANGLE, square to each other counting as agreeing) set it.
     An average over all sides would let one sloping side tilt the whole plan and make square corners look cut or
     extended.
@@ -137,6 +178,8 @@ def wall_angle(points: list[Point]) -> float:
         sides.append((math.dist(a, b), (angle + 45) % 90 - 45))
     if not sides:
         return 0.0
+    if (angle := _square_corner(sides, drawn)) is not None:
+        return angle
 
     def near(angle: float) -> list:
         return [(n, a) for n, a in sides if abs((a - angle + 45) % 90 - 45) <= RIGHT_ANGLE]
@@ -202,12 +245,14 @@ def _corners(points: list[Point]) -> tuple[list[str], list[str], dict[str, list[
     )
 
 
-def shape(outline) -> dict:
+def shape(outline, drawn: float = 0.0) -> dict:
     """{kind: square|rectangle|irregular, centroid, cut: [zones], extended: [zones], extended_towards: {zone: [sides]}};
-    the outline's up is north."""
+    the outline's up is north, and `drawn` is the direction of the grid it was drawn on."""
     points = clean(outline)
     if area(points) <= EPS:
         raise ValueError("the outline needs at least three points that enclose an area")
+    if not is_simple(points):
+        raise ValueError("the sides of the outline cross each other")
     centre = centroid(points)
     cut: list[str] = []
     extended: list[str] = []
@@ -217,7 +262,7 @@ def shape(outline) -> dict:
         kind = "square" if abs(a - b) <= SQUARE * max(a, b) else "rectangle"
     else:
         kind = "irregular"
-        angle = wall_angle(points)
+        angle = wall_angle(points, drawn)
         cut, extended, towards = _corners([rotate(p, -angle, centre) for p in points])
     return {
         "kind": kind,

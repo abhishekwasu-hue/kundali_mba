@@ -49,3 +49,22 @@ entities, muhurta flag, expert before acceptance and during account deletion, Na
 
 Left as they are: the city name "Pune" shows in Latin letters in the Marathi property list (no localised place name
 reaches the app); a check result does not say which of several same-type rooms it is about.
+
+## Second review
+
+Each has a regression test (`engine/tests/test_vastu.py`, `backend/tests/test_vastu.py`, `app/test/vastu_test.dart`).
+
+| Id | Defect (fix) | Severity |
+|---|---|---|
+| E1 | Two sloping sides outvoted the straight walls: false "extended" corners (a true right-angle corner now sets the wall direction) | major |
+| E2 | One corner, two opposite verdicts (one rule per corner) | major |
+| E3 | Extended corners towards north or east rated neutral, though BS names an ill result for all four sides (needs attention) | major |
+| E4 | Self-crossing outline judged; door on a corner given a pada (refused or not checked; unclear) | minor |
+| E5 | Unknown tree species accepted (refused) | minor |
+| E6 | Two open questions numbered V20 (consent is V25) | minor |
+| A1, A2 | A refused number, or too many points, rooms or trees, blocked every later save (stopped at the field or canvas; a 422 names the part) | major |
+| A3 | A failed save was off screen at 360 px and invisible from another floor (banner above the tabs) | major |
+| A4, A7 | Unit change left the half-drawn outline; feet and metres drifted | minor |
+| A5 | A lost reply looked like a change made elsewhere (server copy compared) | minor |
+| A6 | Browser Back then Cancel, address `#/vastu`: not changed. In Chromium a screen opened by its address gets it back; one opened from the list shows `#/vastu` before Back too, as every pushed screen of the app does | not reproduced |
+| A8, A9 | "Saved" with a half outline; names broken mid-word; keyboard over site details; rectangle default in metres; header after edit | minor |

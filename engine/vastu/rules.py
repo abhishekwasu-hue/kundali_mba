@@ -18,7 +18,7 @@ class Facts:
             self.index = [i for i, r in enumerate(plan.get("rooms") or []) if self.frame.polygon(r)]
         self.shape = None
         if self.frame.outline is not None:
-            self.shape = geometry.shape(self.frame.outline)
+            self.shape = geometry.shape(self.frame.outline, drawn=-self.frame.north)
         self.water = None  # None: nothing is known about water
         tanks = [p for t, p in self.rooms if t == "underground_tank"]
         if plan.get("water") is not None or tanks:

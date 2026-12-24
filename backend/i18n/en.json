@@ -1784,6 +1784,16 @@
  "vastuNoRuleRooms": "No rule is about these rooms: {rooms}",
  "vastuSilentHere": "{name}: nothing is said about this place.",
  "vastuLengthShorter": "Length means the longer side. Here the length is smaller than the breadth; please check that the two are not swapped.",
- "vastuEntranceUnclear": "The door wall faces almost exactly between two directions, so no place can be given for the door yet. Please measure the direction again.",
+ "vastuEntranceUnclear": "No place can be given for the door yet: its wall faces almost exactly between two directions, or the door is marked on a corner. Please check the door point and the direction again.",
+ "vastuHeightRange": "The height must be more than 0 and at most 10000.",
+ "vastuDistanceRange": "The distance must be 0 or more and at most 100000.",
+ "vastuMaxRooms": "A floor can hold at most 40 rooms. Remove one to add another.",
+ "vastuMaxWater": "A floor can hold at most 10 water points. Remove one to add another.",
+ "vastuMaxTrees": "A floor can hold at most 40 trees. Remove one to add another.",
+ "vastuMaxCorners": "An outline can have at most 60 corners. Finish the outline now.",
+ "vastuOutlineCrosses": "The sides of the outline cross each other. Draw it again without crossing lines.",
+ "vastuNotAccepted": "The server did not accept this part: {part}. Change it and the plan will be saved again.",
+ "vastuPartOther": "something in the plan",
+ "vastuFloorNotSaved": "{floor}: changes are not saved. {reason}",
  "vastuFact_entrance_unclear": "unclear door direction"
 }

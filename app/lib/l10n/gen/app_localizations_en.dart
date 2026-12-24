@@ -4501,7 +4501,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vastuEntranceUnclear =>
-      'The door wall faces almost exactly between two directions, so no place can be given for the door yet. Please measure the direction again.';
+      'No place can be given for the door yet: its wall faces almost exactly between two directions, or the door is marked on a corner. Please check the door point and the direction again.';
+
+  @override
+  String get vastuHeightRange => 'The height must be more than 0 and at most 10000.';
+
+  @override
+  String get vastuDistanceRange => 'The distance must be 0 or more and at most 100000.';
+
+  @override
+  String get vastuMaxRooms => 'A floor can hold at most 40 rooms. Remove one to add another.';
+
+  @override
+  String get vastuMaxWater => 'A floor can hold at most 10 water points. Remove one to add another.';
+
+  @override
+  String get vastuMaxTrees => 'A floor can hold at most 40 trees. Remove one to add another.';
+
+  @override
+  String get vastuMaxCorners => 'An outline can have at most 60 corners. Finish the outline now.';
+
+  @override
+  String get vastuOutlineCrosses => 'The sides of the outline cross each other. Draw it again without crossing lines.';
+
+  @override
+  String vastuNotAccepted(String part) {
+    return 'The server did not accept this part: $part. Change it and the plan will be saved again.';
+  }
+
+  @override
+  String get vastuPartOther => 'something in the plan';
+
+  @override
+  String vastuFloorNotSaved(String floor, String reason) {
+    return '$floor: changes are not saved. $reason';
+  }
 
   @override
   String get vastuFact_entrance_unclear => 'unclear door direction';

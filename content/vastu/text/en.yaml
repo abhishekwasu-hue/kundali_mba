@@ -225,8 +225,8 @@ vastu.rule.entrance_s7: The main door is in the seventh part of the south side (
   It is not one of the preferred places in the text.
 vastu.rule.entrance_s8: The main door is in the eighth part of the south side (Mriga), counted from the south-east. It is
   not one of the preferred places in the text.
-vastu.rule.entrance_unclear: The door wall faces almost exactly between two directions, so no place can be given for the
-  door yet. Please measure the direction again.
+vastu.rule.entrance_unclear: 'No place can be given for the door yet: its wall faces almost exactly between two
+  directions, or the door is marked on a corner. Please check the door point and the direction again.'
 vastu.rule.entrance_w1: The main door is in the first part of the west side (Pitri), counted from the south-west. It is
   not one of the preferred places in the text.
 vastu.rule.entrance_w2: The main door is in the second part of the west side (Dauvarika), counted from the south-west. It
@@ -319,16 +319,19 @@ vastu.rule.shape_cut_se: The south-east corner is missing from the outline. In t
   arm of the Vastu Purusha, and the text prefers a complete figure.
 vastu.rule.shape_cut_sw: The south-west corner is missing from the outline. In the mandala this is the place of the feet
   of the Vastu Purusha, and the text prefers a complete figure.
-vastu.rule.shape_extended_ne: The north-east corner sticks out beyond the main outline. The text prefers equal growth on
-  all sides; where only one side can grow, it allows the east or the north.
+vastu.rule.shape_extended_ne: The north-east corner sticks out beyond the main outline. The text prefers equal
+  growth on all sides. It does not favour growth on one side only; where that cannot be avoided, it names the east or
+  the north.
 vastu.rule.shape_extended_nw: The north-west corner sticks out beyond the main outline. The text prefers a house that is
   enlarged equally on all sides.
-vastu.rule.shape_extended_nw_north: The north-west corner sticks out towards the north. The text prefers equal growth on
-  all sides; where only one side can grow, it allows the east or the north.
+vastu.rule.shape_extended_nw_north: The north-west corner sticks out towards the north. The text prefers equal
+  growth on all sides. It does not favour growth on one side only; where that cannot be avoided, it names the east or
+  the north.
 vastu.rule.shape_extended_se: The south-east corner sticks out beyond the main outline. The text prefers a house that is
   enlarged equally on all sides.
-vastu.rule.shape_extended_se_east: The south-east corner sticks out towards the east. The text prefers equal growth on all
-  sides; where only one side can grow, it allows the east or the north.
+vastu.rule.shape_extended_se_east: The south-east corner sticks out towards the east. The text prefers equal growth
+  on all sides. It does not favour growth on one side only; where that cannot be avoided, it names the east or the
+  north.
 vastu.rule.shape_extended_sw: The south-west corner sticks out beyond the main outline. The text prefers a house that is
   enlarged equally on all sides.
 vastu.rule.shape_irregular: The outline is irregular. The texts prefer a complete square or rectangle.

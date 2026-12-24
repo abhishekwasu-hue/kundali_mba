@@ -817,3 +817,13 @@ def test_the_drawing_uses_short_names_that_do_not_overlap(lang):
         for i, a in enumerate(deity):
             for b in deity[i + 1 :]:
                 assert a[2] <= b[0] or a[0] >= b[2] or a[3] <= b[1] or a[1] >= b[3], (a, b)
+
+
+def test_a_crossing_outline_and_an_unknown_tree_are_refused(client, user):
+    pid = new_property(client, user)
+    for plan in (
+        HOUSE | {"outline": [[0, 0], [30, 40], [30, 0], [0, 40]]},
+        HOUSE | {"trees": [{"species": "mango_x", "point": [1, 1]}]},
+    ):
+        reply = client.put(f"{V}/properties/{pid}/plans/0", json={"version": 0, "plan": plan}, headers=user)
+        assert reply.status_code == 422, reply.text
