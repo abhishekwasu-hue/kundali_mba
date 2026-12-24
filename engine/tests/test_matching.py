@@ -60,9 +60,9 @@ def test_hand_checked_match():
     points = {k.id: k.points for k in result.kootas}
     assert points == {
         "varna": 1, "vashya": 2, "tara": 3, "yoni": 2,
-        "graha_maitri": 5, "gana": 6, "bhakoot": 7, "nadi": 8,
+        "graha_maitri": 5, "gana": 5, "bhakoot": 7, "nadi": 8,
     }  # fmt: skip
-    assert result.total == 34 and result.band == "very_good"
+    assert result.total == 33 and result.band == "very_good"
     assert sum(k.maximum for k in result.kootas) == 36
     assert not any(c.isdigit() for k in result.kootas for c in k.basis)
 
@@ -117,3 +117,9 @@ def test_pair_and_charts():
     assert 0 <= match_charts(a, b).total <= 36
     assert [r.reference for r in manglik(a).references] == ["lagna", "moon", "venus"]
     assert len(manglik(b).references) == 2
+
+
+def test_gana_points_by_groom_and_bride():
+    """The published sheet: a little less when the gentler gana is the bride's (research B40)."""
+    want = {("deva", "manushya"): 5, ("manushya", "deva"): 6, ("deva", "rakshasa"): 1, ("rakshasa", "deva"): 0}
+    assert {pair: GANA_POINTS[pair] for pair in want} == want

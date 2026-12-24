@@ -53,7 +53,7 @@ def test_adhik_month_of_2023():
     adhik = [f for f in cal.festivals if f.adhik]
     assert {f.month for f in adhik} == {"shravana"}
     assert min(f.date for f in adhik) >= date(2023, 7, 18) and max(f.date for f in adhik) <= date(2023, 8, 16)
-    assert on(cal, "raksha_bandhan") == [date(2023, 8, 31)]  # the nija month, after Bhadra
+    assert on(cal, "raksha_bandhan") == [date(2023, 8, 30)]  # the nija month, the evening after Bhadra
 
 
 def test_month_systems_differ_only_in_the_dark_half():
@@ -98,3 +98,10 @@ def test_astro4_midday_period_and_not_the_midday_point(year, name, day):
 def test_n3_vasant_panchami_takes_the_forenoon(year, expected):
     days = {f.id: f.date for f in festival_calendar(year, 18.5204, 73.8567).festivals}
     assert days["vasant_panchami"] == expected
+
+
+def test_raksha_bandhan_leaves_bhadra_and_keeps_the_published_dates():
+    """Pune. 2023: the Purnima ends within an hour of sunrise on 31 August, so the 30th, after Bhadra."""
+    want = {2022: (8, 11), 2023: (8, 30), 2024: (8, 19), 2025: (8, 9), 2026: (8, 28), 2027: (8, 17), 2028: (8, 5)}
+    for year, (month, day) in want.items():
+        assert on(festival_calendar(year, *PUNE), "raksha_bandhan") == [date(year, month, day)], year

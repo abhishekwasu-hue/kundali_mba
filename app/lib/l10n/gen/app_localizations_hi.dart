@@ -1262,6 +1262,13 @@ class AppLocalizationsHi extends AppLocalizations {
   String get checkMatch => 'गुण मिलाएँ';
 
   @override
+  String get matchingNoteHeading => 'ध्यान दें';
+
+  @override
+  String get matchingStarUncertain =>
+      'जन्म का समय पक्का न होने से जन्म नक्षत्र या चंद्र राशि बदल सकती है। इसलिए ये गुण अनुमानित हैं। जन्म का समय जाँचकर गुण मिलान दोबारा करें।';
+
+  @override
   String get savedMatches => 'सहेजे गए गुण मिलान';
 
   @override

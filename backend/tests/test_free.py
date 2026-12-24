@@ -15,6 +15,7 @@ from sqlalchemy import select
 
 from backend.app import alerts, config, db, free, free_profiles, heavy, privacy, security
 from backend.app.main import create_app
+from backend.i18n import t as translate
 from backend.tests import stub_narrator
 from backend.tools import gen_openapi
 
@@ -369,3 +370,15 @@ def test_n1_n7_without_a_birth_time_no_dasha_and_no_noon_lagna(client):
     preview = client.post(f"{API}/charts/preview", json={"birth": birth}).json()
     assert preview["time_unknown"] and preview["lagna_sign"] is None and preview["lagna_degree"] is None
     assert preview["near_border"] is False
+
+
+def test_matching_warns_when_the_birth_star_is_not_certain(client):
+    me = user(client)
+    sure = client.post(f"{API}/matching", json={"a": PERSON, "b": PERSON}, headers=me).json()
+    assert sure["star_uncertain"] == [False, False]
+    unknown = {**PERSON, "birth": {**BIRTH, "time": None, "time_accuracy": "unknown"}}
+    made = client.post(f"{API}/matching", json={"a": PERSON, "b": unknown}, headers=me).json()
+    assert made["star_uncertain"] == [False, True]
+    for lang in ("mr", "hi", "en"):
+        sections = client.get(f"{API}/matching/{made['id']}?lang={lang}", headers=me).json()["text"]["sections"]
+        assert sections[0]["items"] == [translate("matchingStarUncertain", lang)]

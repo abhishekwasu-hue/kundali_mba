@@ -526,9 +526,9 @@
 
 | वर \ वधू | देव | मनुष्य | राक्षस |
 |---|---|---|---|
-| देव | 6 | 6 | 0 |
-| मनुष्य | 5 | 6 | 0 |
-| राक्षस | 1 | 0 | 6 |
+| देव | 6 | 5 | 1 |
+| मनुष्य | 6 | 6 | 0 |
+| राक्षस | 0 | 0 | 6 |
 
 ### भकूट (7 गुण) व भकूट दोष
 
@@ -2486,7 +2486,7 @@ health_mind:
 | `engine/yogas/rules.yaml` | 0cb9622b17d1 |
 | `engine/yogas/evaluate.py` | 77b5f3551ebc |
 | `engine/manglik.py` | 7916338fe050 |
-| `engine/matching.py` | 150c35b843a6 |
+| `engine/matching.py` | 21b857143983 |
 | `engine/shadbala.py` | 64185c19d381 |
 | `engine/ashtakavarga.py` | 8c8a5f13d458 |
 | `engine/jaimini.py` | 62f0dadd71f7 |
@@ -2497,7 +2497,7 @@ health_mind:
 | `engine/daily.py` | 6dc4e4d14fcc |
 | `engine/lunar.py` | 1f94bbdd53aa |
 | `engine/muhurta.py` | 87e13b02e223 |
-| `engine/festivals.py` | dcb4582ab4d7 |
+| `engine/festivals.py` | b7c77190c415 |
 | `engine/varshaphal.py` | 5ea645e03622 |
 | `engine/timezones.py` | 62a0b451fd57 |
 | `engine/ephemeris/ayanamsa.py` | acc578212da0 |

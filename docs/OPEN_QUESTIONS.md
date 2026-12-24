@@ -63,13 +63,13 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B37 | Sunrise definition for panchang | Centre of the disc without refraction (existing engine); moonrise uses upper limb and refraction. | Published panchangs often use the upper limb; a few minutes differ, also Rahu kalam. |
 | B38 | Panchang end times | Geometric positions, as the rest of the engine. | Apparent positions move them by up to a minute. |
 | B39 | Moonrise/moonset day | Civil day, midnight to midnight. | Some panchangs use sunrise to sunrise. |
-| B40 | Vashya, Yoni, Gana tables | Most common published version; `verified: false`. | Needs a check against a printed source. |
+| B40 | Vashya, Yoni, Gana tables | Most common published version; `verified: false`. | Gana pairs corrected from web sources; an astrologer should still check (see RESEARCH_ANSWERS). |
 | B41 | Cancelled Nadi/Bhakoot dosha | Score stays 0, dosha marked cancelled; Bhakoot exception only same or mutually friendly sign lords. | Some software awards full points. |
 | B42 | Manglik | Houses 1,2,4,7,8,12 from lagna, Moon, Venus; cancellations as coded; both partners = balanced. | Some traditions omit house 2. |
-| B43 | Matching with unknown birth time | Noon Moon, no warning yet; the API must warn when the nakshatra changes that day. | Module B matching. |
+| B43 | Matching with unknown birth time | Noon Moon; matching warns when the birth star or Moon sign is not certain. | Module B matching. |
 | B44 | Manglik match when one side is cancelled | A cancelled dosha counts as none, so present + cancelled is one-sided. | Some practitioners treat it as balanced; owner's choice. |
 | B45 | Ekadashi on two sunrises | Second day; no dashami-viddha rule, no Smarta/Bhagwat split. | Module B. |
-| B46 | Raksha Bandhan, Janmashtami | Purnima at sunrise, Bhadra not computed; midnight tithi only, Rohini ignored, second (sunrise) day when midnight misses it on both days. | Module B. |
+| B46 | Raksha Bandhan, Janmashtami | Purnima at sunrise; the evening before if under three muhurtas remain (Bhadra itself is not computed). Janmashtami: midnight tithi, Rohini ignored; 2027 differs between publishers (24 or 25 August). | Module B. |
 | B47 | Lakshmi Puja | Amavasya at pradosh (mr 2025: 20 October). Some Maharashtra almanacs print 21 October; a convention choice, kept. | Module B. |
 | B48 | Dropped lunar month; regional festival lists | A kshaya month carries both names, so its observances are kept (flag `kshaya_month`); `mr`/`hi` lists need an astrologer. | Module B. |
 | B49 | Muhurta scope | Day windows only (no night marriage muhurta); no lagna shuddhi, disha shool, naming-day or solar-month limits; Chaturmas and kharmas block marriage and griha pravesh; lists and points need review. | Module B. |
@@ -110,7 +110,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B84 | Billing start and cancel | Billing starts when both sides are connected; an unjoined session costs nothing; a cancelled request is `expired` with reason `cancelled`. | Owner to confirm. |
 | B85 | Commission on gift credit | Charged on the full cost, so the platform bears the credit. | Owner to set. |
 | B86 | TDS/TCS, commission, windows, retention | Placeholders in `config/consult.yaml`; TDS/TCS 0. | Accountant and owner. |
-| B87 | Razorpay Route | Linked account, transfer and reversal shapes built from knowledge; only the fake gateway ran. | Confirm in test mode. |
+| B87 | Razorpay Route | Onboarding does not match Razorpay's Route steps; see B151. Payouts stay off. | Confirm in test mode. |
 | B88 | Several API processes | Needs `REDIS_URL` and the redis package (tested with a fake). | M9 deploy. |
 | B89 | Moderation word lists (mr, hi) | Written by an AI. | Native review. |
 | B90 | Unbilled time after silence | Up to 3 windows of 25 s per session (about 75 s); the third silence ends it. | Closing it fully needs delivery receipts in the billing rule. |
@@ -177,3 +177,7 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | B148 | Real-time route and country | The router is asked with country IN. An appointment booked before a route was blocked still starts. | Say if blocking should also cancel bookings. |
 | B149 | Birth time unknown: no dasha | No current dasha, dasha tables, dasha explorer or annual chart. A month is favourable when the Sun is 3, 6, 10, 11 or Jupiter 2, 5, 7, 9, 11 from the Moon (never inside a Saturn period); a question's periods are the months Jupiter is in or aspects the topic's houses from the Moon. | Astrologer to confirm the transit rules. |
 | B150 | Sign-in code limits | Per network address 5 an hour, per address and email/phone 3, per email/phone from all addresses 20 (`OTP_*`). A stranger on one network cannot lock the owner out, but one with 7 or more network addresses can still use up the 20; the same stranger can send the owner at most 20 codes an hour (SMS costs money, capped a day by `SMS_DAILY_CAP`). Many people behind one mobile-network address share the address limits. | Owner to confirm the numbers; a captcha would be the next step if abused. |
+| B151 | Razorpay linked-account onboarding | Not changed: it needs the stakeholder, product and bank-detail steps and Razorpay must enable Direct Transfers. | Build before any payout; needs the gateway account. |
+| B152 | Births before 1906 in Bombay or Calcutta | Madras Time or local mean time offered; the city's own civil time is not. | Likely worth adding (one source); astrologer to say which should be the default. |
+
+Answers found by web research: `docs/RESEARCH_ANSWERS.md`.

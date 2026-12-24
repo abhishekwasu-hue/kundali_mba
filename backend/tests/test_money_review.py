@@ -495,3 +495,41 @@ def test_a_blocked_route_refuses_sessions_and_appointments(pair, platform, row):
     assert request(client, user, astro_id, expect=409, platform=platform)["detail"] == "paymentPathBlocked"
     assert book(client, user, astro_id, expect=409, platform=platform)["detail"] == "paymentPathBlocked"
     assert balance(client, user) == 100000
+
+
+def test_a_reversal_reads_the_transfer_first():
+    """Razorpay does not deduplicate reversals: after a lost reply a repeat must find nothing left to do."""
+
+    def reversal(transfer):
+        sent = []
+
+        def call(k, s, method, path, body, idem):
+            sent.append((method, path, body))
+            return transfer
+
+        gateway.Razorpay("k", "s", "w", call).reverse_transfer("trf_1", "p1")
+        return [(path, body) for method, path, body in sent if method == "POST"]
+
+    path = "/transfers/trf_1/reversals"
+    assert reversal({"status": "processed", "amount": 700, "amount_reversed": 0}) == [(path, {})]
+    part = {"status": "partially_reversed", "amount": 700, "amount_reversed": 200}
+    assert reversal(part) == [(path, {"amount": 500})]
+    assert reversal({"status": "reversed", "amount": 700, "amount_reversed": 700}) == []
+    assert reversal({"status": "processed", "amount": 700, "amount_reversed": 700}) == []
+
+
+def test_a_reversed_transfer_is_not_left_waiting(pair, monkeypatch):
+    client, admin, first = due_payout(pair, monkeypatch)
+    transfer_is(monkeypatch, "pending")
+    payout_action(client, admin, first, "release")
+    monkeypatch.setattr(gateway.Razorpay, "transfer_status", lambda self, ref: "partially_reversed")
+    assert payout_action(client, admin, first, "release")["status"] == "processing"
+    assert payout_action(client, admin, first, "release")["status"] == "processing"
+    with db.session() as s:
+        code = m.ReconciliationAlert.code == "payoutPartlyReversed"
+        rows = s.scalars(select(m.ReconciliationAlert).where(code)).all()
+    assert len(rows) == 1
+    monkeypatch.setattr(gateway.Razorpay, "transfer_status", lambda self, ref: "reversed")
+    assert payout_action(client, admin, first, "release")["status"] == "failed"
+    assert account("astro_payable") == 2100 and account("gateway") == -50000
+    books_agree()

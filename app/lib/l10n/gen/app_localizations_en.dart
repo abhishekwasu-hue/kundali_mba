@@ -1264,6 +1264,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get checkMatch => 'Check the match';
 
   @override
+  String get matchingNoteHeading => 'Please note';
+
+  @override
+  String get matchingStarUncertain =>
+      'Without an exact birth time the birth star or Moon sign may differ, so this score is approximate. Check the birth time and match again.';
+
+  @override
   String get savedMatches => 'Saved matchings';
 
   @override

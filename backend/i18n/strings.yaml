@@ -404,6 +404,8 @@ personBride: ["दुसरी व्यक्ती (वधू)", "दूसर
 useProfile: ["साठवलेली प्रोफाइल", "सहेजी प्रोफ़ाइल", "Saved profile"]
 typeDetails: ["तपशील भरा", "विवरण भरें", "Enter details"]
 checkMatch: ["गुण जुळवा", "गुण मिलाएँ", "Check the match"]
+matchingNoteHeading: ["लक्षात घ्या", "ध्यान दें", "Please note"]
+matchingStarUncertain: ["जन्मवेळ नक्की नसल्याने जन्मनक्षत्र किंवा चंद्रराशी बदलू शकते. म्हणून हे गुण अंदाजे आहेत. जन्मवेळ तपासून पुन्हा गुणमिलन करा.", "जन्म का समय पक्का न होने से जन्म नक्षत्र या चंद्र राशि बदल सकती है। इसलिए ये गुण अनुमानित हैं। जन्म का समय जाँचकर गुण मिलान दोबारा करें।", "Without an exact birth time the birth star or Moon sign may differ, so this score is approximate. Check the birth time and match again."]
 savedMatches: ["साठवलेली गुणमिलने", "सहेजे गए गुण मिलान", "Saved matchings"]
 needBothPeople: ["दोन्ही व्यक्तींचा तपशील पूर्ण करा.", "दोनों व्यक्तियों का विवरण पूरा करें।", "Complete the details of both people."]
 deleteItemAsk: ["हे हटवायचे?", "इसे हटाएँ?", "Delete this item?"]
