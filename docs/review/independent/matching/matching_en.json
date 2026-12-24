@@ -1,0 +1,220 @@
+{
+ "id": "e7140821e76cda4ef1ba36f55d099237",
+ "created_at": "2026-12-24T05:24:30.571825Z",
+ "a": {
+  "name": "Rohan Deshpande",
+  "birth": {
+   "birth_date": "1990-08-15",
+   "birth_time": "10:30:00",
+   "time_accuracy": "exact",
+   "place_name": "Pune",
+   "latitude": 18.5204,
+   "longitude": 73.8567,
+   "utc_offset_minutes": null,
+   "time_standard": null
+  },
+  "profile_id": "e29af751adafde5f1ecd84b9bc9d40bc"
+ },
+ "b": {
+  "name": "Meera Kulkarni",
+  "birth": {
+   "birth_date": "1995-01-26",
+   "birth_time": "05:45:00",
+   "time_accuracy": "exact",
+   "place_name": "Nagpur",
+   "latitude": 21.1458,
+   "longitude": 79.0882,
+   "utc_offset_minutes": null,
+   "time_standard": null
+  },
+  "profile_id": null
+ },
+ "time_unknown": [
+  false,
+  false
+ ],
+ "ashtakoota": {
+  "kootas": [
+   {
+    "id": "varna",
+    "points": 0.0,
+    "maximum": 1,
+    "groom": "vaishya",
+    "bride": "brahmin"
+   },
+   {
+    "id": "vashya",
+    "points": 1.0,
+    "maximum": 2,
+    "groom": "chatushpada",
+    "bride": "keeta"
+   },
+   {
+    "id": "tara",
+    "points": 1.5,
+    "maximum": 3,
+    "groom": "rohini",
+    "bride": "anuradha"
+   },
+   {
+    "id": "yoni",
+    "points": 2.0,
+    "maximum": 4,
+    "groom": "serpent",
+    "bride": "deer"
+   },
+   {
+    "id": "graha_maitri",
+    "points": 3.0,
+    "maximum": 5,
+    "groom": "venus",
+    "bride": "mars"
+   },
+   {
+    "id": "gana",
+    "points": 5.0,
+    "maximum": 6,
+    "groom": "manushya",
+    "bride": "deva"
+   },
+   {
+    "id": "bhakoot",
+    "points": 7.0,
+    "maximum": 7,
+    "groom": "1",
+    "bride": "7"
+   },
+   {
+    "id": "nadi",
+    "points": 8.0,
+    "maximum": 8,
+    "groom": "antya",
+    "bride": "madhya"
+   }
+  ],
+  "total": 27.5,
+  "maximum": 36,
+  "band": "good",
+  "nadi": {
+   "id": "nadi",
+   "present": false,
+   "cancelled_by": []
+  },
+  "bhakoot": {
+   "id": "bhakoot",
+   "present": false,
+   "cancelled_by": []
+  }
+ },
+ "manglik": {
+  "groom": {
+   "status": "cancelled",
+   "references": [
+    {
+     "reference": "lagna",
+     "house": 8,
+     "afflicted": true,
+     "cancelled_by": [
+      "mars_own_sign"
+     ]
+    },
+    {
+     "reference": "moon",
+     "house": 12,
+     "afflicted": true,
+     "cancelled_by": [
+      "mars_own_sign"
+     ]
+    },
+    {
+     "reference": "venus",
+     "house": 10,
+     "afflicted": false,
+     "cancelled_by": []
+    }
+   ]
+  },
+  "bride": {
+   "status": "absent",
+   "references": [
+    {
+     "reference": "lagna",
+     "house": 9,
+     "afflicted": false,
+     "cancelled_by": []
+    },
+    {
+     "reference": "moon",
+     "house": 10,
+     "afflicted": false,
+     "cancelled_by": []
+    },
+    {
+     "reference": "venus",
+     "house": 10,
+     "afflicted": false,
+     "cancelled_by": []
+    }
+   ]
+  },
+  "status": "none"
+ },
+ "text": {
+  "title": "Guna milan report",
+  "sections": [
+   {
+    "id": "score",
+    "heading": "Score",
+    "items": [
+     "27.5 out of 36 points.",
+     "The points show good natural harmony."
+    ]
+   },
+   {
+    "id": "strengths",
+    "heading": "Strengths of this match",
+    "items": [
+     "Vashya: 1 out of 2 (groom: Chatushpada, bride: Keeta). Mutual influence and attraction come easily.",
+     "Tara: 1.5 out of 3 (groom: Rohini, bride: Anuradha). Your birth stars support each other's well being.",
+     "Yoni: 2 out of 4 (groom: Serpent, bride: Deer). Comfort and closeness can grow naturally.",
+     "Graha maitri: 3 out of 5 (groom: Venus, bride: Mars). Your ways of thinking are friendly to each other.",
+     "Gana: 5 out of 6 (groom: Manushya, bride: Deva). Your temperaments blend well.",
+     "Bhakoot: 7 out of 7 (groom: Taurus, bride: Scorpio). Your Moon signs support family growth and shared plans.",
+     "Nadi: 8 out of 8 (groom: Antya, bride: Madhya). The birth star groups are well balanced."
+    ]
+   },
+   {
+    "id": "attention",
+    "heading": "Areas to talk through",
+    "items": [
+     "Varna: 0 out of 1 (groom: Vaishya, bride: Brahmin). Respect each other's way of working and share duties fairly."
+    ]
+   },
+   {
+    "id": "doshas",
+    "heading": "Nadi and Bhakoot",
+    "items": [
+     "Nadi dosha does not arise.",
+     "Bhakoot dosha does not arise."
+    ]
+   },
+   {
+    "id": "manglik",
+    "heading": "Manglik",
+    "items": [
+     "Groom: Manglik placement is set aside because Mars is in its own sign.",
+     "Bride: no Manglik dosha.",
+     "Neither chart carries an active Manglik dosha."
+    ]
+   },
+   {
+    "id": "closing",
+    "heading": "A closing word",
+    "items": [
+     "A match score is one input; respect, honest talk and shared effort shape a life together.",
+     "Meet, talk about hopes and expectations, and decide with your families in your own time."
+    ]
+   }
+  ]
+ }
+}

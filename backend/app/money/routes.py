@@ -8,8 +8,9 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, R
 from pydantic import BaseModel, Field
 from sqlalchemy import and_, or_, select
 
+from backend.app import heavy as load
 from backend.app.db import Profile, User, now
-from backend.app.deps import DB, Me, require, write_limit
+from backend.app.deps import DB, Me, client_of, require, write_limit
 from backend.app.flags import enabled, feature
 from backend.app.money import billing, core, events, invoices, ledger, reconcile
 from backend.app.money.gateway import BadSignature, NotConfigured, Rejected, get_gateway, get_store
@@ -402,13 +403,15 @@ def get_order(order_id: str, db: DB, me: Me):
 
 
 @router.get("/reports/orders/{order_id}/pdf")
-def order_pdf(order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$")):
+def order_pdf(request: Request, order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$")):
     row = _order(db, me, order_id)
     if row.status != "ready" or not row.document_enc:
         raise HTTPException(409, "reportNotReady")
     document = decrypt(row.document_enc)
     filename = pdf_filename(document["name"], row.lang)
-    return Response(render_pdf(document, row.lang, theme), media_type="application/pdf",
+    with load.pdf_slot(me.id, client_of(request)):
+        content = render_pdf(document, row.lang, theme)
+    return Response(content, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})  # fmt: skip
 
 
@@ -509,6 +512,28 @@ def cancel_subscription(db: DB, me: Me, subscription_id: str | None = Query(None
 Refunder = Annotated[User, require("finance", "money.refund")]
 Adjuster = Annotated[User, require("finance", "money.adjust")]
 Owner = Annotated[User, require("admin", "money.config")]
+
+
+@router.post("/admin/payments/{payment_id}/check")
+def admin_check_payment(payment_id: str, db: DB, staff: Refunder):
+    """For money the buyer says they paid and we did not get told of: the gateway is asked, and what it has captured
+    is applied exactly as its webhook would have. Safe to repeat."""
+    payment = db.get(Payment, payment_id)
+    if payment is None:
+        raise HTTPException(404, "not found")
+    if payment.user_id == staff.id:
+        raise HTTPException(403, "notYourself")
+    if payment.provider != "razorpay" or not (payment.provider_ref or "").startswith("order_"):
+        raise HTTPException(409, "notGatewayOrder")
+    billing.audit(db, staff.id, "payment_check", payment.id)
+    db.commit()
+    try:
+        found = reconcile.recover(db, payment_id)
+    except Exception as error:
+        db.rollback()
+        raise HTTPException(503, "paymentsUnavailable") from error
+    core.settle(db, limit=5)
+    return {"payment_id": payment_id, "captured": found, "status": db.get(Payment, payment_id).status}
 
 
 @router.post("/admin/refunds", status_code=201)

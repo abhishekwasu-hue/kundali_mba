@@ -1,0 +1,54 @@
+{
+ "period": "month",
+ "date": "2026-12-01",
+ "end": "2026-12-31",
+ "moon_sign": 5,
+ "text": {
+  "title": "This month",
+  "sections": [
+   {
+    "id": "overview",
+    "heading": "Overview",
+    "items": [
+     "Give this month to steady saving, family talk and careful words."
+    ]
+   },
+   {
+    "id": "work",
+    "heading": "Work and study",
+    "items": [
+     "Notice which habit helps your results and protect it."
+    ]
+   },
+   {
+    "id": "people",
+    "heading": "Family and people",
+    "items": [
+     "Keep your word in small things and people will rely on you."
+    ]
+   },
+   {
+    "id": "care",
+    "heading": "Daily routine",
+    "items": [
+     "Spend part of your weekly rest outdoors."
+    ]
+   },
+   {
+    "id": "period",
+    "heading": "The longer view",
+    "items": [
+     "Commitment and clear agreements keep relationships healthy in this longer phase.",
+     "Stay steady and adjust as you learn more."
+    ]
+   },
+   {
+    "id": "timing",
+    "heading": "Your running period",
+    "items": [
+     "Your longer running period favours knowledge, good counsel and generous conduct."
+    ]
+   }
+  ]
+ }
+}

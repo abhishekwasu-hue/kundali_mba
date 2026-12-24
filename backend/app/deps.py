@@ -130,7 +130,10 @@ def require(role: str, permission: str):
     return Depends(check)
 
 
+def client_of(request: Request) -> str:
+    return request.client.host if request.client else "unknown"
+
+
 def throttle(request: Request, name: str, limit: int) -> None:
-    client = request.client.host if request.client else "unknown"
-    if not limiter.allow(f"{name}:{client}", limit):
+    if not limiter.allow(f"{name}:{client_of(request)}", limit):
         raise HTTPException(429, "rateLimited")

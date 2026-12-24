@@ -144,6 +144,14 @@ focus:
     mr: "पुढील अठरा महिन्यांत त्याच्या स्थितीत मोठा बदल नाही. सध्या {dasha} दशा चालू आहे ({until} पर्यंत), त्यामुळे सातत्य ठेवणे सर्वात उपयोगी ठरेल."
     hi: "अगले अठारह महीनों में उसकी चाल में कोई बड़ा बदलाव नहीं है। अभी {dasha} दशा चल रही है ({until} तक), इसलिए निरंतरता रखना सबसे उपयोगी रहेगा।"
     en: "Its course does not change much in the next eighteen months. The {dasha} dasha is running now (until {until}), so steadiness will serve you best."
+  dates_only:
+    mr: "या तारखा लक्षात ठेवा: {events}."
+    hi: "ये तारीखें याद रखें: {events}।"
+    en: "Keep these dates in mind: {events}."
+  no_dates_only:
+    mr: "पुढील अठरा महिन्यांत त्याच्या स्थितीत मोठा बदल नाही, त्यामुळे सातत्य ठेवणे सर्वात उपयोगी ठरेल."
+    hi: "अगले अठारह महीनों में उसकी चाल में कोई बड़ा बदलाव नहीं है, इसलिए निरंतरता रखना सबसे उपयोगी रहेगा।"
+    en: "Its course does not change much in the next eighteen months, so steadiness will serve you best."
   past:
     mr: "{start} ते {end} या दिवसांतही अशीच ग्रहस्थिती होती; तेव्हा {meaning} यांच्याशी संबंधित बाबी अधिक सक्रिय वाटल्या असतील."
     hi: "{start} से {end} तक भी ऐसी ही ग्रह-स्थिति थी; तब इन बातों ({meaning}) में हलचल अधिक महसूस हुई होगी।"

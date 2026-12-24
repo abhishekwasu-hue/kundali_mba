@@ -22,11 +22,13 @@ from engine.models import EngineSettings
 
 Tradition = Literal["mr", "hi"]
 Moment = Literal[
-    "sunrise", "purvahna", "madhyahna", "aparahna", "pradosh", "nishita", "moonrise", "madhyahna_kaal", "pradosh_kaal"
+    "sunrise", "purvahna", "madhyahna", "aparahna", "pradosh", "nishita", "moonrise", "madhyahna_kaal", "pradosh_kaal",
+    "purvahna_kaal",
 ]
 NIGHT = ("pradosh", "nishita", "moonrise", "pradosh_kaal")
 # Periods as fractions of the day (sunrise to sunset) or of the night (sunset to sunrise).
-DAY_PERIODS = {"madhyahna_kaal": (0.4, 0.6)}  # the third fifth of the day
+# the third fifth of the day; the forenoon, sunrise to midday
+DAY_PERIODS = {"madhyahna_kaal": (0.4, 0.6), "purvahna_kaal": (0.0, 0.5)}
 NIGHT_PERIODS = {"pradosh_kaal": (0.0, 0.2)}  # the first fifth of the night
 
 STANDARD = "Widely published standard method (drik almanac practice)"
@@ -58,7 +60,7 @@ FESTIVALS = [
     Rule("raksha_bandhan", "shravana", 15, "sunrise"),  # keeps clear of Bhadra
     Rule("janmashtami", "shravana", 23, "nishita"),  # birth at midnight (smarta practice)
     Rule("hartalika", "bhadrapada", 3, "sunrise"),
-    Rule("ganesh_chaturthi", "bhadrapada", 4, "madhyahna"),
+    Rule("ganesh_chaturthi", "bhadrapada", 4, "madhyahna_kaal"),
     Rule("ghatasthapana", "ashwina", 1, "sunrise"),
     Rule("durga_ashtami", "ashwina", 8, "sunrise"),
     Rule("dussehra", "ashwina", 10, "aparahna"),
@@ -73,7 +75,7 @@ FESTIVALS = [
     Rule("tulsi_vivah", "kartika", 12, "pradosh"),
     Rule("tripuri_purnima", "kartika", 15, "pradosh"),
     Rule("datta_jayanti", "margashirsha", 15, "pradosh"),
-    Rule("vasant_panchami", "magha", 5, "madhyahna"),
+    Rule("vasant_panchami", "magha", 5, "purvahna_kaal"),
     Rule("maha_shivratri", "magha", 29, "nishita"),
     Rule("holika_dahan", "phalguna", 15, "pradosh", CHINTAMANI),
 ]

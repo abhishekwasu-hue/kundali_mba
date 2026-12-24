@@ -57,20 +57,27 @@ svg { width: 100%; height: auto; }
 </style>
 </head>
 <body>
+{% set unknown = header.time_unknown %}
+{% set changing = header.get("time_sensitive") or [] %}
+{% set items %}{% for x in changing %}{{ t("sens_" ~ x) }}{{ ", " if not loop.last }}{% endfor %}{% endset %}
 <h1>{{ t("kundliOf", name=doc.name) }}</h1>
 <div class="card">
   <p>{{ t("birthDetails") }}: {{ d(birth.birth_date) }}{% if birth.time_accuracy != "unknown" %}, {{ n(birth.birth_time[:5]) }}{% endif %}{% if birth.place_name %}, {{ birth.place_name }}{% endif %}</p>
-  <p>{{ t("yourLagna", sign=i18n.sign(header.lagna_sign, lang), degree=n("%.2f"|format(header.lagna_degree))) }} · {{ i18n.name("terms", "moon_sign", lang) }}: {{ i18n.sign(header.moon_sign, lang) }} · {{ i18n.nakshatra(header.nakshatra, lang) }}-{{ n(header.pada) }}</p>
-  <p>{{ t("currentDasha") }}: {{ i18n.dasha_label(header.dasha, lang) }} · {{ t("generatedOn") }}: {{ d(header.generated) }} · {{ t("reportLanguage") }}: {{ {"mr": "मराठी", "hi": "हिंदी", "en": "English"}[lang] }}</p>
-  {% if header.near_border %}<p>{{ t("checkTime") }}</p>{% endif %}
+  <p>{% if not unknown %}{{ t("yourLagna", sign=i18n.sign(header.lagna_sign, lang), degree=n("%.2f"|format(header.lagna_degree))) }} · {% endif %}{{ i18n.name("terms", "moon_sign", lang) }}: {{ i18n.sign(header.moon_sign, lang) }} · {{ i18n.nakshatra(header.nakshatra, lang) }}-{{ n(header.pada) }}</p>
+  <p>{% if not unknown %}{{ t("currentDasha") }}: {{ i18n.dasha_label(header.dasha, lang) }} · {% endif %}{{ t("generatedOn") }}: {{ d(header.generated) }} · {{ t("reportLanguage") }}: {{ {"mr": "मराठी", "hi": "हिंदी", "en": "English"}[lang] }}</p>
+  {% if header.near_border and "lagna" not in changing %}<p>{{ t("checkTime") }}</p>{% endif %}
+  {% if unknown %}<p>{{ t("timeUnknownNote") }}{% if changing %} {{ t("timeUnknownDiffers", items=items) }}{% endif %}</p>
+  {% elif changing %}<p>{{ t("timeApproxDiffers", items=items) }}</p>{% endif %}
 </div>
-<figure class="main-chart"><figcaption>{{ t("lagnaChart") }}</figcaption>{{ charts.d1 }}</figure>
+<figure class="main-chart"><figcaption>{{ t("moonChart" if unknown else "lagnaChart") }}</figcaption>{{ charts.moon if unknown else charts.d1 }}</figure>
 <p class="legend">{{ t("markers") }}</p>
 
 <div class="grid">
+  {% if not unknown %}
   <figure><figcaption>{{ t("moonChart") }}</figcaption>{{ charts.moon }}</figure>
   <figure><figcaption>{{ t("d9Chart") }}</figcaption>{{ charts.d9 }}</figure>
   <figure><figcaption>{{ t("d10Chart") }}</figcaption>{{ charts.d10 }}</figure>
+  {% endif %}
   <figure><figcaption>{{ t("savChart") }} ({{ t("total") }}: {{ n(part1.sav.total) }})</figcaption>{{ sav_svg }}
     <p class="legend">{{ t("legendStrong") }} · {{ t("legendMid") }} · {{ t("legendLow") }}</p></figure>
 </div>
@@ -107,6 +114,8 @@ svg { width: 100%; height: auto; }
 {% endif %}
 
 <h2>{{ t("dashaTimeline") }}</h2>
+{% if unknown %}<p>{{ t("timeUnknownNote") }}</p>{% elif "dasha" in changing %}<p>{{ t("timeApproxDiffers", items=items) }}</p>{% endif %}
+{% if not unknown %}
 <table>
 {% for row in part1.dashas %}
 <tr{% if row.current %} class="current"{% endif %}><td>{{ i18n.dasha_label(row.lords, lang) }}{% if row.current %} ({{ t("currentPeriod") }}){% endif %}</td><td>{{ d(row.start) }} - {{ d(row.end) }}</td></tr>
@@ -118,16 +127,17 @@ svg { width: 100%; height: auto; }
 <tr{% if row.current %} class="current"{% endif %}><td>{{ i18n.dasha_label(row.lords, lang) }}</td><td>{{ d(row.start) }} - {{ d(row.end) }}</td></tr>
 {% endfor %}
 </table>
+{% endif %}
 
 <h2>{{ t("transitsTitle") }}</h2>
 <table class="transits">
-<tr><th>{{ t("colPlanet") }}</th><th>{{ t("colSign") }}</th><th>{{ t("colNakshatra") }}</th><th>{{ t("colMotion") }}</th><th>{{ t("fromLagna") }}</th><th>{{ t("fromMoon") }}</th><th>{{ t("colBindus") }}</th><th>{{ t("colHits") }}</th></tr>
+<tr><th>{{ t("colPlanet") }}</th><th>{{ t("colSign") }}</th><th>{{ t("colNakshatra") }}</th><th>{{ t("colMotion") }}</th>{% if not unknown %}<th>{{ t("fromLagna") }}</th>{% endif %}<th>{{ t("fromMoon") }}</th><th>{{ t("colBindus") }}</th><th>{{ t("colHits") }}</th></tr>
 {% for x in part1.transits %}
 <tr><td>{{ i18n.planet(x.id, lang) }}</td>
 <td>{{ i18n.sign(x.sign, lang) }} {{ n("%.2f"|format(x.degree)) }}°</td>
 <td>{% if x.nakshatra is defined %}{{ i18n.nakshatra(x.nakshatra, lang) }}-{{ n(x.pada) }}{% endif %}</td>
 <td>{{ i18n.name("terms", "retrograde" if x.retrograde else "direct", lang) }}</td>
-<td>{{ "-" if header.time_unknown else n(x.house_from_lagna) }}</td><td>{{ n(x.house_from_moon) }}</td>
+{% if not unknown %}<td>{{ n(x.house_from_lagna) }}</td>{% endif %}<td>{{ n(x.house_from_moon) }}</td>
 <td>{{ n(x.bindus) if x.bindus is not none else "-" }}</td>
 <td>{% for h in x.hits %}{{ i18n.planet(h.point, lang) if h.point != "lagna" else i18n.name("terms", "lagna", lang) }} ({{ t("hitConjunct" if h.kind == "conjunct" else "hitAspect") }}){{ ", " if not loop.last }}{% else %}-{% endfor %}</td></tr>
 {% endfor %}

@@ -1,0 +1,476 @@
+{
+ "id": "0aa10ba3695cac2f95d999ce5536712c",
+ "result": {
+  "kind": "griha_pravesh",
+  "start": "2026-12-24",
+  "end": "2027-02-21",
+  "windows": [
+   {
+    "date": "2027-01-15",
+    "start": "2027-01-15T09:58:44+05:30",
+    "end": "2027-01-15T11:21:19+05:30",
+    "score": 105,
+    "tithi": "shukla_saptami",
+    "nakshatra": "revati",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "good_choghadiya",
+      "points": 10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     },
+     {
+      "id": "chandra_bala",
+      "points": 10
+     }
+    ]
+   },
+   {
+    "date": "2027-01-15",
+    "start": "2027-01-15T13:05:54+05:30",
+    "end": "2027-01-15T14:06:27+05:30",
+    "score": 105,
+    "tithi": "shukla_saptami",
+    "nakshatra": "revati",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "good_choghadiya",
+      "points": 10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     },
+     {
+      "id": "chandra_bala",
+      "points": 10
+     }
+    ]
+   },
+   {
+    "date": "2027-02-11",
+    "start": "2027-02-11T13:11:35+05:30",
+    "end": "2027-02-11T14:14:03+05:30",
+    "score": 105,
+    "tithi": "shukla_panchami",
+    "nakshatra": "revati",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "good_choghadiya",
+      "points": 10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     },
+     {
+      "id": "chandra_bala",
+      "points": 10
+     }
+    ]
+   },
+   {
+    "date": "2027-02-11",
+    "start": "2027-02-11T17:04:25+05:30",
+    "end": "2027-02-11T18:29:37+05:30",
+    "score": 105,
+    "tithi": "shukla_panchami",
+    "nakshatra": "revati",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "good_choghadiya",
+      "points": 10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     },
+     {
+      "id": "chandra_bala",
+      "points": 10
+     }
+    ]
+   },
+   {
+    "date": "2027-01-15",
+    "start": "2027-01-15T07:13:36+05:30",
+    "end": "2027-01-15T08:36:10+05:30",
+    "score": 95,
+    "tithi": "shukla_saptami",
+    "nakshatra": "revati",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     },
+     {
+      "id": "chandra_bala",
+      "points": 10
+     }
+    ]
+   },
+   {
+    "date": "2027-01-20",
+    "start": "2027-01-20T07:13:42+05:30",
+    "end": "2027-01-20T08:36:39+05:30",
+    "score": 95,
+    "tithi": "shukla_trayodashi",
+    "nakshatra": "mrigashira",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "good_choghadiya",
+      "points": 10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     }
+    ]
+   },
+   {
+    "date": "2027-02-11",
+    "start": "2027-02-11T11:23:41+05:30",
+    "end": "2027-02-11T12:26:09+05:30",
+    "score": 95,
+    "tithi": "shukla_panchami",
+    "nakshatra": "revati",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     },
+     {
+      "id": "chandra_bala",
+      "points": 10
+     }
+    ]
+   },
+   {
+    "date": "2027-01-20",
+    "start": "2027-01-20T15:31:26+05:30",
+    "end": "2027-01-20T16:17:28+05:30",
+    "score": 85,
+    "tithi": "shukla_trayodashi",
+    "nakshatra": "mrigashira",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     }
+    ]
+   },
+   {
+    "date": "2027-01-28",
+    "start": "2027-01-28T15:53:28+05:30",
+    "end": "2027-01-28T16:57:22+05:30",
+    "score": 85,
+    "tithi": "krishna_saptami",
+    "nakshatra": "chitra",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "bad_choghadiya",
+      "points": -10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     },
+     {
+      "id": "chandra_bala",
+      "points": 10
+     }
+    ]
+   },
+   {
+    "date": "2027-02-11",
+    "start": "2027-02-11T08:33:19+05:30",
+    "end": "2027-02-11T09:58:30+05:30",
+    "score": 85,
+    "tithi": "shukla_panchami",
+    "nakshatra": "revati",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "bad_choghadiya",
+      "points": -10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     },
+     {
+      "id": "chandra_bala",
+      "points": 10
+     }
+    ]
+   },
+   {
+    "date": "2027-02-11",
+    "start": "2027-02-11T15:39:14+05:30",
+    "end": "2027-02-11T17:04:25+05:30",
+    "score": 85,
+    "tithi": "shukla_panchami",
+    "nakshatra": "revati",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "bad_choghadiya",
+      "points": -10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     },
+     {
+      "id": "chandra_bala",
+      "points": 10
+     }
+    ]
+   },
+   {
+    "date": "2027-01-20",
+    "start": "2027-01-20T09:59:36+05:30",
+    "end": "2027-01-20T11:22:34+05:30",
+    "score": 75,
+    "tithi": "shukla_trayodashi",
+    "nakshatra": "mrigashira",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "bad_choghadiya",
+      "points": -10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     }
+    ]
+   },
+   {
+    "date": "2027-01-20",
+    "start": "2027-01-20T14:08:28+05:30",
+    "end": "2027-01-20T15:31:26+05:30",
+    "score": 75,
+    "tithi": "shukla_trayodashi",
+    "nakshatra": "mrigashira",
+    "reasons": [
+     {
+      "id": "good_nakshatra",
+      "points": 10
+     },
+     {
+      "id": "good_weekday",
+      "points": 10
+     },
+     {
+      "id": "good_tithi",
+      "points": 10
+     },
+     {
+      "id": "bad_choghadiya",
+      "points": -10
+     },
+     {
+      "id": "tara_bala",
+      "points": 5
+     }
+    ]
+   }
+  ],
+  "rejected_days": {
+   "kharmas": 22,
+   "weekday": 17,
+   "nakshatra": 20,
+   "tithi": 11,
+   "yoga": 10,
+   "karana": 7
+  }
+ },
+ "text": {
+  "title": "Muhurta for house entry",
+  "sections": [
+   {
+    "id": "summary",
+    "heading": "Summary",
+    "items": [
+     "Time windows found: 13.",
+     "Choose a time that also suits your family, travel and practical arrangements."
+    ]
+   },
+   {
+    "id": "windows",
+    "heading": "Suggested time windows",
+    "items": [
+     "15 January 2027, 09:58 to 11:21. Supporting points: suitable birth star, suitable weekday, suitable tithi, favoured choghadiya, good Tara bala, good Chandra bala.",
+     "15 January 2027, 13:05 to 14:06. Supporting points: suitable birth star, suitable weekday, suitable tithi, favoured choghadiya, good Tara bala, good Chandra bala.",
+     "11 February 2027, 13:11 to 14:14. Supporting points: suitable birth star, suitable weekday, suitable tithi, favoured choghadiya, good Tara bala, good Chandra bala.",
+     "11 February 2027, 17:04 to 18:29. Supporting points: suitable birth star, suitable weekday, suitable tithi, favoured choghadiya, good Tara bala, good Chandra bala.",
+     "15 January 2027, 07:13 to 08:36. Supporting points: suitable birth star, suitable weekday, suitable tithi, good Tara bala, good Chandra bala.",
+     "20 January 2027, 07:13 to 08:36. Supporting points: suitable birth star, suitable weekday, suitable tithi, favoured choghadiya, good Tara bala.",
+     "11 February 2027, 11:23 to 12:26. Supporting points: suitable birth star, suitable weekday, suitable tithi, good Tara bala, good Chandra bala.",
+     "20 January 2027, 15:31 to 16:17. Supporting points: suitable birth star, suitable weekday, suitable tithi, good Tara bala.",
+     "28 January 2027, 15:53 to 16:57. Supporting points: suitable birth star, suitable weekday, suitable tithi, good Tara bala, good Chandra bala. Cautions: choghadiya usually avoided.",
+     "11 February 2027, 08:33 to 09:58. Supporting points: suitable birth star, suitable weekday, suitable tithi, good Tara bala, good Chandra bala. Cautions: choghadiya usually avoided.",
+     "11 February 2027, 15:39 to 17:04. Supporting points: suitable birth star, suitable weekday, suitable tithi, good Tara bala, good Chandra bala. Cautions: choghadiya usually avoided.",
+     "20 January 2027, 09:59 to 11:22. Supporting points: suitable birth star, suitable weekday, suitable tithi, good Tara bala. Cautions: choghadiya usually avoided.",
+     "20 January 2027, 14:08 to 15:31. Supporting points: suitable birth star, suitable weekday, suitable tithi, good Tara bala. Cautions: choghadiya usually avoided."
+    ]
+   },
+   {
+    "id": "rejected",
+    "heading": "Why some days were left out",
+    "items": [
+     "Kharmas period - days: 22.",
+     "Birth star of the day not suited - days: 20.",
+     "Weekday not suited - days: 17.",
+     "Tithi not suited - days: 11.",
+     "Nitya yoga not suited - days: 10.",
+     "Vishti karana - days: 7."
+    ]
+   }
+  ]
+ }
+}

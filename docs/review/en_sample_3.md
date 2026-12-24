@@ -110,13 +110,13 @@ Sleep on time and breathe deeply for 10 minutes; see a doctor about any health c
 
 Here is what your own chart and the coming periods say about work and career.
 
-Ask for fair terms with facts about your contribution (lord of the house of work in the house of wealth). Alongside this, legal, medical or humanitarian study may reward your practical mind (lord of the house of service and routine in the house of fortune). In the same direction, progress rewards the person who pairs big ideas with weekly action (Jupiter passing through the house of courage).
+For work and career, the periods that stand out in the next five years are November 2028 - March 2033. They can support your effort, though no result is promised.
 
-Sustainable hours matter, so plan the year rather than sprinting each week (Saturn passing through the house of work). Added to this, your pleasing manner with the public strengthens every professional position you hold (Venus: house of work).
+A trustworthy word at work can raise both respect and reward (lord of the house of work in the house of wealth). Alongside this, pair a course of study with hands-on work to test what you learn (lord of the house of service and routine in the house of fortune). In the same direction, a certification in your craft can quietly widen your choices (Jupiter passing through the house of courage).
+
+Seniors value realistic timelines that you then honour (Saturn passing through the house of work).
 
 You are now in the Saturn-Mercury dasha, which runs until November 2028.
-
-Periods that favour this are November 2028 - March 2033.
 
 A mentor in your field can show you which efforts actually count toward advancement (practical step). Career progress comes through a written plan with a skill, a deadline and a monthly review (practical step). Compare openings carefully before moving, weighing learning and stability alongside pay (practical step).
 
@@ -128,9 +128,9 @@ December 2026: a favourable time to move ahead; focus on relationships, creativi
 
 January 2027: a favourable time to move ahead; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Your career moves forward when you agree on clear targets and report results regularly (house of work: Sarvashtakavarga strength).
 
-February 2027: a favourable time to move ahead; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Savings improve with attention, so check your spending on the same day each week (house of wealth: Sarvashtakavarga strength).
+February 2027: a favourable time to move ahead. Keep the same direction, and write down what has moved forward so far. Savings improve with attention, so check your spending on the same day each week (house of wealth: Sarvashtakavarga strength).
 
-March 2027: a favourable time to move ahead; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Confidence holds well when you protect your sleep, meals and daily exercise (house of self: Sarvashtakavarga strength).
+March 2027: a favourable time to move ahead. Ask someone you trust for honest feedback on your progress, then adjust one thing. Confidence holds well when you protect your sleep, meals and daily exercise (house of self: Sarvashtakavarga strength).
 
 April 2027: a time to prepare and plan; focus on leadership and clear decisions and keep the habit of a regular early start. Set a weekly output goal for this phase and keep it modest enough to meet (Sun dasha).
 
@@ -138,7 +138,7 @@ May 2027: a favourable time to move ahead; focus on peace of mind and home and k
 
 June 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Make room for a playful hobby with no target, which gently revives your imagination (house of intellect: Sarvashtakavarga strength).
 
-July 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Matters of family comfort and living space may respond nicely to thoughtful planning (house of home and comfort: Sarvashtakavarga strength).
+July 2027: a favourable time to move ahead. Finish one pending piece of work before you start anything new. Matters of family comfort and living space may respond nicely to thoughtful planning (house of home and comfort: Sarvashtakavarga strength).
 
 August 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of daily exercise. Tackle a stubborn problem now, because your fighting spirit can be highly effective (Mars dasha).
 
@@ -152,7 +152,7 @@ November 2027: a favourable time to move ahead; focus on trying new things thoug
 
 <!-- section: coming_years -->
 
-December 2026 to November 2028: a favourable time to move ahead; work on learning, writing and communication. A modest daily reflection can restore your sense of hope (Mercury dasha).
+December 2027 to November 2028: a favourable time to move ahead; work on learning, writing and communication. A modest daily reflection can restore your sense of hope (Mercury dasha).
 
 November 2028 to January 2030: a favourable time to move ahead; work on simplicity, reflection and tidying up. Household needs may call on you more in this interval, so plan ahead (Ketu dasha).
 
@@ -172,7 +172,7 @@ September 2035 to December 2036: a favourable time to move ahead; work on action
 
 Meera, Saturn is the planet that gives you discipline, patience and responsibility. In your birth chart it sits in the field of change, research and shared money, and it also governs these areas: faith, teachers and long journeys, so its movement can be clearly felt in your daily life (Saturn: placed in the house of transformation; rules the house of transformation and house of fortune).
 
-Right now it is stirring career, responsibility and public standing (Pisces sign, 13.81 degrees). Steady effort builds a foundation that lasts. Its own dasha is running, which makes this matter more. It moves slowly, so its effect lasts for months. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. Seniors value realistic timelines that you then honour (Saturn passing through the house of work). Studying at a steady pace builds quiet self-belief (Saturn passing the house of intellect from the Moon).
+Right now it is stirring career, responsibility and public standing (Pisces sign, 13.81 degrees). Steady effort builds a foundation that lasts. Its own dasha is running, which makes this matter more. It moves slowly, so its effect lasts for months. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. Sustainable hours matter, so plan the year rather than sprinting each week (Saturn passing through the house of work). Studying at a steady pace builds quiet self-belief (Saturn passing the house of intellect from the Moon).
 
 It connects directly with inner reflection and letting go, so these sides of work, money, partnership and mind come forward (your birth Ketu). It also looks towards home, mother and peace of mind; also spending, rest and quiet time; also partner, partnerships and agreements, so give these some attention too.
 
@@ -184,7 +184,7 @@ To use it well: Break one large task into small stages and note your progress we
 
 Meera, Jupiter is the planet that gives you knowledge, guidance and growth. In your birth chart it sits in the field of money, savings and family talk, and it also governs these areas: partner, partnerships and agreements; also career, responsibility and public standing, so its movement can be clearly felt in your daily life (Jupiter: placed in the house of wealth; rules the house of partnership and house of work).
 
-Right now it is stirring courage, contacts and your own effort (Leo sign, 2.65 degrees). Good advice, chances to learn and room to expand come your way. Within the coming year it moves to the Cancer sign, its own or exalted sign in a helpful house, which will give it good strength then. It is retrograde now, so it pays to revisit and complete what was left half done. A certification in your craft can quietly widen your choices (Jupiter passing through the house of courage). A calm evening review keeps pressures from following you to bed (Jupiter passing the house of work from the Moon).
+Right now it is stirring courage, contacts and your own effort (Leo sign, 2.65 degrees). Good advice, chances to learn and room to expand come your way. Within the coming year it moves to the Cancer sign, its own or exalted sign in a helpful house, which will give it good strength then. It is retrograde now, so it pays to revisit and complete what was left half done. Progress rewards the person who pairs big ideas with weekly action (Jupiter passing through the house of courage). A calm evening review keeps pressures from following you to bed (Jupiter passing the house of work from the Moon).
 
 It connects directly with confidence, authority and your tie with your father; also dealings, writing and communication, so these sides of work, money, partnership and mind come forward (your birth Sun, your birth Mercury). It also looks towards faith, teachers and long journeys; also partner, partnerships and agreements; also income, friends and wishes fulfilled, so give these some attention too.
 

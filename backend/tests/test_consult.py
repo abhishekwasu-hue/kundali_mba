@@ -1006,7 +1006,7 @@ def test_payout_answers_that_arrive_after_someone_else_decided(pair, monkeypatch
                 s.commit()
             if result:
                 raise result
-            return "trf_x"
+            return "trf_x", "processed"
 
         monkeypatch.setattr(gateway.Razorpay, "transfer", transfer)
 
@@ -1540,7 +1540,7 @@ def test_a_lost_answer_is_looked_up_before_any_retry(pair, monkeypatch):
     monkeypatch.setattr(gateway.Razorpay, "transfer", rejected)
     monkeypatch.setattr(gateway.Razorpay, "find_transfer", unknown)  # nothing is given back on no answer
     assert payout_action(client, admin, first, "release")["status"] == "processing"
-    answers_ = iter([None, "trf_found"])  # not there before the retry, there after its rejection
+    answers_ = iter([None, ("trf_found", "processed")])  # not there before the retry, there after its rejection
     monkeypatch.setattr(gateway.Razorpay, "find_transfer", lambda *a: next(answers_))
     assert payout_action(client, admin, first, "release")["status"] == "paid"
     assert len(sent) == 1 and account("astro_payable") == 0
@@ -1553,7 +1553,7 @@ def test_a_found_transfer_is_not_sent_again_and_a_late_one_is_booked(pair, monke
     with db.session() as s:
         s.get(c.Payout, first).status = "processing"
         s.commit()
-    monkeypatch.setattr(gateway.Razorpay, "find_transfer", lambda *a: "trf_old")
+    monkeypatch.setattr(gateway.Razorpay, "find_transfer", lambda *a: ("trf_old", "processed"))
     monkeypatch.setattr(gateway.Razorpay, "transfer", lambda *a: pytest.fail("sent again"))
     assert payout_action(client, admin, first, "release")["status"] == "paid"
     books_agree()
@@ -1564,7 +1564,7 @@ def test_a_found_transfer_is_not_sent_again_and_a_late_one_is_booked(pair, monke
         ledger.post(s, earnings_lines(s, row), "payout_reversal")
         s.commit()
     with db.session() as s:
-        assert earnings._sent(s, first, "trf_late").status == "paid"
+        assert earnings._sent(s, first, "trf_late", "processed").status == "paid"
     books_agree()
 
 
@@ -1599,7 +1599,7 @@ def test_transfer_calls_use_their_own_idempotency_header_and_search_by_note(monk
     assert seen[1].get_header("X-refund-idempotency") == "two"
     pages = [[{"id": "x", "notes": []}] * 100, [{"id": "trf_1", "notes": {"payout": "p1"}}]]
     found = gateway.Razorpay("k", "s", "w", lambda *a: {"items": pages[int("skip=100" in a[3])]})
-    assert found.find_transfer("p1", db.now()) == "trf_1" and found.find_transfer("p2", db.now()) is None
+    assert found.find_transfer("p1", db.now()) == ("trf_1", "") and found.find_transfer("p2", db.now()) is None
     endless = gateway.Razorpay("k", "s", "w", lambda *a: {"items": [{"id": "x"}] * 100})
     with pytest.raises(RuntimeError):
         endless.find_transfer("p1", db.now())
@@ -1855,3 +1855,27 @@ def test_ending_bills_a_quiet_other_side_to_its_last_sign(pair, ender, quiet, bi
 ])  # fmt: skip
 def test_invisible_and_compatibility_characters_hide_nothing(text):
     assert moderation.flags(text)
+
+
+def test_sec03_no_moderation_or_interview_of_oneself(pair, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    ok(client.post(f"{API}/sessions/{one}/report", json={"reason": "rude words"}, headers=user), 201)
+    clock.pass_(10)
+    act(client, user, one, "end")
+    review = ok(client.post(f"{API}/sessions/{one}/review", json={"stars": 1}, headers=user), 201)
+    with db.session() as s:
+        s.add(db.UserRole(user_id=uid(client, astro), role="moderator"))
+        s.commit()
+    mine = sign_in(client, monkeypatch, "astro@example.com")
+    flag = ok(client.get(f"{API}/admin/moderation", headers=mine))["items"][0]["id"]
+    for action in ("dismiss", "strike"):
+        refused(client.post(f"{API}/admin/moderation/{flag}", json={"action": action}, headers=mine),
+                403, "notYourself")  # fmt: skip
+    for action in ("publish", "reject"):
+        refused(client.post(f"{API}/admin/reviews/{review['id']}", json={"action": action}, headers=mine),
+                403, "notYourself")  # fmt: skip
+    path = f"{API}/admin/astrologers/{astro_id}"
+    refused(client.post(f"{path}/interview", json={"at": "2027-01-05T10:00:00Z"}, headers=mine), 403, "notYourself")
+    refused(client.post(f"{path}/test-review", json={"scores": SCORES}, headers=mine), 403, "notYourself")
+    ok(client.post(f"{API}/admin/moderation/{flag}", json={"action": "dismiss"}, headers=admin))

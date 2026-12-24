@@ -71,10 +71,13 @@ class Settings(BaseSettings):
     max_questions: int = 5
     guest_retention_days: int = 7
     generate_limit_per_hour: int = 10
-    otp_limit_per_hour: int = 5
+    otp_limit_per_hour: int = 5  # codes asked for by one network address
+    otp_pair_limit_per_hour: int = 3  # by one address for one email or phone
+    otp_identity_limit_per_hour: int = 20  # for one email or phone from all addresses together
     sms_daily_cap: int = 500  # phone codes a day for everyone together (counted in memory)
     write_limit_per_hour: int = 300  # changes per signed-in user
     pdf_workers: int = 2
+    pdf_limit_per_hour: int = 30  # PDF downloads per account
     chromium_path: str = ""  # empty = the browser installed by Playwright
     run_worker_in_api: bool = True
     cors_origins: str = ""

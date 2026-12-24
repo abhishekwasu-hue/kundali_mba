@@ -1,0 +1,53 @@
+{
+ "period": "day",
+ "date": "2026-12-24",
+ "end": "2026-12-24",
+ "moon_sign": 7,
+ "text": {
+  "title": "Today",
+  "sections": [
+   {
+    "id": "overview",
+    "heading": "Overview",
+    "items": [
+     "A slower pace suits today, so check details twice before you finish."
+    ]
+   },
+   {
+    "id": "work",
+    "heading": "Work and study",
+    "items": [
+     "Finish a small job fully instead of touching many."
+    ]
+   },
+   {
+    "id": "people",
+    "heading": "Family and people",
+    "items": [
+     "Let another person finish their thought before you answer."
+    ]
+   },
+   {
+    "id": "care",
+    "heading": "Daily routine",
+    "items": [
+     "Sit quietly for a moment after you reach home."
+    ]
+   },
+   {
+    "id": "period",
+    "heading": "The longer view",
+    "items": [
+     "Patience counts for more than speed just now."
+    ]
+   },
+   {
+    "id": "timing",
+    "heading": "Your running period",
+    "items": [
+     "For now, verify new information before you act on it."
+    ]
+   }
+  ]
+ }
+}

@@ -14,7 +14,8 @@ from backend.findings.scoring import (
     reference_houses,
 )  # fmt: skip
 from backend.findings.transits import TransitAnalysis, analyse_transits
-from engine.models import Chart, DashaPeriod, Transits
+from engine.models import Chart, DashaPeriod, EngineSettings, Transits
+from engine.positions import body_positions, point
 
 Tone = Literal["support", "prepare"]
 
@@ -115,7 +116,37 @@ def _pratyantar_lords(chart: Chart, day: date) -> list[str]:
     return [p.lord for p in chart.running_dasha(day)]
 
 
+# houses from the Moon in which the transit is favoured (Phaladeepika ch. 26)
+SUN_GOOD, JUPITER_GOOD = (3, 6, 10, 11), (2, 5, 7, 9, 11)
+
+
+def transit_sign(planet: str, day: date) -> int:
+    jd = day.toordinal() + 1721424.5 + 6.5 / 24  # noon IST
+    return point(body_positions(jd, EngineSettings())[planet].longitude)["sign"]
+
+
+def house_from_moon(chart: Chart, planet: str, day: date) -> int:
+    return (transit_sign(planet, day) - chart.moon_sign) % 12 + 1
+
+
+def transit_months(chart: Chart, today: date, count: int, windows: list[tuple[date, date]] = ()) -> list[Timing]:
+    """The month plan without a birth time: transits counted from the Moon sign, no dasha."""
+    out = []
+    year, month = today.year, today.month
+    for _ in range(count):
+        first = date(year, month, 1)
+        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
+        last = date(year, month, 1)
+        mid = first + timedelta(days=24)  # past the Sun's change of sign
+        saturn = any(begin < last and finish > first for begin, finish in windows)
+        good = house_from_moon(chart, "sun", mid) in SUN_GOOD or house_from_moon(chart, "jupiter", mid) in JUPITER_GOOD
+        out.append(Timing(start=first, end=last, dasha=[], tone="support" if good and not saturn else "prepare"))
+    return out
+
+
 def monthly_plan(chart: Chart, today: date, windows: list[tuple[date, date]] = ()) -> list[Timing]:
+    if chart.time_dependent:
+        return transit_months(chart, today, 12, windows)
     out = []
     year, month = today.year, today.month
     for _ in range(12):
@@ -130,7 +161,9 @@ def monthly_plan(chart: Chart, today: date, windows: list[tuple[date, date]] = (
 
 
 def long_phases(chart: Chart, today: date) -> list[Timing]:
-    """Antardashas of the next ten years, neighbours merged until at most six remain."""
+    """Antardashas of the next ten years, neighbours merged until at most six remain. None without a birth time."""
+    if chart.time_dependent:
+        return []
     end = today.replace(year=today.year + 10, day=min(today.day, 28))
     phases = [
         Timing(start=max(a.start, today), end=min(a.end, end), dasha=[m.lord, a.lord],
@@ -157,7 +190,8 @@ def _area(chart: Chart, transits: Transits, name: str, spec: dict, today: date) 
 
     natal = (sum(house_score(chart, n) for n in houses) / len(houses) / 10 * 2 + planet_strength(chart, karaka)) / 3
 
-    running = [p.lord for p in chart.running_dasha(today)][:2]
+    # without a birth time the running dasha is unknown (it can be off by years): nothing is taken from it
+    running = [] if chart.time_dependent else [p.lord for p in chart.running_dasha(today)][:2]
     active = [p for p in running if connected(chart, p, houses)]
     dasha = sum(planet_strength(chart, p) for p in active) / len(active) if active else 0.5
 
@@ -185,7 +219,7 @@ def _area(chart: Chart, transits: Transits, name: str, spec: dict, today: date) 
     timing = [
         Timing(start=max(a.start, today), end=a.end, dasha=[m.lord, a.lord], tone=period_tone(chart, [m.lord, a.lord]))
         for m, a in _antardashas(chart, today, today.replace(year=today.year + 5, day=1))
-        if connected(chart, a.lord, houses)
+        if connected(chart, a.lord, houses) and not chart.time_dependent
     ]
     main = Finding(
         id=f"{name}_overall",

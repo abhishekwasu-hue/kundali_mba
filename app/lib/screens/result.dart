@@ -10,6 +10,17 @@ import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 
+/// What to say about a birth time that is unknown or approximate; null when there is nothing to say.
+/// `data` is a report header or a chart preview.
+String? timeNote(BuildContext context, Map<String, dynamic> data) {
+  final l = context.l;
+  final items = ((data['time_sensitive'] as List?) ?? const []).map((x) => lookup(l, 'sens_$x')).join(', ');
+  if (data['time_unknown'] == true) {
+    return items.isEmpty ? l.timeUnknownNote : '${l.timeUnknownNote} ${l.timeUnknownDiffers(items)}';
+  }
+  return items.isEmpty ? null : l.timeApproxDiffers(items);
+}
+
 class ResultScreen extends ConsumerStatefulWidget {
   const ResultScreen({super.key, required this.id});
 
@@ -68,7 +79,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
 
   Future<void> _download(String theme) async {
     try {
-      final url = await ref.read(apiProvider).pdfUri(widget.id, theme);
+      final url = await ref.read(apiProvider).pdfUri(widget.id, theme, ref.read(settingsProvider).lang);
       await launchUrl(url, mode: LaunchMode.externalApplication);
     } catch (error) {
       if (mounted) ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.message(error))));
@@ -87,6 +98,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final doc = _doc;
     if (doc == null) {
       return Shell(
+        tab: 1,
+        back: '/kundlis',
         child: _error == null
             ? const PageBody(children: [Skeleton()])
             : Notice(
@@ -103,7 +116,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final part1 = doc['part1'] as Map<String, dynamic>;
     final sections = (doc['sections'] as List?)?.cast<Map<String, dynamic>>();
     final menu = <(String, String)>[
-      ('charts', l.lagnaChart),
+      ('charts', (part1['header'] as Map)['time_unknown'] == true ? l.moonChart : l.lagnaChart),
       ('planets', l.planetTable),
       ('sav', l.savChart),
       ('dasha', l.dashaTimeline),
@@ -112,6 +125,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
       for (final s in sections ?? const <Map<String, dynamic>>[]) (s['id'] as String, s['title'] as String),
     ];
     return Shell(
+      tab: 1,
+      back: '/kundlis',
       title: '${doc['name']}',
       child: Column(
         children: [
@@ -240,23 +255,26 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text('${formatDate(birth['birth_date'] as String, lang)}$time · ${birth['place_name']}'),
-          Text(
-            l.yourLagna(
-              signName(h['lagna_sign'] as int, lang),
-              digits((h['lagna_degree'] as num).toStringAsFixed(2), lang),
+          if (h['time_unknown'] != true)
+            Text(
+              l.yourLagna(
+                signName(h['lagna_sign'] as int, lang),
+                digits((h['lagna_degree'] as num).toStringAsFixed(2), lang),
+              ),
+              style: context.text.titleMedium,
             ),
-            style: context.text.titleMedium,
-          ),
           Text(
             '${term('terms', 'moon_sign', lang)}: ${signName(h['moon_sign'] as int, lang)} · '
             '${nakshatraName(h['nakshatra'] as int, lang)}-${digits(h['pada'] as int, lang)}',
           ),
-          Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
+          if (h['time_unknown'] != true) Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
           Text(
             '${l.reportLanguage}: ${languages[lang]} · ${l.generatedOn}: ${formatDate(h['generated'] as String, lang)}',
             style: context.text.bodySmall,
           ),
-          if (h['near_border'] == true) Text(l.checkTime, style: TextStyle(color: context.tokens.attention)),
+          if (h['near_border'] == true && !((h['time_sensitive'] as List?)?.contains('lagna') ?? false))
+            Text(l.checkTime, style: TextStyle(color: context.tokens.attention)),
+          if (timeNote(context, h) case final note?) Text(note, style: TextStyle(color: context.tokens.attention)),
         ],
       ),
     );
@@ -269,12 +287,12 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final wide = MediaQuery.sizeOf(context).width >= 800;
     Widget chart(String key, String title) =>
         KundliChart(data: charts[key] as Map<String, dynamic>, lang: lang, south: _south, title: title);
+    // without a birth time there is no lagna, D9 or D10 chart: the Moon chart leads
+    final unknown = (part1['header'] as Map)['time_unknown'] == true;
     final others = [
-      chart('moon', l.moonChart),
-      chart('d9', l.d9Chart),
-      chart('d10', l.d10Chart),
+      if (!unknown) ...[chart('moon', l.moonChart), chart('d9', l.d9Chart), chart('d10', l.d10Chart)],
       KundliChart(
-        data: charts['d1'] as Map<String, dynamic>,
+        data: charts[unknown ? 'moon' : 'd1'] as Map<String, dynamic>,
         lang: lang,
         points: sav['by_house'] as List,
         title: '${l.savChart} (${l.total}: ${digits(sav['total'] as int, lang)})',
@@ -283,16 +301,13 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     return Panel(
       child: Column(
         children: [
-          SegmentedButton<bool>(
-            segments: [
-              ButtonSegment(value: false, label: Text(l.northIndian)),
-              ButtonSegment(value: true, label: Text(l.southIndian)),
-            ],
-            selected: {_south},
-            onSelectionChanged: (v) => setState(() => _south = v.first),
+          Choices<bool>(
+            options: {false: l.northIndian, true: l.southIndian},
+            selected: _south,
+            onSelected: (v) => setState(() => _south = v),
           ),
           const SizedBox(height: 12),
-          chart('d1', l.lagnaChart),
+          unknown ? chart('moon', l.moonChart) : chart('d1', l.lagnaChart),
           Text('${l.markers} · ${l.tapPlanet}', style: context.text.bodySmall),
           const SizedBox(height: 12),
           LayoutBuilder(
@@ -467,11 +482,20 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     );
   }
 
+  String? _dashaNote(Map<String, dynamic> h) =>
+      h['time_unknown'] == true || ((h['time_sensitive'] as List?)?.contains('dasha') ?? false)
+      ? timeNote(context, h)
+      : null;
+
   Widget _dashas(Map<String, dynamic> part1, String lang) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      Panel(title: context.l.dashaTimeline, child: _periods(part1['dashas'] as List, lang)),
-      Panel(title: context.l.pratyantarList, child: _periods(part1['pratyantar'] as List, lang)),
+      if (_dashaNote(part1['header'] as Map<String, dynamic>) case final note?) Panel(child: Text(note)),
+      // without a birth time there is no dasha to show: the note above says so
+      if ((part1['header'] as Map)['time_unknown'] != true) ...[
+        Panel(title: context.l.dashaTimeline, child: _periods(part1['dashas'] as List, lang)),
+        Panel(title: context.l.pratyantarList, child: _periods(part1['pratyantar'] as List, lang)),
+      ],
     ],
   );
 
@@ -505,7 +529,16 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _table(
-            [l.colPlanet, l.colSign, l.colNakshatra, l.colMotion, l.fromLagna, l.fromMoon, l.colBindus, l.colHits],
+            [
+              l.colPlanet,
+              l.colSign,
+              l.colNakshatra,
+              l.colMotion,
+              if ((part1['header'] as Map)['time_unknown'] != true) l.fromLagna,
+              l.fromMoon,
+              l.colBindus,
+              l.colHits,
+            ],
             [
               for (final x in (part1['transits'] as List).cast<Map<String, dynamic>>())
                 [
@@ -515,7 +548,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                       ? '-'
                       : '${nakshatraName(x['nakshatra'] as int, lang)}-${digits(x['pada'] as int, lang)}',
                   term('terms', x['retrograde'] == true ? 'retrograde' : 'direct', lang),
-                  (part1['header'] as Map)['time_unknown'] == true ? '-' : digits(x['house_from_lagna'] as int, lang),
+                  if ((part1['header'] as Map)['time_unknown'] != true) digits(x['house_from_lagna'] as int, lang),
                   digits(x['house_from_moon'] as int, lang),
                   x['bindus'] == null ? '-' : digits(x['bindus'] as int, lang),
                   ((x['hits'] as List?) ?? const []).isEmpty

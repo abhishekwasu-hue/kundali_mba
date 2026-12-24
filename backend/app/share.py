@@ -11,9 +11,10 @@ from playwright.sync_api import sync_playwright
 
 from backend import i18n
 from backend.app import charts_svg, free_narrator
+from backend.app import heavy as load
 from backend.app.config import get_settings
 from backend.app.db import Profile
-from backend.app.deps import DB, current_user, throttle
+from backend.app.deps import DB, client_of, current_user, throttle
 from backend.app.flags import feature
 from backend.app.free import chart_of, heavy, horoscope_facts, owned, today_ist
 from backend.app.part1 import _chart_data
@@ -64,7 +65,8 @@ def card_html(lang: str, title: str, subtitle: str = "", svg: str = "", sections
 def _horoscope_card(sign: int, day: date, lang: str) -> bytes:
     document, _ = free_narrator.compose_horoscope(horoscope_facts("day", day, sign), lang, set())
     title = f"{i18n.sign(sign, lang)} · {i18n.fmt_date(day, lang)}"
-    return png_of(card_html(lang, title, sections=document["sections"]))
+    with load.render(f"card:{sign}:{lang}"):  # only a card not made before reaches the browser
+        return png_of(card_html(lang, title, sections=document["sections"]))
 
 
 def _png(content: bytes) -> Response:
@@ -81,8 +83,8 @@ def horoscope_card(request: Request, sign: int, lang: Lang = "en"):
 
 @router.get("/chart/{profile_id}.png")
 def chart_card(
-    profile_id: str, db: DB, lang: Lang = "en", details: Literal["none", "name", "birth"] = Query("none"),
-    authorization: str = Header(""),
+    request: Request, profile_id: str, db: DB, lang: Lang = "en",
+    details: Literal["none", "name", "birth"] = Query("none"), authorization: str = Header(""),
 ):
     me = current_user(db, authorization)
     profile = decrypt(owned(db, Profile, profile_id, me).data_enc)
@@ -99,4 +101,5 @@ def chart_card(
                                           born.get("place_name")) if x)  # fmt: skip
     if chart.time_dependent:
         raise HTTPException(422, "birthTimeNeeded")
-    return _png(png_of(card_html(lang, title, subtitle, svg=charts_svg.north_chart(data, lang))))
+    with load.render(me.id, client_of(request)):
+        return _png(png_of(card_html(lang, title, subtitle, svg=charts_svg.north_chart(data, lang))))

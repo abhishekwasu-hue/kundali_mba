@@ -229,6 +229,7 @@ def compute_transits(chart: Chart, as_of: date | None = None, years_ahead: int =
     natal = natal_points(chart)
     if chart.time_dependent:
         natal.pop("lagna")  # without a birth time the lagna degree means nothing
+    base = chart.lagna.sign if chart.analysis_reference == "lagna" else chart.moon_sign
     planets = []
     for name in PLANETS:
         p = positions[name]
@@ -239,7 +240,7 @@ def compute_transits(chart: Chart, as_of: date | None = None, years_ahead: int =
                 sign=sign,
                 degree=p.longitude % 30,
                 retrograde=p.speed < 0,
-                house_from_lagna=(sign - chart.lagna.sign) % 12 + 1,
+                house_from_lagna=(sign - base) % 12 + 1,  # the Moon when the time is unknown
                 house_from_moon=(sign - chart.moon_sign) % 12 + 1,
                 bav_bindus=chart.bav[name][sign] if name in chart.bav else None,
                 nakshatra=point(p.longitude)["nakshatra"],
@@ -250,7 +251,6 @@ def compute_transits(chart: Chart, as_of: date | None = None, years_ahead: int =
     start, end = today - timedelta(days=int(3 * 365.25)), today + timedelta(days=int(years_ahead * 365.25))
     saturn = sign_periods("saturn", start, end, chart.settings, chart.time.utc_offset_minutes)
     jupiter = sign_periods("jupiter", start, end, chart.settings, chart.time.utc_offset_minutes)
-    base = chart.lagna.sign if chart.analysis_reference == "lagna" else chart.moon_sign
     stays, events, hits = timeline(chart, today)
     return Transits(
         stays=stays,

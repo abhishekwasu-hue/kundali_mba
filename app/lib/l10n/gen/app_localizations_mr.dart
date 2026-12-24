@@ -153,6 +153,41 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String get timeUnknownNote =>
+      'जन्मवेळ माहीत नाही. म्हणून सर्व स्थाने चंद्रराशीवरून मोजली आहेत आणि लग्न, नवांश व दशमांश कुंडली दिलेली नाही. नक्षत्र चरण दुपारी १२ वाजता धरून काढले असल्याने अंदाजे आहे. दशेसाठी जन्मवेळ लागते, म्हणून चालू दशा आणि दशांच्या तारखा दिलेल्या नाहीत.';
+
+  @override
+  String timeUnknownDiffers(String items) {
+    return 'जन्मदिवशी वेळेनुसार हे बदलते: $items.';
+  }
+
+  @override
+  String timeApproxDiffers(String items) {
+    return 'जन्मवेळ अंदाजे आहे. १५ मिनिटे आधी किंवा नंतर धरल्यास हे बदलते: $items. कृपया वेळ एकदा तपासा.';
+  }
+
+  @override
+  String get sens_lagna => 'लग्न राशी';
+
+  @override
+  String get sens_d9_lagna => 'नवांश लग्न';
+
+  @override
+  String get sens_d10_lagna => 'दशमांश लग्न';
+
+  @override
+  String get sens_moon_sign => 'चंद्रराशी';
+
+  @override
+  String get sens_nakshatra => 'नक्षत्र';
+
+  @override
+  String get sens_pada => 'नक्षत्र चरण';
+
+  @override
+  String get sens_dasha => 'दशांच्या तारखा';
+
+  @override
   String get checkTime => 'लग्न दोन राशींच्या सीमेजवळ आहे. थोड्या वेळेच्या फरकाने ते बदलते. कृपया जन्मवेळ एकदा तपासा.';
 
   @override
@@ -1103,6 +1138,15 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get transitAlert => 'ग्रह गोचरातील एक बदल जवळ येत आहे.';
+
+  @override
+  String get linkExpired => 'ही लिंक आता चालत नाही. ॲपमधून पुन्हा डाउनलोड करा.';
+
+  @override
+  String get deletePerson => 'व्यक्ती हटवा';
+
+  @override
+  String get deletePersonAsk => 'ही जतन केलेली व्यक्ती आणि या उपकरणावरील तिचे अहवाल हटवायचे?';
 
   @override
   String get busy => 'सर्व्हर सध्या व्यस्त आहे. थोड्या वेळाने पुन्हा प्रयत्न करा.';
@@ -2123,6 +2167,9 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get disputeStatus_open => 'आक्षेप तपासणीत आहे.';
+
+  @override
+  String get disputeStatus_rejected => 'आक्षेपावर निर्णय झाला आहे. परतावा दिलेला नाही.';
 
   @override
   String disputeStatus_resolved(String amount) {

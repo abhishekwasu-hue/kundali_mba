@@ -47,6 +47,8 @@ def _running_year(chart):
 @router.get("/varshaphal", dependencies=[feature("varshaphal")])
 def annual(profile_id: str, db: DB, me: Me, year: int | None = Query(None, ge=1850, le=2148), lang: Lang = "en"):
     chart = chart_of(_birth(db, profile_id, me))
+    if chart.time_dependent:  # the solar return chart and its dated periods need the birth time
+        raise HTTPException(422, "birthTimeNeeded")
     if year is None:
         result = _running_year(chart)
     else:
@@ -82,15 +84,15 @@ def dasha(
 ):  # fmt: skip
     chart = chart_of(_birth(db, profile_id, me))
     day = at or today_ist()
+    if chart.time_dependent:  # every dasha system starts from the Moon's degree or the lagna at birth
+        raise HTTPException(422, "birthTimeNeeded")
     if system == "vimshottari":
         periods, current = chart.timeline, chart.running_dasha(day)
     else:
-        if system == "char" and chart.time_dependent:
-            raise HTTPException(422, "birthTimeNeeded")  # Char dasha starts from the lagna
         periods = yogini_dasha(chart) if system == "yogini" else char_dasha(chart)
         current = running(periods, day)
     return {
-        "system": system, "at": day.isoformat(), "time_unknown": chart.time_dependent,
+        "system": system, "at": day.isoformat(), "time_unknown": False,
         "periods": _tree(periods, level),
         "running": [{"lord": p.lord, "start": p.start.isoformat(), "end": p.end.isoformat()} for p in current[:level]],
     }  # fmt: skip
@@ -102,8 +104,10 @@ def varga(profile_id: str, division: int, db: DB, me: Me):
         raise HTTPException(404, "not found")
     chart = chart_of(_birth(db, profile_id, me))
     signs = chart.vargas[f"D{division}"]
+    # no birth time: no noon lagna is given out
+    lagna = None if chart.time_dependent else signs["lagna"]
     return {"division": division, "time_unknown": chart.time_dependent,
-            **_chart_data(chart, signs["lagna"], signs)}  # fmt: skip
+            **_chart_data(chart, lagna, signs)}  # fmt: skip
 
 
 @router.get("/chalit", dependencies=[feature("vargas")])
@@ -120,7 +124,8 @@ def kp(profile_id: str, db: DB, me: Me):
     birth = _birth(db, profile_id, me)
     chart = engine_call(lambda: compute_chart(birth_input(BirthData(**birth)), EngineSettings(ayanamsa="kp")))
     return {
-        "time_unknown": chart.time_dependent, "lagna_sign": chart.lagna.sign,
+        "time_unknown": chart.time_dependent,
+        "lagna_sign": None if chart.time_dependent else chart.lagna.sign,
         "planets": [{"id": p.id, "sign": p.sign, "degree": round(p.degree, 2), "nakshatra": p.nakshatra,
                      "pada": p.pada} for p in chart.planets.values()],
     }  # fmt: skip

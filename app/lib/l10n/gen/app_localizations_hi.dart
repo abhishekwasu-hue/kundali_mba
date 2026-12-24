@@ -153,6 +153,41 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get timeUnknownNote =>
+      'जन्म का समय पता नहीं है। इसलिए सभी भाव चंद्र राशि से गिने गए हैं और लग्न, नवांश व दशमांश कुंडली नहीं दी गई है। नक्षत्र चरण दोपहर 12 बजे मानकर निकाला गया है, इसलिए अनुमानित है। दशा के लिए जन्म का समय चाहिए, इसलिए चालू दशा और दशा की तारीखें नहीं दी गई हैं।';
+
+  @override
+  String timeUnknownDiffers(String items) {
+    return 'जन्म के दिन समय के साथ ये बदलते हैं: $items।';
+  }
+
+  @override
+  String timeApproxDiffers(String items) {
+    return 'जन्म का समय अनुमानित है। 15 मिनट पहले या बाद मानने पर ये बदलते हैं: $items। कृपया समय एक बार जाँचें।';
+  }
+
+  @override
+  String get sens_lagna => 'लग्न राशि';
+
+  @override
+  String get sens_d9_lagna => 'नवांश लग्न';
+
+  @override
+  String get sens_d10_lagna => 'दशमांश लग्न';
+
+  @override
+  String get sens_moon_sign => 'चंद्र राशि';
+
+  @override
+  String get sens_nakshatra => 'नक्षत्र';
+
+  @override
+  String get sens_pada => 'नक्षत्र चरण';
+
+  @override
+  String get sens_dasha => 'दशा की तारीखें';
+
+  @override
   String get checkTime =>
       'लग्न दो राशियों की सीमा के पास है। थोड़े समय के अंतर से यह बदल जाता है। कृपया जन्म समय एक बार जाँचें।';
 
@@ -1103,6 +1138,15 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get transitAlert => 'ग्रह गोचर में एक बदलाव पास आ रहा है।';
+
+  @override
+  String get linkExpired => 'यह लिंक अब काम नहीं करता। ऐप से फिर डाउनलोड करें।';
+
+  @override
+  String get deletePerson => 'व्यक्ति हटाएँ';
+
+  @override
+  String get deletePersonAsk => 'इस सहेजे गए व्यक्ति और इस डिवाइस पर उसकी रिपोर्टें हटाएँ?';
 
   @override
   String get busy => 'सर्वर अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।';
@@ -2123,6 +2167,9 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get disputeStatus_open => 'आपत्ति की जाँच हो रही है।';
+
+  @override
+  String get disputeStatus_rejected => 'आपत्ति पर निर्णय हो चुका है। कोई राशि वापस नहीं की गई।';
 
   @override
   String disputeStatus_resolved(String amount) {

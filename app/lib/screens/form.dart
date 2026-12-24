@@ -9,6 +9,7 @@ import '../generated/strings.g.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import 'result.dart';
 import 'place_field.dart';
 import 'progress.dart';
 
@@ -80,8 +81,27 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         if (old.containsKey(key)) d[key] = old[key];
       }
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) => _loadPreview());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // a later step without a draft is one of a form already sent: the browser's Back reached it
+      if (step > 0 && saved == null) {
+        Router.neglect(context, () => context.go('/kundlis'));
+      } else {
+        _loadPreview();
+      }
+    });
   }
+
+  /// Each step has its own address, so that the browser's Back goes one step back too.
+  @override
+  void didUpdateWidget(FormScreen old) {
+    super.didUpdateWidget(old);
+    if (old.initialStep == widget.initialStep) return;
+    step = widget.initialStep.clamp(0, 3);
+    _showErrors = false;
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  void _toStep(int to) => context.go(to == 0 ? '/new' : '/new?step=$to');
 
   @override
   void dispose() {
@@ -131,11 +151,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       return;
     }
     if (step < 3) {
-      setState(() {
-        step++;
-        _showErrors = false;
-      });
-      _scroll.jumpTo(0);
+      _toStep(step + 1);
       return;
     }
     setState(() => _sending = true);
@@ -154,7 +170,8 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         await api.saveProfile(profile).catchError((Object _) {});
       }
       await prefs.remove('draft');
-      if (mounted) context.go('/progress/$id');
+      // the finished form is replaced in the history: Back from the kundli does not reopen it
+      if (mounted) Router.neglect(context, () => context.go('/progress/$id'));
     } catch (error) {
       if (mounted) {
         setState(() {
@@ -321,13 +338,18 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           child: ListTile(
             leading: Icon(Icons.brightness_high, color: context.tokens.primary),
             title: Text(
-              l.yourLagna(
-                signName(_preview!['lagna_sign'] as int, lang),
-                digits((_preview!['lagna_degree'] as num).toStringAsFixed(2), lang),
-              ),
+              _preview!['time_unknown'] == true
+                  ? '${term('terms', 'moon_sign', lang)}: ${signName(_preview!['moon_sign'] as int, lang)}'
+                  : l.yourLagna(
+                      signName(_preview!['lagna_sign'] as int, lang),
+                      digits((_preview!['lagna_degree'] as num).toStringAsFixed(2), lang),
+                    ),
               style: context.text.titleMedium,
             ),
-            subtitle: _preview!['near_border'] == true ? Text(l.checkTime) : null,
+            subtitle: switch (timeNote(context, _preview!) ?? (_preview!['near_border'] == true ? l.checkTime : null)) {
+              final note? => Text(note),
+              null => null,
+            },
           ),
         ),
       ],
@@ -523,7 +545,14 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     final l = context.l;
     if (_sending) return Shell(child: PageBody(children: [const Stages(done: 1)]));
     final titles = [l.stepBirth, l.stepWork, l.stepQuestions, l.stepGenerate];
-    return Shell(
+    final canPop = step == 0 && Navigator.canPop(context);
+    // system Back goes one step back, like the button below
+    void back() => step > 0
+        ? _toStep(step - 1)
+        : Navigator.canPop(context)
+        ? Navigator.pop(context)
+        : context.go('/');
+    final page = Shell(
       title: titles[step],
       child: Column(
         children: [
@@ -552,10 +581,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
               constraints: const BoxConstraints(maxWidth: 700),
               child: Row(
                 children: [
-                  OutlinedButton(
-                    onPressed: () => step == 0 ? context.go('/') : setState(() => step--),
-                    child: Text(l.back),
-                  ),
+                  OutlinedButton(onPressed: back, child: Text(l.back)),
                   const SizedBox(width: 12),
                   Expanded(
                     child: FilledButton(onPressed: _forward, child: Text(step == 3 ? l.generate : l.next)),
@@ -566,6 +592,13 @@ class _FormScreenState extends ConsumerState<FormScreen> {
           ),
         ],
       ),
+    );
+    return PopScope(
+      canPop: canPop,
+      onPopInvokedWithResult: (popped, _) {
+        if (!popped) back();
+      },
+      child: page,
     );
   }
 }

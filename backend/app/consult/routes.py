@@ -8,6 +8,7 @@ from pydantic import BaseModel, Field
 from sqlalchemy import or_, select, update
 from sqlalchemy.exc import IntegrityError
 
+from backend.app import heavy as load
 from backend.app.consult import appointments, billing, calls, chat, earnings, preview
 from backend.app.consult.common import Id, adult, blocked_between, iso, my_astrologer, participant
 from backend.app.consult.config import consult
@@ -122,6 +123,7 @@ def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
         raise HTTPException(422, "previewNoticeOutdated")
 
     def work() -> dict:
+        billing.require_route(db, body.platform)
         a = db.get(Astrologer, body.astrologer_id)
         rate = db.get(AstrologerRate, (body.astrologer_id, body.type))
         if a is None or rate is None or a.status != "approved" or a.user_id == me.id \
@@ -250,7 +252,8 @@ def request_preview(session_id: str, db: DB, me: Me):
     data = shared.get(row.profile_id)
     if data and chart_consent and chart_consent.withdrawn_at is None:
         heavy(me.id)
-        chart, transits, report = engine_call(compute, BirthData(**data["birth"]), today_ist())
+        with load.calculation(db):
+            chart, transits, report = engine_call(compute, BirthData(**data["birth"]), today_ist())
         summary = preview.summary(build_part1(chart, transits, report, "en")["header"])
     asked = decrypt(s.questions_enc) if s.questions_enc else []
     money_billing.audit(db, me.id, "preview_read", s.id)
@@ -302,7 +305,8 @@ def workspace(session_id: str, db: DB, me: Me, lang: Lang = "en"):
         return {"shared": False, "questions": questions}
     heavy(me.id)
     data = decrypt(profile.data_enc)
-    chart, transits, report = engine_call(compute, BirthData(**data["birth"]), today_ist())
+    with load.calculation(db):
+        chart, transits, report = engine_call(compute, BirthData(**data["birth"]), today_ist())
     return {
         "shared": True, "name": data["name"], "gender": data.get("gender"), "birth": data["birth"],
         "karma": data.get("karma"), "questions": questions + data.get("questions", []),

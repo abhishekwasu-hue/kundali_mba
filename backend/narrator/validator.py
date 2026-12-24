@@ -67,6 +67,10 @@ class Facts:
                 walk(p.children, p.lord)
 
         walk(chart.timeline)
+        if chart.time_dependent:  # the transit months and years of a reading without a birth time
+            first = report.as_of.replace(day=1)
+            dates += [date(first.year + (first.month - 1 + i) // 12, (first.month - 1 + i) % 12 + 1, 1)
+                      for i in range(72)]  # fmt: skip
         for f in report.findings:
             dates += [d for t in f.timing for d in (t.start, t.end)]
         dates += [d for t in report.months + report.phases for d in (t.start, t.end)]

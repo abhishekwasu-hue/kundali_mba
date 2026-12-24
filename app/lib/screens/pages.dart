@@ -14,6 +14,7 @@ import '../widgets/common.dart';
 import 'free/entry.dart';
 import 'free/panchang.dart';
 import 'place_field.dart';
+import 'profiles.dart';
 import 'money/common.dart';
 
 const _defaultPlace = {'name': 'Pune', 'latitude': 18.5204, 'longitude': 73.8567};
@@ -165,8 +166,23 @@ class KundlisScreen extends ConsumerWidget {
 }
 
 /// People kept on this device, plus the profiles of the signed-in account.
-class SavedPeople extends ConsumerWidget {
+class SavedPeople extends ConsumerStatefulWidget {
   const SavedPeople({super.key});
+
+  @override
+  ConsumerState<SavedPeople> createState() => _SavedPeopleState();
+}
+
+class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
+  int _version = 0;
+
+  Future<void> _delete(Map<String, dynamic> person) async {
+    final l = context.l;
+    if (!await confirm(context, l.deletePerson, l.deletePersonAsk, l.remove)) return;
+    final api = ref.read(apiProvider), use24h = ref.read(settingsProvider).use24h;
+    await run(() => deletePerson(api, person, use24h: use24h));
+    if (mounted) setState(() => _version++);
+  }
 
   Future<List<Map<String, dynamic>>> _load(WidgetRef ref) async {
     final api = ref.read(apiProvider);
@@ -186,10 +202,10 @@ class SavedPeople extends ConsumerWidget {
   }
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  Widget build(BuildContext context) {
     final l = context.l;
     return Loader<List<Map<String, dynamic>>>(
-      id: 'people',
+      id: 'people$_version',
       load: () => _load(ref),
       builder: (context, people) => people.isEmpty
           ? const SizedBox()
@@ -202,7 +218,12 @@ class SavedPeople extends ConsumerWidget {
                       contentPadding: EdgeInsets.zero,
                       title: Text('${person['name']}'),
                       subtitle: Text(l.newForPerson),
-                      trailing: const Icon(Icons.add),
+                      leading: const Icon(Icons.add),
+                      trailing: IconButton(
+                        tooltip: l.deletePerson,
+                        icon: const Icon(Icons.delete_outline),
+                        onPressed: busy ? null : () => _delete(person),
+                      ),
                       onTap: () {
                         ref.read(prefsProvider).setString('draft', jsonEncode(person));
                         context.go('/new');

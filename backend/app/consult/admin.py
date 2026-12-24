@@ -131,6 +131,7 @@ SETTINGS = {
     "billing_unit": TypeAdapter(Literal["minute", "second"]),
     "min_minutes": whole(1, 60), "extend_minutes": whole(1, 60), "request_timeout_seconds": whole(10, 600),
     "grace_seconds": whole(10, 600), "low_balance_seconds": whole(10, 600), "commission_bps": whole(0, 9000),
+    "max_client_paused_seconds": whole(0, 3600),
     "commission_by_skill_bps": TypeAdapter(dict[str, Share]), "dispute_window_days": whole(1, 30),
     "retention_days": whole(1, 3650), "rates_paise_per_minute": TypeAdapter(Rates),
     "payout": TypeAdapter(Payouts), "strikes_to_suspend": whole(1, 20),
@@ -140,6 +141,7 @@ SETTINGS = {
 
 class SettingsIn(BaseModel):
     key: Literal["billing_unit", "min_minutes", "extend_minutes", "request_timeout_seconds", "grace_seconds",
+                 "max_client_paused_seconds",
                  "low_balance_seconds", "commission_bps", "commission_by_skill_bps", "dispute_window_days",
                  "retention_days", "rates_paise_per_minute", "payout", "strikes_to_suspend", "appointments",
                  "recording"]  # fmt: skip
@@ -156,6 +158,12 @@ def _astrologer(db, astrologer_id: str) -> Astrologer:
     if row is None:
         raise HTTPException(404, "not found")
     return row
+
+
+def _not_party(staff: User, *user_ids: str | None) -> None:
+    """Nobody decides about their own application, session or review."""
+    if staff.id in user_ids:
+        raise HTTPException(403, "notYourself")
 
 
 def suspend(db, a: Astrologer) -> None:
@@ -193,7 +201,8 @@ def astrologer(astrologer_id: str, db: DB, staff: Manager):
 def test_review(astrologer_id: str, db: DB, staff: Manager, body: ScoresIn):
     a = _astrologer(db, astrologer_id)
     rubric = consult(db)["rubric"]
-    if a.status != "test" or a.user_id == staff.id:
+    _not_party(staff, a.user_id)
+    if a.status != "test":
         raise HTTPException(409, "wrongStatus")
     if set(body.scores) != set(rubric["criteria"]) or any(
             not 0 <= body.scores[k] <= top for k, top in rubric["criteria"].items()):  # fmt: skip
@@ -212,6 +221,7 @@ def test_review(astrologer_id: str, db: DB, staff: Manager, body: ScoresIn):
 @router.post("/astrologers/{astrologer_id}/interview")
 def interview(astrologer_id: str, db: DB, staff: Manager, body: InterviewIn):
     a = _astrologer(db, astrologer_id)
+    _not_party(staff, a.user_id)
     if a.status != "interview":
         raise HTTPException(409, "wrongStatus")
     application_of(db, a).interview_at = body.at.replace(tzinfo=None)
@@ -224,8 +234,7 @@ def interview(astrologer_id: str, db: DB, staff: Manager, body: InterviewIn):
 @router.post("/astrologers/{astrologer_id}/decision")
 def decision(astrologer_id: str, db: DB, staff: Manager, body: DecisionIn):
     a = _astrologer(db, astrologer_id)
-    if a.user_id == staff.id:
-        raise HTTPException(403, "notYourself")
+    _not_party(staff, a.user_id)
     app = application_of(db, a)
     before = a.status
     if body.action == "approve":
@@ -298,13 +307,15 @@ def moderate(flag_id: str, db: DB, staff: Moderator, body: FlagIn):
     flag = db.get(ReportFlag, flag_id, with_for_update=True, populate_existing=True)
     if flag is None:
         raise HTTPException(404, "not found")
+    s = db.get(ConsultSession, flag.session_id)
+    theirs = db.get(Astrologer, s.astrologer_id) if s else None
+    _not_party(staff, flag.user_id, s and s.user_id, theirs and theirs.user_id)
     wanted = "dismissed" if body.action == "dismiss" else "struck"
     if flag.status not in ("open", wanted):
         raise HTTPException(409, "alreadyProcessed")
     strikes = 0
     if flag.status == "open":
         flag.status = wanted
-        s = db.get(ConsultSession, flag.session_id)
         if wanted == "struck" and flag.subject == "astrologer":
             a = _astrologer(db, s.astrologer_id)
             db.add(AstrologerStrike(id=new_id(), user_id=a.user_id, astrologer_id=a.id, flag_id=flag.id))
@@ -332,9 +343,10 @@ def moderate_review(review_id: str, db: DB, staff: Moderator, body: ReviewAction
     row = db.get(Review, review_id, with_for_update=True, populate_existing=True)
     if row is None:
         raise HTTPException(404, "not found")
+    a = _astrologer(db, row.astrologer_id)
+    _not_party(staff, row.user_id, a.user_id)
     status = "published" if body.action == "publish" else "rejected"
     if row.status != status:
-        a = _astrologer(db, row.astrologer_id)
         change = 1 if status == "published" else -1 if row.status == "published" else 0
         a.rating_sum, a.rating_count = a.rating_sum + change * row.stars, a.rating_count + change
         row.status = status

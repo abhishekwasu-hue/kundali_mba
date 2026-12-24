@@ -7,6 +7,7 @@ import '../../generated/strings.g.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../result.dart';
 import '../account.dart';
 import '../money/common.dart';
 import '../pages.dart';
@@ -517,7 +518,7 @@ class RequestPreview extends ConsumerWidget {
                 '${term('terms', 'moon_sign', lang)}: ${signName(h['moon_sign'] as int, lang)} · '
                 '${nakshatraName(h['nakshatra'] as int, lang)}',
               ),
-              Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
+              if (h['time_unknown'] != true) Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
             ],
           ],
         );
@@ -593,19 +594,25 @@ class _WorkspaceState extends ConsumerState<Workspace> with AutomaticKeepAliveCl
                     '${formatDate('${birth['birth_date']}', lang)} ${digits(_hourMinute(birth['birth_time']), lang)} · '
                     '${birth['place_name'] ?? ''}',
                   ),
-                  Text(
-                    l.yourLagna(
-                      signName(h['lagna_sign'] as int, lang),
-                      digits((h['lagna_degree'] as num).toStringAsFixed(2), lang),
+                  if (h['time_unknown'] != true)
+                    Text(
+                      l.yourLagna(
+                        signName(h['lagna_sign'] as int, lang),
+                        digits((h['lagna_degree'] as num).toStringAsFixed(2), lang),
+                      ),
                     ),
-                  ),
+                  if (timeNote(context, h) case final note?) Text(note),
                   Text(
                     '${term('terms', 'moon_sign', lang)}: ${signName(h['moon_sign'] as int, lang)} · '
                     '${nakshatraName(h['nakshatra'] as int, lang)}',
                   ),
-                  Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
-                  KundliChart(data: charts['d1'] as Map<String, dynamic>, lang: lang, title: l.lagnaChart),
-                  KundliChart(data: charts['d9'] as Map<String, dynamic>, lang: lang, title: l.d9Chart),
+                  if (h['time_unknown'] != true) Text('${l.currentDasha}: ${dashaLabel(h['dasha'] as List, lang)}'),
+                  if (h['time_unknown'] == true)
+                    KundliChart(data: charts['moon'] as Map<String, dynamic>, lang: lang, title: l.moonChart)
+                  else ...[
+                    KundliChart(data: charts['d1'] as Map<String, dynamic>, lang: lang, title: l.lagnaChart),
+                    KundliChart(data: charts['d9'] as Map<String, dynamic>, lang: lang, title: l.d9Chart),
+                  ],
                 ],
               ),
             ),
@@ -752,12 +759,7 @@ class _SessionRecordState extends ConsumerState<SessionRecord> with Busy {
               Text(
                 '${l.runningCost}: ${money(view['cost_paise'], lang)} · ${perMinute(context, view['rate_paise'], lang)}',
               ),
-              if (dispute != null)
-                Text(
-                  dispute['status'] == 'resolved'
-                      ? l.disputeStatus_resolved(money(dispute['refund_paise'], lang))
-                      : l.disputeStatus_open,
-                ),
+              if (dispute != null) Text(disputeText(l, dispute, lang)),
             ],
           ),
         ),

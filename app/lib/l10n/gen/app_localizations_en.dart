@@ -153,6 +153,41 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get timeUnknownNote =>
+      'The birth time is not known. So all houses are counted from the Moon sign, and no lagna, navamsa or dashamsha chart is shown. The nakshatra pada is worked out for 12 noon and is approximate. Dasha needs the birth time, so no current dasha and no dasha dates are given.';
+
+  @override
+  String timeUnknownDiffers(String items) {
+    return 'On your birth day these change with the hour: $items.';
+  }
+
+  @override
+  String timeApproxDiffers(String items) {
+    return 'Your birth time is approximate. 15 minutes earlier or later, these change: $items. Please check the time once.';
+  }
+
+  @override
+  String get sens_lagna => 'lagna sign';
+
+  @override
+  String get sens_d9_lagna => 'navamsa (D9) lagna';
+
+  @override
+  String get sens_d10_lagna => 'dashamsha (D10) lagna';
+
+  @override
+  String get sens_moon_sign => 'Moon sign';
+
+  @override
+  String get sens_nakshatra => 'nakshatra';
+
+  @override
+  String get sens_pada => 'nakshatra pada';
+
+  @override
+  String get sens_dasha => 'dasha dates';
+
+  @override
   String get checkTime =>
       'Your lagna is close to a sign border. A small time difference changes it. Please check the birth time once.';
 
@@ -1105,6 +1140,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get transitAlert => 'A planetary transit change is coming up.';
+
+  @override
+  String get linkExpired => 'This link no longer works. Please download again from the app.';
+
+  @override
+  String get deletePerson => 'Delete person';
+
+  @override
+  String get deletePersonAsk => 'Delete this saved person and their reports kept on this device?';
 
   @override
   String get busy => 'The server is busy. Please try again shortly.';
@@ -2125,6 +2169,9 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get disputeStatus_open => 'The dispute is being checked.';
+
+  @override
+  String get disputeStatus_rejected => 'The dispute was decided. No refund was given.';
 
   @override
   String disputeStatus_resolved(String amount) {

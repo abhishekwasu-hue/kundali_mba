@@ -243,12 +243,7 @@ class _AppointmentsScreenState extends ConsumerState<AppointmentsScreen> with Bu
             ),
             if (booked) Text(l.reservedAmount(money(a['held_paise'], lang))),
             if (fee > 0) Text(l.chargedFee(money(fee, lang))),
-            if (!widget.astrologer && a['dispute'] != null)
-              Text(
-                a['dispute']['status'] == 'open'
-                    ? l.disputeStatus_open
-                    : l.disputeStatus_resolved(money(a['dispute']['refund_paise'], lang)),
-              ),
+            if (!widget.astrologer && a['dispute'] != null) Text(disputeText(l, a['dispute'] as Map, lang)),
             Wrap(
               spacing: 8,
               runSpacing: 4,

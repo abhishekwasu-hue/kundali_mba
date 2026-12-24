@@ -1,0 +1,53 @@
+{
+ "period": "day",
+ "date": "2026-12-24",
+ "end": "2026-12-24",
+ "moon_sign": 5,
+ "text": {
+  "title": "Today",
+  "sections": [
+   {
+    "id": "overview",
+    "heading": "Overview",
+    "items": [
+     "Your work is visible today, so finish one important task with full care."
+    ]
+   },
+   {
+    "id": "work",
+    "heading": "Work and study",
+    "items": [
+     "Decide which task can wait and let it wait without guilt."
+    ]
+   },
+   {
+    "id": "people",
+    "heading": "Family and people",
+    "items": [
+     "If a talk grows tense, pause and begin again gently."
+    ]
+   },
+   {
+    "id": "care",
+    "heading": "Daily routine",
+    "items": [
+     "Keep the phone away for the last half hour before sleep."
+    ]
+   },
+   {
+    "id": "period",
+    "heading": "The longer view",
+    "items": [
+     "Results follow effort in fair measure, so keep your pace even."
+    ]
+   },
+   {
+    "id": "timing",
+    "heading": "Your running period",
+    "items": [
+     "For now, take ownership of one task and stand behind it."
+    ]
+   }
+  ]
+ }
+}

@@ -53,6 +53,7 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
             _results = found;
             _error = null;
           });
+          _reveal();
         }
       } catch (error) {
         if (mounted) {
@@ -61,6 +62,16 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
       }
     });
   }
+
+  /// Brings the field to the top, so that the suggestions under it are not behind the buttons or the keyboard.
+  void _reveal() => WidgetsBinding.instance.addPostFrameCallback((_) {
+    if (mounted) {
+      Scrollable.ensureVisible(
+        context,
+        duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 250),
+      );
+    }
+  });
 
   String _where(Map<String, dynamic> p) =>
       [p['district'], p['state'], p['country']].where((v) => v != null && '$v'.isNotEmpty).join(', ');

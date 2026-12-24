@@ -354,3 +354,18 @@ def test_alert_worker_claims_and_survives_bad_rows(client, monkeypatch):
     with db.session() as one, db.session() as two:
         assert alerts._claim(one, pid, "u", day)
         assert not alerts._claim(two, pid, "u", day)
+
+
+def test_n1_n7_without_a_birth_time_no_dasha_and_no_noon_lagna(client):
+    me = user(client)
+    birth = {**BIRTH, "time_accuracy": "unknown"}
+    pid = client.post(f"{API}/profiles", json={"name": "B", "birth": birth}, headers=me).json()["id"]
+    base = f"{API}/profiles/{pid}"
+    for page in ("dasha", "dasha?system=yogini", "dasha?system=char", "varshaphal?year=2027"):
+        assert client.get(f"{base}/{page}", headers=me).json()["detail"] == "birthTimeNeeded", page
+    assert client.get(f"{base}/vargas/9", headers=me).json()["lagna_sign"] is None
+    flag("kp", True)
+    assert client.get(f"{base}/kp", headers=me).json()["lagna_sign"] is None
+    preview = client.post(f"{API}/charts/preview", json={"birth": birth}).json()
+    assert preview["time_unknown"] and preview["lagna_sign"] is None and preview["lagna_degree"] is None
+    assert preview["near_border"] is False

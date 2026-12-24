@@ -1,0 +1,39 @@
+{
+ "events": [
+  {
+   "kind": "retrograde",
+   "planet": "mars",
+   "date": "2027-01-10",
+   "sign": 4,
+   "point": ""
+  },
+  {
+   "kind": "ingress",
+   "planet": "jupiter",
+   "date": "2027-01-24",
+   "sign": 3,
+   "point": ""
+  },
+  {
+   "kind": "ingress",
+   "planet": "mars",
+   "date": "2027-03-09",
+   "sign": 3,
+   "point": ""
+  }
+ ],
+ "text": {
+  "title": "Upcoming dates",
+  "sections": [
+   {
+    "id": "transit",
+    "heading": "Planet movements",
+    "items": [
+     "10 January 2027: Mars turns retrograde. Revisit and refine what is already under way.",
+     "24 January 2027: Jupiter enters Cancer. A good moment to review your plans in this area.",
+     "9 March 2027: Mars enters Cancer. A good moment to review your plans in this area."
+    ]
+   }
+  ]
+ }
+}

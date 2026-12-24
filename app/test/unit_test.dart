@@ -77,6 +77,22 @@ void main() {
     expect(south.centre.dy, lessThan(100));
   });
 
+  test('without a birth time a chart has no lagna and keeps the signs in fixed places', () {
+    final data = <String, dynamic>{
+      'lagna_sign': null,
+      'planets_by_sign': [
+        for (var sign = 0; sign < 12; sign++)
+          sign == 11
+              ? [
+                  <String, dynamic>{'id': 'sun'},
+                ]
+              : <Map<String, dynamic>>[],
+      ],
+    };
+    final mark = layoutPlanets(data, const Size(400, 400), 'en', false, (p) => 'Su').single;
+    expect(mark.centre.dx, closeTo(50, 1)); // the South Indian cell of Pisces, whatever style is chosen
+  });
+
   test('digits follow the language', () {
     expect(digits('12.5', 'mr'), '१२.५');
     expect(digits(12, 'en'), '12');

@@ -46,12 +46,13 @@ List<PlanetMark> layoutPlanets(
   String Function(Map<String, dynamic>) label,
 ) {
   final bySign = data['planets_by_sign'] as List;
-  final lagna = data['lagna_sign'] as int;
+  // null without a birth time: the signs keep fixed places and no house is claimed
+  final lagna = data['lagna_sign'] as int?;
   final out = <PlanetMark>[];
   for (var sign = 0; sign < 12; sign++) {
     final planets = (bySign[sign] as List).cast<Map<String, dynamic>>();
     if (planets.isEmpty) continue;
-    final centre = south
+    final centre = south || lagna == null
         ? Offset((southCells[sign].$1 + .5) / 4, (southCells[sign].$2 + .52) / 4)
         : northCentres[(sign - lagna) % 12];
     final rows = (planets.length + 1) ~/ 2;
@@ -108,11 +109,11 @@ class _ChartPainter extends CustomPainter {
       ..style = PaintingStyle.stroke
       ..strokeWidth = 1.5
       ..color = line;
-    final lagna = data['lagna_sign'] as int;
+    final lagna = data['lagna_sign'] as int?;
     final small = TextStyle(fontSize: w * .034, color: muted, fontFamily: family);
     final big = TextStyle(fontSize: w * .042, color: ink, fontFamily: family, fontWeight: FontWeight.w700);
     canvas.drawRect(Offset.zero & size, stroke);
-    if (south) {
+    if (south || lagna == null) {
       for (var sign = 0; sign < 12; sign++) {
         final (col, row) = southCells[sign];
         final cell = Rect.fromLTWH(col * w / 4, row * h / 4, w / 4, h / 4);
@@ -184,7 +185,10 @@ class KundliChart extends StatelessWidget {
   }
 
   String _describe(BuildContext context) {
-    final lagna = data['lagna_sign'] as int;
+    final lagna = data['lagna_sign'] as int?;
+    if (lagna == null) {
+      return [for (var sign = 0; sign < 12; sign++) '${signName(sign, lang)}: ${_planetsIn(sign, context)}'].join('. ');
+    }
     return [
       for (var house = 0; house < 12; house++)
         points != null
@@ -192,8 +196,8 @@ class KundliChart extends StatelessWidget {
                   '${digits(points![house] as int, lang)} ${context.l.points}'
             : context.l.chartDescription(
                 digits(house + 1, lang),
-                _planetsIn((lagna + house) % 12, context),
                 signName((lagna + house) % 12, lang),
+                _planetsIn((lagna + house) % 12, context),
               ),
     ].join('. ');
   }
