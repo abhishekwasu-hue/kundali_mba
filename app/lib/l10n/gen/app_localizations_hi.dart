@@ -3110,4 +3110,55 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get serverBadAddress => 'यह https पता नहीं है।';
+
+  @override
+  String get bankTitle => 'बैंक खाता (सीधा हस्तांतरण)';
+
+  @override
+  String get bankHelp =>
+      'आपका भुगतान सीधे बैंक या UPI से भेजा जाता है। खाता संख्या और IFSC, या UPI आईडी दें (दोनों नहीं)। नाम बैंक के अनुसार अंग्रेज़ी अक्षरों में लिखें। आधार न दें।';
+
+  @override
+  String get bankChangeNote => 'विवरण बदलने पर जाँच होने तक नए परामर्श और भुगतान रुक जाते हैं।';
+
+  @override
+  String get bankSavedAlready => 'बैंक विवरण दर्ज हैं। बदलने के लिए सब दोबारा भरें।';
+
+  @override
+  String get accountHolder => 'खाताधारक का नाम';
+
+  @override
+  String get accountNumber => 'खाता संख्या';
+
+  @override
+  String get ifscCode => 'IFSC कोड';
+
+  @override
+  String get upiId => 'UPI आईडी';
+
+  @override
+  String get panNumber => 'PAN (वैकल्पिक)';
+
+  @override
+  String get panKept => 'PAN दर्ज है। खाली छोड़ने पर वही रहेगा।';
+
+  @override
+  String utrLabel(String utr) {
+    return 'UTR: $utr';
+  }
+
+  @override
+  String get payoutStatus_processing => 'भेजा जा रहा है';
+
+  @override
+  String get payoutStatus_failed => 'विफल';
+
+  @override
+  String get payoutStatus_held => 'रोका गया';
+
+  @override
+  String get bankPayoutsOff => 'बैंक हस्तांतरण से भुगतान अभी बंद हैं।';
+
+  @override
+  String get bankDetailsSet => 'आपका भुगतान बैंक हस्तांतरण से होता है; गेटवे खाता लागू नहीं।';
 }

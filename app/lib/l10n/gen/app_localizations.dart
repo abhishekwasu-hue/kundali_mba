@@ -6059,6 +6059,102 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This is not an https address.'**
   String get serverBadAddress;
+
+  /// No description provided for @bankTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank account (direct transfer)'**
+  String get bankTitle;
+
+  /// No description provided for @bankHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Your payouts are sent straight to your bank or UPI. Give an account number with IFSC, or a UPI ID (not both). Write the name in English letters, as your bank has it. Do not give Aadhaar.'**
+  String get bankHelp;
+
+  /// No description provided for @bankChangeNote.
+  ///
+  /// In en, this message translates to:
+  /// **'After a change, new consultations and payouts wait until the details are verified.'**
+  String get bankChangeNote;
+
+  /// No description provided for @bankSavedAlready.
+  ///
+  /// In en, this message translates to:
+  /// **'Bank details are on record. To change them, fill in everything again.'**
+  String get bankSavedAlready;
+
+  /// No description provided for @accountHolder.
+  ///
+  /// In en, this message translates to:
+  /// **'Account holder name'**
+  String get accountHolder;
+
+  /// No description provided for @accountNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'Account number'**
+  String get accountNumber;
+
+  /// No description provided for @ifscCode.
+  ///
+  /// In en, this message translates to:
+  /// **'IFSC code'**
+  String get ifscCode;
+
+  /// No description provided for @upiId.
+  ///
+  /// In en, this message translates to:
+  /// **'UPI ID'**
+  String get upiId;
+
+  /// No description provided for @panNumber.
+  ///
+  /// In en, this message translates to:
+  /// **'PAN (optional)'**
+  String get panNumber;
+
+  /// No description provided for @panKept.
+  ///
+  /// In en, this message translates to:
+  /// **'A PAN is on record. Leave empty to keep it.'**
+  String get panKept;
+
+  /// No description provided for @utrLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'UTR: {utr}'**
+  String utrLabel(String utr);
+
+  /// No description provided for @payoutStatus_processing.
+  ///
+  /// In en, this message translates to:
+  /// **'Being sent'**
+  String get payoutStatus_processing;
+
+  /// No description provided for @payoutStatus_failed.
+  ///
+  /// In en, this message translates to:
+  /// **'Failed'**
+  String get payoutStatus_failed;
+
+  /// No description provided for @payoutStatus_held.
+  ///
+  /// In en, this message translates to:
+  /// **'Held'**
+  String get payoutStatus_held;
+
+  /// No description provided for @bankPayoutsOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Payouts by bank transfer are switched off.'**
+  String get bankPayoutsOff;
+
+  /// No description provided for @bankDetailsSet.
+  ///
+  /// In en, this message translates to:
+  /// **'You are paid by bank transfer; a gateway account does not apply.'**
+  String get bankDetailsSet;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

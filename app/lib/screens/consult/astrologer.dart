@@ -127,7 +127,9 @@ class _DeskState extends ConsumerState<_Desk> with Busy {
             ),
           ),
         if (state == 'approved') ...[
-          if (s['kyc_status'] != 'verified')
+          if (s['kyc_status'] != 'verified' && s['has_bank'] == true)
+            Panel(title: l.payoutSetup, child: Text(lookup(l, 'kyc_${s['kyc_status']}')))
+          else if (s['kyc_status'] != 'verified')
             PayoutSetup(send: _send, kyc: '${s['kyc_status']}')
           else if (open) ...[
             Panel(
@@ -140,6 +142,8 @@ class _DeskState extends ConsumerState<_Desk> with Busy {
             ),
             const IncomingList(),
           ],
+          if (s['bank_payouts'] == true)
+            BankForm(send: _send, saved: s['has_bank'] == true, hasPan: s['has_pan'] == true),
           RateForm(send: _send, rates: (s['rates'] as Map).cast<String, dynamic>()),
           ProfileForm(send: _send, status: s),
           HoursForm(send: _send, id: '${s['id']}'),
@@ -384,6 +388,85 @@ class _PayoutSetupState extends ConsumerState<PayoutSetup> {
             ),
             child: Text(l.save),
           ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Where payouts by bank transfer go. The numbers are not shown again once saved.
+class BankForm extends ConsumerStatefulWidget {
+  const BankForm({super.key, required this.send, required this.saved, required this.hasPan});
+
+  final Send send;
+  final bool saved, hasPan;
+
+  @override
+  ConsumerState<BankForm> createState() => _BankFormState();
+}
+
+class _BankFormState extends ConsumerState<BankForm> {
+  final _holder = TextEditingController(),
+      _account = TextEditingController(),
+      _ifsc = TextEditingController(),
+      _upi = TextEditingController(),
+      _pan = TextEditingController();
+
+  List<TextEditingController> get _fields => [_holder, _account, _ifsc, _upi, _pan];
+
+  @override
+  void dispose() {
+    for (final field in _fields) {
+      field.dispose();
+    }
+    super.dispose();
+  }
+
+  Future<void> _save() async {
+    final holder = _holder.text.trim(), account = _account.text.trim(), upi = _upi.text.trim();
+    final ifsc = _ifsc.text.trim().toUpperCase(), pan = _pan.text.trim().toUpperCase();
+    final byUpi = upi.isNotEmpty && account.isEmpty && ifsc.isEmpty;
+    final byAccount = upi.isEmpty && account.isNotEmpty && ifsc.isNotEmpty;
+    final ascii = RegExp(r'^[ -~]*[A-Za-z][ -~]*$');
+    if (holder.length < 2 || !ascii.hasMatch(holder) || !(byUpi || byAccount)) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.l.checkFields)));
+      return;
+    }
+    final saved = await widget.send(
+      () => ref.read(apiProvider).put('/astrologer/bank', {
+        'account_name': holder,
+        'account_number': account,
+        'ifsc': ifsc,
+        'upi': upi,
+        'pan': pan,
+      }),
+    );
+    if (saved && mounted) {
+      for (final field in _fields) {
+        field.clear();
+      }
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return Panel(
+      title: l.bankTitle,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Text(l.bankHelp),
+          Text(l.bankChangeNote),
+          if (widget.saved) Text(l.bankSavedAlready),
+          TextField(controller: _holder, maxLength: 120, decoration: _label(l.accountHolder)),
+          TextField(controller: _account, keyboardType: TextInputType.number, decoration: _label(l.accountNumber)),
+          TextField(controller: _ifsc, decoration: _label(l.ifscCode)),
+          TextField(controller: _upi, decoration: _label(l.upiId)),
+          TextField(controller: _pan, decoration: _label(l.panNumber)),
+          if (widget.hasPan) Text(l.panKept),
+          const SizedBox(height: 12),
+          FilledButton(onPressed: _save, child: Text(l.save)),
         ],
       ),
     );
@@ -742,6 +825,17 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> with Busy {
     );
   }
 
+  Widget _payout(Map<String, dynamic> p, String lang) {
+    final l = context.l;
+    final utr = '${p['utr'] ?? ''}';
+    return Text(
+      '${day(p['at'], lang)} · ${money(p['amount_paise'], lang)} · '
+      '${lookup(l, 'payoutStatus_${p['status']}')} · '
+      '${l.tdsTcs(money(p['tds_paise'], lang), money(p['tcs_paise'], lang))}'
+      '${utr.isEmpty ? '' : ' · ${l.utrLabel(utr)}'}',
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -785,12 +879,7 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> with Busy {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    for (final p in (_first!['payouts'] as List).cast<Map<String, dynamic>>())
-                      Text(
-                        '${day(p['at'], lang)} · ${money(p['amount_paise'], lang)} · '
-                        '${lookup(l, 'payoutStatus_${p['status']}')} · '
-                        '${l.tdsTcs(money(p['tds_paise'], lang), money(p['tcs_paise'], lang))}',
-                      ),
+                    for (final p in (_first!['payouts'] as List).cast<Map<String, dynamic>>()) _payout(p, lang),
                   ],
                 ),
               ),
@@ -818,6 +907,9 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> with Busy {
                     Text('${l.netAmount}: ${money(totals['net_paise'], lang)}'),
                     Text('${l.reversedAmount}: ${money(totals['reversed_paise'], lang)}'),
                     for (final e in (_statement!['items'] as List).cast<Map<String, dynamic>>()) _earning(e, lang),
+                    if ((_statement!['payouts'] as List).isNotEmpty)
+                      Text(l.payoutsTitle, style: context.text.titleSmall),
+                    for (final p in (_statement!['payouts'] as List).cast<Map<String, dynamic>>()) _payout(p, lang),
                   ],
                 ],
               ),

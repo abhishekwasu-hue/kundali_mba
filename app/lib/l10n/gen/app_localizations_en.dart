@@ -3114,4 +3114,55 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get serverBadAddress => 'This is not an https address.';
+
+  @override
+  String get bankTitle => 'Bank account (direct transfer)';
+
+  @override
+  String get bankHelp =>
+      'Your payouts are sent straight to your bank or UPI. Give an account number with IFSC, or a UPI ID (not both). Write the name in English letters, as your bank has it. Do not give Aadhaar.';
+
+  @override
+  String get bankChangeNote => 'After a change, new consultations and payouts wait until the details are verified.';
+
+  @override
+  String get bankSavedAlready => 'Bank details are on record. To change them, fill in everything again.';
+
+  @override
+  String get accountHolder => 'Account holder name';
+
+  @override
+  String get accountNumber => 'Account number';
+
+  @override
+  String get ifscCode => 'IFSC code';
+
+  @override
+  String get upiId => 'UPI ID';
+
+  @override
+  String get panNumber => 'PAN (optional)';
+
+  @override
+  String get panKept => 'A PAN is on record. Leave empty to keep it.';
+
+  @override
+  String utrLabel(String utr) {
+    return 'UTR: $utr';
+  }
+
+  @override
+  String get payoutStatus_processing => 'Being sent';
+
+  @override
+  String get payoutStatus_failed => 'Failed';
+
+  @override
+  String get payoutStatus_held => 'Held';
+
+  @override
+  String get bankPayoutsOff => 'Payouts by bank transfer are switched off.';
+
+  @override
+  String get bankDetailsSet => 'You are paid by bank transfer; a gateway account does not apply.';
 }

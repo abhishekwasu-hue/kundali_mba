@@ -29,6 +29,8 @@ payout:
   auto_release: false        # false: finance releases each payout
   tds_bps: 0                 # owner's accountant decides; 0 = nothing withheld
   tcs_bps: 0
+  tds_threshold_paise: 0     # yearly (April-March) payouts up to this carry no TDS; 0 = off. Value: the CA's
+  tds_no_pan_bps: 0          # higher rate for a bank payout to an astrologer without a PAN; 0 = off. Value: the CA's
 agreement_version: "1"
 call_poll_seconds: 5         # how often the provider is asked who is in a call; keep well under presence_seconds
 recording: false             # calls are not recorded; true only adds the on-screen consent step (no recorder is built)

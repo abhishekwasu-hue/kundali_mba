@@ -1,7 +1,7 @@
 'use strict';
 // The admin web app. Data is written with textContent only; roles are decided by the server on every request.
 const API = '/api/v1';
-let S = {}, me = null, step = 'email', address = '', grievanceFrom = 0;
+let S = {}, me = null, step = 'email', address = '', grievanceFrom = 0, payoutFrom = 0, payoutStatus = '';
 const $ = (id) => document.getElementById(id);
 const t = (key) => S['adm_' + key] || key;
 const kept = (k, v) => v === undefined ? sessionStorage.getItem(k) : v === null ? sessionStorage.removeItem(k) : sessionStorage.setItem(k, v);
@@ -34,6 +34,7 @@ async function api(method, path, body, once) {
     throw new Error(typeof detail === 'string' ? detail : String(reply.status));
   }
   if ((reply.headers.get('content-type') || '').startsWith('text/csv')) return reply.text();
+  if ((reply.headers.get('content-type') || '').includes('spreadsheetml')) return reply.blob();
   return reply.status === 204 ? {} : reply.json();
 }
 const get = (path) => api('GET', path);
@@ -41,10 +42,10 @@ const post = (path, body, once) => api('POST', path, body, once);
 const put = (path, body) => api('PUT', path, body);
 
 /* A form in a dialog. fields: [name, type, options]; resolves with the values, or null when closed. */
-function ask(title, fields) {
+function ask(title, fields, about) {
   return new Promise((done) => {
     const dialog = $('dialog'), inputs = {};
-    const form = el('form', {method: 'dialog'}, el('h2', {}, t(title)));
+    const form = el('form', {method: 'dialog'}, el('h2', {}, t(title)), about ? el('p', {}, about) : '');
     for (const [name, type, extra] of fields) {
       let input;
       if (type === 'select') input = el('select', {}, ...extra.map((o) => Array.isArray(o) ? el('option', {value: o[0]}, o[1]) : el('option', {value: o}, t(name === 'source' && o === 'email' ? 'email_source' : o))));
@@ -89,8 +90,8 @@ const section = (title, ...content) => [el('h2', {}, t(title)), ...content];
 const can = (p) => me.permissions.includes(p);
 const reason = (title) => ask(title, [['reason']]);
 /* Ask, send, say "done", and draw the page again. */
-async function act(title, fields, send) {
-  const values = await ask(title, fields);
+async function act(title, fields, send, about) {
+  const values = await ask(title, fields, about);
   if (!values) return;
   await send(values);
   await route();
@@ -164,10 +165,54 @@ const PAGES = {
     ];
   }],
   payouts: ['money.payout', async () => {
-    const {items} = await get('/admin/payouts');
+    const [{items, total}, accounts] = await Promise.all([
+      get(`/admin/payouts?offset=${payoutFrom}${payoutStatus ? '&status=' + payoutStatus : ''}`), get('/admin/bank-accounts')]);
     const go = (path) => async () => { await post(path, undefined, true); await route(); };
-    return [el('div', {class: 'bar'}, button('payout_run', go('/admin/payouts/run'))),
-      table(items, (p) => [['release', go(`/admin/payouts/${p.id}/release`)], ['reverse', go(`/admin/payouts/${p.id}/reverse`)]])];
+    const download = (path, once) => async () => {
+      try {
+        const file = await api('POST', path, undefined, once);
+        el('a', {href: URL.createObjectURL(file), download: 'bank-payouts.xlsx'}).click();
+      } finally {
+        await route().catch(() => {});
+      }
+    };
+    const look = (a) => async () => {
+      const d = await get('/admin/bank-accounts/' + a.astrologer_id);
+      const {version, ...details} = d;
+      show('bank_view', details);
+      // what is verified is what was looked at
+      if (d.kyc_status !== 'verified') $('dialog').append(button('verify', async () => {
+        $('dialog').close();
+        await post(`/admin/bank-accounts/${a.astrologer_id}/verify`, {version});
+        await route();
+      }));
+    };
+    const filter = el('select', {'aria-label': t('f_status')}, ...['', 'pending', 'processing', 'paid', 'failed', 'reversed', 'held']
+      .map((v) => el('option', {value: v}, v || t('all'))));
+    filter.value = payoutStatus;
+    filter.addEventListener('change', () => guard(async () => { payoutStatus = filter.value; payoutFrom = 0; await route(); }));
+    const turn = (by) => async () => { payoutFrom += by; await route(); };
+    const bank = (p) => {
+      // which transfer this is, repeated in every dialog
+      const about = `${p.name} · ${p.account} · ${cell('net_paise', p.net_paise)}`;
+      const ask = (label, fields, path, more) => [label, () => act(label, fields, (v) => post(`/admin/payouts/${p.id}/${path}`, {...v, ...more}, true), about)];
+      return [
+        ['processing', 'failed'].includes(p.status) && ask('mark_paid', [['reference']], 'paid'),
+        p.status === 'processing' && ask('bank_failed', [['reason']], 'failed'),
+        p.status === 'paid' && p.utr && ask('correct_utr', [['reference'], ['reason']], 'correct'),
+        p.status === 'paid' && p.utr && ask('not_paid', [['reason']], 'correct', {reference: ''}),
+        p.status === 'paid' && ask('returned', [['return_reference']], 'reverse'),
+        ['pending', 'held'].includes(p.status) && ['reverse', go(`/admin/payouts/${p.id}/reverse`)],
+      ];
+    };
+    return [el('div', {class: 'bar'}, button('payout_run', go('/admin/payouts/run')),
+      accounts.enabled ? button('bank_export', download('/admin/payouts/bank-export', true)) : null,
+      button('bank_again', download('/admin/payouts/bank-export/again')), filter),
+    el('p', {}, t('bank_note')),
+    table(items, (p) => p.method === 'bank' ? bank(p)
+      : [['release', go(`/admin/payouts/${p.id}/release`)], ['reverse', go(`/admin/payouts/${p.id}/reverse`)]]),
+    el('div', {class: 'bar'}, payoutFrom > 0 ? button('prev', turn(-100)) : null, payoutFrom + items.length < total ? button('next', turn(100)) : null),
+    ...section('bank_accounts', table(accounts.items, (a) => [['bank_view', look(a)]]))];
   }],
   moderation: [['reviews.moderate', 'disputes.review'], async () => {
     const parts = [];

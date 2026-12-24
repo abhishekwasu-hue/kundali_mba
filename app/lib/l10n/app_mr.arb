@@ -1365,5 +1365,28 @@
  "serverSave": "तपासा आणि जतन करा",
  "serverNotSet": "सर्व्हर पत्ता दिलेला नाही.",
  "serverUnreachable": "सर्व्हरशी संपर्क होत नाही. इंटरनेट आणि पत्ता तपासा.",
- "serverBadAddress": "हा https पत्ता नाही."
+ "serverBadAddress": "हा https पत्ता नाही.",
+ "bankTitle": "बँक खाते (थेट हस्तांतरण)",
+ "bankHelp": "तुमचे मानधन थेट बँक किंवा UPI ने पाठवले जाते. खाते क्रमांक व IFSC, किंवा UPI आयडी द्या (दोन्ही नाही). नाव बँकेत आहे तसे इंग्रजी अक्षरांत लिहा. आधार देऊ नका.",
+ "bankChangeNote": "तपशील बदलल्यास तपासणी होईपर्यंत नवीन सल्लामसलत आणि देयके थांबतात.",
+ "bankSavedAlready": "बँक तपशील नोंदवले आहेत. बदलण्यासाठी पुन्हा सर्व भरा.",
+ "accountHolder": "खातेदाराचे नाव",
+ "accountNumber": "खाते क्रमांक",
+ "ifscCode": "IFSC कोड",
+ "upiId": "UPI आयडी",
+ "panNumber": "PAN (ऐच्छिक)",
+ "panKept": "PAN नोंदवलेला आहे. रिकामे ठेवल्यास तोच राहील.",
+ "utrLabel": "UTR: {utr}",
+ "@utrLabel": {
+  "placeholders": {
+   "utr": {
+    "type": "String"
+   }
+  }
+ },
+ "payoutStatus_processing": "पाठवणे सुरू",
+ "payoutStatus_failed": "अयशस्वी",
+ "payoutStatus_held": "राखून ठेवले",
+ "bankPayoutsOff": "बँक हस्तांतरणाने देयके सध्या बंद आहेत.",
+ "bankDetailsSet": "तुमचे मानधन बँक हस्तांतरणाने दिले जाते; गेटवे खाते लागू नाही."
 }
