@@ -1140,6 +1140,15 @@ class AppLocalizationsHi extends AppLocalizations {
   String get transitAlert => 'ग्रह गोचर में एक बदलाव पास आ रहा है।';
 
   @override
+  String get linkExpired => 'यह लिंक अब काम नहीं करता। ऐप से फिर डाउनलोड करें।';
+
+  @override
+  String get deletePerson => 'व्यक्ति हटाएँ';
+
+  @override
+  String get deletePersonAsk => 'इस सहेजे गए व्यक्ति और इस डिवाइस पर उसकी रिपोर्टें हटाएँ?';
+
+  @override
   String get busy => 'सर्वर अभी व्यस्त है। थोड़ी देर बाद फिर कोशिश करें।';
 
   @override

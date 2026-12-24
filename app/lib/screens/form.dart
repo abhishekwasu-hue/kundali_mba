@@ -81,8 +81,27 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         if (old.containsKey(key)) d[key] = old[key];
       }
     }
-    WidgetsBinding.instance.addPostFrameCallback((_) => _loadPreview());
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      // a later step without a draft is one of a form already sent: the browser's Back reached it
+      if (step > 0 && saved == null) {
+        Router.neglect(context, () => context.go('/kundlis'));
+      } else {
+        _loadPreview();
+      }
+    });
   }
+
+  /// Each step has its own address, so that the browser's Back goes one step back too.
+  @override
+  void didUpdateWidget(FormScreen old) {
+    super.didUpdateWidget(old);
+    if (old.initialStep == widget.initialStep) return;
+    step = widget.initialStep.clamp(0, 3);
+    _showErrors = false;
+    if (_scroll.hasClients) _scroll.jumpTo(0);
+  }
+
+  void _toStep(int to) => context.go(to == 0 ? '/new' : '/new?step=$to');
 
   @override
   void dispose() {
@@ -132,11 +151,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       return;
     }
     if (step < 3) {
-      setState(() {
-        step++;
-        _showErrors = false;
-      });
-      _scroll.jumpTo(0);
+      _toStep(step + 1);
       return;
     }
     setState(() => _sending = true);
@@ -533,7 +548,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     final canPop = step == 0 && Navigator.canPop(context);
     // system Back goes one step back, like the button below
     void back() => step > 0
-        ? setState(() => step--)
+        ? _toStep(step - 1)
         : Navigator.canPop(context)
         ? Navigator.pop(context)
         : context.go('/');

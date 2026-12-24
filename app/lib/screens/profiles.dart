@@ -5,6 +5,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../api.dart';
 import '../form_model.dart';
 import '../generated/strings.g.dart';
 import '../state.dart';
@@ -131,6 +132,26 @@ Future<void> _dropReports(SharedPreferences prefs, Map<String, dynamic> profile)
       await prefs.remove(key);
     }
   }
+}
+
+/// Removes a saved person: the account's profiles of that name, the copy kept on this device and the offline copies
+/// of their reports.
+Future<void> deletePerson(Api api, Map<String, dynamic> person, {required bool use24h}) async {
+  final name = '${person['name']}';
+  if (api.signedIn) {
+    for (final p in await api.profiles()) {
+      if ('${p['name']}'.trim() != name.trim()) continue;
+      await api.deleteProfile('${p['id']}');
+      await _dropReports(api.prefs, p);
+    }
+  }
+  await _onDevice(api.prefs, name);
+  // a person saved by an earlier version may lack a field of today's form
+  final birth = birthOf({...emptyDraft('en'), ...person}, use24h: use24h);
+  await _dropReports(api.prefs, {
+    'name': name,
+    'birth': birth ?? {'birth_date': name},
+  });
 }
 
 /// `id` is 'new' for a new profile.

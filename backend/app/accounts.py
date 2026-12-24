@@ -52,11 +52,9 @@ MAX_HISTORY = 50  # earlier birth details kept per profile
 
 @router.post("/auth/phone/request", status_code=202, dependencies=[feature("signin_phone")])
 def phone_request(request: Request, db: DB, body: PhoneRequest):
-    limit = get_settings().otp_limit_per_hour
-    throttle(request, "otp", limit)
+    throttle(request, "otp", get_settings().otp_limit_per_hour)
     digest = keyed_hash("phone:" + body.phone)
-    if not limiter.allow(f"otp-address:{digest}", limit):
-        raise HTTPException(429, "rateLimited")
+    otp.send_allowed(digest, client_of(request))
     try:
         sender = get_sms_sender()
     except RuntimeError as error:

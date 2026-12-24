@@ -1142,6 +1142,15 @@ class AppLocalizationsEn extends AppLocalizations {
   String get transitAlert => 'A planetary transit change is coming up.';
 
   @override
+  String get linkExpired => 'This link no longer works. Please download again from the app.';
+
+  @override
+  String get deletePerson => 'Delete person';
+
+  @override
+  String get deletePersonAsk => 'Delete this saved person and their reports kept on this device?';
+
+  @override
   String get busy => 'The server is busy. Please try again shortly.';
 
   @override

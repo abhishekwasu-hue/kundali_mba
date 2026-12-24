@@ -4,12 +4,14 @@ import asyncio
 import re
 import threading
 from contextlib import asynccontextmanager
+from html import escape
 
 from fastapi import FastAPI, Request
-from fastapi.exception_handlers import request_validation_exception_handler
+from fastapi.exception_handlers import http_exception_handler, request_validation_exception_handler
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
+from fastapi.responses import HTMLResponse, JSONResponse
+from starlette.exceptions import HTTPException as StarletteHTTPException
 
 from backend import i18n
 from backend.app import accounts, assistant, cms, engagement, free, free_profiles, monitoring, share, site, worker
@@ -47,6 +49,21 @@ async def _read_body(request: Request) -> bytes | None:
         chunks.append(chunk)
     request._body = b"".join(chunks)  # what `request.body()` would have cached
     return request._body
+
+
+REFUSALS = {401: "linkExpired", 429: "rateLimited", 503: "busy"}
+
+
+def refusal_page(request: Request, error: StarletteHTTPException) -> HTMLResponse:
+    wanted = [request.query_params.get("lang", "")]
+    wanted += [part.strip()[:2].lower() for part in request.headers.get("accept-language", "").split(",")]
+    lang = next((w for w in wanted if w in ("mr", "hi", "en")), "en")
+    text = escape(i18n.t(REFUSALS.get(error.status_code, "somethingWrong"), lang))
+    title = escape(i18n.t("appName", lang))
+    return HTMLResponse(f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8">'
+                        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+                        f"<title>{title}</title></head><body><h1>{title}</h1><p>{text}</p></body></html>",
+                        error.status_code, headers=error.headers)  # fmt: skip
 
 
 def create_app() -> FastAPI:
@@ -93,6 +110,14 @@ def create_app() -> FastAPI:
             return await request_validation_exception_handler(request, error)
         except UnicodeEncodeError:  # the refused input is echoed, and a lone surrogate cannot be written out
             return JSONResponse({"detail": "badContent"}, 422)
+
+    @app.exception_handler(StarletteHTTPException)
+    async def refused(request: Request, error: StarletteHTTPException):
+        """A PDF link is opened by the browser itself: a refusal is a short page in the reader's language."""
+        path = request.url.path
+        if request.method == "GET" and path.endswith("/pdf") and "text/html" in request.headers.get("accept", ""):
+            return refusal_page(request, error)
+        return await http_exception_handler(request, error)
 
     # A request keeps its database connection while it waits for a thread. With more requests in progress than
     # connections, the threads wait for connections whose holders wait for threads, so requests are queued here.

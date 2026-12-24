@@ -76,6 +76,10 @@ class Server {
       },
       'GET /profiles/p1/history' => {'items': <Object>[]},
       'DELETE /profiles/p1' => <String, Object>{},
+      'GET /festivals' => {
+        'text': {'title': 'F', 'sections': <Object>[]},
+      },
+      'GET /profiles/p1/vargas/9' => {'lagna_sign': 0, 'planets_by_sign': List.generate(12, (i) => <Object>[])},
       'GET /me' => <String, Object?>{'horoscope_profile_id': null},
       'POST /places/search' => {
         'results': [place],
@@ -270,6 +274,82 @@ void main() {
     expect([for (final p in jsonDecode(prefs.getString('people')!) as List) (p as Map)['name']], ['Ravi']);
     expect(prefs.getString('draft'), isNull);
     expect(prefs.getKeys().where((k) => k.startsWith('doc_')), ['doc_other']);
+  });
+
+  testWidgets('a guest deletes a saved person, with the offline copies of their reports', (tester) async {
+    final other = {...birth, 'birth_date': '1985-01-01'};
+    await open(
+      tester,
+      '/kundlis',
+      stored: {
+        'signedIn': false,
+        'people': jsonEncode([
+          {...draft},
+          {...draft, 'name': 'Ravi', 'year': '1985'},
+        ]),
+        'draft': jsonEncode(draft),
+        'doc_named': jsonEncode({'name': 'Asha', 'birth': other, 'status': 'ready', 'id': 'a'}),
+        'doc_renamed': jsonEncode({'name': 'Asha P', 'birth': birth, 'status': 'ready', 'id': 'b'}),
+        'doc_other': jsonEncode({'name': 'Meera', 'birth': other, 'status': 'ready', 'id': 'c'}),
+      },
+    );
+    final row = find.widgetWithText(ListTile, 'Asha').last;
+    await tester.ensureVisible(row);
+    await tester.tap(find.descendant(of: row, matching: find.byTooltip('Delete person')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.widgetWithText(FilledButton, 'Remove'));
+    await tester.pumpAndSettle();
+    expect([for (final p in jsonDecode(prefs.getString('people')!) as List) (p as Map)['name']], ['Ravi']);
+    expect(prefs.getString('draft'), isNull);
+    expect(prefs.getKeys().where((k) => k.startsWith('doc_')), ['doc_other']);
+    expect(find.byTooltip('Delete person'), findsOneWidget);
+  });
+
+  testWidgets('chart style and festival tradition keep their words at 360 px and 130%', (tester) async {
+    for (final (route, lang) in [
+      ('/profiles/p1/charts', 'en'),
+      ('/profiles/p1/charts', 'mr'),
+      ('/festivals', 'en'),
+      ('/festivals', 'hi'),
+      ('/festivals', 'mr'),
+    ]) {
+      await open(tester, route, size: const Size(360, 1400), textScale: 1.3, lang: lang);
+      expect(find.byType(SegmentedButton<bool>), findsNothing);
+      expect(find.byType(SegmentedButton<String>), findsNothing);
+      final chips = find.byType(ChoiceChip);
+      expect(chips, findsNWidgets(2));
+      for (var i = 0; i < 2; i++) {
+        expectWholeWords(tester, chips.at(i));
+      }
+      expect(tester.takeException(), isNull);
+    }
+  });
+
+  testWidgets('each form step has its own address, so the browser\'s Back goes to the step before', (tester) async {
+    final reports = <Map<dynamic, dynamic>>[];
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.navigation, (call) async {
+      if (call.method == 'routeInformationUpdated') reports.add(call.arguments as Map);
+      return null;
+    });
+    addTearDown(() => tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(SystemChannels.navigation, null));
+    await open(tester, '/new', stored: {'draft': jsonEncode(draft)});
+    await tester.tap(find.text('Next'));
+    await tester.pumpAndSettle();
+    expect(reports.last['uri'], endsWith('/new?step=1'));
+    expect(reports.last['replace'], isFalse);
+    // what the engine sends when the browser goes back in its history
+    await tester.binding.defaultBinaryMessenger.handlePlatformMessage(
+      'flutter/navigation',
+      const JSONMethodCodec().encodeMethodCall(const MethodCall('pushRouteInformation', {'location': '/new'})),
+      (_) {},
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Birth details'), findsOneWidget);
+  });
+
+  testWidgets('a later step of a form already sent is not opened again', (tester) async {
+    final router = await open(tester, '/new?step=2');
+    expect(path(router), '/kundlis');
   });
 
   testWidgets('GEN-1: a dispute decided without a refund no longer says it is being checked', (tester) async {

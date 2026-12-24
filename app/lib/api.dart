@@ -183,9 +183,10 @@ class Api {
     }
   }
 
-  Future<Uri> pdfUri(String id, String theme) async {
+  /// [lang] is the language of the page shown when the server refuses the download.
+  Future<Uri> pdfUri(String id, String theme, String lang) async {
     final reply = await _send('GET', '/kundli/$id/pdf-key', auth: true);
-    return uri('/kundli/$id/pdf', {'theme': theme, 'key': reply['key'] as String});
+    return uri('/kundli/$id/pdf', {'theme': theme, 'lang': lang, 'key': reply['key'] as String});
   }
 
   Future<Map<String, dynamic>> panchang(double lat, double lon, String lang) =>

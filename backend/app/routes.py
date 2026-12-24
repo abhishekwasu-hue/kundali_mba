@@ -27,7 +27,6 @@ from backend.app.security import (
     decrypt,
     encrypt,
     keyed_hash,
-    limiter,
     make_download_key,
     new_id,
 )
@@ -136,13 +135,13 @@ def guest(request: Request, db: DB):
 def otp_request(request: Request, db: DB, body: OtpRequest):
     throttle(request, "otp", get_settings().otp_limit_per_hour)
     address = body.email.strip().lower()
-    if not limiter.allow(f"otp-address:{keyed_hash(address)}", get_settings().otp_limit_per_hour):
-        raise HTTPException(429, "rateLimited")
+    identity = keyed_hash("email:" + address)
+    otp.send_allowed(identity, client_of(request))
     try:
         sender = get_sender()
     except RuntimeError as error:  # no SMTP relay configured outside development
         raise HTTPException(503, "somethingWrong") from error
-    sender.send(address, otp.issue(db, keyed_hash("email:" + address)))
+    sender.send(address, otp.issue(db, identity))
     return {"sent": True}
 
 
@@ -188,7 +187,7 @@ def create_kundli(request: Request, db: DB, me: Me, body: KundliRequest):
         and born <= day <= max(now().date(), born + timedelta(days=round(120 * 365.25)))
     ):
         raise HTTPException(422, "reportDateRange")
-    with load.calculation():
+    with load.calculation(db):
         throttle(request, "kundli", get_settings().generate_limit_per_hour)  # busy is not charged
         notices.record_kundli(db, me, body)  # committed together with the kundli
         kundli = engine_call(service.create_kundli, db, me, body)
@@ -219,7 +218,7 @@ def choose_topic(kundli_id: str, number: int, db: DB, me: Me, body: TopicChoice)
     chosen = next((s for s in sections if s["id"] == f"question_{number}"), None)
     if not chosen or body.topic not in chosen.get("choices", []):
         raise HTTPException(404, "notFound")
-    with load.calculation():
+    with load.calculation(db):
         engine_call(service.choose_topic, db, kundli, number, body.topic)
 
 
@@ -257,7 +256,7 @@ def get_pdf(
     else:
         row = _owned(db, Kundli, kundli_id, current_user(db, authorization))
     document = account_data.document(row)
-    with load.pdf_slot(row.user_id):
+    with load.pdf_slot(row.user_id, client_of(request)):
         pdf = render_pdf(document, row.lang, theme)
     filename = pdf_filename(document["name"], row.lang)
     return Response(pdf, media_type="application/pdf",

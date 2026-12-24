@@ -19,7 +19,7 @@ from backend.app import cms, free_narrator, notices, pdf
 from backend.app import heavy as load
 from backend.app.config import get_settings
 from backend.app.db import HoroscopeCache, Matching, MuhurtaSearch, Profile, SentenceSeen, now
-from backend.app.deps import DB, Me, current_user, throttle, token_user, write_limit
+from backend.app.deps import DB, Me, client_of, current_user, throttle, token_user, write_limit
 from backend.app.flags import feature
 from backend.app.schemas import BirthData
 from backend.app.security import check_download_key, decrypt, encrypt, keyed_hash, limiter, make_download_key, new_id
@@ -421,7 +421,7 @@ def matching_pdf(
             raise HTTPException(401, "not signed in")
     else:
         row = owned(db, Matching, matching_id, current_user(db, authorization))
-    with load.pdf_slot(row.user_id):
+    with load.pdf_slot(row.user_id, client_of(request)):
         content = pdf.html_to_pdf(matching_html(_matching(row, lang), lang))
     return Response(content, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="Matching_{lang}.pdf"'})  # fmt: skip

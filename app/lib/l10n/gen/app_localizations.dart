@@ -2280,6 +2280,24 @@ abstract class AppLocalizations {
   /// **'A planetary transit change is coming up.'**
   String get transitAlert;
 
+  /// No description provided for @linkExpired.
+  ///
+  /// In en, this message translates to:
+  /// **'This link no longer works. Please download again from the app.'**
+  String get linkExpired;
+
+  /// No description provided for @deletePerson.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete person'**
+  String get deletePerson;
+
+  /// No description provided for @deletePersonAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Delete this saved person and their reports kept on this device?'**
+  String get deletePersonAsk;
+
   /// No description provided for @busy.
   ///
   /// In en, this message translates to:
