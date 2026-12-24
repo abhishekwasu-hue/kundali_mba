@@ -75,6 +75,7 @@ class Settings(BaseSettings):
     sms_daily_cap: int = 500  # phone codes a day for everyone together (counted in memory)
     write_limit_per_hour: int = 300  # changes per signed-in user
     pdf_workers: int = 2
+    pdf_limit_per_hour: int = 30  # PDF downloads per account
     chromium_path: str = ""  # empty = the browser installed by Playwright
     run_worker_in_api: bool = True
     cors_origins: str = ""

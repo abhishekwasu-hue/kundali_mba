@@ -8,6 +8,7 @@ from fastapi import APIRouter, Depends, Header, HTTPException, Query, Request, R
 from pydantic import BaseModel, Field
 from sqlalchemy import and_, or_, select
 
+from backend.app import heavy as load
 from backend.app.db import Profile, User, now
 from backend.app.deps import DB, Me, require, write_limit
 from backend.app.flags import enabled, feature
@@ -408,7 +409,9 @@ def order_pdf(order_id: str, db: DB, me: Me, theme: str = Query("light", pattern
         raise HTTPException(409, "reportNotReady")
     document = decrypt(row.document_enc)
     filename = pdf_filename(document["name"], row.lang)
-    return Response(render_pdf(document, row.lang, theme), media_type="application/pdf",
+    with load.pdf_slot(me.id):
+        content = render_pdf(document, row.lang, theme)
+    return Response(content, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})  # fmt: skip
 
 

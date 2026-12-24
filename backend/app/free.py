@@ -421,7 +421,8 @@ def matching_pdf(
             raise HTTPException(401, "not signed in")
     else:
         row = owned(db, Matching, matching_id, current_user(db, authorization))
-    content = pdf.html_to_pdf(matching_html(_matching(row, lang), lang))
+    with load.pdf_slot(row.user_id):
+        content = pdf.html_to_pdf(matching_html(_matching(row, lang), lang))
     return Response(content, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="Matching_{lang}.pdf"'})  # fmt: skip
 
