@@ -1,0 +1,76 @@
+# Behind a reverse proxy that already owns ports 80 and 443 on a server with other apps (docs/DEPLOY_SHARED.md).
+# Used together with the main file, through this line of .env (setup_shared.sh writes it):
+#   COMPOSE_FILE=docker-compose.yml:deploy/docker-compose.shared.yml
+# Needs Docker Compose 2.24.4 or newer (!reset, !override). Paths are relative to the repository root.
+# Nothing is published on the host. Only `kundli-gate` joins the proxy's network, `edge`.
+name: kundli-shared
+
+x-logging: &logging
+  driver: json-file
+  options: {max-size: "10m", max-file: "3"}
+
+services:
+  db:
+    mem_limit: 768m
+    cpus: 1.0
+    logging: *logging
+
+  api:
+    mem_limit: 2g
+    cpus: 1.5
+    logging: *logging
+    environment:
+      PDF_WORKERS: "1"  # each one is a Chromium page
+      DB_POOL_SIZE: "10"
+      CALL_PROVIDER: ""  # no call server in this mode
+    networks:
+      default:
+        aliases: [kundli-shared-api]
+
+  web:
+    mem_limit: 64m
+    cpus: 0.5
+    logging: *logging
+    networks:
+      default:
+        aliases: [kundli-shared-web]
+
+  # replaced by kundli-gate: a service's name is also its DNS name on every network it joins, and `nginx` on a
+  # shared network could be anyone's
+  nginx: !reset null
+
+  kundli-gate:
+    image: nginx:1.27-alpine
+    restart: unless-stopped
+    mem_limit: 64m
+    cpus: 0.5
+    logging: *logging
+    environment:
+      DOMAIN: ${DOMAIN:?set in .env}
+      EDGE_KEY: ${EDGE_KEY:?set in .env}
+    volumes:
+      - ./deploy/nginx/shared.conf.template:/etc/nginx/templates/default.conf.template:ro
+      - ./deploy/nginx/locations.inc:/etc/nginx/kundli/locations.inc:ro
+    depends_on:
+      api: {condition: service_healthy}
+      web: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "nginx", "-t"]
+      interval: 60s
+    networks:
+      default: {}
+      edge:
+        aliases: [kundli-gate]
+
+  # never started here: they publish ports or use the host's network
+  livekit: !reset null
+  coturn: !reset null
+  certbot: !reset null
+
+networks:
+  edge:
+    external: true
+
+volumes:
+  letsencrypt: !reset null
+  certbot_www: !reset null

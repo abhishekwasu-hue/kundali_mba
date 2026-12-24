@@ -4,6 +4,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 [[ $EUID -eq 0 ]] || { echo "Run with sudo."; exit 1; }
+# this script takes ports 80/443 and turns the firewall on: never on the shared server of setup_shared.sh
+if grep -q '^COMPOSE_FILE=.*docker-compose\.shared\.yml' .env 2>/dev/null; then
+  echo "This folder is set up behind another proxy. Use deploy/setup_shared.sh (docs/DEPLOY_SHARED.md)."; exit 1
+fi
 
 echo "== System packages =="
 # minimal server images lack some of these
