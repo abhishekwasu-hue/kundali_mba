@@ -16,6 +16,8 @@ reading the installed package metadata / LICENSE file; add a row before adding a
 | NASA JPL DE440s (`de440s.bsp`) | public domain (US Government work) | no restriction |
 | Pydantic, pydantic-core | MIT | permissive |
 | PyYAML | MIT | permissive |
+| pygeomag 1.1.0 (Python port of the NOAA WMM code) | MIT, Copyright (c) 2023 Justin Myers | permissive |
+| WMM2025 coefficients (`WMM_2025.COF`, bundled in pygeomag), valid 2025.0-2030.0 | public domain ("not licensed or under copyright", NCEI) | no restriction; cite: NOAA NCEI Geomagnetic Modeling Team; British Geological Survey (2024), World Magnetic Model 2025, doi:10.25921/aqfd-sd83 |
 | timezonefinder | MIT | permissive code |
 | timezonefinder-data (boundaries from OpenStreetMap via timezone-boundary-builder) | ODbL-1.0 | allowed; attribution shown on the About screen; share-alike applies only if the boundary database itself is redistributed in changed form |
 | tzdata (IANA) | Apache-2.0 package, public-domain data | permissive |
