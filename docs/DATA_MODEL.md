@@ -44,6 +44,8 @@ addresses, notes) are encrypted.
 | tickets, ticket_messages | user_id, category, status, subject_enc, body_enc, closed_at; kept under a random key after account deletion, purged `TICKET_RETENTION_DAYS` after closing | P | J |
 | referrals, coupons, coupon_uses | code, limits, user_id | P | H |
 | store_items, puja_slots, live_sessions | catalogue written by staff; prices, stock, seats | | G |
+| puja_partners | temple or pandit: name, contact_enc, bank_enc (encrypted), commission_bps; written by staff | | | G |
+| partner_earnings, partner_payouts, partner_payout_items | a partner's share per performed puja and finance's manual transfers; no user data | | | G |
 | store_orders | user_id, kind, ref_id, lines_enc, address_enc, return_reason_enc (both cleared on deletion and N days after completion), total_paise, status, tracking, cancelled_at, closed_at | P | G |
 | content_entries, content_versions | key, lang, state draft/reviewed/published, body | | I |
 | feature_flags, settings, audit_log | who, what, when, before, after | L (audit) | I |

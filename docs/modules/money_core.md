@@ -59,6 +59,22 @@ Refunds to source go to the lot's payment and cannot exceed what remains in it.
 - User choice billing is not built into the app: `play_user_choice` must stay off.
 - Other refunds of store purchases are made in the store and recorded from its notification.
 
+## Puja partners and shipping
+
+- Partners (temple or pandit) are staff records; bank details are encrypted, changed and read by finance only, audited.
+  A puja item is assigned a partner; an order keeps the one assigned when it is marked done.
+- Earning, once, when the puja is done: price before tax minus our commission (the partner's own rate, else
+  `PUJA_COMMISSION_BPS`; neither = nothing is recorded or paid, and the next payout run tries again).
+  Ledger `revenue -> partner_payable`, payable after `dispute_window_days`.
+- A refund reverses the same share of the earning (`partner_reversal`), also when paid out already (netted later);
+  a refund that did not happen puts it back.
+- Payouts are manual bank transfers: run (pending, TDS/TCS and minimum from the astrologer payout settings) ->
+  release with the bank's reference (`partner_payable -> bank + tax_withheld`) -> reverse if the transfer returns.
+- Shipping (`store/shipping.py`): `manual` (default) or `fake` (never in production); no courier is built in.
+  `/webhooks/shipping` needs a valid signature, is idempotent by event id and only moves a parcel forward.
+- The fee (`SHIPPING_FEE_PAISE`, default 0, none from `SHIPPING_FREE_ABOVE_PAISE`) is part of the order total, so it
+  is taxed at the goods rate and returned with a full refund.
+
 ## Refunds, subscriptions and stray money
 
 - Money that cannot buy its order (second or wrong-amount charge) is its own paid payment (`ungranted`, held in
