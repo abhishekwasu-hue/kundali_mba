@@ -280,6 +280,54 @@ const PAGES = {
       ['scheduled', 'live', 'cancelled'].includes(s.state) && ['cancel_live', () => act('cancel_live', [], () => post(`/admin/live/${s.id}/cancel`))],
     ])];
   }],
+  content: ['content.edit', async () => {
+    const {items} = await get('/admin/content');
+    const lang = el('select', {'aria-label': t('f_lang')}, ...['mr', 'hi', 'en'].map((v) => el('option', {value: v}, v)));
+    const key = el('select', {'aria-label': t('p_content')}, ...items.map((i) => el('option', {value: i.key}, i.key + (i.drafts ? ' (' + i.drafts + ')' : ''))));
+    const out = el('div');
+    const open = async () => {
+      const url = `/admin/content/${encodeURIComponent(key.value)}/${lang.value}`;
+      const page = await get(url);
+      const learn = page.key.startsWith('learn:');
+      const words = (body) => learn ? body.body : JSON.stringify(body, null, 2);
+      const box = el('textarea', {rows: 18, 'aria-label': t('f_body')});
+      box.value = words(page.draft ? page.draft.body : page.live);
+      const done = async (send) => { await send(); await open(); say(t('done')); };
+      out.replaceChildren(el('p', {}, t(page.draft ? 'draft_saved' : 'live_text')), box, el('div', {class: 'bar'},
+        button('save_draft', () => done(() => put(url, {body: learn ? {body: box.value} : JSON.parse(box.value), revision: page.draft ? page.draft.revision : 0}))),
+        // what is published is the saved draft that was opened, never unsaved text
+        page.draft ? button('publish', () => act('publish', [], () => post(url + '/publish', {revision: page.draft.revision}))) : null,
+        page.history.length && page.history[0].status === 'published' ? button('withdraw', () => act('withdraw', [], () => post(url + '/withdraw'))) : null),
+        ...section('history', table(page.history.map((v) => ({version: v.version, status: v.status, published_at: v.published_at, by: v.published_by, body: v.body})), (v) => [
+          ['view', async () => show('view', words(v.body))],
+        ])));
+    };
+    return [el('div', {class: 'bar'}, key, lang, button('view', open)), out];
+  }],
+  banners: ['content.edit', async () => {
+    const {items, links} = await get('/admin/banners');
+    const local = (v) => v ? new Date(new Date(v) - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    const fields = (b) => [['lang', 'select', [b.lang || 'mr', 'mr', 'hi', 'en'].filter((v, i, a) => a.indexOf(v) === i)], ['title', 'text', b.title || ''],
+      ['body', 'textarea', b.body || ''], ['link', 'select', [b.link || '', '', ...links].filter((v, i, a) => a.indexOf(v) === i)],
+      ['starts_at', 'datetime-local', local(b.starts_at)], ['ends_at', 'datetime-local', local(b.ends_at)], ['active', 'select', b.active === false ? ['no', 'yes'] : ['yes', 'no']]];
+    const data = (v) => ({...v, starts_at: new Date(v.starts_at).toISOString(), ends_at: new Date(v.ends_at).toISOString(), active: v.active === 'yes'});
+    return [el('div', {class: 'bar'}, button('add', () => act('add', fields({}), (v) => post('/admin/banners', data(v))))),
+      table(items, (b) => [['edit', () => act('edit', fields(b), (v) => put('/admin/banners/' + b.id, data(v)))]])];
+  }],
+  coupons: ['money.config', async () => {
+    const {items} = await get('/admin/coupons');
+    const when = (v) => v ? new Date(v).toISOString() : null;
+    const num = (v) => v === '' ? null : Number(v);
+    const local = (v) => v ? new Date(new Date(v) - new Date().getTimezoneOffset() * 60000).toISOString().slice(0, 16) : '';
+    const rules = (c) => [['starts_at', 'datetime-local', local(c.starts_at)], ['ends_at', 'datetime-local', local(c.ends_at)],
+      ['total_uses', 'number', c.total_uses ?? ''], ['uses_per_user', 'number', c.uses_per_user ?? 1], ['active', 'select', c.active === false ? ['no', 'yes'] : ['yes', 'no']]];
+    const data = (v) => ({starts_at: when(v.starts_at), ends_at: when(v.ends_at), total_uses: num(v.total_uses), uses_per_user: num(v.uses_per_user), active: v.active === 'yes'});
+    const add = () => act('add', [['code'], ['percent', 'number', ''], ['rupees', 'number', ''], ['products', 'select', ['report', 'subscription', 'both']], ['gateway_offer_id'], ...rules({})],
+      (v) => post('/admin/coupons', {...data(v), code: v.code, percent_off: Number(v.percent), paise_off: Math.round(Number(v.rupees) * 100),
+        products: v.products === 'both' ? ['report', 'subscription'] : [v.products], gateway_offer_id: v.gateway_offer_id}));
+    return [el('div', {class: 'bar'}, button('add', add)),
+      table(items, (c) => [['edit', () => act('edit', rules(c), (v) => put('/admin/coupons/' + c.code, data(v)))]])];
+  }],
   audit: ['audit.view', async () => {
     const out = el('div');
     const actor = el('input', {placeholder: t('f_actor'), 'aria-label': t('f_actor')});
