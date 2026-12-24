@@ -103,3 +103,11 @@ The verses of the Muhurta Chintamani were not found online in readable form. The
 ## V9. Directions by lagna or dasha
 
 None of the chapters read has such a rule, apart from the owner's birth star (Ayadi, muhurta). Samarangana 26.53-55 compares the signs of house and owner; it is noted in `ayadi.yaml` and not used. **Decision:** not built.
+
+## V10. Engine: declination library, outline corners and grid placement
+
+- **Declination.** `pygeomag` 1.1.0 (MIT) bundles `WMM_2025.COF`. Checked against the NCEI [WMM2025 test values](https://www.ncei.noaa.gov/sites/default/files/2025-02/WMM2025testvalues.pdf) (read; the height 0 km rows are in `engine/tests/test_vastu.py`). **Decision:** pinned; dates outside 2025-2029 are computed with a warning.
+- **Brahmasthana and corners (our method, not from a text).** Directions are measured from the area-weighted centroid (shoelace formula) of the outline. The grid fills the bounding rectangle of the outline turned north-up, so it follows the cardinal directions, not the walls. Cut and extended corners are measured against the bounding rectangle aligned with the walls: a gap that takes more than half of one side means the rest of that side is an extension of the far corner; a smaller gap is a cut corner; a narrow middle bay is neither. A square or rectangle has neither.
+- **Entrance.** The side is the one the door's wall faces; on the 81 grid the place along it uses `side_padas.cells`.
+- **Thresholds (provisional).** A room is in a square when it covers a tenth of it; a marma is covered when its point is strictly inside the room; water inside the Brahmasthana has no direction.
+
