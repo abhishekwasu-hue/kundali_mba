@@ -2471,6 +2471,13 @@ health_mind:
 | learn_dasha | BPHS tradition: Vimshottari dasha, in original wording | false |
 | learn_transits | BPHS tradition: transits and Ashtakavarga, in original wording | false |
 | learn_yogas | BPHS tradition: planetary combinations, in original wording | false |
+| learn_vastu-what | General introduction to the Vastu tradition, in original wording | false |
+| learn_vastu-texts | Brihat Samhita, Mayamata, Samarangana Sutradhara and Manasara, described, in original wording | false |
+| learn_vastu-mandala | Brihat Samhita tradition: the mandala of a house, in original wording | false |
+| learn_vastu-directions | Brihat Samhita and Mayamata: places of rooms, water and trees, in original wording | false |
+| learn_vastu-ayadi | Traditional guideline: the Ayadi formulas as given in Manasara, in original wording | false |
+| learn_vastu-using-the-app | Original help text, no classical claim | false |
+| learn_vastu-limits | Original guidance, no classical claim | false |
 
 ## परिशिष्ट इ: नियम कोणत्या कोडवरून (फिंगरप्रिंट)
 
@@ -2496,7 +2503,7 @@ health_mind:
 | `engine/panchang.py` | b5c980fac16a |
 | `engine/daily.py` | 6dc4e4d14fcc |
 | `engine/lunar.py` | 1f94bbdd53aa |
-| `engine/muhurta.py` | 87e13b02e223 |
+| `engine/muhurta.py` | cecb1b798281 |
 | `engine/festivals.py` | b7c77190c415 |
 | `engine/varshaphal.py` | 5ea645e03622 |
 | `engine/timezones.py` | 62a0b451fd57 |

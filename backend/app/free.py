@@ -20,7 +20,7 @@ from backend.app import heavy as load
 from backend.app.config import get_settings
 from backend.app.db import HoroscopeCache, Matching, MuhurtaSearch, Profile, SentenceSeen, now
 from backend.app.deps import DB, Me, client_of, current_user, throttle, token_user, write_limit
-from backend.app.flags import feature
+from backend.app.flags import enabled, feature
 from backend.app.schemas import BirthData
 from backend.app.security import check_download_key, decrypt, encrypt, keyed_hash, limiter, make_download_key, new_id
 from backend.app.service import birth_input
@@ -452,24 +452,32 @@ class MuhurtaIn(BaseModel):
     profile_ids: list[str] = Field([], max_length=4)
 
 
-@router.post("/muhurta", dependencies=[feature("muhurta"), write_limit])
-def muhurta(db: DB, me: Me, body: MuhurtaIn, lang: Lang = "en"):
-    """The search is saved only with storage consent; `id` is null otherwise."""
-    days = (body.end - body.start).days + 1
-    if not (date(1900, 1, 1) <= body.start <= body.end <= date(2100, 12, 31)) or days > get_settings().muhurta_max_days:
+def moon_of(db, me, profile_id: str) -> MoonPosition:
+    chart = chart_of(decrypt(owned(db, Profile, profile_id, me).data_enc)["birth"])
+    return MoonPosition.from_longitude(chart.planets["moon"].longitude)
+
+
+def muhurta_search(me, kind: str, start: date, end: date, latitude: float, longitude: float, moons: list,
+                   utc_offset_minutes: float | None) -> MuhurtaResult:  # fmt: skip
+    """One search, within the limits every search of a person counts against."""
+    days = (end - start).days + 1
+    if not (date(1900, 1, 1) <= start <= end <= date(2100, 12, 31)) or days > get_settings().muhurta_max_days:
         raise HTTPException(422, "dateRange")
-    moons = []
-    for profile_id in body.profile_ids:
-        chart = chart_of(decrypt(owned(db, Profile, profile_id, me).data_enc)["birth"])
-        moons.append(MoonPosition.from_longitude(chart.planets["moon"].longitude))
     try:
         with load.slot():
             if not limiter.allow(f"muhurta:{me.id}", get_settings().muhurta_days_per_hour, cost=days):
                 raise HTTPException(429, "rateLimited")
-            result = engine_call(find_muhurta, body.kind, body.start, body.end, body.place.latitude,
-                                 body.place.longitude, moons, body.place.utc_offset_minutes)  # fmt: skip
+            return engine_call(find_muhurta, kind, start, end, latitude, longitude, moons, utc_offset_minutes)
     except ValueError as error:
         raise HTTPException(422, "noSunrise") from error
+
+
+@router.post("/muhurta", dependencies=[feature("muhurta"), write_limit])
+def muhurta(db: DB, me: Me, body: MuhurtaIn, lang: Lang = "en"):
+    """The search is saved only with storage consent; `id` is null otherwise."""
+    moons = [moon_of(db, me, profile_id) for profile_id in body.profile_ids]
+    result = muhurta_search(me, body.kind, body.start, body.end, body.place.latitude, body.place.longitude, moons,
+                            body.place.utc_offset_minutes)  # fmt: skip
     reply = {"id": None, "result": public_data(result), "text": free_narrator.text("muhurta", lang, result)}
     if notices.active(db, me, "storage"):
         row = MuhurtaSearch(id=new_id(), user_id=me.id, created_at=now(), data_enc=encrypt({
@@ -513,9 +521,14 @@ def _article(db, lang: str, path: Path) -> dict:
     return {"slug": path.stem, "title": title, "body": body}
 
 
+def _shown(db, slug: str) -> bool:
+    """The articles about Vastu go with that module."""
+    return not slug.startswith("vastu-") or enabled(db, "vastu")
+
+
 @router.get("/learn", dependencies=[feature("learn")])
 def learn(db: DB, lang: Lang = "en"):
-    articles = (_article(db, lang, p) for p in sorted((CONTENT / lang).glob("*.md")))
+    articles = (_article(db, lang, p) for p in sorted((CONTENT / lang).glob("*.md")) if _shown(db, p.stem))
     items = [{k: a[k] for k in ("slug", "title")} for a in articles]
     return {"items": items, "next_cursor": None}
 
@@ -523,6 +536,6 @@ def learn(db: DB, lang: Lang = "en"):
 @router.get("/learn/{slug}", dependencies=[feature("learn")])
 def learn_article(slug: str, db: DB, lang: Lang = "en"):
     path = CONTENT / lang / f"{slug}.md"
-    if not SLUG.fullmatch(slug) or not path.is_file():
+    if not SLUG.fullmatch(slug) or not path.is_file() or not _shown(db, slug):
         raise HTTPException(404, "not found")
     return _article(db, lang, path)

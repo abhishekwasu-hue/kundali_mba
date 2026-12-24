@@ -3165,4 +3165,1344 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bankDetailsSet => 'You are paid by bank transfer; a gateway account does not apply.';
+
+  @override
+  String get vastuRptTitle => 'Vastu report';
+
+  @override
+  String get vastuRptProperty => 'Property details';
+
+  @override
+  String get vastuRptName => 'Name';
+
+  @override
+  String get vastuRptType => 'Type';
+
+  @override
+  String get vastuRptAddress => 'Address';
+
+  @override
+  String get vastuRptPlace => 'Town / city';
+
+  @override
+  String get vastuRptYear => 'Year built or planned';
+
+  @override
+  String get vastuRptFloor => 'Floor';
+
+  @override
+  String get vastuRptFacing => 'Main entrance faces';
+
+  @override
+  String get vastuRptSummary => 'Summary';
+
+  @override
+  String get vastuRptStrengths => 'Strengths';
+
+  @override
+  String get vastuRptLookAt => 'Things to look at';
+
+  @override
+  String get vastuRptPlan => 'Plan with the Vastu Purusha Mandala';
+
+  @override
+  String get vastuRptNoPlan => 'No plan is drawn yet. Add the plan and its north to see this part.';
+
+  @override
+  String get vastuRptCompass => 'Compass reading';
+
+  @override
+  String get vastuRptMagnetic => 'Magnetic heading';
+
+  @override
+  String get vastuRptDeclination => 'Magnetic declination';
+
+  @override
+  String get vastuRptTrue => 'True heading';
+
+  @override
+  String get vastuRptNoCompass => 'No compass reading is recorded.';
+
+  @override
+  String get vastuRptChecks => 'Checks by category';
+
+  @override
+  String vastuRptNotChecked(String count) {
+    return 'Rules not checked for missing information: $count.';
+  }
+
+  @override
+  String get vastuRptAyadi => 'Ayadi calculation';
+
+  @override
+  String vastuRptAyadiNote(String length, String breadth) {
+    return 'From the outer rectangle of the plan: length $length, breadth $breadth.';
+  }
+
+  @override
+  String get vastuRptNoStar => 'Link the owner’s kundli to compare with the birth star.';
+
+  @override
+  String get vastuRptMuhurta => 'Muhurta';
+
+  @override
+  String get vastuRptNoMuhurta => 'No muhurta is listed here. Choose dates in the Muhurta part of the app.';
+
+  @override
+  String get vastuRptLadder => 'Order of suggestions';
+
+  @override
+  String get vastuRptLadder1 =>
+      'First, changes that cost nothing: what each room is used for, where furniture stands, keeping a space clean and open.';
+
+  @override
+  String get vastuRptLadder2 => 'Then low-cost changes that leave the structure as it is.';
+
+  @override
+  String get vastuRptLadder3 =>
+      'For any structural change, consult a qualified architect or engineer and follow local building rules.';
+
+  @override
+  String get vastuRptAppendix => 'Source citations';
+
+  @override
+  String get vastuRptChapter => 'chapter';
+
+  @override
+  String get vastuRptVerse => 'verse';
+
+  @override
+  String get vastuRptVerified => 'checked in the source';
+
+  @override
+  String get vastuRptTraditional => 'traditional guideline';
+
+  @override
+  String get vastuRptUnit_ft => 'ft';
+
+  @override
+  String get vastuRptUnit_m => 'm';
+
+  @override
+  String vastuRptAyadiHasta(String length, String breadth, String cm) {
+    return 'Counted in whole hasta: $length × $breadth hasta (1 hasta = $cm cm).';
+  }
+
+  @override
+  String vastuRptAyaMore(String aya, String vyaya) {
+    return 'Aya ($aya) is more than vyaya ($vyaya).';
+  }
+
+  @override
+  String vastuRptAyaNotMore(String aya, String vyaya) {
+    return 'Aya ($aya) is not more than vyaya ($vyaya).';
+  }
+
+  @override
+  String get vastuRptAyaVyaya => 'Aya and vyaya';
+
+  @override
+  String vastuRptBirthStar(String birth, String house) {
+    return 'Birth star: $birth; star of the house: $house.';
+  }
+
+  @override
+  String get vastuRptBirthRelation => 'Relation to the birth star';
+
+  @override
+  String get vastuRptFormulaNote =>
+      'These formulas are a traditional guideline; they have not been checked in the source text.';
+
+  @override
+  String vastuRptAyadiCounts(String favourable, String neutral, String attention) {
+    return 'The counts above include the Ayadi checks: favourable $favourable, neutral $neutral, needs attention $attention.';
+  }
+
+  @override
+  String vastuRptAyadiLook(String what) {
+    return 'To look at in the Ayadi calculation: $what.';
+  }
+
+  @override
+  String vastuRptCornerCut(String corner) {
+    return '$corner corner cut';
+  }
+
+  @override
+  String vastuRptCornerExtended(String corner) {
+    return '$corner corner extended';
+  }
+
+  @override
+  String get vastuRptCentre => 'Centre of the mandala';
+
+  @override
+  String get vastuRptMarma => 'Marma points';
+
+  @override
+  String get vastuRptCategory => 'Category';
+
+  @override
+  String vastuRptPage(String page) {
+    return 'p. $page';
+  }
+
+  @override
+  String get vastuRptMiddle => 'Centre';
+
+  @override
+  String vastuRptNoRuleRooms(String what) {
+    return 'This app has no rule from the texts about these rooms: $what.';
+  }
+
+  @override
+  String vastuRptSilentRooms(String what) {
+    return 'No rule speaks about these rooms where they are now: $what.';
+  }
+
+  @override
+  String vastuRptSilentTrees(String what) {
+    return 'No rule speaks about these trees where they stand: $what.';
+  }
+
+  @override
+  String get vastuRptSubject => 'Subject';
+
+  @override
+  String get vastuRptClosing => 'Your own care and effort matter most in keeping a home clean, open and happy.';
+
+  @override
+  String get vastuRptText_brihat_samhita => 'Brihat Samhita';
+
+  @override
+  String get vastuRptText_mayamata => 'Mayamata';
+
+  @override
+  String get vastuRptText_manasara => 'Manasara';
+
+  @override
+  String get vastuRptText_samarangana_sutradhara => 'Samarangana Sutradhara';
+
+  @override
+  String get vastuRptText_muhurta_tradition => 'Muhurta tradition';
+
+  @override
+  String get vastuRptText_modern_convention => 'Modern convention';
+
+  @override
+  String get vastuRptBand_favourable => 'Favourable';
+
+  @override
+  String get vastuRptBand_neutral => 'Neutral';
+
+  @override
+  String get vastuRptBand_needs_attention => 'Needs attention';
+
+  @override
+  String get vastuRptBand_not_checked => 'Not checked';
+
+  @override
+  String get vastuRptType_house => 'House';
+
+  @override
+  String get vastuRptType_flat => 'Flat';
+
+  @override
+  String get vastuRptType_plot => 'Plot';
+
+  @override
+  String get vastuRptType_shop => 'Shop';
+
+  @override
+  String get vastuRptType_office => 'Office';
+
+  @override
+  String get vastuRptType_factory => 'Factory / godown';
+
+  @override
+  String get vastuRptDir_N => 'North';
+
+  @override
+  String get vastuRptDir_NE => 'North-east';
+
+  @override
+  String get vastuRptDir_E => 'East';
+
+  @override
+  String get vastuRptDir_SE => 'South-east';
+
+  @override
+  String get vastuRptDir_S => 'South';
+
+  @override
+  String get vastuRptDir_SW => 'South-west';
+
+  @override
+  String get vastuRptDir_W => 'West';
+
+  @override
+  String get vastuRptDir_NW => 'North-west';
+
+  @override
+  String get vastuRptCat_site => 'Site';
+
+  @override
+  String get vastuRptCat_slope => 'Slope';
+
+  @override
+  String get vastuRptCat_soil_test => 'Soil test (traditional)';
+
+  @override
+  String get vastuRptCat_shape => 'Shape';
+
+  @override
+  String get vastuRptCat_mandala => 'Mandala';
+
+  @override
+  String get vastuRptCat_entrance => 'Entrance';
+
+  @override
+  String get vastuRptCat_room_placement => 'Room placement';
+
+  @override
+  String get vastuRptCat_water => 'Water';
+
+  @override
+  String get vastuRptCat_trees => 'Trees';
+
+  @override
+  String get vastuRptCat_ayadi => 'Ayadi';
+
+  @override
+  String get vastuRptCat_muhurta => 'Muhurta';
+
+  @override
+  String get vastuRptCat_construction_order => 'Order of building';
+
+  @override
+  String get vastuPlanNeeded => 'First add the outline of the plan and its north.';
+
+  @override
+  String get vastuVersionConflict => 'This plan was changed elsewhere. Open it again and make your change.';
+
+  @override
+  String get vastuPlaceNeeded => 'First choose the place of this property.';
+
+  @override
+  String get vastuLimit => 'The largest number of properties is saved. Remove one to add another.';
+
+  @override
+  String get vastuImageLimit => 'The limit of saved plan files is reached. Remove one to add another.';
+
+  @override
+  String get vastuReadings => 'The readings do not agree. Please measure again.';
+
+  @override
+  String get vastuDimensions => 'These measurements cannot be used. Please change them.';
+
+  @override
+  String get vastuSessionClosed => 'A property can be shown only in an open consultation.';
+
+  @override
+  String get vastuExpertNeeded => 'Choose a Vastu expert.';
+
+  @override
+  String get vastuAlreadyShared => 'Another property is already shared in this consultation.';
+
+  @override
+  String get vastu => 'Vastu';
+
+  @override
+  String get vastuIntro => 'Draw the plan of your home, flat or shop and see what matches the tradition.';
+
+  @override
+  String get vastuDisclaimer =>
+      'Traditional guidance; not engineering, medical, legal or financial advice, and no promise of any result.';
+
+  @override
+  String get vastuAddProperty => 'Add a property';
+
+  @override
+  String get vastuEditProperty => 'Edit property';
+
+  @override
+  String get vastuDeleteProperty => 'Delete this property';
+
+  @override
+  String get vastuNoProperties => 'No property yet. Add your first one to begin.';
+
+  @override
+  String get vastuSiteGuide => 'Choosing a site and soil tests';
+
+  @override
+  String get vastuType => 'Type';
+
+  @override
+  String get vastuType_house => 'House';
+
+  @override
+  String get vastuType_flat => 'Flat';
+
+  @override
+  String get vastuType_plot => 'Plot';
+
+  @override
+  String get vastuType_shop => 'Shop';
+
+  @override
+  String get vastuType_office => 'Office';
+
+  @override
+  String get vastuType_factory => 'Factory or godown';
+
+  @override
+  String get vastuName => 'Name (for example, Our home)';
+
+  @override
+  String get vastuPlace => 'City or place';
+
+  @override
+  String get vastuOwner => 'Owner\'s profile';
+
+  @override
+  String get vastuSpouse => 'Spouse\'s profile (optional)';
+
+  @override
+  String get vastuNobody => 'None chosen';
+
+  @override
+  String get vastuYear => 'Year built or planned';
+
+  @override
+  String get vastuFloorOfHome => 'Floor number (optional)';
+
+  @override
+  String get vastuFacing => 'Main door faces';
+
+  @override
+  String get vastuNotKnown => 'Not known';
+
+  @override
+  String get vastuHistory => 'Change history';
+
+  @override
+  String get vastuField_type => 'Type';
+
+  @override
+  String get vastuField_name => 'Name';
+
+  @override
+  String get vastuField_place => 'Place';
+
+  @override
+  String get vastuField_lat => 'Latitude';
+
+  @override
+  String get vastuField_lon => 'Longitude';
+
+  @override
+  String get vastuField_owner_profile_id => 'Owner\'s profile';
+
+  @override
+  String get vastuField_spouse_profile_id => 'Spouse\'s profile';
+
+  @override
+  String get vastuField_year => 'Year';
+
+  @override
+  String get vastuField_floor => 'Floor';
+
+  @override
+  String get vastuField_facing => 'Door direction';
+
+  @override
+  String get vastuZone_N => 'North';
+
+  @override
+  String get vastuZone_NE => 'North-east';
+
+  @override
+  String get vastuZone_E => 'East';
+
+  @override
+  String get vastuZone_SE => 'South-east';
+
+  @override
+  String get vastuZone_S => 'South';
+
+  @override
+  String get vastuZone_SW => 'South-west';
+
+  @override
+  String get vastuZone_W => 'West';
+
+  @override
+  String get vastuZone_NW => 'North-west';
+
+  @override
+  String get vastuZone_center => 'Centre';
+
+  @override
+  String get vastuFloor => 'Choose floor';
+
+  @override
+  String get vastuGroundFloor => 'Ground floor';
+
+  @override
+  String vastuFloorN(String n) {
+    return 'Floor $n';
+  }
+
+  @override
+  String get vastuTabPlan => 'Plan';
+
+  @override
+  String get vastuTabCompass => 'Compass';
+
+  @override
+  String get vastuTabMandala => 'Mandala';
+
+  @override
+  String get vastuTabChecks => 'Checks';
+
+  @override
+  String get vastuTabAyadi => 'Ayadi';
+
+  @override
+  String get vastuToolSelect => 'Select / move';
+
+  @override
+  String get vastuToolOutline => 'Outline';
+
+  @override
+  String get vastuToolRoom => 'Room';
+
+  @override
+  String get vastuDoor => 'Main door';
+
+  @override
+  String get vastuToolWater => 'Water';
+
+  @override
+  String get vastuToolTree => 'Tree';
+
+  @override
+  String get vastuToolNorth => 'North arrow';
+
+  @override
+  String get vastuNorthShort => 'N';
+
+  @override
+  String get vastuRectangle => 'Rectangle outline';
+
+  @override
+  String get vastuFinishOutline => 'Finish outline';
+
+  @override
+  String get vastuWidth => 'Width (across)';
+
+  @override
+  String get vastuDepth => 'Depth (top to bottom)';
+
+  @override
+  String get vastuUndo => 'Undo';
+
+  @override
+  String get vastuRedo => 'Redo';
+
+  @override
+  String get vastuZoomIn => 'Zoom in';
+
+  @override
+  String get vastuZoomOut => 'Zoom out';
+
+  @override
+  String get vastuFit => 'Show whole plan';
+
+  @override
+  String get vastuSnap => 'Snap to grid';
+
+  @override
+  String get vastuDetails => 'Site details';
+
+  @override
+  String get vastuRoomList => 'Room list';
+
+  @override
+  String get vastuUpload => 'Add plan image';
+
+  @override
+  String get vastuRemoveImage => 'Remove image';
+
+  @override
+  String get vastuImageSmaller => 'Smaller image';
+
+  @override
+  String get vastuImageLarger => 'Larger image';
+
+  @override
+  String get vastuPdfStored => 'PDF saved; add a PNG or JPG to trace over it.';
+
+  @override
+  String get vastuBadFile => 'Choose a PNG, JPG or PDF file up to 5 MB.';
+
+  @override
+  String get vastuSaving => 'Saving';
+
+  @override
+  String get vastuUnsaved => 'Not saved yet';
+
+  @override
+  String get vastuSaveFailed => 'Not saved';
+
+  @override
+  String get vastuConflict => 'Plan changed elsewhere';
+
+  @override
+  String get vastuReload => 'Load latest';
+
+  @override
+  String get vastuHintSelect => 'Tap a room; drag to move. Pinch to zoom.';
+
+  @override
+  String get vastuHintOutline => 'Tap the corners in order (at least 3), or use a rectangle.';
+
+  @override
+  String get vastuHintRoom => 'Drag to draw a room, or tap.';
+
+  @override
+  String get vastuHintPoint => 'Tap the place on the plan.';
+
+  @override
+  String vastuHintNorth(String deg) {
+    return 'Drag towards north ($deg°).';
+  }
+
+  @override
+  String get vastuNoRooms => 'No rooms drawn yet.';
+
+  @override
+  String vastuPlanSummary(String corners, String rooms, String north) {
+    return 'Plan: $corners corners; rooms: $rooms; north $north°';
+  }
+
+  @override
+  String get vastuRoom_entrance => 'Entrance';
+
+  @override
+  String get vastuRoom_kitchen => 'Kitchen';
+
+  @override
+  String get vastuRoom_puja => 'Puja room';
+
+  @override
+  String get vastuRoom_master_bedroom => 'Master bedroom';
+
+  @override
+  String get vastuRoom_bedroom => 'Bedroom';
+
+  @override
+  String get vastuRoom_toilet => 'Toilet';
+
+  @override
+  String get vastuRoom_bathroom => 'Bathroom';
+
+  @override
+  String get vastuRoom_living => 'Living room';
+
+  @override
+  String get vastuRoom_dining => 'Dining';
+
+  @override
+  String get vastuRoom_store => 'Grain store';
+
+  @override
+  String get vastuRoom_staircase => 'Staircase';
+
+  @override
+  String get vastuRoom_overhead_tank => 'Overhead tank';
+
+  @override
+  String get vastuRoom_underground_tank => 'Underground tank or borewell';
+
+  @override
+  String get vastuRoom_septic_tank => 'Septic tank';
+
+  @override
+  String get vastuRoom_balcony => 'Balcony';
+
+  @override
+  String get vastuRoom_open_space => 'Open space';
+
+  @override
+  String get vastuRoom_parking => 'Parking';
+
+  @override
+  String get vastuRoom_study => 'Study or office';
+
+  @override
+  String get vastuRoom_guest_room => 'Guest room';
+
+  @override
+  String get vastuRoom_utensil_store => 'Utensil store';
+
+  @override
+  String get vastuRoom_treasury => 'Treasury';
+
+  @override
+  String get vastuTree_peepal => 'Peepal';
+
+  @override
+  String get vastuTree_banyan => 'Banyan';
+
+  @override
+  String get vastuTree_udumbara => 'Udumbara (cluster fig)';
+
+  @override
+  String get vastuTree_plaksha => 'Plaksha';
+
+  @override
+  String get vastuTree_thorny => 'Thorny tree';
+
+  @override
+  String get vastuTree_milky => 'Milky tree';
+
+  @override
+  String get vastuTree_fruit => 'Fruit tree';
+
+  @override
+  String get vastuUnits => 'Unit';
+
+  @override
+  String get vastuUnit_ft => 'Feet';
+
+  @override
+  String get vastuUnit_m => 'Metres';
+
+  @override
+  String get vastuUnit_hasta => 'Hasta';
+
+  @override
+  String get vastuNorthDegrees => 'North, clockwise from the plan\'s top (degrees)';
+
+  @override
+  String get vastuSlope => 'Ground falls towards';
+
+  @override
+  String get vastuLevel => 'Level';
+
+  @override
+  String get vastuSiteTests => 'Site tests';
+
+  @override
+  String get vastuTest_pit_refill => 'Pit refill test';
+
+  @override
+  String get vastuTest_pit_water => 'Water test';
+
+  @override
+  String get vastuTest_flower => 'Flower test';
+
+  @override
+  String get vastuTest_soil_colour => 'Soil colour';
+
+  @override
+  String get vastuTest_soil_smell => 'Soil smell';
+
+  @override
+  String get vastuResult_surplus => 'Earth left over';
+
+  @override
+  String get vastuResult_equal => 'Just fills the pit';
+
+  @override
+  String get vastuResult_deficit => 'Earth falls short';
+
+  @override
+  String get vastuResult_full => 'Level hardly falls';
+
+  @override
+  String get vastuResult_partial => 'Falls a little';
+
+  @override
+  String get vastuResult_dry => 'Pit is dry';
+
+  @override
+  String get vastuResult_fresh => 'Flowers stay fresh';
+
+  @override
+  String get vastuResult_faded => 'Flowers fade';
+
+  @override
+  String get vastuResult_white => 'White';
+
+  @override
+  String get vastuResult_red => 'Red';
+
+  @override
+  String get vastuResult_yellow => 'Yellow';
+
+  @override
+  String get vastuResult_black => 'Black';
+
+  @override
+  String get vastuResult_mixed => 'Mixed';
+
+  @override
+  String get vastuResult_pleasant => 'Pleasant';
+
+  @override
+  String get vastuResult_unpleasant => 'Unpleasant';
+
+  @override
+  String get vastuObstructions => 'Opposite the main door';
+
+  @override
+  String get vastuObstruction_tree => 'Tree';
+
+  @override
+  String get vastuObstruction_road => 'Road';
+
+  @override
+  String get vastuObstruction_corner => 'Building corner';
+
+  @override
+  String get vastuObstruction_well => 'Well';
+
+  @override
+  String get vastuObstruction_pillar => 'Pillar';
+
+  @override
+  String get vastuObstruction_temple => 'Temple';
+
+  @override
+  String get vastuObstruction_water_drain => 'Water drain';
+
+  @override
+  String get vastuObstruction_mud => 'Mud';
+
+  @override
+  String get vastuObstruction_crossroad => 'Crossroad';
+
+  @override
+  String get vastuDoorFaults => 'About the door';
+
+  @override
+  String get vastuDoorFault_self_opening => 'Opens by itself';
+
+  @override
+  String get vastuDoorFault_self_closing => 'Closes by itself';
+
+  @override
+  String get vastuDoorFault_too_large => 'Too large';
+
+  @override
+  String get vastuDoorFault_too_low => 'Too low';
+
+  @override
+  String get vastuDoorFault_door_over_door => 'A door above a door';
+
+  @override
+  String get vastuDoorFault_narrow => 'Narrow';
+
+  @override
+  String get vastuDoorFault_not_closing => 'Does not close';
+
+  @override
+  String get vastuDoorFault_crooked => 'Crooked';
+
+  @override
+  String get vastuDoorFault_bent_in => 'Bent inwards';
+
+  @override
+  String get vastuDoorFault_bent_out => 'Bent outwards';
+
+  @override
+  String get vastuDoorFault_centre => 'Exactly at the centre of the wall';
+
+  @override
+  String get vastuObstructionDistance => 'Distance to the thing opposite';
+
+  @override
+  String get vastuBuildingHeight => 'Height of the building';
+
+  @override
+  String get vastuCompassHow =>
+      'Hold the phone flat, its top pointing the way the top of your plan points. Read at two or three places.';
+
+  @override
+  String get vastuFigure8 => 'For accuracy, move the phone in a figure of 8 a few times.';
+
+  @override
+  String get vastuWaiting => 'Starting the compass';
+
+  @override
+  String vastuAccuracy(String deg) {
+    return 'Estimated accuracy: ±$deg°';
+  }
+
+  @override
+  String get vastuMetalWarning => 'Metal or an appliance seems close; move a little away.';
+
+  @override
+  String get vastuMetalHint => 'Stand away from iron, the fridge, motors and magnets.';
+
+  @override
+  String get vastuDegrees => 'Compass degrees (0 to 360)';
+
+  @override
+  String get vastuDegreesHelp =>
+      'Read the direction of the plan\'s top on a compass. Or turn the north arrow in the Plan tab.';
+
+  @override
+  String get vastuBadDegrees => 'Enter degrees from 0 to 360.';
+
+  @override
+  String get vastuTakeReading => 'Take a reading';
+
+  @override
+  String vastuReadingN(String n, String deg) {
+    return 'Reading $n: $deg';
+  }
+
+  @override
+  String get vastuMoreReadings => 'One more place makes it more reliable.';
+
+  @override
+  String get vastuCalculate => 'Calculate';
+
+  @override
+  String get vastuDirection => 'Direction';
+
+  @override
+  String vastuMagnetic(String deg) {
+    return 'Magnetic: $deg';
+  }
+
+  @override
+  String vastuDeclination(String deg) {
+    return 'Declination: $deg';
+  }
+
+  @override
+  String vastuTrue(String deg) {
+    return 'True direction: $deg';
+  }
+
+  @override
+  String vastuSpread(String deg) {
+    return 'Spread of readings: $deg';
+  }
+
+  @override
+  String vastuZone8(String zone) {
+    return 'Of 8 directions: $zone';
+  }
+
+  @override
+  String vastuZone16(String zone) {
+    return 'Of 16 directions: $zone';
+  }
+
+  @override
+  String get vastuUseNorthHelp => 'If you pointed the way the plan\'s top points, use this on the plan.';
+
+  @override
+  String get vastuUseNorth => 'Use on the plan';
+
+  @override
+  String get vastuNorthSet => 'North is set on the plan.';
+
+  @override
+  String vastuGrid(String n) {
+    return '$n squares';
+  }
+
+  @override
+  String get vastuLayer_grid => 'Grid';
+
+  @override
+  String get vastuLayer_deities => 'Deities';
+
+  @override
+  String get vastuLayer_brahma => 'Brahmasthana';
+
+  @override
+  String get vastuLayer_marmas => 'Marma points';
+
+  @override
+  String get vastuLayer_diagonals => 'Diagonals';
+
+  @override
+  String get vastuLayer_rooms => 'Rooms';
+
+  @override
+  String get vastuNeedOutline => 'Draw the outline in the Plan tab first.';
+
+  @override
+  String vastuSquare(String row, String col) {
+    return 'Row $row, column $col';
+  }
+
+  @override
+  String get vastuTapSquare => 'Tap a square to see its details; pinch to zoom.';
+
+  @override
+  String get vastuInSquares => 'What falls where';
+
+  @override
+  String vastuEntrancePada(String pada) {
+    return 'Main door square: $pada';
+  }
+
+  @override
+  String vastuRoomSquares(String room, String count) {
+    return '$room: $count squares';
+  }
+
+  @override
+  String get vastuBand_favourable => 'Favourable';
+
+  @override
+  String get vastuBand_needs_attention => 'Needs attention';
+
+  @override
+  String get vastuBand_neutral => 'Neutral';
+
+  @override
+  String get vastuBand_not_checked => 'Not checked';
+
+  @override
+  String get vastuStrengths => 'Strengths of your place';
+
+  @override
+  String get vastuLookAt => 'Things to look at';
+
+  @override
+  String get vastuSteps => 'Order of steps';
+
+  @override
+  String get vastuStep_no_cost => 'No cost';
+
+  @override
+  String get vastuStep_low_cost => 'Low cost';
+
+  @override
+  String get vastuStep_professional => 'Consult an architect or engineer';
+
+  @override
+  String get vastuCategory_site => 'Site';
+
+  @override
+  String get vastuCategory_slope => 'Slope';
+
+  @override
+  String get vastuCategory_soil_test => 'Soil test';
+
+  @override
+  String get vastuCategory_shape => 'Shape';
+
+  @override
+  String get vastuCategory_mandala => 'Mandala';
+
+  @override
+  String get vastuCategory_entrance => 'Entrance';
+
+  @override
+  String get vastuCategory_room_placement => 'Room placement';
+
+  @override
+  String get vastuCategory_water => 'Water';
+
+  @override
+  String get vastuCategory_trees => 'Trees';
+
+  @override
+  String get vastuCategory_ayadi => 'Ayadi';
+
+  @override
+  String get vastuCategory_muhurta => 'Muhurta';
+
+  @override
+  String get vastuCategory_construction_order => 'Order of building';
+
+  @override
+  String get vastuFact_north => 'north';
+
+  @override
+  String get vastuFact_outline => 'outline';
+
+  @override
+  String get vastuFact_rooms => 'rooms';
+
+  @override
+  String get vastuFact_entrance => 'main door';
+
+  @override
+  String get vastuFact_obstructions => 'things opposite the door';
+
+  @override
+  String get vastuFact_door_faults => 'notes on the door';
+
+  @override
+  String get vastuFact_water => 'water place';
+
+  @override
+  String get vastuFact_trees => 'trees';
+
+  @override
+  String get vastuFact_slope_down => 'slope of the ground';
+
+  @override
+  String get vastuFact_site_tests => 'site tests';
+
+  @override
+  String vastuMissing(String facts) {
+    return 'To check this, add: $facts';
+  }
+
+  @override
+  String get vastuSource => 'Source';
+
+  @override
+  String get vastuTraditional => 'Traditional guideline';
+
+  @override
+  String get vastuText_brihat_samhita => 'Brihat Samhita';
+
+  @override
+  String get vastuText_mayamata => 'Mayamata';
+
+  @override
+  String get vastuText_samarangana_sutradhara => 'Samarangana Sutradhara';
+
+  @override
+  String get vastuText_manasara => 'Manasara';
+
+  @override
+  String get vastuText_muhurta_tradition => 'Muhurta tradition';
+
+  @override
+  String get vastuText_open_point => 'Open point';
+
+  @override
+  String vastuChapter(String n) {
+    return 'chapter $n';
+  }
+
+  @override
+  String vastuVerse(String n) {
+    return 'verse $n';
+  }
+
+  @override
+  String vastuPageNo(String n) {
+    return 'page $n';
+  }
+
+  @override
+  String vastuVariant(String text) {
+    return 'Another reading: $text';
+  }
+
+  @override
+  String get vastuAyadiIntro => 'See the seven traditional Ayadi values for a length and breadth.';
+
+  @override
+  String get vastuLength => 'Length (longer side)';
+
+  @override
+  String get vastuBreadth => 'Breadth';
+
+  @override
+  String get vastuStar => 'Owner\'s birth star';
+
+  @override
+  String get vastuStarFromKundli => 'From the kundli';
+
+  @override
+  String get vastuFindSizes => 'Find dimensions';
+
+  @override
+  String get vastuNoSizes => 'No nearby size meets every condition; try a slightly different one.';
+
+  @override
+  String vastuSize(String length, String breadth) {
+    return '$length × $breadth';
+  }
+
+  @override
+  String get vastuSizeNeeded => 'Enter the length and breadth.';
+
+  @override
+  String get vastuResult => 'Result';
+
+  @override
+  String get vastuNoVerdict => 'No verdict in the texts';
+
+  @override
+  String get vastuAyaMore => 'Aya is more than vyaya';
+
+  @override
+  String get vastuAyaNotMore => 'Aya is not more than vyaya; try another size';
+
+  @override
+  String vastuStarRelation(String value) {
+    return 'Star relation: $value';
+  }
+
+  @override
+  String get vastuAllFavourable => 'All conditions are favourable';
+
+  @override
+  String get vastuAyadi_aya => 'Aya';
+
+  @override
+  String get vastuAyadi_vyaya => 'Vyaya';
+
+  @override
+  String get vastuAyadi_riksha => 'House star';
+
+  @override
+  String get vastuAyadi_yoni => 'Yoni';
+
+  @override
+  String get vastuAyadi_vara => 'Weekday';
+
+  @override
+  String get vastuAyadi_tithi => 'Tithi';
+
+  @override
+  String get vastuAyadi_amsha => 'Amsha';
+
+  @override
+  String get vastuMuhurtaIntro => 'Find a time for the auspicious steps of building.';
+
+  @override
+  String get vastuMuhurta_bhoomi_puja => 'Bhoomi puja';
+
+  @override
+  String get vastuMuhurta_door_fixing => 'Door fixing';
+
+  @override
+  String get vastuMuhurta_griha_pravesh => 'Griha pravesh';
+
+  @override
+  String get vastuMuhurta_griha_pravesh_renovation => 'Griha pravesh after renovation';
+
+  @override
+  String get vastuReport => 'Report';
+
+  @override
+  String get vastuReportHelp => 'A PDF report with the plan, direction, checks and steps.';
+
+  @override
+  String get vastuDownloadReport => 'Get the PDF report';
+
+  @override
+  String get vastuShareExpert => 'Share with a Vastu expert';
+
+  @override
+  String get vastuShareHelp => 'You can show the plan and results for one consultation.';
+
+  @override
+  String get vastuNoSession => 'Start a consultation with an expert first.';
+
+  @override
+  String get vastuSession => 'Consultation';
+
+  @override
+  String get vastuShareConsent => 'I agree to show my plan and results to the expert of this consultation.';
+
+  @override
+  String get vastuShared => 'Shared with the expert.';
+
+  @override
+  String get vastuSharedTitle => 'Shared property';
+
+  @override
+  String get vastuExpertNotes => 'Expert\'s notes';
+
+  @override
+  String get vastuOutlineSaved => 'The outline was closed and kept.';
+
+  @override
+  String get vastuLeaveTitle => 'Leave without saving?';
+
+  @override
+  String get vastuLeaveAsk => 'Your latest changes are not saved yet. They are lost if you leave.';
+
+  @override
+  String get vastuLeaveYes => 'Leave';
+
+  @override
+  String get vastuReloadAsk => 'The changes on this screen that are not saved will be lost.';
+
+  @override
+  String get vastuConflictHelp => 'This plan was changed elsewhere. Your changes here are not saved.';
+
+  @override
+  String get vastuShowsSaved => 'Not all changes are saved. This shows the saved plan.';
+
+  @override
+  String get vastuAyadiNote =>
+      'These formulas are traditional beliefs; they have not been checked in the original text.';
+
+  @override
+  String vastuPadaName(String side, String n) {
+    return '$side side, number $n';
+  }
+
+  @override
+  String get vastuZone_NNE => 'North-north-east';
+
+  @override
+  String get vastuZone_ENE => 'East-north-east';
+
+  @override
+  String get vastuZone_ESE => 'East-south-east';
+
+  @override
+  String get vastuZone_SSE => 'South-south-east';
+
+  @override
+  String get vastuZone_SSW => 'South-south-west';
+
+  @override
+  String get vastuZone_WSW => 'West-south-west';
+
+  @override
+  String get vastuZone_WNW => 'West-north-west';
+
+  @override
+  String get vastuZone_NNW => 'North-north-west';
+
+  @override
+  String vastuShortPage(String n) {
+    return 'p. $n';
+  }
+
+  @override
+  String get vastuNoRuleTitle => 'Where nothing is said';
+
+  @override
+  String vastuNoRuleRooms(String rooms) {
+    return 'No rule is about these rooms: $rooms';
+  }
+
+  @override
+  String vastuSilentHere(String name) {
+    return '$name: nothing is said about this place.';
+  }
+
+  @override
+  String get vastuLengthShorter =>
+      'Length means the longer side. Here the length is smaller than the breadth; please check that the two are not swapped.';
+
+  @override
+  String get vastuEntranceUnclear =>
+      'The door wall faces almost exactly between two directions, so no place can be given for the door yet. Please measure the direction again.';
+
+  @override
+  String get vastuFact_entrance_unclear => 'unclear door direction';
 }

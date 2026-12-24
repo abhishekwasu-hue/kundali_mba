@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import '../pages.dart';
+import '../vastu/common.dart';
 
 class LearnScreen extends ConsumerWidget {
   const LearnScreen({super.key});
@@ -79,6 +80,8 @@ class ArticleScreen extends ConsumerWidget {
               ),
             ),
           ),
+          // every article of the Vastu module carries its disclaimer, as its screens do
+          if (slug.startsWith('vastu-')) const VastuDisclaimer(),
         ],
       ),
     );

@@ -58,7 +58,7 @@ Written by `python tools/licenses.py --write`; do not edit by hand.
 | watchfiles | 1.3.0 | MIT License |
 | websockets | 17.4 | BSD-3-Clause |
 
-## Dart and Flutter (118)
+## Dart and Flutter (128)
 
 | Package | Version | Licence |
 |---|---|---|
@@ -89,6 +89,14 @@ Written by `python tools/licenses.py --write`; do not edit by hand.
 | ffi | 2.2.0 | BSD-3-Clause |
 | ffi_leak_tracker | 0.1.2 | BSD-3-Clause |
 | file | 7.0.1 | BSD-3-Clause |
+| file_selector | 1.1.0 | BSD-3-Clause |
+| file_selector_android | 0.5.2+13 | Apache-2.0 |
+| file_selector_ios | 0.5.3+7 | BSD-3-Clause |
+| file_selector_linux | 0.9.4+1 | BSD-3-Clause |
+| file_selector_macos | 0.9.5+2 | BSD-3-Clause |
+| file_selector_platform_interface | 2.7.0 | BSD-3-Clause |
+| file_selector_web | 0.9.5 | BSD-3-Clause |
+| file_selector_windows | 0.9.3+6 | BSD-3-Clause |
 | fixnum | 1.1.1 | BSD-3-Clause |
 | flutter_lints | 6.0.0 | BSD-3-Clause (development only) |
 | flutter_riverpod | 3.5.0 | MIT |
@@ -142,6 +150,8 @@ Written by `python tools/licenses.py --write`; do not edit by hand.
 | record_use | 1.1.1 | BSD-3-Clause |
 | riverpod | 3.5.0 | MIT |
 | sdp_transform | 0.4.0 | MIT |
+| sensors_plus | 7.1.1 | BSD-3-Clause |
+| sensors_plus_platform_interface | 2.0.2 | BSD-3-Clause |
 | share_plus | 13.3.1 | BSD-3-Clause |
 | share_plus_platform_interface | 7.2.0 | BSD-3-Clause |
 | shared_preferences | 2.5.6 | BSD-3-Clause |

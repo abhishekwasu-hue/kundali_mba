@@ -1,0 +1,679 @@
+import 'dart:math';
+import 'dart:typed_data';
+
+import 'package:file_selector/file_selector.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../names.dart';
+import '../../state.dart';
+import '../../widgets/common.dart';
+import 'canvas.dart';
+import 'client.dart';
+import 'common.dart';
+import 'plan.dart';
+
+const maxPlanFile = 5 * 1024 * 1024;
+
+/// The content type of a png, jpg or pdf by its first bytes, or null.
+String? planFileType(Uint8List b) {
+  bool starts(List<int> sig) =>
+      b.length >= sig.length && [for (var i = 0; i < sig.length; i++) b[i] == sig[i]].every((x) => x);
+  if (starts(const [0x89, 0x50, 0x4e, 0x47])) return 'image/png';
+  if (starts(const [0xff, 0xd8, 0xff])) return 'image/jpeg';
+  if (starts(const [0x25, 0x50, 0x44, 0x46])) return 'application/pdf';
+  return null;
+}
+
+final pickPlanFileProvider = Provider<Future<Uint8List?> Function()>(
+  (ref) => () async {
+    final file = await openFile(
+      acceptedTypeGroups: const [
+        XTypeGroup(
+          label: 'plan',
+          extensions: ['png', 'jpg', 'jpeg', 'pdf'],
+          mimeTypes: ['image/png', 'image/jpeg', 'application/pdf'],
+        ),
+      ],
+    );
+    return file == null ? null : await file.readAsBytes();
+  },
+);
+
+class PlanTab extends ConsumerStatefulWidget {
+  const PlanTab({super.key, required this.plan});
+
+  final PlanController plan;
+
+  @override
+  ConsumerState<PlanTab> createState() => _PlanTabState();
+}
+
+class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAliveClientMixin {
+  final _canvas = GlobalKey<PlanCanvasState>();
+  PlanTool _tool = PlanTool.select;
+  String _room = 'kitchen', _species = 'peepal';
+  bool _snap = true;
+  Picked? _picked;
+  Uint8List? _image;
+  bool _pdf = false;
+  late double _imageWidth;
+
+  PlanController get plan => widget.plan;
+  String get _widthKey => 'vastuBackdrop_${plan.propertyId}_${plan.floor}';
+
+  @override
+  bool get wantKeepAlive => true;
+
+  @override
+  void initState() {
+    super.initState();
+    _imageWidth = ref.read(prefsProvider).getDouble(_widthKey) ?? 40;
+    _loadImage();
+  }
+
+  Future<void> _loadImage() async {
+    try {
+      final bytes = await ref.read(vastuApiProvider).image(plan.propertyId, plan.floor);
+      if (!mounted || bytes == null) return;
+      final type = planFileType(bytes);
+      setState(() {
+        _pdf = type == 'application/pdf';
+        _image = _pdf ? null : bytes;
+      });
+    } catch (_) {
+      // drawing works without the picture
+    }
+  }
+
+  Future<void> _upload() async {
+    final l = context.l;
+    final bytes = await ref.read(pickPlanFileProvider)();
+    if (bytes == null || !mounted) return;
+    final type = planFileType(bytes);
+    if (type == null || bytes.length > maxPlanFile) return toast(l.vastuBadFile);
+    await run(() async {
+      final api = ref.read(vastuApiProvider);
+      final kept = await withStorage(
+        context,
+        ref.read(apiProvider),
+        () => api.uploadImage(plan.propertyId, plan.floor, bytes, type),
+      );
+      if (!kept || !mounted) return;
+      setState(() {
+        _pdf = type == 'application/pdf';
+        _image = _pdf ? null : bytes;
+      });
+    }, done: l.saved);
+  }
+
+  Future<void> _removeImage() async {
+    final l = context.l;
+    if (!await confirm(context, l.vastuRemoveImage, l.deleteItemAsk, l.remove)) return;
+    if (await run(() => ref.read(vastuApiProvider).deleteImage(plan.propertyId, plan.floor))) {
+      setState(() {
+        _image = null;
+        _pdf = false;
+      });
+    }
+  }
+
+  /// The picture's width is kept in feet and shown in the plan's unit.
+  void _resizeImage(double factor) {
+    setState(() => _imageWidth = (_imageWidth * factor).clamp(5, 1000));
+    ref.read(prefsProvider).setDouble(_widthKey, _imageWidth);
+  }
+
+  void _deletePicked() {
+    final picked = _picked;
+    if (picked == null) return;
+    plan.edit((d) {
+      switch (picked.kind) {
+        case 'door':
+          d['entrance'] = null;
+        case 'room':
+          (d['rooms'] as List).removeAt(picked.index);
+        case 'tree':
+          (d['trees'] as List).removeAt(picked.index);
+        case 'water':
+          (d['water'] as List).removeAt(picked.index);
+      }
+    });
+    setState(() => _picked = null);
+  }
+
+  /// Leaving the outline tool saves what can be saved.
+  void _choose(PlanTool tool) {
+    if (_tool == PlanTool.outline && tool != _tool && plan.closeDraft()) toast(context.l.vastuOutlineSaved);
+    setState(() => _tool = tool);
+  }
+
+  /// A plain rectangle from two measured sides: the quickest start.
+  Future<void> _rectangle() async {
+    final size = await showDialog<(double, double)>(context: context, builder: (_) => const _SizeDialog());
+    if (size == null) return;
+    final (w, d) = size;
+    plan.draft = const [];
+    plan.edit(
+      (data) => data['outline'] = [
+        [0, 0],
+        [w, 0],
+        [w, d],
+        [0, d],
+      ],
+    );
+    WidgetsBinding.instance.addPostFrameCallback(
+      (_) => _canvas.currentState?.setState(() => _canvas.currentState!.fit()),
+    );
+  }
+
+  void _sheet(Widget Function() child) => showModalBottomSheet<void>(
+    context: context,
+    isScrollControlled: true,
+    showDragHandle: true,
+    useSafeArea: true,
+    // built anew on every change, so that the lists and choices inside are never stale
+    builder: (_) => ListenableBuilder(listenable: plan, builder: (_, _) => child()),
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    super.build(context);
+    final l = context.l;
+    return ListenableBuilder(
+      listenable: plan,
+      builder: (context, _) {
+        if (plan.state == SaveState.loading) return const Skeleton(rows: 4);
+        if (!plan.ready) {
+          return Notice(
+            icon: Icons.cloud_off_outlined,
+            message: context.message(plan.error!),
+            action: l.retry,
+            onAction: plan.load,
+          );
+        }
+        final picked = _picked != null && _exists(_picked!) ? _picked : null;
+        final tools = {
+          PlanTool.select: (Icons.pan_tool_alt_outlined, l.vastuToolSelect),
+          PlanTool.outline: (Icons.polyline_outlined, l.vastuToolOutline),
+          PlanTool.room: (Icons.crop_square, l.vastuToolRoom),
+          PlanTool.door: (Icons.door_front_door_outlined, l.vastuDoor),
+          PlanTool.water: (Icons.water_drop_outlined, l.vastuToolWater),
+          PlanTool.tree: (Icons.park_outlined, l.vastuToolTree),
+          PlanTool.north: (Icons.navigation_outlined, l.vastuToolNorth),
+        };
+        return Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            _Strip(
+              children: [
+                for (final e in tools.entries)
+                  ChoiceChip(
+                    key: ValueKey('tool_${e.key.name}'),
+                    avatar: Icon(e.value.$1, size: 18),
+                    label: Text(e.value.$2),
+                    selected: _tool == e.key,
+                    onSelected: (_) => _choose(e.key),
+                  ),
+              ],
+            ),
+            if (plan.state == SaveState.conflict)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+                child: Row(
+                  children: [
+                    Icon(Icons.sync_problem_outlined, color: context.tokens.attention),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(l.vastuConflictHelp, style: context.text.bodySmall)),
+                    FilledButton(onPressed: _reload, child: Text(l.vastuReload)),
+                  ],
+                ),
+              ),
+            // one fixed height for every tool, so that the drawing below does not move
+            SizedBox(
+              height: 56 * max(1.0, MediaQuery.textScalerOf(context).scale(14) / 14),
+              child: _Strip(
+                children: [
+                  // first, so that they are on the screen of a narrow phone
+                  if (_tool == PlanTool.outline) ...[
+                    if (plan.draft.length >= 3)
+                      FilledButton(onPressed: plan.closeDraft, child: Text(l.vastuFinishOutline)),
+                    if (plan.draft.isNotEmpty)
+                      IconButton(
+                        tooltip: l.cancel,
+                        onPressed: () => plan.setDraft(const []),
+                        icon: const Icon(Icons.close),
+                      ),
+                    OutlinedButton(onPressed: _rectangle, child: Text(l.vastuRectangle)),
+                  ],
+                  if (picked != null)
+                    OutlinedButton.icon(
+                      onPressed: _deletePicked,
+                      icon: const Icon(Icons.delete_outline),
+                      label: Text(l.remove),
+                    ),
+                  if (_tool == PlanTool.room || picked?.kind == 'room')
+                    DropdownButton<String>(
+                      key: const ValueKey('roomType'),
+                      value: picked?.kind == 'room' ? '${(plan.rooms[picked!.index] as Map)['type']}' : _room,
+                      itemHeight: null,
+                      items: [
+                        for (final r in {
+                          ...roomTypes,
+                          if (picked?.kind == 'room') '${(plan.rooms[picked!.index] as Map)['type']}',
+                        })
+                          DropdownMenuItem(value: r, child: Text(vk(context, 'vastuRoom', r))),
+                      ],
+                      onChanged: (v) {
+                        if (v == null) return;
+                        if (picked?.kind == 'room') {
+                          plan.edit((d) => ((d['rooms'] as List)[picked!.index] as Map)['type'] = v);
+                        }
+                        setState(() => _room = v);
+                      },
+                    ),
+                  if (_tool == PlanTool.tree)
+                    DropdownButton<String>(
+                      value: _species,
+                      itemHeight: null,
+                      items: [
+                        for (final s in treeSpecies)
+                          DropdownMenuItem(value: s, child: Text(vk(context, 'vastuTree', s))),
+                      ],
+                      onChanged: (v) => setState(() => _species = v ?? _species),
+                    ),
+                  _SaveStatus(plan, onReload: _reload),
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
+              // always two lines high, for the same reason
+              child: Stack(
+                children: [
+                  ExcludeSemantics(
+                    child: Opacity(opacity: 0, child: Text(' \n ', style: context.text.bodySmall)),
+                  ),
+                  Text(_hint(context), style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+                ],
+              ),
+            ),
+            Expanded(
+              child: PlanCanvas(
+                key: _canvas,
+                plan: plan,
+                tool: _tool,
+                roomType: _room,
+                species: _species,
+                snap: _snap,
+                draft: plan.draft,
+                picked: picked,
+                onPicked: (p) => setState(() => _picked = p),
+                onDraft: plan.setDraft,
+                backdrop: _image,
+                backdropWidth: _imageWidth * (plan.data['units'] == 'm' ? feetInMetres : 1),
+              ),
+            ),
+            _Strip(
+              children: [
+                IconButton(
+                  key: const ValueKey('undo'),
+                  tooltip: l.vastuUndo,
+                  onPressed: plan.canUndo ? () => _history(plan.undo) : null,
+                  icon: const Icon(Icons.undo),
+                ),
+                IconButton(
+                  key: const ValueKey('redo'),
+                  tooltip: l.vastuRedo,
+                  onPressed: plan.canRedo ? () => _history(plan.redo) : null,
+                  icon: const Icon(Icons.redo),
+                ),
+                IconButton(
+                  tooltip: l.vastuZoomIn,
+                  onPressed: () => _canvas.currentState?.zoom(1.25),
+                  icon: const Icon(Icons.zoom_in),
+                ),
+                IconButton(
+                  tooltip: l.vastuZoomOut,
+                  onPressed: () => _canvas.currentState?.zoom(.8),
+                  icon: const Icon(Icons.zoom_out),
+                ),
+                IconButton(
+                  tooltip: l.vastuFit,
+                  onPressed: () => _canvas.currentState?.setState(() => _canvas.currentState!.fit()),
+                  icon: const Icon(Icons.fit_screen_outlined),
+                ),
+                FilterChip(label: Text(l.vastuSnap), selected: _snap, onSelected: (v) => setState(() => _snap = v)),
+                OutlinedButton.icon(
+                  key: const ValueKey('siteDetails'),
+                  onPressed: () => _sheet(() => _Details(plan: plan)),
+                  icon: const Icon(Icons.tune),
+                  label: Text(l.vastuDetails),
+                ),
+                OutlinedButton.icon(
+                  onPressed: () => _sheet(() => _Rooms(plan: plan, onRemoved: () => setState(() => _picked = null))),
+                  icon: const Icon(Icons.list),
+                  label: Text(l.vastuRoomList),
+                ),
+                OutlinedButton.icon(
+                  key: const ValueKey('upload'),
+                  onPressed: busy ? null : _upload,
+                  icon: const Icon(Icons.upload_file),
+                  label: Text(l.vastuUpload),
+                ),
+                if (_image != null) ...[
+                  IconButton(
+                    tooltip: l.vastuImageSmaller,
+                    onPressed: () => _resizeImage(.9),
+                    icon: const Icon(Icons.photo_size_select_small),
+                  ),
+                  IconButton(
+                    tooltip: l.vastuImageLarger,
+                    onPressed: () => _resizeImage(1.1),
+                    icon: const Icon(Icons.photo_size_select_large),
+                  ),
+                ],
+                if (_image != null || _pdf) TextButton(onPressed: _removeImage, child: Text(l.vastuRemoveImage)),
+                if (_pdf) Text(l.vastuPdfStored, style: context.text.bodySmall),
+              ],
+            ),
+          ],
+        );
+      },
+    );
+  }
+
+  /// Undo and redo may remove or reorder what was selected.
+  void _history(void Function() step) {
+    step();
+    setState(() => _picked = null);
+  }
+
+  Future<void> _reload() async {
+    final l = context.l;
+    if (!await confirm(context, l.vastuReload, l.vastuReloadAsk, l.vastuReload)) return;
+    setState(() => _picked = null);
+    await plan.load();
+  }
+
+  bool _exists(Picked p) => switch (p.kind) {
+    'room' => p.index < plan.rooms.length,
+    'tree' => p.index < plan.trees.length,
+    'water' => p.index < plan.water.length,
+    _ => plan.entrance != null,
+  };
+
+  String _hint(BuildContext context) {
+    final l = context.l;
+    return switch (_tool) {
+      PlanTool.select => l.vastuHintSelect,
+      PlanTool.outline => l.vastuHintOutline,
+      PlanTool.room => l.vastuHintRoom,
+      PlanTool.north => l.vastuHintNorth(digits(plan.north.round(), ref.read(settingsProvider).lang)),
+      _ => l.vastuHintPoint,
+    };
+  }
+}
+
+/// One row of controls that scrolls sideways, so that the drawing keeps its height. The bar below shows that more
+/// is out of sight.
+class _Strip extends StatefulWidget {
+  const _Strip({required this.children});
+
+  final List<Widget> children;
+
+  @override
+  State<_Strip> createState() => _StripState();
+}
+
+class _StripState extends State<_Strip> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+    controller: _scroll,
+    thumbVisibility: true,
+    child: SingleChildScrollView(
+      controller: _scroll,
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+      child: Row(
+        children: [
+          for (final c in widget.children) Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: c),
+        ],
+      ),
+    ),
+  );
+}
+
+class _SaveStatus extends StatelessWidget {
+  const _SaveStatus(this.plan, {required this.onReload});
+
+  final PlanController plan;
+  final VoidCallback onReload;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final (icon, text) = switch (plan.state) {
+      SaveState.saved => (Icons.cloud_done_outlined, l.saved),
+      SaveState.saving || SaveState.loading => (Icons.cloud_sync_outlined, l.vastuSaving),
+      SaveState.dirty => (Icons.edit_outlined, l.vastuUnsaved),
+      SaveState.failed => (Icons.cloud_off_outlined, l.vastuSaveFailed),
+      SaveState.conflict => (Icons.sync_problem_outlined, l.vastuConflict),
+    };
+    return Semantics(
+      liveRegion: true,
+      child: Row(
+        children: [
+          Icon(icon, size: 18),
+          const SizedBox(width: 4),
+          Text(text, style: context.text.bodySmall),
+          if (plan.state == SaveState.failed) TextButton(onPressed: plan.flush, child: Text(l.retry)),
+        ],
+      ),
+    );
+  }
+}
+
+class _SizeDialog extends StatefulWidget {
+  const _SizeDialog();
+
+  @override
+  State<_SizeDialog> createState() => _SizeDialogState();
+}
+
+class _SizeDialogState extends State<_SizeDialog> {
+  final _width = TextEditingController(text: '30'), _depth = TextEditingController(text: '40');
+
+  @override
+  void dispose() {
+    _width.dispose();
+    _depth.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return AlertDialog(
+      scrollable: true,
+      title: Text(l.vastuRectangle),
+      content: Column(
+        children: [
+          TextField(
+            key: const ValueKey('rectWidth'),
+            controller: _width,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(labelText: l.vastuWidth),
+          ),
+          const SizedBox(height: 8),
+          TextField(
+            key: const ValueKey('rectDepth'),
+            controller: _depth,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            decoration: InputDecoration(labelText: l.vastuDepth),
+          ),
+        ],
+      ),
+      actions: [
+        TextButton(onPressed: () => Navigator.pop(context), child: Text(l.cancel)),
+        FilledButton(
+          onPressed: () {
+            final w = number(_width.text), d = number(_depth.text);
+            if (w != null && d != null && w > 0 && d > 0) Navigator.pop(context, (min(w, 10000.0), min(d, 10000.0)));
+          },
+          child: Text(l.save),
+        ),
+      ],
+    );
+  }
+}
+
+/// The rooms as a list, for screen readers and for exact changes.
+class _Rooms extends StatelessWidget {
+  const _Rooms({required this.plan, required this.onRemoved});
+
+  final PlanController plan;
+  final VoidCallback onRemoved;
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    return ListView(
+      shrinkWrap: true,
+      padding: const EdgeInsets.all(16),
+      children: [
+        if (plan.rooms.isEmpty) Text(l.vastuNoRooms),
+        for (var i = 0; i < plan.rooms.length; i++)
+          ListTile(
+            key: ObjectKey(plan.rooms[i]),
+            title: Text(vk(context, 'vastuRoom', (plan.rooms[i] as Map)['type'])),
+            trailing: IconButton(
+              tooltip: '${l.remove}: ${vk(context, 'vastuRoom', (plan.rooms[i] as Map)['type'])}',
+              icon: const Icon(Icons.delete_outline),
+              onPressed: () {
+                onRemoved();
+                plan.edit((d) => (d['rooms'] as List).removeAt(i));
+              },
+            ),
+          ),
+      ],
+    );
+  }
+}
+
+/// Facts that are not drawn: units, north, slope, the site tests and what is seen at the door.
+class _Details extends ConsumerWidget {
+  const _Details({required this.plan});
+
+  final PlanController plan;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final l = context.l;
+    final tests = asJson(plan.data['site_tests']);
+    final slope = plan.data['slope_down'] as String?;
+    Widget chips(String key, List<String> kinds, String group) {
+      final chosen = [...plan.data[key] as List? ?? const []];
+      return Wrap(
+        spacing: 8,
+        runSpacing: 4,
+        children: [
+          for (final k in kinds)
+            FilterChip(
+              label: Text(vk(context, group, k)),
+              selected: chosen.contains(k),
+              onSelected: (on) => plan.edit((d) => d[key] = on ? [...chosen, k] : [...chosen.where((c) => c != k)]),
+            ),
+        ],
+      );
+    }
+
+    Widget heading(String text) => Padding(
+      padding: const EdgeInsets.only(top: 16, bottom: 8),
+      child: Semantics(header: true, child: Text(text, style: context.text.titleSmall)),
+    );
+
+    return ConstrainedBox(
+      constraints: BoxConstraints(maxHeight: MediaQuery.sizeOf(context).height * .75),
+      child: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Pick<String>(
+              label: l.vastuUnits,
+              options: {'ft': l.vastuUnit_ft, 'm': l.vastuUnit_m},
+              value: plan.data['units'] as String?,
+              onChanged: (v) {
+                if (v != null) plan.setUnits(v);
+              },
+            ),
+            heading(l.vastuToolNorth),
+            TextFormField(
+              key: const ValueKey('northDegrees'),
+              initialValue: '${plan.north.round()}',
+              keyboardType: TextInputType.number,
+              decoration: InputDecoration(labelText: l.vastuNorthDegrees),
+              // saved as it is typed: closing the sheet or moving on keeps it
+              onChanged: (v) {
+                final n = number(v);
+                if (n != null && n >= 0 && n <= 360) plan.edit((d) => d['north_deg'] = n % 360);
+              },
+            ),
+            heading(l.vastuSlope),
+            Pick<String>(
+              label: l.vastuSlope,
+              options: {'': l.vastuNotKnown, 'level': l.vastuLevel, for (final z in zones8) z: zoneName(context, z)},
+              value: slope ?? '',
+              onChanged: (v) => plan.edit((d) => d['slope_down'] = v == '' ? null : v),
+            ),
+            heading(l.vastuSiteTests),
+            for (final e in siteTestOptions.entries)
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8),
+                child: Pick<String>(
+                  label: vk(context, 'vastuTest', e.key),
+                  options: {'': l.vastuNotKnown, for (final v in e.value) v: vk(context, 'vastuResult', v)},
+                  value: tests[e.key] as String? ?? '',
+                  onChanged: (v) => plan.edit((d) {
+                    final all = asJson(d['site_tests']);
+                    v == '' || v == null ? all.remove(e.key) : all[e.key] = v;
+                    d['site_tests'] = all;
+                  }),
+                ),
+              ),
+            heading(l.vastuObstructions),
+            chips('obstructions', obstructionKinds, 'vastuObstruction'),
+            heading(l.vastuDoorFaults),
+            chips('door_faults', doorFaultKinds, 'vastuDoorFault'),
+            for (final (key, label) in [
+              ('entrance_obstruction_distance', l.vastuObstructionDistance),
+              ('building_height', l.vastuBuildingHeight),
+            ])
+              Padding(
+                padding: const EdgeInsets.only(top: 12),
+                child: TextFormField(
+                  key: ValueKey('$key${plan.data['units']}'),
+                  initialValue: '${plan.data[key] ?? ''}',
+                  keyboardType: const TextInputType.numberWithOptions(decimal: true),
+                  decoration: InputDecoration(labelText: label),
+                  onChanged: (v) => plan.edit((d) {
+                    final n = number(v);
+                    n == null ? d.remove(key) : d[key] = n;
+                  }),
+                ),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}

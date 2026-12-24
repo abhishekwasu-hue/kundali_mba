@@ -1,6 +1,7 @@
 """Mandatory checks on narrator output (docs/KUNDLI_RULES.md section 11). Returns problems per section id."""
 
 import re
+import unicodedata
 from datetime import date, timedelta
 from functools import cache
 from pathlib import Path
@@ -34,6 +35,25 @@ def word_list(folder: str, lang: str) -> tuple[str, ...]:
 def contains(text: str, phrase: str) -> bool:
     """Whole-word match; combining vowel signs count as part of a word."""
     return re.search(rf"(?<!{_WORD}){re.escape(phrase)}(?!{_WORD})", text, re.I) is not None
+
+
+def vastu_problems(text: str, lang: str) -> list[str]:
+    """Wording no Vastu output may carry (death, disease, accident, poverty, cure, guarantee, destruction).
+    The list of `lang` and the English one are checked, because people mix them."""
+    # invisible characters inside a word must not hide it
+    plain = "".join(c for c in unicodedata.normalize("NFC", text) if unicodedata.category(c) != "Cf")
+    found = [p for p in word_list("banned_vastu", "en") if contains(plain, p)]
+    if text.strip() == "रोग":  # the deity's name on its own, as the mandala lists it
+        return []
+    if lang != "en":
+        # one of the 45 deities of the mandala is named Roga; in brackets it is that name, not an illness
+        plain = plain.replace("(रोग)", "")
+        for stem in word_list("banned_vastu", lang):
+            stem = "".join(c for c in unicodedata.normalize("NFC", stem) if unicodedata.category(c) != "Cf")
+            # a virama after the stem makes it another word (नाश्ता)
+            if re.search(rf"(?<!{_WORD}){re.escape(stem)}(?!\u094d)", plain):
+                found.append(stem)
+    return [f"banned Vastu wording: {p}" for p in dict.fromkeys(found)]
 
 
 class Facts:

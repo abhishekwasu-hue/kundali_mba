@@ -1,0 +1,151 @@
+# Vastu rules: shape. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: mm3.shape.regular
+  category: shape
+  inputs: [outline]
+  when: {fact: shape, in: [square, rectangle]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.shape_regular
+  basis: {text: mayamata, chapter: 3, verse: '3.1', page: 4, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.shape.irregular
+  category: shape
+  inputs: [outline]
+  when: {fact: shape, in: [irregular]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_irregular
+  basis: {text: brihat_samhita, chapter: 53, verse: '115', page: 42, quote: null, verified: true, variants: [{text: mayamata, ref: 3.12-19, pages: 5-6, says: {mr: गोल आणि इतर अनियमित आकार टाळायला सांगितले आहे, hi: गोल और
+        दूसरे अनियमित आकार टालने को कहा है, en: round and other irregular shapes avoided}, verified: true}, {text: samarangana_sutradhara, ref: 48.14-15, pages: '246', says: {mr: कापलेली किंवा कोपरा नसलेली जमीन टाळावी, hi: कटी
+              या बिना कोने वाली ज़मीन टालें, en: cut or cornerless ground avoided}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.shape
+
+- id: bs53.shape.cut_ne
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: NE, state: cut}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_cut_ne
+  basis: {text: brihat_samhita, chapter: 53, verse: '67', page: 35, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_cut
+
+- id: ss48.shape.extended_ne
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: NE, state: extended}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.shape_extended_ne
+  basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.shape.cut_nw
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: NW, state: cut}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_cut_nw
+  basis: {text: brihat_samhita, chapter: 53, verse: '67', page: 35, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_cut
+
+- id: ss48.shape.extended_nw
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: NW, state: extended, towards: [W]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_extended_nw
+  basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_extended
+
+- id: bs53.shape.extended_nw_north
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: NW, state: extended, towards: [N]}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.shape_extended_nw_north
+  basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.shape.cut_se
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: SE, state: cut}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_cut_se
+  basis: {text: brihat_samhita, chapter: 53, verse: '67', page: 35, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_cut
+
+- id: ss48.shape.extended_se
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: SE, state: extended, towards: [S]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_extended_se
+  basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_extended
+
+- id: bs53.shape.extended_se_east
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: SE, state: extended, towards: [E]}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.shape_extended_se_east
+  basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.shape.cut_sw
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: SW, state: cut}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_cut_sw
+  basis: {text: brihat_samhita, chapter: 53, verse: '68', page: 35, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.68', says: {mr: संस्कृत पाठात पाय आहेत; १८८४ च्या इंग्रजीत इंद्रिये, hi: संस्कृत
+        पाठ में पैर हैं; १८८४ की अंग्रेज़ी में इंद्रियाँ, en: the Sanskrit reads feet; the 1884 English has senses},
+        verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_cut
+
+- id: ss48.shape.extended_sw
+  category: shape
+  inputs: [outline, north]
+  when: {fact: corner, zone: SW, state: extended}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.shape_extended_sw
+  basis: {text: brihat_samhita, chapter: 53, verse: 116-117, page: 42, quote: null, verified: true, variants: [
+      {text: brihat_samhita, ref: '53.116', says: {mr: 'फक्त एकच बाजू वाढवावी लागली, तर पूर्व किंवा उत्तर बाजू चालते', hi: 'अगर एक ही तरफ़ बढ़ानी पड़े, तो पूर्व या उत्तर चल सकती है', en: 'if only one side has to grow, the text allows the east or the north'}, verified: true},
+      {text: samarangana_sutradhara, ref: 48.48-51, pages: '249', says: {mr: 'हे श्लोक बांधकाम चालू असताना भिंत किंवा कोपरा बाहेर जाण्याच्या दोषाबद्दल आहेत, नकाशातील पुढे आलेल्या भागाबद्दल नव्हे', hi: 'ये श्लोक निर्माण के समय दीवार या कोने के बाहर निकलने के दोष पर हैं, नक्शे में आगे निकले हिस्से पर नहीं', en: 'these verses speak of a wall or corner running outward while it is being built, not of a part planned to stick out'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.corner_extended

@@ -25,7 +25,7 @@ from backend.app.consult import routes as consult_routes
 from backend.app.flags import file_flag
 from backend.app.money import routes as money_routes
 from backend.app.routes import router
-from backend.app.security import _derive
+from backend.app.security import _derive, read_token
 from backend.app.staff import admin as staff_admin
 from backend.app.staff import pages as staff_pages
 from backend.app.staff import promo as staff_promo
@@ -33,18 +33,24 @@ from backend.app.staff import support as staff_support
 from backend.app.store import partners as store_partners
 from backend.app.store import routes as store_routes
 from backend.app.store import shipping as store_shipping
+from backend.app.vastu import report as vastu_report
+from backend.app.vastu import routes as vastu_routes
+from backend.app.vastu import shares as vastu_shares
 from backend.realtime import ticker, ws
 
 MAX_BODY = 32_000
 END_PATH = re.compile(r"/api/v1/sessions/[^/]+/end")
+# the one route that takes a file: a floor-plan image, from a sender with a genuine token
+UPLOAD_PATH = re.compile(r"/api/v1/vastu/properties/[^/]+/plans/-?\d{1,3}/image")
+UPLOAD_TIMEOUTS = 6  # times the usual time to send it
 
 
-async def _read_body(request: Request) -> bytes | None:
+async def _read_body(request: Request, limit: int) -> bytes | None:
     """The whole body, or None when it is longer than allowed; kept on the request for the route."""
     chunks, size = [], 0
     async for chunk in request.stream():
         size += len(chunk)
-        if size > MAX_BODY:
+        if size > limit:
             return None
         chunks.append(chunk)
     request._body = b"".join(chunks)  # what `request.body()` would have cached
@@ -108,7 +114,7 @@ def create_app() -> FastAPI:
     async def invalid_request(request: Request, error: RequestValidationError):
         try:
             return await request_validation_exception_handler(request, error)
-        except UnicodeEncodeError:  # the refused input is echoed, and a lone surrogate cannot be written out
+        except ValueError:  # the refused input is echoed, and a lone surrogate or NaN cannot be written out
             return JSONResponse({"detail": "badContent"}, 422)
 
     @app.exception_handler(StarletteHTTPException)
@@ -127,17 +133,20 @@ def create_app() -> FastAPI:
 
     @app.middleware("http")
     async def limits_and_headers(request: Request, call_next):
+        path, limit, wait = request.url.path, MAX_BODY, settings.body_timeout_seconds
+        token = request.headers.get("authorization", "").removeprefix("Bearer ").strip()
+        if request.method == "POST" and UPLOAD_PATH.fullmatch(path) and read_token(token) is not None:
+            limit, wait = vastu_routes.MAX_IMAGE, wait * UPLOAD_TIMEOUTS
         length = request.headers.get("content-length", "0")
-        if not length.isdigit() or int(length) > MAX_BODY:
+        if not length.isdigit() or int(length) > limit:
             return JSONResponse({"detail": "request too large"}, 413)
         # the body is taken before a place in the queue, so a slow sender holds none
         try:
-            body = await asyncio.wait_for(_read_body(request), settings.body_timeout_seconds)
+            body = await asyncio.wait_for(_read_body(request, limit), wait)
         except TimeoutError:
             return JSONResponse({"detail": "request timeout"}, 408)
         if body is None:
             return JSONResponse({"detail": "request too large"}, 413)
-        path = request.url.path
         with monitoring.timed(request) as seen:
             if path == "/api/health":  # no database: never queued
                 response = await call_next(request)
@@ -169,6 +178,8 @@ def create_app() -> FastAPI:
     app.include_router(store_routes.router)
     app.include_router(store_partners.router)
     app.include_router(cms.router)
+    for module in (vastu_routes, vastu_shares, vastu_report):
+        app.include_router(module.router)
     app.include_router(staff_promo.router)
     for module in (consult_onboarding, consult_directory, consult_routes, consult_admin, consult_appointments,
                    consult_calls, ws):

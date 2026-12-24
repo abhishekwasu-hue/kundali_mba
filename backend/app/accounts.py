@@ -40,6 +40,7 @@ from backend.app.security import (
 )
 from backend.app.signin import sign_in
 from backend.app.sms import get_sms_sender
+from backend.app.vastu import privacy as vastu_privacy
 
 router = APIRouter(prefix="/api/v1", tags=["A"])
 NONCE_SECONDS = 600
@@ -310,6 +311,8 @@ def withdraw_consent(purpose: str, db: DB, me: Me, erase: bool = False):
         raise HTTPException(404, "not found")
     for row in rows:
         row.withdrawn_at = now()
+    if purpose == "storage":
+        vastu_privacy.withdraw_shares(db, me.id)
     if erasing:
         privacy.erase_stored(db, me)
     elif purpose == "storage":

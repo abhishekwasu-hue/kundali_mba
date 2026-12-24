@@ -1,4 +1,4 @@
-"""Write the Marathi and Hindi free-feature texts and learn articles as Markdown for a reader, in docs/review/.
+"""Write the Marathi and Hindi free-feature, learn and Vastu texts as Markdown for a reader, in docs/review/.
 
 python tools/export_free_review.py [--check]     # --check fails when the files are out of date
 """
@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from backend.narrator.free_texts import CONTENT, texts  # noqa: E402
-from tools.lint_free import LEARN, leaves  # noqa: E402
+from tools.lint_free import LEARN, leaves, vastu_texts  # noqa: E402
 
 OUT = ROOT / "docs" / "review"
 HEADER = {
@@ -29,6 +29,8 @@ def markdown(lang: str) -> str:
     for slug in LEARN:
         article = (CONTENT / "learn" / lang / f"{slug}.md").read_text(encoding="utf-8").strip()
         lines += ["", f"## learn/{slug}", "", "#" + article.replace("\n# ", "\n## ")]
+    lines += ["", "## vastu", ""]
+    lines += [f"- [{key}] {text}" for key, text in vastu_texts(lang).items()]
     return "\n".join(lines) + "\n"
 
 

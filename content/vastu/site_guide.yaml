@@ -1,0 +1,83 @@
+# Site-selection and soil-test guide (GET /guide/site). The basis of each step is the basis of its rules. A tradition, not geotechnical testing.
+version: 1
+title_id: vastu.guide.title
+intro_id: vastu.guide.intro
+engineer_note_id: vastu.guide.engineer
+disclaimer_id: vastu.guide.disclaimer
+papers_id: vastu.guide.papers
+steps:
+  - id: walk
+    title_id: vastu.guide.walk.title
+    how_id: vastu.guide.walk.how
+    meaning_id: vastu.guide.walk.meaning
+    rule_ids: [bs53.site.good_ground, bs53.site.liking, bs53.site.anthills_pits, mm3.site.free_of_debris]
+  - id: surroundings
+    title_id: vastu.guide.surroundings.title
+    how_id: vastu.guide.surroundings.how
+    meaning_id: vastu.guide.surroundings.meaning
+    rule_ids: [bs53.site.crossroads, bs53.site.temple_near, mm3.site.road_through]
+  - id: shape
+    title_id: vastu.guide.shape.title
+    how_id: vastu.guide.shape.how
+    meaning_id: vastu.guide.shape.meaning
+    rule_ids: [mm3.shape.regular, bs53.shape.irregular]
+  - id: slope
+    title_id: vastu.guide.slope.title
+    how_id: vastu.guide.slope.how
+    meaning_id: vastu.guide.slope.meaning
+    rule_ids: [mm3.slope.north_east, bs53.slope.level, ss48.slope.other]
+  - id: pit_refill
+    title_id: vastu.guide.pit_refill.title
+    how_id: vastu.guide.pit_refill.how
+    meaning_id: vastu.guide.pit_refill.meaning
+    rule_ids: [bs53.soil.pit_refill_surplus, bs53.soil.pit_refill_equal, bs53.soil.pit_refill_deficit]
+    site_test: pit_refill
+    options:
+      - {value: surplus, label_id: vastu.guide.pit_refill.surplus}
+      - {value: equal, label_id: vastu.guide.pit_refill.equal}
+      - {value: deficit, label_id: vastu.guide.pit_refill.deficit}
+  - id: pit_water
+    title_id: vastu.guide.pit_water.title
+    how_id: vastu.guide.pit_water.how
+    meaning_id: vastu.guide.pit_water.meaning
+    rule_ids: [bs53.soil.pit_water_full, bs53.soil.pit_water_partial, bs53.soil.pit_water_dry]
+    site_test: pit_water
+    options:
+      - {value: full, label_id: vastu.guide.pit_water.full}
+      - {value: partial, label_id: vastu.guide.pit_water.partial}
+      - {value: dry, label_id: vastu.guide.pit_water.dry}
+  - id: flower
+    title_id: vastu.guide.flower.title
+    how_id: vastu.guide.flower.how
+    meaning_id: vastu.guide.flower.meaning
+    rule_ids: [bs53.soil.flower_fresh, bs53.soil.lamp]
+    site_test: flower
+    options:
+      - {value: fresh, label_id: vastu.guide.flower.fresh}
+      - {value: faded, label_id: vastu.guide.flower.faded}
+  - id: soil_colour
+    title_id: vastu.guide.soil_colour.title
+    how_id: vastu.guide.soil_colour.how
+    meaning_id: vastu.guide.soil_colour.meaning
+    rule_ids: [ss8.soil.colour_any]
+    site_test: soil_colour
+    options:
+      - {value: white, label_id: vastu.guide.soil_colour.white}
+      - {value: red, label_id: vastu.guide.soil_colour.red}
+      - {value: yellow, label_id: vastu.guide.soil_colour.yellow}
+      - {value: black, label_id: vastu.guide.soil_colour.black}
+      - {value: mixed, label_id: vastu.guide.soil_colour.mixed}
+  - id: soil_smell
+    title_id: vastu.guide.soil_smell.title
+    how_id: vastu.guide.soil_smell.how
+    meaning_id: vastu.guide.soil_smell.meaning
+    rule_ids: [bs53.soil.smell_pleasant, bs53.soil.smell_unpleasant]
+    site_test: soil_smell
+    options:
+      - {value: pleasant, label_id: vastu.guide.soil_smell.pleasant}
+      - {value: unpleasant, label_id: vastu.guide.soil_smell.unpleasant}
+  - id: prepare
+    title_id: vastu.guide.prepare.title
+    how_id: vastu.guide.prepare.how
+    meaning_id: vastu.guide.prepare.meaning
+    rule_ids: [bs53.order.prepare, bs53.muhurta.start_hour, bs53.order.first_stone]

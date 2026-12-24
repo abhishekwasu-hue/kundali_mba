@@ -28,7 +28,7 @@ html { -webkit-print-color-adjust: exact; }
 body { margin: 0; color: var(--text); background: var(--bg); line-height: 1.55;
   font-family: {{ "Inter, Mukta" if lang == "en" else "Mukta, Inter" }}, sans-serif;
   font-size: {{ "13pt" if lang == "en" else "15pt" }}; font-weight: {{ 400 if lang == "en" else 700 }}; }
-h1, h2, h3 { font-family: {{ "Inter" if lang == "en" else "'Tiro " ~ lang ~ "', Mukta" }}, serif; line-height: 1.35;
+h1, h2, h3 { font-family: {{ "Inter" if lang == "en" else ("'Tiro " ~ lang ~ "', Mukta") | safe }}, serif; line-height: 1.35;
   break-after: avoid; }
 h1 { color: var(--primary); font-size: 1.7em; margin: 0 0 .4em; }
 h2 { color: var(--teal); font-size: 1.3em; margin: 1.1em 0 .4em; border-bottom: 2px solid var(--line); }

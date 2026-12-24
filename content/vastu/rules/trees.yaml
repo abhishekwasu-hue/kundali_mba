@@ -1,0 +1,151 @@
+# Vastu rules: trees. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: bs53.tree.plaksha_n
+  category: trees
+  inputs: [trees, north]
+  when: {fact: tree, species: plaksha, side: [N]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.tree_plaksha_n
+  basis: {text: brihat_samhita, chapter: 53, verse: '85', page: 37, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.tree.plaksha_s
+  category: trees
+  inputs: [trees, north]
+  when: {fact: tree, species: plaksha, side: [S]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.tree_plaksha_s
+  basis: {text: brihat_samhita, chapter: 53, verse: '85', page: 37, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.tree
+
+- id: bs53.tree.banyan_e
+  category: trees
+  inputs: [trees, north]
+  when: {fact: tree, species: banyan, side: [E]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.tree_banyan_e
+  basis: {text: brihat_samhita, chapter: 53, verse: '85', page: 37, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.tree.banyan_w
+  category: trees
+  inputs: [trees, north]
+  when: {fact: tree, species: banyan, side: [W]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.tree_banyan_w
+  basis: {text: brihat_samhita, chapter: 53, verse: '85', page: 37, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.tree
+
+- id: bs53.tree.udumbara_s
+  category: trees
+  inputs: [trees, north]
+  when: {fact: tree, species: udumbara, side: [S]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.tree_udumbara_s
+  basis: {text: brihat_samhita, chapter: 53, verse: '85', page: 37, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.tree.udumbara_n
+  category: trees
+  inputs: [trees, north]
+  when: {fact: tree, species: udumbara, side: [N]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.tree_udumbara_n
+  basis: {text: brihat_samhita, chapter: 53, verse: '85', page: 37, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.tree
+
+- id: bs53.tree.peepal_w
+  category: trees
+  inputs: [trees, north]
+  when: {fact: tree, species: peepal, side: [W]}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.tree_peepal_w
+  basis: {text: brihat_samhita, chapter: 53, verse: '85', page: 37, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.tree.peepal_e
+  category: trees
+  inputs: [trees, north]
+  when: {fact: tree, species: peepal, side: [E]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.tree_peepal_e
+  basis: {text: brihat_samhita, chapter: 53, verse: '85', page: 37, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.tree
+
+- id: bs53.tree.thorny
+  category: trees
+  inputs: [trees]
+  when: {fact: tree, species: thorny, side: [N, NE, E, SE, S, SW, W, NW]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.tree_thorny
+  basis: {text: brihat_samhita, chapter: 53, verse: '86', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: '48.130', pages: '255', says: {mr: 'कडू, काटेरी किंवा दुर्गंधी झाडे जवळ नसावीत',
+        hi: 'कड़वे, काँटेदार या दुर्गंध वाले पेड़ पास न हों', en: 'no bitter, thorny or bad-smelling trees near'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.tree
+
+- id: bs53.tree.milky
+  category: trees
+  inputs: [trees]
+  when: {fact: tree, species: milky, side: [N, NE, E, SE, S, SW, W, NW]}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.tree_milky
+  basis: {text: brihat_samhita, chapter: 53, verse: '86', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: '48.130', pages: '255', says: {mr: 'कडू, काटेरी किंवा दुर्गंधी झाडे जवळ नसावीत',
+        hi: 'कड़वे, काँटेदार या दुर्गंध वाले पेड़ पास न हों', en: 'no bitter, thorny or bad-smelling trees near'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.tree
+
+- id: bs53.tree.fruit
+  category: trees
+  inputs: [trees]
+  when: {fact: tree, species: fruit, side: [N, NE, E, SE, S, SW, W, NW]}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.tree_fruit
+  basis: {text: brihat_samhita, chapter: 53, verse: '86', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: '48.130', pages: '255', says: {mr: 'कडू, काटेरी किंवा दुर्गंधी झाडे जवळ नसावीत',
+        hi: 'कड़वे, काँटेदार या दुर्गंध वाले पेड़ पास न हों', en: 'no bitter, thorny or bad-smelling trees near'}, verified: true}, {text: samarangana_sutradhara, ref: '48.131', pages: '255', says: {mr: 'बोर, केळ, डाळिंब आणि महाळुंग यांची नावे
+              आहेत', hi: 'बेर, केला, अनार और बिजौरा के नाम हैं', en: 'names ber, banana, pomegranate and citron'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.tree
+
+- id: bs53.tree.remedy
+  category: trees
+  inputs: [trees]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.tree_remedy
+  basis: {text: brihat_samhita, chapter: 53, verse: '87', page: 38, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.tree.timber
+  category: trees
+  inputs: [site_guide]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.tree_timber
+  basis: {text: brihat_samhita, chapter: 53, verse: 120-121, page: 42, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 48.112-116, pages: '254', says: {mr: अशीच यादी, hi: ऐसी ही सूची, en: a similar
+        list}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null

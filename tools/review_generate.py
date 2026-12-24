@@ -150,7 +150,10 @@ class Markdown(HTMLParser):
         elif tag in ("td", "th"):
             self.cells = []
         elif tag in ("p", "div", "br", "table", "section", "ul", "ol"):
-            self.out.append("\n")
+            if self.cells is not None:  # a second line of a table cell stays in its row
+                self.cells.append(" / ")
+            else:
+                self.out.append("\n")
 
     def handle_endtag(self, tag):
         if tag in ("style", "script", "head", "svg"):

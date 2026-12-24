@@ -7,6 +7,7 @@ import '../../generated/strings.g.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../free/entry.dart';
 import '../result.dart';
 import '../account.dart';
 import '../money/common.dart';
@@ -855,6 +856,12 @@ class _SessionRecordState extends ConsumerState<SessionRecord> with Busy {
               if (text != null) await _post('/reviews/${review['id']}/reply', {'text': text}, l.saved);
             },
             child: Text(l.replyToReview),
+          ),
+        if (ref.watch(flagProvider('vastu')) && ref.watch(flagProvider('vastu_experts')))
+          OutlinedButton.icon(
+            onPressed: () => context.push('/vastu/shared/$_id'),
+            icon: const Icon(Icons.home_work_outlined),
+            label: Text(l.vastuSharedTitle),
           ),
         if (!user) PrivateNotes(sessionId: _id),
         // the astrologer keeps the chart for the summary window; the server decides

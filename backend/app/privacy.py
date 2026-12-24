@@ -67,6 +67,7 @@ from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.security import decrypt, encrypt_bytes, new_id
 from backend.app.staff.models import Grievance, StaffTotp, Ticket, TicketMessage
 from backend.app.store.models import StoreOrder
+from backend.app.vastu import privacy as vastu
 
 log = logging.getLogger(__name__)
 ORPHAN_SECONDS = 3600
@@ -153,6 +154,7 @@ def build_zip(db: Session, user_id: str) -> bytes:
                 log.warning("export: a PDF could not be made: %s", type(error).__name__)
                 failed.append(row.id)
         data["pdf_failed"] = failed
+        vastu.add_files(db, user_id, archive)
         archive.writestr("data.json", json.dumps(data, ensure_ascii=False, indent=2))
     return buffer.getvalue()
 
@@ -221,6 +223,7 @@ def _drop_reports(db: Session, user_id: str) -> int:
 def erase_stored(db: Session, user: User) -> None:
     """After storage consent is withdrawn: saved profiles, kundlis and exports go. The caller commits."""
     _drop_reports(db, user.id)
+    vastu.erase(db, user.id)
     saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState)
     for model in (*saved, ProfileHistory, Profile, Kundli, Export):
         db.execute(delete(model).where(model.user_id == user.id))

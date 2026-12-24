@@ -1,0 +1,249 @@
+# Ayadi shadvarga. Formulas: Manasara IX 63-73 (change order section 2; read only through a public web page, so verified: false).
+# Meanings and preferred values: Mayamata 9 and 33 and Samarangana Sutradhara 26, read on scans. favourable: null = no source found.
+version: 1
+formula: remainder = (base * multiply) % cycle; 0 counts as `cycle`
+zero_remainder:
+  counts_as: last
+  provisional: true
+  basis: {text: manasara, chapter: 9, verse: 75-77, page: null, quote: null, verified: false, variants: [{text: manasara, ref: 9.75-77, says: {mr: आयात किंवा व्ययात बाकी न उरणे शुभ मानले आहे, hi: आय या व्यय में शेष न
+        बचना शुभ माना गया है, en: 'no remainder in aya, or in vyaya, is auspicious'}, verified: false}, {text: samarangana_sutradhara, ref: '26.51', pages: '146', says: {mr: व्यय नसलेले घर मान्य नाही; म्हणून शून्य ही
+              वेगळी बाब असू शकते, hi: बिना व्यय का घर मान्य नहीं; इसलिए शून्य अलग मामला हो सकता है, en: 'a house without
+              vyaya is not accepted, so 0 may be a case of its own'}, verified: true}]}
+  text_id: vastu.ayadi.zero
+rounding: {note: the base is a whole number of the chosen unit; the texts add parts of a hasta as fractions, provisional: true}
+values:
+  aya:
+    name: {mr: आय, hi: आय, en: Aya (gain)}
+    base: length
+    multiply: 8
+    cycle: 12
+    text_id: vastu.ayadi.aya
+    basis: {text: manasara, chapter: 9, verse: '68', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबीऐवजी लांबी + रुंदी धरतात, hi: लंबाई की जगह लंबाई + चौड़ाई
+          लेते हैं, en: uses length + breadth instead of length}, verified: true}, {text: samarangana_sutradhara, ref: 26.17-20, pages: '143', says: {mr: क्षेत्रफळाला ८ ने भागून उरणाऱ्या बाकीला आय
+                म्हणतात, hi: क्षेत्रफल को ८ से भाग देने पर बचे शेष को आय कहते हैं, en: uses area mod 8 and calls the result
+                aya}, verified: true}]}
+    remainders_basis: {text: manasara, chapter: 9, verse: '68', page: null, quote: null, verified: false, variants: [{text: open_point, ref: docs/OPEN_QUESTIONS.md V3, says: no text read gives names or results for the 12 values;
+          only the size compared with vyaya counts, internal: true, verified: false}]}
+    remainders:
+      1: {name: {mr: आय १, hi: आय १, en: Aya 1}, favourable: null}
+      2: {name: {mr: आय २, hi: आय २, en: Aya 2}, favourable: null}
+      3: {name: {mr: आय ३, hi: आय ३, en: Aya 3}, favourable: null}
+      4: {name: {mr: आय ४, hi: आय ४, en: Aya 4}, favourable: null}
+      5: {name: {mr: आय ५, hi: आय ५, en: Aya 5}, favourable: null}
+      6: {name: {mr: आय ६, hi: आय ६, en: Aya 6}, favourable: null}
+      7: {name: {mr: आय ७, hi: आय ७, en: Aya 7}, favourable: null}
+      8: {name: {mr: आय ८, hi: आय ८, en: Aya 8}, favourable: null}
+      9: {name: {mr: आय ९, hi: आय ९, en: Aya 9}, favourable: null}
+      10: {name: {mr: आय १०, hi: आय १०, en: Aya 10}, favourable: null}
+      11: {name: {mr: आय ११, hi: आय ११, en: Aya 11}, favourable: null}
+      12: {name: {mr: आय १२, hi: आय १२, en: Aya 12}, favourable: null}
+  vyaya:
+    name: {mr: व्यय, hi: व्यय, en: Vyaya (expense)}
+    base: breadth
+    multiply: 9
+    cycle: 10
+    text_id: vastu.ayadi.vyaya
+    basis: {text: manasara, chapter: 9, verse: '70', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबी + रुंदी धरतात, hi: लंबाई + चौड़ाई लेते हैं, en: uses
+          length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: 26.35-37, pages: '144', says: {mr: घराच्या नक्षत्राला ८ ने भागतात, hi: घर के
+                नक्षत्र को ८ से भाग देते हैं, en: house nakshatra mod 8}, verified: true}]}
+    remainders_basis: {text: manasara, chapter: 9, verse: '70', page: null, quote: null, verified: false, variants: [{text: open_point, ref: docs/OPEN_QUESTIONS.md V3, says: no names or results for the 10 values found, internal: true,
+          verified: false}]}
+    remainders:
+      1: {name: {mr: व्यय १, hi: व्यय १, en: Vyaya 1}, favourable: null}
+      2: {name: {mr: व्यय २, hi: व्यय २, en: Vyaya 2}, favourable: null}
+      3: {name: {mr: व्यय ३, hi: व्यय ३, en: Vyaya 3}, favourable: null}
+      4: {name: {mr: व्यय ४, hi: व्यय ४, en: Vyaya 4}, favourable: null}
+      5: {name: {mr: व्यय ५, hi: व्यय ५, en: Vyaya 5}, favourable: null}
+      6: {name: {mr: व्यय ६, hi: व्यय ६, en: Vyaya 6}, favourable: null}
+      7: {name: {mr: व्यय ७, hi: व्यय ७, en: Vyaya 7}, favourable: null}
+      8: {name: {mr: व्यय ८, hi: व्यय ८, en: Vyaya 8}, favourable: null}
+      9: {name: {mr: व्यय ९, hi: व्यय ९, en: Vyaya 9}, favourable: null}
+      10: {name: {mr: व्यय १०, hi: व्यय १०, en: Vyaya 10}, favourable: null}
+  riksha:
+    name: {mr: नक्षत्र, hi: नक्षत्र, en: Riksha (star)}
+    base: length
+    multiply: 8
+    cycle: 27
+    text_id: vastu.ayadi.riksha
+    basis: {text: manasara, chapter: 9, verse: '69', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबी + रुंदी धरतात, hi: लंबाई + चौड़ाई लेते हैं, en: uses
+          length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: '26.35', pages: '144', says: {mr: क्षेत्रफळ धरतात, hi: क्षेत्रफल लेते हैं, en: uses
+                the area}, verified: true}]}
+    remainders_basis: {text: mayamata, chapter: 33, verse: 33.58-64, page: 278, quote: null, verified: true, variants: [
+        {text: manasara, ref: 9.78-79, says: {mr: सम नक्षत्रांपेक्षा विषम ("पूर्ण") नक्षत्रे पसंत आहेत, hi: सम नक्षत्रों
+              से विषम ("पूर्ण") नक्षत्र बेहतर माने गए हैं, en: odd ("full") stars are preferred to even ones}, verified: false}]}
+    remainders:
+      1: {name: {mr: अश्विनी, hi: अश्विनी, en: Ashwini}, favourable: null}
+      2: {name: {mr: भरणी, hi: भरणी, en: Bharani}, favourable: null}
+      3: {name: {mr: कृत्तिका, hi: कृत्तिका, en: Krittika}, favourable: null}
+      4: {name: {mr: रोहिणी, hi: रोहिणी, en: Rohini}, favourable: null}
+      5: {name: {mr: मृगशीर्ष, hi: मृगशिरा, en: Mrigashira}, favourable: null}
+      6: {name: {mr: आर्द्रा, hi: आर्द्रा, en: Ardra}, favourable: null}
+      7: {name: {mr: पुनर्वसू, hi: पुनर्वसु, en: Punarvasu}, favourable: null}
+      8: {name: {mr: पुष्य, hi: पुष्य, en: Pushya}, favourable: null}
+      9: {name: {mr: आश्लेषा, hi: आश्लेषा, en: Ashlesha}, favourable: null}
+      10: {name: {mr: मघा, hi: मघा, en: Magha}, favourable: null}
+      11: {name: {mr: पूर्वा फाल्गुनी, hi: पूर्वा फाल्गुनी, en: Purva Phalguni}, favourable: null}
+      12: {name: {mr: उत्तरा फाल्गुनी, hi: उत्तरा फाल्गुनी, en: Uttara Phalguni}, favourable: null}
+      13: {name: {mr: हस्त, hi: हस्त, en: Hasta}, favourable: null}
+      14: {name: {mr: चित्रा, hi: चित्रा, en: Chitra}, favourable: null}
+      15: {name: {mr: स्वाती, hi: स्वाति, en: Swati}, favourable: null}
+      16: {name: {mr: विशाखा, hi: विशाखा, en: Vishakha}, favourable: null}
+      17: {name: {mr: अनुराधा, hi: अनुराधा, en: Anuradha}, favourable: null}
+      18: {name: {mr: ज्येष्ठा, hi: ज्येष्ठा, en: Jyeshtha}, favourable: null}
+      19: {name: {mr: मूळ, hi: मूल, en: Mula}, favourable: null}
+      20: {name: {mr: पूर्वाषाढा, hi: पूर्वाषाढ़ा, en: Purva Ashadha}, favourable: null}
+      21: {name: {mr: उत्तराषाढा, hi: उत्तराषाढ़ा, en: Uttara Ashadha}, favourable: null}
+      22: {name: {mr: श्रवण, hi: श्रवण, en: Shravana}, favourable: null}
+      23: {name: {mr: धनिष्ठा, hi: धनिष्ठा, en: Dhanishta}, favourable: null}
+      24: {name: {mr: शततारका, hi: शतभिषा, en: Shatabhisha}, favourable: null}
+      25: {name: {mr: पूर्वा भाद्रपदा, hi: पूर्वा भाद्रपद, en: Purva Bhadrapada}, favourable: null}
+      26: {name: {mr: उत्तरा भाद्रपदा, hi: उत्तरा भाद्रपद, en: Uttara Bhadrapada}, favourable: null}
+      27: {name: {mr: रेवती, hi: रेवती, en: Revati}, favourable: null}
+  yoni:
+    name: {mr: योनी, hi: योनि, en: Yoni}
+    base: breadth
+    multiply: 3
+    cycle: 8
+    text_id: vastu.ayadi.yoni
+    basis: {text: manasara, chapter: 9, verse: '71', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 26.203-204, pages: '212', says: {mr: 'इथेही रुंदी × ३, भागिले ८ ची बाकी', hi: यहाँ भी चौड़ाई
+          × ३ को ८ से भाग देने का शेष, en: breadth x 3 mod 8 as well}, verified: true}, {text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबी + रुंदी धरतात, hi: लंबाई + चौड़ाई लेते हैं, en: uses
+                length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: 26.17-20, pages: '143', says: {mr: क्षेत्रफळाला ८ ने भागतात, hi: क्षेत्रफल को
+                ८ से भाग देते हैं, en: area mod 8}, verified: true}]}
+    remainders_basis: {text: mayamata, chapter: 9, verse: '9.22', page: 27, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 26.17-23, pages: '143', says: {mr: आठ योनी पूर्वेपासून घड्याळाच्या दिशेने; त्याच
+          चार पसंत, hi: आठ योनियाँ पूर्व से घड़ी की दिशा में; वही चार पसंदीदा, en: the eight placed clockwise from the
+          east; the same four preferred}, verified: true}]}
+    remainders:
+      1: {name: {mr: ध्वज, hi: ध्वज, en: Dhvaja}, favourable: true, zone: E, text_id: vastu.ayadi.yoni_1}
+      2: {name: {mr: धूम, hi: धूम, en: Dhuma}, favourable: false, zone: SE, text_id: vastu.ayadi.yoni_2}
+      3: {name: {mr: सिंह, hi: सिंह, en: Simha}, favourable: true, zone: S, text_id: vastu.ayadi.yoni_3}
+      4: {name: {mr: श्वान, hi: श्वान, en: Shvan}, favourable: false, zone: SW, text_id: vastu.ayadi.yoni_4}
+      5: {name: {mr: वृषभ, hi: वृषभ, en: Vrishabha}, favourable: true, zone: W, text_id: vastu.ayadi.yoni_5}
+      6: {name: {mr: खर, hi: खर, en: Khara}, favourable: false, zone: NW, text_id: vastu.ayadi.yoni_6}
+      7: {name: {mr: गज, hi: गज, en: Gaja}, favourable: true, zone: N, text_id: vastu.ayadi.yoni_7}
+      8: {name: {mr: ध्वांक्ष (काक), hi: ध्वांक्ष (काक), en: Dhvanksha (Kaka)}, favourable: false, zone: NE, text_id: vastu.ayadi.yoni_8}
+  vara:
+    name: {mr: वार, hi: वार, en: Vara (weekday)}
+    base: perimeter
+    multiply: 9
+    cycle: 7
+    text_id: vastu.ayadi.vara
+    basis: {text: manasara, chapter: 9, verse: '72', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: '9.23', pages: '27', says: {mr: 'परिमितीवरूनच, पण ९ ने न गुणता', hi: 'परिमाप से ही, पर ९ से
+          गुणा किए बिना', en: 'from the perimeter too, without the factor 9'}, verified: true}]}
+    remainders_basis: {text: mayamata, chapter: 33, verse: '33.63', page: 279, quote: null, verified: true, variants: [
+        {text: manasara, ref: 9.81-85, says: {mr: 'शुक्रवार, गुरुवार, सोमवार आणि बुधवार पसंत', hi: 'शुक्रवार, गुरुवार, सोमवार
+              और बुधवार पसंदीदा', en: 'Friday, Thursday, Monday and Wednesday preferred'}, verified: false}]}
+    remainders:
+      1: {name: {mr: रविवार, hi: रविवार, en: Sunday}, favourable: false}
+      2: {name: {mr: सोमवार, hi: सोमवार, en: Monday}, favourable: true}
+      3: {name: {mr: मंगळवार, hi: मंगलवार, en: Tuesday}, favourable: false}
+      4: {name: {mr: बुधवार, hi: बुधवार, en: Wednesday}, favourable: true}
+      5: {name: {mr: गुरुवार, hi: गुरुवार, en: Thursday}, favourable: true}
+      6: {name: {mr: शुक्रवार, hi: शुक्रवार, en: Friday}, favourable: true}
+      7: {name: {mr: शनिवार, hi: शनिवार, en: Saturday}, favourable: false}
+  tithi:
+    name: {mr: तिथी, hi: तिथि, en: Tithi (lunar day)}
+    base: perimeter
+    multiply: 9
+    cycle: 30
+    text_id: vastu.ayadi.tithi
+    basis: {text: manasara, chapter: 9, verse: '73', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: '9.23', pages: '27', says: {mr: परिमितीला ९ ने न गुणता ३० ने भागतात, hi: परिमाप को ९ से गुणा
+          किए बिना ३० से भाग देते हैं, en: 'perimeter mod 30, without the factor 9'}, verified: true}]}
+    remainders_basis: {text: manasara, chapter: 9, verse: 86-87, page: null, quote: null, verified: false, variants: []}
+    remainders:
+      1: {name: {mr: शुक्ल प्रतिपदा, hi: शुक्ल प्रतिपदा, en: Shukla Pratipada}, favourable: true}
+      2: {name: {mr: शुक्ल द्वितीया, hi: शुक्ल द्वितीया, en: Shukla Dwitiya}, favourable: true}
+      3: {name: {mr: शुक्ल तृतीया, hi: शुक्ल तृतीया, en: Shukla Tritiya}, favourable: true}
+      4: {name: {mr: शुक्ल चतुर्थी, hi: शुक्ल चतुर्थी, en: Shukla Chaturthi}, favourable: true}
+      5: {name: {mr: शुक्ल पंचमी, hi: शुक्ल पंचमी, en: Shukla Panchami}, favourable: true}
+      6: {name: {mr: शुक्ल षष्ठी, hi: शुक्ल षष्ठी, en: Shukla Shashthi}, favourable: true}
+      7: {name: {mr: शुक्ल सप्तमी, hi: शुक्ल सप्तमी, en: Shukla Saptami}, favourable: true}
+      8: {name: {mr: शुक्ल अष्टमी, hi: शुक्ल अष्टमी, en: Shukla Ashtami}, favourable: false}
+      9: {name: {mr: शुक्ल नवमी, hi: शुक्ल नवमी, en: Shukla Navami}, favourable: false}
+      10: {name: {mr: शुक्ल दशमी, hi: शुक्ल दशमी, en: Shukla Dashami}, favourable: true}
+      11: {name: {mr: शुक्ल एकादशी, hi: शुक्ल एकादशी, en: Shukla Ekadashi}, favourable: true}
+      12: {name: {mr: शुक्ल द्वादशी, hi: शुक्ल द्वादशी, en: Shukla Dwadashi}, favourable: true}
+      13: {name: {mr: शुक्ल त्रयोदशी, hi: शुक्ल त्रयोदशी, en: Shukla Trayodashi}, favourable: true}
+      14: {name: {mr: शुक्ल चतुर्दशी, hi: शुक्ल चतुर्दशी, en: Shukla Chaturdashi}, favourable: true}
+      15: {name: {mr: पौर्णिमा, hi: पूर्णिमा, en: Purnima}, favourable: true}
+      16: {name: {mr: कृष्ण प्रतिपदा, hi: कृष्ण प्रतिपदा, en: Krishna Pratipada}, favourable: true}
+      17: {name: {mr: कृष्ण द्वितीया, hi: कृष्ण द्वितीया, en: Krishna Dwitiya}, favourable: true}
+      18: {name: {mr: कृष्ण तृतीया, hi: कृष्ण तृतीया, en: Krishna Tritiya}, favourable: true}
+      19: {name: {mr: कृष्ण चतुर्थी, hi: कृष्ण चतुर्थी, en: Krishna Chaturthi}, favourable: true}
+      20: {name: {mr: कृष्ण पंचमी, hi: कृष्ण पंचमी, en: Krishna Panchami}, favourable: true}
+      21: {name: {mr: कृष्ण षष्ठी, hi: कृष्ण षष्ठी, en: Krishna Shashthi}, favourable: true}
+      22: {name: {mr: कृष्ण सप्तमी, hi: कृष्ण सप्तमी, en: Krishna Saptami}, favourable: true}
+      23: {name: {mr: कृष्ण अष्टमी, hi: कृष्ण अष्टमी, en: Krishna Ashtami}, favourable: false}
+      24: {name: {mr: कृष्ण नवमी, hi: कृष्ण नवमी, en: Krishna Navami}, favourable: false}
+      25: {name: {mr: कृष्ण दशमी, hi: कृष्ण दशमी, en: Krishna Dashami}, favourable: true}
+      26: {name: {mr: कृष्ण एकादशी, hi: कृष्ण एकादशी, en: Krishna Ekadashi}, favourable: true}
+      27: {name: {mr: कृष्ण द्वादशी, hi: कृष्ण द्वादशी, en: Krishna Dwadashi}, favourable: true}
+      28: {name: {mr: कृष्ण त्रयोदशी, hi: कृष्ण त्रयोदशी, en: Krishna Trayodashi}, favourable: true}
+      29: {name: {mr: कृष्ण चतुर्दशी, hi: कृष्ण चतुर्दशी, en: Krishna Chaturdashi}, favourable: true}
+      30: {name: {mr: अमावास्या, hi: अमावस्या, en: Amavasya}, favourable: false}
+  amsha:
+    name: {mr: अंश, hi: अंश, en: Amsha (part)}
+    base: perimeter
+    multiply: 4
+    cycle: 9
+    text_id: vastu.ayadi.amsha
+    basis: {text: manasara, chapter: 9, verse: '74', page: null, quote: null, verified: false, variants: [{text: manasara, ref: 9.73-74, says: {mr: तिथीला पर्याय म्हणून दिले आहे, hi: तिथि के विकल्प के रूप में दिया है,
+          en: given as an alternative to tithi}, verified: false}, {text: samarangana_sutradhara, ref: 26.37-40, pages: '145', says: {mr: 'वेगळा अंश: (क्षेत्रफळ + व्यय + नावातील अक्षरे)
+                भागिले ३', hi: 'दूसरी विधि का अंश: (क्षेत्रफल + व्यय + नाम के अक्षर) को ३ से भाग', en: 'another amsha: (area
+                + vyaya + letters of the name) mod 3'}, verified: true}]}
+    remainders_basis: {text: mayamata, chapter: 33, verse: 33.58-62, page: 278, quote: null, verified: true, variants: [
+        {text: mayamata, ref: '33', says: {mr: ग्रंथात हे उंचीसाठी सांगितले आहे; इथे परिमितीसाठी वापरले आहे, hi: ग्रंथ में
+              यह ऊँचाई के लिए कहा है; यहाँ परिमाप के लिए लिया है, en: 'stated there for heights (x4 mod 9), used here for
+              the perimeter'}, verified: true},
+        {text: manasara, ref: '9.88', says: {mr: आठवा सोडून सर्व अंश पसंत, hi: आठवें को छोड़कर सभी अंश पसंदीदा, en: all
+              preferred except the eighth}, verified: false}]}
+    remainders:
+      1: {name: {mr: तस्कर, hi: तस्कर, en: Taskara}, favourable: false, text_id: vastu.ayadi.amsha_1}
+      2: {name: {mr: भुक्ती, hi: भुक्ति, en: Bhukti}, favourable: true, text_id: vastu.ayadi.amsha_2}
+      3: {name: {mr: शक्ती, hi: शक्ति, en: Shakti}, favourable: true, text_id: vastu.ayadi.amsha_3}
+      4: {name: {mr: धन, hi: धन, en: Dhana}, favourable: true, text_id: vastu.ayadi.amsha_4}
+      5: {name: {mr: राजा, hi: राजा, en: Raja}, favourable: true, text_id: vastu.ayadi.amsha_5}
+      6: {name: {mr: षंढ, hi: षंढ, en: Shanda}, favourable: false, text_id: vastu.ayadi.amsha_6}
+      7: {name: {mr: अभय, hi: अभय, en: Abhaya}, favourable: true, text_id: vastu.ayadi.amsha_7}
+      8: {name: {mr: विपत्, hi: विपत्, en: Vipat}, favourable: false, text_id: vastu.ayadi.amsha_8}
+      9: {name: {mr: समृद्धी, hi: समृद्धि, en: Samriddhi}, favourable: true, text_id: vastu.ayadi.amsha_9}
+rules:
+  aya_vyaya:
+    favourable: aya > vyaya
+    needs_attention: aya <= vyaya
+    rule_ids: [mm9.ayadi.aya_more, mm9.ayadi.vyaya_more]
+  yoni:
+    rule_ids: [mm9.ayadi.yoni_good, mm9.ayadi.yoni_other]
+  janma_nakshatra:
+    method: tara = ((house_star - birth_star) mod 27) mod 9 + 1
+    names: [janma, sampat, vipat, kshema, pratyak, sadhaka, naidhana, maitra, parama_maitra]
+    favourable: [4, 6, 9]
+    neutral: [1, 2, 8]
+    needs_attention: [3, 5, 7]
+    rule_ids: [ss26.ayadi.tara_good, ss26.ayadi.tara_middle, ss26.ayadi.tara_avoid]
+    basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.40-43, page: 145, quote: null, verified: true, variants: [
+        {text: mayamata, ref: '9.19', pages: '26', says: {mr: घराचे माप जन्मनक्षत्राच्या विरुद्ध जाऊ नये, hi: घर का माप
+              जन्म नक्षत्र के विरुद्ध न हो, en: the size must not go against the birth star}, verified: true}, {text: samarangana_sutradhara, ref: '26.44-48, p.145', says: same gana of owner and house is good (not used), internal: true,
+              verified: true}, {text: samarangana_sutradhara, ref: '26.53-55, p.146', says: relations of the signs (not used), internal: true,
+                verified: true}]}
+    spouse: same method when a spouse profile is linked; no text read mentions the spouse (provisional)
+units:
+  default: hasta
+  angula_yava: 8
+  units:
+    hasta: {name: {mr: हस्त (किष्कू), hi: हस्त (किष्कु), en: Hasta (kishku)}, angula: 24}
+    prajapatya: {name: {mr: प्राजापत्य, hi: प्राजापत्य, en: Prajapatya}, angula: 25}
+    dhanurmushti: {name: {mr: धनुर्मुष्टी, hi: धनुर्मुष्टि, en: Dhanurmushti}, angula: 26}
+    dhanurgraha: {name: {mr: धनुर्ग्रह, hi: धनुर्ग्रह, en: Dhanurgraha}, angula: 27}
+  basis: {text: mayamata, chapter: 5, verse: 5.4-10, page: 9, quote: null, verified: true, variants: [{text: mayamata, ref: 5.4-10, says: {mr: 'इमारतीसाठी धनुर्मुष्टी (२६ अंगुळे); खाट व वाहनांसाठी किष्कू, किंवा एका
+        मताने सर्व इमारतींसाठी', hi: 'इमारत के लिए धनुर्मुष्टि (२६ अंगुल); पलंग और वाहन के लिए किष्कु, या एक मत से
+        हर इमारत के लिए', en: 'dhanurmushti (26) is named for buildings; kishku for beds and vehicles or, in one view,
+        for every building'}, verified: true}, {text: samarangana_sutradhara, ref: '26.16', pages: '143', says: {mr: गवंड्याच्या किंवा घरमालकाच्या हाताने मोजावे,
+              hi: राजमिस्त्री या घर के मालिक के हाथ से नापें, en: measure with the mason's or the owner's hand}, verified: true}]}
+  length:
+    angula_cm: 1.905
+    hasta_cm: 45.72
+    provisional: true
+    basis: {text: modern_convention, chapter: null, verse: hasta taken as a cubit of 18 inches, page: null, quote: null,
+      verified: false, variants: [{text: samarangana_sutradhara, ref: '26.16', pages: '143', says: {mr: घरमालकाचा हात हेच माप; म्हणून ठरावीक लांबी
+            नाही, hi: घर के मालिक का हाथ ही माप है; इसलिए कोई तय लंबाई नहीं, en: 'the owner''s own hand is the measure,
+            so no fixed length exists'}, verified: true}]}

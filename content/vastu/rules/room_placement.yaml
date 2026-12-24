@@ -1,0 +1,167 @@
+# Vastu rules: room placement. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: bs53.room.puja_ne
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: puja, in: [NE], zones: 8}
+  result_band: favourable
+  else_band: neutral
+  text_id: vastu.rule.room_puja_ne
+  else_text_id: vastu.rule.room_puja_ne_elsewhere
+  basis: {text: brihat_samhita, chapter: 53, verse: '118', page: 42, quote: The apartment for the Devas shall be built in
+      the north-east, verified: true, variants: [{text: mayamata, ref: 26.207-209, pages: 212-213, says: {mr: इथेही देवघर ईशान्येला, hi: यहाँ भी पूजा घर उत्तर-पूर्व
+            (ईशान) में, en: prayer room in the north-east too}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.room.kitchen_se
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: kitchen, in: [SE], zones: 8}
+  result_band: favourable
+  else_band: neutral
+  text_id: vastu.rule.room_kitchen_se
+  else_text_id: vastu.rule.room_kitchen_se_elsewhere
+  basis: {text: brihat_samhita, chapter: 53, verse: '118', page: 42, quote: the kitchen in the south-east, verified: true,
+    variants: [{text: mayamata, ref: 26.207-209, pages: 212-213, says: {mr: स्वयंपाक आग्नेयेला (अंतरिक्ष पद), hi: रसोई दक्षिण-पूर्व
+          (आग्नेय) में (अंतरिक्ष पद), en: cooking in the south-east (Antariksha)}, verified: true},
+      {text: mayamata, ref: '27.100', pages: '223', says: {mr: ईशान्येचे स्वयंपाकस्थान सर्वांसाठी चांगले, hi: उत्तर-पूर्व
+            (ईशान) में रसोई सबके लिए अच्छी, en: a cooking place in the north-east is good for everyone}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm27.room.kitchen_ne
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: kitchen, in: [NE], zones: 8}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.room_kitchen_ne
+  basis: {text: mayamata, chapter: 27, verse: '27.100', page: 223, quote: aiśānyāṃ pacanasthānaṃ sarveṣāṃ dehināṃ hitam,
+    verified: true, variants: [{text: brihat_samhita, ref: '53.118', pages: '42', says: {mr: आग्नेय दिशा, hi: दक्षिण-पूर्व (आग्नेय) दिशा, en: south-east},
+          verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.room.utensils_sw
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: utensil_store, in: [SW], zones: 8}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.room_utensils_sw
+  basis: {text: brihat_samhita, chapter: 53, verse: '118', page: 42, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.room.treasury_nw
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: treasury, in: [NW], zones: 8}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.room_treasury_nw
+  basis: {text: brihat_samhita, chapter: 53, verse: '118', page: 42, quote: null, verified: true, variants: [{text: mayamata, ref: 26.207-209, pages: 212-213, says: {mr: तिजोरी उत्तरेला, hi: तिजोरी उत्तर में, en: treasury
+        in the north}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm26.room.treasury_n
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: treasury, in: [N], zones: 8}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.room_treasury_n
+  basis: {text: mayamata, chapter: 26, verse: 26.208-209, page: 213, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.118', pages: '42', says: {mr: वायव्य दिशा, hi: उत्तर-पश्चिम (वायव्य) दिशा, en: north-west},
+        verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.room.store_nw
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: store, in: [NW], zones: 8}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.room_store_nw
+  basis: {text: brihat_samhita, chapter: 53, verse: '118', page: 42, quote: null, verified: true, variants: [{text: mayamata, ref: 26.207-209, pages: 212-213, says: {mr: धान्याचे कोठार आग्नेयेला, hi: अनाज भंडार दक्षिण-पूर्व
+        (आग्नेय) में, en: grain store in the south-east}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm26.room.store_se
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: store, in: [SE], zones: 8}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.room_store_se
+  basis: {text: mayamata, chapter: 26, verse: 26.208-209, page: 213, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.118', pages: '42', says: {mr: वायव्य दिशा, hi: उत्तर-पश्चिम (वायव्य) दिशा, en: north-west},
+        verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm26.room.dining_s
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: dining, in: [S], zones: 8}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.room_dining_s
+  basis: {text: mayamata, chapter: 26, verse: 26.208-209, page: 213, quote: null, verified: true, variants: [{text: mayamata, ref: 27.114-119, pages: 224-225, says: {mr: 'भोजन वितथ किंवा पूषा पदात, म्हणजे दक्षिण बाजूलाच',
+        hi: 'भोजन वितथ या पूषा पद में, यानी दक्षिण की ओर ही', en: 'dining at Vitatha or Pusha, also on the south side'},
+        verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm26.room.toilet_sw
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: toilet, in: [SW], zones: 8}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.room_toilet_sw
+  basis: {text: mayamata, chapter: 26, verse: 26.207-209, page: 212, quote: nirṛtau sūtigṛhaṃ ca varcasaḥ, verified: true,
+    variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm26.room.bath_ne
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: bathroom, in: [NE], zones: 8}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.room_bath_ne
+  basis: {text: mayamata, chapter: 26, verse: 26.208-209, page: 213, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm27.room.master_s
+  category: room_placement
+  inputs: [rooms, north]
+  when: {fact: room_zone, room: master_bedroom, in: [S], zones: 8}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.room_master_s
+  basis: {text: mayamata, chapter: 27, verse: 27.114-119, page: 224, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.room.sleep
+  category: room_placement
+  inputs: [site_guide]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.room_sleep
+  basis: {text: brihat_samhita, chapter: 53, verse: '124', page: 43, quote: nor shall he sleep under a beam, verified: true,
+    variants: [{text: mayamata, ref: '27.88', pages: '222', says: {mr: मुख्य शयनगृहात मुख्य रेषेवर (वंश) झोपू नये, hi: मुख्य शयन
+          कक्ष में मुख्य रेखा (वंश) पर न सोएँ, en: not along the main line (vamsa) in the master bedroom}, verified: true},
+      {text: samarangana_sutradhara, ref: '48.104', pages: '253', says: {mr: वंश रेषेवर भोजन किंवा झोप टाळावी, hi: वंश
+            रेखा पर भोजन या सोना टालें, en: no eating or sleeping along the vamsa}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.sleep

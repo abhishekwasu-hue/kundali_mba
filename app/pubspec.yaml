@@ -50,6 +50,8 @@ dependencies:
   in_app_purchase_android: ^0.5.5
   web: ^1.1.1
   razorpay_flutter: ^1.4.7
+  sensors_plus: ^7.1.1
+  file_selector: ^1.1.0
 
 dev_dependencies:
   flutter_test:

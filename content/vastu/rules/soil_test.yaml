@@ -1,0 +1,166 @@
+# Vastu rules: soil test. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: bs53.soil.pit_refill_surplus
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: pit_refill, equals: surplus}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.soil_pit_refill_surplus
+  basis: {text: brihat_samhita, chapter: 53, verse: '92', page: 39, quote: null, verified: true, variants: [{text: mayamata, ref: 4.10-18, pages: '8', says: {mr: हीच तीन फळे, hi: यही तीन परिणाम, en: same three results},
+        verified: true}, {text: samarangana_sutradhara, ref: 8.67-72, pages: '33', says: {mr: हीच तीन फळे, hi: यही तीन परिणाम, en: same three
+              results}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.soil.pit_refill_equal
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: pit_refill, equals: equal}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.soil_pit_refill_equal
+  basis: {text: brihat_samhita, chapter: 53, verse: '92', page: 39, quote: null, verified: true, variants: [{text: mayamata, ref: 4.10-18, pages: '8', says: {mr: हीच तीन फळे, hi: यही तीन परिणाम, en: same three results},
+        verified: true}, {text: samarangana_sutradhara, ref: 8.67-72, pages: '33', says: {mr: हीच तीन फळे, hi: यही तीन परिणाम, en: same three
+              results}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.soil.pit_refill_deficit
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: pit_refill, equals: deficit}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.soil_pit_refill_deficit
+  basis: {text: brihat_samhita, chapter: 53, verse: '92', page: 39, quote: null, verified: true, variants: [{text: mayamata, ref: 4.10-18, pages: '8', says: {mr: हीच तीन फळे, hi: यही तीन परिणाम, en: same three results},
+        verified: true}, {text: samarangana_sutradhara, ref: 8.67-72, pages: '33', says: {mr: हीच तीन फळे, hi: यही तीन परिणाम, en: same three
+              results}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.soil_engineer
+
+- id: bs53.soil.pit_water_full
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: pit_water, equals: full}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.soil_pit_water_full
+  basis: {text: brihat_samhita, chapter: 53, verse: '93', page: 39, quote: null, verified: true, variants: [{text: mayamata, ref: 4.10-18, pages: '8', says: {mr: '१०० पावले नव्हे, पाणी रात्रभर ठेवतात', hi: '१०० कदम नहीं,
+        पानी रात भर रखते हैं', en: 'water is left overnight, not for 100 steps'}, verified: true}, {text: samarangana_sutradhara, ref: 8.67-72, pages: '33', says: {mr: '१०० पावले: भरलेले उत्तम, थोडे कमी मध्यम, खूप
+              कमी कनिष्ठ', hi: '१०० कदम: भरा हुआ अच्छा, थोड़ा कम मध्यम, बहुत कम कमज़ोर', en: '100 steps; full good, slightly
+              less middle, much less poor'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.soil.pit_water_partial
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: pit_water, equals: partial}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.soil_pit_water_partial
+  basis: {text: samarangana_sutradhara, chapter: 8, verse: 8.67-72, page: 33, quote: null, verified: true, variants: [{text: mayamata, ref: '4.16-17', pages: '8', says: {mr: 'पाणी उरले तर उत्तम; फक्त ओल राहिली तरीही अधिक काळजी घ्यावी, असे मयमत सांगते', hi: 'पानी बचा रहे तो अच्छा; सिर्फ़ नमी रह जाए तो भी अधिक ध्यान देने को मयमत कहता है', en: 'water left standing is good; a pit that is only damp is not preferred'}, verified: true},
+      {text: mayamata, ref: 4.10-18, pages: '8', says: {mr: '१०० पावले नव्हे, पाणी रात्रभर ठेवतात', hi: '१०० कदम नहीं,
+        पानी रात भर रखते हैं', en: 'water is left overnight, not for 100 steps'}, verified: true}, {text: samarangana_sutradhara, ref: 8.67-72, pages: '33', says: {mr: '१०० पावले: भरलेले उत्तम, थोडे कमी मध्यम, खूप
+              कमी कनिष्ठ', hi: '१०० कदम: भरा हुआ अच्छा, थोड़ा कम मध्यम, बहुत कम कमज़ोर', en: '100 steps; full good, slightly
+              less middle, much less poor'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.soil.pit_water_dry
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: pit_water, equals: dry}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.soil_pit_water_dry
+  basis: {text: mayamata, chapter: 4, verse: 4.10-18, page: 8, quote: null, verified: true, variants: [{text: mayamata, ref: 4.10-18, pages: '8', says: {mr: '१०० पावले नव्हे, पाणी रात्रभर ठेवतात', hi: '१०० कदम नहीं,
+        पानी रात भर रखते हैं', en: 'water is left overnight, not for 100 steps'}, verified: true}, {text: samarangana_sutradhara, ref: 8.67-72, pages: '33', says: {mr: '१०० पावले: भरलेले उत्तम, थोडे कमी मध्यम, खूप
+              कमी कनिष्ठ', hi: '१०० कदम: भरा हुआ अच्छा, थोड़ा कम मध्यम, बहुत कम कमज़ोर', en: '100 steps; full good, slightly
+              less middle, much less poor'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: vastu.fix.soil_engineer
+
+- id: bs53.soil.lamp
+  category: soil_test
+  inputs: [site_guide]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.soil_lamp
+  basis: {text: brihat_samhita, chapter: 53, verse: '94', page: 39, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 8.73-74, pages: '34', says: {mr: चार दिशांना दिवे, hi: चारों दिशाओं में दीये,
+        en: lamps in the four directions}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.soil.flower_fresh
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: flower, equals: fresh}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.soil_flower_fresh
+  basis: {text: brihat_samhita, chapter: 53, verse: '95', page: 39, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 8.73-74, pages: '34', says: {mr: फुले रात्रभर ठेवतात, hi: फूल रात भर रखते हैं,
+        en: flowers are left overnight}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: ss8.soil.colour_any
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: soil_colour, equals: [white, red, yellow, black]}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.soil_colour_any
+  basis: {text: samarangana_sutradhara, chapter: 8, verse: '8.48', page: 32, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.96, p.39', says: gives one colour to each social group; not used in this app, internal: true,
+        verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.soil.smell_pleasant
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: soil_smell, equals: pleasant}
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.soil_smell_pleasant
+  basis: {text: brihat_samhita, chapter: 53, verse: '88', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 8.44-51, pages: '32', says: {mr: 'प्रसन्न वास, रंग आणि स्पर्श यांची प्रशंसा',
+        hi: 'सुखद गंध, रंग और स्पर्श की प्रशंसा', en: 'pleasant smell, colour and touch praised'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: bs53.soil.smell_unpleasant
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: soil_smell, equals: unpleasant}
+  result_band: needs_attention
+  else_band: null
+  text_id: vastu.rule.soil_smell_unpleasant
+  basis: {text: brihat_samhita, chapter: 53, verse: '115', page: 42, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: vastu.fix.soil_smell
+
+- id: bs53.soil.flower_faded
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: flower, equals: faded}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.soil_flower_faded
+  basis: {text: brihat_samhita, chapter: 53, verse: '95', page: 39, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: ss8.soil.colour_mixed
+  category: soil_test
+  inputs: [site_tests]
+  when: {fact: site_test, name: soil_colour, equals: mixed}
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.soil_colour_mixed
+  basis: {text: samarangana_sutradhara, chapter: 8, verse: '8.48', page: 32, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null

@@ -2,12 +2,17 @@
 
 A window passes every hard rule of its kind; the score then adds up the favouring and disfavouring reasons. Only reason
 ids leave this module. `basis` strings name the source only; they are not for user-facing reports.
+
+The building kinds (BUILDING_KINDS) take their stars, months, tithis and weekdays from content/vastu/muhurta.yaml.
 """
 
 from datetime import UTC, datetime, timedelta
 from datetime import date as Date
-from typing import Literal, NamedTuple
+from functools import lru_cache
+from pathlib import Path
+from typing import Literal, NamedTuple, get_args
 
+import yaml
 from pydantic import BaseModel
 
 from engine.constants import NAKSHATRAS
@@ -19,6 +24,9 @@ from engine.models import EngineSettings
 from engine.positions import is_combust
 
 Kind = Literal["marriage", "griha_pravesh", "vehicle", "business_start", "naming", "travel", "property"]
+BuildingKind = Literal["bhoomi_puja", "door_fixing", "griha_pravesh_renovation"]
+BUILDING_KINDS: tuple[str, ...] = get_args(BuildingKind)
+BUILDING_DATA = Path(__file__).resolve().parents[1] / "content/vastu/muhurta.yaml"
 
 CHINTAMANI = "Muhurta Chintamani tradition, widely published list"
 STANDARD = "Widely published standard method"
@@ -35,6 +43,10 @@ class KindRule(NamedTuple):
     good_weekdays: frozenset[str]
     bad_weekdays: frozenset[str]
     seasonal: bool = False  # also needs Guru and Shukra visible, no adhik month, no Kharmas, no Chaturmas
+    months: frozenset[str] | None = None  # only these lunar months
+    tithis: frozenset[int] | None = None  # only these tithis (1-30)
+    avoid_sun_signs: frozenset[int] = frozenset()  # 0 = Aries
+    open_months: frozenset[str] = frozenset()  # months that Chaturmas does not close
 
 
 _FIXED = "rohini uttara_phalguni uttara_ashadha uttara_bhadrapada"
@@ -87,6 +99,43 @@ RULES: dict[str, KindRule] = {
     ),
 }
 
+SIGNS = (
+    "aries", "taurus", "gemini", "cancer", "leo", "virgo",
+    "libra", "scorpio", "sagittarius", "capricorn", "aquarius", "pisces",
+)  # fmt: skip
+
+
+@lru_cache
+def _building() -> dict[str, KindRule]:
+    kinds = yaml.safe_load(BUILDING_DATA.read_text(encoding="utf-8"))["kinds"]
+    start = kinds["bhoomi_puja"]
+    first = KindRule(
+        frozenset(start["nakshatras"]),
+        frozenset(start["good_weekdays"]),
+        frozenset(start["bad_weekdays"]),
+        months=frozenset(start["months"]),
+        # the shukla half is tithi 1-15
+        tithis=frozenset(t if start["paksha"] == "shukla" else t + 15 for t in start["tithis"]),
+        avoid_sun_signs=frozenset(SIGNS.index(s) for s in start["avoid_sun_signs"]),
+    )
+    if kinds["door_fixing"]["same_as"] != "bhoomi_puja" or kinds["griha_pravesh_renovation"]["same_as"] != (
+        "griha_pravesh"
+    ):
+        raise ValueError(f"{BUILDING_DATA}: unexpected same_as")
+    renovation = RULES["griha_pravesh"]._replace(
+        open_months=frozenset(kinds["griha_pravesh_renovation"]["extra_months"])
+    )
+    return {"bhoomi_puja": first, "door_fixing": first, "griha_pravesh_renovation": renovation}
+
+
+def kind_rule(kind: str) -> KindRule:
+    if kind in RULES:
+        return RULES[kind]
+    if kind in BUILDING_KINDS:
+        return _building()[kind]
+    raise ValueError(f"unknown muhurta kind {kind!r}")
+
+
 # Rikta tithis (4, 9, 14 of either half) and amavasya are left out for every kind.
 BAD_TITHIS = frozenset({4, 9, 14, 19, 24, 29, 30})
 GOOD_TITHIS = frozenset({2, 3, 5, 7, 10, 11, 13, 17, 18, 20, 22, 25, 26, 28})
@@ -111,6 +160,9 @@ BASIS = {
     "chaturmas": f"{STANDARD}: Ashadha Shukla 11 to Kartika Shukla 11",
     "tara_bala": "BPHS tradition and Muhurta Chintamani: count from the birth nakshatra in nines",
     "chandra_bala": "Muhurta Chintamani: the Moon's sign counted from the birth Moon sign",
+    "month": "Samarangana Sutradhara 26.1-7: months for beginning a building",
+    "paksha_tithi": "Samarangana Sutradhara 26.1-7: tithis of the bright half for beginning a building",
+    "sun_sign": "Traditional guideline: the Sun's sign for beginning a building",
 }
 
 
@@ -131,7 +183,7 @@ class Window(BaseModel):
 
 
 class MuhurtaResult(BaseModel):
-    kind: Kind
+    kind: Kind | BuildingKind
     start: Date
     end: Date
     windows: list[Window]  # best first
@@ -142,27 +194,32 @@ def _reason(id_: str, points: int, key: str | None = None) -> Reason:
     return Reason(id=id_, points=points, basis=BASIS[key or id_])
 
 
-def day_blocks(kind: Kind, p: DayPanchang, settings: EngineSettings, months: list) -> list[str]:
+def day_blocks(kind: Kind | BuildingKind, p: DayPanchang, settings: EngineSettings, months: list) -> list[str]:
     """Reasons that rule out the whole day."""
-    rule = RULES[kind]
+    rule = kind_rule(kind)
     out = ["weekday"] if p.vara in rule.bad_weekdays else []
-    if not rule.seasonal:
+    if not (rule.seasonal or rule.months or rule.avoid_sun_signs):
         return out
     eph = get_ephemeris()
     jd = p.sunrise.timestamp() / 86400 + 2440587.5
     sun = eph.position(jd, "sun", settings.ayanamsa).longitude
-    for planet in ("jupiter", "venus"):
-        body = eph.position(jd, planet, settings.ayanamsa)
-        if is_combust(planet, body.longitude, sun, body.speed < 0):
-            out.append("guru_shukra_asta")
-            break
-    if int(sun // 30) in (8, 11):
-        out.append("kharmas")
     tithi = next(t for t in months if t.start <= jd < t.end)
+    month = MONTHS[tithi.month]
+    if rule.seasonal:
+        for planet in ("jupiter", "venus"):
+            body = eph.position(jd, planet, settings.ayanamsa)
+            if is_combust(planet, body.longitude, sun, body.speed < 0):
+                out.append("guru_shukra_asta")
+                break
+        if int(sun // 30) in (8, 11):
+            out.append("kharmas")
+    if int(sun // 30) in rule.avoid_sun_signs:
+        out.append("sun_sign")
+    if rule.months and month not in rule.months:
+        out.append("month")
     if tithi.adhik:
         out.append("adhik_maas")
-    month = MONTHS[tithi.month]
-    if (
+    if rule.seasonal and month not in rule.open_months and (
         (month == "ashadha" and tithi.number >= 11)
         or month in ("shravana", "bhadrapada", "ashwina")
         or (month == "kartika" and tithi.number < 11)
@@ -176,16 +233,16 @@ def _running(limbs, moment: datetime):
 
 
 def judge(
-    kind: Kind, p: DayPanchang, moment: datetime, birth: list[MoonPosition], ayanamsa: str = "lahiri"
+    kind: Kind | BuildingKind, p: DayPanchang, moment: datetime, birth: list[MoonPosition], ayanamsa: str = "lahiri"
 ) -> tuple[list[str], list[Reason]]:
     """(hard rules broken, scored reasons) at one moment of the daytime."""
-    rule = RULES[kind]
+    rule = kind_rule(kind)
     tithi = _running(p.tithi, moment).number
     star = _running(p.nakshatra, moment).number - 1
     blocks = []
     if NAKSHATRAS[star] not in rule.nakshatras:
         blocks.append("nakshatra")
-    if tithi in BAD_TITHIS:
+    if tithi in BAD_TITHIS or (rule.tithis is not None and tithi not in rule.tithis):
         blocks.append("tithi")
     if _running(p.yoga, moment).id in BAD_YOGAS:
         blocks.append("yoga")
@@ -197,7 +254,7 @@ def judge(
     if p.vara in rule.good_weekdays:
         reasons.append(_reason("good_weekday", 10, "weekday"))
     if tithi in GOOD_TITHIS:
-        reasons.append(_reason("good_tithi", 10, "tithi"))
+        reasons.append(_reason("good_tithi", 10, "paksha_tithi" if rule.tithis else "tithi"))
     if p.abhijit.usable and p.abhijit.start <= moment < p.abhijit.end:
         reasons.append(_reason("abhijit", 10))
     quality = next(c.quality for c in p.choghadiya if c.start <= moment < c.end)
@@ -231,7 +288,7 @@ def _edges(p: DayPanchang) -> list[datetime]:
 
 
 def day_windows(
-    kind: Kind, p: DayPanchang, birth: list[MoonPosition], ayanamsa: str = "lahiri"
+    kind: Kind | BuildingKind, p: DayPanchang, birth: list[MoonPosition], ayanamsa: str = "lahiri"
 ) -> tuple[list[Window], set[str]]:
     """Passing stretches of one day (equal neighbours joined) and the hard rules met on the way."""
     tz = p.sunrise.tzinfo
@@ -263,7 +320,7 @@ def day_windows(
 
 
 def find_muhurta(
-    kind: Kind,
+    kind: Kind | BuildingKind,
     start: Date,
     end: Date,
     lat: float,
@@ -274,8 +331,7 @@ def find_muhurta(
     limit: int = 20,
 ) -> MuhurtaResult:
     """Daytime windows only. `birth_moons` adds Tara bala and Chandra bala for each person."""
-    if kind not in RULES:
-        raise ValueError(f"unknown muhurta kind {kind!r}")
+    kind_rule(kind)  # raises on an unknown kind
     if not 0 <= (end - start).days < MAX_DAYS:
         raise ValueError(f"the range must run forward and cover at most {MAX_DAYS} days")
     settings = settings or EngineSettings()

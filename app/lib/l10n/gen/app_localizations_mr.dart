@@ -3161,4 +3161,1342 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get bankDetailsSet => 'तुमचे मानधन बँक हस्तांतरणाने दिले जाते; गेटवे खाते लागू नाही.';
+
+  @override
+  String get vastuRptTitle => 'वास्तु अहवाल';
+
+  @override
+  String get vastuRptProperty => 'मालमत्तेची माहिती';
+
+  @override
+  String get vastuRptName => 'नाव';
+
+  @override
+  String get vastuRptType => 'प्रकार';
+
+  @override
+  String get vastuRptAddress => 'पत्ता';
+
+  @override
+  String get vastuRptPlace => 'गाव / शहर';
+
+  @override
+  String get vastuRptYear => 'बांधकामाचे वर्ष';
+
+  @override
+  String get vastuRptFloor => 'मजला';
+
+  @override
+  String get vastuRptFacing => 'मुख्य दाराची दिशा';
+
+  @override
+  String get vastuRptSummary => 'सारांश';
+
+  @override
+  String get vastuRptStrengths => 'जमेच्या बाजू';
+
+  @override
+  String get vastuRptLookAt => 'लक्ष देण्याच्या गोष्टी';
+
+  @override
+  String get vastuRptPlan => 'नकाशा आणि वास्तुपुरुष मंडल';
+
+  @override
+  String get vastuRptNoPlan => 'नकाशा काढलेला नाही. नकाशा आणि उत्तर दिशा भरल्यास हा भाग तयार होईल.';
+
+  @override
+  String get vastuRptCompass => 'दिशा मोजणी';
+
+  @override
+  String get vastuRptMagnetic => 'चुंबकीय दिशा';
+
+  @override
+  String get vastuRptDeclination => 'चुंबकीय विचलन';
+
+  @override
+  String get vastuRptTrue => 'खरी दिशा';
+
+  @override
+  String get vastuRptNoCompass => 'दिशा मोजणी नोंदलेली नाही.';
+
+  @override
+  String get vastuRptChecks => 'विभागानुसार तपासणी';
+
+  @override
+  String vastuRptNotChecked(String count) {
+    return 'माहिती नसल्यामुळे न तपासलेले नियम: $count.';
+  }
+
+  @override
+  String get vastuRptAyadi => 'आयादी गणित';
+
+  @override
+  String vastuRptAyadiNote(String length, String breadth) {
+    return 'नकाशाच्या बाह्य आयतावरून: लांबी $length, रुंदी $breadth.';
+  }
+
+  @override
+  String get vastuRptNoStar => 'जन्मनक्षत्राची तुलना करण्यासाठी मालकाची कुंडली जोडा.';
+
+  @override
+  String get vastuRptMuhurta => 'मुहूर्त';
+
+  @override
+  String get vastuRptNoMuhurta => 'या अहवालासाठी मुहूर्त काढलेला नाही. अ‍ॅपमधील मुहूर्त विभागात तारखा निवडून पाहा.';
+
+  @override
+  String get vastuRptLadder => 'सुचवलेला क्रम';
+
+  @override
+  String get vastuRptLadder1 =>
+      'आधी खर्च नसलेले बदल: कोणती खोली कशासाठी, फर्निचरची मांडणी, जागा स्वच्छ आणि मोकळी ठेवणे.';
+
+  @override
+  String get vastuRptLadder2 => 'नंतर कमी खर्चाचे आणि बांधकामाला हात न लावणारे बदल.';
+
+  @override
+  String get vastuRptLadder3 =>
+      'बांधकामातील बदलासाठी पात्र वास्तुविशारद किंवा अभियंत्याचा सल्ला घ्या आणि स्थानिक बांधकाम नियम पाळा.';
+
+  @override
+  String get vastuRptAppendix => 'ग्रंथ संदर्भ';
+
+  @override
+  String get vastuRptChapter => 'अध्याय';
+
+  @override
+  String get vastuRptVerse => 'श्लोक';
+
+  @override
+  String get vastuRptVerified => 'मूळ ग्रंथात पडताळले';
+
+  @override
+  String get vastuRptTraditional => 'पारंपरिक मार्गदर्शक तत्त्व';
+
+  @override
+  String get vastuRptUnit_ft => 'फूट';
+
+  @override
+  String get vastuRptUnit_m => 'मीटर';
+
+  @override
+  String vastuRptAyadiHasta(String length, String breadth, String cm) {
+    return 'मोजणी पूर्ण हस्तांत: $length × $breadth हस्त (१ हस्त = $cm सेंमी).';
+  }
+
+  @override
+  String vastuRptAyaMore(String aya, String vyaya) {
+    return 'आय ($aya) व्ययापेक्षा ($vyaya) जास्त आहे.';
+  }
+
+  @override
+  String vastuRptAyaNotMore(String aya, String vyaya) {
+    return 'आय ($aya) व्ययापेक्षा ($vyaya) जास्त नाही.';
+  }
+
+  @override
+  String get vastuRptAyaVyaya => 'आय आणि व्यय';
+
+  @override
+  String vastuRptBirthStar(String birth, String house) {
+    return 'जन्मनक्षत्र: $birth; घराचे नक्षत्र: $house.';
+  }
+
+  @override
+  String get vastuRptBirthRelation => 'जन्मनक्षत्राशी तुलना';
+
+  @override
+  String get vastuRptFormulaNote => 'ही सूत्रे पारंपरिक संकेत आहेत; मूळ ग्रंथात पडताळलेली नाहीत.';
+
+  @override
+  String vastuRptAyadiCounts(String favourable, String neutral, String attention) {
+    return 'वरील मोजणीत आयादि तपासण्या धरल्या आहेत: अनुकूल $favourable, सामान्य $neutral, लक्ष द्या $attention.';
+  }
+
+  @override
+  String vastuRptAyadiLook(String what) {
+    return 'आयादि गणितात लक्ष देण्यासारखे: $what.';
+  }
+
+  @override
+  String vastuRptCornerCut(String corner) {
+    return '$corner कोपरा कमी';
+  }
+
+  @override
+  String vastuRptCornerExtended(String corner) {
+    return '$corner कोपरा वाढलेला';
+  }
+
+  @override
+  String get vastuRptCentre => 'मंडलाचा मध्य भाग';
+
+  @override
+  String get vastuRptMarma => 'मर्म स्थाने';
+
+  @override
+  String get vastuRptCategory => 'विभाग';
+
+  @override
+  String vastuRptPage(String page) {
+    return 'पान $page';
+  }
+
+  @override
+  String get vastuRptMiddle => 'मध्यभाग';
+
+  @override
+  String vastuRptNoRuleRooms(String what) {
+    return 'या खोल्यांबद्दल ग्रंथांतील कोणताही नियम या अ‍ॅपमध्ये नाही: $what.';
+  }
+
+  @override
+  String vastuRptSilentRooms(String what) {
+    return 'या खोल्या आता जिथे आहेत त्या जागेबद्दल कोणताही नियम नाही: $what.';
+  }
+
+  @override
+  String vastuRptSilentTrees(String what) {
+    return 'ही झाडे आता जिथे आहेत त्या बाजूबद्दल कोणताही नियम नाही: $what.';
+  }
+
+  @override
+  String get vastuRptSubject => 'विषय';
+
+  @override
+  String get vastuRptClosing =>
+      'घर स्वच्छ, मोकळे आणि आनंदी ठेवण्यासाठी तुमची स्वतःची काळजी आणि प्रयत्न सर्वात महत्त्वाचे आहेत.';
+
+  @override
+  String get vastuRptText_brihat_samhita => 'बृहत्संहिता';
+
+  @override
+  String get vastuRptText_mayamata => 'मयमत';
+
+  @override
+  String get vastuRptText_manasara => 'मानसार';
+
+  @override
+  String get vastuRptText_samarangana_sutradhara => 'समरांगण सूत्रधार';
+
+  @override
+  String get vastuRptText_muhurta_tradition => 'प्रचलित मुहूर्त परंपरा';
+
+  @override
+  String get vastuRptText_modern_convention => 'आधुनिक प्रघात';
+
+  @override
+  String get vastuRptBand_favourable => 'अनुकूल';
+
+  @override
+  String get vastuRptBand_neutral => 'सामान्य';
+
+  @override
+  String get vastuRptBand_needs_attention => 'लक्ष द्या';
+
+  @override
+  String get vastuRptBand_not_checked => 'तपासले नाही';
+
+  @override
+  String get vastuRptType_house => 'घर';
+
+  @override
+  String get vastuRptType_flat => 'सदनिका (फ्लॅट)';
+
+  @override
+  String get vastuRptType_plot => 'भूखंड';
+
+  @override
+  String get vastuRptType_shop => 'दुकान';
+
+  @override
+  String get vastuRptType_office => 'कार्यालय';
+
+  @override
+  String get vastuRptType_factory => 'कारखाना / गोदाम';
+
+  @override
+  String get vastuRptDir_N => 'उत्तर';
+
+  @override
+  String get vastuRptDir_NE => 'ईशान्य';
+
+  @override
+  String get vastuRptDir_E => 'पूर्व';
+
+  @override
+  String get vastuRptDir_SE => 'आग्नेय';
+
+  @override
+  String get vastuRptDir_S => 'दक्षिण';
+
+  @override
+  String get vastuRptDir_SW => 'नैऋत्य';
+
+  @override
+  String get vastuRptDir_W => 'पश्चिम';
+
+  @override
+  String get vastuRptDir_NW => 'वायव्य';
+
+  @override
+  String get vastuRptCat_site => 'जागा';
+
+  @override
+  String get vastuRptCat_slope => 'उतार';
+
+  @override
+  String get vastuRptCat_soil_test => 'माती परीक्षा (परंपरागत)';
+
+  @override
+  String get vastuRptCat_shape => 'आकार';
+
+  @override
+  String get vastuRptCat_mandala => 'मंडल';
+
+  @override
+  String get vastuRptCat_entrance => 'मुख्य प्रवेश';
+
+  @override
+  String get vastuRptCat_room_placement => 'खोल्यांची मांडणी';
+
+  @override
+  String get vastuRptCat_water => 'पाणी';
+
+  @override
+  String get vastuRptCat_trees => 'झाडे';
+
+  @override
+  String get vastuRptCat_ayadi => 'आयादी';
+
+  @override
+  String get vastuRptCat_muhurta => 'मुहूर्त';
+
+  @override
+  String get vastuRptCat_construction_order => 'बांधकामाचा क्रम';
+
+  @override
+  String get vastuPlanNeeded => 'आधी नकाशाची बाह्य रेषा आणि उत्तर दिशा भरा.';
+
+  @override
+  String get vastuVersionConflict => 'हा नकाशा दुसरीकडून बदलला आहे. पुन्हा उघडून बदल करा.';
+
+  @override
+  String get vastuPlaceNeeded => 'आधी या मालमत्तेचे ठिकाण निवडा.';
+
+  @override
+  String get vastuLimit => 'जास्तीत जास्त मालमत्ता जोडून झाल्या आहेत. नवीन जोडण्यासाठी एखादी काढा.';
+
+  @override
+  String get vastuImageLimit => 'साठवलेल्या नकाशा-फाइलींची मर्यादा पूर्ण झाली आहे. नवीन जोडण्यासाठी एखादी काढा.';
+
+  @override
+  String get vastuReadings => 'दिशेची नोंद जुळत नाही. पुन्हा मोजा.';
+
+  @override
+  String get vastuDimensions => 'ही मापे वापरता येत नाहीत. बदलून पहा.';
+
+  @override
+  String get vastuSessionClosed => 'सुरू असलेल्या सल्लासत्रातच मालमत्ता दाखवता येते.';
+
+  @override
+  String get vastuExpertNeeded => 'वास्तू तज्ज्ञ निवडा.';
+
+  @override
+  String get vastuAlreadyShared => 'या सत्रात दुसरी मालमत्ता आधीच दाखवली आहे.';
+
+  @override
+  String get vastu => 'वास्तु';
+
+  @override
+  String get vastuIntro => 'घर, फ्लॅट किंवा दुकानाचा नकाशा काढा आणि परंपरेनुसार काय जुळते ते पाहा.';
+
+  @override
+  String get vastuDisclaimer =>
+      'पारंपरिक मार्गदर्शन; अभियांत्रिकी, वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ला नाही आणि कोणत्याही निकालाचे आश्वासन नाही.';
+
+  @override
+  String get vastuAddProperty => 'नवीन वास्तू जोडा';
+
+  @override
+  String get vastuEditProperty => 'वास्तूची माहिती बदला';
+
+  @override
+  String get vastuDeleteProperty => 'ही वास्तू हटवा';
+
+  @override
+  String get vastuNoProperties => 'अजून एकही वास्तू नाही. पहिली जोडून सुरुवात करा.';
+
+  @override
+  String get vastuSiteGuide => 'जागा निवड आणि माती चाचणी';
+
+  @override
+  String get vastuType => 'प्रकार';
+
+  @override
+  String get vastuType_house => 'घर';
+
+  @override
+  String get vastuType_flat => 'फ्लॅट';
+
+  @override
+  String get vastuType_plot => 'प्लॉट';
+
+  @override
+  String get vastuType_shop => 'दुकान';
+
+  @override
+  String get vastuType_office => 'कार्यालय';
+
+  @override
+  String get vastuType_factory => 'कारखाना किंवा गोदाम';
+
+  @override
+  String get vastuName => 'नाव (उदा. आमचे घर)';
+
+  @override
+  String get vastuPlace => 'शहर किंवा ठिकाण';
+
+  @override
+  String get vastuOwner => 'मालकाची प्रोफाइल';
+
+  @override
+  String get vastuSpouse => 'जोडीदाराची प्रोफाइल (ऐच्छिक)';
+
+  @override
+  String get vastuNobody => 'निवडलेली नाही';
+
+  @override
+  String get vastuYear => 'बांधकामाचे किंवा नियोजित वर्ष';
+
+  @override
+  String get vastuFloorOfHome => 'मजला क्रमांक (ऐच्छिक)';
+
+  @override
+  String get vastuFacing => 'मुख्य दाराची दिशा';
+
+  @override
+  String get vastuNotKnown => 'माहीत नाही';
+
+  @override
+  String get vastuHistory => 'बदलांचा इतिहास';
+
+  @override
+  String get vastuField_type => 'प्रकार';
+
+  @override
+  String get vastuField_name => 'नाव';
+
+  @override
+  String get vastuField_place => 'ठिकाण';
+
+  @override
+  String get vastuField_lat => 'अक्षांश';
+
+  @override
+  String get vastuField_lon => 'रेखांश';
+
+  @override
+  String get vastuField_owner_profile_id => 'मालकाची प्रोफाइल';
+
+  @override
+  String get vastuField_spouse_profile_id => 'जोडीदाराची प्रोफाइल';
+
+  @override
+  String get vastuField_year => 'वर्ष';
+
+  @override
+  String get vastuField_floor => 'मजला';
+
+  @override
+  String get vastuField_facing => 'दाराची दिशा';
+
+  @override
+  String get vastuZone_N => 'उत्तर';
+
+  @override
+  String get vastuZone_NE => 'ईशान्य';
+
+  @override
+  String get vastuZone_E => 'पूर्व';
+
+  @override
+  String get vastuZone_SE => 'आग्नेय';
+
+  @override
+  String get vastuZone_S => 'दक्षिण';
+
+  @override
+  String get vastuZone_SW => 'नैऋत्य';
+
+  @override
+  String get vastuZone_W => 'पश्चिम';
+
+  @override
+  String get vastuZone_NW => 'वायव्य';
+
+  @override
+  String get vastuZone_center => 'मध्यभाग';
+
+  @override
+  String get vastuFloor => 'मजला निवडा';
+
+  @override
+  String get vastuGroundFloor => 'तळमजला';
+
+  @override
+  String vastuFloorN(String n) {
+    return 'मजला $n';
+  }
+
+  @override
+  String get vastuTabPlan => 'नकाशा';
+
+  @override
+  String get vastuTabCompass => 'दिशा';
+
+  @override
+  String get vastuTabMandala => 'मंडल';
+
+  @override
+  String get vastuTabChecks => 'तपासणी';
+
+  @override
+  String get vastuTabAyadi => 'आयादी';
+
+  @override
+  String get vastuToolSelect => 'निवडा / हलवा';
+
+  @override
+  String get vastuToolOutline => 'बाह्य रेषा';
+
+  @override
+  String get vastuToolRoom => 'खोली';
+
+  @override
+  String get vastuDoor => 'मुख्य दार';
+
+  @override
+  String get vastuToolWater => 'पाणी';
+
+  @override
+  String get vastuToolTree => 'झाड';
+
+  @override
+  String get vastuToolNorth => 'उत्तर दिशा';
+
+  @override
+  String get vastuNorthShort => 'उ';
+
+  @override
+  String get vastuRectangle => 'आयताकार रेषा';
+
+  @override
+  String get vastuFinishOutline => 'रेषा पूर्ण करा';
+
+  @override
+  String get vastuWidth => 'रुंदी (डावी-उजवी)';
+
+  @override
+  String get vastuDepth => 'लांबी (वर-खाली)';
+
+  @override
+  String get vastuUndo => 'मागे घ्या';
+
+  @override
+  String get vastuRedo => 'पुन्हा करा';
+
+  @override
+  String get vastuZoomIn => 'मोठे करा';
+
+  @override
+  String get vastuZoomOut => 'लहान करा';
+
+  @override
+  String get vastuFit => 'पूर्ण नकाशा दाखवा';
+
+  @override
+  String get vastuSnap => 'जाळीला जुळवा';
+
+  @override
+  String get vastuDetails => 'जागेचा तपशील';
+
+  @override
+  String get vastuRoomList => 'खोल्यांची यादी';
+
+  @override
+  String get vastuUpload => 'नकाशाचे चित्र जोडा';
+
+  @override
+  String get vastuRemoveImage => 'चित्र हटवा';
+
+  @override
+  String get vastuImageSmaller => 'चित्र लहान करा';
+
+  @override
+  String get vastuImageLarger => 'चित्र मोठे करा';
+
+  @override
+  String get vastuPdfStored => 'PDF जतन झाली; पार्श्वभूमीसाठी PNG किंवा JPG जोडा.';
+
+  @override
+  String get vastuBadFile => '५ MB पर्यंतची PNG, JPG किंवा PDF फाइल निवडा.';
+
+  @override
+  String get vastuSaving => 'जतन होत आहे';
+
+  @override
+  String get vastuUnsaved => 'जतन व्हायचे आहे';
+
+  @override
+  String get vastuSaveFailed => 'जतन झाले नाही';
+
+  @override
+  String get vastuConflict => 'नकाशा दुसरीकडे बदलला आहे';
+
+  @override
+  String get vastuReload => 'नवीन आवृत्ती घ्या';
+
+  @override
+  String get vastuHintSelect => 'खोलीवर टॅप करा; ओढून हलवा. दोन बोटांनी मोठे-लहान करा.';
+
+  @override
+  String get vastuHintOutline => 'कोपऱ्यांवर क्रमाने टॅप करा (किमान ३), किंवा आयत निवडा.';
+
+  @override
+  String get vastuHintRoom => 'ओढून खोली काढा किंवा टॅप करा.';
+
+  @override
+  String get vastuHintPoint => 'योग्य जागी टॅप करा.';
+
+  @override
+  String vastuHintNorth(String deg) {
+    return 'उत्तर दिशेकडे ओढा ($deg°).';
+  }
+
+  @override
+  String get vastuNoRooms => 'अजून खोली काढलेली नाही.';
+
+  @override
+  String vastuPlanSummary(String corners, String rooms, String north) {
+    return 'नकाशा: $corners कोपरे; खोल्या: $rooms; उत्तर $north°';
+  }
+
+  @override
+  String get vastuRoom_entrance => 'प्रवेश';
+
+  @override
+  String get vastuRoom_kitchen => 'स्वयंपाकघर';
+
+  @override
+  String get vastuRoom_puja => 'देवघर';
+
+  @override
+  String get vastuRoom_master_bedroom => 'मुख्य शयनकक्ष';
+
+  @override
+  String get vastuRoom_bedroom => 'शयनकक्ष';
+
+  @override
+  String get vastuRoom_toilet => 'शौचालय';
+
+  @override
+  String get vastuRoom_bathroom => 'स्नानगृह';
+
+  @override
+  String get vastuRoom_living => 'बैठक खोली';
+
+  @override
+  String get vastuRoom_dining => 'भोजन खोली';
+
+  @override
+  String get vastuRoom_store => 'धान्य कोठार';
+
+  @override
+  String get vastuRoom_staircase => 'जिना';
+
+  @override
+  String get vastuRoom_overhead_tank => 'वरची पाण्याची टाकी';
+
+  @override
+  String get vastuRoom_underground_tank => 'भूमिगत टाकी किंवा बोअरवेल';
+
+  @override
+  String get vastuRoom_septic_tank => 'सेप्टिक टाकी';
+
+  @override
+  String get vastuRoom_balcony => 'बाल्कनी';
+
+  @override
+  String get vastuRoom_open_space => 'मोकळी जागा';
+
+  @override
+  String get vastuRoom_parking => 'पार्किंग';
+
+  @override
+  String get vastuRoom_study => 'अभ्यासिका किंवा कार्यालय';
+
+  @override
+  String get vastuRoom_guest_room => 'पाहुण्यांची खोली';
+
+  @override
+  String get vastuRoom_utensil_store => 'भांड्यांची खोली';
+
+  @override
+  String get vastuRoom_treasury => 'तिजोरीची खोली';
+
+  @override
+  String get vastuTree_peepal => 'पिंपळ';
+
+  @override
+  String get vastuTree_banyan => 'वड';
+
+  @override
+  String get vastuTree_udumbara => 'औदुंबर';
+
+  @override
+  String get vastuTree_plaksha => 'प्लक्ष';
+
+  @override
+  String get vastuTree_thorny => 'काटेरी झाड';
+
+  @override
+  String get vastuTree_milky => 'चीक असलेले झाड';
+
+  @override
+  String get vastuTree_fruit => 'फळझाड';
+
+  @override
+  String get vastuUnits => 'मोजमापाचे एकक';
+
+  @override
+  String get vastuUnit_ft => 'फूट';
+
+  @override
+  String get vastuUnit_m => 'मीटर';
+
+  @override
+  String get vastuUnit_hasta => 'हस्त';
+
+  @override
+  String get vastuNorthDegrees => 'नकाशाच्या वरच्या बाजूपासून उत्तर (अंश)';
+
+  @override
+  String get vastuSlope => 'जमिनीचा उतार';
+
+  @override
+  String get vastuLevel => 'सपाट';
+
+  @override
+  String get vastuSiteTests => 'जागेच्या चाचण्या';
+
+  @override
+  String get vastuTest_pit_refill => 'खड्डा भरण्याची चाचणी';
+
+  @override
+  String get vastuTest_pit_water => 'पाण्याची चाचणी';
+
+  @override
+  String get vastuTest_flower => 'फुलांची चाचणी';
+
+  @override
+  String get vastuTest_soil_colour => 'मातीचा रंग';
+
+  @override
+  String get vastuTest_soil_smell => 'मातीचा वास';
+
+  @override
+  String get vastuResult_surplus => 'माती उरते';
+
+  @override
+  String get vastuResult_equal => 'खड्डा नेमका भरतो';
+
+  @override
+  String get vastuResult_deficit => 'माती कमी पडते';
+
+  @override
+  String get vastuResult_full => 'पाणी जवळपास तसेच राहते';
+
+  @override
+  String get vastuResult_partial => 'पाणी थोडे कमी होते';
+
+  @override
+  String get vastuResult_dry => 'खड्डा कोरडा होतो';
+
+  @override
+  String get vastuResult_fresh => 'फुले ताजी राहतात';
+
+  @override
+  String get vastuResult_faded => 'फुले कोमेजतात';
+
+  @override
+  String get vastuResult_white => 'पांढरा';
+
+  @override
+  String get vastuResult_red => 'लाल';
+
+  @override
+  String get vastuResult_yellow => 'पिवळा';
+
+  @override
+  String get vastuResult_black => 'काळा';
+
+  @override
+  String get vastuResult_mixed => 'मिश्र';
+
+  @override
+  String get vastuResult_pleasant => 'सुखद';
+
+  @override
+  String get vastuResult_unpleasant => 'अप्रिय';
+
+  @override
+  String get vastuObstructions => 'दारासमोर काय आहे';
+
+  @override
+  String get vastuObstruction_tree => 'झाड';
+
+  @override
+  String get vastuObstruction_road => 'रस्ता';
+
+  @override
+  String get vastuObstruction_corner => 'इमारतीचा कोपरा';
+
+  @override
+  String get vastuObstruction_well => 'विहीर';
+
+  @override
+  String get vastuObstruction_pillar => 'खांब';
+
+  @override
+  String get vastuObstruction_temple => 'मंदिर';
+
+  @override
+  String get vastuObstruction_water_drain => 'गटार किंवा पाणी जाण्याची जागा';
+
+  @override
+  String get vastuObstruction_mud => 'चिखल';
+
+  @override
+  String get vastuObstruction_crossroad => 'चौक';
+
+  @override
+  String get vastuDoorFaults => 'दाराबद्दल निरीक्षण';
+
+  @override
+  String get vastuDoorFault_self_opening => 'आपोआप उघडते';
+
+  @override
+  String get vastuDoorFault_self_closing => 'आपोआप बंद होते';
+
+  @override
+  String get vastuDoorFault_too_large => 'प्रमाणापेक्षा मोठे';
+
+  @override
+  String get vastuDoorFault_too_low => 'उंची कमी';
+
+  @override
+  String get vastuDoorFault_door_over_door => 'दारावर दार';
+
+  @override
+  String get vastuDoorFault_narrow => 'अरुंद';
+
+  @override
+  String get vastuDoorFault_not_closing => 'नीट बंद होत नाही';
+
+  @override
+  String get vastuDoorFault_crooked => 'वाकडे';
+
+  @override
+  String get vastuDoorFault_bent_in => 'आत वाकलेले';
+
+  @override
+  String get vastuDoorFault_bent_out => 'बाहेर वाकलेले';
+
+  @override
+  String get vastuDoorFault_centre => 'भिंतीच्या अगदी मध्यावर';
+
+  @override
+  String get vastuObstructionDistance => 'दारासमोरील वस्तूचे अंतर';
+
+  @override
+  String get vastuBuildingHeight => 'इमारतीची उंची';
+
+  @override
+  String get vastuCompassHow => 'नकाशाच्या वरच्या बाजूकडे फोनचे टोक करा आणि फोन सपाट धरा. दोन-तीन ठिकाणी नोंद घ्या.';
+
+  @override
+  String get vastuFigure8 => 'अचूकतेसाठी फोन हवेत आठच्या आकारात काही वेळा फिरवा.';
+
+  @override
+  String get vastuWaiting => 'होकायंत्र सुरू होत आहे';
+
+  @override
+  String vastuAccuracy(String deg) {
+    return 'अंदाजे अचूकता: ±$deg°';
+  }
+
+  @override
+  String get vastuMetalWarning => 'जवळ धातू किंवा विद्युत उपकरण दिसते; थोडे बाजूला जा.';
+
+  @override
+  String get vastuMetalHint => 'लोखंड, फ्रिज, मोटर आणि चुंबकांपासून दूर उभे राहा.';
+
+  @override
+  String get vastuDegrees => 'होकायंत्राचे अंश (० ते ३६०)';
+
+  @override
+  String get vastuDegreesHelp =>
+      'नकाशाच्या वरच्या बाजूची दिशा होकायंत्रावर वाचून लिहा. किंवा नकाशा टॅबमध्ये उत्तर बाण फिरवा.';
+
+  @override
+  String get vastuBadDegrees => '० ते ३६० मधील अंश लिहा.';
+
+  @override
+  String get vastuTakeReading => 'नोंद घ्या';
+
+  @override
+  String vastuReadingN(String n, String deg) {
+    return 'नोंद $n: $deg';
+  }
+
+  @override
+  String get vastuMoreReadings => 'आणखी एका ठिकाणी नोंद घेतल्यास अधिक भरवशाचे.';
+
+  @override
+  String get vastuCalculate => 'हिशोब करा';
+
+  @override
+  String get vastuDirection => 'दिशा';
+
+  @override
+  String vastuMagnetic(String deg) {
+    return 'चुंबकीय: $deg';
+  }
+
+  @override
+  String vastuDeclination(String deg) {
+    return 'चुंबकीय विचलन: $deg';
+  }
+
+  @override
+  String vastuTrue(String deg) {
+    return 'खरी दिशा (भौगोलिक): $deg';
+  }
+
+  @override
+  String vastuSpread(String deg) {
+    return 'नोंदींमधील फरक: $deg';
+  }
+
+  @override
+  String vastuZone8(String zone) {
+    return '८ दिशांनुसार: $zone';
+  }
+
+  @override
+  String vastuZone16(String zone) {
+    return '१६ दिशांनुसार: $zone';
+  }
+
+  @override
+  String get vastuUseNorthHelp => 'फोन नकाशाच्या वरच्या बाजूकडे धरला असेल तर ही दिशा नकाशावर लावा.';
+
+  @override
+  String get vastuUseNorth => 'नकाशावर लावा';
+
+  @override
+  String get vastuNorthSet => 'नकाशावर उत्तर दिशा लावली.';
+
+  @override
+  String vastuGrid(String n) {
+    return '$n पदांचा';
+  }
+
+  @override
+  String get vastuLayer_grid => 'जाळी';
+
+  @override
+  String get vastuLayer_deities => 'देवता';
+
+  @override
+  String get vastuLayer_brahma => 'ब्रह्मस्थान';
+
+  @override
+  String get vastuLayer_marmas => 'मर्म बिंदू';
+
+  @override
+  String get vastuLayer_diagonals => 'कर्णरेषा';
+
+  @override
+  String get vastuLayer_rooms => 'खोल्या';
+
+  @override
+  String get vastuNeedOutline => 'आधी नकाशा टॅबमध्ये बाह्य रेषा काढा.';
+
+  @override
+  String vastuSquare(String row, String col) {
+    return 'ओळ $row, स्तंभ $col';
+  }
+
+  @override
+  String get vastuTapSquare => 'पद (चौकोन) चा तपशील पाहण्यासाठी टॅप करा; दोन बोटांनी मोठे करा.';
+
+  @override
+  String get vastuInSquares => 'कोणत्या पदांत काय';
+
+  @override
+  String vastuEntrancePada(String pada) {
+    return 'मुख्य दाराचे पद (चौकोन): $pada';
+  }
+
+  @override
+  String vastuRoomSquares(String room, String count) {
+    return '$room: $count पदे';
+  }
+
+  @override
+  String get vastuBand_favourable => 'अनुकूल';
+
+  @override
+  String get vastuBand_needs_attention => 'लक्ष द्या';
+
+  @override
+  String get vastuBand_neutral => 'सामान्य';
+
+  @override
+  String get vastuBand_not_checked => 'तपासले नाही';
+
+  @override
+  String get vastuStrengths => 'तुमच्या वास्तूची बलस्थाने';
+
+  @override
+  String get vastuLookAt => 'या गोष्टींकडे लक्ष द्या';
+
+  @override
+  String get vastuSteps => 'उपायांचा क्रम';
+
+  @override
+  String get vastuStep_no_cost => 'खर्चाशिवाय';
+
+  @override
+  String get vastuStep_low_cost => 'कमी खर्चात';
+
+  @override
+  String get vastuStep_professional => 'अभियंता किंवा वास्तुविशारदाचा सल्ला घ्या';
+
+  @override
+  String get vastuCategory_site => 'जागा';
+
+  @override
+  String get vastuCategory_slope => 'उतार';
+
+  @override
+  String get vastuCategory_soil_test => 'माती चाचणी';
+
+  @override
+  String get vastuCategory_shape => 'आकार';
+
+  @override
+  String get vastuCategory_mandala => 'मंडल';
+
+  @override
+  String get vastuCategory_entrance => 'प्रवेशद्वार';
+
+  @override
+  String get vastuCategory_room_placement => 'खोल्यांची जागा';
+
+  @override
+  String get vastuCategory_water => 'पाणी';
+
+  @override
+  String get vastuCategory_trees => 'झाडे';
+
+  @override
+  String get vastuCategory_ayadi => 'आयादी';
+
+  @override
+  String get vastuCategory_muhurta => 'मुहूर्त';
+
+  @override
+  String get vastuCategory_construction_order => 'बांधकामाचा क्रम';
+
+  @override
+  String get vastuFact_north => 'उत्तर दिशा';
+
+  @override
+  String get vastuFact_outline => 'बाह्य रेषा';
+
+  @override
+  String get vastuFact_rooms => 'खोल्या';
+
+  @override
+  String get vastuFact_entrance => 'मुख्य दार';
+
+  @override
+  String get vastuFact_obstructions => 'दारासमोरील गोष्टी';
+
+  @override
+  String get vastuFact_door_faults => 'दाराचे निरीक्षण';
+
+  @override
+  String get vastuFact_water => 'पाण्याची जागा';
+
+  @override
+  String get vastuFact_trees => 'झाडे';
+
+  @override
+  String get vastuFact_slope_down => 'जमिनीचा उतार';
+
+  @override
+  String get vastuFact_site_tests => 'जागेच्या चाचण्या';
+
+  @override
+  String vastuMissing(String facts) {
+    return 'यासाठी भरा: $facts';
+  }
+
+  @override
+  String get vastuSource => 'आधार';
+
+  @override
+  String get vastuTraditional => 'पारंपरिक संकेत';
+
+  @override
+  String get vastuText_brihat_samhita => 'बृहत्संहिता';
+
+  @override
+  String get vastuText_mayamata => 'मयमत';
+
+  @override
+  String get vastuText_samarangana_sutradhara => 'समरांगण सूत्रधार';
+
+  @override
+  String get vastuText_manasara => 'मानसार';
+
+  @override
+  String get vastuText_muhurta_tradition => 'मुहूर्त परंपरा';
+
+  @override
+  String get vastuText_open_point => 'अजून निश्चित नसलेला मुद्दा';
+
+  @override
+  String vastuChapter(String n) {
+    return 'अध्याय $n';
+  }
+
+  @override
+  String vastuVerse(String n) {
+    return 'श्लोक $n';
+  }
+
+  @override
+  String vastuPageNo(String n) {
+    return 'पान $n';
+  }
+
+  @override
+  String vastuVariant(String text) {
+    return 'दुसरे मत: $text';
+  }
+
+  @override
+  String get vastuAyadiIntro => 'लांबी आणि रुंदीवरून पारंपरिक सात आयादी मूल्ये पाहा.';
+
+  @override
+  String get vastuLength => 'लांबी (मोठी बाजू)';
+
+  @override
+  String get vastuBreadth => 'रुंदी';
+
+  @override
+  String get vastuStar => 'मालकाचे जन्मनक्षत्र';
+
+  @override
+  String get vastuStarFromKundli => 'कुंडलीतून घ्या';
+
+  @override
+  String get vastuFindSizes => 'योग्य मापे शोधा';
+
+  @override
+  String get vastuNoSizes => 'जवळच्या मोजमापांत सर्व अटी जुळत नाहीत; थोडे वेगळे आकार वापरून पाहा.';
+
+  @override
+  String vastuSize(String length, String breadth) {
+    return '$length × $breadth';
+  }
+
+  @override
+  String get vastuSizeNeeded => 'लांबी आणि रुंदी लिहा.';
+
+  @override
+  String get vastuResult => 'निकाल';
+
+  @override
+  String get vastuNoVerdict => 'ग्रंथांत निर्णय दिलेला नाही';
+
+  @override
+  String get vastuAyaMore => 'आय व्ययापेक्षा जास्त';
+
+  @override
+  String get vastuAyaNotMore => 'आय व्ययापेक्षा जास्त नाही; दुसरे मोजमाप पाहा';
+
+  @override
+  String vastuStarRelation(String value) {
+    return 'नक्षत्र संबंध: $value';
+  }
+
+  @override
+  String get vastuAllFavourable => 'सर्व अटी अनुकूल';
+
+  @override
+  String get vastuAyadi_aya => 'आय';
+
+  @override
+  String get vastuAyadi_vyaya => 'व्यय';
+
+  @override
+  String get vastuAyadi_riksha => 'गृहनक्षत्र';
+
+  @override
+  String get vastuAyadi_yoni => 'योनी';
+
+  @override
+  String get vastuAyadi_vara => 'वार';
+
+  @override
+  String get vastuAyadi_tithi => 'तिथी';
+
+  @override
+  String get vastuAyadi_amsha => 'अंश';
+
+  @override
+  String get vastuMuhurtaIntro => 'बांधकामाच्या शुभ कामांसाठी वेळ शोधा.';
+
+  @override
+  String get vastuMuhurta_bhoomi_puja => 'भूमिपूजन';
+
+  @override
+  String get vastuMuhurta_door_fixing => 'दार बसवणे';
+
+  @override
+  String get vastuMuhurta_griha_pravesh => 'गृहप्रवेश';
+
+  @override
+  String get vastuMuhurta_griha_pravesh_renovation => 'नूतनीकरणानंतर गृहप्रवेश';
+
+  @override
+  String get vastuReport => 'अहवाल';
+
+  @override
+  String get vastuReportHelp => 'नकाशा, दिशा, तपासणी आणि उपायांसह PDF अहवाल.';
+
+  @override
+  String get vastuDownloadReport => 'PDF अहवाल घ्या';
+
+  @override
+  String get vastuShareExpert => 'वास्तू तज्ज्ञाला दाखवा';
+
+  @override
+  String get vastuShareHelp => 'सल्ल्याच्या एका सत्रासाठी नकाशा आणि निकाल दाखवता येतात.';
+
+  @override
+  String get vastuNoSession => 'आधी एखाद्या तज्ज्ञाशी सल्लामसलत सुरू करा.';
+
+  @override
+  String get vastuSession => 'सल्ला सत्र';
+
+  @override
+  String get vastuShareConsent => 'या सत्रातील तज्ज्ञाला माझा नकाशा आणि निकाल दाखवण्यास माझी संमती आहे.';
+
+  @override
+  String get vastuShared => 'तज्ज्ञाला माहिती पाठवली.';
+
+  @override
+  String get vastuSharedTitle => 'शेअर केलेली वास्तू';
+
+  @override
+  String get vastuExpertNotes => 'तज्ज्ञांच्या नोंदी';
+
+  @override
+  String get vastuOutlineSaved => 'बाह्य रेषा पूर्ण करून जतन केली.';
+
+  @override
+  String get vastuLeaveTitle => 'जतन न करता बाहेर पडायचे?';
+
+  @override
+  String get vastuLeaveAsk => 'तुमचे अलीकडचे बदल अजून जतन झालेले नाहीत. बाहेर पडल्यास ते जातील.';
+
+  @override
+  String get vastuLeaveYes => 'बाहेर पडा';
+
+  @override
+  String get vastuReloadAsk => 'या स्क्रीनवरील न जतन झालेले बदल जातील.';
+
+  @override
+  String get vastuConflictHelp => 'नकाशा दुसरीकडे बदलला आहे. इथले तुमचे बदल जतन झालेले नाहीत.';
+
+  @override
+  String get vastuShowsSaved => 'सर्व बदल जतन झालेले नाहीत. येथे जतन झालेला नकाशा दाखवला आहे.';
+
+  @override
+  String get vastuAyadiNote => 'ही सूत्रे पारंपरिक संकेत आहेत; मूळ ग्रंथात पडताळलेली नाहीत.';
+
+  @override
+  String vastuPadaName(String side, String n) {
+    return '$side बाजू, क्रमांक $n';
+  }
+
+  @override
+  String get vastuZone_NNE => 'उत्तर-ईशान्य';
+
+  @override
+  String get vastuZone_ENE => 'पूर्व-ईशान्य';
+
+  @override
+  String get vastuZone_ESE => 'पूर्व-आग्नेय';
+
+  @override
+  String get vastuZone_SSE => 'दक्षिण-आग्नेय';
+
+  @override
+  String get vastuZone_SSW => 'दक्षिण-नैऋत्य';
+
+  @override
+  String get vastuZone_WSW => 'पश्चिम-नैऋत्य';
+
+  @override
+  String get vastuZone_WNW => 'पश्चिम-वायव्य';
+
+  @override
+  String get vastuZone_NNW => 'उत्तर-वायव्य';
+
+  @override
+  String vastuShortPage(String n) {
+    return 'पृ. $n';
+  }
+
+  @override
+  String get vastuNoRuleTitle => 'ज्यांबद्दल काही सांगितलेले नाही';
+
+  @override
+  String vastuNoRuleRooms(String rooms) {
+    return 'या खोल्यांबद्दल नियम नाही: $rooms';
+  }
+
+  @override
+  String vastuSilentHere(String name) {
+    return '$name: या जागेबद्दल काही सांगितलेले नाही.';
+  }
+
+  @override
+  String get vastuLengthShorter =>
+      'लांबी म्हणजे मोठी बाजू. इथे लांबी रुंदीपेक्षा कमी दिली आहे; दोन्ही मापे उलटसुलट झाली नाहीत ना, ते तपासा.';
+
+  @override
+  String get vastuEntranceUnclear =>
+      'दाराची भिंत दोन दिशांच्या मधोमध येते, म्हणून दाराचे पद आत्ता ठरवता येत नाही. दिशा पुन्हा मोजा.';
+
+  @override
+  String get vastuFact_entrance_unclear => 'दाराची अस्पष्ट दिशा';
 }

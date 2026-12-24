@@ -1,0 +1,120 @@
+# Vastu rules: muhurta. Schema: docs/modules/vastu.md. Texts: ../text/{mr,hi,en}.yaml.
+# Brihat Samhita chapter and verse numbers follow Chidambaram Iyer's 1884 translation (the Sanskrit on GRETIL counts it as ch. 52).
+# Page = printed page of the edition read (docs/RESEARCH.md, V1). verified: true = the verse was read in the source file or a scan.
+# `when: null` = reference rule: shown in guides, never evaluated against a plan.
+- id: bs53.muhurta.start_hour
+  category: muhurta
+  inputs: [date]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.muhurta_start_hour
+  basis: {text: brihat_samhita, chapter: 53, verse: '98', page: 39, quote: as ascertained by an Astrologer, verified: true,
+    variants: [{text: mayamata, ref: 4.3-9, pages: '7', says: {mr: 'चांगली तिथी, नक्षत्र, करण, लग्न आणि मुहूर्त', hi: 'अच्छी तिथि,
+          नक्षत्र, करण, लग्न और मुहूर्त', en: 'good tithi, nakshatra, karana, lagna and muhurta'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: ss26.muhurta.months
+  category: muhurta
+  inputs: [date]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.muhurta_months
+  basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.1-7, page: 142, quote: null, verified: true, variants: [
+      {text: samarangana_sutradhara, ref: 48.6-7, pages: '246', says: {mr: उरलेले सात महिने वगळतो, hi: बाकी सात महीने
+            छोड़ता है, en: leaves out the other seven months}, verified: true}, {text: muhurta_tradition, says: {mr: हेच पाच महिने, hi: यही पाँच महीने, en: the same five months}, verified: false}, {text: muhurta_tradition, says: {mr: माघ आणि कार्तिकही, hi: माघ और कार्तिक भी, en: also Magha and Kartika}, verified: false}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: ss26.muhurta.tithis
+  category: muhurta
+  inputs: [date]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.muhurta_tithis
+  basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.1-7, page: 142, quote: null, verified: true, variants: [
+      {text: samarangana_sutradhara, ref: 26.1-7, pages: '142', says: {mr: नवमीही सांगितली आहे; रिक्ता तिथी म्हणून इथे
+            घेतलेली नाही, hi: नवमी भी कही गई है; रिक्ता तिथि होने से यहाँ नहीं ली, en: also lists the 9th; left out here
+            as a rikta tithi}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: ss26.muhurta.owner_strength
+  category: muhurta
+  inputs: [date, nakshatra]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.muhurta_owner_strength
+  basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.1-7, page: 142, quote: null, verified: true, variants: []}
+  source_type: classical
+  fear_rewrite: null
+
+- id: ss26.muhurta.sun_facing
+  category: muhurta
+  inputs: [date, entrance]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.muhurta_sun_facing
+  basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.8-12, page: 142, quote: null, verified: true, variants: [
+      {text: samarangana_sutradhara, ref: 26.8-12, pages: 142-143, says: {mr: 'रवी कन्या, तूळ, वृश्चिकेत असताना पश्चिमाभिमुख;
+            धनु, मकर, कुंभेत दक्षिणाभिमुख; मीन, मेष, वृषभेत पूर्वाभिमुख; मिथुन, कर्क, सिंहेत उत्तराभिमुख घर सुरू न करण्याचा
+            सल्ला आहे', hi: 'सूर्य कन्या, तुला, वृश्चिक में हो तो पश्चिममुखी; धनु, मकर, कुंभ में दक्षिणमुखी; मीन, मेष,
+            वृषभ में पूर्वमुखी; मिथुन, कर्क, सिंह में उत्तरमुखी घर शुरू न करने की सलाह है', en: 'advises not to begin:
+            west-facing in Virgo, Libra, Scorpio; south-facing in Sagittarius, Capricorn, Aquarius; east-facing in Pisces,
+            Aries, Taurus; north-facing in Gemini, Cancer, Leo'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: mm28.muhurta.entry
+  category: muhurta
+  inputs: [date]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.muhurta_entry
+  basis: {text: mayamata, chapter: 28, verse: 28.1-3, page: 226, quote: null, verified: true, variants: [{text: brihat_samhita, ref: '53.125', pages: '43', says: {mr: 'पूजेनंतर फुले, तोरणे आणि जलकुंभांसह प्रवेश', hi: 'पूजा
+        के बाद फूल, तोरण और जल-कलश के साथ प्रवेश', en: 'entry after worship, with flowers, festoons and water pots'},
+        verified: true}]}
+  source_type: classical
+  fear_rewrite: null
+
+- id: trad.muhurta.bhoomi_puja_stars
+  category: muhurta
+  inputs: [date]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.muhurta_bhoomi_puja_stars
+  basis: {text: muhurta_tradition, chapter: null, verse: widely published list, page: null, quote: null, verified: false,
+    variants: [{text: muhurta_tradition, says: {mr: काही याद्या मघाही जोडतात, hi: कुछ सूचियाँ मघा भी जोड़ती हैं, en: some lists
+          add Magha}, verified: false}]}
+  source_type: traditional
+  fear_rewrite: null
+
+- id: trad.muhurta.renovation_months
+  category: muhurta
+  inputs: [date]
+  when: null
+  result_band: neutral
+  else_band: null
+  text_id: vastu.rule.muhurta_renovation_months
+  basis: {text: muhurta_tradition, chapter: null, verse: verse quoted in IGNOU Unit 2 (egyankosh 95448), page: null, quote: null,
+    verified: false, variants: []}
+  source_type: traditional
+  fear_rewrite: null
+
+- id: ss35.muhurta.first_stone_stars
+  category: muhurta
+  inputs: [date]
+  when: null
+  result_band: favourable
+  else_band: null
+  text_id: vastu.rule.muhurta_first_stone_stars
+  basis: {text: samarangana_sutradhara, chapter: 35, verse: 35.1-3, page: 200, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: '26.1-7', pages: '142', says: {mr: 'हा ग्रंथ उत्तरायणातील शुक्ल पक्ष सांगतो; श्रावण आणि मार्गशीर्ष दक्षिणायनात येतात: ग्रंथांत मतभेद आहेत', hi: 'यह ग्रंथ उत्तरायण का शुक्ल पक्ष कहता है; श्रावण और मार्गशीर्ष दक्षिणायन में आते हैं: ग्रंथों में मतभेद है', en: 'this chapter wants the bright half in the northern course of the Sun; Shravana and Margashirsha fall outside it: the texts differ'}, verified: true}]}
+  source_type: classical
+  fear_rewrite: null

@@ -37,3 +37,9 @@ banners: false
 admin: true
 support: true
 public_site: false
+# Vastu (docs/modules/vastu.md). The report stays off until it has a price; experts also need a consultation flag.
+vastu: true
+vastu_report: false
+vastu_experts: false
+vastu_modern: false
+vastu_map: false
