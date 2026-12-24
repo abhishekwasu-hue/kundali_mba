@@ -801,6 +801,7 @@
        "extend_minutes",
        "request_timeout_seconds",
        "grace_seconds",
+       "max_client_paused_seconds",
        "low_balance_seconds",
        "commission_bps",
        "commission_by_skill_bps",

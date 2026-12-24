@@ -131,6 +131,7 @@ SETTINGS = {
     "billing_unit": TypeAdapter(Literal["minute", "second"]),
     "min_minutes": whole(1, 60), "extend_minutes": whole(1, 60), "request_timeout_seconds": whole(10, 600),
     "grace_seconds": whole(10, 600), "low_balance_seconds": whole(10, 600), "commission_bps": whole(0, 9000),
+    "max_client_paused_seconds": whole(0, 3600),
     "commission_by_skill_bps": TypeAdapter(dict[str, Share]), "dispute_window_days": whole(1, 30),
     "retention_days": whole(1, 3650), "rates_paise_per_minute": TypeAdapter(Rates),
     "payout": TypeAdapter(Payouts), "strikes_to_suspend": whole(1, 20),
@@ -140,6 +141,7 @@ SETTINGS = {
 
 class SettingsIn(BaseModel):
     key: Literal["billing_unit", "min_minutes", "extend_minutes", "request_timeout_seconds", "grace_seconds",
+                 "max_client_paused_seconds",
                  "low_balance_seconds", "commission_bps", "commission_by_skill_bps", "dispute_window_days",
                  "retention_days", "rates_paise_per_minute", "payout", "strikes_to_suspend", "appointments",
                  "recording"]  # fmt: skip

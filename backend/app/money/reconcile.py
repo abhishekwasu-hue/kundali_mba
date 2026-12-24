@@ -10,8 +10,8 @@ from sqlalchemy.orm import Session
 
 from backend.app.consult import earnings, retention
 from backend.app.db import now
-from backend.app.money import events
-from backend.app.money.core import PAID, Retry, alert, poll_refund, settle
+from backend.app.money import events, ledger
+from backend.app.money.core import PAID, Retry, alert, capture, poll_refund, settle
 from backend.app.money.gateway import NotConfigured, get_gateway, get_store
 from backend.app.money.models import (
     CreditLot,
@@ -71,17 +71,16 @@ def _problems(db: Session, current: datetime):
     for refund_id in db.scalars(select(Refund.id).where(Refund.auto, Refund.status == "pending",
                                                         Refund.rejections > 0)):  # fmt: skip
         yield "autoRefundFailed", refund_id
-    for refund_id in db.scalars(select(Refund.id).where(Refund.status == "pending",
-                                                        Refund.created_at < current - timedelta(days=1))):  # fmt: skip
-        yield "refundPending", refund_id
+    old = select(Refund).where(Refund.status == "pending", Refund.created_at < current - timedelta(days=1))
+    for refund in db.scalars(old).all():
+        disputed = (refund.provider_refund_id or "").startswith(ledger.CHARGEBACK)
+        yield "chargebackOpen" if disputed else "refundPending", refund.id
     stuck = select(ReportOrder.id).where(
         ReportOrder.status == "queued", ReportOrder.created_at < current - timedelta(days=1)
     )
     for order_id in db.scalars(stuck):
         yield "reportStuck", order_id
-    waiting = db.scalars(select(Payment).where(
-        Payment.provider == "razorpay", Payment.status == "created", Payment.provider_ref.startswith("order_"),
-        Payment.created_at.between(current - timedelta(days=3), current - timedelta(hours=1)))).all()  # fmt: skip
+    waiting = _uncaptured(db, current)
     try:
         gateway = get_gateway()
     except NotConfigured:
@@ -92,6 +91,44 @@ def _problems(db: Session, current: datetime):
                 yield "missedCapture", payment.id
         except Exception:
             yield "gatewayUnreachable", payment.id
+
+
+def _uncaptured(db: Session, current: datetime) -> list[Payment]:
+    """Gateway orders old enough that the webhook should have come. A failed attempt does not end an order: a
+    later one on the same order may have been paid."""
+    return db.scalars(select(Payment).where(
+        Payment.provider == "razorpay", Payment.status.in_(("created", "failed")),
+        Payment.provider_ref.startswith("order_"),
+        Payment.created_at.between(current - timedelta(days=7), current - timedelta(hours=1)))).all()  # fmt: skip
+
+
+def recover(db: Session, payment_id: str) -> bool:
+    """Ask the gateway (our own authenticated call) what was captured for a payment's order, and apply it as the
+    webhook would have. True when something was captured. Commits."""
+    payment = db.get(Payment, payment_id, populate_existing=True)
+    gateway, before = get_gateway(), payment.status
+    if gateway.order_status(payment.provider_ref) != "paid":
+        return False
+    found = gateway.captured_payments(payment.provider_ref)
+    for payment_ref, amount, currency in found:
+        capture(db, "razorpay", payment.provider_ref, payment_ref, amount, currency)
+    if found and before not in PAID:
+        alert(db, "captureRecovered", payment_id)
+    db.commit()
+    return bool(found)
+
+
+def missed_captures(db: Session, current: datetime) -> None:
+    try:
+        get_gateway()
+    except NotConfigured:
+        return
+    for payment_id in [p.id for p in _uncaptured(db, current)]:
+        try:
+            recover(db, payment_id)
+        except Exception as error:  # still reported as missedCapture or gatewayUnreachable below
+            db.rollback()
+            log.warning("a capture was not recovered: %s", type(error).__name__)
 
 
 def voided_purchases(db: Session, current: datetime) -> None:
@@ -130,6 +167,7 @@ def run(db: Session, at: datetime | None = None) -> ReconciliationRun:
     """One reconciliation, committed. Pending refunds are looked up and owed cancellations tried first."""
     current = at or now()
     waiting = select(Refund.id).where(Refund.status == "pending", Refund.provider_refund_id.is_not(None))
+    missed_captures(db, current)
     for refund_id in db.scalars(waiting).all():
         poll_refund(db, refund_id)
     voided_purchases(db, current)

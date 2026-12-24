@@ -161,8 +161,9 @@ def _strike(db: Session, row: Appointment) -> None:
 
 def _close(db: Session, row: Appointment, status: str, fee_bps: int, at: datetime) -> None:
     """End a booked appointment: the fee (if any) is earned, the rest goes back to the wallet. `row` is locked."""
-    fee = row.held_paise * fee_bps // 10000
     ledger.lock_wallet(db, row.user_id)
+    # no fee out of money the provider has already returned to the client
+    fee = min(row.held_paise * fee_bps // 10000, row.held_paise - ledger.returned_of(db, row.id))
     if fee:
         _fee(db, row, fee, at)
     if row.held_paise > fee:
@@ -538,6 +539,7 @@ def post_appointment(db: DB, me: Me, body: BookIn, key: Key = None):
             raise HTTPException(422, "shareConsentNeeded")
 
     def work() -> dict:
+        billing.require_route(db, body.platform)
         row = book(db, me, body.astrologer_id, body.type, utc(body.start), body.pay, body.platform, body.profile_id,
                    billing.clock())  # fmt: skip
         return {"appointment_id": row.id}

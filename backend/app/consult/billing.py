@@ -24,6 +24,7 @@ from backend.app.consult.models import (
     SessionSummary,
 )
 from backend.app.db import now
+from backend.app.money import billing as money_billing
 from backend.app.money import ledger
 from backend.app.money.models import LedgerEntry
 from backend.app.notify import notify
@@ -109,6 +110,13 @@ def billable_until(s: ConsultSession, cfg: dict, at: datetime) -> datetime:
     if s.end_by:
         until = min(until, s.end_by)
     return until
+
+
+def require_route(db: Session, platform: str) -> None:
+    """A new real-time session or appointment needs a payment path for this platform (billing_router.md)."""
+    path = money_billing.route(platform, "IN", "realtime_session", money_billing.billing_config(db))
+    if path.path == "blocked":
+        raise HTTPException(409, "paymentPathBlocked")
 
 
 def balance(db: Session, user_id: str) -> int:
@@ -197,6 +205,28 @@ def _pause(db: Session, s: ConsultSession, until: datetime) -> None:
     _move(db, s, "paused", s.paused_at)
 
 
+def _client_paused(db: Session, s: ConsultSession, at: datetime) -> tuple[timedelta, bool]:
+    """(unbilled time the client's own disconnects have caused so far, whether the client is still away from one).
+    Time the astrologer keeps a session paused after the client is back is not the client's."""
+    query = select(SessionEvent).where(SessionEvent.session_id == s.id,
+                                       SessionEvent.kind.in_(("client_left", "client_back")))  # fmt: skip
+    total, left = timedelta(), None
+    for event in db.scalars(query.order_by(SessionEvent.id)):
+        if event.kind == "client_left":
+            left = event.at
+        else:  # "client_back" is only recorded for a client who had left
+            total, left = total + (event.at - left), None
+    return (total + (at - left), True) if left else (total, False)
+
+
+def _client_overdrawn(db: Session, s: ConsultSession, cfg: dict, at: datetime) -> bool:
+    """The client is away, and the session has had all the unbilled time their disconnects may cause."""
+    if s.state != "paused":
+        return False
+    used, away = _client_paused(db, s, at)
+    return away and used > timedelta(seconds=cfg["max_client_paused_seconds"])
+
+
 def _silence(db: Session, s: ConsultSession, cfg: dict, at: datetime) -> None:
     """A side stopped showing life: it counts as disconnected from the billable instant. Each silence gives the
     other side's messages of the last seconds for free, so their number in one session is limited."""
@@ -234,6 +264,10 @@ def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datet
                     return s
         if side == "user" and not s.user_present:
             s.user_since = at
+            if _client_paused(db, s, at)[1]:
+                if _client_overdrawn(db, s, cfg, at):
+                    return end(db, s, "graceExpired", at)
+                _record(db, s, "client_back", at)
         setattr(s, f"{side}_present", True)
         setattr(s, f"{side}_seen_at", at)
         if side == "user":
@@ -249,6 +283,10 @@ def presence(db: Session, s: ConsultSession, side: str, present: bool, at: datet
         setattr(s, f"{side}_present", False)
         if s.state == "active":
             _pause(db, s, until)
+            if side == "user":  # nothing is billed while they are away, so there is only so much of it
+                if _client_paused(db, s, at)[0] >= timedelta(seconds=cfg["max_client_paused_seconds"]):
+                    return end(db, s, "graceExpired", at)
+                _record(db, s, "client_left", at)
     db.flush()
     return s
 
@@ -383,6 +421,8 @@ def tick(db: Session, s: ConsultSession, at: datetime) -> ConsultSession:
         return end(db, s, "slotEnded", s.end_by)
     grace = timedelta(seconds=cfg["grace_seconds"])
     if s.state in ("accepted", "paused"):
+        if _client_overdrawn(db, s, cfg, at):
+            return end(db, s, "graceExpired", at)
         if at - (s.paused_at or s.accepted_at) > grace and not (s.state == "accepted" and _awaited(s, at)):
             return end(db, s, "graceExpired", at)
     else:
@@ -410,7 +450,7 @@ def run_due(db: Session, at: datetime | None = None) -> list[tuple[str, dict]]:
     cfg = consult(db)
     query = select(ConsultSession).where(ConsultSession.state.in_(OPEN_STATES))
     rows = db.scalars(query.execution_options(populate_existing=True)).all()
-    waiting = [s.id for s in rows if due(s, cfg, at)]
+    waiting = [s.id for s in rows if due(s, cfg, at) or _client_overdrawn(db, s, cfg, at)]
     fine = [s.id for s in rows if s.id not in waiting and s.state != "requested"]
     out = []
     for s in rows:

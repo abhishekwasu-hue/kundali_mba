@@ -647,6 +647,7 @@ def _return_to_lots(db: Session, payment: Payment, refund: Refund) -> None:
             lot.remaining_paise += part
             ledger.move_user(db, payment.user_id, part, "revenue", "refund", ref=lot.id, txn_id=refund.id,
                              funding_path=lot.funding_path)  # fmt: skip
+            ledger.claw_back(db, payment.user_id, lot)
             left -= part
     if left:
         raise ledger.LedgerError("a refund is more than was spent")
@@ -668,11 +669,21 @@ def fail_refund(db: Session, payment: Payment, refund: Refund) -> None:
         ledger.move_user(db, payment.user_id, held, "refund_clearing", "refund_release", ref=refund.id,
                          funding_path=lot.funding_path)  # fmt: skip
         lot.remaining_paise += held
+    if payment.product_type == "wallet_recharge" and not payment.ungranted:
+        _claw_back(db, payment)
     if payment.product_type in STORE_NAMES and not payment.ungranted:
         from backend.app.store import orders
 
         db.flush()
         orders.refund_failed(db, payment)
+
+
+def _claw_back(db: Session, payment: Payment) -> None:
+    """After a refund of a recharge is undone: settle again what its lot owes, or is owed."""
+    db.flush()
+    lot = db.scalars(select(CreditLot).where(CreditLot.payment_id == payment.id)
+                     .execution_options(populate_existing=True)).one()  # fmt: skip
+    ledger.claw_back(db, payment.user_id, lot)
 
 
 def send_refund(db: Session, refund_id: str) -> Refund:
@@ -727,6 +738,8 @@ def send_refund(db: Session, refund_id: str) -> Refund:
 def poll_refund(db: Session, refund_id: str) -> Refund:
     """Ask what became of a refund the provider accepted as pending, and apply it. Commits."""
     refund = db.get(Refund, refund_id, populate_existing=True)
+    if refund.provider_refund_id.startswith(ledger.CHARGEBACK):  # decided by the dispute's own events
+        return refund
     try:
         status = get_gateway().refund_status(refund.provider_refund_id)
     except Exception as error:
@@ -756,6 +769,43 @@ def _find_refund(db: Session, payment: Payment | None, refund_ref: str, amount: 
             Refund.payment_id == payment.id, Refund.status == "pending", Refund.provider_refund_id.is_(None),
             Refund.amount_paise == amount)).first()  # fmt: skip
     return known
+
+
+def chargeback(db: Session, provider: str, payment_ref: str, dispute_id: str, amount: int, stage: str,
+               aged: bool = False) -> None:  # fmt: skip
+    """The gateway's dispute of a payment. "open": the money is at stake, so the credit (or the purchase's money) is
+    set aside; "lost": it is gone, booked like a refund; "won": it is ours, everything is put back. The dispute id
+    makes each step happen once, whatever order or how often the events arrive."""
+    payment = locked_payment(db, Payment.provider == provider, Payment.provider_payment_id == payment_ref)
+    if payment is None or payment.status not in PAID:
+        if aged:
+            alert(db, "orphanChargeback", dispute_id)
+            return
+        raise Retry("dispute before its payment")
+    ref = ledger.CHARGEBACK + dispute_id
+    known = db.scalars(select(Refund).where(Refund.provider_refund_id == ref)
+                       .execution_options(populate_existing=True)).first()  # fmt: skip
+    if known is None:
+        alert(db, "chargeback", payment.id)
+        if stage == "won":
+            return
+        left = payment.amount_paise - refunded_total(db, payment.id)
+        amount = min(amount or left, left)
+        if amount <= 0:  # already returned in full: finance checks that it was not returned twice
+            alert(db, "refundTooLarge", payment.id)
+            return
+        known = reserve_refund(db, payment, amount, "chargeback", external=True)
+        known.provider_refund_id = ref
+        db.flush()
+    if stage == "lost" and known.status == "pending":
+        alert(db, "chargebackLost", payment.id)
+        complete_refund(db, payment, known, ref)
+    elif stage == "won" and known.status != "failed":
+        alert(db, "chargebackWon", payment.id)
+        if known.status == "pending":
+            fail_refund(db, payment, known)
+        else:
+            _correct_refund(db, payment, known)
 
 
 def provider_refunded(db: Session, provider: str, payment_ref: str, refund_ref: str, amount: int,
@@ -821,6 +871,8 @@ def _correct_refund(db: Session, payment: Payment, refund: Refund) -> None:
     refund.status = "failed"
     db.add(PaymentEvent(payment_id=payment.id, refund_id=refund.id, from_status="done", to_status="failed"))
     db.flush()
+    if payment.product_type == "wallet_recharge" and not payment.ungranted:
+        _claw_back(db, payment)
     set_status(db, payment, "partially_refunded" if refunded_done(db, payment.id) else "paid", correction=True)
     alert(db, "refundFailed", refund.id)
     if refund.auto:  # still owed; nothing was to be given for this money
