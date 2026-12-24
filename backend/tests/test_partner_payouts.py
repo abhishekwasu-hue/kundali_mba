@@ -104,6 +104,17 @@ def run(client, admin, expect=201, **kw):
     return post(client, admin, f"{URL}/payouts/run", expect, **kw)["payout_ids"]
 
 
+WHY = {"reason": "checked with the bank"}
+
+
+def pay(client, admin, ident, reference, expect=200, headers=None):
+    return post(client, admin, f"{URL}/payouts/{ident}/release", expect, headers, reference=reference, **WHY)
+
+
+def undo(client, admin, ident, expect=200, **over):
+    return post(client, admin, f"{URL}/payouts/{ident}/reverse", expect, **{**WHY, **over})
+
+
 def test_payout_from_done_to_reversal(client, admin, user, monkeypatch):
     env(monkeypatch, puja_commission_bps=1500)
     pid = partner(client, admin)
@@ -121,20 +132,28 @@ def test_payout_from_done_to_reversal(client, admin, user, monkeypatch):
     assert run(client, admin, headers=once) == first and run(client, admin) == []
     (row,) = client.get(f"{URL}/payouts/list", headers=admin).json()["items"]
     assert (row["amount_paise"], row["tds_paise"], row["tcs_paise"], row["net_paise"]) == (7204, 72, 36, 7096)
-    path = f"{URL}/payouts/{row['id']}"
+    ident = row["id"]
+    assert row["changed"] is False
     once = key()
     for headers in (once, once, key()):  # the same transfer booked once
-        assert post(client, admin, path + "/release", headers=headers, reference="UTR0001")["status"] == "paid"
-    post(client, admin, path + "/release", 409, reference="UTR0002")
+        assert pay(client, admin, ident, "UTR0001", headers=headers)["status"] == "paid"
+    pay(client, admin, ident, "UTR0002", 409)
+    pay(client, admin, ident, "- - - -", 422)
     assert (booked("partner_payable"), booked("bank"), booked("tax_withheld")) == (0, 7096, 108)
     books_agree()
+    undo(client, admin, ident, 422)  # a paid one needs the reference of the return
+    undo(client, admin, ident, 422, return_reference="RET1", reason="x")
     for _ in range(2):
-        assert post(client, admin, path + "/reverse")["status"] == "reversed"
+        assert undo(client, admin, ident, return_reference="ret 0001")["return_reference"] == "RET0001"
     assert (booked("partner_payable"), booked("bank"), booked("tax_withheld")) == (7204, 0, 0)
-    post(client, admin, path + "/release", 409, reference="UTR0001")
-    post(client, admin, f"{URL}/payouts/nothing/release", 404, reference="UTR0001")
+    with db.session() as s:
+        audit = s.scalars(select(m.AuditLog).where(m.AuditLog.action == "partner_payout_reverse")
+                          .order_by(m.AuditLog.id)).first()  # fmt: skip
+        assert json.loads(audit.before) == "paid" and json.loads(audit.after)["reason"] == WHY["reason"]
+    pay(client, admin, ident, "UTR0001", 409)
+    pay(client, admin, "nothing", "UTR0001", 404)
     (again,) = run(client, admin)
-    assert post(client, admin, f"{URL}/payouts/{again}/reverse")["status"] == "reversed"  # cancelled while pending
+    assert undo(client, admin, again)["status"] == "reversed"  # cancelled while pending
     books_agree()
     assert client.get(URL, headers=admin).json()["items"][0]["owed_paise"] == 7204
 
@@ -148,7 +167,7 @@ def test_refunds_take_the_share_back(client, admin, user, monkeypatch):
     assert earning(order_id).reversed_paise == (net * 3333 + 5000) // 10000
     later(monkeypatch)
     (first,) = run(client, admin)
-    post(client, admin, f"{URL}/payouts/{first}/release", reference="UTR0009")
+    pay(client, admin, first, "UTR0009")
     refund(client, admin, intent["payment_id"], 6667)  # the rest, after it was paid out
     e = earning(order_id)
     assert (e.reversed_paise, payouts.outstanding(e)) == (net, -e.paid_paise)
@@ -229,7 +248,7 @@ def test_staff_rules(client, admin, user, monkeypatch):
     body = {"kind": "pandit", "name": "Pandit", "active": False}
     assert client.put(f"{URL}/{pid}", json=body, headers=admin).status_code == 200
     assert client.put(f"{URL}/nothing", json=body, headers=admin).status_code == 404
-    for path in (URL, f"{URL}/payouts/list", f"{URL}/{pid}/bank"):
+    for path in (URL, f"{URL}/payouts/list", f"{URL}/{pid}/bank", f"{URL}/orders/unassigned"):
         assert client.get(path, headers=user).status_code == 403
     puja = add_item(client, admin, "puja", stock=0)
     goods = add_item(client, admin)
@@ -268,14 +287,15 @@ def test_payouts_and_refunds_run_at_once(client, admin, user, monkeypatch):
     assert count(PartnerPayout) == 1
     with db.session() as s:
         ident = s.scalar(select(PartnerPayout.id))
-    assert len(together(*[lambda s, i=i: payouts.release(s, ident, f"UTR{i}") for i in range(4)])) == 3
+    assert len(together(*[lambda s, i=i: payouts.release(s, ident, f"UTR000{i}") for i in range(4)])) == 3
     assert booked("partner_payable") == 0
 
     def resync(s):
         payouts.sync(s, core.locked_payment(s, m.Payment.id == intent["payment_id"]))
 
     refund(client, admin, intent["payment_id"], 10000)
-    assert together(resync, resync, lambda s: payouts.reverse(s, ident), lambda s: payouts.reverse(s, ident)) == []
+    assert together(resync, resync, lambda s: payouts.reverse(s, ident, "RET001"),
+                    lambda s: payouts.reverse(s, ident, "RET001")) == []
     assert booked("partner_payable") == 0 and earning(order_id).paid_paise == 0
     books_agree()
     with db.session() as s:
@@ -365,3 +385,88 @@ def test_manual_is_what_staff_type_and_fake_is_never_in_production(client, admin
     monkeypatch.setattr(config.Settings, "production", property(lambda self: True))
     with pytest.raises(shipping.NotConfigured):
         shipping.get_shipping()
+
+
+def test_a_refund_after_the_run_stops_the_release(client, admin, user, monkeypatch):
+    env(monkeypatch, puja_commission_bps=1000)
+    pid = partner(client, admin)
+    order_id, intent = performed(client, admin, user, pid)
+    later(monkeypatch)
+    (made,) = run(client, admin)
+    refund(client, admin, intent["payment_id"], 2000)
+    assert client.get(f"{URL}/payouts/list", headers=admin).json()["items"][0]["changed"]
+    assert pay(client, admin, made, "UTR0001", 409)["detail"] == "payoutChanged"
+    assert booked("bank") == 0
+    undo(client, admin, made)
+    (again,) = run(client, admin)  # for what is still owed
+    with db.session() as s:
+        e = earning(order_id)
+        assert s.get(PartnerPayout, again).amount_paise == e.net_paise - e.reversed_paise
+    pay(client, admin, again, "UTR0001")
+    books_agree()
+
+
+def test_a_refund_under_way_holds_the_earning_back(client, admin, user, monkeypatch):
+    env(monkeypatch, puja_commission_bps=1000)
+    pid = partner(client, admin)
+    _, intent = performed(client, admin, user, pid)
+    later(monkeypatch)
+    (made,) = run(client, admin)
+    with db.session() as s:  # reserved, the gateway has not answered
+        payment = s.get(m.Payment, intent["payment_id"])
+        s.add(m.Refund(id="r1", user_id=payment.user_id, payment_id=payment.id, amount_paise=100, status="pending",
+                       ))  # fmt: skip
+        s.commit()
+    pay(client, admin, made, "UTR0001", 409)
+    undo(client, admin, made)
+    assert run(client, admin) == []
+
+
+def test_a_bank_reference_pays_once(client, admin, user, monkeypatch):
+    env(monkeypatch, puja_commission_bps=1000)
+    for _ in range(2):
+        performed(client, admin, user, partner(client, admin))
+    later(monkeypatch)
+    first, second = run(client, admin)
+    pay(client, admin, first, "UTR 00-17")
+    assert pay(client, admin, second, "utr0017", 409)["detail"] == "duplicateReference"
+    assert count(PartnerPayout, PartnerPayout.status == "paid") == 1
+    books_agree()
+    undo(client, admin, first, return_reference="RET0001")
+    pay(client, admin, second, "utr0017")  # free again once nothing paid holds it
+
+
+def test_finance_keeps_bank_details_without_the_store(client, admin, user, monkeypatch):
+    pid = partner(client, admin, bank=False)
+    someone = sign_in(client, monkeypatch, "money@example.com")
+    ident = client.get("/api/v1/me", headers=someone).json()["id"]
+    grant = {"role": "finance", "grant": True, "reason": "payouts"}
+    assert client.put(f"/api/v1/admin/users/{ident}/roles", json=grant, headers=admin).status_code == 200
+    someone = sign_in(client, monkeypatch, "money@example.com")  # a new role ends the old session
+    reply = client.get(URL, headers=someone)
+    assert reply.status_code == 200, reply.text
+    (row,) = reply.json()["items"]
+    assert (row["name"], row["has_bank"], row["contact"]) == ("Temple", False, "")
+    assert client.put(f"{URL}/{pid}/bank", json=BANK, headers=someone).status_code == 200
+    assert client.get(f"{URL}/{pid}/bank", headers=someone).json()["ifsc"] == BANK["ifsc"]
+    assert client.get(f"{URL}/orders/unassigned", headers=someone).status_code == 403
+
+
+def test_a_puja_done_without_a_partner_can_be_given_one(client, admin, user, monkeypatch):
+    env(monkeypatch, puja_commission_bps=1000)
+    order_id, _ = performed(client, admin, user, "")
+    waiting, _ = performed(client, admin, user, "", done=False)
+    listed = client.get(f"{URL}/orders/unassigned", headers=admin).json()["items"]
+    assert [r["id"] for r in listed] == [order_id]
+    pid, idle = partner(client, admin), partner(client, admin, active=False)
+    path = f"{URL}/orders/{order_id}/assign"
+    post(client, admin, path, 422, partner_id=idle, **WHY)
+    post(client, admin, path, 422, partner_id="nothing", **WHY)
+    post(client, admin, f"{URL}/orders/{waiting}/assign", 409, partner_id=pid, **WHY)
+    post(client, admin, f"{URL}/orders/nothing/assign", 404, partner_id=pid, **WHY)
+    once = key()
+    for _ in range(2):
+        post(client, admin, path, headers=once, partner_id=pid, **WHY)
+    post(client, admin, path, 409, partner_id=pid, **WHY)
+    assert earning(order_id).partner_id == pid and count(m.AuditLog, m.AuditLog.action == "puja_assign_done") == 1
+    books_agree()

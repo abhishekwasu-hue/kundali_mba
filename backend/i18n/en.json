@@ -1262,5 +1262,12 @@
  "adm_e_badPartner": "That partner cannot be assigned.",
  "storeShippingFee": "Shipping fee",
  "adm_p_partners": "Puja partners",
- "adm_payouts": "Payouts"
+ "adm_payouts": "Payouts",
+ "adm_unassigned": "Done pujas without a partner",
+ "adm_f_changed": "Changed by a refund",
+ "adm_f_return_reference": "Return reference",
+ "adm_e_payoutChanged": "A refund changed this payout. Cancel it and create payouts again.",
+ "adm_e_duplicateReference": "This bank reference is already used.",
+ "adm_e_returnReferenceNeeded": "Enter the bank reference of the return.",
+ "adm_e_badReference": "The bank reference is not valid."
 }

@@ -43,10 +43,14 @@ def upgrade():
     op.create_table(
         "partner_payouts", _id(), sa.Column("partner_id", sa.String(32), nullable=False),
         *_cols("amount_paise", "tds_paise", "tcs_paise"), sa.Column("status", sa.String(10), nullable=False),
-        sa.Column("reference", sa.String(64), nullable=False), sa.Column("created_at", sa.DateTime, nullable=False),
+        sa.Column("reference", sa.String(64), nullable=False), sa.Column("return_reference", sa.String(64), nullable=False),
+        sa.Column("created_at", sa.DateTime, nullable=False),
     )  # fmt: skip
     op.create_index("ix_partner_payouts_partner_id", "partner_payouts", ["partner_id"])
     op.create_index("ix_partner_payouts_status", "partner_payouts", ["status"])
+    paid = sa.text("status = 'paid'")
+    op.create_index("ux_partner_payouts_paid_reference", "partner_payouts", ["reference"], unique=True,
+                    sqlite_where=paid, postgresql_where=paid)  # fmt: skip
     op.create_table(
         "partner_payout_items", sa.Column("payout_id", sa.String(32), primary_key=True),
         sa.Column("earning_id", sa.String(32), primary_key=True), *_cols("amount_paise"),

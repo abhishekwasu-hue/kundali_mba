@@ -8,11 +8,11 @@ from sqlalchemy import func, select
 
 from backend.app.consult import billing as consult_billing
 from backend.app.db import User
-from backend.app.deps import DB, require
+from backend.app.deps import DB, require, roles_of
 from backend.app.money import billing, core
 from backend.app.security import decrypt, encrypt, new_id
-from backend.app.store import payouts
-from backend.app.store.models import PartnerEarning, PartnerPayout, PujaPartner
+from backend.app.store import orders, payouts
+from backend.app.store.models import PartnerEarning, PartnerPayout, PujaPartner, StoreOrder
 from backend.app.store.routes import Key
 
 router = APIRouter(prefix="/api/v1/admin/partners", tags=["G"])
@@ -47,6 +47,17 @@ class CommissionIn(BaseModel):
 
 class ReleaseIn(BaseModel):
     reference: str = Field(min_length=4, max_length=64)
+    reason: str = Field(min_length=3, max_length=300)
+
+
+class ReverseIn(BaseModel):
+    reason: str = Field(min_length=3, max_length=300)
+    return_reference: str = Field("", max_length=64)  # needed when the payout was paid
+
+
+class AssignIn(BaseModel):
+    partner_id: str = Field(max_length=32)
+    reason: str = Field(min_length=3, max_length=300)
 
 
 def _partner(db, partner_id: str) -> PujaPartner:
@@ -57,14 +68,16 @@ def _partner(db, partner_id: str) -> PujaPartner:
 
 
 @router.get("")
-def partners(db: DB, staff: Manager):
+def partners(db: DB, staff: Payer):
+    """Finance and admin. Contact details only for those who keep the records."""
+    keeper = "admin" in roles_of(db, staff)
     out = []
     for p in db.scalars(select(PujaPartner).order_by(PujaPartner.created_at)):
         owed = db.scalar(select(func.coalesce(func.sum(
             PartnerEarning.net_paise - PartnerEarning.reversed_paise - PartnerEarning.paid_paise), 0))
             .where(PartnerEarning.partner_id == p.id))  # fmt: skip
         out.append({"id": p.id, "kind": p.kind, "name": p.name,
-                    "contact": decrypt(p.contact_enc) if p.contact_enc else "", "active": p.active,
+                    "contact": decrypt(p.contact_enc) if keeper and p.contact_enc else "", "active": p.active,
                     "commission_bps": payouts.commission_bps(p), "has_bank": bool(p.bank_enc),
                     "owed_paise": owed})  # fmt: skip
     return {"items": out}
@@ -118,16 +131,52 @@ def get_bank(partner_id: str, db: DB, staff: Payer):
     return decrypt(row.bank_enc)
 
 
+def _unassigned():
+    return select(StoreOrder).where(StoreOrder.kind == "puja", StoreOrder.status == "done",
+                                    StoreOrder.partner_id == "")  # fmt: skip
+
+
+@router.get("/orders/unassigned")
+def unassigned(db: DB, staff: Manager):
+    """Pujas marked done while their item had no partner: nobody has earned anything for them yet."""
+    rows = db.scalars(_unassigned().order_by(StoreOrder.created_at).limit(200))
+    return {"items": [{"id": r.id, "name": ", ".join(x["name"] for x in orders.lines_of(r)),
+                       "price_paise": r.total_paise, "created_at": r.created_at.isoformat() + "Z"}
+                      for r in rows]}  # fmt: skip
+
+
+@router.post("/orders/{order_id}/assign")
+def assign_done(order_id: str, db: DB, staff: Manager, body: AssignIn, key: Key = None):
+    """Name who performed a puja that was marked done without a partner. Once; recorded."""
+
+    def work() -> dict:
+        payment, row = orders.lock(db, order_id)
+        if row is None:
+            raise HTTPException(404, "not found")
+        if row.kind != "puja" or row.status != "done" or row.partner_id:
+            raise HTTPException(409, "orderState")
+        partner = db.get(PujaPartner, body.partner_id)
+        if partner is None or not partner.active:
+            raise HTTPException(422, "badPartner")
+        row.partner_id = partner.id
+        payouts.accrue(db, payment, row)
+        billing.audit(db, staff.id, "puja_assign_done", row.id, "", {"partner": partner.id, "reason": body.reason})
+        return {"id": row.id, "partner_id": partner.id}
+
+    return core.idempotent(db, staff.id, "puja_assign_done", key, {"id": order_id, **body.model_dump()}, work)
+
+
 def _view(p: PartnerPayout) -> dict:
     return {"id": p.id, "partner_id": p.partner_id, "amount_paise": p.amount_paise, "tds_paise": p.tds_paise,
             "tcs_paise": p.tcs_paise, "net_paise": p.amount_paise - p.tds_paise - p.tcs_paise, "status": p.status,
-            "reference": p.reference, "at": p.created_at.isoformat() + "Z"}  # fmt: skip
+            "reference": p.reference, "return_reference": p.return_reference,
+            "at": p.created_at.isoformat() + "Z"}  # fmt: skip
 
 
 @router.get("/payouts/list")
 def list_payouts(db: DB, staff: Payer):
     rows = db.scalars(select(PartnerPayout).order_by(PartnerPayout.created_at.desc()).limit(100))
-    return {"items": [_view(p) for p in rows]}
+    return {"items": [{**_view(p), "changed": p.status == "pending" and payouts.changed(db, p)} for p in rows]}
 
 
 @router.post("/payouts/run", status_code=201)
@@ -143,8 +192,8 @@ def run_payouts(db: DB, staff: Payer, key: Key = None):
 
 def _act(db, staff: User, key, action: str, payout_id: str, request: dict, run) -> dict:
     def work() -> dict:
-        row = run()
-        billing.audit(db, staff.id, action, row.id, amount=row.amount_paise)
+        row, was = run()
+        billing.audit(db, staff.id, action, row.id, was, {"status": row.status, **request}, amount=row.amount_paise)
         return {"id": row.id}
 
     core.idempotent(db, staff.id, action, key, {"id": payout_id, **request}, work)
@@ -158,5 +207,6 @@ def release(payout_id: str, db: DB, staff: Payer, body: ReleaseIn, key: Key = No
 
 
 @router.post("/payouts/{payout_id}/reverse")
-def reverse(payout_id: str, db: DB, staff: Payer, key: Key = None):
-    return _act(db, staff, key, "partner_payout_reverse", payout_id, {}, lambda: payouts.reverse(db, payout_id))
+def reverse(payout_id: str, db: DB, staff: Payer, body: ReverseIn, key: Key = None):
+    return _act(db, staff, key, "partner_payout_reverse", payout_id, body.model_dump(),
+                lambda: payouts.reverse(db, payout_id, body.return_reference))  # fmt: skip

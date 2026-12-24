@@ -1262,5 +1262,12 @@
  "adm_e_badPartner": "हा भागीदार निवडता येत नाही.",
  "storeShippingFee": "वाहतूक शुल्क",
  "adm_p_partners": "पूजा भागीदार",
- "adm_payouts": "पेआउट"
+ "adm_payouts": "पेआउट",
+ "adm_unassigned": "भागीदार न दिलेल्या पूर्ण पूजा",
+ "adm_f_changed": "रिफंडमुळे बदलले",
+ "adm_f_return_reference": "परत आलेल्या रकमेचा संदर्भ",
+ "adm_e_payoutChanged": "रिफंडमुळे हे पेआउट बदलले आहे. ते रद्द करून पुन्हा तयार करा.",
+ "adm_e_duplicateReference": "हा बँक संदर्भ आधीच वापरला आहे.",
+ "adm_e_returnReferenceNeeded": "परत आलेल्या रकमेचा बँक संदर्भ लिहा.",
+ "adm_e_badReference": "बँक संदर्भ बरोबर नाही."
 }

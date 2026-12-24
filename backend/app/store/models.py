@@ -2,7 +2,7 @@
 
 from datetime import datetime
 
-from sqlalchemy import Boolean, DateTime, Integer, String, Text
+from sqlalchemy import Boolean, DateTime, Index, Integer, String, Text, text
 from sqlalchemy.orm import Mapped, mapped_column
 
 from backend.app.db import PERSONAL, Base, now
@@ -112,13 +112,18 @@ class PartnerPayout(Base):
     """A bank transfer finance makes by hand: pending -> paid -> reversed, or pending -> reversed (cancelled)."""
 
     __tablename__ = "partner_payouts"
+    __table_args__ = (  # one bank transfer pays one payout
+        Index("ux_partner_payouts_paid_reference", "reference", unique=True,
+              sqlite_where=text("status = 'paid'"), postgresql_where=text("status = 'paid'")),
+    )  # fmt: skip
     id: Mapped[str] = _id()
     partner_id: Mapped[str] = mapped_column(String(32), index=True)
     amount_paise: Mapped[int] = mapped_column(Integer)  # earnings covered
     tds_paise: Mapped[int] = mapped_column(Integer)
     tcs_paise: Mapped[int] = mapped_column(Integer)
     status: Mapped[str] = mapped_column(String(10), default="pending", index=True)
-    reference: Mapped[str] = mapped_column(String(64), default="")  # the bank's (UTR)
+    reference: Mapped[str] = mapped_column(String(64), default="")  # the bank's (UTR), normalised
+    return_reference: Mapped[str] = mapped_column(String(64), default="")  # of a transfer that came back
     created_at: Mapped[datetime] = mapped_column(DateTime, default=now)
 
 

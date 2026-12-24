@@ -70,6 +70,11 @@ Refunds to source go to the lot's payment and cannot exceed what remains in it.
   a refund that did not happen puts it back.
 - Payouts are manual bank transfers: run (pending, TDS/TCS and minimum from the astrologer payout settings) ->
   release with the bank's reference (`partner_payable -> bank + tax_withheld`) -> reverse if the transfer returns.
+  Earnings with a refund under way are left out; a pending payout that a refund touched cannot be released
+  (`payoutChanged`: cancel and run again). A reference pays one payout only (spaces, punctuation and case ignored).
+  Release and reverse need a reason, a paid one also the return's reference; the audit keeps the earlier status.
+- Finance sees partners (not their contact details) and keeps bank details. A puja marked done without a partner
+  can be given one once, with a reason (audited); it is then earned.
 - Shipping (`store/shipping.py`): `manual` (default) or `fake` (never in production); no courier is built in.
   `/webhooks/shipping` needs a valid signature, is idempotent by event id and only moves a parcel forward.
 - The fee (`SHIPPING_FEE_PAISE`, default 0, none from `SHIPPING_FREE_ABOVE_PAISE`) is part of the order total, so it
