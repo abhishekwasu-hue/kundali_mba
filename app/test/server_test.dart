@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+import 'package:kundli/api.dart';
 import 'package:kundli/main.dart';
 import 'package:kundli/server.dart';
 import 'package:kundli/state.dart';
@@ -17,6 +18,26 @@ void main() {
     for (final bad in ['', 'http://example.org', 'https://', 'https://u:p@example.org', 'https://a.org?x=1', 'a b']) {
       expect(serverAddress(bad), isNull, reason: bad);
     }
+  });
+
+  test('a token is sent only to the server that gave it', () async {
+    SharedPreferences.setMockInitialValues({});
+    final prefs = await SharedPreferences.getInstance();
+    final seen = <String, String?>{};
+    var issued = 0;
+    final client = MockClient((r) async {
+      seen[r.url.host] = r.headers['authorization'];
+      return http.Response(jsonEncode({'token': 't${++issued}', 'items': []}), 200);
+    });
+    Api api(String host) => Api(prefs, client: client, base: 'https://$host/api/v1');
+    await api('a.test').verifyCode('x@example.org', '1');
+    expect(api('a.test').signedIn, isTrue);
+    expect(api('b.test').token, isNull);
+    expect(api('b.test').signedIn, isFalse);
+    await api('b.test').consents();
+    expect(seen['b.test'], 'Bearer t2'); // its own guest token, not a.test's
+    expect(api('b.test').signedIn, isFalse);
+    expect(api('a.test').token, isNull);
   });
 
   Future<SharedPreferences> start(WidgetTester tester, bool setup, {Map<String, Object> stored = const {}}) async {

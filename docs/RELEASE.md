@@ -143,6 +143,8 @@ For trying on phones before there is a fixed domain. Never upload it to Play.
 
 The app then asks for the server address (https only, checked against `/api/health`), keeps it on the device and lets
 it be changed under Settings; a change signs the user out. Without the define there is no such screen.
+Such a build has the application ID with `.test` added (it installs beside the real app; Play purchases do not work in
+it), and `flutter build appbundle` refuses the define.
 
 ### Card payments in the Android app
 

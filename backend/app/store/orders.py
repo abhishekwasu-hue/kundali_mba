@@ -139,6 +139,14 @@ def create(db: Session, user_id: str, kind: str, ref_id: str, lines: list[dict],
     return row
 
 
+def pay_left(payment: Payment | None, row: StoreOrder) -> int:
+    """Seconds in which the order's own gateway order can still be paid; 0 when it cannot."""
+    if row.status != "awaiting_payment" or payment is None or payment.provider != "razorpay" \
+            or payment.status not in ("created", "failed") or not payment.provider_ref:  # fmt: skip
+        return 0
+    return max(0, int((row.hold_until - now()).total_seconds()))
+
+
 # -- hooks of the money core ---------------------------------------------------------------------------------
 
 

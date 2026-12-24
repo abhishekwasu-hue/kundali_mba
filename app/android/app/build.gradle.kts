@@ -1,3 +1,5 @@
+import java.util.Base64
+
 plugins {
     id("com.android.application")
     // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
@@ -6,6 +8,18 @@ plugins {
 
 // The public app ID comes from app/identity.json. The namespace is only the Kotlin code package.
 val identity = groovy.json.JsonSlurper().parse(file("../../identity.json")) as Map<*, *>
+
+// --dart-define=ALLOW_SERVER_SETUP=true makes a test build: its own application ID, and never a bundle for Play.
+val serverSetup = (project.findProperty("dart-defines") as String?).orEmpty()
+    .split(",")
+    .filter { it.isNotEmpty() }
+    .any { String(Base64.getDecoder().decode(it)) == "ALLOW_SERVER_SETUP=true" }
+
+gradle.taskGraph.whenReady {
+    if (serverSetup && allTasks.any { it.path == "${project.path}:bundleRelease" }) {
+        throw GradleException("ALLOW_SERVER_SETUP=true is for test APKs only: it must not be in a release bundle")
+    }
+}
 
 android {
     namespace = "com.kundliapp.kundli"
@@ -20,6 +34,7 @@ android {
     defaultConfig {
         // Placeholder until the owner decides, before the first Play Store upload (docs/OPEN_QUESTIONS.md)
         applicationId = identity["application_id"] as String
+        if (serverSetup) applicationIdSuffix = ".test"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -59,9 +74,14 @@ kotlin {
     }
 }
 
-// razorpay_flutter asks for "1.6.+": the reviewed SDK is pinned, so a build never picks up another one by itself
+// razorpay_flutter asks for "1.6.+", which asks for "latest.integration": the reviewed SDK is pinned, so a build never
+// picks up another one by itself
 configurations.all {
-    resolutionStrategy.force("com.razorpay:checkout:1.6.41")
+    resolutionStrategy.force(
+        "com.razorpay:checkout:1.6.41",
+        "com.razorpay:standard-core:1.7.24",
+        "com.razorpay:core:1.0.24",
+    )
 }
 
 flutter {

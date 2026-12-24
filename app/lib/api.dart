@@ -30,8 +30,16 @@ class Api {
   /// Called after each sign-in (a purchase may be waiting for an account).
   void Function()? onSignedIn;
 
-  String? get token => prefs.getString('token');
-  bool get signedIn => prefs.getBool('signedIn') ?? false;
+  /// A token belongs to the server that gave it and is never sent to another. (One saved before this was noted has
+  /// no address, and is the built-in server's.)
+  bool get _ours => (prefs.getString('tokenServer') ?? base) == base;
+  String? get token => _ours ? prefs.getString('token') : null;
+  bool get signedIn => _ours && (prefs.getBool('signedIn') ?? false);
+
+  Future<void> _keep(Object token) async {
+    await prefs.setString('tokenServer', base);
+    await prefs.setString('token', token as String);
+  }
 
   Uri uri(String path, [Map<String, String>? query]) => Uri.parse('$base$path').replace(queryParameters: query);
 
@@ -91,7 +99,8 @@ class Api {
 
   Future<void> _guest() async {
     final reply = await _send('POST', '/auth/guest');
-    await prefs.setString('token', reply['token'] as String);
+    await prefs.remove('signedIn');
+    await _keep(reply['token'] as Object);
   }
 
   /// Module B routes: plain reads and writes; [auth] signs the caller in as a guest when needed.
@@ -228,7 +237,7 @@ class Api {
   Future<void> _signedInWith(String path, Map<String, dynamic> body) async {
     // the current token (a guest's, or the account to link to) goes along, so the server can join them
     final reply = await _send('POST', path, body: body);
-    await prefs.setString('token', reply['token'] as String);
+    await _keep(reply['token'] as Object);
     await prefs.setBool('signedIn', true);
     onSignedIn?.call();
   }
