@@ -100,3 +100,7 @@ CI runs `pip-audit` as an advisory job.
 |---|---|---|
 | razorpay_flutter 1.4.7 (plugin) | MIT | permissive |
 | Razorpay Android SDK `com.razorpay:checkout` 1.6.41 (pinned), with `standard-core` and `core` | **Proprietary** (Razorpay) | not open source; used unmodified under Razorpay's merchant terms, which the owner accepts with the account; approved by the owner for Android payments (2026-12-24) |
+
+## Vastu module (app)
+
+`sensors_plus` (compass readings) and `file_selector` (floor-plan upload): BSD-3-Clause, with Apache-2.0 Android parts.
