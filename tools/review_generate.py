@@ -262,7 +262,7 @@ class Window:
     def __init__(self, browser, width: int, token: str = "", lang: str = "en", prefs=None, height: int = 0):
         self.width = width
         self.context = browser.new_context(viewport={"width": width, "height": height or (844 if width < 600 else 900)})
-        stored = {"lang": lang, "theme": "light"} | ({"token": token, "signedIn": True} if token else {}) | (prefs or {})
+        stored = {"lang": lang, "theme": "light"} | ({"token": token, "signedIn": True} if token else {}) | (prefs or {})  # noqa: E501
         self.context.add_init_script(
             f"for (const [k, v] of Object.entries({json.dumps(stored)})) "
             "if (!localStorage.getItem('flutter.' + k)) localStorage.setItem('flutter.' + k, JSON.stringify(v))"
@@ -609,7 +609,7 @@ def both(browser, token, route, name, lang="en", height=1100, scroll=3):
 
 def astrologer_flow(browser, state: dict) -> None:
     md = ["# Astrologer flow: Pt. Demo Joshi with Rohan", "",
-          "Money: no live gateway; `consult_chat` on in this stack only, fake payment gateway. API steps and results:", ""]
+          "Money: no live gateway; `consult_chat` on in this stack only, fake payment gateway. API steps and results:", ""]  # noqa: E501
 
     def log(label, value):
         md.append(f"- **{label}**: `{json.dumps(value, ensure_ascii=False)[:700]}`")

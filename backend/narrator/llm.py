@@ -186,7 +186,7 @@ def payload(chart: Chart, transits: Transits, report: Report, person: Person) ->
         "chart": {
             "time_unknown": chart.time_dependent,
             "lagna_near_sign_border": chart.lagna.near_border,
-            "lagna_sign": chart.lagna.sign,
+            "lagna_sign": None if chart.time_dependent else chart.lagna.sign,  # a noon lagna is not theirs
             "moon_sign": chart.moon_sign,
             "planets": {k: {"sign": p.sign, "house": p.house, "dignity": p.dignity} for k, p in chart.planets.items()},
             "current_dasha": [{"lord": d.lord, "until": str(d.end)} for d in chart.running_dasha(today)],
