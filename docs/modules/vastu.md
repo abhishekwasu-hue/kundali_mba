@@ -121,3 +121,33 @@ cure, guarantee and "dosha will destroy" wording in any Vastu output, in all thr
 Grids 81/64 and numbering, centroid, zone boundaries, declination, every rule condition, validator, Ayadi keys of the
 change order (remainder 0 = last value, provisional), four sample properties end to end; outputs in `docs/review/vastu/`,
 screenshots in `docs/screenshots/vastu/`.
+
+## Amendments from the source work (`ee38734`)
+
+`when: null` marks a reference rule (shown in guides, never evaluated); Ayadi rules are picked by `ayadi.yaml`
+`rules.*.rule_ids`; 64-grid deities have `half_cells`; 81-grid sides have 9 squares and 8 pada names (`side_padas.cells`);
+door obstructions `tree, road, corner, well, pillar, temple, water_drain, mud, crossroad`; door faults `self_opening,
+self_closing, too_large, too_low, door_over_door, narrow, not_closing, crooked, bent_in, bent_out, centre`; site tests
+`pit_refill` surplus/equal/deficit, `pit_water` full/partial/dry, `flower` fresh/faded, `soil_smell` pleasant/unpleasant,
+`soil_colour` (`equals` may be a list); tree species also `thorny, milky, fruit`; an `underground_tank` room counts for
+`water_zone`; `content/vastu/muhurta.yaml` drives the building muhurtas. An obstruction farther than twice the house
+height does not count (BS 53.76): `entrance_obstruction_distance` and `building_height` are optional plan facts.
+
+## Interfaces (fixed so that the agents can work in parallel)
+
+`engine.vastu` (all pure, plain dicts/pydantic in and out):
+- `load_library(root="content/vastu") -> Library` (rules, mandala, ayadi, muhurta, site guide)
+- `evaluate(library, plan: dict, *, modern=False) -> {"results": [{rule_id, category, band, text_id, fear_rewrite, basis,
+  source_type, rooms: []}], "not_checked": [{rule_id, category, missing: []}]}`
+- `summarise(library, evaluation) -> {"counts": {favourable, neutral, needs_attention, not_checked}, "strengths": [..3],
+  "look_at": [..5 each with "step": "no_cost"|"low_cost"|"professional", "step_text_id"]}`
+- `mandala_overlay(library, plan, grid=81) -> {"grid", "outline", "squares": [{row, col, polygon, deities: [], brahma}],
+  "marmas": [], "diagonals": [], "rooms": [{type, cells}], "entrance_pada": str|None}`
+- `zone_of(heading, n=8) -> str`; `average_heading(readings) -> {magnetic, spread}`;
+  `declination(lat, lon, date) -> float`; `shape(outline) -> {kind, centroid, cut: [], extended: []}`
+- `ayadi(length, breadth, unit, *, nakshatra=None) -> {values: {name: {value, name_key, favourable}}, aya_gt_vyaya,
+  nakshatra_relation, all_favourable}`; `find_dimensions(length, breadth, unit, *, nakshatra=None) -> [..ranked]`
+- `engine.muhurta.find_muhurta` accepts the three building kinds.
+
+API replies return these shapes, with every `text_id` also resolved to `text` in the requested language, and
+`{"disclaimer": "..."}`. `compass` returns `{magnetic, declination, true, zone8, zone16, zone32, spread, accuracy}`.
