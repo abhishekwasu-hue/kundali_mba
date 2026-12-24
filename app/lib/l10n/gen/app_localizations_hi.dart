@@ -3035,4 +3035,22 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get couponNotHere => 'यहाँ भुगतान ऐप स्टोर से होता है; कूपन नहीं लग सकता।';
+
+  @override
+  String get serverTitle => 'सर्वर का पता';
+
+  @override
+  String get serverHint => 'https:// से शुरू होने वाला पता लिखें। पता बदलने पर दोबारा साइन इन करना होगा।';
+
+  @override
+  String get serverSave => 'जाँचें और सहेजें';
+
+  @override
+  String get serverNotSet => 'सर्वर का पता नहीं दिया गया है।';
+
+  @override
+  String get serverUnreachable => 'सर्वर से संपर्क नहीं हो पा रहा है। इंटरनेट और पता जाँचें।';
+
+  @override
+  String get serverBadAddress => 'यह https पता नहीं है।';
 }

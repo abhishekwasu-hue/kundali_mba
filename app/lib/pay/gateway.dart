@@ -26,6 +26,8 @@ class GatewayPayment implements PaymentProvider {
         'amount': intent['amount_paise'] as int,
         'currency': intent['currency'] as String,
       },
+      // the sheet closes when the server stops holding the goods or the place
+      if (intent['expires_in'] case final int seconds) 'timeout': seconds,
       if (gateway['subscription_id'] case final String subscription) 'subscription_id': subscription,
     });
   }

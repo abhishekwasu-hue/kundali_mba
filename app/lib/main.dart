@@ -31,7 +31,9 @@ import 'screens/pages.dart';
 import 'screens/profiles.dart';
 import 'screens/progress.dart';
 import 'screens/result.dart';
+import 'screens/server.dart';
 import 'screens/store.dart';
+import 'server.dart';
 import 'state.dart';
 import 'theme.dart';
 import 'widgets/common.dart';
@@ -52,7 +54,7 @@ Page<void> _page(BuildContext context, GoRouterState state, Widget child) =>
         transitionsBuilder: (_, animation, _, child) => FadeTransition(opacity: animation, child: child),
       );
 
-GoRouter buildRouter() => GoRouter(
+GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
   // an unknown address gets a translated page with the usual navigation
   errorBuilder: (context, state) => Shell(
     child: Notice(
@@ -63,6 +65,7 @@ GoRouter buildRouter() => GoRouter(
     ),
   ),
   routes: [
+    if (serverSetup) GoRoute(path: '/server', pageBuilder: (c, s) => _page(c, s, const ServerScreen())),
     GoRoute(path: '/', pageBuilder: (c, s) => _page(c, s, const HomeScreen())),
     GoRoute(
       path: '/new',
@@ -203,7 +206,7 @@ class KundliApp extends ConsumerStatefulWidget {
 }
 
 class _KundliAppState extends ConsumerState<KundliApp> {
-  final _router = buildRouter();
+  late final _router = buildRouter(serverSetup: ref.read(serverSetupProvider));
 
   @override
   Widget build(BuildContext context) {
@@ -225,9 +228,56 @@ class _KundliAppState extends ConsumerState<KundliApp> {
         final scale = media.textScaler.scale(1) * (settings.largerText ? 1.2 : 1);
         return MediaQuery(
           data: media.copyWith(textScaler: TextScaler.linear(scale)),
-          child: child!,
+          child: ref.watch(serverSetupProvider)
+              ? _ServerNotice(onSet: () => _router.go('/server'), child: child!)
+              : child!,
         );
       },
+    );
+  }
+}
+
+/// Test builds only: says plainly that no server is set or that it does not answer.
+class _ServerNotice extends ConsumerWidget {
+  const _ServerNotice({required this.onSet, required this.child});
+
+  final VoidCallback onSet;
+  final Widget child;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) {
+    final status = ref.watch(serverStatusProvider).value;
+    if (status == null || status == ServerStatus.ok) return child;
+    final l = context.l;
+    return Column(
+      children: [
+        Material(
+          color: Theme.of(context).colorScheme.errorContainer,
+          child: SafeArea(
+            bottom: false,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.stretch,
+                children: [
+                  Text(status == ServerStatus.notSet ? l.serverNotSet : l.serverUnreachable),
+                  Wrap(
+                    alignment: WrapAlignment.end,
+                    children: [
+                      if (status == ServerStatus.unreachable)
+                        TextButton(onPressed: () => ref.invalidate(serverStatusProvider), child: Text(l.retry)),
+                      TextButton(key: const ValueKey('setServer'), onPressed: onSet, child: Text(l.serverTitle)),
+                    ],
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ),
+        Expanded(
+          child: MediaQuery.removePadding(context: context, removeTop: true, child: child),
+        ),
+      ],
     );
   }
 }

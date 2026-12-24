@@ -3,6 +3,7 @@
 
 import threading
 from datetime import timedelta
+from pathlib import Path
 
 import pytest
 from fastapi import HTTPException
@@ -895,3 +896,30 @@ def test_a_session_ended_at_once_is_reported(client, admin, user, monkeypatch):
     act(client, host, f"/live/sessions/{live}/start")
     act(client, host, f"/live/sessions/{live}/end")
     assert count(m.ReconciliationAlert, m.ReconciliationAlert.code == "liveEndedEarly") == 1
+
+
+def test_resume_and_replay_of_an_unpaid_order(client, admin, user, monkeypatch):
+    on("store")
+    item = add_item(client, admin, stock=5)
+    headers = key()
+    made = cart(client, user, headers=headers, lines=[{"item_id": item, "qty": 1}])
+    order_id, intent = made["order"]["id"], made["payment"]
+    assert 0 < intent["expires_in"] <= config.get_settings().quote_minutes * 60
+    again = cart(client, user, headers=headers, lines=[{"item_id": item, "qty": 1}])  # a replay while it is open
+    assert again["payment"]["gateway"] == intent["gateway"] and again["payment"]["expires_in"] <= intent["expires_in"]
+    listed = client.get("/api/v1/store/orders", headers=user).json()["items"][0]
+    assert listed["can_pay"] and listed["pay_paise"] == intent["amount_paise"] and listed["product"] == "physical_good"
+    resumed = act(client, user, f"/store/orders/{order_id}/pay")["payment"]
+    assert resumed["gateway"] == intent["gateway"] and resumed["payment_id"] == intent["payment_id"]
+    act(client, sign_in(client, monkeypatch, "other@example.com"), f"/store/orders/{order_id}/pay", 404)
+    act(client, user, f"/store/orders/{order_id}/cancel")
+    act(client, user, f"/store/orders/{order_id}/pay", 409)
+    cart(client, user, headers=headers, lines=[{"item_id": item, "qty": 1}], expect=409)  # no money for it any more
+    assert not state(client, user, order_id)["can_pay"]
+
+
+def test_the_android_payment_sdk_is_pinned_and_test_builds_stay_out_of_play():
+    gradle = (Path(__file__).resolve().parents[2] / "app/android/app/build.gradle.kts").read_text(encoding="utf-8")
+    for artifact in ("checkout:1.6.41", "standard-core:1.7.24", "core:1.0.24"):
+        assert f'"com.razorpay:{artifact}"' in gradle
+    assert 'applicationIdSuffix = ".test"' in gradle and ":bundleRelease" in gradle

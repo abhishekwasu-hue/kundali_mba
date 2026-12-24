@@ -135,6 +135,23 @@ Increase `version:` in `app/pubspec.yaml` for every upload.
 CI builds a debug APK on every push (artifact `app-debug-apk`, 14 days) for trying on phones. Set the repository
 variable `API_BASE` to point it at a server; without it the API address is a placeholder.
 
+### Test APK with a server address setting
+
+For trying on phones before there is a fixed domain. Never upload it to Play.
+
+    cd app && flutter build apk --release --split-per-abi --dart-define=ALLOW_SERVER_SETUP=true
+
+The app then asks for the server address (https only, checked against `/api/health`), keeps it on the device and lets
+it be changed under Settings; a change signs the user out. Without the define there is no such screen.
+Such a build has the application ID with `.test` added (it installs beside the real app; Play purchases do not work in
+it), and `flutter build appbundle` refuses the define.
+
+### Card payments in the Android app
+
+Physical goods and puja bookings are paid with Razorpay's SDK when the server has the gateway keys; digital purchases
+go through Play. The SDK adds the NFC and READ_BASIC_PHONE_STATE permissions and Google Play services (SMS code
+reading), and collects payment data: declare this in Play's Data safety form.
+
 ## 3. iOS
 
 Later (owner, 2026-12-23). The Flutter `ios` folder exists; it can only be compiled on a Mac with Xcode, which has
