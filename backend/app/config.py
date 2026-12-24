@@ -99,6 +99,7 @@ class Settings(BaseSettings):
     consult_file: str = ""  # empty = config/consult.yaml
     photo_hosts: str = ""  # hosts an astrologer's photo link may point to, comma separated; empty = no photos
     razorpay_payouts_live: bool = False  # only after transfers, lookup and reversal were verified in test mode
+    bank_payouts_enabled: bool = False  # astrologer payouts by bank transfer made by hand (no Razorpay Route)
     body_timeout_seconds: float = 10.0  # a request body that does not arrive in this time is refused
     ws_max_sockets: int = 1000
     ws_per_side: int = 3

@@ -61,6 +61,11 @@ provider while that credit is held or spent is owed: whatever later returns to t
 - User choice billing is not built into the app: `play_user_choice` must stay off.
 - Other refunds of store purchases are made in the store and recorded from its notification.
 
+## Astrologer payouts by bank transfer
+
+As the puja partners' manual payouts below, with an export step; see `E_consultations.md`. Reconciliation reports a
+bank payout still `processing` a day after its export (`payoutStuck`).
+
 ## Puja partners and shipping
 
 - Partners (temple or pandit) are staff records; bank details are encrypted, changed and read by finance only, audited.

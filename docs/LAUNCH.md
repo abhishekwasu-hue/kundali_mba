@@ -16,7 +16,7 @@ Company and legal
 Accounts and keys (test keys first)
 - [ ] VPS, domain with DNS, TLS email
 - [ ] SMTP relay and sender domain with SPF, DKIM, DMARC
-- [ ] Razorpay keys and webhook secret; Route (linked accounts) for payouts
+- [ ] Razorpay keys and webhook secret; Route (linked accounts) for payouts, or bank transfers by hand (section 2)
 - [ ] Google Play developer account
 - [ ] SMS / OTP provider, WhatsApp provider (only if those flags go on)
 - [ ] Anthropic API key and monthly cap (only for the AI narrator or assistant), `ASSISTANT_HELPLINE`
@@ -55,6 +55,10 @@ Money (before phase A sells)
 - [ ] Android app: physical goods and puja bookings go to the card gateway by the routing rules, and the app has no
       card gateway (only the website has). Sell them on the web, or have the Razorpay Android SDK added.
 - [ ] Payouts verified in Razorpay test mode before `RAZORPAY_PAYOUTS_LIVE=true`
+- [ ] Or astrologer payouts by bank transfer (no Route): lawyer and CA confirm that the company is the seller and the
+      TDS rate, yearly threshold and no-PAN rate (B153-B155); set them under consultation settings `payout`; set
+      `BANK_PAYOUTS_ENABLED=true`. Then: astrologer enters bank details, finance verifies them, run payouts, export
+      the XLSX, make the transfers, record each UTR. Try the file with the bank and one small transfer first.
 
 ## 2a. Setting up the payment providers
 

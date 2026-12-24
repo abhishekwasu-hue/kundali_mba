@@ -40,7 +40,7 @@ astrologer):
 Billing unit (started minute or second) is a setting, stored on the session.
 
 Also: `PUT /astrologer/rates` (within admin limits), `PUT /astrologer/status`, `PUT /astrologer/profile`,
-`POST /astrologer/payout-account` (gateway KYC), `POST /reviews/{id}/reply`, `PUT /sessions/{id}/notes` (private).
+`POST /astrologer/payout-account` (gateway KYC) or `PUT /astrologer/bank` (bank transfer), `POST /reviews/{id}/reply`, `PUT /sessions/{id}/notes` (private).
 Going online and payouts need status `approved` and completed KYC. Sharing a profile is a `session_consents` row per
 session.
 
@@ -82,6 +82,34 @@ Code: `backend/app/consult/`, `backend/realtime/`; settings `config/consult.yaml
   documentation.
 - Onboarding, profile, earnings, history, end, dispute and report routes ignore the `consult_chat` flag.
 - Not built: images in chat, photo upload (a `https` link is stored), free first consultation and offer badges.
+
+## Payouts by bank transfer (no Razorpay Route)
+
+Off unless `BANK_PAYOUTS_ENABLED=true`; `RAZORPAY_PAYOUTS_LIVE` plays no part. Migration 0015. The company is the
+seller and the astrologer its service provider (B153).
+
+- `PUT /astrologer/bank`: an account with IFSC, or a UPI id (not both), and PAN (optional; empty keeps the one on
+  record). Plain ASCII, no Aadhaar, stored encrypted. New or changed details set `kyc_status` to `pending`: the
+  astrologer goes offline, takes no new consultation and nothing is exported until verified.
+- Finance (`money.payout`, audited): `GET /admin/bank-accounts[/{id}]`, `POST /admin/bank-accounts/{id}/verify` with
+  the `version` that was looked at (`bankChanged` otherwise). Only the astrologer can change the details, and nobody
+  verifies, exports or books their own.
+- A payout run gives such astrologers payouts with `method=bank`. `POST /admin/payouts/bank-export` moves the
+  verified ones to `processing` (no longer cancellable) and returns an XLSX with text cells, so that account numbers
+  survive Excel and LibreOffice and no text runs as a formula. Each payout keeps the account it was exported for
+  (encrypted); the same `Idempotency-Key`, or `POST /admin/payouts/bank-export/again` (all transfers under way, for
+  a lost file), lists that account. No empty file is made. A payout that a refund or dispute touched stays pending
+  (`changed`: cancel it and run payouts again); one that is all tax is booked as tax, not listed.
+- `POST /admin/payouts/{id}/paid {reference}` books the UTR (compared without spaces, punctuation or case; never used
+  twice), `astro_payable -> bank + tax_withheld`; also for one marked refused by mistake (an unsent payout made since
+  for the same earnings is cancelled, a sent one raises `payoutPaidTwice`). `/correct {reference, reason}` gives a
+  paid one the right UTR, or with no reference takes it back to `processing` (wrong row). `/failed {reason}`: refused
+  by the bank, earnings owed again. `/reverse {return_reference}`: a paid transfer that came back. `release`,
+  automatic release, reversal and gateway webhooks never touch the gateway for a bank payout. Refused actions are not
+  audited as done. `GET /admin/payouts?status=&offset=` (100 a page).
+- TDS: `payout.tds_bps`, `tds_threshold_paise`, `tds_no_pan_bps` (all 0; B154). The statement lists payouts with TDS
+  and UTR. Account deletion clears bank details and sets `kyc_status` to `none`; money owed again to a deleted
+  account (a returned transfer) can only be held (`payoutOwedToDeletedAccount`). PAN: B155.
 
 ## As built (M5, calls and appointments)
 

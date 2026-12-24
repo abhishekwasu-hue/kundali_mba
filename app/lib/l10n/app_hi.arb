@@ -1365,5 +1365,28 @@
  "serverSave": "जाँचें और सहेजें",
  "serverNotSet": "सर्वर का पता नहीं दिया गया है।",
  "serverUnreachable": "सर्वर से संपर्क नहीं हो पा रहा है। इंटरनेट और पता जाँचें।",
- "serverBadAddress": "यह https पता नहीं है।"
+ "serverBadAddress": "यह https पता नहीं है।",
+ "bankTitle": "बैंक खाता (सीधा हस्तांतरण)",
+ "bankHelp": "आपका भुगतान सीधे बैंक या UPI से भेजा जाता है। खाता संख्या और IFSC, या UPI आईडी दें (दोनों नहीं)। नाम बैंक के अनुसार अंग्रेज़ी अक्षरों में लिखें। आधार न दें।",
+ "bankChangeNote": "विवरण बदलने पर जाँच होने तक नए परामर्श और भुगतान रुक जाते हैं।",
+ "bankSavedAlready": "बैंक विवरण दर्ज हैं। बदलने के लिए सब दोबारा भरें।",
+ "accountHolder": "खाताधारक का नाम",
+ "accountNumber": "खाता संख्या",
+ "ifscCode": "IFSC कोड",
+ "upiId": "UPI आईडी",
+ "panNumber": "PAN (वैकल्पिक)",
+ "panKept": "PAN दर्ज है। खाली छोड़ने पर वही रहेगा।",
+ "utrLabel": "UTR: {utr}",
+ "@utrLabel": {
+  "placeholders": {
+   "utr": {
+    "type": "String"
+   }
+  }
+ },
+ "payoutStatus_processing": "भेजा जा रहा है",
+ "payoutStatus_failed": "विफल",
+ "payoutStatus_held": "रोका गया",
+ "bankPayoutsOff": "बैंक हस्तांतरण से भुगतान अभी बंद हैं।",
+ "bankDetailsSet": "आपका भुगतान बैंक हस्तांतरण से होता है; गेटवे खाता लागू नहीं।"
 }

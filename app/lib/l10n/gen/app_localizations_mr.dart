@@ -3110,4 +3110,55 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get serverBadAddress => 'हा https पत्ता नाही.';
+
+  @override
+  String get bankTitle => 'बँक खाते (थेट हस्तांतरण)';
+
+  @override
+  String get bankHelp =>
+      'तुमचे मानधन थेट बँक किंवा UPI ने पाठवले जाते. खाते क्रमांक व IFSC, किंवा UPI आयडी द्या (दोन्ही नाही). नाव बँकेत आहे तसे इंग्रजी अक्षरांत लिहा. आधार देऊ नका.';
+
+  @override
+  String get bankChangeNote => 'तपशील बदलल्यास तपासणी होईपर्यंत नवीन सल्लामसलत आणि देयके थांबतात.';
+
+  @override
+  String get bankSavedAlready => 'बँक तपशील नोंदवले आहेत. बदलण्यासाठी पुन्हा सर्व भरा.';
+
+  @override
+  String get accountHolder => 'खातेदाराचे नाव';
+
+  @override
+  String get accountNumber => 'खाते क्रमांक';
+
+  @override
+  String get ifscCode => 'IFSC कोड';
+
+  @override
+  String get upiId => 'UPI आयडी';
+
+  @override
+  String get panNumber => 'PAN (ऐच्छिक)';
+
+  @override
+  String get panKept => 'PAN नोंदवलेला आहे. रिकामे ठेवल्यास तोच राहील.';
+
+  @override
+  String utrLabel(String utr) {
+    return 'UTR: $utr';
+  }
+
+  @override
+  String get payoutStatus_processing => 'पाठवणे सुरू';
+
+  @override
+  String get payoutStatus_failed => 'अयशस्वी';
+
+  @override
+  String get payoutStatus_held => 'राखून ठेवले';
+
+  @override
+  String get bankPayoutsOff => 'बँक हस्तांतरणाने देयके सध्या बंद आहेत.';
+
+  @override
+  String get bankDetailsSet => 'तुमचे मानधन बँक हस्तांतरणाने दिले जाते; गेटवे खाते लागू नाही.';
 }

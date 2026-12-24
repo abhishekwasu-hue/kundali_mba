@@ -105,6 +105,47 @@
     "title": "ApplicationIn",
     "type": "object"
    },
+   "AstrologerBankIn": {
+    "description": "An account with its IFSC, or a UPI id, not both. Plain ASCII, as banks have it. No Aadhaar. A PAN left empty\nkeeps the one on record.",
+    "properties": {
+     "account_name": {
+      "maxLength": 120,
+      "minLength": 2,
+      "pattern": "^[ -~]*[A-Za-z][ -~]*$",
+      "title": "Account Name",
+      "type": "string"
+     },
+     "account_number": {
+      "default": "",
+      "pattern": "^([0-9]{6,20})?$",
+      "title": "Account Number",
+      "type": "string"
+     },
+     "ifsc": {
+      "default": "",
+      "pattern": "^([A-Z]{4}0[A-Z0-9]{6})?$",
+      "title": "Ifsc",
+      "type": "string"
+     },
+     "pan": {
+      "default": "",
+      "pattern": "^([A-Z]{5}[0-9]{4}[A-Z])?$",
+      "title": "Pan",
+      "type": "string"
+     },
+     "upi": {
+      "default": "",
+      "pattern": "^([A-Za-z0-9._-]{2,64}@[A-Za-z]{2,32})?$",
+      "title": "Upi",
+      "type": "string"
+     }
+    },
+    "required": [
+     "account_name"
+    ],
+    "title": "AstrologerBankIn",
+    "type": "object"
+   },
    "AvailabilityIn": {
     "properties": {
      "slots": {
@@ -261,6 +302,27 @@
     "title": "CommissionIn",
     "type": "object"
    },
+   "CorrectIn": {
+    "properties": {
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     },
+     "reference": {
+      "default": "",
+      "maxLength": 64,
+      "title": "Reference",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "title": "CorrectIn",
+    "type": "object"
+   },
    "DecisionIn": {
     "properties": {
      "action": {
@@ -300,6 +362,21 @@
      "minutes"
     ],
     "title": "ExtendIn",
+    "type": "object"
+   },
+   "FailedIn": {
+    "properties": {
+     "reason": {
+      "maxLength": 300,
+      "minLength": 3,
+      "title": "Reason",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reason"
+    ],
+    "title": "FailedIn",
     "type": "object"
    },
    "FlagIn": {
@@ -406,6 +483,21 @@
      "online"
     ],
     "title": "OnlineIn",
+    "type": "object"
+   },
+   "PaidIn": {
+    "properties": {
+     "reference": {
+      "maxLength": 64,
+      "minLength": 4,
+      "title": "Reference",
+      "type": "string"
+     }
+    },
+    "required": [
+     "reference"
+    ],
+    "title": "PaidIn",
     "type": "object"
    },
    "PayoutAccountIn": {
@@ -657,6 +749,18 @@
      "note"
     ],
     "title": "ResolveIn",
+    "type": "object"
+   },
+   "ReturnIn": {
+    "properties": {
+     "return_reference": {
+      "default": "",
+      "maxLength": 64,
+      "title": "Return Reference",
+      "type": "string"
+     }
+    },
+    "title": "ReturnIn",
     "type": "object"
    },
    "ReviewActionIn": {
@@ -975,6 +1079,20 @@
      "type"
     ],
     "title": "ValidationError",
+    "type": "object"
+   },
+   "VerifyIn": {
+    "properties": {
+     "version": {
+      "maxLength": 32,
+      "title": "Version",
+      "type": "string"
+     }
+    },
+    "required": [
+     "version"
+    ],
+    "title": "VerifyIn",
     "type": "object"
    }
   }
@@ -1480,6 +1598,188 @@
     ]
    }
   },
+  "/api/v1/admin/bank-accounts": {
+   "get": {
+    "operationId": "bank_accounts_api_v1_admin_bank_accounts_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Bank Accounts",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/bank-accounts/{astrologer_id}": {
+   "get": {
+    "operationId": "bank_account_api_v1_admin_bank_accounts__astrologer_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Bank Account",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/bank-accounts/{astrologer_id}/verify": {
+   "post": {
+    "description": "`version` names the details that were looked at: a change since then is not verified by this.",
+    "operationId": "verify_bank_api_v1_admin_bank_accounts__astrologer_id__verify_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "astrologer_id",
+      "required": true,
+      "schema": {
+       "title": "Astrologer Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VerifyIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Verify Bank",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
   "/api/v1/admin/consult/settings": {
    "put": {
     "operationId": "put_settings_api_v1_admin_consult_settings_put",
@@ -1917,6 +2217,17 @@
       }
      },
      {
+      "in": "query",
+      "name": "offset",
+      "required": false,
+      "schema": {
+       "default": 0,
+       "minimum": 0,
+       "title": "Offset",
+       "type": "integer"
+      }
+     },
+     {
       "in": "header",
       "name": "x-admin-session",
       "required": false,
@@ -1958,6 +2269,126 @@
      }
     },
     "summary": "Payouts",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payouts/bank-export": {
+   "post": {
+    "description": "The transfers to make; the payouts move to `processing`. The same request key gives the same list.",
+    "operationId": "bank_export_api_v1_admin_payouts_bank_export_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Bank Export",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payouts/bank-export/again": {
+   "post": {
+    "description": "The file again, for every exported transfer not yet marked paid or refused (a lost download).",
+    "operationId": "bank_export_again_api_v1_admin_payouts_bank_export_again_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Bank Export Again",
     "tags": [
      "E admin"
     ]
@@ -2025,6 +2456,265 @@
      }
     },
     "summary": "Run Payouts",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payouts/{payout_id}/correct": {
+   "post": {
+    "description": "A wrong UTR (give the right one), or the wrong row marked as paid (leave it empty).",
+    "operationId": "correct_api_v1_admin_payouts__payout_id__correct_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "payout_id",
+      "required": true,
+      "schema": {
+       "title": "Payout Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CorrectIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Correct",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payouts/{payout_id}/failed": {
+   "post": {
+    "operationId": "failed_api_v1_admin_payouts__payout_id__failed_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "payout_id",
+      "required": true,
+      "schema": {
+       "title": "Payout Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/FailedIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Failed",
+    "tags": [
+     "E admin"
+    ]
+   }
+  },
+  "/api/v1/admin/payouts/{payout_id}/paid": {
+   "post": {
+    "operationId": "paid_api_v1_admin_payouts__payout_id__paid_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "payout_id",
+      "required": true,
+      "schema": {
+       "title": "Payout Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "x-admin-session",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "X-Admin-Session",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/PaidIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Paid",
     "tags": [
      "E admin"
     ]
@@ -2156,6 +2846,23 @@
       }
      }
     ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "anyOf": [
+         {
+          "$ref": "#/components/schemas/ReturnIn"
+         },
+         {
+          "type": "null"
+         }
+        ],
+        "title": "Body"
+       }
+      }
+     }
+    },
     "responses": {
      "200": {
       "content": {
@@ -2999,6 +3706,58 @@
     ]
    }
   },
+  "/api/v1/astrologer/bank": {
+   "put": {
+    "description": "Where payouts by bank transfer go. New or changed details wait for staff to verify them; until then nothing\nis paid and no new consultation starts.",
+    "operationId": "put_bank_api_v1_astrologer_bank_put",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/AstrologerBankIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Put Bank",
+    "tags": [
+     "E"
+    ]
+   }
+  },
   "/api/v1/astrologer/earnings": {
    "get": {
     "operationId": "earnings_list_api_v1_astrologer_earnings_get",
@@ -3318,7 +4077,7 @@
   },
   "/api/v1/astrologer/statements": {
    "get": {
-    "description": "One calendar month (IST), by the day each session ended.",
+    "description": "One calendar month (IST): earnings by the day each session ended, payouts by the day they were created.",
     "operationId": "statement_api_v1_astrologer_statements_get",
     "parameters": [
      {

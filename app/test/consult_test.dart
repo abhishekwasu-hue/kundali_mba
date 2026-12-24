@@ -38,7 +38,8 @@ class Server {
   final sockets = <FakeSocket>[];
   int balance = 100000;
   String state = 'active', side = 'user';
-  bool applied = false, favourite = false, previewShared = false;
+  bool applied = false, favourite = false, previewShared = false, hasBank = false, bankPayouts = false;
+  String kyc = 'verified';
 
   static const astrologer = {
     'id': 'a1',
@@ -188,7 +189,10 @@ class Server {
           'test_done': true,
           'test_passed': true,
           'interview_at': null,
-          'kyc_status': 'verified',
+          'kyc_status': kyc,
+          'has_bank': hasBank,
+          'has_pan': hasBank,
+          'bank_payouts': bankPayouts,
           'agreement_version': '1',
           'agreement_needed': '1',
           'online': false,
@@ -201,6 +205,10 @@ class Server {
       case 'PUT /astrologer/status':
       case 'PUT /astrologer/rates':
         return json({});
+      case 'PUT /astrologer/bank':
+        kyc = 'pending';
+        hasBank = true;
+        return json({'kyc_status': kyc});
       case 'POST /astrologer/application':
         applied = true;
         return json({}, 201);
@@ -224,7 +232,18 @@ class Server {
             },
           ],
           'next_cursor': null,
-          'payouts': <Object>[],
+          'payouts': bankPayouts
+              ? [
+                  {
+                    'at': '2026-12-21T10:00:00Z',
+                    'amount_paise': 2100,
+                    'tds_paise': 210,
+                    'tcs_paise': 0,
+                    'status': 'paid',
+                    'utr': 'UTR12345',
+                  },
+                ]
+              : <Object>[],
         });
       default:
         return json({}, 404);
@@ -504,6 +523,26 @@ void main() {
     expect(find.text('₹21.00'), findsOneWidget);
     await close(tester);
   });
+  testWidgets('astrologer: bank details are saved and then wait for verification', (tester) async {
+    final server = Server()
+      ..applied = true
+      ..bankPayouts = true;
+    await server.open(tester, '/astrologer');
+    await tap(tester, find.widgetWithText(FilledButton, 'Save').first);
+    expect(server.calls, isNot(contains('PUT /astrologer/bank')));
+    Future<void> type(String label, String value) => tester.enterText(find.widgetWithText(TextField, label), value);
+    await type('Account holder name', 'Meera Joshi');
+    await type('Account number', '123456789012');
+    await type('IFSC code', 'sbin0001234');
+    await tap(tester, find.widgetWithText(FilledButton, 'Save').first);
+    expect(server.bodies['PUT /astrologer/bank'], containsPair('ifsc', 'SBIN0001234'));
+    expect(find.text('KYC pending'), findsOneWidget);
+    expect(find.text('A PAN is on record. Leave empty to keep it.'), findsOneWidget);
+    await server.open(tester, '/astrologer/earnings');
+    expect(find.textContaining('UTR: UTR12345'), findsOneWidget);
+    await close(tester);
+  });
+
   // an overflowing row fails the test by itself
   testWidgets('no overflow at 390 and 1280 in Marathi and Hindi', (tester) async {
     for (final (lang, width) in [('mr', 390.0), ('hi', 390.0), ('mr', 1280.0)]) {
@@ -532,7 +571,10 @@ void main() {
         await close(tester);
       }
       for (final route in ['/astrologer', '/astrologer/earnings']) {
-        await (Server()..applied = true).open(tester, route, width: width, lang: lang);
+        await (Server()
+              ..applied = true
+              ..bankPayouts = true)
+            .open(tester, route, width: width, lang: lang);
         await close(tester);
       }
       await Server().open(tester, '/astrologer', width: width, lang: lang);
