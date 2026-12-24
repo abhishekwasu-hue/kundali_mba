@@ -97,8 +97,8 @@
   result_band: needs_attention
   else_band: null
   text_id: vastu.rule.tree_thorny
-  basis: {text: brihat_samhita, chapter: 53, verse: '86', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '48.130, p.255', says: 'no bitter, thorny or bad-smelling trees near', verified: true}]}
+  basis: {text: brihat_samhita, chapter: 53, verse: '86', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: '48.130', pages: '255', says: {mr: 'कडू, काटेरी किंवा दुर्गंधी झाडे जवळ नसावीत',
+        hi: 'कड़वे, काँटेदार या दुर्गंध वाले पेड़ पास न हों', en: 'no bitter, thorny or bad-smelling trees near'}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.tree
 
@@ -109,8 +109,8 @@
   result_band: needs_attention
   else_band: null
   text_id: vastu.rule.tree_milky
-  basis: {text: brihat_samhita, chapter: 53, verse: '86', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '48.130, p.255', says: 'no bitter, thorny or bad-smelling trees near', verified: true}]}
+  basis: {text: brihat_samhita, chapter: 53, verse: '86', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: '48.130', pages: '255', says: {mr: 'कडू, काटेरी किंवा दुर्गंधी झाडे जवळ नसावीत',
+        hi: 'कड़वे, काँटेदार या दुर्गंध वाले पेड़ पास न हों', en: 'no bitter, thorny or bad-smelling trees near'}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.tree
 
@@ -121,9 +121,9 @@
   result_band: neutral
   else_band: null
   text_id: vastu.rule.tree_fruit
-  basis: {text: brihat_samhita, chapter: 53, verse: '86', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '48.130, p.255', says: 'no bitter, thorny or bad-smelling trees near', verified: true}, {text: samarangana_sutradhara,
-        ref: '48.131, p.255', says: 'names ber, banana, pomegranate and citron', verified: true}]}
+  basis: {text: brihat_samhita, chapter: 53, verse: '86', page: 38, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: '48.130', pages: '255', says: {mr: 'कडू, काटेरी किंवा दुर्गंधी झाडे जवळ नसावीत',
+        hi: 'कड़वे, काँटेदार या दुर्गंध वाले पेड़ पास न हों', en: 'no bitter, thorny or bad-smelling trees near'}, verified: true}, {text: samarangana_sutradhara, ref: '48.131', pages: '255', says: {mr: 'बोर, केळ, डाळिंब आणि महाळुंग यांची नावे
+              आहेत', hi: 'बेर, केला, अनार और बिजौरा के नाम हैं', en: 'names ber, banana, pomegranate and citron'}, verified: true}]}
   source_type: classical
   fear_rewrite: vastu.fix.tree
 
@@ -145,7 +145,7 @@
   result_band: neutral
   else_band: null
   text_id: vastu.rule.tree_timber
-  basis: {text: brihat_samhita, chapter: 53, verse: 120-121, page: 42, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-        ref: '48.112-116, p.254', says: a similar list, verified: true}]}
+  basis: {text: brihat_samhita, chapter: 53, verse: 120-121, page: 42, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 48.112-116, pages: '254', says: {mr: अशीच यादी, hi: ऐसी ही सूची, en: a similar
+        list}, verified: true}]}
   source_type: classical
   fear_rewrite: null

@@ -5,9 +5,10 @@ formula: remainder = (base * multiply) % cycle; 0 counts as `cycle`
 zero_remainder:
   counts_as: last
   provisional: true
-  basis: {text: manasara, chapter: 9, verse: 75-77, page: null, quote: null, verified: false, variants: [{text: manasara,
-        ref: IX 75-77, says: 'no remainder in aya, or in vyaya, is auspicious', verified: false}, {text: samarangana_sutradhara,
-        ref: '26.51, p.146', says: 'a house without vyaya is not accepted, so 0 may be a case of its own', verified: true}]}
+  basis: {text: manasara, chapter: 9, verse: 75-77, page: null, quote: null, verified: false, variants: [{text: manasara, ref: 9.75-77, says: {mr: आयात किंवा व्ययात बाकी न उरणे शुभ मानले आहे, hi: आय या व्यय में शेष न
+        बचना शुभ माना गया है, en: 'no remainder in aya, or in vyaya, is auspicious'}, verified: false}, {text: samarangana_sutradhara, ref: '26.51', pages: '146', says: {mr: व्यय नसलेले घर मान्य नाही; म्हणून शून्य ही
+              वेगळी बाब असू शकते, hi: बिना व्यय का घर मान्य नहीं; इसलिए शून्य अलग मामला हो सकता है, en: 'a house without
+              vyaya is not accepted, so 0 may be a case of its own'}, verified: true}]}
   text_id: vastu.ayadi.zero
 rounding: {note: the base is a whole number of the chosen unit; the texts add parts of a hasta as fractions, provisional: true}
 values:
@@ -17,12 +18,12 @@ values:
     multiply: 8
     cycle: 12
     text_id: vastu.ayadi.aya
-    basis: {text: manasara, chapter: 9, verse: '68', page: null, quote: null, verified: false, variants: [{text: mayamata,
-          ref: '9.18-24, p.26', says: uses length + breadth instead of length, verified: true}, {text: samarangana_sutradhara,
-          ref: '26.17-20, p.143', says: uses area mod 8 and calls the result aya, verified: true}]}
-    remainders_basis: {text: manasara, chapter: 9, verse: '68', page: null, quote: null, verified: false, variants: [{text: open_point,
-          ref: docs/OPEN_QUESTIONS.md V3, says: no text read gives names or results for the 12 values; only the size compared
-            with vyaya counts, verified: false}]}
+    basis: {text: manasara, chapter: 9, verse: '68', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबीऐवजी लांबी + रुंदी धरतात, hi: लंबाई की जगह लंबाई + चौड़ाई
+          लेते हैं, en: uses length + breadth instead of length}, verified: true}, {text: samarangana_sutradhara, ref: 26.17-20, pages: '143', says: {mr: क्षेत्रफळाला ८ ने भागून उरणाऱ्या बाकीला आय
+                म्हणतात, hi: क्षेत्रफल को ८ से भाग देने पर बचे शेष को आय कहते हैं, en: uses area mod 8 and calls the result
+                aya}, verified: true}]}
+    remainders_basis: {text: manasara, chapter: 9, verse: '68', page: null, quote: null, verified: false, variants: [{text: open_point, ref: docs/OPEN_QUESTIONS.md V3, says: no text read gives names or results for the 12 values;
+          only the size compared with vyaya counts, internal: true, verified: false}]}
     remainders:
       1: {name: {mr: आय १, hi: आय १, en: Aya 1}, favourable: null}
       2: {name: {mr: आय २, hi: आय २, en: Aya 2}, favourable: null}
@@ -42,11 +43,11 @@ values:
     multiply: 9
     cycle: 10
     text_id: vastu.ayadi.vyaya
-    basis: {text: manasara, chapter: 9, verse: '70', page: null, quote: null, verified: false, variants: [{text: mayamata,
-          ref: '9.18-24, p.26', says: uses length + breadth, verified: true}, {text: samarangana_sutradhara, ref: '26.35-37,
-            p.144', says: house nakshatra mod 8, verified: true}]}
-    remainders_basis: {text: manasara, chapter: 9, verse: '70', page: null, quote: null, verified: false, variants: [{text: open_point,
-          ref: docs/OPEN_QUESTIONS.md V3, says: no names or results for the 10 values found, verified: false}]}
+    basis: {text: manasara, chapter: 9, verse: '70', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबी + रुंदी धरतात, hi: लंबाई + चौड़ाई लेते हैं, en: uses
+          length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: 26.35-37, pages: '144', says: {mr: घराच्या नक्षत्राला ८ ने भागतात, hi: घर के
+                नक्षत्र को ८ से भाग देते हैं, en: house nakshatra mod 8}, verified: true}]}
+    remainders_basis: {text: manasara, chapter: 9, verse: '70', page: null, quote: null, verified: false, variants: [{text: open_point, ref: docs/OPEN_QUESTIONS.md V3, says: no names or results for the 10 values found, internal: true,
+          verified: false}]}
     remainders:
       1: {name: {mr: व्यय १, hi: व्यय १, en: Vyaya 1}, favourable: null}
       2: {name: {mr: व्यय २, hi: व्यय २, en: Vyaya 2}, favourable: null}
@@ -64,11 +65,12 @@ values:
     multiply: 8
     cycle: 27
     text_id: vastu.ayadi.riksha
-    basis: {text: manasara, chapter: 9, verse: '69', page: null, quote: null, verified: false, variants: [{text: mayamata,
-          ref: '9.18-24, p.26', says: uses length + breadth, verified: true}, {text: samarangana_sutradhara, ref: '26.35,
-            p.144', says: uses the area, verified: true}]}
+    basis: {text: manasara, chapter: 9, verse: '69', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबी + रुंदी धरतात, hi: लंबाई + चौड़ाई लेते हैं, en: uses
+          length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: '26.35', pages: '144', says: {mr: क्षेत्रफळ धरतात, hi: क्षेत्रफल लेते हैं, en: uses
+                the area}, verified: true}]}
     remainders_basis: {text: mayamata, chapter: 33, verse: 33.58-64, page: 278, quote: null, verified: true, variants: [
-        {text: manasara, ref: IX 78-79, says: odd ("full") stars are preferred to even ones, verified: false}]}
+        {text: manasara, ref: 9.78-79, says: {mr: सम नक्षत्रांपेक्षा विषम ("पूर्ण") नक्षत्रे पसंत आहेत, hi: सम नक्षत्रों
+              से विषम ("पूर्ण") नक्षत्र बेहतर माने गए हैं, en: odd ("full") stars are preferred to even ones}, verified: false}]}
     remainders:
       1: {name: {mr: अश्विनी, hi: अश्विनी, en: Ashwini}, favourable: null}
       2: {name: {mr: भरणी, hi: भरणी, en: Bharani}, favourable: null}
@@ -103,12 +105,13 @@ values:
     multiply: 3
     cycle: 8
     text_id: vastu.ayadi.yoni
-    basis: {text: manasara, chapter: 9, verse: '71', page: null, quote: null, verified: false, variants: [{text: mayamata,
-          ref: '26.203-204, p.212', says: breadth x 3 mod 8 as well, verified: true}, {text: mayamata, ref: '9.18-24, p.26',
-          says: uses length + breadth, verified: true}, {text: samarangana_sutradhara, ref: '26.17-20, p.143', says: area
-            mod 8, verified: true}]}
-    remainders_basis: {text: mayamata, chapter: 9, verse: '9.22', page: 26, quote: null, verified: true, variants: [{text: samarangana_sutradhara,
-          ref: '26.17-23, p.143', says: the eight placed clockwise from the east; the same four preferred, verified: true}]}
+    basis: {text: manasara, chapter: 9, verse: '71', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: 26.203-204, pages: '212', says: {mr: 'इथेही रुंदी × ३, भागिले ८ ची बाकी', hi: यहाँ भी चौड़ाई
+          × ३ को ८ से भाग देने का शेष, en: breadth x 3 mod 8 as well}, verified: true}, {text: mayamata, ref: 9.18-24, pages: '26', says: {mr: लांबी + रुंदी धरतात, hi: लंबाई + चौड़ाई लेते हैं, en: uses
+                length + breadth}, verified: true}, {text: samarangana_sutradhara, ref: 26.17-20, pages: '143', says: {mr: क्षेत्रफळाला ८ ने भागतात, hi: क्षेत्रफल को
+                ८ से भाग देते हैं, en: area mod 8}, verified: true}]}
+    remainders_basis: {text: mayamata, chapter: 9, verse: '9.22', page: 27, quote: null, verified: true, variants: [{text: samarangana_sutradhara, ref: 26.17-23, pages: '143', says: {mr: आठ योनी पूर्वेपासून घड्याळाच्या दिशेने; त्याच
+          चार पसंत, hi: आठ योनियाँ पूर्व से घड़ी की दिशा में; वही चार पसंदीदा, en: the eight placed clockwise from the
+          east; the same four preferred}, verified: true}]}
     remainders:
       1: {name: {mr: ध्वज, hi: ध्वज, en: Dhvaja}, favourable: true, zone: E, text_id: vastu.ayadi.yoni_1}
       2: {name: {mr: धूम, hi: धूम, en: Dhuma}, favourable: false, zone: SE, text_id: vastu.ayadi.yoni_2}
@@ -124,10 +127,11 @@ values:
     multiply: 9
     cycle: 7
     text_id: vastu.ayadi.vara
-    basis: {text: manasara, chapter: 9, verse: '72', page: null, quote: null, verified: false, variants: [{text: mayamata,
-          ref: '9.23, p.27', says: 'from the perimeter too, without the factor 9', verified: true}]}
+    basis: {text: manasara, chapter: 9, verse: '72', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: '9.23', pages: '27', says: {mr: 'परिमितीवरूनच, पण ९ ने न गुणता', hi: 'परिमाप से ही, पर ९ से
+          गुणा किए बिना', en: 'from the perimeter too, without the factor 9'}, verified: true}]}
     remainders_basis: {text: mayamata, chapter: 33, verse: '33.63', page: 279, quote: null, verified: true, variants: [
-        {text: manasara, ref: IX 81-85, says: 'Friday, Thursday, Monday and Wednesday preferred', verified: false}]}
+        {text: manasara, ref: 9.81-85, says: {mr: 'शुक्रवार, गुरुवार, सोमवार आणि बुधवार पसंत', hi: 'शुक्रवार, गुरुवार, सोमवार
+              और बुधवार पसंदीदा', en: 'Friday, Thursday, Monday and Wednesday preferred'}, verified: false}]}
     remainders:
       1: {name: {mr: रविवार, hi: रविवार, en: Sunday}, favourable: false}
       2: {name: {mr: सोमवार, hi: सोमवार, en: Monday}, favourable: true}
@@ -142,8 +146,8 @@ values:
     multiply: 9
     cycle: 30
     text_id: vastu.ayadi.tithi
-    basis: {text: manasara, chapter: 9, verse: '73', page: null, quote: null, verified: false, variants: [{text: mayamata,
-          ref: '9.23, p.27', says: 'perimeter mod 30, without the factor 9', verified: true}]}
+    basis: {text: manasara, chapter: 9, verse: '73', page: null, quote: null, verified: false, variants: [{text: mayamata, ref: '9.23', pages: '27', says: {mr: परिमितीला ९ ने न गुणता ३० ने भागतात, hi: परिमाप को ९ से गुणा
+          किए बिना ३० से भाग देते हैं, en: 'perimeter mod 30, without the factor 9'}, verified: true}]}
     remainders_basis: {text: manasara, chapter: 9, verse: 86-87, page: null, quote: null, verified: false, variants: []}
     remainders:
       1: {name: {mr: शुक्ल प्रतिपदा, hi: शुक्ल प्रतिपदा, en: Shukla Pratipada}, favourable: true}
@@ -182,12 +186,16 @@ values:
     multiply: 4
     cycle: 9
     text_id: vastu.ayadi.amsha
-    basis: {text: manasara, chapter: 9, verse: '74', page: null, quote: null, verified: false, variants: [{text: manasara,
-          ref: IX 73-74, says: given as an alternative to tithi, verified: false}, {text: samarangana_sutradhara, ref: '26.37-40,
-            p.145', says: 'another amsha: (area + vyaya + letters of the name) mod 3', verified: true}]}
+    basis: {text: manasara, chapter: 9, verse: '74', page: null, quote: null, verified: false, variants: [{text: manasara, ref: 9.73-74, says: {mr: तिथीला पर्याय म्हणून दिले आहे, hi: तिथि के विकल्प के रूप में दिया है,
+          en: given as an alternative to tithi}, verified: false}, {text: samarangana_sutradhara, ref: 26.37-40, pages: '145', says: {mr: 'वेगळा अंश: (क्षेत्रफळ + व्यय + नावातील अक्षरे)
+                भागिले ३', hi: 'दूसरी विधि का अंश: (क्षेत्रफल + व्यय + नाम के अक्षर) को ३ से भाग', en: 'another amsha: (area
+                + vyaya + letters of the name) mod 3'}, verified: true}]}
     remainders_basis: {text: mayamata, chapter: 33, verse: 33.58-62, page: 278, quote: null, verified: true, variants: [
-        {text: mayamata, ref: '33', says: 'stated there for heights (x4 mod 9), used here for the perimeter', verified: true},
-        {text: manasara, ref: IX 88, says: all preferred except the eighth, verified: false}]}
+        {text: mayamata, ref: '33', says: {mr: ग्रंथात हे उंचीसाठी सांगितले आहे; इथे परिमितीसाठी वापरले आहे, hi: ग्रंथ में
+              यह ऊँचाई के लिए कहा है; यहाँ परिमाप के लिए लिया है, en: 'stated there for heights (x4 mod 9), used here for
+              the perimeter'}, verified: true},
+        {text: manasara, ref: '9.88', says: {mr: आठवा सोडून सर्व अंश पसंत, hi: आठवें को छोड़कर सभी अंश पसंदीदा, en: all
+              preferred except the eighth}, verified: false}]}
     remainders:
       1: {name: {mr: तस्कर, hi: तस्कर, en: Taskara}, favourable: false, text_id: vastu.ayadi.amsha_1}
       2: {name: {mr: भुक्ती, hi: भुक्ति, en: Bhukti}, favourable: true, text_id: vastu.ayadi.amsha_2}
@@ -213,9 +221,10 @@ rules:
     needs_attention: [3, 5, 7]
     rule_ids: [ss26.ayadi.tara_good, ss26.ayadi.tara_middle, ss26.ayadi.tara_avoid]
     basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.40-43, page: 145, quote: null, verified: true, variants: [
-        {text: mayamata, ref: '9.19, p.26', says: the size must not go against the birth star, verified: true}, {text: samarangana_sutradhara,
-          ref: '26.44-48, p.145', says: same gana of owner and house is good (not used), verified: true}, {text: samarangana_sutradhara,
-          ref: '26.53-55, p.146', says: relations of the signs (not used), verified: true}]}
+        {text: mayamata, ref: '9.19', pages: '26', says: {mr: घराचे माप जन्मनक्षत्राच्या विरुद्ध जाऊ नये, hi: घर का माप
+              जन्म नक्षत्र के विरुद्ध न हो, en: the size must not go against the birth star}, verified: true}, {text: samarangana_sutradhara, ref: '26.44-48, p.145', says: same gana of owner and house is good (not used), internal: true,
+              verified: true}, {text: samarangana_sutradhara, ref: '26.53-55, p.146', says: relations of the signs (not used), internal: true,
+                verified: true}]}
     spouse: same method when a spouse profile is linked; no text read mentions the spouse (provisional)
 units:
   default: hasta
@@ -225,14 +234,16 @@ units:
     prajapatya: {name: {mr: प्राजापत्य, hi: प्राजापत्य, en: Prajapatya}, angula: 25}
     dhanurmushti: {name: {mr: धनुर्मुष्टी, hi: धनुर्मुष्टि, en: Dhanurmushti}, angula: 26}
     dhanurgraha: {name: {mr: धनुर्ग्रह, hi: धनुर्ग्रह, en: Dhanurgraha}, angula: 27}
-  basis: {text: mayamata, chapter: 5, verse: 5.4-10, page: 9, quote: null, verified: true, variants: [{text: mayamata, ref: 5.4-10,
-        says: 'dhanurmushti (26) is named for buildings; kishku for beds and vehicles or, in one view, for every building',
-        verified: true}, {text: samarangana_sutradhara, ref: '26.16, p.143', says: measure with the mason's or the owner's
-          hand, verified: true}]}
+  basis: {text: mayamata, chapter: 5, verse: 5.4-10, page: 9, quote: null, verified: true, variants: [{text: mayamata, ref: 5.4-10, says: {mr: 'इमारतीसाठी धनुर्मुष्टी (२६ अंगुळे); खाट व वाहनांसाठी किष्कू, किंवा एका
+        मताने सर्व इमारतींसाठी', hi: 'इमारत के लिए धनुर्मुष्टि (२६ अंगुल); पलंग और वाहन के लिए किष्कु, या एक मत से
+        हर इमारत के लिए', en: 'dhanurmushti (26) is named for buildings; kishku for beds and vehicles or, in one view,
+        for every building'}, verified: true}, {text: samarangana_sutradhara, ref: '26.16', pages: '143', says: {mr: गवंड्याच्या किंवा घरमालकाच्या हाताने मोजावे,
+              hi: राजमिस्त्री या घर के मालिक के हाथ से नापें, en: measure with the mason's or the owner's hand}, verified: true}]}
   length:
     angula_cm: 1.905
     hasta_cm: 45.72
     provisional: true
     basis: {text: modern_convention, chapter: null, verse: hasta taken as a cubit of 18 inches, page: null, quote: null,
-      verified: false, variants: [{text: samarangana_sutradhara, ref: '26.16, p.143', says: 'the owner''s own hand is the
-            measure, so no fixed length exists', verified: true}]}
+      verified: false, variants: [{text: samarangana_sutradhara, ref: '26.16', pages: '143', says: {mr: घरमालकाचा हात हेच माप; म्हणून ठरावीक लांबी
+            नाही, hi: घर के मालिक का हाथ ही माप है; इसलिए कोई तय लंबाई नहीं, en: 'the owner''s own hand is the measure,
+            so no fixed length exists'}, verified: true}]}

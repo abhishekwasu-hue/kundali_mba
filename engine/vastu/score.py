@@ -19,6 +19,7 @@ STEP_OF = {
     "vastu.fix.tree": "no_cost",
     "vastu.fix.water_side": "no_cost",
     "vastu.fix.door_centre": "low_cost",
+    "vastu.fix.door_over_door": "professional",
     "vastu.fix.door_repair": "low_cost",
     "vastu.fix.mud_drain": "low_cost",
     "vastu.fix.obstruction": "low_cost",

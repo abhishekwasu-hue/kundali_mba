@@ -74,6 +74,8 @@ def _values(data: dict, length: int, breadth: int, nakshatra) -> dict:
     checks = [gain, *(values[n]["favourable"] for n in ("yoni", "vara", "tithi", "amsha"))]
     return {
         "values": values,
+        # length means the longer side; the sums change when the two are swapped
+        "length_shorter": length < breadth,
         "aya_gt_vyaya": gain,
         "nakshatra_relation": relation,
         "all_favourable": all(checks) and (relation is None or relation["band"] != "needs_attention"),

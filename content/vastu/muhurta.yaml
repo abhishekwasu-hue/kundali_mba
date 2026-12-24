@@ -2,17 +2,21 @@
 version: 1
 kinds:
   bhoomi_puja:
-    nakshatras: [ashwini, rohini, mrigashira, punarvasu, uttara_phalguni, uttara_ashadha, uttara_bhadrapada, hasta, chitra,
+    nakshatras: [ashwini, rohini, mrigashira, punarvasu, pushya, uttara_phalguni, uttara_ashadha, uttara_bhadrapada, hasta, chitra,
       swati, anuradha, shravana, dhanishta, shatabhisha, revati]
     nakshatra_basis: {text: muhurta_tradition, chapter: null, verse: widely published list (docs/RESEARCH.md V7), page: null,
       quote: null, verified: false, variants: []}
+    first_stone_nakshatras: [pushya, ashwini, rohini, uttara_phalguni, uttara_ashadha, uttara_bhadrapada, revati, shravana, hasta]
+    first_stone_basis: {text: samarangana_sutradhara, chapter: 35, verse: 35.1-3, page: 200, quote: null, verified: true,
+      variants: []}
     months: [vaishakha, shravana, margashirsha, pausha, phalguna]
     paksha: shukla
     tithis: [2, 5, 7, 11, 13]
     month_tithi_basis: {text: samarangana_sutradhara, chapter: 26, verse: 26.1-7, page: 142, quote: null, verified: true,
-      variants: [{text: samarangana_sutradhara, ref: 26.1-7, says: also the 9th tithi; left out as rikta, verified: true},
-        {text: muhurta_tradition, ref: Vriddha Narada in IGNOU Unit 2, says: the same five months, verified: false}, {text: muhurta_tradition,
-          ref: 'Narada in Brihad Vastu Mala, same unit', says: 'adds Magha and Kartika, omits Pausha', verified: false}]}
+      variants: [{text: samarangana_sutradhara, ref: 26.1-7, says: {mr: नवमीही सांगितली आहे; रिक्ता तिथी म्हणून इथे घेतलेली नाही,
+            hi: नवमी भी कही गई है; रिक्ता तिथि होने से यहाँ नहीं ली, en: also the 9th tithi; left out as rikta}, verified: true},
+        {text: muhurta_tradition, says: {mr: हेच पाच महिने, hi: यही पाँच महीने, en: the same five months}, verified: false}, {text: muhurta_tradition, says: {mr: 'माघ आणि कार्तिक जोडतात, पौष वगळतात', hi: 'माघ और कार्तिक जोड़ते हैं, पौष छोड़ते
+              हैं', en: 'adds Magha and Kartika, omits Pausha'}, verified: false}]}
     avoid_sun_signs: [gemini, virgo, sagittarius, pisces]
     sun_basis: {text: muhurta_tradition, chapter: null, verse: verse quoted in IGNOU Unit 2 (egyankosh 95448), page: null,
       quote: null, verified: false, variants: []}
@@ -24,7 +28,7 @@ kinds:
     same_as: bhoomi_puja
     basis: {text: samarangana_sutradhara, chapter: 26, verse: '26.7', page: 142, quote: null, verified: true, variants: [
         {text: open_point, ref: docs/OPEN_QUESTIONS.md V8, says: 'months and tithis apply to door and pillars (verified);
-            no source found for a separate star list, so the bhoomi_puja list is used', verified: false}]}
+              no source found for a separate star list, so the bhoomi_puja list is used', internal: true, verified: false}]}
   griha_pravesh:
     same_as: engine/muhurta.py
     basis: {text: mayamata, chapter: 28, verse: 28.1-3, page: 226, quote: null, verified: true, variants: []}
@@ -32,5 +36,5 @@ kinds:
     same_as: griha_pravesh
     extra_months: [shravana, kartika]
     basis: {text: muhurta_tradition, chapter: null, verse: 'verse on rebuilding, quoted in IGNOU Unit 2: Shravana, Kartika,
-        Magha allowed', page: null, quote: null, verified: false, variants: [{text: open_point, ref: docs/OPEN_QUESTIONS.md
-            V8, says: 'the verse speaks of building work, not of entry', verified: false}]}
+        Magha allowed', page: null, quote: null, verified: false, variants: [{text: open_point, ref: docs/OPEN_QUESTIONS.md V8, says: 'the verse speaks of building work, not of entry', internal: true,
+              verified: false}]}
