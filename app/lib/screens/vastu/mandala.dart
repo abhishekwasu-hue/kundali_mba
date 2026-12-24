@@ -190,7 +190,10 @@ class _Overlay extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (data['entrance_pada'] != null) Text(l.vastuEntrancePada(pada(data['entrance_pada']))),
+              if (data['entrance_unclear'] == true)
+                BandTag('needs_attention', text: '${data['entrance_text'] ?? l.vastuEntranceUnclear}')
+              else if (data['entrance_pada'] != null)
+                Text(l.vastuEntrancePada(pada(data['entrance_pada']))),
               if (rooms.isEmpty) Text(l.vastuNoRooms),
               for (final (i, r) in rooms.indexed)
                 Text(
@@ -272,6 +275,12 @@ class _MandalaOverlayPainter extends CustomPainter {
       }
     }
     if (outline.length >= 3) canvas.drawPath(_path(outline), stroke(t.text, 2.5));
+    // the square of the main door
+    if (data['entrance_cell'] case [final int row, final int col]) {
+      for (final s in squares.where((s) => s.row == row && s.col == col && s.polygon.length >= 3)) {
+        canvas.drawPath(_path(s.polygon), stroke(t.primaryInk, 4));
+      }
+    }
     if (layers.contains('rooms')) {
       // each room's number on the middle of its squares, so that it is not told by the tint alone
       for (final (number, cells) in badges) {

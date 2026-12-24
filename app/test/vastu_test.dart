@@ -23,6 +23,7 @@ class Fake {
   Fake({this.features = const ['vastu', 'vastu_report', 'vastu_experts']});
 
   List<String> features;
+  Map<String, dynamic> extraChecks = {}, extraAyadi = {}, extraMandala = {};
   final calls = <String>[];
   final bodies = <String, Object?>{};
   bool needConsent = false, conflict = false, hasPlan = true, offline = false;
@@ -234,9 +235,9 @@ class Fake {
           'accuracy': 5,
         });
       case 'GET /vastu/properties/v1/mandala':
-        return _json(mandala);
+        return _json({...mandala, ...extraMandala});
       case 'GET /vastu/properties/v1/checks':
-        return _json(checks);
+        return _json({...checks, ...extraChecks});
       case 'POST /vastu/ayadi':
         return _json({
           'values': {
@@ -250,6 +251,7 @@ class Fake {
           'aya_gt_vyaya': true,
           'nakshatra_relation': {'name': 'sampat', 'favourable': true},
           'all_favourable': false,
+          ...extraAyadi,
         });
       case 'POST /vastu/ayadi/find':
         return _json({
@@ -777,6 +779,7 @@ void main() {
       {
         'text': 'mayamata',
         'ref': '1',
+        'pages': 26,
         'says': {'mr': 'दुसरे', 'en': 'second view'},
       },
       {'text': 'manasara', 'ref': '2', 'says': 'raw english only'},
@@ -813,15 +816,41 @@ void main() {
       await settle(tester);
       await tester.tap(find.byType(ExpansionTile));
       await settle(tester);
-      expect(find.textContaining('raw english'), lang == 'en' ? findsOneWidget : findsNothing, reason: lang);
+      expect(find.textContaining('raw english'), findsNothing, reason: lang);
+      expect(find.textContaining(lang == 'mr' ? 'पृ. २६: दुसरे' : 'p. 26: second view'), findsOneWidget);
       expect(find.textContaining('internal note'), findsNothing, reason: lang);
       expect(find.textContaining('English quote'), lang == 'en' ? findsOneWidget : findsNothing, reason: lang);
-      expect(
-        find.textContaining(lang == 'mr' ? 'तिसरे (पारंपरिक संकेत)' : 'third view (Traditional guideline)'),
-        findsOneWidget,
-      );
+      // no book or verse is named for an unverified reading
+      expect(find.text(lang == 'mr' ? 'पारंपरिक संकेत: तिसरे' : 'Traditional guideline: third view'), findsOneWidget);
       await tester.pumpWidget(const SizedBox());
     }
+  });
+
+  testWidgets('rooms without a rule, a short length and an unclear door are all said', (tester) async {
+    final server = Fake();
+    server.extraChecks = {
+      'no_rule_rooms': ['balcony'],
+      'silent_rooms': [
+        {'type': 'toilet', 'index': 1},
+      ],
+      'silent_trees': [
+        {'species': 'peepal', 'index': 0},
+      ],
+    };
+    server.extraAyadi = {'length_shorter': true};
+    server.extraMandala = {'entrance_pada': null, 'entrance_cell': null, 'entrance_unclear': true};
+    await start(tester, server, '/vastu/property/v1', size: const Size(390, 2400));
+    await openTab(tester, 'mandala');
+    expect(find.textContaining('no place can be given'), findsOneWidget);
+    await openTab(tester, 'checks');
+    expect(find.text('No rule is about these rooms: Balcony'), findsOneWidget);
+    expect(find.text('Toilet (2): nothing is said about this place.'), findsOneWidget);
+    expect(find.text('Peepal (1): nothing is said about this place.'), findsOneWidget);
+    await openTab(tester, 'ayadi');
+    await tester.enterText(find.byKey(const ValueKey('ayLength')), '10');
+    await tester.enterText(find.byKey(const ValueKey('ayBreadth')), '16');
+    await tap(tester, find.byKey(const ValueKey('ayCalculate')));
+    expect(find.textContaining('Length means the longer side'), findsOneWidget);
   });
 
   testWidgets('articles of the module carry its disclaimer', (tester) async {

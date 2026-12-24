@@ -154,6 +154,8 @@ class _AyadiState extends ConsumerState<AyadiTab> with Busy, AutomaticKeepAliveC
                         ],
                       ),
                     ),
+                if (result['length_shorter'] == true)
+                  BandTag('needs_attention', text: '${result['length_text'] ?? l.vastuLengthShorter}'),
                 Text(l.vastuAyadiNote, style: context.text.bodySmall),
                 const Divider(),
                 BandTag(

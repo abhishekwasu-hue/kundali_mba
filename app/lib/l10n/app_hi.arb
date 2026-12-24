@@ -1914,7 +1914,7 @@
   }
  },
  "vastuAyadiIntro": "लंबाई और चौड़ाई से पारंपरिक सात आयादि मान देखें।",
- "vastuLength": "लंबाई",
+ "vastuLength": "लंबाई (बड़ी भुजा)",
  "vastuBreadth": "चौड़ाई",
  "vastuStar": "मालिक का जन्म नक्षत्र",
  "vastuStarFromKundli": "कुंडली से लें",
@@ -1994,5 +1994,33 @@
  "vastuZone_SSW": "दक्षिण-नैऋत्य",
  "vastuZone_WSW": "पश्चिम-नैऋत्य",
  "vastuZone_WNW": "पश्चिम-वायव्य",
- "vastuZone_NNW": "उत्तर-वायव्य"
+ "vastuZone_NNW": "उत्तर-वायव्य",
+ "vastuShortPage": "पृ. {n}",
+ "@vastuShortPage": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuNoRuleTitle": "जिनके बारे में कुछ नहीं कहा गया",
+ "vastuNoRuleRooms": "इन कमरों के बारे में कोई नियम नहीं: {rooms}",
+ "@vastuNoRuleRooms": {
+  "placeholders": {
+   "rooms": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuSilentHere": "{name}: इस स्थान के बारे में कुछ नहीं कहा गया।",
+ "@vastuSilentHere": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuLengthShorter": "लंबाई यानी बड़ी भुजा। यहाँ लंबाई चौड़ाई से कम दी गई है; जाँच लें कि दोनों माप आपस में बदल तो नहीं गए।",
+ "vastuEntranceUnclear": "दरवाज़े की दीवार दो दिशाओं के बीचोंबीच पड़ती है, इसलिए दरवाज़े का पद अभी तय नहीं हो सकता। दिशा दोबारा नापें।",
+ "vastuFact_entrance_unclear": "दरवाज़े की अस्पष्ट दिशा"
 }

@@ -1914,7 +1914,7 @@
   }
  },
  "vastuAyadiIntro": "लांबी आणि रुंदीवरून पारंपरिक सात आयादी मूल्ये पाहा.",
- "vastuLength": "लांबी",
+ "vastuLength": "लांबी (मोठी बाजू)",
  "vastuBreadth": "रुंदी",
  "vastuStar": "मालकाचे जन्मनक्षत्र",
  "vastuStarFromKundli": "कुंडलीतून घ्या",
@@ -1994,5 +1994,33 @@
  "vastuZone_SSW": "दक्षिण-नैऋत्य",
  "vastuZone_WSW": "पश्चिम-नैऋत्य",
  "vastuZone_WNW": "पश्चिम-वायव्य",
- "vastuZone_NNW": "उत्तर-वायव्य"
+ "vastuZone_NNW": "उत्तर-वायव्य",
+ "vastuShortPage": "पृ. {n}",
+ "@vastuShortPage": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuNoRuleTitle": "ज्यांबद्दल काही सांगितलेले नाही",
+ "vastuNoRuleRooms": "या खोल्यांबद्दल नियम नाही: {rooms}",
+ "@vastuNoRuleRooms": {
+  "placeholders": {
+   "rooms": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuSilentHere": "{name}: या जागेबद्दल काही सांगितलेले नाही.",
+ "@vastuSilentHere": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuLengthShorter": "लांबी म्हणजे मोठी बाजू. इथे लांबी रुंदीपेक्षा कमी दिली आहे; दोन्ही मापे उलटसुलट झाली नाहीत ना, ते तपासा.",
+ "vastuEntranceUnclear": "दाराची भिंत दोन दिशांच्या मधोमध येते, म्हणून दाराचे पद आत्ता ठरवता येत नाही. दिशा पुन्हा मोजा.",
+ "vastuFact_entrance_unclear": "दाराची अस्पष्ट दिशा"
 }

@@ -4272,7 +4272,7 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuAyadiIntro => 'लंबाई और चौड़ाई से पारंपरिक सात आयादि मान देखें।';
 
   @override
-  String get vastuLength => 'लंबाई';
+  String get vastuLength => 'लंबाई (बड़ी भुजा)';
 
   @override
   String get vastuBreadth => 'चौड़ाई';
@@ -4438,4 +4438,33 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get vastuZone_NNW => 'उत्तर-वायव्य';
+
+  @override
+  String vastuShortPage(String n) {
+    return 'पृ. $n';
+  }
+
+  @override
+  String get vastuNoRuleTitle => 'जिनके बारे में कुछ नहीं कहा गया';
+
+  @override
+  String vastuNoRuleRooms(String rooms) {
+    return 'इन कमरों के बारे में कोई नियम नहीं: $rooms';
+  }
+
+  @override
+  String vastuSilentHere(String name) {
+    return '$name: इस स्थान के बारे में कुछ नहीं कहा गया।';
+  }
+
+  @override
+  String get vastuLengthShorter =>
+      'लंबाई यानी बड़ी भुजा। यहाँ लंबाई चौड़ाई से कम दी गई है; जाँच लें कि दोनों माप आपस में बदल तो नहीं गए।';
+
+  @override
+  String get vastuEntranceUnclear =>
+      'दरवाज़े की दीवार दो दिशाओं के बीचोंबीच पड़ती है, इसलिए दरवाज़े का पद अभी तय नहीं हो सकता। दिशा दोबारा नापें।';
+
+  @override
+  String get vastuFact_entrance_unclear => 'दरवाज़े की अस्पष्ट दिशा';
 }

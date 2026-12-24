@@ -8277,7 +8277,7 @@ abstract class AppLocalizations {
   /// No description provided for @vastuLength.
   ///
   /// In en, this message translates to:
-  /// **'Length'**
+  /// **'Length (longer side)'**
   String get vastuLength;
 
   /// No description provided for @vastuBreadth.
@@ -8597,6 +8597,48 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'North-north-west'**
   String get vastuZone_NNW;
+
+  /// No description provided for @vastuShortPage.
+  ///
+  /// In en, this message translates to:
+  /// **'p. {n}'**
+  String vastuShortPage(String n);
+
+  /// No description provided for @vastuNoRuleTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where nothing is said'**
+  String get vastuNoRuleTitle;
+
+  /// No description provided for @vastuNoRuleRooms.
+  ///
+  /// In en, this message translates to:
+  /// **'No rule is about these rooms: {rooms}'**
+  String vastuNoRuleRooms(String rooms);
+
+  /// No description provided for @vastuSilentHere.
+  ///
+  /// In en, this message translates to:
+  /// **'{name}: nothing is said about this place.'**
+  String vastuSilentHere(String name);
+
+  /// No description provided for @vastuLengthShorter.
+  ///
+  /// In en, this message translates to:
+  /// **'Length means the longer side. Here the length is smaller than the breadth; please check that the two are not swapped.'**
+  String get vastuLengthShorter;
+
+  /// No description provided for @vastuEntranceUnclear.
+  ///
+  /// In en, this message translates to:
+  /// **'The door wall faces almost exactly between two directions, so no place can be given for the door yet. Please measure the direction again.'**
+  String get vastuEntranceUnclear;
+
+  /// No description provided for @vastuFact_entrance_unclear.
+  ///
+  /// In en, this message translates to:
+  /// **'unclear door direction'**
+  String get vastuFact_entrance_unclear;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

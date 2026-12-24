@@ -1346,5 +1346,9 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'vastuZone_WSW' => l.vastuZone_WSW,
       'vastuZone_WNW' => l.vastuZone_WNW,
       'vastuZone_NNW' => l.vastuZone_NNW,
+      'vastuNoRuleTitle' => l.vastuNoRuleTitle,
+      'vastuLengthShorter' => l.vastuLengthShorter,
+      'vastuEntranceUnclear' => l.vastuEntranceUnclear,
+      'vastuFact_entrance_unclear' => l.vastuFact_entrance_unclear,
       _ => l.somethingWrong,
     };

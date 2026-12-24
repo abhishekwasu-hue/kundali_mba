@@ -4275,7 +4275,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuAyadiIntro => 'See the seven traditional Ayadi values for a length and breadth.';
 
   @override
-  String get vastuLength => 'Length';
+  String get vastuLength => 'Length (longer side)';
 
   @override
   String get vastuBreadth => 'Breadth';
@@ -4442,4 +4442,33 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vastuZone_NNW => 'North-north-west';
+
+  @override
+  String vastuShortPage(String n) {
+    return 'p. $n';
+  }
+
+  @override
+  String get vastuNoRuleTitle => 'Where nothing is said';
+
+  @override
+  String vastuNoRuleRooms(String rooms) {
+    return 'No rule is about these rooms: $rooms';
+  }
+
+  @override
+  String vastuSilentHere(String name) {
+    return '$name: nothing is said about this place.';
+  }
+
+  @override
+  String get vastuLengthShorter =>
+      'Length means the longer side. Here the length is smaller than the breadth; please check that the two are not swapped.';
+
+  @override
+  String get vastuEntranceUnclear =>
+      'The door wall faces almost exactly between two directions, so no place can be given for the door yet. Please measure the direction again.';
+
+  @override
+  String get vastuFact_entrance_unclear => 'unclear door direction';
 }

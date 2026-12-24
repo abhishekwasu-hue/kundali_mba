@@ -1722,7 +1722,7 @@
  "vastuPageNo": "page {n}",
  "vastuVariant": "Another reading: {text}",
  "vastuAyadiIntro": "See the seven traditional Ayadi values for a length and breadth.",
- "vastuLength": "Length",
+ "vastuLength": "Length (longer side)",
  "vastuBreadth": "Breadth",
  "vastuStar": "Owner's birth star",
  "vastuStarFromKundli": "From the kundli",
@@ -1775,5 +1775,12 @@
  "vastuZone_SSW": "South-south-west",
  "vastuZone_WSW": "West-south-west",
  "vastuZone_WNW": "West-north-west",
- "vastuZone_NNW": "North-north-west"
+ "vastuZone_NNW": "North-north-west",
+ "vastuShortPage": "p. {n}",
+ "vastuNoRuleTitle": "Where nothing is said",
+ "vastuNoRuleRooms": "No rule is about these rooms: {rooms}",
+ "vastuSilentHere": "{name}: nothing is said about this place.",
+ "vastuLengthShorter": "Length means the longer side. Here the length is smaller than the breadth; please check that the two are not swapped.",
+ "vastuEntranceUnclear": "The door wall faces almost exactly between two directions, so no place can be given for the door yet. Please measure the direction again.",
+ "vastuFact_entrance_unclear": "unclear door direction"
 }

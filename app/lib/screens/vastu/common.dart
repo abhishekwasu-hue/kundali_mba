@@ -128,13 +128,18 @@ class Citation extends ConsumerWidget {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     final verified = basis['verified'] == true && sourceType != 'modern';
-    // English words of a source are not shown to Marathi or Hindi readers
-    bool readable(Object? v) => v is String && v.isNotEmpty && (lang == 'en' || RegExp('[\u0900-\u097F]').hasMatch(v));
     final variants = [
       for (final v in jsonList(basis['variants']))
         if (v['internal'] != true)
-          if (v['says'] is Map ? asJson(v['says'])[lang] : (lang == 'en' ? v['says'] : null) case final String says)
-            if (says.isNotEmpty) (v, says),
+          if (asJson(v['says'])[lang] case final String says)
+            if (says.isNotEmpty)
+              // an unverified reading is a traditional guideline: no book, verse or page is named for it
+              v['verified'] == false
+                  ? '${l.vastuTraditional}: $says'
+                  : l.vastuVariant(
+                      '${vk(context, 'vastuText', v['text'])} ${digits(v['ref'] ?? '', lang)}'
+                      '${v['pages'] == null ? '' : ', ${l.vastuShortPage(digits(v['pages'], lang))}'}: $says',
+                    ),
     ];
     final where = [
       vk(context, 'vastuText', basis['text']),
@@ -149,15 +154,9 @@ class Citation extends ConsumerWidget {
       title: Text(about == null ? l.vastuSource : '${l.vastuSource}: $about', style: context.text.labelMedium),
       children: [
         Text(verified ? where : l.vastuTraditional, style: context.text.bodySmall),
-        if (verified && readable(basis['quote'])) Text('“${basis['quote']}”', style: context.text.bodySmall),
-        for (final (v, says) in variants)
-          Text(
-            l.vastuVariant(
-              '${vk(context, 'vastuText', v['text'])} ${digits(v['ref'] ?? '', lang)}: $says'
-              '${v['verified'] == false ? ' (${l.vastuTraditional})' : ''}',
-            ),
-            style: context.text.bodySmall,
-          ),
+        if (verified && lang == 'en' && basis['quote'] is String)
+          Text('“${basis['quote']}”', style: context.text.bodySmall),
+        for (final line in variants) Text(line, style: context.text.bodySmall),
       ],
     );
   }

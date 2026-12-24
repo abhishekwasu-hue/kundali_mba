@@ -4270,7 +4270,7 @@ class AppLocalizationsMr extends AppLocalizations {
   String get vastuAyadiIntro => 'लांबी आणि रुंदीवरून पारंपरिक सात आयादी मूल्ये पाहा.';
 
   @override
-  String get vastuLength => 'लांबी';
+  String get vastuLength => 'लांबी (मोठी बाजू)';
 
   @override
   String get vastuBreadth => 'रुंदी';
@@ -4436,4 +4436,33 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get vastuZone_NNW => 'उत्तर-वायव्य';
+
+  @override
+  String vastuShortPage(String n) {
+    return 'पृ. $n';
+  }
+
+  @override
+  String get vastuNoRuleTitle => 'ज्यांबद्दल काही सांगितलेले नाही';
+
+  @override
+  String vastuNoRuleRooms(String rooms) {
+    return 'या खोल्यांबद्दल नियम नाही: $rooms';
+  }
+
+  @override
+  String vastuSilentHere(String name) {
+    return '$name: या जागेबद्दल काही सांगितलेले नाही.';
+  }
+
+  @override
+  String get vastuLengthShorter =>
+      'लांबी म्हणजे मोठी बाजू. इथे लांबी रुंदीपेक्षा कमी दिली आहे; दोन्ही मापे उलटसुलट झाली नाहीत ना, ते तपासा.';
+
+  @override
+  String get vastuEntranceUnclear =>
+      'दाराची भिंत दोन दिशांच्या मधोमध येते, म्हणून दाराचे पद आत्ता ठरवता येत नाही. दिशा पुन्हा मोजा.';
+
+  @override
+  String get vastuFact_entrance_unclear => 'दाराची अस्पष्ट दिशा';
 }
