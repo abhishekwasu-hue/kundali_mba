@@ -62,6 +62,8 @@ class Api {
     Object? body,
     Map<String, String>? query,
     String? key,
+    Uint8List? bytes,
+    String? contentType,
     bool auth = false,
     bool retried = false,
   }) async {
@@ -70,6 +72,10 @@ class Api {
     if (body != null) {
       request.headers['content-type'] = 'application/json';
       request.body = jsonEncode(body);
+    }
+    if (bytes != null) {
+      request.headers['content-type'] = contentType ?? 'application/octet-stream';
+      request.bodyBytes = bytes;
     }
     if (key != null) request.headers['idempotency-key'] = key;
     final sent = token;
@@ -83,7 +89,17 @@ class Api {
     if (response.statusCode == 401 && auth && !retried) {
       // the token is revoked or expired: carry on as a new guest (another request may have made one already)
       if (token == sent) await _forget(const ['token', 'signedIn']);
-      return _raw(method, path, body: body, query: query, key: key, auth: auth, retried: true);
+      return _raw(
+        method,
+        path,
+        body: body,
+        query: query,
+        key: key,
+        bytes: bytes,
+        contentType: contentType,
+        auth: auth,
+        retried: true,
+      );
     }
     // the request timed out on the way: the same as a lost connection, so it may be sent again as it was
     if (response.statusCode == 408) throw ApiException('offline', 408);
@@ -117,6 +133,10 @@ class Api {
   /// A file that needs the sign-in, so a plain link cannot fetch it.
   Future<Uint8List> download(String path, {Map<String, String>? query, bool auth = true}) async =>
       (await _raw('GET', path, query: query, auth: auth)).bodyBytes;
+
+  /// A file sent as the request body, typed by its content type.
+  Future<void> upload(String path, Uint8List bytes, String contentType) =>
+      _raw('POST', path, bytes: bytes, contentType: contentType, auth: true);
 
   Future<void> remove(String path) => _send('DELETE', path, auth: true);
 

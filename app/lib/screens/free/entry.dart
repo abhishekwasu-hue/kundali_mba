@@ -83,6 +83,7 @@ class FreeTools extends ConsumerWidget {
       if (on('horoscope')) (Icons.wb_twilight, l.horoscope, '/horoscope'),
       if (on('matching')) (Icons.favorite_border, l.matching, '/matching'),
       if (on('muhurta')) (Icons.event_available_outlined, l.muhurta, '/muhurta'),
+      if (on('vastu')) (Icons.home_work_outlined, l.vastu, '/vastu'),
       if (on('calendar')) (Icons.celebration_outlined, l.festivals, '/festivals'),
       if (perProfile && on('accounts')) (Icons.people_outline, l.profiles, '/profiles'),
       if (on('learn')) (Icons.menu_book_outlined, l.learn, '/learn'),

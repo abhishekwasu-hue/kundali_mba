@@ -1,0 +1,163 @@
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
+import 'package:material_ui/material_ui.dart';
+
+import '../../names.dart';
+import '../../state.dart';
+import '../../widgets/common.dart';
+import '../free/entry.dart';
+import '../pages.dart';
+import 'ayadi.dart';
+import 'checks.dart';
+import 'client.dart';
+import 'common.dart';
+import 'compass.dart';
+import 'mandala.dart';
+import 'muhurta.dart';
+import 'plan.dart';
+import 'plan_tab.dart';
+import 'report.dart';
+
+class PropertyScreen extends ConsumerWidget {
+  const PropertyScreen({super.key, required this.id});
+
+  final String id;
+
+  @override
+  Widget build(BuildContext context, WidgetRef ref) => VastuPage(
+    title: context.l.vastu,
+    builder: (context) => Loader<Json>(
+      id: id,
+      load: () async {
+        final reply = await ref.read(vastuApiProvider).property(id);
+        return asJson(reply['property'] ?? reply);
+      },
+      builder: (context, property) => _Tabs(id: id, property: property),
+    ),
+  );
+}
+
+class _Tabs extends ConsumerStatefulWidget {
+  const _Tabs({required this.id, required this.property});
+
+  final String id;
+  final Json property;
+
+  @override
+  ConsumerState<_Tabs> createState() => _TabsState();
+}
+
+class _TabsState extends ConsumerState<_Tabs> {
+  final _plans = <int, PlanController>{};
+  int _floor = 0;
+
+  PlanController get _plan => _plans.putIfAbsent(_floor, () {
+    final plan = PlanController(ref.read(vastuApiProvider), widget.id, _floor);
+    plan.load();
+    return plan;
+  });
+
+  @override
+  void dispose() {
+    for (final p in _plans.values) {
+      p.dispose();
+    }
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final l = context.l;
+    final lang = ref.watch(settingsProvider).lang;
+    final report = ref.watch(flagProvider('vastu_report')), experts = ref.watch(flagProvider('vastu_experts'));
+    final plan = _plan;
+    final owner = widget.property['owner_profile_id'] as String?;
+    final tabs = <(String, IconData, String, Widget)>[
+      ('plan', Icons.architecture, l.vastuTabPlan, PlanTab(key: ValueKey('plan$_floor'), plan: plan)),
+      ('compass', Icons.explore_outlined, l.vastuTabCompass, CompassTab(plan: plan)),
+      ('mandala', Icons.grid_on, l.vastuTabMandala, MandalaTab(key: ValueKey('mandala$_floor'), plan: plan)),
+      ('checks', Icons.checklist, l.vastuTabChecks, ChecksTab(plan: plan)),
+      ('ayadi', Icons.straighten, l.vastuTabAyadi, AyadiTab(ownerProfileId: owner)),
+      ('muhurta', Icons.event_available_outlined, l.muhurta, MuhurtaTab(propertyId: widget.id)),
+      if (report || experts) ('report', Icons.description_outlined, l.vastuReport, ReportTab(propertyId: widget.id)),
+    ];
+    return DefaultTabController(
+      key: ValueKey(tabs.length),
+      length: tabs.length,
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.stretch,
+        children: [
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Row(
+              children: [
+                Expanded(
+                  child: Text(
+                    '${widget.property['name']}',
+                    style: context.text.titleMedium,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+                Flexible(
+                  child: PopupMenuButton<int>(
+                    key: const ValueKey('floor'),
+                    tooltip: l.vastuFloor,
+                    onSelected: (f) => setState(() {
+                      plan.flush();
+                      _floor = f;
+                    }),
+                    itemBuilder: (_) => [
+                      for (var f = 0; f < 6; f++)
+                        CheckedPopupMenuItem(value: f, checked: f == _floor, child: Text(_floorName(context, f, lang))),
+                    ],
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(minHeight: 48, minWidth: 48),
+                      child: Row(
+                        mainAxisSize: MainAxisSize.min,
+                        children: [
+                          const Icon(Icons.layers_outlined, size: 20),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                              _floorName(context, _floor, lang),
+                              maxLines: 2,
+                              overflow: TextOverflow.ellipsis,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l.vastuEditProperty,
+                  onPressed: () => context.push('/vastu/property/${widget.id}/edit'),
+                  icon: const Icon(Icons.edit_outlined),
+                ),
+              ],
+            ),
+          ),
+          TabBar(
+            isScrollable: true,
+            tabAlignment: TabAlignment.start,
+            tabs: [
+              for (final t in tabs)
+                Tab(
+                  key: ValueKey('tab_${t.$1}'),
+                  child: Row(children: [Icon(t.$2, size: 18), const SizedBox(width: 6), Text(t.$3)]),
+                ),
+            ],
+          ),
+          // swiping is off: a finger moving on the plan draws, it does not change the tab
+          Expanded(
+            child: TabBarView(physics: const NeverScrollableScrollPhysics(), children: [for (final t in tabs) t.$4]),
+          ),
+        ],
+      ),
+    );
+  }
+
+  String _floorName(BuildContext context, int f, String lang) =>
+      f == 0 ? context.l.vastuGroundFloor : context.l.vastuFloorN(digits(f, lang));
+}

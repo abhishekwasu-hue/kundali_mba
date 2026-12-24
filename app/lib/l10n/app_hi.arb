@@ -1365,5 +1365,474 @@
  "serverSave": "जाँचें और सहेजें",
  "serverNotSet": "सर्वर का पता नहीं दिया गया है।",
  "serverUnreachable": "सर्वर से संपर्क नहीं हो पा रहा है। इंटरनेट और पता जाँचें।",
- "serverBadAddress": "यह https पता नहीं है।"
+ "serverBadAddress": "यह https पता नहीं है।",
+ "vastu": "वास्तु",
+ "vastuIntro": "घर, फ़्लैट या दुकान का नक्शा बनाएँ और देखें कि परंपरा के अनुसार क्या मेल खाता है।",
+ "vastuDisclaimer": "पारंपरिक मार्गदर्शन; इंजीनियरिंग, चिकित्सा, कानूनी या वित्तीय सलाह नहीं।",
+ "vastuAddProperty": "नई संपत्ति जोड़ें",
+ "vastuEditProperty": "संपत्ति की जानकारी बदलें",
+ "vastuDeleteProperty": "यह संपत्ति हटाएँ",
+ "vastuNoProperties": "अभी कोई संपत्ति नहीं है। पहली जोड़कर शुरू करें।",
+ "vastuSiteGuide": "ज़मीन का चुनाव और मिट्टी की जाँच",
+ "vastuType": "प्रकार",
+ "vastuType_house": "घर",
+ "vastuType_flat": "फ़्लैट",
+ "vastuType_plot": "प्लॉट",
+ "vastuType_shop": "दुकान",
+ "vastuType_office": "कार्यालय",
+ "vastuType_factory": "कारखाना या गोदाम",
+ "vastuName": "नाम (जैसे हमारा घर)",
+ "vastuPlace": "शहर या स्थान",
+ "vastuOwner": "मालिक की प्रोफ़ाइल",
+ "vastuSpouse": "जीवनसाथी की प्रोफ़ाइल (वैकल्पिक)",
+ "vastuNobody": "चुनी नहीं गई",
+ "vastuYear": "निर्माण या नियोजित वर्ष",
+ "vastuFloorOfHome": "मंज़िल संख्या (वैकल्पिक)",
+ "vastuFacing": "मुख्य द्वार की दिशा",
+ "vastuNotKnown": "पता नहीं",
+ "vastuHistory": "बदलावों का इतिहास",
+ "vastuField_type": "प्रकार",
+ "vastuField_name": "नाम",
+ "vastuField_place": "स्थान",
+ "vastuField_lat": "अक्षांश",
+ "vastuField_lon": "देशांतर",
+ "vastuField_owner_profile_id": "मालिक की प्रोफ़ाइल",
+ "vastuField_spouse_profile_id": "जीवनसाथी की प्रोफ़ाइल",
+ "vastuField_year": "वर्ष",
+ "vastuField_floor": "मंज़िल",
+ "vastuField_facing": "द्वार की दिशा",
+ "vastuZone_N": "उत्तर",
+ "vastuZone_NE": "ईशान",
+ "vastuZone_E": "पूर्व",
+ "vastuZone_SE": "आग्नेय",
+ "vastuZone_S": "दक्षिण",
+ "vastuZone_SW": "नैऋत्य",
+ "vastuZone_W": "पश्चिम",
+ "vastuZone_NW": "वायव्य",
+ "vastuZone_center": "मध्य भाग",
+ "vastuFloor": "मंज़िल चुनें",
+ "vastuGroundFloor": "भूतल",
+ "vastuFloorN": "मंज़िल {n}",
+ "@vastuFloorN": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuTabPlan": "नक्शा",
+ "vastuTabCompass": "दिशा",
+ "vastuTabMandala": "मंडल",
+ "vastuTabChecks": "जाँच",
+ "vastuTabAyadi": "आयादि",
+ "vastuToolSelect": "चुनें / खिसकाएँ",
+ "vastuToolOutline": "बाहरी रेखा",
+ "vastuToolRoom": "कमरा",
+ "vastuDoor": "मुख्य द्वार",
+ "vastuToolWater": "पानी",
+ "vastuToolTree": "पेड़",
+ "vastuToolNorth": "उत्तर दिशा",
+ "vastuNorthShort": "उ",
+ "vastuRectangle": "आयताकार रेखा",
+ "vastuFinishOutline": "रेखा पूरी करें",
+ "vastuWidth": "चौड़ाई (पूर्व-पश्चिम)",
+ "vastuDepth": "गहराई (ऊपर-नीचे)",
+ "vastuUndo": "पहले जैसा करें",
+ "vastuRedo": "फिर से करें",
+ "vastuZoomIn": "बड़ा करें",
+ "vastuZoomOut": "छोटा करें",
+ "vastuFit": "पूरा नक्शा दिखाएँ",
+ "vastuSnap": "ग्रिड पर बैठाएँ",
+ "vastuDetails": "स्थल का विवरण",
+ "vastuRoomList": "कमरों की सूची",
+ "vastuUpload": "नक्शे का चित्र जोड़ें",
+ "vastuRemoveImage": "चित्र हटाएँ",
+ "vastuImageSmaller": "चित्र छोटा करें",
+ "vastuImageLarger": "चित्र बड़ा करें",
+ "vastuPdfStored": "PDF सहेज ली गई; पृष्ठभूमि के लिए PNG या JPG जोड़ें।",
+ "vastuBadFile": "५ MB तक की PNG, JPG या PDF फ़ाइल चुनें।",
+ "vastuSaving": "सहेजा जा रहा है",
+ "vastuUnsaved": "सहेजना बाकी है",
+ "vastuSaveFailed": "सहेजा नहीं गया",
+ "vastuConflict": "नक्शा कहीं और बदला गया है",
+ "vastuReload": "नया रूप लाएँ",
+ "vastuHintSelect": "कमरे पर टैप करें; खींचकर खिसकाएँ। दो उँगलियों से ज़ूम करें।",
+ "vastuHintOutline": "कोनों पर क्रम से टैप करें, या आयत चुनें।",
+ "vastuHintRoom": "खींचकर कमरा बनाएँ या टैप करें।",
+ "vastuHintPoint": "सही जगह पर टैप करें।",
+ "vastuHintNorth": "उत्तर दिशा की ओर खींचें ({deg}°)।",
+ "@vastuHintNorth": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuNoRooms": "अभी कोई कमरा नहीं बनाया।",
+ "vastuPlanSummary": "नक्शा: {corners} कोने; कमरे: {rooms}; उत्तर {north}°",
+ "@vastuPlanSummary": {
+  "placeholders": {
+   "corners": {
+    "type": "String"
+   },
+   "rooms": {
+    "type": "String"
+   },
+   "north": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuRoom_entrance": "प्रवेश",
+ "vastuRoom_kitchen": "रसोई",
+ "vastuRoom_puja": "पूजा घर",
+ "vastuRoom_master_bedroom": "मुख्य शयनकक्ष",
+ "vastuRoom_bedroom": "शयनकक्ष",
+ "vastuRoom_toilet": "शौचालय",
+ "vastuRoom_bathroom": "स्नानघर",
+ "vastuRoom_living": "बैठक",
+ "vastuRoom_dining": "भोजन कक्ष",
+ "vastuRoom_store": "भंडार",
+ "vastuRoom_staircase": "सीढ़ी",
+ "vastuRoom_overhead_tank": "ऊपर की पानी की टंकी",
+ "vastuRoom_underground_tank": "भूमिगत टंकी या बोरवेल",
+ "vastuRoom_septic_tank": "सेप्टिक टैंक",
+ "vastuRoom_balcony": "बालकनी",
+ "vastuRoom_open_space": "खुली जगह",
+ "vastuRoom_parking": "पार्किंग",
+ "vastuRoom_study": "अध्ययन कक्ष या कार्यालय",
+ "vastuRoom_guest_room": "अतिथि कक्ष",
+ "vastuRoom_utensil_store": "बर्तन कक्ष",
+ "vastuRoom_treasury": "कोषागार / अन्न भंडार",
+ "vastuTree_peepal": "पीपल",
+ "vastuTree_banyan": "बरगद",
+ "vastuTree_udumbara": "गूलर",
+ "vastuTree_plaksha": "पाकड़",
+ "vastuTree_thorny": "काँटेदार पेड़",
+ "vastuTree_milky": "दूध वाला पेड़",
+ "vastuTree_fruit": "फलदार पेड़",
+ "vastuUnits": "माप की इकाई",
+ "vastuUnit_ft": "फ़ुट",
+ "vastuUnit_m": "मीटर",
+ "vastuUnit_hasta": "हस्त",
+ "vastuNorthDegrees": "नक्शे के ऊपरी भाग से उत्तर (अंश)",
+ "vastuSlope": "ज़मीन की ढलान",
+ "vastuLevel": "समतल",
+ "vastuSiteTests": "स्थल की जाँचें",
+ "vastuTest_pit_refill": "गड्ढा भरने की जाँच",
+ "vastuTest_pit_water": "पानी की जाँच",
+ "vastuTest_flower": "फूल की जाँच",
+ "vastuTest_soil_colour": "मिट्टी का रंग",
+ "vastuTest_soil_smell": "मिट्टी की गंध",
+ "vastuResult_surplus": "मिट्टी बच जाती है",
+ "vastuResult_equal": "गड्ढा ठीक भरता है",
+ "vastuResult_deficit": "मिट्टी कम पड़ती है",
+ "vastuResult_full": "पानी लगभग वैसा ही रहता है",
+ "vastuResult_partial": "पानी थोड़ा घटता है",
+ "vastuResult_dry": "गड्ढा सूख जाता है",
+ "vastuResult_fresh": "फूल ताज़े रहते हैं",
+ "vastuResult_faded": "फूल मुरझाते हैं",
+ "vastuResult_white": "सफ़ेद",
+ "vastuResult_red": "लाल",
+ "vastuResult_yellow": "पीला",
+ "vastuResult_black": "काला",
+ "vastuResult_mixed": "मिला-जुला",
+ "vastuResult_pleasant": "सुखद",
+ "vastuResult_unpleasant": "अप्रिय",
+ "vastuObstructions": "द्वार के सामने क्या है",
+ "vastuObstruction_tree": "पेड़",
+ "vastuObstruction_road": "सड़क",
+ "vastuObstruction_corner": "इमारत का कोना",
+ "vastuObstruction_well": "कुआँ",
+ "vastuObstruction_pillar": "खंभा",
+ "vastuObstruction_temple": "मंदिर",
+ "vastuObstruction_water_drain": "पानी की नाली",
+ "vastuObstruction_mud": "कीचड़",
+ "vastuObstruction_crossroad": "चौराहा",
+ "vastuDoorFaults": "द्वार के बारे में देखी बातें",
+ "vastuDoorFault_self_opening": "अपने आप खुलता है",
+ "vastuDoorFault_self_closing": "अपने आप बंद होता है",
+ "vastuDoorFault_too_large": "अनुपात से बड़ा",
+ "vastuDoorFault_too_low": "बहुत नीचा",
+ "vastuDoorFault_door_over_door": "द्वार के ऊपर द्वार",
+ "vastuDoorFault_narrow": "सँकरा",
+ "vastuDoorFault_not_closing": "ठीक से बंद नहीं होता",
+ "vastuDoorFault_crooked": "टेढ़ा",
+ "vastuDoorFault_bent_in": "अंदर झुका",
+ "vastuDoorFault_bent_out": "बाहर झुका",
+ "vastuDoorFault_centre": "दीवार के ठीक बीच में",
+ "vastuObstructionDistance": "द्वार के सामने की वस्तु की दूरी",
+ "vastuBuildingHeight": "इमारत की ऊँचाई",
+ "vastuCompassHow": "फ़ोन का ऊपरी सिरा नक्शे के ऊपरी भाग की ओर रखें और फ़ोन समतल पकड़ें। दो-तीन जगह नाप लें।",
+ "vastuFigure8": "सटीकता के लिए फ़ोन को हवा में आठ के आकार में कुछ बार घुमाएँ।",
+ "vastuWaiting": "दिशा-सूचक शुरू हो रहा है",
+ "vastuAccuracy": "अनुमानित सटीकता: ±{deg}°",
+ "@vastuAccuracy": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuMetalWarning": "पास में धातु या बिजली का उपकरण लगता है; थोड़ा हट जाएँ।",
+ "vastuMetalHint": "लोहे, फ़्रिज, मोटर और चुंबक से दूर खड़े हों।",
+ "vastuDegrees": "दिशा-सूचक के अंश (0 से 360)",
+ "vastuDegreesHelp": "नक्शे के ऊपरी भाग की दिशा दिशा-सूचक पर पढ़कर लिखें। या नक्शा टैब में उत्तर का तीर घुमाएँ।",
+ "vastuBadDegrees": "0 से 360 के बीच अंश लिखें।",
+ "vastuTakeReading": "नाप दर्ज करें",
+ "vastuReadingN": "नाप {n}: {deg}",
+ "@vastuReadingN": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   },
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuMoreReadings": "एक और जगह नाप लेने से भरोसा बढ़ता है।",
+ "vastuCalculate": "गणना करें",
+ "vastuDirection": "दिशा",
+ "vastuMagnetic": "चुंबकीय: {deg}",
+ "@vastuMagnetic": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuDeclination": "चुंबकीय विचलन: {deg}",
+ "@vastuDeclination": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuTrue": "वास्तविक दिशा (भौगोलिक): {deg}",
+ "@vastuTrue": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuSpread": "नापों का अंतर: {deg}",
+ "@vastuSpread": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuZone8": "८ दिशाओं में: {zone}",
+ "@vastuZone8": {
+  "placeholders": {
+   "zone": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuZone16": "१६ दिशाओं में: {zone}",
+ "@vastuZone16": {
+  "placeholders": {
+   "zone": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuZone32": "३२ भागों में: {zone}",
+ "@vastuZone32": {
+  "placeholders": {
+   "zone": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuUseNorthHelp": "फ़ोन नक्शे के ऊपरी भाग की ओर रहा हो तो यह दिशा नक्शे पर लगाएँ।",
+ "vastuUseNorth": "नक्शे पर लगाएँ",
+ "vastuNorthSet": "नक्शे पर उत्तर दिशा लगा दी गई।",
+ "vastuGrid": "{n} पदों का",
+ "@vastuGrid": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuLayer_grid": "ग्रिड",
+ "vastuLayer_deities": "देवता",
+ "vastuLayer_brahma": "ब्रह्मस्थान",
+ "vastuLayer_marmas": "मर्म बिंदु",
+ "vastuLayer_diagonals": "कर्ण रेखाएँ",
+ "vastuLayer_rooms": "कमरे",
+ "vastuNeedOutline": "पहले नक्शा टैब में बाहरी रेखा बनाएँ।",
+ "vastuSquare": "पंक्ति {row}, स्तंभ {col}",
+ "@vastuSquare": {
+  "placeholders": {
+   "row": {
+    "type": "String"
+   },
+   "col": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuTapSquare": "पद का विवरण देखने के लिए टैप करें; दो उँगलियों से बड़ा करें।",
+ "vastuInSquares": "किस पद में क्या",
+ "vastuEntrancePada": "मुख्य द्वार का पद: {pada}",
+ "@vastuEntrancePada": {
+  "placeholders": {
+   "pada": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuRoomSquares": "{room}: {count} पद",
+ "@vastuRoomSquares": {
+  "placeholders": {
+   "room": {
+    "type": "String"
+   },
+   "count": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuBand_favourable": "अनुकूल",
+ "vastuBand_needs_attention": "ध्यान दें",
+ "vastuBand_neutral": "सामान्य",
+ "vastuBand_not_checked": "जाँचा नहीं गया",
+ "vastuStrengths": "आपकी संपत्ति की खूबियाँ",
+ "vastuLookAt": "इन बातों पर ध्यान दें",
+ "vastuSteps": "उपायों का क्रम",
+ "vastuStep_no_cost": "बिना खर्च",
+ "vastuStep_low_cost": "कम खर्च में",
+ "vastuStep_professional": "इंजीनियर या वास्तुकार से सलाह लें",
+ "vastuCategory_site": "स्थल",
+ "vastuCategory_slope": "ढलान",
+ "vastuCategory_soil_test": "मिट्टी की जाँच",
+ "vastuCategory_shape": "आकार",
+ "vastuCategory_mandala": "मंडल",
+ "vastuCategory_entrance": "प्रवेश द्वार",
+ "vastuCategory_room_placement": "कमरों का स्थान",
+ "vastuCategory_water": "पानी",
+ "vastuCategory_trees": "पेड़",
+ "vastuCategory_ayadi": "आयादि",
+ "vastuCategory_muhurta": "मुहूर्त",
+ "vastuCategory_construction_order": "निर्माण का क्रम",
+ "vastuFact_north": "उत्तर दिशा",
+ "vastuFact_outline": "बाहरी रेखा",
+ "vastuFact_rooms": "कमरे",
+ "vastuFact_entrance": "मुख्य द्वार",
+ "vastuFact_obstructions": "द्वार के सामने की चीज़ें",
+ "vastuFact_door_faults": "द्वार का निरीक्षण",
+ "vastuFact_water": "पानी का स्थान",
+ "vastuFact_trees": "पेड़",
+ "vastuFact_slope_down": "ज़मीन की ढलान",
+ "vastuFact_site_tests": "स्थल की जाँचें",
+ "vastuMissing": "इसके लिए भरें: {facts}",
+ "@vastuMissing": {
+  "placeholders": {
+   "facts": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuSource": "आधार",
+ "vastuTraditional": "पारंपरिक मार्गदर्शक नियम",
+ "vastuText_brihat_samhita": "बृहत्संहिता",
+ "vastuText_mayamata": "मयमत",
+ "vastuText_samarangana_sutradhara": "समरांगण सूत्रधार",
+ "vastuText_manasara": "मानसार",
+ "vastuText_muhurta_tradition": "मुहूर्त परंपरा",
+ "vastuText_open_point": "अभी तय न हुआ बिंदु",
+ "vastuChapter": "अध्याय {n}",
+ "@vastuChapter": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuVerse": "श्लोक {n}",
+ "@vastuVerse": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuPageNo": "पृष्ठ {n}",
+ "@vastuPageNo": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuVariant": "दूसरा मत: {text}",
+ "@vastuVariant": {
+  "placeholders": {
+   "text": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuAyadiIntro": "लंबाई और चौड़ाई से पारंपरिक सात आयादि मान देखें।",
+ "vastuLength": "लंबाई",
+ "vastuBreadth": "चौड़ाई",
+ "vastuStar": "मालिक का जन्म नक्षत्र",
+ "vastuStarFromKundli": "कुंडली से लें",
+ "vastuFindSizes": "सही माप खोजें",
+ "vastuNoSizes": "आसपास के मापों में सभी शर्तें नहीं मिलतीं; थोड़ा अलग आकार आज़माएँ।",
+ "vastuSize": "{length} × {breadth}",
+ "@vastuSize": {
+  "placeholders": {
+   "length": {
+    "type": "String"
+   },
+   "breadth": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuSizeNeeded": "लंबाई और चौड़ाई लिखें।",
+ "vastuResult": "परिणाम",
+ "vastuNoVerdict": "ग्रंथों में निर्णय नहीं दिया",
+ "vastuAyaMore": "आय व्यय से अधिक",
+ "vastuAyaNotMore": "आय व्यय से अधिक नहीं; दूसरा माप देखें",
+ "vastuStarRelation": "नक्षत्र संबंध: {value}",
+ "@vastuStarRelation": {
+  "placeholders": {
+   "value": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuAllFavourable": "सभी शर्तें अनुकूल",
+ "vastuAyadi_aya": "आय",
+ "vastuAyadi_vyaya": "व्यय",
+ "vastuAyadi_riksha": "गृह नक्षत्र",
+ "vastuAyadi_yoni": "योनि",
+ "vastuAyadi_vara": "वार",
+ "vastuAyadi_tithi": "तिथि",
+ "vastuAyadi_amsha": "अंश",
+ "vastuMuhurtaIntro": "निर्माण के शुभ कार्यों के लिए समय खोजें।",
+ "vastuMuhurta_bhoomi_puja": "भूमि पूजन",
+ "vastuMuhurta_door_fixing": "द्वार स्थापना",
+ "vastuMuhurta_griha_pravesh": "गृह प्रवेश",
+ "vastuMuhurta_griha_pravesh_renovation": "नवीनीकरण के बाद गृह प्रवेश",
+ "vastuReport": "रिपोर्ट",
+ "vastuReportHelp": "नक्शे, दिशा, जाँच और उपायों सहित PDF रिपोर्ट।",
+ "vastuDownloadReport": "PDF रिपोर्ट लें",
+ "vastuShareExpert": "वास्तु विशेषज्ञ को दिखाएँ",
+ "vastuShareHelp": "परामर्श के एक सत्र के लिए नक्शा और परिणाम दिखा सकते हैं।",
+ "vastuNoSession": "पहले किसी विशेषज्ञ से परामर्श शुरू करें।",
+ "vastuSession": "परामर्श सत्र",
+ "vastuShareConsent": "इस सत्र के विशेषज्ञ को मेरा नक्शा और परिणाम दिखाने की मेरी सहमति है।",
+ "vastuShared": "विशेषज्ञ को जानकारी भेज दी।",
+ "vastuSharedTitle": "साझा की गई संपत्ति",
+ "vastuExpertNotes": "विशेषज्ञ की टिप्पणियाँ"
 }

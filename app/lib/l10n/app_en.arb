@@ -1365,5 +1365,474 @@
  "serverSave": "Check and save",
  "serverNotSet": "No server address is set.",
  "serverUnreachable": "The server cannot be reached. Check your internet and the address.",
- "serverBadAddress": "This is not an https address."
+ "serverBadAddress": "This is not an https address.",
+ "vastu": "Vastu",
+ "vastuIntro": "Draw the plan of your home, flat or shop and see what matches the tradition.",
+ "vastuDisclaimer": "Traditional guidance; not engineering, medical, legal or financial advice.",
+ "vastuAddProperty": "Add a property",
+ "vastuEditProperty": "Edit property",
+ "vastuDeleteProperty": "Delete this property",
+ "vastuNoProperties": "No property yet. Add your first one to begin.",
+ "vastuSiteGuide": "Choosing a site and soil tests",
+ "vastuType": "Type",
+ "vastuType_house": "House",
+ "vastuType_flat": "Flat",
+ "vastuType_plot": "Plot",
+ "vastuType_shop": "Shop",
+ "vastuType_office": "Office",
+ "vastuType_factory": "Factory or godown",
+ "vastuName": "Name (for example, Our home)",
+ "vastuPlace": "City or place",
+ "vastuOwner": "Owner's profile",
+ "vastuSpouse": "Spouse's profile (optional)",
+ "vastuNobody": "None chosen",
+ "vastuYear": "Year built or planned",
+ "vastuFloorOfHome": "Floor number (optional)",
+ "vastuFacing": "Main door faces",
+ "vastuNotKnown": "Not known",
+ "vastuHistory": "Change history",
+ "vastuField_type": "Type",
+ "vastuField_name": "Name",
+ "vastuField_place": "Place",
+ "vastuField_lat": "Latitude",
+ "vastuField_lon": "Longitude",
+ "vastuField_owner_profile_id": "Owner's profile",
+ "vastuField_spouse_profile_id": "Spouse's profile",
+ "vastuField_year": "Year",
+ "vastuField_floor": "Floor",
+ "vastuField_facing": "Door direction",
+ "vastuZone_N": "North",
+ "vastuZone_NE": "North-east",
+ "vastuZone_E": "East",
+ "vastuZone_SE": "South-east",
+ "vastuZone_S": "South",
+ "vastuZone_SW": "South-west",
+ "vastuZone_W": "West",
+ "vastuZone_NW": "North-west",
+ "vastuZone_center": "Centre",
+ "vastuFloor": "Choose floor",
+ "vastuGroundFloor": "Ground floor",
+ "vastuFloorN": "Floor {n}",
+ "@vastuFloorN": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuTabPlan": "Plan",
+ "vastuTabCompass": "Compass",
+ "vastuTabMandala": "Mandala",
+ "vastuTabChecks": "Checks",
+ "vastuTabAyadi": "Ayadi",
+ "vastuToolSelect": "Select / move",
+ "vastuToolOutline": "Outline",
+ "vastuToolRoom": "Room",
+ "vastuDoor": "Main door",
+ "vastuToolWater": "Water",
+ "vastuToolTree": "Tree",
+ "vastuToolNorth": "North arrow",
+ "vastuNorthShort": "N",
+ "vastuRectangle": "Rectangle outline",
+ "vastuFinishOutline": "Finish outline",
+ "vastuWidth": "Width (across)",
+ "vastuDepth": "Depth (top to bottom)",
+ "vastuUndo": "Undo",
+ "vastuRedo": "Redo",
+ "vastuZoomIn": "Zoom in",
+ "vastuZoomOut": "Zoom out",
+ "vastuFit": "Show whole plan",
+ "vastuSnap": "Snap to grid",
+ "vastuDetails": "Site details",
+ "vastuRoomList": "Room list",
+ "vastuUpload": "Add plan image",
+ "vastuRemoveImage": "Remove image",
+ "vastuImageSmaller": "Smaller image",
+ "vastuImageLarger": "Larger image",
+ "vastuPdfStored": "PDF saved; add a PNG or JPG to trace over it.",
+ "vastuBadFile": "Choose a PNG, JPG or PDF file up to 5 MB.",
+ "vastuSaving": "Saving",
+ "vastuUnsaved": "Not saved yet",
+ "vastuSaveFailed": "Not saved",
+ "vastuConflict": "Plan changed elsewhere",
+ "vastuReload": "Load latest",
+ "vastuHintSelect": "Tap a room; drag to move. Pinch to zoom.",
+ "vastuHintOutline": "Tap the corners in order, or use a rectangle.",
+ "vastuHintRoom": "Drag to draw a room, or tap.",
+ "vastuHintPoint": "Tap the place on the plan.",
+ "vastuHintNorth": "Drag towards north ({deg}°).",
+ "@vastuHintNorth": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuNoRooms": "No rooms drawn yet.",
+ "vastuPlanSummary": "Plan: {corners} corners; rooms: {rooms}; north {north}°",
+ "@vastuPlanSummary": {
+  "placeholders": {
+   "corners": {
+    "type": "String"
+   },
+   "rooms": {
+    "type": "String"
+   },
+   "north": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuRoom_entrance": "Entrance",
+ "vastuRoom_kitchen": "Kitchen",
+ "vastuRoom_puja": "Puja room",
+ "vastuRoom_master_bedroom": "Master bedroom",
+ "vastuRoom_bedroom": "Bedroom",
+ "vastuRoom_toilet": "Toilet",
+ "vastuRoom_bathroom": "Bathroom",
+ "vastuRoom_living": "Living room",
+ "vastuRoom_dining": "Dining",
+ "vastuRoom_store": "Store",
+ "vastuRoom_staircase": "Staircase",
+ "vastuRoom_overhead_tank": "Overhead tank",
+ "vastuRoom_underground_tank": "Underground tank or borewell",
+ "vastuRoom_septic_tank": "Septic tank",
+ "vastuRoom_balcony": "Balcony",
+ "vastuRoom_open_space": "Open space",
+ "vastuRoom_parking": "Parking",
+ "vastuRoom_study": "Study or office",
+ "vastuRoom_guest_room": "Guest room",
+ "vastuRoom_utensil_store": "Utensil store",
+ "vastuRoom_treasury": "Treasury / granary",
+ "vastuTree_peepal": "Peepal",
+ "vastuTree_banyan": "Banyan",
+ "vastuTree_udumbara": "Udumbara (cluster fig)",
+ "vastuTree_plaksha": "Plaksha",
+ "vastuTree_thorny": "Thorny tree",
+ "vastuTree_milky": "Milky tree",
+ "vastuTree_fruit": "Fruit tree",
+ "vastuUnits": "Unit",
+ "vastuUnit_ft": "Feet",
+ "vastuUnit_m": "Metres",
+ "vastuUnit_hasta": "Hasta",
+ "vastuNorthDegrees": "North, clockwise from the plan's top (degrees)",
+ "vastuSlope": "Ground falls towards",
+ "vastuLevel": "Level",
+ "vastuSiteTests": "Site tests",
+ "vastuTest_pit_refill": "Pit refill test",
+ "vastuTest_pit_water": "Water test",
+ "vastuTest_flower": "Flower test",
+ "vastuTest_soil_colour": "Soil colour",
+ "vastuTest_soil_smell": "Soil smell",
+ "vastuResult_surplus": "Earth left over",
+ "vastuResult_equal": "Just fills the pit",
+ "vastuResult_deficit": "Earth falls short",
+ "vastuResult_full": "Level hardly falls",
+ "vastuResult_partial": "Falls a little",
+ "vastuResult_dry": "Pit is dry",
+ "vastuResult_fresh": "Flowers stay fresh",
+ "vastuResult_faded": "Flowers fade",
+ "vastuResult_white": "White",
+ "vastuResult_red": "Red",
+ "vastuResult_yellow": "Yellow",
+ "vastuResult_black": "Black",
+ "vastuResult_mixed": "Mixed",
+ "vastuResult_pleasant": "Pleasant",
+ "vastuResult_unpleasant": "Unpleasant",
+ "vastuObstructions": "Opposite the main door",
+ "vastuObstruction_tree": "Tree",
+ "vastuObstruction_road": "Road",
+ "vastuObstruction_corner": "Building corner",
+ "vastuObstruction_well": "Well",
+ "vastuObstruction_pillar": "Pillar",
+ "vastuObstruction_temple": "Temple",
+ "vastuObstruction_water_drain": "Water drain",
+ "vastuObstruction_mud": "Mud",
+ "vastuObstruction_crossroad": "Crossroad",
+ "vastuDoorFaults": "About the door",
+ "vastuDoorFault_self_opening": "Opens by itself",
+ "vastuDoorFault_self_closing": "Closes by itself",
+ "vastuDoorFault_too_large": "Too large",
+ "vastuDoorFault_too_low": "Too low",
+ "vastuDoorFault_door_over_door": "A door above a door",
+ "vastuDoorFault_narrow": "Narrow",
+ "vastuDoorFault_not_closing": "Does not close",
+ "vastuDoorFault_crooked": "Crooked",
+ "vastuDoorFault_bent_in": "Bent inwards",
+ "vastuDoorFault_bent_out": "Bent outwards",
+ "vastuDoorFault_centre": "Exactly at the centre of the wall",
+ "vastuObstructionDistance": "Distance to the thing opposite",
+ "vastuBuildingHeight": "Height of the building",
+ "vastuCompassHow": "Hold the phone flat, its top pointing the way the top of your plan points. Read at two or three places.",
+ "vastuFigure8": "For accuracy, move the phone in a figure of 8 a few times.",
+ "vastuWaiting": "Starting the compass",
+ "vastuAccuracy": "Estimated accuracy: ±{deg}°",
+ "@vastuAccuracy": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuMetalWarning": "Metal or an appliance seems close; move a little away.",
+ "vastuMetalHint": "Stand away from iron, the fridge, motors and magnets.",
+ "vastuDegrees": "Compass degrees (0 to 360)",
+ "vastuDegreesHelp": "Read the direction of the plan's top on a compass. Or turn the north arrow in the Plan tab.",
+ "vastuBadDegrees": "Enter degrees from 0 to 360.",
+ "vastuTakeReading": "Take a reading",
+ "vastuReadingN": "Reading {n}: {deg}",
+ "@vastuReadingN": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   },
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuMoreReadings": "One more place makes it more reliable.",
+ "vastuCalculate": "Calculate",
+ "vastuDirection": "Direction",
+ "vastuMagnetic": "Magnetic: {deg}",
+ "@vastuMagnetic": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuDeclination": "Declination: {deg}",
+ "@vastuDeclination": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuTrue": "True direction: {deg}",
+ "@vastuTrue": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuSpread": "Spread of readings: {deg}",
+ "@vastuSpread": {
+  "placeholders": {
+   "deg": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuZone8": "Of 8 directions: {zone}",
+ "@vastuZone8": {
+  "placeholders": {
+   "zone": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuZone16": "Of 16 directions: {zone}",
+ "@vastuZone16": {
+  "placeholders": {
+   "zone": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuZone32": "Of 32 sectors: {zone}",
+ "@vastuZone32": {
+  "placeholders": {
+   "zone": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuUseNorthHelp": "If you pointed the way the plan's top points, use this on the plan.",
+ "vastuUseNorth": "Use on the plan",
+ "vastuNorthSet": "North is set on the plan.",
+ "vastuGrid": "{n} squares",
+ "@vastuGrid": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuLayer_grid": "Grid",
+ "vastuLayer_deities": "Deities",
+ "vastuLayer_brahma": "Brahmasthana",
+ "vastuLayer_marmas": "Marma points",
+ "vastuLayer_diagonals": "Diagonals",
+ "vastuLayer_rooms": "Rooms",
+ "vastuNeedOutline": "Draw the outline in the Plan tab first.",
+ "vastuSquare": "Row {row}, column {col}",
+ "@vastuSquare": {
+  "placeholders": {
+   "row": {
+    "type": "String"
+   },
+   "col": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuTapSquare": "Tap a square for details; pinch to enlarge.",
+ "vastuInSquares": "What falls where",
+ "vastuEntrancePada": "Main door square: {pada}",
+ "@vastuEntrancePada": {
+  "placeholders": {
+   "pada": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuRoomSquares": "{room}: {count} squares",
+ "@vastuRoomSquares": {
+  "placeholders": {
+   "room": {
+    "type": "String"
+   },
+   "count": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuBand_favourable": "Favourable",
+ "vastuBand_needs_attention": "Needs attention",
+ "vastuBand_neutral": "Neutral",
+ "vastuBand_not_checked": "Not checked",
+ "vastuStrengths": "Strengths of your place",
+ "vastuLookAt": "Things to look at",
+ "vastuSteps": "Order of steps",
+ "vastuStep_no_cost": "No cost",
+ "vastuStep_low_cost": "Low cost",
+ "vastuStep_professional": "Consult an architect or engineer",
+ "vastuCategory_site": "Site",
+ "vastuCategory_slope": "Slope",
+ "vastuCategory_soil_test": "Soil test",
+ "vastuCategory_shape": "Shape",
+ "vastuCategory_mandala": "Mandala",
+ "vastuCategory_entrance": "Entrance",
+ "vastuCategory_room_placement": "Room placement",
+ "vastuCategory_water": "Water",
+ "vastuCategory_trees": "Trees",
+ "vastuCategory_ayadi": "Ayadi",
+ "vastuCategory_muhurta": "Muhurta",
+ "vastuCategory_construction_order": "Order of building",
+ "vastuFact_north": "north",
+ "vastuFact_outline": "outline",
+ "vastuFact_rooms": "rooms",
+ "vastuFact_entrance": "main door",
+ "vastuFact_obstructions": "things opposite the door",
+ "vastuFact_door_faults": "notes on the door",
+ "vastuFact_water": "water place",
+ "vastuFact_trees": "trees",
+ "vastuFact_slope_down": "slope of the ground",
+ "vastuFact_site_tests": "site tests",
+ "vastuMissing": "To check this, add: {facts}",
+ "@vastuMissing": {
+  "placeholders": {
+   "facts": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuSource": "Source",
+ "vastuTraditional": "Traditional guideline",
+ "vastuText_brihat_samhita": "Brihat Samhita",
+ "vastuText_mayamata": "Mayamata",
+ "vastuText_samarangana_sutradhara": "Samarangana Sutradhara",
+ "vastuText_manasara": "Manasara",
+ "vastuText_muhurta_tradition": "Muhurta tradition",
+ "vastuText_open_point": "Open point",
+ "vastuChapter": "chapter {n}",
+ "@vastuChapter": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuVerse": "verse {n}",
+ "@vastuVerse": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuPageNo": "page {n}",
+ "@vastuPageNo": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuVariant": "Another reading: {text}",
+ "@vastuVariant": {
+  "placeholders": {
+   "text": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuAyadiIntro": "See the seven traditional Ayadi values for a length and breadth.",
+ "vastuLength": "Length",
+ "vastuBreadth": "Breadth",
+ "vastuStar": "Owner's birth star",
+ "vastuStarFromKundli": "From the kundli",
+ "vastuFindSizes": "Find dimensions",
+ "vastuNoSizes": "No nearby size meets every condition; try a slightly different one.",
+ "vastuSize": "{length} × {breadth}",
+ "@vastuSize": {
+  "placeholders": {
+   "length": {
+    "type": "String"
+   },
+   "breadth": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuSizeNeeded": "Enter the length and breadth.",
+ "vastuResult": "Result",
+ "vastuNoVerdict": "No verdict in the texts",
+ "vastuAyaMore": "Aya is more than vyaya",
+ "vastuAyaNotMore": "Aya is not more than vyaya; try another size",
+ "vastuStarRelation": "Star relation: {value}",
+ "@vastuStarRelation": {
+  "placeholders": {
+   "value": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuAllFavourable": "All conditions are favourable",
+ "vastuAyadi_aya": "Aya",
+ "vastuAyadi_vyaya": "Vyaya",
+ "vastuAyadi_riksha": "House star",
+ "vastuAyadi_yoni": "Yoni",
+ "vastuAyadi_vara": "Weekday",
+ "vastuAyadi_tithi": "Tithi",
+ "vastuAyadi_amsha": "Amsha",
+ "vastuMuhurtaIntro": "Find a time for the auspicious steps of building.",
+ "vastuMuhurta_bhoomi_puja": "Bhoomi puja",
+ "vastuMuhurta_door_fixing": "Door fixing",
+ "vastuMuhurta_griha_pravesh": "Griha pravesh",
+ "vastuMuhurta_griha_pravesh_renovation": "Griha pravesh after renovation",
+ "vastuReport": "Report",
+ "vastuReportHelp": "A PDF report with the plan, direction, checks and steps.",
+ "vastuDownloadReport": "Get the PDF report",
+ "vastuShareExpert": "Share with a Vastu expert",
+ "vastuShareHelp": "You can show the plan and results for one consultation.",
+ "vastuNoSession": "Start a consultation with an expert first.",
+ "vastuSession": "Consultation",
+ "vastuShareConsent": "I agree to show my plan and results to the expert of this consultation.",
+ "vastuShared": "Shared with the expert.",
+ "vastuSharedTitle": "Shared property",
+ "vastuExpertNotes": "Expert's notes"
 }
