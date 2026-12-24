@@ -54,6 +54,8 @@ const siteTestOptions = {
   'soil_smell': ['pleasant', 'unpleasant'],
 };
 
+const feetInMetres = 0.3048;
+
 List<double> pt(Offset p) => [_round(p.dx), _round(p.dy)];
 double _round(double v) => (v * 100).roundToDouble() / 100;
 Offset off(Object? p) {
@@ -111,7 +113,11 @@ class PlanController extends ChangeNotifier {
   String? _before;
   Timer? _timer;
   Future<void>? _saving;
-  bool _disposed = false;
+  bool _disposed = false, _discarded = false;
+  int _failures = 0;
+
+  /// Corners of an outline being drawn. Kept here so that leaving the tool, the floor or the screen can save it.
+  List<Offset> draft = const [];
 
   static Json emptyPlan() => {
     'units': 'ft',
@@ -138,11 +144,64 @@ class PlanController extends ChangeNotifier {
   bool get ready => state != SaveState.loading && !(state == SaveState.failed && !_loaded);
   bool _loaded = false;
 
+  /// True while the screen holds something that the server does not.
+  bool get unsaved =>
+      draft.isNotEmpty ||
+      state == SaveState.dirty ||
+      state == SaveState.saving ||
+      state == SaveState.conflict ||
+      (state == SaveState.failed && _loaded);
+
+  void setDraft(List<Offset> points) {
+    draft = points;
+    _notify();
+  }
+
+  /// Makes the outline from the corners tapped so far; fewer than three are no outline and stay as they are.
+  bool closeDraft() {
+    if (draft.length < 3) return false;
+    final points = draft;
+    draft = const [];
+    edit((d) => d['outline'] = [for (final c in points) pt(c)]);
+    return true;
+  }
+
+  /// Nothing more is saved: the person chose to leave without the latest changes.
+  void discard() {
+    _discarded = true;
+    draft = const [];
+    _timer?.cancel();
+  }
+
+  /// Changes the unit and the numbers with it, so that the drawing keeps its real size.
+  void setUnits(String units) {
+    final from = data['units'] ?? 'ft';
+    if (units == from) return;
+    final factor = units == 'm' ? feetInMetres : 1 / feetInMetres;
+    edit((d) {
+      List<double> scaled(Object? p) => pt(off(p) * factor);
+      d['units'] = units;
+      d['outline'] = [for (final p in d['outline'] as List) scaled(p)];
+      for (final r in d['rooms'] as List) {
+        (r as Map)['polygon'] = [for (final p in r['polygon'] as List) scaled(p)];
+      }
+      for (final m in [d['entrance'], ...d['water'] as List, ...d['trees'] as List]) {
+        if (m is Map) m['point'] = scaled(m['point']);
+      }
+      for (final key in ['entrance_obstruction_distance', 'building_height']) {
+        final v = d[key];
+        if (v is num) d[key] = _round(v * factor);
+      }
+    });
+  }
+
   void _notify() {
     if (!_disposed) notifyListeners();
   }
 
   Future<void> load() async {
+    _timer?.cancel();
+    draft = const [];
     state = SaveState.loading;
     error = null;
     _notify();
@@ -217,7 +276,7 @@ class PlanController extends ChangeNotifier {
     while (_saving != null) {
       await _saving;
     }
-    if (state != SaveState.dirty && !(state == SaveState.failed && _loaded)) return;
+    if (_discarded || (state != SaveState.dirty && !(state == SaveState.failed && _loaded))) return;
     _saving = _save();
     await _saving;
     _saving = null;
@@ -232,10 +291,17 @@ class PlanController extends ChangeNotifier {
       // something may have changed while the request was on the way
       state = jsonEncode(data) == sent ? SaveState.saved : SaveState.dirty;
       error = null;
-      if (state == SaveState.dirty) _timer = Timer(delay, flush);
+      _failures = 0;
+      if (state == SaveState.dirty && !_disposed) _timer = Timer(delay, flush);
     } catch (e) {
       error = e;
-      state = e is ApiException && e.status == 409 ? SaveState.conflict : SaveState.failed;
+      final status = e is ApiException ? e.status : 0;
+      state = status == 409 ? SaveState.conflict : SaveState.failed;
+      // offline or a busy server: try again by itself, waiting longer each time (at most half a minute)
+      if (!_disposed && (status == 0 || status == 429 || status >= 500)) {
+        _timer?.cancel();
+        _timer = Timer(Duration(seconds: min(30, 2 << min(_failures++, 4))), flush);
+      }
     }
     _notify();
   }
@@ -243,7 +309,10 @@ class PlanController extends ChangeNotifier {
   @override
   void dispose() {
     _disposed = true;
-    if (state == SaveState.dirty) flush();
+    if (!_discarded) {
+      closeDraft();
+      flush();
+    }
     _timer?.cancel();
     super.dispose();
   }

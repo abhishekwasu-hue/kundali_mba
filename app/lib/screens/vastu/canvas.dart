@@ -1,6 +1,7 @@
 import 'dart:math';
 import 'dart:typed_data';
 
+import 'package:flutter/semantics.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../widgets/common.dart';
@@ -50,6 +51,7 @@ class PlanCanvasState extends State<PlanCanvas> {
   double scale = 0;
   Offset origin = Offset.zero;
   Size _size = Size.zero;
+  String? _units;
 
   double _startScale = 1;
   Offset _startOrigin = Offset.zero, _startFocal = Offset.zero, _down = Offset.zero;
@@ -76,8 +78,10 @@ class PlanCanvasState extends State<PlanCanvas> {
           .skip(1)
           .fold(Rect.fromPoints(points.first, points.first), (r, p) => r.expandToInclude(Rect.fromPoints(p, p)));
     }
-    scale = min(_size.width / max(box.width, 1), _size.height / max(box.height, 1)) * .82;
-    origin = _size.center(Offset.zero) - box.center * scale;
+    // room at the top for the north arrow, so that it does not lie on the plan
+    final area = Rect.fromLTRB(0, _size.height > 220 ? 64 : 0, _size.width, _size.height);
+    scale = min(area.width / max(box.width, 1), area.height / max(box.height, 1)) * .86;
+    origin = area.center - box.center * scale;
   }
 
   void zoom(double factor) => setState(() {
@@ -253,10 +257,13 @@ class PlanCanvasState extends State<PlanCanvas> {
   Widget build(BuildContext context) => LayoutBuilder(
     builder: (context, box) {
       final size = box.biggest;
-      if (size != _size) {
-        _size = size;
-        fit();
-      }
+      // a row of controls growing or shrinking must not move the drawing under the finger: fit only at first,
+      // when the width changes (rotation) and when the unit changes
+      final units = '${plan.data['units']}';
+      final refit = scale <= 0 || size.width != _size.width || units != _units;
+      _size = size;
+      _units = units;
+      if (refit) fit();
       final image = widget.backdrop;
       return ClipRect(
         child: Listener(
@@ -479,5 +486,23 @@ class _PlanPainter extends CustomPainter {
   }
 
   @override
+  SemanticsBuilderCallback get semanticsBuilder =>
+      (size) => [
+        for (final room in view.plan.rooms.cast<Map>())
+          if (polygonOf(room['polygon']).length >= 3)
+            CustomPainterSemantics(
+              rect: (Path()..addPolygon([for (final p in polygonOf(room['polygon'])) view.toScreen(p)], true))
+                  .getBounds(),
+              properties: SemanticsProperties(
+                label: vk(host, 'vastuRoom', room['type']),
+                textDirection: TextDirection.ltr,
+              ),
+            ),
+      ];
+
+  @override
   bool shouldRepaint(_PlanPainter old) => true;
+
+  @override
+  bool shouldRebuildSemantics(_PlanPainter old) => true;
 }

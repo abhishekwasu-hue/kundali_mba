@@ -1417,7 +1417,7 @@
    }
   }
  },
- "vastuRptAyadi": "आयादि गणित",
+ "vastuRptAyadi": "आयादी गणित",
  "vastuRptAyadiNote": "नकाशाच्या बाह्य आयतावरून: लांबी {length}, रुंदी {breadth}.",
  "@vastuRptAyadiNote": {
   "placeholders": {
@@ -1495,7 +1495,7 @@
  "vastuRptCat_room_placement": "खोल्यांची मांडणी",
  "vastuRptCat_water": "पाणी",
  "vastuRptCat_trees": "झाडे",
- "vastuRptCat_ayadi": "आयादि",
+ "vastuRptCat_ayadi": "आयादी",
  "vastuRptCat_muhurta": "मुहूर्त",
  "vastuRptCat_construction_order": "बांधकामाचा क्रम",
  "vastuPlanNeeded": "आधी नकाशाची बाह्य रेषा आणि उत्तर दिशा भरा.",
@@ -1505,7 +1505,7 @@
  "vastuReadings": "दिशेची नोंद जुळत नाही. पुन्हा मोजा.",
  "vastuDimensions": "ही मापे वापरता येत नाहीत. बदलून पहा.",
  "vastuSessionClosed": "सुरू असलेल्या सल्लासत्रातच मालमत्ता दाखवता येते.",
- "vastuExpertNeeded": "वास्तु तज्ज्ञ निवडा.",
+ "vastuExpertNeeded": "वास्तू तज्ज्ञ निवडा.",
  "vastuAlreadyShared": "या सत्रात दुसरी मालमत्ता आधीच दाखवली आहे.",
  "vastu": "वास्तु",
  "vastuIntro": "घर, फ्लॅट किंवा दुकानाचा नकाशा काढा आणि परंपरेनुसार काय जुळते ते पाहा.",
@@ -1576,8 +1576,8 @@
  "vastuNorthShort": "उ",
  "vastuRectangle": "आयताकार रेषा",
  "vastuFinishOutline": "रेषा पूर्ण करा",
- "vastuWidth": "रुंदी (पूर्व-पश्चिम)",
- "vastuDepth": "खोली, म्हणजे अंतर (वर-खाली)",
+ "vastuWidth": "रुंदी (डावी-उजवी)",
+ "vastuDepth": "लांबी (वर-खाली)",
  "vastuUndo": "मागे घ्या",
  "vastuRedo": "पुन्हा करा",
  "vastuZoomIn": "मोठे करा",
@@ -1598,7 +1598,7 @@
  "vastuConflict": "नकाशा दुसरीकडे बदलला आहे",
  "vastuReload": "नवीन आवृत्ती घ्या",
  "vastuHintSelect": "खोलीवर टॅप करा; ओढून हलवा. दोन बोटांनी मोठे-लहान करा.",
- "vastuHintOutline": "कोपऱ्यांवर क्रमाने टॅप करा, किंवा आयत निवडा.",
+ "vastuHintOutline": "कोपऱ्यांवर क्रमाने टॅप करा (किमान ३), किंवा आयत निवडा.",
  "vastuHintRoom": "ओढून खोली काढा किंवा टॅप करा.",
  "vastuHintPoint": "योग्य जागी टॅप करा.",
  "vastuHintNorth": "उत्तर दिशेकडे ओढा ({deg}°).",
@@ -1633,7 +1633,7 @@
  "vastuRoom_bathroom": "स्नानगृह",
  "vastuRoom_living": "बैठक खोली",
  "vastuRoom_dining": "भोजन खोली",
- "vastuRoom_store": "साठवण खोली",
+ "vastuRoom_store": "धान्य कोठार",
  "vastuRoom_staircase": "जिना",
  "vastuRoom_overhead_tank": "वरची पाण्याची टाकी",
  "vastuRoom_underground_tank": "भूमिगत टाकी किंवा बोअरवेल",
@@ -1644,7 +1644,7 @@
  "vastuRoom_study": "अभ्यासिका किंवा कार्यालय",
  "vastuRoom_guest_room": "पाहुण्यांची खोली",
  "vastuRoom_utensil_store": "भांड्यांची खोली",
- "vastuRoom_treasury": "कोषागार / धान्य कोठार",
+ "vastuRoom_treasury": "तिजोरीची खोली",
  "vastuTree_peepal": "पिंपळ",
  "vastuTree_banyan": "वड",
  "vastuTree_udumbara": "औदुंबर",
@@ -1687,14 +1687,14 @@
  "vastuObstruction_well": "विहीर",
  "vastuObstruction_pillar": "खांब",
  "vastuObstruction_temple": "मंदिर",
- "vastuObstruction_water_drain": "पाण्याचा निचरा",
+ "vastuObstruction_water_drain": "गटार किंवा पाणी जाण्याची जागा",
  "vastuObstruction_mud": "चिखल",
  "vastuObstruction_crossroad": "चौक",
  "vastuDoorFaults": "दाराबद्दल निरीक्षण",
  "vastuDoorFault_self_opening": "आपोआप उघडते",
  "vastuDoorFault_self_closing": "आपोआप बंद होते",
  "vastuDoorFault_too_large": "प्रमाणापेक्षा मोठे",
- "vastuDoorFault_too_low": "खूप खाली",
+ "vastuDoorFault_too_low": "उंची कमी",
  "vastuDoorFault_door_over_door": "दारावर दार",
  "vastuDoorFault_narrow": "अरुंद",
  "vastuDoorFault_not_closing": "नीट बंद होत नाही",
@@ -1704,7 +1704,7 @@
  "vastuDoorFault_centre": "भिंतीच्या अगदी मध्यावर",
  "vastuObstructionDistance": "दारासमोरील वस्तूचे अंतर",
  "vastuBuildingHeight": "इमारतीची उंची",
- "vastuCompassHow": "नकाशाच्या वरच्या बाजूकडे फोनचे टोक करा आणि फोन आडवा धरा. दोन-तीन ठिकाणी नोंद घ्या.",
+ "vastuCompassHow": "नकाशाच्या वरच्या बाजूकडे फोनचे टोक करा आणि फोन सपाट धरा. दोन-तीन ठिकाणी नोंद घ्या.",
  "vastuFigure8": "अचूकतेसाठी फोन हवेत आठच्या आकारात काही वेळा फिरवा.",
  "vastuWaiting": "होकायंत्र सुरू होत आहे",
  "vastuAccuracy": "अंदाजे अचूकता: ±{deg}°",
@@ -1717,9 +1717,9 @@
  },
  "vastuMetalWarning": "जवळ धातू किंवा विद्युत उपकरण दिसते; थोडे बाजूला जा.",
  "vastuMetalHint": "लोखंड, फ्रिज, मोटर आणि चुंबकांपासून दूर उभे राहा.",
- "vastuDegrees": "होकायंत्राचे अंश (0 ते 360)",
+ "vastuDegrees": "होकायंत्राचे अंश (० ते ३६०)",
  "vastuDegreesHelp": "नकाशाच्या वरच्या बाजूची दिशा होकायंत्रावर वाचून लिहा. किंवा नकाशा टॅबमध्ये उत्तर बाण फिरवा.",
- "vastuBadDegrees": "0 ते 360 मधील अंश लिहा.",
+ "vastuBadDegrees": "० ते ३६० मधील अंश लिहा.",
  "vastuTakeReading": "नोंद घ्या",
  "vastuReadingN": "नोंद {n}: {deg}",
  "@vastuReadingN": {
@@ -1783,14 +1783,6 @@
    }
   }
  },
- "vastuZone32": "३२ भागांनुसार: {zone}",
- "@vastuZone32": {
-  "placeholders": {
-   "zone": {
-    "type": "String"
-   }
-  }
- },
  "vastuUseNorthHelp": "फोन नकाशाच्या वरच्या बाजूकडे धरला असेल तर ही दिशा नकाशावर लावा.",
  "vastuUseNorth": "नकाशावर लावा",
  "vastuNorthSet": "नकाशावर उत्तर दिशा लावली.",
@@ -1820,9 +1812,9 @@
    }
   }
  },
- "vastuTapSquare": "पदाचे तपशील पाहण्यासाठी टॅप करा; दोन बोटांनी मोठे करा.",
+ "vastuTapSquare": "पद (चौकोन) चा तपशील पाहण्यासाठी टॅप करा; दोन बोटांनी मोठे करा.",
  "vastuInSquares": "कोणत्या पदांत काय",
- "vastuEntrancePada": "मुख्य दाराचे पद: {pada}",
+ "vastuEntrancePada": "मुख्य दाराचे पद (चौकोन): {pada}",
  "@vastuEntrancePada": {
   "placeholders": {
    "pada": {
@@ -1882,7 +1874,7 @@
   }
  },
  "vastuSource": "आधार",
- "vastuTraditional": "पारंपरिक मार्गदर्शक तत्त्व",
+ "vastuTraditional": "पारंपरिक संकेत",
  "vastuText_brihat_samhita": "बृहत्संहिता",
  "vastuText_mayamata": "मयमत",
  "vastuText_samarangana_sutradhara": "समरांगण सूत्रधार",
@@ -1975,5 +1967,32 @@
  "vastuShareConsent": "या सत्रातील तज्ज्ञाला माझा नकाशा आणि निकाल दाखवण्यास माझी संमती आहे.",
  "vastuShared": "तज्ज्ञाला माहिती पाठवली.",
  "vastuSharedTitle": "शेअर केलेली वास्तू",
- "vastuExpertNotes": "तज्ज्ञांच्या नोंदी"
+ "vastuExpertNotes": "तज्ज्ञांच्या नोंदी",
+ "vastuOutlineSaved": "बाह्य रेषा पूर्ण करून जतन केली.",
+ "vastuLeaveTitle": "जतन न करता बाहेर पडायचे?",
+ "vastuLeaveAsk": "तुमचे अलीकडचे बदल अजून जतन झालेले नाहीत. बाहेर पडल्यास ते जातील.",
+ "vastuLeaveYes": "बाहेर पडा",
+ "vastuReloadAsk": "या स्क्रीनवरील न जतन झालेले बदल जातील.",
+ "vastuConflictHelp": "नकाशा दुसरीकडे बदलला आहे. इथले तुमचे बदल जतन झालेले नाहीत.",
+ "vastuShowsSaved": "सर्व बदल जतन झालेले नाहीत. येथे जतन झालेला नकाशा दाखवला आहे.",
+ "vastuAyadiNote": "ही सूत्रे पारंपरिक संकेत आहेत; मूळ ग्रंथात पडताळलेली नाहीत.",
+ "vastuPadaName": "{side} बाजू, क्रमांक {n}",
+ "@vastuPadaName": {
+  "placeholders": {
+   "side": {
+    "type": "String"
+   },
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuZone_NNE": "उत्तर-ईशान्य",
+ "vastuZone_ENE": "पूर्व-ईशान्य",
+ "vastuZone_ESE": "पूर्व-आग्नेय",
+ "vastuZone_SSE": "दक्षिण-आग्नेय",
+ "vastuZone_SSW": "दक्षिण-नैऋत्य",
+ "vastuZone_WSW": "पश्चिम-नैऋत्य",
+ "vastuZone_WNW": "पश्चिम-वायव्य",
+ "vastuZone_NNW": "उत्तर-वायव्य"
 }

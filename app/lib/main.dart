@@ -35,6 +35,7 @@ import 'screens/server.dart';
 import 'screens/store.dart';
 import 'screens/vastu/detail.dart';
 import 'screens/vastu/guide.dart';
+import 'screens/vastu/leave.dart';
 import 'screens/vastu/list.dart';
 import 'screens/vastu/shared.dart';
 import 'server.dart';
@@ -100,6 +101,7 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
     GoRoute(path: '/vastu/guide', pageBuilder: (c, s) => _page(c, s, const SiteGuideScreen())),
     GoRoute(
       path: '/vastu/property/:id',
+      onExit: (c, s) => ProviderScope.containerOf(c).read(vastuLeaveProvider)(),
       pageBuilder: (c, s) => _page(c, s, PropertyScreen(id: s.pathParameters['id']!)),
     ),
     GoRoute(

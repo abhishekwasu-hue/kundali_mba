@@ -7269,7 +7269,7 @@ abstract class AppLocalizations {
   /// No description provided for @vastuHintOutline.
   ///
   /// In en, this message translates to:
-  /// **'Tap the corners in order, or use a rectangle.'**
+  /// **'Tap the corners in order (at least 3), or use a rectangle.'**
   String get vastuHintOutline;
 
   /// No description provided for @vastuHintRoom.
@@ -7359,7 +7359,7 @@ abstract class AppLocalizations {
   /// No description provided for @vastuRoom_store.
   ///
   /// In en, this message translates to:
-  /// **'Store'**
+  /// **'Grain store'**
   String get vastuRoom_store;
 
   /// No description provided for @vastuRoom_staircase.
@@ -7425,7 +7425,7 @@ abstract class AppLocalizations {
   /// No description provided for @vastuRoom_treasury.
   ///
   /// In en, this message translates to:
-  /// **'Treasury / granary'**
+  /// **'Treasury'**
   String get vastuRoom_treasury;
 
   /// No description provided for @vastuTree_peepal.
@@ -7902,12 +7902,6 @@ abstract class AppLocalizations {
   /// **'Of 16 directions: {zone}'**
   String vastuZone16(String zone);
 
-  /// No description provided for @vastuZone32.
-  ///
-  /// In en, this message translates to:
-  /// **'Of 32 sectors: {zone}'**
-  String vastuZone32(String zone);
-
   /// No description provided for @vastuUseNorthHelp.
   ///
   /// In en, this message translates to:
@@ -7983,7 +7977,7 @@ abstract class AppLocalizations {
   /// No description provided for @vastuTapSquare.
   ///
   /// In en, this message translates to:
-  /// **'Tap a square for details; pinch to enlarge.'**
+  /// **'Tap a square to see its details; pinch to zoom.'**
   String get vastuTapSquare;
 
   /// No description provided for @vastuInSquares.
@@ -8501,6 +8495,108 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Expert\'s notes'**
   String get vastuExpertNotes;
+
+  /// No description provided for @vastuOutlineSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'The outline was closed and kept.'**
+  String get vastuOutlineSaved;
+
+  /// No description provided for @vastuLeaveTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave without saving?'**
+  String get vastuLeaveTitle;
+
+  /// No description provided for @vastuLeaveAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'Your latest changes are not saved yet. They are lost if you leave.'**
+  String get vastuLeaveAsk;
+
+  /// No description provided for @vastuLeaveYes.
+  ///
+  /// In en, this message translates to:
+  /// **'Leave'**
+  String get vastuLeaveYes;
+
+  /// No description provided for @vastuReloadAsk.
+  ///
+  /// In en, this message translates to:
+  /// **'The changes on this screen that are not saved will be lost.'**
+  String get vastuReloadAsk;
+
+  /// No description provided for @vastuConflictHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'This plan was changed elsewhere. Your changes here are not saved.'**
+  String get vastuConflictHelp;
+
+  /// No description provided for @vastuShowsSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Not all changes are saved. This shows the saved plan.'**
+  String get vastuShowsSaved;
+
+  /// No description provided for @vastuAyadiNote.
+  ///
+  /// In en, this message translates to:
+  /// **'These formulas are traditional beliefs; they have not been checked in the original text.'**
+  String get vastuAyadiNote;
+
+  /// No description provided for @vastuPadaName.
+  ///
+  /// In en, this message translates to:
+  /// **'{side} side, number {n}'**
+  String vastuPadaName(String side, String n);
+
+  /// No description provided for @vastuZone_NNE.
+  ///
+  /// In en, this message translates to:
+  /// **'North-north-east'**
+  String get vastuZone_NNE;
+
+  /// No description provided for @vastuZone_ENE.
+  ///
+  /// In en, this message translates to:
+  /// **'East-north-east'**
+  String get vastuZone_ENE;
+
+  /// No description provided for @vastuZone_ESE.
+  ///
+  /// In en, this message translates to:
+  /// **'East-south-east'**
+  String get vastuZone_ESE;
+
+  /// No description provided for @vastuZone_SSE.
+  ///
+  /// In en, this message translates to:
+  /// **'South-south-east'**
+  String get vastuZone_SSE;
+
+  /// No description provided for @vastuZone_SSW.
+  ///
+  /// In en, this message translates to:
+  /// **'South-south-west'**
+  String get vastuZone_SSW;
+
+  /// No description provided for @vastuZone_WSW.
+  ///
+  /// In en, this message translates to:
+  /// **'West-south-west'**
+  String get vastuZone_WSW;
+
+  /// No description provided for @vastuZone_WNW.
+  ///
+  /// In en, this message translates to:
+  /// **'West-north-west'**
+  String get vastuZone_WNW;
+
+  /// No description provided for @vastuZone_NNW.
+  ///
+  /// In en, this message translates to:
+  /// **'North-north-west'**
+  String get vastuZone_NNW;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

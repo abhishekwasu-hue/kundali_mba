@@ -6,6 +6,7 @@ import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import '../pages.dart';
+import 'checks.dart';
 import 'client.dart';
 import 'common.dart';
 import 'plan.dart';
@@ -32,6 +33,7 @@ class _MandalaState extends ConsumerState<MandalaTab> {
     return PageBody(
       maxWidth: 700,
       children: [
+        SavedNote(widget.plan),
         Choices<int>(
           options: {81: l.vastuGrid(digits(81, lang)), 64: l.vastuGrid(digits(64, lang))},
           selected: _grid,
@@ -56,6 +58,8 @@ class _MandalaState extends ConsumerState<MandalaTab> {
         Loader<Json>(
           id: '$_grid$lang',
           load: () async {
+            // not during the build that started this load: saving tells its listeners at once
+            await null;
             await widget.plan.flush();
             return ref.read(vastuApiProvider).mandala(widget.plan.propertyId, _grid, widget.plan.floor, lang);
           },
@@ -106,6 +110,23 @@ class _Overlay extends StatelessWidget {
     ];
     if (squares.isEmpty) return Notice(icon: Icons.grid_on, message: l.vastuNeedOutline);
     final rooms = jsonList(data['rooms']);
+    // the door's place in words: the side its wall faces, the number along it and the deity of that square
+    String pada(Object? id) {
+      final m = RegExp(r'^([NESW])(\d+)$').firstMatch('$id');
+      final size = data['grid'] == 64 ? 8 : 9;
+      if (m == null) return '$id';
+      final side = m[1]!, n = int.parse(m[2]!);
+      final (row, col) = switch (side) {
+        'N' => (0, n - 1),
+        'E' => (n - 1, size - 1),
+        'S' => (size - 1, size - n),
+        _ => (size - n, 0),
+      };
+      final deity = squares.where((s) => s.row == row && s.col == col).firstOrNull?.deities.join(', ') ?? '';
+      final where = l.vastuPadaName(zoneName(context, side), digits(n, lang));
+      return deity.isEmpty ? where : '$where ($deity)';
+    }
+
     String roomsIn(_Square s) => [
       for (final r in rooms)
         if ((r['cells'] as List? ?? const []).any((c) => (c as List)[0] == s.row && c[1] == s.col))
@@ -153,7 +174,9 @@ class _Overlay extends StatelessWidget {
                   child: CustomPaint(
                     key: const ValueKey('vastuMandala'),
                     size: c.biggest,
-                    painter: _MandalaOverlayPainter(context, squares, data, outline, layers, at, describe, roomsIn),
+                    painter: _MandalaOverlayPainter(context, squares, data, outline, layers, at, describe, roomsIn, [
+                      for (final (i, r) in rooms.indexed) (digits(i + 1, lang), r['cells'] as List? ?? const []),
+                    ]),
                   ),
                 );
               },
@@ -167,14 +190,12 @@ class _Overlay extends StatelessWidget {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              if (data['entrance_pada'] != null) Text(l.vastuEntrancePada('${data['entrance_pada']}')),
+              if (data['entrance_pada'] != null) Text(l.vastuEntrancePada(pada(data['entrance_pada']))),
               if (rooms.isEmpty) Text(l.vastuNoRooms),
-              for (final r in rooms)
+              for (final (i, r) in rooms.indexed)
                 Text(
-                  l.vastuRoomSquares(
-                    vk(context, 'vastuRoom', r['type']),
-                    digits((r['cells'] as List? ?? const []).length, lang),
-                  ),
+                  '${digits(i + 1, lang)}. '
+                  '${l.vastuRoomSquares(vk(context, 'vastuRoom', r['type']), digits((r['cells'] as List? ?? const []).length, lang))}',
                 ),
             ],
           ),
@@ -194,7 +215,9 @@ class _MandalaOverlayPainter extends CustomPainter {
     this.at,
     this.describe,
     this.roomsIn,
-  ) : layers = {...layers};
+    this.badges,
+  ) : layers = {...layers},
+      scaler = MediaQuery.textScalerOf(context);
 
   final BuildContext context;
   final List<_Square> squares;
@@ -203,6 +226,10 @@ class _MandalaOverlayPainter extends CustomPainter {
   final Set<String> layers;
   final Offset Function(Offset) at;
   final String Function(_Square) describe, roomsIn;
+
+  /// The number of each room in the list below, with the squares it covers.
+  final List<(String, List<dynamic>)> badges;
+  final TextScaler scaler;
 
   Path _path(List<Offset> points) => Path()..addPolygon([for (final p in points) at(p)], true);
 
@@ -221,6 +248,7 @@ class _MandalaOverlayPainter extends CustomPainter {
         ),
         textAlign: TextAlign.center,
         textDirection: TextDirection.ltr,
+        textScaler: scaler,
         maxLines: 2,
         ellipsis: '…',
       )..layout(maxWidth: box.width);
@@ -240,10 +268,26 @@ class _MandalaOverlayPainter extends CustomPainter {
       if (layers.contains('deities') && s.deities.isNotEmpty) {
         final box = path.getBounds().deflate(1);
         // small squares show the first letters; a tap or a pinch shows the whole name
-        text(s.deities.first, box, t.text, (box.width / 4).clamp(6, 13));
+        text(s.deities.first, box, t.text, (box.width / 3.5).clamp(9, 13));
       }
     }
     if (outline.length >= 3) canvas.drawPath(_path(outline), stroke(t.text, 2.5));
+    if (layers.contains('rooms')) {
+      // each room's number on the middle of its squares, so that it is not told by the tint alone
+      for (final (number, cells) in badges) {
+        final centres = [
+          for (final s in squares)
+            if (s.polygon.length >= 3 && cells.any((c) => (c as List)[0] == s.row && c[1] == s.col))
+              _path(s.polygon).getBounds().center,
+        ];
+        if (centres.isEmpty) continue;
+        final centre = centres.reduce((a, b) => a + b) / centres.length.toDouble();
+        final radius = scaler.scale(10);
+        canvas.drawCircle(centre, radius, Paint()..color = t.surface);
+        canvas.drawCircle(centre, radius, stroke(t.teal, 2));
+        text(number, Rect.fromCircle(center: centre, radius: radius), t.text, 12);
+      }
+    }
     if (layers.contains('diagonals')) {
       for (final d in data['diagonals'] as List? ?? const []) {
         final a = _point(d is Map ? d['from'] : (d as List)[0]);

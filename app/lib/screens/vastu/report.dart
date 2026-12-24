@@ -79,7 +79,7 @@ class _ReportState extends ConsumerState<ReportTab> with Busy {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: [
-                Text(l.vastuShareHelp),
+                Semantics(container: true, child: Text(l.vastuShareHelp)),
                 Loader<List<Json>>(
                   id: widget.propertyId,
                   load: () async => [
@@ -103,6 +103,7 @@ class _ReportState extends ConsumerState<ReportTab> with Busy {
                               value: _session,
                               onChanged: (v) => setState(() => _session = v),
                             ),
+                            const SizedBox(height: 4),
                             CheckboxListTile(
                               key: const ValueKey('shareConsent'),
                               contentPadding: EdgeInsets.zero,
@@ -111,10 +112,13 @@ class _ReportState extends ConsumerState<ReportTab> with Busy {
                               onChanged: (v) => setState(() => _consent = v ?? false),
                               title: Text(l.vastuShareConsent),
                             ),
-                            FilledButton(
-                              key: const ValueKey('shareSend'),
-                              onPressed: busy || !_consent || _session == null ? null : _share,
-                              child: Text(l.vastuShareExpert),
+                            Semantics(
+                              container: true,
+                              child: FilledButton(
+                                key: const ValueKey('shareSend'),
+                                onPressed: busy || !_consent || _session == null ? null : _share,
+                                child: Text(l.vastuShareExpert),
+                              ),
                             ),
                           ],
                         ),

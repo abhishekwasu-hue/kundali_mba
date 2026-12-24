@@ -12,11 +12,13 @@ import 'checks.dart';
 import 'client.dart';
 import 'common.dart';
 import 'compass.dart';
+import 'leave.dart';
 import 'mandala.dart';
 import 'muhurta.dart';
 import 'plan.dart';
 import 'plan_tab.dart';
 import 'report.dart';
+import 'unload.dart' if (dart.library.js_interop) 'unload_web.dart';
 
 class PropertyScreen extends ConsumerWidget {
   const PropertyScreen({super.key, required this.id});
@@ -47,9 +49,42 @@ class _Tabs extends ConsumerStatefulWidget {
   ConsumerState<_Tabs> createState() => _TabsState();
 }
 
-class _TabsState extends ConsumerState<_Tabs> {
+class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
   final _plans = <int, PlanController>{};
   int _floor = 0;
+  late final VastuLeave _leave;
+  late final void Function() _stopWarning;
+
+  @override
+  void initState() {
+    super.initState();
+    _leave = ref.read(vastuLeaveProvider)..ask = _mayLeave;
+    _stopWarning = warnOnUnload(() => _plans.values.any((p) => p.unsaved));
+    WidgetsBinding.instance.addObserver(this);
+  }
+
+  /// Saves before the app goes to the background (where it may be ended), and again when it comes back.
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    for (final p in _plans.values) {
+      p.flush();
+    }
+  }
+
+  /// Saves what it can; asks before anything would be lost.
+  Future<bool> _mayLeave() async {
+    for (final p in _plans.values) {
+      p.closeDraft();
+      await p.flush();
+    }
+    if (!mounted || !_plans.values.any((p) => p.unsaved)) return true;
+    final l = context.l;
+    if (!await confirm(context, l.vastuLeaveTitle, l.vastuLeaveAsk, l.vastuLeaveYes)) return false;
+    for (final p in _plans.values) {
+      p.discard();
+    }
+    return true;
+  }
 
   PlanController get _plan => _plans.putIfAbsent(_floor, () {
     final plan = PlanController(ref.read(vastuApiProvider), widget.id, _floor);
@@ -59,6 +94,9 @@ class _TabsState extends ConsumerState<_Tabs> {
 
   @override
   void dispose() {
+    if (_leave.ask == _mayLeave) _leave.ask = null;
+    _stopWarning();
+    WidgetsBinding.instance.removeObserver(this);
     for (final p in _plans.values) {
       p.dispose();
     }
@@ -103,10 +141,12 @@ class _TabsState extends ConsumerState<_Tabs> {
                   child: PopupMenuButton<int>(
                     key: const ValueKey('floor'),
                     tooltip: l.vastuFloor,
-                    onSelected: (f) => setState(() {
-                      plan.flush();
-                      _floor = f;
-                    }),
+                    onSelected: (f) {
+                      plan
+                        ..closeDraft()
+                        ..flush();
+                      setState(() => _floor = f);
+                    },
                     itemBuilder: (_) => [
                       for (var f = 0; f < 6; f++)
                         CheckedPopupMenuItem(value: f, checked: f == _floor, child: Text(_floorName(context, f, lang))),
@@ -139,6 +179,10 @@ class _TabsState extends ConsumerState<_Tabs> {
             ),
           ),
           TabBar(
+            // an outline left half drawn is closed before another tab reads the plan
+            onTap: (i) {
+              if (i != 0) plan.closeDraft();
+            },
             isScrollable: true,
             tabAlignment: TabAlignment.start,
             tabs: [

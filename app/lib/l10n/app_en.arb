@@ -1598,7 +1598,7 @@
  "vastuConflict": "Plan changed elsewhere",
  "vastuReload": "Load latest",
  "vastuHintSelect": "Tap a room; drag to move. Pinch to zoom.",
- "vastuHintOutline": "Tap the corners in order, or use a rectangle.",
+ "vastuHintOutline": "Tap the corners in order (at least 3), or use a rectangle.",
  "vastuHintRoom": "Drag to draw a room, or tap.",
  "vastuHintPoint": "Tap the place on the plan.",
  "vastuHintNorth": "Drag towards north ({deg}°).",
@@ -1633,7 +1633,7 @@
  "vastuRoom_bathroom": "Bathroom",
  "vastuRoom_living": "Living room",
  "vastuRoom_dining": "Dining",
- "vastuRoom_store": "Store",
+ "vastuRoom_store": "Grain store",
  "vastuRoom_staircase": "Staircase",
  "vastuRoom_overhead_tank": "Overhead tank",
  "vastuRoom_underground_tank": "Underground tank or borewell",
@@ -1644,7 +1644,7 @@
  "vastuRoom_study": "Study or office",
  "vastuRoom_guest_room": "Guest room",
  "vastuRoom_utensil_store": "Utensil store",
- "vastuRoom_treasury": "Treasury / granary",
+ "vastuRoom_treasury": "Treasury",
  "vastuTree_peepal": "Peepal",
  "vastuTree_banyan": "Banyan",
  "vastuTree_udumbara": "Udumbara (cluster fig)",
@@ -1783,14 +1783,6 @@
    }
   }
  },
- "vastuZone32": "Of 32 sectors: {zone}",
- "@vastuZone32": {
-  "placeholders": {
-   "zone": {
-    "type": "String"
-   }
-  }
- },
  "vastuUseNorthHelp": "If you pointed the way the plan's top points, use this on the plan.",
  "vastuUseNorth": "Use on the plan",
  "vastuNorthSet": "North is set on the plan.",
@@ -1820,7 +1812,7 @@
    }
   }
  },
- "vastuTapSquare": "Tap a square for details; pinch to enlarge.",
+ "vastuTapSquare": "Tap a square to see its details; pinch to zoom.",
  "vastuInSquares": "What falls where",
  "vastuEntrancePada": "Main door square: {pada}",
  "@vastuEntrancePada": {
@@ -1975,5 +1967,32 @@
  "vastuShareConsent": "I agree to show my plan and results to the expert of this consultation.",
  "vastuShared": "Shared with the expert.",
  "vastuSharedTitle": "Shared property",
- "vastuExpertNotes": "Expert's notes"
+ "vastuExpertNotes": "Expert's notes",
+ "vastuOutlineSaved": "The outline was closed and kept.",
+ "vastuLeaveTitle": "Leave without saving?",
+ "vastuLeaveAsk": "Your latest changes are not saved yet. They are lost if you leave.",
+ "vastuLeaveYes": "Leave",
+ "vastuReloadAsk": "The changes on this screen that are not saved will be lost.",
+ "vastuConflictHelp": "This plan was changed elsewhere. Your changes here are not saved.",
+ "vastuShowsSaved": "Not all changes are saved. This shows the saved plan.",
+ "vastuAyadiNote": "These formulas are traditional beliefs; they have not been checked in the original text.",
+ "vastuPadaName": "{side} side, number {n}",
+ "@vastuPadaName": {
+  "placeholders": {
+   "side": {
+    "type": "String"
+   },
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "vastuZone_NNE": "North-north-east",
+ "vastuZone_ENE": "East-north-east",
+ "vastuZone_ESE": "East-south-east",
+ "vastuZone_SSE": "South-south-east",
+ "vastuZone_SSW": "South-south-west",
+ "vastuZone_WSW": "West-south-west",
+ "vastuZone_WNW": "West-north-west",
+ "vastuZone_NNW": "North-north-west"
 }

@@ -20,9 +20,12 @@ class ChecksTab extends ConsumerWidget {
     return PageBody(
       maxWidth: 700,
       children: [
+        SavedNote(plan),
         Loader<Json>(
           id: lang,
           load: () async {
+            // not during the build that started this load: saving tells its listeners at once
+            await null;
             await plan.flush();
             return ref.read(vastuApiProvider).checks(plan.propertyId, lang);
           },
@@ -31,6 +34,29 @@ class ChecksTab extends ConsumerWidget {
       ],
     );
   }
+}
+
+/// Says so when what is shown comes from the saved plan while the screen holds other changes.
+class SavedNote extends StatelessWidget {
+  const SavedNote(this.plan, {super.key});
+
+  final PlanController plan;
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: plan,
+    builder: (context, _) => plan.state == SaveState.failed || plan.state == SaveState.conflict
+        ? Panel(
+            child: Row(
+              children: [
+                Icon(Icons.sync_problem_outlined, color: context.tokens.attention),
+                const SizedBox(width: 8),
+                Expanded(child: Text(context.l.vastuShowsSaved)),
+              ],
+            ),
+          )
+        : const SizedBox.shrink(),
+  );
 }
 
 /// The reply of `GET /checks` (also the snapshot an expert sees): counts first, strengths, then what to look at.

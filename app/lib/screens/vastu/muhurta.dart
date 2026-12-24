@@ -19,7 +19,11 @@ class MuhurtaTab extends ConsumerStatefulWidget {
   ConsumerState<MuhurtaTab> createState() => _MuhurtaState();
 }
 
-class _MuhurtaState extends ConsumerState<MuhurtaTab> with Busy {
+class _MuhurtaState extends ConsumerState<MuhurtaTab> with Busy, AutomaticKeepAliveClientMixin {
+  // the search results survive a visit to another tab
+  @override
+  bool get wantKeepAlive => true;
+
   String _kind = 'bhoomi_puja';
   DateTime _from = DateTime.now(), _to = DateTime.now().add(const Duration(days: 60));
   Json? _result;
@@ -55,6 +59,7 @@ class _MuhurtaState extends ConsumerState<MuhurtaTab> with Busy {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     final text = _result?['text'];

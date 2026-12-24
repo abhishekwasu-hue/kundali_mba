@@ -54,7 +54,6 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
   PlanTool _tool = PlanTool.select;
   String _room = 'kitchen', _species = 'peepal';
   bool _snap = true;
-  List<Offset> _draft = const [];
   Picked? _picked;
   Uint8List? _image;
   bool _pdf = false;
@@ -119,6 +118,7 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
     }
   }
 
+  /// The picture's width is kept in feet and shown in the plan's unit.
   void _resizeImage(double factor) {
     setState(() => _imageWidth = (_imageWidth * factor).clamp(5, 1000));
     ref.read(prefsProvider).setDouble(_widthKey, _imageWidth);
@@ -142,11 +142,18 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
     setState(() => _picked = null);
   }
 
+  /// Leaving the outline tool saves what can be saved.
+  void _choose(PlanTool tool) {
+    if (_tool == PlanTool.outline && tool != _tool && plan.closeDraft()) toast(context.l.vastuOutlineSaved);
+    setState(() => _tool = tool);
+  }
+
   /// A plain rectangle from two measured sides: the quickest start.
   Future<void> _rectangle() async {
     final size = await showDialog<(double, double)>(context: context, builder: (_) => const _SizeDialog());
     if (size == null) return;
     final (w, d) = size;
+    plan.draft = const [];
     plan.edit(
       (data) => data['outline'] = [
         [0, 0],
@@ -155,24 +162,18 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
         [0, d],
       ],
     );
-    setState(() => _draft = const []);
     WidgetsBinding.instance.addPostFrameCallback(
       (_) => _canvas.currentState?.setState(() => _canvas.currentState!.fit()),
     );
   }
 
-  void _finishOutline() {
-    final draft = _draft;
-    plan.edit((d) => d['outline'] = [for (final c in draft) pt(c)]);
-    setState(() => _draft = const []);
-  }
-
-  void _sheet(Widget child) => showModalBottomSheet<void>(
+  void _sheet(Widget Function() child) => showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
     showDragHandle: true,
     useSafeArea: true,
-    builder: (_) => ListenableBuilder(listenable: plan, builder: (_, _) => child),
+    // built anew on every change, so that the lists and choices inside are never stale
+    builder: (_) => ListenableBuilder(listenable: plan, builder: (_, _) => child()),
   );
 
   @override
@@ -212,59 +213,90 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
                     avatar: Icon(e.value.$1, size: 18),
                     label: Text(e.value.$2),
                     selected: _tool == e.key,
-                    onSelected: (_) => setState(() => _tool = e.key),
+                    onSelected: (_) => _choose(e.key),
                   ),
               ],
             ),
-            _Strip(
-              children: [
-                _SaveStatus(plan),
-                if (_tool == PlanTool.room || picked?.kind == 'room')
-                  DropdownButton<String>(
-                    key: const ValueKey('roomType'),
-                    value: picked?.kind == 'room' ? '${(plan.rooms[picked!.index] as Map)['type']}' : _room,
-                    itemHeight: null,
-                    items: [
-                      for (final r in {
-                        ...roomTypes,
-                        if (picked?.kind == 'room') '${(plan.rooms[picked!.index] as Map)['type']}',
-                      })
-                        DropdownMenuItem(value: r, child: Text(vk(context, 'vastuRoom', r))),
-                    ],
-                    onChanged: (v) {
-                      if (v == null) return;
-                      if (picked?.kind == 'room') {
-                        plan.edit((d) => ((d['rooms'] as List)[picked!.index] as Map)['type'] = v);
-                      }
-                      setState(() => _room = v);
-                    },
-                  ),
-                if (_tool == PlanTool.tree)
-                  DropdownButton<String>(
-                    value: _species,
-                    itemHeight: null,
-                    items: [
-                      for (final s in treeSpecies) DropdownMenuItem(value: s, child: Text(vk(context, 'vastuTree', s))),
-                    ],
-                    onChanged: (v) => setState(() => _species = v ?? _species),
-                  ),
-                if (_tool == PlanTool.outline) ...[
-                  OutlinedButton(onPressed: _rectangle, child: Text(l.vastuRectangle)),
-                  if (_draft.length >= 3) FilledButton(onPressed: _finishOutline, child: Text(l.vastuFinishOutline)),
-                  if (_draft.isNotEmpty)
-                    TextButton(onPressed: () => setState(() => _draft = const []), child: Text(l.cancel)),
+            if (plan.state == SaveState.conflict)
+              Padding(
+                padding: const EdgeInsets.fromLTRB(12, 4, 12, 4),
+                child: Row(
+                  children: [
+                    Icon(Icons.sync_problem_outlined, color: context.tokens.attention),
+                    const SizedBox(width: 8),
+                    Expanded(child: Text(l.vastuConflictHelp, style: context.text.bodySmall)),
+                    FilledButton(onPressed: _reload, child: Text(l.vastuReload)),
+                  ],
+                ),
+              ),
+            // one fixed height for every tool, so that the drawing below does not move
+            SizedBox(
+              height: 56 * max(1.0, MediaQuery.textScalerOf(context).scale(14) / 14),
+              child: _Strip(
+                children: [
+                  // first, so that they are on the screen of a narrow phone
+                  if (_tool == PlanTool.outline) ...[
+                    if (plan.draft.length >= 3)
+                      FilledButton(onPressed: plan.closeDraft, child: Text(l.vastuFinishOutline)),
+                    if (plan.draft.isNotEmpty)
+                      IconButton(
+                        tooltip: l.cancel,
+                        onPressed: () => plan.setDraft(const []),
+                        icon: const Icon(Icons.close),
+                      ),
+                    OutlinedButton(onPressed: _rectangle, child: Text(l.vastuRectangle)),
+                  ],
+                  if (picked != null)
+                    OutlinedButton.icon(
+                      onPressed: _deletePicked,
+                      icon: const Icon(Icons.delete_outline),
+                      label: Text(l.remove),
+                    ),
+                  if (_tool == PlanTool.room || picked?.kind == 'room')
+                    DropdownButton<String>(
+                      key: const ValueKey('roomType'),
+                      value: picked?.kind == 'room' ? '${(plan.rooms[picked!.index] as Map)['type']}' : _room,
+                      itemHeight: null,
+                      items: [
+                        for (final r in {
+                          ...roomTypes,
+                          if (picked?.kind == 'room') '${(plan.rooms[picked!.index] as Map)['type']}',
+                        })
+                          DropdownMenuItem(value: r, child: Text(vk(context, 'vastuRoom', r))),
+                      ],
+                      onChanged: (v) {
+                        if (v == null) return;
+                        if (picked?.kind == 'room') {
+                          plan.edit((d) => ((d['rooms'] as List)[picked!.index] as Map)['type'] = v);
+                        }
+                        setState(() => _room = v);
+                      },
+                    ),
+                  if (_tool == PlanTool.tree)
+                    DropdownButton<String>(
+                      value: _species,
+                      itemHeight: null,
+                      items: [
+                        for (final s in treeSpecies)
+                          DropdownMenuItem(value: s, child: Text(vk(context, 'vastuTree', s))),
+                      ],
+                      onChanged: (v) => setState(() => _species = v ?? _species),
+                    ),
+                  _SaveStatus(plan, onReload: _reload),
                 ],
-                if (picked != null)
-                  OutlinedButton.icon(
-                    onPressed: _deletePicked,
-                    icon: const Icon(Icons.delete_outline),
-                    label: Text(l.remove),
-                  ),
-              ],
+              ),
             ),
             Padding(
               padding: const EdgeInsets.fromLTRB(12, 0, 12, 4),
-              child: Text(_hint(context), style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+              // always two lines high, for the same reason
+              child: Stack(
+                children: [
+                  ExcludeSemantics(
+                    child: Opacity(opacity: 0, child: Text(' \n ', style: context.text.bodySmall)),
+                  ),
+                  Text(_hint(context), style: context.text.bodySmall, maxLines: 2, overflow: TextOverflow.ellipsis),
+                ],
+              ),
             ),
             Expanded(
               child: PlanCanvas(
@@ -274,12 +306,12 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
                 roomType: _room,
                 species: _species,
                 snap: _snap,
-                draft: _draft,
+                draft: plan.draft,
                 picked: picked,
                 onPicked: (p) => setState(() => _picked = p),
-                onDraft: (d) => setState(() => _draft = d),
+                onDraft: plan.setDraft,
                 backdrop: _image,
-                backdropWidth: _imageWidth,
+                backdropWidth: _imageWidth * (plan.data['units'] == 'm' ? feetInMetres : 1),
               ),
             ),
             _Strip(
@@ -287,13 +319,13 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
                 IconButton(
                   key: const ValueKey('undo'),
                   tooltip: l.vastuUndo,
-                  onPressed: plan.canUndo ? plan.undo : null,
+                  onPressed: plan.canUndo ? () => _history(plan.undo) : null,
                   icon: const Icon(Icons.undo),
                 ),
                 IconButton(
                   key: const ValueKey('redo'),
                   tooltip: l.vastuRedo,
-                  onPressed: plan.canRedo ? plan.redo : null,
+                  onPressed: plan.canRedo ? () => _history(plan.redo) : null,
                   icon: const Icon(Icons.redo),
                 ),
                 IconButton(
@@ -314,12 +346,12 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
                 FilterChip(label: Text(l.vastuSnap), selected: _snap, onSelected: (v) => setState(() => _snap = v)),
                 OutlinedButton.icon(
                   key: const ValueKey('siteDetails'),
-                  onPressed: () => _sheet(_Details(plan: plan)),
+                  onPressed: () => _sheet(() => _Details(plan: plan)),
                   icon: const Icon(Icons.tune),
                   label: Text(l.vastuDetails),
                 ),
                 OutlinedButton.icon(
-                  onPressed: () => _sheet(_Rooms(plan: plan)),
+                  onPressed: () => _sheet(() => _Rooms(plan: plan, onRemoved: () => setState(() => _picked = null))),
                   icon: const Icon(Icons.list),
                   label: Text(l.vastuRoomList),
                 ),
@@ -351,6 +383,19 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
     );
   }
 
+  /// Undo and redo may remove or reorder what was selected.
+  void _history(void Function() step) {
+    step();
+    setState(() => _picked = null);
+  }
+
+  Future<void> _reload() async {
+    final l = context.l;
+    if (!await confirm(context, l.vastuReload, l.vastuReloadAsk, l.vastuReload)) return;
+    setState(() => _picked = null);
+    await plan.load();
+  }
+
   bool _exists(Picked p) => switch (p.kind) {
     'room' => p.index < plan.rooms.length,
     'tree' => p.index < plan.trees.length,
@@ -370,26 +415,48 @@ class _PlanTabState extends ConsumerState<PlanTab> with Busy, AutomaticKeepAlive
   }
 }
 
-/// One row of controls that scrolls sideways, so that the drawing keeps its height.
-class _Strip extends StatelessWidget {
+/// One row of controls that scrolls sideways, so that the drawing keeps its height. The bar below shows that more
+/// is out of sight.
+class _Strip extends StatefulWidget {
   const _Strip({required this.children});
 
   final List<Widget> children;
 
   @override
-  Widget build(BuildContext context) => SingleChildScrollView(
-    scrollDirection: Axis.horizontal,
-    padding: const EdgeInsets.symmetric(horizontal: 8),
-    child: Row(
-      children: [for (final c in children) Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: c)],
+  State<_Strip> createState() => _StripState();
+}
+
+class _StripState extends State<_Strip> {
+  final _scroll = ScrollController();
+
+  @override
+  void dispose() {
+    _scroll.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => Scrollbar(
+    controller: _scroll,
+    thumbVisibility: true,
+    child: SingleChildScrollView(
+      controller: _scroll,
+      scrollDirection: Axis.horizontal,
+      padding: const EdgeInsets.fromLTRB(8, 0, 8, 6),
+      child: Row(
+        children: [
+          for (final c in widget.children) Padding(padding: const EdgeInsets.symmetric(horizontal: 4), child: c),
+        ],
+      ),
     ),
   );
 }
 
 class _SaveStatus extends StatelessWidget {
-  const _SaveStatus(this.plan);
+  const _SaveStatus(this.plan, {required this.onReload});
 
   final PlanController plan;
+  final VoidCallback onReload;
 
   @override
   Widget build(BuildContext context) {
@@ -409,7 +476,6 @@ class _SaveStatus extends StatelessWidget {
           const SizedBox(width: 4),
           Text(text, style: context.text.bodySmall),
           if (plan.state == SaveState.failed) TextButton(onPressed: plan.flush, child: Text(l.retry)),
-          if (plan.state == SaveState.conflict) TextButton(onPressed: plan.load, child: Text(l.vastuReload)),
         ],
       ),
     );
@@ -472,9 +538,10 @@ class _SizeDialogState extends State<_SizeDialog> {
 
 /// The rooms as a list, for screen readers and for exact changes.
 class _Rooms extends StatelessWidget {
-  const _Rooms({required this.plan});
+  const _Rooms({required this.plan, required this.onRemoved});
 
   final PlanController plan;
+  final VoidCallback onRemoved;
 
   @override
   Widget build(BuildContext context) {
@@ -486,11 +553,15 @@ class _Rooms extends StatelessWidget {
         if (plan.rooms.isEmpty) Text(l.vastuNoRooms),
         for (var i = 0; i < plan.rooms.length; i++)
           ListTile(
+            key: ObjectKey(plan.rooms[i]),
             title: Text(vk(context, 'vastuRoom', (plan.rooms[i] as Map)['type'])),
             trailing: IconButton(
               tooltip: '${l.remove}: ${vk(context, 'vastuRoom', (plan.rooms[i] as Map)['type'])}',
               icon: const Icon(Icons.delete_outline),
-              onPressed: () => plan.edit((d) => (d['rooms'] as List).removeAt(i)),
+              onPressed: () {
+                onRemoved();
+                plan.edit((d) => (d['rooms'] as List).removeAt(i));
+              },
             ),
           ),
       ],
@@ -541,17 +612,20 @@ class _Details extends ConsumerWidget {
               label: l.vastuUnits,
               options: {'ft': l.vastuUnit_ft, 'm': l.vastuUnit_m},
               value: plan.data['units'] as String?,
-              onChanged: (v) => plan.edit((d) => d['units'] = v),
+              onChanged: (v) {
+                if (v != null) plan.setUnits(v);
+              },
             ),
             heading(l.vastuToolNorth),
             TextFormField(
-              key: ValueKey('north${plan.north}'),
+              key: const ValueKey('northDegrees'),
               initialValue: '${plan.north.round()}',
               keyboardType: TextInputType.number,
               decoration: InputDecoration(labelText: l.vastuNorthDegrees),
-              onFieldSubmitted: (v) {
+              // saved as it is typed: closing the sheet or moving on keeps it
+              onChanged: (v) {
                 final n = number(v);
-                if (n != null) plan.edit((d) => d['north_deg'] = n % 360);
+                if (n != null && n >= 0 && n <= 360) plan.edit((d) => d['north_deg'] = n % 360);
               },
             ),
             heading(l.vastuSlope),
@@ -587,6 +661,7 @@ class _Details extends ConsumerWidget {
               Padding(
                 padding: const EdgeInsets.only(top: 12),
                 child: TextFormField(
+                  key: ValueKey('$key${plan.data['units']}'),
                   initialValue: '${plan.data[key] ?? ''}',
                   keyboardType: const TextInputType.numberWithOptions(decimal: true),
                   decoration: InputDecoration(labelText: label),

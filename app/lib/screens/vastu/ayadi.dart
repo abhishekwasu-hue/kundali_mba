@@ -18,7 +18,11 @@ class AyadiTab extends ConsumerStatefulWidget {
   ConsumerState<AyadiTab> createState() => _AyadiState();
 }
 
-class _AyadiState extends ConsumerState<AyadiTab> with Busy {
+class _AyadiState extends ConsumerState<AyadiTab> with Busy, AutomaticKeepAliveClientMixin {
+  // what was typed and calculated survives a visit to another tab
+  @override
+  bool get wantKeepAlive => true;
+
   final _length = TextEditingController(), _breadth = TextEditingController();
   String _unit = 'hasta';
   int _star = 0; // 0 = from the owner's kundli
@@ -77,6 +81,7 @@ class _AyadiState extends ConsumerState<AyadiTab> with Busy {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
     final result = _result;
@@ -136,14 +141,20 @@ class _AyadiState extends ConsumerState<AyadiTab> with Busy {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(
-                            '${vk(context, 'vastuAyadi', id)}: ${digits(asJson(values[id])['value'] ?? '', lang)}',
+                            [
+                              '${vk(context, 'vastuAyadi', id)}: ${digits(asJson(values[id])['value'] ?? '', lang)}',
+                              // the star, weekday, tithi and so on by name, not only by number
+                              if (id != 'aya' && id != 'vyaya') _name(asJson(values[id])['name'], lang),
+                            ].where((t) => t.isNotEmpty).join(' · '),
                             style: context.text.titleSmall,
                           ),
-                          Text(_name(asJson(values[id])['text'] ?? asJson(values[id])['name'], lang)),
+                          if (_name(asJson(values[id])['text'], lang).isNotEmpty)
+                            Text(_name(asJson(values[id])['text'], lang)),
                           _verdict(context, asJson(values[id])['favourable']),
                         ],
                       ),
                     ),
+                Text(l.vastuAyadiNote, style: context.text.bodySmall),
                 const Divider(),
                 BandTag(
                   result['aya_gt_vyaya'] == true ? 'favourable' : 'needs_attention',
