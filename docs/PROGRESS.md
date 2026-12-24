@@ -53,3 +53,14 @@
 | G store and puja, E.14 live sessions (M8) | yes | yes; no shipping adapter; no card gateway in the Android app; never run against a real LiveKit | see `modules/G_store.md`; store and order paths 100% branch coverage, PostgreSQL | not yet | `screenshots/store/` | `store`, `puja`, `live_sessions` off |
 | L | yes | no | no | no | no | `config/features.yaml` |
 | M9 hardening and launch preparation | n/a | web end-to-end in CI, debug APK, encrypted backup and restore test, readiness/metrics, launch checklist, licence inventory, all-charts validator; iOS not prepared, no emulator test, no new load test | 912 pytest (1 skipped), 77 Flutter, web e2e, restore test, validator 198 reports | not yet | n/a | n/a |
+
+## Vastu module (PROMPT_09, 2026-12-24)
+
+Built: property profiles, compass with declination (WMM2025), plan editor, mandala overlay (81/64), checks with sources,
+Ayadi with dimension finder, building muhurtas, site guide, learn articles (mr/hi/en), PDF report, sharing with a Vastu
+expert. Contract: `docs/modules/vastu.md`. Flags: `vastu` on; `vastu_report`, `vastu_experts`, `vastu_modern`, `vastu_map`
+off. Rules: 159 (156 read in the source, 3 not). Review: `docs/review/vastu/DEFECTS.md`; samples and screenshots:
+`docs/review/vastu/`, `docs/screenshots/vastu/`.
+
+Not done: buying the report is not wired (V19); no modern-source rules and no map tiles; the compass was never run on a
+real phone; no scholar has checked the Sanskrit readings and no native speaker the Marathi and Hindi.
