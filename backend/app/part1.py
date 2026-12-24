@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from backend import i18n
 from backend.findings import Report
 from backend.narrator.composer import phrases
-from engine.constants import NAKSHATRAS, PLANETS, SEVEN, SIGNS
+from engine.constants import PLANETS, SEVEN, SIGNS
 from engine.models import Chart, Transits
 
 # engine dignity value -> glossary term
@@ -125,18 +125,18 @@ def _sign_of(chart: Chart, n: int) -> int:
     return (base + n - 1) % 12
 
 
-def panchang_card(p, lang: str, day: date) -> dict:
-    karana = i18n.name("karanas", p.karana, lang)
-    tithi = 30 if p.tithi == 30 else (p.tithi - 1) % 15 + 1
+def panchang_card(full: dict, lang: str, day: date) -> dict:
+    """The day's panchang as on the full page: the civil date's weekday and what runs at its sunrise."""
+    tithi = full["tithi"][0]["number"]
     return {
         "date": i18n.fmt_date(day, lang),
-        "vara": i18n.name("weekdays", p.vara, lang),
-        "paksha": i18n.name("terms", f"{p.paksha}_paksha", lang),
-        "tithi": i18n.name("tithis", tithi, lang),
-        "nakshatra": i18n.name("nakshatras", NAKSHATRAS[p.nakshatra], lang),
-        "yoga": i18n.name("nitya_yogas", p.yoga, lang),
-        "karana": karana,
-        "moon_sign": i18n.name("signs", SIGNS[p.moon_sign], lang),
-        "sunrise": i18n.num(f"{p.sunrise:%H:%M}", lang) if p.sunrise else "",
-        "sunset": i18n.num(f"{p.sunset:%H:%M}", lang) if p.sunset else "",
+        "vara": i18n.name("weekdays", full["vara"], lang),
+        "paksha": i18n.name("terms", f"{'shukla' if tithi <= 15 else 'krishna'}_paksha", lang),
+        "tithi": i18n.name("tithis", 30 if tithi == 30 else (tithi - 1) % 15 + 1, lang),
+        "nakshatra": i18n.name("nakshatras", full["nakshatra"][0]["id"], lang),
+        "yoga": i18n.name("nitya_yogas", full["yoga"][0]["number"], lang),
+        "karana": i18n.name("karanas", full["karana"][0]["id"], lang),
+        "moon_sign": i18n.name("signs", SIGNS[full["moon_sign"]], lang),
+        "sunrise": i18n.num(full["sunrise"][11:16], lang),
+        "sunset": i18n.num(full["sunset"][11:16], lang),
     }

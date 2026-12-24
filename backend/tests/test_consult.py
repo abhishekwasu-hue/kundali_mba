@@ -1855,3 +1855,27 @@ def test_ending_bills_a_quiet_other_side_to_its_last_sign(pair, ender, quiet, bi
 ])  # fmt: skip
 def test_invisible_and_compatibility_characters_hide_nothing(text):
     assert moderation.flags(text)
+
+
+def test_sec03_no_moderation_or_interview_of_oneself(pair, monkeypatch):
+    client, user, astro, astro_id, clock, admin = pair
+    one = start(client, user, astro, astro_id)
+    ok(client.post(f"{API}/sessions/{one}/report", json={"reason": "rude words"}, headers=user), 201)
+    clock.pass_(10)
+    act(client, user, one, "end")
+    review = ok(client.post(f"{API}/sessions/{one}/review", json={"stars": 1}, headers=user), 201)
+    with db.session() as s:
+        s.add(db.UserRole(user_id=uid(client, astro), role="moderator"))
+        s.commit()
+    mine = sign_in(client, monkeypatch, "astro@example.com")
+    flag = ok(client.get(f"{API}/admin/moderation", headers=mine))["items"][0]["id"]
+    for action in ("dismiss", "strike"):
+        refused(client.post(f"{API}/admin/moderation/{flag}", json={"action": action}, headers=mine),
+                403, "notYourself")  # fmt: skip
+    for action in ("publish", "reject"):
+        refused(client.post(f"{API}/admin/reviews/{review['id']}", json={"action": action}, headers=mine),
+                403, "notYourself")  # fmt: skip
+    path = f"{API}/admin/astrologers/{astro_id}"
+    refused(client.post(f"{path}/interview", json={"at": "2027-01-05T10:00:00Z"}, headers=mine), 403, "notYourself")
+    refused(client.post(f"{path}/test-review", json={"scores": SCORES}, headers=mine), 403, "notYourself")
+    ok(client.post(f"{API}/admin/moderation/{flag}", json={"action": "dismiss"}, headers=admin))

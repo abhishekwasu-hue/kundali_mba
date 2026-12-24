@@ -1,26 +1,73 @@
-"""Guards for the calculations that take seconds: a few at a time, and each public result made only once."""
+"""Guards for the calculations that take seconds: a few at a time, and each public result made only once.
+
+Nothing here makes a request wait for its turn: a waiting request holds a server thread, and enough of them stop
+every other route."""
 
 import threading
-from collections import OrderedDict
+from collections import Counter, OrderedDict
 from collections.abc import Callable, Hashable
 from contextlib import contextmanager
 
 from fastapi import HTTPException
 
+from backend.app.config import get_settings
+from backend.app.security import limiter
+
 AT_ONCE = 2
 WAIT_SECONDS = 60
+CALCS_AT_ONCE = 4  # full report calculations, about a second of CPU each
+RENDER_QUEUE = 4  # browser renders that may wait for one of the `pdf_workers`
+RENDERS_PER_PERSON = 2
 
 _gate = threading.BoundedSemaphore(AT_ONCE)
+_calc_gate = threading.BoundedSemaphore(CALCS_AT_ONCE)
+_renders: Counter = Counter()
+_renders_lock = threading.Lock()
 
 
 @contextmanager
-def slot():
-    if not _gate.acquire(blocking=False):
+def _admit(gate: threading.BoundedSemaphore):
+    if not gate.acquire(blocking=False):
         raise HTTPException(503, "busy")
     try:
         yield
     finally:
-        _gate.release()
+        gate.release()
+
+
+def slot():
+    return _admit(_gate)
+
+
+def calculation():
+    return _admit(_calc_gate)
+
+
+@contextmanager
+def render(person: str):
+    """Admission to the browser: one person has at most a few renders going, and only a few wait for it in all."""
+    with _renders_lock:
+        if _renders[person] >= RENDERS_PER_PERSON:
+            raise HTTPException(429, "rateLimited")
+        if _renders.total() >= get_settings().pdf_workers + RENDER_QUEUE:
+            raise HTTPException(503, "busy")
+        _renders[person] += 1
+    try:
+        yield
+    finally:
+        with _renders_lock:
+            _renders[person] -= 1
+            if not _renders[person]:
+                del _renders[person]
+
+
+@contextmanager
+def pdf_slot(user_id: str):
+    """Every PDF download. A request turned away as busy is not counted against the hourly limit."""
+    with render(user_id):
+        if not limiter.allow(f"pdf:{user_id}", get_settings().pdf_limit_per_hour):
+            raise HTTPException(429, "rateLimited")
+        yield
 
 
 class Shared:

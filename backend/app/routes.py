@@ -1,7 +1,8 @@
 """HTTP endpoints under /api/v1."""
 
 import json
-from datetime import datetime, timedelta
+from datetime import UTC, timedelta
+from zoneinfo import ZoneInfo
 
 from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
 from sqlalchemy import delete, func, select
@@ -9,11 +10,13 @@ from sqlalchemy.orm import Session
 
 from backend import i18n
 from backend.app import accounts, gazetteer, notices, otp, service
+from backend.app import heavy as load
 from backend.app import privacy as account_data
 from backend.app.config import get_settings
 from backend.app.db import Job, Kundli, ReportCost, User, now
-from backend.app.deps import DB, Me, Recent, current_user, issue_token, require, throttle
+from backend.app.deps import DB, Me, Recent, client_of, current_user, issue_token, require, throttle, write_limit
 from backend.app.flags import flags
+from backend.app.free import panchang_of
 from backend.app.mail import get_sender
 from backend.app.money.gateway import NotConfigured, get_gateway, get_store
 from backend.app.part1 import panchang_card
@@ -30,11 +33,9 @@ from backend.app.security import (
 )
 from backend.app.signin import sign_in
 from backend.narrator.schema import Lang
-from engine import BirthInput, compute_chart
+from engine import compute_chart
 from engine.ephemeris import EphemerisRangeError
-from engine.models import EngineSettings
-from engine.panchang import panchang
-from engine.timezones import TimeZoneError, jd_to_datetime, resolve_time
+from engine.timezones import TimeZoneError, resolve_time, zone_for
 
 router = APIRouter(prefix="/api/v1")
 
@@ -111,15 +112,12 @@ def preview(request: Request, body: PreviewRequest):
 
 @router.get("/panchang/today")
 def panchang_today(
-    lat: float = Query(18.52, ge=-66.5, le=66.5), lon: float = Query(73.86, ge=-180, le=180), lang: Lang = "en"
-):
-    utc = now()
-    local = resolve_time(BirthInput(birth_date=utc.date(), birth_time=utc.time(), latitude=lat, longitude=lon))
-    offset = local.utc_offset_minutes
-    today = (utc + timedelta(minutes=offset)).date()
-    jd = (utc - datetime(2000, 1, 1, 12)).total_seconds() / 86400 + 2451545.0
-    assert jd_to_datetime(jd)  # noqa: S101 - same epoch as the engine
-    return panchang_card(panchang(jd, lat, lon, offset, EngineSettings()), lang, today)
+    request: Request, lat: float = Query(18.52, ge=-66.5, le=66.5), lon: float = Query(73.86, ge=-180, le=180),
+    lang: Lang = "en",
+):  # fmt: skip
+    throttle(request, "panchang", 600)
+    today = engine_call(lambda: now().replace(tzinfo=UTC).astimezone(ZoneInfo(zone_for(lat, lon))).date())
+    return panchang_card(panchang_of(today, lat, lon, None), lang, today)
 
 
 # -- accounts ----------------------------------------------------------------------------------------------
@@ -153,7 +151,7 @@ def otp_verify(request: Request, db: DB, body: EmailVerify, authorization: str =
     throttle(request, "otp-verify", 30)
     address = body.email.strip().lower()
     digest = keyed_hash("email:" + address)
-    otp.redeem(db, digest, body.code)
+    otp.redeem(db, digest, body.code, client_of(request))
     return sign_in(db, authorization, "email_hash", digest, encrypted=encrypt(address), link=body.link, proven=True)
 
 
@@ -190,9 +188,10 @@ def create_kundli(request: Request, db: DB, me: Me, body: KundliRequest):
         and born <= day <= max(now().date(), born + timedelta(days=round(120 * 365.25)))
     ):
         raise HTTPException(422, "reportDateRange")
-    throttle(request, "kundli", get_settings().generate_limit_per_hour)
-    notices.record_kundli(db, me, body)  # committed together with the kundli
-    kundli = engine_call(service.create_kundli, db, me, body)
+    with load.calculation():
+        throttle(request, "kundli", get_settings().generate_limit_per_hour)  # busy is not charged
+        notices.record_kundli(db, me, body)  # committed together with the kundli
+        kundli = engine_call(service.create_kundli, db, me, body)
     return {"id": kundli.id, "status": kundli.status}
 
 
@@ -213,14 +212,15 @@ def get_kundli(kundli_id: str, db: DB, me: Me):
     return account_data.document(_owned(db, Kundli, kundli_id, me))
 
 
-@router.post("/kundli/{kundli_id}/questions/{number}/topic", status_code=204)
+@router.post("/kundli/{kundli_id}/questions/{number}/topic", status_code=204, dependencies=[write_limit])
 def choose_topic(kundli_id: str, number: int, db: DB, me: Me, body: TopicChoice):
     kundli = _owned(db, Kundli, kundli_id, me)
     sections = (decrypt(kundli.result_enc)["analysis"] or {}).get("sections") or []
     chosen = next((s for s in sections if s["id"] == f"question_{number}"), None)
     if not chosen or body.topic not in chosen.get("choices", []):
         raise HTTPException(404, "notFound")
-    engine_call(service.choose_topic, db, kundli, number, body.topic)
+    with load.calculation():
+        engine_call(service.choose_topic, db, kundli, number, body.topic)
 
 
 @router.delete("/kundli/{kundli_id}", status_code=204)
@@ -240,12 +240,14 @@ def pdf_key(kundli_id: str, db: DB, me: Me):
 
 @router.get("/kundli/{kundli_id}/pdf")
 def get_pdf(
+    request: Request,
     kundli_id: str,
     db: DB,
     theme: str = Query("light", pattern="^(light|dark)$"),
     key: str = Query("", max_length=200),
     authorization: str = Header(""),
 ):
+    throttle(request, "pdf", 120)
     if key:
         if not check_download_key(key, kundli_id):
             raise HTTPException(401, "not signed in")
@@ -255,7 +257,8 @@ def get_pdf(
     else:
         row = _owned(db, Kundli, kundli_id, current_user(db, authorization))
     document = account_data.document(row)
-    pdf = render_pdf(document, row.lang, theme)
+    with load.pdf_slot(row.user_id):
+        pdf = render_pdf(document, row.lang, theme)
     filename = pdf_filename(document["name"], row.lang)
     return Response(pdf, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})  # fmt: skip

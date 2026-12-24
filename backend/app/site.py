@@ -20,13 +20,11 @@ from backend.app.consult.models import Astrologer, AstrologerRate
 from backend.app.consult.onboarding import rates_of, untag
 from backend.app.deps import DB, throttle
 from backend.app.flags import feature, flags
-from backend.app.free import CONTENT, SLUG, _article, horoscope_facts, today_ist
+from backend.app.free import CONTENT, SLUG, _article, horoscope_facts, panchang_of, today_ist
 from backend.app.part1 import panchang_card
 from backend.app.staff import support
 from backend.i18n import LANGS
 from engine.constants import SIGNS
-from engine.models import EngineSettings
-from engine.panchang import panchang
 
 FOLDER = Path(__file__).resolve().parent / "site_templates"
 FONTS = Path(__file__).resolve().parents[1] / "report_templates" / "fonts"
@@ -130,8 +128,7 @@ def _pages(lang: str) -> APIRouter:
     def today_panchang(request: Request, db: DB):
         _need(db, "panchang")
         day = today_ist()
-        jd = day.toordinal() + 1721424.5
-        card = panchang_card(panchang(jd, 18.52, 73.86, 330, EngineSettings()), lang, day)
+        card = panchang_card(panchang_of(day, 18.52, 73.86, None), lang, day)
         rows = [("date", card["date"]), ("tithi", f"{card['paksha']} {card['tithi']}"),
                 ("nakshatra", card["nakshatra"]), ("yogaName", card["yoga"]), ("karana", card["karana"]),
                 ("moonSign", card["moon_sign"]), ("sunrise", card["sunrise"]), ("sunset", card["sunset"])]  # fmt: skip
