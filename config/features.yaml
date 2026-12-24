@@ -32,6 +32,8 @@ email_notices: false
 whatsapp: false
 referrals: false
 share_cards: false
+coupons: false
+banners: false
 admin: true
 support: true
 public_site: false

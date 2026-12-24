@@ -146,8 +146,7 @@ def create_intent(db: Session, user: User, quote: Quote, target_id: str = "") ->
              "amount_paise": quote.total_paise, "currency": quote.currency}  # fmt: skip
     if quote.path == "blocked":
         raise HTTPException(409, "paymentPathBlocked")
-    if quote.coupon:  # the per-person limit is decided under the person's lock
-        ledger.lock_wallet(db, user.id)
+    if quote.coupon:  # before the provider is asked, without a lock
         billing.check_coupon_uses(db, user.id, quote.coupon)
     try:
         if quote.path == "gateway":
@@ -165,7 +164,7 @@ def create_intent(db: Session, user: User, quote: Quote, target_id: str = "") ->
                 if plan_amount != full:  # the gateway would charge something else than the price shown
                     log.error("a gateway plan does not match its price")
                     raise HTTPException(409, "planUnavailable")
-                offer = (billing.coupon_rule(db, quote.coupon) or {}).get("gateway_offer_id", "")
+                offer = billing.coupon_rule(db, quote.coupon).gateway_offer_id if quote.coupon else ""
                 payment.provider_ref = gateway.create_subscription(item["gateway_plan_id"], count, offer)
                 reply["gateway"] = {"key_id": gateway.key_id, "subscription_id": payment.provider_ref}
             else:
@@ -187,6 +186,9 @@ def create_intent(db: Session, user: User, quote: Quote, target_id: str = "") ->
                 reply["store"]["base_plan_id"] = plan
     except NotConfigured as error:
         raise HTTPException(503, "paymentsUnavailable") from error
+    if quote.coupon:  # decided under the locks, now that no call is waiting; a refusal leaves an unused gateway order
+        ledger.lock_wallet(db, user.id)
+        billing.check_coupon_uses(db, user.id, quote.coupon, lock=True)
     db.add(payment)
     db.flush()
     return payment, reply
@@ -202,7 +204,7 @@ def pay_from_wallet(db: Session, user: User, quote: Quote, target_id: str) -> Pa
     )  # fmt: skip
     if quote.coupon:
         ledger.lock_wallet(db, user.id)
-        billing.check_coupon_uses(db, user.id, quote.coupon)
+        billing.check_coupon_uses(db, user.id, quote.coupon, lock=True)
     db.add(payment)
     db.flush()
     try:
@@ -263,15 +265,15 @@ def subscription_mismatch(db: Session, order: Payment, payment_ref: str, amount:
 
 def over_coupon_limit(db: Session, payment: Payment, quote: Quote) -> bool:
     """Checked again when the money arrives, under the person's lock. Renewals of a granted charge are not uses."""
-    limit = (billing.coupon_rule(db, quote.coupon) or {}).get("uses_per_user") if quote.coupon else None
-    if not limit:
+    if not quote.coupon:
         return False
     ledger.lock_wallet(db, payment.user_id)
     earlier = select(Payment.id).where(Payment.quote_id == quote.id, Payment.id != payment.id,
                                        Payment.status.in_(PAID), Payment.ungranted.is_(False))  # fmt: skip
     if db.scalar(earlier.limit(1)):
         return False
-    return billing.coupon_uses(db, payment.user_id, quote.coupon, but_quote=quote.id, held=False) >= limit
+    rule = billing.coupon_rule(db, quote.coupon, lock=True)
+    return billing.coupon_used_up(db, rule, payment.user_id, but_quote=quote.id, held=False)
 
 
 def capture(db: Session, provider: str, order_ref: str, payment_ref: str, amount: int, currency: str,

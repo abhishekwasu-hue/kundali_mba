@@ -159,6 +159,16 @@ def user(client, monkeypatch, admin):
     return sign_in(client, monkeypatch)
 
 
+def coupons(rules: dict) -> None:
+    """Coupons as an admin would have made them, and the module switched on."""
+    with db.session() as s:
+        s.merge(db.FeatureFlag(name="coupons", enabled=True))
+        for code, rule in rules.items():
+            rule = {"percent_off": 0, "paise_off": 0, "products": "report,subscription", **rule}
+            s.add(m.Coupon(code=code, created_by="test", **rule))
+        s.commit()
+
+
 def use_files(monkeypatch, tmp_path, billing_patch=None, reports_patch=None):
     """Copies of the two config files with changes."""
     import yaml
@@ -394,14 +404,11 @@ def test_catalogue_quotes_and_coupons(client, monkeypatch, user, tmp_path):
     ask(422, product="wallet_recharge")
     assert ask(422, coupon="NO")["detail"] == "badCoupon"
 
-    def coupons(data):
-        data["coupons"] = {
-            "TEN": {"percent_off": 10, "uses_per_user": 1}, "FLAT": {"paise_off": 100000},
-            "OLD": {"percent_off": 10, "expires_on": "2020-01-01"},
-            "SUBS": {"percent_off": 10, "products": ["subscription"]},
-        }  # fmt: skip
-
-    use_files(monkeypatch, tmp_path, coupons)
+    coupons({
+        "TEN": {"percent_off": 10, "uses_per_user": 1}, "FLAT": {"paise_off": 100000},
+        "OLD": {"percent_off": 10, "ends_at": datetime(2020, 1, 1)},
+        "SUBS": {"percent_off": 10, "products": "subscription"},
+    })  # fmt: skip
     assert ask(coupon="TEN")["discount_paise"] == 1990 and ask(coupon="FLAT")["total_paise"] == 100
     for code in ("OLD", "SUBS"):
         ask(422, coupon=code)
@@ -1313,11 +1320,11 @@ def test_1_cancel_and_deletion_follow_the_mandate_not_the_status(client, user, p
 
 
 def test_2_subscription_price_coupon_and_plan_amount(client, user, admin, plans, monkeypatch, tmp_path):
-    def coupons(data):
+    def patch(data):
         data["plans"]["monthly"]["gateway_plan_id"] = "plan_9900"
-        data["coupons"] = {"PLAIN": {"percent_off": 10}, "OFFER": {"percent_off": 10, "gateway_offer_id": "offer_1"}}
 
-    use_files(monkeypatch, tmp_path, coupons)
+    use_files(monkeypatch, tmp_path, patch)
+    coupons({"PLAIN": {"percent_off": 10}, "OFFER": {"percent_off": 10, "gateway_offer_id": "offer_1"}})
     assert subscribe(client, user, 422, coupon="PLAIN")["detail"] == "badCoupon"
     made = subscribe(client, user, coupon="OFFER")
     assert made["quote"]["total_paise"] == 8910
@@ -1575,10 +1582,7 @@ def test_7_captures_that_cannot_be_recorded_only_alert(client, user):
 
 
 def test_8_a_coupon_use_is_held_by_an_open_order(client, user, monkeypatch, tmp_path):
-    def coupons(data):
-        data["coupons"] = {"ONCE": {"percent_off": 10, "uses_per_user": 1}}
-
-    use_files(monkeypatch, tmp_path, coupons)
+    coupons({"ONCE": {"percent_off": 10, "uses_per_user": 1}})
     pid = profile(client, user)
     quotes = [
         client.post(
@@ -1598,11 +1602,11 @@ def test_8_a_coupon_use_is_held_by_an_open_order(client, user, monkeypatch, tmp_
 
 
 def test_8_coupon_limit_also_holds_for_wallet_orders(client, user, monkeypatch, tmp_path):
-    def coupons(data):
-        data["coupons"] = {"ONCE": {"paise_off": 100, "uses_per_user": 1}}
+    def patch(data):
         data["trust_web_platform"] = True
 
-    use_files(monkeypatch, tmp_path, coupons)
+    use_files(monkeypatch, tmp_path, patch)
+    coupons({"ONCE": {"paise_off": 100, "uses_per_user": 1}})
     recharge(client, user, 50000)
     pid = profile(client, user)
     order(client, user, pid, coupon="ONCE", pay_with="wallet")
@@ -1779,11 +1783,11 @@ def test_A_a_refused_automatic_refund_stays_owed(client, user, admin, monkeypatc
 
 
 def test_B_a_first_charge_coupon_does_not_break_renewals(client, user, plans, cancels, monkeypatch, tmp_path):
-    def coupons(data):
+    def patch(data):
         data["plans"]["monthly"]["gateway_plan_id"] = "plan_9900"
-        data["coupons"] = {"OFFER": {"percent_off": 10, "gateway_offer_id": "offer_1", "uses_per_user": 1}}
 
-    use_files(monkeypatch, tmp_path, coupons)
+    use_files(monkeypatch, tmp_path, patch)
+    coupons({"OFFER": {"percent_off": 10, "gateway_offer_id": "offer_1", "uses_per_user": 1}})
     sub = subscribe(client, user, coupon="OFFER")
     charged(client, sub, "pay_1", amount=8910)
     charged(client, sub, "pay_2", amount=8910)  # an offer that goes on
@@ -1805,11 +1809,11 @@ def test_B_a_first_charge_coupon_does_not_break_renewals(client, user, plans, ca
 
 
 def test_C_the_coupon_limit_holds_when_the_money_arrives(client, user, plans, cancels, monkeypatch, tmp_path):
-    def coupons(data):
+    def patch(data):
         data["plans"]["monthly"]["gateway_plan_id"] = "plan_9900"
-        data["coupons"] = {"ONCE": {"percent_off": 10, "uses_per_user": 1, "gateway_offer_id": "offer_1"}}
 
-    use_files(monkeypatch, tmp_path, coupons)
+    use_files(monkeypatch, tmp_path, patch)
+    coupons({"ONCE": {"percent_off": 10, "uses_per_user": 1, "gateway_offer_id": "offer_1"}})
     pid = profile(client, user)
 
     def quote(product="report", product_id="career"):

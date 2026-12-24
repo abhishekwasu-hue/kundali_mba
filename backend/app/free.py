@@ -15,7 +15,7 @@ from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 
-from backend.app import free_narrator, notices, pdf
+from backend.app import cms, free_narrator, notices, pdf
 from backend.app import heavy as load
 from backend.app.config import get_settings
 from backend.app.db import HoroscopeCache, Matching, MuhurtaSearch, Profile, SentenceSeen, now
@@ -498,22 +498,23 @@ def delete_muhurta(search_id: str, db: DB, me: Me):
 # -- learn -------------------------------------------------------------------------------------------------
 
 
-def _article(path: Path) -> dict:
-    body = path.read_text(encoding="utf-8")
+def _article(db, lang: str, path: Path) -> dict:
+    edited = cms.live(db, f"learn:{path.stem}", lang)
+    body = edited["body"] if edited else path.read_text(encoding="utf-8")
     title = next((line[2:].strip() for line in body.splitlines() if line.startswith("# ")), path.stem)
     return {"slug": path.stem, "title": title, "body": body}
 
 
 @router.get("/learn", dependencies=[feature("learn")])
-def learn(lang: Lang = "en"):
-    folder = CONTENT / lang
-    items = [{k: a[k] for k in ("slug", "title")} for a in map(_article, sorted(folder.glob("*.md")))]
+def learn(db: DB, lang: Lang = "en"):
+    articles = (_article(db, lang, p) for p in sorted((CONTENT / lang).glob("*.md")))
+    items = [{k: a[k] for k in ("slug", "title")} for a in articles]
     return {"items": items, "next_cursor": None}
 
 
 @router.get("/learn/{slug}", dependencies=[feature("learn")])
-def learn_article(slug: str, lang: Lang = "en"):
+def learn_article(slug: str, db: DB, lang: Lang = "en"):
     path = CONTENT / lang / f"{slug}.md"
     if not SLUG.fullmatch(slug) or not path.is_file():
         raise HTTPException(404, "not found")
-    return _article(path)
+    return _article(db, lang, path)

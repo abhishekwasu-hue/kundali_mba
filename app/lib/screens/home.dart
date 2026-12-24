@@ -3,6 +3,7 @@ import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../state.dart';
+import '../widgets/banners.dart';
 import '../widgets/common.dart';
 import 'consult/common.dart';
 import 'free/entry.dart';
@@ -68,6 +69,7 @@ class HomeScreen extends ConsumerWidget {
             words,
           ],
           const SizedBox(height: 32),
+          if (ref.watch(flagProvider('banners'))) const Banners(),
           if (ref.watch(flagProvider('panchang'))) const PanchangCard(),
           const FreeTools(),
           if (ref.watch(flagProvider('paid_reports')) ||

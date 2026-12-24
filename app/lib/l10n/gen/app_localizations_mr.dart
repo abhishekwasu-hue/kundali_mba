@@ -3034,6 +3034,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get tooManyOrders => 'तुमच्या पेमेंट न झालेल्या ऑर्डर जास्त आहेत. आधी त्या पूर्ण करा किंवा रद्द करा.';
 
   @override
+  String get couponNotHere => 'इथे अ‍ॅप स्टोअरमार्फत पैसे भरले जातात; कूपन वापरता येत नाही.';
+
+  @override
   String get serverTitle => 'सर्व्हर पत्ता';
 
   @override

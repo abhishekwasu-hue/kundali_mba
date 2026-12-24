@@ -1328,6 +1328,7 @@
  "pastTime": "Choose a time in the future.",
  "cancelOrderInStore": "Cancel this purchase in the app store.",
  "tooManyOrders": "You have too much in unpaid orders. Pay or cancel those first.",
+ "couponNotHere": "Payment here goes through the app store, so coupons cannot be used.",
  "serverTitle": "Server address",
  "serverHint": "Enter an address starting with https://. Changing it signs you out.",
  "serverSave": "Check and save",

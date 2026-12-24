@@ -10,6 +10,7 @@ import '../../payments.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import '../account.dart';
+import '../free/entry.dart';
 import '../pages.dart';
 import 'common.dart';
 import 'paged.dart';
@@ -246,14 +247,15 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
                   ),
               ],
               const SizedBox(height: 12),
-              TextField(
-                controller: _coupon,
-                maxLength: 32,
-                decoration: InputDecoration(labelText: l.couponOptional),
-                onChanged: (_) {
-                  if (_quote != null) setState(() => _quote = null);
-                },
-              ),
+              if (ref.watch(flagProvider('coupons')))
+                TextField(
+                  controller: _coupon,
+                  maxLength: 32,
+                  decoration: InputDecoration(labelText: l.couponOptional),
+                  onChanged: (_) {
+                    if (_quote != null) setState(() => _quote = null);
+                  },
+                ),
               const SizedBox(height: 8),
               FilledButton(onPressed: busy || widget.profiles.isEmpty ? null : _price, child: Text(l.seePrice)),
             ],
