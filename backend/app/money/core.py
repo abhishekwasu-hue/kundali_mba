@@ -593,6 +593,10 @@ def complete_refund(db: Session, payment: Payment, refund: Refund, provider_ref:
         from backend.app.store import orders
 
         orders.refunded(db, payment)
+    if not payment.ungranted and payment.product_type == "physical_service":
+        from backend.app.store import payouts
+
+        payouts.sync(db, payment)
     if db.get(User, payment.user_id):
         notify(db, payment.user_id, "account", "refundDone", {"payment_id": payment.id})
 
@@ -827,6 +831,10 @@ def _correct_refund(db: Session, payment: Payment, refund: Refund) -> None:
 
         if not orders.refund_failed(db, payment) and was_full and not refund.auto:
             orders.unrefunded(db, payment)
+    if payment.product_type == "physical_service":
+        from backend.app.store import payouts
+
+        payouts.sync(db, payment)
     if refund.auto:
         return
     if was_full and payment.product_type == "report":

@@ -5915,6 +5915,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'You have too much in unpaid orders. Pay or cancel those first.'**
   String get tooManyOrders;
+
+  /// No description provided for @storeShippingFee.
+  ///
+  /// In en, this message translates to:
+  /// **'Shipping fee'**
+  String get storeShippingFee;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

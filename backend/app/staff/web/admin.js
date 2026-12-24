@@ -47,7 +47,7 @@ function ask(title, fields) {
     const form = el('form', {method: 'dialog'}, el('h2', {}, t(title)));
     for (const [name, type, extra] of fields) {
       let input;
-      if (type === 'select') input = el('select', {}, ...extra.map((o) => el('option', {value: o}, t(name === 'source' && o === 'email' ? 'email_source' : o))));
+      if (type === 'select') input = el('select', {}, ...extra.map((o) => Array.isArray(o) ? el('option', {value: o[0]}, o[1]) : el('option', {value: o}, t(name === 'source' && o === 'email' ? 'email_source' : o))));
       else if (type === 'textarea') input = el('textarea', {rows: 4});
       else input = el('input', {type: type || 'text'});
       if (extra !== undefined && type !== 'select') input.value = extra;
@@ -260,11 +260,42 @@ const PAGES = {
         return [['edit', () => act('edit', words(full), (v) => put('/admin/store/items/' + i.id, item(i.kind, v)))],
           i.kind === 'physical' && ['stock', () => act('stock', [['delta', 'number'], ['reason']],
             (v) => post(`/admin/store/items/${i.id}/stock`, {delta: Number(v.delta), reason: v.reason}, true))],
+          i.kind === 'puja' && ['partner', async () => {
+            const list = (await get('/admin/partners')).items.filter((x) => x.active);
+            await act('partner', [['partner', 'select', [['', '—'], ...list.map((x) => [x.id, x.name])]]],
+              (v) => put(`/admin/store/items/${i.id}/partner`, {partner_id: v.partner}));
+          }],
           i.kind === 'puja' && ['slot', () => act('slot', [['starts_at', 'datetime-local'], ['capacity', 'number']],
             (v) => post(`/admin/store/items/${i.id}/slots`, {starts_at: new Date(v.starts_at).toISOString(), capacity: Number(v.capacity)}))]];
       }),
       ...section('orders', orders([...paid.items, ...shipped.items, ...returns.items])),
     ];
+  }],
+  partners: [['store.manage', 'money.payout'], async () => {
+    const out = [];
+    const fields = (p) => [['partner_kind', 'select', p.kind === 'pandit' ? ['pandit', 'temple'] : ['temple', 'pandit']],
+      ['name', 'text', p.name || ''], ['contact', 'text', p.contact || ''], ['active', 'select', p.active === false ? ['no', 'yes'] : ['yes', 'no']]];
+    const body = (v) => ({kind: v.partner_kind, name: v.name, contact: v.contact, active: v.active === 'yes'});
+    if (can('store.manage')) {
+      const {items} = await get('/admin/partners');
+      out.push(el('div', {class: 'bar'}, button('add', () => act('add', fields({}), (v) => post('/admin/partners', body(v))))),
+        table(items, (p) => [
+          ['edit', () => act('edit', fields(p), (v) => put('/admin/partners/' + p.id, body(v)))],
+          can('money.config') && ['commission', () => act('commission', [['commission_bps', 'number']], (v) => put(`/admin/partners/${p.id}/commission`, {commission_bps: v.commission_bps === '' ? null : Number(v.commission_bps)}))],
+          can('money.payout') && ['bank', () => act('bank', [['account_name'], ['account_number'], ['ifsc'], ['upi']], (v) => put(`/admin/partners/${p.id}/bank`, v))],
+          can('money.payout') && p.has_bank && ['bank_view', async () => show('bank_view', await get(`/admin/partners/${p.id}/bank`))],
+        ]));
+    }
+    if (can('money.payout')) {
+      const {items} = await get('/admin/partners/payouts/list');
+      const go = async (url) => { await post(url, undefined, true); await route(); say(t('done')); };
+      out.push(...section('payouts', el('div', {class: 'bar'}, button('payout_run', () => go('/admin/partners/payouts/run'))),
+        table(items, (p) => [
+          p.status === 'pending' && ['release', () => act('release', [['reference']], (v) => post(`/admin/partners/payouts/${p.id}/release`, v, true))],
+          p.status !== 'reversed' && ['reverse', () => go(`/admin/partners/payouts/${p.id}/reverse`)],
+        ])));
+    }
+    return out;
   }],
   live: ['store.manage', async () => {
     const {items} = await get('/admin/live');

@@ -9,7 +9,7 @@ from backend.app.security import new_id
 
 SYSTEM = (
     "gateway", "play", "storekit", "revenue", "promo", "refund_clearing", "suspense",
-    "session_hold", "astro_payable", "tax_withheld", "astro_held",
+    "session_hold", "astro_payable", "tax_withheld", "astro_held", "partner_payable", "bank",
 )  # fmt: skip
 REALTIME = {"realtime_session"}
 DIGITAL = {"report", "subscription", "async_consultation", "live_session"}

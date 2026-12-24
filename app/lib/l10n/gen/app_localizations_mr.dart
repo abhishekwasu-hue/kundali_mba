@@ -3032,4 +3032,7 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get tooManyOrders => 'तुमच्या पेमेंट न झालेल्या ऑर्डर जास्त आहेत. आधी त्या पूर्ण करा किंवा रद्द करा.';
+
+  @override
+  String get storeShippingFee => 'वाहतूक शुल्क';
 }

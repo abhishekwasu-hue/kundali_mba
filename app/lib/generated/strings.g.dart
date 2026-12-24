@@ -927,5 +927,6 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'pastTime' => l.pastTime,
       'cancelOrderInStore' => l.cancelOrderInStore,
       'tooManyOrders' => l.tooManyOrders,
+      'storeShippingFee' => l.storeShippingFee,
       _ => l.somethingWrong,
     };

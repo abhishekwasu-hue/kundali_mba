@@ -20,8 +20,8 @@ from backend.app.money import billing, core
 from backend.app.money.gateway import NotConfigured
 from backend.app.money.routes import Platform, buyer, page
 from backend.app.security import decrypt, encrypt, new_id
-from backend.app.store import content, orders
-from backend.app.store.models import LiveSession, PujaSlot, StoreItem, StoreOrder
+from backend.app.store import content, orders, payouts, shipping
+from backend.app.store.models import LiveSession, PujaPartner, PujaSlot, StoreItem, StoreOrder
 
 router = APIRouter(prefix="/api/v1", tags=["G"])
 Key = Annotated[str | None, Header(alias="Idempotency-Key")]
@@ -122,7 +122,9 @@ def items(db: DB, lang: Lang = "mr", kind: Literal["physical", "puja"] = "physic
 def price(db: DB, me: Me, body: Cart):
     kind, _, lines = _priced(db, body)
     total = sum(line["qty"] * line["unit_paise"] for line in lines)
-    return orders.preview(db, orders.PRODUCT[kind], total, body.platform, body.country)
+    fee = orders.shipping_fee(kind, total)
+    return {**orders.preview(db, orders.PRODUCT[kind], total + fee, body.platform, body.country),
+            "shipping_paise": fee}  # fmt: skip
 
 
 def order_view(db, row: StoreOrder) -> dict:
@@ -131,7 +133,8 @@ def order_view(db, row: StoreOrder) -> dict:
     at = session.starts_at if session else live.starts_at if live else None
     return {
         "id": row.id, "kind": row.kind, "status": row.status, "lines": orders.lines_of(row),
-        "price_paise": row.total_paise, "tracking": row.tracking, "starts_at": _iso(at),
+        "price_paise": row.total_paise, "shipping_paise": row.shipping_paise,
+        "tracking": row.tracking, "starts_at": _iso(at),
         "live_id": row.ref_id if live else None, "created_at": _iso(row.created_at),
         "can_cancel": orders.may_cancel(db, _payment(db, row), row) is None, "can_return": orders.return_open(row),
     }  # fmt: skip
@@ -430,7 +433,7 @@ def admin_items(db: DB):
     rows = db.scalars(select(StoreItem).order_by(StoreItem.created_at))
     return {"items": [{"id": r.id, "kind": r.kind, "name": orders.names(r, "en"), "names": json.loads(r.names),
                        "about": json.loads(r.about), "price_paise": r.price_paise, "stock": r.stock,
-                       "active": r.active} for r in rows]}  # fmt: skip
+                       "active": r.active, "partner_id": r.partner_id} for r in rows]}  # fmt: skip
 
 
 def _save_item(db, staff: User, row: StoreItem, body: ItemIn) -> dict:
@@ -475,6 +478,26 @@ def admin_adjust_stock(item_id: str, db: DB, staff: Manager, body: StockIn, key:
         return {"id": item_id, "stock": stock}
 
     return core.idempotent(db, staff.id, "store_stock", key, {"id": item_id, **body.model_dump()}, work)
+
+
+class Assign(BaseModel):
+    partner_id: str = Field("", max_length=32)  # empty = no partner
+
+
+@router.put("/admin/store/items/{item_id}/partner")
+def admin_assign_partner(item_id: str, db: DB, staff: Manager, body: Assign):
+    """Who performs this puja. An order keeps the partner that was assigned when it was marked done."""
+    row = db.get(StoreItem, item_id, with_for_update=True, populate_existing=True)
+    if row is None or row.kind != "puja":
+        raise HTTPException(404, "not found")
+    if body.partner_id:
+        partner = db.get(PujaPartner, body.partner_id)
+        if partner is None or not partner.active:
+            raise HTTPException(422, "badPartner")
+    billing.audit(db, staff.id, "puja_assign", row.id, row.partner_id, body.partner_id)
+    row.partner_id = body.partner_id
+    db.commit()
+    return {"id": row.id, "partner_id": row.partner_id}
 
 
 @router.post("/admin/store/items/{item_id}/slots", status_code=201)
@@ -523,10 +546,20 @@ def admin_fulfil(order_id: str, action: Literal["ship", "deliver", "done", "retu
         raise HTTPException(409, "orderState")
     if action in ("ship", "done") and orders.refund_blocks(db, payment):
         raise HTTPException(409, "refundPending")
+    if action == "ship":
+        try:
+            row.tracking = shipping.get_shipping().create(row.id, body.tracking) or row.tracking
+        except NotConfigured as error:
+            raise HTTPException(503, "shippingUnavailable") from error
+    else:
+        row.tracking = body.tracking or row.tracking
     row.status = becomes
-    row.tracking = body.tracking or row.tracking
     if action == "deliver":
         row.delivered_at = now()
+    if action == "done":
+        item = db.get(StoreItem, orders.lines_of(row)[0]["item_id"])
+        row.partner_id = item.partner_id
+        payouts.accrue(db, payment, row)
     billing.audit(db, staff.id, f"order_{action}", row.id)
     db.commit()
     return order_view(db, row)

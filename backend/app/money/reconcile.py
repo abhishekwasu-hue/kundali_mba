@@ -27,6 +27,7 @@ from backend.app.money.models import (
     WalletAccount,
 )
 from backend.app.security import new_id
+from backend.app.store import payouts
 from backend.app.store.models import LiveSession, StoreOrder
 
 log = logging.getLogger(__name__)
@@ -47,6 +48,7 @@ def _problems(db: Session, current: datetime):
             yield "lotMismatch", ""
     yield from earnings.problems(db, current)
     yield from retention.problems(db, current)
+    yield from payouts.problems(db)
     for refund in db.scalars(select(Refund).where(Refund.status == "done")).all():
         booked = db.scalar(select(func.coalesce(total, 0)).where(
             LedgerEntry.kind == "refund", LedgerEntry.amount_paise > 0,

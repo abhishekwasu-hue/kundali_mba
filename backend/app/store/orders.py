@@ -109,15 +109,23 @@ def _full(kind: str) -> HTTPException:
     return HTTPException(409, "outOfStock" if kind == "physical" else "slotFull")
 
 
+def shipping_fee(kind: str, goods: int) -> int:
+    s = get_settings()
+    free = s.shipping_free_above_paise is not None and goods >= s.shipping_free_above_paise
+    return s.shipping_fee_paise if kind == "physical" and not free else 0
+
+
 def new(db: Session, user_id: str, kind: str, ref_id: str, lines: list[dict], address: dict | None) -> StoreOrder:
     """An order that holds nothing yet: `hold` takes the stock, last, so that its row lock is never kept while
     the gateway is asked."""
     if not _left(db, kind, ref_id, lines):
         raise _full(kind)
+    goods = sum(line["qty"] * line["unit_paise"] for line in lines)
+    fee = shipping_fee(kind, goods)
     row = StoreOrder(
         id=new_id(), user_id=user_id, kind=kind, ref_id=ref_id, lines_enc=encrypt(lines),
         address_enc=encrypt(address) if address else None,
-        total_paise=sum(line["qty"] * line["unit_paise"] for line in lines),
+        total_paise=goods + fee, shipping_paise=fee,
         status="awaiting_payment", held=False, hold_until=now() + timedelta(minutes=get_settings().quote_minutes),
     )  # fmt: skip
     db.add(row)
