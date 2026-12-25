@@ -61,3 +61,27 @@ sign-in; account deletion/export; astrologer bank-payout path; push notification
 - Other screenshots: key_1280.jpg (mr, dark), key_390_light_hi.jpg, astrologer_flow.jpg.
 - My first API port (8631) was already in use by another local server, so one health check and one sign-in-code request
   for a dummy address went there before I moved to port 8947 (the built bundle's address was patched to match).
+
+## Re-review (25-12-2026, branch `claude/review2-fixes` at 820c394)
+
+`flutter test`: 193 passed. Web build against a real API and PostgreSQL (GeoNames loaded), driven in Chromium. No
+Android or iOS device.
+
+| ID | Result | What was seen |
+|---|---|---|
+| UI2-1 | verified | Delete-person dialog titles readable in dark (en, mr 130%) and light (hi). |
+| UI2-2 | verified | Choosing London changes the header and times at once (sunrise 08:12). |
+| UI2-3 | verified | "No property has been shared for this consultation." (opened with an unknown session id). |
+| UI2-4 | verified | The three test areas have names; the private notes area by its widget test only. |
+| UI2-5 | verified | With the test request blocked: error and "Try again". |
+| UI2-7 | verified as far as claimed | Date fields and app bar titles whole at 360 px mr 130%; the place hint is still cut. |
+| UI2-8 | verified | "Yamaganda" on one line, 360 px en 130%. |
+| UI2-9 | verified | The "Myself" profile is preselected. |
+| UI2-10 | verified as far as claimed | Delete buttons name the person; kundli rows unchanged. |
+| UI2-12 | verified | "Choose a month" on Earnings; the Vastu Report tab shows text instead of an empty list. |
+| UI2-13 | verified, small remainder | Amounts and headings stay whole at 1280. The row button still breaks as "Refun / d" in Orders and refunds. |
+| UI2-14 | verified | One number field per criterion; the review saves (score 80). OK with empty fields still says "badScores". |
+| UI2-16 | verified | Public header, nav and footer links 48 px at 360 and 390 (12 of the 117 pages sampled); admin controls 48 px at 390. |
+| UI2-6, 11, 15 | not fixed | As the report says; not re-tested. |
+
+New: the divisional charts screen opens on an error for a person without a birth time (V2-S1 in the astrology report).

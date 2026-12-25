@@ -91,3 +91,25 @@ All were reproduced by running the engine or API. Where the screen is named from
 | AST2-3 | fixed in fdc393d. No Shadbala or strength verdict in API, app or PDF; report points and strengths no longer use Shadbala or the navamsa. |
 | AST2-4 | fixed in eafa914, with 09e19b0 for one tone across sections (B163). |
 | AST2-5 | fixed in 698b6eb (wording only). |
+
+## Re-review (25-12-2026, branch `claude/review2-fixes` at 820c394)
+
+By a reviewer who did not write the fixes. The reproductions were run again through the engine, the API (PostgreSQL),
+the web build and rendered PDF pages.
+
+| ID | Result | What was seen |
+|---|---|---|
+| AST2-1 | verified | Both Pune ranges give no griha pravesh or marriage window (rejected: `month`, `kharmas`, `weekday`). Every year 2026-2034 still has windows (griha pravesh 10-22 days, marriage 14-32), all in the listed months, none in an adhik month. From 25-12-2026 the first windows are 11-02-2027. The astrologer still has to confirm the lists (B162). |
+| AST2-2 | verified, with a new minor defect (V2-S1) | Unknown time: D2, D9, D10, D60 and chalit answer 422 `birthTimeNeeded`; D1 has no lagna. |
+| AST2-3 | verified | API: `shadbala` empty, `strong` null. App, light and dark PDF: the note, and "-" in the strength column. |
+| AST2-4 | verified, with a new minor defect (V2-S2) | Rohan: June 2027 - July 2034 with the break, in mr, hi and en; Sara's Ashtama Shani with both breaks. 150 random charts (half without a birth time), en: no month or period that one section calls favourable is called a time to prepare by the plan, the coming years or an answer. |
+| AST2-5 | verified | The four first-square texts name the corner in mr, hi, en. On the 64-square view (not a change of this fix) an east-wall door near the south end is highlighted as E8 while the check and its text say S1. |
+
+New defects:
+
+| ID | Severity | Where | What |
+|---|---|---|---|
+| V2-S1 | minor | Divisional charts screen, `app/lib/screens/free/tools.dart` (`_division = 9`) | For a person without a birth time the screen now opens on D9 and shows "This needs the birth time." with a "Try again" that can never succeed; D1 has to be picked from the list. Expected: open on D1, or offer no other division. |
+| V2-S2 | minor | Health section during a retrograde break, `backend/narrator/composer.py` `saturn()` (`running`) | Rohan, report date 15-11-2027: "... lies ahead, and you have time to prepare (Sade Sati: June 2027 - July 2034; ...)", although it began in June 2027. |
+
+Also: `config/muhurta.yaml` points to OPEN_QUESTIONS B144; the entry is B162.

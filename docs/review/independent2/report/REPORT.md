@@ -81,3 +81,24 @@ All were reproduced unless the row says "by code". None is critical.
 | REPORT2-15 | not fixed: the Family section and the marriage answer use different houses and rules; needs an owner or astrologer decision. |
 | REPORT2-16 | fixed in 686040f; no widget test for the alignment. |
 | REPORT2-17 | fixed in 686040f. |
+
+## Re-review (25-12-2026, branch `claude/review2-fixes` at 820c394)
+
+The five cases were generated again in mr, hi and en (15 reports and PDFs), with the matching, Vastu and special-name
+PDFs. PDF pages were sampled by eye.
+
+| ID | Result | What was seen |
+|---|---|---|
+| REPORT2-1 | verified | Whole span with the break. During a break the wording is wrong: V2-S2 in the astrology report. |
+| REPORT2-2 | verified | Unknown-time Rohan: the savings answer gives "preparing patiently" periods and Coming years says the same. |
+| REPORT2-3 | verified | Weekly horoscope, 12 signs x 3 languages x 7 dates: no "today" / "आज" sentence, no empty overview seen. |
+| REPORT2-4 | verified | The relationship sentence is gone from the savings answers. |
+| REPORT2-5 | verified | The 12-month plan says "pratyantar" / "प्रत्यंतर दशा". |
+| REPORT2-6 | verified | `Maria D'Souza & Rao <x> "q" \ y` prints as typed in the header and title. |
+| REPORT2-7 | verified | The Hindi aspect sentence no longer has the broken form. |
+| REPORT2-10 | verified | Alerts in mr, hi, en are full sentences in the future tense (en: dated statements). |
+| REPORT2-11 | verified | Matching PDF mr, hi, en (also unknown time): sections stay whole; no single stray bullet. |
+| REPORT2-13 | verified | Bare plot, mr/hi/en demo PDF: no empty checks section or source table. |
+| REPORT2-16 | verified | House scores are left-aligned in the web build. |
+| REPORT2-17 | verified | Transit table says "ascendant (aspect)"; matching explains Chatushpada and Keeta. The focus-score reasons still read "lagna (ascendant)". |
+| REPORT2-8, 9, 12, 14, 15 | not fixed | As the status table says; not re-tested. |
