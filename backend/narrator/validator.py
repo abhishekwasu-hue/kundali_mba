@@ -95,6 +95,7 @@ class Facts:
             dates += [d for t in f.timing for d in (t.start, t.end)]
         dates += [d for t in report.months + report.phases for d in (t.start, t.end)]
         dates += [d for s in transits.saturn_periods for d in (s.start, s.end)]
+        dates += [d for e in transits.saturn_episodes for s in e.stays for d in (s.start, s.end)]
         dates += [e.date for e in transits.events]
         dates += [d for s in transits.stays for d in (s.start, s.end)]
         if report.transit:

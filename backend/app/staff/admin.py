@@ -350,56 +350,82 @@ def _money_read(db, staff: User, what: str, user_id: str = "") -> None:
     db.commit()
 
 
+Cursor = Query("", max_length=32)
+Size = Query(100, ge=1, le=100)  # the contract's largest page
+
+
+def _page(db, query, model, stamp, cursor: str, limit: int) -> tuple[list, str | None]:
+    """Newest first. The cursor is the id of the last row of the page before."""
+    if cursor:
+        last = db.get(model, cursor)
+        if last is None:
+            raise HTTPException(422, "badContent")
+        at = getattr(last, stamp.key)
+        query = query.where((stamp < at) | ((stamp == at) & (model.id < last.id)))
+    rows = list(db.scalars(query.order_by(stamp.desc(), model.id.desc()).limit(limit + 1)))
+    return rows[:limit], rows[limit - 1].id if len(rows) > limit else None
+
+
 @router.get("/money/payments")
 def payments(db: DB, staff: Viewer, user_id: str = Query("", max_length=32), status: str = Query("", max_length=20),
-             limit: int = Query(100, ge=1, le=500)):  # fmt: skip
-    query = select(Payment).order_by(Payment.created_at.desc()).limit(limit)
+             cursor: str = Cursor, limit: int = Size):  # fmt: skip
+    query = select(Payment)
     if user_id:
         query = query.where(Payment.user_id == user_id)
     if status:
         query = query.where(Payment.status == status)
+    rows, after = _page(db, query, Payment, Payment.created_at, cursor, limit)
     items = [{"id": p.id, "user_id": p.user_id, "provider": p.provider, "product": p.product_type,
               "amount_paise": p.amount_paise, "status": p.status, "at": _at(p.created_at)}
-             for p in db.scalars(query)]  # fmt: skip
+             for p in rows]  # fmt: skip
     _money_read(db, staff, "payments", user_id)
-    return {"items": items}
+    return {"items": items, "next_cursor": after}
 
 
 @router.get("/money/refunds")
-def refunds(db: DB, staff: Viewer, status: str = Query("", max_length=12)):
-    query = select(Refund).order_by(Refund.created_at.desc()).limit(200)
+def refunds(db: DB, staff: Viewer, status: str = Query("", max_length=12), cursor: str = Cursor, limit: int = Size):
+    query = select(Refund)
     if status:
         query = query.where(Refund.status == status)
+    rows, after = _page(db, query, Refund, Refund.created_at, cursor, limit)
     items = [{"id": r.id, "payment_id": r.payment_id, "amount_paise": r.amount_paise, "status": r.status,
               "rejections": r.rejections, "auto": r.auto, "at": _at(r.created_at)}
-             for r in db.scalars(query)]  # fmt: skip
+             for r in rows]  # fmt: skip
     _money_read(db, staff, "refunds")
-    return {"items": items}
+    return {"items": items, "next_cursor": after}
 
 
 @router.get("/money/ledger")
-def ledger_of(db: DB, staff: Viewer, user_id: str = Query(min_length=1, max_length=32)):
+def ledger_of(db: DB, staff: Viewer, user_id: str = Query(min_length=1, max_length=32),
+              cursor: int = Query(0, ge=0), limit: int = Size):  # fmt: skip
     mine = select(WalletAccount.id).where(WalletAccount.user_id == user_id)
-    rows = db.scalars(select(LedgerEntry).where(LedgerEntry.account_id.in_(mine))
-                      .order_by(LedgerEntry.id.desc()).limit(500))  # fmt: skip
+    query = select(LedgerEntry).where(LedgerEntry.account_id.in_(mine))
+    if cursor:
+        query = query.where(LedgerEntry.id < cursor)
+    rows = list(db.scalars(query.order_by(LedgerEntry.id.desc()).limit(limit + 1)))
+    after = str(rows[limit - 1].id) if len(rows) > limit else None
+    rows = rows[:limit]
     items = [{"txn_id": e.txn_id, "amount_paise": e.amount_paise, "kind": e.kind, "funding": e.funding_path,
               "at": _at(e.at)} for e in rows]  # fmt: skip
     wallet = db.get(Wallet, user_id)
     total = db.scalar(select(func.coalesce(func.sum(LedgerEntry.amount_paise), 0))
                       .where(LedgerEntry.account_id.in_(mine)))  # fmt: skip
     _money_read(db, staff, "ledger", user_id)
-    return {"items": items, "balance_paise": wallet.cached_balance_paise if wallet else 0, "ledger_sum_paise": total}
+    balance = wallet.cached_balance_paise if wallet else 0
+    return {"items": items, "next_cursor": after, "balance_paise": balance, "ledger_sum_paise": total}
 
 
 @router.get("/money/invoices")
-def invoices(db: DB, staff: Viewer, user_id: str = Query("", max_length=32)):
-    query = select(Invoice).order_by(Invoice.issued_at.desc()).limit(200)
+def invoices(db: DB, staff: Viewer, user_id: str = Query("", max_length=32), cursor: str = Cursor,
+             limit: int = Size):  # fmt: skip
+    query = select(Invoice)
     if user_id:
         query = query.where(Invoice.user_id == user_id)
+    rows, after = _page(db, query, Invoice, Invoice.issued_at, cursor, limit)
     items = [{"number": i.number, "user_id": i.user_id, "payment_id": i.payment_id, "total_paise": i.total_paise,
-              "tax_paise": i.tax_paise, "at": _at(i.issued_at)} for i in db.scalars(query)]  # fmt: skip
+              "tax_paise": i.tax_paise, "at": _at(i.issued_at)} for i in rows]  # fmt: skip
     _money_read(db, staff, "invoices", user_id)
-    return {"items": items}
+    return {"items": items, "next_cursor": after}
 
 
 @router.get("/money/tax.csv")
@@ -550,7 +576,7 @@ def _grievance(g: Grievance) -> dict:
 
 
 @router.get("/grievances")
-def grievances(db: DB, staff: Grievances, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=200)):
+def grievances(db: DB, staff: Grievances, offset: int = Query(0, ge=0), limit: int = Query(50, ge=1, le=100)):
     """Unresolved first, the oldest at the top."""
     rows = db.scalars(select(Grievance).order_by(Grievance.status == "resolved", Grievance.received_at, Grievance.id)
                       .offset(offset).limit(limit))  # fmt: skip
@@ -671,17 +697,21 @@ def step_breach(breach_id: str, db: DB, staff: Records, body: BreachStep):
 @router.get("/audit")
 def audit_trail(db: DB, staff: Auditor, actor: str = Query("", max_length=32), action: str = Query("", max_length=32),
                 target: str = Query("", max_length=80), before: int = Query(0, ge=0),
-                limit: int = Query(100, ge=1, le=500)):  # fmt: skip
-    query = select(AuditLog).order_by(AuditLog.id.desc()).limit(limit)
+                cursor: int = Query(0, ge=0), limit: int = Size):  # fmt: skip
+    before = cursor or before
+    query = select(AuditLog).order_by(AuditLog.id.desc()).limit(limit + 1)
     for column, value in ((AuditLog.actor_id, actor), (AuditLog.action, action), (AuditLog.target, target)):
         if value:
             query = query.where(column == value)
     if before:
         query = query.where(AuditLog.id < before)
-    result = {"items": [{"id": a.id, "at": _at(a.at), "actor": a.actor_id, "action": a.action, "target": a.target,
-                       "before": json.loads(a.before) if a.before else None,
-                       "after": json.loads(a.after) if a.after else None,
-                       "amount_paise": a.amount_paise} for a in db.scalars(query)]}  # fmt: skip
+    rows = list(db.scalars(query))
+    after = str(rows[limit - 1].id) if len(rows) > limit else None
+    items = [{"id": a.id, "at": _at(a.at), "actor": a.actor_id, "action": a.action, "target": a.target,
+              "before": json.loads(a.before) if a.before else None,
+              "after": json.loads(a.after) if a.after else None,
+              "amount_paise": a.amount_paise} for a in rows[:limit]]  # fmt: skip
+    result = {"next_cursor": after, "items": items}
     log_it(db, staff.id, "audit_read", target or actor or action)  # written after the read, so not part of it
     db.commit()
     return result

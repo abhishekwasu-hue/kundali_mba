@@ -1,0 +1,8 @@
+tried 144
+('evil', 'POST', '/vastu/properties/6dc9cb1a0533000ea1708e3812effc0e/compass', 422, "{'detail': [{'type': 'missing', 'loc': ['body', 'readings', 0, 'heading'], 'msg': 'Field required', 'input': {")
+('evil', 'POST', '/vastu/properties/6dc9cb1a0533000ea1708e3812effc0e/muhurta', 422, "{'detail': [{'type': 'missing', 'loc': ['body', 'from'], 'msg': 'Field required', 'input': {'kind': 'griha_pra")
+('evil', 'POST', '/vastu/ayadi', 422, '{\'detail\': [{\'type\': \'literal_error\', \'loc\': [\'body\', \'unit\'], \'msg\': "Input should be \'hasta\', \'prajapatya\', ')
+('evil', 'POST', '/payments/play/verify', 503, "{'detail': 'paymentsUnavailable'}")
+victim intact 200 200 1
+astro workspace True
+after withdraw ['questions', 'shared']

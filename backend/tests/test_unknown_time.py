@@ -9,6 +9,7 @@ from backend import i18n
 from backend.app.part1 import build_part1
 from backend.app.pdf import render_html
 from backend.findings import build
+from backend.findings.scoring import house_score, planet_strength
 from backend.narrator.composer import RulesNarrator, phrases
 from backend.narrator.schema import Analysis, Person, Question
 from backend.narrator.validator import validate
@@ -86,3 +87,23 @@ def test_n1_n2_no_dasha_is_stated_without_a_birth_time(unknown, lang):
     html = render_html({"name": "Rohan", "part1": part1, "birth": birth, "sections": []}, lang)
     assert i18n.t("currentDasha", lang) not in html and i18n.t("pratyantarList", lang) not in html
     assert i18n.t("timeUnknownNote", lang) in html
+
+
+@pytest.mark.parametrize("lang", ["mr", "hi", "en"])
+def test_ast2_3_no_strength_verdict_without_a_birth_time(unknown, lang):
+    chart, transits, report = unknown
+    part1 = build_part1(chart, transits, report, lang)
+    assert part1["shadbala"] == [] and all(p["strong"] is None for p in part1["planets"])
+    birth = {"birth_date": "1990-08-15", "birth_time": "12:00:00", "time_accuracy": "unknown", "place_name": "Pune"}
+    html = render_html({"name": "Rohan", "part1": part1, "birth": birth, "sections": []}, lang)
+    assert i18n.t("strengthNeedsTime", lang) in html
+    assert i18n.t("toNurture", lang) not in html.split("<body>")[1].replace(i18n.t("strengthNeedsTime", lang), "")
+
+
+def test_ast2_3_house_points_and_strengths_ignore_the_assumed_hour(unknown):
+    chart, _, report = unknown
+    hidden = chart.model_copy(update={
+        "shadbala": {p: s.model_copy(update={"ratio": 0.1}) for p, s in chart.shadbala.items()},
+    })  # fmt: skip
+    assert [house_score(hidden, n) for n in range(1, 13)] == report.house_scores
+    assert planet_strength(hidden, "saturn") == planet_strength(chart, "saturn")

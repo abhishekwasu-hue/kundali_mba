@@ -1,0 +1,179 @@
+// Temporary review sweep: every route against the running local backend.
+import 'dart:async';
+import 'dart:convert';
+import 'dart:io';
+
+import 'package:flutter/rendering.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:go_router/go_router.dart';
+import 'package:http/http.dart' as http;
+import 'package:kundli/api.dart';
+import 'package:kundli/main.dart';
+import 'package:kundli/state.dart';
+import 'package:material_ui/material_ui.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+
+final ids = jsonDecode(File('/dev/shm/review2_ui/stack/ids.json').readAsStringSync()) as Map<String, dynamic>;
+final env = Platform.environment;
+
+class RootClient extends http.BaseClient {
+  final inner = http.Client();
+  static int pending = 0;
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) => Zone.root.run(() async {
+    pending++;
+    try {
+      final r = await inner.send(request);
+      final bytes = await r.stream.toBytes();
+      return http.StreamedResponse(Stream.value(bytes), r.statusCode, headers: r.headers, request: request);
+    } finally {
+      pending--;
+    }
+  });
+}
+
+Future<void> loadFonts() async {
+  final flutterFonts = '/opt/k/flutter/bin/cache/artifacts/material_fonts';
+  for (final (family, files) in [
+    ('Inter', ['assets/fonts/Inter.ttf']),
+    ('Roboto', ['assets/fonts/Inter.ttf']),
+    ('Mukta', ['assets/fonts/Mukta-Regular.ttf', 'assets/fonts/Mukta-Bold.ttf']),
+    ('TiroMr', ['assets/fonts/TiroDevanagariMarathi-Regular.ttf']),
+    ('TiroHi', ['assets/fonts/TiroDevanagariHindi-Regular.ttf']),
+    ('MaterialIcons', ['$flutterFonts/MaterialIcons-Regular.otf']),
+  ]) {
+    final loader = FontLoader(family);
+    for (final f in files) {
+      loader.addFont(File(f).readAsBytes().then(ByteData.sublistView));
+    }
+    await loader.load();
+  }
+}
+
+List<(String, String)> routes() {
+  final r = <(String, String)>[];
+  void u(String who, List<String> paths) => r.addAll(paths.map((p) => (who, p)));
+  u('rohan', [
+    '/', '/new', '/kundlis', '/kundli/${ids['rohan_k']}', '/kundli/${ids['rohan_unknown']}', '/panchang',
+    '/panchang/month', '/festivals', '/horoscope', '/matching', '/matching/${ids['match']}', '/muhurta', '/vastu',
+    '/vastu/new', '/vastu/guide', '/vastu/property/${ids['prop']}', '/vastu/property/${ids['prop']}/edit', '/learn',
+    '/profiles', '/profiles/${ids['rohan_p']}', '/profiles/${ids['rohan_p']}/varshaphal',
+    '/profiles/${ids['rohan_p']}/alerts', '/profiles/${ids['rohan_p']}/dasha', '/profiles/${ids['rohan_p']}/charts',
+    '/profiles/${ids['rohan_p']}/ask', '/referral', '/reports', '/reports/library', '/wallet', '/plans',
+    '/subscription', '/invoices', '/store', '/puja', '/store/orders', '/live', '/consult', '/consult/history',
+    '/consult/astrologer/${ids['astro']}', '/consult/request/${ids['astro']}', '/consult/book/${ids['astro']}',
+    '/consult/appointments', '/consult/session/${ids['session']}', '/settings', '/help', '/help/new', '/help/tickets',
+    '/legal/terms', '/legal/refunds', '/signin', '/privacy-centre', '/consents', '/inbox', '/notification-settings',
+    '/privacy', '/nowhere',
+  ]);
+  u('joshi', ['/astrologer', '/astrologer/earnings', '/astrologer/calendar', '/consult/session/${ids['session']}']);
+  u('', ['/', '/signin', '/kundlis', '/wallet', '/reports', '/astrologer', '/vastu', '/inbox']);
+  u('sara', ['/kundli/${ids['sara_k']}', '/matching', '/muhurta', '/reports/library', '/store/orders', '/vastu',
+    '/consult/history', '/help/tickets']);
+  return r;
+}
+
+Future<void> settle(WidgetTester tester) async {
+  var quiet = 0;
+  for (var i = 0; i < 120 && quiet < 4; i++) {
+    await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 40)));
+    await tester.pump(const Duration(milliseconds: 200));
+    quiet = RootClient.pending == 0 ? quiet + 1 : 0;
+  }
+}
+
+void main() {
+  setUpAll(() async {
+    HttpOverrides.global = null;
+    await loadFonts();
+  });
+
+  final width = double.parse(env['W'] ?? '360');
+  final scale = double.parse(env['TS'] ?? '1.0');
+  final lang = env['LNG'] ?? 'en';
+  final theme = env['TH'] ?? 'dark';
+  final guide = env['GUIDE'] == '1';
+  final out = File('/dev/shm/review2_ui/sweep_${width.round()}_${scale}_${lang}_${theme}_${guide ? 'g' : 'o'}.log');
+  out.writeAsStringSync('');
+
+  for (final (who, path) in routes()) {
+    testWidgets('$who $path', (tester) async {
+      final handle = tester.ensureSemantics();
+      final found = <String>[];
+      final old = FlutterError.onError;
+      FlutterError.onError = (d) {
+        final text = d.toString();
+        final first = d.exceptionAsString().split('\n').first;
+        final where = RegExp(r'(\w+\.dart:\d+:\d+)').allMatches(text).map((m) => m[1]).take(3).join(' ');
+        found.add('ERR $first $where');
+      };
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = Size(width, double.parse(env['H'] ?? '3000'));
+      tester.platformDispatcher.textScaleFactorTestValue = scale;
+      SharedPreferences.setMockInitialValues({
+        'lang': lang,
+        'theme': theme,
+        if (who.isNotEmpty) 'token': ids[who] as String,
+        if (who.isNotEmpty) 'signedIn': true,
+      });
+      final prefs = await SharedPreferences.getInstance();
+      await tester.pumpWidget(
+        ProviderScope(
+          overrides: [
+            prefsProvider.overrideWithValue(prefs),
+            apiProvider.overrideWithValue(Api(prefs, client: RootClient(), base: 'http://127.0.0.1:8947/api/v1')),
+          ],
+          child: const KundliApp(),
+        ),
+      );
+      final router = tester.widget<MaterialApp>(find.byType(MaterialApp)).routerConfig! as GoRouter;
+      await tester.pump();
+      router.go(path);
+      await settle(tester);
+      if (find.byType(CircularProgressIndicator).evaluate().isNotEmpty) found.add('SPINNER still showing');
+      for (final p in tester.renderObjectList<RenderParagraph>(find.byType(RichText))) {
+        final t = p.text.toPlainText();
+        if (t.trim().length < 2 || t.codeUnitAt(0) > 0xE000) continue;
+        if (p.didExceedMaxLines) found.add('CUT maxlines: $t');
+        for (final w in RegExp(r'[^\s/()·:,-]{3,}').allMatches(t).take(60)) {
+          final boxes = p.getBoxesForSelection(TextSelection(baseOffset: w.start, extentOffset: w.end));
+          if (boxes.map((b) => b.top.round() ~/ 8).toSet().length > 1 &&
+              boxes.map((b) => b.top).reduce((a, b) => a > b ? a : b) -
+                      boxes.map((b) => b.top).reduce((a, b) => a < b ? a : b) > 10) {
+            found.add('SPLIT word "${w[0]}" in "${t.length > 70 ? t.substring(0, 70) : t}"');
+          }
+        }
+      }
+      if (guide) {
+        for (final (name, g) in [
+          ('tap48', androidTapTargetGuideline),
+          ('label', labeledTapTargetGuideline),
+          ('contrast', textContrastGuideline),
+        ]) {
+          try {
+            final res = await g.evaluate(tester);
+            if (res != null && !res.passed) {
+              found.addAll(res.reason!.split('\n').where((l) => l.trim().isNotEmpty).map((l) => 'G $name $l'));
+            }
+          } catch (e) {
+            found.add('G $name failed to run: ${'$e'.split('\n').first}');
+          }
+        }
+      }
+      final texts = find.byType(Text).evaluate().length;
+      out.writeAsStringSync(
+        '== $who $path texts=$texts\n${found.toSet().join('\n')}${found.isEmpty ? '' : '\n'}',
+        mode: FileMode.append,
+      );
+      await tester.pumpWidget(const SizedBox());
+      await tester.pump(const Duration(seconds: 120));
+      FlutterError.onError = old;
+      tester.takeException();
+      tester.view.reset();
+      tester.platformDispatcher.clearTextScaleFactorTestValue();
+      handle.dispose();
+    });
+  }
+}

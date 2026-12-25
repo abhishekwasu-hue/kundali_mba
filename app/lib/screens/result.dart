@@ -402,6 +402,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
           title: l.shadbalaTitle,
           child: Column(
             children: [
+              // Shadbala changes with the hour of birth
+              if ((part1['header'] as Map)['time_unknown'] == true) Text(l.strengthNeedsTime),
               for (final r in (part1['shadbala'] as List).cast<Map<String, dynamic>>())
                 Bar(
                   label: planetName(r['id'] as String, lang),
@@ -415,6 +417,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
         Panel(
           title: l.houseScores,
           child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
               for (final h in (part1['house_scores'] as List).cast<Map<String, dynamic>>())
                 Padding(
@@ -513,7 +516,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final l = context.l;
     final status = part1['saturn_status'] as Map<String, dynamic>?;
     String hit(Map<String, dynamic> h) =>
-        '${h['point'] == 'lagna' ? term('terms', 'lagna', lang) : planetName(h['point'] as String, lang)} '
+        '${h['point'] == 'lagna' ? l.lagnaPoint : planetName(h['point'] as String, lang)} '
         '(${h['kind'] == 'conjunct' ? l.hitConjunct : l.hitAspect})';
     String targets(Map<String, dynamic> r) {
       final names = ((r['targets'] as List?) ?? const []).map(

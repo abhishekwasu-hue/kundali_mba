@@ -12,6 +12,7 @@ from pydantic import BaseModel, ValidationError
 from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of
+from backend.narrator.redact import NAME, Private, redact
 from backend.narrator.schema import Analysis, Person, section_ids
 from backend.narrator.validator import validate, word_list
 from engine.models import Chart, Transits
@@ -26,8 +27,6 @@ PRICES = {
     "claude-sonnet-5": (2.0, 10.0, 0.20, 2.5),
 }
 STYLE_FILES = {"mr": "MARATHI_STYLE.md", "hi": "HINDI_STYLE.md", "en": "ENGLISH_STYLE.md"}
-_EMAIL = re.compile(r"\S+@\S+\.\S+")
-_PHONE = re.compile(r"\+?\d[\d\s-]{7,}\d")
 
 
 class NarrationError(RuntimeError):
@@ -95,8 +94,32 @@ def output_schema() -> dict:
     return clean(schema)
 
 
-def redact(text: str) -> str:
-    return _PHONE.sub("[number removed]", _EMAIL.sub("[email removed]", text))
+def private_of(person: Person, chart: Chart) -> Private:
+    return Private(person.private_name or person.first_name, person.private_places, chart.birth.birth_date,
+                   None if chart.time_dependent else chart.birth.birth_time)  # fmt: skip
+
+
+def outgoing(person: Person, private: Private) -> Person:
+    """The person as the model may see them: a placeholder for the name, nothing identifying in free text."""
+    def clean(text: str) -> str:
+        return redact(text, private)
+
+    return person.model_copy(update={
+        "first_name": NAME if person.first_name else "",
+        "job_title": clean(person.job_title), "responsibilities": clean(person.responsibilities),
+        "goals_text": clean(person.goals_text), "goals": [clean(g) for g in person.goals],
+        "other_activities": [clean(a) for a in person.other_activities],
+        "wake_time": person.wake_time if re.fullmatch(r"\d{1,2}:\d\d", person.wake_time) else "",
+        "questions": [q.model_copy(update={"text": clean(q.text)}) for q in person.questions],
+        "private_name": "", "private_places": (),
+    })  # fmt: skip
+
+
+def restore_name(analysis_section, first_name: str) -> None:
+    """Put the first name back where the model wrote the placeholder."""
+    analysis_section.title = analysis_section.title.replace(NAME, first_name)
+    for p in analysis_section.paragraphs:
+        p.text, p.heading = p.text.replace(NAME, first_name), p.heading.replace(NAME, first_name)
 
 
 def static_prompt(lang: str) -> str:
@@ -142,6 +165,8 @@ Language: {language}. {address}
   that it flows and reads warmly: keep every finding, fact, date, degree, sign and reason in brackets, keep the
   headings and the "planet" of each paragraph, and add no finding, prediction or advice that is not already there.
 - closing: a short motivating message about karma, using the first name.
+- The person's first name is given as [[name]]: write it exactly like that wherever you use the name. Words such
+  as [name removed] or [date removed] in the request mark what was taken out: never repeat or guess them.
 - A period's "tone" is fixed by the data: never call a "prepare" period favourable or a "support" period difficult.
 - Outside planets_now, write dates as month name and year, with the month names of the style guide, separated
   by "-".
@@ -174,16 +199,15 @@ def transit_payload(chart: Chart, report: Report) -> dict | None:
 
 
 def payload(chart: Chart, transits: Transits, report: Report, person: Person) -> dict:
-    """What is sent to the model. Holds no full name, contact detail, birth place or birth time."""
+    """What is sent to the model: no name, and no contact or birth detail (free text is cleaned, best effort)."""
     today = report.as_of
+    person = outgoing(person, private_of(person, chart))
     profile = person.model_dump(exclude={"questions"})
-    for key in ("job_title", "responsibilities", "goals_text"):
-        profile[key] = redact(profile[key])
     return {
         "today": str(today),
         "person": profile,
         "questions": [
-            {"n": i + 1, "category": q.category, "text": redact(q.text)} for i, q in enumerate(person.questions)
+            {"n": i + 1, "category": q.category, "text": q.text} for i, q in enumerate(person.questions)
         ],
         "chart": {
             "time_unknown": chart.time_dependent,
@@ -261,7 +285,13 @@ class LLMNarrator:
         data, system, usage = payload(chart, transits, report, person), static_prompt(lang), []
         draft = fallback.narrate(chart, report, person, lang) if fallback else None
         if draft:
-            data["draft"] = [s.model_dump(exclude={"choices", "topic"}) for s in draft.sections]
+            # written again for a person without a name or private text; each question keeps the topic it got
+            sent = outgoing(person, private_of(person, chart))
+            topics = {x.id: x.topic for x in draft.sections}
+            for number, question in enumerate(sent.questions, 1):
+                question.topic = question.topic or topics.get(f"question_{number}") or None
+            data["draft"] = [s.model_dump(exclude={"choices", "topic"})
+                             for s in fallback.narrate(chart, report, sent, lang).sections]  # fmt: skip
             for section in data["draft"]:  # the user's own words go out only once, redacted
                 if section["id"].startswith("question_"):
                     section["title"] = ""
@@ -272,6 +302,7 @@ class LLMNarrator:
         for group, ids in groups.items():
             for s in self._write(group, ids, lang, data, system, usage).sections:
                 if s.id in ids:
+                    restore_name(s, person.first_name)
                     sections[s.id] = s
 
         def assemble() -> Analysis:
@@ -286,6 +317,7 @@ class LLMNarrator:
                 )
                 for s in self._write(group, failed, lang, data, system, usage, feedback).sections:
                     if s.id in failed:
+                        restore_name(s, person.first_name)
                         sections[s.id] = s
         problems = validate(assemble(), lang, chart, transits, report, person)
         replaced = list(problems)

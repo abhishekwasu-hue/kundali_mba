@@ -709,9 +709,9 @@ def test_a_latitude_that_is_no_number_is_refused(client, user):
 
 
 def test_the_name_in_the_page_header_is_plain_css():
-    from backend.app.vastu import report
+    from backend.app import pdf
 
-    value = report.css_text('A\x00\r\n\x1b"B\\ \' & </style> \u202e घर‍')
+    value = pdf.css_text('A\x00\r\n\x1b"B\\ \' & </style> \u202e घर‍')
     assert not any(ord(c) < 32 for c in value) and "\u202e" not in value
     assert value == 'A    \\"B\\\\ \' & \\3C /style>   घर‍'
 

@@ -126,3 +126,16 @@ Read on page images for this round: Samarangana 35.1-3 (p.200), 48.43-55 (p.249)
 
 Method choices (not from a text): the wall direction of an outline is taken from the walls that agree within 3 degrees, so a sloping side does not tilt the plan; a room or water over the centroid counts as the Brahmasthana; a door wall within 5 degrees of a diagonal gets no pada ("measure again").
 
+
+## M1. Lunar months for marriage and griha pravesh (25-12-2026, web search)
+
+Secondary sites only; no primary Muhurta Chintamani text was read, and the sites do not agree with each other.
+
+- **Griha pravesh.** Most lists name Vaishakha, Jyeshtha, Magha and Phalguna; several add Kartika and Margashirsha and
+  skip Ashadha to Ashwina, Pausha and Chaitra ([astromedha](https://astromedha.in/insights/vedic/griha-pravesh-muhurat-2027),
+  [vaya](https://vaya.so/tools/muhurat/griha-pravesh?m=12)). At least one page praises Chaitra.
+- **Marriage.** [Drik Panchang](https://www.drikpanchang.com/shubh-dates/info/choosing-auspicious-marriage-date.html)
+  works with the Sun's sign and excludes Adhika, Kshaya and Chaturmas; other pages disagree on Pausha and Chaitra. No
+  source gave a clean lunar-month list.
+- **Decision.** The traditional lists named in independent review 2 (AST2-1) are used and kept configurable in
+  `config/muhurta.yaml`; an astrologer has to confirm them (OPEN_QUESTIONS B162).

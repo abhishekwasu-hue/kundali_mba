@@ -1,0 +1,7 @@
+# Lunar months (amanta) in which a muhurta is offered, per kind (engine/muhurta.py). A month not listed rules the day
+# out. The other seasonal rules (adhik month, Chaturmas, Kharmas, Guru/Shukra asta) apply on top.
+# Sources: docs/RESEARCH.md M1. An astrologer has to confirm these lists: docs/OPEN_QUESTIONS.md B162.
+months:
+  # Pausha and Chaitra are left out; Ashadha ends for marriage with Chaturmas (Shukla 11).
+  marriage: [vaishakha, jyeshtha, ashadha, kartika, margashirsha, magha, phalguna]
+  griha_pravesh: [vaishakha, jyeshtha, kartika, margashirsha, magha, phalguna]

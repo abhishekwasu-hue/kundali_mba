@@ -1,0 +1,28 @@
+# ruff: noqa
+"""Reviewer: one bank reference (UTR) used for an astrologer payout and then for a puja partner payout."""
+
+from backend.tests.test_bank_payouts import *  # noqa: F401,F403
+from backend.tests.test_bank_payouts import bank_on, banked, due, export, mark  # noqa
+from backend.tests import test_partner_payouts as tp
+
+
+def test_utr_across_both_kinds(banked, monkeypatch):
+    client, user, astro, astro_id, clock, admin = banked
+    monkeypatch.setenv("STORE_TAX_RATE_BPS", "1800")
+    monkeypatch.setenv("PUJA_COMMISSION_BPS", "1500")
+    monkeypatch.setenv("PARTNER_PAYOUT_SINGLE_PERSON", "true")
+    config.get_settings.cache_clear()
+    payout_id = due(banked)
+    export(client, admin)
+    print("OBS astrologer", mark(client, admin, payout_id, "UTR555001")["status"], flush=True)
+    pid = tp.partner(client, admin)
+    tp.performed(client, admin, user, pid, price=1000000)
+    with db.session() as s:
+        from backend.app.store import payouts as pp
+        made = pp.create_payouts(s, db.now() + timedelta(days=30))
+        s.commit()
+        ids = [p.id for p in made]
+    print("OBS partner payouts", ids, flush=True)
+    r = client.post(f"/api/v1/admin/partners/payouts/{ids[0]}/release",
+                    json={"reference": "UTR555001", "reason": "bank transfer"}, headers={**admin, **key()})
+    print("OBS partner release with the astrologer's UTR", r.status_code, r.json().get("status", r.json()), flush=True)

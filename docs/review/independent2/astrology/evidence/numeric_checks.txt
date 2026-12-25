@@ -1,0 +1,14 @@
+== positions/lagna/dasha (404 charts) vs pyswisseph
+max diff vs TRUEPOS (arcsec) {'sun': 0.2, 'moon': 2.0, 'mercury': 0.3, 'venus': 0.2, 'mars': 0.2, 'jupiter': 0.1, 'saturn': 0.1, 'rahu': 0.2, 'lagna': 3.4}
+max diff vs apparent {'sun': 21.0, 'moon': 2.2, 'mercury': 60.2, 'venus': 44.9, 'mars': 38.8, 'jupiter': 30.1, 'saturn': 27.6, 'rahu': 0.2}
+{}
+{}
+== vargas + ashtakavarga vs PyJHora (404 charts)
+{2: 4040, 3: 4040, 4: 4040, 7: 4040, 9: 4040, 10: 4040, 12: 4040, 16: 4040, 20: 4040, 24: 4040, 27: 4040, 30: 4040, 40: 4040, 45: 4040, 60: 4040, 'bav': 2828}
+{}
+{}
+== panchang (6 places x 43 days) vs pyswisseph, max differences in seconds
+{'sunrise_s': 3, 'sunset_s': 4, 'moonrise_s': 88, 'moonset_s': 88, 'tithi_end_s': 45, 'karana_end_s': 45, 'nakshatra_end_s': 2, 'yoga_end_s': 41} {'tithi_num': 1, 'karana_num': 2} [] 0
+== transit events
+461 5 [('rohan', 'moon', 'sign'), ('meera', 'moon', 'sign'), ('arjun', 'moon', 'sign'), ('sara', 'moon', 'sign'), ('rohanunk', 'moon', 'sign')]
+(the 5 'moon sign' rows are a fault of this script, which mapped the Moon to Rahu)

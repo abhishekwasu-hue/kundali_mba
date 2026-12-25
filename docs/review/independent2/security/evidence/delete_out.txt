@@ -1,0 +1,11 @@
+wallet 50000
+sessions ['ended']
+refund (201, {'refund_id': 'a9580e160494c3bfe9259fd82112bb00', 'status': 'done', 'credit_note': 'CN/26-27/000001'})
+delete request (202, {'delete_after': '2026-12-25T07:18:00.069546Z'})
+blocker None
+user left None
+('astrologers', 'bank_enc', '123456789012') [1, '{"account_name": "Demo Joshi", "account_number": "123456789012", "ifsc": "HDFC0000001", "upi": ""}']
+('audit_log', 'target', '06ff66c0c51f003a26d9f1586df169b3') [2, '06ff66c0c51f003a26d9f1586df169b3']
+wallets [('f8108b', 0)]
+refunds [(50000, 'done')]
+dict_keys(['runs', 'alerts'])

@@ -1,0 +1,4 @@
+106 admin routes; without second-step refusal: 3
+('get', '/api/v1/admin/me', 200, '{"id":"d505d008bf49ad3393d9f081e0eed24f","roles":["admin"],"permissions":["astro')
+('post', '/api/v1/admin/auth/totp/enroll', 200, '{"secret":"ZJQMTPIMYJX7XZBCFO2ZABP7NVZLDRNN","uri":"otpauth://totp/Kundli%20admi')
+('post', '/api/v1/admin/auth/totp', 422, '{"detail":[{"type":"missing","loc":["body","code"],"msg":"Field required","input')

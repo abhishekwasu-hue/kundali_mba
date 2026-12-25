@@ -114,7 +114,7 @@ focus:
     en: "It is not touching any birth point directly now, so its effect shows mainly in {theme}."
   aspects:
     mr: "त्याची दृष्टी {themes} यांवरही पडते, म्हणून या बाबतीतही थोडे लक्ष द्या."
-    hi: "उसकी दृष्टि {themes} पर भी पड़ती है, इसलिए इन बातों पर भी थोड़ा ध्यान दें।"
+    hi: "उसकी दृष्टि इन विषयों पर भी पड़ती है: {themes}। इन पर भी थोड़ा ध्यान दें।"
     en: "It also looks towards {themes}, so give these some attention too."
   dates:
     mr: "या तारखा लक्षात ठेवा: {events}. सध्या {dasha} दशा चालू आहे ({until} पर्यंत), प्रत्येक तारीख त्या वेळी चालू असलेली दशा लक्षात घेऊन पाहा."

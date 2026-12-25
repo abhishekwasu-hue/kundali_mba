@@ -103,6 +103,8 @@ def varga(profile_id: str, division: int, db: DB, me: Me):
     if division not in VARGAS:
         raise HTTPException(404, "not found")
     chart = chart_of(_birth(db, profile_id, me))
+    if chart.time_dependent and division != 1:  # a divisional placement changes with the hour of birth
+        raise HTTPException(422, "birthTimeNeeded")
     signs = chart.vargas[f"D{division}"]
     # no birth time: no noon lagna is given out
     lagna = None if chart.time_dependent else signs["lagna"]

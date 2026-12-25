@@ -282,12 +282,19 @@ class SkillsTest extends ConsumerStatefulWidget {
 
 class _SkillsTestState extends ConsumerState<SkillsTest> {
   Map<String, dynamic>? _test;
+  Object? _error;
   final _answers = <String, TextEditingController>{};
 
   @override
   void initState() {
     super.initState();
-    ref.read(apiProvider).read('/astrologer/test', auth: true).then((t) {
+    _load();
+  }
+
+  Future<void> _load() async {
+    setState(() => _error = null);
+    try {
+      final t = await ref.read(apiProvider).read('/astrologer/test', auth: true);
       if (!mounted) return;
       setState(() {
         _test = t;
@@ -295,7 +302,9 @@ class _SkillsTestState extends ConsumerState<SkillsTest> {
           _answers['${c['id']}'] = TextEditingController();
         }
       });
-    }, onError: (_) {});
+    } on ApiException catch (e) {
+      if (mounted) setState(() => _error = e);
+    }
   }
 
   @override
@@ -324,7 +333,18 @@ class _SkillsTestState extends ConsumerState<SkillsTest> {
   Widget build(BuildContext context) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
+    if (_error != null) {
+      return Notice(
+        icon: Icons.cloud_off_outlined,
+        message: context.message(_error!),
+        action: l.retry,
+        onAction: _load,
+      );
+    }
     if (_test == null) return const Skeleton(rows: 2);
+    String chart(Map<String, dynamic> c) =>
+        '${formatDate('${c['birth_date']}', lang)} ${digits('${c['birth_time']}', lang)} · '
+        '${digits('${c['latitude']}, ${c['longitude']}', lang)}';
     return Panel(
       title: l.skillsTest,
       child: Column(
@@ -333,12 +353,11 @@ class _SkillsTestState extends ConsumerState<SkillsTest> {
           Text(l.testHelp),
           for (final c in (_test!['charts'] as List).cast<Map<String, dynamic>>()) ...[
             const SizedBox(height: 12),
-            Text(
-              '${formatDate('${c['birth_date']}', lang)} ${digits('${c['birth_time']}', lang)} · '
-              '${digits('${c['latitude']}, ${c['longitude']}', lang)}',
-              style: context.text.titleSmall,
+            Text(chart(c), style: context.text.titleSmall),
+            Semantics(
+              label: '${l.skillsTest}: ${chart(c)}',
+              child: TextField(controller: _answers['${c['id']}'], minLines: 3, maxLines: 10, maxLength: 2500),
             ),
-            TextField(controller: _answers['${c['id']}'], minLines: 3, maxLines: 10, maxLength: 2500),
           ],
           FilledButton(onPressed: _submit, child: Text(l.submitTest)),
         ],
@@ -890,6 +909,7 @@ class _EarningsScreenState extends ConsumerState<EarningsScreen> with Busy {
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
                   DropdownButtonFormField<String>(
+                    decoration: InputDecoration(labelText: l.chooseMonth),
                     initialValue: _month,
                     items: [for (final m in months) DropdownMenuItem(value: m, child: Text(digits(m, lang)))],
                     onChanged: (m) => run(() async {

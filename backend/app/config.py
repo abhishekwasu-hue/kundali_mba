@@ -61,6 +61,8 @@ class Settings(BaseSettings):
     export_keep_days: int = 7
     account_delete_after_days: int = 7
     consent_retention_days: int = 1095
+    webhook_retention_days: int = 180  # then a gateway event's body is blanked (owner and lawyer to confirm)
+    idempotency_retention_days: int = 30  # then a stored reply to a repeated request is deleted (to confirm)
     vastu_retention_days: int = 0  # properties unchanged this long are deleted; 0 = kept while the account lives
 
     horoscope_no_repeat_days: int = 30

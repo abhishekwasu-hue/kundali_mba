@@ -9,7 +9,10 @@ from backend.app import db, pdf, privacy
 from backend.app.money import core, reports
 from backend.app.money import models as m
 from backend.app.security import decrypt
+from backend.app.vastu import orders as vastu_orders
 from backend.app.vastu import privacy as vastu_privacy
+from backend.app.vastu.models import VastuPlan
+from backend.tests.test_consult import together
 from backend.tests.test_money import (  # noqa: F401 - fixtures
     admin,
     alerts,
@@ -19,6 +22,7 @@ from backend.tests.test_money import (  # noqa: F401 - fixtures
     client,
     count,
     key,
+    needs_pg,
     recharge,
     sign_in,
     trusted_web,
@@ -71,7 +75,14 @@ def test_nothing_is_sold_while_a_switch_is_off_or_there_is_no_price(client, admi
     refused(client.post(f"{API}/quotes", json=quote, headers=user), 404, "featureOff")  # paid_reports is on
     flags(vastu_report=True)
     offer = ok(client.get(f"{V}/properties/{pid}/report", headers=user))
-    assert offer == {"product_id": "vastu", "price_paise": None, "currency": "INR", "on_sale": False, "orders": []}
+    assert offer == {
+        "product_id": "vastu",
+        "price_paise": None,
+        "currency": "INR",
+        "on_sale": False,
+        "orders": [],
+        "waiting": False,
+    }
     refused(client.post(f"{API}/quotes", json=quote, headers=user), 409, "priceUnavailable")
     ok(save_plan(client, user, pid, HOUSE))
     refused(buy(client, user, pid), 409, "priceUnavailable")
@@ -165,8 +176,11 @@ def test_deleting_the_property_refunds_what_was_not_written(client, admin, user,
     pid = ready_to_sell(client, admin, user)
     recharge(client, user, PRICE)
     made = ok(buy(client, user, pid, pay_with="wallet"), 201)
-    unpaid = ok(buy(client, user, pid), 201)
+    other = new_property(client, user)
+    ok(save_plan(client, user, other, HOUSE))
+    unpaid = ok(buy(client, user, other), 201)
     ok(client.delete(f"{V}/properties/{pid}", headers=user), 204)
+    ok(client.delete(f"{V}/properties/{other}", headers=user), 204)
     with db.session() as s:
         rows = {o.id: o for o in s.scalars(select(m.ReportOrder))}
         assert rows[unpaid["order"]["id"]].status == "cancelled"
@@ -194,3 +208,132 @@ def test_deleting_the_account_data_wipes_the_bought_report(client, admin, user, 
         assert row.document_enc is None and row.property_id is None
     assert client.get(f"{API}/reports/orders/{made['order']['id']}/pdf", headers=user).status_code in (404, 409)
     assert count(m.Refund) == 0  # it was delivered
+
+
+# -- independent review 2 (docs/review/independent2/money) ----------------------------------------------------
+
+
+def paid_by_wallet(client, admin, user) -> tuple[str, str]:
+    pid = ready_to_sell(client, admin, user)
+    recharge(client, user, PRICE)
+    return pid, ok(buy(client, user, pid, pay_with="wallet"), 201)["order"]["id"]
+
+
+def settle_all() -> None:
+    with db.session() as s:
+        while core.settle_one(s):
+            pass
+
+
+def returned(client, user, pid, order_id) -> None:
+    """Nothing delivered, the money back once, and the report on sale again."""
+    work()
+    settle_all()
+    settle_all()
+    work()
+    assert status(order_id) == "refunded" and balance(client, user) == PRICE and count(m.Refund) == 1
+    with db.session() as s:
+        assert s.get(m.ReportOrder, order_id).document_enc is None
+    offer = ok(client.get(f"{V}/properties/{pid}/report", headers=user))
+    assert offer["orders"] == [] and offer["on_sale"] and not offer["waiting"]
+    assert not alerts()
+    books_agree()
+
+
+@needs_engine
+def test_a_plan_emptied_after_payment_is_not_delivered_it_is_refunded(client, admin, user, trusted_web):
+    """MONEY2-1: the floor saved again with no outline and no rooms before the report was written."""
+    pid, order_id = paid_by_wallet(client, admin, user)
+    ok(save_plan(client, user, pid, {"units": "ft", "outline": [], "rooms": []}, version=1))
+    returned(client, user, pid, order_id)
+
+
+def test_a_floor_deleted_after_payment_is_refunded_at_once(client, admin, user, trusted_web):
+    """MONEY2-2."""
+    pid, order_id = paid_by_wallet(client, admin, user)
+    with db.session() as s:
+        s.query(VastuPlan).filter(VastuPlan.property_id == pid).delete()
+        s.commit()
+    returned(client, user, pid, order_id)
+
+
+def test_abandoning_an_order_twice_or_after_a_refund_changes_nothing(client, admin, user, trusted_web):
+    pid, order_id = paid_by_wallet(client, admin, user)
+    for _ in range(2):
+        with db.session() as s:
+            core.abandon_report_order(s, order_id)
+            s.commit()
+    settle_all()
+    with db.session() as s:
+        core.abandon_report_order(s, order_id)
+        core.abandon_report_order(s, "no-such-order")
+        s.commit()
+    assert status(order_id) == "refunded" and count(m.Refund) == 1 and balance(client, user) == PRICE
+    with db.session() as s:  # a queued row without a payment: cancelled, nothing to give back
+        s.get(m.ReportOrder, order_id).status = "queued"
+        s.query(m.Payment).filter(m.Payment.target_id == order_id).update({"target_id": "gone"})
+        s.commit()
+        core.abandon_report_order(s, order_id)
+        s.commit()
+    assert status(order_id) == "cancelled" and count(m.Refund) == 1
+
+
+def test_one_open_purchase_per_property(client, admin, user, trusted_web):
+    """MONEY2-3: a second order replaces an unpaid one, whose money goes back if it still arrives; while one is
+    paid and not written no other is sold."""
+    pid = ready_to_sell(client, admin, user)
+    path = f"{V}/properties/{pid}/report"
+    assert ok(client.get(path, headers=user))["waiting"] is False
+    idem = key()
+    first = ok(buy(client, user, pid, headers=idem), 201)
+    offer = ok(client.get(path, headers=user))
+    assert offer["waiting"] is True and offer["orders"] == []
+    assert ok(buy(client, user, pid, headers=idem), 201) == first  # a repeat is not a second order
+    assert status(first["order"]["id"]) == "awaiting_payment" and count(m.ReportOrder) == 1
+    second = ok(buy(client, user, pid), 201)
+    assert status(first["order"]["id"]) == "cancelled" and status(second["order"]["id"]) == "awaiting_payment"
+
+    captured(client, first["payment"], payment_id="pay_1", event_id="evt_1")  # paid on the old sheet after all
+    captured(client, second["payment"], payment_id="pay_2", event_id="evt_2")
+    captured(client, second["payment"], payment_id="pay_2", event_id="evt_3")
+    assert status(second["order"]["id"]) == "queued" and status(first["order"]["id"]) == "refunded"
+    with db.session() as s:
+        refunds = s.scalars(select(m.Refund)).all()
+        assert [r.payment_id for r in refunds] == [first["payment"]["payment_id"]]
+    assert ok(client.get(path, headers=user))["waiting"] is False
+
+    refused(buy(client, user, pid), 409, "reportOrdered")
+    refused(buy(client, user, pid, pay_with="wallet"), 409, "reportOrdered")
+    with db.session() as s:  # also one that could not be written: the money is still held
+        s.get(m.ReportOrder, second["order"]["id"]).status = "failed"
+        s.commit()
+    refused(buy(client, user, pid), 409, "reportOrdered")
+    assert count(m.ReportOrder) == 2
+    other = new_property(client, user)  # another property is another report
+    ok(save_plan(client, user, other, HOUSE))
+    ok(buy(client, user, other), 201)
+
+
+def test_an_unpaid_order_stops_waiting(client, admin, user, trusted_web):
+    pid = ready_to_sell(client, admin, user)
+    made = ok(buy(client, user, pid), 201)
+    path = f"{V}/properties/{pid}/report"
+    with db.session() as s:
+        payment = s.get(m.Payment, made["payment"]["payment_id"])
+        payment.status = "failed"
+        s.commit()
+        assert not vastu_orders.waiting(s, payment.user_id, pid)
+        payment.status = "created"
+        s.get(m.Quote, payment.quote_id).expires_at = db.now() - timedelta(seconds=1)
+        s.commit()
+    assert ok(client.get(path, headers=user))["waiting"] is False
+
+
+@needs_pg
+def test_orders_at_once_leave_one_open(client, admin, user):
+    pid = ready_to_sell(client, admin, user)
+    replies = together(4, lambda i: buy(client, user, pid))
+    assert [r.status_code for r in replies] == [201] * 4
+    with db.session() as s:
+        states = [o.status for o in s.scalars(select(m.ReportOrder))]
+    assert sorted(states) == ["awaiting_payment"] + ["cancelled"] * 3

@@ -1,5 +1,7 @@
-"""Verified provider events (webhooks and store notifications), stored raw and applied once."""
+"""Verified provider events (webhooks and store notifications), stored and applied once. The payer's personal
+details are cut out before the body is stored; nothing reads them."""
 
+import json
 from datetime import UTC, datetime, timedelta
 
 from sqlalchemy import select
@@ -14,12 +16,32 @@ from backend.app.money.models import Payment, Subscription, WebhookEvent
 from backend.app.security import encrypt, new_id
 
 ORPHAN_AFTER = timedelta(hours=12)  # a refund still without its payment by now is reported, not asked for again
+# what a gateway or courier says about the person; ids, amounts and states are kept
+PERSONAL_KEYS = {
+    "email", "contact", "phone", "mobile", "vpa", "card", "bank_account", "customer_details", "billing_address",
+    "shipping_address", "address", "customer_email", "customer_contact", "customer_name", "payer_email",
+    "payer_name", "holder_name", "pincode",
+}  # fmt: skip
+
+
+def _without_personal(value):
+    if isinstance(value, dict):
+        return {k: "[removed]" if k.lower() in PERSONAL_KEYS and v else _without_personal(v) for k, v in value.items()}
+    return [_without_personal(v) for v in value] if isinstance(value, list) else value
+
+
+def stored_body(raw: bytes) -> str:
+    text = raw.decode("utf-8", "replace")
+    try:
+        return json.dumps(_without_personal(json.loads(text)), ensure_ascii=False, separators=(",", ":"))
+    except (ValueError, RecursionError):  # not JSON: it is deleted after the retention period like the rest
+        return text
 
 
 def receive(db: Session, provider: str, event: Event, raw: bytes) -> bool:
-    """False when the event was applied before. The raw body is committed first, then the effect with its mark."""
+    """False when the event was applied before. The body is committed first, then the effect with its mark."""
     insert_if_missing(db, WebhookEvent, provider=provider, event_id=event.event_id[:128],
-                      raw_enc=encrypt(raw.decode("utf-8", "replace")), received_at=now())  # fmt: skip
+                      raw_enc=encrypt(stored_body(raw)), received_at=now())  # fmt: skip
     db.commit()
     query = select(WebhookEvent).where(WebhookEvent.provider == provider,
                                        WebhookEvent.event_id == event.event_id[:128])  # fmt: skip

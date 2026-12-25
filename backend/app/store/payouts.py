@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
 from backend.app.consult.config import consult
+from backend.app.consult.models import Payout
 from backend.app.db import now
 from backend.app.money import core, ledger
 from backend.app.money.models import LedgerEntry, Payment, PaymentEvent, Quote, Refund
@@ -160,6 +161,20 @@ def normalised(reference: str) -> str:
     return "".join(c for c in reference.upper() if c.isalnum())
 
 
+def claim_reference(db: Session, reference: str, partner: bool) -> None:
+    """One bank transfer pays one payout, of either kind: each table's unique index sees only its own, so the other
+    one is looked in here. `partner` says which kind is being paid. The lock holds until commit, so that two
+    releases of the same reference are decided one after the other."""
+    if db.get_bind().dialect.name == "postgresql":  # SQLite has one writer at a time
+        db.execute(select(func.pg_advisory_xact_lock(func.hashtext("bank-reference:" + reference))))
+    if partner:
+        other = select(Payout.id).where(Payout.method == "bank", Payout.provider_ref == reference)
+    else:
+        other = select(PartnerPayout.id).where(PartnerPayout.status == "paid", PartnerPayout.reference == reference)
+    if db.scalar(other.limit(1)):
+        raise HTTPException(409, "duplicateReference")
+
+
 def release(db: Session, payout_id: str, reference: str) -> tuple[PartnerPayout, str]:
     """Finance has made the bank transfer: book it under the bank's reference. Returns the payout and the status it
     had; repeating changes nothing."""
@@ -173,6 +188,7 @@ def release(db: Session, payout_id: str, reference: str) -> tuple[PartnerPayout,
         raise HTTPException(409, "payoutNotPending")
     if changed(db, payout, lock=True):
         raise HTTPException(409, "payoutChanged")  # cancel it and run payouts again
+    claim_reference(db, reference, partner=True)
     payout.reference = reference
     try:
         _set_status(db, payout, "paid")

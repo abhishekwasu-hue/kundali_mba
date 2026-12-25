@@ -81,6 +81,7 @@ class _ReportState extends ConsumerState<ReportTab> with Busy {
                             const SizedBox(height: 8),
                             Pick<String>(
                               label: l.vastuSession,
+                              hint: l.vastuChooseSession,
                               options: {
                                 for (final s in sessions)
                                   '${s['id']}':
@@ -147,6 +148,12 @@ class _ReportPdfState extends ConsumerState<_ReportPdf> with Busy {
   void onFailure(Object error) {
     final code = error is ApiException ? error.code : '';
     if (code == 'quoteExpired') setState(() => _quote = null);
+    if (code == 'reportOrdered') {
+      setState(() {
+        _quote = null;
+        _version++;
+      });
+    }
     if (code == 'priceUnavailable') {
       setState(() {
         _quote = null;
@@ -227,7 +234,9 @@ class _ReportPdfState extends ConsumerState<_ReportPdf> with Busy {
         final orders = jsonList(offer['orders']);
         final price = offer['price_paise'];
         final onSale = offer['on_sale'] == true && price is int;
-        if (orders.isEmpty && !onSale && !_paid) return const SizedBox.shrink();
+        // an order whose payment may still arrive: the server knows of it also after this tab was left
+        final waiting = offer['waiting'] == true;
+        if (orders.isEmpty && !onSale && !_paid && !waiting) return const SizedBox.shrink();
         final quote = _quote;
         final refresh = TextButton.icon(
           onPressed: () => setState(() => _version++),
@@ -254,8 +263,8 @@ class _ReportPdfState extends ConsumerState<_ReportPdf> with Busy {
                   else if (orders.isNotEmpty) ...[
                     Text(orders.first['status'] == 'failed' ? l.orderFailed : l.orderPreparing),
                     refresh,
-                  ] else if (_paid) ...[
-                    Text(l.paymentConfirming),
+                  ] else if (_paid || waiting) ...[
+                    Text(_paid ? l.paymentConfirming : l.vastuOrderWaiting),
                     refresh,
                   ] else ...[
                     Text('${money(price, lang)} · ${l.taxAtCheckout}', style: context.text.titleSmall),
@@ -278,7 +287,7 @@ class _ReportPdfState extends ConsumerState<_ReportPdf> with Busy {
                 ],
               ),
             ),
-            if (quote != null && orders.isEmpty)
+            if (quote != null && orders.isEmpty && !waiting)
               QuotePanel(
                 quote: quote,
                 child: Column(

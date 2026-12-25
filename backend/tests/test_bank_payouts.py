@@ -8,6 +8,7 @@ from datetime import datetime, timedelta
 from xml.etree import ElementTree
 
 import pytest
+from fastapi import HTTPException
 from sqlalchemy import select
 
 from backend.app import config, db, privacy
@@ -16,7 +17,9 @@ from backend.app.consult import models as c
 from backend.app.db import Notification
 from backend.app.money import gateway, reconcile
 from backend.app.money import models as m
-from backend.app.security import decrypt
+from backend.app.security import decrypt, new_id
+from backend.app.store import payouts as partner_payouts
+from backend.app.store.models import PartnerPayout
 from backend.tests.test_consult import (  # noqa: F401 - fixtures
     API,
     clock,
@@ -774,3 +777,66 @@ def test_a_change_of_bank_details_during_a_payout_run(banked):
         change.commit()
     thread.join(30)
     assert made == [] and count(c.Payout) == 0
+
+
+# -- one bank reference pays one payout, of either kind (independent review 2, MONEY2-4) ----------------------
+
+
+def _partner_payout() -> str:
+    """A pending puja partner payout, as `create_payouts` leaves one."""
+    with db.session() as s:
+        row = PartnerPayout(id=new_id(), partner_id="partner", amount_paise=1000, tds_paise=0, tcs_paise=0)
+        s.add(row)
+        s.commit()
+        return row.id
+
+
+def _release(payout_id: str, reference: str) -> str:
+    """Release as the admin route does; the error code when refused."""
+    with db.session() as s:
+        try:
+            partner_payouts.release(s, payout_id, reference)
+        except HTTPException as error:
+            return error.detail
+        s.commit()
+        return "paid"
+
+
+def test_one_utr_pays_one_payout_of_either_kind(banked, monkeypatch):
+    client, user, astro, astro_id, clock, admin = banked
+    first = due(banked)
+    second = _another(banked, monkeypatch)
+    export(client, admin)
+    mark(client, admin, first, "UTR555001")
+    other = _partner_payout()
+    assert _release(other, "utr 555-001") == "duplicateReference"
+    assert _release(other, "UTR777002") == "paid"
+    assert _release(other, "UTR777002") == "paid"  # a repeat of its own release changes nothing
+    refused(client.post(f"{ADMIN}/payouts/{second}/paid", json={"reference": "utr-777002"},
+                        headers={**admin, **key()}), 409, "duplicateReference")  # fmt: skip
+    assert payout(second).status == "processing"
+    correct(client, admin, first, "UTR777002", expect=409)
+    mark(client, admin, first, "UTR555001")  # repeating changes nothing
+    correct(client, admin, first, "UTR888003")
+    assert _release(_partner_payout(), "UTR555001") == "paid"  # free again once nothing holds it
+    books_agree()
+
+
+@needs_pg
+def test_one_utr_released_for_both_kinds_at_once(banked):
+    client, user, astro, astro_id, clock, admin = banked
+    first = due(banked)
+    export(client, admin)
+    other = _partner_payout()
+
+    def bank() -> str:
+        with db.session() as s:
+            try:
+                earnings.mark_bank_paid(s, first, "UTR999004")
+            except HTTPException as error:
+                return error.detail
+            s.commit()
+            return "paid"
+
+    both = together(2, lambda i: bank() if i else _release(other, "UTR999004"))
+    assert sorted(both) == ["duplicateReference", "paid"]

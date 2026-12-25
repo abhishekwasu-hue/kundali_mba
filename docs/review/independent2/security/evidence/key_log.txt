@@ -1,0 +1,2 @@
+ [error] 3144#3144: *64 limiting requests, excess: 30.310 by zone "api", client: 127.0.0.1, server: , request: "GET /api/v1/kundli/abc/pdf?key=SECRETKEYMARKER HTTP/1.1", host: "127.0.0.1:8793"
+ [error] 3144#3144: *65 limiting requests, excess: 30.310 by zone "api", client: 127.0.0.1, server: , request: "GET /api/v1/kundli/abc/pdf?key=SECRETKEYMARKER HTTP/1.1", host: "127.0.0.1:8793"

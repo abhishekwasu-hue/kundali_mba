@@ -66,6 +66,8 @@
    }
   }
  },
+ "strengthNeedsTime": "Shadbala and the strong or to-nurture verdicts of the planets depend on the birth time, so they are not given.",
+ "lagnaPoint": "ascendant",
  "timeApproxDiffers": "Your birth time is approximate. 15 minutes earlier or later, these change: {items}. Please check the time once.",
  "@timeApproxDiffers": {
   "placeholders": {
@@ -269,7 +271,7 @@
  "deleteData": "Delete my data",
  "deleteConfirm": "Delete all profiles and reports for good?",
  "deleted": "All your data has been deleted.",
- "privacyBody": "We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. The AI service that writes the analysis receives only your first name and the calculated data, never your email or phone. The privacy centre in Settings deletes everything: a guest's data at once, a signed-in account after a waiting period in which you can cancel. Backups expire within 14 days. Contact: {email}",
+ "privacyBody": "We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place's coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic's Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest's data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. Contact: {email}",
  "@privacyBody": {
   "placeholders": {
    "email": {
@@ -617,6 +619,7 @@
  "planMonthly": "Monthly plan",
  "planYearly": "Yearly plan",
  "reportPending": "A report you paid for is not delivered yet. You can delete the account once it is ready or refunded.",
+ "reportOrdered": "A report you paid for this property is still being prepared. You can buy another once you have it.",
  "notYourself": "You cannot do this on your own account.",
  "refundNotPending": "This refund is not pending.",
  "paidReports": "Detailed reports",
@@ -1013,6 +1016,7 @@
  "payoutStatus_pending": "Pending",
  "payoutStatus_paid": "Paid",
  "payoutStatus_reversed": "Reversed",
+ "chooseMonth": "Choose a month",
  "statementMonth": "Monthly statement",
  "tdsTcs": "TDS {tds} · TCS {tcs}",
  "@tdsTcs": {
@@ -1607,6 +1611,7 @@
  "vastuRptCat_muhurta": "Muhurta",
  "vastuRptCat_construction_order": "Order of building",
  "vastuPlanNeeded": "First add the outline of the plan and its north.",
+ "vastuOrderWaiting": "Waiting for the payment to be confirmed. If you did not pay, you can buy again in a little while.",
  "vastuVersionConflict": "This plan was changed elsewhere. Open it again and make your change.",
  "vastuPlaceNeeded": "First choose the place of this property.",
  "vastuLimit": "The largest number of properties is saved. Remove one to add another.",
@@ -2076,6 +2081,8 @@
  "vastuShareConsent": "I agree to show my plan and results to the expert of this consultation.",
  "vastuShared": "Shared with the expert.",
  "vastuSharedTitle": "Shared property",
+ "vastuNothingShared": "No property has been shared for this consultation.",
+ "vastuChooseSession": "Choose a consultation",
  "vastuExpertNotes": "Expert's notes",
  "vastuOutlineSaved": "The outline was closed and kept.",
  "vastuLeaveTitle": "Leave without saving?",

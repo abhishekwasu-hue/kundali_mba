@@ -127,7 +127,12 @@ class Shell extends ConsumerWidget {
           Scaffold(
             appBar: AppBar(
               leading: back == null ? null : BackButton(onPressed: goBack),
-              title: Text(title ?? l.appName, style: context.text.titleLarge),
+              // a long title is made smaller on a narrow phone rather than cut off
+              title: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(title ?? l.appName, style: context.text.titleLarge),
+              ),
               actions: [
                 if (wide)
                   for (var i = 0; i < items.length; i++)

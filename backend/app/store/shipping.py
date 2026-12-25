@@ -15,6 +15,7 @@ from backend.app.config import get_settings
 from backend.app.db import now
 from backend.app.deps import DB
 from backend.app.money import billing, core
+from backend.app.money.events import stored_body
 from backend.app.money.gateway import BadSignature, NotConfigured
 from backend.app.money.models import WebhookEvent
 from backend.app.money.routes import raw_body
@@ -107,7 +108,7 @@ def shipping_webhook(request: Request, db: DB, body: Annotated[bytes, Depends(ra
         raise HTTPException(503, "shippingUnavailable") from error
     except (BadSignature, ValueError, AttributeError, TypeError) as error:
         raise HTTPException(400, "badSignature") from error
-    seen = WebhookEvent(provider="shipping", event_id=event.event_id, raw_enc=encrypt(body.decode()),
+    seen = WebhookEvent(provider="shipping", event_id=event.event_id, raw_enc=encrypt(stored_body(body)),
                         processed_at=now())  # fmt: skip
     db.add(seen)
     try:

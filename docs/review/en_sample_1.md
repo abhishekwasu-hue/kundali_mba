@@ -14,9 +14,7 @@ Courage gathers as you practise, so attempt something slightly harder than last 
 
 Saying what hurt, gently, keeps sensitivity from turning into distance (Venus: Cancer sign). Likewise, a pause before reacting helps you keep control when matters here feel awkward (Venus: unfriendly sign). Alongside this, a warm, commanding presence helps people rally to your purpose (Sun: Leo sign).
 
-Putting clear limits on others' demands helps your own reserves refill (Moon: house of spending and rest). In the same direction, matters of property or settled living can progress when you handle the paperwork yourself (Sun: house of home and comfort).
-
-Good periods to move ahead: December 2027 - October 2029.
+Putting clear limits on others' demands helps your own reserves refill (Moon: house of spending and rest). In the same direction, matters of property or settled living can progress when you handle the paperwork yourself (Sun: house of home and comfort). Added to this, new beginnings tend to suit you when you put your own name and effort behind them (house of self: Sarvashtakavarga strength).
 
 This week, pick one of your strengths and use it every day.
 
@@ -26,13 +24,11 @@ This week, pick one of your strengths and use it every day.
 
 Taking responsibility at work can bring you recognition and growth (Saturn-Venus-Ketu - house of work, house of service and routine).
 
-Define the kind of worker you want to be and act accordingly (lord of the house of work in the house of self). Added to this, recognition can follow naturally when you pair sound action with principles you truly believe in (Raja yoga: Saturn). Also, cool your response to provocation and answer with well-chosen facts (lord of the house of service and routine in the house of courage).
+Define the kind of worker you want to be and act accordingly (lord of the house of work in the house of self). Also, recognition can follow naturally when you pair sound action with principles you truly believe in (Raja yoga: Saturn). Along the way, cool your response to provocation and answer with well-chosen facts (lord of the house of service and routine in the house of courage).
 
-Choosing a purpose behind your job keeps motivation from fading (Ketu: house of work). Along the way, keep an hour each day that belongs to your own learning or rest (your work and routine). On the same note, protect one personal evening each week while work grows louder (Ketu dasha).
+Choosing a purpose behind your job keeps motivation from fading (Ketu: house of work). On the same note, keep an hour each day that belongs to your own learning or rest (your work and routine). What is more, protect one personal evening each week while work grows louder (Ketu dasha).
 
-With many working hours, plan short pauses for water, stretching and a few slow breaths (your work and routine).
-
-Good periods to move ahead: December 2027 - September 2030.
+With many working hours, plan short pauses for water, stretching and a few slow breaths (your work and routine). Likewise, you have a good base for leading a team or starting something that carries your stamp (house of work: Sarvashtakavarga strength).
 
 Your working days are long, so choose small steps. Spend 20 minutes a day building one skill your work needs.
 
@@ -42,11 +38,11 @@ Your working days are long, so choose small steps. Spend 20 minutes a day buildi
 
 With discipline, your savings and financial steadiness can grow (Mercury-Jupiter - house of wealth, house of gains).
 
-Put a part of your earnings toward courses that sharpen your most promising talent (lord of the house of wealth in the house of intellect). What is more, treat family with part of your gains while keeping the larger goal intact (lord of the house of gains in the house of wealth). Likewise, money and family both ask for regular attention across these years, and both can reward it (Mercury dasha).
+Put a part of your earnings toward courses that sharpen your most promising talent (lord of the house of wealth in the house of intellect). Alongside this, treat family with part of your gains while keeping the larger goal intact (lord of the house of gains in the house of wealth). In the same direction, money and family both ask for regular attention across these years, and both can reward it (Mercury dasha).
 
-Seek informed feedback on creative work and use it to refine your craft (Mercury dasha). Alongside this, reinvesting effort in what already works strengthens your position (Saturn passing through the house of gains). In the same direction, words come usefully to you, so use them to encourage family and settle practical matters (house of wealth: Sarvashtakavarga strength).
+Seek informed feedback on creative work and use it to refine your craft (Mercury dasha). Added to this, reinvesting effort in what already works strengthens your position (Saturn passing through the house of gains). Also, words come usefully to you, so use them to encourage family and settle practical matters (house of wealth: Sarvashtakavarga strength).
 
-You make better headway in this area after agreeing on clear expectations with those involved (Jupiter: unfriendly sign). Added to this, you have fine potential here, and a regular practice helps it show up on ordinary days too (Mercury: exalted).
+You make better headway in this area after agreeing on clear expectations with those involved (Jupiter: unfriendly sign). Along the way, you have fine potential here, and a regular practice helps it show up on ordinary days too (Mercury: exalted).
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -56,13 +52,11 @@ Start recording expenses this month, and ask a qualified adviser before big deci
 
 You understand and pick up new things well (Mercury-Sun-Ketu - house of intellect, house of home and comfort).
 
-Study a classic subject patiently and your advice will grow in weight (lord of the house of intellect in the house of intellect). Also, a sound education and caring roots give you lasting inner steadiness (lord of the house of home and comfort in the house of home and comfort). Along the way, you can build, repair or improve your home with impressive energy and practical sense (Mars: house of home and comfort).
+Study a classic subject patiently and your advice will grow in weight (lord of the house of intellect in the house of intellect). On the same note, a sound education and caring roots give you lasting inner steadiness (lord of the house of home and comfort in the house of home and comfort). What is more, you can build, repair or improve your home with impressive energy and practical sense (Mars: house of home and comfort).
 
-A shared family ritual keeps you anchored amid changes (Rahu: house of home and comfort). On the same note, give creative work protected time, or practical duties may quietly absorb it (Mercury dasha). What is more, romance and recreation add colour when kept in balance with steady duties (Mercury dasha).
+A shared family ritual keeps you anchored amid changes (Rahu: house of home and comfort). Likewise, give creative work protected time, or practical duties may quietly absorb it (Mercury dasha). Alongside this, romance and recreation add colour when kept in balance with steady duties (Mercury dasha).
 
-Manage deadlines carefully as visibility rises during this interval (Ketu dasha). Likewise, study at home, especially of something meaningful, brings deep satisfaction (Jupiter passing through the house of home and comfort).
-
-Good periods to move ahead: October 2029 - September 2030.
+Manage deadlines carefully as visibility rises during this interval (Ketu dasha). In the same direction, study at home, especially of something meaningful, brings deep satisfaction (Jupiter passing through the house of home and comfort).
 
 Choose one subject and study it for 30 minutes, three times a week.
 
@@ -72,7 +66,7 @@ Choose one subject and study it for 30 minutes, three times a week.
 
 Warmth at home and close relationships give you support (Sun-Mercury-Ketu - house of home and comfort, house of wealth).
 
-Matters of land, property or vehicles may go well when you plan patiently (lord of the house of home and comfort in the house of home and comfort). Alongside this, family traditions bring joy when each member has room to shape them (Jupiter: house of wealth). In the same direction, talk about money with young family members in simple terms, and good habits are passed on (lord of the house of wealth in the house of intellect).
+Matters of land, property or vehicles may go well when you plan patiently (lord of the house of home and comfort in the house of home and comfort). Added to this, family traditions bring joy when each member has room to shape them (Jupiter: house of wealth). Also, talk about money with young family members in simple terms, and good habits are passed on (lord of the house of wealth in the house of intellect).
 
 Your family can count on your protection, which feels best when offered gently (Mars: house of home and comfort).
 
@@ -80,7 +74,7 @@ Keep one evening a week fully for your family.
 
 You have a good ability to build trust with a partner (Mars-Venus - house of partnership).
 
-Joint ventures in property or hospitality may grow on a base of trust (lord of the house of partnership in the house of home and comfort). Added to this, courage joins your courtesy when you ask directly for what a project needs (Venus: house of courage). Also, set aside regular time with your partner that is free from work talk (house of partnership: Sarvashtakavarga strength).
+Joint ventures in property or hospitality may grow on a base of trust (lord of the house of partnership in the house of home and comfort). Along the way, courage joins your courtesy when you ask directly for what a project needs (Venus: house of courage). On the same note, set aside regular time with your partner that is free from work talk (house of partnership: Sarvashtakavarga strength).
 
 Cooperation works especially well for you here, so invite partners into your plans (Mars: friendly sign).
 
@@ -92,15 +86,13 @@ Once a week, listen to your partner fully without interrupting.
 
 A steady routine keeps your energy and peace of mind (Venus-Moon - house of self, house of service and routine).
 
-Staying in touch with siblings or cousins gives your initiative friendly support (lord of the house of self in the house of courage). Along the way, practise a skill repeatedly until pressure no longer unsettles you (lord of the house of service and routine in the house of courage). On the same note, allowing yourself some play makes your discipline easier to sustain (Saturn: house of self).
+Staying in touch with siblings or cousins gives your initiative friendly support (lord of the house of self in the house of courage). What is more, practise a skill repeatedly until pressure no longer unsettles you (lord of the house of service and routine in the house of courage). Likewise, allowing yourself some play makes your discipline easier to sustain (Saturn: house of self).
 
-Fix a time and keep your footwear ready, which removes a common excuse (your work and routine). What is more, sit comfortably and count a few slow breaths before beginning your first task (your work and routine). Likewise, gentle company at regular times keeps solitude from turning into withdrawal (Moon: house of spending and rest).
+Fix a time and keep your footwear ready, which removes a common excuse (your work and routine). Alongside this, sit comfortably and count a few slow breaths before beginning your first task (your work and routine). In the same direction, gentle company at regular times keeps solitude from turning into withdrawal (Moon: house of spending and rest).
 
-New beginnings tend to suit you when you put your own name and effort behind them (house of self: Sarvashtakavarga strength).
+You can present yourself with confidence and expect your presence to make a fair impression (house of self: Sarvashtakavarga strength). Added to this, adjusting your method early saves effort here, so treat feedback as useful information (Venus: unfriendly sign).
 
-Good periods to move ahead: February 2028 - October 2029.
-
-This is a time for patience, responsibility and building firm foundations (Sade Sati: March 2025 - June 2027).
+This is a time for patience, responsibility and building firm foundations (Sade Sati: March 2025 - May 2032).
 
 Sleep on time and breathe deeply for 10 minutes; see a doctor about any health concern.
 
@@ -110,9 +102,9 @@ Sleep on time and breathe deeply for 10 minutes; see a doctor about any health c
 
 Here is what your own chart and the coming periods say about money and savings.
 
-Your knowledge is a valuable asset, so teaching, advising or creating can reward you well (lord of the house of wealth in the house of intellect). Alongside this, move every extra sum into savings before it blends into daily spending (lord of the house of gains in the house of wealth). In the same direction, patient saving for household goals is wiser than hurried borrowing (Jupiter passing through the house of home and comfort).
+Your knowledge is a valuable asset, so teaching, advising or creating can reward you well (lord of the house of wealth in the house of intellect). Also, move every extra sum into savings before it blends into daily spending (lord of the house of gains in the house of wealth). Along the way, patient saving for household goals is wiser than hurried borrowing (Jupiter passing through the house of home and comfort).
 
-Steady income building through disciplined systems is well supported (Saturn passing through the house of gains). Added to this, the coming years favour building lasting reserves, so give your savings a clear structure (Mercury dasha).
+Steady income building through disciplined systems is well supported (Saturn passing through the house of gains). On the same note, the coming years favour building lasting reserves, so give your savings a clear structure (Mercury dasha).
 
 You are now in the Mercury-Ketu dasha, which runs until December 2026.
 
@@ -122,37 +114,37 @@ A simple monthly budget gives you a clear view and room to make sound choices (p
 
 <!-- section: plan_12m -->
 
-December 2026: a time to prepare and plan; focus on learning, writing and communication and keep the habit of writing one page a day. Review the household budget during this interval and correct small drifts (Mercury dasha).
+December 2026: a time to prepare and plan; focus on learning, writing and communication and keep the habit of writing one page a day. Review the household budget during this interval and correct small drifts (Mercury pratyantar).
 
-January 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. In the coming stretch, check that your plans reflect what you actually want (Venus dasha).
+January 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. In the coming stretch, check that your plans reflect what you actually want (Venus pratyantar).
 
-February 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. You have a good base for leading a team or starting something that carries your stamp (house of work: Sarvashtakavarga strength).
+February 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Reputation can build from your work, especially when you deliver a little before time (house of work: Sarvashtakavarga strength).
 
 March 2027: a time to prepare and plan. Keep the same direction, and write down what has moved forward so far. Building a reserve can feel natural when you set money aside as soon as it arrives (house of wealth: Sarvashtakavarga strength).
 
-April 2027: a time to prepare and plan. Ask someone you trust for honest feedback on your progress, then adjust one thing. You can present yourself with confidence and expect your presence to make a fair impression (house of self: Sarvashtakavarga strength).
+April 2027: a time to prepare and plan. Ask someone you trust for honest feedback on your progress, then adjust one thing. Your personal energy is well supported, so take the lead on matters that concern your life (house of self: Sarvashtakavarga strength).
 
 May 2027: a time to prepare and plan. Finish one pending piece of work before you start anything new. Test a creative plan on a small scale before devoting more time to it (house of intellect: Sarvashtakavarga strength).
 
 June 2027: a time to prepare and plan. Look at your weekly routine and protect one hour for what matters most. Check documents and upkeep regularly to keep your living arrangements running smoothly (house of home and comfort: Sarvashtakavarga strength).
 
-July 2027: a time to prepare and plan; focus on leadership and clear decisions and keep the habit of a regular early start. Explore property or vehicle options thoughtfully while clarity is on your side (Sun dasha).
+July 2027: a time to prepare and plan; focus on leadership and clear decisions and keep the habit of a regular early start. Explore property or vehicle options thoughtfully while clarity is on your side (Sun pratyantar).
 
-August 2027: a time to prepare and plan; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Keep travel and errands organised so your energy lasts the whole stretch (Moon dasha).
+August 2027: a time to prepare and plan; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Keep travel and errands organised so your energy lasts the whole stretch (Moon pratyantar).
 
 September 2027: a time to prepare and plan; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Fortune responds to preparation, so keep your qualifications and plans up to date (house of fortune: Sarvashtakavarga strength).
 
 October 2027: a time to prepare and plan. Break your main goal into two smaller steps and complete the first. Set a bold goal and share it, because helpful allies are likely to take interest (house of gains: Sarvashtakavarga strength).
 
-November 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of daily exercise. Proposals and joint ventures may receive a warmer hearing during this window (Mars dasha).
+November 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of daily exercise. Proposals and joint ventures may receive a warmer hearing during this window (Mars pratyantar).
 
 ## Coming years
 
 <!-- section: coming_years -->
 
-December 2027 to October 2029: a favourable time to move ahead; work on relationships, creativity and balance. Read messages fully before replying in the coming stretch (Venus dasha).
+December 2027 to October 2029: a time to prepare and plan; work on relationships, creativity and balance. Read messages fully before replying in the coming stretch (Venus dasha).
 
-October 2029 to September 2030: a favourable time to move ahead; work on leadership and clear decisions. Enjoy this window for making your living space brighter and more useful (Sun dasha).
+October 2029 to September 2030: a time to prepare and plan; work on leadership and clear decisions. Enjoy this window for making your living space brighter and more useful (Sun dasha).
 
 September 2030 to February 2032: a time to prepare and plan; work on peace of mind and home. Guard against absent-minded spending by waiting a day before buying (Moon dasha).
 

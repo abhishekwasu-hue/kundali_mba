@@ -46,14 +46,14 @@ function ask(title, fields, about) {
   return new Promise((done) => {
     const dialog = $('dialog'), inputs = {};
     const form = el('form', {method: 'dialog'}, el('h2', {}, t(title)), about ? el('p', {}, about) : '');
-    for (const [name, type, extra] of fields) {
+    for (const [name, type, extra, label] of fields) {
       let input;
       if (type === 'select') input = el('select', {}, ...extra.map((o) => Array.isArray(o) ? el('option', {value: o[0]}, o[1]) : el('option', {value: o}, t(name === 'source' && o === 'email' ? 'email_source' : o))));
       else if (type === 'textarea') input = el('textarea', {rows: 4});
       else input = el('input', {type: type || 'text'});
       if (extra !== undefined && type !== 'select') input.value = extra;
       inputs[name] = input;
-      form.append(el('label', {}, t('f_' + name), input));
+      form.append(el('label', {}, label || t('f_' + name), input));
     }
     form.append(el('div', {class: 'bar'}, el('button', {value: 'ok'}, t('ok')), el('button', {value: 'no', formnovalidate: ''}, t('cancel'))));
     dialog.replaceChildren(form);
@@ -83,11 +83,25 @@ function table(items, actions) {
   return el('div', {class: 'wrap'}, el('table', {},
     el('thead', {}, el('tr', {}, ...keys.map((k) => el('th', {}, t('f_' + k))), actions ? el('th', {}) : null)),
     el('tbody', {}, ...items.map((item) => el('tr', {},
-      ...keys.map((k) => el('td', {'data-label': t('f_' + k)}, cell(k, item[k]))),
+      ...keys.map((k) => el('td', {'data-label': t('f_' + k), class: k.endsWith('_paise') ? 'num' : ''}, cell(k, item[k]))),
       actions ? el('td', {'data-label': ''}, el('div', {class: 'bar'}, ...actions(item).filter(Boolean).map(([label, fn]) => button(label, fn)))) : null)))));
 }
 const section = (title, ...content) => [el('h2', {}, t(title)), ...content];
 const can = (p) => me.permissions.includes(p);
+/* A list the server pages: the first page, then a button for the older rows. */
+async function pages(path, actions, loaded) {
+  const out = el('div'), items = [];
+  let cursor = '';
+  const more = async () => {
+    const page = await get(path + (cursor ? (path.includes('?') ? '&' : '?') + 'cursor=' + encodeURIComponent(cursor) : ''));
+    items.push(...page.items);
+    cursor = page.next_cursor;
+    out.replaceChildren(table(items, actions), cursor ? el('div', {class: 'bar'}, button('more', more)) : '');
+    if (loaded) loaded(page);
+  };
+  await more();
+  return out;
+}
 const reason = (title) => ask(title, [['reason']]);
 /* Ask, send, say "done", and draw the page again. */
 async function act(title, fields, send, about) {
@@ -96,6 +110,14 @@ async function act(title, fields, send, about) {
   await send(values);
   await route();
   say(t('done'));
+}
+
+/* One number field for each criterion of the rubric. */
+async function testReview(a, url) {
+  const {rubric} = await get('/admin/astrologers/' + a.id);
+  const names = Object.keys(rubric.criteria);
+  await act('test_review', [...names.map((k) => ['score_' + k, 'number', '', `${k} (0-${rubric.criteria[k]})`]), ['note']],
+    (v) => post(url, {scores: Object.fromEntries(names.filter((k) => v['score_' + k] !== '').map((k) => [k, Number(v['score_' + k])])), note: v.note}));
 }
 
 const PAGES = {
@@ -132,7 +154,7 @@ const PAGES = {
     const url = (a, tail) => `/admin/astrologers/${a.id}/${tail}`;
     return [table(items, (a) => [
       ['view', async () => show('view', await get('/admin/astrologers/' + a.id))],
-      a.status === 'test' && ['test_review', () => act('test_review', [['scores', 'textarea', '{}'], ['note']], (v) => post(url(a, 'test-review'), {scores: JSON.parse(v.scores), note: v.note}))],
+      a.status === 'test' && ['test_review', () => testReview(a, url(a, 'test-review'))],
       a.status === 'interview' && ['interview', () => act('interview', [['time', 'datetime-local']], (v) => post(url(a, 'interview'), {at: new Date(v.time).toISOString()}))],
       ['decision', () => act('decision', [['action', 'select', ['approve', 'reject', 'suspend', 'reinstate']], ['reason']], (v) => post(url(a, 'decision'), v))],
       can('money.config') && ['commission', () => act('commission', [['commission_bps', 'number']], (v) => put(url(a, 'commission'), {commission_bps: v.commission_bps === '' ? null : Number(v.commission_bps)}))],
@@ -140,7 +162,7 @@ const PAGES = {
     ])];
   }],
   money: ['money.view', async () => {
-    const [p, r, inv, rec] = await Promise.all(['payments', 'refunds', 'invoices'].map((k) => get('/admin/money/' + k)).concat(get('/admin/reconciliation')));
+    const rec = await get('/admin/reconciliation');
     const today = new Date().toISOString().slice(0, 10);
     const from = el('input', {type: 'date', value: today.slice(0, 8) + '01', 'aria-label': t('f_start')});
     const to = el('input', {type: 'date', value: today, 'aria-label': t('f_end')});
@@ -151,16 +173,24 @@ const PAGES = {
     const user = el('input', {placeholder: t('f_user_id'), 'aria-label': t('f_user_id')});
     const refund = can('money.refund');
     return [
-      el('div', {class: 'bar'}, user, button('ledger', async () => show('ledger', await get('/admin/money/ledger?user_id=' + encodeURIComponent(user.value))))),
+      el('div', {class: 'bar'}, user, button('ledger', async () => {
+        let balance = {};
+        const list = await pages('/admin/money/ledger?user_id=' + encodeURIComponent(user.value), null,
+          (page) => { balance = {balance_paise: page.balance_paise, ledger_sum_paise: page.ledger_sum_paise}; });
+        const dialog = $('dialog');
+        dialog.onclose = null;
+        dialog.replaceChildren(el('h2', {}, t('ledger')), table([balance]), list, el('button', {type: 'button', onclick: () => dialog.close()}, t('close')));
+        dialog.showModal();
+      })),
       el('div', {class: 'bar'}, from, to, button('tax_csv', csv)),
-      ...section('refunds', table(r.items, (x) => refund && x.status === 'pending' ? [
+      ...section('refunds', await pages('/admin/money/refunds', (x) => refund && x.status === 'pending' ? [
         ['retry', async () => { await post(`/admin/refunds/${x.id}/retry`, undefined, true); await route(); }],
         ['close_refund', () => act('close_refund', [['outcome', 'select', ['paid_outside', 'not_made']], ['reference'], ['reason']], (v) => post(`/admin/refunds/${x.id}/close`, v, true))],
       ] : [])),
-      ...section('payments', table(p.items, (x) => refund ? [
+      ...section('payments', await pages('/admin/money/payments', (x) => refund ? [
         ['refund', () => act('refund', [['rupees', 'number'], ['reason']], (v) => post('/admin/refunds', {payment_id: x.id, amount_paise: Math.round(Number(v.rupees) * 100), reason: v.reason}, true))],
       ] : [])),
-      ...section('invoices', table(inv.items)),
+      ...section('invoices', await pages('/admin/money/invoices')),
       ...section('reconciliation', table(rec.alerts)),
     ];
   }],
@@ -417,8 +447,7 @@ const PAGES = {
     const actor = el('input', {placeholder: t('f_actor'), 'aria-label': t('f_actor')});
     const action = el('input', {placeholder: t('f_action'), 'aria-label': t('f_action')});
     const find = async () => {
-      const {items} = await get(`/admin/audit?actor=${encodeURIComponent(actor.value)}&action=${encodeURIComponent(action.value)}`);
-      out.replaceChildren(table(items));
+      out.replaceChildren(await pages(`/admin/audit?actor=${encodeURIComponent(actor.value)}&action=${encodeURIComponent(action.value)}`));
     };
     await find();
     return [el('div', {class: 'bar'}, actor, action, button('search', find)), out];

@@ -3,7 +3,7 @@ up and the user has consented, only picks and orders sentences of that answer, s
 Nothing is charged.
 
 The model gets the topic, the numbered sentences of the rules answer and, only when nothing in it looks like a
-birth or contact detail, the typed question."""
+birth or contact detail or a name, the typed question. The person's name is replaced in the sentences too."""
 
 import json
 import logging
@@ -38,6 +38,7 @@ from backend.app.service import compute
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import PRICES, Usage
 from backend.narrator.questions import classify, closest
+from backend.narrator.redact import NAME, plain, sound
 from backend.narrator.schema import Lang, Person, Question, Topic
 
 log = logging.getLogger(__name__)
@@ -64,11 +65,6 @@ _NUMBER_WORDS = {
     "nine", "ten", "double", "triple", "शून्य", "एक", "दोन", "तीन", "चार", "पाच",
     "सहा", "सात", "आठ", "नऊ", "दो", "पांच", "पाँच", "छह", "छे", "नौ",
 }  # fmt: skip
-# one Latin letter for each sound, so that a place typed in the other script is still noticed
-_SOUNDS = dict(zip("कखगघङचछजझञटठडढणतथदधनपफबभमयरलळवशषसहं",
-                   "kkggnccjjnttddnttddnppbbnyrllvssshn", strict=True))  # fmt: skip
-
-
 class Ask(BaseModel):
     text: str = Field(min_length=3, max_length=300)
     topic: Topic | None = None
@@ -85,28 +81,13 @@ def ai_available() -> bool:
     return get_settings().assistant_monthly_cap_inr > 0 and get_client() is not None
 
 
-def _plain(text: str) -> str:
-    """Without the nukta and invisible joiners, so that one spelling is enough in the lists."""
-    text = unicodedata.normalize("NFD", text).replace("\u093c", "")
-    return unicodedata.normalize("NFC", text.replace("\u200c", "").replace("\u200d", "")).translate(_DIGITS)
-
-
 @cache
 def _distress() -> re.Pattern:
-    return re.compile("|".join(f"(?:{_plain(p)})" for p in yaml.safe_load(DISTRESS.read_text(encoding="utf-8"))), re.I)
+    return re.compile("|".join(f"(?:{plain(p)})" for p in yaml.safe_load(DISTRESS.read_text(encoding="utf-8"))), re.I)
 
 
 def in_distress(text: str) -> bool:
-    return bool(_distress().search(_plain(text).replace("\u2019", "'")))
-
-
-def _sound(word: str) -> str:
-    if re.search(r"[\u0900-\u097f]", word):
-        out = "".join(_SOUNDS.get(c, "") for c in _plain(word))
-    else:
-        out = re.sub(r"(?<=[bcdgjkpst])h", "", word.lower()).translate(str.maketrans("wzfqm", "vjpkn"))
-        out = re.sub(r"[^a-z]|[aeiou]", "", out)
-    return re.sub(r"(.)\1+", r"\1", out)
+    return bool(_distress().search(plain(text).replace("\u2019", "'")))
 
 
 def _words(text: str) -> list[str]:
@@ -115,22 +96,22 @@ def _words(text: str) -> list[str]:
 
 def _doubtful(masked: str) -> bool:
     """The doubt words as typed (साढ़े keeps its dot) and again without the nukta."""
-    forms = (masked.translate(_DIGITS), _plain(masked))
-    patterns = (_DOUBT, re.compile(_plain(_DOUBT.pattern), _DOUBT.flags))
+    forms = (masked.translate(_DIGITS), plain(masked))
+    patterns = (_DOUBT, re.compile(plain(_DOUBT.pattern), _DOUBT.flags))
     return any(p.search(f) for p in patterns for f in (*forms, unicodedata.normalize("NFC", forms[0])))
 
 
 def shareable(text: str, private: tuple[str, ...]) -> str | None:
     """The typed question, or None when there is any doubt that it holds birth or contact details."""
     masked = mask(text, private)
-    plain = _plain(masked)
-    words = _words(plain.lower())
-    if (masked != plain_text(text) or HIDDEN in masked or _doubtful(masked) or re.search(r"\d", plain)
+    bare = plain(masked)
+    words = _words(bare.lower())
+    if (masked != plain_text(text) or HIDDEN in masked or _doubtful(masked) or re.search(r"\d", bare)
             or sum(w in _NUMBER_WORDS for w in words) >= 3):  # fmt: skip
         return None
-    hidden = {_sound(w) for name in private for w in _words(name)}
+    hidden = {sound(w) for name in private for w in _words(name)}
     hidden = {h for h in hidden if len(h) >= 2}
-    for word in map(_sound, words):
+    for word in map(sound, words):
         if any(word == h or (len(h) >= 3 and word.startswith(h)) for h in hidden):
             return None
     return masked
@@ -287,7 +268,7 @@ def ask(profile_id: str, db: DB, me: Me, body: Ask):
 
     birth = profile["birth"]
     names = profile["name"].split()
-    private = tuple(names[1:]) + tuple(re.split(r"[\s,]+", birth.get("place_name") or ""))
+    private = tuple(names) + tuple(re.split(r"[\s,]+", birth.get("place_name") or ""))
     chart, _, report = compute(BirthData(**birth))
     # the typed words stay out of the composer: what is sent of them is decided by `shareable` alone
     person = Person(first_name=names[0], questions=[Question(category="other", text="", topic=topic)])
@@ -296,7 +277,8 @@ def ask(profile_id: str, db: DB, me: Me, body: Ask):
     if ai_available() and notices.active(db, me, PURPOSE):
         db.commit()
         sentences = [x for p in answer for x in re.split(r"(?<=[.।?!])\s+", p) if x]
-        data = {"topic": topic, "sentences": {str(i): x for i, x in enumerate(sentences, 1)}}
+        # no name goes out: the model only picks numbers, the sentences shown are the ones kept here
+        data = {"topic": topic, "sentences": {str(i): x.replace(names[0], NAME) for i, x in enumerate(sentences, 1)}}
         if safe := shareable(text, private):
             data["question"] = safe
         reply = ask_model(db, data)

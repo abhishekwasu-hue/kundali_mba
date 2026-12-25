@@ -2282,7 +2282,7 @@
   },
   "/api/v1/vastu/properties/{property_id}/report": {
    "get": {
-    "description": "The price, whether it is on sale, and this property's paid orders (the one the download serves first).",
+    "description": "The price, whether it is on sale, this property's paid orders (the one the download serves first), and whether\none is waiting for its payment.",
     "operationId": "offer_api_v1_vastu_properties__property_id__report_get",
     "parameters": [
      {

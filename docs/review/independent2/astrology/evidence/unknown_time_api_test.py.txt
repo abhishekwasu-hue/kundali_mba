@@ -1,0 +1,20 @@
+import json
+from backend.tests.test_free import API, client, profile, user  # noqa
+from backend.tests import test_free as F
+
+ROHAN = {"birth_date": "1990-08-15", "birth_time": "12:00", "place_name": "Pune", "latitude": 18.5204,
+         "longitude": 73.8567, "time_accuracy": "unknown"}
+EXACT = {**ROHAN, "birth_time": "10:30", "time_accuracy": "exact"}
+
+def test_ev(client):
+    me = user(client)
+    pid = F.profile(client, me) if False else client.post(f"{API}/profiles", json={"name": "Rohan", "birth": ROHAN}, headers=me).json()["id"]
+    out = {}
+    for d in (9, 10, 60):
+        out[f"D{d}"] = client.get(f"{API}/profiles/{pid}/vargas/{d}", headers=me).json()
+    for p in ("chalit", "dasha", "varshaphal"):
+        r = client.get(f"{API}/profiles/{pid}/{p}", headers=me); out[p] = [r.status_code, r.json()]
+    out["preview_unknown"] = client.post("/api/v1/charts/preview", json={"birth": ROHAN}).json()
+    r = client.post("/api/v1/charts/preview", json={"birth": {**EXACT, "birth_date": "2000-02-31"}}); out["baddate"] = [r.status_code, r.text[:200]]
+    r = client.post("/api/v1/places/search?q=Xqzzyville"); out["badplace"] = [r.status_code, r.text[:200]]
+    print(json.dumps(out))
