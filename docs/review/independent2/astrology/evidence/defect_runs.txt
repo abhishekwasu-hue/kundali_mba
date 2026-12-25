@@ -1,0 +1,29 @@
+== unknown birth time: Rohan, Shadbala ratio and strong flag by assumed time
+12:00 unknown {'sun': (1.55, True), 'moon': (1.17, True), 'mars': (1.55, True), 'mercury': (1.11, True), 'jupiter': (1.25, True), 'venus': (1.19, True), 'saturn': (0.94, False)} ['nakshatra', 'pada', 'dasha']
+[6.3, 5.8, 7.5, 5.8, 4.6, 5.4, 5.1, 6.0, 4.0, 5.3, 7.1, 7.1] {'lagna': 11, 'sun': 11, 'moon': 2, 'mars': 8, 'mercury': 7, 'jupiter': 4, 'venus': 5, 'saturn': 7, 'rahu': 0, 'ketu': 6} moon
+00:30 exact {'sun': (0.83, False), 'moon': (1.67, True), 'mars': (1.65, True), 'mercury': (0.96, False), 'jupiter': (1.03, True), 'venus': (1.2, True), 'saturn': (1.25, True)} []
+06:30 exact {'sun': (0.99, False), 'moon': (1.28, True), 'mars': (1.51, True), 'mercury': (1.49, True), 'jupiter': (1.13, True), 'venus': (1.03, True), 'saturn': (1.17, True)} []
+10:30 exact {'sun': (1.13, True), 'moon': (1.13, True), 'mars': (1.63, True), 'mercury': (1.23, True), 'jupiter': (1.17, True), 'venus': (1.08, True), 'saturn': (1.14, True)} []
+18:30 exact {'sun': (1.27, True), 'moon': (1.27, True), 'mars': (1.53, True), 'mercury': (1.03, True), 'jupiter': (1.13, True), 'venus': (1.21, True), 'saturn': (1.18, True)} []
+== muhurta windows in Pausha / Chaitra
+griha_pravesh 2027-01-08 2027-02-05 ['2027-01-15', '2027-01-20', '2027-01-28']
+    2027-01-15 pausha 7
+    2027-01-20 pausha 13
+    2027-01-28 pausha 22
+griha_pravesh 2027-04-08 2027-05-05 ['2027-04-23', '2027-04-28']
+    2027-04-23 chaitra 18
+    2027-04-28 chaitra 22
+marriage 2027-01-08 2027-02-05 ['2027-01-15', '2027-01-20', '2027-01-24', '2027-01-27', '2027-01-31', '2027-02-03']
+    2027-01-15 pausha 7
+    2027-01-20 pausha 13
+    2027-01-24 pausha 17
+    2027-01-27 pausha 21
+    2027-01-31 pausha 25
+    2027-02-03 pausha 27
+marriage 2027-04-08 2027-05-05 ['2027-04-18', '2027-04-21', '2027-04-23', '2027-04-25', '2027-04-26', '2027-04-28']
+    2027-04-18 chaitra 12
+    2027-04-21 chaitra 16
+    2027-04-23 chaitra 18
+    2027-04-25 chaitra 20
+    2027-04-26 chaitra 20
+    2027-04-28 chaitra 22

@@ -1,0 +1,30 @@
+import swisseph as swe, datetime as dt
+swe.set_ephe_path('/opt/k/se'); swe.set_sid_mode(swe.SIDM_LAHIRI)
+SIGNS="Aries Taurus Gemini Cancer Leo Virgo Libra Scorpio Sagittarius Capricorn Aquarius Pisces".split()
+NAK="Ashwini Bharani Krittika Rohini Mrigashira Ardra Punarvasu Pushya Ashlesha Magha PurvaPhalguni UttaraPhalguni Hasta Chitra Swati Vishakha Anuradha Jyeshtha Mula PurvaAshadha UttaraAshadha Shravana Dhanishta Shatabhisha PurvaBhadrapada UttaraBhadrapada Revati".split()
+ORDER=["Ketu","Venus","Sun","Moon","Mars","Rahu","Jupiter","Saturn","Mercury"];Y=[7,20,6,10,7,18,16,19,17]
+def dms(x):
+    s=int(round(x*3600)); return f"{s//3600}d{s%3600//60:02d}'{s%60:02d}\""
+def pt(l):
+    n=int(l//(360/27)); return SIGNS[int(l//30)], dms(l%30), NAK[n], int((l%(360/27))//(360/108))+1
+PEOPLE={"Rohan":((1990,8,15,10,30),5.5,18.5204,73.8567),"Meera":((1995,1,26,5,45),5.5,21.1458,79.0882),
+"Arjun":((1978,11,2,22,15),5.5,19.9975,73.7898),"Sara":((2001,3,11,23,58),0.0,51.5074,-0.1278)}
+def jd_of(t,off):
+    u=dt.datetime(*t)-dt.timedelta(hours=off); return swe.julday(u.year,u.month,u.day,u.hour+u.minute/60+u.second/3600)
+def dasha(moon,jd,off,on):
+    span=360/27; n=int(moon//span); frac=(moon%span)/span; i=n%9
+    start=jd-frac*Y[i]*365.25
+    y,m,d,h=swe.revjul(jd+off/24)
+    def d_(j):
+        y,m,d,h=swe.revjul(j+off/24); return dt.date(y,m,d)
+    s=start;k=i
+    while True:
+        e=s+Y[k]*365.25
+        if d_(e)>on: break
+        s=e;k=(k+1)%9
+    a=s;j=k
+    while True:
+        ae=a+Y[k]*Y[j]/120*365.25
+        if d_(ae)>on: break
+        a=ae;j=(j+1)%9
+    return (ORDER[k],d_(s),d_(e),ORDER[j],d_(a),d_(ae))

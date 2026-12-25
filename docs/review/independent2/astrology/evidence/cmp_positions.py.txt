@@ -1,0 +1,54 @@
+import json, datetime as dt, collections
+import swisseph as swe
+from mine import *
+A=json.load(open('app.json'))
+FL=swe.FLG_SWIEPH|swe.FLG_SIDEREAL
+TRUE=FL|swe.FLG_TRUEPOS|swe.FLG_NOABERR|swe.FLG_NOGDEFL
+ids={"sun":0,"moon":1,"mercury":2,"venus":3,"mars":4,"jupiter":5,"saturn":6,"rahu":10}
+def diff(a,b): return abs((a-b+180)%360-180)*3600
+mx=collections.defaultdict(float); mxa=collections.defaultdict(float); fails=collections.Counter(); ex={}
+def bad(k,info):
+    fails[k]+=1; ex.setdefault(k,info)
+NAK=360/27
+for c in A:
+    jd=c['time']['jd_ut']; la=c['birth']['latitude']; lo=c['birth']['longitude']; off=c['time']['utc_offset_minutes']
+    if not (swe.julday(1850,1,1)<jd): continue
+    ref={}
+    for p,i in ids.items():
+        v=swe.calc_ut(jd,i,TRUE)[0]; ref[p]=v[0]
+        a=swe.calc_ut(jd,i,FL)[0][0]
+        P=c['planets'][p]
+        mx[p]=max(mx[p],diff(P['longitude'],v[0])); mxa[p]=max(mxa[p],diff(P['longitude'],a))
+        if P['sign']!=int(v[0]//30): bad('sign_'+p,(c['name'],P['longitude'],v[0]))
+        if p!='rahu' and (P['retrograde']!=(swe.calc_ut(jd,i,FL|swe.FLG_SPEED)[0][3]<0)): bad('retro_'+p,(c['name'],c['birth']['birth_date']))
+    ref['ketu']=(ref['rahu']+180)%360
+    asc=swe.houses_ex(jd,la,lo,b'P' if abs(la)<60 else b'W',swe.FLG_SIDEREAL)[1][0]
+    mx['lagna']=max(mx['lagna'],diff(c['lagna']['longitude'],asc))
+    if c['lagna']['sign']!=int(asc//30): bad('lagna_sign',(c['name'],c['lagna']['longitude'],asc))
+    base=c['lagna']['sign']
+    for p,P in c['planets'].items():
+        if P['house']!=(P['sign']-base)%12+1: bad('house',c['name'])
+    # dasha all levels
+    moon=c['planets']['moon']['longitude']
+    n=int(moon//NAK); i0=n%9; frac=moon/NAK-n
+    s=jd-frac*Y[i0]*365.25
+    def d_(j):
+        y,m,d,h=swe.revjul(j+off/1440); return dt.date(y,m,d).isoformat()
+    cur=s
+    for k,md in enumerate(c['dashas']):
+        i=(i0+k)%9; L=Y[i]*365.25
+        def chk(node,st,en,idx,lv):
+            if node['lord'].title()!=ORDER[idx] or node['start']!=d_(st) or node['end']!=d_(en): bad(f'dasha_L{lv}',(c['name'],node['lord'],node['start'],node['end'],ORDER[idx],d_(st),d_(en)))
+        chk(md,cur,cur+L,i,1); a=cur
+        for x,ad in enumerate(md['children']):
+            j=(i+x)%9; AL=L*Y[j]/120; chk(ad,a,a+AL,j,2); b=a
+            for y,pd in enumerate(ad['children']):
+                q=(j+y)%9; PL=AL*Y[q]/120; chk(pd,b,b+PL,q,3); b+=PL
+            a+=AL
+        cur+=L
+    # vargas
+    for d in [1,2,3,4,7,9,10,12,16,20,24,27,30,40,45,60]:
+        pass
+print("max diff vs TRUEPOS (arcsec)",{k:round(v,1) for k,v in mx.items()})
+print("max diff vs apparent",{k:round(v,1) for k,v in mxa.items()})
+print(dict(fails)); print(ex)
