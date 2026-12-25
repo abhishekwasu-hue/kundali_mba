@@ -23,6 +23,7 @@ from backend.findings.builder import (
     _without,
     house_from_moon,
     period_tone,
+    toned,
     transit_months,
     transit_sign,
 )
@@ -403,13 +404,32 @@ class _Composer:
     def saturn(self) -> list[Paragraph]:
         for f in self.report.findings:
             if f.id.startswith("saturn_"):
-                kind, span = f.plain_key.split(".")[1], f.timing[0]
+                kind, spans = f.plain_key.split(".")[1], f.timing
+                today = self.report.as_of
                 label = i18n.name("terms", kind, self.lang)
-                dates = f"{i18n.month_year(span.start, self.lang)} - {i18n.month_year(span.end, self.lang)}"
-                sentence = self.phrase("saturn", kind).rstrip(".।")
+
+                def dates(start: date, end: date) -> str:
+                    return f"{i18n.month_year(start, self.lang)} - {i18n.month_year(end, self.lang)}"
+
+                running = any(t.start <= today < t.end for t in spans)
+                sentence = self.phrase("saturn", kind if running else f"{kind}_ahead").rstrip(".।")
+                told = f"{label}: {dates(spans[0].start, spans[-1].end)}"
+                breaks = [
+                    dates(a.end, b.start)
+                    for a, b in zip(spans, spans[1:], strict=False)
+                    if b.start > today and (b.start - a.end).days > 31
+                ]
+                if breaks:
+                    told += "; " + self.phrase("saturn", "break").format(breaks=", ".join(breaks))
                 stop = "।" if self.lang == "hi" else "."
-                return [Paragraph(text=f"{sentence} ({label}: {dates}){stop}", basis_refs=[f.id])]
+                return [Paragraph(text=f"{sentence} ({told}){stop}", basis_refs=[f.id])]
         return []
+
+    def saturn_windows(self) -> list[tuple[date, date]]:
+        if self.report.saturn:
+            return [(t.start, t.end) for t in self.report.saturn]
+        # a report stored before all returns were kept
+        return [(t.start, t.end) for f in self.report.findings if f.id.startswith("saturn_") for t in f.timing]
 
     def question(self, question: Question) -> Section:
         lang = self.lang
@@ -530,15 +550,16 @@ class _Composer:
         if self.chart.time_dependent:
             return self.transit_windows(houses)
         end = self.today.replace(year=self.today.year + 5, day=1)
-        return [
+        found = [
             Timing(start=max(a.start, self.today), end=a.end, dasha=[m.lord, a.lord],
                    tone=period_tone(self.chart, [m.lord, a.lord]))
             for m, a in _antardashas(self.chart, self.today, end)
             if connected(self.chart, a.lord, list(houses))
         ]  # fmt: skip
+        return toned(found, self.saturn_windows())
 
     def transit_windows(self, houses: tuple[int, ...]) -> list[Timing]:
-        saturn = [(f.timing[0].start, f.timing[0].end) for f in self.report.findings if f.id.startswith("saturn_")]
+        saturn = self.saturn_windows()
         wanted = {(self.chart.moon_sign + n - 1) % 12 for n in houses}
         out = []
         for m in transit_months(self.chart, self.today, 60, saturn):
@@ -564,7 +585,7 @@ class _Composer:
         """Four years after the month plan from Jupiter and Saturn over the Moon sign."""
         out = []
         begin = self.report.months[-1].end
-        saturn = [(f.timing[0].start, f.timing[0].end) for f in self.report.findings if f.id.startswith("saturn_")]
+        saturn = self.saturn_windows()
         for k in range(4):
             start, end = (begin.replace(year=begin.year + k + i) for i in (0, 1))
             mid = start.replace(month=(start.month + 5) % 12 + 1, year=start.year + (start.month > 6))
@@ -617,7 +638,7 @@ class _Composer:
                    tone=period_tone(self.chart, [m.lord, a.lord]))
             for m, a in _antardashas(self.chart, begin, end)
         ]  # fmt: skip
-        phases = [p for p in phases if (p.end - p.start).days >= 30]
+        phases = toned([p for p in phases if (p.end - p.start).days >= 30], self.saturn_windows())
         while len(phases) > 6:
             pairs = [i for i in range(len(phases) - 1) if phases[i].tone == phases[i + 1].tone]
             if not pairs:

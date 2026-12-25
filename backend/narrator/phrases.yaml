@@ -144,6 +144,18 @@ saturn:
     mr: "हा काळ घाई टाळून, तयारीने आणि शिस्तीने पुढे जाण्याचा आहे."
     hi: "यह अवधि जल्दबाज़ी छोड़कर तैयारी और अनुशासन से आगे बढ़ने की है।"
     en: "This is a time to move forward with preparation and discipline, without hurry."
+  sade_sati_ahead:
+    mr: "पुढे येणारा हा काळ संयम, जबाबदारी आणि पक्का पाया उभारण्याचा असेल; तयारीसाठी अजून वेळ आहे."
+    hi: "आगे आने वाली यह अवधि धैर्य, ज़िम्मेदारी और पक्की नींव बनाने की होगी; तैयारी के लिए अभी समय है।"
+    en: "A time for patience, responsibility and building firm foundations lies ahead, and you have time to prepare."
+  ashtama_shani_ahead:
+    mr: "पुढे येणाऱ्या या काळात घाई टाळून, तयारीने आणि शिस्तीने पुढे जाणे उपयोगी पडेल."
+    hi: "आगे आने वाली इस अवधि में जल्दबाज़ी छोड़कर तैयारी और अनुशासन से बढ़ना काम आएगा।"
+    en: "A time ahead will ask you to move with preparation and discipline, without hurry."
+  break:
+    mr: "यात खंड - {breaks}"
+    hi: "बीच में विराम - {breaks}"
+    en: "with a break in {breaks}"
 
 # Focus by the running Pratyantar lord: karakas of the planets, BPHS ch. 32.
 focus:

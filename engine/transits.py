@@ -10,6 +10,7 @@ from engine.models import (
     DoubleTransit,
     EngineSettings,
     NatalHit,
+    SaturnEpisode,
     SaturnStatus,
     SignPeriod,
     SignStay,
@@ -27,6 +28,8 @@ CROSSING_PLANETS = ("mars", "jupiter", "saturn", "rahu", "ketu")
 STATION_PLANETS = ("mars", "jupiter", "saturn")  # the mean node never stands still
 FAST_PLANETS = ("sun", "mars", "mercury", "venus")
 DEGREE_HIT_DAYS = 60
+EPISODE_GAP = timedelta(days=730)  # two Sade Satis are some twenty years apart
+SATURN_LOOK_BACK = timedelta(days=int(10 * 365.25))  # a Sade Sati, with its returns, lasts up to about eight years
 
 
 def sign_periods(
@@ -76,6 +79,19 @@ def saturn_statuses(periods: list[SignPeriod], moon_sign: int, today: date) -> l
             continue
         out.append(SaturnStatus(kind=kind, phase=phase, start=p.start, end=p.end, current=p.start <= today < p.end))
     return out
+
+
+def saturn_episodes(statuses: list[SaturnStatus], today: date) -> list[SaturnEpisode]:
+    """Stays of one kind less than EPISODE_GAP apart are one period: Saturn steps back for some months and returns."""
+    out: list[SaturnEpisode] = []
+    for s in sorted(statuses, key=lambda s: s.start):
+        last = next((e for e in reversed(out) if e.kind == s.kind), None)
+        if last and s.start - last.end < EPISODE_GAP:
+            last.stays.append(s)
+            last.end = s.end
+        else:
+            out.append(SaturnEpisode(kind=s.kind, start=s.start, end=s.end, stays=[s]))
+    return [e for e in out if e.end > today]
 
 
 def _touched(planet: str, sign: int) -> set[int]:
@@ -250,16 +266,18 @@ def compute_transits(chart: Chart, as_of: date | None = None, years_ahead: int =
             )
         )
     start, end = today - timedelta(days=int(3 * 365.25)), today + timedelta(days=int(years_ahead * 365.25))
-    saturn = sign_periods("saturn", start, end, chart.settings, chart.time.utc_offset_minutes)
+    saturn = sign_periods("saturn", today - SATURN_LOOK_BACK, end, chart.settings, chart.time.utc_offset_minutes)
     jupiter = sign_periods("jupiter", start, end, chart.settings, chart.time.utc_offset_minutes)
     stays, events, hits = timeline(chart, today)
+    statuses = saturn_statuses(saturn, chart.moon_sign, today)
     return Transits(
         stays=stays,
         events=events,
         degree_hits=hits,
         as_of=today,
         planets=planets,
-        saturn_periods=[s for s in saturn_statuses(saturn, chart.moon_sign, today) if s.end > today],
+        saturn_periods=[s for s in statuses if s.end > today],
+        saturn_episodes=saturn_episodes(statuses, today),
         saturn_signs=[p for p in saturn if p.end > today],
         jupiter_signs=[p for p in jupiter if p.end > today],
         double_transits=[d for d in double_transits(saturn, jupiter, base) if d.end > today],

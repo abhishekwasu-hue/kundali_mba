@@ -194,6 +194,15 @@ class SaturnStatus(BaseModel):
     current: bool
 
 
+class SaturnEpisode(BaseModel):
+    """One whole Sade Sati or Ashtama Shani: its stays, retrograde returns and the breaks between them included."""
+
+    kind: Literal["sade_sati", "ashtama_shani"]
+    start: date
+    end: date
+    stays: list[SaturnStatus]
+
+
 class DoubleTransit(BaseModel):
     house: int
     start: date
@@ -210,6 +219,7 @@ class Transits(BaseModel):
     stays: list[SignStay] = []  # every planet but the Moon, 12 months back to 18 months ahead
     events: list[TransitEvent] = []  # the next 18 months, in date order
     degree_hits: list[DegreeHit] = []  # Sun, Mars, Mercury and Venus over the next 60 days
+    saturn_episodes: list[SaturnEpisode] = []  # those not yet over, past stays included
 
 
 class Chart(BaseModel):
