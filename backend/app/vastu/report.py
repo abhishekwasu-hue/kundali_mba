@@ -383,12 +383,23 @@ def filename(name: str, lang: str) -> str:
     return pdf.pdf_filename(name, lang).replace("_Kundli_", "_Vastu_")
 
 
+class NothingToReport(Exception):
+    """The floor the report was bought for is gone, or has no outline any more: the money goes back."""
+
+
 def compose(db, order: ReportOrder) -> dict:
     """The paid report as it is kept: the page written once, from the property as it is now."""
     me = db.get(routes.User, order.user_id)
     row = routes.property_of(db, me, order.property_id)
+    floor = decrypt(order.data_enc)["floor"]
+    try:
+        routes.chosen_plan(db, row, floor)
+    except HTTPException as error:  # only "no such floor"
+        raise NothingToReport from error
     with load.calculation(db):
-        data = report_data(db, me, row, order.lang, decrypt(order.data_enc)["floor"])
+        data = report_data(db, me, row, order.lang, floor)
+    if not data["plan"].get("outline"):  # of the very plan the report was written from
+        raise NothingToReport
     return {"kind": "vastu", "name": data["property"]["name"], "html": render_html(data, order.lang, FONTS)}
 
 

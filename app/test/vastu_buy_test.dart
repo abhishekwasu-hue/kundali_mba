@@ -30,7 +30,7 @@ class Shop extends vastu.Fake {
   Shop({super.features});
 
   int? price = 29900;
-  bool consentNeeded = false, noPlanThere = false;
+  bool consentNeeded = false, noPlanThere = false, waiting = false, ordered = false;
   int balance = 100000;
   final orders = <Map<String, Object>>[];
   final keys = <String>[];
@@ -48,6 +48,7 @@ class Shop extends vastu.Fake {
         'price_paise': price,
         'currency': 'INR',
         'on_sale': price != null,
+        'waiting': waiting,
         'orders': [
           for (final o in orders)
             if (o['status'] != 'awaiting_payment') o,
@@ -76,6 +77,11 @@ class Shop extends vastu.Fake {
     if (call == 'POST /vastu/properties/v1/report/orders') {
       calls.add(call);
       if (consentNeeded) return reply({'detail': 'needConsent'}, 422);
+      if (ordered) {
+        // another screen or device bought it meanwhile
+        orders.add({'id': 'o0', 'report_id': 'vastu', 'status': 'queued', 'created_at': '2026-12-25T10:00:00Z'});
+        return reply({'detail': 'reportOrdered'}, 409);
+      }
       final body = jsonDecode(r.body) as Map<String, dynamic>;
       bodies[call] = body;
       keys.add('${r.headers['idempotency-key']}');
@@ -197,6 +203,25 @@ void main() {
     server.orders.single['status'] = 'ready';
     await vastu.tap(tester, find.widgetWithText(TextButton, 'Refresh'));
     expect(download, findsOneWidget);
+  });
+
+  testWidgets('an order waiting for its payment or for its report has no second buy button', (tester) async {
+    final server = Shop()..waiting = true;
+    await start(tester, server);
+    await vastu.openTab(tester, 'report');
+    expect(buy, findsNothing);
+    expect(find.textContaining('Waiting for the payment'), findsOneWidget);
+    server.waiting = false; // the quote expired without a payment
+    await vastu.tap(tester, find.widgetWithText(TextButton, 'Refresh'));
+    expect(buy, findsOneWidget);
+
+    server.ordered = true;
+    await vastu.tap(tester, buy);
+    await vastu.tap(tester, find.textContaining('wallet'));
+    expect(find.textContaining('still being prepared'), findsOneWidget);
+    expect(buy, findsNothing);
+    expect(find.textContaining('wallet'), findsNothing);
+    expect(find.text('Being prepared'), findsOneWidget);
   });
 
   testWidgets('the checks are asked for the floor on the screen, and fall back when it holds no plan', (tester) async {

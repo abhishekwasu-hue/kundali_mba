@@ -95,8 +95,8 @@ module uses or `verified: false`.
 | `POST /properties/{id}/muhurta` | kind, from, to; uses the existing muhurta service and limits |
 | `GET /guide/site?lang=` | site and soil-test checklist |
 | `GET /properties/{id}/report/pdf?lang=` | flag `vastu_report`; free of charge only when a price is 0 is NOT allowed: off until priced; `?demo=1` in non-production for tests. Serves the bought report (the ready one in `lang`, else the newest ready); 409 `priceUnavailable` when nothing was bought, `reportNotReady` while it is being written |
-| `GET /properties/{id}/report` | `{product_id: "vastu", price_paise, currency, on_sale, orders: [report order views]}` |
-| `POST /properties/{id}/report/orders` | header `Idempotency-Key`; `{platform, country, coupon, alternative_billing, lang, floor, quote_id, pay_with: new_payment/wallet}` returns `{order, quote, payment}` as `POST /reports/orders` does; a quote may be asked first with `POST /quotes {product: "report", product_id: "vastu"}`. 409 `vastuPlanNeeded` without an outline, 409 `priceUnavailable` without a price, 422 `needConsent` |
+| `GET /properties/{id}/report` | `{product_id: "vastu", price_paise, currency, on_sale, waiting, orders: [report order views]}`; `waiting`: an unpaid order whose payment may still arrive (payment open, quote not expired) |
+| `POST /properties/{id}/report/orders` | header `Idempotency-Key`; `{platform, country, coupon, alternative_billing, lang, floor, quote_id, pay_with: new_payment/wallet}` returns `{order, quote, payment}` as `POST /reports/orders` does; a quote may be asked first with `POST /quotes {product: "report", product_id: "vastu"}`. 409 `vastuPlanNeeded` without an outline, 409 `priceUnavailable` without a price, 422 `needConsent`; one open purchase per property: 409 `reportOrdered` while a paid one is not written yet, and an unpaid one is cancelled by the next (money that still arrives for it is refunded) |
 | `POST /properties/{id}/share {session_id, consent}`, `GET /shares/{session_id}` (expert), expert notes | flag `vastu_experts`; per-session consent, snapshot of plan and results |
 
 Shapes: saving a property needs the storage consent (`needConsent`); `nakshatra` is 1 (Ashwini) to 27; `GET
@@ -104,7 +104,7 @@ Shapes: saving a property needs the storage consent (`needConsent`); `nakshatra`
 adds a note with `POST /shares/{session_id}/notes {text}`; `/learn` hides the `vastu-*` articles while `vastu` is off.
 Screenshots and sample reports: `python tools/screenshots_vastu.py <e2e database>`.
 
-The bought report is one `report_orders` row with `property_id`: written by the worker from the property as it is then, listed and invoiced like other reports, downloadable until the property or account is deleted (a paid report not yet written is refunded).
+The bought report is one `report_orders` row with `property_id`: written by the worker from the property as it is then, listed and invoiced like other reports, downloadable until the property or account is deleted (a paid report not yet written is refunded, also when its floor was deleted or left without an outline before the worker wrote it).
 
 Export and deletion of an account include every table; `vastu_retention_days` setting (0 = keep while the account lives).
 
