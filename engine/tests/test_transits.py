@@ -75,7 +75,9 @@ def test_stays_follow_one_another_and_events_are_in_order():
     assert not [s for s in transits.stays if s.planet == "moon"]
     for planet in (p for p in PLANETS if p != "moon"):
         stays = [s for s in transits.stays if s.planet == planet]
-        assert stays[0].start == date(2025, 12, 22) and stays[-1].end == date(2028, 6, 22)
+        # the first and last stay carry their real boundaries, which lie at or past the range looked at
+        assert stays[0].start <= date(2025, 12, 22) < stays[0].end
+        assert stays[-1].start <= date(2028, 6, 22) < stays[-1].end
         assert all(a.end == b.start and a.sign != b.sign for a, b in zip(stays, stays[1:], strict=False))
     dates = [e.date for e in transits.events]
     assert dates == sorted(dates) and dates[0] >= transits.as_of
