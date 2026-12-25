@@ -29,7 +29,7 @@ Results that held:
 
 ## Defects
 
-No critical or major defect found. All five were reproduced.
+No critical or major defect found. MONEY2-1 to 4 were reproduced; MONEY2-5 is by reading the config.
 
 | ID | severity | where | steps | expected / actual |
 |---|---|---|---|---|
