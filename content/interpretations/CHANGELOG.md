@@ -1,0 +1,316 @@
+# Library changelog
+
+## Prompt 10 (A10): lifestyle tips whose factor does not speak of health
+
+306 sentences (the same position in mr, hi and en) are no longer used by any report. Each gives a sleep,
+exercise, phone-break or meditation tip in an entry whose chart factor is not about body, mind or daily routine
+(health entries: houses 1 and 6, their lords and Sarvashtakavarga, the health topic, the exercise and meditation
+habit entries). The text stays in the yaml files, marked `removed` in `sentence_tags.yaml`, so a reviewer can
+rewrite it; `tools/tag_library.py` writes the mark. Listed below in English: entry / strength / sentence number.
+
+- `sun_house_3` weak 1 (tip in Marathi/Hindi): Courage can be trained by sending one message or making one call you have been postponing.
+- `sun_house_3` weak 2 (tip in Marathi/Hindi): A modest physical routine can wake up the initiative you sometimes keep in reserve.
+- `sun_house_8` weak 3 (meditation): Gentle daily breathing practice can restore energy and steady your mood during times of change.
+- `sun_house_12` medium 3 (meditation): A meditation practice gives your need for solitude a clear and refreshing purpose.
+- `sun_house_12` weak 2 (sleep, phone): Regular sleep hours and less screen time at night can lift your daytime confidence.
+- `moon_house_3` weak 3 (tip in Marathi/Hindi): Gentle walks can clear hesitation and help you make the call you delayed.
+- `moon_house_8` weak 1 (sleep, meditation): Slow breathing before sleep can help restless thoughts loosen their hold.
+- `moon_house_10` medium 2 (sleep): Personal feelings stay out of office judgement when you sleep on sensitive replies.
+- `moon_house_12` medium 1 (sleep, phone): Sound sleep matters greatly to you, so keep the last hour calm and screen free.
+- `moon_house_12` weak 2 (meditation): A short evening meditation can settle a mind that wanders late into the night.
+- `mars_house_3` weak 2 (exercise): A short brisk exercise before a difficult call can lend you fresh resolve.
+- `mars_house_4` weak 2 (meditation): Inner calm can be trained through slow breathing each evening before dinner.
+- `mars_house_8` weak 1 (tip in Marathi/Hindi): Brooding lifts when you turn the feeling into vigorous movement and then talk calmly.
+- `mars_house_9` medium 3 (tip in Marathi/Hindi): Physical discipline paired with study keeps your convictions balanced.
+- `mars_house_12` medium 2 (exercise): Evening exercise, finished well before bed, helps the body settle into rest.
+- `mars_house_12` weak 2 (sleep): Cooling breaths and a calm bedtime can quiet a mind still arguing at night.
+- `mercury_house_3` weak 3 (tip in Marathi/Hindi): Limiting idle scrolling leaves your attention free for the work that builds skill.
+- `mercury_house_4` weak 1 (tip in Marathi/Hindi): Mental noise at home reduces when devices are set aside for one shared hour.
+- `mercury_house_12` strong 3 (tip in Marathi/Hindi): Learning about other lands or inner practices may open a fulfilling direction.
+- `mercury_house_12` medium 3 (meditation): Meditation gives your thinking a pause in which fresh answers can appear.
+- `mercury_house_12` weak 3 (phone): Turning off the phone before bed gives your mind permission to stop.
+- `jupiter_house_3` weak 2 (tip in Marathi/Hindi): A weekly call to a sibling or old friend renews supportive ties.
+- `jupiter_house_12` medium 3 (sleep): A consistent bedtime supports the restful nature you are able to enjoy.
+- `jupiter_house_12` weak 1 (meditation): Feeling unsupported eases when you start a short daily practice of prayer or meditation.
+- `venus_house_3` medium 3 (tip in Marathi/Hindi): Short pleasant outings give your mind fresh material to work with.
+- `venus_house_5` weak 2 (tip in Marathi/Hindi): Small, regular outings with a child or loved one rebuild closeness.
+- `venus_house_9` weak 1 (tip in Marathi/Hindi): Inspiration can return through a visit to a gallery, temple town or natural place.
+- `venus_house_12` medium 2 (sleep): Restful evenings are best when they do not push sleep too late.
+- `venus_house_12` weak 2 (sleep, meditation): Quiet music or meditation before sleep helps an unsettled heart rest.
+- `saturn_house_8` medium 2 (exercise): Regular gentle exercise and check-ups are sensible ways to care for yourself.
+- `saturn_house_12` strong 1 (meditation): Disciplined solitude can yield scholarship, meditation or craft of real depth.
+- `saturn_house_12` medium 2 (sleep): Fixed sleep and waking times protect the energy your duties require.
+- `saturn_house_12` weak 2 (tip in Marathi/Hindi): Night worries reduce when tomorrow's first step is written down before bed.
+- `rahu_house_3` weak 3 (tip in Marathi/Hindi): Regular physical practice turns nervous energy into usable boldness.
+- `rahu_house_4` weak 1 (phone): Inner unrest settles with a daily quiet period free of news and screens.
+- `rahu_house_12` strong 3 (meditation): Curiosity about consciousness can lead you into sincere meditative practice.
+- `rahu_house_12` medium 2 (phone): Screen-free nights help your active imagination turn restful.
+- `rahu_house_12` weak 1 (exercise): Escapist habits loosen when you replace them with a walk or a call.
+- `rahu_house_12` weak 2 (sleep): A calming bedtime sequence teaches an overactive mind to slow down.
+- `ketu_house_4` medium 3 (meditation): A regular meditation place turns detachment into true calm.
+- `ketu_house_4` weak 2 (tip in Marathi/Hindi): Calling an elder or your mother can reconnect you with warmth.
+- `ketu_house_12` strong 1 (meditation): A natural gift for meditation can bring you profound rest and clarity.
+- `ketu_house_12` medium 3 (sleep): Regular sleep strengthens the quality of your inner practice.
+- `ketu_house_12` weak 1 (sleep): Restless nights improve with a fixed bedtime and a few slow breaths.
+- `sun_sign_scorpio` medium 3 (tip in Marathi/Hindi): Vigorous activity gives strong emotions a clean way to move.
+- `sun_sign_sagittarius` weak 2 (exercise): A short walk outdoors often reopens your sense of possibility.
+- `moon_sign_aries` weak 2 (exercise, phone): Restless thoughts calm after a short, vigorous walk without your phone.
+- `moon_sign_gemini` weak 1 (sleep, meditation): Nervous chatter in the mind slows with counted breathing before sleep.
+- `moon_sign_virgo` medium 3 (tip in Marathi/Hindi): Gentle meals and a tidy bedroom support your sensitive balance.
+- `moon_sign_libra` medium 3 (exercise): A decision deadline keeps gentle weighing from stretching on.
+- `moon_sign_libra` weak 3 (exercise): A friendly walk with one person can ease a lonely evening.
+- `moon_sign_scorpio` medium 3 (exercise): Exercise with rhythm, such as swimming or cycling, settles intense moods.
+- `moon_sign_sagittarius` weak 3 (sleep): Gratitude said before sleep brings back your natural optimism.
+- `moon_sign_aquarius` weak 2 (meditation): Mental overactivity quietens with quiet breathing under the evening sky.
+- `moon_sign_pisces` medium 3 (sleep, phone): Calm evenings without heavy screens protect your sensitive sleep.
+- `mars_sign_aries` medium 3 (exercise): Intense exercise a few times weekly keeps your temper agreeable.
+- `mars_sign_taurus` weak 1 (exercise): Sluggish mornings improve with stretching and a definite first task.
+- `mars_sign_taurus` weak 2 (exercise): Stubborn anger releases when you garden, knead or walk it out.
+- `mars_sign_cancer` medium 3 (tip in Marathi/Hindi): Swimming or gentle strength training suits your changing energy.
+- `mars_sign_cancer` weak 3 (sleep): Keeping meals and sleep regular protects your patience and digestion.
+- `mars_sign_libra` medium 3 (tip in Marathi/Hindi): Exercising with a companion keeps you committed and cheerful.
+- `mars_sign_scorpio` medium 3 (tip in Marathi/Hindi): Demanding training gives your intensity a safe and rewarding channel.
+- `mars_sign_sagittarius` medium 3 (tip in Marathi/Hindi): Long walks or cycling suit your appetite for open effort.
+- `mars_sign_sagittarius` weak 3 (tip in Marathi/Hindi): Morning movement outdoors renews a tired sense of purpose.
+- `mars_sign_aquarius` medium 2 (tip in Marathi/Hindi): Physical activity balances the hours your energy spends in the head.
+- `mars_sign_pisces` medium 3 (exercise): Flowing exercise such as swimming or yoga replenishes your vigour.
+- `mars_sign_pisces` weak 2 (tip in Marathi/Hindi): Absorbed frustration drains away through movement followed by a warm bath.
+- `mercury_sign_gemini` weak 3 (phone): One screen at a time is a kindly rule for your attention.
+- `mercury_sign_virgo` weak 3 (sleep): Calming breath before sleep loosens the grip of unfinished details.
+- `jupiter_sign_aries` weak 2 (sleep): Rash promises decrease when you sleep before saying yes.
+- `jupiter_sign_aries` weak 3 (tip in Marathi/Hindi): Learning something active, from a coach or guide, can reignite hope.
+- `jupiter_sign_cancer` medium 3 (tip in Marathi/Hindi): Healthy portions and daily movement balance a love of nourishing comforts.
+- `jupiter_sign_sagittarius` medium 3 (tip in Marathi/Hindi): Regular physical activity carries your expansive energy well.
+- `jupiter_sign_pisces` weak 1 (exercise): Faith reawakens in silence, chanting or a peaceful walk at dawn.
+- `venus_sign_aries` medium 2 (sleep): Sleeping on a tempting purchase preserves both money and pleasure.
+- `venus_sign_taurus` weak 2 (tip in Marathi/Hindi): Affection revives through cooking together or walking among trees.
+- `venus_sign_libra` weak 3 (tip in Marathi/Hindi): Fear of being alone lessens through an enjoyable solo outing.
+- `venus_sign_pisces` weak 3 (tip in Marathi/Hindi): Restful music and early nights can refill a tired, giving heart.
+- `saturn_sign_aries` weak 3 (meditation): Slow breathing before action helps you choose rather than react.
+- `saturn_sign_gemini` weak 1 (exercise): Mental heaviness lifts by alternating study with a brisk walk.
+- `saturn_sign_cancer` weak 2 (sleep): Warm routines of food and sleep give feelings a safe container.
+- `saturn_sign_scorpio` medium 3 (exercise): Vigorous exercise helps stored tension leave the body.
+- `saturn_sign_scorpio` weak 3 (meditation): Quiet meditation builds calm strength a little at a time.
+- `saturn_sign_aquarius` weak 3 (tip in Marathi/Hindi): A digital rest each evening can lighten an overburdened head.
+- `saturn_sign_pisces` weak 1 (tip in Marathi/Hindi): Vague sadness lifts when you pair a quiet practice with physical activity.
+- `rahu_sign_aries` medium 3 (tip in Marathi/Hindi): Hard physical training gives urgent desire a healthy track.
+- `rahu_sign_gemini` medium 3 (phone): Planned offline hours keep curiosity from becoming compulsion.
+- `rahu_sign_gemini` weak 2 (meditation): Jumpy attention settles through breathing while counting down from twenty.
+- `rahu_sign_cancer` weak 1 (tip in Marathi/Hindi): Clinging anxiety eases through a daily call with a grounded person.
+- `rahu_sign_cancer` weak 2 (phone): Night unrest reduces when screens leave the bedroom.
+- `rahu_sign_scorpio` medium 2 (meditation): Releasing the urge to control keeps relationships breathing.
+- `rahu_sign_scorpio` medium 3 (exercise): Demanding exercise channels obsession into stamina.
+- `rahu_sign_scorpio` weak 2 (meditation): Compulsive thoughts loosen with paced breathing and a change of scene.
+- `rahu_sign_pisces` weak 2 (sleep): Foggy thinking clears after proper sleep and morning light.
+- `ketu_sign_aries` medium 3 (meditation): Martial or breathing disciplines refine your raw instinct.
+- `ketu_sign_scorpio` medium 2 (tip in Marathi/Hindi): Physical activity prevents inward intensity from becoming withdrawal.
+- `ketu_sign_scorpio` weak 1 (exercise): Dark moods thin out with light, exercise and a friendly voice.
+- `ketu_sign_scorpio` weak 3 (meditation): Focused breathing can turn restless intensity into steady calm.
+- `ketu_sign_capricorn` weak 3 (exercise): Gentle stretching eases stiffness and restores willingness.
+- `lord_3_in_1` weak 2 (exercise): Daily exercise, even brief, wakes up the willpower you need to make a start.
+- `lord_3_in_3` weak 2 (tip in Marathi/Hindi): Call a sibling or old friend and begin a simple project together.
+- `lord_3_in_4` weak 2 (exercise): Take a calm walk when tempers rise, and return to the talk with patience.
+- `lord_3_in_6` medium 1 (tip in Marathi/Hindi): Regular physical practice keeps your drive healthy and your temper even.
+- `lord_3_in_6` weak 3 (sleep): Keep a steady sleep and meal routine so that effort does not fade halfway.
+- `lord_3_in_8` weak 2 (meditation): Practise slow breathing before difficult conversations to keep your words steady.
+- `lord_3_in_9` weak 2 (tip in Marathi/Hindi): Take a short visit to a place of learning to renew your motivation.
+- `lord_3_in_12` medium 2 (sleep, exercise): Give restless energy an outlet through evening exercise, then protect your sleep.
+- `lord_3_in_12` weak 1 (tip in Marathi/Hindi): Focus on one private project and give it a short regular slot.
+- `lord_4_in_3` weak 3 (tip in Marathi/Hindi): Visit or call a relative you have missed, keeping the talk light and kind.
+- `lord_4_in_4` medium 2 (phone): Set aside regular family time that is free from screens and work talk.
+- `lord_4_in_4` weak 2 (meditation): A short meditation near a window or plant can soften a busy mind.
+- `lord_4_in_6` medium 3 (sleep): A consistent wake and sleep time brings more peace than any new furnishing.
+- `lord_4_in_8` weak 3 (exercise, meditation): Gentle stretching and deep breathing before bed can restore a sense of safety.
+- `lord_4_in_9` weak 2 (tip in Marathi/Hindi): Call a parent or elder to share gratitude for something they taught you.
+- `lord_4_in_12` medium 2 (tip in Marathi/Hindi): Keep regular calls with your mother or elders to stay connected.
+- `lord_4_in_12` medium 3 (sleep, phone): A calm bedroom without screens helps you sleep and recover well.
+- `lord_4_in_12` weak 1 (sleep): Make your sleeping space simple and restful, one improvement at a time.
+- `lord_5_in_4` weak 1 (sleep): Spend a few quiet minutes reviewing what you learned before sleeping.
+- `lord_5_in_6` medium 1 (tip in Marathi/Hindi): Prepare for exams with a timetable that includes rest and movement.
+- `lord_5_in_8` weak 3 (meditation): A calm breathing practice before study can gather a scattered mind.
+- `lord_5_in_12` strong 3 (meditation): Meditative practice may come naturally and bring lasting clarity.
+- `lord_5_in_12` weak 2 (meditation): Try a few minutes of guided meditation to settle an overactive mind.
+- `lord_7_in_3` weak 1 (tip in Marathi/Hindi): Take a short outing together and talk about one hope each.
+- `lord_7_in_8` weak 3 (tip in Marathi/Hindi): A shared quiet practice such as walking can rebuild a sense of closeness.
+- `lord_7_in_12` weak 1 (sleep, phone): Give your partner a few screen-free minutes before sleep.
+- `lord_8_in_1` medium 1 (sleep): Regular sleep, food and movement give your intense energy a safe channel.
+- `lord_8_in_1` weak 2 (exercise, meditation): Gentle stretching and breathing help your body release tension.
+- `lord_8_in_6` medium 2 (tip in Marathi/Hindi): A routine of movement and rest supports your stamina through busy seasons.
+- `lord_8_in_12` strong 2 (meditation): Retreat, meditation or research in secluded settings may reward you richly.
+- `lord_8_in_12` medium 2 (sleep): Protect sleep with a calm closing routine each night.
+- `lord_8_in_12` weak 3 (sleep, meditation): Try slow breathing at bedtime to settle a searching mind.
+- `lord_9_in_3` weak 1 (phone): Make one phone call or visit that could open a fresh possibility.
+- `lord_9_in_4` weak 1 (tip in Marathi/Hindi): Call a parent or elder and ask for their blessing on a new step.
+- `lord_10_in_12` medium 2 (sleep): Guard your sleep when working across distant time zones.
+- `lord_12_in_1` medium 2 (sleep): Keep a regular sleep time so that your mind stays bright.
+- `lord_12_in_4` medium 3 (sleep): Keep bedtime calm and the bedroom free of work.
+- `lord_12_in_4` weak 2 (phone): Spend a few quiet minutes at home before turning to screens.
+- `lord_12_in_5` weak 1 (meditation): Meditate briefly before study to draw a wandering mind home.
+- `lord_12_in_10` medium 3 (sleep): End the workday deliberately to protect your sleep.
+- `lord_12_in_11` medium 2 (tip in Marathi/Hindi): Choose friendships that do not depend on costly outings.
+- `lord_12_in_12` weak 1 (sleep, phone): Make sleep a priority by dimming lights and screens early.
+- `yoga_ruchaka` strong 2 (tip in Marathi/Hindi): Physical or competitive pursuits can reward your energy when you train with clear rules.
+- `yoga_ruchaka` medium 2 (tip in Marathi/Hindi): Regular vigorous movement helps you channel intensity into focused and useful work.
+- `yoga_ruchaka` weak 2 (exercise): A simple exercise routine can awaken the determination you may not yet feel.
+- `yoga_shasha` weak 2 (sleep): A fixed wake and sleep rhythm gives your ambitions a dependable base to rest on.
+- `yoga_chandra_mangala` medium 1 (sleep): Sleep on major money decisions, since your enthusiasm benefits from a second reading.
+- `yoga_chandra_mangala` medium 2 (tip in Marathi/Hindi): Physical activity helps you cool strong moods and keep your initiative productive.
+- `yoga_chandra_mangala` weak 3 (meditation): Regular walks and slow breathing help you turn restlessness into steady determination.
+- `yoga_kemadruma` medium 2 (tip in Marathi/Hindi): Reach out first to friends now and then, because companionship grows with small gestures.
+- `yoga_kemadruma` weak 2 (sleep): Look after sleep, meals and quiet time, which help your mind feel held and calm.
+- `maha_rules_1` weak 3 (tip in Marathi/Hindi): Let these years teach you self-respect, beginning with rest, movement and honest boundaries.
+- `maha_rules_12` weak 2 (sleep): Protect sleep and set spending limits, two habits that will steady these years.
+- `maha_in_2` weak 3 (meditation): A frugal habit practised cheerfully can give you welcome breathing room.
+- `maha_in_6` weak 2 (sleep): Improve meals, sleep and movement gently, since they support everything else.
+- `antar_rules_1` medium 2 (sleep, exercise): A brief reset of sleep and exercise will help this interval go well.
+- `antar_rules_3` weak 1 (tip in Marathi/Hindi): Make one courageous call during this period and count that as real progress.
+- `antar_rules_6` weak 2 (sleep): Eat and sleep regularly to carry yourself comfortably through demanding weeks.
+- `antar_rules_8` weak 3 (meditation): Quiet breathing each evening can help you release the day's tension.
+- `antar_rules_12` medium 2 (sleep): Guard your bedtime in the coming stretch to keep your energy even.
+- `antar_in_3` strong 1 (tip in Marathi/Hindi): Seize this energetic window to publish, call or set out on a promising errand.
+- `antar_in_3` weak 3 (phone): Rest your mind between calls and screens in these demanding weeks.
+- `antar_in_4` weak 1 (exercise): Moods may shift in this phase, and gentle music or a walk can help.
+- `antar_in_12` medium 2 (sleep, phone): Reduce late-night screen time through this stretch to sleep soundly.
+- `sun_from_lagna_1` medium 1 (exercise): You can make a clear impression this period when you prepare your words before you walk in.
+- `sun_from_lagna_1` weak 3 (exercise): Early light, a short walk and simple meals can steady your drive during these weeks.
+- `sun_from_lagna_2` weak 3 (sleep): Your judgement about purchases sharpens when you sleep on anything that was not planned.
+- `sun_from_lagna_3` strong 1 (tip in Marathi/Hindi): Bold first moves tend to open doors now, so send the message and make the call.
+- `sun_from_lagna_4` weak 1 (sleep): Rest is part of your work now, so guard your sleeping hour as firmly as a meeting.
+- `sun_from_lagna_4` weak 3 (meditation): A few minutes of slow breathing after returning home helps you leave work at the door.
+- `sun_from_lagna_6` medium 3 (exercise): Adding a fixed slot for exercise supports the stamina your work is asking for.
+- `sun_from_lagna_8` medium 3 (meditation): Quiet study or meditation can turn a restless stretch into a thoughtful one.
+- `sun_from_lagna_8` weak 3 (sleep): Extra care with travel plans, sleep and deadlines keeps these weeks comfortable.
+- `sun_from_lagna_10` medium 3 (exercise): Clear priorities help you handle added duties without stretching the day endlessly.
+- `sun_from_lagna_12` weak 2 (sleep, phone): An earlier bedtime with screens set aside can restore your morning strength.
+- `sun_from_moon_3` weak 3 (exercise): Movement clears mental fog, and even a brisk walk may restore your optimism.
+- `sun_from_moon_4` medium 2 (meditation): Music, prayer or meditation can soften the busyness you carry home.
+- `sun_from_moon_4` weak 3 (tip in Marathi/Hindi): Grounding habits such as regular meals and early rest keep your mood even.
+- `sun_from_moon_5` medium 3 (sleep): Sleeping on a big idea lets your enthusiasm mature into good sense.
+- `sun_from_moon_7` medium 2 (meditation): Outings and meetings stay pleasant if you leave some breathing space between them.
+- `sun_from_moon_8` medium 3 (meditation): Quiet breathing morning and night gives your mind a dependable anchor.
+- `sun_from_moon_12` weak 2 (phone): Soft evenings and fewer screens help a wakeful mind wind down.
+- `moon_from_lagna_3` strong 2 (tip in Marathi/Hindi): A short outing can bring a cheerful chance meeting or a useful idea.
+- `moon_from_lagna_4` weak 3 (tip in Marathi/Hindi): A warm bath and early bed can settle a tender feeling.
+- `moon_from_lagna_6` medium 2 (exercise): Lighter food and a little stretching keep your energy comfortable.
+- `moon_from_lagna_7` strong 2 (exercise): Your partner can feel close again through an unhurried walk or talk.
+- `moon_from_lagna_8` medium 3 (exercise): Restorative practices such as gentle stretching help feelings move through.
+- `moon_from_lagna_9` strong 1 (tip in Marathi/Hindi): A hopeful mood opens your mind, ideal for a lecture, temple visit or nature outing.
+- `moon_from_lagna_12` medium 3 (sleep): Gentle music and dim light prepare you for sounder sleep.
+- `moon_from_moon_1` weak 2 (tip in Marathi/Hindi): Comfort yourself with rest and kind words rather than endless scrolling.
+- `moon_from_moon_3` medium 3 (exercise): A spirited walk can turn an idle mood into a willing one.
+- `moon_from_moon_4` medium 1 (sleep, phone): Peace returns when phones rest during meals and before sleep.
+- `moon_from_moon_4` weak 1 (meditation): Uneasiness often passes within a day or two, especially with steady breathing.
+- `moon_from_moon_6` medium 2 (tip in Marathi/Hindi): Fresh energy is best spent on the body through yoga or brisk movement.
+- `moon_from_moon_7` strong 1 (tip in Marathi/Hindi): Togetherness feels sweet these days, so plan a meal or outing with someone dear.
+- `moon_from_moon_8` weak 3 (tip in Marathi/Hindi): Move carefully, eat simply and give yourself an early night.
+- `moon_from_moon_9` weak 2 (exercise): Doubts feel softer after a walk and an honest conversation.
+- `moon_from_moon_12` medium 2 (exercise): Before spending to cheer yourself up, try a walk or a call.
+- `moon_from_moon_12` medium 3 (meditation): A short meditation helps the day's noise drain away.
+- `moon_from_moon_12` weak 2 (sleep): Protect your sleep, as a rested mind sees tomorrow far more kindly.
+- `mars_from_lagna_1` strong 1 (tip in Marathi/Hindi): Physical drive is plentiful in these weeks, so pour it into training or a demanding project.
+- `mars_from_lagna_1` medium 1 (exercise): Energy serves you best now when exercise comes before the important conversations.
+- `mars_from_lagna_4` medium 1 (tip in Marathi/Hindi): Home stays peaceful when work frustrations are walked off before you enter.
+- `mars_from_lagna_5` weak 3 (sleep): Sleeping on a passionate idea shows you which parts deserve your effort.
+- `mars_from_lagna_6` weak 2 (tip in Marathi/Hindi): Warming up properly before exertion lets you train with confidence.
+- `mars_from_lagna_7` strong 3 (exercise): Shared activity, even a long walk, can revive closeness with your partner.
+- `mars_from_lagna_8` medium 3 (tip in Marathi/Hindi): Physical practice with attention to form gives restless energy a safe home.
+- `mars_from_lagna_12` medium 2 (sleep, exercise): Evening exercise done gently can help you sleep instead of stirring you.
+- `mars_from_moon_1` medium 1 (exercise): Irritability fades once your body has had a good workout.
+- `mars_from_moon_1` weak 3 (sleep): Cooling breath, plain food and early sleep can calm an overheated mind.
+- `mars_from_moon_2` medium 3 (tip in Marathi/Hindi): Physical activity helps you digest frustrations before they reach the table.
+- `mars_from_moon_3` weak 3 (exercise): Your spirit responds to movement, so walk before deciding you are too tired.
+- `mars_from_moon_4` medium 1 (tip in Marathi/Hindi): Peace of mind improves when arguments are not carried to bed.
+- `mars_from_moon_4` medium 2 (exercise): Vigorous exercise earlier in the day leaves your evenings softer.
+- `mars_from_moon_5` weak 2 (meditation): Calm breathing before correcting anyone keeps your heart free of regret.
+- `mars_from_moon_7` weak 2 (exercise): Leaving a heated room for a short walk is a wise kindness.
+- `mars_from_moon_12` medium 1 (sleep): Sleep comes more easily when lively debates end well before bedtime.
+- `mars_from_moon_12` medium 3 (tip in Marathi/Hindi): Swimming, walking or slow yoga can drain away hidden tension.
+- `mercury_from_lagna_4` weak 3 (tip in Marathi/Hindi): Mental chatter quietens when you end the day with a brief journal note.
+- `mercury_from_lagna_5` medium 3 (exercise): Word games or strategy games offer enjoyable mental exercise together.
+- `mercury_from_lagna_6` medium 3 (phone): Short pauses away from screens keep your eyes and focus comfortable.
+- `mercury_from_lagna_8` weak 1 (tip in Marathi/Hindi): Verify links, callers and offers carefully before sharing any details.
+- `mercury_from_lagna_10` weak 3 (tip in Marathi/Hindi): Focus blocks without notifications will protect the quality of your work.
+- `mercury_from_lagna_12` medium 2 (phone): A screen-free hour at night lets your thoughts settle.
+- `mercury_from_lagna_12` weak 3 (meditation): Meditating for a few minutes can quiet an overactive inner voice.
+- `mercury_from_moon_1` weak 3 (tip in Marathi/Hindi): Reducing news and notifications gives your mind welcome space.
+- `mercury_from_moon_3` medium 3 (tip in Marathi/Hindi): Scheduling calls in one block leaves the rest of the day peaceful.
+- `mercury_from_moon_4` medium 3 (tip in Marathi/Hindi): A call to your mother or a caring elder brings comfort.
+- `mercury_from_moon_4` weak 1 (tip in Marathi/Hindi): Busy thoughts at home quieten if devices are put away for an hour.
+- `mercury_from_moon_6` weak 2 (exercise): Mental tiredness lifts with water, fresh air and a short walk.
+- `mercury_from_moon_8` weak 1 (sleep): Unanswered questions need not trouble your sleep tonight.
+- `mercury_from_moon_10` weak 3 (tip in Marathi/Hindi): Breathe between calls so one mood does not spill into the next.
+- `mercury_from_moon_12` medium 1 (sleep): Criticism is easier to digest after a night's sleep.
+- `mercury_from_moon_12` medium 3 (tip in Marathi/Hindi): Calming audio can replace circling thoughts before you doze.
+- `jupiter_from_lagna_1` weak 1 (tip in Marathi/Hindi): Personal growth comes through one faithful habit, such as daily reading or walking.
+- `jupiter_from_lagna_4` weak 2 (phone): A weekly family hour without screens can rebuild closeness.
+- `jupiter_from_lagna_8` medium 2 (meditation): Reflection and meditation help you make peace with what is shifting.
+- `jupiter_from_moon_3` weak 3 (tip in Marathi/Hindi): Short walks and hopeful reading help you begin again each morning.
+- `jupiter_from_moon_6` medium 3 (exercise): Gentle exercise before breakfast brightens the rest of the day.
+- `jupiter_from_moon_8` medium 2 (meditation): Meditation gives you a reliable place to return to.
+- `jupiter_from_moon_10` medium 2 (tip in Marathi/Hindi): A calm evening review keeps pressures from following you to bed.
+- `venus_from_lagna_1` weak 1 (sleep): Kindness to your own body through sleep and simple food restores your glow.
+- `venus_from_lagna_4` weak 3 (phone): Rest is a luxury you can afford by closing screens earlier.
+- `venus_from_lagna_5` strong 3 (tip in Marathi/Hindi): Fun outings with children can create memories everyone treasures.
+- `venus_from_lagna_6` medium 3 (exercise): An enjoyable form of exercise is the one you will continue.
+- `venus_from_lagna_9` weak 3 (tip in Marathi/Hindi): A nearby garden or museum can serve as a worthy outing.
+- `venus_from_lagna_12` medium 2 (tip in Marathi/Hindi): A peaceful bedroom and regular hours improve your rest.
+- `venus_from_lagna_12` weak 2 (sleep): Choose sleep over one more evening of entertainment this month.
+- `venus_from_moon_3` medium 2 (tip in Marathi/Hindi): An outing with a sibling or neighbour can refresh you.
+- `venus_from_moon_9` weak 1 (sleep): Gratitude practised at bedtime gently opens the heart.
+- `venus_from_moon_12` medium 1 (sleep): A comfortable bedtime routine is a pleasure worth protecting.
+- `venus_from_moon_12` weak 2 (tip in Marathi/Hindi): Choose restorative comforts over ones that keep you awake.
+- `saturn_from_lagna_1` medium 2 (sleep, exercise): Regular sleep and exercise form the base this long phase asks for.
+- `saturn_from_lagna_4` weak 1 (meditation): Inner peace deserves daily attention through breathing or prayer.
+- `saturn_from_lagna_6` medium 3 (exercise): Moderate exercise done daily beats intense effort done rarely.
+- `saturn_from_lagna_8` medium 3 (meditation): Quiet discipline such as meditation strengthens your inner footing.
+- `saturn_from_lagna_12` strong 2 (meditation): Meditation or retreat practised seriously may bring profound steadiness.
+- `saturn_from_lagna_12` medium 2 (sleep): Protected sleep is essential while demands pull in many directions.
+- `saturn_from_moon_4` medium 2 (tip in Marathi/Hindi): Regular walks in quiet places relieve a weighed down mind.
+- `saturn_from_moon_4` weak 3 (sleep): Guard your sleep and keep evenings free of heavy topics.
+- `saturn_from_moon_8` medium 2 (meditation): Disciplined breathing gives you a handle on anxious moments.
+- `saturn_from_moon_12` strong 2 (meditation): Solitary study or meditation may bring you genuine strength.
+- `saturn_from_moon_12` weak 1 (sleep): Unsettled nights improve with a fixed bedtime and a quiet hour before it.
+- `rahu_from_lagna_4` medium 2 (tip in Marathi/Hindi): Restless evenings improve when devices leave the bedroom.
+- `rahu_from_lagna_7` medium 3 (phone): Set shared rules for work and phone use within the relationship.
+- `rahu_from_lagna_8` weak 3 (meditation): Slow breathing and facts are good answers to sudden anxiety.
+- `rahu_from_lagna_12` medium 2 (tip in Marathi/Hindi): A wind-down routine protects rest from endless scrolling.
+- `rahu_from_lagna_12` weak 3 (meditation): Meditation helps quiet a mind that keeps chasing faraway things.
+- `rahu_from_moon_1` medium 1 (sleep): Excitement is easier to steer after a night of proper sleep.
+- `rahu_from_moon_1` medium 3 (phone): Time away from screens lets your own voice return.
+- `rahu_from_moon_4` medium 3 (tip in Marathi/Hindi): A clutter-free bedroom helps a busy mind to rest.
+- `rahu_from_moon_4` weak 3 (meditation): Warm routines and calm breathing can quiet unexplained unrest.
+- `rahu_from_moon_5` medium 2 (sleep): Sleep before committing when a plan seems too exciting to question.
+- `rahu_from_moon_5` medium 3 (phone): Screen-free play with loved ones brings you back to the present.
+- `rahu_from_moon_6` medium 3 (exercise): Consistent exercise helps your strong mood stay balanced.
+- `rahu_from_moon_8` medium 2 (meditation): Gentle breathing practice interrupts spirals of imagined trouble.
+- `rahu_from_moon_8` weak 3 (sleep): Seek professional support if worry begins to crowd your sleep or work.
+- `rahu_from_moon_12` medium 1 (tip in Marathi/Hindi): Rest improves when late-night browsing gives way to reading.
+- `rahu_from_moon_12` medium 2 (sleep): Spending urges weaken once you wait and sleep on them.
+- `rahu_from_moon_12` weak 2 (sleep): A regular bedtime is a strong friend to a wandering mind.
+- `ketu_from_lagna_2` weak 1 (tip in Marathi/Hindi): Set automatic reminders for dues so that nothing is overlooked.
+- `ketu_from_lagna_3` medium 3 (tip in Marathi/Hindi): A call to a sibling keeps an easily neglected bond warm.
+- `ketu_from_lagna_4` strong 3 (meditation): A meditation corner at home can become a true refuge.
+- `ketu_from_lagna_4` weak 3 (tip in Marathi/Hindi): Call your mother or an elder, even when conversation feels effortful.
+- `ketu_from_lagna_12` strong 1 (meditation): Meditation and retreat can reach a rare depth during these months.
+- `ketu_from_lagna_12` weak 2 (tip in Marathi/Hindi): Settle into bed at a regular hour to rest a searching mind.
+- `ketu_from_moon_3` medium 2 (exercise): A solitary walk or hike can leave you invigorated.
+- `ketu_from_moon_4` medium 3 (sleep, meditation): Slow breathing before sleep settles a searching heart.
+- `ketu_from_moon_7` medium 2 (meditation): A shared practice, such as walking or meditation, keeps you close.
+- `ketu_from_moon_8` strong 1 (meditation): Meditative depth is close by, offering peace beneath the surface.
+- `ketu_from_moon_8` medium 3 (sleep): Keeping evenings light and simple protects your sleep.
+- `ketu_from_moon_12` weak 1 (sleep): Restless nights improve with less stimulation and a steady bedtime.
+- `sav_house_3` medium 1 (tip in Marathi/Hindi): Your courage builds with use, so schedule the call or visit you have been postponing.
+- `sav_house_4` medium 3 (meditation): A quiet corner for reading or meditation can noticeably refresh your mind.
+- `sav_house_4` weak 3 (phone): You can settle your mind by ending the day without screens or unfinished arguments.
+- `sav_house_8` weak 2 (meditation): Slow breathing and patient thought can help you stay centred when plans are altered.
+- `sav_house_12` medium 2 (sleep): A calm bedtime routine helps your mind recover fully from busy days.
+- `sav_house_12` weak 1 (tip in Marathi/Hindi): Guard your rest firmly, since a settled night supports everything that follows.
+- `work_student` medium 3 (phone): Keep your phone in another room during study to protect your concentration.
+- `work_student` weak 1 (tip in Marathi/Hindi): Begin with just a few focused minutes on the hardest subject every single day.
+- `work_student` weak 3 (sleep): Sleep well before tests, because a rested mind recalls much more than a tired one.
+- `work_retired` medium 3 (tip in Marathi/Hindi): Walking with a companion supports both your body and your social life.
+- `hours_long` medium 1 (exercise): With many working hours, plan short pauses for water, stretching and a few slow breaths.
+- `hours_long` weak 2 (sleep): Protect sleep as firmly as any appointment, even during the busiest weeks.
+- `topic_trading` weak 2 (phone): Never try to win back a loss in a hurry; close your screen and rest instead.
+- `topic_spiritual` medium 1 (meditation): Keep a modest, fixed time for meditation, prayer or reflection each day.
+- `topic_spiritual` weak 3 (exercise): Walk in nature without hurry and give your thoughts room to settle.

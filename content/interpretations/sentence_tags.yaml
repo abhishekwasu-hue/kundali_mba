@@ -1,0 +1,691 @@
+# Topic tags of every library sentence (A9). Written by tools/tag_library.py; do not edit by hand.
+sun_house_1: {strong: [[general], [career], [health]], medium: [[career], [career], [health]], weak: [[general], [general], [general]]}
+sun_house_2: {strong: [[money, children, home], [career, money], [marriage]], medium: [[money], [general], [money, home]], weak: [[health], [money], [home]]}
+sun_house_3: {strong: [[career], [travel], [general]], medium: [[career], [travel], [career]], weak: [[removed], [removed], [career, education]]}
+sun_house_4: {strong: [[children, home], [home], [career, children, home]], medium: [[home], [home, spiritual], [career, home]], weak: [[home, spiritual], [children, home], [career]]}
+sun_house_5: {strong: [[education], [education, children], [career]], medium: [[general], [general], [education]], weak: [[general], [general], [education, children]]}
+sun_house_6: {strong: [[career, health], [general], [career, spiritual]], medium: [[general], [career], [health]], weak: [[health], [health], [career, education, spiritual]]}
+sun_house_7: {strong: [[marriage], [career], [career, marriage]], medium: [[general], [career], [marriage]], weak: [[marriage], [general], [general]]}
+sun_house_8: {strong: [[career, spiritual], [general], [general]], medium: [[career, money, education], [career, education], [spiritual]], weak: [[general], [general], [removed]]}
+sun_house_9: {strong: [[general], [career, education, spiritual], [education, travel]], medium: [[general], [education], [marriage]], weak: [[education], [general], [spiritual]]}
+sun_house_10: {strong: [[career], [career], [general]], medium: [[career], [career], [career]], weak: [[career], [career], [career]]}
+sun_house_11: {strong: [[general], [career, money], [general]], medium: [[general], [general], [money]], weak: [[general], [general], [general]]}
+sun_house_12: {strong: [[career, travel], [general], [career]], medium: [[career, health], [money], [removed]], weak: [[general], [removed], [general]]}
+moon_house_1: {strong: [[career], [general], [health]], medium: [[career], [health], [general]], weak: [[general], [health], [spiritual]]}
+moon_house_2: {strong: [[money], [marriage, home, health], [career]], medium: [[money], [general], [marriage]], weak: [[money, spiritual], [general], [money, spiritual]]}
+moon_house_3: {strong: [[education], [general], [career, travel]], medium: [[career], [general], [general]], weak: [[general], [career, education], [removed]]}
+moon_house_4: {strong: [[career, home], [general], [general]], medium: [[spiritual], [health], [children, home]], weak: [[spiritual], [general], [marriage]]}
+moon_house_5: {strong: [[general], [general], [general]], medium: [[education], [general], [general]], weak: [[education], [spiritual], [general]]}
+moon_house_6: {strong: [[career], [career, health], [career, health]], medium: [[career], [health], [career]], weak: [[spiritual], [career], [career]]}
+moon_house_7: {strong: [[education, marriage], [marriage], [career]], medium: [[marriage], [marriage], [general]], weak: [[general], [marriage], [general]]}
+moon_house_8: {strong: [[general], [general], [education]], medium: [[career], [general], [money]], weak: [[removed], [general], [general]]}
+moon_house_9: {strong: [[education, spiritual], [travel], [education]], medium: [[general], [education], [general]], weak: [[general], [general], [spiritual]]}
+moon_house_10: {strong: [[career, education], [general], [career]], medium: [[career], [removed], [career]], weak: [[career], [career], [career]]}
+moon_house_11: {strong: [[general], [general], [career, money]], medium: [[general], [money], [general]], weak: [[general], [money], [general]]}
+moon_house_12: {strong: [[education, spiritual], [spiritual], [career, travel]], medium: [[removed], [general], [money]], weak: [[general], [removed], [general]]}
+mars_house_1: {strong: [[career, health], [health], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [health]]}
+mars_house_2: {strong: [[career, money, education], [general], [children, home]], medium: [[money], [home], [money]], weak: [[money, health], [general], [home]]}
+mars_house_3: {strong: [[general], [career, education], [general]], medium: [[general], [education], [general]], weak: [[general], [removed], [general]]}
+mars_house_4: {strong: [[home, health], [home], [children, home]], medium: [[career, home, health, spiritual], [home], [home, health]], weak: [[spiritual], [removed], [general]]}
+mars_house_5: {strong: [[general], [education, children], [career, education]], medium: [[general], [general], [general]], weak: [[general], [education, health], [education, children]]}
+mars_house_6: {strong: [[general], [career, health], [spiritual]], medium: [[general], [money], [health]], weak: [[career], [general], [health]]}
+mars_house_7: {strong: [[marriage], [general], [career, marriage, health]], medium: [[marriage], [general], [general]], weak: [[general], [marriage], [career]]}
+mars_house_8: {strong: [[general], [career], [general]], medium: [[home, health], [money], [education]], weak: [[removed], [general], [money]]}
+mars_house_9: {strong: [[general], [education, travel], [general]], medium: [[education], [education, spiritual], [removed]], weak: [[general], [general], [career]]}
+mars_house_10: {strong: [[career], [career], [career]], medium: [[career], [career], [general]], weak: [[career], [career], [career]]}
+mars_house_11: {strong: [[money], [career], [career, education, home]], medium: [[general], [general], [general]], weak: [[general], [general], [general]]}
+mars_house_12: {strong: [[career, health, travel], [career, spiritual], [health]], medium: [[money], [removed], [general]], weak: [[general], [removed], [health]]}
+mercury_house_1: {strong: [[education], [career], [career, education]], medium: [[career], [general], [general]], weak: [[general], [general], [education]]}
+mercury_house_2: {strong: [[money], [general], [education, children, home]], medium: [[money], [career, money, education], [career, home]], weak: [[money], [general], [general]]}
+mercury_house_3: {strong: [[career], [general], [education]], medium: [[general], [general], [career, education]], weak: [[general], [general], [removed]]}
+mercury_house_4: {strong: [[education, home], [education], [home]], medium: [[education, health, spiritual], [children, home], [general]], weak: [[removed], [education], [home]]}
+mercury_house_5: {strong: [[general], [education, children], [career]], medium: [[education], [general], [career]], weak: [[general], [general], [education, children]]}
+mercury_house_6: {strong: [[spiritual], [general], [career, health]], medium: [[general], [general], [general]], weak: [[general], [career], [career, education, health]]}
+mercury_house_7: {strong: [[general], [marriage], [career]], medium: [[education], [marriage], [general]], weak: [[general], [spiritual], [general]]}
+mercury_house_8: {strong: [[general], [general], [education]], medium: [[general], [general], [education]], weak: [[general], [general], [general]]}
+mercury_house_9: {strong: [[career, education], [general], [career, education, travel]], medium: [[education], [general], [general]], weak: [[general], [education], [spiritual]]}
+mercury_house_10: {strong: [[general], [general], [career]], medium: [[career], [career, education], [general]], weak: [[career], [career], [career]]}
+mercury_house_11: {strong: [[general], [general], [money, education]], medium: [[general], [general], [money]], weak: [[general], [money], [general]]}
+mercury_house_12: {strong: [[career, travel, spiritual], [general], [removed]], medium: [[general], [money], [removed]], weak: [[general], [general], [removed]]}
+jupiter_house_1: {strong: [[general], [general], [general]], medium: [[career], [health], [general]], weak: [[general], [education], [general]]}
+jupiter_house_2: {strong: [[children, home], [career, education], [marriage]], medium: [[money], [money], [home]], weak: [[money], [home], [spiritual]]}
+jupiter_house_3: {strong: [[education], [career, spiritual], [general]], medium: [[general], [general], [education]], weak: [[health], [removed], [general]]}
+jupiter_house_4: {strong: [[home], [home], [education, spiritual]], medium: [[general], [general], [general]], weak: [[home], [education, home], [children, home, health]]}
+jupiter_house_5: {strong: [[education], [education, children], [education]], medium: [[education], [general], [general]], weak: [[education], [children], [spiritual]]}
+jupiter_house_6: {strong: [[career], [education, spiritual], [general]], medium: [[general], [general], [health]], weak: [[general], [general], [general]]}
+jupiter_house_7: {strong: [[marriage], [career], [general]], medium: [[education, marriage, spiritual], [marriage], [career]], weak: [[marriage], [general], [general]]}
+jupiter_house_8: {strong: [[spiritual], [education], [general]], medium: [[general], [education, spiritual], [general]], weak: [[general], [education], [money]]}
+jupiter_house_9: {strong: [[general], [education], [education]], medium: [[general], [spiritual], [education, spiritual]], weak: [[general], [general], [education, spiritual]]}
+jupiter_house_10: {strong: [[career], [education], [career]], medium: [[career], [education], [career]], weak: [[career, education], [career], [career]]}
+jupiter_house_11: {strong: [[general], [marriage], [career, money, education]], medium: [[general], [general], [general]], weak: [[general], [marriage], [money]]}
+jupiter_house_12: {strong: [[spiritual], [career, travel], [education]], medium: [[general], [general], [removed]], weak: [[removed], [money, health], [health]]}
+venus_house_1: {strong: [[general], [general], [career]], medium: [[general], [health], [general]], weak: [[general], [health], [general]]}
+venus_house_2: {strong: [[money, marriage], [money], [general]], medium: [[general], [general], [career, money, education]], weak: [[money], [home], [home]]}
+venus_house_3: {strong: [[general], [general], [marriage]], medium: [[general], [general], [removed]], weak: [[general], [general], [marriage, travel]]}
+venus_house_4: {strong: [[home], [home], [home, spiritual]], medium: [[general], [money, home], [general]], weak: [[home], [general], [marriage, home]]}
+venus_house_5: {strong: [[career], [education, marriage, children], [marriage]], medium: [[career], [education], [marriage]], weak: [[general], [removed], [education]]}
+venus_house_6: {strong: [[career, marriage], [spiritual], [career, health]], medium: [[health], [career], [general]], weak: [[general], [marriage], [career, marriage]]}
+venus_house_7: {strong: [[marriage], [career], [general]], medium: [[marriage], [general], [marriage]], weak: [[general], [marriage], [career]]}
+venus_house_8: {strong: [[marriage], [money, marriage, home], [general]], medium: [[money], [general], [education]], weak: [[general], [health], [money, marriage]]}
+venus_house_9: {strong: [[travel], [education, marriage, spiritual], [career, education, travel]], medium: [[spiritual], [general], [money, education, travel]], weak: [[removed], [general], [general]]}
+venus_house_10: {strong: [[career], [career], [career]], medium: [[career], [career], [career]], weak: [[career], [general], [general]]}
+venus_house_11: {strong: [[money], [general], [career]], medium: [[general], [career, money], [general]], weak: [[money, marriage, home], [general], [health]]}
+venus_house_12: {strong: [[spiritual], [career, travel], [marriage]], medium: [[general], [removed], [marriage]], weak: [[money], [removed], [marriage]]}
+saturn_house_1: {strong: [[career], [general], [spiritual]], medium: [[health], [general], [general]], weak: [[career], [career], [general]]}
+saturn_house_2: {strong: [[general], [general], [children, home]], medium: [[money], [marriage], [money]], weak: [[money], [home], [general]]}
+saturn_house_3: {strong: [[general], [career, education], [general]], medium: [[career], [general], [general]], weak: [[general], [general], [marriage]]}
+saturn_house_4: {strong: [[children, home], [home], [spiritual]], medium: [[home], [career, home, health], [general]], weak: [[children, home, travel], [home], [general]]}
+saturn_house_5: {strong: [[education], [general], [general]], medium: [[general], [education, marriage, children], [education]], weak: [[general], [children], [general]]}
+saturn_house_6: {strong: [[general], [career, spiritual], [career, health]], medium: [[health], [spiritual], [general]], weak: [[career, health], [health], [career]]}
+saturn_house_7: {strong: [[marriage], [career], [career]], medium: [[marriage], [general], [general]], weak: [[marriage], [marriage], [general]]}
+saturn_house_8: {strong: [[general], [career], [general]], medium: [[home], [removed], [education]], weak: [[general], [general], [general]]}
+saturn_house_9: {strong: [[general], [education, spiritual], [general]], medium: [[general], [spiritual], [education, travel]], weak: [[career], [education], [general]]}
+saturn_house_10: {strong: [[career], [general], [general]], medium: [[career], [career, health], [general]], weak: [[career, education], [career], [general]]}
+saturn_house_11: {strong: [[general], [money], [general]], medium: [[money], [general], [general]], weak: [[general], [general], [career, money]]}
+saturn_house_12: {strong: [[removed], [travel, spiritual], [general]], medium: [[money], [removed], [general]], weak: [[general], [removed], [career]]}
+rahu_house_1: {strong: [[general], [general], [travel]], medium: [[career, education], [health], [general]], weak: [[general], [health], [health]]}
+rahu_house_2: {strong: [[career, money, travel], [general], [general]], medium: [[money], [general], [general]], weak: [[money], [children, home], [money, education]]}
+rahu_house_3: {strong: [[general], [general], [general]], medium: [[general], [general], [career]], weak: [[general], [general], [removed]]}
+rahu_house_4: {strong: [[travel], [home], [home]], medium: [[general], [home], [home]], weak: [[removed], [general], [home]]}
+rahu_house_5: {strong: [[general], [general], [career, education]], medium: [[general], [children], [general]], weak: [[general], [education, health, spiritual], [education]]}
+rahu_house_6: {strong: [[general], [spiritual], [general]], medium: [[general], [health], [money, health]], weak: [[career], [health], [career]]}
+rahu_house_7: {strong: [[marriage], [career], [education]], medium: [[general], [general], [general]], weak: [[marriage, spiritual], [general], [general]]}
+rahu_house_8: {strong: [[general], [general], [education]], medium: [[general], [general], [money]], weak: [[health], [general], [general]]}
+rahu_house_9: {strong: [[career, education, travel], [general], [general]], medium: [[education, spiritual], [marriage], [general]], weak: [[spiritual], [spiritual], [general]]}
+rahu_house_10: {strong: [[general], [general], [general]], medium: [[general], [career, education], [health, travel]], weak: [[career], [general], [general]]}
+rahu_house_11: {strong: [[money], [general], [general]], medium: [[money], [general], [general]], weak: [[spiritual], [general], [general]]}
+rahu_house_12: {strong: [[career, travel], [general], [removed]], medium: [[education, travel], [removed], [general]], weak: [[removed], [removed], [money]]}
+ketu_house_1: {strong: [[spiritual], [career], [spiritual]], medium: [[general], [health], [general]], weak: [[general], [general], [general]]}
+ketu_house_2: {strong: [[money], [general], [children]], medium: [[money], [general], [spiritual]], weak: [[money], [home], [money]]}
+ketu_house_3: {strong: [[career], [career, education], [general]], medium: [[career, education], [general], [career]], weak: [[general], [general], [health]]}
+ketu_house_4: {strong: [[spiritual], [home], [education]], medium: [[children, home], [home], [removed]], weak: [[career, home], [removed], [general]]}
+ketu_house_5: {strong: [[education], [education], [children, spiritual]], medium: [[general], [education, marriage, children], [education]], weak: [[education], [education, health], [spiritual]]}
+ketu_house_6: {strong: [[career], [career], [spiritual]], medium: [[career], [health], [general]], weak: [[career, health], [general], [general]]}
+ketu_house_7: {strong: [[marriage], [general], [marriage, spiritual]], medium: [[marriage, travel], [general], [career]], weak: [[general], [marriage], [spiritual]]}
+ketu_house_8: {strong: [[education, spiritual], [general], [spiritual]], medium: [[general], [career], [general]], weak: [[career], [general], [general]]}
+ketu_house_9: {strong: [[general], [education], [general]], medium: [[education, spiritual], [general], [spiritual]], weak: [[general], [spiritual], [education]]}
+ketu_house_10: {strong: [[career, education], [career, spiritual], [general]], medium: [[spiritual], [career], [career]], weak: [[career], [career], [career]]}
+ketu_house_11: {strong: [[career], [general], [general]], medium: [[general], [money], [general]], weak: [[general], [general], [general]]}
+ketu_house_12: {strong: [[removed], [general], [general]], medium: [[spiritual], [money, travel], [removed]], weak: [[removed], [general], [general]]}
+sun_sign_aries: {strong: [[career], [general], [career]], medium: [[general], [general], [general]], weak: [[general], [health], [general]]}
+sun_sign_taurus: {strong: [[general], [career], [general]], medium: [[general], [health], [money]], weak: [[career], [career, education], [general]]}
+sun_sign_gemini: {strong: [[general], [education], [general]], medium: [[education], [general], [general]], weak: [[general], [education], [general]]}
+sun_sign_cancer: {strong: [[career], [career, children, home], [career]], medium: [[general], [general], [career, home, health]], weak: [[general], [general], [general]]}
+sun_sign_leo: {strong: [[general], [general], [marriage]], medium: [[general], [career], [career]], weak: [[career], [general], [general]]}
+sun_sign_virgo: {strong: [[career], [general], [general]], medium: [[career], [general], [career, health]], weak: [[general], [general], [general]]}
+sun_sign_libra: {strong: [[general], [general], [career]], medium: [[general], [marriage], [general]], weak: [[general], [general], [general]]}
+sun_sign_scorpio: {strong: [[career], [education], [general]], medium: [[general], [career], [removed]], weak: [[general], [general], [health]]}
+sun_sign_sagittarius: {strong: [[general], [education], [general]], medium: [[general], [general], [education]], weak: [[education], [removed], [general]]}
+sun_sign_capricorn: {strong: [[career], [career], [career]], medium: [[career], [health], [career]], weak: [[general], [general], [general]]}
+sun_sign_aquarius: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[career], [general], [general]]}
+sun_sign_pisces: {strong: [[general], [spiritual], [career, spiritual]], medium: [[health], [general], [general]], weak: [[general], [spiritual], [general]]}
+moon_sign_aries: {strong: [[general], [general], [general]], medium: [[spiritual], [general], [general]], weak: [[health], [removed], [general]]}
+moon_sign_taurus: {strong: [[general], [general], [career, marriage]], medium: [[health], [health], [spiritual]], weak: [[health], [general], [general]]}
+moon_sign_gemini: {strong: [[career, education], [general], [general]], medium: [[general], [general], [general]], weak: [[removed], [general], [general]]}
+moon_sign_cancer: {strong: [[general], [marriage], [home]], medium: [[health], [general], [spiritual]], weak: [[education], [general], [general]]}
+moon_sign_leo: {strong: [[general], [marriage], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [general]]}
+moon_sign_virgo: {strong: [[general], [spiritual], [career, health]], medium: [[general], [general], [removed]], weak: [[general], [career, health], [career, spiritual]]}
+moon_sign_libra: {strong: [[general], [general], [general]], medium: [[general], [general], [removed]], weak: [[general], [spiritual], [removed]]}
+moon_sign_scorpio: {strong: [[general], [general], [general]], medium: [[general], [general], [removed]], weak: [[general], [general], [general]]}
+moon_sign_sagittarius: {strong: [[spiritual], [education, travel], [marriage]], medium: [[education], [general], [marriage]], weak: [[education], [general], [removed]]}
+moon_sign_capricorn: {strong: [[general], [general], [general]], medium: [[general], [general], [career]], weak: [[general], [general], [career]]}
+moon_sign_aquarius: {strong: [[general], [general], [general]], medium: [[general], [career, home], [general]], weak: [[general], [removed], [general]]}
+moon_sign_pisces: {strong: [[general], [general], [general]], medium: [[general], [career], [removed]], weak: [[spiritual], [general], [general]]}
+mars_sign_aries: {strong: [[general], [general], [career]], medium: [[general], [career], [removed]], weak: [[career], [health], [general]]}
+mars_sign_taurus: {strong: [[home], [career], [career]], medium: [[general], [general], [health]], weak: [[removed], [removed], [general]]}
+mars_sign_gemini: {strong: [[general], [general], [general]], medium: [[general], [career], [general]], weak: [[career], [general], [career]]}
+mars_sign_cancer: {strong: [[career, children, home], [career, health], [general]], medium: [[general], [home, spiritual], [removed]], weak: [[career], [general], [removed]]}
+mars_sign_leo: {strong: [[career], [general], [general]], medium: [[general], [general], [health]], weak: [[career], [general], [general]]}
+mars_sign_virgo: {strong: [[general], [general], [spiritual]], medium: [[general], [career], [health]], weak: [[general], [general], [health]]}
+mars_sign_libra: {strong: [[general], [career], [general]], medium: [[marriage], [general], [removed]], weak: [[general], [career], [general]]}
+mars_sign_scorpio: {strong: [[general], [general], [general]], medium: [[career], [general], [removed]], weak: [[general], [spiritual], [career, marriage, health]]}
+mars_sign_sagittarius: {strong: [[general], [general], [travel]], medium: [[money, travel], [general], [removed]], weak: [[career, education], [general], [removed]]}
+mars_sign_capricorn: {strong: [[general], [career], [general]], medium: [[general], [general], [home]], weak: [[general], [general], [career]]}
+mars_sign_aquarius: {strong: [[general], [general], [general]], medium: [[general], [removed], [general]], weak: [[general], [career, health], [marriage]]}
+mars_sign_pisces: {strong: [[general], [career], [general]], medium: [[general], [general], [removed]], weak: [[general], [removed], [career]]}
+mercury_sign_aries: {strong: [[general], [career], [general]], medium: [[education], [general], [career]], weak: [[health], [education], [general]]}
+mercury_sign_taurus: {strong: [[money], [general], [career, education]], medium: [[general], [travel], [general]], weak: [[general], [general], [education]]}
+mercury_sign_gemini: {strong: [[education], [general], [general]], medium: [[general], [spiritual], [general]], weak: [[general], [general], [removed]]}
+mercury_sign_cancer: {strong: [[education], [general], [general]], medium: [[general], [general], [home]], weak: [[spiritual], [education], [general]]}
+mercury_sign_leo: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[education], [general], [education]]}
+mercury_sign_virgo: {strong: [[general], [career], [general]], medium: [[career], [general], [general]], weak: [[general], [general], [removed]]}
+mercury_sign_libra: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [education, marriage]]}
+mercury_sign_scorpio: {strong: [[general], [career], [general]], medium: [[general], [general], [career]], weak: [[general], [general], [education, travel]]}
+mercury_sign_sagittarius: {strong: [[general], [education], [career, education, travel]], medium: [[general], [general], [general]], weak: [[general], [education], [general]]}
+mercury_sign_capricorn: {strong: [[general], [general], [general]], medium: [[general], [general], [career, education]], weak: [[general], [general], [education]]}
+mercury_sign_aquarius: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [education]]}
+mercury_sign_pisces: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [education]]}
+jupiter_sign_aries: {strong: [[general], [general], [general]], medium: [[general], [career], [general]], weak: [[general], [removed], [removed]]}
+jupiter_sign_taurus: {strong: [[money], [money], [education, home]], medium: [[health], [general], [career]], weak: [[general], [education], [general]]}
+jupiter_sign_gemini: {strong: [[education], [education], [career]], medium: [[general], [education], [general]], weak: [[general], [education, spiritual], [marriage]]}
+jupiter_sign_cancer: {strong: [[general], [education, children, home], [general]], medium: [[education], [general], [removed]], weak: [[children], [home], [health]]}
+jupiter_sign_leo: {strong: [[general], [career], [general]], medium: [[general], [general], [marriage]], weak: [[general], [career, education], [general]]}
+jupiter_sign_virgo: {strong: [[education], [general], [education, spiritual]], medium: [[career], [education], [spiritual]], weak: [[health], [spiritual], [career]]}
+jupiter_sign_libra: {strong: [[general], [marriage], [general]], medium: [[general], [spiritual], [general]], weak: [[general], [general], [general]]}
+jupiter_sign_scorpio: {strong: [[general], [education], [general]], medium: [[general], [money], [general]], weak: [[general], [education, spiritual], [general]]}
+jupiter_sign_sagittarius: {strong: [[education], [spiritual], [general]], medium: [[money], [general], [removed]], weak: [[education, travel], [education, spiritual], [general]]}
+jupiter_sign_capricorn: {strong: [[general], [career], [general]], medium: [[general], [career], [education]], weak: [[general], [spiritual], [general]]}
+jupiter_sign_aquarius: {strong: [[general], [career], [education]], medium: [[general], [general], [money]], weak: [[general], [general], [education, spiritual]]}
+jupiter_sign_pisces: {strong: [[general], [spiritual], [career]], medium: [[general], [career], [home]], weak: [[removed], [health], [health]]}
+venus_sign_aries: {strong: [[general], [general], [marriage]], medium: [[marriage, spiritual], [removed], [marriage]], weak: [[general], [general], [general]]}
+venus_sign_taurus: {strong: [[general], [career, money, health], [marriage]], medium: [[health], [health], [general]], weak: [[health], [removed], [general]]}
+venus_sign_gemini: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[education, marriage], [general], [general]]}
+venus_sign_cancer: {strong: [[home], [home], [marriage]], medium: [[travel], [general], [money, home]], weak: [[general], [money, home], [children, home]]}
+venus_sign_leo: {strong: [[marriage], [general], [money]], medium: [[marriage], [general], [general]], weak: [[health], [general], [general]]}
+venus_sign_virgo: {strong: [[career, marriage], [general], [marriage]], medium: [[marriage], [health], [general]], weak: [[health], [general], [marriage, home]]}
+venus_sign_libra: {strong: [[general], [career], [marriage]], medium: [[general], [general], [general]], weak: [[marriage], [home], [removed]]}
+venus_sign_scorpio: {strong: [[marriage], [general], [general]], medium: [[general], [marriage], [general]], weak: [[general], [marriage], [money]]}
+venus_sign_sagittarius: {strong: [[marriage], [career, travel], [marriage]], medium: [[marriage, health], [money, travel], [general]], weak: [[marriage], [education, marriage], [health]]}
+venus_sign_capricorn: {strong: [[marriage], [career], [career]], medium: [[general], [marriage], [money]], weak: [[marriage], [general], [general]]}
+venus_sign_aquarius: {strong: [[general], [career], [general]], medium: [[general], [general], [marriage]], weak: [[general], [general], [general]]}
+venus_sign_pisces: {strong: [[general], [general], [general]], medium: [[marriage], [general], [general]], weak: [[marriage], [general], [removed]]}
+saturn_sign_aries: {strong: [[career], [career, health], [career]], medium: [[general], [career], [career]], weak: [[general], [general], [removed]]}
+saturn_sign_taurus: {strong: [[general], [career, money, home], [career, spiritual]], medium: [[general], [money], [home]], weak: [[general], [health], [general]]}
+saturn_sign_gemini: {strong: [[education], [career], [general]], medium: [[general], [general], [education]], weak: [[removed], [general], [education]]}
+saturn_sign_cancer: {strong: [[career, children, home, spiritual], [career], [general]], medium: [[marriage], [health], [home]], weak: [[marriage], [removed], [general]]}
+saturn_sign_leo: {strong: [[general], [general], [general]], medium: [[career], [career], [home]], weak: [[general], [career], [general]]}
+saturn_sign_virgo: {strong: [[career], [general], [general]], medium: [[career, health], [career], [career, health]], weak: [[general], [career], [general]]}
+saturn_sign_libra: {strong: [[career], [general], [general]], medium: [[general], [marriage], [general]], weak: [[general], [marriage, health], [career, marriage]]}
+saturn_sign_scorpio: {strong: [[general], [general], [general]], medium: [[general], [health], [removed]], weak: [[general], [career], [removed]]}
+saturn_sign_sagittarius: {strong: [[education], [general], [education]], medium: [[general], [general], [spiritual]], weak: [[general], [education], [education]]}
+saturn_sign_capricorn: {strong: [[general], [general], [general]], medium: [[children, home], [career], [career]], weak: [[general], [career], [career]]}
+saturn_sign_aquarius: {strong: [[general], [general], [general]], medium: [[travel], [marriage], [general]], weak: [[general], [general], [removed]]}
+saturn_sign_pisces: {strong: [[spiritual], [career], [general]], medium: [[spiritual], [health], [general]], weak: [[removed], [career], [spiritual]]}
+rahu_sign_aries: {strong: [[general], [general], [general]], medium: [[general], [health], [removed]], weak: [[general], [general], [health]]}
+rahu_sign_taurus: {strong: [[money], [general], [home]], medium: [[general], [money], [general]], weak: [[general], [general], [health]]}
+rahu_sign_gemini: {strong: [[general], [general], [general]], medium: [[general], [general], [removed]], weak: [[general], [removed], [general]]}
+rahu_sign_cancer: {strong: [[general], [career, home], [general]], medium: [[general], [general], [health]], weak: [[removed], [removed], [general]]}
+rahu_sign_leo: {strong: [[general], [general], [career]], medium: [[spiritual], [career], [spiritual]], weak: [[career, spiritual], [general], [general]]}
+rahu_sign_virgo: {strong: [[general], [health, spiritual], [career]], medium: [[general], [general], [career, health]], weak: [[general], [general], [health]]}
+rahu_sign_libra: {strong: [[marriage], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [marriage], [spiritual]]}
+rahu_sign_scorpio: {strong: [[general], [career], [general]], medium: [[general], [removed], [removed]], weak: [[spiritual], [removed], [general]]}
+rahu_sign_sagittarius: {strong: [[travel], [education, travel], [career]], medium: [[general], [travel], [general]], weak: [[education], [general], [spiritual]]}
+rahu_sign_capricorn: {strong: [[general], [general], [career]], medium: [[general], [general], [general]], weak: [[general], [career], [general]]}
+rahu_sign_aquarius: {strong: [[career], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [health, spiritual]]}
+rahu_sign_pisces: {strong: [[career], [career, education, spiritual], [general]], medium: [[money], [general], [health, spiritual]], weak: [[general], [removed], [spiritual]]}
+ketu_sign_aries: {strong: [[general], [career, education], [general]], medium: [[general], [health], [removed]], weak: [[career], [general], [general]]}
+ketu_sign_taurus: {strong: [[general], [home], [general]], medium: [[money], [health], [health]], weak: [[general], [money], [general]]}
+ketu_sign_gemini: {strong: [[general], [general], [general]], medium: [[general], [general], [spiritual]], weak: [[general], [education], [education]]}
+ketu_sign_cancer: {strong: [[spiritual], [general], [spiritual]], medium: [[education, children, home], [home, health], [general]], weak: [[general], [general], [general]]}
+ketu_sign_leo: {strong: [[general], [spiritual], [general]], medium: [[career], [general], [children]], weak: [[career], [general], [general]]}
+ketu_sign_virgo: {strong: [[general], [career], [spiritual]], medium: [[career], [general], [health]], weak: [[general], [general], [general]]}
+ketu_sign_libra: {strong: [[general], [general], [general]], medium: [[marriage, spiritual], [general], [general]], weak: [[general], [marriage], [spiritual]]}
+ketu_sign_scorpio: {strong: [[education], [general], [health]], medium: [[general], [removed], [general]], weak: [[removed], [general], [removed]]}
+ketu_sign_sagittarius: {strong: [[general], [education], [general]], medium: [[education, spiritual], [general], [children, home]], weak: [[general], [education], [general]]}
+ketu_sign_capricorn: {strong: [[career], [general], [general]], medium: [[general], [career], [children, home]], weak: [[career], [career], [removed]]}
+ketu_sign_aquarius: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[career], [general], [spiritual]]}
+ketu_sign_pisces: {strong: [[spiritual], [spiritual], [general]], medium: [[career], [career], [education, spiritual]], weak: [[health], [health, spiritual], [career, home]]}
+lord_1_in_1: {strong: [[general], [general], [health]], medium: [[general], [health], [general]], weak: [[health], [general], [health]]}
+lord_1_in_2: {strong: [[career, money], [money, home], [money]], medium: [[money], [children, home], [career, money, education]], weak: [[money], [marriage, home], [money]]}
+lord_1_in_3: {strong: [[career], [general], [marriage]], medium: [[general], [career, health], [general]], weak: [[career], [general], [general]]}
+lord_1_in_4: {strong: [[home], [home], [marriage]], medium: [[home, spiritual], [children, home], [education, home, spiritual]], weak: [[general], [home, health, spiritual], [general]]}
+lord_1_in_5: {strong: [[general], [education, children], [general]], medium: [[education], [general], [children]], weak: [[education], [general], [education]]}
+lord_1_in_6: {strong: [[general], [career, education, spiritual], [health]], medium: [[career, health], [career], [career]], weak: [[health], [general], [career, health]]}
+lord_1_in_7: {strong: [[marriage], [travel, career], [career, marriage]], medium: [[marriage], [general], [general]], weak: [[marriage], [marriage], [career, spiritual]]}
+lord_1_in_8: {strong: [[general], [career], [spiritual]], medium: [[education], [money], [spiritual]], weak: [[general], [career, health], [general]]}
+lord_1_in_9: {strong: [[general], [education, spiritual], [education, travel]], medium: [[education], [general], [general]], weak: [[education], [general], [spiritual]]}
+lord_1_in_10: {strong: [[career], [career], [general]], medium: [[career], [career], [health]], weak: [[career], [career, education], [general]]}
+lord_1_in_11: {strong: [[money], [career], [general]], medium: [[general], [money], [general]], weak: [[general], [general], [career]]}
+lord_1_in_12: {strong: [[career, home, travel], [health, spiritual], [general]], medium: [[money], [health], [education, health, spiritual]], weak: [[money, health], [health], [career]]}
+lord_2_in_1: {strong: [[career, money, education], [money, home], [money]], medium: [[money], [money, home], [career, money, education]], weak: [[money], [health], [general]]}
+lord_2_in_2: {strong: [[money], [children, home], [money, education]], medium: [[money, marriage, home, health], [money, health], [general]], weak: [[money], [marriage, health], [career, money]]}
+lord_2_in_3: {strong: [[career, money, education], [money], [money, marriage]], medium: [[career, money, education], [money, marriage], [career, money, travel]], weak: [[money, spiritual, career], [money], [career]]}
+lord_2_in_4: {strong: [[money, home], [money, children, home], [money, education, home]], medium: [[money, home, health], [general], [money, home]], weak: [[home], [home], [children, home]]}
+lord_2_in_5: {strong: [[money, education], [education, children], [general]], medium: [[money, education], [money, children, home, health], [money]], weak: [[money, education, home], [career, money], [spiritual]]}
+lord_2_in_6: {strong: [[money, spiritual], [general], [career]], medium: [[money, spiritual], [money, health], [money, home]], weak: [[general], [marriage], [money]]}
+lord_2_in_7: {strong: [[marriage, home], [career], [money, marriage]], medium: [[money, marriage], [money], [career]], weak: [[money], [money, marriage], [career, money]]}
+lord_2_in_8: {strong: [[money], [career], [money]], medium: [[children, home], [general], [spiritual]], weak: [[money], [children, home], [money]]}
+lord_2_in_9: {strong: [[money], [money, education, children, home, travel], [general]], medium: [[money, education], [money], [money, travel]], weak: [[money], [money, education], [general]]}
+lord_2_in_10: {strong: [[career, money], [career], [career, children, home]], medium: [[career], [career, money, education], [career, children, home]], weak: [[career], [general], [money]]}
+lord_2_in_11: {strong: [[money], [general], [money]], medium: [[money], [career], [money, home]], weak: [[money], [general], [money, health]]}
+lord_2_in_12: {strong: [[money, travel], [money], [money, education, children, home, health, travel, spiritual]], medium: [[money], [money, travel], [money, spiritual]], weak: [[general], [money], [money, home, health]]}
+lord_3_in_1: {strong: [[career], [health], [general]], medium: [[career], [general], [marriage]], weak: [[general], [removed], [education]]}
+lord_3_in_2: {strong: [[career, money, education, home], [money], [career, marriage]], medium: [[money], [money, home], [general]], weak: [[money, education], [money, children, home, spiritual], [education]]}
+lord_3_in_3: {strong: [[career], [career], [general]], medium: [[career, education], [career, education, travel], [career]], weak: [[health], [removed], [general]]}
+lord_3_in_4: {strong: [[career, home], [home], [children, home]], medium: [[career, home], [career, marriage, home], [career, education, home]], weak: [[career, home], [removed], [home]]}
+lord_3_in_5: {strong: [[career], [education, children], [general]], medium: [[general], [children], [education]], weak: [[career], [education], [children]]}
+lord_3_in_6: {strong: [[general], [career, education, spiritual], [general]], medium: [[removed], [career], [career]], weak: [[general], [career, marriage], [removed]]}
+lord_3_in_7: {strong: [[marriage], [general], [marriage]], medium: [[marriage], [career, travel], [career]], weak: [[career, marriage], [general], [career]]}
+lord_3_in_8: {strong: [[general], [general], [general]], medium: [[money], [general], [education]], weak: [[general], [removed], [general]]}
+lord_3_in_9: {strong: [[travel], [education], [education, travel]], medium: [[general], [education], [general]], weak: [[education], [removed], [education]]}
+lord_3_in_10: {strong: [[general], [career], [career]], medium: [[career, education], [career], [career]], weak: [[career], [career], [career, education]]}
+lord_3_in_11: {strong: [[career, money], [general], [career]], medium: [[general], [general], [money]], weak: [[general], [career], [general]]}
+lord_3_in_12: {strong: [[career, home, travel], [career, spiritual], [general]], medium: [[money, travel], [removed], [career, travel]], weak: [[removed], [money], [general]]}
+lord_4_in_1: {strong: [[home, spiritual], [education], [home]], medium: [[general], [general], [general]], weak: [[health], [education], [general]]}
+lord_4_in_2: {strong: [[children, home], [marriage, home], [home]], medium: [[home], [marriage, children, home, health], [money, home]], weak: [[money, home], [money], [general]]}
+lord_4_in_3: {strong: [[home], [education, home], [general]], medium: [[home], [career, education, home, health], [general]], weak: [[career], [children, home], [removed]]}
+lord_4_in_4: {strong: [[home], [career, home], [education, home]], medium: [[home], [removed], [education, home]], weak: [[spiritual], [removed], [spiritual]]}
+lord_4_in_5: {strong: [[education, children, home], [education], [general]], medium: [[education], [education, health], [money, home]], weak: [[home, spiritual], [children, home], [general]]}
+lord_4_in_6: {strong: [[home], [career, home, spiritual], [children, home, health]], medium: [[home], [home, spiritual], [removed]], weak: [[home], [career, home, health], [home, health]]}
+lord_4_in_7: {strong: [[marriage, home], [career, home, health], [home, career]], medium: [[marriage, home], [children, home], [home]], weak: [[health], [marriage], [career, children, home]]}
+lord_4_in_8: {strong: [[home, health], [children, home], [spiritual]], medium: [[home], [money, home], [children, home]], weak: [[spiritual], [home], [removed]]}
+lord_4_in_9: {strong: [[education, home], [career, education, travel], [children, home]], medium: [[children, home], [money, education, health, travel], [education, home, spiritual]], weak: [[education, home], [removed], [education, home, health]]}
+lord_4_in_10: {strong: [[education, home], [general], [career]], medium: [[career, home], [career], [career]], weak: [[career, children, home], [career, home], [career, home]]}
+lord_4_in_11: {strong: [[money, home], [children, home], [money, home]], medium: [[marriage, home], [money, home], [general]], weak: [[money, home], [general], [general]]}
+lord_4_in_12: {strong: [[home, travel, spiritual], [education, spiritual], [money, health]], medium: [[money, children, home, travel], [removed], [removed]], weak: [[removed], [money, home], [spiritual]]}
+lord_5_in_1: {strong: [[general], [career], [education, children]], medium: [[general], [general], [general]], weak: [[education], [career], [spiritual]]}
+lord_5_in_2: {strong: [[money], [career, education], [children, home]], medium: [[money, education, children, health], [education, children, home], [money]], weak: [[education], [money, travel], [education, children, home]]}
+lord_5_in_3: {strong: [[general], [general], [career, education]], medium: [[general], [education], [general]], weak: [[general], [career], [general]]}
+lord_5_in_4: {strong: [[children, home], [education], [marriage, children, home, spiritual]], medium: [[education], [career], [education, home, spiritual]], weak: [[removed], [education, children], [education]]}
+lord_5_in_5: {strong: [[career], [career, education], [children]], medium: [[education], [general], [children]], weak: [[general], [general], [education, children, home]]}
+lord_5_in_6: {strong: [[career], [career, education], [education, children, health]], medium: [[removed], [general], [general]], weak: [[education], [spiritual], [career]]}
+lord_5_in_7: {strong: [[marriage], [career], [education, marriage]], medium: [[marriage], [education, marriage, children, home], [general]], weak: [[marriage], [general], [career]]}
+lord_5_in_8: {strong: [[general], [general], [general]], medium: [[education], [children], [money]], weak: [[general], [children], [removed]]}
+lord_5_in_9: {strong: [[education], [education], [education, children]], medium: [[education, spiritual], [education], [children, home]], weak: [[education], [education], [education]]}
+lord_5_in_10: {strong: [[career], [career, education], [general]], medium: [[education], [career, education], [career]], weak: [[career], [career, education], [general]]}
+lord_5_in_11: {strong: [[money], [education, children], [general]], medium: [[money], [education], [education]], weak: [[general], [money, education], [general]]}
+lord_5_in_12: {strong: [[general], [career, education, travel], [removed]], medium: [[money, education, children], [spiritual], [education, children, travel]], weak: [[career], [removed], [education]]}
+lord_6_in_1: {strong: [[career], [general], [general]], medium: [[health], [health], [health]], weak: [[health], [general], [health]]}
+lord_6_in_2: {strong: [[money], [money, children, home], [career, money, spiritual]], medium: [[general], [money, home, spiritual], [career, health]], weak: [[general], [general], [general]]}
+lord_6_in_3: {strong: [[general], [career, spiritual], [general]], medium: [[general], [career], [career, education]], weak: [[health], [general], [career]]}
+lord_6_in_4: {strong: [[home], [career, children, home], [career, home]], medium: [[career, home, health], [home], [general]], weak: [[home, health, spiritual], [home], [career, health]]}
+lord_6_in_5: {strong: [[education], [education, children, health], [career, health, spiritual]], medium: [[children], [education], [general]], weak: [[children], [spiritual], [education]]}
+lord_6_in_6: {strong: [[career], [career, spiritual], [general]], medium: [[health], [career], [general]], weak: [[health], [career], [career]]}
+lord_6_in_7: {strong: [[career], [career, spiritual], [marriage]], medium: [[marriage], [career], [marriage]], weak: [[health], [general], [general]]}
+lord_6_in_8: {strong: [[spiritual], [career], [general]], medium: [[money], [general], [health]], weak: [[general], [health], [general]]}
+lord_6_in_9: {strong: [[spiritual], [education], [general]], medium: [[marriage], [career, education], [health, travel]], weak: [[general], [general], [career, education]]}
+lord_6_in_10: {strong: [[career], [career], [career, spiritual]], medium: [[general], [career], [career, health]], weak: [[career], [career, education, travel], [health]]}
+lord_6_in_11: {strong: [[money], [general], [money]], medium: [[money], [career, education], [money]], weak: [[career], [general], [general]]}
+lord_6_in_12: {strong: [[career, health, spiritual], [travel, spiritual], [money]], medium: [[money, travel], [career, health], [general]], weak: [[money], [general], [health]]}
+lord_7_in_1: {strong: [[marriage], [education], [marriage]], medium: [[marriage], [marriage], [general]], weak: [[marriage], [general], [general]]}
+lord_7_in_2: {strong: [[money, marriage, children, home], [general], [money, marriage, home]], medium: [[money], [career, home], [marriage]], weak: [[money], [money, children, home], [general]]}
+lord_7_in_3: {strong: [[general], [marriage, travel], [marriage]], medium: [[marriage], [general], [career]], weak: [[removed], [education], [career]]}
+lord_7_in_4: {strong: [[marriage, home], [career, home], [marriage]], medium: [[home], [general], [home]], weak: [[home], [general], [home]]}
+lord_7_in_5: {strong: [[marriage], [marriage, children], [career, education]], medium: [[money, marriage], [children], [general]], weak: [[education], [marriage], [general]]}
+lord_7_in_6: {strong: [[marriage], [career, spiritual], [marriage]], medium: [[career, health], [general], [career]], weak: [[general], [general], [general]]}
+lord_7_in_7: {strong: [[career, marriage, home], [general], [marriage]], medium: [[marriage], [career], [career]], weak: [[marriage], [general], [marriage]]}
+lord_7_in_8: {strong: [[marriage], [money, marriage], [general]], medium: [[money], [general], [education]], weak: [[general], [general], [removed]]}
+lord_7_in_9: {strong: [[marriage], [general], [career, travel]], medium: [[spiritual], [travel], [general]], weak: [[education], [spiritual], [marriage]]}
+lord_7_in_10: {strong: [[career, education, marriage], [career], [career, marriage]], medium: [[career, marriage], [career, marriage], [career, home]], weak: [[career], [career, marriage], [career]]}
+lord_7_in_11: {strong: [[money], [career], [marriage]], medium: [[career], [general], [general]], weak: [[marriage, home], [money], [career]]}
+lord_7_in_12: {strong: [[marriage, travel], [marriage, spiritual], [travel]], medium: [[money, children, home, travel], [career, travel], [health]], weak: [[removed], [career, money, travel], [marriage]]}
+lord_8_in_1: {strong: [[general], [general], [general]], medium: [[removed], [general], [general]], weak: [[general], [removed], [health]]}
+lord_8_in_2: {strong: [[money, children, home], [general], [money]], medium: [[money, children, home], [home], [money, education]], weak: [[money], [money], [home, spiritual]]}
+lord_8_in_3: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[health], [general], [health]]}
+lord_8_in_4: {strong: [[home, travel], [education, children, home], [home, spiritual]], medium: [[home], [general], [children, home]], weak: [[general], [home, spiritual], [home]]}
+lord_8_in_5: {strong: [[education], [career], [general]], medium: [[general], [education, health], [children]], weak: [[education], [career, education], [general]]}
+lord_8_in_6: {strong: [[general], [general], [career]], medium: [[general], [removed], [career]], weak: [[general], [health], [career]]}
+lord_8_in_7: {strong: [[marriage], [general], [education, career]], medium: [[general], [money], [marriage]], weak: [[spiritual], [money], [general]]}
+lord_8_in_8: {strong: [[general], [education], [money]], medium: [[education], [spiritual], [education]], weak: [[spiritual], [education], [general]]}
+lord_8_in_9: {strong: [[general], [education, travel], [general]], medium: [[education, spiritual], [general], [money, travel]], weak: [[spiritual], [general], [spiritual]]}
+lord_8_in_10: {strong: [[career], [career, money], [career]], medium: [[career, education], [career], [career, money]], weak: [[career, education], [career], [general]]}
+lord_8_in_11: {strong: [[money], [general], [general]], medium: [[money], [general], [general]], weak: [[general], [general], [career, money]]}
+lord_8_in_12: {strong: [[general], [removed], [general]], medium: [[money], [removed], [general]], weak: [[general], [money], [removed]]}
+lord_9_in_1: {strong: [[general], [education, spiritual], [education, travel]], medium: [[general], [education], [general]], weak: [[general], [general], [general]]}
+lord_9_in_2: {strong: [[children, home], [money, education], [money, education, spiritual]], medium: [[money], [children, home], [money, education]], weak: [[money], [education, children, home], [money]]}
+lord_9_in_3: {strong: [[general], [general], [money, marriage, travel]], medium: [[general], [education, travel], [general]], weak: [[removed], [general], [health]]}
+lord_9_in_4: {strong: [[children, home], [career, education, home], [general]], medium: [[education], [home], [education, spiritual]], weak: [[removed], [education, home], [children, home]]}
+lord_9_in_5: {strong: [[education], [children], [career, education]], medium: [[education, spiritual], [education, children, home, travel], [general]], weak: [[education], [children], [career]]}
+lord_9_in_6: {strong: [[career, education, spiritual], [career, health], [general]], medium: [[general], [health], [career]], weak: [[career], [general], [education, spiritual]]}
+lord_9_in_7: {strong: [[marriage], [education, marriage, travel], [travel, career]], medium: [[general], [career], [general]], weak: [[marriage], [general], [education]]}
+lord_9_in_8: {strong: [[education], [education], [general]], medium: [[general], [career], [travel]], weak: [[general], [general], [general]]}
+lord_9_in_9: {strong: [[education, spiritual], [education, travel], [general]], medium: [[general], [education], [education, travel]], weak: [[general], [education, spiritual], [general]]}
+lord_9_in_10: {strong: [[career], [career], [career]], medium: [[career], [general], [career]], weak: [[career], [general], [career, education]]}
+lord_9_in_11: {strong: [[money], [general], [money, education]], medium: [[marriage], [money, education], [general]], weak: [[general], [general], [money]]}
+lord_9_in_12: {strong: [[travel], [education, spiritual], [travel]], medium: [[money, travel], [children, home, travel], [general]], weak: [[spiritual], [money, education, travel], [general]]}
+lord_10_in_1: {strong: [[career], [career], [career]], medium: [[career, health], [career], [career]], weak: [[general], [career, education], [career, spiritual]]}
+lord_10_in_2: {strong: [[career, children, home], [career, money, home], [career, money]], medium: [[career, money, home], [general], [career, money, children, home]], weak: [[career, money], [spiritual], [money]]}
+lord_10_in_3: {strong: [[career, travel], [career, health], [career]], medium: [[general], [career], [career, health, travel]], weak: [[general], [career, education], [career]]}
+lord_10_in_4: {strong: [[career, education, home], [career, home], [general]], medium: [[career, children, home], [general], [career]], weak: [[home], [career], [children, home]]}
+lord_10_in_5: {strong: [[career], [education], [career, children]], medium: [[education], [career, children, home], [career]], weak: [[career], [education], [general]]}
+lord_10_in_6: {strong: [[spiritual], [career, health], [career]], medium: [[career], [general], [health]], weak: [[career], [general], [career, health]]}
+lord_10_in_7: {strong: [[career, marriage], [general], [career, travel]], medium: [[career, marriage], [career, marriage, home], [general]], weak: [[career], [general], [education]]}
+lord_10_in_8: {strong: [[career], [career], [spiritual]], medium: [[career, money], [career, education], [career]], weak: [[career], [general], [spiritual]]}
+lord_10_in_9: {strong: [[career, education], [career], [education, travel]], medium: [[education], [career], [career, education, travel]], weak: [[career, spiritual], [general], [career, education]]}
+lord_10_in_10: {strong: [[career], [general], [career]], medium: [[career], [general], [children, home, health]], weak: [[general], [general], [health]]}
+lord_10_in_11: {strong: [[career, money], [career, education], [career]], medium: [[career], [general], [career]], weak: [[career], [career, money, education], [career]]}
+lord_10_in_12: {strong: [[career, travel], [general], [career, spiritual]], medium: [[career, money], [removed], [general]], weak: [[career], [career, spiritual], [career, money, travel]]}
+lord_11_in_1: {strong: [[money], [general], [general]], medium: [[general], [general], [money, health]], weak: [[general], [general], [career]]}
+lord_11_in_2: {strong: [[money], [children, home], [money]], medium: [[money], [money, children, home], [money]], weak: [[money], [general], [money, children, home]]}
+lord_11_in_3: {strong: [[money], [career], [career]], medium: [[career], [general], [travel]], weak: [[career, education], [marriage], [career, education]]}
+lord_11_in_4: {strong: [[money, home], [home], [general]], medium: [[home, health], [money, home], [money, home]], weak: [[home], [money, marriage, home], [home]]}
+lord_11_in_5: {strong: [[general], [education, children], [money, education]], medium: [[general], [children], [money]], weak: [[general], [education], [money, education, children]]}
+lord_11_in_6: {strong: [[general], [career, money, spiritual], [general]], medium: [[general], [health], [career, spiritual]], weak: [[general], [marriage], [general]]}
+lord_11_in_7: {strong: [[money, marriage], [career], [marriage]], medium: [[career], [marriage], [career]], weak: [[marriage], [career, marriage], [career]]}
+lord_11_in_8: {strong: [[money], [general], [general]], medium: [[money], [money], [general]], weak: [[career], [general], [money]]}
+lord_11_in_9: {strong: [[money, education, travel], [general], [general]], medium: [[education], [money, education], [general]], weak: [[education], [general], [general]]}
+lord_11_in_10: {strong: [[career], [career], [career]], medium: [[career], [general], [career, health]], weak: [[career], [career, education], [general]]}
+lord_11_in_11: {strong: [[money], [general], [general]], medium: [[money], [general], [general]], weak: [[general], [general], [general]]}
+lord_11_in_12: {strong: [[money, travel], [money, education, health, spiritual], [travel]], medium: [[money], [travel], [money]], weak: [[money], [money], [money]]}
+lord_12_in_1: {strong: [[general], [travel], [spiritual]], medium: [[health], [removed], [career]], weak: [[general], [money], [general]]}
+lord_12_in_2: {strong: [[money, children, home, travel], [money], [marriage, home]], medium: [[money, home], [general], [home]], weak: [[money], [money], [money, children, home]]}
+lord_12_in_3: {strong: [[spiritual], [general], [general]], medium: [[money, travel], [general], [marriage, travel]], weak: [[general], [general], [health]]}
+lord_12_in_4: {strong: [[home], [education, travel], [children, home]], medium: [[home], [general], [removed]], weak: [[home], [removed], [general]]}
+lord_12_in_5: {strong: [[career], [money, education, children], [education, spiritual]], medium: [[general], [children], [travel]], weak: [[removed], [general], [money]]}
+lord_12_in_6: {strong: [[general], [health, spiritual], [money, health]], medium: [[money, home, travel], [career, health], [general]], weak: [[career, money], [health, spiritual], [health]]}
+lord_12_in_7: {strong: [[marriage], [career, travel], [marriage, spiritual]], medium: [[money, travel], [general], [travel]], weak: [[marriage], [general], [general]]}
+lord_12_in_8: {strong: [[general], [spiritual], [general]], medium: [[general], [general], [money]], weak: [[general], [health], [general]]}
+lord_12_in_9: {strong: [[general], [career, education, travel], [education, spiritual]], medium: [[money, travel], [general], [home, travel]], weak: [[general], [education], [spiritual]]}
+lord_12_in_10: {strong: [[career, travel], [general], [career]], medium: [[money], [general], [removed]], weak: [[general], [career], [career, spiritual]]}
+lord_12_in_11: {strong: [[money, travel], [general], [career, money, education, travel]], medium: [[money], [removed], [general]], weak: [[money], [money], [general]]}
+lord_12_in_12: {strong: [[health], [travel, spiritual], [money]], medium: [[spiritual], [general], [money]], weak: [[removed], [money, health], [health]]}
+dignity_exalted: {strong: [[career], [career], [general]], medium: [[general], [career], [general]], weak: [[general], [career], [general]]}
+dignity_moolatrikona: {strong: [[general], [career], [general]], medium: [[career], [career], [career, health, spiritual]], weak: [[general], [career], [career]]}
+dignity_own: {strong: [[home], [general], [career, education]], medium: [[general], [general], [general]], weak: [[spiritual], [general], [general]]}
+dignity_friend: {strong: [[general], [career, marriage], [career]], medium: [[general], [general], [career, education]], weak: [[general], [career, education], [general]]}
+dignity_neutral: {strong: [[general], [general], [career]], medium: [[career], [general], [career]], weak: [[general], [health], [education]]}
+dignity_enemy: {strong: [[career, education], [general], [general]], medium: [[money], [general], [general]], weak: [[career], [general], [general]]}
+dignity_debilitated: {strong: [[general], [general], [education]], medium: [[general], [general], [career]], weak: [[health], [general], [marriage]]}
+dignity_neecha_bhanga: {strong: [[general], [general], [general]], medium: [[general], [general], [career, education, travel]], weak: [[general], [education], [general]]}
+combust: {strong: [[general], [career], [health]], medium: [[career], [general], [spiritual]], weak: [[travel, spiritual], [general], [career]]}
+retrograde: {strong: [[general], [general], [general]], medium: [[spiritual], [general], [career, children, home]], weak: [[career], [general], [career]]}
+yoga_raja_kendra_trikona: {strong: [[career], [career], [career]], medium: [[general], [career], [career]], weak: [[career], [career, education], [general]]}
+yoga_dhana: {strong: [[career, money, education], [money], [money]], medium: [[money], [money], [career, money, education]], weak: [[general], [money], [money, spiritual]]}
+yoga_ruchaka: {strong: [[general], [removed], [spiritual]], medium: [[career], [removed], [general]], weak: [[general], [removed], [general]]}
+yoga_bhadra: {strong: [[general], [education], [general]], medium: [[education], [general], [education]], weak: [[general], [career, education], [career]]}
+yoga_hamsa: {strong: [[general], [education], [career]], medium: [[education], [education], [education]], weak: [[general], [spiritual], [general]]}
+yoga_malavya: {strong: [[general], [career, education], [general]], medium: [[career], [general], [marriage]], weak: [[home], [general], [general]]}
+yoga_shasha: {strong: [[general], [general], [career]], medium: [[health], [general], [spiritual]], weak: [[career], [removed], [career, spiritual]]}
+yoga_gajakesari: {strong: [[spiritual], [general], [education]], medium: [[general], [education], [general]], weak: [[spiritual], [general], [general]]}
+yoga_budha_aditya: {strong: [[general], [career], [general]], medium: [[general], [education], [career, education]], weak: [[general], [education, spiritual], [general]]}
+yoga_chandra_mangala: {strong: [[money], [career], [general]], medium: [[removed], [removed], [career, money]], weak: [[career, money], [general], [removed]]}
+yoga_neecha_bhanga: {strong: [[general], [education], [career]], medium: [[general], [career], [general]], weak: [[health], [general], [general]]}
+yoga_vipareeta_raja: {strong: [[general], [general], [general]], medium: [[spiritual], [money], [general]], weak: [[career, education, health], [general], [career]]}
+yoga_parivartana: {strong: [[general], [career, education], [career]], medium: [[career], [career], [general]], weak: [[general], [general], [general]]}
+yoga_parivartana_dainya: {strong: [[general], [career], [general]], medium: [[career], [general], [general]], weak: [[career], [general], [general]]}
+yoga_kemadruma: {strong: [[general], [general], [general]], medium: [[general], [removed], [general]], weak: [[general], [removed], [education, marriage]]}
+maha_rules_1: {strong: [[general], [health], [general]], medium: [[health], [general], [general]], weak: [[general], [general], [removed]]}
+maha_rules_2: {strong: [[money], [education], [children, home]], medium: [[money, children, home], [general], [marriage]], weak: [[money, education], [general], [children, home, spiritual]]}
+maha_rules_3: {strong: [[general], [career], [career]], medium: [[general], [general], [career]], weak: [[general], [career, education], [general]]}
+maha_rules_4: {strong: [[home], [home], [career, spiritual]], medium: [[home], [home, spiritual], [education, home]], weak: [[health], [home], [general]]}
+maha_rules_5: {strong: [[education], [education, children], [career]], medium: [[education], [career], [general]], weak: [[education], [education], [education]]}
+maha_rules_6: {strong: [[general], [general], [spiritual]], medium: [[marriage, health], [general], [career]], weak: [[health], [general], [health]]}
+maha_rules_7: {strong: [[marriage], [career], [marriage]], medium: [[general], [general], [marriage, career]], weak: [[education], [career, marriage], [education]]}
+maha_rules_8: {strong: [[general], [education], [general]], medium: [[money], [money], [education]], weak: [[spiritual], [general], [general]]}
+maha_rules_9: {strong: [[education], [education, travel], [career, education]], medium: [[general], [general], [general]], weak: [[general], [general], [education]]}
+maha_rules_10: {strong: [[career], [career], [career]], medium: [[career, education], [general], [career, children, home, health]], weak: [[career, education], [career, spiritual], [general]]}
+maha_rules_11: {strong: [[general], [general], [career]], medium: [[money], [general], [general]], weak: [[general], [general], [general]]}
+maha_rules_12: {strong: [[travel], [money, education, spiritual], [spiritual]], medium: [[money], [general], [career, travel]], weak: [[money], [removed], [general]]}
+maha_in_1: {strong: [[general], [general], [health]], medium: [[general], [health], [general]], weak: [[general], [general], [general]]}
+maha_in_2: {strong: [[money, children, home], [career, money, education], [home]], medium: [[money], [children, home, health], [money]], weak: [[general], [home], [removed]]}
+maha_in_3: {strong: [[general], [career, travel], [general]], medium: [[career], [general], [career, education]], weak: [[health], [career], [general]]}
+maha_in_4: {strong: [[home], [career, children, home], [general]], medium: [[home], [general], [general]], weak: [[marriage, home], [general], [home, health]]}
+maha_in_5: {strong: [[general], [education], [children]], medium: [[general], [marriage], [career]], weak: [[education], [general], [general]]}
+maha_in_6: {strong: [[general], [career], [general]], medium: [[career, health], [spiritual], [health]], weak: [[career], [removed], [career]]}
+maha_in_7: {strong: [[career], [career, travel], [marriage]], medium: [[general], [general], [marriage]], weak: [[general], [general], [marriage]]}
+maha_in_8: {strong: [[education], [education], [spiritual]], medium: [[general], [general], [general]], weak: [[health], [general], [money]]}
+maha_in_9: {strong: [[general], [education, travel], [education]], medium: [[education], [education, travel], [general]], weak: [[education], [education, spiritual], [spiritual]]}
+maha_in_10: {strong: [[career], [career], [career]], medium: [[career], [general], [career, education]], weak: [[career], [career], [career]]}
+maha_in_11: {strong: [[money], [career], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [career]]}
+maha_in_12: {strong: [[career, travel, spiritual], [career, travel], [spiritual]], medium: [[general], [money], [career, travel]], weak: [[health], [general], [health]]}
+antar_rules_1: {strong: [[general], [general], [general]], medium: [[general], [removed], [general]], weak: [[general], [general], [general]]}
+antar_rules_2: {strong: [[money], [home], [career]], medium: [[money, home], [money], [money]], weak: [[money], [general], [home]]}
+antar_rules_3: {strong: [[general], [general], [career, education]], medium: [[general], [general], [general]], weak: [[removed], [general], [career, health, travel]]}
+antar_rules_4: {strong: [[children, home], [general], [home]], medium: [[general], [marriage, home], [home]], weak: [[home], [home, health], [spiritual]]}
+antar_rules_5: {strong: [[career], [education], [education, children]], medium: [[education], [general], [general]], weak: [[education], [general], [children]]}
+antar_rules_6: {strong: [[general], [general], [career]], medium: [[general], [career], [health]], weak: [[career], [removed], [career]]}
+antar_rules_7: {strong: [[career], [marriage], [career]], medium: [[general], [general], [general]], weak: [[marriage], [general], [health]]}
+antar_rules_8: {strong: [[general], [general], [general]], medium: [[general], [career], [general]], weak: [[health], [general], [removed]]}
+antar_rules_9: {strong: [[education], [education, travel], [travel]], medium: [[education], [travel], [general]], weak: [[general], [spiritual], [general]]}
+antar_rules_10: {strong: [[career], [general], [career]], medium: [[career], [career], [career]], weak: [[career], [career], [general]]}
+antar_rules_11: {strong: [[general], [general], [money]], medium: [[general], [general], [money]], weak: [[general], [general], [career]]}
+antar_rules_12: {strong: [[general], [career, travel], [education, spiritual]], medium: [[money], [removed], [general]], weak: [[health], [money], [general]]}
+antar_in_1: {strong: [[general], [general], [general]], medium: [[general], [general], [health]], weak: [[general], [health], [general]]}
+antar_in_2: {strong: [[money], [general], [money]], medium: [[general], [money, children, home], [health]], weak: [[money], [money, home], [general]]}
+antar_in_3: {strong: [[removed], [general], [career, education]], medium: [[career], [education], [travel]], weak: [[general], [career], [removed]]}
+antar_in_4: {strong: [[home], [children, home], [career, home, spiritual]], medium: [[home], [career], [home]], weak: [[removed], [home, health], [home]]}
+antar_in_5: {strong: [[general], [general], [education]], medium: [[career], [general], [career]], weak: [[general], [education], [marriage, spiritual]]}
+antar_in_6: {strong: [[career], [general], [health]], medium: [[career], [general], [general]], weak: [[general], [general], [career]]}
+antar_in_7: {strong: [[general], [marriage], [general]], medium: [[general], [general], [general]], weak: [[general], [education], [home]]}
+antar_in_8: {strong: [[general], [general], [health]], medium: [[general], [general], [home]], weak: [[general], [general], [general]]}
+antar_in_9: {strong: [[travel], [general], [education]], medium: [[education, travel], [education], [education, spiritual]], weak: [[general], [travel], [general]]}
+antar_in_10: {strong: [[career], [career], [career]], medium: [[general], [career], [career]], weak: [[career], [career], [career]]}
+antar_in_11: {strong: [[general], [general], [general]], medium: [[marriage], [money], [career]], weak: [[general], [spiritual], [general]]}
+antar_in_12: {strong: [[career, spiritual], [travel], [general]], medium: [[money, travel], [removed], [career]], weak: [[general], [money], [general]]}
+sun_from_lagna_1: {strong: [[general], [general], [career, health]], medium: [[removed], [career], [general]], weak: [[spiritual], [general], [removed]]}
+sun_from_lagna_2: {strong: [[money, children, home], [money], [children, home]], medium: [[home], [home], [money]], weak: [[home], [money], [removed]]}
+sun_from_lagna_3: {strong: [[removed], [career], [general]], medium: [[general], [career, travel], [general]], weak: [[general], [career, education], [general]]}
+sun_from_lagna_4: {strong: [[career, home], [career, home], [home]], medium: [[career, children, home], [career, home], [home]], weak: [[removed], [career, home], [removed]]}
+sun_from_lagna_5: {strong: [[general], [career, education], [education, children]], medium: [[general], [general], [children]], weak: [[education], [career, education], [money, travel]]}
+sun_from_lagna_6: {strong: [[career], [education], [health]], medium: [[spiritual], [money], [removed]], weak: [[career, health], [career, health], [career, health]]}
+sun_from_lagna_7: {strong: [[marriage, career], [career], [marriage]], medium: [[general], [career], [general]], weak: [[marriage], [general], [general]]}
+sun_from_lagna_8: {strong: [[general], [general], [health]], medium: [[general], [general], [removed]], weak: [[money], [health], [removed]]}
+sun_from_lagna_9: {strong: [[career, education, spiritual], [career], [education, travel]], medium: [[general], [education], [general]], weak: [[career, education], [general], [general]]}
+sun_from_lagna_10: {strong: [[career], [career], [career]], medium: [[career], [career], [removed]], weak: [[career], [career], [career]]}
+sun_from_lagna_11: {strong: [[career], [general], [general]], medium: [[career], [general], [general]], weak: [[general], [marriage], [money]]}
+sun_from_lagna_12: {strong: [[career, travel, spiritual], [travel], [general]], medium: [[money], [general], [general]], weak: [[career, health], [removed], [money]]}
+sun_from_moon_1: {strong: [[general], [career], [general]], medium: [[career], [health], [general]], weak: [[health], [health, spiritual], [general]]}
+sun_from_moon_2: {strong: [[general], [general], [general]], medium: [[money], [money], [home, health]], weak: [[general], [general], [money]]}
+sun_from_moon_3: {strong: [[general], [career], [general]], medium: [[career], [general], [career, education]], weak: [[career], [general], [removed]]}
+sun_from_moon_4: {strong: [[children, home, health], [general], [home]], medium: [[career], [removed], [children, home]], weak: [[spiritual], [home], [removed]]}
+sun_from_moon_5: {strong: [[general], [education, children], [general]], medium: [[education], [career, education], [removed]], weak: [[general], [health, spiritual], [general]]}
+sun_from_moon_6: {strong: [[career], [career], [general]], medium: [[career], [general], [career]], weak: [[general], [general], [health]]}
+sun_from_moon_7: {strong: [[general], [general], [career]], medium: [[general], [removed], [general]], weak: [[marriage], [travel], [spiritual]]}
+sun_from_moon_8: {strong: [[spiritual], [general], [general]], medium: [[general], [general], [removed]], weak: [[general], [health], [health]]}
+sun_from_moon_9: {strong: [[education, spiritual], [education, spiritual], [career]], medium: [[health, spiritual], [general], [travel]], weak: [[general], [general], [spiritual]]}
+sun_from_moon_10: {strong: [[career], [general], [career]], medium: [[general], [spiritual], [career]], weak: [[general], [general], [career]]}
+sun_from_moon_11: {strong: [[travel], [career], [career]], medium: [[general], [general], [general]], weak: [[general], [general], [general]]}
+sun_from_moon_12: {strong: [[health], [general], [marriage]], medium: [[health], [career], [money]], weak: [[general], [removed], [spiritual]]}
+moon_from_lagna_1: {strong: [[general], [general], [general]], medium: [[spiritual], [health], [health]], weak: [[general], [health], [general]]}
+moon_from_lagna_2: {strong: [[marriage, children, home], [general], [money]], medium: [[home], [marriage], [health]], weak: [[money], [home], [health]]}
+moon_from_lagna_3: {strong: [[general], [removed], [general]], medium: [[career], [career], [general]], weak: [[general], [career], [general]]}
+moon_from_lagna_4: {strong: [[home], [general], [home]], medium: [[home, spiritual], [career, home], [children, home]], weak: [[general], [marriage, home], [removed]]}
+moon_from_lagna_5: {strong: [[general], [education, children], [general]], medium: [[education], [marriage], [career]], weak: [[education, health], [general], [general]]}
+moon_from_lagna_6: {strong: [[career], [money], [health]], medium: [[career], [removed], [general]], weak: [[general], [career], [career, health]]}
+moon_from_lagna_7: {strong: [[general], [removed], [career]], medium: [[general], [health], [general]], weak: [[spiritual], [marriage], [general]]}
+moon_from_lagna_8: {strong: [[general], [general], [general]], medium: [[career], [general], [removed]], weak: [[general], [general], [general]]}
+moon_from_lagna_9: {strong: [[removed], [general], [education, travel]], medium: [[education], [education], [general]], weak: [[spiritual], [travel], [career]]}
+moon_from_lagna_10: {strong: [[career], [general], [career]], medium: [[general], [career], [career]], weak: [[career], [general], [health]]}
+moon_from_lagna_11: {strong: [[general], [general], [general]], medium: [[general], [general], [health]], weak: [[spiritual], [general], [marriage]]}
+moon_from_lagna_12: {strong: [[health], [spiritual], [travel]], medium: [[health], [money], [removed]], weak: [[career, health], [general], [career]]}
+moon_from_moon_1: {strong: [[general], [general], [general]], medium: [[general], [general], [health]], weak: [[general], [removed], [health]]}
+moon_from_moon_2: {strong: [[home], [general], [money, health]], medium: [[general], [home], [general]], weak: [[general], [general], [general]]}
+moon_from_moon_3: {strong: [[career], [career], [general]], medium: [[general], [education], [removed]], weak: [[career], [general], [general]]}
+moon_from_moon_4: {strong: [[general], [home], [marriage]], medium: [[removed], [general], [health]], weak: [[removed], [spiritual], [general]]}
+moon_from_moon_5: {strong: [[general], [marriage], [general]], medium: [[general], [general], [children]], weak: [[health], [general], [general]]}
+moon_from_moon_6: {strong: [[general], [general], [general]], medium: [[career], [removed], [general]], weak: [[career], [health], [home]]}
+moon_from_moon_7: {strong: [[removed], [general], [marriage]], medium: [[general], [home], [general]], weak: [[general], [general], [general]]}
+moon_from_moon_8: {strong: [[general], [general], [general]], medium: [[general], [health], [health, spiritual]], weak: [[general], [general], [removed]]}
+moon_from_moon_9: {strong: [[general], [spiritual], [general]], medium: [[spiritual], [general], [general]], weak: [[health], [removed], [general]]}
+moon_from_moon_10: {strong: [[career], [career], [career]], medium: [[career], [general], [career]], weak: [[health], [career], [career]]}
+moon_from_moon_11: {strong: [[general], [general], [general]], medium: [[general], [general], [health]], weak: [[general], [general], [general]]}
+moon_from_moon_12: {strong: [[health], [general], [general]], medium: [[health], [removed], [removed]], weak: [[general], [removed], [general]]}
+mars_from_lagna_1: {strong: [[removed], [career], [general]], medium: [[removed], [general], [general]], weak: [[general], [health], [health]]}
+mars_from_lagna_2: {strong: [[money], [home], [money]], medium: [[money], [general], [health]], weak: [[home], [money], [general]]}
+mars_from_lagna_3: {strong: [[career], [general], [general]], medium: [[career], [career, education], [general]], weak: [[general], [general], [general]]}
+mars_from_lagna_4: {strong: [[career, home], [career, home], [children, home]], medium: [[removed], [home], [home]], weak: [[marriage, children, home], [general], [home]]}
+mars_from_lagna_5: {strong: [[education], [career], [children]], medium: [[health], [children, spiritual], [general]], weak: [[education], [career, money, education], [removed]]}
+mars_from_lagna_6: {strong: [[general], [career, education], [health]], medium: [[general], [career], [general]], weak: [[general], [removed], [general]]}
+mars_from_lagna_7: {strong: [[general], [career, marriage], [removed]], medium: [[career, marriage], [education], [general]], weak: [[general], [marriage], [general]]}
+mars_from_lagna_8: {strong: [[general], [general], [general]], medium: [[money, health], [travel], [removed]], weak: [[marriage], [general], [money]]}
+mars_from_lagna_9: {strong: [[health], [education, travel], [education]], medium: [[general], [travel], [general]], weak: [[spiritual], [education], [career, education]]}
+mars_from_lagna_10: {strong: [[career], [career], [career]], medium: [[career], [career], [career, spiritual]], weak: [[career], [general], [career, health]]}
+mars_from_lagna_11: {strong: [[general], [career, health], [general]], medium: [[career], [career, money, education], [general]], weak: [[general], [career], [money]]}
+mars_from_lagna_12: {strong: [[career, travel], [general], [career]], medium: [[money], [removed], [career]], weak: [[general], [general], [health, spiritual]]}
+mars_from_moon_1: {strong: [[general], [spiritual], [career]], medium: [[removed], [health], [general]], weak: [[general], [general], [removed]]}
+mars_from_moon_2: {strong: [[money], [general], [general]], medium: [[money], [home], [removed]], weak: [[money], [marriage, spiritual], [general]]}
+mars_from_moon_3: {strong: [[general], [general], [general]], medium: [[career], [general], [general]], weak: [[spiritual], [general], [removed]]}
+mars_from_moon_4: {strong: [[children, home], [career, home], [general]], medium: [[removed], [removed], [home]], weak: [[general], [health], [home]]}
+mars_from_moon_5: {strong: [[education], [general], [marriage]], medium: [[general], [general], [children]], weak: [[general], [removed], [general]]}
+mars_from_moon_6: {strong: [[general], [career], [health]], medium: [[career], [general], [spiritual]], weak: [[health], [career], [general]]}
+mars_from_moon_7: {strong: [[marriage, health], [general], [career]], medium: [[general], [general], [marriage]], weak: [[general], [removed], [health]]}
+mars_from_moon_8: {strong: [[general], [career, education], [health]], medium: [[general], [general], [general]], weak: [[general], [health], [health]]}
+mars_from_moon_9: {strong: [[spiritual], [travel], [spiritual]], medium: [[general], [career, health, travel], [education]], weak: [[general], [health], [general]]}
+mars_from_moon_10: {strong: [[career], [career], [general]], medium: [[career], [health], [career]], weak: [[career], [health], [general]]}
+mars_from_moon_11: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [marriage], [career]]}
+mars_from_moon_12: {strong: [[career, spiritual], [general], [general]], medium: [[removed], [money], [removed]], weak: [[health], [general], [general]]}
+mercury_from_lagna_1: {strong: [[general], [general], [education]], medium: [[general], [general], [career]], weak: [[general], [general], [education]]}
+mercury_from_lagna_2: {strong: [[money], [general], [education]], medium: [[money], [money, home], [education, health]], weak: [[money], [general], [general]]}
+mercury_from_lagna_3: {strong: [[general], [career, education], [general]], medium: [[general], [career, travel], [career]], weak: [[general], [general], [general]]}
+mercury_from_lagna_4: {strong: [[home], [children, home], [education, home]], medium: [[home], [home, spiritual], [education, home]], weak: [[career, home, health], [education, home], [removed]]}
+mercury_from_lagna_5: {strong: [[education], [career], [children]], medium: [[general], [general], [removed]], weak: [[general], [general], [children]]}
+mercury_from_lagna_6: {strong: [[general], [money, health], [general]], medium: [[health], [career], [removed]], weak: [[general], [general], [career]]}
+mercury_from_lagna_7: {strong: [[general], [career], [marriage]], medium: [[marriage], [general], [education, marriage]], weak: [[general], [education], [marriage]]}
+mercury_from_lagna_8: {strong: [[education], [general], [general]], medium: [[general], [education], [general]], weak: [[removed], [general], [general]]}
+mercury_from_lagna_9: {strong: [[general], [education, spiritual], [education, travel]], medium: [[general], [education], [general]], weak: [[health], [education], [general]]}
+mercury_from_lagna_10: {strong: [[general], [career], [career, education]], medium: [[career], [general], [career]], weak: [[career], [career], [removed]]}
+mercury_from_lagna_11: {strong: [[money], [general], [career]], medium: [[money], [general], [general]], weak: [[general], [general], [general]]}
+mercury_from_lagna_12: {strong: [[career, spiritual], [travel], [general]], medium: [[money], [removed], [general]], weak: [[general], [education], [removed]]}
+mercury_from_moon_1: {strong: [[general], [general], [general]], medium: [[general], [general], [education]], weak: [[health, spiritual], [general], [removed]]}
+mercury_from_moon_2: {strong: [[general], [general], [education, children, home]], medium: [[general], [general], [general]], weak: [[money], [marriage], [general]]}
+mercury_from_moon_3: {strong: [[general], [general], [general]], medium: [[career], [travel], [removed]], weak: [[general], [general], [spiritual]]}
+mercury_from_moon_4: {strong: [[home], [education], [home]], medium: [[home], [education], [removed]], weak: [[removed], [general], [general]]}
+mercury_from_moon_5: {strong: [[general], [education], [education, children, health]], medium: [[marriage], [general], [health]], weak: [[general], [general], [general]]}
+mercury_from_moon_6: {strong: [[career, spiritual], [general], [general]], medium: [[general], [career], [general]], weak: [[general], [removed], [general]]}
+mercury_from_moon_7: {strong: [[marriage], [general], [general]], medium: [[general], [spiritual], [marriage]], weak: [[general], [general], [spiritual]]}
+mercury_from_moon_8: {strong: [[general], [general], [education]], medium: [[general], [general], [general]], weak: [[removed], [general], [general]]}
+mercury_from_moon_9: {strong: [[general], [general], [education, travel]], medium: [[general], [general], [education, spiritual]], weak: [[general], [general], [health]]}
+mercury_from_moon_10: {strong: [[career], [general], [career]], medium: [[career], [general], [general]], weak: [[general], [education, health], [removed]]}
+mercury_from_moon_11: {strong: [[general], [general], [general]], medium: [[education], [general], [general]], weak: [[general], [general], [health, spiritual]]}
+mercury_from_moon_12: {strong: [[general], [education, spiritual], [health]], medium: [[removed], [general], [removed]], weak: [[general], [health], [health]]}
+jupiter_from_lagna_1: {strong: [[general], [career], [education]], medium: [[general], [career], [health]], weak: [[removed], [general], [general]]}
+jupiter_from_lagna_2: {strong: [[money], [home], [general]], medium: [[money], [career, money, education, home], [general]], weak: [[money], [marriage], [general]]}
+jupiter_from_lagna_3: {strong: [[career, education], [career], [travel]], medium: [[career], [career], [marriage]], weak: [[travel], [general], [career, education]]}
+jupiter_from_lagna_4: {strong: [[children, home], [home], [education, home]], medium: [[home], [spiritual], [home]], weak: [[home], [removed], [money, home]]}
+jupiter_from_lagna_5: {strong: [[career, education], [education, children], [general]], medium: [[education], [general], [education, children]], weak: [[education], [general], [education]]}
+jupiter_from_lagna_6: {strong: [[career, spiritual], [money], [general]], medium: [[career, education], [health], [general]], weak: [[general], [general], [general]]}
+jupiter_from_lagna_7: {strong: [[marriage], [career], [marriage]], medium: [[general], [career], [general]], weak: [[marriage], [marriage], [marriage]]}
+jupiter_from_lagna_8: {strong: [[education], [home], [general]], medium: [[general], [removed], [money]], weak: [[general], [money], [health]]}
+jupiter_from_lagna_9: {strong: [[education, travel], [education, spiritual], [education]], medium: [[education], [general], [general]], weak: [[general], [general], [spiritual]]}
+jupiter_from_lagna_10: {strong: [[career], [general], [career, travel]], medium: [[career], [career], [general]], weak: [[general], [career], [general]]}
+jupiter_from_lagna_11: {strong: [[general], [general], [money, education]], medium: [[money], [general], [general]], weak: [[career], [general], [money]]}
+jupiter_from_lagna_12: {strong: [[career, education, travel, spiritual], [career, money, education], [spiritual]], medium: [[general], [general], [travel]], weak: [[money, health], [health], [general]]}
+jupiter_from_moon_1: {strong: [[general], [general], [spiritual]], medium: [[general], [general], [education]], weak: [[general], [general], [general]]}
+jupiter_from_moon_2: {strong: [[children, home], [general], [general]], medium: [[spiritual], [home], [home]], weak: [[general], [money, health], [marriage]]}
+jupiter_from_moon_3: {strong: [[general], [spiritual], [education]], medium: [[general], [general], [general]], weak: [[general], [general], [removed]]}
+jupiter_from_moon_4: {strong: [[home], [children, home], [education, spiritual]], medium: [[home, travel], [spiritual], [general]], weak: [[marriage], [health], [children, home]]}
+jupiter_from_moon_5: {strong: [[education, marriage], [general], [children]], medium: [[general], [education], [children, home]], weak: [[general], [general], [education]]}
+jupiter_from_moon_6: {strong: [[health], [spiritual], [health]], medium: [[health, travel], [general], [removed]], weak: [[career], [general], [general]]}
+jupiter_from_moon_7: {strong: [[marriage], [marriage], [travel]], medium: [[marriage], [general], [general]], weak: [[general], [marriage], [spiritual]]}
+jupiter_from_moon_8: {strong: [[education], [general], [general]], medium: [[health], [removed], [general]], weak: [[career], [travel], [spiritual]]}
+jupiter_from_moon_9: {strong: [[general], [general], [education, travel, spiritual]], medium: [[general], [general], [spiritual]], weak: [[general], [general], [general]]}
+jupiter_from_moon_10: {strong: [[career], [career, health, spiritual], [career]], medium: [[career, education], [removed], [career]], weak: [[general], [general], [general]]}
+jupiter_from_moon_11: {strong: [[general], [general], [general]], medium: [[general], [general], [money]], weak: [[general], [career], [marriage]]}
+jupiter_from_moon_12: {strong: [[general], [health, spiritual], [general]], medium: [[money], [spiritual], [general]], weak: [[general], [health], [spiritual]]}
+venus_from_lagna_1: {strong: [[general], [general], [general]], medium: [[general], [health], [general]], weak: [[removed], [general], [general]]}
+venus_from_lagna_2: {strong: [[home, health], [career], [general]], medium: [[money], [home], [home]], weak: [[general], [money], [home]]}
+venus_from_lagna_3: {strong: [[general], [general], [travel]], medium: [[general], [career], [marriage]], weak: [[general], [general], [general]]}
+venus_from_lagna_4: {strong: [[home], [home], [home]], medium: [[home], [career, marriage], [money]], weak: [[general], [home], [removed]]}
+venus_from_lagna_5: {strong: [[marriage], [general], [removed]], medium: [[career, education], [money, marriage], [general]], weak: [[health], [money], [children]]}
+venus_from_lagna_6: {strong: [[career], [career], [spiritual]], medium: [[career], [health], [removed]], weak: [[marriage], [money], [general]]}
+venus_from_lagna_7: {strong: [[marriage], [career], [general]], medium: [[marriage], [career], [general]], weak: [[marriage], [general], [general]]}
+venus_from_lagna_8: {strong: [[general], [money], [general]], medium: [[money, marriage], [health], [career]], weak: [[general], [general], [general]]}
+venus_from_lagna_9: {strong: [[travel], [education, spiritual], [general]], medium: [[education], [travel], [general]], weak: [[education, home, spiritual], [general], [removed]]}
+venus_from_lagna_10: {strong: [[career], [career], [career]], medium: [[career], [career, marriage], [career]], weak: [[career], [general], [career]]}
+venus_from_lagna_11: {strong: [[general], [career, money, marriage], [general]], medium: [[general], [money], [marriage]], weak: [[money], [general], [general]]}
+venus_from_lagna_12: {strong: [[health], [general], [marriage, travel, spiritual]], medium: [[general], [removed], [spiritual]], weak: [[money], [removed], [general]]}
+venus_from_moon_1: {strong: [[marriage], [general], [marriage]], medium: [[health], [general], [general]], weak: [[general], [general], [general]]}
+venus_from_moon_2: {strong: [[home], [home], [general]], medium: [[money], [health], [children]], weak: [[general], [general], [children, home, spiritual]]}
+venus_from_moon_3: {strong: [[general], [general], [general]], medium: [[general], [removed], [general]], weak: [[general], [general], [home]]}
+venus_from_moon_4: {strong: [[marriage, home], [home], [general]], medium: [[spiritual], [children, home], [home]], weak: [[health], [general], [general]]}
+venus_from_moon_5: {strong: [[marriage], [children], [general]], medium: [[general], [general], [general]], weak: [[general], [marriage], [general]]}
+venus_from_moon_6: {strong: [[general], [health], [general]], medium: [[marriage], [general], [general]], weak: [[general], [health], [spiritual]]}
+venus_from_moon_7: {strong: [[marriage], [general], [spiritual]], medium: [[marriage], [home], [general]], weak: [[general], [general], [general]]}
+venus_from_moon_8: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[marriage, health], [general], [general]]}
+venus_from_moon_9: {strong: [[general], [general], [general]], medium: [[general], [travel], [education, marriage]], weak: [[removed], [general], [general]]}
+venus_from_moon_10: {strong: [[general], [career], [career]], medium: [[career, spiritual], [general], [career]], weak: [[general], [career], [general]]}
+venus_from_moon_11: {strong: [[general], [marriage], [general]], medium: [[general], [general], [general]], weak: [[general], [marriage], [general]]}
+venus_from_moon_12: {strong: [[health], [spiritual], [marriage]], medium: [[removed], [general], [spiritual]], weak: [[general], [removed], [general]]}
+saturn_from_lagna_1: {strong: [[health], [general], [career]], medium: [[career, spiritual], [removed], [career, spiritual]], weak: [[health], [general], [general]]}
+saturn_from_lagna_2: {strong: [[money], [general], [money, home]], medium: [[money], [marriage], [health]], weak: [[money], [home], [money]]}
+saturn_from_lagna_3: {strong: [[career, education], [career], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [career]]}
+saturn_from_lagna_4: {strong: [[home], [children, home], [home]], medium: [[home], [general], [career, marriage, children, home]], weak: [[removed], [home], [home]]}
+saturn_from_lagna_5: {strong: [[education], [general], [general]], medium: [[education], [children], [career]], weak: [[general], [education], [career, education]]}
+saturn_from_lagna_6: {strong: [[general], [spiritual], [career, money]], medium: [[career, health], [general], [removed]], weak: [[career], [career], [general]]}
+saturn_from_lagna_7: {strong: [[marriage], [career], [career, marriage]], medium: [[marriage], [marriage], [general]], weak: [[marriage], [general], [marriage]]}
+saturn_from_lagna_8: {strong: [[general], [home], [health]], medium: [[money], [general], [removed]], weak: [[general], [health], [money]]}
+saturn_from_lagna_9: {strong: [[education], [general], [education, spiritual]], medium: [[career, travel], [general], [education]], weak: [[general], [general], [spiritual]]}
+saturn_from_lagna_10: {strong: [[career], [career], [career]], medium: [[career], [career], [general]], weak: [[career], [general], [career, education]]}
+saturn_from_lagna_11: {strong: [[general], [career, travel], [money]], medium: [[general], [general], [career]], weak: [[money], [marriage], [general]]}
+saturn_from_lagna_12: {strong: [[career, travel], [removed], [general]], medium: [[money], [removed], [general]], weak: [[money, health], [general], [money]]}
+saturn_from_moon_1: {strong: [[spiritual], [general], [spiritual]], medium: [[general], [general], [general]], weak: [[marriage, health], [general], [general]]}
+saturn_from_moon_2: {strong: [[money, health], [general], [children, home]], medium: [[general], [home], [general]], weak: [[money, spiritual], [health, spiritual], [general]]}
+saturn_from_moon_3: {strong: [[general], [general], [money]], medium: [[general], [education], [health]], weak: [[general], [general], [general]]}
+saturn_from_moon_4: {strong: [[home, spiritual], [health], [children, home]], medium: [[general], [removed], [home]], weak: [[general], [home], [removed]]}
+saturn_from_moon_5: {strong: [[general], [general], [education, marriage, children]], medium: [[general], [general], [education, spiritual]], weak: [[general], [general], [general]]}
+saturn_from_moon_6: {strong: [[general], [career, spiritual], [career]], medium: [[spiritual], [health], [general]], weak: [[general], [career], [career]]}
+saturn_from_moon_7: {strong: [[marriage], [marriage, travel], [general]], medium: [[general], [health, travel], [general]], weak: [[marriage, health], [general], [general]]}
+saturn_from_moon_8: {strong: [[spiritual], [general], [general]], medium: [[general], [removed], [general]], weak: [[general], [general], [general]]}
+saturn_from_moon_9: {strong: [[general], [general], [general]], medium: [[spiritual], [general], [general]], weak: [[general], [general], [general]]}
+saturn_from_moon_10: {strong: [[career], [general], [career]], medium: [[career, health], [travel], [career, spiritual]], weak: [[general], [general], [health]]}
+saturn_from_moon_11: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [health], [general]]}
+saturn_from_moon_12: {strong: [[general], [removed], [general]], medium: [[spiritual], [money], [spiritual]], weak: [[removed], [children, home], [general]]}
+rahu_from_lagna_1: {strong: [[general], [general], [general]], medium: [[health], [general], [general]], weak: [[health], [general], [spiritual]]}
+rahu_from_lagna_2: {strong: [[money], [general], [money, children, home]], medium: [[money], [general], [health]], weak: [[money], [children, home], [general]]}
+rahu_from_lagna_3: {strong: [[travel], [general], [general]], medium: [[general], [general], [travel]], weak: [[career, education], [general], [general]]}
+rahu_from_lagna_4: {strong: [[home], [home], [education]], medium: [[home], [removed], [children, home]], weak: [[home], [home], [marriage]]}
+rahu_from_lagna_5: {strong: [[general], [education], [general]], medium: [[general], [children], [general]], weak: [[general], [education], [career, children]]}
+rahu_from_lagna_6: {strong: [[general], [career], [general]], medium: [[career], [general], [health]], weak: [[health], [education], [general]]}
+rahu_from_lagna_7: {strong: [[marriage], [general], [marriage]], medium: [[marriage], [general], [removed]], weak: [[general], [general], [marriage]]}
+rahu_from_lagna_8: {strong: [[general], [career, education], [general]], medium: [[general], [general], [money, spiritual]], weak: [[general], [general], [removed]]}
+rahu_from_lagna_9: {strong: [[career, education, travel], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [travel]]}
+rahu_from_lagna_10: {strong: [[career], [career], [general]], medium: [[career], [career], [career, children, home]], weak: [[general], [career, money], [career]]}
+rahu_from_lagna_11: {strong: [[general], [money], [general]], medium: [[general], [general], [general]], weak: [[general], [marriage], [general]]}
+rahu_from_lagna_12: {strong: [[travel], [general], [career, home]], medium: [[travel], [removed], [travel]], weak: [[money], [general], [removed]]}
+rahu_from_moon_1: {strong: [[general], [general], [spiritual]], medium: [[removed], [general], [removed]], weak: [[health], [spiritual], [health]]}
+rahu_from_moon_2: {strong: [[general], [money, education], [children, home]], medium: [[spiritual], [general], [home, health]], weak: [[money], [general], [general]]}
+rahu_from_moon_3: {strong: [[career], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [health], [career]]}
+rahu_from_moon_4: {strong: [[general], [home], [general]], medium: [[spiritual], [children, home], [removed]], weak: [[marriage], [general], [removed]]}
+rahu_from_moon_5: {strong: [[general], [education], [general]], medium: [[general], [removed], [removed]], weak: [[general], [money], [education]]}
+rahu_from_moon_6: {strong: [[general], [health], [career]], medium: [[general], [health], [removed]], weak: [[career], [general], [health, spiritual]]}
+rahu_from_moon_7: {strong: [[general], [marriage], [general]], medium: [[general], [marriage], [general]], weak: [[general], [general], [health]]}
+rahu_from_moon_8: {strong: [[spiritual], [general], [general]], medium: [[general], [removed], [general]], weak: [[general], [general], [removed]]}
+rahu_from_moon_9: {strong: [[general], [travel], [education]], medium: [[general], [home], [general]], weak: [[general], [general], [general]]}
+rahu_from_moon_10: {strong: [[career], [general], [general]], medium: [[career, spiritual], [general], [career]], weak: [[career, spiritual], [career, health], [spiritual]]}
+rahu_from_moon_11: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [career]]}
+rahu_from_moon_12: {strong: [[general], [general], [general]], medium: [[removed], [removed], [spiritual]], weak: [[health], [removed], [general]]}
+ketu_from_lagna_1: {strong: [[general], [career], [spiritual]], medium: [[general], [travel], [health]], weak: [[general], [career], [general]]}
+ketu_from_lagna_2: {strong: [[money, health], [home], [money]], medium: [[general], [home], [general]], weak: [[removed], [general], [money, children, home]]}
+ketu_from_lagna_3: {strong: [[spiritual], [career, education], [general]], medium: [[career], [general], [removed]], weak: [[general], [career], [career, spiritual]]}
+ketu_from_lagna_4: {strong: [[home, spiritual], [general], [removed]], medium: [[children, home], [home], [spiritual]], weak: [[home, health], [home], [removed]]}
+ketu_from_lagna_5: {strong: [[education], [career], [general]], medium: [[general], [children], [education, spiritual]], weak: [[education], [career, education], [general]]}
+ketu_from_lagna_6: {strong: [[general], [career], [health]], medium: [[general], [spiritual], [health]], weak: [[health, spiritual], [career], [career]]}
+ketu_from_lagna_7: {strong: [[marriage], [career, marriage], [education, marriage, spiritual]], medium: [[travel], [career], [marriage]], weak: [[marriage], [general], [spiritual]]}
+ketu_from_lagna_8: {strong: [[education], [general], [spiritual]], medium: [[general], [health], [money]], weak: [[general], [marriage], [money, spiritual]]}
+ketu_from_lagna_9: {strong: [[spiritual], [education], [general]], medium: [[education, spiritual], [travel], [general]], weak: [[general], [general], [general]]}
+ketu_from_lagna_10: {strong: [[career], [education], [career]], medium: [[career], [education], [general]], weak: [[career], [general], [career]]}
+ketu_from_lagna_11: {strong: [[career], [general], [general]], medium: [[general], [general], [general]], weak: [[marriage], [money, spiritual], [general]]}
+ketu_from_lagna_12: {strong: [[removed], [spiritual], [general]], medium: [[general], [money], [education]], weak: [[general], [removed], [marriage]]}
+ketu_from_moon_1: {strong: [[travel], [general], [general]], medium: [[general], [general], [health]], weak: [[general], [travel], [general]]}
+ketu_from_moon_2: {strong: [[general], [general], [money, health, spiritual]], medium: [[travel], [general], [general]], weak: [[children, home], [general], [money]]}
+ketu_from_moon_3: {strong: [[spiritual], [general], [general]], medium: [[spiritual], [removed], [general]], weak: [[career], [marriage], [career]]}
+ketu_from_moon_4: {strong: [[home], [general], [home]], medium: [[home], [health], [removed]], weak: [[general], [general], [general]]}
+ketu_from_moon_5: {strong: [[spiritual], [marriage], [general]], medium: [[health], [general], [general]], weak: [[general], [marriage], [general]]}
+ketu_from_moon_6: {strong: [[spiritual], [general], [general]], medium: [[spiritual], [general], [spiritual]], weak: [[general], [health], [general]]}
+ketu_from_moon_7: {strong: [[marriage], [general], [general]], medium: [[spiritual], [removed], [marriage]], weak: [[general], [marriage], [general]]}
+ketu_from_moon_8: {strong: [[removed], [general], [spiritual]], medium: [[career], [spiritual], [removed]], weak: [[general], [general], [health]]}
+ketu_from_moon_9: {strong: [[spiritual], [spiritual], [general]], medium: [[spiritual], [spiritual], [education]], weak: [[spiritual], [general], [general]]}
+ketu_from_moon_10: {strong: [[career, spiritual], [general], [general]], medium: [[career, travel], [career], [health]], weak: [[career, health], [general], [general]]}
+ketu_from_moon_11: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [general]]}
+ketu_from_moon_12: {strong: [[health], [general], [general]], medium: [[spiritual], [general], [general]], weak: [[removed], [general], [general]]}
+sav_house_1: {strong: [[health], [general], [general]], medium: [[health], [general], [health]], weak: [[general], [general], [general]]}
+sav_house_2: {strong: [[money], [children, home], [money]], medium: [[money], [home], [money]], weak: [[money], [home, spiritual], [money]]}
+sav_house_3: {strong: [[general], [career, education], [travel]], medium: [[removed], [career], [general]], weak: [[general], [career, education], [marriage]]}
+sav_house_4: {strong: [[home], [spiritual], [children, home]], medium: [[home, spiritual], [home], [removed]], weak: [[home], [general], [removed]]}
+sav_house_5: {strong: [[education], [children], [education]], medium: [[career, education], [education, marriage, children], [general]], weak: [[education], [general], [education]]}
+sav_house_6: {strong: [[general], [career, spiritual], [general]], medium: [[career], [career, health], [career]], weak: [[health], [general], [career]]}
+sav_house_7: {strong: [[career, marriage], [career], [marriage]], medium: [[general], [career, marriage], [career, marriage]], weak: [[marriage], [education, marriage], [general]]}
+sav_house_8: {strong: [[general], [general], [money, spiritual]], medium: [[general], [education, spiritual], [education]], weak: [[money], [removed], [general]]}
+sav_house_9: {strong: [[education, travel, spiritual], [general], [education]], medium: [[general], [education], [education]], weak: [[general], [general], [spiritual]]}
+sav_house_10: {strong: [[career], [career], [career]], medium: [[career], [career, education], [career]], weak: [[career], [career], [career]]}
+sav_house_11: {strong: [[general], [general], [general]], medium: [[general], [general], [general]], weak: [[general], [general], [general]]}
+sav_house_12: {strong: [[travel], [spiritual], [health]], medium: [[money], [removed], [health, spiritual]], weak: [[removed], [money], [general]]}
+work_job_government: {strong: [[career, spiritual], [education], [general]], medium: [[career], [career], [career]], weak: [[career], [general], [career]]}
+work_job_private: {strong: [[general], [general], [career]], medium: [[career], [career], [career, education]], weak: [[career], [career], [career]]}
+work_business: {strong: [[marriage, career], [career], [general]], medium: [[money], [money, marriage], [career]], weak: [[spiritual], [career], [general]]}
+work_farming: {strong: [[general], [general], [money]], medium: [[general], [career], [career, health]], weak: [[general], [general], [career, money]]}
+work_profession: {strong: [[education], [career], [general]], medium: [[career], [education], [career]], weak: [[career], [education], [career]]}
+work_student: {strong: [[education, health], [education], [education]], medium: [[education], [general], [removed]], weak: [[removed], [education], [removed]]}
+work_homemaker: {strong: [[money, home, health], [career, money, education, home, spiritual], [home]], medium: [[career, home], [education, health], [money, health]], weak: [[health], [career], [home]]}
+work_retired: {strong: [[general], [education], [education, home]], medium: [[general], [money, children, home], [removed]], weak: [[home], [general], [children, home]]}
+work_looking: {strong: [[career], [career, education], [career]], medium: [[general], [career], [career, education]], weak: [[career, health], [career, education], [general]]}
+work_other: {strong: [[career], [general], [career]], medium: [[general], [career], [career, education]], weak: [[career], [career, education], [general]]}
+hours_long: {strong: [[career], [health], [career]], medium: [[removed], [career], [children, home, health]], weak: [[career], [removed], [health]]}
+hours_normal: {strong: [[career, education], [health], [home]], medium: [[general], [career], [career]], weak: [[career], [education, health], [general]]}
+exercise_none: {strong: [[health], [health], [career, health]], medium: [[health], [general], [career, health]], weak: [[general], [health], [health]]}
+exercise_sometimes: {strong: [[general], [health], [health]], medium: [[general], [health], [general]], weak: [[general], [general], [home]]}
+exercise_daily: {strong: [[career, education], [career, money, education, health], [home]], medium: [[health], [general], [health]], weak: [[health], [health, spiritual], [general]]}
+meditation_none: {strong: [[spiritual], [health], [health, spiritual]], medium: [[career, health], [spiritual], [health, spiritual]], weak: [[health], [health, spiritual], [health]]}
+meditation_sometimes: {strong: [[spiritual], [general], [career, health, spiritual]], medium: [[general], [health], [health]], weak: [[general], [general], [health]]}
+meditation_daily: {strong: [[health, spiritual], [education, spiritual], [health]], medium: [[general], [spiritual], [general]], weak: [[health], [health], [spiritual]]}
+topic_career: {strong: [[career], [career], [career, education], [career, marriage]], medium: [[career, education], [career, education], [career], [career]], weak: [[career], [career, education], [career], [career]]}
+topic_money: {strong: [[money], [money], [career, money, education], [money]], medium: [[money], [career, money], [general], [money]], weak: [[money], [money, health], [general], [general]]}
+topic_trading: {strong: [[career], [general], [education], [money]], medium: [[spiritual], [money, home], [general], [money]], weak: [[money, education], [removed], [general], [general]]}
+topic_education: {strong: [[education], [education], [education], [general]], medium: [[education], [education], [education], [general]], weak: [[education], [career, spiritual], [education, marriage], [general]]}
+topic_marriage: {strong: [[marriage], [marriage], [career], [career, money, children, home]], medium: [[spiritual], [general], [marriage], [marriage]], weak: [[general], [education, health, spiritual], [general], [general]]}
+topic_children: {strong: [[marriage, children], [children], [career, children], [education]], medium: [[children, home, health], [general], [children], [children]], weak: [[children], [spiritual], [education], [health]]}
+topic_home: {strong: [[home], [money, home], [home], [home]], medium: [[money, home], [general], [general], [general]], weak: [[home], [money], [marriage, home], [money, home]]}
+topic_health: {strong: [[health], [general], [health], [health]], medium: [[health], [health], [career, health], [career]], weak: [[health], [general], [career, children, home, health], [health]]}
+topic_travel: {strong: [[travel], [career, education, travel], [general], [education]], medium: [[money], [general], [travel], [home]], weak: [[health, travel], [money], [money], [education, travel]]}
+topic_spiritual: {strong: [[education], [education], [education, spiritual], [spiritual]], medium: [[removed], [general], [career, education], [general]], weak: [[spiritual], [general], [removed], [health, spiritual]]}
+topic_timing: {strong: [[general], [general], [general], [career]], medium: [[general], [general], [general], [money, children, home, health]], weak: [[education, spiritual], [general], [general], [career]]}

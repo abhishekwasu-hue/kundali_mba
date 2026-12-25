@@ -1,10 +1,7 @@
 links:
-- 'Alongside this, '
-- 'In the same direction, '
-- 'Added to this, '
 - 'Also, '
-- 'Along the way, '
-- 'On the same note, '
+- 'Alongside this, '
+- 'Added to this, '
 - 'What is more, '
 - 'Likewise, '
 reason:
@@ -20,34 +17,29 @@ reason:
   transit_lagna: '{planet} passing through the {house}'
   transit_moon: '{planet} passing the {house} from the Moon'
   sav: '{house}: Sarvashtakavarga strength'
+  habits: your habits
   work: your work and routine
   moon_sign: 'Moon: {sign} sign'
   steps: practical step
 combine:
   dasha_good_placed_hard:
-  - Your present period holds real strength, though it works from a quieter corner, so give it steady effort and patience ({reason}).
-  - There is solid power in this period that shows slowly, so plan in small steps and review them often ({reason}).
+  - Your present period holds real strength, though it works from a quieter corner, so give it steady effort and patience.
+  - There is solid power in this period that shows slowly, so plan in small steps and review them often.
   dasha_weak_placed_well:
-  - Your present period stands in a helpful place and asks you to supply the force, so keep a fixed daily effort ({reason}).
-  - The setting of this period is friendly even if its energy is modest, so lean on routine and good guidance ({reason}).
+  - Your present period stands in a helpful place and asks you to supply the force, so keep a fixed daily effort.
+  - The setting of this period is friendly even if its energy is modest, so lean on routine and good guidance.
   house_strong_lord_weak:
-  - This area has good support, while its guide needs help, so accept advice and check details before you act ({reason}).
-  - The ground here is firm but the lead is gentle, so take the initiative yourself and set clear dates ({reason}).
+  - This area has good support, while its guide needs help, so accept advice and check details before you act.
+  - The ground here is firm but the lead is gentle, so take the initiative yourself and set clear dates.
   house_weak_lord_strong:
-  - This area has a capable guide but thinner support, so your skill carries it when you prepare well ({reason}).
-  - Your ability is greater than the support around it here, so build the support yourself, one habit at a time ({reason}).
+  - This area has a capable guide but thinner support, so your skill carries it when you prepare well.
+  - Your ability is greater than the support around it here, so build the support yourself, one habit at a time.
   both_strong:
-  - The signs agree that this is a strength of yours, so use it for a goal that matters to you ({reason}).
-  - Support and ability point the same way here, so take on a little more and finish it well ({reason}).
+  - The signs agree that this is a strength of yours, so use it for a goal that matters to you.
+  - Support and ability point the same way here, so take on a little more and finish it well.
   both_weak:
-  - This area grows through practice, so choose one small action and repeat it every week ({reason}).
-  - Results here follow patient work, so keep a simple record and improve one thing at a time ({reason}).
-question:
-  intro: Here is what your own chart and the coming periods say about {topic}.
-  choose: We could not tell for certain what your question is about; the answer here takes it as {first}, though it may be about {second}.
-  windows_good: Periods that favour this are {periods}.
-  windows_slow: Periods for preparing patiently are {periods}.
-  now: You are now in {dasha}, which runs until {until}.
+  - This area grows through practice, so choose one small action and repeat it every week.
+  - Results here follow patient work, so keep a simple record and improve one thing at a time.
 topics:
   career: work and career
   money: money and savings
@@ -61,16 +53,6 @@ topics:
   spiritual: spiritual practice
   timing: timing
 month_line: '{span}: {tone}; focus on {focus} and keep the habit of {habit}.'
-answer:
-  when_found: For {topic}, the periods that stand out in the next five years are {periods}. They can support your effort, though no result is promised.
-  when_none: For {topic}, no period stands out clearly in the next five years of your chart. Prepare steadily and act when your own groundwork is ready.
-  year_found: 'For {topic}, there is a favourable stretch within the next {months} months; its dates are listed below. Your effort then can count for more, though no result is promised.'
-  year_none: For {topic}, no stretch stands out as especially favourable in the next {months} months. Use the time to prepare, learn and build.
-  in_year_found: 'For {topic}, there is a favourable stretch in {year}; its dates are listed below. Your effort then can count for more, though no result is promised.'
-  in_year_none: For {topic}, no stretch stands out as especially favourable in {year}. Use the time to prepare, learn and build.
-  months_found: 'For {topic}, there are favourable months within the next twelve; the stretch is given below. Treat it as a good time to act, not as a promise of a result.'
-  months_all: 'For {topic}, no single month stands out: all of the next twelve are marked alike as favourable, so choose by how ready you are.'
-  months_none: For {topic}, no month in the next twelve stands out clearly. Choose your time by how ready you are, and keep preparing.
 month_again: '{span}: {tone}. {step}'
 month_steps:
 - Keep the same direction, and write down what has moved forward so far.
@@ -84,3 +66,9 @@ month_steps:
 - Spend a little time learning from something that did not go as planned.
 - Celebrate a small win, then choose the next clear action.
 - Tidy your notes and priorities so the coming weeks start clean.
+- Give one stalled task a date this month and keep it.
+- Have one detailed talk with an experienced person in your field.
+- Put on one page where your money and time actually go.
+- Pick one thing that worked last month and repeat it.
+- Gather the papers and facts you need before you fix the next step.
+- Keep two hours a week to try a new skill.
