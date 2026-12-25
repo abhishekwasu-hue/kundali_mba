@@ -10,7 +10,7 @@ To comment: add a line starting with `>` under the sentence, saying what to chan
 
 Meera, your confidence grows stronger step by step through practice and steadiness. Write what you stand for in simple words, and use it when you feel unsure of yourself. Added to this, emotional courage lets you stay beside others through their hardest conversations. Contrary replies lessen when you first find one point of agreement.
 
-While your Mercury Antardasha runs, treat this short phase as time to recharge and regain a sense of yourself. Favourable periods for taking a personal initiative: March 2026 - November 2028, running now.
+While your Mercury Antardasha runs, treat this short phase as time to recharge and regain a sense of yourself. The chart favours taking a personal initiative in these periods: March 2026 - November 2028, running now.
 
 This week, pick one of your strengths and use it every day.
 
@@ -22,7 +22,7 @@ Based on: lord of the house of self in the house of fortune; Moon: Scorpio sign;
 
 Taking responsibility at work can bring you recognition and growth. Keep family informed about career changes that affect the budget. What is more, seeking sound advice early helps you turn a tangle into a manageable piece of work. Recognition can follow naturally when you pair sound action with principles you truly believe in.
 
-Help someone facing what you once faced, and your own progress will feel complete. Favourable periods for career direction: October 2026 - March 2032 [continues], running now.
+Help someone facing what you once faced, and your own progress will feel complete. The chart favours career direction in these periods: January 2015 - May 2032 [continues], running now.
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -34,7 +34,7 @@ Based on: lord of the house of work in the house of wealth; Vipareeta Raja yoga:
 
 With discipline, your savings and financial steadiness can grow. Disciplined service can bring reliable earnings, and your knack for solving problems increases their value. While your Saturn Mahadasha runs, review shared finances periodically with those concerned so that nothing stays unclear. Fortunate contacts can bring gains through learning, travel or publishing.
 
-Savings improve with attention, so check your spending on the same day each week. Favourable periods for money and savings: October 2026 - November 2028, running now; January 2030 - March 2032 [continues].
+Savings improve with attention, so check your spending on the same day each week. The chart favours money and savings in these periods: March 2023 - November 2028, running now; January 2030 - May 2032 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -46,7 +46,7 @@ Based on: lord of the house of wealth in the house of service and routine; Satur
 
 You understand and pick up new things well. Roles in advising, education or creative direction may fit you excellently. Likewise, interest in ancestry, old places or inner study may nourish you deeply. Review lessons soon after learning them, and your memory will serve you better.
 
-A private notebook helps you hear your own view before stronger opinions take over. The favourable periods given above serve this matter too.
+A private notebook helps you hear your own view before stronger opinions take over. The chart favours study in these periods: July 2018 - May 2032 [continues], running now.
 
 Choose one subject and study it for 30 minutes, three times a week.
 
@@ -58,7 +58,7 @@ Based on: lord of the house of intellect in the house of work; Ketu: house of ho
 
 Warmth at home and close relationships give you support. Matters of family comfort and living space may respond nicely to thoughtful planning. Also, use what difficulty has taught you, because your lived experience can now guide other people.
 
-Favourable periods for home and family: March 2026 - May 2032 [continues], running now.
+The chart favours home and family in these periods: March 2026 - May 2032 [continues], running now.
 
 Keep one evening a week fully for your family.
 
@@ -70,7 +70,7 @@ Based on: house of home and comfort: Sarvashtakavarga strength; Moon: Neecha-bha
 
 You have a good ability to build trust with a partner. Warm courtesy in everyday dealings can strengthen the relationships that matter to you. Alongside this, partnerships are well supported, so collaborate where each person brings a clear strength. You have fine potential here, and a regular practice helps it show up on ordinary days too.
 
-Loving wisely means seeing people as they are and caring still. Favourable periods for marriage and partnership: January 2030 - March 2032 [continues].
+Loving wisely means seeing people as they are and caring still. The chart favours marriage and partnership in these periods: January 2030 - May 2032 [continues].
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -82,7 +82,7 @@ Based on: Malavya yoga: Venus; house of partnership: Sarvashtakavarga strength; 
 
 A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of fortune applies here too. A few minutes of walking after a meal is an easy way to begin moving. Added to this, writing down your thoughts for a few minutes is a friendly doorway to meditation.
 
-Confidence holds well when you protect your sleep, meals and daily exercise. Favourable periods for starting a new healthy habit: October 2026 - November 2028, running now.
+Confidence holds well when you protect your sleep, meals and daily exercise. The favourable periods given above serve this matter too.
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
@@ -92,13 +92,13 @@ Based on: lord of the house of self in the house of fortune, as seen earlier; yo
 
 <!-- section: question_1 -->
 
-Yes, your chart supports a business of your own, provided you keep this in place: extra preparation and patience. Employment and business are both open, so try a side venture first. Jupiter is weaker in the D10 chart, so keep building the skill. Jupiter, lord of the house of partnership, is strong, which gives your efforts a firm base.
+Yes, your chart supports a business of your own, provided you keep this in place: a written plan and six months of expenses in reserve. Employment and business are both open, so try a side venture first. Jupiter is weaker in the D10 chart, so keep building the skill. Jupiter, lord of the house of partnership, is strong, which gives your efforts a firm base.
 
-In the birth chart Mercury is under strain, so prepare more and do not rush. Favourable periods for business: October 2026 - March 2032 [continues], running now.
+In the birth chart Mercury is under strain, so prepare more and do not rush. The chart favours business in these periods: January 2015 - May 2032 [continues], running now.
 
 Write the plan, test it on a few paying customers and take professional advice.
 
-Based on: D10 chart: Jupiter; Jupiter, lord of the house of partnership; position of Mercury; timing from Saturn Mahadasha – Mercury Antardasha, Saturn Mahadasha – Ketu Antardasha, Saturn Mahadasha – Venus Antardasha with Jupiter and Saturn transits.
+Based on: D10 chart: Jupiter; Jupiter, lord of the house of partnership; position of Mercury; timing from Jupiter Mahadasha – Venus Antardasha, Jupiter Mahadasha – Sun Antardasha, Jupiter Mahadasha – Moon Antardasha, Jupiter Mahadasha – Mars Antardasha, Jupiter Mahadasha – Rahu Antardasha, Saturn Mahadasha – Saturn Antardasha, Saturn Mahadasha – Mercury Antardasha, Saturn Mahadasha – Ketu Antardasha, Saturn Mahadasha – Venus Antardasha with Jupiter and Saturn transits.
 
 ## Your next 12 months
 

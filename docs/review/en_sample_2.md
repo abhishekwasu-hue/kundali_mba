@@ -10,7 +10,7 @@ To comment: add a line starting with `>` under the sentence, saying what to chan
 
 Vinay, your nature carries good confidence and the courage to take the first step. Listening fully to the other person helps you show your character at its best. Alongside this, warmth reaches others better when you put it into words as well as actions. You can protect and encourage people who are unsure by going first yourself.
 
-Flexibility about method protects the goal you are so firmly committed to. Favourable periods for taking a personal initiative: January 2028 - November 2028; October 2029 - August 2030.
+Flexibility about method protects the goal you are so firmly committed to. The chart favours taking a personal initiative in these periods: January 2028 - November 2028; October 2029 - August 2030.
 
 This week, pick one of your strengths and use it every day.
 
@@ -22,7 +22,7 @@ Based on: lord of the house of self in the house of partnership; Moon: Capricorn
 
 Taking responsibility at work can bring you recognition and growth. Your effort and your good fortune can work together, opening doors to positions of trust. Added to this, lead a project that serves others, since responsibility tends to bring out your finest abilities. Recognition can follow naturally when you pair sound action with principles you truly believe in.
 
-You advance well when each practical step is checked against your longer sense of purpose. Favourable periods for career direction: July 2028 - November 2028; October 2029 - August 2030.
+You advance well when each practical step is checked against your longer sense of purpose. The chart favours career direction in these periods: July 2028 - November 2028; October 2029 - August 2030.
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -34,7 +34,7 @@ Based on: Raja yoga: Venus-Jupiter; Raja yoga: Saturn-Jupiter; Raja yoga: Mars; 
 
 With discipline, your savings and financial steadiness can grow. Channel extra income into a clear goal before new wishes claim it. What is more, resources can build steadily when you save a fixed share before spending the rest. Earning potential responds well when you track money weekly and adjust without delay.
 
-Set a clear savings aim, which gives your income a direction instead of letting it drift. Favourable periods for money and savings: October 2026 - October 2027, running now; July 2028 - November 2028; October 2029 - August 2030.
+Set a clear savings aim, which gives your income a direction instead of letting it drift. The chart favours money and savings in these periods: December 2014 - October 2027, running now; July 2028 - November 2028; October 2029 - August 2030.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -58,7 +58,7 @@ Based on: Budha-Aditya yoga: Sun-Mercury; Jupiter: house of intellect; Venus Mah
 
 Warmth at home and close relationships give you support. Gains may come through property, vehicles or contacts when you act with foresight. Also, your home can be a genuine source of strength, so invest care in making it welcoming. Family life can grow warmer and fuller, especially when you host and include.
 
-You feel at home with the matters of this area and can manage them in your own way. Favourable periods for home and family: July 2028 - November 2028.
+You feel at home with the matters of this area and can manage them in your own way. The chart favours home and family in these periods: July 2028 - November 2028.
 
 Keep one evening a week fully for your family.
 
@@ -70,7 +70,7 @@ Based on: lord of the house of home and comfort in the house of gains; house of 
 
 You have a good ability to build trust with a partner. A partner can help you reach cherished aims through loyal support. Alongside this, trust in partnership grows through small reliable actions more than grand declarations. Cooperation works especially well for you here, so invite partners into your plans.
 
-Patient love from you makes others feel secure and treasured. Favourable periods for marriage and partnership: January 2028 - November 2028.
+Patient love from you makes others feel secure and treasured. The chart favours marriage and partnership in these periods: January 2028 - November 2028.
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -94,7 +94,7 @@ Based on: lord of the house of self in the house of partnership, as seen earlier
 
 Your chart supports further study. Mars is well placed in the D24 chart, which gives this matter a firm support. Mars, lord of the house of intellect, is strong, which gives your efforts a firm base. Your chart also holds Budha-Aditya yoga, one more support for this.
 
-Favourable periods for study: July 2028 - November 2028; October 2029 - August 2030.
+The chart favours study in these periods: July 2028 - November 2028; October 2029 - August 2030.
 
 Pick one subject and keep three fixed study slots a week.
 

@@ -94,7 +94,7 @@ Based on: Saturn transit; lord of the house of self in the house of courage, as 
 
 With a plan, your income and savings can grow. Mercury is weaker in the navamsa chart, so keep building the skill. Your house of gains has good Ashtakavarga points, so this area is well supported. A benefic influences your house of wealth, which keeps the ground favourable.
 
-No period stands out for money and savings in the next five years; review again around December 2026. Periods that ask for patience with money and savings: January 2027 - June 2027; January 2030 - May 2030.
+No period stands out for money and savings in the next five years; review again around December 2026. Be patient with money and savings in these periods: January 2027 - June 2027; January 2030 - May 2030.
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 
