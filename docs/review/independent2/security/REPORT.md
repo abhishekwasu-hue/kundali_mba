@@ -44,6 +44,20 @@ call provider, rules narrator, no API keys). Dummy people only. Nothing was fixe
 | SECURITY2-8 | minor | `content/legal/*.yaml` (privacy), `privacyBody`, `docs/PRIVACY.md` | Read | None of the three mentions Vastu data (addresses, coordinates, floor plans, images); the legal privacy page names no AI or other processor. `docs/PRIVACY.md` "Deleting" says deletion is immediate, while accounts have a 7-day wait. Code/docs | - |
 | SECURITY2-9 | minor | `backend/app/staff/admin.py:355, 674` (also `:370, :382, :396`) | Read | Contract (`docs/modules/README.md`): lists `?cursor=&limit=` max 100. Money lists and audit allow 500. Code | - |
 
+## Status
+
+| ID | Status |
+|---|---|
+| SECURITY2-1 | fixed in 0c4de73: only the plan-image route allows 6 MB (tested in a real nginx 1.24) |
+| SECURITY2-2 | fixed in 0c4de73: no name sent; names, birth data, town, phone, email, links cut from free text. Best effort: another person's name without an introduction, or a short own name typed in the other script, can pass |
+| SECURITY2-3 | fixed in 0c4de73: notice, legal page and `docs/PRIVACY.md` say what is sent. No separate consent added (OPEN_QUESTIONS B161) |
+| SECURITY2-4 | fixed in 0c4de73: payer details not stored; event bodies blanked, stored replies and expired codes purged (B159, B160). Bodies stored earlier keep their details until the period passes |
+| SECURITY2-5 | fixed in 0c4de73: nginx error logs keep `crit` and above only |
+| SECURITY2-6 | not reproduced: the route already saves only with storage consent (it answers 200 with `id: null`); regression test added in 0c4de73 |
+| SECURITY2-7 | fixed in 0c4de73: site file mode 600, owned by the user Caddy runs as (script read and syntax-checked, not run) |
+| SECURITY2-8 | fixed in 0c4de73: Vastu data, AI and other processors, deletion wait (texts still drafts for a lawyer) |
+| SECURITY2-9 | fixed in 0c4de73: at most 100 rows, `cursor` and `next_cursor`; the admin page has "Show more" |
+
 Noted, not counted: `get_pstn`/`start_masked_call` (`backend/app/consult/providers.py:183-193`) are used only by a test.
 
 ## Not tested
