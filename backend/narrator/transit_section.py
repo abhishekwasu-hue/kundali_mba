@@ -33,6 +33,11 @@ def _join(items: list[str], lang: str) -> str:
     return items[0] if len(items) == 1 else f"{', '.join(items[:-1])} {word} {items[-1]}"
 
 
+def _series(items: list[str], lang: str) -> str:
+    """Semicolons between the matters of several houses, with "also" only before the last."""
+    return items[0] if len(items) == 1 else f"{'; '.join(items[:-1])}{_ALSO[lang]}{items[-1]}"
+
+
 def point_name(point: str, lang: str) -> str:
     natal = phrases()["natal"]
     if point == "lagna":
@@ -89,8 +94,8 @@ class _Writer:
         ruled = [n for n in range(1, 13) if lord_of(chart, n) == planet]
         placed = natal_house(planet)
         # a house the planet both sits in and rules is named once, as its place
-        themes = _ALSO[lang].join(self.theme(n) for n in ruled if n != placed)
-        rules = self.say("focus", "rules").format(themes=themes) if themes else ""
+        others = [self.theme(n) for n in ruled if n != placed]
+        rules = self.say("focus", "rules").format(themes=_series(others, lang)) if others else ""
         reason = self.say("focus", "placed").format(house=i18n.house(placed, lang))
         if ruled:
             houses = _join([i18n.house(n, lang) for n in ruled], lang)
@@ -113,13 +118,13 @@ class _Writer:
         hits = [h for h in now.hits if h.point in self.transit.natal_points] or now.hits
         if hits:
             touched = self.say("focus", "hits").format(
-                points=_ALSO[lang].join(self.say("points", h.point) for h in hits[:3]),
+                points=_series([self.say("points", h.point) for h in hits[:3]], lang),
                 targets=", ".join(point_name(h.point, lang) for h in hits[:3]),
             )
         else:
             touched = self.say("focus", "no_hits").format(theme=self.theme(self.house(now.sign)))
         seen = [self.house(s) for s in aspected_signs(planet, now.sign)]
-        touched += " " + self.say("focus", "aspects").format(themes=_ALSO[lang].join(self.theme(n) for n in seen))
+        touched += " " + self.say("focus", "aspects").format(themes=_series([self.theme(n) for n in seen], lang))
 
         out = [
             self.paragraph(natal, planet, self.say("focus_heading").format(planet=name)),

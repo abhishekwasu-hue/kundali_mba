@@ -86,6 +86,15 @@ def render_html(document: dict, lang: str, theme: str = "light") -> str:
     return _plain_dashes(html, lang)
 
 
+def render_matching_html(data: dict, people: list[tuple[str, dict]], lang: str) -> str:
+    html = _environment().get_template("matching.html").render(
+        lang=lang, font_css=Markup(_font_css()), document=data["text"], people=people,  # noqa: S704
+        t=lambda key: i18n.t(key, lang), n=lambda value: i18n.num(value, lang),
+        d=lambda value: i18n.fmt_date(date.fromisoformat(value), lang),
+    )  # fmt: skip
+    return _plain_dashes(html, lang)
+
+
 _slots: threading.BoundedSemaphore | None = None
 _slots_lock = threading.Lock()
 

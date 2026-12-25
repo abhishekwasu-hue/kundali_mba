@@ -46,11 +46,13 @@ class BookScreen extends ConsumerStatefulWidget {
 class _BookScreenState extends ConsumerState<BookScreen> with Busy {
   String? _start;
   String _pay = 'hold';
+  int _version = 0;
   String _key = _newKey();
 
   static String _newKey() => 'appt-${DateTime.now().microsecondsSinceEpoch}-${Random().nextInt(1 << 30)}';
 
-  Future<void> _confirm() => run(() async {
+  /// [rate] is the price per minute on the screen: the server refuses the booking when it is no longer that.
+  Future<void> _confirm(Object? rate) => run(() async {
     final api = ref.read(apiProvider);
     if (!await confirmAdult(context, api)) return;
     try {
@@ -63,11 +65,14 @@ class _BookScreenState extends ConsumerState<BookScreen> with Busy {
           'start': _start,
           'pay': _pay,
           'platform': ref.read(platformProvider),
+          'rate_paise': rate,
         }, _key);
       }
     } on ApiException catch (e) {
       // a refused request may be changed and sent again; only a lost reply keeps the key
       if (e.code != 'offline') _key = _newKey();
+      // the new price is fetched and shown before anything is asked again
+      if (e.code == 'priceChanged' && mounted) setState(() => _version++);
       rethrow;
     }
     if (mounted) context.pushReplacement('/consult/appointments');
@@ -87,7 +92,7 @@ class _BookScreenState extends ConsumerState<BookScreen> with Busy {
           else
             AccountGate(
               builder: (context) => Loader<Map<String, dynamic>>(
-                id: widget.astrologerId,
+                id: '${widget.astrologerId}/$_version',
                 load: () => ref
                     .read(apiProvider)
                     .read(
@@ -158,7 +163,10 @@ class _BookScreenState extends ConsumerState<BookScreen> with Busy {
           Text(l.termsCancel(digits(terms['free_cancel_hours'] as int, lang), percent(terms['late_cancel_fee_bps']))),
           Text(l.termsNoShow(digits(terms['no_show_minutes'] as int, lang), percent(terms['user_no_show_fee_bps']))),
           const SizedBox(height: 12),
-          FilledButton(onPressed: _start == null || busy ? null : _confirm, child: Text(l.confirmBooking)),
+          FilledButton(
+            onPressed: _start == null || busy ? null : () => _confirm(data['rate_paise']),
+            child: Text(l.confirmBooking),
+          ),
           TextButton(onPressed: () => context.push('/wallet'), child: Text(l.topUp)),
         ],
       ),

@@ -8,7 +8,7 @@ from pathlib import Path
 from fastapi import APIRouter, Header, HTTPException, Request, Response
 from sqlalchemy import delete, func, select, update
 
-from backend.app import idtoken, notices, otp, privacy
+from backend.app import idtoken, notices, otp, privacy, service
 from backend.app.config import get_settings
 from backend.app.db import (
     AlertState,
@@ -41,6 +41,9 @@ from backend.app.security import (
 from backend.app.signin import sign_in
 from backend.app.sms import get_sms_sender
 from backend.app.vastu import privacy as vastu_privacy
+from engine import compute_chart
+from engine.ephemeris import EphemerisRangeError
+from engine.timezones import TimeZoneError
 
 router = APIRouter(prefix="/api/v1", tags=["A"])
 NONCE_SECONDS = 600
@@ -191,6 +194,13 @@ def _profile(row: Profile) -> dict:
 def _apply(row: Profile, body: ProfileIn) -> None:
     if body.relation != "self" and not (body.permission_confirmed or row.permission_confirmed_at):
         raise HTTPException(422, "needPermission")
+    service.check_person(body)
+    try:  # a time or date the engine cannot read is refused now, not when the profile is first used
+        compute_chart(service.birth_input(body.birth))
+    except EphemerisRangeError as error:
+        raise HTTPException(422, error.code) from error
+    except TimeZoneError as error:
+        raise HTTPException(422, "badTime") from error
     row.relation, row.daily_horoscope = body.relation, body.daily_horoscope
     if body.permission_confirmed:
         row.permission_confirmed_at = row.permission_confirmed_at or now()

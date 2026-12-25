@@ -60,7 +60,7 @@ def matching(ashtakoota, manglik, lang: str) -> dict:
     head = t["head"]
     strong, care = [], []
     for k in ashtakoota.kootas:
-        good = k.points >= k.maximum / 2
+        good = k.points > k.maximum / 2  # half the points is something to talk through, not a strength
         words = t["koota"][k.id]
         line = t["koota_line"].format(
             name=words["name"],

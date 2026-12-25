@@ -3000,6 +3000,12 @@ abstract class AppLocalizations {
   /// **'Answers to up to five of your questions from your chart.'**
   String get reportQuestionsAbout;
 
+  /// No description provided for @reportVastu.
+  ///
+  /// In en, this message translates to:
+  /// **'Vastu report'**
+  String get reportVastu;
+
   /// No description provided for @planMonthly.
   ///
   /// In en, this message translates to:
@@ -8717,6 +8723,54 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'unclear door direction'**
   String get vastuFact_entrance_unclear;
+
+  /// No description provided for @myAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'My account'**
+  String get myAccount;
+
+  /// No description provided for @book_bphs.
+  ///
+  /// In en, this message translates to:
+  /// **'BPHS'**
+  String get book_bphs;
+
+  /// No description provided for @book_saravali.
+  ///
+  /// In en, this message translates to:
+  /// **'Saravali'**
+  String get book_saravali;
+
+  /// No description provided for @book_phaladeepika.
+  ///
+  /// In en, this message translates to:
+  /// **'Phaladeepika'**
+  String get book_phaladeepika;
+
+  /// No description provided for @book_chapter.
+  ///
+  /// In en, this message translates to:
+  /// **'ch.'**
+  String get book_chapter;
+
+  /// No description provided for @book_verse.
+  ///
+  /// In en, this message translates to:
+  /// **'v.'**
+  String get book_verse;
+
+  /// No description provided for @book_and.
+  ///
+  /// In en, this message translates to:
+  /// **'and'**
+  String get book_and;
+
+  /// No description provided for @web_notFound.
+  ///
+  /// In en, this message translates to:
+  /// **'This page was not found.'**
+  String get web_notFound;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

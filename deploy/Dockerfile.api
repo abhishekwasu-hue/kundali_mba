@@ -1,9 +1,11 @@
 # API, job worker and PDF renderer. No development or test package is installed (no AGPL code).
 FROM python:3.12-slim-bookworm
-ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PLAYWRIGHT_BROWSERS_PATH=/opt/browsers
+# APP_ENV: the image starts in production mode (secrets required, no API docs) unless the environment says otherwise
+ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 PIP_NO_CACHE_DIR=1 PLAYWRIGHT_BROWSERS_PATH=/opt/browsers \
+    APP_ENV=production
 WORKDIR /srv
 COPY engine/requirements.txt engine/requirements.txt
-COPY backend/requirements.txt backend/requirements.txt
+COPY backend/requirements.txt backend/constraints.txt backend/
 # libatomic1: needed by the Node binary inside the Playwright package
 RUN apt-get update && apt-get install -y --no-install-recommends libatomic1 \
     && pip install -r backend/requirements.txt && playwright install --with-deps chromium && rm -rf /var/lib/apt/lists/*

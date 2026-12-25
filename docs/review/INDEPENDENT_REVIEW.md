@@ -104,6 +104,13 @@ Choices made while fixing (owner may change them):
 
 ## Minor defects (logged, not fixed in this round; UI-11 was fixed)
 
+> **Update 2026-12-25.** Most of the minor defects below have since been fixed, with regression tests
+> (`*/tests/test_review_minor*.py`, `app/test/review_minor_test.dart`). Still open, waiting for an owner,
+> lawyer or CA decision: ASTRO-6 (the 1° border threshold), SEC-09 (how long the audit log is kept),
+> MON-13, MON-15 (the GST split needs the buyer's state) and the astrologer side of MON-14. UI-16 is partly
+> fixed. SEC-10 changes a rule: consultation consent records are now kept, without the profile, for
+> `consent_retention_days` after an account is deleted.
+
 - ASTRO-5 Abhijit bonus never appears in muhurta (`muhurta.py:26`). ASTRO-6 1° birth-time limit (owner). ASTRO-7 server date used as today (`transits.py:225`).
 - RPT-10 Hindi grammar in habits. RPT-11 Tiro heading font not loaded in PDF. RPT-12 mr/hi PDF body all bold. RPT-13 page breaks. RPT-14 Shadbala line strikes values. RPT-15 matching PDF bare and overstates low scores. RPT-16 ragged house list. RPT-17 current dasha appears to start today. RPT-18 ±15 min (same cause as ASTRO-3).
 - UI-07 chart labels overflow. UI-08 mixed language after switch. UI-09 orange text contrast. UI-10 same name overwrites a saved profile (reviewer: may be major). UI-11 current dasha start date. UI-12 repeated yoga text, English book names. UI-13 today hard to find. UI-14 raw keys in admin. UI-15 "Sign in" shown when signed in. UI-16 form guidance, mixed digits. UI-17 bare public error pages.

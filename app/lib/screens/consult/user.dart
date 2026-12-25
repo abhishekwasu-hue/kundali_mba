@@ -436,7 +436,8 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
     return (astrologer, wallet['balance_paise'] as int? ?? 0, await api.profiles());
   }
 
-  Future<void> _request() => run(() async {
+  /// [rate] is the price per minute on the screen: the server refuses the request when it is no longer that.
+  Future<void> _request(int rate) => run(() async {
     final api = ref.read(apiProvider);
     if (!await confirmAdult(context, api)) return;
     final question = _question.text.trim();
@@ -446,6 +447,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
         'astrologer_id': widget.astrologerId,
         'type': widget.type,
         'platform': ref.read(platformProvider),
+        'rate_paise': rate,
         if (_profile.isNotEmpty) 'profile_id': _profile,
         'share_consent': _profile.isNotEmpty && _consent,
         if (_preview && (question.isNotEmpty || _profile.isNotEmpty)) 'preview_consent': previewNotice,
@@ -457,6 +459,8 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
     } on ApiException catch (e) {
       // a refused request may be changed and sent again; only a lost reply keeps the key
       if (e.code != 'offline') _key = _newKey();
+      // the new price is fetched and shown before anything is asked again
+      if (e.code == 'priceChanged' && mounted) setState(() => _version++);
       rethrow;
     }
     if (mounted) context.pushReplacement('/consult/session/${session['id']}');
@@ -547,7 +551,9 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                               onChanged: (v) => redraw(() => _preview = v ?? false),
                             ),
                           FilledButton(
-                            onPressed: enough && rate > 0 && (_profile.isEmpty || _consent) && !busy ? _request : null,
+                            onPressed: enough && rate > 0 && (_profile.isEmpty || _consent) && !busy
+                                ? () => _request(rate)
+                                : null,
                             child: Text(switch (widget.type) {
                               'voice' => l.requestVoice,
                               'video' => l.requestVideo,

@@ -123,3 +123,19 @@ Map<String, dynamic> draftFromProfile(Map<String, dynamic> profile, String lang,
     'questions': profile['questions'],
   });
 }
+
+/// Who a saved person is: two entries are one person only with the same name, birth date and place. The time is left
+/// out, so that a corrected birth time does not make a second person.
+String personKey(Map<String, dynamic> draft) {
+  final place = draft['place'] as Map?;
+  String at(Object? v) => v is num ? v.toStringAsFixed(3) : '';
+  return '${'${draft['name']}'.trim()}|${parseDate('${draft['day']}', '${draft['month']}', '${draft['year']}')}|'
+      '${at(place?['latitude'])},${at(place?['longitude'])}';
+}
+
+bool samePerson(Map<String, dynamic> a, Map<String, dynamic> b) => personKey(a) == personKey(b);
+
+/// [personKey] of an account profile or of a request to save one.
+String profileKey(Map<String, dynamic> profile) => personKey(
+  draftFromProfile({'karma': <String, dynamic>{}, 'questions': <dynamic>[], ...profile}, 'en', use24h: true),
+);

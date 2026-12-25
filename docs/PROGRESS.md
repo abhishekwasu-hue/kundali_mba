@@ -62,5 +62,5 @@ expert. Contract: `docs/modules/vastu.md`. Flags: `vastu` on; `vastu_report`, `v
 off. Rules: 159 (156 read in the source, 3 not). Review: `docs/review/vastu/DEFECTS.md`; samples and screenshots:
 `docs/review/vastu/`, `docs/screenshots/vastu/`.
 
-Not done: buying the report is not wired (V19); no modern-source rules and no map tiles; the compass was never run on a
+Not done: the app screen for buying the report (V19); no modern-source rules and no map tiles; the compass was never run on a
 real phone; no scholar has checked the Sanskrit readings and no native speaker the Marathi and Hindi.

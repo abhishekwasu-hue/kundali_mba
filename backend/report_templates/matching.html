@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ document.title }}</title>
+<style>
+{{ font_css }}
+@page {
+  size: A4; margin: 18mm 15mm 18mm;
+  @top-left { content: "{{ t('appName') }}"; font: 10pt Mukta; color: #555A78; }
+  @bottom-left { content: "{{ t('shortDisclaimer') }}"; font: 9pt Mukta; color: #555A78; }
+  @bottom-right { content: "{{ t('page') }} " counter(page{{ ", devanagari" if lang != "en" }}); font: 9pt Mukta; color: #555A78; }
+}
+html { -webkit-print-color-adjust: exact; }
+body { margin: 0; color: #1D2040; line-height: 1.55; font-size: {{ "11.5pt" if lang == "en" else "12.5pt" }};
+  font-family: {{ "Inter, Mukta" if lang == "en" else "Mukta, Inter" }}, sans-serif; }
+h1, h2 { font-family: {{ "Inter" if lang == "en" else ("'Tiro " ~ lang ~ "', Mukta") | safe }}, serif; line-height: 1.35;
+  break-after: avoid; }
+h1 { color: #A9540B; font-size: 1.8em; margin: 0 0 .5em; }
+h2 { color: #00727F; font-size: 1.2em; margin: 1.1em 0 .4em; border-bottom: 2px solid #D8D3C8; }
+.people { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.card { border: 1px solid #D8D3C8; border-radius: 12px; padding: 6px 14px; break-inside: avoid; }
+.card p { margin: .2em 0; }
+.who { color: #555A78; font-size: .85em; }
+.name { font-weight: 700; }
+ul { margin: .3em 0; padding-left: 1.3em; }
+li { margin: .2em 0; break-inside: avoid; }
+.score ul { list-style: none; padding: 0; }
+.score li:first-child { color: #A9540B; font-size: 1.5em; font-weight: 700; }
+</style>
+</head>
+<body>
+<h1>{{ document.title }}</h1>
+<div class="people">
+{% for side, person in people %}
+  <div class="card">
+    <p class="who">{{ side }}</p>
+    <p class="name">{{ person.name }}</p>
+    <p>{{ t("birthDetails") }}: {{ d(person.birth.birth_date) }}{% if person.birth.time_accuracy != "unknown" %}, {{ n(person.birth.birth_time[:5]) }}{% endif %}{% if person.birth.place_name %}, {{ person.birth.place_name }}{% endif %}</p>
+  </div>
+{% endfor %}
+</div>
+{% for section in document.sections %}
+<section class="{{ section.get('id', 'note') }}">
+<h2>{{ section.heading }}</h2>
+<ul>{% for item in section["items"] %}<li>{{ item }}</li>{% endfor %}</ul>
+</section>
+{% endfor %}
+</body>
+</html>

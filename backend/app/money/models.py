@@ -226,6 +226,7 @@ class ReportOrder(Base):
     user_id: Mapped[str] = _user()
     report_id: Mapped[str] = mapped_column(String(32), info=PERSONAL)
     profile_id: Mapped[str | None] = mapped_column(String(32), index=True)
+    property_id: Mapped[str | None] = mapped_column(String(32), index=True)  # a Vastu report's property
     lang: Mapped[str] = mapped_column(String(2), info=PERSONAL)
     status: Mapped[str] = mapped_column(String(20), default="awaiting_payment", info=PERSONAL)
     data_enc: Mapped[str | None] = mapped_column(Text, info=PERSONAL)  # what the report is made from

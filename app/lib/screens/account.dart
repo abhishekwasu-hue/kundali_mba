@@ -158,7 +158,7 @@ class _SignInScreenState extends ConsumerState<SignInScreen> with Busy {
     final l = context.l;
     final api = ref.read(apiProvider);
     return Shell(
-      title: l.signInTitle,
+      title: api.signedIn ? l.myAccount : l.signInTitle,
       child: PageBody(
         maxWidth: 700,
         children: [

@@ -26,6 +26,7 @@ from backend.app.money.models import (
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
+from backend.app.vastu import report as vastu_report
 from backend.narrator.schema import Lang
 
 log = logging.getLogger(__name__)
@@ -33,7 +34,8 @@ router = APIRouter(prefix="/api/v1", tags=["money"])
 Key = Annotated[str | None, Header(alias="Idempotency-Key")]
 Platform = Literal["web", "android", "ios"]
 Id = Annotated[str, Field(max_length=32)]
-RECHARGE_FLAGS = ("consult_chat", "consult_voice", "consult_video", "appointments", "live_sessions")
+# only these spend wallet credit: a live ticket is paid at the gateway or a store, an appointment needs one of them
+RECHARGE_FLAGS = ("consult_chat", "consult_voice", "consult_video")
 
 
 class Purchase(BaseModel):
@@ -90,7 +92,7 @@ class AdjustmentIn(Reason):
 class RouteIn(BaseModel):
     product_type: str = Field(max_length=32)
     platform: Platform
-    path: Literal["gateway", "play", "storekit", "blocked"]
+    path: Literal["gateway", "play", "storekit", "blocked", "default"]  # default: as config/billing.yaml
 
 
 class PriceIn(BaseModel):
@@ -109,9 +111,14 @@ def buyer(me: User) -> User:
     return me
 
 
-def selling(db, product: str) -> None:
+def selling(db, product: str, product_id: str = "") -> None:
     names = {"report": ("paid_reports",), "subscription": ("subscriptions",), "wallet_recharge": RECHARGE_FLAGS}
-    if not any(enabled(db, name) for name in names[product]):
+    if product == "report" and billing.catalogue(db).get(product_id, {}).get("kind") == "vastu":
+        # sold by its own module: both of its switches
+        on = enabled(db, "vastu") and enabled(db, "vastu_report")
+    else:
+        on = any(enabled(db, name) for name in names[product])
+    if not on:
         raise HTTPException(404, "featureOff")
 
 
@@ -141,7 +148,7 @@ def page(db, model, me: User, column, cursor: str | None, limit: int, view) -> d
 
 @router.post("/quotes", status_code=201, dependencies=[write_limit])
 def create_quote(db: DB, me: Me, body: QuoteIn):
-    selling(db, body.product)
+    selling(db, body.product, body.product_id)
     product_id = "" if body.product == "wallet_recharge" else body.product_id
     quote = _quote(db, buyer(me), body.product, product_id, body, body.amount_paise)
     db.commit()
@@ -336,12 +343,13 @@ def report_catalogue(db: DB):
     return {"items": [
         {"id": key, "name": item["name_key"], "about": item["desc_key"], "price_paise": item["price_paise"],
          "currency": "INR", "max_questions": item.get("max_questions", 0), "on_sale": bool(item["price_paise"])}
-        for key, item in billing.catalogue(db).items()
+        for key, item in billing.catalogue(db).items() if not item.get("kind")  # other kinds have their own page
     ]}  # fmt: skip
 
 
 def order_view(row: ReportOrder) -> dict:
     return {"id": row.id, "report_id": row.report_id, "status": row.status, "lang": row.lang,
+            "property_id": row.property_id,
             "created_at": row.created_at.isoformat() + "Z"}  # fmt: skip
 
 
@@ -351,7 +359,7 @@ def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
 
     def work() -> dict:
         item = billing.catalogue(db).get(body.report_id)
-        if item is None:
+        if item is None or item.get("kind"):
             raise HTTPException(404, "not found")
         profile = db.get(Profile, body.profile_ids[0])
         if profile is None or profile.user_id != me.id:
@@ -408,9 +416,10 @@ def order_pdf(request: Request, order_id: str, db: DB, me: Me, theme: str = Quer
     if row.status != "ready" or not row.document_enc:
         raise HTTPException(409, "reportNotReady")
     document = decrypt(row.document_enc)
-    filename = pdf_filename(document["name"], row.lang)
+    vastu = document.get("kind") == "vastu"
+    filename = (vastu_report.filename if vastu else pdf_filename)(document["name"], row.lang)
     with load.pdf_slot(me.id, client_of(request)):
-        content = render_pdf(document, row.lang, theme)
+        content = vastu_report.bought_pdf(document) if vastu else render_pdf(document, row.lang, theme)
     return Response(content, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})  # fmt: skip
 
@@ -435,9 +444,11 @@ def subscribe(db: DB, me: Me, body: SubscribeIn, key: Key = None):
         ledger.lock_wallet(db, me.id)  # one pending or live subscription per person
         if core.running_subscription(db, me.id):
             raise HTTPException(409, "activeSubscription")
-        for old in db.scalars(select(Subscription).where(Subscription.user_id == me.id,
-                                                         Subscription.status.in_(("pending", "halted")))):  # fmt: skip
-            old.status = "cancelled"
+        # none is running: whatever else the gateway could still charge (also one that lapsed) is given up
+        given_up = or_(Subscription.status.in_(("pending", "halted")), Subscription.mandate_live)
+        for old in db.scalars(select(Subscription).where(Subscription.user_id == me.id, given_up)):
+            if old.status in ("pending", "halted"):
+                old.status = "cancelled"
             if old.mandate_live:
                 old.mandate_cancel = "now"
         if body.quote_id:
@@ -608,9 +619,15 @@ def billing_table(db: DB):
 @router.put("/admin/billing/routes")
 def put_route(db: DB, staff: Owner, body: RouteIn):
     known = billing.billing_config(db)["routes"]
-    if body.product_type not in known or not billing.allowed_path(body.platform, body.product_type, body.path):
+    key = f"route:{body.product_type}:{body.platform}"
+    if body.product_type not in known:
         raise HTTPException(422, "paymentPathBlocked")
-    billing.set_setting(db, staff.id, f"route:{body.product_type}:{body.platform}", body.path)
+    if body.path == "default":
+        billing.clear_setting(db, staff.id, key)
+    elif not billing.allowed_path(body.platform, body.product_type, body.path):
+        raise HTTPException(422, "paymentPathBlocked")
+    else:
+        billing.set_setting(db, staff.id, key, body.path)
     db.commit()
     return billing_table(db)
 

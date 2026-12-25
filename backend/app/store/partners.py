@@ -6,10 +6,12 @@ from fastapi import APIRouter, HTTPException
 from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import func, select
 
+from backend.app.config import get_settings
 from backend.app.consult import billing as consult_billing
 from backend.app.db import User
 from backend.app.deps import DB, require, roles_of
 from backend.app.money import billing, core
+from backend.app.money.models import AuditLog
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store import orders, payouts
 from backend.app.store.models import PartnerEarning, PartnerPayout, PujaPartner, StoreOrder
@@ -113,7 +115,8 @@ def put_commission(partner_id: str, db: DB, staff: Owner, body: CommissionIn):
 
 @router.put("/{partner_id}/bank")
 def put_bank(partner_id: str, db: DB, staff: Payer, body: BankIn):
-    """Where the money goes is finance's to change, and each change is recorded (without the numbers)."""
+    """Where the money goes is finance's to change, and each change is recorded (without the numbers). Whoever
+    changed it last does not also mark a payout to it as paid (`release`)."""
     row = _partner(db, partner_id)
     row.bank_enc = encrypt(body.model_dump())
     billing.audit(db, staff.id, "partner_bank", row.id)
@@ -200,10 +203,23 @@ def _act(db, staff: User, key, action: str, payout_id: str, request: dict, run) 
     return _view(db.get(PartnerPayout, payout_id, populate_existing=True))
 
 
+def _changed_bank(db, staff: User, partner_id: str) -> bool:
+    """Whether the last change of this partner's bank details was made by `staff` (the audit log says who)."""
+    if get_settings().partner_payout_single_person:
+        return False
+    last = select(AuditLog.actor_id).where(AuditLog.action == "partner_bank", AuditLog.target == partner_id)
+    return db.scalar(last.order_by(AuditLog.id.desc()).limit(1)) == staff.id
+
+
 @router.post("/payouts/{payout_id}/release")
 def release(payout_id: str, db: DB, staff: Payer, body: ReleaseIn, key: Key = None):
-    return _act(db, staff, key, "partner_payout_release", payout_id, body.model_dump(),
-                lambda: payouts.release(db, payout_id, body.reference))  # fmt: skip
+    def run():
+        payout = db.get(PartnerPayout, payout_id, populate_existing=True)
+        if payout and payout.status == "pending" and _changed_bank(db, staff, payout.partner_id):
+            raise HTTPException(409, "secondPersonNeeded")
+        return payouts.release(db, payout_id, body.reference)
+
+    return _act(db, staff, key, "partner_payout_release", payout_id, body.model_dump(), run)
 
 
 @router.post("/payouts/{payout_id}/reverse")

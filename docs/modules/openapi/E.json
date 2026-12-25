@@ -254,6 +254,18 @@
       ],
       "title": "Profile Id"
      },
+     "rate_paise": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rate Paise"
+     },
      "share_consent": {
       "default": false,
       "title": "Share Consent",
@@ -872,6 +884,18 @@
       "maxItems": 10,
       "title": "Questions",
       "type": "array"
+     },
+     "rate_paise": {
+      "anyOf": [
+       {
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Rate Paise"
      },
      "share_consent": {
       "default": false,
@@ -4129,8 +4153,19 @@
   },
   "/api/v1/astrologer/status": {
    "get": {
+    "description": "`probe`: the apply screen asks whether there is an application at all, and \"no\" is not an error.",
     "operationId": "status_api_v1_astrologer_status_get",
     "parameters": [
+     {
+      "in": "query",
+      "name": "probe",
+      "required": false,
+      "schema": {
+       "default": false,
+       "title": "Probe",
+       "type": "boolean"
+      }
+     },
      {
       "in": "header",
       "name": "authorization",

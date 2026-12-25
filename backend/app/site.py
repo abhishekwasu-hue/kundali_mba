@@ -79,6 +79,19 @@ def render(request: Request, db, lang: str, path: str, title: str, template: str
     return HTMLResponse(html, headers=HEADERS)
 
 
+def not_found(path: str, accept: str) -> HTMLResponse | None:
+    """A missing page of the site, in the reader's language; None for anything that is not a browser asking."""
+    first = path.split("/")[1] if "/" in path else ""
+    if path.startswith("/api/") or (first not in LANGS and "text/html" not in accept):
+        return None
+    wanted = [first] + [part.strip()[:2].lower() for part in accept.split(",")]
+    lang = next((w for w in wanted if w in LANGS), "mr")
+    html = templates.get_template("not_found.html").render(
+        lang=lang, app=i18n.t("appName", lang), message=i18n.t("web_notFound", lang), home=i18n.t("home", lang),
+    )  # fmt: skip
+    return HTMLResponse(html, 404, headers=HEADERS)
+
+
 def markdown(text: str) -> Markup:
     """The little Markdown the learn articles use: headings, paragraphs and lists. Everything is escaped."""
     out = []

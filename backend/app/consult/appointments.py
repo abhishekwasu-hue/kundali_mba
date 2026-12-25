@@ -111,8 +111,10 @@ def _free_slot(db: Session, a: Astrologer, user_id: str, start: datetime, at: da
 
 
 def book(db: Session, me: User, astrologer_id: str, session_type: str, start: datetime, pay: str, platform: str,
-         profile_id: str | None, at: datetime) -> Appointment:  # fmt: skip
+         profile_id: str | None, at: datetime, shown_rate: int | None = None) -> Appointment:  # fmt: skip
     a, rate = _bookable(db, me, astrologer_id, session_type)
+    if shown_rate not in (None, rate):
+        raise HTTPException(409, "priceChanged")
     if pay not in settings(db)["payment_modes"]:
         raise HTTPException(422, "payModeNotAllowed")
     end = _free_slot(db, a, me.id, start, at)
@@ -521,6 +523,7 @@ class BookIn(BaseModel):
     platform: Platform
     profile_id: Id | None = None
     share_consent: bool = False
+    rate_paise: int | None = Field(None, ge=0)  # the rate the client was shown: refused if it is no longer that
 
 
 class MoveIn(BaseModel):
@@ -541,7 +544,7 @@ def post_appointment(db: DB, me: Me, body: BookIn, key: Key = None):
     def work() -> dict:
         billing.require_route(db, body.platform)
         row = book(db, me, body.astrologer_id, body.type, utc(body.start), body.pay, body.platform, body.profile_id,
-                   billing.clock())  # fmt: skip
+                   billing.clock(), body.rate_paise)  # fmt: skip
         return {"appointment_id": row.id}
 
     found = core.idempotent(db, me.id, "appointment", key, body.model_dump(mode="json"), work)["appointment_id"]

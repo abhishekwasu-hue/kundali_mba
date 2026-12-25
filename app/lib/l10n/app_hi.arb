@@ -613,6 +613,7 @@
  "reportYearAbout": "वर्तमान गोचर और अगले बारह महीनों की योजना।",
  "reportQuestions": "प्रश्नोत्तर रिपोर्ट",
  "reportQuestionsAbout": "आपके पाँच प्रश्नों तक के कुंडली के अनुसार उत्तर।",
+ "reportVastu": "वास्तु रिपोर्ट",
  "planMonthly": "मासिक सदस्यता",
  "planYearly": "वार्षिक सदस्यता",
  "reportPending": "भुगतान की हुई रिपोर्ट अभी नहीं मिली है। रिपोर्ट बनने या रिफ़ंड मिलने के बाद खाता हटाया जा सकेगा।",
@@ -2157,5 +2158,13 @@
    }
   }
  },
- "vastuFact_entrance_unclear": "दरवाज़े की अस्पष्ट दिशा"
+ "vastuFact_entrance_unclear": "दरवाज़े की अस्पष्ट दिशा",
+ "myAccount": "मेरा खाता",
+ "book_bphs": "बृहत्पाराशरहोराशास्त्र",
+ "book_saravali": "सारावली",
+ "book_phaladeepika": "फलदीपिका",
+ "book_chapter": "अध्याय",
+ "book_verse": "श्लोक",
+ "book_and": "और",
+ "web_notFound": "यह पन्ना नहीं मिला।"
 }

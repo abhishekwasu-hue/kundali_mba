@@ -6,6 +6,7 @@ import 'package:url_launcher/url_launcher.dart';
 
 import '../charts/charts.dart';
 import '../generated/strings.g.dart';
+import '../l10n/gen/app_localizations.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
@@ -110,9 +111,11 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
               ),
       );
     }
-    final l = context.l;
-    // names and numbers follow the report language, buttons follow the app language
+    final app = context.l;
+    // everything about the report is written in its own language, so that no sentence mixes two; the bars of the app
+    // and the buttons follow the app language
     final lang = doc['lang'] as String;
+    final l = lookupAppLocalizations(Locale(lang));
     final part1 = doc['part1'] as Map<String, dynamic>;
     final sections = (doc['sections'] as List?)?.cast<Map<String, dynamic>>();
     final menu = <(String, String)>[
@@ -128,121 +131,127 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
       tab: 1,
       back: '/kundlis',
       title: '${doc['name']}',
-      child: Column(
-        children: [
-          SingleChildScrollView(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 12),
-            child: Row(
-              children: [
-                for (final (id, label) in menu)
-                  Padding(
-                    padding: const EdgeInsets.only(right: 8),
-                    child: ActionChip(
-                      label: Text(label),
-                      onPressed: () {
-                        final target = _anchors[id]?.currentContext;
-                        if (target != null) {
-                          Scrollable.ensureVisible(
-                            target,
-                            duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          Expanded(
-            child: PageBody(
-              children: [
-                _header(doc, part1, lang),
-                Wrap(
-                  spacing: 8,
-                  runSpacing: 8,
+      child: Localizations.override(
+        context: context,
+        locale: Locale(lang),
+        child: Builder(
+          builder: (context) => Column(
+            children: [
+              SingleChildScrollView(
+                scrollDirection: Axis.horizontal,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
+                child: Row(
                   children: [
-                    FilledButton.icon(
-                      onPressed: () => _download('light'),
-                      icon: const Icon(Icons.picture_as_pdf),
-                      label: Text(l.downloadPdf),
-                    ),
-                    OutlinedButton.icon(
-                      onPressed: () => _download('dark'),
-                      icon: const Icon(Icons.dark_mode),
-                      label: Text(l.darkPdf),
-                    ),
-                  ],
-                ),
-                _anchor('charts', _charts(part1, lang)),
-                _anchor('planets', _planets(part1, lang)),
-                _anchor('sav', _strengths(part1, lang)),
-                _anchor('dasha', _dashas(part1, lang)),
-                _anchor('transits', _transits(part1, lang)),
-                _anchor(
-                  'analysis',
-                  Padding(
-                    padding: const EdgeInsets.only(top: 16),
-                    child: Text(l.analysisSection, style: context.text.headlineMedium),
-                  ),
-                ),
-                if (sections == null)
-                  Panel(
-                    child: Column(
-                      children: [const Mandala(size: 80), const SizedBox(height: 12), Text(l.analysisSoon)],
-                    ),
-                  )
-                else
-                  for (final s in sections)
-                    _anchor(
-                      s['id'] as String,
-                      Panel(
-                        title: s['title'] as String,
-                        child: SelectionArea(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.stretch,
-                            children: [
-                              if (!_isFree(s['id'] as String))
-                                const Align(alignment: AlignmentDirectional.centerStart, child: PremiumBadge()),
-                              for (final p in s['paragraphs'] as List) ...[
-                                if ('${(p as Map)['heading'] ?? ''}'.isNotEmpty)
-                                  Padding(
-                                    padding: const EdgeInsets.only(top: 6, bottom: 6),
-                                    child: Text('${p['heading']}', style: context.text.titleMedium),
-                                  ),
-                                Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
-                              ],
-                              if ((s['choices'] as List?)?.isNotEmpty ?? false) ...[
-                                Text(l.chooseTopic, style: context.text.titleSmall),
-                                const SizedBox(height: 8),
-                                Wrap(
-                                  spacing: 8,
-                                  runSpacing: 8,
-                                  children: [
-                                    for (final t in (s['choices'] as List).cast<String>())
-                                      ChoiceChip(
-                                        label: Text(lookup(l, 'topic_$t')),
-                                        selected: s['topic'] == t,
-                                        onSelected: (_) => _choose(s['id'] as String, t),
-                                      ),
-                                  ],
-                                ),
-                              ],
-                            ],
-                          ),
+                    for (final (id, label) in menu)
+                      Padding(
+                        padding: const EdgeInsets.only(right: 8),
+                        child: ActionChip(
+                          label: Text(label),
+                          onPressed: () {
+                            final target = _anchors[id]?.currentContext;
+                            if (target != null) {
+                              Scrollable.ensureVisible(
+                                target,
+                                duration: context.reduceMotion ? Duration.zero : const Duration(milliseconds: 300),
+                              );
+                            }
+                          },
                         ),
                       ),
+                  ],
+                ),
+              ),
+              Expanded(
+                child: PageBody(
+                  children: [
+                    _header(context, doc, part1, lang),
+                    Wrap(
+                      spacing: 8,
+                      runSpacing: 8,
+                      children: [
+                        FilledButton.icon(
+                          onPressed: () => _download('light'),
+                          icon: const Icon(Icons.picture_as_pdf),
+                          label: Text(app.downloadPdf),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => _download('dark'),
+                          icon: const Icon(Icons.dark_mode),
+                          label: Text(app.darkPdf),
+                        ),
+                      ],
                     ),
-                Text(l.disclaimer, style: context.text.bodySmall),
-              ],
-            ),
+                    _anchor('charts', _charts(context, part1, lang)),
+                    _anchor('planets', _planets(context, part1, lang)),
+                    _anchor('sav', _strengths(context, part1, lang)),
+                    _anchor('dasha', _dashas(context, part1, lang)),
+                    _anchor('transits', _transits(context, part1, lang)),
+                    _anchor(
+                      'analysis',
+                      Padding(
+                        padding: const EdgeInsets.only(top: 16),
+                        child: Text(l.analysisSection, style: context.text.headlineMedium),
+                      ),
+                    ),
+                    if (sections == null)
+                      Panel(
+                        child: Column(
+                          children: [const Mandala(size: 80), const SizedBox(height: 12), Text(l.analysisSoon)],
+                        ),
+                      )
+                    else
+                      for (final s in sections)
+                        _anchor(
+                          s['id'] as String,
+                          Panel(
+                            title: s['title'] as String,
+                            child: SelectionArea(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.stretch,
+                                children: [
+                                  if (!_isFree(s['id'] as String))
+                                    const Align(alignment: AlignmentDirectional.centerStart, child: PremiumBadge()),
+                                  for (final p in s['paragraphs'] as List) ...[
+                                    if ('${(p as Map)['heading'] ?? ''}'.isNotEmpty)
+                                      Padding(
+                                        padding: const EdgeInsets.only(top: 6, bottom: 6),
+                                        child: Text('${p['heading']}', style: context.text.titleMedium),
+                                      ),
+                                    Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
+                                  ],
+                                  if ((s['choices'] as List?)?.isNotEmpty ?? false) ...[
+                                    Text(l.chooseTopic, style: context.text.titleSmall),
+                                    const SizedBox(height: 8),
+                                    Wrap(
+                                      spacing: 8,
+                                      runSpacing: 8,
+                                      children: [
+                                        for (final t in (s['choices'] as List).cast<String>())
+                                          ChoiceChip(
+                                            label: Text(lookup(l, 'topic_$t')),
+                                            selected: s['topic'] == t,
+                                            onSelected: (_) => _choose(s['id'] as String, t),
+                                          ),
+                                      ],
+                                    ),
+                                  ],
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    Text(l.disclaimer, style: context.text.bodySmall),
+                  ],
+                ),
+              ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
 
-  Widget _header(Map<String, dynamic> doc, Map<String, dynamic> part1, String lang) {
+  Widget _header(BuildContext context, Map<String, dynamic> doc, Map<String, dynamic> part1, String lang) {
     final l = context.l;
     final h = part1['header'] as Map<String, dynamic>;
     final birth = doc['birth'] as Map<String, dynamic>;
@@ -280,7 +289,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     );
   }
 
-  Widget _charts(Map<String, dynamic> part1, String lang) {
+  Widget _charts(BuildContext context, Map<String, dynamic> part1, String lang) {
     final l = context.l;
     final charts = part1['charts'] as Map<String, dynamic>;
     final sav = part1['sav'] as Map<String, dynamic>;
@@ -325,7 +334,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     );
   }
 
-  Widget _table(List<String> head, List<List<String>> rows) => SingleChildScrollView(
+  Widget _table(BuildContext context, List<String> head, List<List<String>> rows) => SingleChildScrollView(
     scrollDirection: Axis.horizontal,
     child: DataTable(
       columnSpacing: 20,
@@ -339,7 +348,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     ),
   );
 
-  Widget _planets(Map<String, dynamic> part1, String lang) {
+  Widget _planets(BuildContext context, Map<String, dynamic> part1, String lang) {
     final l = context.l;
     final planets = (part1['planets'] as List).cast<Map<String, dynamic>>();
     return Panel(
@@ -359,6 +368,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             ],
           ),
           _table(
+            context,
             [l.colPlanet, l.colSign, l.colNakshatra, l.colHouse, l.colRules, l.colDignity, l.colStrength],
             [
               for (final p in planets)
@@ -382,7 +392,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     );
   }
 
-  Widget _strengths(Map<String, dynamic> part1, String lang) {
+  Widget _strengths(BuildContext context, Map<String, dynamic> part1, String lang) {
     final l = context.l;
     final t = context.tokens;
     return Column(
@@ -452,7 +462,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     );
   }
 
-  Widget _periods(List<dynamic> rows, String lang) {
+  Widget _periods(BuildContext context, List<dynamic> rows, String lang) {
     final l = context.l;
     return Column(
       children: [
@@ -482,24 +492,24 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     );
   }
 
-  String? _dashaNote(Map<String, dynamic> h) =>
+  String? _dashaNote(BuildContext context, Map<String, dynamic> h) =>
       h['time_unknown'] == true || ((h['time_sensitive'] as List?)?.contains('dasha') ?? false)
       ? timeNote(context, h)
       : null;
 
-  Widget _dashas(Map<String, dynamic> part1, String lang) => Column(
+  Widget _dashas(BuildContext context, Map<String, dynamic> part1, String lang) => Column(
     crossAxisAlignment: CrossAxisAlignment.stretch,
     children: [
-      if (_dashaNote(part1['header'] as Map<String, dynamic>) case final note?) Panel(child: Text(note)),
+      if (_dashaNote(context, part1['header'] as Map<String, dynamic>) case final note?) Panel(child: Text(note)),
       // without a birth time there is no dasha to show: the note above says so
       if ((part1['header'] as Map)['time_unknown'] != true) ...[
-        Panel(title: context.l.dashaTimeline, child: _periods(part1['dashas'] as List, lang)),
-        Panel(title: context.l.pratyantarList, child: _periods(part1['pratyantar'] as List, lang)),
+        Panel(title: context.l.dashaTimeline, child: _periods(context, part1['dashas'] as List, lang)),
+        Panel(title: context.l.pratyantarList, child: _periods(context, part1['pratyantar'] as List, lang)),
       ],
     ],
   );
 
-  Widget _transits(Map<String, dynamic> part1, String lang) {
+  Widget _transits(BuildContext context, Map<String, dynamic> part1, String lang) {
     final l = context.l;
     final status = part1['saturn_status'] as Map<String, dynamic>?;
     String hit(Map<String, dynamic> h) =>
@@ -529,6 +539,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           _table(
+            context,
             [
               l.colPlanet,
               l.colSign,

@@ -1,7 +1,7 @@
 """Transits. BPHS ch. 66-72 for bindus; Sade Sati and Ashtama Shani are Saturn over the 12th, 1st, 2nd and the 8th
 from the Moon (Phaladeepika ch. 26)."""
 
-from datetime import date, datetime, time, timedelta
+from datetime import UTC, date, datetime, time, timedelta
 
 from engine.constants import PLANETS, SPECIAL_ASPECTS
 from engine.models import (
@@ -222,7 +222,8 @@ def timeline(chart: Chart, today: date) -> tuple[list[SignStay], list[TransitEve
 
 
 def compute_transits(chart: Chart, as_of: date | None = None, years_ahead: int = 10) -> Transits:
-    today = as_of or datetime.now().date()
+    # today where the chart's clock runs (IST for a birth in India), not wherever the server is
+    today = as_of or (datetime.now(UTC) + timedelta(minutes=chart.time.utc_offset_minutes)).date()
     noon = datetime.combine(today, time(12)) - timedelta(minutes=chart.time.utc_offset_minutes)
     jd = noon.toordinal() + 1721424.5 + (noon.hour + noon.minute / 60) / 24
     positions = body_positions(jd, chart.settings)

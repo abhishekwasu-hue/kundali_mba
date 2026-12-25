@@ -15,6 +15,7 @@ from backend.app.consult import onboarding as consult_onboarding
 from backend.app.consult import routes as consult_routes
 from backend.app.money import routes as money_routes
 from backend.app.store import routes as store_routes
+from backend.app.vastu import orders as vastu_orders
 from backend.app.vastu import report as vastu_report
 from backend.app.vastu import routes as vastu_routes
 from backend.app.vastu import shares as vastu_shares
@@ -68,7 +69,8 @@ def document_g() -> str:
 
 
 def document_v() -> str:
-    return _document("Vastu (V)", vastu_routes.router, vastu_shares.router, vastu_report.router)
+    return _document("Vastu (V)", vastu_routes.router, vastu_shares.router, vastu_report.router,
+                     vastu_orders.router)
 
 
 if __name__ == "__main__":

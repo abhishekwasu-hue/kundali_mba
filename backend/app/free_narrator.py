@@ -27,5 +27,10 @@ def text(kind: str, lang: str, *results) -> dict:
     return getattr(_load("free_texts"), kind)(*results, lang)
 
 
+def matching_sides(lang: str) -> dict:
+    """{"groom": ..., "bride": ...} in the reader's language."""
+    return _load("free_texts").texts(lang)["matching"]["person"]
+
+
 def panchang_labels(lang: str):
     return _load("free_texts").panchang_labels(lang)

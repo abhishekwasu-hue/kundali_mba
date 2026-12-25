@@ -60,7 +60,8 @@ def shadbala_chart(rows: list[dict], lang: str) -> str:
         cls = "good" if row["ratio"] >= 1 else "mid"
         body.append(_text(72, y + 13, i18n.planet(row["id"], lang), anchor="end"))
         body.append(f'<rect x="80" y="{y}" width="{row["ratio"] * scale:.1f}" height="17" rx="3" class="{cls}"/>')
-        body.append(_text(86 + row["ratio"] * scale, y + 13, i18n.num(f"{row['ratio']:.2f}", lang), anchor="start"))
+        # a column of its own: beside its bar, a value near 1.00 was struck through by the guide line
+        body.append(_text(392, y + 13, i18n.num(f"{row['ratio']:.2f}", lang), anchor="start"))
     line = 80 + scale
     body.append(f'<line x1="{line:.1f}" y1="0" x2="{line:.1f}" y2="{len(rows) * 26 + 4}" class="guide"/>')
     return _svg(body, 430, len(rows) * 26 + 6)

@@ -116,10 +116,20 @@ def _yoga_rows(chart: Chart, lang: str) -> list[dict]:
         if y.status != "present":
             continue
         key = "dainya" if y.detail == "dainya" else y.id
-        row = rows.setdefault(key, {"id": y.id, "planets": [], "source": y.source,
+        row = rows.setdefault(key, {"id": y.id, "planets": [], "source": _source(y.source, lang),
                                     "line": phrases()["yoga"][key][lang]})  # fmt: skip
         row["planets"] += [p for p in y.planets if p not in row["planets"]]
     return list(rows.values())
+
+
+def _source(source: str, lang: str) -> str:
+    """A classical reference ("BPHS ch. 36 v. 3-4") with the book and the words in the reader's language."""
+    if lang == "en":
+        return source
+    for word, key in (("BPHS", "book_bphs"), ("Saravali", "book_saravali"), ("Phaladeepika", "book_phaladeepika"),
+                      ("ch.", "book_chapter"), ("v.", "book_verse"), (" and ", "book_and")):  # fmt: skip
+        source = source.replace(word, f" {i18n.t(key, lang)} " if word == " and " else i18n.t(key, lang))
+    return i18n.num(" ".join(source.split()), lang)
 
 
 def _sign_of(chart: Chart, n: int) -> int:

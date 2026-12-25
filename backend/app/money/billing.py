@@ -270,3 +270,11 @@ def set_setting(db: Session, actor_id: str, key: str, value) -> None:
         db.add(row)
     row.value, row.updated_by, row.updated_at = json.dumps(value), actor_id, now()
     audit(db, actor_id, "setting", key, before, value)
+
+
+def clear_setting(db: Session, actor_id: str, key: str) -> None:
+    """Back to what the configuration file says."""
+    if row := db.get(MoneySetting, key):
+        audit(db, actor_id, "setting", key, json.loads(row.value), None)
+        db.delete(row)
+        db.flush()

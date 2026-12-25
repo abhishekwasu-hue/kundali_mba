@@ -36,7 +36,7 @@ def flag(db: Session, s: ConsultSession, subject: str, text: str, seq: int | Non
 
 def send(db: Session, session_id: str, side: str, client_id: str, text: str, at: datetime) -> dict:
     """Idempotent on (session, sender, client_id). Only an active session takes messages: nothing is free."""
-    if not text.strip() or len(text) > MAX_TEXT or not 0 < len(client_id) <= 40:
+    if not text.strip() or len(text) > MAX_TEXT or not 0 < len(client_id) <= 40 or "\x00" in text + client_id:
         raise HTTPException(422, "badMessage")
     s = billing.locked(db, session_id)
     found = db.scalar(select(Message).where(Message.session_id == s.id, Message.sender == side,

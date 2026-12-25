@@ -46,5 +46,6 @@ def install(monkeypatch) -> None:
     for kind in ("matching", "muhurta", "festivals", "varshaphal", "alerts"):
         setattr(texts, kind, _text(kind))
     texts.panchang_labels = lambda lang: {"lang": lang}
+    texts.texts = lambda lang: {"matching": {"person": {"groom": "<groom>", "bride": "<bride>"}}}
     for module in (horoscope, texts):
         monkeypatch.setitem(sys.modules, module.__name__, module)

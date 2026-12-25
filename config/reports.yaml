@@ -33,3 +33,14 @@ reports:
     max_questions: 5
     play_product_id: ""
     apple_product_id: ""
+  # The Vastu report of one property, bought on the Vastu page (POST /vastu/properties/{id}/report/orders), not listed
+  # with the others. Sold only while the flags `vastu` and `vastu_report` are on and a price is set.
+  vastu:
+    kind: vastu
+    name_key: vastuRptTitle
+    desc_key: vastuReportHelp
+    price_paise: null
+    sections: []
+    max_questions: 0
+    play_product_id: ""
+    apple_product_id: ""

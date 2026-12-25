@@ -178,8 +178,7 @@ def _owned(db: Session, model, item_id: str, me: User):
 def create_kundli(request: Request, db: DB, me: Me, body: KundliRequest):
     if not (body.consent_age and body.consent_storage):
         raise HTTPException(422, "needConsent")
-    if len(body.questions) > get_settings().max_questions:
-        raise HTTPException(422, "tooManyQuestions")
+    service.check_person(body)
     day = body.report_date
     born = body.birth.birth_date
     # past 120 years of age the Vimshottari cycle is over and there is nothing to read

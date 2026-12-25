@@ -6,6 +6,7 @@ import 'package:material_ui/material_ui.dart';
 
 import '../api.dart';
 import '../form_model.dart';
+import '../names.dart';
 import '../generated/identity.g.dart';
 import '../generated/strings.g.dart';
 import '../server.dart';
@@ -190,15 +191,23 @@ class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
     final local = (jsonDecode(api.prefs.getString('people') ?? '[]') as List).cast<Map<String, dynamic>>();
     if (!api.signedIn) return local;
     try {
-      final names = local.map((p) => p['name']).toSet();
+      final known = local.map(personKey).toSet();
       return [
         ...local,
         for (final p in await api.profiles())
-          if (!names.contains(p['name'])) draftFromProfile(p, settings.lang, use24h: settings.use24h),
+          if (!known.contains(profileKey(p))) draftFromProfile(p, settings.lang, use24h: settings.use24h),
       ];
     } on ApiException {
       return local;
     }
+  }
+
+  /// Namesakes are told apart by the date of birth.
+  String _label(Map<String, dynamic> person, List<Map<String, dynamic>> people) {
+    final name = '${person['name']}';
+    final date = parseDate('${person['day']}', '${person['month']}', '${person['year']}');
+    if (date == null || people.where((p) => '${p['name']}'.trim() == name.trim()).length < 2) return name;
+    return '$name · ${formatDate(date, ref.read(settingsProvider).lang)}';
   }
 
   @override
@@ -216,7 +225,7 @@ class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
                   for (final person in people)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      title: Text('${person['name']}'),
+                      title: Text(_label(person, people)),
                       subtitle: Text(l.newForPerson),
                       leading: const Icon(Icons.add),
                       trailing: IconButton(
@@ -260,7 +269,11 @@ class SettingsScreen extends ConsumerWidget {
           Panel(
             child: Column(
               children: [
-                link(Icons.account_circle_outlined, l.signInTitle, '/signin'),
+                link(
+                  Icons.account_circle_outlined,
+                  ref.read(apiProvider).signedIn ? l.myAccount : l.signInTitle,
+                  '/signin',
+                ),
                 link(Icons.people_outline, l.profiles, '/profiles'),
                 link(Icons.inbox_outlined, l.inbox, '/inbox'),
                 link(Icons.notifications_outlined, l.notificationSettings, '/notification-settings'),

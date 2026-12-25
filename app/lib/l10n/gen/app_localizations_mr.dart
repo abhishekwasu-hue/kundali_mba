@@ -1507,6 +1507,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get reportQuestionsAbout => 'तुमच्या पाच प्रश्नांपर्यंत कुंडलीनुसार उत्तरे.';
 
   @override
+  String get reportVastu => 'वास्तु अहवाल';
+
+  @override
   String get planMonthly => 'मासिक सदस्यता';
 
   @override
@@ -4533,4 +4536,28 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get vastuFact_entrance_unclear => 'दाराची अस्पष्ट दिशा';
+
+  @override
+  String get myAccount => 'माझे खाते';
+
+  @override
+  String get book_bphs => 'बृहत्पाराशरहोराशास्त्र';
+
+  @override
+  String get book_saravali => 'सारावली';
+
+  @override
+  String get book_phaladeepika => 'फलदीपिका';
+
+  @override
+  String get book_chapter => 'अध्याय';
+
+  @override
+  String get book_verse => 'श्लोक';
+
+  @override
+  String get book_and => 'आणि';
+
+  @override
+  String get web_notFound => 'हे पान सापडले नाही.';
 }

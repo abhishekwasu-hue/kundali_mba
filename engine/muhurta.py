@@ -302,13 +302,21 @@ def day_windows(
             continue
         score = 50 + sum(r.points for r in reasons)
         last = out[-1] if out else None
-        if last and last.end.astimezone(UTC) == a and [r.id for r in last.reasons] == [r.id for r in reasons]:
+        adjoins = last is not None and last.end.astimezone(UTC) == a
+        same = adjoins and [r.id for r in last.reasons] == [r.id for r in reasons]
+        # Noon, where one Choghadiya hands over to the next, is the middle of Abhijit: left apart, its two halves are
+        # each shorter than the shortest window. They are one window, told with the weaker half's reasons.
+        abhijit = adjoins and all(any(r.id == "abhijit" for r in rs) for rs in (last.reasons, reasons))
+        if same or (abhijit and score >= last.score):
             last.end = b.astimezone(tz)
             continue
+        first = a
+        if abhijit:
+            first = out.pop().start
         out.append(
             Window(
                 date=p.date,
-                start=a.astimezone(tz),
+                start=first.astimezone(tz),
                 end=b.astimezone(tz),
                 score=score,
                 tithi=TITHIS[_running(p.tithi, middle).number - 1],
