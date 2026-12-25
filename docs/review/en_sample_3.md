@@ -158,7 +158,7 @@ November 2028 to January 2030: a favourable time to move ahead; work on simplici
 
 January 2030 to March 2033: a favourable time to move ahead; work on relationships, creativity and balance. Request the responsibility you have been preparing for in this window (Venus dasha).
 
-March 2033 to February 2034: a favourable time to move ahead; work on leadership and clear decisions. Prepare thoroughly for any interview about study or travel in this interval (Sun dasha).
+March 2033 to February 2034: a time to prepare and plan; work on leadership and clear decisions. Prepare thoroughly for any interview about study or travel in this interval (Sun dasha).
 
 February 2034 to September 2035: a favourable time to move ahead; work on peace of mind and home. Stand up for your case with good evidence during this window (Moon dasha).
 

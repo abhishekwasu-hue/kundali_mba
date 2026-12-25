@@ -166,7 +166,7 @@ October 2029 to August 2030: a favourable time to move ahead; work on knowledge,
 
 August 2030 to October 2032: a time to prepare and plan; work on learning, writing and communication. Sort invitations by usefulness in this interval and decline the rest kindly (Mercury dasha).
 
-October 2032 to December 2036: a favourable time to move ahead; work on peace of mind and home. Confirm expectations with partners before this busy interval gets under way (Moon dasha).
+October 2032 to September 2036: a favourable time to move ahead; work on peace of mind and home. Confirm expectations with partners before this busy interval gets under way (Moon dasha).
 
 ## Planets today and in the coming months
 

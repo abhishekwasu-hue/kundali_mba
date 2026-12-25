@@ -81,7 +81,7 @@ def render_html(document: dict, lang: str, theme: str = "light") -> str:
         lang=lang, theme=theme, font_css=Markup(_font_css()), doc=document, part1=part1, header=header,  # noqa: S704
         birth=birth, charts=charts, t=t, d=d, n=n, i18n=i18n,
         sav_svg=Markup(charts_svg.sav_chart(part1["sav"], lang)),  # noqa: S704
-        shadbala_svg=Markup(charts_svg.shadbala_chart(part1["shadbala"], lang)),  # noqa: S704
+        shadbala_svg=Markup(charts_svg.shadbala_chart(part1["shadbala"], lang)) if part1["shadbala"] else "",  # noqa: S704
     )  # fmt: skip
     return _plain_dashes(html, lang)
 

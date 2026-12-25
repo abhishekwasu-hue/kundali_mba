@@ -402,6 +402,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
           title: l.shadbalaTitle,
           child: Column(
             children: [
+              // Shadbala changes with the hour of birth
+              if ((part1['header'] as Map)['time_unknown'] == true) Text(l.strengthNeedsTime),
               for (final r in (part1['shadbala'] as List).cast<Map<String, dynamic>>())
                 Bar(
                   label: planetName(r['id'] as String, lang),

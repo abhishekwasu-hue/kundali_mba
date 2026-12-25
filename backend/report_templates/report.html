@@ -97,7 +97,7 @@ svg { width: 100%; height: auto; }
 {% endfor %}
 </table></div>
 
-<div class="keep"><h2>{{ t("shadbalaTitle") }}</h2>{{ shadbala_svg }}</div>
+<div class="keep"><h2>{{ t("shadbalaTitle") }}</h2>{% if unknown %}<p>{{ t("strengthNeedsTime") }}</p>{% else %}{{ shadbala_svg }}{% endif %}</div>
 
 <div class="keep"><h2>{{ t("houseScores") }}</h2>
 <table>
