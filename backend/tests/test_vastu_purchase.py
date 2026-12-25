@@ -75,8 +75,14 @@ def test_nothing_is_sold_while_a_switch_is_off_or_there_is_no_price(client, admi
     refused(client.post(f"{API}/quotes", json=quote, headers=user), 404, "featureOff")  # paid_reports is on
     flags(vastu_report=True)
     offer = ok(client.get(f"{V}/properties/{pid}/report", headers=user))
-    assert offer == {"product_id": "vastu", "price_paise": None, "currency": "INR", "on_sale": False, "orders": [],
-                     "waiting": False}
+    assert offer == {
+        "product_id": "vastu",
+        "price_paise": None,
+        "currency": "INR",
+        "on_sale": False,
+        "orders": [],
+        "waiting": False,
+    }
     refused(client.post(f"{API}/quotes", json=quote, headers=user), 409, "priceUnavailable")
     ok(save_plan(client, user, pid, HOUSE))
     refused(buy(client, user, pid), 409, "priceUnavailable")
