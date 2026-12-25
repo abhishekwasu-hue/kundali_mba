@@ -94,7 +94,7 @@ Based on: lord of the house of self in the house of fortune, as seen earlier; yo
 
 Yes, your chart supports a business of your own, provided you keep this in place: extra preparation and patience. Employment and business are both open, so try a side venture first. Jupiter is weaker in the D10 chart, so keep building the skill. Jupiter, lord of the house of partnership, is strong, which gives your efforts a firm base.
 
-Mercury is under strain, so prepare more and do not rush. Favourable periods for business: October 2026 - March 2032 [continues], running now.
+In the birth chart Mercury is under strain, so prepare more and do not rush. Favourable periods for business: October 2026 - March 2032 [continues], running now.
 
 Write the plan, test it on a few paying customers and take professional advice.
 
