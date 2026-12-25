@@ -188,8 +188,14 @@ def apply(db: DB, me: Me, body: ApplicationIn):
 
 
 @router.get("/status")
-def status(db: DB, me: Me):
-    return status_view(db, my_astrologer(db, me))
+def status(db: DB, me: Me, probe: bool = False):
+    """`probe`: the apply screen asks whether there is an application at all, and "no" is not an error."""
+    try:
+        return status_view(db, my_astrologer(db, me))
+    except HTTPException as refused:
+        if probe and refused.detail == "notAstrologer":
+            return {"applied": False}
+        raise
 
 
 @router.get("/test")

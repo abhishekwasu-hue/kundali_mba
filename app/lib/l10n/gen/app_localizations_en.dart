@@ -4539,4 +4539,28 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vastuFact_entrance_unclear => 'unclear door direction';
+
+  @override
+  String get myAccount => 'My account';
+
+  @override
+  String get book_bphs => 'BPHS';
+
+  @override
+  String get book_saravali => 'Saravali';
+
+  @override
+  String get book_phaladeepika => 'Phaladeepika';
+
+  @override
+  String get book_chapter => 'ch.';
+
+  @override
+  String get book_verse => 'v.';
+
+  @override
+  String get book_and => 'and';
+
+  @override
+  String get web_notFound => 'This page was not found.';
 }

@@ -160,7 +160,8 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       final id = await api.createKundli(requestOf(d, use24h: use24h));
       // keep the person for the next kundli; consents are asked again
       final people = (jsonDecode(prefs.getString('people') ?? '[]') as List).cast<Map<String, dynamic>>()
-        ..removeWhere((p) => p['name'] == d['name'])
+        // a namesake born on another day or elsewhere is another person
+        ..removeWhere((p) => samePerson(p, d))
         ..add({...d, 'report_date': null, 'consent_age': false, 'consent_storage': false});
       await prefs.setString('people', jsonEncode(people));
       if (api.signedIn) {
@@ -278,9 +279,9 @@ class _FormScreenState extends ConsumerState<FormScreen> {
               );
               if (picked != null) {
                 _set(() {
-                  d['day'] = '${picked.day}';
-                  d['month'] = '${picked.month}';
-                  d['year'] = '${picked.year}';
+                  d['day'] = digits(picked.day, lang);
+                  d['month'] = digits(picked.month, lang);
+                  d['year'] = digits(picked.year, lang);
                   _version++;
                 }, birth: true);
               }

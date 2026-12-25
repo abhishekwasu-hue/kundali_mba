@@ -1795,5 +1795,20 @@
  "vastuNotAccepted": "The server did not accept this part: {part}. Change it and the plan will be saved again.",
  "vastuPartOther": "something in the plan",
  "vastuFloorNotSaved": "{floor}: changes are not saved. {reason}",
- "vastuFact_entrance_unclear": "unclear door direction"
+ "vastuFact_entrance_unclear": "unclear door direction",
+ "myAccount": "My account",
+ "book_bphs": "BPHS",
+ "book_saravali": "Saravali",
+ "book_phaladeepika": "Phaladeepika",
+ "book_chapter": "ch.",
+ "book_verse": "v.",
+ "book_and": "and",
+ "web_notFound": "This page was not found.",
+ "adm_f_lines": "Items",
+ "adm_f_address": "Address",
+ "adm_f_return_reason": "Return reason",
+ "adm_f_price_paise": "Price",
+ "adm_f_state": "State",
+ "adm_f_booked": "Booked",
+ "adm_f_created_at": "Created"
 }

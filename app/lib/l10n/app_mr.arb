@@ -2157,5 +2157,13 @@
    }
   }
  },
- "vastuFact_entrance_unclear": "दाराची अस्पष्ट दिशा"
+ "vastuFact_entrance_unclear": "दाराची अस्पष्ट दिशा",
+ "myAccount": "माझे खाते",
+ "book_bphs": "बृहत्पाराशरहोराशास्त्र",
+ "book_saravali": "सारावली",
+ "book_phaladeepika": "फलदीपिका",
+ "book_chapter": "अध्याय",
+ "book_verse": "श्लोक",
+ "book_and": "आणि",
+ "web_notFound": "हे पान सापडले नाही."
 }

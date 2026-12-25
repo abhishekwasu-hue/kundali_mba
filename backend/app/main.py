@@ -123,6 +123,9 @@ def create_app() -> FastAPI:
         path = request.url.path
         if request.method == "GET" and path.endswith("/pdf") and "text/html" in request.headers.get("accept", ""):
             return refusal_page(request, error)
+        if request.method == "GET" and error.status_code == 404:
+            if page := site.not_found(path, request.headers.get("accept", "")):
+                return page
         return await http_exception_handler(request, error)
 
     # A request keeps its database connection while it waits for a thread. With more requests in progress than

@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
 
@@ -88,7 +89,7 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
           maxLength: 60,
           decoration: InputDecoration(
             labelText: widget.label ?? l.birthPlace,
-            helperText: l.placeHint,
+            helperText: _chosen == null ? l.placeHint : null,
             counterText: '',
             errorText: _error ?? widget.errorText,
             prefixIcon: const Icon(Icons.place_outlined),
@@ -98,11 +99,14 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
           ListTile(
             leading: Icon(Icons.check_circle, color: context.tokens.strength),
             title: Text(['${_chosen!['name']}', _where(_chosen!)].where((v) => v.isNotEmpty).join(', ')),
-            subtitle: Text(
-              '${(_chosen!['latitude'] as num).toStringAsFixed(3)}, '
-              '${(_chosen!['longitude'] as num).toStringAsFixed(3)}'
-              '${_chosen!['timezone'] == null ? '' : ' · ${l.timezone}: ${_chosen!['timezone']}'}',
-            ),
+            // a saved place may hold a name only
+            subtitle: _chosen!['latitude'] == null || _chosen!['longitude'] == null
+                ? null
+                : Text(
+                    '${digits((_chosen!['latitude'] as num).toStringAsFixed(3), ref.watch(settingsProvider).lang)}, '
+                    '${digits((_chosen!['longitude'] as num).toStringAsFixed(3), ref.watch(settingsProvider).lang)}'
+                    '${_chosen!['timezone'] == null ? '' : ' · ${l.timezone}: ${_chosen!['timezone']}'}',
+                  ),
           )
         else if (_results != null && _results!.isEmpty)
           Padding(padding: const EdgeInsets.all(8), child: Text(l.placeNotFound))

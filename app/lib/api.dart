@@ -4,6 +4,8 @@ import 'dart:typed_data';
 import 'package:http/http.dart' as http;
 import 'package:shared_preferences/shared_preferences.dart';
 
+import 'form_model.dart';
+
 /// Same origin on the web; the Android build passes --dart-define=API_BASE=https://domain/api/v1.
 const apiBase = String.fromEnvironment('API_BASE', defaultValue: '/api/v1');
 
@@ -228,7 +230,9 @@ class Api {
 
   /// One profile per name in the account; saving the same name again replaces it.
   Future<void> saveProfile(Map<String, dynamic> profile) async {
-    final same = (await profiles()).where((p) => p['name'] == profile['name']).firstOrNull;
+    // never over a namesake: two people of one name are two profiles
+    final key = profileKey(profile);
+    final same = (await profiles()).where((p) => profileKey(p) == key).firstOrNull;
     await writeProfile(same?['id'] as String?, {
       // a replace must not undo what was chosen in the profile editor
       if (same != null) ...{

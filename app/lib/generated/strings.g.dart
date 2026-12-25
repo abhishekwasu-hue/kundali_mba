@@ -1349,5 +1349,13 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'vastuOutlineCrosses' => l.vastuOutlineCrosses,
       'vastuPartOther' => l.vastuPartOther,
       'vastuFact_entrance_unclear' => l.vastuFact_entrance_unclear,
+      'myAccount' => l.myAccount,
+      'book_bphs' => l.book_bphs,
+      'book_saravali' => l.book_saravali,
+      'book_phaladeepika' => l.book_phaladeepika,
+      'book_chapter' => l.book_chapter,
+      'book_verse' => l.book_verse,
+      'book_and' => l.book_and,
+      'web_notFound' => l.web_notFound,
       _ => l.somethingWrong,
     };

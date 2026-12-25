@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../api.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
@@ -10,6 +11,29 @@ import '../pages.dart';
 import '../place_field.dart';
 import 'client.dart';
 import 'common.dart';
+
+typedef _PlaceKey = (String, double?, double?, String);
+
+_PlaceKey _placeKey(Json p, String lang) =>
+    ('${p['place_name'] ?? ''}', (p['latitude'] as num?)?.toDouble(), (p['longitude'] as num?)?.toDouble(), lang);
+
+/// A property keeps the place name as it was chosen. For a name in Latin letters read in Marathi or Hindi, the
+/// gazetteer is asked for the name of that very place; null when it has none.
+final _localPlaceProvider = FutureProvider.family<String?, _PlaceKey>((ref, key) async {
+  final (name, latitude, longitude, lang) = key;
+  if (lang == 'en' || latitude == null || longitude == null || !RegExp(r'^[ -~]{2,60}$').hasMatch(name)) return null;
+  try {
+    for (final found in await ref.watch(apiProvider).searchPlaces(name, lang)) {
+      if (((found['latitude'] as num) - latitude).abs() < .01 &&
+          ((found['longitude'] as num) - longitude).abs() < .01) {
+        return found['name'] as String?;
+      }
+    }
+  } on ApiException {
+    // the name as saved will do
+  }
+  return null;
+});
 
 class VastuListScreen extends ConsumerStatefulWidget {
   const VastuListScreen({super.key});
@@ -72,7 +96,8 @@ class _ListState extends ConsumerState<VastuListScreen> {
                             subtitle: Text(
                               [
                                 vk(context, 'vastuType', p['type']),
-                                p['place_name'],
+                                ref.watch(_localPlaceProvider(_placeKey(p, ref.watch(settingsProvider).lang))).value ??
+                                    p['place_name'],
                               ].where((v) => v != null && '$v'.isNotEmpty).join(' · '),
                             ),
                             trailing: const Icon(Icons.chevron_right),

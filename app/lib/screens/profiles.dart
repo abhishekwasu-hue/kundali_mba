@@ -99,59 +99,86 @@ class _ProfilesScreenState extends ConsumerState<ProfilesScreen> with Busy {
   }
 }
 
-/// The copy of a person kept on this device (the saved list and an unfinished form): removed, or renamed.
-Future<void> _onDevice(SharedPreferences prefs, String name, {String? rename}) async {
-  bool same(Object? person) => '${(person as Map)['name']}'.trim() == name.trim();
-  final people = jsonDecode(prefs.getString('people') ?? '[]') as List;
-  if (people.any(same)) {
-    for (final person in people.where(same)) {
-      if (rename != null) (person as Map)['name'] = rename;
+/// The copy of a person kept on this device (the saved list and an unfinished form): removed, or replaced by
+/// [update]. [match] says which entries are that person.
+Future<void> _onDevice(
+  SharedPreferences prefs,
+  bool Function(Map<String, dynamic>) match, {
+  Map<String, dynamic>? update,
+}) async {
+  final people = (jsonDecode(prefs.getString('people') ?? '[]') as List).cast<Map<String, dynamic>>();
+  if (people.any(match)) {
+    if (update == null) {
+      people.removeWhere(match);
+    } else {
+      for (final person in people.where(match)) {
+        person.addAll(update);
+      }
     }
-    if (rename == null) people.removeWhere(same);
     await prefs.setString('people', jsonEncode(people));
   }
   final stored = prefs.getString('draft');
-  if (stored != null && same(jsonDecode(stored))) {
+  if (stored != null) {
     final draft = jsonDecode(stored) as Map<String, dynamic>;
-    await (rename == null ? prefs.remove('draft') : prefs.setString('draft', jsonEncode(draft..['name'] = rename)));
+    if (match({...emptyDraft('en'), ...draft})) {
+      await (update == null ? prefs.remove('draft') : prefs.setString('draft', jsonEncode(draft..addAll(update))));
+    }
   }
 }
 
-/// The offline copies of this person's reports hold the birth data: those under the name, or born when and where
-/// the person was (a report made before a rename).
-Future<void> _dropReports(SharedPreferences prefs, Map<String, dynamic> profile) async {
-  String born(Object? birth) {
-    final b = birth is Map ? birth : const {};
-    final time = '${b['birth_time']}'.split(':').take(2).join(':');
-    return '${b['birth_date']} $time ${b['latitude']} ${b['longitude']}';
-  }
+String _born(Object? birth) {
+  final b = birth is Map ? birth : const {};
+  final time = '${b['birth_time']}'.split(':').take(2).join(':');
+  return '${b['birth_date']} $time ${b['latitude']} ${b['longitude']}';
+}
 
+/// The offline copies of this person's reports hold the birth data: those born when and where the person was (a
+/// report made before a rename), and those under the name unless a [namesake] is saved too.
+Future<void> _dropReports(SharedPreferences prefs, Map<String, dynamic> profile, {bool namesake = false}) async {
   for (final key in prefs.getKeys().where((k) => k.startsWith('doc_')).toList()) {
     final report = jsonDecode(prefs.getString(key)!) as Map<String, dynamic>;
-    if ('${report['name']}'.trim() == '${profile['name']}'.trim() || born(report['birth']) == born(profile['birth'])) {
+    if ((!namesake && '${report['name']}'.trim() == '${profile['name']}'.trim()) ||
+        _born(report['birth']) == _born(profile['birth'])) {
       await prefs.remove(key);
     }
   }
 }
 
-/// Removes a saved person: the account's profiles of that name, the copy kept on this device and the offline copies
-/// of their reports.
+/// Which saved entries are [person], and whether another person of the same name is saved. Without a namesake every
+/// entry of the name is that person, however out of date its details are.
+(bool Function(Map<String, dynamic>), bool) _who(
+  SharedPreferences prefs,
+  Map<String, dynamic> person,
+  List<Map<String, dynamic>> profiles,
+) {
+  final name = '${person['name']}'.trim();
+  bool named(Map<String, dynamic> p) => '${p['name']}'.trim() == name;
+  final keys = {personKey(person), for (final p in profiles.where(named)) profileKey(p)};
+  // the device copies may be older than the account's: only the account can show that there are two
+  final local = (jsonDecode(prefs.getString('people') ?? '[]') as List).cast<Map<String, dynamic>>();
+  if (profiles.where(named).isEmpty) keys.addAll(local.where(named).map(personKey));
+  final namesake = keys.length > 1;
+  return ((p) => named(p) && (!namesake || samePerson(p, person)), namesake);
+}
+
+/// Removes a saved person: the account's profiles of them, the copy kept on this device and the offline copies of
+/// their reports. Another person of the same name stays.
 Future<void> deletePerson(Api api, Map<String, dynamic> person, {required bool use24h}) async {
-  final name = '${person['name']}';
-  if (api.signedIn) {
-    for (final p in await api.profiles()) {
-      if ('${p['name']}'.trim() != name.trim()) continue;
-      await api.deleteProfile('${p['id']}');
-      await _dropReports(api.prefs, p);
-    }
-  }
-  await _onDevice(api.prefs, name);
+  final profiles = api.signedIn ? await api.profiles() : <Map<String, dynamic>>[];
   // a person saved by an earlier version may lack a field of today's form
-  final birth = birthOf({...emptyDraft('en'), ...person}, use24h: use24h);
+  final full = {...emptyDraft('en'), ...person};
+  final (match, namesake) = _who(api.prefs, full, profiles);
+  for (final p in profiles) {
+    if (!match(draftFromProfile({'karma': full['karma'], 'questions': [], ...p}, 'en', use24h: true))) continue;
+    await api.deleteProfile('${p['id']}');
+    await _dropReports(api.prefs, p, namesake: namesake);
+  }
+  await _onDevice(api.prefs, match);
+  final birth = birthOf(full, use24h: use24h);
   await _dropReports(api.prefs, {
-    'name': name,
-    'birth': birth ?? {'birth_date': name},
-  });
+    'name': person['name'],
+    'birth': birth ?? {'birth_date': person['name']},
+  }, namesake: namesake);
 }
 
 /// `id` is 'new' for a new profile.
@@ -243,9 +270,17 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
     final ok = await run(() async {
       saved = await withStorage(context, api, () => api.writeProfile(old?['id'] as String?, body()));
     });
-    // a renamed person must not stay on the device under the old name, where deleting would miss it
-    if (saved && old != null && old['name'] != body()['name']) {
-      await _onDevice(prefs, '${old['name']}', rename: '${body()['name']}');
+    // the copy on the device must not keep the old name or birth details, where deleting would miss it
+    if (saved && old != null) {
+      final was = profileKey(old);
+      await _onDevice(
+        prefs,
+        (p) => personKey(p) == was,
+        update: {
+          for (final k in ['name', 'gender', 'day', 'month', 'year', 'hour', 'minute', 'pm', 'time_accuracy', 'place'])
+            k: d[k],
+        },
+      );
     }
     if (saved && mounted) toast(l.saved);
     if (ok && saved && mounted) _leave();
@@ -258,9 +293,17 @@ class _EditorState extends ConsumerState<_Editor> with Busy {
     if (!await confirm(context, l.deleteProfile, l.deleteProfileAsk, l.remove)) return;
     final prefs = ref.read(prefsProvider);
     final deleted = await run(() async {
-      await ref.read(apiProvider).deleteProfile('${widget.profile!['id']}');
-      await _onDevice(prefs, '${widget.profile!['name']}');
-      await _dropReports(prefs, widget.profile!);
+      final api = ref.read(apiProvider);
+      final profile = widget.profile!;
+      final person = draftFromProfile(
+        {'karma': emptyDraft('en')['karma'], 'questions': [], ...profile},
+        'en',
+        use24h: ref.read(settingsProvider).use24h,
+      );
+      final (match, namesake) = _who(prefs, person, await api.profiles());
+      await api.deleteProfile('${profile['id']}');
+      await _onDevice(prefs, match);
+      await _dropReports(prefs, profile, namesake: namesake);
     });
     if (deleted && mounted) _leave();
   }

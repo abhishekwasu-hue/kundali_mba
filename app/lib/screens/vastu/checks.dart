@@ -27,9 +27,17 @@ class ChecksTab extends ConsumerWidget {
             // not during the build that started this load: saving tells its listeners at once
             await null;
             await plan.flush();
-            return ref.read(vastuApiProvider).checks(plan.propertyId, lang);
+            final api = ref.read(vastuApiProvider);
+            final reply = await api.checks(plan.propertyId, lang);
+            // the reply names its floor, which need not be the one on the screen: its rooms give the numbers
+            final floor = reply['floor'];
+            var rooms = plan.rooms;
+            if (floor is int && floor != plan.floor) {
+              rooms = asJson((await api.plan(plan.propertyId, floor))?['plan'])['rooms'] as List? ?? const [];
+            }
+            return {...reply, 'plan_rooms': rooms};
           },
-          builder: (context, data) => ChecksView(data: data),
+          builder: (context, data) => ChecksView(data: data, rooms: jsonList(data['plan_rooms'])),
         ),
       ],
     );
@@ -61,9 +69,12 @@ class SavedNote extends StatelessWidget {
 
 /// The reply of `GET /checks` (also the snapshot an expert sees): counts first, strengths, then what to look at.
 class ChecksView extends ConsumerWidget {
-  const ChecksView({super.key, required this.data});
+  const ChecksView({super.key, required this.data, this.rooms = const []});
 
   final Json data;
+
+  /// The rooms of the plan that was checked, in its order: `room_indices` of a result are places in this list.
+  final List<Json> rooms;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -75,6 +86,12 @@ class ChecksView extends ConsumerWidget {
     final missing = jsonList(data['not_checked']);
     final strengths = jsonList(summary['strengths']);
     final lookAt = jsonList(summary['look_at']);
+    // which room, when the plan holds several of one kind
+    String which(Json r) => [
+      for (final i in r['room_indices'] as List? ?? const [])
+        if (i is int && i >= 0 && i < rooms.length && rooms.where((x) => x['type'] == rooms[i]['type']).length > 1)
+          _numbered(context, 'vastuRoom', rooms[i]['type'], i, lang),
+    ].join(', ');
     return Column(
       crossAxisAlignment: CrossAxisAlignment.stretch,
       children: [
@@ -98,7 +115,7 @@ class ChecksView extends ConsumerWidget {
             title: l.vastuStrengths,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [for (final r in strengths) _Result(r, 'favourable')],
+              children: [for (final r in strengths) _Result(r, 'favourable', which: which(r))],
             ),
           ),
         if (lookAt.isNotEmpty)
@@ -106,7 +123,7 @@ class ChecksView extends ConsumerWidget {
             title: l.vastuLookAt,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.stretch,
-              children: [for (final r in lookAt) _Result(r, 'needs_attention', step: true)],
+              children: [for (final r in lookAt) _Result(r, 'needs_attention', step: true, which: which(r))],
             ),
           ),
         if (data['ladder'] is List)
@@ -148,7 +165,7 @@ class ChecksView extends ConsumerWidget {
                 ),
                 childrenPadding: const EdgeInsets.all(12),
                 expandedCrossAxisAlignment: CrossAxisAlignment.stretch,
-                children: [for (final r in results.where((r) => r['band'] == band)) _Result(r, band)],
+                children: [for (final r in results.where((r) => r['band'] == band)) _Result(r, band, which: which(r))],
               ),
             ),
         if (missing.isNotEmpty)
@@ -179,10 +196,10 @@ String _numbered(BuildContext context, String group, Object? id, Object? index, 
     '${vk(context, group, id)}${index is int ? ' (${digits(index + 1, lang)})' : ''}';
 
 class _Result extends StatelessWidget {
-  const _Result(this.result, this.band, {this.step = false});
+  const _Result(this.result, this.band, {this.step = false, this.which = ''});
 
   final Json result;
-  final String band;
+  final String band, which;
   final bool step;
 
   @override
@@ -195,6 +212,7 @@ class _Result extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           BandTag('${r['band'] ?? band}', text: vk(context, 'vastuCategory', r['category'])),
+          if (which.isNotEmpty) Text(which, style: context.text.titleSmall),
           Text('${r['text'] ?? r['text_id'] ?? ''}'),
           if (fear != null) Text('$fear'),
           if (step && r['step'] != null)
