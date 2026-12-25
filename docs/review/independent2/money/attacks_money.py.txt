@@ -1,0 +1,236 @@
+# ruff: noqa
+"""Reviewer attacks on the money paths (PostgreSQL, fake gateway). Prints observations; asserts only the safe ones."""
+
+import json
+import threading
+
+from sqlalchemy import func, select
+
+from backend.app import db, pdf, security
+from backend.app.money import core, reconcile, reports
+from backend.app.money import models as m
+from backend.tests.test_money import (admin, alerts, balance, books_agree, captured, client, count, coupons, hook, key,
+                                      needs_pg, order, profile, recharge, refund, settle, sign_in, uid, user)
+from backend.tests.test_money import trusted_web
+from backend.tests.test_vastu import API, HOUSE, V, flags, needs_engine, new_property, ok, refused, save_plan
+from backend.tests.test_vastu_purchase import PRICE, buy, download, price, ready_to_sell, status, work
+
+
+def show(*a):
+    print("OBS", *a, flush=True)
+
+
+def test_A_flags_off_by_default(client, monkeypatch):
+    with db.session() as s:
+        s.query(db.FeatureFlag).delete()
+        s.commit()
+    u = sign_in(client, monkeypatch, "flags@example.com")
+    calls = [
+        ("POST", "/quotes", {"product": "report", "product_id": "career", "platform": "web"}),
+        ("POST", "/quotes", {"product": "report", "product_id": "vastu", "platform": "web"}),
+        ("POST", "/quotes", {"product": "subscription", "product_id": "monthly", "platform": "web"}),
+        ("POST", "/quotes", {"product": "wallet_recharge", "amount_paise": 50000, "platform": "web"}),
+        ("POST", "/me/wallet/recharges", {"quote_id": "x"}),
+        ("POST", "/reports/orders", {"report_id": "career", "profile_ids": ["x"], "platform": "web"}),
+        ("POST", "/subscriptions", {"plan_id": "monthly", "platform": "web"}),
+        ("POST", "/store/orders", {"platform": "web", "lines": [{"item_id": "x", "qty": 1}], "expected_total_paise": 1,
+                                   "address": {"name": "Rohan", "phone": "9800000000"}}),
+        ("POST", "/live/sessions/x/orders", {"platform": "web"}),
+        ("POST", "/sessions", {"astrologer_id": "x", "platform": "web"}),
+        ("POST", "/appointments", {"astrologer_id": "x", "platform": "web", "start": "2027-01-01T10:00:00Z"}),
+        ("POST", "/vastu/properties/x/report/orders", {"platform": "web"}),
+    ]
+    for method, path, body in calls:
+        r = client.request(method, API + path, json=body, headers={**u, **key()})
+        show("flags-off", path, body.get("product", ""), r.status_code, r.text[:80])
+        assert r.status_code == 404
+
+
+def test_B_no_price_is_shipped(client, monkeypatch):
+    with db.session() as s:
+        for n in ("subscriptions", "paid_reports", "vastu_report"):
+            s.merge(db.FeatureFlag(name=n, enabled=True))
+        s.commit()
+    u = sign_in(client, monkeypatch, "np@example.com")
+    for p, i in [("report", x) for x in ("career", "family", "year", "questions", "vastu")] + [("subscription", "monthly"), ("subscription", "yearly")]:
+        r = client.post(f"{API}/quotes", json={"product": p, "product_id": i, "platform": "web"}, headers=u)
+        show("noprice", i, r.status_code, r.json().get("detail"))
+        assert r.status_code == 409
+
+
+def test_C_replay_and_cross_account(client, monkeypatch, admin, user):
+    a = recharge(client, user, 50000)
+    other = sign_in(client, monkeypatch, "b@example.com")
+    b = recharge(client, other, 50000, pay=False)
+    # replay with a fresh (unsigned) event id header
+    for n in range(3):
+        captured(client, a, payment_id=a["pay_id"], event_id=f"replay{n}")
+    assert balance(client, user) == 50000 and count(m.Invoice) == 1
+    # the same gateway payment id presented for the other account's order
+    captured(client, b, payment_id=a["pay_id"])
+    show("cross-account reuse balances", balance(client, user), balance(client, other), alerts())
+    assert balance(client, other) == 0
+    # tampered amount
+    pay = {"id": "pay_low", "order_id": b["gateway"]["order_id"], "amount": 100, "currency": "INR"}
+    hook(client, "payment.captured", {"payment": pay})
+    show("underpay balance", balance(client, other), alerts())
+    assert balance(client, other) == 0
+    hook(client, "payment.captured", {"payment": pay}, signature="0" * 64, expect=400)
+    for q in (f"/me/invoices",):
+        inv = client.get(API + q, headers=user).json()["items"][0]["id"]
+        assert client.get(f"{API}/me/invoices/{inv}", headers=other).status_code == 404
+    books_agree()
+
+
+@needs_pg
+def test_D_races(client, monkeypatch, admin, user, trusted_web):
+    r = recharge(client, user, 50000, platform="web")
+    pid = profile(client, user)
+    out = []
+
+    def go():
+        body = {"report_id": "career", "profile_ids": [pid], "platform": "web", "lang": "en", "pay_with": "wallet"}
+        out.append(client.post(f"{API}/reports/orders", json=body, headers={**user, **key()}).status_code)
+
+    ts = [threading.Thread(target=go) for _ in range(6)]
+    [t.start() for t in ts]; [t.join() for t in ts]
+    show("6 parallel wallet buys of 19900 with 50000", sorted(out), balance(client, user))
+    assert out.count(201) == 2 and balance(client, user) == 50000 - 2 * 19900
+    out.clear()
+
+    def give():
+        body = {"payment_id": r["payment_id"], "amount_paise": 8000, "reason": "race"}
+        out.append(client.post(f"{API}/admin/refunds", json=body, headers={**admin, **key()}).status_code)
+
+    ts = [threading.Thread(target=give) for _ in range(6)]
+    [t.start() for t in ts]; [t.join() for t in ts]
+    show("6 parallel refunds of 8000 with 10200 left", sorted(out), balance(client, user))
+    assert out.count(201) == 1
+    books_agree()
+
+
+@needs_engine
+def test_E_vastu_after_payment(client, monkeypatch, admin, user):
+    pid = ready_to_sell(client, admin, user)
+    # second purchase while the first is paid for but the report is not yet written / not yet confirmed
+    first = ok(buy(client, user, pid), 201)
+    offer = ok(client.get(f"{V}/properties/{pid}/report", headers=user))
+    show("offer while awaiting webhook", offer["on_sale"], offer["orders"])
+    second = ok(buy(client, user, pid), 201)
+    captured(client, first["payment"]); captured(client, second["payment"])
+    show("two paid orders for one property+lang", count(m.ReportOrder, m.ReportOrder.status == "queued"),
+         count(m.Payment, m.Payment.status == "paid"))
+    third = buy(client, user, pid)
+    show("third buy while two are queued ->", third.status_code)
+    work()
+    k = ok(client.get(f"{V}/properties/{pid}/report/pdf-key", headers=user))["key"]
+    monkeypatch.setattr(pdf, "html_to_pdf", lambda html: b"%PDF-fake")
+    show("download by key", client.get(f"{V}/properties/{pid}/report/pdf?key={k}").status_code)
+    for o in (first, second):
+        refund(client, admin, o["payment"]["payment_id"], PRICE)
+    settle()
+    show("after full refunds: by key", client.get(f"{V}/properties/{pid}/report/pdf?key={k}").status_code,
+         "by order", client.get(f"{API}/reports/orders/{first['order']['id']}/pdf", headers=user).status_code,
+         "demo", client.get(f"{V}/properties/{pid}/report/pdf?demo=1", headers=user).status_code)
+
+
+@needs_engine
+def test_F_vastu_plan_removed_after_payment(client, monkeypatch, admin, user):
+    pid = ready_to_sell(client, admin, user)
+    made = ok(buy(client, user, pid), 201)
+    captured(client, made["payment"])
+    floor = json.dumps(None)
+    plan = ok(client.get(f"{V}/properties/{pid}", headers=user))
+    floors = [0]
+    show("floors", floors)
+    for f in floors:
+        r = client.delete(f"{V}/properties/{pid}/plans/{f}", headers=user)
+        show("delete floor after paying", r.status_code, r.text[:100])
+    work()
+    with db.session() as s:
+        o = s.get(m.ReportOrder, made["order"]["id"])
+        p = s.get(m.Payment, made["payment"]["payment_id"])
+        show("order", o.status, "attempts", o.attempts, "payment", p.status, "refunds", count(m.Refund), alerts())
+        if o.status == "ready":
+            pass
+    from datetime import timedelta
+    for n in range(1, 8):
+        with db.session() as s:
+            reports.run_one(s, db.now() + timedelta(days=n))
+    with db.session() as s:
+        o = s.get(m.ReportOrder, made["order"]["id"])
+        show("after 7 worker passes", o.status, o.attempts, "payment",
+             s.get(m.Payment, made["payment"]["payment_id"]).status, "refunds", count(m.Refund), alerts())
+    offer = ok(client.get(f"{V}/properties/{pid}/report", headers=user))
+    show("offer after failure", offer["on_sale"], [o["status"] for o in offer["orders"]])
+
+
+def test_G_coupon_race(client, monkeypatch, admin, user):
+    coupons({"ONCE": {"percent_off": 50, "total_uses": 1}})
+    people = []
+    for n in range(4):
+        security.limiter.clear()
+        people.append(sign_in(client, monkeypatch, f"c{n}@example.com"))
+    profs = [profile(client, p) for p in people]
+    out = []
+
+    def go(p, pr):
+        body = {"report_id": "career", "profile_ids": [pr], "platform": "web", "coupon": "once"}
+        out.append(client.post(f"{API}/reports/orders", json=body, headers={**p, **key()}).status_code)
+
+    ts = [threading.Thread(target=go, args=x) for x in zip(people, profs)]
+    [t.start() for t in ts]; [t.join() for t in ts]
+    show("5 buyers, coupon total_uses=1", sorted(out))
+    assert out.count(201) == 1
+
+
+def test_H_dispute_then_report(client, monkeypatch, admin, user):
+    pid = profile(client, user)
+    made = order(client, user, pid)
+    pay = captured(client, made["payment"])
+    d = {"id": "disp_1", "payment_id": pay, "amount": made["payment"]["amount_paise"]}
+    hook(client, "payment.dispute.created", {"dispute": d, "payment": {"id": pay}})
+    a = client.post(f"{API}/admin/refunds", json={"payment_id": made["payment"]["payment_id"], "amount_paise": 100,
+                    "reason": "during dispute"}, headers={**admin, **key()})
+    show("staff refund during dispute", a.status_code, a.json().get("detail"))
+    hook(client, "payment.dispute.lost", {"dispute": d, "payment": {"id": pay}})
+    with db.session() as s:
+        show("after lost", s.get(m.ReportOrder, made["order"]["id"]).status,
+             s.get(m.Payment, made["payment"]["payment_id"]).status, count(m.CreditNote))
+    books_agree()
+
+
+def settle():
+    with db.session() as s:
+        core.settle(s)
+
+
+@needs_engine
+def test_I_vastu_outline_removed_after_payment(client, monkeypatch, admin, user):
+    pid = ready_to_sell(client, admin, user)
+    made = ok(buy(client, user, pid), 201)
+    captured(client, made["payment"])
+    r = save_plan(client, user, pid, {**HOUSE, "outline": None, "rooms": [], "entrance": None}, version=1)
+    show("empty the plan after paying", r.status_code, r.text[:120])
+    work()
+    with db.session() as s:
+        o = s.get(m.ReportOrder, made["order"]["id"])
+        show("order after emptied plan", o.status, o.attempts, "payment",
+             s.get(m.Payment, made["payment"]["payment_id"]).status, "refunds", count(m.Refund), alerts())
+
+
+def test_J_delete_property_or_consent_after_payment(client, monkeypatch, admin, user):
+    pid = ready_to_sell(client, admin, user)
+    made = ok(buy(client, user, pid), 201)
+    captured(client, made["payment"])
+    r = client.delete(f"{V}/properties/{pid}", headers=user)
+    settle()
+    with db.session() as s:
+        show("delete property while queued", r.status_code, s.get(m.ReportOrder, made["order"]["id"]).status,
+             s.get(m.Payment, made["payment"]["payment_id"]).status)
+    books_agree()
+
+
+def test_K_partner_and_astrologer_share_utr(client):
+    from backend.app.consult.models import Payout
+    show("payout uniqueness indexes", [i.name for i in Payout.__table__.indexes])
