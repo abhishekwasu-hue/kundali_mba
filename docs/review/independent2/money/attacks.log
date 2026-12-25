@@ -1,0 +1,44 @@
+backend/tests/test_zz_review2_money.py OBS flags-off /quotes report 404 {"detail":"featureOff"}
+OBS flags-off /quotes report 404 {"detail":"featureOff"}
+OBS flags-off /quotes subscription 404 {"detail":"featureOff"}
+OBS flags-off /quotes wallet_recharge 404 {"detail":"featureOff"}
+OBS flags-off /me/wallet/recharges  404 {"detail":"featureOff"}
+OBS flags-off /reports/orders  404 {"detail":"featureOff"}
+OBS flags-off /subscriptions  404 {"detail":"featureOff"}
+OBS flags-off /store/orders  404 {"detail":"featureOff"}
+OBS flags-off /live/sessions/x/orders  404 {"detail":"featureOff"}
+OBS flags-off /sessions  404 {"detail":"featureOff"}
+OBS flags-off /appointments  404 {"detail":"featureOff"}
+OBS flags-off /vastu/properties/x/report/orders  404 {"detail":"featureOff"}
+.OBS noprice career 409 priceUnavailable
+OBS noprice family 409 priceUnavailable
+OBS noprice year 409 priceUnavailable
+OBS noprice questions 409 priceUnavailable
+OBS noprice vastu 409 priceUnavailable
+OBS noprice monthly 409 priceUnavailable
+OBS noprice yearly 409 priceUnavailable
+.OBS cross-account reuse balances 50000 0 {'duplicatePayment'}
+OBS underpay balance 0 {'duplicatePayment', 'amountMismatch'}
+.OBS 6 parallel wallet buys of 19900 with 50000 [201, 201, 409, 409, 409, 409] 10200
+OBS 6 parallel refunds of 8000 with 10200 left [201, 409, 409, 409, 409, 409] 2200
+.OBS offer while awaiting webhook True []
+OBS two paid orders for one property+lang 2 2
+OBS third buy while two are queued -> 201
+OBS download by key 200
+OBS after full refunds: by key 409 by order 409 demo 200
+.OBS floors [0]
+OBS delete floor after paying 204 
+OBS order queued attempts 1 payment paid refunds 0 set()
+OBS after 7 worker passes failed 5 payment paid refunds 0 {'reportFailed'}
+OBS offer after failure True ['failed']
+.OBS 5 buyers, coupon total_uses=1 [201, 422, 422, 422]
+.OBS staff refund during dispute 409 refundTooLarge
+OBS after lost refunded refunded 1
+.OBS empty the plan after paying 200 {"floor":0,"version":2,"image":null,"plan":{"units":"ft","north_deg":0.0,"rooms":[]},"disclaimer":"Traditional guidance;
+OBS order after emptied plan ready 1 payment paid refunds 0 set()
+.OBS delete property while queued 204 refunded refunded
+.OBS payout uniqueness indexes ['ix_payouts_user_id', 'ix_payouts_astrologer_id', 'ux_payouts_bank_utr', 'ix_payouts_status']
+backend/tests/test_zz_review2_utr.py OBS astrologer paid
+OBS partner payouts ['f117c79f2ab143bbbaceabd7d9762ec4']
+OBS partner release with the astrologer's UTR 200 paid
+============================= 12 passed in 34.50s ==============================
