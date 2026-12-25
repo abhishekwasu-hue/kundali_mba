@@ -2,7 +2,7 @@
 
 Written by `python tools/licenses.py --write`; do not edit by hand.
 
-## Python (production) (51)
+## Python (production) (55)
 
 | Package | Version | Licence |
 |---|---|---|
@@ -33,11 +33,15 @@ Written by `python tools/licenses.py --write`; do not edit by hand.
 | numpy | 2.5.5 | BSD-3-Clause AND 0BSD AND MIT AND Zlib AND CC0-1.0 |
 | opentelemetry-api | 1.46.2 | Apache-2.0 |
 | pg8000 | 1.31.8 | BSD License |
+| pillow | 13.0.0 | MIT-CMU |
 | playwright | 1.66.1 | Apache-2.0 |
 | pycparser | 3.12 | BSD-3-Clause |
 | pydantic | 2.14.4 | MIT |
 | pydantic-settings | 2.16.4 | MIT |
 | pydantic_core | 2.50.5 | MIT |
+| pygeomag | 1.1.0 | MIT License |
+| pypdf | 7.4.2 | BSD-3-Clause |
+| pypdfium2 | 5.16.0 | BSD-3-Clause, Apache-2.0, dependency licenses |
 | python-dateutil | 4.0.0 | BSD-3-Clause |
 | python-dotenv | 1.2.4 | BSD-3-Clause |
 | pyyaml | 6.0.5 | MIT License |

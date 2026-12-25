@@ -148,6 +148,10 @@ class Api {
   Future<void> upload(String path, Uint8List bytes, String contentType) =>
       _raw('POST', path, bytes: bytes, contentType: contentType, auth: true);
 
+  /// The same, for a route that answers with what it made of the file.
+  Future<Map<String, dynamic>> sendFile(String path, Uint8List bytes, String contentType) async =>
+      _decode(await _raw('POST', path, bytes: bytes, contentType: contentType, auth: true));
+
   Future<void> remove(String path) => _send('DELETE', path, auth: true);
 
   Future<Map<String, dynamic>> put(String path, Object body) => _send('PUT', path, body: body, auth: true);

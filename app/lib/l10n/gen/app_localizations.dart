@@ -1450,7 +1450,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. Contact: {email}'**
+  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. A kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too. Contact: {email}'**
   String privacyBody(String email);
 
   /// No description provided for @dataCredits.
@@ -8860,6 +8860,216 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'This page was not found.'**
   String get web_notFound;
+
+  /// No description provided for @uploadTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain my kundli'**
+  String get uploadTitle;
+
+  /// No description provided for @uploadIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'If you already have a kundli, add its photo or PDF and get it explained in plain words. The file is kept encrypted on our server, is not sent anywhere else, and you can delete it at any time.'**
+  String get uploadIntro;
+
+  /// No description provided for @uploadChoose.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a photo or PDF (up to 5 MB)'**
+  String get uploadChoose;
+
+  /// No description provided for @uploadWithoutFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the signs without a file'**
+  String get uploadWithoutFile;
+
+  /// No description provided for @uploadYourFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Your file'**
+  String get uploadYourFile;
+
+  /// No description provided for @uploadPage.
+  ///
+  /// In en, this message translates to:
+  /// **'Page'**
+  String get uploadPage;
+
+  /// No description provided for @uploadKnowBirth.
+  ///
+  /// In en, this message translates to:
+  /// **'I know the birth details'**
+  String get uploadKnowBirth;
+
+  /// No description provided for @uploadOnlyChart.
+  ///
+  /// In en, this message translates to:
+  /// **'I only have the chart'**
+  String get uploadOnlyChart;
+
+  /// No description provided for @uploadBirthIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'With the birth date, time and place we calculate the chart ourselves and give the full explanation.'**
+  String get uploadBirthIntro;
+
+  /// No description provided for @uploadPrefilled.
+  ///
+  /// In en, this message translates to:
+  /// **'Some details were filled in from the text of your PDF. Please check and confirm each one.'**
+  String get uploadPrefilled;
+
+  /// No description provided for @uploadNoPrefill.
+  ///
+  /// In en, this message translates to:
+  /// **'Read the details from your file and enter them below.'**
+  String get uploadNoPrefill;
+
+  /// No description provided for @uploadHour24.
+  ///
+  /// In en, this message translates to:
+  /// **'Hour (0-23)'**
+  String get uploadHour24;
+
+  /// No description provided for @uploadAlsoSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Also enter the signs from my chart (to see any difference)'**
+  String get uploadAlsoSigns;
+
+  /// No description provided for @uploadSignsIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Looking at your chart, choose the lagna sign and the sign of each planet. No degrees are needed.'**
+  String get uploadSignsIntro;
+
+  /// No description provided for @uploadSignsOnlyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Signs alone cannot tell timing, dasha or transits; they can tell nature, houses and yogas.'**
+  String get uploadSignsOnlyNote;
+
+  /// No description provided for @uploadAllSigns.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a sign for the lagna and all nine planets.'**
+  String get uploadAllSigns;
+
+  /// No description provided for @uploadExplain.
+  ///
+  /// In en, this message translates to:
+  /// **'Explain'**
+  String get uploadExplain;
+
+  /// No description provided for @uploadMake.
+  ///
+  /// In en, this message translates to:
+  /// **'Make my kundli'**
+  String get uploadMake;
+
+  /// No description provided for @uploadDiffTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Where your chart and our calculation differ'**
+  String get uploadDiffTitle;
+
+  /// No description provided for @uploadDiffNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The signs you entered match our calculation.'**
+  String get uploadDiffNone;
+
+  /// No description provided for @uploadDiffRow.
+  ///
+  /// In en, this message translates to:
+  /// **'{point}: {yours} in your chart, {ours} in our calculation.'**
+  String uploadDiffRow(String point, String yours, String ours);
+
+  /// No description provided for @uploadDiffWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'A difference like this can come from the following; it does not mean either chart is wrong:'**
+  String get uploadDiffWhy;
+
+  /// No description provided for @uploadWhyTime.
+  ///
+  /// In en, this message translates to:
+  /// **'a small difference in the birth time'**
+  String get uploadWhyTime;
+
+  /// No description provided for @uploadWhyPlace.
+  ///
+  /// In en, this message translates to:
+  /// **'a different birth place'**
+  String get uploadWhyPlace;
+
+  /// No description provided for @uploadWhyDate.
+  ///
+  /// In en, this message translates to:
+  /// **'a different date (for example a birth near midnight)'**
+  String get uploadWhyDate;
+
+  /// No description provided for @uploadWhyAyanamsa.
+  ///
+  /// In en, this message translates to:
+  /// **'a different ayanamsa (we use Lahiri)'**
+  String get uploadWhyAyanamsa;
+
+  /// No description provided for @uploadContinue.
+  ///
+  /// In en, this message translates to:
+  /// **'Make the kundli with our calculation'**
+  String get uploadContinue;
+
+  /// No description provided for @uploadSaved.
+  ///
+  /// In en, this message translates to:
+  /// **'Added kundlis'**
+  String get uploadSaved;
+
+  /// No description provided for @uploadFileOnly.
+  ///
+  /// In en, this message translates to:
+  /// **'File only'**
+  String get uploadFileOnly;
+
+  /// No description provided for @uploadReadingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your kundli explained'**
+  String get uploadReadingTitle;
+
+  /// No description provided for @uploadBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a PDF (up to 10 pages, no password), JPG, PNG or WebP file up to 5 MB.'**
+  String get uploadBadFile;
+
+  /// No description provided for @uploadLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'You have reached the limit. Delete an older one.'**
+  String get uploadLimit;
+
+  /// No description provided for @uploadNodes.
+  ///
+  /// In en, this message translates to:
+  /// **'Rahu and Ketu are always in opposite signs. Please look at your chart again.'**
+  String get uploadNodes;
+
+  /// No description provided for @uploadMercury.
+  ///
+  /// In en, this message translates to:
+  /// **'Mercury is never more than one sign from the Sun. Please look at your chart again.'**
+  String get uploadMercury;
+
+  /// No description provided for @uploadVenus.
+  ///
+  /// In en, this message translates to:
+  /// **'Venus is never more than two signs from the Sun. Please look at your chart again.'**
+  String get uploadVenus;
 }
 
 class _AppLocalizationsDelegate

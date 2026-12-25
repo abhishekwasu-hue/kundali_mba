@@ -25,6 +25,8 @@ RENDERS_PER_ADDRESS = 3  # guests are free to make, so one network address canno
 
 _gate = threading.BoundedSemaphore(AT_ONCE)
 _calc_gate = threading.BoundedSemaphore(CALCS_AT_ONCE)
+# uploaded files are opened apart from the calculations: a slow or hostile file does not make those busy
+_file_gate = threading.BoundedSemaphore(AT_ONCE)
 _calc_waiting = 0
 _calc_lock = threading.Lock()
 _renders: Counter = Counter()
@@ -44,6 +46,10 @@ def _admit(gate: threading.BoundedSemaphore):
 
 def slot():
     return _admit(_gate)
+
+
+def file_slot():
+    return _admit(_file_gate)
 
 
 @contextmanager

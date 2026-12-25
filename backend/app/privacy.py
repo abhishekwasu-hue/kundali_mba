@@ -67,9 +67,11 @@ from backend.app.money.models import (
 )
 from backend.app.notify import notify
 from backend.app.pdf import pdf_filename, render_pdf
-from backend.app.security import decrypt, encrypt_bytes, new_id
+from backend.app.security import decrypt, decrypt_bytes, encrypt_bytes, new_id
 from backend.app.staff.models import Grievance, StaffTotp, Ticket, TicketMessage
 from backend.app.store.models import StoreOrder
+from backend.app.upload.files import EXTENSIONS
+from backend.app.upload.models import KundliUpload
 from backend.app.vastu import privacy as vastu
 
 log = logging.getLogger(__name__)
@@ -164,8 +166,20 @@ def build_zip(db: Session, user_id: str) -> bytes:
                 failed.append(row.id)
         data["pdf_failed"] = failed
         vastu.add_files(db, user_id, archive)
+        _add_uploads(db, user_id, archive)
         archive.writestr("data.json", json.dumps(data, ensure_ascii=False, indent=2))
     return buffer.getvalue()
+
+
+def _add_uploads(db: Session, user_id: str, archive: zipfile.ZipFile) -> None:
+    """The uploaded kundlis, as files of the export; one file is in memory at a time."""
+    rows = db.execute(select(KundliUpload.id, KundliUpload.file_type)
+                      .where(KundliUpload.user_id == user_id, KundliUpload.file.is_not(None))
+                      .order_by(KundliUpload.created_at, KundliUpload.id)).all()  # fmt: skip
+    for number, (upload_id, kind) in enumerate(rows, 1):
+        data = db.scalar(select(KundliUpload.file).where(KundliUpload.id == upload_id))
+        if data is not None:  # deleted while the export was being made
+            archive.writestr(f"uploads/kundli-{number}.{EXTENSIONS.get(kind, 'bin')}", decrypt_bytes(data))
 
 
 def run_one_export(db: Session, at: datetime | None = None) -> bool:
@@ -234,7 +248,7 @@ def erase_stored(db: Session, user: User) -> None:
     _drop_reports(db, user.id)
     vastu.erase(db, user.id)
     saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState)
-    for model in (*saved, ProfileHistory, Profile, Kundli, Export):
+    for model in (*saved, ProfileHistory, Profile, Kundli, KundliUpload, Export):
         db.execute(delete(model).where(model.user_id == user.id))
     db.execute(delete(Notification).where(Notification.user_id == user.id, Notification.kind == "alerts"))
     user.horoscope_profile_id = None
@@ -331,6 +345,7 @@ def purge(db: Session, at: datetime | None = None) -> None:
         _remove_file(export.path)
         db.delete(export)
     db.execute(delete(HoroscopeCache).where(HoroscopeCache.expires_at < current))
+    db.execute(delete(KundliUpload).where(KundliUpload.expires_at < current))  # guests
     old = current.date() - timedelta(days=settings.horoscope_seen_keep_days)
     db.execute(delete(SentenceSeen).where(SentenceSeen.seen_on < old))
     db.execute(delete(OtpCode).where(OtpCode.expires_at < current))

@@ -15,6 +15,7 @@ from backend.app.consult import onboarding as consult_onboarding
 from backend.app.consult import routes as consult_routes
 from backend.app.money import routes as money_routes
 from backend.app.store import routes as store_routes
+from backend.app.upload import routes as upload_routes
 from backend.app.vastu import orders as vastu_orders
 from backend.app.vastu import report as vastu_report
 from backend.app.vastu import routes as vastu_routes
@@ -28,6 +29,7 @@ PATH_E = FOLDER / "E.json"
 PATH_F = FOLDER / "F.json"
 PATH_G = FOLDER / "G.json"
 PATH_V = FOLDER / "V.json"
+PATH_UPLOAD = FOLDER / "upload.json"
 
 
 def _document(title: str, *routers: APIRouter) -> str:
@@ -73,6 +75,10 @@ def document_v() -> str:
                      vastu_orders.router)
 
 
+def document_upload() -> str:
+    return _document("Own kundli upload", upload_routes.router)
+
+
 if __name__ == "__main__":
     FOLDER.mkdir(parents=True, exist_ok=True)
     PATH.write_text(document(), encoding="utf-8")
@@ -82,3 +88,4 @@ if __name__ == "__main__":
     PATH_F.write_text(document_f(), encoding="utf-8")
     PATH_G.write_text(document_g(), encoding="utf-8")
     PATH_V.write_text(document_v(), encoding="utf-8")
+    PATH_UPLOAD.write_text(document_upload(), encoding="utf-8")

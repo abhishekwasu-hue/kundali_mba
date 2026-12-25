@@ -34,6 +34,7 @@ from backend.app.staff import support as staff_support
 from backend.app.store import partners as store_partners
 from backend.app.store import routes as store_routes
 from backend.app.store import shipping as store_shipping
+from backend.app.upload import routes as upload_routes
 from backend.app.vastu import orders as vastu_orders
 from backend.app.vastu import report as vastu_report
 from backend.app.vastu import routes as vastu_routes
@@ -42,8 +43,8 @@ from backend.realtime import ticker, ws
 
 MAX_BODY = 32_000
 END_PATH = re.compile(r"/api/v1/sessions/[^/]+/end")
-# the one route that takes a file: a floor-plan image, from a sender with a genuine token
-UPLOAD_PATH = re.compile(r"/api/v1/vastu/properties/[^/]+/plans/-?\d{1,3}/image")
+# the two routes that take a file (a floor-plan image, a kundli), from a sender with a genuine token
+UPLOAD_PATH = re.compile(r"/api/v1/vastu/properties/[^/]+/plans/-?\d{1,3}/image|/api/v1/uploads")
 UPLOAD_TIMEOUTS = 6  # times the usual time to send it
 
 
@@ -166,7 +167,7 @@ def create_app() -> FastAPI:
         path, limit, wait = request.url.path, MAX_BODY, settings.body_timeout_seconds
         token = request.headers.get("authorization", "").removeprefix("Bearer ").strip()
         if request.method == "POST" and UPLOAD_PATH.fullmatch(path) and read_token(token) is not None:
-            limit, wait = vastu_routes.MAX_IMAGE, wait * UPLOAD_TIMEOUTS
+            limit, wait = vastu_routes.MAX_IMAGE, wait * UPLOAD_TIMEOUTS  # the kundli upload allows the same
         length = request.headers.get("content-length", "0")
         if not length.isdigit() or int(length) > limit:
             return JSONResponse({"detail": "request too large"}, 413)
@@ -213,6 +214,7 @@ def create_app() -> FastAPI:
     app.include_router(store_routes.router)
     app.include_router(store_partners.router)
     app.include_router(cms.router)
+    app.include_router(upload_routes.router)
     for module in (vastu_routes, vastu_shares, vastu_report, vastu_orders):
         app.include_router(module.router)
     app.include_router(staff_promo.router)

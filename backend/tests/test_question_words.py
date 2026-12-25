@@ -3,6 +3,9 @@
 import pytest
 
 from backend.narrator import questions as q
+from backend.narrator.composer import RulesNarrator
+from backend.narrator.schema import Person
+from backend.tests.conftest import make_case
 
 
 @pytest.mark.parametrize(
@@ -60,3 +63,17 @@ def test_n5_whole_words_and_stems():
     assert not q.on_subject("You are ready to begin.", "education", "en")
     assert not q.on_subject("Tradition matters to you.", "trading", "en")
     assert q.on_subject("तुमच्या पदावर लक्ष ठेवा.", "career", "mr")
+
+
+def test_a_business_answer_gives_no_health_advice():
+    """"Professional check-ups" (of one's health) had reached the answer to a business question. The name is made up."""
+    check_up = "नियमित व्यावसायिक तपासणी हा जबाबदारीने स्वतःची काळजी घेण्याचाच भाग आहे."
+    assert not q.on_subject(check_up, "career", "mr")
+    assert not q.on_subject("नियमित पेशेवर जाँच ज़िम्मेदार आत्म-देखभाल का हिस्सा है।", "career", "hi")
+    assert not q.on_subject("Routine professional check-ups are part of responsible self-care.", "career", "en")
+    assert q.on_subject("रोज थोडा व्यायाम करा.", "health", "mr")
+    chart, _, report = make_case(("1982-11-04", "06:30", 21.2574, 77.5086, "exact"))
+    person = Person(first_name="Asha", questions=[{"category": "business", "text": "व्यवसाय कसा राहील?"}])
+    answer = RulesNarrator().narrate(chart, report, person, "mr", only=["question_1"]).sections[0]
+    text = " ".join(p.text for p in answer.paragraphs)
+    assert answer.topic == "career" and "व्यावसायिक तपासणी" not in text and "व्यायाम" not in text

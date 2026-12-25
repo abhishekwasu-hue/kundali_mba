@@ -381,3 +381,33 @@ def _window_conflicts(analysis: Analysis, lang: str) -> list:
 
     sections = [s.model_dump() for s in analysis.sections]
     return audit.check_a3(SimpleNamespace(lang=lang, sections=sections))
+
+
+class SignFacts:
+    """What a reading of signs alone may mention: the signs given, and no date, period or degree at all."""
+
+    def __init__(self, signs: set[int]) -> None:
+        self.signs = signs
+        self.days: set = set()
+        self.month_years: set = set()
+        self.years: set = set()
+        self.degrees: list = []
+        self.dasha_pairs: set = set()
+        self.tones: dict = {}
+
+    def window_days(self, days: set) -> set:
+        return set()
+
+
+def validate_signs(analysis: Analysis, lang: str, signs: set[int], name: str) -> dict[str, list[str]]:
+    """The same wording and data checks as for a full report, for a reading made from signs."""
+    facts, out = SignFacts(signs), {}
+    for section in analysis.sections:
+        problems = [] if section.paragraphs else ["section is empty"]
+        for text in [section.title, *(x for p in section.paragraphs for x in (p.heading, p.text))]:
+            if name:
+                text = re.sub(rf"(?<!{_WORD}){re.escape(name)}(?!{_WORD})", "", text)
+            problems += _check_text(text, lang, facts)
+        if problems:
+            out[section.id] = list(dict.fromkeys(problems))
+    return out

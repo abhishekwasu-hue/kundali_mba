@@ -33,6 +33,7 @@ import 'screens/progress.dart';
 import 'screens/result.dart';
 import 'screens/server.dart';
 import 'screens/store.dart';
+import 'screens/upload.dart';
 import 'screens/vastu/detail.dart';
 import 'screens/vastu/guide.dart';
 import 'screens/vastu/leave.dart';
@@ -111,6 +112,11 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
     GoRoute(
       path: '/vastu/shared/:sessionId',
       pageBuilder: (c, s) => _page(c, s, SharedScreen(sessionId: s.pathParameters['sessionId']!)),
+    ),
+    GoRoute(path: '/upload', pageBuilder: (c, s) => _page(c, s, const UploadScreen())),
+    GoRoute(
+      path: '/upload/:id',
+      pageBuilder: (c, s) => _page(c, s, ReadingScreen(id: s.pathParameters['id']!)),
     ),
     GoRoute(path: '/learn', pageBuilder: (c, s) => _page(c, s, const LearnScreen())),
     GoRoute(
