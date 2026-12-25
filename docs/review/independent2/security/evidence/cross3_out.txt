@@ -1,0 +1,3 @@
+/vastu/properties/6dc9cb1a0533 (404, {'detail': 'not found'})
+/vastu/properties/6dc9cb1a0533 (404, {'detail': 'not found'})
+/vastu/ayadi (404, {'detail': 'not found'})
