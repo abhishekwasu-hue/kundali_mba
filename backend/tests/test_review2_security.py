@@ -109,6 +109,9 @@ def test_only_the_upload_route_takes_a_large_body(nginx):  # SECURITY2-1
     assert send("POST", plan, 7 * 1024 * 1024) == 413
     assert send("POST", f"{API}/vastu/properties/abc/plans/0", 100_000) == 413
     assert send("POST", f"{API}/profiles", 100_000) == 413
+    assert send("POST", f"{API}/uploads", 5 * 1024 * 1024) == 201
+    assert send("POST", f"{API}/uploads", 7 * 1024 * 1024) == 413
+    assert send("POST", f"{API}/uploads/reading", 100_000) == 413
 
 
 def test_the_error_log_holds_no_query_string(nginx):  # SECURITY2-5

@@ -4727,4 +4727,125 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get web_notFound => 'This page was not found.';
+
+  @override
+  String get uploadTitle => 'Explain my kundli';
+
+  @override
+  String get uploadIntro =>
+      'If you already have a kundli, add its photo or PDF and get it explained in plain words. The file is kept encrypted on our server, is not sent anywhere else, and you can delete it at any time.';
+
+  @override
+  String get uploadChoose => 'Choose a photo or PDF (up to 5 MB)';
+
+  @override
+  String get uploadWithoutFile => 'Enter the signs without a file';
+
+  @override
+  String get uploadYourFile => 'Your file';
+
+  @override
+  String get uploadPage => 'Page';
+
+  @override
+  String get uploadKnowBirth => 'I know the birth details';
+
+  @override
+  String get uploadOnlyChart => 'I only have the chart';
+
+  @override
+  String get uploadBirthIntro =>
+      'With the birth date, time and place we calculate the chart ourselves and give the full explanation.';
+
+  @override
+  String get uploadPrefilled =>
+      'Some details were filled in from the text of your PDF. Please check and confirm each one.';
+
+  @override
+  String get uploadNoPrefill =>
+      'Read the details from your file and enter them below.';
+
+  @override
+  String get uploadHour24 => 'Hour (0-23)';
+
+  @override
+  String get uploadAlsoSigns =>
+      'Also enter the signs from my chart (to see any difference)';
+
+  @override
+  String get uploadSignsIntro =>
+      'Looking at your chart, choose the lagna sign and the sign of each planet. No degrees are needed.';
+
+  @override
+  String get uploadSignsOnlyNote =>
+      'Signs alone cannot tell timing, dasha or transits; they can tell nature, houses and yogas.';
+
+  @override
+  String get uploadAllSigns =>
+      'Choose a sign for the lagna and all nine planets.';
+
+  @override
+  String get uploadExplain => 'Explain';
+
+  @override
+  String get uploadMake => 'Make my kundli';
+
+  @override
+  String get uploadDiffTitle => 'Where your chart and our calculation differ';
+
+  @override
+  String get uploadDiffNone => 'The signs you entered match our calculation.';
+
+  @override
+  String uploadDiffRow(String point, String yours, String ours) {
+    return '$point: $yours in your chart, $ours in our calculation.';
+  }
+
+  @override
+  String get uploadDiffWhy =>
+      'A difference like this can come from the following; it does not mean either chart is wrong:';
+
+  @override
+  String get uploadWhyTime => 'a small difference in the birth time';
+
+  @override
+  String get uploadWhyPlace => 'a different birth place';
+
+  @override
+  String get uploadWhyDate =>
+      'a different date (for example a birth near midnight)';
+
+  @override
+  String get uploadWhyAyanamsa => 'a different ayanamsa (we use Lahiri)';
+
+  @override
+  String get uploadContinue => 'Make the kundli with our calculation';
+
+  @override
+  String get uploadSaved => 'Added kundlis';
+
+  @override
+  String get uploadFileOnly => 'File only';
+
+  @override
+  String get uploadReadingTitle => 'Your kundli explained';
+
+  @override
+  String get uploadBadFile =>
+      'Choose a PDF (up to 10 pages, no password), JPG, PNG or WebP file up to 5 MB.';
+
+  @override
+  String get uploadLimit => 'You have reached the limit. Delete an older one.';
+
+  @override
+  String get uploadNodes =>
+      'Rahu and Ketu are always in opposite signs. Please look at your chart again.';
+
+  @override
+  String get uploadMercury =>
+      'Mercury is never more than one sign from the Sun. Please look at your chart again.';
+
+  @override
+  String get uploadVenus =>
+      'Venus is never more than two signs from the Sun. Please look at your chart again.';
 }

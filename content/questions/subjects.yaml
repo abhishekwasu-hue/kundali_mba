@@ -44,3 +44,13 @@ exclude:
     career: [नाते, नात्या, नाती, जोडीदार, प्रेम, लग्न, झोप, घर, कुटुंब, मुलां, आहार, जेवण]
   hi:
     career: [रिश्त, जीवनसाथी, प्रेम, प्यार, शादी, नींद, सोने, घर, परिवार, बच्च, आहार, भोजन]
+# Advice about one's own health. It is left out of every answer but a health one, even when it also holds a word of
+# the subject ("professional check-ups", "look after yourself responsibly").
+health_talk:
+  en: [exercise, "check-up*", "health check*", "health concern*", "health routine*", "health experiment*",
+       "worry about health", "qualified health", self-care, "care of yourself", doctor, "suitable activity",
+       "rest as essential", "health and work routines"]
+  mr: [व्यायाम, कसरत, "व्यावसायिक तपासणी", "नियमित तपासणी", "आरोग्य तपासणी", "स्वतःची काळजी", "स्वतःच्या काळजी",
+       "आरोग्यतज्ज्ञ", "आरोग्याचा दिनक्रम", "आरोग्य आणि कामाच्या", डॉक्टर, प्रकृती]
+  hi: [व्यायाम, कसरत, "पेशेवर जाँच", "आत्म-देखभाल", "अपनी देखभाल", "सेहत की", "सेहत के", "सेहत का", "अपनी सेहत",
+       डॉक्टर]

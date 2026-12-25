@@ -9,11 +9,14 @@ import '../widgets/common.dart';
 
 /// Place search with suggestions; accepts Marathi, Hindi and English names.
 class PlaceField extends ConsumerStatefulWidget {
-  const PlaceField({super.key, required this.onSelected, this.initial, this.errorText, this.label});
+  const PlaceField({super.key, required this.onSelected, this.initial, this.errorText, this.label, this.query});
 
   final void Function(Map<String, dynamic>?) onSelected;
   final Map<String, dynamic>? initial;
   final String? errorText;
+
+  /// A name read from elsewhere: searched at once, for the person to pick the place from.
+  final String? query;
 
   /// The place of birth unless said otherwise.
   final String? label;
@@ -23,11 +26,18 @@ class PlaceField extends ConsumerStatefulWidget {
 }
 
 class _PlaceFieldState extends ConsumerState<PlaceField> {
-  late final _text = TextEditingController(text: widget.initial?['name'] as String? ?? '');
+  late final _text = TextEditingController(text: widget.initial?['name'] as String? ?? widget.query ?? '');
   late Map<String, dynamic>? _chosen = widget.initial;
   List<Map<String, dynamic>>? _results;
   Timer? _wait;
   String? _error;
+
+  @override
+  void initState() {
+    super.initState();
+    final query = widget.query;
+    if (widget.initial == null && query != null) _changed(query);
+  }
 
   @override
   void dispose() {
@@ -54,7 +64,8 @@ class _PlaceFieldState extends ConsumerState<PlaceField> {
             _results = found;
             _error = null;
           });
-          _reveal();
+          // a search we started ourselves must not scroll the page away from what the person is reading
+          if (value != widget.query) _reveal();
         }
       } catch (error) {
         if (mounted) {

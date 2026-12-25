@@ -1,0 +1,27 @@
+# Texts of the reading made from signs alone (module upload). No number, date or degree may appear here.
+titles:
+  given: {mr: "तुम्ही दिलेली कुंडली", hi: "आपकी दी हुई कुंडली", en: "The chart you gave"}
+  together: {mr: "एकत्र असलेले ग्रह", hi: "साथ बैठे ग्रह", en: "Planets that stand together"}
+intro:
+  mr: "हे विवेचन तुम्ही तुमच्या कुंडलीतून सांगितलेल्या लग्न रास आणि ग्रहांच्या राशींवर आधारित आहे. खाली तुम्ही दिलेली स्थिती आहे; मूळ कुंडलीशी एकदा पडताळून पाहा."
+  hi: "यह विवेचन उस लग्न राशि और ग्रहों की राशियों पर आधारित है जो आपने अपनी कुंडली से बताई हैं। नीचे आपकी दी हुई स्थिति है; एक बार मूल कुंडली से मिला लें।"
+  en: "This explanation rests on the lagna sign and planet signs you entered from your own chart. Your entries are listed below; do check them once against the original."
+lagna_row: {mr: "लग्न: {sign}.", hi: "लग्न: {sign}।", en: "Lagna: {sign} sign."}
+planet_row: {mr: "{planet}: {sign}, {house}.", hi: "{planet}: {sign}, {house}।", en: "{planet}: {sign} sign, {house}."}
+limits:
+  mr: "फक्त राशी माहीत असल्याने स्वभाव, स्थाने, ग्रहांचे बल, स्थानांचे स्वामी आणि राशींवरून ठरणारे योग इतकेच सांगता येते. अंश, नक्षत्र-चरण आणि विभागीय कुंडल्या यांसाठी नेमकी जन्मतारीख, वेळ आणि ठिकाण लागते. दशा चंद्राच्या अंशांवर अवलंबून असते, म्हणून कोणताही काळ, दशा किंवा गोचराचा कालावधी इथे सांगितलेला नाही. जन्माचे तपशील मिळाले, तर पूर्ण कुंडली तयार करता येईल."
+  hi: "सिर्फ़ राशियाँ पता होने से स्वभाव, भाव, ग्रहों का बल, भावों के स्वामी और राशियों से बनने वाले योग ही बताए जा सकते हैं। अंश, नक्षत्र-चरण और वर्ग कुंडलियों के लिए सही जन्म तारीख, समय और जन्म का शहर या गाँव चाहिए। दशा चंद्रमा के अंशों पर निर्भर है, इसलिए यहाँ कोई समय, दशा या गोचर की अवधि नहीं बताई गई है। जन्म का विवरण मिल जाए, तो पूरी कुंडली बनाई जा सकती है।"
+  en: "Signs alone support your nature, the houses, the strength of the planets, the house lords and the yogas that depend only on signs. Degrees, nakshatra quarters and divisional charts need the exact birth date, time and place. The dasha depends on the Moon's degree, so no timing, dasha or transit period is given here. With your birth details a full kundli can be made."
+moon_gift: {mr: "संवेदनशीलता आणि मनाची लवचिकता", hi: "संवेदनशीलता और मन का लचीलापन", en: "sensitivity and an adaptable mind"}
+together:
+  mr: "या गुणांना एकत्र वापरलेत, तर ते एकमेकांचे बळ वाढवतात: {gifts}. महत्त्वाच्या कामात या बाजू सोबत आणा ({planets}: {sign} रास, {house})."
+  hi: "इन गुणों को साथ इस्तेमाल करें, तो ये एक-दूसरे को बल देते हैं: {gifts}। ज़रूरी काम में इन्हें साथ लाएँ ({planets}: {sign} राशि, {house})।"
+  en: "Used together, these qualities strengthen one another: {gifts}. Bring them jointly to the work that matters to you ({planets}: {sign} sign, {house})."
+apart:
+  mr: "प्रत्येक गुण स्वतंत्रपणे जोपासता येतो, त्यामुळे एका वेळी एका बाजूकडे पूर्ण लक्ष देता येते (सर्व ग्रह वेगवेगळ्या राशींत)."
+  hi: "हर गुण को अलग से निखारा जा सकता है, इसलिए एक समय में एक पहलू पर पूरा ध्यान दिया जा सकता है (सभी ग्रह अलग-अलग राशियों में)।"
+  en: "Each quality can be grown on its own, so you can give one side your full attention at a time (every planet in a sign of its own)."
+together_action:
+  mr: "या आठवड्यात तुमचे एक बलस्थान निवडा आणि एका कामात ते जाणीवपूर्वक वापरा."
+  hi: "इस सप्ताह अपनी एक खूबी चुनें और किसी एक काम में उसे सोच-समझकर लगाएँ।"
+  en: "This week, choose one of your strengths and use it deliberately in one piece of work."

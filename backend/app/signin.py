@@ -8,6 +8,7 @@ from backend.app import privacy
 from backend.app.db import Kundli, NotificationSettings, User
 from backend.app.deps import STAFF_ROLES, admin_hashes, issue_token, recent_user, roles_of, token_user
 from backend.app.security import new_id
+from backend.app.upload.models import KundliUpload
 
 # identity column -> the encrypted column that goes with it
 ENCRYPTED = {"email_hash": "email_enc", "phone_hash": "phone_enc", "google_sub": None, "apple_sub": None}
@@ -85,7 +86,8 @@ def sign_in(db: Session, authorization: str, key: str, digest: str, *, encrypted
     db.flush()
     if guest and guest.id != user.id:
         _adopt(db, guest, user)
-    for item in db.scalars(select(Kundli).where(Kundli.user_id == user.id)):
-        item.expires_at = None
+    for model in (Kundli, KundliUpload):
+        for item in db.scalars(select(model).where(model.user_id == user.id)):
+            item.expires_at = None
     db.commit()
     return {"token": issue_token(db, user), "guest": False}

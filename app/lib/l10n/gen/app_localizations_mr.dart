@@ -4696,4 +4696,123 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get web_notFound => 'हे पान सापडले नाही.';
+
+  @override
+  String get uploadTitle => 'माझी कुंडली समजावून द्या';
+
+  @override
+  String get uploadIntro =>
+      'तुमच्याकडे आधीच कुंडली असेल, तर तिचा फोटो किंवा PDF जोडा आणि तिचे सोप्या भाषेत विवेचन मिळवा. फाइल आमच्या सर्व्हरवर कूटबद्ध (encrypted) ठेवली जाते, बाहेर कुठेही पाठवली जात नाही, आणि तुम्ही ती कधीही काढून टाकू शकता.';
+
+  @override
+  String get uploadChoose => 'फोटो किंवा PDF निवडा (५ MB पर्यंत)';
+
+  @override
+  String get uploadWithoutFile => 'फाइल न जोडता राशी भरा';
+
+  @override
+  String get uploadYourFile => 'तुमची फाइल';
+
+  @override
+  String get uploadPage => 'पान';
+
+  @override
+  String get uploadKnowBirth => 'जन्मतपशील माहीत आहेत';
+
+  @override
+  String get uploadOnlyChart => 'फक्त कुंडली आहे';
+
+  @override
+  String get uploadBirthIntro =>
+      'जन्मतारीख, वेळ आणि ठिकाण दिल्यास आम्ही कुंडली स्वतः गणित करून पूर्ण विवेचन देतो.';
+
+  @override
+  String get uploadPrefilled =>
+      'तुमच्या PDF मधील मजकुरावरून काही तपशील भरले आहेत. कृपया प्रत्येक तपासा आणि खात्री करा.';
+
+  @override
+  String get uploadNoPrefill => 'फाइलमधील तपशील पाहून खाली भरा.';
+
+  @override
+  String get uploadHour24 => 'तास (०-२३)';
+
+  @override
+  String get uploadAlsoSigns =>
+      'माझ्या कुंडलीतील राशीसुद्धा भरतो/भरते (फरक पाहण्यासाठी)';
+
+  @override
+  String get uploadSignsIntro =>
+      'तुमच्या कुंडलीत पाहून लग्न रास आणि प्रत्येक ग्रहाची रास निवडा. अंश लागत नाहीत.';
+
+  @override
+  String get uploadSignsOnlyNote =>
+      'फक्त राशींवरून काळ, दशा आणि गोचर सांगता येत नाहीत; स्वभाव, स्थाने आणि योग सांगता येतात.';
+
+  @override
+  String get uploadAllSigns => 'लग्न आणि सर्व नऊ ग्रहांची रास निवडा.';
+
+  @override
+  String get uploadExplain => 'विवेचन करा';
+
+  @override
+  String get uploadMake => 'माझी कुंडली तयार करा';
+
+  @override
+  String get uploadDiffTitle => 'तुमच्या कुंडलीत आणि आमच्या गणितात फरक';
+
+  @override
+  String get uploadDiffNone => 'तुम्ही भरलेल्या राशी आमच्या गणिताशी जुळतात.';
+
+  @override
+  String uploadDiffRow(String point, String yours, String ours) {
+    return '$point: तुमच्या कुंडलीत $yours, आमच्या गणितात $ours.';
+  }
+
+  @override
+  String get uploadDiffWhy =>
+      'असा फरक पुढील कारणांमुळे पडू शकतो; याचा अर्थ कोणतीही एक कुंडली चुकीची आहे असा नाही:';
+
+  @override
+  String get uploadWhyTime => 'जन्मवेळेतील थोडा फरक';
+
+  @override
+  String get uploadWhyPlace => 'जन्मस्थळ वेगळे धरलेले असणे';
+
+  @override
+  String get uploadWhyDate => 'तारीख वेगळी असणे (उदा. मध्यरात्रीजवळचा जन्म)';
+
+  @override
+  String get uploadWhyAyanamsa => 'वेगळा अयनांश (आम्ही लाहिरी अयनांश वापरतो)';
+
+  @override
+  String get uploadContinue => 'आमच्या गणिताने कुंडली तयार करा';
+
+  @override
+  String get uploadSaved => 'जोडलेल्या कुंडल्या';
+
+  @override
+  String get uploadFileOnly => 'फक्त फाइल';
+
+  @override
+  String get uploadReadingTitle => 'तुमच्या कुंडलीचे विवेचन';
+
+  @override
+  String get uploadBadFile =>
+      '५ MB पर्यंतची आणि १० पानांपर्यंतची, पासवर्ड नसलेली PDF, JPG, PNG किंवा WebP फाइल निवडा.';
+
+  @override
+  String get uploadLimit =>
+      'फाइल्सची मर्यादा पूर्ण झाली आहे. जुनी एखादी काढून टाका.';
+
+  @override
+  String get uploadNodes =>
+      'राहू आणि केतू नेहमी एकमेकांसमोर (सातव्या राशीत) असतात. तुमच्या कुंडलीत पुन्हा पाहा.';
+
+  @override
+  String get uploadMercury =>
+      'बुध रवीपासून एका राशीपेक्षा दूर जात नाही. तुमच्या कुंडलीत पुन्हा पाहा.';
+
+  @override
+  String get uploadVenus =>
+      'शुक्र रवीपासून दोन राशींपेक्षा दूर जात नाही. तुमच्या कुंडलीत पुन्हा पाहा.';
 }
