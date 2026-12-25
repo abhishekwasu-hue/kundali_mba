@@ -1192,7 +1192,7 @@ abstract class AppLocalizations {
   /// No description provided for @focusScores.
   ///
   /// In en, this message translates to:
-  /// **'Scores of the focus planets'**
+  /// **'Why these planets matter now'**
   String get focusScores;
 
   /// No description provided for @score.
@@ -1201,29 +1201,47 @@ abstract class AppLocalizations {
   /// **'Score'**
   String get score;
 
+  /// No description provided for @focusScoresAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Focus-planet scores (astrologer only)'**
+  String get focusScoresAstrologer;
+
   /// No description provided for @scoreFrom.
   ///
   /// In en, this message translates to:
   /// **'Made up of'**
   String get scoreFrom;
 
-  /// No description provided for @score_dasha.
+  /// No description provided for @score_dasha_mahadasha.
   ///
   /// In en, this message translates to:
-  /// **'dasha lord'**
-  String get score_dasha;
+  /// **'Mahadasha lord'**
+  String get score_dasha_mahadasha;
+
+  /// No description provided for @score_dasha_antardasha.
+  ///
+  /// In en, this message translates to:
+  /// **'Antardasha lord'**
+  String get score_dasha_antardasha;
+
+  /// No description provided for @score_dasha_pratyantar.
+  ///
+  /// In en, this message translates to:
+  /// **'Pratyantar dasha lord'**
+  String get score_dasha_pratyantar;
+
+  /// No description provided for @score_dasha_antardasha_coming.
+  ///
+  /// In en, this message translates to:
+  /// **'lord of a coming Antardasha'**
+  String get score_dasha_antardasha_coming;
 
   /// No description provided for @score_natal_hit.
   ///
   /// In en, this message translates to:
   /// **'natal points touched'**
   String get score_natal_hit;
-
-  /// No description provided for @score_own_or_exalted.
-  ///
-  /// In en, this message translates to:
-  /// **'own or exalted sign'**
-  String get score_own_or_exalted;
 
   /// No description provided for @score_double_transit.
   ///
@@ -1272,6 +1290,24 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'aspect'**
   String get hitAspect;
+
+  /// No description provided for @periodContinues.
+  ///
+  /// In en, this message translates to:
+  /// **'continues'**
+  String get periodContinues;
+
+  /// No description provided for @houseScoreKey.
+  ///
+  /// In en, this message translates to:
+  /// **'The /10 is not the bindus alone: it also weighs the house lord\'s dignity, placement, strength and Navamsha, and the planets in or aspecting the house.'**
+  String get houseScoreKey;
+
+  /// No description provided for @houseScoreKeyNoTime.
+  ///
+  /// In en, this message translates to:
+  /// **'The /10 is not the bindus alone: it also weighs the house lord\'s dignity and placement, and the planets in or aspecting the house.'**
+  String get houseScoreKeyNoTime;
 
   /// No description provided for @saturnNote_sade_sati.
   ///

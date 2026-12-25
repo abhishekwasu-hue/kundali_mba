@@ -4,6 +4,8 @@ from datetime import date
 import pytest
 
 from backend import i18n
+from backend.narrator import qa
+from backend.narrator.audit import matched
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.schema import Analysis, Paragraph, Person, Question, Section
 from backend.narrator.validator import Facts, _check_text, contains, signs_in, validate
@@ -24,7 +26,8 @@ def test_rules_analysis_passes_the_validator(cases, lang):
         analysis = RulesNarrator().narrate(chart, report, PERSON, lang)
         assert [s.id for s in analysis.sections][-3:] == ["coming_years", "planets_now", "closing"]
         assert validate(analysis, lang, chart, transits, report, PERSON) == {}
-        assert len(next(s for s in analysis.sections if s.id == "plan_12m").paragraphs) == 12
+        months = [p for s in analysis.sections if s.id == "plan_12m" for p in s.paragraphs if p.kind != "basis"]
+        assert len(months) == 12
 
 
 @pytest.mark.parametrize(
@@ -79,7 +82,7 @@ def test_no_repeated_sentence_and_no_period_within_one_month(cases, lang):
         for section in RulesNarrator().narrate(chart, report, PERSON, lang).sections:
             texts = [p.text for p in section.paragraphs if "(" in p.text]
             assert len(texts) == len(set(texts)), section.id
-            for p in section.paragraphs:
+            for p in (x for x in section.paragraphs if x.kind != "basis"):
                 for start, end in re.findall(r"(\S+ [0-9०-९]{4}) - (\S+ [0-9०-९]{4})", p.text):
                     assert start.strip(":") != end.strip(".।,"), p.text
 
@@ -99,7 +102,7 @@ def test_planets_section_covers_all_nine_at_the_right_length(cases):
                 s for s in RulesNarrator().narrate(chart, report, PERSON, lang).sections if s.id == "planets_now"
             )
             words: dict[str, int] = {}
-            for p in section.paragraphs:
+            for p in (x for x in section.paragraphs if x.kind != "basis"):
                 words[p.planet] = words.get(p.planet, 0) + len(p.text.split())
             focus = report.transit.focus
             assert 2 <= len(focus) <= 3 and "moon" not in focus
@@ -216,3 +219,30 @@ def test_a_sign_that_is_not_in_the_data_is_refused_without_the_word_for_sign(cas
     label = i18n.sign(missing, lang)
     text = f"गुरू {label}मध्ये आहे." if lang == "mr" else f"गुरु {label} में है।"
     assert f"sign not in data: {label}" in _check_text(text, lang, facts)
+
+
+@pytest.mark.parametrize("lang", ["mr", "hi", "en"])
+def test_window_statements_are_sentences_and_a_repeat_names_the_other_matter(lang):
+    said = qa.phrases()["time"]
+    for key in ("good", "good_again", "care", "care_again"):
+        assert not said[key][lang].startswith("{matter}:"), "a label, not a sentence"
+    assert "{other}" in said["same"][lang]
+    verdicts = [v.get("mr", "") for k in qa.phrases()["verdict"].values() for v in k.values()]
+    assert not any("या गोष्टी" in v for v in verdicts if "{needs}" in v)  # one need may follow: no plural lead
+
+
+@pytest.mark.parametrize("lang", ["mr", "hi", "en"])
+def test_an_answer_does_not_give_the_same_advice_twice(cases, lang):
+    texts = ("When should I start my own business?", "How can I save more?", "When will I marry?")
+    asked = [Question(category="career", text=t) for t in texts]
+    person = PERSON.model_copy(update={"questions": asked})
+    for chart, _, report in cases:
+        for s in RulesNarrator().narrate(chart, report, person, lang).sections:
+            if not s.id.startswith("question_"):
+                continue
+            text = [p.text for p in s.paragraphs if p.kind != "basis"]
+            answer = re.split(r"(?<=[.।])\s", text[0])[0]
+            read = {n for x in text for s_ in re.split(r"(?<=[.।])\s", x) for b, n, *_ in matched(s_, lang)
+                    if b == "reason"}  # fmt: skip
+            for kind in read & set(qa.phrases()["need"]):
+                assert qa.phrases()["need"][kind][lang] not in answer

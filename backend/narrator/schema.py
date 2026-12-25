@@ -48,6 +48,8 @@ class Paragraph(BaseModel):
     # sub-heading printed above it.
     planet: str = ""
     heading: str = ""
+    # "basis": the line of chart facts at the end of a section, not a reading sentence
+    kind: str = ""
 
 
 class Section(BaseModel):
@@ -57,6 +59,7 @@ class Section(BaseModel):
     # A question's section: the topic it was answered for, and the two offered when the words did not settle it.
     topic: str = ""
     choices: list[str] = []
+    qtype: str = ""  # the question type of docs/narrator/QUESTION_MAP.md whose factors answered it
 
 
 class Analysis(BaseModel):
@@ -65,5 +68,6 @@ class Analysis(BaseModel):
 
 def section_ids(person: Person) -> list[str]:
     questions = [f"question_{i + 1}" for i in range(len(person.questions))]
-    return ["personality", "career", "money", "learning", "family", "health_mind", *questions,
+    return ["personality", "career", "money", "learning", "family", "partnership",
+            "health_mind", *questions,
             "plan_12m", "coming_years", "planets_now", "closing"]  # fmt: skip

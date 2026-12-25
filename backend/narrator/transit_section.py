@@ -10,11 +10,12 @@ from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of, reference_houses
 from backend.findings.transits import Reason, Window
+from backend.narrator import qa
 from backend.narrator.schema import Paragraph, Person, Section
 from engine.constants import PLANETS
 from engine.models import Chart, TransitEvent, TransitPlanet
 from engine.positions import aspected_signs
-from engine.transits import CROSSING_PLANETS, DAYS_BACK
+from engine.transits import CROSSING_PLANETS
 
 KEY_DATES = "key_dates"
 MAX_KEY_DATES = 15
@@ -59,6 +60,29 @@ def event_text(event: TransitEvent, lang: str) -> str:
     )
 
 
+def plain_why(reasons: list[Reason], now: TransitPlanet, lang: str) -> list[str]:
+    """Why a planet matters, in plain words: up to three reasons, no codes or points. What holds only in a later sign
+    of the year is said as coming, not as present. The natal points are left to the paragraph that names them."""
+    out: list[str] = []
+    for r in sorted(reasons, key=lambda r: -r.points):
+        if r.code == "natal_hit":
+            continue
+        key, values, sign = r.code, {}, None
+        if r.code == "dasha" and r.detail == "antardasha_coming":
+            key = "dasha_coming"
+        elif r.code == "dignity":
+            number, state = r.detail.split(":")
+            key, sign = f"dignity_{state}", int(number)
+        elif r.code in ("bindus_high", "bindus_low"):
+            sign = int(r.detail)
+        if sign is not None and sign != now.sign:
+            key, values = f"{key}_later", {"sign": i18n.sign(sign, lang)}
+        sentence = phrases()["why"][key][lang].format(**values)
+        if sentence not in out:
+            out.append(sentence)
+    return out[:3]
+
+
 def _capital(text: str) -> str:
     return text[:1].upper() + text[1:]
 
@@ -69,6 +93,7 @@ class _Writer:
         self.transit = report.transit
         self.today = report.as_of
         self.p = phrases()
+        self.facts: list[str] = []  # the natal facts of the section, told once in its basis line
 
     def say(self, *path) -> str:
         node = self.p
@@ -101,13 +126,14 @@ class _Writer:
             houses = _join([i18n.house(n, lang) for n in ruled], lang)
             reason += "; " + self.say("focus", "ruler").format(houses=houses)
         reason = f"{name}: {reason}"
+        self.facts.append(reason.replace("; ", ", "))
         natal = self.say("focus", "natal").format(
             name=self.person.first_name, planet=name, gift=self.say("planets", planet, "gift"),
-            theme=self.theme(placed), rules=rules, reason=reason,
+            theme=self.theme(placed), rules=rules,
         )  # fmt: skip
 
         score = next(s for s in self.transit.scores if s.planet == planet)
-        why = " ".join(self.why(score.reasons, now))
+        why = " ".join(self.why(score.reasons, now))  # plain words: the points stay internal (A5)
         current = self.say("focus", "now").format(
             theme=self.theme(self.house(now.sign)), sign=i18n.sign(now.sign, lang),
             degree=degree_text(now.degree, lang), now=self.say("planets", planet, "now"), why=why,
@@ -119,7 +145,6 @@ class _Writer:
         if hits:
             touched = self.say("focus", "hits").format(
                 points=_series([self.say("points", h.point) for h in hits[:3]], lang),
-                targets=", ".join(point_name(h.point, lang) for h in hits[:3]),
             )
         else:
             touched = self.say("focus", "no_hits").format(theme=self.theme(self.house(now.sign)))
@@ -136,19 +161,7 @@ class _Writer:
         return out
 
     def why(self, reasons: list[Reason], now: TransitPlanet) -> list[str]:
-        """Up to three reasons. What holds only in a later sign of the year is said as coming, not as present.
-        The natal points are left to the paragraph that names them."""
-        out: list[str] = []
-        for r in sorted(reasons, key=lambda r: -r.points):
-            if r.code == "natal_hit":
-                continue
-            key, values = r.code, {}
-            if r.code in ("own_or_exalted", "bindus_high", "bindus_low") and int(r.detail) != now.sign:
-                key, values = f"{r.code}_later", {"sign": i18n.sign(int(r.detail), self.lang)}
-            sentence = self.say("why", key).format(**values)
-            if sentence not in out:
-                out.append(sentence)
-        return out[:3]
+        return plain_why(reasons, now, self.lang)
 
     def dates(self, planet: str) -> str:
         lang = self.lang
@@ -199,8 +212,7 @@ class _Writer:
     def past(self, past: Window, ahead: Window | None) -> str:
         lang = self.lang
         meaning = self.say("points", past.point) if past.point else self.theme(self.house(past.sign))
-        clipped = past.start <= self.today - timedelta(days=DAYS_BACK)  # began before the year looked at
-        text = self.say("focus", "past_until" if clipped else "past").format(
+        text = self.say("focus", "past").format(
             start=i18n.fmt_date(past.start, lang), end=i18n.fmt_date(past.end, lang), meaning=meaning
         )
         if ahead:
@@ -217,9 +229,10 @@ class _Writer:
         house = self.house(now.sign)
         text = self.say("moon" if planet == "moon" else "other").format(
             planet=i18n.planet(planet, lang), sign=i18n.sign(now.sign, lang), degree=degree_text(now.degree, lang),
-            theme=self.theme(house), house=i18n.house(house, lang),
+            theme=self.theme(house),
             now="" if planet == "moon" else self.say("planets", planet, "now"),
         )  # fmt: skip
+        self.facts.append(f"{i18n.planet(planet, lang)}: {i18n.house(house, lang)}")
         return self.paragraph(text, planet, i18n.planet(planet, lang))
 
     def key_dates(self) -> list[Paragraph]:
@@ -253,4 +266,6 @@ def transit_section(chart: Chart, report: Report, person: Person, lang: str) -> 
     for planet in (p for p in PLANETS if p not in report.transit.focus):
         paragraphs.append(writer.other(planet))
     paragraphs += writer.key_dates()
+    label = qa.phrases()["basis"]["label"][lang]
+    paragraphs.append(Paragraph(text=f"{label}: {'; '.join(writer.facts)}{_STOP[lang]}", kind="basis"))
     return Section(id="planets_now", title=writer.say("title"), paragraphs=paragraphs)

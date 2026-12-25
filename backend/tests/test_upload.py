@@ -205,7 +205,7 @@ def test_reading_explains_only_what_signs_support(client, person):
     assert made.status_code == 201, made.text
     body = made.json()["reading"]
     assert [s["id"] for s in body["sections"]] == [
-        "given", "personality", "career", "money", "learning", "family", "health_mind", "together",
+        "given", "personality", "career", "money", "learning", "family", "partnership", "health_mind", "together",
         "closing"]  # fmt: skip
     assert body["chart"]["lagna_sign"] == 6
     text = " ".join(p["text"] for s in body["sections"][1:] for p in s["paragraphs"])

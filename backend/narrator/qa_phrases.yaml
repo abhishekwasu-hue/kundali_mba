@@ -1,0 +1,221 @@
+# Sentences of the question answers (docs/narrator/QUESTION_MAP.md). Each block is tagged by where it stands: these
+# sentences serve only the question type they are filed under. {p} planet, {h} house ("... स्थान"), {v} divisional chart.
+
+# what the answer is about: the label of its time windows (one label, one set of dates in a report)
+matter:
+  career_direction: {mr: "करिअरची दिशा", hi: "करियर की दिशा", en: "career direction"}
+  job_change: {mr: "नोकरीतील बदल किंवा बढती", hi: "नौकरी बदलने या पदोन्नति", en: "a job change or promotion"}
+  business: {mr: "व्यवसाय", hi: "व्यवसाय", en: "business"}
+  money: {mr: "पैसा आणि बचत", hi: "पैसा और बचत", en: "money and savings"}
+  marriage: {mr: "विवाह आणि भागीदारी", hi: "विवाह और साझेदारी", en: "marriage and partnership"}
+  education: {mr: "शिक्षण", hi: "शिक्षा", en: "study"}
+  health_habits: {mr: "नवी आरोग्यदायी सवय सुरू करणे", hi: "नई सेहतमंद आदत शुरू करने", en: "starting a new healthy habit"}
+  property: {mr: "घर आणि मालमत्ता", hi: "घर और संपत्ति", en: "home and property"}
+  foreign_travel: {mr: "परदेश प्रवास", hi: "विदेश यात्रा", en: "travel abroad"}
+  children: {mr: "मुलांविषयीच्या गोष्टी", hi: "बच्चों से जुड़ी बातों", en: "matters of children"}
+  home: {mr: "घर आणि कुटुंब", hi: "घर और परिवार", en: "home and family"}
+  spiritual: {mr: "आध्यात्मिक साधना", hi: "आध्यात्मिक साधना", en: "spiritual practice"}
+  timing: {mr: "महत्त्वाचे निर्णय", hi: "महत्त्वपूर्ण निर्णय", en: "important decisions"}
+  personality: {mr: "स्वतःसाठी पुढाकार", hi: "अपने लिए पहल", en: "taking a personal initiative"}
+
+# the direct answer. {needs} = what has to be kept in place (from the care conditions, or the default below)
+verdict:
+  job_change:
+    supported: {mr: "नोकरी बदलणे किंवा बढतीसाठी प्रयत्न करणे याला तुमच्या कुंडलीचा चांगला पाठिंबा आहे.", hi: "नौकरी बदलने या पदोन्नति की कोशिश को आपकी कुंडली का अच्छा समर्थन है।", en: "Your chart supports a change of job or a step up."}
+    conditions: {mr: "बदल शक्य आहे, पण आधी हे पक्के करा: {needs}.", hi: "बदलाव संभव है, पर पहले इसका ध्यान रखें: {needs}।", en: "A change is possible, provided you secure this first: {needs}."}
+    prepare: {mr: "आधी सध्याची भूमिका भक्कम करा आणि पुढच्या अनुकूल काळात पुन्हा विचार करा.", hi: "पहले अपनी मौजूदा भूमिका मज़बूत करें और अगले अनुकूल समय में फिर विचार करें।", en: "Strengthen your present role first and look again at the next favourable window."}
+    needs: {mr: "पुढची भूमिका हातात आल्याशिवाय सध्याची न सोडणे", hi: "अगली भूमिका हाथ में आए बिना मौजूदा न छोड़ना", en: "keeping your present role until the next one is in hand"}
+  business:
+    supported: {mr: "हो, स्वतःचा व्यवसाय सुरू करायला तुमच्या कुंडलीचा पाठिंबा आहे, मात्र त्यासोबत हे सांभाळा: {needs}.", hi: "हाँ, अपना व्यवसाय शुरू करने को आपकी कुंडली का समर्थन है, बस इसका ध्यान रखें: {needs}।", en: "Yes, your chart supports a business of your own, provided you keep this in place: {needs}."}
+    conditions: {mr: "व्यवसाय शक्य आहे, पण छोट्या प्रमाणात सुरुवात करा; त्यासाठी हे आवश्यक आहे: {needs}.", hi: "व्यवसाय संभव है, पर छोटे स्तर से शुरू करें और इसका ध्यान रखें: {needs}।", en: "A business is possible, but start small and secure this: {needs}."}
+    prepare: {mr: "सध्या व्यवसाय हे एकमेव उत्पन्न करू नका; आधी पाया पक्का करा.", hi: "अभी व्यवसाय को आय का अकेला साधन न बनाएँ; पहले नींव पक्की करें।", en: "Do not make a business your only income yet; build the base first."}
+    needs: {mr: "लेखी आराखडा आणि सहा महिन्यांचा राखीव खर्च", hi: "लिखी योजना और छह महीने का आरक्षित खर्च", en: "a written plan and six months of expenses in reserve"}
+  money:
+    supported: {mr: "नियोजन ठेवले, तर तुमचे उत्पन्न आणि बचत वाढू शकतात.", hi: "योजना के साथ चलें, तो आपकी आय और बचत बढ़ सकती है।", en: "With a plan, your income and savings can grow."}
+    conditions: {mr: "बचत वाढू शकते, पण त्यासाठी हे आवश्यक आहे: {needs}.", hi: "बचत बढ़ सकती है, पर इसके लिए इसका ध्यान रखें: {needs}।", en: "Savings can grow, provided you take care of this: {needs}."}
+    prepare: {mr: "आधी राखीव रक्कम उभी करा; त्यानंतर वाढीचा विचार करा.", hi: "पहले आरक्षित राशि बनाएँ; उसके बाद बढ़ोतरी की सोचें।", en: "Secure a reserve first; think about growth after that."}
+    needs: {mr: "खर्चाची नोंद आणि ठरावीक बचत", hi: "खर्च का हिसाब और तय बचत", en: "a record of spending and a fixed saving"}
+  marriage:
+    supported: {mr: "विवाह आणि भागीदारीसाठी तुमच्या कुंडलीचा चांगला आधार आहे.", hi: "विवाह और साझेदारी के लिए आपकी कुंडली का अच्छा आधार है।", en: "Your chart gives good support to marriage and partnership."}
+    conditions: {mr: "विवाहाचा विचार पुढे नेता येईल, त्यासाठी हे महत्त्वाचे आहे: {needs}.", hi: "विवाह की बात आगे बढ़ाई जा सकती है, पर इसका ध्यान रखें: {needs}।", en: "You can move ahead on marriage, while taking care of this: {needs}."}
+    prepare: {mr: "आधी स्वतःच्या अपेक्षा स्पष्ट करा आणि निर्णयाला वेळ द्या.", hi: "पहले अपनी अपेक्षाएँ स्पष्ट करें और निर्णय को समय दें।", en: "Make your expectations clear first and give the decision time."}
+    needs: {mr: "मोकळा संवाद आणि अपेक्षांची पडताळणी", hi: "खुली बातचीत और अपेक्षाओं की जाँच", en: "open talk and a check of expectations"}
+  education:
+    supported: {mr: "पुढील शिक्षणाला तुमच्या कुंडलीचा चांगला आधार आहे.", hi: "आगे की पढ़ाई को आपकी कुंडली का अच्छा आधार है।", en: "Your chart supports further study."}
+    conditions: {mr: "अभ्यास चांगला जाईल, त्यासाठी हे सांभाळा: {needs}.", hi: "पढ़ाई अच्छी चलेगी, अगर इसका ध्यान रखें: {needs}।", en: "Study can go well if you keep this in place: {needs}."}
+    prepare: {mr: "आधी अभ्यासाची सवय आणि मूलभूत गोष्टी पक्क्या करा.", hi: "पहले पढ़ने की आदत और बुनियादी बातें पक्की करें।", en: "Build the study habit and the basics first."}
+    needs: {mr: "ठरावीक अभ्यासवेळ आणि नियमित उजळणी", hi: "तय पढ़ाई का समय और नियमित दोहराव", en: "fixed study hours and regular revision"}
+  health_habits:
+    supported: {mr: "स्थिर दिनक्रम तुम्हाला चांगला मानवतो.", hi: "स्थिर दिनचर्या आपको अच्छी तरह रास आती है।", en: "A steady routine suits you well."}
+    conditions: {mr: "तुम्हाला ठरावीक दिनक्रम चांगला मानवतो; त्यासाठी हे उपयोगी पडेल: {needs}.", hi: "आपको तय दिनचर्या की ज़रूरत है; इसके लिए इसका ध्यान रखें: {needs}।", en: "You do best with a fixed routine; keep this in place: {needs}."}
+    prepare: {mr: "एकाच छोट्या सवयीपासून सुरुवात करा आणि ती टिकवा.", hi: "एक ही छोटी आदत से शुरू करें और उसे बनाए रखें।", en: "Start with one small habit and keep it going."}
+    needs: {mr: "वेळेवर विश्रांती आणि सातत्य", hi: "समय पर विश्राम और निरंतरता", en: "rest at the right time and consistency"}
+  property:
+    supported: {mr: "घर घेणे किंवा बांधणे याला तुमच्या कुंडलीचा आधार आहे.", hi: "घर खरीदने या बनाने को आपकी कुंडली का आधार है।", en: "Your chart supports buying or building a home."}
+    conditions: {mr: "मालमत्तेचा निर्णय घेता येईल, पण आधी हे पूर्ण करा: {needs}.", hi: "संपत्ति का निर्णय लिया जा सकता है, पर पहले यह पूरा करें: {needs}।", en: "A property step can go ahead after this is done: {needs}."}
+    prepare: {mr: "आधी बचत वाढवा आणि कागदपत्रांची सवय लावून घ्या.", hi: "पहले बचत बढ़ाएँ और कागज़ात की जाँच की तैयारी करें।", en: "Build savings and get ready to check titles first."}
+    needs: {mr: "कायदेशीर कागद तपासणी आणि कर्जफेडीची क्षमता", hi: "कानूनी कागज़ात की जाँच और कर्ज़ चुकाने की क्षमता", en: "a legal title check and a sound loan budget"}
+  foreign_travel:
+    supported: {mr: "हो, परदेश प्रवास किंवा वास्तव्याला तुमच्या कुंडलीचा आधार आहे.", hi: "हाँ, विदेश यात्रा या प्रवास में रहने को आपकी कुंडली का आधार है।", en: "Yes, your chart supports travel or a stay abroad."}
+    conditions: {mr: "परदेश प्रवास शक्य आहे, पण त्यासाठी हे आवश्यक आहे: {needs}.", hi: "विदेश यात्रा संभव है, पर इसके लिए इसका ध्यान रखें: {needs}।", en: "Travel abroad is possible, provided you take care of this: {needs}."}
+    prepare: {mr: "आधी कागदपत्रे, कौशल्य आणि निधी तयार ठेवा.", hi: "पहले कागज़ात, कौशल और धन तैयार रखें।", en: "Keep papers, skills and funds ready first."}
+    needs: {mr: "कागदपत्रे, कौशल्य आणि पुरेसा निधी", hi: "कागज़ात, कौशल और पर्याप्त धन", en: "papers, skills and enough funds"}
+  children:
+    supported: {mr: "मुलांविषयीच्या गोष्टींना तुमच्या कुंडलीचा आधार आहे.", hi: "बच्चों से जुड़ी बातों को आपकी कुंडली का आधार है।", en: "Your chart is supportive for matters of children."}
+    conditions: {mr: "या बाबतीत संयम आणि काळजी उपयोगी पडेल; लक्षात ठेवा: {needs}.", hi: "इस मामले में धैर्य और ध्यान काम आएगा: {needs}।", en: "This area rewards patience and care: {needs}."}
+    prepare: {mr: "या बाबतीत संयम ठेवा; कुटुंब नियोजनाच्या प्रश्नांसाठी डॉक्टरांचा सल्ला घ्या.", hi: "इस मामले में धैर्य रखें; परिवार नियोजन के प्रश्नों के लिए डॉक्टर से सलाह लें।", en: "Give this area patience, and consult a doctor for family planning questions."}
+    needs: {mr: "रोजचा वेळ आणि शांत संवाद", hi: "रोज़ का समय और शांत बातचीत", en: "daily time and calm talk"}
+
+# career direction has no yes or no: the fields of work are the answer
+fields:
+  lead: {mr: "तुमच्या कुंडलीला सर्वाधिक जुळणारी कामाची क्षेत्रे: {fields}.", hi: "आपकी कुंडली से सबसे अधिक मेल खाने वाले कार्यक्षेत्र: {fields}।", en: "The fields of work that fit your chart best are {fields}."}
+  sun: {mr: "प्रशासन आणि सार्वजनिक सेवा, आरोग्य उत्पादने, धातू व लोकरीचे कापड", hi: "प्रशासन और सार्वजनिक सेवा, स्वास्थ्य उत्पाद, धातु और ऊनी वस्त्र", en: "public service and administration, health products, metals and woollens"}
+  moon: {mr: "पाण्याशी जोडलेला व्यापार, शेती व दुग्धव्यवसाय, आदरातिथ्य व प्रवास सेवा, वस्त्रे", hi: "पानी से जुड़ा व्यापार, खेती और डेयरी, आतिथ्य व यात्रा सेवा, वस्त्र", en: "water-linked trade, farming and dairy, hospitality and travel service, clothing"}
+  mars: {mr: "धातू, जमीन व बांधकाम, अभियांत्रिकी, खाद्यव्यवसाय, संरक्षण सेवा", hi: "धातु, ज़मीन व निर्माण, इंजीनियरिंग, खान-पान, सुरक्षा सेवा", en: "metals, land and construction, engineering, food, protective services"}
+  mercury: {mr: "लेखन, हिशेब व कारकुनी काम, ग्रंथाभ्यास, अध्यापन, विश्लेषण आणि ज्योतिष", hi: "लेखन, हिसाब और दफ़्तरी काम, ग्रंथ अध्ययन, अध्यापन, विश्लेषण और ज्योतिष", en: "writing, accounts and clerical work, study of texts, teaching, analysis and astrology"}
+  jupiter: {mr: "अध्यापन व मार्गदर्शन, कायदा व धर्मग्रंथ, समुपदेशन, वित्त", hi: "अध्यापन और मार्गदर्शन, कानून और शास्त्र, परामर्श, वित्त", en: "teaching and guidance, law and scripture, counselling, finance"}
+  venus: {mr: "कला, संगीत व नृत्य, फॅशन, सुगंध व अलंकार, निर्णयकर्त्यांच्या जवळचे काम", hi: "कला, संगीत और नृत्य, फैशन, सुगंध और आभूषण, निर्णय लेने वालों के साथ का काम", en: "arts, music and dance, fashion, fragrance and ornaments, work beside decision makers"}
+  saturn: {mr: "कष्टाचे काम, लाकूड व हस्तकला, कामगारांचे व्यवस्थापन, शेतमाल, मालवाहतूक", hi: "मेहनत का काम, लकड़ी और शिल्प, कामगारों का प्रबंधन, कृषि उपज, माल ढुलाई", en: "physical work, wood and craft, managing teams of workers, farm produce, logistics"}
+
+# job or business lean (business answers only)
+lean:
+  business: {mr: "नोकरीपेक्षा स्वतंत्र कामाकडे तुमचा कल अधिक दिसतो.", hi: "नौकरी की तुलना में स्वतंत्र काम की ओर आपका झुकाव अधिक दिखता है।", en: "Your chart leans towards independent work more than employment."}
+  job: {mr: "कुंडलीचा कल सध्या नोकरीकडे अधिक आहे, म्हणून व्यवसाय हळूहळू उभा करा.", hi: "कुंडली का झुकाव अभी नौकरी की ओर अधिक है, इसलिए व्यवसाय धीरे-धीरे खड़ा करें।", en: "The chart leans towards employment for now, so build the business gradually."}
+  either: {mr: "नोकरी आणि व्यवसाय दोन्हींना आधार आहे, म्हणून आधी जोडव्यवसाय करून पाहा.", hi: "नौकरी और व्यवसाय दोनों को आधार है, इसलिए पहले साथ में छोटा काम आज़माएँ।", en: "Employment and business are both open, so try a side venture first."}
+
+# reasons: one sentence per true condition. Two wordings for the kinds that can come twice in one answer.
+reason:
+  well:
+    - {mr: "{h}ाचा स्वामी {p} बळकट आहे, त्यामुळे तुमच्या प्रयत्नांना भक्कम आधार मिळतो.", hi: "{h} का स्वामी {p} बलवान है, इसलिए आपके प्रयासों को मज़बूत सहारा मिलता है।", en: "{p}, lord of the {h}, is strong, which gives your efforts a firm base."}
+    - {mr: "{h}ाचा कारभार सांभाळणारा {p} सक्षम असल्याने या बाबतीत पुढाकार घेता येईल.", hi: "{h} को सँभालने वाला {p} सक्षम है, इसलिए इस बात में पहल की जा सकती है।", en: "The planet that runs your {h}, {p}, is capable, so you can take the lead here."}
+  good:
+    - {mr: "{h}ाचा स्वामी {p} शुभ स्थानात आहे, त्यामुळे कामाला योग्य वाव मिळतो.", hi: "{h} का स्वामी {p} शुभ भाव में है, इसलिए काम को सही अवसर मिलता है।", en: "{p}, lord of the {h}, stands in a helpful house and gets room to work."}
+  benefic:
+    - {mr: "{h}ाचा स्वामी {p} शुभ ग्रहाच्या संगतीत आहे, म्हणून चांगल्या लोकांचे मार्गदर्शन मिळू शकते.", hi: "{h} के स्वामी {p} को शुभ ग्रह का साथ है, इसलिए अच्छे लोगों का मार्गदर्शन मिल सकता है।", en: "A benefic supports {p}, lord of the {h}, so good guidance can come your way."}
+  dv_up:
+    - {mr: "{v} कुंडलीत {p} चांगल्या स्थितीत आहे, त्यामुळे या विषयाला पक्का आधार मिळतो.", hi: "{v} कुंडली में {p} अच्छी स्थिति में है, इसलिए इस विषय को पक्का सहारा मिलता है।", en: "{p} is well placed in the {v} chart, which gives this matter a firm support."}
+    - {mr: "{v} कुंडली पाहता {p} भक्कम दिसतो, हे चांगले लक्षण आहे.", hi: "{v} कुंडली में {p} मज़बूत दिखता है, जो अच्छा संकेत है।", en: "The {v} chart shows {p} in good shape, which is a helpful sign."}
+    - {mr: "{v} कुंडलीत {p} सुस्थितीत असल्याने मिळणारा आधार टिकू शकतो.", hi: "{v} कुंडली में {p} की अच्छी स्थिति से मिलने वाला सहारा टिक सकता है।", en: "In the {v} chart {p} keeps a good place, so the support can last."}
+  varga_lagna:
+    - {mr: "{v} कुंडलीच्या लग्नाचा स्वामी {p} सुस्थितीत आहे, त्यामुळे पाया टिकाऊ राहू शकतो.", hi: "{v} कुंडली के लग्न का स्वामी {p} अच्छी स्थिति में है, इसलिए नींव टिकाऊ रह सकती है।", en: "{p}, which rules the {v} lagna, is well off, so the foundation can last."}
+    - {mr: "{v} कुंडलीचा लग्नेश {p} चांगल्या स्थितीत असल्यामुळे या विषयात स्थैर्य दिसते.", hi: "{v} कुंडली का लग्नेश {p} अच्छी स्थिति में है, इसलिए इस विषय में स्थिरता दिखती है।", en: "The lord of the {v} lagna, {p}, is well placed, which gives steadiness to this matter."}
+  dignified:
+    - {mr: "{p} स्वतःच्या किंवा उंच पदाच्या राशीत असल्याने त्याची ताकद पूर्णपणे उपयोगी पडते.", hi: "{p} अपनी या ऊँची राशि में होने से उसकी ताकत पूरी तरह काम आती है।", en: "{p} stands in its own or a high sign, so its strength is fully at your service."}
+  vargottama:
+    - {mr: "{p} वर्गोत्तम आहे, म्हणजे जन्मकुंडली आणि नवांशात एकाच राशीत, त्यामुळे त्याचे फळ स्थिर राहते.", hi: "{p} वर्गोत्तम है, यानी जन्मकुंडली और नवांश में एक ही राशि में, इसलिए उसका फल स्थिर रहता है।", en: "{p} is vargottama, in the same sign in the birth and navamsa charts, so what it gives stays steady."}
+  hs:
+    - {mr: "{h}ाला अष्टकवर्गात चांगले गुण आहेत, त्यामुळे या क्षेत्राला भरपूर साथ आहे.", hi: "{h} को अष्टकवर्ग में अच्छे अंक मिले हैं, इसलिए इस क्षेत्र को भरपूर साथ है।", en: "Your {h} has good Ashtakavarga points, so this area is well supported."}
+    - {mr: "अष्टकवर्गाच्या गुणांनुसार {h} भक्कम आहे आणि येथील कष्ट वाया जात नाहीत.", hi: "अष्टकवर्ग के अंकों के अनुसार {h} मज़बूत है और यहाँ की मेहनत बेकार नहीं जाती।", en: "By its points your {h} is solid, so effort spent there is not wasted."}
+  linked:
+    - {mr: "{p} आणि {p2} एकमेकांशी जोडलेले आहेत, त्यामुळे त्यांच्या स्थानांतील गोष्टी एकमेकांना पूरक ठरतात.", hi: "{p} और {p2} आपस में जुड़े हैं, इसलिए उनके भावों की बातें एक-दूसरे को सहारा देती हैं।", en: "{p} and {p2} are linked, so the matters of their houses help each other."}
+  joined_kendra:
+    - {mr: "{p} आणि {p2} केंद्रात एकत्र आहेत, त्यामुळे पद आणि उत्पन्न एकत्र वाढण्याची शक्यता आहे.", hi: "{p} और {p2} केंद्र में साथ हैं, इसलिए पद और आय के साथ-साथ बढ़ने की संभावना है।", en: "{p} and {p2} sit together in a kendra, so position and income can rise together."}
+  in_house:
+    - {mr: "{p} {h}ात बसला आहे, त्यामुळे तुमचे लक्ष आणि ताकद तिकडे वळते.", hi: "{p} {h} में बैठा है, इसलिए आपका ध्यान और ताकत उधर जाती है।", en: "{p} sits in your {h}, which turns your energy that way."}
+  benefic_house:
+    - {mr: "{h}ावर शुभ ग्रहाचा प्रभाव आहे, त्यामुळे वातावरण अनुकूल राहते.", hi: "{h} पर शुभ ग्रह का प्रभाव है, इसलिए माहौल अनुकूल रहता है।", en: "A benefic influences your {h}, which keeps the ground favourable."}
+  yoga:
+    - {mr: "कुंडलीत {y} असल्यामुळे या बाबतीत एक अधिक आधार मिळतो.", hi: "कुंडली में {y} होने से इस बात को एक और सहारा मिलता है।", en: "Your chart also holds {y}, one more support for this."}
+  movable:
+    - {mr: "{p} चर राशीत आहे, त्यामुळे स्थलांतर आणि नव्या ठिकाणी जुळवून घेणे सोपे जाते.", hi: "{p} चर राशि में है, इसलिए जगह बदलना और नई जगह ढलना आसान रहता है।", en: "{p} is in a movable sign, so moving and settling in new places comes more easily."}
+  trine:
+    - {mr: "{p} आणि {p2} शुभ घरांत आहेत, त्यामुळे पाया चांगला आहे.", hi: "{p} और {p2} शुभ घरों में हैं, इसलिए नींव अच्छी है।", en: "{p} and {p2} stand in helpful houses, which gives a good base."}
+  dv_flat:
+    - {mr: "{v} कुंडलीत {p} साधारण स्थितीत आहे, त्यामुळे निकाल तुमच्या प्रयत्नांवर अधिक अवलंबून राहील.", hi: "{v} कुंडली में {p} सामान्य स्थिति में है, इसलिए नतीजा आपके प्रयासों पर अधिक निर्भर रहेगा।", en: "{p} stands at an ordinary level in the {v} chart, so the outcome rests more on your own effort."}
+    - {mr: "{v} कुंडली पाहता {p} मध्यम स्थितीत आहे; तयारी जितकी चांगली, तितका निकाल चांगला.", hi: "{v} कुंडली देखने पर {p} मध्यम स्थिति में है; जितनी अच्छी तैयारी, उतना अच्छा नतीजा।", en: "The {v} chart keeps {p} at a middle level, so good preparation decides how far this goes."}
+    - {mr: "{v} कुंडलीत {p} ना विशेष बळकट, ना कमकुवत आहे, म्हणून सातत्य हाच मुख्य आधार.", hi: "{v} कुंडली में {p} न बहुत बलवान है, न कमज़ोर, इसलिए निरंतरता ही मुख्य सहारा है।", en: "{p} is neither strong nor weak in the {v} chart, so consistency is your main support."}
+  c_afflicted:
+    - {mr: "जन्मकुंडलीत {p} कमकुवत असल्याने घाई न करता जास्त तयारी ठेवावी.", hi: "जन्मकुंडली में {p} कमज़ोर है, इसलिए जल्दबाज़ी न करें और अधिक तैयारी रखें।", en: "In the birth chart {p} is under strain, so prepare more and do not rush."}
+    - {mr: "जन्मकुंडलीत {p} फारसा बळकट नाही, म्हणून एकेक टप्पा तपासून पुढे जा.", hi: "जन्मकुंडली में {p} को सहारा कम है, इसलिए एक-एक कदम जाँचकर आगे बढ़ें।", en: "In the birth chart {p} has thin support, so move one checked step at a time."}
+  c_bad:
+    - {mr: "{h}ाचा स्वामी {p} अवघड स्थानात आहे, म्हणून निर्णयाआधी अनुभवी व्यक्तीचा सल्ला घ्या.", hi: "{h} का स्वामी {p} कठिन भाव में है, इसलिए निर्णय से पहले अनुभवी व्यक्ति से सलाह लें।", en: "{p}, lord of the {h}, stands in a demanding house, so ask someone experienced before deciding."}
+  c_dv:
+    - {mr: "{v} कुंडलीत {p} थोडा मागे पडतो, त्यामुळे कौशल्य सातत्याने वाढवावे लागेल.", hi: "{v} कुंडली में {p} थोड़ा पीछे है, इसलिए कौशल लगातार बढ़ाना होगा।", en: "{p} is weaker in the {v} chart, so keep building the skill."}
+    - {mr: "{v} कुंडलीत {p} फारसा बळकट नाही, म्हणून अनुभव साठवत पुढे जा.", hi: "{v} कुंडली में {p} बहुत बलवान नहीं है, इसलिए अनुभव जोड़ते हुए आगे बढ़ें।", en: "The {v} chart gives {p} less support, so gather experience as you go."}
+    - {mr: "{v} कुंडलीत {p} कमकुवत असल्याने इथे जास्त मेहनत लागेल.", hi: "{v} कुंडली में {p} कमज़ोर होने से यहाँ अधिक मेहनत लगेगी।", en: "The {v} chart says that, with {p} weak there, this will take extra work."}
+  c_saturn:
+    - {mr: "शनीचे सध्याचे गोचर संयम मागते, म्हणून बदल टप्प्याटप्प्याने करा.", hi: "शनि का वर्तमान गोचर धैर्य माँगता है, इसलिए बदलाव धीरे-धीरे करें।", en: "Saturn's present transit asks for patience, so make changes in stages."}
+  c_malefic:
+    - {mr: "{h}ावर कठोर ग्रहांचा प्रभाव आहे, म्हणून अपेक्षा स्पष्ट बोलून घ्या.", hi: "{h} पर कठोर ग्रहों का प्रभाव है, इसलिए अपेक्षाएँ साफ़ बोलकर तय करें।", en: "Stern planets press on your {h}, so talk through expectations clearly."}
+  c_lord_in:
+    - {mr: "{p} {h}ात असल्याने खर्च आणि जबाबदारीवर लक्ष ठेवावे लागेल.", hi: "{p} {h} में है, इसलिए खर्च और ज़िम्मेदारी पर नज़र रखनी होगी।", en: "{p} sits in your {h}, so watch costs and commitments."}
+  c_weak_house:
+    - {mr: "{h}ाला अष्टकवर्गात गुण कमी आहेत, म्हणून राखीव तयारी ठेवा.", hi: "{h} को अष्टकवर्ग में अंक कम हैं, इसलिए पहले से बचाव की तैयारी रखें।", en: "Your {h} has few Ashtakavarga points, so keep a cushion ready."}
+  c_home_ties:
+    - {mr: "घराशी असलेली तुमची ओढ मोठी आहे, म्हणून कुटुंबाचा विचार आधीच करा.", hi: "घर से आपका लगाव गहरा है, इसलिए परिवार के बारे में पहले ही सोच लें।", en: "Your ties to home run deep, so plan for the family in advance."}
+
+# what has to be kept in place for each care condition, as a noun phrase
+need:
+  c_afflicted: {mr: "जास्त तयारी आणि संयम", hi: "अधिक तैयारी और धैर्य", en: "extra preparation and patience"}
+  c_bad: {mr: "निर्णयापूर्वी नीट पडताळणी", hi: "निर्णय से पहले पूरी जाँच", en: "a careful check before deciding"}
+  c_dv: {mr: "कौशल्याचा सातत्याने सराव", hi: "कौशल का लगातार अभ्यास", en: "steady practice of the skill"}
+  c_saturn: {mr: "घाई न करता टप्प्याटप्प्याने काम", hi: "बिना जल्दबाज़ी के चरण-दर-चरण काम", en: "working in stages without hurry"}
+  c_malefic: {mr: "स्पष्ट बोलणी", hi: "साफ़ बातचीत", en: "clear talk"}
+  c_lord_in: {mr: "खर्चावर नियंत्रण", hi: "खर्च पर नियंत्रण", en: "control over costs"}
+  c_weak_house: {mr: "राखीव रक्कम किंवा पर्याय", hi: "आरक्षित राशि या विकल्प", en: "a reserve or a fallback"}
+  c_home_ties: {mr: "कुटुंबाची संमती आणि नियोजन", hi: "परिवार की सहमति और योजना", en: "the family's agreement and a plan"}
+
+dasha_lead: {mr: "{dasha} चालू असताना, ", hi: "{dasha} के चलते, ", en: "While your {dasha} runs, "}
+back: {mr: "{what} असल्याबद्दल \"{title}\" या भागात जे पाहिले, ते इथेही लागू पडते.", hi: "{what} होने के बारे में \"{title}\" भाग में जो कहा, वह यहाँ भी लागू है।", en: "What the part \"{title}\" said about the {what} applies here too."}
+
+time:
+  good_again: {mr: "वर सांगितल्याप्रमाणे, {matter} यासाठी या काळात अनुकूलता दिसते: {periods}.", hi: "जैसा ऊपर बताया, {matter} के लिए इन अवधियों में अनुकूलता दिखती है: {periods}।", en: "As noted above, the chart favours {matter} in these periods: {periods}."}
+  care_again: {mr: "वर सांगितल्याप्रमाणे, {matter} याबाबत या काळात संयम ठेवा: {periods}.", hi: "जैसा ऊपर बताया, {matter} के मामले में इन अवधियों में धैर्य रखें: {periods}।", en: "As noted above, be patient with {matter} in these periods: {periods}."}
+  good_shared: {mr: "वर दिलेले अनुकूल काळ या विषयालाही लागू पडतात.", hi: "ऊपर बताई अनुकूल अवधियाँ इस विषय पर भी लागू हैं।", en: "The favourable periods given above serve this matter too."}
+  good: {mr: "{matter} यासाठी या काळात अनुकूलता दिसते: {periods}.", hi: "{matter} के लिए इन अवधियों में अनुकूलता दिखती है: {periods}।", en: "The chart favours {matter} in these periods: {periods}."}
+  care: {mr: "{matter} याबाबत या काळात संयम ठेवा: {periods}.", hi: "{matter} के मामले में इन अवधियों में धैर्य रखें: {periods}।", en: "Be patient with {matter} in these periods: {periods}."}
+  running: {mr: "सध्या सुरू", hi: "अभी चालू", en: "running now"}
+  none: {mr: "{matter} यासाठी पुढील पाच वर्षांत कोणताही एक टप्पा ठळक दिसत नाही, म्हणून सातत्याने तयारी करा.", hi: "{matter} के लिए अगले पाँच वर्षों में कोई एक समय अलग से उभरकर नहीं दिखता, इसलिए लगातार तैयारी करें।", en: "No single period stands out for {matter} in the next five years, so keep preparing steadily."}
+  none_review: {mr: "{matter} यासाठी पुढील पाच वर्षांत ठळक टप्पा नाही; {date} च्या सुमारास पुन्हा आढावा घ्या.", hi: "{matter} के लिए अगले पाँच वर्षों में कोई खास समय नहीं है; {date} के आसपास फिर समीक्षा करें।", en: "No period stands out for {matter} in the next five years; review again around {date}."}
+  asked_yes: {mr: "तुम्ही विचारलेल्या काळात अनुकूल टप्पा येतो.", hi: "आपके पूछे हुए समय में अनुकूल अवधि आती है।", en: "A favourable stretch does fall within the time you asked about."}
+  asked_no: {mr: "तुम्ही विचारलेल्या काळात विशेष अनुकूल टप्पा दिसत नाही, म्हणून तो काळ तयारीसाठी वापरा.", hi: "आपके पूछे हुए समय में कोई खास अनुकूल अवधि नहीं दिखती, इसलिए उसे तैयारी में लगाएँ।", en: "No especially favourable stretch falls in the time you asked about, so use it to prepare."}
+  same: {mr: "हेच काळ वर {other} यासाठीही आले आहेत, कारण दोन्ही विषयांना त्याच दशा आणि गोचर लागू पडतात.", hi: "यही अवधियाँ ऊपर {other} के लिए भी आई हैं, क्योंकि दोनों विषयों पर वही दशा और गोचर लागू होते हैं।", en: "These are also the periods given above for {other}, because the same dashas and transits apply to both."}
+
+choose: {mr: "प्रश्न नेमका कशाबद्दल आहे ते निश्चित कळले नाही; हे उत्तर {first} याबद्दल आहे, पण तो {second} याबद्दलही असू शकतो.", hi: "प्रश्न किस बारे में है यह पक्का नहीं हो सका; यह उत्तर {first} के बारे में है, पर वह {second} के बारे में भी हो सकता है।", en: "We could not tell for certain what you meant; this answer takes it as {first}, though it may be about {second}."}
+open: {mr: "या विषयावर तुमच्या कुंडलीत पुढील काळ कसा दिसतो ते खाली दिले आहे.", hi: "इस विषय पर आपकी कुंडली में आने वाला समय कैसा दिखता है, यह नीचे दिया है।", en: "Here is how the coming time looks in your chart for this."}
+
+step:
+  career_direction: {mr: "दोन क्षेत्रे निवडा, त्यातील एक लहान प्रकल्पाने आजमावा आणि तीन महिन्यांनी आढावा घ्या.", hi: "दो क्षेत्र चुनें, उनमें से एक को छोटे प्रोजेक्ट से आज़माएँ और तीन महीने बाद समीक्षा करें।", en: "Shortlist two of these fields, test one with a small project and review it in three months."}
+  job_change: {mr: "या महिन्यात तुमच्या कामगिरीची यादी अद्ययावत करा आणि दोन योग्य संधी तपासा.", hi: "इस महीने अपनी उपलब्धियों की सूची ताज़ा करें और दो सही अवसर परखें।", en: "Update your record of results this month and look into two suitable openings."}
+  business: {mr: "आराखडा लिहा, काही पैसे देणाऱ्या ग्राहकांवर कल्पना तपासा आणि व्यावसायिक सल्ला घ्या.", hi: "योजना लिखें, कुछ भुगतान करने वाले ग्राहकों पर विचार परखें और पेशेवर सलाह लें।", en: "Write the plan, test it on a few paying customers and take professional advice."}
+  money: {mr: "या महिन्यापासून उत्पन्न आल्या आल्या ठरावीक रक्कम बाजूला काढा आणि खर्च लिहा.", hi: "इस महीने से आय मिलते ही तय रकम अलग रखें और खर्च लिखें।", en: "From this month, set aside a fixed amount as income arrives and note your spending."}
+  money_trading: {mr: "व्यवहारासाठी आधी तोट्याची मर्यादा लिहा आणि ती कधीही ओलांडू नका; नफ्याची खात्री कोणी देऊ शकत नाही.", hi: "कारोबार से पहले घाटे की सीमा लिखें और उसे कभी पार न करें; मुनाफ़े की गारंटी कोई नहीं दे सकता।", en: "Before any trade, write down your loss limit and never cross it; no one can promise a profit."}
+  marriage: {mr: "तुमच्या तीन महत्त्वाच्या अपेक्षा लिहा आणि त्याबद्दल मोकळेपणाने बोला.", hi: "अपनी तीन प्रमुख अपेक्षाएँ लिखें और उन पर खुलकर बात करें।", en: "Write down your three main expectations and talk about them openly."}
+  education: {mr: "एक विषय निवडा आणि आठवड्यात तीन ठरावीक अभ्यासवेळा पाळा.", hi: "एक विषय चुनें और सप्ताह में तीन तय समय पर पढ़ें।", en: "Pick one subject and keep three fixed study slots a week."}
+  health_habits: {mr: "या आठवड्यात एक छोटी सवय निवडा; त्रास जाणवल्यास डॉक्टरांचा सल्ला घ्या.", hi: "इस सप्ताह एक छोटी आदत चुनें; कोई तकलीफ़ हो तो डॉक्टर से सलाह लें।", en: "Choose one small habit this week, and see a doctor for any symptom."}
+  property: {mr: "बजेट ठरवा आणि कोणताही करार करण्याआधी कायदेतज्ज्ञाकडून कागद तपासून घ्या.", hi: "बजट तय करें और कोई सौदा करने से पहले कानूनी जानकार से कागज़ात जँचवाएँ।", en: "Set a budget and have a lawyer check the papers before you commit."}
+  foreign_travel: {mr: "पासपोर्ट, पात्रता आणि खर्चाचा आराखडा आजच तपासा.", hi: "पासपोर्ट, पात्रता और खर्च की योजना आज ही जाँचें।", en: "Check your passport, eligibility and budget now."}
+  children: {mr: "रोज थोडा वेळ मुलांसाठी राखा आणि त्यांचे म्हणणे शांतपणे ऐका.", hi: "रोज़ थोड़ा समय बच्चों के लिए रखें और उनकी बात शांति से सुनें।", en: "Keep a little time each day for children and listen to them calmly."}
+  home: {mr: "घरातील एक अडलेला विषय निवडा आणि सगळ्यांसोबत बसून त्यावर बोला.", hi: "घर का कोई एक अटका विषय चुनें और सबके साथ बैठकर बात करें।", en: "Pick one pending household matter and talk it over together."}
+  spiritual: {mr: "रोज ठरावीक वेळी थोडा वेळ शांत साधनेसाठी ठेवा.", hi: "रोज़ तय समय पर थोड़ा वक्त शांत साधना के लिए रखें।", en: "Keep a short, fixed time for quiet practice each day."}
+  timing: {mr: "महत्त्वाच्या निर्णयाचे टप्पे लिहा आणि अनुकूल काळात पहिले पाऊल टाका.", hi: "बड़े निर्णय के चरण लिखें और अनुकूल समय में पहला कदम उठाएँ।", en: "Write the stages of your decision and take the first step in a favourable period."}
+
+# labels of the basis line
+basis:
+  label: {mr: "आधार", hi: "आधार", en: "Based on"}
+  lord: {mr: "{h}ाचा स्वामी {p}", hi: "{h} का स्वामी {p}", en: "{p}, lord of the {h}"}
+  varga: {mr: "{v} कुंडली: {p}", hi: "{v} कुंडली: {p}", en: "{v} chart: {p}"}
+  sav: {mr: "{h}: अष्टकवर्ग गुण", hi: "{h}: अष्टकवर्ग अंक", en: "{h}: Ashtakavarga points"}
+  planet: {mr: "{p}: कुंडलीतील स्थिती", hi: "{p}: कुंडली में स्थिति", en: "position of {p}"}
+  pair: {mr: "{p}-{p2} संबंध", hi: "{p}-{p2} संबंध", en: "{p}-{p2} link"}
+  house: {mr: "{h}ावरील प्रभाव", hi: "{h} पर प्रभाव", en: "influences on the {h}"}
+  saturn: {mr: "शनी गोचर", hi: "शनि गोचर", en: "Saturn transit"}
+  yoga: {mr: "{y}", hi: "{y}", en: "{y}"}
+  dasha: {mr: "काळ ठरवताना {dashas} आणि गुरू-शनी गोचर", hi: "समय तय करने में {dashas} तथा गुरु-शनि गोचर", en: "timing from {dashas} with Jupiter and Saturn transits"}
+  provisional: {mr: "जन्मवेळ अज्ञात, त्यामुळे हे काळ केवळ गोचरावरून आणि अंदाजी", hi: "जन्म-समय अज्ञात, इसलिए ये अवधियाँ केवल गोचर से और अनुमानित", en: "birth time unknown, so these periods come from transits alone and are provisional"}
+  transit: {mr: "काळ ठरवताना गुरू-शनी गोचर", hi: "समय तय करने में गुरु-शनि गोचर", en: "timing from Jupiter and Saturn transits"}
+  back: {mr: "{what}, आधी पाहिल्याप्रमाणे", hi: "{what}, जैसा पहले देखा", en: "{what}, as seen earlier"}
+
+varga:
+  D4: {mr: "चतुर्थांश", hi: "चतुर्थांश", en: "D4"}
+  D7: {mr: "सप्तमांश", hi: "सप्तमांश", en: "D7"}
+  D9: {mr: "नवांश", hi: "नवांश", en: "navamsa"}
+  D10: {mr: "दशमांश", hi: "दशमांश", en: "D10"}
+  D24: {mr: "चतुर्विंशांश", hi: "चतुर्विंशांश", en: "D24"}
+
+# words that tell the question types of one topic apart
+words:
+  business: [business, startup, shop, venture, व्यवसाय, धंदा, उद्योग, दुकान, धंधा, कारोबार]
+  job_change: [change my job, job change, switch, promotion, transfer, बदली, बढती, प्रमोशन, नोकरी बदल, पदोन्नती, पदोन्नति, नौकरी बदल, तबादल, तरक्की]
+  property: [house, flat, property, land, plot, vehicle, car, घर, फ्लॅट, मालमत्ता, जमीन, प्लॉट, वाहन, गाडी, मकान, फ्लैट, संपत्ति, ज़मीन, गाड़ी]
+  trading: [trading, trade, stock, share, invest, शेअर, ट्रेडिंग, गुंतवणूक, शेयर, निवेश, सट्टा]

@@ -139,15 +139,21 @@ def static_prompt(lang: str) -> str:
 
 INSTRUCTIONS = """Write these sections, in this order, using exactly these ids: {ids}.
 Language: {language}. {address}
-- Each point gives the benefit first, then what to do, then the short astrological reason in brackets.
+- Each point gives the benefit first, then what to do. No brackets after a sentence: end the section with one
+  paragraph of kind "basis" that names, once, the chart facts used; a fact named in one section is not named again.
+- A section has one opening sentence, at most five more, and one practical step. No sentence appears twice.
+- Sleep, exercise, phone-break and meditation tips belong to health_mind only, once each.
 - Sentences under 25 words. No tables, no lists of technical values. Each section ends with an action.
 - question_N: answer question N directly in the first 2-3 sentences, then explain, give the favourable and the
   preparation periods with their dates, practical steps, and one or two clearly illustrative generic examples.
 - plan_12m: one paragraph for each of the 12 months in data.months, with focus, preparation and one habit.
 - coming_years: one line for each entry of data.phases.
+- Name every dasha period with its level ("Saturn Mahadasha – Mercury Antardasha"; महादशा, अंतर्दशा, प्रत्यंतर दशा),
+  never only "Mercury dasha". Where a month has "changes", give each date and what begins then. A period keeps its
+  own start and end dates, one label never gets two sets of dates, and a dignity is named as exactly one.
 - If data.chart.time_unknown is true: name no dasha anywhere; keep the draft's month and year lines (there are no
   data.phases) and its note that dasha needs the birth time.
-- family covers family and relationships. health_mind is lifestyle only.
+- family covers home and family; marriage and partnership go under partnership. health_mind is lifestyle only.
 - planets_now: "Planets today and in the coming months", written only from data.transits. Every paragraph has
   "planet" (a planet id, or "key_dates") and "heading" (only the first paragraph of each group has one).
   First every planet in data.transits.focus, in that order: 3 to 5 short paragraphs and at least 130 words each

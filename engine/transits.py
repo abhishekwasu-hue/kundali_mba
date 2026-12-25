@@ -32,6 +32,25 @@ EPISODE_GAP = timedelta(days=730)  # two Sade Satis are some twenty years apart
 SATURN_LOOK_BACK = timedelta(days=int(10 * 365.25))  # a Sade Sati, with its returns, lasts up to about eight years
 
 
+def _sign_change(longitudes_of, jd: float, sign: int, step: float) -> float:
+    """The moment the planet leaves `sign`, going from `jd` backwards (step < 0) or forwards (step > 0): a period
+    that runs past the range looked at is given with its real start and end, never with the range's edge."""
+    inside = jd
+    for _ in range(40):  # 40 x 60 grid points of 4 days: more than any stay lasts
+        grid = [inside + step * k for k in range(1, 61)]
+        signs = [int(x // 30) for x in longitudes_of(grid)]
+        out = next((k for k, s in enumerate(signs) if s != sign), None)
+        if out is None:
+            inside = grid[-1]
+            continue
+        lo, hi = (grid[out], grid[out - 1] if out else inside)  # lo is outside the sign, hi inside
+        while abs(hi - lo) > 0.005:
+            mid = (lo + hi) / 2
+            lo, hi = (mid, hi) if int(longitudes_of([mid])[0] // 30) != sign else (lo, mid)
+        return hi
+    return inside
+
+
 def sign_periods(
     planet: str, start: date, end: date, settings: EngineSettings, offset_minutes: float = 0
 ) -> list[SignPeriod]:
@@ -52,7 +71,10 @@ def sign_periods(
     first, last = (d.toordinal() + 1721424.5 - shift for d in (start, end))  # local midnights
     grid = [first + 4.0 * k for k in range(int((last - first) / 4) + 1)] + [last]
     signs = [int(x // 30) for x in eph.longitudes(grid, planet, settings.ayanamsa)]
-    begin, current = first, signs[0]
+    def many(jds: list[float]):
+        return eph.longitudes(jds, planet, settings.ayanamsa)
+
+    begin, current = _sign_change(many, first, signs[0], -4.0), signs[0]
     out = []
     for k in range(1, len(grid)):
         if signs[k] == current:
@@ -63,7 +85,8 @@ def sign_periods(
             lo, hi = (mid, hi) if sign_at(mid) == current else (lo, mid)
         out.append(SignPeriod(sign=current, start=local_date(begin), end=local_date(hi)))
         begin, current = hi, signs[k]
-    out.append(SignPeriod(sign=current, start=local_date(begin), end=end))
+    leaves = _sign_change(many, last, current, 4.0)
+    out.append(SignPeriod(sign=current, start=local_date(begin), end=local_date(leaves)))
     return out
 
 
@@ -209,7 +232,11 @@ def timeline(chart: Chart, today: date) -> tuple[list[SignStay], list[TransitEve
                                  degree=round(data["degree"], 2), point=at)
                 )  # fmt: skip
 
-        entered, sign = start, int(longitudes[0] // 30)
+        def many(jds: list[float], planet: str = planet):
+            return eph.longitudes(jds, planet, settings.ayanamsa, settings.true_node)
+
+        sign = int(longitudes[0] // 30)
+        entered = local_date(_sign_change(many, grid[0], sign, -4.0))
         for k in range(1, len(grid)):
             now_sign = int(longitudes[k] // 30)
             if now_sign != sign:
@@ -232,7 +259,8 @@ def timeline(chart: Chart, today: date) -> tuple[list[SignStay], list[TransitEve
                         speed = eph.position(mid, planet, settings.ayanamsa, settings.true_node).speed
                         lo, hi = (mid, hi) if (speed < 0) == (a < 0) else (lo, mid)
                     add("direct" if a < 0 else "retrograde", hi, longitude_at(hi))
-        stays.append(SignStay(planet=planet, sign=sign, start=entered, end=end))
+        leaves = local_date(_sign_change(many, grid[-1], sign, 4.0))
+        stays.append(SignStay(planet=planet, sign=sign, start=entered, end=leaves))
     events.sort(key=lambda e: (e.date, PLANETS.index(e.planet), e.kind, e.point))
     return stays, events, hits
 

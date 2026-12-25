@@ -13,7 +13,7 @@ import yaml
 from backend import i18n
 from backend.findings.builder import YOGA_AREAS
 from backend.findings.scoring import config
-from backend.narrator.composer import Item, _Composer, connectives, phrases
+from backend.narrator.composer import AREAS, Item, _Composer, body_limit, connectives, phrases
 from backend.narrator.library import library
 from backend.narrator.schema import Analysis, Paragraph, Section
 from engine.constants import PLANETS, SIGN_LORDS, SIGNS
@@ -21,10 +21,6 @@ from engine.models import Planet
 from engine.positions import dignity
 from engine.yogas.evaluate import evaluate_yogas
 
-AREAS = {
-    "personality": ("personality",), "career": ("career",), "money": ("money",), "learning": ("learning",),
-    "family": ("family", "relationships"), "health_mind": ("health_mind",),
-}  # fmt: skip
 # how far (in signs) the inner planets can stand from the Sun
 FROM_SUN = {"mercury": 1, "venus": 2}
 _BANDS = {"exalted": "strong", "own": "strong", "debilitated": "weak", "enemy": "weak"}
@@ -68,6 +64,9 @@ class _Signs(_Composer):
         self.library, self.words = library(lang), connectives(lang)
         self.used: set[str] = set()
         self.links = 0
+        self.factors: dict[str, str] = {}
+        self.tips: set[str] = set()
+        self.labels: set[str] = set()
         self.dignities = {p: dignity_of(p, planets[p]) for p in PLANETS}
         points = {
             p: Planet(
@@ -91,17 +90,19 @@ class _Signs(_Composer):
         lord = self.lord(n)
         placed = self.house(lord)
         reason = self.why("lord", house=self.house_name(n), placed=self.house_name(placed))
-        return Item(f"lord_{n}_in_{placed}", self.band(lord), reason, (lord,), rank)
+        return Item(f"lord_{n}_in_{placed}", self.band(lord), reason, (lord,), rank,
+                    factors=(f"lord:{n}", f"house:{lord}"))
 
     def placed_item(self, planet: str, rank: int = 2) -> Item:
         n = self.house(planet)
         reason = self.why("house", planet=self.planet(planet), house=self.house_name(n))
-        return Item(f"{planet}_house_{n}", self.band(planet), reason, (planet,), rank)
+        return Item(f"{planet}_house_{n}", self.band(planet), reason, (planet,), rank, factors=(f"house:{planet}",))
 
     def sign_item(self, planet: str, rank: int = 7) -> Item:
         sign = self.signs[planet]
         reason = self.why("sign", planet=self.planet(planet), sign=i18n.sign(sign, self.lang))
-        return Item(f"{planet}_sign_{SIGNS[sign]}", self.band(planet), reason, (planet,), rank)
+        return Item(f"{planet}_sign_{SIGNS[sign]}", self.band(planet), reason, (planet,), rank,
+                    factors=(f"sign:{planet}",))
 
     def dignity_items(self, planet: str, rank: int = 6) -> list[Item]:
         value = self.dignities[planet]
@@ -114,7 +115,7 @@ class _Signs(_Composer):
             else i18n.name("terms", _TERMS[value], self.lang)
         )  # fmt: skip
         reason = self.why("dignity", planet=self.planet(planet), value=name)
-        return [Item(f"dignity_{value}", self.band(planet), reason, (planet,), rank)]
+        return [Item(f"dignity_{value}", self.band(planet), reason, (planet,), rank, factors=(f"dignity:{planet}",))]
 
     def yoga_items(self, area: str) -> list[Item]:
         out = []
@@ -125,10 +126,11 @@ class _Signs(_Composer):
             key = "yoga_parivartana_dainya" if dainya else f"yoga_{y.id}"
             why = self.why("yoga", yoga=i18n.name("yogas", y.id, self.lang),
                            planets="-".join(map(self.planet, y.planets)))  # fmt: skip
-            out.append(Item(key, "medium", why, tuple(y.planets), 1))
+            out.append(Item(key, "medium", why, tuple(y.planets), 1,
+                            factors=(f"yoga:{y.id}:{'-'.join(y.planets)}",)))
         return out
 
-    def say(self, *path) -> str:
+    def text(self, *path) -> str:
         node = texts()
         for key in path:
             node = node[key]
@@ -137,32 +139,28 @@ class _Signs(_Composer):
     def stop(self) -> str:
         return "।" if self.lang == "hi" else "."
 
-    def opener(self, area: str, name: str) -> str:
-        lord = self.lord(config()["areas"][area]["houses"][0])
-        polarity = "attention" if self.band(lord) == "weak" else "strength"
-        text = self.phrase("areas", area, polarity).format(name=name).rstrip(".।")
-        item = self.lord_item(config()["areas"][area]["houses"][0])
-        return f"{text} ({item.reason}){self.stop()}"
-
     def area(self, sid: str, name: str) -> list[Paragraph]:
-        out = []
-        for area in AREAS[sid]:
-            spec = config()["areas"][area]
-            houses, karaka = spec["houses"], spec["karaka"]
-            items = [self.lord_item(n, 0) for n in houses] + self.yoga_items(area)
-            items += [self.placed_item(p, 2) for n in houses for p in PLANETS if self.house(p) == n]
-            if area == "personality":
-                items += [self.sign_item("moon", 1), self.sign_item("sun", 3), self.placed_item("moon", 4),
-                          self.placed_item("sun", 4)]  # fmt: skip
-            items += [self.placed_item(karaka, 4), self.sign_item(karaka, 5)]
-            for n in houses:
-                lord = self.lord(n)
-                items += self.dignity_items(lord, 3) + [self.sign_item(lord, 6), self.placed_item(lord, 6)]
-            items = sorted({i.key: i for i in items}.values(), key=lambda i: i.rank)
-            out.append(Paragraph(text=self.opener(area, name)))
-            out += self.paragraphs(self.take(items, 0, 90 if len(AREAS[sid]) > 1 else 140))
-        out.append(Paragraph(text=self.phrase("areas", AREAS[sid][0], "action").format(context="")))
-        return out
+        """One area from the signs alone, held to the same limits as a full report's section."""
+        area = AREAS[sid]
+        spec = config()["areas"][area]
+        houses, karaka = spec["houses"], spec["karaka"]
+        items = [self.lord_item(n, 0) for n in houses] + self.yoga_items(area)
+        items += [self.placed_item(p, 2) for n in houses for p in PLANETS if self.house(p) == n]
+        if area == "personality":
+            items += [self.sign_item("moon", 1), self.sign_item("sun", 3), self.placed_item("moon", 4),
+                      self.placed_item("sun", 4)]  # fmt: skip
+        items += [self.placed_item(karaka, 4), self.sign_item(karaka, 5)]
+        for n in houses:
+            lord = self.lord(n)
+            items += self.dignity_items(lord, 3) + [self.sign_item(lord, 6), self.placed_item(lord, 6)]
+        items = sorted({(i.key, i.factors): i for i in items}.values(), key=lambda i: i.rank)
+        sentences = self.take(items, sid, body_limit())
+        lord = self.lord(houses[0])
+        polarity = "attention" if self.band(lord) == "weak" else "strength"
+        summary = self.phrase("areas", area, polarity).format(name=name)
+        step = self.phrase("areas", area, "action").format(context="")
+        labels = [item.reason for _, item in sentences if item.reason]
+        return self.assemble(summary, self.join_body(sentences), step, labels)
 
     def together(self) -> list[Paragraph]:
         out = []
@@ -172,24 +170,24 @@ class _Signs(_Composer):
                 continue
             house = (sign - self.lagna) % 12 + 1
             names = ", ".join(map(self.planet, here))
-            out.append(Paragraph(text=self.say("together").format(
+            out.append(Paragraph(text=self.text("together").format(
                 gifts="; ".join(gifts()[p][self.lang] for p in here), planets=names,
                 sign=i18n.sign(sign, self.lang), house=self.house_name(house),
             )))  # fmt: skip
         if not out:
-            out.append(Paragraph(text=self.say("apart")))
-        out.append(Paragraph(text=self.say("together_action")))
+            out.append(Paragraph(text=self.text("apart")))
+        out.append(Paragraph(text=self.text("together_action")))
         return out
 
     def intro(self) -> list[Paragraph]:
-        rows = [self.say("lagna_row").format(sign=i18n.sign(self.lagna, self.lang))]
+        rows = [self.text("lagna_row").format(sign=i18n.sign(self.lagna, self.lang))]
         rows += [
-            self.say("planet_row").format(
+            self.text("planet_row").format(
                 planet=self.planet(p), sign=i18n.sign(self.signs[p], self.lang), house=self.house_name(self.house(p))
             )
             for p in PLANETS
         ]  # fmt: skip
-        return [Paragraph(text=self.say("intro")), Paragraph(text=" ".join(rows)), Paragraph(text=self.say("limits"))]
+        return [Paragraph(text=self.text("intro")), Paragraph(text=" ".join(rows)), Paragraph(text=self.text("limits"))]
 
 
 _TERMS = {
@@ -201,11 +199,11 @@ _TERMS = {
 def reading(lagna: int, planets: dict[str, int], name: str, lang: str) -> Analysis:
     writer = _Signs(lagna, planets, lang)
     first = (name.split() or [""])[0]
-    sections = [Section(id="given", title=writer.say("titles", "given"), paragraphs=writer.intro())]
+    sections = [Section(id="given", title=writer.text("titles", "given"), paragraphs=writer.intro())]
     sections += [
         Section(id=sid, title=phrases()["titles"][sid][lang], paragraphs=writer.area(sid, first)) for sid in AREAS
     ]
-    sections.append(Section(id="together", title=writer.say("titles", "together"), paragraphs=writer.together()))
+    sections.append(Section(id="together", title=writer.text("titles", "together"), paragraphs=writer.together()))
     closing = phrases()["text"]["closing"][lang].format(name=first)
     sections.append(Section(id="closing", title=phrases()["titles"]["closing"][lang],
                             paragraphs=[Paragraph(text=closing)]))  # fmt: skip

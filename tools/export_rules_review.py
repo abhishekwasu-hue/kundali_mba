@@ -57,7 +57,7 @@ LOGIC = [
     "engine/ephemeris/ayanamsa.py", "backend/findings/weights.yaml", "backend/narrator/horoscope.py",
     "backend/narrator/free_texts.py", "backend/app/part1.py", "backend/narrator/composer.py",
     "backend/findings/scoring.py",
-    "backend/findings/builder.py", "backend/findings/transits.py",
+    "backend/findings/builder.py", "backend/findings/transits.py", "backend/findings/windows.py",
 ]  # fmt: skip
 
 FESTIVAL_NAMES = yaml.safe_load((ROOT / "content" / "free" / "mr_texts.yaml").read_text(encoding="utf-8"))["festivals"][
@@ -591,7 +591,7 @@ def annual(d: Doc) -> None:
 
 
 def judgement(d: Doc) -> None:
-    f, s = "backend/findings/builder.py", "backend/findings/scoring.py"
+    s = "backend/findings/scoring.py"
     cfg = scoring.config()
     d.section("१२. फलादेशाचे निर्णय नियम (अहवाल)", "हे आकडे उत्पादनाने ठरवलेले आहेत; जिथे शास्त्रीय स्रोत नोंदलेला "
               "नाही तिथे तसे लिहिले आहे. लेखन-नियम `docs/KUNDLI_RULES.md` मध्ये आहेत.")  # fmt: skip
@@ -620,9 +620,10 @@ def judgement(d: Doc) -> None:
     d.rule("judge.period_tone", "काळ अनुकूल की तयारीचा",
            "दशास्वामींचे सरासरी सामर्थ्य; शेवटचा स्वामी 1, 5, 9 चा स्वामी असल्यास +0.1, 6, 8, 12 चा असल्यास -0.05; तो "
            "8 किंवा 12 स्थानी असल्यास -0.05. 0.5 किंवा अधिक: अनुकूल.",
-           source=cite(f, "BPHS ch. 34 and 46"))
+           source=cite("backend/findings/windows.py", "BPHS ch. 34 and 46"))
     d.rule("judge.saturn_tone", "शनीकाळात 'अनुकूल' नाही",
-           "साडेसाती/अष्टम शनी काळातील महिने 'तयारी'चे; आरोग्य-मन विषयात त्या काळाला अनुकूल म्हणत नाहीत.")
+           "साडेसाती/अष्टम शनी काळ 'तयारी'चा: अनुकूल अंतर्दशा त्या तारखांवर विभागली जाते. अहवालातील सर्व काळ (महिना-"
+           "योजना, पुढील वर्षे, विषयांचे अनुकूल काळ) याच एका कालक्रमातून घेतले जातात; महिन्याचा रंग प्रत्यंतर दशेवर ठरत नाही.")
     d.rule("judge.yoga_use", "योगाचा वापर",
            "योगातील ग्रहांचे सरासरी सामर्थ्य 0.5 किंवा अधिक असेल तरच बलस्थान; केमद्रुम व दैन्य परिवर्तन 'लक्ष द्या'.",
            "; ".join(f"{mr('yogas', k)}: {v}" for k, v in builder.YOGA_AREAS.items()),

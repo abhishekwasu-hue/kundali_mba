@@ -33,9 +33,14 @@ and fix until it says `0 problem(s)`.
 - Benefit or result first, in plain words, then what to do. Positive, action-based, about possibility, never certainty.
 - Speaks to the reader: "you" / "तुम्ही" / "आप".
 - NO astrological words: no planet, sign, house, yoga or dasha names, no numbers, no dates, no brackets. The program
-  appends the reason in brackets itself. (Words that are also sign names, e.g. कन्या, सिंह, मीन, धनु, are refused.)
+  names the reasons itself, on the section's "आधार:" line. (Words that are also sign names, e.g. कन्या, सिंह, मीन, धनु, are refused.)
 - Never predict death, illness, accidents, divorce, or a medical, legal or money outcome. No fear words, no
   guarantees, no gemstones, pujas or rituals. See `docs/KUNDLI_RULES.md`.
+- One subject per sentence: the sentence is printed only in the section of its topic tag. After writing, run
+  `python tools/tag_library.py` and read the tags of what you added.
+- No sleep, exercise, phone-break or meditation tip unless the entry's factor speaks of body, mind or routine
+  (houses 1 and 6, their lords, the health topic, the exercise and meditation habits). Such a sentence elsewhere is
+  marked `removed` and never printed (`content/interpretations/CHANGELOG.md`).
 - Unique across the whole language: no sentence appears twice, and do not produce them by swapping one word in a
   fixed frame. Vary openings and structure; each entry must say something specific to its own combination.
 

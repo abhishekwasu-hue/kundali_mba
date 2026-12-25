@@ -24,7 +24,9 @@ as part of its cached system prompt; `backend/narrator/validator.py` enforces th
 ## 3. Remedies are actions
 
 Allowed: yoga, meditation, deep breathing / pranayama, daily routine, discipline, study, journaling, service,
-Ayurvedic lifestyle habits (meal times, sleep, seasonal food).
+Ayurvedic lifestyle habits (meal times, sleep, seasonal food). Sleep, exercise, phone-break and meditation tips are
+printed only in the health section, or where the chart factor itself speaks of health, and once each (B193, change
+order 10 A10).
 
 Never: sell or recommend paid pujas, gemstones or rituals as a must. Never link any remedy to curing a disease.
 
@@ -37,9 +39,11 @@ Never guarantee a result ("100%", "certainly will").
 ## 5. Plain language first
 
 1. The reader is not learning astrology. Write the **benefit or result first in plain words**, then the astrological
-   reason, short, **in brackets**.
+   reason. It is not put after the sentence: each section ends with one line "आधार:" (hi "आधार:", en "Based on:")
+   that names, once, the chart facts the section was read from (B193, change order 10 A10).
    Pattern: "You will get strong support for your decisions (Jupiter-Mars in the house of intellect)."
-2. The order of every point is: benefit / result -> what to do -> (reason in brackets).
+2. The order of a section is: one opening sentence, at most five more, one practical step, then the "आधार:" line.
+   A question is answered as `docs/narrator/QUESTION_MAP.md` says: direct answer, reasons, timing, step.
 3. **No jargon** of any trade for a general reader (for example options, leverage, intraday). Use everyday words.
 4. No technical tables in the plain-language analysis. Tables belong to the chart section.
 
@@ -80,13 +84,25 @@ Never guarantee a result ("100%", "certainly will").
 A period called favourable in one section must not be called difficult in another. The same concept always uses the same
 glossary word (`docs/language/glossary.json`).
 
+How the code keeps this (change order 10, A1-A7):
+
+- Every dated window comes from one tone timeline, `backend/findings/windows.py` (`tone_timeline`, `subject_windows`,
+  `monthly_plan`, `coming_phases`). No section works out dates of its own.
+- A period is shown with its real start and end, "continues" when it runs past what the section looks at.
+- A dasha period is named with its level through `i18n.period_name` / `i18n.dasha_label`, and a dignity through
+  `i18n.dignity_name` (one table, `engine.positions.dignity`).
+- The month plan starts on the report date and gives the date of every change inside a month.
+- Planet scores are for the astrologer only; the customer gets the reasons in plain words. A house's /10 carries a line
+  that says what it is made of.
+
 ## 11. Checklist before a report is released
 
 - [ ] Every planet, house, sign, dasha and date in the text exists in the data.
 - [ ] No banned word, no guarantee, no paid remedy, no prediction from section 4.
 - [ ] Every section ends with an action.
 - [ ] No two sections contradict each other.
-- [ ] Benefit first, reason in brackets.
+- [ ] Benefit first; reasons on the section's आधार line, no chart fact named twice.
+- [ ] Every library sentence carries the section's topic tag, or none; no sentence twice.
 - [ ] The closing message is about karma.
 
 ## 12. Today's planets (गोचर)
@@ -98,7 +114,7 @@ glossary word (`docs/language/glossary.json`).
    `backend/findings/weights.yaml`.
 3. The Moon is never a focus planet (it changes sign every two or three days) and gets one sentence.
 4. A focus planet gets: what it means in this chart, what it is doing now, what it touches, the dated windows ahead
-   with the running dasha, and action steps (study, routine, meditation, pranayama, planning). At least 120 words.
+   with the running dasha, and action steps (study, routine, planning, review). At least 120 words.
 5. Every other planet gets one or two full sentences (at least 20 words).
 6. A past period is mentioned as what "may have felt" more active; never state what happened to the person.
 7. Every date, degree and sign must come from the transit data.
@@ -106,8 +122,8 @@ glossary word (`docs/language/glossary.json`).
 ## 13. Writing without AI (the main path)
 
 1. A complete report needs no API key. It is composed from `content/interpretations/{mr,hi,en}/`: hand-written
-   sentences per finding, each with its classical `basis`, in three strength bands. The program appends the reason in
-   brackets.
+   sentences per finding, each with its classical `basis`, in three strength bands. Every sentence has a topic tag
+   (`content/interpretations/sentence_tags.yaml`); the program names the reasons on the section's आधार line.
 2. The same chart always reads the same. No sentence appears twice in one report.
 3. Where two findings meet or pull apart, the report states the net result and what to do.
 4. An AI model, when configured (`NARRATOR_MODE=llm`), only rewords this text. It never adds a finding.

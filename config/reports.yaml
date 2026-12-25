@@ -13,7 +13,7 @@ reports:
     name_key: reportFamily
     desc_key: reportFamilyAbout
     price_paise: null
-    sections: [personality, family, health_mind, plan_12m, closing]
+    sections: [personality, family, partnership, health_mind, plan_12m, closing]
     max_questions: 0
     play_product_id: ""
     apple_product_id: ""

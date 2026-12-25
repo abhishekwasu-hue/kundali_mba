@@ -1,0 +1,3724 @@
+{
+ "tables": {
+  "yoni": [
+   "horse",
+   "elephant",
+   "sheep",
+   "serpant",
+   "serpant",
+   "dog",
+   "cat",
+   "sheep",
+   "cat",
+   "rat",
+   "rat",
+   "cow",
+   "buffalo",
+   "tiger",
+   "buffalo",
+   "tiger",
+   "deer",
+   "deer",
+   "dog",
+   "monkey",
+   "mongoose",
+   "monkey",
+   "lion",
+   "horse",
+   "lion",
+   "cow",
+   "elephant"
+  ],
+  "gana": [
+   0,
+   1,
+   2,
+   1,
+   0,
+   1,
+   0,
+   0,
+   2,
+   2,
+   1,
+   1,
+   0,
+   2,
+   0,
+   2,
+   0,
+   2,
+   2,
+   1,
+   1,
+   0,
+   2,
+   2,
+   1,
+   1,
+   0
+  ]
+ },
+ "rows": [
+  {
+   "input": {
+    "date": "1990-06-21",
+    "time": "05:55",
+    "offset": 330.0,
+    "lat": 18.52,
+    "lon": 73.86
+   },
+   "longitudes": {
+    "sun": 65.67621000416418,
+    "moon": 40.76974644285825,
+    "mars": 351.26739091723795,
+    "mercury": 52.11997121648616,
+    "jupiter": 83.37319581143346,
+    "venus": 31.560792153149652,
+    "saturn": 269.96298677091926,
+    "rahu": 285.6782101449907,
+    "ketu": 105.67821014499071
+   },
+   "weekday": 3,
+   "tithi": 28,
+   "half_tithi": 55,
+   "yoga": 8,
+   "nakshatra": 3,
+   "lagna": {
+    "-5": 62.72935909114862,
+    "0": 63.889506212757766,
+    "5": 65.0455225967337
+   },
+   "moon_around": {
+    "-5": 40.717479335487866,
+    "5": 40.822014214206035
+   },
+   "sunrise_gap_minutes": 1432.474227771163,
+   "d9": {
+    "lagna": 7,
+    "sun": 7,
+    "moon": 0,
+    "mars": 9,
+    "mercury": 3,
+    "jupiter": 1,
+    "venus": 9,
+    "saturn": 8,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "d10": {
+    "lagna": 3,
+    "sun": 3,
+    "moon": 0,
+    "mars": 2,
+    "mercury": 4,
+    "jupiter": 9,
+    "venus": 9,
+    "saturn": 5,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1990-06-21",
+    "time": "06:05",
+    "offset": 330.0,
+    "lat": 18.52,
+    "lon": 73.86
+   },
+   "longitudes": {
+    "sun": 65.68283958540647,
+    "moon": 40.874282635985075,
+    "mars": 351.27233546123796,
+    "mercury": 52.133552455329415,
+    "jupiter": 83.3747197710285,
+    "venus": 31.56899208784288,
+    "saturn": 269.96254324700055,
+    "rahu": 285.67784214483186,
+    "ketu": 105.67784214483186
+   },
+   "weekday": 4,
+   "tithi": 28,
+   "half_tithi": 55,
+   "yoga": 8,
+   "nakshatra": 3,
+   "lagna": {
+    "-5": 65.04552275150644,
+    "0": 66.19762113745101,
+    "5": 67.34601241348074
+   },
+   "moon_around": {
+    "-5": 40.82201422121617,
+    "5": 40.92655169464687
+   },
+   "sunrise_gap_minutes": 2.2669943422079086,
+   "d9": {
+    "lagna": 7,
+    "sun": 7,
+    "moon": 0,
+    "mars": 9,
+    "mercury": 3,
+    "jupiter": 1,
+    "venus": 9,
+    "saturn": 8,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "d10": {
+    "lagna": 4,
+    "sun": 3,
+    "moon": 0,
+    "mars": 2,
+    "mercury": 4,
+    "jupiter": 9,
+    "venus": 9,
+    "saturn": 5,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1985-12-31",
+    "time": "00:01",
+    "offset": 330.0,
+    "lat": 18.52,
+    "lon": 73.86
+   },
+   "longitudes": {
+    "sun": 255.36120229087405,
+    "moon": 115.39228471234132,
+    "mars": 196.16762968300407,
+    "mercury": 237.47276959090897,
+    "jupiter": 294.34167169272996,
+    "venus": 250.61225389705967,
+    "saturn": 221.37865335344358,
+    "rahu": 12.227211368979237,
+    "ketu": 192.22721136897923
+   },
+   "weekday": 1,
+   "tithi": 19,
+   "half_tithi": 36,
+   "yoga": 1,
+   "nakshatra": 8,
+   "lagna": {
+    "-5": 155.86161938727253,
+    "0": 157.05452604599282,
+    "5": 158.24736715542986
+   },
+   "moon_around": {
+    "-5": 115.34741950887378,
+    "5": 115.43715224132943
+   },
+   "sunrise_gap_minutes": 1011.1035105586052,
+   "d9": {
+    "lagna": 11,
+    "sun": 4,
+    "moon": 10,
+    "mars": 10,
+    "mercury": 11,
+    "jupiter": 4,
+    "venus": 3,
+    "saturn": 6,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 3,
+    "sun": 1,
+    "moon": 7,
+    "mars": 11,
+    "mercury": 0,
+    "jupiter": 1,
+    "venus": 11,
+    "saturn": 6,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1985-12-31",
+    "time": "23:59",
+    "offset": 330.0,
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "longitudes": {
+    "sun": 256.3787335203908,
+    "moon": 128.39354963438424,
+    "mars": 196.7780628100684,
+    "mercury": 238.9015173291369,
+    "jupiter": 294.55370503861707,
+    "venus": 251.86878052178238,
+    "saturn": 221.48351616885566,
+    "rahu": 12.174292943627313,
+    "ketu": 192.1742929436273
+   },
+   "weekday": 2,
+   "tithi": 20,
+   "half_tithi": 38,
+   "yoga": 2,
+   "nakshatra": 9,
+   "lagna": {
+    "-5": 159.27660020498647,
+    "0": 160.38112958813952,
+    "5": 161.48541347272882
+   },
+   "moon_around": {
+    "-5": 128.34799976043314,
+    "5": 128.43910195130698
+   },
+   "sunrise_gap_minutes": 1001.1591046303511,
+   "d9": {
+    "lagna": 0,
+    "sun": 4,
+    "moon": 2,
+    "mars": 11,
+    "mercury": 11,
+    "jupiter": 4,
+    "venus": 3,
+    "saturn": 6,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 4,
+    "sun": 1,
+    "moon": 6,
+    "mars": 11,
+    "mercury": 0,
+    "jupiter": 1,
+    "venus": 11,
+    "saturn": 6,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "2001-03-20",
+    "time": "18:45",
+    "offset": 330.0,
+    "lat": 19.07,
+    "lon": 72.88
+   },
+   "longitudes": {
+    "sun": 336.1254093464481,
+    "moon": 286.2637297483953,
+    "mars": 232.29054781212457,
+    "mercury": 310.35727021231787,
+    "jupiter": 41.862675106739886,
+    "venus": 351.15119326232576,
+    "saturn": 32.815783825450154,
+    "rahu": 77.65621073471749,
+    "ketu": 257.6562107347175
+   },
+   "weekday": 2,
+   "tithi": 26,
+   "half_tithi": 51,
+   "yoga": 20,
+   "nakshatra": 21,
+   "lagna": {
+    "-5": 154.7198780505617,
+    "0": 155.90793497502713,
+    "5": 157.09601191653584
+   },
+   "moon_around": {
+    "-5": 286.2227964600033,
+    "5": 286.30466358773714
+   },
+   "sunrise_gap_minutes": 718.6741887778044,
+   "d9": {
+    "lagna": 10,
+    "sun": 4,
+    "moon": 1,
+    "mars": 9,
+    "mercury": 9,
+    "jupiter": 0,
+    "venus": 9,
+    "saturn": 9,
+    "rahu": 11,
+    "ketu": 5
+   },
+   "d10": {
+    "lagna": 2,
+    "sun": 9,
+    "moon": 10,
+    "mars": 10,
+    "mercury": 1,
+    "jupiter": 0,
+    "venus": 2,
+    "saturn": 9,
+    "rahu": 7,
+    "ketu": 1
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1975-06-20",
+    "time": "02:30",
+    "offset": 60.0,
+    "lat": 66.0,
+    "lon": 14.0
+   },
+   "longitudes": {
+    "sun": 64.62126151432996,
+    "moon": 199.43228659388453,
+    "mars": 358.49974460454683,
+    "mercury": 51.74173351974469,
+    "jupiter": 356.5197466585109,
+    "venus": 109.98077648811399,
+    "saturn": 85.72328005122614,
+    "rahu": 216.0721357442046,
+    "ketu": 36.072135744204616
+   },
+   "weekday": 5,
+   "tithi": 12,
+   "half_tithi": 22,
+   "yoga": 20,
+   "nakshatra": 14,
+   "lagna": {
+    "-5": 79.25328838163625,
+    "0": 79.92615767967882,
+    "5": 80.59334594054495
+   },
+   "moon_around": {
+    "-5": 199.38464058834793,
+    "5": 199.47993046584895
+   },
+   "sunrise_gap_minutes": 91.56084850430489,
+   "d9": {
+    "lagna": 11,
+    "sun": 7,
+    "moon": 11,
+    "mars": 11,
+    "mercury": 3,
+    "jupiter": 10,
+    "venus": 8,
+    "saturn": 1,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "d10": {
+    "lagna": 8,
+    "sun": 3,
+    "moon": 0,
+    "mars": 4,
+    "mercury": 4,
+    "jupiter": 3,
+    "venus": 5,
+    "saturn": 10,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2010-12-22",
+    "time": "11:00",
+    "offset": 120.0,
+    "lat": 65.5,
+    "lon": 25.5
+   },
+   "longitudes": {
+    "sun": 246.38761033973938,
+    "moon": 79.63461848364832,
+    "mars": 256.9512028531345,
+    "mercury": 240.89686644038332,
+    "jupiter": 331.3709394744332,
+    "venus": 200.77394298684212,
+    "saturn": 172.1475687572891,
+    "rahu": 248.8020870088861,
+    "ketu": 68.80208700888613
+   },
+   "weekday": 2,
+   "tithi": 17,
+   "half_tithi": 32,
+   "yoga": 25,
+   "nakshatra": 5,
+   "lagna": {
+    "-5": 244.25713879219018,
+    "0": 245.33237365813457,
+    "5": 246.47700585340604
+   },
+   "moon_around": {
+    "-5": 79.586076995738,
+    "5": 79.68316264125953
+   },
+   "sunrise_gap_minutes": 1435.9132200479507,
+   "d9": {
+    "lagna": 1,
+    "sun": 1,
+    "moon": 11,
+    "mars": 5,
+    "mercury": 0,
+    "jupiter": 3,
+    "venus": 0,
+    "saturn": 3,
+    "rahu": 2,
+    "ketu": 8
+   },
+   "d10": {
+    "lagna": 9,
+    "sun": 10,
+    "moon": 8,
+    "mars": 1,
+    "mercury": 8,
+    "jupiter": 7,
+    "venus": 0,
+    "saturn": 8,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1962-02-04",
+    "time": "17:30",
+    "offset": 330.0,
+    "lat": 13.08,
+    "lon": 80.27
+   },
+   "longitudes": {
+    "sun": 291.88005584553974,
+    "moon": 284.77987077840504,
+    "mars": 278.6566019283889,
+    "mercury": 294.1956889477904,
+    "jupiter": 295.17715498988406,
+    "venus": 293.82654128898196,
+    "saturn": 280.4289023015634,
+    "rahu": 114.86208821424594,
+    "ketu": 294.86208821424594
+   },
+   "weekday": 0,
+   "tithi": 30,
+   "half_tithi": 58,
+   "yoga": 17,
+   "nakshatra": 21,
+   "lagna": {
+    "-5": 102.06957228873047,
+    "0": 103.22188848275118,
+    "5": 104.37637345925911
+   },
+   "moon_around": {
+    "-5": 284.727915881243,
+    "5": 284.8318282387486
+   },
+   "sunrise_gap_minutes": 651.4559595286846,
+   "d9": {
+    "lagna": 6,
+    "sun": 3,
+    "moon": 1,
+    "mars": 11,
+    "mercury": 4,
+    "jupiter": 4,
+    "venus": 4,
+    "saturn": 0,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "d10": {
+    "lagna": 3,
+    "sun": 0,
+    "moon": 9,
+    "mars": 7,
+    "mercury": 1,
+    "jupiter": 1,
+    "venus": 0,
+    "saturn": 8,
+    "rahu": 7,
+    "ketu": 1
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1947-08-15",
+    "time": "00:00",
+    "offset": 330.0,
+    "lat": 28.61,
+    "lon": 77.21
+   },
+   "longitudes": {
+    "sun": 117.99463885906681,
+    "moon": 93.983777971075,
+    "mars": 67.46352717828842,
+    "mercury": 103.6863684005355,
+    "jupiter": 205.88030728953012,
+    "venus": 112.57347332726128,
+    "saturn": 110.48055122271583,
+    "rahu": 35.06972472562433,
+    "ketu": 215.06972472562433
+   },
+   "weekday": 4,
+   "tithi": 28,
+   "half_tithi": 55,
+   "yoga": 16,
+   "nakshatra": 7,
+   "lagna": {
+    "-5": 36.3511295250716,
+    "0": 37.731267206675696,
+    "5": 39.09837855597655
+   },
+   "moon_around": {
+    "-5": 93.93139474266208,
+    "5": 94.03616274074322
+   },
+   "sunrise_gap_minutes": 1086.9435833394527,
+   "d9": {
+    "lagna": 11,
+    "sun": 11,
+    "moon": 4,
+    "mars": 8,
+    "mercury": 7,
+    "jupiter": 1,
+    "venus": 9,
+    "saturn": 9,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "d10": {
+    "lagna": 11,
+    "sun": 8,
+    "moon": 0,
+    "mars": 4,
+    "mercury": 3,
+    "jupiter": 2,
+    "venus": 6,
+    "saturn": 5,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "2024-05-05",
+    "time": "12:00",
+    "offset": -180.0,
+    "lat": -54.8,
+    "lon": -68.3
+   },
+   "longitudes": {
+    "sun": 21.408842684188553,
+    "moon": 347.0001129874104,
+    "mars": 339.64421322069074,
+    "mercury": 355.6955420785101,
+    "jupiter": 31.01811429375384,
+    "venus": 13.386436490244428,
+    "saturn": 322.8390038643805,
+    "rahu": 350.02893069993735,
+    "ketu": 170.0289306999373
+   },
+   "weekday": 0,
+   "tithi": 28,
+   "half_tithi": 54,
+   "yoga": 1,
+   "nakshatra": 26,
+   "lagna": {
+    "-5": 50.45845550138115,
+    "0": 51.41935743273649,
+    "5": 52.389031626499076
+   },
+   "moon_around": {
+    "-5": 346.94909132846703,
+    "5": 347.05113526982547
+   },
+   "sunrise_gap_minutes": 170.9931092709303,
+   "d9": {
+    "lagna": 3,
+    "sun": 6,
+    "moon": 8,
+    "mars": 5,
+    "mercury": 10,
+    "jupiter": 9,
+    "venus": 4,
+    "saturn": 0,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "d10": {
+    "lagna": 4,
+    "sun": 7,
+    "moon": 0,
+    "mars": 10,
+    "mercury": 3,
+    "jupiter": 9,
+    "venus": 4,
+    "saturn": 5,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2046-01-14",
+    "time": "15:36",
+    "offset": -480.0,
+    "lat": -34.24,
+    "lon": -115.61
+   },
+   "longitudes": {
+    "sun": 270.46800749818937,
+    "moon": 355.7471267283716,
+    "mars": 177.84727343398475,
+    "mercury": 269.62050591668833,
+    "jupiter": 317.0076892852264,
+    "venus": 250.16943029635578,
+    "saturn": 234.3129007925862,
+    "rahu": 290.1015132302952,
+    "ketu": 110.10151323029521
+   },
+   "weekday": 0,
+   "tithi": 8,
+   "half_tithi": 14,
+   "yoga": 20,
+   "nakshatra": 26,
+   "lagna": {
+    "-5": 43.36130199843883,
+    "0": 44.412899752535104,
+    "5": 45.46724360985736
+   },
+   "moon_around": {
+    "-5": 355.7049129188936,
+    "5": 355.7893435007176
+   },
+   "sunrise_gap_minutes": 645.7807398587465,
+   "d9": {
+    "lagna": 1,
+    "sun": 9,
+    "moon": 10,
+    "mars": 5,
+    "mercury": 8,
+    "jupiter": 11,
+    "venus": 3,
+    "saturn": 10,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 1,
+    "sun": 5,
+    "moon": 3,
+    "mars": 10,
+    "mercury": 5,
+    "jupiter": 3,
+    "venus": 11,
+    "saturn": 11,
+    "rahu": 11,
+    "ketu": 5
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1971-11-26",
+    "time": "05:02",
+    "offset": 600.0,
+    "lat": -19.03,
+    "lon": 146.5
+   },
+   "longitudes": {
+    "sun": 219.39458323798158,
+    "moon": 310.6759540836237,
+    "mars": 317.33907112028317,
+    "mercury": 241.15970738915115,
+    "jupiter": 230.73483438056988,
+    "venus": 242.41331337436588,
+    "saturn": 39.569778853219994,
+    "rahu": 285.0820479637308,
+    "ketu": 105.08204796373082
+   },
+   "weekday": 4,
+   "tithi": 8,
+   "half_tithi": 15,
+   "yoga": 13,
+   "nakshatra": 23,
+   "lagna": {
+    "-5": 210.45113169681193,
+    "0": 211.79792741565782,
+    "5": 213.13527273367416
+   },
+   "moon_around": {
+    "-5": 310.62808322010295,
+    "5": 310.7238289444101
+   },
+   "sunrise_gap_minutes": 1411.0497379302979,
+   "d9": {
+    "lagna": 3,
+    "sun": 5,
+    "moon": 9,
+    "mars": 11,
+    "mercury": 0,
+    "jupiter": 9,
+    "venus": 0,
+    "saturn": 11,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "d10": {
+    "lagna": 3,
+    "sun": 6,
+    "moon": 1,
+    "mars": 3,
+    "mercury": 8,
+    "jupiter": 9,
+    "venus": 8,
+    "saturn": 0,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1992-01-14",
+    "time": "04:38",
+    "offset": 330.0,
+    "lat": -12.3,
+    "lon": 79.47
+   },
+   "longitudes": {
+    "sun": 269.2811848005229,
+    "moon": 9.617726902197948,
+    "mars": 249.64531092956673,
+    "mercury": 251.8215303401778,
+    "jupiter": 140.5564668097495,
+    "venus": 232.40766843537924,
+    "saturn": 283.59850091107165,
+    "rahu": 255.36960788039448,
+    "ketu": 75.36960788039448
+   },
+   "weekday": 1,
+   "tithi": 9,
+   "half_tithi": 16,
+   "yoga": 21,
+   "nakshatra": 0,
+   "lagna": {
+    "-5": 249.2963597090321,
+    "0": 250.43974239334216,
+    "5": 251.58141820589782
+   },
+   "moon_around": {
+    "-5": 9.57176001696366,
+    "5": 9.663698782073181
+   },
+   "sunrise_gap_minutes": 1357.4120881408453,
+   "d9": {
+    "lagna": 3,
+    "sun": 8,
+    "moon": 2,
+    "mars": 2,
+    "mercury": 3,
+    "jupiter": 6,
+    "venus": 9,
+    "saturn": 1,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "d10": {
+    "lagna": 11,
+    "sun": 5,
+    "moon": 3,
+    "mars": 11,
+    "mercury": 11,
+    "jupiter": 10,
+    "venus": 10,
+    "saturn": 9,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1967-08-06",
+    "time": "21:19",
+    "offset": 330.0,
+    "lat": -43.38,
+    "lon": 86.25
+   },
+   "longitudes": {
+    "sun": 110.09479236100383,
+    "moon": 117.22571299183011,
+    "mars": 195.71218731642588,
+    "mercury": 92.86727971677901,
+    "jupiter": 111.66709103667975,
+    "venus": 140.43233108470844,
+    "saturn": 348.9266895463439,
+    "rahu": 8.392640223135603,
+    "ketu": 188.3926402231356
+   },
+   "weekday": 0,
+   "tithi": 1,
+   "half_tithi": 1,
+   "yoga": 18,
+   "nakshatra": 8,
+   "lagna": {
+    "-5": 341.80765661688775,
+    "0": 342.77618832951464,
+    "5": 343.7445254876496
+   },
+   "moon_around": {
+    "-5": 117.17645421501459,
+    "5": 117.27497445369903
+   },
+   "sunrise_gap_minutes": 861.1604507267475,
+   "d9": {
+    "lagna": 6,
+    "sun": 9,
+    "moon": 11,
+    "mars": 10,
+    "mercury": 3,
+    "jupiter": 9,
+    "venus": 6,
+    "saturn": 8,
+    "rahu": 2,
+    "ketu": 8
+   },
+   "d10": {
+    "lagna": 11,
+    "sun": 5,
+    "moon": 8,
+    "mars": 11,
+    "mercury": 11,
+    "jupiter": 6,
+    "venus": 10,
+    "saturn": 1,
+    "rahu": 2,
+    "ketu": 8
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1961-08-20",
+    "time": "12:02",
+    "offset": -480.0,
+    "lat": -30.54,
+    "lon": -124.27
+   },
+   "longitudes": {
+    "sun": 124.2273783954509,
+    "moon": 231.49057687691032,
+    "mars": 159.11008126779979,
+    "mercury": 130.4768751410068,
+    "jupiter": 275.76911317500713,
+    "venus": 86.4244813101779,
+    "saturn": 271.0305161249441,
+    "rahu": 123.74701475833785,
+    "ketu": 303.74701475833785
+   },
+   "weekday": 0,
+   "tithi": 9,
+   "half_tithi": 17,
+   "yoga": 27,
+   "nakshatra": 17,
+   "lagna": {
+    "-5": 225.93553751940408,
+    "0": 227.23808945503578,
+    "5": 228.52881750507967
+   },
+   "moon_around": {
+    "-5": 231.44286077596482,
+    "5": 231.53829815702719
+   },
+   "sunrise_gap_minutes": 311.7702428251505,
+   "d9": {
+    "lagna": 8,
+    "sun": 1,
+    "moon": 9,
+    "mars": 11,
+    "mercury": 3,
+    "jupiter": 10,
+    "venus": 1,
+    "saturn": 9,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "d10": {
+    "lagna": 8,
+    "sun": 5,
+    "moon": 10,
+    "mars": 4,
+    "mercury": 7,
+    "jupiter": 6,
+    "venus": 10,
+    "saturn": 5,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1977-09-12",
+    "time": "07:20",
+    "offset": 600.0,
+    "lat": -5.5,
+    "lon": 143.91
+   },
+   "longitudes": {
+    "sun": 145.47174789622898,
+    "moon": 126.86985855906059,
+    "mars": 73.05708844990366,
+    "mercury": 133.9713936367239,
+    "jupiter": 69.78462668979971,
+    "venus": 113.47441877281798,
+    "saturn": 120.57137986645506,
+    "rahu": 172.89282690054702,
+    "ketu": 352.892826900547
+   },
+   "weekday": 1,
+   "tithi": 29,
+   "half_tithi": 56,
+   "yoga": 21,
+   "nakshatra": 9,
+   "lagna": {
+    "-5": 160.35648914968627,
+    "0": 161.78052536129695,
+    "5": 163.2034052878284
+   },
+   "moon_around": {
+    "-5": 126.82424389971959,
+    "5": 126.91547682755528
+   },
+   "sunrise_gap_minutes": 57.44603455066681,
+   "d9": {
+    "lagna": 0,
+    "sun": 7,
+    "moon": 2,
+    "mars": 9,
+    "mercury": 4,
+    "jupiter": 8,
+    "venus": 10,
+    "saturn": 0,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 4,
+    "sun": 0,
+    "moon": 6,
+    "mars": 6,
+    "mercury": 8,
+    "jupiter": 5,
+    "venus": 6,
+    "saturn": 4,
+    "rahu": 8,
+    "ketu": 2
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2049-06-28",
+    "time": "16:10",
+    "offset": 60.0,
+    "lat": 61.22,
+    "lon": 11.34
+   },
+   "longitudes": {
+    "sun": 72.82252878076552,
+    "moon": 55.57822625941179,
+    "mars": 84.30631680189477,
+    "mercury": 64.39515983195298,
+    "jupiter": 77.02464755363611,
+    "venus": 30.026035540301955,
+    "saturn": 270.7946690939812,
+    "rahu": 223.2972657155548,
+    "ketu": 43.29726571555477
+   },
+   "weekday": 1,
+   "tithi": 29,
+   "half_tithi": 57,
+   "yoga": 10,
+   "nakshatra": 4,
+   "lagna": {
+    "-5": 194.48278074240372,
+    "0": 195.22816141128834,
+    "5": 195.9734132918182
+   },
+   "moon_around": {
+    "-5": 55.536530628449256,
+    "5": 55.61992056707495
+   },
+   "sunrise_gap_minutes": 797.9041600227356,
+   "d9": {
+    "lagna": 10,
+    "sun": 9,
+    "moon": 4,
+    "mars": 1,
+    "mercury": 7,
+    "jupiter": 11,
+    "venus": 9,
+    "saturn": 9,
+    "rahu": 6,
+    "ketu": 0
+   },
+   "d10": {
+    "lagna": 11,
+    "sun": 6,
+    "moon": 5,
+    "mars": 10,
+    "mercury": 3,
+    "jupiter": 7,
+    "venus": 9,
+    "saturn": 5,
+    "rahu": 7,
+    "ketu": 1
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1908-08-10",
+    "time": "19:42",
+    "offset": -300.0,
+    "lat": 6.69,
+    "lon": -70.03
+   },
+   "longitudes": {
+    "sun": 115.35630500825494,
+    "moon": 278.56681517485225,
+    "mars": 119.00526515931554,
+    "mercury": 105.20224695504922,
+    "jupiter": 120.412665362261,
+    "venus": 76.28412448888325,
+    "saturn": 347.28427574030087,
+    "rahu": 70.08720831923448,
+    "ketu": 250.0872083192345
+   },
+   "weekday": 1,
+   "tithi": 14,
+   "half_tithi": 27,
+   "yoga": 3,
+   "nakshatra": 20,
+   "lagna": {
+    "-5": 324.0309133789348,
+    "0": 325.4578647983214,
+    "5": 326.88745410191666
+   },
+   "moon_around": {
+    "-5": 278.5144298222565,
+    "5": 278.6192036548025
+   },
+   "sunrise_gap_minutes": 844.1728596389294,
+   "d9": {
+    "lagna": 1,
+    "sun": 10,
+    "moon": 11,
+    "mars": 11,
+    "mercury": 7,
+    "jupiter": 0,
+    "venus": 10,
+    "saturn": 8,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "d10": {
+    "lagna": 6,
+    "sun": 7,
+    "moon": 7,
+    "mars": 8,
+    "mercury": 4,
+    "jupiter": 4,
+    "venus": 7,
+    "saturn": 0,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1938-07-19",
+    "time": "11:58",
+    "offset": 0.0,
+    "lat": -45.89,
+    "lon": 3.86
+   },
+   "longitudes": {
+    "sun": 93.14454152965615,
+    "moon": 350.81115040256896,
+    "mars": 94.78795321213428,
+    "mercury": 117.30024705949847,
+    "jupiter": 308.0299886058396,
+    "venus": 133.07209002086807,
+    "saturn": 354.9326649391072,
+    "rahu": 210.6468674126179,
+    "ketu": 30.646867412617894
+   },
+   "weekday": 2,
+   "tithi": 22,
+   "half_tithi": 42,
+   "yoga": 7,
+   "nakshatra": 26,
+   "lagna": {
+    "-5": 207.6510871899814,
+    "0": 209.44169530400657,
+    "5": 211.19636423397571
+   },
+   "moon_around": {
+    "-5": 350.7662102160122,
+    "5": 350.85609429924745
+   },
+   "sunrise_gap_minutes": 274.25460509955883,
+   "d9": {
+    "lagna": 2,
+    "sun": 3,
+    "moon": 9,
+    "mars": 4,
+    "mercury": 11,
+    "jupiter": 8,
+    "venus": 3,
+    "saturn": 10,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 3,
+    "sun": 0,
+    "moon": 1,
+    "mars": 0,
+    "mercury": 8,
+    "jupiter": 0,
+    "venus": 8,
+    "saturn": 3,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1924-08-06",
+    "time": "06:22",
+    "offset": 480.0,
+    "lat": 61.31,
+    "lon": 119.24
+   },
+   "longitudes": {
+    "sun": 110.3737896816565,
+    "moon": 171.77086741175935,
+    "mars": 311.49533304665977,
+    "mercury": 136.0090177908547,
+    "jupiter": 227.25472679604513,
+    "venus": 71.5697433869901,
+    "saturn": 183.97517729709608,
+    "rahu": 120.6715292667553,
+    "ketu": 300.67152926675533
+   },
+   "weekday": 3,
+   "tithi": 6,
+   "half_tithi": 10,
+   "yoga": 22,
+   "nakshatra": 12,
+   "lagna": {
+    "-5": 131.59650059537182,
+    "0": 132.34773644476155,
+    "5": 133.09949061086908
+   },
+   "moon_around": {
+    "-5": 171.72377829576214,
+    "5": 171.81795946438632
+   },
+   "sunrise_gap_minutes": 148.0113583803177,
+   "d9": {
+    "lagna": 3,
+    "sun": 9,
+    "moon": 3,
+    "mars": 9,
+    "mercury": 4,
+    "jupiter": 8,
+    "venus": 9,
+    "saturn": 7,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "d10": {
+    "lagna": 8,
+    "sun": 5,
+    "moon": 8,
+    "mars": 1,
+    "mercury": 9,
+    "jupiter": 8,
+    "venus": 5,
+    "saturn": 7,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1970-03-20",
+    "time": "16:11",
+    "offset": -300.0,
+    "lat": -26.62,
+    "lon": -77.76
+   },
+   "longitudes": {
+    "sun": 336.4077093251349,
+    "moon": 131.88160503885968,
+    "mars": 16.40570845377562,
+    "mercury": 333.72623549037,
+    "jupiter": 191.24340979467854,
+    "venus": 349.81673633360134,
+    "saturn": 13.399103369668625,
+    "rahu": 317.667405803349,
+    "ketu": 137.66740580334903
+   },
+   "weekday": 5,
+   "tithi": 13,
+   "half_tithi": 25,
+   "yoga": 9,
+   "nakshatra": 9,
+   "lagna": {
+    "-5": 112.52143530934734,
+    "0": 114.03801193543556,
+    "5": 115.56808244143242
+   },
+   "moon_around": {
+    "-5": 131.83999980423644,
+    "5": 131.92321191900416
+   },
+   "sunrise_gap_minutes": 592.783503010869,
+   "d9": {
+    "lagna": 10,
+    "sun": 4,
+    "moon": 3,
+    "mars": 4,
+    "mercury": 4,
+    "jupiter": 9,
+    "venus": 8,
+    "saturn": 4,
+    "rahu": 11,
+    "ketu": 5
+   },
+   "d10": {
+    "lagna": 7,
+    "sun": 9,
+    "moon": 7,
+    "mars": 5,
+    "mercury": 8,
+    "jupiter": 9,
+    "venus": 1,
+    "saturn": 4,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1944-03-16",
+    "time": "11:20",
+    "offset": 480.0,
+    "lat": -32.04,
+    "lon": 120.63
+   },
+   "longitudes": {
+    "sun": 332.35508668345614,
+    "moon": 221.65806906901977,
+    "mars": 60.97923459667407,
+    "mercury": 330.67766728866286,
+    "jupiter": 115.16299462639614,
+    "venus": 305.7353868397698,
+    "saturn": 57.17141463331855,
+    "rahu": 101.13132449500827,
+    "ketu": 281.13132449500824
+   },
+   "weekday": 4,
+   "tithi": 21,
+   "half_tithi": 41,
+   "yoga": 15,
+   "nakshatra": 16,
+   "lagna": {
+    "-5": 38.493434303961294,
+    "0": 39.54408050250029,
+    "5": 40.59612048034994
+   },
+   "moon_around": {
+    "-5": 221.61318035321722,
+    "5": 221.70296107873298
+   },
+   "sunrise_gap_minutes": 318.40769223868847,
+   "d9": {
+    "lagna": 11,
+    "sun": 3,
+    "moon": 6,
+    "mars": 6,
+    "mercury": 3,
+    "jupiter": 10,
+    "venus": 7,
+    "saturn": 5,
+    "rahu": 6,
+    "ketu": 0
+   },
+   "d10": {
+    "lagna": 0,
+    "sun": 7,
+    "moon": 6,
+    "mars": 2,
+    "mercury": 7,
+    "jupiter": 7,
+    "venus": 11,
+    "saturn": 6,
+    "rahu": 2,
+    "ketu": 8
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1911-06-11",
+    "time": "07:05",
+    "offset": 180.0,
+    "lat": -3.99,
+    "lon": 46.16
+   },
+   "longitudes": {
+    "sun": 56.50907987746122,
+    "moon": 228.4596378509303,
+    "mars": 343.3739940015679,
+    "mercury": 34.57905291326085,
+    "jupiter": 192.7517767355224,
+    "venus": 99.99276321538808,
+    "saturn": 22.18545461786289,
+    "rahu": 15.285906533462747,
+    "ketu": 195.28590653346274
+   },
+   "weekday": 0,
+   "tithi": 15,
+   "half_tithi": 28,
+   "yoga": 22,
+   "nakshatra": 17,
+   "lagna": {
+    "-5": 69.95911833539054,
+    "0": 71.11174747218219,
+    "5": 72.26570836362895
+   },
+   "moon_around": {
+    "-5": 228.41857438265143,
+    "5": 228.50070124204885
+   },
+   "sunrise_gap_minutes": 63.72432813048363,
+   "d9": {
+    "lagna": 9,
+    "sun": 4,
+    "moon": 8,
+    "mars": 7,
+    "mercury": 10,
+    "jupiter": 9,
+    "venus": 5,
+    "saturn": 6,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "d10": {
+    "lagna": 5,
+    "sun": 5,
+    "moon": 9,
+    "mars": 11,
+    "mercury": 10,
+    "jupiter": 10,
+    "venus": 2,
+    "saturn": 7,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1999-08-22",
+    "time": "07:47",
+    "offset": 180.0,
+    "lat": 5.01,
+    "lon": 46.43
+   },
+   "longitudes": {
+    "sun": 124.82983172492163,
+    "moon": 249.05499727210355,
+    "mars": 209.10758454399104,
+    "mercury": 108.73642869946013,
+    "jupiter": 11.124285238379514,
+    "venus": 122.12936622860781,
+    "saturn": 23.278100885317013,
+    "rahu": 108.19830352722569,
+    "ketu": 288.1983035272257
+   },
+   "weekday": 0,
+   "tithi": 11,
+   "half_tithi": 20,
+   "yoga": 2,
+   "nakshatra": 18,
+   "lagna": {
+    "-5": 152.98312579087454,
+    "0": 154.29887647169227,
+    "5": 155.61490602396862
+   },
+   "moon_around": {
+    "-5": 249.01318178017,
+    "5": 249.09681463637133
+   },
+   "sunrise_gap_minutes": 113.90251837670803,
+   "d9": {
+    "lagna": 10,
+    "sun": 1,
+    "moon": 2,
+    "mars": 2,
+    "mercury": 8,
+    "jupiter": 3,
+    "venus": 0,
+    "saturn": 6,
+    "rahu": 8,
+    "ketu": 2
+   },
+   "d10": {
+    "lagna": 2,
+    "sun": 5,
+    "moon": 11,
+    "mars": 3,
+    "mercury": 5,
+    "jupiter": 3,
+    "venus": 4,
+    "saturn": 7,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1916-03-16",
+    "time": "21:29",
+    "offset": 480.0,
+    "lat": -43.03,
+    "lon": 120.58
+   },
+   "longitudes": {
+    "sun": 332.9558112089929,
+    "moon": 115.4795169667773,
+    "mars": 107.79350990259323,
+    "mercury": 309.5510880342332,
+    "jupiter": 344.9741700063569,
+    "venus": 15.002003959262227,
+    "saturn": 76.87687875849522,
+    "rahu": 283.0589039126803,
+    "ketu": 103.05890391268031
+   },
+   "weekday": 4,
+   "tithi": 12,
+   "half_tithi": 23,
+   "yoga": 7,
+   "nakshatra": 8,
+   "lagna": {
+    "-5": 226.33300729220852,
+    "0": 227.73820839207232,
+    "5": 229.1223491600766
+   },
+   "moon_around": {
+    "-5": 115.43659400186677,
+    "5": 115.52244317856777
+   },
+   "sunrise_gap_minutes": 929.7735352814198,
+   "d9": {
+    "lagna": 8,
+    "sun": 3,
+    "moon": 10,
+    "mars": 8,
+    "mercury": 8,
+    "jupiter": 7,
+    "venus": 4,
+    "saturn": 11,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "d10": {
+    "lagna": 8,
+    "sun": 7,
+    "moon": 7,
+    "mars": 4,
+    "mercury": 1,
+    "jupiter": 11,
+    "venus": 5,
+    "saturn": 7,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1989-09-13",
+    "time": "15:44",
+    "offset": 0.0,
+    "lat": 9.84,
+    "lon": -5.62
+   },
+   "longitudes": {
+    "sun": 147.11547095843605,
+    "moon": 301.8257148023872,
+    "mars": 152.45236200934676,
+    "mercury": 166.6749500342708,
+    "jupiter": 73.99040062689947,
+    "venus": 187.6199494622754,
+    "saturn": 253.58995085393798,
+    "rahu": 300.5351490352532,
+    "ketu": 120.5351490352532
+   },
+   "weekday": 3,
+   "tithi": 13,
+   "half_tithi": 25,
+   "yoga": 7,
+   "nakshatra": 22,
+   "lagna": {
+    "-5": 282.26492470486056,
+    "0": 283.55293056769256,
+    "5": 284.84767377138155
+   },
+   "moon_around": {
+    "-5": 301.77566571147827,
+    "5": 301.8757686986582
+   },
+   "sunrise_gap_minutes": 568.1690237671137,
+   "d9": {
+    "lagna": 1,
+    "sun": 8,
+    "moon": 6,
+    "mars": 9,
+    "mercury": 2,
+    "jupiter": 10,
+    "venus": 8,
+    "saturn": 4,
+    "rahu": 6,
+    "ketu": 0
+   },
+   "d10": {
+    "lagna": 9,
+    "sun": 1,
+    "moon": 10,
+    "mars": 1,
+    "mercury": 6,
+    "jupiter": 6,
+    "venus": 8,
+    "saturn": 0,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2006-01-28",
+    "time": "00:28",
+    "offset": -300.0,
+    "lat": -53.68,
+    "lon": -80.7
+   },
+   "longitudes": {
+    "sun": 284.2100565843784,
+    "moon": 264.985058238357,
+    "mars": 26.488051765785194,
+    "mercury": 285.1417787429945,
+    "jupiter": 203.01656306384206,
+    "venus": 262.85529212652665,
+    "saturn": 103.89551506154992,
+    "rahu": 343.6125825325087,
+    "ketu": 163.61258253250867
+   },
+   "weekday": 5,
+   "tithi": 29,
+   "half_tithi": 56,
+   "yoga": 15,
+   "nakshatra": 19,
+   "lagna": {
+    "-5": 228.8731170464605,
+    "0": 230.36621233609367,
+    "5": 231.82196465069984
+   },
+   "moon_around": {
+    "-5": 264.9332573891509,
+    "5": 265.03686294358204
+   },
+   "sunrise_gap_minutes": 1180.4024621844292,
+   "d9": {
+    "lagna": 9,
+    "sun": 1,
+    "moon": 7,
+    "mars": 7,
+    "mercury": 1,
+    "jupiter": 0,
+    "venus": 6,
+    "saturn": 7,
+    "rahu": 7,
+    "ketu": 1
+   },
+   "d10": {
+    "lagna": 9,
+    "sun": 9,
+    "moon": 4,
+    "mars": 8,
+    "mercury": 10,
+    "jupiter": 1,
+    "venus": 3,
+    "saturn": 3,
+    "rahu": 11,
+    "ketu": 5
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1927-10-15",
+    "time": "15:08",
+    "offset": 600.0,
+    "lat": 47.75,
+    "lon": 153.84
+   },
+   "longitudes": {
+    "sun": 178.01032539777765,
+    "moon": 58.07261701870758,
+    "mars": 179.91252487918112,
+    "mercury": 202.30381734023345,
+    "jupiter": 332.8218105073653,
+    "venus": 139.11145476714213,
+    "saturn": 221.8798722098674,
+    "rahu": 58.9208122179555,
+    "ketu": 238.9208122179555
+   },
+   "weekday": 6,
+   "tithi": 21,
+   "half_tithi": 40,
+   "yoga": 18,
+   "nakshatra": 4,
+   "lagna": {
+    "-5": 302.30679223112486,
+    "0": 304.54921355187327,
+    "5": 306.8356324350496
+   },
+   "moon_around": {
+    "-5": 58.023871107808276,
+    "5": 58.1213573629548
+   },
+   "sunrise_gap_minutes": 541.5872863680124,
+   "d9": {
+    "lagna": 7,
+    "sun": 5,
+    "moon": 5,
+    "mars": 5,
+    "mercury": 0,
+    "jupiter": 3,
+    "venus": 5,
+    "saturn": 6,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "d10": {
+    "lagna": 11,
+    "sun": 10,
+    "moon": 6,
+    "mars": 10,
+    "mercury": 1,
+    "jupiter": 7,
+    "venus": 10,
+    "saturn": 6,
+    "rahu": 6,
+    "ketu": 0
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "2014-06-24",
+    "time": "08:57",
+    "offset": 600.0,
+    "lat": -7.09,
+    "lon": 152.09
+   },
+   "longitudes": {
+    "sun": 68.33394870448643,
+    "moon": 29.5349251291664,
+    "mars": 171.66737296102372,
+    "mercury": 62.339945521246264,
+    "jupiter": 91.03069817424834,
+    "venus": 36.4626864710419,
+    "saturn": 203.15143884615148,
+    "rahu": 180.9945183111242,
+    "ketu": 0.9945183111242386
+   },
+   "weekday": 2,
+   "tithi": 27,
+   "half_tithi": 53,
+   "yoga": 8,
+   "nakshatra": 2,
+   "lagna": {
+    "-5": 108.40456764928533,
+    "0": 109.70567502572685,
+    "5": 111.01304590034897
+   },
+   "moon_around": {
+    "-5": 29.490804244142797,
+    "5": 29.57904368559296
+   },
+   "sunrise_gap_minutes": 170.7373706996441,
+   "d9": {
+    "lagna": 8,
+    "sun": 8,
+    "moon": 8,
+    "mars": 3,
+    "mercury": 6,
+    "jupiter": 3,
+    "venus": 10,
+    "saturn": 0,
+    "rahu": 6,
+    "ketu": 0
+   },
+   "d10": {
+    "lagna": 5,
+    "sun": 4,
+    "moon": 9,
+    "mars": 8,
+    "mercury": 2,
+    "jupiter": 11,
+    "venus": 11,
+    "saturn": 1,
+    "rahu": 6,
+    "ketu": 0
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2033-03-24",
+    "time": "07:20",
+    "offset": -480.0,
+    "lat": 25.88,
+    "lon": -118.0
+   },
+   "longitudes": {
+    "sun": 339.98136773040204,
+    "moon": 256.92560799669747,
+    "mars": 240.0227303628288,
+    "mercury": 312.33147804662553,
+    "jupiter": 301.46134028856517,
+    "venus": 333.585405069651,
+    "saturn": 66.38140104744181,
+    "rahu": 178.06920851952228,
+    "ketu": 358.06920851952225
+   },
+   "weekday": 4,
+   "tithi": 24,
+   "half_tithi": 46,
+   "yoga": 18,
+   "nakshatra": 19,
+   "lagna": {
+    "-5": 6.831313601439753,
+    "0": 8.430279254866221,
+    "5": 10.017150849756366
+   },
+   "moon_around": {
+    "-5": 256.87887039470843,
+    "5": 256.97235070807466
+   },
+   "sunrise_gap_minutes": 85.13394579291344,
+   "d9": {
+    "lagna": 2,
+    "sun": 5,
+    "moon": 5,
+    "mars": 0,
+    "mercury": 9,
+    "jupiter": 6,
+    "venus": 4,
+    "saturn": 7,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "d10": {
+    "lagna": 2,
+    "sun": 10,
+    "moon": 1,
+    "mars": 8,
+    "mercury": 2,
+    "jupiter": 10,
+    "venus": 8,
+    "saturn": 4,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2050-10-27",
+    "time": "20:30",
+    "offset": -480.0,
+    "lat": 40.95,
+    "lon": -113.53
+   },
+   "longitudes": {
+    "sun": 190.38851776883962,
+    "moon": 343.4509621316424,
+    "mars": 303.7159134649328,
+    "mercury": 203.71904641210864,
+    "jupiter": 126.94486366737596,
+    "venus": 173.02164319111665,
+    "saturn": 278.0956742930318,
+    "rahu": 197.51373169676637,
+    "ketu": 17.5137316967664
+   },
+   "weekday": 4,
+   "tithi": 13,
+   "half_tithi": 25,
+   "yoga": 14,
+   "nakshatra": 25,
+   "lagna": {
+    "-5": 75.63419134346832,
+    "0": 76.70415740293706,
+    "5": 77.76777964645589
+   },
+   "moon_around": {
+    "-5": 343.3992694091689,
+    "5": 343.50265504125736
+   },
+   "sunrise_gap_minutes": 865.938743725419,
+   "d9": {
+    "lagna": 11,
+    "sun": 9,
+    "moon": 7,
+    "mars": 7,
+    "mercury": 1,
+    "jupiter": 2,
+    "venus": 3,
+    "saturn": 11,
+    "rahu": 11,
+    "ketu": 5
+   },
+   "d10": {
+    "lagna": 7,
+    "sun": 9,
+    "moon": 11,
+    "mars": 11,
+    "mercury": 1,
+    "jupiter": 6,
+    "venus": 8,
+    "saturn": 7,
+    "rahu": 11,
+    "ketu": 5
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2011-04-23",
+    "time": "09:56",
+    "offset": -300.0,
+    "lat": -54.22,
+    "lon": -69.22
+   },
+   "longitudes": {
+    "sun": 9.101312782217498,
+    "moon": 261.6496523222242,
+    "mars": 352.55735937840535,
+    "mercury": 348.868679517125,
+    "jupiter": 356.539689158819,
+    "venus": 338.95546330662836,
+    "saturn": 168.38240896399856,
+    "rahu": 242.32396211908906,
+    "ketu": 62.32396211908906
+   },
+   "weekday": 6,
+   "tithi": 22,
+   "half_tithi": 42,
+   "yoga": 21,
+   "nakshatra": 19,
+   "lagna": {
+    "-5": 40.51390237061541,
+    "0": 41.41231563417226,
+    "5": 42.31528987834203
+   },
+   "moon_around": {
+    "-5": 261.604759187067,
+    "5": 261.6945406045537
+   },
+   "sunrise_gap_minutes": 189.03233215212822,
+   "d9": {
+    "lagna": 0,
+    "sun": 2,
+    "moon": 6,
+    "mars": 9,
+    "mercury": 8,
+    "jupiter": 10,
+    "venus": 5,
+    "saturn": 2,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "d10": {
+    "lagna": 0,
+    "sun": 3,
+    "moon": 3,
+    "mars": 2,
+    "mercury": 1,
+    "jupiter": 3,
+    "venus": 9,
+    "saturn": 7,
+    "rahu": 8,
+    "ketu": 2
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1927-05-06",
+    "time": "21:30",
+    "offset": 0.0,
+    "lat": -14.88,
+    "lon": -1.39
+   },
+   "longitudes": {
+    "sun": 22.51592587262638,
+    "moon": 92.3038880742332,
+    "mars": 78.831524563739,
+    "mercury": 7.961011916367554,
+    "jupiter": 332.03831593596453,
+    "venus": 60.84681032803911,
+    "saturn": 222.954994850856,
+    "rahu": 67.46939170741504,
+    "ketu": 247.46939170741504
+   },
+   "weekday": 5,
+   "tithi": 6,
+   "half_tithi": 11,
+   "yoga": 9,
+   "nakshatra": 6,
+   "lagna": {
+    "-5": 256.4511639184087,
+    "0": 257.5829938382329,
+    "5": 258.7136202817126
+   },
+   "moon_around": {
+    "-5": 92.2593581771616,
+    "5": 92.34841338822784
+   },
+   "sunrise_gap_minutes": 910.0283852219582,
+   "d9": {
+    "lagna": 5,
+    "sun": 6,
+    "moon": 3,
+    "mars": 11,
+    "mercury": 2,
+    "jupiter": 3,
+    "venus": 6,
+    "saturn": 6,
+    "rahu": 8,
+    "ketu": 2
+   },
+   "d10": {
+    "lagna": 1,
+    "sun": 7,
+    "moon": 11,
+    "mars": 8,
+    "mercury": 2,
+    "jupiter": 7,
+    "venus": 2,
+    "saturn": 7,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1949-06-06",
+    "time": "02:37",
+    "offset": 60.0,
+    "lat": -6.66,
+    "lon": 21.81
+   },
+   "longitudes": {
+    "sun": 51.87695133108009,
+    "moon": 167.35283742783707,
+    "mars": 34.017105268041306,
+    "mercury": 48.65074637134959,
+    "jupiter": 278.59741290574004,
+    "venus": 65.16963970856695,
+    "saturn": 127.25923362522681,
+    "rahu": 0.026258581502346817,
+    "ketu": 180.02625858150233
+   },
+   "weekday": 0,
+   "tithi": 10,
+   "half_tithi": 19,
+   "yoga": 17,
+   "nakshatra": 12,
+   "lagna": {
+    "-5": 6.5297639565074945,
+    "0": 7.784883059653254,
+    "5": 9.036619160911474
+   },
+   "moon_around": {
+    "-5": 167.30315678440752,
+    "5": 167.4025191270668
+   },
+   "sunrise_gap_minutes": 1254.896310120821,
+   "d9": {
+    "lagna": 2,
+    "sun": 3,
+    "moon": 2,
+    "mars": 10,
+    "mercury": 2,
+    "jupiter": 11,
+    "venus": 7,
+    "saturn": 2,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "d10": {
+    "lagna": 2,
+    "sun": 4,
+    "moon": 6,
+    "mars": 10,
+    "mercury": 3,
+    "jupiter": 7,
+    "venus": 3,
+    "saturn": 6,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1978-08-28",
+    "time": "23:48",
+    "offset": 480.0,
+    "lat": -4.05,
+    "lon": 123.41
+   },
+   "longitudes": {
+    "sun": 131.42670743432686,
+    "moon": 76.25718155022501,
+    "mars": 171.8098641224471,
+    "mercury": 116.78310125969273,
+    "jupiter": 94.93866750889717,
+    "venus": 177.50123010986607,
+    "saturn": 130.5571195357145,
+    "rahu": 154.30484061759344,
+    "ketu": 334.3048406175934
+   },
+   "weekday": 1,
+   "tithi": 26,
+   "half_tithi": 50,
+   "yoga": 16,
+   "nakshatra": 5,
+   "lagna": {
+    "-5": 42.41295244969794,
+    "0": 43.58182384680361,
+    "5": 44.7482764129595
+   },
+   "moon_around": {
+    "-5": 76.2159897765872,
+    "5": 76.2983728263073
+   },
+   "sunrise_gap_minutes": 1077.3412227630615,
+   "d9": {
+    "lagna": 1,
+    "sun": 3,
+    "moon": 10,
+    "mars": 3,
+    "mercury": 11,
+    "jupiter": 4,
+    "venus": 5,
+    "saturn": 3,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "d10": {
+    "lagna": 1,
+    "sun": 7,
+    "moon": 7,
+    "mars": 8,
+    "mercury": 7,
+    "jupiter": 0,
+    "venus": 10,
+    "saturn": 7,
+    "rahu": 2,
+    "ketu": 8
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1953-05-20",
+    "time": "11:07",
+    "offset": -480.0,
+    "lat": -33.8,
+    "lon": -118.46
+   },
+   "longitudes": {
+    "sun": 36.24451421136193,
+    "moon": 126.59445671509324,
+    "mars": 50.31576174349138,
+    "mercury": 31.667386704049992,
+    "jupiter": 39.40962202989661,
+    "venus": 356.32739358028516,
+    "saturn": 178.2582725411566,
+    "rahu": 283.46708584342235,
+    "ketu": 103.46708584342235
+   },
+   "weekday": 3,
+   "tithi": 8,
+   "half_tithi": 15,
+   "yoga": 13,
+   "nakshatra": 9,
+   "lagna": {
+    "-5": 95.38951026557288,
+    "0": 96.81411558127596,
+    "5": 98.25525864734348
+   },
+   "moon_around": {
+    "-5": 126.55326692480496,
+    "5": 126.63564551170913
+   },
+   "sunrise_gap_minutes": 260.3363663703203,
+   "d9": {
+    "lagna": 5,
+    "sun": 10,
+    "moon": 1,
+    "mars": 3,
+    "mercury": 9,
+    "jupiter": 11,
+    "venus": 10,
+    "saturn": 5,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "d10": {
+    "lagna": 1,
+    "sun": 11,
+    "moon": 6,
+    "mars": 3,
+    "mercury": 9,
+    "jupiter": 0,
+    "venus": 3,
+    "saturn": 10,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1997-11-07",
+    "time": "02:49",
+    "offset": 480.0,
+    "lat": 39.64,
+    "lon": 124.53
+   },
+   "longitudes": {
+    "sun": 200.57693460685059,
+    "moon": 276.32216063165407,
+    "mars": 244.346699699718,
+    "mercury": 214.76692555430958,
+    "jupiter": 289.68664282535866,
+    "venus": 247.5994215930543,
+    "saturn": 351.0478091715106,
+    "rahu": 142.82409445558602,
+    "ketu": 322.824094455586
+   },
+   "weekday": 4,
+   "tithi": 7,
+   "half_tithi": 12,
+   "yoga": 9,
+   "nakshatra": 20,
+   "lagna": {
+    "-5": 157.41497652045837,
+    "0": 158.42006339476828,
+    "5": 159.4250657860455
+   },
+   "moon_around": {
+    "-5": 276.275014631644,
+    "5": 276.36930947236226
+   },
+   "sunrise_gap_minutes": 1228.888235539198,
+   "d9": {
+    "lagna": 11,
+    "sun": 0,
+    "moon": 10,
+    "mars": 1,
+    "mercury": 4,
+    "jupiter": 2,
+    "venus": 2,
+    "saturn": 9,
+    "rahu": 6,
+    "ketu": 0
+   },
+   "d10": {
+    "lagna": 3,
+    "sun": 0,
+    "moon": 7,
+    "mars": 9,
+    "mercury": 4,
+    "jupiter": 11,
+    "venus": 10,
+    "saturn": 2,
+    "rahu": 11,
+    "ketu": 5
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1989-05-12",
+    "time": "14:27",
+    "offset": 60.0,
+    "lat": 18.61,
+    "lon": 11.95
+   },
+   "longitudes": {
+    "sun": 28.088064164527417,
+    "moon": 117.67233679109778,
+    "mars": 74.56835970530204,
+    "mercury": 43.1447158224832,
+    "jupiter": 48.41389928991244,
+    "venus": 37.889586310385425,
+    "saturn": 259.9072195268959,
+    "rahu": 307.1112013772952,
+    "ketu": 127.11120137729517
+   },
+   "weekday": 5,
+   "tithi": 8,
+   "half_tithi": 14,
+   "yoga": 11,
+   "nakshatra": 8,
+   "lagna": {
+    "-5": 149.3908740471008,
+    "0": 150.58147441584492,
+    "5": 151.77259208325754
+   },
+   "moon_around": {
+    "-5": 117.6299093680057,
+    "5": 117.71476092071445
+   },
+   "sunrise_gap_minutes": 523.8026520609856,
+   "d9": {
+    "lagna": 9,
+    "sun": 8,
+    "moon": 11,
+    "mars": 10,
+    "mercury": 0,
+    "jupiter": 2,
+    "venus": 11,
+    "saturn": 5,
+    "rahu": 8,
+    "ketu": 2
+   },
+   "d10": {
+    "lagna": 1,
+    "sun": 9,
+    "moon": 8,
+    "mars": 6,
+    "mercury": 1,
+    "jupiter": 3,
+    "venus": 11,
+    "saturn": 2,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1975-09-16",
+    "time": "16:58",
+    "offset": 180.0,
+    "lat": -9.43,
+    "lon": 46.95
+   },
+   "longitudes": {
+    "sun": 149.568059708959,
+    "moon": 286.67296679653833,
+    "mars": 54.76274681051257,
+    "mercury": 176.02850428990095,
+    "jupiter": 359.46027761743,
+    "venus": 121.95040513294438,
+    "saturn": 96.42463716312213,
+    "rahu": 211.38131013310704,
+    "ketu": 31.381310133107036
+   },
+   "weekday": 2,
+   "tithi": 12,
+   "half_tithi": 22,
+   "yoga": 6,
+   "nakshatra": 21,
+   "lagna": {
+    "-5": 316.34344626908234,
+    "0": 317.59946528816255,
+    "5": 318.8576849123323
+   },
+   "moon_around": {
+    "-5": 286.63094045563304,
+    "5": 286.71499158060215
+   },
+   "sunrise_gap_minutes": 668.6736398935318,
+   "d9": {
+    "lagna": 11,
+    "sun": 8,
+    "moon": 2,
+    "mars": 4,
+    "mercury": 4,
+    "jupiter": 11,
+    "venus": 0,
+    "saturn": 4,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 3,
+    "sun": 1,
+    "moon": 10,
+    "mars": 5,
+    "mercury": 9,
+    "jupiter": 4,
+    "venus": 4,
+    "saturn": 1,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1989-12-09",
+    "time": "15:57",
+    "offset": 600.0,
+    "lat": 46.66,
+    "lon": 151.22
+   },
+   "longitudes": {
+    "sun": 233.427505582276,
+    "moon": 5.647470750194571,
+    "mars": 210.08747171973178,
+    "mercury": 248.76286764922614,
+    "jupiter": 74.47947079573923,
+    "venus": 275.68974151699666,
+    "saturn": 259.2644499512708,
+    "rahu": 295.94644473978957,
+    "ketu": 115.94644473978957
+   },
+   "weekday": 6,
+   "tithi": 12,
+   "half_tithi": 22,
+   "yoga": 18,
+   "nakshatra": 0,
+   "lagna": {
+    "-5": 50.87880615633797,
+    "0": 52.23384745846812,
+    "5": 53.56705106739655
+   },
+   "moon_around": {
+    "-5": 5.5962471902290485,
+    "5": 5.698697214686218
+   },
+   "sunrise_gap_minutes": 504.0345785021782,
+   "d9": {
+    "lagna": 3,
+    "sun": 10,
+    "moon": 1,
+    "mars": 3,
+    "mercury": 2,
+    "jupiter": 10,
+    "venus": 10,
+    "saturn": 5,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "d10": {
+    "lagna": 4,
+    "sun": 10,
+    "moon": 1,
+    "mars": 3,
+    "mercury": 10,
+    "jupiter": 6,
+    "venus": 6,
+    "saturn": 2,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1921-12-18",
+    "time": "23:23",
+    "offset": 480.0,
+    "lat": 53.86,
+    "lon": 115.36
+   },
+   "longitudes": {
+    "sun": 243.43001538131367,
+    "moon": 111.13109474384441,
+    "mars": 182.60914223395162,
+    "mercury": 238.37153146450007,
+    "jupiter": 172.94698101176058,
+    "venus": 230.8346085515646,
+    "saturn": 164.05967151483645,
+    "rahu": 171.61234286534986,
+    "ketu": 351.6123428653499
+   },
+   "weekday": 0,
+   "tithi": 19,
+   "half_tithi": 37,
+   "yoga": 27,
+   "nakshatra": 8,
+   "lagna": {
+    "-5": 144.6259445419481,
+    "0": 145.48103926600214,
+    "5": 146.33639976373183
+   },
+   "moon_around": {
+    "-5": 111.08046476088,
+    "5": 111.1817232860127
+   },
+   "sunrise_gap_minutes": 882.9780934005976,
+   "d9": {
+    "lagna": 7,
+    "sun": 1,
+    "moon": 9,
+    "mars": 6,
+    "mercury": 11,
+    "jupiter": 3,
+    "venus": 9,
+    "saturn": 1,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 0,
+    "sun": 9,
+    "moon": 6,
+    "mars": 6,
+    "mercury": 0,
+    "jupiter": 8,
+    "venus": 9,
+    "saturn": 5,
+    "rahu": 8,
+    "ketu": 2
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2006-12-19",
+    "time": "02:38",
+    "offset": 180.0,
+    "lat": -57.96,
+    "lon": 42.59
+   },
+   "longitudes": {
+    "sun": 242.96367360351232,
+    "moon": 223.71751919717263,
+    "mars": 225.12495516629778,
+    "mercury": 232.27555493352423,
+    "jupiter": 221.505598311074,
+    "venus": 255.78852595734037,
+    "saturn": 120.96145188987215,
+    "rahu": 326.4030608241672,
+    "ketu": 146.4030608241672
+   },
+   "weekday": 1,
+   "tithi": 29,
+   "half_tithi": 56,
+   "yoga": 9,
+   "nakshatra": 16,
+   "lagna": {
+    "-5": 232.57638646039203,
+    "0": 234.07124889031644,
+    "5": 235.51802168567175
+   },
+   "moon_around": {
+    "-5": 223.67300332991695,
+    "5": 223.76203860391763
+   },
+   "sunrise_gap_minutes": 1406.8062110245228,
+   "d9": {
+    "lagna": 10,
+    "sun": 0,
+    "moon": 7,
+    "mars": 7,
+    "mercury": 9,
+    "jupiter": 6,
+    "venus": 4,
+    "saturn": 0,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "d10": {
+    "lagna": 11,
+    "sun": 8,
+    "moon": 7,
+    "mars": 8,
+    "mercury": 10,
+    "jupiter": 6,
+    "venus": 1,
+    "saturn": 4,
+    "rahu": 6,
+    "ketu": 0
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1982-02-24",
+    "time": "12:39",
+    "offset": 330.0,
+    "lat": -24.71,
+    "lon": 78.11
+   },
+   "longitudes": {
+    "sun": 311.749862868678,
+    "moon": 316.7732356554157,
+    "mars": 175.49972698292981,
+    "mercury": 284.9835929341012,
+    "jupiter": 196.72608766728374,
+    "venus": 273.0710399807533,
+    "saturn": 178.13961674644787,
+    "rahu": 86.70610770641844,
+    "ketu": 266.70610770641844
+   },
+   "weekday": 3,
+   "tithi": 1,
+   "half_tithi": 0,
+   "yoga": 21,
+   "nakshatra": 23,
+   "lagna": {
+    "-5": 36.74595466882295,
+    "0": 37.832914306122,
+    "5": 38.92011804150242
+   },
+   "moon_around": {
+    "-5": 316.72734730968307,
+    "5": 316.8191273010426
+   },
+   "sunrise_gap_minutes": 386.03625051677227,
+   "d9": {
+    "lagna": 11,
+    "sun": 9,
+    "moon": 11,
+    "mars": 4,
+    "mercury": 1,
+    "jupiter": 11,
+    "venus": 9,
+    "saturn": 5,
+    "rahu": 2,
+    "ketu": 8
+   },
+   "d10": {
+    "lagna": 11,
+    "sun": 1,
+    "moon": 3,
+    "mars": 9,
+    "mercury": 9,
+    "jupiter": 11,
+    "venus": 6,
+    "saturn": 10,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1943-05-04",
+    "time": "17:50",
+    "offset": -480.0,
+    "lat": -32.52,
+    "lon": -116.57
+   },
+   "longitudes": {
+    "sun": 20.649301693831514,
+    "moon": 28.706224778985945,
+    "mars": 320.2495044673189,
+    "mercury": 40.48491644597183,
+    "jupiter": 86.37685874414298,
+    "venus": 59.5426497371809,
+    "saturn": 48.69238361929816,
+    "rahu": 117.88012944803069,
+    "ketu": 297.8801294480307
+   },
+   "weekday": 2,
+   "tithi": 1,
+   "half_tithi": 1,
+   "yoga": 4,
+   "nakshatra": 2,
+   "lagna": {
+    "-5": 214.02971330917904,
+    "0": 215.4728426570831,
+    "5": 216.9000494214135
+   },
+   "moon_around": {
+    "-5": 28.661464390646444,
+    "5": 28.750982008983662
+   },
+   "sunrise_gap_minutes": 685.3284218162298,
+   "d9": {
+    "lagna": 4,
+    "sun": 6,
+    "moon": 8,
+    "mars": 0,
+    "mercury": 0,
+    "jupiter": 1,
+    "venus": 5,
+    "saturn": 2,
+    "rahu": 11,
+    "ketu": 5
+   },
+   "d10": {
+    "lagna": 4,
+    "sun": 6,
+    "moon": 9,
+    "mars": 4,
+    "mercury": 0,
+    "jupiter": 10,
+    "venus": 6,
+    "saturn": 3,
+    "rahu": 8,
+    "ketu": 2
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "2007-04-19",
+    "time": "18:28",
+    "offset": -480.0,
+    "lat": -10.94,
+    "lon": -122.25
+   },
+   "longitudes": {
+    "sun": 5.693497626447121,
+    "moon": 42.57250960269677,
+    "mars": 316.5873104349802,
+    "mercury": 351.96706367717366,
+    "jupiter": 235.5098353522079,
+    "venus": 45.37581929188887,
+    "saturn": 114.19600163939127,
+    "rahu": 319.93178025209227,
+    "ketu": 139.93178025209227
+   },
+   "weekday": 4,
+   "tithi": 4,
+   "half_tithi": 6,
+   "yoga": 4,
+   "nakshatra": 3,
+   "lagna": {
+    "-5": 192.35006286261944,
+    "0": 193.73338871987195,
+    "5": 195.1096277670802
+   },
+   "moon_around": {
+    "-5": 42.52155445803029,
+    "5": 42.62345984122585
+   },
+   "sunrise_gap_minutes": 731.0663048923016,
+   "d9": {
+    "lagna": 10,
+    "sun": 1,
+    "moon": 0,
+    "mars": 10,
+    "mercury": 9,
+    "jupiter": 10,
+    "venus": 1,
+    "saturn": 10,
+    "rahu": 11,
+    "ketu": 5
+   },
+   "d10": {
+    "lagna": 10,
+    "sun": 1,
+    "moon": 1,
+    "mars": 3,
+    "mercury": 2,
+    "jupiter": 11,
+    "venus": 2,
+    "saturn": 7,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2047-04-17",
+    "time": "18:48",
+    "offset": 330.0,
+    "lat": 48.78,
+    "lon": 84.71
+   },
+   "longitudes": {
+    "sun": 2.94790045447994,
+    "moon": 277.8140562274962,
+    "mars": 21.384387002102976,
+    "mercury": 355.28553223539853,
+    "jupiter": 6.368813207466772,
+    "venus": 44.2967395736054,
+    "saturn": 250.07786014638322,
+    "rahu": 265.8539350020551,
+    "ketu": 85.8539350020551
+   },
+   "weekday": 3,
+   "tithi": 23,
+   "half_tithi": 45,
+   "yoga": 22,
+   "nakshatra": 20,
+   "lagna": {
+    "-5": 183.49728437907282,
+    "0": 184.40297678750906,
+    "5": 185.30839231775096
+   },
+   "moon_around": {
+    "-5": 277.76947313707507,
+    "5": 277.8586350606568
+   },
+   "sunrise_gap_minutes": 825.3554300218821,
+   "d9": {
+    "lagna": 7,
+    "sun": 0,
+    "moon": 11,
+    "mars": 6,
+    "mercury": 10,
+    "jupiter": 1,
+    "venus": 1,
+    "saturn": 3,
+    "rahu": 7,
+    "ketu": 1
+   },
+   "d10": {
+    "lagna": 7,
+    "sun": 0,
+    "moon": 7,
+    "mars": 7,
+    "mercury": 3,
+    "jupiter": 2,
+    "venus": 1,
+    "saturn": 11,
+    "rahu": 4,
+    "ketu": 10
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "2048-01-02",
+    "time": "18:23",
+    "offset": 480.0,
+    "lat": -19.43,
+    "lon": 121.94
+   },
+   "longitudes": {
+    "sun": 257.15703796558347,
+    "moon": 90.08829294777391,
+    "mars": 188.65612900486147,
+    "mercury": 272.4513759267505,
+    "jupiter": 21.239561224339596,
+    "venus": 221.55327303681776,
+    "saturn": 253.01851871191167,
+    "rahu": 252.0824639783321,
+    "ketu": 72.0824639783321
+   },
+   "weekday": 4,
+   "tithi": 17,
+   "half_tithi": 32,
+   "yoga": 27,
+   "nakshatra": 6,
+   "lagna": {
+    "-5": 74.21330320890027,
+    "0": 75.4014665963957,
+    "5": 76.59539596195708
+   },
+   "moon_around": {
+    "-5": 90.0450888827624,
+    "5": 90.13149933127536
+   },
+   "sunrise_gap_minutes": 781.6136140376329,
+   "d9": {
+    "lagna": 10,
+    "sun": 5,
+    "moon": 3,
+    "mars": 8,
+    "mercury": 9,
+    "jupiter": 6,
+    "venus": 6,
+    "saturn": 3,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 7,
+    "sun": 1,
+    "moon": 11,
+    "mars": 8,
+    "mercury": 5,
+    "jupiter": 7,
+    "venus": 6,
+    "saturn": 0,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1940-02-20",
+    "time": "11:10",
+    "offset": -480.0,
+    "lat": 30.36,
+    "lon": -119.49
+   },
+   "longitudes": {
+    "sun": 307.9946622700133,
+    "moon": 91.39229681864093,
+    "mars": 9.505270348495754,
+    "mercury": 323.31740065649336,
+    "jupiter": 346.92325653400894,
+    "venus": 347.2109964187568,
+    "saturn": 4.0074394366376875,
+    "rahu": 179.84257713309054,
+    "ketu": 359.8425771330906
+   },
+   "weekday": 2,
+   "tithi": 12,
+   "half_tithi": 23,
+   "yoga": 3,
+   "nakshatra": 6,
+   "lagna": {
+    "-5": 38.0117227361774,
+    "0": 39.39193463983135,
+    "5": 40.75845142401455
+   },
+   "moon_around": {
+    "-5": 91.34172253595999,
+    "5": 91.44287640702782
+   },
+   "sunrise_gap_minutes": 271.5035102516413,
+   "d9": {
+    "lagna": 11,
+    "sun": 8,
+    "moon": 3,
+    "mars": 2,
+    "mercury": 0,
+    "jupiter": 8,
+    "venus": 8,
+    "saturn": 1,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "d10": {
+    "lagna": 0,
+    "sun": 0,
+    "moon": 11,
+    "mars": 3,
+    "mercury": 5,
+    "jupiter": 0,
+    "venus": 0,
+    "saturn": 1,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1989-02-13",
+    "time": "14:36",
+    "offset": 330.0,
+    "lat": -52.54,
+    "lon": 88.44
+   },
+   "longitudes": {
+    "sun": 300.9466276468475,
+    "moon": 36.1397070120643,
+    "mars": 20.693446845317276,
+    "mercury": 275.2472389505698,
+    "jupiter": 33.35790592355872,
+    "venus": 288.3952028268802,
+    "saturn": 256.65371932883653,
+    "rahu": 311.7841041450393,
+    "ketu": 131.7841041450393
+   },
+   "weekday": 1,
+   "tithi": 8,
+   "half_tithi": 15,
+   "yoga": 26,
+   "nakshatra": 2,
+   "lagna": {
+    "-5": 44.02601173516308,
+    "0": 44.958985394313984,
+    "5": 45.89739809409667
+   },
+   "moon_around": {
+    "-5": 36.092463496007525,
+    "5": 36.18694669872056
+   },
+   "sunrise_gap_minutes": 598.2413115352392,
+   "d9": {
+    "lagna": 1,
+    "sun": 6,
+    "moon": 10,
+    "mars": 6,
+    "mercury": 10,
+    "jupiter": 10,
+    "venus": 2,
+    "saturn": 4,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "d10": {
+    "lagna": 1,
+    "sun": 10,
+    "moon": 11,
+    "mars": 6,
+    "mercury": 6,
+    "jupiter": 10,
+    "venus": 11,
+    "saturn": 1,
+    "rahu": 1,
+    "ketu": 7
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "2013-12-16",
+    "time": "19:28",
+    "offset": 600.0,
+    "lat": 63.25,
+    "lon": 145.45
+   },
+   "longitudes": {
+    "sun": 240.53552166716432,
+    "moon": 49.50802110355988,
+    "mars": 160.2538790016539,
+    "mercury": 233.3804869032204,
+    "jupiter": 84.03109782503469,
+    "venus": 274.3266883657913,
+    "saturn": 204.77806929915923,
+    "rahu": 191.03977711416923,
+    "ketu": 11.039777114169226
+   },
+   "weekday": 1,
+   "tithi": 15,
+   "half_tithi": 28,
+   "yoga": 22,
+   "nakshatra": 3,
+   "lagna": {
+    "-5": 110.64727306981821,
+    "0": 111.35452758012983,
+    "5": 112.06193461014641
+   },
+   "moon_around": {
+    "-5": 49.46605336142609,
+    "5": 49.5499875984713
+   },
+   "sunrise_gap_minutes": 559.4160168617964,
+   "d9": {
+    "lagna": 9,
+    "sun": 0,
+    "moon": 2,
+    "mars": 0,
+    "mercury": 10,
+    "jupiter": 1,
+    "venus": 10,
+    "saturn": 1,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "d10": {
+    "lagna": 6,
+    "sun": 8,
+    "moon": 3,
+    "mars": 4,
+    "mercury": 10,
+    "jupiter": 10,
+    "venus": 6,
+    "saturn": 2,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "2008-06-18",
+    "time": "16:29",
+    "offset": 480.0,
+    "lat": -35.71,
+    "lon": 119.06
+   },
+   "longitudes": {
+    "sun": 63.502901382170506,
+    "moon": 239.3713156420773,
+    "mars": 118.18276629032643,
+    "mercury": 49.059695142159704,
+    "jupiter": 266.0450919918195,
+    "venus": 66.01744390001379,
+    "saturn": 129.5029871813942,
+    "rahu": 297.39689376649727,
+    "ketu": 117.39689376649727
+   },
+   "weekday": 3,
+   "tithi": 15,
+   "half_tithi": 29,
+   "yoga": 23,
+   "nakshatra": 17,
+   "lagna": {
+    "-5": 236.7205990235297,
+    "0": 237.94122758192816,
+    "5": 239.15099862498752
+   },
+   "moon_around": {
+    "-5": 239.3299378771839,
+    "5": 239.4126940336704
+   },
+   "sunrise_gap_minutes": 551.6222879290581,
+   "d9": {
+    "lagna": 11,
+    "sun": 7,
+    "moon": 11,
+    "mars": 11,
+    "mercury": 2,
+    "jupiter": 7,
+    "venus": 7,
+    "saturn": 2,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "d10": {
+    "lagna": 0,
+    "sun": 3,
+    "moon": 0,
+    "mars": 8,
+    "mercury": 3,
+    "jupiter": 4,
+    "venus": 4,
+    "saturn": 7,
+    "rahu": 2,
+    "ketu": 8
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1939-01-28",
+    "time": "05:40",
+    "offset": 60.0,
+    "lat": 11.25,
+    "lon": 21.65
+   },
+   "longitudes": {
+    "sun": 284.36314190256445,
+    "moon": 9.227143767334235,
+    "mars": 216.25531137657305,
+    "mercury": 269.876354673729,
+    "jupiter": 313.1901168051738,
+    "venus": 237.56323328692656,
+    "saturn": 349.9562799318735,
+    "rahu": 200.43551625347035,
+    "ketu": 20.435516253470382
+   },
+   "weekday": 5,
+   "tithi": 8,
+   "half_tithi": 14,
+   "yoga": 23,
+   "nakshatra": 0,
+   "lagna": {
+    "-5": 277.57435284610176,
+    "0": 278.8428650683698,
+    "5": 280.1180956380779
+   },
+   "moon_around": {
+    "-5": 9.18248958263302,
+    "5": 9.271802226555707
+   },
+   "sunrise_gap_minutes": 1418.4911815077066,
+   "d9": {
+    "lagna": 11,
+    "sun": 1,
+    "moon": 2,
+    "mars": 4,
+    "mercury": 8,
+    "jupiter": 9,
+    "venus": 11,
+    "saturn": 8,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "d10": {
+    "lagna": 7,
+    "sun": 9,
+    "moon": 3,
+    "mars": 5,
+    "mercury": 5,
+    "jupiter": 2,
+    "venus": 0,
+    "saturn": 1,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "kalsarpa_by_sign": true,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1992-09-13",
+    "time": "01:38",
+    "offset": -480.0,
+    "lat": -39.31,
+    "lon": -113.61
+   },
+   "longitudes": {
+    "sun": 147.0906345782861,
+    "moon": 341.5948993583189,
+    "mars": 66.8974888600785,
+    "mercury": 145.52461629171165,
+    "jupiter": 150.40709477173473,
+    "venus": 171.86818932724003,
+    "saturn": 288.91690257768755,
+    "rahu": 242.4693630674876,
+    "ketu": 62.46936306748762
+   },
+   "weekday": 6,
+   "tithi": 17,
+   "half_tithi": 32,
+   "yoga": 10,
+   "nakshatra": 25,
+   "lagna": {
+    "-5": 67.60004954965171,
+    "0": 68.76665909553563,
+    "5": 69.94374888827682
+   },
+   "moon_around": {
+    "-5": 341.55270500668826,
+    "5": 341.63709514956753
+   },
+   "sunrise_gap_minutes": 1194.4851458072662,
+   "d9": {
+    "lagna": 8,
+    "sun": 8,
+    "moon": 6,
+    "mars": 8,
+    "mercury": 7,
+    "jupiter": 9,
+    "venus": 3,
+    "saturn": 2,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "d10": {
+    "lagna": 4,
+    "sun": 1,
+    "moon": 10,
+    "mars": 4,
+    "mercury": 0,
+    "jupiter": 1,
+    "venus": 8,
+    "saturn": 11,
+    "rahu": 8,
+    "ketu": 2
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1957-01-19",
+    "time": "05:06",
+    "offset": 330.0,
+    "lat": 44.5,
+    "lon": 79.74
+   },
+   "longitudes": {
+    "sun": 275.3857276027905,
+    "moon": 133.96657538250903,
+    "mars": 0.9471022825820156,
+    "mercury": 258.5788604876975,
+    "jupiter": 158.52711167292753,
+    "venus": 254.41523562425857,
+    "saturn": 227.85114808462592,
+    "rahu": 212.50082512383034,
+    "ketu": 32.50082512383034
+   },
+   "weekday": 5,
+   "tithi": 19,
+   "half_tithi": 36,
+   "yoga": 4,
+   "nakshatra": 10,
+   "lagna": {
+    "-5": 233.9940446755747,
+    "0": 235.04104455794175,
+    "5": 236.09515773684146
+   },
+   "moon_around": {
+    "-5": 133.91466727076585,
+    "5": 134.0184794372404
+   },
+   "sunrise_gap_minutes": 1277.809554040432,
+   "d9": {
+    "lagna": 10,
+    "sun": 10,
+    "moon": 4,
+    "mars": 0,
+    "mercury": 5,
+    "jupiter": 11,
+    "venus": 4,
+    "saturn": 8,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 11,
+    "sun": 6,
+    "moon": 8,
+    "mars": 0,
+    "mercury": 2,
+    "jupiter": 3,
+    "venus": 0,
+    "saturn": 8,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1910-07-20",
+    "time": "13:04",
+    "offset": 330.0,
+    "lat": 34.94,
+    "lon": 82.38
+   },
+   "longitudes": {
+    "sun": 94.09479923475712,
+    "moon": 249.93590513839672,
+    "mars": 116.88210913226874,
+    "mercury": 94.8547468834355,
+    "jupiter": 165.28338038739122,
+    "venus": 61.4925084539822,
+    "saturn": 13.195079154465244,
+    "rahu": 32.55363963045143,
+    "ketu": 212.5536396304514
+   },
+   "weekday": 3,
+   "tithi": 13,
+   "half_tithi": 25,
+   "yoga": 26,
+   "nakshatra": 18,
+   "lagna": {
+    "-5": 192.1397467058662,
+    "0": 193.1686485200626,
+    "5": 194.1968748752145
+   },
+   "moon_around": {
+    "-5": 249.8925413098729,
+    "5": 249.97927221732505
+   },
+   "sunrise_gap_minutes": 479.3123596161604,
+   "d9": {
+    "lagna": 9,
+    "sun": 4,
+    "moon": 2,
+    "mars": 11,
+    "mercury": 4,
+    "jupiter": 1,
+    "venus": 6,
+    "saturn": 3,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "d10": {
+    "lagna": 10,
+    "sun": 0,
+    "moon": 11,
+    "mars": 7,
+    "mercury": 0,
+    "jupiter": 6,
+    "venus": 2,
+    "saturn": 4,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1943-07-26",
+    "time": "14:49",
+    "offset": 330.0,
+    "lat": 49.83,
+    "lon": 77.92
+   },
+   "longitudes": {
+    "sun": 99.45697605905862,
+    "moon": 35.50845159159538,
+    "mars": 19.386663134232887,
+    "mercury": 108.58258649398542,
+    "jupiter": 102.50776193212693,
+    "venus": 140.72635490566267,
+    "saturn": 58.94193471237235,
+    "rahu": 113.5182567645519,
+    "ketu": 293.5182567645519
+   },
+   "weekday": 1,
+   "tithi": 25,
+   "half_tithi": 49,
+   "yoga": 11,
+   "nakshatra": 2,
+   "lagna": {
+    "-5": 206.77942020104462,
+    "0": 207.68136270110816,
+    "5": 208.58464082340126
+   },
+   "moon_around": {
+    "-5": 35.46506439295559,
+    "5": 35.55183562289113
+   },
+   "sunrise_gap_minutes": 604.6497807651758,
+   "d9": {
+    "lagna": 2,
+    "sun": 5,
+    "moon": 10,
+    "mars": 5,
+    "mercury": 8,
+    "jupiter": 6,
+    "venus": 6,
+    "saturn": 5,
+    "rahu": 10,
+    "ketu": 4
+   },
+   "d10": {
+    "lagna": 3,
+    "sun": 2,
+    "moon": 10,
+    "mars": 6,
+    "mercury": 5,
+    "jupiter": 3,
+    "venus": 10,
+    "saturn": 6,
+    "rahu": 6,
+    "ketu": 0
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1945-10-23",
+    "time": "13:09",
+    "offset": 480.0,
+    "lat": 61.16,
+    "lon": 118.55
+   },
+   "longitudes": {
+    "sun": 186.34741576601388,
+    "moon": 34.60806124206303,
+    "mars": 90.20241585375837,
+    "mercury": 199.72725560201172,
+    "jupiter": 169.4514300732229,
+    "venus": 161.91526105426234,
+    "saturn": 91.61653945771495,
+    "rahu": 70.07396322007557,
+    "ketu": 250.07396322007557
+   },
+   "weekday": 2,
+   "tithi": 18,
+   "half_tithi": 34,
+   "yoga": 17,
+   "nakshatra": 2,
+   "lagna": {
+    "-5": 241.59350676371054,
+    "0": 242.6256430361541,
+    "5": 243.6807663290523
+   },
+   "moon_around": {
+    "-5": 34.555847218982485,
+    "5": 34.66027155664575
+   },
+   "sunrise_gap_minutes": 354.48784925043583,
+   "d9": {
+    "lagna": 0,
+    "sun": 7,
+    "moon": 10,
+    "mars": 3,
+    "mercury": 11,
+    "jupiter": 2,
+    "venus": 0,
+    "saturn": 3,
+    "rahu": 9,
+    "ketu": 3
+   },
+   "d10": {
+    "lagna": 8,
+    "sun": 8,
+    "moon": 10,
+    "mars": 11,
+    "mercury": 0,
+    "jupiter": 7,
+    "venus": 4,
+    "saturn": 11,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1930-04-04",
+    "time": "13:46",
+    "offset": 180.0,
+    "lat": 30.41,
+    "lon": 45.47
+   },
+   "longitudes": {
+    "sun": 351.0647389500103,
+    "moon": 54.76006877957931,
+    "mars": 321.3643521933589,
+    "mercury": 354.1919088917328,
+    "jupiter": 49.4174919306019,
+    "venus": 5.062226811544777,
+    "saturn": 258.76375261426966,
+    "rahu": 11.109517975791494,
+    "ketu": 191.1095179757915
+   },
+   "weekday": 5,
+   "tithi": 6,
+   "half_tithi": 10,
+   "yoga": 4,
+   "nakshatra": 4,
+   "lagna": {
+    "-5": 112.27790965590214,
+    "0": 113.33512744846969,
+    "5": 114.39302313822706
+   },
+   "moon_around": {
+    "-5": 54.71228659125004,
+    "5": 54.807853411134815
+   },
+   "sunrise_gap_minutes": 477.23935402929783,
+   "d9": {
+    "lagna": 10,
+    "sun": 9,
+    "moon": 4,
+    "mars": 0,
+    "mercury": 10,
+    "jupiter": 2,
+    "venus": 1,
+    "saturn": 5,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "d10": {
+    "lagna": 6,
+    "sun": 2,
+    "moon": 5,
+    "mars": 5,
+    "mercury": 3,
+    "jupiter": 3,
+    "venus": 1,
+    "saturn": 2,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  },
+  {
+   "input": {
+    "date": "1925-06-27",
+    "time": "16:39",
+    "offset": 600.0,
+    "lat": 15.98,
+    "lon": 150.46
+   },
+   "longitudes": {
+    "sun": 72.27374874214155,
+    "moon": 137.8675107492299,
+    "mars": 97.76225611685489,
+    "mercury": 80.7371771938311,
+    "jupiter": 266.46039679929817,
+    "venus": 89.46554251328433,
+    "saturn": 194.98341782358074,
+    "rahu": 103.43081239573138,
+    "ketu": 283.4308123957314
+   },
+   "weekday": 6,
+   "tithi": 6,
+   "half_tithi": 10,
+   "yoga": 16,
+   "nakshatra": 10,
+   "lagna": {
+    "-5": 226.13487489747257,
+    "0": 227.25832071578168,
+    "5": 228.38177482422614
+   },
+   "moon_around": {
+    "-5": 137.8254041391435,
+    "5": 137.90962004840438
+   },
+   "sunrise_gap_minutes": 666.6592238098383,
+   "d9": {
+    "lagna": 8,
+    "sun": 9,
+    "moon": 5,
+    "mars": 5,
+    "mercury": 0,
+    "jupiter": 7,
+    "venus": 2,
+    "saturn": 10,
+    "rahu": 7,
+    "ketu": 1
+   },
+   "d10": {
+    "lagna": 8,
+    "sun": 6,
+    "moon": 9,
+    "mars": 1,
+    "mercury": 8,
+    "jupiter": 4,
+    "venus": 11,
+    "saturn": 10,
+    "rahu": 3,
+    "ketu": 9
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": false
+  },
+  {
+   "input": {
+    "date": "1903-11-06",
+    "time": "21:24",
+    "offset": 60.0,
+    "lat": -47.89,
+    "lon": 16.92
+   },
+   "longitudes": {
+    "sun": 200.74248818785014,
+    "moon": 41.39627360552431,
+    "mars": 250.20792660718357,
+    "mercury": 191.83407553627234,
+    "jupiter": 320.9158846734901,
+    "venus": 156.08875932726986,
+    "saturn": 280.9004601738744,
+    "rahu": 162.24997101431617,
+    "ketu": 342.2499710143162
+   },
+   "weekday": 5,
+   "tithi": 17,
+   "half_tithi": 33,
+   "yoga": 19,
+   "nakshatra": 3,
+   "lagna": {
+    "-5": 48.81036159375588,
+    "0": 49.80163531570175,
+    "5": 50.79880134333796
+   },
+   "moon_around": {
+    "-5": 41.347888779279515,
+    "5": 41.44466101356425
+   },
+   "sunrise_gap_minutes": 1020.0091411918402,
+   "d9": {
+    "lagna": 2,
+    "sun": 0,
+    "moon": 0,
+    "mars": 3,
+    "mercury": 9,
+    "jupiter": 0,
+    "venus": 10,
+    "saturn": 0,
+    "rahu": 0,
+    "ketu": 6
+   },
+   "d10": {
+    "lagna": 3,
+    "sun": 0,
+    "moon": 0,
+    "mars": 11,
+    "mercury": 9,
+    "jupiter": 4,
+    "venus": 3,
+    "saturn": 8,
+    "rahu": 5,
+    "ketu": 11
+   },
+   "kalsarpa_by_sign": false,
+   "mars_from_lagna_dosha": true
+  }
+ ]
+}

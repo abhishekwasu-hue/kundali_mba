@@ -58,5 +58,31 @@ def month_year(d: date, lang: str) -> str:
     return f"{name('months', d.month, lang)} {num(d.year, lang)}"
 
 
+# the three levels of a Vimshottari period, in the order the lords are listed
+DASHA_LEVELS = ("mahadasha", "antardasha", "pratyantar")
+_LEVEL_NAMES = {
+    "mahadasha": {"mr": "महादशा", "hi": "महादशा", "en": "Mahadasha"},
+    "antardasha": {"mr": "अंतर्दशा", "hi": "अंतर्दशा", "en": "Antardasha"},
+    "pratyantar": {"mr": "प्रत्यंतर दशा", "hi": "प्रत्यंतर दशा", "en": "Pratyantar dasha"},
+}
+
+
+def period_name(lord: str, level: str, lang: str) -> str:
+    """One dasha period with its level, the only way the reports name it (change order 10, A2)."""
+    return f"{planet(lord, lang)} {_LEVEL_NAMES[level][lang]}"
+
+
 def dasha_label(lords: list[str], lang: str) -> str:
-    return "-".join(planet(p, lang) for p in lords)
+    """A period by its full chain, "Saturn Mahadasha – Mercury Antardasha": `lords` starts at the Mahadasha."""
+    return " – ".join(period_name(p, level, lang) for level, p in zip(DASHA_LEVELS, lords, strict=False))
+
+
+# engine dignity value -> glossary term: the one dignity table of every report (A6)
+DIGNITY_TERMS = {
+    "exalted": "exalted", "moolatrikona": "moolatrikona", "own": "own_sign", "friend": "friend_sign",
+    "neutral": "neutral_sign", "enemy": "enemy_sign", "debilitated": "debilitated",
+}  # fmt: skip
+
+
+def dignity_name(dignity: str, lang: str) -> str:
+    return name("terms", DIGNITY_TERMS[dignity], lang)

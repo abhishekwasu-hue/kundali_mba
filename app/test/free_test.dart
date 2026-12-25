@@ -239,13 +239,13 @@ void main() {
 
   testWidgets('dasha systems name their lords', (tester) async {
     await start(tester, Server(), path: '/profiles/p1/dasha');
-    expect(find.text('Moon'), findsWidgets);
+    expect(find.text('Moon Mahadasha'), findsWidgets);
     await tester.tap(find.text('Yogini'));
     await settle(tester);
-    expect(find.text('Mangala'), findsWidgets);
+    expect(find.text('Mangala Mahadasha'), findsWidgets);
     await tester.tap(find.text('Char'));
     await settle(tester);
-    expect(find.text('Aries'), findsWidgets);
+    expect(find.text('Aries Mahadasha'), findsWidgets);
   });
 
   testWidgets('the other pages open', (tester) async {

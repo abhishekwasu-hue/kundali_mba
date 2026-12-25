@@ -1649,7 +1649,7 @@ health_mind:
 ### शनीकाळात 'अनुकूल' नाही
 
 - ओळख-क्रमांक: `judge.saturn_tone`
-- अट: साडेसाती/अष्टम शनी काळातील महिने 'तयारी'चे; आरोग्य-मन विषयात त्या काळाला अनुकूल म्हणत नाहीत.
+- अट: साडेसाती/अष्टम शनी काळ 'तयारी'चा: अनुकूल अंतर्दशा त्या तारखांवर विभागली जाते. अहवालातील सर्व काळ (महिना-योजना, पुढील वर्षे, विषयांचे अनुकूल काळ) याच एका कालक्रमातून घेतले जातात; महिन्याचा रंग प्रत्यंतर दशेवर ठरत नाही.
 - स्रोत: स्रोत नोंदलेला नाही
 - verified: false
 
@@ -2492,15 +2492,15 @@ health_mind:
 | `engine/vargas.py` | 25b6d96fc3c7 |
 | `engine/yogas/rules.yaml` | 0cb9622b17d1 |
 | `engine/yogas/evaluate.py` | 77b5f3551ebc |
-| `engine/manglik.py` | 7916338fe050 |
+| `engine/manglik.py` | 0e73ff794796 |
 | `engine/matching.py` | 21b857143983 |
 | `engine/shadbala.py` | 64185c19d381 |
 | `engine/ashtakavarga.py` | 8c8a5f13d458 |
 | `engine/jaimini.py` | 62f0dadd71f7 |
 | `engine/dashas.py` | e3d75f376411 |
 | `engine/dashas_other.py` | 50c1403a44ae |
-| `engine/transits.py` | a7d26047f551 |
-| `engine/panchang.py` | b5c980fac16a |
+| `engine/transits.py` | 39496f29e098 |
+| `engine/panchang.py` | 82df63713b53 |
 | `engine/daily.py` | 6dc4e4d14fcc |
 | `engine/lunar.py` | 1f94bbdd53aa |
 | `engine/muhurta.py` | ccefa5ba392a |
@@ -2511,8 +2511,9 @@ health_mind:
 | `backend/findings/weights.yaml` | 40b3fadcbb1c |
 | `backend/narrator/horoscope.py` | 0d5d44a5a955 |
 | `backend/narrator/free_texts.py` | 495ec72bb46c |
-| `backend/app/part1.py` | 1205799187a8 |
-| `backend/narrator/composer.py` | 71117ed6d0f7 |
+| `backend/app/part1.py` | 7b44bd357192 |
+| `backend/narrator/composer.py` | cd524df34784 |
 | `backend/findings/scoring.py` | c263a3f1b8f0 |
-| `backend/findings/builder.py` | 60ddb7711525 |
-| `backend/findings/transits.py` | 29592122f5ff |
+| `backend/findings/builder.py` | f8610ed697cf |
+| `backend/findings/transits.py` | c716bd0e2466 |
+| `backend/findings/windows.py` | 6efcf720975e |

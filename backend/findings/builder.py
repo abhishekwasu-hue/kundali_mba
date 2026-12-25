@@ -1,10 +1,11 @@
 """Turn engine output into findings: small sourced facts. Nothing here writes prose."""
 
-from datetime import date, timedelta
+from datetime import date
 from typing import Literal
 
 from pydantic import BaseModel
 
+from backend.findings.models import Timing
 from backend.findings.scoring import (
     config,
     connected,
@@ -14,10 +15,8 @@ from backend.findings.scoring import (
     reference_houses,
 )  # fmt: skip
 from backend.findings.transits import TransitAnalysis, analyse_transits
-from engine.models import Chart, DashaPeriod, EngineSettings, Transits
-from engine.positions import body_positions, point
-
-Tone = Literal["support", "prepare"]
+from backend.findings.windows import AREA_SUBJECT, coming_phases, monthly_plan, subject_windows, tone_timeline
+from engine.models import Chart, Transits
 
 
 class Basis(BaseModel):
@@ -25,13 +24,6 @@ class Basis(BaseModel):
     houses: list[int] = []
     yoga: str | None = None
     rule_source: str
-
-
-class Timing(BaseModel):
-    start: date
-    end: date
-    dasha: list[str]
-    tone: Tone
 
 
 class Finding(BaseModel):
@@ -62,6 +54,7 @@ class Report(BaseModel):
     phases: list[Timing]  # 4-6 phases up to 10 years ahead
     transit: TransitAnalysis | None = None  # today's planets and the focus planets; absent in old stored reports
     saturn: list[Timing] = []  # every stay of Saturn still ahead that belongs to a Sade Sati or Ashtama Shani
+    tones: list[Timing] = []  # the one tone timeline every dated window is read from (findings.windows)
 
     def by_id(self) -> dict[str, Finding]:
         return {f.id: f for f in self.findings}
@@ -78,128 +71,9 @@ AREA_REMEDIES = {
 }
 
 
-def period_tone(chart: Chart, lords: list[str]) -> Tone:
-    """One tone per period, used by every section, so no period is called both favourable and difficult.
-    Dasha lord strength and functional role: BPHS ch. 34 and 46."""
-    _, house, _ = reference_houses(chart)
-    value = sum(planet_strength(chart, p) for p in lords) / len(lords)
-    functional = lords[-1]
-    ruled = [n for n in range(1, 13) if lord_of(chart, n) == functional]
-    value += 0.1 if any(n in (1, 5, 9) for n in ruled) else -0.05 if any(n in (6, 8, 12) for n in ruled) else 0
-    value -= 0.05 if house(functional) in (8, 12) else 0
-    return "support" if value >= 0.5 else "prepare"
-
-
-def _without(timings: list[Timing], windows: list[tuple[date, date]]) -> list[Timing]:
-    """Cut the Saturn windows out of support timings; prepare timings stay as they are."""
-    out = []
-    for t in timings:
-        if t.tone != "support":
-            out.append(t)
-            continue
-        parts = [(t.start, t.end)]
-        for begin, finish in windows:
-            parts = [
-                piece
-                for a, b in parts
-                for piece in ((a, min(b, begin)), (max(a, finish), b))
-                if piece[0] < piece[1]
-            ]
-        out += [t.model_copy(update={"start": a, "end": b}) for a, b in parts if (b - a).days >= 30]
-    return out
-
-
-def mostly_saturn(start: date, end: date, windows: list[tuple[date, date]]) -> bool:
-    """More than half of the stretch lies in Saturn's periods: it is not called favourable."""
-    covered = sum(max((min(end, finish) - max(start, begin)).days, 0) for begin, finish in windows)
-    return 2 * covered > (end - start).days
-
-
-def antardasha_tone(
-    chart: Chart, maha: DashaPeriod, antar: DashaPeriod, today: date, windows: list[tuple[date, date]]
-) -> Tone:
-    """One tone for one antardasha, wherever the report speaks of it: judged over all of it that is still ahead, so
-    that a section that shows only a part of it does not tell it differently."""
-    tone = period_tone(chart, [maha.lord, antar.lord])
-    if tone == "support" and mostly_saturn(max(antar.start, today), antar.end, windows):
-        return "prepare"
-    return tone
-
-
-def _antardashas(chart: Chart, start: date, end: date) -> list[tuple[DashaPeriod, DashaPeriod]]:
-    return [(m, a) for m in chart.timeline for a in m.children if a.end > start and a.start < end]
-
-
-def _pratyantar_lords(chart: Chart, day: date) -> list[str]:
-    return [p.lord for p in chart.running_dasha(day)]
-
-
-# houses from the Moon in which the transit is favoured (Phaladeepika ch. 26)
-SUN_GOOD, JUPITER_GOOD = (3, 6, 10, 11), (2, 5, 7, 9, 11)
-
-
-def transit_sign(planet: str, day: date) -> int:
-    jd = day.toordinal() + 1721424.5 + 6.5 / 24  # noon IST
-    return point(body_positions(jd, EngineSettings())[planet].longitude)["sign"]
-
-
-def house_from_moon(chart: Chart, planet: str, day: date) -> int:
-    return (transit_sign(planet, day) - chart.moon_sign) % 12 + 1
-
-
-def transit_months(chart: Chart, today: date, count: int, windows: list[tuple[date, date]] = ()) -> list[Timing]:
-    """The month plan without a birth time: transits counted from the Moon sign, no dasha."""
-    out = []
-    year, month = today.year, today.month
-    for _ in range(count):
-        first = date(year, month, 1)
-        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
-        last = date(year, month, 1)
-        mid = first + timedelta(days=24)  # past the Sun's change of sign
-        saturn = any(begin < last and finish > first for begin, finish in windows)
-        good = house_from_moon(chart, "sun", mid) in SUN_GOOD or house_from_moon(chart, "jupiter", mid) in JUPITER_GOOD
-        out.append(Timing(start=first, end=last, dasha=[], tone="support" if good and not saturn else "prepare"))
-    return out
-
-
-def monthly_plan(chart: Chart, today: date, windows: list[tuple[date, date]] = ()) -> list[Timing]:
-    if chart.time_dependent:
-        return transit_months(chart, today, 12, windows)
-    out = []
-    year, month = today.year, today.month
-    for _ in range(12):
-        first = date(year, month, 1)
-        year, month = (year + 1, 1) if month == 12 else (year, month + 1)
-        last = date(year, month, 1)
-        lords = _pratyantar_lords(chart, first + timedelta(days=14))
-        saturn = any(begin < last and finish > first for begin, finish in windows)
-        tone = "prepare" if saturn else period_tone(chart, lords)
-        out.append(Timing(start=first, end=last, dasha=lords, tone=tone))
-    return out
-
-
-def long_phases(chart: Chart, today: date, windows: list[tuple[date, date]] = ()) -> list[Timing]:
-    """Antardashas of the next ten years, neighbours merged until at most six remain. None without a birth time."""
-    if chart.time_dependent:
-        return []
-    end = today.replace(year=today.year + 10, day=min(today.day, 28))
-    phases = [
-        Timing(start=max(a.start, today), end=min(a.end, end), dasha=[m.lord, a.lord],
-               tone=antardasha_tone(chart, m, a, today, windows))
-        for m, a in _antardashas(chart, today, end)
-    ]  # fmt: skip
-    while len(phases) > 6:
-        # merge the shortest phase into its shorter neighbour
-        i = min(range(len(phases)), key=lambda k: phases[k].end - phases[k].start)
-        neighbours = [k for k in (i - 1, i + 1) if 0 <= k < len(phases)]
-        j = min(neighbours, key=lambda k: phases[k].end - phases[k].start)
-        keep = phases[i] if phases[i].end - phases[i].start > phases[j].end - phases[j].start else phases[j]
-        a, b = sorted((i, j))
-        phases[a : b + 1] = [keep.model_copy(update={"start": phases[a].start, "end": phases[b].end})]
-    return phases
-
-
-def _area(chart: Chart, transits: Transits, name: str, spec: dict, today: date) -> list[Finding]:
+def _area(
+    chart: Chart, transits: Transits, name: str, spec: dict, today: date, tones: list[Timing]
+) -> list[Finding]:
     cfg = config()
     weights, limits = cfg["finding"], cfg["thresholds"]
     houses, karaka = spec["houses"], spec["karaka"]
@@ -234,13 +108,7 @@ def _area(chart: Chart, transits: Transits, name: str, spec: dict, today: date) 
         agree = vote(natal) != 0 and vote(natal) == vote(lord_value)
     polarity = "attention" if strength < limits["attention"] else "strength"
     remedies = AREA_REMEDIES[name]
-    windows = [(s.start, s.end) for s in transits.saturn_periods]
-    timing = [
-        Timing(start=max(a.start, today), end=a.end, dasha=[m.lord, a.lord],
-               tone=antardasha_tone(chart, m, a, today, windows))
-        for m, a in _antardashas(chart, today, today.replace(year=today.year + 5, day=1))
-        if connected(chart, a.lord, houses) and not chart.time_dependent
-    ]
+    timing = [] if chart.time_dependent else subject_windows(chart, tones, today, AREA_SUBJECT[name])
     main = Finding(
         id=f"{name}_overall",
         area=name,
@@ -311,9 +179,13 @@ def _yogas(chart: Chart, today: date) -> list[Finding]:
 
 def build(chart: Chart, transits: Transits, today: date | None = None) -> Report:
     today = today or transits.as_of
+    # A Saturn period is "prepare": one timeline carries that into every dated window. All returns count, however
+    # far ahead, and the passes already behind of a period that still runs.
+    stays = [s for e in transits.saturn_episodes for s in e.stays]
+    tones = tone_timeline(chart, today, sorted({(s.start, s.end) for s in [*stays, *transits.saturn_periods]}))
     findings: list[Finding] = []
     for name, spec in config()["areas"].items():
-        findings += _area(chart, transits, name, spec, today)
+        findings += _area(chart, transits, name, spec, today, tones)
     findings += _yogas(chart, today)
     for e in transits.saturn_episodes:
         # told when it runs now or starts within a year, always with its whole span
@@ -336,28 +208,22 @@ def build(chart: Chart, transits: Transits, today: date | None = None) -> Report
                     remedies=["routine", "pranayama"],
                 )
             )
-    # A Saturn period is "prepare", so no month and no health period inside it is also called favourable; other
-    # periods are not, when Saturn covers more than half of them. All returns count, however far ahead.
     saturn = [Timing(start=s.start, end=s.end, dasha=[], tone="prepare") for s in transits.saturn_periods]
-    windows = [(s.start, s.end) for s in saturn]
-    for f in findings:
-        if f.id.startswith("saturn_"):
-            continue
-        if f.area == "health_mind":
-            f.timing = _without(f.timing, windows)
     areas = {}
     for name in config()["areas"]:
         mine = [f for f in findings if f.area == name]
         main = next(f for f in mine if f.id == f"{name}_overall")
         areas[name] = AreaSummary(area=name, strength=main.strength, polarity=main.polarity,
                                   finding_ids=[f.id for f in mine])  # fmt: skip
+    months = monthly_plan(chart, today, tones)
     return Report(
         as_of=today,
         house_scores=[house_score(chart, n) for n in range(1, 13)],
         areas=areas,
         findings=findings,
-        months=monthly_plan(chart, today, windows),
-        phases=long_phases(chart, today, windows),
+        months=months,
+        phases=[] if chart.time_dependent else coming_phases(tones, today, months[-1].end),
         saturn=saturn,
+        tones=tones,
         transit=analyse_transits(chart, transits),
     )

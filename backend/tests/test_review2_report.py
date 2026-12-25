@@ -9,7 +9,6 @@ from backend.app.part1 import build_part1
 from backend.app.pdf import TEMPLATES, render_html
 from backend.app.vastu import report as vastu_report
 from backend.findings import build
-from backend.findings.builder import antardasha_tone
 from backend.narrator.composer import RulesNarrator, _Composer
 from backend.narrator.free_texts import alerts, texts
 from backend.narrator.horoscope import ONE_DAY, HoroscopeFacts, compose
@@ -37,30 +36,22 @@ def composer(chart, report) -> _Composer:
     return _Composer(chart, report, person, "en")
 
 
-def test_report2_2_answers_and_coming_years_use_one_rule_without_a_birth_time():
-    chart, _, report = reading("unknown")
-    c = composer(chart, report)
-    years = c.year_tones()
-    for houses in ((2, 11), (10,), (7,), (6,)):
-        for w in c.windows(houses):
-            if w.tone == "support":
-                assert not any(y.tone == "prepare" and y.start <= w.start < y.end for y in years), (houses, w)
+def plan_stretches(report):
+    """(start, end, tone) of the month plan: each month and every change inside it."""
+    for month in report.months:
+        first = month.changes[0].start if month.changes else month.end
+        yield month.start, first, month.tone
+        yield from ((c.start, c.end, c.tone) for c in month.changes)
 
 
-def test_report2_2_one_antardasha_has_one_tone_with_a_birth_time():
-    chart, _, report = reading("exact")
+@pytest.mark.parametrize("accuracy", ["exact", "unknown"])
+def test_report2_2_every_window_has_the_tone_of_the_one_timeline(accuracy):
+    chart, _, report = reading(accuracy)
     c = composer(chart, report)
-    windows = c.saturn_windows()
-    tones = {
-        a.end: antardasha_tone(chart, m, a, TODAY, windows) for m in chart.timeline for a in m.children if a.end > TODAY
-    }
-    for houses in ((2, 11), (10,), (7,)):
-        assert all(w.tone == tones[w.end] for w in c.windows(houses))
-    for name in ("career", "money"):
-        overall = next(f for f in report.findings if f.id == f"{name}_overall")
-        assert all(t.tone == tones[t.end] for t in overall.timing)
-    for phase in c.later_phases():
-        assert phase.tone in {tones[e] for e in tones}
+    for subject in ("money", "career", "marriage", "health"):
+        for w in c.windows(subject):
+            for start, end, tone in plan_stretches(report):
+                assert not (start < w.end and end > w.start) or tone == w.tone, (subject, w, start)
 
 
 def test_report2_3_the_weekly_horoscope_does_not_speak_of_today():
@@ -84,7 +75,7 @@ def test_report2_5_the_plan_names_the_pratyantar(lang):
     chart, _, report = reading("exact")
     sections = RulesNarrator().narrate(chart, report, Person(first_name="Rohan"), lang).sections
     text = " ".join(p.text for s in sections if s.id == "plan_12m" for p in s.paragraphs)
-    assert {"mr": "प्रत्यंतर", "hi": "प्रत्यंतर", "en": "pratyantar"}[lang] in text
+    assert {"mr": "प्रत्यंतर", "hi": "प्रत्यंतर", "en": "pratyantar"}[lang] in text.lower()
 
 
 def test_report2_6_and_17_header_name_and_lagna_point():
@@ -125,6 +116,6 @@ def test_v2_s2_a_break_between_two_passes_is_not_called_only_ahead():
         report = build(chart, compute_transits(chart, as_of))
         narrator = RulesNarrator()
         narrator.narrate(chart, report, person, "en")
-        text = " ".join(p.text for p in _Composer(chart, report, person, "en").saturn())
+        text = _Composer(chart, report, person, "en").saturn()
         assert ("lies ahead" in text) is ahead, text
         assert ("now in a break" in text) is broken, text

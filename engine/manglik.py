@@ -60,16 +60,24 @@ def _cancellations(house: int, sign: int, signs: dict[str, int]) -> list[str]:
     return out
 
 
-def manglik_from_signs(signs: dict[str, int], lagna_sign: int | None) -> Manglik:
-    """`signs` needs mars, moon, venus and jupiter (0 = Aries)."""
+def manglik_from_signs(
+    signs: dict[str, int],
+    lagna_sign: int | None,
+    houses: tuple[int, ...] = MANGLIK_HOUSES,
+    reference_points: tuple[str, ...] = ("lagna", "moon", "venus"),
+    cancellations: tuple[str, ...] | None = None,
+) -> Manglik:
+    """`signs` needs mars, moon, venus and jupiter (0 = Aries). `cancellations` None means all of them apply."""
     bases = {"lagna": lagna_sign, "moon": signs["moon"], "venus": signs["venus"]}
     references = []
     for name, base in bases.items():
-        if base is None:
+        if base is None or name not in reference_points:
             continue
         house = (signs["mars"] - base) % 12 + 1
-        afflicted = house in MANGLIK_HOUSES
+        afflicted = house in houses
         cancelled = _cancellations(house, signs["mars"], signs) if afflicted else []
+        if cancellations is not None:
+            cancelled = [c for c in cancelled if c in cancellations]
         references.append(ManglikReference(reference=name, house=house, afflicted=afflicted, cancelled_by=cancelled))
     hits = [r for r in references if r.afflicted]
     status = "absent" if not hits else "cancelled" if all(r.cancelled_by for r in hits) else "present"

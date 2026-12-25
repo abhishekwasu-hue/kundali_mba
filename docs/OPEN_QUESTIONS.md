@@ -224,6 +224,51 @@ Decisions the owner must take. Each has a provisional default that is already ap
 
 Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH.md`.
 
+## PROMPT 10: question map and practices (`docs/narrator/`)
+
+| # | Question | Default applied | Why |
+|---|---|---|---|
+| B190 | Verdict thresholds, window score, 5-year horizon and 45-day minimum in QUESTION_MAP 0 | As written there, all settings. | No text gives numbers; astrologer to review. |
+| B191 | Rules marked secondary (D4 property, 9th/12th/Rahu for travel, land and trade karakas) | Used, marked secondary in the astrologer view. | Not found in BPHS or Phaladeepika passages checked. |
+| B192 | Show the gemstone information line? | Off (`remedy_gem_info`). | B8 allows information; KUNDLI_RULES section 3 discourages gemstones. |
+| B193 | KUNDLI_RULES section 3 and WRITING_BRIEF forbid rituals; B8 asks for mantra, daan, fasting | Allow them only in the practices section, optional, with the fixed footer; update both texts with the code change. | Owner's later order (PROMPT 10). |
+| B194 | Native review of mantra names, stotra choice and grain names in mr/hi | Unverified flag until reviewed. | Needs an astrologer and native reader. |
+| B195 | BPHS names some stotras only inside fear-laden verses (Mrityunjaya for Saturn) | Name the practice only, never the context. | No-fear rules. |
+| B196 | Career field lists modernise Phaladeepika 5 and drop its unsavoury items | As listed in QUESTION_MAP 1. | Wording is ours; astrologer to confirm. |
+## Part B computations (PROMPT 10; settings in `config/report_b.yaml`)
+
+| No. | Question | Default taken | To confirm |
+|---|---|---|---|
+| B170 | Paya method | By the Moon's house from the lagna; not shown without a birth time. | Astrologer: keep, use the nakshatra method, or drop. |
+| B171 | Mangal dosha houses, references, cancellations | 1,2,4,7,8,12 from lagna, Moon and Venus; all eight cancellations; all afflicted references must be cancelled for "present with cancellation". | Astrologer. |
+| B172 | Kalsarpa definition | By degree, both directions; partial = exactly one planet outside. | Astrologer. |
+| B173 | Yoga strength weights | +/-1 or 2 per factor, mean over the yoga's planets; strong from 2.0, weak below 0. Dasha "in life" = Mahadasha within ages 0-80. Nodes and yoga members do not count as aspecting. | Astrologer. |
+| B174 | Extra yogas | Adhi needs all three benefics in 6/7/8 from the Moon; added ids are not in `chart.yogas` until names and texts exist. | Astrologer; narrator owner. |
+| B175 | Birth-time doubt | 5 minutes (15 for "approximate"); dasha shift noted from 30 days; near sunrise/sunset 20 minutes; lagna edge 1 degree. | Owner. |
+| B176 | No sunrise on the day (very high latitude) | Weekday of the civil date, marked `civil_no_sunrise`. Births are limited to 66.5 degrees. | Astrologer. |
+| B177 | Without a birth time, the dasha table | Not shown at all (start dates could be years out). | Owner. |
+
+## Part A fixes A1-A7 (PROMPT 10)
+
+| No. | Question | Default taken | To confirm |
+|---|---|---|---|
+| B200 | Tone of a month and of a window | One timeline for the whole report (`backend/findings/windows.py`): the Antardasha's tone, split where Sade Sati or Ashtama Shani runs. The month plan no longer takes its tone from the Pratyantar lord (it still names it and gives its advice), so neighbouring months are more often alike. The old "more than half under Saturn" rule is gone: the Saturn stretch itself is "prepare". | Astrologer: should the Pratyantar lord move the tone? If so it goes into `tone_timeline`, never into one section. |
+| B201 | Dates of a window | A window shows the real start of the period it comes from, even when that is in the past, and its real end; "continues" when the end is past what the section looks at (5 years for windows, 10 for dasha tables). | Owner. |
+| B202 | "When / this year" answers | They say whether a favourable window falls in the asked time and point to the one printed list, instead of printing a second, cut list. | Owner. |
+| B203 | Windows without a birth time | Whole calendar months in which Jupiter's transit touches the houses, looked back three years for the real start. | Astrologer. |
+| B204 | Levels in Yogini and Char dasha | The app names their rows महादशा / अंतर्दशा like Vimshottari. | Astrologer. |
+## Narrator rewrite (change order 10, A8-A10)
+
+| # | Question | Provisional default | Who / when |
+|---|---|---|---|
+| B210 | Should a question's favourable window also follow the report's tone timeline? QUESTION_MAP 0.2 does not say so. | Yes (favourable only in `support`, care only in `prepare`), so that no two parts of a report contradict each other. | Astrologer. |
+| B211 | Questions of different types often print the same dates. | Printed with the sentence that the same periods support both; the factor sets stay as the map has them. | Astrologer: should a type's windows be narrowed further? |
+| B212 | The minimum word counts per section (change orders 3 and 4) conflict with A10's limits. | A10 wins; the minimums were lowered (`MIN_WORDS` in composer.py). | Owner. |
+| B213 | Library sentences with a lifestyle tip under a factor that is not about health (306): delete or rewrite? | Kept in the yaml, marked `removed` and never printed; listed in `content/interpretations/CHANGELOG.md`. | Content writer. |
+| B214 | The divisional chart of a type when no condition on it is true. | One descriptive sentence on the first primary lord; no effect on the verdict. | Astrologer. |
+| B215 | Topic tags come from a word rule over the three languages, not from a person; a sentence with no subject word is "general" and may stand in any section. | As is. Misfiled sentences go into `OVERRIDES` in `tools/tag_library.py`. | Content reviewer. |
+| B216 | Section length is a setting: `REPORT_BODY_SENTENCES` (2..5, default 5) between the opening and the step; `REPORT_QUALITY_MIN` (default 90) is the CI threshold. | As named. | Owner. |
+
 ## Own kundli upload (module upload)
 
 | # | Question | Default applied | Why |

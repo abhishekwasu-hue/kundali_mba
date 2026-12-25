@@ -34,7 +34,7 @@ from backend.app.money import billing as money_billing
 from backend.app.money import core
 from backend.app.money.routes import Key, Platform
 from backend.app.notify import notify
-from backend.app.part1 import build_part1
+from backend.app.part1 import build_part1, focus_breakdown
 from backend.app.schemas import BirthData, QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.service import compute
@@ -314,6 +314,7 @@ def workspace(session_id: str, db: DB, me: Me, lang: Lang = "en"):
         "shared": True, "name": data["name"], "gender": data.get("gender"), "birth": data["birth"],
         "karma": data.get("karma"), "questions": questions + data.get("questions", []),
         "chart": build_part1(chart, transits, report, lang), "findings": report.model_dump(mode="json"),
+        "focus_scores": focus_breakdown(report, lang),
     }  # fmt: skip
 
 

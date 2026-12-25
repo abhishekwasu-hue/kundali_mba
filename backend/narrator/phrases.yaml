@@ -5,6 +5,7 @@ titles:
   money: {mr: "पैसा आणि आर्थिक प्रगती", hi: "पैसा और आर्थिक प्रगति", en: "Money and financial growth"}
   learning: {mr: "शिक्षण आणि नवीन कौशल्य", hi: "पढ़ाई और नया कौशल", en: "Learning and education"}
   family: {mr: "कुटुंब आणि नाती", hi: "परिवार और रिश्ते", en: "Family and relationships"}
+  partnership: {mr: "विवाह आणि भागीदारी", hi: "विवाह और साझेदारी", en: "Marriage and partnership"}
   health_mind: {mr: "आरोग्यदायी सवयी, मन आणि दिनक्रम", hi: "सेहतमंद आदतें, मन और दिनचर्या", en: "Health habits, mind and daily routine"}
   question: {mr: "तुमचा प्रश्न", hi: "आपका प्रश्न", en: "Your question"}
   plan_12m: {mr: "पुढील १२ महिन्यांचा कृती आराखडा", hi: "अगले १२ महीनों की कार्य योजना", en: "Your next 12 months"}
@@ -100,9 +101,9 @@ areas:
       hi: "आराम और दिनचर्या पर थोड़ा ज़्यादा ध्यान देने से आप तरोताज़ा महसूस करेंगे।"
       en: "A little more care for rest and routine will leave you refreshed."
     action:
-      mr: "रोज वेळेवर झोपा, १० मिनिटे प्राणायाम करा; तब्येतीच्या तक्रारीसाठी डॉक्टरांचा सल्ला घ्या."
-      hi: "रोज़ समय पर सोएँ, १० मिनट प्राणायाम करें; सेहत की किसी शिकायत पर डॉक्टर से सलाह लें।"
-      en: "Sleep on time and breathe deeply for 10 minutes; see a doctor about any health concern."
+      mr: "या आठवड्यात दिनक्रमातील एक वेळ निश्चित करा; तब्येतीच्या तक्रारीसाठी डॉक्टरांचा सल्ला घ्या."
+      hi: "इस सप्ताह दिनचर्या का एक समय तय करें; सेहत की किसी शिकायत पर डॉक्टर से सलाह लें।"
+      en: "Fix one time in your daily routine this week, and see a doctor about any health concern."
 
 house:
   strength:
@@ -174,19 +175,19 @@ focus:
   jupiter: {mr: "ज्ञान, मार्गदर्शन आणि विस्तार", hi: "ज्ञान, मार्गदर्शन और विस्तार", en: "knowledge, guidance and growth"}
   venus: {mr: "नाती, कला आणि समतोल", hi: "रिश्ते, कला और संतुलन", en: "relationships, creativity and balance"}
   saturn: {mr: "शिस्त, सातत्य आणि जबाबदारी", hi: "अनुशासन, निरंतरता और ज़िम्मेदारी", en: "discipline, consistency and duty"}
-  rahu: {mr: "नवीन गोष्टी विचारपूर्वक आजमावणे", hi: "नई चीज़ें सोच-समझकर आज़माने", en: "trying new things thoughtfully"}
+  rahu: {mr: "नवे प्रयोग आणि त्यांची पारख", hi: "नए प्रयोग और उनकी परख", en: "trying new things thoughtfully"}
   ketu: {mr: "साधेपणा, चिंतन आणि आवराआवर", hi: "सादगी, चिंतन और साफ़-सफ़ाई", en: "simplicity, reflection and tidying up"}
 
 habit:
-  sun: {mr: "सकाळची नियमित सुरुवात", hi: "सुबह की नियमित शुरुआत", en: "a regular early start"}
-  moon: {mr: "रोज १० मिनिटे ध्यान", hi: "रोज़ १० मिनट ध्यान", en: "10 minutes of daily meditation"}
-  mars: {mr: "रोजचा व्यायाम", hi: "रोज़ का व्यायाम", en: "daily exercise"}
+  sun: {mr: "दिवसाचे महत्त्वाचे काम आधी करणे", hi: "दिन का सबसे ज़रूरी काम पहले करना", en: "doing the day's main task first"}
+  moon: {mr: "दिवसातील तीन चांगल्या गोष्टी लिहिणे", hi: "दिन की तीन अच्छी बातें लिखना", en: "noting three good things each day"}
+  mars: {mr: "सुरू केलेले काम पूर्ण करणे", hi: "शुरू किया काम पूरा करना", en: "finishing what you start"}
   mercury: {mr: "रोज एक पान लिहिणे", hi: "रोज़ एक पन्ना लिखना", en: "writing one page a day"}
   jupiter: {mr: "रोज २० मिनिटे वाचन", hi: "रोज़ २० मिनट पढ़ना", en: "20 minutes of daily reading"}
   venus: {mr: "घरच्यांसाठी ठरावीक वेळ", hi: "घर वालों के लिए तय समय", en: "fixed time for loved ones"}
   saturn: {mr: "एक काम रोज वेळेवर पूर्ण करणे", hi: "रोज़ एक काम समय पर पूरा करना", en: "finishing one task on time each day"}
-  rahu: {mr: "फोनपासून रोज एक तास दूर राहणे", hi: "रोज़ एक घंटा फ़ोन से दूर रहना", en: "one phone-free hour a day"}
-  ketu: {mr: "रोज पाच मिनिटे शांत श्वसन", hi: "रोज़ पाँच मिनट शांत साँस", en: "five minutes of quiet breathing"}
+  rahu: {mr: "नव्या कल्पनेवर कृती करण्याआधी एक दिवस थांबणे", hi: "नए विचार पर अमल से पहले एक दिन रुकना", en: "waiting a day before acting on a new idea"}
+  ketu: {mr: "आठवड्यातून एकदा पसारा आवरणे", hi: "सप्ताह में एक बार फैलाव समेटना", en: "clearing one clutter spot a week"}
 
 tone:
   support:
@@ -207,6 +208,34 @@ text:
     mr: "{start} ते {end}: {tone}; {focus} यांवर काम करा."
     hi: "{start} से {end}: {tone}; {focus} पर काम करें।"
     en: "{start} to {end}: {tone}; work on {focus}."
+  phase_again:
+    mr: "{start} ते {end}: {tone}; {focus} यांवर काम चालू ठेवा."
+    hi: "{start} से {end}: {tone}; {focus} पर काम जारी रखें।"
+    en: "{start} to {end}: {tone}; keep working on {focus}."
+  phase_dasha:
+    mr: "हा टप्पा {dasha} या काळात येतो."
+    hi: "यह दौर {dasha} के समय में आता है।"
+    en: "This stretch falls in your {dasha}."
+  continues:
+    mr: "पुढेही सुरू"
+    hi: "आगे भी जारी"
+    en: "continues"
+  plan_now:
+    mr: "{date} रोजी {dasha} चालू आहे."
+    hi: "{date} को {dasha} चल रही है।"
+    en: "On {date}, {dasha} is running."
+  plan_change:
+    mr: "{date} पासून {dasha} सुरू होते; तेव्हापासून {tone}."
+    hi: "{date} से {dasha} शुरू होती है; तब से {tone}।"
+    en: "From {date}, {dasha} begins; from then it is {tone}."
+  plan_change_same:
+    mr: "{date} पासून {dasha} सुरू होते."
+    hi: "{date} से {dasha} शुरू होती है।"
+    en: "From {date}, {dasha} begins."
+  plan_tone_change:
+    mr: "{date} पासून {tone}."
+    hi: "{date} से {tone}।"
+    en: "From {date} it is {tone}."
   best_periods:
     mr: "पुढाकारासाठी चांगले काळ: {periods}."
     hi: "कदम आगे बढ़ाने के लिए अच्छा समय: {periods}।"
@@ -232,17 +261,17 @@ text:
     hi: "उदाहरण के लिए, ऐसी ही हालत में कोई व्यक्ति रोज़ आधा घंटा निकाले, तो छह महीने में साफ़ फ़र्क देख सकता है।"
     en: "For example, a person in a similar situation might keep half an hour a day and see clear progress in six months."
   long_hours:
-    mr: "तुमचे कामाचे तास जास्त आहेत, म्हणून लहान पावले निवडा. "
-    hi: "आपके काम के घंटे लंबे हैं, इसलिए छोटे कदम चुनें। "
-    en: "Your working days are long, so choose small steps. "
+    mr: "कामाचे तास जास्त आहेत, म्हणून लहान पाऊल घ्या: "
+    hi: "काम के घंटे लंबे हैं, इसलिए छोटा कदम लें: "
+    en: "Your working days are long, so take a small step: "
   unknown_time:
     mr: "जन्मवेळ माहीत नसल्याने हे विश्लेषण चंद्रराशीवरून केले आहे."
     hi: "जन्म का समय पता न होने से यह आकलन चंद्र राशि के आधार पर किया गया है।"
     en: "Because the birth time is not known, this analysis is read from the Moon sign."
   unknown_dates:
-    mr: "जन्मवेळ माहीत नसल्याने दशा सांगता येत नाही, कारण दशेसाठी अचूक जन्मवेळ लागते. येथील महिने व वर्षे फक्त चंद्रराशीवरील ग्रह-गोचरावर आधारित आहेत."
-    hi: "जन्म का समय पता न होने से दशा नहीं बताई जा सकती, क्योंकि दशा के लिए सही जन्म-समय चाहिए। यहाँ के महीने और वर्ष केवल चंद्र राशि पर ग्रह-गोचर से लिए गए हैं।"
-    en: "Dasha needs the birth time, which is not known, so no dasha is given. The months and years here come only from transits over the Moon sign."
+    mr: "जन्मवेळ माहीत नसल्याने दशा सांगता येत नाही, म्हणून येथील महिने व वर्षे फक्त चंद्रराशीवरील गोचरावरून घेतली आहेत."
+    hi: "जन्म का समय पता न होने से दशा नहीं बताई जा सकती, इसलिए यहाँ के महीने और वर्ष केवल चंद्र राशि पर गोचर से लिए गए हैं।"
+    en: "Dasha needs the birth time, which is not known, so no dasha is given and the months and years come only from transits over the Moon sign."
   month_transit:
     mr: "{span}: {tone}."
     hi: "{span}: {tone}।"
@@ -252,9 +281,9 @@ text:
     hi: "{start} से {end}: {tone}।"
     en: "{start} to {end}: {tone}."
   near_border:
-    mr: "तुमचे लग्न दोन राशींच्या सीमेजवळ आहे. जन्मवेळेत थोडा फरक लग्न बदलू शकतो, म्हणून वेळ एकदा तपासा."
-    hi: "आपका लग्न दो राशियों की सीमा के पास है। जन्म के समय में थोड़े-से फ़र्क से भी लग्न बदल सकता है, इसलिए समय एक बार जाँच लें।"
-    en: "Your lagna is close to a sign border. A small difference in birth time changes it, so please check the time once."
+    mr: "तुमचे लग्न दोन राशींच्या सीमेजवळ असल्याने जन्मवेळेतील थोडा फरक लग्न बदलू शकतो, म्हणून वेळ एकदा तपासा."
+    hi: "आपका लग्न दो राशियों की सीमा के पास होने से जन्म के समय में थोड़े-से फ़र्क से भी लग्न बदल सकता है, इसलिए समय एक बार जाँच लें।"
+    en: "Your lagna is close to a sign border, where a small difference in birth time changes it, so please check the time once."
   closing:
     mr: "{name}, कुंडली शक्यता दाखवते; त्यांचे फळ तुमच्या कर्मातून मिळते. आज एक छोटे पाऊल उचला आणि सातत्य ठेवा."
     hi: "{name}, कुंडली संभावनाएँ दिखाती है; उनका फल आपके कर्म से मिलता है। आज एक छोटा कदम उठाएँ और निरंतरता रखें।"

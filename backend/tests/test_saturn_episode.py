@@ -44,7 +44,7 @@ def test_the_text_says_it_lies_ahead_and_how_long(rohan, lang):
     sections = RulesNarrator().narrate(chart, report, person, lang).sections
     assert not list(validate(Analysis(sections=sections), lang, chart, transits, report, person))
     health = " ".join(p.text for s in sections if s.id == "health_mind" for p in s.paragraphs)
-    assert phrases()["saturn"]["sade_sati_ahead"][lang].rstrip(".।") in health
+    assert phrases()["saturn"]["sade_sati_ahead"][lang].rstrip(".।").lower() in health.lower()
     year = "2034" if lang == "en" else "२०३४"
     assert year in health
 
