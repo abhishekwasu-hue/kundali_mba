@@ -626,6 +626,12 @@ void main() {
     expect(find.byKey(const ValueKey('tab_report')), findsNothing);
   });
 
+  testWidgets('UI2-3: a consultation with nothing shared says so, with nothing to retry', (tester) async {
+    await start(tester, Fake(), '/vastu/shared/s2');
+    expect(find.text('No property has been shared for this consultation.'), findsOneWidget);
+    expect(find.text('Try again'), findsNothing);
+  });
+
   testWidgets('the expert sees the shared snapshot and adds a note', (tester) async {
     final server = Fake();
     await start(tester, server, '/vastu/shared/s1', size: const Size(390, 2400));

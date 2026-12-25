@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../api.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
 import '../free/entry.dart';
@@ -39,6 +40,15 @@ class _SharedState extends ConsumerState<SharedScreen> with Busy {
     }
   }
 
+  Future<Json> _load(String lang) async {
+    try {
+      return await ref.read(vastuApiProvider).shared(widget.sessionId, lang);
+    } on ApiException catch (e) {
+      if (e.status == 404) return <String, dynamic>{};
+      rethrow;
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     final l = context.l;
@@ -54,8 +64,12 @@ class _SharedState extends ConsumerState<SharedScreen> with Busy {
               children: [
                 Loader<Json>(
                   id: '$lang$_version',
-                  load: () => ref.read(vastuApiProvider).shared(widget.sessionId, lang),
+                  load: () => _load(lang),
                   builder: (context, data) {
+                    if (data.isEmpty) {
+                      // nothing was shared: an answer, not a failure that trying again could mend
+                      return Notice(icon: Icons.home_work_outlined, message: l.vastuNothingShared);
+                    }
                     final property = asJson(data['property']);
                     final rooms = jsonList(asJson(data['plan'])['rooms']);
                     final notes = data['notes'] as List? ?? const [];

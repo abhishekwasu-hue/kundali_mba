@@ -4668,6 +4668,12 @@ abstract class AppLocalizations {
   /// **'Reversed'**
   String get payoutStatus_reversed;
 
+  /// No description provided for @chooseMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a month'**
+  String get chooseMonth;
+
   /// No description provided for @statementMonth.
   ///
   /// In en, this message translates to:
@@ -8513,6 +8519,18 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Shared property'**
   String get vastuSharedTitle;
+
+  /// No description provided for @vastuNothingShared.
+  ///
+  /// In en, this message translates to:
+  /// **'No property has been shared for this consultation.'**
+  String get vastuNothingShared;
+
+  /// No description provided for @vastuChooseSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a consultation'**
+  String get vastuChooseSession;
 
   /// No description provided for @vastuExpertNotes.
   ///

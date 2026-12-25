@@ -77,17 +77,21 @@ ThemeData buildTheme(Brightness brightness, String lang) {
   );
   return base.copyWith(
     scaffoldBackgroundColor: Colors.transparent,
-    textTheme: TextTheme(
-      headlineMedium: style(28, family: heading, weight: FontWeight.w700, color: t.primaryInk),
-      titleLarge: style(22, family: heading, color: t.teal),
-      titleMedium: style(19, weight: FontWeight.w700),
-      titleSmall: style(17, weight: FontWeight.w700),
-      bodyLarge: style(17),
-      bodyMedium: style(17),
-      bodySmall: style(14, color: t.textMuted),
-      labelLarge: style(17, weight: FontWeight.w700),
-      labelMedium: style(14),
-      labelSmall: style(13),
+    // merged, not replaced: a style that is not named here keeps a colour that can be read (dialog titles)
+    textTheme: base.textTheme.merge(
+      TextTheme(
+        headlineMedium: style(28, family: heading, weight: FontWeight.w700, color: t.primaryInk),
+        headlineSmall: style(22, family: heading),
+        titleLarge: style(22, family: heading, color: t.teal),
+        titleMedium: style(19, weight: FontWeight.w700),
+        titleSmall: style(17, weight: FontWeight.w700),
+        bodyLarge: style(17),
+        bodyMedium: style(17),
+        bodySmall: style(14, color: t.textMuted),
+        labelLarge: style(17, weight: FontWeight.w700),
+        labelMedium: style(14),
+        labelSmall: style(13),
+      ),
     ),
     // selected rows and opened tiles write in the primary colour, which in the light theme is too pale for text
     listTileTheme: ListTileThemeData(selectedColor: t.primaryInk),

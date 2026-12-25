@@ -307,14 +307,15 @@ void main() {
     );
     final row = find.widgetWithText(ListTile, 'Asha').last;
     await tester.ensureVisible(row);
-    await tester.tap(find.descendant(of: row, matching: find.byTooltip('Delete person')));
+    // each delete button names its person
+    await tester.tap(find.descendant(of: row, matching: find.byTooltip(RegExp('^Delete person: Asha'))));
     await tester.pumpAndSettle();
     await tester.tap(find.widgetWithText(FilledButton, 'Remove'));
     await tester.pumpAndSettle();
     expect([for (final p in jsonDecode(prefs.getString('people')!) as List) (p as Map)['name']], ['Ravi']);
     expect(prefs.getString('draft'), isNull);
     expect(prefs.getKeys().where((k) => k.startsWith('doc_')), ['doc_other']);
-    expect(find.byTooltip('Delete person'), findsOneWidget);
+    expect(find.byTooltip('Delete person: Ravi'), findsOneWidget);
   });
 
   testWidgets('chart style and festival tradition keep their words at 360 px and 130%', (tester) async {

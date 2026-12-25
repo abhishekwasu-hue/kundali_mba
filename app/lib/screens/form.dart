@@ -191,6 +191,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     String? error,
     TextInputType? keyboard,
     double? width,
+    bool raised = false,
   }) => SizedBox(
     width: width,
     child: TextFormField(
@@ -198,7 +199,13 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       initialValue: '${(target ?? d)[key] ?? ''}',
       maxLength: maxLength,
       keyboardType: keyboard,
-      decoration: InputDecoration(labelText: label, errorText: error, counterText: ''),
+      decoration: InputDecoration(
+        labelText: label,
+        errorText: error,
+        counterText: '',
+        // the small label above the box fits a narrow field; the large one inside it was cut off
+        floatingLabelBehavior: raised ? FloatingLabelBehavior.always : null,
+      ),
       onChanged: (v) =>
           _set(() => (target ?? d)[key] = v, birth: const ['day', 'month', 'year', 'hour', 'minute'].contains(key)),
     ),
@@ -263,9 +270,30 @@ class _FormScreenState extends ConsumerState<FormScreen> {
         runSpacing: 8,
         crossAxisAlignment: WrapCrossAlignment.center,
         children: [
-          _field('day', l.day, width: 80, maxLength: 2, keyboard: TextInputType.number),
-          _field('month', l.month, width: 80, maxLength: 2, keyboard: TextInputType.number),
-          _field('year', l.year, width: 100, maxLength: 4, keyboard: TextInputType.number),
+          _field(
+            'day',
+            l.day,
+            width: MediaQuery.textScalerOf(context).scale(80),
+            maxLength: 2,
+            keyboard: TextInputType.number,
+            raised: true,
+          ),
+          _field(
+            'month',
+            l.month,
+            width: MediaQuery.textScalerOf(context).scale(80),
+            maxLength: 2,
+            keyboard: TextInputType.number,
+            raised: true,
+          ),
+          _field(
+            'year',
+            l.year,
+            width: MediaQuery.textScalerOf(context).scale(100),
+            maxLength: 4,
+            keyboard: TextInputType.number,
+            raised: true,
+          ),
           IconButton(
             tooltip: l.pickDate,
             icon: const Icon(Icons.calendar_month),

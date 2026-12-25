@@ -675,7 +675,10 @@ class _PrivateNotesState extends ConsumerState<PrivateNotes> with Busy, Automati
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          TextField(controller: _text, minLines: 4, maxLines: 12, maxLength: 4000),
+          Semantics(
+            label: l.privateNotes,
+            child: TextField(controller: _text, minLines: 4, maxLines: 12, maxLength: 4000),
+          ),
           FilledButton(
             onPressed: busy
                 ? null

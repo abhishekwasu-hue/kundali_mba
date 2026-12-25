@@ -2378,6 +2378,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get payoutStatus_reversed => 'परत घेतले';
 
   @override
+  String get chooseMonth => 'महिना निवडा';
+
+  @override
   String get statementMonth => 'महिन्याचे विवरण';
 
   @override
@@ -4417,6 +4420,12 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get vastuSharedTitle => 'शेअर केलेली वास्तू';
+
+  @override
+  String get vastuNothingShared => 'या सल्ल्यासाठी कोणतीही वास्तू शेअर केलेली नाही.';
+
+  @override
+  String get vastuChooseSession => 'सल्ला निवडा';
 
   @override
   String get vastuExpertNotes => 'तज्ज्ञांच्या नोंदी';

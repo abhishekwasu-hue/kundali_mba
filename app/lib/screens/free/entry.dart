@@ -17,7 +17,7 @@ const defaultPlace = {'name': 'Pune', 'latitude': 18.5204, 'longitude': 73.8567}
 
 /// The place chosen on the panchang page, shared by panchang, festivals and muhurta.
 Map<String, dynamic> panchangPlace(String? stored) =>
-    stored == null ? defaultPlace : jsonDecode(stored) as Map<String, dynamic>;
+    (stored == null ? null : jsonDecode(stored) as Map<String, dynamic>?) ?? defaultPlace;
 
 Map<String, String> placeQuery(Map<String, dynamic> place) => {
   'lat': '${place['latitude']}',

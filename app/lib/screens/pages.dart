@@ -18,8 +18,6 @@ import 'place_field.dart';
 import 'profiles.dart';
 import 'money/common.dart';
 
-const _defaultPlace = {'name': 'Pune', 'latitude': 18.5204, 'longitude': 73.8567};
-
 /// Loads something once per language, with skeleton, error and retry states.
 class Loader<T> extends StatefulWidget {
   const Loader({super.key, required this.load, required this.builder, required this.id});
@@ -62,13 +60,16 @@ class _LoaderState<T> extends State<Loader<T>> {
 }
 
 class PanchangCard extends ConsumerWidget {
-  const PanchangCard({super.key});
+  const PanchangCard({super.key, this.chosen});
+
+  /// The stored place, passed by a screen that can change it while the card is shown.
+  final String? chosen;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final lang = ref.watch(settingsProvider).lang;
-    final stored = ref.watch(prefsProvider).getString('panchangPlace');
-    final place = stored == null ? _defaultPlace : jsonDecode(stored) as Map<String, dynamic>;
+    final stored = chosen ?? ref.watch(prefsProvider).getString('panchangPlace');
+    final place = panchangPlace(stored);
     final l = context.l;
     return Panel(
       title: l.todayPanchang,
@@ -100,25 +101,33 @@ class PanchangScreen extends ConsumerStatefulWidget {
 
 class _PanchangScreenState extends ConsumerState<PanchangScreen> {
   @override
-  Widget build(BuildContext context) => Shell(
-    tab: 2,
-    title: context.l.panchang,
-    child: PageBody(
-      maxWidth: 700,
-      children: [
-        if (ref.watch(flagProvider('panchang'))) const PanchangDay() else const PanchangCard(),
-        const PanchangLinks(),
-        Panel(
-          title: context.l.panchangPlace,
-          child: PlaceField(
-            label: context.l.placeLabel,
-            onSelected: (place) =>
-                setState(() => ref.read(prefsProvider).setString('panchangPlace', jsonEncode(place))),
+  Widget build(BuildContext context) {
+    // handed down, so that the day or card above the field is built again when the place changes
+    final chosen = ref.watch(prefsProvider).getString('panchangPlace');
+    return Shell(
+      tab: 2,
+      title: context.l.panchang,
+      child: PageBody(
+        maxWidth: 700,
+        children: [
+          if (ref.watch(flagProvider('panchang'))) PanchangDay(chosen: chosen) else PanchangCard(chosen: chosen),
+          const PanchangLinks(),
+          Panel(
+            title: context.l.panchangPlace,
+            child: PlaceField(
+              label: context.l.placeLabel,
+              onSelected: (place) {
+                // typing again withdraws the choice; the last chosen place stays until another is picked
+                if (place == null) return;
+                ref.read(prefsProvider).setString('panchangPlace', jsonEncode(place));
+                setState(() {});
+              },
+            ),
           ),
-        ),
-      ],
-    ),
-  );
+        ],
+      ),
+    );
+  }
 }
 
 class KundlisScreen extends ConsumerWidget {
@@ -229,7 +238,7 @@ class _SavedPeopleState extends ConsumerState<SavedPeople> with Busy {
                       subtitle: Text(l.newForPerson),
                       leading: const Icon(Icons.add),
                       trailing: IconButton(
-                        tooltip: l.deletePerson,
+                        tooltip: '${l.deletePerson}: ${_label(person, people)}',
                         icon: const Icon(Icons.delete_outline),
                         onPressed: busy ? null : () => _delete(person),
                       ),

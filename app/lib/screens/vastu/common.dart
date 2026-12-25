@@ -164,7 +164,17 @@ class Citation extends ConsumerWidget {
 
 /// A labelled drop-down that does not overflow with long labels or large text.
 class Pick<T> extends StatelessWidget {
-  const Pick({super.key, required this.label, required this.options, required this.value, required this.onChanged});
+  const Pick({
+    super.key,
+    required this.label,
+    required this.options,
+    required this.value,
+    required this.onChanged,
+    this.hint,
+  });
+
+  /// Shown while nothing is chosen.
+  final String? hint;
 
   final String label;
   final Map<T, String> options;
@@ -180,6 +190,7 @@ class Pick<T> extends StatelessWidget {
         child: DropdownButton<T>(
           isExpanded: true,
           itemHeight: null,
+          hint: hint == null ? null : Text(hint!),
           value: options.containsKey(value) ? value : null,
           items: [for (final e in options.entries) DropdownMenuItem<T>(value: e.key, child: Text(e.value))],
           onChanged: onChanged,
