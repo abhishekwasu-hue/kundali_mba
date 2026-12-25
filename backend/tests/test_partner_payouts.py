@@ -47,6 +47,8 @@ def taxed(monkeypatch, tmp_path):
     (tmp_path / "consult.yaml").write_text(yaml.safe_dump(data), encoding="utf-8")
     monkeypatch.setenv("CONSULT_FILE", str(tmp_path / "consult.yaml"))
     monkeypatch.setenv("STORE_TAX_RATE_BPS", "1800")
+    # one finance person does everything in these tests; the two-person rule has its own test
+    monkeypatch.setenv("PARTNER_PAYOUT_SINGLE_PERSON", "true")
 
 
 def env(monkeypatch, **values):
@@ -470,3 +472,18 @@ def test_a_puja_done_without_a_partner_can_be_given_one(client, admin, user, mon
     post(client, admin, path, 409, partner_id=pid, **WHY)
     assert earning(order_id).partner_id == pid and count(m.AuditLog, m.AuditLog.action == "puja_assign_done") == 1
     books_agree()
+
+
+def test_whoever_changed_the_bank_details_does_not_mark_the_payout_paid(client, admin, user, monkeypatch):  # MON-14
+    env(monkeypatch, partner_payout_single_person="false", puja_commission_bps=1500)
+    pid = partner(client, admin)
+    performed(client, admin, user, pid)
+    later(monkeypatch)
+    (payout,) = run(client, admin)
+    assert pay(client, admin, payout, "UTR0001", expect=409)["detail"] == "secondPersonNeeded"
+    someone = sign_in(client, monkeypatch, "money@example.com")
+    ident = client.get("/api/v1/me", headers=someone).json()["id"]
+    grant = {"role": "finance", "grant": True, "reason": "payouts"}
+    assert client.put(f"/api/v1/admin/users/{ident}/roles", json=grant, headers=admin).status_code == 200
+    someone = sign_in(client, monkeypatch, "money@example.com")  # a new role ends the old session
+    pay(client, someone, payout, "UTR0001")

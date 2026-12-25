@@ -780,7 +780,8 @@ def test_preview_consent_is_exported_and_deleted(pair):
         exported = json.loads(archive.read("data.json"))["session_preview_consents"]
         assert exported[0]["version"] == "2" and exported[0]["given_at"]
         privacy.delete_account(s, s.get(db.User, row.user_id))
-        assert s.scalar(select(c.SessionPreviewConsent.session_id)) is None
+        kept = s.scalars(select(c.SessionPreviewConsent)).one()  # the proof stays for the retention period
+        assert kept.profile_id is None and kept.withdrawn_at is not None
 
 
 def test_reviews_once_after_a_paid_session_moderated_one_reply(pair):

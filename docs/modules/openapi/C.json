@@ -410,7 +410,8 @@
        "gateway",
        "play",
        "storekit",
-       "blocked"
+       "blocked",
+       "default"
       ],
       "title": "Path",
       "type": "string"

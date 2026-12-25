@@ -1,6 +1,7 @@
 """FastAPI application."""
 
 import asyncio
+import json
 import re
 import threading
 from contextlib import asynccontextmanager
@@ -33,6 +34,7 @@ from backend.app.staff import support as staff_support
 from backend.app.store import partners as store_partners
 from backend.app.store import routes as store_routes
 from backend.app.store import shipping as store_shipping
+from backend.app.vastu import orders as vastu_orders
 from backend.app.vastu import report as vastu_report
 from backend.app.vastu import routes as vastu_routes
 from backend.app.vastu import shares as vastu_shares
@@ -55,6 +57,28 @@ async def _read_body(request: Request, limit: int) -> bytes | None:
         chunks.append(chunk)
     request._body = b"".join(chunks)  # what `request.body()` would have cached
     return request._body
+
+
+def _holds_nul(value) -> bool:
+    if isinstance(value, str):
+        return "\x00" in value
+    if isinstance(value, dict):
+        return any(_holds_nul(k) or _holds_nul(v) for k, v in value.items())
+    return isinstance(value, list) and any(_holds_nul(v) for v in value)
+
+
+def _has_nul(request: Request, body: bytes) -> bool:
+    """A NUL character in the address or in a JSON text. PostgreSQL stores none, so it is refused here rather than
+    failing at the first write. Webhooks and uploads are files or signed bytes, not text of ours."""
+    path = request.scope["path"]
+    if "\x00" in path or any("\x00" in k or "\x00" in v for k, v in request.query_params.multi_items()):
+        return True
+    if b"\\u0000" not in body or path.startswith("/api/v1/webhooks/") or UPLOAD_PATH.fullmatch(path):
+        return False
+    try:
+        return _holds_nul(json.loads(body))
+    except (ValueError, RecursionError):  # not JSON: the route refuses it
+        return False
 
 
 REFUSALS = {401: "linkExpired", 429: "rateLimited", 503: "busy"}
@@ -147,6 +171,8 @@ def create_app() -> FastAPI:
             return JSONResponse({"detail": "request timeout"}, 408)
         if body is None:
             return JSONResponse({"detail": "request too large"}, 413)
+        if _has_nul(request, body):
+            return JSONResponse({"detail": "badContent"}, 422)
         with monitoring.timed(request) as seen:
             if path == "/api/health":  # no database: never queued
                 response = await call_next(request)
@@ -158,6 +184,9 @@ def create_app() -> FastAPI:
             "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "no-referrer",
             "Cache-Control": "no-store", "Permissions-Policy": "geolocation=(), camera=(), microphone=()",
         })  # fmt: skip
+        if response.headers.get("content-type", "").startswith("application/json"):
+            # the pages that run anything (admin, public site, API docs) are HTML and set their own policy
+            response.headers.setdefault("Content-Security-Policy", "default-src 'none'; frame-ancestors 'none'")
         return response
 
     origins = [o.strip() for o in settings.cors_origins.split(",") if o.strip()]
@@ -178,7 +207,7 @@ def create_app() -> FastAPI:
     app.include_router(store_routes.router)
     app.include_router(store_partners.router)
     app.include_router(cms.router)
-    for module in (vastu_routes, vastu_shares, vastu_report):
+    for module in (vastu_routes, vastu_shares, vastu_report, vastu_orders):
         app.include_router(module.router)
     app.include_router(staff_promo.router)
     for module in (consult_onboarding, consult_directory, consult_routes, consult_admin, consult_appointments,

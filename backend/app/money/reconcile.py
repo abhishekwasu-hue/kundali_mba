@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 from backend.app.consult import earnings, retention
 from backend.app.db import now
 from backend.app.money import events, ledger
-from backend.app.money.core import PAID, Retry, alert, capture, poll_refund, settle
+from backend.app.money.core import PAID, Retry, alert, by_transaction, capture, poll_refund, settle
 from backend.app.money.gateway import NotConfigured, get_gateway, get_store
 from backend.app.money.models import (
     CreditLot,
@@ -87,7 +87,7 @@ def _problems(db: Session, current: datetime):
         return
     for payment in waiting:
         try:
-            if gateway.order_status(payment.provider_ref) == "paid":
+            if gateway.order_status(payment.provider_ref) == "paid" and _unbooked(db, gateway, payment):
                 yield "missedCapture", payment.id
         except Exception:
             yield "gatewayUnreachable", payment.id
@@ -102,6 +102,13 @@ def _uncaptured(db: Session, current: datetime) -> list[Payment]:
         Payment.created_at.between(current - timedelta(days=7), current - timedelta(hours=1)))).all()  # fmt: skip
 
 
+def _unbooked(db: Session, gateway, payment: Payment) -> bool:
+    """Whether the gateway's "paid" order holds money that has no row here. Money booked aside (a wrong amount,
+    held for refund) leaves its order's own payment waiting for good: that is not a missed capture."""
+    found = gateway.captured_payments(payment.provider_ref)
+    return not found or any(by_transaction(db, "razorpay", ref) is None for ref, _, _ in found)
+
+
 def recover(db: Session, payment_id: str) -> bool:
     """Ask the gateway (our own authenticated call) what was captured for a payment's order, and apply it as the
     webhook would have. True when something was captured. Commits."""
@@ -110,6 +117,8 @@ def recover(db: Session, payment_id: str) -> bool:
     if gateway.order_status(payment.provider_ref) != "paid":
         return False
     found = gateway.captured_payments(payment.provider_ref)
+    if found and all(by_transaction(db, "razorpay", ref) for ref, _, _ in found) and before not in PAID:
+        return False  # all of it is already booked, aside from this payment
     for payment_ref, amount, currency in found:
         capture(db, "razorpay", payment.provider_ref, payment_ref, amount, currency)
     if found and before not in PAID:
@@ -163,6 +172,17 @@ def store_refunds(db: Session) -> None:
             db.commit()
 
 
+def _look(db: Session, current: datetime) -> list[tuple[str, str]]:
+    """The checks read balances and the rows behind them one after the other. On PostgreSQL they read one snapshot,
+    so that money moving meanwhile is not reported as a difference."""
+    db.commit()
+    bind = db.get_bind()
+    if bind.dialect.name != "postgresql":
+        return list(_problems(db, current))
+    with Session(bind.execution_options(isolation_level="REPEATABLE READ")) as snapshot:
+        return list(_problems(snapshot, current))
+
+
 def run(db: Session, at: datetime | None = None) -> ReconciliationRun:
     """One reconciliation, committed. Pending refunds are looked up and owed cancellations tried first."""
     current = at or now()
@@ -173,7 +193,7 @@ def run(db: Session, at: datetime | None = None) -> ReconciliationRun:
     voided_purchases(db, current)
     store_refunds(db)
     settle(db)
-    found = list(_problems(db, current))
+    found = _look(db, current)
     record = ReconciliationRun(id=new_id(), at=current, alerts=len(found),
                                checked=db.scalar(select(func.count()).select_from(Payment)))  # fmt: skip
     db.add(record)

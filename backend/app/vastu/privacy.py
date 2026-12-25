@@ -11,6 +11,7 @@ from backend.app.config import get_settings
 from backend.app.consult.config import consult
 from backend.app.consult.models import OPEN_STATES, ConsultSession
 from backend.app.db import now
+from backend.app.money.models import ReportOrder
 from backend.app.security import decrypt_bytes
 from backend.app.vastu.models import VastuPlan, VastuProperty, VastuPropertyChange, VastuReading, VastuShare
 
@@ -19,7 +20,11 @@ EXTENSIONS = {"image/png": "png", "image/jpeg": "jpg", "application/pdf": "pdf"}
 
 
 def delete_properties(db: Session, ids: list[str]) -> None:
-    """Properties with everything under them. The caller commits."""
+    """Properties with everything under them, and the reports bought for them: an unwritten paid one is refunded.
+    The caller commits."""
+    from backend.app.money.core import drop_report_orders  # the money core imports the privacy module, and it this one
+
+    drop_report_orders(db, ReportOrder.property_id.in_(ids))
     for model in CHILDREN:
         db.execute(delete(model).where(model.property_id.in_(ids)))
     db.execute(delete(VastuProperty).where(VastuProperty.id.in_(ids)))

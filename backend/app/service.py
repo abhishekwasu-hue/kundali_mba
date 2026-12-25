@@ -3,13 +3,14 @@
 import logging
 from datetime import date, datetime, timedelta
 
+from fastapi import HTTPException
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
 from backend.app.db import Job, Kundli, ReportCost, User, now
 from backend.app.part1 import build_part1
-from backend.app.schemas import BirthData, KundliRequest
+from backend.app.schemas import BirthData, KundliRequest, ProfileData
 from backend.app.security import decrypt, encrypt, new_id
 from backend.findings import build
 from backend.narrator.composer import RulesNarrator
@@ -33,9 +34,20 @@ def compute(birth: BirthData, as_of: date | None = None):
     return chart, transits, build(chart, transits)
 
 
+def check_person(data: ProfileData) -> None:
+    """What every place that stores a person's details asks of them. The texts are stripped in place."""
+    data.name, data.birth.place_name = data.name.strip(), data.birth.place_name.strip()
+    if not data.name:
+        raise HTTPException(422, "badContent")
+    if not data.birth.place_name:
+        raise HTTPException(422, "placeNeeded")
+    if len(data.questions) > get_settings().max_questions:
+        raise HTTPException(422, "tooManyQuestions")
+
+
 def person_of(data: KundliRequest) -> Person:
     return Person(
-        first_name=data.name.split()[0],
+        first_name=(data.name.split() or [""])[0],  # older rows may hold a blank name
         gender=data.gender,
         questions=[q.model_dump() for q in data.questions],
         **data.karma.model_dump(),

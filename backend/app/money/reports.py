@@ -15,6 +15,7 @@ from backend.app.notify import notify
 from backend.app.part1 import build_part1
 from backend.app.schemas import ProfileData
 from backend.app.security import decrypt, encrypt
+from backend.app.vastu import report as vastu_report
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.schema import section_ids
 
@@ -59,7 +60,10 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
     order_id = order.id
     try:
         item = billing.catalogue(db)[order.report_id]
-        document = compose(decrypt(order.data_enc), order.lang, item["sections"])
+        if item.get("kind") == "vastu":
+            document = vastu_report.compose(db, order)
+        else:
+            document = compose(decrypt(order.data_enc), order.lang, item["sections"])
         order = db.get(ReportOrder, order_id, with_for_update=True, populate_existing=True)
         if order.status == "queued":  # a refund may have arrived meanwhile
             order.document_enc, order.status = encrypt(document), "ready"

@@ -503,7 +503,7 @@ def drop_report_orders(db: Session, *where) -> None:
             paid = locked_payment(db, Payment.target_id == order.id, Payment.status.in_(PAID))
             if paid:
                 auto_refund(db, paid, "cancelledOrder")
-        order.data_enc = order.document_enc = order.profile_id = None
+        order.data_enc = order.document_enc = order.profile_id = order.property_id = None
     db.flush()
 
 
