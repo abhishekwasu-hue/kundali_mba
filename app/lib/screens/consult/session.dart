@@ -617,12 +617,31 @@ class _WorkspaceState extends ConsumerState<Workspace> with AutomaticKeepAliveCl
                 ],
               ),
             ),
+            // the points behind the choice of planets: for the astrologer only, never in the customer's report
+            if ((w['focus_scores'] as List? ?? const []).isNotEmpty)
+              Panel(
+                title: l.focusScoresAstrologer,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final f in (w['focus_scores'] as List).cast<Map<String, dynamic>>())
+                      Text(
+                        '${planetName(f['id'] as String, lang)} · ${l.score}: ${digits((f['score'] as num).round(), lang)}\n'
+                        '${l.scoreFrom}: ${(f['reasons'] as List).cast<Map<String, dynamic>>().map((r) => '${r['label']} ${digits((r['points'] as num).round(), lang)}').join(', ')}',
+                      ),
+                  ],
+                ),
+              ),
             Panel(
               title: l.findings,
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   for (final y in (chart['yogas'] as List).cast<Map<String, dynamic>>()) Text('• ${y['line']}'),
+                  Text(
+                    h['time_unknown'] == true ? l.houseScoreKeyNoTime : l.houseScoreKey,
+                    style: context.text.bodySmall,
+                  ),
                   for (final x in (chart['house_scores'] as List).cast<Map<String, dynamic>>())
                     Text('${digits(x['house'] as int, lang)}. ${x['line']} (${digits(x['score'] as num, lang)})'),
                 ],

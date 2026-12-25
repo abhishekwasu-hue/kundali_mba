@@ -579,22 +579,31 @@ class AppLocalizationsHi extends AppLocalizations {
   String get colHits => 'जन्मकुंडली से संबंध';
 
   @override
-  String get focusScores => 'महत्त्वपूर्ण ग्रहों के अंक';
+  String get focusScores => 'महत्त्वपूर्ण ग्रह क्यों महत्त्वपूर्ण';
 
   @override
   String get score => 'कुल अंक';
 
   @override
+  String get focusScoresAstrologer => 'ग्रह चयन के अंक (केवल ज्योतिषी के लिए)';
+
+  @override
   String get scoreFrom => 'अंक किस कारण';
 
   @override
-  String get score_dasha => 'दशा स्वामी';
+  String get score_dasha_mahadasha => 'महादशा स्वामी';
+
+  @override
+  String get score_dasha_antardasha => 'अंतर्दशा स्वामी';
+
+  @override
+  String get score_dasha_pratyantar => 'प्रत्यंतर दशा स्वामी';
+
+  @override
+  String get score_dasha_antardasha_coming => 'आने वाली अंतर्दशा का स्वामी';
 
   @override
   String get score_natal_hit => 'मूल बिंदुओं से संबंध';
-
-  @override
-  String get score_own_or_exalted => 'स्वराशि / उच्च राशि';
 
   @override
   String get score_double_transit => 'गुरु-शनि दोहरा गोचर';
@@ -619,6 +628,17 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get hitAspect => 'दृष्टि';
+
+  @override
+  String get periodContinues => 'आगे भी जारी';
+
+  @override
+  String get houseScoreKey =>
+      'ये /१० अंक केवल अष्टकवर्ग बिंदुओं पर आधारित नहीं हैं: भावेश की राशि-स्थिति, उसका स्थान, षड्बल, नवांश और भाव पर ग्रहों की दृष्टि-युति भी गिनी जाती है।';
+
+  @override
+  String get houseScoreKeyNoTime =>
+      'ये /१० अंक केवल अष्टकवर्ग बिंदुओं पर आधारित नहीं हैं: भावेश की राशि-स्थिति, उसका स्थान और भाव पर ग्रहों की दृष्टि-युति भी गिनी जाती है।';
 
   @override
   String get saturnNote_sade_sati => 'साढ़ेसाती का चरण: धैर्य और योजना का समय।';

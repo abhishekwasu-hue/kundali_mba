@@ -579,22 +579,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get colHits => 'Natal points touched';
 
   @override
-  String get focusScores => 'Scores of the focus planets';
+  String get focusScores => 'Why these planets matter now';
 
   @override
   String get score => 'Score';
 
   @override
+  String get focusScoresAstrologer => 'Focus-planet scores (astrologer only)';
+
+  @override
   String get scoreFrom => 'Made up of';
 
   @override
-  String get score_dasha => 'dasha lord';
+  String get score_dasha_mahadasha => 'Mahadasha lord';
+
+  @override
+  String get score_dasha_antardasha => 'Antardasha lord';
+
+  @override
+  String get score_dasha_pratyantar => 'Pratyantar dasha lord';
+
+  @override
+  String get score_dasha_antardasha_coming => 'lord of a coming Antardasha';
 
   @override
   String get score_natal_hit => 'natal points touched';
-
-  @override
-  String get score_own_or_exalted => 'own or exalted sign';
 
   @override
   String get score_double_transit => 'double transit';
@@ -619,6 +628,17 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get hitAspect => 'aspect';
+
+  @override
+  String get periodContinues => 'continues';
+
+  @override
+  String get houseScoreKey =>
+      'The /10 is not the bindus alone: it also weighs the house lord\'s dignity, placement, strength and Navamsha, and the planets in or aspecting the house.';
+
+  @override
+  String get houseScoreKeyNoTime =>
+      'The /10 is not the bindus alone: it also weighs the house lord\'s dignity and placement, and the planets in or aspecting the house.';
 
   @override
   String get saturnNote_sade_sati =>

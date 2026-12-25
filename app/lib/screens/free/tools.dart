@@ -157,20 +157,26 @@ class _DashaState extends ConsumerState<DashaScreen> {
               children: [
                 if (reply['time_unknown'] == true) Text(l.accUnknown),
                 if (running.isNotEmpty)
-                  Panel(title: l.runningNow, child: Text(running.map((p) => _lord('${p['lord']}', lang)).join(' – '))),
+                  Panel(
+                    title: l.runningNow,
+                    child: Text(
+                      [for (final (i, p) in running.take(3).indexed) periodName(_lord('${p['lord']}', lang), i, lang)]
+                          .join(' – '),
+                    ),
+                  ),
                 for (final p in (reply['periods'] as List).cast<Map>())
                   Card(
                     child: ExpansionTile(
                       shape: const Border(),
                       initiallyExpanded: current(p, 0),
-                      title: Text(_lord('${p['lord']}', lang), style: context.text.titleSmall),
+                      title: Text(periodName(_lord('${p['lord']}', lang), 0, lang), style: context.text.titleSmall),
                       subtitle: Text('${span(p)}${current(p, 0) ? ' · ${l.runningNow}' : ''}'),
                       children: [
                         for (final c in ((p['children'] as List?) ?? const []).cast<Map>())
                           ListTile(
                             dense: true,
                             selected: current(p, 0) && current(c, 1),
-                            title: Text(_lord('${c['lord']}', lang)),
+                            title: Text(periodName(_lord('${c['lord']}', lang), 1, lang)),
                             subtitle: Text('${span(c)}${current(p, 0) && current(c, 1) ? ' · ${l.runningNow}' : ''}'),
                           ),
                       ],

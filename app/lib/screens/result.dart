@@ -419,6 +419,13 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              Padding(
+                padding: const EdgeInsets.only(bottom: 10),
+                child: Text(
+                  (part1['header'] as Map)['time_unknown'] == true ? l.houseScoreKeyNoTime : l.houseScoreKey,
+                  style: context.text.bodySmall,
+                ),
+              ),
               for (final h in (part1['house_scores'] as List).cast<Map<String, dynamic>>())
                 Padding(
                   padding: const EdgeInsets.only(bottom: 10),
@@ -487,7 +494,10 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                   '${dashaLabel(r['lords'] as List, lang)}${r['current'] == true ? ' (${l.currentPeriod})' : ''}',
                   style: context.text.titleSmall,
                 ),
-                Text('${formatDate(r['start'] as String, lang)} - ${formatDate(r['end'] as String, lang)}'),
+                Text(
+                  '${formatDate(r['start'] as String, lang)} - ${formatDate(r['end'] as String, lang)}'
+                  '${r['continues'] == true ? ' (${l.periodContinues})' : ''}',
+                ),
               ],
             ),
           ),
@@ -518,24 +528,6 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     String hit(Map<String, dynamic> h) =>
         '${h['point'] == 'lagna' ? l.lagnaPoint : planetName(h['point'] as String, lang)} '
         '(${h['kind'] == 'conjunct' ? l.hitConjunct : l.hitAspect})';
-    String targets(Map<String, dynamic> r) {
-      final names = ((r['targets'] as List?) ?? const []).map(
-        (x) => x == 'lagna' ? term('terms', 'lagna', lang) : planetName(x as String, lang),
-      );
-      return names.isEmpty ? '' : ' (${names.join(', ')})';
-    }
-
-    String reason(String code) => switch (code) {
-      'dasha' => l.score_dasha,
-      'natal_hit' => l.score_natal_hit,
-      'own_or_exalted' => l.score_own_or_exalted,
-      'double_transit' => l.score_double_transit,
-      'bindus_high' => l.score_bindus_high,
-      'bindus_low' => l.score_bindus_low,
-      'natal_yoga' => l.score_natal_yoga,
-      'lagna_lord' => l.score_lagna_lord,
-      _ => l.score_slow_planet,
-    };
     return Panel(
       title: l.transitsTitle,
       child: Column(
@@ -579,10 +571,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             for (final f in (part1['focus'] as List).cast<Map<String, dynamic>>())
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(
-                  '${planetName(f['id'] as String, lang)} · ${l.score}: ${digits((f['score'] as num).round(), lang)}\n'
-                  '${l.scoreFrom}: ${(f['reasons'] as List).cast<Map<String, dynamic>>().map((r) => '${reason(r['code'] as String)}${targets(r)} ${digits((r['points'] as num).round(), lang)}').join(', ')}',
-                ),
+                child: Text('${planetName(f['id'] as String, lang)}: ${f['why']}'),
               ),
           ],
           if (status != null)

@@ -579,22 +579,31 @@ class AppLocalizationsMr extends AppLocalizations {
   String get colHits => 'मूळ कुंडलीतील संबंध';
 
   @override
-  String get focusScores => 'महत्त्वाच्या ग्रहांचे गुण';
+  String get focusScores => 'महत्त्वाचे ग्रह का महत्त्वाचे';
 
   @override
   String get score => 'एकूण गुण';
 
   @override
+  String get focusScoresAstrologer => 'ग्रह निवडीचे गुण (फक्त ज्योतिषांसाठी)';
+
+  @override
   String get scoreFrom => 'गुण कशामुळे';
 
   @override
-  String get score_dasha => 'दशा स्वामी';
+  String get score_dasha_mahadasha => 'महादशा स्वामी';
+
+  @override
+  String get score_dasha_antardasha => 'अंतर्दशा स्वामी';
+
+  @override
+  String get score_dasha_pratyantar => 'प्रत्यंतर दशा स्वामी';
+
+  @override
+  String get score_dasha_antardasha_coming => 'येणाऱ्या अंतर्दशेचा स्वामी';
 
   @override
   String get score_natal_hit => 'मूळ बिंदूंशी संबंध';
-
-  @override
-  String get score_own_or_exalted => 'स्वराशी / उच्च राशी';
 
   @override
   String get score_double_transit => 'गुरू-शनी दुहेरी गोचर';
@@ -619,6 +628,17 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get hitAspect => 'दृष्टी';
+
+  @override
+  String get periodContinues => 'पुढेही सुरू';
+
+  @override
+  String get houseScoreKey =>
+      'हे /१० गुण केवळ अष्टकवर्ग बिंदूंवर नाहीत: भावेशाची राशीतील स्थिती, त्याचे स्थान, षड्बल, नवांश आणि भावावरील ग्रहांची दृष्टी-युतीही मोजली जाते.';
+
+  @override
+  String get houseScoreKeyNoTime =>
+      'हे /१० गुण केवळ अष्टकवर्ग बिंदूंवर नाहीत: भावेशाची राशीतील स्थिती, त्याचे स्थान आणि भावावरील ग्रहांची दृष्टी-युतीही मोजली जाते.';
 
   @override
   String get saturnNote_sade_sati =>

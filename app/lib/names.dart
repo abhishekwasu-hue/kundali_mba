@@ -36,4 +36,15 @@ String formatDate(String iso, String lang) {
   return '${digits(d.day, lang)} ${term('months', d.month, lang)} ${digits(d.year, lang)}';
 }
 
-String dashaLabel(List<dynamic> lords, String lang) => lords.map((l) => planetName(l as String, lang)).join('-');
+const _dashaLevels = [
+  {'mr': 'महादशा', 'hi': 'महादशा', 'en': 'Mahadasha'},
+  {'mr': 'अंतर्दशा', 'hi': 'अंतर्दशा', 'en': 'Antardasha'},
+  {'mr': 'प्रत्यंतर दशा', 'hi': 'प्रत्यंतर दशा', 'en': 'Pratyantar dasha'},
+];
+
+/// One period with its level: 0 Mahadasha, 1 Antardasha, 2 Pratyantar. The same words as the reports use.
+String periodName(String lord, int level, String lang) => '$lord ${_dashaLevels[level][lang]}';
+
+/// A period by its full chain, starting at the Mahadasha: "Saturn Mahadasha – Mercury Antardasha".
+String dashaLabel(List<dynamic> lords, String lang) =>
+    [for (final (i, l) in lords.indexed) periodName(planetName(l as String, lang), i, lang)].join(' – ');
