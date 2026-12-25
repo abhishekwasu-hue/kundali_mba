@@ -113,7 +113,7 @@ muhurta:
     chandra_bala: "good Chandra bala"
     chandra_ashtama: "Moon in the eighth from birth sign"
   rejected:
-    month: "Month not suited for building"
+    month: "Lunar month not suited for this work"
     sun_sign: "Sun's sign not suited for building"
     weekday: "Weekday not suited"
     guru_shukra_asta: "Jupiter or Venus too close to the Sun"

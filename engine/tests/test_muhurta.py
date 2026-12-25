@@ -5,7 +5,7 @@ import pytest
 from engine.constants import NAKSHATRAS
 from engine.daily import DayPanchang, Limb, day_divisions
 from engine.matching import MoonPosition
-from engine.muhurta import RULES, day_windows, find_muhurta
+from engine.muhurta import RULES, day_windows, find_muhurta, kind_rule
 
 PUNE = (18.5204, 73.8567)
 
@@ -75,3 +75,18 @@ def test_no_marriage_in_chaturmas():
 def test_bad_arguments():
     with pytest.raises(ValueError):
         find_muhurta("vehicle", date(2026, 2, 1), date(2026, 1, 1), *PUNE)
+
+
+@pytest.mark.parametrize("kind", ["marriage", "griha_pravesh"])
+def test_ast2_1_no_marriage_or_house_entry_in_pausha_or_chaitra(kind):
+    for start, end in ((date(2027, 1, 8), date(2027, 2, 5)), (date(2027, 4, 8), date(2027, 5, 5))):
+        result = find_muhurta(kind, start, end, *PUNE, utc_offset_minutes=330, limit=400)
+        assert result.windows == [] and result.rejected_days["month"] >= 20
+    # an allowed month (Vaishakha 2027) still gives windows
+    assert find_muhurta(kind, date(2027, 5, 7), date(2027, 6, 4), *PUNE, utc_offset_minutes=330).windows
+
+
+def test_ast2_1_month_lists_are_per_kind():
+    assert "ashadha" in kind_rule("marriage").months and "ashadha" not in kind_rule("griha_pravesh").months
+    assert {"shravana", "kartika"} <= kind_rule("griha_pravesh_renovation").months
+    assert kind_rule("vehicle").months is None

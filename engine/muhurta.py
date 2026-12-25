@@ -3,6 +3,8 @@
 A window passes every hard rule of its kind; the score then adds up the favouring and disfavouring reasons. Only reason
 ids leave this module. `basis` strings name the source only; they are not for user-facing reports.
 
+The lunar months of marriage and house entry come from config/muhurta.yaml.
+
 The building kinds (BUILDING_KINDS) take their stars, months, tithis and weekdays from content/vastu/muhurta.yaml.
 """
 
@@ -27,6 +29,7 @@ Kind = Literal["marriage", "griha_pravesh", "vehicle", "business_start", "naming
 BuildingKind = Literal["bhoomi_puja", "door_fixing", "griha_pravesh_renovation"]
 BUILDING_KINDS: tuple[str, ...] = get_args(BuildingKind)
 BUILDING_DATA = Path(__file__).resolve().parents[1] / "content/vastu/muhurta.yaml"
+MONTHS_DATA = Path(__file__).resolve().parents[1] / "config/muhurta.yaml"
 
 CHINTAMANI = "Muhurta Chintamani tradition, widely published list"
 STANDARD = "Widely published standard method"
@@ -106,6 +109,19 @@ SIGNS = (
 
 
 @lru_cache
+def _season_months() -> dict[str, frozenset[str]]:
+    data = yaml.safe_load(MONTHS_DATA.read_text(encoding="utf-8"))["months"]
+    if unknown := {m for names in data.values() for m in names} - set(MONTHS):
+        raise ValueError(f"{MONTHS_DATA}: unknown months {sorted(unknown)}")
+    return {kind: frozenset(names) for kind, names in data.items()}
+
+
+def _with_months(kind: str) -> KindRule:
+    months = _season_months().get(kind)
+    return RULES[kind]._replace(months=months) if months else RULES[kind]
+
+
+@lru_cache
 def _building() -> dict[str, KindRule]:
     kinds = yaml.safe_load(BUILDING_DATA.read_text(encoding="utf-8"))["kinds"]
     start = kinds["bhoomi_puja"]
@@ -122,15 +138,15 @@ def _building() -> dict[str, KindRule]:
         "griha_pravesh"
     ):
         raise ValueError(f"{BUILDING_DATA}: unexpected same_as")
-    renovation = RULES["griha_pravesh"]._replace(
-        open_months=frozenset(kinds["griha_pravesh_renovation"]["extra_months"])
-    )
+    entry = _with_months("griha_pravesh")
+    extra = frozenset(kinds["griha_pravesh_renovation"]["extra_months"])
+    renovation = entry._replace(open_months=extra, months=entry.months | extra if entry.months else None)
     return {"bhoomi_puja": first, "door_fixing": first, "griha_pravesh_renovation": renovation}
 
 
 def kind_rule(kind: str) -> KindRule:
     if kind in RULES:
-        return RULES[kind]
+        return _with_months(kind)
     if kind in BUILDING_KINDS:
         return _building()[kind]
     raise ValueError(f"unknown muhurta kind {kind!r}")
@@ -215,7 +231,9 @@ def day_blocks(kind: Kind | BuildingKind, p: DayPanchang, settings: EngineSettin
             out.append("kharmas")
     if int(sun // 30) in rule.avoid_sun_signs:
         out.append("sun_sign")
-    if rule.months and month not in rule.months:
+    # a kshaya month carries two names: either will do
+    names = {month} if tithi.also is None else {month, MONTHS[tithi.also]}
+    if rule.months and not names & rule.months:
         out.append("month")
     if tithi.adhik:
         out.append("adhik_maas")
