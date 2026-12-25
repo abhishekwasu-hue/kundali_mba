@@ -229,9 +229,10 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | # | Question | Default applied | Why |
 |---|---|---|---|
 | U1 | Read photos (and scanned PDFs) automatically with an AI model later? | No. The person types the details. | It would send the picture, with name and birth details, to an outside service: it needs a separate consent, a privacy notice change, an API key and a budget. Owner to decide. |
-| U2 | Should the privacy notice name uploaded files? | The upload screen says what is kept; `docs/PRIVACY.md` updated; the published notice text is unchanged. | A new notice text needs a new consent version. Lawyer. |
+| U2 | Should the privacy notice name uploaded files? | Yes: the in-app notice and the public privacy page say so (to be reviewed by a lawyer); the consent version is still 1, as nothing is launched. | Lawyer: whether a new consent version is needed. |
 | U3 | May guests upload? | Yes, like making a kundli; their files expire after the guest retention days. | Sign-in is not needed for any free kundli. |
 | U4 | How long are uploaded files kept for accounts? | Until the person deletes them or the account. | No period was given. |
 | U5 | Which karma details does a kundli made from an upload use? | Activity "other", default hours, no questions. | The upload flow asks only for birth details; the ordinary form remains for a fuller report. |
 | U6 | Signs-only reading: aspects, strength of houses (Sarvashtakavarga)? | Left out, although both need only signs. | The request lists lagna, houses, dignity, lords and sign-only yogas. |
+| U8 | Run the file reader under its own system user or a system-call filter? | No: a separate process with no environment and CPU, memory and time limits, under the same user as the API. | A flaw in the PDF or image library would otherwise reach what the API can reach. Owner, at deployment. |
 | U7 | Combustion needs degrees | Not considered in a signs-only reading, so a yoga that combustion would cancel is reported. | It cannot be known from signs. |

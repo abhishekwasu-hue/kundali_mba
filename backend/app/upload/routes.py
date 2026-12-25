@@ -22,6 +22,7 @@ from backend.app.security import (
     decrypt_bytes,
     encrypt,
     encrypt_bytes,
+    limiter,
     make_download_key,
     new_id,
 )
@@ -38,6 +39,8 @@ log = logging.getLogger(__name__)
 router = APIRouter(prefix="/api/v1/uploads", tags=["upload"], dependencies=[feature("kundli_upload")])
 MAX_UPLOADS = 10  # rows per account: files and typed-in readings together
 MAX_STORED = 30 * 1024 * 1024  # per account, as stored (encryption adds a third)
+# guests are free to make, so what they may store from one network address in a day is limited too
+GUEST_MB_A_DAY = 150
 
 
 def _own(db, me: User, upload_id: str, lock: bool = False) -> KundliUpload:
@@ -95,12 +98,21 @@ async def upload(request: Request, db: DB, me: Me):
         raise HTTPException(413, "uploadBadFile")
     if kind not in files.EXTENSIONS or not files.looks_like(body, kind):
         raise HTTPException(415, "uploadBadFile")
-    _need_consents(db, me)
+    # off the event loop: the database may make us wait, and reading the text layer takes time
+    return await run_in_threadpool(_take, request, db, me, body, kind)
+
+
+def _take(request: Request, db, me: User, body: bytes, kind: str) -> dict:
+    """Read the file in its own process and keep it, encrypted."""
     throttle(request, "upload", 30)
+    _need_consents(db, me)
+    megabytes = len(body) // (1024 * 1024) + 1
+    if me.is_guest and not limiter.allow(f"upload-mb:{client_of(request)}", GUEST_MB_A_DAY, 86400, megabytes):
+        raise HTTPException(429, "rateLimited")
     db.commit()  # the file is read in another process: no locks are held meanwhile
     try:
-        with load.slot():
-            found = await run_in_threadpool(files.inspect, body, kind)
+        with load.file_slot():
+            found = files.inspect(body, kind)
     except files.BadFile as error:
         raise HTTPException(415, "uploadBadFile") from error
     _need_consents(db, me)  # it may have been withdrawn while the file was read
@@ -136,7 +148,7 @@ def get_page(request: Request, upload_id: str, number: int, db: DB, me: Me):
         throttle(request, "upload-page", 120)
         db.commit()
         try:
-            with load.slot():
+            with load.file_slot():
                 data, kind = files.page_png(data, number), "image/png"
         except files.BadFile as error:
             raise HTTPException(415, "uploadBadFile") from error
@@ -184,10 +196,12 @@ def reading(request: Request, db: DB, me: Me, body: ReadingIn):
         _room(db, me, 0)
         row = _new_row(me)
         db.add(row)
-    analysis = signs.reading(lagna, planets, name, body.lang)
-    if problems := validate_signs(analysis, body.lang, {lagna, *planets.values()}, name.split()[0]):
+    # checked before the name is put in: a name that is also a word of the text must not change what is checked
+    analysis = signs.reading(lagna, planets, signs.NAME_SLOT, body.lang)
+    if problems := validate_signs(analysis, body.lang, {lagna, *planets.values()}, signs.NAME_SLOT):
         log.error("a reading from signs failed validation: %s", list(problems))
         raise HTTPException(500, "somethingWrong")
+    analysis = signs.named(analysis, name.split()[0])
     row.data_enc = encrypt({
         "name": name, "lang": body.lang, "positions": {"lagna": lagna, "planets": planets},
         "chart": _chart_of(lagna, planets), "sections": [s.model_dump() for s in analysis.sections],
@@ -223,7 +237,7 @@ def get_pdf(
         if not check_download_key(key, upload_id):
             raise HTTPException(401, "not signed in")
         row = db.get(KundliUpload, upload_id)
-        if row is None:
+        if row is None or (row.expires_at and row.expires_at < now()):
             raise HTTPException(404, "not found")
     else:
         row = _own(db, current_user(db, authorization), upload_id)

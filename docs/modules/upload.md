@@ -29,12 +29,14 @@ Free. Flag `kundli_upload` (on). Languages mr, hi, en.
 | `GET /{id}/pdf-key`, `GET /{id}/pdf` | as for kundlis |
 
 Message codes: `uploadBadFile` (413, 415), `uploadLimit` (409: 10 items or 30 MiB per account), `uploadNodes`,
-`uploadMercury`, `uploadVenus`, `needConsent`.
+`uploadMercury`, `uploadVenus`, `needConsent`, `rateLimited`
+(30 files an hour from one address; guests together also 150 MB a day from one address), `busy` (two files are being read).
 
 ## Safety and privacy
 
 - The file is opened in a separate process with no environment, a CPU and memory limit and a time limit
-  (`backend/app/upload/pdfwork.py`).
+  (`backend/app/upload/pdfwork.py`). It writes no file and leaves no core dump; at most two files are read at once,
+  apart from the calculations' slots. It runs under the API's system user (OPEN_QUESTIONS U8).
 - Only `POST /api/v1/uploads` (and the Vastu plan image) may send more than 32 KB, in the API (with a genuine token)
   and in nginx (`deploy/nginx/locations.inc`).
 - Encrypted at rest (`kundli_uploads`, migration 0019), in the export (`uploads/kundli-N.ext`), deleted with the

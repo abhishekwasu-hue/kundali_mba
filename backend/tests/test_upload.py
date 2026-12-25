@@ -14,10 +14,10 @@ from pypdf import PdfReader, PdfWriter
 from sqlalchemy import select
 
 from backend import i18n
-from backend.app import db, main, privacy
+from backend.app import db, heavy, main, privacy
 from backend.app.pdf import html_to_pdf
 from backend.app.security import decrypt_bytes
-from backend.app.upload import files, prefill, report
+from backend.app.upload import files, prefill, report, routes
 from backend.app.upload.models import KundliUpload
 from backend.narrator import signs
 from backend.narrator.validator import validate_signs
@@ -138,6 +138,57 @@ def test_the_parser():
         "birth_date": "1990-08-15", "birth_time": "23:05"}  # fmt: skip
     assert prefill.prefill(["जन्मवेळ\nरात्री १२:१५"]) == {"birth_time": "00:15"}
     assert prefill.prefill(["दिनांक: ०१/०१/२०२०", "Doberman 01/01/2001", "DOB: 31/02/1990"]) == {}
+
+
+def test_day_part_words_are_whole_words():
+    for text, time in (("10:30 (भारतीय प्रमाण वेळ)", "10:30"), ("१०:३० रात्री", "22:30"), ("रात्री१२:१५", "00:15")):
+        assert prefill.parse_time(text) == time, text
+
+
+def test_a_damaged_text_layer_gives_nothing_that_cannot_be_sent():
+    found = prefill.prefill(["Place of Birth: Pu\ud800ne\x07"])
+    assert found == {"place_name": "Pune"}
+
+
+@pytest.mark.parametrize("name", ["sign", "house", "of", "Cancer", "रास", "{first}", "death"])
+def test_a_name_that_is_also_a_word_of_the_text(client, person, name):
+    made = reading(client, person, name=name, lang="en")
+    assert made.status_code == 201, made.text
+    text = json.dumps(made.json()["reading"]["sections"], ensure_ascii=False)
+    assert name in text and (name == "{first}" or "{first}" not in text)
+
+
+def test_files_have_their_own_slots(client, person):
+    with heavy.slot(), heavy.slot():
+        assert send(client, person, picture(), "image/png").status_code == 201
+    with heavy.file_slot(), heavy.file_slot():
+        assert send(client, person, picture(), "image/png").json()["detail"] == "busy"
+
+
+def test_guests_of_one_address_may_store_only_so_much_a_day(client, monkeypatch):
+    monkeypatch.setattr(routes, "GUEST_MB_A_DAY", 1)
+    token = client.post(f"{API}/auth/guest").json()["token"]
+    guest = {"Authorization": f"Bearer {token}"}
+    consent(client, guest)
+    assert send(client, guest, picture(), "image/png").status_code == 201
+    assert send(client, guest, picture(), "image/png").json()["detail"] == "rateLimited"
+
+
+def test_an_expired_reading_has_no_pdf(client, person):
+    made = reading(client, person).json()
+    key = client.get(f"{U}/{made['id']}/pdf-key", headers=person).json()["key"]
+    with db.session() as s:
+        s.get(KundliUpload, made["id"]).expires_at = db.now() - timedelta(minutes=1)
+        s.commit()
+    assert client.get(f"{U}/{made['id']}/pdf?key={key}").status_code == 404
+
+
+def test_the_reader_can_write_no_file_and_the_notice_names_uploads(client):
+    source = files.WORKER.read_text(encoding="utf-8")
+    assert "RLIMIT_FSIZE" in source and "RLIMIT_CORE" in source
+    for lang, word in (("mr", "अपलोड"), ("hi", "अपलोड"), ("en", "upload")):
+        assert word in client.get(f"{API}/privacy", params={"lang": lang}).json()["body"]
+        assert word in client.get(f"{API}/legal/privacy", params={"lang": lang}).text
 
 
 def test_reading_explains_only_what_signs_support(client, person):

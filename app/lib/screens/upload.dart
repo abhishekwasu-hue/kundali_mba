@@ -113,7 +113,13 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
   final _pages = <int, Uint8List>{};
   List<Map<String, dynamic>> _saved = const [];
   int _page = 1, _version = 0;
-  bool _age = false, _storage = false, _birth = true, _form = false, _alsoSigns = false, _unknownTime = false;
+  bool _filled = false,
+      _age = false,
+      _storage = false,
+      _birth = true,
+      _form = false,
+      _alsoSigns = false,
+      _unknownTime = false;
   String _name = '', _day = '', _month = '', _year = '', _hour = '', _minute = '';
   String? _placeQuery, _problem;
 
@@ -157,6 +163,15 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
       final time = (found['birth_time'] as String?)?.split(':');
       if (!mounted) return;
       setState(() {
+        // what was read from, or typed for, an earlier file is not carried over to this one
+        if (_file != null) {
+          _name = '';
+          _day = _month = _year = _hour = _minute = '';
+          _signs.clear();
+          _unknownTime = false;
+          _alsoSigns = false;
+        }
+        _filled = date != null || time != null || found['place_name'] != null;
         _file = reply;
         _form = true;
         _page = 1;
@@ -169,6 +184,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
           _day = date[2];
         }
         if (time != null) {
+          _unknownTime = false;
           _hour = time[0];
           _minute = time[1];
         }
@@ -343,13 +359,13 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
                 IconButton(
                   icon: const Icon(Icons.chevron_left),
                   tooltip: l.uploadPage,
-                  onPressed: _page > 1 ? () => _loadPage(_page - 1) : null,
+                  onPressed: _page > 1 ? () => run(() => _loadPage(_page - 1)) : null,
                 ),
                 Text('${l.uploadPage} ${digits(_page, lang)}/${digits(pages, lang)}'),
                 IconButton(
                   icon: const Icon(Icons.chevron_right),
                   tooltip: l.uploadPage,
-                  onPressed: _page < pages ? () => _loadPage(_page + 1) : null,
+                  onPressed: _page < pages ? () => run(() => _loadPage(_page + 1)) : null,
                 ),
               ],
             ),
@@ -396,8 +412,6 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
 
   List<Widget> _formFields() {
     final l = context.l;
-    final found = _file != null && _file!['type'] == 'application/pdf';
-    final filled = found && (_year.isNotEmpty || _hour.isNotEmpty || _placeQuery != null);
     final grid = SignGrid(
       signs: _signs,
       onChanged: (p, v) => setState(() {
@@ -421,7 +435,7 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
       _text('name', l.fullName, _name, (v) => _name = v),
       const SizedBox(height: 12),
       if (_birth) ...[
-        Text(filled ? l.uploadPrefilled : (_file == null ? l.uploadBirthIntro : l.uploadNoPrefill)),
+        Text(_filled ? l.uploadPrefilled : (_file == null ? l.uploadBirthIntro : l.uploadNoPrefill)),
         const SizedBox(height: 16),
         Wrap(
           spacing: 8,
@@ -437,7 +451,10 @@ class _UploadScreenState extends ConsumerState<UploadScreen> with Busy {
           controlAffinity: ListTileControlAffinity.leading,
           value: _unknownTime,
           title: Text(l.accUnknown),
-          onChanged: (v) => setState(() => _unknownTime = v!),
+          onChanged: (v) => setState(() {
+            _unknownTime = v!;
+            _differences = null;
+          }),
         ),
         if (!_unknownTime) ...[
           const SizedBox(height: 8),

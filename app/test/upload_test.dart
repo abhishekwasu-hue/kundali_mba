@@ -61,7 +61,10 @@ class Fake {
           'id': 'u1',
           'type': 'application/pdf',
           'pages': 2,
-          'prefill': {'birth_date': '1990-08-15', 'birth_time': '18:30'},
+          // a second file has nothing to read
+          'prefill': calls.where((c) => c == 'POST /uploads').length > 1
+              ? <String, Object>{}
+              : {'birth_date': '1990-08-15', 'birth_time': '18:30'},
         }, 201);
       case 'GET /uploads/u1/page/1' || 'GET /uploads/u1/page/2':
         return http.Response.bytes(_png, 200);
@@ -193,5 +196,18 @@ void main() {
     expect(sent['positions']['planets']['ketu'], 7);
     expect(find.text('The chart you gave'), findsOneWidget);
     expect(find.text(l.downloadPdf), findsOneWidget);
+  });
+
+  testWidgets('a second file does not keep what the first one filled in', (tester) async {
+    await start(tester);
+    await consent(tester);
+    await tester.tap(find.text(l.uploadChoose));
+    await settle(tester);
+    expect(find.widgetWithText(TextFormField, '1990'), findsOneWidget);
+    await tester.ensureVisible(find.text(l.uploadChoose));
+    await tester.tap(find.text(l.uploadChoose));
+    await settle(tester);
+    expect(find.widgetWithText(TextFormField, '1990'), findsNothing);
+    expect(find.text(l.uploadNoPrefill), findsOneWidget);
   });
 }

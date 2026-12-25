@@ -28,8 +28,9 @@ def looks_like(data: bytes, kind: str) -> bool:
 def _run(data: bytes, *arguments: str) -> bytes:
     try:
         done = subprocess.run(  # noqa: S603 - our own script, fixed arguments, the file only on stdin
-            [sys.executable, "-I", str(WORKER), *arguments], input=data, capture_output=True, timeout=TIMEOUT, env={}
-        )
+            [sys.executable, "-I", str(WORKER), *arguments], input=data, stdout=subprocess.PIPE,
+            stderr=subprocess.DEVNULL, timeout=TIMEOUT, env={},  # a reader's warnings are not collected
+        )  # fmt: skip
     except subprocess.TimeoutExpired as error:
         raise BadFile from error
     if done.returncode:

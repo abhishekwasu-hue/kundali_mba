@@ -62,6 +62,8 @@ def render(data: bytes, number: int) -> bytes:
 def main() -> int:
     resource.setrlimit(resource.RLIMIT_CPU, (15, 15))
     resource.setrlimit(resource.RLIMIT_AS, (1 << 30, 1 << 30))
+    resource.setrlimit(resource.RLIMIT_FSIZE, (0, 0))  # it answers on its pipe and writes no file
+    resource.setrlimit(resource.RLIMIT_CORE, (0, 0))  # a crash leaves no copy of the file on disk
     data = sys.stdin.buffer.read()
     try:
         if sys.argv[1] == "page":

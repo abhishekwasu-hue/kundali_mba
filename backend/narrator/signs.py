@@ -212,6 +212,16 @@ def reading(lagna: int, planets: dict[str, int], name: str, lang: str) -> Analys
     return Analysis(sections=sections)
 
 
+NAME_SLOT = "{first}"  # stands for the first name while the text is checked
+
+
+def named(analysis: Analysis, first: str) -> Analysis:
+    for section in analysis.sections:
+        for paragraph in section.paragraphs:
+            paragraph.text = paragraph.text.replace(NAME_SLOT, first)
+    return analysis
+
+
 def compare(chart, lagna: int, planets: dict[str, int]) -> dict:
     """Where the chart we compute differs from the one the person typed in, and what commonly causes it. Neither is
     called wrong."""

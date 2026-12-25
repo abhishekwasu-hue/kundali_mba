@@ -18,7 +18,7 @@ LABELS = {
 _DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
 # words that put a clock time in the second half of the day
 _PM = ("दुपारी", "संध्याकाळी", "सायंकाळी", "दोपहर", "शाम", "सायं")
-_NIGHT = ("रात्री", "रात")
+_NIGHT = ("रात्री", "रात्रौ", "रात")
 _AM = ("सकाळी", "पहाटे", "सुबह", "प्रातः")
 
 
@@ -95,10 +95,11 @@ def parse_time(text: str) -> str | None:
     if hour > 23 or minute > 59:
         return None
     around = text.lower()
-    bare = _skeleton(around)[0]
+    # whole words only: without vowel signs "रात" is also inside "भारतीय"
+    said = {_skeleton(w)[0] for w in re.split(r"[\s\d,;:()\[\]|/.–-]+", around)}
 
     def says(words) -> bool:
-        return any(_skeleton(w)[0] in bare for w in words)
+        return any(_skeleton(w)[0] in said for w in words)
 
     half = re.search(r"(?<![a-z])([ap])\.?\s?m(?![a-z])", around)
     if hour <= 12:
@@ -114,14 +115,16 @@ def parse_time(text: str) -> str | None:
 
 
 def parse_place(text: str) -> str | None:
-    value = re.split(r"\s{2,}|\t|\||;", text.strip())[0].strip(" :-–.,")
+    value = re.split(r"\s{2,}|\t|\||;", text.strip())[0]
+    # control characters and lone surrogates of a damaged text layer cannot be sent back
+    value = "".join(c for c in value if unicodedata.category(c) not in ("Cc", "Cs")).strip(" :-–.,")
     for field in LABELS:  # the next label on the same line is not part of the place
         for label in LABELS[field]:
             at = value.lower().find(label)
             if at > 0:
                 value = value[:at].strip(" :-–.,")
     value = value[:60].strip()
-    return value if len(value) >= 2 and "\x00" not in value and any(c.isalpha() for c in value) else None
+    return value if len(value) >= 2 and any(c.isalpha() for c in value) else None
 
 
 PARSERS = {"birth_date": parse_date, "birth_time": parse_time, "place_name": parse_place}
