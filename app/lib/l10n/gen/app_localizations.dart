@@ -3000,6 +3000,12 @@ abstract class AppLocalizations {
   /// **'Answers to up to five of your questions from your chart.'**
   String get reportQuestionsAbout;
 
+  /// No description provided for @reportVastu.
+  ///
+  /// In en, this message translates to:
+  /// **'Vastu report'**
+  String get reportVastu;
+
   /// No description provided for @planMonthly.
   ///
   /// In en, this message translates to:

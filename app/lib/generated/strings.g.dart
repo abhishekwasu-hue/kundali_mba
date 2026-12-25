@@ -472,6 +472,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'reportYearAbout' => l.reportYearAbout,
       'reportQuestions' => l.reportQuestions,
       'reportQuestionsAbout' => l.reportQuestionsAbout,
+      'reportVastu' => l.reportVastu,
       'planMonthly' => l.planMonthly,
       'planYearly' => l.planYearly,
       'reportPending' => l.reportPending,

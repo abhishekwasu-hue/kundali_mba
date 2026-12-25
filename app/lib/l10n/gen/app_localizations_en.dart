@@ -1509,6 +1509,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get reportQuestionsAbout => 'Answers to up to five of your questions from your chart.';
 
   @override
+  String get reportVastu => 'Vastu report';
+
+  @override
   String get planMonthly => 'Monthly plan';
 
   @override

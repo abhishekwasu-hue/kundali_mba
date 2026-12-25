@@ -484,6 +484,7 @@
  "reportYearAbout": "सध्याचे ग्रहमान आणि पुढील बारा महिन्यांची योजना.",
  "reportQuestions": "प्रश्नोत्तर अहवाल",
  "reportQuestionsAbout": "तुमच्या पाच प्रश्नांपर्यंत कुंडलीनुसार उत्तरे.",
+ "reportVastu": "वास्तु अहवाल",
  "planMonthly": "मासिक सदस्यता",
  "planYearly": "वार्षिक सदस्यता",
  "reportPending": "तुमचा पैसे भरलेला अहवाल अजून मिळालेला नाही. तो तयार झाल्यावर किंवा परतावा मिळाल्यावर खाते हटवता येईल.",
@@ -1811,12 +1812,5 @@
  "book_chapter": "अध्याय",
  "book_verse": "श्लोक",
  "book_and": "आणि",
- "web_notFound": "हे पान सापडले नाही.",
- "adm_f_lines": "वस्तू",
- "adm_f_address": "पत्ता",
- "adm_f_return_reason": "परत करण्याचे कारण",
- "adm_f_price_paise": "किंमत",
- "adm_f_state": "अवस्था",
- "adm_f_booked": "आरक्षित जागा",
- "adm_f_created_at": "तयार केल्याची वेळ"
+ "web_notFound": "हे पान सापडले नाही."
 }

@@ -183,7 +183,7 @@ class _TabsState extends ConsumerState<_Tabs> with WidgetsBindingObserver {
       ('checks', Icons.checklist, l.vastuTabChecks, ChecksTab(plan: plan)),
       ('ayadi', Icons.straighten, l.vastuTabAyadi, AyadiTab(ownerProfileId: owner)),
       ('muhurta', Icons.event_available_outlined, l.muhurta, MuhurtaTab(propertyId: widget.id)),
-      if (report || experts) ('report', Icons.description_outlined, l.vastuReport, ReportTab(propertyId: widget.id)),
+      if (report || experts) ('report', Icons.description_outlined, l.vastuReport, ReportTab(plan: plan)),
     ];
     return DefaultTabController(
       key: ValueKey(tabs.length),

@@ -12,7 +12,8 @@ import '../../widgets/common.dart';
 import '../account.dart';
 import '../free/entry.dart';
 
-const rechargeFlags = ['consult_chat', 'consult_voice', 'consult_video', 'appointments', 'live_sessions'];
+/// The services paid for from the wallet.
+const rechargeFlags = ['consult_chat', 'consult_voice', 'consult_video'];
 
 final rechargeOpenProvider = Provider<bool>((ref) => rechargeFlags.any((f) => ref.watch(flagProvider(f))));
 

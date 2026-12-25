@@ -1507,6 +1507,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get reportQuestionsAbout => 'तुमच्या पाच प्रश्नांपर्यंत कुंडलीनुसार उत्तरे.';
 
   @override
+  String get reportVastu => 'वास्तु अहवाल';
+
+  @override
   String get planMonthly => 'मासिक सदस्यता';
 
   @override

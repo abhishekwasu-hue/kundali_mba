@@ -317,6 +317,16 @@ class Fake {
             },
           ],
         });
+      case 'GET /vastu/properties/v1/report':
+        return _json({
+          'product_id': 'vastu',
+          'price_paise': null,
+          'currency': 'INR',
+          'on_sale': false,
+          'orders': [
+            {'id': 'o1', 'report_id': 'vastu', 'status': 'ready', 'property_id': 'v1'},
+          ],
+        });
       case 'GET /vastu/properties/v1/report/pdf':
         return http.Response.bytes(utf8.encode('%PDF-1.4'), 200);
       case 'GET /sessions':

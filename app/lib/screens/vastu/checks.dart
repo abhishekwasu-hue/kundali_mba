@@ -22,14 +22,15 @@ class ChecksTab extends ConsumerWidget {
       children: [
         SavedNote(plan),
         Loader<Json>(
-          id: lang,
+          id: '$lang/${plan.floor}',
           load: () async {
             // not during the build that started this load: saving tells its listeners at once
             await null;
             await plan.flush();
             final api = ref.read(vastuApiProvider);
-            final reply = await api.checks(plan.propertyId, lang);
-            // the reply names its floor, which need not be the one on the screen: its rooms give the numbers
+            final reply = await api.checks(plan.propertyId, lang, floor: plan.version > 0 ? plan.floor : null);
+            // the reply names its floor, which is not the one on the screen when that has no plan: its rooms give
+            // the numbers
             final floor = reply['floor'];
             var rooms = plan.rooms;
             if (floor is int && floor != plan.floor) {

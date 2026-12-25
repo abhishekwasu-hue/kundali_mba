@@ -59,7 +59,17 @@ class VastuApi {
   Future<Json> mandala(String id, int grid, int floor, String lang) =>
       _get('/properties/$id/mandala', {'grid': '$grid', 'floor': '$floor', 'lang': lang});
 
-  Future<Json> checks(String id, String lang) => _get('/properties/$id/checks', {'lang': lang});
+  /// The checks of [floor]; of the server's default floor when none is named or that floor holds no plan there.
+  Future<Json> checks(String id, String lang, {int? floor}) async {
+    if (floor != null) {
+      try {
+        return await _get('/properties/$id/checks', {'lang': lang, 'floor': '$floor'});
+      } on ApiException catch (e) {
+        if (e.status != 404) rethrow;
+      }
+    }
+    return _get('/properties/$id/checks', {'lang': lang});
+  }
 
   Future<Json> ayadi(Json body, String lang) => api.write('/vastu/ayadi', body, query: {'lang': lang});
 
@@ -69,6 +79,9 @@ class VastuApi {
       api.write('/vastu/properties/$id/muhurta', body, query: {'lang': lang});
 
   Future<Json> siteGuide(String lang) => _get('/guide/site', {'lang': lang});
+
+  /// `{product_id, price_paise, currency, on_sale, orders}` of the PDF report of this property.
+  Future<Json> reportOffer(String id, String lang) => _get('/properties/$id/report', {'lang': lang});
 
   Future<Uint8List> reportPdf(String id, String lang) =>
       api.download('/vastu/properties/$id/report/pdf', query: {'lang': lang});
