@@ -1,6 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../api.dart';
 import '../../charts/charts.dart';
 import '../../generated/strings.g.dart';
 import '../../names.dart';
@@ -227,7 +228,14 @@ class _ChartsState extends ConsumerState<ChartsScreen> {
           load: () async {
             final d = _division;
             final path = '/profiles/${widget.id}/${d == 0 ? 'chalit' : 'vargas/$d'}';
-            return (d, await ref.read(apiProvider).read(path, auth: true));
+            try {
+              return (d, await ref.read(apiProvider).read(path, auth: true));
+            } on ApiException catch (e) {
+              // without a birth time only D1 exists: open it instead of an error that no retry can fix
+              if (e.code != 'birthTimeNeeded' || d == 1) rethrow;
+              if (mounted && d == _division) setState(() => _division = 1);
+              return (d, <String, dynamic>{});
+            }
           },
           builder: (context, data) {
             final (d, chart) = data;

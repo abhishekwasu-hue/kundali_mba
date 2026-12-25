@@ -7,9 +7,11 @@ import 'package:go_router/go_router.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
 import 'package:kundli/api.dart';
+import 'package:kundli/charts/charts.dart';
 import 'package:kundli/l10n/gen/app_localizations.dart';
 import 'package:kundli/main.dart';
 import 'package:kundli/screens/consult/astrologer.dart';
+import 'package:kundli/screens/free/tools.dart';
 import 'package:kundli/state.dart';
 import 'package:kundli/theme.dart';
 import 'package:material_ui/material_ui.dart';
@@ -173,6 +175,44 @@ void main() {
     }
     await open(tester, '/astrologer', size: const Size(360, 2400), scale: 1.3);
     expectWholeWords(tester, find.descendant(of: find.byType(AppBar), matching: find.byType(FittedBox)));
+  });
+
+  testWidgets('V2-S1: without a birth time the chart viewer opens D1, not an error', (tester) async {
+    Future<http.Response> server(http.Request r) async {
+      final path = r.url.path.replaceFirst('/api/v1', '');
+      if (path == '/profiles/p1/vargas/9') return http.Response('{"detail": "birthTimeNeeded"}', 422);
+      if (path == '/profiles/p1/vargas/1') {
+        return http.Response(
+          jsonEncode({
+            'time_unknown': true,
+            'lagna_sign': 0,
+            'planets_by_sign': List.generate(12, (i) => <Object>[]),
+          }),
+          200,
+          headers: {'content-type': 'application/json; charset=utf-8'},
+        );
+      }
+      return handle(r);
+    }
+
+    SharedPreferences.setMockInitialValues({'token': 't', 'signedIn': true});
+    final prefs = await SharedPreferences.getInstance();
+    await tester.pumpWidget(
+      ProviderScope(
+        overrides: [
+          prefsProvider.overrideWithValue(prefs),
+          apiProvider.overrideWithValue(Api(prefs, client: MockClient(server), base: 'http://test/api/v1')),
+        ],
+        child: const MaterialApp(
+          localizationsDelegates: AppLocalizations.localizationsDelegates,
+          supportedLocales: AppLocalizations.supportedLocales,
+          home: ChartsScreen(id: 'p1'),
+        ),
+      ),
+    );
+    await tester.pumpAndSettle();
+    expect(find.text('Try again'), findsNothing);
+    expect(find.byType(KundliChart), findsOneWidget);
   });
 
   testWidgets('UI2-12: an empty month choice says what it is for', (tester) async {

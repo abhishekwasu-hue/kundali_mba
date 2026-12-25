@@ -416,7 +416,9 @@ class _Composer:
                     return f"{i18n.month_year(start, self.lang)} - {i18n.month_year(end, self.lang)}"
 
                 running = any(t.start <= today < t.end for t in spans)
-                sentence = self.phrase("saturn", kind if running else f"{kind}_ahead").rstrip(".।")
+                # between two passes the period has begun, so it is not only "ahead"
+                state = "" if running else "_break" if spans[0].start <= today else "_ahead"
+                sentence = self.phrase("saturn", f"{kind}{state}").rstrip(".।")
                 told = f"{label}: {dates(spans[0].start, spans[-1].end)}"
                 breaks = [
                     dates(a.end, b.start)

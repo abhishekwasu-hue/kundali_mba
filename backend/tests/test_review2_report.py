@@ -116,3 +116,15 @@ def test_report2_7_and_11_hindi_aspect_sentence_and_matching_page_break():
     assert "{themes} पर" not in template and "इन विषयों पर" in template
     css = (TEMPLATES / "matching.html").read_text(encoding="utf-8")
     assert "section { break-inside: avoid; }" in css
+
+
+def test_v2_s2_a_break_between_two_passes_is_not_called_only_ahead():
+    person = Person(first_name="Rohan")
+    for as_of, ahead, broken in ((date(2026, 12, 25), True, False), (date(2027, 11, 15), False, True)):
+        chart = compute_chart(BirthInput(**BIRTH, birth_time="10:30", time_accuracy="exact"))
+        report = build(chart, compute_transits(chart, as_of))
+        narrator = RulesNarrator()
+        narrator.narrate(chart, report, person, "en")
+        text = " ".join(p.text for p in _Composer(chart, report, person, "en").saturn())
+        assert ("lies ahead" in text) is ahead, text
+        assert ("now in a break" in text) is broken, text

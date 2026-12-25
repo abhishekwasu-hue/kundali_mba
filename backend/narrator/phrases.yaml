@@ -152,6 +152,14 @@ saturn:
     mr: "पुढे येणाऱ्या या काळात घाई टाळून, तयारीने आणि शिस्तीने पुढे जाणे उपयोगी पडेल."
     hi: "आगे आने वाली इस अवधि में जल्दबाज़ी छोड़कर तैयारी और अनुशासन से बढ़ना काम आएगा।"
     en: "A time ahead will ask you to move with preparation and discipline, without hurry."
+  sade_sati_break:
+    mr: "हा काळ सुरू होऊन सध्या मध्ये खंड आहे; तो पुन्हा येईल, तोपर्यंत पाया पक्का करायला वेळ आहे."
+    hi: "यह अवधि शुरू हो चुकी है और अभी बीच का विराम है; यह फिर आएगी, तब तक नींव पक्की करने का समय है।"
+    en: "This period has begun and is now in a break; it returns later, and the time until then is good for firming your base."
+  ashtama_shani_break:
+    mr: "हा काळ सुरू होऊन सध्या मध्ये खंड आहे; तो पुन्हा येईल, तोपर्यंत तयारी करायला वेळ आहे."
+    hi: "यह अवधि शुरू हो चुकी है और अभी बीच का विराम है; यह फिर आएगी, तब तक तैयारी का समय है।"
+    en: "This period has begun and is now in a break; it returns later, and the time until then is good for preparing."
   break:
     mr: "यात खंड - {breaks}"
     hi: "बीच में विराम - {breaks}"
