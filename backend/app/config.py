@@ -130,6 +130,9 @@ class Settings(BaseSettings):
     puja_cancel_hours: int = 24
     # puja partners: our share of a puja's price before tax; unset = nothing is recorded or paid out
     puja_commission_bps: int | None = Field(None, ge=0, le=9000)
+    # the staff member who changed a partner's bank details may not also mark a payout to them as paid; true only
+    # where one person is all of finance
+    partner_payout_single_person: bool = False
     # delivery of goods (docs/modules/money_core.md). "manual" = staff enter tracking; "fake" for tests only
     shipping_provider: str = "manual"
     shipping_webhook_secret: str = ""

@@ -24,6 +24,8 @@ from backend.app.consult.models import (
     Payout,
     ReportFlag,
     Review,
+    SessionConsent,
+    SessionPreviewConsent,
     SessionSummary,
 )
 from backend.app.db import (
@@ -87,6 +89,8 @@ ANONYMISE: dict[type, dict] = {
     ConsultSession: {"questions_enc": None}, Message: {}, SessionSummary: {}, Review: {"text_enc": None},
     ReportFlag: {}, AstrologerStrike: {}, Dispute: {}, Earning: {}, Payout: {"export_enc": None},
     Appointment: {"profile_id": None},
+    # the consents given for single sessions are kept like the account's consents, without the profile
+    SessionConsent: {"profile_id": ""}, SessionPreviewConsent: {"profile_id": None},
     Ticket: {}, TicketMessage: {}, Grievance: {},
     StoreOrder: {"address_enc": None, "tracking": "", "return_reason_enc": None},
 }  # fmt: skip
@@ -140,6 +144,10 @@ def build_zip(db: Session, user_id: str) -> bytes:
     ]
     data["sign_in_methods"] = [n for n, v in (("email", user.email_hash), ("phone", user.phone_hash),
                                ("google", user.google_sub), ("apple", user.apple_sub)) if v]  # fmt: skip
+    from backend.app.consult.privacy import astrologer_export  # it reads the money models through this module
+
+    if work := astrologer_export(db, user_id):
+        data["astrologer_work"] = work
     buffer = io.BytesIO()
     with zipfile.ZipFile(buffer, "w", zipfile.ZIP_DEFLATED) as archive:
         failed = []
@@ -257,6 +265,9 @@ def delete_account(db: Session, user: User) -> int:
     close_all_of(db, user_id)
     for consent in owned(db, Consent, user_id):
         consent.user_id, consent.account_deleted_at = anonymous, now()
+    for model in (SessionConsent, SessionPreviewConsent):  # ended now: that starts their retention period
+        db.execute(update(model).where(model.user_id == user_id, model.withdrawn_at.is_(None))
+                   .values(withdrawn_at=now()))
     wipe_report_orders(db, ReportOrder.user_id == user_id)
     from backend.app.store.orders import forget as forget_orders  # it uses this module
 
@@ -322,6 +333,8 @@ def purge(db: Session, at: datetime | None = None) -> None:
     db.execute(delete(SentenceSeen).where(SentenceSeen.seen_on < old))
     limit = current - timedelta(days=settings.consent_retention_days)
     db.execute(delete(Consent).where((Consent.withdrawn_at < limit) | (Consent.account_deleted_at < limit)))
+    for model in (SessionConsent, SessionPreviewConsent):  # those of accounts that are gone
+        db.execute(delete(model).where(model.withdrawn_at < limit, model.user_id.not_in(select(User.id))))
     from backend.app.staff.support import (
         purge as purge_tickets,  # support reads the settings through this module's users
     )

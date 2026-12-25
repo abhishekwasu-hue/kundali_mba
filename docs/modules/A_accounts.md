@@ -31,8 +31,8 @@ sign-in, profile list and editor, consent notices, privacy centre (export, delet
 - Roles: `user_roles` (a person may be user and astrologer) and a role-permission table in code; only admins grant
   roles, each grant audit-logged; the first admin comes from `ADMIN_EMAILS`. Staff viewing birth data or transcripts is
   audit-logged.
-- Privacy: `POST /privacy/grievances`, `GET /privacy/grievances`; admin breach records; retention days per data type in
-  settings.
+- Privacy: a person writes through support tickets (`/tickets`, module J); staff keep grievance and breach records in
+  the admin panel; retention days per data type in settings.
 - Deletion is refused with a clear message while a session is active or a dispute is open; a wallet balance must be
   refunded or explicitly forfeited first; subscriptions are cancelled.
 

@@ -25,6 +25,8 @@ def requirements(path: Path) -> list[Requirement]:
     out = []
     for line in path.read_text(encoding="utf-8").splitlines():
         line = line.split("#")[0].strip()
+        if line.startswith("-c "):  # pinned versions: what is installed is read below anyway
+            continue
         if line.startswith("-r "):
             out += requirements((path.parent / line[3:].strip()).resolve())
         elif line:

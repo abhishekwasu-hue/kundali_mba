@@ -15,6 +15,12 @@
 - Store orders, puja bookings and live tickets: what was ordered and the delivery or devotee details (encrypted). The
   address is removed when the account is deleted; the order and its invoice stay without a name.
 
+The consents given for single consultations are kept after the account is deleted, without the profile, for the same
+period as the other consents (`consent_retention_days`), as proof of what was agreed.
+
+Not yet limited: the staff and money audit log (`audit_log`: random ids, the action, amounts, the reason a staff member
+typed) is append-only and nothing removes it. How long it must be kept is for the owner and a lawyer to decide.
+
 ## Protection
 
 - Application-level encryption (Fernet: AES-128-CBC with HMAC-SHA256) with `DATA_ENCRYPTION_KEY` from `.env`. A database

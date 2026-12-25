@@ -927,6 +927,91 @@
     ],
     "title": "ValidationError",
     "type": "object"
+   },
+   "VastuOrderIn": {
+    "properties": {
+     "alternative_billing": {
+      "default": false,
+      "title": "Alternative Billing",
+      "type": "boolean"
+     },
+     "country": {
+      "default": "IN",
+      "pattern": "^[A-Z]{2}$",
+      "title": "Country",
+      "type": "string"
+     },
+     "coupon": {
+      "default": "",
+      "maxLength": 32,
+      "title": "Coupon",
+      "type": "string"
+     },
+     "floor": {
+      "anyOf": [
+       {
+        "maximum": 100.0,
+        "minimum": -5.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Floor"
+     },
+     "lang": {
+      "anyOf": [
+       {
+        "enum": [
+         "mr",
+         "hi",
+         "en"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Lang"
+     },
+     "pay_with": {
+      "default": "new_payment",
+      "enum": [
+       "new_payment",
+       "wallet"
+      ],
+      "title": "Pay With",
+      "type": "string"
+     },
+     "platform": {
+      "enum": [
+       "web",
+       "android",
+       "ios"
+      ],
+      "title": "Platform",
+      "type": "string"
+     },
+     "quote_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Quote Id"
+     }
+    },
+    "required": [
+     "platform"
+    ],
+    "title": "VastuOrderIn",
+    "type": "object"
    }
   }
  },
@@ -2190,6 +2275,148 @@
      }
     },
     "summary": "Put Image",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/report": {
+   "get": {
+    "description": "The price, whether it is on sale, and this property's paid orders (the one the download serves first).",
+    "operationId": "offer_api_v1_vastu_properties__property_id__report_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "lang",
+      "required": false,
+      "schema": {
+       "default": "en",
+       "enum": [
+        "mr",
+        "hi",
+        "en"
+       ],
+       "title": "Lang",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Offer",
+    "tags": [
+     "V"
+    ]
+   }
+  },
+  "/api/v1/vastu/properties/{property_id}/report/orders": {
+   "post": {
+    "operationId": "create_order_api_v1_vastu_properties__property_id__report_orders_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "property_id",
+      "required": true,
+      "schema": {
+       "title": "Property Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "Idempotency-Key",
+      "required": false,
+      "schema": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "null"
+        }
+       ],
+       "title": "Idempotency-Key"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/VastuOrderIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Create Order",
     "tags": [
      "V"
     ]

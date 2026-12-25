@@ -53,6 +53,7 @@ class SessionIn(BaseModel):
     share_consent: bool = False
     preview_consent: str | None = Field(None, max_length=8)  # the version of the notice that was agreed to
     questions: list[QuestionIn] = Field([], max_length=10)
+    rate_paise: int | None = Field(None, ge=0)  # the rate the client was shown: refused if it is no longer that
 
 
 class TextIn(BaseModel):
@@ -131,6 +132,8 @@ def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
             raise HTTPException(404, "not found")
         if not a.online:
             raise HTTPException(409, "astrologerOffline")
+        if body.rate_paise not in (None, rate.paise_per_minute):
+            raise HTTPException(409, "priceChanged")
         s = ConsultSession(id=new_id(), user_id=me.id, astrologer_id=a.id, type=body.type, platform=body.platform,
                            rate_paise=rate.paise_per_minute,
                            questions_enc=encrypt([q.model_dump() for q in body.questions]))  # fmt: skip

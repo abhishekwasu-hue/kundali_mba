@@ -6,7 +6,7 @@ Milestone: M1 (push, inbox), M7 (referral, share cards). Flags: flags `push, ema
 
 - `POST /devices ; GET /notifications ; POST /notifications/{id}/read`
 - `GET|PUT /me/notification-settings {categories, quiet_hours}`
-- `GET /me/referral ; POST /coupons/check`
+- `GET /me/referral` (a coupon is checked by the quote: `POST /quotes`)
 - `GET /share/{kind}/{id}.png  (no birth data unless asked)`
 
 ## Tables

@@ -1,5 +1,5 @@
-"""The Vastu report PDF. It is not on sale: the flag is off until the owner sets a price and the purchase is built,
-so outside production `?demo=1` is the only way to make one."""
+"""The Vastu report PDF. It is bought through `vastu/orders.py`; the flag stays off until the owner sets a price.
+Outside production `?demo=1` makes one without a purchase."""
 
 import unicodedata
 from datetime import date, timedelta
@@ -19,6 +19,7 @@ from backend.app.deps import DB, Me, client_of, current_user, throttle
 from backend.app.flags import enabled, feature
 from backend.app.free import today_ist
 from backend.app.gazetteer import normalise
+from backend.app.money.models import ReportOrder
 from backend.app.security import check_download_key, decrypt, make_download_key
 from backend.app.vastu import content, routes
 from backend.app.vastu.models import VastuProperty
@@ -323,7 +324,13 @@ def report_data(db, me, row: VastuProperty, lang: str, floor: int | None) -> dic
     }  # fmt: skip
 
 
-def render_html(data: dict, lang: str) -> str:
+FONTS = "/*fonts*/"  # stands in a kept page for the embedded fonts, which are megabytes
+
+
+def render_html(data: dict, lang: str, font_css: str | None = None) -> str:
+    """The report as one page; without `font_css` the fonts are embedded."""
+    fonts = pdf._font_css() if font_css is None else font_css
+
     def t(key: str, **values) -> str:
         text = i18n.t(key, lang)
         for k, v in values.items():
@@ -365,7 +372,7 @@ def render_html(data: dict, lang: str) -> str:
         return lines
 
     html = _template().render(
-        lang=lang, font_css=Markup(pdf._font_css()), t=t, n=lambda v: i18n.num(v, lang), cite=cite,  # noqa: S704
+        lang=lang, font_css=Markup(fonts), t=t, n=lambda v: i18n.num(v, lang), cite=cite,  # noqa: S704
         d=lambda v: i18n.fmt_date(v, lang), svg=Markup(data["svg"]), css=css_text,  # noqa: S704
         star_name=lambda index: i18n.nakshatra(index - 1, lang), **{k: v for k, v in data.items() if k != "svg"},
     )  # fmt: skip
@@ -374,6 +381,28 @@ def render_html(data: dict, lang: str) -> str:
 
 def filename(name: str, lang: str) -> str:
     return pdf.pdf_filename(name, lang).replace("_Kundli_", "_Vastu_")
+
+
+def compose(db, order: ReportOrder) -> dict:
+    """The paid report as it is kept: the page written once, from the property as it is now."""
+    me = db.get(routes.User, order.user_id)
+    row = routes.property_of(db, me, order.property_id)
+    with load.calculation(db):
+        data = report_data(db, me, row, order.lang, decrypt(order.data_enc)["floor"])
+    return {"kind": "vastu", "name": data["property"]["name"], "html": render_html(data, order.lang, FONTS)}
+
+
+def bought_pdf(document: dict) -> bytes:
+    return pdf.html_to_pdf(document["html"].replace(FONTS, pdf._font_css(), 1))
+
+
+def bought(db, user_id: str, property_id: str, lang: str) -> list[ReportOrder]:
+    """The orders for this property's report that were paid, the one to download first: ready, in `lang`, newest."""
+    query = select(ReportOrder).where(
+        ReportOrder.user_id == user_id, ReportOrder.property_id == property_id,
+        ReportOrder.status.in_(("ready", "queued", "failed")))  # fmt: skip
+    return list(db.scalars(query.order_by((ReportOrder.status == "ready").desc(), (ReportOrder.lang == lang).desc(),
+                                          ReportOrder.created_at.desc(), ReportOrder.id)))  # fmt: skip
 
 
 @router.get("/properties/{property_id}/report/pdf-key")
@@ -397,12 +426,23 @@ def report_pdf(
     else:
         me = routes.account(current_user(db, authorization))
         row = routes.property_of(db, me, property_id)
-    if not demo or get_settings().production:
-        raise HTTPException(409, "priceUnavailable")  # no price and no purchase yet; never free of charge
+    if not demo or get_settings().production:  # never free of charge: what was bought, as it was written
+        orders = bought(db, me.id, row.id, lang)
+        if not orders:
+            raise HTTPException(409, "priceUnavailable")
+        if orders[0].status != "ready":
+            raise HTTPException(409, "reportNotReady")
+        document = decrypt(orders[0].document_enc)
+        with load.pdf_slot(me.id, client_of(request)):
+            content_ = bought_pdf(document)
+        return _attachment(content_, filename(document["name"], orders[0].lang))
     with load.pdf_slot(me.id, client_of(request)):
         with load.calculation(db):
             data = report_data(db, me, row, lang, floor)
         document = pdf.html_to_pdf(render_html(data, lang))
-    name = filename(data["property"]["name"], lang)
+    return _attachment(document, filename(data["property"]["name"], lang))
+
+
+def _attachment(document: bytes, name: str) -> Response:
     return Response(document, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{name}"'})  # fmt: skip
