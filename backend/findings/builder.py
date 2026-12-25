@@ -115,11 +115,15 @@ def mostly_saturn(start: date, end: date, windows: list[tuple[date, date]]) -> b
     return 2 * covered > (end - start).days
 
 
-def toned(timings: list[Timing], windows: list[tuple[date, date]]) -> list[Timing]:
-    return [
-        t.model_copy(update={"tone": "prepare"}) if t.tone == "support" and mostly_saturn(t.start, t.end, windows) else t
-        for t in timings
-    ]
+def antardasha_tone(
+    chart: Chart, maha: DashaPeriod, antar: DashaPeriod, today: date, windows: list[tuple[date, date]]
+) -> Tone:
+    """One tone for one antardasha, wherever the report speaks of it: judged over all of it that is still ahead, so
+    that a section that shows only a part of it does not tell it differently."""
+    tone = period_tone(chart, [maha.lord, antar.lord])
+    if tone == "support" and mostly_saturn(max(antar.start, today), antar.end, windows):
+        return "prepare"
+    return tone
 
 
 def _antardashas(chart: Chart, start: date, end: date) -> list[tuple[DashaPeriod, DashaPeriod]]:
@@ -181,7 +185,7 @@ def long_phases(chart: Chart, today: date, windows: list[tuple[date, date]] = ()
     end = today.replace(year=today.year + 10, day=min(today.day, 28))
     phases = [
         Timing(start=max(a.start, today), end=min(a.end, end), dasha=[m.lord, a.lord],
-               tone=period_tone(chart, [m.lord, a.lord]))
+               tone=antardasha_tone(chart, m, a, today, windows))
         for m, a in _antardashas(chart, today, end)
     ]  # fmt: skip
     while len(phases) > 6:
@@ -192,7 +196,7 @@ def long_phases(chart: Chart, today: date, windows: list[tuple[date, date]] = ()
         keep = phases[i] if phases[i].end - phases[i].start > phases[j].end - phases[j].start else phases[j]
         a, b = sorted((i, j))
         phases[a : b + 1] = [keep.model_copy(update={"start": phases[a].start, "end": phases[b].end})]
-    return toned(phases, windows)
+    return phases
 
 
 def _area(chart: Chart, transits: Transits, name: str, spec: dict, today: date) -> list[Finding]:
@@ -230,8 +234,10 @@ def _area(chart: Chart, transits: Transits, name: str, spec: dict, today: date) 
         agree = vote(natal) != 0 and vote(natal) == vote(lord_value)
     polarity = "attention" if strength < limits["attention"] else "strength"
     remedies = AREA_REMEDIES[name]
+    windows = [(s.start, s.end) for s in transits.saturn_periods]
     timing = [
-        Timing(start=max(a.start, today), end=a.end, dasha=[m.lord, a.lord], tone=period_tone(chart, [m.lord, a.lord]))
+        Timing(start=max(a.start, today), end=a.end, dasha=[m.lord, a.lord],
+               tone=antardasha_tone(chart, m, a, today, windows))
         for m, a in _antardashas(chart, today, today.replace(year=today.year + 5, day=1))
         if connected(chart, a.lord, houses) and not chart.time_dependent
     ]
@@ -337,7 +343,8 @@ def build(chart: Chart, transits: Transits, today: date | None = None) -> Report
     for f in findings:
         if f.id.startswith("saturn_"):
             continue
-        f.timing = _without(f.timing, windows) if f.area == "health_mind" else toned(f.timing, windows)
+        if f.area == "health_mind":
+            f.timing = _without(f.timing, windows)
     areas = {}
     for name in config()["areas"]:
         mine = [f for f in findings if f.area == name]
