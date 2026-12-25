@@ -257,6 +257,18 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B202 | "When / this year" answers | They say whether a favourable window falls in the asked time and point to the one printed list, instead of printing a second, cut list. | Owner. |
 | B203 | Windows without a birth time | Whole calendar months in which Jupiter's transit touches the houses, looked back three years for the real start. | Astrologer. |
 | B204 | Levels in Yogini and Char dasha | The app names their rows महादशा / अंतर्दशा like Vimshottari. | Astrologer. |
+## Narrator rewrite (change order 10, A8-A10)
+
+| # | Question | Provisional default | Who / when |
+|---|---|---|---|
+| B210 | Should a question's favourable window also follow the report's tone timeline? QUESTION_MAP 0.2 does not say so. | Yes (favourable only in `support`, care only in `prepare`), so that no two parts of a report contradict each other. | Astrologer. |
+| B211 | Questions of different types often print the same dates. | Printed with the sentence that the same periods support both; the factor sets stay as the map has them. | Astrologer: should a type's windows be narrowed further? |
+| B212 | The minimum word counts per section (change orders 3 and 4) conflict with A10's limits. | A10 wins; the minimums were lowered (`MIN_WORDS` in composer.py). | Owner. |
+| B213 | Library sentences with a lifestyle tip under a factor that is not about health (306): delete or rewrite? | Kept in the yaml, marked `removed` and never printed; listed in `content/interpretations/CHANGELOG.md`. | Content writer. |
+| B214 | The divisional chart of a type when no condition on it is true. | One descriptive sentence on the first primary lord; no effect on the verdict. | Astrologer. |
+| B215 | Topic tags come from a word rule over the three languages, not from a person; a sentence with no subject word is "general" and may stand in any section. | As is. Misfiled sentences go into `OVERRIDES` in `tools/tag_library.py`. | Content reviewer. |
+| B216 | Section length is a setting: `REPORT_BODY_SENTENCES` (2..5, default 5) between the opening and the step; `REPORT_QUALITY_MIN` (default 90) is the CI threshold. | As named. | Owner. |
+
 ## Own kundli upload (module upload)
 
 | # | Question | Default applied | Why |

@@ -67,6 +67,18 @@ Computed once per report by one function `windows(chart, type)`; every section r
 Two types may produce the same window only if their core and target sets coincide; then print
 "the same planets speak for both matters" [A].
 
+### 0.3 As implemented (`backend/findings/windows.py` `type_windows`, `backend/narrator/qa.py`)
+
+Differences from 0.2, each an app convention [A] logged in `docs/OPEN_QUESTIONS.md` (B210-B214):
+- A favourable piece must also lie in a `support` stretch of the report's one tone timeline, and a care piece in a
+  `prepare` stretch, so that no answer calls a month favourable that the month plan calls a time to prepare (A3).
+- Only the best 3 favourable and 2 care windows that reach at least 30 days ahead are printed.
+- Two types can print the same dates more often than "core and target sets coincide", because the tone timeline
+  narrows both alike; the reason sentence is printed whenever the printed dates are the same.
+- When the dates of an area section were already printed above, the section says so instead of repeating them.
+- The divisional chart of the type is always read: where no condition of the map on it is true, one sentence says
+  how the lord of the first primary house stands in it. It does not enter the verdict.
+
 ## 1. career_direction (tag `career_direction`)
 
 - Houses 10 (primary), 2, 11. Karakas: Sun, Mercury, Saturn (10th: Mercury per BPHS 32; Sun, Saturn [S]).

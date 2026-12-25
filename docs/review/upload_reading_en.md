@@ -18,89 +18,75 @@ Signs alone support your nature, the houses, the strength of the planets, the ho
 
 <!-- section: personality -->
 
-Asha, your nature carries good confidence and the courage to take the first step (lord of the house of self in the house of self).
+Asha, your nature carries good confidence and the courage to take the first step. People sense your self-assurance quickly, which helps you begin new things without waiting for permission. Alongside this, listen for a moment before deciding, and your boldness will persuade far more people. Warmth reaches others better when you put it into words as well as actions.
 
-People sense your self-assurance quickly, which helps you begin new things without waiting for permission (lord of the house of self in the house of self). Alongside this, listen for a moment before deciding, and your boldness will persuade far more people (Ruchaka yoga: Mars). In the same direction, warmth reaches others better when you put it into words as well as actions (Moon: Capricorn sign).
-
-You feel at home with the matters of this area and can manage them in your own way (Mars: own sign). Added to this, visible kindness combined with punctual delivery builds a dependable reputation (Moon: house of work). Also, children or students can thrive under your encouragement when you show them how you think (Sun: house of intellect).
-
-Creative and organisational talent can shine when you take full ownership (Sun: Leo sign). Along the way, you can protect and encourage people who are unsure by going first yourself (Mars: house of self).
+Self-reliance is a real asset here, letting you build something stable without waiting for permission. Ideas mature well when you test them on a small scale before presenting them widely.
 
 This week, pick one of your strengths and use it every day.
+
+Based on: lord of the house of self in the house of self; Ruchaka yoga: Mars; Moon: Capricorn sign; Mars: own sign; Sun: house of intellect.
 
 ## Career and work direction
 
 <!-- section: career -->
 
-Taking responsibility at work can bring you recognition and growth (lord of the house of work in the house of work).
+Taking responsibility at work can bring you recognition and growth. Professional command comes naturally, so take responsibility with confidence. Added to this, long projects favour your temperament, so plan in seasons and keep a steady pace. Visible kindness combined with punctual delivery builds a dependable reputation.
 
-Professional command comes naturally, so take responsibility with confidence (lord of the house of work in the house of work). On the same note, break learning goals into steps so that pressure stays manageable (lord of the house of service and routine in the house of intellect). What is more, accept slow early growth gracefully, because careful foundations serve you later (Shasha yoga: Saturn).
-
-Personal feelings stay out of office judgement when you sleep on sensitive replies (Moon: house of work). Likewise, time away from status concerns preserves your health and judgement (Rahu: house of work). Alongside this, friction in close ties eases when small complaints are raised early and softly (Venus: house of service and routine).
-
-Trust the methods that have worked for you, then teach them to someone who is still learning (Saturn: own sign). In the same direction, a shared study or work group may give your efforts in this area a welcome rhythm (Mercury: friendly sign).
+Regular skill updates keep your bold claims well supported. Tidying your workspace with something you love can improve a dull day.
 
 Spend 20 minutes a day building one skill your work needs.
+
+Based on: lord of the house of work in the house of work; Shasha yoga: Saturn; Moon: house of work; Rahu: house of work; Venus: house of service and routine.
 
 ## Money and financial growth
 
 <!-- section: money -->
 
-A clear spending plan will make your financial base strong (lord of the house of wealth in the house of service and routine).
+A clear spending plan will make your financial base strong. Break the matter into very small steps and let each completed step count as success. What is more, your own experience is a useful guide, especially when you also listen to one honest critic. Writing one short piece regularly helps you discover the value of your own voice.
 
-Avoid lending in haste, and put any arrangement with relatives in writing (lord of the house of wealth in the house of service and routine). Added to this, professional effort can deliver strong rewards, so set your sights high (lord of the house of gains in the house of work). Also, good company and kind guidance can give this area the support that helps it flourish (Venus: debilitated).
-
-Self-reliance is a real asset here, letting you build something stable without waiting for permission (Saturn: own sign). Along the way, a weekly call to a sibling or old friend renews supportive ties (Jupiter: house of courage). On the same note, a discussion partner can help you form a firm and fair view (Jupiter: Gemini sign).
-
-Fussiness eases when you enjoy one experience without rating it (Venus: Virgo sign). What is more, tidying your workspace with something you love can improve a dull day (Venus: house of service and routine).
+Scattered optimism steadies when you keep a single main goal visible. Self-acceptance grows by writing one thing you like about yourself daily.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
+
+Based on: Venus: debilitated; Saturn: own sign; Jupiter: house of courage; Jupiter: Gemini sign; Venus: Virgo sign.
 
 ## Learning and education
 
 <!-- section: learning -->
 
-You understand and pick up new things well (lord of the house of intellect in the house of intellect).
+You understand and pick up new things well. Study a skill connected to your work so that sharp thinking has concrete material. Likewise, interest in ancestry, old places or inner study may nourish you deeply. Trust the methods that have worked for you, then teach them to someone who is still learning.
 
-Your creative intelligence is abundant, so give it a serious project worthy of it (lord of the house of intellect in the house of intellect). Likewise, keep your workspace pleasant, since comfort supports your best performance (lord of the house of home and comfort in the house of work). Alongside this, study a skill connected to your work so that sharp thinking has concrete material (Budha-Aditya yoga: Sun-Mercury).
-
-Keeping home documents and repairs current prevents neglect through disinterest (Ketu: house of home and comfort). In the same direction, your own experience is a useful guide, especially when you also listen to one honest critic (Sun: own sign). Added to this, weighing fewer options at once lets you decide before the moment passes (Mercury: house of intellect).
-
-Asking for questions turns a fine speech into a real exchange (Mercury: Leo sign). Also, a project that bears your own signature can bring deep satisfaction and fair recognition (Sun: house of intellect).
+Knowledge deepens when you teach each new idea to someone else. Listening without preparing your reply can teach you something valuable.
 
 Choose one subject and study it for 30 minutes, three times a week.
+
+Based on: Budha-Aditya yoga: Sun-Mercury; Ketu: house of home and comfort; Sun: own sign; Mercury: house of intellect; Mercury: Leo sign.
 
 ## Family and relationships
 
 <!-- section: family -->
 
-Warmth at home and close relationships give you support (lord of the house of home and comfort in the house of work).
-
-Use your sense of care in leadership, and teams are likely to respond well (lord of the house of home and comfort in the house of work). Along the way, pay the smallest due first and let that success carry you into the next one (lord of the house of wealth in the house of service and routine). On the same note, being fully present at mealtimes assures family that you care (Ketu: house of home and comfort).
-
-Break the matter into very small steps and let each completed step count as success (Venus: debilitated). What is more, career paths become clearer when you choose one direction and review it every few months (Moon: house of work).
-
-Clear agreements and patience make partnership more rewarding (lord of the house of partnership in the house of service and routine).
-
-Replace one habitual complaint with a clear and gentle request (lord of the house of partnership in the house of service and routine). Likewise, steady growth is open to you here through one simple habit practised without harsh self-judgement (Venus: debilitated). Alongside this, moderation in sweets and late nights supports your comfort and clear skin (Venus: house of service and routine).
-
-Self-acceptance grows by writing one thing you like about yourself daily (Venus: Virgo sign).
+Warmth at home and close relationships give you support.
 
 Keep one evening a week fully for your family.
+
+## Marriage and partnership
+
+<!-- section: partnership -->
+
+Clear agreements and patience make partnership more rewarding.
+
+Once a week, listen to your partner fully without interrupting.
 
 ## Health habits, mind and daily routine
 
 <!-- section: health_mind -->
 
-A steady routine keeps your energy and peace of mind (lord of the house of self in the house of self).
+A steady routine keeps your energy and peace of mind. Support is within reach here, and asking for it plainly makes it far easier to receive. Also, flashes of temper shrink if you step outside and count your breaths.
 
-Your own judgement is a reliable guide, so take the lead in matters that shape your life (lord of the house of self in the house of self). In the same direction, keep a playful pursuit that has nothing to do with competing (lord of the house of service and routine in the house of intellect). Added to this, your tact can dissolve workplace tension and turn rivals into partners (Venus: house of service and routine).
+Fix one time in your daily routine this week, and see a doctor about any health concern.
 
-You can protect your gains in this area by checking the basics at regular intervals (Mars: own sign). Also, support is within reach here, and asking for it plainly makes it far easier to receive (Mercury: friendly sign). Along the way, the public can warm to you, which favours work in care, hospitality, teaching or communication (Moon: house of work).
-
-Planned leisure reminds you that joy is not a reward to be postponed (Moon: Capricorn sign).
-
-Sleep on time and breathe deeply for 10 minutes; see a doctor about any health concern.
+Based on: Mercury: friendly sign; Mars: Aries sign.
 
 ## Planets that stand together
 
