@@ -24,6 +24,9 @@ def sun_times(jd_ut: float, lat: float, lon: float) -> tuple[float | None, float
     """(sunrise that began the current vedic day, the sunset after it, the next sunrise)."""
     eph = get_ephemeris()
     before = eph.next_sun_event(jd_ut - 1.05, lat, lon, "rise")
+    if before is not None and before > jd_ut:  # sunrise drifts fast at high latitudes: look further back
+        earlier = eph.next_sun_event(jd_ut - 2.1, lat, lon, "rise")
+        before = earlier if earlier is not None and earlier <= jd_ut else None
     if before is None:
         return None, None, None
     following = eph.next_sun_event(before + 0.1, lat, lon, "rise")

@@ -1,0 +1,54 @@
+# Settings of the Part B computations (PROMPT 10). Sources and alternatives: docs/owner/RESEARCH_LOG.md.
+panchang:
+  # moon_house: Moon's house from the lagna (1,6,11 gold; 2,5,9 silver; 3,7,10 copper; 4,8,12 iron); off: not shown.
+  paya_method: moon_house
+
+dasha_table:
+  years: 120
+
+manglik:
+  houses: [1, 2, 4, 7, 8, 12]          # some schools leave out 2 (or use 1 as well as 4, 7, 8, 12 only)
+  references: [lagna, moon, venus]
+  cancellations:                       # id -> source shown in the astrologer view
+    mars_own_sign: "Muhurta Chintamani tradition (secondary sources only)"
+    mars_exalted: "Muhurta Chintamani tradition (secondary sources only)"
+    mars_in_leo: "Widely published exception (secondary sources only)"
+    mars_in_aquarius: "Widely published exception (secondary sources only)"
+    house_sign_exception: "Muhurta Chintamani tradition, house-and-sign exceptions (secondary sources only)"
+    jupiter_conjunct: "Widely published exception (secondary sources only)"
+    jupiter_aspect: "Widely published exception (secondary sources only)"
+    moon_conjunct: "Widely published exception, Chandra-Mangala (secondary sources only)"
+
+kalsarpa:
+  basis: degree              # degree | sign (sign: a planet in a node's sign counts as inside)
+  partial_max_outside: 1     # planets allowed on the other side and still called partial; 0 turns partial off
+  both_directions: true      # false: only Rahu-to-Ketu counts
+
+yogas:
+  adhi_min_benefics: 3
+  dasha_age_from: 0          # a planet's Mahadasha "occurs in life" if it overlaps these ages
+  dasha_age_to: 80
+  shadbala_strong_ratio: 1.2
+  points:
+    combust: -2
+    debilitated: -2          # in the birth chart (not counted for Neecha Bhanga)
+    exalted_or_own: 1
+    d9_debilitated: -2
+    d9_enemy: -1
+    shadbala_strong: 1
+    shadbala_weak: -1        # ratio below 1
+    kendra_trikona: 1
+    dusthana: -1             # not counted for Vipareeta Raja
+    benefic_aspect: 1
+    malefic_aspect: -1
+    dasha_in_life: 1
+    no_dasha_in_life: -1
+  strong_from: 2.0           # mean score of the yoga's planets
+  weak_below: 0.0
+
+sensitivity:
+  minutes: 5                 # recompute at this much before and after
+  approximate_minutes: 15    # used when the birth time is "about +-15 minutes"
+  dasha_shift_days: 30       # a bigger shift of dasha dates is worth a note
+  near_sun_event_minutes: 20
+  lagna_edge_degrees: 1.0

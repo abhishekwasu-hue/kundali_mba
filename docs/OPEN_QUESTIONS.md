@@ -235,3 +235,15 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B194 | Native review of mantra names, stotra choice and grain names in mr/hi | Unverified flag until reviewed. | Needs an astrologer and native reader. |
 | B195 | BPHS names some stotras only inside fear-laden verses (Mrityunjaya for Saturn) | Name the practice only, never the context. | No-fear rules. |
 | B196 | Career field lists modernise Phaladeepika 5 and drop its unsavoury items | As listed in QUESTION_MAP 1. | Wording is ours; astrologer to confirm. |
+## Part B computations (PROMPT 10; settings in `config/report_b.yaml`)
+
+| No. | Question | Default taken | To confirm |
+|---|---|---|---|
+| B170 | Paya method | By the Moon's house from the lagna; not shown without a birth time. | Astrologer: keep, use the nakshatra method, or drop. |
+| B171 | Mangal dosha houses, references, cancellations | 1,2,4,7,8,12 from lagna, Moon and Venus; all eight cancellations; all afflicted references must be cancelled for "present with cancellation". | Astrologer. |
+| B172 | Kalsarpa definition | By degree, both directions; partial = exactly one planet outside. | Astrologer. |
+| B173 | Yoga strength weights | +/-1 or 2 per factor, mean over the yoga's planets; strong from 2.0, weak below 0. Dasha "in life" = Mahadasha within ages 0-80. Nodes and yoga members do not count as aspecting. | Astrologer. |
+| B174 | Extra yogas | Adhi needs all three benefics in 6/7/8 from the Moon; added ids are not in `chart.yogas` until names and texts exist. | Astrologer; narrator owner. |
+| B175 | Birth-time doubt | 5 minutes (15 for "approximate"); dasha shift noted from 30 days; near sunrise/sunset 20 minutes; lagna edge 1 degree. | Owner. |
+| B176 | No sunrise on the day (very high latitude) | Weekday of the civil date, marked `civil_no_sunrise`. Births are limited to 66.5 degrees. | Astrologer. |
+| B177 | Without a birth time, the dasha table | Not shown at all (start dates could be years out). | Owner. |

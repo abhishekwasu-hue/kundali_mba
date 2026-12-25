@@ -38,3 +38,14 @@ Findings (text read in the OCR copies):
 - Not found in the texts checked (marked secondary): D4 as property chart, 12th/9th and Rahu for foreign travel, Mars as land karaka, Mercury as trade karaka, weekday fasting, name mantras, "gomed"/cat's eye. Saravali and Jataka Parijata were not consulted.
 Decision: docs/narrator/QUESTION_MAP.md (verdict thresholds and window scoring are our own conventions) and docs/narrator/REMEDIES.md (no animal, gold or weapon gifts; no fear results; gem line off by default).
 Applied: docs/narrator/.
+## Q: Rules for the Part B report sections (PROMPT 10) - 25 Dec 2026
+"Secondary" = only secondary sources seen; chapter numbers of BPHS follow Santhanam and were taken from contents listings, verses not checked.
+- Vaar from local sunrise; tithi, yoga, karana: Surya Siddhanta ch. 2 (already in the engine). Checked against Swiss Ephemeris.
+- Varna, vashya, yoni, gana, nadi: the tables already used for guna milan (Muhurta Chintamani tradition, secondary). Yoni and gana agree with PyJHora.
+- Paya: by the Moon's house from the lagna (1,6,11 gold; 2,5,9 silver; 3,7,10 copper; 4,8,12 iron). Secondary (astrology sites); no classical text found. A nakshatra-based method also exists; no agreed table found.
+- Vimshottari: BPHS ch. 46, 51. D9, D10: BPHS ch. 6-7.
+- Mangal dosha houses 1,2,4,7,8,12 from lagna, Moon, Venus, and the cancellations: secondary only. A Muhurta Chintamani verse is quoted by one site (Mars in 4th/7th in Aries/Cancer); not verified in a primary text. Lists differ widely between schools.
+- Kalsarpa: later tradition, not in BPHS (owner's statement in PROMPT 10; no primary source found). Full/partial definitions: practitioner convention only. PyJHora's test (sign based, full only) agrees with `basis: sign`.
+- Sunapha, Anapha, Durudhara, Adhi: Brihat Jataka ch. 13, BPHS ch. 36-37. Vesi, Vosi, Ubhayachari: BPHS ch. 38. Amala: BPHS ch. 36. Vasumati, Saraswati, Shakata: Phaladeepika ch. 6. All secondary (listings and transcriptions).
+- Yoga strength points and thresholds: the factors are those of PROMPT 10 B6; the weights are our own, not classical.
+Links: https://archive.org/download/BPHSEnglish/BPHS%20-%201%20RSanthanam.pdf ; https://jagannathhora.com/mangal-dosha-cancellation-rules/ ; https://www.drikpanchang.com/jyotisha/mangal-dosha/mangal-dosha-calculator.html ; https://www.anytimeastro.com/blog/astrology/meaning-of-paya-in-astrology/
