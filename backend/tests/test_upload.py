@@ -6,10 +6,10 @@ import io
 import json
 import random
 import zipfile
+import zlib
 from datetime import timedelta
 
 import pytest
-from PIL import Image
 from pypdf import PdfReader, PdfWriter
 from sqlalchemy import select
 
@@ -34,9 +34,18 @@ POSITIONS = {"lagna": 6, "planets": PLANET_SIGNS}
 
 
 def picture(kind: str = "PNG", size=(40, 30)) -> bytes:
-    out = io.BytesIO()
-    Image.new("RGB", size, "white").save(out, kind)
-    return out.getvalue()
+    """A small picture built by hand: the server only reads the size from the header."""
+    width, height = size
+    if kind == "PNG":
+        header = b"IHDR" + width.to_bytes(4, "big") + height.to_bytes(4, "big") + bytes([8, 2, 0, 0, 0])
+        ihdr = (13).to_bytes(4, "big") + header + zlib.crc32(header).to_bytes(4, "big")
+        return b"\x89PNG\r\n\x1a\n" + ihdr + bytes(4) + b"IEND" + zlib.crc32(b"IEND").to_bytes(4, "big")
+    if kind == "JPEG":
+        frame = b"\xff\xc0\x00\x0b\x08" + height.to_bytes(2, "big") + width.to_bytes(2, "big") + b"\x01\x01\x11\x00"
+        return b"\xff\xd8" + frame + b"\xff\xda\x00\x02\xff\xd9"
+    body = bytes(4) + (width - 1).to_bytes(3, "little") + (height - 1).to_bytes(3, "little")
+    chunk = b"VP8X" + len(body).to_bytes(4, "little") + body
+    return b"RIFF" + (4 + len(chunk)).to_bytes(4, "little") + b"WEBP" + chunk
 
 
 def blank_pdf(pages: int = 1, password: str = "") -> bytes:
