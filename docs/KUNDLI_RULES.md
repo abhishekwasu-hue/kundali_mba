@@ -80,6 +80,17 @@ Never guarantee a result ("100%", "certainly will").
 A period called favourable in one section must not be called difficult in another. The same concept always uses the same
 glossary word (`docs/language/glossary.json`).
 
+How the code keeps this (change order 10, A1-A7):
+
+- Every dated window comes from one tone timeline, `backend/findings/windows.py` (`tone_timeline`, `subject_windows`,
+  `monthly_plan`, `coming_phases`). No section works out dates of its own.
+- A period is shown with its real start and end, "continues" when it runs past what the section looks at.
+- A dasha period is named with its level through `i18n.period_name` / `i18n.dasha_label`, and a dignity through
+  `i18n.dignity_name` (one table, `engine.positions.dignity`).
+- The month plan starts on the report date and gives the date of every change inside a month.
+- Planet scores are for the astrologer only; the customer gets the reasons in plain words. A house's /10 carries a line
+  that says what it is made of.
+
 ## 11. Checklist before a report is released
 
 - [ ] Every planet, house, sign, dasha and date in the text exists in the data.

@@ -247,3 +247,13 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B175 | Birth-time doubt | 5 minutes (15 for "approximate"); dasha shift noted from 30 days; near sunrise/sunset 20 minutes; lagna edge 1 degree. | Owner. |
 | B176 | No sunrise on the day (very high latitude) | Weekday of the civil date, marked `civil_no_sunrise`. Births are limited to 66.5 degrees. | Astrologer. |
 | B177 | Without a birth time, the dasha table | Not shown at all (start dates could be years out). | Owner. |
+
+## Part A fixes A1-A7 (PROMPT 10)
+
+| No. | Question | Default taken | To confirm |
+|---|---|---|---|
+| B200 | Tone of a month and of a window | One timeline for the whole report (`backend/findings/windows.py`): the Antardasha's tone, split where Sade Sati or Ashtama Shani runs. The month plan no longer takes its tone from the Pratyantar lord (it still names it and gives its advice), so neighbouring months are more often alike. The old "more than half under Saturn" rule is gone: the Saturn stretch itself is "prepare". | Astrologer: should the Pratyantar lord move the tone? If so it goes into `tone_timeline`, never into one section. |
+| B201 | Dates of a window | A window shows the real start of the period it comes from, even when that is in the past, and its real end; "continues" when the end is past what the section looks at (5 years for windows, 10 for dasha tables). | Owner. |
+| B202 | "When / this year" answers | They say whether a favourable window falls in the asked time and point to the one printed list, instead of printing a second, cut list. | Owner. |
+| B203 | Windows without a birth time | Whole calendar months in which Jupiter's transit touches the houses, looked back three years for the real start. | Astrologer. |
+| B204 | Levels in Yogini and Char dasha | The app names their rows महादशा / अंतर्दशा like Vimshottari. | Astrologer. |
