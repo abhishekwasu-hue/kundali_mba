@@ -1,0 +1,247 @@
+"""The explanation of a kundli known only by its signs: the lagna sign and the sign of each of the nine planets, as
+the person reads them from their own chart. It says what signs alone support (lagna, houses, dignity, house lords,
+conjunctions and the yogas that need no degrees) and nothing about time: no dasha, no transit periods, no
+nakshatra-pada, no divisional chart. Written from the same interpretation library as the full report."""
+
+import hashlib
+import json
+from functools import cache
+from pathlib import Path
+
+import yaml
+
+from backend import i18n
+from backend.findings.builder import YOGA_AREAS
+from backend.findings.scoring import config
+from backend.narrator.composer import Item, _Composer, connectives, phrases
+from backend.narrator.library import library
+from backend.narrator.schema import Analysis, Paragraph, Section
+from engine.constants import PLANETS, SIGN_LORDS, SIGNS
+from engine.models import Planet
+from engine.positions import dignity
+from engine.yogas.evaluate import evaluate_yogas
+
+AREAS = {
+    "personality": ("personality",), "career": ("career",), "money": ("money",), "learning": ("learning",),
+    "family": ("family", "relationships"), "health_mind": ("health_mind",),
+}  # fmt: skip
+# how far (in signs) the inner planets can stand from the Sun
+FROM_SUN = {"mercury": 1, "venus": 2}
+_BANDS = {"exalted": "strong", "own": "strong", "debilitated": "weak", "enemy": "weak"}
+
+
+@cache
+def texts() -> dict:
+    return yaml.safe_load((Path(__file__).parent / "signs_phrases.yaml").read_text(encoding="utf-8"))
+
+
+@cache
+def gifts() -> dict:
+    raw = yaml.safe_load((Path(__file__).parent / "transit_phrases.yaml").read_text(encoding="utf-8"))
+    return {p: texts()["moon_gift"] if p == "moon" else raw["planets"][p]["gift"] for p in PLANETS}
+
+
+def apart(a: int, b: int) -> int:
+    return min((a - b) % 12, (b - a) % 12)
+
+
+def impossible(planets: dict[str, int]) -> str | None:
+    """The message code of a set of positions no sky can show."""
+    if (planets["rahu"] - planets["ketu"]) % 12 != 6:
+        return "uploadNodes"
+    for planet, limit in FROM_SUN.items():
+        if apart(planets[planet], planets["sun"]) > limit:
+            return f"upload{planet.title()}"
+    return None
+
+
+def dignity_of(planet: str, sign: int) -> str:
+    """Moolatrikona is a stretch of degrees; by the sign alone it is the planet's own sign."""
+    value = dignity(planet, sign)
+    return ("own" if SIGN_LORDS[sign] == planet else "exalted") if value == "moolatrikona" else value
+
+
+class _Signs(_Composer):
+    def __init__(self, lagna: int, planets: dict[str, int], lang: str) -> None:  # no chart and no report
+        self.lagna, self.signs, self.lang = lagna, planets, lang
+        self.seed = hashlib.sha256(json.dumps([lagna, *(planets[p] for p in PLANETS)]).encode()).hexdigest()
+        self.library, self.words = library(lang), connectives(lang)
+        self.used: set[str] = set()
+        self.links = 0
+        self.dignities = {p: dignity_of(p, planets[p]) for p in PLANETS}
+        points = {
+            p: Planet(
+                id=p, longitude=30 * s + 15, sign=s, degree=15, nakshatra=0, pada=1, speed=1, retrograde=False,
+                combust=False, house=self.house(p), lord_of=[], dignity=self.dignities[p], baladi="yuva",
+            )
+            for p, s in planets.items()
+        }  # fmt: skip
+        self.yogas = [y for y in evaluate_yogas(points, lagna) if y.status == "present"]
+
+    def house(self, planet: str) -> int:
+        return (self.signs[planet] - self.lagna) % 12 + 1
+
+    def lord(self, house: int) -> str:
+        return SIGN_LORDS[(self.lagna + house - 1) % 12]
+
+    def band(self, planet: str) -> str:
+        return _BANDS.get(self.dignities[planet], "medium")
+
+    def lord_item(self, n: int, rank: int = 0) -> Item:
+        lord = self.lord(n)
+        placed = self.house(lord)
+        reason = self.why("lord", house=self.house_name(n), placed=self.house_name(placed))
+        return Item(f"lord_{n}_in_{placed}", self.band(lord), reason, (lord,), rank)
+
+    def placed_item(self, planet: str, rank: int = 2) -> Item:
+        n = self.house(planet)
+        reason = self.why("house", planet=self.planet(planet), house=self.house_name(n))
+        return Item(f"{planet}_house_{n}", self.band(planet), reason, (planet,), rank)
+
+    def sign_item(self, planet: str, rank: int = 7) -> Item:
+        sign = self.signs[planet]
+        reason = self.why("sign", planet=self.planet(planet), sign=i18n.sign(sign, self.lang))
+        return Item(f"{planet}_sign_{SIGNS[sign]}", self.band(planet), reason, (planet,), rank)
+
+    def dignity_items(self, planet: str, rank: int = 6) -> list[Item]:
+        value = self.dignities[planet]
+        if value == "neutral":
+            return []
+        if any(y.id == "neecha_bhanga" and y.planets[0] == planet for y in self.yogas):
+            value = "neecha_bhanga"
+        name = (
+            i18n.name("yogas", value, self.lang) if value == "neecha_bhanga"
+            else i18n.name("terms", _TERMS[value], self.lang)
+        )  # fmt: skip
+        reason = self.why("dignity", planet=self.planet(planet), value=name)
+        return [Item(f"dignity_{value}", self.band(planet), reason, (planet,), rank)]
+
+    def yoga_items(self, area: str) -> list[Item]:
+        out = []
+        for y in self.yogas:
+            if YOGA_AREAS[y.id] != area:
+                continue
+            dainya = y.id == "parivartana" and y.detail == "dainya"
+            key = "yoga_parivartana_dainya" if dainya else f"yoga_{y.id}"
+            why = self.why("yoga", yoga=i18n.name("yogas", y.id, self.lang),
+                           planets="-".join(map(self.planet, y.planets)))  # fmt: skip
+            out.append(Item(key, "medium", why, tuple(y.planets), 1))
+        return out
+
+    def say(self, *path) -> str:
+        node = texts()
+        for key in path:
+            node = node[key]
+        return node[self.lang]
+
+    def stop(self) -> str:
+        return "।" if self.lang == "hi" else "."
+
+    def opener(self, area: str, name: str) -> str:
+        lord = self.lord(config()["areas"][area]["houses"][0])
+        polarity = "attention" if self.band(lord) == "weak" else "strength"
+        text = self.phrase("areas", area, polarity).format(name=name).rstrip(".।")
+        item = self.lord_item(config()["areas"][area]["houses"][0])
+        return f"{text} ({item.reason}){self.stop()}"
+
+    def area(self, sid: str, name: str) -> list[Paragraph]:
+        out = []
+        for area in AREAS[sid]:
+            spec = config()["areas"][area]
+            houses, karaka = spec["houses"], spec["karaka"]
+            items = [self.lord_item(n, 0) for n in houses] + self.yoga_items(area)
+            items += [self.placed_item(p, 2) for n in houses for p in PLANETS if self.house(p) == n]
+            if area == "personality":
+                items += [self.sign_item("moon", 1), self.sign_item("sun", 3), self.placed_item("moon", 4),
+                          self.placed_item("sun", 4)]  # fmt: skip
+            items += [self.placed_item(karaka, 4), self.sign_item(karaka, 5)]
+            for n in houses:
+                lord = self.lord(n)
+                items += self.dignity_items(lord, 3) + [self.sign_item(lord, 6), self.placed_item(lord, 6)]
+            items = sorted({i.key: i for i in items}.values(), key=lambda i: i.rank)
+            out.append(Paragraph(text=self.opener(area, name)))
+            out += self.paragraphs(self.take(items, 0, 90 if len(AREAS[sid]) > 1 else 140))
+        out.append(Paragraph(text=self.phrase("areas", AREAS[sid][0], "action").format(context="")))
+        return out
+
+    def together(self) -> list[Paragraph]:
+        out = []
+        for sign in range(12):
+            here = [p for p in PLANETS if self.signs[p] == sign]
+            if len(here) < 2:
+                continue
+            house = (sign - self.lagna) % 12 + 1
+            names = ", ".join(map(self.planet, here))
+            out.append(Paragraph(text=self.say("together").format(
+                gifts="; ".join(gifts()[p][self.lang] for p in here), planets=names,
+                sign=i18n.sign(sign, self.lang), house=self.house_name(house),
+            )))  # fmt: skip
+        if not out:
+            out.append(Paragraph(text=self.say("apart")))
+        out.append(Paragraph(text=self.say("together_action")))
+        return out
+
+    def intro(self) -> list[Paragraph]:
+        rows = [self.say("lagna_row").format(sign=i18n.sign(self.lagna, self.lang))]
+        rows += [
+            self.say("planet_row").format(
+                planet=self.planet(p), sign=i18n.sign(self.signs[p], self.lang), house=self.house_name(self.house(p))
+            )
+            for p in PLANETS
+        ]  # fmt: skip
+        return [Paragraph(text=self.say("intro")), Paragraph(text=" ".join(rows)), Paragraph(text=self.say("limits"))]
+
+
+_TERMS = {
+    "exalted": "exalted", "own": "own_sign", "friend": "friend_sign", "enemy": "enemy_sign",
+    "debilitated": "debilitated",
+}  # fmt: skip
+
+
+def reading(lagna: int, planets: dict[str, int], name: str, lang: str) -> Analysis:
+    writer = _Signs(lagna, planets, lang)
+    first = (name.split() or [""])[0]
+    sections = [Section(id="given", title=writer.say("titles", "given"), paragraphs=writer.intro())]
+    sections += [
+        Section(id=sid, title=phrases()["titles"][sid][lang], paragraphs=writer.area(sid, first)) for sid in AREAS
+    ]
+    sections.append(Section(id="together", title=writer.say("titles", "together"), paragraphs=writer.together()))
+    closing = phrases()["text"]["closing"][lang].format(name=first)
+    sections.append(Section(id="closing", title=phrases()["titles"]["closing"][lang],
+                            paragraphs=[Paragraph(text=closing)]))  # fmt: skip
+    return Analysis(sections=sections)
+
+
+NAME_SLOT = "{first}"  # stands for the first name while the text is checked
+
+
+def named(analysis: Analysis, first: str) -> Analysis:
+    for section in analysis.sections:
+        for paragraph in section.paragraphs:
+            paragraph.text = paragraph.text.replace(NAME_SLOT, first)
+    return analysis
+
+
+def compare(chart, lagna: int, planets: dict[str, int]) -> dict:
+    """Where the chart we compute differs from the one the person typed in, and what commonly causes it. Neither is
+    called wrong."""
+    ours = {"lagna": chart.lagna.sign, **{p: chart.planets[p].sign for p in PLANETS}}
+    theirs = {"lagna": lagna, **planets}
+    points = ["lagna", *PLANETS]
+    if chart.time_dependent:  # no birth time: our lagna is not a fact to set beside theirs
+        points = list(PLANETS)
+    differences = [{"point": p, "yours": theirs[p], "ours": ours[p]} for p in points if theirs[p] != ours[p]]
+    reasons = []
+    wrong = {d["point"] for d in differences}
+    if wrong & {"lagna"}:
+        reasons += ["time", "place"]
+    if "moon" in wrong:
+        reasons += ["time", "date"]
+    # near the edge of a sign a small difference of ayanamsa moves a planet across it
+    if any(
+        min(chart.planets[p].degree, 30 - chart.planets[p].degree) < 1.5 for p in wrong - {"lagna"}
+    ) or len(wrong - {"lagna", "moon"}) >= 3:  # fmt: skip
+        reasons.append("ayanamsa")
+    if wrong - {"lagna", "moon"} and "ayanamsa" not in reasons:
+        reasons += ["date", "ayanamsa"]
+    return {"differences": differences, "reasons": list(dict.fromkeys(reasons))}

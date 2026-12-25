@@ -24,6 +24,14 @@ period as the other consents (`consent_retention_days`), as proof of what was ag
 Not yet limited: the staff and money audit log (`audit_log`: random ids, the action, amounts, the reason a staff member
 typed) is append-only and nothing removes it. How long it must be kept is for the owner and a lawyer to decide.
 
+## Uploaded kundlis (module upload, flag `kundli_upload`)
+
+A photo or PDF of the person's own kundli (with whatever is written on it: name, birth details), the signs typed from
+it and the explanation made of them: `kundli_uploads`, encrypted, shown only to their owner, under the age and storage
+consents. Kept until the person deletes them; a guest's for `GUEST_RETENTION_DAYS`. They are in the data export, and go
+with account deletion and with erasure on withdrawing the storage consent. Nothing is sent to any other service: the
+text layer of a PDF is read on our server to fill in the form, and is not stored. Files are not logged.
+
 ## Protection
 
 - Application-level encryption (Fernet: AES-128-CBC with HMAC-SHA256) with `DATA_ENCRYPTION_KEY` from `.env`. A database

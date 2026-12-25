@@ -43,3 +43,5 @@ vastu_report: false
 vastu_experts: false
 vastu_modern: false
 vastu_map: false
+# Explain a kundli the person already has: photo or PDF, or the signs typed from it (docs/modules/upload.md). Free.
+kundli_upload: true

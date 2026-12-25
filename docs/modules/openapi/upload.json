@@ -1,0 +1,761 @@
+{
+ "components": {
+  "schemas": {
+   "BirthData": {
+    "properties": {
+     "birth_date": {
+      "format": "date",
+      "title": "Birth Date",
+      "type": "string"
+     },
+     "birth_time": {
+      "default": "12:00:00",
+      "format": "time",
+      "title": "Birth Time",
+      "type": "string"
+     },
+     "latitude": {
+      "maximum": 66.5,
+      "minimum": -66.5,
+      "title": "Latitude",
+      "type": "number"
+     },
+     "longitude": {
+      "maximum": 180.0,
+      "minimum": -180.0,
+      "title": "Longitude",
+      "type": "number"
+     },
+     "place_name": {
+      "default": "",
+      "maxLength": 200,
+      "title": "Place Name",
+      "type": "string"
+     },
+     "time_accuracy": {
+      "default": "exact",
+      "enum": [
+       "exact",
+       "approximate_15min",
+       "unknown"
+      ],
+      "title": "Time Accuracy",
+      "type": "string"
+     },
+     "time_standard": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Time Standard"
+     },
+     "utc_offset_minutes": {
+      "anyOf": [
+       {
+        "maximum": 900.0,
+        "minimum": -840.0,
+        "type": "number"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Utc Offset Minutes"
+     }
+    },
+    "required": [
+     "birth_date",
+     "latitude",
+     "longitude"
+    ],
+    "title": "BirthData",
+    "type": "object"
+   },
+   "CompareIn": {
+    "properties": {
+     "birth": {
+      "$ref": "#/components/schemas/BirthData"
+     },
+     "positions": {
+      "$ref": "#/components/schemas/Positions"
+     }
+    },
+    "required": [
+     "birth",
+     "positions"
+    ],
+    "title": "CompareIn",
+    "type": "object"
+   },
+   "HTTPValidationError": {
+    "properties": {
+     "detail": {
+      "items": {
+       "$ref": "#/components/schemas/ValidationError"
+      },
+      "title": "Detail",
+      "type": "array"
+     }
+    },
+    "title": "HTTPValidationError",
+    "type": "object"
+   },
+   "Planets": {
+    "properties": {
+     "jupiter": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Jupiter",
+      "type": "integer"
+     },
+     "ketu": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Ketu",
+      "type": "integer"
+     },
+     "mars": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Mars",
+      "type": "integer"
+     },
+     "mercury": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Mercury",
+      "type": "integer"
+     },
+     "moon": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Moon",
+      "type": "integer"
+     },
+     "rahu": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Rahu",
+      "type": "integer"
+     },
+     "saturn": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Saturn",
+      "type": "integer"
+     },
+     "sun": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Sun",
+      "type": "integer"
+     },
+     "venus": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Venus",
+      "type": "integer"
+     }
+    },
+    "required": [
+     "sun",
+     "moon",
+     "mars",
+     "mercury",
+     "jupiter",
+     "venus",
+     "saturn",
+     "rahu",
+     "ketu"
+    ],
+    "title": "Planets",
+    "type": "object"
+   },
+   "Positions": {
+    "properties": {
+     "lagna": {
+      "maximum": 11.0,
+      "minimum": 0.0,
+      "title": "Lagna",
+      "type": "integer"
+     },
+     "planets": {
+      "$ref": "#/components/schemas/Planets"
+     }
+    },
+    "required": [
+     "lagna",
+     "planets"
+    ],
+    "title": "Positions",
+    "type": "object"
+   },
+   "ReadingIn": {
+    "properties": {
+     "consent_age": {
+      "title": "Consent Age",
+      "type": "boolean"
+     },
+     "consent_storage": {
+      "title": "Consent Storage",
+      "type": "boolean"
+     },
+     "lang": {
+      "enum": [
+       "mr",
+       "hi",
+       "en"
+      ],
+      "title": "Lang",
+      "type": "string"
+     },
+     "name": {
+      "maxLength": 100,
+      "minLength": 1,
+      "title": "Name",
+      "type": "string"
+     },
+     "positions": {
+      "$ref": "#/components/schemas/Positions"
+     },
+     "upload_id": {
+      "anyOf": [
+       {
+        "maxLength": 32,
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Upload Id"
+     }
+    },
+    "required": [
+     "name",
+     "positions",
+     "lang",
+     "consent_age",
+     "consent_storage"
+    ],
+    "title": "ReadingIn",
+    "type": "object"
+   },
+   "ValidationError": {
+    "properties": {
+     "ctx": {
+      "title": "Context",
+      "type": "object"
+     },
+     "input": {
+      "title": "Input"
+     },
+     "loc": {
+      "items": {
+       "anyOf": [
+        {
+         "type": "string"
+        },
+        {
+         "type": "integer"
+        }
+       ]
+      },
+      "title": "Location",
+      "type": "array"
+     },
+     "msg": {
+      "title": "Message",
+      "type": "string"
+     },
+     "type": {
+      "title": "Error Type",
+      "type": "string"
+     }
+    },
+    "required": [
+     "loc",
+     "msg",
+     "type"
+    ],
+    "title": "ValidationError",
+    "type": "object"
+   }
+  }
+ },
+ "info": {
+  "title": "Own kundli upload",
+  "version": "1"
+ },
+ "openapi": "3.1.0",
+ "paths": {
+  "/api/v1/uploads": {
+   "get": {
+    "operationId": "list_uploads_api_v1_uploads_get",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "List Uploads",
+    "tags": [
+     "upload"
+    ]
+   },
+   "post": {
+    "description": "The file itself is the body (main.py allows it the larger size). It is checked by its content.",
+    "operationId": "upload_api_v1_uploads_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Upload",
+    "tags": [
+     "upload"
+    ]
+   }
+  },
+  "/api/v1/uploads/compare": {
+   "post": {
+    "description": "Where our chart differs from the one the person typed in. Nothing is stored.",
+    "operationId": "compare_api_v1_uploads_compare_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/CompareIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Compare",
+    "tags": [
+     "upload"
+    ]
+   }
+  },
+  "/api/v1/uploads/reading": {
+   "post": {
+    "description": "The explanation of the signs the person typed in, kept with the file when one is named.",
+    "operationId": "reading_api_v1_uploads_reading_post",
+    "parameters": [
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "requestBody": {
+     "content": {
+      "application/json": {
+       "schema": {
+        "$ref": "#/components/schemas/ReadingIn"
+       }
+      }
+     },
+     "required": true
+    },
+    "responses": {
+     "201": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Reading",
+    "tags": [
+     "upload"
+    ]
+   }
+  },
+  "/api/v1/uploads/{upload_id}": {
+   "delete": {
+    "operationId": "delete_upload_api_v1_uploads__upload_id__delete",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "upload_id",
+      "required": true,
+      "schema": {
+       "title": "Upload Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "204": {
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Delete Upload",
+    "tags": [
+     "upload"
+    ]
+   },
+   "get": {
+    "operationId": "get_upload_api_v1_uploads__upload_id__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "upload_id",
+      "required": true,
+      "schema": {
+       "title": "Upload Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Upload",
+    "tags": [
+     "upload"
+    ]
+   }
+  },
+  "/api/v1/uploads/{upload_id}/page/{number}": {
+   "get": {
+    "description": "A photo as it was sent; a page of a PDF as a picture, so that the app can show either.",
+    "operationId": "get_page_api_v1_uploads__upload_id__page__number__get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "upload_id",
+      "required": true,
+      "schema": {
+       "title": "Upload Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "path",
+      "name": "number",
+      "required": true,
+      "schema": {
+       "title": "Number",
+       "type": "integer"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Page",
+    "tags": [
+     "upload"
+    ]
+   }
+  },
+  "/api/v1/uploads/{upload_id}/pdf": {
+   "get": {
+    "operationId": "get_pdf_api_v1_uploads__upload_id__pdf_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "upload_id",
+      "required": true,
+      "schema": {
+       "title": "Upload Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "theme",
+      "required": false,
+      "schema": {
+       "default": "light",
+       "enum": [
+        "light",
+        "dark"
+       ],
+       "title": "Theme",
+       "type": "string"
+      }
+     },
+     {
+      "in": "query",
+      "name": "key",
+      "required": false,
+      "schema": {
+       "default": "",
+       "maxLength": 200,
+       "title": "Key",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Get Pdf",
+    "tags": [
+     "upload"
+    ]
+   }
+  },
+  "/api/v1/uploads/{upload_id}/pdf-key": {
+   "get": {
+    "operationId": "pdf_key_api_v1_uploads__upload_id__pdf_key_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "upload_id",
+      "required": true,
+      "schema": {
+       "title": "Upload Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Pdf Key",
+    "tags": [
+     "upload"
+    ]
+   }
+  }
+ }
+}

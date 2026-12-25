@@ -97,7 +97,10 @@ def intent(text: str, lang: str) -> tuple[str | None, int]:
 def on_subject(sentence: str, topic: str, lang: str) -> bool:
     """Whether a sentence speaks of the topic itself (content/questions/subjects.yaml)."""
     data, text = _data("subjects.yaml"), sentence.lower()
-    if any(_speaks(w, text, lang) for w in data["exclude"][lang].get(topic, ())):
+    excluded = data["exclude"][lang].get(topic, ())
+    if topic != "health":  # advice about the body is off the subject of every other question
+        excluded = (*excluded, *data["health_talk"][lang])
+    if any(_speaks(w, text, lang) for w in excluded):
         return False
     return any(_speaks(w, text, lang) for w in data[lang][topic])
 

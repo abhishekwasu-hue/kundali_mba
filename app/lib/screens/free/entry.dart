@@ -80,6 +80,7 @@ class FreeTools extends ConsumerWidget {
       for (final f in ['varshaphal', 'alerts', 'dasha_explorer', 'vargas']) on(f),
     ].contains(true);
     final tiles = [
+      if (on('kundli_upload')) (Icons.upload_file, l.uploadTitle, '/upload'),
       if (on('horoscope')) (Icons.wb_twilight, l.horoscope, '/horoscope'),
       if (on('matching')) (Icons.favorite_border, l.matching, '/matching'),
       if (on('muhurta')) (Icons.event_available_outlined, l.muhurta, '/muhurta'),

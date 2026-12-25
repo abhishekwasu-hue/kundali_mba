@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="{{ lang }}">
+<head>
+<meta charset="utf-8">
+<title>{{ t("kundliOf", name=name) }}</title>
+<style>
+{{ font_css }}
+{% set dark = theme == "dark" %}
+@page {
+  size: A4; margin: 18mm 15mm; background: {{ "#0F1226" if dark else "#FFFFFF" }};
+  @bottom-left { content: "{{ t('shortDisclaimer') }}"; font: 9pt Mukta; color: {{ "#C0C3DC" if dark else "#555A78" }}; }
+  @bottom-right { content: "{{ t('page') }} " counter(page{{ ", devanagari" if lang != "en" }}); font: 9pt Mukta; color: {{ "#C0C3DC" if dark else "#555A78" }}; }
+}
+html { -webkit-print-color-adjust: exact; }
+body { margin: 0; line-height: 1.55; color: {{ "#F4F2FA" if dark else "#1D2040" }};
+  background: {{ "#0F1226" if dark else "#FFFFFF" }};
+  font-family: {{ "Inter, Mukta" if lang == "en" else "Mukta, Inter" }}, sans-serif;
+  font-size: {{ "13pt" if lang == "en" else "15pt" }}; }
+h1, h2 { font-family: {{ "Inter" if lang == "en" else ("'Tiro " ~ lang ~ "', Mukta") | safe }}, serif; line-height: 1.35;
+  padding-top: .15em; break-after: avoid; }
+h1 { color: {{ "#FFB74D" if dark else "#A9540B" }}; font-size: 1.7em; margin: 0 0 .4em; overflow-wrap: anywhere; }
+h2 { color: {{ "#4DD0E1" if dark else "#00727F" }}; font-size: 1.3em; margin: 1.1em 0 .4em; }
+p { margin: .4em 0; text-align: justify; orphans: 3; widows: 3; }
+figure { width: 62%; margin: 0 auto; break-inside: avoid; }
+svg { width: 100%; height: auto; }
+.frame { fill: none; stroke: {{ "#FFB74D" if dark else "#A9540B" }}; stroke-width: 1.5; }
+.p { fill: {{ "#F4F2FA" if dark else "#1D2040" }}; font-size: 13px; }
+.n { fill: {{ "#C0C3DC" if dark else "#555A78" }}; font-size: 11px; }
+</style>
+</head>
+<body>
+<h1>{{ t("kundliOf", name=name) }}</h1>
+<figure>{{ chart }}</figure>
+{% for s in sections %}
+<h2>{{ s.title }}</h2>
+{% for p in s.paragraphs %}<p>{{ p.text }}</p>
+{% endfor %}
+{% endfor %}
+<p>{{ t("disclaimer") }}</p>
+</body>
+</html>

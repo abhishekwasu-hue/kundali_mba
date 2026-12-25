@@ -29,6 +29,8 @@ pages:
     - - What is stored
       - Your sign-in email or phone number, the birth details and questions you enter, your kundlis, your orders,
         wallet and invoices, chat messages with astrologers, and support tickets.
+    - - Uploaded kundlis
+      - A kundli file you upload (photo or PDF), the signs entered from it and the explanation are stored encrypted and used only to show and explain it to you. The text of a PDF is read on our server; the file is not sent to any outside service. You can delete it from the list on the upload page; deleting your account or erasing your stored data removes it too. A guest's file is removed after {guest_days} days. It is part of your download. Backups expire within 14 days.
     - - Protection
       - Birth details, contact details, messages and ticket text are stored encrypted.
     - - Consent
