@@ -7,10 +7,14 @@ from datetime import date
 import pytest
 from pydantic import ValidationError
 
+from backend.findings.transits import Reason
+from backend.findings.windows import monthly_plan, subject_windows
 from backend.narrator import audit
+from backend.narrator.composer import RulesNarrator
+from backend.narrator.validator import validate
 from engine.models import BirthInput
 from tests.regression_set import QUESTION_TYPES, QUOTAS, REJECTED, cases
-from tools.report_audit import LANGS, build_docs, static_checks
+from tools.report_audit import LANGS, build_docs, run, static_checks
 
 
 @pytest.fixture(scope="module")
@@ -64,7 +68,7 @@ def test_dates_are_read_back_in_every_language(lang):
 
 def test_a1_clipped_row_and_window_edge(built):
     full = built["en"][0]
-    row = dict(full.part1["dashas"][-1], end="2027-01-01")
+    row = dict(full.part1["dashas"][-1], end="2027-01-01", continues=False)
     clipped = doc(built, part1={**full.part1, "dashas": [row], "pratyantar": []})
     assert codes(audit.check_a1(clipped)) == {"table_end_clipped": 1}
     edge = doc(built, [section("money", "Good periods to move ahead: December 2026 - January 2027.")],
@@ -91,21 +95,31 @@ def test_a3_same_label_two_ranges(built):
 
 def test_a4_first_month_and_header(built):
     full = built["en"][0]
-    plan = doc(built, [s for s in full.sections if s["id"] == "plan_12m"])
-    assert {"first_month_before_report_date", "change_inside_month_not_shown"} <= set(codes(audit.check_a4(plan)))
+    plan = [s for s in full.sections if s["id"] == "plan_12m"]
+    assert not audit.check_a4(doc(built, plan))
+    first = full.report.months[0]
+    early = full.report.model_copy(update={"months": [first.model_copy(update={"start": first.start.replace(day=1)}),
+                                                       *full.report.months[1:]]})  # fmt: skip
+    silent = [section("plan_12m", *("No date here." for _ in full.report.months))]
+    found = set(codes(audit.check_a4(doc(built, silent, report=early))))
+    assert {"first_month_before_report_date", "change_inside_month_not_shown"} <= found
     header = {**full.part1["header"], "dasha": ["sun", "sun"]}
     assert "header_dasha_stale" in codes(audit.check_a4(doc(built, part1={**full.part1, "header": header})))
 
 
 def test_a5_a6_scores_and_vague_dignity(built):
     full = built["en"][0]
-    clean = {**full.part1, "focus": []}
-    assert not audit.check_a5(doc(built, part1=clean)) and not audit.check_a6(doc(built, part1=clean))
-    reasons = [{"code": c, "points": 3, "targets": []} for c in ("dasha", "dasha", "own_or_exalted")]
-    focus = [{"id": "jupiter", "score": 8, "reasons": reasons}]
-    found = codes(audit.check_a5(doc(built, part1={**full.part1, "focus": focus})))
-    assert set(found) == {"score_sent_to_app", "dasha_levels_same_label", "dignity_points_name_no_sign"}
-    vague = doc(built, [section("planets_now", "Its own or exalted sign helps.")], part1=clean)
+    assert not audit.check_a5(doc(built)) and not audit.check_a6(doc(built))
+    focus = [{"id": "jupiter", "score": 8, "reasons": []}]
+    assert set(codes(audit.check_a5(doc(built, part1={**full.part1, "focus": focus})))) == {"score_sent_to_app"}
+    assert "score_table_printed" in codes(audit.check_a5(doc(built, html="<th>Score</th>")))
+    # two dasha levels under one label, and a dignity point that names no sign
+    scored = next(s for s in full.report.transit.scores if s.planet == full.report.transit.focus[0])
+    reasons = [Reason(code="dasha", detail="mahadasha", points=3)] * 2
+    scores = [scored.model_copy(update={"reasons": reasons}) if s is scored else s for s in full.report.transit.scores]
+    twice = full.report.model_copy(update={"transit": full.report.transit.model_copy(update={"scores": scores})})
+    assert "dasha_levels_same_label" in codes(audit.check_a5(doc(built, report=twice)))
+    vague = doc(built, [section("planets_now", "Its own or exalted sign helps.")])
     assert codes(audit.check_a6(vague)) == {"own_or_exalted_text": 1}
 
 
@@ -134,4 +148,39 @@ def test_a10_a_plain_section_scores_full_marks(built):
 
 
 def test_static_texts_are_scanned():
-    assert {c for c, *_ in static_checks()} >= {"A5", "A6", "A8"}
+    assert not {c for c, *_ in static_checks()} & {f"A{n}" for n in range(1, 8)}
+
+
+def test_a1_to_a7_no_instance_over_a_sample_of_every_group():
+    """The gate of change order 10, Part A: every group of the regression set, all three languages."""
+    results = run(24, LANGS)
+    found = {(cls, code): 1 for r in results for cls, code, _, _ in r["counts"] if int(cls[1:]) <= 7}
+    assert not found and not any(r["errors"] for r in results)
+
+
+def test_one_timeline_feeds_every_window(built):
+    """A3: the month plan and every subject's windows are read from the report's one tone timeline."""
+    full = built["en"][0]
+    report, chart = full.report, full.chart
+    assert report.months == monthly_plan(chart, report.as_of, report.tones)
+    edges = {d for t in report.tones for d in (t.start, t.end)}
+    for subject in ("money", "career", "education"):
+        for window in subject_windows(chart, report.tones, report.as_of, subject):
+            assert {window.start, window.end} <= edges
+
+
+@pytest.mark.parametrize(
+    "text, problem",
+    [
+        ("Your Venus dasha helps.", "dasha without its level"),
+        ("Its own or exalted sign helps.", "vague dignity"),
+        ("Most of the month is calm.", "month told by its larger part"),
+    ],
+)
+def test_the_validator_rejects_what_the_reports_must_not_say(built, text, problem):
+    full = built["en"][0]
+    analysis = RulesNarrator().narrate(full.chart, full.report, full.person, "en")
+    assert not validate(analysis, "en", full.chart, full.transits, full.report, full.person)
+    analysis.sections[0].paragraphs[0].text = text
+    problems = validate(analysis, "en", full.chart, full.transits, full.report, full.person)
+    assert any(p.startswith(problem) for p in problems[analysis.sections[0].id])

@@ -15,10 +15,13 @@ from datetime import date, timedelta
 from functools import cache
 
 from backend import i18n
+from backend.app.part1 import focus_breakdown
 from backend.findings import Report
+from backend.findings.windows import SUBJECT_HOUSES, subject_windows, tone_timeline
 from backend.narrator import questions as topics_of
 from backend.narrator.composer import SENTENCE_END, connectives, phrases
 from backend.narrator.library import BANDS, library
+from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions
 from backend.narrator.schema import Person
 from engine.models import Chart, Transits
 from engine.positions import dignity
@@ -187,6 +190,13 @@ def real_boundaries(doc: Doc) -> set[tuple[int, int]]:
         for m in doc.chart.timeline:
             out |= {_ym(m.start), _ym(m.end)}
             out |= {_ym(d) for a in m.children for d in (a.start, a.end)}
+    else:  # without a birth time the periods are stretches of transit months, worked out again here
+        saturn = sorted({(s.start, s.end) for e in doc.transits.saturn_episodes for s in e.stays}
+                        | {(s.start, s.end) for s in doc.transits.saturn_periods})  # fmt: skip
+        tones = tone_timeline(doc.chart, doc.report.as_of, saturn)
+        for subject in SUBJECT_HOUSES:
+            windows = subject_windows(doc.chart, tones, doc.report.as_of, subject)
+            out |= {_ym(d) for t in windows for d in (t.start, t.end)}
     # a window may rightly stop where the month plan turns from one tone to the other (not at the plan's own edges)
     months = doc.report.months
     out |= {_ym(b.start) for a, b in zip(months, months[1:], strict=False) if a.tone != b.tone}
@@ -196,7 +206,6 @@ def real_boundaries(doc: Doc) -> set[tuple[int, int]]:
     return out
 
 
-CONTINUES = re.compile(r"continu|पुढेही|पुढे सुरू|आगे भी|जारी")
 
 
 def check_a1(doc: Doc) -> list[Issue]:
@@ -211,6 +220,10 @@ def check_a1(doc: Doc) -> list[Issue]:
         }  # fmt: skip
         for key in ("dashas", "pratyantar"):
             for row in doc.part1[key]:
+                if "continues" in row:
+                    past = today + timedelta(days=int(10 * 365.25) if key == "dashas" else 365)
+                    if row["continues"] != (row["end"] > str(past)):
+                        out.append(Issue("A1", "continues_mark_wrong", key, f"{row['lords']} {row['end']}"))
                 end = real.get((*row["lords"], row["start"]))
                 if end is None:
                     out.append(Issue("A1", "table_start_wrong", key, f"{row['lords']} from {row['start']}"))
@@ -219,11 +232,8 @@ def check_a1(doc: Doc) -> list[Issue]:
                     out.append(Issue("A1", "table_end_clipped", key, what))
     # the text: printed ranges against computed boundaries
     edges, real_months = window_edges(doc), real_boundaries(doc)
-    known = _recognisers(doc.lang)
     for s, _, p in _paragraphs(doc):
         text = p["text"]
-        if CONTINUES.search(text) or known["months_found"].search(text):
-            continue
         for span in spans_in(text, doc.lang):
             # ranges with days are transit stays (checked by date below); the year blocks of "coming years"
             # without a birth time are not astrological periods
@@ -237,23 +247,14 @@ def check_a1(doc: Doc) -> list[Issue]:
                 elif side == "end" and not doc.chart.time_dependent:
                     out.append(Issue("A1", "text_end_not_computed", s["id"], _short(f"{span.text} | {text}")))
         cut = {today + timedelta(days=DAYS_AHEAD): "transit_horizon", today - timedelta(days=DAYS_BACK): "lookback"}
+        stays = {d for x in doc.transits.stays for d in (x.start, x.end)}
         for d in full_dates(text, doc.lang):
-            if d in cut:
+            if d in cut and d not in stays:
                 out.append(Issue("A1", f"text_date_is_{cut[d]}", s["id"], _short(f"{d} | {text}")))
     return out
 
 
 # -- A2 dasha level names ---------------------------------------------------------------------------------------
-@cache
-def _dasha_pattern(lang: str) -> re.Pattern:
-    planets = "|".join(sorted((i18n.planet(p, lang) for p in _PLANETS), key=len, reverse=True))
-    word = r"(?:दशा|dasha\b|Dasha\b)"
-    # "X दशा" or "X-Y दशा": the words महादशा / अंतर्दशा / प्रत्यंतर दशा do not match. A single planet with
-    # "प्रत्यंतर दशा" carries its level.
-    return re.compile(rf"(?:(?:{planets})-)+(?:{planets})(?:\s+प्रत्यंतर|\s+pratyantar)?\s+{word}"
-                      rf"|(?<!-)(?:{planets})\s+{word}")  # fmt: skip
-
-
 _PLANETS = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu")
 
 
@@ -262,11 +263,6 @@ def _bare_pair(lang: str) -> re.Pattern:
     planets = "|".join(sorted((i18n.planet(p, lang) for p in _PLANETS), key=len, reverse=True))
     return re.compile(rf"<td>((?:{planets})(?:-(?:{planets})){{1,2}})(?=[< ])|दशा: ((?:{planets})-(?:{planets}))"
                       rf"|dasha: ((?:{planets})-(?:{planets}))")  # fmt: skip
-
-
-def dasha_mentions(text: str, lang: str) -> list[str]:
-    """Dasha mentions in running text that do not name their level."""
-    return [m[0] for m in _dasha_pattern(lang).finditer(text)]
 
 
 def check_a2(doc: Doc) -> list[Issue]:
@@ -303,7 +299,9 @@ def statements(doc: Doc) -> list[tuple[str, str, str, tuple[tuple, ...]]]:
                         continue
                     month = int(found[3]), _months(doc.lang)[found[2]]
                     spans = ((month, _plus_months(month, 1)),)
-                out.append(("general", tone, s["id"], spans))
+                # a change inside a month, told with its date, is a second tone of that month and no contradiction
+                subject = "change" if full_dates(sentence, doc.lang) and s["id"] == "plan_12m" else "general"
+                out.append((subject, tone, s["id"], spans))
                 continue
             if not spans:
                 continue
@@ -326,28 +324,34 @@ def check_a3(doc: Doc) -> list[Issue]:
     told = statements(doc)
     by_label: dict[tuple[str, str], dict[tuple, str]] = {}
     for subject, tone, section, spans in told:
-        if subject != "general":
+        if subject not in ("general", "change"):
             by_label.setdefault((subject, tone), {}).setdefault(spans, section)
     for (subject, tone), versions in by_label.items():
         if len(versions) > 1:
             text = " / ".join(f"{sec}: " + ", ".join(f"{a}..{b}" for a, b in sp) for sp, sec in versions.items())
             out.append(Issue("A3", "label_two_ranges", f"{subject}:{tone}", _short(text)))
     general: dict[tuple[int, int], dict[str, str]] = {}
+    changing: dict[tuple[int, int], set[str]] = {}
     for subject, tone, section, spans in told:
-        if subject == "general":
+        if subject in ("general", "change"):
             for a, b in spans:
                 for month in _between(a, b):
-                    general.setdefault(month, {})[tone] = section
+                    if subject == "change":
+                        changing.setdefault(month, set()).add(tone)
+                    else:
+                        general.setdefault(month, {})[tone] = section
     for month, seen in sorted(general.items()):
-        if len(seen) > 1:
+        if len(seen) > 1 and month not in changing:
             out.append(Issue("A3", "month_two_tones_in_plan", str(month), f"{seen}"))
             break
     for subject, tone, section, spans in told:
-        if subject == "general":
+        if subject in ("general", "change"):
             continue
         other = "prepare" if tone == "support" else "support"
-        clash = [m for a, b in spans for m in _between(a, b) if other in general.get(m, {})
-                 and tone not in general.get(m, {})]  # fmt: skip
+        clash = [
+            m for a, b in spans for m in _between(a, b)
+            if other in general.get(m, {}) and tone not in general.get(m, {}) and tone not in changing.get(m, ())
+        ]  # fmt: skip
         if clash:
             text = f"{section} calls {clash[0]} {tone} for {subject}; {general[clash[0]][other]} calls it {other}"
             out.append(Issue("A3", "window_against_plan", section, text))
@@ -355,9 +359,6 @@ def check_a3(doc: Doc) -> list[Issue]:
 
 
 # -- A4 report date ---------------------------------------------------------------------------------------------
-MAJORITY = re.compile(r"बहुतांश महिना|महिन्याचा मोठा भाग|महीने का (?:अधिकांश|बड़ा) हिस्सा|most of the month", re.I)
-
-
 def check_a4(doc: Doc) -> list[Issue]:
     out, chart, today = [], doc.chart, doc.report.as_of
     running = [] if chart.time_dependent else [p.lord for p in chart.running_dasha(today)]
@@ -395,22 +396,34 @@ def check_a4(doc: Doc) -> list[Issue]:
 
 
 # -- A5 internal scoring ----------------------------------------------------------------------------------------
+def _focus_scores(report: Report) -> list:
+    if report.transit is None:
+        return []
+    return [s for planet in report.transit.focus for s in report.transit.scores if s.planet == planet]
+
+
 ENGINE_LABELS = ("steps", "work")
 
 
 def check_a5(doc: Doc) -> list[Issue]:
     out = []
-    if i18n.t("focusScores", doc.lang) in doc.html:
-        out.append(Issue("A5", "score_table_printed", "pdf", i18n.t("focusScores", doc.lang)))
+    # the score table had these two column titles; the plain "why" list under the same heading does not
+    if f"<th>{i18n.t('score', doc.lang)}</th>" in doc.html or f"<th>{i18n.t('scoreFrom', doc.lang)}</th>" in doc.html:
+        out.append(Issue("A5", "score_table_printed", "pdf", i18n.t("score", doc.lang)))
     for row in doc.part1["focus"]:
-        codes = Counter(r["code"] for r in row["reasons"])
-        out.append(Issue("A5", "score_sent_to_app", "part1.focus", f"{row['id']}: score {row['score']}"))
-        if codes["dasha"] > 1:
-            what = f"{row['id']}: '{i18n.t('score_dasha', doc.lang)}' listed {codes['dasha']} times"
-            out.append(Issue("A5", "dasha_levels_same_label", "part1.focus", what))
-        if codes["own_or_exalted"]:
-            out.append(Issue("A5", "dignity_points_name_no_sign", "part1.focus",
-                             f"{row['id']}: '{i18n.t('score_own_or_exalted', doc.lang)}'"))  # fmt: skip
+        if {"score", "reasons", "points"} & set(row):
+            out.append(Issue("A5", "score_sent_to_app", "part1.focus", f"{row['id']}: score {row.get('score')}"))
+    # the astrologer's breakdown: every label once, and a dignity point names its sign
+    signs = [i18n.sign(i, doc.lang) for i in range(12)]
+    for row, scored in zip(focus_breakdown(doc.report, doc.lang), _focus_scores(doc.report), strict=False):
+        labels = [r["label"] for r in row["reasons"]]
+        for label, n in Counter(labels).items():
+            if n > 1:
+                what = f"{row['id']}: '{label}' listed {n} times"
+                out.append(Issue("A5", "dasha_levels_same_label", "part1.focus", what))
+        for reason, shown in zip(scored.reasons, labels, strict=True):
+            if reason.code == "dignity" and not any(x in shown for x in signs):
+                out.append(Issue("A5", "dignity_points_name_no_sign", "part1.focus", f"{row['id']}: '{shown}'"))
     labels = [connectives(doc.lang)["reason"][k] for k in ENGINE_LABELS]
     for s, _, p in _paragraphs(doc):
         for label in labels:
@@ -420,12 +433,6 @@ def check_a5(doc: Doc) -> list[Issue]:
 
 
 # -- A6 dignity wording -----------------------------------------------------------------------------------------
-VAGUE_DIGNITY = re.compile(
-    r"own or exalted|own/exalted|स्व(?:राशी|राशि)\s*(?:/|किंवा|या)\s*(?:उच्च)|अपनी या उच्च|स्वतःची किंवा उच्च", re.I
-)
-_DIGNITY_TERM = {"own": "own_sign", "friend": "friend_sign", "enemy": "enemy_sign", "neutral": "neutral_sign"}
-
-
 def check_a6(doc: Doc) -> list[Issue]:
     out = []
     for s, _, p in _paragraphs(doc):
@@ -436,8 +443,17 @@ def check_a6(doc: Doc) -> list[Issue]:
     for row in doc.part1["planets"]:
         p = doc.chart.planets[row["id"]]
         real = dignity(row["id"], p.sign, p.degree)
-        if row["dignity"] != _DIGNITY_TERM.get(real, real):
+        if row["dignity"] != i18n.DIGNITY_TERMS.get(real, real):
             out.append(Issue("A6", "dignity_wrong", "part1.planets", f"{row['id']}: {row['dignity']} != {real}"))
+    for scored in _focus_scores(doc.report):
+        now = next(x for x in doc.report.transit.planets if x.id == scored.planet)
+        for reason in scored.reasons:
+            if reason.code == "dignity":
+                sign, state = reason.detail.split(":")
+                real = dignity(scored.planet, int(sign), now.degree if int(sign) == now.sign else None)
+                if state != real:
+                    what = f"{scored.planet}: told {state}, is {real} in sign {sign}"
+                    out.append(Issue("A6", "dignity_wrong", "planets_now", what))
     return out
 
 

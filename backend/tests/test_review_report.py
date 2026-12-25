@@ -104,15 +104,14 @@ def test_rpt05_one_tone_for_a_period(lang):
         chart, _, report = computed(who)
         composer = _Composer(chart, report, Person(first_name="Asha"), lang)
         plan_end = report.months[-1].end
-        assert all(p.start >= plan_end for p in composer.later_phases())
-        for houses in ((10, 6), (4, 5), (7,)):
-            windows = composer.agreed(composer.windows(houses))
+        assert all(p.end > plan_end for p in report.phases)
+        for subject in ("career", "home", "marriage"):
+            windows = composer.windows(subject)
             for month in report.months:
-                told = {t.tone for t in windows if t.start < month.end and t.end > month.start}
-                assert month.tone == "support" or "support" not in told
-                assert month.tone == "prepare" or "prepare" not in {
-                    t.tone for t in windows if t.start <= month.start and t.end >= month.end
-                }
+                first = month.changes[0].start if month.changes else month.end
+                for start, end, tone in [(month.start, first, month.tone),
+                                         *((c.start, c.end, c.tone) for c in month.changes)]:  # fmt: skip
+                    assert {t.tone for t in windows if t.start < end and t.end > start} <= {tone}
 
 
 def test_rpt06_house_lines_follow_the_legend():

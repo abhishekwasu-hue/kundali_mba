@@ -8,6 +8,7 @@ from pathlib import Path
 
 from backend import i18n
 from backend.findings import Report
+from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions
 from backend.narrator.schema import Analysis, Person, section_ids
 from engine.models import Chart, Transits
 from engine.transits import DAYS_AHEAD, DAYS_BACK
@@ -93,7 +94,8 @@ class Facts:
                       for i in range(72)]  # fmt: skip
         for f in report.findings:
             dates += [d for t in f.timing for d in (t.start, t.end)]
-        dates += [d for t in report.months + report.phases for d in (t.start, t.end)]
+        dates += [d for t in report.months + report.phases + report.tones for d in (t.start, t.end)]
+        dates += [c.start for t in report.months for c in t.changes]
         dates += [d for s in transits.saturn_periods for d in (s.start, s.end)]
         dates += [d for e in transits.saturn_episodes for s in e.stays for d in (s.start, s.end)]
         dates += [e.date for e in transits.events]
@@ -251,7 +253,15 @@ def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | No
         for p in ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu")
     }
     names = "|".join(planets)
-    for a, b in re.findall(rf"({names})\s*-\s*({names})\s+(?:dasha|period|दशा|महादशा|अंतर्दशा)", text):
+    problems += [f"dasha without its level: {m}" for m in dasha_mentions(text, lang)]
+    if found := VAGUE_DIGNITY.search(text):
+        problems.append(f"vague dignity: {found[0]}")
+    if found := MAJORITY.search(text):
+        problems.append(f"month told by its larger part: {found[0]}")
+    chain = rf"({names})\s+(?:महादशा|Mahadasha)\s+–\s+({names})\s+(?:अंतर्दशा|Antardasha)"
+    pairs = re.findall(chain, text)
+    pairs += re.findall(rf"({names})\s*-\s*({names})\s+(?:dasha|period|दशा|महादशा|अंतर्दशा)", text)
+    for a, b in pairs:
         if (planets[a], planets[b]) not in facts.dasha_pairs:
             problems.append(f"no such dasha: {a}-{b}")
 
@@ -357,4 +367,17 @@ def validate(
         problems += _check_text(section.title if not section.id.startswith("question_") else "", lang, facts)
         if problems:
             out[section.id] = list(dict.fromkeys(problems))
+    for issue in _window_conflicts(analysis, lang):
+        sid = issue.where if issue.where in present else next(iter(sorted(present)), "")
+        out.setdefault(sid, []).append(f"{issue.code}: {issue.text}")
     return out
+
+
+def _window_conflicts(analysis: Analysis, lang: str) -> list:
+    """A3: one label, one set of dates, and no window against the month plan."""
+    from types import SimpleNamespace
+
+    from backend.narrator import audit  # here: the audit reads the composer, which this module must not need
+
+    sections = [s.model_dump() for s in analysis.sections]
+    return audit.check_a3(SimpleNamespace(lang=lang, sections=sections))

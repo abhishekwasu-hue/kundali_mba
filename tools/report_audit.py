@@ -54,6 +54,7 @@ CAUSES = {
                                      r"start=entered, end=end\)\)"),  # fmt: skip
     "text_date_is_lookback": ("engine/transits.py", r"entered, sign = start,"),
     "text_no_level": ("content/interpretations/mr/connectives.yaml", r"^  dasha:"),
+    "continues_mark_wrong": (_P, r'"continues":'),
     "table_no_level": ("backend/i18n/__init__.py", r"def dasha_label"),
     "label_two_ranges": (_C, r"def closers"),
     "window_against_plan": (_C, r"def best\("),
@@ -98,7 +99,8 @@ LIMITS = {
     "A3": "Windows are recognised from the current templates (phrases.yaml, connectives.yaml). Windows of different "
           "topics may differ by design; only the same label twice and clashes with the plan's tone are counted.",
     "A4": "Header, current flags and month plan are structural. 'Current' claims made in free prose are not parsed.",
-    "A5": "Score table, app data, labels and the two engine labels in brackets. Other internal wording is not sought.",
+    "A5": "Score table, app data, the astrologer breakdown's labels and the two engine labels in brackets. Other "
+          "internal wording is not sought.",
     "A6": "The vague phrase is searched as text; the planet table's dignity is compared with engine.positions.",
     "A7": "Structural. A house is counted when another with fewer bindus scores higher and no key line is printed.",
     "A8": "PARTIAL. Library sentences carry no topic tags, so 'other subject' is a keyword rule (subjects.yaml); "
@@ -213,7 +215,7 @@ def static_checks() -> list[tuple[str, str, str, int, str]]:
                 out.append(("A6", "-", str(path.relative_to(ROOT)), n, line.strip()[:120]))
     app = ROOT / "app/lib/screens/result.dart"
     for n, line in enumerate(app.read_text(encoding="utf-8").splitlines(), 1):
-        if "l.focusScores" in line:
+        if "l.scoreFrom" in line or "f['score']" in line:
             out.append(("A5", "-", "app/lib/screens/result.dart", n, "the app shows the focus-planet score table"))
     if not (ROOT / "docs/narrator/QUESTION_MAP.md").exists():
         out.append(("A8", "-", "docs/narrator/QUESTION_MAP.md", 0, "missing: no factor set per question type"))
@@ -262,14 +264,14 @@ def _cell(text: str) -> str:
     return text.replace("|", "\\|").replace("<", "&lt;")
 
 
-def write_report(results: list[dict], langs: tuple[str, ...], static: list) -> str:
+def write_report(results: list[dict], langs: tuple[str, ...], static: list, out_name: str = "") -> str:
     found = merge(results)
     total = found["total"]
     n = len(results)
     groups = Counter(r["group"] for r in results)
     out = [
-        "# Report audit (change order 10, before the fixes)", "",
-        "Written by `python tools/report_audit.py --out docs/review/REPORT_AUDIT.md`; do not edit by hand. "
+        f"# Report audit (change order 10, {'after' if 'AFTER' in out_name else 'before'} the fixes)", "",
+        f"Written by `python tools/report_audit.py --out docs/review/{out_name}`; do not edit by hand. "
         "Checks: `backend/narrator/audit.py`. Regression set: `tests/regression_set.py`.", "",
         f"Scanned: {n} births x {len(langs)} languages = {n * len(langs)} kundli reports, plus the ten A8 question "
         f"types for each ({n * len(langs) * len(QUESTION_TYPES)} answers). Groups: "
@@ -359,7 +361,7 @@ def main(argv: list[str] | None = None) -> int:
     low = sum(s["score"] < audit.QUALITY_MIN for r in results for s in r["scores"].values())
     print(f"cases {len(results)}, errors {errors}, reports below quality threshold {low}, static {len(static)}")
     if args.out:
-        args.out.write_text(write_report(results, langs, static), encoding="utf-8")
+        args.out.write_text(write_report(results, langs, static, args.out.name), encoding="utf-8")
     return 1 if args.check and (found["total"] or errors or low or static) else 0
 
 

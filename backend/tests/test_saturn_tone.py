@@ -14,7 +14,9 @@ def test_saturn_windows_are_never_called_favourable():
     windows = [f.timing[0] for f in report.findings if f.id.startswith("saturn_")]
     assert windows
     health = [t for f in report.findings if f.area == "health_mind" for t in f.timing]
-    for t in [*report.months, *health]:
+    months = [c for m in report.months for c in (m.model_copy(update={
+        "end": m.changes[0].start if m.changes else m.end}), *m.changes)]  # fmt: skip
+    for t in [*months, *health]:
         if t.tone == "support":
             assert not any(t.start < w.end and t.end > w.start for w in windows), (t.start, t.end)
 
