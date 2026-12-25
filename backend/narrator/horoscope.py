@@ -5,6 +5,7 @@ and passes them as `seen`; none of those is used again. When a pool has nothing 
 """
 
 import hashlib
+import re
 from datetime import date
 from typing import Literal
 
@@ -25,6 +26,13 @@ class HoroscopeFacts(BaseModel):
     bav: dict[str, int] = {}  # planet -> bindus where it is transiting; else TransitPlanet.bav_bindus
     dasha: str | None = None  # running mahadasha lord, None without a birth time
     pratyantar: str | None = None
+
+
+# words that only fit the day view ("आज" but not "आजार" or "आजी")
+ONE_DAY = re.compile(
+    r"\b(?:today|this morning|this evening|tonight)\b|(?<![\u0900-\u097f])(?:आज(?![\u0900-\u097f])|आजच|आजपासून)",
+    re.IGNORECASE,
+)
 
 
 def sentence_hash(text: str) -> str:
@@ -58,6 +66,8 @@ def compose(facts: HoroscopeFacts, lang: str, seen: set[str]) -> tuple[dict, set
         for pool in pools:
             for i in range(len(pool)):
                 text = pool[(start + i) % len(pool)]
+                if facts.period == "week" and ONE_DAY.search(text):
+                    continue
                 digest = sentence_hash(text)
                 if digest not in seen and digest not in used:
                     used.add(digest)
@@ -89,7 +99,10 @@ def compose(facts: HoroscopeFacts, lang: str, seen: set[str]) -> tuple[dict, set
     prefix = "h_day" if day else "h_long"
     parts: dict[str, list[str]] = {}
     if period in ("day", "week"):
-        parts["overview"] = pick("overview", by_house("h_moon_house", "moon"), t["h_day_open"])
+        # the week view skips sentences about one day, and may then fall back to the slower planets
+        slower = [by_house("h_sun_house", "sun", from_lagna=True), by_house("h_jupiter_house", "jupiter")]
+        parts["overview"] = pick("overview", by_house("h_moon_house", "moon"), t["h_day_open"],
+                                 *(slower if period == "week" else []))  # fmt: skip
     elif period == "month":
         parts["overview"] = pick("overview", by_house("h_sun_house", "sun", from_lagna=True), t["h_day_open"])
     else:

@@ -81,6 +81,7 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
 </table>
 {% else %}<p>{{ t("vastuRptNoCompass") }}</p>{% endif %}
 
+{% if results %}
 <h2>{{ t("vastuRptChecks") }}</h2>
 {% for category, rows in results.items() %}
 <h3>{{ t("vastuRptCat_" ~ category) }}</h3>
@@ -88,6 +89,7 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
 <div class="item"><span class="{{ r.band }}">{{ t("vastuRptBand_" ~ r.band) }}</span> · {{ r.text }}{% if r.fear_rewrite_text %}<br>{{ r.fear_rewrite_text }}{% endif %}</div>
 {% endfor %}
 {% endfor %}
+{% endif %}
 {% for line in unjudged %}<p class="legend">{{ line }}</p>{% endfor %}
 {% if not_checked %}<p class="legend">{{ t("vastuRptNotChecked", count=n(not_checked)) }}</p>{% endif %}
 
@@ -119,6 +121,7 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
 <h2>{{ t("vastuRptLadder") }}</h2>
 <ol><li>{{ t("vastuRptLadder1") }}</li><li>{{ t("vastuRptLadder2") }}</li><li>{{ t("vastuRptLadder3") }}</li></ol>
 
+{% if citations %}
 <h2>{{ t("vastuRptAppendix") }}</h2>
 <table>
   <tr><th>{{ t("vastuRptCategory") }}</th><th>{{ t("vastuRptSubject") }}</th><th>{{ t("vastuRptAppendix") }}</th></tr>
@@ -126,6 +129,7 @@ svg { width: 100%; height: auto; max-height: 200mm; font-family: Mukta, Inter, s
   <tr><td>{{ t("vastuRptCat_" ~ c.category) }}</td><td>{{ c.subject }}</td><td>{% for line in cite(c.basis, c.source_type) %}{% if loop.first %}{{ line }}{% else %}<div class="legend">{{ line }}</div>{% endif %}{% endfor %}</td></tr>
   {% endfor %}
 </table>
+{% endif %}
 <p>{{ t("vastuRptClosing") }}</p>
 <p class="note">{{ t("vastuDisclaimer") }}</p>
 </body>

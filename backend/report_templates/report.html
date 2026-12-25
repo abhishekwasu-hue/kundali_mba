@@ -20,7 +20,7 @@
 @page {
   size: A4; margin: 18mm 15mm 18mm; background: var(--bg);
   @top-left { content: "{{ t('appName') }}"; font: 10pt Mukta; color: var(--muted); }
-  @top-right { content: "{{ doc.name | replace('\\', ' ') | replace('"', "'") }}"; font: 10pt Mukta; color: var(--muted); }
+  @top-right { content: "{{ css(doc.name) }}"; font: 10pt Mukta; color: var(--muted); }
   @bottom-left { content: "{{ t('shortDisclaimer') }}"; font: 9pt Mukta; color: var(--muted); }
   @bottom-right { content: "{{ t('page') }} " counter(page{{ ", devanagari" if lang != "en" }}); font: 9pt Mukta; color: var(--muted); }
 }
@@ -30,7 +30,7 @@ body { margin: 0; color: var(--text); background: var(--bg); line-height: 1.55;
   font-size: {{ "13pt" if lang == "en" else "15pt" }}; }
 h1, h2, h3 { font-family: {{ "Inter" if lang == "en" else ("'Tiro " ~ lang ~ "', Mukta") | safe }}, serif; line-height: 1.35;
   padding-top: .15em; break-after: avoid; }
-h1 { color: var(--primary); font-size: 1.7em; margin: 0 0 .4em; }
+h1 { color: var(--primary); font-size: 1.7em; margin: 0 0 .4em; overflow-wrap: anywhere; }
 h2 { color: var(--teal); font-size: 1.3em; margin: 1.1em 0 .4em; border-bottom: 2px solid var(--line); }
 h3 { color: var(--green); font-size: 1.1em; margin: .9em 0 .3em; }
 .analysis h2:nth-of-type(3n+1) { color: var(--primary); }
@@ -140,7 +140,7 @@ svg { width: 100%; height: auto; }
 <td>{{ i18n.name("terms", "retrograde" if x.retrograde else "direct", lang) }}</td>
 {% if not unknown %}<td>{{ n(x.house_from_lagna) }}</td>{% endif %}<td>{{ n(x.house_from_moon) }}</td>
 <td>{{ n(x.bindus) if x.bindus is not none else "-" }}</td>
-<td>{% for h in x.hits %}{{ i18n.planet(h.point, lang) if h.point != "lagna" else i18n.name("terms", "lagna", lang) }} ({{ t("hitConjunct" if h.kind == "conjunct" else "hitAspect") }}){{ ", " if not loop.last }}{% else %}-{% endfor %}</td></tr>
+<td>{% for h in x.hits %}{{ i18n.planet(h.point, lang) if h.point != "lagna" else t("lagnaPoint") }} ({{ t("hitConjunct" if h.kind == "conjunct" else "hitAspect") }}){{ ", " if not loop.last }}{% else %}-{% endfor %}</td></tr>
 {% endfor %}
 </table></div>
 {% if part1.focus %}

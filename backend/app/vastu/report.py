@@ -42,14 +42,6 @@ def _room_label(kind: str, lang: str) -> str:
     return i18n.t(f"vastuRoom_{kind}", lang)  # the names the app uses
 
 
-def css_text(value: str) -> Markup:
-    """`value` for a quoted CSS string: no control characters, and CSS escapes, since a style element reads no
-    HTML entities. `<` is escaped so that nothing can close the element."""
-    bidi = "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
-    value = "".join(" " if unicodedata.category(c) in ("Cc", "Cs", "Zl", "Zp") or c in bidi else c for c in value)
-    return Markup(value.replace("\\", "\\\\").replace('"', '\\"').replace("<", "\\3C "))  # noqa: S704
-
-
 def _fmt(value: float) -> str:
     return f"{value:.1f}"
 
@@ -373,7 +365,7 @@ def render_html(data: dict, lang: str, font_css: str | None = None) -> str:
 
     html = _template().render(
         lang=lang, font_css=Markup(fonts), t=t, n=lambda v: i18n.num(v, lang), cite=cite,  # noqa: S704
-        d=lambda v: i18n.fmt_date(v, lang), svg=Markup(data["svg"]), css=css_text,  # noqa: S704
+        d=lambda v: i18n.fmt_date(v, lang), svg=Markup(data["svg"]), css=pdf.css_text,  # noqa: S704
         star_name=lambda index: i18n.nakshatra(index - 1, lang), **{k: v for k, v in data.items() if k != "svg"},
     )  # fmt: skip
     return pdf._plain_dashes(html, lang)

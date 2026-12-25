@@ -16,6 +16,7 @@ reason:
   retrograde: '{planet} वक्री'
   yoga: '{yoga}: {planets}'
   dasha: '{dasha} दशा'
+  pratyantar: '{dasha} प्रत्यंतर दशा'
   transit_lagna: '{planet} गोचर: {house}'
   transit_moon: '{planet} गोचर: चंद्र से {house}'
   sav: '{house}: सर्वाष्टकवर्ग बल'

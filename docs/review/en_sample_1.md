@@ -114,9 +114,9 @@ A simple monthly budget gives you a clear view and room to make sound choices (p
 
 <!-- section: plan_12m -->
 
-December 2026: a time to prepare and plan; focus on learning, writing and communication and keep the habit of writing one page a day. Review the household budget during this interval and correct small drifts (Mercury dasha).
+December 2026: a time to prepare and plan; focus on learning, writing and communication and keep the habit of writing one page a day. Review the household budget during this interval and correct small drifts (Mercury pratyantar).
 
-January 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. In the coming stretch, check that your plans reflect what you actually want (Venus dasha).
+January 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. In the coming stretch, check that your plans reflect what you actually want (Venus pratyantar).
 
 February 2027: a time to prepare and plan; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Reputation can build from your work, especially when you deliver a little before time (house of work: Sarvashtakavarga strength).
 
@@ -128,15 +128,15 @@ May 2027: a time to prepare and plan. Finish one pending piece of work before yo
 
 June 2027: a time to prepare and plan. Look at your weekly routine and protect one hour for what matters most. Check documents and upkeep regularly to keep your living arrangements running smoothly (house of home and comfort: Sarvashtakavarga strength).
 
-July 2027: a time to prepare and plan; focus on leadership and clear decisions and keep the habit of a regular early start. Explore property or vehicle options thoughtfully while clarity is on your side (Sun dasha).
+July 2027: a time to prepare and plan; focus on leadership and clear decisions and keep the habit of a regular early start. Explore property or vehicle options thoughtfully while clarity is on your side (Sun pratyantar).
 
-August 2027: a time to prepare and plan; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Keep travel and errands organised so your energy lasts the whole stretch (Moon dasha).
+August 2027: a time to prepare and plan; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Keep travel and errands organised so your energy lasts the whole stretch (Moon pratyantar).
 
 September 2027: a time to prepare and plan; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Fortune responds to preparation, so keep your qualifications and plans up to date (house of fortune: Sarvashtakavarga strength).
 
 October 2027: a time to prepare and plan. Break your main goal into two smaller steps and complete the first. Set a bold goal and share it, because helpful allies are likely to take interest (house of gains: Sarvashtakavarga strength).
 
-November 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of daily exercise. Proposals and joint ventures may receive a warmer hearing during this window (Mars dasha).
+November 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of daily exercise. Proposals and joint ventures may receive a warmer hearing during this window (Mars pratyantar).
 
 ## Coming years
 

@@ -26,6 +26,14 @@ _FONTS = [
 ]
 
 
+def css_text(value: str) -> Markup:
+    """`value` for a quoted CSS string: no control characters, and CSS escapes, since a style element reads no
+    HTML entities. `<` is escaped so that nothing can close the element."""
+    bidi = "\u202a\u202b\u202c\u202d\u202e\u2066\u2067\u2068\u2069"
+    value = "".join(" " if unicodedata.category(c) in ("Cc", "Cs", "Zl", "Zp") or c in bidi else c for c in value)
+    return Markup(value.replace("\\", "\\\\").replace('"', '\\"').replace("<", "\\3C "))  # noqa: S704
+
+
 @lru_cache(maxsize=1)
 def _font_css() -> str:
     faces = []
@@ -79,7 +87,7 @@ def render_html(document: dict, lang: str, theme: str = "light") -> str:
     charts = {k: Markup(charts_svg.north_chart(v, lang)) for k, v in part1["charts"].items()}  # noqa: S704
     html = _environment().get_template("report.html").render(
         lang=lang, theme=theme, font_css=Markup(_font_css()), doc=document, part1=part1, header=header,  # noqa: S704
-        birth=birth, charts=charts, t=t, d=d, n=n, i18n=i18n,
+        birth=birth, charts=charts, t=t, d=d, n=n, i18n=i18n, css=css_text,
         sav_svg=Markup(charts_svg.sav_chart(part1["sav"], lang)),  # noqa: S704
         shadbala_svg=Markup(charts_svg.shadbala_chart(part1["shadbala"], lang)) if part1["shadbala"] else "",  # noqa: S704
     )  # fmt: skip

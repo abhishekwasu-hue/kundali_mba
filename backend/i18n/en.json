@@ -49,6 +49,7 @@
  "timeUnknownNote": "The birth time is not known. So all houses are counted from the Moon sign, and no lagna, navamsa or dashamsha chart is shown. The nakshatra pada is worked out for 12 noon and is approximate. Dasha needs the birth time, so no current dasha and no dasha dates are given.",
  "timeUnknownDiffers": "On your birth day these change with the hour: {items}.",
  "strengthNeedsTime": "Shadbala and the strong or to-nurture verdicts of the planets depend on the birth time, so they are not given.",
+ "lagnaPoint": "ascendant",
  "timeApproxDiffers": "Your birth time is approximate. 15 minutes earlier or later, these change: {items}. Please check the time once.",
  "sens_lagna": "lagna sign",
  "sens_d9_lagna": "navamsa (D9) lagna",
