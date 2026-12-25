@@ -207,6 +207,22 @@ text:
     mr: "{start} ते {end}: {tone}; {focus} यांवर काम करा."
     hi: "{start} से {end}: {tone}; {focus} पर काम करें।"
     en: "{start} to {end}: {tone}; work on {focus}."
+  continues:
+    mr: "पुढेही सुरू"
+    hi: "आगे भी जारी"
+    en: "continues"
+  plan_now:
+    mr: "{date} रोजी {dasha} चालू आहे."
+    hi: "{date} को {dasha} चल रही है।"
+    en: "On {date}, {dasha} is running."
+  plan_change:
+    mr: "{date} पासून {dasha} सुरू होते; तेव्हापासून {tone}."
+    hi: "{date} से {dasha} शुरू होती है; तब से {tone}।"
+    en: "From {date}, {dasha} begins; from then it is {tone}."
+  plan_tone_change:
+    mr: "{date} पासून {tone}."
+    hi: "{date} से {tone}।"
+    en: "From {date} it is {tone}."
   best_periods:
     mr: "पुढाकारासाठी चांगले काळ: {periods}."
     hi: "कदम आगे बढ़ाने के लिए अच्छा समय: {periods}।"

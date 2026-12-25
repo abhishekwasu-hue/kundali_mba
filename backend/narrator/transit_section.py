@@ -14,7 +14,7 @@ from backend.narrator.schema import Paragraph, Person, Section
 from engine.constants import PLANETS
 from engine.models import Chart, TransitEvent, TransitPlanet
 from engine.positions import aspected_signs
-from engine.transits import CROSSING_PLANETS, DAYS_BACK
+from engine.transits import CROSSING_PLANETS
 
 KEY_DATES = "key_dates"
 MAX_KEY_DATES = 15
@@ -57,6 +57,29 @@ def event_text(event: TransitEvent, lang: str) -> str:
         degree=degree_text(event.degree, lang),
         point=point_name(event.point, lang) if event.point else "",
     )
+
+
+def plain_why(reasons: list[Reason], now: TransitPlanet, lang: str) -> list[str]:
+    """Why a planet matters, in plain words: up to three reasons, no codes or points. What holds only in a later sign
+    of the year is said as coming, not as present. The natal points are left to the paragraph that names them."""
+    out: list[str] = []
+    for r in sorted(reasons, key=lambda r: -r.points):
+        if r.code == "natal_hit":
+            continue
+        key, values, sign = r.code, {}, None
+        if r.code == "dasha" and r.detail == "antardasha_coming":
+            key = "dasha_coming"
+        elif r.code == "dignity":
+            number, state = r.detail.split(":")
+            key, sign = f"dignity_{state}", int(number)
+        elif r.code in ("bindus_high", "bindus_low"):
+            sign = int(r.detail)
+        if sign is not None and sign != now.sign:
+            key, values = f"{key}_later", {"sign": i18n.sign(sign, lang)}
+        sentence = phrases()["why"][key][lang].format(**values)
+        if sentence not in out:
+            out.append(sentence)
+    return out[:3]
 
 
 def _capital(text: str) -> str:
@@ -107,7 +130,7 @@ class _Writer:
         )  # fmt: skip
 
         score = next(s for s in self.transit.scores if s.planet == planet)
-        why = " ".join(self.why(score.reasons, now))
+        why = " ".join(self.why(score.reasons, now))  # plain words: the points stay internal (A5)
         current = self.say("focus", "now").format(
             theme=self.theme(self.house(now.sign)), sign=i18n.sign(now.sign, lang),
             degree=degree_text(now.degree, lang), now=self.say("planets", planet, "now"), why=why,
@@ -136,19 +159,7 @@ class _Writer:
         return out
 
     def why(self, reasons: list[Reason], now: TransitPlanet) -> list[str]:
-        """Up to three reasons. What holds only in a later sign of the year is said as coming, not as present.
-        The natal points are left to the paragraph that names them."""
-        out: list[str] = []
-        for r in sorted(reasons, key=lambda r: -r.points):
-            if r.code == "natal_hit":
-                continue
-            key, values = r.code, {}
-            if r.code in ("own_or_exalted", "bindus_high", "bindus_low") and int(r.detail) != now.sign:
-                key, values = f"{r.code}_later", {"sign": i18n.sign(int(r.detail), self.lang)}
-            sentence = self.say("why", key).format(**values)
-            if sentence not in out:
-                out.append(sentence)
-        return out[:3]
+        return plain_why(reasons, now, self.lang)
 
     def dates(self, planet: str) -> str:
         lang = self.lang
@@ -199,8 +210,7 @@ class _Writer:
     def past(self, past: Window, ahead: Window | None) -> str:
         lang = self.lang
         meaning = self.say("points", past.point) if past.point else self.theme(self.house(past.sign))
-        clipped = past.start <= self.today - timedelta(days=DAYS_BACK)  # began before the year looked at
-        text = self.say("focus", "past_until" if clipped else "past").format(
+        text = self.say("focus", "past").format(
             start=i18n.fmt_date(past.start, lang), end=i18n.fmt_date(past.end, lang), meaning=meaning
         )
         if ahead:

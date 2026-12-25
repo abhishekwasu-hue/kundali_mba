@@ -9,16 +9,17 @@ from datetime import date, timedelta
 from pydantic import BaseModel
 
 from backend.findings.scoring import config, lord_of
-from engine.constants import EXALTATION, NODE_EXALTATION, PLANETS, SIGN_LORDS
+from engine.constants import PLANETS
 from engine.models import Chart, SignStay, TransitEvent, TransitPlanet, Transits
-from engine.positions import aspected_signs
+from engine.positions import aspected_signs, dignity
 from engine.transits import DAYS_AHEAD, double_transits
 
 RANKED = tuple(p for p in PLANETS if p != "moon")
 
 
 class Reason(BaseModel):
-    # dasha, natal_hit, own_or_exalted, double_transit, bindus_high, bindus_low, natal_yoga, lagna_lord, slow_planet
+    # dasha (detail: the level), natal_hit (the points), dignity (detail "sign:dignity"), double_transit,
+    # bindus_high, bindus_low (the sign), natal_yoga, lagna_lord, slow_planet. Internal: never printed as they are.
     code: str
     detail: str = ""
     points: float
@@ -167,12 +168,13 @@ def score_planets(chart: Chart, transits: Transits) -> list[PlanetScore]:
             add("natal_hit", min(table["per_point"] * len(hit), table["max"]), ",".join(hit))
 
         for sign in occupied:
-            exalted = NODE_EXALTATION.get(planet, EXALTATION.get(planet, (None,))[0])
+            # the degree is known for the sign it is in now; a coming sign is judged as a whole
+            state = dignity(planet, sign, now.degree if sign == now.sign else None)
             houses = {(sign - chart.moon_sign) % 12 + 1}
             if not chart.time_dependent:
                 houses.add((sign - chart.lagna.sign) % 12 + 1)
-            if (SIGN_LORDS[sign] == planet or sign == exalted) and houses & set(cfg["good_houses"]):
-                add("own_or_exalted", cfg["own_or_exalted_kendra_trikona"], str(sign))
+            if state in ("exalted", "moolatrikona", "own") and houses & set(cfg["good_houses"]):
+                add("dignity", cfg["own_or_exalted_kendra_trikona"], f"{sign}:{state}")
                 break
 
         if planet in ("jupiter", "saturn") and doubled:

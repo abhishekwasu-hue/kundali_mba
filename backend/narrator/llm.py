@@ -145,6 +145,9 @@ Language: {language}. {address}
   preparation periods with their dates, practical steps, and one or two clearly illustrative generic examples.
 - plan_12m: one paragraph for each of the 12 months in data.months, with focus, preparation and one habit.
 - coming_years: one line for each entry of data.phases.
+- Name every dasha period with its level ("Saturn Mahadasha – Mercury Antardasha"; महादशा, अंतर्दशा, प्रत्यंतर दशा),
+  never only "Mercury dasha". Where a month has "changes", give each date and what begins then. A period keeps its
+  own start and end dates, one label never gets two sets of dates, and a dignity is named as exactly one.
 - If data.chart.time_unknown is true: name no dasha anywhere; keep the draft's month and year lines (there are no
   data.phases) and its note that dasha needs the birth time.
 - family covers family and relationships. health_mind is lifestyle only.

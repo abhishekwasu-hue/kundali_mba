@@ -5,11 +5,9 @@ from datetime import date, timedelta
 from backend import i18n
 from backend.findings import Report
 from backend.narrator.composer import phrases
+from backend.narrator.transit_section import plain_why
 from engine.constants import PLANETS, SEVEN, SIGNS
 from engine.models import Chart, Transits
-
-# engine dignity value -> glossary term
-_DIGNITY = {"own": "own_sign", "friend": "friend_sign", "enemy": "enemy_sign", "neutral": "neutral_sign"}
 
 
 def _chart_data(chart: Chart, lagna_sign: int | None, signs: dict[str, int]) -> dict:
@@ -31,14 +29,14 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
     unknown = chart.time_dependent
     timeline = [] if unknown else chart.timeline
     dashas = [
-        {"lords": [m.lord, a.lord], "start": str(a.start), "end": str(min(a.end, horizon)),
-         "current": a.start <= today < a.end}
+        {"lords": [m.lord, a.lord], "start": str(a.start), "end": str(a.end),
+         "current": a.start <= today < a.end, "continues": a.end > horizon}
         for m in timeline for a in m.children if a.end > today and a.start < horizon
     ]  # fmt: skip
     year_end = today + timedelta(days=365)
     pratyantar = [
         {"lords": [m.lord, a.lord, p.lord], "start": str(p.start), "end": str(p.end),
-         "current": p.start <= today < p.end}
+         "current": p.start <= today < p.end, "continues": p.end > year_end}
         for m in timeline for a in m.children for p in a.children if p.end > today and p.start < year_end
     ]  # fmt: skip
     status = next((e for e in transits.saturn_episodes if any(s.current for s in e.stays)), None)
@@ -67,7 +65,7 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
         "planets": [
             {
                 "id": p.id, "sign": p.sign, "degree": round(p.degree, 2), "nakshatra": p.nakshatra, "pada": p.pada,
-                "house": p.house, "lord_of": p.lord_of, "dignity": _DIGNITY.get(p.dignity, p.dignity),
+                "house": p.house, "lord_of": p.lord_of, "dignity": i18n.DIGNITY_TERMS.get(p.dignity, p.dignity),
                 "retrograde": p.retrograde,
                 "combust": p.combust,
                 # Shadbala changes with the hour: no verdict without a birth time
@@ -92,17 +90,44 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
              "hits": [{"point": h.point, "kind": h.kind} for h in t.hits]}
             for t in transits.planets
         ],  # fmt: skip
+        # why each focus planet matters, in plain words; the scores behind it are for the astrologer only (A5)
         "focus": [] if report.transit is None else [
-            {"id": s.planet, "score": s.score, "reasons": [
-                {"code": r.code, "points": r.points,
-                 "targets": r.detail.split(",") if r.code == "natal_hit" else []}
-                for r in s.reasons
-            ]}
+            {"id": s.planet, "why": " ".join(plain_why(s.reasons, _now(transits, s.planet), lang))}
             for planet in report.transit.focus for s in report.transit.scores if s.planet == planet
         ],  # fmt: skip
         "saturn_status": None if status is None else
             {"kind": status.kind, "start": str(status.start), "end": str(status.end)},  # fmt: skip
     }
+
+
+def _now(transits: Transits, planet: str):
+    return next(t for t in transits.planets if t.id == planet)
+
+
+def focus_breakdown(report: Report, lang: str) -> list[dict]:
+    """The focus planets' points with a label for each, for the astrologer's view only. The two dasha levels have
+    their own labels and a dignity point names the sign and the dignity it is for."""
+    if report.transit is None:
+        return []
+
+    def label(reason) -> str:
+        if reason.code == "dasha":
+            return i18n.t(f"score_dasha_{reason.detail}", lang)
+        if reason.code == "dignity":
+            sign, state = reason.detail.split(":")
+            return f"{i18n.sign(int(sign), lang)}: {i18n.dignity_name(state, lang)}"
+        if reason.code in ("bindus_high", "bindus_low"):
+            return f"{i18n.t(f'score_{reason.code}', lang)} ({i18n.sign(int(reason.detail), lang)})"
+        if reason.code == "natal_hit":
+            names = [i18n.name("terms", "lagna", lang) if x == "lagna" else i18n.planet(x, lang)
+                     for x in reason.detail.split(",")]  # fmt: skip
+            return f"{i18n.t('score_natal_hit', lang)} ({', '.join(names)})"
+        return i18n.t(f"score_{reason.code}", lang)
+
+    return [
+        {"id": s.planet, "score": s.score, "reasons": [{"label": label(r), "points": r.points} for r in s.reasons]}
+        for planet in report.transit.focus for s in report.transit.scores if s.planet == planet
+    ]  # fmt: skip
 
 
 def _house_band(sav: int) -> str:

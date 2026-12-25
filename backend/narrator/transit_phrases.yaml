@@ -117,9 +117,9 @@ focus:
     hi: "उसकी दृष्टि इन विषयों पर भी पड़ती है: {themes}। इन पर भी थोड़ा ध्यान दें।"
     en: "It also looks towards {themes}, so give these some attention too."
   dates:
-    mr: "या तारखा लक्षात ठेवा: {events}. सध्या {dasha} दशा चालू आहे ({until} पर्यंत), प्रत्येक तारीख त्या वेळी चालू असलेली दशा लक्षात घेऊन पाहा."
-    hi: "ये तारीखें याद रखें: {events}। अभी {dasha} दशा चल रही है ({until} तक), हर तारीख को उस समय की दशा के संदर्भ में देखें।"
-    en: "Keep these dates in mind: {events}. The {dasha} dasha is running now (until {until}), so read each date with the dasha of its time."
+    mr: "या तारखा लक्षात ठेवा: {events}. सध्या {dasha} चालू आहे ({until} पर्यंत), प्रत्येक तारीख त्या वेळी चालू असलेली दशा लक्षात घेऊन पाहा."
+    hi: "ये तारीखें याद रखें: {events}। अभी {dasha} चल रही है ({until} तक), हर तारीख को उस समय की दशा के संदर्भ में देखें।"
+    en: "Keep these dates in mind: {events}. {dasha} is running now (until {until}), so read each date with the dasha of its time."
   dasha_own:
     mr: "हाच ग्रह सध्याच्या दशेचा स्वामी आहे, म्हणून वरील तारखांना होणारे बदल तुमच्यासाठी अधिक ठळक ठरू शकतात."
     hi: "यही ग्रह अभी की दशा का स्वामी है, इसलिए ऊपर की तारीखों के बदलाव आपके लिए अधिक स्पष्ट हो सकते हैं।"
@@ -137,13 +137,13 @@ focus:
     hi: "पिछले बारह महीनों में इससे मिलता-जुलता दौर नहीं था, इसलिए इस अनुभव को नए सिरे से देखें।"
     en: "The last twelve months held no comparable period, so treat this one as fresh and note what you observe."
   next_dasha:
-    mr: "{start} पासून {dasha} दशा सुरू होते ({until} पर्यंत), त्यामुळे त्यानंतरच्या तारखा ती दशा लक्षात घेऊन पाहा."
-    hi: "{start} से {dasha} दशा शुरू होती है ({until} तक), इसलिए उसके बाद की तारीखें उस दशा के संदर्भ में देखें।"
-    en: "From {start} the {dasha} dasha takes over (until {until}), for the dates that fall in it."
+    mr: "{start} पासून {dasha} सुरू होते ({until} पर्यंत), त्यामुळे त्यानंतरच्या तारखा ती दशा लक्षात घेऊन पाहा."
+    hi: "{start} से {dasha} शुरू होती है ({until} तक), इसलिए उसके बाद की तारीखें उस दशा के संदर्भ में देखें।"
+    en: "From {start}, {dasha} takes over (until {until}), for the dates that fall in it."
   no_dates:
-    mr: "पुढील अठरा महिन्यांत त्याच्या स्थितीत मोठा बदल नाही. सध्या {dasha} दशा चालू आहे ({until} पर्यंत), त्यामुळे सातत्य ठेवणे सर्वात उपयोगी ठरेल."
-    hi: "अगले अठारह महीनों में उसकी चाल में कोई बड़ा बदलाव नहीं है। अभी {dasha} दशा चल रही है ({until} तक), इसलिए निरंतरता रखना सबसे उपयोगी रहेगा।"
-    en: "Its course does not change much in the next eighteen months. The {dasha} dasha is running now (until {until}), so steadiness will serve you best."
+    mr: "पुढील अठरा महिन्यांत त्याच्या स्थितीत मोठा बदल नाही. सध्या {dasha} चालू आहे ({until} पर्यंत), त्यामुळे सातत्य ठेवणे सर्वात उपयोगी ठरेल."
+    hi: "अगले अठारह महीनों में उसकी चाल में कोई बड़ा बदलाव नहीं है। अभी {dasha} चल रही है ({until} तक), इसलिए निरंतरता रखना सबसे उपयोगी रहेगा।"
+    en: "Its course does not change much in the next eighteen months. {dasha} is running now (until {until}), so steadiness will serve you best."
   dates_only:
     mr: "या तारखा लक्षात ठेवा: {events}."
     hi: "ये तारीखें याद रखें: {events}।"
@@ -156,10 +156,6 @@ focus:
     mr: "{start} ते {end} या दिवसांतही अशीच ग्रहस्थिती होती; तेव्हा {meaning} यांच्याशी संबंधित बाबी अधिक सक्रिय वाटल्या असतील."
     hi: "{start} से {end} तक भी ऐसी ही ग्रह-स्थिति थी; तब इन बातों ({meaning}) में हलचल अधिक महसूस हुई होगी।"
     en: "From {start} to {end} a similar pattern was present; {meaning} may have felt more active then."
-  past_until:
-    mr: "{end} पर्यंतच्या मागील महिन्यांतही अशीच ग्रहस्थिती होती; तेव्हा {meaning} यांच्याशी संबंधित बाबी अधिक सक्रिय वाटल्या असतील."
-    hi: "{end} तक के पिछले महीनों में भी ऐसी ही ग्रह-स्थिति थी; तब इन बातों ({meaning}) में हलचल अधिक महसूस हुई होगी।"
-    en: "In the months up to {end} a similar pattern was present; {meaning} may have felt more active then."
   again:
     mr: "अशीच स्थिती {start} ते {end} या दिवसांत पुन्हा येते, म्हणून त्या अनुभवाचा उपयोग करा."
     hi: "ऐसी ही स्थिति {start} से {end} तक फिर आएगी, इसलिए उस अनुभव से मिली सीख का उपयोग करें।"
@@ -179,18 +175,38 @@ why:
     mr: "त्याचीच दशा चालू असल्याने हा परिणाम अधिक महत्त्वाचा ठरतो."
     hi: "उसी की दशा चलने से यह असर अधिक महत्त्वपूर्ण हो जाता है।"
     en: "Its own dasha is running, which makes this matter more."
-  own_or_exalted:
-    mr: "स्वतःच्या किंवा उच्च राशीतील शुभ स्थान त्याला चांगले बळ देते."
-    hi: "अपनी या उच्च राशि और शुभ भाव में होने से उसे अच्छा बल मिलता है।"
-    en: "Its own or exalted sign, in a helpful house, gives it good strength."
+  dasha_coming:
+    mr: "येत्या वर्षभरात त्याची अंतर्दशा सुरू होत असल्याने हा परिणाम अधिक महत्त्वाचा ठरतो."
+    hi: "आने वाले वर्ष में उसकी अंतर्दशा शुरू हो रही है, इसलिए यह असर अधिक महत्त्वपूर्ण हो जाता है।"
+    en: "Its Antardasha begins within the coming year, which makes this matter more."
+  dignity_exalted:
+    mr: "सध्या तो आपल्या उच्च राशीत आणि शुभ स्थानात असल्याने त्याला चांगले बळ मिळते."
+    hi: "अभी वह अपनी उच्च राशि और शुभ भाव में है, इसलिए उसे अच्छा बल मिलता है।"
+    en: "It is in its exalted sign, in a helpful house, which gives it good strength."
+  dignity_moolatrikona:
+    mr: "सध्या तो आपल्या मूलत्रिकोण राशीत आणि शुभ स्थानात असल्याने त्याला चांगले बळ मिळते."
+    hi: "अभी वह अपनी मूलत्रिकोण राशि और शुभ भाव में है, इसलिए उसे अच्छा बल मिलता है।"
+    en: "It is in its moolatrikona sign, in a helpful house, which gives it good strength."
+  dignity_own:
+    mr: "सध्या तो स्वतःच्या राशीत आणि शुभ स्थानात असल्याने त्याला चांगले बळ मिळते."
+    hi: "अभी वह अपनी ही राशि और शुभ भाव में है, इसलिए उसे अच्छा बल मिलता है।"
+    en: "It is in its own sign, in a helpful house, which gives it good strength."
   double_transit:
     mr: "येत्या वर्षभरात गुरू आणि शनी दोघेही महत्त्वाच्या स्थानांना चालना देतात, त्यामुळे ठोस पाऊल टाकण्याची संधी वाढते."
     hi: "आने वाले वर्ष में गुरु और शनि दोनों महत्त्वपूर्ण भावों पर असर डालते हैं, इसलिए कोई ठोस कदम उठाने का अच्छा मौका बनता है।"
     en: "Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step."
-  own_or_exalted_later:
-    mr: "येत्या वर्षभरात तो {sign} राशीत जाईल; ही त्याची स्वतःची किंवा उच्च रास अनुकूल स्थानात असल्याने तेव्हा चांगले बळ मिळेल."
-    hi: "आने वाले वर्ष में वह {sign} राशि में जाएगा; वह उसकी अपनी या उच्च राशि है और भाव भी अनुकूल है, इसलिए तब उसे अच्छा बल मिलेगा।"
-    en: "Within the coming year it moves to the {sign} sign, its own or exalted sign in a helpful house, which will give it good strength then."
+  dignity_exalted_later:
+    mr: "येत्या वर्षभरात तो {sign} या आपल्या उच्च राशीत, अनुकूल स्थानात जाईल, तेव्हा त्याला चांगले बळ मिळेल."
+    hi: "आने वाले वर्ष में वह अपनी उच्च राशि {sign} में, अनुकूल भाव में जाएगा, तब उसे अच्छा बल मिलेगा।"
+    en: "Within the coming year it moves to the {sign} sign, which is its exalted sign, in a helpful house, which will give it good strength then."
+  dignity_moolatrikona_later:
+    mr: "येत्या वर्षभरात तो {sign} या आपल्या मूलत्रिकोण राशीत, अनुकूल स्थानात जाईल, तेव्हा त्याला चांगले बळ मिळेल."
+    hi: "आने वाले वर्ष में वह अपनी मूलत्रिकोण राशि {sign} में, अनुकूल भाव में जाएगा, तब उसे अच्छा बल मिलेगा।"
+    en: "Within the coming year it moves to the {sign} sign, which is its moolatrikona sign, in a helpful house, which will give it good strength then."
+  dignity_own_later:
+    mr: "येत्या वर्षभरात तो {sign} या स्वतःच्या राशीत, अनुकूल स्थानात जाईल, तेव्हा त्याला चांगले बळ मिळेल."
+    hi: "आने वाले वर्ष में वह अपनी ही राशि {sign} में, अनुकूल भाव में जाएगा, तब उसे अच्छा बल मिलेगा।"
+    en: "Within the coming year it moves to the {sign} sign, which is its own sign, in a helpful house, which will give it good strength then."
   bindus_high_later:
     mr: "येत्या वर्षभरात तो {sign} राशीत जाईल, तिथे अष्टकवर्गात त्याला चांगले गुण आहेत."
     hi: "आने वाले वर्ष में वह {sign} राशि में जाएगा, जहाँ अष्टकवर्ग में उसे अच्छे अंक हैं।"
