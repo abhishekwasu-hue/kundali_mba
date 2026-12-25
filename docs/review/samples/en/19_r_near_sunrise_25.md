@@ -22,7 +22,7 @@ Inside it, the Rahu Antardasha ends on 11 December 2028.
 
 The present Saturn Pratyantar dasha lasts until 9 July 2027.
 
-The next favourable stretch to note is for career direction: February 2023 - April 2034 [continues], running now.
+A favourable stretch for career direction has already begun and is still on: February 2023 - April 2034 [continues].
 
 Neither Sade Sati nor Ashtama Shani is running on the report date.
 
@@ -149,9 +149,9 @@ From the lagna, Mars is in house 2.
 
 From the Moon, Mars is in house 7.
 
-From Venus, Mars is in house 2.
+From the Moon, the placement is treated as cancelled: that pairing of house and sign is an exception.
 
-Cancelling rule: that pairing of house and sign is an exception.
+From Venus, Mars is in house 2.
 
 These cancelling rules are a widely followed tradition known from secondary sources.
 
@@ -344,21 +344,21 @@ Based on: lord of the house of self in the house of spending and rest; Parivarta
 
 Taking responsibility at work can bring you recognition and growth. Teams with siblings or close peers can achieve impressive results under you. Alongside this, recognition can follow naturally when you pair sound action with principles you truly believe in. You advance well when each practical step is checked against your longer sense of purpose.
 
-Review how you handled an earlier obstacle, because that method may serve you again. The chart favours career direction in these periods: February 2023 - April 2034 [continues], running now.
+Service or competitive work may supply a reliable stream of income. The chart favours career direction in these periods: February 2023 - April 2034 [continues], running now.
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: lord of the house of work in the house of courage; Raja yoga: Mercury-Venus; Raja yoga: Mercury-Saturn; Neecha-bhanga Raja yoga: Mars-Moon; birth time still to be confirmed.
+Based on: lord of the house of work in the house of courage; Raja yoga: Mercury-Venus; Raja yoga: Mercury-Saturn; lord of the house of service and routine in the house of wealth; birth time still to be confirmed.
 
 ## Money and financial growth
 
-With discipline, your savings and financial steadiness can grow. You can manage shared or inherited resources wisely by combining research with patience. Added to this, earning potential responds well when you track money weekly and adjust without delay. Your persuasive voice helps you convert contacts into earnings.
+With discipline, your savings and financial steadiness can grow. You can manage shared or inherited resources wisely by combining research with patience. Added to this, planning the use of your gains prevents them from drifting away. You can widen your income gradually by offering one useful service you already understand.
 
-Planning the use of your gains prevents them from drifting away. The chart favours money and savings in these periods: May 2024 - June 2035 [continues], running now.
+Savings improve with attention, so check your spending on the same day each week. The chart favours money and savings in these periods: May 2024 - June 2035 [continues], running now.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
-Based on: lord of the house of wealth in the house of transformation; Dhana yoga: Moon-Mars; lord of the house of gains in the house of wealth; Ketu: house of gains.
+Based on: lord of the house of wealth in the house of transformation; Ketu: house of gains; Dhana yoga: Moon-Mars; house of wealth: Sarvashtakavarga strength.
 
 ## Learning and education
 
@@ -374,11 +374,9 @@ Based on: lord of the house of intellect in the house of self; Rahu: house of in
 
 Warmth at home and close relationships give you support. Matters of family comfort and living space may respond nicely to thoughtful planning. Likewise, helpful people and favourable settings can carry your efforts further in this area. Family life can grow warmer and fuller, especially when you host and include.
 
-Family matters flow better when you speak gently and make shared plans in advance.
-
 Keep one evening a week fully for your family.
 
-Based on: house of home and comfort: Sarvashtakavarga strength; Mercury: friendly sign; Jupiter passing through the house of wealth; house of wealth: Sarvashtakavarga strength.
+Based on: house of home and comfort: Sarvashtakavarga strength; Mercury: friendly sign; Jupiter passing through the house of wealth.
 
 ## Marriage and partnership
 

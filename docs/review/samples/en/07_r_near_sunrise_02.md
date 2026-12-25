@@ -332,33 +332,33 @@ Ayanamsa: the offset between the sidereal and tropical zodiacs.
 
 ## Your personality and strengths
 
-Test082, your nature carries good confidence and the courage to take the first step. Your own judgement is a reliable guide, so take the lead in matters that shape your life. Added to this, your composure lets you manage two entangled matters and draw practical wisdom from them. People may turn to you for fair advice, and your example can lift their outlook.
+Test082, your nature carries good confidence and the courage to take the first step. Your own judgement is a reliable guide, so take the lead in matters that shape your life. Added to this, people may turn to you for fair advice, and your example can lift their outlook. Occasional flexibility about your principles helps others come nearer.
 
-Occasional flexibility about your principles helps others come nearer. The chart favours taking a personal initiative in these periods: June 2027 - October 2027; February 2028 - August 2028; March 2030 - August 2031.
+An eye for beauty lets you improve the look and mood of whatever you touch. The chart favours taking a personal initiative in these periods: June 2027 - October 2027; February 2028 - August 2028; March 2030 - August 2031.
 
 This week, pick one of your strengths and use it every day.
 
-Based on: lord of the house of self in the house of self; Parivartana yoga: Saturn-Mars; Hamsa yoga: Jupiter; Moon: Aquarius sign.
+Based on: lord of the house of self in the house of self; Hamsa yoga: Jupiter; Moon: Aquarius sign; Venus: house of self.
 
 ## Career and work direction
 
 Taking responsibility at work can bring you recognition and growth. Recognition can follow naturally when you pair sound action with principles you truly believe in. What is more, lead a project that serves others, since responsibility tends to bring out your finest abilities. Help someone facing what you once faced, and your own progress will feel complete.
 
-Seeking sound advice early helps you turn a tangle into a manageable piece of work. The chart favours career direction in these periods: June 2027 - October 2027; February 2028 - August 2031.
+Your effort and your good fortune can work together, opening doors to positions of trust. The chart favours career direction in these periods: June 2027 - October 2027; February 2028 - August 2031.
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: Raja yoga: Jupiter-Venus; Raja yoga: Jupiter-Mercury; Neecha-bhanga Raja yoga: Saturn-Venus; Vipareeta Raja yoga: Saturn; birth time still to be confirmed.
+Based on: Raja yoga: Jupiter-Venus; Raja yoga: Jupiter-Mercury; Neecha-bhanga Raja yoga: Saturn-Venus; Raja yoga: Mercury-Venus; birth time still to be confirmed.
 
 ## Money and financial growth
 
-With discipline, your savings and financial steadiness can grow. You can earn well through your own initiative when you treat your talents as real assets. Likewise, you have a good eye for turning skill into income, so develop it with care. Service work may connect you with loyal supporters and steady income.
+With discipline, your savings and financial steadiness can grow. You have a good eye for turning skill into income, so develop it with care. Likewise, service work may connect you with loyal supporters and steady income. Attractive money schemes deserve careful verification before any commitment.
 
-Attractive money schemes deserve careful verification before any commitment. The chart favours money and savings in these periods: June 2027 - October 2027; February 2028 - March 2030.
+While your Moon Mahadasha runs, gains in this period follow well-chosen goals and faithful tending of contacts. The chart favours money and savings in these periods: June 2027 - October 2027; February 2028 - March 2030.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
-Based on: lord of the house of wealth in the house of self; Dhana yoga: Venus-Mercury; lord of the house of gains in the house of service and routine; Rahu: house of wealth.
+Based on: Dhana yoga: Venus-Mercury; lord of the house of gains in the house of service and routine; Rahu: house of wealth; Moon Mahadasha.
 
 ## Learning and education
 
@@ -392,13 +392,13 @@ Based on: house of partnership: Sarvashtakavarga strength; Jupiter retrograde; S
 
 ## Health habits, mind and daily routine
 
-A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of self applies here too. While your Moon Mahadasha runs, address disagreements early with facts and a level voice. Added to this, a few minutes of walking after a meal is an easy way to begin moving.
+A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of self applies here too. A few minutes of walking after a meal is an easy way to begin moving. Added to this, sit comfortably and count a few slow breaths before beginning your first task.
 
 Sade Sati: January 2020 - February 2028, with a break in June 2027 - October 2027; this is a time for patience, responsibility and building firm foundations.
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
-Based on: Saturn transit; lord of the house of self in the house of self, as seen earlier; Moon Mahadasha; your habits.
+Based on: Saturn transit; lord of the house of self in the house of self, as seen earlier; your habits.
 
 ## Your question: What does the coming time hold about children?
 

@@ -10,9 +10,9 @@ Your lagna is Cancer, your Moon sign is Cancer and your nakshatra is Pushya, pad
 
 The house of gains has the most support in your chart. It stands for this: income, friends and hopes.
 
-Next comes the house of self, which covers your body, temperament and outlook.
+Next comes the house of work, which covers profession, position and standing at work.
 
-A third support is the house of work, meaning profession, position and standing at work.
+A third support is the house of intellect, meaning intelligence, learning and children.
 
 ### The time you are in
 

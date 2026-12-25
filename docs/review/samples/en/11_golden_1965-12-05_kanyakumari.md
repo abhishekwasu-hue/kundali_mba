@@ -12,7 +12,7 @@ The house of courage has the most support in your chart. It stands for this: cou
 
 Next comes the house of wealth, which covers saved money, family and speech.
 
-A third support is the house of service and routine, meaning daily work, service, competition and obstacles.
+A third support is the house of self, meaning your body, temperament and outlook.
 
 ### The time you are in
 

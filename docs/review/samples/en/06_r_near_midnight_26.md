@@ -12,7 +12,7 @@ The house of self has the most support in your chart. It stands for this: your b
 
 Next comes the house of service and routine, which covers daily work, service, competition and obstacles.
 
-A third support is the house of fortune, meaning fortune, faith, teachers and long journeys.
+A third support is the house of partnership, meaning marriage, partner and partnerships.
 
 ### The time you are in
 
@@ -22,7 +22,7 @@ Inside it, the Saturn Antardasha ends on 16 March 2028.
 
 The present Venus Pratyantar dasha lasts until 15 June 2027.
 
-The next favourable stretch to note is for career direction: August 2026 - March 2028, running now.
+A favourable stretch for career direction has already begun and is still on: August 2026 - March 2028.
 
 Neither Sade Sati nor Ashtama Shani is running on the report date.
 

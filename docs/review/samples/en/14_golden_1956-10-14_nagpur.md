@@ -362,7 +362,7 @@ Based on: lord of the house of wealth in the house of work; Dhana yoga: Jupiter-
 
 ## Learning and education
 
-You understand and pick up new things well. Practise summing up a subject briefly, which makes your knowledge easier for others to use. Added to this, shared play and conversation build warm bonds with children and young learners. A shared study or work group may give your efforts in this area a welcome rhythm.
+You understand and pick up new things well. Set aside a quiet half hour for learning, and your reasoning will gain firmness. Added to this, shared play and conversation build warm bonds with children and young learners. A shared study or work group may give your efforts in this area a welcome rhythm.
 
 Friction in this area can sharpen your skill, provided you study it instead of resisting it. The favourable periods given above serve this matter too.
 

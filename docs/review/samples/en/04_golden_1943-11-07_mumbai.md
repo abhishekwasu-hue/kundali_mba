@@ -314,73 +314,73 @@ Ayanamsa: the offset between the sidereal and tropical zodiacs.
 
 ## Your personality and strengths
 
-Golden22, your nature carries good confidence and the courage to take the first step. Giving your time to a worthy cause can express your character beautifully. Also, check agreements and schedules twice, which helps both linked concerns run smoothly. You recover poise quickly and can steady others, which marks you as a natural adviser.
+Golden22, your nature carries good confidence and the courage to take the first step. Giving your time to a worthy cause can express your character beautifully. Also, you recover poise quickly and can steady others, which marks you as a natural adviser. Occasional flexibility about your principles helps others come nearer.
 
-Occasional flexibility about your principles helps others come nearer. The chart favours taking a personal initiative in these periods: June 2027 - October 2027; May 2029 - August 2029.
+Writing your thoughts first can steady a nervous or hurried way of speaking. The chart favours taking a personal initiative in these periods: June 2027 - October 2027; May 2029 - August 2029.
 
 This week, pick one of your strengths and use it every day.
 
-Based on: lord of the house of self in the house of spending and rest; Parivartana yoga: Venus-Mercury; Gajakesari yoga: Jupiter-Moon; Moon: Aquarius sign.
+Based on: lord of the house of self in the house of spending and rest; Gajakesari yoga: Jupiter-Moon; Moon: Aquarius sign; Mercury: house of self.
 
 ## Career and work direction
 
-Taking responsibility at work can bring you recognition and growth. Seek assignments that let you design rather than only repeat. Alongside this, volunteer for duties slightly beyond your current role to let your capability be noticed. Review how you handled an earlier obstacle, because that method may serve you again.
+Taking responsibility at work can bring you recognition and growth. Seek assignments that let you design rather than only repeat. Alongside this, recognition can follow naturally when you pair sound action with principles you truly believe in. Join a team goal where your practical skills are needed.
 
-Recognition can follow naturally when you pair sound action with principles you truly believe in. The chart favours career direction in these periods: June 2027 - October 2027; February 2028 - May 2034 [continues].
+While your Venus Mahadasha runs, arrange travel or overseas matters early, with every paper checked. The chart favours career direction in these periods: June 2027 - October 2027; February 2028 - May 2034 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: lord of the house of work in the house of intellect; Raja yoga: Venus-Mercury; Neecha-bhanga Raja yoga: Venus-Mercury; Raja yoga: Saturn; birth time still to be confirmed.
+Based on: lord of the house of work in the house of intellect; Raja yoga: Saturn; lord of the house of service and routine in the house of gains; Venus Mahadasha; birth time still to be confirmed.
 
 ## Money and financial growth
 
-With discipline, your savings and financial steadiness can grow. Times of change can strengthen your finances when you have prepared a reserve. Added to this, earning potential responds well when you track money weekly and adjust without delay. Your cheerful drive attracts gains and friends wherever you begin something new.
+With discipline, your savings and financial steadiness can grow. Times of change can strengthen your finances when you have prepared a reserve. Added to this, your cheerful drive attracts gains and friends wherever you begin something new. Start by listing what comes in and goes out, because clarity is your first gain.
 
-Gains from knowledge and fair work can become generous enough to share. The chart favours money and savings in these periods: June 2027 - October 2027; May 2029 - July 2030; June 2031 - January 2034 [continues].
+Write down regular expenses first, and you will see where a sensible change is possible. The chart favours money and savings in these periods: June 2027 - October 2027; May 2029 - July 2030; June 2031 - January 2034 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
-Based on: lord of the house of wealth in the house of transformation; Dhana yoga: Sun-Mercury; lord of the house of gains in the house of self; Jupiter: house of gains.
+Based on: lord of the house of wealth in the house of transformation; lord of the house of gains in the house of self; Dhana yoga: Sun-Mercury; house of wealth: Sarvashtakavarga strength.
 
 ## Learning and education
 
-You understand and pick up new things well. Wisdom and good fortune work together for you, so pursue learning boldly. What is more, interest in ancestry, old places or inner study may nourish you deeply. Daily puzzles or reading aloud can slowly strengthen your confidence in your own mind.
+You understand and pick up new things well. Wisdom and good fortune work together for you, so pursue learning boldly. What is more, interest in ancestry, old places or inner study may nourish you deeply. Regular study hours help your bright ideas mature into work you can show.
 
-Regular study hours help your bright ideas mature into work you can show. The chart favours study in these periods: June 2027 - October 2027; February 2028 - May 2029; August 2029 - May 2034 [continues].
+A shared study or work group may give your efforts in this area a welcome rhythm. The chart favours study in these periods: June 2027 - October 2027; February 2028 - May 2029; August 2029 - May 2034 [continues].
 
 Choose one subject and study it for 30 minutes, three times a week.
 
-Based on: lord of the house of intellect in the house of fortune; Ketu: house of home and comfort; Mercury: house of self; house of intellect: Sarvashtakavarga strength.
+Based on: lord of the house of intellect in the house of fortune; Ketu: house of home and comfort; house of intellect: Sarvashtakavarga strength; Saturn: friendly sign.
 
 ## Family and relationships
 
-Warmth at home and close relationships give you support. Peace at home grows when chores and responsibilities are discussed rather than assumed. Likewise, explain your reasoning to colleagues or family, who may not see the path you are taking. Pause before answering at home, because measured words protect both trust and peace.
+Warmth at home and close relationships give you support. Peace at home grows when chores and responsibilities are discussed rather than assumed. Likewise, explain your reasoning to colleagues or family, who may not see the path you are taking. Your independent approach can open a fresh route when conventional methods stall.
 
 Unshakeable perseverance helps you turn effort into tangible assets. The chart favours home and family in these periods: March 2028 - May 2029; July 2030 - June 2031.
 
 Keep one evening a week fully for your family.
 
-Based on: house of home and comfort: Sarvashtakavarga strength; Saturn retrograde; house of wealth: Sarvashtakavarga strength; Mars: Taurus sign.
+Based on: house of home and comfort: Sarvashtakavarga strength; Saturn retrograde; Mars retrograde; Mars: Taurus sign.
 
 ## Marriage and partnership
 
-Clear agreements and patience make partnership more rewarding. While your Mercury Antardasha runs, return to a book that once guided you during this reflective short phase. Also, take time to understand a person well before committing to anything shared. Your independent approach can open a fresh route when conventional methods stall.
+Clear agreements and patience make partnership more rewarding. While your Mercury Antardasha runs, return to a book that once guided you during this reflective short phase. Also, take time to understand a person well before committing to anything shared. Appreciating effort before noting flaws keeps affection flowing.
 
-Appreciating effort before noting flaws keeps affection flowing. The chart favours marriage and partnership in these periods: June 2027 - October 2027; May 2029 - July 2030; June 2031 - March 2032 [continues].
+The chart favours marriage and partnership in these periods: June 2027 - October 2027; May 2029 - July 2030; June 2031 - March 2032 [continues].
 
 Once a week, listen to your partner fully without interrupting.
 
-Based on: Mercury Antardasha; house of partnership: Sarvashtakavarga strength; Mars retrograde; Venus: Virgo sign; birth time still to be confirmed.
+Based on: Mercury Antardasha; house of partnership: Sarvashtakavarga strength; Venus: Virgo sign; birth time still to be confirmed.
 
 ## Health habits, mind and daily routine
 
-A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of spending and rest applies here too. While your Venus Mahadasha runs, over these years, your progress follows the care you give your body and your intentions. Alongside this, ask a neighbour or colleague to walk with you and keep each other going.
+A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of spending and rest applies here too. Ask a neighbour or colleague to walk with you and keep each other going. Alongside this, sit comfortably and count a few slow breaths before beginning your first task.
 
 Sade Sati: January 2020 - February 2028, with a break in June 2027 - October 2027; this is a time for patience, responsibility and building firm foundations. The chart favours starting a new healthy habit in these periods: June 2027 - October 2027; May 2029 - March 2030; June 2031 - January 2034 [continues].
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
-Based on: Saturn transit; lord of the house of self in the house of spending and rest, as seen earlier; Venus Mahadasha; your habits.
+Based on: Saturn transit; lord of the house of self in the house of spending and rest, as seen earlier; your habits.
 
 ## Your question: Will I travel abroad?
 

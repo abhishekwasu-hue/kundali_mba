@@ -10,9 +10,9 @@ Your lagna is Sagittarius, your Moon sign is Libra and your nakshatra is Vishakh
 
 The house of self has the most support in your chart. It stands for this: your body, temperament and outlook.
 
-Next comes the house of intellect, which covers intelligence, learning and children.
+Next comes the house of service and routine, which covers daily work, service, competition and obstacles.
 
-A third support is the house of spending and rest, meaning spending, foreign lands and solitude.
+A third support is the house of work, meaning profession, position and standing at work.
 
 ### The time you are in
 
@@ -336,27 +336,27 @@ Based on: lord of the house of self in the house of courage; Moon: Libra sign; M
 
 ## Career and work direction
 
-Taking responsibility at work can bring you recognition and growth. Stay transparent in shared accounts and responsibilities. Likewise, you advance well when each practical step is checked against your longer sense of purpose. While your Mercury Mahadasha runs, career growth across these years depends on reliability, visibility and continued learning.
+Taking responsibility at work can bring you recognition and growth. Stay transparent in shared accounts and responsibilities. While your Mercury Mahadasha runs, career growth across these years depends on reliability, visibility and continued learning. Set a modest study target that fits around your working day.
 
-Set a modest study target that fits around your working day. Learning from someone who does similar work may suggest a better method.
+Learning from someone who does similar work may suggest a better method. Returning borrowed things and settling loose ends brings a surprising lightness.
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: lord of the house of work in the house of transformation; Raja yoga: Mercury-Sun; Mercury Mahadasha; lord of the house of service and routine in the house of fortune; your work and routine; birth time still to be confirmed.
+Based on: lord of the house of work in the house of transformation; Mercury Mahadasha; lord of the house of service and routine in the house of fortune; your work and routine; Saturn: house of spending and rest; birth time still to be confirmed.
 
 ## Money and financial growth
 
-A clear spending plan will make your financial base strong. Separate accounts for needs, saving and giving keep spending within comfortable limits. Also, income feels steadier when you maintain more than one respectful professional connection. While your Moon Antardasha runs, track money owed to you and remind people courteously.
+A clear spending plan will make your financial base strong. Income feels steadier when you maintain more than one respectful professional connection. While your Moon Antardasha runs, track money owed to you and remind people courteously. Planning the use of your gains prevents them from drifting away.
 
-Planning the use of your gains prevents them from drifting away. The favourable periods given above serve this matter too.
+Savings improve with attention, so check your spending on the same day each week. The favourable periods given above serve this matter too.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
-Based on: lord of the house of wealth in the house of spending and rest; Moon: house of gains; Moon Antardasha; Ketu: house of gains.
+Based on: Moon: house of gains; Moon Antardasha; Ketu: house of gains; house of wealth: Sarvashtakavarga strength.
 
 ## Learning and education
 
-You understand and pick up new things well. You can introduce young people to wider possibilities and modern skills. Alongside this, review lessons soon after learning them, and your memory will serve you better. A shared study or work group may give your efforts in this area a welcome rhythm.
+You understand and pick up new things well. You can introduce young people to wider possibilities and modern skills. Likewise, review lessons soon after learning them, and your memory will serve you better. A shared study or work group may give your efforts in this area a welcome rhythm.
 
 Vivid memory and tactful speech help you teach and persuade through stories.
 
@@ -366,17 +366,17 @@ Based on: Rahu: house of intellect; house of intellect: Sarvashtakavarga strengt
 
 ## Family and relationships
 
-Warmth at home and close relationships give you support. Your home can be a genuine source of strength, so invest care in making it welcoming. Added to this, explain your reasoning to colleagues or family, who may not see the path you are taking. A fixed family time protects affection while work is demanding.
+Warmth at home and close relationships give you support. Your home can be a genuine source of strength, so invest care in making it welcoming. Also, you make better headway in this area after agreeing on clear expectations with those involved. Explain your reasoning to colleagues or family, who may not see the path you are taking.
 
-Family matters flow better when you speak gently and make shared plans in advance.
+A fixed family time protects affection while work is demanding.
 
 Keep one evening a week fully for your family.
 
-Based on: house of home and comfort: Sarvashtakavarga strength; Saturn retrograde; Saturn passing through the house of home and comfort; house of wealth: Sarvashtakavarga strength.
+Based on: house of home and comfort: Sarvashtakavarga strength; Saturn: unfriendly sign; Saturn retrograde; Saturn passing through the house of home and comfort.
 
 ## Marriage and partnership
 
-Clear agreements and patience make partnership more rewarding. Set aside regular time with your partner that is free from work talk. What is more, you make better headway in this area after agreeing on clear expectations with those involved. You express yourself better here after separating what you want from what others expect.
+Clear agreements and patience make partnership more rewarding. Set aside regular time with your partner that is free from work talk. Alongside this, you are able to succeed in unfamiliar conditions here by staying courteous and well prepared. You express yourself better here after separating what you want from what others expect.
 
 Radiant generosity makes your love and artistry memorable.
 
@@ -386,7 +386,7 @@ Based on: house of partnership: Sarvashtakavarga strength; Mercury: unfriendly s
 
 ## Health habits, mind and daily routine
 
-A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. Ask a neighbour or colleague to walk with you and keep each other going. Likewise, writing down your thoughts for a few minutes is a friendly doorway to meditation.
+A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. Ask a neighbour or colleague to walk with you and keep each other going. Added to this, writing down your thoughts for a few minutes is a friendly doorway to meditation.
 
 Your personal energy is well supported, so take the lead on matters that concern your life. The chart favours starting a new healthy habit in these periods: July 2027 - February 2028; February 2028 - July 2028.
 

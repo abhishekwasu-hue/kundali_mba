@@ -318,13 +318,13 @@ Ayanamsa: the offset between the sidereal and tropical zodiacs.
 
 ## Your personality and strengths
 
-Test186, your nature carries good confidence and the courage to take the first step. Your own judgement is a reliable guide, so take the lead in matters that shape your life. Alongside this, check agreements and schedules twice, which helps both linked concerns run smoothly. Imperfect help is still welcome, so offer it without waiting.
+Test186, your nature carries good confidence and the courage to take the first step. Your own judgement is a reliable guide, so take the lead in matters that shape your life. Alongside this, imperfect help is still welcome, so offer it without waiting. Courage and quick action are your gifts, especially when a situation needs someone to lead.
 
 Your lagna is close to a sign border, where a small difference in birth time changes it, so please check the time once. The chart favours taking a personal initiative in these periods: August 2029 - October 2029.
 
 This week, pick one of your strengths and use it every day.
 
-Based on: lord of the house of self in the house of self; Parivartana yoga: Jupiter-Mercury; Moon: Virgo sign; birth time still to be confirmed.
+Based on: lord of the house of self in the house of self; Moon: Virgo sign; Ruchaka yoga: Mars; birth time still to be confirmed.
 
 ## Career and work direction
 
@@ -338,13 +338,13 @@ Based on: lord of the house of work in the house of home and comfort; Raja yoga:
 
 ## Money and financial growth
 
-With discipline, your savings and financial steadiness can grow. You can manage shared or inherited resources wisely by combining research with patience. What is more, earning potential responds well when you track money weekly and adjust without delay. Improving one marketable skill is a sensible way to strengthen your financial footing.
+With discipline, your savings and financial steadiness can grow. You can manage shared or inherited resources wisely by combining research with patience. What is more, invest earnings in training that sharpens your creative edge. Income feels steadier when you maintain more than one respectful professional connection.
 
-Invest earnings in training that sharpens your creative edge. The chart favours money and savings in these periods: October 2027 - February 2028; April 2031 - August 2032 [continues].
+Start by listing what comes in and goes out, because clarity is your first gain. The chart favours money and savings in these periods: October 2027 - February 2028; April 2031 - August 2032 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
-Based on: lord of the house of wealth in the house of transformation; Dhana yoga: Jupiter-Mercury; Dhana yoga: Mercury-Moon; lord of the house of gains in the house of intellect; birth time still to be confirmed.
+Based on: lord of the house of wealth in the house of transformation; lord of the house of gains in the house of intellect; Moon: house of gains; Dhana yoga: Jupiter-Mercury; birth time still to be confirmed.
 
 ## Learning and education
 

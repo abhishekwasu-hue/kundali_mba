@@ -322,53 +322,53 @@ Ayanamsa: the offset between the sidereal and tropical zodiacs.
 
 ## Your personality and strengths
 
-Test286, your nature carries good confidence and the courage to take the first step. Your principles open doors, so let what you believe in guide the direction you take. Likewise, coordinating your calendar carefully lets these linked interests help rather than compete. Feeling confined eases with a day outdoors planned every fortnight.
+Test286, your nature carries good confidence and the courage to take the first step. Your principles open doors, so let what you believe in guide the direction you take. Likewise, feeling confined eases with a day outdoors planned every fortnight. Agreements you shape tend to be fair and able to last.
 
-Agreements you shape tend to be fair and able to last. While your Saturn Mahadasha runs, these years invite you to shape your own direction, so decide boldly what you stand for.
+While your Saturn Mahadasha runs, these years invite you to shape your own direction, so decide boldly what you stand for. Results tend to come generously when you combine this gift with humility and steady preparation.
 
 This week, pick one of your strengths and use it every day.
 
-Based on: lord of the house of self in the house of fortune; Parivartana yoga: Venus-Jupiter; Moon: Sagittarius sign; Saturn: Libra sign; Saturn Mahadasha.
+Based on: lord of the house of self in the house of fortune; Moon: Sagittarius sign; Saturn: Libra sign; Saturn Mahadasha; Saturn: exalted.
 
 ## Career and work direction
 
-Taking responsibility at work can bring you recognition and growth. Purposeful work can bring you honour, especially in teaching, law or counsel. Also, lead a project that serves others, since responsibility tends to bring out your finest abilities. Recognition can follow naturally when you pair sound action with principles you truly believe in.
+Taking responsibility at work can bring you recognition and growth. Purposeful work can bring you honour, especially in teaching, law or counsel. Also, lead a project that serves others, since responsibility tends to bring out your finest abilities. While your Rahu Antardasha runs, quiet focus can produce fine work during this inward-looking window.
 
-Volunteer for duties slightly beyond your current role to let your capability be noticed. The chart favours career direction in these periods: March 2027 - October 2029.
+Offer to organise one small task for your circle and finish it well. The chart favours career direction in these periods: March 2027 - October 2029.
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: lord of the house of work in the house of fortune; Raja yoga: Mars-Saturn; Raja yoga: Venus; Raja yoga: Sun-Venus; birth time still to be confirmed.
+Based on: lord of the house of work in the house of fortune; Raja yoga: Mars-Saturn; Rahu Antardasha; lord of the house of service and routine in the house of gains; birth time still to be confirmed.
 
 ## Money and financial growth
 
-With discipline, your savings and financial steadiness can grow. Set money aside for household needs early so that surprises feel manageable. Alongside this, improving one marketable skill is a sensible way to strengthen your financial footing. Gains may follow naturally from leadership within a group, association or professional circle.
+With discipline, your savings and financial steadiness can grow. Set money aside for household needs early so that surprises feel manageable. Alongside this, gains may follow naturally from leadership within a group, association or professional circle. Small side earnings grow when you record what works and repeat it.
 
-A small savings goal with a clear purpose can rebuild your sense of progress. The favourable periods given above serve this matter too.
+Gains grow when you reinvest part of them in your craft. The favourable periods given above serve this matter too.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
-Based on: lord of the house of wealth in the house of home and comfort; Dhana yoga: Jupiter-Venus; Sun: house of gains; Moon: house of gains.
+Based on: lord of the house of wealth in the house of home and comfort; Sun: house of gains; Mercury: house of gains; Venus: house of gains.
 
 ## Learning and education
 
-You understand and pick up new things well. Set a single learning goal that could widen your income later. Added to this, curiosity returns when you read a few pages daily on something you truly enjoy. Curiosity returns through a new language or an unfamiliar subject.
+You understand and pick up new things well. Curiosity returns when you read a few pages daily on something you truly enjoy. Added to this, a private notebook helps you hear your own view before stronger opinions take over. Curiosity returns through a new language or an unfamiliar subject.
 
 Optimism about affection returns through learning from a happy elder.
 
 Choose one subject and study it for 30 minutes, three times a week.
 
-Based on: lord of the house of intellect in the house of gains; house of intellect: Sarvashtakavarga strength; Mercury: Sagittarius sign; Venus: Sagittarius sign.
+Based on: house of intellect: Sarvashtakavarga strength; Mercury close to the Sun; Mercury: Sagittarius sign; Venus: Sagittarius sign.
 
 ## Family and relationships
 
-Warmth at home and close relationships give you support. Direct any surplus toward the property goal you value most. What is more, your home can be a genuine source of strength, so invest care in making it welcoming. Restructuring household finances thoroughly is well worth the effort.
+Warmth at home and close relationships give you support. Your home can be a genuine source of strength, so invest care in making it welcoming. What is more, restructuring household finances thoroughly is well worth the effort. Explain your reasoning to colleagues or family, who may not see the path you are taking.
 
-Explain your reasoning to colleagues or family, who may not see the path you are taking.
+Family matters flow better when you speak gently and make shared plans in advance.
 
 Keep one evening a week fully for your family.
 
-Based on: lord of the house of home and comfort in the house of gains; house of home and comfort: Sarvashtakavarga strength; Saturn passing through the house of wealth; Jupiter retrograde.
+Based on: house of home and comfort: Sarvashtakavarga strength; Saturn passing through the house of wealth; Jupiter retrograde; house of wealth: Sarvashtakavarga strength.
 
 ## Marriage and partnership
 
@@ -382,13 +382,13 @@ Based on: house of partnership: Sarvashtakavarga strength; Sun: friendly sign; S
 
 ## Health habits, mind and daily routine
 
-A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of fortune applies here too. While your Rahu Antardasha runs, quiet focus can produce fine work during this inward-looking window. Also, ask a neighbour or colleague to walk with you and keep each other going.
+A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of fortune applies here too. Ask a neighbour or colleague to walk with you and keep each other going. Also, sit comfortably and count a few slow breaths before beginning your first task.
 
-Sit comfortably and count a few slow breaths before beginning your first task. Regular yoga or breathing keeps your sensitive system comfortable.
+Regular yoga or breathing keeps your sensitive system comfortable. Your personal energy is well supported, so take the lead on matters that concern your life.
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
-Based on: lord of the house of self in the house of fortune, as seen earlier; Rahu Antardasha; your habits; Ketu: house of service and routine.
+Based on: lord of the house of self in the house of fortune, as seen earlier; your habits; Ketu: house of service and routine; house of self: Sarvashtakavarga strength.
 
 ## Your question: Should I change my job, and when will I get a promotion?
 

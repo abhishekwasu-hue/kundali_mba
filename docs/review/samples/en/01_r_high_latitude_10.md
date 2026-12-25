@@ -306,13 +306,13 @@ Ayanamsa: the offset between the sidereal and tropical zodiacs.
 
 ## Your personality and strengths
 
-Test050, your nature carries good confidence and the courage to take the first step. Staying in touch with siblings or cousins gives your initiative friendly support. Alongside this, good sense guides you reliably when you wait for strong feelings to settle first. Creative self-expression fills you with joy that others happily share.
+Test050, your nature carries good confidence and the courage to take the first step. Staying in touch with siblings or cousins gives your initiative friendly support. Alongside this, creative self-expression fills you with joy that others happily share. Voicing worries to someone trusted prevents silent accumulation.
 
-Voicing worries to someone trusted prevents silent accumulation. The chart favours taking a personal initiative in these periods: June 2027 - October 2027.
+While your Mars Antardasha runs, attend to pending maintenance during this interval before it grows. The chart favours taking a personal initiative in these periods: June 2027 - October 2027.
 
 This week, pick one of your strengths and use it every day.
 
-Based on: lord of the house of self in the house of courage; Gajakesari yoga: Jupiter-Moon; Moon: Leo sign; Saturn: Pisces sign.
+Based on: lord of the house of self in the house of courage; Moon: Leo sign; Saturn: Pisces sign; Mars Antardasha.
 
 ## Career and work direction
 
@@ -326,13 +326,13 @@ Based on: lord of the house of work in the house of work; Vipareeta Raja yoga: J
 
 ## Money and financial growth
 
-With discipline, your savings and financial steadiness can grow. Your network and your talent may reinforce each other, creating fresh ways to earn. While your Mars Antardasha runs, follow up promised payments or rewards while circumstances favour completion. Setting aside part of each gain gives your future plans a solid base.
+With discipline, your savings and financial steadiness can grow. Your network and your talent may reinforce each other, creating fresh ways to earn. What is more, setting aside part of each gain gives your future plans a solid base. Careful comparison protects your gains before you accept an attractive proposal.
 
-Careful comparison protects your gains before you accept an attractive proposal. The favourable periods given above serve this matter too.
+Setting up a modest reserve fund brings calm that hopeful thinking alone cannot. The favourable periods given above serve this matter too.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
-Based on: Dhana yoga: Mars-Venus; Mars Antardasha; Sun: house of gains; Mercury: house of gains.
+Based on: Dhana yoga: Mars-Venus; Sun: house of gains; Mercury: house of gains; Jupiter: house of transformation.
 
 ## Learning and education
 
@@ -346,7 +346,7 @@ Based on: lord of the house of home and comfort in the house of work; Venus Maha
 
 ## Family and relationships
 
-Warmth at home and close relationships give you support. What the part "Learning and education" said about the lord of the house of home and comfort in the house of work applies here too. Your deep intuition can grasp what is unspoken, which helps in counselling or research. What is more, peace at home grows when chores and responsibilities are discussed rather than assumed.
+Warmth at home and close relationships give you support. What the part "Learning and education" said about the lord of the house of home and comfort in the house of work applies here too. Your deep intuition can grasp what is unspoken, which helps in counselling or research. Likewise, peace at home grows when chores and responsibilities are discussed rather than assumed.
 
 Pause before answering at home, because measured words protect both trust and peace. The chart favours home and family in these periods: June 2027 - October 2027; December 2030 - August 2033 [continues].
 
@@ -356,7 +356,7 @@ Based on: lord of the house of home and comfort in the house of work, as seen ea
 
 ## Marriage and partnership
 
-You have a good ability to build trust with a partner. Warm courtesy in everyday dealings can strengthen the relationships that matter to you. Likewise, set aside regular time with your partner that is free from work talk. Cooperation works especially well for you here, so invite partners into your plans.
+You have a good ability to build trust with a partner. Warm courtesy in everyday dealings can strengthen the relationships that matter to you. Also, set aside regular time with your partner that is free from work talk. Cooperation works especially well for you here, so invite partners into your plans.
 
 Partnership comes alive under your considerate and fair attention.
 
@@ -366,7 +366,7 @@ Based on: Malavya yoga: Venus; house of partnership: Sarvashtakavarga strength; 
 
 ## Health habits, mind and daily routine
 
-A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. Clean routines around food and sleep give your system a steadier base. Also, a few minutes of walking after a meal is an easy way to begin moving.
+A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. Clean routines around food and sleep give your system a steadier base. Alongside this, a few minutes of walking after a meal is an easy way to begin moving.
 
 Ashtama Shani: March 2025 - February 2028, with a break in June 2027 - October 2027; this is a time to move forward with preparation and discipline, without hurry. The chart favours starting a new healthy habit in these periods: June 2027 - October 2027; February 2028 - August 2029; October 2029 - May 2030.
 
@@ -474,7 +474,7 @@ To use it well: Break one large task into small stages and note your progress we
 
 Test050, Rahu is the planet that gives you ambition and new paths. In your birth chart it sits in the field of daily work, service and routine, so its movement can be clearly felt in your daily life.
 
-Right now it is stirring your energy, confidence and way of being, at 29.03 degrees of the Capricorn sign. You feel drawn to new tools, new people and fresh experiments. Its Antardasha begins within the coming year, which makes this matter more. Its own dasha is running, which makes this matter more.
+Right now it is stirring your energy, confidence and way of being, at 29.03 degrees of the Capricorn sign. You feel drawn to new tools, new people and fresh experiments. Its own dasha is running, which makes this matter more.
 
 It is not touching any birth point directly now, so its effect shows mainly in your energy, confidence and way of being. It also looks towards partner, partnerships and agreements, so give these some attention too.
 

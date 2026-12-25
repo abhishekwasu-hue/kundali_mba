@@ -4,7 +4,7 @@ Fictional birth (unknown_time): 1925-07-16, birth time unknown, latitude -19.193
 
 ## At a glance
 
-Your Moon sign is Taurus and your nakshatra is Krittika; without a birth time no lagna is given.
+Your Moon sign is Taurus; without a birth time the lagna and the nakshatra are not given.
 
 ### Three strengths
 
@@ -77,6 +77,8 @@ Without a birth time, only the values that stay the same all day are given here.
 By the method used here, Mangal dosha is present; it is weighed as one factor when marriage is considered.
 
 From Venus, Mars is in house 1.
+
+Without a birth time the lagna is not checked; this result is from the Moon and Venus only.
 
 ### Kalsarpa
 
@@ -164,11 +166,11 @@ Based on: lord of the house of self in the house of courage; Moon: Taurus sign; 
 
 Taking responsibility at work can bring you recognition and growth. You can turn workplace problems into proof of your capability. Alongside this, seeking sound advice early helps you turn a tangle into a manageable piece of work. Your effort and your good fortune can work together, opening doors to positions of trust.
 
-Lead a project that serves others, since responsibility tends to bring out your finest abilities. Help someone facing what you once faced, and your own progress will feel complete.
+Help someone facing what you once faced, and your own progress will feel complete. A monthly review can show which parts of your occupation deserve more time.
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: lord of the house of work in the house of service and routine; Vipareeta Raja yoga: Jupiter; Raja yoga: Saturn; Raja yoga: Mars-Saturn; Neecha-bhanga Raja yoga: Mars-Moon.
+Based on: lord of the house of work in the house of service and routine; Vipareeta Raja yoga: Jupiter; Raja yoga: Saturn; Neecha-bhanga Raja yoga: Mars-Moon; your work and routine.
 
 ## Money and financial growth
 

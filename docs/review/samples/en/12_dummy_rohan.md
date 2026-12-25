@@ -22,7 +22,7 @@ Inside it, the Venus Antardasha ends on 16 June 2029.
 
 The present Venus Pratyantar dasha lasts until 27 March 2027.
 
-The next favourable stretch to note is for career direction: May 2016 - June 2027, running now.
+A favourable stretch for career direction has already begun and is still on: May 2016 - June 2027.
 
 Neither Sade Sati nor Ashtama Shani is running on the report date.
 
@@ -316,37 +316,37 @@ Ayanamsa: the offset between the sidereal and tropical zodiacs.
 
 ## Your personality and strengths
 
-Rohan, your nature carries good confidence and the courage to take the first step. Giving your time to a worthy cause can express your character beautifully. Alongside this, coordinating your calendar carefully lets these linked interests help rather than compete. You enjoy life's simple goodness, and that contentment supports wise decisions.
+Rohan, your nature carries good confidence and the courage to take the first step. Giving your time to a worthy cause can express your character beautifully. Alongside this, you enjoy life's simple goodness, and that contentment supports wise decisions. Stage, classroom or boardroom can be places where your words shine.
 
-Stage, classroom or boardroom can be places where your words shine. Feelings and duties stay distinct when you wait before answering a personal remark.
+Feelings and duties stay distinct when you wait before answering a personal remark. Helpful people and favourable settings can carry your efforts further in this area.
 
 This week, pick one of your strengths and use it every day.
 
-Based on: lord of the house of self in the house of spending and rest; Parivartana yoga: Venus-Moon; Moon: Taurus sign; Mercury: Leo sign; Sun: Cancer sign.
+Based on: lord of the house of self in the house of spending and rest; Moon: Taurus sign; Mercury: Leo sign; Sun: Cancer sign; Mercury: friendly sign.
 
 ## Career and work direction
 
-Taking responsibility at work can bring you recognition and growth. Volunteer for duties slightly beyond your current role to let your capability be noticed. Added to this, seeking sound advice early helps you turn a tangle into a manageable piece of work. Work done from home may thrive under your disciplined schedule.
+Taking responsibility at work can bring you recognition and growth. Seeking sound advice early helps you turn a tangle into a manageable piece of work. Added to this, work done from home may thrive under your disciplined schedule. Learning from someone who does similar work may suggest a better method.
 
-Learning from someone who does similar work may suggest a better method. The chart favours career direction in these periods: May 2016 - June 2027, running now; October 2027 - February 2028.
+Ending on time is useful when you give the evening a purpose you enjoy. The chart favours career direction in these periods: May 2016 - June 2027, running now; October 2027 - February 2028.
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: Raja yoga: Jupiter-Venus; Vipareeta Raja yoga: Mars; lord of the house of service and routine in the house of home and comfort; your work and routine; birth time still to be confirmed.
+Based on: Vipareeta Raja yoga: Mars; lord of the house of service and routine in the house of home and comfort; your work and routine; birth time still to be confirmed.
 
 ## Money and financial growth
 
-With discipline, your savings and financial steadiness can grow. Pick one income goal and write the next action beside it each week. What is more, earning potential responds well when you track money weekly and adjust without delay. While your Jupiter Mahadasha runs, rewards from earlier effort can gather around you during these sociable, productive years.
+With discipline, your savings and financial steadiness can grow. Pick one income goal and write the next action beside it each week. While your Jupiter Mahadasha runs, rewards from earlier effort can gather around you during these sociable, productive years. Fortunate contacts can bring gains through learning, travel or publishing.
 
-Fortunate contacts can bring gains through learning, travel or publishing. The chart favours money and savings in these periods: November 2025 - June 2027, running now; October 2027 - February 2028.
+Gains may follow naturally from leadership within a group, association or professional circle. The chart favours money and savings in these periods: November 2025 - June 2027, running now; October 2027 - February 2028.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
-Based on: lord of the house of wealth in the house of gains; Dhana yoga: Venus-Moon; Jupiter Mahadasha; lord of the house of gains in the house of fortune.
+Based on: lord of the house of wealth in the house of gains; Jupiter Mahadasha; lord of the house of gains in the house of fortune; Sun: house of gains.
 
 ## Learning and education
 
-You understand and pick up new things well. You can introduce young people to wider possibilities and modern skills. Likewise, shared play and conversation build warm bonds with children and young learners. Wise counsel flows from you, especially on family and education.
+You understand and pick up new things well. You can introduce young people to wider possibilities and modern skills. What is more, shared play and conversation build warm bonds with children and young learners. Wise counsel flows from you, especially on family and education.
 
 Gains from knowledge and fair work can become generous enough to share. The chart favours study in these periods: November 2017 - June 2027, running now; October 2027 - February 2028.
 
@@ -356,7 +356,7 @@ Based on: Rahu: house of intellect; house of intellect: Sarvashtakavarga strengt
 
 ## Family and relationships
 
-Warmth at home and close relationships give you support. While your Venus Antardasha runs, listen patiently at home before offering solutions in the months at hand. Also, your home can be a genuine source of strength, so invest care in making it welcoming. Results tend to come generously when you combine this gift with humility and steady preparation.
+Warmth at home and close relationships give you support. While your Venus Antardasha runs, listen patiently at home before offering solutions in the months at hand. Likewise, your home can be a genuine source of strength, so invest care in making it welcoming. Results tend to come generously when you combine this gift with humility and steady preparation.
 
 Words come usefully to you, so use them to encourage family and settle practical matters. Looking through happy photographs with family can rekindle warmth.
 
@@ -366,7 +366,7 @@ Based on: Venus Antardasha; house of home and comfort: Sarvashtakavarga strength
 
 ## Marriage and partnership
 
-You have a good ability to build trust with a partner. Set aside regular time with your partner that is free from work talk. Alongside this, scheduled time together keeps affection alive during busy months.
+You have a good ability to build trust with a partner. Set aside regular time with your partner that is free from work talk. Also, scheduled time together keeps affection alive during busy months.
 
 The chart favours marriage and partnership in these periods: October 2026 - June 2027, running now; October 2027 - February 2028.
 
@@ -376,7 +376,7 @@ Based on: house of partnership: Sarvashtakavarga strength; Saturn passing throug
 
 ## Health habits, mind and daily routine
 
-A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of spending and rest applies here too. A few minutes of walking after a meal is an easy way to begin moving. Added to this, sit comfortably and count a few slow breaths before beginning your first task.
+A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of spending and rest applies here too. A few minutes of walking after a meal is an easy way to begin moving. Alongside this, sit comfortably and count a few slow breaths before beginning your first task.
 
 Your personal energy is well supported, so take the lead on matters that concern your life. Sade Sati: June 2027 - July 2034, with a break in October 2027 - February 2028; a time for patience, responsibility and building firm foundations lies ahead, and you have time to prepare.
 

@@ -350,7 +350,7 @@ Your effort and your good fortune can work together, opening doors to positions 
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: lord of the house of work in the house of courage; Raja yoga: Venus-Saturn; Raja yoga: Sun-Saturn; Raja yoga: Saturn; birth time still to be confirmed.
+Based on: lord of the house of work in the house of courage; Raja yoga: Saturn-Mercury; Raja yoga: Sun-Venus; Raja yoga: Venus-Mercury; birth time still to be confirmed.
 
 ## Money and financial growth
 

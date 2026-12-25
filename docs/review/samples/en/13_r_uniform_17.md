@@ -22,7 +22,7 @@ Inside it, the Saturn Antardasha ends on 3 October 2027.
 
 The present Jupiter Pratyantar dasha lasts until 3 October 2027.
 
-The next favourable stretch to note is for career direction: October 2022 - October 2027, running now.
+A favourable stretch for career direction has already begun and is still on: October 2022 - October 2027.
 
 Neither Sade Sati nor Ashtama Shani is running on the report date.
 
@@ -338,13 +338,13 @@ Based on: lord of the house of work in the house of home and comfort; Vipareeta 
 
 ## Money and financial growth
 
-With discipline, your savings and financial steadiness can grow. Siblings or close companions may support money plans that are discussed openly. Likewise, resources can build steadily when you save a fixed share before spending the rest. You act on opportunities with energy and can turn an idea into income quickly.
+With discipline, your savings and financial steadiness can grow. Siblings or close companions may support money plans that are discussed openly. Likewise, resources can build steadily when you save a fixed share before spending the rest. While your Saturn Antardasha runs, a helpful window opens for improving income or putting a firmer savings plan in place.
 
-While your Saturn Antardasha runs, a helpful window opens for improving income or putting a firmer savings plan in place. The chart favours money and savings in these periods: October 2022 - October 2027, running now; February 2028 - September 2029; April 2030 - September 2030.
+Gains can flow into a comfortable home and enduring family assets. The chart favours money and savings in these periods: October 2022 - October 2027, running now; February 2028 - September 2029; April 2030 - September 2030.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
-Based on: lord of the house of wealth in the house of courage; Dhana yoga: Venus-Jupiter; Chandra-Mangala yoga: Moon-Mars; Saturn Antardasha.
+Based on: lord of the house of wealth in the house of courage; Dhana yoga: Venus-Jupiter; Saturn Antardasha; lord of the house of gains in the house of home and comfort.
 
 ## Learning and education
 
@@ -358,13 +358,13 @@ Based on: lord of the house of intellect in the house of transformation; Sun: ho
 
 ## Family and relationships
 
-Warmth at home and close relationships give you support. A happy inner nature lets you soothe family members when the day has been long. Alongside this, create calm in one small space first, and let that order spread through the home. Tenderness toward your mother or elders eases a heavy atmosphere.
+Warmth at home and close relationships give you support. Your deep intuition can grasp what is unspoken, which helps in counselling or research. Alongside this, create calm in one small space first, and let that order spread through the home. Tenderness toward your mother or elders eases a heavy atmosphere.
 
 Words come usefully to you, so use them to encourage family and settle practical matters. The chart favours home and family in these periods: February 2028 - April 2029; September 2031 - May 2032.
 
 Keep one evening a week fully for your family.
 
-Based on: Venus: house of home and comfort; house of home and comfort: Sarvashtakavarga strength; Saturn passing through the house of home and comfort; house of wealth: Sarvashtakavarga strength.
+Based on: Moon: house of transformation; house of home and comfort: Sarvashtakavarga strength; Saturn passing through the house of home and comfort; house of wealth: Sarvashtakavarga strength.
 
 ## Marriage and partnership
 

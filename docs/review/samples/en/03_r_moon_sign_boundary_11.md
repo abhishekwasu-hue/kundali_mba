@@ -22,7 +22,7 @@ Inside it, the Venus Antardasha ends on 2 April 2028.
 
 The present Venus Pratyantar dasha lasts until 13 April 2027.
 
-The next favourable stretch to note is for money and savings: February 2027 - June 2027, running now.
+A favourable stretch for money and savings has already begun and is still on: February 2027 - June 2027.
 
 Neither Sade Sati nor Ashtama Shani is running on the report date.
 
