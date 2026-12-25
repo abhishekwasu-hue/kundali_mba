@@ -234,3 +234,102 @@ def monthly_plan(chart: Chart, today: date, tones: list[Timing]) -> list[Timing]
 
 def antardashas_between(chart: Chart, start: date, end: date) -> list[tuple[DashaPeriod, DashaPeriod]]:
     return [(m, a) for m in chart.timeline for a in m.children if a.end > start and a.start < end]
+
+
+# -- windows of a question type (docs/narrator/QUESTION_MAP.md 0.2) ----------------------------------------------
+JUPITER_HOUSES, SATURN_HOUSES = (2, 5, 7, 9, 11), (3, 6, 11)
+MIN_WINDOW_DAYS, BEST_WINDOWS, CARE_WINDOWS = 45, 3, 2
+
+
+@lru_cache(maxsize=4096)
+def sign_changes(planet: str, start: date, end: date) -> tuple[date, ...]:
+    """The days in (start, end) on which the planet is first found in another sign."""
+    out, day, sign = [], start, transit_sign(planet, start)
+    while day < end:
+        ahead = min(day + timedelta(days=10), end)
+        if transit_sign(planet, ahead) != sign:
+            low, high = day, ahead
+            while (high - low).days > 1:
+                mid = low + timedelta(days=(high - low).days // 2)
+                low, high = (mid, high) if transit_sign(planet, mid) == sign else (low, mid)
+            ahead, sign = high, transit_sign(planet, high)
+            if ahead < end:
+                out.append(ahead)
+        day = ahead
+    return tuple(out)
+
+
+def _favoured(chart: Chart, planet: str, good: tuple[int, ...], day: date, targets: set[int]) -> bool:
+    sign = transit_sign(planet, day)
+    seen = {sign, *aspected_signs(planet, sign)}
+    return bool(targets & seen) or (sign - chart.moon_sign) % 12 + 1 in good
+
+
+def type_windows(
+    chart: Chart, tones: list[Timing], today: date, core: set[str], care_lords: set[str], targets: set[int],
+    saturn=(),
+) -> tuple[list[Timing], list[Timing], date | None]:
+    """(favourable windows, care windows, next review) of one question type. A favourable window also has to be a
+    "support" stretch of the report's one tone timeline, and a care window a "prepare" one, so that no section
+    says of a month what another denies (A3)."""
+    horizon = window_horizon(today)
+
+    def pieces(start: date, end: date) -> list[tuple[date, date, str]]:
+        cuts = {start, end, *sign_changes("jupiter", start, end), *sign_changes("saturn", start, end)}
+        cuts |= {d for t in tones for d in (t.start, t.end) if start < d < end}
+        ordered = sorted(cuts)
+        out = []
+        for a, b in zip(ordered, ordered[1:], strict=False):
+            segment = segment_at(tones, a)
+            out.append((a, b, segment.tone if segment else "prepare"))
+        return out
+
+    def scores(a: date, b: date) -> tuple[bool, bool]:
+        day = a + (b - a) // 2
+        return (_favoured(chart, "jupiter", JUPITER_HOUSES, day, targets),
+                _favoured(chart, "saturn", SATURN_HOUSES, day, targets))  # fmt: skip
+
+    def join(rows: list[tuple[Timing, int]], piece: Timing, score: int) -> None:
+        if rows and rows[-1][0].end == piece.start:  # touching pieces are one window, over one or more periods
+            last = rows[-1][0]
+            dasha = last.dasha if last.dasha[-2:] == piece.dasha else last.dasha + piece.dasha
+            rows[-1] = (last.model_copy(update={"end": piece.end, "dasha": dasha}), max(rows[-1][1], score))
+        else:
+            rows.append((piece, score))
+
+    def live(rows: list[tuple[Timing, int]]) -> list[tuple[Timing, int]]:
+        return [(t, s) for t, s in rows if (t.end - t.start).days >= MIN_WINDOW_DAYS
+                and (t.end - max(t.start, today)).days >= 30 and t.start < horizon]  # fmt: skip
+
+    good: list[tuple[Timing, int]] = []
+    care: list[tuple[Timing, int]] = []
+    review = None
+    end_of_search = add_years(today, LOOK_AHEAD_YEARS)
+    if chart.time_dependent:  # transit months alone
+        for t in tones:  # months already behind are joined too, so a running window keeps its real start
+            if t.start >= end_of_search:
+                continue
+            j, _ = scores(t.start, t.end)
+            if j and t.tone == "support":
+                join(good, t, 1)
+    else:
+        for m, a in antardashas_between(chart, today, end_of_search):
+            d = 2 * (a.lord in core) + (m.lord in core)
+            care_lord = a.lord in care_lords
+            if d >= 2 and review is None and a.start > today:
+                review = a.start
+            if d < 2 and not care_lord and not saturn:
+                continue
+            for start, end, tone in pieces(a.start, a.end):
+                if end <= today or start >= end_of_search:
+                    continue
+                j, s = scores(start, end)
+                piece = Timing(start=start, end=end, dasha=[m.lord, a.lord],
+                               tone="support" if tone == "support" else "prepare")  # fmt: skip
+                if tone == "support" and d >= 2 and d + j + s >= 3:
+                    join(good, piece, d + j + s)
+                elif tone == "prepare" and (care_lord or (_overlaps(start, end, saturn) and not j)):
+                    join(care, piece, 1)
+    best = sorted(live(good), key=lambda row: (-row[1], row[0].start))[:BEST_WINDOWS]
+    slow = live(care)[:CARE_WINDOWS]
+    return (sorted((t for t, _ in best), key=lambda t: t.start), [t for t, _ in slow], review)

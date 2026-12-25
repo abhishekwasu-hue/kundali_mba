@@ -10,6 +10,7 @@ from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of, reference_houses
 from backend.findings.transits import Reason, Window
+from backend.narrator import qa
 from backend.narrator.schema import Paragraph, Person, Section
 from engine.constants import PLANETS
 from engine.models import Chart, TransitEvent, TransitPlanet
@@ -92,6 +93,7 @@ class _Writer:
         self.transit = report.transit
         self.today = report.as_of
         self.p = phrases()
+        self.facts: list[str] = []  # the natal facts of the section, told once in its basis line
 
     def say(self, *path) -> str:
         node = self.p
@@ -124,9 +126,10 @@ class _Writer:
             houses = _join([i18n.house(n, lang) for n in ruled], lang)
             reason += "; " + self.say("focus", "ruler").format(houses=houses)
         reason = f"{name}: {reason}"
+        self.facts.append(reason.replace("; ", ", "))
         natal = self.say("focus", "natal").format(
             name=self.person.first_name, planet=name, gift=self.say("planets", planet, "gift"),
-            theme=self.theme(placed), rules=rules, reason=reason,
+            theme=self.theme(placed), rules=rules,
         )  # fmt: skip
 
         score = next(s for s in self.transit.scores if s.planet == planet)
@@ -142,7 +145,6 @@ class _Writer:
         if hits:
             touched = self.say("focus", "hits").format(
                 points=_series([self.say("points", h.point) for h in hits[:3]], lang),
-                targets=", ".join(point_name(h.point, lang) for h in hits[:3]),
             )
         else:
             touched = self.say("focus", "no_hits").format(theme=self.theme(self.house(now.sign)))
@@ -227,9 +229,10 @@ class _Writer:
         house = self.house(now.sign)
         text = self.say("moon" if planet == "moon" else "other").format(
             planet=i18n.planet(planet, lang), sign=i18n.sign(now.sign, lang), degree=degree_text(now.degree, lang),
-            theme=self.theme(house), house=i18n.house(house, lang),
+            theme=self.theme(house),
             now="" if planet == "moon" else self.say("planets", planet, "now"),
         )  # fmt: skip
+        self.facts.append(f"{i18n.planet(planet, lang)}: {i18n.house(house, lang)}")
         return self.paragraph(text, planet, i18n.planet(planet, lang))
 
     def key_dates(self) -> list[Paragraph]:
@@ -263,4 +266,6 @@ def transit_section(chart: Chart, report: Report, person: Person, lang: str) -> 
     for planet in (p for p in PLANETS if p not in report.transit.focus):
         paragraphs.append(writer.other(planet))
     paragraphs += writer.key_dates()
+    label = qa.phrases()["basis"]["label"][lang]
+    paragraphs.append(Paragraph(text=f"{label}: {'; '.join(writer.facts)}{_STOP[lang]}", kind="basis"))
     return Section(id="planets_now", title=writer.say("title"), paragraphs=paragraphs)

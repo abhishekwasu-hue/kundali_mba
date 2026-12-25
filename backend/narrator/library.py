@@ -56,3 +56,9 @@ def library(lang: str) -> dict[str, dict]:
     for name in expected_keys():
         out.update(yaml.safe_load((ROOT / lang / f"{name}.yaml").read_text(encoding="utf-8")))
     return out
+
+
+@cache
+def sentence_tags() -> dict[str, dict[str, list[list[str]]]]:
+    """key -> band -> the tags of each sentence, the same for every language (tools/tag_library.py)."""
+    return yaml.safe_load((ROOT / "sentence_tags.yaml").read_text(encoding="utf-8"))

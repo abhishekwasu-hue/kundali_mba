@@ -29,3 +29,17 @@ VAGUE_DIGNITY = re.compile(
 )
 # A4: a month is told by its dates of change, not by what holds for most of it
 MAJORITY = re.compile(r"बहुतांश महिना|महिन्याचा मोठा भाग|महीने का (?:अधिकांश|बड़ा) हिस्सा|most of the month", re.I)
+
+# A10: generic lifestyle tips belong to the health section, once each
+TIPS = {
+    "en": {"sleep": r"\bsleep|\bbedtime", "exercise": r"\bexercise|\bworkout|\bwalk\b|\bstretching\b",
+           "phone": r"\bphone|\bscreen|\bdigital break|\boffline", "meditation": r"\bmeditat|\bbreathing"},
+    "mr": {"sleep": r"झोप", "exercise": r"व्यायाम|फेरफटका|चालायला", "phone": r"फोन|मोबाइल|मोबाईल|स्क्रीन",
+           "meditation": r"ध्यान(?!ात)|प्राणायाम"},
+    "hi": {"sleep": r"नींद", "exercise": r"व्यायाम|कसरत|सैर|टहल", "phone": r"फ़ोन|फोन|मोबाइल|स्क्रीन",
+           "meditation": r"ध्यान (?:करें|लगाएँ|का अभ्यास)|मिनट ध्यान|प्राणायाम"},
+}  # fmt: skip
+
+
+def tips_in(text: str, lang: str) -> list[str]:
+    return [tip for tip, pattern in TIPS[lang].items() if re.search(pattern, text, re.I)]
