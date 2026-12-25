@@ -52,7 +52,8 @@ def legal(page: PageName, db: DB, lang: Lang = "en"):
     known = {key: str(filled.get(key) or f"[{missing}]") for key in site.TEXT_KEYS}
     settings = get_settings()
     known |= {"delete_days": i18n.num(settings.account_delete_after_days, lang),
-              "guest_days": i18n.num(settings.guest_retention_days, lang)}  # fmt: skip
+              "guest_days": i18n.num(settings.guest_retention_days, lang),
+              "webhook_days": i18n.num(settings.webhook_retention_days, lang)}  # fmt: skip
 
     def fill(value: str) -> str:
         for key, replacement in known.items():

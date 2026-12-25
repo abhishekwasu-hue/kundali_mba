@@ -5,7 +5,10 @@
 | Data | Why | Where | Kept |
 |---|---|---|---|
 | Email address | sign-in by one-time code | `users`, encrypted, with a keyed hash for lookup | until the user deletes the account data |
-| One-time code | sign-in | `otp_codes`, keyed hash only | 10 minutes |
+| One-time code | sign-in | `otp_codes`, keyed hash only | valid 10 minutes; an expired row is deleted by the next hourly purge |
+| Gateway notifications (payment, call, courier events) | to apply each once and to look into a dispute | `webhook_events`, encrypted; payer email, phone, card, UPI id and address are cut out before storing | body blanked after `WEBHOOK_RETENTION_DAYS` (180); id and times stay |
+| Replies to repeated requests | so that a retried payment request is not applied twice | `idempotency_keys`, encrypted | `IDEMPOTENCY_RETENTION_DAYS` (30), and with the account |
+| Vastu properties: name, address, coordinates, plans, plan images, compass readings, shares | the Vastu module | encrypted | account: until deleted (`VASTU_RETENTION_DAYS`, 0 = no age limit) |
 | Name, birth date / time / place, gender (optional) | to calculate the kundli; gender only for grammar | encrypted | account: until deleted; guest: 7 days (`GUEST_RETENTION_DAYS`) |
 | Work and routine details, questions | to make the guidance practical | encrypted | same |
 | Generated report | to show it again and make the PDF | encrypted | same |
@@ -30,12 +33,16 @@ typed) is append-only and nothing removes it. How long it must be kept is for th
 
 ## What the AI provider receives
 
-First name only (for grammar), the calculated chart facts, work and routine details and the questions. **Never** the full
-name, email, phone, birth place or exact birth time. Email addresses and phone numbers typed inside a free-text field are
-removed before sending.
+Only with `NARRATOR_MODE=llm` (Anthropic, Claude): the calculated chart facts, the gender if given, work, routine,
+responsibilities, goals and the typed questions, and the rules text written from these. **No name** is sent (a
+placeholder stands for the first name and is filled in here), and no birth date, time or place. In free text, the
+person's name and birth town (also in the other script where recognised), "my name is ..." introductions, dates,
+clock times, the birth year, phone numbers, email addresses, payment handles and links are removed first
+(`backend/narrator/redact.py`). This is best effort: another person's name, a nickname or an unusual spelling can get
+through, and the privacy notice says so. Writing the report asks no consent separate from the notice.
 
 "Ask about my kundli" (M7, off by default) sends nothing without a separate consent. With it: the topic, the sentences
-of the rules answer (which may name the person by first name) and the typed question, only when nothing in it looks like
+of the rules answer (the first name replaced by a placeholder) and the typed question, only when nothing in it looks like
 a birth or contact detail or a name or birth-place word. That check is best effort, and the consent text says so. The
 model can only pick and order the sentences. A message about self-harm is answered by a fixed text: it is not sent,
 stored or counted. Questions and answers are stored encrypted, are in the data export, and go with the profile or
@@ -44,12 +51,21 @@ stored with the account.
 
 ## Deleting
 
-**Settings -> Delete my data** deletes every profile and report of the account immediately and confirms on screen. Guests
+**Settings -> Delete my data** deletes a guest's data at once. A signed-in account is deleted after
+`ACCOUNT_DELETE_AFTER_DAYS` (7), during which the person can cancel; then every profile, report and Vastu property
+goes. Guests
 can delete the kundli on the device, which also deletes the server copy. Nightly backups expire after 14 days, so a
 deleted record can remain inside an encrypted-field backup for at most 14 days; the privacy notice says so.
 `deploy/backup.sh` deletes older files on the server and in the offsite destination, and cuts a longer
 `BACKUP_KEEP_DAYS` to 14. Copies the owner makes by other means (provider snapshots, versioned storage) need the same
 14-day rule.
+
+## Processors
+
+Each gets only what its task needs: the payment gateway (Razorpay) or app store (Google Play, Apple); the SMTP and SMS
+providers; Google and Apple sign-in; Anthropic (above); the courier of a store order; astrologers and experts the person
+shares with; the hosting and offsite backup providers. Calls run on our own server. Agreements with processors are
+for the owner and a lawyer.
 
 ## Contact
 

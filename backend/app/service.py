@@ -8,7 +8,7 @@ from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
 from backend.app.config import get_settings
-from backend.app.db import Job, Kundli, ReportCost, User, now
+from backend.app.db import Job, Kundli, Place, ReportCost, User, now
 from backend.app.part1 import build_part1
 from backend.app.schemas import BirthData, KundliRequest, ProfileData
 from backend.app.security import decrypt, encrypt, new_id
@@ -50,6 +50,7 @@ def person_of(data: KundliRequest) -> Person:
         first_name=(data.name.split() or [""])[0],  # older rows may hold a blank name
         gender=data.gender,
         questions=[q.model_dump() for q in data.questions],
+        private_name=data.name, private_places=(data.birth.place_name,),
         **data.karma.model_dump(),
     )
 
@@ -80,6 +81,17 @@ def create_kundli(db: Session, user: User, data: KundliRequest) -> Kundli:
     return kundli
 
 
+def local_names(db: Session, birth: BirthData) -> tuple[str, ...]:
+    """The birth town as the gazetteer writes it in each language, so that it is taken out of free text too."""
+    town = birth.place_name.split(",")[0].strip()
+    if not town:
+        return ()
+    near = select(Place).where(Place.latitude.between(birth.latitude - 0.1, birth.latitude + 0.1),
+                               Place.longitude.between(birth.longitude - 0.1, birth.longitude + 0.1))  # fmt: skip
+    found = [(p.name, p.name_mr, p.name_hi) for p in db.scalars(near)]
+    return tuple(n for names in found if town in names for n in names if n)
+
+
 def make_narrator() -> LLMNarrator | None:
     """The optional Claude narrator; None means the rules text is the report."""
     s = get_settings()
@@ -104,6 +116,7 @@ def narrate(db: Session, kundli: Kundli) -> None:
         log.error("rules narration failed validation: %s", list(problems))
     name, usage, replaced = rules.name, [], []
     if polisher := make_narrator():
+        person.private_places += local_names(db, data.birth)
         try:
             narration = polisher.narrate(chart, transits, report, person, data.lang, fallback=rules)
         except Exception as error:  # the report must never depend on the model being there

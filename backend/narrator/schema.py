@@ -2,7 +2,7 @@
 
 from typing import Literal
 
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 
 Lang = Literal["mr", "hi", "en"]
 Category = Literal["career", "money", "education", "family", "marriage", "health_lifestyle", "business", "other"]
@@ -20,7 +20,7 @@ class Question(BaseModel):
 
 
 class Person(BaseModel):
-    """What the narrator may know: first name only, never contact details, birth place or exact time."""
+    """What the report is written for. What of it may be sent to the model is decided in llm.outgoing."""
 
     first_name: str
     gender: str | None = None
@@ -36,6 +36,9 @@ class Person(BaseModel):
     exercise: str = "none"
     meditation: str = "none"
     questions: list[Question] = []
+    # only to be taken out of the free text before it is sent; never dumped, so never sent
+    private_name: str = Field("", exclude=True)
+    private_places: tuple[str, ...] = Field((), exclude=True)
 
 
 class Paragraph(BaseModel):

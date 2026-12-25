@@ -16,6 +16,18 @@
         proxy_send_timeout 3600s;
     }
 
+    # the one route that takes a file (a floor plan, at most 5 MB): only it may send a larger body. The API checks
+    # the sender's token before it reads more than its usual 32 KB.
+    location ~ "^/api/v1/vastu/properties/[^/]+/plans/-?[0-9]{1,3}/image$" {
+        client_max_body_size 6m;
+        limit_req zone=api burst=30 nodelay;
+        proxy_pass http://kundli_api;
+        proxy_set_header Host $host;
+        proxy_set_header X-Forwarded-For $remote_addr;
+        proxy_set_header X-Forwarded-Proto https;
+        proxy_read_timeout 120s;
+    }
+
     # metrics are read from inside the server only
     location = /api/metrics { return 404; }
 

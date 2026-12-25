@@ -63,6 +63,7 @@ from backend.app.money.models import (
     Subscription,
     Wallet,
     WalletAccount,
+    WebhookEvent,
 )
 from backend.app.notify import notify
 from backend.app.pdf import pdf_filename, render_pdf
@@ -316,7 +317,8 @@ def _sweep_files(db: Session) -> None:
 
 
 def purge(db: Session, at: datetime | None = None) -> None:
-    """Accounts past their cooling-off, unused guests, old exports and consents past the retention period."""
+    """Accounts past their cooling-off, unused guests, and whatever is past its retention period. Invoices, credit
+    notes, the ledger and payments are not touched."""
     current = at or now()
     settings = get_settings()
     due = db.scalars(select(User.id).where(User.delete_after <= current)).all()
@@ -331,6 +333,12 @@ def purge(db: Session, at: datetime | None = None) -> None:
     db.execute(delete(HoroscopeCache).where(HoroscopeCache.expires_at < current))
     old = current.date() - timedelta(days=settings.horoscope_seen_keep_days)
     db.execute(delete(SentenceSeen).where(SentenceSeen.seen_on < old))
+    db.execute(delete(OtpCode).where(OtpCode.expires_at < current))
+    db.execute(delete(IdempotencyKey).where(
+        IdempotencyKey.created_at < current - timedelta(days=settings.idempotency_retention_days)))  # fmt: skip
+    db.execute(update(WebhookEvent).where(
+        WebhookEvent.received_at < current - timedelta(days=settings.webhook_retention_days),
+        WebhookEvent.raw_enc != "").values(raw_enc=""))  # fmt: skip
     limit = current - timedelta(days=settings.consent_retention_days)
     db.execute(delete(Consent).where((Consent.withdrawn_at < limit) | (Consent.account_deleted_at < limit)))
     for model in (SessionConsent, SessionPreviewConsent):  # those of accounts that are gone
