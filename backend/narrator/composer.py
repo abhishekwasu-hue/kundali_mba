@@ -39,6 +39,7 @@ from backend.narrator.transit_section import transit_section
 from backend.narrator.validator import FOCUS_WORDS
 from engine.constants import SIGNS
 from engine.models import Chart
+from engine.partb.sensitivity import sensitivity
 
 # Below these a section is too thin to be a reading. A10 caps every section at a summary, five sentences and one step.
 MIN_WORDS = {
@@ -842,6 +843,17 @@ class _Composer:
             paragraphs = {"plan_12m": self.plan, "coming_years": self.coming_years, "closing": self.closing}[sid]()
         return Section(id=sid, title=self.phrase("titles", sid), paragraphs=paragraphs)
 
+    def confirm_time(self, sections: list[Section]) -> None:
+        """B7: a section that rests on something a few minutes would change says so on its basis line."""
+        from backend.narrator.partb_section import confidence_sections  # it imports this module
+
+        doubtful = confidence_sections(sensitivity(self.chart))
+        note, stop = self.say("basis", "confirm"), stop_of(self.lang)
+        for s in sections:
+            if s.id in doubtful and s.paragraphs and s.paragraphs[-1].kind == "basis":
+                line = s.paragraphs[-1]
+                line.text = f"{line.text.removesuffix(stop)}; {note}{stop}"
+
     def once_only(self, sections: list[Section]) -> None:
         """No sentence appears twice in one report."""
         seen: set[str] = set()
@@ -869,6 +881,7 @@ class RulesNarrator:
         # every section is composed, so that a single section reads the same as inside the whole report
         sections = [composer.section(sid) for sid in section_ids(person)]
         composer.once_only(sections)
+        composer.confirm_time(sections)
         if chart.time_dependent:  # said once, at the first dated section; the others carry it on their basis line
             told = False
             for s in sections:

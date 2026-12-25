@@ -198,6 +198,8 @@ Generated from `glossary.json`. Always use exactly these words.
 | terms | birth_chart | birth chart | जन्मकुंडली | जन्मकुंडली |
 | terms | strength | strength | बलस्थान | बल पक्ष |
 | terms | attention | plan for it | नियोजनाचा मुद्दा | योजना का विषय |
+| terms | mangal_dosha | Mangal dosha | मंगळ दोष | मंगल दोष |
+| terms | kalsarpa | Kalsarpa | कालसर्प | कालसर्प |
 | baladi | bala | infant state | बाल अवस्था | बाल अवस्था |
 | baladi | kumara | youthful state | कुमार अवस्था | कुमार अवस्था |
 | baladi | yuva | adult state | युवा अवस्था | युवा अवस्था |
@@ -290,5 +292,16 @@ Generated from `glossary.json`. Always use exactly these words.
 | yogas | kemadruma | Kemadruma yoga | केमद्रुम योग | केमद्रुम योग |
 | yogas | parivartana | Parivartana yoga | परिवर्तन योग | परिवर्तन योग |
 | yogas | chandra_mangala | Chandra-Mangala yoga | चंद्र-मंगळ योग | चंद्र-मंगल योग |
+| yogas | sunapha | Sunapha yoga | सुनफा योग | सुनफा योग |
+| yogas | anapha | Anapha yoga | अनफा योग | अनफा योग |
+| yogas | durudhara | Durudhara yoga | दुरुधरा योग | दुरुधरा योग |
+| yogas | veshi | Veshi yoga | वेशी योग | वेशि योग |
+| yogas | voshi | Voshi yoga | वोशी योग | वोशि योग |
+| yogas | ubhayachari | Ubhayachari yoga | उभयचरी योग | उभयचरी योग |
+| yogas | adhi | Adhi yoga | अधि योग | अधि योग |
+| yogas | amala | Amala yoga | अमला योग | अमला योग |
+| yogas | vasumati | Vasumati yoga | वसुमती योग | वसुमती योग |
+| yogas | saraswati | Saraswati yoga | सरस्वती योग | सरस्वती योग |
+| yogas | shakata | Shakata yoga | शकट योग | शकट योग |
 
 <!-- GLOSSARY:END -->

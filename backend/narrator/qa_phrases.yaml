@@ -201,6 +201,7 @@ basis:
   house: {mr: "{h}ावरील प्रभाव", hi: "{h} पर प्रभाव", en: "influences on the {h}"}
   saturn: {mr: "शनी गोचर", hi: "शनि गोचर", en: "Saturn transit"}
   yoga: {mr: "{y}", hi: "{y}", en: "{y}"}
+  confirm: {mr: "जन्मवेळ पडताळून पाहणे बाकी", hi: "जन्म समय की पुष्टि बाकी", en: "birth time still to be confirmed"}
   dasha: {mr: "काळ ठरवताना {dashas} आणि गुरू-शनी गोचर", hi: "समय तय करने में {dashas} तथा गुरु-शनि गोचर", en: "timing from {dashas} with Jupiter and Saturn transits"}
   provisional: {mr: "जन्मवेळ अज्ञात, त्यामुळे हे काळ केवळ गोचरावरून आणि अंदाजी", hi: "जन्म-समय अज्ञात, इसलिए ये अवधियाँ केवल गोचर से और अनुमानित", en: "birth time unknown, so these periods come from transits alone and are provisional"}
   transit: {mr: "काळ ठरवताना गुरू-शनी गोचर", hi: "समय तय करने में गुरु-शनि गोचर", en: "timing from Jupiter and Saturn transits"}

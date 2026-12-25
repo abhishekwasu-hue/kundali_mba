@@ -17,6 +17,7 @@ from backend.narrator import questions as topics
 from backend.narrator.composer import SENTENCE_END, RulesNarrator, _Composer, phrases
 from backend.narrator.schema import Person, Question
 from backend.narrator.validator import validate
+from engine.partb.yogas import rated_yogas
 
 AS_OF = date(2026, 12, 24)
 BIRTHS = {
@@ -133,8 +134,10 @@ def test_rpt07_each_yoga_is_listed_once():
         rows = build_part1(chart, transits, report, "en")["yogas"]
         lines = [(r["id"], r["line"]) for r in rows]
         assert len(lines) == len(set(lines))
+        # change order 10, B6: the rows also carry the yogas only Part B computes
+        found = [*chart.yogas, *rated_yogas(chart)]
         for row in rows:
-            planets = {p for y in chart.yogas if y.status == "present" and y.id == row["id"] for p in y.planets}
+            planets = {p for y in found if y.status == "present" and y.id == row["id"] for p in y.planets}
             assert set(row["planets"]) <= planets and row["planets"]
 
 

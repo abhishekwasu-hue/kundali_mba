@@ -1,5 +1,12 @@
 # Library changelog
 
+## Prompt 10 Part B: texts of the new report sections (nothing removed)
+
+- New file `backend/narrator/partb_phrases.yaml` (mr/hi/en): summary page, panchang, house key, D9/D10 readings,
+  Mangal dosha and Kalsarpa statements, birth-time note, yoga strength words and lines for the eleven added yogas,
+  positive practices, Vastu link and glossary. No interpretation-library entry changed. Native review needed.
+- Basis line: new note "birth time still to be confirmed" (`qa_phrases.yaml`, `basis.confirm`).
+
 ## Prompt 10 (A10): lifestyle tips whose factor does not speak of health
 
 306 sentences (the same position in mr, hi and en) are no longer used by any report. Each gives a sleep,

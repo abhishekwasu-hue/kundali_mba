@@ -8837,6 +8837,12 @@ abstract class AppLocalizations {
   /// **'Phaladeepika'**
   String get book_phaladeepika;
 
+  /// No description provided for @book_brihat_jataka.
+  ///
+  /// In en, this message translates to:
+  /// **'Brihat Jataka'**
+  String get book_brihat_jataka;
+
   /// No description provided for @book_chapter.
   ///
   /// In en, this message translates to:

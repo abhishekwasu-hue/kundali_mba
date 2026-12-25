@@ -55,12 +55,27 @@ svg { width: 100%; height: auto; }
 .guide { stroke: var(--muted); stroke-dasharray: 4 3; }
 .legend { font-size: .75em; color: var(--muted); }
 .current { color: var(--primary); }
+.summary { break-before: page; break-after: page; }
+.partb li { margin: .15em 0; } .partb caption { text-align: left; color: var(--primary); }
+.partb table { margin: .4em 0 .8em; }
+.glossary p { font-size: .82em; margin: .15em 0; text-align: left; }
 </style>
 </head>
 <body>
 {% set unknown = header.time_unknown %}
 {% set changing = header.get("time_sensitive") or [] %}
 {% set items %}{% for x in changing %}{{ t("sens_" ~ x) }}{{ ", " if not loop.last }}{% endfor %}{% endset %}
+{# reports stored before change order 10 Part B have no blocks #}
+{% set partb = (part1.get("partb") or {}).get("blocks", []) %}
+{% macro blocks(place) %}{% for b in partb if b.place == place %}
+<div class="partb {{ b.id }}"><h2>{{ b.title }}</h2>
+{% for line in b.lines %}<p>{{ line }}</p>{% endfor %}
+{% for g in b.groups %}<div class="keep"><h3>{{ g.heading }}</h3>{% for line in g.lines %}<p>{{ line }}</p>{% endfor %}</div>{% endfor %}
+{% for x in b.tables %}<table>{% if x.caption %}<caption>{{ x.caption }}</caption>{% endif %}
+<tr>{% for h in x["head"] %}<th>{{ h }}</th>{% endfor %}</tr>
+{% for row in x.rows %}<tr{% if loop.index0 in x.marked %} class="current"{% endif %}>{% for cell in row %}<td>{{ cell }}</td>{% endfor %}</tr>{% endfor %}
+</table>{% endfor %}
+</div>{% endfor %}{% endmacro %}
 <h1>{{ t("kundliOf", name=doc.name) }}</h1>
 <div class="card">
   <p>{{ t("birthDetails") }}: {{ d(birth.birth_date) }}{% if birth.time_accuracy != "unknown" %}, {{ n(birth.birth_time[:5]) }}{% endif %}{% if birth.place_name %}, {{ birth.place_name }}{% endif %}</p>
@@ -70,6 +85,7 @@ svg { width: 100%; height: auto; }
   {% if unknown %}<p>{{ t("timeUnknownNote") }}{% if changing %} {{ t("timeUnknownDiffers", items=items) }}{% endif %}</p>
   {% elif changing %}<p>{{ t("timeApproxDiffers", items=items) }}</p>{% endif %}
 </div>
+{{ blocks("top") }}
 <figure class="main-chart"><figcaption>{{ t("moonChart" if unknown else "lagnaChart") }}</figcaption>{{ charts.moon if unknown else charts.d1 }}</figure>
 <p class="legend">{{ t("markers") }}</p>
 
@@ -82,6 +98,8 @@ svg { width: 100%; height: auto; }
   <figure><figcaption>{{ t("savChart") }} ({{ t("total") }}: {{ n(part1.sav.total) }})</figcaption>{{ sav_svg }}
     <p class="legend">{{ t("legendStrong") }} · {{ t("legendMid") }} · {{ t("legendLow") }}</p></figure>
 </div>
+
+{{ blocks("charts") }}
 
 <div class="keep"><h2>{{ t("planetTable") }}</h2>
 <table>
@@ -111,9 +129,11 @@ svg { width: 100%; height: auto; }
 {% if part1.yogas %}
 <h2>{{ t("yogasTitle") }}</h2>
 {% for y in part1.yogas %}
-<p>{{ i18n.name("yogas", y.id, lang) }}: {{ y.line }} <span class="legend">[{{ y.source }}]</span></p>
+<p>{{ i18n.name("yogas", y.id, lang) }}{% if y.strength_label %} ({{ y.strength_label }}){% endif %}: {{ y.line }} <span class="legend">[{{ y.source }}]</span></p>
 {% endfor %}
 {% endif %}
+
+{{ blocks("strength") }}
 
 <h2>{{ t("dashaTimeline") }}</h2>
 {% if unknown %}<p>{{ t("timeUnknownNote") }}</p>{% elif "dasha" in changing %}<p>{{ t("timeApproxDiffers", items=items) }}</p>{% endif %}
@@ -130,6 +150,8 @@ svg { width: 100%; height: auto; }
 {% endfor %}
 </table>
 {% endif %}
+
+{{ blocks("dasha") }}
 
 <div class="keep"><h2>{{ t("transitsTitle") }}</h2>
 <table class="transits">
@@ -160,6 +182,7 @@ svg { width: 100%; height: auto; }
 {% else %}
 <p>{{ t("analysisSoon") }}</p>
 {% endif %}
+{{ blocks("end") }}
 <p class="legend">{{ t("disclaimer") }} {{ t("dataCredits") }}</p>
 </div>
 </body>

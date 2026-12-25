@@ -35,7 +35,8 @@ and fix until it says `0 problem(s)`.
 - NO astrological words: no planet, sign, house, yoga or dasha names, no numbers, no dates, no brackets. The program
   names the reasons itself, on the section's "आधार:" line. (Words that are also sign names, e.g. कन्या, सिंह, मीन, धनु, are refused.)
 - Never predict death, illness, accidents, divorce, or a medical, legal or money outcome. No fear words, no
-  guarantees, no gemstones, pujas or rituals. See `docs/KUNDLI_RULES.md`.
+  guarantees, no gemstones, pujas or rituals in library sentences (the only place for practices is the Positive
+  practices block, `docs/KUNDLI_RULES.md` section 3). See `docs/KUNDLI_RULES.md`.
 - One subject per sentence: the sentence is printed only in the section of its topic tag. After writing, run
   `python tools/tag_library.py` and read the tags of what you added.
 - No sleep, exercise, phone-break or meditation tip unless the entry's factor speaks of body, mind or routine

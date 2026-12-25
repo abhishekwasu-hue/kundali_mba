@@ -10,6 +10,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/report_block.dart';
 
 /// What to say about a birth time that is unknown or approximate; null when there is nothing to say.
 /// `data` is a report header or a chart preview.
@@ -118,14 +119,29 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
     final l = lookupAppLocalizations(Locale(lang));
     final part1 = doc['part1'] as Map<String, dynamic>;
     final sections = (doc['sections'] as List?)?.cast<Map<String, dynamic>>();
+    // reports stored before change order 10 carry no Part B blocks
+    final partb = (((part1['partb'] as Map?)?['blocks'] as List?) ?? const []).cast<Map<String, dynamic>>();
+    Iterable<Widget> blocks(String place) => [
+      for (final b in partb)
+        if (b['place'] == place) _anchor(b['id'] as String, ReportBlock(block: b)),
+    ];
+    Iterable<(String, String)> chips(String place) => [
+      for (final b in partb)
+        if (b['place'] == place) (b['id'] as String, b['title'] as String),
+    ];
     final menu = <(String, String)>[
+      ...chips('top'),
       ('charts', (part1['header'] as Map)['time_unknown'] == true ? l.moonChart : l.lagnaChart),
+      ...chips('charts'),
       ('planets', l.planetTable),
       ('sav', l.savChart),
+      ...chips('strength'),
       ('dasha', l.dashaTimeline),
+      ...chips('dasha'),
       ('transits', l.transitsTitle),
       ('analysis', l.analysisSection),
       for (final s in sections ?? const <Map<String, dynamic>>[]) (s['id'] as String, s['title'] as String),
+      ...chips('end'),
     ];
     return Shell(
       tab: 1,
@@ -181,10 +197,14 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                         ),
                       ],
                     ),
+                    ...blocks('top'),
                     _anchor('charts', _charts(context, part1, lang)),
+                    ...blocks('charts'),
                     _anchor('planets', _planets(context, part1, lang)),
                     _anchor('sav', _strengths(context, part1, lang)),
+                    ...blocks('strength'),
                     _anchor('dasha', _dashas(context, part1, lang)),
+                    ...blocks('dasha'),
                     _anchor('transits', _transits(context, part1, lang)),
                     _anchor(
                       'analysis',
@@ -240,6 +260,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                             ),
                           ),
                         ),
+                    ...blocks('end'),
                     Text(l.disclaimer, style: context.text.bodySmall),
                   ],
                 ),
@@ -458,7 +479,12 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                     child: Text.rich(
                       TextSpan(
                         children: [
-                          TextSpan(text: '${term('yogas', y['id'] as String, lang)}: ', style: context.text.titleSmall),
+                          TextSpan(
+                            text:
+                                '${term('yogas', y['id'] as String, lang)}'
+                                '${y['strength_label'] == null ? '' : ' (${y['strength_label']})'}: ',
+                            style: context.text.titleSmall,
+                          ),
                           TextSpan(text: '${y['line']} '),
                           TextSpan(text: '[${y['source']}]', style: context.text.bodySmall),
                         ],

@@ -1,0 +1,196 @@
+"""Change order 10 Part B as the reader gets it (B1-B10): on golden charts, the dummy profiles, the edge cases and
+the random births of the regression set, in all three languages."""
+
+import os
+from concurrent.futures import ProcessPoolExecutor
+
+import pytest
+
+from backend import i18n
+from backend.app import pdf
+from backend.app.part1 import build_part1
+from backend.narrator import audit, partb_section
+from backend.narrator.composer import RulesNarrator, window_text
+from backend.narrator.schema import Person
+from engine.partb import compute_part_b
+from engine.partb.yogas import rule_ids
+from tests.regression_set import cases
+from tools.report_audit import LANGS, computed
+
+NEEDS_TIME = {"vargas", "dasha_life"}
+ALWAYS = {"summary", "panchang", "houses", "doshas", "remedies", "glossary"}
+
+
+def blocks(part1: dict) -> dict:
+    return {b["id"]: b for b in part1["partb"]["blocks"]}
+
+
+def lines(block: dict) -> list[str]:
+    return [*block["lines"], *(x for g in block["groups"] for x in g["lines"])]
+
+
+def check_case(job: tuple[int, dict]) -> list[str]:
+    """Every problem of one case's Part B, in the three languages."""
+    index, case = job
+    if case["birth"]["birth_date"].year > 2050:  # outside the ephemeris and the scope
+        return []
+    birth, chart, transits, report = computed(case)
+    out = []
+    for lang in LANGS:
+        where = f"{case['id']} {lang}"
+        part1 = build_part1(chart, transits, report, lang)
+        sections = RulesNarrator().narrate(chart, report, Person(first_name="x"), lang).model_dump()["sections"]
+        doc = audit.Doc(lang, chart, transits, report, Person(first_name="x"), part1, sections)
+        out += [f"{where} {i.code} {i.where}: {i.text}" for i in audit.check_partb(doc)]
+        got = blocks(part1)
+        missing = ALWAYS - set(got) - ({"remedies"} if chart.time_dependent else set())
+        if not chart.time_dependent:
+            missing |= NEEDS_TIME - set(got)
+        out += [f"{where} missing {m}" for m in sorted(missing)]
+        if "vastu" in got:
+            out.append(f"{where} vastu block with the module off")
+        if len([x for g in got["summary"]["groups"] for x in g["lines"]]) < 9:
+            out.append(f"{where} summary too short")
+        groups = {g["heading"]: g["lines"] for g in got["summary"]["groups"]}
+        actions = groups[partb_section.phrases()["summary"]["actions_head"][lang]]
+        if len(actions) != 3:
+            out.append(f"{where} {len(actions)} actions")
+    return out
+
+
+def test_whole_regression_set():
+    jobs = list(enumerate(cases()))
+    assert len(jobs) >= 300
+    with ProcessPoolExecutor(max_workers=os.cpu_count()) as pool:
+        problems = [p for found in pool.map(check_case, jobs, chunksize=4) for p in found]
+    assert not problems, "\n".join(problems[:30])
+
+
+@pytest.fixture(scope="module")
+def rohan():
+    birth, chart, transits, report = computed(cases()[0])
+    return chart, transits, report
+
+
+def test_every_phrase_has_three_languages():
+    def walk(node, path):
+        if isinstance(node, str):
+            return  # a mantra is the same in every language
+        if isinstance(node, list):
+            for i, x in enumerate(node):
+                walk(x, f"{path}.{i}")
+        elif set(node) & set(LANGS):
+            assert set(node) == set(LANGS) and all(node.values()), path
+        else:
+            for key, x in node.items():
+                walk(x, f"{path}.{key}")
+
+    walk(partb_section.phrases(), "")
+
+
+def test_every_yoga_has_a_name_topic_and_line():
+    yogas = partb_section.phrases()["yogas"]
+    for yoga in rule_ids():
+        assert yoga in yogas["topics"], yoga
+        for lang in LANGS:
+            assert i18n.name("yogas", yoga, lang)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_b1_to_b3_match_the_computation(rohan, lang):
+    chart, transits, report = rohan
+    computed_b = compute_part_b(chart, report.as_of)
+    part1 = build_part1(chart, transits, report, lang)
+    got = blocks(part1)
+    table = dict(got["panchang"]["tables"][0]["rows"])
+    say = lambda key: partb_section.phrases()["panchang"][key][lang]  # noqa: E731
+    assert table[say("nakshatra")].startswith(i18n.nakshatra(computed_b.panchang.nakshatra, lang))
+    assert table[say("yoga")] == i18n.name("nitya_yogas", computed_b.panchang.yoga, lang)
+    assert table[say("vaar")] == i18n.name("weekdays", computed_b.panchang.vaar, lang)
+    # B3: every Mahadasha with its own dates, the three running periods marked
+    life = got["dasha_life"]["tables"]
+    assert len(life[0]["rows"]) == len(computed_b.dashas.mahadashas) >= 9
+    assert len(life) == 3 and len(life[1]["rows"]) == len(life[2]["rows"]) == 9
+    assert len(life[0]["marked"]) == 1 and len(life[1]["marked"]) == 1
+    # B2: the running periods' own end dates, each named by its level
+    summary = " ".join(lines(got["summary"]))
+    for level, row in zip(i18n.DASHA_LEVELS, computed_b.dashas.current, strict=True):
+        assert i18n.period_name(row.lord, level, lang) in summary
+        assert i18n.fmt_date(row.end, lang) in summary
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_b2_window_is_the_one_the_body_prints(rohan, lang):
+    chart, transits, report = rohan
+    writer = partb_section._Writer(chart, report, lang, compute_part_b(chart, report.as_of))
+    matter, dates = writer.next_window()
+    body = " ".join(p.text for s in RulesNarrator().narrate(chart, report, Person(first_name="x"), lang).sections
+                    for p in s.paragraphs)  # fmt: skip
+    assert dates.split(",")[0] in body and matter
+    assert window_text  # the same formatter
+
+
+def test_b4_b5_b6_statements(rohan):
+    chart, transits, report = rohan
+    part1 = build_part1(chart, transits, report, "en")
+    got, b = blocks(part1), compute_part_b(chart, report.as_of)
+    assert i18n.sign(b.divisional.d9.lagna, "en") in got["vargas"]["groups"][0]["lines"][0]
+    assert i18n.sign(b.divisional.d10.lagna, "en") in got["vargas"]["groups"][1]["lines"][0]
+    mangal, kalsarpa = got["doshas"]["groups"]
+    assert mangal["lines"][0] == partb_section.phrases()["doshas"]["mangal"][b.mangal.status]["en"]
+    assert "later-tradition" in kalsarpa["lines"][-1]
+    present = {y.id for y in b.yogas if y.status == "present"}
+    assert present <= {r["id"] for r in part1["yogas"]} | {"parivartana"}
+    for row in part1["yogas"]:
+        assert row["strength"] in ("strong", "moderate", "weak") and row["source"]
+        if row["strength"] == "weak":
+            assert "faint" in row["line"]
+
+
+def test_b7_note_and_lower_confidence():
+    for case in cases(30):
+        birth, chart, transits, report = computed(case)
+        doubt = compute_part_b(chart, report.as_of).sensitivity
+        if not doubt.confirm_birth_time or not doubt.lower_confidence:
+            continue
+        got = blocks(build_part1(chart, transits, report, "en"))
+        assert "confirm" in got["birth_time"]["lines"][0] or "second look" in " ".join(got["birth_time"]["lines"])
+        sections = RulesNarrator().narrate(chart, report, Person(first_name="x"), "en").sections
+        marked = {s.id for s in sections if "birth time still to be confirmed" in s.paragraphs[-1].text}
+        assert marked == partb_section.confidence_sections(doubt) & {s.id for s in sections}
+        return
+    pytest.fail("no case in the sample needs the note")
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_b8_practices(rohan, lang):
+    chart, transits, report = rohan
+    block = blocks(build_part1(chart, transits, report, lang))["remedies"]
+    assert 2 <= len(block["groups"]) <= 3
+    b = compute_part_b(chart, report.as_of)
+    for group, row in zip(block["groups"], b.dashas.current[:2], strict=False):
+        assert group["heading"].startswith(i18n.planet(row.lord, lang))
+    assert partb_section.phrases()["remedies"]["footer"][lang] in block["lines"]
+    assert not block["link"]
+    text = " ".join(lines(block)).lower()
+    assert not any(w in text for w in ("price", "buy", "₹", "gemstone", "रत्न", "खरेदी", "खरीद"))
+
+
+def test_b9_b10(rohan):
+    chart, transits, report = rohan
+    got = blocks(build_part1(chart, transits, report, "en", vastu=True))
+    assert len(got["houses"]["lines"]) == 12 and len(got["glossary"]["lines"]) >= 30
+    assert got["vastu"]["link"]["route"] == "/vastu"
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_reports_stored_before_part_b_still_print(rohan, lang):
+    chart, transits, report = rohan
+    part1 = build_part1(chart, transits, report, lang)
+    new = {"name": "Rohan", "lang": lang, "part1": part1, "sections": [],
+           "birth": chart.birth.model_dump(mode="json")}  # fmt: skip
+    title = part1["partb"]["blocks"][0]["title"]
+    assert title in pdf.render_html(new, lang)
+    old = {k: v for k, v in part1.items() if k != "partb"}
+    old["yogas"] = [{k: v for k, v in y.items() if k not in ("strength", "strength_label")} for y in old["yogas"]]
+    assert title not in pdf.render_html({**new, "part1": old}, lang)

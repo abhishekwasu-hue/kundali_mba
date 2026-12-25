@@ -4,6 +4,7 @@ from datetime import date, timedelta
 
 from backend import i18n
 from backend.findings import Report
+from backend.narrator import partb_section
 from backend.narrator.composer import phrases
 from backend.narrator.transit_section import plain_why
 from engine.constants import PLANETS, SEVEN, SIGNS
@@ -21,7 +22,8 @@ def _chart_data(chart: Chart, lagna_sign: int | None, signs: dict[str, int]) -> 
     return {"lagna_sign": lagna_sign, "planets_by_sign": cells}
 
 
-def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> dict:
+def build_part1(chart: Chart, transits: Transits, report: Report, lang: str, vastu: bool = False) -> dict:
+    """`vastu`: whether the Vastu module is switched on (B10)."""
     today = report.as_of
     house_lines = phrases()["house"]
     horizon = today + timedelta(days=int(10 * 365.25))
@@ -51,7 +53,10 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
             "d9": _chart_data(chart, chart.vargas["D9"]["lagna"], chart.vargas["D9"]),
             "d10": _chart_data(chart, chart.vargas["D10"]["lagna"], chart.vargas["D10"]),
         }
+    yogas = _yoga_rows(chart, lang)
+    partb = partb_section.build(chart, report, lang, yogas, lambda source: _source(source, lang), vastu)
     return {
+        "partb": partb,
         "header": {
             "lagna_sign": None if unknown else chart.lagna.sign,
             "lagna_degree": None if unknown else round(chart.lagna.degree, 2),
@@ -80,7 +85,7 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
              "line": house_lines[_house_band(chart.sav_by_sign[_sign_of(chart, n)])][lang]}
             for n, score in enumerate(report.house_scores, 1)
         ],  # fmt: skip
-        "yogas": _yoga_rows(chart, lang),
+        "yogas": yogas,
         "dashas": dashas,
         "pratyantar": pratyantar,
         "transits": [
@@ -142,7 +147,7 @@ def _yoga_rows(chart: Chart, lang: str) -> list[dict]:
         if y.status != "present":
             continue
         key = "dainya" if y.detail == "dainya" else y.id
-        row = rows.setdefault(key, {"id": y.id, "planets": [], "source": _source(y.source, lang),
+        row = rows.setdefault(key, {"id": y.id, "key": key, "planets": [], "source": _source(y.source, lang),
                                     "line": phrases()["yoga"][key][lang]})  # fmt: skip
         row["planets"] += [p for p in y.planets if p not in row["planets"]]
     return list(rows.values())
@@ -153,7 +158,8 @@ def _source(source: str, lang: str) -> str:
     if lang == "en":
         return source
     for word, key in (("BPHS", "book_bphs"), ("Saravali", "book_saravali"), ("Phaladeepika", "book_phaladeepika"),
-                      ("ch.", "book_chapter"), ("v.", "book_verse"), (" and ", "book_and")):  # fmt: skip
+                      ("Brihat Jataka", "book_brihat_jataka"), ("ch.", "book_chapter"), ("v.", "book_verse"),
+                      (" and ", "book_and")):  # fmt: skip
         source = source.replace(word, f" {i18n.t(key, lang)} " if word == " and " else i18n.t(key, lang))
     return i18n.num(" ".join(source.split()), lang)
 

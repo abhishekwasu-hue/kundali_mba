@@ -26,7 +26,7 @@ You advance well when each practical step is checked against your longer sense o
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: Raja yoga: Venus-Jupiter; Raja yoga: Saturn-Jupiter; Raja yoga: Mars; Raja yoga: Moon-Mars.
+Based on: Raja yoga: Venus-Jupiter; Raja yoga: Saturn-Jupiter; Raja yoga: Mars; Raja yoga: Moon-Mars; birth time still to be confirmed.
 
 ## Money and financial growth
 
@@ -74,7 +74,7 @@ Patient love from you makes others feel secure and treasured. The chart favours 
 
 Once a week, listen to your partner fully without interrupting.
 
-Based on: lord of the house of partnership in the house of gains; house of partnership: Sarvashtakavarga strength; Saturn: friendly sign; Venus: Taurus sign.
+Based on: lord of the house of partnership in the house of gains; house of partnership: Sarvashtakavarga strength; Saturn: friendly sign; Venus: Taurus sign; birth time still to be confirmed.
 
 ## Health habits, mind and daily routine
 

@@ -28,6 +28,11 @@ Ayurvedic lifestyle habits (meal times, sleep, seasonal food). Sleep, exercise, 
 printed only in the health section, or where the chart factor itself speaks of health, and once each (B193, change
 order 10 A10).
 
+One exception, the "Positive practices" block of the chart section (change order 10, B8; `docs/narrator/REMEDIES.md`):
+it may name a mantra, a stotra, giving (daan), service (seva) and an optional light fast, linked to the running dasha
+lords and a planet that needs support. It is optional, carries the fixed footer and the health caution on fasting,
+promises nothing, sells and links nothing, and gives no lifestyle tip. Nowhere else in a report.
+
 Never: sell or recommend paid pujas, gemstones or rituals as a must. Never link any remedy to curing a disease.
 
 ## 4. Never predict

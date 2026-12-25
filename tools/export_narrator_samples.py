@@ -27,6 +27,20 @@ def markdown(case: dict, full) -> str:
     out = [f"# {case['name']} ({full.lang})", "",
            f"Fictional birth ({case['group']}): {birth.birth_date}, {known}, latitude {birth.latitude}, "
            f"longitude {birth.longitude}. Report date {full.report.as_of}.", ""]  # fmt: skip
+    for block in full.part1["partb"]["blocks"]:  # the chart section's own text (change order 10, Part B)
+        out += [f"## {block['title']}", ""]
+        for line in block["lines"]:
+            out += [line, ""]
+        for group in block["groups"]:
+            out += [f"### {group['heading']}", ""]
+            for line in group["lines"]:
+                out += [line, ""]
+        for table in block["tables"]:
+            if table["caption"]:
+                out += [f"### {table['caption']}", ""]
+            out += ["| " + " | ".join(table["head"]) + " |", "|" + "---|" * len(table["head"])]
+            out += ["| " + " | ".join(row) + " |" for row in table["rows"]]
+            out.append("")
     for section in full.sections:
         out += [f"## {section['title']}", ""]
         for paragraph in section["paragraphs"]:

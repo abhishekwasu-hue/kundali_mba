@@ -4737,6 +4737,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get book_phaladeepika => 'Phaladeepika';
 
   @override
+  String get book_brihat_jataka => 'Brihat Jataka';
+
+  @override
   String get book_chapter => 'ch.';
 
   @override

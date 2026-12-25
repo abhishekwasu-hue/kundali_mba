@@ -26,7 +26,7 @@ Share household duties by name so that the care of the home does not rest on you
 
 Your working days are long, so take a small step: Spend 20 minutes a day building one skill your work needs.
 
-Based on: Raja yoga: Saturn; Ketu: house of work; Ketu Antardasha; your work and routine.
+Based on: Raja yoga: Saturn; Ketu: house of work; Ketu Antardasha; your work and routine; birth time still to be confirmed.
 
 ## Money and financial growth
 
@@ -74,7 +74,7 @@ Creative daring can turn an ordinary event into a memorable success.
 
 Once a week, listen to your partner fully without interrupting.
 
-Based on: house of partnership: Sarvashtakavarga strength; Mars: friendly sign; Mars close to the Sun; Mars: Leo sign.
+Based on: house of partnership: Sarvashtakavarga strength; Mars: friendly sign; Mars close to the Sun; Mars: Leo sign; birth time still to be confirmed.
 
 ## Health habits, mind and daily routine
 

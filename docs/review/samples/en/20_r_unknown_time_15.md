@@ -2,6 +2,154 @@
 
 Fictional birth (unknown_time): 1925-07-16, birth time unknown, latitude -19.1936, longitude 160.0008. Report date 2026-12-24.
 
+## At a glance
+
+Your Moon sign is Taurus and your nakshatra is Krittika; without a birth time no lagna is given.
+
+### Three strengths
+
+The house of courage has the most support in your chart. It stands for this: courage, brothers and sisters, short journeys.
+
+Next comes the house of self, which covers your body, temperament and outlook.
+
+A third support is the house of transformation, meaning change, hidden matters and research.
+
+### The time you are in
+
+Dasha dates need a birth time.
+
+The next favourable stretch to note is for money and savings: February 2027 - April 2027.
+
+Without a birth time this is a provisional reading from transits alone.
+
+Neither Sade Sati nor Ashtama Shani is running on the report date.
+
+### Three things to do
+
+Fix one day a week to look over income and spending.
+
+Choose one subject to learn and keep a regular slot for it.
+
+State clearly what you expect from a partner.
+
+## Birth panchang and avakahada chart
+
+Without a birth time, only the values that stay the same all day are given here.
+
+| Item | Detail |
+|---|---|
+| Moon sign | Taurus |
+| Lord of the Moon sign | Venus |
+| Varna | Vaishya |
+| Vashya | Chatushpada |
+| Nadi | Antya |
+
+## What the twelve houses stand for
+
+1. House of self: Your body, temperament and outlook
+
+2. House of wealth: Saved money, family and speech
+
+3. House of courage: Courage, brothers and sisters, short journeys
+
+4. House of home and comfort: Home, mother and peace of mind
+
+5. House of intellect: Intelligence, learning and children
+
+6. House of service and routine: Daily work, service, competition and obstacles
+
+7. House of partnership: Marriage, partner and partnerships
+
+8. House of transformation: Change, hidden matters and research
+
+9. House of fortune: Fortune, faith, teachers and long journeys
+
+10. House of work: Profession, position and standing at work
+
+11. House of gains: Income, friends and hopes
+
+12. House of spending and rest: Spending, foreign lands and solitude
+
+## Mangal dosha and Kalsarpa
+
+### Mangal dosha
+
+By the method used here, Mangal dosha is present; it is weighed as one factor when marriage is considered.
+
+From Venus, Mars is in house 1.
+
+### Kalsarpa
+
+The Kalsarpa pattern is not present.
+
+Kalsarpa is a later-tradition idea and is not found in Brihat Parashara Hora Shastra.
+
+## Words used in this report
+
+Lagna: the sign rising on the eastern horizon at birth.
+
+Rashi: one of the twelve signs of the zodiac.
+
+House: one of twelve divisions of the chart, each tied to an area of life.
+
+Nakshatra: one of the twenty-seven parts of the Moon's path.
+
+Pada: a quarter of a nakshatra.
+
+Vaar: the day counted from local sunrise to the next.
+
+Tithi: a lunar day set by the angle between the Moon and the Sun.
+
+Nitya yoga: a panchang element from the sum of the Sun's and Moon's longitudes.
+
+Karana: half of a tithi.
+
+Varna: a traditional grouping of the Moon sign used in matching.
+
+Vashya: a grouping of signs by their pull on one another.
+
+Yoni: a symbolic animal tied to the nakshatra.
+
+Gana: a temperament group of the nakshatra.
+
+Nadi: one of three groups of nakshatras used in matching.
+
+Paya: a metal name set by the house of the Moon at birth.
+
+Lord: the planet that rules a sign or nakshatra.
+
+Mahadasha: a long period of years ruled by one planet.
+
+Antardasha: a shorter period inside a Mahadasha.
+
+Pratyantar dasha: a still shorter period inside an Antardasha.
+
+Transit: where the planets move in the sky now.
+
+Sade Sati: about seven and a half years of Saturn moving around the Moon sign.
+
+Ashtama Shani: Saturn moving through the eighth sign from the Moon.
+
+Yoga: a particular combination of planets.
+
+Kendra: the first, fourth, seventh and tenth houses.
+
+Dignity: whether a planet is exalted, in its own, a friendly, neutral or enemy sign, or debilitated.
+
+Combust: a planet very close to the Sun.
+
+Retrograde: a planet that appears to move backwards.
+
+Shadbala: a planet's strength measured in six ways.
+
+Ashtakavarga: a way of counting the points each house receives.
+
+Mangal dosha: a placing of Mars that is looked at for marriage.
+
+Kalsarpa: all planets lying on one side of Rahu and Ketu.
+
+Ayanamsa: the offset between the sidereal and tropical zodiacs.
+
 ## Your personality and strengths
 
 Test320, your nature carries good confidence and the courage to take the first step. A simple weekly plan of small attempts can turn hesitant effort into dependable drive. Also, you enjoy life's simple goodness, and that contentment supports wise decisions. Coordinating your calendar carefully lets these linked interests help rather than compete.

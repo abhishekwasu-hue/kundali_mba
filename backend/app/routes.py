@@ -15,7 +15,7 @@ from backend.app import privacy as account_data
 from backend.app.config import get_settings
 from backend.app.db import Job, Kundli, ReportCost, User, now
 from backend.app.deps import DB, Me, Recent, client_of, current_user, issue_token, require, throttle, write_limit
-from backend.app.flags import flags
+from backend.app.flags import enabled, flags
 from backend.app.free import panchang_of
 from backend.app.mail import get_sender
 from backend.app.money.gateway import NotConfigured, get_gateway, get_store
@@ -206,9 +206,17 @@ def list_kundlis(db: DB, me: Me):
     }
 
 
+def _visible(db: Session, document: dict) -> dict:
+    """A report as it may be shown today: the Vastu block goes when the module has been switched off since."""
+    partb = document["part1"].get("partb")  # reports stored before change order 10 have none
+    if partb and not enabled(db, "vastu"):
+        partb["blocks"] = [b for b in partb["blocks"] if b["id"] != "vastu"]
+    return document
+
+
 @router.get("/kundli/{kundli_id}")
 def get_kundli(kundli_id: str, db: DB, me: Me):
-    return account_data.document(_owned(db, Kundli, kundli_id, me))
+    return _visible(db, account_data.document(_owned(db, Kundli, kundli_id, me)))
 
 
 @router.post("/kundli/{kundli_id}/questions/{number}/topic", status_code=204, dependencies=[write_limit])
@@ -255,7 +263,7 @@ def get_pdf(
             raise HTTPException(404, "not found")
     else:
         row = _owned(db, Kundli, kundli_id, current_user(db, authorization))
-    document = account_data.document(row)
+    document = _visible(db, account_data.document(row))
     with load.pdf_slot(row.user_id, client_of(request)):
         pdf = render_pdf(document, row.lang, theme)
     filename = pdf_filename(document["name"], row.lang)
