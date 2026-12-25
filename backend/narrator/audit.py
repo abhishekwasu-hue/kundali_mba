@@ -621,6 +621,10 @@ def check_a8(doc: Doc) -> list[Issue]:
         direct = [("verdict", kind)] if kind != "career_direction" else [("fields", "lead")]
         if not kind:
             direct = [("open", "open")]
+        needs = {qa.phrases()["need"][n][lang] for x in sentences for b, n, *_ in matched(x, lang)
+                 if b == "reason" and n in qa.phrases()["need"]}  # fmt: skip
+        if sentences and any(b == "verdict" for b, *_ in first) and any(x in sentences[0] for x in needs):
+            out.append(Issue("A8", "advice_given_twice", sid, _short(sentences[0])))
         if not any((b, n) in direct for b, n, *_ in first):
             out.append(Issue("A8", "no_direct_answer_first", sid, _short(sentences[0] if sentences else "")))
         ranges, practical, dated = [], False, False

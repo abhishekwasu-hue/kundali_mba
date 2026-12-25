@@ -6,7 +6,7 @@ Fictional birth (near_midnight): 2020-08-03, 00:00, latitude 31.9343, longitude 
 
 Test166, your nature carries good confidence and the courage to take the first step. Warmth reaches others better when you put it into words as well as actions. Also, words and art blend in you, favouring writing, media or design. Feelings and duties stay distinct when you wait before answering a personal remark.
 
-Helpful people and favourable settings can carry your efforts further in this area. Favourable periods for taking a personal initiative: March 2030 - November 2031.
+Helpful people and favourable settings can carry your efforts further in this area. The chart favours taking a personal initiative in these periods: March 2030 - November 2031.
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: Moon: Capricorn sign; Venus: Gemini sign; Sun: Cancer sign; Venus: fri
 
 Taking responsibility at work can bring you recognition and growth. Mentors and father figures may open helpful professional doors. Alongside this, your effort and your good fortune can work together, opening doors to positions of trust. Long projects favour your temperament, so plan in seasons and keep a steady pace.
 
-Recognition can follow naturally when you pair sound action with principles you truly believe in. Favourable periods for career direction: January 2027 - March 2028, running now; March 2030 - August 2032 [continues].
+Recognition can follow naturally when you pair sound action with principles you truly believe in. The chart favours career direction in these periods: January 2027 - March 2028, running now; March 2030 - August 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -36,7 +36,7 @@ Based on: lord of the house of wealth in the house of courage; Dhana yoga: Mercu
 
 Short, regular study sessions can take you a long way. Writing or teaching from home may give your talents a productive outlet. What is more, shared play and conversation build warm bonds with children and young learners. Friction in this area can sharpen your skill, provided you study it instead of resisting it.
 
-A shared study or work group may give your efforts in this area a welcome rhythm. Favourable periods for study: March 2030 - August 2032 [continues].
+A shared study or work group may give your efforts in this area a welcome rhythm. The chart favours study in these periods: March 2030 - August 2032 [continues].
 
 Choose one subject and study it for 30 minutes, three times a week.
 
@@ -46,7 +46,7 @@ Based on: lord of the house of home and comfort in the house of courage; house o
 
 Patience and open talk make your relationships closer. What the part "Learning and education" said about the lord of the house of home and comfort in the house of courage applies here too. Praising family members sincerely can restore sweetness to daily talk. Likewise, pausing before a bold claim can prevent friction with family.
 
-Create calm in one small space first, and let that order spread through the home. Favourable periods for home and family: November 2031 - May 2032.
+Create calm in one small space first, and let that order spread through the home. The chart favours home and family in these periods: November 2031 - May 2032.
 
 Keep one evening a week fully for your family.
 
@@ -56,7 +56,7 @@ Based on: lord of the house of home and comfort in the house of courage, as seen
 
 You have a good ability to build trust with a partner. A partner can help you reach cherished aims through loyal support. Also, your closest relationship may thrive when appreciation is expressed as readily as concern. Cooperation works especially well for you here, so invite partners into your plans.
 
-Compassionate courage lets you act for people who cannot act for themselves. Favourable periods for marriage and partnership: January 2027 - March 2028, running now; March 2030 - November 2031; May 2032 - August 2032 [continues].
+Compassionate courage lets you act for people who cannot act for themselves. The chart favours marriage and partnership in these periods: January 2027 - March 2028, running now; March 2030 - November 2031; May 2032 - August 2032 [continues].
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -76,7 +76,7 @@ Based on: Saturn Antardasha; your habits; Moon: house of fortune.
 
 Your chart supports a change of job or a step up. Saturn is well placed in the D10 chart, which gives this matter a firm support. By its points your house of gains is solid, so effort spent there is not wasted. The planet that runs your house of work, Saturn, is capable, so you can take the lead here.
 
-Favourable periods for a job change or promotion: January 2027 - March 2028, running now; March 2030 - August 2032 [continues].
+The chart favours a job change or promotion in these periods: January 2027 - March 2028, running now; March 2030 - August 2032 [continues].
 
 Update your record of results this month and look into two suitable openings.
 
@@ -84,9 +84,9 @@ Based on: D10 chart: Saturn; house of gains: Ashtakavarga points; Saturn, lord o
 
 ## Your question: Should I start a business, and when?
 
-Yes, your chart supports a business of your own, provided you keep this in place: extra preparation and patience, a reserve or a fallback. The chart leans towards employment for now, so build the business gradually. In the D10 chart Saturn keeps a good place, so the support can last. Your house of wealth has few Ashtakavarga points, so keep a cushion ready.
+Yes, your chart supports a business of your own, provided you keep this in place: extra preparation and patience. The chart leans towards employment for now, so build the business gradually. In the D10 chart Saturn keeps a good place, so the support can last. Your house of wealth has few Ashtakavarga points, so keep a cushion ready.
 
-Favourable periods for business: January 2027 - March 2028, running now; March 2030 - August 2032 [continues]. The same periods appear because the same planets speak for both matters.
+The chart favours business in these periods: January 2027 - March 2028, running now; March 2030 - August 2032 [continues]. These are also the periods given above for a job change or promotion, because the same dashas and transits apply to both.
 
 Write the plan, test it on a few paying customers and take professional advice.
 
@@ -94,9 +94,9 @@ Based on: D10 chart: Saturn, as seen earlier; house of wealth: Ashtakavarga poin
 
 ## Your question: How can I increase my savings?
 
-Savings can grow, provided you take care of this: a careful check before deciding, extra preparation and patience. The navamsa chart says that, with Mercury weak there, this will take extra work. Saturn and Mercury are linked, so the matters of their houses help each other. Jupiter, lord of the house of gains, stands in a demanding house, so ask someone experienced before deciding.
+Savings can grow, provided you take care of this: extra preparation and patience; also control over costs. The navamsa chart says that, with Mercury weak there, this will take extra work. Saturn and Mercury are linked, so the matters of their houses help each other. Jupiter, lord of the house of gains, stands in a demanding house, so ask someone experienced before deciding.
 
-Favourable periods for money and savings: January 2027 - March 2028, running now; March 2030 - August 2032 [continues].
+The chart favours money and savings in these periods: January 2027 - March 2028, running now; March 2030 - August 2032 [continues].
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 

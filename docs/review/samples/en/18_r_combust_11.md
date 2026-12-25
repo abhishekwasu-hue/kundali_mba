@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of fortune; Parivartana yoga: V
 
 Taking responsibility at work can bring you recognition and growth. Purposeful work can bring you honour, especially in teaching, law or counsel. Also, lead a project that serves others, since responsibility tends to bring out your finest abilities. Recognition can follow naturally when you pair sound action with principles you truly believe in.
 
-Volunteer for duties slightly beyond your current role to let your capability be noticed. Favourable periods for career direction: March 2027 - October 2029.
+Volunteer for duties slightly beyond your current role to let your capability be noticed. The chart favours career direction in these periods: March 2027 - October 2029.
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -56,7 +56,7 @@ Based on: lord of the house of home and comfort in the house of gains; house of 
 
 You have a good ability to build trust with a partner. Your closest relationship may thrive when appreciation is expressed as readily as concern. Likewise, cooperation works especially well for you here, so invite partners into your plans. Keeping one principle in practice all week strengthens faith in yourself.
 
-Favourable periods for marriage and partnership: March 2027 - June 2027; June 2027 - February 2028; August 2029 - October 2029.
+The chart favours marriage and partnership in these periods: March 2027 - June 2027; June 2027 - February 2028; August 2029 - October 2029.
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -76,7 +76,7 @@ Based on: lord of the house of self in the house of fortune, as seen earlier; Ra
 
 Your chart supports a change of job or a step up. In the D10 chart Mars keeps a good place, so the support can last. By its points your house of gains is solid, so effort spent there is not wasted. A benefic influences your house of work, which keeps the ground favourable.
 
-Favourable periods for a job change or promotion: January 2027 - October 2029, running now.
+The chart favours a job change or promotion in these periods: January 2027 - October 2029, running now.
 
 Update your record of results this month and look into two suitable openings.
 
@@ -84,9 +84,9 @@ Based on: D10 chart: Mars; house of gains: Ashtakavarga points; influences on th
 
 ## Your question: Should I start a business, and when?
 
-A business is possible, but start small and secure this: extra preparation and patience. Employment and business are both open, so try a side venture first. In the D10 chart Sun keeps a good place, so the support can last. Your house of courage has good Ashtakavarga points, so this area is well supported.
+A business is possible, but start small and secure this: a written plan and six months of expenses in reserve. Employment and business are both open, so try a side venture first. In the D10 chart Sun keeps a good place, so the support can last. Your house of courage has good Ashtakavarga points, so this area is well supported.
 
-In the birth chart Sun is under strain, so prepare more and do not rush. Favourable periods for business: March 2027 - October 2029.
+In the birth chart Sun is under strain, so prepare more and do not rush. The chart favours business in these periods: March 2027 - October 2029.
 
 Write the plan, test it on a few paying customers and take professional advice.
 
@@ -96,7 +96,7 @@ Based on: D10 chart: Sun; house of courage: Ashtakavarga points; Sun, lord of th
 
 Savings can grow, provided you take care of this: a record of spending and a fixed saving. The navamsa chart shows Jupiter in good shape, which is a helpful sign. Venus and Jupiter are linked, so the matters of their houses help each other. Your chart also holds Dhana yoga, one more support for this.
 
-Favourable periods for money and savings: March 2027 - October 2029. The same periods appear because the same planets speak for both matters.
+The chart favours money and savings in these periods: March 2027 - October 2029. These are also the periods given above for business, because the same dashas and transits apply to both.
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 

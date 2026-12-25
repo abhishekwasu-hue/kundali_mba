@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of spending and rest; Parivarta
 
 Taking responsibility at work can bring you recognition and growth. Teams with siblings or close peers can achieve impressive results under you. Alongside this, recognition can follow naturally when you pair sound action with principles you truly believe in. You advance well when each practical step is checked against your longer sense of purpose.
 
-Review how you handled an earlier obstacle, because that method may serve you again. Favourable periods for career direction: January 2027 - August 2032 [continues], running now.
+Review how you handled an earlier obstacle, because that method may serve you again. The chart favours career direction in these periods: January 2027 - August 2032 [continues], running now.
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -36,7 +36,7 @@ Based on: lord of the house of wealth in the house of transformation; Dhana yoga
 
 You understand and pick up new things well. Children and students are likely to look up to you as a cheerful guide. What is more, you can introduce young people to wider possibilities and modern skills. While your Rahu Antardasha runs, study can feel unusually rewarding now, especially in a favourite subject.
 
-Review lessons soon after learning them, and your memory will serve you better. Favourable periods for study: January 2027 - March 2031, running now.
+Review lessons soon after learning them, and your memory will serve you better. The chart favours study in these periods: January 2027 - March 2031, running now.
 
 Choose one subject and study it for 30 minutes, three times a week.
 
@@ -56,7 +56,7 @@ Based on: house of home and comfort: Sarvashtakavarga strength; Mercury: friendl
 
 You have a good ability to build trust with a partner. Trust in partnership grows through small reliable actions more than grand declarations. Also, cooperation works especially well for you here, so invite partners into your plans. Restless affection steadies when you learn something alongside the other person.
 
-A practical partner can help your noble schemes succeed. Favourable periods for marriage and partnership: March 2029 - August 2029; January 2030 - May 2030; September 2030 - March 2031.
+A practical partner can help your noble schemes succeed. The chart favours marriage and partnership in these periods: March 2029 - August 2029; January 2030 - May 2030; September 2030 - March 2031.
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -66,7 +66,7 @@ Based on: house of partnership: Sarvashtakavarga strength; Jupiter: friendly sig
 
 A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of spending and rest applies here too. Small health habits, kept consistently, give your body welcome support. Alongside this, a few minutes of walking after a meal is an easy way to begin moving.
 
-Writing down your thoughts for a few minutes is a friendly doorway to meditation. Favourable periods for starting a new healthy habit: March 2031 - August 2032 [continues].
+Writing down your thoughts for a few minutes is a friendly doorway to meditation. The chart favours starting a new healthy habit in these periods: March 2031 - August 2032 [continues].
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
@@ -76,7 +76,7 @@ Based on: lord of the house of self in the house of spending and rest, as seen e
 
 Yes, your chart supports travel or a stay abroad. Sun and Venus are linked, so the matters of their houses help each other. Your house of spending and rest has good Ashtakavarga points, so this area is well supported. In the birth chart Saturn has thin support, so move one checked step at a time.
 
-Favourable periods for travel abroad: January 2027 - August 2032 [continues], running now.
+The chart favours travel abroad in these periods: January 2027 - August 2032 [continues], running now.
 
 Check your passport, eligibility and budget now.
 
@@ -86,7 +86,7 @@ Based on: Sun-Venus link; house of spending and rest: Ashtakavarga points; Satur
 
 Your chart is supportive for matters of children. Venus is well placed in the D7 chart, which gives this matter a firm support. Jupiter, lord of the house of courage, is strong, which gives your efforts a firm base. Your house of intellect has good Ashtakavarga points, so this area is well supported.
 
-Favourable periods for matters of children: January 2027 - August 2032 [continues], running now. The same periods appear because the same planets speak for both matters.
+The chart favours matters of children in these periods: January 2027 - August 2032 [continues], running now. These are also the periods given above for travel abroad, because the same dashas and transits apply to both.
 
 Keep a little time each day for children and listen to them calmly.
 
@@ -96,7 +96,7 @@ Based on: D7 chart: Venus; position of Jupiter; house of intellect: Ashtakavarga
 
 The fields of work that fit your chart best are teaching and guidance, law and scripture, counselling, finance. Mercury, which rules the D10 lagna, is well off, so the foundation can last. The planet that runs your house of work, Jupiter, is capable, so you can take the lead here. The D10 chart gives Jupiter less support, so gather experience as you go.
 
-As noted above, the favourable periods for career direction are January 2027 - August 2032 [continues], running now.
+As noted above, the chart favours career direction in these periods: January 2027 - August 2032 [continues], running now.
 
 Shortlist two of these fields, test one with a small project and review it in three months.
 

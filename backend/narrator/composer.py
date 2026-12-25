@@ -613,10 +613,8 @@ class _Composer:
             answer = self.say("fields", "lead").format(fields="; ".join(fields))
             labels += [self.say("basis", "planet").format(p=self.planet(p)) for p in planets[:2]]
         elif kind:
-            result = qa.verdict(self.chart, kind, found)
-            needs = list(dict.fromkeys(self.say("need", c.kind) for c in found if c.care))[:2]
-            needs = needs or [self.say("verdict", kind, "needs")]
-            answer = self.say("verdict", kind, result).format(needs=", ".join(needs))
+            result = qa.verdict(self.chart, kind, found)  # worded below, once the reasons are chosen
+            answer = ""
         else:
             answer = self.say("open")
         # 3. timing
@@ -639,8 +637,8 @@ class _Composer:
             printed += care
         if printed:  # two matters with the same periods: say why
             spans = tuple(sorted((i18n.month_year(t.start, lang), i18n.month_year(t.end, lang)) for t in printed))
-            if self.asked.setdefault(spans, matter) != matter:
-                notes.append(self.say("time", "same"))
+            if (first_matter := self.asked.setdefault(spans, matter)) != matter:
+                notes.append(self.say("time", "same").format(other=self.say("matter", first_matter)))
         if choices:
             names = self.words["topics"]
             notes.append(self.say("choose").format(first=names[choices[0]], second=names[choices[1]]))
@@ -651,6 +649,8 @@ class _Composer:
             body.append(self.say("lean", qa.lean(self.chart)))
             limit -= 1
         picked = 0
+        cares = [c for c in found if c.care]
+        told: set[str] = set()  # conditions read out as reasons: the answer does not give their advice twice
         if check := self.varga_condition(kind, found):  # the divisional chart is read in every answer it serves
             text, factor, label = self.reason_sentence(check)
             if text and limit > 0:
@@ -658,6 +658,7 @@ class _Composer:
                 labels.append(label)
                 self.factors.setdefault(factor, f"question_{number}")
                 body.append(text)
+                told.add(check.kind)
                 picked += 1
             found = [c for c in found if not c.varga]
         # one planet is not called strong and, two lines on, under strain
@@ -679,8 +680,14 @@ class _Composer:
                 labels.append(label)
                 self.factors.setdefault(factor, f"question_{number}")
                 body.append(text)
+                told.add(c.kind)
                 count += 1
                 picked += 1
+        if kind and kind != "career_direction":
+            needs = list(dict.fromkeys(self.say("need", c.kind) for c in cares if c.kind not in told))[:2]
+            needs = needs or [self.say("verdict", kind, "needs")]
+            joint = {"mr": "; तसेच ", "hi": "; साथ ही ", "en": "; also "}[lang]
+            answer = self.say("verdict", kind, result).format(needs=joint.join(needs))
         periods = [t for t in [*good, *care] if t.dasha]
         if self.chart.time_dependent:
             labels.append(self.say("basis", "provisional"))

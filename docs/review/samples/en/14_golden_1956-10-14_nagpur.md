@@ -6,7 +6,7 @@ Fictional birth (golden): 1956-10-14, 09:30, latitude 21.1458, longitude 79.0882
 
 Golden30, your confidence grows stronger step by step through practice and steadiness. Tidy one corner for yourself and use it daily, because a settled base supports a settled mind. Likewise, coordinating your calendar carefully lets these linked interests help rather than compete. Warmth reaches others better when you put it into words as well as actions.
 
-Allowing yourself some play makes your discipline easier to sustain. Favourable periods for taking a personal initiative: January 2031 - September 2033 [continues].
+Allowing yourself some play makes your discipline easier to sustain. The chart favours taking a personal initiative in these periods: January 2031 - September 2033 [continues].
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of home and comfort; Parivartan
 
 Planning ahead and one new skill will carry your work forward. Stay active in professional networks and offer help freely. Also, recognition can follow naturally when you pair sound action with principles you truly believe in. Volunteer for duties slightly beyond your current role to let your capability be noticed.
 
-You advance well when each practical step is checked against your longer sense of purpose. Favourable periods for career direction: September 2028 - March 2032 [continues].
+You advance well when each practical step is checked against your longer sense of purpose. The chart favours career direction in these periods: September 2028 - March 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -26,7 +26,7 @@ Based on: lord of the house of work in the house of gains; Raja yoga: Mars-Jupit
 
 With discipline, your savings and financial steadiness can grow. Your career can become a dependable source of wealth when you take on responsible roles. Alongside this, you have a good eye for turning skill into income, so develop it with care. Decide what enough looks like so that gains bring contentment.
 
-While your Mercury Mahadasha runs, gains in this period follow well-chosen goals and faithful tending of contacts. Favourable periods for money and savings: September 2028 - January 2031.
+While your Mercury Mahadasha runs, gains in this period follow well-chosen goals and faithful tending of contacts. The chart favours money and savings in these periods: September 2028 - January 2031.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -46,7 +46,7 @@ Based on: Budha-Aditya yoga: Sun-Mercury; house of intellect: Sarvashtakavarga s
 
 Warmth at home and close relationships give you support. Checking facts before passing on a story keeps your words trusted. What is more, check documents and upkeep regularly to keep your living arrangements running smoothly. Family matters flow better when you speak gently and make shared plans in advance.
 
-Sharing your reasoning builds the trust that secrecy can thin. Favourable periods for home and family: September 2028 - September 2033 [continues].
+Sharing your reasoning builds the trust that secrecy can thin. The chart favours home and family in these periods: September 2028 - September 2033 [continues].
 
 Keep one evening a week fully for your family.
 
@@ -74,9 +74,9 @@ Based on: lord of the house of self in the house of home and comfort, as seen ea
 
 ## Your question: Should I start a business, and when?
 
-A business is possible, but start small and secure this: extra preparation and patience. The chart leans towards employment for now, so build the business gradually. Venus is well placed in the D10 chart, which gives this matter a firm support. Your house of gains has good Ashtakavarga points, so this area is well supported.
+A business is possible, but start small and secure this: a written plan and six months of expenses in reserve. The chart leans towards employment for now, so build the business gradually. Venus is well placed in the D10 chart, which gives this matter a firm support. Your house of gains has good Ashtakavarga points, so this area is well supported.
 
-In the birth chart Venus has thin support, so move one checked step at a time. Favourable periods for business: September 2028 - March 2032 [continues].
+In the birth chart Venus has thin support, so move one checked step at a time. The chart favours business in these periods: September 2028 - March 2032 [continues].
 
 Write the plan, test it on a few paying customers and take professional advice.
 
@@ -86,7 +86,7 @@ Based on: D10 chart: Venus; house of gains: Ashtakavarga points; Venus, lord of 
 
 With a plan, your income and savings can grow. The navamsa chart shows Jupiter in good shape, which is a helpful sign. A benefic influences your house of wealth, which keeps the ground favourable. Your chart also holds Dhana yoga, one more support for this.
 
-As noted above, the favourable periods for money and savings are September 2028 - January 2031.
+As noted above, the chart favours money and savings in these periods: September 2028 - January 2031.
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -94,9 +94,9 @@ Based on: navamsa chart: Jupiter; influences on the house of wealth; Dhana yoga;
 
 ## Your question: When is a good time for marriage?
 
-You can move ahead on marriage, while taking care of this: extra preparation and patience, clear talk. The navamsa chart gives Venus less support, so gather experience as you go. Venus is vargottama, in the same sign in the birth and navamsa charts, so what it gives stays steady. Stern planets press on your house of partnership, so talk through expectations clearly.
+You can move ahead on marriage, while taking care of this: extra preparation and patience. The navamsa chart gives Venus less support, so gather experience as you go. Venus is vargottama, in the same sign in the birth and navamsa charts, so what it gives stays steady. Stern planets press on your house of partnership, so talk through expectations clearly.
 
-Favourable periods for marriage and partnership: September 2028 - March 2032 [continues]. The same periods appear because the same planets speak for both matters.
+The chart favours marriage and partnership in these periods: September 2028 - March 2032 [continues]. These are also the periods given above for business, because the same dashas and transits apply to both.
 
 Write down your three main expectations and talk about them openly.
 

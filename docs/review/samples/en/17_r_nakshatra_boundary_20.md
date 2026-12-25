@@ -6,7 +6,7 @@ Fictional birth (nakshatra_boundary): 2011-02-06, 22:53, latitude 13.2735, longi
 
 Test245, your nature carries good confidence and the courage to take the first step. Give your creativity a weekly slot, and your self-expression can grow steadily. Likewise, coordinating your calendar carefully lets these linked interests help rather than compete. You recover poise quickly and can steady others, which marks you as a natural adviser.
 
-Your lagna is close to a sign border, where a small difference in birth time changes it, so please check the time once. Favourable periods for taking a personal initiative: August 2029 - October 2029; April 2030 - July 2032 [continues].
+Your lagna is close to a sign border, where a small difference in birth time changes it, so please check the time once. The chart favours taking a personal initiative in these periods: August 2029 - October 2029; April 2030 - July 2032 [continues].
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of intellect; Parivartana yoga:
 
 Taking responsibility at work can bring you recognition and growth. Volunteer for duties slightly beyond your current role to let your capability be noticed. Also, you advance well when each practical step is checked against your longer sense of purpose. You have the stamina to meet demanding work and come out ahead.
 
-While your Saturn Mahadasha runs, fair handling of colleagues and rivals helps you keep energy for real progress. Favourable periods for career direction: August 2029 - October 2029; April 2030 - March 2032 [continues].
+While your Saturn Mahadasha runs, fair handling of colleagues and rivals helps you keep energy for real progress. The chart favours career direction in these periods: August 2029 - October 2029; April 2030 - March 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -46,7 +46,7 @@ Based on: Sun: house of intellect; Mars: house of intellect; house of intellect:
 
 Warmth at home and close relationships give you support. Discuss with your partner what a peaceful home means to each of you. What is more, you can modernise a home or property with imaginative ideas. While your Rahu Antardasha runs, work done quietly from home may prove especially fruitful for a while.
 
-Check documents and upkeep regularly to keep your living arrangements running smoothly. Favourable periods for home and family: August 2029 - October 2029.
+Check documents and upkeep regularly to keep your living arrangements running smoothly. The chart favours home and family in these periods: August 2029 - October 2029.
 
 Keep one evening a week fully for your family.
 
@@ -76,7 +76,7 @@ Based on: Saturn transit; lord of the house of self in the house of intellect, a
 
 Yes, your chart supports travel or a stay abroad. Mars and Sun are linked, so the matters of their houses help each other.
 
-Favourable periods for travel abroad: August 2029 - October 2029; April 2030 - March 2032 [continues]. Periods that ask for patience with travel abroad: October 2026 - January 2027, running now; June 2027 - November 2027.
+The chart favours travel abroad in these periods: August 2029 - October 2029; April 2030 - March 2032 [continues]. Be patient with travel abroad in these periods: October 2026 - January 2027, running now; June 2027 - November 2027.
 
 Check your passport, eligibility and budget now.
 
@@ -86,7 +86,7 @@ Based on: Mars-Sun link; timing from Saturn Mahadasha â€“ Jupiter Antardasha, Me
 
 Your chart is supportive for matters of children. The D7 chart gives Saturn less support, so gather experience as you go. Mercury and Saturn stand in helpful houses, which gives a good base.
 
-Favourable periods for matters of children: August 2029 - October 2029; April 2030 - March 2032 [continues]. Periods that ask for patience with matters of children: October 2026 - January 2027, running now; June 2027 - November 2027. The same periods appear because the same planets speak for both matters.
+The chart favours matters of children in these periods: August 2029 - October 2029; April 2030 - March 2032 [continues]. Be patient with matters of children in these periods: October 2026 - January 2027, running now; June 2027 - November 2027. These are also the periods given above for travel abroad, because the same dashas and transits apply to both.
 
 Keep a little time each day for children and listen to them calmly.
 
@@ -96,7 +96,7 @@ Based on: D7 chart: Saturn; Mercury-Saturn link; timing from Saturn Mahadasha â€
 
 The fields of work that fit your chart best are writing, accounts and clerical work, study of texts, teaching, analysis and astrology; arts, music and dance, fashion, fragrance and ornaments, work beside decision makers. Mercury, lord of the house of work, stands in a helpful house and gets room to work. In the birth chart Mercury has thin support, so move one checked step at a time.
 
-As noted above, the favourable periods for career direction are August 2029 - October 2029; April 2030 - March 2032 [continues]. Periods that ask for patience with career direction: October 2026 - January 2027, running now; June 2027 - November 2027.
+As noted above, the chart favours career direction in these periods: August 2029 - October 2029; April 2030 - March 2032 [continues]. Be patient with career direction in these periods: October 2026 - January 2027, running now; June 2027 - November 2027.
 
 Shortlist two of these fields, test one with a small project and review it in three months.
 

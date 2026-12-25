@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of courage; Gajakesari yoga: Ju
 
 Taking responsibility at work can bring you recognition and growth. A calm base gives your professional decisions unusual clarity. What is more, your effort and your good fortune can work together, opening doors to positions of trust. Help someone facing what you once faced, and your own progress will feel complete.
 
-Recognition can follow naturally when you pair sound action with principles you truly believe in. Favourable periods for career direction: February 2031 - March 2032 [continues].
+Recognition can follow naturally when you pair sound action with principles you truly believe in. The chart favours career direction in these periods: February 2031 - March 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -26,7 +26,7 @@ Based on: lord of the house of work in the house of home and comfort; Raja yoga:
 
 With discipline, your savings and financial steadiness can grow. Save a slice of every salary before lifestyle costs can absorb it. Likewise, careful comparison protects your gains before you accept an attractive proposal. Write down regular expenses first, and you will see where a sensible change is possible.
 
-A monthly budget review keeps obligations visible and manageable. Favourable periods for money and savings: June 2027 - October 2027; February 2028 - March 2032 [continues].
+A monthly budget review keeps obligations visible and manageable. The chart favours money and savings in these periods: June 2027 - October 2027; February 2028 - March 2032 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -36,7 +36,7 @@ Based on: lord of the house of wealth in the house of work; Mercury: house of ga
 
 You understand and pick up new things well. Good fortune can reach your home through learning, guidance and honest conduct. While your Venus Mahadasha runs, continuing education may suit these years if you fit it around family duties. Your creative and learning powers are well supported, so give them an ambitious project.
 
-You teach with good cheer and encourage people to think bigger. Favourable periods for study: June 2027 - October 2027; February 2031 - March 2032 [continues].
+You teach with good cheer and encourage people to think bigger. The chart favours study in these periods: June 2027 - October 2027; February 2031 - March 2032 [continues].
 
 Choose one subject and study it for 30 minutes, three times a week.
 
@@ -46,7 +46,7 @@ Based on: lord of the house of home and comfort in the house of fortune; Venus M
 
 Warmth at home and close relationships give you support. What the part "Learning and education" said about the lord of the house of home and comfort in the house of fortune applies here too. While your Mars Antardasha runs, enjoy this window for making your living space brighter and more useful. Also, peace at home grows when chores and responsibilities are discussed rather than assumed.
 
-Beauty in your surroundings can be restored one shelf at a time. Favourable periods for home and family: June 2027 - October 2027; February 2031 - October 2033 [continues].
+Beauty in your surroundings can be restored one shelf at a time. The chart favours home and family in these periods: June 2027 - October 2027; February 2031 - October 2033 [continues].
 
 Keep one evening a week fully for your family.
 
@@ -76,7 +76,7 @@ Based on: Saturn transit; lord of the house of self in the house of courage, as 
 
 The fields of work that fit your chart best are physical work, wood and craft, managing teams of workers, farm produce, logistics; public service and administration, health products, metals and woollens. The planet that runs your house of work, Mars, is capable, so you can take the lead here. Mars, lord of the house of work, stands in a helpful house and gets room to work.
 
-As noted above, the favourable periods for career direction are February 2031 - March 2032 [continues].
+As noted above, the chart favours career direction in these periods: February 2031 - March 2032 [continues].
 
 Shortlist two of these fields, test one with a small project and review it in three months.
 
@@ -86,7 +86,7 @@ Based on: position of Saturn; position of Sun; Mars, lord of the house of work; 
 
 Your chart supports a change of job or a step up. Mars stands at an ordinary level in the D10 chart, so the outcome rests more on your own effort. By its points your house of gains is solid, so effort spent there is not wasted. A benefic influences your house of work, which keeps the ground favourable.
 
-Saturn's present transit asks for patience, so make changes in stages. Favourable periods for a job change or promotion: June 2027 - October 2027; February 2031 - March 2032 [continues].
+Saturn's present transit asks for patience, so make changes in stages. The chart favours a job change or promotion in these periods: June 2027 - October 2027; February 2031 - March 2032 [continues].
 
 Update your record of results this month and look into two suitable openings.
 
@@ -96,7 +96,7 @@ Based on: D10 chart: Mars; house of gains: Ashtakavarga points; influences on th
 
 Yes, your chart supports a business of your own, provided you keep this in place: a written plan and six months of expenses in reserve. Employment and business are both open, so try a side venture first. Sun is well placed in the D10 chart, which gives this matter a firm support. By its points your house of courage is solid, so effort spent there is not wasted.
 
-Jupiter and Sun are linked, so the matters of their houses help each other. Favourable periods for business: June 2027 - October 2027; February 2028 - March 2032 [continues].
+Jupiter and Sun are linked, so the matters of their houses help each other. The chart favours business in these periods: June 2027 - October 2027; February 2028 - March 2032 [continues].
 
 Write the plan, test it on a few paying customers and take professional advice.
 

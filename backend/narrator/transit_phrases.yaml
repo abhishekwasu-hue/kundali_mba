@@ -117,8 +117,8 @@ focus:
     hi: "उसकी दृष्टि इन विषयों पर भी पड़ती है: {themes}। इन पर भी थोड़ा ध्यान दें।"
     en: "It also looks towards {themes}, so give these some attention too."
   dates:
-    mr: "या तारखा लक्षात ठेवा: {events}. सध्या {dasha} चालू आहे ({until} पर्यंत), प्रत्येक तारीख त्या वेळी चालू असलेली दशा लक्षात घेऊन पाहा."
-    hi: "ये तारीखें याद रखें: {events}। अभी {dasha} चल रही है ({until} तक), हर तारीख को उस समय की दशा के संदर्भ में देखें।"
+    mr: "या तारखा लक्षात ठेवा: {events}. सध्या {dasha} चालू आहे ({until} पर्यंत); म्हणून प्रत्येक तारीख त्या वेळी चालू असलेली दशा लक्षात घेऊन पाहा."
+    hi: "ये तारीखें याद रखें: {events}। अभी {dasha} चल रही है ({until} तक); इसलिए हर तारीख को उस समय की दशा के संदर्भ में देखें।"
     en: "Keep these dates in mind: {events}. {dasha} is running now (until {until}), so read each date with the dasha of its time."
   dasha_own:
     mr: "हाच ग्रह सध्याच्या दशेचा स्वामी आहे, म्हणून वरील तारखांना होणारे बदल तुमच्यासाठी अधिक ठळक ठरू शकतात."

@@ -6,7 +6,7 @@ Fictional birth (golden): 1947-08-15, 00:00, latitude 28.6139, longitude 77.209.
 
 Golden27, your nature carries good confidence and the courage to take the first step. Staying in touch with siblings or cousins gives your initiative friendly support. Added to this, rich empathy lets you sense what people need and offer it gracefully. You adapt quickly to unfamiliar cultures, tools and people.
 
-Care is welcomed most when it leaves the other person some space. Favourable periods for taking a personal initiative: March 2030 - October 2031.
+Care is welcomed most when it leaves the other person some space. The chart favours taking a personal initiative in these periods: March 2030 - October 2031.
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of courage; Moon: Cancer sign; 
 
 Planning ahead and one new skill will carry your work forward. Build a portfolio that shows your work at its best. What is more, volunteer for duties slightly beyond your current role to let your capability be noticed. You advance well when each practical step is checked against your longer sense of purpose.
 
-Your effort and your good fortune can work together, opening doors to positions of trust. Favourable periods for career direction: January 2028 - March 2030; October 2031 - February 2032.
+Your effort and your good fortune can work together, opening doors to positions of trust. The chart favours career direction in these periods: January 2028 - March 2030; October 2031 - February 2032.
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -26,7 +26,7 @@ Based on: lord of the house of work in the house of courage; Raja yoga: Venus-Sa
 
 A clear spending plan will make your financial base strong. Agree clear terms before mixing money with relatives, and goodwill is preserved. Likewise, set a clear savings aim, which gives your income a direction instead of letting it drift. Earning potential responds well when you track money weekly and adjust without delay.
 
-Service work may connect you with loyal supporters and steady income. Favourable periods for money and savings: January 2028 - March 2030; August 2030 - May 2032 [continues].
+Service work may connect you with loyal supporters and steady income. The chart favours money and savings in these periods: January 2028 - March 2030; August 2030 - May 2032 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -46,7 +46,7 @@ Based on: Budha-Aditya yoga: Sun-Mercury; Mars Mahadasha; lord of the house of h
 
 Warmth at home and close relationships give you support. What the part "Learning and education" said about the lord of the house of home and comfort in the house of courage applies here too. You defend your family's security firmly and can organise its resources with purpose. Also, check documents and upkeep regularly to keep your living arrangements running smoothly.
 
-Pause before answering at home, because measured words protect both trust and peace. Favourable periods for home and family: October 2031 - February 2032.
+Pause before answering at home, because measured words protect both trust and peace. The chart favours home and family in these periods: October 2031 - February 2032.
 
 Keep one evening a week fully for your family.
 
@@ -56,7 +56,7 @@ Based on: lord of the house of home and comfort in the house of courage, as seen
 
 You have a good ability to build trust with a partner. You can love without possessiveness and give a partner generous space. Alongside this, trust in partnership grows through small reliable actions more than grand declarations. Resourcefulness becomes your advantage when the usual approach does not fit this field.
 
-You argue a case with vigour and can persuade through well-gathered facts. Favourable periods for marriage and partnership: March 2029 - October 2031; February 2032 - May 2032 [continues].
+You argue a case with vigour and can persuade through well-gathered facts. The chart favours marriage and partnership in these periods: March 2029 - October 2031; February 2032 - May 2032 [continues].
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -66,7 +66,7 @@ Based on: Ketu: house of partnership; house of partnership: Sarvashtakavarga str
 
 A little more care for rest and routine will leave you refreshed. What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. While your Jupiter Antardasha runs, lean on familiar routines while this short phase unsettles some arrangements. Added to this, ask a neighbour or colleague to walk with you and keep each other going.
 
-Writing down your thoughts for a few minutes is a friendly doorway to meditation. Favourable periods for starting a new healthy habit: March 2030 - May 2032 [continues].
+Writing down your thoughts for a few minutes is a friendly doorway to meditation. The chart favours starting a new healthy habit in these periods: March 2030 - May 2032 [continues].
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
@@ -76,7 +76,7 @@ Based on: lord of the house of self in the house of courage, as seen earlier; Ju
 
 Secure a reserve first; think about growth after that. Mercury is neither strong nor weak in the navamsa chart, so consistency is your main support. Saturn and Mercury are linked, so the matters of their houses help each other. A benefic influences your house of wealth, which keeps the ground favourable.
 
-Jupiter, lord of the house of gains, stands in a demanding house, so ask someone experienced before deciding. As noted above, the favourable periods for money and savings are January 2028 - March 2030; August 2030 - May 2032 [continues].
+Jupiter, lord of the house of gains, stands in a demanding house, so ask someone experienced before deciding. As noted above, the chart favours money and savings in these periods: January 2028 - March 2030; August 2030 - May 2032 [continues].
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -84,9 +84,9 @@ Based on: navamsa chart: Mercury; Saturn-Mercury link; influences on the house o
 
 ## Your question: When is a good time for marriage?
 
-You can move ahead on marriage, while taking care of this: extra preparation and patience, clear talk. The navamsa chart shows Mars in good shape, which is a helpful sign. A benefic supports Mars, lord of the house of partnership, so good guidance can come your way. Stern planets press on your house of partnership, so talk through expectations clearly.
+You can move ahead on marriage, while taking care of this: extra preparation and patience. The navamsa chart shows Mars in good shape, which is a helpful sign. A benefic supports Mars, lord of the house of partnership, so good guidance can come your way. Stern planets press on your house of partnership, so talk through expectations clearly.
 
-As noted above, the favourable periods for marriage and partnership are March 2029 - October 2031; February 2032 - May 2032 [continues].
+As noted above, the chart favours marriage and partnership in these periods: March 2029 - October 2031; February 2032 - May 2032 [continues].
 
 Write down your three main expectations and talk about them openly.
 
@@ -96,7 +96,7 @@ Based on: navamsa chart: Mars; Mars, lord of the house of partnership; influence
 
 Study can go well if you keep this in place: fixed study hours and regular revision. In the D24 chart Mercury keeps a good place, so the support can last. Your chart also holds Budha-Aditya yoga, one more support for this.
 
-Favourable periods for study: January 2028 - March 2030; October 2031 - February 2032. A favourable stretch does fall within the time you asked about.
+The chart favours study in these periods: January 2028 - March 2030; October 2031 - February 2032. A favourable stretch does fall within the time you asked about.
 
 Pick one subject and keep three fixed study slots a week.
 
