@@ -1,5 +1,6 @@
 import math
 from datetime import date
+from pathlib import Path
 
 import pytest
 import yaml
@@ -608,3 +609,10 @@ def test_a_door_on_a_corner_is_unclear(point):
     p = plan(entrance={"point": point})
     assert bands(evaluate(LIB, p), "entrance") == {"app.entrance.measure_again": "neutral"}
     assert mandala_overlay(LIB, p)["entrance_unclear"]
+
+
+def test_ast2_5_corner_square_texts_name_the_corner():
+    """A door at the end of another wall counts for the side that starts in that corner: the words say so."""
+    texts = yaml.safe_load((Path(__file__).resolve().parents[2] / "content/vastu/text/en.yaml").read_text())
+    for key, corner in (("e1", "north-east"), ("s1", "south-east"), ("w1", "south-west"), ("n1", "north-west")):
+        assert f"This is the {corner} corner" in texts[f"vastu.rule.entrance_{key}"]
