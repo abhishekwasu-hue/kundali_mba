@@ -200,7 +200,8 @@ void main() {
     final server = Server();
     await start(tester, server, path: '/horoscope');
     expect(find.text('Doc title'), findsOneWidget);
-    expect(server.calls.any((c) => c.contains('moon_sign=0') && c.contains('period=day')), isTrue);
+    // the person's own profile is the one shown until another choice is made
+    expect(server.calls.any((c) => c.contains('profile=p1') && c.contains('period=day')), isTrue);
     await tester.tap(find.text('Week'));
     await settle(tester);
     expect(server.calls.any((c) => c.contains('period=week')), isTrue);

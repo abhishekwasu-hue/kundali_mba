@@ -18,6 +18,9 @@ button { cursor: pointer; }
 .wrap { overflow-x: auto; }
 table { border-collapse: collapse; width: 100%; }
 th, td { text-align: left; vertical-align: top; padding: 6px 8px; border-bottom: 1px solid var(--line); overflow-wrap: anywhere; }
+/* headings and amounts are not broken inside a word; the table scrolls in .wrap if it must */
+th { overflow-wrap: normal; }
+td.num { white-space: nowrap; }
 td .bar { margin: 0; gap: 4px; }
 dialog { width: min(560px, 94vw); border: 1px solid var(--line); border-radius: 10px; }
 dialog label { display: block; margin: 8px 0; }
@@ -32,4 +35,7 @@ pre { white-space: pre-wrap; overflow-wrap: anywhere; }
   tr { border: 1px solid var(--line); border-radius: 8px; margin: 8px 0; padding: 4px; }
   td { border: 0; padding: 2px 6px; }
   td[data-label]:not([data-label=""])::before { content: attr(data-label) ": "; font-weight: 600; }
+  /* 48 px touch targets (DESIGN_SYSTEM sec. 8) */
+  button, select, textarea, input:not([type=checkbox]):not([type=radio]) { min-height: 48px; min-width: 48px; }
+  nav a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 48px; }
 }

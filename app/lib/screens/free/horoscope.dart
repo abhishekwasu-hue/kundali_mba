@@ -20,7 +20,7 @@ class _HoroscopeState extends ConsumerState<HoroscopeScreen> {
   String _period = 'day';
 
   /// A profile id, or 's0'..'s11' for a moon sign.
-  late String _who = ref.read(prefsProvider).getString('horoscopeFor') ?? 's0';
+  late String? _who = ref.read(prefsProvider).getString('horoscopeFor');
   late final Future<List<Map<String, dynamic>>> _profiles = _load();
 
   Future<List<Map<String, dynamic>>> _load() async {
@@ -48,8 +48,11 @@ class _HoroscopeState extends ConsumerState<HoroscopeScreen> {
             builder: (context, snapshot) {
               if (snapshot.connectionState != ConnectionState.done) return const Skeleton(rows: 3);
               final profiles = snapshot.data ?? const [];
-              final known = _who.startsWith('s') || profiles.any((p) => p['id'] == _who);
-              final who = known ? _who : 's0';
+              // nothing chosen yet: the person's own profile, else the first sign
+              final chosen =
+                  _who ?? '${profiles.where((p) => p['relation'] == 'self').map((p) => p['id']).firstOrNull ?? 's0'}';
+              final known = chosen.startsWith('s') || profiles.any((p) => p['id'] == chosen);
+              final who = known ? chosen : 's0';
               return Column(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [

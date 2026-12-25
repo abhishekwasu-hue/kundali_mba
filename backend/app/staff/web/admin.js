@@ -46,14 +46,14 @@ function ask(title, fields, about) {
   return new Promise((done) => {
     const dialog = $('dialog'), inputs = {};
     const form = el('form', {method: 'dialog'}, el('h2', {}, t(title)), about ? el('p', {}, about) : '');
-    for (const [name, type, extra] of fields) {
+    for (const [name, type, extra, label] of fields) {
       let input;
       if (type === 'select') input = el('select', {}, ...extra.map((o) => Array.isArray(o) ? el('option', {value: o[0]}, o[1]) : el('option', {value: o}, t(name === 'source' && o === 'email' ? 'email_source' : o))));
       else if (type === 'textarea') input = el('textarea', {rows: 4});
       else input = el('input', {type: type || 'text'});
       if (extra !== undefined && type !== 'select') input.value = extra;
       inputs[name] = input;
-      form.append(el('label', {}, t('f_' + name), input));
+      form.append(el('label', {}, label || t('f_' + name), input));
     }
     form.append(el('div', {class: 'bar'}, el('button', {value: 'ok'}, t('ok')), el('button', {value: 'no', formnovalidate: ''}, t('cancel'))));
     dialog.replaceChildren(form);
@@ -83,7 +83,7 @@ function table(items, actions) {
   return el('div', {class: 'wrap'}, el('table', {},
     el('thead', {}, el('tr', {}, ...keys.map((k) => el('th', {}, t('f_' + k))), actions ? el('th', {}) : null)),
     el('tbody', {}, ...items.map((item) => el('tr', {},
-      ...keys.map((k) => el('td', {'data-label': t('f_' + k)}, cell(k, item[k]))),
+      ...keys.map((k) => el('td', {'data-label': t('f_' + k), class: k.endsWith('_paise') ? 'num' : ''}, cell(k, item[k]))),
       actions ? el('td', {'data-label': ''}, el('div', {class: 'bar'}, ...actions(item).filter(Boolean).map(([label, fn]) => button(label, fn)))) : null)))));
 }
 const section = (title, ...content) => [el('h2', {}, t(title)), ...content];
@@ -110,6 +110,14 @@ async function act(title, fields, send, about) {
   await send(values);
   await route();
   say(t('done'));
+}
+
+/* One number field for each criterion of the rubric. */
+async function testReview(a, url) {
+  const {rubric} = await get('/admin/astrologers/' + a.id);
+  const names = Object.keys(rubric.criteria);
+  await act('test_review', [...names.map((k) => ['score_' + k, 'number', '', `${k} (0-${rubric.criteria[k]})`]), ['note']],
+    (v) => post(url, {scores: Object.fromEntries(names.filter((k) => v['score_' + k] !== '').map((k) => [k, Number(v['score_' + k])])), note: v.note}));
 }
 
 const PAGES = {
@@ -146,7 +154,7 @@ const PAGES = {
     const url = (a, tail) => `/admin/astrologers/${a.id}/${tail}`;
     return [table(items, (a) => [
       ['view', async () => show('view', await get('/admin/astrologers/' + a.id))],
-      a.status === 'test' && ['test_review', () => act('test_review', [['scores', 'textarea', '{}'], ['note']], (v) => post(url(a, 'test-review'), {scores: JSON.parse(v.scores), note: v.note}))],
+      a.status === 'test' && ['test_review', () => testReview(a, url(a, 'test-review'))],
       a.status === 'interview' && ['interview', () => act('interview', [['time', 'datetime-local']], (v) => post(url(a, 'interview'), {at: new Date(v.time).toISOString()}))],
       ['decision', () => act('decision', [['action', 'select', ['approve', 'reject', 'suspend', 'reinstate']], ['reason']], (v) => post(url(a, 'decision'), v))],
       can('money.config') && ['commission', () => act('commission', [['commission_bps', 'number']], (v) => put(url(a, 'commission'), {commission_bps: v.commission_bps === '' ? null : Number(v.commission_bps)}))],

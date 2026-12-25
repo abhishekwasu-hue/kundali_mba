@@ -81,6 +81,7 @@ class _ReportState extends ConsumerState<ReportTab> with Busy {
                             const SizedBox(height: 8),
                             Pick<String>(
                               label: l.vastuSession,
+                              hint: l.vastuChooseSession,
                               options: {
                                 for (final s in sessions)
                                   '${s['id']}':

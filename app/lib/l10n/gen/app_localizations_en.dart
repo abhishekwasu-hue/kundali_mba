@@ -2446,6 +2446,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get payoutStatus_reversed => 'Reversed';
 
   @override
+  String get chooseMonth => 'Choose a month';
+
+  @override
   String get statementMonth => 'Monthly statement';
 
   @override
@@ -4547,6 +4550,12 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vastuSharedTitle => 'Shared property';
+
+  @override
+  String get vastuNothingShared => 'No property has been shared for this consultation.';
+
+  @override
+  String get vastuChooseSession => 'Choose a consultation';
 
   @override
   String get vastuExpertNotes => 'Expert\'s notes';

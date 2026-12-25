@@ -27,7 +27,10 @@ String _time(String iso, String day, String lang) {
 
 /// The full panchang of one day.
 class PanchangDay extends ConsumerStatefulWidget {
-  const PanchangDay({super.key});
+  const PanchangDay({super.key, this.chosen});
+
+  /// The stored place, passed by the screen that can change it.
+  final String? chosen;
 
   @override
   ConsumerState<PanchangDay> createState() => _DayState();
@@ -40,7 +43,7 @@ class _DayState extends ConsumerState<PanchangDay> {
   Widget build(BuildContext context) {
     final l = context.l;
     final lang = ref.watch(settingsProvider).lang;
-    final place = panchangPlace(ref.watch(prefsProvider).getString('panchangPlace'));
+    final place = panchangPlace(widget.chosen ?? ref.watch(prefsProvider).getString('panchangPlace'));
     final day = isoDay(_day);
     return Panel(
       title: l.panchang,
@@ -72,7 +75,10 @@ class _DayState extends ConsumerState<PanchangDay> {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          SizedBox(width: 112, child: Text(label, style: context.text.titleSmall)),
+          SizedBox(
+            width: MediaQuery.textScalerOf(context).scale(112),
+            child: Text(label, style: context.text.titleSmall),
+          ),
           const SizedBox(width: 8),
           Expanded(child: Text(value)),
         ],
