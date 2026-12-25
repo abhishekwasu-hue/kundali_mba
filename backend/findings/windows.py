@@ -14,8 +14,9 @@ from functools import lru_cache
 
 from backend.findings.models import Timing, Tone
 from backend.findings.scoring import connected, lord_of, planet_strength, reference_houses
+from engine.ephemeris import get_ephemeris
 from engine.models import Chart, DashaPeriod, EngineSettings
-from engine.positions import aspected_signs, body_positions, point
+from engine.positions import aspected_signs
 
 # houses that speak for a subject (BPHS ch. 11 and 32); one definition for every section that dates the subject
 TOPIC_HOUSES = {
@@ -32,6 +33,9 @@ AREA_SUBJECT = {
 # houses from the Moon in which the transit is favoured (Phaladeepika ch. 26)
 SUN_GOOD, JUPITER_GOOD = (3, 6, 10, 11), (2, 5, 7, 9, 11)
 LOOK_AHEAD_YEARS, COMING_YEARS, COMING_LINES = 5, 10, 8
+# Without a birth time the timeline is made of months: enough of them on both sides of the five years looked at
+# that a window's start or end is its own, not the first or last month computed.
+MONTHS_BACK, MONTHS_AHEAD = 12 * COMING_YEARS, 12 * COMING_YEARS
 
 
 def add_years(day: date, years: int) -> date:
@@ -55,10 +59,20 @@ def period_tone(chart: Chart, lords: list[str]) -> Tone:
     return "support" if value >= 0.5 else "prepare"
 
 
-@lru_cache(maxsize=4096)
+def _noon(day: date) -> float:
+    return day.toordinal() + 1721424.5 + 6.5 / 24  # noon IST
+
+
+def _signs(planet: str, days: list[date]) -> list[int]:
+    """The planet's sign on each day. Only that planet is computed: a report asks this thousands of times."""
+    s = EngineSettings()
+    found = get_ephemeris().longitudes([_noon(d) for d in days], planet, s.ayanamsa, s.true_node)
+    return [int(x // 30) for x in found]
+
+
+@lru_cache(maxsize=16384)
 def transit_sign(planet: str, day: date) -> int:
-    jd = day.toordinal() + 1721424.5 + 6.5 / 24  # noon IST
-    return point(body_positions(jd, EngineSettings())[planet].longitude)["sign"]
+    return _signs(planet, [day])[0]
 
 
 def house_from_moon(chart: Chart, planet: str, day: date) -> int:
@@ -112,7 +126,7 @@ def tone_timeline(chart: Chart, today: date, saturn=()) -> list[Timing]:
     if chart.time_dependent:
         out = []
         first_bucket, yearly = _month(today, 12)[0], {}
-        for k in range(-36, 72):
+        for k in range(-MONTHS_BACK, MONTHS_AHEAD):
             first, last = _month(today, k)
             if k < 12:
                 good = _month_good(chart, first) and not _overlaps(first, last, saturn)
@@ -244,10 +258,11 @@ MIN_WINDOW_DAYS, BEST_WINDOWS, CARE_WINDOWS = 45, 3, 2
 @lru_cache(maxsize=4096)
 def sign_changes(planet: str, start: date, end: date) -> tuple[date, ...]:
     """The days in (start, end) on which the planet is first found in another sign."""
-    out, day, sign = [], start, transit_sign(planet, start)
-    while day < end:
-        ahead = min(day + timedelta(days=10), end)
-        if transit_sign(planet, ahead) != sign:
+    grid = [start + timedelta(days=k) for k in range(0, (end - start).days, 10)] + [end]
+    signs = _signs(planet, grid)
+    out, sign = [], signs[0]
+    for day, ahead, ahead_sign in zip(grid, grid[1:], signs[1:], strict=False):
+        if ahead_sign != sign:
             low, high = day, ahead
             while (high - low).days > 1:
                 mid = low + timedelta(days=(high - low).days // 2)
@@ -255,7 +270,6 @@ def sign_changes(planet: str, start: date, end: date) -> tuple[date, ...]:
             ahead, sign = high, transit_sign(planet, high)
             if ahead < end:
                 out.append(ahead)
-        day = ahead
     return tuple(out)
 
 
@@ -306,28 +320,25 @@ def type_windows(
     review = None
     end_of_search = add_years(today, LOOK_AHEAD_YEARS)
     if chart.time_dependent:  # transit months alone
-        for t in tones:  # months already behind are joined too, so a running window keeps its real start
-            if t.start >= end_of_search:
-                continue
+        for t in tones:  # months behind and past the search are joined too: a window keeps its real start and end
             j, _ = scores(t.start, t.end)
             if j and t.tone == "support":
                 join(good, t, 1)
     else:
-        for m, a in antardashas_between(chart, today, end_of_search):
+        behind, beyond = add_years(today, -COMING_YEARS), add_years(today, COMING_YEARS)
+        for m, a in antardashas_between(chart, behind, beyond):
             d = 2 * (a.lord in core) + (m.lord in core)
             care_lord = a.lord in care_lords
-            if d >= 2 and review is None and a.start > today:
+            if d >= 2 and review is None and today < a.start < end_of_search:
                 review = a.start
             if d < 2 and not care_lord and not saturn:
                 continue
             for start, end, tone in pieces(a.start, a.end):
-                if end <= today or start >= end_of_search:
-                    continue
                 j, s = scores(start, end)
                 piece = Timing(start=start, end=end, dasha=[m.lord, a.lord],
                                tone="support" if tone == "support" else "prepare")  # fmt: skip
                 if tone == "support" and d >= 2 and d + j + s >= 3:
-                    join(good, piece, d + j + s)
+                    join(good, piece, d + j + s if end > today else 0)  # only what is ahead ranks a window
                 elif tone == "prepare" and (care_lord or (_overlaps(start, end, saturn) and not j)):
                     join(care, piece, 1)
     best = sorted(live(good), key=lambda row: (-row[1], row[0].start))[:BEST_WINDOWS]

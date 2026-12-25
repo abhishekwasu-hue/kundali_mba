@@ -144,7 +144,7 @@ svg { width: 100%; height: auto; }
 <td>{% for h in x.hits %}{{ i18n.planet(h.point, lang) if h.point != "lagna" else t("lagnaPoint") }} ({{ t("hitConjunct" if h.kind == "conjunct" else "hitAspect") }}){{ ", " if not loop.last }}{% else %}-{% endfor %}</td></tr>
 {% endfor %}
 </table></div>
-{% if part1.focus %}
+{% if part1.focus and part1.focus|selectattr("why")|list %}
 <div class="keep"><h3>{{ t("focusScores") }}</h3>
 {% for f in part1.focus %}{% if f.why %}<p>{{ i18n.planet(f.id, lang) }}: {{ f.why }}</p>{% endif %}{% endfor %}</div>
 {% endif %}

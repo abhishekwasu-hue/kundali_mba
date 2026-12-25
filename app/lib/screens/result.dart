@@ -563,16 +563,18 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                 ],
             ],
           ),
-          if (((part1['focus'] as List?) ?? const []).isNotEmpty) ...[
+          if (((part1['focus'] as List?) ?? const []).any((f) => (f as Map)['why'] != null)) ...[
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(l.focusScores, style: context.text.titleMedium),
             ),
+            // reports stored before change order 10 carry no plain reason
             for (final f in (part1['focus'] as List).cast<Map<String, dynamic>>())
-              Padding(
-                padding: const EdgeInsets.only(top: 6),
-                child: Text('${planetName(f['id'] as String, lang)}: ${f['why']}'),
-              ),
+              if (f['why'] != null)
+                Padding(
+                  padding: const EdgeInsets.only(top: 6),
+                  child: Text('${planetName(f['id'] as String, lang)}: ${f['why']}'),
+                ),
           ],
           if (status != null)
             Text(
