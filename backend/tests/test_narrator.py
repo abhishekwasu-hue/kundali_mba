@@ -24,7 +24,8 @@ def test_rules_analysis_passes_the_validator(cases, lang):
         analysis = RulesNarrator().narrate(chart, report, PERSON, lang)
         assert [s.id for s in analysis.sections][-3:] == ["coming_years", "planets_now", "closing"]
         assert validate(analysis, lang, chart, transits, report, PERSON) == {}
-        assert len(next(s for s in analysis.sections if s.id == "plan_12m").paragraphs) == 12
+        months = [p for s in analysis.sections if s.id == "plan_12m" for p in s.paragraphs if p.kind != "basis"]
+        assert len(months) == 12
 
 
 @pytest.mark.parametrize(
@@ -79,7 +80,7 @@ def test_no_repeated_sentence_and_no_period_within_one_month(cases, lang):
         for section in RulesNarrator().narrate(chart, report, PERSON, lang).sections:
             texts = [p.text for p in section.paragraphs if "(" in p.text]
             assert len(texts) == len(set(texts)), section.id
-            for p in section.paragraphs:
+            for p in (x for x in section.paragraphs if x.kind != "basis"):
                 for start, end in re.findall(r"(\S+ [0-9०-९]{4}) - (\S+ [0-9०-९]{4})", p.text):
                     assert start.strip(":") != end.strip(".।,"), p.text
 
@@ -99,7 +100,7 @@ def test_planets_section_covers_all_nine_at_the_right_length(cases):
                 s for s in RulesNarrator().narrate(chart, report, PERSON, lang).sections if s.id == "planets_now"
             )
             words: dict[str, int] = {}
-            for p in section.paragraphs:
+            for p in (x for x in section.paragraphs if x.kind != "basis"):
                 words[p.planet] = words.get(p.planet, 0) + len(p.text.split())
             focus = report.transit.focus
             assert 2 <= len(focus) <= 3 and "moon" not in focus

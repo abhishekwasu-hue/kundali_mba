@@ -9,7 +9,7 @@ from pydantic import ValidationError
 
 from backend.findings.transits import Reason
 from backend.findings.windows import monthly_plan, subject_windows
-from backend.narrator import audit
+from backend.narrator import audit, qa
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.validator import validate
 from engine.models import BirthInput
@@ -85,8 +85,10 @@ def test_a2_level_names():
 
 
 def test_a3_same_label_two_ranges(built):
-    text = "Periods that favour this are January 2028 - March 2028."
-    other = "Periods that favour this are January 2029 - March 2029."
+    said = qa.phrases()["time"]["good"]["en"]
+    matter = qa.phrases()["matter"]["money"]["en"]
+    text = said.format(matter=matter, periods="January 2028 - March 2028")
+    other = said.format(matter=matter, periods="January 2029 - March 2029")
     two = doc(built, [section("question_1", text, topic="money"), section("question_2", other, topic="money")])
     assert codes(audit.check_a3(two)) == {"label_two_ranges": 1}
     one = doc(built, [section("question_1", text, topic="money"), section("question_2", text, topic="money")])
@@ -133,31 +135,67 @@ def test_a7_inversion_needs_a_key(built):
 
 def test_a8_a9_a10_on_a_real_report(built):
     for lang, (full, answers) in built.items():
-        found = codes(audit.check_a8(answers))
-        assert found["no_direct_answer_first"] == len(QUESTION_TYPES), lang
-        assert found["type_has_no_own_factor_set"], lang
-        # the topic's action sentences are found without the engine label that used to mark them
-        assert found["no_practical_step"] == 0, lang
-        assert "partnership_without_heading" in codes(audit.check_a9(full)), lang
+        assert not audit.check_a8(answers), lang
+        assert not audit.check_a8(full) and not audit.check_a9(full), lang
         score, issues = audit.quality(full)
-        assert 0 <= score["score"] < audit.QUALITY_MIN and issues, lang
+        assert score["score"] >= audit.QUALITY_MIN and not issues, (lang, issues)
+
+
+def test_a8_sees_a_sentence_of_another_type_and_a_missing_direct_answer(built):
+    answers = built["en"][1]
+    first = dict(answers.sections[0])
+    stray = {"text": "This sentence belongs to no answer template.", "basis_refs": []}
+    wrong = {**first, "paragraphs": [stray, *first["paragraphs"]]}
+    found = codes(audit.check_a8(doc(built, [wrong], asked=answers.asked)))
+    assert found["untagged_sentence"] and found["no_direct_answer_first"]
+
+
+def test_a9_sees_a_library_sentence_under_the_wrong_heading(built):
+    from backend.narrator.library import library, sentence_tags
+
+    key, band, i = next(
+        (k, b, n) for k, bands in sentence_tags().items() for b, rows in bands.items()
+        for n, tags in enumerate(rows) if tags == ["marriage"]
+    )  # fmt: skip
+    misplaced = section("money", library("en")[key][band][i])
+    assert codes(audit.check_a9(doc(built, [misplaced]))) == {"off_topic_sentence": 1}
+
+
+def test_a10_sees_length_brackets_tips_and_a_missing_basis_line(built):
+    long = section("career", *(f"Step number {n} is ready." for n in range(9)))
+    tip = section("money", "Take a walk every evening (house of wealth).")
+    score, issues = audit.quality(doc(built, [long, tip]))
+    found = set(codes(issues))
+    assert {"section_too_long", "factor_in_brackets_after_sentence", "lifestyle_tip_outside_health_or_twice",
+            "basis_line_missing_or_twice"} <= found  # fmt: skip
+    assert score["score"] < audit.QUALITY_MIN
 
 
 def test_a10_a_plain_section_scores_full_marks(built):
-    plain = doc(built, [section("career", "Your work has room to grow. Plan one step this week.")])
-    score, issues = audit.quality(plain)
+    plain = section("career", "Your work has room to grow. Plan one step this week.")
+    plain["paragraphs"].append({"text": "Based on: Saturn: house of work.", "basis_refs": [], "kind": "basis"})
+    score, issues = audit.quality(doc(built, [plain]))
     assert score["score"] == 100 and not issues
+
+
+def test_sentence_tags_match_the_library():
+    from tools import tag_library
+
+    assert tag_library.main(["--check"]) == 0
 
 
 def test_static_texts_are_scanned():
     assert not {c for c, *_ in static_checks()} & {f"A{n}" for n in range(1, 8)}
 
 
-def test_a1_to_a7_no_instance_over_a_sample_of_every_group():
-    """The gate of change order 10, Part A: every group of the regression set, all three languages."""
+def test_no_instance_and_quality_over_a_sample_of_every_group():
+    """The gate of change order 10, Part A: every group of the regression set, all three languages. CI fails when a
+    report has any A1-A10 instance or scores below the quality threshold setting."""
     results = run(24, LANGS)
-    found = {(cls, code): 1 for r in results for cls, code, _, _ in r["counts"] if int(cls[1:]) <= 7}
+    found = {(cls, code) for r in results for cls, code, _, _ in r["counts"]}
     assert not found and not any(r["errors"] for r in results)
+    low = {(r["id"], lang) for r in results for lang, x in r["scores"].items() if x["score"] < audit.QUALITY_MIN}
+    assert not low
 
 
 def test_one_timeline_feeds_every_window(built):

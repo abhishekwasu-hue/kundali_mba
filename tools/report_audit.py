@@ -103,12 +103,14 @@ LIMITS = {
           "internal wording is not sought.",
     "A6": "The vague phrase is searched as text; the planet table's dignity is compared with engine.positions.",
     "A7": "Structural. A house is counted when another with fewer bindus scores higher and no key line is printed.",
-    "A8": "PARTIAL. Library sentences carry no topic tags, so 'other subject' is a keyword rule (subjects.yaml); "
-          "whether the answer's factors and timing are right for the question cannot be checked until QUESTION_MAP.md "
-          "exists (it does not).",
-    "A9": "PARTIAL. No topic tags yet: the same keyword rule, applied to library sentences only.",
-    "A10": "PARTIAL. Repetition, connectors, reused bracket factors, length, brackets and lifestyle words are counted. "
-           "Not detectable: whether a sentence follows from its factor, one-voice reading, one opening summary.",
+    "A8": "Each answer's factor set is read from its qtype, and every sentence must match a template filed under "
+          "that type or serving every type (qa_phrases.yaml). Whether a condition of QUESTION_MAP.md is the right "
+          "astrology is not checkable.",
+    "A9": "Every library sentence has topic tags (sentence_tags.yaml); a keyword rule reads the text as a second "
+          "check. The tags themselves come from that rule over the three languages, not from a person.",
+    "A10": "Repetition, connectors, factor reuse (basis lines), length, brackets, basis lines and lifestyle words "
+           "are counted. Not detectable: whether a sentence follows from its factor and whether it reads as one "
+           "voice. A person has to read the samples.",
 }  # fmt: skip
 TITLES = {
     "A1": "Truncated periods", "A2": "Dasha level names", "A3": "One source of truth for windows",
@@ -159,12 +161,13 @@ def build_docs(case: dict, lang: str, index: int, made: tuple | None = None) -> 
     html = _strip(pdf.render_html(document, lang))
     full = audit.Doc(lang, chart, transits, report, person, part1, sections, html,
                      {n: t for n, (t, _, _) in enumerate(asked_in_report, 1) if t})  # fmt: skip
-    answers = []
-    for n, (_, category, texts) in enumerate(QUESTION_TYPES, 1):
-        one = Person(first_name=case["name"], questions=[{"category": category, "text": texts[lang]}])
-        section = _Composer(chart, report, one, lang).section("question_1")
-        section.id = f"question_{n}"
-        answers.append(section.model_dump())
+    # all ten in one composer, as ten questions of one report would be written
+    ten = [{"category": c, "text": t[lang]} for _, c, t in QUESTION_TYPES]
+    writer = _Composer(chart, report, Person(first_name=case["name"], questions=ten), lang)
+    answers = [writer.section(f"question_{n}").model_dump() for n in range(1, len(QUESTION_TYPES) + 1)]
+    if chart.time_dependent:
+        for s in answers[:1]:
+            s["paragraphs"][0]["text"] = f'{writer.phrase("text", "unknown_dates")} {s["paragraphs"][0]["text"]}'
     general = [s for s in sections if s["id"] in ("plan_12m", "coming_years")]
     asked = {n: t for n, (t, _, _) in enumerate(QUESTION_TYPES, 1)}
     part = {**part1, "dashas": [], "pratyantar": [], "focus": [], "planets": []}
@@ -186,6 +189,10 @@ def audit_case(job: tuple[int, dict, tuple[str, ...]]) -> dict:
             for check in (audit.check_a1, audit.check_a2, audit.check_a3, audit.check_a6, audit.check_a8):
                 issues += [i for i in check(answers)
                            if i.cls == "A8" or "question_" in i.where or "question_" in i.text]  # fmt: skip
+            # the answers keep the section limits too; repetition across ten questions at once is no report
+            issues += [i for i in audit.quality(answers)[1] if i.where.startswith("question_") and i.code in
+                       ("section_too_long", "factor_in_brackets_after_sentence", "connectors",
+                        "basis_line_missing_or_twice", "lifestyle_tip_outside_health_or_twice")]  # fmt: skip
             result["scores"][lang] = score
         except Exception as error:  # a chart that cannot be reported on is itself a finding
             where = traceback.extract_tb(error.__traceback__)[-1]

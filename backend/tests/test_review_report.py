@@ -4,6 +4,7 @@ import re
 from collections import Counter
 from datetime import date
 from functools import cache
+from types import SimpleNamespace
 
 import pytest
 
@@ -11,8 +12,9 @@ from backend import i18n
 from backend.app.part1 import build_part1
 from backend.app.schemas import BirthData
 from backend.app.service import compute
+from backend.narrator import audit, qa
 from backend.narrator import questions as topics
-from backend.narrator.composer import SENTENCE_END, RulesNarrator, _Composer, connectives, phrases
+from backend.narrator.composer import SENTENCE_END, RulesNarrator, _Composer, phrases
 from backend.narrator.schema import Person, Question
 from backend.narrator.validator import validate
 
@@ -57,45 +59,47 @@ def sentences(analysis, sid: str) -> list[str]:
     ],
 )
 def test_rpt01_a_question_about_time_gets_a_computed_answer_first(lang, text, kind):
+    """The direct answer comes first (QUESTION_MAP 0.1), then dates computed from this chart."""
     assert topics.intent(text, lang)[0] == kind
     topic = topics.classify(text, lang)
     for who in BIRTHS:
         _, analysis = narrate(who, lang, (text, topic))
-        answer = section(analysis, "question_1")[1]
-        heads = [v.split("{")[0] or v.split("}")[1] for k, v in connectives(lang)["answer"].items() if kind in k]
-        assert any(h[:12] in answer for h in heads), (who, answer)
+        said = sentences(analysis, "question_1")
+        assert {b for b, *_ in audit.matched(said[0], lang)} & {"verdict", "fields", "open"}, (who, said[0])
+        times = [n for x in said for b, n, *_ in audit.matched(x, lang) if b == "time"]
+        assert any(audit.window_statement(x, lang) for x in said) or {"none", "none_review"} & set(times), (who, said)
+        if kind in ("year", "months") and "good" in times:
+            assert {"asked_yes", "asked_no"} & set(times), (who, said)
 
 
-def test_rpt01_says_plainly_when_no_period_stands_out():
+def test_rpt01_says_plainly_when_no_period_stands_out(monkeypatch):
     chart, _, report = computed("meera")
-    composer = _Composer(chart, report, Person(first_name="Meera"), "en")
-    for kind in ("when", "year", "months"):
-        answer = composer.direct_answer(kind, 12, "marriage", "marriage", [])
-        assert "no " in answer and "stand" in answer and "{" not in answer
+    person = Person(first_name="Meera", questions=[Question(category="marriage", text="When?", topic="marriage")])
+    monkeypatch.setattr(_Composer, "type_windows", lambda self, kind: ([], [], None))
+    said = " ".join(p.text for p in _Composer(chart, report, person, "en").section("question_1").paragraphs)
+    assert qa.phrases()["time"]["none"]["en"].format(matter=qa.phrases()["matter"]["marriage"]["en"]) in said
 
 
 def test_rpt02_a_later_question_keeps_its_dasha_and_period_lines():
     asked = ("When should I change my job?", "career")
     _, analysis = narrate("arjun", "en", asked, asked)
-    first, second = sentences(analysis, "question_1"), sentences(analysis, "question_2")
-    facts = [s for s in first if "dasha, which runs" in s or s.startswith("For work and career")]
-    assert facts and all(s in second for s in facts)
+    windows = [
+        [w for x in sentences(analysis, sid) if audit.window_statement(x, "en") for w in audit.spans_in(x, "en")]
+        for sid in ("question_1", "question_2")
+    ]
+    assert windows[0] and [w.text for w in windows[0]] == [w.text for w in windows[1]]
 
 
 @pytest.mark.parametrize("lang", LANGS)
 def test_rpt03_a_question_holds_only_sentences_on_its_subject(lang):
     for who in BIRTHS:
+        chart = computed(who)[0]
         for topic in ("education", "career", "health"):
-            person, analysis = narrate(who, lang, ("?", topic))
-            reason_words = connectives(lang)["reason"]["steps"]
-            chart_sentences = [s for s in sentences(analysis, "question_1") if s.rstrip(".।").endswith(")")]
-            for sentence in chart_sentences:
-                if f"({reason_words})" in sentence:
-                    continue
-                body = sentence[: sentence.rindex(" (")]
-                combined = [c.split("(")[0][:20] for v in connectives(lang)["combine"].values() for c in v]
-                if not any(body.startswith(c) for c in combined):
-                    assert topics.on_subject(body, topic, lang), (who, topic, sentence)
+            _, analysis = narrate(who, lang, ("?", topic))
+            dumped = [x.model_dump() for x in analysis.sections]
+            doc = SimpleNamespace(lang=lang, chart=chart, asked={}, sections=dumped)
+            wrong = [i for i in audit.check_a8(doc) if i.code in ("untagged_sentence", "other_subject_sentence")]
+            assert not wrong, (who, topic, wrong)
 
 
 @pytest.mark.parametrize("lang", LANGS)

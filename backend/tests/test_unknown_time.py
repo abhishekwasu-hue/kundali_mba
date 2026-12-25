@@ -10,6 +10,7 @@ from backend.app.part1 import build_part1
 from backend.app.pdf import render_html
 from backend.findings import build
 from backend.findings.scoring import house_score, planet_strength
+from backend.narrator import qa
 from backend.narrator.composer import RulesNarrator, phrases
 from backend.narrator.schema import Analysis, Person, Question
 from backend.narrator.validator import validate
@@ -27,6 +28,13 @@ def unknown():
     return chart, transits, build(chart, transits)
 
 
+def says_it_has_no_dasha(dated, note, lang) -> bool:
+    """Said in full once, at the first dated section; every other one says it on its basis line."""
+    provisional = qa.phrases()["basis"]["provisional"][lang]
+    first, *rest = dated
+    return first.paragraphs[0].text.startswith(note) and all(provisional in s.paragraphs[-1].text for s in rest)
+
+
 @pytest.mark.parametrize("lang", ["mr", "hi", "en"])
 def test_astro2_dasha_dates_carry_an_uncertainty_note(unknown, lang):
     chart, transits, report = unknown
@@ -35,7 +43,7 @@ def test_astro2_dasha_dates_carry_an_uncertainty_note(unknown, lang):
     sections = RulesNarrator().narrate(chart, report, person, lang).sections
     note = phrases()["text"]["unknown_dates"][lang]
     dated = [s for s in sections if s.id in ("plan_12m", "coming_years", "question_1")]
-    assert len(dated) == 3 and all(s.paragraphs[0].text.startswith(note) for s in dated)
+    assert len(dated) == 3 and says_it_has_no_dasha(dated, note, lang)
 
 
 @pytest.mark.parametrize("lang", ["mr", "hi", "en"])
@@ -78,11 +86,12 @@ def test_n1_n2_no_dasha_is_stated_without_a_birth_time(unknown, lang):
     assert not list(validate(Analysis(sections=sections), lang, chart, transits, report, person))
     note = phrases()["text"]["unknown_dates"][lang]
     by_id = {s.id: s for s in sections}
-    for sid in ("plan_12m", "coming_years", "planets_now", "question_1", "question_2", "question_3"):
-        assert by_id[sid].paragraphs[0].text.startswith(note), sid
+    dated = ("plan_12m", "coming_years", "planets_now", "question_1", "question_2", "question_3")
+    assert says_it_has_no_dasha([s for s in sections if s.id in dated], note, lang)
     text = " ".join(p.text for s in sections for p in s.paragraphs).replace(note, "")
     assert not re.search(DASHA_WORDS[lang], text, re.I)
-    assert len(by_id["plan_12m"].paragraphs) == 12 and by_id["coming_years"].paragraphs
+    months = [p for p in by_id["plan_12m"].paragraphs if p.kind != "basis"]
+    assert len(months) == 12 and by_id["coming_years"].paragraphs
     birth = {"birth_date": "1990-08-15", "birth_time": "12:00:00", "time_accuracy": "unknown", "place_name": "Pune"}
     html = render_html({"name": "Rohan", "part1": part1, "birth": birth, "sections": []}, lang)
     assert i18n.t("currentDasha", lang) not in html and i18n.t("pratyantarList", lang) not in html

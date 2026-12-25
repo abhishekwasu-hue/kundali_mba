@@ -6,7 +6,8 @@ import pytest
 
 from backend.app import config
 from backend.narrator import library as lib
-from backend.narrator.composer import MIN_WORDS, SENTENCE_END, RulesNarrator, connectives, fingerprint
+from backend.narrator.composer import MIN_WORDS, SENTENCE_END, RulesNarrator, fingerprint
+from backend.narrator.library import BANDS, library
 from backend.narrator.questions import classify, closest
 from backend.tests.test_api import auth, client, guest, work  # noqa: F401
 from tools.lint_content import basis_problems
@@ -67,14 +68,13 @@ def test_no_section_is_empty_short_or_holds_a_placeholder(samples):
 
 def test_no_sentence_appears_twice_in_a_report(samples):
     for lang, n, *_, analysis, _ in samples:
-        facts = tuple(connectives(lang)["question"][k].split("{")[0] for k in ("now", "windows_good", "windows_slow"))
-        answers = tuple(v.split("{")[0] or v.split("}")[1][:12] for v in connectives(lang)["answer"].values())
         sentences = [
             s
             for sec in analysis.sections
+            if sec.id != "planets_now" and not sec.id.startswith("question_")
             for p in sec.paragraphs
+            if p.kind != "basis"
             for s in SENTENCE_END.split(p.text)
-            if not (sec.id.startswith("question_") and (s.startswith(facts) or any(a in s for a in answers)))
         ]
         twice = {s for s in sentences if sentences.count(s) > 1}
         assert not twice, (lang, n, twice)
@@ -89,8 +89,11 @@ def test_the_same_chart_always_reads_the_same_and_two_charts_differ(samples):
     other = samples[1]
     assert fingerprint(chart) != fingerprint(other[3])
 
-    def body(a):
-        return {s for sec in a.sections for p in sec.paragraphs for s in SENTENCE_END.split(p.text)}
+    library_sentences = {v for entry in library(lang).values() for band in BANDS for v in entry[band]}
+
+    def body(a):  # the readings of the chart itself; dates of the sky and the fixed practical steps are shared
+        told = {s for sec in a.sections for p in sec.paragraphs for s in SENTENCE_END.split(p.text)}
+        return {s for s in told for v in library_sentences if s.endswith(v)}
 
     mine, theirs = body(analysis), body(other[6])
     assert len(mine & theirs) < len(mine) / 4

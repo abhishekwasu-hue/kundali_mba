@@ -17,19 +17,20 @@ from functools import cache
 from backend import i18n
 from backend.app.part1 import focus_breakdown
 from backend.findings import Report
-from backend.findings.windows import SUBJECT_HOUSES, subject_windows, tone_timeline
+from backend.findings.windows import SUBJECT_HOUSES, sign_changes, subject_windows, tone_timeline
+from backend.narrator import qa
 from backend.narrator import questions as topics_of
 from backend.narrator.composer import SENTENCE_END, connectives, phrases
-from backend.narrator.library import BANDS, library
-from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions
+from backend.narrator.library import BANDS, library, sentence_tags
+from backend.narrator.rules import MAJORITY, TIPS, VAGUE_DIGNITY, dasha_mentions
 from backend.narrator.schema import Person
 from engine.models import Chart, Transits
 from engine.positions import dignity
 from engine.transits import DAYS_AHEAD, DAYS_BACK
 
 CLASSES = tuple(f"A{n}" for n in range(1, 11))
-# the lowest quality score CI accepts (A10); the report narrated today is far below it
-QUALITY_MIN = float(os.environ.get("REPORT_QUALITY_MIN", "75"))
+# the lowest quality score CI accepts (A10)
+QUALITY_MIN = float(os.environ.get("REPORT_QUALITY_MIN", "90"))
 BODY_LIMIT = 5 + 2  # one opening, five body sentences, one practical step
 
 
@@ -147,18 +148,66 @@ def _between(a: tuple[int, int], b: tuple[int, int]) -> list[tuple[int, int]]:
 
 # -- templates as recognisers -----------------------------------------------------------------------------------
 def _template(text: str) -> re.Pattern:
-    parts = re.split(r"\{\w+\}", text)
-    return re.compile(".*?".join(re.escape(p.rstrip(".।") if i == len(parts) - 1 else p)
-                                 for i, p in enumerate(parts)), re.DOTALL)  # fmt: skip
+    """A whole sentence made from a template, its slots as named groups."""
+    parts = re.split(r"\{(\w+)\}", text.rstrip(".।"))
+    out, seen = "", set()
+    for i, part in enumerate(parts):
+        if i % 2 == 0:
+            out += re.escape(part)
+        else:
+            out += ".+?" if part in seen else f"(?P<{part}>.+?)"
+            seen.add(part)
+    return re.compile(out + r"[.।]?", re.DOTALL | re.IGNORECASE)
+
+
+# the blocks of qa_phrases.yaml filed under a question type: their sentences serve that type only
+TYPED = ("verdict", "step")
+UNTYPED = ("time", "reason", "lean", "choose", "open", "fields", "back")
+
+
+def _leaves(node, lang: str, path: tuple = ()):
+    if isinstance(node, dict) and lang in node:
+        yield path, node[lang]
+    elif isinstance(node, dict):
+        for k, v in node.items():
+            yield from _leaves(v, lang, (*path, k))
+    elif isinstance(node, list):
+        for v in node:
+            yield from _leaves(v, lang, path)
 
 
 @cache
-def _recognisers(lang: str) -> dict[str, re.Pattern]:
-    words, told = connectives(lang), phrases()["text"]
-    out = {k: _template(v) for k, v in words["answer"].items()}
-    out |= {k: _template(words["question"][k]) for k in ("intro", "choose", "windows_good", "windows_slow", "now")}
-    out |= {k: _template(told[k][lang]) for k in ("best_periods",)}
-    return out
+def templates(lang: str) -> tuple[tuple[str, str, str, re.Pattern], ...]:
+    """(block, name, tag, pattern) of every answer sentence; the tag is the type it is filed under, or "any"."""
+    out = []
+    for block in (*TYPED, *UNTYPED):
+        for path, text in _leaves(qa.phrases()[block], lang, (block,)):
+            name = path[1] if len(path) > 1 else block
+            if block == "fields" and name != "lead" or path[-1] == "needs":
+                continue
+            tag = name if block in TYPED else "career_direction" if block == "fields" else "any"
+            out += [(block, name, tag, _template(one)) for one in _sentences(text)]
+    return tuple(out)
+
+
+def matched(sentence: str, lang: str) -> list[tuple[str, str, str, re.Match]]:
+    plain = sentence.strip()
+    return [(b, n, t, m) for b, n, t, p in templates(lang) if (m := p.fullmatch(plain))]
+
+
+@cache
+def _matters(lang: str) -> dict[str, str]:
+    return {v[lang].casefold(): k for k, v in qa.phrases()["matter"].items()}
+
+
+def window_statement(sentence: str, lang: str) -> tuple[str, str] | None:
+    """(matter, tone) when the sentence states the dated windows of a matter."""
+    for block, name, _, m in matched(sentence, lang):
+        if block == "time" and name in ("good", "good_again", "care", "care_again"):
+            matter = _matters(lang).get(m["matter"].casefold())
+            if matter:
+                return matter, "prepare" if name.startswith("care") else "support"
+    return None
 
 
 # -- A1 truncated periods ---------------------------------------------------------------------------------------
@@ -208,6 +257,17 @@ def real_boundaries(doc: Doc) -> set[tuple[int, int]]:
 
 
 
+def ingress_months(doc: Doc) -> frozenset:
+    """Months in which Jupiter or Saturn changes sign: a question's window is cut there (QUESTION_MAP 0.2)."""
+    return _ingresses(doc.report.as_of)
+
+
+@cache
+def _ingresses(today: date) -> frozenset:
+    start, end = today.replace(day=1, year=today.year - 6), today.replace(day=1, year=today.year + 7)
+    return frozenset(_ym(d) for planet in ("jupiter", "saturn") for d in sign_changes(planet, start, end))
+
+
 def check_a1(doc: Doc) -> list[Issue]:
     out: list[Issue] = []
     today = doc.report.as_of
@@ -234,13 +294,16 @@ def check_a1(doc: Doc) -> list[Issue]:
     edges, real_months = window_edges(doc), real_boundaries(doc)
     for s, _, p in _paragraphs(doc):
         text = p["text"]
+        windowed = [x for sentence in _sentences(text) if window_statement(sentence, doc.lang)
+                    for x in spans_in(sentence, doc.lang)]  # fmt: skip
+        stated = {x.text for x in windowed}
         for span in spans_in(text, doc.lang):
             # ranges with days are transit stays (checked by date below); the year blocks of "coming years"
             # without a birth time are not astrological periods
             if span.dated or (s["id"] == "coming_years" and doc.chart.time_dependent):
                 continue
             for side, month in (("start", span.start), ("end", span.end)):
-                if month in real_months:
+                if month in real_months or (span.text in stated and month in ingress_months(doc)):
                     continue
                 if month in edges:
                     out.append(Issue("A1", f"text_{side}_is_{edges[month]}", s["id"], _short(f"{span.text} | {text}")))
@@ -276,15 +339,9 @@ def check_a2(doc: Doc) -> list[Issue]:
 
 
 # -- A3 one source of truth for windows -------------------------------------------------------------------------
-AREA_SUBJECT = {
-    "career": "career", "money": "money", "learning": "education", "relationships": "marriage", "family": "home",
-    "health_mind": "health", "personality": "personality",
-}  # fmt: skip
-
-
 def statements(doc: Doc) -> list[tuple[str, str, str, tuple[tuple, ...]]]:
     """(subject, tone, section, ranges) of every dated window statement. Subject "general" is the plan itself."""
-    known, out = _recognisers(doc.lang), []
+    out = []
     tones = {tone: phrases()["tone"][tone][doc.lang] for tone in ("support", "prepare")}
     for s, _, p in _paragraphs(doc):
         for sentence in _sentences(p["text"]):
@@ -302,20 +359,8 @@ def statements(doc: Doc) -> list[tuple[str, str, str, tuple[tuple, ...]]]:
                 # a change inside a month, told with its date, is a second tone of that month and no contradiction
                 subject = "change" if full_dates(sentence, doc.lang) and s["id"] == "plan_12m" else "general"
                 out.append((subject, tone, s["id"], spans))
-                continue
-            if not spans:
-                continue
-            if known["best_periods"].search(sentence):
-                area = (p.get("basis_refs") or ["personality_overall"])[0].rsplit("_", 1)[0]
-                out.append((AREA_SUBJECT.get(area, area), "support", s["id"], spans))
-            elif s["id"].startswith("question_"):
-                tone = "prepare" if known["windows_slow"].search(sentence) else "support"
-                if known["now"].search(sentence):
-                    continue
-                if not (known["windows_good"].search(sentence) or known["windows_slow"].search(sentence)
-                        or any(known[k].search(p["text"]) for k in known if k.endswith("_found"))):  # fmt: skip
-                    continue
-                out.append((s.get("topic") or "timing", tone, s["id"], spans))
+            elif spans and (stated := window_statement(sentence, doc.lang)):
+                out.append((stated[0], stated[1], s["id"], spans))
     return out
 
 
@@ -497,17 +542,37 @@ def reverse_library(lang: str) -> dict[str, str]:
     return {_key(v): key for key, entry in library(lang).items() for band in BANDS for v in entry[band]}
 
 
+@cache
+def _tag_index(lang: str) -> dict[str, list[str]]:
+    tags = sentence_tags()
+    return {_key(v): tags[key][band][i] for key, entry in library(lang).items() for band in BANDS
+            for i, v in enumerate(entry[band])}  # fmt: skip
+
+
+def library_tags(lang: str, key: str) -> list[str]:
+    return _tag_index(lang)[key]
+
+
 _BRACKET = re.compile(r"\s*\(([^()]*(?:\([^()]*\))?[^()]*)\)(?=\s*[.।!?]?$)")
 
 
 def split_sentence(sentence: str, lang: str) -> tuple[str, str, str]:
-    """(connector, body, factor in brackets)."""
+    """(connector, body, factor in brackets). The running period named at the head of a sentence is no part of the
+    body."""
     link = next((x for x in connectives(lang)["links"] if sentence.startswith(x)), "")
     rest = sentence[len(link) :]
+    if found := _lead(lang).match(rest):
+        rest = rest[found.end() :]
     found = _BRACKET.search(rest)
     factor = found[1] if found else ""
     body = rest[: found.start()] + rest[found.end() :] if found else rest
     return link, body, factor
+
+
+@cache
+def _lead(lang: str) -> re.Pattern:
+    before, after = qa.phrases()["dasha_lead"][lang].split("{dasha}")
+    return re.compile(f"{re.escape(before)}[^,]+?{re.escape(after)}")
 
 
 # -- A8 question answers ----------------------------------------------------------------------------------------
@@ -516,18 +581,9 @@ ALLIED = {
     "money": {"money", "trading"}, "trading": {"money", "trading"}, "home": {"home"}, "spiritual": {"spiritual"},
     "timing": set(SUBJECTS),
 }  # fmt: skip
-# A8 type -> the topic that must answer it, and the divisional chart its answer must draw on
-TYPE_TOPIC = {
-    "career": "career", "job_change": "job_change", "business": "business", "money": "money",
-    "marriage": "marriage", "education": "education", "health_habits": "health", "property": "home",
-    "foreign_travel": "travel", "children": "children",
-}  # fmt: skip
-TYPE_VARGA = {"career": "D10", "job_change": "D10", "business": "D10", "marriage": "D9", "property": "D4",
-              "children": "D7", "education": "D24"}  # fmt: skip
-VARGA_WORDS = {
-    "D4": r"D4\b|चतुर्थांश", "D7": r"D7\b|सप्तमांश", "D9": r"D9\b|नवांश|navamsa",
-    "D10": r"D10\b|दशमांश|dasamsa|dashamsha", "D24": r"D24\b|चतुर्विंशांश|सिद्धांश",
-}  # fmt: skip
+# A8 type as asked in the regression set -> the factor set of the question map that must answer it
+ASKED_TYPE = {"career": "career_direction"}
+TYPE_VARGA = {kind: varga for kind, (_, _, varga) in qa.TYPES.items() if varga}
 
 
 def other_subjects(sentence: str, topic: str, lang: str) -> list[str]:
@@ -542,74 +598,96 @@ def question_sections(doc: Doc) -> list[tuple[int, dict]]:
     return [(int(s["id"].split("_")[1]), s) for s in doc.sections if s["id"].startswith("question_")]
 
 
+def _reading(section: dict) -> list[str]:
+    """The sentences of a section, without its basis line."""
+    return [x for p in section["paragraphs"] if p.get("kind") != "basis" for x in _sentences(p["text"])]
+
+
 def check_a8(doc: Doc) -> list[Issue]:
     out, lang = [], doc.lang
-    known, reverse = _recognisers(lang), reverse_library(lang)
-    windows: dict[tuple, str] = {}
+    reverse = reverse_library(lang)
+    windows: dict[tuple, tuple[str, str]] = {}
+    said_same: set[str] = set()
     for number, s in question_sections(doc):
-        sid, topic = s["id"], s.get("topic") or "timing"
+        sid, topic, kind = s["id"], s.get("topic") or "timing", s.get("qtype") or ""
         asked = (doc.asked or {}).get(number, "")
-        paragraphs = [p["text"] for p in s["paragraphs"]]
-        first = paragraphs[0]
-        if known["intro"].search(first) or known["choose"].search(first):
-            out.append(Issue("A8", "no_direct_answer_first", sid, _short(first)))
-        if asked and TYPE_TOPIC[asked] != topic:
-            out.append(Issue("A8", "type_has_no_own_factor_set", sid, f"asked {asked}, answered as {topic}"))
+        want = ASKED_TYPE.get(asked, asked)
+        if want and want != kind:
+            out.append(Issue("A8", "type_has_no_own_factor_set", sid, f"asked {asked}, answered as {kind or topic}"))
+        sentences = _reading(s)
+        unknown = phrases()["text"]["unknown_dates"][lang]
+        sentences = [x for x in sentences if x not in unknown]
+        first = matched(sentences[0], lang) if sentences else []
+        direct = [("verdict", kind)] if kind != "career_direction" else [("fields", "lead")]
+        if not kind:
+            direct = [("open", "open")]
+        if not any((b, n) in direct for b, n, *_ in first):
+            out.append(Issue("A8", "no_direct_answer_first", sid, _short(sentences[0] if sentences else "")))
         ranges, practical, dated = [], False, False
-        for text in paragraphs:
-            dated = dated or bool(_date_pattern(lang).search(text.translate(_ASCII)))
-            if not known["now"].search(text):
-                ranges += [(x.start, x.end) for x in spans_in(text, lang)]
-            for sentence in _sentences(text):
-                _, body, _ = split_sentence(sentence, lang)
-                key = reverse.get(_key(body))
-                # a practical step is one of the topic's own action sentences; it carries no label (A5)
-                practical = practical or key == f"topic_{topic}"
-                if not key or key == f"topic_{topic}":
-                    continue
-                if others := other_subjects(body, topic, lang):
-                    out.append(Issue("A8", "other_subject_sentence", f"{sid}:{topic}",
-                                     _short(f"[{key} -> {','.join(others)}] {sentence}")))  # fmt: skip
-        if not dated:
+        step = "money_trading" if topic == "trading" else kind or topic
+        for sentence in sentences:
+            dated = dated or bool(_date_pattern(lang).search(sentence.translate(_ASCII)))
+            found = matched(sentence, lang)
+            if window_statement(sentence, lang):
+                ranges += [(x.start, x.end) for x in spans_in(sentence, lang)]
+            if any(b == "time" and n == "same" for b, n, *_ in found):
+                said_same.add(sid)
+            practical = practical or any(b == "step" and n == step for b, n, *_ in found)
+            # every sentence of an answer carries the type's tag, or one that serves every type
+            tags = {t for _, _, t, _ in found}
+            if not found:
+                key = reverse.get(_key(split_sentence(sentence, lang)[1]))
+                out.append(Issue("A8", "untagged_sentence", f"{sid}:{kind or topic}", _short(f"[{key}] {sentence}")))
+            elif not tags & {"any", kind, step, topic}:
+                out.append(Issue("A8", "other_subject_sentence", f"{sid}:{kind or topic}",
+                                 _short(f"[{','.join(tags)}] {sentence}")))  # fmt: skip
+        if not dated and not any(n.startswith(("none", "good_shared")) for x in sentences
+                                 for b, n, *_ in matched(x, lang) if b == "time"):  # fmt: skip
             out.append(Issue("A8", "no_timing", sid, f"{asked or topic}: no date in the answer"))
         if not practical:
             out.append(Issue("A8", "no_practical_step", sid, asked or topic))
-        if (varga := TYPE_VARGA.get(asked)) and not re.search(VARGA_WORDS[varga], " ".join(paragraphs), re.I):
-            out.append(Issue("A8", "divisional_chart_not_used", sid, f"{asked}: no {varga}"))
+        if not doc.chart.time_dependent and kind != "career_direction" and (varga := TYPE_VARGA.get(kind)):
+            name = qa.phrases()["varga"][varga][lang]
+            if name.casefold() not in " ".join(p["text"] for p in s["paragraphs"]).casefold():
+                out.append(Issue("A8", "divisional_chart_not_used", sid, f"{kind}: no {varga}"))
         if ranges:
-            found = windows.setdefault(tuple(sorted(ranges)), f"{sid}:{topic}")
-            if found.split(":")[1] != topic:
-                what = f"{sid}:{topic} has the windows of {found}"
+            found_first = windows.setdefault(tuple(sorted(ranges)), (sid, kind or topic))
+            if found_first[1] != (kind or topic) and sid not in said_same:
+                what = f"{sid}:{kind or topic} has the windows of {found_first[0]}:{found_first[1]}, no reason given"
                 out.append(Issue("A8", "same_windows_for_other_topic", sid, what))
     return out
 
 
 # -- A9 section discipline --------------------------------------------------------------------------------------
 SECTION_SUBJECTS = {
-    "career": {"career"}, "money": {"money", "trading"}, "learning": {"education"},
-    "family": {"home", "marriage", "children"}, "health_mind": {"health", "spiritual"},
+    "personality": set(), "career": {"career"}, "money": {"money"}, "learning": {"education"},
+    "family": {"home", "children"}, "partnership": {"marriage"}, "health_mind": {"health", "spiritual"},
 }  # fmt: skip
 
 
 def check_a9(doc: Doc) -> list[Issue]:
-    """Heuristic until library sentences carry topic tags: a library sentence in a section that speaks of another
-    section's subject and of none of its own."""
+    """Every library sentence in a section carries the section's tag or none ("general"); a second, keyword check
+    reads the text itself."""
     out, lang, reverse = [], doc.lang, reverse_library(doc.lang)
     for s, _, p in _paragraphs(doc):
         allowed = SECTION_SUBJECTS.get(s["id"])
-        if not allowed:
+        if allowed is None or p.get("kind") == "basis":
             continue
         for sentence in _sentences(p["text"]):
             _, body, _ = split_sentence(sentence, lang)
             key = reverse.get(_key(body))
-            if not key or key.startswith(("work_", "hours_")):
+            if not key or key.startswith(("work_", "hours_", "exercise_", "meditation_")):
                 continue
-            spoken = [t for t in (*SUBJECTS, "trading", "spiritual") if topics_of.on_subject(body, t, lang)]
-            if spoken and not allowed & set(spoken):
+            own = set(library_tags(lang, _key(body)))
+            if "removed" in own or (own != {"general"} and not own & allowed):
+                out.append(Issue("A9", "off_topic_sentence", s["id"], _short(f"[{key}: {sorted(own)}] {sentence}")))
+                continue
+            spoken = [t for t in SUBJECTS if topics_of.on_subject(body, t, lang)]
+            if spoken and not (allowed | own) & set(spoken):
                 out.append(Issue("A9", "off_topic_sentence", s["id"],
                                  _short(f"[{key} -> {','.join(spoken)}] {sentence}")))  # fmt: skip
     family = next((s for s in doc.sections if s["id"] == "family"), None)
-    if family and not any(x["id"] in ("partnership", "marriage", "relationships") for x in doc.sections):
+    if family and not any(x["id"] == "partnership" for x in doc.sections):
         partner = [p for p in family["paragraphs"] if "relationships_overall" in (p.get("basis_refs") or [])]
         if partner:
             out.append(Issue("A9", "partnership_without_heading", "family", _short(partner[0]["text"])))
@@ -617,14 +695,6 @@ def check_a9(doc: Doc) -> list[Issue]:
 
 
 # -- A10 narrator quality ---------------------------------------------------------------------------------------
-TIPS = {
-    "en": {"sleep": r"\bsleep|\bbedtime", "exercise": r"\bexercise|\bworkout|\bwalk\b|\bstretch",
-           "phone": r"\bphone|\bscreen|\bdigital break|\boffline", "meditation": r"\bmeditat|\bbreathing"},
-    "mr": {"sleep": r"झोप", "exercise": r"व्यायाम|फेरफटका|चालायला", "phone": r"फोन|मोबाइल|मोबाईल|स्क्रीन",
-           "meditation": r"ध्यान(?!ात)|प्राणायाम"},
-    "hi": {"sleep": r"नींद", "exercise": r"व्यायाम|कसरत|सैर|टहल", "phone": r"फ़ोन|फोन|मोबाइल|स्क्रीन",
-           "meditation": r"ध्यान (?:करें|लगाएँ|का अभ्यास)|मिनट ध्यान|प्राणायाम"},
-}  # fmt: skip
 # told as dated lists, not as readings: the sentence limit does not apply to them
 LISTED = ("plan_12m", "coming_years", "planets_now")
 
@@ -637,10 +707,20 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
     tips: Counter = Counter()
     total = linked_bad = long_sections = repeated = brackets = tip_bad = 0
     free = tuple(connectives(lang)["reason"][k] for k in ENGINE_LABELS)
+    label = qa.phrases()["basis"]["label"][lang]
+    timing = [_template(qa.phrases()["basis"][k][lang]) for k in ("dasha", "transit", "provisional", "back")]
     for s in doc.sections:
-        sentences = [x for p in s["paragraphs"] for x in _sentences(p["text"])]
+        sentences = _reading(s)
         total += len(sentences)
         links: Counter = Counter()
+        basis = [p["text"] for p in s["paragraphs"] if p.get("kind") == "basis"]
+        if (s["id"] in SECTION_SUBJECTS or s["id"].startswith("question_")) and len(basis) != 1:
+            out.append(Issue("A10", "basis_line_missing_or_twice", s["id"], f"{len(basis)} basis lines"))
+        if s["id"] != "planets_now":  # that section lists each planet's place, which other sections read
+            for line in basis:
+                for factor in line.removeprefix(f"{label}: ").rstrip(".।").split("; "):
+                    if not any(t.fullmatch(factor) for t in timing):
+                        factors.setdefault(factor, []).append((s["id"], line))
         for sentence in sentences:
             link, body, factor = split_sentence(sentence, lang)
             if link:
@@ -662,10 +742,14 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
                                          _short(f"{tip}: {sentence}")))  # fmt: skip
         dense = sum(links.values()) > len(sentences) / 2
         twice = [x for x, n in links.items() if n > 1]
-        if dense or twice:
+        # the month plan and the planets are dated lists: a connector there is one per entry at most
+        if s["id"] not in LISTED and (dense or twice):
             linked_bad += 1
             out.append(Issue("A10", "connectors", s["id"],
                              f"{sum(links.values())} in {len(sentences)} sentences; repeated: {twice}"))  # fmt: skip
+        elif s["id"] in LISTED and sum(links.values()) > len(sentences) / 2:
+            linked_bad += 1
+            out.append(Issue("A10", "connectors", s["id"], f"{sum(links.values())} in {len(sentences)} sentences"))
         if s["id"] not in LISTED and len(sentences) > BODY_LIMIT:
             long_sections += 1
             out.append(Issue("A10", "section_too_long", s["id"], f"{len(sentences)} sentences (limit {BODY_LIMIT})"))
@@ -676,9 +760,10 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
             out.append(Issue("A10", "factor_used_again", section, _short(f"({factor}) x{len(uses)}: {sentence}")))
     for s, _, p in _paragraphs(doc):
         for sentence in _sentences(p["text"]):
-            if _BRACKET.search(sentence):
+            if p.get("kind") != "basis" and _BRACKET.search(sentence):
                 out.append(Issue("A10", "factor_in_brackets_after_sentence", s["id"], _short(sentence)))
-    off = sum(1 for i in (*check_a8(doc), *check_a9(doc)) if i.code in ("other_subject_sentence", "off_topic_sentence"))
+    off = sum(1 for i in (*check_a8(doc), *check_a9(doc))
+              if i.code in ("other_subject_sentence", "off_topic_sentence", "untagged_sentence"))  # fmt: skip
     n, k = max(total, 1), max(len(doc.sections), 1)
     parts = {
         "repetition": (repeated + tip_bad) / n,

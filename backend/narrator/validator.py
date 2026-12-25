@@ -8,7 +8,8 @@ from pathlib import Path
 
 from backend import i18n
 from backend.findings import Report
-from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions
+from backend.findings.windows import sign_changes
+from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.schema import Analysis, Person, section_ids
 from engine.models import Chart, Transits
 from engine.transits import DAYS_AHEAD, DAYS_BACK
@@ -99,6 +100,9 @@ class Facts:
         dates += [d for s in transits.saturn_periods for d in (s.start, s.end)]
         dates += [d for e in transits.saturn_episodes for s in e.stays for d in (s.start, s.end)]
         dates += [e.date for e in transits.events]
+        # a question's or an area's window is cut where Jupiter or Saturn changes sign, and is dated up to its real end
+        dates += [d for planet in ("jupiter", "saturn")
+                  for d in sign_changes(planet, date(report.as_of.year - 6, 1, 1), date(report.as_of.year + 9, 1, 1))]
         dates += [d for s in transits.stays for d in (s.start, s.end)]
         if report.transit:
             dates += [d for c in report.transit.comparables.values() for w in (c.past, c.ahead) if w
@@ -312,7 +316,7 @@ def _planet_section(section, lang: str, facts: Facts) -> list[str]:
     """Length and coverage of the planets section, and no sign that the planet is not in."""
     problems = []
     groups: dict[str, list[str]] = {}
-    for paragraph in section.paragraphs:
+    for paragraph in (p for p in section.paragraphs if p.kind != "basis"):
         groups.setdefault(paragraph.planet, []).append(paragraph.text)
     for planet, allowed in facts.planet_signs.items():
         texts = groups.get(planet, [])
@@ -337,6 +341,39 @@ def _planet_section(section, lang: str, facts: Facts) -> list[str]:
     unknown = set(groups) - set(facts.planet_signs) - {"key_dates"}
     problems += [f"unknown planet: {p or '(none)'}" for p in sorted(unknown)]
     return problems
+
+
+BODY_SECTIONS = ("personality", "career", "money", "learning", "family", "partnership", "health_mind")
+SECTION_SENTENCES = 7  # one opening, at most five, one step (A10); the basis line is not counted
+_END = re.compile(r"(?<=[.।!?])(?:\s+|$)")
+
+
+def _discipline(analysis: Analysis, lang: str) -> dict[str, list[str]]:
+    """A10, for any narrator: section length, no sentence twice, no bracket, lifestyle tips in health only."""
+    out: dict[str, list[str]] = {}
+    seen: set[str] = set()
+    tips: set[str] = set()
+    for section in analysis.sections:
+        if section.id == "planets_now":
+            continue
+        sentences = [x for p in section.paragraphs if p.kind != "basis" for x in _END.split(p.text.strip()) if x]
+        problems = []
+        if section.id in BODY_SECTIONS and len(sentences) > SECTION_SENTENCES:
+            problems.append(f"section too long: {len(sentences)} sentences (at most {SECTION_SENTENCES})")
+        for sentence in sentences:
+            if section.id in BODY_SECTIONS:
+                if sentence in seen:
+                    problems.append(f"sentence used twice: {sentence[:60]}")
+                seen.add(sentence)
+                if re.search(r"\([^)]*\)[.।]?$", sentence):
+                    problems.append(f"reason in brackets: {sentence[-60:]}")
+            for tip in tips_in(sentence, lang):
+                if section.id != "health_mind" or tip in tips:
+                    problems.append(f"lifestyle tip outside health or twice: {tip}")
+                tips.add(tip)
+        if problems:
+            out[section.id] = problems
+    return out
 
 
 def validate(
@@ -367,6 +404,8 @@ def validate(
         problems += _check_text(section.title if not section.id.startswith("question_") else "", lang, facts)
         if problems:
             out[section.id] = list(dict.fromkeys(problems))
+    for sid, problems in _discipline(analysis, lang).items():
+        out[sid] = list(dict.fromkeys(out.get(sid, []) + problems))
     for issue in _window_conflicts(analysis, lang):
         sid = issue.where if issue.where in present else next(iter(sorted(present)), "")
         out.setdefault(sid, []).append(f"{issue.code}: {issue.text}")
