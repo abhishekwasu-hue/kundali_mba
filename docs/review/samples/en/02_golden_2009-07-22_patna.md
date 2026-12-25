@@ -6,7 +6,7 @@ Fictional birth (golden): 2009-07-22, 06:25, latitude 25.5941, longitude 85.1376
 
 Golden48, your nature carries good confidence and the courage to take the first step. Your own judgement is a reliable guide, so take the lead in matters that shape your life. Added to this, listening to the end of a sentence makes your clever reply far more useful. While your Mercury Mahadasha runs, writing, selling or presenting will improve across these years if you rehearse regularly.
 
-Telling others what you are thinking prevents your reserve from seeming indifference. Favourable periods for taking a personal initiative: June 2029 - June 2030.
+Telling others what you are thinking prevents your reserve from seeming indifference. The chart favours taking a personal initiative in these periods: June 2029 - June 2030.
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of self; Mercury: house of self
 
 Taking responsibility at work can bring you recognition and growth. Your work can yield excellent gains and widen your circle of supporters. What is more, your effort and your good fortune can work together, opening doors to positions of trust. Lead a project that serves others, since responsibility tends to bring out your finest abilities.
 
-You advance well when each practical step is checked against your longer sense of purpose. Favourable periods for career direction: June 2030 - May 2032.
+You advance well when each practical step is checked against your longer sense of purpose. The chart favours career direction in these periods: June 2030 - May 2032.
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -56,7 +56,7 @@ Based on: Saturn: house of wealth; house of home and comfort: Sarvashtakavarga s
 
 Clear agreements and patience make partnership more rewarding. While your Mercury Antardasha runs, follow up messages you have sent, since persistence matters in the coming while. Added to this, partnerships across cultures or backgrounds can broaden your world richly. Trust in partnership grows through small reliable actions more than grand declarations.
 
-Patient love from you makes others feel secure and treasured. Favourable periods for marriage and partnership: June 2029 - May 2032.
+Patient love from you makes others feel secure and treasured. The chart favours marriage and partnership in these periods: June 2029 - May 2032.
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -76,7 +76,7 @@ Based on: lord of the house of self in the house of self, as seen earlier; lord 
 
 A steady routine suits you well. Your house of self has good Ashtakavarga points, so this area is well supported. In the birth chart Moon is under strain, so prepare more and do not rush.
 
-Favourable periods for starting a new healthy habit: June 2029 - June 2030.
+The chart favours starting a new healthy habit in these periods: June 2029 - June 2030.
 
 Choose one small habit this week, and see a doctor for any symptom.
 
@@ -86,7 +86,7 @@ Based on: house of self: Ashtakavarga points; position of Moon; timing from Merc
 
 Your chart supports buying or building a home. In the D4 chart Venus keeps a good place, so the support can last. Venus, lord of the house of home and comfort, is strong, which gives your efforts a firm base. The planet that runs your house of gains, Mars, is capable, so you can take the lead here.
 
-Favourable periods for home and property: June 2030 - May 2032. Periods that ask for patience with home and property: January 2027 - June 2029, running now.
+The chart favours home and property in these periods: June 2030 - May 2032. Be patient with home and property in these periods: January 2027 - June 2029, running now.
 
 Set a budget and have a lawyer check the papers before you commit.
 
@@ -94,9 +94,9 @@ Based on: D4 chart: Venus; Venus, lord of the house of home and comfort; positio
 
 ## Your question: Will I travel abroad?
 
-Travel abroad is possible, provided you take care of this: extra preparation and patience. Saturn and Jupiter are linked, so the matters of their houses help each other. Rahu sits in your house of partnership, which turns your energy that way. In the birth chart Jupiter is under strain, so prepare more and do not rush.
+Travel abroad is possible, provided you take care of this: papers, skills and enough funds. Saturn and Jupiter are linked, so the matters of their houses help each other. Rahu sits in your house of partnership, which turns your energy that way. In the birth chart Jupiter is under strain, so prepare more and do not rush.
 
-Favourable periods for travel abroad: June 2029 - June 2030. The same periods appear because the same planets speak for both matters.
+The chart favours travel abroad in these periods: June 2029 - June 2030. These are also the periods given above for starting a new healthy habit, because the same dashas and transits apply to both.
 
 Check your passport, eligibility and budget now.
 

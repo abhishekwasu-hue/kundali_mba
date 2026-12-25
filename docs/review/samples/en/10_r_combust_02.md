@@ -6,7 +6,7 @@ Fictional birth (combust): 1986-07-16, 18:23, latitude 9.1505, longitude 72.5402
 
 Test277, your nature carries good confidence and the courage to take the first step. Practising your message aloud helps you speak for yourself when hesitation appears. What is more, time alone now and then shows you what you prefer. You can protect and encourage people who are unsure by going first yourself.
 
-You can ease repeated loops by writing down your decision and the reason for it. Favourable periods for taking a personal initiative: July 2027 - July 2028.
+You can ease repeated loops by writing down your decision and the reason for it. The chart favours taking a personal initiative in these periods: July 2027 - July 2028.
 
 This week, pick one of your strengths and use it every day.
 
@@ -66,7 +66,7 @@ Based on: house of partnership: Sarvashtakavarga strength; Mercury: unfriendly s
 
 A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. Ask a neighbour or colleague to walk with you and keep each other going. Likewise, writing down your thoughts for a few minutes is a friendly doorway to meditation.
 
-Your personal energy is well supported, so take the lead on matters that concern your life. Favourable periods for starting a new healthy habit: July 2027 - February 2028; February 2028 - July 2028.
+Your personal energy is well supported, so take the lead on matters that concern your life. The chart favours starting a new healthy habit in these periods: July 2027 - February 2028; February 2028 - July 2028.
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
@@ -74,9 +74,9 @@ Based on: lord of the house of self in the house of courage, as seen earlier; yo
 
 ## Your question: When is a good time for marriage?
 
-You can move ahead on marriage, while taking care of this: a careful check before deciding, extra preparation and patience. The navamsa chart shows Mercury in good shape, which is a helpful sign. A benefic influences your house of partnership, which keeps the ground favourable. Mercury, lord of the house of partnership, stands in a demanding house, so ask someone experienced before deciding.
+You can move ahead on marriage, while taking care of this: extra preparation and patience. The navamsa chart shows Mercury in good shape, which is a helpful sign. A benefic influences your house of partnership, which keeps the ground favourable. Mercury, lord of the house of partnership, stands in a demanding house, so ask someone experienced before deciding.
 
-Favourable periods for marriage and partnership: July 2027 - July 2028.
+The chart favours marriage and partnership in these periods: July 2027 - July 2028.
 
 Write down your three main expectations and talk about them openly.
 
@@ -86,7 +86,7 @@ Based on: navamsa chart: Mercury; influences on the house of partnership; Mercur
 
 Your chart supports further study. In the D24 chart Mars keeps a good place, so the support can last. In the birth chart Mercury is under strain, so prepare more and do not rush.
 
-Favourable periods for study: July 2027 - July 2028. A favourable stretch does fall within the time you asked about. The same periods appear because the same planets speak for both matters.
+The chart favours study in these periods: July 2027 - July 2028. A favourable stretch does fall within the time you asked about. These are also the periods given above for marriage and partnership, because the same dashas and transits apply to both.
 
 Pick one subject and keep three fixed study slots a week.
 
@@ -96,7 +96,7 @@ Based on: D24 chart: Mars; position of Mercury; timing from Mercury Mahadasha â€
 
 You do best with a fixed routine; keep this in place: rest at the right time and consistency. By its points your house of self is solid, so effort spent there is not wasted.
 
-As noted above, the favourable periods for starting a new healthy habit are July 2027 - February 2028; February 2028 - July 2028.
+As noted above, the chart favours starting a new healthy habit in these periods: July 2027 - February 2028; February 2028 - July 2028.
 
 Choose one small habit this week, and see a doctor for any symptom.
 

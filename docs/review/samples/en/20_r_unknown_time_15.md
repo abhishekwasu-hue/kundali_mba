@@ -26,7 +26,7 @@ Based on: lord of the house of work in the house of service and routine; Viparee
 
 With discipline, your savings and financial steadiness can grow. Note every small expense tied to outings and errands, then trim the least useful one. Added to this, you can profit from research, renewal or wise handling of shared funds. Write down regular expenses first, and you will see where a sensible change is possible.
 
-Adjusting your method early saves effort here, so treat feedback as useful information. Favourable periods for money and savings: February 2027 - April 2027.
+Adjusting your method early saves effort here, so treat feedback as useful information. The chart favours money and savings in these periods: February 2027 - April 2027.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -74,9 +74,9 @@ Based on: Saturn transit; lord of the house of self in the house of courage, as 
 
 ## Your question: How can I increase my savings?
 
-Dasha needs the birth time, which is not known, so no dasha is given and the months and years come only from transits over the Moon sign. Savings can grow, provided you take care of this: a careful check before deciding, extra preparation and patience. Your house of gains has good Ashtakavarga points, so this area is well supported. A benefic influences your house of wealth, which keeps the ground favourable. Jupiter, lord of the house of gains, stands in a demanding house, so ask someone experienced before deciding.
+Dasha needs the birth time, which is not known, so no dasha is given and the months and years come only from transits over the Moon sign. Savings can grow, provided you take care of this: extra preparation and patience. Your house of gains has good Ashtakavarga points, so this area is well supported. A benefic influences your house of wealth, which keeps the ground favourable. Jupiter, lord of the house of gains, stands in a demanding house, so ask someone experienced before deciding.
 
-As noted above, the favourable periods for money and savings are February 2027 - April 2027.
+As noted above, the chart favours money and savings in these periods: February 2027 - April 2027.
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -84,9 +84,9 @@ Based on: house of gains: Ashtakavarga points; influences on the house of wealth
 
 ## Your question: When is a good time for marriage?
 
-You can move ahead on marriage, while taking care of this: extra preparation and patience. A benefic influences your house of partnership, which keeps the ground favourable. In the birth chart Venus is under strain, so prepare more and do not rush.
+You can move ahead on marriage, while taking care of this: open talk and a check of expectations. A benefic influences your house of partnership, which keeps the ground favourable. In the birth chart Venus is under strain, so prepare more and do not rush.
 
-Favourable periods for marriage and partnership: February 2027 - April 2027. The same periods appear because the same planets speak for both matters.
+The chart favours marriage and partnership in these periods: February 2027 - April 2027. These are also the periods given above for money and savings, because the same dashas and transits apply to both.
 
 Write down your three main expectations and talk about them openly.
 
@@ -96,7 +96,7 @@ Based on: influences on the house of partnership; position of Venus; birth time 
 
 Build the study habit and the basics first. In the birth chart Mercury has thin support, so move one checked step at a time.
 
-Favourable periods for study: February 2027 - April 2027. A favourable stretch does fall within the time you asked about.
+The chart favours study in these periods: February 2027 - April 2027. A favourable stretch does fall within the time you asked about.
 
 Pick one subject and keep three fixed study slots a week.
 

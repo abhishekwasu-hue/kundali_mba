@@ -6,7 +6,7 @@ Fictional birth (golden): 1965-12-05, 01:20, latitude 8.0883, longitude 77.5385.
 
 Golden33, your nature carries good confidence and the courage to take the first step. Staying in touch with siblings or cousins gives your initiative friendly support. What is more, art, music and devotion can flow through you with natural beauty. Questions feel like interest, not interrogation, when your tone is soft.
 
-Willpower revives through a modest discipline kept privately for a few weeks. Favourable periods for taking a personal initiative: June 2031 - December 2032 [continues].
+Willpower revives through a modest discipline kept privately for a few weeks. The chart favours taking a personal initiative in these periods: June 2031 - December 2032 [continues].
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of courage; Moon: Pisces sign; 
 
 Taking responsibility at work can bring you recognition and growth. Seeking sound advice early helps you turn a tangle into a manageable piece of work. Likewise, competitive fields or service roles may reward you consistently. Large responsibilities stay manageable when you delegate with clear trust.
 
-A monthly review can show which parts of your occupation deserve more time. Favourable periods for career direction: August 2029 - October 2029; April 2030 - March 2032 [continues].
+A monthly review can show which parts of your occupation deserve more time. The chart favours career direction in these periods: August 2029 - October 2029; April 2030 - March 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -36,7 +36,7 @@ Based on: lord of the house of wealth in the house of intellect; lord of the hou
 
 You understand and pick up new things well. Taking up one postponed repair at a time can turn frustration into satisfaction. Alongside this, regular study hours help your bright ideas mature into work you can show. Friction in this area can sharpen your skill, provided you study it instead of resisting it.
 
-Choosing fewer courses lets you finish each with distinction. Favourable periods for study: August 2029 - October 2029; April 2030 - July 2030.
+Choosing fewer courses lets you finish each with distinction. The chart favours study in these periods: August 2029 - October 2029; April 2030 - July 2030.
 
 Choose one subject and study it for 30 minutes, three times a week.
 
@@ -54,7 +54,7 @@ Based on: house of home and comfort: Sarvashtakavarga strength; Jupiter retrogra
 
 Clear agreements and patience make partnership more rewarding. Listening fully before you respond helps you keep both business and personal ties healthy. What is more, warmth must be expressed deliberately while both carry heavy loads.
 
-Favourable periods for marriage and partnership: August 2029 - October 2029; April 2030 - July 2030; June 2031 - March 2032 [continues].
+The chart favours marriage and partnership in these periods: August 2029 - October 2029; April 2030 - July 2030; June 2031 - March 2032 [continues].
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -64,7 +64,7 @@ Based on: house of partnership: Sarvashtakavarga strength; Saturn passing throug
 
 A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. Ask a neighbour or colleague to walk with you and keep each other going. Likewise, sit comfortably and count a few slow breaths before beginning your first task.
 
-Sade Sati: April 2022 - April 2030, with a break in August 2029 - October 2029; this is a time for patience, responsibility and building firm foundations. Favourable periods for starting a new healthy habit: July 2030 - March 2032 [continues].
+Sade Sati: April 2022 - April 2030, with a break in August 2029 - October 2029; this is a time for patience, responsibility and building firm foundations. The chart favours starting a new healthy habit in these periods: July 2030 - March 2032 [continues].
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
@@ -74,7 +74,7 @@ Based on: Saturn transit; lord of the house of self in the house of courage, as 
 
 Your chart supports a change of job or a step up. The D10 chart keeps Mercury at a middle level, so good preparation decides how far this goes. A benefic influences your house of work, which keeps the ground favourable. In the birth chart Mercury has thin support, so move one checked step at a time.
 
-Favourable periods for a job change or promotion: August 2029 - October 2029; April 2030 - March 2032 [continues]. Periods that ask for patience with a job change or promotion: October 2026 - January 2027, running now; June 2027 - November 2027.
+The chart favours a job change or promotion in these periods: August 2029 - October 2029; April 2030 - March 2032 [continues]. Be patient with a job change or promotion in these periods: October 2026 - January 2027, running now; June 2027 - November 2027.
 
 Update your record of results this month and look into two suitable openings.
 
@@ -84,7 +84,7 @@ Based on: D10 chart: Mercury; influences on the house of work; Mercury, lord of 
 
 A business is possible, but start small and secure this: extra preparation and patience. The chart leans towards employment for now, so build the business gradually. In the D10 chart Jupiter keeps a good place, so the support can last.
 
-Favourable periods for business: August 2029 - October 2029; April 2030 - March 2032 [continues]. Periods that ask for patience with business: October 2026 - January 2027, running now; June 2027 - November 2027. The same periods appear because the same planets speak for both matters.
+The chart favours business in these periods: August 2029 - October 2029; April 2030 - March 2032 [continues]. Be patient with business in these periods: October 2026 - January 2027, running now; June 2027 - November 2027. These are also the periods given above for a job change or promotion, because the same dashas and transits apply to both.
 
 Write the plan, test it on a few paying customers and take professional advice.
 
@@ -94,7 +94,7 @@ Based on: D10 chart: Jupiter; timing from Rahu Mahadasha – Venus Antardasha, R
 
 With a plan, your income and savings can grow. Venus is well placed in the navamsa chart, which gives this matter a firm support. By its points your house of gains is solid, so effort spent there is not wasted.
 
-Favourable periods for money and savings: August 2029 - October 2029; April 2030 - March 2032 [continues]. Periods that ask for patience with money and savings: October 2026 - January 2027, running now; June 2027 - November 2027.
+The chart favours money and savings in these periods: August 2029 - October 2029; April 2030 - March 2032 [continues]. Be patient with money and savings in these periods: October 2026 - January 2027, running now; June 2027 - November 2027.
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 

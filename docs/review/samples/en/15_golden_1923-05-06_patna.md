@@ -6,7 +6,7 @@ Fictional birth (golden): 1923-05-06, 09:05, latitude 25.5941, longitude 85.1376
 
 Golden09, your nature carries good confidence and the courage to take the first step. Giving your time to a worthy cause can express your character beautifully. Alongside this, coordinating your calendar carefully lets these linked interests help rather than compete. Warmth reaches others better when you put it into words as well as actions.
 
-Setting a date to decide keeps careful thought from becoming delay. Favourable periods for taking a personal initiative: November 2030 - August 2036 [continues].
+Setting a date to decide keeps careful thought from becoming delay. The chart favours taking a personal initiative in these periods: November 2030 - August 2036 [continues].
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of spending and rest; Parivarta
 
 Taking responsibility at work can bring you recognition and growth. Seek assignments that let you design rather than only repeat. Added to this, you advance well when each practical step is checked against your longer sense of purpose. Your pleasing manner with the public strengthens every professional position you hold.
 
-While your Venus Mahadasha runs, your judgement can ripen well now, supporting roles that call for original thought. Favourable periods for career direction: November 2030 - March 2032 [continues].
+While your Venus Mahadasha runs, your judgement can ripen well now, supporting roles that call for original thought. The chart favours career direction in these periods: November 2030 - March 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -26,7 +26,7 @@ Based on: lord of the house of work in the house of intellect; Raja yoga: Jupite
 
 A clear spending plan will make your financial base strong. You can manage shared or inherited resources wisely by combining research with patience. What is more, review your outflows weekly and keep one that matters while trimming another. While your Mars Antardasha runs, follow up promised payments or rewards while circumstances favour completion.
 
-Gains may follow naturally from leadership within a group, association or professional circle. Favourable periods for money and savings: November 2027 - March 2032 [continues].
+Gains may follow naturally from leadership within a group, association or professional circle. The chart favours money and savings in these periods: November 2027 - March 2032 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -74,7 +74,7 @@ Based on: lord of the house of self in the house of spending and rest, as seen e
 
 Your chart is supportive for matters of children. Venus is well placed in the D7 chart, which gives this matter a firm support. A benefic influences your house of intellect, which keeps the ground favourable. Your house of intellect has good Ashtakavarga points, so this area is well supported.
 
-Favourable periods for matters of children: November 2027 - March 2032 [continues]. Periods that ask for patience with matters of children: October 2026 - November 2027, running now.
+The chart favours matters of children in these periods: November 2027 - March 2032 [continues]. Be patient with matters of children in these periods: October 2026 - November 2027, running now.
 
 Keep a little time each day for children and listen to them calmly.
 
@@ -84,7 +84,7 @@ Based on: D7 chart: Venus; influences on the house of intellect; house of intell
 
 The fields of work that fit your chart best are water-linked trade, farming and dairy, hospitality and travel service, clothing; arts, music and dance, fashion, fragrance and ornaments, work beside decision makers. Jupiter, lord of the house of work, stands in a helpful house and gets room to work. The D10 chart gives Jupiter less support, so gather experience as you go.
 
-As noted above, the favourable periods for career direction are November 2030 - March 2032 [continues].
+As noted above, the chart favours career direction in these periods: November 2030 - March 2032 [continues].
 
 Shortlist two of these fields, test one with a small project and review it in three months.
 
@@ -92,9 +92,9 @@ Based on: position of Moon; position of Venus; Jupiter, lord of the house of wor
 
 ## Your question: Should I change my job, and when will I get a promotion?
 
-A change is possible, provided you secure this first: steady practice of the skill. Jupiter is weaker in the D10 chart, so keep building the skill. A benefic influences your house of work, which keeps the ground favourable.
+A change is possible, provided you secure this first: keeping your present role until the next one is in hand. Jupiter is weaker in the D10 chart, so keep building the skill. A benefic influences your house of work, which keeps the ground favourable.
 
-Favourable periods for a job change or promotion: November 2030 - March 2032 [continues]. The same periods appear because the same planets speak for both matters.
+The chart favours a job change or promotion in these periods: November 2030 - March 2032 [continues]. These are also the periods given above for career direction, because the same dashas and transits apply to both.
 
 Update your record of results this month and look into two suitable openings.
 

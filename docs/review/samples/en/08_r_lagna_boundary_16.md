@@ -6,7 +6,7 @@ Fictional birth (lagna_boundary): 1907-03-02, 02:46, latitude 33.8502, longitude
 
 Test186, your nature carries good confidence and the courage to take the first step. Your own judgement is a reliable guide, so take the lead in matters that shape your life. Alongside this, check agreements and schedules twice, which helps both linked concerns run smoothly. Imperfect help is still welcome, so offer it without waiting.
 
-Your lagna is close to a sign border, where a small difference in birth time changes it, so please check the time once. Favourable periods for taking a personal initiative: August 2029 - October 2029.
+Your lagna is close to a sign border, where a small difference in birth time changes it, so please check the time once. The chart favours taking a personal initiative in these periods: August 2029 - October 2029.
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of self; Parivartana yoga: Jupi
 
 Taking responsibility at work can bring you recognition and growth. Set one career step that can be taken from where you are now. Added to this, your effort and your good fortune can work together, opening doors to positions of trust. Long projects favour your temperament, so plan in seasons and keep a steady pace.
 
-Review how you handled an earlier obstacle, because that method may serve you again. Favourable periods for career direction: April 2031 - August 2032 [continues].
+Review how you handled an earlier obstacle, because that method may serve you again. The chart favours career direction in these periods: April 2031 - August 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -26,7 +26,7 @@ Based on: lord of the house of work in the house of home and comfort; Raja yoga:
 
 With discipline, your savings and financial steadiness can grow. You can manage shared or inherited resources wisely by combining research with patience. What is more, earning potential responds well when you track money weekly and adjust without delay. Improving one marketable skill is a sensible way to strengthen your financial footing.
 
-Invest earnings in training that sharpens your creative edge. Favourable periods for money and savings: October 2027 - February 2028; April 2031 - August 2032 [continues].
+Invest earnings in training that sharpens your creative edge. The chart favours money and savings in these periods: October 2027 - February 2028; April 2031 - August 2032 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -36,7 +36,7 @@ Based on: lord of the house of wealth in the house of transformation; Dhana yoga
 
 Short, regular study sessions can take you a long way. A sound education and caring roots give you lasting inner steadiness. While your Sun Mahadasha runs, build your professional base patiently now, starting with skills that will stay useful. Review lessons soon after learning them, and your memory will serve you better.
 
-Friction in this area can sharpen your skill, provided you study it instead of resisting it. Favourable periods for study: August 2029 - October 2029; April 2031 - August 2032 [continues].
+Friction in this area can sharpen your skill, provided you study it instead of resisting it. The chart favours study in these periods: August 2029 - October 2029; April 2031 - August 2032 [continues].
 
 Choose one subject and study it for 30 minutes, three times a week.
 
@@ -46,7 +46,7 @@ Based on: lord of the house of home and comfort in the house of home and comfort
 
 Warmth at home and close relationships give you support. What the part "Learning and education" said about the lord of the house of home and comfort in the house of home and comfort applies here too. Check documents and upkeep regularly to keep your living arrangements running smoothly. Likewise, you feel at home with the matters of this area and can manage them in your own way.
 
-Words come usefully to you, so use them to encourage family and settle practical matters. Favourable periods for home and family: August 2029 - October 2029; April 2031 - March 2034 [continues].
+Words come usefully to you, so use them to encourage family and settle practical matters. The chart favours home and family in these periods: August 2029 - October 2029; April 2031 - March 2034 [continues].
 
 Keep one evening a week fully for your family.
 
@@ -56,7 +56,7 @@ Based on: lord of the house of home and comfort in the house of home and comfort
 
 You have a good ability to build trust with a partner. A companion who shares adventures keeps your bond fresh and supportive. While your Venus Antardasha runs, plan quality time with your partner while goodwill comes readily. Set aside regular time with your partner that is free from work talk.
 
-Cooperation works especially well for you here, so invite partners into your plans. Favourable periods for marriage and partnership: October 2027 - February 2028; August 2029 - October 2029; April 2031 - August 2032 [continues].
+Cooperation works especially well for you here, so invite partners into your plans. The chart favours marriage and partnership in these periods: October 2027 - February 2028; August 2029 - October 2029; April 2031 - August 2032 [continues].
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -76,7 +76,7 @@ Based on: Saturn transit; lord of the house of self in the house of self, as see
 
 Your chart supports a change of job or a step up. The D10 chart shows Sun in good shape, which is a helpful sign. Your house of gains has good Ashtakavarga points, so this area is well supported. In the birth chart Sun has thin support, so move one checked step at a time.
 
-Favourable periods for a job change or promotion: August 2029 - October 2029. Periods that ask for patience with a job change or promotion: June 2027 - October 2027; February 2028 - May 2028.
+The chart favours a job change or promotion in these periods: August 2029 - October 2029. Be patient with a job change or promotion in these periods: June 2027 - October 2027; February 2028 - May 2028.
 
 Update your record of results this month and look into two suitable openings.
 
@@ -86,7 +86,7 @@ Based on: D10 chart: Sun; house of gains: Ashtakavarga points; Sun, lord of the 
 
 Yes, your chart supports a business of your own, provided you keep this in place: a written plan and six months of expenses in reserve. The chart leans towards employment for now, so build the business gradually. In the D10 chart Sun keeps a good place, so the support can last. Your house of courage has good Ashtakavarga points, so this area is well supported.
 
-Favourable periods for business: October 2027 - February 2028; August 2029 - October 2029; April 2031 - August 2032 [continues]. Periods that ask for patience with business: June 2027 - October 2027; February 2028 - July 2028.
+The chart favours business in these periods: October 2027 - February 2028; August 2029 - October 2029; April 2031 - August 2032 [continues]. Be patient with business in these periods: June 2027 - October 2027; February 2028 - July 2028.
 
 Write the plan, test it on a few paying customers and take professional advice.
 
@@ -96,7 +96,7 @@ Based on: D10 chart: Sun, as seen earlier; house of courage: Ashtakavarga points
 
 With a plan, your income and savings can grow. In the navamsa chart Jupiter keeps a good place, so the support can last. Jupiter and Mercury are linked, so the matters of their houses help each other. Jupiter, lord of the house of wealth, stands in a demanding house, so ask someone experienced before deciding.
 
-As noted above, the favourable periods for money and savings are October 2027 - February 2028; April 2031 - August 2032 [continues]. Periods that ask for patience with money and savings: July 2028 - December 2028; March 2029 - August 2029.
+As noted above, the chart favours money and savings in these periods: October 2027 - February 2028; April 2031 - August 2032 [continues]. Be patient with money and savings in these periods: July 2028 - December 2028; March 2029 - August 2029.
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 

@@ -6,7 +6,7 @@ Fictional birth (uniform): 1993-04-28, 23:00, latitude 20.9969, longitude 72.825
 
 Test017, your nature carries good confidence and the courage to take the first step. Your personal drive can build a respected name in your chosen field. Added to this, rich empathy lets you sense what people need and offer it gracefully. You make better headway in this area after agreeing on clear expectations with those involved.
 
-Your independent approach can open a fresh route when conventional methods stall. Favourable periods for taking a personal initiative: September 2031 - May 2032.
+Your independent approach can open a fresh route when conventional methods stall. The chart favours taking a personal initiative in these periods: September 2031 - May 2032.
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of work; Moon: Cancer sign; Jup
 
 Taking responsibility at work can bring you recognition and growth. Set one career step that can be taken from where you are now. What is more, seeking sound advice early helps you turn a tangle into a manageable piece of work. Help someone facing what you once faced, and your own progress will feel complete.
 
-While your Mercury Mahadasha runs, steady service in a modest role can prepare you for firmer standing later. Favourable periods for career direction: January 2027 - October 2027, running now; March 2029 - September 2029; April 2030 - September 2030.
+While your Mercury Mahadasha runs, steady service in a modest role can prepare you for firmer standing later. The chart favours career direction in these periods: January 2027 - October 2027, running now; March 2029 - September 2029; April 2030 - September 2030.
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -26,7 +26,7 @@ Based on: lord of the house of work in the house of home and comfort; Vipareeta 
 
 With discipline, your savings and financial steadiness can grow. Siblings or close companions may support money plans that are discussed openly. Likewise, resources can build steadily when you save a fixed share before spending the rest. You act on opportunities with energy and can turn an idea into income quickly.
 
-While your Saturn Antardasha runs, a helpful window opens for improving income or putting a firmer savings plan in place. Favourable periods for money and savings: January 2027 - October 2027, running now; February 2028 - September 2029; April 2030 - September 2030.
+While your Saturn Antardasha runs, a helpful window opens for improving income or putting a firmer savings plan in place. The chart favours money and savings in these periods: January 2027 - October 2027, running now; February 2028 - September 2029; April 2030 - September 2030.
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -46,7 +46,7 @@ Based on: lord of the house of intellect in the house of transformation; Sun: ho
 
 Warmth at home and close relationships give you support. A happy inner nature lets you soothe family members when the day has been long. Alongside this, create calm in one small space first, and let that order spread through the home. Tenderness toward your mother or elders eases a heavy atmosphere.
 
-Words come usefully to you, so use them to encourage family and settle practical matters. Favourable periods for home and family: February 2028 - April 2029; September 2031 - May 2032.
+Words come usefully to you, so use them to encourage family and settle practical matters. The chart favours home and family in these periods: February 2028 - April 2029; September 2031 - May 2032.
 
 Keep one evening a week fully for your family.
 
@@ -56,7 +56,7 @@ Based on: Venus: house of home and comfort; house of home and comfort: Sarvashta
 
 Clear agreements and patience make partnership more rewarding. Warm courtesy in everyday dealings can strengthen the relationships that matter to you. Added to this, trust in partnership grows through small reliable actions more than grand declarations. A turnaround is possible for you here, and it begins with showing up regularly.
 
-Loving wisely means seeing people as they are and caring still. Favourable periods for marriage and partnership: January 2027 - October 2027, running now; February 2028 - April 2029; September 2031 - May 2032.
+Loving wisely means seeing people as they are and caring still. The chart favours marriage and partnership in these periods: January 2027 - October 2027, running now; February 2028 - April 2029; September 2031 - May 2032.
 
 Once a week, listen to your partner fully without interrupting.
 
@@ -66,7 +66,7 @@ Based on: Malavya yoga: Venus; house of partnership: Sarvashtakavarga strength; 
 
 A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of work applies here too. A few minutes of walking after a meal is an easy way to begin moving. What is more, writing down your thoughts for a few minutes is a friendly doorway to meditation.
 
-Neglected routines return when you attach them to something you do every morning. Favourable periods for starting a new healthy habit: February 2028 - September 2029; September 2031 - May 2032.
+Neglected routines return when you attach them to something you do every morning. The chart favours starting a new healthy habit in these periods: February 2028 - September 2029; September 2031 - May 2032.
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
@@ -76,7 +76,7 @@ Based on: lord of the house of self in the house of work, as seen earlier; your 
 
 Your chart gives good support to marriage and partnership. The navamsa chart shows Venus in good shape, which is a helpful sign. Venus, lord of the house of home and comfort, is strong, which gives your efforts a firm base. Mercury is vargottama, in the same sign in the birth and navamsa charts, so what it gives stays steady.
 
-In the birth chart Mercury is under strain, so prepare more and do not rush. As noted above, the favourable periods for marriage and partnership are January 2027 - October 2027, running now; February 2028 - April 2029; September 2031 - May 2032.
+In the birth chart Mercury is under strain, so prepare more and do not rush. As noted above, the chart favours marriage and partnership in these periods: January 2027 - October 2027, running now; February 2028 - April 2029; September 2031 - May 2032.
 
 Write down your three main expectations and talk about them openly.
 
@@ -86,7 +86,7 @@ Based on: navamsa chart: Venus; position of Venus; position of Mercury; Mercury,
 
 Your chart supports further study. In the D24 chart Mars keeps a good place, so the support can last. The planet that runs your house of work, Jupiter, is capable, so you can take the lead here. Mars, lord of the house of intellect, stands in a demanding house, so ask someone experienced before deciding.
 
-Favourable periods for study: January 2027 - October 2027, running now; February 2028 - September 2029; April 2030 - September 2030. A favourable stretch does fall within the time you asked about.
+The chart favours study in these periods: January 2027 - October 2027, running now; February 2028 - September 2029; April 2030 - September 2030. A favourable stretch does fall within the time you asked about.
 
 Pick one subject and keep three fixed study slots a week.
 
@@ -96,7 +96,7 @@ Based on: D24 chart: Mars; position of Jupiter; Mars, lord of the house of intel
 
 A steady routine suits you well. Your house of self has good Ashtakavarga points, so this area is well supported. The planet that runs your house of self, Jupiter, is capable, so you can take the lead here.
 
-As noted above, the favourable periods for starting a new healthy habit are February 2028 - September 2029; September 2031 - May 2032.
+As noted above, the chart favours starting a new healthy habit in these periods: February 2028 - September 2029; September 2031 - May 2032.
 
 Choose one small habit this week, and see a doctor for any symptom.
 

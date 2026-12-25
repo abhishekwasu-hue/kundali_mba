@@ -6,7 +6,7 @@ Fictional birth (moon_sign_boundary): 2007-09-11, 22:40, latitude -15.8651, long
 
 Test216, your nature carries good confidence and the courage to take the first step. Writing, selling or presenting your thoughts suits your character and can carry your name further. Also, imperfect help is still welcome, so offer it without waiting. Care is welcomed most when it leaves the other person some space.
 
-While your Venus Antardasha runs, for a while your confidence is well placed, so use it to make a personal move. Favourable periods for taking a personal initiative: February 2027 - June 2027, running now; October 2027 - February 2028; November 2031 - August 2036 [continues].
+While your Venus Antardasha runs, for a while your confidence is well placed, so use it to make a personal move. The chart favours taking a personal initiative in these periods: February 2027 - June 2027, running now; October 2027 - February 2028; November 2031 - August 2036 [continues].
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of courage; Moon: Virgo sign; V
 
 Taking responsibility at work can bring you recognition and growth. Mark clear hours for work and for family, especially if both share a roof. Alongside this, your effort and your good fortune can work together, opening doors to positions of trust. Lead a project that serves others, since responsibility tends to bring out your finest abilities.
 
-Recognition can follow naturally when you pair sound action with principles you truly believe in. Favourable periods for career direction: August 2029 - October 2029; April 2030 - May 2032 [continues].
+Recognition can follow naturally when you pair sound action with principles you truly believe in. The chart favours career direction in these periods: August 2029 - October 2029; April 2030 - May 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -26,7 +26,7 @@ Based on: lord of the house of work in the house of home and comfort; Raja yoga:
 
 With discipline, your savings and financial steadiness can grow. Your knowledge is a valuable asset, so teaching, advising or creating can reward you well. Added to this, partnerships can multiply your gains when both sides are treated fairly. Your ability to gather and keep resources is well supported, especially with a clear plan.
 
-Steady income building through disciplined systems is well supported. Favourable periods for money and savings: February 2027 - June 2027, running now; October 2027 - February 2028; November 2031 - May 2032 [continues].
+Steady income building through disciplined systems is well supported. The chart favours money and savings in these periods: February 2027 - June 2027, running now; October 2027 - February 2028; November 2031 - May 2032 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -46,7 +46,7 @@ Based on: Bhadra yoga: Mercury; Mars Mahadasha; lord of the house of home and co
 
 Warmth at home and close relationships give you support. What the part "Learning and education" said about the lord of the house of home and comfort in the house of home and comfort applies here too. Keeping home documents and repairs current prevents neglect through disinterest. What is more, check documents and upkeep regularly to keep your living arrangements running smoothly.
 
-You feel at home with the matters of this area and can manage them in your own way. Favourable periods for home and family: August 2029 - October 2029; April 2030 - November 2031.
+You feel at home with the matters of this area and can manage them in your own way. The chart favours home and family in these periods: August 2029 - October 2029; April 2030 - November 2031.
 
 Keep one evening a week fully for your family.
 
@@ -74,7 +74,7 @@ Based on: Saturn transit; lord of the house of self in the house of courage, as 
 
 Your chart supports a change of job or a step up. Saturn is well placed in the D10 chart, which gives this matter a firm support. Saturn, lord of the house of work, is strong, which gives your efforts a firm base. Jupiter, lord of the house of gains, is strong, which gives your efforts a firm base.
 
-Favourable periods for a job change or promotion: February 2027 - June 2027, running now; August 2029 - October 2029; April 2030 - May 2032 [continues]. Periods that ask for patience with a job change or promotion: July 2028 - December 2028; March 2029 - August 2029.
+The chart favours a job change or promotion in these periods: February 2027 - June 2027, running now; August 2029 - October 2029; April 2030 - May 2032 [continues]. Be patient with a job change or promotion in these periods: July 2028 - December 2028; March 2029 - August 2029.
 
 Update your record of results this month and look into two suitable openings.
 
@@ -84,7 +84,7 @@ Based on: D10 chart: Saturn; Saturn, lord of the house of work; Jupiter, lord of
 
 Yes, your chart supports a business of your own, provided you keep this in place: a written plan and six months of expenses in reserve. Employment and business are both open, so try a side venture first. In the D10 chart Saturn keeps a good place, so the support can last. Your house of gains has good Ashtakavarga points, so this area is well supported.
 
-Favourable periods for business: February 2027 - June 2027, running now; October 2027 - February 2028; August 2029 - October 2029. Periods that ask for patience with business: June 2027 - October 2027; February 2028 - July 2028.
+The chart favours business in these periods: February 2027 - June 2027, running now; October 2027 - February 2028; August 2029 - October 2029. Be patient with business in these periods: June 2027 - October 2027; February 2028 - July 2028.
 
 Write the plan, test it on a few paying customers and take professional advice.
 
@@ -94,7 +94,7 @@ Based on: D10 chart: Saturn, as seen earlier; house of gains: Ashtakavarga point
 
 With a plan, your income and savings can grow. Mercury is well placed in the navamsa chart, which gives this matter a firm support. Mercury, lord of the house of wealth, is strong, which gives your efforts a firm base. The planet that runs your house of gains, Jupiter, is capable, so you can take the lead here.
 
-As noted above, the favourable periods for money and savings are February 2027 - June 2027, running now; October 2027 - February 2028; November 2031 - May 2032 [continues]. Periods that ask for patience with money and savings: June 2027 - October 2027; February 2028 - July 2028.
+As noted above, the chart favours money and savings in these periods: February 2027 - June 2027, running now; October 2027 - February 2028; November 2031 - May 2032 [continues]. Be patient with money and savings in these periods: June 2027 - October 2027; February 2028 - July 2028.
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 

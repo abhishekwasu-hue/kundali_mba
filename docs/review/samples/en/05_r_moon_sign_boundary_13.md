@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of self; Parivartana yoga: Satu
 
 Taking responsibility at work can bring you recognition and growth. Build a portfolio that shows your work at its best. Added to this, volunteer for duties slightly beyond your current role to let your capability be noticed. While your Jupiter Antardasha runs, use this stretch to ask fair payment for work you have done well.
 
-Learning from someone who does similar work may suggest a better method. Favourable periods for career direction: June 2027 - October 2027; February 2028 - August 2030.
+Learning from someone who does similar work may suggest a better method. The chart favours career direction in these periods: June 2027 - October 2027; February 2028 - August 2030.
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -64,7 +64,7 @@ Based on: house of partnership: Sarvashtakavarga strength; Venus: Sagittarius si
 
 A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of self applies here too. A few minutes of walking after a meal is an easy way to begin moving. Added to this, writing down your thoughts for a few minutes is a friendly doorway to meditation.
 
-Ashtama Shani: March 2025 - February 2028, with a break in June 2027 - October 2027; this is a time to move forward with preparation and discipline, without hurry. Favourable periods for starting a new healthy habit: August 2030 - January 2031.
+Ashtama Shani: March 2025 - February 2028, with a break in June 2027 - October 2027; this is a time to move forward with preparation and discipline, without hurry. The chart favours starting a new healthy habit in these periods: August 2030 - January 2031.
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
@@ -74,7 +74,7 @@ Based on: Saturn transit; lord of the house of self in the house of self, as see
 
 Your chart supports buying or building a home. Saturn is well placed in the D4 chart, which gives this matter a firm support. Saturn, lord of the house of home and comfort, is strong, which gives your efforts a firm base. Mars, lord of the house of self, is strong, which gives your efforts a firm base.
 
-Favourable periods for home and property: June 2027 - October 2027; February 2028 - August 2030.
+The chart favours home and property in these periods: June 2027 - October 2027; February 2028 - August 2030.
 
 Set a budget and have a lawyer check the papers before you commit.
 
@@ -84,7 +84,7 @@ Based on: D4 chart: Saturn; Saturn, lord of the house of home and comfort; posit
 
 Travel abroad is possible, provided you take care of this: papers, skills and enough funds. Rahu sits in your house of spending and rest, which turns your energy that way. By its points your house of spending and rest is solid, so effort spent there is not wasted.
 
-Favourable periods for travel abroad: June 2027 - October 2027; February 2028 - January 2031. Periods that ask for patience with travel abroad: January 2027 - June 2027.
+The chart favours travel abroad in these periods: June 2027 - October 2027; February 2028 - January 2031. Be patient with travel abroad in these periods: January 2027 - June 2027.
 
 Check your passport, eligibility and budget now.
 
@@ -92,9 +92,9 @@ Based on: position of Rahu; house of spending and rest: Ashtakavarga points; tim
 
 ## Your question: What does the coming time hold about children?
 
-This area rewards patience and care: steady practice of the skill. The D7 chart says that, with Jupiter weak there, this will take extra work. Mars and Jupiter stand in helpful houses, which gives a good base.
+This area rewards patience and care: daily time and calm talk. The D7 chart says that, with Jupiter weak there, this will take extra work. Mars and Jupiter stand in helpful houses, which gives a good base.
 
-Favourable periods for matters of children: June 2027 - October 2027; February 2028 - August 2030. The same periods appear because the same planets speak for both matters.
+The chart favours matters of children in these periods: June 2027 - October 2027; February 2028 - August 2030. These are also the periods given above for home and property, because the same dashas and transits apply to both.
 
 Keep a little time each day for children and listen to them calmly.
 

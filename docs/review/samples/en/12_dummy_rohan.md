@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of spending and rest; Parivarta
 
 Taking responsibility at work can bring you recognition and growth. Volunteer for duties slightly beyond your current role to let your capability be noticed. Added to this, seeking sound advice early helps you turn a tangle into a manageable piece of work. Work done from home may thrive under your disciplined schedule.
 
-Learning from someone who does similar work may suggest a better method. Favourable periods for career direction: October 2026 - June 2027, running now; October 2027 - February 2028.
+Learning from someone who does similar work may suggest a better method. The chart favours career direction in these periods: October 2026 - June 2027, running now; October 2027 - February 2028.
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -74,7 +74,7 @@ Based on: Saturn transit; lord of the house of self in the house of spending and
 
 The fields of work that fit your chart best are metals, land and construction, engineering, food, protective services. The lord of the D10 lagna, Saturn, is well placed, which gives steadiness to this matter. Mercury, lord of the house of work, stands in a demanding house, so ask someone experienced before deciding.
 
-As noted above, the favourable periods for career direction are October 2026 - June 2027, running now; October 2027 - February 2028.
+As noted above, the chart favours career direction in these periods: October 2026 - June 2027, running now; October 2027 - February 2028.
 
 Shortlist two of these fields, test one with a small project and review it in three months.
 
@@ -84,7 +84,7 @@ Based on: position of Mars; D10 chart: Saturn; Mercury, lord of the house of wor
 
 Your chart supports a change of job or a step up. The D10 chart keeps Mercury at a middle level, so good preparation decides how far this goes. The planet that runs your house of gains, Moon, is capable, so you can take the lead here.
 
-Favourable periods for a job change or promotion: October 2026 - June 2027, running now; October 2027 - February 2028. The same periods appear because the same planets speak for both matters.
+The chart favours a job change or promotion in these periods: October 2026 - June 2027, running now; October 2027 - February 2028. These are also the periods given above for career direction, because the same dashas and transits apply to both.
 
 Update your record of results this month and look into two suitable openings.
 
@@ -94,7 +94,7 @@ Based on: D10 chart: Mercury; Moon, lord of the house of gains; timing from Jupi
 
 Yes, your chart supports a business of your own, provided you keep this in place: a careful check before deciding. Your chart leans towards independent work more than employment. The D10 chart shows Jupiter in good shape, which is a helpful sign.
 
-Favourable periods for business: October 2026 - June 2027, running now; October 2027 - February 2028. Periods that ask for patience with business: June 2027 - October 2027; February 2028 - July 2028.
+The chart favours business in these periods: October 2026 - June 2027, running now; October 2027 - February 2028. Be patient with business in these periods: June 2027 - October 2027; February 2028 - July 2028.
 
 Write the plan, test it on a few paying customers and take professional advice.
 

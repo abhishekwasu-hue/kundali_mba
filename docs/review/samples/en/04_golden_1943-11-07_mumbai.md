@@ -6,7 +6,7 @@ Fictional birth (golden): 1943-11-07, 06:45, latitude 19.076, longitude 72.8777.
 
 Golden22, your nature carries good confidence and the courage to take the first step. Giving your time to a worthy cause can express your character beautifully. Also, check agreements and schedules twice, which helps both linked concerns run smoothly. You recover poise quickly and can steady others, which marks you as a natural adviser.
 
-Occasional flexibility about your principles helps others come nearer. Favourable periods for taking a personal initiative: June 2027 - October 2027; May 2029 - August 2029.
+Occasional flexibility about your principles helps others come nearer. The chart favours taking a personal initiative in these periods: June 2027 - October 2027; May 2029 - August 2029.
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of spending and rest; Parivarta
 
 Taking responsibility at work can bring you recognition and growth. Seek assignments that let you design rather than only repeat. Alongside this, volunteer for duties slightly beyond your current role to let your capability be noticed. Review how you handled an earlier obstacle, because that method may serve you again.
 
-Recognition can follow naturally when you pair sound action with principles you truly believe in. Favourable periods for career direction: June 2027 - October 2027; February 2028 - March 2032 [continues].
+Recognition can follow naturally when you pair sound action with principles you truly believe in. The chart favours career direction in these periods: June 2027 - October 2027; February 2028 - March 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -26,7 +26,7 @@ Based on: lord of the house of work in the house of intellect; Raja yoga: Venus-
 
 With discipline, your savings and financial steadiness can grow. Times of change can strengthen your finances when you have prepared a reserve. Added to this, earning potential responds well when you track money weekly and adjust without delay. Your cheerful drive attracts gains and friends wherever you begin something new.
 
-Gains from knowledge and fair work can become generous enough to share. Favourable periods for money and savings: June 2027 - October 2027; May 2029 - July 2030; June 2031 - March 2032 [continues].
+Gains from knowledge and fair work can become generous enough to share. The chart favours money and savings in these periods: June 2027 - October 2027; May 2029 - July 2030; June 2031 - March 2032 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -36,7 +36,7 @@ Based on: lord of the house of wealth in the house of transformation; Dhana yoga
 
 You understand and pick up new things well. Wisdom and good fortune work together for you, so pursue learning boldly. What is more, interest in ancestry, old places or inner study may nourish you deeply. Daily puzzles or reading aloud can slowly strengthen your confidence in your own mind.
 
-Regular study hours help your bright ideas mature into work you can show. Favourable periods for study: June 2027 - October 2027; February 2028 - May 2029; August 2029 - March 2032 [continues].
+Regular study hours help your bright ideas mature into work you can show. The chart favours study in these periods: June 2027 - October 2027; February 2028 - May 2029; August 2029 - March 2032 [continues].
 
 Choose one subject and study it for 30 minutes, three times a week.
 
@@ -46,7 +46,7 @@ Based on: lord of the house of intellect in the house of fortune; Ketu: house of
 
 Warmth at home and close relationships give you support. Peace at home grows when chores and responsibilities are discussed rather than assumed. Likewise, explain your reasoning to colleagues or family, who may not see the path you are taking. Pause before answering at home, because measured words protect both trust and peace.
 
-Unshakeable perseverance helps you turn effort into tangible assets. Favourable periods for home and family: March 2028 - May 2029; July 2030 - June 2031.
+Unshakeable perseverance helps you turn effort into tangible assets. The chart favours home and family in these periods: March 2028 - May 2029; July 2030 - June 2031.
 
 Keep one evening a week fully for your family.
 
@@ -66,7 +66,7 @@ Based on: Mercury Antardasha; house of partnership: Sarvashtakavarga strength; M
 
 A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of spending and rest applies here too. While your Venus Mahadasha runs, over these years, your progress follows the care you give your body and your intentions. Alongside this, ask a neighbour or colleague to walk with you and keep each other going.
 
-Sade Sati: January 2020 - February 2028, with a break in June 2027 - October 2027; this is a time for patience, responsibility and building firm foundations. Favourable periods for starting a new healthy habit: June 2027 - October 2027; May 2029 - March 2030; June 2031 - March 2032 [continues].
+Sade Sati: January 2020 - February 2028, with a break in June 2027 - October 2027; this is a time for patience, responsibility and building firm foundations. The chart favours starting a new healthy habit in these periods: June 2027 - October 2027; May 2029 - March 2030; June 2031 - March 2032 [continues].
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
@@ -74,9 +74,9 @@ Based on: Saturn transit; lord of the house of self in the house of spending and
 
 ## Your question: Will I travel abroad?
 
-Travel abroad is possible, provided you take care of this: extra preparation and patience. Venus sits in your house of spending and rest, which turns your energy that way. In the birth chart Mercury is under strain, so prepare more and do not rush.
+Travel abroad is possible, provided you take care of this: papers, skills and enough funds. Venus sits in your house of spending and rest, which turns your energy that way. In the birth chart Mercury is under strain, so prepare more and do not rush.
 
-Favourable periods for travel abroad: June 2027 - October 2027; February 2028 - March 2032 [continues]. Periods that ask for patience with travel abroad: January 2027 - June 2027.
+The chart favours travel abroad in these periods: June 2027 - October 2027; February 2028 - March 2032 [continues]. Be patient with travel abroad in these periods: January 2027 - June 2027.
 
 Check your passport, eligibility and budget now.
 
@@ -86,7 +86,7 @@ Based on: position of Venus; Mercury, lord of the house of fortune; timing from 
 
 Your chart is supportive for matters of children. The D7 chart shows Saturn in good shape, which is a helpful sign. A benefic influences your house of intellect, which keeps the ground favourable. Jupiter, lord of the house of gains, is strong, which gives your efforts a firm base.
 
-Favourable periods for matters of children: June 2027 - October 2027; August 2029 - July 2030; June 2031 - March 2032 [continues]. Periods that ask for patience with matters of children: January 2027 - June 2027; November 2027 - February 2028.
+The chart favours matters of children in these periods: June 2027 - October 2027; August 2029 - July 2030; June 2031 - March 2032 [continues]. Be patient with matters of children in these periods: January 2027 - June 2027; November 2027 - February 2028.
 
 Keep a little time each day for children and listen to them calmly.
 
@@ -96,7 +96,7 @@ Based on: D7 chart: Saturn; influences on the house of intellect; position of Ju
 
 The fields of work that fit your chart best are physical work, wood and craft, managing teams of workers, farm produce, logistics. In the D10 chart Moon keeps a good place, so the support can last. The lord of the D10 lagna, Jupiter, is well placed, which gives steadiness to this matter.
 
-As noted above, the favourable periods for career direction are June 2027 - October 2027; February 2028 - March 2032 [continues]. Periods that ask for patience with career direction: November 2027 - February 2028.
+As noted above, the chart favours career direction in these periods: June 2027 - October 2027; February 2028 - March 2032 [continues]. Be patient with career direction in these periods: November 2027 - February 2028.
 
 Shortlist two of these fields, test one with a small project and review it in three months.
 

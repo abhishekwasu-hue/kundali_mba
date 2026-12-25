@@ -6,7 +6,7 @@ Fictional birth (high_latitude): 1908-12-15, 07:37, latitude -56.8866, longitude
 
 Test050, your nature carries good confidence and the courage to take the first step. Staying in touch with siblings or cousins gives your initiative friendly support. Alongside this, good sense guides you reliably when you wait for strong feelings to settle first. Creative self-expression fills you with joy that others happily share.
 
-Voicing worries to someone trusted prevents silent accumulation. Favourable periods for taking a personal initiative: June 2027 - October 2027.
+Voicing worries to someone trusted prevents silent accumulation. The chart favours taking a personal initiative in these periods: June 2027 - October 2027.
 
 This week, pick one of your strengths and use it every day.
 
@@ -16,7 +16,7 @@ Based on: lord of the house of self in the house of courage; Gajakesari yoga: Ju
 
 Taking responsibility at work can bring you recognition and growth. Professional command comes naturally, so take responsibility with confidence. Added to this, seeking sound advice early helps you turn a tangle into a manageable piece of work. Your effort and your good fortune can work together, opening doors to positions of trust.
 
-Lead a project that serves others, since responsibility tends to bring out your finest abilities. Favourable periods for career direction: June 2027 - October 2027; December 2030 - March 2032 [continues].
+Lead a project that serves others, since responsibility tends to bring out your finest abilities. The chart favours career direction in these periods: June 2027 - October 2027; December 2030 - March 2032 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
@@ -46,7 +46,7 @@ Based on: lord of the house of home and comfort in the house of work; Venus Maha
 
 Warmth at home and close relationships give you support. What the part "Learning and education" said about the lord of the house of home and comfort in the house of work applies here too. Your deep intuition can grasp what is unspoken, which helps in counselling or research. What is more, peace at home grows when chores and responsibilities are discussed rather than assumed.
 
-Pause before answering at home, because measured words protect both trust and peace. Favourable periods for home and family: June 2027 - October 2027; December 2030 - August 2033 [continues].
+Pause before answering at home, because measured words protect both trust and peace. The chart favours home and family in these periods: June 2027 - October 2027; December 2030 - August 2033 [continues].
 
 Keep one evening a week fully for your family.
 
@@ -66,7 +66,7 @@ Based on: Malavya yoga: Venus; house of partnership: Sarvashtakavarga strength; 
 
 A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. Clean routines around food and sleep give your system a steadier base. Also, a few minutes of walking after a meal is an easy way to begin moving.
 
-Ashtama Shani: March 2025 - February 2028, with a break in June 2027 - October 2027; this is a time to move forward with preparation and discipline, without hurry. Favourable periods for starting a new healthy habit: June 2027 - October 2027; February 2028 - August 2029; October 2029 - May 2030.
+Ashtama Shani: March 2025 - February 2028, with a break in June 2027 - October 2027; this is a time to move forward with preparation and discipline, without hurry. The chart favours starting a new healthy habit in these periods: June 2027 - October 2027; February 2028 - August 2029; October 2029 - May 2030.
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 
@@ -76,7 +76,7 @@ Based on: Saturn transit; lord of the house of self in the house of courage, as 
 
 Savings can grow, provided you take care of this: a record of spending and a fixed saving. The navamsa chart shows Saturn in good shape, which is a helpful sign. Mars, lord of the house of gains, is strong, which gives your efforts a firm base. Venus and Mars are linked, so the matters of their houses help each other.
 
-Favourable periods for money and savings: June 2027 - October 2027; December 2030 - March 2032 [continues].
+The chart favours money and savings in these periods: June 2027 - October 2027; December 2030 - March 2032 [continues].
 
 From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -86,7 +86,7 @@ Based on: navamsa chart: Saturn; Mars, lord of the house of gains; Venus-Mars li
 
 Your chart gives good support to marriage and partnership. In the navamsa chart Moon keeps a good place, so the support can last. Venus, lord of the house of work, is strong, which gives your efforts a firm base. Moon, lord of the house of partnership, stands in a demanding house, so ask someone experienced before deciding.
 
-Favourable periods for marriage and partnership: June 2027 - October 2027.
+The chart favours marriage and partnership in these periods: June 2027 - October 2027.
 
 Write down your three main expectations and talk about them openly.
 
@@ -96,7 +96,7 @@ Based on: navamsa chart: Moon; position of Venus; Moon, lord of the house of par
 
 Your chart supports further study. The D24 chart shows Venus in good shape, which is a helpful sign. In the birth chart Mercury is under strain, so prepare more and do not rush.
 
-Favourable periods for study: June 2027 - October 2027; December 2030 - March 2032 [continues]. A favourable stretch does fall within the time you asked about. Periods that ask for patience with study: October 2026 - June 2027, running now.
+The chart favours study in these periods: June 2027 - October 2027; December 2030 - March 2032 [continues]. A favourable stretch does fall within the time you asked about. Be patient with study in these periods: October 2026 - June 2027, running now.
 
 Pick one subject and keep three fixed study slots a week.
 
