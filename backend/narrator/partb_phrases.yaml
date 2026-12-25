@@ -101,6 +101,9 @@ house_line: {mr: "{no}. {n}: {meaning}", hi: "{no}। {n}: {meaning}", en: "{no}
 summary:
   birth: {mr: "तुमचे लग्न {lagna} आहे, चंद्र रास {moon} आणि नक्षत्र {nakshatra} (चरण {pada}) आहे.", hi: "आपका लग्न {lagna} है, चंद्र राशि {moon} और नक्षत्र {nakshatra} (चरण {pada}) है।", en: "Your lagna is {lagna}, your Moon sign is {moon} and your nakshatra is {nakshatra}, pada {pada}."}
   birth_unknown: {mr: "तुमची चंद्र रास {moon} आणि नक्षत्र {nakshatra} आहे; जन्मवेळ माहीत नसल्याने लग्न सांगितलेले नाही.", hi: "आपकी चंद्र राशि {moon} और नक्षत्र {nakshatra} है; जन्म समय पता न होने से लग्न नहीं बताया गया है।", en: "Your Moon sign is {moon} and your nakshatra is {nakshatra}; without a birth time no lagna is given."}
+  birth_unknown_sign: {mr: "तुमची चंद्र रास {moon} आहे; जन्मवेळ माहीत नसल्याने लग्न आणि नक्षत्र सांगितलेले नाही.", hi: "आपकी चंद्र राशि {moon} है; जन्म समय पता न होने से लग्न और नक्षत्र नहीं बताए गए हैं।", en: "Your Moon sign is {moon}; without a birth time the lagna and the nakshatra are not given."}
+  birth_unknown_nakshatra: {mr: "तुमचे नक्षत्र {nakshatra} आहे; जन्मवेळ माहीत नसल्याने लग्न आणि चंद्र रास सांगितलेली नाही.", hi: "आपका नक्षत्र {nakshatra} है; जन्म समय पता न होने से लग्न और चंद्र राशि नहीं बताई गई हैं।", en: "Your nakshatra is {nakshatra}; without a birth time the lagna and the Moon sign are not given."}
+  birth_unknown_none: {mr: "जन्मवेळ माहीत नसल्याने लग्न, चंद्र रास आणि नक्षत्र निश्चित सांगता येत नाही.", hi: "जन्म समय पता न होने से लग्न, चंद्र राशि और नक्षत्र निश्चित नहीं बताए जा सकते।", en: "Without a birth time the lagna, the Moon sign and the nakshatra cannot be fixed."}
   strengths_head: {mr: "तुमच्या तीन ताकदी", hi: "आपकी तीन ताकतें", en: "Three strengths"}
   strength:
     - {mr: "{h} हे तुमच्या कुंडलीत सर्वाधिक आधार मिळालेले क्षेत्र आहे: {meaning}.", hi: "{h} आपकी कुंडली में सबसे अधिक सहारा पाने वाला क्षेत्र है: {meaning}।", en: "The {h} has the most support in your chart. It stands for this: {meaning}."}
@@ -112,10 +115,12 @@ summary:
   praty: {mr: "सध्याची {name} {end} पर्यंत आहे.", hi: "मौजूदा {name} {end} तक है।", en: "The present {name} lasts until {end}."}
   no_dasha: {mr: "दशेच्या तारखांसाठी जन्मवेळ लागते.", hi: "दशा की तारीखों के लिए जन्म समय चाहिए।", en: "Dasha dates need a birth time."}
   window: {mr: "पुढील लक्ष देण्याजोगा अनुकूल टप्पा {matter} या विषयासाठी आहे: {periods}.", hi: "अगला ध्यान देने योग्य अनुकूल दौर {matter} के लिए है: {periods}।", en: "The next favourable stretch to note is for {matter}: {periods}."}
+  window_running: {mr: "{matter} या विषयासाठीचा अनुकूल टप्पा आधीच सुरू झाला आहे आणि अजून चालू आहे: {periods}.", hi: "{matter} के लिए अनुकूल दौर पहले ही शुरू हो चुका है और अभी जारी है: {periods}।", en: "A favourable stretch for {matter} has already begun and is still on: {periods}."}
   window_provisional: {mr: "जन्मवेळ माहीत नसल्याने हा काळ फक्त गोचरावरून घेतलेला तात्पुरता अंदाज आहे.", hi: "जन्म समय न होने से यह अवधि केवल गोचर से लिया गया अस्थायी अनुमान है।", en: "Without a birth time this is a provisional reading from transits alone."}
   no_window: {mr: "पुढील पाच वर्षांत वेगळा ठळक अनुकूल टप्पा नोंदलेला नाही; महिन्यांची योजना पाहा.", hi: "अगले पाँच वर्षों में कोई अलग खास अनुकूल दौर दर्ज नहीं है; महीनेवार योजना देखें।", en: "No separate favourable stretch stands out in the next five years; see the month plan."}
   saturn_on: {mr: "{name} सध्या सुरू आहे ({start} ते {end}).", hi: "{name} अभी चल रही है ({start} से {end})।", en: "{name} is running now, from {start} to {end}."}
   saturn_off: {mr: "अहवालाच्या तारखेला साडेसाती किंवा अष्टम शनी सुरू नाही.", hi: "रिपोर्ट की तारीख पर साढ़ेसाती या अष्टम शनि नहीं चल रहा है।", en: "Neither Sade Sati nor Ashtama Shani is running on the report date."}
+  saturn_gap: {mr: "{name} याच्या काळात ({start} ते {end}) अहवालाच्या तारखेला खंड आहे; तो काळ {back} पासून पुन्हा सुरू होतो.", hi: "{name} की अवधि ({start} से {end}) में रिपोर्ट की तारीख पर अंतराल है; यह {back} से फिर शुरू होती है।", en: "The {name} period ({start} to {end}) is in a break on the report date; it resumes on {back}."}
   actions_head: {mr: "तीन कृती", hi: "तीन काम", en: "Three things to do"}
   confirm: {mr: "जन्मदाखला किंवा रुग्णालयातील नोंद पाहून जन्मवेळ एकदा पडताळा.", hi: "जन्म प्रमाणपत्र या अस्पताल के रिकॉर्ड से जन्म समय एक बार जाँच लें।", en: "Check your birth time once against a birth record."}
   action:
@@ -155,6 +160,8 @@ doshas:
     moon_conjunct: {mr: "चंद्र मंगळासोबत आहे", hi: "चंद्र मंगल के साथ है", en: "the Moon is with Mars"}
   rule: {mr: "निरसनाचा नियम: {rules}.", hi: "निरसन का नियम: {rules}।", en: "Cancelling rule: {rules}."}
   rule_source: {mr: "हे निरसन-नियम परंपरेत प्रचलित आहेत; त्यांचा आधार दुय्यम ग्रंथांत आढळतो.", hi: "ये निरसन नियम परंपरा में प्रचलित हैं; इनका आधार द्वितीयक ग्रंथों में मिलता है।", en: "These cancelling rules are a widely followed tradition known from secondary sources."}
+  cancelled_ref: {mr: "{ref} दिसणारी स्थिती निरस्त मानली जाते: {rules}.", hi: "{ref} दिखने वाली स्थिति निरस्त मानी जाती है: {rules}।", en: "{ref}, the placement is treated as cancelled: {rules}."}
+  no_lagna: {mr: "जन्मवेळ माहीत नसल्याने लग्नापासूनची तपासणी केलेली नाही; हा निष्कर्ष फक्त चंद्र आणि शुक्रापासूनचा आहे.", hi: "जन्म समय पता न होने से लग्न से जाँच नहीं की गई; यह निष्कर्ष केवल चंद्र और शुक्र से है।", en: "Without a birth time the lagna is not checked; this result is from the Moon and Venus only."}
   kalsarpa:
     not_present: {mr: "कालसर्प रचना या कुंडलीत नाही.", hi: "कालसर्प रचना इस कुंडली में नहीं है।", en: "The Kalsarpa pattern is not present."}
     full: {mr: "सर्व सात ग्रह राहू-केतूच्या एका बाजूला आहेत, म्हणजे पूर्ण कालसर्प रचना आहे.", hi: "सातों ग्रह राहु-केतु के एक ओर हैं, यानी पूर्ण कालसर्प रचना है।", en: "All seven planets lie on one side of Rahu and Ketu, the full Kalsarpa pattern."}

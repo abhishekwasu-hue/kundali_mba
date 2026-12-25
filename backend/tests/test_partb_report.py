@@ -10,7 +10,7 @@ from backend import i18n
 from backend.app import pdf
 from backend.app.part1 import build_part1
 from backend.narrator import audit, partb_section
-from backend.narrator.composer import RulesNarrator, window_text
+from backend.narrator.composer import RulesNarrator, _Composer, window_text
 from backend.narrator.schema import Person
 from engine.partb import compute_part_b
 from engine.partb.yogas import rule_ids
@@ -123,7 +123,7 @@ def test_b1_to_b3_match_the_computation(rohan, lang):
 def test_b2_window_is_the_one_the_body_prints(rohan, lang):
     chart, transits, report = rohan
     writer = partb_section._Writer(chart, report, lang, compute_part_b(chart, report.as_of))
-    matter, dates = writer.next_window()
+    _, matter, dates = writer.next_window()
     body = " ".join(p.text for s in RulesNarrator().narrate(chart, report, Person(first_name="x"), lang).sections
                     for p in s.paragraphs)  # fmt: skip
     assert dates.split(",")[0] in body and matter
@@ -194,3 +194,78 @@ def test_reports_stored_before_part_b_still_print(rohan, lang):
     old = {k: v for k, v in part1.items() if k != "partb"}
     old["yogas"] = [{k: v for k, v in y.items() if k not in ("strength", "strength_label")} for y in old["yogas"]]
     assert title not in pdf.render_html({**new, "part1": old}, lang)
+
+
+def _writer(case: dict, lang: str = "en"):
+    _, chart, _, report = computed(case)
+    return chart, report, partb_section._Writer(chart, report, lang, compute_part_b(chart, report.as_of))
+
+
+@pytest.fixture(scope="module")
+def some():
+    return [c for c in cases() if c["birth"]["birth_date"].year <= 2050][:200]
+
+
+def test_b2_rules_that_keep_the_summary_and_statements_consistent(some):
+    """On many charts: a begun window is not "next", a strength is not a house that needs effort, a Mangal dosha
+    that is present never prints an unqualified cancelling rule."""
+    seen = set()
+    for case in some:
+        chart, report, writer = _writer(case)
+        if window := writer.next_window():
+            matter_dates = " ".join(lines(writer.summary()))
+            running = window[0] == "window_running"
+            assert running == ("already begun" in matter_dates), case["id"]
+            assert not (running and "next favourable" in matter_dates), case["id"]
+            seen.add(window[0])
+        weak = sum(partb_section.needs_effort(chart, h) for h in range(1, 13))
+        picked = sorted(range(1, 13), key=lambda h: (partb_section.needs_effort(chart, h),
+                                                     -report.house_scores[h - 1], h))[:3]  # fmt: skip
+        assert weak > 9 or not any(partb_section.needs_effort(chart, h) for h in picked), case["id"]
+        mangal = writer.doshas()["groups"][0]["lines"]
+        if writer.b.mangal.status == "present":
+            assert not any(x.startswith("Cancelling rule") for x in mangal), case["id"]
+    assert seen == {"window", "window_running"}
+
+
+def test_unknown_time_summary_names_only_what_holds_all_day():
+    checked = 0
+    for case in cases():
+        if case["birth"]["time_accuracy"] != "unknown" or case["birth"]["birth_date"].year > 2050:
+            continue
+        _, _, writer = _writer(case)
+        first, x = writer.birth_line(), writer.b.panchang
+        if x.nakshatra is None:
+            assert not any(i18n.nakshatra(n, "en") in first for n in range(27)), case["id"]
+        if x.moon_sign is None:
+            assert not any(i18n.sign(n, "en") in first for n in range(12)), case["id"]
+        assert "lagna is not checked" in " ".join(writer.doshas()["groups"][0]["lines"]) or not writer.b.mangal.status
+        checked += 1
+        if checked == 25:
+            break
+    assert checked
+
+
+def test_a_break_in_a_saturn_period_is_not_told_as_none(some):
+    for case in some:
+        _, report, writer = _writer(case)
+        for f in report.findings:
+            spans = f.timing
+            if (f.id.startswith("saturn_") and spans[0].start <= report.as_of < spans[-1].end
+                    and not any(t.start <= report.as_of < t.end for t in spans)):  # fmt: skip
+                assert "in a break" in writer.saturn()
+                return
+    pytest.fail("no case in the sample is in a break")
+
+
+def test_b6_weak_yoga_is_not_a_major_promise_in_the_body(some):
+    weak_told = 0
+    for case in some:
+        _, chart, _, report = computed(case)
+        composer = _Composer(chart, report, Person(first_name="x"), "en")
+        for f in report.findings:
+            if f.basis.yoga and not f.supporting and (f.basis.yoga, frozenset(f.basis.planets)) in composer.weak_yogas:
+                item = next(i for i in composer.yoga_items(f.area) if i.ref == f.id)
+                assert item.band == "weak" and item.rank > 1, case["id"]
+                weak_told += 1
+    assert weak_told

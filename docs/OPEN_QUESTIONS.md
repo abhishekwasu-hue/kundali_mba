@@ -288,7 +288,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 |---|---|---|---|
 | B220 | Are the new sections free or paid? The change order does not split them. | Free: they are part of the chart section, which every report carries (free and paid). Nothing new is sold. | Owner. |
 | B221 | The Vastu module defines no rule that takes a direction from the birth chart. What does B10 show? | Two sentences and a link to the Vastu section, saying that no direction is suggested from the chart. | Owner / Vastu reviewer. |
-| B222 | B2 "3 strengths": which? | The three houses with the highest score in the house table of the same report. | Owner. |
+| B222 | B2 "3 strengths": which? | The three houses with the highest score in the house table of the same report, taking a house the table marks as needing effort only when no other is left. | Owner. |
 | B223 | B2 "3 actions": which? | One short action for each of the two areas with the lowest house score (three when there is no birth-time doubt), then "check your birth time" when B7 asks. | Owner. |
 | B224 | "Astrologer view shows the chosen school" (Part B): there is no astrologer screen for a kundli. | Settings stay in `config/report_b.yaml`; not shown to anyone. | Owner: which screen? |
 | B225 | Antardashas of the current and next Mahadasha that ended before birth | Listed, marked "ended before birth". | Owner. |
@@ -299,4 +299,5 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B230 | Glossary | One fixed list of all terms in every report, not only the terms a given report uses. | Owner. |
 | B231 | B8 and KUNDLI_RULES section 3 (B193) | Reconciled in text: practices only in that block. Gem information stays off (B192). | Done; owner to confirm. |
 | B232 | Native review of `partb_phrases.yaml` (mr, hi) | Unreviewed. | Native reader and astrologer. |
-| B233 | A favourable window shows its period's real start (B201), so the summary can print a start years back ("running"). | Kept, for one rule across the report. | Owner. |
+| B233 | A favourable window shows its period's real start (B201), so the summary can print a start years back ("running"). | Kept, for one rule across the report; the summary words a begun window as already under way, never as the next one. | Owner. |
+| B234 | A yoga rated weak (B6) also stands behind sentences of the area sections. | Those sentences use the weak (modest) wording of the library and are not told first. | Astrologer. |

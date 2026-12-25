@@ -2,7 +2,7 @@
 """Sample reports for a person to read (change order 10): 20 random births of the regression set per language as
 Markdown in docs/review/samples/<lang>/, and the first few of them as PDF. All births are fictional.
 
-    python tools/export_narrator_samples.py [--count 20] [--pdfs 3] [--out docs/review/samples]
+    python tools/export_narrator_samples.py [--count 20] [--pdfs 20] [--out docs/review/samples]
 """
 
 import argparse
@@ -18,7 +18,7 @@ from tests.regression_set import cases  # noqa: E402
 from tools.report_audit import LANGS, build_docs, computed  # noqa: E402
 
 SEED = 10  # the same births every run
-MAX_PDFS = 5  # the repository stays small
+MAX_PDFS = 20  # change order 10 asks for 20 per language; more would only grow the repository
 
 
 def markdown(case: dict, full) -> str:

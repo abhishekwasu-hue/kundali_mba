@@ -77,8 +77,9 @@ class _Writer:
         return {"caption": caption, "head": head, "rows": rows, "marked": list(marked)}
 
     # -- B2 ------------------------------------------------------------------------------------------------------
-    def next_window(self) -> tuple[str, str] | None:
-        """(matter, printed dates) of the earliest favourable window of the areas, from the one window function."""
+    def next_window(self) -> tuple[str, str, str] | None:
+        """(phrase, matter, printed dates) of the earliest favourable window of the areas, from the one window
+        function. A window that has already begun is never introduced as the next one."""
         writer = _Composer(self.chart, self.report, Person(first_name="-"), self.lang)
         found = []
         for order, kind in enumerate(SUMMARY_MATTERS):
@@ -88,12 +89,15 @@ class _Writer:
         if not found:
             return None
         _, _, kind, window = min(found, key=lambda x: x[:2])
-        dates = window_text([window], self.lang, window_horizon(self.today), self.today)
-        return writer.say("matter", kind), dates
+        dates = window_text([window], self.lang, window_horizon(self.today), self.today, mark=False)
+        phrase = "window_running" if window.start <= self.today else "window"
+        return phrase, writer.say("matter", kind), dates
 
     def strengths(self) -> list[str]:
         """The three houses the body's house table scores highest."""
-        ranked = sorted(range(1, 13), key=lambda h: (-self.report.house_scores[h - 1], h))[:3]
+        # a house the house table says needs effort is never called a strength while others are left
+        ranked = sorted(range(1, 13), key=lambda h: (needs_effort(self.chart, h), -self.report.house_scores[h - 1], h))
+        ranked = ranked[:3]
         return [self._strength(i, h) for i, h in enumerate(ranked)]
 
     def _strength(self, i: int, house: int) -> str:
@@ -102,15 +106,25 @@ class _Writer:
         text = phrases()["summary"]["strength"][i][self.lang]
         return text.format(h=i18n.house(house, self.lang), meaning=meaning)
 
+    def birth_line(self) -> str:
+        """Without a birth time only what holds all day is named, as in the panchang table below it."""
+        x, lang = self.b.panchang, self.lang
+        moon = None if x.moon_sign is None else i18n.sign(x.moon_sign, lang)
+        star = None if x.nakshatra is None else i18n.nakshatra(x.nakshatra, lang)
+        if not self.chart.time_dependent:
+            return self.say("summary", "birth", lagna=i18n.sign(self.chart.lagna.sign, lang), moon=moon,
+                            nakshatra=star, pada=self.n(x.pada))  # fmt: skip
+        if moon and star:
+            return self.say("summary", "birth_unknown", moon=moon, nakshatra=star)
+        if moon:
+            return self.say("summary", "birth_unknown_sign", moon=moon)
+        if star:
+            return self.say("summary", "birth_unknown_nakshatra", nakshatra=star)
+        return self.say("summary", "birth_unknown_none")
+
     def summary(self) -> dict:
         chart, b = self.chart, self.b
-        moon = chart.planets["moon"]
-        values = {"moon": i18n.sign(chart.moon_sign, self.lang),
-                  "nakshatra": i18n.nakshatra(moon.nakshatra, self.lang), "pada": self.n(moon.pada)}  # fmt: skip
-        if chart.time_dependent:
-            first = self.say("summary", "birth_unknown", **values)
-        else:
-            first = self.say("summary", "birth", lagna=i18n.sign(chart.lagna.sign, self.lang), **values)
+        first = self.birth_line()
         now = []
         for key, level, row in zip(("maha", "antar", "praty"), i18n.DASHA_LEVELS, b.dashas.current, strict=False):
             name = i18n.period_name(row.lord, level, self.lang)
@@ -118,7 +132,7 @@ class _Writer:
         if not b.dashas.available:
             now.append(self.say("summary", "no_dasha"))
         if window := self.next_window():
-            now.append(self.say("summary", "window", matter=window[0], periods=window[1]))
+            now.append(self.say("summary", window[0], matter=window[1], periods=window[2]))
             if chart.time_dependent:
                 now.append(self.say("summary", "window_provisional"))
         else:
@@ -136,14 +150,21 @@ class _Writer:
         return self.block("summary", [first], groups)
 
     def saturn(self) -> str:
+        """The Saturn period on the report date: running, in a break between two passes, or none."""
+        gap = None
         for f in self.report.findings:
-            if f.id.startswith("saturn_"):
-                spans = f.timing
-                if any(t.start <= self.today < t.end for t in spans):
-                    kind = f.plain_key.split(".")[1]
-                    return self.say("summary", "saturn_on", name=i18n.name("terms", kind, self.lang),
-                                    start=self.date(spans[0].start), end=self.date(spans[-1].end))  # fmt: skip
-        return self.say("summary", "saturn_off")
+            if not f.id.startswith("saturn_"):
+                continue
+            spans = f.timing
+            if not spans[0].start <= self.today < spans[-1].end:
+                continue
+            values = {"name": i18n.name("terms", f.plain_key.split(".")[1], self.lang),
+                      "start": self.date(spans[0].start), "end": self.date(spans[-1].end)}  # fmt: skip
+            if any(t.start <= self.today < t.end for t in spans):
+                return self.say("summary", "saturn_on", **values)
+            back = min(t.start for t in spans if t.start > self.today)
+            gap = self.say("summary", "saturn_gap", back=self.date(back), **values)
+        return gap or self.say("summary", "saturn_off")
 
     # -- B1 ------------------------------------------------------------------------------------------------------
     def panchang(self) -> dict:
@@ -234,14 +255,24 @@ class _Writer:
         m, k = self.b.mangal, self.b.kalsarpa
         mangal = [self.say("doshas", "mangal", m.status or "unknown")]
         rules = []
+
+        def named(ids: list[str]) -> str:
+            return "; ".join(self.say("doshas", "cancel", c) for c in dict.fromkeys(ids))
+
         for ref in m.references:
             if ref.afflicted and m.status:
                 label = self.say("doshas", "reference", ref.reference)
                 mangal.append(self.say("doshas", "house", ref=label, h=self.n(ref.house)))
                 rules += ref.cancelled_by
+                # "present" overall: a rule cancels only the reference it applies to, and says which
+                if m.status == "present" and ref.cancelled_by:
+                    mangal.append(self.say("doshas", "cancelled_ref", ref=label, rules=named(ref.cancelled_by)))
         if rules:
-            names = "; ".join(self.say("doshas", "cancel", c) for c in dict.fromkeys(rules))
-            mangal += [self.say("doshas", "rule", rules=names), self.say("doshas", "rule_source")]
+            if m.status != "present":
+                mangal.append(self.say("doshas", "rule", rules=named(rules)))
+            mangal.append(self.say("doshas", "rule_source"))
+        if m.status and "lagna" not in m.references_checked:
+            mangal.append(self.say("doshas", "no_lagna"))
         if k.status == "partial":
             kalsarpa = [self.say("doshas", "kalsarpa", "partial", list=self.planets(k.outside))]
         else:
@@ -385,6 +416,13 @@ class _Writer:
                 row["line"] = self.say("yogas", "weak_adverse" if adverse else "weak",
                                        name=i18n.name("yogas", row["id"], self.lang), topic=topic)  # fmt: skip
         return rows
+
+
+def needs_effort(chart: Chart, house: int) -> bool:
+    """The house table's "needs effort" band (Sarvashtakavarga below 25)."""
+    from backend.app.part1 import _house_band, _sign_of  # it imports this module
+
+    return _house_band(chart.sav_by_sign[_sign_of(chart, house)]) == "attention"
 
 
 def build(chart: Chart, report: Report, lang: str, yoga_rows: list[dict], source, vastu: bool = False) -> dict:

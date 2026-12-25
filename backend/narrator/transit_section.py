@@ -80,6 +80,9 @@ def plain_why(reasons: list[Reason], now: TransitPlanet, lang: str) -> list[str]
         sentence = phrases()["why"][key][lang].format(**values)
         if sentence not in out:
             out.append(sentence)
+    own, coming = (phrases()["why"][k][lang] for k in ("dasha", "dasha_coming"))
+    if own in out and coming in out:  # one reason about its dasha, not two that read against each other
+        out.remove(coming)
     return out[:3]
 
 
