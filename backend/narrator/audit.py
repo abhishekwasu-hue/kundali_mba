@@ -1,0 +1,692 @@
+"""Checks for the defect classes A1-A10 of change order 10, and the per-report quality score of A10.
+
+Each check reads what the reader gets (the composed sections, the chart section and the PDF's HTML) and compares it
+with what the engine computed. Nothing here changes a report. `tools/report_audit.py` runs the checks over the
+regression set; `audit_report` can be called on any one report, so CI can use the same functions.
+
+Where a check is a text rule and not a comparison, it says "heuristic".
+"""
+
+import os
+import re
+from collections import Counter
+from dataclasses import dataclass
+from datetime import date, timedelta
+from functools import cache
+
+from backend import i18n
+from backend.findings import Report
+from backend.narrator import questions as topics_of
+from backend.narrator.composer import SENTENCE_END, connectives, phrases
+from backend.narrator.library import BANDS, library
+from backend.narrator.schema import Person
+from engine.models import Chart, Transits
+from engine.positions import dignity
+from engine.transits import DAYS_AHEAD, DAYS_BACK
+
+CLASSES = tuple(f"A{n}" for n in range(1, 11))
+# the lowest quality score CI accepts (A10); the report narrated today is far below it
+QUALITY_MIN = float(os.environ.get("REPORT_QUALITY_MIN", "75"))
+BODY_LIMIT = 5 + 2  # one opening, five body sentences, one practical step
+
+
+@dataclass(frozen=True)
+class Issue:
+    cls: str
+    code: str
+    where: str
+    text: str
+
+
+@dataclass
+class Doc:
+    """One report in one language, with what it was made from."""
+
+    lang: str
+    chart: Chart
+    transits: Transits
+    report: Report
+    person: Person
+    part1: dict
+    sections: list[dict]
+    html: str = ""
+    # question number (1-based) -> the A8 type that was asked, when known
+    asked: dict[int, str] | None = None
+
+
+def _short(text: str, n: int = 170) -> str:
+    text = " ".join(text.split())
+    return text if len(text) <= n else text[: n - 1] + "…"
+
+
+def _paragraphs(doc: Doc):
+    for s in doc.sections:
+        for i, p in enumerate(s["paragraphs"]):
+            yield s, i, p
+
+
+def _sentences(text: str) -> list[str]:
+    return [s for s in SENTENCE_END.split(text.strip()) if s]
+
+
+# -- dates in text ----------------------------------------------------------------------------------------------
+_ASCII = str.maketrans("०१२३४५६७८९", "0123456789")
+
+
+@cache
+def _months(lang: str) -> dict[str, int]:
+    return {i18n.name("months", m, lang): m for m in range(1, 13)}
+
+
+@cache
+def _date_pattern(lang: str) -> re.Pattern:
+    names = "|".join(sorted(_months(lang), key=len, reverse=True))
+    return re.compile(rf"(?:(?<!\d)(\d{{1,2}}) )?({names}) (\d{{4}})")
+
+
+_JOIN = re.compile(r"^\s*(?:-|–|ते|से|to)\s*$")
+
+
+@dataclass(frozen=True)
+class Span:
+    """A date range as printed: (year, month) at both ends, and where it stands in the text."""
+
+    start: tuple[int, int]
+    end: tuple[int, int]
+    at: int
+    text: str
+    dated: bool = False  # written with the day, as the transit dates are
+
+
+def spans_in(text: str, lang: str) -> list[Span]:
+    plain = text.translate(_ASCII)
+    found = list(_date_pattern(lang).finditer(plain))
+    out, k = [], 0
+    while k < len(found) - 1:
+        a, b = found[k], found[k + 1]
+        if _JOIN.match(plain[a.end() : b.start()]):
+            key = [(int(m[3]), _months(lang)[m[2]]) for m in (a, b)]
+            out.append(Span(key[0], key[1], a.start(), plain[a.start() : b.end()], bool(a[1] or b[1])))
+            k += 2
+        else:
+            k += 1
+    return out
+
+
+def full_dates(text: str, lang: str) -> list[date]:
+    out = []
+    for m in _date_pattern(lang).finditer(text.translate(_ASCII)):
+        if m[1]:
+            try:
+                out.append(date(int(m[3]), _months(lang)[m[2]], int(m[1])))
+            except ValueError:
+                continue
+    return out
+
+
+def _ym(d: date) -> tuple[int, int]:
+    return d.year, d.month
+
+
+def _plus_months(ym: tuple[int, int], n: int) -> tuple[int, int]:
+    k = ym[0] * 12 + ym[1] - 1 + n
+    return k // 12, k % 12 + 1
+
+
+def _between(a: tuple[int, int], b: tuple[int, int]) -> list[tuple[int, int]]:
+    """The months of a printed range, the closing month left out: ranges print the day the next one starts."""
+    out, m = [], a
+    while m < b and len(out) < 1500:
+        out.append(m)
+        m = _plus_months(m, 1)
+    return out or [a]
+
+
+# -- templates as recognisers -----------------------------------------------------------------------------------
+def _template(text: str) -> re.Pattern:
+    parts = re.split(r"\{\w+\}", text)
+    return re.compile(".*?".join(re.escape(p.rstrip(".।") if i == len(parts) - 1 else p)
+                                 for i, p in enumerate(parts)), re.DOTALL)  # fmt: skip
+
+
+@cache
+def _recognisers(lang: str) -> dict[str, re.Pattern]:
+    words, told = connectives(lang), phrases()["text"]
+    out = {k: _template(v) for k, v in words["answer"].items()}
+    out |= {k: _template(words["question"][k]) for k in ("intro", "choose", "windows_good", "windows_slow", "now")}
+    out |= {k: _template(told[k][lang]) for k in ("best_periods",)}
+    return out
+
+
+# -- A1 truncated periods ---------------------------------------------------------------------------------------
+def window_edges(doc: Doc) -> dict[tuple[int, int], str]:
+    """Months that are edges of the report's own windows, not of any period."""
+    today, months = doc.report.as_of, doc.report.months
+    edges: dict[tuple[int, int], str] = {}
+
+    def add(day: date, name: str) -> None:
+        edges.setdefault(_ym(day), name)
+
+    add(today, "report_date")
+    add(months[-1].end, "plan_end")
+    add(today.replace(year=today.year + 5, day=1), "five_year_horizon")
+    add(today.replace(year=today.year + 10, day=min(today.day, 28)), "ten_year_horizon")
+    for k in range(1, 5):
+        add(months[-1].end.replace(year=months[-1].end.year + k), "coming_year_bucket")
+    for y in range(today.year, today.year + 7):
+        add(date(y, 1, 1), "calendar_year")
+    add(today + timedelta(days=365), "one_year_horizon")
+    add(today - timedelta(days=DAYS_BACK), "lookback_horizon")
+    add(today + timedelta(days=DAYS_AHEAD), "transit_horizon")
+    return edges
+
+
+def real_boundaries(doc: Doc) -> set[tuple[int, int]]:
+    """Months in which a computed period really starts or ends: Mahadasha, Antardasha and Saturn's stays. Pratyantar
+    boundaries are left out: there is one almost every month, so they would excuse any date."""
+    out: set[tuple[int, int]] = set()
+    if not doc.chart.time_dependent:
+        for m in doc.chart.timeline:
+            out |= {_ym(m.start), _ym(m.end)}
+            out |= {_ym(d) for a in m.children for d in (a.start, a.end)}
+    # a window may rightly stop where the month plan turns from one tone to the other (not at the plan's own edges)
+    months = doc.report.months
+    out |= {_ym(b.start) for a, b in zip(months, months[1:], strict=False) if a.tone != b.tone}
+    horizon_start = doc.report.as_of - timedelta(days=DAYS_BACK)
+    for e in doc.transits.saturn_episodes:
+        out |= {_ym(d) for s in e.stays for d in (s.start, s.end) if d > horizon_start - timedelta(days=3000)}
+    return out
+
+
+CONTINUES = re.compile(r"continu|पुढेही|पुढे सुरू|आगे भी|जारी")
+
+
+def check_a1(doc: Doc) -> list[Issue]:
+    out: list[Issue] = []
+    today = doc.report.as_of
+    # the chart section: every row against the computed period
+    if not doc.chart.time_dependent:
+        real = {(m.lord, a.lord, str(a.start)): str(a.end) for m in doc.chart.timeline for a in m.children}
+        real |= {
+            (m.lord, a.lord, p.lord, str(p.start)): str(p.end)
+            for m in doc.chart.timeline for a in m.children for p in a.children
+        }  # fmt: skip
+        for key in ("dashas", "pratyantar"):
+            for row in doc.part1[key]:
+                end = real.get((*row["lords"], row["start"]))
+                if end is None:
+                    out.append(Issue("A1", "table_start_wrong", key, f"{row['lords']} from {row['start']}"))
+                elif end != row["end"]:
+                    what = f"{'-'.join(row['lords'])} shows end {row['end']}, computed {end}"
+                    out.append(Issue("A1", "table_end_clipped", key, what))
+    # the text: printed ranges against computed boundaries
+    edges, real_months = window_edges(doc), real_boundaries(doc)
+    known = _recognisers(doc.lang)
+    for s, _, p in _paragraphs(doc):
+        text = p["text"]
+        if CONTINUES.search(text) or known["months_found"].search(text):
+            continue
+        for span in spans_in(text, doc.lang):
+            # ranges with days are transit stays (checked by date below); the year blocks of "coming years"
+            # without a birth time are not astrological periods
+            if span.dated or (s["id"] == "coming_years" and doc.chart.time_dependent):
+                continue
+            for side, month in (("start", span.start), ("end", span.end)):
+                if month in real_months:
+                    continue
+                if month in edges:
+                    out.append(Issue("A1", f"text_{side}_is_{edges[month]}", s["id"], _short(f"{span.text} | {text}")))
+                elif side == "end" and not doc.chart.time_dependent:
+                    out.append(Issue("A1", "text_end_not_computed", s["id"], _short(f"{span.text} | {text}")))
+        cut = {today + timedelta(days=DAYS_AHEAD): "transit_horizon", today - timedelta(days=DAYS_BACK): "lookback"}
+        for d in full_dates(text, doc.lang):
+            if d in cut:
+                out.append(Issue("A1", f"text_date_is_{cut[d]}", s["id"], _short(f"{d} | {text}")))
+    return out
+
+
+# -- A2 dasha level names ---------------------------------------------------------------------------------------
+@cache
+def _dasha_pattern(lang: str) -> re.Pattern:
+    planets = "|".join(sorted((i18n.planet(p, lang) for p in _PLANETS), key=len, reverse=True))
+    word = r"(?:दशा|dasha\b|Dasha\b)"
+    # "X दशा" or "X-Y दशा": the words महादशा / अंतर्दशा / प्रत्यंतर दशा do not match. A single planet with
+    # "प्रत्यंतर दशा" carries its level.
+    return re.compile(rf"(?:(?:{planets})-)+(?:{planets})(?:\s+प्रत्यंतर|\s+pratyantar)?\s+{word}"
+                      rf"|(?<!-)(?:{planets})\s+{word}")  # fmt: skip
+
+
+_PLANETS = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu")
+
+
+@cache
+def _bare_pair(lang: str) -> re.Pattern:
+    planets = "|".join(sorted((i18n.planet(p, lang) for p in _PLANETS), key=len, reverse=True))
+    return re.compile(rf"<td>((?:{planets})(?:-(?:{planets})){{1,2}})(?=[< ])|दशा: ((?:{planets})-(?:{planets}))"
+                      rf"|dasha: ((?:{planets})-(?:{planets}))")  # fmt: skip
+
+
+def dasha_mentions(text: str, lang: str) -> list[str]:
+    """Dasha mentions in running text that do not name their level."""
+    return [m[0] for m in _dasha_pattern(lang).finditer(text)]
+
+
+def check_a2(doc: Doc) -> list[Issue]:
+    out = []
+    for s, _, p in _paragraphs(doc):
+        out += [Issue("A2", "text_no_level", s["id"], _short(f"{m} | {p['text']}")) for m in
+                dasha_mentions(p["text"], doc.lang)]  # fmt: skip
+    for m in _bare_pair(doc.lang).finditer(doc.html):
+        out.append(Issue("A2", "table_no_level", "pdf", next(g for g in m.groups() if g)))
+    return out
+
+
+# -- A3 one source of truth for windows -------------------------------------------------------------------------
+AREA_SUBJECT = {
+    "career": "career", "money": "money", "learning": "education", "relationships": "marriage", "family": "home",
+    "health_mind": "health", "personality": "personality",
+}  # fmt: skip
+
+
+def statements(doc: Doc) -> list[tuple[str, str, str, tuple[tuple, ...]]]:
+    """(subject, tone, section, ranges) of every dated window statement. Subject "general" is the plan itself."""
+    known, out = _recognisers(doc.lang), []
+    tones = {tone: phrases()["tone"][tone][doc.lang] for tone in ("support", "prepare")}
+    for s, _, p in _paragraphs(doc):
+        for sentence in _sentences(p["text"]):
+            spans = tuple((x.start, x.end) for x in spans_in(sentence, doc.lang))
+            if s["id"] == "plan_12m" or s["id"] == "coming_years":
+                tone = next((t for t, w in tones.items() if w in sentence), None)
+                if not tone:
+                    continue
+                if not spans:  # a month of the plan
+                    found = _date_pattern(doc.lang).search(sentence.translate(_ASCII))
+                    if not found:
+                        continue
+                    month = int(found[3]), _months(doc.lang)[found[2]]
+                    spans = ((month, _plus_months(month, 1)),)
+                out.append(("general", tone, s["id"], spans))
+                continue
+            if not spans:
+                continue
+            if known["best_periods"].search(sentence):
+                area = (p.get("basis_refs") or ["personality_overall"])[0].rsplit("_", 1)[0]
+                out.append((AREA_SUBJECT.get(area, area), "support", s["id"], spans))
+            elif s["id"].startswith("question_"):
+                tone = "prepare" if known["windows_slow"].search(sentence) else "support"
+                if known["now"].search(sentence):
+                    continue
+                if not (known["windows_good"].search(sentence) or known["windows_slow"].search(sentence)
+                        or any(known[k].search(p["text"]) for k in known if k.endswith("_found"))):  # fmt: skip
+                    continue
+                out.append((s.get("topic") or "timing", tone, s["id"], spans))
+    return out
+
+
+def check_a3(doc: Doc) -> list[Issue]:
+    out = []
+    told = statements(doc)
+    by_label: dict[tuple[str, str], dict[tuple, str]] = {}
+    for subject, tone, section, spans in told:
+        if subject != "general":
+            by_label.setdefault((subject, tone), {}).setdefault(spans, section)
+    for (subject, tone), versions in by_label.items():
+        if len(versions) > 1:
+            text = " / ".join(f"{sec}: " + ", ".join(f"{a}..{b}" for a, b in sp) for sp, sec in versions.items())
+            out.append(Issue("A3", "label_two_ranges", f"{subject}:{tone}", _short(text)))
+    general: dict[tuple[int, int], dict[str, str]] = {}
+    for subject, tone, section, spans in told:
+        if subject == "general":
+            for a, b in spans:
+                for month in _between(a, b):
+                    general.setdefault(month, {})[tone] = section
+    for month, seen in sorted(general.items()):
+        if len(seen) > 1:
+            out.append(Issue("A3", "month_two_tones_in_plan", str(month), f"{seen}"))
+            break
+    for subject, tone, section, spans in told:
+        if subject == "general":
+            continue
+        other = "prepare" if tone == "support" else "support"
+        clash = [m for a, b in spans for m in _between(a, b) if other in general.get(m, {})
+                 and tone not in general.get(m, {})]  # fmt: skip
+        if clash:
+            text = f"{section} calls {clash[0]} {tone} for {subject}; {general[clash[0]][other]} calls it {other}"
+            out.append(Issue("A3", "window_against_plan", section, text))
+    return out
+
+
+# -- A4 report date ---------------------------------------------------------------------------------------------
+MAJORITY = re.compile(r"बहुतांश महिना|महिन्याचा मोठा भाग|महीने का (?:अधिकांश|बड़ा) हिस्सा|most of the month", re.I)
+
+
+def check_a4(doc: Doc) -> list[Issue]:
+    out, chart, today = [], doc.chart, doc.report.as_of
+    running = [] if chart.time_dependent else [p.lord for p in chart.running_dasha(today)]
+    if doc.part1["header"]["dasha"] != running[:2]:
+        out.append(Issue("A4", "header_dasha_stale", "header", f"{doc.part1['header']['dasha']} != {running[:2]}"))
+    for key in ("dashas", "pratyantar"):
+        for row in doc.part1[key]:
+            is_now = row["start"] <= str(today) < row["end"]
+            if row["current"] != is_now:
+                out.append(Issue("A4", "current_flag_wrong", key, f"{row['lords']} {row['start']}"))
+    first = doc.report.months[0]
+    plan = next((s for s in doc.sections if s["id"] == "plan_12m"), None)
+    if not plan:
+        return out
+    if first.start != today:
+        out.append(Issue("A4", "first_month_before_report_date", "plan_12m",
+                         f"report date {today}, plan starts {first.start}"))  # fmt: skip
+    if not chart.time_dependent and first.dasha and first.dasha[-1] != running[-1]:
+        what = f"on {today} pratyantar {running[-1]}, the plan tells {first.dasha[-1]} (of the 15th)"
+        out.append(Issue("A4", "first_month_not_running_period", "plan_12m", what))
+    for month, p in zip(doc.report.months, plan["paragraphs"], strict=False):
+        if MAJORITY.search(p["text"]):
+            out.append(Issue("A4", "majority_of_month", "plan_12m", _short(p["text"])))
+        if chart.time_dependent:
+            continue
+        changes = [
+            x.start for m in chart.timeline for a in m.children for x in a.children
+            if max(month.start, today) < x.start < month.end
+        ]  # fmt: skip
+        missing = [d for d in changes if d not in full_dates(p["text"], doc.lang)]
+        if missing:
+            out.append(Issue("A4", "change_inside_month_not_shown", "plan_12m",
+                             _short(f"changes on {missing[0]} | {p['text']}")))  # fmt: skip
+    return out
+
+
+# -- A5 internal scoring ----------------------------------------------------------------------------------------
+ENGINE_LABELS = ("steps", "work")
+
+
+def check_a5(doc: Doc) -> list[Issue]:
+    out = []
+    if i18n.t("focusScores", doc.lang) in doc.html:
+        out.append(Issue("A5", "score_table_printed", "pdf", i18n.t("focusScores", doc.lang)))
+    for row in doc.part1["focus"]:
+        codes = Counter(r["code"] for r in row["reasons"])
+        out.append(Issue("A5", "score_sent_to_app", "part1.focus", f"{row['id']}: score {row['score']}"))
+        if codes["dasha"] > 1:
+            what = f"{row['id']}: '{i18n.t('score_dasha', doc.lang)}' listed {codes['dasha']} times"
+            out.append(Issue("A5", "dasha_levels_same_label", "part1.focus", what))
+        if codes["own_or_exalted"]:
+            out.append(Issue("A5", "dignity_points_name_no_sign", "part1.focus",
+                             f"{row['id']}: '{i18n.t('score_own_or_exalted', doc.lang)}'"))  # fmt: skip
+    labels = [connectives(doc.lang)["reason"][k] for k in ENGINE_LABELS]
+    for s, _, p in _paragraphs(doc):
+        for label in labels:
+            for _ in range(p["text"].count(f"({label})")):
+                out.append(Issue("A5", "engine_label_in_text", s["id"], _short(p["text"])))
+    return out
+
+
+# -- A6 dignity wording -----------------------------------------------------------------------------------------
+VAGUE_DIGNITY = re.compile(
+    r"own or exalted|own/exalted|स्व(?:राशी|राशि)\s*(?:/|किंवा|या)\s*(?:उच्च)|अपनी या उच्च|स्वतःची किंवा उच्च", re.I
+)
+_DIGNITY_TERM = {"own": "own_sign", "friend": "friend_sign", "enemy": "enemy_sign", "neutral": "neutral_sign"}
+
+
+def check_a6(doc: Doc) -> list[Issue]:
+    out = []
+    for s, _, p in _paragraphs(doc):
+        out += [Issue("A6", "own_or_exalted_text", s["id"], _short(p["text"])) for _ in
+                VAGUE_DIGNITY.finditer(p["text"])]  # fmt: skip
+    if VAGUE_DIGNITY.search(doc.html):
+        out.append(Issue("A6", "own_or_exalted_table", "pdf", VAGUE_DIGNITY.search(doc.html)[0]))
+    for row in doc.part1["planets"]:
+        p = doc.chart.planets[row["id"]]
+        real = dignity(row["id"], p.sign, p.degree)
+        if row["dignity"] != _DIGNITY_TERM.get(real, real):
+            out.append(Issue("A6", "dignity_wrong", "part1.planets", f"{row['id']}: {row['dignity']} != {real}"))
+    return out
+
+
+# -- A7 explainable scores --------------------------------------------------------------------------------------
+def inversions(rows: list[dict]) -> list[tuple[dict, dict]]:
+    """For each house that scores below a house with fewer bindus, the worst such pair (higher bindus first)."""
+    out = []
+    for a in rows:
+        worse = [b for b in rows if b["sav"] < a["sav"] and b["score"] > a["score"]]
+        if worse:
+            out.append((a, max(worse, key=lambda b: b["score"] - a["score"])))
+    return out
+
+
+def score_key_shown(html: str, lang: str) -> bool:
+    """A line under the house-score heading that says what the /10 is made of."""
+    start = html.find(i18n.t("houseScores", lang))
+    block = html[start : html.find("</div>", start)] if start >= 0 else ""
+    return "<p" in block
+
+
+def check_a7(doc: Doc) -> list[Issue]:
+    if score_key_shown(doc.html, doc.lang):
+        return []
+    return [
+        Issue("A7", "more_bindus_lower_score", f"house {a['house']}",
+              f"house {a['house']}: {a['sav']} points {a['score']}/10; house {b['house']}: {b['sav']} points "
+              f"{b['score']}/10; no key printed")  # fmt: skip
+        for a, b in inversions(doc.part1["house_scores"])
+    ]
+
+
+# -- sentences and the library ----------------------------------------------------------------------------------
+def _key(text: str) -> str:
+    return re.sub(r"[\W_]+", "", text, flags=re.UNICODE).casefold()
+
+
+@cache
+def reverse_library(lang: str) -> dict[str, str]:
+    """Normalised library sentence -> entry key."""
+    return {_key(v): key for key, entry in library(lang).items() for band in BANDS for v in entry[band]}
+
+
+_BRACKET = re.compile(r"\s*\(([^()]*(?:\([^()]*\))?[^()]*)\)(?=\s*[.।!?]?$)")
+
+
+def split_sentence(sentence: str, lang: str) -> tuple[str, str, str]:
+    """(connector, body, factor in brackets)."""
+    link = next((x for x in connectives(lang)["links"] if sentence.startswith(x)), "")
+    rest = sentence[len(link) :]
+    found = _BRACKET.search(rest)
+    factor = found[1] if found else ""
+    body = rest[: found.start()] + rest[found.end() :] if found else rest
+    return link, body, factor
+
+
+# -- A8 question answers ----------------------------------------------------------------------------------------
+SUBJECTS = ("career", "money", "education", "marriage", "children", "home", "health", "travel")
+ALLIED = {
+    "money": {"money", "trading"}, "trading": {"money", "trading"}, "home": {"home"}, "spiritual": {"spiritual"},
+    "timing": set(SUBJECTS),
+}  # fmt: skip
+# A8 type -> the topic that must answer it, and the divisional chart its answer must draw on
+TYPE_TOPIC = {
+    "career": "career", "job_change": "job_change", "business": "business", "money": "money",
+    "marriage": "marriage", "education": "education", "health_habits": "health", "property": "home",
+    "foreign_travel": "travel", "children": "children",
+}  # fmt: skip
+TYPE_VARGA = {"career": "D10", "job_change": "D10", "business": "D10", "marriage": "D9", "property": "D4",
+              "children": "D7", "education": "D24"}  # fmt: skip
+VARGA_WORDS = {
+    "D4": r"D4\b|चतुर्थांश", "D7": r"D7\b|सप्तमांश", "D9": r"D9\b|नवांश|navamsa",
+    "D10": r"D10\b|दशमांश|dasamsa|dashamsha", "D24": r"D24\b|चतुर्विंशांश|सिद्धांश",
+}  # fmt: skip
+
+
+def other_subjects(sentence: str, topic: str, lang: str) -> list[str]:
+    """Subjects a sentence speaks of that the question did not ask about (heuristic: subjects.yaml words)."""
+    allowed = ALLIED.get(topic, {topic})
+    if topic in ("spiritual", "timing"):
+        return []
+    return [s for s in SUBJECTS if s not in allowed and topics_of.on_subject(sentence, s, lang)]
+
+
+def question_sections(doc: Doc) -> list[tuple[int, dict]]:
+    return [(int(s["id"].split("_")[1]), s) for s in doc.sections if s["id"].startswith("question_")]
+
+
+def check_a8(doc: Doc) -> list[Issue]:
+    out, lang = [], doc.lang
+    known, reverse = _recognisers(lang), reverse_library(lang)
+    windows: dict[tuple, str] = {}
+    steps = connectives(lang)["reason"]["steps"]
+    for number, s in question_sections(doc):
+        sid, topic = s["id"], s.get("topic") or "timing"
+        asked = (doc.asked or {}).get(number, "")
+        paragraphs = [p["text"] for p in s["paragraphs"]]
+        first = paragraphs[0]
+        if known["intro"].search(first) or known["choose"].search(first):
+            out.append(Issue("A8", "no_direct_answer_first", sid, _short(first)))
+        if asked and TYPE_TOPIC[asked] != topic:
+            out.append(Issue("A8", "type_has_no_own_factor_set", sid, f"asked {asked}, answered as {topic}"))
+        ranges, practical, dated = [], False, False
+        for text in paragraphs:
+            practical = practical or f"({steps})" in text
+            dated = dated or bool(_date_pattern(lang).search(text.translate(_ASCII)))
+            if not known["now"].search(text):
+                ranges += [(x.start, x.end) for x in spans_in(text, lang)]
+            for sentence in _sentences(text):
+                _, body, _ = split_sentence(sentence, lang)
+                key = reverse.get(_key(body))
+                if not key or key == f"topic_{topic}":
+                    continue
+                if others := other_subjects(body, topic, lang):
+                    out.append(Issue("A8", "other_subject_sentence", f"{sid}:{topic}",
+                                     _short(f"[{key} -> {','.join(others)}] {sentence}")))  # fmt: skip
+        if not dated:
+            out.append(Issue("A8", "no_timing", sid, f"{asked or topic}: no date in the answer"))
+        if not practical:
+            out.append(Issue("A8", "no_practical_step", sid, asked or topic))
+        if (varga := TYPE_VARGA.get(asked)) and not re.search(VARGA_WORDS[varga], " ".join(paragraphs), re.I):
+            out.append(Issue("A8", "divisional_chart_not_used", sid, f"{asked}: no {varga}"))
+        if ranges:
+            found = windows.setdefault(tuple(sorted(ranges)), f"{sid}:{topic}")
+            if found.split(":")[1] != topic:
+                what = f"{sid}:{topic} has the windows of {found}"
+                out.append(Issue("A8", "same_windows_for_other_topic", sid, what))
+    return out
+
+
+# -- A9 section discipline --------------------------------------------------------------------------------------
+SECTION_SUBJECTS = {
+    "career": {"career"}, "money": {"money", "trading"}, "learning": {"education"},
+    "family": {"home", "marriage", "children"}, "health_mind": {"health", "spiritual"},
+}  # fmt: skip
+
+
+def check_a9(doc: Doc) -> list[Issue]:
+    """Heuristic until library sentences carry topic tags: a library sentence in a section that speaks of another
+    section's subject and of none of its own."""
+    out, lang, reverse = [], doc.lang, reverse_library(doc.lang)
+    for s, _, p in _paragraphs(doc):
+        allowed = SECTION_SUBJECTS.get(s["id"])
+        if not allowed:
+            continue
+        for sentence in _sentences(p["text"]):
+            _, body, _ = split_sentence(sentence, lang)
+            key = reverse.get(_key(body))
+            if not key or key.startswith(("work_", "hours_")):
+                continue
+            spoken = [t for t in (*SUBJECTS, "trading", "spiritual") if topics_of.on_subject(body, t, lang)]
+            if spoken and not allowed & set(spoken):
+                out.append(Issue("A9", "off_topic_sentence", s["id"],
+                                 _short(f"[{key} -> {','.join(spoken)}] {sentence}")))  # fmt: skip
+    family = next((s for s in doc.sections if s["id"] == "family"), None)
+    if family and not any(x["id"] in ("partnership", "marriage", "relationships") for x in doc.sections):
+        partner = [p for p in family["paragraphs"] if "relationships_overall" in (p.get("basis_refs") or [])]
+        if partner:
+            out.append(Issue("A9", "partnership_without_heading", "family", _short(partner[0]["text"])))
+    return out
+
+
+# -- A10 narrator quality ---------------------------------------------------------------------------------------
+TIPS = {
+    "en": {"sleep": r"\bsleep|\bbedtime", "exercise": r"\bexercise|\bworkout|\bwalk\b|\bstretch",
+           "phone": r"\bphone|\bscreen|\bdigital break|\boffline", "meditation": r"\bmeditat|\bbreathing"},
+    "mr": {"sleep": r"झोप", "exercise": r"व्यायाम|फेरफटका|चालायला", "phone": r"फोन|मोबाइल|मोबाईल|स्क्रीन",
+           "meditation": r"ध्यान(?!ात)|प्राणायाम"},
+    "hi": {"sleep": r"नींद", "exercise": r"व्यायाम|कसरत|सैर|टहल", "phone": r"फ़ोन|फोन|मोबाइल|स्क्रीन",
+           "meditation": r"ध्यान (?:करें|लगाएँ|का अभ्यास)|मिनट ध्यान|प्राणायाम"},
+}  # fmt: skip
+# told as dated lists, not as readings: the sentence limit does not apply to them
+LISTED = ("plan_12m", "coming_years", "planets_now")
+
+
+def quality(doc: Doc) -> tuple[dict, list[Issue]]:
+    """The score of one report (0..100) with its parts, and the A10 instances."""
+    lang, out = doc.lang, []
+    factors: dict[str, list[tuple[str, str]]] = {}
+    seen: Counter = Counter()
+    tips: Counter = Counter()
+    total = linked_bad = long_sections = repeated = brackets = tip_bad = 0
+    free = tuple(connectives(lang)["reason"][k] for k in ENGINE_LABELS)
+    for s in doc.sections:
+        sentences = [x for p in s["paragraphs"] for x in _sentences(p["text"])]
+        total += len(sentences)
+        links: Counter = Counter()
+        for sentence in sentences:
+            link, body, factor = split_sentence(sentence, lang)
+            if link:
+                links[link] += 1
+            if factor:
+                brackets += 1
+                if factor not in free:
+                    factors.setdefault(factor, []).append((s["id"], sentence))
+            seen[_key(body)] += 1
+            if seen[_key(body)] > 1:
+                repeated += 1
+                out.append(Issue("A10", "repeated_sentence", s["id"], _short(sentence)))
+            for tip, pattern in TIPS[lang].items():
+                if re.search(pattern, body, re.I):
+                    tips[tip] += 1
+                    if s["id"] != "health_mind" or tips[tip] > 1:
+                        tip_bad += 1
+                        out.append(Issue("A10", "lifestyle_tip_outside_health_or_twice", s["id"],
+                                         _short(f"{tip}: {sentence}")))  # fmt: skip
+        dense = sum(links.values()) > len(sentences) / 2
+        twice = [x for x, n in links.items() if n > 1]
+        if dense or twice:
+            linked_bad += 1
+            out.append(Issue("A10", "connectors", s["id"],
+                             f"{sum(links.values())} in {len(sentences)} sentences; repeated: {twice}"))  # fmt: skip
+        if s["id"] not in LISTED and len(sentences) > BODY_LIMIT:
+            long_sections += 1
+            out.append(Issue("A10", "section_too_long", s["id"], f"{len(sentences)} sentences (limit {BODY_LIMIT})"))
+    reused = 0
+    for factor, uses in factors.items():
+        for section, sentence in uses[1:]:
+            reused += 1
+            out.append(Issue("A10", "factor_used_again", section, _short(f"({factor}) x{len(uses)}: {sentence}")))
+    for s, _, p in _paragraphs(doc):
+        for sentence in _sentences(p["text"]):
+            if _BRACKET.search(sentence):
+                out.append(Issue("A10", "factor_in_brackets_after_sentence", s["id"], _short(sentence)))
+    off = sum(1 for i in (*check_a8(doc), *check_a9(doc)) if i.code in ("other_subject_sentence", "off_topic_sentence"))
+    n, k = max(total, 1), max(len(doc.sections), 1)
+    parts = {
+        "repetition": (repeated + tip_bad) / n,
+        "factor_reuse": reused / n,
+        "off_topic": off / n,
+        "brackets": brackets / n,
+        "connectors": linked_bad / k,
+        "long_sections": long_sections / k,
+    }
+    penalty = (100 * (parts["repetition"] + parts["factor_reuse"] + parts["off_topic"])
+               + 20 * parts["brackets"] + 20 * parts["connectors"] + 20 * parts["long_sections"])  # fmt: skip
+    score = round(max(0.0, 100 - penalty), 1)
+    return {"score": score, "sentences": total, **{k: round(v, 3) for k, v in parts.items()}}, out
+
+
+def audit_report(doc: Doc) -> tuple[list[Issue], dict]:
+    """Every instance of A1-A10 in one report, and its quality score."""
+    issues: list[Issue] = []
+    for check in (check_a1, check_a2, check_a3, check_a4, check_a5, check_a6, check_a7, check_a8, check_a9):
+        issues += check(doc)
+    score, more = quality(doc)
+    return issues + more, score
+
+
+__all__ = ["CLASSES", "QUALITY_MIN", "Doc", "Issue", "audit_report", "quality"]
