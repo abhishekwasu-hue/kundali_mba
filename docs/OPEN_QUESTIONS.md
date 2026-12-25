@@ -223,3 +223,15 @@ Decisions the owner must take. Each has a provisional default that is already ap
 | V25 | Consent for properties | The same storage consent as for saved kundlis; withdrawing it with erasure removes the properties too. | Lawyer, if a separate notice is wanted. |
 
 Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH.md`.
+
+## PROMPT 10: question map and practices (`docs/narrator/`)
+
+| # | Question | Default applied | Why |
+|---|---|---|---|
+| B190 | Verdict thresholds, window score, 5-year horizon and 45-day minimum in QUESTION_MAP 0 | As written there, all settings. | No text gives numbers; astrologer to review. |
+| B191 | Rules marked secondary (D4 property, 9th/12th/Rahu for travel, land and trade karakas) | Used, marked secondary in the astrologer view. | Not found in BPHS or Phaladeepika passages checked. |
+| B192 | Show the gemstone information line? | Off (`remedy_gem_info`). | B8 allows information; KUNDLI_RULES section 3 discourages gemstones. |
+| B193 | KUNDLI_RULES section 3 and WRITING_BRIEF forbid rituals; B8 asks for mantra, daan, fasting | Allow them only in the practices section, optional, with the fixed footer; update both texts with the code change. | Owner's later order (PROMPT 10). |
+| B194 | Native review of mantra names, stotra choice and grain names in mr/hi | Unverified flag until reviewed. | Needs an astrologer and native reader. |
+| B195 | BPHS names some stotras only inside fear-laden verses (Mrityunjaya for Saturn) | Name the practice only, never the context. | No-fear rules. |
+| B196 | Career field lists modernise Phaladeepika 5 and drop its unsavoury items | As listed in QUESTION_MAP 1. | Wording is ours; astrologer to confirm. |
