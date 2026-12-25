@@ -69,3 +69,39 @@ Noted, not counted: `get_pstn`/`start_masked_call` (`backend/app/consult/provide
 - Concurrency and race attacks on money routes; WebSocket abuse (read only); load and rate limits behind real proxies.
 - The `/dev/shm` database and tokens used for probing were removed; `evidence/*.py` are the probe scripts (they need
   `lib.py` and a local server).
+
+## Re-review
+
+Verification of 2026-12-25 on `claude/review2-fixes` at 820c394, by a reviewer who wrote none of the fixes. Local
+only: uvicorn and nginx 1.24 on loopback, PostgreSQL 16 and SQLite, fake gateway, dummy people. Nothing was fixed.
+Backend and engine suite with PostgreSQL: all passed (1 skipped). No new critical or major defect.
+
+| ID | Verdict | What was re-run |
+|---|---|---|
+| SECURITY2-1 | verified | nginx with `proxy.conf.template` (TLS removed) and `locations.inc`: 300 KB and 4.9 MB images 201; 6.5 MB 413; 200 KB to other routes and to near-miss paths 413; anonymous upload 413 |
+| SECURITY2-2 | verified (residual gaps, below) | `evidence/llm.py`: no name, birth date, time, place, email or phone in the payload |
+| SECURITY2-3 | verified | notice and legal page (mr/hi/en) list what is sent; no unfilled placeholder |
+| SECURITY2-4 | verified | `evidence/ret.py` at +4000 days: no expired code, stored reply or event body left; payer email and phone never stored; invoices, credit notes, ledger, payments, refunds, wallets, audit log, orders, quotes unchanged; a repeat of a blanked event is still recognised |
+| SECURITY2-5 | verified | rate-limit flood with `?key=`: key in neither log, error log empty |
+| SECURITY2-6 | confirmed not a defect | muhurta without consent: 200 with `id: null`, no row written |
+| SECURITY2-7 | verified | site-file part of the script run with stubs: mode 600 (no real Docker or Caddy) |
+| SECURITY2-8 | verified | texts read and served |
+| SECURITY2-9 | verified | 230 refunds and 250 audit rows with tied times: 3 pages, no gap or repeat; limit 101 and 500 refused; admin money and audit pages in Chromium, "Show more" works |
+
+Migration 0018: up, down to 0017, up again (and down to base) on PostgreSQL and SQLite. At head only blanking
+`raw_enc` and setting `processed_at` are allowed; at 0017 blanking is refused again; delete, rewrite and un-blank
+are always refused; the other append-only triggers are all present.
+
+New or left over, all minor (the text cleaning applies only with `NARRATOR_MODE=llm`):
+
+| ID | Severity | Where | Seen |
+|---|---|---|---|
+| SECURITY2-R1 | minor, new | `narrator/redact.py`, "my name is" rule | two words after "my name" are cut whatever they are: "My name is not on the promotion list" loses "not on"; "मेरा नाम बदलना चाहिए क्या?" and "माझे नाव बदलू का?" lose what is asked |
+| SECURITY2-R2 | minor, new | same, number, date, place rules | amounts of 7 digits or more without commas ("salary 1500000") become "[number removed]"; any full future date ("1 January 2027"), routine times ("6 वाजता", "9:00 to 18:00") and "born in August/India" are cut; "2027 2028" reads as a number |
+| SECURITY2-R3 | minor, residual of SECURITY2-2 | same | still sent: own name with a case ending in the other script (name stored "Rohan", text "रोहनला", "रोहनचे"), which is ordinary Marathi; birth town in an oblique form ("पुण्यात" for पुणे); "RohanDeshpande", "rohan dot d at gmail dot com" (partly), "born at 1030", "साडेदहा वाजता" |
+| SECURITY2-R4 | minor, residual of SECURITY2-4 | `money/events.py` `PERSONAL_KEYS` | a `name` inside a gateway `notes` object is stored (the app itself sends no names in notes) |
+
+Also noted: with `error_log ... crit` nginx no longer records upstream connection failures either; an image between
+5 and 6 MB gets 502 from nginx instead of the API's 413 (the app checks the size first).
+
+Not tested: real Docker, Caddy, TLS, the Claude API (payload only).

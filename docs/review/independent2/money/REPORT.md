@@ -53,3 +53,28 @@ No critical or major defect found. MONEY2-1 to 4 were reproduced; MONEY2-5 is by
 - Android and iOS builds and the native payment sheets; the money screens were not driven in a browser.
 - Production mode end to end (tax and seller refusal is covered by the existing suite only).
 - Route (gateway) astrologer payouts against the real gateway (`razorpay_payouts_live` stays off).
+
+## Re-review
+
+Verification of 2026-12-25 on `claude/review2-fixes` at 820c394, by a reviewer who wrote none of the fixes.
+PostgreSQL 16, fake gateway and store. Nothing was fixed. Backend and engine suite: all passed (1 skipped);
+`app/test/vastu_buy_test.dart` passed. No new critical or major defect.
+
+| ID | Verdict | What was re-run |
+|---|---|---|
+| MONEY2-1 | verified | `attacks_money` I: plan emptied after payment, order cancelled, one refund; wallet payment comes back to the balance; redrawing and buying again works |
+| MONEY2-2 | verified | `attacks_money` F: floor deleted, cancelled and refunded on the first worker pass |
+| MONEY2-3 | verified | `attacks_money` E: one paid order only, third buy 409. Its full refund of the first payment now fails because that order is replaced and already refunded (expected) |
+| MONEY2-4 | verified | `attacks_utr` 409 `duplicateReference`; also partner first then astrologer, and both at once on PostgreSQL with differently spelled references: one paid |
+| MONEY2-5 | unchanged (owner decision) | the question is now OPEN_QUESTIONS B164, not B159 as the status above says |
+
+Retries under the one-open-purchase rule, all allowed (201): after `payment.failed`, after the quote expired, after
+a full refund of a queued order, after a staff refund of a `failed` order, after the automatic refund. A late capture
+of a replaced order is refunded. While an order is `failed` with the money still held, buying is refused (409
+`reportOrdered`) until staff refund it.
+
+Minor, by reading `app/lib/screens/vastu/report.dart`: after a closed checkout, leaving the tab and returning hides
+the buy button until the quote expires (15 minutes), although the server would accept a new order. The text shown
+says to try again in a little while.
+
+Not tested: real gateways, Play, the app's payment sheet.
