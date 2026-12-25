@@ -37,7 +37,7 @@ No critical or major defect found. MONEY2-1 to 4 were reproduced; MONEY2-5 is by
 | MONEY2-2 | minor | `backend/app/money/reports.py:73-81`, `vastu/report.py:391` | Order; capture; delete the floor; run the worker 5 times. | Money back, or the buyer able to fix it. Actual: order `failed`, payment `paid`, no refund; only alert `reportFailed`, staff must act. **Fixed in 5f9523f: cancelled and refunded on the worker's first try.** |
 | MONEY2-3 | minor | `backend/app/vastu/orders.py:38-72`; `app/lib/screens/vastu/report.dart:138,210,230-260` | Order the report; before the capture arrives the offer still says on sale with no orders; order again; capture both. A third order is accepted while two are queued. | One open purchase per property. Actual: two paid payments for the same report. In the app, `_paid` is held in the widget only, so leaving the tab before the webhook arrives shows the buy button again (by reading the code; not run in the app). **Fixed in 5f9523f: one open purchase per property (server), no buy button while an order waits or is queued (app).** |
 | MONEY2-4 | minor | `backend/app/consult/models.py:277`, `backend/app/store/models.py:116` | Mark an astrologer bank payout paid with UTR555001, then release a puja partner payout with the same UTR. | "A reference pays one payout only" (money_core.md). Actual: both `paid`; uniqueness is per table. A mistyped UTR can mark a payee paid with no transfer. **Fixed in 5f9523f: a reference is looked up across both payout tables under an advisory lock.** |
-| MONEY2-5 | minor | `config/consult.yaml:20` | By reading: `commission_bps: 3000` is shipped and applies to every session if consultations are switched on without setting it. | Commission is an owner decision still open (OPEN_QUESTIONS B86, line 139); no invented value, as for puja commission (none until set). Actual: 30% by default. **Not changed (owner decision); asked in OPEN_QUESTIONS B159, 5f9523f.** |
+| MONEY2-5 | minor | `config/consult.yaml:20` | By reading: `commission_bps: 3000` is shipped and applies to every session if consultations are switched on without setting it. | Commission is an owner decision still open (OPEN_QUESTIONS B86, line 139); no invented value, as for puja commission (none until set). Actual: 30% by default. **Not changed (owner decision); asked in OPEN_QUESTIONS B164, 5f9523f.** |
 
 ## Notes (not defects)
 
@@ -66,7 +66,7 @@ PostgreSQL 16, fake gateway and store. Nothing was fixed. Backend and engine sui
 | MONEY2-2 | verified | `attacks_money` F: floor deleted, cancelled and refunded on the first worker pass |
 | MONEY2-3 | verified | `attacks_money` E: one paid order only, third buy 409. Its full refund of the first payment now fails because that order is replaced and already refunded (expected) |
 | MONEY2-4 | verified | `attacks_utr` 409 `duplicateReference`; also partner first then astrologer, and both at once on PostgreSQL with differently spelled references: one paid |
-| MONEY2-5 | unchanged (owner decision) | the question is now OPEN_QUESTIONS B164, not B159 as the status above says |
+| MONEY2-5 | unchanged (owner decision) | the question is now OPEN_QUESTIONS B164, not B164 as the status above says |
 
 Retries under the one-open-purchase rule, all allowed (201): after `payment.failed`, after the quote expired, after
 a full refund of a queued order, after a staff refund of a `failed` order, after the automatic refund. A late capture
