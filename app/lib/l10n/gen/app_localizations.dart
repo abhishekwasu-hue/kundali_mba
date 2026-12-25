@@ -391,6 +391,18 @@ abstract class AppLocalizations {
   /// **'On your birth day these change with the hour: {items}.'**
   String timeUnknownDiffers(String items);
 
+  /// No description provided for @strengthNeedsTime.
+  ///
+  /// In en, this message translates to:
+  /// **'Shadbala and the strong or to-nurture verdicts of the planets depend on the birth time, so they are not given.'**
+  String get strengthNeedsTime;
+
+  /// No description provided for @lagnaPoint.
+  ///
+  /// In en, this message translates to:
+  /// **'ascendant'**
+  String get lagnaPoint;
+
   /// No description provided for @timeApproxDiffers.
   ///
   /// In en, this message translates to:

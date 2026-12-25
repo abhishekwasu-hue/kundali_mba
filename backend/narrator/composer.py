@@ -21,8 +21,8 @@ from backend.findings.builder import (
     Timing,
     _antardashas,
     _without,
+    antardasha_tone,
     house_from_moon,
-    period_tone,
     transit_months,
     transit_sign,
 )
@@ -94,6 +94,11 @@ def periods(timings: list[Timing], tone: str, lang: str, limit: int = 3, min_day
             merged.append([t.start, t.end])
     spans = [f"{i18n.month_year(a, lang)} - {i18n.month_year(b, lang)}" for a, b in merged if (b - a).days >= min_days]
     return ", ".join(spans[:limit])
+
+
+def _middle(start: date) -> date:
+    """About six months after the start of a year of the coming-years section."""
+    return start.replace(month=(start.month + 5) % 12 + 1, year=start.year + (start.month > 6))
 
 
 def band_of(value: float) -> str:
@@ -403,13 +408,32 @@ class _Composer:
     def saturn(self) -> list[Paragraph]:
         for f in self.report.findings:
             if f.id.startswith("saturn_"):
-                kind, span = f.plain_key.split(".")[1], f.timing[0]
+                kind, spans = f.plain_key.split(".")[1], f.timing
+                today = self.report.as_of
                 label = i18n.name("terms", kind, self.lang)
-                dates = f"{i18n.month_year(span.start, self.lang)} - {i18n.month_year(span.end, self.lang)}"
-                sentence = self.phrase("saturn", kind).rstrip(".।")
+
+                def dates(start: date, end: date) -> str:
+                    return f"{i18n.month_year(start, self.lang)} - {i18n.month_year(end, self.lang)}"
+
+                running = any(t.start <= today < t.end for t in spans)
+                sentence = self.phrase("saturn", kind if running else f"{kind}_ahead").rstrip(".।")
+                told = f"{label}: {dates(spans[0].start, spans[-1].end)}"
+                breaks = [
+                    dates(a.end, b.start)
+                    for a, b in zip(spans, spans[1:], strict=False)
+                    if b.start > today and (b.start - a.end).days > 31
+                ]
+                if breaks:
+                    told += "; " + self.phrase("saturn", "break").format(breaks=", ".join(breaks))
                 stop = "।" if self.lang == "hi" else "."
-                return [Paragraph(text=f"{sentence} ({label}: {dates}){stop}", basis_refs=[f.id])]
+                return [Paragraph(text=f"{sentence} ({told}){stop}", basis_refs=[f.id])]
         return []
+
+    def saturn_windows(self) -> list[tuple[date, date]]:
+        if self.report.saturn:
+            return [(t.start, t.end) for t in self.report.saturn]
+        # a report stored before all returns were kept
+        return [(t.start, t.end) for f in self.report.findings if f.id.startswith("saturn_") for t in f.timing]
 
     def question(self, question: Question) -> Section:
         lang = self.lang
@@ -530,23 +554,40 @@ class _Composer:
         if self.chart.time_dependent:
             return self.transit_windows(houses)
         end = self.today.replace(year=self.today.year + 5, day=1)
-        return [
+        found = [
             Timing(start=max(a.start, self.today), end=a.end, dasha=[m.lord, a.lord],
-                   tone=period_tone(self.chart, [m.lord, a.lord]))
+                   tone=antardasha_tone(self.chart, m, a, self.today, self.saturn_windows()))
             for m, a in _antardashas(self.chart, self.today, end)
             if connected(self.chart, a.lord, list(houses))
         ]  # fmt: skip
+        return found
 
     def transit_windows(self, houses: tuple[int, ...]) -> list[Timing]:
-        saturn = [(f.timing[0].start, f.timing[0].end) for f in self.report.findings if f.id.startswith("saturn_")]
+        saturn = self.saturn_windows()
+        years = self.year_tones()
         wanted = {(self.chart.moon_sign + n - 1) % 12 for n in houses}
         out = []
         for m in transit_months(self.chart, self.today, 60, saturn):
             sign = transit_sign("jupiter", m.start.replace(day=25))
             if wanted & {sign, *aspected_signs("jupiter", sign)}:
                 slow = any(a < m.end and b > m.start for a, b in saturn)
+                # a month of a year that "coming years" calls a time to prepare is not offered as favourable
+                slow = slow or any(y.tone == "prepare" and y.start <= m.start < y.end for y in years)
                 update = {"start": max(m.start, self.today), "tone": "prepare" if slow else "support"}
                 out.append(m.model_copy(update=update))
+        return out
+
+    def year_tones(self) -> list[Timing]:
+        """The four years after the month plan, each with its tone, from Jupiter and Saturn over the Moon sign."""
+        out = []
+        begin = self.report.months[-1].end
+        saturn = self.saturn_windows()
+        for k in range(4):
+            start, end = (begin.replace(year=begin.year + k + i) for i in (0, 1))
+            jupiter = house_from_moon(self.chart, "jupiter", _middle(start))
+            slow = any(a < end and b > start for a, b in saturn)
+            tone = "support" if jupiter in JUPITER_GOOD and not slow else "prepare"
+            out.append(Timing(start=start, end=end, dasha=[], tone=tone))
         return out
 
     def transit_plan(self) -> list[Paragraph]:
@@ -563,17 +604,11 @@ class _Composer:
     def transit_years(self) -> list[Paragraph]:
         """Four years after the month plan from Jupiter and Saturn over the Moon sign."""
         out = []
-        begin = self.report.months[-1].end
-        saturn = [(f.timing[0].start, f.timing[0].end) for f in self.report.findings if f.id.startswith("saturn_")]
-        for k in range(4):
-            start, end = (begin.replace(year=begin.year + k + i) for i in (0, 1))
-            mid = start.replace(month=(start.month + 5) % 12 + 1, year=start.year + (start.month > 6))
-            houses = {p: house_from_moon(self.chart, p, mid) for p in ("jupiter", "saturn")}
-            slow = any(a < end and b > start for a, b in saturn)
-            tone = "support" if houses["jupiter"] in JUPITER_GOOD and not slow else "prepare"
+        for year in self.year_tones():
+            houses = {p: house_from_moon(self.chart, p, _middle(year.start)) for p in ("jupiter", "saturn")}
             text = self.phrase("text", "year_transit").format(
-                start=i18n.month_year(start, self.lang), end=i18n.month_year(end, self.lang),
-                tone=self.phrase("tone", tone))  # fmt: skip
+                start=i18n.month_year(year.start, self.lang), end=i18n.month_year(year.end, self.lang),
+                tone=self.phrase("tone", year.tone))  # fmt: skip
             sentences = [self.sentence(self.gochara(p, "moon", n)) for p, n in houses.items()]
             out.append(Paragraph(text=" ".join(filter(None, [text, *sentences]))))
         return out
@@ -600,7 +635,7 @@ class _Composer:
             else:  # a new period begins: say what its lord brings, from the houses it rules or sits in
                 ruled = [n for n in range(1, 13) if lord_of(self.chart, n) == lord]
                 key = f"antar_rules_{ruled[0]}" if ruled else f"antar_in_{self.house(lord)}"
-                item = Item(key, band_of(self.strength(lord)), self.why("dasha", dasha=self.planet(lord)))
+                item = Item(key, band_of(self.strength(lord)), self.why("pratyantar", dasha=self.planet(lord)))
             previous = lord
             if extra := self.sentence(item):
                 text += " " + extra
@@ -614,7 +649,7 @@ class _Composer:
         end = self.report.phases[-1].end
         phases = [
             Timing(start=max(a.start, begin), end=min(a.end, end), dasha=[m.lord, a.lord],
-                   tone=period_tone(self.chart, [m.lord, a.lord]))
+                   tone=antardasha_tone(self.chart, m, a, self.today, self.saturn_windows()))
             for m, a in _antardashas(self.chart, begin, end)
         ]  # fmt: skip
         phases = [p for p in phases if (p.end - p.start).days >= 30]

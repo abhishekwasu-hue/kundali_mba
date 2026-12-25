@@ -235,7 +235,8 @@ class _ChartsState extends ConsumerState<ChartsScreen> {
             if (d != 0) {
               return Column(
                 children: [
-                  if (chart['time_unknown'] == true) Text(l.accUnknown),
+                  // D1 only: the server refuses the other divisions without a birth time
+                  if (chart['time_unknown'] == true) Text(l.timeUnknownNote),
                   KundliChart(data: chart, lang: lang, south: _south, title: name(d)),
                 ],
               );

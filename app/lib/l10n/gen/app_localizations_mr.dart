@@ -163,6 +163,13 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String get strengthNeedsTime =>
+      'षड्बळ आणि ग्रहांची बलवान / जोपासण्याजोगी ही नोंद जन्मवेळेवर अवलंबून असते, म्हणून ती दिलेली नाही.';
+
+  @override
+  String get lagnaPoint => 'लग्न';
+
+  @override
   String timeApproxDiffers(String items) {
     return 'जन्मवेळ अंदाजे आहे. १५ मिनिटे आधी किंवा नंतर धरल्यास हे बदलते: $items. कृपया वेळ एकदा तपासा.';
   }

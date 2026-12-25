@@ -81,3 +81,13 @@ All were reproduced by running the engine or API. Where the screen is named from
   empty), and PyJHora is known to differ.
 - Yogini and Char dasha numerically (code read only); festivals; horoscope text; LLM narration (no key).
 - Marathi and Hindi wording quality; astrologer consultation flow (not in this area).
+
+## Status of the defects
+
+| ID | Status |
+|---|---|
+| AST2-1 | fixed in 4c53f08. Month lists in `config/muhurta.yaml`; astrologer to confirm (OPEN_QUESTIONS B162). |
+| AST2-2 | fixed in fdc393d. Without a birth time only D1 is given; other divisions answer 422 `birthTimeNeeded`. |
+| AST2-3 | fixed in fdc393d. No Shadbala or strength verdict in API, app or PDF; report points and strengths no longer use Shadbala or the navamsa. |
+| AST2-4 | fixed in eafa914, with 09e19b0 for one tone across sections (B163). |
+| AST2-5 | fixed in 698b6eb (wording only). |

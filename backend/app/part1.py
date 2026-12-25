@@ -41,7 +41,7 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
          "current": p.start <= today < p.end}
         for m in timeline for a in m.children for p in a.children if p.end > today and p.start < year_end
     ]  # fmt: skip
-    status = next((s for s in transits.saturn_periods if s.current), None)
+    status = next((e for e in transits.saturn_episodes if any(s.current for s in e.stays)), None)
     # no birth time: no lagna and no lagna chart is given out, the Moon chart leads
     base = chart.moon_sign if unknown else chart.lagna.sign
     signs = {p: chart.planets[p].sign for p in PLANETS}
@@ -70,12 +70,13 @@ def build_part1(chart: Chart, transits: Transits, report: Report, lang: str) -> 
                 "house": p.house, "lord_of": p.lord_of, "dignity": _DIGNITY.get(p.dignity, p.dignity),
                 "retrograde": p.retrograde,
                 "combust": p.combust,
-                "strong": None if p.id not in SEVEN else chart.shadbala[p.id].ratio >= 1,
+                # Shadbala changes with the hour: no verdict without a birth time
+                "strong": None if unknown or p.id not in SEVEN else chart.shadbala[p.id].ratio >= 1,
             }  # fmt: skip
             for p in chart.planets.values()
         ],
         "sav": {"by_house": chart.sav, "total": sum(chart.sav), "lagna_sign": base},
-        "shadbala": [{"id": p, "ratio": round(chart.shadbala[p].ratio, 2)} for p in SEVEN],
+        "shadbala": [] if unknown else [{"id": p, "ratio": round(chart.shadbala[p].ratio, 2)} for p in SEVEN],
         "house_scores": [
             {"house": n, "sav": chart.sav_by_sign[_sign_of(chart, n)], "score": score,
              "line": house_lines[_house_band(chart.sav_by_sign[_sign_of(chart, n)])][lang]}

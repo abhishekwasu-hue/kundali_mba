@@ -61,6 +61,7 @@ class Report(BaseModel):
     months: list[Timing]  # one per month for the next 12 months
     phases: list[Timing]  # 4-6 phases up to 10 years ahead
     transit: TransitAnalysis | None = None  # today's planets and the focus planets; absent in old stored reports
+    saturn: list[Timing] = []  # every stay of Saturn still ahead that belongs to a Sade Sati or Ashtama Shani
 
     def by_id(self) -> dict[str, Finding]:
         return {f.id: f for f in self.findings}
@@ -106,6 +107,23 @@ def _without(timings: list[Timing], windows: list[tuple[date, date]]) -> list[Ti
             ]
         out += [t.model_copy(update={"start": a, "end": b}) for a, b in parts if (b - a).days >= 30]
     return out
+
+
+def mostly_saturn(start: date, end: date, windows: list[tuple[date, date]]) -> bool:
+    """More than half of the stretch lies in Saturn's periods: it is not called favourable."""
+    covered = sum(max((min(end, finish) - max(start, begin)).days, 0) for begin, finish in windows)
+    return 2 * covered > (end - start).days
+
+
+def antardasha_tone(
+    chart: Chart, maha: DashaPeriod, antar: DashaPeriod, today: date, windows: list[tuple[date, date]]
+) -> Tone:
+    """One tone for one antardasha, wherever the report speaks of it: judged over all of it that is still ahead, so
+    that a section that shows only a part of it does not tell it differently."""
+    tone = period_tone(chart, [maha.lord, antar.lord])
+    if tone == "support" and mostly_saturn(max(antar.start, today), antar.end, windows):
+        return "prepare"
+    return tone
 
 
 def _antardashas(chart: Chart, start: date, end: date) -> list[tuple[DashaPeriod, DashaPeriod]]:
@@ -160,14 +178,14 @@ def monthly_plan(chart: Chart, today: date, windows: list[tuple[date, date]] = (
     return out
 
 
-def long_phases(chart: Chart, today: date) -> list[Timing]:
+def long_phases(chart: Chart, today: date, windows: list[tuple[date, date]] = ()) -> list[Timing]:
     """Antardashas of the next ten years, neighbours merged until at most six remain. None without a birth time."""
     if chart.time_dependent:
         return []
     end = today.replace(year=today.year + 10, day=min(today.day, 28))
     phases = [
         Timing(start=max(a.start, today), end=min(a.end, end), dasha=[m.lord, a.lord],
-               tone=period_tone(chart, [m.lord, a.lord]))
+               tone=antardasha_tone(chart, m, a, today, windows))
         for m, a in _antardashas(chart, today, end)
     ]  # fmt: skip
     while len(phases) > 6:
@@ -216,8 +234,10 @@ def _area(chart: Chart, transits: Transits, name: str, spec: dict, today: date) 
         agree = vote(natal) != 0 and vote(natal) == vote(lord_value)
     polarity = "attention" if strength < limits["attention"] else "strength"
     remedies = AREA_REMEDIES[name]
+    windows = [(s.start, s.end) for s in transits.saturn_periods]
     timing = [
-        Timing(start=max(a.start, today), end=a.end, dasha=[m.lord, a.lord], tone=period_tone(chart, [m.lord, a.lord]))
+        Timing(start=max(a.start, today), end=a.end, dasha=[m.lord, a.lord],
+               tone=antardasha_tone(chart, m, a, today, windows))
         for m, a in _antardashas(chart, today, today.replace(year=today.year + 5, day=1))
         if connected(chart, a.lord, houses) and not chart.time_dependent
     ]
@@ -295,24 +315,35 @@ def build(chart: Chart, transits: Transits, today: date | None = None) -> Report
     for name, spec in config()["areas"].items():
         findings += _area(chart, transits, name, spec, today)
     findings += _yogas(chart, today)
-    for s in transits.saturn_periods:
-        if s.current or (s.start - today).days < 365:
+    for e in transits.saturn_episodes:
+        # told when it runs now or starts within a year, always with its whole span
+        if (e.start - today).days < 365:
+            spans: list[Timing] = []
+            for stay in e.stays:  # neighbouring phases are one stretch; what is left apart is a break
+                if spans and stay.start <= spans[-1].end:
+                    spans[-1].end = stay.end
+                else:
+                    spans.append(Timing(start=stay.start, end=stay.end, dasha=[], tone="prepare"))
             findings.append(
                 Finding(
-                    id=f"saturn_{s.kind}_{s.phase}_{s.start:%Y%m}",
+                    id=f"saturn_{e.kind}_{e.start:%Y%m}",
                     area="health_mind",
                     strength=0.4,
                     polarity="attention",
-                    plain_key=f"saturn.{s.kind}",
+                    plain_key=f"saturn.{e.kind}",
                     basis=Basis(planets=["saturn", "moon"], houses=[], rule_source="Phaladeepika ch. 26"),
-                    timing=[Timing(start=s.start, end=s.end, dasha=[], tone="prepare")],
+                    timing=spans,
                     remedies=["routine", "pranayama"],
                 )
             )
-    # A Saturn period is "prepare", so no month and no health period inside it is also called favourable.
-    windows = [(f.timing[0].start, f.timing[0].end) for f in findings if f.id.startswith("saturn_")]
+    # A Saturn period is "prepare", so no month and no health period inside it is also called favourable; other
+    # periods are not, when Saturn covers more than half of them. All returns count, however far ahead.
+    saturn = [Timing(start=s.start, end=s.end, dasha=[], tone="prepare") for s in transits.saturn_periods]
+    windows = [(s.start, s.end) for s in saturn]
     for f in findings:
-        if f.area == "health_mind" and not f.id.startswith("saturn_"):
+        if f.id.startswith("saturn_"):
+            continue
+        if f.area == "health_mind":
             f.timing = _without(f.timing, windows)
     areas = {}
     for name in config()["areas"]:
@@ -326,6 +357,7 @@ def build(chart: Chart, transits: Transits, today: date | None = None) -> Report
         areas=areas,
         findings=findings,
         months=monthly_plan(chart, today, windows),
-        phases=long_phases(chart, today),
+        phases=long_phases(chart, today, windows),
+        saturn=saturn,
         transit=analyse_transits(chart, transits),
     )

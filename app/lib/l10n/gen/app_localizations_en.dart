@@ -163,6 +163,13 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get strengthNeedsTime =>
+      'Shadbala and the strong or to-nurture verdicts of the planets depend on the birth time, so they are not given.';
+
+  @override
+  String get lagnaPoint => 'ascendant';
+
+  @override
   String timeApproxDiffers(String items) {
     return 'Your birth time is approximate. 15 minutes earlier or later, these change: $items. Please check the time once.';
   }

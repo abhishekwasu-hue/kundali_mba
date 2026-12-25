@@ -178,6 +178,7 @@ vastu.rule.door_too_low: The main door is lower than the proportion the text giv
   that is straight and moves easily.
 vastu.rule.entrance_e1: The main door is in the first part of the east side (Agni), counted from the north-east. It is not
   one of the preferred places in the text.
+  This is the north-east corner - a door at the east end of the north wall is also counted here.
 vastu.rule.entrance_e2: The main door is in the second part of the east side (Parjanya), counted from the north-east. The
   text gives it no special merit; it is a middle place.
 vastu.rule.entrance_e3: The main door is in the third part of the east side (Jayanta), counted from the north-east. This
@@ -194,6 +195,7 @@ vastu.rule.entrance_e8: The main door is in the eighth part of the east side (An
   It is not one of the preferred places in the text.
 vastu.rule.entrance_n1: The main door is in the first part of the north side, counted from the north-west. It is not one
   of the preferred places in the text.
+  This is the north-west corner - a door at the north end of the west wall is also counted here.
 vastu.rule.entrance_n2: The main door is in the second part of the north side (Naga), counted from the north-west. It is
   not one of the preferred places in the text.
 vastu.rule.entrance_n3: The main door is in the third part of the north side (Mukhya), counted from the north-west. This
@@ -211,6 +213,7 @@ vastu.rule.entrance_n8: The main door is in the eighth part of the north side (D
   not one of the preferred places in the text.
 vastu.rule.entrance_s1: The main door is in the first part of the south side (Anila), counted from the south-east. It is
   not one of the preferred places in the text.
+  This is the south-east corner - a door at the south end of the east wall is also counted here.
 vastu.rule.entrance_s2: The main door is in the second part of the south side (Pusha), counted from the south-east. It is
   not one of the preferred places in the text.
 vastu.rule.entrance_s3: The main door is in the third part of the south side (Vitatha), counted from the south-east. It
@@ -229,6 +232,7 @@ vastu.rule.entrance_unclear: 'No place can be given for the door yet: its wall f
   directions, or the door is marked on a corner. Please check the door point and the direction again.'
 vastu.rule.entrance_w1: The main door is in the first part of the west side (Pitri), counted from the south-west. It is
   not one of the preferred places in the text.
+  This is the south-west corner - a door at the west end of the south wall is also counted here.
 vastu.rule.entrance_w2: The main door is in the second part of the west side (Dauvarika), counted from the south-west. It
   is not one of the preferred places in the text.
 vastu.rule.entrance_w3: The main door is in the third part of the west side (Sugriva), counted from the south-west. The

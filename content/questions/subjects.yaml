@@ -2,7 +2,7 @@
 # that question's answer, whatever house it was written for. A word matches at its start.
 en:
   career: [work, working, workplace, job, career, office, colleague, senior, skill, role, employ*, profession, professional, business, promot*, leader, leadership, team, responsib*, venture, recogni*, craft]
-  money: [money, saving, save, income, earn, earnings, spend, financ*, wealth, budget, gain, expense, debt, loan, funds, fund, reward]
+  money: [money, saving, save, income, earn, earnings, spend, financ*, wealth, budget, gains, expense, debt, loan, funds, fund, reward]
   trading: [trade, trading, trader, invest*, risk, risky, speculat*, loss, limit, record, savings, financ*]
   education: [study, studies, studying, studied, learn, course, exam, examination, teach, teacher, read, reading, knowledge, lesson, subject, revise, revision, scholar*, understand, understanding, skill]
   marriage: [marri*, partner, partnership, spouse, relationship, companion*, couple, affection*, love, loving, match]

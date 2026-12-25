@@ -163,6 +163,13 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get strengthNeedsTime =>
+      'षड्बल और ग्रहों का बलवान / सँवारने योग्य आकलन जन्म के समय पर निर्भर है, इसलिए यह नहीं दिया गया है।';
+
+  @override
+  String get lagnaPoint => 'लग्न';
+
+  @override
   String timeApproxDiffers(String items) {
     return 'जन्म का समय अनुमानित है। 15 मिनट पहले या बाद मानने पर ये बदलते हैं: $items। कृपया समय एक बार जाँचें।';
   }

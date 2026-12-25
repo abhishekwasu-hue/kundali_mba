@@ -59,3 +59,25 @@ All were reproduced unless the row says "by code". None is critical.
 - Paid Vastu report purchase (the PDFs were made with `demo=1`).
 - Not every page of every PDF was looked at; pages were sampled, and text was checked through the Markdown.
 - Astrological correctness of the yogas and koota tables beyond the expected values listed above.
+
+## Status of the defects
+
+| ID | Status |
+|---|---|
+| REPORT2-1 | fixed in eafa914 (same as AST2-4). |
+| REPORT2-2 | fixed in 09e19b0. |
+| REPORT2-3 | fixed in 686040f. |
+| REPORT2-4 | fixed in 686040f. |
+| REPORT2-5 | fixed in 09e19b0 (composer) and 686040f (wording). |
+| REPORT2-6 | fixed in 686040f. |
+| REPORT2-7 | fixed in 686040f. |
+| REPORT2-8 | not fixed: the joining phrases and the "practical step" note are writing style in three languages; needs a language review. |
+| REPORT2-9 | not fixed: each dated section carries the note on purpose (first independent review, tested). |
+| REPORT2-10 | fixed in 686040f. |
+| REPORT2-11 | fixed in 686040f (a section is not split across pages); the PDF was not inspected by eye again. |
+| REPORT2-12 | not fixed: the page layout needs a design pass; keep-together blocks prevent split charts and tables. |
+| REPORT2-13 | fixed in 686040f. |
+| REPORT2-14 | not fixed: needs a change to the plan drawing (label fitting and type sizes). |
+| REPORT2-15 | not fixed: the Family section and the marriage answer use different houses and rules; needs an owner or astrologer decision. |
+| REPORT2-16 | fixed in 686040f; no widget test for the alignment. |
+| REPORT2-17 | fixed in 686040f. |

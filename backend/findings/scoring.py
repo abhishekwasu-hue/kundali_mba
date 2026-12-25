@@ -69,6 +69,9 @@ def shadbala_value(chart: Chart, planet: str) -> float:
 
 
 def planet_strength(chart: Chart, planet: str) -> float:
+    """Without a birth time Shadbala and the navamsa change with the assumed hour: the sign placement alone counts."""
+    if chart.time_dependent:
+        return dignity_value(chart, planet)
     return (dignity_value(chart, planet) + shadbala_value(chart, planet) + dignity_value(chart, planet, "D9")) / 3
 
 
@@ -106,7 +109,7 @@ def influence(chart: Chart, n: int) -> float:
 def house_components(chart: Chart, n: int) -> dict[str, float]:
     _, house, sav = reference_houses(chart)
     lord = lord_of(chart, n)
-    return {
+    parts = {
         "sav": scale(sav(n), config()["sav_range"]),
         "dignity": dignity_value(chart, lord),
         "placement": placement_value(house(lord), n),
@@ -114,12 +117,15 @@ def house_components(chart: Chart, n: int) -> dict[str, float]:
         "influence": influence(chart, n),
         "d9": dignity_value(chart, lord, "D9"),
     }
+    if chart.time_dependent:  # both depend on the hour of birth
+        del parts["shadbala"], parts["d9"]
+    return parts
 
 
 def house_score(chart: Chart, n: int) -> float:
     weights = config()["house_score"]
     parts = house_components(chart, n)
-    return round(10 * sum(weights[k] * parts[k] for k in weights), 1)
+    return round(10 * sum(weights[k] * v for k, v in parts.items()) / sum(weights[k] for k in parts), 1)
 
 
 def connected(chart: Chart, planet: str, houses: list[int]) -> bool:

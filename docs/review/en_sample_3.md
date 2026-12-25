@@ -124,7 +124,7 @@ A mentor in your field can show you which efforts actually count toward advancem
 
 <!-- section: plan_12m -->
 
-December 2026: a favourable time to move ahead; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Plan something delightful with children and let yourself learn from their wonder (Venus dasha).
+December 2026: a favourable time to move ahead; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Plan something delightful with children and let yourself learn from their wonder (Venus pratyantar).
 
 January 2027: a favourable time to move ahead; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. Your career moves forward when you agree on clear targets and report results regularly (house of work: Sarvashtakavarga strength).
 
@@ -132,19 +132,19 @@ February 2027: a favourable time to move ahead. Keep the same direction, and wri
 
 March 2027: a favourable time to move ahead. Ask someone you trust for honest feedback on your progress, then adjust one thing. Confidence holds well when you protect your sleep, meals and daily exercise (house of self: Sarvashtakavarga strength).
 
-April 2027: a time to prepare and plan; focus on leadership and clear decisions and keep the habit of a regular early start. Set a weekly output goal for this phase and keep it modest enough to meet (Sun dasha).
+April 2027: a time to prepare and plan; focus on leadership and clear decisions and keep the habit of a regular early start. Set a weekly output goal for this phase and keep it modest enough to meet (Sun pratyantar).
 
-May 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Use this stretch to ask fair payment for work you have done well (Moon dasha).
+May 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Use this stretch to ask fair payment for work you have done well (Moon pratyantar).
 
 June 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. Make room for a playful hobby with no target, which gently revives your imagination (house of intellect: Sarvashtakavarga strength).
 
 July 2027: a favourable time to move ahead. Finish one pending piece of work before you start anything new. Matters of family comfort and living space may respond nicely to thoughtful planning (house of home and comfort: Sarvashtakavarga strength).
 
-August 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of daily exercise. Tackle a stubborn problem now, because your fighting spirit can be highly effective (Mars dasha).
+August 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of daily exercise. Tackle a stubborn problem now, because your fighting spirit can be highly effective (Mars pratyantar).
 
 September 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of daily exercise. Seek out a knowledgeable person and arrive with a specific question to discuss (house of fortune: Sarvashtakavarga strength).
 
-October 2027: a favourable time to move ahead; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Keep seniors informed in the coming stretch to avoid surprises (Rahu dasha).
+October 2027: a favourable time to move ahead; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Keep seniors informed in the coming stretch to avoid surprises (Rahu pratyantar).
 
 November 2027: a favourable time to move ahead; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Gains can grow through networks when you give generously as well as receive (house of gains: Sarvashtakavarga strength).
 
@@ -158,7 +158,7 @@ November 2028 to January 2030: a favourable time to move ahead; work on simplici
 
 January 2030 to March 2033: a favourable time to move ahead; work on relationships, creativity and balance. Request the responsibility you have been preparing for in this window (Venus dasha).
 
-March 2033 to February 2034: a favourable time to move ahead; work on leadership and clear decisions. Prepare thoroughly for any interview about study or travel in this interval (Sun dasha).
+March 2033 to February 2034: a time to prepare and plan; work on leadership and clear decisions. Prepare thoroughly for any interview about study or travel in this interval (Sun dasha).
 
 February 2034 to September 2035: a favourable time to move ahead; work on peace of mind and home. Stand up for your case with good evidence during this window (Moon dasha).
 

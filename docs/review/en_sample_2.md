@@ -128,29 +128,29 @@ Speak with someone who has finished the course you are considering about its dem
 
 <!-- section: plan_12m -->
 
-December 2026: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. In the coming stretch, check that your plans reflect what you actually want (Moon dasha).
+December 2026: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. In the coming stretch, check that your plans reflect what you actually want (Moon pratyantar).
 
-January 2027: a favourable time to move ahead; focus on action and finishing pending work and keep the habit of daily exercise. This is an encouraging interval for tests, presentations or performances you have prepared (Mars dasha).
+January 2027: a favourable time to move ahead; focus on action and finishing pending work and keep the habit of daily exercise. This is an encouraging interval for tests, presentations or performances you have prepared (Mars pratyantar).
 
-February 2027: a favourable time to move ahead; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Honour commitments to teachers or elders during the current stretch (Rahu dasha).
+February 2027: a favourable time to move ahead; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Honour commitments to teachers or elders during the current stretch (Rahu pratyantar).
 
 March 2027: a favourable time to move ahead; focus on trying new things thoughtfully and keep the habit of one phone-free hour a day. Consistency earns notice, so protect your best hours for the most important duties (house of work: Sarvashtakavarga strength).
 
-April 2027: a favourable time to move ahead; focus on knowledge, guidance and growth and keep the habit of 20 minutes of daily reading. Tackle a stubborn problem now, because your fighting spirit can be highly effective (Jupiter dasha).
+April 2027: a favourable time to move ahead; focus on knowledge, guidance and growth and keep the habit of 20 minutes of daily reading. Tackle a stubborn problem now, because your fighting spirit can be highly effective (Jupiter pratyantar).
 
 May 2027: a favourable time to move ahead; focus on knowledge, guidance and growth and keep the habit of 20 minutes of daily reading. Savings improve with attention, so check your spending on the same day each week (house of wealth: Sarvashtakavarga strength).
 
-June 2027: a favourable time to move ahead; focus on discipline, consistency and duty and keep the habit of finishing one task on time each day. Share your calendar with those who depend on you to prevent misunderstandings (Saturn dasha).
+June 2027: a favourable time to move ahead; focus on discipline, consistency and duty and keep the habit of finishing one task on time each day. Share your calendar with those who depend on you to prevent misunderstandings (Saturn pratyantar).
 
 July 2027: a favourable time to move ahead; focus on discipline, consistency and duty and keep the habit of finishing one task on time each day. Confidence holds well when you protect your sleep, meals and daily exercise (house of self: Sarvashtakavarga strength).
 
-August 2027: a favourable time to move ahead; focus on learning, writing and communication and keep the habit of writing one page a day. Follow up messages you have sent, since persistence matters in the coming while (Mercury dasha).
+August 2027: a favourable time to move ahead; focus on learning, writing and communication and keep the habit of writing one page a day. Follow up messages you have sent, since persistence matters in the coming while (Mercury pratyantar).
 
 September 2027: a favourable time to move ahead; focus on learning, writing and communication and keep the habit of writing one page a day. Make room for a playful hobby with no target, which gently revives your imagination (house of intellect: Sarvashtakavarga strength).
 
-October 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. A brief reset of sleep and exercise will help this interval go well (Moon dasha).
+October 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of 10 minutes of daily meditation. A brief reset of sleep and exercise will help this interval go well (Moon pratyantar).
 
-November 2027: a favourable time to move ahead. Keep the same direction, and write down what has moved forward so far. Clear a long-standing obligation while you have the focus to finish it (Jupiter dasha).
+November 2027: a favourable time to move ahead. Keep the same direction, and write down what has moved forward so far. Clear a long-standing obligation while you have the focus to finish it (Jupiter pratyantar).
 
 ## Coming years
 

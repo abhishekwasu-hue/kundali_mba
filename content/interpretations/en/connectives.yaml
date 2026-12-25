@@ -16,6 +16,7 @@ reason:
   retrograde: '{planet} retrograde'
   yoga: '{yoga}: {planets}'
   dasha: '{dasha} dasha'
+  pratyantar: '{dasha} pratyantar'
   transit_lagna: '{planet} passing through the {house}'
   transit_moon: '{planet} passing the {house} from the Moon'
   sav: '{house}: Sarvashtakavarga strength'

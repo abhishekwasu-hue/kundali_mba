@@ -366,7 +366,11 @@ def test_n1_n7_without_a_birth_time_no_dasha_and_no_noon_lagna(client):
     base = f"{API}/profiles/{pid}"
     for page in ("dasha", "dasha?system=yogini", "dasha?system=char", "varshaphal?year=2027"):
         assert client.get(f"{base}/{page}", headers=me).json()["detail"] == "birthTimeNeeded", page
-    assert client.get(f"{base}/vargas/9", headers=me).json()["lagna_sign"] is None
+    # AST2-2: a divisional placement changes with the hour, so only the sign chart (D1) is given
+    for division in (2, 9, 10, 60):
+        refused = client.get(f"{base}/vargas/{division}", headers=me)
+        assert refused.status_code == 422 and refused.json()["detail"] == "birthTimeNeeded", division
+    assert client.get(f"{base}/vargas/1", headers=me).json()["lagna_sign"] is None
     flag("kp", True)
     assert client.get(f"{base}/kp", headers=me).json()["lagna_sign"] is None
     preview = client.post(f"{API}/charts/preview", json={"birth": birth}).json()
