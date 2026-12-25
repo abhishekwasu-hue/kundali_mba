@@ -96,7 +96,7 @@ LIMITS = {
           "those before fixing.",
     "A2": "Every 'X dasha' / 'X-Y dasha' in text and every bare lord pair in the PDF tables. A level named by other "
           "words than महादशा/अंतर्दशा/प्रत्यंतर would be reported. The Flutter app's own rows are not rendered here.",
-    "A3": "Windows are recognised from the current templates (phrases.yaml, connectives.yaml). Windows of different "
+    "A3": "Windows are recognised from the current templates (phrases.yaml, qa_phrases.yaml). Windows of different "
           "topics may differ by design; only the same label twice and clashes with the plan's tone are counted.",
     "A4": "Header, current flags and month plan are structural. 'Current' claims made in free prose are not parsed.",
     "A5": "Score table, app data, the astrologer breakdown's labels and the two engine labels in brackets. Other "

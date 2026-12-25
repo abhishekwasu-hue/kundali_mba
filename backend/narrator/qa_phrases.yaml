@@ -125,14 +125,14 @@ reason:
     - {mr: "{v} कुंडली पाहता {p} मध्यम स्थितीत आहे; तयारी जितकी चांगली, तितका निकाल चांगला.", hi: "{v} कुंडली देखने पर {p} मध्यम स्थिति में है; जितनी अच्छी तैयारी, उतना अच्छा नतीजा।", en: "The {v} chart keeps {p} at a middle level, so good preparation decides how far this goes."}
     - {mr: "{v} कुंडलीत {p} ना विशेष बळकट, ना कमकुवत आहे, म्हणून सातत्य हाच मुख्य आधार.", hi: "{v} कुंडली में {p} न बहुत बलवान है, न कमज़ोर, इसलिए निरंतरता ही मुख्य सहारा है।", en: "{p} is neither strong nor weak in the {v} chart, so consistency is your main support."}
   c_afflicted:
-    - {mr: "{p} कमकुवत असल्याने घाई न करता जास्त तयारी ठेवावी.", hi: "{p} कमज़ोर है, इसलिए जल्दबाज़ी न करें और अधिक तैयारी रखें।", en: "{p} is under strain, so prepare more and do not rush."}
-    - {mr: "{p} फारसा बळकट नाही, म्हणून एकेक टप्पा तपासून पुढे जा.", hi: "{p} को सहारा कम है, इसलिए एक-एक कदम जाँचकर आगे बढ़ें।", en: "{p} has thin support, so move one checked step at a time."}
+    - {mr: "जन्मकुंडलीत {p} कमकुवत असल्याने घाई न करता जास्त तयारी ठेवावी.", hi: "जन्मकुंडली में {p} कमज़ोर है, इसलिए जल्दबाज़ी न करें और अधिक तैयारी रखें।", en: "In the birth chart {p} is under strain, so prepare more and do not rush."}
+    - {mr: "जन्मकुंडलीत {p} फारसा बळकट नाही, म्हणून एकेक टप्पा तपासून पुढे जा.", hi: "जन्मकुंडली में {p} को सहारा कम है, इसलिए एक-एक कदम जाँचकर आगे बढ़ें।", en: "In the birth chart {p} has thin support, so move one checked step at a time."}
   c_bad:
     - {mr: "{h}ाचा स्वामी {p} अवघड स्थानात आहे, म्हणून निर्णयाआधी अनुभवी व्यक्तीचा सल्ला घ्या.", hi: "{h} का स्वामी {p} कठिन भाव में है, इसलिए निर्णय से पहले अनुभवी व्यक्ति से सलाह लें।", en: "{p}, lord of the {h}, stands in a demanding house, so ask someone experienced before deciding."}
   c_dv:
     - {mr: "{v} कुंडलीत {p} थोडा मागे पडतो, त्यामुळे कौशल्य सातत्याने वाढवावे लागेल.", hi: "{v} कुंडली में {p} थोड़ा पीछे है, इसलिए कौशल लगातार बढ़ाना होगा।", en: "{p} is weaker in the {v} chart, so keep building the skill."}
     - {mr: "{v} कुंडलीत {p} फारसा बळकट नाही, म्हणून अनुभव साठवत पुढे जा.", hi: "{v} कुंडली में {p} बहुत बलवान नहीं है, इसलिए अनुभव जोड़ते हुए आगे बढ़ें।", en: "The {v} chart gives {p} less support, so gather experience as you go."}
-    - {mr: "{v} कुंडली सांगते की इथे {p} असूनही जास्त मेहनत लागेल.", hi: "{v} कुंडली बताती है कि यहाँ {p} के बावजूद अधिक मेहनत लगेगी।", en: "The {v} chart says that, with {p} weak there, this will take extra work."}
+    - {mr: "{v} कुंडलीत {p} कमकुवत असल्याने इथे जास्त मेहनत लागेल.", hi: "{v} कुंडली में {p} कमज़ोर होने से यहाँ अधिक मेहनत लगेगी।", en: "The {v} chart says that, with {p} weak there, this will take extra work."}
   c_saturn:
     - {mr: "शनीचे सध्याचे गोचर संयम मागते, म्हणून बदल टप्प्याटप्प्याने करा.", hi: "शनि का वर्तमान गोचर धैर्य माँगता है, इसलिए बदलाव धीरे-धीरे करें।", en: "Saturn's present transit asks for patience, so make changes in stages."}
   c_malefic:

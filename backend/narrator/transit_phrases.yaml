@@ -76,12 +76,12 @@ points:
   ketu: {mr: "अंतर्मुख चिंतन आणि जुने सोडून देणे", hi: "भीतर का चिंतन और पुरानी बातें छोड़ना", en: "inner reflection and letting go"}
 
 natal:
-  lagna: {mr: "तुमचे लग्न", hi: "आपका लग्न", en: "your lagna"}
-  planet: {mr: "जन्मकालीन {planet}", hi: "जन्मकालीन {planet}", en: "your birth {planet}"}
+  lagna: {mr: "तुमच्या कुंडलीतील लग्न", hi: "आपके लग्न", en: "your lagna"}
+  planet: {mr: "तुमच्या जन्मकुंडलीतील {planet}", hi: "जन्मकालीन {planet}", en: "your birth {planet}"}
 
 focus:
   placed:
-    mr: "{house} येथे स्थित"
+    mr: "{house}ात स्थित"
     hi: "{house} में स्थित"
     en: "placed in the {house}"
   ruler:
@@ -252,4 +252,4 @@ events:
   ingress: {mr: "{date} रोजी {planet} {sign} राशीत प्रवेश करेल", hi: "{date} को {planet} {sign} राशि में प्रवेश करेगा", en: "on {date} {planet} enters the {sign} sign"}
   retrograde: {mr: "{date} रोजी {planet} {sign} राशीत {degree} अंशांवर वक्री होईल", hi: "{date} को {planet} {sign} राशि में {degree} अंश पर वक्री होगा", en: "on {date} {planet} turns retrograde at {degree} degrees of the {sign} sign"}
   direct: {mr: "{date} रोजी {planet} {sign} राशीत {degree} अंशांवर मार्गी होईल", hi: "{date} को {planet} {sign} राशि में {degree} अंश पर मार्गी होगा", en: "on {date} {planet} turns direct at {degree} degrees of the {sign} sign"}
-  crossing: {mr: "{date} रोजी {planet} {point}च्या स्थानावरून ({sign} राशी, {degree} अंश) जाईल", hi: "{date} को {planet} {point} के ऊपर से ({sign} राशि, {degree} अंश) गुज़रेगा", en: "on {date} {planet} passes over {point} at {degree} degrees of the {sign} sign"}
+  crossing: {mr: "{date} रोजी {planet} {point} या बिंदूवरून ({sign} राशी, {degree} अंश) जाईल", hi: "{date} को {planet} {point} के ऊपर से ({sign} राशि, {degree} अंश) गुज़रेगा", en: "on {date} {planet} passes over {point} at {degree} degrees of the {sign} sign"}

@@ -660,6 +660,9 @@ class _Composer:
                 body.append(text)
                 picked += 1
             found = [c for c in found if not c.varga]
+        # one planet is not called strong and, two lines on, under strain
+        strained = {c.planet for c in found if c.kind == "c_afflicted"}
+        found = [c for c in found if c.kind not in ("well", "dignified") or c.planet not in strained]
         for care_side, most in ((False, 2), (True, 1)):
             count = 0
             # facts not yet told in the report come first
