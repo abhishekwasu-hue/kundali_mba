@@ -176,8 +176,6 @@ def window_edges(doc: Doc) -> dict[tuple[int, int], str]:
     for y in range(today.year, today.year + 7):
         add(date(y, 1, 1), "calendar_year")
     add(today + timedelta(days=365), "one_year_horizon")
-    add(today - timedelta(days=DAYS_BACK), "lookback_horizon")
-    add(today + timedelta(days=DAYS_AHEAD), "transit_horizon")
     return edges
 
 

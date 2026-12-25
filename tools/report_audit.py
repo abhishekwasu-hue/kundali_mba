@@ -47,7 +47,6 @@ CAUSES = {
     "text_end_is_one_year_horizon": (_C, r'"end": min\(t\.end, end\)'),
     "text_start_is_coming_year_bucket": (_C, r"def year_tones"),
     "text_end_is_coming_year_bucket": (_C, r"def year_tones"),
-    "text_start_is_lookback_horizon": ("engine/transits.py", r"entered, sign = start,"),
     "text_end_is_plan_end": (_C, r'"end": min\(t\.end, end\)'),
     "text_end_is_five_year_horizon": (_C, r"end = self\.today\.replace\(year=self\.today\.year \+ 5"),
     "text_end_not_computed": (_C, r"def periods\("),
@@ -90,7 +89,10 @@ CAUSES = {
 # what each class's check can and cannot see
 LIMITS = {
     "A1": "Table rows are compared exactly. Text is printed by month, so a clipped end that falls in the same month as "
-          "a real boundary passes, and pratyantar boundaries are not accepted as real (too dense to tell apart).",
+          "a real boundary passes, and pratyantar boundaries are not accepted as real (too dense to tell apart). "
+          "Ranges include the report's favourable and patient windows, not only astrological periods; "
+          "'text_end_not_computed' is an end that is neither a period boundary nor a known window edge, so read "
+          "those before fixing.",
     "A2": "Every 'X dasha' / 'X-Y dasha' in text and every bare lord pair in the PDF tables. A level named by other "
           "words than महादशा/अंतर्दशा/प्रत्यंतर would be reported. The Flutter app's own rows are not rendered here.",
     "A3": "Windows are recognised from the current templates (phrases.yaml, connectives.yaml). Windows of different "
@@ -274,7 +276,9 @@ def write_report(results: list[dict], langs: tuple[str, ...], static: list) -> s
         + ", ".join(f"{k} {v}" for k, v in sorted(groups.items())) + ".",
         "A paid report is a subset of the kundli report's sections (same composition), so it has the same instances. "
         "Matching, panchang, muhurta, festivals and varshaphal were not composed per chart; their fixed texts are in "
-        "the last section.", "",
+        "the last section.",
+        "Instances are occurrences, so one cause repeats across reports. 'questions' counts come from the ten-type "
+        "answers, each composed on its own.", "",
         "## Summary", "",
         "| Class | " + " | ".join(f"{x} instances" for x in langs) + " | births affected | "
         + " | ".join(TYPES) + " |",
@@ -317,6 +321,9 @@ def write_report(results: list[dict], langs: tuple[str, ...], static: list) -> s
             out.append(f"- `{code}` - `{case}` ({lang}, {where}), cause `{cause(code)}`: {_cell(text)}")
     errors = [(r["id"], e) for r in results for e in r["errors"]]
     out += ["", "## Charts that could not be reported on", ""]
+    if any(e for _, e in errors if "EphemerisRange" in e):
+        out += ["A birth at the last day of the supported range has no report date inside the ephemeris, so it "
+                "cannot be scanned (outside the 1900-2050 scope).", ""]
     out += [f"- `{case}` {error}" for case, error in errors[:40]] or ["None."]
     if len(errors) > 40:
         out.append(f"- ... {len(errors)} in all")
