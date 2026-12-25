@@ -10,7 +10,6 @@ from typing import Literal
 from zoneinfo import ZoneInfo, ZoneInfoNotFoundError
 
 from fastapi import APIRouter, Header, HTTPException, Query, Request, Response
-from markupsafe import escape
 from pydantic import BaseModel, Field, model_validator
 from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
@@ -402,18 +401,9 @@ def matching_pdf_key(matching_id: str, db: DB, me: Me):
 
 
 def matching_html(data: dict, lang: str) -> str:
-    """Every word comes from the narrator document; the names are the user's."""
-    document = data["text"]
-    parts = [
-        f'<!doctype html><html lang="{lang}"><head><meta charset="utf-8"><style>{pdf._font_css()}'
-        "@page{size:A4;margin:16mm}body{font-family:'Inter','Mukta',sans-serif;font-size:11pt;line-height:1.5}"
-        "h1{font-size:18pt}h2{font-size:13pt;margin-top:14pt}</style></head><body>"
-        f"<h1>{escape(document['title'])}</h1><p>{escape(data['a']['name'])} &amp; {escape(data['b']['name'])}</p>"
-    ]
-    for section in document["sections"]:
-        items = "".join(f"<li>{escape(item)}</li>" for item in section["items"])
-        parts.append(f"<h2>{escape(section['heading'])}</h2><ul>{items}</ul>")
-    return "".join(parts) + "</body></html>"
+    """The findings are the narrator document; the names and birth details are the user's."""
+    sides = free_narrator.matching_sides(lang)
+    return pdf.render_matching_html(data, [(sides["groom"], data["a"]), (sides["bride"], data["b"])], lang)
 
 
 @router.get("/matching/{matching_id}/pdf", dependencies=[feature("matching")])
