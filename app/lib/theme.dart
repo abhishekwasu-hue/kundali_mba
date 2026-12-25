@@ -89,6 +89,9 @@ ThemeData buildTheme(Brightness brightness, String lang) {
       labelMedium: style(14),
       labelSmall: style(13),
     ),
+    // selected rows and opened tiles write in the primary colour, which in the light theme is too pale for text
+    listTileTheme: ListTileThemeData(selectedColor: t.primaryInk),
+    expansionTileTheme: ExpansionTileThemeData(textColor: t.primaryInk, iconColor: t.primaryInk),
     appBarTheme: AppBarTheme(backgroundColor: Colors.transparent, foregroundColor: t.text, elevation: 0),
     cardTheme: CardThemeData(
       color: t.surface,

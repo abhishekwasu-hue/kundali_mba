@@ -73,7 +73,7 @@ class _SharedState extends ConsumerState<SharedScreen> with Busy {
                             ),
                           ),
                         if (data['results'] != null || data['checks'] != null)
-                          ChecksView(data: asJson(data['checks'] ?? data)),
+                          ChecksView(data: asJson(data['checks'] ?? data), rooms: rooms),
                         if (notes.isNotEmpty)
                           Panel(
                             title: l.vastuExpertNotes,

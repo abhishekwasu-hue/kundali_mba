@@ -52,8 +52,9 @@ class _DeskState extends ConsumerState<_Desk> with Busy {
 
   Future<void> _load() async {
     try {
-      final status = await _api.read('/astrologer/status', auth: true);
-      _status = status;
+      // asked as a question, so that "not an astrologer yet" is an answer and not an error in the browser's console
+      final status = await _api.read('/astrologer/status', query: {'probe': '1'}, auth: true);
+      _status = status['applied'] == false ? null : status;
       _error = null;
     } on ApiException catch (e) {
       if (e.code == 'notAstrologer') {

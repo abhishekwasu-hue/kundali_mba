@@ -2157,5 +2157,13 @@
    }
   }
  },
- "vastuFact_entrance_unclear": "unclear door direction"
+ "vastuFact_entrance_unclear": "unclear door direction",
+ "myAccount": "My account",
+ "book_bphs": "BPHS",
+ "book_saravali": "Saravali",
+ "book_phaladeepika": "Phaladeepika",
+ "book_chapter": "ch.",
+ "book_verse": "v.",
+ "book_and": "and",
+ "web_notFound": "This page was not found."
 }

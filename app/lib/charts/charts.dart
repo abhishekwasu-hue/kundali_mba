@@ -37,6 +37,9 @@ String planetLabel(Map<String, dynamic> p, String lang, String retro, String com
   return marks.isEmpty ? abbr : '$abbr($marks)';
 }
 
+/// The side houses of the North Indian chart are narrow: their planets go one under another, not two in a row.
+bool _narrow(Offset centre, bool fixedSigns) => !fixedSigns && (centre.dx < .15 || centre.dx > .85);
+
 /// Where each planet label goes, shared by painting and tapping.
 List<PlanetMark> layoutPlanets(
   Map<String, dynamic> data,
@@ -55,11 +58,13 @@ List<PlanetMark> layoutPlanets(
     final centre = south || lagna == null
         ? Offset((southCells[sign].$1 + .5) / 4, (southCells[sign].$2 + .52) / 4)
         : northCentres[(sign - lagna) % 12];
-    final rows = (planets.length + 1) ~/ 2;
+    final single = _narrow(centre, south || lagna == null);
+    final perRow = single ? 1 : 2;
+    final rows = (planets.length + perRow - 1) ~/ perRow;
     for (var i = 0; i < planets.length; i++) {
-      final alone = i == planets.length - 1 && i.isEven;
+      final alone = single || (i == planets.length - 1 && i.isEven);
       final dx = alone ? 0.0 : (i.isEven ? -.052 : .052);
-      final dy = (i ~/ 2 - (rows - 1) / 2) * .06 + .015;
+      final dy = (i ~/ perRow - (rows - 1) / 2) * .06 + .015;
       out.add(
         PlanetMark(
           planets[i]['id'] as String,
@@ -151,7 +156,8 @@ class _ChartPainter extends CustomPainter {
           _write(canvas, number, c - Offset(0, h * .058), small);
         } else {
           final count = ((data['planets_by_sign'] as List)[(lagna + house) % 12] as List).length;
-          _write(canvas, number, c - Offset(0, h * (.03 * ((count + 1) ~/ 2) + .01)), small);
+          final rows = _narrow(northCentres[house], false) ? count : (count + 1) ~/ 2;
+          _write(canvas, number, c - Offset(0, h * (.03 * rows + .01)), small);
         }
       }
     }

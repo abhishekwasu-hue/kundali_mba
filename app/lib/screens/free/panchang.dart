@@ -164,25 +164,47 @@ class _MonthState extends ConsumerState<PanchangMonthScreen> {
                 final number = digits(DateTime.parse('${d['date']}').day, lang);
                 final tithi = names('tithi', ((d['tithi'] as List).first as Map)['id']);
                 final star = names('nakshatra', ((d['nakshatra'] as List).first as Map)['id']);
+                final today = d['date'] == isoDay(DateTime.now());
+                // today: a border, the word, and it is brought into view
+                Widget marked(Widget card) => !today
+                    ? card
+                    : _Today(
+                        key: const ValueKey('today'),
+                        scroll: !wide,
+                        child: Semantics(label: l.today, container: true, child: card),
+                      );
+                final shape = today
+                    ? RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                        side: BorderSide(color: context.tokens.primaryInk, width: 2.5),
+                      )
+                    : null;
                 if (!wide) {
-                  return Card(
-                    child: ListTile(
-                      leading: Text(number, style: context.text.titleLarge),
-                      title: Text(tithi),
-                      subtitle: Text('${names('vara', d['vara'])} · $star'),
+                  return marked(
+                    Card(
+                      shape: shape,
+                      child: ListTile(
+                        leading: Text(number, style: context.text.titleLarge),
+                        title: Text(tithi),
+                        subtitle: Text('${names('vara', d['vara'])} · $star'),
+                        trailing: today ? Text(l.today, style: context.text.titleSmall) : null,
+                      ),
                     ),
                   );
                 }
-                return Card(
-                  child: Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        Text(number, style: context.text.titleMedium),
-                        Text(tithi, style: context.text.bodySmall),
-                        Text(star, style: context.text.bodySmall),
-                      ],
+                return marked(
+                  Card(
+                    shape: shape,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(today ? '$number · ${l.today}' : number, style: context.text.titleMedium),
+                          Text(tithi, style: context.text.bodySmall),
+                          Text(star, style: context.text.bodySmall),
+                        ],
+                      ),
                     ),
                   ),
                 );
@@ -265,4 +287,28 @@ class _FestivalsState extends ConsumerState<FestivalsScreen> {
       ),
     );
   }
+}
+
+class _Today extends StatefulWidget {
+  const _Today({super.key, required this.child, required this.scroll});
+
+  final Widget child;
+  final bool scroll;
+
+  @override
+  State<_Today> createState() => _TodayState();
+}
+
+class _TodayState extends State<_Today> {
+  @override
+  void initState() {
+    super.initState();
+    if (!widget.scroll) return;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) Scrollable.ensureVisible(context, alignment: .3);
+    });
+  }
+
+  @override
+  Widget build(BuildContext context) => widget.child;
 }
