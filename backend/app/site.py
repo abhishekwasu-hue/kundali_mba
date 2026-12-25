@@ -80,7 +80,7 @@ def render(request: Request, db, lang: str, path: str, title: str, template: str
 
 
 def not_found(path: str, accept: str) -> HTMLResponse | None:
-    """A missing page of the site, as a page in the reader's language; None for anything that is not a browser asking."""
+    """A missing page of the site, in the reader's language; None for anything that is not a browser asking."""
     first = path.split("/")[1] if "/" in path else ""
     if path.startswith("/api/") or (first not in LANGS and "text/html" not in accept):
         return None
