@@ -136,6 +136,8 @@ def test_a8_a9_a10_on_a_real_report(built):
         found = codes(audit.check_a8(answers))
         assert found["no_direct_answer_first"] == len(QUESTION_TYPES), lang
         assert found["type_has_no_own_factor_set"], lang
+        # the topic's action sentences are found without the engine label that used to mark them
+        assert found["no_practical_step"] == 0, lang
         assert "partnership_without_heading" in codes(audit.check_a9(full)), lang
         score, issues = audit.quality(full)
         assert 0 <= score["score"] < audit.QUALITY_MIN and issues, lang

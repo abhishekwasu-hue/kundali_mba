@@ -546,7 +546,6 @@ def check_a8(doc: Doc) -> list[Issue]:
     out, lang = [], doc.lang
     known, reverse = _recognisers(lang), reverse_library(lang)
     windows: dict[tuple, str] = {}
-    steps = connectives(lang)["reason"]["steps"]
     for number, s in question_sections(doc):
         sid, topic = s["id"], s.get("topic") or "timing"
         asked = (doc.asked or {}).get(number, "")
@@ -558,13 +557,14 @@ def check_a8(doc: Doc) -> list[Issue]:
             out.append(Issue("A8", "type_has_no_own_factor_set", sid, f"asked {asked}, answered as {topic}"))
         ranges, practical, dated = [], False, False
         for text in paragraphs:
-            practical = practical or f"({steps})" in text
             dated = dated or bool(_date_pattern(lang).search(text.translate(_ASCII)))
             if not known["now"].search(text):
                 ranges += [(x.start, x.end) for x in spans_in(text, lang)]
             for sentence in _sentences(text):
                 _, body, _ = split_sentence(sentence, lang)
                 key = reverse.get(_key(body))
+                # a practical step is one of the topic's own action sentences; it carries no label (A5)
+                practical = practical or key == f"topic_{topic}"
                 if not key or key == f"topic_{topic}":
                     continue
                 if others := other_subjects(body, topic, lang):
