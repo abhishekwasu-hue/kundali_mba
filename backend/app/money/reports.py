@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 from backend.app import service
 from backend.app.db import User, now
 from backend.app.money import billing
-from backend.app.money.core import alert
+from backend.app.money.core import abandon_report_order, alert
 from backend.app.money.models import ReportOrder
 from backend.app.notify import notify
 from backend.app.part1 import build_part1
@@ -69,6 +69,10 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
             order.document_enc, order.status = encrypt(document), "ready"
             if db.get(User, order.user_id):
                 notify(db, order.user_id, "reports", "reportReady", {"order_id": order.id})
+        db.commit()
+    except vastu_report.NothingToReport:
+        db.rollback()
+        abandon_report_order(db, order_id)
         db.commit()
     except Exception as error:
         db.rollback()

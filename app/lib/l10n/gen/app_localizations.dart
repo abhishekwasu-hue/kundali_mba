@@ -3043,6 +3043,12 @@ abstract class AppLocalizations {
   /// **'A report you paid for is not delivered yet. You can delete the account once it is ready or refunded.'**
   String get reportPending;
 
+  /// No description provided for @reportOrdered.
+  ///
+  /// In en, this message translates to:
+  /// **'A report you paid for this property is still being prepared. You can buy another once you have it.'**
+  String get reportOrdered;
+
   /// No description provided for @notYourself.
   ///
   /// In en, this message translates to:
@@ -6760,6 +6766,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'First add the outline of the plan and its north.'**
   String get vastuPlanNeeded;
+
+  /// No description provided for @vastuOrderWaiting.
+  ///
+  /// In en, this message translates to:
+  /// **'Waiting for the payment to be confirmed. If you did not pay, you can buy again in a little while.'**
+  String get vastuOrderWaiting;
 
   /// No description provided for @vastuVersionConflict.
   ///

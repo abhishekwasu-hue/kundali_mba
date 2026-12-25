@@ -1562,6 +1562,10 @@ class AppLocalizationsMr extends AppLocalizations {
       'तुमचा पैसे भरलेला अहवाल अजून मिळालेला नाही. तो तयार झाल्यावर किंवा परतावा मिळाल्यावर खाते हटवता येईल.';
 
   @override
+  String get reportOrdered =>
+      'या मालमत्तेचा पैसे भरलेला अहवाल अजून तयार व्हायचा आहे. तो मिळाल्यावर नवीन घेता येईल.';
+
+  @override
   String get notYourself => 'स्वतःच्या खात्यावर हा व्यवहार करता येत नाही.';
 
   @override
@@ -3572,6 +3576,10 @@ class AppLocalizationsMr extends AppLocalizations {
   String get vastuPlanNeeded => 'आधी नकाशाची बाह्य रेषा आणि उत्तर दिशा भरा.';
 
   @override
+  String get vastuOrderWaiting =>
+      'पेमेंट निश्चित होण्याची प्रतीक्षा आहे. तुम्ही पैसे भरले नसतील तर काही वेळाने पुन्हा खरेदी करता येईल.';
+
+  @override
   String get vastuVersionConflict =>
       'हा नकाशा दुसरीकडून बदलला आहे. पुन्हा उघडून बदल करा.';
 
@@ -4529,7 +4537,8 @@ class AppLocalizationsMr extends AppLocalizations {
   String get vastuSharedTitle => 'शेअर केलेली वास्तू';
 
   @override
-  String get vastuNothingShared => 'या सल्ल्यासाठी कोणतीही वास्तू शेअर केलेली नाही.';
+  String get vastuNothingShared =>
+      'या सल्ल्यासाठी कोणतीही वास्तू शेअर केलेली नाही.';
 
   @override
   String get vastuChooseSession => 'सल्ला निवडा';

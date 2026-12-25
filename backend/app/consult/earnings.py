@@ -28,7 +28,7 @@ from backend.app.money.gateway import NotConfigured, Rejected, get_gateway
 from backend.app.money.models import CreditLot, LedgerEntry, PaymentEvent, ReconciliationAlert
 from backend.app.notify import notify
 from backend.app.security import decrypt, encrypt, new_id
-from backend.app.store.payouts import normalised
+from backend.app.store.payouts import claim_reference, normalised
 
 log = logging.getLogger(__name__)
 
@@ -525,6 +525,7 @@ def _utr(reference: str) -> str:
 
 
 def _set_utr(db: Session, payout: Payout, reference: str) -> None:
+    claim_reference(db, reference, partner=False)
     payout.provider_ref = reference
     try:
         db.flush()

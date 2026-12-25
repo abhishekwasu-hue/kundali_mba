@@ -1569,6 +1569,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'A report you paid for is not delivered yet. You can delete the account once it is ready or refunded.';
 
   @override
+  String get reportOrdered =>
+      'A report you paid for this property is still being prepared. You can buy another once you have it.';
+
+  @override
   String get notYourself => 'You cannot do this on your own account.';
 
   @override
@@ -3598,6 +3602,10 @@ class AppLocalizationsEn extends AppLocalizations {
       'First add the outline of the plan and its north.';
 
   @override
+  String get vastuOrderWaiting =>
+      'Waiting for the payment to be confirmed. If you did not pay, you can buy again in a little while.';
+
+  @override
   String get vastuVersionConflict =>
       'This plan was changed elsewhere. Open it again and make your change.';
 
@@ -4559,7 +4567,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get vastuSharedTitle => 'Shared property';
 
   @override
-  String get vastuNothingShared => 'No property has been shared for this consultation.';
+  String get vastuNothingShared =>
+      'No property has been shared for this consultation.';
 
   @override
   String get vastuChooseSession => 'Choose a consultation';

@@ -1555,6 +1555,10 @@ class AppLocalizationsHi extends AppLocalizations {
       'भुगतान की हुई रिपोर्ट अभी नहीं मिली है। रिपोर्ट बनने या रिफ़ंड मिलने के बाद खाता हटाया जा सकेगा।';
 
   @override
+  String get reportOrdered =>
+      'इस संपत्ति की भुगतान की हुई रिपोर्ट अभी बननी बाकी है। वह मिलने के बाद नई ली जा सकेगी।';
+
+  @override
   String get notYourself => 'अपने खाते पर यह लेन-देन नहीं किया जा सकता।';
 
   @override
@@ -3566,6 +3570,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuPlanNeeded => 'पहले नक्शे की बाहरी रेखा और उत्तर दिशा भरें।';
 
   @override
+  String get vastuOrderWaiting =>
+      'भुगतान की पुष्टि की प्रतीक्षा है। यदि आपने भुगतान नहीं किया है, तो कुछ देर बाद फिर से खरीद सकते हैं।';
+
+  @override
   String get vastuVersionConflict =>
       'यह नक्शा कहीं और से बदला गया है। दोबारा खोलकर बदलाव करें।';
 
@@ -4523,7 +4531,8 @@ class AppLocalizationsHi extends AppLocalizations {
   String get vastuSharedTitle => 'साझा की गई संपत्ति';
 
   @override
-  String get vastuNothingShared => 'इस परामर्श के लिए कोई संपत्ति साझा नहीं की गई है।';
+  String get vastuNothingShared =>
+      'इस परामर्श के लिए कोई संपत्ति साझा नहीं की गई है।';
 
   @override
   String get vastuChooseSession => 'परामर्श चुनें';

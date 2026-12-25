@@ -507,6 +507,18 @@ def drop_report_orders(db: Session, *where) -> None:
     db.flush()
 
 
+def abandon_report_order(db: Session, order_id: str) -> None:
+    """A paid order there is nothing to write for: cancelled, and the money goes back. Locks the payment first, as
+    a capture does."""
+    paid = locked_payment(db, Payment.target_id == order_id, Payment.status.in_(PAID))
+    order = db.get(ReportOrder, order_id, with_for_update=True, populate_existing=True)
+    if order and order.status == "queued":  # a refund may have arrived meanwhile
+        order.status = "cancelled"
+        if paid:
+            auto_refund(db, paid, "nothingToReport")
+        db.flush()
+
+
 def end_subscription(db: Session, sub: Subscription, status: str, revoke: bool) -> None:
     sub.status = status
     if revoke:

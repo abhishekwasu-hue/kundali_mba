@@ -78,7 +78,8 @@ bank payout still `processing` a day after its export (`payoutStuck`).
 - Payouts are manual bank transfers: run (pending, TDS/TCS and minimum from the astrologer payout settings) ->
   release with the bank's reference (`partner_payable -> bank + tax_withheld`) -> reverse if the transfer returns.
   Earnings with a refund under way are left out; a pending payout that a refund touched cannot be released
-  (`payoutChanged`: cancel and run again). A reference pays one payout only (spaces, punctuation and case ignored).
+  (`payoutChanged`: cancel and run again). A reference pays one payout only, astrologer or partner (spaces, punctuation and case ignored; across the two tables by an
+  advisory lock and a look-up, `store/payouts.claim_reference`).
   Release and reverse need a reason, a paid one also the return's reference; the audit keeps the earlier status.
 - Finance sees partners (not their contact details) and keeps bank details. A puja marked done without a partner
   can be given one once, with a reason (audited); it is then earned.
