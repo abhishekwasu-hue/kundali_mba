@@ -9,7 +9,7 @@ import os
 import re
 from dataclasses import dataclass
 from datetime import date
-from functools import cache
+from functools import cache, cached_property
 from pathlib import Path
 
 import yaml
@@ -39,6 +39,8 @@ from backend.narrator.transit_section import transit_section
 from backend.narrator.validator import FOCUS_WORDS
 from engine.constants import SIGNS
 from engine.models import Chart
+from engine.partb.sensitivity import sensitivity
+from engine.partb.yogas import rated_yogas
 
 # Below these a section is too thin to be a reading. A10 caps every section at a summary, five sentences and one step.
 MIN_WORDS = {
@@ -89,7 +91,7 @@ def fingerprint(chart: Chart) -> str:
     return hashlib.sha256(json.dumps([round(v, 4) for v in values]).encode()).hexdigest()
 
 
-def window_text(windows: list[Timing], lang: str, horizon: date, today: date) -> str:
+def window_text(windows: list[Timing], lang: str, horizon: date, today: date, mark: bool = True) -> str:
     """Windows as printed everywhere: the real start and end of each, "running" when it has begun, and "continues"
     when the end lies past what the section looks at (A1)."""
     out = []
@@ -97,7 +99,7 @@ def window_text(windows: list[Timing], lang: str, horizon: date, today: date) ->
         text = f"{i18n.month_year(t.start, lang)} - {i18n.month_year(t.end, lang)}"
         if t.end > horizon:
             text = f"{text} [{phrases()['text']['continues'][lang]}]"
-        out.append(f"{text}, {qa.phrases()['time']['running'][lang]}" if t.start <= today else text)
+        out.append(f"{text}, {qa.phrases()['time']['running'][lang]}" if mark and t.start <= today else text)
     return "; ".join(out)
 
 
@@ -265,6 +267,10 @@ class _Composer:
         return Item(f"sav_house_{n}", self.sav_band(n), self.why("sav", house=self.house_name(n)), (), rank,
                     factors=(f"sav:{n}",))
 
+    @cached_property
+    def weak_yogas(self) -> set[tuple[str, frozenset]]:
+        return {(y.id, frozenset(y.planets)) for y in rated_yogas(self.chart) if y.strength == "weak"}
+
     def yoga_items(self, area: str) -> list[Item]:
         out = []
         for f in sorted(self.report.findings, key=lambda f: -f.strength):
@@ -273,7 +279,10 @@ class _Composer:
             key = "yoga_parivartana_dainya" if f.plain_key == "yoga.dainya" else f"yoga_{f.basis.yoga}"
             why = self.why("yoga", yoga=i18n.name("yogas", f.basis.yoga, self.lang),
                            planets="-".join(map(self.planet, f.basis.planets)))  # fmt: skip
-            out.append(Item(key, band_of(f.strength), why, tuple(f.basis.planets), 1, f.id,
+            # a yoga rated weak (B6) is never worded as a major promise, nor told ahead of the rest
+            weak = (f.basis.yoga, frozenset(f.basis.planets)) in self.weak_yogas
+            band, rank = ("weak", 5) if weak else (band_of(f.strength), 1)
+            out.append(Item(key, band, why, tuple(f.basis.planets), rank, f.id,
                             (f"yoga:{f.basis.yoga}:{'-'.join(f.basis.planets)}",)))
         return out
 
@@ -842,6 +851,17 @@ class _Composer:
             paragraphs = {"plan_12m": self.plan, "coming_years": self.coming_years, "closing": self.closing}[sid]()
         return Section(id=sid, title=self.phrase("titles", sid), paragraphs=paragraphs)
 
+    def confirm_time(self, sections: list[Section]) -> None:
+        """B7: a section that rests on something a few minutes would change says so on its basis line."""
+        from backend.narrator.partb_section import confidence_sections  # it imports this module
+
+        doubtful = confidence_sections(sensitivity(self.chart))
+        note, stop = self.say("basis", "confirm"), stop_of(self.lang)
+        for s in sections:
+            if s.id in doubtful and s.paragraphs and s.paragraphs[-1].kind == "basis":
+                line = s.paragraphs[-1]
+                line.text = f"{line.text.removesuffix(stop)}; {note}{stop}"
+
     def once_only(self, sections: list[Section]) -> None:
         """No sentence appears twice in one report."""
         seen: set[str] = set()
@@ -869,6 +889,7 @@ class RulesNarrator:
         # every section is composed, so that a single section reads the same as inside the whole report
         sections = [composer.section(sid) for sid in section_ids(person)]
         composer.once_only(sections)
+        composer.confirm_time(sections)
         if chart.time_dependent:  # said once, at the first dated section; the others carry it on their basis line
             told = False
             for s in sections:

@@ -26,7 +26,7 @@ Help someone facing what you once faced, and your own progress will feel complet
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: lord of the house of work in the house of wealth; Vipareeta Raja yoga: Saturn; Raja yoga: Jupiter-Saturn; Neecha-bhanga Raja yoga: Moon-Mars.
+Based on: lord of the house of work in the house of wealth; Vipareeta Raja yoga: Saturn; Raja yoga: Jupiter-Saturn; Neecha-bhanga Raja yoga: Moon-Mars; birth time still to be confirmed.
 
 ## Money and financial growth
 
@@ -74,7 +74,7 @@ Loving wisely means seeing people as they are and caring still. The chart favour
 
 Once a week, listen to your partner fully without interrupting.
 
-Based on: Malavya yoga: Venus; house of partnership: Sarvashtakavarga strength; Jupiter: exalted; Venus: Pisces sign.
+Based on: Malavya yoga: Venus; house of partnership: Sarvashtakavarga strength; Jupiter: exalted; Venus: Pisces sign; birth time still to be confirmed.
 
 ## Health habits, mind and daily routine
 

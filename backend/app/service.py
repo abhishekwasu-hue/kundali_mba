@@ -7,6 +7,7 @@ from fastapi import HTTPException
 from sqlalchemy import delete, select
 from sqlalchemy.orm import Session
 
+from backend.app import flags
 from backend.app.config import get_settings
 from backend.app.db import Job, Kundli, Place, ReportCost, User, now
 from backend.app.part1 import build_part1
@@ -57,7 +58,7 @@ def person_of(data: KundliRequest) -> Person:
 
 def create_kundli(db: Session, user: User, data: KundliRequest) -> Kundli:
     chart, transits, report = compute(data.birth, data.report_date)
-    part1 = build_part1(chart, transits, report, data.lang)
+    part1 = build_part1(chart, transits, report, data.lang, vastu=flags.enabled(db, "vastu"))
     settings = get_settings()
     kundli = Kundli(
         id=new_id(),

@@ -20,6 +20,7 @@ Instances are occurrences, so one cause repeats across reports. 'questions' coun
 | A8 Question-specific answers | 0 | 0 | 0 | 0 of 397 | 0 | 0 | 0 | 0 |
 | A9 Section discipline | 0 | 0 | 0 | 0 of 397 | 0 | 0 | 0 | 0 |
 | A10 Narrator quality | 0 | 0 | 0 | 0 of 397 | 0 | 0 | 0 | 0 |
+| B Part B sections (B1-B10) | 0 | 0 | 0 | 0 of 397 | 0 | 0 | 0 | 0 |
 
 ## Quality score (A10)
 
@@ -88,6 +89,12 @@ No instance found.
 ## A10 Narrator quality
 
 Detection: Repetition, connectors, factor reuse (basis lines), length, brackets, basis lines and lifestyle words are counted. Not detectable: whether a sentence follows from its factor and whether it reads as one voice. A person has to read the samples.
+
+No instance found.
+
+## B Part B sections (B1-B10)
+
+Detection: Banned words, lifestyle tips, vague wording, unlevelled dasha names, a sentence printed twice, dasha table dates, D9/D10 readings and blocks that need a birth time. Whether the astrology is right is not checkable.
 
 No instance found.
 

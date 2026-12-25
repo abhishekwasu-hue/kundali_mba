@@ -111,16 +111,20 @@ LIMITS = {
     "A10": "Repetition, connectors, factor reuse (basis lines), length, brackets, basis lines and lifestyle words "
            "are counted. Not detectable: whether a sentence follows from its factor and whether it reads as one "
            "voice. A person has to read the samples.",
+    "B": "Banned words, lifestyle tips, vague wording, unlevelled dasha names, a sentence printed twice, dasha table "
+         "dates, D9/D10 readings and blocks that need a birth time. Whether the astrology is right is not checkable.",
 }  # fmt: skip
 TITLES = {
     "A1": "Truncated periods", "A2": "Dasha level names", "A3": "One source of truth for windows",
     "A4": "Report-date correctness", "A5": "Internal scoring stays internal", "A6": "Dignity wording",
     "A7": "Explainable scores", "A8": "Question-specific answers", "A9": "Section discipline",
-    "A10": "Narrator quality",
+    "A10": "Narrator quality", "B": "Part B sections (B1-B10)",
 }  # fmt: skip
 
 
 def report_type(where: str) -> str:
+    if where.startswith("partb"):
+        return "chart data (PDF, web, app)"
     if where.startswith("question_"):
         return "questions"
     if where == "pdf" or where.startswith("house "):

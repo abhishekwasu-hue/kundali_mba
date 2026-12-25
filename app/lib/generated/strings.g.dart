@@ -1367,6 +1367,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'book_bphs' => l.book_bphs,
       'book_saravali' => l.book_saravali,
       'book_phaladeepika' => l.book_phaladeepika,
+      'book_brihat_jataka' => l.book_brihat_jataka,
       'book_chapter' => l.book_chapter,
       'book_verse' => l.book_verse,
       'book_and' => l.book_and,

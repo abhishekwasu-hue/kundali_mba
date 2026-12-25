@@ -2,6 +2,318 @@
 
 Fictional birth (golden): 1911-12-12, 12:00, latitude 28.6139, longitude 77.209. Report date 2027-01-10.
 
+## At a glance
+
+Your lagna is Aquarius, your Moon sign is Leo and your nakshatra is Purva Phalguni, pada 3.
+
+### Three strengths
+
+The house of courage has the most support in your chart. It stands for this: courage, brothers and sisters, short journeys.
+
+Next comes the house of work, which covers profession, position and standing at work.
+
+A third support is the house of home and comfort, meaning home, mother and peace of mind.
+
+### The time you are in
+
+The Venus Mahadasha runs until 25 December 2040.
+
+Inside it, the Mars Antardasha ends on 25 February 2028.
+
+The present Mars Pratyantar dasha lasts until 20 January 2027.
+
+The next favourable stretch to note is for money and savings: June 2027 - October 2027.
+
+Ashtama Shani is running now, from 29 March 2025 to 23 February 2028.
+
+### Three things to do
+
+Fix one day a week to look over income and spending.
+
+Pick one small habit for your day and keep to it.
+
+Check your birth time once against a birth record.
+
+## A note on your birth time
+
+A difference of 5 minutes in the birth time would change the Navamsa lagna, the Dashamsa lagna, so please confirm the time.
+
+Until then, treat what is said about career, the Dashamsa, the Navamsa, marriage as provisional.
+
+## Birth panchang and avakahada chart
+
+| Item | Detail |
+|---|---|
+| Weekday | Tuesday |
+| Sunrise | 07:07 |
+| Sunset | 17:20 |
+| Tithi | dark fortnight Ashtami |
+| Nakshatra and pada | Purva Phalguni - 3 |
+| Nitya yoga | Priti |
+| Karana | Balava |
+| Moon sign | Leo |
+| Lord of the Moon sign | Sun |
+| Lord of the nakshatra | Venus |
+| Varna | Kshatriya |
+| Vashya | Vanachara |
+| Yoni | Rat |
+| Gana | Manushya |
+| Nadi | Madhya |
+| Paya | Copper |
+
+## What the twelve houses stand for
+
+1. House of self: Your body, temperament and outlook
+
+2. House of wealth: Saved money, family and speech
+
+3. House of courage: Courage, brothers and sisters, short journeys
+
+4. House of home and comfort: Home, mother and peace of mind
+
+5. House of intellect: Intelligence, learning and children
+
+6. House of service and routine: Daily work, service, competition and obstacles
+
+7. House of partnership: Marriage, partner and partnerships
+
+8. House of transformation: Change, hidden matters and research
+
+9. House of fortune: Fortune, faith, teachers and long journeys
+
+10. House of work: Profession, position and standing at work
+
+11. House of gains: Income, friends and hopes
+
+12. House of spending and rest: Spending, foreign lands and solitude
+
+## Reading the Navamsa (D9) and Dashamsa (D10)
+
+### Navamsa (D9)
+
+The Navamsa lagna is Aquarius, and its lord Saturn sits in house 9 of the Navamsa.
+
+Vargottama, in the same sign in both charts: lagna (ascendant). Such a placing is read as steady.
+
+In the Navamsa kendras stand Sun, Mars, Mercury, Rahu, Ketu, so they weigh in reading marriage and inner strength.
+
+Compared with the birth chart, the sign dignity of Mercury, Saturn, Rahu, Ketu improves in the Navamsa.
+
+For Sun, Moon, Jupiter, Venus the sign dignity is plainer in the Navamsa, so their matters are best handled patiently.
+
+### Dashamsa (D10)
+
+The Dashamsa lagna is Cancer; its lord Moon is in house 8 of the Dashamsa.
+
+Important for career, the tenth lord of the Dashamsa, Mars, stands in its house 8.
+
+With Venus in the Dashamsa kendras, they play a visible part in your working life.
+
+### Navamsa (D9)
+
+| Planet | In the birth chart | Sign in this chart | Dignity in this chart |
+|---|---|---|---|
+| Sun | friendly sign | Aquarius | unfriendly sign |
+| Moon | friendly sign | Libra | neutral sign |
+| Mars | neutral sign | Aquarius | neutral sign |
+| Mercury | neutral sign | Leo | friendly sign |
+| Jupiter | friendly sign | Virgo | unfriendly sign |
+| Venus | moolatrikona | Capricorn | friendly sign |
+| Saturn | debilitated | Libra | exalted |
+| Rahu | neutral sign | Taurus | exalted |
+| Ketu | neutral sign | Scorpio | exalted |
+
+### Dashamsa (D10)
+
+| Planet | In the birth chart | Sign in this chart | Dignity in this chart |
+|---|---|---|---|
+| Sun | friendly sign | Pisces | friendly sign |
+| Moon | friendly sign | Aquarius | neutral sign |
+| Mars | neutral sign | Aquarius | neutral sign |
+| Mercury | neutral sign | Taurus | friendly sign |
+| Jupiter | friendly sign | Virgo | unfriendly sign |
+| Venus | moolatrikona | Capricorn | friendly sign |
+| Saturn | debilitated | Scorpio | unfriendly sign |
+| Rahu | neutral sign | Taurus | exalted |
+| Ketu | neutral sign | Scorpio | exalted |
+
+## Mangal dosha and Kalsarpa
+
+### Mangal dosha
+
+Mars forms the placement, and it is treated as cancelled by the rule below.
+
+From the lagna, Mars is in house 4.
+
+From Venus, Mars is in house 8.
+
+Cancelling rule: Jupiter aspects Mars.
+
+These cancelling rules are a widely followed tradition known from secondary sources.
+
+### Kalsarpa
+
+The Kalsarpa pattern is not present.
+
+Kalsarpa is a later-tradition idea and is not found in Brihat Parashara Hora Shastra.
+
+## Mahadashas across the whole life
+
+Venus Mahadasha: 25 December 2020 - 25 December 2040
+
+Venus Mahadasha – Mars Antardasha: 26 December 2026 - 25 February 2028
+
+Venus Mahadasha – Mars Antardasha – Mars Pratyantar dasha: 26 December 2026 - 20 January 2027
+
+| Period | From | To |
+|---|---|---|
+| Venus Mahadasha (began before birth) | 25 December 1900 | 25 December 1920 |
+| Sun Mahadasha | 25 December 1920 | 26 December 1926 |
+| Moon Mahadasha | 26 December 1926 | 25 December 1936 |
+| Mars Mahadasha | 25 December 1936 | 26 December 1943 |
+| Rahu Mahadasha | 26 December 1943 | 26 December 1961 |
+| Jupiter Mahadasha | 26 December 1961 | 26 December 1977 |
+| Saturn Mahadasha | 26 December 1977 | 25 December 1996 |
+| Mercury Mahadasha | 25 December 1996 | 26 December 2013 |
+| Ketu Mahadasha | 26 December 2013 | 25 December 2020 |
+| Venus Mahadasha (running now, continues) | 25 December 2020 | 25 December 2040 |
+
+### Venus Mahadasha
+
+| Period | From | To |
+|---|---|---|
+| Venus Mahadasha – Venus Antardasha | 25 December 2020 | 26 April 2024 |
+| Venus Mahadasha – Sun Antardasha | 26 April 2024 | 26 April 2025 |
+| Venus Mahadasha – Moon Antardasha | 26 April 2025 | 26 December 2026 |
+| Venus Mahadasha – Mars Antardasha (running now) | 26 December 2026 | 25 February 2028 |
+| Venus Mahadasha – Rahu Antardasha | 25 February 2028 | 25 February 2031 |
+| Venus Mahadasha – Jupiter Antardasha (continues) | 25 February 2031 | 26 October 2033 |
+| Venus Mahadasha – Saturn Antardasha (continues) | 26 October 2033 | 25 December 2036 |
+| Venus Mahadasha – Mercury Antardasha (continues) | 25 December 2036 | 26 October 2039 |
+| Venus Mahadasha – Ketu Antardasha (continues) | 26 October 2039 | 25 December 2040 |
+
+## Positive practices
+
+These practices are optional and are linked to your running dasha lords and to a planet that needs support.
+
+Fast only if your health allows; children, pregnant women and anyone on medication should not fast without a doctor's advice.
+
+These are traditional practices for reflection and discipline. They are optional and promise no result. They do not replace medical, legal or financial advice.
+
+### Venus: lord of the running Mahadasha
+
+The traditional mantra "ॐ शुक्राय नमः" may be repeated 11 or 108 times.
+
+As a hymn, a Lakshmi stotra may be chosen.
+
+On Friday you may give field beans to someone in need.
+
+As service, help women in need with respect.
+
+Alongside this, tidy your home and make time for art.
+
+A light fast on Friday is optional, if you wish.
+
+### Mars: lord of the running Antardasha
+
+The traditional mantra "ॐ भौमाय नमः" may be repeated 11 or 108 times.
+
+As a hymn, a Rudra recitation may be chosen.
+
+On Tuesday you may give lentils to someone in need.
+
+As service, lend a hand to your brothers and sisters.
+
+Alongside this, make a habit of finishing what you start.
+
+A light fast on Tuesday is optional, if you wish.
+
+### Jupiter: a planet in your chart that needs support
+
+The traditional mantra "ॐ बृहस्पतये नमः" may be repeated 11 or 108 times.
+
+As a hymn, the Shiva Sahasranama may be chosen.
+
+On Thursday you may give Bengal gram to someone in need.
+
+As service, support a teacher, school or library.
+
+Alongside this, keep a slot for study.
+
+A light fast on Thursday is optional, if you wish.
+
+## Words used in this report
+
+Lagna: the sign rising on the eastern horizon at birth.
+
+Rashi: one of the twelve signs of the zodiac.
+
+House: one of twelve divisions of the chart, each tied to an area of life.
+
+Nakshatra: one of the twenty-seven parts of the Moon's path.
+
+Pada: a quarter of a nakshatra.
+
+Vaar: the day counted from local sunrise to the next.
+
+Tithi: a lunar day set by the angle between the Moon and the Sun.
+
+Nitya yoga: a panchang element from the sum of the Sun's and Moon's longitudes.
+
+Karana: half of a tithi.
+
+Varna: a traditional grouping of the Moon sign used in matching.
+
+Vashya: a grouping of signs by their pull on one another.
+
+Yoni: a symbolic animal tied to the nakshatra.
+
+Gana: a temperament group of the nakshatra.
+
+Nadi: one of three groups of nakshatras used in matching.
+
+Paya: a metal name set by the house of the Moon at birth.
+
+Lord: the planet that rules a sign or nakshatra.
+
+Mahadasha: a long period of years ruled by one planet.
+
+Antardasha: a shorter period inside a Mahadasha.
+
+Pratyantar dasha: a still shorter period inside an Antardasha.
+
+Transit: where the planets move in the sky now.
+
+Sade Sati: about seven and a half years of Saturn moving around the Moon sign.
+
+Ashtama Shani: Saturn moving through the eighth sign from the Moon.
+
+Yoga: a particular combination of planets.
+
+Navamsa (D9): a chart made by dividing each sign into nine.
+
+Dashamsa (D10): a work-related chart made by dividing each sign into ten.
+
+Vargottama: in the same sign in the birth chart and the Navamsa.
+
+Kendra: the first, fourth, seventh and tenth houses.
+
+Dignity: whether a planet is exalted, in its own, a friendly, neutral or enemy sign, or debilitated.
+
+Combust: a planet very close to the Sun.
+
+Retrograde: a planet that appears to move backwards.
+
+Shadbala: a planet's strength measured in six ways.
+
+Ashtakavarga: a way of counting the points each house receives.
+
+Mangal dosha: a placing of Mars that is looked at for marriage.
+
+Kalsarpa: all planets lying on one side of Rahu and Ketu.
+
+Ayanamsa: the offset between the sidereal and tropical zodiacs.
+
 ## Your personality and strengths
 
 Golden06, your nature carries good confidence and the courage to take the first step. Writing, selling or presenting your thoughts suits your character and can carry your name further. Added to this, good sense guides you reliably when you wait for strong feelings to settle first. A creative outlet prevents strong feelings from becoming drama.
@@ -16,17 +328,17 @@ Based on: lord of the house of self in the house of courage; Gajakesari yoga: Ju
 
 Taking responsibility at work can bring you recognition and growth. A calm base gives your professional decisions unusual clarity. What is more, your effort and your good fortune can work together, opening doors to positions of trust. Help someone facing what you once faced, and your own progress will feel complete.
 
-Recognition can follow naturally when you pair sound action with principles you truly believe in. The chart favours career direction in these periods: February 2031 - March 2032 [continues].
+Recognition can follow naturally when you pair sound action with principles you truly believe in. The chart favours career direction in these periods: February 2031 - July 2034 [continues].
 
 Spend 20 minutes a day building one skill your work needs.
 
-Based on: lord of the house of work in the house of home and comfort; Raja yoga: Saturn-Venus; Neecha-bhanga Raja yoga: Saturn-Mars; Raja yoga: Venus.
+Based on: lord of the house of work in the house of home and comfort; Raja yoga: Saturn-Venus; Neecha-bhanga Raja yoga: Saturn-Mars; Raja yoga: Venus; birth time still to be confirmed.
 
 ## Money and financial growth
 
 With discipline, your savings and financial steadiness can grow. Save a slice of every salary before lifestyle costs can absorb it. Likewise, careful comparison protects your gains before you accept an attractive proposal. Write down regular expenses first, and you will see where a sensible change is possible.
 
-A monthly budget review keeps obligations visible and manageable. The chart favours money and savings in these periods: June 2027 - October 2027; February 2028 - March 2032 [continues].
+A monthly budget review keeps obligations visible and manageable. The chart favours money and savings in these periods: June 2027 - October 2027; February 2028 - July 2034 [continues].
 
 Start recording expenses this month, and ask a qualified adviser before big decisions.
 
@@ -36,7 +348,7 @@ Based on: lord of the house of wealth in the house of work; Mercury: house of ga
 
 You understand and pick up new things well. Good fortune can reach your home through learning, guidance and honest conduct. While your Venus Mahadasha runs, continuing education may suit these years if you fit it around family duties. Your creative and learning powers are well supported, so give them an ambitious project.
 
-You teach with good cheer and encourage people to think bigger. The chart favours study in these periods: June 2027 - October 2027; February 2031 - March 2032 [continues].
+You teach with good cheer and encourage people to think bigger. The chart favours study in these periods: June 2027 - October 2027; February 2031 - July 2034 [continues].
 
 Choose one subject and study it for 30 minutes, three times a week.
 
@@ -60,7 +372,7 @@ Meaningful partnerships can form or deepen, so be open and clear about your hope
 
 Once a week, listen to your partner fully without interrupting.
 
-Based on: lord of the house of partnership in the house of work; Moon: house of partnership; house of partnership: Sarvashtakavarga strength; Jupiter passing through the house of partnership.
+Based on: lord of the house of partnership in the house of work; Moon: house of partnership; house of partnership: Sarvashtakavarga strength; Jupiter passing through the house of partnership; birth time still to be confirmed.
 
 ## Health habits, mind and daily routine
 
@@ -76,31 +388,31 @@ Based on: Saturn transit; lord of the house of self in the house of courage, as 
 
 The fields of work that fit your chart best are physical work, wood and craft, managing teams of workers, farm produce, logistics; public service and administration, health products, metals and woollens. The planet that runs your house of work, Mars, is capable, so you can take the lead here. Mars, lord of the house of work, stands in a helpful house and gets room to work.
 
-As noted above, the chart favours career direction in these periods: February 2031 - March 2032 [continues].
+As noted above, the chart favours career direction in these periods: February 2031 - July 2034 [continues].
 
 Shortlist two of these fields, test one with a small project and review it in three months.
 
-Based on: position of Saturn; position of Sun; Mars, lord of the house of work; timing from Venus Mahadasha – Jupiter Antardasha with Jupiter and Saturn transits.
+Based on: position of Saturn; position of Sun; Mars, lord of the house of work; timing from Venus Mahadasha – Jupiter Antardasha, Venus Mahadasha – Saturn Antardasha with Jupiter and Saturn transits.
 
 ## Your question: Should I change my job, and when will I get a promotion?
 
 Your chart supports a change of job or a step up. Mars stands at an ordinary level in the D10 chart, so the outcome rests more on your own effort. By its points your house of gains is solid, so effort spent there is not wasted. A benefic influences your house of work, which keeps the ground favourable.
 
-Saturn's present transit asks for patience, so make changes in stages. The chart favours a job change or promotion in these periods: June 2027 - October 2027; February 2031 - March 2032 [continues].
+Saturn's present transit asks for patience, so make changes in stages. The chart favours a job change or promotion in these periods: June 2027 - October 2027; February 2031 - July 2034 [continues].
 
 Update your record of results this month and look into two suitable openings.
 
-Based on: D10 chart: Mars; house of gains: Ashtakavarga points; influences on the house of work; Saturn transit, as seen earlier; timing from Venus Mahadasha – Mars Antardasha, Venus Mahadasha – Jupiter Antardasha with Jupiter and Saturn transits.
+Based on: D10 chart: Mars; house of gains: Ashtakavarga points; influences on the house of work; Saturn transit, as seen earlier; timing from Venus Mahadasha – Mars Antardasha, Venus Mahadasha – Jupiter Antardasha, Venus Mahadasha – Saturn Antardasha with Jupiter and Saturn transits.
 
 ## Your question: Should I start a business, and when?
 
 Yes, your chart supports a business of your own, provided you keep this in place: a written plan and six months of expenses in reserve. Employment and business are both open, so try a side venture first. Sun is well placed in the D10 chart, which gives this matter a firm support. By its points your house of courage is solid, so effort spent there is not wasted.
 
-Jupiter and Sun are linked, so the matters of their houses help each other. The chart favours business in these periods: June 2027 - October 2027; February 2028 - March 2032 [continues].
+Jupiter and Sun are linked, so the matters of their houses help each other. The chart favours business in these periods: June 2027 - October 2027; February 2028 - July 2034 [continues].
 
 Write the plan, test it on a few paying customers and take professional advice.
 
-Based on: D10 chart: Sun; house of courage: Ashtakavarga points; Jupiter-Sun link; timing from Venus Mahadasha – Mars Antardasha, Venus Mahadasha – Rahu Antardasha, Venus Mahadasha – Jupiter Antardasha with Jupiter and Saturn transits.
+Based on: D10 chart: Sun; house of courage: Ashtakavarga points; Jupiter-Sun link; timing from Venus Mahadasha – Mars Antardasha, Venus Mahadasha – Rahu Antardasha, Venus Mahadasha – Jupiter Antardasha, Venus Mahadasha – Saturn Antardasha with Jupiter and Saturn transits.
 
 ## Your next 12 months
 

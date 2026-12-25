@@ -1833,6 +1833,7 @@ myAccount: ["माझे खाते", "मेरा खाता", "My accoun
 book_bphs: ["बृहत्पाराशरहोराशास्त्र", "बृहत्पाराशरहोराशास्त्र", "BPHS"]
 book_saravali: ["सारावली", "सारावली", "Saravali"]
 book_phaladeepika: ["फलदीपिका", "फलदीपिका", "Phaladeepika"]
+book_brihat_jataka: ["बृहज्जातक", "बृहज्जातक", "Brihat Jataka"]
 book_chapter: ["अध्याय", "अध्याय", "ch."]
 book_verse: ["श्लोक", "श्लोक", "v."]
 book_and: ["आणि", "और", "and"]

@@ -23,11 +23,17 @@ Each field also has its own function (`birth_panchang`, `dasha_table`, `division
 | `yogas` (B6) | every rule of `engine/yogas/rules.yaml` and `partb/yogas_extra.yaml`: Yoga fields plus nature (`good`/`adverse`), strength (`strong`/`moderate`/`weak`, None unless present), score, factors, dashas | houses from the Moon; only yogas stable over the day, lowest strength; no houses, shadbala or dasha factors |
 | `sensitivity` (B7) | changes (`lagna`, `d9_lagna`, `d10_lagna`, `moon_sign`, `moon_nakshatra`, `moon_pada`, `planet_houses`, `dasha_dates`, `vaar`), planet_houses_changed, dasha_shift_days, near_sunrise, near_sunset, lagna_near_sign_edge, confirm_birth_time, lower_confidence (report parts, see `AFFECTS`) | `applicable=False` |
 
-## For the narrator / template owners
+## Presentation
 
-- `score` and `factors` are internal (rule A5): astrologer view only.
-- Print the confirm-birth-time note when `confirm_birth_time`; soften conclusions listed in `lower_confidence`.
-- `chart.yogas` is unchanged. The extra yoga ids (sunapha, anapha, durudhara, veshi, voshi, ubhayachari, adhi,
-  amala, vasumati, saraswati, shakata) need glossary names and library texts in three languages before printing.
-- One yoga id can occur several times (one per planet pair).
-- D9/D10 planet dignity is by whole sign.
+`backend/narrator/partb_section.py` turns `compute_part_b` into `part1["partb"] = {"version", "blocks"}`; all words are
+in `partb_phrases.yaml`. A block is {id, title, place, lines, groups, tables, link}; `place` is `top`, `charts`,
+`strength`, `dasha` or `end`. The PDF (`report_templates/report.html`) and the app (`widgets/report_block.dart`) print
+blocks generically; a stored report without `partb` prints as before. Yoga rows gain `strength` and `strength_label`.
+The Vastu block needs the `vastu` flag (checked when written and again when shown). Checks: audit class `B`
+(`tools/report_audit.py`) and `backend/tests/test_partb_report.py`.
+
+## Rules
+
+- `score` and `factors` are internal (rule A5).
+- `chart.yogas` is unchanged; the extra yoga ids are added to the report's yoga rows here.
+- One yoga id can occur several times (one per planet pair). D9/D10 planet dignity is by whole sign.

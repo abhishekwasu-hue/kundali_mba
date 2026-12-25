@@ -1,0 +1,369 @@
+# Text of the Part B report sections (change order 10, B1-B10): backend/narrator/partb_section.py.
+# Rules: full sentences, no promise, no fear, no lifestyle tip, no sentence twice in one report.
+titles:
+  summary: {mr: "एका नजरेत", hi: "एक नज़र में", en: "At a glance"}
+  birth_time: {mr: "जन्मवेळेबद्दल सूचना", hi: "जन्म समय के बारे में सूचना", en: "A note on your birth time"}
+  panchang: {mr: "जन्म पंचांग आणि अवकहडा चक्र", hi: "जन्म पंचांग और अवकहड़ा चक्र", en: "Birth panchang and avakahada chart"}
+  houses: {mr: "बारा स्थानांचा अर्थ", hi: "बारह भावों का अर्थ", en: "What the twelve houses stand for"}
+  vargas: {mr: "नवमांश (D9) आणि दशमांश (D10) वाचन", hi: "नवांश (D9) और दशमांश (D10) का विवेचन", en: "Reading the Navamsa (D9) and Dashamsa (D10)"}
+  doshas: {mr: "मंगळ दोष आणि कालसर्प", hi: "मंगल दोष और कालसर्प", en: "Mangal dosha and Kalsarpa"}
+  dasha_life: {mr: "आयुष्यभराची महादशा सारणी", hi: "जीवन भर की महादशा तालिका", en: "Mahadashas across the whole life"}
+  remedies: {mr: "सकारात्मक उपासना आणि सेवा", hi: "सकारात्मक उपासना और सेवा", en: "Positive practices"}
+  vastu: {mr: "वास्तू", hi: "वास्तु", en: "Vastu"}
+  glossary: {mr: "शब्दार्थ", hi: "शब्दावली", en: "Words used in this report"}
+table:
+  item: {mr: "बाब", hi: "विषय", en: "Item"}
+  value: {mr: "तपशील", hi: "विवरण", en: "Detail"}
+  period: {mr: "काळ", hi: "अवधि", en: "Period"}
+  from: {mr: "सुरुवात", hi: "आरंभ", en: "From"}
+  to: {mr: "समाप्ती", hi: "समाप्ति", en: "To"}
+  planet: {mr: "ग्रह", hi: "ग्रह", en: "Planet"}
+  d1: {mr: "जन्मकुंडलीतील स्थिती", hi: "जन्म कुंडली में स्थिति", en: "In the birth chart"}
+  varga_sign: {mr: "वर्ग कुंडलीतील राशी", hi: "वर्ग कुंडली में राशि", en: "Sign in this chart"}
+  varga_dignity: {mr: "वर्ग कुंडलीतील स्थिती", hi: "वर्ग कुंडली में स्थिति", en: "Dignity in this chart"}
+  running: {mr: "सध्या सुरू", hi: "अभी चालू", en: "running now"}
+  before_birth: {mr: "जन्मापूर्वीच संपली", hi: "जन्म से पहले ही समाप्त", en: "ended before birth"}
+  since_before_birth: {mr: "जन्माच्या आधीपासून सुरू", hi: "जन्म से पहले से चालू", en: "began before birth"}
+  beyond: {mr: "पुढेही चालू", hi: "आगे भी जारी", en: "continues"}
+panchang:
+  vaar: {mr: "वार", hi: "वार", en: "Weekday"}
+  tithi: {mr: "तिथी", hi: "तिथि", en: "Tithi"}
+  nakshatra: {mr: "नक्षत्र आणि चरण", hi: "नक्षत्र और चरण", en: "Nakshatra and pada"}
+  yoga: {mr: "नित्य योग", hi: "नित्य योग", en: "Nitya yoga"}
+  karana: {mr: "करण", hi: "करण", en: "Karana"}
+  moon_sign: {mr: "रास", hi: "राशि", en: "Moon sign"}
+  rashi_lord: {mr: "रास स्वामी", hi: "राशि स्वामी", en: "Lord of the Moon sign"}
+  nakshatra_lord: {mr: "नक्षत्र स्वामी", hi: "नक्षत्र स्वामी", en: "Lord of the nakshatra"}
+  varna: {mr: "वर्ण", hi: "वर्ण", en: "Varna"}
+  vashya: {mr: "वश्य", hi: "वश्य", en: "Vashya"}
+  yoni: {mr: "योनी", hi: "योनि", en: "Yoni"}
+  gana: {mr: "गण", hi: "गण", en: "Gana"}
+  nadi: {mr: "नाडी", hi: "नाड़ी", en: "Nadi"}
+  paya: {mr: "पाया", hi: "पाया", en: "Paya"}
+  sunrise: {mr: "सूर्योदय", hi: "सूर्योदय", en: "Sunrise"}
+  sunset: {mr: "सूर्यास्त", hi: "सूर्यास्त", en: "Sunset"}
+  partial: {mr: "जन्मवेळ माहीत नसल्यामुळे, दिवसभर न बदलणाऱ्या गोष्टीच इथे दिल्या आहेत.", hi: "जन्म समय पता न होने से यहाँ वही बातें दी गई हैं जो दिन भर नहीं बदलतीं।", en: "Without a birth time, only the values that stay the same all day are given here."}
+  civil: {mr: "या अक्षांशावर त्या दिवशी सूर्योदय झाला नाही, म्हणून वार दिनदर्शिकेच्या तारखेवरून घेतला आहे.", hi: "इस अक्षांश पर उस दिन सूर्योदय नहीं हुआ, इसलिए वार कैलेंडर की तारीख से लिया गया है।", en: "The sun did not rise at this latitude that day, so the weekday is that of the calendar date."}
+values:
+  varna:
+    brahmin: {mr: "ब्राह्मण", hi: "ब्राह्मण", en: "Brahmin"}
+    kshatriya: {mr: "क्षत्रिय", hi: "क्षत्रिय", en: "Kshatriya"}
+    vaishya: {mr: "वैश्य", hi: "वैश्य", en: "Vaishya"}
+    shudra: {mr: "शूद्र", hi: "शूद्र", en: "Shudra"}
+  vashya:
+    chatushpada: {mr: "चतुष्पाद", hi: "चतुष्पद", en: "Chatushpada"}
+    manava: {mr: "मानव", hi: "मानव", en: "Manava"}
+    jalachara: {mr: "जलचर", hi: "जलचर", en: "Jalachara"}
+    vanachara: {mr: "वनचर", hi: "वनचर", en: "Vanachara"}
+    keeta: {mr: "कीटक", hi: "कीट", en: "Keeta"}
+  yoni:
+    horse: {mr: "अश्व", hi: "अश्व", en: "Horse"}
+    elephant: {mr: "गज", hi: "गज", en: "Elephant"}
+    sheep: {mr: "मेष", hi: "मेष", en: "Sheep"}
+    serpent: {mr: "सर्प", hi: "सर्प", en: "Serpent"}
+    dog: {mr: "श्वान", hi: "श्वान", en: "Dog"}
+    cat: {mr: "मार्जार", hi: "मार्जार", en: "Cat"}
+    rat: {mr: "मूषक", hi: "मूषक", en: "Rat"}
+    cow: {mr: "गो", hi: "गौ", en: "Cow"}
+    buffalo: {mr: "महिष", hi: "महिष", en: "Buffalo"}
+    tiger: {mr: "व्याघ्र", hi: "व्याघ्र", en: "Tiger"}
+    deer: {mr: "मृग", hi: "मृग", en: "Deer"}
+    monkey: {mr: "वानर", hi: "वानर", en: "Monkey"}
+    mongoose: {mr: "नकुल", hi: "नकुल", en: "Mongoose"}
+    lion: {mr: "सिंह", hi: "सिंह", en: "Lion"}
+  gana:
+    deva: {mr: "देव", hi: "देव", en: "Deva"}
+    manushya: {mr: "मनुष्य", hi: "मनुष्य", en: "Manushya"}
+    rakshasa: {mr: "राक्षस", hi: "राक्षस", en: "Rakshasa"}
+  nadi:
+    adi: {mr: "आद्य", hi: "आदि", en: "Adi"}
+    madhya: {mr: "मध्य", hi: "मध्य", en: "Madhya"}
+    antya: {mr: "अंत्य", hi: "अंत्य", en: "Antya"}
+  paya:
+    gold: {mr: "सुवर्ण", hi: "स्वर्ण", en: "Gold"}
+    silver: {mr: "रौप्य", hi: "रजत", en: "Silver"}
+    copper: {mr: "ताम्र", hi: "ताम्र", en: "Copper"}
+    iron: {mr: "लोह", hi: "लोहा", en: "Iron"}
+houses:
+  - {mr: "स्वतः, शरीर आणि स्वभाव", hi: "स्वयं, शरीर और स्वभाव", en: "Your body, temperament and outlook"}
+  - {mr: "साठवलेला पैसा, कुटुंब आणि बोलणे", hi: "संचित धन, परिवार और वाणी", en: "Saved money, family and speech"}
+  - {mr: "धाडस, भावंडे आणि छोटे प्रवास", hi: "साहस, भाई-बहन और छोटी यात्राएँ", en: "Courage, brothers and sisters, short journeys"}
+  - {mr: "घर, आई आणि मनाची शांतता", hi: "घर, माता और मन की शांति", en: "Home, mother and peace of mind"}
+  - {mr: "बुद्धी, शिक्षण आणि संतती", hi: "बुद्धि, शिक्षा और संतान", en: "Intelligence, learning and children"}
+  - {mr: "रोजचे काम, सेवा, स्पर्धा आणि अडथळे", hi: "रोज़ का काम, सेवा, प्रतियोगिता और रुकावटें", en: "Daily work, service, competition and obstacles"}
+  - {mr: "विवाह, जोडीदार आणि भागीदारी", hi: "विवाह, जीवनसाथी और साझेदारी", en: "Marriage, partner and partnerships"}
+  - {mr: "बदल, गुपिते आणि संशोधन", hi: "बदलाव, गूढ़ विषय और शोध", en: "Change, hidden matters and research"}
+  - {mr: "भाग्य, धर्म, गुरू आणि लांबचे प्रवास", hi: "भाग्य, धर्म, गुरु और लंबी यात्राएँ", en: "Fortune, faith, teachers and long journeys"}
+  - {mr: "व्यवसाय, पद आणि कामातील ओळख", hi: "व्यवसाय, पद और काम में पहचान", en: "Profession, position and standing at work"}
+  - {mr: "उत्पन्न, मित्र आणि इच्छा", hi: "आय, मित्र और इच्छाएँ", en: "Income, friends and hopes"}
+  - {mr: "खर्च, परदेश आणि एकांत", hi: "खर्च, विदेश और एकांत", en: "Spending, foreign lands and solitude"}
+house_line: {mr: "{no}. {n}: {meaning}", hi: "{no}। {n}: {meaning}", en: "{no}. {n}: {meaning}"}
+summary:
+  birth: {mr: "तुमचे लग्न {lagna} आहे, चंद्र रास {moon} आणि नक्षत्र {nakshatra} (चरण {pada}) आहे.", hi: "आपका लग्न {lagna} है, चंद्र राशि {moon} और नक्षत्र {nakshatra} (चरण {pada}) है।", en: "Your lagna is {lagna}, your Moon sign is {moon} and your nakshatra is {nakshatra}, pada {pada}."}
+  birth_unknown: {mr: "तुमची चंद्र रास {moon} आणि नक्षत्र {nakshatra} आहे; जन्मवेळ माहीत नसल्याने लग्न सांगितलेले नाही.", hi: "आपकी चंद्र राशि {moon} और नक्षत्र {nakshatra} है; जन्म समय पता न होने से लग्न नहीं बताया गया है।", en: "Your Moon sign is {moon} and your nakshatra is {nakshatra}; without a birth time no lagna is given."}
+  birth_unknown_sign: {mr: "तुमची चंद्र रास {moon} आहे; जन्मवेळ माहीत नसल्याने लग्न आणि नक्षत्र सांगितलेले नाही.", hi: "आपकी चंद्र राशि {moon} है; जन्म समय पता न होने से लग्न और नक्षत्र नहीं बताए गए हैं।", en: "Your Moon sign is {moon}; without a birth time the lagna and the nakshatra are not given."}
+  birth_unknown_nakshatra: {mr: "तुमचे नक्षत्र {nakshatra} आहे; जन्मवेळ माहीत नसल्याने लग्न आणि चंद्र रास सांगितलेली नाही.", hi: "आपका नक्षत्र {nakshatra} है; जन्म समय पता न होने से लग्न और चंद्र राशि नहीं बताई गई हैं।", en: "Your nakshatra is {nakshatra}; without a birth time the lagna and the Moon sign are not given."}
+  birth_unknown_none: {mr: "जन्मवेळ माहीत नसल्याने लग्न, चंद्र रास आणि नक्षत्र निश्चित सांगता येत नाही.", hi: "जन्म समय पता न होने से लग्न, चंद्र राशि और नक्षत्र निश्चित नहीं बताए जा सकते।", en: "Without a birth time the lagna, the Moon sign and the nakshatra cannot be fixed."}
+  strengths_head: {mr: "तुमच्या तीन ताकदी", hi: "आपकी तीन ताकतें", en: "Three strengths"}
+  strength:
+    - {mr: "{h} हे तुमच्या कुंडलीत सर्वाधिक आधार मिळालेले क्षेत्र आहे: {meaning}.", hi: "{h} आपकी कुंडली में सबसे अधिक सहारा पाने वाला क्षेत्र है: {meaning}।", en: "The {h} has the most support in your chart. It stands for this: {meaning}."}
+    - {mr: "त्यानंतर {h} बळकट दिसते; यात {meaning} येतात.", hi: "इसके बाद {h} मज़बूत दिखता है; इसमें {meaning} आते हैं।", en: "Next comes the {h}, which covers {meaning}."}
+    - {mr: "तिसरा आधार {h} देते, म्हणजेच {meaning}.", hi: "तीसरा सहारा {h} से मिलता है, यानी {meaning}।", en: "A third support is the {h}, meaning {meaning}."}
+  now_head: {mr: "सध्याचा काळ", hi: "अभी का समय", en: "The time you are in"}
+  maha: {mr: "{name} {end} पर्यंत चालू आहे.", hi: "{name} {end} तक चल रही है।", en: "The {name} runs until {end}."}
+  antar: {mr: "तिच्यातील {name} {end} रोजी संपेल.", hi: "इसके भीतर की {name} {end} को पूरी होगी।", en: "Inside it, the {name} ends on {end}."}
+  praty: {mr: "सध्याची {name} {end} पर्यंत आहे.", hi: "मौजूदा {name} {end} तक है।", en: "The present {name} lasts until {end}."}
+  no_dasha: {mr: "दशेच्या तारखांसाठी जन्मवेळ लागते.", hi: "दशा की तारीखों के लिए जन्म समय चाहिए।", en: "Dasha dates need a birth time."}
+  window: {mr: "पुढील लक्ष देण्याजोगा अनुकूल टप्पा {matter} या विषयासाठी आहे: {periods}.", hi: "अगला ध्यान देने योग्य अनुकूल दौर {matter} के लिए है: {periods}।", en: "The next favourable stretch to note is for {matter}: {periods}."}
+  window_running: {mr: "{matter} या विषयासाठीचा अनुकूल टप्पा आधीच सुरू झाला आहे आणि अजून चालू आहे: {periods}.", hi: "{matter} के लिए अनुकूल दौर पहले ही शुरू हो चुका है और अभी जारी है: {periods}।", en: "A favourable stretch for {matter} has already begun and is still on: {periods}."}
+  window_provisional: {mr: "जन्मवेळ माहीत नसल्याने हा काळ फक्त गोचरावरून घेतलेला तात्पुरता अंदाज आहे.", hi: "जन्म समय न होने से यह अवधि केवल गोचर से लिया गया अस्थायी अनुमान है।", en: "Without a birth time this is a provisional reading from transits alone."}
+  no_window: {mr: "पुढील पाच वर्षांत वेगळा ठळक अनुकूल टप्पा नोंदलेला नाही; महिन्यांची योजना पाहा.", hi: "अगले पाँच वर्षों में कोई अलग खास अनुकूल दौर दर्ज नहीं है; महीनेवार योजना देखें।", en: "No separate favourable stretch stands out in the next five years; see the month plan."}
+  saturn_on: {mr: "{name} सध्या सुरू आहे ({start} ते {end}).", hi: "{name} अभी चल रही है ({start} से {end})।", en: "{name} is running now, from {start} to {end}."}
+  saturn_off: {mr: "अहवालाच्या तारखेला साडेसाती किंवा अष्टम शनी सुरू नाही.", hi: "रिपोर्ट की तारीख पर साढ़ेसाती या अष्टम शनि नहीं चल रहा है।", en: "Neither Sade Sati nor Ashtama Shani is running on the report date."}
+  saturn_gap: {mr: "{name} याच्या काळात ({start} ते {end}) अहवालाच्या तारखेला खंड आहे; तो काळ {back} पासून पुन्हा सुरू होतो.", hi: "{name} की अवधि ({start} से {end}) में रिपोर्ट की तारीख पर अंतराल है; यह {back} से फिर शुरू होती है।", en: "The {name} period ({start} to {end}) is in a break on the report date; it resumes on {back}."}
+  actions_head: {mr: "तीन कृती", hi: "तीन काम", en: "Three things to do"}
+  confirm: {mr: "जन्मदाखला किंवा रुग्णालयातील नोंद पाहून जन्मवेळ एकदा पडताळा.", hi: "जन्म प्रमाणपत्र या अस्पताल के रिकॉर्ड से जन्म समय एक बार जाँच लें।", en: "Check your birth time once against a birth record."}
+  action:
+    career: {mr: "कामात या महिन्यात पूर्ण करायचे एक ठोस लक्ष्य लिहून ठेवा.", hi: "काम में इस महीने पूरा करने का एक ठोस लक्ष्य लिख लें।", en: "Write down one definite work goal to finish this month."}
+    money: {mr: "जमा-खर्चाचा हिशेब पाहण्यासाठी आठवड्यातील एक दिवस ठरवा.", hi: "आय-व्यय का हिसाब देखने के लिए सप्ताह का एक दिन तय करें।", en: "Fix one day a week to look over income and spending."}
+    learning: {mr: "शिकायचा एक विषय निवडून त्यासाठी नियमित वेळ राखून ठेवा.", hi: "सीखने का एक विषय चुनें और उसके लिए नियमित समय रखें।", en: "Choose one subject to learn and keep a regular slot for it."}
+    family: {mr: "घरातील माणसांशी एखादा प्रलंबित विषय शांतपणे बोलून घ्या.", hi: "घर के लोगों से किसी अधूरी बात पर शांति से चर्चा करें।", en: "Talk over one pending family matter calmly."}
+    partnership: {mr: "जोडीदार किंवा भागीदाराकडून असलेल्या अपेक्षा स्पष्ट शब्दांत सांगा.", hi: "साथी या साझेदार से अपनी अपेक्षाएँ साफ़ शब्दों में कहें।", en: "State clearly what you expect from a partner."}
+    health_mind: {mr: "आपल्या दिनक्रमातील एक लहान सवय ठरवून ती रोज पाळा.", hi: "अपनी दिनचर्या की एक छोटी आदत तय करें और उसे रोज़ निभाएँ।", en: "Pick one small habit for your day and keep to it."}
+vargas:
+  d9_lagna: {mr: "नवमांश लग्न {sign} आहे आणि त्याचा स्वामी {p} नवमांशाच्या {h} स्थानात आहे.", hi: "नवांश लग्न {sign} है और इसका स्वामी {p} नवांश के {h} भाव में है।", en: "The Navamsa lagna is {sign}, and its lord {p} sits in house {h} of the Navamsa."}
+  d9_vargottama: {mr: "दोन्ही कुंडल्यांत एकाच राशीत (वर्गोत्तम) असलेले: {list}; यांची स्थिती दृढ मानली जाते.", hi: "दोनों कुंडलियों में एक ही राशि में (वर्गोत्तम) हैं: {list}; इनकी स्थिति पक्की मानी जाती है।", en: "Vargottama, in the same sign in both charts: {list}. Such a placing is read as steady."}
+  d9_no_vargottama: {mr: "या कुंडलीत कोणताही ग्रह वर्गोत्तम नाही.", hi: "इस कुंडली में कोई ग्रह वर्गोत्तम नहीं है।", en: "No planet is vargottama in this chart."}
+  d9_kendra: {mr: "नवमांशाच्या केंद्र स्थानांत {list} आहेत, म्हणून विवाह आणि आंतरिक बळाच्या वाचनात त्यांना महत्त्व आहे.", hi: "नवांश के केंद्र भावों में {list} हैं, इसलिए विवाह और भीतरी बल के विवेचन में इनका महत्व है।", en: "In the Navamsa kendras stand {list}, so they weigh in reading marriage and inner strength."}
+  d9_better: {mr: "जन्मकुंडलीपेक्षा नवमांशात {list} यांची राशीस्थिती सुधारते.", hi: "जन्म कुंडली की तुलना में नवांश में {list} की राशि स्थिति बेहतर होती है।", en: "Compared with the birth chart, the sign dignity of {list} improves in the Navamsa."}
+  d9_weaker: {mr: "{list} यांची राशीस्थिती नवमांशात तुलनेने साधी होते, त्यामुळे त्यांचे विषय संयमाने हाताळावेत.", hi: "{list} की राशि स्थिति नवांश में अपेक्षाकृत साधारण हो जाती है, इसलिए इनके विषय धैर्य से सँभालें।", en: "For {list} the sign dignity is plainer in the Navamsa, so their matters are best handled patiently."}
+  d10_lagna: {mr: "दशमांश लग्न {sign} आहे; लग्नस्वामी {p} दशमांशाच्या {h} स्थानात आहे.", hi: "दशमांश लग्न {sign} है; लग्नेश {p} दशमांश के {h} भाव में है।", en: "The Dashamsa lagna is {sign}; its lord {p} is in house {h} of the Dashamsa."}
+  d10_tenth: {mr: "करिअरसाठी महत्त्वाचा दशमांशातील दशमेश {p} तेथील {h} स्थानात आहे.", hi: "करियर के लिए अहम दशमांश का दशमेश {p} वहाँ के {h} भाव में है।", en: "Important for career, the tenth lord of the Dashamsa, {p}, stands in its house {h}."}
+  d10_d1_tenth: {mr: "जन्मकुंडलीतील दशमेश {p} दशमांशात {h} स्थानी येतो.", hi: "जन्म कुंडली का दशमेश {p} दशमांश में {h} भाव में आता है।", en: "The tenth lord of the birth chart, {p}, falls in house {h} of the Dashamsa."}
+  d10_kendra: {mr: "दशमांशाच्या केंद्रात {list} असल्याने कामाच्या क्षेत्रात त्यांचा सहभाग ठळक राहतो.", hi: "दशमांश के केंद्र में {list} होने से कामकाज में इनकी भूमिका प्रमुख रहती है।", en: "With {list} in the Dashamsa kendras, they play a visible part in your working life."}
+doshas:
+  mangal:
+    not_present: {mr: "या कुंडलीत मंगळ दोष नाही.", hi: "इस कुंडली में मंगल दोष नहीं है।", en: "Mangal dosha is not present in this chart."}
+    present: {mr: "निवडलेल्या पद्धतीनुसार या कुंडलीत मंगळ दोष आहे; विवाहविचारात हा एक घटक म्हणून पाहिला जातो.", hi: "चुनी गई पद्धति के अनुसार इस कुंडली में मंगल दोष है; विवाह विचार में इसे एक पहलू के रूप में देखा जाता है।", en: "By the method used here, Mangal dosha is present; it is weighed as one factor when marriage is considered."}
+    present_cancelled: {mr: "मंगळाची स्थिती दोष दाखवते, पण खालील नियमामुळे तो निरस्त मानला जातो.", hi: "मंगल की स्थिति दोष दिखाती है, पर नीचे दिए नियम से वह निरस्त माना जाता है।", en: "Mars forms the placement, and it is treated as cancelled by the rule below."}
+    unknown: {mr: "मंगळ दोषाचा निष्कर्ष जन्मवेळेवर अवलंबून आहे, म्हणून तो येथे ठरवलेला नाही.", hi: "मंगल दोष का निष्कर्ष जन्म समय पर निर्भर है, इसलिए यहाँ तय नहीं किया गया।", en: "Whether Mangal dosha is present depends on the birth time, so it is not decided here."}
+  reference: {lagna: {mr: "लग्नापासून", hi: "लग्न से", en: "From the lagna"}, moon: {mr: "चंद्रापासून", hi: "चंद्र से", en: "From the Moon"}, venus: {mr: "शुक्रापासून", hi: "शुक्र से", en: "From Venus"}}
+  house: {mr: "{ref} मंगळ {h} स्थानात आहे.", hi: "{ref} मंगल {h} भाव में है।", en: "{ref}, Mars is in house {h}."}
+  cancel:
+    mars_own_sign: {mr: "मंगळ स्वराशीत आहे", hi: "मंगल अपनी राशि में है", en: "Mars is in its own sign"}
+    mars_exalted: {mr: "मंगळ उच्च राशीत आहे", hi: "मंगल उच्च राशि में है", en: "Mars is exalted"}
+    mars_in_leo: {mr: "मंगळ सिंह राशीत आहे", hi: "मंगल सिंह राशि में है", en: "Mars is in Leo"}
+    mars_in_aquarius: {mr: "मंगळ कुंभ राशीत आहे", hi: "मंगल कुंभ राशि में है", en: "Mars is in Aquarius"}
+    house_sign_exception: {mr: "त्या स्थान-राशी जोडीला अपवाद सांगितला आहे", hi: "उस भाव-राशि जोड़ी के लिए अपवाद बताया गया है", en: "that pairing of house and sign is an exception"}
+    jupiter_conjunct: {mr: "गुरू मंगळासोबत आहे", hi: "गुरु मंगल के साथ है", en: "Jupiter is with Mars"}
+    jupiter_aspect: {mr: "गुरूची मंगळावर दृष्टी आहे", hi: "गुरु की मंगल पर दृष्टि है", en: "Jupiter aspects Mars"}
+    moon_conjunct: {mr: "चंद्र मंगळासोबत आहे", hi: "चंद्र मंगल के साथ है", en: "the Moon is with Mars"}
+  rule: {mr: "निरसनाचा नियम: {rules}.", hi: "निरसन का नियम: {rules}।", en: "Cancelling rule: {rules}."}
+  rule_source: {mr: "हे निरसन-नियम परंपरेत प्रचलित आहेत; त्यांचा आधार दुय्यम ग्रंथांत आढळतो.", hi: "ये निरसन नियम परंपरा में प्रचलित हैं; इनका आधार द्वितीयक ग्रंथों में मिलता है।", en: "These cancelling rules are a widely followed tradition known from secondary sources."}
+  cancelled_ref: {mr: "{ref} दिसणारी स्थिती निरस्त मानली जाते: {rules}.", hi: "{ref} दिखने वाली स्थिति निरस्त मानी जाती है: {rules}।", en: "{ref}, the placement is treated as cancelled: {rules}."}
+  no_lagna: {mr: "जन्मवेळ माहीत नसल्याने लग्नापासूनची तपासणी केलेली नाही; हा निष्कर्ष फक्त चंद्र आणि शुक्रापासूनचा आहे.", hi: "जन्म समय पता न होने से लग्न से जाँच नहीं की गई; यह निष्कर्ष केवल चंद्र और शुक्र से है।", en: "Without a birth time the lagna is not checked; this result is from the Moon and Venus only."}
+  kalsarpa:
+    not_present: {mr: "कालसर्प रचना या कुंडलीत नाही.", hi: "कालसर्प रचना इस कुंडली में नहीं है।", en: "The Kalsarpa pattern is not present."}
+    full: {mr: "सर्व सात ग्रह राहू-केतूच्या एका बाजूला आहेत, म्हणजे पूर्ण कालसर्प रचना आहे.", hi: "सातों ग्रह राहु-केतु के एक ओर हैं, यानी पूर्ण कालसर्प रचना है।", en: "All seven planets lie on one side of Rahu and Ketu, the full Kalsarpa pattern."}
+    partial: {mr: "{list} सोडून बाकी ग्रह राहू-केतूच्या एका बाजूला आहेत, म्हणजे आंशिक कालसर्प रचना आहे.", hi: "{list} को छोड़ बाकी ग्रह राहु-केतु के एक ओर हैं, यानी आंशिक कालसर्प रचना है।", en: "Apart from {list}, the planets lie on one side of Rahu and Ketu, a partial Kalsarpa pattern."}
+    unknown: {mr: "कालसर्प रचनेचा निष्कर्ष जन्मवेळेवर अवलंबून आहे.", hi: "कालसर्प रचना का निष्कर्ष जन्म समय पर निर्भर है।", en: "Whether the Kalsarpa pattern is present depends on the birth time."}
+  later: {mr: "कालसर्प ही नंतरच्या परंपरेतील संकल्पना आहे; बृहत्पाराशर होराशास्त्रात ती आढळत नाही.", hi: "कालसर्प बाद की परंपरा की धारणा है; बृहत् पाराशर होरा शास्त्र में यह नहीं मिलती।", en: "Kalsarpa is a later-tradition idea and is not found in Brihat Parashara Hora Shastra."}
+birth_time:
+  intro: {mr: "जन्मवेळेत {minutes} मिनिटांचा फरक पडला तरी {items} बदलू शकतात, म्हणून वेळ पुन्हा पडताळावी.", hi: "जन्म समय में {minutes} मिनट का अंतर भी {items} बदल सकता है, इसलिए समय दोबारा जाँचें।", en: "A difference of {minutes} minutes in the birth time would change {items}, so please confirm the time."}
+  provisional: {mr: "तोपर्यंत {parts} याबद्दलची विधाने तात्पुरती समजा.", hi: "तब तक {parts} से जुड़े निष्कर्षों को अस्थायी मानें।", en: "Until then, treat what is said about {parts} as provisional."}
+  changes:
+    lagna: {mr: "लग्न रास", hi: "लग्न राशि", en: "the lagna sign"}
+    d9_lagna: {mr: "नवमांश लग्न", hi: "नवांश लग्न", en: "the Navamsa lagna"}
+    d10_lagna: {mr: "दशमांश लग्न", hi: "दशमांश लग्न", en: "the Dashamsa lagna"}
+    moon_sign: {mr: "चंद्र रास", hi: "चंद्र राशि", en: "the Moon sign"}
+    moon_nakshatra: {mr: "चंद्र नक्षत्र", hi: "चंद्र नक्षत्र", en: "the Moon's nakshatra"}
+    moon_pada: {mr: "नक्षत्राचे चरण", hi: "नक्षत्र का चरण", en: "the pada of the nakshatra"}
+    planet_houses: {mr: "काही ग्रहांचे स्थान ({list})", hi: "कुछ ग्रहों का भाव ({list})", en: "the house of some planets ({list})"}
+    dasha_dates: {mr: "दशांच्या तारखा (सुमारे {days} दिवसांनी)", hi: "दशाओं की तारीखें (लगभग {days} दिन)", en: "the dasha dates (by about {days} days)"}
+    vaar: {mr: "वार", hi: "वार", en: "the weekday"}
+  parts:
+    personality: {mr: "स्वभाव", hi: "स्वभाव", en: "your nature"}
+    houses: {mr: "स्थाने", hi: "भाव", en: "the houses"}
+    lordships: {mr: "स्थानस्वामी", hi: "भावेश", en: "house lords"}
+    yogas: {mr: "योग", hi: "योग", en: "yogas"}
+    mangal_dosha: {mr: "मंगळ दोष", hi: "मंगल दोष", en: "Mangal dosha"}
+    marriage: {mr: "विवाह", hi: "विवाह", en: "marriage"}
+    d9: {mr: "नवमांश", hi: "नवांश", en: "the Navamsa"}
+    career: {mr: "करिअर", hi: "करियर", en: "career"}
+    d10: {mr: "दशमांश", hi: "दशमांश", en: "the Dashamsa"}
+    moon_traits: {mr: "चंद्रावर आधारित स्वभाव", hi: "चंद्र आधारित स्वभाव", en: "Moon-based traits"}
+    panchang: {mr: "पंचांग", hi: "पंचांग", en: "the panchang"}
+    dashas: {mr: "दशा", hi: "दशा", en: "the dashas"}
+    matching: {mr: "गुणमिलन", hi: "गुण मिलान", en: "matching"}
+    transits: {mr: "गोचर", hi: "गोचर", en: "transits"}
+    sade_sati: {mr: "साडेसाती", hi: "साढ़ेसाती", en: "Sade Sati"}
+    timing: {mr: "काळाचे अंदाज", hi: "समय के अनुमान", en: "timing"}
+  near_sunrise: {mr: "जन्म सूर्योदयाच्या जवळचा आहे, त्यामुळे वार आणि लग्न नीट पडताळा.", hi: "जन्म सूर्योदय के पास का है, इसलिए वार और लग्न ध्यान से जाँचें।", en: "The birth was close to sunrise, so the weekday and lagna deserve a second look."}
+  near_sunset: {mr: "जन्म सूर्यास्ताच्या जवळचा आहे.", hi: "जन्म सूर्यास्त के पास का है।", en: "The birth was close to sunset."}
+  edge: {mr: "लग्न राशीच्या सीमेजवळ आहे.", hi: "लग्न राशि की सीमा के पास है।", en: "The lagna lies close to the edge of its sign."}
+yogas:
+  strength:
+    strong: {mr: "प्रबळ", hi: "प्रबल", en: "strong"}
+    moderate: {mr: "मध्यम", hi: "मध्यम", en: "moderate"}
+    weak: {mr: "सौम्य", hi: "हल्का", en: "weak"}
+  weak: {mr: "{name} येथे अगदी सौम्य स्वरूपात आहे; {topic} याकडे थोडा कल इतकाच त्याचा अर्थ घ्यावा.", hi: "{name} यहाँ बहुत हल्के रूप में है; इसे इस विषय में थोड़े झुकाव भर के रूप में लें: {topic}।", en: "{name} is only faintly formed here; read it as no more than a slight leaning towards {topic}."}
+  weak_adverse: {mr: "{name} येथे क्षीण आहे; {topic} याबाबत थोडी काळजी पुरेशी ठरते.", hi: "{name} यहाँ क्षीण है; इस विषय में थोड़ी सावधानी काफ़ी है: {topic}।", en: "{name} is faint here; a little care about {topic} is enough."}
+  topics:
+    raja_kendra_trikona: {mr: "जबाबदारी आणि मान", hi: "ज़िम्मेदारी और सम्मान", en: "responsibility and recognition"}
+    dhana: {mr: "कमाई आणि बचत", hi: "कमाई और बचत", en: "earning and saving"}
+    ruchaka: {mr: "धडाडी", hi: "साहसिक पहल", en: "bold action"}
+    bhadra: {mr: "बोलणे आणि विश्लेषण", hi: "वाणी और विश्लेषण", en: "speech and analysis"}
+    hamsa: {mr: "ज्ञान आणि सल्ला देणे", hi: "ज्ञान और मार्गदर्शन", en: "knowledge and guidance"}
+    malavya: {mr: "कलादृष्टी", hi: "कलात्मक दृष्टि", en: "an eye for art"}
+    shasha: {mr: "शिस्त", hi: "अनुशासन", en: "discipline"}
+    gajakesari: {mr: "विचारपूर्वक निर्णय", hi: "सोच-समझकर निर्णय", en: "considered decisions"}
+    budha_aditya: {mr: "मांडणी कौशल्य", hi: "प्रस्तुति कौशल", en: "clear presentation"}
+    chandra_mangala: {mr: "उद्यमशीलता", hi: "उद्यमशीलता", en: "enterprise"}
+    neecha_bhanga: {mr: "अडचणीतून शिकणे", hi: "कठिनाई से सीखना", en: "learning through difficulty"}
+    vipareeta_raja: {mr: "कठीण प्रसंगी मार्ग काढणे", hi: "कठिन घड़ी में रास्ता निकालना", en: "finding a way through hard moments"}
+    parivartana: {mr: "दोन क्षेत्रांचा परस्पर आधार", hi: "दो क्षेत्रों का आपसी सहारा", en: "two areas of life helping each other"}
+    kemadruma: {mr: "एकटेपणाची भावना", hi: "अकेलेपन का भाव", en: "feeling on your own"}
+    sunapha: {mr: "स्वकष्टाने मिळवणे", hi: "अपने परिश्रम से अर्जन", en: "earning by your own effort"}
+    anapha: {mr: "सभ्य वर्तन", hi: "शालीन व्यवहार", en: "gracious conduct"}
+    durudhara: {mr: "साधनांची उपलब्धता", hi: "साधनों की उपलब्धता", en: "having means at hand"}
+    veshi: {mr: "स्थिर बोलणे", hi: "संतुलित वाणी", en: "measured speech"}
+    voshi: {mr: "अभ्यासू वृत्ती", hi: "अध्ययनशील स्वभाव", en: "a studious bent"}
+    ubhayachari: {mr: "समतोल व्यक्तिमत्त्व", hi: "संतुलित व्यक्तित्व", en: "a balanced personality"}
+    adhi: {mr: "नेतृत्व", hi: "नेतृत्व", en: "leading others"}
+    amala: {mr: "चांगले नाव", hi: "अच्छी साख", en: "a good name"}
+    vasumati: {mr: "आर्थिक स्थैर्य", hi: "आर्थिक स्थिरता", en: "material steadiness"}
+    saraswati: {mr: "विद्या आणि कला", hi: "विद्या और कला", en: "learning and the arts"}
+    shakata: {mr: "चढ-उतार", hi: "उतार-चढ़ाव", en: "ups and downs"}
+    dainya: {mr: "दोन क्षेत्रांतील समतोल", hi: "दो क्षेत्रों का संतुलन", en: "balancing two areas of life"}
+  lines:
+    sunapha: {mr: "स्वतःच्या प्रयत्नांनी साधनसंपत्ती उभी करण्याकडे तुमचा कल राहतो.", hi: "अपने प्रयास से साधन जुटाने की ओर आपका झुकाव रहता है।", en: "You lean towards building means through your own effort."}
+    anapha: {mr: "तुमच्या वागण्यातील सौजन्य लोकांना आपलेसे करते.", hi: "आपके व्यवहार की शालीनता लोगों को जोड़ती है।", en: "Courtesy in your manner helps people warm to you."}
+    durudhara: {mr: "गरजेच्या वेळी साधने आणि मदत जमवता येण्याची क्षमता दिसते.", hi: "ज़रूरत पर साधन और सहयोग जुटा लेने की क्षमता दिखती है।", en: "There is a knack for gathering resources and help when needed."}
+    veshi: {mr: "मोजके आणि ठाम बोलणे तुम्हाला शोभते.", hi: "नपी-तुली और पक्की बात कहना आपको जँचता है।", en: "Measured, firm speech suits you."}
+    voshi: {mr: "वाचन-अभ्यासातून मिळालेले ज्ञान तुम्हाला उपयोगी पडते.", hi: "पढ़ने-समझने से मिला ज्ञान आपके काम आता है।", en: "What you learn by study tends to serve you well."}
+    ubhayachari: {mr: "वेगवेगळ्या परिस्थितींत तोल सांभाळण्याची वृत्ती दिसते.", hi: "अलग-अलग हालात में संतुलन रखने का स्वभाव दिखता है।", en: "You tend to keep your balance across different settings."}
+    adhi: {mr: "इतरांना बरोबर घेऊन काम पुढे नेण्याची क्षमता दिसते.", hi: "दूसरों को साथ लेकर काम आगे बढ़ाने की क्षमता दिखती है।", en: "You can carry work forward by taking others along."}
+    amala: {mr: "स्वच्छ कामातून चांगले नाव मिळवण्याची संधी असते.", hi: "साफ़ काम से अच्छा नाम कमाने का अवसर रहता है।", en: "Clean work can earn you a good name."}
+    vasumati: {mr: "नियोजनातून आर्थिक स्थैर्य वाढवण्याचा कल दिसतो.", hi: "योजना से आर्थिक स्थिरता बढ़ाने का झुकाव दिखता है।", en: "Planning can add to your material steadiness."}
+    saraswati: {mr: "विद्या, लेखन किंवा कलेत गोडी वाढण्यास अनुकूल रचना आहे.", hi: "विद्या, लेखन या कला में रुचि के लिए अनुकूल रचना है।", en: "The pattern favours a taste for learning, writing or art."}
+    shakata: {mr: "परिस्थितीत चढ-उतार जाणवू शकतात, म्हणून थोडी राखीव तयारी उपयोगी ठरते.", hi: "हालात में उतार-चढ़ाव महसूस हो सकते हैं, इसलिए कुछ अतिरिक्त तैयारी काम आती है।", en: "Circumstances may rise and fall, so a little reserve preparation is useful."}
+remedies:
+  intro: {mr: "हे पर्याय ऐच्छिक आहेत; सध्याच्या दशास्वामींशी आणि ज्या ग्रहाला बळ हवे त्याच्याशी जोडलेले आहेत.", hi: "ये उपाय वैकल्पिक हैं; ये मौजूदा दशा स्वामियों और जिस ग्रह को सहारा चाहिए उससे जुड़े हैं।", en: "These practices are optional and are linked to your running dasha lords and to a planet that needs support."}
+  role:
+    maha: {mr: "{p}: सध्याच्या महादशेचा स्वामी", hi: "{p}: चालू महादशा का स्वामी", en: "{p}: lord of the running Mahadasha"}
+    antar: {mr: "{p}: सध्याच्या अंतर्दशेचा स्वामी", hi: "{p}: चालू अंतर्दशा का स्वामी", en: "{p}: lord of the running Antardasha"}
+    weak: {mr: "{p}: कुंडलीत आधार हवा असलेला ग्रह", hi: "{p}: कुंडली में सहारा चाहने वाला ग्रह", en: "{p}: a planet in your chart that needs support"}
+  mantra: {mr: "पारंपरिक मंत्र \"{mantra}\" हा ११ किंवा १०८ वेळा जपता येतो.", hi: "पारंपरिक मंत्र \"{mantra}\" का ११ या १०८ बार जप किया जा सकता है।", en: "The traditional mantra \"{mantra}\" may be repeated 11 or 108 times."}
+  stotra: {mr: "स्तोत्र म्हणून {stotra} निवडता येते.", hi: "स्तोत्र के रूप में {stotra} चुना जा सकता है।", en: "As a hymn, {stotra} may be chosen."}
+  daan: {mr: "{day}ी गरजूंना {grain} देऊ शकता.", hi: "{day} को ज़रूरतमंद को {grain} दे सकते हैं।", en: "On {day} you may give {grain} to someone in need."}
+  seva: {mr: "सेवा म्हणून {seva}.", hi: "सेवा के रूप में {seva}।", en: "As service, {seva}."}
+  routine: {mr: "सोबत {routine}.", hi: "साथ ही {routine}।", en: "Alongside this, {routine}."}
+  fast: {mr: "इच्छा असल्यास {day}ी हलका उपवास ऐच्छिक आहे.", hi: "इच्छा हो तो {day} को हल्का उपवास वैकल्पिक है।", en: "A light fast on {day} is optional, if you wish."}
+  fast_note: {mr: "उपवास फक्त तब्येत अनुमती देत असेल तरच करा; मुले, गर्भवती महिला आणि औषधे सुरू असलेल्यांनी डॉक्टरांच्या सल्ल्याशिवाय करू नये.", hi: "उपवास तभी रखें जब सेहत अनुमति दे; बच्चे, गर्भवती महिलाएँ और दवा ले रहे लोग डॉक्टर की सलाह के बिना न रखें।", en: "Fast only if your health allows; children, pregnant women and anyone on medication should not fast without a doctor's advice."}
+  footer: {mr: "ही पारंपरिक साधना चिंतन आणि शिस्तीसाठी आहे. ती ऐच्छिक आहे आणि तिच्यातून कोणत्याही फलाचे आश्वासन नाही. ती वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ल्याची जागा घेत नाही.", hi: "ये पारंपरिक साधनाएँ चिंतन और अनुशासन के लिए हैं। ये वैकल्पिक हैं और किसी फल का वादा नहीं करतीं। ये चिकित्सा, कानूनी या आर्थिक सलाह का विकल्प नहीं हैं।", en: "These are traditional practices for reflection and discipline. They are optional and promise no result. They do not replace medical, legal or financial advice."}
+  day:
+    sun: {mr: "रविवार", hi: "रविवार", en: "Sunday"}
+    moon: {mr: "सोमवार", hi: "सोमवार", en: "Monday"}
+    mars: {mr: "मंगळवार", hi: "मंगलवार", en: "Tuesday"}
+    mercury: {mr: "बुधवार", hi: "बुधवार", en: "Wednesday"}
+    jupiter: {mr: "गुरुवार", hi: "गुरुवार", en: "Thursday"}
+    venus: {mr: "शुक्रवार", hi: "शुक्रवार", en: "Friday"}
+    saturn: {mr: "शनिवार", hi: "शनिवार", en: "Saturday"}
+    rahu: {mr: "शनिवार", hi: "शनिवार", en: "Saturday"}
+    ketu: {mr: "मंगळवार", hi: "मंगलवार", en: "Tuesday"}
+  planets:
+    sun:
+      mantra: "ॐ सूर्याय नमः"
+      stotra: {mr: "आदित्य हृदय", hi: "आदित्य हृदय", en: "the Aditya Hridaya"}
+      grain: {mr: "गहू", hi: "गेहूँ", en: "wheat"}
+      seva: {mr: "वडील आणि ज्येष्ठांना मदत करा", hi: "पिता और बड़ों की मदद करें", en: "help your father and elders"}
+      routine: {mr: "दिवसाची सुरुवात ठरलेल्या वेळी करा", hi: "दिन की शुरुआत तय समय पर करें", en: "begin the day at a fixed time"}
+    moon:
+      mantra: "ॐ सोमाय नमः"
+      stotra: {mr: "दुर्गा सप्तशती", hi: "दुर्गा सप्तशती", en: "the Durga Saptashati"}
+      grain: {mr: "तांदूळ", hi: "चावल", en: "rice"}
+      seva: {mr: "आई आणि काळजी घेणाऱ्यांची विचारपूस करा", hi: "माँ और देखभाल करने वालों का हाल पूछें", en: "look in on your mother and those who care for others"}
+      routine: {mr: "संध्याकाळी काही शांत क्षण राखा", hi: "शाम को कुछ शांत पल रखें", en: "keep a few quiet moments in the evening"}
+    mars:
+      mantra: "ॐ भौमाय नमः"
+      stotra: {mr: "रुद्र जप", hi: "रुद्र जप", en: "a Rudra recitation"}
+      grain: {mr: "डाळ", hi: "दाल", en: "lentils"}
+      seva: {mr: "भावंडांना मदतीचा हात द्या", hi: "भाई-बहनों की मदद करें", en: "lend a hand to your brothers and sisters"}
+      routine: {mr: "सुरू केलेले काम पूर्ण करण्याची सवय ठेवा", hi: "शुरू किया काम पूरा करने की आदत रखें", en: "make a habit of finishing what you start"}
+    mercury:
+      mantra: "ॐ बुधाय नमः"
+      stotra: {mr: "विष्णु सहस्रनाम", hi: "विष्णु सहस्रनाम", en: "the Vishnu Sahasranama"}
+      grain: {mr: "मूग", hi: "मूँग", en: "green gram"}
+      seva: {mr: "एखाद्या विद्यार्थ्याला पुस्तके किंवा अभ्यासात मदत करा", hi: "किसी विद्यार्थी की किताबों या पढ़ाई में मदद करें", en: "help a student with books or lessons"}
+      routine: {mr: "रोज थोडे वाचन किंवा लेखन करा", hi: "रोज़ थोड़ा पढ़ें या लिखें", en: "read or write a little each day"}
+    jupiter:
+      mantra: "ॐ बृहस्पतये नमः"
+      stotra: {mr: "शिव सहस्रनाम", hi: "शिव सहस्रनाम", en: "the Shiva Sahasranama"}
+      grain: {mr: "हरभरा", hi: "चना", en: "Bengal gram"}
+      seva: {mr: "शिक्षक, शाळा किंवा वाचनालयाला हातभार लावा", hi: "शिक्षक, विद्यालय या पुस्तकालय को सहयोग दें", en: "support a teacher, school or library"}
+      routine: {mr: "अभ्यासासाठी एक वेळ राखा", hi: "अध्ययन के लिए एक समय रखें", en: "keep a slot for study"}
+    venus:
+      mantra: "ॐ शुक्राय नमः"
+      stotra: {mr: "लक्ष्मी स्तोत्र", hi: "लक्ष्मी स्तोत्र", en: "a Lakshmi stotra"}
+      grain: {mr: "वाल", hi: "सेम", en: "field beans"}
+      seva: {mr: "गरजू महिलांना सन्मानाने मदत करा", hi: "ज़रूरतमंद महिलाओं की सम्मान से मदद करें", en: "help women in need with respect"}
+      routine: {mr: "घर नीटनेटके ठेवा आणि कलेसाठी वेळ काढा", hi: "घर सँवारें और कला के लिए समय निकालें", en: "tidy your home and make time for art"}
+    saturn:
+      mantra: "ॐ शनैश्चराय नमः"
+      stotra: {mr: "महामृत्युंजय मंत्र", hi: "महामृत्युंजय मंत्र", en: "the Mahamrityunjaya mantra"}
+      grain: {mr: "तीळ", hi: "तिल", en: "sesame"}
+      seva: {mr: "कष्टकरी, वृद्ध आणि दिव्यांग व्यक्तींना मदत करा", hi: "श्रमिकों, बुज़ुर्गों और दिव्यांगों की मदद करें", en: "help labourers, older people and people with disabilities"}
+      routine: {mr: "एक प्रलंबित काम पूर्ण करा", hi: "एक अधूरा काम पूरा करें", en: "complete one pending task"}
+    rahu:
+      mantra: "ॐ राहवे नमः"
+      stotra: {mr: "दुर्गा स्तोत्र", hi: "दुर्गा स्तोत्र", en: "a Durga stotra"}
+      grain: {mr: "उडीद", hi: "उड़द", en: "black gram"}
+      seva: {mr: "समाजाच्या काठावर राहणाऱ्यांना मदत करा", hi: "हाशिए पर रहने वालों की मदद करें", en: "help people on the margins"}
+      routine: {mr: "दररोज काही वेळ शांत बसून दिवसाची आखणी करा", hi: "रोज़ कुछ देर शांत बैठकर दिन की रूपरेखा बनाएँ", en: "sit quietly for a while and plan your day"}
+    ketu:
+      mantra: "ॐ केतवे नमः"
+      stotra: {mr: "देवी महात्म्य पाठ", hi: "देवी महात्म्य पाठ", en: "a reading of the Devi Mahatmya"}
+      grain: {mr: "कुळीथ", hi: "कुलथी", en: "horse gram"}
+      seva: {mr: "भटक्या प्राण्यांना सुरक्षितपणे खाऊ घाला", hi: "बेसहारा जानवरों को सुरक्षित रूप से भोजन दें", en: "feed stray animals safely"}
+      routine: {mr: "काही मिनिटे मौन पाळा", hi: "कुछ मिनट मौन रखें", en: "keep a few minutes of silence"}
+vastu:
+  lines:
+    - {mr: "घर किंवा कामाच्या जागेच्या दिशांचे मार्गदर्शन वास्तू विभागात, त्याच्या आधारग्रंथांसह दिले जाते.", hi: "घर या कार्यस्थल की दिशाओं का मार्गदर्शन वास्तु विभाग में, उसके आधार ग्रंथों सहित दिया जाता है।", en: "Guidance on directions for a home or workplace is given in the Vastu section of the app, with its sources."}
+    - {mr: "जन्मकुंडलीतील ग्रहांवरून दिशा सुचवणारा आधारयुक्त नियम त्या विभागात नसल्याने इथे कोणतीही दिशा सांगितलेली नाही.", hi: "जन्म कुंडली के ग्रहों से दिशा सुझाने वाला आधार-सहित नियम उस विभाग में नहीं है, इसलिए यहाँ कोई दिशा नहीं बताई गई।", en: "It holds no sourced rule that picks a direction from the birth chart, so none is suggested here."}
+  link: {mr: "वास्तू विभाग उघडा", hi: "वास्तु विभाग खोलें", en: "Open the Vastu section"}
+glossary:
+  lagna: {mr: "लग्न: जन्मवेळी पूर्व क्षितिजावर उगवणारी रास.", hi: "लग्न: जन्म के समय पूर्वी क्षितिज पर उदय हो रही राशि।", en: "Lagna: the sign rising on the eastern horizon at birth."}
+  rashi: {mr: "रास: राशिचक्राच्या बारा भागांपैकी एक भाग.", hi: "राशि: राशि चक्र के बारह भागों में से एक।", en: "Rashi: one of the twelve signs of the zodiac."}
+  house: {mr: "स्थान: कुंडलीतील बारा भागांपैकी एक, जो जीवनातील एका विषयाशी जोडला जातो.", hi: "भाव: कुंडली के बारह भागों में से एक, जो जीवन के किसी विषय से जुड़ा है।", en: "House: one of twelve divisions of the chart, each tied to an area of life."}
+  nakshatra: {mr: "नक्षत्र: चंद्रमार्गाच्या सत्तावीस भागांपैकी एक.", hi: "नक्षत्र: चंद्र पथ के सत्ताईस भागों में से एक।", en: "Nakshatra: one of the twenty-seven parts of the Moon's path."}
+  pada: {mr: "चरण: नक्षत्राचा चौथा हिस्सा.", hi: "चरण: नक्षत्र का चौथा हिस्सा।", en: "Pada: a quarter of a nakshatra."}
+  vaar: {mr: "वार: स्थानिक सूर्योदयापासून पुढील सूर्योदयापर्यंतचा दिवस.", hi: "वार: स्थानीय सूर्योदय से अगले सूर्योदय तक का दिन।", en: "Vaar: the day counted from local sunrise to the next."}
+  tithi: {mr: "तिथी: चंद्र आणि सूर्य यांच्यातील अंतरावर ठरणारा चांद्र दिवस.", hi: "तिथि: सूर्य और चंद्र की दूरी से तय होने वाला चंद्र दिवस।", en: "Tithi: a lunar day set by the angle between the Moon and the Sun."}
+  nitya_yoga: {mr: "नित्य योग: सूर्य व चंद्राच्या अंशांच्या बेरजेवरून ठरणारा पंचांगाचा घटक.", hi: "नित्य योग: सूर्य और चंद्र के अंशों के योग से बनने वाला पंचांग का अंग।", en: "Nitya yoga: a panchang element from the sum of the Sun's and Moon's longitudes."}
+  karana: {mr: "करण: तिथीचा अर्धा भाग.", hi: "करण: तिथि का आधा भाग।", en: "Karana: half of a tithi."}
+  varna: {mr: "वर्ण: गुणमिलनात वापरले जाणारे चंद्रराशीचे पारंपरिक वर्गीकरण.", hi: "वर्ण: गुण मिलान में प्रयुक्त चंद्र राशि का पारंपरिक वर्गीकरण।", en: "Varna: a traditional grouping of the Moon sign used in matching."}
+  vashya: {mr: "वश्य: राशींचा परस्पर प्रभाव दाखवणारा गट.", hi: "वश्य: राशियों के आपसी प्रभाव का समूह।", en: "Vashya: a grouping of signs by their pull on one another."}
+  yoni: {mr: "योनी: नक्षत्राशी जोडलेले प्रतीकात्मक प्राणीचिन्ह.", hi: "योनि: नक्षत्र से जुड़ा प्रतीकात्मक पशु चिह्न।", en: "Yoni: a symbolic animal tied to the nakshatra."}
+  gana: {mr: "गण: नक्षत्राचा स्वभावगट.", hi: "गण: नक्षत्र का स्वभाव वर्ग।", en: "Gana: a temperament group of the nakshatra."}
+  nadi: {mr: "नाडी: गुणमिलनातील नक्षत्रांचा तीन भागांतील गट.", hi: "नाड़ी: गुण मिलान में नक्षत्रों का तीन भागों वाला वर्ग।", en: "Nadi: one of three groups of nakshatras used in matching."}
+  paya: {mr: "पाया: जन्मावेळच्या चंद्रस्थानावरून ठरणारे धातुनाम.", hi: "पाया: जन्म के समय चंद्र के भाव से तय धातु नाम।", en: "Paya: a metal name set by the house of the Moon at birth."}
+  lord: {mr: "स्वामी: एखाद्या राशीवर किंवा नक्षत्रावर अधिकार असलेला ग्रह.", hi: "स्वामी: किसी राशि या नक्षत्र का अधिपति ग्रह।", en: "Lord: the planet that rules a sign or nakshatra."}
+  mahadasha: {mr: "महादशा: एका ग्रहाचा अनेक वर्षांचा मोठा काळ.", hi: "महादशा: किसी ग्रह की कई वर्षों की बड़ी अवधि।", en: "Mahadasha: a long period of years ruled by one planet."}
+  antardasha: {mr: "अंतर्दशा: महादशेच्या आतील लहान काळ.", hi: "अंतर्दशा: महादशा के भीतर की छोटी अवधि।", en: "Antardasha: a shorter period inside a Mahadasha."}
+  pratyantar: {mr: "प्रत्यंतर दशा: अंतर्दशेच्या आतील आणखी लहान काळ.", hi: "प्रत्यंतर दशा: अंतर्दशा के भीतर की और छोटी अवधि।", en: "Pratyantar dasha: a still shorter period inside an Antardasha."}
+  transit: {mr: "गोचर: आकाशातील ग्रहांची सध्याची हालचाल.", hi: "गोचर: आकाश में ग्रहों की वर्तमान चाल।", en: "Transit: where the planets move in the sky now."}
+  sade_sati: {mr: "साडेसाती: चंद्रराशीच्या आगेमागे शनीच्या गोचराचा सुमारे साडेसात वर्षांचा काळ.", hi: "साढ़ेसाती: चंद्र राशि के आसपास शनि के गोचर की लगभग साढ़े सात वर्ष की अवधि।", en: "Sade Sati: about seven and a half years of Saturn moving around the Moon sign."}
+  ashtama: {mr: "अष्टम शनी: चंद्रापासून आठव्या राशीतील शनीचे गोचर.", hi: "अष्टम शनि: चंद्र से आठवीं राशि में शनि का गोचर।", en: "Ashtama Shani: Saturn moving through the eighth sign from the Moon."}
+  yoga: {mr: "योग: ग्रहांची विशिष्ट जुळणी.", hi: "योग: ग्रहों का विशेष संयोग।", en: "Yoga: a particular combination of planets."}
+  navamsa: {mr: "नवमांश (D9): प्रत्येक राशीचे नऊ भाग करून बनवलेली वर्ग कुंडली.", hi: "नवांश (D9): हर राशि के नौ भाग करके बनी वर्ग कुंडली।", en: "Navamsa (D9): a chart made by dividing each sign into nine."}
+  dashamsa: {mr: "दशमांश (D10): प्रत्येक राशीचे दहा भाग करून बनवलेली, कामाशी निगडित वर्ग कुंडली.", hi: "दशमांश (D10): हर राशि के दस भाग करके बनी, काम से जुड़ी वर्ग कुंडली।", en: "Dashamsa (D10): a work-related chart made by dividing each sign into ten."}
+  vargottama: {mr: "वर्गोत्तम: जन्मकुंडली आणि नवमांशात एकाच राशीत असणे.", hi: "वर्गोत्तम: जन्म कुंडली और नवांश में एक ही राशि में होना।", en: "Vargottama: in the same sign in the birth chart and the Navamsa."}
+  kendra: {mr: "केंद्र: पहिले, चौथे, सातवे आणि दहावे स्थान.", hi: "केंद्र: पहला, चौथा, सातवाँ और दसवाँ भाव।", en: "Kendra: the first, fourth, seventh and tenth houses."}
+  dignity: {mr: "राशीस्थिती: ग्रह उच्च, स्वराशी, मित्र, सम, शत्रू किंवा नीच राशीत असणे.", hi: "राशि स्थिति: ग्रह का उच्च, स्वराशि, मित्र, सम, शत्रु या नीच राशि में होना।", en: "Dignity: whether a planet is exalted, in its own, a friendly, neutral or enemy sign, or debilitated."}
+  combust: {mr: "अस्त: सूर्याच्या फार जवळ आलेला ग्रह.", hi: "अस्त: सूर्य के बहुत निकट आया ग्रह।", en: "Combust: a planet very close to the Sun."}
+  retrograde: {mr: "वक्री: आकाशात मागे सरकताना दिसणारा ग्रह.", hi: "वक्री: आकाश में पीछे चलता दिखने वाला ग्रह।", en: "Retrograde: a planet that appears to move backwards."}
+  shadbala: {mr: "षड्बल: ग्रहाचे सहा प्रकारे मोजलेले बळ.", hi: "षड्बल: छह प्रकार से मापा गया ग्रह का बल।", en: "Shadbala: a planet's strength measured in six ways."}
+  ashtakavarga: {mr: "अष्टकवर्ग: प्रत्येक स्थानाला मिळणारे गुण मोजण्याची पद्धत.", hi: "अष्टकवर्ग: हर भाव को मिलने वाले अंक गिनने की पद्धति।", en: "Ashtakavarga: a way of counting the points each house receives."}
+  mangal: {mr: "मंगळ दोष: विवाहविचारात पाहिली जाणारी मंगळाची विशिष्ट स्थिती.", hi: "मंगल दोष: विवाह विचार में देखी जाने वाली मंगल की विशेष स्थिति।", en: "Mangal dosha: a placing of Mars that is looked at for marriage."}
+  kalsarpa: {mr: "कालसर्प: सर्व ग्रह राहू-केतूच्या एका बाजूला असण्याची रचना.", hi: "कालसर्प: सभी ग्रहों के राहु-केतु के एक ओर होने की रचना।", en: "Kalsarpa: all planets lying on one side of Rahu and Ketu."}
+  ayanamsa: {mr: "अयनांश: निरयन आणि सायन राशिचक्रातील अंशांचा फरक.", hi: "अयनांश: निरयन और सायन राशि चक्र के बीच अंशों का अंतर।", en: "Ayanamsa: the offset between the sidereal and tropical zodiacs."}

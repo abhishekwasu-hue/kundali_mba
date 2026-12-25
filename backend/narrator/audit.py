@@ -22,13 +22,14 @@ from backend.narrator import qa
 from backend.narrator import questions as topics_of
 from backend.narrator.composer import SENTENCE_END, connectives, phrases
 from backend.narrator.library import BANDS, library, sentence_tags
-from backend.narrator.rules import MAJORITY, TIPS, VAGUE_DIGNITY, dasha_mentions
+from backend.narrator.rules import MAJORITY, TIPS, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.schema import Person
+from backend.narrator.validator import contains, word_list
 from engine.models import Chart, Transits
 from engine.positions import dignity
 from engine.transits import DAYS_AHEAD, DAYS_BACK
 
-CLASSES = tuple(f"A{n}" for n in range(1, 11))
+CLASSES = (*(f"A{n}" for n in range(1, 11)), "B")  # B: the Part B sections
 # the lowest quality score CI accepts (A10)
 QUALITY_MIN = float(os.environ.get("REPORT_QUALITY_MIN", "90"))
 BODY_LIMIT = 5 + 2  # one opening, five body sentences, one practical step
@@ -264,7 +265,8 @@ def ingress_months(doc: Doc) -> frozenset:
 
 @cache
 def _ingresses(today: date) -> frozenset:
-    start, end = today.replace(day=1, year=today.year - 6), today.replace(day=1, year=today.year + 7)
+    # a window running into the five years ahead may end with its Antardasha, several years further on
+    start, end = today.replace(day=1, year=today.year - 6), today.replace(day=1, year=today.year + 12)
     return frozenset(_ym(d) for planet in ("jupiter", "saturn") for d in sign_changes(planet, start, end))
 
 
@@ -712,7 +714,7 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
     total = linked_bad = long_sections = repeated = brackets = tip_bad = 0
     free = tuple(connectives(lang)["reason"][k] for k in ENGINE_LABELS)
     label = qa.phrases()["basis"]["label"][lang]
-    timing = [_template(qa.phrases()["basis"][k][lang]) for k in ("dasha", "transit", "provisional", "back")]
+    timing = [_template(qa.phrases()["basis"][k][lang]) for k in ("dasha", "transit", "provisional", "back", "confirm")]
     for s in doc.sections:
         sentences = _reading(s)
         total += len(sentences)
@@ -783,10 +785,58 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
     return {"score": score, "sentences": total, **{k: round(v, 3) for k, v in parts.items()}}, out
 
 
+# -- Part B sections --------------------------------------------------------------------------------------------
+def partb_texts(doc: Doc):
+    """(block id, sentence) of every running line of the Part B blocks and of the yoga rows."""
+    for block in (doc.part1.get("partb") or {}).get("blocks", []):
+        for line in [*block["lines"], *(x for g in block["groups"] for x in g["lines"])]:
+            yield from ((block["id"], sentence) for sentence in _sentences(line))
+    for row in doc.part1.get("yogas", []):
+        yield from (("yogas", sentence) for sentence in _sentences(row["line"]))
+
+
+def check_partb(doc: Doc) -> list[Issue]:
+    """The text rules of the report body on the Part B text, and its tables against the computed periods."""
+    out, lang = [], doc.lang
+    said = {_key(x) for s, _, p in _paragraphs(doc) if p.get("kind") != "basis" for x in _sentences(p["text"])}
+    for where, sentence in partb_texts(doc):
+        found = []
+        plain = sentence.casefold()
+        for sign in range(12):
+            plain = plain.replace(i18n.sign(sign, lang).casefold(), " ")
+        if any(contains(plain, phrase) for phrase in word_list("banned", lang)):
+            found.append("banned_wording")
+        if tips_in(sentence, lang):
+            found.append("lifestyle_tip")
+        if VAGUE_DIGNITY.search(sentence) or MAJORITY.search(sentence):
+            found.append("vague_wording")
+        if dasha_mentions(sentence, lang):
+            found.append("dasha_without_level")
+        if _key(sentence) in said:
+            found.append("sentence_twice")
+        said.add(_key(sentence))
+        out += [Issue("B", code, f"partb:{where}", _short(sentence)) for code in found]
+    blocks = {b["id"]: b for b in (doc.part1.get("partb") or {}).get("blocks", [])}
+    if not blocks:
+        return out
+    drawn = {k.upper() for k in doc.part1["charts"] if k in ("d9", "d10")}
+    read = " ".join(g["heading"] for g in blocks.get("vargas", {}).get("groups", []))
+    out += [Issue("B", "chart_without_reading", "partb:vargas", d) for d in sorted(drawn) if d not in read]
+    periods = {(i18n.fmt_date(p.start, lang), i18n.fmt_date(p.end, lang))
+               for m in doc.chart.timeline for p in (m, *m.children)}  # fmt: skip
+    for table in blocks.get("dasha_life", {}).get("tables", []):
+        out += [Issue("B", "date_not_computed", "partb:dasha_life", _short(" | ".join(row)))
+                for row in table["rows"] if (row[1], row[2]) not in periods]  # fmt: skip
+    if doc.chart.time_dependent and {"vargas", "dasha_life"} & set(blocks):
+        out.append(Issue("B", "needs_birth_time", "partb", "a block that needs a birth time is printed"))
+    return out
+
+
 def audit_report(doc: Doc) -> tuple[list[Issue], dict]:
     """Every instance of A1-A10 in one report, and its quality score."""
     issues: list[Issue] = []
-    for check in (check_a1, check_a2, check_a3, check_a4, check_a5, check_a6, check_a7, check_a8, check_a9):
+    for check in (check_a1, check_a2, check_a3, check_a4, check_a5, check_a6, check_a7, check_a8, check_a9,
+                  check_partb):  # fmt: skip
         issues += check(doc)
     score, more = quality(doc)
     return issues + more, score

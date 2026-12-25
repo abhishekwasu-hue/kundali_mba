@@ -6,7 +6,7 @@ from datetime import date, datetime, timedelta
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from backend.app import service
+from backend.app import flags, service
 from backend.app.db import User, now
 from backend.app.money import billing
 from backend.app.money.core import abandon_report_order, alert
@@ -23,7 +23,7 @@ log = logging.getLogger(__name__)
 MAX_ATTEMPTS = 5
 
 
-def compose(data: dict, lang: str, sections: list[str]) -> dict:
+def compose(data: dict, lang: str, sections: list[str], vastu: bool = False) -> dict:
     """The document the PDF template prints, with only the sections this report sells."""
     profile = ProfileData(**data["profile"])
     chart, transits, report = service.compute(profile.birth, date.fromisoformat(data["as_of"]))
@@ -35,7 +35,7 @@ def compose(data: dict, lang: str, sections: list[str]) -> dict:
     return {
         "name": profile.name, "lang": lang, "status": "ready",
         "birth": {k: birth[k] for k in ("birth_date", "birth_time", "time_accuracy", "place_name")},
-        "part1": build_part1(chart, transits, report, lang),
+        "part1": build_part1(chart, transits, report, lang, vastu),
         "sections": analysis.model_dump()["sections"],
     }  # fmt: skip
 
@@ -63,7 +63,7 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
         if item.get("kind") == "vastu":
             document = vastu_report.compose(db, order)
         else:
-            document = compose(decrypt(order.data_enc), order.lang, item["sections"])
+            document = compose(decrypt(order.data_enc), order.lang, item["sections"], flags.enabled(db, "vastu"))
         order = db.get(ReportOrder, order_id, with_for_update=True, populate_existing=True)
         if order.status == "queued":  # a refund may have arrived meanwhile
             order.document_enc, order.status = encrypt(document), "ready"

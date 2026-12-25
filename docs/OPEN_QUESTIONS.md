@@ -281,3 +281,23 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | U6 | Signs-only reading: aspects, strength of houses (Sarvashtakavarga)? | Left out, although both need only signs. | The request lists lagna, houses, dignity, lords and sign-only yogas. |
 | U8 | Run the file reader under its own system user or a system-call filter? | No: a separate process with no environment and CPU, memory and time limits, under the same user as the API. | A flaw in the PDF or image library would otherwise reach what the API can reach. Owner, at deployment. |
 | U7 | Combustion needs degrees | Not considered in a signs-only reading, so a yoga that combustion would cancel is reported. | It cannot be known from signs. |
+
+## PROMPT 10 Part B presentation (`backend/narrator/partb_section.py`, `partb_phrases.yaml`)
+
+| # | Question | Default used | Why / who decides |
+|---|---|---|---|
+| B220 | Are the new sections free or paid? The change order does not split them. | Free: they are part of the chart section, which every report carries (free and paid). Nothing new is sold. | Owner. |
+| B221 | The Vastu module defines no rule that takes a direction from the birth chart. What does B10 show? | Two sentences and a link to the Vastu section, saying that no direction is suggested from the chart. | Owner / Vastu reviewer. |
+| B222 | B2 "3 strengths": which? | The three houses with the highest score in the house table of the same report, taking a house the table marks as needing effort only when no other is left. | Owner. |
+| B223 | B2 "3 actions": which? | One short action for each of the two areas with the lowest house score (three when there is no birth-time doubt), then "check your birth time" when B7 asks. | Owner. |
+| B224 | "Astrologer view shows the chosen school" (Part B): there is no astrologer screen for a kundli. | Settings stay in `config/report_b.yaml`; not shown to anyone. | Owner: which screen? |
+| B225 | Antardashas of the current and next Mahadasha that ended before birth | Listed, marked "ended before birth". | Owner. |
+| B226 | B7 "lower the confidence" | The B7 note names the parts; the basis line of the affected area sections says the birth time is still to be confirmed. | Owner. |
+| B227 | Stored reports made before Part B | They open and print without the new sections; they are not rewritten. | Owner. |
+| B228 | Practice table of REMEDIES.md: blood donation (Mars) and "quiet time before sleep" (Moon) are lifestyle or health advice | Left out; Moon's routine reads "a few quiet moments in the evening". Saturn's hymn is printed as Mahamrityunjaya mantra, name only. Rahu shares Saturn's weekday; the fasting line is then printed once. | Astrologer. |
+| B229 | Practices without a birth time | No dasha lords and no strength can be known, so the block is left out. | Owner. |
+| B230 | Glossary | One fixed list of all terms in every report, not only the terms a given report uses. | Owner. |
+| B231 | B8 and KUNDLI_RULES section 3 (B193) | Reconciled in text: practices only in that block. Gem information stays off (B192). | Done; owner to confirm. |
+| B232 | Native review of `partb_phrases.yaml` (mr, hi) | Unreviewed. | Native reader and astrologer. |
+| B233 | A favourable window shows its period's real start (B201), so the summary can print a start years back ("running"). | Kept, for one rule across the report; the summary words a begun window as already under way, never as the next one. | Owner. |
+| B234 | A yoga rated weak (B6) also stands behind sentences of the area sections. | Those sentences use the weak (modest) wording of the library and are not told first. | Astrologer. |

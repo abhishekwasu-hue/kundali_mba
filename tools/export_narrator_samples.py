@@ -2,7 +2,7 @@
 """Sample reports for a person to read (change order 10): 20 random births of the regression set per language as
 Markdown in docs/review/samples/<lang>/, and the first few of them as PDF. All births are fictional.
 
-    python tools/export_narrator_samples.py [--count 20] [--pdfs 3] [--out docs/review/samples]
+    python tools/export_narrator_samples.py [--count 20] [--pdfs 20] [--out docs/review/samples]
 """
 
 import argparse
@@ -18,7 +18,7 @@ from tests.regression_set import cases  # noqa: E402
 from tools.report_audit import LANGS, build_docs, computed  # noqa: E402
 
 SEED = 10  # the same births every run
-MAX_PDFS = 5  # the repository stays small
+MAX_PDFS = 20  # change order 10 asks for 20 per language; more would only grow the repository
 
 
 def markdown(case: dict, full) -> str:
@@ -27,6 +27,20 @@ def markdown(case: dict, full) -> str:
     out = [f"# {case['name']} ({full.lang})", "",
            f"Fictional birth ({case['group']}): {birth.birth_date}, {known}, latitude {birth.latitude}, "
            f"longitude {birth.longitude}. Report date {full.report.as_of}.", ""]  # fmt: skip
+    for block in full.part1["partb"]["blocks"]:  # the chart section's own text (change order 10, Part B)
+        out += [f"## {block['title']}", ""]
+        for line in block["lines"]:
+            out += [line, ""]
+        for group in block["groups"]:
+            out += [f"### {group['heading']}", ""]
+            for line in group["lines"]:
+                out += [line, ""]
+        for table in block["tables"]:
+            if table["caption"]:
+                out += [f"### {table['caption']}", ""]
+            out += ["| " + " | ".join(table["head"]) + " |", "|" + "---|" * len(table["head"])]
+            out += ["| " + " | ".join(row) + " |" for row in table["rows"]]
+            out.append("")
     for section in full.sections:
         out += [f"## {section['title']}", ""]
         for paragraph in section["paragraphs"]:
