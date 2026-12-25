@@ -88,6 +88,20 @@ function table(items, actions) {
 }
 const section = (title, ...content) => [el('h2', {}, t(title)), ...content];
 const can = (p) => me.permissions.includes(p);
+/* A list the server pages: the first page, then a button for the older rows. */
+async function pages(path, actions, loaded) {
+  const out = el('div'), items = [];
+  let cursor = '';
+  const more = async () => {
+    const page = await get(path + (cursor ? (path.includes('?') ? '&' : '?') + 'cursor=' + encodeURIComponent(cursor) : ''));
+    items.push(...page.items);
+    cursor = page.next_cursor;
+    out.replaceChildren(table(items, actions), cursor ? el('div', {class: 'bar'}, button('more', more)) : '');
+    if (loaded) loaded(page);
+  };
+  await more();
+  return out;
+}
 const reason = (title) => ask(title, [['reason']]);
 /* Ask, send, say "done", and draw the page again. */
 async function act(title, fields, send, about) {
@@ -140,7 +154,7 @@ const PAGES = {
     ])];
   }],
   money: ['money.view', async () => {
-    const [p, r, inv, rec] = await Promise.all(['payments', 'refunds', 'invoices'].map((k) => get('/admin/money/' + k)).concat(get('/admin/reconciliation')));
+    const rec = await get('/admin/reconciliation');
     const today = new Date().toISOString().slice(0, 10);
     const from = el('input', {type: 'date', value: today.slice(0, 8) + '01', 'aria-label': t('f_start')});
     const to = el('input', {type: 'date', value: today, 'aria-label': t('f_end')});
@@ -151,16 +165,24 @@ const PAGES = {
     const user = el('input', {placeholder: t('f_user_id'), 'aria-label': t('f_user_id')});
     const refund = can('money.refund');
     return [
-      el('div', {class: 'bar'}, user, button('ledger', async () => show('ledger', await get('/admin/money/ledger?user_id=' + encodeURIComponent(user.value))))),
+      el('div', {class: 'bar'}, user, button('ledger', async () => {
+        let balance = {};
+        const list = await pages('/admin/money/ledger?user_id=' + encodeURIComponent(user.value), null,
+          (page) => { balance = {balance_paise: page.balance_paise, ledger_sum_paise: page.ledger_sum_paise}; });
+        const dialog = $('dialog');
+        dialog.onclose = null;
+        dialog.replaceChildren(el('h2', {}, t('ledger')), table([balance]), list, el('button', {type: 'button', onclick: () => dialog.close()}, t('close')));
+        dialog.showModal();
+      })),
       el('div', {class: 'bar'}, from, to, button('tax_csv', csv)),
-      ...section('refunds', table(r.items, (x) => refund && x.status === 'pending' ? [
+      ...section('refunds', await pages('/admin/money/refunds', (x) => refund && x.status === 'pending' ? [
         ['retry', async () => { await post(`/admin/refunds/${x.id}/retry`, undefined, true); await route(); }],
         ['close_refund', () => act('close_refund', [['outcome', 'select', ['paid_outside', 'not_made']], ['reference'], ['reason']], (v) => post(`/admin/refunds/${x.id}/close`, v, true))],
       ] : [])),
-      ...section('payments', table(p.items, (x) => refund ? [
+      ...section('payments', await pages('/admin/money/payments', (x) => refund ? [
         ['refund', () => act('refund', [['rupees', 'number'], ['reason']], (v) => post('/admin/refunds', {payment_id: x.id, amount_paise: Math.round(Number(v.rupees) * 100), reason: v.reason}, true))],
       ] : [])),
-      ...section('invoices', table(inv.items)),
+      ...section('invoices', await pages('/admin/money/invoices')),
       ...section('reconciliation', table(rec.alerts)),
     ];
   }],
@@ -417,8 +439,7 @@ const PAGES = {
     const actor = el('input', {placeholder: t('f_actor'), 'aria-label': t('f_actor')});
     const action = el('input', {placeholder: t('f_action'), 'aria-label': t('f_action')});
     const find = async () => {
-      const {items} = await get(`/admin/audit?actor=${encodeURIComponent(actor.value)}&action=${encodeURIComponent(action.value)}`);
-      out.replaceChildren(table(items));
+      out.replaceChildren(await pages(`/admin/audit?actor=${encodeURIComponent(actor.value)}&action=${encodeURIComponent(action.value)}`));
     };
     await find();
     return [el('div', {class: 'bar'}, actor, action, button('search', find)), out];

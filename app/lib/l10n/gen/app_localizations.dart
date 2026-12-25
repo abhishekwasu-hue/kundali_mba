@@ -63,7 +63,8 @@ import 'app_localizations_mr.dart';
 /// be consistent with the languages listed in the AppLocalizations.supportedLocales
 /// property.
 abstract class AppLocalizations {
-  AppLocalizations(String locale) : localeName = intl.Intl.canonicalizedLocale(locale.toString());
+  AppLocalizations(String locale)
+    : localeName = intl.Intl.canonicalizedLocale(locale.toString());
 
   final String localeName;
 
@@ -71,7 +72,8 @@ abstract class AppLocalizations {
     return Localizations.of<AppLocalizations>(context, AppLocalizations)!;
   }
 
-  static const LocalizationsDelegate<AppLocalizations> delegate = _AppLocalizationsDelegate();
+  static const LocalizationsDelegate<AppLocalizations> delegate =
+      _AppLocalizationsDelegate();
 
   /// A list of this localizations delegate along with the default localizations
   /// delegates.
@@ -82,13 +84,18 @@ abstract class AppLocalizations {
   /// Additional delegates can be added by appending to this list in
   /// MaterialApp. This list does not have to be used at all if a custom list
   /// of delegates is preferred or required.
-  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates = <LocalizationsDelegate<dynamic>>[
-    delegate,
-    ...GlobalMaterialLocalizations.delegates,
-  ];
+  static const List<LocalizationsDelegate<dynamic>> localizationsDelegates =
+      <LocalizationsDelegate<dynamic>>[
+        delegate,
+        ...GlobalMaterialLocalizations.delegates,
+      ];
 
   /// A list of this localizations delegate's supported locales.
-  static const List<Locale> supportedLocales = <Locale>[Locale('en'), Locale('hi'), Locale('mr')];
+  static const List<Locale> supportedLocales = <Locale>[
+    Locale('en'),
+    Locale('hi'),
+    Locale('mr'),
+  ];
 
   /// No description provided for @appName.
   ///
@@ -1395,7 +1402,7 @@ abstract class AppLocalizations {
   /// No description provided for @privacyBody.
   ///
   /// In en, this message translates to:
-  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. The AI service that writes the analysis receives only your first name and the calculated data, never your email or phone. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Backups expire within 14 days. Contact: {email}'**
+  /// **'We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place\'s coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic\'s Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest\'s data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. Contact: {email}'**
   String privacyBody(String email);
 
   /// No description provided for @dataCredits.
@@ -6430,7 +6437,11 @@ abstract class AppLocalizations {
   ///
   /// In en, this message translates to:
   /// **'The counts above include the Ayadi checks: favourable {favourable}, neutral {neutral}, needs attention {attention}.'**
-  String vastuRptAyadiCounts(String favourable, String neutral, String attention);
+  String vastuRptAyadiCounts(
+    String favourable,
+    String neutral,
+    String attention,
+  );
 
   /// No description provided for @vastuRptAyadiLook.
   ///
@@ -8773,7 +8784,8 @@ abstract class AppLocalizations {
   String get web_notFound;
 }
 
-class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {
+class _AppLocalizationsDelegate
+    extends LocalizationsDelegate<AppLocalizations> {
   const _AppLocalizationsDelegate();
 
   @override
@@ -8782,7 +8794,8 @@ class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> 
   }
 
   @override
-  bool isSupported(Locale locale) => <String>['en', 'hi', 'mr'].contains(locale.languageCode);
+  bool isSupported(Locale locale) =>
+      <String>['en', 'hi', 'mr'].contains(locale.languageCode);
 
   @override
   bool shouldReload(_AppLocalizationsDelegate old) => false;

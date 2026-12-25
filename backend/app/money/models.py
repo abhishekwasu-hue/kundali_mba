@@ -168,7 +168,8 @@ class Refund(Base):
 
 
 class WebhookEvent(Base):
-    """Raw events as received (encrypted). Append-only except for `processed_at`."""
+    """Events as received, without the payer's details (encrypted). Append-only except for `processed_at`, and the
+    body may be blanked after the retention period; the row stays, so a repeat is still recognised."""
 
     __tablename__ = "webhook_events"
     __table_args__ = (UniqueConstraint("provider", "event_id"),)
@@ -318,6 +319,8 @@ class ReconciliationAlert(Base):
 
 # -- append-only tables are protected by the database itself -------------------------------------------------
 
+# table -> columns that may be emptied, and nothing else (data retention)
+BLANKABLE = {"webhook_events": ("raw_enc",)}
 # table -> columns that may still change
 APPEND_ONLY = {
     "wallet_ledger": (), "payment_events": (), "audit_log": (), "webhook_events": ("processed_at",),
@@ -327,9 +330,11 @@ APPEND_ONLY = {
 
 def guard_statements(dialect: str, table: str) -> list[str]:
     allowed = APPEND_ONLY[table]
-    fixed = [c.name for c in Base.metadata.tables[table].columns if c.name not in allowed]
+    blankable = BLANKABLE.get(table, ())
+    fixed = [c.name for c in Base.metadata.tables[table].columns if c.name not in (*allowed, *blankable)]
     if dialect == "postgresql":
-        changed = " OR ".join(f'OLD."{c}" IS DISTINCT FROM NEW."{c}"' for c in fixed)
+        changed = " OR ".join([f'OLD."{c}" IS DISTINCT FROM NEW."{c}"' for c in fixed] + [
+            f"""(OLD."{c}" IS DISTINCT FROM NEW."{c}" AND NEW."{c}" IS DISTINCT FROM '')""" for c in blankable])
         return [
             "CREATE OR REPLACE FUNCTION append_only() RETURNS trigger AS "
             "$$ BEGIN RAISE EXCEPTION 'append-only table'; END $$ LANGUAGE plpgsql",
@@ -337,7 +342,8 @@ def guard_statements(dialect: str, table: str) -> list[str]:
             f"CREATE TRIGGER {table}_no_update BEFORE UPDATE ON {table} FOR EACH ROW WHEN ({changed}) "
             "EXECUTE FUNCTION append_only()",
         ]
-    changed = " OR ".join(f'OLD."{c}" IS NOT NEW."{c}"' for c in fixed)
+    changed = " OR ".join([f'OLD."{c}" IS NOT NEW."{c}"' for c in fixed] + [
+        f"""(OLD."{c}" IS NOT NEW."{c}" AND NEW."{c}" IS NOT '')""" for c in blankable])
     fail = "BEGIN SELECT RAISE(ABORT, 'append-only table'); END"
     return [
         f"CREATE TRIGGER {table}_no_delete BEFORE DELETE ON {table} {fail}",

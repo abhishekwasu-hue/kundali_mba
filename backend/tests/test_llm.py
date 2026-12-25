@@ -92,7 +92,7 @@ def test_no_personal_identifiers_are_sent(cases):
     sent = json.dumps(payload(chart, transits, report, PERSON))
     for secret in ("example.com", "98765", "1989-03-23", "07:45", "18.52", "73.85"):
         assert secret not in sent
-    assert "Asha" in sent
+    assert "Asha" not in sent and "[[name]]" in sent  # no name at all: a placeholder, filled in on our side
 
 
 def test_static_prompt_is_stable_and_schema_is_strict():
@@ -100,3 +100,20 @@ def test_static_prompt_is_stable_and_schema_is_strict():
     schema = output_schema()
     assert "$ref" not in json.dumps(schema) and schema["additionalProperties"] is False
     assert schema["properties"]["sections"]["items"]["required"] == ["id", "title", "paragraphs"]
+
+
+def test_the_first_name_is_put_back_into_the_answer(cases):
+    chart, transits, report = cases[0]
+
+    class Named(FakeClient):
+        def stream(self, **kw):
+            assert "Asha" not in kw["messages"][0]["content"]
+            stream = super().stream(**kw)
+            message = stream.get_final_message()
+            message.content[0].text = message.content[0].text.replace("Asha", "[[name]]")
+            return stream
+
+    narrator = LLMNarrator("claude-opus-5-6", "claude-sonnet-5-6", client=Named(chart, report))
+    result = narrator.narrate(chart, transits, report, PERSON, "en", fallback=RulesNarrator())
+    text = result.analysis.model_dump_json()
+    assert "Asha" in text and "[[name]]" not in text and not result.replaced_sections

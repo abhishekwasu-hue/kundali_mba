@@ -24,7 +24,7 @@ addresses, notes) are encrypted.
 | wallets | user_id, cached_balance_paise (derived) | | money |
 | wallet_accounts, wallet_ledger | txn_id, account_id, amount_paise signed, kind, ref, funding_path, at; each txn sums to 0 | L | money |
 | payments, payment_events | UNIQUE(provider, provider_ref), amount_paise, status, platform, path | | money |
-| webhook_events | UNIQUE(provider, event_id), raw body | L | money |
+| webhook_events | UNIQUE(provider, event_id), body without payer details, blanked after `WEBHOOK_RETENTION_DAYS` | L | money |
 | quotes, credit_lots, credit_notes | priced totals and tax / path, payment, remaining, promo / refund documents | | money |
 | reconciliation_runs, reconciliation_alerts | | | money |
 | user_roles | user_id, role | P | A |

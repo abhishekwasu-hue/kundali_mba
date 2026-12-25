@@ -165,12 +165,16 @@ fi
 echo "== Site file for Caddy =="
 site="${sites:?}/${site_name:?}"
 old="" new="$sites/.$site_name.new"  # neither name ends in .caddy: Caddy never imports them
-[[ ! -f "$site" ]] || { old="$sites/.$site_name.before"; cp -p "$site" "$old"; }
+[[ ! -f "$site" ]] || { old="$sites/.$site_name.before"; (umask 077 && cp "$site" "$old"); chmod 600 "$old"; }
+# the site file holds EDGE_KEY: only the user Caddy runs as (root in the usual image) may read it
+caddy_uid=$(docker exec "$container" id -u)
+[[ "$caddy_uid" =~ ^[0-9]+$ ]] || die "Cannot tell which user '$container' runs as."
 restore_site() {
-  if [[ -n "$old" ]]; then mv "$old" "$site"; else rm -f "${sites:?}/${site_name:?}"; fi
+  if [[ -n "$old" ]]; then chown "$caddy_uid" "$old" && mv "$old" "$site"; else rm -f "${sites:?}/${site_name:?}"; fi
 }
 trap restore_site EXIT
-cat >"$new" <<SITE
+rm -f "$new"
+(umask 077 && cat >"$new") <<SITE
 # Written by the kundli app's deploy/setup_shared.sh. Changes are overwritten by the next run.
 $domain {
 	reverse_proxy kundli-gate:80 {
@@ -180,7 +184,8 @@ $domain {
 	}
 }
 SITE
-chmod 644 "$new"
+chmod 600 "$new"
+chown "$caddy_uid" "$new"
 mv "$new" "$site"
 caddy adapt --config "$caddyfile" --adapter caddyfile 2>/dev/null | grep -F "\"$domain\"" >/dev/null || {
   valid_caddy || true

@@ -39,6 +39,22 @@ pages:
         records, such as invoices and the money ledger, are kept without your personal details.
     - - Calls
       - Calls are not recorded.
+    - - Vastu
+      - If you use the Vastu module, the property's address and coordinates, its floor plans, plan images and compass
+        readings are stored with your account. They are in your download and are deleted with your account.
+    - - Artificial intelligence
+      - Where switched on, an AI service (Anthropic's Claude) writes the report text from the calculated data, your
+        gender if given, your work, routine, goals and typed questions. Your name is not sent, and names, birth and
+        contact details recognised in what you typed are removed first; this is not perfect. "Ask about my kundli"
+        sends nothing without a separate consent.
+    - - Who else receives data
+      - Only as far as each needs for its task - the payment gateway or app store (payments), the email and SMS
+        providers (sign-in codes and notices), Google or Apple if you sign in with them, the AI service above, the
+        company that delivers an order, an astrologer or expert you choose to share with, and the hosting and backup
+        providers, which keep our servers and encrypted backups.
+    - - How long technical records are kept
+      - Payment notifications are stored without your contact details and their content is erased after
+        {webhook_days} days.
     - - Complaints
       - Raise a ticket in Help, or write to the Grievance Officer (see the Grievance page).
   refunds:
