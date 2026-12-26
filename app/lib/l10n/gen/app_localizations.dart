@@ -540,6 +540,132 @@ abstract class AppLocalizations {
   /// **'Days per week: {n}'**
   String daysPerWeek(String n);
 
+  /// No description provided for @workExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Years of experience in this work: {n}'**
+  String workExperience(String n);
+
+  /// No description provided for @incomeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Income planning calculator'**
+  String get incomeTitle;
+
+  /// No description provided for @incomeOwn.
+  ///
+  /// In en, this message translates to:
+  /// **'This is arithmetic on your own numbers only; it is not a prediction, and no return is taken from the chart.'**
+  String get incomeOwn;
+
+  /// No description provided for @incomeAdvice.
+  ///
+  /// In en, this message translates to:
+  /// **'This is not financial or investment advice; an advisory business needs registration with the regulator.'**
+  String get incomeAdvice;
+
+  /// No description provided for @incomeCapital.
+  ///
+  /// In en, this message translates to:
+  /// **'Starting capital'**
+  String get incomeCapital;
+
+  /// No description provided for @incomeReturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Your average monthly return, %'**
+  String get incomeReturn;
+
+  /// No description provided for @incomeReinvest.
+  ///
+  /// In en, this message translates to:
+  /// **'Share of profit reinvested, %'**
+  String get incomeReinvest;
+
+  /// No description provided for @incomeTopup.
+  ///
+  /// In en, this message translates to:
+  /// **'Monthly top-up'**
+  String get incomeTopup;
+
+  /// No description provided for @incomeMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get incomeMonths;
+
+  /// No description provided for @incomeSpans.
+  ///
+  /// In en, this message translates to:
+  /// **'A different return for a period (optional)'**
+  String get incomeSpans;
+
+  /// No description provided for @incomeAddSpan.
+  ///
+  /// In en, this message translates to:
+  /// **'Add a period'**
+  String get incomeAddSpan;
+
+  /// No description provided for @incomeFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'From (YYYY-MM)'**
+  String get incomeFrom;
+
+  /// No description provided for @incomeTo.
+  ///
+  /// In en, this message translates to:
+  /// **'Up to (YYYY-MM)'**
+  String get incomeTo;
+
+  /// No description provided for @incomeCalculate.
+  ///
+  /// In en, this message translates to:
+  /// **'Calculate'**
+  String get incomeCalculate;
+
+  /// No description provided for @incomeCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Check the numbers: fill every box with a valid value.'**
+  String get incomeCheck;
+
+  /// No description provided for @incomeMonth.
+  ///
+  /// In en, this message translates to:
+  /// **'Month'**
+  String get incomeMonth;
+
+  /// No description provided for @incomeOpening.
+  ///
+  /// In en, this message translates to:
+  /// **'Opening'**
+  String get incomeOpening;
+
+  /// No description provided for @incomeProfit.
+  ///
+  /// In en, this message translates to:
+  /// **'Profit or loss'**
+  String get incomeProfit;
+
+  /// No description provided for @incomeTaken.
+  ///
+  /// In en, this message translates to:
+  /// **'Taken out'**
+  String get incomeTaken;
+
+  /// No description provided for @incomeClosing.
+  ///
+  /// In en, this message translates to:
+  /// **'Closing'**
+  String get incomeClosing;
+
+  /// No description provided for @incomeTotals.
+  ///
+  /// In en, this message translates to:
+  /// **'Left at the end: {closing} · taken out: {taken} · added: {added}'**
+  String incomeTotals(String closing, String taken, String added);
+
   /// No description provided for @responsibilities.
   ///
   /// In en, this message translates to:

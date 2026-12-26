@@ -28,6 +28,7 @@ class Person(BaseModel):
     job_title: str = ""
     hours_per_day: int = 0
     days_per_week: int = 0
+    experience_years: int = 0  # years already spent in this work, as the form's user says (change order 13, C3.5)
     responsibilities: str = ""
     other_activities: list[str] = []
     goals: list[str] = []

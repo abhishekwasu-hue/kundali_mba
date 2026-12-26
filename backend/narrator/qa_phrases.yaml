@@ -3,6 +3,8 @@
 
 # what the answer is about: the label of its time windows (one label, one set of dates in a report)
 matter:
+  compare: {mr: "कामाचा पर्याय निवडणे", hi: "काम का विकल्प चुनना", en: "choosing where to focus"}
+  trade: {mr: "बाजारातील व्यापार", hi: "बाज़ार का व्यापार", en: "market trading"}
   career_direction: {mr: "करिअरची दिशा", hi: "करियर की दिशा", en: "career direction"}
   job_change: {mr: "नोकरीतील बदल किंवा बढती", hi: "नौकरी बदलने या पदोन्नति", en: "a job change or promotion"}
   business: {mr: "व्यवसाय", hi: "व्यवसाय", en: "business"}
@@ -20,6 +22,19 @@ matter:
 
 # the direct answer. {needs} = what has to be kept in place (from the care conditions, or the default below)
 verdict:
+  compare:
+    lead:
+      - {mr: "तुमच्या कुंडलीत सध्या {first} पहिल्या आणि {second} दुसऱ्या क्रमांकावर येतो; चारही पर्याय खालील तक्त्यात आहेत.", hi: "आपकी कुंडली में अभी {first} पहले और {second} दूसरे क्रम पर आता है; चारों विकल्प नीचे की तालिका में हैं।", en: "For your chart {first} ranks first and {second} second; the table below sets all four side by side."}
+      - {mr: "नियम आणि येणाऱ्या दशा तोलल्यास क्रम {first}, मग {second} असा लागतो; बाकीचे पर्याय तक्त्यात पाहा.", hi: "नियम और आगे की दशाएँ तौलने पर क्रम {first}, फिर {second} बनता है; बाकी विकल्प तालिका में देखें।", en: "Weighing the rules and the periods ahead, the order runs {first}, then {second}; the other two are in the table."}
+    needs_time: {mr: "पर्यायांचा क्रम लावायला स्थाने लागतात, आणि त्यासाठी अचूक जन्मवेळ हवी.", hi: "विकल्पों का क्रम लगाने के लिए भाव चाहिए, और उसके लिए सही जन्म समय ज़रूरी है।", en: "Ranking these options needs the houses, and the houses need an exact birth time."}
+  trade:
+    supported:
+      - {mr: "बाजारातील व्यवहार व्यापार म्हणूनच वाचले आहेत; तुमच्या कुंडलीत व्यापाराची बाजू {reading} आहे.", hi: "बाज़ार का कारोबार व्यापार की तरह ही पढ़ा गया है; आपकी कुंडली में व्यापार का पक्ष {reading} है।", en: "Market dealing is read here as trade, and the trade side of your chart is {reading}."}
+    conditions:
+      - {mr: "याचे वाचन व्यापाराच्या नियमांनी केले आहे; निष्कर्ष {reading} असल्याने आकार मर्यादित ठेवून पुढे जा.", hi: "इसे व्यापार के नियमों से पढ़ा गया है; निष्कर्ष {reading} होने से आकार सीमित रखकर आगे बढ़ें।", en: "Read by the rules of trade, the result is {reading}, so go on with a limited size."}
+    prepare:
+      - {mr: "व्यापाराच्या नियमांनुसार निष्कर्ष सध्या {reading} आहे; आकार वाढवण्याआधी पद्धत आणि नोंदी पक्क्या करा.", hi: "व्यापार के नियमों से निष्कर्ष अभी {reading} है; आकार बढ़ाने से पहले पद्धति और रिकॉर्ड पक्के करें।", en: "By the rules of trade the result is {reading} for now; settle your method and records before adding size."}
+    needs_time: {mr: "हे व्यापार म्हणून वाचायचे, पण स्थानांवर आधारित निष्कर्षासाठी अचूक जन्मवेळ हवी.", hi: "इसे व्यापार की तरह पढ़ना है, पर भावों पर आधारित निष्कर्ष के लिए सही जन्म समय चाहिए।", en: "This is read as trade, but a reading from the houses needs an exact birth time."}
   job_change:
     supported: {mr: "नोकरी बदलणे किंवा बढतीसाठी प्रयत्न करणे याला तुमच्या कुंडलीचा चांगला पाठिंबा आहे.", hi: "नौकरी बदलने या पदोन्नति की कोशिश को आपकी कुंडली का अच्छा समर्थन है।", en: "Your chart supports a change of job or a step up."}
     conditions: {mr: "बदल शक्य आहे, पण आधी हे पक्के करा: {needs}.", hi: "बदलाव संभव है, पर पहले इसका ध्यान रखें: {needs}।", en: "A change is possible, provided you secure this first: {needs}."}
@@ -98,6 +113,45 @@ fields:
   saturn: {mr: "कष्टाचे काम, लाकूड व हस्तकला, कामगारांचे व्यवस्थापन, शेतमाल, मालवाहतूक", hi: "मेहनत का काम, लकड़ी और शिल्प, कामगारों का प्रबंधन, कृषि उपज, माल ढुलाई", en: "physical work, wood and craft, managing teams of workers, farm produce, logistics"}
 
 # job or business lean (business answers only)
+# the career and trade reading (change order 13): both sides, and the Antardasha of the dates
+weigh:
+  for:
+    - {mr: "बाजूने: {text}.", hi: "पक्ष की बात: {text}।", en: "In its favour: {text}."}
+    - {mr: "पूरक मुद्दा: {text}.", hi: "सहायक बिंदु: {text}।", en: "What helps here: {text}."}
+    - {mr: "आधार मिळतो तो असा: {text}.", hi: "सहारा यहाँ से मिलता है: {text}।", en: "The support comes from this: {text}."}
+  against:
+    - {mr: "विरोधात: {text}.", hi: "विपक्ष की बात: {text}।", en: "Against it: {text}."}
+    - {mr: "अडथळा आणणारा मुद्दा: {text}.", hi: "बाधा वाला बिंदु: {text}।", en: "What holds it back: {text}."}
+    - {mr: "सावध करणारी बाजू: {text}.", hi: "सावधान करने वाला पक्ष: {text}।", en: "The side that asks for care: {text}."}
+  none_for:
+    - {mr: "या कुंडलीत पूरक असा कोणताही वाचलेला नियम पूर्ण होत नाही.", hi: "इस कुंडली में पक्ष का कोई पढ़ा हुआ नियम पूरा नहीं होता।", en: "No rule read in the texts speaks for it in this chart."}
+  none_against:
+    - {mr: "या कुंडलीत विरोध करणारा कोणताही वाचलेला नियम पूर्ण होत नाही.", hi: "इस कुंडली में विरोध का कोई पढ़ा हुआ नियम पूरा नहीं होता।", en: "No rule read in the texts speaks against it in this chart."}
+  ad_favourable:
+    - {mr: "{dasha} ({start} - {end}) कामासाठी साथ देणारी आहे, म्हणून या अवधीत पाऊल पुढे टाकता येईल.", hi: "{dasha} ({start} - {end}) काम के लिए साथ देने वाली है, इसलिए इस अवधि में क़दम आगे रखा जा सकता है।", en: "Work reads as supportive in {dasha} ({start} - {end}), so a step forward fits those dates."}
+    - {mr: "पुढे सरकायला {dasha} ({start} - {end}) हा काळ कामाच्या बाजूने आहे.", hi: "आगे बढ़ने के लिए {dasha} ({start} - {end}) का समय काम के पक्ष में है।", en: "The dates of {dasha} ({start} - {end}) lean the way of your work, so use them to move."}
+    - {mr: "सध्याचे वाचन अनुकूल बाजूचे आहे: {dasha}, {start} - {end}; नवी जबाबदारी घ्यायची तर या काळात घ्या.", hi: "अभी का वाचन काम के साथ है: {dasha}, {start} - {end}; नई ज़िम्मेदारी लेनी हो तो इसी समय लें।", en: "For {dasha} ({start} - {end}) the work reading is a supportive one; take on new responsibility then."}
+  ad_mixed:
+    - {mr: "{dasha} ({start} - {end}) कामासाठी मिश्र आहे; याच तारखांतील कोणताही काळ त्याच दृष्टीने पाहावा.", hi: "{dasha} ({start} - {end}) काम के लिए मिली-जुली है; इन तारीख़ों के भीतर का हर समय इसी के साथ पढ़ें।", en: "Work reads as mixed in {dasha} ({start} - {end}); read any dated window inside it with that."}
+    - {mr: "{dasha} ({start} - {end}) मध्ये कामाच्या बाबतीत फायदे आणि अडचणी दोन्ही वाचल्या आहेत.", hi: "{dasha} ({start} - {end}) में काम के लिए लाभ और रुकावट दोनों पढ़े गए हैं।", en: "Both gains and friction are read for work during {dasha} ({start} - {end})."}
+    - {mr: "कामाचा निर्णय घेताना {dasha} ({start} - {end}) ही संमिश्र असल्याचे लक्षात ठेवा.", hi: "काम का फ़ैसला लेते समय याद रखें कि {dasha} ({start} - {end}) मिली-जुली है।", en: "Keep in mind for any work decision that {dasha} ({start} - {end}) reads both ways."}
+  ad_care:
+    - {mr: "{dasha} ({start} - {end}) कामासाठी सांभाळून जाण्याची आहे; या अवधीतील खिडक्यांवर अवलंबून मोठा विस्तार करू नका.", hi: "{dasha} ({start} - {end}) काम के लिए सँभलकर चलने वाली है; इस अवधि के भीतर के समय पर बड़ा विस्तार न टिकाएँ।", en: "Work reads as one to go carefully in {dasha} ({start} - {end}); do not rest a large expansion on a window inside it."}
+    - {mr: "{dasha} ({start} - {end}) मध्ये कामाचे पाऊल मोजून टाका आणि आधीची जबाबदारी पक्की ठेवा.", hi: "{dasha} ({start} - {end}) में काम का क़दम नापकर रखें और मौजूदा ज़िम्मेदारी पक्की रखें।", en: "Measure each work step in {dasha} ({start} - {end}) and keep what you already hold secure."}
+    - {mr: "कामासाठी {dasha} ({start} - {end}) हा काळ घाई न करण्याचा आहे.", hi: "काम के लिए {dasha} ({start} - {end}) जल्दबाज़ी न करने का समय है।", en: "For work, {dasha} ({start} - {end}) is a stretch in which not to hurry."}
+  trade_favourable:
+    - {mr: "{dasha} ({start} - {end}) व्यापारासाठी साथ देणारी आहे, त्यामुळे टप्प्याटप्प्याने आकार वाढवता येईल.", hi: "{dasha} ({start} - {end}) व्यापार के लिए साथ देने वाली है, इसलिए आकार क्रमशः बढ़ाया जा सकता है।", en: "Trade reads as supportive in {dasha} ({start} - {end}), which leaves room to add size in steps."}
+    - {mr: "व्यापाराचा आकार वाढवायचा विचार {dasha} ({start} - {end}) मध्ये करता येईल, तोही टप्प्यांनी.", hi: "व्यापार का आकार बढ़ाने का विचार {dasha} ({start} - {end}) में किया जा सकता है, वह भी चरणों में।", en: "A stepwise increase in trading size fits {dasha} ({start} - {end})."}
+  trade_mixed:
+    - {mr: "{dasha} ({start} - {end}) व्यापारासाठी मिश्र आहे, म्हणून आकार तसाच ठेवा.", hi: "{dasha} ({start} - {end}) व्यापार के लिए मिली-जुली है, इसलिए आकार वही रखें।", en: "Trade reads as mixed in {dasha} ({start} - {end}), so hold the size."}
+    - {mr: "{dasha} ({start} - {end}) मध्ये व्यापार चालू ठेवा, पण आकार वाढवू नका.", hi: "{dasha} ({start} - {end}) में व्यापार जारी रखें, पर आकार न बढ़ाएँ।", en: "Carry on trading through {dasha} ({start} - {end}) without enlarging it."}
+  trade_care:
+    - {mr: "{dasha} ({start} - {end}) व्यापारासाठी सांभाळून जाण्याची आहे, म्हणून आकार वाढवू नका.", hi: "{dasha} ({start} - {end}) व्यापार के लिए सँभलकर चलने वाली है, इसलिए आकार न बढ़ाएँ।", en: "Trade reads as one to go carefully in {dasha} ({start} - {end}), so do not add size."}
+    - {mr: "{dasha} ({start} - {end}) मध्ये आकार लहान ठेवणे आणि नोंदी तपासणे योग्य.", hi: "{dasha} ({start} - {end}) में आकार छोटा रखना और रिकॉर्ड जाँचना ठीक है।", en: "Through {dasha} ({start} - {end}), keep the size small and review your records."}
+  hedge:
+    - {mr: "हेजिंग ही तुमची पद्धत गृहीत धरली आहे; कुंडलीतून अनुरूपता, वेळ, आकार आणि नफा टिकवणे एवढेच पाहिले आहे.", hi: "हेजिंग को आपकी पद्धति माना गया है; कुंडली से केवल अनुकूलता, समय, आकार और मुनाफ़ा टिकाना देखा गया है।", en: "Hedging is taken as your method; the chart is read only for suitability, timing, size and keeping what you gain."}
+  retain:
+    - {mr: "लाभ येतो पण टिकत नाही असे वाचन आहे, म्हणून नफ्यातील ठरावीक हिस्सा वेगळ्या दीर्घकालीन मालमत्तेत ठेवा.", hi: "लाभ आता है पर टिकता नहीं पढ़ा गया, इसलिए मुनाफ़े का तय हिस्सा अलग दीर्घकालीन संपत्ति में रखें।", en: "Gains are read to come but not to stay, so move a fixed share of profits into separate long-term assets."}
 lean:
   business: {mr: "नोकरीपेक्षा स्वतंत्र कामाकडे तुमचा कल अधिक दिसतो.", hi: "नौकरी की तुलना में स्वतंत्र काम की ओर आपका झुकाव अधिक दिखता है।", en: "Your chart leans towards independent work more than employment."}
   job: {mr: "कुंडलीचा कल सध्या नोकरीकडे अधिक आहे, म्हणून व्यवसाय हळूहळू उभा करा.", hi: "कुंडली का झुकाव अभी नौकरी की ओर अधिक है, इसलिए व्यवसाय धीरे-धीरे खड़ा करें।", en: "The chart leans towards employment for now, so build the business gradually."}
@@ -232,6 +286,8 @@ choose: {mr: "प्रश्न नेमका कशाबद्दल आह
 open: {mr: "या विषयावर तुमच्या कुंडलीत पुढील काळ कसा दिसतो ते खाली दिले आहे.", hi: "इस विषय पर आपकी कुंडली में आने वाला समय कैसा दिखता है, यह नीचे दिया है।", en: "Here is how the coming time looks in your chart for this."}
 
 step:
+  compare: {mr: "पहिल्या पर्यायाची सहा महिन्यांची लहान चाचणी ठरवा आणि निकाल लिहून ठेवा.", hi: "पहले विकल्प की छह महीने की छोटी परीक्षा तय करें और नतीजे लिखते रहें।", en: "Set a six month trial of the first option at a small size and write down what it returns."}
+  trade: {mr: "साथ नसलेल्या काळात आकार वाढवू नका, प्रत्येक निकालाची नोंद ठेवा आणि नफ्याचा ठरावीक भाग बाजूला काढा; कोणतीही कुंडली नफ्याची खात्री देत नाही.", hi: "साथ न देने वाले समय में आकार न बढ़ाएँ, हर नतीजे का रिकॉर्ड रखें और मुनाफ़े का तय हिस्सा अलग करें; कोई कुंडली मुनाफ़े का भरोसा नहीं देती।", en: "Keep the size unchanged outside a supportive period, record every result and set a fixed share of gains aside; no chart can promise a profit."}
   career_direction: {mr: "दोन क्षेत्रे निवडा, त्यातील एक लहान प्रकल्पाने आजमावा आणि तीन महिन्यांनी आढावा घ्या.", hi: "दो क्षेत्र चुनें, उनमें से एक को छोटे प्रोजेक्ट से आज़माएँ और तीन महीने बाद समीक्षा करें।", en: "Shortlist two of these fields, test one with a small project and review it in three months."}
   job_change: {mr: "या महिन्यात तुमच्या कामगिरीची यादी अद्ययावत करा आणि दोन योग्य संधी तपासा.", hi: "इस महीने अपनी उपलब्धियों की सूची ताज़ा करें और दो सही अवसर परखें।", en: "Update your record of results this month and look into two suitable openings."}
   business: {mr: "आराखडा लिहा, काही पैसे देणाऱ्या ग्राहकांवर कल्पना तपासा आणि व्यावसायिक सल्ला घ्या.", hi: "योजना लिखें, कुछ भुगतान करने वाले ग्राहकों पर विचार परखें और पेशेवर सलाह लें।", en: "Write the plan, test it on a few paying customers and take professional advice."}
@@ -249,6 +305,7 @@ step:
 
 # labels of the basis line
 basis:
+  weigh: {mr: "{matter}: तोललेले शास्त्रीय नियम, प्रश्न {n}", hi: "{matter}: तौले गए शास्त्रीय नियम, प्रश्न {n}", en: "classical rules weighed for {matter}, question {n}"}
   label: {mr: "आधार", hi: "आधार", en: "Based on"}
   lord: {mr: "{h}ाचा स्वामी {p}", hi: "{h} का स्वामी {p}", en: "{p}, lord of the {h}"}
   varga: {mr: "{v} कुंडली: {p}", hi: "{v} कुंडली: {p}", en: "{v} chart: {p}"}
@@ -273,6 +330,12 @@ varga:
 
 # words that tell the question types of one topic apart
 words:
+  option_job: [job, service, नोकरी, नौकरी]
+  option_business: [business, व्यवसाय, धंदा, धंधा]
+  option_farming: [farming, agriculture, शेती, खेती]
+  option_trade: [trade, trading, व्यापार, ट्रेडिंग]
+  market: [trading, trader, share market, stock market, stocks, option selling, option trading, options trading, शेअर, ट्रेडिंग, ऑप्शन, शेयर]
+  hedge: [hedge, hedged, hedging, हेज]
   business: [business, startup, shop, venture, व्यवसाय, धंदा, उद्योग, दुकान, धंधा, कारोबार]
   job_change: [change my job, job change, switch, promotion, transfer, बदली, बढती, प्रमोशन, नोकरी बदल, पदोन्नती, पदोन्नति, नौकरी बदल, तबादल, तरक्की]
   property: [house, flat, property, land, plot, vehicle, car, घर, फ्लॅट, मालमत्ता, जमीन, प्लॉट, वाहन, गाडी, मकान, फ्लैट, संपत्ति, ज़मीन, गाड़ी]

@@ -40,6 +40,7 @@ class Karma(BaseModel):
     job_title: str = Field("", max_length=100)
     hours_per_day: int = Field(8, ge=0, le=16)
     days_per_week: int = Field(6, ge=1, le=7)
+    experience_years: int = Field(0, ge=0, le=60)
     responsibilities: str = Field("", max_length=300)
     other_activities: list[Short] = Field([], max_length=12)
     goals: list[Short] = Field([], max_length=12)
@@ -73,6 +74,26 @@ class KundliRequest(ProfileData):
 
 class PreviewRequest(BaseModel):
     birth: BirthData
+
+
+class ReturnSpan(BaseModel):
+    """The user's own return for a stretch of months; `end` is not part of it."""
+
+    start: date
+    end: date
+    monthly_return: float = Field(ge=-1, le=1, allow_inf_nan=False)
+
+
+class IncomePlanRequest(BaseModel):
+    """C4.3: the user's own numbers, returns and shares as fractions (0.02 = 2%). Nothing is stored."""
+
+    capital: float = Field(ge=0, le=1e12, allow_inf_nan=False)
+    monthly_return: float = Field(ge=-1, le=1, allow_inf_nan=False)
+    reinvest_share: float = Field(ge=0, le=1, allow_inf_nan=False)
+    monthly_topup: float = Field(0, ge=0, le=1e10, allow_inf_nan=False)
+    months: int = Field(36, ge=1, le=120)
+    start: date
+    scenarios: list[ReturnSpan] = Field([], max_length=12)
 
 
 class OtpRequest(BaseModel):

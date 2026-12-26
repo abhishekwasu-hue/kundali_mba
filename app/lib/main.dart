@@ -22,6 +22,7 @@ import 'screens/free/panchang.dart';
 import 'screens/free/tools.dart';
 import 'screens/help.dart';
 import 'screens/home.dart';
+import 'screens/income_plan.dart';
 import 'screens/inbox.dart';
 import 'screens/money/invoices.dart';
 import 'screens/money/plans.dart';
@@ -91,6 +92,7 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
       path: '/kundli/:id/past',
       pageBuilder: (c, s) => _page(c, s, PastPeriodsScreen(id: s.pathParameters['id']!)),
     ),
+    GoRoute(path: '/income-plan', pageBuilder: (c, s) => _page(c, s, const IncomePlanScreen())),
     GoRoute(path: '/kundlis', pageBuilder: (c, s) => _page(c, s, const KundlisScreen())),
     GoRoute(path: '/panchang', pageBuilder: (c, s) => _page(c, s, const PanchangScreen())),
     GoRoute(path: '/panchang/month', pageBuilder: (c, s) => _page(c, s, const PanchangMonthScreen())),

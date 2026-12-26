@@ -2,7 +2,7 @@
 en:
   career: [job, career, work, promotion, office, boss, employment, interview, business, startup, profession]
   money: [money, saving, savings, income, salary, debt, loan, wealth, finance, financial, expenses, earn]
-  trading: [trading, trade, stock, stocks, share market, shares, invest, investment, mutual fund, crypto, options, market]
+  trading: [option selling, option trading, options trading, trading, trade, stock, stocks, share market, shares, invest, investment, mutual fund, crypto, options, market]
   education: [study, studies, exam, education, college, degree, course, learn, school, university, admission]
   marriage: [marriage, marry, married, wedding, spouse, partner, husband, wife, relationship, love, engagement]
   children: [child, children, son, daughter, baby, kids, parenting, conceive]
@@ -14,7 +14,7 @@ en:
 mr:
   career: [नोकरी, करिअर, काम, बढती, ऑफिस, साहेब, रोजगार, मुलाखत, व्यवसाय, धंदा, पदोन्नती]
   money: [पैसा, पैसे, बचत, उत्पन्न, पगार, कर्ज, संपत्ती, आर्थिक, खर्च, कमाई]
-  trading: [ट्रेडिंग, शेअर, शेअर बाजार, गुंतवणूक, व्यापार, म्युच्युअल फंड, क्रिप्टो, सट्टा, स्टॉक, बाजार]
+  trading: [ट्रेडिंग, ऑप्शन, शेअर, शेअर बाजार, गुंतवणूक, व्यापार, म्युच्युअल फंड, क्रिप्टो, सट्टा, स्टॉक, बाजार]
   education: [शिक्षण, अभ्यास, परीक्षा, महाविद्यालय, पदवी, कोर्स, शिकणे, शाळा, विद्यापीठ, प्रवेश]
   marriage: [लग्न, विवाह, नवरा, बायको, पती, पत्नी, जोडीदार, नाते, प्रेम, साखरपुडा]
   children: [मूल, मुले, मुलां, मुलाच्या, मुलगा, मुलगी, बाळ, संतती, अपत्य]
@@ -26,7 +26,7 @@ mr:
 hi:
   career: [नौकरी, करियर, काम, पदोन्नति, तरक्की, दफ़्तर, ऑफिस, रोज़गार, इंटरव्यू, व्यवसाय, धंधा]
   money: [पैसा, पैसे, बचत, आमदनी, वेतन, कर्ज, क़र्ज़, धन, आर्थिक, खर्च, कमाई]
-  trading: [ट्रेडिंग, शेयर, शेयर बाज़ार, निवेश, व्यापार, म्यूचुअल फंड, क्रिप्टो, सट्टा, स्टॉक, बाज़ार]
+  trading: [ट्रेडिंग, ऑप्शन, शेयर, शेयर बाज़ार, निवेश, व्यापार, म्यूचुअल फंड, क्रिप्टो, सट्टा, स्टॉक, बाज़ार]
   education: [पढ़ाई, शिक्षा, अध्ययन, परीक्षा, कॉलेज, डिग्री, कोर्स, सीखना, स्कूल, विश्वविद्यालय, दाखिला]
   marriage: [शादी, विवाह, पति, पत्नी, जीवनसाथी, रिश्ता, प्रेम, प्यार, सगाई]
   children: [बच्चा, बच्चे, बच्चों, बेटा, बेटी, संतान, शिशु, औलाद]

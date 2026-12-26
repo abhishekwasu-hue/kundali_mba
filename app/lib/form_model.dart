@@ -50,6 +50,7 @@ Map<String, dynamic> emptyDraft(String lang) => {
     'job_title': '',
     'hours_per_day': 8,
     'days_per_week': 6,
+    'experience_years': 0,
     'responsibilities': '',
     'other_activities': <String>[],
     'goals': <String>[],

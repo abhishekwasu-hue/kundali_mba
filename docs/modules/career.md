@@ -98,3 +98,16 @@ Field codes used by these files (need mr/hi/en names in `definitions.yaml`): agr
 cattle_dairy, defence_police, finance_lending, fire_engineering, food, government_service, labour_heavy,
 law_advisory, luxury_goods, medicine, metals, mining, music_performing, teaching_religion, timber_craft, trade,
 water_products, women_related, wool_textiles, writing_accounts.
+
+## Report, answers and calculator
+
+- `backend/narrator/career_section.py` turns `compute_career` into report blocks (place `career`): both sides per
+  domain, fields, the four-way ranking, preparation and results phases, double-transit windows with the Antardasha of
+  the same dates, retention and scale. Text: `career_phrases.yaml`. Only usable (verified) rules are quoted and every
+  sentence carries rule and condition ids. No block without a birth time.
+- `composer.py` answers career, job change, business, trade and comparison questions from the same reading.
+- `POST /api/v1/career/income-plan` runs `engine.career.project` on the user's own numbers (fractions); nothing is
+  stored. App screen: `/income-plan` (`app/lib/screens/income_plan.dart`).
+- Review samples: `python tools/export_career_samples.py` (`docs/review/career_samples/`, checked in CI).
+  Screenshots: `tools/screenshots_p13.py`, `docs/screenshots/p13/`.
+

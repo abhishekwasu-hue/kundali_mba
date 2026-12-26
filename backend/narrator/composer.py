@@ -30,11 +30,11 @@ from backend.findings.windows import (
     window_horizon,
     year_tones,
 )
-from backend.narrator import depth_section, guidance, qa
+from backend.narrator import career_section, depth_section, guidance, qa
 from backend.narrator import questions as topics_of
 from backend.narrator.library import BANDS, ROOT, library, sentence_tags
 from backend.narrator.rules import tips_in
-from backend.narrator.schema import SITUATION, Analysis, Paragraph, Person, Question, Section, section_ids
+from backend.narrator.schema import SITUATION, Analysis, Paragraph, Person, Question, Section, Table, section_ids
 from backend.narrator.trace import Trace
 from backend.narrator.trace import sentences as split_sentences
 from backend.narrator.transit_section import phrases as transit_phrases
@@ -187,6 +187,10 @@ class _Composer:
     def depth(self) -> tuple[Context, list[dict]]:
         ctx = Context(self.chart, self.today, load_settings())
         return ctx, depth_houses.analyse(ctx)
+
+    @cached_property
+    def career(self) -> career_section.Reader:
+        return career_section.Reader(self.chart, self.today, self.lang, self.seed, self.person.experience_years)
 
     def lines(self, *path, **values) -> str:
         """A template of the depth phrases."""
@@ -737,6 +741,8 @@ class _Composer:
             choices = list(topics_of.closest(question.text, lang, question.category))
             chosen = choices[0]
         kind = qa.question_type(chosen, question.text, question.category, lang, topics_of._found)
+        if route := self.work_route(question.text, chosen):
+            return self.work_answer(question, number, chosen, choices, route)
         intent, months = topics_of.intent(question.text, lang)
         year = topics_of.asked_year(question.text, lang)
         if year is not None and not self.today.year <= year <= self.today.year + 4:
@@ -757,13 +763,19 @@ class _Composer:
             care = shown_windows(windows, "prepare", self.today, 2)
         labels: list[str] = []
         # 1. the direct answer
+        work = self.career if kind in career_section.KIND_DOMAINS and self.career.known_time else None
+        if work and kind != "career_direction":  # one verdict for work and trade: the weighed rules' (C3)
+            domain = "trade" if kind == "business" else "job"
+            result = career_section.RESULT[work.r["domains"][domain]["verdict"]]
         if kind == "career_direction":
             planets = qa.career_planets(self.chart)
             fields = [self.say("fields", p) for p in planets[:2]]
+            if work and (named := work.fields()):
+                fields = [", ".join(named)]
             answer = self.say("fields", "lead").format(fields="; ".join(fields))
             labels += [self.say("basis", "planet").format(p=self.planet(p)) for p in planets[:2]]
         elif kind:
-            result = qa.verdict(self.chart, kind, found)  # worded below, once the reasons are chosen
+            result = result if work else qa.verdict(self.chart, kind, found)  # worded below, with the reasons
             answer = ""
         else:
             answer = self.say("open")
@@ -785,12 +797,15 @@ class _Composer:
             first = date(year, 1, 1) if year else self.today
             inside = any(t.start < after and t.end > first for t in good)
             notes.append(self.say("time", "asked_yes" if inside else "asked_no"))
-        if care and kind != "health_habits" and len(notes) < 3:
+        if care and kind != "health_habits" and len(notes) < 3 and not work:
             notes.append(self.timing_line("care", matter, care))
             printed += care
         if printed:  # two matters with the same periods: say why
             spans = tuple(sorted((i18n.month_year(t.start, lang), i18n.month_year(t.end, lang)) for t in printed))
             if (first_matter := self.asked.setdefault(spans, matter)) != matter:
+                if work:  # the dates stand above: they are not listed a second time (the Antardasha follows)
+                    notes.clear()
+                    printed = []
                 notes.append(self.say("time", "same").format(other=self.say("matter", first_matter)))
         if choices:
             names = self.words["topics"]
@@ -798,7 +813,7 @@ class _Composer:
         # 2. reasons: supports first, then what asks for care
         limit = body_limit() - len(notes) - (1 if self.chart.time_dependent else 0)
         body: list[str] = []
-        if kind == "business" and limit > 1:
+        if kind == "business" and limit > 1 and not work:
             body.append(self.trace.add(self.say("lean", qa.lean(self.chart)), asked))
             limit -= 1
         picked = 0
@@ -814,6 +829,15 @@ class _Composer:
                 told.add(check.kind)
                 picked += 1
             found = [c for c in found if not c.varga]
+        if work:  # both sides of the weighed rules in place of the single-factor reasons, then the Antardasha
+            lines, extra = self.both_sides(kind, work, number)
+            body += lines
+            labels += extra
+            if choices and len(body) > 1:  # the choice of topic needs a sentence: both sides share one
+                body[-2:] = [f"{body[-2].rstrip('.।')}; {body[-1]}"]
+            if ad := self.antardasha_line("ad", work, number):
+                notes.append(ad)
+            found = []
         # one planet is not called strong and, two lines on, under strain
         strained = {c.planet for c in found if c.kind == "c_afflicted"}
         found = [c for c in found if c.kind not in ("well", "dignified") or c.planet not in strained]
@@ -879,7 +903,98 @@ class _Composer:
         paragraphs[at:at] = self.situation(kind, question, primary, number)
         title = f"{self.phrase('titles', 'question')}: {question.text}"
         return Section(id=f"question_{number}", title=title, paragraphs=paragraphs, topic=chosen, choices=choices,
-                       qtype=kind or "")  # fmt: skip
+                       qtype=kind or "", tables=[Table(id=f"q{number}.{n}", **_table(t))
+                                                 for n, t in enumerate(work.tables() if work else [])])  # fmt: skip
+
+    # -- work and trade (change order 13) ------------------------------------------------------------------------
+    def work_route(self, text: str, topic: str) -> str:
+        """"compare" for job, business, farming or trade asked together; "trade" for a question about the market."""
+        def said(name: str) -> bool:
+            return any(topics_of._found(w, text.lower(), self.lang) for w in qa.phrases()["words"][name])
+
+        named = [x for x in ("job", "business", "farming", "trade") if said(f"option_{x}")]
+        if len(named) >= 2 and set(named) != {"business", "trade"}:
+            return "compare"
+        return "trade" if said("market") and topic in ("trading", "money", "career") else ""
+
+    def weigh(self, key: str, number: int, **values) -> str:
+        choices = self.say_all("weigh", key)
+        return choices[(self.order(key) + number) % len(choices)][self.lang].format(**values)
+
+    def both_sides(self, kind: str, work: career_section.Reader, number: int) -> tuple[list[str], list[str]]:
+        """A sentence for and a sentence against, every weight-3 weakening rule among the latter (C3.4)."""
+        out: list[str] = []
+        used: set[str] = set()
+        for polarity, key, limit in (("supporting", "for", 2), ("weakening", "against", 2)):
+            texts, hits = work.side(career_section.KIND_DOMAINS[kind], polarity, limit, used)
+            line = (self.weigh(key, number, text="; ".join(texts)) if texts
+                    else self.weigh(f"none_{key}", number))  # fmt: skip
+            out.append(self.trace.add(line, *work.conditions(hits)))
+        matter = self.say("matter", "trade" if kind == "trade" else kind)
+        return out, [self.say("basis", "weigh").format(matter=matter, n=i18n.num(number, self.lang))]
+
+    def antardasha_line(self, group: str, work: career_section.Reader, number: int = 0) -> str:
+        """The running Antardasha's reading with its own dates; the size advice follows it for trade (C4.2)."""
+        p = work.current_period()
+        if not p:
+            return ""
+        line = self.weigh(f"{group}_{p['verdict']}", number, dasha=i18n.dasha_label([p["md"], p["ad"]], self.lang),
+                          start=work.date(p["start"]), end=work.date(p["end"]))  # fmt: skip
+        return self.trace.add(line, p["condition_ids"], p["rule_ids"])
+
+    def work_answer(self, question: Question, number: int, chosen: str, choices: list[str], route: str) -> Section:
+        work, lang = self.career, self.lang
+        asked = [f"c.question.{route}"]
+        title = f"{self.phrase('titles', 'question')}: {question.text}"
+        notes, body, labels, tables = [], [], [], []
+        if not work.known_time:
+            answer = self.say("verdict", route, "needs_time")
+            labels.append(self.say("basis", "provisional"))
+        elif route == "compare":
+            ranked = work.r["comparison"]["ranked"]
+            forms = self.say_all("verdict", "compare", "lead")
+            answer = forms[self.order("compare", number) % len(forms)][lang].format(
+                first=work.say("option", ranked[0]["option"]), second=work.say("option", ranked[1]["option"]))
+            used: set[str] = set()
+            for key, x, side in (("for", ranked[0], "supporting"), ("against", ranked[1], "weakening")):
+                texts, hits = work.texts(x[side], 1, used, side == "weakening")
+                if texts:
+                    lead = work.say("option", x["option"]) + (": " if lang == "en" else " - ")
+                    line = self.weigh(key, number, text=lead + "; ".join(texts))
+                    body.append(self.trace.add(line, *work.conditions(hits)))
+            if ad := self.antardasha_line("ad", work, number):
+                notes.append(ad)
+            tables = [work.rank_table(), *work.tables()]
+            labels.append(self.say("basis", "weigh").format(matter=self.say("matter", "compare"),
+                                                            n=i18n.num(number, lang)))  # fmt: skip
+        else:
+            verdict = work.r["domains"]["trade"]["verdict"]
+            forms = self.say_all("verdict", "trade", career_section.RESULT[verdict])
+            answer = forms[self.order("trade", number) % len(forms)][lang].format(reading=work.say("verdict", verdict))
+            body, labels = self.both_sides("trade", work, number)
+            if ad := self.antardasha_line("trade", work, number):
+                notes.append(ad)
+            if any(topics_of._found(w, question.text.lower(), lang) for w in qa.phrases()["words"]["hedge"]):
+                body.append(self.trace.add(self.weigh("hedge", number), ["c.user.hedged"]))
+            if work.r["advice"]["retention"]:
+                d = work.r["domains"]["wealth_retention"]
+                notes.append(self.trace.add(self.weigh("retain", number), d["condition_ids"], d["rule_ids"]))
+            tables = work.tables()
+        if choices and len(body) > 1:
+            body[:2] = [f"{body[0].rstrip('.।')}; {body[1]}"]
+        step = self.say("step", route)
+        self.trace.add(answer, asked)
+        self.trace.add(step, asked)
+        paragraphs = self.assemble(answer, body, step, labels, notes=notes)
+        at = len(paragraphs) - 2 if labels else len(paragraphs) - 1  # before the step
+        paragraphs[at:at] = self.situation("business", question, 10, number)
+        if choices:
+            names = self.words["topics"]
+            line = self.say("choose").format(first=names[choices[0]], second=names[choices[1]])
+            paragraphs[0].text = f"{paragraphs[0].text} {self.trace.add(line, asked)}"
+        return Section(id=f"question_{number}", title=title, paragraphs=paragraphs, topic=chosen, choices=choices,
+                       qtype=route, tables=[Table(id=f"q{number}.{n}", **_table(t)) for n, t in enumerate(tables)
+                                            if t["rows"]])  # fmt: skip
 
     def situation(self, kind: str | None, question: Question, primary: int, number: int = 1) -> list[Paragraph]:
         """S9: what the person told of their work and goal, what in the chart supports that plan and what asks for
@@ -1096,6 +1211,10 @@ class _Composer:
                     paragraph.text = " ".join(fresh)
                     kept.append(paragraph)
             section.paragraphs = kept
+
+
+def _table(table: dict) -> dict:
+    return {key: table[key] for key in ("caption", "head", "rows", "marked")}
 
 
 class RulesNarrator:

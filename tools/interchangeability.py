@@ -117,10 +117,11 @@ def fixed_lines() -> set[str]:
 
 def disclaimers(lang: str) -> set[str]:
     """Fixed cautions and source notes, printed for every chart they concern."""
-    from backend.narrator import partb_section
+    from backend.narrator import career_section, partb_section
 
     say = partb_section.phrases()
-    return {say["doshas"]["later"][lang], say["doshas"]["rule_source"][lang], say["summary"]["confirm"][lang]}
+    advice = career_section.phrases()["line"]["disclaimer"][lang]  # change order 13: the same for every chart
+    return {say["doshas"]["later"][lang], say["doshas"]["rule_source"][lang], say["summary"]["confirm"][lang], advice}
 
 
 def one(birth: dict, langs: tuple[str, ...]) -> dict[str, list[tuple[str, str]]]:

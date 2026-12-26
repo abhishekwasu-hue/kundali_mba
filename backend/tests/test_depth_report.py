@@ -10,6 +10,7 @@ from backend.app.service import compute, person_of
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.depth_section import PLACES, agreed
 from backend.narrator.trace import Trace
+from engine.career import rules as career_rules
 from engine.depth import compute_depth, rules
 from tools import interchangeability as ic
 
@@ -51,7 +52,8 @@ def test_every_reading_sentence_is_linked_to_the_chart(one):
             and x not in ic.disclaimers(one[0])] == []  # fmt: skip
     cited = {r for s in analysis.sections for p in s.paragraphs for *_, ids in p.links for r in ids}
     cited |= {r for x in lines if (hit := trace.find(x[1])) for r in hit[1]}
-    assert cited and all(rules.get(r) for r in cited)
+    career = {r["id"] for r in career_rules.load() if career_rules.verified(r)}  # change order 13
+    assert cited and all(rules.get(r) or r in career for r in cited)
 
 
 def test_a_rule_text_is_printed_once(one):

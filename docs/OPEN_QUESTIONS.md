@@ -408,3 +408,17 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B450 | Transit records (`transit`, `bav_high`, `bav_low`) are not judged. | Never met; the transit tables already print the bindus. | Owner. |
 | B451 | BPHS ch. 11 general bhava records list five houses; planet-state records hold for nearly every chart. | Ch. 11 read per domain house; planet-state records are notes only. About a dozen records still match most charts (11.04-11.09, 31.06, 29.06, 40.04), so domain verdicts often show both sides. | Astrologer: narrow or reweight them. |
 | B452 | `benefics_in` / `benefics_only_in`: "benefics in houses" means all of them or any? | All natural benefics (malefics) sit in the listed houses. | Astrologer. |
+
+## Change order 13: narrator, report and calculator (`backend/narrator/career_section.py`)
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B460 | How much of each domain's rules does the report print? | Up to two rules for and two against, every weight-3 rule always, then the verse record; records that list four or more houses come last; the table gives the full counts. | Owner and astrologer. |
+| B461 | Which questions get the engine's work answer? | Questions of the career, job change, business and trade kinds, plus a comparison when the text names at least two of job, business, farming, trade. Trading words turn a question into a trade question. | Owner. |
+| B462 | A work question without a birth time. | No career block and no ranking; the answer says the birth time is needed. | Owner. |
+| B463 | How does the existing question section stay within its length limit with both sides shown? | For work answers the general care window is left out (the Antardasha line carries it) and a window already printed for an earlier question is not repeated. | Owner. |
+| B464 | A hedged option seller asks about trading. | Hedging is taken as the method in use; the answer covers suitability, timing, scale and keeping gains, and never says whether to hedge or what to trade. | Owner and lawyer. |
+| B465 | A rule text names a gem among livelihood fields. | That field name is left out of the report, because the report names no gems. | Owner. |
+| B466 | When is the retention advice shown? | Only when the engine flags a weak 2nd with a strong 11th: a fixed share of profits to separate long-term assets, no product named. | Owner. |
+| B467 | Income calculator: limits and storage. | Up to 120 months and 12 own-return periods, returns between -100% and +100% a month, starts in the current month, nothing is stored, no login. Amounts are shown in whole units. | Owner. |
+| B468 | Old stored reports and the new blocks. | They are not rebuilt; they open as before without the career blocks. | Owner. |

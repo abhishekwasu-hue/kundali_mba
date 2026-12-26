@@ -427,7 +427,7 @@ def unlinked(analysis: Analysis, part1: dict, trace) -> list[str]:
     out = [s for section in analysis.sections for p in section.paragraphs for s, conditions, _ in p.links
            if not conditions]  # fmt: skip
     for block in (part1.get("partb") or {}).get("blocks", []):
-        if block["id"] in PLACES:
+        if block["id"] in PLACES or block["id"].startswith("career_"):
             lines = [*block["lines"], *(x for g in block["groups"] for x in g["lines"])]
             out += [s for line in lines for s in sentences(line) if not trace.find(s) and s not in fixed_notes()]
     return out
