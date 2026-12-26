@@ -9,7 +9,8 @@ import '../widgets/common.dart';
 /// A number as a person types it: Devanagari digits and thousands separators are accepted.
 double? parseAmount(String text) {
   final plain = text.replaceAllMapped(RegExp('[०-९]'), (m) => '${m[0]!.codeUnitAt(0) - 0x0966}');
-  return double.tryParse(plain.replaceAll(',', '').trim());
+  final value = double.tryParse(plain.replaceAll(',', '').trim());
+  return value != null && value.isFinite ? value : null; // "NaN" and "Infinity" cannot be sent
 }
 
 /// Whole units with Indian digit grouping: 1234567 -> 12,34,567.

@@ -205,5 +205,7 @@ def test_income_plan_is_arithmetic_on_the_user_numbers(client):
     assert data["is_prediction"] is False and data["basis"] == "user_numbers"
     assert [m["monthly_return"] for m in data["months"]] == [0.02, -0.01, 0.02]
     assert data["months"][0]["closing"] == 101000 and data["months"][1]["closing"] == 99990
-    for bad in ({"capital": -1}, {"monthly_return": 2}, {"months": 1000}, {"reinvest_share": "x"}):
+    backwards = {"start": "2027-03-01", "end": "2027-02-01", "monthly_return": 0.01}
+    for bad in ({"capital": -1}, {"monthly_return": 2}, {"months": 1000}, {"reinvest_share": "x"},
+                {"start": "9999-12-01"}, {"scenarios": [backwards]}):
         assert client.post("/api/v1/career/income-plan", json={**body, **bad}).status_code == 422
