@@ -13,7 +13,7 @@ from backend.narrator.composer import RulesNarrator
 from backend.narrator.schema import Person
 from backend.narrator.trace import Trace
 from backend.narrator.validator import unlinked, validate
-from engine.career import rules
+from engine.career import rules, settings
 from tools import export_career_samples as samples
 from tools import interchangeability as ic
 
@@ -114,3 +114,22 @@ def test_reports_stored_without_career_blocks_still_print():
     for section in document["sections"]:
         section.pop("tables")
     assert "career_weighing" not in render_html(document, "mr")
+
+
+@pytest.mark.parametrize("n", range(CHARTS))
+def test_the_first_option_and_the_money_readings_show_both_sides(n):
+    """C3.3, C3.4: the comparison names what weakens the option it puts first, and a trade answer states gains and
+    keeping them as two readings."""
+    data, chart, _, report, _, analysis, _ = built(n, "en")
+    reader = career_section.Reader(chart, report.as_of, "en", "s")
+    compare, trade = answers(analysis)[:2]
+    said = " ".join(p.text for p in compare.paragraphs).casefold()
+    first = reader.r["comparison"]["ranked"][0]["option"]
+    for domain in settings()["options"][first]["domains"]:
+        for h in reader.r["domains"][domain]["weakening"]:
+            if h["weight"] >= 3 and (text := reader.rule_text(h["rule_id"])):
+                assert text.casefold() in said, h["rule_id"]
+    text = " ".join(p.text for p in trade.paragraphs)
+    gain, keep = (reader.say("verdict", reader.r["domains"][d]["verdict"])
+                  for d in ("wealth_gain", "wealth_retention"))  # fmt: skip
+    assert f"gains read as {gain} and keeping what is earned as {keep}" in text

@@ -201,7 +201,7 @@ class Reader:
             label = self.say("domain", name)
             rows.append([label, self.say("verdict", d["verdict"]), *(i18n.num(len(x), self.lang) for x in counted)])
             lines = []
-            for polarity, key, limit in (("supporting", "for", 2), ("weakening", "against", 2)):
+            for polarity, key, limit in (("supporting", "for", 3), ("weakening", "against", 3)):
                 texts, hits = self.texts(d[polarity], limit, used, polarity == "weakening")
                 if texts:
                     lines.append(trace.add(self.say("line", key, text="; ".join(texts)), *self.conditions(hits)))

@@ -40,6 +40,7 @@ from backend.narrator.trace import sentences as split_sentences
 from backend.narrator.transit_section import phrases as transit_phrases
 from backend.narrator.transit_section import transit_section
 from backend.narrator.wording import because, rank, variant
+from engine.career import settings as career_settings
 from engine.constants import SIGNS
 from engine.depth import houses as depth_houses
 from engine.depth import load_settings
@@ -833,8 +834,9 @@ class _Composer:
             lines, extra = self.both_sides(kind, work, number)
             body += lines
             labels += extra
-            if choices and len(body) > 1:  # the choice of topic needs a sentence: both sides share one
-                body[-2:] = [f"{body[-2].rstrip('.।')}; {body[-1]}"]
+            # the choice of topic, or a dated note beside the Antardasha, needs a sentence: both sides share one
+            if (choices or len(notes) > 1) and len(body) > 1:
+                body[-2:] = [self.one_sentence(body[-2], body[-1])]
             if ad := self.antardasha_line("ad", work, number):
                 notes.append(ad)
             found = []
@@ -933,12 +935,21 @@ class _Composer:
         matter = self.say("matter", "trade" if kind == "trade" else kind)
         return out, [self.say("basis", "weigh").format(matter=matter, n=i18n.num(number, self.lang))]
 
+    def one_sentence(self, first: str, second: str) -> str:
+        """Two sides as one sentence, resting on what both rest on."""
+        line = f"{first.rstrip('.।')}; {self.lower(second)}"
+        both = [self.trace.find(x) or ([], []) for x in (first, second)]
+        return self.trace.add(line, [*both[0][0], *both[1][0]], [*both[0][1], *both[1][1]])
+
     def antardasha_line(self, group: str, work: career_section.Reader, number: int = 0) -> str:
         """The running Antardasha's reading with its own dates; the size advice follows it for trade (C4.2)."""
         p = work.current_period()
         if not p:
             return ""
-        line = self.weigh(f"{group}_{p['verdict']}", number, dasha=i18n.dasha_label([p["md"], p["ad"]], self.lang),
+        key = f"{group}_{p['verdict']}"
+        if key == "trade_favourable" and work.r["domains"]["trade"]["verdict"] == "weak":
+            key = "trade_favourable_weak"  # a good period does not call for more size while trade reads weak
+        line = self.weigh(key, number, dasha=i18n.dasha_label([p["md"], p["ad"]], self.lang),
                           start=work.date(p["start"]), end=work.date(p["end"]))  # fmt: skip
         return self.trace.add(line, p["condition_ids"], p["rule_ids"])
 
@@ -956,8 +967,15 @@ class _Composer:
             answer = forms[self.order("compare", number) % len(forms)][lang].format(
                 first=work.say("option", ranked[0]["option"]), second=work.say("option", ranked[1]["option"]))
             used: set[str] = set()
-            for key, x, side in (("for", ranked[0], "supporting"), ("against", ranked[1], "weakening")):
-                texts, hits = work.texts(x[side], 1, used, side == "weakening")
+            # both sides of the first option, then what weakens the second (C3.3, C3.4)
+            for key, x, side in (("for", ranked[0], "supporting"), ("against", ranked[0], "weakening"),
+                                 ("against", ranked[1], "weakening")):  # fmt: skip
+                hits_ = x[side]
+                if side == "weakening":  # every weight-3 rule of the option, not only its three strongest
+                    hits_ = [h for d in career_settings()["options"][x["option"]]["domains"]
+                             for h in work.r["domains"][d][side]]  # fmt: skip
+                    hits_ = list({h["rule_id"]: h for h in hits_}.values())
+                texts, hits = work.texts(hits_, 1, used, side == "weakening")
                 if texts:
                     lead = work.say("option", x["option"]) + (": " if lang == "en" else " - ")
                     line = self.weigh(key, number, text=lead + "; ".join(texts))
@@ -971,6 +989,12 @@ class _Composer:
             verdict = work.r["domains"]["trade"]["verdict"]
             forms = self.say_all("verdict", "trade", career_section.RESULT[verdict])
             answer = forms[self.order("trade", number) % len(forms)][lang].format(reading=work.say("verdict", verdict))
+            # C3.4: gains and keeping them are two readings, never one "favourable"
+            gain, keep = (work.r["domains"][d] for d in ("wealth_gain", "wealth_retention"))
+            money = self.weigh("money", number, gain=work.say("verdict", gain["verdict"]),
+                               keep=work.say("verdict", keep["verdict"]))  # fmt: skip
+            answer = f"{answer.rstrip('.।')}; {money}"
+            asked = [*asked, *gain["condition_ids"], *keep["condition_ids"]]
             body, labels = self.both_sides("trade", work, number)
             if ad := self.antardasha_line("trade", work, number):
                 notes.append(ad)
@@ -980,8 +1004,8 @@ class _Composer:
                 d = work.r["domains"]["wealth_retention"]
                 notes.append(self.trace.add(self.weigh("retain", number), d["condition_ids"], d["rule_ids"]))
             tables = work.tables()
-        if choices and len(body) > 1:
-            body[:2] = [f"{body[0].rstrip('.।')}; {body[1]}"]
+        if len(body) > 2 or (choices and len(body) > 1):
+            body[:2] = [self.one_sentence(body[0], body[1])]
         step = self.say("step", route)
         self.trace.add(answer, asked)
         self.trace.add(step, asked)

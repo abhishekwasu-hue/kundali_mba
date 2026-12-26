@@ -142,6 +142,10 @@ weigh:
   trade_favourable:
     - {mr: "{dasha} ({start} - {end}) व्यापारासाठी साथ देणारी आहे, त्यामुळे टप्प्याटप्प्याने आकार वाढवता येईल.", hi: "{dasha} ({start} - {end}) व्यापार के लिए साथ देने वाली है, इसलिए आकार क्रमशः बढ़ाया जा सकता है।", en: "Trade reads as supportive in {dasha} ({start} - {end}), which leaves room to add size in steps."}
     - {mr: "व्यापाराचा आकार वाढवायचा विचार {dasha} ({start} - {end}) मध्ये करता येईल, तोही टप्प्यांनी.", hi: "व्यापार का आकार बढ़ाने का विचार {dasha} ({start} - {end}) में किया जा सकता है, वह भी चरणों में।", en: "A stepwise increase in trading size fits {dasha} ({start} - {end})."}
+  trade_favourable_weak:
+    - {mr: "{dasha} ({start} - {end}) साथ देणारी असली तरी व्यापाराचे मूळ वाचन कमकुवत आहे, म्हणून आकार तसाच ठेवा.", hi: "{dasha} ({start} - {end}) साथ देने वाली है, पर व्यापार का मूल वाचन कमज़ोर है, इसलिए आकार वही रखें।", en: "{dasha} ({start} - {end}) reads as supportive, but the trade reading itself is weak, so hold the size."}
+  money:
+    - {mr: "पैशाच्या बाबतीत धनप्राप्तीचे वाचन {gain}, तर धन टिकवण्याचे वाचन {keep} आहे.", hi: "पैसे के मामले में धन की प्राप्ति का वाचन {gain} और धन टिकने का वाचन {keep} है।", en: "on money itself, gains read as {gain} and keeping what is earned as {keep}."}
   trade_mixed:
     - {mr: "{dasha} ({start} - {end}) व्यापारासाठी मिश्र आहे, म्हणून आकार तसाच ठेवा.", hi: "{dasha} ({start} - {end}) व्यापार के लिए मिली-जुली है, इसलिए आकार वही रखें।", en: "Trade reads as mixed in {dasha} ({start} - {end}), so hold the size."}
     - {mr: "{dasha} ({start} - {end}) मध्ये व्यापार चालू ठेवा, पण आकार वाढवू नका.", hi: "{dasha} ({start} - {end}) में व्यापार जारी रखें, पर आकार न बढ़ाएँ।", en: "Carry on trading through {dasha} ({start} - {end}) without enlarging it."}
@@ -287,7 +291,7 @@ open: {mr: "या विषयावर तुमच्या कुंडल�
 
 step:
   compare: {mr: "पहिल्या पर्यायाची सहा महिन्यांची लहान चाचणी ठरवा आणि निकाल लिहून ठेवा.", hi: "पहले विकल्प की छह महीने की छोटी परीक्षा तय करें और नतीजे लिखते रहें।", en: "Set a six month trial of the first option at a small size and write down what it returns."}
-  trade: {mr: "साथ नसलेल्या काळात आकार वाढवू नका, प्रत्येक निकालाची नोंद ठेवा आणि नफ्याचा ठरावीक भाग बाजूला काढा; कोणतीही कुंडली नफ्याची खात्री देत नाही.", hi: "साथ न देने वाले समय में आकार न बढ़ाएँ, हर नतीजे का रिकॉर्ड रखें और मुनाफ़े का तय हिस्सा अलग करें; कोई कुंडली मुनाफ़े का भरोसा नहीं देती।", en: "Keep the size unchanged outside a supportive period, record every result and set a fixed share of gains aside; no chart can promise a profit."}
+  trade: {mr: "प्रत्येक व्यवहाराआधी तोट्याची मर्यादा लिहा, साथ नसलेल्या काळात आकार वाढवू नका, प्रत्येक निकालाची नोंद ठेवा आणि नफ्याचा ठरावीक भाग बाजूला काढा; कोणतीही कुंडली नफ्याची खात्री देत नाही.", hi: "हर सौदे से पहले घाटे की सीमा लिखें, साथ न देने वाले समय में आकार न बढ़ाएँ, हर नतीजे का रिकॉर्ड रखें और मुनाफ़े का तय हिस्सा अलग करें; कोई कुंडली मुनाफ़े का भरोसा नहीं देती।", en: "Write down your loss limit before each trade, keep the size unchanged outside a supportive period, record every result and set a fixed share of gains aside; no chart can promise a profit."}
   career_direction: {mr: "दोन क्षेत्रे निवडा, त्यातील एक लहान प्रकल्पाने आजमावा आणि तीन महिन्यांनी आढावा घ्या.", hi: "दो क्षेत्र चुनें, उनमें से एक को छोटे प्रोजेक्ट से आज़माएँ और तीन महीने बाद समीक्षा करें।", en: "Shortlist two of these fields, test one with a small project and review it in three months."}
   job_change: {mr: "या महिन्यात तुमच्या कामगिरीची यादी अद्ययावत करा आणि दोन योग्य संधी तपासा.", hi: "इस महीने अपनी उपलब्धियों की सूची ताज़ा करें और दो सही अवसर परखें।", en: "Update your record of results this month and look into two suitable openings."}
   business: {mr: "आराखडा लिहा, काही पैसे देणाऱ्या ग्राहकांवर कल्पना तपासा आणि व्यावसायिक सल्ला घ्या.", hi: "योजना लिखें, कुछ भुगतान करने वाले ग्राहकों पर विचार परखें और पेशेवर सलाह लें।", en: "Write the plan, test it on a few paying customers and take professional advice."}
@@ -334,7 +338,7 @@ words:
   option_business: [business, व्यवसाय, धंदा, धंधा]
   option_farming: [farming, agriculture, शेती, खेती]
   option_trade: [trade, trading, व्यापार, ट्रेडिंग]
-  market: [trading, trader, share market, stock market, stocks, option selling, option trading, options trading, शेअर, ट्रेडिंग, ऑप्शन, शेयर]
+  market: [intraday, इंट्राडे, trading, trader, share market, stock market, stocks, option selling, option trading, options trading, शेअर, ट्रेडिंग, ऑप्शन, शेयर]
   hedge: [hedge, hedged, hedging, हेज]
   business: [business, startup, shop, venture, व्यवसाय, धंदा, उद्योग, दुकान, धंधा, कारोबार]
   job_change: [change my job, job change, switch, promotion, transfer, बदली, बढती, प्रमोशन, नोकरी बदल, पदोन्नती, पदोन्नति, नौकरी बदल, तबादल, तरक्की]

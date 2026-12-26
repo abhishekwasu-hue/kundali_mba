@@ -1458,7 +1458,7 @@
   cancels: []
   fields: [machinery, medicine]
 - id: cr.bphs.33.13
-  text: {mr: कारकांशातील केतू हत्तींच्या व्यवहाराशी जोडला आहे., hi: कारकांश का केतु हाथियों के कारोबार से जुड़ा है।, en: 'Ketu in karakamsha is linked with dealing in elephants, read today as heavy animals or heavy vehicles.'}
+  text: {mr: कारकांशातील केतू हत्तींच्या व्यवहाराशी जोडला आहे; आज याचा अर्थ मोठी जनावरे किंवा अवजड वाहने असा घेतला आहे., hi: कारकांश का केतु हाथियों के कारोबार से जुड़ा है; आज इसे बड़े पशु या भारी वाहन समझा गया है।, en: 'Ketu in karakamsha is linked with dealing in elephants, read today as heavy animals or heavy vehicles.'}
   source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
   when: {point: karakamsha_d9, from_house: 1, has: ketu}
   domain: profession_field
