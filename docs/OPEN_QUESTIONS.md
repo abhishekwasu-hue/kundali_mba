@@ -413,12 +413,23 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 
 | id | Question | Provisional default | Who decides |
 |---|---|---|---|
-| B460 | How much of each domain's rules does the report print? | Up to two rules for and two against, every weight-3 rule always, then the verse record; records that list four or more houses come last; the table gives the full counts. | Owner and astrologer. |
+| B460 | How much of each domain's rules does the report print? | Up to three rules for and three against, every weight-3 rule always, then the verse record; records that list four or more houses come last; the table gives the full counts. | Owner and astrologer. |
 | B461 | Which questions get the engine's work answer? | Questions of the career, job change, business and trade kinds, plus a comparison when the text names at least two of job, business, farming, trade. Trading words turn a question into a trade question. | Owner. |
 | B462 | A work question without a birth time. | No career block and no ranking; the answer says the birth time is needed. | Owner. |
 | B463 | How does the existing question section stay within its length limit with both sides shown? | For work answers the general care window is left out (the Antardasha line carries it) and a window already printed for an earlier question is not repeated. | Owner. |
 | B464 | A hedged option seller asks about trading. | Hedging is taken as the method in use; the answer covers suitability, timing, scale and keeping gains, and never says whether to hedge or what to trade. | Owner and lawyer. |
 | B465 | A rule text names a gem among livelihood fields. | That field name is left out of the report, because the report names no gems. | Owner. |
 | B466 | When is the retention advice shown? | Only when the engine flags a weak 2nd with a strong 11th: a fixed share of profits to separate long-term assets, no product named. | Owner. |
-| B467 | Income calculator: limits and storage. | Up to 120 months and 12 own-return periods, returns between -100% and +100% a month, starts in the current month, nothing is stored, no login. Amounts are shown in whole units. | Owner. |
+| B467 | Income calculator: limits and storage. | Up to 120 months and 12 own-return periods, returns between -100% and +100% a month, starts in the current month (the API takes 1900 to 2200; a period must end after it starts), nothing is stored, no login. Amounts are shown in whole units. | Owner. |
 | B468 | Old stored reports and the new blocks. | They are not rebuilt; they open as before without the career blocks. | Owner. |
+
+## Change order 13: independent review
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B470 | The report blocks do not print the 7th house sign, lord, occupants, SAV or the trade karaka's state as such (C2.3), and the ranking table has no reasons column (C3.3). | They act through the rules; both sides per area are in the weighing block and the comparison answer names reasons. | Owner and astrologer. |
+| B471 | Yogas (C2.10) are computed with formed, partly or not, but no yoga moves a domain verdict except through a rule record. | Unchanged: only read rule records and house and karaka strength count. | Astrologer. |
+| B472 | Partly met claims (C3.4): the report prints at most one, for trade and job, and the answers none. | Partly met claims are never counted or printed as met. | Owner and astrologer. |
+| B473 | Business answers also print the older dated windows of the question type, which carry the running Antardasha's reading but not one for every date in them (C3.7). | Kept; the phase and window tables under the answer give the Antardasha of each date. | Owner. |
+| B474 | C3.5 speaks of experience and results; the form asks only for years of experience. | 5 years or more shortens the preparation stage (config/career.yaml). | Owner. |
+| B475 | Size advice when the Antardasha is favourable but the trade verdict is weak. | Hold the size. | Owner and astrologer. |
