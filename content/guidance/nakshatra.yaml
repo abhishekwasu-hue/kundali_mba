@@ -1,0 +1,675 @@
+- key: nk.1
+  rule_ids:
+  - nk.1
+  topic: nature
+  meaning_en: You learn fast, think cleverly, and your taste for looking good makes you well liked.
+  alt:
+    mr:
+    - तुम्ही चटकन शिकता, हुशार आहात आणि नटायला आवडते म्हणून लोकप्रिय होता.
+    - जलद समज आणि टापटीप तुम्हाला माणसांत आवडते बनवते.
+    - नव्या गोष्टी पटकन आत्मसात करण्याची तुमची हातोटी लक्ष वेधते.
+    hi:
+    - आप झट सीखते हैं, होशियार हैं और सजने का शौक आपको लोकप्रिय बनाता है।
+    - तेज़ समझ और सलीका आपको लोगों का प्रिय बनाते हैं।
+    - नई बातें जल्दी पकड़ने का आपका हुनर ध्यान खींचता है।
+    en:
+    - You learn fast, think cleverly, and your taste for looking good makes you well liked.
+    - Quick grasp and a neat presence make people fond of you.
+    - Your knack for picking up new things turns heads.
+  actions:
+    mr:
+    - एखादे व्यावहारिक कौशल्य पूर्णपणे हातात येईपर्यंत शिका.
+    hi:
+    - कोई एक व्यावहारिक हुनर पूरी पकड़ आने तक सीखें।
+    en:
+    - Master one practical skill completely.
+- key: nk.2
+  rule_ids:
+  - nk.2
+  topic: resolve
+  meaning_en: You have the determination to finish what you take up, with truthfulness and skill.
+  alt:
+    mr:
+    - हाती घेतलेले तडीस नेण्याची जिद्द, सत्यनिष्ठा आणि कौशल्य तुमच्यात आहे.
+    - तुम्ही एकदा ठरवले की मागे हटत नाही आणि खरेपणाने वागता.
+    - चिकाटी आणि प्रामाणिकपणा हीच तुमची खरी ताकद.
+    hi:
+    - ठाने हुए को पूरा करने की ज़िद, सच्चाई और कुशलता आप में है।
+    - एक बार तय कर लें तो पीछे नहीं हटते और खरे रहते हैं।
+    - लगन और ईमानदारी ही आपकी असली ताकत है।
+    en:
+    - You have the determination to finish what you take up, with truthfulness and skill.
+    - Once you decide, you do not retreat, and you stay honest.
+    - Persistence and sincerity are your real strength.
+  actions:
+    mr:
+    - अर्धवट राहिलेल्या एका कामाची पूर्ण करण्याची तारीख ठरवा.
+    hi:
+    - कोई अधूरा काम चुनें और उसे पूरा करने की तारीख़ तय करें।
+    en:
+    - Pick a half-finished job and fix the date to complete it.
+- key: nk.3
+  rule_ids:
+  - nk.3
+  topic: brilliance
+  meaning_en: Brilliance, fame and a hearty appetite are yours, and limits matter where attraction is concerned.
+  alt:
+    mr:
+    - तेज, कीर्ती आणि चांगली भूक; आकर्षणाच्या बाबतीत मर्यादा पाळणे हिताचे.
+    - तुमच्यात चमक आहे, पण मोह आला की स्वतःला आवरायला हवे.
+    - लोक तुम्हाला ओळखतात; खाणे आणि नाती यांत संयम ठेवा.
+    hi:
+    - तेज, ख्याति और अच्छी भूख; आकर्षण के मामले में मर्यादा रखना हितकर है।
+    - आप में चमक है, पर मोह आए तो खुद को रोकना पड़ता है।
+    - लोग आपको पहचानते हैं; खान-पान और रिश्तों में संयम रखें।
+    en:
+    - Brilliance, fame and a hearty appetite are yours, and limits matter where attraction is concerned.
+    - You shine, yet when temptation comes you must check yourself.
+    - People know you; keep restraint in food and relationships.
+  actions:
+    mr:
+    - जेवणाच्या वेळा ठरवा आणि मोह आला तरी दिलेला शब्द पाळा.
+    hi:
+    - भोजन का समय तय करें और लालच में भी अपनी बात निभाएँ।
+    en:
+    - Set meal times and stand by your commitments when tempted.
+- key: nk.4
+  rule_ids:
+  - nk.4
+  topic: grace
+  meaning_en: Truthfulness, purity, sweet speech, a steady mind and grace belong to you.
+  alt:
+    mr:
+    - सत्य, शुद्धता, मधुर वाणी, स्थिर मन आणि सौंदर्य तुमच्याकडे आहे.
+    - तुमचे शांत आणि गोड बोलणे माणसांना आपलेसे करते.
+    - स्थैर्य आणि लाघव यांमुळे लोक तुमच्यावर विश्वास ठेवतात.
+    hi:
+    - सच्चाई, पवित्रता, मीठी वाणी, स्थिर मन और लावण्य आपके पास है।
+    - आपकी शांत और मधुर बात लोगों को अपना बना लेती है।
+    - ठहराव और सौम्यता के कारण लोग आप पर भरोसा करते हैं।
+    en:
+    - Truthfulness, purity, sweet speech, a steady mind and grace belong to you.
+    - Your calm, gentle words win people over.
+    - Your poise and charm lead others to trust you.
+  actions:
+    mr:
+    - महत्त्वाच्या संभाषणात तुमच्या शांत, गोड शब्दांचा आधार घ्या.
+    hi:
+    - किसी अहम बातचीत में अपने शांत, मीठे शब्दों का सहारा लें।
+    en:
+    - Lean on your calm, pleasant words in an important talk.
+- key: nk.5
+  rule_ids:
+  - nk.5
+  topic: wit
+  meaning_en: Sharp wit, eloquence, industry and money come to you, with some restlessness and shyness.
+  alt:
+    mr:
+    - तीक्ष्ण बुद्धी, वाक्चातुर्य, कष्टाळूपणा आणि धन; थोडी चंचलता आणि लाजही.
+    - तुम्ही हुशार आणि बोलके, पण कधी मन इकडेतिकडे धावते.
+    - मेहनतीने संपत्ती कमावता, मात्र पहिले पाऊल टाकताना संकोच होतो.
+    hi:
+    - तीखी बुद्धि, वाक्पटुता, मेहनत और धन; थोड़ी चंचलता और झिझक भी।
+    - आप होशियार और बातूनी हैं, पर कभी मन इधर-उधर भागता है।
+    - मेहनत से धन कमाते हैं, मगर पहला कदम उठाते झिझकते हैं।
+    en:
+    - Sharp wit, eloquence, industry and money come to you, with some restlessness and shyness.
+    - You are bright and talkative, though your mind can dart about.
+    - Hard work earns for you, yet you hesitate over the first step.
+  actions:
+    mr:
+    - एका वेळी एकच विषय घ्या आणि संकोच असला तरी पहिले पाऊल तुम्हीच टाका.
+    hi:
+    - एक समय पर एक विषय लें और झिझक के बावजूद पहला कदम आप ही उठाएँ।
+    en:
+    - Take one subject at a time and make the first move despite shyness.
+- key: nk.6
+  rule_ids:
+  - nk.6
+  topic: humility
+  meaning_en: Pride and forgetting favours are pitfalls; humility and thanks give balance.
+  alt:
+    mr:
+    - अहंकार आणि उपकार विसरण्याची सवय टाळा; नम्रता आणि कृतज्ञता समतोल देतात.
+    - मनात गर्व येऊ शकतो, म्हणून धन्यवाद म्हणायला विसरू नका.
+    - खोडकर आणि कठोर वागणे टाळले की नाती टिकतात.
+    hi:
+    - घमंड और उपकार भूलने की आदत से बचें; विनम्रता और आभार संतुलन देते हैं।
+    - मन में अहं आ सकता है, इसलिए धन्यवाद कहना न भूलें।
+    - शरारत और रूखापन छोड़ें तो रिश्ते टिकते हैं।
+    en:
+    - Pride and forgetting favours are pitfalls; humility and thanks give balance.
+    - Vanity can creep in, so do not forget to say thank you.
+    - Relationships last when mischief and harshness are dropped.
+  actions:
+    mr:
+    - तुम्हाला मदत करणाऱ्या एकाचे आज साध्या शब्दांत आभार माना.
+    hi:
+    - आज किसी मददगार को सीधे शब्दों में धन्यवाद दें।
+    en:
+    - Thank one person who helped you, in plain words, today.
+- key: nk.7
+  rule_ids:
+  - nk.7
+  topic: contentment
+  meaning_en: Self-control, gentleness and easy contentment are yours, with occasional weakness or slowness.
+  alt:
+    mr:
+    - आत्मसंयम, सौम्यपणा आणि सहज समाधान; कधी अशक्तपणा किंवा मंदपणा.
+    - तुम्ही थोड्यात सुखी राहता, पण शरीराची गती राखा.
+    - शांत आणि मृदू स्वभाव तुमचा; सुस्ती येऊ देऊ नका.
+    hi:
+    - आत्मसंयम, सौम्यता और सहज संतोष; कभी ढीलापन या धीमापन।
+    - आप थोड़े में खुश रहते हैं, पर शरीर को चलाते रहें।
+    - शांत और कोमल स्वभाव है; सुस्ती न आने दें।
+    en:
+    - Self-control, gentleness and easy contentment are yours, with occasional weakness or slowness.
+    - You are happy with little, but keep your body in motion.
+    - Yours is a calm, soft nature; do not let sluggishness settle.
+  actions:
+    mr:
+    - पुरेसे पाणी प्या आणि रोज थोडे चालायला जा.
+    hi:
+    - पर्याप्त पानी पिएँ और रोज़ थोड़ा टहलें।
+    en:
+    - Drink enough water and take a short walk each day.
+- key: nk.8
+  rule_ids:
+  - nk.8
+  topic: learning
+  meaning_en: A composed mind, learning, popularity, wealth and a devout bent are yours.
+  alt:
+    mr:
+    - स्थिर मन, विद्या, लोकप्रियता, धन आणि भक्तिभाव लाभतो.
+    - तुम्ही शांतपणे शिकता आणि लोक तुमचा आदर करतात.
+    - श्रद्धा आणि समज यांमुळे तुमच्याकडे माणसे सल्ल्याला येतात.
+    hi:
+    - स्थिर मन, विद्या, लोकप्रियता, धन और भक्ति-भाव मिलते हैं।
+    - आप शांति से सीखते हैं और लोग आपका आदर करते हैं।
+    - श्रद्धा और समझ के कारण लोग आपसे सलाह लेने आते हैं।
+    en:
+    - A composed mind, learning, popularity, wealth and a devout bent are yours.
+    - You learn calmly and earn people's respect.
+    - Your faith and good sense bring others to you for advice.
+  actions:
+    mr:
+    - तुम्हाला माहीत असलेले कोणाला तरी धीराने शिकवा.
+    hi:
+    - जो आप जानते हैं वह किसी को धैर्य से सिखाएँ।
+    en:
+    - Guide someone patiently with what you know.
+- key: nk.9
+  rule_ids:
+  - nk.9
+  topic: openness
+  meaning_en: You tend to hoard and hold things close, so build openness and gratitude on purpose.
+  alt:
+    mr:
+    - गोष्टी जपून ठेवण्याची आणि घट्ट धरण्याची सवय; मोकळेपणा आणि कृतज्ञता मुद्दाम वाढवा.
+    - तुम्ही मनात बरेच ठेवता, पण थोडे वाटले तर हलके वाटेल.
+    - साठवणुकीची ओढ आहे; विश्वास दाखवणे शिका.
+    hi:
+    - चीज़ें और बातें कसकर पकड़े रहने की आदत; खुलापन और आभार जान-बूझकर बढ़ाएँ।
+    - आप बहुत कुछ मन में रखते हैं, थोड़ा बाँटें तो हल्का लगेगा।
+    - जमा रखने का झुकाव है; भरोसा जताना सीखें।
+    en:
+    - You tend to hoard and hold things close, so build openness and gratitude on purpose.
+    - You keep much inside; sharing a little will lighten you.
+    - The pull to store up is strong, so practise trusting.
+  actions:
+    mr:
+    - जपून ठेवलेली एखादी बाब किंवा हिशेब विश्वासू माणसाला सांगा.
+    hi:
+    - कोई छिपाई बात या हिसाब किसी भरोसेमंद को बताएँ।
+    en:
+    - Share one guarded matter or account with a person you trust.
+- key: nk.10
+  rule_ids:
+  - nk.10
+  topic: heritage
+  meaning_en: Wealth, helpers, enjoyment, reverence for gods and forebears, and great industry mark you.
+  alt:
+    mr:
+    - धन, सेवक, सुखोपभोग, देव-पितरांविषयी आदर आणि मोठी मेहनत.
+    - परंपरेचा मान आणि कष्ट यांनी तुम्ही संपन्न होता.
+    - पूर्वजांशी नाळ आणि कर्तबगारी तुम्हाला वर नेते.
+    hi:
+    - धन, सहायक, भोग, देवता और पितरों के प्रति आदर और बड़ी मेहनत।
+    - परंपरा का मान और परिश्रम आपको संपन्न बनाते हैं।
+    - पूर्वजों से जुड़ाव और कर्मठता आपको ऊपर ले जाती है।
+    en:
+    - Wealth, helpers, enjoyment, reverence for gods and forebears, and great industry mark you.
+    - Respect for tradition joined with effort makes you prosper.
+    - Your tie to your ancestors and your drive lift you.
+  actions:
+    mr:
+    - घरच्या परंपरा किंवा एखाद्या पूर्वजाची कथा लिहून ठेवा.
+    hi:
+    - घर की परंपराएँ या किसी पूर्वज की कहानी लिखकर रखें।
+    en:
+    - Record family traditions or an ancestor's story.
+- key: nk.11
+  rule_ids:
+  - nk.11
+  topic: travel
+  meaning_en: Sweet speech, liberality, radiance, a love of travel and loyalty are yours.
+  alt:
+    mr:
+    - गोड बोलणे, उदारता, तेज, प्रवासाची आवड आणि निष्ठा.
+    - तुम्ही मनमोकळे आणि आकर्षक, फिरायला आवडणारे.
+    - तुमची निष्ठा आणि मधुर वाणी मित्र जोडते.
+    hi:
+    - मीठी बोली, उदारता, तेज, यात्रा का शौक और निष्ठा।
+    - आप खुले दिल के, आकर्षक और घूमने के शौकीन हैं।
+    - आपकी वफ़ादारी और मधुर वाणी दोस्त जोड़ती है।
+    en:
+    - Sweet speech, liberality, radiance, a love of travel and loyalty are yours.
+    - Open-hearted and appealing, you enjoy moving about.
+    - Your faithfulness and kind words gather friends.
+  actions:
+    mr:
+    - काम किंवा शिक्षणालाही उपयोगी पडेल अशी सहल आखा.
+    hi:
+    - ऐसी यात्रा बनाएँ जो काम या पढ़ाई में भी काम आए।
+    en:
+    - Plan a trip that also serves your work or learning.
+- key: nk.12
+  rule_ids:
+  - nk.12
+  topic: affection
+  meaning_en: Wide affection, earnings from your own learning and a happy life are yours.
+  alt:
+    mr:
+    - सर्वदूर माया, आपल्या विद्येतून कमाई आणि आनंदी आयुष्य.
+    - तुम्ही जे शिकलात त्यातूनच पैसा आणि सुख येते.
+    - लोकांविषयी आपुलकी तुम्हाला सगळीकडे स्वागत देते.
+    hi:
+    - दूर तक स्नेह, अपनी विद्या से कमाई और खुशहाल जीवन।
+    - जो आपने सीखा है उसी से धन और सुख आता है।
+    - लोगों के प्रति अपनापन आपको हर जगह स्वागत दिलाता है।
+    en:
+    - Wide affection, earnings from your own learning and a happy life are yours.
+    - What you have studied brings both money and joy.
+    - Your fondness for people earns you a welcome everywhere.
+  actions:
+    mr:
+    - शिकवता येईल असा एखादा विषय सशुल्क सेवेत बदला.
+    hi:
+    - जो विषय आप सिखा सकते हैं उसे सशुल्क सेवा बनाएँ।
+    en:
+    - Turn one subject you can teach into a paid service.
+- key: nk.13
+  rule_ids:
+  - nk.13
+  topic: boldness
+  meaning_en: Industry and daring are yours; see that daring does not turn hard or towards drink.
+  alt:
+    mr:
+    - मेहनत आणि धैर्य आहे; ते कठोरपणा किंवा मद्याकडे वळू नये याची काळजी घ्या.
+    - तुम्ही धीट आणि उद्योगी, पण आक्रमकतेवर लगाम हवा.
+    - हातांनी काम करण्यात तुमची ताकद; व्यसनापासून दूर राहा.
+    hi:
+    - मेहनत और साहस है; ध्यान रहे कि वह कठोरता या शराब की ओर न मुड़े।
+    - आप निडर और उद्यमी हैं, पर आक्रामकता पर लगाम चाहिए।
+    - हाथ के काम में आपकी ताकत है; लत से दूर रहें।
+    en:
+    - Industry and daring are yours; see that daring does not turn hard or towards drink.
+    - Bold and hardworking, you need to rein in aggression.
+    - Your strength lies in working with your hands; keep clear of addiction.
+  actions:
+    mr:
+    - मद्यापासून दूर राहा आणि एखादी हस्तकला नियमित करा.
+    hi:
+    - शराब से दूर रहें और कोई हस्तकला नियमित करें।
+    en:
+    - Stay away from alcohol and practise a hands-on craft regularly.
+- key: nk.14
+  rule_ids:
+  - nk.14
+  topic: beauty
+  meaning_en: A love of fine dress, attractive eyes and a sense of beauty are yours.
+  alt:
+    mr:
+    - सुंदर पोशाखाची आवड, आकर्षक डोळे आणि सौंदर्यदृष्टी.
+    - तुम्हाला रूप आणि मांडणी लगेच कळते.
+    - कलात्मक नजर तुम्हाला वेगळे बनवते.
+    hi:
+    - सुंदर पोशाक का शौक, आकर्षक आँखें और सौंदर्य-दृष्टि।
+    - रूप और सजावट आप तुरंत पहचान लेते हैं।
+    - कलात्मक नज़र आपको अलग बनाती है।
+    en:
+    - A love of fine dress, attractive eyes and a sense of beauty are yours.
+    - You read form and arrangement at a glance.
+    - An artistic eye sets you apart.
+  actions:
+    mr:
+    - तुमची रचनादृष्टी सादरीकरण किंवा मांडणीच्या कामात वापरा.
+    hi:
+    - अपनी डिज़ाइन की समझ प्रस्तुति या लेआउट के काम में लगाएँ।
+    en:
+    - Apply your design sense to presentation or layout work.
+- key: nk.15
+  rule_ids:
+  - nk.15
+  topic: trade
+  meaning_en: Modesty, trading skill, compassion, pleasant speech and virtue are yours.
+  alt:
+    mr:
+    - विनय, व्यापारकौशल्य, करुणा, गोड वाणी आणि सद्गुण.
+    - तुम्ही नम्र आहात आणि सौदे जमवण्यात हातखंडा आहे.
+    - दयाळूपणा आणि व्यवहारज्ञान एकत्र असणे हे तुमचे वेगळेपण.
+    hi:
+    - विनय, व्यापार-कुशलता, करुणा, मीठी बोली और सद्गुण।
+    - आप विनम्र हैं और सौदे पक्के करने में माहिर।
+    - दया और व्यावहारिक समझ का मेल आपको ख़ास बनाता है।
+    en:
+    - Modesty, trading skill, compassion, pleasant speech and virtue are yours.
+    - Humble by nature, you have a gift for closing deals.
+    - Kindness combined with business sense makes you distinct.
+  actions:
+    mr:
+    - दोन्ही बाजूंचा फायदा होईल असा प्रस्ताव मांडा.
+    hi:
+    - ऐसा प्रस्ताव रखें जिसमें दोनों पक्षों का फ़ायदा हो।
+    en:
+    - Offer a proposal where both sides of the deal benefit.
+- key: nk.16
+  rule_ids:
+  - nk.16
+  topic: restraint
+  meaning_en: Brightness and clever talk are yours, while envy, greed and quarrel need reining in.
+  alt:
+    mr:
+    - तेज आणि चतुर बोलणे आहे; मत्सर, लोभ आणि भांडण आवरावे लागतात.
+    - तुमची बुद्धी चमकते, पण ईर्ष्या तिला झाकू देऊ नका.
+    - वादात जिंकण्याची ओढ नात्यांना महागात पडू शकते.
+    hi:
+    - तेज और चतुर बोली है; ईर्ष्या, लोभ और झगड़े पर लगाम रखनी पड़ती है।
+    - आपकी बुद्धि चमकती है, पर जलन उसे ढकने न दें।
+    - बहस जीतने की ललक रिश्तों को महँगी पड़ सकती है।
+    en:
+    - Brightness and clever talk are yours, while envy, greed and quarrel need reining in.
+    - Your mind sparkles; do not let jealousy dim it.
+    - The urge to win arguments can cost your relationships.
+  actions:
+    mr:
+    - वाद सुरू झाला की आधी समोरच्याचे म्हणणे स्वतःच्या शब्दांत मांडा.
+    hi:
+    - बहस शुरू हो तो पहले सामने वाले की बात अपने शब्दों में दोहराएँ।
+    en:
+    - When an argument begins, first restate the other view in your own words.
+- key: nk.17
+  rule_ids:
+  - nk.17
+  topic: abroad
+  meaning_en: Opulence, life abroad and wandering are yours, with hunger hard to bear.
+  alt:
+    mr:
+    - वैभव, परदेशातील जीवन आणि भटकंती; भूक सहन होत नाही.
+    - दूरदेशी तुमचे भाग्य उघडू शकते आणि पाय थांबत नाहीत.
+    - प्रवास आणि समृद्धी येते, पण उपाशी राहणे जड जाते.
+    hi:
+    - वैभव, परदेश का जीवन और घुमक्कड़ी; भूख सहना कठिन।
+    - दूर देश में आपका भाग्य खुल सकता है और पैर रुकते नहीं।
+    - यात्रा और संपन्नता आती है, पर भूखे रहना भारी पड़ता है।
+    en:
+    - Opulence, life abroad and wandering are yours, with hunger hard to bear.
+    - Distant lands can open your fortune, and your feet rarely rest.
+    - Travel and plenty come, but going without food is hard on you.
+  actions:
+    mr:
+    - प्रवासाला निघताना जेवणाचे नियोजन आधीच करा.
+    hi:
+    - सफ़र पर निकलते समय भोजन की योजना पहले बनाएँ।
+    en:
+    - Plan your meals ahead whenever you travel.
+- key: nk.18
+  rule_ids:
+  - nk.18
+  topic: friendship
+  meaning_en: Contentment and virtue are yours, with a small circle of friends and quick irritation.
+  alt:
+    mr:
+    - समाधान आणि सद्गुण; मित्र मोजके आणि राग पटकन.
+    - तुमचा गोतावळा लहान पण खरा; चिडचिडीवर ताबा हवा.
+    - आहे त्यात तृप्त राहता, मात्र जुनी नाती विरू देऊ नका.
+    hi:
+    - संतोष और सद्गुण; मित्र गिने-चुने और गुस्सा जल्दी।
+    - आपका दायरा छोटा पर सच्चा है; चिड़चिड़ेपन पर काबू चाहिए।
+    - जो है उसमें तृप्त रहते हैं, पर पुराने रिश्ते मुरझाने न दें।
+    en:
+    - Contentment and virtue are yours, with a small circle of friends and quick irritation.
+    - Your circle is small but true; keep a hold on your temper.
+    - You rest content with what you have, yet do not let old ties fade.
+  actions:
+    mr:
+    - एका जुन्या मित्राशी पुन्हा संपर्क साधा आणि राग आला की थोडे चालून या.
+    hi:
+    - किसी पुराने दोस्त से फिर जुड़ें और गुस्सा आए तो टहल लें।
+    en:
+    - Reconnect with one old friend and walk off your anger.
+- key: nk.19
+  rule_ids:
+  - nk.19
+  topic: firmness
+  meaning_en: Pride, money, ease, a soft disposition, firmness and a taste for comfort are yours.
+  alt:
+    mr:
+    - स्वाभिमान, धन, आराम, मृदू स्वभाव, ठामपणा आणि सुखाची आवड.
+    - तुम्ही मऊ असूनही निश्चयी, आणि सुखसोयी आवडतात.
+    - ठाम निर्धार तुमचा; चैनीवर मर्यादा ठेवली की तो फळतो.
+    hi:
+    - स्वाभिमान, धन, आराम, कोमल स्वभाव, दृढ़ता और सुख का शौक।
+    - आप नरम होकर भी पक्के इरादे वाले हैं और सुविधाएँ भाती हैं।
+    - अटल निश्चय आपका है; ऐश पर सीमा रखें तो वह फलता है।
+    en:
+    - Pride, money, ease, a soft disposition, firmness and a taste for comfort are yours.
+    - Gentle yet resolute, you enjoy your comforts.
+    - Your resolve bears fruit when luxury is kept in bounds.
+  actions:
+    mr:
+    - तुमचा ठामपणा वर्षभराच्या एका ध्येयाकडे वळवा आणि चैनीचा खर्च मर्यादित ठेवा.
+    hi:
+    - अपनी दृढ़ता साल भर के एक लक्ष्य पर लगाएँ और विलासिता का खर्च बाँधें।
+    en:
+    - Point your firmness at one year-long goal and cap luxury spending.
+- key: nk.20
+  rule_ids:
+  - nk.20
+  topic: loyalty
+  meaning_en: An amiable partner, self-respect and steadfast friendship are yours.
+  alt:
+    mr:
+    - प्रेमळ जोडीदार, स्वाभिमान आणि अखंड मैत्री.
+    - तुम्ही मित्रांना घट्ट धरून ठेवता आणि आत्मसन्मान जपता.
+    - नात्यांत निष्ठा आणि घरात मायेची साथ मिळते.
+    hi:
+    - प्रिय जीवनसाथी, स्वाभिमान और अटूट दोस्ती।
+    - आप दोस्तों को कसकर थामे रहते हैं और आत्मसम्मान रखते हैं।
+    - रिश्तों में निष्ठा और घर में स्नेह भरा साथ मिलता है।
+    en:
+    - An amiable partner, self-respect and steadfast friendship are yours.
+    - You hold on to friends and keep your dignity.
+    - Faithfulness in ties brings you warm company at home.
+  actions:
+    mr:
+    - सर्वात जुन्या मित्रांसोबत वर्षातून एक भेट पक्की करा.
+    hi:
+    - सबसे पुराने दोस्तों के साथ साल में एक मुलाकात तय करें।
+    en:
+    - Fix one yearly meet-up with your oldest friends.
+- key: nk.21
+  rule_ids:
+  - nk.21
+  topic: righteousness
+  meaning_en: Good conduct, righteousness, many friends, gratitude and affability are yours.
+  alt:
+    mr:
+    - सदाचार, धार्मिकता, अनेक मित्र, कृतज्ञता आणि आपुलकी.
+    - तुमचे चांगले वागणे माणसांना जवळ आणते.
+    - तुम्ही उपकार लक्षात ठेवता आणि सर्वांशी सौहार्दाने वागता.
+    hi:
+    - सदाचार, धार्मिकता, अनेक मित्र, कृतज्ञता और अपनापन।
+    - आपका अच्छा व्यवहार लोगों को पास लाता है।
+    - आप उपकार याद रखते हैं और सबसे सौहार्द से पेश आते हैं।
+    en:
+    - Good conduct, righteousness, many friends, gratitude and affability are yours.
+    - Your decent ways draw people near.
+    - You remember favours and treat everyone warmly.
+  actions:
+    mr:
+    - मित्रांना एकत्र आणणारा एखादा छोटा सेवा उपक्रम सुरू करा.
+    hi:
+    - दोस्तों को जोड़ने वाला कोई छोटा सेवा-कार्य शुरू करें।
+    en:
+    - Start a small service effort that brings your friends together.
+- key: nk.22
+  rule_ids:
+  - nk.22
+  topic: listening
+  meaning_en: Learning, a generous partner, wealth and fame are yours.
+  alt:
+    mr:
+    - विद्या, उदार मनाचा जोडीदार, धन आणि कीर्ती.
+    - ऐकून आणि वाचून शिकणे तुम्हाला नाव मिळवून देते.
+    - ज्ञानाची ओढ आणि घरची साथ तुमची पत वाढवते.
+    hi:
+    - विद्या, उदार मन का साथी, धन और कीर्ति।
+    - सुनकर और पढ़कर सीखना आपको नाम दिलाता है।
+    - ज्ञान की ललक और घर का साथ आपकी साख बढ़ाते हैं।
+    en:
+    - Learning, a generous partner, wealth and fame are yours.
+    - Learning by listening and reading earns you a name.
+    - Your thirst for knowledge and support at home raise your standing.
+  actions:
+    mr:
+    - ऐकणे आणि वाचन यासाठी आठवड्यात एक वेळ राखीव ठेवा.
+    hi:
+    - सुनने और पढ़ने के लिए हफ़्ते में एक समय तय रखें।
+    en:
+    - Keep a weekly slot for learning through listening and reading.
+- key: nk.23
+  rule_ids:
+  - nk.23
+  topic: music
+  meaning_en: Generosity, wealth, courage and love of music are yours, with greed to watch.
+  alt:
+    mr:
+    - औदार्य, धन, धैर्य आणि संगीताची आवड; लोभावर नजर ठेवा.
+    - तुम्ही दिलदार आणि धीट, सुरांमध्ये रमणारे.
+    - कमाई चांगली, पण हाव वाढू देऊ नका.
+    hi:
+    - उदारता, धन, साहस और संगीत का शौक; लोभ पर नज़र रखें।
+    - आप दरियादिल और निडर हैं, सुरों में रमने वाले।
+    - कमाई अच्छी है, पर लालच बढ़ने न दें।
+    en:
+    - Generosity, wealth, courage and love of music are yours, with greed to watch.
+    - Big-hearted and bold, you lose yourself in melody.
+    - Earnings are good; do not let the wanting grow.
+  actions:
+    mr:
+    - संगीतासाठी वेळ काढा आणि उत्पन्नाचा ठरावीक हिस्सा दान करा.
+    hi:
+    - संगीत के लिए समय निकालें और आय का तय हिस्सा दान करें।
+    en:
+    - Make time for music and give away a set share of income.
+- key: nk.24
+  rule_ids:
+  - nk.24
+  topic: truth
+  meaning_en: Truthfulness, daring and success over opponents are yours, though luck may feel thin and obstinacy set in.
+  alt:
+    mr:
+    - सत्य, धाडस आणि विरोधकांवर यश; नशीब कमी वाटले तरी हट्ट येऊ शकतो.
+    - तुम्ही खरे आणि धीट आहात, पण दुसऱ्याचे म्हणणेही ऐका.
+    - लढून जिंकता, मात्र आग्रह कधी अडथळा ठरतो.
+    hi:
+    - सच्चाई, साहस और विरोधियों पर जीत; भाग्य कम लगे तो भी ज़िद आ सकती है।
+    - आप खरे और निडर हैं, पर दूसरे की बात भी सुनें।
+    - लड़कर जीतते हैं, मगर हठ कभी रुकावट बनता है।
+    en:
+    - Truthfulness, daring and success over opponents are yours, though luck may feel thin and obstinacy set in.
+    - Honest and fearless, you should still hear the other side.
+    - You win by contesting, yet insistence can sometimes block you.
+  actions:
+    mr:
+    - निर्णयाआधी विश्वासू माणसाचे वेगळे मत ऐका.
+    hi:
+    - फ़ैसले से पहले किसी भरोसेमंद की अलग राय सुनें।
+    en:
+    - Hear a differing view from someone you trust before deciding.
+- key: nk.25
+  rule_ids:
+  - nk.25
+  topic: voice
+  meaning_en: Wealth and cleverness are yours, with distress, over-thrift or being overruled at home.
+  alt:
+    mr:
+    - धन आणि चातुर्य आहे; पण मनस्ताप, अति काटकसर किंवा घरात दुय्यम स्थान वाटू शकते.
+    - तुम्ही हुशार आणि साठवणारे, तरी आपले मत दाबू नका.
+    - काटकसर चांगली, पण गरजा मारू नका आणि घरी आवाज ठेवा.
+    hi:
+    - धन और चतुराई है; पर मन का क्लेश, बहुत कंजूसी या घर में दब जाना महसूस हो सकता है।
+    - आप होशियार और बचत वाले हैं, फिर भी अपनी राय न दबाएँ।
+    - किफ़ायत अच्छी है, पर ज़रूरतें न मारें और घर में अपनी बात रखें।
+    en:
+    - Wealth and cleverness are yours, with distress, over-thrift or being overruled at home.
+    - Shrewd and saving, you should still not suppress your view.
+    - Thrift is good, but do not starve real needs; speak up at home.
+  actions:
+    mr:
+    - घरी आपले मत स्पष्ट मांडा आणि खऱ्या गरजांवर कंजूषी करू नका.
+    hi:
+    - घर में अपनी राय साफ़ कहें और असली ज़रूरतों पर कंजूसी न करें।
+    en:
+    - State your opinion clearly at home and do not stint on true needs.
+- key: nk.26
+  rule_ids:
+  - nk.26
+  topic: peacemaking
+  meaning_en: Skilled speech, happiness, joy from children, victory over rivals and virtue are yours.
+  alt:
+    mr:
+    - कुशल वाणी, सुख, संततीसुख, विरोधकांवर विजय आणि सद्गुण.
+    - तुमच्या समजूतदार बोलण्याने तंटे मिटतात.
+    - घरात आनंद आणि बाहेर तुमच्या शब्दाला मान.
+    hi:
+    - कुशल वाणी, सुख, संतान-सुख, विरोधियों पर विजय और सद्गुण।
+    - आपकी सुलझी बात से झगड़े मिटते हैं।
+    - घर में आनंद और बाहर आपकी बात का मान।
+    en:
+    - Skilled speech, happiness, joy from children, victory over rivals and virtue are yours.
+    - Your considerate words settle quarrels.
+    - Joy at home and weight for your word outside.
+  actions:
+    mr:
+    - गटातील एखादा मतभेद शांतपणे मिटवण्यासाठी पुढे व्हा.
+    hi:
+    - समूह के किसी मतभेद को शांति से सुलझाने आगे आएँ।
+    en:
+    - Step in calmly to settle one disagreement in a group.
+- key: nk.27
+  rule_ids:
+  - nk.27
+  topic: cleanliness
+  meaning_en: A well-formed body, popularity, courage, cleanliness and wealth are yours.
+  alt:
+    mr:
+    - सुडौल शरीर, लोकप्रियता, धैर्य, स्वच्छता आणि धन.
+    - तुमचा नीटनेटकेपणा आणि धाडस लोकांना भावते.
+    - स्वच्छ आणि धीट राहणे तुम्हाला आवडते आणि लाभ देते.
+    hi:
+    - सुडौल काया, लोकप्रियता, साहस, स्वच्छता और धन।
+    - आपका सलीका और हिम्मत लोगों को भाते हैं।
+    - साफ़-सुथरा और निडर रहना आपको प्रिय है और लाभ देता है।
+    en:
+    - A well-formed body, popularity, courage, cleanliness and wealth are yours.
+    - People warm to your tidiness and nerve.
+    - Staying clean and bold suits you and serves you well.
+  actions:
+    mr:
+    - तुमची टापटीप परिसर स्वच्छतेच्या सामूहिक उपक्रमात उतरवा.
+    hi:
+    - अपनी सफ़ाई की आदत को मोहल्ले के साझा प्रयास में बदलें।
+    en:
+    - Turn your tidy habit into a shared neighbourhood effort.
