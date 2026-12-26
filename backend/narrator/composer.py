@@ -210,6 +210,10 @@ class _Composer:
         joiner = {"mr": " आणि ", "hi": " और ", "en": " and "}[self.lang]
         return names[0] if len(names) == 1 else f"{', '.join(names[:-1])}{joiner}{names[-1]}"
 
+    def one_house(self, planet: str) -> bool:
+        ruled = [n for n in range(1, 13) if lord_of(self.chart, n) == planet]
+        return set(ruled) <= {self.house(planet)}
+
     def led(self, planet: str, text: str) -> str:
         """`text` said with where the planet it rests on stands."""
         lead = self.lines("line", "house_lead", p=self.planet(planet), placed=self.house_name(self.house(planet)))
@@ -825,8 +829,9 @@ class _Composer:
         person = self.person
         told = [i18n.t(person.activity, self.lang)] if person.activity != "other" else []
         told += [person.job_title] if person.job_title else []
-        goals = [i18n.t(g, self.lang) for g in person.goals if g.startswith("goal_")][:2]
-        goals += [person.goals_text] if person.goals_text else []
+        known = i18n.strings()[self.lang]  # the form's codes; anything else a client sends is not printed
+        goals = [known[g] for g in person.goals if g.startswith("goal_") and g in known][:2]
+        goals += [person.goals_text.strip().rstrip(".।")] if person.goals_text.strip() else []
         if goals:
             told.append(self.lines("report", "goal", goal=", ".join(goals)))
         lord = lord_of(self.chart, primary)
@@ -848,7 +853,7 @@ class _Composer:
         if self.dasha:
             ctx = self.depth[0]
             major, sub = self.dasha[0], self.dasha[1]
-            row = depth_periods.antardasha_row(ctx, major.lord, sub)
+            row = depth_section.agreed(self.chart, depth_periods.antardasha_row(ctx, major.lord, sub), self.tones)
             label = i18n.dasha_label([major.lord, sub.lord], self.lang)
             line = self.lines("report", "running", dasha=label, v=self.lines("value", row["verdict"]))
             out.append(self.trace.add(line, row["condition_ids"], row["rule_ids"]))
@@ -873,7 +878,10 @@ class _Composer:
                         karakas.append(Paragraph(text=line, kind=SITUATION))
                         break
         # two sentences of reading and one of the karakas: what was told, then what the chart says to it
-        joined = [out[0]] + (["; ".join(x.rstrip(".।") for x in out[1:]) + stop_of(self.lang)] if out[1:] else [])
+        rest = [x.rstrip(".।") for x in out[1:]]
+        if self.lang == "en":  # after a semicolon the sentence goes on
+            rest = rest[:1] + [x[:1].lower() + x[1:] for x in rest[1:]]
+        joined = [out[0]] + (["; ".join(rest) + stop_of(self.lang)] if rest else [])
         return [Paragraph(text=" ".join(joined), kind=SITUATION), *karakas]
 
     def varga_condition(self, kind: str | None, found: list[qa.Condition]) -> qa.Condition | None:
@@ -924,7 +932,8 @@ class _Composer:
         for month in self.report.months:
             lord = month.dasha[-1]
             # the same period as the month before: its houses are told already
-            text = self.lines("report", "month_same" if month.dasha == before else "month",
+            key = "month_same" if month.dasha == before else "month_one" if self.one_house(lord) else "month"
+            text = self.lines("report", key,
                               span=i18n.month_year(month.start, self.lang),
                               dasha=i18n.dasha_label(month.dasha, self.lang),
                               tone=self.phrase("tone", month.tone), houses=self.houses_of(lord))  # fmt: skip
@@ -965,7 +974,8 @@ class _Composer:
             end = i18n.month_year(phase.end, self.lang)
             if phase.end > horizon:
                 end = f"{end} [{self.phrase('text', 'continues')}]"
-            text = self.lines("report", "phase", start=i18n.month_year(phase.start, self.lang), end=end,
+            key = "phase_one" if self.one_house(lord) else "phase"
+            text = self.lines("report", key, start=i18n.month_year(phase.start, self.lang), end=end,
                               dasha=i18n.dasha_label(phase.dasha, self.lang),
                               tone=self.phrase("tone", phase.tone), houses=self.houses_of(lord))  # fmt: skip
             self.trace.add(text, [f"c.dasha.{lord}", f"c.{lord}.house.{self.house(lord)}"])

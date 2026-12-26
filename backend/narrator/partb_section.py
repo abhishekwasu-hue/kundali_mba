@@ -99,7 +99,10 @@ class _Writer:
     def strengths(self) -> list[str]:
         """The three houses the body's house table scores highest."""
         # a house the house table says needs effort is never called a strength while others are left
-        ranked = sorted(range(1, 13), key=lambda h: (needs_effort(self.chart, h), -self.report.house_scores[h - 1], h))
+        # nor is one the twelve-house table reads as mild
+        verdicts = depth_section.house_verdicts(self.chart, self.today)
+        ranked = sorted(range(1, 13), key=lambda h: (needs_effort(self.chart, h), verdicts[h] == "mild",
+                                                     -self.report.house_scores[h - 1], h))  # fmt: skip
         ranked = ranked[:3]
         return [self._strength(i, h) for i, h in enumerate(ranked)]
 

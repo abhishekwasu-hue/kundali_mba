@@ -10,9 +10,9 @@ Your lagna is Taurus, your Moon sign is Cancer and your nakshatra is Pushya, pad
 
 With Moon in the house of courage: The house of courage has the most support in your chart; it stands for this: courage, brothers and sisters, short journeys.
 
-With Venus in the house of courage: Next comes the house of self, which covers your body, temperament and outlook.
+With Mars in the house of wealth: Next comes the house of spending and rest, which covers spending, foreign lands and solitude.
 
-With Mars in the house of wealth: A third support is the house of spending and rest, meaning spending, foreign lands and solitude.
+With Sun in the house of courage: A third support is the house of home and comfort, meaning home, mother and peace of mind.
 
 ### The time you are in
 
@@ -399,13 +399,13 @@ Rajyapada (A10) falls in Sagittarius, your house of transformation: Sudden shift
 
 ## Planet strength and avastha
 
-Mercury (house of courage): A planet in the prime state is placed to give its full result.
+Mercury (house of courage, moderate overall): A planet in the prime state is placed to give its full result.
 
-Mars (house of wealth), Venus (house of courage), Saturn (house of courage): In the youthful state a planet gives about half its result and grows with practice.
+Mars (house of wealth, moderate overall), Venus (house of courage, mild overall), Saturn (house of courage, mild overall): In the youthful state a planet gives about half its result and grows with practice.
 
-Sun (house of courage): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+Sun (house of courage, moderate overall): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
 
-Moon (house of courage), Jupiter (house of service and routine), Rahu (house of self), Ketu (house of partnership): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Moon (house of courage, strong overall), Jupiter (house of service and routine, mild overall), Rahu (house of self, strong overall), Ketu (house of partnership, moderate overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -439,7 +439,7 @@ Saturn is in your house of courage, unfriendly sign, 2 from the Mahadasha lord, 
 
 Saturn is in your house of courage, unfriendly sign, 2 from the Mahadasha lord, combust, linked with a benefic, linked with the lagna lord, mild in strength: Setbacks in farming or trade, confinement, official action and family dissent are possible, so act within rules.
 
-Mars Mahadasha – Saturn Antardasha, Saturn being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Mars Mahadasha – Saturn Antardasha, Saturn being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Mars Mahadasha – Saturn Antardasha, Saturn being in your house of courage, a step to take: Take charge of a long-term duty others find tedious and do it thoroughly.
 
@@ -475,7 +475,7 @@ Venus is in your house of courage, unfriendly sign, 2 from the Mahadasha lord, c
 
 Mars Mahadasha – Venus Antardasha, Venus being in your house of courage: matters of this period: partnership.
 
-Mars Mahadasha – Venus Antardasha, Venus being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Mars Mahadasha – Venus Antardasha, Venus being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Mars Mahadasha – Venus Antardasha, Venus being in your house of courage, a step to take: Sponsor a small public good, such as planting trees or keeping a water point.
 
@@ -505,7 +505,7 @@ Rahu is in your house of self, exalted, 1 from the Mahadasha lord, linked with a
 
 Rahu is in your house of self, exalted, 1 from the Mahadasha lord, linked with a malefic, strong in strength: Loose safeguards, clashes with officials and family worry are possible, so put the household in order.
 
-Rahu Mahadasha – Rahu Antardasha, Rahu being in your house of self: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Rahu Mahadasha – Rahu Antardasha, Rahu being in your house of self: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Rahu Mahadasha – Rahu Antardasha, Rahu being in your house of self, a step to take: Claim the larger role while keeping a written record of your decisions.
 
@@ -529,7 +529,7 @@ Saturn is in your house of courage, unfriendly sign, 3 from the Mahadasha lord, 
 
 Rahu Mahadasha – Saturn Antardasha, Saturn being in your house of courage: matters of this period: work.
 
-Rahu Mahadasha – Saturn Antardasha, Saturn being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Rahu Mahadasha – Saturn Antardasha, Saturn being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Rahu Mahadasha – Saturn Antardasha, Saturn being in your house of courage, a step to take: Commit to a construction or renovation with a signed timeline.
 
@@ -565,7 +565,7 @@ Venus is in your house of courage, unfriendly sign, 3 from the Mahadasha lord, c
 
 Rahu Mahadasha – Venus Antardasha, Venus being in your house of courage: matters of this period: partnership.
 
-Rahu Mahadasha – Venus Antardasha, Venus being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Rahu Mahadasha – Venus Antardasha, Venus being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Rahu Mahadasha – Venus Antardasha, Venus being in your house of courage, a step to take: Agree shared expenses in advance and give family members unhurried time.
 
@@ -600,18 +600,18 @@ Rahu Mahadasha – Mars Antardasha, Mars being in your house of wealth, a step t
 | Mars Mahadasha – Mars Antardasha | 10 September 2025 | 6 February 2026 | mixed |
 | Mars Mahadasha – Rahu Antardasha | 6 February 2026 | 24 February 2027 | favourable |
 | Mars Mahadasha – Jupiter Antardasha | 24 February 2027 | 31 January 2028 | needs care |
-| Mars Mahadasha – Saturn Antardasha | 31 January 2028 | 11 March 2029 | needs care |
+| Mars Mahadasha – Saturn Antardasha | 31 January 2028 | 11 March 2029 | mixed |
 | Mars Mahadasha – Mercury Antardasha | 11 March 2029 | 8 March 2030 | mixed |
 | Mars Mahadasha – Ketu Antardasha | 8 March 2030 | 4 August 2030 | favourable |
-| Mars Mahadasha – Venus Antardasha | 4 August 2030 | 5 October 2031 | needs care |
+| Mars Mahadasha – Venus Antardasha | 4 August 2030 | 5 October 2031 | mixed |
 | Mars Mahadasha – Sun Antardasha | 5 October 2031 | 9 February 2032 | mixed |
-| Mars Mahadasha – Moon Antardasha | 9 February 2032 | 9 September 2032 | favourable |
-| Rahu Mahadasha – Rahu Antardasha | 9 September 2032 | 24 May 2035 | favourable |
+| Mars Mahadasha – Moon Antardasha | 9 February 2032 | 9 September 2032 | mixed |
+| Rahu Mahadasha – Rahu Antardasha | 9 September 2032 | 24 May 2035 | mixed |
 | Rahu Mahadasha – Jupiter Antardasha | 24 May 2035 | 16 October 2037 | needs care |
-| Rahu Mahadasha – Saturn Antardasha | 16 October 2037 | 22 August 2040 | needs care |
+| Rahu Mahadasha – Saturn Antardasha | 16 October 2037 | 22 August 2040 | mixed |
 | Rahu Mahadasha – Mercury Antardasha | 22 August 2040 | 12 March 2043 | mixed |
 | Rahu Mahadasha – Ketu Antardasha | 12 March 2043 | 29 March 2044 | favourable |
-| Rahu Mahadasha – Venus Antardasha | 29 March 2044 | 30 March 2047 | needs care |
+| Rahu Mahadasha – Venus Antardasha | 29 March 2044 | 30 March 2047 | mixed |
 | Rahu Mahadasha – Sun Antardasha | 30 March 2047 | 22 February 2048 | favourable |
 | Rahu Mahadasha – Moon Antardasha | 22 February 2048 | 22 August 2049 | favourable |
 | Rahu Mahadasha – Mars Antardasha | 22 August 2049 | 10 September 2050 | mixed |
@@ -646,22 +646,22 @@ Mars Mahadasha – Jupiter Antardasha – Ketu Pratyantar dasha, Ketu being in y
 |---|---|---|---|
 | Mars Mahadasha – Jupiter Antardasha – Jupiter Pratyantar dasha | 24 February 2027 | 11 April 2027 | needs care |
 | Mars Mahadasha – Jupiter Antardasha – Saturn Pratyantar dasha | 11 April 2027 | 4 June 2027 | mixed |
-| Mars Mahadasha – Jupiter Antardasha – Mercury Pratyantar dasha | 4 June 2027 | 22 July 2027 | favourable |
+| Mars Mahadasha – Jupiter Antardasha – Mercury Pratyantar dasha | 4 June 2027 | 22 July 2027 | mixed |
 | Mars Mahadasha – Jupiter Antardasha – Ketu Pratyantar dasha | 22 July 2027 | 11 August 2027 | needs care |
 | Mars Mahadasha – Jupiter Antardasha – Venus Pratyantar dasha | 11 August 2027 | 7 October 2027 | mixed |
-| Mars Mahadasha – Jupiter Antardasha – Sun Pratyantar dasha | 7 October 2027 | 24 October 2027 | favourable |
-| Mars Mahadasha – Jupiter Antardasha – Moon Pratyantar dasha | 24 October 2027 | 21 November 2027 | favourable |
+| Mars Mahadasha – Jupiter Antardasha – Sun Pratyantar dasha | 7 October 2027 | 24 October 2027 | mixed |
+| Mars Mahadasha – Jupiter Antardasha – Moon Pratyantar dasha | 24 October 2027 | 21 November 2027 | mixed |
 | Mars Mahadasha – Jupiter Antardasha – Mars Pratyantar dasha | 21 November 2027 | 11 December 2027 | needs care |
-| Mars Mahadasha – Jupiter Antardasha – Rahu Pratyantar dasha | 11 December 2027 | 31 January 2028 | favourable |
-| Mars Mahadasha – Saturn Antardasha – Saturn Pratyantar dasha | 31 January 2028 | 4 April 2028 | needs care |
-| Mars Mahadasha – Saturn Antardasha – Mercury Pratyantar dasha | 4 April 2028 | 1 June 2028 | needs care |
-| Mars Mahadasha – Saturn Antardasha – Ketu Pratyantar dasha | 1 June 2028 | 24 June 2028 | needs care |
+| Mars Mahadasha – Jupiter Antardasha – Rahu Pratyantar dasha | 11 December 2027 | 31 January 2028 | mixed |
+| Mars Mahadasha – Saturn Antardasha – Saturn Pratyantar dasha | 31 January 2028 | 4 April 2028 | mixed |
+| Mars Mahadasha – Saturn Antardasha – Mercury Pratyantar dasha | 4 April 2028 | 1 June 2028 | mixed |
+| Mars Mahadasha – Saturn Antardasha – Ketu Pratyantar dasha | 1 June 2028 | 24 June 2028 | mixed |
 | Mars Mahadasha – Saturn Antardasha – Venus Pratyantar dasha | 24 June 2028 | 31 August 2028 | mixed |
 | Mars Mahadasha – Saturn Antardasha – Sun Pratyantar dasha | 31 August 2028 | 20 September 2028 | mixed |
 | Mars Mahadasha – Saturn Antardasha – Moon Pratyantar dasha | 20 September 2028 | 24 October 2028 | favourable |
-| Mars Mahadasha – Saturn Antardasha – Mars Pratyantar dasha | 24 October 2028 | 16 November 2028 | needs care |
+| Mars Mahadasha – Saturn Antardasha – Mars Pratyantar dasha | 24 October 2028 | 16 November 2028 | mixed |
 | Mars Mahadasha – Saturn Antardasha – Rahu Pratyantar dasha | 16 November 2028 | 16 January 2029 | favourable |
-| Mars Mahadasha – Saturn Antardasha – Jupiter Pratyantar dasha | 16 January 2029 | 11 March 2029 | needs care |
+| Mars Mahadasha – Saturn Antardasha – Jupiter Pratyantar dasha | 16 January 2029 | 11 March 2029 | mixed |
 | Mars Mahadasha – Mercury Antardasha – Mercury Pratyantar dasha | 11 March 2029 | 1 May 2029 | favourable |
 
 ## The next ten years
@@ -777,7 +777,7 @@ With Mercury in the house of courage: Secure a reserve first; think about growth
 
 Jupiter, lord of the house of gains, stands in a demanding house, so ask someone experienced before deciding. As noted above, the chart favours money and savings in these periods: January 2028 - March 2030; August 2030 - May 2032 [continues].
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of intellect, with lord Mercury, which reads moderate; What asks for preparation: your house of gains, with lord Jupiter, which reads mild; The running Mars Mahadasha – Jupiter Antardasha reads needs care for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of intellect, with lord Mercury, which reads moderate; what asks for preparation: your house of gains, with lord Jupiter, which reads mild; the running Mars Mahadasha – Jupiter Antardasha reads needs care for it.
 
 With Mercury in the house of courage: From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -789,7 +789,7 @@ With Mars in the house of wealth: You can move ahead on marriage, while taking c
 
 As noted above, the chart favours marriage and partnership in these periods: March 2029 - October 2031; February 2032 - May 2032 [continues].
 
-What supports this plan: your house of wealth, with lord Mercury, which reads moderate; What asks for preparation: your house of gains, with lord Jupiter, which reads mild; The running Mars Mahadasha – Jupiter Antardasha reads needs care for it.
+What supports this plan: your house of wealth, with lord Mercury, which reads moderate; what asks for preparation: your house of gains, with lord Jupiter, which reads mild; the running Mars Mahadasha – Jupiter Antardasha reads needs care for it.
 
 Darakaraka Moon, house of courage: A Moon Darakaraka points to a sensitive, caring partner.
 
@@ -805,7 +805,7 @@ With Mercury in the house of courage: Study can go well if you keep this in plac
 
 The chart favours study in these periods: January 2028 - March 2030; October 2031 - February 2032. A favourable stretch does fall within the time you asked about.
 
-What supports this plan: your house of intellect, with lord Mercury, which reads moderate; What asks for preparation: your house of wealth, with lord Mercury, which reads moderate; The running Mars Mahadasha – Jupiter Antardasha reads needs care for it.
+What supports this plan: your house of intellect, with lord Mercury, which reads moderate; what asks for preparation: your house of wealth, with lord Mercury, which reads moderate; the running Mars Mahadasha – Jupiter Antardasha reads needs care for it.
 
 With Mercury in the house of courage: Pick one subject and keep three fixed study slots a week.
 
@@ -843,17 +843,17 @@ January 2028 to March 2029, Mars Mahadasha – Saturn Antardasha: a favourable t
 
 March 2029 to March 2030, Mars Mahadasha – Mercury Antardasha: a favourable time to move ahead; your house of courage, house of wealth and house of intellect come forward.
 
-March 2030 to August 2030, Mars Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of partnership come forward.
+March 2030 to August 2030, Mars Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of partnership comes forward.
 
 August 2030 to October 2031, Mars Mahadasha – Venus Antardasha: a favourable time to move ahead; your house of courage, house of self and house of service and routine come forward.
 
 October 2031 to February 2032, Mars Mahadasha – Sun Antardasha: a favourable time to move ahead; your house of courage and house of home and comfort come forward.
 
-February 2032 to May 2032, Mars Mahadasha – Moon Antardasha: a favourable time to move ahead; your house of courage come forward.
+February 2032 to May 2032, Mars Mahadasha – Moon Antardasha: a favourable time to move ahead; your house of courage comes forward.
 
-May 2032 to September 2032, Mars Mahadasha – Moon Antardasha: a time to prepare and plan; your house of courage come forward.
+May 2032 to September 2032, Mars Mahadasha – Moon Antardasha: a time to prepare and plan; your house of courage comes forward.
 
-September 2032 to May 2035, Rahu Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of self come forward.
+September 2032 to May 2035, Rahu Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of self comes forward.
 
 ## Planets today and in the coming months
 

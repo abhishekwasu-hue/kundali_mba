@@ -96,7 +96,7 @@ With Mercury in the house of intellect: With a plan, your income and savings can
 
 No period stands out for money and savings in the next five years; review again around December 2026. Be patient with money and savings in these periods: January 2027 - June 2027; January 2030 - May 2030.
 
-Read against what you told us (Homemaker; goal: Financial stability, Family harmony): Mercury, lord of your house of wealth, sits in the house of intellect. What supports this plan: your house of wealth, with lord Mercury, which reads strong; What asks for preparation: your house of gains, with lord Jupiter, which reads moderate; The running Mercury Mahadasha – Ketu Antardasha reads favourable for it.
+Read against what you told us (Homemaker; goal: Financial stability, Family harmony): Mercury, lord of your house of wealth, sits in the house of intellect. What supports this plan: your house of wealth, with lord Mercury, which reads strong; what asks for preparation: your house of gains, with lord Jupiter, which reads moderate; the running Mercury Mahadasha – Ketu Antardasha reads mixed for it.
 
 With Mercury in the house of intellect: From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -136,7 +136,7 @@ November 2027, Mercury Mahadasha – Venus Antardasha – Mars Pratyantar dasha:
 
 December 2026 to October 2029, Mercury Mahadasha – Venus Antardasha: a time to prepare and plan; your house of courage, house of self and house of service and routine come forward.
 
-October 2029 to September 2030, Mercury Mahadasha – Sun Antardasha: a time to prepare and plan; your house of home and comfort come forward.
+October 2029 to September 2030, Mercury Mahadasha – Sun Antardasha: a time to prepare and plan; your house of home and comfort comes forward.
 
 September 2030 to February 2032, Mercury Mahadasha – Moon Antardasha: a time to prepare and plan; your house of spending and rest and house of courage come forward.
 
@@ -144,7 +144,7 @@ February 2032 to May 2032, Mercury Mahadasha – Mars Antardasha: a time to prep
 
 May 2032 to January 2033, Mercury Mahadasha – Mars Antardasha: a favourable time to move ahead; your house of home and comfort, house of partnership and house of spending and rest come forward.
 
-January 2033 to August 2035, Mercury Mahadasha – Rahu Antardasha: a favourable time to move ahead; your house of home and comfort come forward.
+January 2033 to August 2035, Mercury Mahadasha – Rahu Antardasha: a favourable time to move ahead; your house of home and comfort comes forward.
 
 August 2035 to November 2037 [continues], Mercury Mahadasha – Jupiter Antardasha: a time to prepare and plan; your house of wealth, house of transformation and house of gains come forward.
 

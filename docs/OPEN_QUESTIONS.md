@@ -347,3 +347,12 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B322 | When is the ranking of birth times shown? | From the first answer, with a note asking for at least `past.min_answers`; the five best times; divisional readings only from the minimum on. | Astrologer. |
 | B323 | The list may hold a period that began shortly before age 5 (it runs into age 5). | Kept, shown with its starting age; under 18 the marriage, children and career words are replaced by childhood ones. | Astrologer. |
 | B324 | Wording of the questions per house and marker (mr, hi, en) and the added privacy-notice sentence. | Unreviewed. | Native reader, astrologer and legal reviewer. |
+
+### Change order 11: independent review
+
+| # | Question | Default taken | Who |
+|---|---|---|---|
+| B340 | The classical Antardasha reading and the month/year plan weigh a period differently and could say opposite things. | Where one says "favourable" and the other "prepare" (or "needs care" against "favourable time"), the Antardasha and pratyantar rows read "mixed". | Astrologer: should one reading drive both? |
+| B341 | In "Planets now" the lead "Jupiter, now in your house of ...:" opens most sentences of a paragraph, and short report areas repeat "With <planet> in the <house>:"; some leads (question answers) name a lord that the sentence itself does not speak of. It reads repetitively. | Kept: without the leads about a third of a report's sentences are shared with more than 20% of charts (B302). | Owner and astrologer. |
+| B342 | Under a strict reading the interchangeability score counts only the specific lead: with the lead stripped it is 31-34% per report, far above the 20% limit per sentence. With the leads, counting everything except reference blocks, sign-off and basis lines, the only shared sentences are cautions, the table legend and form-input lines. | Enforced on whole sentences only. | Owner: is this enough, or must these texts be written per placement? |
+| B343 | With Scorpio and Aquarius the arudha padas use Mars and Saturn only; PyJHora picks the stronger of the co-lords (Ketu, Rahu), so A1, A10 or Upapada can differ. | Single classical lords. | Astrologer. |

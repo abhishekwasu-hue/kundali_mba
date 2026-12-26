@@ -12,7 +12,7 @@ With Venus in the house of work: The house of work has the most support in your 
 
 With Mars in the house of work: Next comes the house of gains, which covers income, friends and hopes.
 
-With Mercury in the house of gains: A third support is the house of service and routine, meaning daily work, service, competition and obstacles.
+With Mars in the house of work: A third support is the house of home and comfort, meaning home, mother and peace of mind.
 
 ### The time you are in
 
@@ -371,11 +371,11 @@ Rajyapada (A10) falls in Cancer, your house of partnership: Trade, consulting an
 
 ## Planet strength and avastha
 
-Sun (house of gains), Mercury (house of gains), Rahu (house of service and routine), Ketu (house of spending and rest): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+Sun (house of gains, moderate overall), Mercury (house of gains, mild overall), Rahu (house of service and routine, mild overall), Ketu (house of spending and rest, mild overall): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
 
-Moon (house of transformation), Mars (house of work), Jupiter (house of transformation), Saturn (house of courage): The old state gives only slight outward results, with its worth lying in experience and counsel.
+Moon (house of transformation, moderate overall), Mars (house of work, strong overall), Jupiter (house of transformation, mild overall), Saturn (house of courage, moderate overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Venus (house of work): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Venus (house of work, strong overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -407,7 +407,7 @@ Rahu is in your house of service and routine, 9 from the Mahadasha lord, mild in
 
 Venus Mahadasha – Rahu Antardasha, Rahu being in your house of service and routine: matters of this period: travel.
 
-Venus Mahadasha – Rahu Antardasha, Rahu being in your house of service and routine: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Venus Mahadasha – Rahu Antardasha, Rahu being in your house of service and routine: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Venus Mahadasha – Rahu Antardasha, Rahu being in your house of service and routine, a step to take: Keep a travel fund and register your stay with the right authorities.
 
@@ -437,7 +437,7 @@ Mercury is in your house of gains, 2 from the Mahadasha lord, combust, linked wi
 
 Venus Mahadasha – Mercury Antardasha, Mercury being in your house of gains: matters of this period: work.
 
-Venus Mahadasha – Mercury Antardasha, Mercury being in your house of gains: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Venus Mahadasha – Mercury Antardasha, Mercury being in your house of gains: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Venus Mahadasha – Mercury Antardasha, Mercury being in your house of gains, a step to take: Pitch your writing, design or advisory service to a new client.
 
@@ -523,7 +523,7 @@ Mercury is in your house of gains, 1 from the Mahadasha lord, combust, ruling yo
 
 Sun Mahadasha – Mercury Antardasha, Mercury being in your house of gains: matters of this period: learning.
 
-Sun Mahadasha – Mercury Antardasha, Mercury being in your house of gains: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Sun Mahadasha – Mercury Antardasha, Mercury being in your house of gains: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Sun Mahadasha – Mercury Antardasha, Mercury being in your house of gains, a step to take: Take up the exam, teaching slot or certification you have been eyeing.
 
@@ -553,20 +553,20 @@ Sun Mahadasha – Venus Antardasha, Venus being in your house of work, a step to
 |---|---|---|---|
 | Venus Mahadasha – Venus Antardasha | 11 October 2020 | 11 February 2024 | favourable |
 | Venus Mahadasha – Sun Antardasha | 11 February 2024 | 10 February 2025 | favourable |
-| Venus Mahadasha – Moon Antardasha | 10 February 2025 | 12 October 2026 | favourable |
-| Venus Mahadasha – Mars Antardasha | 12 October 2026 | 12 December 2027 | favourable |
-| Venus Mahadasha – Rahu Antardasha | 12 December 2027 | 12 December 2030 | needs care |
+| Venus Mahadasha – Moon Antardasha | 10 February 2025 | 12 October 2026 | mixed |
+| Venus Mahadasha – Mars Antardasha | 12 October 2026 | 12 December 2027 | mixed |
+| Venus Mahadasha – Rahu Antardasha | 12 December 2027 | 12 December 2030 | mixed |
 | Venus Mahadasha – Jupiter Antardasha | 12 December 2030 | 12 August 2033 | favourable |
-| Venus Mahadasha – Saturn Antardasha | 12 August 2033 | 11 October 2036 | needs care |
-| Venus Mahadasha – Mercury Antardasha | 11 October 2036 | 12 August 2039 | needs care |
+| Venus Mahadasha – Saturn Antardasha | 12 August 2033 | 11 October 2036 | mixed |
+| Venus Mahadasha – Mercury Antardasha | 11 October 2036 | 12 August 2039 | mixed |
 | Venus Mahadasha – Ketu Antardasha | 12 August 2039 | 11 October 2040 | needs care |
-| Sun Mahadasha – Sun Antardasha | 11 October 2040 | 29 January 2041 | favourable |
+| Sun Mahadasha – Sun Antardasha | 11 October 2040 | 29 January 2041 | mixed |
 | Sun Mahadasha – Moon Antardasha | 29 January 2041 | 30 July 2041 | favourable |
 | Sun Mahadasha – Mars Antardasha | 30 July 2041 | 5 December 2041 | favourable |
 | Sun Mahadasha – Rahu Antardasha | 5 December 2041 | 30 October 2042 | needs care |
 | Sun Mahadasha – Jupiter Antardasha | 30 October 2042 | 18 August 2043 | mixed |
-| Sun Mahadasha – Saturn Antardasha | 18 August 2043 | 30 July 2044 | needs care |
-| Sun Mahadasha – Mercury Antardasha | 30 July 2044 | 6 June 2045 | needs care |
+| Sun Mahadasha – Saturn Antardasha | 18 August 2043 | 30 July 2044 | mixed |
+| Sun Mahadasha – Mercury Antardasha | 30 July 2044 | 6 June 2045 | mixed |
 | Sun Mahadasha – Ketu Antardasha | 6 June 2045 | 11 October 2045 | needs care |
 | Sun Mahadasha – Venus Antardasha | 11 October 2045 | 12 October 2046 | favourable |
 
@@ -601,14 +601,14 @@ Venus Mahadasha – Mars Antardasha – Mercury Pratyantar dasha, Mercury being 
 | Venus Mahadasha – Mars Antardasha – Rahu Pratyantar dasha | 5 November 2026 | 8 January 2027 | needs care |
 | Venus Mahadasha – Mars Antardasha – Jupiter Pratyantar dasha | 8 January 2027 | 6 March 2027 | needs care |
 | Venus Mahadasha – Mars Antardasha – Saturn Pratyantar dasha | 6 March 2027 | 13 May 2027 | needs care |
-| Venus Mahadasha – Mars Antardasha – Mercury Pratyantar dasha | 13 May 2027 | 12 July 2027 | needs care |
-| Venus Mahadasha – Mars Antardasha – Ketu Pratyantar dasha | 12 July 2027 | 6 August 2027 | needs care |
+| Venus Mahadasha – Mars Antardasha – Mercury Pratyantar dasha | 13 May 2027 | 12 July 2027 | mixed |
+| Venus Mahadasha – Mars Antardasha – Ketu Pratyantar dasha | 12 July 2027 | 6 August 2027 | mixed |
 | Venus Mahadasha – Mars Antardasha – Venus Pratyantar dasha | 6 August 2027 | 16 October 2027 | mixed |
-| Venus Mahadasha – Mars Antardasha – Sun Pratyantar dasha | 16 October 2027 | 6 November 2027 | favourable |
-| Venus Mahadasha – Mars Antardasha – Moon Pratyantar dasha | 6 November 2027 | 12 December 2027 | favourable |
-| Venus Mahadasha – Rahu Antardasha – Rahu Pratyantar dasha | 12 December 2027 | 24 May 2028 | needs care |
+| Venus Mahadasha – Mars Antardasha – Sun Pratyantar dasha | 16 October 2027 | 6 November 2027 | mixed |
+| Venus Mahadasha – Mars Antardasha – Moon Pratyantar dasha | 6 November 2027 | 12 December 2027 | mixed |
+| Venus Mahadasha – Rahu Antardasha – Rahu Pratyantar dasha | 12 December 2027 | 24 May 2028 | mixed |
 | Venus Mahadasha – Rahu Antardasha – Jupiter Pratyantar dasha | 24 May 2028 | 17 October 2028 | favourable |
-| Venus Mahadasha – Rahu Antardasha – Saturn Pratyantar dasha | 17 October 2028 | 9 April 2029 | needs care |
+| Venus Mahadasha – Rahu Antardasha – Saturn Pratyantar dasha | 17 October 2028 | 9 April 2029 | mixed |
 
 ## The next ten years
 
@@ -723,7 +723,7 @@ With Saturn in the house of courage: Savings can grow, provided you take care of
 
 The chart favours money and savings in these periods: June 2027 - October 2027; December 2030 - July 2034 [continues].
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of gains, with lord Mars, which reads strong; What asks for preparation: your house of wealth, with lord Saturn, which reads mild; The running Venus Mahadasha – Mars Antardasha reads favourable for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of gains, with lord Mars, which reads strong; what asks for preparation: your house of wealth, with lord Saturn, which reads mild; the running Venus Mahadasha – Mars Antardasha reads mixed for it.
 
 With Saturn in the house of courage: From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -749,7 +749,7 @@ With Venus in the house of work: Your chart supports further study. The D24 char
 
 The chart favours study in these periods: June 2027 - October 2027; December 2030 - July 2034 [continues]. A favourable stretch does fall within the time you asked about. Be patient with study in these periods: June 2026 - June 2027, running now.
 
-What supports this plan: your house of home and comfort, with lord Mars, which reads strong; What asks for preparation: your house of wealth, with lord Saturn, which reads mild; The running Venus Mahadasha – Mars Antardasha reads favourable for it.
+What supports this plan: your house of home and comfort, with lord Mars, which reads strong; what asks for preparation: your house of wealth, with lord Saturn, which reads mild; the running Venus Mahadasha – Mars Antardasha reads mixed for it.
 
 With Venus in the house of work: Pick one subject and keep three fixed study slots a week.
 
@@ -783,9 +783,9 @@ November 2027, Venus Mahadasha – Mars Antardasha – Sun Pratyantar dasha: a t
 
 ## Coming years
 
-December 2027 to February 2028, Venus Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of service and routine come forward.
+December 2027 to February 2028, Venus Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of service and routine comes forward.
 
-February 2028 to December 2030, Venus Mahadasha – Rahu Antardasha: a favourable time to move ahead; your house of service and routine come forward.
+February 2028 to December 2030, Venus Mahadasha – Rahu Antardasha: a favourable time to move ahead; your house of service and routine comes forward.
 
 December 2030 to August 2033, Venus Mahadasha – Jupiter Antardasha: a favourable time to move ahead; your house of transformation, house of courage and house of spending and rest come forward.
 

@@ -10,9 +10,9 @@ Your lagna is Aquarius, your Moon sign is Sagittarius and your nakshatra is Utta
 
 With Saturn in the house of fortune: The house of self has the most support in your chart; it stands for this: your body, temperament and outlook.
 
-With Venus in the house of gains: Next comes the house of fortune, which covers fortune, faith, teachers and long journeys.
+With Venus in the house of gains: Next comes the house of home and comfort, which covers home, mother and peace of mind.
 
-With Venus in the house of gains: A third support is the house of home and comfort, meaning home, mother and peace of mind.
+With Mars in the house of fortune: A third support is the house of courage, meaning courage, brothers and sisters, short journeys.
 
 ### The time you are in
 
@@ -387,13 +387,13 @@ Darapada (A7) falls in Aries, your house of courage: You pair with bold, talkati
 
 ## Planet strength and avastha
 
-Mars (house of fortune), Mercury (house of gains), Venus (house of gains), Saturn (house of fortune): A planet in the prime state is placed to give its full result.
+Mars (house of fortune, strong overall), Mercury (house of gains, mild overall), Venus (house of gains, mild overall), Saturn (house of fortune, strong overall): A planet in the prime state is placed to give its full result.
 
-Jupiter (house of home and comfort): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+Jupiter (house of home and comfort, moderate overall): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
 
-Sun (house of gains): The old state gives only slight outward results, with its worth lying in experience and counsel.
+Sun (house of gains, moderate overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Moon (house of gains), Rahu (house of spending and rest), Ketu (house of service and routine): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Moon (house of gains, mild overall), Rahu (house of spending and rest, mild overall), Ketu (house of service and routine, mild overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -417,7 +417,7 @@ Rahu is in your house of spending and rest, 4 from the Mahadasha lord, mild in s
 
 Saturn Mahadasha – Rahu Antardasha, Rahu being in your house of spending and rest: matters of this period: routine.
 
-Saturn Mahadasha – Rahu Antardasha, Rahu being in your house of spending and rest: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Saturn Mahadasha – Rahu Antardasha, Rahu being in your house of spending and rest: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Saturn Mahadasha – Rahu Antardasha, Rahu being in your house of spending and rest, a step to take: Join a pilgrimage or service trip and use it to reset priorities.
 
@@ -524,13 +524,13 @@ Mercury Mahadasha – Saturn Antardasha, Saturn being in your house of fortune, 
 | Period | From | To | Reading |
 |---|---|---|---|
 | Saturn Mahadasha – Saturn Antardasha | 8 October 2010 | 10 October 2013 | favourable |
-| Saturn Mahadasha – Mercury Antardasha | 10 October 2013 | 20 June 2016 | needs care |
-| Saturn Mahadasha – Ketu Antardasha | 20 June 2016 | 29 July 2017 | needs care |
+| Saturn Mahadasha – Mercury Antardasha | 10 October 2013 | 20 June 2016 | mixed |
+| Saturn Mahadasha – Ketu Antardasha | 20 June 2016 | 29 July 2017 | mixed |
 | Saturn Mahadasha – Venus Antardasha | 29 July 2017 | 28 September 2020 | mixed |
-| Saturn Mahadasha – Sun Antardasha | 28 September 2020 | 10 September 2021 | needs care |
-| Saturn Mahadasha – Moon Antardasha | 10 September 2021 | 11 April 2023 | needs care |
+| Saturn Mahadasha – Sun Antardasha | 28 September 2020 | 10 September 2021 | mixed |
+| Saturn Mahadasha – Moon Antardasha | 10 September 2021 | 11 April 2023 | mixed |
 | Saturn Mahadasha – Mars Antardasha | 11 April 2023 | 20 May 2024 | favourable |
-| Saturn Mahadasha – Rahu Antardasha | 20 May 2024 | 27 March 2027 | needs care |
+| Saturn Mahadasha – Rahu Antardasha | 20 May 2024 | 27 March 2027 | mixed |
 | Saturn Mahadasha – Jupiter Antardasha | 27 March 2027 | 7 October 2029 | mixed |
 | Mercury Mahadasha – Mercury Antardasha | 7 October 2029 | 5 March 2032 | needs care |
 | Mercury Mahadasha – Ketu Antardasha | 5 March 2032 | 2 March 2033 | needs care |
@@ -574,10 +574,10 @@ Saturn Mahadasha – Jupiter Antardasha – Mercury Pratyantar dasha, Mercury be
 | Saturn Mahadasha – Jupiter Antardasha – Jupiter Pratyantar dasha | 27 March 2027 | 28 July 2027 | favourable |
 | Saturn Mahadasha – Jupiter Antardasha – Saturn Pratyantar dasha | 28 July 2027 | 22 December 2027 | favourable |
 | Saturn Mahadasha – Jupiter Antardasha – Mercury Pratyantar dasha | 22 December 2027 | 1 May 2028 | mixed |
-| Saturn Mahadasha – Jupiter Antardasha – Ketu Pratyantar dasha | 1 May 2028 | 24 June 2028 | needs care |
+| Saturn Mahadasha – Jupiter Antardasha – Ketu Pratyantar dasha | 1 May 2028 | 24 June 2028 | mixed |
 | Saturn Mahadasha – Jupiter Antardasha – Venus Pratyantar dasha | 24 June 2028 | 25 November 2028 | mixed |
 | Saturn Mahadasha – Jupiter Antardasha – Sun Pratyantar dasha | 25 November 2028 | 10 January 2029 | favourable |
-| Saturn Mahadasha – Jupiter Antardasha – Moon Pratyantar dasha | 10 January 2029 | 29 March 2029 | needs care |
+| Saturn Mahadasha – Jupiter Antardasha – Moon Pratyantar dasha | 10 January 2029 | 29 March 2029 | mixed |
 
 ## The next ten years
 
@@ -692,7 +692,7 @@ With Mars in the house of fortune: Your chart supports a change of job or a step
 
 The chart favours a job change or promotion in these periods: June 2016 - October 2029, running now.
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of work, with lord Mars, which reads strong; What asks for preparation: your house of service and routine, with lord Moon, which reads mild; The running Saturn Mahadasha – Rahu Antardasha reads needs care for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of work, with lord Mars, which reads strong; what asks for preparation: your house of service and routine, with lord Moon, which reads mild; the running Saturn Mahadasha – Rahu Antardasha reads mixed for it.
 
 Amatyakaraka Jupiter, house of home and comfort: Jupiter as Amatyakaraka can bring standing in advice, teaching, law and policy.
 
@@ -706,7 +706,7 @@ With Sun in the house of gains: A business is possible, but start small and secu
 
 In the birth chart Sun is under strain, so prepare more and do not rush. The chart favours business in these periods: March 2027 - October 2029.
 
-What supports this plan: your house of work, with lord Mars, which reads strong; What asks for preparation: your house of partnership, with lord Sun, which reads moderate; The running Saturn Mahadasha – Rahu Antardasha reads needs care for it.
+What supports this plan: your house of work, with lord Mars, which reads strong; what asks for preparation: your house of partnership, with lord Sun, which reads moderate; the running Saturn Mahadasha – Rahu Antardasha reads mixed for it.
 
 With Sun in the house of gains: Write the plan, test it on a few paying customers and take professional advice.
 
@@ -718,7 +718,7 @@ With Jupiter in the house of home and comfort: Savings can grow, provided you ta
 
 The chart favours money and savings in these periods: March 2027 - October 2029. These are also the periods given above for business, because the same dashas and transits apply to both.
 
-What supports this plan: your house of wealth, with lord Jupiter, which reads moderate; What asks for preparation: your house of intellect, with lord Mercury, which reads mild; The running Saturn Mahadasha – Rahu Antardasha reads needs care for it.
+What supports this plan: your house of wealth, with lord Jupiter, which reads moderate; what asks for preparation: your house of intellect, with lord Mercury, which reads mild; the running Saturn Mahadasha – Rahu Antardasha reads mixed for it.
 
 With Jupiter in the house of home and comfort: From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -756,7 +756,7 @@ March 2027 to October 2029, Saturn Mahadasha – Jupiter Antardasha: a favourabl
 
 October 2029 to March 2032, Mercury Mahadasha – Mercury Antardasha: a time to prepare and plan; your house of gains, house of intellect and house of transformation come forward.
 
-March 2032 to March 2033, Mercury Mahadasha – Ketu Antardasha: a time to prepare and plan; your house of service and routine come forward.
+March 2032 to March 2033, Mercury Mahadasha – Ketu Antardasha: a time to prepare and plan; your house of service and routine comes forward.
 
 March 2033 to July 2034, Mercury Mahadasha – Venus Antardasha: a favourable time to move ahead; your house of gains, house of home and comfort and house of fortune come forward.
 

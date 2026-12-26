@@ -96,7 +96,7 @@ With Mars in the house of self: Your chart supports further study. Mars is well 
 
 The chart favours study in these periods: July 2028 - November 2028; October 2029 - August 2030.
 
-Read against what you told us (Student; goal: Education, New skill): Mars, lord of your house of intellect, sits in the house of self. What supports this plan: your house of wealth, with lord Sun, which reads moderate; What asks for preparation: your house of intellect, with lord Mars, which reads mild; The running Venus Mahadasha – Ketu Antardasha reads needs care for it.
+Read against what you told us (Student; goal: Education, New skill): Mars, lord of your house of intellect, sits in the house of self. What supports this plan: your house of wealth, with lord Sun, which reads moderate; what asks for preparation: your house of intellect, with lord Mars, which reads mild; the running Venus Mahadasha – Ketu Antardasha reads mixed for it.
 
 With Mars in the house of self: Pick one subject and keep three fixed study slots a week.
 
@@ -140,7 +140,7 @@ January 2028 to July 2028, Sun Mahadasha – Moon Antardasha: a favourable time 
 
 July 2028 to November 2028, Sun Mahadasha – Mars Antardasha: a favourable time to move ahead; your house of self, house of intellect and house of work come forward.
 
-November 2028 to October 2029, Sun Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of fortune come forward.
+November 2028 to October 2029, Sun Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of fortune comes forward.
 
 October 2029 to August 2030, Sun Mahadasha – Jupiter Antardasha: a favourable time to move ahead; your house of intellect, house of service and routine and house of fortune come forward.
 
@@ -148,7 +148,7 @@ August 2030 to July 2031, Sun Mahadasha – Saturn Antardasha: a time to prepare
 
 July 2031 to May 2032, Sun Mahadasha – Mercury Antardasha: a time to prepare and plan; your house of gains, house of courage and house of spending and rest come forward.
 
-May 2032 to October 2032, Sun Mahadasha – Ketu Antardasha: a time to prepare and plan; your house of courage come forward.
+May 2032 to October 2032, Sun Mahadasha – Ketu Antardasha: a time to prepare and plan; your house of courage comes forward.
 
 ## Planets today and in the coming months
 

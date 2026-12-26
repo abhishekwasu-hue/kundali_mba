@@ -12,7 +12,7 @@ With Mars in the house of self: The house of self has the most support in your c
 
 With Mars in the house of self: Next comes the house of service and routine, which covers daily work, service, competition and obstacles.
 
-With Mercury in the house of intellect: A third support is the house of gains, meaning income, friends and hopes.
+With Saturn in the house of home and comfort: A third support is the house of home and comfort, meaning home, mother and peace of mind.
 
 ### The time you are in
 
@@ -383,13 +383,13 @@ Darapada (A7) falls in Virgo, your house of gains: Partnerships can produce regu
 
 ## Planet strength and avastha
 
-Sun (house of home and comfort): A planet in the prime state is placed to give its full result.
+Sun (house of home and comfort, moderate overall): A planet in the prime state is placed to give its full result.
 
-Mars (house of self), Jupiter (house of transformation): In the youthful state a planet gives about half its result and grows with practice.
+Mars (house of self, strong overall), Jupiter (house of transformation, mild overall): In the youthful state a planet gives about half its result and grows with practice.
 
-Moon (house of gains), Rahu (house of fortune), Ketu (house of courage): The old state gives only slight outward results, with its worth lying in experience and counsel.
+Moon (house of gains, moderate overall), Rahu (house of fortune, moderate overall), Ketu (house of courage, moderate overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Mercury (house of intellect), Venus (house of courage), Saturn (house of home and comfort): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Mercury (house of intellect, mild overall), Venus (house of courage, moderate overall), Saturn (house of home and comfort, moderate overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -451,7 +451,7 @@ Jupiter is in your house of transformation, unfriendly sign, 10 from the Mahadas
 
 Jupiter is in your house of transformation, unfriendly sign, 10 from the Mahadasha lord, linked with a malefic, ruling your house of wealth, house of intellect, mild in strength: Quarrels over house or vehicle, loss of standing and concern for elders or children can appear, so keep your word gentle.
 
-Moon Mahadasha – Jupiter Antardasha, Jupiter being in your house of transformation: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Moon Mahadasha – Jupiter Antardasha, Jupiter being in your house of transformation: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Moon Mahadasha – Jupiter Antardasha, Jupiter being in your house of transformation, a step to take: Read property and insurance papers line by line before renewing or selling.
 
@@ -513,19 +513,19 @@ Moon Mahadasha – Sun Antardasha, Sun being in your house of home and comfort, 
 
 | Period | From | To | Reading |
 |---|---|---|---|
-| Sun Mahadasha – Sun Antardasha | 18 May 2022 | 4 September 2022 | favourable |
+| Sun Mahadasha – Sun Antardasha | 18 May 2022 | 4 September 2022 | mixed |
 | Sun Mahadasha – Moon Antardasha | 4 September 2022 | 6 March 2023 | mixed |
 | Sun Mahadasha – Mars Antardasha | 6 March 2023 | 12 July 2023 | favourable |
 | Sun Mahadasha – Rahu Antardasha | 12 July 2023 | 4 June 2024 | needs care |
-| Sun Mahadasha – Jupiter Antardasha | 4 June 2024 | 24 March 2025 | needs care |
+| Sun Mahadasha – Jupiter Antardasha | 4 June 2024 | 24 March 2025 | mixed |
 | Sun Mahadasha – Saturn Antardasha | 24 March 2025 | 6 March 2026 | favourable |
 | Sun Mahadasha – Mercury Antardasha | 6 March 2026 | 10 January 2027 | needs care |
 | Sun Mahadasha – Ketu Antardasha | 10 January 2027 | 18 May 2027 | needs care |
 | Sun Mahadasha – Venus Antardasha | 18 May 2027 | 17 May 2028 | mixed |
-| Moon Mahadasha – Moon Antardasha | 17 May 2028 | 18 March 2029 | favourable |
-| Moon Mahadasha – Mars Antardasha | 18 March 2029 | 17 October 2029 | favourable |
+| Moon Mahadasha – Moon Antardasha | 17 May 2028 | 18 March 2029 | mixed |
+| Moon Mahadasha – Mars Antardasha | 18 March 2029 | 17 October 2029 | mixed |
 | Moon Mahadasha – Rahu Antardasha | 17 October 2029 | 18 April 2031 | mixed |
-| Moon Mahadasha – Jupiter Antardasha | 18 April 2031 | 17 August 2032 | needs care |
+| Moon Mahadasha – Jupiter Antardasha | 18 April 2031 | 17 August 2032 | mixed |
 | Moon Mahadasha – Saturn Antardasha | 17 August 2032 | 18 March 2034 | favourable |
 | Moon Mahadasha – Mercury Antardasha | 18 March 2034 | 17 August 2035 | needs care |
 | Moon Mahadasha – Ketu Antardasha | 17 August 2035 | 17 March 2036 | mixed |
@@ -558,25 +558,25 @@ Mars is in your house of self, own sign, 11 from the Antardasha lord, strong in 
 
 | Period | From | To | Reading |
 |---|---|---|---|
-| Sun Mahadasha – Venus Antardasha – Venus Pratyantar dasha | 18 May 2027 | 18 July 2027 | favourable |
+| Sun Mahadasha – Venus Antardasha – Venus Pratyantar dasha | 18 May 2027 | 18 July 2027 | mixed |
 | Sun Mahadasha – Venus Antardasha – Sun Pratyantar dasha | 18 July 2027 | 5 August 2027 | needs care |
-| Sun Mahadasha – Venus Antardasha – Moon Pratyantar dasha | 5 August 2027 | 5 September 2027 | favourable |
-| Sun Mahadasha – Venus Antardasha – Mars Pratyantar dasha | 5 September 2027 | 26 September 2027 | favourable |
-| Sun Mahadasha – Venus Antardasha – Rahu Pratyantar dasha | 26 September 2027 | 20 November 2027 | needs care |
+| Sun Mahadasha – Venus Antardasha – Moon Pratyantar dasha | 5 August 2027 | 5 September 2027 | mixed |
+| Sun Mahadasha – Venus Antardasha – Mars Pratyantar dasha | 5 September 2027 | 26 September 2027 | mixed |
+| Sun Mahadasha – Venus Antardasha – Rahu Pratyantar dasha | 26 September 2027 | 20 November 2027 | mixed |
 | Sun Mahadasha – Venus Antardasha – Jupiter Pratyantar dasha | 20 November 2027 | 7 January 2028 | mixed |
-| Sun Mahadasha – Venus Antardasha – Saturn Pratyantar dasha | 7 January 2028 | 5 March 2028 | favourable |
+| Sun Mahadasha – Venus Antardasha – Saturn Pratyantar dasha | 7 January 2028 | 5 March 2028 | mixed |
 | Sun Mahadasha – Venus Antardasha – Mercury Pratyantar dasha | 5 March 2028 | 26 April 2028 | needs care |
 | Sun Mahadasha – Venus Antardasha – Ketu Pratyantar dasha | 26 April 2028 | 17 May 2028 | mixed |
-| Moon Mahadasha – Moon Antardasha – Moon Pratyantar dasha | 17 May 2028 | 12 June 2028 | favourable |
-| Moon Mahadasha – Moon Antardasha – Mars Pratyantar dasha | 12 June 2028 | 29 June 2028 | favourable |
+| Moon Mahadasha – Moon Antardasha – Moon Pratyantar dasha | 17 May 2028 | 12 June 2028 | mixed |
+| Moon Mahadasha – Moon Antardasha – Mars Pratyantar dasha | 12 June 2028 | 29 June 2028 | mixed |
 | Moon Mahadasha – Moon Antardasha – Rahu Pratyantar dasha | 29 June 2028 | 14 August 2028 | mixed |
 | Moon Mahadasha – Moon Antardasha – Jupiter Pratyantar dasha | 14 August 2028 | 24 September 2028 | mixed |
 | Moon Mahadasha – Moon Antardasha – Saturn Pratyantar dasha | 24 September 2028 | 11 November 2028 | needs care |
 | Moon Mahadasha – Moon Antardasha – Mercury Pratyantar dasha | 11 November 2028 | 24 December 2028 | needs care |
 | Moon Mahadasha – Moon Antardasha – Ketu Pratyantar dasha | 24 December 2028 | 11 January 2029 | needs care |
-| Moon Mahadasha – Moon Antardasha – Venus Pratyantar dasha | 11 January 2029 | 2 March 2029 | favourable |
-| Moon Mahadasha – Moon Antardasha – Sun Pratyantar dasha | 2 March 2029 | 18 March 2029 | favourable |
-| Moon Mahadasha – Mars Antardasha – Mars Pratyantar dasha | 18 March 2029 | 30 March 2029 | favourable |
+| Moon Mahadasha – Moon Antardasha – Venus Pratyantar dasha | 11 January 2029 | 2 March 2029 | mixed |
+| Moon Mahadasha – Moon Antardasha – Sun Pratyantar dasha | 2 March 2029 | 18 March 2029 | mixed |
+| Moon Mahadasha – Mars Antardasha – Mars Pratyantar dasha | 18 March 2029 | 30 March 2029 | mixed |
 | Moon Mahadasha – Mars Antardasha – Rahu Pratyantar dasha | 30 March 2029 | 1 May 2029 | needs care |
 | Moon Mahadasha – Mars Antardasha – Jupiter Pratyantar dasha | 1 May 2029 | 29 May 2029 | needs care |
 | Moon Mahadasha – Mars Antardasha – Saturn Pratyantar dasha | 29 May 2029 | 2 July 2029 | needs care |
@@ -694,7 +694,7 @@ With Sun in the house of home and comfort: Your chart supports a change of job o
 
 The chart favours a job change or promotion in these periods: August 2029 - October 2029. Be patient with a job change or promotion in these periods: June 2027 - October 2027; February 2028 - May 2028.
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of service and routine, with lord Mars, which reads strong; What asks for preparation: your house of gains, with lord Mercury, which reads mild; The running Sun Mahadasha – Venus Antardasha reads mixed for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of service and routine, with lord Mars, which reads strong; what asks for preparation: your house of gains, with lord Mercury, which reads mild; the running Sun Mahadasha – Venus Antardasha reads mixed for it.
 
 Amatyakaraka Mars, house of self: Mars as Amatyakaraka suits engineering, security, sport or demanding technical work.
 
@@ -708,7 +708,7 @@ With Venus in the house of courage: Yes, your chart supports a business of your 
 
 The chart favours business in these periods: October 2027 - February 2028; August 2029 - October 2029; April 2031 - March 2034 [continues]. Be patient with business in these periods: June 2027 - October 2027; February 2028 - July 2028.
 
-What supports this plan: your house of work, with lord Sun, which reads moderate; What asks for preparation: your house of gains, with lord Mercury, which reads mild; The running Sun Mahadasha – Venus Antardasha reads mixed for it.
+What supports this plan: your house of work, with lord Sun, which reads moderate; what asks for preparation: your house of gains, with lord Mercury, which reads mild; the running Sun Mahadasha – Venus Antardasha reads mixed for it.
 
 With Venus in the house of courage: Write the plan, test it on a few paying customers and take professional advice.
 
@@ -720,7 +720,7 @@ With Jupiter in the house of transformation: With a plan, your income and saving
 
 As noted above, the chart favours money and savings in these periods: October 2027 - February 2028; April 2031 - August 2032 [continues]. Be patient with money and savings in these periods: July 2028 - December 2028; March 2029 - August 2029.
 
-What asks for preparation: your house of gains, with lord Mercury, which reads mild; The running Sun Mahadasha – Venus Antardasha reads mixed for it.
+What asks for preparation: your house of gains, with lord Mercury, which reads mild; the running Sun Mahadasha – Venus Antardasha reads mixed for it.
 
 With Jupiter in the house of transformation: From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -760,7 +760,7 @@ March 2029 to August 2029, Moon Mahadasha – Mars Antardasha: a time to prepare
 
 August 2029 to October 2029, Moon Mahadasha – Mars Antardasha: a favourable time to move ahead; your house of self and house of service and routine come forward.
 
-October 2029 to April 2031, Moon Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of fortune come forward.
+October 2029 to April 2031, Moon Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of fortune comes forward.
 
 April 2031 to August 2032, Moon Mahadasha – Jupiter Antardasha: a favourable time to move ahead; your house of transformation, house of wealth and house of intellect come forward.
 
@@ -768,7 +768,7 @@ August 2032 to March 2034, Moon Mahadasha – Saturn Antardasha: a favourable ti
 
 March 2034 to August 2035, Moon Mahadasha – Mercury Antardasha: a time to prepare and plan; your house of intellect, house of transformation and house of gains come forward.
 
-August 2035 to March 2036, Moon Mahadasha – Ketu Antardasha: a time to prepare and plan; your house of courage come forward.
+August 2035 to March 2036, Moon Mahadasha – Ketu Antardasha: a time to prepare and plan; your house of courage comes forward.
 
 ## Planets today and in the coming months
 

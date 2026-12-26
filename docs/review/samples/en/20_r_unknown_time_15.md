@@ -12,7 +12,7 @@ With Moon in the house of self: The house of courage has the most support in you
 
 With Venus in the house of courage: Next comes the house of self, which covers your body, temperament and outlook.
 
-With Jupiter in the house of transformation: A third support is the house of transformation, meaning change, hidden matters and research.
+With Jupiter in the house of transformation: A third support is the house of gains, meaning income, friends and hopes.
 
 ### The time you are in
 
@@ -203,15 +203,15 @@ Karakamsha falls in Scorpio, your house of partnership: With your soul planet in
 
 ## Planet strength and avastha
 
-Saturn, Rahu, Ketu: A planet in the prime state is placed to give its full result.
+Saturn (strong overall), Rahu (moderate overall), Ketu (moderate overall): A planet in the prime state is placed to give its full result.
 
-Mars, Venus: In the youthful state a planet gives about half its result and grows with practice.
+Mars (mild overall), Venus (moderate overall): In the youthful state a planet gives about half its result and grows with practice.
 
-Mercury: A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+Mercury (moderate overall): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
 
-Moon: The old state gives only slight outward results, with its worth lying in experience and counsel.
+Moon (strong overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Sun, Jupiter: The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Sun (strong overall), Jupiter (mild overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -316,7 +316,7 @@ Dasha needs the birth time, which is not known, so no dasha is given and the mon
 
 As noted above, the chart favours money and savings in these periods: February 2027 - April 2027.
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of gains, with lord Jupiter, which reads moderate; What asks for preparation: your house of intellect, with lord Mercury, which reads mild.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of gains, with lord Jupiter, which reads moderate; what asks for preparation: your house of intellect, with lord Mercury, which reads mild.
 
 With Mercury in the house of courage: From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -328,7 +328,7 @@ With Mars in the house of courage: You can move ahead on marriage, while taking 
 
 The chart favours marriage and partnership in these periods: February 2027 - April 2027. These are also the periods given above for money and savings, because the same dashas and transits apply to both.
 
-What supports this plan: your house of gains, with lord Jupiter, which reads moderate; What asks for preparation: your house of partnership, with lord Mars, which reads mild.
+What supports this plan: your house of gains, with lord Jupiter, which reads moderate; what asks for preparation: your house of partnership, with lord Mars, which reads mild.
 
 Darakaraka Sun: The Sun as Darakaraka points to a proud partner who values standing.
 
@@ -342,7 +342,7 @@ With Mercury in the house of courage: Build the study habit and the basics first
 
 The chart favours study in these periods: February 2027 - April 2027. A favourable stretch does fall within the time you asked about.
 
-What supports this plan: your house of home and comfort, with lord Sun, which reads strong; What asks for preparation: your house of intellect, with lord Mercury, which reads mild.
+What supports this plan: your house of home and comfort, with lord Sun, which reads strong; what asks for preparation: your house of intellect, with lord Mercury, which reads mild.
 
 With Mercury in the house of courage: Pick one subject and keep three fixed study slots a week.
 

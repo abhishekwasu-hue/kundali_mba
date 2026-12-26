@@ -377,13 +377,13 @@ Rajyapada (A10) falls in Gemini, your house of spending and rest: Your mark may 
 
 ## Planet strength and avastha
 
-Mars (house of gains), Mercury (house of self): A planet in the prime state is placed to give its full result.
+Mars (house of gains, strong overall), Mercury (house of self, mild overall): A planet in the prime state is placed to give its full result.
 
-Jupiter (house of transformation), Venus (house of gains): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+Jupiter (house of transformation, mild overall), Venus (house of gains, moderate overall): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
 
-Rahu (house of partnership), Ketu (house of self): The old state gives only slight outward results, with its worth lying in experience and counsel.
+Rahu (house of partnership, mild overall), Ketu (house of self, mild overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Sun (house of self), Moon (house of self), Saturn (house of wealth): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Sun (house of self, strong overall), Moon (house of self, moderate overall), Saturn (house of wealth, mild overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -435,7 +435,7 @@ Sun is in your house of self, friendly sign, 1 from the Mahadasha lord, ruling y
 
 Mercury Mahadasha – Sun Antardasha, Sun being in your house of self: matters of this period: authority, property.
 
-Mercury Mahadasha – Sun Antardasha, Sun being in your house of self: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Mercury Mahadasha – Sun Antardasha, Sun being in your house of self: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Mercury Mahadasha – Sun Antardasha, Sun being in your house of self, a step to take: Register any land or income proof correctly before celebrating.
 
@@ -463,7 +463,7 @@ Rahu is in your house of partnership, 7 from the Mahadasha lord, mild in strengt
 
 Mercury Mahadasha – Rahu Antardasha, Rahu being in your house of partnership: matters of this period: work.
 
-Mercury Mahadasha – Rahu Antardasha, Rahu being in your house of partnership: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Mercury Mahadasha – Rahu Antardasha, Rahu being in your house of partnership: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Mercury Mahadasha – Rahu Antardasha, Rahu being in your house of partnership, a step to take: Request a meeting with someone who can sponsor your next step.
 
@@ -547,7 +547,7 @@ Rahu is in your house of partnership, 7 from the Mahadasha lord, mild in strengt
 
 Ketu Mahadasha – Rahu Antardasha, Rahu being in your house of partnership: matters of this period: money.
 
-Ketu Mahadasha – Rahu Antardasha, Rahu being in your house of partnership: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Ketu Mahadasha – Rahu Antardasha, Rahu being in your house of partnership: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Ketu Mahadasha – Rahu Antardasha, Rahu being in your house of partnership, a step to take: Take up a niche skill or market that others overlook.
 
@@ -585,11 +585,11 @@ Ketu Mahadasha – Mercury Antardasha, Mercury being in your house of self, a st
 |---|---|---|---|
 | Mercury Mahadasha – Mercury Antardasha | 15 January 2027 | 12 June 2029 | mixed |
 | Mercury Mahadasha – Ketu Antardasha | 12 June 2029 | 10 June 2030 | mixed |
-| Mercury Mahadasha – Venus Antardasha | 10 June 2030 | 9 April 2033 | favourable |
-| Mercury Mahadasha – Sun Antardasha | 9 April 2033 | 14 February 2034 | favourable |
-| Mercury Mahadasha – Moon Antardasha | 14 February 2034 | 16 July 2035 | favourable |
-| Mercury Mahadasha – Mars Antardasha | 16 July 2035 | 13 July 2036 | favourable |
-| Mercury Mahadasha – Rahu Antardasha | 13 July 2036 | 30 January 2039 | needs care |
+| Mercury Mahadasha – Venus Antardasha | 10 June 2030 | 9 April 2033 | mixed |
+| Mercury Mahadasha – Sun Antardasha | 9 April 2033 | 14 February 2034 | mixed |
+| Mercury Mahadasha – Moon Antardasha | 14 February 2034 | 16 July 2035 | mixed |
+| Mercury Mahadasha – Mars Antardasha | 16 July 2035 | 13 July 2036 | mixed |
+| Mercury Mahadasha – Rahu Antardasha | 13 July 2036 | 30 January 2039 | mixed |
 | Mercury Mahadasha – Jupiter Antardasha | 30 January 2039 | 7 May 2041 | needs care |
 | Mercury Mahadasha – Saturn Antardasha | 7 May 2041 | 15 January 2044 | needs care |
 | Ketu Mahadasha – Ketu Antardasha | 15 January 2044 | 12 June 2044 | mixed |
@@ -597,10 +597,10 @@ Ketu Mahadasha – Mercury Antardasha, Mercury being in your house of self, a st
 | Ketu Mahadasha – Sun Antardasha | 12 August 2045 | 18 December 2045 | favourable |
 | Ketu Mahadasha – Moon Antardasha | 18 December 2045 | 19 July 2046 | favourable |
 | Ketu Mahadasha – Mars Antardasha | 19 July 2046 | 15 December 2046 | favourable |
-| Ketu Mahadasha – Rahu Antardasha | 15 December 2046 | 3 January 2048 | needs care |
+| Ketu Mahadasha – Rahu Antardasha | 15 December 2046 | 3 January 2048 | mixed |
 | Ketu Mahadasha – Jupiter Antardasha | 3 January 2048 | 9 December 2048 | needs care |
 | Ketu Mahadasha – Saturn Antardasha | 9 December 2048 | 18 January 2050 | needs care |
-| Ketu Mahadasha – Mercury Antardasha | 18 January 2050 | 15 January 2051 | favourable |
+| Ketu Mahadasha – Mercury Antardasha | 18 January 2050 | 15 January 2051 | mixed |
 
 ## Pratyantar periods of the coming months
 
@@ -629,10 +629,10 @@ Mercury Mahadasha – Mercury Antardasha – Moon Pratyantar dasha, Moon being i
 | Period | From | To | Reading |
 |---|---|---|---|
 | Mercury Mahadasha – Mercury Antardasha – Ketu Pratyantar dasha | 19 May 2027 | 10 July 2027 | needs care |
-| Mercury Mahadasha – Mercury Antardasha – Venus Pratyantar dasha | 10 July 2027 | 3 December 2027 | favourable |
+| Mercury Mahadasha – Mercury Antardasha – Venus Pratyantar dasha | 10 July 2027 | 3 December 2027 | mixed |
 | Mercury Mahadasha – Mercury Antardasha – Sun Pratyantar dasha | 3 December 2027 | 16 January 2028 | mixed |
-| Mercury Mahadasha – Mercury Antardasha – Moon Pratyantar dasha | 16 January 2028 | 30 March 2028 | favourable |
-| Mercury Mahadasha – Mercury Antardasha – Mars Pratyantar dasha | 30 March 2028 | 20 May 2028 | favourable |
+| Mercury Mahadasha – Mercury Antardasha – Moon Pratyantar dasha | 16 January 2028 | 30 March 2028 | mixed |
+| Mercury Mahadasha – Mercury Antardasha – Mars Pratyantar dasha | 30 March 2028 | 20 May 2028 | mixed |
 | Mercury Mahadasha – Mercury Antardasha – Rahu Pratyantar dasha | 20 May 2028 | 29 September 2028 | needs care |
 | Mercury Mahadasha – Mercury Antardasha – Jupiter Pratyantar dasha | 29 September 2028 | 24 January 2029 | needs care |
 | Mercury Mahadasha – Mercury Antardasha – Saturn Pratyantar dasha | 24 January 2029 | 12 June 2029 | needs care |
@@ -750,7 +750,7 @@ With Moon in the house of self: A steady routine suits you well. With Moon in th
 
 The chart favours starting a new healthy habit in these periods: June 2029 - June 2030.
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What asks for preparation: your house of service and routine, with lord Jupiter, which reads mild; The running Mercury Mahadasha – Mercury Antardasha reads mixed for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What asks for preparation: your house of service and routine, with lord Jupiter, which reads mild; the running Mercury Mahadasha – Mercury Antardasha reads mixed for it.
 
 With Moon in the house of self: Choose one small habit this week, and see a doctor for any symptom.
 
@@ -762,7 +762,7 @@ With Venus in the house of gains: Your chart supports buying or building a home.
 
 The chart favours home and property in these periods: June 2030 - May 2032. Be patient with home and property in these periods: January 2027 - June 2029, running now.
 
-What supports this plan: your house of gains, with lord Venus, which reads strong; What asks for preparation: your house of wealth, with lord Sun, which reads moderate; The running Mercury Mahadasha – Mercury Antardasha reads mixed for it.
+What supports this plan: your house of gains, with lord Venus, which reads strong; what asks for preparation: your house of wealth, with lord Sun, which reads moderate; the running Mercury Mahadasha – Mercury Antardasha reads mixed for it.
 
 With Venus in the house of gains: Set a budget and have a lawyer check the papers before you commit.
 
@@ -774,7 +774,7 @@ With Saturn in the house of wealth: Travel abroad is possible, provided you take
 
 The chart favours travel abroad in these periods: June 2029 - June 2030. These are also the periods given above for starting a new healthy habit, because the same dashas and transits apply to both.
 
-What supports this plan: your house of work, with lord Mars, which reads strong; What asks for preparation: your house of partnership, with lord Saturn, which reads mild; The running Mercury Mahadasha – Mercury Antardasha reads mixed for it.
+What supports this plan: your house of work, with lord Mars, which reads strong; what asks for preparation: your house of partnership, with lord Saturn, which reads mild; the running Mercury Mahadasha – Mercury Antardasha reads mixed for it.
 
 With Saturn in the house of wealth: Check your passport, eligibility and budget now.
 
@@ -810,7 +810,7 @@ May 2028, Mercury Mahadasha – Mercury Antardasha – Mars Pratyantar dasha con
 
 January 2027 to June 2029, Mercury Mahadasha – Mercury Antardasha: a time to prepare and plan; your house of self, house of courage and house of spending and rest come forward.
 
-June 2029 to June 2030, Mercury Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of self come forward.
+June 2029 to June 2030, Mercury Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of self comes forward.
 
 June 2030 to May 2032, Mercury Mahadasha – Venus Antardasha: a favourable time to move ahead; your house of gains and house of home and comfort come forward.
 
@@ -818,11 +818,11 @@ May 2032 to April 2033, Mercury Mahadasha – Venus Antardasha: a time to prepar
 
 April 2033 to February 2034, Mercury Mahadasha – Sun Antardasha: a time to prepare and plan; your house of self and house of wealth come forward.
 
-February 2034 to July 2035, Mercury Mahadasha – Moon Antardasha: a time to prepare and plan; your house of self come forward.
+February 2034 to July 2035, Mercury Mahadasha – Moon Antardasha: a time to prepare and plan; your house of self comes forward.
 
 July 2035 to July 2036, Mercury Mahadasha – Mars Antardasha: a time to prepare and plan; your house of gains, house of intellect and house of work come forward.
 
-July 2036 to October 2038 [continues], Mercury Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of partnership come forward.
+July 2036 to October 2038 [continues], Mercury Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of partnership comes forward.
 
 ## Planets today and in the coming months
 

@@ -391,11 +391,11 @@ Darapada (A7) falls in Sagittarius, your house of home and comfort: You get on w
 
 ## Planet strength and avastha
 
-Sun (house of intellect), Mars (house of intellect), Venus (house of home and comfort), Saturn (house of self), Rahu (house of home and comfort), Ketu (house of work): In the youthful state a planet gives about half its result and grows with practice.
+Sun (house of intellect, moderate overall), Mars (house of intellect, moderate overall), Venus (house of home and comfort, moderate overall), Saturn (house of self, strong overall), Rahu (house of home and comfort, strong overall), Ketu (house of work, strong overall): In the youthful state a planet gives about half its result and grows with practice.
 
-Mercury (house of intellect), Jupiter (house of partnership): The old state gives only slight outward results, with its worth lying in experience and counsel.
+Mercury (house of intellect, mild overall), Jupiter (house of partnership, moderate overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Moon (house of partnership): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Moon (house of partnership, moderate overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -419,7 +419,7 @@ Rahu is in your house of home and comfort, 4 from the Mahadasha lord, strong in 
 
 Saturn Mahadasha – Rahu Antardasha, Rahu being in your house of home and comfort: matters of this period: routine.
 
-Saturn Mahadasha – Rahu Antardasha, Rahu being in your house of home and comfort: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Saturn Mahadasha – Rahu Antardasha, Rahu being in your house of home and comfort: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Saturn Mahadasha – Rahu Antardasha, Rahu being in your house of home and comfort, a step to take: Join a pilgrimage or service trip and use it to reset priorities.
 
@@ -431,7 +431,7 @@ Jupiter is in your house of partnership, own sign, 7 from the Mahadasha lord, li
 
 Saturn Mahadasha – Jupiter Antardasha, Jupiter being in your house of partnership: matters of this period: learning.
 
-Saturn Mahadasha – Jupiter Antardasha, Jupiter being in your house of partnership: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Saturn Mahadasha – Jupiter Antardasha, Jupiter being in your house of partnership: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Saturn Mahadasha – Jupiter Antardasha, Jupiter being in your house of partnership, a step to take: Offer free guidance to a junior and let your standing grow quietly.
 
@@ -530,16 +530,16 @@ Mercury Mahadasha – Saturn Antardasha, Saturn being in your house of self, a s
 | Saturn Mahadasha – Ketu Antardasha | 22 October 2016 | 1 December 2017 | favourable |
 | Saturn Mahadasha – Venus Antardasha | 1 December 2017 | 30 January 2021 | favourable |
 | Saturn Mahadasha – Sun Antardasha | 30 January 2021 | 12 January 2022 | mixed |
-| Saturn Mahadasha – Moon Antardasha | 12 January 2022 | 14 August 2023 | favourable |
+| Saturn Mahadasha – Moon Antardasha | 12 January 2022 | 14 August 2023 | mixed |
 | Saturn Mahadasha – Mars Antardasha | 14 August 2023 | 21 September 2024 | mixed |
-| Saturn Mahadasha – Rahu Antardasha | 21 September 2024 | 29 July 2027 | favourable |
-| Saturn Mahadasha – Jupiter Antardasha | 29 July 2027 | 9 February 2030 | favourable |
+| Saturn Mahadasha – Rahu Antardasha | 21 September 2024 | 29 July 2027 | mixed |
+| Saturn Mahadasha – Jupiter Antardasha | 29 July 2027 | 9 February 2030 | mixed |
 | Mercury Mahadasha – Mercury Antardasha | 9 February 2030 | 7 July 2032 | mixed |
 | Mercury Mahadasha – Ketu Antardasha | 7 July 2032 | 4 July 2033 | favourable |
 | Mercury Mahadasha – Venus Antardasha | 4 July 2033 | 4 May 2036 | favourable |
-| Mercury Mahadasha – Sun Antardasha | 4 May 2036 | 11 March 2037 | favourable |
+| Mercury Mahadasha – Sun Antardasha | 4 May 2036 | 11 March 2037 | mixed |
 | Mercury Mahadasha – Moon Antardasha | 11 March 2037 | 10 August 2038 | favourable |
-| Mercury Mahadasha – Mars Antardasha | 10 August 2038 | 7 August 2039 | favourable |
+| Mercury Mahadasha – Mars Antardasha | 10 August 2038 | 7 August 2039 | mixed |
 | Mercury Mahadasha – Rahu Antardasha | 7 August 2039 | 24 February 2042 | favourable |
 | Mercury Mahadasha – Jupiter Antardasha | 24 February 2042 | 1 June 2044 | favourable |
 | Mercury Mahadasha – Saturn Antardasha | 1 June 2044 | 9 February 2047 | favourable |
@@ -576,11 +576,11 @@ Saturn Mahadasha – Rahu Antardasha – Mars Pratyantar dasha, Mars being in yo
 | Saturn Mahadasha – Rahu Antardasha – Sun Pratyantar dasha | 11 January 2027 | 4 March 2027 | needs care |
 | Saturn Mahadasha – Rahu Antardasha – Moon Pratyantar dasha | 4 March 2027 | 30 May 2027 | needs care |
 | Saturn Mahadasha – Rahu Antardasha – Mars Pratyantar dasha | 30 May 2027 | 29 July 2027 | needs care |
-| Saturn Mahadasha – Jupiter Antardasha – Jupiter Pratyantar dasha | 29 July 2027 | 30 November 2027 | favourable |
-| Saturn Mahadasha – Jupiter Antardasha – Saturn Pratyantar dasha | 30 November 2027 | 24 April 2028 | favourable |
+| Saturn Mahadasha – Jupiter Antardasha – Jupiter Pratyantar dasha | 29 July 2027 | 30 November 2027 | mixed |
+| Saturn Mahadasha – Jupiter Antardasha – Saturn Pratyantar dasha | 30 November 2027 | 24 April 2028 | mixed |
 | Saturn Mahadasha – Jupiter Antardasha – Mercury Pratyantar dasha | 24 April 2028 | 2 September 2028 | mixed |
 | Saturn Mahadasha – Jupiter Antardasha – Ketu Pratyantar dasha | 2 September 2028 | 26 October 2028 | mixed |
-| Saturn Mahadasha – Jupiter Antardasha – Venus Pratyantar dasha | 26 October 2028 | 29 March 2029 | favourable |
+| Saturn Mahadasha – Jupiter Antardasha – Venus Pratyantar dasha | 26 October 2028 | 29 March 2029 | mixed |
 
 ## The next ten years
 
@@ -693,7 +693,7 @@ With Jupiter in the house of partnership: Yes, your chart supports travel or a s
 
 The chart favours travel abroad in these periods: August 2029 - October 2029; April 2030 - May 2036 [continues]. Be patient with travel abroad in these periods: October 2026 - January 2027, running now; June 2027 - November 2027.
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of partnership, with lord Jupiter, which reads moderate; What asks for preparation: your house of work, with lord Mercury, which reads mild; The running Saturn Mahadasha – Rahu Antardasha reads favourable for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of partnership, with lord Jupiter, which reads moderate; what asks for preparation: your house of work, with lord Mercury, which reads mild; the running Saturn Mahadasha – Rahu Antardasha reads mixed for it.
 
 With Jupiter in the house of partnership: Check your passport, eligibility and budget now.
 
@@ -705,7 +705,7 @@ With Saturn in the house of self: Your chart is supportive for matters of childr
 
 The chart favours matters of children in these periods: August 2029 - October 2029; April 2030 - July 2032 [continues]. Be patient with matters of children in these periods: October 2026 - January 2027, running now; June 2027 - November 2027.
 
-What supports this plan: your house of intellect, with lord Saturn, which reads strong; What asks for preparation: your house of fortune, with lord Venus, which reads moderate; The running Saturn Mahadasha – Rahu Antardasha reads favourable for it.
+What supports this plan: your house of intellect, with lord Saturn, which reads strong; what asks for preparation: your house of fortune, with lord Venus, which reads moderate; the running Saturn Mahadasha – Rahu Antardasha reads mixed for it.
 
 With Saturn in the house of self: Keep a little time each day for children and listen to them calmly.
 
@@ -717,7 +717,7 @@ The fields of work that fit your chart best are writing, accounts and clerical w
 
 As noted above, the chart favours career direction in these periods: August 2029 - October 2029; April 2030 - May 2036 [continues]. Be patient with career direction in these periods: October 2026 - January 2027, running now; June 2027 - November 2027. These are also the periods given above for travel abroad, because the same dashas and transits apply to both.
 
-What supports this plan: your house of wealth, with lord Venus, which reads strong; What asks for preparation: your house of work, with lord Mercury, which reads mild; The running Saturn Mahadasha – Rahu Antardasha reads favourable for it.
+What supports this plan: your house of wealth, with lord Venus, which reads strong; what asks for preparation: your house of work, with lord Mercury, which reads mild; the running Saturn Mahadasha – Rahu Antardasha reads mixed for it.
 
 Amatyakaraka Mars, house of intellect: Mars as Amatyakaraka suits engineering, security, sport or demanding technical work.
 
@@ -763,7 +763,7 @@ February 2030 to April 2030, Mercury Mahadasha – Mercury Antardasha: a time to
 
 April 2030 to July 2032, Mercury Mahadasha – Mercury Antardasha: a favourable time to move ahead; your house of intellect, house of self and house of work come forward.
 
-July 2032 to July 2033, Mercury Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of work come forward.
+July 2032 to July 2033, Mercury Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of work comes forward.
 
 July 2033 to May 2036, Mercury Mahadasha – Venus Antardasha: a favourable time to move ahead; your house of home and comfort, house of wealth and house of fortune come forward.
 

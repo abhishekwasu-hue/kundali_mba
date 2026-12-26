@@ -8,9 +8,9 @@ import yaml
 from backend.app.part1 import build_part1
 from backend.app.service import compute, person_of
 from backend.narrator.composer import RulesNarrator
-from backend.narrator.depth_section import PLACES
+from backend.narrator.depth_section import PLACES, agreed
 from backend.narrator.trace import Trace
-from engine.depth import rules
+from engine.depth import compute_depth, rules
 from tools import interchangeability as ic
 
 LANGS = ic.LANGS
@@ -86,3 +86,25 @@ def test_interchangeability_over_random_charts():
     for lang, result in found.items():
         assert result["examples"] == [], f"{lang}: {result['score']}% {result['examples'][:5]}"
         assert result["with_form"] <= 5, lang  # sentences chosen by the form's answers, listed apart (B300)
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_a_goal_code_the_app_does_not_know_is_left_out(lang):
+    birth = ic.births(1, 5)[0]
+    data = ic.request(birth, lang)
+    person = person_of(data).model_copy(update={"goals": ["goal_no_such_code"], "goals_text": ""})
+    chart, _, report = compute(data.birth, ic.AS_OF)
+    text = str(RulesNarrator().narrate(chart, report, person, lang).model_dump())
+    assert "goal_no_such_code" not in text
+
+
+def test_a_period_is_not_read_as_favourable_and_its_opposite():
+    """The Antardasha table, held against the tone the plan prints for the same dates."""
+    for birth in ic.births(12, 7):
+        data = ic.request(birth, "en")
+        chart, _, report = compute(data.birth, ic.AS_OF)
+        for row in compute_depth(chart, ic.AS_OF)["antardashas"]:
+            seen = {t.tone for t in report.tones if t.start < row["end"] and t.end > row["start"]}
+            verdict = agreed(chart, row, report.tones)["verdict"]
+            assert not (verdict == "favourable" and "prepare" in seen)
+            assert not (verdict == "care" and "support" in seen)

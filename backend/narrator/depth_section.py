@@ -10,12 +10,15 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
+from backend.findings.windows import period_tone, tone_timeline
 from backend.narrator import qa
 from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.trace import Trace
 from backend.narrator.validator import contains, word_list
 from engine.constants import PLANETS
-from engine.depth import compute_depth, rules, weigh
+from engine.depth import compute_depth, load_settings, rules, weigh
+from engine.depth import houses as depth_houses
+from engine.depth.context import Context
 from engine.models import Chart
 
 PLACES = {
@@ -60,6 +63,15 @@ def usable(text: str, lang: str) -> bool:
 def _inline(text: str) -> str:
     """A rule text of several sentences read after one lead: the lead then covers all of it."""
     return text.strip().replace("। ", "; ").replace(". ", "; ")
+
+
+def agreed(chart: Chart, row: dict, tones=()) -> dict:
+    """The row's reading held against the tone the month and year plan prints for the same stretch (the dasha lords,
+    Saturn over the Moon). Where the two disagree the report says "mixed", never both "favourable" and its opposite."""
+    seen = {t.tone for t in tones if t.start < row["end"] and t.end > row["start"]}
+    seen = seen or {period_tone(chart, [row["md"], row["ad"]])}
+    against = {"favourable": "prepare", "care": "support"}.get(row["verdict"])
+    return {**row, "verdict": "mixed"} if against in seen else row
 
 
 def question_houses(questions) -> list[int]:
@@ -204,6 +216,9 @@ class _Writer:
                 lines.append(self.trace.add(line, x["condition_ids"], ids))
         return self.block("jaimini", lines, tables=[self.table(self.head("karaka", "planet", "degree", "sign"), rows)])
 
+    def overall(self, planet: str) -> str:
+        return self.v(self.d["strength"][planet]["verdict"])
+
     # -- S5, S7 --------------------------------------------------------------------------------------------------
     def strength(self) -> dict:
         by_planet = {a["planet"]: a for a in self.d["avasthas"]}
@@ -214,8 +229,10 @@ class _Writer:
             found = [a for a in by_planet.values() if a["avastha"] == state]
             if found:
                 who = ", ".join(
-                    self.p(a["planet"]) if self.chart.time_dependent else
-                    self.say("line", "who", p=self.p(a["planet"]), h=self.h(self.chart.planets[a["planet"]].house))
+                    self.say("line", "who_untimed", p=self.p(a["planet"]), v=self.overall(a["planet"]))
+                    if self.chart.time_dependent else
+                    self.say("line", "who", p=self.p(a["planet"]), h=self.h(self.chart.planets[a["planet"]].house),
+                             v=self.overall(a["planet"]))
                     for a in found
                 )  # fmt: skip
                 text, ids = self.once(found[0]["rule_ids"])
@@ -370,12 +387,21 @@ class _Writer:
         return self.block("timeline", [legend, *lines] if timed else lines, tables=[self.table(self.head(*keys), rows)])
 
 
-def build(chart: Chart, as_of, lang: str, trace: Trace, questions=(), windows=()) -> list[dict]:
+def build(chart: Chart, as_of, lang: str, trace: Trace, questions=(), windows=(), tones=()) -> list[dict]:
     """The depth blocks in printing order."""
     depth = compute_depth(chart, as_of, windows=windows)
+    if not chart.time_dependent:
+        tones = tones or tone_timeline(chart, as_of)
+        for key in ("antardashas", "pratyantars"):
+            depth[key] = [agreed(chart, row, tones) for row in depth[key]]
     w = _Writer(chart, depth, lang, trace, questions)
     blocks = [w.houses(), w.nakshatra(), w.jaimini(), w.strength(), w.antardasha(), w.pratyantar(), w.timeline()]
     return [b for b in blocks if b]
+
+
+def house_verdicts(chart: Chart, as_of) -> dict[int, str]:
+    """{house: strong | moderate | mild}, as the twelve-house table prints it."""
+    return {x["house"]: x["verdict"] for x in depth_houses.analyse(Context(chart, as_of, load_settings()))}
 
 
 def strength_factors(chart: Chart, lang: str) -> list[dict]:

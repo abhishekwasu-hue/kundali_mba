@@ -381,15 +381,15 @@ Rajyapada (A10) falls in Gemini, your house of partnership: Trade, consulting an
 
 ## Planet strength and avastha
 
-Sun (house of intellect), Jupiter (house of work): A planet in the prime state is placed to give its full result.
+Sun (house of intellect, strong overall), Jupiter (house of work, strong overall): A planet in the prime state is placed to give its full result.
 
-Rahu (house of spending and rest), Ketu (house of service and routine): In the youthful state a planet gives about half its result and grows with practice.
+Rahu (house of spending and rest, mild overall), Ketu (house of service and routine, mild overall): In the youthful state a planet gives about half its result and grows with practice.
 
-Mercury (house of home and comfort), Saturn (house of courage): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+Mercury (house of home and comfort, mild overall), Saturn (house of courage, strong overall): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
 
-Mars (house of transformation), Venus (house of home and comfort): The old state gives only slight outward results, with its worth lying in experience and counsel.
+Mars (house of transformation, mild overall), Venus (house of home and comfort, strong overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Moon (house of transformation): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Moon (house of transformation, moderate overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -491,7 +491,7 @@ Saturn is in your house of courage, moolatrikona, 10 from the Mahadasha lord, ru
 
 Saturn is in your house of courage, moolatrikona, 10 from the Mahadasha lord, ruling your house of wealth, house of courage, strong in strength: If money or marriage themes meet this heaviness, watch health closely and consult a doctor early.
 
-Ketu Mahadasha – Saturn Antardasha, Saturn being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Ketu Mahadasha – Saturn Antardasha, Saturn being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Ketu Mahadasha – Saturn Antardasha, Saturn being in your house of courage, a step to take: Grow your property in your home town through patient, legal steps.
 
@@ -513,8 +513,8 @@ Ketu Mahadasha – Mercury Antardasha, Mercury being in your house of home and c
 | Mercury Mahadasha – Ketu Antardasha | 28 February 2013 | 25 February 2014 | needs care |
 | Mercury Mahadasha – Venus Antardasha | 25 February 2014 | 26 December 2016 | favourable |
 | Mercury Mahadasha – Sun Antardasha | 26 December 2016 | 2 November 2017 | favourable |
-| Mercury Mahadasha – Moon Antardasha | 2 November 2017 | 3 April 2019 | favourable |
-| Mercury Mahadasha – Mars Antardasha | 3 April 2019 | 30 March 2020 | needs care |
+| Mercury Mahadasha – Moon Antardasha | 2 November 2017 | 3 April 2019 | mixed |
+| Mercury Mahadasha – Mars Antardasha | 3 April 2019 | 30 March 2020 | mixed |
 | Mercury Mahadasha – Rahu Antardasha | 30 March 2020 | 18 October 2022 | needs care |
 | Mercury Mahadasha – Jupiter Antardasha | 18 October 2022 | 23 January 2025 | favourable |
 | Mercury Mahadasha – Saturn Antardasha | 23 January 2025 | 3 October 2027 | favourable |
@@ -522,10 +522,10 @@ Ketu Mahadasha – Mercury Antardasha, Mercury being in your house of home and c
 | Ketu Mahadasha – Venus Antardasha | 29 February 2028 | 30 April 2029 | favourable |
 | Ketu Mahadasha – Sun Antardasha | 30 April 2029 | 5 September 2029 | favourable |
 | Ketu Mahadasha – Moon Antardasha | 5 September 2029 | 6 April 2030 | mixed |
-| Ketu Mahadasha – Mars Antardasha | 6 April 2030 | 2 September 2030 | needs care |
+| Ketu Mahadasha – Mars Antardasha | 6 April 2030 | 2 September 2030 | mixed |
 | Ketu Mahadasha – Rahu Antardasha | 2 September 2030 | 21 September 2031 | needs care |
-| Ketu Mahadasha – Jupiter Antardasha | 21 September 2031 | 27 August 2032 | favourable |
-| Ketu Mahadasha – Saturn Antardasha | 27 August 2032 | 5 October 2033 | favourable |
+| Ketu Mahadasha – Jupiter Antardasha | 21 September 2031 | 27 August 2032 | mixed |
+| Ketu Mahadasha – Saturn Antardasha | 27 August 2032 | 5 October 2033 | mixed |
 | Ketu Mahadasha – Mercury Antardasha | 5 October 2033 | 3 October 2034 | needs care |
 
 ## Pratyantar periods of the coming months
@@ -558,27 +558,27 @@ Ketu Mahadasha – Ketu Antardasha – Sun Pratyantar dasha, Sun being in your h
 |---|---|---|---|
 | Mercury Mahadasha – Saturn Antardasha – Jupiter Pratyantar dasha | 25 May 2027 | 3 October 2027 | favourable |
 | Ketu Mahadasha – Ketu Antardasha – Ketu Pratyantar dasha | 3 October 2027 | 12 October 2027 | needs care |
-| Ketu Mahadasha – Ketu Antardasha – Venus Pratyantar dasha | 12 October 2027 | 5 November 2027 | favourable |
-| Ketu Mahadasha – Ketu Antardasha – Sun Pratyantar dasha | 5 November 2027 | 13 November 2027 | favourable |
+| Ketu Mahadasha – Ketu Antardasha – Venus Pratyantar dasha | 12 October 2027 | 5 November 2027 | mixed |
+| Ketu Mahadasha – Ketu Antardasha – Sun Pratyantar dasha | 5 November 2027 | 13 November 2027 | mixed |
 | Ketu Mahadasha – Ketu Antardasha – Moon Pratyantar dasha | 13 November 2027 | 25 November 2027 | needs care |
 | Ketu Mahadasha – Ketu Antardasha – Mars Pratyantar dasha | 25 November 2027 | 4 December 2027 | needs care |
 | Ketu Mahadasha – Ketu Antardasha – Rahu Pratyantar dasha | 4 December 2027 | 26 December 2027 | needs care |
-| Ketu Mahadasha – Ketu Antardasha – Jupiter Pratyantar dasha | 26 December 2027 | 15 January 2028 | favourable |
-| Ketu Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha | 15 January 2028 | 8 February 2028 | favourable |
+| Ketu Mahadasha – Ketu Antardasha – Jupiter Pratyantar dasha | 26 December 2027 | 15 January 2028 | mixed |
+| Ketu Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha | 15 January 2028 | 8 February 2028 | mixed |
 | Ketu Mahadasha – Ketu Antardasha – Mercury Pratyantar dasha | 8 February 2028 | 29 February 2028 | needs care |
 | Ketu Mahadasha – Venus Antardasha – Venus Pratyantar dasha | 29 February 2028 | 10 May 2028 | favourable |
 | Ketu Mahadasha – Venus Antardasha – Sun Pratyantar dasha | 10 May 2028 | 31 May 2028 | favourable |
 | Ketu Mahadasha – Venus Antardasha – Moon Pratyantar dasha | 31 May 2028 | 6 July 2028 | favourable |
-| Ketu Mahadasha – Venus Antardasha – Mars Pratyantar dasha | 6 July 2028 | 31 July 2028 | needs care |
-| Ketu Mahadasha – Venus Antardasha – Rahu Pratyantar dasha | 31 July 2028 | 3 October 2028 | needs care |
+| Ketu Mahadasha – Venus Antardasha – Mars Pratyantar dasha | 6 July 2028 | 31 July 2028 | mixed |
+| Ketu Mahadasha – Venus Antardasha – Rahu Pratyantar dasha | 31 July 2028 | 3 October 2028 | mixed |
 | Ketu Mahadasha – Venus Antardasha – Jupiter Pratyantar dasha | 3 October 2028 | 28 November 2028 | favourable |
 | Ketu Mahadasha – Venus Antardasha – Saturn Pratyantar dasha | 28 November 2028 | 4 February 2029 | favourable |
-| Ketu Mahadasha – Venus Antardasha – Mercury Pratyantar dasha | 4 February 2029 | 5 April 2029 | needs care |
-| Ketu Mahadasha – Venus Antardasha – Ketu Pratyantar dasha | 5 April 2029 | 30 April 2029 | needs care |
+| Ketu Mahadasha – Venus Antardasha – Mercury Pratyantar dasha | 4 February 2029 | 5 April 2029 | mixed |
+| Ketu Mahadasha – Venus Antardasha – Ketu Pratyantar dasha | 5 April 2029 | 30 April 2029 | mixed |
 | Ketu Mahadasha – Sun Antardasha – Sun Pratyantar dasha | 30 April 2029 | 6 May 2029 | favourable |
-| Ketu Mahadasha – Sun Antardasha – Moon Pratyantar dasha | 6 May 2029 | 17 May 2029 | needs care |
-| Ketu Mahadasha – Sun Antardasha – Mars Pratyantar dasha | 17 May 2029 | 25 May 2029 | needs care |
-| Ketu Mahadasha – Sun Antardasha – Rahu Pratyantar dasha | 25 May 2029 | 13 June 2029 | needs care |
+| Ketu Mahadasha – Sun Antardasha – Moon Pratyantar dasha | 6 May 2029 | 17 May 2029 | mixed |
+| Ketu Mahadasha – Sun Antardasha – Mars Pratyantar dasha | 17 May 2029 | 25 May 2029 | mixed |
+| Ketu Mahadasha – Sun Antardasha – Rahu Pratyantar dasha | 25 May 2029 | 13 June 2029 | mixed |
 
 ## The next ten years
 
@@ -693,7 +693,7 @@ With Mercury in the house of home and comfort: Your chart gives good support to 
 
 In the birth chart Mercury is under strain, so prepare more and do not rush. As noted above, the chart favours marriage and partnership in these periods: October 2022 - October 2027, running now; February 2028 - April 2029; September 2031 - May 2032.
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of wealth, with lord Saturn, which reads strong; What asks for preparation: your house of partnership, with lord Mercury, which reads mild; The running Mercury Mahadasha – Saturn Antardasha reads favourable for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of wealth, with lord Saturn, which reads strong; what asks for preparation: your house of partnership, with lord Mercury, which reads mild; the running Mercury Mahadasha – Saturn Antardasha reads favourable for it.
 
 Darakaraka Moon, house of transformation: A Moon Darakaraka points to a sensitive, caring partner.
 
@@ -709,7 +709,7 @@ With Mars in the house of transformation: Your chart supports further study. In 
 
 The chart favours study in these periods: October 2022 - October 2027, running now; February 2028 - September 2029; April 2030 - September 2030. A favourable stretch does fall within the time you asked about.
 
-What supports this plan: your house of wealth, with lord Saturn, which reads strong; What asks for preparation: your house of intellect, with lord Mars, which reads mild; The running Mercury Mahadasha – Saturn Antardasha reads favourable for it.
+What supports this plan: your house of wealth, with lord Saturn, which reads strong; what asks for preparation: your house of intellect, with lord Mars, which reads mild; the running Mercury Mahadasha – Saturn Antardasha reads favourable for it.
 
 With Mars in the house of transformation: Pick one subject and keep three fixed study slots a week.
 
@@ -721,7 +721,7 @@ With Jupiter in the house of work: A steady routine suits you well. With Jupiter
 
 As noted above, the chart favours starting a new healthy habit in these periods: February 2028 - September 2029; September 2031 - May 2032.
 
-What supports this plan: your house of service and routine, with lord Venus, which reads strong; The running Mercury Mahadasha – Saturn Antardasha reads favourable for it.
+What supports this plan: your house of service and routine, with lord Venus, which reads strong; the running Mercury Mahadasha – Saturn Antardasha reads favourable for it.
 
 With Jupiter in the house of work: Choose one small habit this week, and see a doctor for any symptom.
 
@@ -759,11 +759,11 @@ February 2028 to April 2029, Ketu Mahadasha – Venus Antardasha: a favourable t
 
 April 2029 to September 2029, Ketu Mahadasha – Sun Antardasha: a favourable time to move ahead; your house of intellect and house of fortune come forward.
 
-September 2029 to April 2030, Ketu Mahadasha – Moon Antardasha: a time to prepare and plan; your house of transformation come forward.
+September 2029 to April 2030, Ketu Mahadasha – Moon Antardasha: a time to prepare and plan; your house of transformation comes forward.
 
 April 2030 to September 2030, Ketu Mahadasha – Mars Antardasha: a favourable time to move ahead; your house of transformation, house of intellect and house of spending and rest come forward.
 
-September 2030 to September 2031, Ketu Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of spending and rest come forward.
+September 2030 to September 2031, Ketu Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of spending and rest comes forward.
 
 September 2031 to May 2032, Ketu Mahadasha – Jupiter Antardasha: a favourable time to move ahead; your house of work, house of self and house of home and comfort come forward.
 

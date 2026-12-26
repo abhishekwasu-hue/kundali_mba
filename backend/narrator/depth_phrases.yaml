@@ -73,6 +73,7 @@ line:
     en: The birth time is not known, so houses are counted from the Moon sign.
   lead: {mr: "{lead}: {text}", hi: "{lead}: {text}", en: "{lead}: {text}"}
   house_lead: {mr: "{p} {placed}ात असल्याने", hi: "{p} के {placed} में होने से", en: "With {p} in the {placed}"}
+  by_bindus: {mr: "{lead}, बिंदूंच्या दृष्टीने", hi: "{lead}, बिंदुओं के आधार पर", en: "{lead}, going by its bindus"}
   act_lead: {mr: "{lead} - करण्याजोगे", hi: "{lead} - करने योग्य", en: "{lead}, a step to take"}
   placed_in: {mr: "{label}, {p} {house}ात असताना", hi: "{label}, {p} के {house} में रहते", en: "{label}, {p} being in your {house}"}
   act_for: {mr: "{h} साठी", hi: "{h} के लिए", en: "for the {h}"}
@@ -91,7 +92,8 @@ line:
     hi: "अंश बहुत पास होने से {list} का कारक-क्रम जन्म-समय पर निर्भर है।"
     en: "The degrees are so close that the karaka order of {list} depends on the birth time."
   avastha: {mr: "{who}: {text}", hi: "{who}: {text}", en: "{who}: {text}"}
-  who: {mr: "{p} ({h})", hi: "{p} ({h})", en: "{p} ({h})"}
+  who: {mr: "{p} ({h}, एकूण बल {v})", hi: "{p} ({h}, कुल बल {v})", en: "{p} ({h}, {v} overall)"}
+  who_untimed: {mr: "{p} (एकूण बल {v})", hi: "{p} (कुल बल {v})", en: "{p} ({v} overall)"}
   ad_why:
     mr: "{p} {facts}"
     hi: "{p} {facts}"
@@ -150,6 +152,8 @@ report:
   month: {mr: "{span}, {dasha}: {tone}; {houses} यांकडे लक्ष द्या.", hi: "{span}, {dasha}: {tone}; {houses} पर ध्यान दें।", en: "{span}, {dasha}: {tone}; give attention to your {houses}."}
   month_same: {mr: "{span}, {dasha} सुरूच: {tone}.", hi: "{span}, {dasha} जारी: {tone}।", en: "{span}, {dasha} continues: {tone}."}
   phase: {mr: "{start} ते {end}, {dasha}: {tone}; {houses} पुढे येतात.", hi: "{start} से {end}, {dasha}: {tone}; {houses} आगे आते हैं।", en: "{start} to {end}, {dasha}: {tone}; your {houses} come forward."}
+  phase_one: {mr: "{start} ते {end}, {dasha}: {tone}; {houses} पुढे येते.", hi: "{start} से {end}, {dasha}: {tone}; {houses} आगे आता है।", en: "{start} to {end}, {dasha}: {tone}; your {houses} comes forward."}
+  month_one: {mr: "{span}, {dasha}: {tone}; {houses} याकडे लक्ष द्या.", hi: "{span}, {dasha}: {tone}; {houses} पर ध्यान दें।", en: "{span}, {dasha}: {tone}; give attention to your {houses}."}
   month_moon: {mr: "चंद्रराशी {sign} पासून पाहता, {span}: {tone}.", hi: "चंद्र राशि {sign} से देखने पर, {span}: {tone}।", en: "Seen from your Moon in {sign}, {span}: {tone}."}
   situation: {mr: "तुम्ही सांगितलेली सध्याची स्थिती - {what} - या प्रश्नाशी जोडून पाहिली आहे: {h}ाचा स्वामी {p} {placed}ात आहे.", hi: "आपकी बताई मौजूदा स्थिति - {what} - को इस प्रश्न से जोड़कर देखा है: {h} का स्वामी {p} {placed} में है।", en: "Read against what you told us ({what}): {p}, lord of your {h}, sits in the {placed}."}
   goal: {mr: "ध्येय: {goal}", hi: "लक्ष्य: {goal}", en: "goal: {goal}"}

@@ -399,15 +399,15 @@ Darapada (A7) falls in Gemini, your house of work: Partnership can be a visible 
 
 ## Planet strength and avastha
 
-Mercury (house of courage), Saturn (house of service and routine): A planet in the prime state is placed to give its full result.
+Mercury (house of courage, moderate overall), Saturn (house of service and routine, strong overall): A planet in the prime state is placed to give its full result.
 
-Sun (house of courage): In the youthful state a planet gives about half its result and grows with practice.
+Sun (house of courage, moderate overall): In the youthful state a planet gives about half its result and grows with practice.
 
-Moon (house of partnership), Jupiter (house of work): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+Moon (house of partnership, moderate overall), Jupiter (house of work, moderate overall): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
 
-Mars (house of home and comfort), Rahu (house of fortune), Ketu (house of courage): The old state gives only slight outward results, with its worth lying in experience and counsel.
+Mars (house of home and comfort, strong overall), Rahu (house of fortune, moderate overall), Ketu (house of courage, strong overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Venus (house of intellect): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Venus (house of intellect, strong overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -431,7 +431,7 @@ Ketu is in your house of courage, exalted, 7 from the Mahadasha lord, linked wit
 
 Rahu Mahadasha – Ketu Antardasha, Ketu being in your house of courage: matters of this period: travel.
 
-Rahu Mahadasha – Ketu Antardasha, Ketu being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Rahu Mahadasha – Ketu Antardasha, Ketu being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Rahu Mahadasha – Ketu Antardasha, Ketu being in your house of courage, a step to take: Accept recognition modestly and put part of any gain into safe savings.
 
@@ -443,7 +443,7 @@ Venus is in your house of intellect, friendly sign, 9 from the Mahadasha lord, r
 
 Rahu Mahadasha – Venus Antardasha, Venus being in your house of intellect: matters of this period: partnership.
 
-Rahu Mahadasha – Venus Antardasha, Venus being in your house of intellect: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Rahu Mahadasha – Venus Antardasha, Venus being in your house of intellect: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Rahu Mahadasha – Venus Antardasha, Venus being in your house of intellect, a step to take: Choose the home or vehicle upgrade only after comparing the full running cost.
 
@@ -573,10 +573,10 @@ Jupiter Mahadasha – Rahu Antardasha, Rahu being in your house of fortune, a st
 |---|---|---|---|
 | Rahu Mahadasha – Rahu Antardasha | 3 January 2016 | 15 September 2018 | favourable |
 | Rahu Mahadasha – Jupiter Antardasha | 15 September 2018 | 8 February 2021 | mixed |
-| Rahu Mahadasha – Saturn Antardasha | 8 February 2021 | 16 December 2023 | favourable |
+| Rahu Mahadasha – Saturn Antardasha | 8 February 2021 | 16 December 2023 | mixed |
 | Rahu Mahadasha – Mercury Antardasha | 16 December 2023 | 4 July 2026 | mixed |
-| Rahu Mahadasha – Ketu Antardasha | 4 July 2026 | 22 July 2027 | favourable |
-| Rahu Mahadasha – Venus Antardasha | 22 July 2027 | 22 July 2030 | favourable |
+| Rahu Mahadasha – Ketu Antardasha | 4 July 2026 | 22 July 2027 | mixed |
+| Rahu Mahadasha – Venus Antardasha | 22 July 2027 | 22 July 2030 | mixed |
 | Rahu Mahadasha – Sun Antardasha | 22 July 2030 | 16 June 2031 | favourable |
 | Rahu Mahadasha – Moon Antardasha | 16 June 2031 | 15 December 2032 | favourable |
 | Rahu Mahadasha – Mars Antardasha | 15 December 2032 | 2 January 2034 | favourable |
@@ -620,11 +620,11 @@ Rahu Mahadasha – Ketu Antardasha – Mercury Pratyantar dasha, Mercury being i
 |---|---|---|---|
 | Rahu Mahadasha – Ketu Antardasha – Rahu Pratyantar dasha | 11 December 2026 | 6 February 2027 | mixed |
 | Rahu Mahadasha – Ketu Antardasha – Jupiter Pratyantar dasha | 6 February 2027 | 29 March 2027 | needs care |
-| Rahu Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha | 29 March 2027 | 29 May 2027 | favourable |
+| Rahu Mahadasha – Ketu Antardasha – Saturn Pratyantar dasha | 29 March 2027 | 29 May 2027 | mixed |
 | Rahu Mahadasha – Ketu Antardasha – Mercury Pratyantar dasha | 29 May 2027 | 22 July 2027 | needs care |
-| Rahu Mahadasha – Venus Antardasha – Venus Pratyantar dasha | 22 July 2027 | 21 January 2028 | favourable |
+| Rahu Mahadasha – Venus Antardasha – Venus Pratyantar dasha | 22 July 2027 | 21 January 2028 | mixed |
 | Rahu Mahadasha – Venus Antardasha – Sun Pratyantar dasha | 21 January 2028 | 16 March 2028 | needs care |
-| Rahu Mahadasha – Venus Antardasha – Moon Pratyantar dasha | 16 March 2028 | 15 June 2028 | favourable |
+| Rahu Mahadasha – Venus Antardasha – Moon Pratyantar dasha | 16 March 2028 | 15 June 2028 | mixed |
 | Rahu Mahadasha – Venus Antardasha – Mars Pratyantar dasha | 15 June 2028 | 18 August 2028 | mixed |
 | Rahu Mahadasha – Venus Antardasha – Rahu Pratyantar dasha | 18 August 2028 | 29 January 2029 | mixed |
 
@@ -739,7 +739,7 @@ With Mercury in the house of courage: Your chart supports a change of job or a s
 
 The chart favours a job change or promotion in these periods: August 2029 - October 2029; April 2030 - September 2038 [continues]. Be patient with a job change or promotion in these periods: October 2026 - January 2027, running now; June 2027 - November 2027.
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of service and routine, with lord Saturn, which reads strong; What asks for preparation: your house of work, with lord Mercury, which reads moderate; The running Rahu Mahadasha – Ketu Antardasha reads favourable for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of service and routine, with lord Saturn, which reads strong; what asks for preparation: your house of work, with lord Mercury, which reads moderate; the running Rahu Mahadasha – Ketu Antardasha reads mixed for it.
 
 Amatyakaraka Mars, house of home and comfort: Mars as Amatyakaraka suits engineering, security, sport or demanding technical work.
 
@@ -753,7 +753,7 @@ With Jupiter in the house of work: A business is possible, but start small and s
 
 The chart favours business in these periods: August 2029 - October 2029; April 2030 - September 2038 [continues]. Be patient with business in these periods: October 2026 - January 2027, running now; June 2027 - November 2027. These are also the periods given above for a job change or promotion, because the same dashas and transits apply to both.
 
-What supports this plan: your house of gains, with lord Moon, which reads moderate; What asks for preparation: your house of work, with lord Mercury, which reads moderate; The running Rahu Mahadasha – Ketu Antardasha reads favourable for it.
+What supports this plan: your house of gains, with lord Moon, which reads moderate; what asks for preparation: your house of work, with lord Mercury, which reads moderate; the running Rahu Mahadasha – Ketu Antardasha reads mixed for it.
 
 With Jupiter in the house of work: Write the plan, test it on a few paying customers and take professional advice.
 
@@ -765,7 +765,7 @@ With Venus in the house of intellect: With a plan, your income and savings can g
 
 The chart favours money and savings in these periods: August 2029 - October 2029; April 2030 - September 2038 [continues]. Be patient with money and savings in these periods: October 2026 - January 2027, running now; June 2027 - November 2027.
 
-What supports this plan: your house of intellect, with lord Saturn, which reads strong; What asks for preparation: your house of gains, with lord Moon, which reads moderate; The running Rahu Mahadasha – Ketu Antardasha reads favourable for it.
+What supports this plan: your house of intellect, with lord Saturn, which reads strong; what asks for preparation: your house of gains, with lord Moon, which reads moderate; the running Rahu Mahadasha – Ketu Antardasha reads mixed for it.
 
 With Venus in the house of intellect: From this month, set aside a fixed amount as income arrives and note your spending.
 

@@ -8,11 +8,11 @@ Your lagna is Gemini, your Moon sign is Capricorn and your nakshatra is Dhanisht
 
 ### Three strengths
 
-With Mars in the house of wealth: The house of gains has the most support in your chart; it stands for this: income, friends and hopes.
+With Jupiter in the house of courage: The house of work has the most support in your chart; it stands for this: profession, position and standing at work.
 
-With Jupiter in the house of courage: Next comes the house of work, which covers profession, position and standing at work.
+With Venus in the house of self: Next comes the house of spending and rest, which covers spending, foreign lands and solitude.
 
-With Venus in the house of self: A third support is the house of spending and rest, meaning spending, foreign lands and solitude.
+With Sun in the house of self: A third support is the house of courage, meaning courage, brothers and sisters, short journeys.
 
 ### The time you are in
 
@@ -391,13 +391,13 @@ Darapada (A7) falls in Aries, your house of gains: Partnerships can produce regu
 
 ## Planet strength and avastha
 
-Mercury (house of spending and rest), Saturn (house of service and routine): A planet in the prime state is placed to give its full result.
+Mercury (house of spending and rest, moderate overall), Saturn (house of service and routine, moderate overall): A planet in the prime state is placed to give its full result.
 
-Sun (house of self), Moon (house of transformation): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+Sun (house of self, moderate overall), Moon (house of transformation, mild overall): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
 
-Venus (house of self): The old state gives only slight outward results, with its worth lying in experience and counsel.
+Venus (house of self, strong overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Mars (house of wealth), Jupiter (house of courage), Rahu (house of intellect), Ketu (house of gains): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Mars (house of wealth, mild overall), Jupiter (house of courage, moderate overall), Rahu (house of intellect, mild overall), Ketu (house of gains, moderate overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -421,7 +421,7 @@ Rahu is in your house of intellect, 6 from the Mahadasha lord, mild in strength:
 
 Mercury Mahadasha – Rahu Antardasha, Rahu being in your house of intellect: matters of this period: work.
 
-Mercury Mahadasha – Rahu Antardasha, Rahu being in your house of intellect: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Mercury Mahadasha – Rahu Antardasha, Rahu being in your house of intellect: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Mercury Mahadasha – Rahu Antardasha, Rahu being in your house of intellect, a step to take: Request a meeting with someone who can sponsor your next step.
 
@@ -477,7 +477,7 @@ Moon is in your house of transformation, 10 from the Mahadasha lord, ruling your
 
 Ketu Mahadasha – Moon Antardasha, Moon being in your house of transformation: matters of this period: state of mind, property.
 
-Ketu Mahadasha – Moon Antardasha, Moon being in your house of transformation: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+Ketu Mahadasha – Moon Antardasha, Moon being in your house of transformation: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Ketu Mahadasha – Moon Antardasha, Moon being in your house of transformation, a step to take: Start a garden, dairy or water-saving project with proper advice.
 
@@ -509,7 +509,7 @@ Jupiter is in your house of courage, friendly sign, 5 from the Mahadasha lord, r
 
 Ketu Mahadasha – Jupiter Antardasha, Jupiter being in your house of courage: matters of this period: learning.
 
-Ketu Mahadasha – Jupiter Antardasha, Jupiter being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Ketu Mahadasha – Jupiter Antardasha, Jupiter being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Ketu Mahadasha – Jupiter Antardasha, Jupiter being in your house of courage, a step to take: Tackle the hardest opposition with facts and an ethical stance.
 
@@ -541,18 +541,18 @@ Ketu Mahadasha – Mercury Antardasha, Mercury being in your house of spending a
 | Mercury Mahadasha – Ketu Antardasha | 24 April 2019 | 20 April 2020 | mixed |
 | Mercury Mahadasha – Venus Antardasha | 20 April 2020 | 19 February 2023 | favourable |
 | Mercury Mahadasha – Sun Antardasha | 19 February 2023 | 26 December 2023 | favourable |
-| Mercury Mahadasha – Moon Antardasha | 26 December 2023 | 27 May 2025 | needs care |
-| Mercury Mahadasha – Mars Antardasha | 27 May 2025 | 24 May 2026 | needs care |
-| Mercury Mahadasha – Rahu Antardasha | 24 May 2026 | 11 December 2028 | needs care |
+| Mercury Mahadasha – Moon Antardasha | 26 December 2023 | 27 May 2025 | mixed |
+| Mercury Mahadasha – Mars Antardasha | 27 May 2025 | 24 May 2026 | mixed |
+| Mercury Mahadasha – Rahu Antardasha | 24 May 2026 | 11 December 2028 | mixed |
 | Mercury Mahadasha – Jupiter Antardasha | 11 December 2028 | 18 March 2031 | favourable |
 | Mercury Mahadasha – Saturn Antardasha | 18 March 2031 | 26 November 2033 | favourable |
 | Ketu Mahadasha – Ketu Antardasha | 26 November 2033 | 24 April 2034 | favourable |
 | Ketu Mahadasha – Venus Antardasha | 24 April 2034 | 24 June 2035 | favourable |
 | Ketu Mahadasha – Sun Antardasha | 24 June 2035 | 30 October 2035 | favourable |
-| Ketu Mahadasha – Moon Antardasha | 30 October 2035 | 30 May 2036 | needs care |
-| Ketu Mahadasha – Mars Antardasha | 30 May 2036 | 26 October 2036 | needs care |
+| Ketu Mahadasha – Moon Antardasha | 30 October 2035 | 30 May 2036 | mixed |
+| Ketu Mahadasha – Mars Antardasha | 30 May 2036 | 26 October 2036 | mixed |
 | Ketu Mahadasha – Rahu Antardasha | 26 October 2036 | 13 November 2037 | needs care |
-| Ketu Mahadasha – Jupiter Antardasha | 13 November 2037 | 20 October 2038 | favourable |
+| Ketu Mahadasha – Jupiter Antardasha | 13 November 2037 | 20 October 2038 | mixed |
 | Ketu Mahadasha – Saturn Antardasha | 20 October 2038 | 29 November 2039 | mixed |
 | Ketu Mahadasha – Mercury Antardasha | 29 November 2039 | 25 November 2040 | mixed |
 
@@ -584,13 +584,13 @@ Mercury Mahadasha – Rahu Antardasha – Venus Pratyantar dasha, Venus being in
 
 | Period | From | To | Reading |
 |---|---|---|---|
-| Mercury Mahadasha – Rahu Antardasha – Saturn Pratyantar dasha | 12 February 2027 | 9 July 2027 | needs care |
+| Mercury Mahadasha – Rahu Antardasha – Saturn Pratyantar dasha | 12 February 2027 | 9 July 2027 | mixed |
 | Mercury Mahadasha – Rahu Antardasha – Mercury Pratyantar dasha | 9 July 2027 | 18 November 2027 | favourable |
 | Mercury Mahadasha – Rahu Antardasha – Ketu Pratyantar dasha | 18 November 2027 | 12 January 2028 | mixed |
 | Mercury Mahadasha – Rahu Antardasha – Venus Pratyantar dasha | 12 January 2028 | 15 June 2028 | favourable |
-| Mercury Mahadasha – Rahu Antardasha – Sun Pratyantar dasha | 15 June 2028 | 1 August 2028 | needs care |
-| Mercury Mahadasha – Rahu Antardasha – Moon Pratyantar dasha | 1 August 2028 | 17 October 2028 | needs care |
-| Mercury Mahadasha – Rahu Antardasha – Mars Pratyantar dasha | 17 October 2028 | 11 December 2028 | needs care |
+| Mercury Mahadasha – Rahu Antardasha – Sun Pratyantar dasha | 15 June 2028 | 1 August 2028 | mixed |
+| Mercury Mahadasha – Rahu Antardasha – Moon Pratyantar dasha | 1 August 2028 | 17 October 2028 | mixed |
+| Mercury Mahadasha – Rahu Antardasha – Mars Pratyantar dasha | 17 October 2028 | 11 December 2028 | mixed |
 | Mercury Mahadasha – Jupiter Antardasha – Jupiter Pratyantar dasha | 11 December 2028 | 31 March 2029 | favourable |
 | Mercury Mahadasha – Jupiter Antardasha – Saturn Pratyantar dasha | 31 March 2029 | 9 August 2029 | favourable |
 
@@ -705,7 +705,7 @@ With Jupiter in the house of courage: Yes, your chart supports travel or a stay 
 
 The chart favours travel abroad in these periods: April 2020 - November 2033 [continues], running now.
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of work, with lord Jupiter, which reads strong; What asks for preparation: your house of courage, with lord Sun, which reads moderate; The running Mercury Mahadasha – Rahu Antardasha reads needs care for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of work, with lord Jupiter, which reads strong; what asks for preparation: your house of courage, with lord Sun, which reads moderate; the running Mercury Mahadasha – Rahu Antardasha reads mixed for it.
 
 With Jupiter in the house of courage: Check your passport, eligibility and budget now.
 
@@ -717,7 +717,7 @@ With Venus in the house of self: Your chart is supportive for matters of childre
 
 The chart favours matters of children in these periods: December 2023 - June 2035 [continues], running now.
 
-What supports this plan: your house of intellect, with lord Venus, which reads strong; What asks for preparation: your house of wealth, with lord Moon, which reads mild; The running Mercury Mahadasha – Rahu Antardasha reads needs care for it.
+What supports this plan: your house of intellect, with lord Venus, which reads strong; what asks for preparation: your house of wealth, with lord Moon, which reads mild; the running Mercury Mahadasha – Rahu Antardasha reads mixed for it.
 
 With Venus in the house of self: Keep a little time each day for children and listen to them calmly.
 
@@ -729,7 +729,7 @@ The fields of work that fit your chart best are teaching and guidance, law and s
 
 As noted above, the chart favours career direction in these periods: February 2023 - April 2034 [continues], running now.
 
-What supports this plan: your house of work, with lord Jupiter, which reads strong; What asks for preparation: your house of wealth, with lord Moon, which reads mild; The running Mercury Mahadasha – Rahu Antardasha reads needs care for it.
+What supports this plan: your house of work, with lord Jupiter, which reads strong; what asks for preparation: your house of wealth, with lord Moon, which reads mild; the running Mercury Mahadasha – Rahu Antardasha reads mixed for it.
 
 Amatyakaraka Moon, house of transformation: A Moon Amatyakaraka draws you to work of care, public contact and nurturing.
 
@@ -765,13 +765,13 @@ May 2028, Mercury Mahadasha – Rahu Antardasha – Venus Pratyantar dasha conti
 
 ## Coming years
 
-May 2026 to December 2028, Mercury Mahadasha – Rahu Antardasha: a favourable time to move ahead; your house of intellect come forward.
+May 2026 to December 2028, Mercury Mahadasha – Rahu Antardasha: a favourable time to move ahead; your house of intellect comes forward.
 
 December 2028 to March 2031, Mercury Mahadasha – Jupiter Antardasha: a favourable time to move ahead; your house of courage, house of partnership and house of work come forward.
 
 March 2031 to November 2033, Mercury Mahadasha – Saturn Antardasha: a favourable time to move ahead; your house of service and routine, house of transformation and house of fortune come forward.
 
-November 2033 to April 2034, Ketu Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of gains come forward.
+November 2033 to April 2034, Ketu Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of gains comes forward.
 
 April 2034 to June 2035, Ketu Mahadasha – Venus Antardasha: a favourable time to move ahead; your house of self, house of intellect and house of spending and rest come forward.
 

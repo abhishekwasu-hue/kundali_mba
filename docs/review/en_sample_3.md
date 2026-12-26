@@ -96,7 +96,7 @@ With Jupiter in the house of wealth: Yes, your chart supports a business of your
 
 In the birth chart Mercury is under strain, so prepare more and do not rush. The chart favours business in these periods: January 2015 - May 2032 [continues], running now.
 
-Read against what you told us (Farming; goal: Business start, Health and fitness): Jupiter, lord of your house of partnership, sits in the house of wealth. What supports this plan: your house of partnership, with lord Jupiter, which reads strong; What asks for preparation: your house of gains, with lord Mars, which reads mild; The running Saturn Mahadasha – Mercury Antardasha reads needs care for it.
+Read against what you told us (Farming; goal: Business start, Health and fitness): Jupiter, lord of your house of partnership, sits in the house of wealth. What supports this plan: your house of partnership, with lord Jupiter, which reads strong; what asks for preparation: your house of gains, with lord Mars, which reads mild; the running Saturn Mahadasha – Mercury Antardasha reads mixed for it.
 
 Amatyakaraka Moon, house of service and routine: A Moon Amatyakaraka draws you to work of care, public contact and nurturing.
 
@@ -138,7 +138,7 @@ November 2027, Saturn Mahadasha – Mercury Antardasha – Rahu Pratyantar dasha
 
 March 2026 to November 2028, Saturn Mahadasha – Mercury Antardasha: a favourable time to move ahead; your house of fortune, house of self and house of home and comfort come forward.
 
-November 2028 to January 2030, Saturn Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of home and comfort come forward.
+November 2028 to January 2030, Saturn Mahadasha – Ketu Antardasha: a favourable time to move ahead; your house of home and comfort comes forward.
 
 January 2030 to May 2032, Saturn Mahadasha – Venus Antardasha: a favourable time to move ahead; your house of work, house of intellect and house of spending and rest come forward.
 

@@ -387,15 +387,15 @@ Darapada (A7) falls in Leo, your house of work: Partnership can be a visible par
 
 ## Planet strength and avastha
 
-Venus (house of work): A planet in the prime state is placed to give its full result.
+Venus (house of work, moderate overall): A planet in the prime state is placed to give its full result.
 
-Moon (house of courage): In the youthful state a planet gives about half its result and grows with practice.
+Moon (house of courage, moderate overall): In the youthful state a planet gives about half its result and grows with practice.
 
-Sun (house of gains): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+Sun (house of gains, mild overall): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
 
-Mars (house of home and comfort), Mercury (house of gains), Saturn (house of self), Rahu (house of self), Ketu (house of partnership): The old state gives only slight outward results, with its worth lying in experience and counsel.
+Mars (house of home and comfort, strong overall), Mercury (house of gains, strong overall), Saturn (house of self, moderate overall), Rahu (house of self, mild overall), Ketu (house of partnership, mild overall): The old state gives only slight outward results, with its worth lying in experience and counsel.
 
-Jupiter (house of work): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+Jupiter (house of work, strong overall): The last of the five states yields almost nothing on its own, so lean on stronger supports.
 
 | Planet | Avastha | Strength |
 |---|---|---|
@@ -463,7 +463,7 @@ Venus is in your house of work, unfriendly sign, 4 from the Mahadasha lord, ruli
 
 Ketu Mahadasha – Venus Antardasha, Venus being in your house of work: matters of this period: spiritual practice.
 
-Ketu Mahadasha – Venus Antardasha, Venus being in your house of work: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Ketu Mahadasha – Venus Antardasha, Venus being in your house of work: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Ketu Mahadasha – Venus Antardasha, Venus being in your house of work, a step to take: Restore one neglected relationship with a visit and a small gift.
 
@@ -511,7 +511,7 @@ Jupiter is in your house of work, friendly sign, 4 from the Mahadasha lord, link
 
 Ketu Mahadasha – Jupiter Antardasha, Jupiter being in your house of work: matters of this period: learning.
 
-Ketu Mahadasha – Jupiter Antardasha, Jupiter being in your house of work: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Ketu Mahadasha – Jupiter Antardasha, Jupiter being in your house of work: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Ketu Mahadasha – Jupiter Antardasha, Jupiter being in your house of work, a step to take: Tackle the hardest opposition with facts and an ethical stance.
 
@@ -521,7 +521,7 @@ Saturn is in your house of self, unfriendly sign, 7 from the Mahadasha lord, mod
 
 Saturn is in your house of self, unfriendly sign, 7 from the Mahadasha lord, moderate in strength: Heavy effort, fines or job changes and foreign moves can press, even while cattle or stock slowly increase.
 
-Ketu Mahadasha – Saturn Antardasha, Saturn being in your house of self: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+Ketu Mahadasha – Saturn Antardasha, Saturn being in your house of self: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
 
 Ketu Mahadasha – Saturn Antardasha, Saturn being in your house of self, a step to take: Grow your property in your home town through patient, legal steps.
 
@@ -545,14 +545,14 @@ Ketu Mahadasha – Mercury Antardasha, Mercury being in your house of gains, a s
 | Mercury Mahadasha – Jupiter Antardasha | 25 September 2028 | 1 January 2031 | favourable |
 | Mercury Mahadasha – Saturn Antardasha | 1 January 2031 | 10 September 2033 | favourable |
 | Ketu Mahadasha – Ketu Antardasha | 10 September 2033 | 6 February 2034 | needs care |
-| Ketu Mahadasha – Venus Antardasha | 6 February 2034 | 9 April 2035 | favourable |
+| Ketu Mahadasha – Venus Antardasha | 6 February 2034 | 9 April 2035 | mixed |
 | Ketu Mahadasha – Sun Antardasha | 9 April 2035 | 14 August 2035 | mixed |
 | Ketu Mahadasha – Moon Antardasha | 14 August 2035 | 14 March 2036 | favourable |
 | Ketu Mahadasha – Mars Antardasha | 14 March 2036 | 11 August 2036 | favourable |
 | Ketu Mahadasha – Rahu Antardasha | 11 August 2036 | 29 August 2037 | needs care |
-| Ketu Mahadasha – Jupiter Antardasha | 29 August 2037 | 5 August 2038 | favourable |
-| Ketu Mahadasha – Saturn Antardasha | 5 August 2038 | 14 September 2039 | favourable |
-| Ketu Mahadasha – Mercury Antardasha | 14 September 2039 | 10 September 2040 | favourable |
+| Ketu Mahadasha – Jupiter Antardasha | 29 August 2037 | 5 August 2038 | mixed |
+| Ketu Mahadasha – Saturn Antardasha | 5 August 2038 | 14 September 2039 | mixed |
+| Ketu Mahadasha – Mercury Antardasha | 14 September 2039 | 10 September 2040 | mixed |
 
 ## Pratyantar periods of the coming months
 
@@ -583,7 +583,7 @@ Mercury Mahadasha – Rahu Antardasha – Venus Pratyantar dasha, Venus being in
 | Period | From | To | Reading |
 |---|---|---|---|
 | Mercury Mahadasha – Rahu Antardasha – Saturn Pratyantar dasha | 28 November 2026 | 24 April 2027 | needs care |
-| Mercury Mahadasha – Rahu Antardasha – Mercury Pratyantar dasha | 24 April 2027 | 3 September 2027 | favourable |
+| Mercury Mahadasha – Rahu Antardasha – Mercury Pratyantar dasha | 24 April 2027 | 3 September 2027 | mixed |
 | Mercury Mahadasha – Rahu Antardasha – Ketu Pratyantar dasha | 3 September 2027 | 27 October 2027 | needs care |
 | Mercury Mahadasha – Rahu Antardasha – Venus Pratyantar dasha | 27 October 2027 | 31 March 2028 | needs care |
 | Mercury Mahadasha – Rahu Antardasha – Sun Pratyantar dasha | 31 March 2028 | 16 May 2028 | needs care |
@@ -704,7 +704,7 @@ With Venus in the house of work: A business is possible, but start small and sec
 
 In the birth chart Venus has thin support, so move one checked step at a time. The chart favours business in these periods: September 2028 - September 2033 [continues].
 
-Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of gains, with lord Mercury, which reads strong; What asks for preparation: your house of work, with lord Sun, which reads mild; The running Mercury Mahadasha – Rahu Antardasha reads needs care for it.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of gains, with lord Mercury, which reads strong; what asks for preparation: your house of work, with lord Sun, which reads mild; the running Mercury Mahadasha – Rahu Antardasha reads needs care for it.
 
 Amatyakaraka Jupiter, house of work: Jupiter as Amatyakaraka can bring standing in advice, teaching, law and policy.
 
@@ -718,7 +718,7 @@ With Jupiter in the house of work: With a plan, your income and savings can grow
 
 As noted above, the chart favours money and savings in these periods: September 2028 - January 2031.
 
-What supports this plan: your house of wealth, with lord Jupiter, which reads strong; The running Mercury Mahadasha – Rahu Antardasha reads needs care for it.
+What supports this plan: your house of wealth, with lord Jupiter, which reads strong; the running Mercury Mahadasha – Rahu Antardasha reads needs care for it.
 
 With Jupiter in the house of work: From this month, set aside a fixed amount as income arrives and note your spending.
 
@@ -730,7 +730,7 @@ With Venus in the house of work: You can move ahead on marriage, while taking ca
 
 The chart favours marriage and partnership in these periods: September 2028 - September 2033 [continues]. These are also the periods given above for business, because the same dashas and transits apply to both.
 
-What supports this plan: your house of wealth, with lord Jupiter, which reads strong; What asks for preparation: your house of partnership, with lord Venus, which reads moderate; The running Mercury Mahadasha – Rahu Antardasha reads needs care for it.
+What supports this plan: your house of wealth, with lord Jupiter, which reads strong; what asks for preparation: your house of partnership, with lord Venus, which reads moderate; the running Mercury Mahadasha – Rahu Antardasha reads needs care for it.
 
 Darakaraka Saturn, house of self: Saturn as Darakaraka suggests a serious, responsible partner, mature in age or experience.
 
@@ -768,13 +768,13 @@ December 2027, Mercury Mahadasha – Rahu Antardasha – Venus Pratyantar dasha 
 
 ## Coming years
 
-March 2026 to September 2028, Mercury Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of self come forward.
+March 2026 to September 2028, Mercury Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of self comes forward.
 
 September 2028 to January 2031, Mercury Mahadasha – Jupiter Antardasha: a favourable time to move ahead; your house of work, house of wealth and house of intellect come forward.
 
 January 2031 to September 2033, Mercury Mahadasha – Saturn Antardasha: a favourable time to move ahead; your house of self, house of courage and house of home and comfort come forward.
 
-September 2033 to February 2034, Ketu Mahadasha – Ketu Antardasha: a time to prepare and plan; your house of partnership come forward.
+September 2033 to February 2034, Ketu Mahadasha – Ketu Antardasha: a time to prepare and plan; your house of partnership comes forward.
 
 February 2034 to April 2035, Ketu Mahadasha – Venus Antardasha: a time to prepare and plan; your house of work, house of partnership and house of spending and rest come forward.
 

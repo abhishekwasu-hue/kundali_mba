@@ -66,12 +66,16 @@ def build_part1(
     partb = partb_section.build(chart, report, lang, yogas, lambda source: _source(source, lang), vastu, trace)
     _lead_yogas(chart, yogas, lang, trace)
     windows = matter_windows(chart, report, lang, questions)
-    partb["blocks"] += depth_section.build(chart, today, lang, trace, questions, windows)
+    partb["blocks"] += depth_section.build(chart, today, lang, trace, questions, windows, report.tones)
+    verdicts = depth_section.house_verdicts(chart, today)
     house_scores = []
     for n, score in enumerate(report.house_scores, 1):
         owner = lord_of(chart, n)
         lead = _house_lead(chart, owner, lang)
-        line = house_lines[_house_band(chart.sav_by_sign[_sign_of(chart, n)])][lang]
+        band = _house_band(chart.sav_by_sign[_sign_of(chart, n)])
+        if band == "strength" and verdicts[n] == "mild":  # many bindus, a weak lord: say what "good" rests on
+            lead = depth_section.phrases()["line"]["by_bindus"][lang].format(lead=lead)
+        line = house_lines[band][lang]
         line = depth_section.phrases()["line"]["lead"][lang].format(lead=lead, text=line)
         trace.add(line, [f"c.house.{n}.lord.{owner}", f"c.house.{n}.sav.{chart.sav_by_sign[_sign_of(chart, n)]}"])
         house_scores.append({"house": n, "sav": chart.sav_by_sign[_sign_of(chart, n)], "score": score, "line": line})
@@ -181,7 +185,10 @@ def _lead_yogas(chart: Chart, rows: list[dict], lang: str, trace: Trace) -> None
     """Each yoga line says where its planets stand in this chart."""
     joiner = {"mr": " आणि ", "hi": " और ", "en": " and "}[lang]
     for row in rows:
-        lead = joiner.join(_house_lead(chart, p, lang) for p in row["planets"][:3])
+        leads = [_house_lead(chart, p, lang) for p in row["planets"][:3]]
+        if lang == "en":  # one capital for the whole lead
+            leads[1:] = [x[:1].lower() + x[1:] for x in leads[1:]]
+        lead = joiner.join(leads)
         row["line"] = depth_section.phrases()["line"]["lead"][lang].format(lead=lead, text=row["line"])
         placed = [f"c.{p}.sign.{chart.planets[p].sign}" for p in row["planets"]]
         trace.add(row["line"], [f"c.yoga.{row['id']}", *placed])
