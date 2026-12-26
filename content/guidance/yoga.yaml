@@ -1,0 +1,1200 @@
+- key: yg.raja_kendra_trikona.strong
+  rule_ids: []
+  topic: recognition
+  meaning_en: Effort and good fortune work together, so doors to positions of trust can open.
+  alt:
+    mr:
+    - कष्ट आणि नशीब एकत्र काम करतात, म्हणून विश्वासाच्या पदापर्यंत पोहोचण्याची दारे उघडतात.
+    - जबाबदारी अंगावर घेतली की तुमच्यातले सर्वोत्तम गुण बाहेर येतात आणि ओळख मिळते.
+    - तत्त्व सांभाळून केलेली ठोस कृती तुम्हाला मानाच्या जागी नेऊ शकते.
+    hi:
+    - मेहनत और भाग्य साथ काम करते हैं, इसलिए भरोसे के पद तक पहुँचने के रास्ते खुलते हैं।
+    - ज़िम्मेदारी लेने पर आपके सबसे अच्छे गुण उभरते हैं और पहचान मिलती है।
+    - सिद्धांत निभाते हुए किया गया ठोस काम आपको सम्मान की जगह तक ले जा सकता है।
+    en:
+    - Effort and good fortune work together, so doors to positions of trust can open.
+    - Taking on responsibility draws out your finest qualities and brings recognition.
+    - Sound action held to your principles can carry you to a place of honour.
+  actions:
+    mr:
+    - इतरांच्या उपयोगी पडेल असा एखादा प्रकल्प पुढाकार घेऊन हाती घ्या.
+    hi:
+    - दूसरों के काम आने वाली किसी परियोजना की अगुआई करें।
+    en:
+    - Lead a project that is of real use to others.
+- key: yg.raja_kendra_trikona.mild
+  rule_ids: []
+  topic: recognition
+  meaning_en: A path to greater standing exists, built by honouring small duties well.
+  alt:
+    mr:
+    - मान वाढण्याची वाट आहे, पण ती लहान जबाबदाऱ्या नेकीने निभावत तयार होते.
+    - हळूहळू पद वाढू शकते; भरवशाचे काम हीच शिडी.
+    - प्रगतीचा हलका आधार आहे, त्याला सातत्याची जोड हवी.
+    hi:
+    - सम्मान बढ़ने का रास्ता है, पर वह छोटी ज़िम्मेदारियाँ नेकी से निभाकर बनता है।
+    - धीरे-धीरे पद बढ़ सकता है; भरोसेमंद काम ही सीढ़ी है।
+    - तरक्की का हल्का सहारा है, उसे निरंतरता चाहिए।
+    en:
+    - A path to greater standing exists, built by honouring small duties well.
+    - Your position can rise gradually, with dependable work as the ladder.
+    - There is a light support for advancement that needs persistence behind it.
+  actions:
+    mr:
+    - तुमच्या क्षेत्रातील एक उपयोगी कौशल्य निवडून धीराने सुधारा.
+    hi:
+    - अपने क्षेत्र का कोई एक उपयोगी हुनर चुनकर धैर्य से निखारें।
+    en:
+    - Choose one useful skill in your field and improve it patiently.
+- key: yg.dhana.strong
+  rule_ids: []
+  topic: wealth
+  meaning_en: You have a good eye for turning skill into money.
+  alt:
+    mr:
+    - कौशल्याचे पैशात रूपांतर करण्याची तुमची नजर चांगली आहे.
+    - कमाई आणि बचत दोन्ही बळकट होऊ शकतात आणि साठा स्थिरपणे वाढतो.
+    - ओळखी आणि गुण एकमेकांना पूरक ठरून आवकेचे नवे मार्ग उघडतात.
+    hi:
+    - हुनर को पैसे में बदलने की आपकी नज़र अच्छी है।
+    - कमाई और बचत दोनों मज़बूत हो सकती हैं और पूँजी लगातार बढ़ती है।
+    - संपर्क और गुण एक-दूसरे को बल देकर आय के नए रास्ते खोलते हैं।
+    en:
+    - You have a good eye for turning skill into money.
+    - Both earning and saving can be strong, with funds building steadily.
+    - Contacts and talent support each other and open fresh sources of income.
+  actions:
+    mr:
+    - खर्चाआधी ठरावीक टक्का बाजूला काढण्याची सवय लावा.
+    hi:
+    - खर्च से पहले तय हिस्सा अलग निकालने की आदत डालें।
+    en:
+    - Set aside a fixed share before you spend.
+- key: yg.dhana.mild
+  rule_ids: []
+  topic: wealth
+  meaning_en: Small sums put by regularly can grow into real security over time.
+  alt:
+    mr:
+    - थोडी-थोडी रक्कम नियमित साठवली तर कालांतराने आधार तयार होतो.
+    - पैशाचा हिशेब स्पष्ट ठेवणे हाच तुमचा पहिला नफा.
+    - तुम्हाला येणारी एखादी उपयोगी सेवा देऊन मिळकत हळूहळू वाढवता येईल.
+    hi:
+    - थोड़ी-थोड़ी रकम नियमित बचाएँ तो समय के साथ सहारा बन जाता है।
+    - पैसों का साफ़ हिसाब रखना ही आपका पहला मुनाफ़ा है।
+    - जो सेवा आपको आती है उसे देकर आमदनी धीरे-धीरे बढ़ाई जा सकती है।
+    en:
+    - Small sums put by regularly can grow into real security over time.
+    - Keeping clear accounts is your first gain.
+    - Offering a useful service you already know can widen your income gradually.
+  actions:
+    mr:
+    - महिन्यातील आवक-जावक एका पानावर लिहून पाहा.
+    hi:
+    - महीने की आय और खर्च एक पन्ने पर लिखकर देखें।
+    en:
+    - Write the month's inflow and outflow on a single page.
+- key: yg.ruchaka.strong
+  rule_ids: []
+  topic: courage
+  meaning_en: Courage and swift action are your gifts, especially when someone must lead.
+  alt:
+    mr:
+    - धाडस आणि चटकन कृती ही तुमची देणगी आहे, विशेषतः पुढे होऊन नेतृत्व करायची वेळ आली की.
+    - शारीरिक किंवा स्पर्धात्मक कामांत नियम पाळून मेहनत केली तर मोठे यश मिळते.
+    - ताकद शांतपणे वापरून तुम्ही इतरांचे रक्षण करता आणि खोल आदर कमावता.
+    hi:
+    - साहस और फुर्ती से कदम उठाना आपकी देन है, ख़ासकर जब अगुआई की घड़ी आए।
+    - शारीरिक या प्रतिस्पर्धी कामों में नियम के साथ मेहनत करें तो बड़ी सफलता मिलती है।
+    - ताकत को शांति से बरतकर आप दूसरों की रक्षा करते और गहरा सम्मान कमाते हैं।
+    en:
+    - Courage and swift action are your gifts, especially when someone must lead.
+    - Physical or competitive work rewards you well when you train by clear rules.
+    - You protect others, and strength used calmly earns deep respect.
+  actions:
+    mr:
+    - अंगातली ऊर्जा ठरावीक व्यायाम किंवा खेळात वळवा.
+    hi:
+    - भीतर की ऊर्जा को तय व्यायाम या खेल में लगाएँ।
+    en:
+    - Channel your energy into a set exercise or sport.
+- key: yg.ruchaka.mild
+  rule_ids: []
+  topic: courage
+  meaning_en: Bravery grows with practice, so take one manageable challenge this week.
+  alt:
+    mr:
+    - धैर्य सरावाने वाढते; या आठवड्यात एक झेपणारे आव्हान घ्या.
+    - अजून न जाणवलेली जिद्द साध्या व्यायामातून जागी होऊ शकते.
+    - आपली बाजू नम्रपणे पण स्पष्ट मांडणे तुमचा कणखरपणा वाढवते.
+    hi:
+    - हिम्मत अभ्यास से बढ़ती है; इस हफ़्ते कोई संभालने लायक चुनौती लें।
+    - अब तक न जगी लगन साधारण कसरत से जाग सकती है।
+    - अपनी बात विनम्रता से पर साफ़ कहना आपकी दृढ़ता बढ़ाता है।
+    en:
+    - Bravery grows with practice, so take one manageable challenge this week.
+    - A simple exercise routine can wake a determination you have not yet felt.
+    - Stating your stand politely yet clearly builds your firmness.
+  actions:
+    mr:
+    - रोज पंधरा मिनिटे चालणे किंवा व्यायाम सुरू करा.
+    hi:
+    - रोज़ पंद्रह मिनट टहलना या कसरत शुरू करें।
+    en:
+    - Begin a quarter hour of daily walking or exercise.
+- key: yg.bhadra.strong
+  rule_ids: []
+  topic: speech
+  meaning_en: Your mind moves quickly and clearly, so explaining hard things comes naturally.
+  alt:
+    mr:
+    - तुमचे मन जलद आणि स्वच्छ विचार करते, त्यामुळे अवघड गोष्टी समजावणे सहज जमते.
+    - लेखन, शिकवणे किंवा वाटाघाटी ही तुमची प्रभावी शस्त्रे होऊ शकतात.
+    - तथ्ये धीराने मांडून गुंतागुंतीचे प्रश्न सोडवण्याची तुमची हातोटी आहे.
+    hi:
+    - आपका दिमाग तेज़ और साफ़ सोचता है, इसलिए कठिन बातें समझाना सहज है।
+    - लिखना, पढ़ाना या मोल-भाव आपके असरदार औज़ार बन सकते हैं।
+    - तथ्यों को धैर्य से छाँटकर उलझे सवाल सुलझाने का हुनर आप में है।
+    en:
+    - Your mind moves quickly and clearly, so explaining hard things comes naturally.
+    - Writing, teaching or negotiation can become powerful tools for you.
+    - You can unpick tangled problems by sorting facts and stating them simply.
+  actions:
+    mr:
+    - लेखन किंवा भाषणाचा सराव नियमित आणि जाणीवपूर्वक करा.
+    hi:
+    - लिखने या बोलने का अभ्यास नियमित और सोच-समझकर करें।
+    en:
+    - Practise writing or speaking regularly and on purpose.
+- key: yg.bhadra.mild
+  rule_ids: []
+  topic: speech
+  meaning_en: Clear expression is within reach through a few written lines each day.
+  alt:
+    mr:
+    - रोज काही ओळी लिहिल्याने स्पष्ट मांडणी तुमच्या आवाक्यात येईल.
+    - प्रश्न विचारायला लाजू नका; कुतूहलातून तुमचे कौशल्य उघडते.
+    - कामाचा एक भाग कागदावर नीट लावला तर विचार स्थिर होतात.
+    hi:
+    - रोज़ कुछ पंक्तियाँ लिखने से साफ़ अभिव्यक्ति आपकी पहुँच में आएगी।
+    - सवाल पूछने में न झिझकें; जिज्ञासा से आपका हुनर खुलता है।
+    - काम का एक हिस्सा काग़ज़ पर जमाएँ तो सोच ठहरती है।
+    en:
+    - Clear expression is within reach through a few written lines each day.
+    - Ask freely, for curiosity is the door to a skill you already hold.
+    - Arranging one area of work on paper steadies your reasoning.
+  actions:
+    mr:
+    - महत्त्वाच्या बोलण्याआधी मुख्य मुद्दे लिहून घ्या.
+    hi:
+    - किसी अहम बातचीत से पहले मुख्य बिंदु लिख लें।
+    en:
+    - Note your main points before an important talk.
+- key: yg.hamsa.strong
+  rule_ids: []
+  topic: guidance
+  meaning_en: People come to you for fair advice, and your example lifts their outlook.
+  alt:
+    mr:
+    - लोक न्याय्य सल्ल्यासाठी तुमच्याकडे येतात आणि तुमचे उदाहरण त्यांना उंचावते.
+    - शिकवणे आणि मार्गदर्शन तुम्हाला शोभते, विशेषतः स्वतः शिकत राहिलात तर.
+    - तुमची उदारता आणि योग्य-अयोग्याची जाण गोंधळाच्या वेळी संघाला आधार देते.
+    hi:
+    - लोग सही सलाह के लिए आपके पास आते हैं और आपका उदाहरण उन्हें ऊपर उठाता है।
+    - पढ़ाना और राह दिखाना आप पर जँचता है, विशेषकर जब खुद सीखते रहें।
+    - आपकी उदारता और सही-गलत की समझ उलझन के समय टीम को थामती है।
+    en:
+    - People come to you for fair advice, and your example lifts their outlook.
+    - Teaching and mentoring suit you, especially while you keep learning.
+    - Your generosity and sense of right anchor a team in confusing times.
+  actions:
+    mr:
+    - एखाद्या नवख्याला नियमित मार्गदर्शन करा.
+    hi:
+    - किसी नए व्यक्ति का नियमित मार्गदर्शन करें।
+    en:
+    - Guide a newcomer on a regular basis.
+- key: yg.hamsa.mild
+  rule_ids: []
+  topic: guidance
+  meaning_en: One helpful act a day lets your kind nature flower.
+  alt:
+    mr:
+    - रोज एक मदतीचे काम केल्याने तुमचा दयाळू स्वभाव फुलतो.
+    - आदर वाटणारा गुरू शोधा; त्याच्या सहवासात तुमची विवेकबुद्धी जागी होईल.
+    - संध्याकाळी दिवसातील एका निर्णयावर विचार केल्याने दिशा स्पष्ट होते.
+    hi:
+    - रोज़ मदद का एक काम करने से आपका दयालु स्वभाव खिलता है।
+    - जिनका आदर करें ऐसे गुरु खोजें; उनकी संगत में आपका विवेक जागेगा।
+    - शाम को दिन के किसी फ़ैसले पर सोचने से दिशा साफ़ होती है।
+    en:
+    - One helpful act a day lets your kind nature flower.
+    - Seek a teacher you respect, whose company can awaken your judgement.
+    - Reflecting each evening on one choice sharpens your sense of direction.
+  actions:
+    mr:
+    - जवळ एक चांगले पुस्तक ठेवून रोज थोडे वाचा.
+    hi:
+    - पास में कोई अच्छी किताब रखें और रोज़ थोड़ा पढ़ें।
+    en:
+    - Keep a good book close and read a little daily.
+- key: yg.malavya.strong
+  rule_ids: []
+  topic: arts
+  meaning_en: You carry beauty and ease wherever you go; art is rooted in you.
+  alt:
+    mr:
+    - तुम्ही जिथे जाता तिथे सौंदर्य आणि सहजता आणता; कला तुमच्यात रुजलेली आहे.
+    - रूप, रंग आणि मांडणीची तुमची जाण कामात उंचावू शकते.
+    - आपुलकी आणि अभिरुची यामुळे लोक तुमच्या सहवासात खुलतात.
+    hi:
+    - आप जहाँ जाते हैं वहाँ सौंदर्य और सहजता लाते हैं; कला आपमें बसी है।
+    - रूप, रंग और सजावट की आपकी समझ काम में आपको ऊपर उठा सकती है।
+    - अपनापन और सुरुचि से लोग आपकी संगत में खिलते हैं।
+    en:
+    - You carry beauty and ease wherever you go; art is rooted in you.
+    - Your feel for form, colour and arrangement can lift you at work.
+    - Warmth and good taste make people open up in your company.
+  actions:
+    mr:
+    - एखाद्या कलेचा नियमित सराव करून आपली निर्मिती इतरांना दाखवा.
+    hi:
+    - किसी कला का नियमित अभ्यास करें और अपनी रचना दूसरों को दिखाएँ।
+    en:
+    - Practise an art regularly and show your work to others.
+- key: yg.malavya.mild
+  rule_ids: []
+  topic: arts
+  meaning_en: Even arranging one corner of your home wakes your taste.
+  alt:
+    mr:
+    - घरातील एक कोपरा सजवण्यातूनही तुमची रसिकता जागी होते.
+    - लहान सुंदर गोष्टींकडे लक्ष दिल्यास मन प्रसन्न राहते.
+    - कलेचा हलका धागा आहे; त्याला वेळ दिलात तर आनंद वाढतो.
+    hi:
+    - घर का एक कोना सजाने से भी आपकी रसिकता जागती है।
+    - छोटी सुंदर चीज़ों पर ध्यान दें तो मन खुश रहता है।
+    - कला की हल्की डोर है; उसे समय दें तो आनंद बढ़ता है।
+    en:
+    - Even arranging one corner of your home wakes your taste.
+    - Noticing small lovely things keeps your mind cheerful.
+    - There is a light artistic thread, and time given to it adds joy.
+  actions:
+    mr:
+    - आठवड्यात एक तास संगीत, चित्र किंवा बागकामासाठी ठेवा.
+    hi:
+    - हफ़्ते में एक घंटा संगीत, चित्र या बागवानी के लिए रखें।
+    en:
+    - Keep an hour each week for music, drawing or gardening.
+- key: yg.shasha.strong
+  rule_ids: []
+  topic: discipline
+  meaning_en: Restraint, persistence and order let you carry large responsibilities.
+  alt:
+    mr:
+    - संयम, चिकाटी आणि व्यवस्था यांतून तुम्ही मोठ्या जबाबदाऱ्या पेलू शकता.
+    - लोकांकडून काम करून घेण्याची आणि शिस्त राखण्याची तुमची ताकद ठळक आहे.
+    - धीराने बांधलेल्या गोष्टी तुमच्या नावावर टिकतात.
+    hi:
+    - संयम, लगन और व्यवस्था से आप बड़ी ज़िम्मेदारियाँ सँभाल सकते हैं।
+    - लोगों से काम लेने और अनुशासन बनाए रखने की आपकी ताकत साफ़ दिखती है।
+    - धैर्य से बनाई चीज़ें आपके नाम से टिकती हैं।
+    en:
+    - Restraint, persistence and order let you carry large responsibilities.
+    - You have a marked power to organise people and keep discipline.
+    - What you build patiently endures under your name.
+  actions:
+    mr:
+    - एका दीर्घकालीन कामाची शिस्तबद्ध आखणी करून ती पाळा.
+    hi:
+    - किसी लंबे काम की अनुशासित रूपरेखा बनाकर उस पर चलें।
+    en:
+    - Draw up a disciplined plan for one long task and follow it.
+- key: yg.shasha.mild
+  rule_ids: []
+  topic: discipline
+  meaning_en: Holding to small rules adds to your steadiness.
+  alt:
+    mr:
+    - छोट्या नियमांना धरून राहिलात तर तुमची स्थिरता वाढते.
+    - वेळेचे पालन ही तुमची हळू पण पक्की ताकद बनू शकते.
+    - एखादी सवय महिनाभर टिकवल्यास आत्मविश्वास येतो.
+    hi:
+    - छोटे नियमों पर टिके रहें तो आपकी स्थिरता बढ़ती है।
+    - समय की पाबंदी आपकी धीमी मगर पक्की ताकत बन सकती है।
+    - कोई आदत महीने भर निभा लें तो आत्मविश्वास आता है।
+    en:
+    - Holding to small rules adds to your steadiness.
+    - Punctuality can become a slow but sure strength of yours.
+    - Keeping one habit for a month brings confidence.
+  actions:
+    mr:
+    - रोजचा एक नियम ठरवा आणि तीस दिवस न चुकता पाळा.
+    hi:
+    - रोज़ का एक नियम तय करें और तीस दिन बिना चूक निभाएँ।
+    en:
+    - Set one daily rule and keep it thirty days without a miss.
+- key: yg.gajakesari.strong
+  rule_ids: []
+  topic: judgement
+  meaning_en: Your considered decisions win people's trust.
+  alt:
+    mr:
+    - विचारपूर्वक निर्णय घेण्याची तुमची क्षमता लोकांचा विश्वास मिळवते.
+    - बुद्धी आणि शांत मन एकत्र आल्याने तुमचे म्हणणे वजनदार ठरते.
+    - संकटातही तोल न सोडण्याची ताकद तुम्हाला मान आणि नाव देते.
+    hi:
+    - सोच-समझकर फ़ैसले लेने की आपकी क्षमता लोगों का भरोसा जीतती है।
+    - बुद्धि और शांत मन साथ होने से आपकी बात वज़नदार बनती है।
+    - मुश्किल में भी संतुलन न खोने की ताकत आपको मान और नाम देती है।
+    en:
+    - Your considered decisions win people's trust.
+    - Intellect and a calm mind together give weight to what you say.
+    - Keeping balance even in trouble earns you respect and a name.
+  actions:
+    mr:
+    - महत्त्वाच्या निर्णयांत पुढाकार घ्या आणि आपली कारणे स्पष्ट सांगा.
+    hi:
+    - अहम फ़ैसलों में आगे आएँ और अपने कारण साफ़ बताएँ।
+    en:
+    - Step forward in important decisions and explain your reasons.
+- key: yg.gajakesari.mild
+  rule_ids: []
+  topic: judgement
+  meaning_en: Pausing before you decide lets your understanding open further.
+  alt:
+    mr:
+    - निर्णय घेण्याआधी थोडे थांबलात तर तुमची समज अधिक खुलते.
+    - जाणत्यांचा सल्ला आणि स्वतःचा विचार यांची सांगड हळूहळू पत वाढवते.
+    - शांत राहण्याचा सराव तुमचे मत स्पष्ट करतो.
+    hi:
+    - फ़ैसले से पहले ज़रा ठहरें तो आपकी समझ और खुलती है।
+    - जानकारों की सलाह और अपनी सोच का मेल धीरे-धीरे साख बढ़ाता है।
+    - शांत रहने का अभ्यास आपकी राय साफ़ करता है।
+    en:
+    - Pausing before you decide lets your understanding open further.
+    - Blending wise counsel with your own thought slowly builds your standing.
+    - Practising calm makes your opinion clearer.
+  actions:
+    mr:
+    - मोठ्या निर्णयापूर्वी फायदे-तोटे लिहून पाहा.
+    hi:
+    - बड़े फ़ैसले से पहले फ़ायदे-नुकसान लिखकर देखें।
+    en:
+    - Weigh gains and losses on paper before a major choice.
+- key: yg.budha_aditya.strong
+  rule_ids: []
+  topic: presentation
+  meaning_en: Your gift for putting ideas clearly and forcefully stands out.
+  alt:
+    mr:
+    - आपले विचार स्पष्ट आणि प्रभावीपणे मांडण्याची तुमची हातोटी उठून दिसते.
+    - विश्लेषण आणि आत्मविश्वास एकत्र आल्याने तुमची बाजू पटते.
+    - अहवाल, भाषण किंवा सादरीकरणात तुम्ही चमकू शकता.
+    hi:
+    - अपनी बात साफ़ और असरदार ढंग से रखने का आपका हुनर उभरकर दिखता है।
+    - विश्लेषण और आत्मविश्वास साथ हों तो आपका पक्ष मनवा लेता है।
+    - रिपोर्ट, भाषण या प्रस्तुति में आप चमक सकते हैं।
+    en:
+    - Your gift for putting ideas clearly and forcefully stands out.
+    - Analysis joined with confidence makes your case persuasive.
+    - You can shine in a report, a speech or a presentation.
+  actions:
+    mr:
+    - तुमच्या कामाचे सादरीकरण वरिष्ठांसमोर करण्याची संधी मागा.
+    hi:
+    - वरिष्ठों के सामने अपना काम प्रस्तुत करने का मौका माँगें।
+    en:
+    - Ask for a chance to present your work to seniors.
+- key: yg.budha_aditya.mild
+  rule_ids: []
+  topic: presentation
+  meaning_en: A little practice in presenting will make your points stand out more.
+  alt:
+    mr:
+    - मांडणीचा थोडा सराव केलात तर तुमचे मुद्दे अधिक ठळक होतील.
+    - लहान गटात बोलण्यातून आत्मविश्वास हळूहळू येतो.
+    - विचार क्रमाने लिहिण्याची सवय तुम्हाला उपयोगी पडेल.
+    hi:
+    - प्रस्तुति का थोड़ा अभ्यास करें तो आपकी बातें और उभरेंगी।
+    - छोटे समूह में बोलने से आत्मविश्वास धीरे-धीरे आता है।
+    - विचारों को क्रम से लिखने की आदत आपके काम आएगी।
+    en:
+    - A little practice in presenting will make your points stand out more.
+    - Speaking in small groups brings confidence bit by bit.
+    - The habit of ordering ideas on paper will serve you.
+  actions:
+    mr:
+    - बोलण्याआधी तीन मुख्य मुद्दे ठरवा.
+    hi:
+    - बोलने से पहले तीन मुख्य बिंदु तय करें।
+    en:
+    - Fix three main points before you speak.
+- key: yg.chandra_mangala.strong
+  rule_ids: []
+  topic: enterprise
+  meaning_en: You have the drive to start ventures and an eye for earning.
+  alt:
+    mr:
+    - नवे उद्योग उभे करण्याची धमक आणि कमाईची नजर तुमच्यात आहे.
+    - मनाची ओढ आणि कृतीचा जोर एकत्र आल्याने पैसा खेळता राहतो.
+    - जोखीम ओळखून पाऊल टाकलेत तर व्यवसायात चांगली झेप घेता येते.
+    hi:
+    - नया काम खड़ा करने का दम और कमाई की नज़र आप में है।
+    - मन की लगन और काम का ज़ोर साथ हों तो पैसा चलता रहता है।
+    - जोखिम पहचानकर कदम रखें तो कारोबार में अच्छी छलांग लग सकती है।
+    en:
+    - You have the drive to start ventures and an eye for earning.
+    - Desire joined with vigorous action keeps money moving.
+    - Stepping with an eye on risk, you can make a good leap in trade.
+  actions:
+    mr:
+    - एखादी व्यापारी कल्पना लहान प्रमाणावर आजमावा.
+    hi:
+    - कोई कारोबारी विचार छोटे पैमाने पर आज़माएँ।
+    en:
+    - Try a business idea on a small scale.
+- key: yg.chandra_mangala.mild
+  rule_ids: []
+  topic: enterprise
+  meaning_en: Small earning experiments slowly build your business confidence.
+  alt:
+    mr:
+    - कमाईचे छोटे प्रयोग हळूहळू तुमचा व्यवहारी आत्मविश्वास वाढवतात.
+    - उत्साह आहे; तो घाईत न खर्च करता नियोजनात वापरा.
+    - जोडकामातून थोडी जादा आवक शक्य आहे.
+    hi:
+    - कमाई के छोटे प्रयोग धीरे-धीरे आपका कारोबारी भरोसा बढ़ाते हैं।
+    - जोश है; उसे जल्दबाज़ी में न गँवाकर योजना में लगाएँ।
+    - सहायक काम से थोड़ी अतिरिक्त आय हो सकती है।
+    en:
+    - Small earning experiments slowly build your business confidence.
+    - The enthusiasm is there; spend it on planning rather than haste.
+    - A side line can bring a little extra income.
+  actions:
+    mr:
+    - एखादा छोटा जोडउपक्रम आखून त्याचा खर्च-नफा लिहा.
+    hi:
+    - कोई छोटा सहायक काम सोचें और उसका खर्च-लाभ लिखें।
+    en:
+    - Sketch a small side venture and write its cost and profit.
+- key: yg.neecha_bhanga.strong
+  rule_ids: []
+  topic: resilience
+  meaning_en: What seemed a weak side at first can later become a great strength.
+  alt:
+    mr:
+    - सुरुवातीला कमकुवत वाटलेली बाजूच पुढे तुमचे मोठे बळ ठरू शकते.
+    - अडचणीतून शिकून तुम्ही इतरांपेक्षा उंच उभे राहू शकता.
+    - पडल्यावर उठण्याची ताकद तुमच्यात विलक्षण आहे.
+    hi:
+    - जो पक्ष शुरू में कमज़ोर लगा वही आगे आपका बड़ा बल बन सकता है।
+    - मुश्किलों से सीखकर आप दूसरों से ऊँचे खड़े हो सकते हैं।
+    - गिरकर उठने की ताकत आप में असाधारण है।
+    en:
+    - What seemed a weak side at first can later become a great strength.
+    - Learning from hardship can leave you standing higher than others.
+    - Your power to rise after a fall is unusual.
+  actions:
+    mr:
+    - जी गोष्ट अवघड वाटते तिच्यावर ठरवून काम करा.
+    hi:
+    - जो बात कठिन लगती है उस पर ठानकर काम करें।
+    en:
+    - Work deliberately on the thing you find hard.
+- key: yg.neecha_bhanga.mild
+  rule_ids: []
+  topic: resilience
+  meaning_en: Owning a shortfall and practising lets it fill up gradually.
+  alt:
+    mr:
+    - उणीव मान्य करून सराव केलात तर ती हळूहळू भरून निघते.
+    - आधीच्या अडथळ्यांतून थोडे थोडे बळ मिळत जाते.
+    - प्रगती संथ असली तरी ती तुमच्या हातात आहे.
+    hi:
+    - कमी मानकर अभ्यास करें तो वह धीरे-धीरे भरती है।
+    - पिछली रुकावटों से थोड़ा-थोड़ा बल मिलता जाता है।
+    - तरक्की धीमी हो तो भी आपके हाथ में है।
+    en:
+    - Owning a shortfall and practising lets it fill up gradually.
+    - Earlier obstacles hand you strength a little at a time.
+    - Progress may be slow, yet it rests in your hands.
+  actions:
+    mr:
+    - एक कमकुवत कौशल्य निवडून दर आठवड्याला थोडे सुधारा.
+    hi:
+    - कोई कमज़ोर हुनर चुनें और हर हफ़्ते थोड़ा सुधारें।
+    en:
+    - Pick one weak skill and improve it a little each week.
+- key: yg.vipareeta_raja.strong
+  rule_ids: []
+  topic: turnaround
+  meaning_en: In hard moments you find the way and can even turn a loss to gain.
+  alt:
+    mr:
+    - कठीण प्रसंगातच तुम्ही मार्ग काढता आणि कधी तोटाही फायद्यात बदलता.
+    - इतर गडबडतात तेव्हा तुमचे डोके शांत राहते आणि संधी दिसते.
+    - संकटांनंतर तुमची स्थिती पूर्वीपेक्षा भक्कम होऊ शकते.
+    hi:
+    - कठिन घड़ी में ही आप रास्ता निकालते और कभी घाटे को फ़ायदे में बदल देते हैं।
+    - जब और घबराते हैं तब आपका दिमाग शांत रहकर मौका देखता है।
+    - संकटों के बाद आपकी स्थिति पहले से मज़बूत हो सकती है।
+    en:
+    - In hard moments you find the way and can even turn a loss to gain.
+    - While others panic, your head stays cool and spots an opening.
+    - After trials your position can be stronger than before.
+  actions:
+    mr:
+    - अवघड काळासाठी आपली कृतीयोजना आधीच लिहून ठेवा.
+    hi:
+    - कठिन समय के लिए अपनी कार्य-योजना पहले से लिख रखें।
+    en:
+    - Write down your plan for difficult times in advance.
+- key: yg.vipareeta_raja.mild
+  rule_ids: []
+  topic: turnaround
+  meaning_en: Even when trouble comes, you can recover by degrees.
+  alt:
+    mr:
+    - अडचण आली तरी हळूहळू सावरण्याची सोय तुमच्याकडे आहे.
+    - छोट्या धक्क्यांतून धडा घेतलात तर पुढचा भार हलका होतो.
+    - संयम राखलात तर प्रतिकूल वेळेतही थोडी वाट सापडते.
+    hi:
+    - मुश्किल आए तो भी धीरे-धीरे सँभलने का रास्ता आपके पास है।
+    - छोटे झटकों से सबक लें तो आगे का बोझ हल्का होता है।
+    - धैर्य रखें तो प्रतिकूल समय में भी थोड़ी राह मिल जाती है।
+    en:
+    - Even when trouble comes, you can recover by degrees.
+    - Taking a lesson from small jolts lightens what follows.
+    - With patience, a little room opens even in an adverse time.
+  actions:
+    mr:
+    - अडथळा आल्यावर तो लहान भागांत विभागून सोडवा.
+    hi:
+    - रुकावट आने पर उसे छोटे हिस्सों में बाँटकर सुलझाएँ।
+    en:
+    - When blocked, split the problem into small parts.
+- key: yg.parivartana.strong
+  rule_ids: []
+  topic: linked_areas
+  meaning_en: Two parts of your life are tightly joined, and work in one pays off in the other.
+  alt:
+    mr:
+    - आयुष्यातील दोन क्षेत्रे घट्ट जोडलेली आहेत; एकात केलेले काम दुसऱ्यात फळ देते.
+    - तुमच्या दोन जबाबदाऱ्या एकमेकांशी देवघेव करतात, म्हणून एकाकडे दुर्लक्ष दोन्हींना भोवते.
+    - एका बाजूची प्रगती दुसऱ्या बाजूला ओढून नेण्याची ताकद तुमच्याकडे आहे.
+    hi:
+    - जीवन के दो क्षेत्र कसकर जुड़े हैं; एक में किया काम दूसरे में फल देता है।
+    - आपकी दो ज़िम्मेदारियाँ आपस में लेन-देन करती हैं, इसलिए एक की अनदेखी दोनों को खलती है।
+    - एक ओर की तरक्की दूसरी ओर को साथ खींचने की ताकत आपके पास है।
+    en:
+    - Two parts of your life are tightly joined, and work in one pays off in the other.
+    - Your two duties trade with each other, so neglecting one affects both.
+    - Progress on one side can pull the other along.
+  actions:
+    mr:
+    - ही दोन क्षेत्रे लिहून त्यांचे वेळापत्रक एकत्र आखा.
+    hi:
+    - उन दोनों क्षेत्रों को लिखें और उनका कार्यक्रम साथ बनाएँ।
+    en:
+    - Note down the two areas and plan their schedules together.
+- key: yg.parivartana.mild
+  rule_ids: []
+  topic: linked_areas
+  meaning_en: There is some exchange between two areas, and balance improves both.
+  alt:
+    mr:
+    - दोन क्षेत्रांत थोडी देवाणघेवाण आहे; समतोल राखलात तर दोन्ही सुधारतात.
+    - एकीकडचा ताण कधी दुसरीकडे जाणवू शकतो, म्हणून सीमा ठरवा.
+    - लहान समन्वयाने दोन्ही बाजू हळूहळू एकमेकांना आधार देतात.
+    hi:
+    - दो क्षेत्रों में थोड़ा आदान-प्रदान है; संतुलन रखें तो दोनों सुधरते हैं।
+    - एक ओर का दबाव कभी दूसरी ओर महसूस हो सकता है, इसलिए सीमाएँ तय करें।
+    - छोटे तालमेल से दोनों पक्ष धीरे-धीरे एक-दूसरे का सहारा बनते हैं।
+    en:
+    - There is some exchange between two areas, and balance improves both.
+    - Strain on one side may be felt on the other, so set limits.
+    - With small coordination the two slowly come to support each other.
+  actions:
+    mr:
+    - आठवड्यात दोन्ही बाबींना स्वतंत्र वेळ द्या.
+    hi:
+    - हफ़्ते में दोनों बातों को अलग समय दें।
+    en:
+    - Give each of the two its own time in the week.
+- key: yg.kemadruma.strong
+  rule_ids: []
+  topic: solitude
+  meaning_en: You may sometimes feel on your own, so staying connected matters a lot.
+  alt:
+    mr:
+    - कधी एकटे पडल्यासारखे वाटू शकते; माणसांशी जोडलेले राहणे तुम्हाला मोलाचे.
+    - मनाचा आधार स्वतः तयार करावा लागतो, म्हणून दिनक्रम आणि मित्र जपा.
+    - गर्दीतही रितेपणा वाटला तर तो व्यक्त करा; तो कमी होतो.
+    hi:
+    - कभी अकेलापन महसूस हो सकता है; लोगों से जुड़े रहना आपके लिए कीमती है।
+    - मन का सहारा खुद बनाना पड़ता है, इसलिए दिनचर्या और दोस्त सँभालें।
+    - भीड़ में भी खालीपन लगे तो उसे कहें; वह घटता है।
+    en:
+    - You may sometimes feel on your own, so staying connected matters a lot.
+    - You build your emotional support yourself, which makes routine and friends precious.
+    - If you feel empty even in company, voice it; that eases it.
+  actions:
+    mr:
+    - आठवड्यात किमान दोन विश्वासू माणसांशी मनापासून बोला.
+    hi:
+    - हफ़्ते में कम से कम दो भरोसेमंद लोगों से दिल की बात करें।
+    en:
+    - Talk openly with at least two trusted people each week.
+- key: yg.kemadruma.mild
+  rule_ids: []
+  topic: solitude
+  meaning_en: An occasional lonely mood melts with small meetings.
+  alt:
+    mr:
+    - अधूनमधून एकटेपणा वाटला तरी छोट्या भेटींनी तो विरघळतो.
+    - स्वतःसोबतचा वेळ आणि माणसांचा वेळ यांचा तोल ठेवा.
+    - मन ओस वाटले की एखाद्या कामात गुंतणे मदत करते.
+    hi:
+    - बीच-बीच में अकेलापन लगे तो छोटी मुलाकातों से घुल जाता है।
+    - अपने साथ और लोगों के साथ के समय में संतुलन रखें।
+    - मन सूना लगे तो किसी काम में जुटना मदद करता है।
+    en:
+    - An occasional lonely mood melts with small meetings.
+    - Balance time by yourself with time among people.
+    - When the mind feels bare, getting busy with a task helps.
+  actions:
+    mr:
+    - एखाद्या गटात किंवा वर्गात नियमित सहभागी व्हा.
+    hi:
+    - किसी समूह या कक्षा में नियमित शामिल हों।
+    en:
+    - Join a group or class and attend regularly.
+- key: yg.sunapha.strong
+  rule_ids: []
+  topic: selfmade
+  meaning_en: You have a firm ability to build means and a name through your own exertion.
+  alt:
+    mr:
+    - स्वतःच्या प्रयत्नांतून साधने आणि नाव उभे करण्याची तुमची पक्की क्षमता आहे.
+    - वारशापेक्षा कर्तृत्वावर तुमची भरभराट होऊ शकते.
+    - कमावलेल्या पैशातून आणि बुद्धीतून तुम्हाला प्रतिष्ठा मिळते.
+    hi:
+    - अपने प्रयास से साधन और नाम खड़ा करने की आपकी पक्की क्षमता है।
+    - विरासत से ज़्यादा अपने कर्म पर आपकी बढ़ोतरी हो सकती है।
+    - कमाए धन और बुद्धि से आपको प्रतिष्ठा मिलती है।
+    en:
+    - You have a firm ability to build means and a name through your own exertion.
+    - You can prosper by what you do more than by what you inherit.
+    - Money you earn and your good sense bring you standing.
+  actions:
+    mr:
+    - स्वतःच्या नावावर एक मालमत्ता किंवा निधी उभारण्याचे ध्येय ठेवा.
+    hi:
+    - अपने नाम पर कोई संपत्ति या कोष बनाने का लक्ष्य रखें।
+    en:
+    - Aim to build a fund or asset in your own name.
+- key: yg.sunapha.mild
+  rule_ids: []
+  topic: selfmade
+  meaning_en: You lean towards earning for yourself, and even a small step counts.
+  alt:
+    mr:
+    - स्वतः कमावण्याकडे तुमचा कल आहे; छोटे पाऊलही महत्त्वाचे.
+    - स्वावलंबनाची सवय हळूहळू तुमची साधने वाढवते.
+    - एखादे नवे कौशल्य तुमची स्वतंत्र कमाई सुरू करू शकते.
+    hi:
+    - खुद कमाने की ओर आपका झुकाव है; छोटा कदम भी अहम है।
+    - आत्मनिर्भरता की आदत धीरे-धीरे आपके साधन बढ़ाती है।
+    - कोई नया हुनर आपकी अपनी कमाई शुरू कर सकता है।
+    en:
+    - You lean towards earning for yourself, and even a small step counts.
+    - A self-reliant habit gradually adds to your means.
+    - A new skill could start an independent income.
+  actions:
+    mr:
+    - स्वतः कमावलेल्यातून थोडी बचत दर महिन्याला ठेवा.
+    hi:
+    - अपनी कमाई से हर महीने थोड़ी बचत रखें।
+    en:
+    - Put by a little of what you earn each month.
+- key: yg.anapha.strong
+  rule_ids: []
+  topic: conduct
+  meaning_en: Your courtesy and appealing manner draw people towards you.
+  alt:
+    mr:
+    - तुमचे सौजन्य आणि आकर्षक वागणे माणसांना तुमच्याकडे ओढते.
+    - सभ्यता आणि आत्मविश्वास यांमुळे तुमच्याबद्दल चांगली छाप पडते.
+    - नम्र तरीही ठसठशीत व्यक्तिमत्त्व तुम्हाला मान देते.
+    hi:
+    - आपकी शालीनता और आकर्षक व्यवहार लोगों को आपकी ओर खींचते हैं।
+    - सभ्यता और आत्मविश्वास से आपकी अच्छी छाप पड़ती है।
+    - विनम्र पर प्रभावी व्यक्तित्व आपको मान दिलाता है।
+    en:
+    - Your courtesy and appealing manner draw people towards you.
+    - Good breeding and self-assurance leave a fine impression.
+    - A modest yet striking personality earns you regard.
+  actions:
+    mr:
+    - लोकांशी संबंध येणारी भूमिका स्वीकारा.
+    hi:
+    - लोगों से जुड़ी कोई भूमिका स्वीकार करें।
+    en:
+    - Accept a role that involves dealing with people.
+- key: yg.anapha.mild
+  rule_ids: []
+  topic: conduct
+  meaning_en: Even a small respectful word creates warmth towards you.
+  alt:
+    mr:
+    - थोडासा आदरयुक्त शब्दही तुमच्याबद्दल आपुलकी निर्माण करतो.
+    - शांत आणि विनयी राहिलात तर लोक हळूहळू जवळ येतात.
+    - साध्या चांगल्या सवयींनी तुमची पत वाढते.
+    hi:
+    - थोड़ा-सा आदर भरा शब्द भी आपके प्रति अपनापन पैदा करता है।
+    - शांत और विनीत रहें तो लोग धीरे-धीरे पास आते हैं।
+    - सीधी-सादी अच्छी आदतों से आपकी साख बढ़ती है।
+    en:
+    - Even a small respectful word creates warmth towards you.
+    - Stay calm and polite, and people come closer by degrees.
+    - Simple good habits raise your credit.
+  actions:
+    mr:
+    - भेटणाऱ्याचे नाव लक्षात ठेवून आपुलकीने बोला.
+    hi:
+    - मिलने वाले का नाम याद रखकर अपनेपन से बात करें।
+    en:
+    - Remember a person's name and greet them warmly.
+- key: yg.durudhara.strong
+  rule_ids: []
+  topic: resources
+  meaning_en: You are good at gathering means and help when needed.
+  alt:
+    mr:
+    - गरजेच्या वेळी साधने आणि मदत जमवण्याची तुमची चांगली हातोटी आहे.
+    - आधार आणि सुखसोयी तुमच्याभोवती जमा होऊ शकतात.
+    - उदारपणे देणे आणि नीट साठवणे दोन्ही तुम्हाला साधते.
+    hi:
+    - ज़रूरत पर साधन और मदद जुटाने का आपका अच्छा हुनर है।
+    - सहारा और सुविधाएँ आपके इर्द-गिर्द जमा हो सकती हैं।
+    - खुलकर देना और ठीक से बचाना, दोनों आपसे सध जाते हैं।
+    en:
+    - You are good at gathering means and help when needed.
+    - Support and comforts can collect around you.
+    - You manage both generous giving and careful keeping.
+  actions:
+    mr:
+    - तुमच्या साधनांची यादी करून त्यातील एक गरजूंसाठी वापरा.
+    hi:
+    - अपने साधनों की सूची बनाएँ और एक को ज़रूरतमंद के लिए लगाएँ।
+    en:
+    - List your resources and put one to use for someone in need.
+- key: yg.durudhara.mild
+  rule_ids: []
+  topic: resources
+  meaning_en: Timely help may come through people you know.
+  alt:
+    mr:
+    - ओळखीच्या लोकांकडून वेळेवर थोडी मदत मिळू शकते.
+    - जमवलेली छोटी साधने कधी ना कधी उपयोगी पडतात.
+    - नियोजन केलेत तर टंचाई फारशी जाणवणार नाही.
+    hi:
+    - जान-पहचान से समय पर थोड़ी मदद मिल सकती है।
+    - जुटाए छोटे साधन कभी न कभी काम आते हैं।
+    - योजना बनाएँ तो कमी ज़्यादा महसूस नहीं होगी।
+    en:
+    - Timely help may come through people you know.
+    - Small things you gather prove useful sooner or later.
+    - With planning, shortage will not be felt much.
+  actions:
+    mr:
+    - अडचणीसाठी एक लहान राखीव डबा किंवा खाते ठेवा.
+    hi:
+    - मुश्किल घड़ी के लिए एक छोटा आरक्षित खाता रखें।
+    en:
+    - Keep a small reserve account for tight moments.
+- key: yg.veshi.strong
+  rule_ids: []
+  topic: measured_speech
+  meaning_en: Your words are weighed with care and carry value.
+  alt:
+    mr:
+    - तुमचे बोलणे तोलून-मापून असते आणि शब्दाला किंमत मिळते.
+    - स्पष्ट आणि ठाम वाणीमुळे तुम्ही विश्वासार्ह ठरता.
+    - कमी पण नेमके बोलून तुम्ही प्रभाव टाकू शकता.
+    hi:
+    - आपकी बात तौली-नपी होती है और आपके शब्द को मोल मिलता है।
+    - साफ़ और दृढ़ वाणी से आप भरोसेमंद ठहरते हैं।
+    - कम पर सटीक बोलकर आप असर डाल सकते हैं।
+    en:
+    - Your words are weighed with care and carry value.
+    - Clear, firm speech makes you trusted.
+    - Saying little but exactly lets you make an impact.
+  actions:
+    mr:
+    - सल्ला किंवा प्रवक्तेपणाची संधी आली तर स्वीकारा.
+    hi:
+    - सलाह देने या प्रवक्ता बनने का मौका आए तो स्वीकारें।
+    en:
+    - Accept a chance to advise or to speak for others.
+- key: yg.veshi.mild
+  rule_ids: []
+  topic: measured_speech
+  meaning_en: A moment's thought before speaking shows your restraint.
+  alt:
+    mr:
+    - बोलण्याआधी क्षणभर विचार केलात तर तुमचा संयम उठून दिसतो.
+    - मोजके शब्द वापरण्याची सवय गैरसमज टाळते.
+    - शांत सूर तुमचे म्हणणे ऐकले जाण्यास मदत करतो.
+    hi:
+    - बोलने से पहले पल भर सोचें तो आपका संयम दिखता है।
+    - नपे शब्दों की आदत गलतफ़हमी टालती है।
+    - शांत स्वर आपकी बात सुने जाने में मदद करता है।
+    en:
+    - A moment's thought before speaking shows your restraint.
+    - Choosing few words heads off misunderstanding.
+    - A calm tone helps you to be heard.
+  actions:
+    mr:
+    - महत्त्वाच्या संदेशाची भाषा पाठवण्याआधी एकदा वाचा.
+    hi:
+    - अहम संदेश भेजने से पहले एक बार पढ़ लें।
+    en:
+    - Read an important message once before sending it.
+- key: yg.voshi.strong
+  rule_ids: []
+  topic: study
+  meaning_en: Knowledge gained through reading becomes a solid strength.
+  alt:
+    mr:
+    - वाचन आणि अभ्यासातून मिळालेले ज्ञान तुमचे भक्कम बळ ठरते.
+    - तुम्हाला खोलात जाऊन शिकायला आवडते आणि ते लोकांच्या कामी येते.
+    - स्मरणशक्ती आणि चिकाटीमुळे विद्येत तुम्ही पुढे जाऊ शकता.
+    hi:
+    - पढ़ाई और अध्ययन से मिला ज्ञान आपका मज़बूत बल बनता है।
+    - आपको गहराई से सीखना भाता है और वह लोगों के काम आता है।
+    - याददाश्त और लगन से आप विद्या में आगे बढ़ सकते हैं।
+    en:
+    - Knowledge gained through reading becomes a solid strength.
+    - You like learning in depth, and it serves others.
+    - Memory and persistence can carry you far in study.
+  actions:
+    mr:
+    - एखादा विषय पूर्ण अभ्यासून त्यावर टिपणे किंवा लेख तयार करा.
+    hi:
+    - कोई विषय पूरा पढ़कर उस पर नोट्स या लेख तैयार करें।
+    en:
+    - Study one subject thoroughly and prepare notes or an article.
+- key: yg.voshi.mild
+  rule_ids: []
+  topic: study
+  meaning_en: A little daily reading slowly widens your understanding.
+  alt:
+    mr:
+    - रोज थोडे वाचन तुमची समज हळूहळू वाढवते.
+    - कुतूहल जागे ठेवलेत तर नवे विषय सोपे वाटू लागतात.
+    - शिकलेले लिहून ठेवले की ते टिकते.
+    hi:
+    - रोज़ थोड़ा पढ़ना आपकी समझ धीरे-धीरे बढ़ाता है।
+    - जिज्ञासा जगाए रखें तो नए विषय आसान लगने लगते हैं।
+    - सीखा हुआ लिख लें तो वह टिकता है।
+    en:
+    - A little daily reading slowly widens your understanding.
+    - Keep curiosity awake and new subjects start to feel easy.
+    - Writing down what you learn makes it stay.
+  actions:
+    mr:
+    - आवडीच्या विषयावर दिवसातून दहा पाने वाचा.
+    hi:
+    - पसंद के विषय पर दिन में दस पन्ने पढ़ें।
+    en:
+    - Read ten pages a day on a topic you like.
+- key: yg.ubhayachari.strong
+  rule_ids: []
+  topic: balance
+  meaning_en: You keep your balance among different people and settings.
+  alt:
+    mr:
+    - वेगवेगळ्या माणसांत आणि परिस्थितीत तुम्ही तोल सांभाळता.
+    - तुमचा संतुलित स्वभाव तुम्हाला सर्वांसाठी स्वीकारार्ह करतो.
+    - अनेक बाजू एकाच वेळी पेलण्याची ताकद तुमच्यात आहे.
+    hi:
+    - अलग-अलग लोगों और हालात में आप संतुलन बनाए रखते हैं।
+    - आपका संतुलित स्वभाव आपको सबके लिए स्वीकार्य बनाता है।
+    - कई पहलुओं को एक साथ सँभालने की ताकत आप में है।
+    en:
+    - You keep your balance among different people and settings.
+    - An even temperament makes you acceptable to everyone.
+    - You can hold several sides of a matter at once.
+  actions:
+    mr:
+    - दोन पक्षांना जोडणारी जबाबदारी स्वीकारा.
+    hi:
+    - दो पक्षों को जोड़ने वाली ज़िम्मेदारी स्वीकार करें।
+    en:
+    - Take on a duty that brings two parties together.
+- key: yg.ubhayachari.mild
+  rule_ids: []
+  topic: balance
+  meaning_en: A short pause in the rush brings your balance back.
+  alt:
+    mr:
+    - धावपळीत थोडा विराम घेतलात तर तोल पुन्हा येतो.
+    - दोन्ही बाजू ऐकण्याची सवय तुम्हाला समतोल देते.
+    - घर आणि काम यांत छोटी सीमा आखल्याने स्थैर्य मिळते.
+    hi:
+    - भागदौड़ में थोड़ा रुकें तो संतुलन लौट आता है।
+    - दोनों पक्ष सुनने की आदत आपको संतुलन देती है।
+    - घर और काम के बीच छोटी रेखा खींचने से ठहराव मिलता है।
+    en:
+    - A short pause in the rush brings your balance back.
+    - The habit of hearing both sides keeps you even.
+    - A small line between home and work steadies you.
+  actions:
+    mr:
+    - निर्णयाआधी विरुद्ध मतही एकदा ऐका.
+    hi:
+    - फ़ैसले से पहले विरोधी राय भी एक बार सुनें।
+    en:
+    - Hear the opposing view once before deciding.
+- key: yg.adhi.strong
+  rule_ids: []
+  topic: leadership
+  meaning_en: You have the leader's knack of carrying others along.
+  alt:
+    mr:
+    - इतरांना सोबत घेऊन काम पुढे नेण्याची नेतृत्वाची ताकद तुमच्यात आहे.
+    - विश्वासू सल्लागार आणि साथीदार मिळून तुम्ही मोठे उद्दिष्ट गाठू शकता.
+    - नम्र पण ठाम नेतृत्व तुम्हाला अधिकार आणि मान देते.
+    hi:
+    - दूसरों को साथ लेकर काम आगे बढ़ाने का नेतृत्व-बल आप में है।
+    - भरोसेमंद सलाहकार और साथियों संग आप बड़ा लक्ष्य पा सकते हैं।
+    - विनम्र पर दृढ़ अगुआई आपको अधिकार और सम्मान देती है।
+    en:
+    - You have the leader's knack of carrying others along.
+    - With dependable advisers and partners you can reach a large goal.
+    - Gentle yet firm leadership brings authority and respect.
+  actions:
+    mr:
+    - एखाद्या संघाची सूत्रे हाती घेऊन ध्येय ठरवा.
+    hi:
+    - किसी टीम की कमान लें और लक्ष्य तय करें।
+    en:
+    - Take charge of a team and set its goal.
+- key: yg.adhi.mild
+  rule_ids: []
+  topic: leadership
+  meaning_en: Taking the initiative in a small group shapes your leadership.
+  alt:
+    mr:
+    - छोट्या गटात पुढाकार घेतल्याने तुमची नेतृत्वकला आकार घेते.
+    - सहकाऱ्यांचे ऐकून घेतलेत तर ते तुमच्यामागे येतात.
+    - जबाबदारी थोडी थोडी वाटून द्यायला शिका.
+    hi:
+    - छोटे समूह में पहल करने से आपका नेतृत्व आकार लेता है।
+    - सहयोगियों की सुनें तो वे आपके पीछे आते हैं।
+    - ज़िम्मेदारी थोड़ी-थोड़ी बाँटना सीखें।
+    en:
+    - Taking the initiative in a small group shapes your leadership.
+    - Listen to colleagues and they will follow you.
+    - Learn to hand out duties a little at a time.
+  actions:
+    mr:
+    - एखाद्या कार्यक्रमाचे समन्वयन स्वतः करा.
+    hi:
+    - किसी आयोजन का समन्वय खुद करें।
+    en:
+    - Coordinate one event yourself.
+- key: yg.amala.strong
+  rule_ids: []
+  topic: reputation
+  meaning_en: Clean work can keep your name bright far and long.
+  alt:
+    mr:
+    - स्वच्छ कामामुळे तुमचे नाव दूरवर आणि दीर्घकाळ चांगले राहू शकते.
+    - तुमच्या प्रामाणिकपणाची कीर्ती लोकांत पसरते.
+    - निष्कलंक वर्तन हीच तुमची सर्वात मोठी पुंजी ठरते.
+    hi:
+    - साफ़ काम के कारण आपका नाम दूर तक और लंबे समय तक अच्छा रह सकता है।
+    - आपकी ईमानदारी की ख्याति लोगों में फैलती है।
+    - बेदाग आचरण ही आपकी सबसे बड़ी पूँजी बनता है।
+    en:
+    - Clean work can keep your name bright far and long.
+    - Word of your honesty spreads among people.
+    - Spotless conduct becomes your greatest asset.
+  actions:
+    mr:
+    - सार्वजनिक हिताच्या एखाद्या कामाशी आपले नाव जोडा.
+    hi:
+    - जनहित के किसी काम से अपना नाम जोड़ें।
+    en:
+    - Link your name with a work of public good.
+- key: yg.amala.mild
+  rule_ids: []
+  topic: reputation
+  meaning_en: Keeping your word slowly builds a good name.
+  alt:
+    mr:
+    - दिलेला शब्द पाळलात तर हळूहळू तुमची चांगली ओळख तयार होते.
+    - लहान कामांतही नीटनेटकेपणा तुमची पत वाढवतो.
+    - पारदर्शकता ठेवलीत तर लोक भरवसा टाकतात.
+    hi:
+    - दिया वचन निभाएँ तो धीरे-धीरे अच्छी पहचान बनती है।
+    - छोटे कामों में भी सफ़ाई आपकी साख बढ़ाती है।
+    - पारदर्शिता रखें तो लोग भरोसा करते हैं।
+    en:
+    - Keeping your word slowly builds a good name.
+    - Neatness even in small tasks raises your credit.
+    - Stay transparent and people place trust in you.
+  actions:
+    mr:
+    - या महिन्यात अपूर्ण राहिलेले एक आश्वासन पूर्ण करा.
+    hi:
+    - इस महीने कोई अधूरा वादा पूरा करें।
+    en:
+    - Fulfil one pending promise this month.
+- key: yg.vasumati.strong
+  rule_ids: []
+  topic: prosperity
+  meaning_en: Financial steadiness and ample means are well within your reach.
+  alt:
+    mr:
+    - आर्थिक स्थैर्य आणि साधनसंपन्नता तुमच्या वाट्याला येण्याची चांगली शक्यता आहे.
+    - पैसा वाढवण्याचे आणि टिकवण्याचे गुण तुमच्यात आहेत.
+    - इतरांवर अवलंबून न राहता समृद्ध होण्याची ताकद आहे.
+    hi:
+    - आर्थिक स्थिरता और साधन-संपन्नता आपके हिस्से आने की अच्छी संभावना है।
+    - पैसा बढ़ाने और टिकाने के गुण आप में हैं।
+    - दूसरों पर निर्भर रहे बिना संपन्न होने का दम है।
+    en:
+    - Financial steadiness and ample means are well within your reach.
+    - You hold the qualities that grow money and keep it.
+    - You can become comfortable without leaning on others.
+  actions:
+    mr:
+    - दीर्घ मुदतीची गुंतवणूक योजना आखून सुरू करा.
+    hi:
+    - लंबी अवधि की निवेश योजना बनाकर शुरू करें।
+    en:
+    - Draw up and start a long-term investment plan.
+- key: yg.vasumati.mild
+  rule_ids: []
+  topic: prosperity
+  meaning_en: With planning, your money base firms up by degrees.
+  alt:
+    mr:
+    - नियोजन केलेत तर आर्थिक पाया हळूहळू घट्ट होतो.
+    - दर महिन्याची छोटी बचत तुम्हाला निर्धास्त करते.
+    - खर्चात शिस्त ठेवली की साधने वाढतात.
+    hi:
+    - योजना बनाएँ तो आर्थिक नींव धीरे-धीरे पक्की होती है।
+    - हर महीने की छोटी बचत आपको निश्चिंत करती है।
+    - खर्च में अनुशासन रखने से साधन बढ़ते हैं।
+    en:
+    - With planning, your money base firms up by degrees.
+    - A small monthly saving gives you ease of mind.
+    - Discipline in spending adds to your means.
+  actions:
+    mr:
+    - तीन महिन्यांच्या खर्चाइतका निधी जमवण्यास सुरुवात करा.
+    hi:
+    - तीन महीने के खर्च जितनी निधि जमा करना शुरू करें।
+    en:
+    - Start building a fund equal to three months' costs.
+- key: yg.saraswati.strong
+  rule_ids: []
+  topic: learning
+  meaning_en: Your talent shows clearly in learning, writing and the arts.
+  alt:
+    mr:
+    - विद्या, लेखन आणि कला यांत तुमची प्रतिभा ठळकपणे दिसते.
+    - शब्द, सूर किंवा विचार यांतून तुम्ही लोकांना प्रेरणा देऊ शकता.
+    - अभ्यास आणि सर्जनशीलता एकत्र आल्याने मान मिळतो.
+    hi:
+    - विद्या, लेखन और कला में आपकी प्रतिभा साफ़ दिखती है।
+    - शब्द, सुर या विचार से आप लोगों को प्रेरित कर सकते हैं।
+    - अध्ययन और रचनात्मकता साथ हों तो सम्मान मिलता है।
+    en:
+    - Your talent shows clearly in learning, writing and the arts.
+    - Through words, music or ideas you can inspire people.
+    - Study joined with creativity wins you honour.
+  actions:
+    mr:
+    - आपली रचना प्रकाशित करा किंवा रसिकांसमोर सादर करा.
+    hi:
+    - अपनी रचना प्रकाशित करें या श्रोताओं के सामने रखें।
+    en:
+    - Publish your work or present it before an audience.
+- key: yg.saraswati.mild
+  rule_ids: []
+  topic: learning
+  meaning_en: Tending a hobby will give you quiet joy.
+  alt:
+    mr:
+    - एखादा छंद जोपासलात तर त्यातून शांत आनंद मिळेल.
+    - नवे काही शिकण्याची आवड हळूहळू कौशल्यात बदलते.
+    - लेखन किंवा वाचनाची सवय तुम्हाला समृद्ध करते.
+    hi:
+    - कोई शौक पालें तो उससे सुकून भरी खुशी मिलेगी।
+    - कुछ नया सीखने की रुचि धीरे-धीरे कौशल में बदलती है।
+    - लिखने या पढ़ने की आदत आपको समृद्ध करती है।
+    en:
+    - Tending a hobby will give you quiet joy.
+    - An interest in new learning gradually turns into skill.
+    - The habit of reading or writing enriches you.
+  actions:
+    mr:
+    - आठवड्यातून एक पान स्वतःच्या शब्दांत लिहा.
+    hi:
+    - हफ़्ते में एक पन्ना अपने शब्दों में लिखें।
+    en:
+    - Write one page in your own words each week.
+- key: yg.shakata.strong
+  rule_ids: []
+  topic: fluctuation
+  meaning_en: Circumstances may rise and fall, so reserves keep you steady.
+  alt:
+    mr:
+    - परिस्थिती वरखाली होऊ शकते, म्हणून राखीव तयारी तुम्हाला स्थिर ठेवते.
+    - चांगल्या काळात साठवलेले ओहोटीच्या वेळी उपयोगी पडते.
+    - बदलांना सामोरे जाण्याची लवचिकता अंगी बाणवणे हिताचे.
+    hi:
+    - हालात ऊपर-नीचे हो सकते हैं, इसलिए आरक्षित तैयारी आपको स्थिर रखती है।
+    - अच्छे समय में बचाया हुआ उतार के समय काम आता है।
+    - बदलाव झेलने का लचीलापन अपनाना फ़ायदेमंद है।
+    en:
+    - Circumstances may rise and fall, so reserves keep you steady.
+    - What you save in good times serves you when the tide goes out.
+    - It pays to grow supple in meeting change.
+  actions:
+    mr:
+    - सहा महिन्यांच्या खर्चाचा निधी आणि पर्यायी उत्पन्न उभे करा.
+    hi:
+    - छह महीने के खर्च की निधि और वैकल्पिक आय खड़ी करें।
+    en:
+    - Build a fund for six months' costs and a second source of income.
+- key: yg.shakata.mild
+  rule_ids: []
+  topic: fluctuation
+  meaning_en: Ups and downs, if they come, are easily borne with a little planning.
+  alt:
+    mr:
+    - कधी तेजी, कधी मंदी जाणवली तरी थोड्या नियोजनाने ती सहज पेलता येते.
+    - अनपेक्षित खर्चासाठी थोडी तरतूद मन निर्धास्त ठेवते.
+    - बदल आल्यावर घाई न करता जुळवून घ्या.
+    hi:
+    - कभी तेज़ी, कभी मंदी लगे तो भी थोड़ी योजना से आसानी से झेली जाती है।
+    - अचानक खर्च के लिए थोड़ा प्रावधान मन निश्चिंत रखता है।
+    - बदलाव आए तो घबराए बिना ढल जाएँ।
+    en:
+    - Ups and downs, if they come, are easily borne with a little planning.
+    - A small provision for surprises keeps your mind at ease.
+    - When change arrives, adjust without rushing.
+  actions:
+    mr:
+    - महिन्याच्या अंदाजपत्रकात अनपेक्षित खर्चाची एक ओळ ठेवा.
+    hi:
+    - महीने के बजट में अचानक खर्च की एक मद रखें।
+    en:
+    - Keep a line for unforeseen costs in your monthly budget.
