@@ -216,6 +216,19 @@ def cheshta(planet: str, longitude: float, jd_ut: float, ayanamsa: float) -> flo
     return separation(seeghra, average) / 3
 
 
+def ishta_kashta(planet: str, parts: dict[str, float], longitudes: dict[str, float], ayanamsa: float) -> tuple:
+    """(Ishta, Kashta) phala, BPHS ch. 28 v. 2-6. A ray is 1 + arc/30, so (ray - 1) x 10 is the arc / 3: Ishta is
+    half the sum of the exaltation strength and the motional strength, and Kashta is 60 less Ishta."""
+    if planet == "sun":  # v. 3-4: the tropical Sun advanced by three signs
+        motion = separation(longitudes["sun"] + ayanamsa + 90, 0) / 3
+    elif planet == "moon":  # v. 3-4: the Moon less the Sun
+        motion = separation(longitudes["moon"], longitudes["sun"]) / 3
+    else:
+        motion = parts["cheshta"]
+    ishta = (parts["uchcha"] + motion) / 2
+    return ishta, 60 - ishta
+
+
 def shadbala(
     jd_ut: float,
     lat: float,

@@ -56,7 +56,7 @@ Based on: lord of the house of home and comfort in the house of home and comfort
 
 <!-- section: family -->
 
-Asha, Sun, lord of your house of home and comfort, sits in the house of home and comfort; with 25 bindus this house reads strong. What the part "Learning and education" said about the lord of the house of home and comfort in the house of home and comfort applies here too. Putting clear limits on others' demands helps your own reserves refill. Likewise, with Sun in the house of home and comfort: Check documents and upkeep regularly to keep your living arrangements running smoothly.
+Asha, Sun, lord of your house of home and comfort, sits in the house of home and comfort; with 25 bindus this house reads moderate. What the part "Learning and education" said about the lord of the house of home and comfort in the house of home and comfort applies here too. Putting clear limits on others' demands helps your own reserves refill. Likewise, with Sun in the house of home and comfort: Check documents and upkeep regularly to keep your living arrangements running smoothly.
 
 With Mercury in the house of intellect: You have fine potential here, and a regular practice helps it show up on ordinary days too. With Sun in the house of home and comfort: Your effort in this field tends to be well organised, and others may rely on your judgement.
 
@@ -96,7 +96,7 @@ With Mercury in the house of intellect: With a plan, your income and savings can
 
 No period stands out for money and savings in the next five years; review again around December 2026. Be patient with money and savings in these periods: January 2027 - June 2027; January 2030 - May 2030.
 
-Read against what you told us (Homemaker; goal: Financial stability, Family harmony): Mercury, lord of your house of wealth, sits in the house of intellect. What supports this plan: your house of wealth, with lord Mercury, which reads strong; what asks for preparation: your house of gains, with lord Jupiter, which reads moderate; the running Mercury Mahadasha – Ketu Antardasha reads mixed for it.
+Read against what you told us (Homemaker; goal: Financial stability, Family harmony): Mercury, lord of your house of wealth, sits in the house of intellect. What supports this plan: your house of gains, with lord Jupiter, which reads strong; the running Mercury Mahadasha – Ketu Antardasha reads mixed for it.
 
 With Mercury in the house of intellect: From this month, set aside a fixed amount as income arrives and note your spending.
 

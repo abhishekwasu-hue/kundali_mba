@@ -20,7 +20,7 @@ Based on: lord of the house of self in the house of partnership; Moon: Capricorn
 
 <!-- section: career -->
 
-Vinay, Mars, lord of your house of work, sits in the house of self; with 27 bindus this house reads mild. With Venus in the house of gains: Your effort and your good fortune can work together, opening doors to positions of trust. Added to this, with Saturn in the house of gains: Lead a project that serves others, since responsibility tends to bring out your finest abilities. With Mars in the house of self: Recognition can follow naturally when you pair sound action with principles you truly believe in.
+Vinay, Mars, lord of your house of work, sits in the house of self; with 27 bindus this house reads moderate. With Venus in the house of gains: Your effort and your good fortune can work together, opening doors to positions of trust. Added to this, with Saturn in the house of gains: Lead a project that serves others, since responsibility tends to bring out your finest abilities. With Mars in the house of self: Recognition can follow naturally when you pair sound action with principles you truly believe in.
 
 With Moon in the house of partnership: You advance well when each practical step is checked against your longer sense of purpose. The chart favours career direction in these periods: July 2028 - November 2028; October 2029 - August 2030.
 
@@ -44,7 +44,7 @@ Based on: lord of the house of wealth in the house of gains; Dhana yoga: Venus-J
 
 <!-- section: learning -->
 
-Vinay, Mars, lord of your house of intellect, sits in the house of self; with 23 bindus this house reads mild. With Sun in the house of gains: Study a skill connected to your work so that sharp thinking has concrete material. Likewise, long-term study may bear excellent fruit and lead to positions of counsel. While your Venus Mahadasha runs, continuing education may suit these years if you fit it around family duties.
+Vinay, Mars, lord of your house of intellect, sits in the house of self; with 23 bindus this house reads moderate. With Sun in the house of gains: Study a skill connected to your work so that sharp thinking has concrete material. Likewise, long-term study may bear excellent fruit and lead to positions of counsel. While your Venus Mahadasha runs, continuing education may suit these years if you fit it around family duties.
 
 Trading your knowledge, through advice or products, can turn into steady gain. With Mars in the house of self: Curiosity returns when you read a few pages daily on something you truly enjoy.
 
@@ -96,7 +96,7 @@ With Mars in the house of self: Your chart supports further study. Mars is well 
 
 The chart favours study in these periods: July 2028 - November 2028; October 2029 - August 2030.
 
-Read against what you told us (Student; goal: Education, New skill): Mars, lord of your house of intellect, sits in the house of self. What supports this plan: your house of wealth, with lord Sun, which reads moderate; what asks for preparation: your house of intellect, with lord Mars, which reads mild; the running Venus Mahadasha – Ketu Antardasha reads mixed for it.
+Read against what you told us (Student; goal: Education, New skill): Mars, lord of your house of intellect, sits in the house of self. What supports this plan: your house of intellect, with lord Mars, which reads moderate; what asks for preparation: your house of home and comfort, with lord Venus, which reads mild; the running Venus Mahadasha – Ketu Antardasha reads mixed for it.
 
 With Mars in the house of self: Pick one subject and keep three fixed study slots a week.
 

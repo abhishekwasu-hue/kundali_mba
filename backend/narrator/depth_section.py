@@ -20,6 +20,7 @@ from backend.narrator.wording import because
 from engine.constants import PLANETS
 from engine.depth import compute_depth, load_settings, rules, weigh
 from engine.depth import houses as depth_houses
+from engine.depth import natal as depth_natal
 from engine.depth.context import Context
 from engine.models import Chart
 
@@ -411,10 +412,26 @@ def strength_factors(chart: Chart, lang: str) -> list[dict]:
     out = []
     for planet in PLANETS:
         found = weigh(chart, planet)
-        reasons = [{"label": say["factor"][f["id"].split(".")[2]][lang], "points": f["weight"]}
-                   for f in found["factors"]]  # fmt: skip
+        reasons = []
+        for f in found["factors"]:
+            name = f["id"].split(".")[2]
+            measured = f" {i18n.num(f["value"], lang)}" if name in ("shadbala", "ishta", "vimshopaka") else ""
+            reasons.append({"label": say["factor"][name][lang] + measured, "points": f["weight"]})
         out.append({"id": planet, "verdict": say["value"][found["verdict"]][lang], "reasons": reasons})
     return out
+
+
+def unverified_jaimini(chart: Chart, as_of, lang: str) -> dict:
+    """For the astrologer's view only: the matched Jaimini rules that could not be verified in the source text. They
+    are never part of a customer's report."""
+    say = phrases()
+    layer = depth_natal.jaimini_layer(Context(chart, as_of, load_settings()))
+    items = {k["karaka"]: k for k in layer["karakas"]} | layer["points"]
+    lines = []
+    for key, x in items.items():
+        for rule in map(rules.get, x["unverified_rule_ids"]):
+            lines.append(f"{say['value'][key][lang]}: {rule['text'][lang]} {rule['action'][lang]}")
+    return {"title": say["titles"]["jaimini_unverified"][lang], "lines": lines}
 
 
 def fixed_notes() -> set[str]:

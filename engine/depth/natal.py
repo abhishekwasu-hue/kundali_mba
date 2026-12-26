@@ -56,8 +56,14 @@ def karaka_degrees(planets: dict, scheme: int) -> dict[str, float]:
     return degrees
 
 
-def _jaimini_rules(point: str, value) -> list[str]:
-    return [r["id"] for r in rules.matching("jaimini", {"point": point, "value": value})]
+def _jaimini_rules(point: str, value) -> dict:
+    """Only a rule read in the source text goes into `rule_ids`, the list a customer report prints and acts on. The
+    rest are listed apart, for the astrologer's view only (change order 12, B)."""
+    out = {"rule_ids": [], "unverified_rule_ids": []}
+    for rule in rules.matching("jaimini", {"point": point, "value": value}):
+        key = "rule_ids" if rule["source"]["status"] == "read" else "unverified_rule_ids"
+        out[key].append(rule["id"])
+    return out
 
 
 def jaimini_layer(ctx: Context) -> dict:
@@ -81,7 +87,7 @@ def jaimini_layer(ctx: Context) -> dict:
     for karaka, planet in zip(names, ordered, strict=False):
         p = chart.planets[planet]
         c = f"c.jaimini.{karaka}"
-        found = []
+        found = {"rule_ids": [], "unverified_rule_ids": []}
         if karaka == "atmakaraka":
             found = _jaimini_rules("atmakaraka_planet", planet)
         elif karaka in ("amatyakaraka", "darakaraka"):
@@ -96,7 +102,7 @@ def jaimini_layer(ctx: Context) -> dict:
                 "time_sensitive": planet in tied,
                 "condition_ids": [f"{c}.{planet}", f"{c}.sign.{SIGNS[p.sign]}", f"{c}.house.{p.house}"]
                 + ([f"{c}.tie"] if planet in tied else []),
-                "rule_ids": found,
+                **found,
             }
         )
     lagna = chart.houses[0].sign
@@ -107,7 +113,7 @@ def jaimini_layer(ctx: Context) -> dict:
             "sign": sign,
             "house": house,
             "condition_ids": [f"c.jaimini.{key}.sign.{SIGNS[sign]}", f"c.jaimini.{key}.house.{house}", *extra],
-            "rule_ids": _jaimini_rules(value[0], value[1] if value[1] is not None else house),
+            **_jaimini_rules(value[0], value[1] if value[1] is not None else house),
         }
 
     karakamsha = chart.vargas["D9"][ordered[0]]

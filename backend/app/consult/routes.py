@@ -317,6 +317,7 @@ def workspace(session_id: str, db: DB, me: Me, lang: Lang = "en"):
         "chart": build_part1(chart, transits, report, lang), "findings": report.model_dump(mode="json"),
         "focus_scores": focus_breakdown(report, lang),
         "strength_factors": depth_section.strength_factors(chart, lang),
+        "jaimini_unverified": depth_section.unverified_jaimini(chart, today_ist(), lang),
     }  # fmt: skip
 
 
