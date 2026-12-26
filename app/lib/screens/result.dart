@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:url_launcher/url_launcher.dart';
 
@@ -194,6 +195,11 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                           onPressed: () => _download('dark'),
                           icon: const Icon(Icons.dark_mode),
                           label: Text(app.darkPdf),
+                        ),
+                        OutlinedButton.icon(
+                          onPressed: () => context.push('/kundli/${widget.id}/past'),
+                          icon: const Icon(Icons.history),
+                          label: Text(app.pastTitle),
                         ),
                       ],
                     ),

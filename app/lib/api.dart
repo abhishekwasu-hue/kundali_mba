@@ -184,6 +184,19 @@ class Api {
       _send('POST', '/kundli/$id/questions/$question/topic', body: {'topic': topic}, auth: true);
 
   /// The last copy of each report stays on the device, so it can be read offline.
+  /// Questions about past periods with the answers given so far (S8).
+  Future<Map<String, dynamic>> pastPeriods(String id) => _send('GET', '/kundli/$id/past-periods', auth: true);
+
+  /// [happened] null takes the answer back.
+  Future<Map<String, dynamic>> answerPastPeriod(String id, String period, bool? happened) => _send(
+    'PUT',
+    '/kundli/$id/past-periods',
+    body: {
+      'answers': {period: happened},
+    },
+    auth: true,
+  );
+
   Future<Map<String, dynamic>> kundli(String id) async {
     try {
       final document = await _send('GET', '/kundli/$id', auth: true);

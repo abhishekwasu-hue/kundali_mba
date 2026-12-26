@@ -324,3 +324,13 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B282 | Conditions the vocabulary cannot express (link with a 6th/8th lord, navamsha dignity, mulatrikona, company of a debilitated planet, Rahu in named signs, place from the Moon, positional strength). | Left out or approximated by the nearest key. | Extend the vocabulary if an astrologer wants them. |
 | B283 | The text ties 2nd/7th lordship in nearly every pair to grave harm. | Worded as rest and medical check-up care points; no death, no remedy. | Owner: confirm, or show these only in the astrologer view. |
 | B284 | Wording of `antardasha.yaml` and `pratyantar.yaml` (mr, hi, en), including concrete cautions such as theft or injury. | Unreviewed. | Native reader and astrologer. |
+
+## PROMPT 11 S8: past-period verification
+
+| # | Question | Default used | Why / who decides |
+|---|---|---|---|
+| B320 | May an astrologer answer the past-period questions for the person? | Owner of the report only; an astrologer fills it in with the person on the person's screen. | Owner: decide whether a consultation may share this screen. |
+| B321 | Are answers carried over when a new report is made for the same birth details? | No: they belong to one report and are deleted with it. | Owner. |
+| B322 | When is the ranking of birth times shown? | From the first answer, with a note asking for at least `past.min_answers`; the five best times; divisional readings only from the minimum on. | Astrologer. |
+| B323 | The list may hold a period that began shortly before age 5 (it runs into age 5). | Kept, shown with its starting age; under 18 the marriage, children and career words are replaced by childhood ones. | Astrologer. |
+| B324 | Wording of the questions per house and marker (mr, hi, en) and the added privacy-notice sentence. | Unreviewed. | Native reader, astrologer and legal reviewer. |

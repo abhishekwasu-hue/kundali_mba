@@ -28,6 +28,7 @@ import 'screens/money/plans.dart';
 import 'screens/money/reports.dart';
 import 'screens/money/wallet.dart';
 import 'screens/pages.dart';
+import 'screens/past_periods.dart';
 import 'screens/profiles.dart';
 import 'screens/progress.dart';
 import 'screens/result.dart';
@@ -85,6 +86,10 @@ GoRouter buildRouter({bool serverSetup = false}) => GoRouter(
     GoRoute(
       path: '/kundli/:id',
       pageBuilder: (c, s) => _page(c, s, ResultScreen(id: s.pathParameters['id']!)),
+    ),
+    GoRoute(
+      path: '/kundli/:id/past',
+      pageBuilder: (c, s) => _page(c, s, PastPeriodsScreen(id: s.pathParameters['id']!)),
     ),
     GoRoute(path: '/kundlis', pageBuilder: (c, s) => _page(c, s, const KundlisScreen())),
     GoRoute(path: '/panchang', pageBuilder: (c, s) => _page(c, s, const PanchangScreen())),

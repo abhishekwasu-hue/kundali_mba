@@ -9,11 +9,11 @@ from sqlalchemy import delete, func, select
 from sqlalchemy.orm import Session
 
 from backend import i18n
-from backend.app import accounts, gazetteer, notices, otp, service
+from backend.app import accounts, gazetteer, notices, otp, past_periods, service
 from backend.app import heavy as load
 from backend.app import privacy as account_data
 from backend.app.config import get_settings
-from backend.app.db import Job, Kundli, ReportCost, User, now
+from backend.app.db import Job, Kundli, PastPeriodAnswers, ReportCost, User, now
 from backend.app.deps import DB, Me, Recent, client_of, current_user, issue_token, require, throttle, write_limit
 from backend.app.flags import enabled, flags
 from backend.app.free import panchang_of
@@ -21,7 +21,14 @@ from backend.app.mail import get_sender
 from backend.app.money.gateway import NotConfigured, get_gateway, get_store
 from backend.app.part1 import panchang_card
 from backend.app.pdf import pdf_filename, render_pdf
-from backend.app.schemas import EmailVerify, KundliRequest, OtpRequest, PreviewRequest, TopicChoice
+from backend.app.schemas import (
+    EmailVerify,
+    KundliRequest,
+    OtpRequest,
+    PastAnswers,
+    PreviewRequest,
+    TopicChoice,
+)
 from backend.app.security import (
     check_download_key,
     decrypt,
@@ -230,10 +237,31 @@ def choose_topic(kundli_id: str, number: int, db: DB, me: Me, body: TopicChoice)
         engine_call(service.choose_topic, db, kundli, number, body.topic)
 
 
+@router.get("/kundli/{kundli_id}/past-periods")
+def get_past_periods(request: Request, kundli_id: str, db: DB, me: Me, lang: Lang | None = None):
+    row = _owned(db, Kundli, kundli_id, me)
+    with load.calculation(db):
+        throttle(request, "past", 600)
+        chart, periods = engine_call(past_periods.periods_of, row)
+        return engine_call(past_periods.view, db, row, lang or row.lang, chart, periods)
+
+
+@router.put("/kundli/{kundli_id}/past-periods", dependencies=[write_limit])
+def answer_past_periods(kundli_id: str, db: DB, me: Me, body: PastAnswers, lang: Lang | None = None):
+    row = _owned(db, Kundli, kundli_id, me)
+    with load.calculation(db):
+        chart, periods = engine_call(past_periods.periods_of, row)
+        if set(body.answers) - {p["id"] for p in periods}:
+            raise HTTPException(404, "notFound")
+        past_periods.save(db, row, body.answers)
+        return engine_call(past_periods.view, db, row, lang or row.lang, chart, periods)
+
+
 @router.delete("/kundli/{kundli_id}", status_code=204)
 def delete_kundli(kundli_id: str, db: DB, me: Me):
     row = _owned(db, Kundli, kundli_id, me)
     db.execute(delete(Job).where(Job.kundli_id == row.id))
+    db.execute(delete(PastPeriodAnswers).where(PastPeriodAnswers.kundli_id == row.id))
     db.delete(row)
     db.commit()
 
