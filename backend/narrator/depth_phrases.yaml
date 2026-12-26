@@ -91,7 +91,7 @@ line:
     mr: जन्मचंद्र {nak} नक्षत्राच्या {pada} चरणात आहे; नवमांश राशी {sign}, देवता {deity}.
     hi: जन्म का चंद्र {nak} नक्षत्र के {pada} चरण में है; नवांश राशि {sign}, देवता {deity}।
     en: Your Moon is in {nak}, pada {pada}; its navamsha sign is {sign} and its deity {deity}.
-  moon_lead: {mr: "{nak} नक्षत्रातील चंद्र ({p} चरण)", hi: "{nak} नक्षत्र का चंद्र ({p} चरण)", en: "Moon in {nak}, pada {p}"}
+  moon_lead: {mr: "{nak} नक्षत्रातील चंद्र, चरण {p}", hi: "{nak} नक्षत्र का चंद्र, चरण {p}", en: "Moon in {nak}, pada {p}"}
   point:
     mr: "{name} {sign} राशीत ({h}): {text}"
     hi: "{name} {sign} राशि में ({h}): {text}"

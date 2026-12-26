@@ -78,13 +78,13 @@ verdict_any:
     - {mr: "{matter} शक्य आहे, पण आधी हे पक्के करा: {needs}.", hi: "{matter} संभव है, पर पहले यह पक्का करें: {needs}।", en: "{matter} is possible, once you secure this: {needs}."}
     - {mr: "{matter} याबाबत पुढे जा, मात्र ही अट पाळा: {needs}.", hi: "{matter} में आगे बढ़ें, पर यह शर्त रखें: {needs}।", en: "Go ahead with {matter}, on one condition: {needs}."}
     - {mr: "{matter} जमू शकते; त्यासाठी {needs} आवश्यक आहे.", hi: "{matter} बन सकता है; उसके लिए {needs} ज़रूरी है।", en: "{matter} can work out; it calls for {needs}."}
-    - {mr: "{matter} लहान प्रमाणात सुरू करा आणि सोबत ठेवा: {needs}.", hi: "{matter} को छोटे स्तर से शुरू करें और साथ रखें: {needs}।", en: "Begin {matter} on a small scale, with {needs}."}
-    - {mr: "{matter} साठी वाट आहे, पण तिला {needs} याची जोड हवी.", hi: "{matter} का रास्ता है, पर उसे {needs} का साथ चाहिए।", en: "There is a way for {matter}, provided it comes with {needs}."}
+    - {mr: "{matter} याबाबत पायरीपायरीने पुढे जा आणि सोबत ठेवा: {needs}.", hi: "{matter} में एक-एक क़दम बढ़ें और साथ रखें: {needs}।", en: "With {matter}, go step by step and keep this alongside: {needs}."}
+    - {mr: "{matter} यासाठी वाट आहे, पण तिला {needs} याची जोड हवी.", hi: "{matter} का रास्ता है, पर उसे {needs} का साथ चाहिए।", en: "There is a way for {matter}, provided it comes with {needs}."}
   prepare:
     - {mr: "{matter} याआधी पाया पक्का करा; विशेषतः {needs}.", hi: "{matter} से पहले नींव पक्की करें; ख़ासकर {needs}।", en: "Build the base before {matter}, above all {needs}."}
     - {mr: "{matter} सध्या घाईने करू नका; आधी {needs} साधा.", hi: "{matter} अभी जल्दी में न करें; पहले {needs} साधें।", en: "Do not rush {matter} yet; first see to {needs}."}
     - {mr: "{matter} याला थोडा वेळ द्या, आणि तोवर {needs} तयार करा.", hi: "{matter} को थोड़ा समय दें, और तब तक {needs} तैयार करें।", en: "Give {matter} some time, and meanwhile work on {needs}."}
-    - {mr: "{matter} साठी पुढच्या अनुकूल काळाची वाट पाहत {needs} जमवा.", hi: "{matter} के लिए अगले अनुकूल समय तक {needs} जुटाएँ।", en: "Wait for a better window for {matter}, gathering {needs} until then."}
+    - {mr: "{matter} यासाठी पुढच्या अनुकूल काळाची वाट पाहत {needs} जमवा.", hi: "{matter} के लिए अगले अनुकूल समय तक {needs} जुटाएँ।", en: "Wait for a better window for {matter}, gathering {needs} until then."}
     - {mr: "{matter} याबाबत आधी तयारी, मग निर्णय; सुरुवात {needs} पासून.", hi: "{matter} में पहले तैयारी, फिर फ़ैसला; शुरुआत {needs} से।", en: "With {matter}, prepare first and decide later, starting with {needs}."}
 
 fields:
@@ -200,25 +200,25 @@ back: {mr: "{what} असल्याबद्दल \"{title}\" या भा�
 time:
   good:
     - {mr: "{matter} यासाठी {periods} हा काळ अनुकूल आहे.", hi: "{matter} के लिए {periods} का समय अनुकूल है।", en: "The stretch {periods} is a favourable one for {matter}."}
-    - {mr: "{matter} बाबत पाऊल उचलायला {periods} सोयीचे आहे.", hi: "{matter} में क़दम उठाने को {periods} सुविधाजनक है।", en: "You can act on {matter} with ease during {periods}."}
+    - {mr: "{matter} बाबत पाऊल उचलायला {periods} सोयीचे आहे.", hi: "{matter} में क़दम उठाने के लिए {periods} का समय सुविधाजनक है।", en: "You can act on {matter} with ease during {periods}."}
     - {mr: "{periods} या काळात {matter} पुढे नेणे सोपे जाते.", hi: "{periods} के समय {matter} को आगे बढ़ाना आसान रहता है।", en: "Moving on {matter} comes easier during {periods}."}
     - {mr: "{matter} यासंबंधी प्रयत्न {periods} या काळात वाढवा.", hi: "{matter} से जुड़ी कोशिशें {periods} के समय बढ़ाएँ।", en: "Put more effort into {matter} over {periods}."}
     - {mr: "{periods} हा काळ तुम्हाला {matter} बाबत साथ देतो.", hi: "{periods} का समय आपको {matter} में साथ देता है।", en: "You are backed on {matter} through {periods}."}
-    - {mr: "{matter} साठी {periods} या तारखा लक्षात ठेवा.", hi: "{matter} के लिए {periods} की तारीखें याद रखें।", en: "Keep {periods} in mind for {matter}."}
+    - {mr: "{matter} यासाठी {periods} या तारखा लक्षात ठेवा.", hi: "{matter} के लिए {periods} की तारीखें याद रखें।", en: "Keep {periods} in mind for {matter}."}
   care:
     - {mr: "{matter} बाबत {periods} या काळात संयम ठेवा.", hi: "{matter} के मामले में {periods} के दौरान धैर्य रखें।", en: "Be patient with {matter} during {periods}."}
     - {mr: "{periods} या काळात {matter} यासाठी घाई करू नका.", hi: "{periods} के समय {matter} में जल्दी न करें।", en: "Do not hurry {matter} during {periods}."}
-    - {mr: "{periods} हा काळ {matter} यासाठी तयारीचा आहे.", hi: "{periods} का समय {matter} की तैयारी का है।", en: "Use {periods} to prepare on {matter}."}
+    - {mr: "{periods} हा काळ {matter} यासाठी तयारीचा आहे.", hi: "{periods} का समय {matter} की तैयारी का है।", en: "Use {periods} to prepare for {matter}."}
     - {mr: "{matter} संबंधी मोठे निर्णय {periods} या काळात तपासून घ्या.", hi: "{matter} से जुड़े बड़े फ़ैसले {periods} के दौरान परखकर लें।", en: "Weigh big decisions on {matter} twice during {periods}."}
     - {mr: "{matter} बाबतीत {periods} हा काळ सावकाश चालण्याचा आहे.", hi: "{matter} में {periods} का समय धीरे चलने का है।", en: "Go slower on {matter} through {periods}."}
     - {mr: "{periods} या काळात {matter} बाबत जपून पावले टाका.", hi: "{periods} के समय {matter} में सँभलकर क़दम रखें।", en: "Tread carefully on {matter} between {periods}."}
   good_again:
     - {mr: "वर म्हटल्याप्रमाणे {matter} यासाठी {periods} हा काळ अनुकूल आहे.", hi: "ऊपर बताए अनुसार {matter} के लिए {periods} का समय अनुकूल है।", en: "As noted above, {periods} stays favourable for {matter}."}
-    - {mr: "{matter} साठीचा अनुकूल काळ पुन्हा सांगायचा तर तो {periods} आहे.", hi: "{matter} का अनुकूल समय फिर कहें तो वह {periods} है।", en: "Once more, {periods} is the helpful stretch for {matter}."}
+    - {mr: "{matter} यासाठीचा अनुकूल काळ पुन्हा सांगायचा तर तो {periods} आहे.", hi: "{matter} का अनुकूल समय फिर कहें तो वह {periods} है।", en: "Once more, {periods} is the helpful stretch for {matter}."}
     - {mr: "आठवण म्हणून, {periods} हा काळ {matter} याला साथ देतो.", hi: "याद के लिए, {periods} का समय {matter} का साथ देता है।", en: "To recall, {periods} supports {matter}."}
   care_again:
     - {mr: "वर म्हटल्याप्रमाणे {matter} बाबत {periods} या काळात संयम ठेवा.", hi: "ऊपर बताए अनुसार {matter} के मामले में {periods} के दौरान धैर्य रखें।", en: "As noted above, be patient with {matter} during {periods}."}
-    - {mr: "{matter} साठी सावधगिरीचा काळ पुन्हा सांगायचा तर तो {periods} आहे.", hi: "{matter} में सावधानी का समय फिर कहें तो वह {periods} है।", en: "Once more, {periods} is the careful stretch for {matter}."}
+    - {mr: "{matter} यासाठी सावधगिरीचा काळ पुन्हा सांगायचा तर तो {periods} आहे.", hi: "{matter} में सावधानी का समय फिर कहें तो वह {periods} है।", en: "Once more, {periods} is the careful stretch for {matter}."}
     - {mr: "आठवण म्हणून, {periods} या काळात {matter} बाबत सावकाश चला.", hi: "याद के लिए, {periods} के समय {matter} में धीरे चलें।", en: "To recall, go slowly on {matter} during {periods}."}
   good_shared: {mr: "वर दिलेले अनुकूल काळ या विषयालाही लागू पडतात.", hi: "ऊपर बताई अनुकूल अवधियाँ इस विषय पर भी लागू हैं।", en: "The favourable periods given above serve this matter too."}
   running: {mr: "सध्या सुरू", hi: "अभी चालू", en: "running now"}
@@ -236,7 +236,7 @@ step:
   job_change: {mr: "या महिन्यात तुमच्या कामगिरीची यादी अद्ययावत करा आणि दोन योग्य संधी तपासा.", hi: "इस महीने अपनी उपलब्धियों की सूची ताज़ा करें और दो सही अवसर परखें।", en: "Update your record of results this month and look into two suitable openings."}
   business: {mr: "आराखडा लिहा, काही पैसे देणाऱ्या ग्राहकांवर कल्पना तपासा आणि व्यावसायिक सल्ला घ्या.", hi: "योजना लिखें, कुछ भुगतान करने वाले ग्राहकों पर विचार परखें और पेशेवर सलाह लें।", en: "Write the plan, test it on a few paying customers and take professional advice."}
   money: {mr: "या महिन्यापासून उत्पन्न आल्या आल्या ठरावीक रक्कम बाजूला काढा आणि खर्च लिहा.", hi: "इस महीने से आय मिलते ही तय रकम अलग रखें और खर्च लिखें।", en: "From this month, set aside a fixed amount as income arrives and note your spending."}
-  money_trading: {mr: "व्यवहारासाठी आधी तोट्याची मर्यादा लिहा आणि ती कधीही ओलांडू नका; नफ्याची खात्री कोणी देऊ शकत नाही.", hi: "कारोबार से पहले घाटे की सीमा लिखें और उसे कभी पार न करें; मुनाफ़े की गारंटी कोई नहीं दे सकता।", en: "Before any trade, write down your loss limit and never cross it; no one can promise a profit."}
+  money_trading: {mr: "व्यवहारासाठी आधी तोट्याची मर्यादा लिहा आणि ती कधीही ओलांडू नका; नफ्याची खात्री कोणी देऊ शकत नाही.", hi: "कारोबार से पहले घाटे की सीमा लिखें और उसे कभी पार न करें; मुनाफ़े का भरोसा कोई नहीं दिला सकता।", en: "Before any trade, write down your loss limit and never cross it; no one can promise a profit."}
   marriage: {mr: "तुमच्या तीन महत्त्वाच्या अपेक्षा लिहा आणि त्याबद्दल मोकळेपणाने बोला.", hi: "अपनी तीन प्रमुख अपेक्षाएँ लिखें और उन पर खुलकर बात करें।", en: "Write down your three main expectations and talk about them openly."}
   education: {mr: "एक विषय निवडा आणि आठवड्यात तीन ठरावीक अभ्यासवेळा पाळा.", hi: "एक विषय चुनें और सप्ताह में तीन तय समय पर पढ़ें।", en: "Pick one subject and keep three fixed study slots a week."}
   health_habits: {mr: "या आठवड्यात एक छोटी सवय निवडा; त्रास जाणवल्यास डॉक्टरांचा सल्ला घ्या.", hi: "इस सप्ताह एक छोटी आदत चुनें; कोई तकलीफ़ हो तो डॉक्टर से सलाह लें।", en: "Choose one small habit this week, and see a doctor for any symptom."}

@@ -848,8 +848,10 @@ class _Composer:
         if self.chart.time_dependent:
             labels.append(self.say("basis", "provisional"))
         elif periods:
-            names = dict.fromkeys(i18n.dasha_label(t.dasha[i : i + 2], lang)
-                                  for t in periods[:3] for i in range(0, len(t.dasha), 2))
+            pairs = [t.dasha[i : i + 2] for t in periods[:3] for i in range(0, len(t.dasha), 2)]
+            names = dict.fromkeys(i18n.dasha_label(x, lang) for x in pairs)
+            if len(names) > 3:  # a long stretch of periods is named by its Mahadashas alone
+                names = dict.fromkeys(i18n.dasha_label(x[:1], lang) for x in pairs)
             labels.append(self.say("basis", "dasha").format(dashas=", ".join(names)))
         else:
             labels.append(self.say("basis", "transit"))
@@ -865,7 +867,12 @@ class _Composer:
         step, ids = self.action(house_rules, "question", number)
         if not step or chosen == "trading":  # the trading caution is never replaced
             step, ids = self.say("step", "money_trading" if chosen == "trading" else kind or chosen), []
-        step = self.led(lord_of(self.chart, primary), step)
+        # the reason is the house the step's rule (bl.<house>.<lord's house>) speaks of, not the question's first
+        told_house = int(ids[0].split(".")[1]) if ids and ids[0].startswith("bl.") else primary
+        if told_house == primary:
+            step = self.led(lord_of(self.chart, primary), step)
+        else:
+            step = because(step, self.lines("report", "lord_reason", **self.house_values(told_house)), lang)
         self.trace.add(step, asked, ids)
         paragraphs = self.assemble(answer, body, step, labels, notes=notes)
         at = len(paragraphs) - 2 if labels else len(paragraphs) - 1  # before the step

@@ -100,7 +100,7 @@ The advice below is meant for your position - Farming; a goal of Business start,
 
 Give joint money tasks a firm deadline together (Jupiter in the house of wealth).
 
-Based on: D10 chart: Jupiter; Jupiter, lord of the house of partnership; position of Mercury; timing from Jupiter Mahadasha – Venus Antardasha, Jupiter Mahadasha – Sun Antardasha, Jupiter Mahadasha – Moon Antardasha, Jupiter Mahadasha – Mars Antardasha, Jupiter Mahadasha – Rahu Antardasha, Saturn Mahadasha – Saturn Antardasha, Saturn Mahadasha – Mercury Antardasha, Saturn Mahadasha – Ketu Antardasha, Saturn Mahadasha – Venus Antardasha with Jupiter and Saturn transits.
+Based on: D10 chart: Jupiter; Jupiter, lord of the house of partnership; position of Mercury; timing from Jupiter Mahadasha, Saturn Mahadasha with Jupiter and Saturn transits.
 
 ## Your next 12 months
 

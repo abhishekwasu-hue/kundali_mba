@@ -18,7 +18,10 @@ def because(text: str, reason: str, lang: str) -> str:
         return text
     body = text.rstrip()
     stop = body[-1] if body[-1] in STOPS else ("।" if lang == "hi" else ".")
-    return f"{body.rstrip(STOPS).rstrip()} ({reason.strip().rstrip(STOPS)}){stop}"
+    body, reason = body.rstrip(STOPS).rstrip(), reason.strip().rstrip(STOPS)
+    if body.endswith(")"):  # one bracket holds both: never "(...) (...)"
+        return f"{body[:-1]}; {reason}){stop}"
+    return f"{body} ({reason}){stop}"
 
 
 def rank(seed: str, *parts) -> int:

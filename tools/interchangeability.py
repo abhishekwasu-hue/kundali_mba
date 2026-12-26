@@ -9,7 +9,8 @@ share of a report's sentences that do, averaged over the reports. Two scores are
 - raw: the sentence as printed;
 - stripped: without the reason in brackets, the leading condition clause and other templated prefixes, and with
   numbers, months, names, planets, signs, nakshatras and houses replaced by a mark. `--check` fails when it is above
-  `max_stripped` (config/depth.yaml).
+  `max_stripped` (config/depth.yaml). A third number, printed and not limited, counts each ";" part of a stripped
+sentence on its own: it shows the repetition that joining fixed clauses hides.
 
 Every reading sentence counts, table cells that say something (a full stop, or six words or more) included. Left out:
 headings, fixed cautions and notes on how to read a table, the basis lines (the reasons of a section, listed again),
@@ -183,6 +184,11 @@ def stripped(sentence: str, lang: str) -> str:
     return " ".join(out.split()).strip(" .।,;").casefold()
 
 
+def clauses(rows: list[tuple[str, str]]) -> list[tuple[str, str]]:
+    """The strict count: each part of a sentence joined with ";" stands on its own (brackets removed first)."""
+    return [(place, part) for place, s in rows for part in BRACKET.sub("", s).split("; ") if part]
+
+
 def measure(reports: list[list[tuple[str, str]]], max_share: float, key=lambda s: s, skip=frozenset()) -> dict:
     """Over the reports of one language: the sentences above the limit and the share of a report they make up."""
     seen: dict[str, set[int]] = defaultdict(set)
@@ -221,6 +227,8 @@ def run(langs=LANGS, charts: int | None = None, jobs: int = 0) -> dict:
         out[lang] = {
             "raw": measure(reports, cfg["max_share"], skip=skip),
             "stripped": measure(reports, cfg["max_share"], lambda s, lang=lang: stripped(s, lang), skip),
+            "clauses": measure([clauses(r) for r in reports], cfg["max_share"],
+                               lambda s, lang=lang: stripped(s, lang), skip),
         }
     return out
 
@@ -238,6 +246,7 @@ def main() -> None:
         raw, bare = r["raw"], r["stripped"]
         print(f"{lang}: raw {raw['score']}% ({raw['common']} sentences); stripped {bare['score']}% "
               f"({bare['common']} sentences, limit {cfg['max_stripped']}%); {bare['sentences']} sentences a report; "
+              f"clause by clause {r['clauses']['score']}% (not limited, B383); "
               f"shared sentences per report by section: {bare['by_place']}")  # fmt: skip
         for share, place, sentence in bare["examples"][: args.show]:
             print(f"   {share:.2f} {place}: {sentence[:200]}")

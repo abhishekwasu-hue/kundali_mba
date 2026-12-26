@@ -98,7 +98,7 @@ Keep July 2028 - November 2028; October 2029 - August 2030 in mind for study.
 
 Your plan has been weighed in this setting - Student; a goal of Education, New skill (Mars, lord of your house of intellect, in the house of self). Strength for this plan comes through thinking, study and matters of children (Mars, lord of your house of intellect, in the house of self); prepare home, mother and peace of mind first, then move ahead (Venus, lord of your house of home and comfort, in the house of gains); openings and snags both show just now; stay patient (Venus Mahadasha – Ketu Antardasha).
 
-Keep routine check-ups and set a time limit for volunteer work (Mars in the house of self).
+Keep routine check-ups and set a time limit for volunteer work (Venus, lord of your house of home and comfort, in the house of gains).
 
 Based on: D24 chart: Mars; Mars, lord of the house of intellect; Budha-Aditya yoga; timing from Sun Mahadasha – Mars Antardasha, Sun Mahadasha – Jupiter Antardasha with Jupiter and Saturn transits.
 

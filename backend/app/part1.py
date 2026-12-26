@@ -186,9 +186,13 @@ def _house_lead(chart: Chart, planet: str, lang: str) -> str:
 def _lead_yogas(chart: Chart, rows: list[dict], lang: str, trace: Trace, seed: str) -> None:
     """Each yoga line reads the yoga (guidance library) and then says where its planets stand in this chart."""
     joiner = {"mr": " आणि ", "hi": " और ", "en": " and "}[lang]
+    dainya = {p for y in chart.yogas if y.status == "present" and y.detail == "dainya" for p in y.planets}
     for row in rows:
-        # strong reads .strong, moderate and weak read .mild; Parivartana dainya shares the Parivartana record
-        found = guidance.record(f"yg.{row['id']}.{'strong' if row.get('strength') == 'strong' else 'mild'}")
+        # strong reads .strong, moderate reads .mild; a weak yoga keeps its modest wording. A dainya exchange is a
+        # hard one: the Parivartana record speaks of two areas helping each other, so it keeps its own care wording.
+        hard = row["id"] == "parivartana" and set(row["planets"]) <= dainya
+        strength = "strong" if row.get("strength") == "strong" else "mild"
+        found = None if hard or row.get("strength") == "weak" else guidance.record(f"yg.{row['id']}.{strength}")
         line = (guidance.choose(found, "alt", lang, seed) if found else "") or row["line"]
         reason = joiner.join(_house_lead(chart, p, lang) for p in row["planets"][:3])
         row["line"] = because(line, reason, lang)

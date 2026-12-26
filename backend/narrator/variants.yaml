@@ -239,13 +239,13 @@ running_care:
 month:
   mr:
     - "{span}: {tone}; लक्ष द्यायच्या गोष्टी - {themes}."
-    - "{span}: {themes} - या गोष्टींसाठी {tone}."
+    - "{span}: {themes} - या गोष्टींबाबत {tone}."
     - "{span}: {tone}, आणि मुख्य भर {themes} यावर ठेवा."
     - "{span}: या महिन्यात {themes} पुढे येतात; {tone}."
     - "{span}: {tone}; {themes} यासाठी वेळ राखा."
   hi:
     - "{span}: {tone}; ध्यान देने की बातें - {themes}।"
-    - "{span}: {themes} - इन बातों के लिए {tone}।"
+    - "{span}: {themes} - इन बातों में {tone}।"
     - "{span}: {tone}, और मुख्य ज़ोर {themes} पर रखें।"
     - "{span}: इस महीने {themes} आगे आते हैं; {tone}।"
     - "{span}: {tone}; {themes} के लिए समय रखें।"
@@ -258,13 +258,13 @@ month:
 phase:
   mr:
     - "{start} ते {end}: {tone}; {themes} या गोष्टी पुढे येतात."
-    - "{start} ते {end}: {themes} यांसाठी {tone}."
+    - "{start} ते {end}: {themes} याबाबत {tone}."
     - "{start} ते {end}: {tone}, आणि लक्ष {themes} याकडे वळते."
     - "{start} ते {end}: {themes} महत्त्वाचे ठरतात; {tone}."
     - "{start} ते {end}: {tone}; {themes} याची आखणी करा."
   hi:
     - "{start} से {end}: {tone}; {themes} आगे आते हैं।"
-    - "{start} से {end}: {themes} के लिए {tone}।"
+    - "{start} से {end}: {themes} में {tone}।"
     - "{start} से {end}: {tone}, और ध्यान {themes} की ओर जाता है।"
     - "{start} से {end}: {themes} अहम रहते हैं; {tone}।"
     - "{start} से {end}: {tone}; {themes} की योजना बनाएँ।"

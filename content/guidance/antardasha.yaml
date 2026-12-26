@@ -1180,7 +1180,7 @@
   meaning_en: Cash flow and relationships can take strain together now, so protect your reserves and seek prompt medical help.
   alt:
     mr: ['पैशाचा ओघ आणि नाती एकत्र ताणली जाऊ शकतात, म्हणून शिल्लक जपा आणि वेळेवर उपचार घ्या.', 'पैसा आणि संबंध एकाच वेळी खेचतील, त्यामुळे थोडा राखीव ठेवा.', सामायिक विषय तणावात असताना बचत आणि प्रकृती दोन्ही सांभाळा.]
-    hi: ['नक़दी और रिश्ते साथ-साथ खिंच सकते हैं, इसलिए कोष बचाएँ और इलाज जल्दी कराएँ।', पैसा और संबंध एक साथ खींचें तो थोड़ी बचत गुंजाइश रखें।, साझा मामलों में तनाव के समय बचत और सेहत दोनों सँभालें।]
+    hi: ['नक़दी और रिश्ते साथ-साथ खिंच सकते हैं, इसलिए कोष बचाएँ और डॉक्टर से जल्दी मिलें।', पैसा और संबंध एक साथ खींचें तो थोड़ी बचत गुंजाइश रखें।, साझा मामलों में तनाव के समय बचत और सेहत दोनों सँभालें।]
     en: ['Protect your reserves and get medical help promptly, as cash flow and bonds may strain together.', 'You may feel money and relationships pulling at once, so keep a buffer.', Guard savings and health together while shared matters are tense.]
   actions:
     mr: [आपत्कालीन रोख बाजूला ठेवा आणि डॉक्टरांचा क्रमांक जतन करा.]
@@ -1671,9 +1671,9 @@
   topic: wisdom
   meaning_en: When money or partnership ride on this advice, protect your health and avoid rushed guarantor commitments.
   alt:
-    mr: [पैसा किंवा भागीदारी सल्ल्यावर अवलंबून असताना घाईची हमी नाकारा आणि प्रकृती जपा., जामीन होण्याची विनंती आली तर नम्रपणे नकार द्या आणि स्वतःची काळजी घ्या., 'इतरांसाठी घाईने सही करू नका, आणि शरीराकडे लक्ष ठेवा.']
+    mr: ['पैसा किंवा भागीदारी सल्ल्यावर अवलंबून असताना घाईत कोणासाठी जामीन राहू नका आणि प्रकृती जपा.', जामीन होण्याची विनंती आली तर नम्रपणे नकार द्या आणि स्वतःची काळजी घ्या., 'इतरांसाठी घाईने सही करू नका, आणि शरीराकडे लक्ष ठेवा.']
     hi: ['पैसा या साझेदारी सलाह पर टिकी हो तो जल्दबाज़ी में ज़मानत न दें, सेहत बचाएँ।', किसी की ज़मानत माँगी जाए तो विनम्रता से मना करें और अपना ध्यान रखें।, 'दूसरों के लिए हड़बड़ी में दस्तख़त न करें, शरीर की देखभाल रखें।']
-    en: [Refuse rushed guarantees and protect your health while money or partnership hang on advice., 'You may be asked to stand surety, so decline politely and look after yourself.', 'Do not sign for others in haste, and keep your body cared for.']
+    en: ['Do not stand surety in haste, and protect your health while money or partnership hang on advice.', 'You may be asked to stand surety, so decline politely and look after yourself.', 'Do not sign for others in haste, and keep your body cared for.']
   actions:
     mr: [प्रत्येक कलम वाचेपर्यंत जामीन होण्यास नाही म्हणा.]
     hi: [हर शर्त पढ़े बिना ज़मानतदार बनने से इनकार करें।]
@@ -1780,7 +1780,7 @@
   meaning_en: Marriage or savings matters link to health here, so choose rest and qualified medical care over worry.
   alt:
     mr: [विवाह किंवा बचत प्रकृतीशी जोडली असेल तर चिंतेऐवजी विश्रांती आणि योग्य उपचार निवडा., 'चिंता शरीरात उतरू शकते, म्हणून डॉक्टरांना भेटा आणि नीट आराम करा.', 'हे विषय मनावर असताना एकट्याने कुढू नका, योग्य सल्ला घ्या.']
-    hi: [शादी या बचत सेहत से जुड़े तो चिंता की जगह आराम और योग्य इलाज चुनें।, 'फ़िक्र शरीर में उतर सकती है, डॉक्टर से मिलें और ढंग से आराम करें।', 'ये बातें भारी हों तो अकेले घुटें नहीं, सही सलाह लें।']
+    hi: [शादी या बचत सेहत से जुड़े तो चिंता की जगह आराम और योग्य डॉक्टर की सलाह चुनें।, 'फ़िक्र शरीर में उतर सकती है, डॉक्टर से मिलें और ढंग से आराम करें।', 'ये बातें भारी हों तो अकेले घुटें नहीं, सही सलाह लें।']
     en: [Choose rest and qualified care over worry while marriage or savings touch your health., 'You may carry worry into your body, so see a doctor and relax properly.', Do not fret alone; get proper advice when these matters weigh on you.]
   actions:
     mr: [या महिन्यात विश्रांतीचा दिवस आणि डॉक्टरांची वेळ ठरवा.]
@@ -1984,7 +1984,7 @@
   meaning_en: Fragile reserves or expenses can take a toll on the body now, so keep emergency funds and medical care ready.
   alt:
     mr: ['आपत्कालीन निधी आणि वैद्यकीय सोय तयार ठेवा, कारण खर्च शरीरावर परिणाम करू शकतो.', 'शिल्लक पातळ होताना दमणूक जाणवेल, म्हणून अनपेक्षितासाठी तयारी करा.', प्रकृती आणि पैशाची गादी एकाच वेळी जपा.]
-    hi: ['आपातकालीन कोष और इलाज का इंतज़ाम रखें, ख़र्च शरीर पर भी असर करता है।', 'बचत पतली होने पर थकान लग सकती है, अनसोचे के लिए तैयार रहें।', सेहत और पैसे का सहारा एक साथ बचाएँ।]
+    hi: ['आपातकालीन कोष और डॉक्टर तक पहुँच का इंतज़ाम रखें, ख़र्च शरीर पर भी असर करता है।', 'बचत पतली होने पर थकान लग सकती है, अनसोचे के लिए तैयार रहें।', सेहत और पैसे का सहारा एक साथ बचाएँ।]
     en: ['Keep an emergency fund and medical care ready, since expenses can wear on your body.', 'You may feel drained as reserves thin, so plan for the unexpected.', Protect your health and a money cushion at the same time.]
   actions:
     mr: [या महिन्यात आपत्कालीन खात्यात ठरावीक रक्कम टाका.]
@@ -2908,7 +2908,7 @@
   meaning_en: Anger, losses in business, separation from parents and a child's ill health may crowd the mind.
   alt:
     mr: ['राग आवरा आणि आजारी मुलासाठी डॉक्टरांचा सल्ला पाळा, कारण काळज्या साठू शकतात.', 'व्यापारात नुकसान वा आईवडिलांपासून दुरावा येऊ शकतो, म्हणून शांत रहा.', गोंधळलेल्या मनाला वेळेवर जेवण आणि घरच्यांशी संयम हवा.]
-    hi: ['ग़ुस्सा थामें और बीमार बच्चे के लिए डॉक्टर की बात मानें, चिंताएँ घिर सकती हैं।', 'कारोबार में नुक़सान या माता-पिता से दूरी हो सकती है, शांत रहें।', भरे मन को समय पर भोजन और परिवार के साथ धीरज चाहिए।]
+    hi: ['ग़ुस्सा थामें और अस्वस्थ बच्चे के लिए डॉक्टर की बात मानें, चिंताएँ घिर सकती हैं।', 'कारोबार में नुक़सान या माता-पिता से दूरी हो सकती है, शांत रहें।', भरे मन को समय पर भोजन और परिवार के साथ धीरज चाहिए।]
     en: ['Hold your temper and follow medical advice for an unwell child, as worries may crowd in.', 'You may face business losses or distance from parents, so act calmly.', A crowded mind calls for timely meals and patient handling of family.]
   actions:
     mr: [मुलाची औषधे आणि भेटी लेखी वेळापत्रकावर ठेवा.]
@@ -4508,7 +4508,7 @@
     en: [Authority can come to you when this patient influence is strong and well placed., 'You may be offered a responsible post, so prepare your first moves.', 'A position of trust suits you now, if you plan it carefully.']
   actions:
     mr: [स्वीकारण्याआधी पहिल्या शंभर दिवसांचा आराखडा लिहा.]
-    hi: [स्वीकारने से पहले पहले सौ दिनों का ख़ाका लिखें।]
+    hi: ['स्वीकारने से पहले, शुरुआती सौ दिनों का ख़ाका लिखें।']
     en: [Draft a plan for your first hundred days before accepting.]
 - key: ad.venus.saturn.4
   rule_ids: [ad.venus.saturn.4, ad.venus.saturn.5, ad.venus.saturn.6]

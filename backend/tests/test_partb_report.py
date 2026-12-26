@@ -12,6 +12,7 @@ from backend.app.part1 import build_part1
 from backend.narrator import audit, partb_section
 from backend.narrator.composer import RulesNarrator, _Composer, window_text
 from backend.narrator.schema import Person
+from backend.narrator.wording import variants
 from engine.partb import compute_part_b
 from engine.partb.yogas import rule_ids
 from tests.regression_set import cases
@@ -49,7 +50,9 @@ def check_case(job: tuple[int, dict]) -> list[str]:
         out += [f"{where} missing {m}" for m in sorted(missing)]
         if "vastu" in got:
             out.append(f"{where} vastu block with the module off")
-        if len([x for g in got["summary"]["groups"] for x in g["lines"]]) < 9:
+        # the running periods are rows of a table (change order 12), the rest lines
+        said = [x for g in got["summary"]["groups"] for x in g["lines"]]
+        if len(said) + sum(len(t["rows"]) for t in got["summary"]["tables"]) < 9:
             out.append(f"{where} summary too short")
         groups = {g["heading"]: g["lines"] for g in got["summary"]["groups"]}
         actions = groups[partb_section.phrases()["summary"]["actions_head"][lang]]
@@ -113,7 +116,8 @@ def test_b1_to_b3_match_the_computation(rohan, lang):
     assert len(life) == 3 and len(life[1]["rows"]) == len(life[2]["rows"]) == 9
     assert len(life[0]["marked"]) == 1 and len(life[1]["marked"]) == 1
     # B2: the running periods' own end dates, each named by its level
-    summary = " ".join(lines(got["summary"]))
+    cells = [c for table_ in got["summary"]["tables"] for r in table_["rows"] for c in r]  # change order 12
+    summary = " ".join([*lines(got["summary"]), *cells])
     for level, row in zip(i18n.DASHA_LEVELS, computed_b.dashas.current, strict=True):
         assert i18n.period_name(row.lord, level, lang) in summary
         assert i18n.fmt_date(row.end, lang) in summary
@@ -137,8 +141,9 @@ def test_b4_b5_b6_statements(rohan):
     assert i18n.sign(b.divisional.d9.lagna, "en") in got["vargas"]["groups"][0]["lines"][0]
     assert i18n.sign(b.divisional.d10.lagna, "en") in got["vargas"]["groups"][1]["lines"][0]
     mangal, kalsarpa = got["doshas"]["groups"]
-    said = partb_section.phrases()["doshas"]["mangal"][b.mangal.status]["en"]
-    assert mangal["lines"][0].endswith(said)  # led by the placement
+    key = {"present": "present", "present_cancelled": "cancelled", "not_present": "absent"}[b.mangal.status]
+    said = variants()[f"mangal_{key}"]["en"]
+    assert mangal["lines"][0].startswith(tuple(x.rstrip(".") + " (" for x in said))  # meaning first, then why
     assert "later-tradition" in kalsarpa["lines"][-1]
     present = {y.id for y in b.yogas if y.status == "present"}
     assert present <= {r["id"] for r in part1["yogas"]} | {"parivartana"}
