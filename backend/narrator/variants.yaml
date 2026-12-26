@@ -1,0 +1,584 @@
+# Change order 12: alternative phrasings of the report's own sentences, meaning first; code adds the reason in
+# brackets. The choice is seeded by the chart (backend/narrator/wording.py). The i-th entry is one idea in all three.
+
+# one line per house in the house table; {theme} is what the house stands for
+house_strength:
+  mr:
+    - "{theme} या बाजूला चांगला नैसर्गिक आधार आहे."
+    - "{theme} या बाबतीत केलेल्या प्रयत्नांना सहज साथ मिळते."
+    - "{theme} हे तुमचे भक्कम अंग आहे, त्यावर विश्वास ठेवा."
+    - "{theme} याबाबत पुढाकार घेतल्यास काम पुढे सरकते."
+    - "{theme} यामधून इतर कामांनाही बळ मिळू शकते."
+    - "{theme} या क्षेत्रात तुम्ही तुलनेने निश्चिंत राहू शकता."
+  hi:
+    - "{theme} वाले पहलू को अच्छा स्वाभाविक सहारा है।"
+    - "{theme} के मामले में की गई कोशिशों को आसानी से साथ मिलता है।"
+    - "{theme} आपका मज़बूत पक्ष है, उस पर भरोसा रखें।"
+    - "{theme} के लिए पहल करने पर काम आगे बढ़ता है।"
+    - "{theme} से बाकी कामों को भी बल मिल सकता है।"
+    - "{theme} के क्षेत्र में आप तुलना में निश्चिंत रह सकते हैं।"
+  en:
+    - "The side of life covering {theme} has good natural support."
+    - "Effort you put into {theme} is met halfway."
+    - "You can rely on {theme} as one of your sturdier sides."
+    - "Taking the first step in {theme} tends to move things along."
+    - "Strength in {theme} can lift other parts of life as well."
+    - "You can feel fairly at ease about {theme}."
+house_middle:
+  mr:
+    - "{theme} याकडे थोडे लक्ष दिल्यास ही बाजू चांगली साथ देते."
+    - "{theme} या बाबतीत नियमितपणा ठेवला तर निकाल सुधारतात."
+    - "{theme} हे सामान्य बळाचे अंग आहे; तुमची सवय इथे फरक घडवते."
+    - "{theme} यासाठी ठरावीक वेळ राखल्यास प्रगती टिकते."
+    - "{theme} याबाबत घाई न करता पायरीपायरीने पुढे जा."
+    - "{theme} या क्षेत्रात मिळणारे फळ तुमच्या प्रयत्नांइतके असते."
+  hi:
+    - "{theme} पर थोड़ा ध्यान दें तो यह पहलू अच्छा साथ देता है।"
+    - "{theme} के मामले में नियमितता रखने से नतीजे सुधरते हैं।"
+    - "{theme} सामान्य बल वाला पक्ष है; यहाँ आपकी आदत फ़र्क डालती है।"
+    - "{theme} के लिए तय समय रखने से प्रगति टिकती है।"
+    - "{theme} में जल्दबाज़ी के बिना क़दम-क़दम आगे बढ़ें।"
+    - "{theme} के क्षेत्र में फल लगभग आपकी मेहनत जितना मिलता है।"
+  en:
+    - "A little attention to {theme} lets this side support you well."
+    - "Regular habits around {theme} improve what you get from it."
+    - "Your routine makes the difference in {theme}, which has average strength."
+    - "Keeping a fixed time for {theme} helps progress last."
+    - "Move step by step with {theme} rather than in a hurry."
+    - "What comes from {theme} is roughly what you put into it."
+house_attention:
+  mr:
+    - "{theme} याबाबत आधी नियोजन केल्यास पुढे फायदा होतो."
+    - "{theme} या बाजूला जरा जास्त काळजी आणि तयारी लागते."
+    - "{theme} यासाठी पर्यायी योजना हातात ठेवा."
+    - "{theme} याबाबत लहान पावले आणि नियमित तपासणी उपयोगी ठरते."
+    - "{theme} या बाबतीत अनुभवी माणसाचा सल्ला घेणे हिताचे."
+    - "{theme} याकडे वेळेवर लक्ष दिल्यास अडचण वाढत नाही."
+  hi:
+    - "{theme} के लिए पहले से योजना बनाना आगे काम आता है।"
+    - "{theme} वाले पहलू को कुछ ज़्यादा सावधानी और तैयारी चाहिए।"
+    - "{theme} के लिए एक वैकल्पिक योजना साथ रखें।"
+    - "{theme} में छोटे क़दम और नियमित जाँच उपयोगी रहती है।"
+    - "{theme} के मामले में अनुभवी व्यक्ति की सलाह लेना अच्छा है।"
+    - "{theme} पर समय से ध्यान दें तो अड़चन नहीं बढ़ती।"
+  en:
+    - "Planning ahead for {theme} pays you back later."
+    - "Give {theme} extra care and preparation."
+    - "Keep a fallback ready where {theme} is concerned."
+    - "Small steps and regular checks serve {theme} best."
+    - "Advice from someone experienced helps with {theme}."
+    - "Early attention to {theme} keeps a snag from growing."
+
+# the head of a report area when the library has no record for it
+opener_strong:
+  mr:
+    - "{name}, {theme} या क्षेत्रात तुमची पकड मजबूत आहे."
+    - "{name}, {theme} याबाबत तुम्ही आत्मविश्वासाने पुढे जाऊ शकता."
+    - "{name}, {theme} हे तुमच्यासाठी आधार देणारे क्षेत्र आहे."
+    - "{name}, {theme} यामध्ये प्रयत्नांना लवकर प्रतिसाद मिळतो."
+    - "{name}, {theme} याबाबतीत पुढाकार घ्यायला हरकत नाही."
+  hi:
+    - "{name}, {theme} के क्षेत्र में आपकी पकड़ मज़बूत है।"
+    - "{name}, {theme} को लेकर आप भरोसे के साथ आगे बढ़ सकते हैं।"
+    - "{name}, {theme} आपके लिए सहारा देने वाला क्षेत्र है।"
+    - "{name}, {theme} में कोशिशों का जवाब जल्दी मिलता है।"
+    - "{name}, {theme} के मामले में पहल करना ठीक रहेगा।"
+  en:
+    - "{name}, you have a firm hold where {theme} is concerned."
+    - "{name}, you can move ahead with confidence on {theme}."
+    - "{name}, {theme} is an area that backs you up."
+    - "{name}, your effort in {theme} gets a quick response."
+    - "{name}, taking the lead on {theme} makes good sense."
+opener_moderate:
+  mr:
+    - "{name}, {theme} याबाबत सातत्य ठेवल्यास चांगली प्रगती होते."
+    - "{name}, {theme} या क्षेत्रात तुमच्या सवयी निकाल ठरवतात."
+    - "{name}, {theme} यासाठी थोडी तयारी ठेवली तर काम सुरळीत चालते."
+    - "{name}, {theme} याबाबतीत संयमाने पावले टाकणे फायद्याचे."
+    - "{name}, {theme} यामध्ये आधार आणि मेहनत दोन्हींची गरज आहे."
+  hi:
+    - "{name}, {theme} में निरंतरता रखने से अच्छी प्रगति होती है।"
+    - "{name}, {theme} के क्षेत्र में आपकी आदतें नतीजा तय करती हैं।"
+    - "{name}, {theme} के लिए थोड़ी तैयारी रखें तो काम सहज चलता है।"
+    - "{name}, {theme} के मामले में धैर्य से क़दम रखना फ़ायदेमंद है।"
+    - "{name}, {theme} में सहारा और मेहनत दोनों की ज़रूरत है।"
+  en:
+    - "{name}, steadiness brings good progress in {theme}."
+    - "{name}, your habits decide the result where {theme} is concerned."
+    - "{name}, a little preparation keeps {theme} running smoothly."
+    - "{name}, patient steps serve you well in {theme}."
+    - "{name}, {theme} asks for support and your own work together."
+opener_mild:
+  mr:
+    - "{name}, {theme} या क्षेत्रात आधी पाया पक्का करणे महत्त्वाचे आहे."
+    - "{name}, {theme} याबाबत मदत आणि सल्ला घ्यायला संकोच करू नका."
+    - "{name}, {theme} यासाठी जास्त वेळ आणि तयारी ठेवा."
+    - "{name}, {theme} याबाबतीत लहान लक्ष्ये ठेवून पुढे जा."
+    - "{name}, {theme} यामध्ये घाईपेक्षा काळजी उपयोगी ठरते."
+  hi:
+    - "{name}, {theme} के क्षेत्र में पहले नींव पक्की करना ज़रूरी है।"
+    - "{name}, {theme} के लिए मदद और सलाह लेने में संकोच न करें।"
+    - "{name}, {theme} के लिए अधिक समय और तैयारी रखें।"
+    - "{name}, {theme} में छोटे लक्ष्य रखकर आगे बढ़ें।"
+    - "{name}, {theme} में जल्दी से ज़्यादा सावधानी काम आती है।"
+  en:
+    - "{name}, laying the base first matters in {theme}."
+    - "{name}, do not hesitate to take help and advice on {theme}."
+    - "{name}, allow more time and preparation for {theme}."
+    - "{name}, move through {theme} with small targets."
+    - "{name}, care serves you better than speed in {theme}."
+
+# S9: the person's own plan against the chart
+situation:
+  mr:
+    - "हे उत्तर तुमचे सध्याचे काम आणि ध्येय डोळ्यांसमोर ठेवून दिले आहे - {what}."
+    - "तुम्ही सांगितलेली स्थिती ({what}) लक्षात घेऊन पुढील मुद्दे पाहा."
+    - "तुमची योजना याच संदर्भात तपासली आहे - {what}."
+    - "तुमच्या सध्याच्या परिस्थितीशी हे जुळवून वाचा - {what}."
+    - "पुढील सल्ला तुमच्या या स्थितीसाठी आहे - {what}."
+    - "तुम्ही दिलेली माहिती येथे विचारात घेतली आहे - {what}."
+  hi:
+    - "यह उत्तर आपके मौजूदा काम और लक्ष्य को सामने रखकर दिया गया है - {what}।"
+    - "आपकी बताई स्थिति ({what}) को ध्यान में रखकर आगे की बातें देखें।"
+    - "आपकी योजना इसी संदर्भ में परखी गई है - {what}।"
+    - "इसे अपनी मौजूदा हालत से जोड़कर पढ़ें - {what}।"
+    - "आगे की सलाह आपकी इस स्थिति के लिए है - {what}।"
+    - "आपकी दी हुई जानकारी यहाँ ध्यान में ली गई है - {what}।"
+  en:
+    - "This answer keeps your present work and goal in view - {what}."
+    - "Read what follows with your situation ({what}) in mind."
+    - "Your plan has been weighed in this setting - {what}."
+    - "Set this against where you stand today - {what}."
+    - "The advice below is meant for your position - {what}."
+    - "What you told us has been taken into account - {what}."
+supports:
+  mr:
+    - "{theme} ही बाजू या योजनेला आधार देऊ शकते."
+    - "या योजनेसाठी {theme} यातून बळ मिळते."
+    - "पुढे जाताना {theme} या गोष्टींचा उपयोग करून घ्या."
+    - "तुमच्या योजनेचा भक्कम आधार आहे {theme}."
+  hi:
+    - "{theme} वाला पहलू इस योजना को सहारा दे सकता है।"
+    - "इस योजना को {theme} से बल मिलता है।"
+    - "आगे बढ़ते समय {theme} से पूरा काम लें।"
+    - "आपकी योजना का मज़बूत आधार है {theme}।"
+  en:
+    - "Your plan can lean on {theme}."
+    - "Strength for this plan comes through {theme}."
+    - "Put {theme} to work as you go ahead."
+    - "A sturdy base for your plan is {theme}."
+challenges:
+  mr:
+    - "{theme} याबाबत आधी तयारी करून मगच पुढे जा."
+    - "या योजनेत {theme} या बाजूला जास्त लक्ष द्यावे लागेल."
+    - "{theme} या बाबतीत पर्याय तयार ठेवा."
+    - "निर्णयापूर्वी {theme} याची नीट तपासणी करा."
+  hi:
+    - "{theme} के लिए पहले तैयारी करें, फिर आगे बढ़ें।"
+    - "इस योजना में {theme} वाले पहलू पर ज़्यादा ध्यान देना होगा।"
+    - "{theme} के मामले में विकल्प तैयार रखें।"
+    - "फ़ैसले से पहले {theme} की ठीक से जाँच करें।"
+  en:
+    - "Prepare {theme} first, then move ahead."
+    - "This plan asks you to watch {theme} closely."
+    - "Hold an alternative ready for {theme}."
+    - "Check {theme} with care before you decide."
+running_favourable:
+  mr:
+    - "सध्याचा काळ या विषयाला साथ देणारा आहे."
+    - "या विषयात आत्ता पाऊल उचलायला वातावरण अनुकूल आहे."
+    - "सध्या या बाबतीत प्रयत्न वाढवायला चांगली संधी आहे."
+    - "आत्ताच्या काळात या कामाला गती मिळू शकते."
+    - "या विषयासाठी सध्याचे दिवस उपयोगी आहेत."
+  hi:
+    - "अभी का समय इस विषय का साथ देने वाला है।"
+    - "इस विषय में अभी क़दम उठाने का माहौल अनुकूल है।"
+    - "इस समय इस मामले में कोशिश बढ़ाने का अच्छा मौका है।"
+    - "मौजूदा दौर में इस काम को गति मिल सकती है।"
+    - "इस विषय के लिए अभी के दिन काम के हैं।"
+  en:
+    - "The present stretch is on your side for this."
+    - "Conditions are favourable for a step on this now."
+    - "This is a good moment to put more effort into it."
+    - "Work on this can pick up speed in the current stretch."
+    - "These days are useful ones for this matter."
+running_mixed:
+  mr:
+    - "सध्याचा काळ संमिश्र आहे, म्हणून प्रत्येक पाऊल तपासून टाका."
+    - "आत्ता संधी आणि अडथळे दोन्ही दिसतात; संयम ठेवा."
+    - "सध्या या विषयात मोठा धोका न पत्करता पुढे जा."
+    - "या काळात काही गोष्टी जमतील, काहींसाठी थांबावे लागेल."
+  hi:
+    - "अभी का समय मिला-जुला है, इसलिए हर क़दम परखकर रखें।"
+    - "फ़िलहाल मौके और रुकावटें दोनों दिखती हैं; धैर्य रखें।"
+    - "इस समय इस विषय में बड़ा जोखिम लिए बिना आगे बढ़ें।"
+    - "इस दौर में कुछ बातें बनेंगी, कुछ के लिए रुकना होगा।"
+  en:
+    - "The present stretch is mixed, so test each step."
+    - "Openings and snags both show just now; stay patient."
+    - "Move ahead on this for now without a large risk."
+    - "Some things will work in this stretch and others will have to wait."
+running_care:
+  mr:
+    - "सध्याच्या काळात आधी तयारी करणे आणि घाई टाळणे चांगले."
+    - "आत्ता या विषयात जपून निर्णय घ्या."
+    - "सध्या पाया मजबूत करण्यावर भर द्या."
+    - "या काळात मोठे बदल पुढे ढकलणे हिताचे ठरू शकते."
+  hi:
+    - "मौजूदा समय में पहले तैयारी करना और जल्दी से बचना अच्छा है।"
+    - "अभी इस विषय में सोच-समझकर फ़ैसला लें।"
+    - "इस समय नींव मज़बूत करने पर ज़ोर दें।"
+    - "इस दौर में बड़े बदलाव टालना हित में रह सकता है।"
+  en:
+    - "Just now it is better to prepare first and avoid haste."
+    - "Decide on this with care at present."
+    - "Put your weight on strengthening the base for now."
+    - "Holding back large changes can serve you in this stretch."
+
+# the month plan and the coming years; {tone} is one of phrases.yaml "tone"
+month:
+  mr:
+    - "{span}: {tone}; लक्ष द्यायच्या गोष्टी - {themes}."
+    - "{span}: {themes} - या गोष्टींसाठी {tone}."
+    - "{span}: {tone}, आणि मुख्य भर {themes} यावर ठेवा."
+    - "{span}: या महिन्यात {themes} पुढे येतात; {tone}."
+    - "{span}: {tone}; {themes} यासाठी वेळ राखा."
+  hi:
+    - "{span}: {tone}; ध्यान देने की बातें - {themes}।"
+    - "{span}: {themes} - इन बातों के लिए {tone}।"
+    - "{span}: {tone}, और मुख्य ज़ोर {themes} पर रखें।"
+    - "{span}: इस महीने {themes} आगे आते हैं; {tone}।"
+    - "{span}: {tone}; {themes} के लिए समय रखें।"
+  en:
+    - "{span}: {tone}; things to attend to are {themes}."
+    - "{span}: for {themes}, {tone}."
+    - "{span}: {tone}, with the main weight on {themes}."
+    - "{span}: this month brings up {themes}; {tone}."
+    - "{span}: {tone}; set time aside for {themes}."
+phase:
+  mr:
+    - "{start} ते {end}: {tone}; {themes} या गोष्टी पुढे येतात."
+    - "{start} ते {end}: {themes} यांसाठी {tone}."
+    - "{start} ते {end}: {tone}, आणि लक्ष {themes} याकडे वळते."
+    - "{start} ते {end}: {themes} महत्त्वाचे ठरतात; {tone}."
+    - "{start} ते {end}: {tone}; {themes} याची आखणी करा."
+  hi:
+    - "{start} से {end}: {tone}; {themes} आगे आते हैं।"
+    - "{start} से {end}: {themes} के लिए {tone}।"
+    - "{start} से {end}: {tone}, और ध्यान {themes} की ओर जाता है।"
+    - "{start} से {end}: {themes} अहम रहते हैं; {tone}।"
+    - "{start} से {end}: {tone}; {themes} की योजना बनाएँ।"
+  en:
+    - "{start} to {end}: {tone}; {themes} come to the front."
+    - "{start} to {end}: for {themes}, {tone}."
+    - "{start} to {end}: {tone}, and attention turns to {themes}."
+    - "{start} to {end}: {themes} matter most; {tone}."
+    - "{start} to {end}: {tone}; plan around {themes}."
+
+kalsarpa_absent:
+  mr:
+    - "कालसर्प रचना तुमच्या कुंडलीत दिसत नाही."
+    - "सर्व ग्रह राहू-केतूंच्या एका बाजूला नाहीत, म्हणून कालसर्प लागू होत नाही."
+    - "या कुंडलीत कालसर्पाचा विचार करण्याची गरज नाही."
+    - "कालसर्प म्हणतात ती स्थिती येथे तयार होत नाही."
+    - "कालसर्पाबद्दल चिंता करण्यासारखे येथे काही नाही."
+  hi:
+    - "कालसर्प की रचना आपकी कुंडली में नहीं दिखती।"
+    - "सभी ग्रह राहु-केतु के एक ओर नहीं हैं, इसलिए कालसर्प लागू नहीं होता।"
+    - "इस कुंडली में कालसर्प पर विचार करने की ज़रूरत नहीं है।"
+    - "जिसे कालसर्प कहते हैं वह स्थिति यहाँ नहीं बनती।"
+    - "कालसर्प को लेकर यहाँ चिंता की कोई बात नहीं है।"
+  en:
+    - "The Kalsarpa pattern is not present in your chart."
+    - "Your planets are not all on one side of Rahu and Ketu, so Kalsarpa does not apply."
+    - "There is no need to consider Kalsarpa for this chart."
+    - "The arrangement called Kalsarpa does not form here."
+    - "Nothing here calls for concern about Kalsarpa."
+
+d9_head:
+  mr:
+    - "विवाह आणि आंतरिक बळ या कुंडलीतून वाचले जातात"
+    - "नात्यांची खोली आणि स्वतःची ताकद येथे दिसते"
+    - "जोडीदाराविषयी आणि मनाच्या पक्केपणाविषयी हे पान बोलते"
+    - "वय वाढताना खुलणारे गुण येथे तपासले जातात"
+    - "जन्मकुंडलीतील आश्वासन किती टिकते ते येथे पाहिले जाते"
+    - "विवाहाच्या निर्णयात या कुंडलीचा आधार घेतला जातो"
+  hi:
+    - "विवाह और भीतरी बल इस कुंडली से पढ़े जाते हैं"
+    - "रिश्तों की गहराई और अपनी ताकत यहाँ दिखती है"
+    - "जीवनसाथी और मन की मज़बूती के बारे में यह पन्ना बताता है"
+    - "उम्र के साथ खुलने वाले गुण यहाँ परखे जाते हैं"
+    - "जन्म कुंडली का वादा कितना टिकता है, यह यहाँ देखा जाता है"
+    - "विवाह के फ़ैसले में इस कुंडली का सहारा लिया जाता है"
+  en:
+    - "Marriage and inner strength are read from this chart"
+    - "This chart shows the depth of your ties and your own strength"
+    - "Here is what speaks of a partner and of your staying power"
+    - "Qualities that open up with age are checked here"
+    - "This is where the birth chart's promise is tested"
+    - "Decisions about marriage draw on this chart"
+d10_head:
+  mr:
+    - "काम, पद आणि जबाबदारी या कुंडलीतून वाचले जातात"
+    - "तुमच्या करिअरची घडण येथे दिसते"
+    - "कामातील ओळख कशी मिळते हे येथे पाहतात"
+    - "नोकरी-व्यवसायाचा सखोल विचार या कुंडलीतून होतो"
+    - "वरिष्ठ भूमिकेची शक्यता येथे तपासली जाते"
+    - "कार्यक्षेत्रातील निर्णयांसाठी ही कुंडली उपयोगी आहे"
+  hi:
+    - "काम, पद और ज़िम्मेदारी इस कुंडली से पढ़े जाते हैं"
+    - "आपके करियर की बनावट यहाँ दिखती है"
+    - "काम में पहचान कैसे मिलती है, यह यहाँ देखते हैं"
+    - "नौकरी-व्यवसाय पर गहराई से विचार इसी से होता है"
+    - "बड़ी भूमिका की संभावना यहाँ परखी जाती है"
+    - "कार्यक्षेत्र के फ़ैसलों में यह कुंडली काम आती है"
+  en:
+    - "Work, position and duty are read from this chart"
+    - "The shape of your career shows here"
+    - "Here one sees how recognition at work arrives"
+    - "A closer look at job and business comes from this chart"
+    - "The room for a senior role is checked here"
+    - "This chart helps with decisions about your field"
+vargottama_some:
+  mr:
+    - "काही ग्रहांची स्थिती दृढ मानली जाते"
+    - "येथे काही आधार सहज डगमगत नाहीत"
+    - "काही गुण दोन्ही कुंडल्यांत टिकून राहतात"
+    - "काही बाबतीत तुमचा पाया स्थिर आहे"
+    - "काही ग्रहांचे देणे सातत्याने मिळते"
+    - "काही विषयांवर तुम्ही भरवसा ठेवू शकता"
+  hi:
+    - "कुछ ग्रहों की स्थिति पक्की मानी जाती है"
+    - "यहाँ कुछ सहारे आसानी से नहीं डगमगाते"
+    - "कुछ गुण दोनों कुंडलियों में टिके रहते हैं"
+    - "कुछ मामलों में आपकी नींव स्थिर है"
+    - "कुछ ग्रहों का दिया लगातार मिलता है"
+    - "कुछ विषयों पर आप भरोसा रख सकते हैं"
+  en:
+    - "Some of your placings are read as steady"
+    - "A few of your supports do not waver easily"
+    - "Some qualities hold across both charts"
+    - "In some matters your footing is firm"
+    - "What certain planets give comes consistently"
+    - "There are matters you can count on"
+vargottama_none:
+  mr:
+    - "या कुंडलीत कोणताही ग्रह वर्गोत्तम नाही"
+    - "कोणताही ग्रह दोन्ही कुंडल्यांत एकाच राशीत नाही"
+    - "वर्गोत्तमाचा वेगळा आधार येथे मिळत नाही"
+    - "प्रत्येक ग्रहाची राशी दोन्ही कुंडल्यांत बदलते"
+    - "दोन्ही कुंडल्यांत ग्रह वेगवेगळ्या राशींत आहेत"
+    - "येथे वर्गोत्तम स्थिती तयार होत नाही"
+  hi:
+    - "इस कुंडली में कोई ग्रह वर्गोत्तम नहीं है"
+    - "कोई ग्रह दोनों कुंडलियों में एक राशि में नहीं है"
+    - "वर्गोत्तम का अलग सहारा यहाँ नहीं मिलता"
+    - "हर ग्रह की राशि दोनों कुंडलियों में बदलती है"
+    - "दोनों कुंडलियों में ग्रह अलग-अलग राशियों में हैं"
+    - "यहाँ वर्गोत्तम स्थिति नहीं बनती"
+  en:
+    - "No planet is vargottama in this chart"
+    - "No planet keeps one sign across both charts"
+    - "There is no extra support from a vargottama placing"
+    - "Every planet changes sign between the two charts"
+    - "The planets sit in different signs in the two charts"
+    - "A vargottama placing does not form here"
+d9_kendra:
+  mr:
+    - "विवाह आणि आंतरिक बळाच्या वाचनात काही ग्रहांना विशेष वजन आहे"
+    - "जोडीदाराच्या विषयात काही ग्रह पुढाकार घेतात"
+    - "तुमच्या आतल्या ताकदीचा कणा येथे दिसतो"
+    - "नाते टिकवण्यात हे ग्रह महत्त्वाची भूमिका घेतात"
+    - "नवमांशातील मुख्य आधार येथे आहेत"
+    - "वय वाढताना यांचा प्रभाव अधिक जाणवतो"
+  hi:
+    - "विवाह और भीतरी बल के विवेचन में कुछ ग्रहों का विशेष वज़न है"
+    - "जीवनसाथी के विषय में कुछ ग्रह आगे रहते हैं"
+    - "आपकी भीतरी ताकत की रीढ़ यहाँ दिखती है"
+    - "रिश्ता निभाने में इन ग्रहों की अहम भूमिका है"
+    - "नवांश के मुख्य सहारे यहाँ हैं"
+    - "उम्र के साथ इनका असर ज़्यादा महसूस होता है"
+  en:
+    - "Some planets weigh heavily for marriage and inner strength"
+    - "Certain planets take the lead where a partner is concerned"
+    - "The backbone of your inner strength shows here"
+    - "These planets matter for keeping a bond going"
+    - "The main supports of the Navamsa are here"
+    - "Their influence is felt more as years pass"
+d10_kendra:
+  mr:
+    - "कामाच्या क्षेत्रात काही ग्रहांचा सहभाग ठळक राहतो"
+    - "करिअरला पुढे ढकलणारे हे मुख्य ग्रह आहेत"
+    - "पद आणि जबाबदारीत यांची छाप दिसते"
+    - "कामातील महत्त्वाच्या वळणांवर हे ग्रह सक्रिय असतात"
+    - "व्यावसायिक ओळख घडवण्यात यांचा हातभार आहे"
+    - "कामाचा पाया या ग्रहांवर बराच अवलंबून आहे"
+  hi:
+    - "कामकाज में कुछ ग्रहों की भूमिका प्रमुख रहती है"
+    - "करियर को आगे बढ़ाने वाले मुख्य ग्रह ये हैं"
+    - "पद और ज़िम्मेदारी में इनकी छाप दिखती है"
+    - "काम के अहम मोड़ों पर ये ग्रह सक्रिय रहते हैं"
+    - "पेशेवर पहचान बनाने में इनका हाथ है"
+    - "काम की नींव काफ़ी हद तक इन ग्रहों पर टिकी है"
+  en:
+    - "Some planets play a visible part in your working life"
+    - "These are the chief drivers of your career"
+    - "Their stamp shows on position and duty"
+    - "They are active at the turning points of work"
+    - "They help to build your professional name"
+    - "Much of the base of your work rests on them"
+d9_better:
+  mr:
+    - "काही बाबतीत आतून अधिक बळ मिळते"
+    - "वेळ जाईल तशी काही क्षेत्रे सुधारतात"
+    - "वरवर दिसते त्यापेक्षा काही आधार भक्कम आहेत"
+    - "काही ग्रहांची खरी ताकद उशिरा दिसते"
+    - "येथे काही गोष्टींसाठी चांगली बातमी आहे"
+    - "नवमांश काही विषयांना वर उचलतो"
+  hi:
+    - "कुछ मामलों में भीतर से अधिक बल मिलता है"
+    - "समय के साथ कुछ क्षेत्र सुधरते हैं"
+    - "ऊपर से जितना दिखता है उससे कुछ सहारे मज़बूत हैं"
+    - "कुछ ग्रहों की असली ताकत देर से दिखती है"
+    - "यहाँ कुछ बातों के लिए अच्छी ख़बर है"
+    - "नवांश कुछ विषयों को ऊपर उठाता है"
+  en:
+    - "Some matters gain strength from within"
+    - "Certain areas improve as time goes by"
+    - "Some supports are sturdier than they first look"
+    - "The real worth of some planets shows later"
+    - "There is good news here for some matters"
+    - "The Navamsa lifts a few of your matters"
+d9_weaker:
+  mr:
+    - "काही विषय संयमाने हाताळावेत"
+    - "काही बाबतीत आतला आधार तुलनेने कमी आहे, घाई नको"
+    - "काही क्षेत्रांत सातत्याने सराव उपयोगी पडेल"
+    - "काही गोष्टींमध्ये अपेक्षा वास्तव ठेवा"
+    - "काही ग्रहांच्या विषयांत तयारी जास्त लागते"
+    - "दिसण्यापेक्षा काही आधार नाजूक आहेत"
+  hi:
+    - "कुछ विषयों को धैर्य से सँभालें"
+    - "कुछ मामलों में भीतरी सहारा कम है, जल्दी न करें"
+    - "कुछ क्षेत्रों में लगातार अभ्यास काम आएगा"
+    - "कुछ बातों में अपेक्षाएँ यथार्थ रखें"
+    - "कुछ ग्रहों के विषयों में अधिक तैयारी लगती है"
+    - "कुछ सहारे दिखने से अधिक नाज़ुक हैं"
+  en:
+    - "Handle some matters with patience"
+    - "The inner support is thinner for some matters, so do not rush"
+    - "Steady practice helps in a few areas"
+    - "Keep expectations realistic in certain things"
+    - "Some matters ask for more preparation"
+    - "A few supports are more delicate than they look"
+back:
+  mr:
+    - "\"{title}\" भागात सांगितलेली गोष्ट येथेही लागू पडते"
+    - "\"{title}\" मध्ये पाहिलेला आधार या विषयालाही आहे"
+    - "याचा संबंध \"{title}\" या भागाशी आहे, तो पुन्हा पाहा"
+    - "\"{title}\" मधील निरीक्षण येथेही उपयोगी आहे"
+    - "येथेही तोच पाया आहे जो \"{title}\" मध्ये दिसला"
+    - "\"{title}\" आणि हा भाग एकत्र वाचा"
+  hi:
+    - "\"{title}\" भाग में कही बात यहाँ भी लागू है"
+    - "\"{title}\" में देखा सहारा इस विषय को भी है"
+    - "इसका नाता \"{title}\" भाग से है, उसे फिर देखें"
+    - "\"{title}\" का निष्कर्ष यहाँ भी काम आता है"
+    - "यहाँ भी वही आधार है जो \"{title}\" में दिखा"
+    - "\"{title}\" और यह भाग साथ पढ़ें"
+  en:
+    - "The point made under \"{title}\" applies here too"
+    - "The support seen under \"{title}\" serves this area as well"
+    - "This ties back to \"{title}\", so read it again"
+    - "What was noted in \"{title}\" is useful here"
+    - "The same base as in \"{title}\" holds here"
+    - "Read this together with \"{title}\""
+
+saturn_off:
+  mr:
+    - "अहवालाच्या तारखेला साडेसाती किंवा अष्टम शनी सुरू नाही."
+    - "सध्या शनीचा साडेसाती किंवा अष्टम टप्पा लागू नाही."
+    - "शनीच्या मोठ्या टप्प्यांपैकी कोणताही आत्ता चालू नाही."
+    - "साडेसातीचा विचार आत्ता करण्याची गरज नाही."
+    - "शनीकडून सध्या साडेसातीसारखा दबाव नाही."
+    - "आजच्या तारखेला तुम्ही साडेसातीत नाही."
+  hi:
+    - "रिपोर्ट की तारीख पर साढ़े साती या अष्टम शनि नहीं चल रहा है।"
+    - "अभी शनि का साढ़े साती या अष्टम चरण लागू नहीं है।"
+    - "शनि के बड़े चरणों में से कोई अभी नहीं चल रहा।"
+    - "साढ़े साती की चिंता अभी करने की ज़रूरत नहीं है।"
+    - "शनि की ओर से अभी साढ़े साती जैसा दबाव नहीं है।"
+    - "आज की तारीख पर आप साढ़े साती में नहीं हैं।"
+  en:
+    - "Neither Sade Sati nor Ashtama Shani is running on the report date."
+    - "No Sade Sati or eighth-house Saturn phase applies just now."
+    - "None of Saturn's heavier phases is on at present."
+    - "There is no need to think about Sade Sati for now."
+    - "Saturn is not pressing on you in the Sade Sati way today."
+    - "You are not in Sade Sati as of this report."
+mangal_present:
+  mr:
+    - "निवडलेल्या पद्धतीनुसार मंगळ दोष आहे; विवाहविचारात तो एक घटक म्हणून पाहावा."
+    - "येथे मंगळ दोष दिसतो, पण निर्णय त्याच एकावर घेऊ नका."
+    - "मंगळाची जागा दोष दाखवते; जुळवणी करताना हा मुद्दाही तपासा."
+    - "कुंडलीत मंगळ दोष नोंदवला जातो; इतर गुणांसोबत त्याचा विचार करा."
+    - "विवाहजुळवणीत मंगळाचा हा मुद्दा चर्चेत घ्यावा लागेल."
+    - "मंगळ दोष लागू होतो, आणि तो अनेक निकषांपैकी एक आहे."
+  hi:
+    - "चुनी हुई पद्धति से मंगल दोष है; विवाह-विचार में इसे एक पहलू मानें।"
+    - "यहाँ मंगल दोष दिखता है, पर फ़ैसला केवल इसी पर न लें।"
+    - "मंगल की जगह दोष दिखाती है; मिलान करते समय यह बात भी देखें।"
+    - "कुंडली में मंगल दोष गिना जाता है; बाकी गुणों के साथ इस पर विचार करें।"
+    - "विवाह-मिलान में मंगल की यह बात चर्चा में लानी होगी।"
+    - "मंगल दोष लागू होता है, और यह कई कसौटियों में से एक है।"
+  en:
+    - "By the method used here Mangal dosha is present; weigh it as one factor for marriage."
+    - "Mangal dosha shows here, but do not decide on it alone."
+    - "The place of Mars marks the dosha; check this point as well while matching."
+    - "Your chart counts as having Mangal dosha; consider it with the other matching points."
+    - "This point about Mars will need discussing when matching for marriage."
+    - "Mangal dosha applies, and it is one test among many."
+mangal_cancelled:
+  mr:
+    - "मंगळाची स्थिती दोष दाखवते, पण नियमानुसार तो निरस्त मानला जातो."
+    - "मंगळ दोष तयार होतो, तरी खालील अपवादामुळे तो लागू धरत नाहीत."
+    - "येथे मंगळ दोषाला परिहार मिळतो."
+    - "दोषाची जागा असली तरी त्याचा परिणाम रद्द मानला जातो."
+    - "मंगळाबाबत काळजीचे कारण नियमाने दूर होते."
+    - "हा मंगळ दोष निरस्त होणाऱ्या प्रकारातील आहे."
+  hi:
+    - "मंगल की स्थिति दोष दिखाती है, पर नियम के अनुसार वह निरस्त माना जाता है।"
+    - "मंगल दोष बनता है, फिर भी नीचे के अपवाद से उसे लागू नहीं मानते।"
+    - "यहाँ मंगल दोष का परिहार मिलता है।"
+    - "दोष की जगह होने पर भी उसका असर रद्द माना जाता है।"
+    - "मंगल को लेकर चिंता का कारण नियम से दूर हो जाता है।"
+    - "यह मंगल दोष निरस्त होने वाली श्रेणी का है।"
+  en:
+    - "Mars forms the placement, and it is treated as cancelled by the rule below."
+    - "The dosha forms, yet the exception below sets it aside."
+    - "Mangal dosha finds its remedy by rule in this chart."
+    - "Though the placing is there, its effect is taken as cancelled."
+    - "A rule removes the cause for concern about Mars."
+    - "This falls among the cases where Mangal dosha is cancelled."
+mangal_absent:
+  mr:
+    - "या कुंडलीत मंगळ दोष नाही."
+    - "मंगळाची जागा विवाहाच्या दृष्टीने दोष निर्माण करत नाही."
+    - "मंगळाबाबत वेगळी काळजी करण्याचे कारण नाही."
+    - "जुळवणीत मंगळ दोषाचा मुद्दा तुमच्याकडून येत नाही."
+    - "तुम्ही मांगलिक गटात मोडत नाही."
+    - "तपासलेल्या स्थानांवरून मंगळ दोष तयार होत नाही."
+  hi:
+    - "इस कुंडली में मंगल दोष नहीं है।"
+    - "मंगल की जगह विवाह की दृष्टि से दोष नहीं बनाती।"
+    - "मंगल को लेकर अलग से चिंता का कारण नहीं है।"
+    - "मिलान में आपकी ओर से मंगल दोष का प्रश्न नहीं आता।"
+    - "आप मांगलिक श्रेणी में नहीं आते।"
+    - "जाँचे गए स्थानों से मंगल दोष नहीं बनता।"
+  en:
+    - "Mangal dosha is not present in this chart."
+    - "The place of Mars creates no marriage dosha."
+    - "There is no separate concern about Mars here."
+    - "From your side the Mangal question does not arise in matching."
+    - "You do not fall in the manglik group."
+    - "None of the places checked forms Mangal dosha."

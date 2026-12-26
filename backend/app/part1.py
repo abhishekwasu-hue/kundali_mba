@@ -5,11 +5,13 @@ from datetime import date, timedelta
 from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of
-from backend.narrator import depth_section, partb_section
-from backend.narrator.composer import matter_windows, phrases
+from backend.narrator import depth_section, guidance, partb_section
+from backend.narrator.composer import fingerprint, matter_windows, phrases
 from backend.narrator.schema import Person
 from backend.narrator.trace import Trace
+from backend.narrator.transit_section import phrases as transit_phrases
 from backend.narrator.transit_section import plain_why
+from backend.narrator.wording import because, variant
 from engine.constants import PLANETS, SEVEN, SIGNS
 from engine.models import Chart, Transits
 
@@ -34,7 +36,6 @@ def build_part1(
     trace = Trace() if trace is None else trace
     questions = person.questions if person else []
     today = report.as_of
-    house_lines = phrases()["house"]
     horizon = today + timedelta(days=int(10 * 365.25))
     # without a birth time the dasha can be off by years: no current dasha and no dated table
     unknown = chart.time_dependent
@@ -63,20 +64,21 @@ def build_part1(
             "d10": _chart_data(chart, chart.vargas["D10"]["lagna"], chart.vargas["D10"]),
         }
     yogas = _yoga_rows(chart, lang)
+    seed = fingerprint(chart)
     partb = partb_section.build(chart, report, lang, yogas, lambda source: _source(source, lang), vastu, trace)
-    _lead_yogas(chart, yogas, lang, trace)
+    _lead_yogas(chart, yogas, lang, trace, seed)
     windows = matter_windows(chart, report, lang, questions)
-    partb["blocks"] += depth_section.build(chart, today, lang, trace, questions, windows, report.tones)
+    partb["blocks"] += depth_section.build(chart, today, lang, trace, questions, windows, report.tones, seed)
     verdicts = depth_section.house_verdicts(chart, today)
     house_scores = []
     for n, score in enumerate(report.house_scores, 1):
         owner = lord_of(chart, n)
-        lead = _house_lead(chart, owner, lang)
+        reason = _house_lead(chart, owner, lang)
         band = _house_band(chart.sav_by_sign[_sign_of(chart, n)])
         if band == "strength" and verdicts[n] == "mild":  # many bindus, a weak lord: say what "good" rests on
-            lead = depth_section.phrases()["line"]["by_bindus"][lang].format(lead=lead)
-        line = house_lines[band][lang]
-        line = depth_section.phrases()["line"]["lead"][lang].format(lead=lead, text=line)
+            reason = depth_section.phrases()["line"]["by_bindus"][lang].format(lead=reason)
+        line = variant(f"house_{band}", seed, lang, n, theme=transit_phrases()["houses"][n][lang])
+        line = because(line[:1].upper() + line[1:], reason, lang)
         trace.add(line, [f"c.house.{n}.lord.{owner}", f"c.house.{n}.sav.{chart.sav_by_sign[_sign_of(chart, n)]}"])
         house_scores.append({"house": n, "sav": chart.sav_by_sign[_sign_of(chart, n)], "score": score, "line": line})
     return {
@@ -177,19 +179,19 @@ def _house_lead(chart: Chart, planet: str, lang: str) -> str:
     """"With Saturn in the house of courage": where the planet stands, from the lagna (the Moon without a time)."""
     base = chart.moon_sign if chart.analysis_reference == "moon" else chart.lagna.sign
     house = (chart.planets[planet].sign - base) % 12 + 1
-    return depth_section.phrases()["line"]["house_lead"][lang].format(
+    return depth_section.phrases()["line"]["placed_reason"][lang].format(
         p=i18n.planet(planet, lang), placed=i18n.house(house, lang))  # fmt: skip
 
 
-def _lead_yogas(chart: Chart, rows: list[dict], lang: str, trace: Trace) -> None:
-    """Each yoga line says where its planets stand in this chart."""
+def _lead_yogas(chart: Chart, rows: list[dict], lang: str, trace: Trace, seed: str) -> None:
+    """Each yoga line reads the yoga (guidance library) and then says where its planets stand in this chart."""
     joiner = {"mr": " आणि ", "hi": " और ", "en": " and "}[lang]
     for row in rows:
-        leads = [_house_lead(chart, p, lang) for p in row["planets"][:3]]
-        if lang == "en":  # one capital for the whole lead
-            leads[1:] = [x[:1].lower() + x[1:] for x in leads[1:]]
-        lead = joiner.join(leads)
-        row["line"] = depth_section.phrases()["line"]["lead"][lang].format(lead=lead, text=row["line"])
+        # strong reads .strong, moderate and weak read .mild; Parivartana dainya shares the Parivartana record
+        found = guidance.record(f"yg.{row['id']}.{'strong' if row.get('strength') == 'strong' else 'mild'}")
+        line = (guidance.choose(found, "alt", lang, seed) if found else "") or row["line"]
+        reason = joiner.join(_house_lead(chart, p, lang) for p in row["planets"][:3])
+        row["line"] = because(line, reason, lang)
         placed = [f"c.{p}.sign.{chart.planets[p].sign}" for p in row["planets"]]
         trace.add(row["line"], [f"c.yoga.{row['id']}", *placed])
 

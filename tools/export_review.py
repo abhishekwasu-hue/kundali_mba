@@ -35,6 +35,9 @@ def markdown(lang: str, number: int, data, analysis) -> str:
             if paragraph.heading:
                 lines += ["", f"### {paragraph.heading}"]
             lines += ["", paragraph.text]
+        for table in section.tables:
+            lines += ["", f"### {table.caption}", "", "| " + " | ".join(table.head) + " |", "|" + " --- |" * len(table.head)]
+            lines += ["| " + " | ".join(row) + " |" for row in table.rows]
     return "\n".join(lines) + "\n"
 
 

@@ -18,13 +18,14 @@ from backend import i18n
 from backend.app.part1 import focus_breakdown
 from backend.findings import Report
 from backend.findings.windows import SUBJECT_HOUSES, sign_changes, subject_windows, tone_timeline
-from backend.narrator import qa
+from backend.narrator import guidance, qa
 from backend.narrator import questions as topics_of
 from backend.narrator.composer import SENTENCE_END, connectives, phrases
 from backend.narrator.library import BANDS, library, sentence_tags
 from backend.narrator.rules import MAJORITY, TIPS, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.schema import SITUATION, Person
 from backend.narrator.validator import contains, word_list
+from engine.depth import rules as classical
 from engine.models import Chart, Transits
 from engine.positions import dignity
 from engine.transits import DAYS_AHEAD, DAYS_BACK
@@ -163,7 +164,7 @@ def _template(text: str) -> re.Pattern:
 
 # the blocks of qa_phrases.yaml filed under a question type: their sentences serve that type only
 TYPED = ("verdict", "step")
-UNTYPED = ("time", "reason", "lean", "choose", "open", "fields", "back")
+UNTYPED = ("time", "reason", "lean", "choose", "open", "fields", "back", "verdict_any")
 
 
 def _leaves(node, lang: str, path: tuple = ()):
@@ -192,12 +193,21 @@ def templates(lang: str) -> tuple[tuple[str, str, str, re.Pattern], ...]:
 
 
 def matched(sentence: str, lang: str) -> list[tuple[str, str, str, re.Match]]:
+    """The answer templates a sentence is one of, with or without the reason in brackets added after it."""
     plain = sentence.strip()
-    found = [(b, n, t, m) for b, n, t, p in templates(lang) if (m := p.fullmatch(plain))]
-    if not found and ": " in plain:  # said with the chart placement in front (change order 11)
-        rest = plain.split(": ", 1)[1]
-        found = [(b, n, t, m) for b, n, t, p in templates(lang) if (m := p.fullmatch(rest))]
-    return found
+    bare = _BRACKET.sub("", plain)
+    for one in (plain, bare, plain.split(": ", 1)[-1], bare.split(": ", 1)[-1]):
+        if found := [(b, n, t, m) for b, n, t, p in templates(lang) if (m := p.fullmatch(one))]:
+            return found
+    return [("step", "library", "any", None)] if _key(bare) in library_steps(lang) else []
+
+
+@cache
+def library_steps(lang: str) -> frozenset[str]:
+    """The steps of the guidance library and of the classical rules, as keys."""
+    steps = [a for r in guidance.records().values() for a in (r.get("actions") or {}).get(lang) or []]
+    steps += [(r.get("action") or {}).get(lang, "") for name in classical.FILES for r in classical.load(name)]
+    return frozenset(_key(x) for text in steps if text for x in _sentences(text))
 
 
 @cache
@@ -363,7 +373,8 @@ def statements(doc: Doc) -> list[tuple[str, str, str, tuple[tuple, ...]]]:
                     month = int(found[3]), _months(doc.lang)[found[2]]
                     spans = ((month, _plus_months(month, 1)),)
                 # a change inside a month, told with its date, is a second tone of that month and no contradiction
-                subject = "change" if full_dates(sentence, doc.lang) and s["id"] == "plan_12m" else "general"
+                told_with_date = full_dates(_BRACKET.sub("", sentence), doc.lang)
+                subject = "change" if told_with_date and s["id"] == "plan_12m" else "general"
                 out.append((subject, tone, s["id"], spans))
             elif spans and (stated := window_statement(sentence, doc.lang)):
                 out.append((stated[0], stated[1], s["id"], spans))
@@ -628,12 +639,14 @@ def check_a8(doc: Doc) -> list[Issue]:
         unknown = phrases()["text"]["unknown_dates"][lang]
         sentences = [x for x in sentences if x not in unknown]
         first = matched(sentences[0], lang) if sentences else []
-        direct = [("verdict", kind)] if kind != "career_direction" else [("fields", "lead")]
+        direct = [("verdict", kind), *(("verdict_any", x) for x in ("supported", "conditions", "prepare"))]
+        if kind == "career_direction":
+            direct = [("fields", "lead")]
         if not kind:
             direct = [("open", "open")]
         needs = {qa.phrases()["need"][n][lang] for x in sentences for b, n, *_ in matched(x, lang)
                  if b == "reason" and n in qa.phrases()["need"]}  # fmt: skip
-        if sentences and any(b == "verdict" for b, *_ in first) and any(x in sentences[0] for x in needs):
+        if sentences and any(b.startswith("verdict") for b, *_ in first) and any(x in sentences[0] for x in needs):
             out.append(Issue("A8", "advice_given_twice", sid, _short(sentences[0])))
         if not any((b, n) in direct for b, n, *_ in first):
             out.append(Issue("A8", "no_direct_answer_first", sid, _short(sentences[0] if sentences else "")))
@@ -646,9 +659,9 @@ def check_a8(doc: Doc) -> list[Issue]:
                 ranges += [(x.start, x.end) for x in spans_in(sentence, lang)]
             if any(b == "time" and n == "same" for b, n, *_ in found):
                 said_same.add(sid)
-            practical = practical or any(b == "step" and n == step for b, n, *_ in found)
+            practical = practical or any(b == "step" and n in (step, "library") for b, n, *_ in found)
             # every sentence of an answer carries the type's tag, or one that serves every type
-            tags = {t for _, _, t, _ in found}
+            tags = {kind if b == "verdict_any" else t for b, _, t, _ in found}
             if not found:
                 key = reverse.get(_key(split_sentence(sentence, lang)[1]))
                 out.append(Issue("A8", "untagged_sentence", f"{sid}:{kind or topic}", _short(f"[{key}] {sentence}")))
@@ -719,8 +732,7 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
     factors: dict[str, list[tuple[str, str]]] = {}
     seen: Counter = Counter()
     tips: Counter = Counter()
-    total = linked_bad = long_sections = repeated = brackets = tip_bad = 0
-    free = tuple(connectives(lang)["reason"][k] for k in ENGINE_LABELS)
+    total = linked_bad = long_sections = repeated = tip_bad = 0
     label = qa.phrases()["basis"]["label"][lang]
     timing = [_template(qa.phrases()["basis"][k][lang]) for k in ("dasha", "transit", "provisional", "back", "confirm")]
     for s in doc.sections:
@@ -739,10 +751,6 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
             link, body, factor = split_sentence(sentence, lang)
             if link:
                 links[link] += 1
-            if factor:
-                brackets += 1
-                if factor not in free:
-                    factors.setdefault(factor, []).append((s["id"], sentence))
             seen[_key(body)] += 1
             if seen[_key(body)] > 1:
                 repeated += 1
@@ -772,10 +780,6 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
         for section, sentence in uses[1:]:
             reused += 1
             out.append(Issue("A10", "factor_used_again", section, _short(f"({factor}) x{len(uses)}: {sentence}")))
-    for s, _, p in _paragraphs(doc):
-        for sentence in _sentences(p["text"]):
-            if p.get("kind") != "basis" and _BRACKET.search(sentence):
-                out.append(Issue("A10", "factor_in_brackets_after_sentence", s["id"], _short(sentence)))
     off = sum(1 for i in (*check_a8(doc), *check_a9(doc))
               if i.code in ("other_subject_sentence", "off_topic_sentence", "untagged_sentence"))  # fmt: skip
     n, k = max(total, 1), max(len(doc.sections), 1)
@@ -783,12 +787,11 @@ def quality(doc: Doc) -> tuple[dict, list[Issue]]:
         "repetition": (repeated + tip_bad) / n,
         "factor_reuse": reused / n,
         "off_topic": off / n,
-        "brackets": brackets / n,
         "connectors": linked_bad / k,
         "long_sections": long_sections / k,
     }
     penalty = (100 * (parts["repetition"] + parts["factor_reuse"] + parts["off_topic"])
-               + 20 * parts["brackets"] + 20 * parts["connectors"] + 20 * parts["long_sections"])  # fmt: skip
+               + 20 * parts["connectors"] + 20 * parts["long_sections"])  # fmt: skip
     score = round(max(0.0, 100 - penalty), 1)
     return {"score": score, "sentences": total, **{k: round(v, 3) for k, v in parts.items()}}, out
 

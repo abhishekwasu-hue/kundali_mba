@@ -237,7 +237,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                                 children: [
                                   if (!_isFree(s['id'] as String))
                                     const Align(alignment: AlignmentDirectional.centerStart, child: PremiumBadge()),
-                                  for (final p in s['paragraphs'] as List) ...[
+                                  for (final p in (s['paragraphs'] as List).where((p) => p['kind'] != 'basis')) ...[
                                     if ('${(p as Map)['heading'] ?? ''}'.isNotEmpty)
                                       Padding(
                                         padding: const EdgeInsets.only(top: 6, bottom: 6),
@@ -245,6 +245,10 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                                       ),
                                     Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
                                   ],
+                                  for (final t in ((s['tables'] as List?) ?? const []).cast<Map<String, dynamic>>())
+                                    ReportBlock.table(context, t),
+                                  for (final p in (s['paragraphs'] as List).where((p) => p['kind'] == 'basis'))
+                                    Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
                                   if ((s['choices'] as List?)?.isNotEmpty ?? false) ...[
                                     Text(l.chooseTopic, style: context.text.titleSmall),
                                     const SizedBox(height: 8),

@@ -14,7 +14,8 @@ class ReportBlock extends StatelessWidget {
 
   Widget _line(String text) => Padding(padding: const EdgeInsets.only(bottom: 8), child: Text(text));
 
-  Widget _table(BuildContext context, Map<String, dynamic> table) {
+  /// A server-written table: {caption, head, rows, marked}.
+  static Widget table(BuildContext context, Map<String, dynamic> table) {
     final caption = '${table['caption'] ?? ''}';
     final marked = ((table['marked'] as List?) ?? const []).cast<int>().toSet();
     final rows = (table['rows'] as List).map(_strings).toList();
@@ -36,7 +37,10 @@ class ReportBlock extends StatelessWidget {
                   color: marked.contains(i)
                       ? WidgetStatePropertyAll(context.tokens.primary.withValues(alpha: .22))
                       : null,
-                  cells: [for (final cell in row) DataCell(Text(cell))],
+                  cells: [
+                    for (final cell in row)
+                      DataCell(ConstrainedBox(constraints: const BoxConstraints(maxWidth: 320), child: Text(cell))),
+                  ],
                 ),
             ],
           ),
@@ -63,8 +67,8 @@ class ReportBlock extends StatelessWidget {
               ),
               for (final line in _strings(group['lines'])) _line(line),
             ],
-            for (final table in ((block['tables'] as List?) ?? const []).cast<Map<String, dynamic>>())
-              _table(context, table),
+            for (final t in ((block['tables'] as List?) ?? const []).cast<Map<String, dynamic>>())
+              table(context, t),
             if (link != null)
               Align(
                 alignment: AlignmentDirectional.centerStart,

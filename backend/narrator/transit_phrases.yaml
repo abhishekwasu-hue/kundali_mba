@@ -256,3 +256,26 @@ events:
 # change order 11: the house of this chart, so that no sentence about the sky could fit any reader
 in_house: {mr: "{text}, म्हणजे {house}ात", hi: "{text}, यानी {house} में", en: "{text}, in your {house}"}
 lead: {mr: "{planet} सध्या {house}ात:", hi: "{planet} अभी {house} में:", en: "{planet}, now in your {house}:"}
+
+# change order 12: short paragraphs for the planets in focus, tables for the rest
+reason:
+  now: {mr: "{planet} सध्या तुमच्या {house}ात, {sign} राशीत {degree} अंशांवर", hi: "{planet} अभी आपके {house} में, {sign} राशि में {degree} अंश पर", en: "{planet} now in your {house}, at {degree} degrees of the {sign} sign"}
+  retrograde: {mr: "वक्री", hi: "वक्री", en: "retrograde"}
+  dasha: {mr: "त्याचीच दशा", hi: "उसी की दशा", en: "its own dasha period"}
+  for: {mr: "{planet}साठी", hi: "{planet} के लिए", en: "for {planet}"}
+moon_short: {mr: "मनःस्थिती दोन-तीन दिवसांत बदलते, म्हणून आजचा भाव तात्पुरता समजा.", hi: "मन का भाव दो-तीन दिन में बदलता है, इसलिए आज का रुझान अस्थायी मानें।", en: "Your mood shifts within two or three days, so treat today's feeling as passing."}
+table:
+  others: {mr: "इतर ग्रह", hi: "अन्य ग्रह", en: "The other planets"}
+  planet: {mr: "ग्रह", hi: "ग्रह", en: "Planet"}
+  where: {mr: "सध्याची जागा", hi: "अभी की जगह", en: "Where it is now"}
+  meaning: {mr: "तुमच्यासाठी अर्थ", hi: "आपके लिए मतलब", en: "What it means for you"}
+  date: {mr: "तारीख", hi: "तारीख", en: "Date"}
+  event: {mr: "काय घडते", hi: "क्या होता है", en: "What happens"}
+  where_to: {mr: "राशी आणि स्थान", hi: "राशि और भाव", en: "Sign and house"}
+  past: {mr: "आधी असाच काळ", hi: "पहले ऐसा समय", en: "similar stretch before"}
+  again: {mr: "तो काळ पुन्हा", hi: "वह समय फिर", en: "that stretch returns"}
+table_events:
+  ingress: {mr: "राशी बदल", hi: "राशि बदलना", en: "enters a sign"}
+  retrograde: {mr: "{degree} अंशांवर वक्री", hi: "{degree} अंश पर वक्री", en: "retrograde at {degree}°"}
+  direct: {mr: "{degree} अंशांवर मार्गी", hi: "{degree} अंश पर मार्गी", en: "direct at {degree}°"}
+  crossing: {mr: "{point} वरून {degree} अंशांवर", hi: "{point} के ऊपर {degree} अंश पर", en: "over {point} at {degree}°"}

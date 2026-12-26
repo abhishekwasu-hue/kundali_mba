@@ -40,4 +40,5 @@ past:
   tie_margin: 0.1
   min_answers: 4            # fewer answers than this never narrow the divisional readings
 # S10: a reading sentence may appear in at most this share of the reports of `charts` random births
-interchangeability: {max_share: 0.2, charts: 50, seed: 11}
+# `stripped` score (change order 12): at most `max_stripped` percent of a report's sentences (for owner review, B370)
+interchangeability: {max_share: 0.2, charts: 50, seed: 11, max_stripped: 15}
