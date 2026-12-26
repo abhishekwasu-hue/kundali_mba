@@ -1120,7 +1120,7 @@
   meaning_en: Haste can bring mishaps and friction with officials, so slow down and act with care.
   alt:
     mr: ['वेग कमी करा, कारण घाईने अपघातासारखे प्रसंग आणि अधिकाऱ्यांशी खटके होऊ शकतात.', काळजीने वागलात आणि राग आवरलात तर तुम्ही सुरक्षित रहाल., 'आता धावपळ अडचणी ओढवते, म्हणून हालचालीपूर्वी दोनदा तपासा.']
-    hi: ['रफ़्तार धीमी करें, हड़बड़ी से दुर्घटना और अधिकारियों से तकरार हो सकती है।', सावधानी से चलें और ग़ुस्सा क़ाबू रखें तो आप सुरक्षित रहेंगे।, 'जल्दबाज़ी अभी मुसीबत बुलाती है, कदम से पहले दो बार जाँचें।']
+    hi: ['रफ़्तार धीमी करें, हड़बड़ी से चोट और अधिकारियों से तकरार हो सकती है।', सावधानी से चलें और ग़ुस्सा क़ाबू रखें तो आप सुरक्षित रहेंगे।, 'जल्दबाज़ी अभी मुसीबत बुलाती है, कदम से पहले दो बार जाँचें।']
     en: ['Slow down, since haste can bring mishaps and friction with officials your way.', You are safer when you act carefully and keep your temper in check., 'Rushing invites trouble now, so double-check before you move.']
   actions:
     mr: [संरक्षक साधने वापरा आणि रस्त्यावर वेग कमी ठेवा.]
@@ -1288,7 +1288,7 @@
   meaning_en: A move abroad or a change of post can disrupt earnings, so line up the next step before leaving the current one.
   alt:
     mr: ['पद सोडण्याआधी पुढचे पाऊल पक्के करा, कारण बदलीमुळे उत्पन्न विस्कळू शकते.', 'स्थलांतर किंवा परदेश जाण्याची वेळ येऊ शकते, म्हणून पर्याय आणि पैसा तयार ठेवा.', अचानक नोकरी सोडू नका; जागा बदलली की कमाईत खंड पडू शकतो.]
-    hi: ['पद छोड़ने से पहले अगला कदम पक्का करें, तबादला कमाई बिगाड़ सकता है।', 'जगह बदलने या विदेश जाने की नौबत आ सकती है, विकल्प और पैसा तैयार रखें।', अचानक इस्तीफ़ा न दें; स्थान बदलने से आमदनी रुक सकती है।]
+    hi: ['पद छोड़ने से पहले अगला कदम पक्का करें, तबादला कमाई बिगाड़ सकता है।', 'जगह बदलने या विदेश जाने की नौबत आ सकती है, विकल्प और पैसा तैयार रखें।', अचानक इस्तीफ़ा न दें; जगह बदलने से आमदनी रुक सकती है।]
     en: ['Line up your next step before leaving your post, since a move could disturb income.', 'You may be asked to shift or go abroad, so keep earnings and backups ready.', Do not quit suddenly; a change of place can interrupt your pay.]
   actions:
     mr: [नोकरी बदलण्याआधी सहा आठवड्यांचा खर्च बाजूला ठेवा.]
@@ -1672,7 +1672,7 @@
   meaning_en: When money or partnership ride on this advice, protect your health and avoid rushed guarantor commitments.
   alt:
     mr: [पैसा किंवा भागीदारी सल्ल्यावर अवलंबून असताना घाईची हमी नाकारा आणि प्रकृती जपा., जामीन होण्याची विनंती आली तर नम्रपणे नकार द्या आणि स्वतःची काळजी घ्या., 'इतरांसाठी घाईने सही करू नका, आणि शरीराकडे लक्ष ठेवा.']
-    hi: ['पैसा या साझेदारी सलाह पर टिकी हो तो जल्दबाज़ी की गारंटी न दें, सेहत बचाएँ।', किसी की ज़मानत माँगी जाए तो विनम्रता से मना करें और अपना ध्यान रखें।, 'दूसरों के लिए हड़बड़ी में दस्तख़त न करें, शरीर की देखभाल रखें।']
+    hi: ['पैसा या साझेदारी सलाह पर टिकी हो तो जल्दबाज़ी में ज़मानत न दें, सेहत बचाएँ।', किसी की ज़मानत माँगी जाए तो विनम्रता से मना करें और अपना ध्यान रखें।, 'दूसरों के लिए हड़बड़ी में दस्तख़त न करें, शरीर की देखभाल रखें।']
     en: [Refuse rushed guarantees and protect your health while money or partnership hang on advice., 'You may be asked to stand surety, so decline politely and look after yourself.', 'Do not sign for others in haste, and keep your body cared for.']
   actions:
     mr: [प्रत्येक कलम वाचेपर्यंत जामीन होण्यास नाही म्हणा.]
@@ -2141,7 +2141,7 @@
   alt:
     mr: [बुद्धी चांगल्या हेतूला लावलीत तर ज्ञान आणि उत्तम व्यवसाय वाढू शकतो., ज्ञानाचा चांगला उपयोग होताना सुख आणि वाहन लाभू शकते., 'दीर्घकाळ फळ देणाऱ्या कौशल्यांत गुंतवणूक करा, वेळ अनुकूल आहे.']
     hi: [बुद्धि को अच्छे मक़सद में लगाएँ तो विद्या और कारोबार बढ़ सकता है।, ज्ञान का सही इस्तेमाल हो तो आराम और वाहन मिल सकता है।, 'लंबे समय तक फल देने वाले हुनर में निवेश करें, समय अनुकूल है।']
-    en: [Learning and sound business can grow when your intellect serves a worthy purpose., You may enjoy comfort and vehicles as your knowledge finds good use., 'Invest in skills that keep paying, since this is a fine time for it.']
+    en: [Learning and sound business can grow when your intellect serves a worthy purpose., You may enjoy comfort and vehicles as your knowledge finds good use., 'Put time into skills that keep paying, since this is a fine time for it.']
   actions:
     mr: [या वर्षी एक पात्रता किंवा व्यवसाय पद्धत सुधारा.]
     hi: [इस साल एक योग्यता या कारोबारी व्यवस्था बेहतर करें।]
@@ -2693,7 +2693,7 @@
   alt:
     mr: ['नंतर अपेक्षा माफक ठेवा, तोपर्यंत अपयश आणि जोखमीची भावना सरून जाते.', 'पुढच्या भागात पीछेहाट होऊ शकते, म्हणून नवे जुगार टाळा.', धोक्याची भावना ओसरेपर्यंत स्थिर बसून वाट पाहण्याची ही वेळ आहे.]
     hi: ['आगे चलकर उम्मीद कम रखें, तब तक नाकामी और जोखिम का अहसास निकल जाता है।', 'बाद के हिस्से में झटके लग सकते हैं, नए जुए से बचें।', ख़तरे का भाव घटने तक जमकर इंतज़ार करने का समय है।]
-    en: ['Keep hopes modest later on, while failures and a sense of risk pass.', 'You may hit setbacks in the later part, so avoid fresh gambles.', This is a time to sit tight and wait until feelings of danger fade.]
+    en: ['Keep hopes modest later on, while failures and a sense of risk pass.', 'You may hit setbacks in the later part, so avoid fresh gambles.', This is a time to sit tight and wait until feelings of unease fade.]
   actions:
     mr: [नवे उपक्रम पुढे ढकला आणि आहे ते जपा.]
     hi: [नए काम टालें और जो है उसे बचाएँ।]
@@ -2889,7 +2889,7 @@
   actions:
     mr: [दर आठवड्याला घरच्यांना भेटा किंवा फोन करा.]
     hi: [हर हफ़्ते घरवालों से मिलें या फ़ोन करें।]
-    en: [Visit or call family every week without fail.]
+    en: [Visit or call family every single week.]
 - key: ad.saturn.moon.2
   rule_ids: [ad.saturn.moon.2, ad.saturn.moon.3, ad.saturn.moon.4, ad.saturn.moon.5, ad.saturn.moon.6]
   topic: home
@@ -2980,7 +2980,7 @@
   meaning_en: Impulsive action can bring mishaps with tools and needless spending.
   alt:
     mr: [यंत्रांबाबत सुरक्षा नियम पाळा आणि मोठी खरेदी करण्याआधी एक दिवस थांबा., 'आततायीपणे वागण्याची शक्यता आहे, म्हणून साधने आणि पैशाबाबत सावकाश रहा.', थोडा विराम आता दुर्घटना आणि नाहक खर्चापासून वाचवतो.]
-    hi: [मशीनों के साथ सुरक्षा नियम मानें और बड़ी ख़रीद से पहले एक दिन रुकें।, 'आवेग में कदम उठ सकता है, औज़ार और पैसे के मामले में धीमे रहें।', ठहराव अभी दुर्घटना और फ़ालतू ख़र्च से बचाता है।]
+    hi: [मशीनों के साथ सुरक्षा नियम मानें और बड़ी ख़रीद से पहले एक दिन रुकें।, 'आवेग में कदम उठ सकता है, औज़ार और पैसे के मामले में धीमे रहें।', ठहराव अभी चोट-चपेट और फ़ालतू ख़र्च से बचाता है।]
     en: [Follow safety rules with machines and wait a day before buying something big., 'You may act on impulse, so slow down around tools and money.', A pause protects you from mishaps and needless spending now.]
   actions:
     mr: [मोठी रक्कम देण्यापूर्वी रात्रभर विचार करा.]
@@ -3183,9 +3183,9 @@
   topic: health
   meaning_en: A fall from a vehicle, scorpion or insect stings, petty quarrels and sorrow can trouble a careless stretch.
   alt:
-    mr: ['हेल्मेट वापरा आणि कीटक तपासा, कारण पडणे, डंख आणि क्षुल्लक भांडणे शक्य आहेत.', 'निष्काळजीपणा होऊ शकतो, म्हणून पाऊल टाकण्याआधी पहा आणि गप्पाटप्पा टाळा.', लक्ष दिल्याने छोटे अपघात आणि वाद सहज टळतात.]
+    mr: ['हेल्मेट वापरा आणि कीटक तपासा, कारण पडणे, डंख आणि क्षुल्लक भांडणे शक्य आहेत.', 'निष्काळजीपणा होऊ शकतो, म्हणून पाऊल टाकण्याआधी पहा आणि गप्पाटप्पा टाळा.', लक्ष दिल्याने छोट्या दुखापती आणि वाद सहज टळतात.]
     hi: ['हेलमेट पहनें और कीड़े-मकोड़े देखें, गिरना, डंक और छोटे झगड़े हो सकते हैं।', 'लापरवाही हो सकती है, कदम से पहले देखें और गपशप से बचें।', ध्यान देने से छोटे हादसे और बहस आसानी से टलते हैं।]
-    en: ['Wear a helmet and check for insects, as falls, stings and petty quarrels are possible.', 'You may get careless, so look before you step and avoid gossip.', Small accidents and arguments are best prevented by paying attention.]
+    en: ['Wear a helmet and check for insects, as falls, stings and petty quarrels are possible.', 'You may get careless, so look before you step and avoid gossip.', Small mishaps and arguments are best prevented by paying attention.]
   actions:
     mr: ['बूट आणि कोपरे तपासा, आणि इतरांविषयी निरर्थक बोलणे टाळा.']
     hi: [जूते और कोने जाँचें और दूसरों की बेकार बातें छोड़ें।]
@@ -3304,7 +3304,7 @@
   meaning_en: Marriage talk, children, new dwellings and journeys can open, though the heart must be steadied first.
   alt:
     mr: ['कुटुंबाच्या मोठ्या निवडींपूर्वी भावना शांत होऊ द्या, कारण विवाह व स्थलांतराची दारे उघडतात.', 'मन स्थिर झाल्यावर अपत्य, नवे घर वा प्रवास घडू शकतो.', 'आधी भावनांना बसू द्या, मग घर आणि नात्यांविषयी ठरवा.']
-    hi: ['घर के बड़े फ़ैसलों से पहले मन को थामें, शादी और स्थान-बदलाव के रास्ते खुलते हैं।', 'मन शांत हो तो संतान, नया घर या यात्रा हो सकती है।', 'पहले भावनाओं को बैठने दें, फिर घर और रिश्तों पर सोचें।']
+    hi: ['घर के बड़े फ़ैसलों से पहले मन को थामें, शादी और जगह-बदलाव के रास्ते खुलते हैं।', 'मन शांत हो तो संतान, नया घर या यात्रा हो सकती है।', 'पहले भावनाओं को बैठने दें, फिर घर और रिश्तों पर सोचें।']
     en: ['Sit with your feelings before big family choices, since doors to marriage and moves open.', 'You may welcome children, a new home or travel once your heart is calm.', 'Let emotions settle first, then decide about homes and relationships.']
   actions:
     mr: [आज काय वाटते ते लिहा आणि आठवड्याने पुन्हा वाचा.]
@@ -3712,7 +3712,7 @@
   meaning_en: Gains, pious deeds and fulfilled wishes can appear, along with friction from authority and distant moves.
   alt:
     mr: ['आईवडिलांना कळवत रहा आणि सरकारी नोटिसांना उत्तर द्या, कारण लाभासोबत स्थलांतर व खटके येऊ शकतात.', इच्छा पूर्ण होताना अधिकाराशी तणावही राहू शकतो., 'पुण्यकर्मे आणि नफा येतो, पण दूरच्या बदलांसाठी स्पष्ट संवाद हवा.']
-    hi: ['माता-पिता को बताते रहें और सरकारी नोटिस का जवाब दें, लाभ के साथ स्थान-बदलाव और तकरार हो सकती है।', इच्छाएँ पूरी हों तब भी अधिकार से तनाव रह सकता है।, 'पुण्य और मुनाफ़ा मिलता है, पर दूर के बदलाव के लिए साफ़ बातचीत चाहिए।']
+    hi: ['माता-पिता को बताते रहें और सरकारी नोटिस का जवाब दें, लाभ के साथ जगह-बदलाव और तकरार हो सकती है।', इच्छाएँ पूरी हों तब भी अधिकार से तनाव रह सकता है।, 'पुण्य और मुनाफ़ा मिलता है, पर दूर के बदलाव के लिए साफ़ बातचीत चाहिए।']
     en: ['Keep parents updated and answer official notices, as moves and friction may accompany gains.', You may see wishes fulfilled while tension with authority lingers., 'Good deeds and profit come, yet distant shifts need clear communication.']
   actions:
     mr: [प्रत्येक अधिकृत नोटिशीला आठवडाभरात उत्तर द्या.]
@@ -4148,7 +4148,7 @@
     en: [Sacred visits bring relief midway after a troubled start for your family., 'You may begin with worry for spouse and children, then find calm.', Faith and travel help you turn a corner in the middle.]
   actions:
     mr: [मधल्या महिन्यांत देवस्थानाची भेट आखा.]
-    hi: [बीच के महीनों में किसी पवित्र स्थान की यात्रा रखें।]
+    hi: [बीच के महीनों में किसी पवित्र जगह की यात्रा रखें।]
     en: [Plan a temple or holy place visit for the middle months.]
 - key: ad.venus.venus.1
   rule_ids: [ad.venus.venus.1]
@@ -4444,7 +4444,7 @@
   meaning_en: Lost ground, desired goods, respect, learned company and a son's arrival may be restored by wise effort.
   alt:
     mr: ['शहाण्या प्रयत्नातून गमावलेली जागा, हव्या वस्तू, मान आणि विद्वान संगत परत येऊ शकते.', पुत्रलाभ वा एकेकाळचे स्थान पुन्हा मिळू शकते., ज्याने तुम्हाला बळ दिले त्या अभ्यासाकडे वा नात्याकडे परत जा.]
-    hi: ['समझदार कोशिश से खोई जगह, चाही चीज़ें, सम्मान और विद्वानों का साथ लौट सकता है।', पुत्र का आगमन या पुराना स्थान फिर मिल सकता है।, 'जिस पढ़ाई या रिश्ते ने आपको मज़बूत किया था, उसकी ओर लौटें।']
+    hi: ['समझदार कोशिश से खोई जगह, चाही चीज़ें, सम्मान और विद्वानों का साथ लौट सकता है।', पुत्र का आगमन या पुराना ओहदा फिर मिल सकता है।, 'जिस पढ़ाई या रिश्ते ने आपको मज़बूत किया था, उसकी ओर लौटें।']
     en: ['Lost ground, wanted things, respect and wise company can return through sensible effort.', You may welcome a son or regain a place you once held., 'Go back to what once strengthened you, whether study or a bond.']
   actions:
     mr: [तुम्हाला घडवणाऱ्या एका शिक्षक वा मित्राशी पुन्हा संपर्क करा.]
@@ -4468,7 +4468,7 @@
   meaning_en: Trouble from officials, quarrels, a change of position and moves abroad may follow a crowded placement.
   alt:
     mr: ['कामाची नोंद ठेवा आणि भांडणे लवकर मिटवा, कारण अधिकाऱ्यांचा त्रास व स्थलांतर होऊ शकते.', पदबदल वा परदेशी स्थलांतराला सामोरे जावे लागू शकते., स्पष्ट कागद आणि शांत तोडग्याने नोकरी जपा.]
-    hi: ['काम का रिकॉर्ड रखें और झगड़े जल्दी निपटाएँ, अधिकारियों की दिक्कत और स्थान-बदलाव हो सकता है।', पद बदलने या विदेश जाने की नौबत आ सकती है।, साफ़ काग़ज़ और शांत समाधान से नौकरी बचाएँ।]
+    hi: ['काम का रिकॉर्ड रखें और झगड़े जल्दी निपटाएँ, अधिकारियों की दिक्कत और जगह-बदलाव हो सकता है।', पद बदलने या विदेश जाने की नौबत आ सकती है।, साफ़ काग़ज़ और शांत समाधान से नौकरी बचाएँ।]
     en: ['Record your work and settle quarrels early, as trouble from officials and moves may follow.', You may face a change of post or a move abroad., Protect your job with clear documents and calm resolution of disputes.]
   actions:
     mr: [जबाबदाऱ्या आणि निकालांची लेखी नोंद ठेवा.]

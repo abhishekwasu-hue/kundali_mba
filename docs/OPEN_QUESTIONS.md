@@ -364,3 +364,17 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B392 | Which Vimshopaka scheme? | Sixteen divisions (`vimshopaka_scheme`); D60 makes it sensitive to a wrong birth time of the Moon. | Astrologer. |
 | B393 | Ishta phala: half the sum (text as read) or the geometric mean of later books? | Half the sum, BPHS 28.6. | Astrologer. |
 | B394 | Aspects are counted again beside Shadbala's Drik bala, and the nodes cast no graded drishti. Is that wanted? | Yes: conjunctions are not in Shadbala; ch. 26-27 give drishti values for the seven only. | Astrologer. |
+
+### Change order 12: narrator, repetition score and review pack
+
+| # | Question | Default taken | Who |
+|---|---|---|---|
+| B370 | Limit for the stripped repetition score. | 15% (`interchangeability.max_stripped`, config/depth.yaml). On 50 charts: before (main) mr 63.2%, hi 64.3%, en 63.3%; after mr 12.3%, hi 14.3%, en 13.4%. Hindi is close to the limit. | Owner. |
+| B371 | What the score counts. | Every reading sentence, and table cells with a full stop or six words or more beside names, numbers and brackets. Not counted: headings, fixed cautions and table legends, basis lines, sign-off, reference blocks. Facts that moved into tables as short cells (dates, places, period names) are therefore not counted. | Owner. |
+| B372 | The raw score rose (mr 0.3% to 1.2%, hi 0.4% to 3.1%, en 0.3% to 1.7%). | Accepted: before, the chart facts inside each sentence made it look different; now they sit in brackets after a meaning that must itself differ. | Owner. |
+| B373 | Part of the fall comes from several phrasings of the same fact chosen per chart (backend/narrator/variants.yaml), not from more chart-specific content. | Kept; the phrasings are in the language review pack. | Owner, native reader. |
+| B374 | The rule "no reason in brackets after a sentence" (change orders 10 and 11) conflicts with the owner's plain-language rule. | Meaning first, reason in brackets; the A10 score no longer marks brackets down. | Owner. |
+| B375 | Library strengths are strong and mild; the engine rates strong, moderate and weak. | strong reads `.strong`; moderate and weak read `.mild`. Parivartana dainya shares the Parivartana record; a cancelled yoga keeps its own text. | Astrologer. |
+| B376 | Guidance actions with a sleep, exercise, phone or meditation tip. | Not printed outside health and lifestyle. | Owner. |
+| B377 | The privacy sentence about stored past-period answers is out of the live notice until a lawyer clears it, but the app still collects the answers. | Feature left on; question put to the lawyer (docs/legal/LAWYER_REVIEW.md). | Owner, lawyer: decide before launch. |
+| B378 | A focus planet in "Planets now" is one paragraph; how short may it be? | At least 20 words; the other planets and the key dates are tables. | Owner. |

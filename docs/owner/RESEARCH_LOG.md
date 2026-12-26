@@ -72,3 +72,9 @@ Read in the OCR copy of BPHS (Santhanam translation): ch. 29 v.1-37 (Bhava Padas
 - The engine's pada exceptions agree with 29.4-5.
 - Effect: the 64 stay `unverified`; engine/depth lists them in `unverified_rule_ids`, shown only in the astrologer's consultation view. The 12 karakamsha sign rules (33.2-8) are the only Jaimini rules in customer reports; their guidance is in content/guidance/jaimini.yaml.
 Applied: engine/depth/natal.py, backend (consultation workspace), content/guidance/jaimini.yaml.
+
+## Q: PROMPT 12 - repeated-sentence score with the condition clause taken out - 26 Dec 2026
+Measured with tools/interchangeability.py on 50 random charts, one fictional person. Stripped = bracketed reason and leading clause removed; numbers, months, names, planets, signs, nakshatras and houses marked. A sentence is shared when more than 20% of charts print it.
+- Before (origin/main): stripped mr 63.2%, hi 64.3%, en 63.3%; raw 0.3%, 0.4%, 0.3%.
+- After: stripped mr 12.3%, hi 14.3%, en 13.4%; raw 1.2%, 3.1%, 1.7%.
+Applied: backend/narrator, content/guidance, config/depth.yaml (`max_stripped: 15`). Open points: B370 to B378.

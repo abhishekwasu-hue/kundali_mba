@@ -271,7 +271,7 @@ table:
   meaning: {mr: "तुमच्यासाठी अर्थ", hi: "आपके लिए मतलब", en: "What it means for you"}
   date: {mr: "तारीख", hi: "तारीख", en: "Date"}
   event: {mr: "काय घडते", hi: "क्या होता है", en: "What happens"}
-  where_to: {mr: "राशी आणि स्थान", hi: "राशि और भाव", en: "Sign and house"}
+  where_to: {mr: "तपशील", hi: "विवरण", en: "Details"}
   past: {mr: "आधी असाच काळ", hi: "पहले ऐसा समय", en: "similar stretch before"}
   again: {mr: "तो काळ पुन्हा", hi: "वह समय फिर", en: "that stretch returns"}
 table_events:
