@@ -32,3 +32,24 @@ The engine agent may add keys and documents them here.
 `comparison` (job, business, farming, trade ranked, with periods), `phases` (preparation, results; windows with
 the Antardasha verdict of the same dates). Every item carries rule_ids and condition_ids.
 Verdicts: strong | moderate_good | moderate | weak; never strong while a weight-3 weakening rule is met.
+
+## `when` keys and values added by the text data (BJ, Saravali, Phaladeepika, JP, UK, Hora Sara)
+Planet and sign values are the lower-case names of `engine/constants.py`. A list means any of.
+- `from`: `lagna` (default) | `moon` | `stronger_of_lagna_moon`; base of `house` / `in_house` / `benefics_only_in`.
+- `with_planet`: in one sign with `planet`. `linked_planet`: occupies, aspects or owns `house`.
+- `not_aspected_by`: that planet does not aspect the house.
+- `strength` (`planet`), `lord_strength` (lord of `house`), `livelihood_strength` (any livelihood planet),
+  `occupant_strength` (an occupant of `house`): `strong` | `weak`, by the shared strength function.
+- `occupant_lord_of`: an occupant of `house` also owns one of these houses.
+- `lord_aspected_by_lord_of`: lord of `house` is aspected by the lord of this house.
+- `lords_linked: [a, b]`: the two lords conjoin, exchange signs, aspect each other, or each holds its own house.
+- `no_benefic_link`: lord of `house` has no benefic conjunction or aspect.
+- `benefics_only_in`: every natural benefic is in one of these houses.
+- `yoga`: a yoga code the engine reports as formed (`kemadruma`).
+- `md_lord_of` with `md_lord_strength`: the mahadasha lord owns that house and is strong or weak.
+- `ad_from_md`: houses counted from the mahadasha lord in which the antardasha lord sits.
+
+Field codes used by these files (need mr/hi/en names in `definitions.yaml`): agriculture, arts, astrology_maths,
+cattle_dairy, defence_police, finance_lending, fire_engineering, food, government_service, labour_heavy,
+law_advisory, luxury_goods, medicine, metals, mining, music_performing, teaching_religion, timber_craft, trade,
+water_products, women_related, wool_textiles, writing_accounts.

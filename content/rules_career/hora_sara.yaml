@@ -1,0 +1,109 @@
+# Hora Sara ch. 10, 12, 18, 22, 23; R. Santhanam translation. Own-words paraphrase.
+- id: cr.hs.22.01
+  text: {mr: 'उपजीविकेचा नवांश सूर्याचा असल्याने फळझाडे, औषधे, धातू, शिल्प किंवा शासकीय स्रोत हे पर्याय पाहता येतात.', hi: 'आजीविका का नवांश सूर्य का होने से फलदार वृक्ष, दवा, धातु, शिल्प या सरकारी स्रोत के विकल्प देखे जा सकते हैं।', en: 'With a Sun navamsha behind your livelihood, look at orchards, medicines, metals, sculpture or government sources.'}
+  source: {work: Hora Sara, chapter: '22', verses: '4', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {livelihood_planet: sun}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [agriculture, medicine, metals, arts, government_service]
+- id: cr.hs.22.02
+  text: {mr: 'उपजीविकेचा नवांश चंद्राचा असल्याने मोती, जलवाहतूक, शेती, कापड, गोधन किंवा साखर हे पर्याय पाहता येतात.', hi: 'आजीविका का नवांश चंद्र का होने से मोती, जल-परिवहन, खेती, कपड़ा, गोधन या चीनी के विकल्प देखे जा सकते हैं।', en: 'With a Moon navamsha behind your livelihood, look at pearls, water transport, farming, cloth, cattle or sugar.'}
+  source: {work: Hora Sara, chapter: '22', verses: '5', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {livelihood_planet: moon}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [water_products, agriculture, wool_textiles, cattle_dairy, food]
+- id: cr.hs.22.03
+  text: {mr: 'उपजीविकेचा नवांश मंगळाचा असल्याने अध्यापन, वैद्यकीय काम, अग्निकाम, औषधे किंवा बाजारातील विक्री हे पर्याय पाहता येतात.', hi: 'आजीविका का नवांश मंगल का होने से अध्यापन, शल्य-कार्य, अग्नि-कार्य, दवा या बाज़ार में बिक्री के विकल्प देखे जा सकते हैं।', en: 'With a Mars navamsha behind your livelihood, look at teaching, medical practice, work with fire, medicines or selling in the market.'}
+  source: {work: Hora Sara, chapter: '22', verses: '6', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {livelihood_planet: mars}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [teaching_religion, medicine, fire_engineering, trade]
+- id: cr.hs.22.04
+  text: {mr: 'उपजीविकेचा नवांश बुधाचा असल्याने लेखन, चित्रकला, साहित्य, गणित, नृत्य किंवा शिक्षण हे पर्याय पाहता येतात.', hi: 'आजीविका का नवांश बुध का होने से लेखन, चित्रकला, साहित्य, गणित, नृत्य या शिक्षा के विकल्प देखे जा सकते हैं।', en: 'With a Mercury navamsha behind your livelihood, look at writing, drawing, literature, mathematics, dance or education.'}
+  source: {work: Hora Sara, chapter: '22', verses: '7', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {livelihood_planet: mercury}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [writing_accounts, arts, astrology_maths, music_performing]
+- id: cr.hs.22.05
+  text: {mr: 'उपजीविकेचा नवांश गुरूचा असल्याने शिक्षण, पौरोहित्य, शास्त्रनिरूपण किंवा ज्योतिष हे पर्याय पाहता येतात.', hi: 'आजीविका का नवांश गुरु का होने से शिक्षा, पुरोहिती, शास्त्र-व्याख्या या ज्योतिष के विकल्प देखे जा सकते हैं।', en: 'With a Jupiter navamsha behind your livelihood, look at education, priestly duties, exposition or astrology.'}
+  source: {work: Hora Sara, chapter: '22', verses: '8', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {livelihood_planet: jupiter}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [teaching_religion, astrology_maths]
+- id: cr.hs.22.06
+  text: {mr: 'उपजीविकेचा नवांश शुक्राचा असल्याने गोधन, घोडे, औषधे, सौंदर्यसेवा किंवा गायन हे पर्याय पाहता येतात.', hi: 'आजीविका का नवांश शुक्र का होने से गोधन, घोड़े, दवा, सौंदर्य-सेवा या गायन के विकल्प देखे जा सकते हैं।', en: 'With a Venus navamsha behind your livelihood, look at cattle, horses, medicines, beauty services or singing.'}
+  source: {work: Hora Sara, chapter: '22', verses: '9', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {livelihood_planet: venus}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [cattle_dairy, medicine, luxury_goods, music_performing]
+- id: cr.hs.22.07
+  text: {mr: 'उपजीविकेचा नवांश शनीचा असल्याने कंदमुळे, ओझे वाहणे, मजुरी, धान्यविक्री, भाजीपाला किंवा सरपण हे पर्याय पाहता येतात.', hi: 'आजीविका का नवांश शनि का होने से कंद-मूल, बोझ ढोना, मज़दूरी, अनाज-बिक्री, सब्ज़ी या ईंधन-लकड़ी के विकल्प देखे जा सकते हैं।', en: 'With a Saturn navamsha behind your livelihood, look at roots, carrying loads, labour, selling grain, vegetables or firewood.'}
+  source: {work: Hora Sara, chapter: '22', verses: '10', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {livelihood_planet: saturn}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [labour_heavy, trade, agriculture, food]
+- id: cr.hs.23.01
+  text: {mr: दहाव्या स्थानी शुक्र-चंद्र एकत्र असल्याने कुशल व्यापारी होण्याची क्षमता आणि धनावर पकड मिळू शकते., hi: दसवें भाव में शुक्र-चंद्र साथ होने से कुशल व्यापारी की क्षमता और धन पर पकड़ मिल सकती है।, en: Venus with the Moon in the tenth favours expertise as a trader and command over money.}
+  source: {work: Hora Sara, chapter: '23', verses: '13', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {planet: venus, in_house: 10, with_planet: moon}
+  domain: trade
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [trade]
+- id: cr.hs.10.01
+  text: {mr: मूलत्रिकोणातील चंद्राच्या दशेत शेती किंवा विक्रीतून धन मिळू शकते., hi: मूलत्रिकोण के चंद्र की दशा में खेती या बिक्री से धन मिल सकता है।, en: The period of a moolatrikona Moon can bring money through farming or sales.}
+  source: {work: Hora Sara, chapter: '10', verses: '13', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {md: moon, planet: moon, dignity: moolatrikona}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.hs.10.02
+  text: {mr: मीन राशीतील चंद्राच्या दशेत नदी-समुद्रातील मालातून कमाई होऊ शकते., hi: मीन के चंद्र की दशा में नदी-समुद्र के उत्पादों से कमाई हो सकती है।, en: The period of a Pisces Moon can bring earnings from river and sea products.}
+  source: {work: Hora Sara, chapter: '10', verses: '27', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {md: moon, planet: moon, in_sign: pisces}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [water_products]
+- id: cr.hs.12.01
+  text: {mr: तूळ राशीतील बुधाच्या दशेत व्यापार किंवा विपणन हे उपजीविकेचे साधन ठरू शकते., hi: तुला के बुध की दशा में व्यापार या विपणन आजीविका का साधन बन सकता है।, en: 'In the period of a Libra Mercury, trading or marketing can become the means of living.'}
+  source: {work: Hora Sara, chapter: '12', verses: '14', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {md: mercury, planet: mercury, in_sign: libra}
+  domain: trade
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [trade]
+- id: cr.hs.18.01
+  text: {mr: शुक्र महादशेतील बुध अंतर्दशेत व्यवसायातील प्रयत्न अपयशी ठरू शकतात; मोठे धाडस पुढे ढकला., hi: शुक्र महादशा की बुध अंतर्दशा में व्यापार का प्रयास असफल रह सकता है; बड़ा जोखिम टालें।, en: 'In Mercury''s sub-period of Venus, a business attempt may fail, so defer large risks.'}
+  source: {work: Hora Sara, chapter: '18', verses: '42', url: 'https://archive.org/details/HoraSaraRSanthanamEng', status: read}
+  when: {md: venus, ad: mercury}
+  domain: trade
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []

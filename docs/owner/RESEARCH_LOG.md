@@ -78,3 +78,11 @@ Measured with tools/interchangeability.py on 50 random charts, one fictional per
 - Before (origin/main): stripped mr 63.2%, hi 64.3%, en 63.3%; raw 0.3%, 0.4%, 0.3%.
 - After: stripped mr 11.9%, hi 13.9%, en 13.0%; raw 1.2%, 3.1%, 1.7%. Counted clause by clause (B383): 27.7%, 29.8%, 29.5%.
 Applied: backend/narrator, content/guidance, config/depth.yaml (`max_stripped: 15`). Open points: B370 to B378.
+
+## Q: PROMPT 13 C1 - career and trade rules from the texts other than BPHS - 26 Dec 2026
+Read in OCR/e-text copies on archive.org (table and licence notes: docs/sources/career/TEXTS.md): Brihat Jataka ch. 10; Saravali ch. 13, 22-27 (trade clauses), 30, 33, 34; Phaladeepika ch. 5, 6, 8, 16, 19, 20; Jataka Parijata ch. 15, 18; Uttara Kalamrita kanda 1 sections 4-6; Hora Sara ch. 10, 12, 18, 22, 23.
+- 192 records in content/rules_career/{brihat_jataka,saravali,phaladeepika,jataka_parijata,uttara_kalamrita,hora_sara}.yaml. Many are simplified to one of the text's alternative conditions.
+- Verse numbers are as read from OCR; Hora Sara numbers are inferred from the verse markers before each translation.
+- The texts agree on the method: navamsa lord of the 10th lord, counted from lagna, Moon and Sun.
+- Harsh, caste-based and death predictions were not carried over; adverse results are worded as care points.
+Applied: content/rules_career, docs/modules/career.md (added condition keys). Open points: B420 to B424.
