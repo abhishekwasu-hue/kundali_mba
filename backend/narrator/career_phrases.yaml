@@ -1,0 +1,110 @@
+# Words of the career, job and trade report blocks and question tables (change order 13). Rule texts come from
+# content/rules_career; only the frame around them is written here.
+titles:
+  career_weighing: {mr: "नोकरी, व्यवसाय आणि धन: दोन्ही बाजू", hi: "नौकरी, व्यवसाय और धन: दोनों पक्ष", en: "Work, trade and money: both sides weighed"}
+  career_fields: {mr: "उपजीविकेचे क्षेत्र", hi: "आजीविका का क्षेत्र", en: "Fields of livelihood"}
+  career_compare: {mr: "नोकरी, व्यवसाय, शेती की व्यापार", hi: "नौकरी, व्यवसाय, खेती या व्यापार", en: "Job, business, farming or trade"}
+  career_timing: {mr: "कामाचे टप्पे आणि काळ", hi: "काम के चरण और समय", en: "Stages and timing of work"}
+  career_advice: {mr: "टिकवणे आणि वाढवणे", hi: "बचाए रखना और बढ़ाना", en: "Keeping and scaling"}
+verdict:
+  strong: {mr: "बलवान", hi: "सबल", en: "strong"}
+  moderate_good: {mr: "मध्यम ते चांगले", hi: "मध्यम से अच्छा", en: "moderately good"}
+  moderate: {mr: "मध्यम", hi: "मध्यम", en: "moderate"}
+  weak: {mr: "कमकुवत", hi: "कमज़ोर", en: "weak"}
+strength:
+  strong: {mr: "बलवान", hi: "सबल", en: "strong"}
+  moderate: {mr: "मध्यम", hi: "मध्यम", en: "middling"}
+  mild: {mr: "सौम्य", hi: "हल्का", en: "mild"}
+domain:
+  job: {mr: "नोकरी व सेवा", hi: "नौकरी व सेवा", en: "Job and service"}
+  profession_field: {mr: "व्यावसायिक क्षेत्र", hi: "पेशे का क्षेत्र", en: "Profession"}
+  trade: {mr: "व्यापार", hi: "व्यापार", en: "Trade"}
+  wealth_gain: {mr: "धनप्राप्ती", hi: "धन की प्राप्ति", en: "Gains"}
+  wealth_retention: {mr: "धन टिकवणे", hi: "धन का टिकना", en: "Keeping what is earned"}
+  partnership: {mr: "भागीदारी व ग्राहक", hi: "साझेदारी व ग्राहक", en: "Partners and clients"}
+option:
+  job: {mr: "नोकरी", hi: "नौकरी", en: "Job"}
+  business: {mr: "व्यवसाय", hi: "व्यवसाय", en: "Business"}
+  farming: {mr: "शेती", hi: "खेती", en: "Farming"}
+  trade: {mr: "व्यापार", hi: "व्यापार", en: "Trade"}
+tone:
+  favourable: {mr: "साथ देणारा", hi: "साथ देने वाला", en: "supportive"}
+  mixed: {mr: "मिश्र", hi: "मिला-जुला", en: "mixed"}
+  care: {mr: "सांभाळून जाण्याचा", hi: "सँभलकर चलने वाला", en: "go carefully"}
+head:
+  area: {mr: "विषय", hi: "विषय", en: "Matter"}
+  reading: {mr: "निष्कर्ष", hi: "निष्कर्ष", en: "Reading"}
+  supports: {mr: "पूरक नियम", hi: "पक्ष के नियम", en: "Rules for"}
+  weakens: {mr: "बाधक नियम", hi: "विरोध के नियम", en: "Rules against"}
+  rank: {mr: "क्रम", hi: "क्रम", en: "Rank"}
+  option: {mr: "पर्याय", hi: "विकल्प", en: "Option"}
+  good: {mr: "साथ देणारे काळ", hi: "साथ देने वाले समय", en: "Supportive periods"}
+  stage: {mr: "टप्पा", hi: "चरण", en: "Stage"}
+  period: {mr: "कालावधी", hi: "अवधि", en: "Dates"}
+  dasha: {mr: "दशा", hi: "दशा", en: "Dasha"}
+  antardasha: {mr: "त्याच काळातील अंतर्दशेचे वाचन", hi: "उसी समय की अंतर्दशा का वाचन", en: "Antardasha reading for the same dates"}
+  house: {mr: "स्थान", hi: "भाव", en: "House"}
+  size: {mr: "आकार", hi: "आकार", en: "Size"}
+  note: {mr: "नोंद", hi: "टिप्पणी", en: "Note"}
+value:
+  prepare: {mr: "पायाभरणी", hi: "नींव का चरण", en: "Preparation"}
+  results: {mr: "फळांचा टप्पा", hi: "फल का चरण", en: "Results"}
+  expand: {mr: "टप्प्याटप्प्याने वाढ", hi: "क्रमशः विस्तार", en: "expand in steps"}
+  hold: {mr: "आकार तसाच ठेवा", hi: "आकार वही रखें", en: "hold size"}
+  turns: {mr: "आधी चांगले, नंतर प्रतिकूल", hi: "पहले अच्छा, बाद में प्रतिकूल", en: "good at first, adverse later"}
+  careful: {mr: "अंतर्दशा सांभाळण्याची", hi: "अंतर्दशा सावधानी की", en: "Antardasha asks care"}
+  none: {mr: "या अवधीत नाही", hi: "इस अवधि में नहीं", en: "none in range"}
+  not_ranked: {mr: "शास्त्रातील आधार नाही", hi: "शास्त्र का आधार नहीं", en: "no textual basis"}
+caption:
+  phases: {mr: "आधी पायाभरणी (शिक्षण, अनुभवी लोकांसोबत काम, सराव, स्वतःची पद्धत), मग फळे", hi: "पहले नींव (पढ़ाई, अनुभवी लोगों के साथ काम, अभ्यास, अपनी पद्धति), फिर फल", en: "Preparation first (learning, working with experienced people, practice, your own method), then results"}
+  phases_short: {mr: "तुम्ही सांगितलेल्या अनुभवामुळे पायाभरणीचा टप्पा कमी धरला आहे", hi: "आपके बताए अनुभव के कारण नींव का चरण छोटा रखा गया है", en: "Your stated experience shortens the preparation stage"}
+  windows: {mr: "गुरु-शनी दुहेरी गोचराचे काळ (आधुनिक पद्धत, के. एन. राव), त्याच तारखांच्या अंतर्दशेसह", hi: "गुरु-शनि दोहरे गोचर के समय (आधुनिक पद्धति, के. एन. राव), उन्हीं तारीख़ों की अंतर्दशा के साथ", en: "Double transit of Jupiter and Saturn (a modern method, K. N. Rao), with the Antardasha of the same dates"}
+  rank: {mr: "चारही पर्यायांचा क्रम", hi: "चारों विकल्पों का क्रम", en: "The four options in order"}
+  dasha: {mr: "काम व व्यापारासाठी अंतर्दशा आणि आकार", hi: "काम व व्यापार के लिए अंतर्दशा और आकार", en: "Antardashas for work and trade, and the size to run at"}
+line:
+  for:
+    mr: ["पूरक: {text}.", "आधार देणारे: {text}.", "बाजूने आहे: {text}."]
+    hi: ["पक्ष में: {text}।", "सहारा देने वाला: {text}।", "साथ में है: {text}।"]
+    en: ["On the supporting side: {text}.", "What adds support: {text}.", "Speaking for it: {text}."]
+  against:
+    mr: ["बाधक: {text}.", "कमी करणारे: {text}.", "विरोधात आहे: {text}."]
+    hi: ["विरोध में: {text}।", "कमज़ोर करने वाला: {text}।", "आड़े आता है: {text}।"]
+    en: ["On the weakening side: {text}.", "What takes away from it: {text}.", "Speaking against it: {text}."]
+  partly:
+    mr: ["अटी अर्धवट जुळतात म्हणून हे मोजलेले नाही: {text}."]
+    hi: ["शर्त आंशिक रूप से ही पूरी होती है, इसलिए इसे गिना नहीं गया: {text}।"]
+    en: ["Only partly met, so not counted: {text}."]
+  as_above:
+    mr: ["{domain} विषयी पूरक व बाधक मुद्दे वर आलेलेच आहेत."]
+    hi: ["{domain} के पक्ष और विरोध के बिंदु ऊपर आ चुके हैं।"]
+    en: ["The points for and against {domain} are the ones already listed above."]
+  verse:
+    mr: "{source} येथील आणखी एक महत्त्वाचा बाधक नियम लागू होतो"
+    hi: "{source} का एक और भारी विरोधी नियम लागू होता है"
+    en: "another weighty weakening rule, {source}, also applies"
+  livelihood:
+    mr: ["उपजीविकेचा ग्रह {p} आहे ({of} पैकी {n} गणनांत); ग्रंथ त्याच्याशी जोडतात ती क्षेत्रे: {fields}.", "{of} पैकी {n} गणना {p} कडे उपजीविका दाखवतात, आणि त्याची क्षेत्रे अशी आहेत: {fields}."]
+    hi: ["आजीविका का ग्रह {p} है ({of} में से {n} गणनाओं में); ग्रंथ इससे जो क्षेत्र जोड़ते हैं: {fields}।", "{of} में से {n} गणनाएँ आजीविका {p} से बताती हैं, और उसके क्षेत्र हैं: {fields}।"]
+    en: ["The planet of livelihood is {p} ({n} of {of} counts); the fields the texts join with it: {fields}.", "{n} of {of} counts point the livelihood to {p}, whose fields are: {fields}."]
+  livelihood_split:
+    mr: ["तिन्ही गणना वेगवेगळे ग्रह दाखवतात; त्यात बलवान {p} घेतला आहे, आणि त्याची क्षेत्रे: {fields}."]
+    hi: ["तीनों गणनाएँ अलग-अलग ग्रह बताती हैं; उनमें बलवान {p} लिया गया है, और उसके क्षेत्र हैं: {fields}।"]
+    en: ["The three counts name different planets; the strongest, {p}, is taken, with these fields: {fields}."]
+  ease:
+    mr: ["{p} {house}ात {state} असल्यामुळे या क्षेत्रांत फळ किती सहज मिळेल हे त्यावर अवलंबून आहे.", "या क्षेत्रांतील सहजता {p} ठरवतो; तो {house}ात {state} आहे.", "{p}चे बळ {house}ात {state} आहे, आणि त्यानुसारच या कामांचे फळ मिळते."]
+    hi: ["{p} {house} में {state} है, इसलिए इन क्षेत्रों में फल कितनी आसानी से मिलेगा यह उसी पर टिका है।", "इन क्षेत्रों की सहजता {p} तय करता है; वह {house} में {state} है।", "{house} में {p} का बल {state} है, और इन कामों का फल उसी के अनुसार आता है।"]
+    en: ["{p} is {state} in the {house}, and that decides how easily these fields yield.", "How easily these fields pay rests on {p}, which is {state} in the {house}.", "With {p} {state} in the {house}, expect these lines of work to yield in that measure."]
+  tenth:
+    mr: ["दहाव्या राशीनुसार ({sign}) ही क्षेत्रेही पाहण्याजोगी आहेत: {fields}."]
+    hi: ["दसवीं राशि ({sign}) के अनुसार ये क्षेत्र भी देखने योग्य हैं: {fields}।"]
+    en: ["By the tenth sign, {sign}, these fields are also worth a look: {fields}."]
+  retention:
+    mr: "लाभ येतो पण टिकत नाही असे दिसते: नफ्यातील ठरावीक हिस्सा वेगळ्या दीर्घकालीन मालमत्तेत नियमित हलवा."
+    hi: "लाभ आता है पर टिकता नहीं दिखता: मुनाफ़े का तय हिस्सा नियमित रूप से अलग दीर्घकालीन संपत्ति में रखें।"
+    en: "Gains come but are not read to stay: move a fixed share of profits into separate long-term assets as a habit."
+  disclaimer:
+    mr: "हा आर्थिक किंवा गुंतवणूक सल्ला नाही; सल्लागार व्यवसायासाठी नियामकाकडे नोंदणी आवश्यक असते."
+    hi: "यह वित्तीय या निवेश सलाह नहीं है; सलाह देने के व्यवसाय के लिए नियामक के पास पंजीकरण ज़रूरी होता है।"
+    en: "This is not financial or investment advice; an advisory business needs registration with the regulator."
+link:
+  calculator: {mr: "उत्पन्न नियोजन गणक उघडा", hi: "आय योजना कैलकुलेटर खोलें", en: "Open the income planning calculator"}

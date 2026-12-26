@@ -240,6 +240,10 @@ class Api {
       _send('GET', '/panchang/today', query: {'lat': '$lat', 'lon': '$lon', 'lang': lang});
 
   /// Owner settings the app follows: question limit and free sections.
+  /// The income planning projection over the user's own numbers (change order 13, C4.3).
+  Future<Map<String, dynamic>> incomePlan(Map<String, dynamic> body) =>
+      _send('POST', '/career/income-plan', body: body);
+
   Future<Map<String, dynamic>> meta() => _send('GET', '/meta');
 
   Future<List<Map<String, dynamic>>> profiles() async =>

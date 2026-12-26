@@ -92,15 +92,36 @@ Based on: lord of the house of self in the house of fortune, as seen earlier; yo
 
 <!-- section: question_1 -->
 
-Yes, there is support to go ahead with business; do not drop a written plan and six months of expenses in reserve (Jupiter in the house of wealth). Employment and business are both open, so try a side venture first. Keep building the skill (Jupiter is weaker in the D10 chart). Your efforts have a firm base to stand on (Jupiter, lord of the house of partnership, is strong).
+Go ahead with business, on one condition: extra preparation and patience (Jupiter in the house of wealth). Keep building the skill (Jupiter is weaker in the D10 chart). What helps here: Trade in wood or stone is named, with a livelihood that rises and falls; The same mutual angle or trine between the two padas helps harmony with the partner. What holds it back: A house that its own lord does not aspect gets less support, so its matters need closer attention.
 
-Prepare more and do not rush (Mercury is under strain in the birth chart). You can act on business with ease during January 2015 - May 2032 [continues], running now.
+You can act on business with ease during January 2015 - May 2032 [continues], running now. Work reads as one to go carefully in Saturn Mahadasha – Mercury Antardasha (March 2026 - November 2028); do not rest a large expansion on a window inside it.
 
 The advice below is meant for your position - Farming; a goal of Business start, Health and fitness (Jupiter, lord of your house of partnership, in the house of wealth). Put partner, partnerships and agreements to work as you go ahead (Jupiter, lord of your house of partnership, in the house of wealth); this plan asks you to watch income, friends and wishes fulfilled closely (Mars, lord of your house of gains, in the house of fortune); some things will work in this stretch and others will have to wait (Saturn Mahadasha – Mercury Antardasha).
 
 Give joint money tasks a firm deadline together (Jupiter in the house of wealth).
 
-Based on: D10 chart: Jupiter; Jupiter, lord of the house of partnership; position of Mercury; timing from Jupiter Mahadasha, Saturn Mahadasha with Jupiter and Saturn transits.
+Based on: D10 chart: Jupiter; classical rules weighed for business, question 1; timing from Jupiter Mahadasha, Saturn Mahadasha with Jupiter and Saturn transits.
+
+### Preparation first (learning, working with experienced people, practice, your own method), then results
+
+| Stage | Dates | Antardasha reading for the same dates |
+| --- | --- | --- |
+| Preparation | December 2026 - November 2028 | Saturn Mahadasha – Mercury Antardasha: go carefully |
+| Preparation | November 2028 - January 2030 | Saturn Mahadasha – Ketu Antardasha: mixed |
+| Results | January 2030 - March 2033 | Saturn Mahadasha – Venus Antardasha: supportive |
+| Results | March 2033 - February 2034 | Saturn Mahadasha – Sun Antardasha: supportive |
+| Results | February 2034 - September 2035 | Saturn Mahadasha – Moon Antardasha: supportive |
+
+### Double transit of Jupiter and Saturn (a modern method, K. N. Rao), with the Antardasha of the same dates
+
+| House | Dates | Antardasha reading for the same dates | Note |
+| --- | --- | --- | --- |
+| house of partnership | December 2026 - January 2027 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
+| house of work | January 2027 - June 2027 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
+| house of gains | June 2027 - October 2027 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
+| house of partnership | October 2027 - November 2027 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
+| house of work | November 2027 - February 2028 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
+| house of gains | February 2028 - July 2028 | Saturn Mahadasha – Mercury Antardasha: go carefully | Antardasha asks care |
 
 ## Your next 12 months
 

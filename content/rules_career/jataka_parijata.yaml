@@ -1,0 +1,322 @@
+# Jataka Parijata ch. 15 and 18, V. Subrahmanya Sastri translation (vol. II). Own-words paraphrase.
+- id: cr.jp.15.01
+  text: {mr: 'कर्मेशाचा नवांश सूर्याचा असेल तर औषधे, लोकर, धान्य, पाणी, सोने, मोती किंवा दोन पक्षांत मध्यस्थी यांतून उदरनिर्वाह होऊ शकतो.', hi: 'कर्मेश का नवांश सूर्य का हो तो दवा, ऊन, अनाज, जल, सोना, मोती या दो पक्षों में मध्यस्थता से जीविका चल सकती है।', en: 'If the tenth lord''s navamsha belongs to the Sun, a living may come from medicines, wool, grain, water, gold, pearls or acting as a go-between.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: 44-45, url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {livelihood_planet: sun}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [medicine, wool_textiles, agriculture, metals]
+- id: cr.jp.15.02
+  text: {mr: 'कर्मेशाचा नवांश चंद्राचा असेल तर शंख-मोती यांसारखा जलमाल, शेती किंवा वस्त्रखरेदीचा व्यापार यांतून उदरनिर्वाह होऊ शकतो.', hi: 'कर्मेश का नवांश चंद्र का हो तो शंख-मोती जैसा जल-उत्पाद, खेती या वस्त्र-खरीद का व्यापार से जीविका चल सकती है।', en: 'If the tenth lord''s navamsha belongs to the Moon, a living may come from water goods such as shells and pearls, farming or the clothing trade.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: '45', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {livelihood_planet: moon}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [water_products, agriculture, wool_textiles, trade]
+- id: cr.jp.15.03
+  text: {mr: 'कर्मेशाचा नवांश मंगळाचा असेल तर धातुविद्या, युद्धसेवा, अग्नीशी निगडित कौशल्य किंवा धाडसाची कामे यांतून उदरनिर्वाह होऊ शकतो.', hi: 'कर्मेश का नवांश मंगल का हो तो धातु-विद्या, सैन्य-सेवा, अग्नि से जुड़ा कौशल या साहस के काम से जीविका चल सकती है।', en: 'If the tenth lord''s navamsha belongs to Mars, a living may come from metallurgy, military service, skill with fire or daring work.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: '46', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {livelihood_planet: mars}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [metals, defence_police, fire_engineering]
+- id: cr.jp.15.04
+  text: {mr: 'कर्मेशाचा नवांश बुधाचा असेल तर कला, काव्य, परंपरागत ज्ञान, ज्योतिष किंवा पठण यांतून उदरनिर्वाह होऊ शकतो.', hi: 'कर्मेश का नवांश बुध का हो तो कला, काव्य, परंपरागत ज्ञान, ज्योतिष या पाठ से जीविका चल सकती है।', en: 'If the tenth lord''s navamsha belongs to Mercury, a living may come from arts, poetry, traditional learning, astronomy or recitation.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: '47', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {livelihood_planet: mercury}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [arts, writing_accounts, astrology_maths]
+- id: cr.jp.15.05
+  text: {mr: कर्मेशाचा नवांश गुरूचा असेल तर नीती आणि परंपरा शिकवणे किंवा धर्मसंस्थांसाठी मार्गदर्शन यांतून उदरनिर्वाह होऊ शकतो., hi: कर्मेश का नवांश गुरु का हो तो नीति और परंपरा सिखाना या धर्म-संस्थाओं के लिए मार्गदर्शन से जीविका चल सकती है।, en: 'If the tenth lord''s navamsha belongs to Jupiter, a living may come from teaching morals and tradition or guiding religious bodies.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: '48', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {livelihood_planet: jupiter}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [teaching_religion, law_advisory]
+- id: cr.jp.15.06
+  text: {mr: 'कर्मेशाचा नवांश शुक्राचा असेल तर सोने-रत्ने, पशुव्यापार, अन्नपदार्थ, मीठ किंवा दही-दूध यांतून उदरनिर्वाह होऊ शकतो.', hi: 'कर्मेश का नवांश शुक्र का हो तो सोना-जवाहरात, पशु-व्यापार, अन्न-पदार्थ, नमक या दही-दूध से जीविका चल सकती है।', en: 'If the tenth lord''s navamsha belongs to Venus, a living may come from gold and gems, cattle dealing, cooked food, salt or dairy.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: '49', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {livelihood_planet: venus}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [luxury_goods, trade, food, cattle_dairy]
+- id: cr.jp.15.07
+  text: {mr: 'कर्मेशाचा नवांश शनीचा असेल तर लाकडावरील कारागिरी, ओझे वाहणे किंवा दंड-अंमलबजावणी यांतून उदरनिर्वाह होऊ शकतो.', hi: 'कर्मेश का नवांश शनि का हो तो लकड़ी की कारीगरी, बोझ ढोना या दंड लागू करने का काम से जीविका चल सकती है।', en: 'If the tenth lord''s navamsha belongs to Saturn, a living may come from wood craft, carrying loads or enforcing penalties.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: '50', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {livelihood_planet: saturn}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [timber_craft, labour_heavy]
+- id: cr.jp.15.08
+  text: {mr: कर्मस्थानी शुभ ग्रह असल्याने कामात सत्कर्माची वृत्ती आणि चांगले नाव मिळू शकते., hi: कर्म भाव में शुभ ग्रह होने से काम में सद्भाव की प्रवृत्ति और अच्छा नाम मिल सकता है।, en: Benefics in the tenth favour well-meaning conduct and a good name at work.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '53', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when:
+    house: 10
+    occupant: benefic
+    from: [lagna, moon]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.09
+  text: {mr: कर्मस्थानी पापग्रह असल्याने कामातील पद्धती स्वच्छ ठेवण्यावर विशेष लक्ष द्या., hi: कर्म भाव में पाप ग्रह होने से काम के तरीकों को साफ़-सुथरा रखने पर विशेष ध्यान दें।, en: Malefics in the tenth call for extra care to keep your working methods clean.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '53', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when:
+    house: 10
+    occupant: malefic
+    from: [lagna, moon]
+  domain: job
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.jp.15.10
+  text: {mr: चंद्रापासून दहाव्या स्थानी मंगळ-शुक्र असल्याने परदेशाशी व्यापार करणारा व्यावसायिक होण्याचे बळ मिळू शकते., hi: चंद्र से दसवें भाव में मंगल-शुक्र होने से विदेश से व्यापार करने वाला व्यापारी बनने को बल मिल सकता है।, en: Mars with Venus tenth from the Moon favours becoming a merchant in foreign trade.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '57', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: mars, in_house: 10, from: moon, with_planet: venus}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [trade]
+- id: cr.jp.15.11
+  text: {mr: चंद्रापासून दहाव्या स्थानी मंगळ-बुध असल्याने शास्त्रीय ज्ञानावर आधारित उपजीविका अनुकूल ठरू शकते., hi: चंद्र से दसवें भाव में मंगल-बुध होने से वैज्ञानिक ज्ञान पर आधारित आजीविका अनुकूल हो सकती है।, en: Mars with Mercury tenth from the Moon favours a living based on scientific knowledge.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '57', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: mars, in_house: 10, from: moon, with_planet: mercury}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [astrology_maths]
+- id: cr.jp.15.12
+  text: {mr: 'चंद्रापासून दहाव्या स्थानी शुक्र-शनी असल्याने सुगंधी-प्रसाधन निर्मिती, औषधी आणि व्यापार अनुकूल ठरू शकतात.', hi: 'चंद्र से दसवें भाव में शुक्र-शनि होने से सुगंध-प्रसाधन निर्माण, औषधि और व्यापार अनुकूल हो सकते हैं।', en: 'Venus with Saturn tenth from the Moon favours making scents and cosmetics, medicine and trade.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: '59', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: venus, in_house: 10, from: moon, with_planet: saturn}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [trade, medicine, luxury_goods]
+- id: cr.jp.15.13
+  text: {mr: कर्मेश शुभ ग्रहाच्या युती-दृष्टीत असल्याने अधिकारपद मिळू शकते., hi: कर्मेश शुभ ग्रह की युति-दृष्टि में होने से अधिकार का पद मिल सकता है।, en: A tenth lord joined by benefics favours a position of authority.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '60', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {house: 10, lord_with: benefic}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.14
+  text: {mr: कर्मेश शनीसोबत आणि अष्टमेशाच्या दृष्टीत असल्याने कठोर वरिष्ठांखाली काम करावे लागू शकते., hi: कर्मेश शनि के साथ और अष्टमेश की दृष्टि में होने से कठोर अधिकारी के अधीन काम करना पड़ सकता है।, en: A tenth lord with Saturn under the eighth lord's aspect can place you under a harsh superior.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '61', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {house: 10, lord_with: saturn, lord_aspected_by_lord_of: 8}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.15
+  text: {mr: कर्मेशाला शुभ ग्रहांचा सहवास असल्याने नावलौकिक आणि उच्च आत्मसन्मान मिळू शकतो., hi: कर्मेश को शुभ ग्रहों का साथ होने से यश और ऊँचा आत्म-सम्मान मिल सकता है।, en: Benefic company for the tenth lord supports fame and self-respect.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '63', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {house: 10, lord_with: benefic}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.16
+  text: {mr: कर्मस्थानावर पापग्रहांचा प्रभाव आणि कर्मेश दुर्बल असल्याने कामात ओळख टिकवण्यासाठी जास्त प्रयत्न लागू शकतात., hi: कर्म भाव पर पाप ग्रहों का प्रभाव और कर्मेश कमज़ोर होने से काम में पहचान बनाए रखने के लिए अधिक प्रयास लग सकते हैं।, en: A tenth house pressed by malefics with a weak lord makes recognition harder to keep.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '64', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {house: 10, occupant: malefic, aspected_by: malefic, lord_strength: weak}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.jp.15.17
+  text: {mr: कर्मस्थानाशी बुधाचा संबंध असल्याने व्यापारी व्यवहारांत सतत गुंतण्याची प्रवृत्ती असू शकते., hi: कर्म भाव से बुध का संबंध होने से व्यापारिक लेन-देन में लगातार जुड़े रहने की प्रवृत्ति हो सकती है।, en: Mercury linked with the tenth points to steady engagement in mercantile dealings.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '66', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: mercury, in_house: 10}
+  domain: trade
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [trade]
+- id: cr.jp.15.18
+  text: {mr: बलवान मंगळ शुभ स्थानी आणि कर्मेशाचा शुक्र-चंद्राशी संबंध असल्याने शेती आणि पशुधन अनुकूल ठरू शकते., hi: बलवान मंगल शुभ भाव में और कर्मेश का शुक्र-चंद्र से संबंध होने से खेती और पशुधन अनुकूल हो सकते हैं।, en: 'A strong, well-placed Mars with the tenth lord linked to Venus and the Moon favours farming and cattle.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: '66', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when:
+    planet: mars
+    in_house: [1, 4, 5, 7, 9, 10, 11]
+    strength: strong
+    house: 10
+    lord_with: [venus, moon]
+  domain: profession_field
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [agriculture, cattle_dairy]
+- id: cr.jp.15.19
+  text: {mr: कर्मस्थानावर बुधाची दृष्टी असल्याने व्यापार हा विचारात घेण्यासारखा मार्ग आहे., hi: कर्म भाव पर बुध की दृष्टि होने से व्यापार विचार करने योग्य रास्ता है।, en: Mercury's aspect on the tenth makes trading a route worth considering.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '66', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {house: 10, aspected_by: mercury}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [trade]
+- id: cr.jp.15.20
+  text: {mr: लाभस्थानी बलवान सूर्य असल्याने वडिलांकडील नातेवाइकांकडून धन मिळू शकते., hi: लाभ भाव में बलवान सूर्य होने से पिता पक्ष के संबंधियों से धन मिल सकता है।, en: A strong Sun in the eleventh favours money through relatives on the father's side.}
+  source: {work: Jataka Parijata, chapter: '15', verses: 67-68, url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: sun, in_house: 11, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.21
+  text: {mr: लाभस्थानी बलवान चंद्र असल्याने आईकडील नातेवाइकांकडून धन मिळू शकते., hi: लाभ भाव में बलवान चंद्र होने से माता पक्ष के संबंधियों से धन मिल सकता है।, en: A strong Moon in the eleventh favours money through relatives on the mother's side.}
+  source: {work: Jataka Parijata, chapter: '15', verses: 67-68, url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: moon, in_house: 11, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.22
+  text: {mr: लाभस्थानी बलवान मंगळ असल्याने स्वतःच्या परिश्रमातून धन मिळू शकते., hi: लाभ भाव में बलवान मंगल होने से अपने परिश्रम से धन मिल सकता है।, en: A strong Mars in the eleventh favours money through your own exertion.}
+  source: {work: Jataka Parijata, chapter: '15', verses: 67-68, url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: mars, in_house: 11, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.23
+  text: {mr: 'लाभस्थानी बलवान बुध असल्याने चांगला वरिष्ठ, जाणकार मित्र किंवा मामा यांच्याकडून धन मिळू शकते.', hi: 'लाभ भाव में बलवान बुध होने से अच्छे अधिकारी, समझदार मित्र या मामा से धन मिल सकता है।', en: 'A strong Mercury in the eleventh favours money through a good employer, a discerning friend or a maternal uncle.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: 67-68, url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: mercury, in_house: 11, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.24
+  text: {mr: 'लाभस्थानी बलवान गुरू असल्याने शास्त्रज्ञान, धर्मविधी आणि सद्गुणी संततीतून धन मिळू शकते.', hi: 'लाभ भाव में बलवान गुरु होने से शास्त्र-ज्ञान, धर्म-कर्म और योग्य संतान से धन मिल सकता है।', en: 'A strong Jupiter in the eleventh favours money through learning, ritual work and capable children.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: 67-68, url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: jupiter, in_house: 11, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.25
+  text: {mr: लाभस्थानी बलवान शुक्र असल्याने महिलांच्या साहाय्याने आणि ललितकलांतून धन मिळू शकते., hi: लाभ भाव में बलवान शुक्र होने से महिलाओं की सहायता और ललित कलाओं से धन मिल सकता है।, en: A strong Venus in the eleventh favours money through women and the fine arts.}
+  source: {work: Jataka Parijata, chapter: '15', verses: 67-68, url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: venus, in_house: 11, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.26
+  text: {mr: लाभस्थानी बलवान शनी असल्याने शेती आणि कामगारांच्या परिश्रमातून धन मिळू शकते., hi: लाभ भाव में बलवान शनि होने से खेती और कर्मचारियों के परिश्रम से धन मिल सकता है।, en: A strong Saturn in the eleventh favours money through farming and the work of staff.}
+  source: {work: Jataka Parijata, chapter: '15', verses: 67-68, url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {planet: saturn, in_house: 11, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.27
+  text: {mr: लाभस्थानी शुभ ग्रह असल्याने योग्य मार्गाने धन मिळू शकते., hi: लाभ भाव में शुभ ग्रह होने से उचित रास्ते से धन मिल सकता है।, en: A benefic in the eleventh favours wealth earned by fair means.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '69', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {house: 11, occupant: benefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.28
+  text: {mr: लाभस्थानी पापग्रह असल्यास लाभाचा स्रोत कायदेशीर आणि स्वच्छ आहे का ते तपासत राहा., hi: 'लाभ भाव में पाप ग्रह हो तो लाभ का स्रोत कानूनी और साफ़ है या नहीं, यह जाँचते रहें।', en: 'With a malefic in the eleventh, keep checking that each source of gain is lawful and clean.'}
+  source: {work: Jataka Parijata, chapter: '15', verses: '69', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when: {house: 11, occupant: malefic}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.jp.15.29
+  text: {mr: लाभस्थानातील ग्रह दुर्बल किंवा नीच असल्याने उदरनिर्वाहासाठी बाहेर धडपड करावी लागू शकते., hi: लाभ भाव का ग्रह कमज़ोर या नीच होने से जीविका के लिए बाहर संघर्ष करना पड़ सकता है।, en: A weak or fallen planet in the eleventh can make earning a struggle away from home.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '70', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when:
+    house: 11
+    occupant: [sun, moon, mars, mercury, jupiter, venus, saturn]
+    occupant_strength: weak
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.30
+  text: {mr: लाभेश केंद्र किंवा त्रिकोणात असल्याने संपन्नतेला आधार मिळतो., hi: लाभेश केंद्र या त्रिकोण में होने से संपन्नता को सहारा मिलता है।, en: An eleventh lord in an angle or trine supports affluence.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '72', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when:
+    house: 11
+    lord_in: [1, 4, 5, 7, 9, 10]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.15.31
+  text: {mr: सहाव्या किंवा आठव्या स्थानाचा पापस्वामी बाराव्या स्थानी बलवान असल्याने शेती आणि आर्थिक व्यवहारांत पत घटू शकते., hi: छठे या आठवें का पाप स्वामी बारहवें भाव में बलवान होने से खेती और लेन-देन में साख घट सकती है।, en: A strong malefic lord of the sixth or eighth in the twelfth can cost standing in farming and money dealings.}
+  source: {work: Jataka Parijata, chapter: '15', verses: '76', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when:
+    house: 12
+    occupant_lord_of: [6, 8]
+    occupant: malefic
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.jp.18.01
+  text: {mr: दुर्बल कर्मेशाच्या महादशेत पापग्रहाच्या अंतर्दशेत पदावरून हटणे किंवा धनाचा अपव्यय संभवतो., hi: कमज़ोर कर्मेश की महादशा में पाप ग्रह की अंतर्दशा के दौरान पद से हटना या धन का अपव्यय संभव है।, en: 'In a weak tenth lord''s main period, malefic sub-periods can bring loss of office or wasted money.'}
+  source: {work: Jataka Parijata, chapter: '18', verses: '52', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when:
+    md_lord_of: 10
+    md_lord_strength: weak
+    ad: [sun, mars, saturn, rahu]
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.jp.18.02
+  text: {mr: 'लाभेशाच्या महादशेत शनी, मंगळ, सूर्य किंवा राहूच्या अंतर्दशेत शेती-उद्योगात नुकसान आणि धनहानी टाळण्यासाठी जपून चाला.', hi: 'लाभेश की महादशा में शनि, मंगल, सूर्य या राहु की अंतर्दशा में खेती-उद्यम की हानि और धन-क्षति से बचने के लिए सँभलकर चलें।', en: 'In the eleventh lord''s main period, go carefully in Saturn, Mars, Sun or Rahu sub-periods against business or farm losses.'}
+  source: {work: Jataka Parijata, chapter: '18', verses: '52', url: 'https://archive.org/details/JatakaParijata1932', status: read}
+  when:
+    md_lord_of: 11
+    ad: [saturn, mars, sun, rahu]
+  domain: trade
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []

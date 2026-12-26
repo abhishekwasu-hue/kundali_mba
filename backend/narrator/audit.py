@@ -164,7 +164,7 @@ def _template(text: str) -> re.Pattern:
 
 # the blocks of qa_phrases.yaml filed under a question type: their sentences serve that type only
 TYPED = ("verdict", "step")
-UNTYPED = ("time", "reason", "lean", "choose", "open", "fields", "back", "verdict_any")
+UNTYPED = ("time", "reason", "lean", "choose", "open", "fields", "back", "verdict_any", "weigh")
 
 
 def _leaves(node, lang: str, path: tuple = ()):
@@ -651,7 +651,7 @@ def check_a8(doc: Doc) -> list[Issue]:
         if not any((b, n) in direct for b, n, *_ in first):
             out.append(Issue("A8", "no_direct_answer_first", sid, _short(sentences[0] if sentences else "")))
         ranges, practical, dated = [], False, False
-        step = "money_trading" if topic == "trading" else kind or topic
+        step = "money_trading" if topic == "trading" and kind not in ("trade", "compare") else kind or topic
         for sentence in sentences:
             dated = dated or bool(_date_pattern(lang).search(sentence.translate(_ASCII)))
             found = matched(sentence, lang)

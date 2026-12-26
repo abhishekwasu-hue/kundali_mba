@@ -407,13 +407,13 @@ class _FormScreenState extends ConsumerState<FormScreen> {
     Widget slider(String key, int min, int max, String Function(String) label) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text(label(digits(karma[key] as int, lang))),
+        Text(label(digits(karma[key] as int? ?? min, lang))),
         Slider(
-          value: (karma[key] as int).toDouble(),
+          value: (karma[key] as int? ?? min).toDouble(),
           min: min.toDouble(),
           max: max.toDouble(),
           divisions: max - min,
-          label: digits(karma[key] as int, lang),
+          label: digits(karma[key] as int? ?? min, lang),
           onChanged: (v) => _set(() => karma[key] = v.round()),
         ),
       ],
@@ -427,6 +427,7 @@ class _FormScreenState extends ConsumerState<FormScreen> {
       _gap(null),
       slider('hours_per_day', 0, 16, l.hoursPerDay),
       slider('days_per_week', 1, 7, l.daysPerWeek),
+      slider('experience_years', 0, 40, l.workExperience),
       _field('responsibilities', l.responsibilities, target: karma, maxLength: 300),
       _gap(l.otherActivities),
       _many(_others, karma['other_activities'] as List),

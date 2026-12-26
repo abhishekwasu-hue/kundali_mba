@@ -331,5 +331,9 @@ class LLMNarrator:
                     sections[s.id] = s
         for s in draft.sections if draft else []:  # the topic of a question is decided by the rules, not the model
             if s.id in sections:
+                # work and trade answers carry both sides of computed verdicts: the rules text stands (C3)
+                if s.qtype in ("career_direction", "job_change", "business", "trade", "compare"):
+                    sections[s.id] = s
                 sections[s.id].topic, sections[s.id].choices = s.topic, s.choices
+                sections[s.id].tables, sections[s.id].qtype = s.tables, s.qtype
         return Narration(analysis=assemble(), usage=usage, replaced_sections=replaced)

@@ -247,6 +247,75 @@ class AppLocalizationsMr extends AppLocalizations {
   }
 
   @override
+  String workExperience(String n) {
+    return 'या कामातील अनुभव, वर्षे: $n';
+  }
+
+  @override
+  String get incomeTitle => 'उत्पन्न नियोजन गणक';
+
+  @override
+  String get incomeOwn =>
+      'हे पूर्णपणे तुम्ही दिलेल्या आकड्यांचे गणित आहे; हे भाकीत नाही, आणि कुंडलीवरून कोणताही परतावा काढलेला नाही.';
+
+  @override
+  String get incomeAdvice =>
+      'हा आर्थिक किंवा गुंतवणूक सल्ला नाही; सल्लागार व्यवसायासाठी नियामकाकडे नोंदणी आवश्यक असते.';
+
+  @override
+  String get incomeCapital => 'सुरुवातीचे भांडवल';
+
+  @override
+  String get incomeReturn => 'तुमचा सरासरी मासिक परतावा, %';
+
+  @override
+  String get incomeReinvest => 'नफ्यातील पुन्हा गुंतवायचा हिस्सा, %';
+
+  @override
+  String get incomeTopup => 'दरमहा भर';
+
+  @override
+  String get incomeMonths => 'महिने';
+
+  @override
+  String get incomeSpans => 'काही काळासाठी वेगळा परतावा (ऐच्छिक)';
+
+  @override
+  String get incomeAddSpan => 'कालावधी जोडा';
+
+  @override
+  String get incomeFrom => 'पासून (YYYY-MM)';
+
+  @override
+  String get incomeTo => 'पर्यंत (YYYY-MM)';
+
+  @override
+  String get incomeCalculate => 'हिशेब करा';
+
+  @override
+  String get incomeCheck => 'आकडे तपासा: सर्व चौकटींत योग्य संख्या भरा.';
+
+  @override
+  String get incomeMonth => 'महिना';
+
+  @override
+  String get incomeOpening => 'सुरुवातीची रक्कम';
+
+  @override
+  String get incomeProfit => 'नफा किंवा तोटा';
+
+  @override
+  String get incomeTaken => 'काढलेली रक्कम';
+
+  @override
+  String get incomeClosing => 'महिनाअखेर रक्कम';
+
+  @override
+  String incomeTotals(String closing, String taken, String added) {
+    return 'शेवटी शिल्लक: $closing · काढलेले: $taken · भर घातलेले: $added';
+  }
+
+  @override
   String get responsibilities => 'मुख्य जबाबदाऱ्या (ऐच्छिक)';
 
   @override

@@ -231,7 +231,8 @@ def test_window_statements_are_sentences_and_a_repeat_names_the_other_matter(lan
     for key in ("good", "good_again", "care", "care_again"):
         assert not any(x[lang].startswith("{matter}:") for x in said[key]), "a label, not a sentence"
     assert "{other}" in said["same"][lang]
-    verdicts = [v.get("mr", "") for k in qa.phrases()["verdict"].values() for v in k.values()]
+    entries = [v for k in qa.phrases()["verdict"].values() for v in k.values()]
+    verdicts = [x.get("mr", "") for v in entries for x in (v if isinstance(v, list) else [v])]
     assert not any("या गोष्टी" in v for v in verdicts if "{needs}" in v)  # one need may follow: no plural lead
 
 

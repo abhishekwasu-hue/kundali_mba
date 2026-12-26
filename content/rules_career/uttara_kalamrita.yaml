@@ -1,0 +1,176 @@
+# Uttara Kalamrita kanda 1, sections 4 and 6 (S. S. Sareen translation). House significations are in docs/sources/career/TEXTS.md.
+- id: cr.uk.04.01
+  text: {mr: नवमेश आणि दशमेश परस्परांशी जोडलेले असल्याने राजयोग होतो; पद आणि भरभराट मिळू शकते., hi: नवमेश और दशमेश आपस में जुड़े होने से राजयोग बनता है; पद और समृद्धि मिल सकती है।, en: A link between the ninth and tenth lords forms a Raja yoga favouring position and prosperity.}
+  source: {work: Uttara Kalamrita, chapter: '4', verses: '3', url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when:
+    lords_linked: [9, 10]
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.uk.04.02
+  text: {mr: धनस्थानाचा स्वामी आठव्या स्थानी आणि शुभ आधाराविना असल्याने त्या विषयात मोठी अडचण येऊ शकते., hi: धन भाव का स्वामी आठवें भाव में और शुभ सहारे के बिना होने से उस विषय में बड़ी बाधा आ सकती है।, en: 'With the second lord in the eighth and no benefic support, that area of life can be badly held back.'}
+  source: {work: Uttara Kalamrita, chapter: '4', verses: '6', url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {house: 2, lord_in: 8, no_benefic_link: true}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.uk.04.03
+  text: {mr: धनस्थानाचा स्वामी शुभ स्थानी बलवान असल्याने त्या विषयात लवकर भरभराट होऊ शकते., hi: धन भाव का स्वामी शुभ भाव में बलवान होने से उस विषय में जल्दी उन्नति हो सकती है।, en: A strong second lord well placed lets that area flourish quickly.}
+  source: {work: Uttara Kalamrita, chapter: '4', verses: '11', url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when:
+    house: 2
+    lord_in: [1, 3, 4, 5, 7, 9, 10, 11]
+    lord_dignity: [exalted, own]
+  domain: wealth_retention
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.uk.04.04
+  text: {mr: सातव्या स्थानाचा स्वामी आठव्या स्थानी आणि शुभ आधाराविना असल्याने त्या विषयात मोठी अडचण येऊ शकते., hi: सातवें भाव का स्वामी आठवें भाव में और शुभ सहारे के बिना होने से उस विषय में बड़ी बाधा आ सकती है।, en: 'With the seventh lord in the eighth and no benefic support, that area of life can be badly held back.'}
+  source: {work: Uttara Kalamrita, chapter: '4', verses: '6', url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {house: 7, lord_in: 8, no_benefic_link: true}
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.uk.04.05
+  text: {mr: सातव्या स्थानाचा स्वामी शुभ स्थानी बलवान असल्याने त्या विषयात लवकर भरभराट होऊ शकते., hi: सातवें भाव का स्वामी शुभ भाव में बलवान होने से उस विषय में जल्दी उन्नति हो सकती है।, en: A strong seventh lord well placed lets that area flourish quickly.}
+  source: {work: Uttara Kalamrita, chapter: '4', verses: '11', url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when:
+    house: 7
+    lord_in: [1, 3, 4, 5, 7, 9, 10, 11]
+    lord_dignity: [exalted, own]
+  domain: trade
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.uk.04.06
+  text: {mr: कर्मस्थानाचा स्वामी आठव्या स्थानी आणि शुभ आधाराविना असल्याने त्या विषयात मोठी अडचण येऊ शकते., hi: कर्म भाव का स्वामी आठवें भाव में और शुभ सहारे के बिना होने से उस विषय में बड़ी बाधा आ सकती है।, en: 'With the tenth lord in the eighth and no benefic support, that area of life can be badly held back.'}
+  source: {work: Uttara Kalamrita, chapter: '4', verses: '6', url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {house: 10, lord_in: 8, no_benefic_link: true}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.uk.04.07
+  text: {mr: कर्मस्थानाचा स्वामी शुभ स्थानी बलवान असल्याने त्या विषयात लवकर भरभराट होऊ शकते., hi: कर्म भाव का स्वामी शुभ भाव में बलवान होने से उस विषय में जल्दी उन्नति हो सकती है।, en: A strong tenth lord well placed lets that area flourish quickly.}
+  source: {work: Uttara Kalamrita, chapter: '4', verses: '11', url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when:
+    house: 10
+    lord_in: [1, 3, 4, 5, 7, 9, 10, 11]
+    lord_dignity: [exalted, own]
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.uk.04.08
+  text: {mr: लाभस्थानाचा स्वामी आठव्या स्थानी आणि शुभ आधाराविना असल्याने त्या विषयात मोठी अडचण येऊ शकते., hi: लाभ भाव का स्वामी आठवें भाव में और शुभ सहारे के बिना होने से उस विषय में बड़ी बाधा आ सकती है।, en: 'With the eleventh lord in the eighth and no benefic support, that area of life can be badly held back.'}
+  source: {work: Uttara Kalamrita, chapter: '4', verses: '6', url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {house: 11, lord_in: 8, no_benefic_link: true}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.uk.04.09
+  text: {mr: लाभस्थानाचा स्वामी शुभ स्थानी बलवान असल्याने त्या विषयात लवकर भरभराट होऊ शकते., hi: लाभ भाव का स्वामी शुभ भाव में बलवान होने से उस विषय में जल्दी उन्नति हो सकती है।, en: A strong eleventh lord well placed lets that area flourish quickly.}
+  source: {work: Uttara Kalamrita, chapter: '4', verses: '11', url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when:
+    house: 11
+    lord_in: [1, 3, 4, 5, 7, 9, 10, 11]
+    lord_dignity: [exalted, own]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.uk.06.01
+  text: {mr: 'सुस्थितीतील शनीच्या दशेत जमीन, नेतृत्व आणि मोठ्या व्यापाऱ्याचे स्थान मिळू शकते.', hi: 'अच्छी स्थिति वाले शनि की दशा में भूमि, नेतृत्व और बड़े व्यापारी का दर्जा मिल सकता है।', en: 'A well-placed Saturn''s period can bring land, local leadership and standing as a large merchant.'}
+  source: {work: Uttara Kalamrita, chapter: '6', verses: 11-12, url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {md: saturn, planet: saturn, strength: strong}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [trade]
+- id: cr.uk.06.02
+  text: {mr: बलवान मंगळाच्या दशेत कामात यश आणि अधिकाऱ्यांचे पाठबळ संभवते., hi: बलवान मंगल की दशा में काम में सफलता और अधिकारियों का समर्थन संभव है।, en: 'In the period of a strong Mars, expect success and backing from authority.'}
+  source: {work: Uttara Kalamrita, chapter: '6', verses: 38-39, url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {md: mars, planet: mars, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.uk.06.03
+  text: {mr: दुर्बल मंगळाच्या दशेत अधिकाऱ्यांची नाराजी आणि धनहानीची शक्यता संभवते., hi: कमज़ोर मंगल की दशा में अधिकारियों की नाराज़गी और धन-हानि की आशंका संभव है।, en: 'In the period of a weak Mars, expect displeasure from authority and money loss.'}
+  source: {work: Uttara Kalamrita, chapter: '6', verses: 38-39, url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {md: mars, planet: mars, strength: weak}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.uk.06.04
+  text: {mr: बलवान बुधाच्या दशेत उत्साह आणि वाढता लाभ संभवते., hi: बलवान बुध की दशा में उत्साह और बढ़ता लाभ संभव है।, en: 'In the period of a strong Mercury, expect energy and growing gains.'}
+  source: {work: Uttara Kalamrita, chapter: '6', verses: 38-39, url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {md: mercury, planet: mercury, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.uk.06.05
+  text: {mr: 'बलवान गुरूच्या दशेत वाहने, घर आणि भरपूर धन संभवते.', hi: 'बलवान गुरु की दशा में वाहन, घर और भरपूर धन संभव है।', en: 'In the period of a strong Jupiter, expect vehicles, property and ample wealth.'}
+  source: {work: Uttara Kalamrita, chapter: '6', verses: 39-40, url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {md: jupiter, planet: jupiter, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.uk.06.06
+  text: {mr: दुर्बल गुरूच्या दशेत स्थानबदल आणि धनहानीची शक्यता संभवते., hi: कमज़ोर गुरु की दशा में जगह का बदलाव और धन-हानि की आशंका संभव है।, en: 'In the period of a weak Jupiter, expect a change of place and loss of money.'}
+  source: {work: Uttara Kalamrita, chapter: '6', verses: 39-40, url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {md: jupiter, planet: jupiter, strength: weak}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.uk.06.07
+  text: {mr: 'बलवान शुक्राच्या दशेत धन, नाव आणि कीर्ती संभवते.', hi: 'बलवान शुक्र की दशा में धन, नाम और यश संभव है।', en: 'In the period of a strong Venus, expect wealth, name and fame.'}
+  source: {work: Uttara Kalamrita, chapter: '6', verses: 39-40, url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {md: venus, planet: venus, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.uk.06.08
+  text: {mr: दुर्बल शुक्राच्या दशेत धनहानी आणि बदनामीची जोखीम संभवते., hi: कमज़ोर शुक्र की दशा में धन-हानि और बदनामी का जोखिम संभव है।, en: 'In the period of a weak Venus, expect a risk of money loss and damaged reputation.'}
+  source: {work: Uttara Kalamrita, chapter: '6', verses: 39-40, url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {md: venus, planet: venus, strength: weak}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.uk.06.09
+  text: {mr: दुर्बल शनीच्या दशेत धन घटणे आणि नावाला धक्का संभवते., hi: कमज़ोर शनि की दशा में धन घटना और नाम को धक्का संभव है।, en: 'In the period of a weak Saturn, expect shrinking money and a blow to reputation.'}
+  source: {work: Uttara Kalamrita, chapter: '6', verses: 40-41, url: 'https://archive.org/details/uttara-kalamrita-kalidas', status: read}
+  when: {md: saturn, planet: saturn, strength: weak}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []

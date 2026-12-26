@@ -379,3 +379,57 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B377 | The privacy sentence about stored past-period answers is out of the live notice until a lawyer clears it, but the app still collects the answers. | Feature left on; question put to the lawyer (docs/legal/LAWYER_REVIEW.md). | Owner, lawyer: decide before launch. |
 | B378 | A focus planet in "Planets now" is one paragraph; how short may it be? | At least 20 words; the other planets and the key dates are tables. | Owner. |
 | B383 | The 12-14% score depends on what counts. How strict should the limit be? | Limit kept on the score as defined (B370, B371). Stricter counts on the same 50 charts: each ";" part on its own, mr 27.7%, hi 29.8%, en 29.5% (printed by the tool, not limited; was about 73-75% on main); every block, basis line, fixed note and table cell of two words or more, about 73-74% (was about 83%). So much of the fall comes from table cells and joined clauses, not from new sentences. | Owner. |
+| B440 | Career verdict: BPHS gives no scoring of rules against strength. How to combine them? | Domain score = mean of house and karaka strength (the shared strength function) plus 2 x lean of the met rules; limits in `config/career.yaml` set from the regression spread; capped below strong by any weight-3 weakening. | Astrologer. |
+| B441 | Functional nature: BPHS ch. 34 also lists each lagna separately. | General method only: kendra+trikona yogakaraka; 1/5/9 good; 3/6/8/11 adverse; 2/7 maraka. | Astrologer: per-lagna lists. |
+| B442 | Bhava damage limits: which SAV is low, and how heavy is each cause? | SAV under 25; weights sav 2, weak avastha 1, unaspecting lord with malefic 2, defeated lord 3. | Astrologer. |
+| B443 | D1 exalted and D9 debilitated (and the reverse) in a dasha: no verse read in this work. | An antardasha of such a lord is never wholly favourable (or wholly adverse in the reverse case); a text record adds its own rule. | Astrologer. |
+| B444 | Penury and trade yogas beyond the existing list: verses not read. | Structural checks marked `verified: false`, not counted, not for customers. | Rule records with read verses replace them. |
+| B445 | Farming has no house domain in the rule schema. | Ranked from house 4, Moon, Mars, Saturn less 1.5, plus 0.5 for each of up to two livelihood or trade records naming farming or cattle; last when none does. | Owner and astrologer. |
+| B446 | When does the results phase start? | First favourable antardasha linked to 7, 10 or 11, not before 12 months; with 5 or more years of experience, no minimum. | Owner. |
+| B447 | Two readings of the karakamsha tenth (D9 or D1): which does the report print? | D9; both are stored. | Astrologer. |
+| B448 | How far ahead are antardashas and windows judged? | 10 years from the report date. | Owner. |
+
+### Change order 13: BPHS career and trade rules
+
+| # | Question | Default taken | Who |
+|---|---|---|---|
+| B400 | BPHS 11 does not put service or employment under the 6th house. | `houses.service` is 6 with status `unverified`; it needs another text (C1 list). | Engine agent and astrologer. |
+| B401 | Karakamsha houses: the BPHS rules are recorded on the navamsa (`karakamsha_d9`); the text does not name the chart. | Report uses D9; D1 stored beside it (C2.4). | Astrologer. |
+| B402 | No BPHS rule read for a planet exalted in D1 and debilitated in D9 (C2.8). | Flag it; apply a dasha rule only if another text gives one. | Astrologer. |
+| B403 | The English BPHS used is under copyright and reached through an unlicensed upload. | Only own-words paraphrases and verse numbers are stored. | Owner and lawyer. |
+| B404 | Many verses speak of kings, elephants and royal favour. | Paraphrased as authorities, official work, high position; Ketu's "elephants" kept at weight 1. | Astrologer. |
+| B405 | OCR damage: ch. 24 v.124 is printed "12.", and some verse ranges are half verses. | Cited by their position in the sequence. | Astrologer to spot-check. |
+| B420 | None of the English translations used for the career rules is confirmed public domain or openly licensed. Keep them? | Kept: own-words paraphrases and verse citations only, no text stored (docs/sources/career/TEXTS.md). | Owner, lawyer. |
+| B421 | The texts state conditions the contract's `when` vocabulary lacked. Extend it? | Added keys, listed in docs/modules/career.md; a key the engine does not support must count as not met. | Engine work. |
+| B422 | Verse numbers come from OCR copies (Hora Sara inferred from verse markers). | Recorded as read; to be checked against a printed copy. | Astrologer. |
+| B423 | Old occupations (cattle, horses, arms, carrying loads) need a modern reading. | Kept close to the text; no modern job titles added. | Astrologer. |
+| B424 | The same rule appears in several texts (navamsa-lord trades). Count each, or once per idea? | One record per text; the verdict layer should not add weight for repeats of one clause. | Engine work, astrologer. |
+| B449 | `trimurti` (BPHS ch. 36) is named by a record without the places; `house_karaka` and `ashtakavarga_planet` are reference only. | Never met; no places filled in from memory. | Rules data: give the places. |
+| B450 | Transit records (`transit`, `bav_high`, `bav_low`) are not judged. | Never met; the transit tables already print the bindus. | Owner. |
+| B451 | BPHS ch. 11 general bhava records list five houses; planet-state records hold for nearly every chart. | Ch. 11 read per domain house; planet-state records are notes only. About a dozen records still match most charts (11.04-11.09, 31.06, 29.06, 40.04), so domain verdicts often show both sides. | Astrologer: narrow or reweight them. |
+| B452 | `benefics_in` / `benefics_only_in`: "benefics in houses" means all of them or any? | All natural benefics (malefics) sit in the listed houses. | Astrologer. |
+
+## Change order 13: narrator, report and calculator (`backend/narrator/career_section.py`)
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B460 | How much of each domain's rules does the report print? | Up to three rules for and three against, every weight-3 rule always, then the verse record; records that list four or more houses come last; the table gives the full counts. | Owner and astrologer. |
+| B461 | Which questions get the engine's work answer? | Questions of the career, job change, business and trade kinds, plus a comparison when the text names at least two of job, business, farming, trade. Trading words turn a question into a trade question. | Owner. |
+| B462 | A work question without a birth time. | No career block and no ranking; the answer says the birth time is needed. | Owner. |
+| B463 | How does the existing question section stay within its length limit with both sides shown? | For work answers the general care window is left out (the Antardasha line carries it) and a window already printed for an earlier question is not repeated. | Owner. |
+| B464 | A hedged option seller asks about trading. | Hedging is taken as the method in use; the answer covers suitability, timing, scale and keeping gains, and never says whether to hedge or what to trade. | Owner and lawyer. |
+| B465 | A rule text names a gem among livelihood fields. | That field name is left out of the report, because the report names no gems. | Owner. |
+| B466 | When is the retention advice shown? | Only when the engine flags a weak 2nd with a strong 11th: a fixed share of profits to separate long-term assets, no product named. | Owner. |
+| B467 | Income calculator: limits and storage. | Up to 120 months and 12 own-return periods, returns between -100% and +100% a month, starts in the current month (the API takes 1900 to 2200; a period must end after it starts), nothing is stored, no login. Amounts are shown in whole units. | Owner. |
+| B468 | Old stored reports and the new blocks. | They are not rebuilt; they open as before without the career blocks. | Owner. |
+
+## Change order 13: independent review
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B470 | The report blocks do not print the 7th house sign, lord, occupants, SAV or the trade karaka's state as such (C2.3), and the ranking table has no reasons column (C3.3). | They act through the rules; both sides per area are in the weighing block and the comparison answer names reasons. | Owner and astrologer. |
+| B471 | Yogas (C2.10) are computed with formed, partly or not, but no yoga moves a domain verdict except through a rule record. | Unchanged: only read rule records and house and karaka strength count. | Astrologer. |
+| B472 | Partly met claims (C3.4): the report prints at most one, for trade and job, and the answers none. | Partly met claims are never counted or printed as met. | Owner and astrologer. |
+| B473 | Business answers also print the older dated windows of the question type, which carry the running Antardasha's reading but not one for every date in them (C3.7). | Kept; the phase and window tables under the answer give the Antardasha of each date. | Owner. |
+| B474 | C3.5 speaks of experience and results; the form asks only for years of experience. | 5 years or more shortens the preparation stage (config/career.yaml). | Owner. |
+| B475 | Size advice when the Antardasha is favourable but the trade verdict is weak. | Hold the size. | Owner and astrologer. |

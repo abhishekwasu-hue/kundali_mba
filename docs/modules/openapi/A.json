@@ -206,6 +206,13 @@
       "title": "Exercise",
       "type": "string"
      },
+     "experience_years": {
+      "default": 0,
+      "maximum": 60.0,
+      "minimum": 0.0,
+      "title": "Experience Years",
+      "type": "integer"
+     },
      "goals": {
       "default": [],
       "items": {
@@ -427,6 +434,7 @@
        "activity": "other",
        "days_per_week": 6,
        "exercise": "none",
+       "experience_years": 0,
        "goals": [],
        "goals_text": "",
        "hours_per_day": 8,

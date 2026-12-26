@@ -139,6 +139,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
       ...chips('strength'),
       ('dasha', l.dashaTimeline),
       ...chips('dasha'),
+      ...chips('career'),
       ('transits', l.transitsTitle),
       ('analysis', l.analysisSection),
       for (final s in sections ?? const <Map<String, dynamic>>[]) (s['id'] as String, s['title'] as String),
@@ -211,6 +212,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                     ...blocks('strength'),
                     _anchor('dasha', _dashas(context, part1, lang)),
                     ...blocks('dasha'),
+                    ...blocks('career'),
                     _anchor('transits', _transits(context, part1, lang)),
                     _anchor(
                       'analysis',

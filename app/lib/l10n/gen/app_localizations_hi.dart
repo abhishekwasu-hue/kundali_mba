@@ -248,6 +248,75 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String workExperience(String n) {
+    return 'इस काम का अनुभव, वर्ष: $n';
+  }
+
+  @override
+  String get incomeTitle => 'आय योजना कैलकुलेटर';
+
+  @override
+  String get incomeOwn =>
+      'यह पूरी तरह आपके दिए आँकड़ों का हिसाब है; यह भविष्यवाणी नहीं है, और कुंडली से कोई रिटर्न नहीं निकाला गया।';
+
+  @override
+  String get incomeAdvice =>
+      'यह वित्तीय या निवेश सलाह नहीं है; सलाह देने के व्यवसाय के लिए नियामक के पास पंजीकरण ज़रूरी होता है।';
+
+  @override
+  String get incomeCapital => 'शुरुआती पूँजी';
+
+  @override
+  String get incomeReturn => 'आपका औसत मासिक रिटर्न, %';
+
+  @override
+  String get incomeReinvest => 'मुनाफ़े का दोबारा लगाया जाने वाला हिस्सा, %';
+
+  @override
+  String get incomeTopup => 'हर महीने जोड़ी जाने वाली राशि';
+
+  @override
+  String get incomeMonths => 'महीने';
+
+  @override
+  String get incomeSpans => 'किसी अवधि के लिए अलग रिटर्न (वैकल्पिक)';
+
+  @override
+  String get incomeAddSpan => 'अवधि जोड़ें';
+
+  @override
+  String get incomeFrom => 'से (YYYY-MM)';
+
+  @override
+  String get incomeTo => 'तक (YYYY-MM)';
+
+  @override
+  String get incomeCalculate => 'हिसाब करें';
+
+  @override
+  String get incomeCheck => 'आँकड़े जाँचें: सभी खानों में सही संख्या भरें।';
+
+  @override
+  String get incomeMonth => 'महीना';
+
+  @override
+  String get incomeOpening => 'आरंभिक राशि';
+
+  @override
+  String get incomeProfit => 'लाभ या हानि';
+
+  @override
+  String get incomeTaken => 'निकाली गई राशि';
+
+  @override
+  String get incomeClosing => 'महीने के अंत की राशि';
+
+  @override
+  String incomeTotals(String closing, String taken, String added) {
+    return 'अंत में शेष: $closing · निकाला: $taken · जोड़ा: $added';
+  }
+
+  @override
   String get responsibilities => 'मुख्य ज़िम्मेदारियाँ (वैकल्पिक)';
 
   @override

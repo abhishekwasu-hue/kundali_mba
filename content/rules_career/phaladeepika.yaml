@@ -1,0 +1,332 @@
+# Phaladeepika ch. 5, 6, 8, 16, 19, 20; V. Subrahmanya Sastri translation, 2nd ed. 1950. Own-words paraphrase.
+- id: cr.pd.05.01
+  text: {mr: 'कर्मेश सूर्याच्या नवांशात असल्याने फळझाडे, लोकर, औषधे, धातूकाम किंवा शासकीय सेवा हे क्षेत्र कमाईसाठी विचारात घेण्यासारखे आहे.', hi: 'कर्मेश सूर्य के नवांश में होने से फलदार वृक्ष, ऊन, दवा, धातु-कार्य या सरकारी सेवा का क्षेत्र कमाई के लिए विचार करने योग्य है।', en: 'With the tenth lord in a Sun navamsha, fruit trees, wool, medicine, metal work or service under government is a field worth considering for income.'}
+  source: {work: Phaladeepika, chapter: '5', verses: '2', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: sun}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [agriculture, medicine, metals, government_service]
+- id: cr.pd.05.02
+  text: {mr: 'कर्मेश चंद्राच्या नवांशात असल्याने पाण्यातील मालाचा व्यापार, वस्त्रांचा व्यापार, शेती किंवा पशुपालन हे क्षेत्र कमाईसाठी विचारात घेण्यासारखे आहे.', hi: 'कर्मेश चंद्र के नवांश में होने से जल-उत्पादों का व्यापार, वस्त्र व्यापार, खेती या पशुपालन का क्षेत्र कमाई के लिए विचार करने योग्य है।', en: 'With the tenth lord in a Moon navamsha, trade in water products or cloth, farming or cattle is a field worth considering for income.'}
+  source: {work: Phaladeepika, chapter: '5', verses: '3', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: moon}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [trade, water_products, wool_textiles, agriculture, cattle_dairy]
+- id: cr.pd.05.03
+  text: {mr: 'कर्मेश मंगळाच्या नवांशात असल्याने धातू, सोने, जमीन, स्वयंपाक किंवा संरक्षण सेवा हे क्षेत्र कमाईसाठी विचारात घेण्यासारखे आहे.', hi: 'कर्मेश मंगल के नवांश में होने से धातु, सोना, भूमि, रसोई या रक्षा सेवा का क्षेत्र कमाई के लिए विचार करने योग्य है।', en: 'With the tenth lord in a Mars navamsha, metals, gold, land, cooking or defence work is a field worth considering for income.'}
+  source: {work: Phaladeepika, chapter: '5', verses: '4', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: mars}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [metals, food, defence_police]
+- id: cr.pd.05.04
+  text: {mr: 'कर्मेश बुधाच्या नवांशात असल्याने काव्यरचना, शास्त्राभ्यास, लेखनिकी किंवा ज्योतिष हे क्षेत्र कमाईसाठी विचारात घेण्यासारखे आहे.', hi: 'कर्मेश बुध के नवांश में होने से काव्य-रचना, शास्त्र-अध्ययन, लिपिक कार्य या ज्योतिष का क्षेत्र कमाई के लिए विचार करने योग्य है।', en: 'With the tenth lord in a Mercury navamsha, composing, scholarship, clerical work or astrology is a field worth considering for income.'}
+  source: {work: Phaladeepika, chapter: '5', verses: '5', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: mercury}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [writing_accounts, arts, astrology_maths]
+- id: cr.pd.05.05
+  text: {mr: 'कर्मेश गुरूच्या नवांशात असल्याने अध्यापन, शास्त्रकथन, धर्मोपदेश किंवा कर्ज देण्याचा व्यवसाय हे क्षेत्र कमाईसाठी विचारात घेण्यासारखे आहे.', hi: 'कर्मेश गुरु के नवांश में होने से अध्यापन, शास्त्र-कथन, धर्मोपदेश या ऋण देने का व्यवसाय का क्षेत्र कमाई के लिए विचार करने योग्य है।', en: 'With the tenth lord in a Jupiter navamsha, teaching, preaching, moral instruction or lending money is a field worth considering for income.'}
+  source: {work: Phaladeepika, chapter: '5', verses: '6', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: jupiter}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [teaching_religion, finance_lending]
+- id: cr.pd.05.06
+  text: {mr: 'कर्मेश शुक्राच्या नवांशात असल्याने दुग्धव्यवसाय, संगीत-नृत्य, चांदी, सुगंधी द्रव्ये, अलंकार किंवा रेशमी वस्त्रे हे क्षेत्र कमाईसाठी विचारात घेण्यासारखे आहे.', hi: 'कर्मेश शुक्र के नवांश में होने से डेयरी, संगीत-नृत्य, चाँदी, सुगंध, आभूषण या रेशमी वस्त्र का क्षेत्र कमाई के लिए विचार करने योग्य है।', en: 'With the tenth lord in a Venus navamsha, dairy, music and dance, silver, scents, ornaments or silk is a field worth considering for income.'}
+  source: {work: Phaladeepika, chapter: '5', verses: '7', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: venus}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [cattle_dairy, music_performing, luxury_goods, wool_textiles]
+- id: cr.pd.05.07
+  text: {mr: 'कर्मेश शनीच्या नवांशात असल्याने कंदमुळे-फळे, शारीरिक श्रम, कामगारांकडून करून घेण्याची कामे किंवा लाकूडकाम हे क्षेत्र कमाईसाठी विचारात घेण्यासारखे आहे.', hi: 'कर्मेश शनि के नवांश में होने से कंद-मूल-फल, शारीरिक श्रम, कर्मचारियों से कराए जाने वाले काम या लकड़ी का काम का क्षेत्र कमाई के लिए विचार करने योग्य है।', en: 'With the tenth lord in a Saturn navamsha, roots and fruit, physical labour, work done through workers or woodcraft is a field worth considering for income.'}
+  source: {work: Phaladeepika, chapter: '5', verses: '8', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: saturn}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [agriculture, labour_heavy, timber_craft]
+- id: cr.pd.05.08
+  text: {mr: उपजीविकेचा ग्रह बलवान असल्याने तुलनेने कमी ओढाताणीत धन मिळू शकते., hi: आजीविका का ग्रह बलवान होने से अपेक्षाकृत कम खींचतान में धन मिल सकता है।, en: A strong livelihood planet lets money come with less strain.}
+  source: {work: Phaladeepika, chapter: '5', verses: '9', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.05.09
+  text: {mr: उपजीविकेचा ग्रह दुर्बल असल्याने मेहनतीच्या मानाने कमाई कमी राहू शकते., hi: आजीविका का ग्रह कमज़ोर होने से मेहनत की तुलना में कमाई कम रह सकती है।, en: A weak livelihood planet can leave earnings small for the effort.}
+  source: {work: Phaladeepika, chapter: '5', verses: '9', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_strength: weak}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.05.10
+  text: {mr: कर्मेशाची कर्मस्थानावर दृष्टी असल्याने स्वतःच्या प्रदेशातच काम-कमाई होऊ शकते., hi: कर्मेश की कर्म भाव पर दृष्टि होने से अपने ही क्षेत्र में काम और कमाई हो सकती है।, en: 'When the tenth lord watches its own house, you may earn in your home region.'}
+  source: {work: Phaladeepika, chapter: '5', verses: '9', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {house: 10, lord_aspects_own: true}
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.pd.06.01
+  text: {mr: सर्व शुभ ग्रह उपचय स्थानांत असल्याने वसुमत योग होतो; धनसंचय वाढत जाऊ शकतो., hi: सभी शुभ ग्रह उपचय भावों में होने से वसुमत योग बनता है; धन-संचय बढ़ता जा सकता है।, en: 'All benefics in the growth houses form Vasumat yoga, favouring steadily growing wealth.'}
+  source: {work: Phaladeepika, chapter: '6', verses: '19', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when:
+    benefics_only_in: [3, 6, 10, 11]
+    from: [lagna, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.pd.06.02
+  text: {mr: कर्मस्थानी शुभ ग्रह असल्याने अमला योग होतो; कामात नावलौकिक आणि समृद्धी मिळू शकते., hi: कर्म भाव में शुभ ग्रह होने से अमला योग बनता है; काम में नाम और समृद्धि मिल सकती है।, en: 'A benefic in the tenth forms Amala yoga, favouring a good name and prosperity through work.'}
+  source: {work: Phaladeepika, chapter: '6', verses: 19-20, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when:
+    occupant: benefic
+    house: 10
+    from: [lagna, moon]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.06.03
+  text: {mr: 'शुभ ग्रह सहाव्या, सातव्या आणि आठव्या स्थानांत असल्याने अधियोग होतो; नेतृत्व किंवा प्रशासनाची जबाबदारी मिळू शकते.', hi: 'शुभ ग्रह छठे, सातवें और आठवें भाव में होने से अधियोग बनता है; नेतृत्व या प्रशासन की ज़िम्मेदारी मिल सकती है।', en: 'Benefics in the sixth, seventh and eighth form Adhi yoga, favouring leadership or administrative charge.'}
+  source: {work: Phaladeepika, chapter: '6', verses: 42-43, url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when:
+    benefics_only_in: [6, 7, 8]
+    from: [lagna, moon]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.08.01
+  text: {mr: 'दहाव्या स्थानी सूर्य कामात सामर्थ्य, कीर्ती आणि धन यांना पोषक ठरू शकतो.', hi: 'दसवें भाव का सूर्य काम में सामर्थ्य, यश और धन को बल दे सकता है।', en: 'The Sun in the tenth can support strength, recognition and wealth through work.'}
+  source: {work: Phaladeepika, chapter: '8', verses: '4', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {planet: sun, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.08.02
+  text: {mr: दहाव्या स्थानी मंगळ अधिकार आणि महत्त्वाच्या लोकांकडून कौतुक देऊ शकतो; बोलण्या-वागण्यातील कठोरता आवरावी लागते., hi: दसवें भाव का मंगल अधिकार और प्रमुख लोगों से सराहना दे सकता है; व्यवहार की कठोरता पर लगाम रखनी होती है।, en: 'Mars in the tenth can bring authority and praise from important people, though harshness needs checking.'}
+  source: {work: Phaladeepika, chapter: '8', verses: '10', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {planet: mars, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.08.03
+  text: {mr: 'दहाव्या स्थानी बुध हाती घेतलेल्या कामात यश, शिक्षण आणि बुद्धीचा आधार देऊ शकतो.', hi: 'दसवें भाव का बुध हाथ में लिए काम में सफलता, शिक्षा और बुद्धि का सहारा दे सकता है।', en: 'Mercury in the tenth supports success in what you take up, backed by learning and wit.'}
+  source: {work: Phaladeepika, chapter: '8', verses: '13', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {planet: mercury, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.08.04
+  text: {mr: 'दहाव्या स्थानी गुरू सचोटीचे वर्तन, नावलौकिक आणि धन यांना बळ देऊ शकतो.', hi: 'दसवें भाव का गुरु सदाचार, प्रतिष्ठा और धन को बल दे सकता है।', en: 'Jupiter in the tenth supports principled conduct, reputation and wealth.'}
+  source: {work: Phaladeepika, chapter: '8', verses: '16', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {planet: jupiter, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.08.05
+  text: {mr: 'दहाव्या स्थानी शुक्र प्रसिद्धी, मित्रबळ आणि समाधानकारक काम देऊ शकतो.', hi: 'दसवें भाव का शुक्र प्रसिद्धि, मित्र-बल और संतोषजनक काम दे सकता है।', en: 'Venus in the tenth supports wide renown, friends and satisfying work.'}
+  source: {work: Phaladeepika, chapter: '8', verses: '19', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {planet: venus, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.08.06
+  text: {mr: 'दहाव्या स्थानी शनी अधिकारपद, धैर्य आणि शेतीसारख्या चिकाटीच्या कामातून यश देऊ शकतो.', hi: 'दसवें भाव का शनि अधिकार-पद, साहस और खेती जैसे धैर्य वाले काम से सफलता दे सकता है।', en: 'Saturn in the tenth can bring a position of authority, courage and success in patient work such as farming.'}
+  source: {work: Phaladeepika, chapter: '8', verses: '24', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {planet: saturn, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.16.01
+  text: {mr: कर्मस्थानी शुभ ग्रह आणि कर्मेश स्वराशीत किंवा उच्चीचा होऊन केंद्र-त्रिकोणात असल्याने कामात मोठा मान मिळू शकतो., hi: कर्म भाव में शुभ ग्रह और कर्मेश स्वराशि या उच्च होकर केंद्र-त्रिकोण में होने से काम में बड़ा सम्मान मिल सकता है।, en: A benefic in the tenth with its lord strong in an angle or trine favours high standing in your work.}
+  source: {work: Phaladeepika, chapter: '16', verses: '27', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when:
+    house: 10
+    occupant: benefic
+    lord_in: [1, 4, 5, 7, 9, 10]
+    lord_dignity: [own, exalted]
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.pd.16.02
+  text: {mr: कर्मस्थानी सूर्य किंवा मंगळ असल्याने धाडस आणि मोठी कामे तडीस नेण्याची क्षमता मिळू शकते., hi: कर्म भाव में सूर्य या मंगल होने से साहस और बड़े काम पूरे करने की क्षमता मिल सकती है।, en: The Sun or Mars in the tenth favours carrying through large and demanding undertakings.}
+  source: {work: Phaladeepika, chapter: '16', verses: '28', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when:
+    house: 10
+    occupant: [sun, mars]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.16.03
+  text: {mr: 'कर्मस्थानी राहू, शनी किंवा केतू असल्यास कामातील शॉर्टकट टाळणे आणि नियम पाळणे महत्त्वाचे ठरते.', hi: 'कर्म भाव में राहु, शनि या केतु हों तो काम में शॉर्टकट से बचना और नियमों का पालन महत्त्वपूर्ण होता है।', en: 'With Rahu, Saturn or Ketu in the tenth, avoiding shortcuts and keeping to the rules matters in your work.'}
+  source: {work: Phaladeepika, chapter: '16', verses: '28', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when:
+    house: 10
+    occupant: [rahu, saturn, ketu]
+  domain: job
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.pd.19.01
+  text: {mr: 'बलवान सूर्याच्या महादशेत व्यवसायात यश, धनप्राप्ती आणि कर्तव्यनिष्ठा वाढू शकते.', hi: 'बलवान सूर्य की महादशा में व्यापार में सफलता, धन-प्राप्ति और कर्तव्य-निष्ठा बढ़ सकती है।', en: 'A well-placed Sun''s main period can bring business success, gains and firm commitment to duty.'}
+  source: {work: Phaladeepika, chapter: '19', verses: '6', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md: sun, planet: sun, strength: strong}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.19.02
+  text: {mr: बलवान चंद्राच्या महादशेत व्यवहार यशाकडे जाऊ शकतात आणि साधनसंपत्ती वाढू शकते., hi: बलवान चंद्र की महादशा में कारोबार सफलता की ओर जा सकता है और साधन-संपत्ति बढ़ सकती है।, en: A strong Moon's main period favours success in business and growth of assets.}
+  source: {work: Phaladeepika, chapter: '19', verses: '7', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md: moon, planet: moon, strength: strong}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.19.03
+  text: {mr: शनीच्या महादशेत शेती किंवा संपत्तीत नुकसान आणि कर्मचारी सोडून जाण्याची शक्यता लक्षात ठेवून नियोजन करा., hi: शनि की महादशा में खेती या संपत्ति में हानि और कर्मचारियों के छोड़ने की संभावना को ध्यान में रखकर योजना बनाएँ।, en: 'In Saturn''s main period, plan for possible losses in farming or property and for staff leaving.'}
+  source: {work: Phaladeepika, chapter: '19', verses: '13', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md: saturn}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.pd.19.04
+  text: {mr: राहूच्या महादशेत हाती घेतलेला उद्योग अडखळू शकतो; नोकरीतील पदही अस्थिर होऊ शकते., hi: राहु की महादशा में शुरू किया उद्यम अटक सकता है; नौकरी का पद भी अस्थिर हो सकता है।, en: In Rahu's main period a venture may stall and an office post may become unsteady.}
+  source: {work: Phaladeepika, chapter: '19', verses: '14', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md: rahu}
+  domain: trade
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.19.05
+  text: {mr: 'शुक्राच्या महादशेत व्यापार, शेती आणि प्रवासातून धन वाढू शकते.', hi: 'शुक्र की महादशा में व्यापार, खेती और यात्राओं से धन बढ़ सकता है।', en: 'Venus''s main period favours growth of wealth through trade, farming and voyages.'}
+  source: {work: Phaladeepika, chapter: '19', verses: '26', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md: venus}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.20.01
+  text: {mr: 'धनेशाच्या दशेत वाणी, व्याख्यान आणि कौशल्यातून कमाई होऊ शकते.', hi: 'धनेश की दशा में वाणी, व्याख्यान और कौशल से कमाई हो सकती है।', en: 'In the second lord''s period, earnings may come through speaking and skill.'}
+  source: {work: Phaladeepika, chapter: '20', verses: '3', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md_lord_of: 2, md_lord_strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.20.02
+  text: {mr: बलवान कर्मेशाच्या दशेत हाती घेतलेली कामे पूर्ण होऊन पद आणि मान स्थिर होऊ शकतात., hi: बलवान कर्मेश की दशा में हाथ में लिए काम पूरे होकर पद और सम्मान स्थिर हो सकते हैं।, en: A strong tenth lord's period favours finishing undertakings and settling into a respected position.}
+  source: {work: Phaladeepika, chapter: '20', verses: '11', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md_lord_of: 10, md_lord_strength: strong}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.pd.20.03
+  text: {mr: बलवान लाभेशाच्या दशेत धनाचा ओघ सतत राहू शकतो., hi: बलवान लाभेश की दशा में धन का प्रवाह लगातार बना रह सकता है।, en: A strong eleventh lord's period favours a steady inflow of money.}
+  source: {work: Phaladeepika, chapter: '20', verses: '12', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md_lord_of: 11, md_lord_strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.pd.20.04
+  text: {mr: दुर्बल धनेशाच्या दशेत खर्च वाढू शकतो; दिलेला शब्द आणि लेखी व्यवहार जपा., hi: कमज़ोर धनेश की दशा में खर्च बढ़ सकता है; दिए वचन और लिखित लेन-देन का ध्यान रखें।, en: 'In a weak second lord''s period spending can run high, so watch commitments and paperwork.'}
+  source: {work: Phaladeepika, chapter: '20', verses: '15', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md_lord_of: 2, md_lord_strength: weak}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.20.05
+  text: {mr: दुर्बल कर्मेशाच्या दशेत प्रयत्नांना फळ कमी मिळून पद किंवा प्रतिष्ठेला धक्का बसू शकतो., hi: कमज़ोर कर्मेश की दशा में प्रयासों का फल कम मिलकर पद या प्रतिष्ठा को धक्का लग सकता है।, en: 'In a weak tenth lord''s period, efforts may yield little and standing may slip.'}
+  source: {work: Phaladeepika, chapter: '20', verses: '19', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md_lord_of: 10, md_lord_strength: weak}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.pd.20.06
+  text: {mr: दुर्बल लाभेशाच्या दशेत लाभ अडू शकतो आणि फसवणुकीपासून सावध राहावे लागते., hi: कमज़ोर लाभेश की दशा में लाभ रुक सकता है और धोखे से सावधान रहना पड़ता है।, en: 'In a weak eleventh lord''s period gains may stall, and care against being misled is wise.'}
+  source: {work: Phaladeepika, chapter: '20', verses: '20', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {md_lord_of: 11, md_lord_strength: weak}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.20.07
+  text: {mr: 'महादशा स्वामीपासून अंतर्दशा स्वामी सहाव्या, आठव्या किंवा बाराव्या स्थानी असल्याने हा उपकाळ जड जाऊ शकतो.', hi: 'महादशा स्वामी से अंतर्दशा स्वामी छठे, आठवें या बारहवें भाव में होने से यह उप-अवधि भारी पड़ सकती है।', en: 'When the sub-period lord is sixth, eighth or twelfth from the main period lord, that stretch can be heavy going.'}
+  source: {work: Phaladeepika, chapter: '20', verses: '29', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when:
+    ad_from_md: [6, 8, 12]
+  domain: timing
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.pd.20.08
+  text: {mr: कर्मेश अस्तंगत असल्याने त्याच्या काळात कामाचे फळ नीच ग्रहासारखे क्षीण मिळू शकते., hi: कर्मेश अस्त होने से उसकी अवधि में काम का फल नीच ग्रह जैसा क्षीण मिल सकता है।, en: 'A combust tenth lord delivers its work results weakly, much like a debilitated planet.'}
+  source: {work: Phaladeepika, chapter: '20', verses: '30', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}
+  when: {house: 10, lord_combust: true}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
