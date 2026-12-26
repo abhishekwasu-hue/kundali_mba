@@ -63,3 +63,9 @@ Findings (text read in full): BPHS (Santhanam translation, OCR copy) ch. 52-60, 
 - The text's remedies (japa, donations, worship) and death predictions are not carried over; 2nd/7th lordship is worded as a health-care point.
 - Where one result has several alternative conditions, the data holds one record per condition with the same text.
 Applied: content/rules_classical/antardasha.yaml, pratyantar.yaml.
+
+
+## 2026-12-26: KP and Lal Kitab for the detailed patrika (PROMPT 14)
+- Question: can both be included, and under what source rules?
+- Findings: Lal Kitab = five volumes, 1939-1952, by Pt. Roop Chand Joshi (1898-1982); 1952 edition 1,173 pages is the final compilation; vol. 3 (1941) is on archive.org (Wikipedia "Lal Kitab"; Wikipedia "Pandit Roop Chand Joshi"). Indian copyright = author's life + 60 years, so protected to end of 2042: paraphrase only, no text reproduction. KP: method by K.S. Krishnamurti (KP Readers); methods are not copyrightable, so the rules are written in own words.
+- Decision: owner approved both, ON by default, switchable off. Lal Kitab source pages to be supplied privately by the owner (not committed). Applied in PROMPT_14 item 17.
