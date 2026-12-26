@@ -301,3 +301,58 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B232 | Native review of `partb_phrases.yaml` (mr, hi) | Unreviewed. | Native reader and astrologer. |
 | B233 | A favourable window shows its period's real start (B201), so the summary can print a start years back ("running"). | Kept, for one rule across the report; the summary words a begun window as already under way, never as the next one. | Owner. |
 | B234 | A yoga rated weak (B6) also stands behind sentences of the area sections. | Those sentences use the weak (modest) wording of the library and are not told first. | Astrologer. |
+| B240 | S7 weights: what are the right point values and strong / mild limits? | Defaults in `config/depth.yaml` (order of dignities and avastha shares from BPHS; points and limits are our own; over the regression set about 25% strong, 37% moderate, 38% mild). | Astrologer. |
+| B241 | Pratyantar rule ids `pd.<a>.<b>`: which two lords? | A rule that names `pd` is matched on (md, ad, pd); one with two lords only is read as (antardasha lord, pratyantar lord), its `ad_*` keys describing the pratyantar lord against the antardasha lord. | Content author / astrologer. |
+| B242 | Which Saturn houses from the Moon are Kantaka? | 4, 7, 10 (`kantaka_houses`); the 4th and 8th overlap the Ashtama/Ardhashtama usage of some authors. | Astrologer. |
+| B243 | Arudhas of Scorpio and Aquarius houses: stronger of the two lords (Mars/Ketu, Saturn/Rahu, as PyJHora) or the one lord? | One lord, as the report already does (`engine/jaimini.py`). | Astrologer. |
+| B244 | Unknown birth time: apply bhava-lord and from-lagna dasha rules counted from the Moon? | No: facts are shown, lagna-based rules are left out. | Astrologer. |
+| B245 | S8 candidate ranking: how much may a few yes/no answers decide? | An aid only: at least 4 answers and a 0.1 score margin before any divisional reading is called available; window ±30 min in 3 min steps, hourly for no time. | Astrologer. |
+
+
+## PROMPT 11 rule data: bhava lords, nakshatra, Jaimini, avastha
+
+| # | Question | Default used | Why / who decides |
+|---|---|---|---|
+| B260 | No passage was read for Arudha Lagna, Upapada, A7 and A10 by house, or for Amatyakaraka and Darakaraka by planet. Print them? | Kept, marked `unverified` with no verse; written from house and planet significations. | Astrologer: confirm, correct or switch off. |
+| B261 | BPHS 29 reads the A7 pada from the Arudha Lagna (angle or trine good, 6/8/12 strained), BPHS 30 reads Upapada through benefic and malefic links. The condition vocabulary has neither. | Records are by house from the lagna only. | Add conditions later if the astrologer wants them. |
+| B262 | Some classical results are too harsh or social judgements to restate (several marriages, others' spouses, theft, loss of a child, short life). | Restated as a care point about loyalty, honesty or health, or left out; never as a prediction. Karakamsha health and animal results are care points with a practical step. | Astrologer. |
+| B263 | Nakshatra results in Brihat Jataka 16 are of the Moon; none found for lagna or Sun. | No lagna or Sun records. Deities follow the BPHS 6.24-26 list; for Purva Ashadha the usual Waters (Apah) is used where the OCR copy reads Varuna. | Astrologer. |
+| B264 | Avastha and similar sentences recur in many reports (nine planets, five states), which the 20% interchangeability test would flag. | The five avastha sentences are meant as a legend or to be printed beside the planet's name. | Engine and validator owner. |
+| B265 | Native and astrologer review of the Marathi and Hindi rule texts | Unreviewed. | Native reader and astrologer. |
+| B280 | Alternative (OR) conditions of one antardasha result are separate records with the same text and action. | The report prints an identical sentence once. | `when` can only AND its keys. |
+| B281 | BPHS ch. 61 gives pratyantar results by antardasha and pratyantar lord, not by mahadasha. | `pratyantar.yaml` uses `when: {ad, pd}`, ids `pd.<ad>.<pd>`. | Source. |
+| B282 | Conditions the vocabulary cannot express (link with a 6th/8th lord, navamsha dignity, mulatrikona, company of a debilitated planet, Rahu in named signs, place from the Moon, positional strength). | Left out or approximated by the nearest key. | Extend the vocabulary if an astrologer wants them. |
+| B283 | The text ties 2nd/7th lordship in nearly every pair to grave harm. | Worded as rest and medical check-up care points; no death, no remedy. | Owner: confirm, or show these only in the astrologer view. |
+| B284 | Wording of `antardasha.yaml` and `pratyantar.yaml` (mr, hi, en), including concrete cautions such as theft or injury. | Unreviewed. | Native reader and astrologer. |
+
+## Change order 11: report sections, S9 and S10
+
+| ID | Question | Provisional default | Needed from |
+|---|---|---|---|
+| B300 | Sentences chosen by the form's work, hours and habit answers are the same for any two people who answer alike. The test uses one person for all 50 charts. | Left out of the score and counted apart (at most 5 per language, "with form-input"). | Owner: confirm. |
+| B301 | What the interchangeability score leaves out: headings, glossary, house, vastu, remedy and panchang reference blocks, basis lines, the closing, the birth-time note, three fixed cautions and two notes on how to read the page. | As listed in `tools/interchangeability.py`. | Owner: confirm. |
+| B302 | Most of the drop (44-46% before, 0% after) comes from leading a sentence with the placement it rests on. With the lead stripped, 31-34% of a report's sentences are still shared with more than 20% of charts (130-145 distinct sentences per language), mostly Antardasha actions and themes, area actions and month lines. | Kept; the "bare" figure is printed by the tool and not enforced. | Astrologer: is a placement lead enough, or should these texts be written per placement? |
+| B303 | The S9 answer paragraphs are outside the ten-type specificity check (A8) and the sentence cap per section (A10). | Excluded, like basis lines. | Owner. |
+| B304 | The care texts were softened where they named theft, injury, chest, blood sugar, snakes and other concrete risks. The new mr/hi phrases of the report sections are also unreviewed. | Softened wording in use. | Native reader and astrologer. |
+| B305 | The astrologer view is the consultation workspace; it shows each planet's strength factors and weights. Condition and rule ids are not shown in the app. | Ids only in `docs/review/samples_specific/`. | Owner. |
+| B306 | The depth sections make a report much longer (all Antardasha rows, pratyantar rows, ten years). Free and paid see them as they see Part B. | No cut. | Owner: which of these are paid? |
+| B307 | With an unknown birth time, Antardasha and pratyantar readings and the dasha column of the ten years are left out. | Left out. | Astrologer. |
+| B308 | S8 sentences and screens are not covered by these checks (built separately). | Check after merge. | Coordinator. |
+## PROMPT 11 S8: past-period verification
+
+| # | Question | Default used | Why / who decides |
+|---|---|---|---|
+| B320 | May an astrologer answer the past-period questions for the person? | Owner of the report only; an astrologer fills it in with the person on the person's screen. | Owner: decide whether a consultation may share this screen. |
+| B321 | Are answers carried over when a new report is made for the same birth details? | No: they belong to one report and are deleted with it. | Owner. |
+| B322 | When is the ranking of birth times shown? | From the first answer, with a note asking for at least `past.min_answers`; the five best times; divisional readings only from the minimum on. | Astrologer. |
+| B323 | The list may hold a period that began shortly before age 5 (it runs into age 5). | Kept, shown with its starting age; under 18 the marriage, children and career words are replaced by childhood ones. | Astrologer. |
+| B324 | Wording of the questions per house and marker (mr, hi, en) and the added privacy-notice sentence. | Unreviewed. | Native reader, astrologer and legal reviewer. |
+
+### Change order 11: independent review
+
+| # | Question | Default taken | Who |
+|---|---|---|---|
+| B340 | The classical Antardasha reading and the month/year plan weigh a period differently and could say opposite things. | Where one says "favourable" and the other "prepare" (or "needs care" against "favourable time"), the Antardasha and pratyantar rows read "mixed". | Astrologer: should one reading drive both? |
+| B341 | In "Planets now" the lead "Jupiter, now in your house of ...:" opens most sentences of a paragraph, and short report areas repeat "With <planet> in the <house>:"; some leads (question answers) name a lord that the sentence itself does not speak of. It reads repetitively. | Kept: without the leads about a third of a report's sentences are shared with more than 20% of charts (B302). | Owner and astrologer. |
+| B342 | Under a strict reading the interchangeability score counts only the specific lead: with the lead stripped it is 31-34% per report, far above the 20% limit per sentence. With the leads, counting everything except reference blocks, sign-off and basis lines, the only shared sentences are cautions, the table legend and form-input lines. | Enforced on whole sentences only. | Owner: is this enough, or must these texts be written per placement? |
+| B343 | With Scorpio and Aquarius the arudha padas use Mars and Saturn only; PyJHora picks the stronger of the co-lords (Ketu, Rahu), so A1, A10 or Upapada can differ. | Single classical lords. | Astrologer. |

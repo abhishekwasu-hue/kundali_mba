@@ -9,7 +9,7 @@ from sqlalchemy.orm import Session
 
 from backend.app import flags
 from backend.app.config import get_settings
-from backend.app.db import Job, Kundli, Place, ReportCost, User, now
+from backend.app.db import Job, Kundli, PastPeriodAnswers, Place, ReportCost, User, now
 from backend.app.part1 import build_part1
 from backend.app.schemas import BirthData, KundliRequest, ProfileData
 from backend.app.security import decrypt, encrypt, new_id
@@ -58,7 +58,7 @@ def person_of(data: KundliRequest) -> Person:
 
 def create_kundli(db: Session, user: User, data: KundliRequest) -> Kundli:
     chart, transits, report = compute(data.birth, data.report_date)
-    part1 = build_part1(chart, transits, report, data.lang, vastu=flags.enabled(db, "vastu"))
+    part1 = build_part1(chart, transits, report, data.lang, vastu=flags.enabled(db, "vastu"), person=person_of(data))
     settings = get_settings()
     kundli = Kundli(
         id=new_id(),
@@ -207,6 +207,7 @@ def purge_expired(db: Session, at: datetime | None = None) -> int:
     ids = db.scalars(select(Kundli.id).where(Kundli.expires_at < (at or now()))).all()
     if ids:
         db.execute(delete(Job).where(Job.kundli_id.in_(ids)))
+        db.execute(delete(PastPeriodAnswers).where(PastPeriodAnswers.kundli_id.in_(ids)))
         db.execute(delete(Kundli).where(Kundli.id.in_(ids)))
         db.commit()
     return len(ids)

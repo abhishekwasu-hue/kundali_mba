@@ -632,6 +632,18 @@ class _WorkspaceState extends ConsumerState<Workspace> with AutomaticKeepAliveCl
                   ],
                 ),
               ),
+            // the strength weighting behind the report's verdicts: for the astrologer only
+            if ((w['strength_factors'] as List? ?? const []).isNotEmpty)
+              Panel(
+                title: l.strengthFactorsAstrologer,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final f in (w['strength_factors'] as List).cast<Map<String, dynamic>>())
+                      Text(_strengthLine(f, lang)),
+                  ],
+                ),
+              ),
             Panel(
               title: l.findings,
               child: Column(
@@ -652,6 +664,13 @@ class _WorkspaceState extends ConsumerState<Workspace> with AutomaticKeepAliveCl
       },
     );
   }
+}
+
+/// A planet's verdict with the factors behind it and their weights.
+String _strengthLine(Map<String, dynamic> f, String lang) {
+  final reasons = (f['reasons'] as List).cast<Map<String, dynamic>>();
+  final factors = reasons.map((r) => '${r['label']} ${digits(r['points'] as num, lang)}').join(', ');
+  return '${planetName(f['id'] as String, lang)} · ${f['verdict']}: $factors';
 }
 
 /// Notes only the astrologer reads.

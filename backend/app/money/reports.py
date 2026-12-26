@@ -35,7 +35,7 @@ def compose(data: dict, lang: str, sections: list[str], vastu: bool = False) -> 
     return {
         "name": profile.name, "lang": lang, "status": "ready",
         "birth": {k: birth[k] for k in ("birth_date", "birth_time", "time_accuracy", "place_name")},
-        "part1": build_part1(chart, transits, report, lang, vastu),
+        "part1": build_part1(chart, transits, report, lang, vastu, person),
         "sections": analysis.model_dump()["sections"],
     }  # fmt: skip
 

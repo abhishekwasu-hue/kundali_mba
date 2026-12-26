@@ -258,6 +258,18 @@ class Kundli(Base):
     expires_at: Mapped[datetime | None] = mapped_column(DateTime, index=True)
 
 
+class PastPeriodAnswers(Base):
+    """What a person said about the past periods of one report (S8); goes with the report."""
+
+    __tablename__ = "past_period_answers"
+    kundli_id: Mapped[str] = mapped_column(
+        ForeignKey("kundlis.id", ondelete="CASCADE"), primary_key=True, info=PERSONAL
+    )
+    user_id: Mapped[str] = mapped_column(ForeignKey("users.id", ondelete="CASCADE"), index=True)
+    answers_enc: Mapped[str] = mapped_column(Text, info=PERSONAL)  # {period id: true | false}
+    updated_at: Mapped[datetime] = mapped_column(DateTime, default=now, info=PERSONAL)
+
+
 class Job(Base):
     __tablename__ = "jobs"
     id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)

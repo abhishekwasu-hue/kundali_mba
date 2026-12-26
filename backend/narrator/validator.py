@@ -11,6 +11,7 @@ from backend.findings import Report
 from backend.findings.windows import sign_changes
 from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.schema import Analysis, Person, section_ids
+from backend.narrator.trace import sentences
 from engine.models import Chart, Transits
 from engine.transits import DAYS_AHEAD, DAYS_BACK
 
@@ -140,7 +141,8 @@ class Facts:
         for t in report.months + report.phases + [t for f in report.findings for t in f.timing]:
             self.tones[((t.start.month, t.start.year), (t.end.month, t.end.year))] = t.tone
         # The user's own words may be repeated.
-        self.own_text = " ".join([q.text for q in person.questions] + [person.job_title, person.responsibilities])
+        self.own_text = " ".join([q.text for q in person.questions] + [person.job_title, person.responsibilities,
+                                                                     person.goals_text])
 
 
 _ENGLISH_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
@@ -392,7 +394,7 @@ def validate(
         for paragraph in section.paragraphs:
             text = facts.without_name(paragraph.text)
             if facts.own_text.strip():
-                for own in (q.text for q in person.questions):
+                for own in (*(q.text for q in person.questions), person.job_title, person.goals_text):
                     text = text.replace(own, "")
             # the planets section speaks of signs still to come; each planet's own signs are checked separately
             signs_allowed = facts.all_signs if section.id == "planets_now" else None
@@ -409,6 +411,20 @@ def validate(
     for issue in _window_conflicts(analysis, lang):
         sid = issue.where if issue.where in present else next(iter(sorted(present)), "")
         out.setdefault(sid, []).append(f"{issue.code}: {issue.text}")
+    return out
+
+
+def unlinked(analysis: Analysis, part1: dict, trace) -> list[str]:
+    """S10: reading sentences that name no computed chart condition - in the narrator's sections, and in the report
+    blocks built from the depth data."""
+    from backend.narrator.depth_section import PLACES, fixed_notes  # here: it reads this module's word lists
+
+    out = [s for section in analysis.sections for p in section.paragraphs for s, conditions, _ in p.links
+           if not conditions]  # fmt: skip
+    for block in (part1.get("partb") or {}).get("blocks", []):
+        if block["id"] in PLACES:
+            lines = [*block["lines"], *(x for g in block["groups"] for x in g["lines"])]
+            out += [s for line in lines for s in sentences(line) if not trace.find(s) and s not in fixed_notes()]
     return out
 
 

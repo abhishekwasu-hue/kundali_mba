@@ -53,9 +53,14 @@ addresses, notes) are encrypted.
 | content_entries, content_versions | key, lang, state draft/reviewed/published, body | | I |
 | feature_flags, settings, audit_log | who, what, when, before, after | L (audit) | I |
 
+## past_period_answers (0020)
+
+`kundli_id` (key), `user_id`, `answers_enc` (encrypted `{period id: true|false}`), `updated_at`. Owner only; part of
+the data export; deleted with the report, the account, a guest purge and a withdrawn storage consent.
+
 ## Account deletion, per table
 
-- Delete: profiles, profile_history, kundlis, exports, devices, notifications, horoscope and matching data, assistant
+- Delete: profiles, profile_history, kundlis, past_period_answers, exports, devices, notifications, horoscope and matching data, assistant
   questions, consents older than the legal retention period, addresses.
 - Anonymise (user reference replaced by a random key): wallet_ledger, payments, invoices, credit_notes, earnings,
   sessions, report_orders, subscriptions, reviews.

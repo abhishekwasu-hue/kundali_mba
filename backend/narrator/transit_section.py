@@ -12,6 +12,7 @@ from backend.findings.scoring import lord_of, reference_houses
 from backend.findings.transits import Reason, Window
 from backend.narrator import qa
 from backend.narrator.schema import Paragraph, Person, Section
+from backend.narrator.trace import Trace, sentences
 from engine.constants import PLANETS
 from engine.models import Chart, TransitEvent, TransitPlanet
 from engine.positions import aspected_signs
@@ -50,14 +51,18 @@ def degree_text(value: float, lang: str) -> str:
     return i18n.num(f"{value:.2f}", lang)
 
 
-def event_text(event: TransitEvent, lang: str) -> str:
-    return phrases()["events"][event.kind][lang].format(
+def event_text(event: TransitEvent, lang: str, chart: Chart | None = None) -> str:
+    text = phrases()["events"][event.kind][lang].format(
         date=i18n.fmt_date(event.date, lang),
         planet=i18n.planet(event.planet, lang),
         sign=i18n.sign(event.sign, lang),
         degree=degree_text(event.degree, lang),
         point=point_name(event.point, lang) if event.point else "",
     )
+    if chart is not None:  # the house of this chart it happens in
+        house = i18n.house(chart.house_of_sign(event.sign), lang)
+        text = phrases()['in_house'][lang].format(text=text, house=house)
+    return text
 
 
 def plain_why(reasons: list[Reason], now: TransitPlanet, lang: str) -> list[str]:
@@ -91,7 +96,8 @@ def _capital(text: str) -> str:
 
 
 class _Writer:
-    def __init__(self, chart: Chart, report: Report, person: Person, lang: str) -> None:
+    def __init__(self, chart: Chart, report: Report, person: Person, lang: str, trace: Trace) -> None:
+        self.trace = trace
         self.chart, self.report, self.person, self.lang = chart, report, person, lang
         self.transit = report.transit
         self.today = report.as_of
@@ -111,7 +117,23 @@ class _Writer:
         return self.chart.house_of_sign(sign)
 
     def paragraph(self, text: str, planet: str, heading: str = "") -> Paragraph:
-        return Paragraph(text=" ".join(text.split()), planet=planet, heading=heading)
+        """A paragraph of the planet: a sentence that does not itself name a house of this chart is said with the
+        house the planet is passing through (change order 11, S10)."""
+        out = []
+        for sentence in sentences(" ".join(text.split())):
+            if planet == KEY_DATES:
+                conds = ["c.transit.dates"]
+            else:
+                now = next(x for x in self.transit.planets if x.id == planet)
+                house = self.house(now.sign)
+                conds = [f"c.transit.{planet}.house.{house}", f"c.{planet}.house.{self.chart.planets[planet].house}"]
+                named = [i18n.house(n, self.lang) for n in range(1, 13)] + [self.theme(n) for n in range(1, 13)]
+                if not any(x in sentence for x in named):
+                    lead = self.say("lead").format(planet=i18n.planet(planet, self.lang),
+                                                   house=i18n.house(house, self.lang))  # fmt: skip
+                    sentence = f"{lead} {sentence}"
+            out.append(self.trace.add(sentence, conds))
+        return Paragraph(text=" ".join(out), planet=planet, heading=heading)
 
     # -- focus planet ------------------------------------------------------------------------------------------
     def focus(self, planet: str) -> list[Paragraph]:
@@ -166,6 +188,9 @@ class _Writer:
     def why(self, reasons: list[Reason], now: TransitPlanet) -> list[str]:
         return plain_why(reasons, now, self.lang)
 
+    def event_list(self, events: list[TransitEvent]) -> str:
+        return "; ".join(event_text(e, self.lang, self.chart) for e in events)
+
     def dates(self, planet: str) -> str:
         lang = self.lang
         events = [e for e in self.transit.events if e.planet == planet]
@@ -175,7 +200,7 @@ class _Writer:
         events = sorted(events, key=lambda e: e.date)[: 8 if planet in CROSSING_PLANETS else 4]
         if self.chart.time_dependent:  # no dasha without a birth time: the dates alone
             if events:
-                text = self.say("focus", "dates_only").format(events="; ".join(event_text(e, lang) for e in events))
+                text = self.say("focus", "dates_only").format(events=self.event_list(events))
             else:
                 text = self.say("focus", "no_dates_only")
             return text + " " + self.comparable(planet)
@@ -183,7 +208,7 @@ class _Writer:
         label = i18n.dasha_label([d.lord for d in dasha], lang)
         values = {"dasha": label, "until": i18n.month_year(dasha[-1].end, lang)}
         if events:
-            text = self.say("focus", "dates").format(events="; ".join(event_text(e, lang) for e in events), **values)
+            text = self.say("focus", "dates").format(events=self.event_list(events), **values)
         else:
             text = self.say("focus", "no_dates").format(**values)
         if events:
@@ -210,7 +235,7 @@ class _Writer:
     def comparable(self, planet: str) -> str:
         if found := self.transit.comparables.get(planet):
             return self.past(found.past, found.ahead)
-        return self.say("focus", "past_none")
+        return ""
 
     def past(self, past: Window, ahead: Window | None) -> str:
         lang = self.lang
@@ -253,7 +278,7 @@ class _Writer:
             events = sorted(events[:MAX_KEY_DATES], key=lambda e: e.date)
         return [
             self.paragraph(
-                _capital(event_text(e, self.lang)) + _STOP[self.lang],
+                _capital(event_text(e, self.lang, self.chart)) + _STOP[self.lang],
                 KEY_DATES,
                 self.say("key_dates_heading") if i == 0 else "",
             )
@@ -261,8 +286,10 @@ class _Writer:
         ]
 
 
-def transit_section(chart: Chart, report: Report, person: Person, lang: str) -> Section:
-    writer = _Writer(chart, report, person, lang)
+def transit_section(
+    chart: Chart, report: Report, person: Person, lang: str, trace: Trace | None = None
+) -> Section:
+    writer = _Writer(chart, report, person, lang, Trace() if trace is None else trace)
     paragraphs: list[Paragraph] = []
     for planet in report.transit.focus:
         paragraphs += writer.focus(planet)

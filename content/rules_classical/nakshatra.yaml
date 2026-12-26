@@ -1,0 +1,271 @@
+# Moon nakshatra results. Lagna and Sun nakshatra: no classical source found, so no records.
+- id: nk.1
+  when: {nakshatra: 1}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: अश्विनीकुमार, hi: अश्विनी कुमार, en: Ashwini Kumaras}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'अश्विनी नक्षत्रातील चंद्र चातुर्य, बुद्धी, अलंकारांची आवड आणि लोकप्रियता देतो.', hi: 'अश्विनी नक्षत्र का चंद्रमा चतुराई, बुद्धि, सजने का शौक और लोकप्रियता देता है।', en: 'The Moon in Ashwini brings cleverness, intelligence, a love of adornment and popularity.'}
+  action: {mr: जलद शिकण्याच्या क्षमतेचा उपयोग करून एखादे व्यावहारिक कौशल्य पूर्ण आत्मसात करा., hi: तेज़ सीखने की क्षमता से कोई एक व्यावहारिक कौशल पूरी तरह साधें।, en: Use your quick grasp to master one practical skill completely.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.2
+  when: {nakshatra: 2}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: यम, hi: यम, en: Yama}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'भरणी नक्षत्रातील चंद्र हाती घेतलेले काम तडीस नेण्याची जिद्द, सत्यनिष्ठा आणि कुशलता देतो.', hi: 'भरणी नक्षत्र का चंद्रमा ठाने हुए काम को पूरा करने की लगन, सच्चाई और कुशलता देता है।', en: 'The Moon in Bharani gives resolve to see a purpose through, truthfulness and skill.'}
+  action: {mr: आधी सुरू केलेले अर्धवट काम निवडून त्याची शेवटची तारीख ठरवा., hi: अधूरा पड़ा कोई काम चुनें और उसे पूरा करने की तारीख तय करें।, en: Choose one half-finished task and fix its completion date.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.3
+  when: {nakshatra: 3}
+  polarity: mixed
+  themes: [nature, moon]
+  part: null
+  deity: {mr: अग्नी, hi: अग्नि, en: Agni}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'कृत्तिका नक्षत्रातील चंद्र तेजस्वी रूप, कीर्ती आणि भरपूर भूक देतो; मोहाच्या नात्यांबाबत मर्यादा पाळणे हिताचे.', hi: 'कृत्तिका नक्षत्र का चंद्रमा तेज, यश और तेज़ भूख देता है; आकर्षण के रिश्तों में मर्यादा रखना हितकर है।', en: 'The Moon in Krittika gives brilliance, fame and a hearty appetite, with a need to honour limits in attraction.'}
+  action: {mr: जेवणाचे वेळापत्रक ठरवा आणि आकर्षण वाटले तरी वचनबद्धता जपा., hi: भोजन का समय तय करें और आकर्षण के बीच भी अपनी प्रतिबद्धता निभाएँ।, en: Set meal times and hold to your commitments when temptation arises.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '2', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.4
+  when: {nakshatra: 4}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: ब्रह्मदेव, hi: ब्रह्मा, en: Brahma}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'रोहिणी नक्षत्रातील चंद्र सत्यप्रियता, शुचिता, गोड वाणी, स्थिर मन आणि सुंदर रूप देतो.', hi: 'रोहिणी नक्षत्र का चंद्रमा सच्चाई, पवित्रता, मीठी वाणी, स्थिर मन और सुंदर रूप देता है।', en: 'The Moon in Rohini gives truthfulness, purity, sweet speech, a steady mind and grace.'}
+  action: {mr: महत्त्वाचा निरोप लिहिण्यापूर्वी तुमच्या शांत आणि गोड शब्दांची ताकद वापरा., hi: किसी ज़रूरी बातचीत में अपने शांत और मधुर शब्दों की ताकत लगाएँ।, en: 'Lean on your calm, pleasant words for an important conversation.'}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '2', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.5
+  when: {nakshatra: 5}
+  polarity: mixed
+  themes: [nature, moon]
+  part: null
+  deity: {mr: चंद्र, hi: चंद्र, en: Chandra}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'मृगशीर्ष नक्षत्रातील चंद्र तीक्ष्ण बुद्धी, वक्तृत्व, उद्योग आणि संपत्ती देतो; चंचलता आणि संकोच सोबत येऊ शकतात.', hi: 'मृगशिरा नक्षत्र का चंद्रमा पैनी बुद्धि, वाक्-कला, परिश्रम और धन देता है; चंचलता और झिझक साथ आ सकती है।', en: 'The Moon in Mrigashira gives sharp wit, eloquence, industry and wealth, with some restlessness and shyness.'}
+  action: {mr: एकावेळी एकच विषय घ्या आणि भीती वाटली तरी पहिले पाऊल टाका., hi: एक समय में एक विषय लें और झिझक के बावजूद पहला कदम रखें।, en: Take one subject at a time and make the first move despite hesitation.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '3', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.6
+  when: {nakshatra: 6}
+  polarity: care
+  themes: [nature, moon]
+  part: null
+  deity: {mr: रुद्र, hi: रुद्र, en: Rudra}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'आर्द्रा नक्षत्रातील चंद्राबाबत ग्रंथ अहंकार, कृतघ्नता आणि खोड्या यांकडे लक्ष वेधतो; नम्रता आणि आभार हे उत्तम संतुलन आहे.', hi: 'आर्द्रा नक्षत्र के चंद्रमा में ग्रंथ अहंकार, कृतघ्नता और शरारत पर ध्यान दिलाता है; विनम्रता और आभार सही संतुलन हैं।', en: 'For the Moon in Ardra the text flags pride, ingratitude and mischief, so humility and thanks are the balance.'}
+  action: {mr: आज मदत केलेल्या एका व्यक्तीचे स्पष्टपणे आभार माना., hi: आज किसी मददगार व्यक्ति को साफ़ शब्दों में धन्यवाद दें।, en: 'Thank one person who helped you, in plain words, today.'}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '3', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.7
+  when: {nakshatra: 7}
+  polarity: mixed
+  themes: [nature, moon]
+  part: null
+  deity: {mr: अदिती, hi: अदिति, en: Aditi}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'पुनर्वसु नक्षत्रातील चंद्र संयम, सौम्यता आणि थोड्यात समाधान देतो; तब्येतीच्या तक्रारी किंवा मंदपणा जाणवू शकतो.', hi: 'पुनर्वसु नक्षत्र का चंद्रमा संयम, सौम्यता और थोड़े में संतोष देता है; सेहत की शिकायत या सुस्ती महसूस हो सकती है।', en: 'The Moon in Punarvasu gives self-control, gentleness and easy contentment, with possible ailing spells or slowness.'}
+  action: {mr: पाणी पुरेसे प्या आणि हालचाल वाढवण्यासाठी रोज थोडे चाला., hi: पर्याप्त पानी पिएँ और फुर्ती के लिए रोज़ थोड़ा टहलें।, en: Drink enough water and take a short daily walk.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '4', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.8
+  when: {nakshatra: 8}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: बृहस्पती, hi: बृहस्पति, en: Brihaspati}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'पुष्य नक्षत्रातील चंद्र शांत मन, विद्या, लोकप्रियता, संपत्ती आणि धर्मवृत्ती देतो.', hi: 'पुष्य नक्षत्र का चंद्रमा शांत मन, विद्या, लोकप्रियता, धन और धर्म-भाव देता है।', en: 'The Moon in Pushya gives a composed mind, learning, popularity, wealth and a devout bent.'}
+  action: {mr: तुमचे ज्ञान वापरून दुसऱ्याला शांतपणे मार्ग दाखवा., hi: अपनी विद्या से किसी को धैर्यपूर्वक राह दिखाएँ।, en: Guide someone patiently with what you know.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '5', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.9
+  when: {nakshatra: 9}
+  polarity: care
+  themes: [nature, moon]
+  part: null
+  deity: {mr: सर्पदेव, hi: सर्प देवता, en: the Serpents}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: आश्लेषा नक्षत्रातील चंद्र साठवण्याची आणि गुप्त ठेवण्याची वृत्ती देऊ शकतो; पारदर्शकता व कृतज्ञता जाणीवपूर्वक वाढवा., hi: आश्लेषा नक्षत्र का चंद्रमा संग्रह और छिपाव की वृत्ति दे सकता है; पारदर्शिता और कृतज्ञता को जानबूझकर बढ़ाएँ।, en: 'The Moon in Ashlesha can incline you to hoard and hold things close, so build openness and gratitude on purpose.'}
+  action: {mr: एखादा लपवलेला हिशेब किंवा मनातील गोष्ट विश्वासू व्यक्तीसमोर उघडा., hi: कोई दबी बात या छिपा हिसाब किसी भरोसेमंद के सामने खोलें।, en: Share one guarded matter or account with a person you trust.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '5', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.10
+  when: {nakshatra: 10}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: पितर, hi: पितर, en: the Ancestors}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'मघा नक्षत्रातील चंद्र संपत्ती, सहायक, सुखोपभोग, देव-पितरांवरील श्रद्धा आणि मोठा उद्योग देतो.', hi: 'मघा नक्षत्र का चंद्रमा धन, सहायक, सुख-भोग, देव-पितरों में श्रद्धा और बड़ा परिश्रम देता है।', en: 'The Moon in Magha gives wealth, helpers, enjoyment, reverence for gods and forebears and great industry.'}
+  action: {mr: कुटुंबातील परंपरा किंवा पूर्वजांच्या कथा लिहून जतन करा., hi: परिवार की परंपराएँ या पुरखों की कहानियाँ लिखकर सहेजें।, en: Record family traditions or an ancestor's story.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '6', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.11
+  when: {nakshatra: 11}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: भग, hi: भग, en: Bhaga}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'पूर्वा फाल्गुनी नक्षत्रातील चंद्र मधुर बोलणे, उदारता, तेजस्वी रूप, भ्रमंती आणि निष्ठा देतो.', hi: 'पूर्वा फाल्गुनी नक्षत्र का चंद्रमा मीठी बोली, उदारता, तेज, घूमने का शौक और निष्ठा देता है।', en: 'The Moon in Purva Phalguni gives sweet speech, liberality, radiance, a love of travel and loyalty.'}
+  action: {mr: प्रवासाची एखादी संधी कामाशी किंवा शिकण्याशी जोडून आखा., hi: किसी यात्रा के अवसर को काम या सीखने से जोड़कर योजना बनाएँ।, en: Plan a trip that also serves your work or learning.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '6', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.12
+  when: {nakshatra: 12}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: अर्यमा, hi: अर्यमा, en: Aryaman}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'उत्तरा फाल्गुनी नक्षत्रातील चंद्र सर्वप्रियता, स्वतःच्या विद्येतून कमाई आणि आनंदी जीवन देतो.', hi: 'उत्तरा फाल्गुनी नक्षत्र का चंद्रमा सबका स्नेह, अपनी विद्या से कमाई और सुखी जीवन देता है।', en: 'The Moon in Uttara Phalguni gives wide affection, earnings from your own learning and a happy life.'}
+  action: {mr: तुम्ही शिकवू शकता असा एक विषय सशुल्क सेवेत रूपांतरित करा., hi: 'जिस विषय को आप सिखा सकते हैं, उसे सेवा के रूप में आगे बढ़ाएँ।', en: Turn one subject you can teach into a paid service.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '7', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.13
+  when: {nakshatra: 13}
+  polarity: care
+  themes: [nature, moon]
+  part: null
+  deity: {mr: सूर्य, hi: सूर्य, en: Surya}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: हस्त नक्षत्रातील चंद्र उद्योग आणि धडाडी देतो; धिटाईत कठोरता किंवा व्यसनाकडे झुकाव होणार नाही याची काळजी घ्या., hi: 'हस्त नक्षत्र का चंद्रमा परिश्रम और साहस देता है; ढिठाई में कठोरता या नशे की ओर झुकाव न बने, इसका ध्यान रखें।', en: 'The Moon in Hasta gives industry and boldness, with care that boldness does not turn hard or toward drink.'}
+  action: {mr: मद्य टाळा आणि हातातील कौशल्य नियमित सरावात गुंतवा., hi: नशे से दूर रहें और हाथ के हुनर का नियमित अभ्यास करें।, en: Steer clear of alcohol and practise a hands-on craft regularly.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '7', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.14
+  when: {nakshatra: 14}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: त्वष्टा, hi: त्वष्टा, en: Tvashta}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'चित्रा नक्षत्रातील चंद्र सुंदर वस्त्रांची आवड, देखणे डोळे आणि सुडौल अंगकाठी देतो; सौंदर्यदृष्टी हे बळ आहे.', hi: 'चित्रा नक्षत्र का चंद्रमा सुंदर वस्त्रों का शौक, सुंदर नेत्र और सुघड़ देह देता है; सौंदर्य-दृष्टि आपकी शक्ति है।', en: 'The Moon in Chitra gives a love of fine dress, attractive eyes and shapely limbs, with an eye for beauty.'}
+  action: {mr: 'डिझाइन, सजावट किंवा मांडणीतील तुमची नजर कामात उपयोगात आणा.', hi: 'डिज़ाइन, सजावट या प्रस्तुति में अपनी नज़र का उपयोग करें।', en: Apply your design sense to presentation or layout work.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '8', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.15
+  when: {nakshatra: 15}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: वायू, hi: वायु, en: Vayu}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'स्वाती नक्षत्रातील चंद्र विनय, व्यापारातील कौशल्य, करुणा, गोड बोलणे आणि सद्गुण देतो.', hi: 'स्वाती नक्षत्र का चंद्रमा विनम्रता, व्यापार-कौशल, करुणा, मीठी बोली और सद्गुण देता है।', en: 'The Moon in Swati gives modesty, trading skill, compassion, pleasant speech and virtue.'}
+  action: {mr: एखाद्या सौद्यात दोन्ही पक्षांचा फायदा होईल असा प्रस्ताव मांडा., hi: किसी सौदे में ऐसा प्रस्ताव रखें जिससे दोनों पक्षों को लाभ हो।, en: Offer a proposal where both sides of a deal benefit.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '8', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.16
+  when: {nakshatra: 16}
+  polarity: care
+  themes: [nature, moon]
+  part: null
+  deity: {mr: इंद्राग्नी, hi: इंद्राग्नि, en: Indra and Agni}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'विशाखा नक्षत्रातील चंद्र तेज आणि वाक्चातुर्य देतो; मत्सर, लोभ आणि वादप्रियता आवरणे उपयोगी.', hi: 'विशाखा नक्षत्र का चंद्रमा तेज और बोलने की चतुराई देता है; ईर्ष्या, लोभ और झगड़ालूपन पर लगाम काम आती है।', en: 'The Moon in Vishakha gives brightness and clever talk, with envy, greed and quarrel to be reined in.'}
+  action: {mr: वाद सुरू होताच समोरच्याचा मुद्दा स्वतःच्या शब्दांत आधी सांगा., hi: बहस शुरू होते ही पहले सामने वाले की बात अपने शब्दों में दोहराएँ।, en: 'When an argument starts, restate the other view in your own words first.'}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '9', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.17
+  when: {nakshatra: 17}
+  polarity: mixed
+  themes: [nature, moon]
+  part: null
+  deity: {mr: मित्र, hi: मित्र, en: Mitra}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'अनुराधा नक्षत्रातील चंद्र समृद्धी, परदेशवास आणि भ्रमंती देतो; भूक अनावर वाटू शकते.', hi: 'अनुराधा नक्षत्र का चंद्रमा समृद्धि, परदेश-वास और घूमना देता है; भूख जल्दी असह्य लग सकती है।', en: 'The Moon in Anuradha brings opulence, life abroad and wandering, with hunger that is hard to bear.'}
+  action: {mr: प्रवासात वेळेवर खाण्याची सोय आधीच ठेवा., hi: यात्रा में समय पर भोजन का इंतज़ाम पहले से रखें।, en: Plan your meals ahead whenever you travel.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '9', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.18
+  when: {nakshatra: 18}
+  polarity: mixed
+  themes: [nature, moon]
+  part: null
+  deity: {mr: इंद्र, hi: इंद्र, en: Indra}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: ज्येष्ठा नक्षत्रातील चंद्र समाधान आणि सद्गुण देतो; मित्र थोडे असू शकतात आणि चिडचिड लवकर होते., hi: ज्येष्ठा नक्षत्र का चंद्रमा संतोष और सद्गुण देता है; मित्र कम हो सकते हैं और गुस्सा जल्दी आता है।, en: 'The Moon in Jyeshtha gives contentment and virtue, with a small circle of friends and quick irritation.'}
+  action: {mr: एका जुन्या मित्राशी पुन्हा संवाद सुरू करा आणि राग आल्यास थोडे फिरून या., hi: किसी पुराने मित्र से फिर बात शुरू करें और गुस्सा आए तो थोड़ा टहल लें।, en: Reopen contact with one old friend and walk off anger.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '10', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.19
+  when: {nakshatra: 19}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: निर्ऋती, hi: निर्ऋति, en: Nirriti}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'मूळ नक्षत्रातील चंद्र अभिमान, संपत्ती, सुख, मृदू स्वभाव, निर्धार आणि ऐषआरामाची आवड देतो.', hi: 'मूल नक्षत्र का चंद्रमा स्वाभिमान, धन, सुख, कोमल स्वभाव, दृढ़ता और ठाठ का शौक देता है।', en: 'The Moon in Mula gives pride, wealth, ease, a soft disposition, firmness and a taste for comfort.'}
+  action: {mr: निर्धाराला दिशा देण्यासाठी एक वर्षभराचे ध्येय लिहा आणि ऐषआरामाचा खर्च मर्यादित ठेवा., hi: दृढ़ता को दिशा देने के लिए साल भर का लक्ष्य लिखें और ठाठ का खर्च सीमित रखें।, en: Point your firmness at one year-long goal and cap luxury spending.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '10', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.20
+  when: {nakshatra: 20}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: आप (जलदेवता), hi: आपः (जल देवता), en: 'Apah, the Waters'}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'पूर्वाषाढा नक्षत्रातील चंद्र प्रेमळ जोडीदार, स्वाभिमान आणि मैत्रीत अढळपणा देतो.', hi: 'पूर्वाषाढ़ा नक्षत्र का चंद्रमा स्नेही जीवनसाथी, स्वाभिमान और मित्रता में अडिगता देता है।', en: 'The Moon in Purva Ashadha gives an amiable partner, self-respect and steadfast friendship.'}
+  action: {mr: जुन्या मित्रांसाठी वर्षातून एक भेट निश्चित करा., hi: पुराने मित्रों के लिए साल में एक मिलन तय करें।, en: Fix one yearly meet-up with your oldest friends.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '11', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.21
+  when: {nakshatra: 21}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: विश्वेदेव, hi: विश्वेदेव, en: the Vishvedevas}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'उत्तराषाढा नक्षत्रातील चंद्र सदाचार, धर्मनिष्ठा, अनेक मित्र, कृतज्ञता आणि सौम्य वागणूक देतो.', hi: 'उत्तराषाढ़ा नक्षत्र का चंद्रमा सदाचार, धर्मनिष्ठा, अनेक मित्र, कृतज्ञता और मिलनसार व्यवहार देता है।', en: 'The Moon in Uttara Ashadha gives good conduct, righteousness, many friends, gratitude and affability.'}
+  action: {mr: तुमच्या मित्रांना एकत्र आणणारा एखादा सेवाउपक्रम सुरू करा., hi: मित्रों को जोड़ने वाली कोई सेवा-पहल शुरू करें।, en: Start a small service effort that brings your friends together.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '11', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.22
+  when: {nakshatra: 22}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: विष्णू, hi: विष्णु, en: Vishnu}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'श्रवण नक्षत्रातील चंद्र विद्या, उदार जोडीदार, संपत्ती आणि कीर्ती देतो.', hi: 'श्रवण नक्षत्र का चंद्रमा विद्या, उदार स्वभाव का जीवनसाथी, धन और यश देता है।', en: 'The Moon in Shravana gives learning, a generous-minded partner, wealth and fame.'}
+  action: {mr: ऐकून आणि वाचून शिकण्यासाठी दर आठवड्याला ठरलेला वेळ ठेवा., hi: सुनकर और पढ़कर सीखने के लिए हर सप्ताह तय समय रखें।, en: Keep a weekly slot for learning by listening and reading.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '12', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.23
+  when: {nakshatra: 23}
+  polarity: mixed
+  themes: [nature, moon]
+  part: null
+  deity: {mr: वसू, hi: वसु, en: the Vasus}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'धनिष्ठा नक्षत्रातील चंद्र दानशीलता, संपत्ती, धैर्य आणि संगीताची आवड देतो; लोभ आवरणे हिताचे.', hi: 'धनिष्ठा नक्षत्र का चंद्रमा दानशीलता, धन, साहस और संगीत-प्रेम देता है; लोभ पर नज़र रखना हितकर है।', en: 'The Moon in Dhanishta gives generosity, wealth, courage and love of music, with greed to watch.'}
+  action: {mr: संगीतासाठी वेळ द्या आणि मिळकतीतला ठरावीक भाग दान करा., hi: संगीत को समय दें और आय का एक तय भाग दान करें।, en: Make time for music and give away a fixed share of income.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '12', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.24
+  when: {nakshatra: 24}
+  polarity: mixed
+  themes: [nature, moon]
+  part: null
+  deity: {mr: वरुण, hi: वरुण, en: Varuna}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'शततारका नक्षत्रातील चंद्र सत्यनिष्ठा, धाडस आणि विरोधावर मात देतो; नशिबाची साथ कमी वाटली तरी कठोर हट्ट टाळा.', hi: 'शतभिषा नक्षत्र का चंद्रमा सच्चाई, साहस और विरोध पर जीत देता है; भाग्य कम लगे तो भी ज़िद से बचें।', en: 'The Moon in Shatabhisha gives truthfulness, daring and success over opponents, though luck may feel thin and obstinacy sets in.'}
+  action: {mr: निर्णय घेण्याआधी एका विश्वासू व्यक्तीचे वेगळे मत मनापासून ऐका., hi: निर्णय से पहले किसी भरोसेमंद की अलग राय ध्यान से सुनें।, en: Hear one differing view from a trusted person before deciding.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '13', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.25
+  when: {nakshatra: 25}
+  polarity: care
+  themes: [nature, moon]
+  part: null
+  deity: {mr: अजपाद, hi: अजपाद, en: Ajapada}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'पूर्वाभाद्रपदा नक्षत्रातील चंद्र संपत्ती आणि चातुर्य देतो; मानसिक अस्वस्थता, कंजूषपणा किंवा घरात झुकते घेण्याची स्थिती येऊ शकते.', hi: 'पूर्वाभाद्रपद नक्षत्र का चंद्रमा धन और चतुराई देता है; मन की बेचैनी, कंजूसी या घर में दबने की स्थिति आ सकती है।', en: 'The Moon in Purva Bhadrapada gives wealth and cleverness, with distress, thrift taken too far or being overruled at home.'}
+  action: {mr: घरातील निर्णयांत तुमचे मत स्पष्ट मांडा आणि गरजेच्या खर्चाला हात आखडू नका., hi: घर के निर्णयों में अपनी राय साफ़ रखें और ज़रूरी खर्च से न कतराएँ।, en: Voice your opinion clearly at home and do not stint on true needs.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '13', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.26
+  when: {nakshatra: 26}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: अहिर्बुध्न्य, hi: अहिर्बुध्न्य, en: Ahirbudhnya}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'उत्तराभाद्रपदा नक्षत्रातील चंद्र वक्तृत्व, सुख, संतती, विरोधावर विजय आणि सद्गुण देतो.', hi: 'उत्तराभाद्रपद नक्षत्र का चंद्रमा वाक्-कुशलता, सुख, संतान, विरोध पर विजय और सद्गुण देता है।', en: 'The Moon in Uttara Bhadrapada gives skilled speech, happiness, children, victory over rivals and virtue.'}
+  action: {mr: शांत वक्तृत्वाने एखादा गटातील मतभेद मिटवण्यास पुढे या., hi: अपनी शांत वाणी से किसी समूह का मतभेद सुलझाने की पहल करें।, en: Step in calmly to settle one disagreement in a group.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '14', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: nk.27
+  when: {nakshatra: 27}
+  polarity: good
+  themes: [nature, moon]
+  part: null
+  deity: {mr: पूषा, hi: पूषा, en: Pushan}
+  deity_source: {work: BPHS, chapter: '6 (shodasha vargas, saptavimshamsha deities)', verses: 24-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  text: {mr: 'रेवती नक्षत्रातील चंद्र सुडौल शरीर, सर्वप्रियता, धैर्य, स्वच्छता आणि संपत्ती देतो.', hi: 'रेवती नक्षत्र का चंद्रमा सुडौल देह, सबका स्नेह, साहस, स्वच्छता और धन देता है।', en: 'The Moon in Revati gives a well-formed body, popularity, courage, cleanliness and wealth.'}
+  action: {mr: परिसर स्वच्छ ठेवण्याच्या तुमच्या सवयीला गटातील उपक्रमाचे रूप द्या., hi: साफ़-सफ़ाई की अपनी आदत को किसी सामूहिक पहल में बदलें।, en: Turn your habit of tidiness into a shared neighbourhood effort.}
+  source: {work: Brihat Jataka, chapter: '16 (Moon in the asterisms), V. Subrahmanya Sastri translation', verses: '14', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}

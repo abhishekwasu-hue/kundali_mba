@@ -23,7 +23,7 @@ from backend.narrator import questions as topics_of
 from backend.narrator.composer import SENTENCE_END, connectives, phrases
 from backend.narrator.library import BANDS, library, sentence_tags
 from backend.narrator.rules import MAJORITY, TIPS, VAGUE_DIGNITY, dasha_mentions, tips_in
-from backend.narrator.schema import Person
+from backend.narrator.schema import SITUATION, Person
 from backend.narrator.validator import contains, word_list
 from engine.models import Chart, Transits
 from engine.positions import dignity
@@ -193,7 +193,11 @@ def templates(lang: str) -> tuple[tuple[str, str, str, re.Pattern], ...]:
 
 def matched(sentence: str, lang: str) -> list[tuple[str, str, str, re.Match]]:
     plain = sentence.strip()
-    return [(b, n, t, m) for b, n, t, p in templates(lang) if (m := p.fullmatch(plain))]
+    found = [(b, n, t, m) for b, n, t, p in templates(lang) if (m := p.fullmatch(plain))]
+    if not found and ": " in plain:  # said with the chart placement in front (change order 11)
+        rest = plain.split(": ", 1)[1]
+        found = [(b, n, t, m) for b, n, t, p in templates(lang) if (m := p.fullmatch(rest))]
+    return found
 
 
 @cache
@@ -568,6 +572,9 @@ def split_sentence(sentence: str, lang: str) -> tuple[str, str, str]:
     found = _BRACKET.search(rest)
     factor = found[1] if found else ""
     body = rest[: found.start()] + rest[found.end() :] if found else rest
+    known = reverse_library(lang)
+    if ": " in body and _key(body) not in known and _key(body.split(": ", 1)[1]) in known:  # placement in front
+        body = body.split(": ", 1)[1]
     return link, body, factor
 
 
@@ -601,8 +608,9 @@ def question_sections(doc: Doc) -> list[tuple[int, dict]]:
 
 
 def _reading(section: dict) -> list[str]:
-    """The sentences of a section, without its basis line."""
-    return [x for p in section["paragraphs"] if p.get("kind") != "basis" for x in _sentences(p["text"])]
+    """The sentences of a section, without its basis line and the reading of the person's own plan (S9)."""
+    told = [p for p in section["paragraphs"] if p.get("kind") not in ("basis", SITUATION)]
+    return [x for p in told for x in _sentences(p["text"])]
 
 
 def check_a8(doc: Doc) -> list[Issue]:

@@ -165,9 +165,9 @@ focus:
     hi: "यह ग्रह-स्थिति अभी भी {end} तक चल रही है, इसलिए उस अनुभव से मिली सीख का अभी उपयोग करें।"
     en: "It is present again now, until {end}, so put to use what that experience taught you."
   steps:
-    mr: "याचा चांगला उपयोग करण्यासाठी: {action} वरील तारखांपूर्वी एक लहान पाऊल ठरवा."
-    hi: "इसका अच्छा उपयोग करने के लिए: {action} तारीखों से पहले ही एक छोटा कदम तय करें।"
-    en: "To use it well: {action} Decide on one small step before the dates arrive."
+    mr: "याचा चांगला उपयोग करण्यासाठी: {action}"
+    hi: "इसका अच्छा उपयोग करने के लिए: {action}"
+    en: "To use it well: {action}"
 
 # Why this planet was chosen; added to the "now" paragraph.
 why:
@@ -253,3 +253,6 @@ events:
   retrograde: {mr: "{date} रोजी {planet} {sign} राशीत {degree} अंशांवर वक्री होईल", hi: "{date} को {planet} {sign} राशि में {degree} अंश पर वक्री होगा", en: "on {date} {planet} turns retrograde at {degree} degrees of the {sign} sign"}
   direct: {mr: "{date} रोजी {planet} {sign} राशीत {degree} अंशांवर मार्गी होईल", hi: "{date} को {planet} {sign} राशि में {degree} अंश पर मार्गी होगा", en: "on {date} {planet} turns direct at {degree} degrees of the {sign} sign"}
   crossing: {mr: "{date} रोजी {planet} {point} या बिंदूवरून ({sign} राशी, {degree} अंश) जाईल", hi: "{date} को {planet} {point} के ऊपर से ({sign} राशि, {degree} अंश) गुज़रेगा", en: "on {date} {planet} passes over {point} at {degree} degrees of the {sign} sign"}
+# change order 11: the house of this chart, so that no sentence about the sky could fit any reader
+in_house: {mr: "{text}, म्हणजे {house}ात", hi: "{text}, यानी {house} में", en: "{text}, in your {house}"}
+lead: {mr: "{planet} सध्या {house}ात:", hi: "{planet} अभी {house} में:", en: "{planet}, now in your {house}:"}

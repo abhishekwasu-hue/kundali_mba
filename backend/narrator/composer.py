@@ -30,14 +30,22 @@ from backend.findings.windows import (
     window_horizon,
     year_tones,
 )
-from backend.narrator import qa
+from backend.narrator import depth_section, qa
 from backend.narrator import questions as topics_of
 from backend.narrator.library import BANDS, ROOT, library, sentence_tags
 from backend.narrator.rules import tips_in
-from backend.narrator.schema import Analysis, Paragraph, Person, Question, Section, section_ids
+from backend.narrator.schema import SITUATION, Analysis, Paragraph, Person, Question, Section, section_ids
+from backend.narrator.trace import Trace
+from backend.narrator.trace import sentences as split_sentences
 from backend.narrator.transit_section import transit_section
 from backend.narrator.validator import FOCUS_WORDS
 from engine.constants import SIGNS
+from engine.depth import houses as depth_houses
+from engine.depth import load_settings
+from engine.depth import natal as depth_natal
+from engine.depth import periods as depth_periods
+from engine.depth import rules as classical
+from engine.depth.context import Context
 from engine.models import Chart
 from engine.partb.sensitivity import sensitivity
 from engine.partb.yogas import rated_yogas
@@ -103,6 +111,25 @@ def window_text(windows: list[Timing], lang: str, horizon: date, today: date, ma
     return "; ".join(out)
 
 
+# library entries that read a condition of a planet without saying which or where
+PLACELESS = frozenset(
+    ["combust", "retrograde", *(f"dignity_{d}" for d in ("exalted", "moolatrikona", "own", "friend", "enemy",
+                                                          "debilitated", "neecha_bhanga"))]
+)
+
+
+def matter_windows(chart: Chart, report: Report, lang: str, questions=()) -> list[dict]:
+    """The dated windows of the matters asked about (and of career and marriage), for the ten-year timeline."""
+    writer = _Composer(chart, report, Person(first_name="-"), lang)
+    asked = [qa.question_type(topics_of.classify(q.text, lang) or "", q.text, q.category, lang, topics_of._found)
+             for q in questions]  # fmt: skip
+    return [
+        {"subject": kind, "start": t.start, "end": t.end}
+        for kind in dict.fromkeys([*filter(None, asked), "career_direction", "marriage"])
+        for t in writer.type_windows(kind)[0]
+    ]
+
+
 def capital(text: str) -> str:
     return text[:1].upper() + text[1:]
 
@@ -128,6 +155,8 @@ class Item:
 
 
 class _Composer:
+    anchored = True  # sentences that name no planet or house are led by the placement they rest on
+
     def __init__(self, chart: Chart, report: Report, person: Person, lang: str) -> None:
         self.chart, self.report, self.person, self.lang = chart, report, person, lang
         self.seed = fingerprint(chart)
@@ -149,6 +178,46 @@ class _Composer:
         self.labels: set[str] = set()  # chart facts already named in a basis line
         self.printed_types: set[str] = set()  # matters whose windows stand above already
         self._windows: dict[str, tuple] = {}
+        self.trace = Trace()
+
+    # -- chart-specific depth (change order 11) ------------------------------------------------------------------
+    @cached_property
+    def depth(self) -> tuple[Context, list[dict]]:
+        ctx = Context(self.chart, self.today, load_settings())
+        return ctx, depth_houses.analyse(ctx)
+
+    def lines(self, *path, **values) -> str:
+        """A template of the depth phrases."""
+        node = depth_section.phrases()
+        for key in path:
+            node = node[key]
+        return node[self.lang].format(**values)
+
+    def placed_of(self, n: int) -> tuple[str, int]:
+        lord = lord_of(self.chart, n)
+        return lord, self.house(lord)
+
+    def house_values(self, n: int) -> dict:
+        x = self.depth[1][n - 1]
+        lord = x["lord"]["planet"]
+        return {"h": self.house_name(n), "p": self.planet(lord), "placed": self.house_name(x["lord"]["house"]),
+                "sav": i18n.num(x["sav"], self.lang), "v": self.lines("value", x["verdict"])}  # fmt: skip
+
+    def houses_of(self, planet: str) -> str:
+        """The houses a period lord brings forward: where it stands and what it rules."""
+        ruled = [n for n in range(1, 13) if lord_of(self.chart, n) == planet]
+        names = [self.house_name(n) for n in dict.fromkeys([self.house(planet), *ruled])]
+        joiner = {"mr": " आणि ", "hi": " और ", "en": " and "}[self.lang]
+        return names[0] if len(names) == 1 else f"{', '.join(names[:-1])}{joiner}{names[-1]}"
+
+    def one_house(self, planet: str) -> bool:
+        ruled = [n for n in range(1, 13) if lord_of(self.chart, n) == planet]
+        return set(ruled) <= {self.house(planet)}
+
+    def led(self, planet: str, text: str) -> str:
+        """`text` said with where the planet it rests on stands."""
+        lead = self.lines("line", "house_lead", p=self.planet(planet), placed=self.house_name(self.house(planet)))
+        return self.lines("line", "lead", lead=lead, text=text)
 
     # -- small tools ---------------------------------------------------------------------------------------------
     def order(self, *parts) -> int:
@@ -372,6 +441,14 @@ class _Composer:
                     continue
                 if text := self.pick(item.key, item.band, section, own):
                     self.factors.update(dict.fromkeys(item.factors, section))
+                    # a sentence that names neither a planet nor a house is said with the placement it rests on
+                    if not self.anchored:
+                        pass
+                    elif item.key.startswith("sav_house_"):
+                        text = self.led(lord_of(self.chart, int(item.key.rsplit("_", 1)[1])), text)
+                    elif (item.key in PLACELESS or item.key.startswith("yoga_")) and item.planets:
+                        text = self.led(item.planets[0], text)
+                    self.trace.add(text, [f"c.lib.{item.key}.{item.band}", *(f"c.{f}" for f in item.factors)])
                     out.append((n, text, item))
         return [(text, item) for _, text, item in sorted(out, key=lambda row: row[0])]
 
@@ -393,6 +470,7 @@ class _Composer:
             if choices[i] not in self.used:
                 self.used.add(choices[i])
                 self.factors[f"sav:{n}"] = section
+                self.trace.add(choices[i], [f"c.house.{n}.combine.{kind}"])
                 return choices[i], self.why("sav", house=self.house_name(n))
         return "", ""
 
@@ -461,17 +539,31 @@ class _Composer:
         again = f"{key}:{matter}" in self.printed_types
         self.printed_types.add(f"{key}:{matter}")
         periods = window_text(windows, self.lang, window_horizon(self.today), self.today)
-        return self.say("time", f"{key}_again" if again else key).format(
+        line = self.say("time", f"{key}_again" if again else key).format(
             matter=self.say("matter", matter), periods=periods
         )
+        return self.trace.add(line, [f"c.window.{matter}.{key}"])
 
     def opener(self, area: str) -> str:
-        main = self.findings[f"{area}_overall"]
-        return self.phrase("areas", area, main.polarity).format(name=self.person.first_name)
+        house = config()["areas"][area]["houses"][0]
+        line = self.lines("report", "opener", name=self.person.first_name, **self.house_values(house))
+        x = self.depth[1][house - 1]
+        return self.trace.add(line, x["condition_ids"])
 
     def area_step(self, area: str) -> str:
+        """The action of the classical rule for where the area's lord stands; without a birth time (no such rule)
+        the area's own step, said with the placement."""
+        houses = config()["areas"][area]["houses"]
+        n = houses[-1] if area == "health_mind" else houses[0]  # health and personality both start at the lagna
+        x = self.depth[1][n - 1]
+        for rule in filter(None, map(classical.get, x["rule_ids"])):
+            action = (rule.get("action") or {}).get(self.lang, "")
+            if action and depth_section.usable(action, self.lang):
+                line = self.lines("report", "step", h=self.house_name(n), action=action)
+                return self.trace.add(line, x["condition_ids"], [rule["id"]])
         context = self.phrase("text", "long_hours") if area == "career" and self.person.hours_per_day >= 10 else ""
-        return self.phrase("areas", area, "action").format(context=context)
+        line = self.led(x["lord"]["planet"], self.phrase("areas", area, "action").format(context=context))
+        return self.trace.add(line, x["condition_ids"])
 
     def area(self, sid: str) -> list[Paragraph]:
         area = AREAS[sid]
@@ -481,11 +573,11 @@ class _Composer:
         limit = body_limit()
         if area == "personality":
             if self.chart.time_dependent:
-                notes.append(self.phrase("text", "unknown_time"))
+                notes.append(self.trace.add(self.phrase("text", "unknown_time"), ["c.time_unknown"]))
             if self.chart.lagna.near_border:
-                notes.append(self.phrase("text", "near_border"))
+                notes.append(self.trace.add(self.phrase("text", "near_border"), ["c.lagna.near_border"]))
         if sid == "health_mind" and (saturn := self.saturn()):
-            notes.append(saturn)
+            notes.append(self.trace.add(saturn, ["c.saturn.period"]))
             labels.append(self.say("basis", "saturn"))
         kind = SECTION_WINDOWS.get(sid)
         if kind:
@@ -497,7 +589,7 @@ class _Composer:
         if listed:
             spans = tuple((t.start, t.end) for t in listed)
             if spans in self.asked:  # the same dates stand above: say so, do not print them again
-                notes.append(self.say("time", "good_shared"))
+                pass  # no line only to say that there is nothing new to say
             else:
                 self.asked[spans] = matter
                 notes.append(self.timing_line("good", matter, listed))
@@ -508,7 +600,8 @@ class _Composer:
         if back and limit > 1:  # the fact is told already: refer back, do not read it anew
             what = self.why("lord", house=self.house_name(head_house),
                             placed=self.house_name(self.house(lord_of(self.chart, head_house))))  # fmt: skip
-            extra.append(self.say("back").format(title=self.phrase("titles", back), what=what))
+            line = self.say("back").format(title=self.phrase("titles", back), what=what)
+            extra.append(self.trace.add(line, [f"c.house.{head_house}.lord.{lord_of(self.chart, head_house)}"]))
             labels.append(self.say("basis", "back").format(what=what))
             limit -= 1
         sentences = self.take(self.area_items(area), sid, limit)
@@ -579,6 +672,9 @@ class _Composer:
         for i in sorted(range(len(choices)), key=lambda i: self.order(c.kind, c.planet, c.house, i)):
             text = capital(choices[i][self.lang].format(**values))
             if text not in self.used:
+                if not c.planet and c.house:
+                    text = self.led(lord_of(self.chart, c.house), text)
+                self.trace.add(text, [f"c.qa.{c.kind}.{c.planet or ''}.{c.house or ''}"])
                 return text, factor, self.say("basis", key).format(**values)
         return "", factor, ""
 
@@ -626,6 +722,9 @@ class _Composer:
             answer = ""
         else:
             answer = self.say("open")
+        asked = [f"c.question.{kind or chosen}", *(f"c.house.{n}.lord.{lord_of(self.chart, n)}"
+                                                   for n in (qa.TYPES[kind][0][:1] if kind else ()))]  # fmt: skip
+        self.trace.add(answer, asked)
         # 3. timing
         notes: list[str] = []
         printed = list(good)
@@ -655,7 +754,7 @@ class _Composer:
         limit = body_limit() - len(notes) - (1 if self.chart.time_dependent else 0)
         body: list[str] = []
         if kind == "business" and limit > 1:
-            body.append(self.say("lean", qa.lean(self.chart)))
+            body.append(self.trace.add(self.say("lean", qa.lean(self.chart)), asked))
             limit -= 1
         picked = 0
         cares = [c for c in found if c.care]
@@ -697,6 +796,7 @@ class _Composer:
             needs = needs or [self.say("verdict", kind, "needs")]
             joint = {"mr": "; तसेच ", "hi": "; साथ ही ", "en": "; also "}[lang]
             answer = self.say("verdict", kind, result).format(needs=joint.join(needs))
+            answer = self.led(lord_of(self.chart, qa.TYPES[kind][0][0]), answer)
         periods = [t for t in [*good, *care] if t.dasha]
         if self.chart.time_dependent:
             labels.append(self.say("basis", "provisional"))
@@ -706,12 +806,83 @@ class _Composer:
             labels.append(self.say("basis", "dasha").format(dashas=", ".join(names)))
         else:
             labels.append(self.say("basis", "transit"))
+        # what was told of the dates and the choice of topic rests on the question and the chart's windows
+        for note in notes:
+            if not self.trace.find(note):
+                self.trace.add(note, [f"c.window.{matter}.asked"])
+        self.trace.add(answer, asked)
         # 4. one practical step
         step = self.say("step", "money_trading" if chosen == "trading" else kind or chosen)
+        primary = qa.TYPES[kind][0][0] if kind else depth_section.CATEGORY_HOUSE.get(question.category, 1)
+        step = self.led(lord_of(self.chart, primary), step)
+        self.trace.add(step, asked)
         paragraphs = self.assemble(answer, body, step, labels, notes=notes)
+        at = len(paragraphs) - 2 if labels else len(paragraphs) - 1  # before the step
+        paragraphs[at:at] = self.situation(kind, question, primary)
         title = f"{self.phrase('titles', 'question')}: {question.text}"
         return Section(id=f"question_{number}", title=title, paragraphs=paragraphs, topic=chosen, choices=choices,
                        qtype=kind or "")  # fmt: skip
+
+    def situation(self, kind: str | None, question: Question, primary: int) -> list[Paragraph]:
+        """S9: what the person told of their work and goal, what in the chart supports that plan and what asks for
+        care; with nothing told, what detail would help."""
+        person = self.person
+        told = [i18n.t(person.activity, self.lang)] if person.activity != "other" else []
+        told += [person.job_title] if person.job_title else []
+        known = i18n.strings()[self.lang]  # the form's codes; anything else a client sends is not printed
+        goals = [known[g] for g in person.goals if g.startswith("goal_") and g in known][:2]
+        goals += [person.goals_text.strip().rstrip(".।")] if person.goals_text.strip() else []
+        if goals:
+            told.append(self.lines("report", "goal", goal=", ".join(goals)))
+        lord = lord_of(self.chart, primary)
+        cond = [f"c.question.{kind or question.category}", f"c.house.{primary}.lord.{lord}",
+                f"c.house.{primary}.lord_in.{self.house(lord)}"]  # fmt: skip
+        if told:
+            line = self.lines("report", "situation", what="; ".join(told), **self.house_values(primary))
+            out = [self.trace.add(line, [*cond, "c.user.work"])]
+        else:
+            out = [self.trace.add(self.lines("report", "need_detail"), ["c.user.no_work_or_goal"])]
+        houses = self.depth[1]
+        spoken = qa.TYPES[kind][0][:3] if kind else (primary,)
+        ranked = sorted(spoken, key=lambda n: -houses[n - 1]["score"])
+        for key, n, on in (("supports", ranked[0], houses[ranked[0] - 1]["verdict"] != "mild"),
+                           ("challenges", ranked[-1], houses[ranked[-1] - 1]["verdict"] != "strong")):  # fmt: skip
+            if on and (len(ranked) > 1 or key == "supports" or houses[n - 1]["verdict"] == "mild"):
+                out.append(self.trace.add(self.lines("report", key, **self.house_values(n)),
+                                          houses[n - 1]["condition_ids"]))  # fmt: skip
+        if self.dasha:
+            ctx = self.depth[0]
+            major, sub = self.dasha[0], self.dasha[1]
+            row = depth_section.agreed(self.chart, depth_periods.antardasha_row(ctx, major.lord, sub), self.tones)
+            label = i18n.dasha_label([major.lord, sub.lord], self.lang)
+            line = self.lines("report", "running", dasha=label, v=self.lines("value", row["verdict"]))
+            out.append(self.trace.add(line, row["condition_ids"], row["rule_ids"]))
+        keys = {"career_direction": ("amatyakaraka",), "job_change": ("amatyakaraka",),
+                "business": ("amatyakaraka",), "marriage": ("darakaraka", "upapada")}.get(kind or "", ())  # fmt: skip
+        karakas: list[Paragraph] = []
+        if keys:
+            jaimini = depth_natal.jaimini_layer(self.depth[0])
+            items = {k["karaka"]: k for k in jaimini["karakas"]} | jaimini["points"]
+            for key in keys:
+                if key not in items:
+                    continue
+                x = items[key]
+                who = (self.planet(x["planet"]) if "planet" in x else i18n.sign(x["sign"], self.lang))
+                who = f"{who}, {self.house_name(x['house'])}" if not self.chart.time_dependent else who
+                for rule in filter(None, map(classical.get, x["rule_ids"])):
+                    text = (rule.get("text") or {}).get(self.lang, "")
+                    if text and text not in self.used and depth_section.usable(text, self.lang):
+                        self.used.add(text)
+                        line = self.lines("report", "karaka", name=self.lines("value", key), p=who, text=text)
+                        self.trace.add(line, x["condition_ids"], [rule["id"]])
+                        karakas.append(Paragraph(text=line, kind=SITUATION))
+                        break
+        # two sentences of reading and one of the karakas: what was told, then what the chart says to it
+        rest = [x.rstrip(".।") for x in out[1:]]
+        if self.lang == "en":  # after a semicolon the sentence goes on
+            rest = rest[:1] + [x[:1].lower() + x[1:] for x in rest[1:]]
+        joined = [out[0]] + (["; ".join(rest) + stop_of(self.lang)] if rest else [])
+        return [Paragraph(text=" ".join(joined), kind=SITUATION), *karakas]
 
     def varga_condition(self, kind: str | None, found: list[qa.Condition]) -> qa.Condition | None:
         """What the type's divisional chart says: a true condition of the map, else where the first primary lord
@@ -732,18 +903,14 @@ class _Composer:
         self.used = used
         return factor
 
-    def month_step(self) -> str:
-        steps = self.words["month_steps"]
-        self.steps_told += 1
-        return steps[(self.steps_told - 1) % len(steps)]
-
     def transit_plan(self) -> list[Paragraph]:
         """Twelve months from the report's tones (transits over the Moon sign), each with its own step."""
         out = []
         for month in self.report.months:
-            text = self.phrase("text", "month_transit").format(
-                span=i18n.month_year(month.start, self.lang), tone=self.phrase("tone", month.tone))  # fmt: skip
-            out.append(Paragraph(text=f"{text} {self.month_step()}"))
+            text = self.lines("report", "month_moon", sign=i18n.sign(self.chart.moon_sign, self.lang),
+                              span=i18n.month_year(month.start, self.lang),
+                              tone=self.phrase("tone", month.tone))  # fmt: skip
+            out.append(Paragraph(text=self.trace.add(text, [f"c.month.moon.{self.chart.moon_sign}"])))
         return out
 
     def transit_years(self) -> list[Paragraph]:
@@ -751,28 +918,30 @@ class _Composer:
         out = []
         saturn = [(t.start, t.end) for t in self.report.saturn]
         for year in year_tones(self.chart, self.today, saturn):
-            text = self.phrase("text", "year_transit").format(
-                start=i18n.month_year(year.start, self.lang), end=i18n.month_year(year.end, self.lang),
-                tone=self.phrase("tone", year.tone))  # fmt: skip
-            out.append(Paragraph(text=f"{text} {self.month_step()}"))
+            span = f"{i18n.month_year(year.start, self.lang)} - {i18n.month_year(year.end, self.lang)}"
+            text = self.lines("report", "month_moon", sign=i18n.sign(self.chart.moon_sign, self.lang), span=span,
+                              tone=self.phrase("tone", year.tone))  # fmt: skip
+            out.append(Paragraph(text=self.trace.add(text, [f"c.year.moon.{self.chart.moon_sign}"])))
         return out
 
     def plan(self) -> list[Paragraph]:
         """One paragraph for each month: tone, then focus and habit of the running period, or a step of its own."""
         if self.chart.time_dependent:
             return self.transit_plan()
-        out = []
-        told: dict[str, int] = {}
+        out, before = [], None
         for month in self.report.months:
             lord = month.dasha[-1]
-            told[lord] = told.get(lord, 0) + 1
-            span, tone = i18n.month_year(month.start, self.lang), self.phrase("tone", month.tone)
-            if told[lord] == 1:
-                text = self.words["month_line"].format(
-                    span=span, tone=tone, focus=self.phrase("focus", lord), habit=self.phrase("habit", lord))
-            else:  # the same advice is not repeated in a second month
-                text = self.words["month_again"].format(span=span, tone=tone, step=self.month_step())
-            out.append(Paragraph(text=text + self.plan_dates(month, not out)))
+            # the same period as the month before: its houses are told already
+            key = "month_same" if month.dasha == before else "month_one" if self.one_house(lord) else "month"
+            text = self.lines("report", key,
+                              span=i18n.month_year(month.start, self.lang),
+                              dasha=i18n.dasha_label(month.dasha, self.lang),
+                              tone=self.phrase("tone", month.tone), houses=self.houses_of(lord))  # fmt: skip
+            self.trace.add(text, [f"c.month.pd.{lord}", f"c.{lord}.house.{self.house(lord)}"])
+            before = month.dasha
+            dated = self.plan_dates(month, not out)
+            self.trace.add(dated, [f"c.month.pd.{lord}"])
+            out.append(Paragraph(text=text + dated))
         return out
 
     def plan_dates(self, month: Timing, first: bool) -> str:
@@ -789,14 +958,15 @@ class _Composer:
                 key = "plan_change" if change.tone != tone else "plan_change_same"
                 out.append(self.phrase("text", key).format(dasha=label, **values))
             elif change.tone != tone:
-                out.append(self.phrase("text", "plan_tone_change").format(**values))
+                line = self.phrase("text", "plan_tone_change").format(**values)
+                out.append(self.led(change.dasha[-1], line))
             lords, tone = change.dasha, change.tone
         return "".join(f" {s}" for s in out)
 
     def coming_years(self) -> list[Paragraph]:
         if self.chart.time_dependent:
             return self.transit_years()
-        out, lords = [], []
+        out = []
         after = self.report.months[-1].end
         horizon = add_years(self.today, COMING_YEARS)
         for phase in coming_phases(self.tones, self.today, after):
@@ -804,18 +974,16 @@ class _Composer:
             end = i18n.month_year(phase.end, self.lang)
             if phase.end > horizon:
                 end = f"{end} [{self.phrase('text', 'continues')}]"
-            key = "phase_again" if lord in lords else "phase_line"
-            lords.append(lord)
-            text = self.phrase("text", key).format(
-                start=i18n.month_year(phase.start, self.lang), end=end,
-                tone=self.phrase("tone", phase.tone), focus=self.phrase("focus", lord),
-            )  # fmt: skip
-            label = i18n.dasha_label(phase.dasha, self.lang)
-            out.append(Paragraph(text=f'{text} {self.phrase("text", "phase_dasha").format(dasha=label)}'))
+            key = "phase_one" if self.one_house(lord) else "phase"
+            text = self.lines("report", key, start=i18n.month_year(phase.start, self.lang), end=end,
+                              dasha=i18n.dasha_label(phase.dasha, self.lang),
+                              tone=self.phrase("tone", phase.tone), houses=self.houses_of(lord))  # fmt: skip
+            self.trace.add(text, [f"c.dasha.{lord}", f"c.{lord}.house.{self.house(lord)}"])
+            out.append(Paragraph(text=text))
         return out
 
     def planets_now(self) -> Section:
-        section = transit_section(self.chart, self.report, self.person, self.lang)
+        section = transit_section(self.chart, self.report, self.person, self.lang, self.trace)
         by_planet: dict[str, list[Paragraph]] = {}
         for p in (p for p in section.paragraphs if not p.kind):
             by_planet.setdefault(p.planet, []).append(p)
@@ -824,6 +992,8 @@ class _Composer:
         def add(target: Paragraph, planet: str, reference: str) -> None:
             item = self.transit_item(planet, reference)
             if text := self.pick(item.key, item.band, "planets_now"):
+                text = self.led(planet, text)
+                self.trace.add(text, [f"c.transit.{planet}.{item.key}"])
                 target.text = f"{target.text} {text}"
 
         for planet, paragraphs in by_planet.items():
@@ -862,6 +1032,14 @@ class _Composer:
                 line = s.paragraphs[-1]
                 line.text = f"{line.text.removesuffix(stop)}; {note}{stop}"
 
+    def attach_links(self, sections: list[Section]) -> None:
+        """Every reading sentence with what it rests on; one with nothing behind it keeps empty ids (S10)."""
+        for section in sections:
+            if section.id == "closing":  # the sign-off is not a reading
+                continue
+            for paragraph in (p for p in section.paragraphs if p.kind != "basis"):
+                paragraph.links = [(x, *(self.trace.find(x) or ([], []))) for x in split_sentences(paragraph.text)]
+
     def once_only(self, sections: list[Section]) -> None:
         """No sentence appears twice in one report."""
         seen: set[str] = set()
@@ -869,8 +1047,8 @@ class _Composer:
             kept = []
             for paragraph in section.paragraphs:
                 fresh = []
-                for sentence in [paragraph.text] if paragraph.kind else SENTENCE_END.split(paragraph.text):
-                    if paragraph.kind or sentence not in seen:
+                for sentence in [paragraph.text] if paragraph.kind == "basis" else SENTENCE_END.split(paragraph.text):
+                    if paragraph.kind == "basis" or sentence not in seen:
                         seen.add(sentence)
                         fresh.append(sentence)
                 if fresh:
@@ -895,13 +1073,15 @@ class RulesNarrator:
             for s in sections:
                 if s.id in ("plan_12m", "coming_years", "planets_now") or s.id.startswith("question_"):
                     if not told:
-                        s.paragraphs[0].text = f'{composer.phrase("text", "unknown_dates")} {s.paragraphs[0].text}'
+                        note = composer.trace.add(composer.phrase("text", "unknown_dates"), ["c.time_unknown"])
+                        s.paragraphs[0].text = f"{note} {s.paragraphs[0].text}"
                         told = True
                     elif s.id == "planets_now":  # its basis line is there already
                         line, stop = s.paragraphs[-1], stop_of(lang)
                         line.text = f'{line.text.removesuffix(stop)}; {composer.say("basis", "provisional")}{stop}'
                     elif not s.id.startswith("question_"):
                         s.paragraphs += composer.basis_line([composer.say("basis", "provisional")])
+        composer.attach_links(sections)
         return Analysis(sections=[s for s in sections if not only or s.id in only])
 
 

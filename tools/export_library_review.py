@@ -13,6 +13,7 @@ import yaml  # noqa: E402
 
 from backend.narrator.library import BANDS, expected_keys  # noqa: E402
 from backend.narrator.library import ROOT as CONTENT  # noqa: E402
+from engine.depth import rules  # noqa: E402
 
 OUT = ROOT / "docs" / "review"
 TITLES = {
@@ -50,10 +51,30 @@ def markdown(lang: str) -> str:
     return "\n".join(lines) + "\n"
 
 
+CLASSICAL_HEADER = {
+    "mr": "# शास्त्रीय नियम (क्रम ११) तपासणी\n\nप्रत्येक नियमाचा मजकूर आणि कृती; संदर्भ व वाचन-स्थिती कंसात.",
+    "hi": "# शास्त्रीय नियम (क्रम ११) जाँच\n\nहर नियम का पाठ और कृति; संदर्भ और पढ़ने की स्थिति कोष्ठक में।",
+}
+
+
+def classical(lang: str) -> str:
+    """The classical rule data (bhava lords, nakshatra, Jaimini, avastha, dasha results) in one language."""
+    lines = [CLASSICAL_HEADER[lang]]
+    for name in rules.FILES:
+        lines += ["", f"## {name}", ""]
+        for r in rules.load(name):
+            src = r.get("source") or {}
+            where = f"{src.get('work')} {src.get('chapter')}.{src.get('verses') or '-'}, {src.get('status')}"
+            lines.append(f"- [{r['id']}] {r['text'][lang]} -> {(r.get('action') or {}).get(lang, '')} ({where})")
+    return "\n".join(lines) + "\n"
+
+
 def main(argv: list[str]) -> int:
     stale = []
-    for lang in ("mr", "hi"):
-        path, text = OUT / f"library_{lang}.md", markdown(lang)
+    pages = [(f"library_{lang}.md", markdown(lang)) for lang in ("mr", "hi")]
+    pages += [(f"classical_rules_{lang}.md", classical(lang)) for lang in ("mr", "hi")]
+    for name, text in pages:
+        path = OUT / name
         if "--check" in argv:
             if not path.exists() or path.read_text(encoding="utf-8") != text:
                 stale.append(path.name)

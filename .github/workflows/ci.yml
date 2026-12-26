@@ -41,6 +41,7 @@ jobs:
       - run: python tools/export_library_review.py --check
       - run: python tools/export_free_review.py --check
       - run: python tools/export_rules_review.py --check
+      - run: python tools/export_specific_samples.py --check
 
   flutter:
     runs-on: ubuntu-latest

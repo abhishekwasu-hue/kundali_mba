@@ -106,7 +106,7 @@ summary:
   birth_unknown_none: {mr: "जन्मवेळ माहीत नसल्याने लग्न, चंद्र रास आणि नक्षत्र निश्चित सांगता येत नाही.", hi: "जन्म समय पता न होने से लग्न, चंद्र राशि और नक्षत्र निश्चित नहीं बताए जा सकते।", en: "Without a birth time the lagna, the Moon sign and the nakshatra cannot be fixed."}
   strengths_head: {mr: "तुमच्या तीन ताकदी", hi: "आपकी तीन ताकतें", en: "Three strengths"}
   strength:
-    - {mr: "{h} हे तुमच्या कुंडलीत सर्वाधिक आधार मिळालेले क्षेत्र आहे: {meaning}.", hi: "{h} आपकी कुंडली में सबसे अधिक सहारा पाने वाला क्षेत्र है: {meaning}।", en: "The {h} has the most support in your chart. It stands for this: {meaning}."}
+    - {mr: "{h} हे तुमच्या कुंडलीत सर्वाधिक आधार मिळालेले क्षेत्र आहे: {meaning}.", hi: "{h} आपकी कुंडली में सबसे अधिक सहारा पाने वाला क्षेत्र है: {meaning}।", en: "The {h} has the most support in your chart; it stands for this: {meaning}."}
     - {mr: "त्यानंतर {h} बळकट दिसते; यात {meaning} येतात.", hi: "इसके बाद {h} मज़बूत दिखता है; इसमें {meaning} आते हैं।", en: "Next comes the {h}, which covers {meaning}."}
     - {mr: "तिसरा आधार {h} देते, म्हणजेच {meaning}.", hi: "तीसरा सहारा {h} से मिलता है, यानी {meaning}।", en: "A third support is the {h}, meaning {meaning}."}
   now_head: {mr: "सध्याचा काळ", hi: "अभी का समय", en: "The time you are in"}
@@ -132,7 +132,7 @@ summary:
     health_mind: {mr: "आपल्या दिनक्रमातील एक लहान सवय ठरवून ती रोज पाळा.", hi: "अपनी दिनचर्या की एक छोटी आदत तय करें और उसे रोज़ निभाएँ।", en: "Pick one small habit for your day and keep to it."}
 vargas:
   d9_lagna: {mr: "नवमांश लग्न {sign} आहे आणि त्याचा स्वामी {p} नवमांशाच्या {h} स्थानात आहे.", hi: "नवांश लग्न {sign} है और इसका स्वामी {p} नवांश के {h} भाव में है।", en: "The Navamsa lagna is {sign}, and its lord {p} sits in house {h} of the Navamsa."}
-  d9_vargottama: {mr: "दोन्ही कुंडल्यांत एकाच राशीत (वर्गोत्तम) असलेले: {list}; यांची स्थिती दृढ मानली जाते.", hi: "दोनों कुंडलियों में एक ही राशि में (वर्गोत्तम) हैं: {list}; इनकी स्थिति पक्की मानी जाती है।", en: "Vargottama, in the same sign in both charts: {list}. Such a placing is read as steady."}
+  d9_vargottama: {mr: "दोन्ही कुंडल्यांत एकाच राशीत (वर्गोत्तम) असलेले: {list}; यांची स्थिती दृढ मानली जाते.", hi: "दोनों कुंडलियों में एक ही राशि में (वर्गोत्तम) हैं: {list}; इनकी स्थिति पक्की मानी जाती है।", en: "Vargottama, in the same sign in both charts: {list}; such a placing is read as steady."}
   d9_no_vargottama: {mr: "या कुंडलीत कोणताही ग्रह वर्गोत्तम नाही.", hi: "इस कुंडली में कोई ग्रह वर्गोत्तम नहीं है।", en: "No planet is vargottama in this chart."}
   d9_kendra: {mr: "नवमांशाच्या केंद्र स्थानांत {list} आहेत, म्हणून विवाह आणि आंतरिक बळाच्या वाचनात त्यांना महत्त्व आहे.", hi: "नवांश के केंद्र भावों में {list} हैं, इसलिए विवाह और भीतरी बल के विवेचन में इनका महत्व है।", en: "In the Navamsa kendras stand {list}, so they weigh in reading marriage and inner strength."}
   d9_better: {mr: "जन्मकुंडलीपेक्षा नवमांशात {list} यांची राशीस्थिती सुधारते.", hi: "जन्म कुंडली की तुलना में नवांश में {list} की राशि स्थिति बेहतर होती है।", en: "Compared with the birth chart, the sign dignity of {list} improves in the Navamsa."}

@@ -13,11 +13,13 @@ import yaml
 
 from backend import i18n
 from backend.findings import Report
-from backend.findings.scoring import planet_strength
+from backend.findings.scoring import lord_of, planet_strength
 from backend.findings.windows import window_horizon
+from backend.narrator import depth_section
 from backend.narrator.composer import _Composer, capital, window_text
 from backend.narrator.qa import Facts
 from backend.narrator.schema import Person
+from backend.narrator.trace import Trace
 from engine.constants import SEVEN
 from engine.models import Chart
 from engine.partb import PartB, compute_part_b
@@ -48,6 +50,7 @@ class _Writer:
     def __init__(self, chart: Chart, report: Report, lang: str, partb: PartB) -> None:
         self.chart, self.report, self.lang, self.b = chart, report, lang, partb
         self.today = report.as_of
+        self.trace: Trace | None = None
 
     def say(self, *path, **values) -> str:
         node = phrases()
@@ -96,7 +99,10 @@ class _Writer:
     def strengths(self) -> list[str]:
         """The three houses the body's house table scores highest."""
         # a house the house table says needs effort is never called a strength while others are left
-        ranked = sorted(range(1, 13), key=lambda h: (needs_effort(self.chart, h), -self.report.house_scores[h - 1], h))
+        # nor is one the twelve-house table reads as mild
+        verdicts = depth_section.house_verdicts(self.chart, self.today)
+        ranked = sorted(range(1, 13), key=lambda h: (needs_effort(self.chart, h), verdicts[h] == "mild",
+                                                     -self.report.house_scores[h - 1], h))  # fmt: skip
         ranked = ranked[:3]
         return [self._strength(i, h) for i, h in enumerate(ranked)]
 
@@ -104,7 +110,7 @@ class _Writer:
         meaning = phrases()["houses"][house - 1][self.lang]
         meaning = meaning[:1].lower() + meaning[1:] if self.lang == "en" else meaning
         text = phrases()["summary"]["strength"][i][self.lang]
-        return text.format(h=i18n.house(house, self.lang), meaning=meaning)
+        return self.placed(lord_of(self.chart, house), text.format(h=i18n.house(house, self.lang), meaning=meaning))
 
     def birth_line(self) -> str:
         """Without a birth time only what holds all day is named, as in the panchang table below it."""
@@ -137,17 +143,42 @@ class _Writer:
                 now.append(self.say("summary", "window_provisional"))
         else:
             now.append(self.say("summary", "no_window"))
-        now.append(self.saturn())
+        now.append(self.placed("saturn", self.saturn()))
         scores = self.report.house_scores
         areas = sorted(ACTION_HOUSES, key=lambda a: (scores[ACTION_HOUSES[a] - 1], list(ACTION_HOUSES).index(a)))
         confirm = [self.say("summary", "confirm")] if b.sensitivity.confirm_birth_time else []
-        actions = [self.say("summary", "action", a) for a in areas[: 3 - len(confirm)]] + confirm
+        actions = [self.action(a) for a in areas[: 3 - len(confirm)]] + confirm
         groups = [
             {"heading": self.say("summary", "strengths_head"), "lines": self.strengths()},
             {"heading": self.say("summary", "now_head"), "lines": now},
             {"heading": self.say("summary", "actions_head"), "lines": actions},
         ]
         return self.block("summary", [first], groups)
+
+    def action(self, area: str) -> str:
+        """The step of an area, said with the placement of the lord it turns on."""
+        house = ACTION_HOUSES[area]
+        lord = lord_of(self.chart, house)
+        placed = self.chart.houses[0].sign
+        placed = (self.chart.planets[lord].sign - placed) % 12 + 1
+        lead = depth_section.phrases()["line"]["house_lead"][self.lang].format(
+            p=self.p(lord), placed=i18n.house(placed, self.lang))  # fmt: skip
+        line = depth_section.phrases()["line"]["lead"][self.lang].format(
+            lead=lead, text=self.say("summary", "action", area))  # fmt: skip
+        if self.trace is not None:
+            self.trace.add(line, [f"c.house.{house}.lord.{lord}", f"c.house.{house}.lord_in.{placed}"])
+        return line
+
+    def placed(self, planet: str, text: str) -> str:
+        """`text` said with where the planet it turns on stands (change order 11, S10)."""
+        base = self.chart.moon_sign if self.chart.time_dependent else self.chart.houses[0].sign
+        house = (self.chart.planets[planet].sign - base) % 12 + 1
+        lead = depth_section.phrases()["line"]["house_lead"][self.lang].format(
+            p=self.p(planet), placed=i18n.house(house, self.lang))  # fmt: skip
+        line = depth_section.phrases()["line"]["lead"][self.lang].format(lead=lead, text=text)
+        if self.trace is not None:
+            self.trace.add(line, [f"c.{planet}.house.{house}"])
+        return line
 
     def saturn(self) -> str:
         """The Saturn period on the report date: running, in a break between two passes, or none."""
@@ -223,8 +254,8 @@ class _Writer:
             lines = [lagna]
             if name == "d9":
                 same = [self.p(x) if x != "lagna" else i18n.name("terms", "lagna", lang) for x in d.vargottama]
-                lines.append(self.say("vargas", "d9_vargottama", list=", ".join(same)) if same
-                             else self.say("vargas", "d9_no_vargottama"))  # fmt: skip
+                lines.append(self.placed(varga.lagna_lord, self.say("vargas", "d9_vargottama", list=", ".join(same))
+                             if same else self.say("vargas", "d9_no_vargottama")))  # fmt: skip
             else:
                 lines.append(self.say("vargas", "d10_tenth", p=self.p(varga.tenth_lord),
                                       h=self.n(varga.tenth_lord_house)))  # fmt: skip
@@ -253,7 +284,7 @@ class _Writer:
     # -- B5 ------------------------------------------------------------------------------------------------------
     def doshas(self) -> dict:
         m, k = self.b.mangal, self.b.kalsarpa
-        mangal = [self.say("doshas", "mangal", m.status or "unknown")]
+        mangal = [self.placed("mars", self.say("doshas", "mangal", m.status or "unknown"))]
         rules = []
 
         def named(ids: list[str]) -> str:
@@ -277,6 +308,7 @@ class _Writer:
             kalsarpa = [self.say("doshas", "kalsarpa", "partial", list=self.planets(k.outside))]
         else:
             kalsarpa = [self.say("doshas", "kalsarpa", k.status or "unknown")]
+        kalsarpa[0] = self.placed("rahu", kalsarpa[0])
         kalsarpa.append(self.say("doshas", "later"))
         return self.block("doshas", groups=[
             {"heading": i18n.name("terms", "mangal_dosha", self.lang), "lines": mangal},
@@ -425,14 +457,27 @@ def needs_effort(chart: Chart, house: int) -> bool:
     return _house_band(chart.sav_by_sign[_sign_of(chart, house)]) == "attention"
 
 
-def build(chart: Chart, report: Report, lang: str, yoga_rows: list[dict], source, vastu: bool = False) -> dict:
+# blocks of chart readings; the others are reference text (legend, glossary, traditional practices)
+INTERPRETIVE = ("summary", "birth_time", "vargas", "doshas", "dasha_life")
+
+
+def build(
+    chart: Chart, report: Report, lang: str, yoga_rows: list[dict], source, vastu: bool = False,
+    trace: Trace | None = None,
+) -> dict:  # fmt: skip
     """{"version", "blocks"} for part1; `yoga_rows` (the body's yogas) are completed in place."""
     writer = _Writer(chart, report, lang, compute_part_b(chart, report.as_of))
+    writer.trace = trace
     writer.yoga_rows(yoga_rows, source)
     blocks = [writer.summary(), writer.birth_time(), writer.panchang(), writer.houses(), writer.vargas(),
               writer.doshas(), writer.dasha_life(), writer.remedies(), writer.vastu() if vastu else None,
               writer.glossary()]  # fmt: skip
-    return {"version": 1, "blocks": [b for b in blocks if b]}
+    blocks = [b for b in blocks if b]
+    if trace is not None:
+        for block in (b for b in blocks if b["id"] in INTERPRETIVE):
+            for line in [*block["lines"], *(x for g in block["groups"] for x in g["lines"])]:
+                trace.add(line, [f"c.partb.{block['id']}"])
+    return {"version": 1, "blocks": blocks}
 
 
 def confidence_sections(sensitivity: Sensitivity) -> set[str]:
