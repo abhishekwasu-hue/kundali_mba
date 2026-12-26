@@ -14,9 +14,10 @@ from backend.app.schemas import BirthData
 from backend.app.service import compute
 from backend.narrator import audit, qa
 from backend.narrator import questions as topics
-from backend.narrator.composer import SENTENCE_END, RulesNarrator, _Composer, phrases
+from backend.narrator.composer import SENTENCE_END, RulesNarrator, _Composer
 from backend.narrator.schema import Person, Question
 from backend.narrator.validator import validate
+from backend.narrator.wording import variants
 from engine.partb.yogas import rated_yogas
 
 AS_OF = date(2026, 12, 24)
@@ -66,7 +67,8 @@ def test_rpt01_a_question_about_time_gets_a_computed_answer_first(lang, text, ki
     for who in BIRTHS:
         _, analysis = narrate(who, lang, (text, topic))
         said = sentences(analysis, "question_1")
-        assert {b for b, *_ in audit.matched(said[0], lang)} & {"verdict", "fields", "open"}, (who, said[0])
+        answers = {"verdict", "verdict_any", "fields", "open"}
+        assert {b for b, *_ in audit.matched(said[0], lang)} & answers, (who, said[0])
         times = [n for x in said for b, n, *_ in audit.matched(x, lang) if b == "time"]
         assert any(audit.window_statement(x, lang) for x in said) or {"none", "none_review"} & set(times), (who, said)
         if kind in ("year", "months") and "good" in times:
@@ -125,7 +127,10 @@ def test_rpt06_house_lines_follow_the_legend():
         for lang in LANGS:
             for row in build_part1(chart, transits, report, lang)["house_scores"]:
                 band = "strength" if row["sav"] >= 30 else "middle" if row["sav"] >= 25 else "attention"
-                assert row["line"].endswith(phrases()["house"][band][lang])  # led by the house lord's place
+                # one of the band's phrasings, then the reason in brackets
+                said = [x.split("{theme}")[0] for x in variants()[f"house_{band}"][lang]]
+                ends = [x.split("{theme}")[-1].rstrip(".।") for x in variants()[f"house_{band}"][lang]]
+                assert any(row["line"].startswith(a) and b in row["line"] for a, b in zip(said, ends, strict=True))
 
 
 def test_rpt07_each_yoga_is_listed_once():
@@ -148,9 +153,9 @@ def test_rpt09_no_advice_is_given_in_more_than_two_months(lang):
         person, analysis = narrate(who, lang)
         advice = Counter()
         for month, text in zip(report.months, section(analysis, "plan_12m"), strict=True):
-            assert text.startswith(f"{i18n.month_year(month.start, lang)}, {i18n.dasha_label(month.dasha, lang)}")
-            tone = phrases()["tone"][month.tone][lang]
-            rest = re.sub(r"^[;.।]\s*", "", text[text.index(tone) + len(tone) :])
+            label = f"{i18n.month_year(month.start, lang)}: "
+            assert text.startswith(label) and i18n.dasha_label(month.dasha, lang) in text
+            rest = re.sub(r"\s*\([^()]*(?:\([^()]*\))?[^()]*\)", "", text.removeprefix(label))
             advice.update(s for s in SENTENCE_END.split(rest) if s)  # a month may carry tone and period only
         assert max(advice.values()) <= 2, advice.most_common(3)
         assert "plan_12m" not in validate(analysis, lang, chart, transits, report, person)

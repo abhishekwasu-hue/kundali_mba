@@ -10,14 +10,17 @@ from pathlib import Path
 import yaml
 
 from backend import i18n
+from backend.findings.scoring import lord_of
 from backend.findings.windows import period_tone, tone_timeline
-from backend.narrator import qa
+from backend.narrator import guidance, qa
 from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips_in
 from backend.narrator.trace import Trace
 from backend.narrator.validator import contains, word_list
+from backend.narrator.wording import because
 from engine.constants import PLANETS
 from engine.depth import compute_depth, load_settings, rules, weigh
 from engine.depth import houses as depth_houses
+from engine.depth import natal as depth_natal
 from engine.depth.context import Context
 from engine.models import Chart
 
@@ -80,7 +83,8 @@ def question_houses(questions) -> list[int]:
 
 
 class _Writer:
-    def __init__(self, chart: Chart, depth: dict, lang: str, trace: Trace, questions) -> None:
+    def __init__(self, chart: Chart, depth: dict, lang: str, trace: Trace, questions, seed: str = "") -> None:
+        self.seed = seed
         self.chart, self.d, self.lang, self.trace, self.questions = chart, depth, lang, trace, questions
         self.seen: set[str] = set()
 
@@ -119,23 +123,33 @@ class _Writer:
         return {"caption": caption, "head": head, "rows": rows, "marked": list(marked)}
 
     def once(self, rule_ids, field: str = "text", polarity: str | None = None) -> tuple[str, list[str]]:
-        """(sentence, rule ids) of the most specific rule of the list that is not printed yet."""
+        """(sentence, rule ids) of the most specific rule of the list that is not printed yet, in the guidance
+        library's words where it has the rule."""
         found = [r for r in map(rules.get, rule_ids) if r and (polarity is None or r.get("polarity") == polarity)]
         for rule in sorted(found, key=lambda r: -len(r["when"])):
-            text = (rule.get(field) or {}).get(self.lang, "")
+            record = guidance.record(rule["id"])
+            text = ""
+            if record:
+                if (record["key"], field) in self.seen:
+                    continue
+                text = guidance.choose(record, "alt" if field == "text" else "actions", self.lang, self.seed)
+            text = text or (rule.get(field) or {}).get(self.lang, "")
             if text and text not in self.seen and usable(text, self.lang):
                 self.seen.add(text)
+                if record:
+                    self.seen.add((record["key"], field))
                 return _inline(text), [rule["id"]]
         return "", []
 
     def led(self, lead: str, rule_ids, conditions, field: str = "text", polarity: str | None = None) -> str:
+        """The rule's meaning first, what it rests on after it in brackets."""
         text, ids = self.once(rule_ids, field, polarity)
         if not text:
             return ""
-        return self.trace.add(self.say("line", "lead", lead=lead, text=text), conditions, ids)
+        return self.trace.add(because(text, lead, self.lang), conditions, ids)
 
     def act(self, lead: str, rule_ids, conditions) -> str:
-        return self.led(self.say("line", "act_lead", lead=lead), rule_ids, conditions, "action")
+        return self.led(lead, rule_ids, conditions, "action")
 
     # -- S1 ------------------------------------------------------------------------------------------------------
     def houses(self) -> dict | None:
@@ -151,16 +165,11 @@ class _Writer:
         for n in question_houses(self.questions):
             x = self.d["houses"][n - 1]
             lord = x["lord"]
-            values = {"h": self.h(n), "p": self.p(lord["planet"]), "placed": self.h(lord["house"]),
-                      "sign": i18n.sign(lord["sign"], self.lang), "sav": self.n(x["sav"]),
-                      "v": self.v(x["verdict"])}  # fmt: skip
-            line = self.say("line", "lord", **values)
-            lead = self.say("line", "house_lead", p=values["p"], placed=values["placed"])
-            lines = [self.trace.add(line[:1].upper() + line[1:], x["condition_ids"]),
-                     self.led(lead, x["rule_ids"], x["condition_ids"])]  # fmt: skip
+            lead = self.say("line", "placed_reason", p=self.p(lord["planet"]), placed=self.h(lord["house"]))
+            lines = [self.led(lead, x["rule_ids"], x["condition_ids"])]
             if n not in AREA_HOUSES:
-                lead = self.say("line", "act_for", h=self.h(n)).capitalize()
-                lines.append(self.act(lead, x["rule_ids"], x["condition_ids"]))
+                lines.append(self.act(self.say("report", "step_reason", h=self.h(n)), x["rule_ids"],
+                                      x["condition_ids"]))  # fmt: skip
             groups.append({"heading": self.h(n)[:1].upper() + self.h(n)[1:], "lines": [v for v in lines if v]})
         head = self.head("house", "sign", "sav", "in", "aspect", "lord", "lord_in", "verdict")
         note = []
@@ -174,13 +183,14 @@ class _Writer:
         if x["time_sensitive"] and self.chart.time_dependent:
             return None
         name = i18n.nakshatra(x["nakshatra"] - 1, self.lang)
-        values = {"nak": name, "pada": self.n(x["pada"]), "sign": i18n.sign(x["pada_navamsa_sign"], self.lang),
-                  "deity": phrases()["deity"][self.lang][x["nakshatra"] - 1]}  # fmt: skip
-        lead = self.say("line", "moon_lead", nak=name, p=values["pada"])
-        lines = [self.trace.add(self.say("line", "moon", **values), x["condition_ids"]),
-                 self.led(lead, x["rule_ids"], x["condition_ids"]),
+        facts = [("nakshatra", name), ("pada", self.n(x["pada"])),
+                 ("navamsa", i18n.sign(x["pada_navamsa_sign"], self.lang)),
+                 ("deity", phrases()["deity"][self.lang][x["nakshatra"] - 1])]  # fmt: skip
+        lead = self.say("line", "moon_lead", nak=name, p=self.n(x["pada"]))
+        lines = [self.led(lead, x["rule_ids"], x["condition_ids"]),
                  self.act(lead, x["rule_ids"], x["condition_ids"])]  # fmt: skip
-        return self.block("nakshatra", lines)
+        table = self.table(self.head("item", "value"), [[self.say("moon_table", k), v] for k, v in facts])
+        return self.block("nakshatra", lines, tables=[table])
 
     # -- S4 ------------------------------------------------------------------------------------------------------
     def answered_karakas(self) -> set[str]:
@@ -211,8 +221,9 @@ class _Writer:
                 continue
             text, ids = self.once(x["rule_ids"])
             if text:
-                line = self.say("line", "point", name=self.v(key), sign=i18n.sign(x["sign"], self.lang),
-                                h=self.h(x["house"]), text=text)  # fmt: skip
+                reason = self.say("line", "point_reason", name=self.v(key), sign=i18n.sign(x["sign"], self.lang),
+                                  h=self.h(x["house"]))  # fmt: skip
+                line = because(text, reason, self.lang)
                 lines.append(self.trace.add(line, x["condition_ids"], ids))
         return self.block("jaimini", lines, tables=[self.table(self.head("karaka", "planet", "degree", "sign"), rows)])
 
@@ -225,20 +236,19 @@ class _Writer:
         rows = [[self.p(p), self.v(by_planet[p]["avastha"]), self.v(self.d["strength"][p]["verdict"])]
                 for p in PLANETS]  # fmt: skip
         lines = []
-        for state in ("yuva", "kumara", "bala", "vriddha", "mrita"):
-            found = [a for a in by_planet.values() if a["avastha"] == state]
-            if found:
-                who = ", ".join(
-                    self.say("line", "who_untimed", p=self.p(a["planet"]), v=self.overall(a["planet"]))
-                    if self.chart.time_dependent else
-                    self.say("line", "who", p=self.p(a["planet"]), h=self.h(self.chart.planets[a["planet"]].house),
-                             v=self.overall(a["planet"]))
-                    for a in found
-                )  # fmt: skip
-                text, ids = self.once(found[0]["rule_ids"])
-                if text:
-                    conds = [c for a in found for c in a["condition_ids"]]
-                    lines.append(self.trace.add(self.say("line", "avastha", who=who, text=text), conds, ids))
+        chosen = [lord_of(self.chart, 1)]
+        if not self.chart.time_dependent:
+            chosen += [d.lord for d in self.chart.running_dasha(self.d["as_of"])[:1]]
+        for planet in dict.fromkeys(chosen):
+            a = by_planet[planet]
+            if self.chart.time_dependent:
+                who = self.say("line", "who_untimed", p=self.p(planet), v=self.overall(planet))
+            else:
+                who = self.say("line", "who", p=self.p(planet), h=self.h(self.chart.planets[planet].house),
+                               v=self.overall(planet))  # fmt: skip
+            text, ids = self.once(a["rule_ids"])
+            if text:
+                lines.append(self.trace.add(because(text, who, self.lang), a["condition_ids"], ids))
         return self.block("strength", lines, tables=[self.table(self.head("planet", "avastha", "verdict"), rows)])
 
     # -- S2 ------------------------------------------------------------------------------------------------------
@@ -290,10 +300,10 @@ class _Writer:
             if r["status"] == "current":
                 marked.append(len(out))
             out.append([i18n.dasha_label([r[k] for k in levels], self.lang), self.date(r["start"]),
-                        self.date(r["end"]), self.v(r["verdict"])])  # fmt: skip
-        return self.table(self.head("period", "from", "to", "tone"), out, marked=marked)
+                        self.date(r["end"]), self.v(r["verdict"]), self.themes(r)])  # fmt: skip
+        return self.table(self.head("period", "from", "to", "tone", "themes"), out, marked=marked)
 
-    def period_lines(self, row: dict, lord: str, label: str, full: bool = True) -> list[str]:
+    def period_lines(self, row: dict, lord: str, label: str) -> list[str]:
         ids, lead = row["condition_ids"], self.why(row, lord)
         lines = []
         for polarity in ("good", "mixed", "care"):
@@ -303,13 +313,10 @@ class _Writer:
                 lines.append(line)
         if not lines:
             return []
-        if full and (themes := self.themes(row)):
-            line = f"{self.under(lord, label)}: {self.say('line', 'themes', list=themes)}"
-            lines.append(self.trace.add(line, ids, row["rule_ids"]))
-        if full and row["conflict"]:
-            text = self.say("line", "conflict", label=self.under(lord, label), v=self.v(row["verdict"]))
-            lines.append(self.trace.add(text, ids, row["conflict"]["good"] + row["conflict"]["care"]))
-        lines.append(self.act(self.under(lord, label), row["rule_ids"], ids))
+        reason = self.under(lord, label)
+        if row["conflict"]:
+            reason += "; " + self.say("line", "conflict", v=self.v(row["verdict"]))
+        lines.append(self.act(reason, row["rule_ids"], ids))
         return [x for x in lines if x]
 
     def antardasha(self) -> dict | None:
@@ -331,26 +338,23 @@ class _Writer:
         for row in rows[:4]:
             label = i18n.dasha_label([row["md"], row["ad"], row["pd"]], self.lang)
             heading = f"{label}: {self.date(row['start'])} - {self.date(row['end'])}"
-            groups.append({"heading": heading, "lines": self.period_lines(row, row["pd"], label, full=False)})
+            groups.append({"heading": heading, "lines": self.period_lines(row, row["pd"], label)})
         return self.block("pratyantar", groups=groups, tables=[self.period_table(rows, ("md", "ad", "pd"))])
 
     # -- S6 ------------------------------------------------------------------------------------------------------
-    def because(self, theme: dict) -> str:
+    def because_of(self, theme: dict) -> str:
         out = []
         for c in theme["condition_ids"]:
             parts = c.split(".")
-            if parts[2] in ("md_lord", "ad_lord"):
-                out.append(self.say("why", parts[2], p=self.p(parts[3])))
-            else:
-                out.append(self.say("why", parts[2]))
-        return "; ".join(list(dict.fromkeys(out))[:3])
+            values = {"p": self.p(parts[3])} if parts[2] in ("md_lord", "ad_lord") else {}
+            out.append(self.say("why_short", parts[2], **values))
+        return ", ".join(list(dict.fromkeys(out))[:3])
 
     def timeline(self) -> dict:
         timed = not self.chart.time_dependent
-        rows, lines = [], []
+        rows = []
         matters = qa.phrases()["matter"]
         for y in self.d["timeline"]:
-            years = f"{self.n(y['start'].year)}-{self.n(y['end'].year)}"
 
             def transit(planet: str, y=y) -> str:
                 out = []
@@ -371,30 +375,30 @@ class _Writer:
                    ", ".join(phases) or "-", str(self.h(theme["house"]))]  # fmt: skip
             if timed:
                 row.insert(1, ", ".join(changes))
-                why = self.because(theme)
-                line = self.say("line", "theme_head", years=years, h=self.h(theme["house"]), why=why)
-                conds = list(theme["condition_ids"])
-                if active := list(dict.fromkeys(w["subject"] for w in y["windows"] if w["subject"] in matters)):
-                    names = ", ".join(matters[x][self.lang] for x in active)
-                    line = f"{line.rstrip('.।')}; {self.say('line', 'window', matter=names)}"
-                    conds += [f"c.year.window.{x}.{y['year']}" for x in active]
-                lines.append(self.trace.add(line, conds))
+                active = dict.fromkeys(w["subject"] for w in y["windows"] if w["subject"] in matters)
+                why = self.because_of(theme)
+                about = ", ".join(matters[x][self.lang] for x in active) or "-"
+                row += [self.trace.add(c, theme["condition_ids"]) for c in (why, about)]
             rows.append(row)
         keys = ["year", "jupiter", "saturn", "saturn_phase", "theme"]
         if timed:
             keys.insert(1, "dashas")
+            keys += ["why", "matters"]
         legend = self.say("report", "transit_legend")
-        return self.block("timeline", [legend, *lines] if timed else lines, tables=[self.table(self.head(*keys), rows)])
+        return self.block("timeline", [legend] if timed else [], tables=[self.table(self.head(*keys), rows)])
 
 
-def build(chart: Chart, as_of, lang: str, trace: Trace, questions=(), windows=(), tones=()) -> list[dict]:
+def build(
+    chart: Chart, as_of, lang: str, trace: Trace, questions=(), windows=(), tones=(), seed: str = ""
+) -> list[dict]:  # fmt: skip
     """The depth blocks in printing order."""
     depth = compute_depth(chart, as_of, windows=windows)
+    depth["as_of"] = as_of
     if not chart.time_dependent:
         tones = tones or tone_timeline(chart, as_of)
         for key in ("antardashas", "pratyantars"):
             depth[key] = [agreed(chart, row, tones) for row in depth[key]]
-    w = _Writer(chart, depth, lang, trace, questions)
+    w = _Writer(chart, depth, lang, trace, questions, seed)
     blocks = [w.houses(), w.nakshatra(), w.jaimini(), w.strength(), w.antardasha(), w.pratyantar(), w.timeline()]
     return [b for b in blocks if b]
 
@@ -410,10 +414,26 @@ def strength_factors(chart: Chart, lang: str) -> list[dict]:
     out = []
     for planet in PLANETS:
         found = weigh(chart, planet)
-        reasons = [{"label": say["factor"][f["id"].split(".")[2]][lang], "points": f["weight"]}
-                   for f in found["factors"]]  # fmt: skip
+        reasons = []
+        for f in found["factors"]:
+            name = f["id"].split(".")[2]
+            measured = f" {i18n.num(f["value"], lang)}" if name in ("shadbala", "ishta", "vimshopaka") else ""
+            reasons.append({"label": say["factor"][name][lang] + measured, "points": f["weight"]})
         out.append({"id": planet, "verdict": say["value"][found["verdict"]][lang], "reasons": reasons})
     return out
+
+
+def unverified_jaimini(chart: Chart, as_of, lang: str) -> dict:
+    """For the astrologer's view only: the matched Jaimini rules that could not be verified in the source text. They
+    are never part of a customer's report."""
+    say = phrases()
+    layer = depth_natal.jaimini_layer(Context(chart, as_of, load_settings()))
+    items = {k["karaka"]: k for k in layer["karakas"]} | layer["points"]
+    lines = []
+    for key, x in items.items():
+        for rule in map(rules.get, x["unverified_rule_ids"]):
+            lines.append(f"{say['value'][key][lang]}: {rule['text'][lang]} {rule['action'][lang]}")
+    return {"title": say["titles"]["jaimini_unverified"][lang], "lines": lines}
 
 
 def fixed_notes() -> set[str]:

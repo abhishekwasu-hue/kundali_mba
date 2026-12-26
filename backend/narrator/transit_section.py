@@ -1,6 +1,6 @@
 """The template text of "Planets today and in the coming months", built from the transit data only."""
 
-from datetime import timedelta
+from datetime import date, timedelta
 from functools import lru_cache
 from pathlib import Path
 
@@ -9,13 +9,13 @@ import yaml
 from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of, reference_houses
-from backend.findings.transits import Reason, Window
-from backend.narrator import qa
-from backend.narrator.schema import Paragraph, Person, Section
-from backend.narrator.trace import Trace, sentences
+from backend.findings.transits import Reason
+from backend.narrator import guidance, qa
+from backend.narrator.schema import Paragraph, Person, Section, Table
+from backend.narrator.trace import Trace
+from backend.narrator.wording import because
 from engine.constants import PLANETS
 from engine.models import Chart, TransitEvent, TransitPlanet
-from engine.positions import aspected_signs
 from engine.transits import CROSSING_PLANETS
 
 KEY_DATES = "key_dates"
@@ -96,7 +96,8 @@ def _capital(text: str) -> str:
 
 
 class _Writer:
-    def __init__(self, chart: Chart, report: Report, person: Person, lang: str, trace: Trace) -> None:
+    def __init__(self, chart: Chart, report: Report, person: Person, lang: str, trace: Trace, seed: str) -> None:
+        self.seed = seed
         self.trace = trace
         self.chart, self.report, self.person, self.lang = chart, report, person, lang
         self.transit = report.transit
@@ -116,154 +117,96 @@ class _Writer:
     def house(self, sign: int) -> int:
         return self.chart.house_of_sign(sign)
 
-    def paragraph(self, text: str, planet: str, heading: str = "") -> Paragraph:
-        """A paragraph of the planet: a sentence that does not itself name a house of this chart is said with the
-        house the planet is passing through (change order 11, S10)."""
-        out = []
-        for sentence in sentences(" ".join(text.split())):
-            if planet == KEY_DATES:
-                conds = ["c.transit.dates"]
-            else:
-                now = next(x for x in self.transit.planets if x.id == planet)
-                house = self.house(now.sign)
-                conds = [f"c.transit.{planet}.house.{house}", f"c.{planet}.house.{self.chart.planets[planet].house}"]
-                named = [i18n.house(n, self.lang) for n in range(1, 13)] + [self.theme(n) for n in range(1, 13)]
-                if not any(x in sentence for x in named):
-                    lead = self.say("lead").format(planet=i18n.planet(planet, self.lang),
-                                                   house=i18n.house(house, self.lang))  # fmt: skip
-                    sentence = f"{lead} {sentence}"
-            out.append(self.trace.add(sentence, conds))
-        return Paragraph(text=" ".join(out), planet=planet, heading=heading)
-
     # -- focus planet ------------------------------------------------------------------------------------------
+    def reading(self, planet: str) -> tuple[str, str]:
+        """(meaning, action) of the planet's passage: the guidance record of the house from the lagna, else the
+        general words for the planet."""
+        now = next(x for x in self.transit.planets if x.id == planet)
+        found = guidance.record(f"tr.{planet}.h{self.house(now.sign)}")
+        meaning = action = ""
+        if found:
+            meaning = guidance.choose(found, "alt", self.lang, self.seed)
+            action = guidance.choose(found, "actions", self.lang, self.seed)
+        if planet == "moon":
+            return meaning or self.say("moon_short"), action
+        general = self.p["planets"][planet]
+        return meaning or general["now"][self.lang], action or general["action"][self.lang]
+
     def focus(self, planet: str) -> list[Paragraph]:
+        """One short paragraph: what the passage means and one step, each with its reason in brackets."""
         lang, chart = self.lang, self.chart
         name = i18n.planet(planet, lang)
         now = next(x for x in self.transit.planets if x.id == planet)
         _, natal_house, _ = reference_houses(chart)
         ruled = [n for n in range(1, 13) if lord_of(chart, n) == planet]
         placed = natal_house(planet)
-        # a house the planet both sits in and rules is named once, as its place
-        others = [self.theme(n) for n in ruled if n != placed]
-        rules = self.say("focus", "rules").format(themes=_series(others, lang)) if others else ""
-        reason = self.say("focus", "placed").format(house=i18n.house(placed, lang))
+        house = self.house(now.sign)
+        fact = self.say("focus", "placed").format(house=i18n.house(placed, lang))
         if ruled:
             houses = _join([i18n.house(n, lang) for n in ruled], lang)
-            reason += "; " + self.say("focus", "ruler").format(houses=houses)
-        reason = f"{name}: {reason}"
-        self.facts.append(reason.replace("; ", ", "))
-        natal = self.say("focus", "natal").format(
-            name=self.person.first_name, planet=name, gift=self.say("planets", planet, "gift"),
-            theme=self.theme(placed), rules=rules,
-        )  # fmt: skip
-
-        score = next(s for s in self.transit.scores if s.planet == planet)
-        why = " ".join(self.why(score.reasons, now))  # plain words: the points stay internal (A5)
-        current = self.say("focus", "now").format(
-            theme=self.theme(self.house(now.sign)), sign=i18n.sign(now.sign, lang),
-            degree=degree_text(now.degree, lang), now=self.say("planets", planet, "now"), why=why,
+            fact += "; " + self.say("focus", "ruler").format(houses=houses)
+        self.facts.append(f"{name}: {fact}".replace("; ", ", "))
+        reason = self.say("reason", "now").format(
+            planet=name, house=i18n.house(house, lang), sign=i18n.sign(now.sign, lang),
+            degree=degree_text(now.degree, lang),
         )  # fmt: skip
         if now.retrograde and planet not in ("rahu", "ketu"):
-            current += " " + self.say("focus", "retrograde")
+            reason += ", " + self.say("reason", "retrograde")
+        score = next(s for s in self.transit.scores if s.planet == planet)
+        if any(r.code == "dasha" for r in score.reasons):
+            reason += ", " + self.say("reason", "dasha")
+        meaning, action = self.reading(planet)
+        text = [because(meaning, reason, lang), because(action, self.say("reason", "for").format(planet=name), lang)]
+        conds = [f"c.transit.{planet}.house.{house}", f"c.{planet}.house.{chart.planets[planet].house}"]
+        for one in text:
+            self.trace.add(one, conds)
+        heading = self.say("focus_heading").format(planet=name)
+        return [Paragraph(text=" ".join(text), planet=planet, heading=heading)]
 
-        hits = [h for h in now.hits if h.point in self.transit.natal_points] or now.hits
-        if hits:
-            touched = self.say("focus", "hits").format(
-                points=_series([self.say("points", h.point) for h in hits[:3]], lang),
-            )
-        else:
-            touched = self.say("focus", "no_hits").format(theme=self.theme(self.house(now.sign)))
-        seen = [self.house(s) for s in aspected_signs(planet, now.sign)]
-        touched += " " + self.say("focus", "aspects").format(themes=_series([self.theme(n) for n in seen], lang))
-
-        out = [
-            self.paragraph(natal, planet, self.say("focus_heading").format(planet=name)),
-            self.paragraph(current, planet),
-            self.paragraph(touched, planet),
-            self.paragraph(self.dates(planet), planet),
-            self.paragraph(self.say("focus", "steps").format(action=self.say("planets", planet, "action")), planet),
-        ]
-        return out
+    # -- the rest ----------------------------------------------------------------------------------------------
+    def others(self) -> Table | None:
+        rows, planets = [], []
+        for planet in (p for p in PLANETS if p not in self.transit.focus):
+            now = next(x for x in self.transit.planets if x.id == planet)
+            house = self.house(now.sign)
+            name, place = i18n.planet(planet, self.lang), i18n.house(house, self.lang)
+            meaning, _ = self.reading(planet)
+            self.trace.add(meaning, [f"c.transit.{planet}.house.{house}"])
+            where = f"{i18n.sign(now.sign, self.lang)} {degree_text(now.degree, self.lang)}, {place}"
+            rows.append([name, where, meaning])
+            planets.append(planet)
+            self.facts.append(f"{name}: {place}")
+        head = [self.say("table", k) for k in ("planet", "where", "meaning")]
+        return Table(id="planets", caption=self.say("table", "others"), head=head, rows=rows, planets=planets)
 
     def why(self, reasons: list[Reason], now: TransitPlanet) -> list[str]:
         return plain_why(reasons, now, self.lang)
 
-    def event_list(self, events: list[TransitEvent]) -> str:
-        return "; ".join(event_text(e, self.lang, self.chart) for e in events)
-
-    def dates(self, planet: str) -> str:
+    def event(self, event: TransitEvent) -> list[str]:
+        """The cells of an event after its date: planet, what happens, where."""
         lang = self.lang
-        events = [e for e in self.transit.events if e.planet == planet]
-        if planet in CROSSING_PLANETS:
-            # stations and exact hits first, then the sign changes
-            events = sorted(events, key=lambda e: (e.kind == "ingress", e.date))[:8]
-        events = sorted(events, key=lambda e: e.date)[: 8 if planet in CROSSING_PLANETS else 4]
-        if self.chart.time_dependent:  # no dasha without a birth time: the dates alone
-            if events:
-                text = self.say("focus", "dates_only").format(events=self.event_list(events))
-            else:
-                text = self.say("focus", "no_dates_only")
-            return text + " " + self.comparable(planet)
-        dasha = self.chart.running_dasha(self.today)[:2]
-        label = i18n.dasha_label([d.lord for d in dasha], lang)
-        values = {"dasha": label, "until": i18n.month_year(dasha[-1].end, lang)}
-        if events:
-            text = self.say("focus", "dates").format(events=self.event_list(events), **values)
-        else:
-            text = self.say("focus", "no_dates").format(**values)
-        if events:
-            running = [d.lord for d in self.chart.running_dasha(self.today)]
-            touched = next((e.point for e in events if e.point in running), None)
-            if planet in running:
-                text += " " + self.say("focus", "dasha_own")
-            elif touched:
-                text += " " + self.say("focus", "dasha_point").format(lord=i18n.planet(touched, lang))
-            else:
-                text += " " + self.say("focus", "dasha_other")
-        # name every later period the listed dates fall in
-        last = max((e.date for e in events), default=self.today)
-        end = dasha[-1].end
-        while end < last:
-            following = self.chart.running_dasha(end)[:2]
-            text += " " + self.say("focus", "next_dasha").format(
-                dasha=i18n.dasha_label([d.lord for d in following], lang),
-                start=i18n.month_year(end, lang), until=i18n.month_year(following[-1].end, lang),
-            )  # fmt: skip
-            end = following[-1].end
-        return text + " " + self.comparable(planet)
-
-    def comparable(self, planet: str) -> str:
-        if found := self.transit.comparables.get(planet):
-            return self.past(found.past, found.ahead)
-        return ""
-
-    def past(self, past: Window, ahead: Window | None) -> str:
-        lang = self.lang
-        meaning = self.say("points", past.point) if past.point else self.theme(self.house(past.sign))
-        text = self.say("focus", "past").format(
-            start=i18n.fmt_date(past.start, lang), end=i18n.fmt_date(past.end, lang), meaning=meaning
-        )
-        if ahead:
-            key = "again_now" if ahead.start <= self.today else "again"
-            text += " " + self.say("focus", key).format(
-                start=i18n.fmt_date(ahead.start, lang), end=i18n.fmt_date(ahead.end, lang)
-            )
-        return text
-
-    # -- the rest ----------------------------------------------------------------------------------------------
-    def other(self, planet: str) -> Paragraph:
-        lang = self.lang
-        now = next(x for x in self.transit.planets if x.id == planet)
-        house = self.house(now.sign)
-        text = self.say("moon" if planet == "moon" else "other").format(
-            planet=i18n.planet(planet, lang), sign=i18n.sign(now.sign, lang), degree=degree_text(now.degree, lang),
-            theme=self.theme(house),
-            now="" if planet == "moon" else self.say("planets", planet, "now"),
+        what = self.say("table_events", event.kind).format(
+            degree=degree_text(event.degree, lang),
+            point=point_name(event.point, lang) if event.point else "",
         )  # fmt: skip
-        self.facts.append(f"{i18n.planet(planet, lang)}: {i18n.house(house, lang)}")
-        return self.paragraph(text, planet, i18n.planet(planet, lang))
+        where = f"{i18n.sign(event.sign, lang)}, {i18n.house(self.house(event.sign), lang)}"
+        return [i18n.planet(event.planet, lang), what, where]
 
-    def key_dates(self) -> list[Paragraph]:
+    def similar(self, planet: str) -> list[tuple[date, list[str]]]:
+        """(start, cells) of a comparable past stretch of the planet and of its return."""
+        found = self.transit.comparables.get(planet)
+        if not found:
+            return []
+        lang, name = self.lang, i18n.planet(planet, self.lang)
+        out = []
+        for window, key in ((found.past, "past"), (found.ahead, "again")):
+            if window:
+                meaning = self.say("points", window.point) if window.point else self.theme(self.house(window.sign))
+                dates = f"{i18n.fmt_date(window.start, lang)} - {i18n.fmt_date(window.end, lang)}"
+                out.append((window.start, [dates, name, self.say("table", key), meaning]))
+        return out
+
+    def key_dates(self) -> Table:
         year = self.today + timedelta(days=365)
         events = [
             e for e in self.transit.events
@@ -275,27 +218,23 @@ class _Writer:
                 events,
                 key=lambda e: (e.planet not in CROSSING_PLANETS, e.planet not in self.transit.focus, e.date),
             )
-            events = sorted(events[:MAX_KEY_DATES], key=lambda e: e.date)
-        return [
-            self.paragraph(
-                _capital(event_text(e, self.lang, self.chart)) + _STOP[self.lang],
-                KEY_DATES,
-                self.say("key_dates_heading") if i == 0 else "",
-            )
-            for i, e in enumerate(events)
-        ]
+            events = events[:MAX_KEY_DATES]
+        rows = [(e.date, [i18n.fmt_date(e.date, self.lang), *self.event(e)]) for e in events]
+        for planet in self.transit.focus:
+            rows += self.similar(planet)
+        head = [self.say("table", k) for k in ("date", "planet", "event", "where_to")]
+        return Table(id="key_dates", caption=self.say("key_dates_heading"), head=head,
+                     rows=[cells for _, cells in sorted(rows, key=lambda r: r[0])])  # fmt: skip
 
 
 def transit_section(
-    chart: Chart, report: Report, person: Person, lang: str, trace: Trace | None = None
+    chart: Chart, report: Report, person: Person, lang: str, trace: Trace | None = None, seed: str = ""
 ) -> Section:
-    writer = _Writer(chart, report, person, lang, Trace() if trace is None else trace)
+    writer = _Writer(chart, report, person, lang, Trace() if trace is None else trace, seed)
     paragraphs: list[Paragraph] = []
     for planet in report.transit.focus:
         paragraphs += writer.focus(planet)
-    for planet in (p for p in PLANETS if p not in report.transit.focus):
-        paragraphs.append(writer.other(planet))
-    paragraphs += writer.key_dates()
+    tables = [writer.others(), writer.key_dates()]
     label = qa.phrases()["basis"]["label"][lang]
     paragraphs.append(Paragraph(text=f"{label}: {'; '.join(writer.facts)}{_STOP[lang]}", kind="basis"))
-    return Section(id="planets_now", title=writer.say("title"), paragraphs=paragraphs)
+    return Section(id="planets_now", title=writer.say("title"), paragraphs=paragraphs, tables=tables)

@@ -139,3 +139,26 @@ Secondary sites only; no primary Muhurta Chintamani text was read, and the sites
   source gave a clean lunar-month list.
 - **Decision.** The traditional lists named in independent review 2 (AST2-1) are used and kept configurable in
   `config/muhurta.yaml`; an astrologer has to confirm them (OPEN_QUESTIONS B162).
+
+## Strength (change order 12 C, 26-12-2026)
+
+Source read: Brihat Parashara Hora Sastra, English text, archive.org item `ParasharaHoraSastra` (djvu text).
+
+| Measure | Verses | Used as | Note |
+|---|---|---|---|
+| Shadbala ratio | 27.32-33 | `(ratio - 1) / 0.5`, clipped to -1..+1 | The text gives the required virupas only; the 0.5 span is ours |
+| Ishta and Kashta phala | 28.2-6, 11-12 | `(Ishta - Kashta) / 60` | A "ray" is 1 + arc/30, so Ishta = half of exaltation plus motional strength. Sun: tropical longitude + 3 signs; Moon: Moon less Sun. Not the geometric mean some later books use |
+| Vimshopaka | 7.17-27 | `(points - 10) / 5`, clipped | Sixteen divisions; own 20, great friend 18, friend 15, neutral 10, enemy 7, great enemy 5. The text's bands (under 5, 5-10, 10-15, over 15) give the two ends. An exaltation sign counts by the relation with its lord (7.21) |
+| Baladi avastha | 45.3-4 | `2 x share - 1` | "Negligible" for old age is read as 1/8 (ours) |
+| Combustion | 45.10, 7.28-29 | -1 | Orbs: Surya Siddhanta ch. 9 |
+| Aspects | 26.6-12 | benefic less malefic Drishti / 60, a conjunction counts 1, clipped | Drik bala (27.19) already holds a quarter of the drishti inside Shadbala |
+
+Check: Vimshopaka of the four dummy profiles equals a key built from PyJHora's divisional signs and relations
+(`tests/golden/generate_strength.py`). PyJHora's own function differs by taking Ketu or Rahu as a second lord and a
+different Hora. Its Ishta phala is another method (marked experimental there), so Ishta is tested by hand from the verses.
+
+Defaults with no number in the text (all in `config/depth.yaml`): the weights (Shadbala and Vimshopaka 2 as the two
+complete measures, Ishta 1 because its parts are inside Shadbala, avastha 1, combust 2, aspects 1); house-type points;
+Ashtakavarga limits around the average 28; 0.5 for a Dasha inside or outside 90 years; node dignity points (the nodes
+have none of the three measures); strong and mild limits 3.0 and 0.4 and care limit 0.25, set so that the shares of
+verdicts stay close to the earlier ones. Verdict changes: `docs/review/strength_change_p12.md`.

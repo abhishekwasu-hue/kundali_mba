@@ -59,10 +59,22 @@ class Paragraph(BaseModel):
     links: list[tuple[str, list[str], list[str]]] = Field(default_factory=list, exclude=True)
 
 
+class Table(BaseModel):
+    """A table of a section (change order 12: the planets that are not in focus, the key dates)."""
+
+    id: str
+    caption: str = ""
+    head: list[str]
+    rows: list[list[str]]
+    marked: list[int] = []
+    planets: list[str] = []  # the planet each row is about, where it is about one
+
+
 class Section(BaseModel):
     id: str
     title: str
     paragraphs: list[Paragraph]
+    tables: list[Table] = []
     # A question's section: the topic it was answered for, and the two offered when the words did not settle it.
     topic: str = ""
     choices: list[str] = []

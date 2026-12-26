@@ -15,11 +15,12 @@ from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of, planet_strength
 from backend.findings.windows import window_horizon
-from backend.narrator import depth_section
-from backend.narrator.composer import _Composer, capital, window_text
+from backend.narrator import depth_section, guidance
+from backend.narrator.composer import _Composer, capital, fingerprint, window_text
 from backend.narrator.qa import Facts
 from backend.narrator.schema import Person
 from backend.narrator.trace import Trace
+from backend.narrator.wording import because, variant
 from engine.constants import SEVEN
 from engine.models import Chart
 from engine.partb import PartB, compute_part_b
@@ -31,7 +32,6 @@ PLACES = {
     "doshas": "strength", "dasha_life": "dasha", "remedies": "end", "vastu": "end", "glossary": "end",
 }  # fmt: skip
 # the areas of the summary's actions, weakest house first
-ACTION_HOUSES = {"career": 10, "money": 2, "learning": 5, "family": 4, "partnership": 7, "health_mind": 6}
 SUMMARY_MATTERS = ("career_direction", "money", "education", "marriage", "health_habits")
 # report parts that are read with less confidence -> the composed sections they colour
 CONFIDENCE_SECTIONS = {
@@ -80,6 +80,11 @@ class _Writer:
         return {"caption": caption, "head": head, "rows": rows, "marked": list(marked)}
 
     # -- B2 ------------------------------------------------------------------------------------------------------
+    def meaning(self, key: str, facts: str) -> str:
+        """One of the phrasings of `key`, then the chart facts it rests on in brackets."""
+        text = variant(key, fingerprint(self.chart), self.lang) + ("।" if self.lang == "hi" else ".")
+        return because(text, facts, self.lang)
+
     def next_window(self) -> tuple[str, str, str] | None:
         """(phrase, matter, printed dates) of the earliest favourable window of the areas, from the one window
         function. A window that has already begun is never introduced as the next one."""
@@ -110,7 +115,8 @@ class _Writer:
         meaning = phrases()["houses"][house - 1][self.lang]
         meaning = meaning[:1].lower() + meaning[1:] if self.lang == "en" else meaning
         text = phrases()["summary"]["strength"][i][self.lang]
-        return self.placed(lord_of(self.chart, house), text.format(h=i18n.house(house, self.lang), meaning=meaning))
+        h = i18n.house(house, self.lang)
+        return self.placed(lord_of(self.chart, house), text.format(h=h, meaning=meaning))
 
     def birth_line(self) -> str:
         """Without a birth time only what holds all day is named, as in the panchang table below it."""
@@ -118,8 +124,8 @@ class _Writer:
         moon = None if x.moon_sign is None else i18n.sign(x.moon_sign, lang)
         star = None if x.nakshatra is None else i18n.nakshatra(x.nakshatra, lang)
         if not self.chart.time_dependent:
-            return self.say("summary", "birth", lagna=i18n.sign(self.chart.lagna.sign, lang), moon=moon,
-                            nakshatra=star, pada=self.n(x.pada))  # fmt: skip
+            return variant("birth", fingerprint(self.chart), lang, lagna=i18n.sign(self.chart.lagna.sign, lang),
+                           moon=moon, nakshatra=star, pada=self.n(x.pada))  # fmt: skip
         if moon and star:
             return self.say("summary", "birth_unknown", moon=moon, nakshatra=star)
         if moon:
@@ -131,10 +137,9 @@ class _Writer:
     def summary(self) -> dict:
         chart, b = self.chart, self.b
         first = self.birth_line()
-        now = []
-        for key, level, row in zip(("maha", "antar", "praty"), i18n.DASHA_LEVELS, b.dashas.current, strict=False):
-            name = i18n.period_name(row.lord, level, self.lang)
-            now.append(self.say("summary", key, name=name, end=self.date(row.end)))
+        now, running = [], []
+        for level, row in zip(i18n.DASHA_LEVELS, b.dashas.current, strict=False):
+            running.append([i18n.period_name(row.lord, level, self.lang), self.date(row.end)])
         if not b.dashas.available:
             now.append(self.say("summary", "no_dasha"))
         if window := self.next_window():
@@ -145,7 +150,7 @@ class _Writer:
             now.append(self.say("summary", "no_window"))
         now.append(self.placed("saturn", self.saturn()))
         scores = self.report.house_scores
-        areas = sorted(ACTION_HOUSES, key=lambda a: (scores[ACTION_HOUSES[a] - 1], list(ACTION_HOUSES).index(a)))
+        areas = guidance.weakest_areas(scores)
         confirm = [self.say("summary", "confirm")] if b.sensitivity.confirm_birth_time else []
         actions = [self.action(a) for a in areas[: 3 - len(confirm)]] + confirm
         groups = [
@@ -153,29 +158,30 @@ class _Writer:
             {"heading": self.say("summary", "now_head"), "lines": now},
             {"heading": self.say("summary", "actions_head"), "lines": actions},
         ]
-        return self.block("summary", [first], groups)
+        head = [self.say("table", "period"), self.say("table", "to")]
+        tables = [self.table(head, running, self.say("summary", "now_head"))]
+        return self.block("summary", [first], groups, tables)
 
     def action(self, area: str) -> str:
-        """The step of an area, said with the placement of the lord it turns on."""
-        house = ACTION_HOUSES[area]
-        lord = lord_of(self.chart, house)
-        placed = self.chart.houses[0].sign
-        placed = (self.chart.planets[lord].sign - placed) % 12 + 1
-        lead = depth_section.phrases()["line"]["house_lead"][self.lang].format(
+        """The step of an area: the guidance library's for where the house's lord stands, else the area's own; then
+        that placement in brackets."""
+        house = guidance.ACTION_HOUSES[area]
+        lord, placed, found, text = guidance.house_step(self.chart, house, self.lang, fingerprint(self.chart))
+        reason = depth_section.phrases()["line"]["placed_reason"][self.lang].format(
             p=self.p(lord), placed=i18n.house(placed, self.lang))  # fmt: skip
-        line = depth_section.phrases()["line"]["lead"][self.lang].format(
-            lead=lead, text=self.say("summary", "action", area))  # fmt: skip
+        line = because(text or self.say("summary", "action", area), reason, self.lang)
         if self.trace is not None:
-            self.trace.add(line, [f"c.house.{house}.lord.{lord}", f"c.house.{house}.lord_in.{placed}"])
+            self.trace.add(line, [f"c.house.{house}.lord.{lord}", f"c.house.{house}.lord_in.{placed}"],
+                           found.get("rule_ids", []) if text else [])  # fmt: skip
         return line
 
     def placed(self, planet: str, text: str) -> str:
-        """`text` said with where the planet it turns on stands (change order 11, S10)."""
+        """`text`, then where the planet it turns on stands (change order 11, S10)."""
         base = self.chart.moon_sign if self.chart.time_dependent else self.chart.houses[0].sign
         house = (self.chart.planets[planet].sign - base) % 12 + 1
-        lead = depth_section.phrases()["line"]["house_lead"][self.lang].format(
+        reason = depth_section.phrases()["line"]["placed_reason"][self.lang].format(
             p=self.p(planet), placed=i18n.house(house, self.lang))  # fmt: skip
-        line = depth_section.phrases()["line"]["lead"][self.lang].format(lead=lead, text=text)
+        line = because(text, reason, self.lang)
         if self.trace is not None:
             self.trace.add(line, [f"c.{planet}.house.{house}"])
         return line
@@ -192,10 +198,10 @@ class _Writer:
             values = {"name": i18n.name("terms", f.plain_key.split(".")[1], self.lang),
                       "start": self.date(spans[0].start), "end": self.date(spans[-1].end)}  # fmt: skip
             if any(t.start <= self.today < t.end for t in spans):
-                return self.say("summary", "saturn_on", **values)
+                return capital(variant("saturn_on", fingerprint(self.chart), self.lang, **values))
             back = min(t.start for t in spans if t.start > self.today)
             gap = self.say("summary", "saturn_gap", back=self.date(back), **values)
-        return gap or self.say("summary", "saturn_off")
+        return gap or variant("saturn_off", fingerprint(self.chart), self.lang)
 
     # -- B1 ------------------------------------------------------------------------------------------------------
     def panchang(self) -> dict:
@@ -249,25 +255,25 @@ class _Writer:
         d, lang = self.b.divisional, self.lang
         groups, tables = [], []
         for name, varga in (("d9", d.d9), ("d10", d.d10)):
-            lagna = self.say("vargas", f"{name}_lagna", sign=i18n.sign(varga.lagna, lang), p=self.p(varga.lagna_lord),
-                             h=self.n(varga.lagna_lord_house))  # fmt: skip
-            lines = [lagna]
+            facts = self.say("vargas", f"{name}_lagna", sign=i18n.sign(varga.lagna, lang), p=self.p(varga.lagna_lord),
+                             h=self.n(varga.lagna_lord_house)).rstrip(".।")  # fmt: skip
+            if name == "d10":
+                facts += "; " + self.say("vargas", "d10_tenth", p=self.p(varga.tenth_lord),
+                                         h=self.n(varga.tenth_lord_house)).rstrip(".।")  # fmt: skip
+                if varga.d1_tenth_lord != varga.tenth_lord:
+                    facts += "; " + self.say("vargas", "d10_d1_tenth", p=self.p(varga.d1_tenth_lord),
+                                             h=self.n(varga.d1_tenth_lord_house)).rstrip(".।")  # fmt: skip
+            lines = [self.meaning(f"{name}_head", facts)]
             if name == "d9":
                 same = [self.p(x) if x != "lagna" else i18n.name("terms", "lagna", lang) for x in d.vargottama]
-                lines.append(self.placed(varga.lagna_lord, self.say("vargas", "d9_vargottama", list=", ".join(same))
-                             if same else self.say("vargas", "d9_no_vargottama")))  # fmt: skip
-            else:
-                lines.append(self.say("vargas", "d10_tenth", p=self.p(varga.tenth_lord),
-                                      h=self.n(varga.tenth_lord_house)))  # fmt: skip
-                if varga.d1_tenth_lord != varga.tenth_lord:
-                    lines.append(self.say("vargas", "d10_d1_tenth", p=self.p(varga.d1_tenth_lord),
-                                          h=self.n(varga.d1_tenth_lord_house)))  # fmt: skip
+                lines.append(self.meaning("vargottama_some", ", ".join(same)) if same else
+                             self.meaning("vargottama_none", self.p(varga.lagna_lord)))  # fmt: skip
             if varga.kendra_planets:
-                lines.append(self.say("vargas", f"{name}_kendra", list=self.planets(varga.kendra_planets)))
+                lines.append(self.meaning(f"{name}_kendra", self.planets(varga.kendra_planets)))
             if name == "d9":
                 for change, key in (("better", "d9_better"), ("weaker", "d9_weaker")):
                     if found := [x.planet for x in varga.planets if x.change == change]:
-                        lines.append(self.say("vargas", key, list=self.planets(found)))
+                        lines.append(self.meaning(key, self.planets(found)))
             title = i18n.name("terms", "navamsa" if name == "d9" else "dashamsa", lang)
             if name.upper() not in title:
                 title = f"{title} ({name.upper()})"
@@ -284,8 +290,13 @@ class _Writer:
     # -- B5 ------------------------------------------------------------------------------------------------------
     def doshas(self) -> dict:
         m, k = self.b.mangal, self.b.kalsarpa
-        mangal = [self.placed("mars", self.say("doshas", "mangal", m.status or "unknown"))]
-        rules = []
+        seed = fingerprint(self.chart)
+        if m.status in ("present", "present_cancelled", "not_present"):
+            key = {"present": "present", "present_cancelled": "cancelled", "not_present": "absent"}[m.status]
+            status = variant(f"mangal_{key}", seed, self.lang)
+        else:
+            status = self.say("doshas", "mangal", m.status or "unknown")
+        mangal, rules, houses = [], [], []
 
         def named(ids: list[str]) -> str:
             return "; ".join(self.say("doshas", "cancel", c) for c in dict.fromkeys(ids))
@@ -293,11 +304,14 @@ class _Writer:
         for ref in m.references:
             if ref.afflicted and m.status:
                 label = self.say("doshas", "reference", ref.reference)
-                mangal.append(self.say("doshas", "house", ref=label, h=self.n(ref.house)))
+                houses.append(self.say("doshas", "house", ref=label, h=self.n(ref.house)).rstrip(".।"))
                 rules += ref.cancelled_by
                 # "present" overall: a rule cancels only the reference it applies to, and says which
                 if m.status == "present" and ref.cancelled_by:
                     mangal.append(self.say("doshas", "cancelled_ref", ref=label, rules=named(ref.cancelled_by)))
+        if houses:
+            status = because(status, "; ".join(houses), self.lang)
+        mangal.insert(0, self.placed("mars", status))
         if rules:
             if m.status != "present":
                 mangal.append(self.say("doshas", "rule", rules=named(rules)))
@@ -307,7 +321,8 @@ class _Writer:
         if k.status == "partial":
             kalsarpa = [self.say("doshas", "kalsarpa", "partial", list=self.planets(k.outside))]
         else:
-            kalsarpa = [self.say("doshas", "kalsarpa", k.status or "unknown")]
+            kalsarpa = [variant("kalsarpa_absent", fingerprint(self.chart), self.lang) if k.status == "not_present"
+                        else self.say("doshas", "kalsarpa", k.status or "unknown")]  # fmt: skip
         kalsarpa[0] = self.placed("rahu", kalsarpa[0])
         kalsarpa.append(self.say("doshas", "later"))
         return self.block("doshas", groups=[
@@ -348,11 +363,7 @@ class _Writer:
         if following:
             tables.append(table(d.next_antardashas, [following.lord], 1,
                                 i18n.period_name(following.lord, "mahadasha", lang)))  # fmt: skip
-        now = [
-            f"{i18n.dasha_label([r.lord for r in d.current[: i + 1]], lang)}: {self.date(r.start)} - {self.date(r.end)}"
-            for i, r in enumerate(d.current)
-        ]
-        return self.block("dasha_life", now, tables=tables)
+        return self.block("dasha_life", tables=tables)
 
     # -- B7 ------------------------------------------------------------------------------------------------------
     def birth_time(self) -> dict | None:

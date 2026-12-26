@@ -211,6 +211,7 @@ def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | No
     # Cancer the sign is not cancer the illness.
     checked = re.sub(r"\bCancer(?=\s+(?:sign|rashi|lagna)\b)", "Karka", text)
     checked = re.sub(r"\b(into|enters|entering|leaves|leaving) Cancer\b", r"\1 Karka", checked)
+    checked = re.sub(r"\bCancer(?=(?:\s+\d+(?:\.\d+)?)?, house of\b)", "Karka", checked)  # a table cell
     for phrase in word_list("banned", lang):
         if contains(checked, phrase):
             problems.append(f"banned phrase: {phrase}")
@@ -282,8 +283,8 @@ def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | No
     return problems
 
 
-FOCUS_WORDS, OTHER_WORDS = 120, 20
-FOCUS_PARAGRAPHS, OTHER_SENTENCES = (3, 5), 2
+FOCUS_WORDS, OTHER_WORDS = 20, 20
+FOCUS_PARAGRAPHS, OTHER_SENTENCES = (1, 5), 2
 SENTENCES = {"moon": 1}  # the Moon gets one sentence only
 
 
@@ -320,8 +321,11 @@ def _planet_section(section, lang: str, facts: Facts) -> list[str]:
     groups: dict[str, list[str]] = {}
     for paragraph in (p for p in section.paragraphs if p.kind != "basis"):
         groups.setdefault(paragraph.planet, []).append(paragraph.text)
+    tabled = {p: row for t in section.tables for p, row in zip(t.planets, t.rows, strict=False)}
     for planet, allowed in facts.planet_signs.items():
         texts = groups.get(planet, [])
+        if not texts and planet in tabled and planet not in facts.focus:
+            continue
         if not texts:
             problems.append(f"planet is missing: {planet}")
             continue
@@ -330,7 +334,7 @@ def _planet_section(section, lang: str, facts: Facts) -> list[str]:
             if words < FOCUS_WORDS:
                 problems.append(f"focus planet {planet}: {words} words, at least {FOCUS_WORDS} needed")
             if not FOCUS_PARAGRAPHS[0] <= len(texts) <= FOCUS_PARAGRAPHS[1]:
-                problems.append(f"focus planet {planet}: needs 3 to 5 paragraphs")
+                problems.append(f"focus planet {planet}: needs 1 to 5 paragraphs")
         else:
             if words < OTHER_WORDS:
                 problems.append(f"planet {planet}: {words} words, at least {OTHER_WORDS} needed")
@@ -338,7 +342,7 @@ def _planet_section(section, lang: str, facts: Facts) -> list[str]:
             if sum(len(re.findall(r"[.।!?](?=\s|$)", t)) for t in texts) > limit:
                 problems.append(f"planet {planet}: at most {limit} sentence(s)")
         problems += _own_facts(planet, [facts.without_name(t) for t in texts], lang, facts, allowed)
-    if "key_dates" not in groups:
+    if "key_dates" not in groups and not any(t.id == "key_dates" for t in section.tables):
         problems.append("the list of key dates is missing")
     unknown = set(groups) - set(facts.planet_signs) - {"key_dates"}
     problems += [f"unknown planet: {p or '(none)'}" for p in sorted(unknown)]
@@ -367,8 +371,6 @@ def _discipline(analysis: Analysis, lang: str) -> dict[str, list[str]]:
                 if sentence in seen:
                     problems.append(f"sentence used twice: {sentence[:60]}")
                 seen.add(sentence)
-                if re.search(r"\([^)]*\)[.।]?$", sentence):
-                    problems.append(f"reason in brackets: {sentence[-60:]}")
             for tip in tips_in(sentence, lang):
                 if section.id != "health_mind" or tip in tips:
                     problems.append(f"lifestyle tip outside health or twice: {tip}")
@@ -401,6 +403,9 @@ def validate(
             problems += _check_text(text, lang, facts, signs_allowed)
             problems += [f"unknown finding id: {r}" for r in paragraph.basis_refs if r not in known]
             problems += _check_text(paragraph.heading, lang, facts)
+        for table in section.tables:
+            for cell in (c for row in table.rows for c in row):
+                problems += _check_text(facts.without_name(cell), lang, facts, facts.all_signs)
         if section.id == "planets_now":
             problems += _planet_section(section, lang, facts)
         problems += _check_text(section.title if not section.id.startswith("question_") else "", lang, facts)

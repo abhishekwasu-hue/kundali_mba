@@ -18,7 +18,7 @@ Signs alone support your nature, the houses, the strength of the planets, the ho
 
 <!-- section: personality -->
 
-Asha, your nature carries good confidence and the courage to take the first step. People sense your self-assurance quickly, which helps you begin new things without waiting for permission. Alongside this, listen for a moment before deciding, and your boldness will persuade far more people. Warmth reaches others better when you put it into words as well as actions.
+Asha, your nature carries good confidence and the courage to take the first step. People sense your self-assurance quickly, which helps you begin new things without waiting for permission. Listen for a moment before deciding, and your boldness will persuade far more people. Warmth reaches others better when you put it into words as well as actions.
 
 Self-reliance is a real asset here, letting you build something stable without waiting for permission. Ideas mature well when you test them on a small scale before presenting them widely.
 
@@ -30,7 +30,7 @@ Based on: lord of the house of self in the house of self; Ruchaka yoga: Mars; Mo
 
 <!-- section: career -->
 
-Taking responsibility at work can bring you recognition and growth. Professional command comes naturally, so take responsibility with confidence. Added to this, long projects favour your temperament, so plan in seasons and keep a steady pace. Visible kindness combined with punctual delivery builds a dependable reputation.
+Taking responsibility at work can bring you recognition and growth. Professional command comes naturally, so take responsibility with confidence. Long projects favour your temperament, so plan in seasons and keep a steady pace. Visible kindness combined with punctual delivery builds a dependable reputation.
 
 Regular skill updates keep your bold claims well supported. Tidying your workspace with something you love can improve a dull day.
 
@@ -42,7 +42,7 @@ Based on: lord of the house of work in the house of work; Shasha yoga: Saturn; M
 
 <!-- section: money -->
 
-A clear spending plan will make your financial base strong. Break the matter into very small steps and let each completed step count as success. What is more, your own experience is a useful guide, especially when you also listen to one honest critic. Writing one short piece regularly helps you discover the value of your own voice.
+A clear spending plan will make your financial base strong. Break the matter into very small steps and let each completed step count as success. Your own experience is a useful guide, especially when you also listen to one honest critic. Writing one short piece regularly helps you discover the value of your own voice.
 
 Scattered optimism steadies when you keep a single main goal visible. Self-acceptance grows by writing one thing you like about yourself daily.
 
@@ -54,7 +54,7 @@ Based on: Venus: debilitated; Saturn: own sign; Jupiter: house of courage; Jupit
 
 <!-- section: learning -->
 
-You understand and pick up new things well. Study a skill connected to your work so that sharp thinking has concrete material. Likewise, interest in ancestry, old places or inner study may nourish you deeply. Trust the methods that have worked for you, then teach them to someone who is still learning.
+You understand and pick up new things well. Study a skill connected to your work so that sharp thinking has concrete material. Interest in ancestry, old places or inner study may nourish you deeply. Trust the methods that have worked for you, then teach them to someone who is still learning.
 
 Knowledge deepens when you teach each new idea to someone else. Listening without preparing your reply can teach you something valuable.
 
@@ -82,7 +82,7 @@ Once a week, listen to your partner fully without interrupting.
 
 <!-- section: health_mind -->
 
-A steady routine keeps your energy and peace of mind. Support is within reach here, and asking for it plainly makes it far easier to receive. Also, flashes of temper shrink if you step outside and count your breaths.
+A steady routine keeps your energy and peace of mind. Support is within reach here, and asking for it plainly makes it far easier to receive. Flashes of temper shrink if you step outside and count your breaths.
 
 Fix one time in your daily routine this week, and see a doctor about any health concern.
 

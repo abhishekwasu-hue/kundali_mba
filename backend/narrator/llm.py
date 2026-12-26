@@ -139,11 +139,12 @@ def static_prompt(lang: str) -> str:
 
 INSTRUCTIONS = """Write these sections, in this order, using exactly these ids: {ids}.
 Language: {language}. {address}
-- Each point gives the benefit first, then what to do. No brackets after a sentence: end the section with one
-  paragraph of kind "basis" that names, once, the chart facts used; a fact named in one section is not named again.
+- Each point gives the meaning for the reader first, then what to do; the chart reason follows in brackets, and no
+  sentence starts with the condition. End the section with one paragraph of kind "basis" that names, once, the chart
+  facts used.
 - A section has one opening sentence, at most five more, and one practical step. No sentence appears twice.
 - Sleep, exercise, phone-break and meditation tips belong to health_mind only, once each.
-- Sentences under 25 words. No tables, no lists of technical values. Each section ends with an action.
+- Sentences under 25 words. No new tables, no lists of technical values. Each section ends with an action.
 - question_N: answer question N directly in the first 2-3 sentences, then explain, give the favourable and the
   preparation periods with their dates, practical steps, and one or two clearly illustrative generic examples.
 - plan_12m: one paragraph for each of the 12 months in data.months, with focus, preparation and one habit.
@@ -156,15 +157,9 @@ Language: {language}. {address}
 - family covers home and family; marriage and partnership go under partnership. health_mind is lifestyle only.
 - planets_now: "Planets today and in the coming months", written only from data.transits. Every paragraph has
   "planet" (a planet id, or "key_dates") and "heading" (only the first paragraph of each group has one).
-  First every planet in data.transits.focus, in that order: 3 to 5 short paragraphs and at least 130 words each
-  planet, covering (a) what it means in this chart: the houses it rules and sits in, in plain words; (b) what it is
-  doing now and why it matters for this person (use its reasons); (c) the houses and natal planets it touches and
-  what that brings in work, money, partners and mind; (d) the date windows ahead (ingress, stations, exact hits),
-  how they fit the running dasha, and, if data.transits.comparables has it, what the earlier similar period asked
-  for and when it returns; (e) action steps. Benefit first, astrological reason in brackets.
-  Then each of the other planets: one paragraph of 1 or 2 full sentences, at least 25 words, never a fragment;
-  the Moon gets exactly one sentence.
-  Last, "key_dates": one short paragraph per date of the next 12 months, in date order, at most 15.
+  One short paragraph for each planet in data.transits.focus, in that order (at least 20 words): what it means for
+  the reader, then one step, each with its reason in brackets. No paragraph for other planets: copy "tables" of
+  data.draft unchanged (they hold the other planets and the key dates).
 - In planets_now write full dates as day, month name, year; use only dates in data.transits. Give degrees only as
   listed there, followed by the word for degrees. In every other section leave "planet" and "heading" empty.
 - data.draft holds the finished text of every section, composed from classical rules. Your work is to reword it so

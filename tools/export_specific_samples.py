@@ -70,6 +70,10 @@ def markdown(number: int, data, document: dict, analysis, trace: Trace) -> str:
             else:
                 out.append(p.text)
             out.append("")
+        for table in section.tables:
+            out += [f"### {table.caption}", "", "| " + " | ".join(table.head) + " |", "|" + " --- |" * len(table.head)]
+            out += ["| " + " | ".join(line(c) for c in row) + " |" for row in table.rows]
+            out.append("")
     return "\n".join([*out, "## Appendix: condition ids | rule ids", "", *appendix]) + "\n"
 
 

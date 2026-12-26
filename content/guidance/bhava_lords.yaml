@@ -1,0 +1,3600 @@
+- key: bl.01.01
+  rule_ids:
+  - bl.01.01
+  topic: self
+  meaning_en: Your strength is your own initiative, though your attention can wander quickly.
+  alt:
+    mr:
+    - तुमची ताकद स्वतःच्या पुढाकारात आहे, पण लक्ष पटकन भरकटू शकते.
+    - तुम्ही स्वतः सुरू केलेली कामे जोम धरतात; मन एका ठिकाणी टिकवणे ही खरी कसोटी.
+    - आपल्या हिमतीवर उभे राहणे तुम्हाला जमते, फक्त विचारांची धावपळ आवरावी लागते.
+    hi:
+    - आपकी ताकत खुद पहल करने में है, पर ध्यान जल्दी भटक सकता है।
+    - जो काम आप खुद शुरू करते हैं वे जान पकड़ते हैं; असली परीक्षा मन को टिकाने की है।
+    - अपने दम पर खड़े होना आपको आता है, बस विचारों की भागदौड़ थामनी होगी।
+    en:
+    - Your strength is your own initiative, though your attention can wander quickly.
+    - What you start yourself gathers life; the real test is keeping your mind in one place.
+    - You know how to stand on your own, provided you rein in racing thoughts.
+  actions:
+    mr:
+    - हातातले एक काम संपेपर्यंत दुसरे उचलू नका.
+    hi:
+    - हाथ का एक काम पूरा होने तक दूसरा न उठाएँ।
+    en:
+    - Finish the task in hand before picking up another.
+- key: bl.01.02
+  rule_ids:
+  - bl.01.02
+  topic: wealth
+  meaning_en: When your qualities and knowledge turn into income, respect and comfort grow at home.
+  alt:
+    mr:
+    - तुमचे गुण आणि माहिती कमाईत बदलली की घरात मान आणि सुख वाढते.
+    - जे तुम्हाला चांगले येते त्यातूनच पैसा येऊ शकतो, आणि कुटुंबाला त्याचा आधार होतो.
+    - स्वतःला घडवण्यावर घातलेला वेळ पुढे बचत आणि प्रतिष्ठा देतो.
+    hi:
+    - आपके गुण और जानकारी कमाई में बदलें तो घर में मान और सुख बढ़ता है।
+    - जो आप अच्छा करते हैं वहीं से पैसा आ सकता है, और परिवार को उसका सहारा मिलता है।
+    - खुद को निखारने में लगाया समय आगे बचत और प्रतिष्ठा देता है।
+    en:
+    - When your qualities and knowledge turn into income, respect and comfort grow at home.
+    - Money can come from the very thing you do well, and your family leans on it.
+    - Time spent improving yourself later returns as savings and standing.
+  actions:
+    mr:
+    - ज्या कौशल्याने पैसे मिळतात त्याच्या सरावाचे तास आठवड्यात राखून ठेवा.
+    hi:
+    - जिस हुनर से पैसा मिलता है, उसके अभ्यास के घंटे हफ़्ते में तय रखें।
+    en:
+    - Reserve weekly practice hours for the skill that pays you.
+- key: bl.01.03
+  rule_ids:
+  - bl.01.03
+  topic: effort
+  meaning_en: Courage and your own hard work can become what people know you for.
+  alt:
+    mr:
+    - धाडस आणि स्वकष्ट हीच तुमची ओळख बनू शकते.
+    - बुद्धी आणि आत्मविश्वास जोडीला घेतला की तुम्ही आपली वाट स्वतः काढता.
+    - कोणी ढकलण्याची वाट न पाहता पुढे गेलात तर लोक तुमची दखल घेतात.
+    hi:
+    - हिम्मत और अपनी मेहनत ही आपकी पहचान बन सकती है।
+    - समझ और आत्मविश्वास साथ लें तो आप अपनी राह खुद निकालते हैं।
+    - किसी के धकेलने का इंतज़ार किए बिना आगे बढ़ें तो लोग आप पर ध्यान देते हैं।
+    en:
+    - Courage and your own hard work can become what people know you for.
+    - With wit and confidence together, you cut your own path.
+    - You get noticed when you move forward without waiting for a push.
+  actions:
+    mr:
+    - लांबणीवर पडलेला एखादा प्रस्ताव या आठवड्यात स्वतः मांडा.
+    hi:
+    - टला हुआ कोई प्रस्ताव इस हफ़्ते खुद सामने रखें।
+    en:
+    - Put forward one delayed proposal yourself this week.
+- key: bl.01.04
+  rule_ids:
+  - bl.01.04
+  topic: home
+  meaning_en: Support from parents, siblings and home keeps your nature gentle.
+  alt:
+    mr:
+    - आई-वडील, भावंडे आणि घर यांचा आधार तुमचा स्वभाव सौम्य ठेवतो.
+    - घरातून मिळालेले संस्कार तुमच्या वागण्यात गोडवा आणि नीटनेटकेपणा आणतात.
+    - आपल्या माणसांशी नाते घट्ट असेल तर बाहेरही तुम्ही शांत आणि आकर्षक वाटता.
+    hi:
+    - माता-पिता, भाई-बहन और घर का सहारा आपके स्वभाव को नरम रखता है।
+    - घर से मिले संस्कार आपके व्यवहार में मिठास और सलीका लाते हैं।
+    - अपनों से रिश्ता पक्का रहे तो बाहर भी आप शांत और आकर्षक लगते हैं।
+    en:
+    - Support from parents, siblings and home keeps your nature gentle.
+    - The values you picked up at home give your manner warmth and order.
+    - When ties with your own people hold firm, you come across as calm and pleasing outside too.
+  actions:
+    mr:
+    - आठवड्यातील एक संध्याकाळ घरातील वडीलधाऱ्यांसोबत बसा.
+    hi:
+    - हफ़्ते की एक शाम घर के बड़ों के साथ बैठें।
+    en:
+    - Sit with the elders of the house one evening each week.
+- key: bl.01.05
+  rule_ids:
+  - bl.01.05
+  topic: children
+  meaning_en: Your creativity wins praise, but words said in anger can put distance between you and children.
+  alt:
+    mr:
+    - तुमच्या कल्पकतेला दाद मिळते, पण चिडून बोललात तर मुलांशी अंतर पडू शकते.
+    - नवे काही घडवण्याची हातोटी नाव देते; विद्यार्थ्यांशी बोलताना रागाला लगाम हवा.
+    - ओळख मिळवण्याची संधी आहे, फक्त तिखट शब्द जवळच्या लहानांना दुखवू शकतात.
+    hi:
+    - आपकी रचनात्मकता को सराहना मिलती है, पर गुस्से में बोलने से बच्चों से दूरी बन सकती है।
+    - कुछ नया गढ़ने का हुनर नाम देता है; विद्यार्थियों से बात करते समय गुस्से पर लगाम रखें।
+    - पहचान पाने का मौका है, बस तीखे शब्द पास के छोटों को चुभ सकते हैं।
+    en:
+    - Your creativity wins praise, but words said in anger can put distance between you and children.
+    - A knack for making new things brings recognition; hold your temper when talking to learners.
+    - You have a chance to be noticed, though sharp words may sting the young ones near you.
+  actions:
+    mr:
+    - राग आला तर उत्तर देण्याआधी थोडा श्वास घ्या.
+    hi:
+    - गुस्सा आए तो जवाब देने से पहले थोड़ी साँस लें।
+    en:
+    - Take a breath before answering when you feel annoyed.
+- key: bl.01.06
+  rule_ids:
+  - bl.01.06
+  topic: obstacles
+  meaning_en: Opposition, rivalry and physical strain are things you meet best with discipline.
+  alt:
+    mr:
+    - विरोध, स्पर्धा आणि अंगावर येणारा ताण तुम्हाला शिस्तीनेच पेलता येईल.
+    - अडथळे तुमच्याच वाट्याला येऊ शकतात, म्हणून दिनक्रम हीच तुमची ढाल.
+    - स्पर्धेत टिकायचे तर शरीराची निगा आणि कामातील नियमितपणा सोडू नका.
+    hi:
+    - विरोध, होड़ और शरीर पर आने वाला तनाव आप अनुशासन से ही झेल पाएँगे।
+    - अड़चनें आपके ही हिस्से आ सकती हैं, इसलिए दिनचर्या ही आपकी ढाल है।
+    - मुकाबले में टिकना है तो शरीर की देखभाल और काम की नियमितता न छोड़ें।
+    en:
+    - Opposition, rivalry and physical strain are things you meet best with discipline.
+    - Hurdles may land on you personally, so a steady routine is your shield.
+    - To stay in the contest, keep looking after your body and working regularly.
+  actions:
+    mr:
+    - झोप, जेवण आणि कामाच्या वेळा लिहून पाळा; वादात नोंदी जवळ ठेवा.
+    hi:
+    - सोने, खाने और काम का समय लिखकर निभाएँ; विवाद में काग़ज़ साथ रखें।
+    en:
+    - Write down times for sleep, meals and work, and keep records for any dispute.
+- key: bl.01.07
+  rule_ids:
+  - bl.01.07
+  topic: partnership
+  meaning_en: Much of your life turns on partners and public dealings, and with strength a high position is possible.
+  alt:
+    mr:
+    - जोडीदार आणि लोकांशी व्यवहार यांभोवती तुमचे आयुष्य फिरते; बळ असेल तर मोठे पदही मिळू शकते.
+    - लोकांत मिसळण्यातून तुमची प्रगती होते, जरी मन एका जागी थांबायला कंटाळते.
+    - सहकार्यातून तुम्ही उंच जाऊ शकता, फक्त अस्वस्थपणामुळे नाती अर्धवट सोडू नका.
+    hi:
+    - साथी और लोगों से लेन-देन के इर्द-गिर्द आपका जीवन घूमता है; बल हो तो ऊँचा पद भी मिल सकता है।
+    - लोगों में घुलने-मिलने से आपकी तरक्की होती है, भले मन एक जगह टिकने से ऊबता हो।
+    - सहयोग से आप ऊपर जा सकते हैं, बस बेचैनी में रिश्ते अधूरे न छोड़ें।
+    en:
+    - Much of your life turns on partners and public dealings, and with strength a high position is possible.
+    - Mixing with people moves you ahead, even if you tire of staying in one place.
+    - Cooperation can lift you, so do not drop relationships half-way out of restlessness.
+  actions:
+    mr:
+    - कोणत्याही महत्त्वाच्या भागीदारीतील जबाबदाऱ्या आधी कागदावर ठरवा.
+    hi:
+    - हर अहम साझेदारी की ज़िम्मेदारियाँ पहले लिखकर तय करें।
+    en:
+    - Settle the duties of any important partnership on paper first.
+- key: bl.01.08
+  rule_ids:
+  - bl.01.08
+  topic: change
+  meaning_en: A mind that digs to the root is your asset; go carefully with temper and gambler's risks.
+  alt:
+    mr:
+    - गोष्टींच्या मुळाशी जाणारे मन तुमचे बळ आहे; राग आणि जुगारी धाडस मात्र जपून.
+    - तुम्हाला खोल शोध जमतो, पण वाईट संगत आणि घाईचा डाव नुकसान करू शकतो.
+    - लपलेले समजून घेण्याची हातोटी वापरा, झटपट पैशाच्या मोहापासून दूर राहा.
+    hi:
+    - बात की तह तक जाने वाला मन आपकी ताकत है; गुस्से और जुए जैसे जोखिम से सँभलें।
+    - गहरी खोज आपको आती है, पर गलत संगत और जल्दबाज़ी का दाँव नुकसान कर सकता है।
+    - छिपी बात समझने का हुनर काम में लें, झटपट पैसे के लालच से दूर रहें।
+    en:
+    - A mind that digs to the root is your asset; go carefully with temper and gambler's risks.
+    - You are good at deep inquiry, yet poor company and a hasty bet can cost you.
+    - Use your gift for seeing what is hidden, and stay away from quick-money temptations.
+  actions:
+    mr:
+    - धोक्याचा निर्णय एक रात्र थांबवा आणि विश्वासू माणसाला दाखवा.
+    hi:
+    - जोखिम वाला फ़ैसला एक रात टालें और किसी भरोसेमंद को दिखाएँ।
+    en:
+    - Hold a risky decision overnight and show it to someone you trust.
+- key: bl.01.09
+  rule_ids:
+  - bl.01.09
+  topic: fortune
+  meaning_en: Luck, mentors and family tend to stand on your side.
+  alt:
+    mr:
+    - नशीब, मार्गदर्शक आणि कुटुंब तुमच्या बाजूने उभे राहतात.
+    - तुमच्या बोलण्याने माणसे जवळ येतात आणि योग्य वेळी मदतीचा हात मिळतो.
+    - गुरुजनांचा आशीर्वाद आणि गोड वाणी तुमची वाट सोपी करतात.
+    hi:
+    - भाग्य, मार्गदर्शक और परिवार आपके पक्ष में खड़े रहते हैं।
+    - आपकी बोली लोगों को पास लाती है और सही समय पर मदद मिल जाती है।
+    - बड़ों का आशीर्वाद और मीठी वाणी आपकी राह आसान करते हैं।
+    en:
+    - Luck, mentors and family tend to stand on your side.
+    - Your way of speaking draws people close, and help arrives when needed.
+    - The goodwill of elders and a pleasant tongue smooth your road.
+  actions:
+    mr:
+    - महिन्यातून एकदा अनुभवी मार्गदर्शकाशी आपल्या दिशेबद्दल बोला.
+    hi:
+    - महीने में एक बार किसी अनुभवी मार्गदर्शक से अपनी दिशा पर बात करें।
+    en:
+    - Once a month, talk over your direction with an experienced mentor.
+- key: bl.01.10
+  rule_ids:
+  - bl.01.10
+  topic: career
+  meaning_en: Your own achievements point towards money, a good name and respect at work.
+  alt:
+    mr:
+    - स्वतःच्या कर्तृत्वाने पैसा, नाव आणि कामात सन्मान मिळण्याचे चांगले संकेत आहेत.
+    - तुमचा पेशा हीच तुमची ओळख ठरू शकते; कमाई स्वतःच्या बळावर होते.
+    - कामात झोकून दिलेत तर प्रतिष्ठा आपोआप तुमच्या पाठीशी येते.
+    hi:
+    - अपने कर्म से पैसा, नाम और काम में सम्मान मिलने के अच्छे संकेत हैं।
+    - आपका पेशा ही आपकी पहचान बन सकता है; कमाई अपने बूते होती है।
+    - काम में पूरी तरह जुटें तो प्रतिष्ठा खुद आपके साथ आ जाती है।
+    en:
+    - Your own achievements point towards money, a good name and respect at work.
+    - Your profession can become your identity, with earnings that rest on you.
+    - Give yourself fully to the work and reputation follows.
+  actions:
+    mr:
+    - पूर्ण केलेल्या कामांची नोंद ठेवा आणि ती वरिष्ठांसमोर मांडा.
+    hi:
+    - पूरे किए कामों का लेखा रखें और वरिष्ठों के सामने रखें।
+    en:
+    - Keep a list of completed work and put it before your seniors.
+- key: bl.01.11
+  rule_ids:
+  - bl.01.11
+  topic: gains
+  meaning_en: Your personality itself attracts gains, contacts and a good name.
+  alt:
+    mr:
+    - तुमचे व्यक्तिमत्त्वच लाभ, ओळखी आणि चांगले नाव खेचून आणते.
+    - सातत्य ठेवलेत तर मित्रपरिवारातून इच्छा पूर्ण होण्याची दारे उघडतात.
+    - लोकसंपर्क हे तुमचे भांडवल आहे, त्यातून कमाई आणि कौतुक दोन्ही येते.
+    hi:
+    - आपका व्यक्तित्व ही लाभ, जान-पहचान और नेकनामी खींच लाता है।
+    - निरंतरता रखें तो मित्रों के ज़रिए इच्छाएँ पूरी होने के रास्ते खुलते हैं।
+    - लोगों से संपर्क आपकी पूँजी है, जिससे कमाई और सराहना दोनों आती हैं।
+    en:
+    - Your personality itself attracts gains, contacts and a good name.
+    - Stay consistent and friends open doors to what you wish for.
+    - Your network is your capital, bringing both earnings and appreciation.
+  actions:
+    mr:
+    - दर तीन महिन्यांनी उत्पन्नाचे मार्ग आणि उपयोगी ओळखींची यादी ताजी करा.
+    hi:
+    - हर तीन महीने पर आय के साधन और काम के संपर्कों की सूची ताज़ा करें।
+    en:
+    - Every quarter, update your list of income sources and useful contacts.
+- key: bl.01.12
+  rule_ids:
+  - bl.01.12
+  topic: expenses
+  meaning_en: Energy and money can scatter, though quiet or faraway work may still feel worthwhile.
+  alt:
+    mr:
+    - ऊर्जा आणि पैसा विखुरू शकतो; शांत किंवा दूरच्या ठिकाणचे काम मात्र समाधान देते.
+    - हातून खर्च आणि थकवा सहज होतो, म्हणून स्वतःसाठी मर्यादा आखा.
+    - गाजावाजा नसलेल्या कामात तुम्हाला अर्थ सापडतो, पण विश्रांती चुकवू नका.
+    hi:
+    - ऊर्जा और पैसा बिखर सकता है; पर शांत या दूर की जगह का काम संतोष देता है।
+    - हाथ से खर्च और थकान आसानी से होती है, इसलिए अपने लिए सीमा तय करें।
+    - बिना शोर वाले काम में आपको अर्थ मिलता है, पर आराम न छोड़ें।
+    en:
+    - Energy and money can scatter, though quiet or faraway work may still feel worthwhile.
+    - Spending and tiredness creep up easily, so set yourself limits.
+    - You find meaning in work done without noise, but do not skip rest.
+  actions:
+    mr:
+    - खर्चाची नोंद ठेवा आणि विश्रांतीचा दिवस आधीच ठरवा.
+    hi:
+    - खर्च लिखते रहें और आराम का दिन पहले से तय करें।
+    en:
+    - Note what you spend and book a day of rest in advance.
+- key: bl.02.01
+  rule_ids:
+  - bl.02.01
+  topic: wealth
+  meaning_en: Your earnings come from your own drive, yet a hard tone at home widens the gap.
+  alt:
+    mr:
+    - कमाई तुमच्या धडपडीतून येते, पण घरच्यांशी कठोर बोललात तर दुरावा वाढतो.
+    - पैसा आणि मुलांचे भले तुम्ही स्वतः ओढून आणता; मनाचा मऊपणा हरवू देऊ नका.
+    - आर्थिक बाबतीत तुम्ही खंबीर असता, आपल्या माणसांना तो कोरडेपणा वाटू शकतो.
+    hi:
+    - कमाई आपकी दौड़-धूप से आती है, पर घरवालों से सख्ती से बोलें तो दूरी बढ़ती है।
+    - पैसा और बच्चों का भला आप खुद जुटाते हैं; मन की नरमी न खोने दें।
+    - पैसों के मामले में आप पक्के रहते हैं, अपनों को वह रूखापन लग सकता है।
+    en:
+    - Your earnings come from your own drive, yet a hard tone at home widens the gap.
+    - You bring in money and provide for children yourself; do not lose your softness.
+    - Your firmness about money can feel like coldness to your family.
+  actions:
+    mr:
+    - घरात पैशांवर बोलताना आधी पूर्ण ऐकून घ्या.
+    hi:
+    - घर में पैसों पर बात करते समय पहले पूरा सुनें।
+    en:
+    - Hear the other person out before answering in money talks at home.
+- key: bl.02.02
+  rule_ids:
+  - bl.02.02
+  topic: wealth
+  meaning_en: Your power to accumulate and your pride are both large, and ego can knot relationships.
+  alt:
+    mr:
+    - संचय करण्याची ताकद आणि स्वाभिमान दोन्ही मोठे; अहंकार नात्यांत गुंता करू शकतो.
+    - पैसा साठवणे तुम्हाला जमते, पण मोठेपणाची भावना जवळच्यांना टोचू शकते.
+    - धन वाढवण्याची क्षमता आहे; सगळे निर्णय एकट्याने घेण्याचा हट्ट टाळा.
+    hi:
+    - जोड़ने की ताकत और स्वाभिमान दोनों बड़े हैं; अहं रिश्तों में गाँठ डाल सकता है।
+    - पैसा बचाना आपको आता है, पर बड़प्पन का भाव करीबियों को चुभ सकता है।
+    - धन बढ़ाने की क्षमता है; हर फ़ैसला अकेले लेने की ज़िद छोड़ें।
+    en:
+    - Your power to accumulate and your pride are both large, and ego can knot relationships.
+    - You save well, but an air of importance may prick those close to you.
+    - You can build wealth; drop the urge to decide everything alone.
+  actions:
+    mr:
+    - महिन्याच्या सुरुवातीला ठरावीक रक्कम बाजूला काढा आणि घरखर्चाचे निर्णय सोबत घ्या.
+    hi:
+    - महीने के शुरू में तय रकम अलग रखें और घर के खर्च के फ़ैसले मिलकर लें।
+    en:
+    - Set aside a fixed sum at the start of each month and decide household spending together.
+- key: bl.02.03
+  rule_ids:
+  - bl.02.03
+  topic: effort
+  meaning_en: Your daring and sense bring income; good company builds character, poor company bends principles.
+  alt:
+    mr:
+    - तुमचे धाडस आणि शहाणपण कमाई देतात; संगत चांगली तर गुण वाढतात, वाईट तर तत्त्वे ढळतात.
+    - हिमतीने पैसा मिळवता येतो, पण कोणाबरोबर उठता-बसता यावर बरेच अवलंबून आहे.
+    - स्वतःच्या पराक्रमातून आवक होते; दबावाखाली आपली मूल्ये विकू नका.
+    hi:
+    - आपका साहस और समझ कमाई देते हैं; अच्छी संगत से गुण बढ़ते हैं, बुरी से उसूल डिगते हैं।
+    - हिम्मत से पैसा कमाया जा सकता है, पर किसके साथ उठते-बैठते हैं उस पर काफ़ी निर्भर है।
+    - अपने पराक्रम से आमदनी होती है; दबाव में अपने मूल्य न बेचें।
+    en:
+    - Your daring and sense bring income; good company builds character, poor company bends principles.
+    - You can earn through nerve, though much depends on whom you spend time with.
+    - Your own enterprise brings money in; never trade your values under pressure.
+  actions:
+    mr:
+    - लेखन, विक्री किंवा बोलण्यातून कमाईचा एक छोटा प्रयोग करून पाहा.
+    hi:
+    - लिखने, बेचने या बोलने से कमाई का एक छोटा प्रयोग करके देखें।
+    en:
+    - Try one small earning experiment through writing, selling or speaking.
+- key: bl.02.04
+  rule_ids:
+  - bl.02.04
+  topic: home
+  meaning_en: Wealth can collect through home, land and family property.
+  alt:
+    mr:
+    - घर, जमीन आणि कौटुंबिक मालमत्ता यांतून धन साचू शकते.
+    - स्थावर गोष्टींत लावलेला पैसा तुम्हाला आधार देऊ शकतो.
+    - कुटुंबाची मालमत्ता नीट सांभाळली तर ती तुमची श्रीमंती वाढवते.
+    hi:
+    - घर, ज़मीन और पारिवारिक संपत्ति से धन जमा हो सकता है।
+    - अचल चीज़ों में लगाया पैसा आपका सहारा बन सकता है।
+    - परिवार की जायदाद ठीक से सँभालें तो वह आपकी समृद्धि बढ़ाती है।
+    en:
+    - Wealth can collect through home, land and family property.
+    - Money placed in fixed assets may become your support.
+    - Family property, looked after well, can add to your prosperity.
+  actions:
+    mr:
+    - मालमत्तेची सगळी कागदपत्रे एकाच ठिकाणी नीट लावा.
+    hi:
+    - संपत्ति के सारे काग़ज़ एक जगह क्रम से रखें।
+    en:
+    - File every property paper in one place.
+- key: bl.02.05
+  rule_ids:
+  - bl.02.05
+  topic: children
+  meaning_en: Ideas and intellect build your money, and the next generation may earn too.
+  alt:
+    mr:
+    - बुद्धी आणि कल्पना यांतून पैसा उभा राहतो आणि पुढची पिढीही कमावती होऊ शकते.
+    - डोक्याने कमावणे तुम्हाला शोभते; मुलेही तीच धमक दाखवू शकतात.
+    - एखादी चांगली युक्ती तुमच्यासाठी कमाईचे साधन ठरू शकते.
+    hi:
+    - बुद्धि और विचारों से धन खड़ा होता है, और अगली पीढ़ी भी कमाऊ हो सकती है।
+    - दिमाग से कमाना आपको फबता है; बच्चे भी वही दम दिखा सकते हैं।
+    - कोई अच्छी तरकीब आपके लिए कमाई का साधन बन सकती है।
+    en:
+    - Ideas and intellect build your money, and the next generation may earn too.
+    - Earning with your head suits you, and your children may show the same spirit.
+    - A clever notion of yours can turn into a source of income.
+  actions:
+    mr:
+    - मुलांसोबत किंवा विद्यार्थ्यांसोबत साधे अंदाजपत्रक करण्याची सवय लावा.
+    hi:
+    - बच्चों या विद्यार्थियों के साथ सीधा-सादा बजट बनाने की आदत डालें।
+    en:
+    - Make a simple budgeting habit together with your children or students.
+- key: bl.02.06
+  rule_ids:
+  - bl.02.06
+  topic: obstacles
+  meaning_en: Rivalry can earn you money, but under harsh influence the same opponents cost you.
+  alt:
+    mr:
+    - स्पर्धेतून पैसा मिळू शकतो, पण कठोर प्रभाव असेल तर तेच विरोधक तोटा करतात.
+    - प्रतिस्पर्धी तुमच्या कमाईला चालना देतात, तरी देणी-घेणी सैल ठेवू नका.
+    - झुंज देऊन पैसा कमावता येतो; कर्ज आणि करार मात्र बारकाईने पाहा.
+    hi:
+    - होड़ से पैसा मिल सकता है, पर कठोर प्रभाव हो तो वही विरोधी घाटा कराते हैं।
+    - प्रतिद्वंद्वी आपकी कमाई को धार देते हैं, फिर भी लेन-देन ढीला न छोड़ें।
+    - जूझकर पैसा कमाया जा सकता है; कर्ज़ और अनुबंध बारीकी से देखें।
+    en:
+    - Rivalry can earn you money, but under harsh influence the same opponents cost you.
+    - Competitors sharpen your earning, yet never leave dues loose.
+    - You can make money by contesting for it; read loans and contracts closely.
+  actions:
+    mr:
+    - कर्ज, करार आणि येणी तारखांसह लिहून ठेवा.
+    hi:
+    - कर्ज़, अनुबंध और बकाया तारीख के साथ लिखकर रखें।
+    en:
+    - Write down loans, contracts and dues with their dates.
+- key: bl.02.07
+  rule_ids:
+  - bl.02.07
+  topic: partnership
+  meaning_en: Money and partnership are closely wound together, so look after loyalty.
+  alt:
+    mr:
+    - पैसा आणि जोडीदाराचे नाते एकमेकांत गुंतलेले; निष्ठेकडे लक्ष द्या.
+    - सल्ला किंवा उपचारासारखी सेवा कमाई देऊ शकते, पण नात्यातील विश्वास जपा.
+    - भागीदारीतून आवक होऊ शकते, मात्र प्रामाणिकपणा ढळला तर दोन्ही बिघडते.
+    hi:
+    - पैसा और साथी का रिश्ता आपस में गुँथे हैं; निष्ठा पर ध्यान दें।
+    - सलाह या उपचार जैसी सेवा कमाई दे सकती है, पर रिश्ते का भरोसा सँभालें।
+    - साझेदारी से आमदनी हो सकती है, मगर ईमान डिगा तो दोनों बिगड़ते हैं।
+    en:
+    - Money and partnership are closely wound together, so look after loyalty.
+    - Advisory or healing-type service can pay, while trust in your bond needs care.
+    - A partnership can bring income, but both suffer if honesty slips.
+  actions:
+    mr:
+    - जोडीदारासोबत पैशांचे हक्क आणि मर्यादा स्पष्ट ठरवा.
+    hi:
+    - साथी के साथ पैसों के हक और सीमाएँ साफ़ तय करें।
+    en:
+    - Agree clear money rights and limits with your partner.
+- key: bl.02.08
+  rule_ids:
+  - bl.02.08
+  topic: change
+  meaning_en: Land and stored wealth may be plentiful, while married ease and ties with elder siblings need care.
+  alt:
+    mr:
+    - जमीन आणि साठवलेले धन भरपूर असू शकते, पण वैवाहिक सुख आणि मोठ्या भावंडांशी नाते जपावे.
+    - जुन्या ठेवीतून आधार मिळतो, तरी घरातील दोन नाती दुर्लक्षित होऊ शकतात.
+    - संपत्ती हाती येऊ शकते; तिच्या नादात आपली माणसे दूर जाऊ देऊ नका.
+    hi:
+    - ज़मीन और जमा धन भरपूर हो सकता है, पर दांपत्य सुख और बड़े भाई-बहन से रिश्ता सँभालें।
+    - पुरानी जमा-पूँजी सहारा देती है, फिर भी घर के दो रिश्ते अनदेखे रह सकते हैं।
+    - संपत्ति हाथ आ सकती है; उसके फेर में अपनों को दूर न होने दें।
+    en:
+    - Land and stored wealth may be plentiful, while married ease and ties with elder siblings need care.
+    - Old savings support you, yet two bonds at home can get neglected.
+    - Property may come to you; do not let it push your own people away.
+  actions:
+    mr:
+    - वारसा किंवा सामायिक मालमत्तेचा हिशेब कुटुंबासमोर खुला ठेवा.
+    hi:
+    - विरासत या साझी जायदाद का हिसाब परिवार के सामने खुला रखें।
+    en:
+    - Keep the accounts of inherited or shared property open to the family.
+- key: bl.02.09
+  rule_ids:
+  - bl.02.09
+  topic: fortune
+  meaning_en: Diligence and skill bring fortunate money, and life eases after an early struggle.
+  alt:
+    mr:
+    - कष्ट आणि कौशल्य भाग्यवान धन आणतात; सुरुवातीच्या ओढाताणीनंतर दिवस हलके होतात.
+    - मेहनतीला नशिबाची साथ मिळते आणि वयानुसार सुखसोयी वाढू शकतात.
+    - आधी झगडावे लागले तरी तुमचा हात पुढे सढळ होऊ शकतो.
+    hi:
+    - मेहनत और हुनर सौभाग्य वाला धन लाते हैं; शुरुआती खींचतान के बाद दिन हल्के होते हैं।
+    - परिश्रम को भाग्य का साथ मिलता है और उम्र के साथ सुविधाएँ बढ़ सकती हैं।
+    - पहले जूझना पड़े तो भी आगे आपका हाथ खुला हो सकता है।
+    en:
+    - Diligence and skill bring fortunate money, and life eases after an early struggle.
+    - Luck backs your effort, and comforts may rise with age.
+    - Even after a tight start, your hand can grow generous later.
+  actions:
+    mr:
+    - उत्पन्नाचा एक भाग अभ्यास, प्रवास किंवा दानासाठी आधीच वेगळा ठेवा.
+    hi:
+    - आय का एक हिस्सा पढ़ाई, यात्रा या दान के लिए पहले ही अलग रखें।
+    en:
+    - Put part of your income aside early for study, travel or giving.
+- key: bl.02.10
+  rule_ids:
+  - bl.02.10
+  topic: career
+  meaning_en: Work and learning bring solid income and honour, but busyness squeezes out time with children.
+  alt:
+    mr:
+    - पेशा आणि विद्या चांगले उत्पन्न व मान देतात, पण धावपळीत मुलांसाठी वेळ उरत नाही.
+    - कामातून भरीव कमाई शक्य आहे; घरातल्या लहानांना तुमची उणीव भासू नये.
+    - ज्ञानाच्या जोरावर आवक वाढते, मात्र कामाने सगळा दिवस गिळू देऊ नका.
+    hi:
+    - पेशा और विद्या अच्छी आय व मान देते हैं, पर भागदौड़ में बच्चों के लिए समय नहीं बचता।
+    - काम से ठोस कमाई संभव है; घर के छोटों को आपकी कमी न खले।
+    - ज्ञान के बल पर आमदनी बढ़ती है, मगर काम को पूरा दिन निगलने न दें।
+    en:
+    - Work and learning bring solid income and honour, but busyness squeezes out time with children.
+    - Your job can pay well; do not let the young ones at home miss you.
+    - Knowledge raises your earnings, yet the job should not swallow the whole day.
+  actions:
+    mr:
+    - कामानंतरचा एक तास घरासाठी दिनदर्शिकेत पक्का करा.
+    hi:
+    - काम के बाद का एक घंटा घर के लिए कैलेंडर में पक्का करें।
+    en:
+    - Block one home hour after work in your calendar.
+- key: bl.02.11
+  rule_ids:
+  - bl.02.11
+  topic: gains
+  meaning_en: Saved money draws fresh gains, and steady work brings prosperity.
+  alt:
+    mr:
+    - साठलेला पैसा नवा लाभ आणतो आणि सातत्याने काम केल्यास भरभराट येते.
+    - कमाई आणि बचत एकमेकांना पोसतात; त्यातून तुमचे नावही वाढते.
+    - आहे ते नीट गुंतवले तर त्यातून आणखी मिळकत उभी राहू शकते.
+    hi:
+    - जमा पैसा नया लाभ लाता है और लगातार काम से खुशहाली आती है।
+    - कमाई और बचत एक-दूसरे को पालती हैं; इससे आपका नाम भी बढ़ता है।
+    - जो है उसे ठीक से लगाएँ तो उससे और आमदनी खड़ी हो सकती है।
+    en:
+    - Saved money draws fresh gains, and steady work brings prosperity.
+    - Earning and saving feed each other, and your name grows with them.
+    - Place what you have wisely and it can raise further income.
+  actions:
+    mr:
+    - दर महिन्याची शिल्लक दीर्घ मुदतीच्या बचतीत टाका.
+    hi:
+    - हर महीने की बची रकम लंबी अवधि की बचत में डालें।
+    en:
+    - Move each month's surplus into long-term savings.
+- key: bl.02.12
+  rule_ids:
+  - bl.02.12
+  topic: expenses
+  meaning_en: Bold moves and outgo make savings hard to keep, so avoid relying on others' money.
+  alt:
+    mr:
+    - धाडसी उड्या आणि खर्च यांमुळे बचत टिकणे कठीण; दुसऱ्याच्या पैशावर विसंबू नका.
+    - पैसा हातात थांबत नाही, म्हणून उधार-उसनवारीपासून लांब राहा.
+    - मोठी पावले टाकण्याची हौस आहे; साठा रिकामा होणार नाही याची काळजी घ्या.
+    hi:
+    - साहसी कदम और खर्च के कारण बचत टिकाना कठिन है; दूसरों के पैसे पर निर्भर न रहें।
+    - पैसा हाथ में रुकता नहीं, इसलिए उधार-कर्ज़ से दूर रहें।
+    - बड़े कदम उठाने का शौक है; ध्यान रहे कि जमा-पूँजी खाली न हो।
+    en:
+    - Bold moves and outgo make savings hard to keep, so avoid relying on others' money.
+    - Cash does not stay long with you, so keep clear of borrowing.
+    - You like taking big steps; see that your reserve is not emptied by them.
+  actions:
+    mr:
+    - मोठ्या खर्चाआधी दोन पर्याय लिहून तुलना करा आणि आपत्कालीन निधी वेगळा ठेवा.
+    hi:
+    - बड़े खर्च से पहले दो विकल्प लिखकर तुलना करें और आपात निधि अलग रखें।
+    en:
+    - Compare two written options before a large expense and keep an emergency fund apart.
+- key: bl.03.01
+  rule_ids:
+  - bl.03.01
+  topic: self
+  meaning_en: Even if formal study feels thin, nerve and practical wit let you earn your own money.
+  alt:
+    mr:
+    - पुस्तकी शिक्षण कमी वाटले तरी हिंमत आणि व्यवहारचातुर्याने तुम्ही स्वतः कमावता.
+    - अनुभव हा तुमचा गुरू आहे; धडाडीने तुम्ही आपला पैसा उभा करता.
+    - प्रमाणपत्रांपेक्षा तुमची हुशारी आणि निर्भीडपणा जास्त कामी येतो.
+    hi:
+    - किताबी पढ़ाई कम लगे तो भी हिम्मत और चतुराई से आप खुद कमाते हैं।
+    - अनुभव आपका उस्ताद है; जोश से आप अपना पैसा खड़ा करते हैं।
+    - प्रमाणपत्रों से ज़्यादा आपकी होशियारी और निडरता काम आती है।
+    en:
+    - Even if formal study feels thin, nerve and practical wit let you earn your own money.
+    - Experience is your teacher, and drive helps you build your own funds.
+    - Your sharpness and fearlessness serve you more than certificates.
+  actions:
+    mr:
+    - अनुभवातून शिकलेले लिहून काढा आणि एक छोटा अभ्यासक्रम पूर्ण करा.
+    hi:
+    - अनुभव से सीखी बातें लिखें और एक छोटा कोर्स पूरा करें।
+    en:
+    - Write down what experience taught you and complete one short course.
+- key: bl.03.02
+  rule_ids:
+  - bl.03.02
+  topic: wealth
+  meaning_en: When effort slackens, cheer and courage drain away; do not eye what others hold.
+  alt:
+    mr:
+    - प्रयत्न सैल पडले की उमेद आणि धैर्य ओसरते; दुसऱ्याच्या वाट्यावर नजर ठेवू नका.
+    - आळस आला तर आनंद हरवतो, म्हणून स्वतःची कमाई वाढवण्यावर भर द्या.
+    - इतरांकडे काय आहे ते पाहण्यापेक्षा आपले हात चालू ठेवणे तुम्हाला तारते.
+    hi:
+    - कोशिश ढीली पड़े तो उमंग और हौसला घट जाते हैं; दूसरों के हिस्से पर नज़र न रखें।
+    - सुस्ती आए तो खुशी खो जाती है, इसलिए अपनी कमाई बढ़ाने पर ज़ोर दें।
+    - औरों के पास क्या है यह देखने से बेहतर है कि आप अपने हाथ चलाते रहें।
+    en:
+    - When effort slackens, cheer and courage drain away; do not eye what others hold.
+    - Idleness steals your good mood, so put weight on your own earnings.
+    - Keeping your own hands busy serves you better than watching others' belongings.
+  actions:
+    mr:
+    - सकाळी सर्वप्रथम एक छोटे पण अवघड काम उरकून टाका.
+    hi:
+    - सुबह सबसे पहले एक छोटा मगर कठिन काम निपटाएँ।
+    en:
+    - Finish one small but hard task first thing in the morning.
+- key: bl.03.03
+  rule_ids:
+  - bl.03.03
+  topic: effort
+  meaning_en: Your siblings' company and your own courage make for a cheerful, well-provided life.
+  alt:
+    mr:
+    - भावंडांची साथ आणि स्वतःची हिंमत आयुष्य आनंदी आणि साधनसंपन्न करते.
+    - बहीण-भावांशी जमवून घेतलेत तर घरात सुख आणि हातात साधने राहतात.
+    - तुमचा उत्साह आपल्या माणसांनाही बळ देतो आणि कुटुंबात हसू ठेवतो.
+    hi:
+    - भाई-बहनों का साथ और अपनी हिम्मत जीवन को खुशहाल और साधन-संपन्न बनाते हैं।
+    - बहन-भाइयों से बनाकर चलें तो घर में सुख और हाथ में साधन रहते हैं।
+    - आपका उत्साह अपनों को भी बल देता है और परिवार में हँसी बनाए रखता है।
+    en:
+    - Your siblings' company and your own courage make for a cheerful, well-provided life.
+    - Getting along with brothers and sisters keeps joy at home and means at hand.
+    - Your spirit lifts your own people and keeps laughter in the family.
+  actions:
+    mr:
+    - भावंडांसोबत एखादा संयुक्त उपक्रम किंवा सहल ठरवा.
+    hi:
+    - भाई-बहनों के साथ कोई साझा काम या सैर तय करें।
+    en:
+    - Plan a joint project or outing with your brothers or sisters.
+- key: bl.03.04
+  rule_ids:
+  - bl.03.04
+  topic: home
+  meaning_en: Home comfort, means and cleverness are yours, while fitting a partner's temperament takes patience.
+  alt:
+    mr:
+    - घरची सोय, साधने आणि चातुर्य लाभते; जोडीदाराच्या स्वभावाशी जुळवायला धीर लागतो.
+    - सुखसोयी असल्या तरी घरातील मतभेद शांतपणे सोडवावे लागतात.
+    - तुम्ही घर नीट चालवू शकता, फक्त आपल्या माणसाच्या लहरी समजून घ्या.
+    hi:
+    - घर का आराम, साधन और चतुराई मिलती है; साथी के स्वभाव से तालमेल में धैर्य लगता है।
+    - सुविधाएँ होने पर भी घर के मतभेद शांति से सुलझाने पड़ते हैं।
+    - आप घर अच्छे से चला सकते हैं, बस अपने साथी के मिज़ाज को समझें।
+    en:
+    - Home comfort, means and cleverness are yours, while fitting a partner's temperament takes patience.
+    - Comforts may be present, yet differences at home need calm handling.
+    - You can run a household well; just learn your partner's moods.
+  actions:
+    mr:
+    - घरात वाद झाला तर बोलण्यासाठी एक शांत वेळ दोघांनी ठरवा.
+    hi:
+    - घर में तकरार हो तो बात के लिए दोनों एक शांत समय तय करें।
+    en:
+    - When you disagree at home, settle together on a calm hour to talk.
+- key: bl.03.05
+  rule_ids:
+  - bl.03.05
+  topic: children
+  meaning_en: Children and good qualities are favoured, though under harsh influence your partner may sound forceful.
+  alt:
+    mr:
+    - मुले आणि चांगले गुण यांना आधार आहे, पण कठोर प्रभावात जोडीदाराचा स्वर जड वाटू शकतो.
+    - संततीकडून समाधान मिळू शकते; जोडीदाराच्या ठामपणाशी दोन हात करण्यापेक्षा समजून घ्या.
+    - घरात गुणी वातावरण राहते, तरी कोणाचे तरी वर्चस्व जाणवू शकते.
+    hi:
+    - संतान और अच्छे गुणों को बल है, पर कठोर प्रभाव में साथी का स्वर भारी लग सकता है।
+    - बच्चों से संतोष मिल सकता है; साथी की दृढ़ता से भिड़ने के बजाय उसे समझें।
+    - घर का माहौल गुणी रहता है, फिर भी किसी का दबदबा महसूस हो सकता है।
+    en:
+    - Children and good qualities are favoured, though under harsh influence your partner may sound forceful.
+    - Your young ones can bring satisfaction; understand a partner's firmness instead of fighting it.
+    - The home stays wholesome, even if someone's dominance is felt.
+  actions:
+    mr:
+    - कुटुंबाने मिळून एखादी कला किंवा खेळ सुरू करा.
+    hi:
+    - परिवार मिलकर कोई कला या खेल शुरू करे।
+    en:
+    - Take up an art or a game together as a family.
+- key: bl.03.06
+  rule_ids:
+  - bl.03.06
+  topic: obstacles
+  meaning_en: Sibling friction and uneven ties with mother's side are possible, yet competition builds your money.
+  alt:
+    mr:
+    - भावंडांशी खटके आणि आजोळशी नाते वरखाली होऊ शकते, पण स्पर्धा पैसा वाढवते.
+    - नातलगांत घर्षण होऊ शकते; तरी चुरशीच्या क्षेत्रात तुमची कमाई फुलते.
+    - लढतीत तुम्ही आर्थिकदृष्ट्या पुढे जाता, मात्र आपल्या माणसांत कटुता येऊ देऊ नका.
+    hi:
+    - भाई-बहनों से खटपट और ननिहाल से रिश्ता ऊपर-नीचे हो सकता है, पर होड़ पैसा बढ़ाती है।
+    - रिश्तेदारों में घर्षण हो सकता है; फिर भी मुकाबले वाले क्षेत्र में आपकी कमाई खिलती है।
+    - टक्कर में आप आर्थिक रूप से आगे बढ़ते हैं, मगर अपनों में कड़वाहट न आने दें।
+    en:
+    - Sibling friction and uneven ties with mother's side are possible, yet competition builds your money.
+    - Relatives may rub against you, but your earnings flourish where rivalry is keen.
+    - Contests move you ahead financially; do not let bitterness enter the family.
+  actions:
+    mr:
+    - भावंडांसोबतचे पैशांचे व्यवहार वेगळे आणि लेखी ठेवा.
+    hi:
+    - भाई-बहनों के साथ पैसों का लेन-देन अलग और लिखित रखें।
+    en:
+    - Keep money dealings with siblings separate and written.
+- key: bl.03.07
+  rule_ids:
+  - bl.03.07
+  topic: partnership
+  meaning_en: Early years may feel heavy; ease grows later, and you lean towards public service.
+  alt:
+    mr:
+    - सुरुवातीची वर्षे जड वाटू शकतात; पुढे सुख वाढते आणि लोकसेवेची ओढ राहते.
+    - तरुणपणी धडपड झाली तरी नंतर आयुष्य स्थिरावते.
+    - अधिकारी किंवा जनतेसाठी काम करणे तुम्हाला आवडू शकते, आणि त्याचे फळ उशिरा मिळते.
+    hi:
+    - शुरुआती साल भारी लग सकते हैं; आगे सुख बढ़ता है और जनसेवा का झुकाव रहता है।
+    - जवानी में संघर्ष हो तो भी बाद में जीवन टिक जाता है।
+    - अधिकारियों या जनता के लिए काम करना आपको भा सकता है, और उसका फल देर से मिलता है।
+    en:
+    - Early years may feel heavy; ease grows later, and you lean towards public service.
+    - Even if youth is a struggle, life settles down afterwards.
+    - You may enjoy working for authority or the public, with rewards arriving late.
+  actions:
+    mr:
+    - जोडीदारासोबत एक दूरचे ध्येय ठरवा आणि दरवर्षी त्याचा आढावा घ्या.
+    hi:
+    - साथी के साथ कोई दूर का लक्ष्य तय करें और हर साल उसकी समीक्षा करें।
+    en:
+    - Set a long-range goal with your partner and review it every year.
+- key: bl.03.08
+  rule_ids:
+  - bl.03.08
+  topic: change
+  meaning_en: Earning by serving others may bring hidden obstacles; honesty and alertness protect you.
+  alt:
+    mr:
+    - इतरांची सेवा करून पोट भरताना छुपे अडथळे येऊ शकतात; सचोटी आणि सावधपणा तुमचे कवच.
+    - कामात अनपेक्षित अडचणी तपासतील, म्हणून संशयास्पद गोष्टींपासून दूर राहा.
+    - नोकरीत तुम्हाला पारख हवी, कारण चुकीचा व्यवहार महागात पडू शकतो.
+    hi:
+    - दूसरों की सेवा से रोज़ी कमाते हुए छिपी रुकावटें आ सकती हैं; ईमानदारी और सतर्कता आपका कवच है।
+    - काम में अनपेक्षित मुश्किलें परखेंगी, इसलिए संदिग्ध बातों से दूर रहें।
+    - नौकरी में आपको पैनी परख चाहिए, क्योंकि गलत लेन-देन महँगा पड़ सकता है।
+    en:
+    - Earning by serving others may bring hidden obstacles; honesty and alertness protect you.
+    - Unexpected difficulties can test you at work, so stay clear of anything doubtful.
+    - You need a keen eye in employment, as one wrong dealing can cost dearly.
+  actions:
+    mr:
+    - कामाच्या अटी लेखी घ्या आणि शंका वाटणारा व्यवहार नाकारा.
+    hi:
+    - काम की शर्तें लिखित लें और शक वाले सौदे को मना करें।
+    en:
+    - Get work terms in writing and turn down any deal that feels doubtful.
+- key: bl.03.09
+  rule_ids:
+  - bl.03.09
+  topic: fortune
+  meaning_en: Fortune can open through your partner, with joy from children, while the bond with father wants warmth.
+  alt:
+    mr:
+    - जोडीदारामार्फत नशीब उघडू शकते आणि मुलांचा आनंद मिळतो; वडिलांशी ऊब वाढवावी लागते.
+    - लग्नानंतर संधी खुलू शकतात, मात्र पित्याशी संवादाला वेळ द्यावा.
+    - घरच्या साथीने भाग्य फिरते, तरी वडिलांसोबतचे अंतर दुर्लक्षू नका.
+    hi:
+    - साथी के ज़रिए भाग्य खुल सकता है और बच्चों का सुख मिलता है; पिता से गर्माहट बढ़ानी पड़ती है।
+    - विवाह के बाद अवसर खुल सकते हैं, पर पिता से बातचीत को समय दें।
+    - घर के साथ से भाग्य पलटता है, फिर भी पिता के साथ की दूरी अनदेखी न करें।
+    en:
+    - Fortune can open through your partner, with joy from children, while the bond with father wants warmth.
+    - Chances may widen after marriage, but give time to talking with your father.
+    - Support at home turns your luck, yet do not ignore the distance with dad.
+  actions:
+    mr:
+    - महिन्यातून दोनदा वडील किंवा घरातील ज्येष्ठाशी निवांत गप्पा मारा.
+    hi:
+    - महीने में दो बार पिता या घर के किसी बुज़ुर्ग से इत्मीनान से बात करें।
+    en:
+    - Twice a month, have an unhurried chat with your father or an elder.
+- key: bl.03.10
+  rule_ids:
+  - bl.03.10
+  topic: career
+  meaning_en: Your own drive can win property and comforts, and avoiding bad company keeps your standing.
+  alt:
+    mr:
+    - स्वतःच्या धडपडीने मालमत्ता आणि सुख मिळवता येते; वाईट संगत टाळलीत तर मान टिकतो.
+    - तुमचे प्रयत्न कामात घर भरतात, पण चुकीच्या माणसांची साथ नाव खराब करू शकते.
+    - कष्टाने सुखसोयी येतात; व्यवसायात कोणाबरोबर हात मिळवता ते पारखा.
+    hi:
+    - अपनी मेहनत से संपत्ति और सुख पाए जा सकते हैं; बुरी संगत से बचें तो मान टिकता है।
+    - आपके प्रयास काम से घर भरते हैं, पर गलत लोगों का साथ नाम बिगाड़ सकता है।
+    - परिश्रम से सुविधाएँ आती हैं; व्यापार में किससे हाथ मिलाते हैं, परखें।
+    en:
+    - Your own drive can win property and comforts, and avoiding bad company keeps your standing.
+    - Effort at work fills the home, though wrong companions can spoil your name.
+    - Comforts follow hard work; judge carefully whom you join hands with in business.
+  actions:
+    mr:
+    - कामात भागीदार होण्याआधी त्या व्यक्तीचा पूर्वेतिहास तपासा.
+    hi:
+    - काम में साझेदार बनाने से पहले उस व्यक्ति का पिछला रिकॉर्ड जाँचें।
+    en:
+    - Check a person's track record before partnering with them at work.
+- key: bl.03.11
+  rule_ids:
+  - bl.03.11
+  topic: gains
+  meaning_en: Trade rewards you, with market sense and daring counting for more than book knowledge.
+  alt:
+    mr:
+    - व्यापार तुम्हाला फळतो; पुस्तकी ज्ञानापेक्षा बाजाराची जाण आणि हिंमत मोलाची.
+    - खरेदी-विक्रीत तुमची चतुराई चमकते आणि धाडसाचे बक्षीस मिळते.
+    - तुम्ही संधी पटकन हेरता, म्हणून देवघेवीतून कमाई करू शकता.
+    hi:
+    - व्यापार आपको फलता है; किताबी ज्ञान से ज़्यादा बाज़ार की समझ और हिम्मत काम की है।
+    - खरीद-बिक्री में आपकी चतुराई चमकती है और साहस का इनाम मिलता है।
+    - आप मौका झट पहचानते हैं, इसलिए लेन-देन से कमा सकते हैं।
+    en:
+    - Trade rewards you, with market sense and daring counting for more than book knowledge.
+    - Your shrewdness shines in buying and selling, and boldness pays.
+    - You spot openings quickly, so dealing can earn you money.
+  actions:
+    mr:
+    - रोजचे व्यवहार नोंदवा म्हणजे कोणती कृती पैसा देते ते कळेल.
+    hi:
+    - रोज़ के सौदे लिखें ताकि पता चले कौन सा कदम पैसा देता है।
+    en:
+    - Log each day's deals to learn which moves make money.
+- key: bl.03.12
+  rule_ids:
+  - bl.03.12
+  topic: expenses
+  meaning_en: Spending can drift the wrong way and views clash with your father, while a partner's support turns luck.
+  alt:
+    mr:
+    - खर्च चुकीच्या दिशेला जाऊ शकतो आणि वडिलांशी मतभेद होतात; जोडीदाराची साथ नशीब पालटू शकते.
+    - पैसा हातून निसटतो, म्हणून घरातील स्त्रीचा किंवा जोडीदाराचा सल्ला मोलाचा ठरतो.
+    - वडीलधाऱ्यांशी विचार जुळत नसले तरी आपल्या माणसाचा आधार तुम्हाला सावरतो.
+    hi:
+    - खर्च गलत दिशा में जा सकता है और पिता से मतभेद होते हैं; साथी का सहारा भाग्य पलट सकता है।
+    - पैसा हाथ से फिसलता है, इसलिए घर की महिला या साथी की सलाह कीमती रहती है।
+    - बड़ों से विचार न मिलें तो भी अपनों का आधार आपको सँभालता है।
+    en:
+    - Spending can drift the wrong way and views clash with your father, while a partner's support turns luck.
+    - Money slips through, so advice from a woman at home or your partner is valuable.
+    - Even when elders disagree with you, a loved one's backing steadies you.
+  actions:
+    mr:
+    - प्रत्येक मोठ्या खर्चाचा हेतू लिहा आणि जोडीदाराचे मत विचारा.
+    hi:
+    - हर बड़े खर्च का मकसद लिखें और साथी की राय पूछें।
+    en:
+    - Write the purpose of each large expense and ask your partner's view.
+- key: bl.04.01
+  rule_ids:
+  - bl.04.01
+  topic: self
+  meaning_en: Learning, virtue, property, vehicles and a mother's love enrich who you are.
+  alt:
+    mr:
+    - विद्या, सद्गुण, मालमत्ता, वाहन आणि आईचे प्रेम तुमचे व्यक्तिमत्त्व समृद्ध करतात.
+    - शिक्षण आणि आईकडून मिळालेली माया तुम्हाला आतून भक्कम बनवते.
+    - घरसुख आणि चांगली वागणूक तुमच्या स्वभावात सहज उतरते.
+    hi:
+    - विद्या, सद्गुण, संपत्ति, वाहन और माँ का स्नेह आपके व्यक्तित्व को समृद्ध करते हैं।
+    - पढ़ाई और माँ से मिला प्यार आपको भीतर से मज़बूत बनाता है।
+    - घर का सुख और अच्छा आचरण आपके स्वभाव में सहज उतर आते हैं।
+    en:
+    - Learning, virtue, property, vehicles and a mother's love enrich who you are.
+    - Education and the affection you had from your mother give you inner strength.
+    - Domestic ease and good conduct come naturally to you.
+  actions:
+    mr:
+    - घरात अभ्यासासाठी एक शांत कोपरा करा आणि रोज वापरा.
+    hi:
+    - घर में पढ़ने का एक शांत कोना बनाएँ और रोज़ काम में लें।
+    en:
+    - Set up a quiet study corner at home and use it daily.
+- key: bl.04.02
+  rule_ids:
+  - bl.04.02
+  topic: wealth
+  meaning_en: Comforts, family life and respect can be yours, provided cleverness never costs you trust.
+  alt:
+    mr:
+    - सुखसोयी, कुटुंब आणि मान लाभू शकतात, अट एवढीच की चातुर्याने विश्वास गमावू नका.
+    - घरदार आणि प्रतिष्ठा दोन्ही येतात; हुशारीचा उपयोग फसवणुकीसाठी नको.
+    - कुटुंबासोबत ऐश्वर्य उपभोगता येते, जर व्यवहारात पारदर्शक राहिलात.
+    hi:
+    - सुविधाएँ, परिवार और मान मिल सकते हैं, शर्त यह कि चतुराई से भरोसा न गँवाएँ।
+    - घर-बार और प्रतिष्ठा दोनों आते हैं; होशियारी को छल में न लगाएँ।
+    - परिवार संग वैभव का आनंद ले सकते हैं, यदि व्यवहार पारदर्शी रखें।
+    en:
+    - Comforts, family life and respect can be yours, provided cleverness never costs you trust.
+    - Home and standing both arrive; keep your sharpness honest.
+    - You can enjoy abundance with your family if you stay transparent.
+  actions:
+    mr:
+    - घरातील पैशांचे निर्णय सगळ्यांसमोर मोकळेपणाने सांगा.
+    hi:
+    - घर के पैसों के फ़ैसले खुलकर साझा करें।
+    en:
+    - Share household money decisions openly.
+- key: bl.04.03
+  rule_ids:
+  - bl.04.03
+  topic: effort
+  meaning_en: With self-earned means, generosity and good handling of helpers you make home a happy place.
+  alt:
+    mr:
+    - स्वतःच्या कमाईने, उदारतेने आणि हाताखालच्या लोकांना नीट सांभाळून तुम्ही घर सुखी करता.
+    - घराचे सुख तुम्ही स्वतः घडवता; मदतनीसांशी चांगले वागणे त्याचा पाया.
+    - दिलदारपणा आणि मेहनत यांनी आपले घर उभे करण्याची क्षमता तुमच्यात आहे.
+    hi:
+    - अपनी कमाई, उदारता और सहायकों को अच्छे से सँभालकर आप घर सुखी बनाते हैं।
+    - घर का सुख आप खुद गढ़ते हैं; मददगारों से अच्छा बर्ताव उसकी नींव है।
+    - दरियादिली और मेहनत से अपना घर खड़ा करने की क्षमता आप में है।
+    en:
+    - With self-earned means, generosity and good handling of helpers you make home a happy place.
+    - You shape domestic joy yourself, and treating helpers well is its base.
+    - Open-handedness and effort let you build a home of your own.
+  actions:
+    mr:
+    - तुमच्यासोबत काम करणाऱ्याला एखादे कौशल्य शिकवा.
+    hi:
+    - अपने साथ काम करने वाले को कोई हुनर सिखाएँ।
+    en:
+    - Teach a skill to someone who works with you.
+- key: bl.04.04
+  rule_ids:
+  - bl.04.04
+  topic: home
+  meaning_en: Home, honour and good sense flourish, and you suit the adviser's role with harmony in marriage.
+  alt:
+    mr:
+    - घर, मान आणि शहाणपण बहरतात; सल्लागाराची भूमिका आणि जोडीदाराशी सूर तुम्हाला साधतो.
+    - लोक तुमचा सल्ला घेतात आणि घरात सामंजस्य राहते.
+    - स्थिर घर आणि समंजस स्वभाव यामुळे तुम्हाला आदर मिळतो.
+    hi:
+    - घर, मान और समझदारी खिलते हैं; सलाहकार की भूमिका और साथी से तालमेल आपको फबता है।
+    - लोग आपकी राय लेते हैं और घर में सामंजस्य बना रहता है।
+    - टिका हुआ घर और सुलझा स्वभाव आपको आदर दिलाते हैं।
+    en:
+    - Home, honour and good sense flourish, and you suit the adviser's role with harmony in marriage.
+    - People seek your counsel, and there is concord at home.
+    - A settled household and an understanding nature earn you respect.
+  actions:
+    mr:
+    - घराजवळच्या समाजातील एखादी जबाबदारी स्वीकारा.
+    hi:
+    - घर के आसपास के समाज की कोई एक ज़िम्मेदारी लें।
+    en:
+    - Accept one community responsibility near your home.
+- key: bl.04.05
+  rule_ids:
+  - bl.04.05
+  topic: children
+  meaning_en: A likeable nature, devotion and self-made means form the base of your happiness.
+  alt:
+    mr:
+    - गोड स्वभाव, श्रद्धा आणि स्वतः मिळवलेली साधने तुमच्या आनंदाचा पाया.
+    - लोकांना तुम्ही आवडता, आणि भक्तीतून मनाला स्थैर्य मिळते.
+    - स्वकष्टाचे सुख आणि लहानग्यांवरची माया तुम्हाला समाधान देते.
+    hi:
+    - मिलनसार स्वभाव, श्रद्धा और खुद जुटाए साधन आपकी खुशी की नींव हैं।
+    - लोग आपको पसंद करते हैं, और भक्ति से मन को ठहराव मिलता है।
+    - अपनी कमाई का सुख और बच्चों के प्रति स्नेह आपको संतोष देता है।
+    en:
+    - A likeable nature, devotion and self-made means form the base of your happiness.
+    - People take to you, and faith steadies your mind.
+    - The fruit of your own work and affection for the young bring contentment.
+  actions:
+    mr:
+    - लहान मुलांसोबत दर आठवड्याला वाचन किंवा प्रार्थनेची वेळ ठेवा.
+    hi:
+    - बच्चों के साथ हर हफ़्ते पढ़ने या प्रार्थना का समय रखें।
+    en:
+    - Keep a weekly reading or prayer time with young people.
+- key: bl.04.06
+  rule_ids:
+  - bl.04.06
+  topic: obstacles
+  meaning_en: Guard peace at home and the tie with your mother; temper and going it alone add friction.
+  alt:
+    mr:
+    - घरातील शांती आणि आईशी नाते जपा; राग आणि एकलकोंडेपणा तणाव वाढवतात.
+    - स्वतःच सगळे करण्याच्या हट्टाने आणि चिडचिडीने घरात अंतर पडू शकते.
+    - आईला किंवा घराला दुर्लक्षित केल्यास अस्वस्थता वाढते, म्हणून संवाद तोडू नका.
+    hi:
+    - घर की शांति और माँ से रिश्ता सँभालें; गुस्सा और अकेले चलने की आदत तनाव बढ़ाती है।
+    - सब कुछ खुद करने की ज़िद और चिड़चिड़ेपन से घर में दूरी आ सकती है।
+    - माँ या घर को अनदेखा करें तो बेचैनी बढ़ती है, इसलिए बातचीत न तोड़ें।
+    en:
+    - Guard peace at home and the tie with your mother; temper and going it alone add friction.
+    - Insisting on doing everything yourself, with irritability, can create distance indoors.
+    - Neglect home or mother and unease grows, so do not stop talking.
+  actions:
+    mr:
+    - आईला किंवा घरातील ज्येष्ठ स्त्रीला काय हवे ते विचारून एक काम करा.
+    hi:
+    - माँ या घर की बड़ी महिला से पूछें कि उन्हें क्या चाहिए और एक काम कर दें।
+    en:
+    - Ask your mother or an elder woman what she needs and do one task for her.
+- key: bl.04.07
+  rule_ids:
+  - bl.04.07
+  topic: partnership
+  meaning_en: Good education is likely, though you may forgo ancestral claims or go quiet before an audience.
+  alt:
+    mr:
+    - चांगले शिक्षण संभवते, पण वडिलोपार्जित हक्क सोडावा लागू शकतो किंवा सभेत बोलताना संकोच होतो.
+    - विद्या मिळते, तरी चार लोकांसमोर शब्द अडखळू शकतात.
+    - वारशापेक्षा तुमचे शिक्षण आधार देते; व्यासपीठाची भीती घालवणे हिताचे.
+    hi:
+    - अच्छी शिक्षा संभव है, पर पुश्तैनी हक छोड़ना पड़ सकता है या सभा में बोलते झिझक होती है।
+    - विद्या मिलती है, फिर भी चार लोगों के सामने शब्द अटक सकते हैं।
+    - विरासत से ज़्यादा आपकी पढ़ाई सहारा देती है; मंच का डर निकालना फ़ायदेमंद है।
+    en:
+    - Good education is likely, though you may forgo ancestral claims or go quiet before an audience.
+    - Learning comes to you, yet words may stick in front of a crowd.
+    - Your study supports you more than inheritance; overcoming stage fright pays.
+  actions:
+    mr:
+    - लहान गटासमोर बोलण्याचा सराव करा आणि वारशाची कागदपत्रे तपासा.
+    hi:
+    - छोटे समूह के सामने बोलने का अभ्यास करें और विरासत के काग़ज़ देख लें।
+    en:
+    - Practise speaking to a small group and look over inheritance papers.
+- key: bl.04.08
+  rule_ids:
+  - bl.04.08
+  topic: change
+  meaning_en: Ease from house, vehicle and parents may seem late or thin, so build a backup.
+  alt:
+    mr:
+    - घर, गाडी आणि आई-वडिलांचे सुख उशिरा किंवा कमी वाटू शकते; पर्यायी तयारी ठेवा.
+    - सुखसोयींसाठी वाट पाहावी लागू शकते, म्हणून लवकर राखीव निधी उभा करा.
+    - स्थिर आधार सहज मिळत नाही, तेव्हा कागदपत्रे बारकाईने पाहणे महत्त्वाचे.
+    hi:
+    - घर, गाड़ी और माता-पिता का सुख देर से या कम लग सकता है; वैकल्पिक तैयारी रखें।
+    - सुविधाओं के लिए इंतज़ार करना पड़ सकता है, इसलिए जल्दी आरक्षित निधि बनाएँ।
+    - पक्का आधार आसानी से नहीं मिलता, तब काग़ज़ बारीकी से देखना ज़रूरी है।
+    en:
+    - Ease from house, vehicle and parents may seem late or thin, so build a backup.
+    - You might wait for comforts, so set up a reserve early.
+    - Solid footing does not come easily, so reading papers closely matters.
+  actions:
+    mr:
+    - घर किंवा वाहन घेण्याआधी कागद तटस्थ जाणकाराकडून तपासून घ्या.
+    hi:
+    - घर या वाहन लेने से पहले काग़ज़ किसी निष्पक्ष जानकार से जँचवाएँ।
+    en:
+    - Have papers checked by an independent expert before buying a home or vehicle.
+- key: bl.04.09
+  rule_ids:
+  - bl.04.09
+  topic: fortune
+  meaning_en: Popularity, faith, virtue and many kinds of comfort gather in your fortune.
+  alt:
+    mr:
+    - लोकप्रियता, श्रद्धा, सद्गुण आणि अनेक सुखे तुमच्या भाग्यात एकत्र येतात.
+    - लोक तुम्हाला मानतात आणि चांगुलपणातून सुखाची दारे उघडतात.
+    - धार्मिक वृत्ती आणि आपुलकी यामुळे नशीब तुमच्या बाजूने राहते.
+    hi:
+    - लोकप्रियता, श्रद्धा, सद्गुण और कई तरह के सुख आपके भाग्य में जुड़ते हैं।
+    - लोग आपको मानते हैं और भलाई से सुख के दरवाज़े खुलते हैं।
+    - धार्मिक वृत्ति और अपनापन भाग्य को आपके पक्ष में रखते हैं।
+    en:
+    - Popularity, faith, virtue and many kinds of comfort gather in your fortune.
+    - People think well of you, and goodness opens doors to happiness.
+    - A devout, warm spirit keeps luck on your side.
+  actions:
+    mr:
+    - कृतज्ञता म्हणून महिन्यातून एकाला मदत करा.
+    hi:
+    - आभार के रूप में हर महीने किसी एक की मदद करें।
+    en:
+    - Help one person each month as an act of thanks.
+- key: bl.04.10
+  rule_ids:
+  - bl.04.10
+  topic: career
+  meaning_en: Praise from authority, an inventive mind and self-restraint lift your work.
+  alt:
+    mr:
+    - अधिकाऱ्यांची दाद, नवनिर्मितीची बुद्धी आणि आत्मसंयम तुमचे काम उंचावतात.
+    - नवीन उपाय सुचवणे आणि स्वतःवर ताबा ठेवणे तुम्हाला पुढे नेते.
+    - कामात तुमच्या कल्पकतेकडे वरिष्ठांचे लक्ष जाऊ शकते.
+    hi:
+    - अधिकारियों की सराहना, नया सोचने की बुद्धि और आत्मसंयम आपके काम को ऊपर उठाते हैं।
+    - नए उपाय सुझाना और खुद पर काबू रखना आपको आगे ले जाता है।
+    - काम में आपकी सूझ पर वरिष्ठों का ध्यान जा सकता है।
+    en:
+    - Praise from authority, an inventive mind and self-restraint lift your work.
+    - Offering new solutions while keeping yourself in check moves you forward.
+    - Seniors may take note of your ingenuity on the job.
+  actions:
+    mr:
+    - कामाची एखादी पद्धत सुधारण्याचा प्रस्ताव वरिष्ठांना द्या.
+    hi:
+    - काम के किसी तरीके को बेहतर करने का प्रस्ताव वरिष्ठों को दें।
+    en:
+    - Propose one process improvement to your seniors.
+- key: bl.04.11
+  rule_ids:
+  - bl.04.11
+  topic: gains
+  meaning_en: Generosity and helpfulness draw people near; give voice to any private health worry.
+  alt:
+    mr:
+    - उदार आणि मदतगार स्वभावाने माणसे जवळ येतात; तब्येतीची मनातली काळजी बोलून दाखवा.
+    - तुमचा दिलदारपणा मित्र जोडतो, पण आरोग्याची चिंता एकट्याने वाहू नका.
+    - इतरांसाठी धावताना स्वतःकडे दुर्लक्ष होऊ नये, याची आठवण ठेवा.
+    hi:
+    - उदार और मददगार स्वभाव से लोग पास आते हैं; सेहत की मन की चिंता कह दें।
+    - आपकी दरियादिली दोस्त जोड़ती है, पर स्वास्थ्य की फ़िक्र अकेले न ढोएँ।
+    - दूसरों के लिए दौड़ते हुए खुद की अनदेखी न हो, यह याद रखें।
+    en:
+    - Generosity and helpfulness draw people near; give voice to any private health worry.
+    - Your big heart wins friends, yet do not carry concern about your wellbeing alone.
+    - While running about for others, remember not to neglect yourself.
+  actions:
+    mr:
+    - नियमित आरोग्य तपासणी करा आणि सेवाकार्याला वेळेची मर्यादा ठेवा.
+    hi:
+    - नियमित स्वास्थ्य जाँच कराएँ और सेवा के काम की समय-सीमा रखें।
+    en:
+    - Keep routine check-ups and set a time limit on volunteer work.
+- key: bl.04.12
+  rule_ids:
+  - bl.04.12
+  topic: expenses
+  meaning_en: Watch for an unsettled home, draining habits and inertia; settling far away is also possible.
+  alt:
+    mr:
+    - घरात अस्थिरता, ताकद खाणाऱ्या सवयी आणि सुस्ती यांवर लक्ष ठेवा; दूर स्थायिक होणेही शक्य.
+    - आळस आणि व्यसनासारख्या सवयी घरचा आधार पोखरू शकतात.
+    - राहण्याचे ठिकाण बदलू शकते, आणि दिनक्रम नसेल तर अस्वस्थता वाढते.
+    hi:
+    - घर की अस्थिरता, ताकत खाने वाली आदतों और सुस्ती पर नज़र रखें; दूर बसना भी संभव है।
+    - आलस और लत जैसी आदतें घर का सहारा खोखला कर सकती हैं।
+    - रहने की जगह बदल सकती है, और दिनचर्या न हो तो बेचैनी बढ़ती है।
+    en:
+    - Watch for an unsettled home, draining habits and inertia; settling far away is also possible.
+    - Sloth and compulsive habits can hollow out your domestic base.
+    - Your place of living may change, and without routine restlessness rises.
+  actions:
+    mr:
+    - घरच्या कामांसाठी आणि दिनक्रमासाठी रोज एक तास निश्चित करा.
+    hi:
+    - घर के काम और दिनचर्या के लिए रोज़ एक घंटा तय करें।
+    en:
+    - Fix one hour daily for household duties and routine.
+- key: bl.05.01
+  rule_ids:
+  - bl.05.01
+  topic: self
+  meaning_en: Scholarship and joy from children are yours, yet stinginess or shortcuts can dim your image.
+  alt:
+    mr:
+    - विद्वत्ता आणि मुलांचा आनंद लाभतो, पण कंजूषपणा किंवा सोपा मार्ग प्रतिमा मळवू शकतो.
+    - तुम्ही हुशार आहात; ज्ञान स्वतःकडेच ठेवण्याचा मोह टाळा.
+    - नाव मिळण्याइतकी बुद्धी आहे, फक्त इतरांचे श्रेय हिरावू नका.
+    hi:
+    - विद्वत्ता और बच्चों का सुख मिलता है, पर कंजूसी या आसान रास्ता छवि धूमिल कर सकता है।
+    - आप होशियार हैं; ज्ञान अपने तक रखने का लालच छोड़ें।
+    - नाम कमाने लायक बुद्धि है, बस दूसरों का श्रेय न छीनें।
+    en:
+    - Scholarship and joy from children are yours, yet stinginess or shortcuts can dim your image.
+    - You are bright; resist the urge to keep knowledge to yourself.
+    - You have the mind to earn a name, only do not take others' credit.
+  actions:
+    mr:
+    - माहिती मोकळेपणाने वाटा आणि कल्पना देणाऱ्याचे नाव सांगा.
+    hi:
+    - जानकारी खुलकर बाँटें और विचार देने वाले का नाम लें।
+    en:
+    - Share what you know freely and name whoever gave the idea.
+- key: bl.05.02
+  rule_ids:
+  - bl.05.02
+  topic: wealth
+  meaning_en: Intelligence can bring money, a lively family and recognition.
+  alt:
+    mr:
+    - बुद्धीच्या जोरावर धन, हसतेखेळते कुटुंब आणि ओळख मिळू शकते.
+    - तुमची समज कमाईत उतरते आणि घरात चैतन्य राहते.
+    - विचार करण्याची क्षमता पैसा आणि मान दोन्ही आणू शकते.
+    hi:
+    - बुद्धि के बल पर धन, हँसता-खेलता परिवार और पहचान मिल सकती है।
+    - आपकी समझ कमाई में उतरती है और घर में रौनक रहती है।
+    - सोचने की क्षमता पैसा और मान दोनों ला सकती है।
+    en:
+    - Intelligence can bring money, a lively family and recognition.
+    - Your understanding turns into earnings and the home stays cheerful.
+    - The way you think can attract both income and respect.
+  actions:
+    mr:
+    - शिकलेल्या विषयावर सल्ला किंवा शिकवणी देऊन पाहा.
+    hi:
+    - पढ़े हुए विषय पर सलाह या ट्यूशन देकर देखें।
+    en:
+    - Try offering advice or lessons in what you have studied.
+- key: bl.05.03
+  rule_ids:
+  - bl.05.03
+  topic: effort
+  meaning_en: You stay close to siblings, though gossip and self-absorption are worth avoiding.
+  alt:
+    mr:
+    - भावंडांशी जवळीक राहते; मात्र गप्पाटप्पा आणि स्वतःपुरते पाहणे टाळा.
+    - बहीण-भावांची साथ आहे, पण त्यांच्याबद्दल मागे बोलू नका.
+    - नाते घट्ट ठेवायचे तर फक्त आपलेच म्हणणे पुढे रेटू नका.
+    hi:
+    - भाई-बहनों से निकटता रहती है; मगर गपशप और आत्मकेंद्रिता से बचें।
+    - बहन-भाई का साथ है, पर उनके पीठ पीछे बात न करें।
+    - रिश्ता पक्का रखना है तो सिर्फ़ अपनी बात न मनवाएँ।
+    en:
+    - You stay close to siblings, though gossip and self-absorption are worth avoiding.
+    - Brothers and sisters stand by you, so do not talk about them behind their backs.
+    - To keep the bond firm, do not push only your own view.
+  actions:
+    mr:
+    - एखादा निर्णय भावंडांसोबत घ्या आणि त्यांच्या कल्पनांना जागा द्या.
+    hi:
+    - कोई एक फ़ैसला भाई-बहनों के साथ लें और उनके विचारों को जगह दें।
+    en:
+    - Make one decision together with your siblings and give their ideas room.
+- key: bl.05.04
+  rule_ids:
+  - bl.05.04
+  topic: home
+  meaning_en: A mother's blessing, means and good sense combine; teaching or counselling suits you.
+  alt:
+    mr:
+    - आईचा आशीर्वाद, साधने आणि शहाणपण एकत्र येतात; शिकवणे किंवा सल्ला देणे तुम्हाला साजते.
+    - घरातून मिळालेली ज्ञानाची बीजे तुम्हाला मार्गदर्शक बनवू शकतात.
+    - लोकांना समजावून सांगण्याची हातोटी आणि घरचा भक्कम आधार तुमच्याकडे आहे.
+    hi:
+    - माँ का आशीर्वाद, साधन और समझ मिलते हैं; पढ़ाना या सलाह देना आप पर जँचता है।
+    - घर से मिले ज्ञान के बीज आपको मार्गदर्शक बना सकते हैं।
+    - लोगों को समझाने का हुनर और घर का मज़बूत सहारा आपके पास है।
+    en:
+    - A mother's blessing, means and good sense combine; teaching or counselling suits you.
+    - The seeds of learning from home can make you a guide to others.
+    - You explain things well and have a firm base at home.
+  actions:
+    mr:
+    - घरातूनच एखादा अभ्यासगट सुरू करा.
+    hi:
+    - घर से ही कोई अध्ययन-मंडली शुरू करें।
+    en:
+    - Start a study circle from your house.
+- key: bl.05.05
+  rule_ids:
+  - bl.05.05
+  topic: children
+  meaning_en: Virtue and friendship stand out; with children, patience and expert advice can sometimes help.
+  alt:
+    mr:
+    - सद्गुण आणि मैत्री उठून दिसतात; संततीबाबत धीर आणि तज्ज्ञांचा सल्ला कधी उपयोगी पडतो.
+    - तुमचे मित्र जुळतात; मुलांच्या बाबतीत वेळ लागल्यास मार्गदर्शन घ्या.
+    - चांगुलपणा हेच तुमचे बळ, आणि कुटुंब वाढवण्याचे निर्णय मोकळ्या चर्चेतून घ्या.
+    hi:
+    - सद्गुण और दोस्ती उभरकर दिखते हैं; संतान के मामले में धैर्य और विशेषज्ञ की सलाह कभी काम आती है।
+    - आपकी दोस्ती जमती है; बच्चों के विषय में समय लगे तो मार्गदर्शन लें।
+    - अच्छाई ही आपकी ताकत है, और परिवार बढ़ाने के फ़ैसले खुली बातचीत से लें।
+    en:
+    - Virtue and friendship stand out; with children, patience and expert advice can sometimes help.
+    - You make friends readily; if parenthood takes time, seek guidance.
+    - Goodness is your strength, and decide about growing the family through open talk.
+  actions:
+    mr:
+    - नव्या कल्पना लिहून ठेवा आणि कुटुंबनियोजनावर पात्र डॉक्टरांशी मोकळेपणाने बोला.
+    hi:
+    - नए विचार लिखते रहें और परिवार-नियोजन पर योग्य डॉक्टर से खुलकर बात करें।
+    en:
+    - Note new ideas and speak openly with a qualified doctor about family planning.
+- key: bl.05.06
+  rule_ids:
+  - bl.05.06
+  topic: obstacles
+  meaning_en: Differences with children or another path to parenthood are possible, so raising them needs patience.
+  alt:
+    mr:
+    - मुलांशी मतभेद किंवा पालकत्वाचा वेगळा मार्ग संभवतो; संगोपनात संयम हवा.
+    - संततीबाबत अपेक्षेपेक्षा वेगळे घडू शकते, तेव्हा मन मोकळे ठेवा.
+    - मुलांना समजून घ्यायला धीर लागेल; दत्तक किंवा पालकत्व हेही चांगले पर्याय.
+    hi:
+    - बच्चों से मतभेद या पालकत्व का अलग रास्ता संभव है; परवरिश में संयम चाहिए।
+    - संतान के मामले में उम्मीद से अलग हो सकता है, इसलिए मन खुला रखें।
+    - बच्चों को समझने में धैर्य लगेगा; गोद लेना या संरक्षण भी अच्छे विकल्प हैं।
+    en:
+    - Differences with children or another path to parenthood are possible, so raising them needs patience.
+    - Parenthood may unfold differently from your expectation, so keep an open mind.
+    - Understanding your children takes time; adoption or guardianship are fine choices too.
+  actions:
+    mr:
+    - उत्तर देण्याआधी मुलाचे पूर्ण ऐका आणि दत्तक किंवा पालकत्वाचा विचार खुला ठेवा.
+    hi:
+    - जवाब से पहले बच्चे की पूरी बात सुनें और गोद या संरक्षण का विचार खुला रखें।
+    en:
+    - Hear your child out before answering, and stay open to adoption or guardianship.
+- key: bl.05.07
+  rule_ids:
+  - bl.05.07
+  topic: partnership
+  meaning_en: Principle, helpfulness, respect and joy from children blossom alongside your partner.
+  alt:
+    mr:
+    - तत्त्वनिष्ठा, मदतीची वृत्ती, मान आणि मुलांचा आनंद जोडीदारासोबत बहरतो.
+    - साथीदार आणि संतती यांच्याबरोबर तुमचे आयुष्य सार्थ वाटते.
+    - परोपकार तुम्हाला प्रतिष्ठा देतो आणि घरात समाधान भरतो.
+    hi:
+    - सिद्धांत, मदद का भाव, सम्मान और बच्चों का सुख साथी के साथ खिलते हैं।
+    - जीवनसाथी और संतान के साथ आपका जीवन सार्थक लगता है।
+    - परोपकार आपको प्रतिष्ठा देता है और घर में संतोष भरता है।
+    en:
+    - Principle, helpfulness, respect and joy from children blossom alongside your partner.
+    - Life feels meaningful with your partner and children beside you.
+    - Doing good for others brings you standing and contentment at home.
+  actions:
+    mr:
+    - जोडीदारासोबत सेवेचे एखादे सामाजिक काम निवडा.
+    hi:
+    - साथी के साथ कोई सामाजिक सेवा का काम चुनें।
+    en:
+    - Choose a social cause to serve together with your partner.
+- key: bl.05.08
+  rule_ids:
+  - bl.05.08
+  topic: change
+  meaning_en: If ease around children is limited, or breathing trouble or irritability shows, attend to it and make room for joy.
+  alt:
+    mr:
+    - मुलांबाबत सहजता कमी, श्वासाचा त्रास किंवा चिडचिड जाणवल्यास लक्ष द्या; आनंदाला मुद्दाम जागा द्या.
+    - संततीविषयी ओढाताण आणि तापट मनःस्थिती येऊ शकते, म्हणून विरंगुळा टाळू नका.
+    - स्वतःच्या तब्येतीकडे पाहा आणि हसण्याचे क्षण आवर्जून ठेवा.
+    hi:
+    - बच्चों को लेकर सहजता कम, साँस की तकलीफ़ या चिड़चिड़ापन लगे तो ध्यान दें; खुशी को जान-बूझकर जगह दें।
+    - संतान को लेकर खिंचाव और तुनकमिज़ाजी आ सकती है, इसलिए मनबहलाव न टालें।
+    - अपनी सेहत देखें और हँसने के पल ज़रूर रखें।
+    en:
+    - If ease around children is limited, or breathing trouble or irritability shows, attend to it and make room for joy.
+    - Strain about children and a short temper can arise, so do not put off recreation.
+    - Look after your own wellbeing and deliberately keep moments of laughter.
+  actions:
+    mr:
+    - श्वासाचा त्रास असल्यास डॉक्टरांना दाखवा आणि दर आठवड्याला छंदाचा एक तास ठेवा.
+    hi:
+    - साँस की दिक्कत हो तो डॉक्टर को दिखाएँ और हर हफ़्ते शौक का एक घंटा रखें।
+    en:
+    - See a doctor for any breathing trouble and keep a weekly hobby hour.
+- key: bl.05.09
+  rule_ids:
+  - bl.05.09
+  topic: fortune
+  meaning_en: Authorship, renown and bringing honour to your family are special gifts here.
+  alt:
+    mr:
+    - लेखन, कीर्ती आणि घराण्याचे नाव उज्ज्वल करणे ही तुमची खास देणगी.
+    - तुमचे विचार शब्दांत उतरले तर कुटुंबाला अभिमान वाटेल.
+    - अनुभव मांडण्याची कला तुम्हाला मान आणि ओळख देऊ शकते.
+    hi:
+    - लेखन, कीर्ति और कुल का नाम रोशन करना आपकी ख़ास देन है।
+    - आपके विचार शब्दों में उतरें तो परिवार को गर्व होगा।
+    - अनुभव रखने की कला आपको मान और पहचान दिला सकती है।
+    en:
+    - Authorship, renown and bringing honour to your family are special gifts here.
+    - Put your thoughts into words and your people will feel proud.
+    - Telling what you have lived through can win you esteem.
+  actions:
+    mr:
+    - आपले अनुभव लेख, पुस्तिका किंवा भाषणांच्या रूपात लिहायला सुरुवात करा.
+    hi:
+    - अपने अनुभव लेख, पुस्तिका या भाषण के रूप में लिखना शुरू करें।
+    en:
+    - Begin setting your experience down as articles, a booklet or talks.
+- key: bl.05.10
+  rule_ids:
+  - bl.05.10
+  topic: career
+  meaning_en: A marked rise at work, with enjoyment and wide recognition, is possible.
+  alt:
+    mr:
+    - कामात मोठी झेप, उपभोग आणि व्यापक ओळख मिळण्याची क्षमता आहे.
+    - नेतृत्वाच्या जागेसाठी तुम्ही तयार होऊ शकता आणि नावही मिळवू शकता.
+    - तुमची बुद्धी कामात वर नेणारी शिडी ठरू शकते.
+    hi:
+    - काम में बड़ी छलांग, भोग और व्यापक पहचान की संभावना है।
+    - नेतृत्व की कुर्सी के लिए आप तैयार हो सकते हैं और नाम भी कमा सकते हैं।
+    - आपकी बुद्धि काम में ऊपर ले जाने वाली सीढ़ी बन सकती है।
+    en:
+    - A marked rise at work, with enjoyment and wide recognition, is possible.
+    - You can grow into a leading seat and make your name.
+    - Your intelligence can be the ladder that carries your career upward.
+  actions:
+    mr:
+    - नेतृत्वाची संधी दिसताच आपले नाव पुढे करा.
+    hi:
+    - नेतृत्व का मौका दिखते ही अपना नाम आगे रखें।
+    en:
+    - Put your name forward as soon as a leadership opening appears.
+- key: bl.05.11
+  rule_ids:
+  - bl.05.11
+  topic: gains
+  meaning_en: Learning, popularity, writing skill and ample gains work together for you.
+  alt:
+    mr:
+    - विद्या, लोकप्रियता, लेखणी आणि भरपूर लाभ तुमच्या बाजूने काम करतात.
+    - शिक्षण आणि शब्दांवरची पकड कमाई वाढवू शकते.
+    - लोकांना आवडणारी हुशारी तुमच्यासाठी आवक निर्माण करते.
+    hi:
+    - विद्या, लोकप्रियता, लेखनी और भरपूर लाभ आपके पक्ष में काम करते हैं।
+    - पढ़ाई और शब्दों पर पकड़ कमाई बढ़ा सकती है।
+    - लोगों को भाने वाली होशियारी आपके लिए आमदनी पैदा करती है।
+    en:
+    - Learning, popularity, writing skill and ample gains work together for you.
+    - Study and a command of words can raise your earnings.
+    - A cleverness people enjoy creates income for you.
+  actions:
+    mr:
+    - तुमच्या तज्ज्ञतेतून नियमित येणारे उत्पन्न उभे करा.
+    hi:
+    - अपनी विशेषज्ञता से नियमित आने वाली आय खड़ी करें।
+    en:
+    - Build a recurring source of income from your expertise.
+- key: bl.05.12
+  rule_ids:
+  - bl.05.12
+  topic: expenses
+  meaning_en: Longing around children and spending on journeys of faith are possible.
+  alt:
+    mr:
+    - मुलांविषयी हुरहूर आणि श्रद्धेच्या प्रवासावर खर्च होऊ शकतो.
+    - संततीसाठी मनात ओढ राहू शकते; यात्रांमध्ये तुम्हाला आधार मिळतो.
+    - तीर्थयात्रा आणि लहानांची चिंता यांवर मन व पैसा लागू शकतो.
+    hi:
+    - बच्चों को लेकर कसक और आस्था की यात्राओं पर खर्च हो सकता है।
+    - संतान के लिए मन में तड़प रह सकती है; तीर्थ में आपको सहारा मिलता है।
+    - तीर्थयात्रा और छोटों की चिंता पर मन व धन लग सकता है।
+    en:
+    - Longing around children and spending on journeys of faith are possible.
+    - A yearning for children may stay with you, and pilgrimage gives you support.
+    - Heart and money may go into sacred travel and concern for the young.
+  actions:
+    mr:
+    - हे मनावर ओझे वाटल्यास समुपदेशकाशी बोला आणि यात्रेचे अंदाजपत्रक आधी करा.
+    hi:
+    - यह बोझ लगे तो परामर्शदाता से बात करें और यात्रा का बजट पहले बनाएँ।
+    en:
+    - If this weighs on you, speak with a counsellor, and budget pilgrimages beforehand.
+- key: bl.06.01
+  rule_ids:
+  - bl.06.01
+  topic: self
+  meaning_en: Enterprise, fame and money are possible, while friction with your own people and bodily complaints need care.
+  alt:
+    mr:
+    - धडाडी, प्रसिद्धी आणि पैसा शक्य आहे; आपल्यांशी खटके आणि शरीराच्या तक्रारींकडे मात्र लक्ष द्या.
+    - उद्यम तुम्हाला पुढे नेतो, पण घरच्यांशी वाकडे घेणे महागात पडते.
+    - नाव कमावण्याची जिद्द आहे; थकवा दुर्लक्षित करू नका.
+    hi:
+    - उद्यम, प्रसिद्धि और धन संभव है; अपनों से खटपट और शरीर की शिकायतों पर ध्यान दें।
+    - कारोबारी जोश आपको आगे ले जाता है, पर घरवालों से बिगाड़ महँगा पड़ता है।
+    - नाम कमाने की ज़िद है; थकान को अनदेखा न करें।
+    en:
+    - Enterprise, fame and money are possible, while friction with your own people and bodily complaints need care.
+    - Your drive moves you ahead, but falling out with family costs dearly.
+    - You are set on making a name; do not ignore tiredness.
+  actions:
+    mr:
+    - शरीराचे इशारे ऐका आणि घरातील मतभेद थेट पण सौम्यपणे मिटवा.
+    hi:
+    - शरीर के संकेत सुनें और घर के मतभेद सीधे पर नरमी से सुलझाएँ।
+    en:
+    - Listen to your body's signals and settle family differences directly but gently.
+- key: bl.06.02
+  rule_ids:
+  - bl.06.02
+  topic: wealth
+  meaning_en: Daring, fluent speech and faraway ties can earn you a name and a living.
+  alt:
+    mr:
+    - धाडस, ओघवती वाणी आणि दूरदेशीचे संबंध तुम्हाला नाव आणि उपजीविका देऊ शकतात.
+    - बोलण्यातला आत्मविश्वास आणि लांबच्या बाजारपेठा कमाईची दारे आहेत.
+    - स्पर्धेला न घाबरता बाहेरगावी काम वाढवता येते.
+    hi:
+    - साहस, धाराप्रवाह वाणी और दूर देश के संबंध आपको नाम और रोज़ी दे सकते हैं।
+    - बोलने का आत्मविश्वास और दूर के बाज़ार कमाई के दरवाज़े हैं।
+    - होड़ से डरे बिना बाहर के शहरों में काम बढ़ाया जा सकता है।
+    en:
+    - Daring, fluent speech and faraway ties can earn you a name and a living.
+    - Confident talk and distant markets are your doors to income.
+    - Unafraid of competition, you can extend your work to other places.
+  actions:
+    mr:
+    - दूरच्या बाजारातील ग्राहकांपर्यंत पोहोचण्याचा एक मार्ग सुरू करा.
+    hi:
+    - दूर के बाज़ार के ग्राहकों तक पहुँचने का एक रास्ता शुरू करें।
+    en:
+    - Open one channel to customers in a distant market.
+- key: bl.06.03
+  rule_ids:
+  - bl.06.03
+  topic: effort
+  meaning_en: Anger, faltering nerve or strain with siblings and helpers may show up.
+  alt:
+    mr:
+    - राग, डळमळीत धीर किंवा भावंडे व मदतनीस यांच्याशी ताण दिसू शकतो.
+    - चिडचिडीमुळे हाताखालची माणसे दुरावू शकतात आणि हिंमत कमी पडते.
+    - कामात मदत घेताना गैरसमज होतात, म्हणून शांत आणि स्पष्ट राहा.
+    hi:
+    - गुस्सा, डगमगाती हिम्मत या भाई-बहनों व सहायकों से तनाव दिख सकता है।
+    - चिड़चिड़ेपन से मातहत दूर हो सकते हैं और हौसला कम पड़ता है।
+    - काम में मदद लेते समय गलतफ़हमी होती है, इसलिए शांत और स्पष्ट रहें।
+    en:
+    - Anger, faltering nerve or strain with siblings and helpers may show up.
+    - Irritability can push helpers away and courage may run short.
+    - Misunderstandings creep in when others assist you, so stay calm and clear.
+  actions:
+    mr:
+    - सूचना देताना शब्द जपून निवडा आणि अपेक्षा लिहून द्या.
+    hi:
+    - निर्देश देते समय शब्द सोचकर चुनें और अपेक्षाएँ लिखकर दें।
+    en:
+    - Choose words carefully when instructing and put expectations in writing.
+- key: bl.06.04
+  rule_ids:
+  - bl.06.04
+  topic: home
+  meaning_en: A sharp mind and means are present, yet inner peace and a mother's comfort may feel thin, and envy costs you.
+  alt:
+    mr:
+    - तीक्ष्ण बुद्धी आणि साधने आहेत, पण मनःशांती व आईचे सुख कमी वाटू शकते; मत्सर महाग पडतो.
+    - सगळे असूनही मन अस्वस्थ राहू शकते, म्हणून तुलना सोडा.
+    - दुसऱ्याचे पाहून जळण्यापेक्षा आपल्या घरातील चांगल्या गोष्टी पाहा.
+    hi:
+    - तेज़ बुद्धि और साधन हैं, पर मन की शांति व माँ का सुख कम लग सकता है; ईर्ष्या महँगी पड़ती है।
+    - सब होते हुए भी मन बेचैन रह सकता है, इसलिए तुलना छोड़ें।
+    - दूसरों को देखकर जलने से बेहतर है घर की अच्छी बातें देखना।
+    en:
+    - A sharp mind and means are present, yet inner peace and a mother's comfort may feel thin, and envy costs you.
+    - Even with plenty your mind may stay restless, so let go of comparing.
+    - Looking at what is good in your own home beats resenting others.
+  actions:
+    mr:
+    - तुलना थांबवा आणि रोज कृतज्ञतेची एक गोष्ट लिहा.
+    hi:
+    - तुलना रोकें और रोज़ आभार की एक बात लिखें।
+    en:
+    - Stop comparing and write down one thing you are grateful for each day.
+- key: bl.06.05
+  rule_ids:
+  - bl.06.05
+  topic: children
+  meaning_en: Money may swing and differences with children or friends can arise, though your kindness stays.
+  alt:
+    mr:
+    - पैसा वरखाली होऊ शकतो आणि मुले किंवा मित्रांशी मतभेद संभवतात; मनाची दया मात्र टिकते.
+    - आवक अस्थिर राहू शकते, म्हणून झटपट नफ्याच्या डावांपासून दूर राहा.
+    - तुम्ही दयाळू आहात, पण मैत्री आणि पैसा एकत्र मिसळू नका.
+    hi:
+    - पैसा ऊपर-नीचे हो सकता है और बच्चों या दोस्तों से मतभेद संभव हैं; मन की दया बनी रहती है।
+    - आमदनी अस्थिर रह सकती है, इसलिए झटपट मुनाफ़े के दाँव से दूर रहें।
+    - आप दयालु हैं, पर दोस्ती और पैसे को न मिलाएँ।
+    en:
+    - Money may swing and differences with children or friends can arise, though your kindness stays.
+    - Income can be uneven, so keep away from quick-profit gambles.
+    - You are kind-hearted, but do not mix friendship with money.
+  actions:
+    mr:
+    - सट्टा टाळा आणि मित्रांसोबतचे पैशांचे व्यवहार लहान ठेवा.
+    hi:
+    - सट्टा छोड़ें और दोस्तों के साथ पैसों का लेन-देन छोटा रखें।
+    en:
+    - Skip speculative bets and keep money dealings with friends small.
+- key: bl.06.06
+  rule_ids:
+  - bl.06.06
+  topic: obstacles
+  meaning_en: Ties with kin can be tense while outside friendships flow, with moderate but usable prosperity.
+  alt:
+    mr:
+    - नातलगांशी तणाव पण बाहेरची मैत्री सहज; साधारण पण उपयोगी समृद्धी राहते.
+    - घरच्यांपेक्षा परक्यांशी तुमचे जास्त जमते; जुने वाद सोडवण्याचा प्रयत्न करा.
+    - कौटुंबिक खटके असले तरी तुमचे काम आणि पैसा चालू राहतो.
+    hi:
+    - रिश्तेदारों से तनाव पर बाहर की दोस्ती सहज; मामूली मगर काम की समृद्धि रहती है।
+    - घरवालों से ज़्यादा आपकी परायों से पटती है; पुराने झगड़े सुलझाने की कोशिश करें।
+    - पारिवारिक खटपट के बावजूद आपका काम और पैसा चलता रहता है।
+    en:
+    - Ties with kin can be tense while outside friendships flow, with moderate but usable prosperity.
+    - You may get on better with outsiders than with family; try to mend old quarrels.
+    - Despite household friction, your work and money keep moving.
+  actions:
+    mr:
+    - नातेवाइकांसोबतचा एखादा जुना वाद लेखी मिटवा.
+    hi:
+    - रिश्तेदारों के साथ कोई पुराना विवाद लिखित में निपटाएँ।
+    en:
+    - Settle one old point of dispute with relatives in writing.
+- key: bl.06.07
+  rule_ids:
+  - bl.06.07
+  topic: partnership
+  meaning_en: Public regard and enterprise are yours, but leave the contest outside your home.
+  alt:
+    mr:
+    - समाजात मान आणि उद्यमशीलता आहे, पण घरात स्पर्धेचा भाव आणू नका.
+    - बाहेरची जिद्द जोडीदारावर वापरली तर दांपत्यसुख कमी होते.
+    - लोक तुम्हाला मानतात; घरी मात्र जिंकण्यापेक्षा जुळवणे महत्त्वाचे.
+    hi:
+    - समाज में मान और कारोबारी जोश है, पर घर में होड़ का भाव न लाएँ।
+    - बाहर की ज़िद साथी पर आज़माएँ तो दांपत्य सुख घटता है।
+    - लोग आपको मानते हैं; घर में जीतने से ज़्यादा निभाना अहम है।
+    en:
+    - Public regard and enterprise are yours, but leave the contest outside your home.
+    - Using your fighting spirit on a partner shrinks married ease.
+    - People respect you; at home, getting along matters more than winning.
+  actions:
+    mr:
+    - जोडीदाराशी हार-जीत न मांडता उपायांच्या भाषेत बोला.
+    hi:
+    - साथी से हार-जीत नहीं, समाधान की भाषा में बात करें।
+    en:
+    - Talk to your partner about solutions rather than victory.
+- key: bl.06.08
+  rule_ids:
+  - bl.06.08
+  topic: change
+  meaning_en: Watch out for health complaints, enmity and wanting what belongs to others.
+  alt:
+    mr:
+    - तब्येतीच्या तक्रारी, वैर आणि दुसऱ्याच्या वस्तूचा मोह यांपासून सावध राहा.
+    - लोभ आणि भांडण यांनी आयुष्य गुंतते; तपासणी आणि स्वच्छ व्यवहार तुम्हाला वाचवतात.
+    - शरीराकडे वेळेवर लक्ष द्या आणि कोणाशीही शत्रुत्व वाढवू नका.
+    hi:
+    - सेहत की शिकायतों, दुश्मनी और पराई चीज़ के मोह से सावधान रहें।
+    - लालच और झगड़े जीवन उलझाते हैं; जाँच और साफ़ लेन-देन आपको बचाते हैं।
+    - शरीर पर समय से ध्यान दें और किसी से बैर न बढ़ाएँ।
+    en:
+    - Watch out for health complaints, enmity and wanting what belongs to others.
+    - Greed and quarrels tangle life; check-ups and clean dealings protect you.
+    - Attend to your body in time and let no hostility grow.
+  actions:
+    mr:
+    - तपासण्या वेळेवर करा आणि प्रत्येक व्यवहार स्वच्छ ठेवा.
+    hi:
+    - जाँच समय पर कराएँ और हर लेन-देन साफ़ रखें।
+    en:
+    - Schedule check-ups on time and keep every transaction clean.
+- key: bl.06.09
+  rule_ids:
+  - bl.06.09
+  topic: fortune
+  meaning_en: Timber, stone or building-type trades may offer openings, with fortunes that rise and dip.
+  alt:
+    mr:
+    - लाकूड, दगड किंवा बांधकामासारख्या व्यवसायात संधी; भाग्य मात्र चढ-उताराचे.
+    - कधी तेजी तर कधी मंदी येते, म्हणून साठा करून ठेवणे शहाणपणाचे.
+    - साहित्य-व्यापार किंवा बांधकाम क्षेत्र तुम्हाला काम देऊ शकते, पण सातत्य नसेल.
+    hi:
+    - लकड़ी, पत्थर या निर्माण जैसे धंधों में अवसर; भाग्य उतार-चढ़ाव वाला।
+    - कभी तेज़ी तो कभी मंदी आती है, इसलिए बचाकर रखना समझदारी है।
+    - निर्माण-सामग्री या बिल्डिंग क्षेत्र काम दे सकता है, पर निरंतरता नहीं रहेगी।
+    en:
+    - Timber, stone or building-type trades may offer openings, with fortunes that rise and dip.
+    - Busy spells and slack spells alternate, so saving ahead is wise.
+    - Construction or materials work can give you business, though not steadily.
+  actions:
+    mr:
+    - मंदीच्या महिन्यांसाठी राखीव निधी आणि जोडधंदा तयार ठेवा.
+    hi:
+    - मंदी के महीनों के लिए आरक्षित निधि और सहायक धंधा तैयार रखें।
+    en:
+    - Prepare a cushion fund and a side line for slow months.
+- key: bl.06.10
+  rule_ids:
+  - bl.06.10
+  topic: career
+  meaning_en: You gain a name among peers, strong speech and comfort away from home; keep respect for your father.
+  alt:
+    mr:
+    - सहकाऱ्यांत नाव, ठाम बोलणे आणि घरापासून दूर सुख मिळते; वडिलांचा आदर जपा.
+    - तुम्ही आपल्या क्षेत्रात ओळखले जाता, पण पित्याशी उर्मट बोलू नका.
+    - वक्तृत्व तुम्हाला पुढे नेते; घरच्या ज्येष्ठांना दुर्लक्षित करू नका.
+    hi:
+    - साथियों में नाम, दमदार बोली और घर से दूर सुख मिलता है; पिता का आदर बनाए रखें।
+    - आप अपने क्षेत्र में पहचाने जाते हैं, पर पिता से अक्खड़ न बोलें।
+    - वक्तृत्व आपको आगे ले जाता है; घर के बड़ों को अनदेखा न करें।
+    en:
+    - You gain a name among peers, strong speech and comfort away from home; keep respect for your father.
+    - You are known in your field, but do not speak arrogantly to your father.
+    - Your eloquence moves you forward, so do not overlook the elders at home.
+  actions:
+    mr:
+    - निर्णय सांगण्याआधी वडिलांचा सल्ला पूर्ण ऐका.
+    hi:
+    - फ़ैसला सुनाने से पहले पिता की पूरी राय सुनें।
+    en:
+    - Hear your father's advice fully before stating your decision.
+- key: bl.06.11
+  rule_ids:
+  - bl.06.11
+  topic: gains
+  meaning_en: Getting the better of rivals can bring gains, with virtue and daring behind you.
+  alt:
+    mr:
+    - प्रतिस्पर्ध्यांवर मात करून लाभ मिळू शकतो; सद्गुण आणि धाडस पाठीशी आहेत.
+    - स्पर्धा हीच तुमची कमाईची जागा ठरू शकते, जर नीती सोडली नाही.
+    - चुरशीत तुम्ही खुलता आणि त्यातूनच फायदा होतो.
+    hi:
+    - प्रतिद्वंद्वियों को पछाड़कर लाभ मिल सकता है; सद्गुण और साहस साथ हैं।
+    - मुकाबला ही आपकी कमाई की जगह बन सकता है, यदि नीति न छोड़ें।
+    - कड़ी होड़ में आप निखरते हैं और वहीं से फ़ायदा होता है।
+    en:
+    - Getting the better of rivals can bring gains, with virtue and daring behind you.
+    - Contests can be where you earn, provided you keep your ethics.
+    - You come alive under tough competition and profit from it.
+  actions:
+    mr:
+    - स्पर्धा परीक्षा, निविदा किंवा सामन्यासाठी तयारीचे वेळापत्रक करा.
+    hi:
+    - प्रतियोगी परीक्षा, निविदा या मुकाबले के लिए तैयारी का कार्यक्रम बनाएँ।
+    en:
+    - Draw up a preparation timetable for an exam, bid or contest.
+- key: bl.06.12
+  rule_ids:
+  - bl.06.12
+  topic: expenses
+  meaning_en: Rein in spending on unhelpful habits and the urge to argue with the learned.
+  alt:
+    mr:
+    - नको त्या सवयींवर खर्च आणि जाणकारांशी वाद घालण्याची ओढ आवरावी.
+    - पैसा वाईट सवयीत गळू शकतो आणि विद्वानांशी तंटा वाढू शकतो.
+    - तर्काचा हट्ट आणि उधळपट्टी दोन्ही कमी केलीत तर हायसे वाटेल.
+    hi:
+    - बेकार आदतों पर खर्च और जानकारों से बहस की प्रवृत्ति पर लगाम रखें।
+    - पैसा बुरी लत में रिस सकता है और विद्वानों से तकरार बढ़ सकती है।
+    - बहस की ज़िद और फ़िज़ूलखर्ची दोनों घटाएँ तो राहत मिलेगी।
+    en:
+    - Rein in spending on unhelpful habits and the urge to argue with the learned.
+    - Money can leak into bad habits and disputes with scholars may grow.
+    - Cut both stubborn arguing and waste, and you will feel relief.
+  actions:
+    mr:
+    - एखादी महाग सवय महिनाभर बंद करा आणि ती रक्कम वाचवा.
+    hi:
+    - कोई महँगी आदत महीने भर रोकें और वह रकम बचाएँ।
+    en:
+    - Pause one costly habit for a month and put the amount aside.
+- key: bl.07.01
+  rule_ids:
+  - bl.07.01
+  topic: self
+  meaning_en: Skill and charm are yours, but a roving mind and shyness can strain a relationship.
+  alt:
+    mr:
+    - कौशल्य आणि आकर्षण आहे, पण भटकते मन आणि बुजरेपणा नात्यात ताण आणू शकतात.
+    - तुम्ही मोहक आहात; मात्र लक्ष स्थिर न राहिल्यास जवळच्याला शंका येते.
+    - भित्रेपणामुळे महत्त्वाची गोष्ट बोलायची राहते आणि नाते ताणले जाते.
+    hi:
+    - हुनर और आकर्षण है, पर भटकता मन और झिझक रिश्ते में तनाव ला सकते हैं।
+    - आप मनमोहक हैं; मगर ध्यान स्थिर न रहे तो करीबी को शंका होती है।
+    - संकोच के कारण ज़रूरी बात अनकही रह जाती है और रिश्ता खिंचता है।
+    en:
+    - Skill and charm are yours, but a roving mind and shyness can strain a relationship.
+    - You are attractive, yet unsteady attention leaves a close one doubting.
+    - Timidity leaves important things unsaid and stretches the bond.
+  actions:
+    mr:
+    - निष्ठेच्या आपल्या मर्यादा ठरवा आणि अवघड संभाषण टाळू नका.
+    hi:
+    - निष्ठा की अपनी सीमाएँ तय करें और कठिन बातचीत से न बचें।
+    en:
+    - Set your own lines of loyalty and do not dodge hard talks.
+- key: bl.07.02
+  rule_ids:
+  - bl.07.02
+  topic: wealth
+  meaning_en: A partner can add to your wealth, while putting things off lets chances slip.
+  alt:
+    mr:
+    - जोडीदार धनात भर घालू शकतो, पण चालढकल केल्यास संधी निसटतात.
+    - साथीदारामुळे आर्थिक बळ वाढू शकते; निर्णय लांबवू नका.
+    - घरातील दोघांचे पैसे वाढतात, फक्त कामे उद्यावर टाकू नका.
+    hi:
+    - साथी धन बढ़ा सकता है, पर टालमटोल से मौके निकल जाते हैं।
+    - जीवनसाथी से आर्थिक बल बढ़ सकता है; फ़ैसले लटकाएँ नहीं।
+    - दोनों का पैसा बढ़ता है, बस काम कल पर न डालें।
+    en:
+    - A partner can add to your wealth, while putting things off lets chances slip.
+    - Your spouse may strengthen your finances; do not drag out decisions.
+    - Money grows for both of you, so long as tasks are not left for tomorrow.
+  actions:
+    mr:
+    - दोघांच्या पैशाच्या कामांना मिळून पक्की अंतिम तारीख द्या.
+    hi:
+    - पैसों के साझा कामों की पक्की अंतिम तारीख मिलकर तय करें।
+    en:
+    - Give joint money chores a firm deadline together.
+- key: bl.07.03
+  rule_ids:
+  - bl.07.03
+  topic: effort
+  meaning_en: Partnership and children may see delays or hurdles, and patient effort finds a way.
+  alt:
+    mr:
+    - जोडीदार आणि संततीच्या बाबतीत विलंब किंवा अडथळे येऊ शकतात; धीराने मार्ग निघतो.
+    - काही गोष्टींना वेळ लागतो, पण चिकाटी ठेवली तर त्या साध्य होतात.
+    - घाई करू नका; संयम आणि प्रयत्न यांनी कुटुंबाची स्वप्ने पुढे सरकतात.
+    hi:
+    - साथी और संतान के मामले में देरी या रुकावट आ सकती है; धैर्य से रास्ता निकलता है।
+    - कुछ बातों में समय लगता है, पर लगन रखें तो वे पूरी होती हैं।
+    - जल्दबाज़ी न करें; संयम और कोशिश से परिवार के सपने आगे बढ़ते हैं।
+    en:
+    - Partnership and children may see delays or hurdles, and patient effort finds a way.
+    - Some things take time, yet persistence brings them within reach.
+    - Do not rush; patience and effort move family hopes forward.
+  actions:
+    mr:
+    - संतती लांबत असेल तर दोघे मिळून पात्र तज्ज्ञांचा सल्ला घ्या.
+    hi:
+    - संतान में देर हो तो दोनों मिलकर योग्य विशेषज्ञ से सलाह लें।
+    en:
+    - If parenthood is delayed, consult a qualified specialist together.
+- key: bl.07.04
+  rule_ids:
+  - bl.07.04
+  topic: home
+  meaning_en: Truthfulness, intelligence and faith show, and your partner may want room of their own at home.
+  alt:
+    mr:
+    - सत्यनिष्ठा, बुद्धी आणि श्रद्धा दिसते; जोडीदाराला घरात स्वतःची मोकळीक हवी असू शकते.
+    - तुम्ही खरेपणाने वागता, पण साथीदाराच्या निर्णयांना जागा द्या.
+    - घरसंसारात दोघांचे स्वातंत्र्य जपले तर सौख्य टिकते.
+    hi:
+    - सच्चाई, बुद्धि और आस्था दिखती है; साथी को घर में अपनी आज़ादी चाहिए हो सकती है।
+    - आप खरेपन से चलते हैं, पर जीवनसाथी के फ़ैसलों को जगह दें।
+    - घर में दोनों की स्वतंत्रता बनी रहे तो सुख टिकता है।
+    en:
+    - Truthfulness, intelligence and faith show, and your partner may want room of their own at home.
+    - You act honestly; give your spouse's decisions their space.
+    - Contentment lasts when both keep some independence indoors.
+  actions:
+    mr:
+    - जोडीदाराच्या निर्णयक्षेत्राचा मान ठेवा आणि दातांची तपासणी करत राहा.
+    hi:
+    - साथी के निर्णय-क्षेत्र का आदर करें और दाँतों की जाँच कराते रहें।
+    en:
+    - Respect your partner's own sphere of decisions and keep up dental check-ups.
+- key: bl.07.05
+  rule_ids:
+  - bl.07.05
+  topic: children
+  meaning_en: A partner and children can bring delight, honour and plenty.
+  alt:
+    mr:
+    - जोडीदार आणि मुले आनंद, मान आणि समृद्धी आणू शकतात.
+    - कुटुंबाकडून तुम्हाला अभिमानाचे क्षण आणि भरभराट मिळते.
+    - प्रेमळ साथ आणि संतती तुमच्या आयुष्याला वैभव देतात.
+    hi:
+    - साथी और बच्चे आनंद, सम्मान और समृद्धि ला सकते हैं।
+    - परिवार से आपको गर्व के पल और बढ़ोतरी मिलती है।
+    - स्नेह भरा साथ और संतान आपके जीवन को वैभव देते हैं।
+    en:
+    - A partner and children can bring delight, honour and plenty.
+    - Your family gives you proud moments and prosperity.
+    - Loving company and children lend richness to your life.
+  actions:
+    mr:
+    - वर्षातून एक कौटुंबिक सोहळा किंवा सहल आधीच आखा.
+    hi:
+    - साल में एक पारिवारिक उत्सव या सैर पहले से तय करें।
+    en:
+    - Plan a yearly family celebration or trip in advance.
+- key: bl.07.06
+  rule_ids:
+  - bl.07.06
+  topic: obstacles
+  meaning_en: A partner's health and mutual irritation can cloud contentment.
+  alt:
+    mr:
+    - जोडीदाराची तब्येत आणि परस्पर चिडचिड समाधानावर सावट टाकू शकते.
+    - नात्यात कुरबुरी वाढू शकतात; साथीदाराच्या प्रकृतीकडे लक्ष द्या.
+    - रागाच्या भरात बोलणे आणि दुर्लक्ष यांनी घरातला आनंद कमी होतो.
+    hi:
+    - साथी की सेहत और आपसी चिड़चिड़ापन संतोष पर छाया डाल सकते हैं।
+    - रिश्ते में खटपट बढ़ सकती है; जीवनसाथी के स्वास्थ्य पर ध्यान दें।
+    - गुस्से में बोलना और अनदेखी घर की खुशी घटाते हैं।
+    en:
+    - A partner's health and mutual irritation can cloud contentment.
+    - Bickering may grow in the bond; pay heed to your spouse's wellbeing.
+    - Words spoken in anger and neglect reduce joy at home.
+  actions:
+    mr:
+    - जोडीदारासोबत तपासणीला जा आणि राग आला की वाद थांबवा.
+    hi:
+    - साथी के साथ जाँच पर जाएँ और गुस्सा आए तो बहस रोक दें।
+    en:
+    - Go with your partner to check-ups and pause any argument when tempers rise.
+- key: bl.07.07
+  rule_ids:
+  - bl.07.07
+  topic: partnership
+  meaning_en: Partnership brings happiness, courage and savvy, with some need to mind joint or digestive complaints.
+  alt:
+    mr:
+    - भागीदारीतून आनंद, धाडस आणि व्यवहारज्ञान मिळते; सांधे किंवा पचनाच्या तक्रारींकडे पाहा.
+    - साथीदारासोबत तुम्ही धीट आणि चतुर बनता.
+    - जोडीने केलेली कामे फुलतात, फक्त प्रकृतीची छोटी कुरबूर दुर्लक्षू नका.
+    hi:
+    - साझेदारी से खुशी, साहस और व्यवहार-कुशलता मिलती है; जोड़ या पाचन की शिकायत पर नज़र रखें।
+    - जीवनसाथी के साथ आप निडर और चतुर बनते हैं।
+    - मिलकर किए काम फलते हैं, बस सेहत की छोटी तकलीफ़ अनदेखी न करें।
+    en:
+    - Partnership brings happiness, courage and savvy, with some need to mind joint or digestive complaints.
+    - With a partner beside you, you grow bolder and shrewder.
+    - Work done as a pair prospers; just do not ignore small bodily niggles.
+  actions:
+    mr:
+    - एकत्र कामात झोकून द्या आणि सांधे किंवा पचन त्रास देत असल्यास डॉक्टरांना दाखवा.
+    hi:
+    - साझा काम में जुटें और जोड़ या पाचन सताए तो डॉक्टर को दिखाएँ।
+    en:
+    - Lean into joint work, and see a doctor if joints or digestion trouble you.
+- key: bl.07.08
+  rule_ids:
+  - bl.07.08
+  topic: change
+  meaning_en: Married ease may feel limited, with worry about a partner's wellbeing or temper, so talk openly.
+  alt:
+    mr:
+    - दांपत्यसुख मर्यादित वाटू शकते आणि जोडीदाराच्या प्रकृती किंवा स्वभावाची काळजी राहते; मोकळे बोला.
+    - अपेक्षा न बोलल्यास नाते अवघड होते, म्हणून संवाद महत्त्वाचा.
+    - साथीदाराविषयी चिंता मनात दाबू नका; एकत्र बसून चर्चा करा.
+    hi:
+    - दांपत्य सुख सीमित लग सकता है और साथी की सेहत या स्वभाव की चिंता रहती है; खुलकर बोलें।
+    - अपेक्षाएँ न कहें तो रिश्ता कठिन होता है, इसलिए संवाद अहम है।
+    - साथी को लेकर फ़िक्र मन में न दबाएँ; साथ बैठकर बात करें।
+    en:
+    - Married ease may feel limited, with worry about a partner's wellbeing or temper, so talk openly.
+    - Unspoken expectations make the bond hard, which is why dialogue matters.
+    - Do not bottle up concern about your spouse; sit down and discuss it.
+  actions:
+    mr:
+    - लग्नाआधी अपेक्षा स्पष्ट सांगा आणि गरज वाटल्यास दांपत्य समुपदेशन घ्या.
+    hi:
+    - विवाह से पहले अपेक्षाएँ साफ़ कहें और ज़रूरत लगे तो दंपती-परामर्श लें।
+    en:
+    - State expectations clearly before marriage and use couple counselling if needed.
+- key: bl.07.09
+  rule_ids:
+  - bl.07.09
+  topic: fortune
+  meaning_en: Many ventures and attractive connections come, with warmth toward your spouse as the anchor.
+  alt:
+    mr:
+    - अनेक उपक्रम आणि आकर्षक ओळखी येतात; जोडीदारावरची माया तुम्हाला स्थिर ठेवते.
+    - बाहेर संधी आणि माणसे खूप, पण घरचे प्रेम हाच तुमचा नांगर.
+    - विविध कामांत रमता, तरी साथीदाराशी असलेली ऊब जपली तर भाग्य टिकते.
+    hi:
+    - कई उपक्रम और आकर्षक संपर्क आते हैं; साथी के प्रति स्नेह आपको टिकाए रखता है।
+    - बाहर अवसर और लोग बहुत हैं, पर घर का प्रेम ही आपका लंगर है।
+    - तरह-तरह के कामों में रमते हैं, फिर भी साथी से अपनापन रखें तो भाग्य टिकता है।
+    en:
+    - Many ventures and attractive connections come, with warmth toward your spouse as the anchor.
+    - Openings and people abound outside, but love at home keeps you steady.
+    - You enjoy varied pursuits; hold on to closeness with your partner and luck endures.
+  actions:
+    mr:
+    - नव्या ओळखींबद्दल जोडीदाराशी मोकळेपणाने बोला.
+    hi:
+    - नए संपर्कों के बारे में साथी से खुलकर बात करें।
+    en:
+    - Be open with your spouse about new associations.
+- key: bl.07.10
+  rule_ids:
+  - bl.07.10
+  topic: career
+  meaning_en: Principle, means and children are supported, while a partner may not fall in line over work matters.
+  alt:
+    mr:
+    - तत्त्व, साधने आणि संततीला आधार आहे, पण कामाच्या बाबतीत जोडीदाराशी मतभेद होऊ शकतात.
+    - कामातले निर्णय साथीदाराला पटतीलच असे नाही, म्हणून भूमिका वेगळ्या ठेवा.
+    - पेशात तुम्ही ठाम राहता; घरात त्याच हुकुमी सुराने वागू नका.
+    hi:
+    - सिद्धांत, साधन और संतान को बल है, पर काम के मामले में साथी से मतभेद हो सकते हैं।
+    - काम के फ़ैसले साथी को भाएँ यह ज़रूरी नहीं, इसलिए भूमिकाएँ अलग रखें।
+    - पेशे में आप दृढ़ रहते हैं; घर में वही हुक्म वाला लहजा न रखें।
+    en:
+    - Principle, means and children are supported, while a partner may not fall in line over work matters.
+    - Your spouse may not agree with job decisions, so keep roles distinct.
+    - You stand firm in your profession; do not bring that commanding tone home.
+  actions:
+    mr:
+    - काम आणि घरातील भूमिका जोडीदारासोबत आधी वाटून घ्या.
+    hi:
+    - काम और घर की भूमिकाएँ साथी के साथ पहले बाँट लें।
+    en:
+    - Agree separate roles at work and at home with your partner.
+- key: bl.07.11
+  rule_ids:
+  - bl.07.11
+  topic: gains
+  meaning_en: Gains come through your spouse, and daughters may be a special source of joy.
+  alt:
+    mr:
+    - जोडीदाराकडून लाभ होतो आणि मुली विशेष आनंद देऊ शकतात.
+    - साथीदाराच्या गुणांतून कमाईचे नवे मार्ग निघू शकतात.
+    - लग्नानंतर आवक वाढू शकते आणि लेकींचा सहवास मन भरतो.
+    hi:
+    - साथी से लाभ होता है और बेटियाँ ख़ास आनंद दे सकती हैं।
+    - जीवनसाथी के गुणों से कमाई के नए रास्ते निकल सकते हैं।
+    - विवाह के बाद आमदनी बढ़ सकती है और बेटियों का साथ मन भर देता है।
+    en:
+    - Gains come through your spouse, and daughters may be a special source of joy.
+    - Your partner's gifts can open new ways to earn.
+    - Income may rise after marriage, and a daughter's company warms the heart.
+  actions:
+    mr:
+    - जोडीदाराच्या कौशल्यावर आधारित कमाईची कल्पना एकत्र तपासा.
+    hi:
+    - साथी के हुनर पर टिका कमाई का विचार मिलकर परखें।
+    en:
+    - Explore together an earning idea built on your partner's skills.
+- key: bl.07.12
+  rule_ids:
+  - bl.07.12
+  topic: expenses
+  meaning_en: Outgo through a partner and tight spells are possible, and clothing-related work can sustain you.
+  alt:
+    mr:
+    - जोडीदारामुळे खर्च आणि तंगीचे काळ येऊ शकतात; वस्त्रांशी संबंधित काम आधार देऊ शकते.
+    - घरखर्च हाताबाहेर जाऊ शकतो, म्हणून दोघांनी आवक-जावक पाहावी.
+    - कधी पैशाची ओढ लागते; कापड किंवा पोशाखाचा व्यवसाय उपयोगी पडू शकतो.
+    hi:
+    - साथी के कारण खर्च और तंगी के दौर आ सकते हैं; वस्त्र से जुड़ा काम सहारा दे सकता है।
+    - घर का खर्च हाथ से निकल सकता है, इसलिए दोनों आय-व्यय देखें।
+    - कभी पैसों की किल्लत होती है; कपड़े या पोशाक का धंधा काम आ सकता है।
+    en:
+    - Outgo through a partner and tight spells are possible, and clothing-related work can sustain you.
+    - Household spending may run loose, so both should watch the figures.
+    - Money gets short at times; a textile or garment line may help.
+  actions:
+    mr:
+    - दोघांना मान्य असलेले मासिक घरखर्चाचे अंदाजपत्रक तयार करा.
+    hi:
+    - दोनों की सहमति वाला मासिक घरेलू बजट बनाएँ।
+    en:
+    - Draw up a monthly household budget you both agree on.
+- key: bl.08.01
+  rule_ids:
+  - bl.08.01
+  topic: self
+  meaning_en: Bodily ease may be limited; move carefully and do not speak harshly of what others revere.
+  alt:
+    mr:
+    - शरीरसुख कमी पडू शकते; जपून हालचाल करा आणि इतरांना पूज्य असलेल्या गोष्टींबद्दल कठोर बोलू नका.
+    - धसमुसळेपणा आणि बंडखोर बोलणे अडचणीत आणू शकते.
+    - सावधपणे वावरलात आणि श्रद्धेचा मान राखलात तर त्रास टळतो.
+    hi:
+    - शरीर का सुख कम पड़ सकता है; सँभलकर चलें और दूसरों की आस्था पर कठोर न बोलें।
+    - हड़बड़ी और बाग़ी बोल मुश्किल में डाल सकते हैं।
+    - सावधानी से रहें और श्रद्धा का मान रखें तो परेशानी टलती है।
+    en:
+    - Bodily ease may be limited; move carefully and do not speak harshly of what others revere.
+    - Haste and rebellious talk can land you in difficulty.
+    - Trouble is avoided when you go cautiously and respect belief.
+  actions:
+    mr:
+    - वाहन व अवजारे वापरताना सुरक्षेचे नियम पाळा आणि मतभेद आदराने मांडा.
+    hi:
+    - वाहन और औज़ार चलाते समय सुरक्षा के नियम मानें और असहमति आदर से रखें।
+    en:
+    - Follow safety rules with vehicles and tools, and voice dissent respectfully.
+- key: bl.08.02
+  rule_ids:
+  - bl.08.02
+  topic: wealth
+  meaning_en: Vigour and savings may run low, and lost money is hard to regain, so guard it early.
+  alt:
+    mr:
+    - जोम आणि बचत कमी पडू शकते; गेलेला पैसा परत मिळणे अवघड, म्हणून आधीच जपा.
+    - पैसा देताना बेफिकीर राहिलात तर वसुली कठीण होते.
+    - शक्ती आणि धन दोन्ही राखायला शिस्त हवी.
+    hi:
+    - उत्साह और बचत कम पड़ सकते हैं; गया पैसा लौटना कठिन, इसलिए पहले से सँभालें।
+    - पैसा देते समय लापरवाही करें तो वसूली मुश्किल होती है।
+    - ताकत और धन दोनों बचाने के लिए अनुशासन चाहिए।
+    en:
+    - Vigour and savings may run low, and lost money is hard to regain, so guard it early.
+    - Careless lending makes recovery difficult.
+    - Keeping both strength and funds calls for discipline.
+  actions:
+    mr:
+    - पैसे देण्याआधी लेखी पावती घ्या आणि नियमित व्यायामाची सवय लावा.
+    hi:
+    - पैसा सौंपने से पहले लिखित रसीद लें और कसरत की आदत बनाएँ।
+    en:
+    - Take a written receipt before handing over money and build a regular exercise habit.
+- key: bl.08.03
+  rule_ids:
+  - bl.08.03
+  topic: effort
+  meaning_en: Sibling warmth and helpers may be scarce, and sluggishness can stall effort.
+  alt:
+    mr:
+    - भावंडांची ऊब आणि मदतनीस कमी पडू शकतात; सुस्ती प्रयत्न अडवते.
+    - एकटे पडल्यासारखे वाटते आणि कामाला चालना मिळत नाही.
+    - आळस झटकला आणि मदत मागितली तर गाडी रुळावर येते.
+    hi:
+    - भाई-बहनों का अपनापन और सहायक कम पड़ सकते हैं; सुस्ती प्रयास रोकती है।
+    - अकेलापन लगता है और काम को धक्का नहीं मिलता।
+    - आलस झाड़ें और मदद माँगें तो गाड़ी पटरी पर आती है।
+    en:
+    - Sibling warmth and helpers may be scarce, and sluggishness can stall effort.
+    - You may feel alone, with little to push the work along.
+    - Shake off laziness and ask for help, and things get back on track.
+  actions:
+    mr:
+    - रोज सकाळी एक ठरलेले काम सुरू करा आणि संकोच न करता मदत मागा.
+    hi:
+    - हर सुबह एक तय काम शुरू करें और बेझिझक मदद माँगें।
+    en:
+    - Start each morning with one set task and ask for help without hesitation.
+- key: bl.08.04
+  rule_ids:
+  - bl.08.04
+  topic: home
+  meaning_en: Concern over house, land and mother may grow, and keeping faith with friends matters.
+  alt:
+    mr:
+    - घर, जमीन आणि आईविषयी काळजी वाढू शकते; मित्रांशी इमान राखणे महत्त्वाचे.
+    - स्थावर गोष्टीत गुंते येऊ शकतात आणि आईकडे लक्ष द्यावे लागते.
+    - घरच्या आधारावर ताण येतो; दिलेला शब्द पाळलात तर मित्र सोबत राहतात.
+    hi:
+    - घर, ज़मीन और माँ को लेकर चिंता बढ़ सकती है; दोस्तों से वफ़ादारी अहम है।
+    - अचल संपत्ति में उलझन आ सकती है और माँ पर ध्यान देना पड़ता है।
+    - घर के सहारे पर दबाव आता है; दिया वचन निभाएँ तो मित्र साथ रहते हैं।
+    en:
+    - Concern over house, land and mother may grow, and keeping faith with friends matters.
+    - Property matters can tangle and your mother may need attention.
+    - The home base feels strain; honour your word and friends stay.
+  actions:
+    mr:
+    - आईच्या प्रकृतीची नियमित चौकशी करा आणि मालमत्तेचे कागद सुरक्षित ठेवा.
+    hi:
+    - माँ की सेहत का नियमित हाल लें और संपत्ति के काग़ज़ सुरक्षित रखें।
+    en:
+    - Check on your mother's health regularly and secure property documents.
+- key: bl.08.05
+  rule_ids:
+  - bl.08.05
+  topic: children
+  meaning_en: Wealth and staying power are indicated, while study may come slowly and parenthood be limited.
+  alt:
+    mr:
+    - धन आणि टिकाव आहे, पण अभ्यास हळू होऊ शकतो आणि संततीसुख मर्यादित राहू शकते.
+    - तुम्ही चिवट आहात; शिकणे मात्र हप्त्याहप्त्याने जमते.
+    - पैसा सांभाळता येतो, पण कठीण विषयांना जास्त वेळ द्यावा लागतो.
+    hi:
+    - धन और टिकने की शक्ति है, पर पढ़ाई धीमी हो सकती है और संतान-सुख सीमित रह सकता है।
+    - आप जुझारू हैं; सीखना मगर किस्तों में जमता है।
+    - पैसा सँभाल लेते हैं, पर कठिन विषयों को ज़्यादा समय देना पड़ता है।
+    en:
+    - Wealth and staying power are indicated, while study may come slowly and parenthood be limited.
+    - You are tenacious, though learning settles in instalments.
+    - You can hold money well, but hard subjects need extra time.
+  actions:
+    mr:
+    - अवघड विषय छोट्या भागांत शिका आणि उजळणीचे दिवस ठरवा.
+    hi:
+    - मुश्किल विषय छोटे हिस्सों में सीखें और दोहराने के दिन तय करें।
+    en:
+    - Learn difficult matter in small portions with fixed revision days.
+- key: bl.08.06
+  rule_ids:
+  - bl.08.06
+  topic: obstacles
+  meaning_en: You can overcome opponents, with care advised near water, in the wild and about your health.
+  alt:
+    mr:
+    - विरोधकांवर मात करता येते; पाण्याजवळ, रानावनात आणि प्रकृतीबाबत सावध राहा.
+    - शत्रू हरवण्याची ताकद आहे, पण बेसावधपणा टाळा.
+    - लढा जिंकता येतो; तरीही स्वतःच्या सुरक्षेकडे दुर्लक्ष नको.
+    hi:
+    - विरोधियों को मात दे सकते हैं; पानी के पास, जंगल में और सेहत को लेकर सावधान रहें।
+    - प्रतिद्वंद्वी को हराने का दम है, पर असावधानी से बचें।
+    - संघर्ष जीता जा सकता है; फिर भी अपनी सुरक्षा की अनदेखी न हो।
+    en:
+    - You can overcome opponents, with care advised near water, in the wild and about your health.
+    - You have the strength to beat rivals, but avoid being careless.
+    - The fight can be won, yet never neglect your own safety.
+  actions:
+    mr:
+    - पाण्याजवळ सुरक्षा साधने वापरा आणि वर्षातून एकदा तपासणी करा.
+    hi:
+    - पानी के पास सुरक्षा साधन पहनें और साल में एक बार जाँच कराएँ।
+    en:
+    - Use safety gear near water and keep a yearly health check.
+- key: bl.08.07
+  rule_ids:
+  - bl.08.07
+  topic: partnership
+  meaning_en: Relationships can turn complicated, and under harsh influence business needs shielding from setbacks.
+  alt:
+    mr:
+    - नाती गुंतागुंतीची होऊ शकतात; कठोर प्रभावात व्यवसायाला धक्क्यांपासून जपावे लागते.
+    - एकाच व्यक्तीवर विसंबलात तर व्यवहार डळमळू शकतो.
+    - भागीदारीत सरळ अटी नसतील तर नंतर पेच उभा राहतो.
+    hi:
+    - रिश्ते पेचीदा हो सकते हैं; कठोर प्रभाव में कारोबार को झटकों से बचाना पड़ता है।
+    - एक ही व्यक्ति पर टिके रहें तो काम डगमगा सकता है।
+    - साझेदारी में साफ़ शर्तें न हों तो बाद में उलझन खड़ी होती है।
+    en:
+    - Relationships can turn complicated, and under harsh influence business needs shielding from setbacks.
+    - Relying on a single person can leave your dealings shaky.
+    - Without clear terms, a partnership may tie you in knots later.
+  actions:
+    mr:
+    - एकाच ग्राहकावर किंवा भागीदारावर अवलंबू नका आणि करारात बाहेर पडण्याच्या अटी लिहा.
+    hi:
+    - एक ही ग्राहक या साझेदार पर निर्भर न रहें और अनुबंध में अलग होने की शर्तें लिखें।
+    en:
+    - Avoid depending on one client or partner and write exit terms into agreements.
+- key: bl.08.08
+  rule_ids:
+  - bl.08.08
+  topic: change
+  meaning_en: Endurance and resilience are good; if strength is low, stay clear of blaming others or crooked means.
+  alt:
+    mr:
+    - सहनशक्ती आणि चिवटपणा चांगला; बळ कमी असल्यास दोष देणे व वाकड्या मार्गापासून दूर राहा.
+    - संकटातून सावरण्याची ताकद आहे, फक्त शॉर्टकट घेऊ नका.
+    - तुम्ही टिकून राहता; इतरांवर खापर फोडण्याची सवय मात्र घातक.
+    hi:
+    - सहनशक्ति और जीवट अच्छा है; बल कम हो तो दोष देने और टेढ़े रास्ते से दूर रहें।
+    - संकट से उबरने का दम है, बस शॉर्टकट न लें।
+    - आप डटे रहते हैं; पर दूसरों पर ठीकरा फोड़ने की आदत नुकसानदेह है।
+    en:
+    - Endurance and resilience are good; if strength is low, stay clear of blaming others or crooked means.
+    - You can recover from setbacks, so long as you take no shortcuts.
+    - You last the course, but pinning fault on others harms you.
+  actions:
+    mr:
+    - टीका करण्याआधी तथ्य तपासा आणि आवडत्या संशोधन विषयाला वेळ द्या.
+    hi:
+    - आलोचना से पहले तथ्य जाँचें और रुचि के शोध-विषय को समय दें।
+    en:
+    - Verify facts before criticising and give time to a research interest.
+- key: bl.08.09
+  rule_ids:
+  - bl.08.09
+  topic: fortune
+  meaning_en: You may rebel against inherited beliefs; do not let another's influence lead you off your principles.
+  alt:
+    mr:
+    - घरच्या श्रद्धांविरुद्ध बंड करावेसे वाटू शकते; कोणाच्या प्रभावाने आपली तत्त्वे सोडू नका.
+    - परंपरेला प्रश्न विचारता, पण दुसऱ्याच्या बोलण्यावर वाहून जाऊ नका.
+    - स्वतःची मूल्ये ओळखा; संगतीमुळे ती ढळू शकतात.
+    hi:
+    - घर की मान्यताओं से बग़ावत का मन हो सकता है; किसी के असर में अपने उसूल न छोड़ें।
+    - आप परंपरा पर सवाल करते हैं, पर दूसरों की बातों में न बहें।
+    - अपने मूल्य पहचानें; संगत से वे डिग सकते हैं।
+    en:
+    - You may rebel against inherited beliefs; do not let another's influence lead you off your principles.
+    - You question tradition, but do not be swept away by others' talk.
+    - Know your own values, since company can unsettle them.
+  actions:
+    mr:
+    - प्रत्येक मोठा निर्णय आपल्या मूल्यांशी जुळतो का ते लिहून तपासा.
+    hi:
+    - हर बड़ा चुनाव आपके मूल्यों से मेल खाता है या नहीं, लिखकर देखें।
+    en:
+    - Write down whether each big choice matches what you stand for.
+- key: bl.08.10
+  rule_ids:
+  - bl.08.10
+  topic: career
+  meaning_en: Work may feel unsteady and a father's backing thin, though a benefic glance softens this greatly.
+  alt:
+    mr:
+    - काम अस्थिर वाटू शकते आणि वडिलांचा आधार कमी पडतो, जरी शुभ दृष्टीने हे बरेच सौम्य होते.
+    - नोकरीत पाय घट्ट रोवायला वेळ लागतो; कुजबुजीत अडकू नका.
+    - पेशातील बदल अचानक येऊ शकतात, म्हणून पुढची सोय आधी करा.
+    hi:
+    - काम अस्थिर लग सकता है और पिता का सहारा कम पड़ता है, हालाँकि शुभ दृष्टि से यह काफ़ी हल्का होता है।
+    - नौकरी में पाँव जमाने में समय लगता है; कानाफूसी में न फँसें।
+    - पेशे में बदलाव अचानक आ सकते हैं, इसलिए आगे का इंतज़ाम पहले करें।
+    en:
+    - Work may feel unsteady and a father's backing thin, though a benefic glance softens this greatly.
+    - Settling into a job takes time; keep out of whispering.
+    - Changes in your profession can come suddenly, so arrange the next step early.
+  actions:
+    mr:
+    - सध्याचे काम सोडण्याआधी पुढचे पक्के करा आणि कार्यालयीन गप्पांपासून दूर राहा.
+    hi:
+    - मौजूदा काम छोड़ने से पहले अगला पक्का करें और दफ़्तर की गपशप से दूर रहें।
+    en:
+    - Secure the next role before leaving one and stay out of office gossip.
+- key: bl.08.11
+  rule_ids:
+  - bl.08.11
+  topic: gains
+  meaning_en: Early scarcity can give way to later ease, and good company brings lasting gains.
+  alt:
+    mr:
+    - सुरुवातीची चणचण पुढे सुखात बदलू शकते; चांगल्या संगतीने टिकणारा लाभ होतो.
+    - आधी तंगी असली तरी हळूहळू दिवस पालटतात.
+    - भल्या लोकांची साथ धरलीत तर उशिरा पण पक्की कमाई होते.
+    hi:
+    - शुरू की तंगी आगे सुख में बदल सकती है; अच्छी संगत से टिकाऊ लाभ होता है।
+    - पहले कमी रहे तो भी धीरे-धीरे दिन बदलते हैं।
+    - भले लोगों का साथ रखें तो देर से मगर पक्की कमाई होती है।
+    en:
+    - Early scarcity can give way to later ease, and good company brings lasting gains.
+    - Even if money is short at first, your days turn gradually.
+    - Stay among decent people and earnings come late but solid.
+  actions:
+    mr:
+    - हळू वाढणारी बचत योजना निवडा आणि ती चालू ठेवा.
+    hi:
+    - धीरे बढ़ने वाली बचत योजना चुनें और उसे जारी रखें।
+    en:
+    - Choose a slow-building savings plan and stick with it.
+- key: bl.08.12
+  rule_ids:
+  - bl.08.12
+  topic: expenses
+  meaning_en: Money and energy can drain into unworthy things, more so under harsh influence.
+  alt:
+    mr:
+    - अनावश्यक गोष्टींत पैसा आणि ऊर्जा वाहून जाऊ शकते, कठोर प्रभावात अधिक.
+    - नको तिथे खर्च आणि जागरणे यांनी थकवा वाढतो.
+    - मोहाच्या क्षणी थांबलात तर खिसा आणि शरीर दोन्ही वाचतात.
+    hi:
+    - फ़ालतू बातों में पैसा और ऊर्जा बह सकते हैं, कठोर प्रभाव में और ज़्यादा।
+    - बेमतलब खर्च और रतजगे से थकान बढ़ती है।
+    - ललक के पल में रुक जाएँ तो जेब और शरीर दोनों बचते हैं।
+    en:
+    - Money and energy can drain into unworthy things, more so under harsh influence.
+    - Needless spending and late nights add to fatigue.
+    - Pause in the moment of temptation and both purse and body are spared.
+  actions:
+    mr:
+    - रात्रीची झोप जपा आणि झटपट खरेदी एक दिवस पुढे ढकला.
+    hi:
+    - रात की नींद बचाएँ और अचानक की खरीदारी एक दिन टालें।
+    en:
+    - Protect your night's rest and delay impulse buying by a day.
+- key: bl.09.01
+  rule_ids:
+  - bl.09.01
+  topic: self
+  meaning_en: A fortunate, gracious and learned personality earns respect from the public and officials.
+  alt:
+    mr:
+    - भाग्यवान, सौजन्यशील आणि विद्वान व्यक्तिमत्त्व लोकांत आणि अधिकाऱ्यांत मान मिळवते.
+    - तुमचा नम्र आणि जाणता स्वभाव आदर खेचून आणतो.
+    - समाजात तुमच्या शब्दाला वजन येऊ शकते.
+    hi:
+    - भाग्यशाली, शालीन और विद्वान व्यक्तित्व जनता और अधिकारियों में सम्मान पाता है।
+    - आपका विनम्र और जानकार स्वभाव आदर खींच लाता है।
+    - समाज में आपकी बात का वज़न बन सकता है।
+    en:
+    - A fortunate, gracious and learned personality earns respect from the public and officials.
+    - Your modest, well-informed nature draws esteem.
+    - Your word can carry weight in society.
+  actions:
+    mr:
+    - एखादा लोकहिताचा उपक्रम पुढे होऊन चालवा.
+    hi:
+    - जनहित का कोई एक काम आगे बढ़कर चलाएँ।
+    en:
+    - Lead one public-interest effort and put your standing to good use.
+- key: bl.09.02
+  rule_ids:
+  - bl.09.02
+  topic: wealth
+  meaning_en: Scholarship, affection from others, money and joy from spouse and children come to you.
+  alt:
+    mr:
+    - विद्या, लोकांची आपुलकी, धन आणि जोडीदार व मुलांचा आनंद लाभतो.
+    - ज्ञान आणि माणुसकी तुम्हाला श्रीमंत आणि समाधानी करते.
+    - घरातली माणसे आनंदी आणि हातात पैसा, असा योग आहे.
+    hi:
+    - विद्या, लोगों का स्नेह, धन और साथी व बच्चों का सुख मिलता है।
+    - ज्ञान और इंसानियत आपको संपन्न और संतुष्ट बनाते हैं।
+    - घर के लोग खुश और हाथ में पैसा, ऐसा संयोग है।
+    en:
+    - Scholarship, affection from others, money and joy from spouse and children come to you.
+    - Knowledge and kindness leave you comfortable and content.
+    - A happy household and means at hand are on offer.
+  actions:
+    mr:
+    - कुटुंबासाठी एक दीर्घकालीन आर्थिक ध्येय ठरवा.
+    hi:
+    - परिवार के लिए एक लंबी अवधि का धन-लक्ष्य तय करें।
+    en:
+    - Set a long-term money goal for the family.
+- key: bl.09.03
+  rule_ids:
+  - bl.09.03
+  topic: effort
+  meaning_en: Sibling support, means and merit add luck to your own efforts.
+  alt:
+    mr:
+    - भावंडांचा आधार, साधने आणि गुणवत्ता तुमच्या प्रयत्नांना नशिबाची जोड देतात.
+    - तुम्ही धडपडलात की भाग्यही हातभार लावते.
+    - बहीण-भावांसोबत केलेली कामे चांगली फळतात.
+    hi:
+    - भाई-बहनों का सहारा, साधन और योग्यता आपके प्रयासों में भाग्य जोड़ते हैं।
+    - आप मेहनत करें तो किस्मत भी हाथ बँटाती है।
+    - बहन-भाइयों के साथ किए काम अच्छे फलते हैं।
+    en:
+    - Sibling support, means and merit add luck to your own efforts.
+    - When you strive, fortune lends a hand.
+    - Work done alongside brothers and sisters bears good fruit.
+  actions:
+    mr:
+    - एखादी व्यवसायकल्पना भावंडांसोबत चर्चेत आणा.
+    hi:
+    - किसी कारोबारी विचार पर भाई-बहनों से चर्चा करें।
+    en:
+    - Discuss a venture or business idea with your siblings.
+- key: bl.09.04
+  rule_ids:
+  - bl.09.04
+  topic: home
+  meaning_en: Homes, vehicles, means and devotion to your mother are where your fortune blooms.
+  alt:
+    mr:
+    - घर, वाहन, साधने आणि आईवरची भक्ती यांत तुमचे भाग्य फुलते.
+    - आईचा आशीर्वाद आणि घरचे वैभव तुम्हाला लाभू शकते.
+    - स्थावर सुख आणि मातेवरचे प्रेम तुमचे नशीब उजळते.
+    hi:
+    - घर, वाहन, साधन और माँ के प्रति भक्ति में आपका भाग्य खिलता है।
+    - माँ का आशीर्वाद और घर का वैभव आपको मिल सकता है।
+    - अचल संपत्ति का सुख और माँ से प्रेम आपकी किस्मत चमकाते हैं।
+    en:
+    - Homes, vehicles, means and devotion to your mother are where your fortune blooms.
+    - A mother's blessing and domestic abundance can come your way.
+    - Comfort of property and love for your mother brighten your luck.
+  actions:
+    mr:
+    - आईला आवडेल अशी एखादी सहल किंवा भेट ठरवा.
+    hi:
+    - माँ को भाए ऐसी कोई सैर या मुलाकात तय करें।
+    en:
+    - Arrange an outing or visit that your mother would love.
+- key: bl.09.05
+  rule_ids:
+  - bl.09.05
+  topic: children
+  meaning_en: Prosperity, boldness, charity, respect for elders and joy from children come together.
+  alt:
+    mr:
+    - समृद्धी, धाडस, दानशीलता, वडीलधाऱ्यांचा आदर आणि मुलांचा आनंद एकत्र येतो.
+    - तुमची उदारता आणि गुरुजनांबद्दलचा भाव भाग्य वाढवतो.
+    - ज्ञान घेण्याची ओढ आणि संततीसुख नशिबाची साथ दाखवतात.
+    hi:
+    - समृद्धि, साहस, दान, बड़ों का आदर और बच्चों का सुख साथ आते हैं।
+    - आपकी उदारता और गुरुजनों के प्रति भाव भाग्य बढ़ाता है।
+    - सीखने की ललक और संतान-सुख किस्मत का साथ दिखाते हैं।
+    en:
+    - Prosperity, boldness, charity, respect for elders and joy from children come together.
+    - Your generosity and regard for teachers enlarge your luck.
+    - An appetite for learning and happiness in children show fortune's support.
+  actions:
+    mr:
+    - एखाद्या जुन्या शिक्षकांना भेटा आणि नवा अभ्यासविषय हाती घ्या.
+    hi:
+    - किसी पुराने शिक्षक से जुड़ें और पढ़ाई का नया विषय शुरू करें।
+    en:
+    - Reconnect with an old teacher and take up a new field of study.
+- key: bl.09.06
+  rule_ids:
+  - bl.09.06
+  topic: obstacles
+  meaning_en: Fortune may open slowly, with opponents and distance from mother's side asking for patience.
+  alt:
+    mr:
+    - भाग्य हळूहळू उघडते; विरोधक आणि आजोळशी अंतर यांसाठी धीर हवा.
+    - वाटेत अडथळे येतील, पण संयमाने पुढे गेलात तर दार उघडते.
+    - नशीब लगेच साथ देत नाही, म्हणून पर्यायी मार्ग तयार ठेवा.
+    hi:
+    - भाग्य धीरे खुलता है; विरोधी और ननिहाल से दूरी के लिए धैर्य चाहिए।
+    - राह में रुकावटें आएँगी, पर संयम से बढ़ें तो दरवाज़ा खुलता है।
+    - किस्मत तुरंत साथ नहीं देती, इसलिए वैकल्पिक रास्ते तैयार रखें।
+    en:
+    - Fortune may open slowly, with opponents and distance from mother's side asking for patience.
+    - Hurdles appear on the way, but steady advance opens the door.
+    - Luck does not come at once, so keep other routes ready.
+  actions:
+    mr:
+    - अडल्यावर अडथळ्यावर रुसून न बसता पर्यायी वाटा लिहून काढा.
+    hi:
+    - अटकने पर रुकावट में न उलझें, दूसरे रास्ते लिखकर देखें।
+    en:
+    - When blocked, list alternative routes instead of dwelling on the obstacle.
+- key: bl.09.07
+  rule_ids:
+  - bl.09.07
+  topic: partnership
+  meaning_en: Happiness, virtue and good name tend to grow after marriage.
+  alt:
+    mr:
+    - लग्नानंतर सुख, सद्गुण आणि चांगले नाव वाढण्याची शक्यता.
+    - जोडीदार आल्यावर आयुष्याला अधिक स्थैर्य आणि मान मिळतो.
+    - सहजीवन तुमचे भाग्य उजळवू शकते.
+    hi:
+    - विवाह के बाद सुख, सद्गुण और नेकनामी बढ़ने की संभावना।
+    - जीवनसाथी के आने से जीवन को ठहराव और मान मिलता है।
+    - साथ का जीवन आपका भाग्य चमका सकता है।
+    en:
+    - Happiness, virtue and good name tend to grow after marriage.
+    - A spouse brings your life more steadiness and regard.
+    - Life together can brighten your fortune.
+  actions:
+    mr:
+    - जोडीदाराच्या एका ध्येयासाठी ठोस पाऊल उचला.
+    hi:
+    - साथी के किसी एक लक्ष्य के लिए ठोस कदम उठाएँ।
+    en:
+    - Take one concrete step to back your partner's goal.
+- key: bl.09.08
+  rule_ids:
+  - bl.09.08
+  topic: change
+  meaning_en: Prosperity may meet hurdles and elder siblings offer little, so keep faith and persistence.
+  alt:
+    mr:
+    - भरभराटीत अडथळे येतात आणि मोठ्या भावंडांची मदत कमी; श्रद्धा आणि चिकाटी ठेवा.
+    - स्वतःच्या बळावरच पुढे जावे लागू शकते, म्हणून हार मानू नका.
+    - योजना अर्धवट रखडू शकतात; विश्वास आणि सातत्य तारतात.
+    hi:
+    - समृद्धि में रुकावट आ सकती है और बड़े भाई-बहनों की मदद कम; आस्था और लगन रखें।
+    - अपने बल पर ही आगे बढ़ना पड़ सकता है, इसलिए हार न मानें।
+    - योजनाएँ बीच में अटक सकती हैं; विश्वास और निरंतरता पार लगाते हैं।
+    en:
+    - Prosperity may meet hurdles and elder siblings offer little, so keep faith and persistence.
+    - You may need to advance on your own strength, so do not give up.
+    - Plans can stall half-way; belief and consistency carry you through.
+  actions:
+    mr:
+    - शिक्षण किंवा दूरच्या प्रवासाच्या योजनेत जादा दिवस आणि पैसे धरा.
+    hi:
+    - पढ़ाई या लंबी यात्रा की योजना में अतिरिक्त दिन और पैसे जोड़ें।
+    en:
+    - Build spare days and funds into plans for study or long travel.
+- key: bl.09.09
+  rule_ids:
+  - bl.09.09
+  topic: fortune
+  meaning_en: Abundant fortune, grace, virtue and love from siblings are your inheritance.
+  alt:
+    mr:
+    - भरघोस भाग्य, सौंदर्य, सद्गुण आणि भावंडांचे प्रेम ही तुमची ठेव.
+    - नशीब तुमच्या बाजूने असते आणि गोडवा माणसे जोडतो.
+    - चांगुलपणा आणि आपुलकी यांनी आयुष्य संपन्न होते.
+    hi:
+    - भरपूर भाग्य, रूप, सद्गुण और भाई-बहनों का प्रेम आपकी धरोहर है।
+    - किस्मत आपके पक्ष में रहती है और मिठास लोगों को जोड़ती है।
+    - भलाई और अपनापन जीवन को संपन्न करते हैं।
+    en:
+    - Abundant fortune, grace, virtue and love from siblings are your inheritance.
+    - Luck is on your side and your warmth binds people.
+    - Goodness and closeness make your life rich.
+  actions:
+    mr:
+    - तुमच्या संधी इतरांनाही मिळाव्यात म्हणून एकाचे मार्गदर्शक व्हा.
+    hi:
+    - किसी के मार्गदर्शक बनें ताकि आपके अवसर दूसरों तक भी पहुँचें।
+    en:
+    - Mentor someone so your opportunities reach others too.
+- key: bl.09.10
+  rule_ids:
+  - bl.09.10
+  topic: career
+  meaning_en: High office, authority and wide esteem are strongly within reach.
+  alt:
+    mr:
+    - उच्च पद, अधिकार आणि व्यापक आदर हाताच्या टप्प्यात येऊ शकतो.
+    - तुमचे काम तुम्हाला मानाच्या जागी नेऊ शकते.
+    - नेतृत्व आणि कीर्ती यांचा भक्कम योग आहे.
+    hi:
+    - ऊँचा पद, अधिकार और व्यापक आदर पहुँच में आ सकता है।
+    - आपका काम आपको सम्मान की कुर्सी तक ले जा सकता है।
+    - नेतृत्व और कीर्ति का मज़बूत योग है।
+    en:
+    - High office, authority and wide esteem are strongly within reach.
+    - Your work can carry you to a seat of honour.
+    - Leadership and renown are well supported.
+  actions:
+    mr:
+    - मोठ्या जबाबदारीसाठी लागणाऱ्या पात्रतेचे नियोजन करा.
+    hi:
+    - बड़ी ज़िम्मेदारी के लिए ज़रूरी योग्यता की योजना बनाएँ।
+    en:
+    - Plan the qualification needed for a larger responsibility.
+- key: bl.09.11
+  rule_ids:
+  - bl.09.11
+  topic: gains
+  meaning_en: Gains rise steadily, helped by respect for teachers and worthy deeds.
+  alt:
+    mr:
+    - लाभ वाढत जातात; शिक्षकांचा आदर आणि सत्कर्म त्यात भर घालतात.
+    - कमाई चढत्या क्रमाने होऊ शकते, नीतीने वागलात तर.
+    - गुरुंचा आशीर्वाद आणि चांगली कामे तुमची आवक वाढवतात.
+    hi:
+    - लाभ बढ़ता जाता है; शिक्षकों का आदर और सत्कर्म उसमें जोड़ते हैं।
+    - कमाई चढ़ते क्रम में हो सकती है, यदि नीति से चलें।
+    - गुरुओं का आशीर्वाद और अच्छे काम आपकी आय बढ़ाते हैं।
+    en:
+    - Gains rise steadily, helped by respect for teachers and worthy deeds.
+    - Earnings can climb step by step if you act with principle.
+    - A mentor's blessing and good work add to your income.
+  actions:
+    mr:
+    - नफ्याचा छोटा पण नियमित हिस्सा शिक्षण किंवा दानाला द्या.
+    hi:
+    - मुनाफ़े का छोटा मगर नियमित हिस्सा शिक्षा या दान को दें।
+    en:
+    - Give a small, regular share of profits to education or charity.
+- key: bl.09.12
+  rule_ids:
+  - bl.09.12
+  topic: expenses
+  meaning_en: Generous spending on good causes and guests can thin your reserves.
+  alt:
+    mr:
+    - चांगल्या कामांवर आणि पाहुण्यांवर उदार खर्चाने साठा घटू शकतो.
+    - तुमचा हात मोकळा; दानात स्वतःची बचत रिकामी होऊ देऊ नका.
+    - आदरातिथ्य आवडते, पण त्याला आर्थिक मर्यादा असू द्या.
+    hi:
+    - अच्छे कामों और मेहमानों पर खुले खर्च से जमा घट सकती है।
+    - आपका हाथ खुला है; दान में अपनी बचत खाली न होने दें।
+    - आतिथ्य आपको भाता है, पर उसकी आर्थिक सीमा रहे।
+    en:
+    - Generous spending on good causes and guests can thin your reserves.
+    - Your hand is open; do not let giving empty your savings.
+    - You love hosting, but let it have a money limit.
+  actions:
+    mr:
+    - दान आणि पाहुणचारासाठी वार्षिक कमाल रक्कम ठरवा.
+    hi:
+    - दान और मेहमाननवाज़ी की सालाना अधिकतम रकम तय करें।
+    en:
+    - Fix a yearly ceiling for giving and hospitality.
+- key: bl.10.01
+  rule_ids:
+  - bl.10.01
+  topic: self
+  meaning_en: After a rougher childhood, learning, fame and a poetic gift can steadily grow your wealth.
+  alt:
+    mr:
+    - खडतर बालपणानंतर विद्या, कीर्ती आणि काव्यप्रतिभा तुमचे धन हळूहळू वाढवते.
+    - सुरुवात कठीण असली तरी तुमच्या कलेला आणि ज्ञानाला पुढे भाव येतो.
+    - स्वतःच्या गुणांवर नाव कमवून तुम्ही संपन्न होऊ शकता.
+    hi:
+    - कठिन बचपन के बाद विद्या, ख्याति और काव्य-प्रतिभा आपका धन धीरे-धीरे बढ़ाती है।
+    - शुरुआत मुश्किल हो तो भी आगे आपकी कला और ज्ञान को दाम मिलता है।
+    - अपने गुणों से नाम कमाकर आप संपन्न हो सकते हैं।
+    en:
+    - After a rougher childhood, learning, fame and a poetic gift can steadily grow your wealth.
+    - A hard start gives way to real value placed on your art and knowledge.
+    - By earning a name through your talent you can prosper.
+  actions:
+    mr:
+    - आपल्या नावाने कामांचा सार्वजनिक संग्रह तयार करा.
+    hi:
+    - अपने नाम से काम का सार्वजनिक संग्रह तैयार करें।
+    en:
+    - Build a public portfolio that carries your name.
+- key: bl.10.02
+  rule_ids:
+  - bl.10.02
+  topic: wealth
+  meaning_en: Your profession brings money and honour, a giving nature and support from your father.
+  alt:
+    mr:
+    - पेशा पैसा आणि मान देतो; वडिलांचा आधार आणि दानशीलता लाभते.
+    - कामातून आर्थिक बळ येते आणि पित्याची शिकवण कामी येते.
+    - तुमची मिळकत नावाजली जाते आणि तुम्ही सढळ हाताने वागता.
+    hi:
+    - पेशा धन और मान देता है; पिता का सहारा और दानशीलता मिलती है।
+    - काम से आर्थिक बल आता है और पिता की सीख काम आती है।
+    - आपकी कमाई सराही जाती है और आप खुले हाथ से चलते हैं।
+    en:
+    - Your profession brings money and honour, a giving nature and support from your father.
+    - Work builds financial strength, and a father's lessons prove useful.
+    - Your earnings are recognised and you give freely.
+  actions:
+    mr:
+    - वडिलांच्या अनुभवातील पैशाचा एक धडा अमलात आणा.
+    hi:
+    - पिता के अनुभव से पैसों का एक सबक अमल में लाएँ।
+    en:
+    - Apply one money lesson from your father's experience.
+- key: bl.10.03
+  rule_ids:
+  - bl.10.03
+  topic: effort
+  meaning_en: Courage, truthful speech and help from siblings and staff move your career ahead.
+  alt:
+    mr:
+    - धाडस, खरे बोलणे आणि भावंडे व सहकारी यांची मदत तुमची कारकीर्द पुढे नेते.
+    - हिमतीने आणि सच्चेपणाने काम केलेत तर माणसे साथ देतात.
+    - संघाला सोबत घेऊन तुम्ही पेशात वर चढता.
+    hi:
+    - साहस, सच्ची बात और भाई-बहनों व सहयोगियों की मदद आपका करियर बढ़ाती है।
+    - हिम्मत और सच्चाई से काम करें तो लोग साथ देते हैं।
+    - टीम को साथ लेकर आप पेशे में ऊपर चढ़ते हैं।
+    en:
+    - Courage, truthful speech and help from siblings and staff move your career ahead.
+    - Work with nerve and honesty and people back you.
+    - Carrying your team along, you climb in your profession.
+  actions:
+    mr:
+    - संघातील कामे स्पष्ट वाटून द्या आणि अवघड भाग स्वतः घ्या.
+    hi:
+    - टीम के काम साफ़ बाँटें और कठिन हिस्सा खुद लें।
+    en:
+    - Divide team duties clearly and take the hard part yourself.
+- key: bl.10.04
+  rule_ids:
+  - bl.10.04
+  topic: home
+  meaning_en: Your career links with home, land, vehicles and looking after your mother.
+  alt:
+    mr:
+    - तुमचे काम घर, जमीन, वाहन आणि आईची काळजी यांच्याशी जोडलेले राहू शकते.
+    - घरून किंवा मालमत्तेशी निगडित व्यवसाय तुम्हाला साजू शकतो.
+    - पेशा आणि घरगुती सुख एकमेकांना पूरक ठरतात.
+    hi:
+    - आपका काम घर, ज़मीन, वाहन और माँ की देखभाल से जुड़ा रह सकता है।
+    - घर से या संपत्ति से जुड़ा धंधा आप पर जँच सकता है।
+    - पेशा और घरेलू सुख एक-दूसरे के पूरक बनते हैं।
+    en:
+    - Your career links with home, land, vehicles and looking after your mother.
+    - Home-based or property-related work may suit you.
+    - Profession and domestic comfort support each other.
+  actions:
+    mr:
+    - घरून चालणाऱ्या किंवा मालमत्तेशी संबंधित कामाचा पर्याय तपासा.
+    hi:
+    - घर से चलने वाले या संपत्ति से जुड़े काम का विकल्प परखें।
+    en:
+    - Weigh the option of home-based or property-linked work.
+- key: bl.10.05
+  rule_ids:
+  - bl.10.05
+  topic: children
+  meaning_en: Broad learning, cheerfulness, means and children strengthen your working life.
+  alt:
+    mr:
+    - विस्तृत विद्या, आनंदी वृत्ती, साधने आणि मुले तुमच्या कामाला बळ देतात.
+    - हसतमुख आणि जाणकार असल्यामुळे तुम्ही पेशात खुलता.
+    - कल्पना आणि अभ्यास यांनी कारकीर्द समृद्ध होते.
+    hi:
+    - व्यापक विद्या, प्रसन्न स्वभाव, साधन और संतान आपके कामकाज को बल देते हैं।
+    - खुशमिज़ाज और जानकार होने से आप पेशे में निखरते हैं।
+    - विचार और अध्ययन करियर को समृद्ध करते हैं।
+    en:
+    - Broad learning, cheerfulness, means and children strengthen your working life.
+    - Being bright-natured and well-read, you flourish on the job.
+    - Ideas and study enrich your career.
+  actions:
+    mr:
+    - नवे कौशल्य शिकून ते एखाद्या खऱ्या प्रकल्पात वापरा.
+    hi:
+    - कोई नया हुनर सीखकर किसी असली परियोजना में लगाएँ।
+    en:
+    - Learn a new skill and apply it in a real project.
+- key: bl.10.06
+  rule_ids:
+  - bl.10.06
+  topic: obstacles
+  meaning_en: Skill may outrun income and a father's help, with rivals making noise.
+  alt:
+    mr:
+    - कौशल्याच्या मानाने कमाई आणि वडिलांची मदत कमी पडू शकते; विरोधक गाजावाजा करतात.
+    - हातोटी चांगली, पण दाम कमी वाटू शकतो आणि टीका होते.
+    - प्रतिस्पर्धी आवाज करतात; पुराव्यासह काम करणे तुम्हाला तारते.
+    hi:
+    - हुनर के मुकाबले कमाई और पिता की मदद कम पड़ सकती है; विरोधी शोर मचाते हैं।
+    - हाथ में कौशल अच्छा है, पर दाम कम लग सकता है और आलोचना होती है।
+    - प्रतिद्वंद्वी शोर करते हैं; सबूत के साथ काम करना आपको बचाता है।
+    en:
+    - Skill may outrun income and a father's help, with rivals making noise.
+    - You are capable, yet may feel underpaid and criticised.
+    - Competitors are loud; documented work protects you.
+  actions:
+    mr:
+    - कामाचे पुरावे जपा आणि सेवा, कायदा किंवा आरोग्य क्षेत्रातील कौशल्य वाढवा.
+    hi:
+    - काम के प्रमाण रखें और सेवा, कानून या स्वास्थ्य क्षेत्र में कौशल बढ़ाएँ।
+    en:
+    - Keep proof of your work and deepen skills in service, legal or health fields.
+- key: bl.10.07
+  rule_ids:
+  - bl.10.07
+  topic: partnership
+  meaning_en: A supportive spouse, fluent speech and honest dealing strengthen your career.
+  alt:
+    mr:
+    - साथ देणारा जोडीदार, ओघवती वाणी आणि प्रामाणिक व्यवहार कारकीर्द भक्कम करतात.
+    - लोकांशी थेट संबंधाच्या कामात तुम्ही चमकता आणि घरून पाठिंबा मिळतो.
+    - भागीदारी आणि बोलण्याचे कौशल्य तुम्हाला पुढे नेते.
+    hi:
+    - साथ देने वाला जीवनसाथी, धाराप्रवाह वाणी और ईमानदार व्यवहार करियर मज़बूत करते हैं।
+    - लोगों से सीधे जुड़े काम में आप चमकते हैं और घर से सहारा मिलता है।
+    - साझेदारी और बोलने का हुनर आपको आगे बढ़ाता है।
+    en:
+    - A supportive spouse, fluent speech and honest dealing strengthen your career.
+    - You shine in people-facing work, with backing from home.
+    - Partnership and a way with words move you forward.
+  actions:
+    mr:
+    - ग्राहकांशी थेट किंवा भागीदारीच्या कामासाठी पुढे या.
+    hi:
+    - ग्राहकों से सीधे या साझेदारी वाले काम के लिए आगे आएँ।
+    en:
+    - Step forward for client-facing or partnership work.
+- key: bl.10.08
+  rule_ids:
+  - bl.10.08
+  topic: change
+  meaning_en: Gaps or drift in work are possible; you last the course, but fault-finding holds you back.
+  alt:
+    mr:
+    - कामात खंड किंवा भरकटणे संभवते; तुम्ही टिकता, पण दोष काढण्याची सवय अडवते.
+    - नोकरीत अनिश्चितता येऊ शकते; तक्रारींपेक्षा उपाय सुचवा.
+    - चिकाटी आहे, तरी सतत चुका शोधण्याने प्रगती थांबते.
+    hi:
+    - काम में अंतराल या भटकाव संभव है; आप टिकते हैं, पर दोष निकालने की आदत रोकती है।
+    - नौकरी में अनिश्चितता आ सकती है; शिकायत से बेहतर समाधान दें।
+    - लगन है, फिर भी लगातार कमियाँ खोजना तरक्की रोकता है।
+    en:
+    - Gaps or drift in work are possible; you last the course, but fault-finding holds you back.
+    - Uncertainty can enter your job; offer remedies rather than complaints.
+    - You have staying power, yet constantly picking holes stalls progress.
+  actions:
+    mr:
+    - संशोधन, विमा किंवा लेखापरीक्षणासारखे मार्ग पाहा आणि दोषाऐवजी उपाय द्या.
+    hi:
+    - शोध, बीमा या ऑडिट जैसे रास्ते देखें और दोष की जगह हल दें।
+    en:
+    - Explore research, insurance or audit paths, and offer fixes instead of blame.
+- key: bl.10.09
+  rule_ids:
+  - bl.10.09
+  topic: fortune
+  meaning_en: A leading position with money and family joy is possible, whatever your starting point.
+  alt:
+    mr:
+    - सुरुवात कुठूनही झाली तरी अग्रगण्य पद, धन आणि घरातील आनंद मिळू शकतो.
+    - तुम्ही साधारण पायरीवरून वर चढून नेतृत्व करू शकता.
+    - कामातून नशीब फळते आणि कुटुंब सुखावते.
+    hi:
+    - शुरुआत कहीं से हो, अग्रणी पद, धन और घर का सुख मिल सकता है।
+    - आप साधारण पायदान से चढ़कर नेतृत्व कर सकते हैं।
+    - काम से भाग्य फलता है और परिवार सुखी होता है।
+    en:
+    - A leading position with money and family joy is possible, whatever your starting point.
+    - You can rise from a modest rung to lead others.
+    - Fortune ripens through work and the family is gladdened.
+  actions:
+    mr:
+    - धोरणे ठरवणाऱ्या पदापर्यंतच्या अनुभवाच्या पायऱ्या आखा.
+    hi:
+    - नीति तय करने वाले पद तक अनुभव की सीढ़ियाँ बनाएँ।
+    en:
+    - Map the experience steps towards a policy-making role.
+- key: bl.10.10
+  rule_ids:
+  - bl.10.10
+  topic: career
+  meaning_en: Competence across tasks, courage, truthfulness and respect for elders mark your work.
+  alt:
+    mr:
+    - सर्व कामांत निपुणता, धैर्य, सत्य आणि वडीलधाऱ्यांचा आदर ही तुमची ओळख.
+    - तुम्ही हाती घेतलेले काम पूर्ण करता आणि प्रामाणिक राहता.
+    - आपल्या क्षेत्रात तुम्हाला विश्वासू तज्ज्ञ म्हणून पाहिले जाऊ शकते.
+    hi:
+    - हर काम में निपुणता, धैर्य, सच्चाई और बड़ों का आदर आपकी पहचान है।
+    - आप हाथ का काम पूरा करते हैं और ईमानदार रहते हैं।
+    - अपने क्षेत्र में आप भरोसेमंद विशेषज्ञ माने जा सकते हैं।
+    en:
+    - Competence across tasks, courage, truthfulness and respect for elders mark your work.
+    - You finish what you take up and stay honest.
+    - In your field you can be seen as the dependable expert.
+  actions:
+    mr:
+    - एका क्षेत्रात खोलवर प्रावीण्य मिळवा आणि त्यासाठी ओळखले जा.
+    hi:
+    - किसी एक क्षेत्र में गहरी महारत पाएँ और उसी से पहचाने जाएँ।
+    en:
+    - Build deep mastery in one field and become known for it.
+- key: bl.10.11
+  rule_ids:
+  - bl.10.11
+  topic: gains
+  meaning_en: Work pays well in money, cheer and family, with truthfulness raising your name.
+  alt:
+    mr:
+    - कामातून पैसा, आनंद आणि कुटुंबसुख मिळते; सत्यामुळे नाव वाढते.
+    - तुमचा पेशा चांगले फळ देतो आणि घरात हसू ठेवतो.
+    - मेहनतीची पावती कमाईत आणि प्रतिष्ठेत मिळते.
+    hi:
+    - काम से धन, खुशी और पारिवारिक सुख मिलता है; सच्चाई से नाम बढ़ता है।
+    - आपका पेशा अच्छा फल देता है और घर में हँसी रखता है।
+    - मेहनत का इनाम कमाई और प्रतिष्ठा में मिलता है।
+    en:
+    - Work pays well in money, cheer and family, with truthfulness raising your name.
+    - Your profession bears fruit and keeps the home smiling.
+    - Effort is repaid in income and standing.
+  actions:
+    mr:
+    - वार्षिक उत्पन्नाचे ध्येय ठरवा आणि त्यासाठी दोन नव्या ओळखी करा.
+    hi:
+    - सालाना आय का लक्ष्य रखें और उसके लिए दो नए संपर्क जोड़ें।
+    en:
+    - Set a yearly income target and add two new contacts towards it.
+- key: bl.10.12
+  rule_ids:
+  - bl.10.12
+  topic: expenses
+  meaning_en: Despite skill, official expenses, rival pressure and worry may weigh on work.
+  alt:
+    mr:
+    - कौशल्य असूनही सरकारी खर्च, स्पर्धेचा दबाव आणि चिंता कामावर ताण आणू शकतात.
+    - काम जमते, पण कागदी देणी आणि विरोधक मनाला ओढतात.
+    - काळजीने ऊर्जा संपू नये म्हणून व्यवस्था लावा.
+    hi:
+    - हुनर होते हुए भी सरकारी खर्च, होड़ का दबाव और फ़िक्र काम पर बोझ डाल सकते हैं।
+    - काम आता है, पर काग़ज़ी देनदारी और विरोधी मन खींचते हैं।
+    - चिंता में ऊर्जा न खपे, इसलिए व्यवस्था बनाएँ।
+    en:
+    - Despite skill, official expenses, rival pressure and worry may weigh on work.
+    - You are able, yet paperwork dues and opponents pull at your mind.
+    - Put systems in place so that worry does not use up your energy.
+  actions:
+    mr:
+    - कर आणि नियमपूर्ती वेळेवर करा आणि चिंतांची कामांची यादी बनवा.
+    hi:
+    - कर और अनुपालन समय पर भरें और चिंताओं को काम की सूची में बदलें।
+    en:
+    - File taxes and compliances on time and turn worries into a task list.
+- key: bl.11.01
+  rule_ids:
+  - bl.11.01
+  topic: self
+  meaning_en: Sincerity, plenty, eloquence and a poetic touch keep gains flowing to you.
+  alt:
+    mr:
+    - प्रामाणिकपणा, विपुलता, वक्तृत्व आणि काव्यमय शैली लाभाचा ओघ चालू ठेवतात.
+    - तुमचे बोलणे आणि लेखन कमाईचे साधन बनू शकते.
+    - सरळ स्वभावामुळे माणसे देतात आणि आवक राहते.
+    hi:
+    - सच्चाई, संपन्नता, वाक्पटुता और काव्यमय अंदाज़ लाभ का प्रवाह बनाए रखते हैं।
+    - आपकी बोली और लेखन कमाई का साधन बन सकते हैं।
+    - सीधे स्वभाव के कारण लोग देते हैं और आमदनी बनी रहती है।
+    en:
+    - Sincerity, plenty, eloquence and a poetic touch keep gains flowing to you.
+    - Your speech and writing can become earning tools.
+    - A straightforward nature brings people's support and steady income.
+  actions:
+    mr:
+    - बोलणे किंवा लेखन वापरणारा कमाईचा एक मार्ग आजमावा.
+    hi:
+    - बोलने या लिखने पर टिका कमाई का एक रास्ता आज़माएँ।
+    en:
+    - Test an earning route that uses your speaking or writing.
+- key: bl.11.02
+  rule_ids:
+  - bl.11.02
+  topic: wealth
+  meaning_en: Your gains turn into rich resources, accomplishments, generosity and contentment.
+  alt:
+    mr:
+    - लाभ भरघोस साधने, कर्तृत्व, दातृत्व आणि समाधानात रूपांतरित होतात.
+    - मिळालेला पैसा तुम्ही सत्कारणी लावता आणि तृप्त राहता.
+    - कमाई वाढते तसे तुमचे मनही मोठे होते.
+    hi:
+    - लाभ भरपूर साधन, उपलब्धि, उदारता और संतोष में बदलता है।
+    - मिला हुआ पैसा आप सही जगह लगाते हैं और तृप्त रहते हैं।
+    - कमाई बढ़ने के साथ आपका मन भी बड़ा होता है।
+    en:
+    - Your gains turn into rich resources, accomplishments, generosity and contentment.
+    - You put money to good use and feel satisfied.
+    - As income rises, so does your largeness of heart.
+  actions:
+    mr:
+    - 'प्रत्येक लाभाचे तीन भाग करा: बचत, गरजा आणि दान.'
+    hi:
+    - 'हर लाभ के तीन हिस्से करें: बचत, ज़रूरत और दान।'
+    en:
+    - 'Split each gain three ways: savings, needs and giving.'
+- key: bl.11.03
+  rule_ids:
+  - bl.11.03
+  topic: effort
+  meaning_en: Skill, money and sibling warmth are promised, with occasional joint aches to watch.
+  alt:
+    mr:
+    - कौशल्य, धन आणि भावंडांची ऊब लाभू शकते; अधूनमधून सांधेदुखीकडे लक्ष द्या.
+    - बहीण-भावांसोबत कमाईचे योग आहेत, शरीर मात्र हलते ठेवा.
+    - तुमच्या गुणांना पैसा आणि माया दोन्ही मिळतात; सांधे जपा.
+    hi:
+    - कौशल, धन और भाई-बहनों का स्नेह मिल सकता है; कभी-कभी जोड़ों के दर्द पर ध्यान दें।
+    - बहन-भाइयों के साथ कमाई के अवसर हैं, शरीर को चलाते रहें।
+    - आपके गुणों को पैसा और प्यार दोनों मिलते हैं; जोड़ सँभालें।
+    en:
+    - Skill, money and sibling warmth are promised, with occasional joint aches to watch.
+    - There are chances to earn with brothers and sisters; keep your body moving.
+    - Your talents bring both funds and affection; look after your joints.
+  actions:
+    mr:
+    - भावंडांसोबत कमाईची कल्पना शोधा आणि रोज हलका व्यायाम करा.
+    hi:
+    - भाई-बहनों के साथ कमाई का विचार खोजें और रोज़ हल्का व्यायाम करें।
+    en:
+    - Look for a joint earning idea with siblings and exercise gently each day.
+- key: bl.11.04
+  rule_ids:
+  - bl.11.04
+  topic: home
+  meaning_en: Benefit from mother's relatives, comfort of house and land, and pilgrimages are likely.
+  alt:
+    mr:
+    - आजोळकडून फायदा, घर-जमिनीचे सुख आणि तीर्थयात्रा संभवतात.
+    - आईच्या माहेरची साथ आणि स्थावर सोय लाभू शकते.
+    - घराचा आराम वाढतो आणि श्रद्धेचे प्रवास घडतात.
+    hi:
+    - ननिहाल से फ़ायदा, घर-ज़मीन का सुख और तीर्थयात्रा संभव है।
+    - माँ के मायके का साथ और अचल सुविधा मिल सकती है।
+    - घर का आराम बढ़ता है और आस्था की यात्राएँ होती हैं।
+    en:
+    - Benefit from mother's relatives, comfort of house and land, and pilgrimages are likely.
+    - Support from your maternal side and property ease can come to you.
+    - Home comfort grows and journeys of faith happen.
+  actions:
+    mr:
+    - आजोळच्या माणसांशी संपर्क ठेवा आणि मालमत्तेत घातलेल्या पैशांची नोंद ठेवा.
+    hi:
+    - ननिहाल से संपर्क रखें और संपत्ति में लगाए पैसे का हिसाब रखें।
+    en:
+    - Stay in touch with your mother's side and record money put into property.
+- key: bl.11.05
+  rule_ids:
+  - bl.11.05
+  topic: children
+  meaning_en: Gains arrive through joy, education, virtue and faith.
+  alt:
+    mr:
+    - आनंद, शिक्षण, सद्गुण आणि श्रद्धा यांतून लाभ येतो.
+    - मुले आणि विद्या तुमच्या आयुष्यात भर घालतात.
+    - ज्या गोष्टी मनाला सुख देतात त्यातूनच मिळकत वाढू शकते.
+    hi:
+    - आनंद, शिक्षा, सद्गुण और आस्था से लाभ आता है।
+    - बच्चे और विद्या आपके जीवन में बढ़त लाते हैं।
+    - जो बातें मन को सुख देती हैं उन्हीं से आय बढ़ सकती है।
+    en:
+    - Gains arrive through joy, education, virtue and faith.
+    - Children and learning add to your life.
+    - What delights your heart can also raise your income.
+  actions:
+    mr:
+    - मुले किंवा विद्यार्थ्यांसोबत एक शिकण्याचा प्रकल्प चालवा.
+    hi:
+    - बच्चों या विद्यार्थियों के साथ सीखने की कोई परियोजना चलाएँ।
+    en:
+    - Run a learning project with children or students.
+- key: bl.11.06
+  rule_ids:
+  - bl.11.06
+  topic: obstacles
+  meaning_en: Profit may come with strain on health, a hard edge or opposition, while work away from home can pay.
+  alt:
+    mr:
+    - नफा प्रकृतीवर ताण, कठोरपणा किंवा विरोधासह येऊ शकतो; बाहेरगावचे काम फलदायी.
+    - कमाईसाठी झगडावे लागते, पण तब्येत गहाण ठेवू नका.
+    - दूरच्या ठिकाणी मिळकत होते; वागण्यात गोडवा ठेवा.
+    hi:
+    - मुनाफ़ा सेहत पर दबाव, कठोरता या विरोध के साथ आ सकता है; बाहर का काम फलदायी।
+    - कमाई के लिए जूझना पड़ता है, पर तबीयत दाँव पर न लगाएँ।
+    - दूर की जगह पर आय होती है; व्यवहार में मिठास रखें।
+    en:
+    - Profit may come with strain on health, a hard edge or opposition, while work away from home can pay.
+    - Earning takes a fight; do not pledge your wellbeing for it.
+    - Income comes from distant places; keep your manner sweet.
+  actions:
+    mr:
+    - पैशासाठी आरोग्य खर्ची घालू नका आणि बोलणे मृदू ठेवा.
+    hi:
+    - पैसे के लिए सेहत न गँवाएँ और लहजा नरम रखें।
+    en:
+    - Do not trade your health for income, and keep your tone gentle.
+- key: bl.11.07
+  rule_ids:
+  - bl.11.07
+  topic: partnership
+  meaning_en: Your partner's family can bring gains, alongside generosity and shared enjoyment.
+  alt:
+    mr:
+    - जोडीदाराच्या घरच्यांकडून लाभ, उदारता आणि आनंदाची देवघेव होते.
+    - सासरकडची साथ आणि सहभोग तुमच्या आयुष्यात भर घालतात.
+    - लग्नामुळे नवे आधार आणि आर्थिक संधी येऊ शकतात.
+    hi:
+    - साथी के परिवार से लाभ, उदारता और साझा आनंद मिलता है।
+    - ससुराल का साथ और साझा सुख आपके जीवन में इज़ाफ़ा करते हैं।
+    - विवाह से नए सहारे और आर्थिक अवसर आ सकते हैं।
+    en:
+    - Your partner's family can bring gains, alongside generosity and shared enjoyment.
+    - Support from in-laws and shared pleasures enrich your life.
+    - Marriage can open fresh backing and money opportunities.
+  actions:
+    mr:
+    - सासरच्या नात्यांचा आदर जपा आणि निर्णय जोडीदारासोबत घ्या.
+    hi:
+    - ससुराल के रिश्ते आदर से निभाएँ और फ़ैसले साथी के साथ लें।
+    en:
+    - Nurture in-law ties respectfully and decide together with your partner.
+- key: bl.11.08
+  rule_ids:
+  - bl.11.08
+  topic: change
+  meaning_en: Undertakings may reverse unexpectedly, though your stamina is good.
+  alt:
+    mr:
+    - हाती घेतलेली कामे अचानक उलटू शकतात, तरी तुमची सहनशक्ती चांगली.
+    - योजना कोलमडण्याची शक्यता लक्षात घ्या; तुम्ही त्यातून सावरता.
+    - टिकाव आहे, म्हणून धक्क्यांसाठी आधी तयारी ठेवा.
+    hi:
+    - शुरू किए काम अचानक पलट सकते हैं, पर आपका दम-खम अच्छा है।
+    - योजनाएँ ढहने की गुंजाइश मानकर चलें; आप सँभल जाते हैं।
+    - टिकने की ताकत है, इसलिए झटकों की तैयारी पहले रखें।
+    en:
+    - Undertakings may reverse unexpectedly, though your stamina is good.
+    - Allow for plans collapsing; you are able to recover.
+    - You can endure, so prepare for jolts in advance.
+  actions:
+    mr:
+    - प्रत्येक प्रकल्पाला पर्यायी योजना आणि तोट्याची लेखी मर्यादा ठेवा.
+    hi:
+    - हर परियोजना की वैकल्पिक योजना और घाटे की लिखित सीमा रखें।
+    en:
+    - Give every project a fallback plan and a written stop limit.
+- key: bl.11.09
+  rule_ids:
+  - bl.11.09
+  topic: fortune
+  meaning_en: Luck, skill, honesty and official recognition bring affluence.
+  alt:
+    mr:
+    - नशीब, कौशल्य, प्रामाणिकपणा आणि अधिकृत मान्यता संपन्नता आणतात.
+    - सचोटीने केलेल्या कामाला सरकारी किंवा संस्थात्मक दाद मिळू शकते.
+    - भाग्य साथ देते आणि गुण ओळखले जातात.
+    hi:
+    - भाग्य, कौशल, ईमानदारी और सरकारी सम्मान संपन्नता लाते हैं।
+    - नेकनीयती से किए काम को संस्थागत सराहना मिल सकती है।
+    - किस्मत साथ देती है और गुण पहचाने जाते हैं।
+    en:
+    - Luck, skill, honesty and official recognition bring affluence.
+    - Work done with integrity may win institutional praise.
+    - Fortune backs you and your merit gets noticed.
+  actions:
+    mr:
+    - पात्र असलेल्या अनुदान, शिष्यवृत्ती किंवा पुरस्कारासाठी अर्ज करा.
+    hi:
+    - जिस अनुदान, छात्रवृत्ति या पुरस्कार के योग्य हों, उसके लिए आवेदन करें।
+    en:
+    - Apply for a grant, scholarship or award you qualify for.
+- key: bl.11.10
+  rule_ids:
+  - bl.11.10
+  topic: career
+  meaning_en: Your profession rewards integrity, intellect and self-mastery with regular gains.
+  alt:
+    mr:
+    - सचोटी, बुद्धी आणि आत्मसंयमाचे फळ पेशात नियमित लाभाच्या रूपाने मिळते.
+    - तुमचे काम प्रामाणिक असेल तर मिळकत सातत्याने येते.
+    - स्वतःवर ताबा आणि हुशारी यांनी आवक स्थिर राहते.
+    hi:
+    - सच्चाई, बुद्धि और आत्मसंयम का फल पेशे में नियमित लाभ के रूप में मिलता है।
+    - काम ईमानदार रखें तो आय लगातार आती है।
+    - खुद पर काबू और होशियारी से आमदनी टिकी रहती है।
+    en:
+    - Your profession rewards integrity, intellect and self-mastery with regular gains.
+    - Honest work keeps income coming steadily.
+    - Self-control and sharpness hold your earnings firm.
+  actions:
+    mr:
+    - आपल्या वेतनाबद्दल किंवा दरांबद्दल आकडेवारीसह बोला.
+    hi:
+    - अपने वेतन या दरों पर तथ्यों के साथ बात करें।
+    en:
+    - Discuss your pay or rates backed by facts.
+- key: bl.11.11
+  rule_ids:
+  - bl.11.11
+  topic: gains
+  meaning_en: Undertakings tend to pay, with knowledge and happiness increasing alongside.
+  alt:
+    mr:
+    - हाती घेतलेले उपक्रम फळतात आणि ज्ञान व आनंद वाढतो.
+    - तुमचे प्रयत्न सहसा नफ्यात जातात आणि मन प्रसन्न राहते.
+    - कमाईसोबत समजही वाढत जाते.
+    hi:
+    - हाथ में लिए उपक्रम फलते हैं और ज्ञान व खुशी बढ़ती है।
+    - आपकी कोशिशें अक्सर लाभ देती हैं और मन प्रसन्न रहता है।
+    - कमाई के साथ समझ भी बढ़ती जाती है।
+    en:
+    - Undertakings tend to pay, with knowledge and happiness increasing alongside.
+    - Your efforts usually turn a profit and leave you glad.
+    - Understanding grows together with income.
+  actions:
+    mr:
+    - एका वेळी दोनपेक्षा जास्त मोठी ध्येये घेऊ नका आणि ती पूर्ण करा.
+    hi:
+    - एक समय पर दो से ज़्यादा बड़े लक्ष्य न रखें और उन्हें पूरा करें।
+    en:
+    - Carry no more than two big aims at once and finish each.
+- key: bl.11.12
+  rule_ids:
+  - bl.11.12
+  topic: expenses
+  meaning_en: Outgo on good works and pleasures is likely, with friendships across cultures.
+  alt:
+    mr:
+    - सत्कार्य आणि मौजमजा दोन्हींवर खर्च होतो; वेगवेगळ्या संस्कृतींचे मित्र जुळतात.
+    - पैसा भल्या कामांत आणि आनंदात जातो, नव्या लोकांशी ओळखी वाढतात.
+    - तुम्ही मोकळेपणाने खर्च करता; मैत्रीत पारख ठेवा.
+    hi:
+    - सत्कर्म और मौज दोनों पर खर्च होता है; अलग-अलग संस्कृतियों के मित्र बनते हैं।
+    - पैसा भले कामों और आनंद में जाता है, नए लोगों से पहचान बढ़ती है।
+    - आप खुलकर खर्च करते हैं; दोस्ती में परख रखें।
+    en:
+    - Outgo on good works and pleasures is likely, with friendships across cultures.
+    - Money goes to kind causes and enjoyment as new acquaintances multiply.
+    - You spend freely; be discerning about friends.
+  actions:
+    mr:
+    - करमणुकीच्या खर्चाला मर्यादा घाला आणि नव्या सहकाऱ्यांची पार्श्वभूमी पाहा.
+    hi:
+    - मनोरंजन के खर्च पर सीमा लगाएँ और नए साथियों की पृष्ठभूमि देखें।
+    en:
+    - Cap leisure spending and check the background of new associates.
+- key: bl.12.01
+  rule_ids:
+  - bl.12.01
+  topic: self
+  meaning_en: A spending streak, delicate constitution and congestion-type complaints can drain reserves.
+  alt:
+    mr:
+    - उधळेपणा, नाजूक प्रकृती आणि कफासारख्या तक्रारी साठा कमी करू शकतात.
+    - पैसा सहज खर्च होतो आणि शरीराला जपावे लागते.
+    - तब्येत आणि खिसा या दोन्हींची काळजी तुम्हाला आधीच घ्यावी लागते.
+    hi:
+    - खुला खर्च, नाज़ुक शरीर और कफ़ जैसी शिकायतें जमा घटा सकती हैं।
+    - पैसा आसानी से खर्च होता है और शरीर को सँभालना पड़ता है।
+    - सेहत और जेब दोनों का ख़याल पहले से रखना पड़ता है।
+    en:
+    - A spending streak, delicate constitution and congestion-type complaints can drain reserves.
+    - Money goes easily and your body needs care.
+    - You must look after both wellbeing and wallet early.
+  actions:
+    mr:
+    - पैसे हाती येताच आधी बचत करा आणि रेंगाळणाऱ्या कफाबद्दल डॉक्टरांशी बोला.
+    hi:
+    - पैसा आते ही पहले बचाएँ और बने रहने वाले कफ़ पर डॉक्टर से सलाह लें।
+    en:
+    - Save first when money arrives and consult a doctor about lingering congestion.
+- key: bl.12.02
+  rule_ids:
+  - bl.12.02
+  topic: wealth
+  meaning_en: Kind speech, faith and good qualities are yours, though money may leave for poor reasons.
+  alt:
+    mr:
+    - गोड वाणी, श्रद्धा आणि सद्गुण आहेत, पण पैसा क्षुल्लक कारणांनी जाऊ शकतो.
+    - तुम्ही नम्र आणि भाविक, तरी खर्चावर नजर हवी.
+    - चांगले बोलणे तुमचे बळ; विनाकारण होणारी गळती थांबवा.
+    hi:
+    - मीठी बोली, आस्था और सद्गुण हैं, पर पैसा छोटे कारणों से निकल सकता है।
+    - आप विनम्र और श्रद्धालु हैं, फिर भी खर्च पर नज़र चाहिए।
+    - अच्छी वाणी आपकी ताकत है; बेवजह के रिसाव को रोकें।
+    en:
+    - Kind speech, faith and good qualities are yours, though money may leave for poor reasons.
+    - You are gentle and devout, yet spending needs watching.
+    - Your pleasant words are a strength; stop the needless leaks.
+  actions:
+    mr:
+    - दर महिन्याच्या शेवटी घरखर्चाचा आढावा घ्या.
+    hi:
+    - हर महीने के अंत में घर के खर्च की समीक्षा करें।
+    en:
+    - Review family spending at each month's end.
+- key: bl.12.03
+  rule_ids:
+  - bl.12.03
+  topic: effort
+  meaning_en: Distance from siblings and self-focus can leave ties dry.
+  alt:
+    mr:
+    - भावंडांशी अंतर आणि स्वतःतच रमणे यांमुळे नाती कोरडी पडू शकतात.
+    - बहीण-भावांसाठी वेळ न दिल्यास जिव्हाळा आटतो.
+    - आपल्यापुरते पाहिल्याने जवळचे दुरावू शकतात.
+    hi:
+    - भाई-बहनों से दूरी और अपने में रमे रहने से रिश्ते सूखे पड़ सकते हैं।
+    - बहन-भाइयों को समय न दें तो अपनापन घटता है।
+    - सिर्फ़ अपना देखने से करीबी दूर हो सकते हैं।
+    en:
+    - Distance from siblings and self-focus can leave ties dry.
+    - Without time given to brothers and sisters, warmth ebbs.
+    - Looking only to yourself can push close ones away.
+  actions:
+    mr:
+    - या महिन्यात भावंडासाठी न सांगता एक मदत करा.
+    hi:
+    - इस महीने किसी भाई या बहन का एक काम बिना कहे करें।
+    en:
+    - Do one unasked favour for a sibling this month.
+- key: bl.12.04
+  rule_ids:
+  - bl.12.04
+  topic: home
+  meaning_en: Slow leakage around home, land, vehicles and maternal comfort is possible.
+  alt:
+    mr:
+    - घर, जमीन, वाहन आणि आईचे सुख यांत हळूहळू गळती होऊ शकते.
+    - मालमत्तेवर बारीकसारीक खर्च साचत जातो.
+    - घरगुती सोयी जपायच्या तर छोट्या त्रुटी वेळीच दुरुस्त करा.
+    hi:
+    - घर, ज़मीन, वाहन और माँ के सुख में धीमी रिसन हो सकती है।
+    - संपत्ति पर छोटे-छोटे खर्च जमा होते जाते हैं।
+    - घर की सुविधाएँ बचानी हों तो छोटी खामियाँ समय पर सुधारें।
+    en:
+    - Slow leakage around home, land, vehicles and maternal comfort is possible.
+    - Small costs on property keep piling up.
+    - To keep domestic ease, mend little faults in time.
+  actions:
+    mr:
+    - वर्षातून एकदा विमा, देखभाल आणि करांचा आढावा घ्या.
+    hi:
+    - साल में एक बार बीमा, रख-रखाव और कर की जाँच करें।
+    en:
+    - Audit property insurance, upkeep and taxes once a year.
+- key: bl.12.05
+  rule_ids:
+  - bl.12.05
+  topic: children
+  meaning_en: Study and parenthood may meet hurdles, with money going into devout efforts.
+  alt:
+    mr:
+    - अभ्यास आणि संततीबाबत अडथळे येऊ शकतात; पैसा धार्मिक प्रयत्नांत जातो.
+    - शिक्षणात व्यत्यय आणि मुलांविषयी प्रतीक्षा संभवते.
+    - श्रद्धेने प्रयत्न करता, तरी शांतपणे तज्ज्ञांची मदतही घ्या.
+    hi:
+    - पढ़ाई और संतान के मामले में रुकावट आ सकती है; पैसा धार्मिक प्रयासों में जाता है।
+    - शिक्षा में व्यवधान और बच्चों को लेकर इंतज़ार संभव है।
+    - आप श्रद्धा से कोशिश करते हैं, पर शांति से विशेषज्ञ की मदद भी लें।
+    en:
+    - Study and parenthood may meet hurdles, with money going into devout efforts.
+    - Interruptions in learning and a wait around children are possible.
+    - You strive with faith; calmly seek expert help too.
+  actions:
+    mr:
+    - अभ्यासाचे ठरावीक तास राखा आणि प्रजननाविषयी डॉक्टरांचा सल्ला घ्या.
+    hi:
+    - पढ़ाई के तय घंटे बचाएँ और प्रजनन के सवालों पर डॉक्टर की सलाह लें।
+    en:
+    - Guard fixed study hours and seek medical advice on fertility questions.
+- key: bl.12.06
+  rule_ids:
+  - bl.12.06
+  topic: obstacles
+  meaning_en: Quarrels with your own circle, anger and ill-advised attractions call for restraint.
+  alt:
+    mr:
+    - आपल्याच लोकांशी भांडण, राग आणि अयोग्य आकर्षण यांना आवर घाला.
+    - चिडून घेतलेली पावले नंतर पस्तावा देतात; संयम ठेवा.
+    - जवळच्यांशी खटके आणि मोहाचे क्षण यांपासून सावध राहा.
+    hi:
+    - अपने ही लोगों से झगड़ा, गुस्सा और गलत आकर्षण पर लगाम रखें।
+    - गुस्से में उठाए कदम बाद में पछतावा देते हैं; संयम रखें।
+    - करीबियों से खटपट और मोह के पलों से सावधान रहें।
+    en:
+    - Quarrels with your own circle, anger and ill-advised attractions call for restraint.
+    - Steps taken in temper bring regret later, so hold back.
+    - Watch out for friction with close ones and tempting moments.
+  actions:
+    mr:
+    - राग असताना संदेश पाठवू नका आणि नात्यांच्या मर्यादा पाळा.
+    hi:
+    - गुस्से में संदेश न भेजें और रिश्तों की मर्यादा निभाएँ।
+    en:
+    - Send no messages while angry and keep relationship boundaries.
+- key: bl.12.07
+  rule_ids:
+  - bl.12.07
+  topic: partnership
+  meaning_en: Costs through marriage, thinner conjugal ease and low drive may be felt.
+  alt:
+    mr:
+    - लग्नासंबंधी खर्च, दांपत्यसुखात कमी आणि उत्साह मंदावणे जाणवू शकते.
+    - नात्यावर खर्चाचा ताण येऊ शकतो; जवळीक मुद्दाम जपा.
+    - सहजीवनात ऊब कमी वाटली तर एकमेकांना वेळ द्या.
+    hi:
+    - विवाह से जुड़े खर्च, दांपत्य सुख में कमी और उत्साह का मंद होना महसूस हो सकता है।
+    - रिश्ते पर खर्च का दबाव आ सकता है; निकटता जान-बूझकर सँभालें।
+    - साथ के जीवन में गर्माहट कम लगे तो एक-दूसरे को समय दें।
+    en:
+    - Costs through marriage, thinner conjugal ease and low drive may be felt.
+    - The bond may feel money pressure, so tend closeness on purpose.
+    - If warmth seems less, give each other time.
+  actions:
+    mr:
+    - जोडीदारासोबत दर आठवड्याला खर्च न करणारा वेळ ठेवा.
+    hi:
+    - साथी के साथ हर हफ़्ते बिना खर्च वाला समय रखें।
+    en:
+    - Keep a weekly no-spend time with your partner.
+- key: bl.12.08
+  rule_ids:
+  - bl.12.08
+  topic: change
+  meaning_en: Gentle speech, good qualities and gains persist, and setbacks can turn in your favour.
+  alt:
+    mr:
+    - सौम्य बोलणे, सद्गुण आणि लाभ टिकतात; संकटेही तुमच्या बाजूने वळू शकतात.
+    - अडचणीतून तुम्ही काहीतरी कमावून बाहेर येता.
+    - गोड स्वभावामुळे पडत्या काळातही साथ मिळते.
+    hi:
+    - कोमल बोली, सद्गुण और लाभ बने रहते हैं; झटके भी आपके पक्ष में मुड़ सकते हैं।
+    - मुश्किल से आप कुछ पाकर निकलते हैं।
+    - मीठे स्वभाव से बुरे दौर में भी साथ मिलता है।
+    en:
+    - Gentle speech, good qualities and gains persist, and setbacks can turn in your favour.
+    - You come out of difficulty having gained something.
+    - A sweet nature brings support even in lean phases.
+  actions:
+    mr:
+    - प्रत्येक कठीण वळणाने काय शिकवले ते लिहा आणि इतरांना मदत करा.
+    hi:
+    - हर कठिन मोड़ की सीख लिखें और उससे दूसरों की मदद करें।
+    en:
+    - Write what each hard turn taught you and use it to help others.
+- key: bl.12.09
+  rule_ids:
+  - bl.12.09
+  topic: fortune
+  meaning_en: Distance from teachers, father or friends and self-interest may creep in.
+  alt:
+    mr:
+    - गुरू, वडील किंवा मित्रांपासून अंतर आणि स्वार्थी वृत्ती शिरू शकते.
+    - जुन्या आधारांपासून दूर जाण्याची शक्यता; नम्र राहा.
+    - स्वतःचेच खरे मानल्याने मार्गदर्शन हातचे जाते.
+    hi:
+    - शिक्षक, पिता या मित्रों से दूरी और स्वार्थ का भाव आ सकता है।
+    - पुराने सहारों से कटने की आशंका है; विनम्र रहें।
+    - अपनी ही बात सही मानने से मार्गदर्शन छूट जाता है।
+    en:
+    - Distance from teachers, father or friends and self-interest may creep in.
+    - You may drift from old supports, so stay humble.
+    - Insisting you are right loses you good guidance.
+  actions:
+    mr:
+    - पटत नसले तरी ज्येष्ठांचा सल्ला आदराने लिहून घ्या.
+    hi:
+    - सहमत न हों तब भी बड़ों की सलाह आदर से लिख लें।
+    en:
+    - Note an elder's advice respectfully even when you disagree.
+- key: bl.12.10
+  rule_ids:
+  - bl.12.10
+  topic: career
+  meaning_en: Expenses through officialdom and a moderate share of fatherly comfort are indicated.
+  alt:
+    mr:
+    - सरकारी कामांतून खर्च आणि वडिलांचे सुख मध्यम प्रमाणात राहते.
+    - अधिकृत प्रक्रियांवर पैसा जातो; पित्याचा आधार मर्यादित वाटू शकतो.
+    - कामाच्या कागदी बाबी नीट ठेवल्यास नुकसान टळते.
+    hi:
+    - सरकारी कामों से खर्च और पिता का सुख मध्यम रहता है।
+    - औपचारिक प्रक्रियाओं पर पैसा जाता है; पिता का सहारा सीमित लग सकता है।
+    - काम के काग़ज़ ठीक रखें तो नुकसान टलता है।
+    en:
+    - Expenses through officialdom and a moderate share of fatherly comfort are indicated.
+    - Money goes on formal procedures, and a father's backing may seem limited.
+    - Keeping work papers in order spares you loss.
+  actions:
+    mr:
+    - कामाच्या खर्चाच्या पावत्या जपा आणि येणे वेळेवर मागा.
+    hi:
+    - काम के खर्च की रसीदें रखें और बकाया समय पर माँगें।
+    en:
+    - Keep receipts for work costs and claim what is due.
+- key: bl.12.11
+  rule_ids:
+  - bl.12.11
+  topic: gains
+  meaning_en: Gains may leak and reliance on others arise, though others sometimes open a profit.
+  alt:
+    mr:
+    - नफा गळू शकतो आणि इतरांवर अवलंबून राहावे लागते, तरी कधी इतरच लाभ मिळवून देतात.
+    - तुमची कमाई निसटू शकते; स्वावलंबी होण्याकडे पावले टाका.
+    - दुसऱ्याच्या आधाराने फायदा मिळतो, पण तोच एकमेव आधार नसावा.
+    hi:
+    - मुनाफ़ा रिस सकता है और दूसरों पर निर्भरता आती है, फिर भी कभी दूसरे ही लाभ दिलाते हैं।
+    - आपकी कमाई फिसल सकती है; आत्मनिर्भर होने की ओर बढ़ें।
+    - किसी के सहारे फ़ायदा मिलता है, पर वही अकेला सहारा न हो।
+    en:
+    - Gains may leak and reliance on others arise, though others sometimes open a profit.
+    - Your earnings can slip away, so move towards self-reliance.
+    - Another's help brings advantage, but should not be your only support.
+  actions:
+    mr:
+    - गमावले तरी चालेल एवढीच जोखीम घ्या आणि स्वतंत्र ठेवणारे कौशल्य शिका.
+    hi:
+    - उतना ही जोखिम लें जितना खोना सह सकें, और स्वावलंबी रखने वाला हुनर सीखें।
+    en:
+    - Risk only what you can spare and build a skill that keeps you independent.
+- key: bl.12.12
+  rule_ids:
+  - bl.12.12
+  topic: expenses
+  meaning_en: Heavy outgo, physical unease and irritability need watching, while quiet practice can bring calm.
+  alt:
+    mr:
+    - मोठा खर्च, शारीरिक अस्वस्थता आणि चिडचिड यांवर लक्ष ठेवा; शांत साधनेने स्थैर्य येते.
+    - खर्च वाढतो आणि मन अस्वस्थ होते, तेव्हा एकांतातील सराव उपयोगी पडतो.
+    - झोप आणि पैसा दोन्ही सांभाळा; निवांत सराव मन शांत करतो.
+    hi:
+    - भारी खर्च, शारीरिक बेचैनी और चिड़चिड़ेपन पर नज़र रखें; शांत अभ्यास से सुकून आता है।
+    - खर्च बढ़ता है और मन अशांत होता है, तब एकांत का अभ्यास काम आता है।
+    - नींद और पैसा दोनों सँभालें; ठहरा हुआ अभ्यास मन को शांत करता है।
+    en:
+    - Heavy outgo, physical unease and irritability need watching, while quiet practice can bring calm.
+    - When costs climb and the mind is restless, a practice in solitude helps.
+    - Mind both sleep and money; unhurried practice settles you.
+  actions:
+    mr:
+    - झोपण्याची वेळ निश्चित ठेवा आणि महिन्याची खर्चमर्यादा लिहा.
+    hi:
+    - सोने का तय समय रखें और महीने की खर्च-सीमा लिखें।
+    en:
+    - Keep a fixed bedtime and write a monthly spending ceiling.

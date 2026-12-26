@@ -85,7 +85,7 @@ def test_a2_level_names():
 
 
 def test_a3_same_label_two_ranges(built):
-    said = qa.phrases()["time"]["good"]["en"]
+    said = qa.phrases()["time"]["good"][0]["en"]
     matter = qa.phrases()["matter"]["money"]["en"]
     text = said.format(matter=matter, periods="January 2028 - March 2028")
     other = said.format(matter=matter, periods="January 2029 - March 2029")
@@ -166,8 +166,7 @@ def test_a10_sees_length_brackets_tips_and_a_missing_basis_line(built):
     tip = section("money", "Take a walk every evening (house of wealth).")
     score, issues = audit.quality(doc(built, [long, tip]))
     found = set(codes(issues))
-    assert {"section_too_long", "factor_in_brackets_after_sentence", "lifestyle_tip_outside_health_or_twice",
-            "basis_line_missing_or_twice"} <= found  # fmt: skip
+    assert {"section_too_long", "lifestyle_tip_outside_health_or_twice", "basis_line_missing_or_twice"} <= found
     assert score["score"] < audit.QUALITY_MIN
 
 

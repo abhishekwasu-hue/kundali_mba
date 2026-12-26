@@ -177,7 +177,11 @@ svg { width: 100%; height: auto; }
 {% if doc.sections %}
 {% for s in doc.sections %}
 <h2>{{ s.title }}</h2>
-{% for p in s.paragraphs %}{% if p.heading %}<h3>{{ p.heading }}</h3>{% endif %}<p>{{ p.text }}</p>{% endfor %}
+{% for p in s.paragraphs if p.kind != "basis" %}{% if p.heading %}<h3>{{ p.heading }}</h3>{% endif %}<p>{{ p.text }}</p>{% endfor %}
+{% for x in s.tables or [] %}{% if x.rows %}<h3>{{ x.caption }}</h3>
+<table><tr>{% for c in x.head %}<th>{{ c }}</th>{% endfor %}</tr>
+{% for r in x.rows %}<tr>{% for c in r %}<td>{{ c }}</td>{% endfor %}</tr>{% endfor %}</table>{% endif %}{% endfor %}
+{% for p in s.paragraphs if p.kind == "basis" %}<p>{{ p.text }}</p>{% endfor %}
 {% endfor %}
 {% else %}
 <p>{{ t("analysisSoon") }}</p>

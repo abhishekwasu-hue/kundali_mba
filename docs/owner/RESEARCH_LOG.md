@@ -64,6 +64,20 @@ Findings (text read in full): BPHS (Santhanam translation, OCR copy) ch. 52-60, 
 - Where one result has several alternative conditions, the data holds one record per condition with the same text.
 Applied: content/rules_classical/antardasha.yaml, pratyantar.yaml.
 
+## Q: PROMPT 12 B - verification of the 64 unverified Jaimini rules - 26 Dec 2026
+Read in the OCR copy of BPHS (Santhanam translation): ch. 29 v.1-37 (Bhava Padas), ch. 30 v.1-43 (Upa Pad), ch. 31 v.1-18 (Argala), ch. 32 v.1-37 (Karakatwas), ch. 33 v.1-99 (Karakamsha); also searched the rest of the text (ch. 39, 40 mention Arudha and Amatya Karaka). https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt
+- Verified: 0 of 64. No rule was corrected, since the text states no result for these conditions.
+- Arudha Lagna, Upapada, A7, A10 by house from the lagna (48 rules): not given. Ch. 29 reads houses counted from the Arudha Lagna (29.8-29) and the Darapada relative to it (29.30-37); ch. 30 reads the 2nd and other houses from the Upapada; 40.11 speaks of the 9th house's pada only.
+- Amatyakaraka and Darakaraka by planet (16 rules): not given. 32.13-17 defines the karakas; 40.1-6 reads the Amatyakaraka by conjunction, dignity and kendra/kona, not by planet.
+- The engine's pada exceptions agree with 29.4-5.
+- Effect: the 64 stay `unverified`; engine/depth lists them in `unverified_rule_ids`, shown only in the astrologer's consultation view. The 12 karakamsha sign rules (33.2-8) are the only Jaimini rules in customer reports; their guidance is in content/guidance/jaimini.yaml.
+Applied: engine/depth/natal.py, backend (consultation workspace), content/guidance/jaimini.yaml.
+
+## Q: PROMPT 12 - repeated-sentence score with the condition clause taken out - 26 Dec 2026
+Measured with tools/interchangeability.py on 50 random charts, one fictional person. Stripped = bracketed reason and leading clause removed; numbers, months, names, planets, signs, nakshatras and houses marked. A sentence is shared when more than 20% of charts print it.
+- Before (origin/main): stripped mr 63.2%, hi 64.3%, en 63.3%; raw 0.3%, 0.4%, 0.3%.
+- After: stripped mr 11.9%, hi 13.9%, en 13.0%; raw 1.2%, 3.1%, 1.7%. Counted clause by clause (B383): 27.7%, 29.8%, 29.5%.
+Applied: backend/narrator, content/guidance, config/depth.yaml (`max_stripped: 15`). Open points: B370 to B378.
 
 ## 2026-12-26: KP and Lal Kitab for the detailed patrika (PROMPT 14)
 - Question: can both be included, and under what source rules?

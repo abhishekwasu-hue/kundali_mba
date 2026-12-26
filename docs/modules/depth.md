@@ -50,7 +50,9 @@ chart (the first chart of a process takes up to 1 s: Jupiter and Saturn signs ar
   with `extra_nakshatra` and a sourced rule whose `when` has `point`).
 - `jaimini`: {scheme, karakas: [{karaka, planet, degree, sign, house, time_sensitive, ...}], points: {karakamsha,
   arudha_lagna, upapada, a7, a10: {sign, house, ...}}, time_sensitive: [planets]}. For `*_sign` points a rule's
-  `value` may be the sign 1-12 or its english name; for `*_house` points the house from the lagna.
+  `value` may be the sign 1-12 or its english name; for `*_house` points the house from the lagna. A Jaimini item's
+  `rule_ids` holds only rules with `source.status: read`; the other matches are in `unverified_rule_ids`, shown only in
+  the astrologer's consultation view (never in a customer report).
 - `avasthas`: {planet, avastha, share, ...}.
 - `timeline` (10 years from `as_of`): {year, start, end, dashas, jupiter/saturn: [{sign, start, end,
   house_from_lagna, house_from_moon, bav, enters_this_year}], saturn_phases: [{kind: sade_sati|ashtama|kantaka,
