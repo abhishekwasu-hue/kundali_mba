@@ -76,5 +76,5 @@ Applied: engine/depth/natal.py, backend (consultation workspace), content/guidan
 ## Q: PROMPT 12 - repeated-sentence score with the condition clause taken out - 26 Dec 2026
 Measured with tools/interchangeability.py on 50 random charts, one fictional person. Stripped = bracketed reason and leading clause removed; numbers, months, names, planets, signs, nakshatras and houses marked. A sentence is shared when more than 20% of charts print it.
 - Before (origin/main): stripped mr 63.2%, hi 64.3%, en 63.3%; raw 0.3%, 0.4%, 0.3%.
-- After: stripped mr 12.3%, hi 14.3%, en 13.4%; raw 1.2%, 3.1%, 1.7%.
+- After: stripped mr 11.9%, hi 13.9%, en 13.0%; raw 1.2%, 3.1%, 1.7%. Counted clause by clause (B383): 27.7%, 29.8%, 29.5%.
 Applied: backend/narrator, content/guidance, config/depth.yaml (`max_stripped: 15`). Open points: B370 to B378.
