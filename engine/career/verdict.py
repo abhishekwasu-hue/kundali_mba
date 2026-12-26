@@ -127,7 +127,11 @@ def comparison(ctx, judged: dict, house_scores: dict, periods: list[dict], found
         ))  # fmt: skip
         if o["domains"]:
             natal = sum(judged[d]["score"] for d in o["domains"]) / len(o["domains"])
-            natal_verdict = judged[o["domains"][0]]["verdict"]
+            # the word matches the score that ranks the option (all its domains), with the same cap (C3.2)
+            natal_verdict = name_of(natal, cfg)
+            heavy = any(h["weight"] >= 3 for d in o["domains"] for h in judged[d]["weakening"])
+            if natal_verdict == "strong" and heavy:
+                natal_verdict = "moderate_good"
         else:  # no domain of its own (farming): its houses and planets, with the field rules
             natal = base_score(ctx, house_scores, o["houses"], o["planets"]) - 1.5 + 0.5 * min(2, len(field_hits))
             natal_verdict = name_of(natal, cfg)

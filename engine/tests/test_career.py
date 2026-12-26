@@ -183,3 +183,20 @@ def test_combining_keys(when, held):
     if held is None:  # decided by the chart itself
         held = (chart.planets["sun"].sign == chart.moon_sign)
     assert (status == "met") is held
+
+
+def test_option_verdicts_follow_their_score_and_weak_trade_never_expands():
+    """The word of an option is read from the score of all its domains (never strong against a weight-3 weakening
+    rule), and no Antardasha advises more size while the trade reading itself is weak."""
+    weak_seen = 0
+    for case in cases(120):
+        result = compute_career(compute_chart(BirthInput(**case["birth"])), case["as_of"])
+        for row in result["comparison"]["ranked"]:
+            names = settings()["options"][row["option"]]["domains"]
+            heavy = any(h["weight"] >= 3 for d in names for h in result["domains"][d]["weakening"])
+            expected = verdict.name_of(row["natal_score"], settings())
+            assert row["verdict"] == ("moderate_good" if expected == "strong" and heavy else expected)
+        if result["domains"]["trade"]["verdict"] == "weak":
+            weak_seen += 1
+            assert {s["stance"] for s in result["advice"]["scale"]} == {"hold"}
+    assert weak_seen

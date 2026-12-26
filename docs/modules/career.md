@@ -71,7 +71,7 @@ refuse it (`validate.rule_problems`).
 - `windows` [{house, start, end, method: double_transit_modern_kn_rao, antardashas: [{md, ad, verdict, start, end}],
   inside_adverse}]; `phases` {preparation: {start, end, periods, learning_periods}, results: {start, periods,
   windows}, shortened}.
-- `advice` {retention: bool, scale: [{md, ad, start, end, stance: expand|hold}]}; `timing_notes`,
+- `advice` {retention: bool, scale: [{md, ad, start, end, stance: expand|hold}]} (expand only in a favourable Antardasha while the trade verdict is not weak); `timing_notes`,
   `planet_state_notes` (hits); `unverified_rule_ids`.
 Verdicts: strong | moderate_good | moderate | weak; never strong while a weight-3 weakening rule is met.
 `validate.problems(result) -> list[str]` checks this and the rest of C5. Market-trading questions are answered from

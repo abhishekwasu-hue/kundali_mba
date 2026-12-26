@@ -88,9 +88,10 @@ def compute_career(chart: Chart, as_of: date | None = None, experience_years: fl
         "advice": {
             # C4.1: gains come but do not stay
             "retention": retain == "weak" and gain in ("strong", "moderate_good"),
-            # C4.2: enlarge only in a good antardasha
+            # C4.2: enlarge only in a good antardasha, and not while the trade reading itself is weak
             "scale": [{"md": p["md"], "ad": p["ad"], "start": max(p["start"], as_of), "end": p["end"],
-                       "stance": "expand" if p["verdict"] == "favourable" else "hold"} for p in dasha],
+                       "stance": "expand" if p["verdict"] == "favourable" and judged["trade"]["verdict"] != "weak"
+                       else "hold"} for p in dasha],
         },
         # met records of the timing domain: they speak of when, not of a verdict
         "timing_notes": [h for r, h in found["met"] if r["domain"] == "timing"],
