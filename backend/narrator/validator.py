@@ -211,6 +211,7 @@ def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | No
     # Cancer the sign is not cancer the illness.
     checked = re.sub(r"\bCancer(?=\s+(?:sign|rashi|lagna)\b)", "Karka", text)
     checked = re.sub(r"\b(into|enters|entering|leaves|leaving) Cancer\b", r"\1 Karka", checked)
+    checked = re.sub(r"\bCancer(?=(?:\s+\d+(?:\.\d+)?)?, house of\b)", "Karka", checked)  # a table cell
     for phrase in word_list("banned", lang):
         if contains(checked, phrase):
             problems.append(f"banned phrase: {phrase}")
@@ -282,7 +283,7 @@ def _check_text(text: str, lang: str, facts: Facts, signs_allowed: set[int] | No
     return problems
 
 
-FOCUS_WORDS, OTHER_WORDS = 25, 20
+FOCUS_WORDS, OTHER_WORDS = 20, 20
 FOCUS_PARAGRAPHS, OTHER_SENTENCES = (1, 5), 2
 SENTENCES = {"moon": 1}  # the Moon gets one sentence only
 

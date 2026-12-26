@@ -123,10 +123,10 @@ reason:
     - {mr: "घातलेला पाया उपयोगी पडेल ({p}ला {v} कुंडलीत बळ).", hi: "डाली हुई नींव काम आएगी ({p} को {v} कुंडली में बल)।", en: "The groundwork you lay will count ({p} gains strength in the {v} chart)."}
   varga_lagna:
     - {mr: "पाया टिकाऊ होऊ शकतो ({v} लग्नाचा स्वामी {p} सुस्थितीत).", hi: "नींव टिकाऊ बन सकती है ({v} लग्न का स्वामी {p} अच्छी दशा में)।", en: "The foundation can last ({p}, which rules the {v} lagna, is well off)."}
-    - {mr: "या बाबतीत स्थिरता मिळते ({p}, {v} लग्नेश, चांगल्या स्थानात).", hi: "इस विषय में स्थिरता मिलती है ({p}, {v} लग्नेश, अच्छे स्थान पर)।", en: "This matter gains steadiness (the lord of the {v} lagna, {p}, is well placed)."}
+    - {mr: "या बाबतीत स्थिरता मिळते ({p}, {v} लग्नेश, चांगल्या स्थानात).", hi: "इस विषय में स्थिरता मिलती है ({p}, {v} लग्नेश, अच्छी स्थिति में)।", en: "This matter gains steadiness (the lord of the {v} lagna, {p}, is well placed)."}
     - {mr: "सुरू केलेले काम धरून ठेवता येईल ({v} कुंडलीचा स्वामी {p} बळकट).", hi: "शुरू किया काम सँभाले रखा जा सकेगा ({v} कुंडली का स्वामी {p} मज़बूत)।", en: "What you start can be held on to ({p}, the {v} chart's own lord, is sturdy)."}
   dignified:
-    - {mr: "तुमच्या बाजूने पूर्ण ताकद उपलब्ध आहे ({p} स्वतःच्या किंवा उच्च राशीत).", hi: "आपके लिए पूरी ताकत मौजूद है ({p} अपनी या उच्च राशि में)।", en: "Full strength is at your service ({p} stands in its own or a high sign)."}
+    - {mr: "तुमच्या बाजूने पूर्ण ताकद उपलब्ध आहे ({p} बलवान राशीत).", hi: "आपके लिए पूरी ताकत मौजूद है ({p} मज़बूत राशि में)।", en: "Full strength is at your service ({p} stands in a sign of strength)."}
     - {mr: "येथे तुमचा आत्मविश्वास रास्त आहे ({p}ला राशीचे पूर्ण बळ).", hi: "यहाँ आपका भरोसा उचित है ({p} को राशि का पूरा बल)।", en: "Your confidence here is well founded ({p} has the full backing of its sign)."}
   vargottama:
     - {mr: "यातून मिळणारे स्थिर राहते ({p} वर्गोत्तम).", hi: "इससे जो मिलता है वह स्थिर रहता है ({p} वर्गोत्तम)।", en: "What this gives tends to stay steady ({p} is vargottama)."}

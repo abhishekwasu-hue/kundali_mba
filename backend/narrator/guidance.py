@@ -9,6 +9,8 @@ from pathlib import Path
 
 import yaml
 
+from backend.findings.scoring import lord_of
+from backend.narrator.rules import tips_in
 from backend.narrator.wording import rank
 
 ROOT = Path(__file__).resolve().parents[2] / "content" / "guidance"
@@ -42,10 +44,33 @@ def record(key: str) -> dict | None:
 
 
 def choose(found: dict, field: str, lang: str, seed: str, turn: int = 0) -> str:
-    choices = (found.get(field) or {}).get(lang) or []
+    # a sleep, exercise, phone or meditation tip belongs to health and lifestyle only, which has its own words
+    choices = [x for x in (found.get(field) or {}).get(lang) or [] if not tips_in(str(x), lang)]
     if not choices:
         return ""
     return str(choices[(rank(seed, found["key"], field) + turn) % len(choices)]).strip()
+
+
+# the areas the summary block gives steps for, and their houses
+ACTION_HOUSES = {"career": 10, "money": 2, "learning": 5, "family": 4, "partnership": 7, "health_mind": 6}
+
+
+def weakest_areas(scores: list[float]) -> list[str]:
+    return sorted(ACTION_HOUSES, key=lambda a: (scores[ACTION_HOUSES[a] - 1], list(ACTION_HOUSES).index(a)))
+
+
+def house_step(chart, house: int, lang: str, seed: str) -> tuple[str, int, dict | None, str]:
+    """(lord of the house, where it stands, the library record, the record's step)."""
+    lord = lord_of(chart, house)
+    placed = (chart.planets[lord].sign - chart.houses[0].sign) % 12 + 1
+    found = None if chart.time_dependent else record(f"bl.{house:02d}.{placed:02d}")
+    return lord, placed, found, choose(found, "actions", lang, seed) if found else ""
+
+
+def summary_steps(chart, report, lang: str, seed: str) -> set[str]:
+    """The library steps the summary block prints, so the report's later sections give others."""
+    areas = weakest_areas(report.house_scores)[:3]
+    return {text for a in areas if (text := house_step(chart, ACTION_HOUSES[a], lang, seed)[3])}
 
 
 def clear() -> None:

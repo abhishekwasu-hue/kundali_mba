@@ -376,7 +376,9 @@ class _Writer:
             if timed:
                 row.insert(1, ", ".join(changes))
                 active = dict.fromkeys(w["subject"] for w in y["windows"] if w["subject"] in matters)
-                row += [self.because_of(theme), ", ".join(matters[x][self.lang] for x in active) or "-"]
+                why = self.because_of(theme)
+                about = ", ".join(matters[x][self.lang] for x in active) or "-"
+                row += [self.trace.add(c, theme["condition_ids"]) for c in (why, about)]
             rows.append(row)
         keys = ["year", "jupiter", "saturn", "saturn_phase", "theme"]
         if timed:

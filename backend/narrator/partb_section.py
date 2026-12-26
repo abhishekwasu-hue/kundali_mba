@@ -32,7 +32,6 @@ PLACES = {
     "doshas": "strength", "dasha_life": "dasha", "remedies": "end", "vastu": "end", "glossary": "end",
 }  # fmt: skip
 # the areas of the summary's actions, weakest house first
-ACTION_HOUSES = {"career": 10, "money": 2, "learning": 5, "family": 4, "partnership": 7, "health_mind": 6}
 SUMMARY_MATTERS = ("career_direction", "money", "education", "marriage", "health_habits")
 # report parts that are read with less confidence -> the composed sections they colour
 CONFIDENCE_SECTIONS = {
@@ -151,7 +150,7 @@ class _Writer:
             now.append(self.say("summary", "no_window"))
         now.append(self.placed("saturn", self.saturn()))
         scores = self.report.house_scores
-        areas = sorted(ACTION_HOUSES, key=lambda a: (scores[ACTION_HOUSES[a] - 1], list(ACTION_HOUSES).index(a)))
+        areas = guidance.weakest_areas(scores)
         confirm = [self.say("summary", "confirm")] if b.sensitivity.confirm_birth_time else []
         actions = [self.action(a) for a in areas[: 3 - len(confirm)]] + confirm
         groups = [
@@ -166,12 +165,8 @@ class _Writer:
     def action(self, area: str) -> str:
         """The step of an area: the guidance library's for where the house's lord stands, else the area's own; then
         that placement in brackets."""
-        house = ACTION_HOUSES[area]
-        lord = lord_of(self.chart, house)
-        placed = self.chart.houses[0].sign
-        placed = (self.chart.planets[lord].sign - placed) % 12 + 1
-        found = None if self.chart.time_dependent else guidance.record(f"bl.{house:02d}.{placed:02d}")
-        text = guidance.choose(found, "actions", self.lang, fingerprint(self.chart)) if found else ""
+        house = guidance.ACTION_HOUSES[area]
+        lord, placed, found, text = guidance.house_step(self.chart, house, self.lang, fingerprint(self.chart))
         reason = depth_section.phrases()["line"]["placed_reason"][self.lang].format(
             p=self.p(lord), placed=i18n.house(placed, self.lang))  # fmt: skip
         line = because(text or self.say("summary", "action", area), reason, self.lang)
@@ -203,7 +198,7 @@ class _Writer:
             values = {"name": i18n.name("terms", f.plain_key.split(".")[1], self.lang),
                       "start": self.date(spans[0].start), "end": self.date(spans[-1].end)}  # fmt: skip
             if any(t.start <= self.today < t.end for t in spans):
-                return self.say("summary", "saturn_on", **values)
+                return capital(variant("saturn_on", fingerprint(self.chart), self.lang, **values))
             back = min(t.start for t in spans if t.start > self.today)
             gap = self.say("summary", "saturn_gap", back=self.date(back), **values)
         return gap or variant("saturn_off", fingerprint(self.chart), self.lang)

@@ -78,7 +78,7 @@ def request(birth: dict, lang: str) -> KundliRequest:
 
 def _says(cell: str, lang: str) -> bool:
     """A table cell that is a reading and not a value: a sentence, or six words or more beside names and numbers."""
-    plain = _names(lang).sub(" ", cell)
+    plain = _names(lang).sub(" ", BRACKET.sub("", cell))
     return cell.rstrip().endswith((".", "।", "!", "?")) or len(re.findall(f"{WORD}+", plain)) >= 6
 
 

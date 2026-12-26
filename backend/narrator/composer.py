@@ -164,7 +164,8 @@ class _Composer:
         self.library, self.words = library(lang), connectives(lang)
         self.sign_of, self.house, self.sav = reference_houses(chart)
         self.today: date = report.as_of
-        self.used: set[str] = set()
+        # the steps the summary block prints are not given a second time
+        self.used: set[str] = guidance.summary_steps(chart, report, lang, self.seed)
         # without a birth time the dasha can be off by years: nothing is composed from it
         self.dasha = [] if chart.time_dependent else chart.running_dasha(self.today)
         self.focus = report.transit.focus if report.transit else []
@@ -235,7 +236,8 @@ class _Composer:
             order = sorted(range(len(choices)), key=lambda i: self.order(rule["id"], i, *salt))
             choices = [*choices, (rule.get("action") or {}).get(self.lang, "")]  # the rule's own words come last
             for i in [*order, len(choices) - 1]:
-                if choices[i] and choices[i] not in self.used and depth_section.usable(choices[i], self.lang):
+                fits = depth_section.usable(choices[i], self.lang) and not tips_in(choices[i], self.lang)
+                if choices[i] and choices[i] not in self.used and fits:
                     self.used.add(choices[i])
                     return choices[i], [rule["id"]]
         return "", []
@@ -465,7 +467,7 @@ class _Composer:
                 if any(f in self.factors for f in item.factors) or (item.dasha and any(x.dasha for *_, x in out)):
                     continue
                 found = self.yoga_record(item)
-                if found and (text := guidance.choose(found, "alt", self.lang, self.seed)) in self.used:
+                if found and (text := guidance.choose(found, "alt", self.lang, self.seed, turn=1)) in self.used:
                     continue
                 if found:
                     self.used.add(text)
@@ -580,7 +582,7 @@ class _Composer:
         reason = self.lines("report", "opener_reason", **values)
         found = None if self.chart.time_dependent else guidance.record(f"bl.{house:02d}.{x['lord']['house']:02d}")
         rules = []
-        text = guidance.choose(found, "alt", self.lang, self.seed) if found else ""
+        text = guidance.choose(found, "alt", self.lang, self.seed, turn=1) if found else ""
         if text and text not in self.used and depth_section.usable(text, self.lang):
             self.used.add(text)
             rules = found.get("rule_ids") or []
@@ -710,12 +712,16 @@ class _Composer:
         else:
             factor, key = f"lord:{c.house}", "lord"
         choices = self.say_all("reason", c.kind)
-        for i in sorted(range(len(choices)), key=lambda i: self.order(c.kind, c.planet, c.house, i)):
-            text = capital(choices[i][self.lang].format(**values))
-            if text not in self.used:
-                self.trace.add(text, [f"c.qa.{c.kind}.{c.planet or ''}.{c.house or ''}"])
-                return text, factor, self.say("basis", key).format(**values)
-        return "", factor, ""
+        order = sorted(range(len(choices)), key=lambda i: self.order(c.kind, c.planet, c.house, i))
+        texts = [capital(choices[i][self.lang].format(**values)) for i in order]
+        texts = [x for x in texts if x not in self.used]
+        if not texts:
+            return "", factor, ""
+        # new words before the same words with another reason
+        text = next((x for x in texts if x.split(" (")[0] not in self.used), texts[0])
+        self.used.add(text.split(" (")[0])
+        self.trace.add(text, [f"c.qa.{c.kind}.{c.planet or ''}.{c.house or ''}"])
+        return text, factor, self.say("basis", key).format(**values)
 
     def say_all(self, *path) -> list[dict]:
         node = qa.phrases()
@@ -919,7 +925,7 @@ class _Composer:
                 who = f"{who}, {self.house_name(x['house'])}" if not self.chart.time_dependent else who
                 for rule in filter(None, map(classical.get, x["rule_ids"])):
                     found = guidance.record(rule["id"])
-                    text = guidance.choose(found, "alt", self.lang, self.seed) if found else ""
+                    text = guidance.choose(found, "alt", self.lang, self.seed, turn=1) if found else ""
                     text = text if text and text not in self.used else (rule.get("text") or {}).get(self.lang, "")
                     if text and text not in self.used and depth_section.usable(text, self.lang):
                         self.used.add(text)
@@ -1007,7 +1013,7 @@ class _Composer:
             if change.dasha != lords:
                 facts.append(self.phrase("text", "plan_change_same").format(dasha=label, **values))
             if change.tone != tone:
-                line = self.phrase("text", "plan_tone_change").format(**values)
+                line = capital(variant("tone_change", self.seed, lang, change.start.isoformat(), **values))
                 out.append(because(line, label, lang))
             lords, tone = change.dasha, change.tone
         return "; ".join(x.rstrip(".।") for x in facts), "".join(f" {s}" for s in out)

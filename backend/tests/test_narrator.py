@@ -95,28 +95,28 @@ def test_dates_from_the_second_dasha_cycle_are_accepted():
     assert 2199 not in facts.years
 
 
-def test_planets_section_covers_all_nine_at_the_right_length(cases):
+def test_planets_section_has_short_focus_paragraphs_and_a_table_for_the_rest(cases):
     for chart, _, report in cases:
         for lang in ("mr", "hi", "en"):
             section = next(
                 s for s in RulesNarrator().narrate(chart, report, PERSON, lang).sections if s.id == "planets_now"
             )
-            words: dict[str, int] = {}
-            for p in (x for x in section.paragraphs if x.kind != "basis"):
-                words[p.planet] = words.get(p.planet, 0) + len(p.text.split())
             focus = report.transit.focus
             assert 2 <= len(focus) <= 3 and "moon" not in focus
-            assert set(words) == {*chart.planets, "key_dates"}
-            assert all(words[p] >= 120 for p in focus), words
-            assert all(words[p] >= 20 for p in chart.planets if p not in focus), words
+            paragraphs = [p for p in section.paragraphs if p.kind != "basis"]
+            assert [p.planet for p in paragraphs] == list(focus)
+            assert all(20 <= len(p.text.split()) <= 120 for p in paragraphs), [p.text for p in paragraphs]
+            tables = {t.id: t for t in section.tables}
+            assert set(tables) == {"planets", "key_dates"}
+            assert set(tables["planets"].planets) == set(chart.planets) - set(focus)
 
 
 @pytest.mark.parametrize(
     ("planet", "text", "expected"),
     [
-        ("sun", "The Sun moves on 3 March 2027 ahead.", "date not in data"),
-        ("sun", "The Sun stands at 29.77 degrees.", "degree not in data"),
-        ("sun", "Short.", "at least 20 needed"),
+        ("focus", "The Sun moves on 3 March 2027 ahead.", "date not in data"),
+        ("focus", "The Sun stands at 29.77 degrees.", "degree not in data"),
+        ("focus", "Short.", "at least 20 needed"),
     ],
 )
 def test_planets_section_is_checked_against_the_transit_data(cases, planet, text, expected):
@@ -125,7 +125,7 @@ def test_planets_section_is_checked_against_the_transit_data(cases, planet, text
     analysis = RulesNarrator().narrate(chart, report, PERSON, "en")
     section = next(s for s in analysis.sections if s.id == "planets_now")
     for p in section.paragraphs:
-        if p.planet == planet:
+        if p.planet == report.transit.focus[0]:
             p.text = text
     problems = validate(analysis, "en", chart, transits, report, PERSON)
     assert any(expected in x for x in problems.get("planets_now", [])), problems
@@ -135,9 +135,13 @@ def test_planets_section_needs_every_planet_and_the_dates(cases):
     chart, transits, report = cases[0]
     analysis = RulesNarrator().narrate(chart, report, PERSON, "en")
     section = next(s for s in analysis.sections if s.id == "planets_now")
-    section.paragraphs = [p for p in section.paragraphs if p.planet not in ("ketu", "key_dates")]
+    table = next(t for t in section.tables if t.id == "planets")
+    gone = table.planets[0]
+    keep = [i for i, p in enumerate(table.planets) if p != gone]
+    table.rows, table.planets = [table.rows[i] for i in keep], [table.planets[i] for i in keep]
+    section.tables = [t for t in section.tables if t.id != "key_dates"]
     problems = validate(analysis, "en", chart, transits, report, PERSON)["planets_now"]
-    assert "planet is missing: ketu" in problems and "the list of key dates is missing" in problems
+    assert f"planet is missing: {gone}" in problems and "the list of key dates is missing" in problems
 
 
 @pytest.mark.parametrize(
@@ -225,7 +229,7 @@ def test_a_sign_that_is_not_in_the_data_is_refused_without_the_word_for_sign(cas
 def test_window_statements_are_sentences_and_a_repeat_names_the_other_matter(lang):
     said = qa.phrases()["time"]
     for key in ("good", "good_again", "care", "care_again"):
-        assert not said[key][lang].startswith("{matter}:"), "a label, not a sentence"
+        assert not any(x[lang].startswith("{matter}:") for x in said[key]), "a label, not a sentence"
     assert "{other}" in said["same"][lang]
     verdicts = [v.get("mr", "") for k in qa.phrases()["verdict"].values() for v in k.values()]
     assert not any("या गोष्टी" in v for v in verdicts if "{needs}" in v)  # one need may follow: no plural lead

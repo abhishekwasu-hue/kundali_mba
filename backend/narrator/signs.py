@@ -61,6 +61,9 @@ def dignity_of(planet: str, sign: int) -> str:
 class _Signs(_Composer):
     anchored = False  # a reading of signs alone has no chart to lead a sentence with
 
+    def yoga_record(self, item) -> None:  # without degrees no yoga is rated, so its own words are kept
+        return None
+
     def __init__(self, lagna: int, planets: dict[str, int], lang: str) -> None:  # no chart and no report
         self.lagna, self.signs, self.lang = lagna, planets, lang
         self.seed = hashlib.sha256(json.dumps([lagna, *(planets[p] for p in PLANETS)]).encode()).hexdigest()

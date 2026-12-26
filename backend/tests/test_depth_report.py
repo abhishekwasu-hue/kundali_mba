@@ -46,7 +46,7 @@ def test_every_reading_sentence_is_linked_to_the_chart(one):
     _, _, part1, analysis, trace = one
     unlinked = [(s.id, x) for s in analysis.sections for p in s.paragraphs for x, conds, _ in p.links if not conds]
     assert unlinked == []
-    lines = list(ic.texts(part1, []))
+    lines = list(ic.texts(part1, [], one[0]))
     assert [(where, x) for where, x in lines if not trace.find(x) and x not in ic.fixed_lines()
             and x not in ic.disclaimers(one[0])] == []  # fmt: skip
     cited = {r for s in analysis.sections for p in s.paragraphs for *_, ids in p.links for r in ids}
@@ -56,7 +56,7 @@ def test_every_reading_sentence_is_linked_to_the_chart(one):
 
 def test_a_rule_text_is_printed_once(one):
     lang, _, part1, analysis, _ = one
-    said = [x for _, x in ic.texts(part1, analysis.model_dump()["sections"])]
+    said = [x for _, x in ic.texts(part1, analysis.model_dump()["sections"], lang)]
     for name in rules.FILES:
         for rule in rules.load(name):
             for field in ("text", "action"):
@@ -80,12 +80,12 @@ def test_classical_care_texts_name_no_concrete_risk():
 
 
 def test_interchangeability_over_random_charts():
-    """No reading sentence, outside headings, reference blocks and fixed cautions, may fit more than the set share
-    of 50 random charts, in any of the three languages (config/depth.yaml)."""
-    found = ic.run(LANGS)
-    for lang, result in found.items():
-        assert result["examples"] == [], f"{lang}: {result['score']}% {result['examples'][:5]}"
-        assert result["with_form"] <= 5, lang  # sentences chosen by the form's answers, listed apart (B300)
+    """Change order 12: with reasons, condition clauses, names and numbers taken out, at most the set share of a
+    report's sentences may fit more than one chart in five, in any of the three languages (config/depth.yaml)."""
+    limit = ic.config()["max_stripped"]
+    for lang, result in ic.run(LANGS).items():
+        assert result["stripped"]["score"] <= limit, f"{lang}: {result['stripped']['examples'][:5]}"
+
 
 
 @pytest.mark.parametrize("lang", LANGS)

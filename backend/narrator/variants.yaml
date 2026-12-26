@@ -206,7 +206,7 @@ running_mixed:
   mr:
     - "सध्याचा काळ संमिश्र आहे, म्हणून प्रत्येक पाऊल तपासून टाका."
     - "आत्ता संधी आणि अडथळे दोन्ही दिसतात; संयम ठेवा."
-    - "सध्या या विषयात मोठा धोका न पत्करता पुढे जा."
+    - "सध्या या विषयात मोठी जोखीम न घेता पुढे जा."
     - "या काळात काही गोष्टी जमतील, काहींसाठी थांबावे लागेल."
   hi:
     - "अभी का समय मिला-जुला है, इसलिए हर क़दम परखकर रखें।"
@@ -605,3 +605,49 @@ birth:
     - "{lagna} was rising in the east at your birth, while the Moon stood in {moon}, in {nakshatra} pada {pada}."
     - "Your chart rests on three things, {lagna} lagna, the {moon} Moon sign and {nakshatra} pada {pada}."
     - "The Moon is in {nakshatra} pada {pada} within {moon}, and the lagna is {lagna}."
+
+tone_change:
+  mr:
+    - "{tone} {date} पासून सुरू होतो."
+    - "पुढे {tone} येतो, {date} पासून."
+    - "महिन्याचा सूर {date} रोजी बदलून {tone} होतो."
+    - "त्यानंतरचे दिवस म्हणजे {tone}; बदल {date} रोजी होतो."
+    - "{date} ही तारीख लक्षात ठेवा, तेव्हापासून {tone}."
+    - "तुमची गती बदलावी लागेल, कारण {date} रोजी {tone} येत आहे."
+  hi:
+    - "{tone} {date} से शुरू होता है।"
+    - "आगे {tone} आता है, {date} से।"
+    - "महीने का रुख {date} को बदलकर {tone} हो जाता है।"
+    - "उसके बाद के दिन {tone} हैं; बदलाव {date} को होता है।"
+    - "{date} की तारीख याद रखें, तब से {tone}।"
+    - "आपको रफ़्तार बदलनी होगी, क्योंकि {date} को {tone} आ रहा है।"
+  en:
+    - "You can expect {tone} from {date}."
+    - "Next comes {tone}, from {date}."
+    - "The mood of the month turns on {date} to {tone}."
+    - "The days after are {tone}; the turn is on {date}."
+    - "Note {date}, for {tone} starts then."
+    - "Adjust your pace, as {tone} arrives on {date}."
+
+saturn_on:
+  mr:
+    - "{name} सध्या सुरू आहे ({start} ते {end})."
+    - "या दिवसांत तुम्ही {name} या काळात आहात ({start} ते {end})."
+    - "संयमाचा टप्पा चालू आहे: {name} ({start} ते {end})."
+    - "शिस्तीने वागण्याचा काळ चालू आहे, ज्याला {name} म्हणतात ({start} ते {end})."
+    - "तुमच्यावर सध्या {name} आहे, म्हणून घाई टाळा ({start} ते {end})."
+    - "अहवालाच्या तारखेला {name} सुरू आहे ({start} ते {end})."
+  hi:
+    - "{name} अभी चल रही है ({start} से {end})।"
+    - "इन दिनों आप {name} के दौर में हैं ({start} से {end})।"
+    - "धैर्य का चरण जारी है: {name} ({start} से {end})।"
+    - "अनुशासन का समय चल रहा है, जिसे {name} कहते हैं ({start} से {end})।"
+    - "आप पर अभी {name} है, इसलिए जल्दबाज़ी न करें ({start} से {end})।"
+    - "रिपोर्ट की तारीख पर {name} जारी है ({start} से {end})।"
+  en:
+    - "{name} is running now, from {start} to {end}."
+    - "These days fall within your {name} ({start} to {end})."
+    - "A patient phase is under way: {name} ({start} to {end})."
+    - "A season that rewards discipline is on, known as {name} ({start} to {end})."
+    - "You are under {name} at present, so avoid haste ({start} to {end})."
+    - "On the report date {name} is in progress ({start} to {end})."
