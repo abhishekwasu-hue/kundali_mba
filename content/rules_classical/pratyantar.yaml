@@ -1,0 +1,649 @@
+# Pratyantar results: BPHS (Santhanam) ch. 61, paraphrased. when.ad is the antardasha lord, when.pd the pratyantar lord.
+- id: pd.sun.sun
+  when: {ad: sun, pd: sun}
+  polarity: care
+  themes: [family, finance]
+  part: null
+  text: {en: Short spell of arguments and money strain at home; keep voices low and purchases small., mr: घरात वाद आणि पैशाचा ताण येणारा छोटा काळ; आवाज सौम्य आणि खरेदी लहान ठेवा., hi: घर में बहस और धन-तनाव का छोटा समय; आवाज़ धीमी और ख़रीद छोटी रखें।}
+  action: {en: Postpone one disputed purchase until the spell passes., mr: वादाची एक खरेदी हा काळ सरेपर्यंत पुढे ढकला., hi: विवादित एक ख़रीद इस समय के बीतने तक टालें।}
+  source: {work: BPHS, chapter: 61, verses: '2', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.sun.moon
+  when: {ad: sun, pd: moon}
+  polarity: care
+  themes: [mind, finance]
+  part: null
+  text: {en: 'Feelings may run hot for a few weeks, stirring quarrels and careless spending.', mr: काही आठवडे भावना तीव्र होऊन भांडणे आणि निष्काळजी खर्च वाढू शकतो., hi: कुछ हफ़्ते भावनाएँ तेज़ होकर झगड़े और लापरवाह खर्च बढ़ा सकती हैं।}
+  action: {en: Count to ten before replying in any argument., mr: कोणत्याही वादात उत्तर देण्याआधी दहा आकडे मोजा., hi: किसी भी बहस में जवाब से पहले दस तक गिनें।}
+  source: {work: BPHS, chapter: 61, verses: '3', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.sun.mars
+  when: {ad: sun, pd: mars}
+  polarity: care
+  themes: [authority, safety]
+  part: null
+  text: {en: 'Friction with officials and rivals is likelier, and heat or sharp tools need respect.', mr: 'अधिकारी आणि प्रतिस्पर्ध्यांशी घर्षण वाढू शकते, तसेच आग आणि धारदार साधनांशी सावध राहा.', hi: 'अधिकारियों और प्रतिद्वंद्वियों से खटपट बढ़ सकती है, आग और धारदार औज़ार से सावधान रहें।'}
+  action: {en: Put grievances in writing instead of confronting anyone in person., mr: तक्रारी प्रत्यक्ष भांडण्याऐवजी शांतपणे लेखी स्वरूपात मांडा., hi: शिकायत आमने-सामने टकराने के बजाय लिखकर दें।}
+  source: {work: BPHS, chapter: 61, verses: '4', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.sun.rahu
+  when: {ad: sun, pd: rahu}
+  polarity: care
+  themes: [finance, mind]
+  part: null
+  text: {en: 'A heavy, congested feeling and money leaks can cloud judgement, so move slowly on big matters.', mr: 'जडपणा, सर्दी आणि पैशाची गळती निर्णयक्षमता धूसर करू शकते, म्हणून मोठ्या बाबीत सावकाश चला.', hi: 'भारीपन, कफ और धन-रिसाव निर्णय धुँधला कर सकते हैं, इसलिए बड़े मामलों में धीमे चलें।'}
+  action: {en: Do not lend or borrow anything sizeable in these weeks., mr: या आठवड्यांत मोठी रक्कम उसनी देऊ वा घेऊ नका., hi: इन हफ़्तों में बड़ी रकम न उधार दें न लें।}
+  source: {work: BPHS, chapter: 61, verses: '5', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.sun.jupiter
+  when: {ad: sun, pd: jupiter}
+  polarity: good
+  themes: [success, wealth]
+  part: null
+  text: {en: 'A bright, generous window brings victory, gifts and growth for work started now.', mr: 'आता सुरू केलेल्या कामांना विजय, भेटी आणि वाढ देणारी उज्ज्वल, उदार संधी आहे.', hi: 'अभी शुरू किए कामों को जीत, उपहार और बढ़त देने वाली उज्ज्वल, उदार खिड़की है।'}
+  action: {en: Send your proposal or apply for the benefit within this window., mr: या संधीत प्रस्ताव पाठवा किंवा लाभासाठी अर्ज करा., hi: इसी अवसर में प्रस्ताव भेजें या लाभ के लिए आवेदन करें।}
+  source: {work: BPHS, chapter: 61, verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.sun.saturn
+  when: {ad: sun, pd: saturn}
+  polarity: care
+  themes: [finance, property]
+  part: null
+  text: {en: 'Pressure from delays, restless moods and spending can test patience with assets and animals.', mr: 'विलंब, अस्थिर मन आणि खर्चाचा दबाव मालमत्ता व पाळीव प्राण्यांबाबत संयम आजमावू शकतो.', hi: 'देरी, बेचैन मन और खर्च का दबाव संपत्ति और पशुओं के मामले में धैर्य परख सकता है।'}
+  action: {en: Keep maintenance on schedule and delay new investments., mr: देखभाल वेळेवर करा आणि नवी गुंतवणूक लांबवा., hi: रखरखाव समय पर करें और नया निवेश टालें।}
+  source: {work: BPHS, chapter: 61, verses: '7', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.sun.mercury
+  when: {ad: sun, pd: mercury}
+  polarity: good
+  themes: [kin, finance]
+  part: null
+  text: {en: 'Warm relations, good meals and small gains make this an easy stretch for outreach.', mr: 'आपुलकीची नाती, चांगले भोजन आणि लहान लाभ यामुळे संपर्क वाढवायला हा सोपा काळ.', hi: 'मधुर रिश्ते, अच्छा भोजन और छोटे लाभ इसे संपर्क बढ़ाने का सहज समय बनाते हैं।'}
+  action: {en: Invite relatives to share a meal and renew goodwill., mr: नातलगांना जेवायला बोलवा आणि स्नेह वाढवा., hi: रिश्तेदारों को भोजन पर बुलाकर सद्भाव बढ़ाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '8', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.sun.ketu
+  when: {ad: sun, pd: ketu}
+  polarity: care
+  themes: [caution, finance]
+  part: null
+  text: {en: 'A guarded spell where opponents and officials may bother you, so protect money and yourself.', mr: 'विरोधक आणि अधिकारी त्रास देऊ शकणारा दक्षतेचा काळ, म्हणून पैसा आणि स्वतःची काळजी घ्या.', hi: 'विरोधी और अधिकारी परेशान कर सकते हैं ऐसा सतर्कता का समय, इसलिए धन और स्वयं को बचाएँ।'}
+  action: {en: Lock accounts and skip unnecessary confrontations., mr: खाती सुरक्षित करा आणि अनावश्यक संघर्ष टाळा., hi: खाते सुरक्षित करें और बेकार टकराव से बचें।}
+  source: {work: BPHS, chapter: 61, verses: '9', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.sun.venus
+  when: {ad: sun, pd: venus}
+  polarity: mixed
+  themes: [finance]
+  part: null
+  text: {en: 'Steady, ordinary weeks with a modest chance of extra earnings.', mr: साधे स्थिर आठवडे आणि थोड्या अधिक कमाईची शक्यता., hi: सामान्य स्थिर हफ़्ते और थोड़ी अतिरिक्त कमाई की संभावना।}
+  action: {en: Use the calm to close small pending payments., mr: या शांततेत लहान थकीत देणी चुकती करा., hi: इस शांति में छोटे बकाया भुगतान निपटाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '10', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.moon.moon
+  when: {ad: moon, pd: moon}
+  polarity: good
+  themes: [property, honour]
+  part: null
+  text: {en: 'Land, goods, respect from seniors and pleasant food can build up now.', mr: 'आता जमीन, वस्तू, वरिष्ठांचा आदर आणि चांगले भोजन लाभू शकते.', hi: 'अभी भूमि, सामान, वरिष्ठों का आदर और स्वादिष्ट भोजन मिल सकता है।'}
+  action: {en: Take the next step on a property or savings plan., mr: मालमत्ता वा बचत योजनेचे पुढचे पाऊल उचला., hi: संपत्ति या बचत योजना का अगला क़दम रखें।}
+  source: {work: BPHS, chapter: 61, verses: '11', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.moon.mars
+  when: {ad: moon, pd: mars}
+  polarity: mixed
+  themes: [wisdom, rivals]
+  part: null
+  text: {en: 'Clear thinking and popularity rise, along with a rival worth keeping an eye on.', mr: 'स्पष्ट विचार आणि लोकप्रियता वाढते, पण एका प्रतिस्पर्ध्यावर नजर ठेवावी.', hi: 'साफ़ सोच और लोकप्रियता बढ़ती है, पर एक प्रतिद्वंद्वी पर नज़र रखें।'}
+  action: {en: Share plans only with those who have earned your trust., mr: तुमचे बेत फक्त विश्वास कमावलेल्या लोकांनाच सांगा., hi: योजनाएँ केवल भरोसेमंद लोगों से बाँटें।}
+  source: {work: BPHS, chapter: 61, verses: '12', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.moon.rahu
+  when: {ad: moon, pd: rahu}
+  polarity: mixed
+  themes: [finance, caution]
+  part: null
+  text: {en: 'Gains from those in charge are possible, but keep doubtful influences away from your safety.', mr: 'वरिष्ठांकडून लाभ शक्य आहे, पण संशयास्पद संगत सुरक्षेपासून दूर ठेवा.', hi: 'अधिकारियों से लाभ संभव है, पर संदिग्ध संगत को अपनी सुरक्षा से दूर रखें।'}
+  action: {en: Vet any new companion before entering money matters together., mr: सोबत पैशाचे व्यवहार करण्याआधी नव्या साथीदाराची खात्री करा., hi: साथ पैसे का लेन-देन करने से पहले नए साथी को परखें।}
+  source: {work: BPHS, chapter: 61, verses: '13', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.moon.jupiter
+  when: {ad: moon, pd: jupiter}
+  polarity: good
+  themes: [wisdom, honour]
+  part: null
+  text: {en: 'Guidance from a teacher, dignity and gifts of knowledge make this a fine learning time.', mr: 'गुरूंचे मार्गदर्शन, प्रतिष्ठा आणि ज्ञानाच्या भेटीमुळे हा शिकण्याचा उत्तम काळ.', hi: 'गुरु का मार्गदर्शन, गरिमा और ज्ञान के उपहार इसे सीखने का बढ़िया समय बनाते हैं।'}
+  action: {en: Book a session with a mentor or start a course., mr: मार्गदर्शकाची भेट ठरवा किंवा अभ्यासक्रम सुरू करा., hi: गुरु से मुलाक़ात तय करें या कोर्स शुरू करें।}
+  source: {work: BPHS, chapter: 61, verses: '14', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.moon.saturn
+  when: {ad: moon, pd: saturn}
+  polarity: care
+  themes: [finance, reputation]
+  part: null
+  text: {en: 'Acidity, spending and questions about your name may surface for a short time.', mr: 'थोड्या काळासाठी पित्त, खर्च आणि नावाविषयी प्रश्न डोके वर काढू शकतात.', hi: 'थोड़े समय के लिए पित्त, खर्च और नाम पर सवाल उभर सकते हैं।'}
+  action: {en: Eat lightly and answer criticism with documents., mr: हलका आहार घ्या आणि टीकेला कागदपत्रांनी उत्तर द्या., hi: हल्का भोजन लें और आलोचना का जवाब काग़ज़ों से दें।}
+  source: {work: BPHS, chapter: 61, verses: '15', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.moon.mercury
+  when: {ad: moon, pd: mercury}
+  polarity: good
+  themes: [education, children]
+  part: null
+  text: {en: 'A bright patch for exams, a child''s news, vehicles and progress.', mr: 'परीक्षा, संततीची बातमी, वाहन आणि प्रगतीसाठी उज्ज्वल काळ.', hi: 'परीक्षा, संतान की खबर, वाहन और प्रगति के लिए उज्ज्वल समय।'}
+  action: {en: Sit the exam or submit the application now., mr: आता परीक्षा द्या किंवा अर्ज सादर करा., hi: अब परीक्षा दें या आवेदन जमा करें।}
+  source: {work: BPHS, chapter: 61, verses: '16', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.moon.ketu
+  when: {ad: moon, pd: ketu}
+  polarity: care
+  themes: [relationships, mind]
+  part: null
+  text: {en: Friction with religious or learned people and a low mood may visit briefly., mr: विद्वान वा धार्मिक व्यक्तींशी घर्षण आणि खिन्नता थोड्या काळासाठी येऊ शकते., hi: विद्वान या धार्मिक लोगों से खटपट और उदासी थोड़े समय को आ सकती है।}
+  action: {en: Speak humbly to elders and rest when spirits sag., mr: ज्येष्ठांशी नम्रपणे बोला आणि मन खचल्यास विश्रांती घ्या., hi: बड़ों से विनम्रता से बोलें और मन गिरे तो आराम करें।}
+  source: {work: BPHS, chapter: 61, verses: '17', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.moon.venus
+  when: {ad: moon, pd: venus}
+  polarity: good
+  themes: [children, comforts]
+  part: null
+  text: {en: 'Comforts, affection, daughters'' news and friendly ties brighten these days.', mr: 'सुखसोयी, आपुलकी, कन्येविषयीचा आनंद आणि मैत्री हे दिवस उजळवतात.', hi: 'सुविधाएँ, स्नेह, बेटी से जुड़ी खुशी और दोस्ती इन दिनों को रोशन करते हैं।'}
+  action: {en: 'Plan a small, warm gathering for people you care about.', mr: तुमच्या जिवलगांसाठी एक छोटा आपुलकीचा मेळावा आखा., hi: अपने प्रियजनों के लिए छोटी स्नेह-सभा रखें।}
+  source: {work: BPHS, chapter: 61, verses: '18', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.moon.sun
+  when: {ad: moon, pd: sun}
+  polarity: good
+  themes: [success, wealth]
+  part: null
+  text: {en: 'Victories, grain and clothing follow effort, so this is a strong spell to push ahead.', mr: 'कष्टांमागे विजय, धान्य आणि वस्त्रे येतात, म्हणून पुढे झेप घेण्याचा हा बलवान काळ.', hi: 'मेहनत के पीछे जीत, अन्न और वस्त्र आते हैं, इसलिए आगे बढ़ने का यह मज़बूत समय।'}
+  action: {en: Lead the discussion you have prepared for., mr: तुम्ही तयारी केलेल्या चर्चेचे नेतृत्व स्वतः करा., hi: जिस चर्चा की तैयारी है उसका नेतृत्व करें।}
+  source: {work: BPHS, chapter: 61, verses: '19', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mars.mars
+  when: {ad: mars, pd: mars}
+  polarity: care
+  themes: [caution, conflict]
+  part: null
+  text: {en: Rivalry and quarrels can flare and the blood runs hot; choose calm over contest., mr: वैर आणि भांडण भडकू शकतात आणि रक्त तापते; स्पर्धेपेक्षा शांतता निवडा., hi: वैर और झगड़े भड़क सकते हैं और ख़ून गरम रहता है; टकराव के बजाय शांति चुनें।}
+  action: {en: Delay risky physical work and keep hydrated., mr: जोखमीचे अंगमेहनतीचे काम लांबवा आणि भरपूर पाणी प्या., hi: जोखिम वाले शारीरिक काम टालें और पानी पीते रहें।}
+  source: {work: BPHS, chapter: 61, verses: '20', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mars.rahu
+  when: {ad: mars, pd: rahu}
+  polarity: care
+  themes: [finance, property]
+  part: null
+  text: {en: 'Money and control may slip through haste, with tasteless meals and needling from rivals.', mr: 'घाईमुळे पैसा आणि नियंत्रण निसटू शकते, बेचव जेवण आणि प्रतिस्पर्ध्यांच्या टोमण्यांसह.', hi: 'जल्दबाज़ी से धन और नियंत्रण फिसल सकता है, बेस्वाद भोजन और प्रतिद्वंद्वियों के ताने साथ।'}
+  action: {en: Recheck every transfer and cook simple fresh food., mr: प्रत्येक हस्तांतरण पुन्हा तपासा आणि साधे ताजे अन्न शिजवा., hi: हर ट्रांसफ़र दोबारा जाँचें और सादा ताज़ा भोजन पकाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '21', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mars.jupiter
+  when: {ad: mars, pd: jupiter}
+  polarity: care
+  themes: [mind, family]
+  part: null
+  text: {en: 'Foggy judgement, worry over children and stalled wishes call for a slower pace.', mr: 'धूसर निर्णय, मुलांची काळजी आणि अडलेल्या इच्छा सावकाश चालण्याची गरज दाखवतात.', hi: 'धुँधला निर्णय, बच्चों की चिंता और रुकी इच्छाएँ धीमे चलने को कहती हैं।'}
+  action: {en: Make no major promise until your head is clear., mr: मन स्वच्छ होईपर्यंत मोठे वचन देऊ नका., hi: मन साफ़ होने तक बड़ा वादा न करें।}
+  source: {work: BPHS, chapter: 61, verses: '22', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mars.saturn
+  when: {ad: mars, pd: saturn}
+  polarity: care
+  themes: [employer, finance]
+  part: null
+  text: {en: 'Stress at the workplace, money strain and worry about a boss may arise.', mr: 'कार्यालयातील ताण, पैशाचा दबाव आणि वरिष्ठांविषयी काळजी उद्भवू शकते.', hi: 'दफ़्तर का तनाव, धन का दबाव और अधिकारी को लेकर चिंता उठ सकती है।'}
+  action: {en: Keep your tasks documented and your budget tight., mr: कामाची नोंद आणि अंदाजपत्रक काटेकोर ठेवा., hi: काम का लेखा और बजट कसा रखें।}
+  source: {work: BPHS, chapter: 61, verses: '23', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mars.mercury
+  when: {ad: mars, pd: mercury}
+  polarity: care
+  themes: [learning, finance]
+  part: null
+  text: {en: 'Muddled thinking, feverishness and loss of small things or friends can occur.', mr: 'गोंधळलेले विचार, तापासारखे वाटणे आणि लहान वस्तू वा मैत्रीतील तूट होऊ शकते.', hi: 'उलझी सोच, बुखार जैसा लगना और छोटी चीज़ें या दोस्त खोना हो सकता है।'}
+  action: {en: 'Keep a checklist and a spare charger, keys and ledger.', mr: 'कामाची यादी, किल्ल्या आणि नोंदवही यांची दुसरी प्रत ठेवा.', hi: 'काम की सूची, चाबियाँ और बही की अतिरिक्त प्रति रखें।'}
+  source: {work: BPHS, chapter: 61, verses: '24', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mars.ketu
+  when: {ad: mars, pd: ketu}
+  polarity: care
+  themes: [energy, safety]
+  part: null
+  text: {en: 'Low energy, friction with those in charge and sharp objects ask for caution.', mr: 'कमी ऊर्जा, वरिष्ठांशी घर्षण आणि धारदार वस्तू यांसाठी सावधगिरी हवी.', hi: 'कम ऊर्जा, अधिकारियों से खटपट और धारदार चीज़ों से सावधानी चाहिए।'}
+  action: {en: Rest well and hand tools back safely after use., mr: नीट विश्रांती घ्या आणि वापरानंतर अवजारे सुरक्षित ठेवा., hi: अच्छा आराम करें और औज़ार सुरक्षित रखें।}
+  source: {work: BPHS, chapter: 61, verses: '25', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mars.venus
+  when: {ad: mars, pd: venus}
+  polarity: care
+  themes: [digestion, conflict]
+  part: null
+  text: {en: Stomach upsets and unpleasant run-ins may trouble this short stretch., mr: या छोट्या काळात पोटाचा त्रास आणि नकोसे संघर्ष होऊ शकतात., hi: इस छोटे समय में पेट की गड़बड़ी और अप्रिय झड़पें हो सकती हैं।}
+  action: {en: Eat cooked food and step away from provocations., mr: शिजवलेले अन्न खा आणि चिथावणीपासून दूर राहा., hi: पका भोजन खाएँ और उकसावे से दूर रहें।}
+  source: {work: BPHS, chapter: 61, verses: '26', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mars.sun
+  when: {ad: mars, pd: sun}
+  polarity: good
+  themes: [property, friends]
+  part: null
+  text: {en: 'Land and income increase, friends visit and happiness spreads at home.', mr: 'जमीन आणि उत्पन्न वाढते, मित्र भेटायला येतात आणि घरात आनंद पसरतो.', hi: 'भूमि और आय बढ़ती है, मित्र आते हैं और घर में खुशी फैलती है।'}
+  action: {en: Accept visitors and use the goodwill to settle a land matter., mr: पाहुण्यांचे स्वागत करा आणि सदिच्छेचा वापर जमिनीचा प्रश्न मिटवण्यासाठी करा., hi: मेहमानों का स्वागत करें और सद्भाव से भूमि का मामला सुलझाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '27', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mars.moon
+  when: {ad: mars, pd: moon}
+  polarity: good
+  themes: [success, gains]
+  part: null
+  text: {en: 'Gifts from the south, fresh clothing and ventures that reach their goal mark these days.', mr: 'दक्षिणेकडून लाभ, नवी वस्त्रे आणि ध्येय गाठणारे उपक्रम ही या दिवसांची खूण.', hi: 'दक्षिण से लाभ, नए वस्त्र और लक्ष्य तक पहुँचते उद्यम इन दिनों की पहचान हैं।'}
+  action: {en: Push the final step of a task that is nearly done., mr: जवळपास पूर्ण झालेल्या कामाचे शेवटचे पाऊल टाका., hi: लगभग पूरे हो चुके काम का आख़िरी क़दम रखें।}
+  source: {work: BPHS, chapter: 61, verses: '28', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.rahu.rahu
+  when: {ad: rahu, pd: rahu}
+  polarity: care
+  themes: [restraint, safety]
+  part: null
+  text: {en: 'Restrictions, fatigue and hazards around sharp or heavy objects need extra care.', mr: 'निर्बंध, थकवा आणि धारदार वा जड वस्तूंभोवतीचे धोके यासाठी जास्त काळजी घ्या.', hi: 'पाबंदी, थकान और धारदार या भारी वस्तुओं के जोखिम पर अधिक ध्यान दें।'}
+  action: {en: Follow safety rules to the letter and keep schedules light., mr: सुरक्षा नियम काटेकोर पाळा आणि कार्यक्रम हलका ठेवा., hi: सुरक्षा नियम पूरी तरह मानें और कार्यक्रम हल्का रखें।}
+  source: {work: BPHS, chapter: 61, verses: '29', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.rahu.jupiter
+  when: {ad: rahu, pd: jupiter}
+  polarity: good
+  themes: [honour, wealth]
+  part: null
+  text: {en: 'Respect from all sides, vehicles and rising income make a strong window.', mr: 'सर्वांकडून आदर, वाहन आणि वाढते उत्पन्न यामुळे ही बलवान संधी.', hi: 'हर ओर से आदर, वाहन और बढ़ती आय इसे मज़बूत अवसर बनाते हैं।'}
+  action: {en: Ask for the raise or the endorsement now., mr: तुमची पगारवाढ वा शिफारस आताच मागा., hi: वेतन वृद्धि या अनुशंसा अभी माँगें।}
+  source: {work: BPHS, chapter: 61, verses: '30', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.rahu.saturn
+  when: {ad: rahu, pd: saturn}
+  polarity: care
+  themes: [restraint, joints]
+  part: null
+  text: {en: 'Stiffness, confinement and a sense of pressure can dampen spirits for a time.', mr: 'आखडलेपणा, बंधनाची भावना आणि दडपण काही काळ मन खिन्न करू शकतात.', hi: 'अकड़न, बंधन का एहसास और दबाव कुछ समय मन को भारी कर सकते हैं।'}
+  action: {en: Stretch daily and keep legal matters current., mr: रोज अंग ताणा आणि कायदेशीर बाबी अद्ययावत ठेवा., hi: रोज़ अंग खींचें और क़ानूनी काम समय पर रखें।}
+  source: {work: BPHS, chapter: 61, verses: '31', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.rahu.mercury
+  when: {ad: rahu, pd: mercury}
+  polarity: good
+  themes: [partnership, profit]
+  part: null
+  text: {en: 'Gains in ventures, including through a partner, are likely in this short burst.', mr: 'या छोट्या झोतात उपक्रमांतून, विशेषतः जोडीदारामार्फत, लाभ शक्य आहे.', hi: 'इस छोटे झोंके में उद्यमों से, ख़ासकर साथी के ज़रिए, लाभ संभव है।'}
+  action: {en: Include your partner in the next commercial decision., mr: पुढील व्यापारी निर्णयात जोडीदाराला सहभागी करा., hi: अगले कारोबारी निर्णय में साथी को शामिल करें।}
+  source: {work: BPHS, chapter: 61, verses: '32', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.rahu.ketu
+  when: {ad: rahu, pd: ketu}
+  polarity: care
+  themes: [clarity, conflict]
+  part: null
+  text: {en: 'Judgement can blur, obstacles pile up and tempers fray, so keep matters simple.', mr: 'निर्णय धूसर होऊ शकतो, अडथळे वाढतात आणि राग अनावर होतो, म्हणून गोष्टी साध्या ठेवा.', hi: 'निर्णय धुँधला, रुकावटें बढ़ती और धैर्य टूटता है, इसलिए बातें सरल रखें।'}
+  action: {en: Review plans with a friend before acting., mr: कोणतीही कृती करण्याआधी मित्रासोबत योजना तपासा., hi: अमल से पहले मित्र के साथ योजना जाँचें।}
+  source: {work: BPHS, chapter: 61, verses: '33', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.rahu.venus
+  when: {ad: rahu, pd: venus}
+  polarity: care
+  themes: [family, food]
+  part: null
+  text: {en: 'Plain meals, grief at home and lost conveniences call for gentleness with yourself.', mr: 'साधे अन्न, घरातील दुःख आणि गमावलेल्या सोयींमुळे स्वतःशी प्रेमळपणा हवा.', hi: 'सादा भोजन, घर का दुख और खोई सुविधाएँ अपने प्रति कोमलता माँगती हैं।'}
+  action: {en: Lean on family and keep your vehicle serviced., mr: कुटुंबाचा आधार घ्या आणि वाहनाची देखभाल करा., hi: परिवार का सहारा लें और वाहन की सर्विस कराएँ।}
+  source: {work: BPHS, chapter: 61, verses: '34', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.rahu.sun
+  when: {ad: rahu, pd: sun}
+  polarity: care
+  themes: [family, safety]
+  part: null
+  text: {en: 'Fever, opposition and worry about children can crowd the calendar briefly.', mr: 'ताप, विरोध आणि मुलांची काळजी थोड्या काळासाठी दिवस भरून टाकू शकतात.', hi: 'बुखार, विरोध और बच्चों की चिंता थोड़े समय दिनचर्या घेर सकते हैं।'}
+  action: {en: Keep a first-aid kit ready and ask a neighbour for backup., mr: प्रथमोपचार पेटी तयार ठेवा आणि शेजाऱ्याची मदत पक्की करा., hi: प्राथमिक उपचार किट तैयार रखें और पड़ोसी का सहारा पक्का करें।}
+  source: {work: BPHS, chapter: 61, verses: '35', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.rahu.moon
+  when: {ad: rahu, pd: moon}
+  polarity: care
+  themes: [mind, reputation]
+  part: null
+  text: {en: 'Worry, gossip and concern for a father figure may stir restless thoughts.', mr: 'काळजी, कुजबुज आणि वडीलधाऱ्यांची चिंता अस्वस्थ विचार जागवू शकतात.', hi: 'चिंता, अफ़वाह और पिता-तुल्य की फ़िक्र बेचैन विचार जगा सकती है।'}
+  action: {en: Call your father or a mentor and ignore hearsay., mr: वडील वा गुरूंना फोन करा आणि ऐकीव गोष्टींकडे दुर्लक्ष करा., hi: पिता या गुरु को फ़ोन करें और सुनी-सुनाई बातें अनदेखी करें।}
+  source: {work: BPHS, chapter: 61, verses: '36', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.rahu.mars
+  when: {ad: rahu, pd: mars}
+  polarity: care
+  themes: [body, finance]
+  part: null
+  text: {en: 'Skin or blood complaints, bites and money strain may show for a short while.', mr: 'थोड्या काळासाठी त्वचा वा रक्ताच्या तक्रारी, दंश आणि पैशाचा ताण दिसू शकतो.', hi: 'थोड़े समय के लिए त्वचा या रक्त की तकलीफ़, डंक और धन-तनाव दिख सकता है।'}
+  action: {en: Keep wounds clean and see a doctor if one does not settle., mr: जखम स्वच्छ ठेवा आणि बरी न वाटल्यास डॉक्टरांना दाखवा., hi: घाव साफ़ रखें और आराम न मिले तो डॉक्टर को दिखाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '37', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.jupiter.jupiter
+  when: {ad: jupiter, pd: jupiter}
+  polarity: good
+  themes: [wealth, prosperity]
+  part: null
+  text: {en: 'Gold, growth of means and a confident mood favour long-term decisions.', mr: 'सोने, साधनवृद्धी आणि आत्मविश्वासी मनःस्थिती दीर्घकालीन निर्णयांना अनुकूल.', hi: 'सोना, साधनों की बढ़त और आत्मविश्वासी मन लंबी अवधि के निर्णय के अनुकूल हैं।'}
+  action: {en: Set a saving target and start it this week., mr: बचतीचे ध्येय ठरवा आणि याच आठवड्यात सुरू करा., hi: बचत का लक्ष्य तय करें और इसी हफ़्ते शुरू करें।}
+  source: {work: BPHS, chapter: 61, verses: '38', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.jupiter.saturn
+  when: {ad: jupiter, pd: saturn}
+  polarity: good
+  themes: [land, vehicles]
+  part: null
+  text: {en: 'Land, conveyances and stores of grain may expand.', mr: 'जमीन, वाहने आणि धान्यसाठा वाढू शकतो.', hi: 'भूमि, वाहन और अन्न-भंडार बढ़ सकते हैं।'}
+  action: {en: Complete the paperwork for an asset you want to add., mr: हव्या त्या मालमत्तेची कागदपत्रे पूर्ण करा., hi: जो संपत्ति जोड़नी है उसके काग़ज़ पूरे करें।}
+  source: {work: BPHS, chapter: 61, verses: '39', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.jupiter.mercury
+  when: {ad: jupiter, pd: mercury}
+  polarity: good
+  themes: [education, friends]
+  part: null
+  text: {en: 'Study succeeds, gems of knowledge and friendly visits follow.', mr: 'अभ्यासात यश, ज्ञानाची रत्ने आणि मित्रांच्या भेटी लाभतात.', hi: 'पढ़ाई में सफलता, ज्ञान के मोती और मित्रों का आना मिलता है।'}
+  action: {en: Schedule a revision plan and share notes with a friend., mr: उजळणीचा आराखडा करा आणि नोंदी मित्राशी वाटा., hi: दोहराने की योजना बनाएँ और नोट्स मित्र से साझा करें।}
+  source: {work: BPHS, chapter: 61, verses: '40', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.jupiter.ketu
+  when: {ad: jupiter, pd: ketu}
+  polarity: care
+  themes: [safety, water]
+  part: null
+  text: {en: Water and unattended belongings deserve caution now., mr: आता पाणी आणि लक्ष न दिलेले सामान यांबाबत सावध राहा., hi: अभी पानी और बिना निगरानी के सामान से सावधान रहें।}
+  action: {en: Skip risky swimming and lock your bags., mr: धोक्याचे पोहणे टाळा आणि बॅगा कुलूपबंद ठेवा., hi: जोखिम भरी तैराकी टालें और बैग पर ताला रखें।}
+  source: {work: BPHS, chapter: 61, verses: '41', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.jupiter.venus
+  when: {ad: jupiter, pd: venus}
+  polarity: good
+  themes: [learning, wealth]
+  part: null
+  text: {en: 'Several kinds of learning, finery and contentment can come together.', mr: 'अनेक प्रकारची विद्या, वैभव आणि समाधान एकत्र येऊ शकतात.', hi: 'कई तरह की विद्या, वैभव और संतोष साथ आ सकते हैं।'}
+  action: {en: Take up one refined skill that brings you joy., mr: आनंद देणारे एक कलात्मक कौशल्य शिका., hi: आनंद देने वाला एक कलात्मक हुनर सीखें।}
+  source: {work: BPHS, chapter: 61, verses: '42', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.jupiter.sun
+  when: {ad: jupiter, pd: sun}
+  polarity: good
+  themes: [parents, honour]
+  part: null
+  text: {en: 'Support from officials, friends and parents earns respect wherever you go.', mr: 'अधिकारी, मित्र आणि आई-वडिलांचा आधार सर्वत्र आदर मिळवून देतो.', hi: 'अधिकारी, मित्र और माता-पिता का साथ हर जगह आदर दिलाता है।'}
+  action: {en: Ask a parent or patron for the introduction you need., mr: गरजेच्या ओळखीसाठी आई-वडील वा आश्रयदात्याची मदत मागा., hi: ज़रूरी परिचय के लिए माता-पिता या संरक्षक से मदद माँगें।}
+  source: {work: BPHS, chapter: 61, verses: '43', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.jupiter.moon
+  when: {ad: jupiter, pd: moon}
+  polarity: good
+  themes: [wealth, vehicles]
+  part: null
+  text: {en: 'Calm, productive days with money, conveyance and successful ventures.', mr: 'पैसा, वाहन आणि यशस्वी उपक्रमांसह शांत, फलदायी दिवस.', hi: 'धन, वाहन और सफल उद्यमों के साथ शांत, फलदायी दिन।'}
+  action: {en: Close the deal you have been negotiating., mr: सध्या वाटाघाटीत असलेला व्यवहार आता पूर्ण करा., hi: जिस सौदे पर बात चल रही है उसे पूरा करें।}
+  source: {work: BPHS, chapter: 61, verses: '44', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.jupiter.mars
+  when: {ad: jupiter, pd: mars}
+  polarity: care
+  themes: [digestion, safety]
+  part: null
+  text: {en: 'Burning stomach, indigestion and arguments can disturb this short stretch.', mr: 'या छोट्या काळात जळजळ, अपचन आणि वाद त्रास देऊ शकतात.', hi: 'इस छोटे समय में जलन, अपच और बहस सता सकती है।'}
+  action: {en: Avoid spicy late meals and handle tools carefully., mr: रात्री उशिरा तिखट जेवण टाळा आणि साधने जपून हाताळा., hi: रात देर से तीखा भोजन न करें और औज़ार सँभालकर चलाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '45', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.jupiter.rahu
+  when: {ad: jupiter, pd: rahu}
+  polarity: care
+  themes: [relationships, finance]
+  part: null
+  text: {en: Clashes with difficult people can cost money and peace., mr: त्रासदायक व्यक्तींशी संघर्ष पैसा आणि शांती दोन्ही घालवू शकतो., hi: कठिन लोगों से टकराव धन और शांति दोनों ले सकता है।}
+  action: {en: Keep distance from quarrelsome dealings and put terms in writing., mr: भांडखोर व्यवहारांपासून दूर राहा आणि अटी लिहून ठेवा., hi: झगड़ालू सौदों से दूरी रखें और शर्तें लिखें।}
+  source: {work: BPHS, chapter: 61, verses: '46', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.saturn.saturn
+  when: {ad: saturn, pd: saturn}
+  polarity: care
+  themes: [health, conflict]
+  part: null
+  text: {en: 'Weariness, quarrels and trouble with staff may weigh on a slow spell.', mr: 'संथ काळात थकवा, भांडणे आणि कामगारांशी अडचण जड वाटू शकते.', hi: 'धीमे समय में थकान, झगड़े और कर्मचारियों से दिक्कत भारी लग सकती है।'}
+  action: {en: Pay your helpers promptly and rest before arguing., mr: सहायकांचे देणे लवकर द्या आणि वादाआधी विश्रांती घ्या., hi: सहायकों का भुगतान तुरंत करें और बहस से पहले आराम करें।}
+  source: {work: BPHS, chapter: 61, verses: '47', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.saturn.mercury
+  when: {ad: saturn, pd: mercury}
+  polarity: care
+  themes: [clarity, food]
+  part: null
+  text: {en: Foggy thinking and worry about money or food supplies can mislead you., mr: धूसर विचार आणि पैसा वा अन्नसाठ्याची चिंता दिशाभूल करू शकते., hi: धुँधली सोच और धन या राशन की चिंता गुमराह कर सकती है।}
+  action: {en: Plan groceries and bills a month ahead., mr: महिन्याभराचा किराणा आणि बिले आधीच आखा., hi: महीने भर का राशन और बिल पहले से तय करें।}
+  source: {work: BPHS, chapter: 61, verses: '48', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.saturn.ketu
+  when: {ad: saturn, pd: ketu}
+  polarity: care
+  themes: [restraint, energy]
+  part: null
+  text: {en: 'A sense of being fenced in, low shine and hunger for rest may show.', mr: 'कोंडल्याची भावना, निस्तेजपणा आणि विश्रांतीची भूक दिसू शकते.', hi: 'घिरे होने का एहसास, फीकापन और आराम की भूख दिख सकती है।'}
+  action: {en: Block out a free day and nourish yourself well., mr: एक मोकळा दिवस राखा आणि पोषक आहार घ्या., hi: एक खाली दिन रखें और पोषक भोजन लें।}
+  source: {work: BPHS, chapter: 61, verses: '49', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.saturn.venus
+  when: {ad: saturn, pd: venus}
+  polarity: good
+  themes: [wishes, family]
+  part: null
+  text: {en: 'Wishes come true, the family thrives and ventures pay off.', mr: 'इच्छा पूर्ण होतात, कुटुंब बहरते आणि उपक्रम फळतात.', hi: 'इच्छाएँ पूरी होती हैं, परिवार फलता है और उद्यम फल देते हैं।'}
+  action: {en: Begin the joint venture you have been discussing at home., mr: घरी चर्चिलेला संयुक्त उपक्रम सुरू करा., hi: घर में चर्चित साझा काम शुरू करें।}
+  source: {work: BPHS, chapter: 61, verses: '50', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.saturn.sun
+  when: {ad: saturn, pd: sun}
+  polarity: mixed
+  themes: [authority, family]
+  part: null
+  text: {en: A grant of authority may arrive along with home friction and feverishness., mr: 'अधिकारप्राप्ती होऊ शकते, सोबत घरातील घर्षण आणि तापासारखे वाटणे.', hi: 'अधिकार मिल सकता है, साथ में घर की खटपट और बुखार जैसा लगना।'}
+  action: {en: Keep evenings free for family and rest a little., mr: संध्याकाळ कुटुंबासाठी राखा आणि थोडी विश्रांती घ्या., hi: शाम परिवार के लिए रखें और थोड़ा आराम करें।}
+  source: {work: BPHS, chapter: 61, verses: '51', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.saturn.moon
+  when: {ad: saturn, pd: moon}
+  polarity: mixed
+  themes: [venture, spending]
+  part: null
+  text: {en: A clever idea may take shape at a high cost and with tiring social demands., mr: 'हुशार कल्पना आकार घेऊ शकते, मात्र मोठा खर्च आणि थकवणाऱ्या सामाजिक मागण्यांसह.', hi: 'चतुर विचार आकार ले सकता है, पर बड़े खर्च और थकाने वाली सामाजिक माँगों के साथ।'}
+  action: {en: Cost the new venture before announcing it., mr: नव्या उपक्रमाचा खर्च मांडूनच घोषणा करा., hi: नए काम की लागत आँककर ही घोषणा करें।}
+  source: {work: BPHS, chapter: 61, verses: '52', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.saturn.mars
+  when: {ad: saturn, pd: mars}
+  polarity: care
+  themes: [courage, safety]
+  part: null
+  text: {en: 'Courage sags, with worry for a child and hazards from fire or bile.', mr: 'धैर्य खचते, मुलांची काळजी आणि आग वा पित्ताचा त्रास होऊ शकतो.', hi: 'साहस ढलता है, बच्चे की चिंता और आग या पित्त का जोखिम रहता है।'}
+  action: {en: Check the stove and rest before pushing through fatigue., mr: चुलीकडे लक्ष द्या आणि थकवा टाळून ताण घेण्याआधी विश्रांती घ्या., hi: चूल्हा जाँचें और थकान में ज़ोर लगाने से पहले आराम करें।}
+  source: {work: BPHS, chapter: 61, verses: '53', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.saturn.rahu
+  when: {ad: saturn, pd: rahu}
+  polarity: care
+  themes: [finance, relocation]
+  part: null
+  text: {en: 'Money, goods or land may slip away, and a far move may be discussed.', mr: 'पैसा, वस्तू वा जमीन निसटू शकते आणि दूर जाण्याची चर्चा होऊ शकते.', hi: 'धन, सामान या भूमि फिसल सकती है और दूर जाने की बात उठ सकती है।'}
+  action: {en: Get written advice before moving or selling anything., mr: स्थलांतर वा विक्रीआधी लेखी सल्ला घ्या., hi: स्थानांतरण या बिक्री से पहले लिखित सलाह लें।}
+  source: {work: BPHS, chapter: 61, verses: '54', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.saturn.jupiter
+  when: {ad: saturn, pd: jupiter}
+  polarity: care
+  themes: [relationships, spending]
+  part: null
+  text: {en: 'Arguments, especially around money with a woman in your life, need gentle handling.', mr: 'वाद, विशेषतः जीवनातील स्त्रीसोबत पैशावरून होणारे, नरमीने हाताळा.', hi: 'बहस, ख़ासकर जीवन में किसी महिला से धन को लेकर, नरमी से सँभालें।'}
+  action: {en: Listen fully before answering any money complaint., mr: पैशाची तक्रार पूर्ण ऐकल्यावरच उत्तर द्या., hi: धन की शिकायत पूरी सुनकर ही जवाब दें।}
+  source: {work: BPHS, chapter: 61, verses: '55', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mercury.mercury
+  when: {ad: mercury, pd: mercury}
+  polarity: good
+  themes: [intelligence, wealth]
+  part: null
+  text: {en: 'Sharp thinking brings learning, money and new clothes.', mr: 'तल्लख विचार विद्या, धन आणि नवी वस्त्रे देतो.', hi: 'तेज़ सोच विद्या, धन और नए वस्त्र देती है।'}
+  action: {en: Tackle the toughest analysis while your mind is sharp., mr: मन तल्लख असताना सर्वात अवघड विश्लेषण हाती घ्या., hi: मन तेज़ हो तब सबसे कठिन विश्लेषण निपटाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '56', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mercury.ketu
+  when: {ad: mercury, pd: ketu}
+  polarity: care
+  themes: [digestion, eyes]
+  part: null
+  text: {en: 'Plain food, upset stomach and eye strain ask for care of the body.', mr: 'साधा आहार, पोटाचा त्रास आणि डोळ्यांचा ताण शरीराकडे लक्ष मागतो.', hi: 'सादा भोजन, पेट की गड़बड़ी और आँखों का तनाव शरीर पर ध्यान माँगते हैं।'}
+  action: {en: 'Take screen breaks and favour light, warm meals.', mr: पडद्यापासून विराम घ्या आणि हलके गरम जेवण घ्या., hi: स्क्रीन से विराम लें और हल्का गर्म भोजन करें।}
+  source: {work: BPHS, chapter: 61, verses: '57', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mercury.venus
+  when: {ad: mercury, pd: venus}
+  polarity: mixed
+  themes: [authority, north]
+  part: null
+  text: {en: 'Authority or gains from a northern side may come, with a small loss to watch.', mr: 'उत्तरेकडून अधिकार वा लाभ येऊ शकतो, थोड्या नुकसानीकडे लक्ष ठेवा.', hi: 'उत्तर की ओर से अधिकार या लाभ आ सकता है, छोटी हानि पर नज़र रखें।'}
+  action: {en: Accept the new charge but list every asset handed to you., mr: नवी जबाबदारी स्वीकारा पण सुपूर्द वस्तूंची यादी करा., hi: नई ज़िम्मेदारी लें पर मिले सामान की सूची बनाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '58', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mercury.sun
+  when: {ad: mercury, pd: sun}
+  polarity: care
+  themes: [confidence, heart]
+  part: null
+  text: {en: Dimmed confidence and a heavy heart may follow overwork., mr: अतिश्रमानंतर आत्मविश्वास कमी आणि मन जड होऊ शकते., hi: अधिक काम के बाद आत्मविश्वास कम और मन भारी हो सकता है।}
+  action: {en: Cut one task and report any chest discomfort to a doctor., mr: एक काम कमी करा आणि छातीतील त्रास डॉक्टरांना सांगा., hi: एक काम घटाएँ और सीने की तकलीफ़ डॉक्टर को बताएँ।}
+  source: {work: BPHS, chapter: 61, verses: '59', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mercury.moon
+  when: {ad: mercury, pd: moon}
+  polarity: good
+  themes: [marriage, prosperity]
+  part: null
+  text: {en: 'Marriage talk, a daughter''s arrival, wealth and all-round pleasure.', mr: 'विवाहाची बोलणी, मुलीचे आगमन, धन आणि सर्वांगीण आनंद.', hi: 'विवाह की बातें, बेटी का आगमन, धन और चौतरफ़ा आनंद।'}
+  action: {en: Take the engagement or household step you have planned., mr: ठरवलेले साखरपुडा वा घरगुती पाऊल उचला., hi: तय की हुई सगाई या घरेलू क़दम उठाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '60', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mercury.mars
+  when: {ad: mercury, pd: mars}
+  polarity: mixed
+  themes: [faith, safety]
+  part: null
+  text: {en: 'Religious feeling and wealth grow, but fire and rivals need watching.', mr: 'धार्मिक भावना आणि धन वाढते, मात्र आग व प्रतिस्पर्ध्यांवर नजर ठेवा.', hi: 'धार्मिक भाव और धन बढ़ते हैं, पर आग और प्रतिद्वंद्वियों पर नज़र रखें।'}
+  action: {en: Make your offering or gift and check your electrical fittings., mr: दान वा भेट द्या आणि विद्युत जोडणी तपासा., hi: दान या भेंट दें और बिजली के जोड़ जाँचें।}
+  source: {work: BPHS, chapter: 61, verses: '61', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mercury.rahu
+  when: {ad: mercury, pd: rahu}
+  polarity: care
+  themes: [relationships, authority]
+  part: null
+  text: {en: Disputes with a woman close to you or with officials may surface., mr: जवळच्या स्त्रीशी वा अधिकाऱ्यांशी वाद डोके वर काढू शकतो., hi: किसी निकट महिला या अधिकारियों से विवाद उभर सकता है।}
+  action: {en: Stay factual and do not answer while upset., mr: तथ्यांवर राहा आणि अस्वस्थ असताना उत्तर देऊ नका., hi: तथ्य पर रहें और बेचैनी में जवाब न दें।}
+  source: {work: BPHS, chapter: 61, verses: '62', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mercury.jupiter
+  when: {ad: mercury, pd: jupiter}
+  polarity: good
+  themes: [honour, education]
+  part: null
+  text: {en: 'Honour, authority and study flourish, a fine time to present yourself.', mr: 'सन्मान, अधिकार आणि विद्या बहरतात, स्वतःला सादर करण्याचा उत्तम काळ.', hi: 'सम्मान, अधिकार और विद्या फलते हैं, स्वयं को प्रस्तुत करने का अच्छा समय।'}
+  action: {en: Make your case to decision makers now., mr: निर्णय घेणाऱ्यांसमोर आता तुमची बाजू मांडा., hi: निर्णय लेने वालों के सामने अभी अपना पक्ष रखें।}
+  source: {work: BPHS, chapter: 61, verses: '63', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.mercury.saturn
+  when: {ad: mercury, pd: saturn}
+  polarity: care
+  themes: [body, finance]
+  part: null
+  text: {en: 'Aches, bilious upsets and money loss may disturb a few weeks.', mr: 'काही आठवडे अंगदुखी, पित्त आणि पैशाचे नुकसान त्रास देऊ शकते.', hi: 'कुछ हफ़्ते बदन-दर्द, पित्त और धन-हानि सता सकती है।'}
+  action: {en: Warm up before exertion and track your spending., mr: श्रमाआधी अंग गरम करा आणि खर्च नोंदवा., hi: मेहनत से पहले अंग गर्म करें और खर्च लिखें।}
+  source: {work: BPHS, chapter: 61, verses: '64', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.ketu.ketu
+  when: {ad: ketu, pd: ketu}
+  polarity: care
+  themes: [travel, finance]
+  part: null
+  text: {en: 'Sudden upsets, distant moves and leaking money call for calm planning.', mr: 'अचानक धक्के, दूरचे स्थलांतर आणि पैशाची गळती शांत नियोजन मागतात.', hi: 'अचानक झटके, दूर का स्थानांतरण और धन-रिसाव शांत योजना माँगते हैं।'}
+  action: {en: Keep a reserve and confirm bookings before you travel., mr: राखीव निधी ठेवा आणि प्रवासाआधी आरक्षण पक्के करा., hi: आपात निधि रखें और यात्रा से पहले आरक्षण पक्का करें।}
+  source: {work: BPHS, chapter: 61, verses: '65', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.ketu.venus
+  when: {ad: ketu, pd: venus}
+  polarity: care
+  themes: [finance, eyes]
+  part: null
+  text: {en: 'Money strain with outsiders, sore eyes and headache can appear.', mr: 'परक्यांसोबत पैशाचा ताण, डोळे दुखणे आणि डोकेदुखी होऊ शकते.', hi: 'बाहरी लोगों से धन-तनाव, आँखों में दर्द और सिरदर्द हो सकता है।'}
+  action: {en: Read contracts with outsiders twice and rest your eyes., mr: परक्यांशी करार दोनदा वाचा आणि डोळ्यांना विश्रांती द्या., hi: बाहरी से अनुबंध दो बार पढ़ें और आँखों को आराम दें।}
+  source: {work: BPHS, chapter: 61, verses: '66', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.ketu.sun
+  when: {ad: ketu, pd: sun}
+  polarity: care
+  themes: [friends, conflict]
+  part: null
+  text: {en: Friends may turn argumentative and a contest may feel lost for now., mr: मित्र वादग्रस्त होऊ शकतात आणि सध्या स्पर्धेत मागे पडल्यासारखे वाटू शकते., hi: मित्र बहस पर उतर सकते हैं और फ़िलहाल मुक़ाबला हाथ से जाता लग सकता है।}
+  action: {en: Let the point go and rebuild the friendship later., mr: मुद्दा सोडून द्या आणि मैत्री नंतर सावरा., hi: बात छोड़ दें और दोस्ती बाद में सँवारें।}
+  source: {work: BPHS, chapter: 61, verses: '67', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.ketu.moon
+  when: {ad: ketu, pd: moon}
+  polarity: care
+  themes: [digestion, clarity]
+  part: null
+  text: {en: 'Upset stomach, mix-ups and wasted provisions can happen.', mr: 'पोटाचा त्रास, गैरसमज आणि साठ्याचे नुकसान होऊ शकते.', hi: 'पेट की गड़बड़ी, ग़लतफ़हमी और राशन की बर्बादी हो सकती है।'}
+  action: {en: Confirm instructions in writing and store food properly., mr: सूचना लेखी पक्क्या करा आणि अन्न नीट साठवा., hi: निर्देश लिखकर पक्के करें और भोजन ठीक से रखें।}
+  source: {work: BPHS, chapter: 61, verses: '68', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.ketu.mars
+  when: {ad: ketu, pd: mars}
+  polarity: care
+  themes: [safety, rivals]
+  part: null
+  text: {en: 'Cuts, burns and trouble from hostile people are the risk in these weeks.', mr: 'या आठवड्यांत कापणे, भाजणे आणि शत्रुत्व बाळगणाऱ्यांचा त्रास होऊ शकतो.', hi: 'इन हफ़्तों में कटना, जलना और बैर रखने वालों से परेशानी का जोखिम है।'}
+  action: {en: Keep away from disputes and use guards on tools., mr: वादापासून दूर राहा आणि अवजारांवर संरक्षक लावा., hi: विवाद से दूर रहें और औज़ारों पर गार्ड लगाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '69', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.ketu.rahu
+  when: {ad: ketu, pd: rahu}
+  polarity: care
+  themes: [relationships, safety]
+  part: null
+  text: {en: Difficulty around women or rivals and troublesome subordinates may arise., mr: स्त्रियांशी वा प्रतिस्पर्ध्यांशी अडचण आणि त्रासदायक हाताखालील लोक उद्भवू शकतात., hi: महिलाओं या प्रतिद्वंद्वियों से दिक्कत और परेशान करने वाले अधीनस्थ उभर सकते हैं।}
+  action: {en: Define duties clearly and behave with plain respect., mr: कर्तव्ये स्पष्ट ठरवा आणि साध्या आदराने वागा., hi: कर्तव्य साफ़ तय करें और सीधे आदर से पेश आएँ।}
+  source: {work: BPHS, chapter: 61, verses: '70', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.ketu.jupiter
+  when: {ad: ketu, pd: jupiter}
+  polarity: care
+  themes: [friends, finance]
+  part: null
+  text: {en: 'Losses of friends, money or garments and talk at home may sting.', mr: 'मित्र, पैसा वा वस्त्रांचे नुकसान आणि घरातील कुजबुज टोचू शकते.', hi: 'मित्र, धन या वस्त्र की हानि और घर की कानाफूसी चुभ सकती है।'}
+  action: {en: Keep an inventory and give gossip no reply., mr: वस्तूंची नोंद ठेवा आणि कुजबुजीला उत्तर देऊ नका., hi: सामान की सूची रखें और कानाफूसी का जवाब न दें।}
+  source: {work: BPHS, chapter: 61, verses: '71', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.ketu.saturn
+  when: {ad: ketu, pd: saturn}
+  polarity: care
+  themes: [animals, body]
+  part: null
+  text: {en: 'Stock or pets and friends need care, and gains stay very small.', mr: 'पाळीव प्राणी आणि मित्रांची काळजी घ्या, लाभ मात्र अल्प राहतो.', hi: 'पालतू पशु और मित्रों का ध्यान रखें, लाभ बहुत थोड़ा रहता है।'}
+  action: {en: Visit the vet and check on a friend who is unwell., mr: पशुवैद्यांकडे जा आणि आजारी मित्राची चौकशी करा., hi: पशु चिकित्सक के पास जाएँ और अस्वस्थ मित्र का हाल पूछें।}
+  source: {work: BPHS, chapter: 61, verses: '72', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.ketu.mercury
+  when: {ad: ketu, pd: mercury}
+  polarity: care
+  themes: [learning, clarity]
+  part: null
+  text: {en: 'Lessons may not stick and efforts may miss, so revise the basics.', mr: 'अभ्यास लक्षात न राहणे आणि प्रयत्न चुकणे शक्य आहे, म्हणून पायाची उजळणी करा.', hi: 'पाठ याद न रहना और प्रयास चूकना संभव है, इसलिए बुनियाद दोहराएँ।'}
+  action: {en: Retest your work and ask a tutor to check it., mr: काम पुन्हा तपासा आणि शिक्षकांकडून पडताळून घ्या., hi: काम दोबारा जाँचें और शिक्षक से परखवाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '73', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.venus.venus
+  when: {ad: venus, pd: venus}
+  polarity: good
+  themes: [comforts, love]
+  part: null
+  text: {en: 'White clothes, vehicles, gems and pleasant company arrive.', mr: 'शुभ्र वस्त्रे, वाहन, रत्ने आणि आनंददायी सहवास लाभतो.', hi: 'श्वेत वस्त्र, वाहन, गहने और सुखद साथ मिलता है।'}
+  action: {en: Treat your partner and yourself to something modest., mr: जोडीदार आणि स्वतःसाठी माफक आनंद घ्या., hi: साथी और अपने लिए कोई सादा आनंद लें।}
+  source: {work: BPHS, chapter: 61, verses: '74', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.venus.sun
+  when: {ad: venus, pd: sun}
+  polarity: care
+  themes: [body, authority]
+  part: null
+  text: {en: 'Feverish aches, headache and friction with officials bring small gains only.', mr: 'तापासारखी अंगदुखी, डोकेदुखी आणि अधिकाऱ्यांशी घर्षण यांत लाभ थोडाच.', hi: 'बुखार जैसा दर्द, सिरदर्द और अधिकारियों से खटपट में लाभ थोड़ा ही।'}
+  action: {en: Rest your head and keep your replies to officials brief., mr: डोक्याला विश्रांती द्या आणि अधिकाऱ्यांना थोडक्यात उत्तर द्या., hi: सिर को आराम दें और अधिकारियों को संक्षिप्त जवाब दें।}
+  source: {work: BPHS, chapter: 61, verses: '75', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.venus.moon
+  when: {ad: venus, pd: moon}
+  polarity: good
+  themes: [family, honour]
+  part: null
+  text: {en: 'A daughter''s news, gifts from leaders and a grant of authority are possible.', mr: 'लेकीची आनंदवार्ता, वरिष्ठांकडून भेट आणि अधिकार मिळणे शक्य आहे.', hi: 'बेटी की खुशखबर, बड़ों से उपहार और अधिकार मिलना संभव है।'}
+  action: {en: Celebrate the news and accept the duty offered., mr: आनंद साजरा करा आणि देऊ केलेली जबाबदारी स्वीकारा., hi: खुशी मनाएँ और दी गई ज़िम्मेदारी स्वीकारें।}
+  source: {work: BPHS, chapter: 61, verses: '76', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.venus.mars
+  when: {ad: venus, pd: mars}
+  polarity: care
+  themes: [body, conflict]
+  part: null
+  text: {en: 'Heat in the blood, bile and quarrels of many kinds can flare.', mr: 'रक्तातील उष्णता, पित्त आणि विविध भांडणे भडकू शकतात.', hi: 'ख़ून की गर्मी, पित्त और तरह-तरह के झगड़े भड़क सकते हैं।'}
+  action: {en: 'Drink water, skip fried food and walk away from quarrels.', mr: 'पाणी प्या, तळलेले पदार्थ टाळा आणि भांडणातून बाजूला व्हा.', hi: 'पानी पिएँ, तला भोजन छोड़ें और झगड़े से हट जाएँ।'}
+  source: {work: BPHS, chapter: 61, verses: '77', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.venus.rahu
+  when: {ad: venus, pd: rahu}
+  polarity: care
+  themes: [marriage, authority]
+  part: null
+  text: {en: 'Tension with a spouse, risk and trouble from rivals or authority may arise.', mr: 'जोडीदाराशी तणाव, जोखीम आणि प्रतिस्पर्धी वा अधिकाऱ्यांचा त्रास होऊ शकतो.', hi: 'जीवनसाथी से तनाव, जोखिम और प्रतिद्वंद्वी या अधिकारी से परेशानी हो सकती है।'}
+  action: {en: Spend a calm evening with your spouse and avoid big risks., mr: जोडीदारासोबत शांत संध्याकाळ घालवा आणि मोठी जोखीम टाळा., hi: जीवनसाथी के साथ शांत शाम बिताएँ और बड़े जोखिम टालें।}
+  source: {work: BPHS, chapter: 61, verses: '78', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.venus.jupiter
+  when: {ad: venus, pd: jupiter}
+  polarity: good
+  themes: [wealth, luxury]
+  part: null
+  text: {en: 'Kingly gains in wealth, ornaments and vehicles can open up.', mr: 'धन, दागिने आणि वाहनांचे राजेशाही लाभ खुलू शकतात.', hi: 'धन, आभूषण और वाहन के राजसी लाभ खुल सकते हैं।'}
+  action: {en: Use this lucky spell for your most important request., mr: हा भाग्यदायी काळ सर्वात महत्त्वाच्या मागणीसाठी वापरा., hi: इस भाग्यशाली समय का उपयोग सबसे अहम माँग के लिए करें।}
+  source: {work: BPHS, chapter: 61, verses: '79', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.venus.saturn
+  when: {ad: venus, pd: saturn}
+  polarity: mixed
+  themes: [trade, body]
+  part: null
+  text: {en: 'Trade in animals, iron or grain may bring goods, with bodily aches.', mr: 'पशू, लोखंड वा धान्याच्या व्यापारातून वस्तू मिळू शकतात, सोबत अंगदुखी.', hi: 'पशु, लोहा या अन्न के व्यापार से सामान मिल सकता है, साथ में बदन-दर्द।'}
+  action: {en: Lift with care and record what you acquire., mr: जड वस्तू जपून उचला आणि मिळालेल्याची नोंद ठेवा., hi: भारी सामान सावधानी से उठाएँ और जो मिले उसका लेखा रखें।}
+  source: {work: BPHS, chapter: 61, verses: '80', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.venus.mercury
+  when: {ad: venus, pd: mercury}
+  polarity: good
+  themes: [wealth, knowledge]
+  part: null
+  text: {en: 'Money, knowledge and an official charge, even from others'' funds, can come.', mr: 'पैसा, ज्ञान आणि अधिकृत जबाबदारी, अगदी इतरांच्या निधीचीही, येऊ शकते.', hi: 'धन, ज्ञान और आधिकारिक ज़िम्मेदारी, दूसरों के कोष की भी, आ सकती है।'}
+  action: {en: Keep accounts open and clean for any funds you manage., mr: सांभाळत असलेल्या निधीचे हिशेब पारदर्शक ठेवा., hi: जिस कोष को सँभालें उसका हिसाब पारदर्शी रखें।}
+  source: {work: BPHS, chapter: 61, verses: '81', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: pd.venus.ketu
+  when: {ad: venus, pd: ketu}
+  polarity: mixed
+  themes: [travel, finance]
+  part: null
+  text: {en: Gains appear off and on while a move away from home is possible., mr: अधूनमधून लाभ होतो आणि घरापासून दूर जाणे शक्य आहे., hi: बीच-बीच में लाभ होता है और घर से दूर जाना संभव है।}
+  action: {en: Keep home ties warm and save each uneven gain., mr: घराशी स्नेह टिकवा आणि अनियमित लाभ साठवा., hi: घर से नाता गर्म रखें और अनियमित लाभ बचाएँ।}
+  source: {work: BPHS, chapter: 61, verses: '82', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}

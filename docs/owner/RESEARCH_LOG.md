@@ -56,3 +56,10 @@ Read in OCR copies (results paraphrased, translators' wording not copied):
 - Brihat Jataka 16.1-14 (V. Subrahmanya Sastri translation): Moon in the 27 asterisms. https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri
 - Not found: results by house for Arudha Lagna, Upapada, A7, A10; results by planet for Amatyakaraka and Darakaraka; lagna or Sun nakshatra results. These records are `unverified` or absent.
 Applied: content/rules_classical/{bhava_lords,nakshatra,jaimini,avastha}.yaml.
+## Q: PROMPT 11 S2 - antardasha and pratyantar results - 26 Dec 2026
+Findings (text read in full): BPHS (Santhanam translation, OCR copy) ch. 52-60, antardasha results for all 81 mahadasha/antardasha pairs, and ch. 61 verses 2-82, pratyantar results by antardasha lord and pratyantar lord. https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt
+- Verse ranges stored per record are those of the whole pair's passage; verse numbers are as printed in that copy (OCR).
+- Ch. 52 v.12-13 of Venus/Surya is noted by the translator as wrongly worded; not used as a condition.
+- The text's remedies (japa, donations, worship) and death predictions are not carried over; 2nd/7th lordship is worded as a health-care point.
+- Where one result has several alternative conditions, the data holds one record per condition with the same text.
+Applied: content/rules_classical/antardasha.yaml, pratyantar.yaml.
