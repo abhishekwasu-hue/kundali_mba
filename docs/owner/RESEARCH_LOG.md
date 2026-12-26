@@ -86,3 +86,10 @@ Read in the OCR copy of BPHS (Santhanam translation): ch. 11, 13 (part), 21-24, 
 - Karakamsha: 33.2-8 and 13-18 give trades by sign and planet; 33.57-60 reads the 10th from karakamsha (benefic gains, malefic harm, Mercury and Venus business). The text does not say which chart to count in (B401).
 - No rule found for exalted in the rasi chart but debilitated in navamsa (B402).
 Applied: content/rules_career/, backend/tests/test_rules_career_bphs.py.
+## Q: PROMPT 13 C1 - career and trade rules from the texts other than BPHS - 26 Dec 2026
+Read in OCR/e-text copies on archive.org (table and licence notes: docs/sources/career/TEXTS.md): Brihat Jataka ch. 10; Saravali ch. 13, 22-27 (trade clauses), 30, 33, 34; Phaladeepika ch. 5, 6, 8, 16, 19, 20; Jataka Parijata ch. 15, 18; Uttara Kalamrita kanda 1 sections 4-6; Hora Sara ch. 10, 12, 18, 22, 23.
+- 192 records in content/rules_career/{brihat_jataka,saravali,phaladeepika,jataka_parijata,uttara_kalamrita,hora_sara}.yaml. Many are simplified to one of the text's alternative conditions.
+- Verse numbers are as read from OCR; Hora Sara numbers are inferred from the verse markers before each translation.
+- The texts agree on the method: navamsa lord of the 10th lord, counted from lagna, Moon and Sun.
+- Harsh, caste-based and death predictions were not carried over; adverse results are worded as care points.
+Applied: content/rules_career, docs/modules/career.md (added condition keys). Open points: B420 to B424.

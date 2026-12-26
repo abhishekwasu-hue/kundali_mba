@@ -399,3 +399,8 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B403 | The English BPHS used is under copyright and reached through an unlicensed upload. | Only own-words paraphrases and verse numbers are stored. | Owner and lawyer. |
 | B404 | Many verses speak of kings, elephants and royal favour. | Paraphrased as authorities, official work, high position; Ketu's "elephants" kept at weight 1. | Astrologer. |
 | B405 | OCR damage: ch. 24 v.124 is printed "12.", and some verse ranges are half verses. | Cited by their position in the sequence. | Astrologer to spot-check. |
+| B420 | None of the English translations used for the career rules is confirmed public domain or openly licensed. Keep them? | Kept: own-words paraphrases and verse citations only, no text stored (docs/sources/career/TEXTS.md). | Owner, lawyer. |
+| B421 | The texts state conditions the contract's `when` vocabulary lacked. Extend it? | Added keys, listed in docs/modules/career.md; a key the engine does not support must count as not met. | Engine work. |
+| B422 | Verse numbers come from OCR copies (Hora Sara inferred from verse markers). | Recorded as read; to be checked against a printed copy. | Astrologer. |
+| B423 | Old occupations (cattle, horses, arms, carrying loads) need a modern reading. | Kept close to the text; no modern job titles added. | Astrologer. |
+| B424 | The same rule appears in several texts (navamsa-lord trades). Count each, or once per idea? | One record per text; the verdict layer should not add weight for repeats of one clause. | Engine work, astrologer. |

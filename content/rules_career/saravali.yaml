@@ -1,0 +1,715 @@
+# Saravali ch. 13, 22-27, 30, 33, 34 (English e-text on archive.org, verse numbers as printed there). Own-words paraphrase.
+- id: cr.sar.13.01
+  text: {mr: चंद्रापासून दुसऱ्या स्थानी ग्रह असल्याने सुनफा योग होतो; स्वकष्टाने धन आणि मान मिळू शकतो., hi: चंद्र से दूसरे भाव में ग्रह होने से सुनफा योग बनता है; अपने परिश्रम से धन और मान मिल सकता है।, en: 'A planet in the second from the Moon forms Sunapha yoga, favouring self-made wealth and standing.'}
+  source: {work: Saravali, chapter: '13', verses: '4', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when:
+    occupant: [mars, mercury, jupiter, venus, saturn]
+    house: 2
+    from: moon
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.13.02
+  text: {mr: चंद्रापासून दुसऱ्या स्थानी मंगळ धाडसी नेतृत्वातून धन देऊ शकतो., hi: चंद्र से दूसरे भाव का मंगल साहसी नेतृत्व से धन दे सकता है।, en: Mars second from the Moon favours wealth through bold leadership.}
+  source: {work: Saravali, chapter: '13', verses: 10-11, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mars, in_house: 2, from: moon}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.13.03
+  text: {mr: 'चंद्रापासून दुसऱ्या स्थानी बुध ज्ञान, शास्त्र आणि कलेतील कौशल्य देऊ शकतो.', hi: 'चंद्र से दूसरे भाव का बुध ज्ञान, शास्त्र और कला में कौशल दे सकता है।', en: Mercury second from the Moon favours skill in learning and the arts.}
+  source: {work: Saravali, chapter: '13', verses: 10-11, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mercury, in_house: 2, from: moon}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.13.04
+  text: {mr: चंद्रापासून दुसऱ्या स्थानी गुरू उच्च विद्या आणि भरपूर साधनसंपत्ती देऊ शकतो., hi: चंद्र से दूसरे भाव का गुरु ऊँची विद्या और भरपूर साधन-संपत्ति दे सकता है।, en: Jupiter second from the Moon favours high learning and ample means.}
+  source: {work: Saravali, chapter: '13', verses: 12-14, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: jupiter, in_house: 2, from: moon}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.13.05
+  text: {mr: 'चंद्रापासून दुसऱ्या स्थानी शुक्र जमीन, वाहने, पशुधन आणि पराक्रम देऊ शकतो.', hi: 'चंद्र से दूसरे भाव का शुक्र भूमि, वाहन, पशुधन और पराक्रम दे सकता है।', en: 'Venus second from the Moon favours land, comforts, livestock and drive.'}
+  source: {work: Saravali, chapter: '13', verses: 12-14, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: venus, in_house: 2, from: moon}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.13.06
+  text: {mr: 'चंद्रापासून दुसऱ्या स्थानी शनी कामातील निपुणता, चिकाटी आणि भरघोस धन देऊ शकतो.', hi: 'चंद्र से दूसरे भाव का शनि काम में निपुणता, लगन और अच्छा धन दे सकता है।', en: 'Saturn second from the Moon favours skill, devotion to work and solid wealth.'}
+  source: {work: Saravali, chapter: '13', verses: 12-14, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: saturn, in_house: 2, from: moon}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.13.07
+  text: {mr: केमद्रुम योग असल्याने कमाईसाठी जास्त कष्ट घ्यावे लागू शकतात; बचत आणि आधार देणारी माणसे जपा., hi: केमद्रुम योग होने से कमाई के लिए अधिक परिश्रम करना पड़ सकता है; बचत और सहारा देने वाले लोगों को सँभालें।, en: 'Kemadruma yoga can mean harder work for income, so guard savings and supportive people.'}
+  source: {work: Saravali, chapter: '13', verses: '7', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {yoga: kemadruma}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.13.08
+  text: {mr: 'शुभ ग्रह तिसऱ्या, सहाव्या, दहाव्या आणि अकराव्या स्थानांत असल्याने विपुल धनयोग संभवतो.', hi: 'शुभ ग्रह तीसरे, छठे, दसवें और ग्यारहवें भाव में होने से भरपूर धन-योग संभव है।', en: 'Benefics placed in the third, sixth, tenth and eleventh favour ample wealth.'}
+  source: {work: Saravali, chapter: '13', verses: '32', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when:
+    benefics_only_in: [3, 6, 10, 11]
+    from: [lagna, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.sar.22.01
+  text: {mr: कर्क राशीतील सूर्यावर चंद्राची दृष्टी असल्याने पाण्याशी निगडित व्यापारातून संपत्ती मिळू शकते., hi: कर्क के सूर्य पर चंद्र की दृष्टि होने से जल से जुड़े व्यापार से धन मिल सकता है।, en: A Karka Sun seen by the Moon favours wealth from water-linked business.}
+  source: {work: Saravali, chapter: '22', verses: 28-33, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: sun, in_sign: cancer, aspected_by: moon}
+  domain: trade
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [trade, water_products]
+- id: cr.sar.25.01
+  text: {mr: तूळ राशीतील मंगळ घाईच्या किंवा चुकीच्या व्यवहारांकडे ओढू शकतो; प्रत्येक सौदा तपासून करा., hi: तुला का मंगल जल्दबाज़ी या गलत सौदों की ओर खींच सकता है; हर सौदा जाँचकर करें।, en: 'Mars in Libra can draw you into poor dealings, so check each transaction.'}
+  source: {work: Saravali, chapter: '25', verses: 13-14, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mars, in_sign: libra}
+  domain: trade
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.sar.25.02
+  text: {mr: वृश्चिक राशीतील मंगळ व्यापाराची ओढ आणि कामातील कौशल्य देऊ शकतो., hi: वृश्चिक का मंगल व्यापार की ओर झुकाव और काम में कौशल दे सकता है।, en: Mars in Scorpio favours an attachment to trade and skill at your tasks.}
+  source: {work: Saravali, chapter: '25', verses: 15-16, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mars, in_sign: scorpio}
+  domain: trade
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [trade]
+- id: cr.sar.26.01
+  text: {mr: तूळ राशीतील बुध अनेक दिशांनी व्यवसाय आणि प्रभावी वाक्पटुता देऊ शकतो; खर्चावर मात्र नजर ठेवा., hi: तुला का बुध कई दिशाओं में व्यापार और प्रभावी वाणी दे सकता है; खर्च पर नज़र रखें।, en: 'Mercury in Libra favours business in several directions and persuasive speech, though spending needs watching.'}
+  source: {work: Saravali, chapter: '26', verses: 13-14, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mercury, in_sign: libra}
+  domain: trade
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [trade]
+- id: cr.sar.27.01
+  text: {mr: तूळ राशीतील गुरू व्यापारी वर्गात ऊँचा दर्जा आणि कलाक्षेत्रातून कमाई देऊ शकतो., hi: तुला का गुरु व्यापारी सहयोगियों में ऊँचा दर्जा और कला-क्षेत्र से कमाई दे सकता है।, en: Jupiter in Libra favours a leading place among business peers and earnings from performing arts.}
+  source: {work: Saravali, chapter: '27', verses: 13-14, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: jupiter, in_sign: libra}
+  domain: trade
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [trade, music_performing]
+- id: cr.sar.30.01
+  text: {mr: धनस्थानी सूर्य धननाशाचा जोखीम दाखवतो; शासकीय देणी आणि मालमत्तेची सुरक्षा सांभाळा., hi: धन भाव का सूर्य धन-हानि का जोखिम दिखाता है; सरकारी देय और संपत्ति की सुरक्षा सँभालें।, en: 'The Sun in the second points to leakage of money, so mind official dues and security.'}
+  source: {work: Saravali, chapter: '30', verses: '3', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: sun, in_house: 2}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.02
+  text: {mr: धनस्थानी चंद्र संपन्नता आणि मित्रसुख देऊ शकतो., hi: धन भाव का चंद्र संपन्नता और मित्र-सुख दे सकता है।, en: The Moon in the second favours prosperity and good friends.}
+  source: {work: Saravali, chapter: '30', verses: '15', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: moon, in_house: 2}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.03
+  text: {mr: धनस्थानी मंगळ संचय टिकवणे कठीण करू शकतो; संगत आणि खर्च तपासा., hi: धन भाव का मंगल संचय टिकाना कठिन कर सकता है; संगति और खर्च जाँचें।, en: 'Mars in the second can make savings hard to hold, so watch company and spending.'}
+  source: {work: Saravali, chapter: '30', verses: '27', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mars, in_house: 2}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.04
+  text: {mr: धनस्थानी बुध स्वतःच्या बुद्धीने धन मिळवण्याची क्षमता देतो., hi: धन भाव का बुध अपनी बुद्धि से धन कमाने की क्षमता देता है।, en: Mercury in the second supports earning through your own intelligence.}
+  source: {work: Saravali, chapter: '30', verses: '39', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mercury, in_house: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.05
+  text: {mr: धनस्थानी गुरू संपत्ती आणि प्रभावी वाणी देऊ शकतो., hi: धन भाव का गुरु संपत्ति और प्रभावी वाणी दे सकता है।, en: Jupiter in the second favours wealth and eloquence.}
+  source: {work: Saravali, chapter: '30', verses: '51', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: jupiter, in_house: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.06
+  text: {mr: धनस्थानी शुक्र मोठा धनसंचय आणि सुखसोयी देऊ शकतो., hi: धन भाव का शुक्र बड़ा धन-संचय और सुख-सुविधा दे सकता है।, en: Venus in the second favours building up substantial wealth and comfort.}
+  source: {work: Saravali, chapter: '30', verses: '63', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: venus, in_house: 2}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.07
+  text: {mr: धनस्थानी शनी आयुष्याच्या उत्तरार्धात परगावातून धन आणि साधने देऊ शकतो., hi: धन भाव का शनि जीवन के उत्तरार्ध में बाहर की जगहों से धन और साधन दे सकता है।, en: 'Saturn in the second can bring money and means later in life, often away from home.'}
+  source: {work: Saravali, chapter: '30', verses: '75', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: saturn, in_house: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.08
+  text: {mr: 'दहाव्या स्थानी सूर्य बुद्धी, सामर्थ्य आणि उद्योगातील यश देऊ शकतो.', hi: 'दसवें भाव का सूर्य बुद्धि, सामर्थ्य और कामों में सफलता दे सकता है।', en: 'The Sun in the tenth favours intelligence, strength and success in undertakings.'}
+  source: {work: Saravali, chapter: '30', verses: '11', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: sun, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.09
+  text: {mr: दहाव्या स्थानी चंद्र कर्तव्यनिष्ठा आणि कार्यसिद्धी देऊ शकतो., hi: दसवें भाव का चंद्र कर्तव्य-निष्ठा और कार्य-सिद्धि दे सकता है।, en: The Moon in the tenth favours dutifulness and completion of work.}
+  source: {work: Saravali, chapter: '30', verses: '23', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: moon, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.10
+  text: {mr: दहाव्या स्थानी मंगळ कामातील प्रावीण्य आणि मोठ्या लोकांसाठी काम करण्याची संधी देऊ शकतो., hi: दसवें भाव का मंगल काम में प्रवीणता और बड़े लोगों के लिए काम करने का अवसर दे सकता है।, en: Mars in the tenth favours proficiency and work for important people.}
+  source: {work: Saravali, chapter: '30', verses: '35', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mars, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.11
+  text: {mr: दहाव्या स्थानी बुध वेगळी बुद्धिमत्ता आणि कामात सिद्धी देऊ शकतो., hi: दसवें भाव का बुध विशिष्ट बुद्धि और काम में सिद्धि दे सकता है।, en: Mercury in the tenth favours distinctive intelligence and results from your undertakings.}
+  source: {work: Saravali, chapter: '30', verses: '47', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mercury, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.12
+  text: {mr: 'दहाव्या स्थानी गुरू कामाची चांगली सुरुवात, मान आणि संपन्नता देऊ शकतो.', hi: 'दसवें भाव का गुरु काम की अच्छी शुरुआत, मान और समृद्धि दे सकता है।', en: 'Jupiter in the tenth favours strong beginnings, honour and plenty.'}
+  source: {work: Saravali, chapter: '30', verses: '59', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: jupiter, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.13
+  text: {mr: 'दहाव्या स्थानी शुक्र वादविवादात यश, मान आणि धन देऊ शकतो.', hi: 'दसवें भाव का शुक्र विवादों में सफलता, मान और धन दे सकता है।', en: 'Venus in the tenth favours winning disputes, honour and wealth.'}
+  source: {work: Saravali, chapter: '30', verses: '71', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: venus, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.14
+  text: {mr: 'दहाव्या स्थानी शनी मंत्रिपद, न्यायदान किंवा समूहाचे नेतृत्व अशा जबाबदाऱ्या देऊ शकतो.', hi: 'दसवें भाव का शनि सलाहकार, न्याय या समूह-नेतृत्व जैसी ज़िम्मेदारी दे सकता है।', en: 'Saturn in the tenth favours adviser, judicial or group leadership roles.'}
+  source: {work: Saravali, chapter: '30', verses: '83', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: saturn, in_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.15
+  text: {mr: लाभस्थानी सूर्य धनसंग्रहाची आवड आणि कार्यसिद्धी देतो., hi: लाभ भाव का सूर्य धन-संग्रह की रुचि और कार्य-सिद्धि देता है।, en: The Sun in the eleventh favours gathering money and succeeding in what you start.}
+  source: {work: Saravali, chapter: '30', verses: '12', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: sun, in_house: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.16
+  text: {mr: लाभस्थानी चंद्र धन आणि सेवक-सहकारी देऊ शकतो., hi: लाभ भाव का चंद्र धन और सहायक कर्मचारी दे सकता है।, en: The Moon in the eleventh favours wealth and helpers.}
+  source: {work: Saravali, chapter: '30', verses: '24', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: moon, in_house: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.17
+  text: {mr: लाभस्थानी मंगळ धन-धान्य आणि धैर्य देऊ शकतो., hi: लाभ भाव का मंगल धन-धान्य और साहस दे सकता है।, en: 'Mars in the eleventh favours money, produce and courage.'}
+  source: {work: Saravali, chapter: '30', verses: '36', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mars, in_house: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.18
+  text: {mr: लाभस्थानी बुध धन आणि सलोख्याने काम करण्याची वृत्ती देऊ शकतो., hi: लाभ भाव का बुध धन और मेलजोल से काम करने का स्वभाव दे सकता है।, en: Mercury in the eleventh favours riches and an agreeable way of working.}
+  source: {work: Saravali, chapter: '30', verses: '48', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mercury, in_house: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.19
+  text: {mr: लाभस्थानी गुरू भरपूर लाभ आणि अनेक सहकारी देऊ शकतो., hi: लाभ भाव का गुरु भरपूर लाभ और अनेक सहयोगी दे सकता है।, en: Jupiter in the eleventh favours many gains and many hands to help.}
+  source: {work: Saravali, chapter: '30', verses: '60', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: jupiter, in_house: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.20
+  text: {mr: लाभस्थानी शुक्र विपुल लाभ आणि आज्ञाधारक कर्मचारी देऊ शकतो., hi: लाभ भाव का शुक्र प्रचुर लाभ और आज्ञाकारी कर्मचारी दे सकता है।, en: Venus in the eleventh favours abundant gains and willing staff.}
+  source: {work: Saravali, chapter: '30', verses: '72', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: venus, in_house: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.30.21
+  text: {mr: लाभस्थानी शनी टिकणारी संपत्ती आणि कलाकौशल्य देऊ शकतो., hi: लाभ भाव का शनि टिकाऊ संपत्ति और हुनर का ज्ञान दे सकता है।, en: Saturn in the eleventh favours lasting wealth and practical skill.}
+  source: {work: Saravali, chapter: '30', verses: '84', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: saturn, in_house: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.01
+  text: {mr: लग्न आणि चंद्र यांत बलवान असलेल्यापासून दहाव्या स्थानाचा स्वामी बळकट असल्याने कामकाज भरभराटीला येऊ शकते., hi: लग्न और चंद्र में जो बलवान हो उससे दसवें भाव का स्वामी मज़बूत होने से कामकाज फल-फूल सकता है।, en: 'A strong lord of the tenth, counted from the stronger of lagna and Moon, lets work prosper.'}
+  source: {work: Saravali, chapter: '33', verses: '2', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 10, lord_strength: strong, from: stronger_of_lagna_moon}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.sar.33.02
+  text: {mr: दहाव्या स्थानाचा स्वामी दुर्बल असल्याने कामात घसरण होऊ शकते; कौशल्य आणि पर्यायी उत्पन्न वाढवा., hi: दसवें भाव का स्वामी कमज़ोर होने से काम में गिरावट आ सकती है; कौशल और वैकल्पिक आय बढ़ाएँ।, en: 'A weak tenth lord can let work decline, so build skills and a second source of income.'}
+  source: {work: Saravali, chapter: '33', verses: '2', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 10, lord_strength: weak, from: stronger_of_lagna_moon}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.sar.33.03
+  text: {mr: चंद्रापासून दहाव्या स्थानी सूर्य असल्याने कामात यश आणि भरपूर धन संभवतात., hi: चंद्र से दसवें भाव में सूर्य होने से काम में सफलता और भरपूर धन संभव हैं।, en: Sun in the tenth from the Moon points to success in undertakings and ample wealth.}
+  source: {work: Saravali, chapter: '33', verses: 8-13, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: sun, in_house: 10, from: moon}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.04
+  text: {mr: चंद्रापासून दहाव्या स्थानी मंगळ असल्याने पराक्रमी कामे आणि परगावी राहण्याचे योग संभवतात., hi: चंद्र से दसवें भाव में मंगल होने से पराक्रम के काम और बाहर रहने के योग संभव हैं।, en: Mars in the tenth from the Moon points to daring work and life away from home.}
+  source: {work: Saravali, chapter: '33', verses: 8-13, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mars, in_house: 10, from: moon}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.05
+  text: {mr: 'चंद्रापासून दहाव्या स्थानी बुध असल्याने विद्या, कलांची जाण आणि धन संभवतात.', hi: 'चंद्र से दसवें भाव में बुध होने से विद्या, कलाओं की समझ और धन संभव हैं।', en: 'Mercury in the tenth from the Moon points to learning, many arts and wealth.'}
+  source: {work: Saravali, chapter: '33', verses: 8-13, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mercury, in_house: 10, from: moon}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.06
+  text: {mr: चंद्रापासून दहाव्या स्थानी गुरू असल्याने इच्छित कामात सिद्धी आणि सल्लागार पद संभवतात., hi: चंद्र से दसवें भाव में गुरु होने से चाहे काम में सिद्धि और सलाहकार का पद संभव हैं।, en: Jupiter in the tenth from the Moon points to achievement of aims and an advisory position.}
+  source: {work: Saravali, chapter: '33', verses: 8-13, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: jupiter, in_house: 10, from: moon}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.07
+  text: {mr: 'चंद्रापासून दहाव्या स्थानी शुक्र असल्याने उपक्रमांत यश, धन आणि मान संभवतात.', hi: 'चंद्र से दसवें भाव में शुक्र होने से उपक्रमों में सफलता, धन और मान संभव हैं।', en: 'Venus in the tenth from the Moon points to successful ventures, money and honour.'}
+  source: {work: Saravali, chapter: '33', verses: 8-13, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: venus, in_house: 10, from: moon}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.08
+  text: {mr: चंद्रापासून दहाव्या स्थानी शनी असल्याने आर्थिक ताण आणि आरोग्याचा भार संभवतात., hi: चंद्र से दसवें भाव में शनि होने से आर्थिक तनाव और स्वास्थ्य का बोझ संभव हैं।, en: Saturn in the tenth from the Moon points to money strain and a load on health.}
+  source: {work: Saravali, chapter: '33', verses: 8-13, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: saturn, in_house: 10, from: moon}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.09
+  text: {mr: चंद्रापासून दहाव्या स्थानी सूर्य-बुध युती असल्याने व्यापार आणि पाण्याशी निगडित उपजीविका अनुकूल ठरू शकते., hi: चंद्र से दसवें भाव में सूर्य-बुध की युति होने से व्यापार और जल से जुड़ी आजीविका अनुकूल हो सकती है।, en: 'With Sun and Mercury together tenth from the Moon, trading and a water-linked living are favoured.'}
+  source: {work: Saravali, chapter: '33', verses: 14-18, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: sun, in_house: 10, from: moon, with_planet: mercury}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [trade, water_products]
+- id: cr.sar.33.10
+  text: {mr: चंद्रापासून दहाव्या स्थानी सूर्य-शुक्र युती असल्याने जोडीदार किंवा महिला सहकाऱ्यांच्या मदतीने संपत्ती वाढू शकते., hi: चंद्र से दसवें भाव में सूर्य-शुक्र की युति होने से जीवनसाथी या महिला सहयोगियों की मदद से संपत्ति बढ़ सकती है।, en: 'With Sun and Venus together tenth from the Moon, assets can grow with help from a spouse or women colleagues.'}
+  source: {work: Saravali, chapter: '33', verses: 14-18, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: sun, in_house: 10, from: moon, with_planet: venus}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [women_related]
+- id: cr.sar.33.11
+  text: {mr: चंद्रापासून दहाव्या स्थानी मंगळ-गुरू युती असल्याने मित्रांच्या साथीने नेतृत्व आणि धन मिळू शकते., hi: चंद्र से दसवें भाव में मंगल-गुरु की युति होने से मित्रों के साथ से नेतृत्व और धन मिल सकता है।, en: 'With Mars and Jupiter together tenth from the Moon, leadership and money can come through friends.'}
+  source: {work: Saravali, chapter: '33', verses: 19-22, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mars, in_house: 10, from: moon, with_planet: jupiter}
+  domain: partnership
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.12
+  text: {mr: चंद्रापासून दहाव्या स्थानी मंगळ-शुक्र युती असल्याने परदेशाशी निगडित सोने-रत्नांसारखा व्यापार अनुकूल ठरू शकतो., hi: चंद्र से दसवें भाव में मंगल-शुक्र की युति होने से विदेश से जुड़ा सोने-जवाहरात जैसा व्यापार अनुकूल हो सकता है।, en: 'With Mars and Venus together tenth from the Moon, trade abroad in items such as gold and gems is favoured.'}
+  source: {work: Saravali, chapter: '33', verses: 19-22, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mars, in_house: 10, from: moon, with_planet: venus}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [trade, luxury_goods]
+- id: cr.sar.33.13
+  text: {mr: 'चंद्रापासून दहाव्या स्थानी बुध-शनी युती असल्याने कारागिरी, अध्यापन आणि ग्रंथलेखन ही क्षेत्रे अनुकूल ठरू शकतात.', hi: 'चंद्र से दसवें भाव में बुध-शनि की युति होने से कारीगरी, अध्यापन और पुस्तक-लेखन के क्षेत्र अनुकूल हो सकते हैं।', en: 'With Mercury and Saturn together tenth from the Moon, craft work, teaching and writing books are favoured.'}
+  source: {work: Saravali, chapter: '33', verses: 23-25, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: mercury, in_house: 10, from: moon, with_planet: saturn}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [arts, teaching_religion, writing_accounts]
+- id: cr.sar.33.14
+  text: {mr: 'चंद्रापासून दहाव्या स्थानी शुक्र-शनी युती असल्याने कला, सुगंधी द्रव्यांचा व्यापार किंवा वैद्यक ही क्षेत्रे अनुकूल ठरू शकतात.', hi: 'चंद्र से दसवें भाव में शुक्र-शनि की युति होने से कला, सुगंध का व्यापार या चिकित्सा के क्षेत्र अनुकूल हो सकते हैं।', en: 'With Venus and Saturn together tenth from the Moon, art, trade in scents or medicine is favoured.'}
+  source: {work: Saravali, chapter: '33', verses: '28', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: venus, in_house: 10, from: moon, with_planet: saturn}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [arts, trade, medicine]
+- id: cr.sar.33.15
+  text: {mr: 'चंद्रापासून दहाव्या स्थानी पापग्रहांवर शुभ दृष्टी असल्याने वैद्यक, पौरोहित्य किंवा ज्योतिष ही क्षेत्रे अनुकूल ठरू शकतात.', hi: 'चंद्र से दसवें भाव के पाप ग्रहों पर शुभ दृष्टि होने से चिकित्सा, पुरोहिती या ज्योतिष के क्षेत्र अनुकूल हो सकते हैं।', en: 'Malefics tenth from the Moon under a benefic aspect favour medicine, priestly work or astrology.'}
+  source: {work: Saravali, chapter: '33', verses: '62', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {occupant: malefic, house: 10, from: moon, aspected_by: benefic}
+  domain: profession_field
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [medicine, teaching_religion, astrology_maths]
+- id: cr.sar.33.16
+  text: {mr: चंद्रापासूनच्या कर्मस्थानावर शुभ दृष्टी असल्याने कामाची चांगली फळे अधिक ठळक होऊ शकतात., hi: चंद्र से कर्म भाव पर शुभ दृष्टि होने से काम के अच्छे फल अधिक उभर सकते हैं।, en: A benefic aspect on the tenth from the Moon brings out the good results of work.}
+  source: {work: Saravali, chapter: '33', verses: '63', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 10, from: moon, aspected_by: benefic}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.17
+  text: {mr: चंद्रापासूनच्या कर्मस्थानावर पापदृष्टी असल्याने अपेक्षित लाभ कमी पडू शकतात., hi: चंद्र से कर्म भाव पर पाप दृष्टि होने से अपेक्षित लाभ कम पड़ सकते हैं।, en: A malefic aspect on the tenth from the Moon can hold back the expected benefits.}
+  source: {work: Saravali, chapter: '33', verses: '63', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 10, from: moon, aspected_by: malefic}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.33.18
+  text: {mr: 'कर्मस्थानी मेष रास असल्याने बागायती, बुद्धीची कामे, सेवा, शेती, रस-पदार्थांचा व्यापार किंवा दूतकार्य ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में मेष राशि होने से बागवानी, बुद्धि के काम, सेवा, खेती, रस-पदार्थों का व्यापार या दूत का काम के क्षेत्र विचार योग्य हैं।', en: 'With Aries on the tenth, consider gardens, brain work, service, farming, trade in liquids or acting as an envoy.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: aries}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [agriculture, trade]
+- id: cr.sar.33.19
+  text: {mr: 'कर्मस्थानी वृषभ रास असल्याने वाहतूक, जनावरे, पक्षी किंवा धान्य गोळा करण्याशी निगडित काम ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में वृषभ राशि होने से परिवहन, पशु, पक्षी या अनाज-संग्रह से जुड़ा काम के क्षेत्र विचार योग्य हैं।', en: 'With Taurus on the tenth, consider transport, animals, birds or gathering grain.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: taurus}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [cattle_dairy, agriculture]
+- id: cr.sar.33.20
+  text: {mr: 'कर्मस्थानी मिथुन रास असल्याने जलमार्गे व्यापार, रत्ने, भांडी, लेखन किंवा हिशेब ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में मिथुन राशि होने से जलमार्ग से व्यापार, जवाहरात, बर्तन, लेखन या लेखा-जोखा के क्षेत्र विचार योग्य हैं।', en: 'With Gemini on the tenth, consider trade over water, gems, vessels, writing or accounts.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: gemini}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [trade, writing_accounts]
+- id: cr.sar.33.21
+  text: {mr: कर्मस्थानी कर्क रास असल्याने शस्त्रे किंवा सोन्याच्या दागिन्यांशी निगडित काम ही क्षेत्रे विचारात घेता येतात., hi: कर्म भाव में कर्क राशि होने से शस्त्र या स्वर्ण-आभूषण से जुड़ा काम के क्षेत्र विचार योग्य हैं।, en: 'With Karka on the tenth, consider work with arms or gold ornaments.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: cancer}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [defence_police, luxury_goods]
+- id: cr.sar.33.22
+  text: {mr: 'कर्मस्थानी सिंह रास असल्याने रत्ने, सोने, बांधकामाचा दगड, शेती, पशुधन किंवा धान्य ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में सिंह राशि होने से जवाहरात, सोना, निर्माण का पत्थर, खेती, पशुधन या अनाज के क्षेत्र विचार योग्य हैं।', en: 'With Leo on the tenth, consider gems, gold, building stone, farming, cattle or grain.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: leo}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [luxury_goods, mining, agriculture, cattle_dairy]
+- id: cr.sar.33.23
+  text: {mr: 'कर्मस्थानी कन्या रास असल्याने वाहने, रत्ने, सुगंध, संगीत, कला किंवा लेखन ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में कन्या राशि होने से वाहन, जवाहरात, सुगंध, संगीत, कला या लेखन के क्षेत्र विचार योग्य हैं।', en: 'With Virgo on the tenth, consider vehicles, gems, scents, music, arts or writing.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: virgo}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [arts, music_performing, writing_accounts]
+- id: cr.sar.33.24
+  text: {mr: 'कर्मस्थानी तूळ रास असल्याने अध्यापन, सोन्याचा व्यवहार, अनेक विक्रीयोग्य वस्तू, धान्य-फळे किंवा कला ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में तुला राशि होने से अध्यापन, सोने का लेन-देन, अनेक बिक्री-योग्य वस्तुएँ, अनाज-फल या कला के क्षेत्र विचार योग्य हैं।', en: 'With Libra on the tenth, consider teaching, dealing in gold, many saleable goods, grain and fruit or arts.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: libra}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [teaching_religion, trade, arts]
+- id: cr.sar.33.25
+  text: {mr: 'कर्मस्थानी वृश्चिक रास असल्याने महिलांशी निगडित काम, शेती, शासकीय सेवा, उपचार, लोहारकाम किंवा धान्य ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में वृश्चिक राशि होने से महिलाओं से जुड़ा काम, खेती, सरकारी सेवा, उपचार, लोहारी या अनाज के क्षेत्र विचार योग्य हैं।', en: 'With Scorpio on the tenth, consider work linked with women, farming, government service, treatment, smithing or grain.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: scorpio}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [women_related, agriculture, government_service, medicine, metals]
+- id: cr.sar.33.26
+  text: {mr: 'कर्मस्थानी धनू रास असल्याने प्रशासकीय सल्ला, संरक्षण, पशुधन, सरपण, यंत्रे, गणित किंवा वैद्यक ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में धनु राशि होने से प्रशासनिक सलाह, सुरक्षा, पशुधन, ईंधन-लकड़ी, यंत्र, गणित या चिकित्सा के क्षेत्र विचार योग्य हैं।', en: 'With Sagittarius on the tenth, consider advising administrators, protection work, cattle, fuel wood, machines, mathematics or medicine.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: sagittarius}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [government_service, defence_police, astrology_maths, medicine]
+- id: cr.sar.33.27
+  text: {mr: 'कर्मस्थानी मकर रास असल्याने फर्निचर, बागकाम, रसायने किंवा पाण्यातून मिळणारा माल ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में मकर राशि होने से फर्नीचर, बागवानी, रसायन या जल से मिलने वाला माल के क्षेत्र विचार योग्य हैं।', en: 'With Capricorn on the tenth, consider furniture, gardening, chemicals or goods from water.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: capricorn}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [timber_craft, agriculture, water_products]
+- id: cr.sar.33.28
+  text: {mr: 'कर्मस्थानी कुंभ रास असल्याने शस्त्र-अग्नीशी निगडित काम, ओझे वाहणे किंवा शारीरिक ताकदीची कामे ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में कुंभ राशि होने से शस्त्र-अग्नि से जुड़ा काम, बोझ ढोना या शारीरिक बल के काम के क्षेत्र विचार योग्य हैं।', en: 'With Aquarius on the tenth, consider work with arms or fire, carrying loads or work needing stamina.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: aquarius}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [fire_engineering, labour_heavy]
+- id: cr.sar.33.29
+  text: {mr: 'कर्मस्थानी मीन रास असल्याने पाण्यातील माल, घोड्यांची विक्री किंवा शस्त्रांशी निगडित काम ही क्षेत्रे विचारात घेता येतात.', hi: 'कर्म भाव में मीन राशि होने से जल-उत्पाद, घोड़ों की बिक्री या शस्त्रों से जुड़ा काम के क्षेत्र विचार योग्य हैं।', en: 'With Pisces on the tenth, consider waterborne goods, selling horses or work with arms.'}
+  source: {work: Saravali, chapter: '33', verses: 66-80, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {tenth_sign: pisces}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [water_products, trade, defence_police]
+- id: cr.sar.33.30
+  text: {mr: 'लग्न, धन आणि लाभ स्थानी बलवान शुभ ग्रह असल्याने अनेक प्रकारे लाभ होऊ शकतो.', hi: 'लग्न, धन और लाभ भाव में बलवान शुभ ग्रह होने से कई तरह से लाभ हो सकता है।', en: 'Strong benefics in the first, second and eleventh favour gains in many ways.'}
+  source: {work: Saravali, chapter: '33', verses: '82', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when:
+    occupant: benefic
+    house: [1, 2, 11]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.01
+  text: {mr: 'धनस्थानी मंगळ, शनी किंवा सूर्य असल्याने साठवलेले धन कमी होऊ शकते.', hi: 'धन भाव में मंगल, शनि या सूर्य होने से जमा धन घट सकता है।', en: 'Mars, Saturn or the Sun in the second can wear down accumulated money.'}
+  source: {work: Saravali, chapter: '34', verses: 15-20, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when:
+    house: 2
+    occupant: [mars, saturn, sun]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.02
+  text: {mr: धनस्थानी शुभ ग्रह अनेक मार्गांनी धन आणू शकतात., hi: धन भाव में शुभ ग्रह कई रास्तों से धन ला सकते हैं।, en: Benefics in the second bring money in several ways.}
+  source: {work: Saravali, chapter: '34', verses: 15-20, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 2, occupant: benefic}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.03
+  text: {mr: धनस्थानी शनीवर बुधाची दृष्टी असल्याने मोठी संपत्ती साचू शकते., hi: धन भाव के शनि पर बुध की दृष्टि होने से बड़ी संपत्ति जुड़ सकती है।, en: Saturn in the second seen by Mercury can build considerable wealth.}
+  source: {work: Saravali, chapter: '34', verses: 15-20, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {planet: saturn, in_house: 2, aspected_by: mercury}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.04
+  text: {mr: 'लाभस्थानाशी सूर्य जोडलेला असल्याने शासन, स्पर्धा, वनक्षेत्र आणि जनावरांशी निगडित मार्गांनी लाभ होऊ शकतो.', hi: 'लाभ भाव से सूर्य जुड़ा होने से शासन, प्रतिस्पर्धा, वन-क्षेत्र और पशुओं से जुड़े रास्तों से लाभ हो सकता है।', en: 'With Sun tied to the eleventh, gains may come through government, contests, forests and animals.'}
+  source: {work: Saravali, chapter: '34', verses: '58', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 11, linked_planet: sun}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.05
+  text: {mr: लाभस्थानाशी चंद्र जोडलेला असल्याने महिलांच्या माध्यमातून लाभ होऊ शकतो., hi: लाभ भाव से चंद्र जुड़ा होने से महिलाओं के माध्यम से लाभ हो सकता है।, en: 'With Moon tied to the eleventh, gains may come through women.'}
+  source: {work: Saravali, chapter: '34', verses: '59', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 11, linked_planet: moon}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.06
+  text: {mr: 'लाभस्थानाशी मंगळ जोडलेला असल्याने सोने, दागिने, पराक्रम, प्रवास आणि अग्नीशी निगडित कामातून लाभ होऊ शकतो.', hi: 'लाभ भाव से मंगल जुड़ा होने से सोना, आभूषण, पराक्रम, यात्रा और अग्नि से जुड़े काम से लाभ हो सकता है।', en: 'With Mars tied to the eleventh, gains may come through gold, ornaments, valour, travel and work with fire.'}
+  source: {work: Saravali, chapter: '34', verses: '60', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 11, linked_planet: mars}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.07
+  text: {mr: 'लाभस्थानाशी बुध जोडलेला असल्याने लेखन, कला, साहित्य आणि वादकौशल्यातून लाभ होऊ शकतो.', hi: 'लाभ भाव से बुध जुड़ा होने से लेखन, कला, साहित्य और तर्क-कौशल से लाभ हो सकता है।', en: 'With Mercury tied to the eleventh, gains may come through writing, arts, literature and argument.'}
+  source: {work: Saravali, chapter: '34', verses: '61', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 11, linked_planet: mercury}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.08
+  text: {mr: 'लाभस्थानाशी गुरू जोडलेला असल्याने नागरी नेतृत्व, धर्मकार्य, पुण्यकर्मे आणि सोन्यातून लाभ होऊ शकतो.', hi: 'लाभ भाव से गुरु जुड़ा होने से नगर-नेतृत्व, धर्मकार्य, पुण्य-कर्म और सोने से लाभ हो सकता है।', en: 'With Jupiter tied to the eleventh, gains may come through civic leadership, religious work, good deeds and gold.'}
+  source: {work: Saravali, chapter: '34', verses: '62', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 11, linked_planet: jupiter}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.09
+  text: {mr: 'लाभस्थानाशी शुक्र जोडलेला असल्याने प्रवास, मोती आणि चांदीतून लाभ होऊ शकतो.', hi: 'लाभ भाव से शुक्र जुड़ा होने से यात्रा, मोती और चाँदी से लाभ हो सकता है।', en: 'With Venus tied to the eleventh, gains may come through travel, pearls and silver.'}
+  source: {work: Saravali, chapter: '34', verses: '63', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 11, linked_planet: venus}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.10
+  text: {mr: 'लाभस्थानाशी शनी जोडलेला असल्याने गाव-शहराशी निगडित कामे, टिकाऊ बांधणी, लोखंड आणि पशुधनातून लाभ होऊ शकतो.', hi: 'लाभ भाव से शनि जुड़ा होने से गाँव-शहर से जुड़े काम, टिकाऊ निर्माण, लोहे और पशुधन से लाभ हो सकता है।', en: 'With Saturn tied to the eleventh, gains may come through town and village work, durable works, iron and cattle.'}
+  source: {work: Saravali, chapter: '34', verses: '64', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 11, linked_planet: saturn}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.11
+  text: {mr: लाभस्थानावर शुभ दृष्टी असल्याने लाभ वाढू शकतो., hi: लाभ भाव पर शुभ दृष्टि होने से लाभ बढ़ सकता है।, en: A benefic aspect on the eleventh raises gains.}
+  source: {work: Saravali, chapter: '34', verses: '65', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 11, aspected_by: benefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.12
+  text: {mr: लाभस्थानावर पापदृष्टी असल्याने लाभ घटू शकतो., hi: लाभ भाव पर पाप दृष्टि होने से लाभ घट सकता है।, en: A malefic aspect on the eleventh trims gains.}
+  source: {work: Saravali, chapter: '34', verses: '65', url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 11, aspected_by: malefic}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.13
+  text: {mr: व्ययस्थानी सूर्य असल्याने कर किंवा सरकारी देण्यांतून धन जाऊ शकते; नियोजन आधीच करा., hi: व्यय भाव में सूर्य होने से कर या सरकारी देय में धन जा सकता है; पहले से योजना बनाएँ।, en: 'The Sun in the twelfth can drain money to the authorities, so plan dues early.'}
+  source: {work: Saravali, chapter: '34', verses: 69-70, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when: {house: 12, occupant: sun}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.sar.34.14
+  text: {mr: 'व्ययस्थानी गुरू किंवा शुक्र, मंगळाची दृष्टी नसल्यास, धनवृद्धीला पोषक ठरू शकतात.', hi: 'व्यय भाव में गुरु या शुक्र, मंगल की दृष्टि न हो तो, धन-वृद्धि में सहायक हो सकते हैं।', en: 'Jupiter or Venus in the twelfth, free of Mars''s aspect, can help wealth grow.'}
+  source: {work: Saravali, chapter: '34', verses: 69-70, url: 'https://archive.org/details/KalyanaVarmasSaravali_201707', status: read}
+  when:
+    house: 12
+    occupant: [jupiter, venus]
+    not_aspected_by: mars
+  domain: wealth_retention
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []

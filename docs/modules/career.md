@@ -70,3 +70,24 @@ Verdicts: strong | moderate_good | moderate | weak; never strong while a weight-
 `validate.problems(result) -> list[str]` checks this and the rest of C5. Market-trading questions are answered from
 `MARKET_TRADING_DOMAINS`. `calculator.project(capital, monthly_return, reinvest_share, monthly_topup=0, months=60,
 start=None, scenarios=None)` is the C4.3 projection (fractions, user's numbers only). Settings: `config/career.yaml`.
+
+## `when` keys and values added by the text data (BJ, Saravali, Phaladeepika, JP, UK, Hora Sara)
+Planet and sign values are the lower-case names of `engine/constants.py`. A list means any of.
+- `from`: `lagna` (default) | `moon` | `stronger_of_lagna_moon`; base of `house` / `in_house` / `benefics_only_in`.
+- `with_planet`: in one sign with `planet`. `linked_planet`: occupies, aspects or owns `house`.
+- `not_aspected_by`: that planet does not aspect the house.
+- `strength` (`planet`), `lord_strength` (lord of `house`), `livelihood_strength` (any livelihood planet),
+  `occupant_strength` (an occupant of `house`): `strong` | `weak`, by the shared strength function.
+- `occupant_lord_of`: an occupant of `house` also owns one of these houses.
+- `lord_aspected_by_lord_of`: lord of `house` is aspected by the lord of this house.
+- `lords_linked: [a, b]`: the two lords conjoin, exchange signs, aspect each other, or each holds its own house.
+- `no_benefic_link`: lord of `house` has no benefic conjunction or aspect.
+- `benefics_only_in`: every natural benefic is in one of these houses.
+- `yoga`: a yoga code the engine reports as formed (`kemadruma`).
+- `md_lord_of` with `md_lord_strength`: the mahadasha lord owns that house and is strong or weak.
+- `ad_from_md`: houses counted from the mahadasha lord in which the antardasha lord sits.
+
+Field codes used by these files (need mr/hi/en names in `definitions.yaml`): agriculture, arts, astrology_maths,
+cattle_dairy, defence_police, finance_lending, fire_engineering, food, government_service, labour_heavy,
+law_advisory, luxury_goods, medicine, metals, mining, music_performing, teaching_religion, timber_craft, trade,
+water_products, women_related, wool_textiles, writing_accounts.
