@@ -20,7 +20,7 @@ Based on: lord of the house of self in the house of fortune; Moon: Scorpio sign;
 
 <!-- section: career -->
 
-Meera, Jupiter, lord of your house of work, sits in the house of wealth; with 25 bindus this house reads strong. Keep family informed about career changes that affect the budget. What is more, with Saturn in the house of transformation: Seeking sound advice early helps you turn a tangle into a manageable piece of work. With Jupiter in the house of wealth: Recognition can follow naturally when you pair sound action with principles you truly believe in.
+Meera, Jupiter, lord of your house of work, sits in the house of wealth; with 25 bindus this house reads moderate. Keep family informed about career changes that affect the budget. What is more, with Saturn in the house of transformation: Seeking sound advice early helps you turn a tangle into a manageable piece of work. With Jupiter in the house of wealth: Recognition can follow naturally when you pair sound action with principles you truly believe in.
 
 With Moon in the house of service and routine: Help someone facing what you once faced, and your own progress will feel complete. The chart favours career direction in these periods: January 2015 - May 2032 [continues], running now.
 
@@ -32,7 +32,7 @@ Based on: lord of the house of work in the house of wealth; Vipareeta Raja yoga:
 
 <!-- section: money -->
 
-Meera, Moon, lord of your house of wealth, sits in the house of service and routine; with 27 bindus this house reads mild. Disciplined service can bring reliable earnings, and your knack for solving problems increases their value. While your Saturn Mahadasha runs, review shared finances periodically with those concerned so that nothing stays unclear. Fortunate contacts can bring gains through learning, travel or publishing.
+Meera, Moon, lord of your house of wealth, sits in the house of service and routine; with 27 bindus this house reads strong. Disciplined service can bring reliable earnings, and your knack for solving problems increases their value. While your Saturn Mahadasha runs, review shared finances periodically with those concerned so that nothing stays unclear. Fortunate contacts can bring gains through learning, travel or publishing.
 
 With Moon in the house of service and routine: Savings improve with attention, so check your spending on the same day each week. The chart favours money and savings in these periods: March 2023 - November 2028, running now; January 2030 - May 2032 [continues].
 
@@ -44,7 +44,7 @@ Based on: lord of the house of wealth in the house of service and routine; Satur
 
 <!-- section: learning -->
 
-Meera, Venus, lord of your house of intellect, sits in the house of work; with 23 bindus this house reads strong. Roles in advising, education or creative direction may fit you excellently. Likewise, interest in ancestry, old places or inner study may nourish you deeply. With Venus in the house of work: Review lessons soon after learning them, and your memory will serve you better.
+Meera, Venus, lord of your house of intellect, sits in the house of work; with 23 bindus this house reads moderate. Roles in advising, education or creative direction may fit you excellently. Likewise, interest in ancestry, old places or inner study may nourish you deeply. With Venus in the house of work: Review lessons soon after learning them, and your memory will serve you better.
 
 With Mercury in the house of fortune: A private notebook helps you hear your own view before stronger opinions take over. The chart favours study in these periods: July 2018 - May 2032 [continues], running now.
 

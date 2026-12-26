@@ -411,8 +411,11 @@ def strength_factors(chart: Chart, lang: str) -> list[dict]:
     out = []
     for planet in PLANETS:
         found = weigh(chart, planet)
-        reasons = [{"label": say["factor"][f["id"].split(".")[2]][lang], "points": f["weight"]}
-                   for f in found["factors"]]  # fmt: skip
+        reasons = []
+        for f in found["factors"]:
+            name = f["id"].split(".")[2]
+            measured = f" {i18n.num(f["value"], lang)}" if name in ("shadbala", "ishta", "vimshopaka") else ""
+            reasons.append({"label": say["factor"][name][lang] + measured, "points": f["weight"]})
         out.append({"id": planet, "verdict": say["value"][found["verdict"]][lang], "reasons": reasons})
     return out
 
