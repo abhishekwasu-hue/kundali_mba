@@ -78,3 +78,8 @@ Measured with tools/interchangeability.py on 50 random charts, one fictional per
 - Before (origin/main): stripped mr 63.2%, hi 64.3%, en 63.3%; raw 0.3%, 0.4%, 0.3%.
 - After: stripped mr 11.9%, hi 13.9%, en 13.0%; raw 1.2%, 3.1%, 1.7%. Counted clause by clause (B383): 27.7%, 29.8%, 29.5%.
 Applied: backend/narrator, content/guidance, config/depth.yaml (`max_stripped: 15`). Open points: B370 to B378.
+
+## 2026-12-26: KP and Lal Kitab for the detailed patrika (PROMPT 14)
+- Question: can both be included, and under what source rules?
+- Findings: Lal Kitab = five volumes, 1939-1952, by Pt. Roop Chand Joshi (1898-1982); 1952 edition 1,173 pages is the final compilation; vol. 3 (1941) is on archive.org (Wikipedia "Lal Kitab"; Wikipedia "Pandit Roop Chand Joshi"). Indian copyright = author's life + 60 years, so protected to end of 2042: paraphrase only, no text reproduction. KP: method by K.S. Krishnamurti (KP Readers); methods are not copyrightable, so the rules are written in own words.
+- Decision: owner approved both, ON by default, switchable off. Lal Kitab source pages to be supplied privately by the owner (not committed). Applied in PROMPT_14 item 17.
