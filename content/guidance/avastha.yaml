@@ -1,0 +1,125 @@
+- key: av.bala
+  rule_ids:
+  - av.bala
+  topic: strength
+  meaning_en: Results here are still young, so expect a learning phase first.
+  alt:
+    mr:
+    - या क्षेत्रात फळ अजून कोवळे आहे; शिकण्यात वेळ घालवावा लागेल.
+    - सुरुवातीच्या पायरीवर असल्याने निकाल हळूहळू दिसतील.
+    - आता पाया घालण्याची वेळ आहे; फक्त थोडासा प्रतिसाद मिळेल अशी अपेक्षा ठेवा.
+    hi:
+    - इस क्षेत्र में फल अभी कच्चा है; सीखने में समय देना होगा।
+    - शुरुआती सीढ़ी पर होने से नतीजे धीरे-धीरे दिखेंगे।
+    - अभी नींव रखने का समय है; थोड़े ही जवाब की उम्मीद रखें।
+    en:
+    - Results here are still young, so expect a learning phase first.
+    - You are at an early rung, and outcomes will show slowly.
+    - This is foundation time; look for only a modest response for now.
+  actions:
+    mr:
+    - पुढे रेटण्याआधी जाणकाराकडून पायाभूत धडे घ्या.
+    hi:
+    - आगे बढ़ने से पहले किसी जानकार से बुनियादी पाठ लें।
+    en:
+    - Take basic lessons from a mentor before pushing ahead.
+- key: av.kumara
+  rule_ids:
+  - av.kumara
+  topic: strength
+  meaning_en: You already have about half the grip here, and practice will extend it.
+  alt:
+    mr:
+    - इथे अर्धे काम झाले आहे; नियमित सरावाने ते वाढत जाईल.
+    - क्षमता उमलत आहे आणि जितका सराव तितके चांगले फळ.
+    - जोम आहे, पण पूर्ण पकड मिळायला अजून सातत्य हवे.
+    hi:
+    - यहाँ आधी पकड़ बन चुकी है; नियमित अभ्यास से यह बढ़ेगी।
+    - क्षमता खिल रही है, जितना अभ्यास उतना अच्छा फल।
+    - उमंग है, पर पूरी पकड़ के लिए अभी निरंतरता चाहिए।
+    en:
+    - You already have about half the grip here, and practice will extend it.
+    - Ability is unfolding; the more you rehearse, the better the yield.
+    - The energy is there, yet steady work is needed for a full hold.
+  actions:
+    mr:
+    - आठवड्याचा सराव ठरवा आणि प्रगतीची नोंद ठेवा.
+    hi:
+    - साप्ताहिक अभ्यास तय करें और प्रगति लिखें।
+    en:
+    - Set weekly practice and log your progress.
+- key: av.yuva
+  rule_ids:
+  - av.yuva
+  topic: strength
+  meaning_en: You are placed to reap the full yield in this area.
+  alt:
+    mr:
+    - इथे तुम्ही पूर्ण ताकदीने फळ घेऊ शकता.
+    - या विषयात तुमची क्षमता परिपक्व आहे; संधीचे सोने करा.
+    - हातात पूर्ण जोर असल्याने मोठे पाऊल टाकता येईल.
+    hi:
+    - यहाँ आप पूरे दम से फल पा सकते हैं।
+    - इस विषय में आपकी क्षमता पकी हुई है; मौके को भुनाएँ।
+    - हाथ में पूरा ज़ोर है, इसलिए बड़ा कदम उठाया जा सकता है।
+    en:
+    - You are placed to reap the full yield in this area.
+    - Your capacity here is ripe, so make the most of openings.
+    - With your whole strength available, a bigger step is within reach.
+  actions:
+    mr:
+    - या क्षेत्रातली मोठी जबाबदारी आत्मविश्वासाने स्वीकारा.
+    hi:
+    - इस क्षेत्र की बड़ी ज़िम्मेदारी भरोसे से स्वीकारें।
+    en:
+    - Accept a larger responsibility here with confidence.
+- key: av.vriddha
+  rule_ids:
+  - av.vriddha
+  topic: strength
+  meaning_en: Little shows outwardly here; your experience and counsel are the true asset.
+  alt:
+    mr:
+    - बाहेरून फार हालचाल दिसणार नाही; तुमचा अनुभव आणि सल्ला हीच खरी पुंजी.
+    - नव्या धावपळीपेक्षा जुनी जाणकारी इथे जास्त उपयोगी.
+    - झटपट फळ अल्प, पण दिलेला सल्ला लोक मानतील.
+    hi:
+    - बाहर से ज़्यादा हलचल न दिखेगी; आपका अनुभव और सलाह ही असली पूँजी है।
+    - नई भागदौड़ से ज़्यादा पुरानी समझ यहाँ काम आती है।
+    - झटपट फल थोड़ा है, पर आपकी सलाह लोग मानेंगे।
+    en:
+    - Little shows outwardly here; your experience and counsel are the true asset.
+    - Old know-how serves you better than fresh scrambling.
+    - Quick results are slight, yet people will heed your advice.
+  actions:
+    mr:
+    - नव्या धाडसाआधी अनुभवी लोकांचे मत घ्या आणि आजमावलेल्या पद्धती वापरा.
+    hi:
+    - नए जोखिम से पहले अनुभवी लोगों की राय लें और आज़माए तरीके अपनाएँ।
+    en:
+    - Prefer seasoned advice and proven methods over new ventures.
+- key: av.mrita
+  rule_ids:
+  - av.mrita
+  topic: strength
+  meaning_en: On its own this area yields little, so bring in other supports.
+  alt:
+    mr:
+    - इथे स्वतःच्या बळावर फारसे मिळत नाही; इतर आधार घ्या.
+    - एकट्याने रेटण्यापेक्षा पद्धत आणि मदत यांवर काम चालवा.
+    - या क्षेत्रात स्वतःचा जोर क्षीण, म्हणून संघाची साथ कामी येते.
+    hi:
+    - यहाँ अपने बल पर ज़्यादा नहीं मिलता; दूसरे सहारे लें।
+    - अकेले ज़ोर लगाने से बेहतर है व्यवस्था और मदद से काम चलाना।
+    - इस क्षेत्र में खुद का ज़ोर क्षीण है, इसलिए टीम का साथ काम आता है।
+    en:
+    - On its own this area yields little, so bring in other supports.
+    - Running it through systems and help beats pushing alone.
+    - Your own push is faint here, which is why a team's backing matters.
+  actions:
+    mr:
+    - संघ, प्रणाली किंवा तज्ज्ञाची मदत घेऊन छोटी नियमित पावले टाका.
+    hi:
+    - टीम, व्यवस्था या विशेषज्ञ का सहारा लेकर छोटे नियमित कदम रखें।
+    en:
+    - Use a team, a system or an expert and take regular small steps.
