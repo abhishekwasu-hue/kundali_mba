@@ -37,6 +37,24 @@ fields:
   service:             {mr: नोकरी व सेवा, hi: नौकरी व सेवा, en: Service, source: {chapter: '35', verses: '35'}}
   transport:           {mr: वाहतूक व ओझी, hi: ढुलाई व परिवहन, en: Carting and transport, source: {chapter: '35', verses: '24'}}
   foreign_travel:      {mr: परगावातील किंवा फिरते काम, hi: बाहर या घूमने वाला काम, en: Work away from home, source: {chapter: '35', verses: '18'}}
+  astrology_maths:     {mr: 'ज्योतिष व गणित', hi: 'ज्योतिष व गणित', en: 'Astrology and mathematics', source: {work: 'Hora Sara', chapter: '22', verses: '7'}}
+  cattle_dairy:        {mr: 'पशुपालन व दुग्धव्यवसाय', hi: 'पशुपालन व दुग्ध व्यवसाय', en: 'Cattle and dairy', source: {work: 'Brihat Jataka', chapter: '10', verses: '3'}}
+  defence_police:      {mr: 'संरक्षण व पोलीस', hi: 'सुरक्षा व पुलिस', en: 'Defence and police', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  finance_lending:     {mr: 'वित्त व कर्ज व्यवहार', hi: 'वित्त व ऋण कार्य', en: 'Finance and lending', source: {work: 'Phaladeepika', chapter: '5', verses: '6'}}
+  fire_engineering:    {mr: 'अग्नीशी निगडित व अभियांत्रिकी काम', hi: 'अग्नि से जुड़ा व इंजीनियरिंग कार्य', en: 'Fire-related and engineering work', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  food:                {mr: 'खाद्यपदार्थ', hi: 'खाद्य पदार्थ', en: 'Food', source: {work: 'Hora Sara', chapter: '22', verses: '5'}}
+  government_service:  {mr: 'शासकीय नोकरी', hi: 'सरकारी नौकरी', en: 'Government service', source: {work: 'Hora Sara', chapter: '22', verses: '4'}}
+  labour_heavy:        {mr: 'कष्टाचे व ओझ्याचे काम', hi: 'भारी श्रम का काम', en: 'Heavy labour', source: {work: 'Brihat Jataka', chapter: '10', verses: '3'}}
+  law_advisory:        {mr: 'कायदा व सल्ला', hi: 'कानून व परामर्श', en: 'Law and advisory work', source: {work: 'Jataka Parijata', chapter: '15', verses: '48'}}
+  luxury_goods:        {mr: 'सुगंध, रत्ने व चैनीच्या वस्तू', hi: 'सुगंध, रत्न व विलास वस्तुएँ', en: 'Scents, gems and luxury goods', source: {work: 'Brihat Jataka', chapter: '10', verses: '3'}}
+  metals:              {mr: 'धातू', hi: 'धातु', en: 'Metals', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  mining:              {mr: 'खाणकाम', hi: 'खनन', en: 'Mining', source: {work: 'Brihat Jataka', chapter: '10', verses: '3'}}
+  music_performing:    {mr: 'संगीत व रंगमंचीय कला', hi: 'संगीत व मंचीय कला', en: 'Music and performing arts', source: {work: 'Hora Sara', chapter: '22', verses: '7'}}
+  timber_craft:        {mr: 'लाकूडकाम व हस्तकौशल्य', hi: 'लकड़ी का काम व शिल्प', en: 'Woodwork and craft', source: {work: 'Jataka Parijata', chapter: '15', verses: '50'}}
+  water_products:      {mr: 'जलातील वस्तूंचा व्यवसाय', hi: 'जल से मिलने वाली वस्तुओं का काम', en: 'Water products', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  women_related:       {mr: 'स्त्रियांशी संबंधित काम', hi: 'महिलाओं से जुड़ा काम', en: 'Work connected with women', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  wool_textiles:       {mr: 'लोकर व कापड', hi: 'ऊन व वस्त्र', en: 'Wool and textiles', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  writing_accounts:    {mr: 'लेखन व हिशेब', hi: 'लेखन व लेखा', en: 'Writing and accounts', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
 
 # Functional nature by rising sign (ch. 34, v. 19-44). `yoga` = planets the text says cause the yoga; `maraka` = named killers
 # (used only as a money/health-care flag, never worded to a customer). Planets not listed are left unstated by the text.

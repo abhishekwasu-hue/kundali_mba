@@ -1,6 +1,12 @@
 """The checks a career result must pass before anything is printed from it. Each problem is one string."""
 
+from engine.career.rules import unknown_keys
+
 VERDICTS = {"strong", "moderate_good", "moderate", "weak"}
+
+
+def rule_problems(records) -> list[str]:
+    return [f"{rule_id}: unknown condition keys {keys}" for rule_id, keys in unknown_keys(records).items()]
 
 
 def problems(result: dict) -> list[str]:

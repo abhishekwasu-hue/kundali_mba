@@ -384,7 +384,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B442 | Bhava damage limits: which SAV is low, and how heavy is each cause? | SAV under 25; weights sav 2, weak avastha 1, unaspecting lord with malefic 2, defeated lord 3. | Astrologer. |
 | B443 | D1 exalted and D9 debilitated (and the reverse) in a dasha: no verse read in this work. | An antardasha of such a lord is never wholly favourable (or wholly adverse in the reverse case); a text record adds its own rule. | Astrologer. |
 | B444 | Penury and trade yogas beyond the existing list: verses not read. | Structural checks marked `verified: false`, not counted, not for customers. | Rule records with read verses replace them. |
-| B445 | Farming has no house domain in the rule schema. | Ranked from house 4, Moon, Mars, Saturn and rules naming farming fields; last when no rule names it. | Owner and astrologer. |
+| B445 | Farming has no house domain in the rule schema. | Ranked from house 4, Moon, Mars, Saturn less 1.5, plus 0.5 for each of up to two livelihood or trade records naming farming or cattle; last when none does. | Owner and astrologer. |
 | B446 | When does the results phase start? | First favourable antardasha linked to 7, 10 or 11, not before 12 months; with 5 or more years of experience, no minimum. | Owner. |
 | B447 | Two readings of the karakamsha tenth (D9 or D1): which does the report print? | D9; both are stored. | Astrologer. |
 | B448 | How far ahead are antardashas and windows judged? | 10 years from the report date. | Owner. |
@@ -404,3 +404,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B422 | Verse numbers come from OCR copies (Hora Sara inferred from verse markers). | Recorded as read; to be checked against a printed copy. | Astrologer. |
 | B423 | Old occupations (cattle, horses, arms, carrying loads) need a modern reading. | Kept close to the text; no modern job titles added. | Astrologer. |
 | B424 | The same rule appears in several texts (navamsa-lord trades). Count each, or once per idea? | One record per text; the verdict layer should not add weight for repeats of one clause. | Engine work, astrologer. |
+| B449 | `trimurti` (BPHS ch. 36) is named by a record without the places; `house_karaka` and `ashtakavarga_planet` are reference only. | Never met; no places filled in from memory. | Rules data: give the places. |
+| B450 | Transit records (`transit`, `bav_high`, `bav_low`) are not judged. | Never met; the transit tables already print the bindus. | Owner. |
+| B451 | BPHS ch. 11 general bhava records list five houses; planet-state records hold for nearly every chart. | Ch. 11 read per domain house; planet-state records are notes only. About a dozen records still match most charts (11.04-11.09, 31.06, 29.06, 40.04), so domain verdicts often show both sides. | Astrologer: narrow or reweight them. |
+| B452 | `benefics_in` / `benefics_only_in`: "benefics in houses" means all of them or any? | All natural benefics (malefics) sit in the listed houses. | Astrologer. |

@@ -50,14 +50,20 @@ def compute_career(chart: Chart, as_of: date | None = None, experience_years: fl
     roles = F.functional(chart)
     livelihood = F.livelihood(ctx, states)
     tenth = F.tenth_sign(ctx)
-    facts = rules.Facts(chart, ctx.benefics, roles, tenth["sign"], set(livelihood["planets"]))
-    found = verdict.match(records, facts)
+    facts = rules.Facts(
+        chart, ctx.benefics, roles, tenth["sign"], set(livelihood["planets"]),
+        strengths={p: s["verdict"] for p, s in ctx.strengths.items()},
+        ashta={p: (s["ishta"], s["kashta"]) for p, s in states.items() if s["ishta"] is not None},
+    )  # fmt: skip
+    found = verdict.match(rules.per_domain(records, cfg["domains"]), facts)
     livelihood["fields"], livelihood["rule_ids"] = _fields(found, "livelihood_planet")
     tenth["fields"], tenth["rule_ids"] = _fields(found, "tenth_sign")
     damage = F.damage(ctx, wars, cfg)
     conflicts = F.varga_conflicts(ctx)
     house_scores = {} if chart.time_dependent else {h["house"]: h["score"] for h in houses.analyse(ctx)}
-    judged = verdict.domains(ctx, found, damage, house_scores, cfg)
+    # the BPHS ch. 11 records state the same damages: the engine's own findings count only without them
+    stated = any(r["id"].startswith("cr.bphs.11.") for r in records)
+    judged = verdict.domains(ctx, found, [] if stated else damage, house_scores, cfg)
     dasha = P.rows(ctx, facts, records, conflicts, cfg)
     windows = P.windows(ctx, dasha, cfg)
     retain, gain = judged["wealth_retention"]["verdict"], judged["wealth_gain"]["verdict"]
@@ -86,5 +92,8 @@ def compute_career(chart: Chart, as_of: date | None = None, experience_years: fl
             "scale": [{"md": p["md"], "ad": p["ad"], "start": max(p["start"], as_of), "end": p["end"],
                        "stance": "expand" if p["verdict"] == "favourable" else "hold"} for p in dasha],
         },
-        "unverified_rule_ids": found["unverified"],
+        # met records of the timing domain: they speak of when, not of a verdict
+        "timing_notes": [h for r, h in found["met"] if r["domain"] == "timing"],
+        "planet_state_notes": [h for _, h in found["notes"]],
+        "unverified_rule_ids": list(dict.fromkeys(found["unverified"])),
     }  # fmt: skip

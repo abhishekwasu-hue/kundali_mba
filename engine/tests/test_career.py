@@ -8,6 +8,7 @@ from pathlib import Path
 import pytest
 
 from engine.career import MARKET_TRADING_DOMAINS, compute_career, problems, project, rules, settings, verdict
+from engine.career.validate import rule_problems
 from engine.chart import compute_chart
 from engine.models import BirthInput
 from tests.regression_set import cases
@@ -102,6 +103,7 @@ def test_partly_met_and_unknown_conditions():
     facts = rules.Facts(chart, {"jupiter"}, {}, None, set())
     owner_house = chart.planets[chart.houses[10].lord].house
     one = {"id": "x", "when": {"house": 11, "lord_in": owner_house, "sav_at_least": 99}}
+    assert rules.unknown_keys([{"id": "y", "when": {"any": [{"house": 1, "bogus": 2}]}}]) == {"y": ["bogus"]}
     assert rules.evaluate(one, facts)[0] == "partly"
     assert rules.evaluate({"id": "x", "when": {"house": 11, "lord_in": owner_house}}, facts)[0] == "met"
     unknown = {"id": "x", "when": {"house": 11, "lord_in": owner_house, "no_such_key": 1}}
@@ -141,3 +143,43 @@ def test_projection():
     for bad in ({"capital": -1}, {"reinvest_share": 2}, {"months": 0}, {"monthly_return": 3}):
         with pytest.raises(ValueError):
             project(**{"capital": 1, "monthly_return": 0.01, "reinvest_share": 1, **bad})
+
+
+def test_every_content_key_is_supported():
+    records = rules.load(rules.ROOT)
+    assert len(records) > 500
+    assert rule_problems(records) == []
+
+
+def test_content_rules_reach_the_verdicts():
+    met, partly = set(), set()
+    for case in cases(120):
+        chart = compute_chart(BirthInput(**case["birth"]))
+        result = compute_career(chart, case["as_of"])
+        for domain in result["domains"].values():
+            met |= {h["rule_id"] for h in domain["supporting"] + domain["weakening"] if h["rule_id"]}
+            partly |= {h["rule_id"] for h in domain["partly"]}
+        met |= {i for p in result["dasha"] for h in p["supporting"] + p["weakening"] for i in h["rule_ids"]}
+    assert len(met) > 250 and partly
+    assert not met & {r["id"] for r in rules.load(rules.ROOT) if rules.is_definition(r)}
+
+
+def test_one_clause_in_two_texts_counts_once():
+    cfg = settings()
+    twice = [_hit(2, "a"), {**_hit(2, "b"), "condition_ids": ["a"]}]
+    once = verdict.judge(1.0, [_hit(2, "a")], [_hit(2, "z")], [], cfg)
+    assert verdict.judge(1.0, twice, [_hit(2, "z")], [], cfg)["score"] == once["score"]
+
+
+@pytest.mark.parametrize("when,held", [
+    ({"house": 1, "any": [{"lord_in": [1]}, {"lord_in": list(range(2, 13))}]}, True),
+    ({"all": [{"house": 1, "sav_at_least": 0}, {"house": 2, "sav_at_least": 0}]}, True),
+    ({"house": 1, "not": {"sav_at_least": 0}}, False),
+    ({"planet": "sun", "in_house": 1, "from": "moon", "not": {"with_planet": "sun"}}, None),
+])  # fmt: skip
+def test_combining_keys(when, held):
+    chart = _chart(*GOLDEN["rohan"]["input"])
+    status = rules.evaluate({"id": "x", "when": when}, rules.Facts(chart, {"jupiter"}, {}, None, set()))[0]
+    if held is None:  # decided by the chart itself
+        held = (chart.planets["sun"].sign == chart.moon_sign)
+    assert (status == "met") is held

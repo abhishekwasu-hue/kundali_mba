@@ -7,10 +7,10 @@ domains:   # houses: BPHS bhava indications; karakas: BPHS ch. 32 natural karaka
   wealth_retention: {houses: [2], karakas: [jupiter]}
   partnership: {houses: [7], karakas: [venus]}
 options:   # the comparison question (C3.3)
-  job: {domains: [job], houses: [6, 10], planets: [saturn, sun], fields: [service, government]}
+  job: {domains: [job], houses: [6, 10], planets: [saturn, sun], fields: [service, government, government_service]}
   business: {domains: [trade, partnership, profession_field], houses: [3, 7, 10], planets: [mars, mercury], fields: [business]}
-  farming: {domains: [], houses: [4], planets: [moon, mars, saturn], fields: [agriculture, farming]}
-  trade: {domains: [trade], houses: [7, 11], planets: [mercury], fields: [trade, commerce]}
+  farming: {domains: [], houses: [4], planets: [moon, mars, saturn], fields: [agriculture, cattle_dairy]}
+  trade: {domains: [trade], houses: [7, 11], planets: [mercury], fields: [trade]}
 verdict:   # domain score = mean of house and karaka strength + 2 x rule_weight x lean of the rules
   rule_weight: 1.0
   strong_min: 3.2       # about the top sixth of the base scores of the regression set

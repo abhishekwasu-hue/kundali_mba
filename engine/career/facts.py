@@ -2,7 +2,8 @@
 
 from collections import Counter
 
-from engine.constants import PLANETS, SIGN_LORDS
+from engine.career import charts
+from engine.constants import PLANETS, SIGN_LORDS, SIGNS
 from engine.depth.conditions import links
 from engine.depth.context import Context
 from engine.positions import aspected_signs, dignity
@@ -13,24 +14,25 @@ DAMAGE_HOUSES = (2, 6, 7, 10, 11)
 
 
 def functional(chart) -> dict:
-    """C2.7, BPHS ch. 34 general method: a kendra (4, 7, 10) and a trikona (5, 9) together make a yogakaraka; a
-    lord of 1, 5 or 9 is good; a lord of 3, 6, 8 or 11 alone is adverse; lords of 2 and 7 are marakas."""
+    """C2.7: the functional nature of each planet for the rising sign as BPHS ch. 34 v. 19-44 states it
+    (definitions.yaml); planets the text leaves out are neutral. Without the definitions, the general method: a
+    kendra and a trikona make a yogakaraka, 1/5/9 good, 3/6/8/11 adverse, 2 and 7 marakas."""
+    table = charts.definitions().get("functional_by_lagna", {}).get("signs", {})
+    row = None if chart.time_dependent else table.get(SIGNS[chart.lagna.sign])
     out = {}
     for name, p in chart.planets.items():
         lords = [] if chart.time_dependent else list(p.lord_of)
         owned = set(lords)
-        if owned & KENDRA and owned & {5, 9}:
-            role = "yogakaraka"
-        elif owned & TRINE:
-            role = "benefic"
-        elif owned & FUNCTIONAL_BAD:
-            role = "malefic"
+        if row:
+            role = next((r for r, key in (("yogakaraka", "yoga"), ("benefic", "benefic"), ("malefic", "malefic"))
+                         if name in row[key]), "neutral")  # fmt: skip
+            maraka = name in row["maraka"]
         else:
-            role = "neutral"
-        ids = [f"c.career.functional.{name}.{role}"] if lords else []
-        maraka = bool(owned & {2, 7})
-        if maraka:
-            ids.append(f"c.career.functional.{name}.maraka")
+            role = ("yogakaraka" if owned & KENDRA and owned & {5, 9} else "benefic" if owned & TRINE else
+                    "malefic" if owned & FUNCTIONAL_BAD else "neutral")  # fmt: skip
+            maraka = bool(owned & {2, 7})
+        ids = [f"c.career.functional.{name}.{role}"] if not chart.time_dependent else []
+        ids += [f"c.career.functional.{name}.maraka"] if maraka else []
         out[name] = {"role": role, "maraka": maraka, "lords": lords, "condition_ids": ids, "rule_ids": []}
     return out
 

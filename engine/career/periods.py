@@ -24,13 +24,14 @@ def rows(ctx, facts: rules.Facts, records, conflicts: list[dict], cfg: dict) -> 
             status, held, failed = rules.evaluate(r, here)
             if status == "not" or not rules.verified(r):
                 continue
-            h = verdict.hit(r, held, failed) | {"domain": r["domain"]}
+            h = verdict.hit(r, held, failed) | {"domain": r["domain"], "part": r.get("part")}
             if status == "partly":
                 partly.append(h)
             else:
                 (supporting if r["polarity"] == "supporting" else weakening).append(h)
         ids = list(row["condition_ids"])
-        s, w = sum(h["weight"] for h in supporting), sum(h["weight"] for h in weakening)
+        s = sum(h["weight"] for h in verdict.count_once(supporting))
+        w = sum(h["weight"] for h in verdict.count_once(weakening))
         score = row["score"] + 2 * depth["rule_weight"] * (s - w) / max(1, s + w)
         role = facts.functional[sub.lord]
         if role["lords"]:
@@ -54,6 +55,8 @@ def rows(ctx, facts: rules.Facts, records, conflicts: list[dict], cfg: dict) -> 
         trade_ids += [h["rule_id"] for h in supporting + weakening if h["domain"] in ("trade", "partnership")]
         early = {m["id"] for m in row["matched"] if m["polarity"] == "good" and m["part"] == "beginning"}
         late = {m["id"] for m in row["matched"] if m["polarity"] == "care" and m["part"] in ("middle", "end")}
+        early |= {h["rule_id"] for h in supporting if h["part"] == "start"}
+        late |= {h["rule_id"] for h in weakening if h["part"] in ("middle", "end")}
         out.append(
             {
                 "md": major.lord, "ad": sub.lord, "start": sub.start, "end": sub.end, "status": row["status"],

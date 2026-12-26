@@ -53,10 +53,10 @@
     "sun": "neutral",
     "moon": "malefic",
     "mars": "malefic",
-    "mercury": "benefic",
-    "jupiter": "neutral",
-    "venus": "benefic",
-    "saturn": "benefic"
+    "mercury": "yogakaraka",
+    "jupiter": "malefic",
+    "venus": "yogakaraka",
+    "saturn": "neutral"
    },
    "rule_hits": [
     "cr.fx.1.1",
@@ -117,13 +117,13 @@
    "varga_conflicts": {},
    "war": {},
    "functional": {
-    "sun": "benefic",
-    "moon": "malefic",
+    "sun": "yogakaraka",
+    "moon": "neutral",
     "mars": "benefic",
-    "mercury": "neutral",
-    "jupiter": "benefic",
+    "mercury": "yogakaraka",
+    "jupiter": "neutral",
     "venus": "malefic",
-    "saturn": "malefic"
+    "saturn": "neutral"
    },
    "rule_hits": [
     "cr.fx.1.2",
@@ -188,10 +188,10 @@
     "sun": "malefic",
     "moon": "neutral",
     "mars": "malefic",
-    "mercury": "benefic",
-    "jupiter": "neutral",
+    "mercury": "neutral",
+    "jupiter": "malefic",
     "venus": "benefic",
-    "saturn": "benefic"
+    "saturn": "neutral"
    },
    "rule_hits": [
     "cr.fx.1.1",
@@ -255,12 +255,12 @@
    "varga_conflicts": {},
    "war": {},
    "functional": {
-    "sun": "neutral",
-    "moon": "benefic",
-    "mars": "benefic",
+    "sun": "yogakaraka",
+    "moon": "yogakaraka",
+    "mars": "neutral",
     "mercury": "malefic",
     "jupiter": "benefic",
-    "venus": "neutral",
+    "venus": "malefic",
     "saturn": "malefic"
    },
    "rule_hits": [

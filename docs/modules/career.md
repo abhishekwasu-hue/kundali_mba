@@ -26,21 +26,27 @@ karakamsha_d1) + `from_house` + `has` (benefic|malefic|planet), `tenth_sign`, `l
 The engine agent may add keys and documents them here.
 
 ## Condition semantics (as built, `engine/career/rules.py`)
-- `house` with `lord_in`, `lord_dignity` (`own` includes moolatrikona; `friend`/`enemy` are natural relations),
-  `lord_avastha`, `lord_combust`, `lord_with` (joined or aspecting), `lord_aspects_own` (in the house or aspecting
-  it), `occupant`, `aspected_by`, `sav_below`, `sav_at_least`. A list of houses: one house must meet the conditions.
-- `planet` (list = any) with `in_house`, `in_sign` (1-12 or english name), `dignity`, `dignity_d9`, `combust`,
-  `avastha`. `functional` judges `planet`, else the lord of `house`.
-- `occupant`, `aspected_by`, `lord_with`, `has` take `benefic`, `malefic`, `planet` (any) or a planet name.
-- `point` (one) with `from_house` (list = any) and `has` or `aspected_by`; added: `in_house` with optional
-  `point_from` (where the point falls, counted from `point_from` or the lagna), e.g.
-  `{point: a7, point_from: al, in_house: [6, 8, 12]}`. `karakamsha_d9` is read in the Navamsa, `karakamsha_d1` in
-  the Rasi.
-- `livelihood_planet`: the planet is one of those the three methods give. `md`/`ad` make a record a period record:
-  it is judged on each antardasha, not natally.
-- Status: all conditions hold = met; some hold and the others are known and fail = partly; a condition that needs a
-  birth time when there is none, or an unknown key, means never met and never partly. A one-condition record is met
-  or not. Only `source.status: read` records count; other matches are listed in `unverified_rule_ids`.
+All keys of the BPHS vocabulary (docs/sources/career/README.md) and of the other texts (below) are read by one
+evaluator; `rules.KNOWN` is the list. An unknown key: the record never matches, it is logged at load, and the tests
+refuse it (`validate.rule_problems`).
+- One mapping = all keys; a list = any of (`lords_*` pairs are needed together). `any`, `all`, `not`, `also`
+  combine; inside `any`/`all`/`not` the outer house, planet or point is kept; `also` starts afresh.
+- `lord_with`, `lord_with_lord_of`, `with_planet`, `planet_with`, `md_with`, `ad_with` mean joined in one sign;
+  `lord_aspected_by`, `aspected_by` are whole-sign aspects; `linked` is either. `ad_with_benefic`/`malefic` are
+  joined or aspecting, as in the depth contract. `lord_dignity: own` includes moolatrikona; `friend`/`enemy` are
+  natural relations. `relation: kendra_trikona` is joined, exchanged or mutual aspect.
+- `point` with `from_house`; `from_point` counts the pada `point` from the other pada. Added: `in_house` with
+  `point_from`. `karakamsha_d9` is read in the Navamsa, `karakamsha_d1` in the Rasi.
+- Not computed, so never met: `trimurti`, `house_karaka`, `ashtakavarga_planet`, `transit`, `bav_high`, `bav_low`.
+- Status: all hold = met; some positive condition holds and the others are known and fail = partly. No birth time
+  where one is needed: never met, never partly. `definition: true` records are reference only. Only
+  `source.status: read` records count.
+- A general bhava record (four or more houses) is read once per domain, on that domain's houses. A record with any
+  `md*`/`ad*` key is a period record, judged per antardasha (`part` kept). `planet_avastha` records are notes
+  (`planet_state_notes`), domain `timing` records are `timing_notes`; neither counts in a verdict.
+- B424: hits of one domain and side resting on the same conditions add weight once (`counted: False` on repeats).
+- Functional nature comes from `definitions.yaml functional_by_lagna` (BPHS ch. 34). The engine's own bhava-damage
+  findings count in verdicts only when the BPHS ch. 11 records are not loaded.
 
 ## Engine: `engine/career/`
 `compute_career(chart, as_of, experience_years=None, rules_root=None) -> dict` (dates are `date`, signs 0-11):
@@ -65,7 +71,8 @@ The engine agent may add keys and documents them here.
 - `windows` [{house, start, end, method: double_transit_modern_kn_rao, antardashas: [{md, ad, verdict, start, end}],
   inside_adverse}]; `phases` {preparation: {start, end, periods, learning_periods}, results: {start, periods,
   windows}, shortened}.
-- `advice` {retention: bool, scale: [{md, ad, start, end, stance: expand|hold}]}; `unverified_rule_ids`.
+- `advice` {retention: bool, scale: [{md, ad, start, end, stance: expand|hold}]}; `timing_notes`,
+  `planet_state_notes` (hits); `unverified_rule_ids`.
 Verdicts: strong | moderate_good | moderate | weak; never strong while a weight-3 weakening rule is met.
 `validate.problems(result) -> list[str]` checks this and the rest of C5. Market-trading questions are answered from
 `MARKET_TRADING_DOMAINS`. `calculator.project(capital, monthly_return, reinvest_share, monthly_topup=0, months=60,

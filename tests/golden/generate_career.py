@@ -13,7 +13,7 @@ from pathlib import Path
 
 import swisseph as swe
 from jhora import const, utils
-from jhora.horoscope.chart import arudhas, ashtakavarga, charts, house
+from jhora.horoscope.chart import arudhas, ashtakavarga, charts
 from jhora.panchanga import drik
 
 HERE = Path(__file__).parent
@@ -67,11 +67,24 @@ def answer(day: str, clock: str, lat: float, lon: float, offset: int) -> dict:
             if abs((pos[a][0] - pos[b][0] + 180) % 360 - 180) < 1:
                 winner, loser = (a, b) if pos[a][1] > pos[b][1] else (b, a)
                 war[winner], war[loser] = "won", "lost"
-    roles = {}
-    for p in NAMES[:7]:
-        owned = {(s - lagna) % 12 + 1 for s in range(12) if LORDS[s] == p}
-        roles[p] = ("yogakaraka" if owned & {4, 7, 10} and owned & {5, 9} else "benefic" if owned & {1, 5, 9}
-                    else "malefic" if owned & {3, 6, 8, 11} else "neutral")  # fmt: skip
+    # BPHS ch. 34 v. 19-44, copied by hand for the four rising signs of the dummy profiles
+    table = {  # yogakaraka, benefic, malefic
+        6: (["moon", "mercury"], ["saturn", "mercury"], ["jupiter", "sun", "mars"]),
+        7: (["sun", "moon"], ["jupiter", "moon"], ["venus", "mercury", "saturn"]),
+        8: (["sun", "mercury"], ["mars", "sun"], ["venus"]),
+        0: ([], ["jupiter", "sun"], ["saturn", "mercury", "venus"]),
+        1: (["saturn"], ["saturn", "sun"], ["jupiter", "venus", "moon"]),
+        2: ([], ["venus"], ["mars", "jupiter", "sun"]),
+        3: (["mars"], ["mars", "jupiter", "moon"], ["venus", "mercury"]),
+        4: ([], ["mars", "jupiter", "sun"], ["mercury", "venus", "saturn"]),
+        5: (["venus", "mercury"], ["mercury", "venus"], ["mars", "jupiter", "moon"]),
+        9: (["venus"], ["venus", "mercury"], ["mars", "jupiter", "moon"]),
+        10: (["venus"], ["venus", "saturn"], ["jupiter", "moon", "mars"]),
+        11: (["mars", "jupiter"], ["mars", "moon"], ["saturn", "venus", "sun", "mercury"]),
+    }  # fmt: skip
+    yoga, good, bad = table[lagna]
+    roles = {p: "yogakaraka" if p in yoga else "benefic" if p in good else "malefic" if p in bad else "neutral"
+             for p in NAMES[:7]}  # fmt: skip
     # aspects in whole signs, relations of BPHS ch. 3 for the few dignities the test rules ask of
     extra = {"mars": (4, 8), "jupiter": (5, 9), "saturn": (3, 10)}
 
@@ -83,7 +96,6 @@ def answer(day: str, clock: str, lat: float, lon: float, offset: int) -> dict:
     if any(rasi[m] == rasi["mercury"] for m in malefic):
         malefic.add("mercury")
     benefic = set(NAMES) - malefic
-    friends = house._get_compound_relationships_of_planets  # noqa: F841 (natural friends are listed below)
     natural = {"sun": {"moon", "mars", "jupiter"}, "moon": {"sun", "mercury"}, "mars": {"sun", "moon", "jupiter"},
                "mercury": {"sun", "venus"}, "jupiter": {"sun", "moon", "mars"}, "venus": {"mercury", "saturn"},
                "saturn": {"mercury", "venus"}}  # fmt: skip
@@ -91,7 +103,7 @@ def answer(day: str, clock: str, lat: float, lon: float, offset: int) -> dict:
     lord = {n: LORDS[s] for n, s in sign_of.items()}
     at = {p: (rasi[p] - lagna) % 12 + 1 for p in NAMES}
     in_house = lambda n: [p for p in NAMES if at[p] == n]  # noqa: E731
-    joined = lambda x: [p for p in NAMES if p != x and (rasi[p] == rasi[x] or aspects(p, rasi[x]))]  # noqa: E731
+    joined = lambda x: [p for p in NAMES if p != x and rasi[p] == rasi[x]]  # noqa: E731
     debilitated = lambda p: rasi[p] == (EXALT[p] + 6) % 12  # noqa: E731
     good_sign = lambda p: not debilitated(p) and (rasi[p] == EXALT[p] or LORDS[rasi[p]] == p  # noqa: E731
                                                   or LORDS[rasi[p]] in natural[p])  # fmt: skip
