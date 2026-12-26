@@ -58,9 +58,21 @@ Read fully before starting. Same working rules as PROMPT 10–13 (multiple agent
     - This replaces the generic "lagna phal / nakshatra phal" pages of other products with chart-specific, cited text.
 15. **Planet by planet.** One half-page per planet: sign and house results (BPHS, Phaladeepika ch.8, Saravali planets in signs/houses), dignity, avastha, functional nature for the lagna, and dasha periods it rules.
 16. **Remedies.** Only cited remedies (BPHS ch.84 and the dasha-chapter remedies) plus yoga, pranayama and routine; positive wording.
-17. **Optional modules** (off by default; owner decides; log as questions):
-    - **KP:** Placidus cusps, star lord / sub lord, significators table, ruling planets. Follow the KP Readers method, cite them, and store the KP ayanamsa as a setting.
-    - **Lal Kitab:** only if a reliable public-domain source can be cited; otherwise mark it unavailable.
+17. **KP and Lal Kitab modules: owner decided to include both.** Both are ON by default in the detailed patrika. Each sits in its own section after Remedies, with its own heading saying it is a separate system, and both can be switched off in settings.
+   - **KP (Krishnamurti Paddhati).**
+     - Placidus cusps.
+     - Each planet and cusp with sign lord, star lord and sub lord, using the 249 sub divisions in Vimshottari proportions.
+     - Significators table: planet-wise and house-wise, four levels.
+     - Ruling planets at the report time.
+     - KP ayanamsa stored as a setting, and shown on the page.
+     - The method follows K.S. Krishnamurti's KP Readers. The method itself is not copyrightable; write the rules in your own words and do not copy text.
+     - Golden tests: compare cusps and sub-lords with an independent KP implementation for dummy charts. Write the tolerance in the test file.
+   - **Lal Kitab.**
+     - Source: the Lal Kitab volumes of Pt. Roop Chand Joshi (1939-1952; the 1952 edition is the final compilation). He died in 1982, so the text is under copyright in India until the end of 2042.
+     - Never reproduce its verses or remedy text. Each rule is one record: own-words paraphrase, edition and page number, condition, result, remedy.
+     - The owner will supply the source pages privately. Store them outside the public repo (never commit scans or text). Until the pages arrive, ship the engine part with rule records marked "pending source" and the section hidden. Log this as an owner input.
+     - Engine part: the Lal Kitab chart, which is the lagna chart read with fixed houses (Aries = 1st house) per the method. Planet-in-house results; "sleeping" planets and houses; pakka ghar; debts (rin) conditions; varshphal table by age per the book's own year chart.
+     - Remedies: only those the book gives, shown as optional, low-cost, positive actions; no fear wording. Never present a remedy as guaranteed, and never advise buying anything expensive.
 18. **Glossary and method page.** Ephemeris, ayanamsa, node type, house system, dasha year length; sources list with editions.
 
 ## D2. Engine additions

@@ -93,3 +93,7 @@ Read in OCR/e-text copies on archive.org (table and licence notes: docs/sources/
 - The texts agree on the method: navamsa lord of the 10th lord, counted from lagna, Moon and Sun.
 - Harsh, caste-based and death predictions were not carried over; adverse results are worded as care points.
 Applied: content/rules_career, docs/modules/career.md (added condition keys). Open points: B420 to B424.
+## 2026-12-26: KP and Lal Kitab for the detailed patrika (PROMPT 14)
+- Question: can both be included, and under what source rules?
+- Findings: Lal Kitab = five volumes, 1939-1952, by Pt. Roop Chand Joshi (1898-1982); 1952 edition 1,173 pages is the final compilation; vol. 3 (1941) is on archive.org (Wikipedia "Lal Kitab"; Wikipedia "Pandit Roop Chand Joshi"). Indian copyright = author's life + 60 years, so protected to end of 2042: paraphrase only, no text reproduction. KP: method by K.S. Krishnamurti (KP Readers); methods are not copyrightable, so the rules are written in own words.
+- Decision: owner approved both, ON by default, switchable off. Lal Kitab source pages to be supplied privately by the owner (not committed). Applied in PROMPT_14 item 17.
