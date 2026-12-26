@@ -18,7 +18,8 @@
   and service as a meaning of the 6th house.
 
 ## Condition keys added to the contract (`when`)
-All keys in one mapping must hold; a list value means any of.
+All keys in one mapping must hold; a list value means any of. Exceptions: the `lords_*` keys and `dhana_pattern` `with`
+name a pair or set that is needed together. Planet keys beside `has` or `planet` speak of that same planet.
 - Combining: `any: [when...]` (one must hold), `all: [when...]`, `not: when`, `also: when` (a second condition
   with its own `house`).
 - With `house` (+ its lord): `lord_strength` (weak|strong), `lord_defeated_in_war`, `lord_aspected_by`,
