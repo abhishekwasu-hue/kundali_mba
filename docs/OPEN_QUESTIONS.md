@@ -301,3 +301,8 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B232 | Native review of `partb_phrases.yaml` (mr, hi) | Unreviewed. | Native reader and astrologer. |
 | B233 | A favourable window shows its period's real start (B201), so the summary can print a start years back ("running"). | Kept, for one rule across the report; the summary words a begun window as already under way, never as the next one. | Owner. |
 | B234 | A yoga rated weak (B6) also stands behind sentences of the area sections. | Those sentences use the weak (modest) wording of the library and are not told first. | Astrologer. |
+| B280 | Alternative (OR) conditions of one antardasha result are separate records with the same text and action. | The report prints an identical sentence once. | `when` can only AND its keys. |
+| B281 | BPHS ch. 61 gives pratyantar results by antardasha and pratyantar lord, not by mahadasha. | `pratyantar.yaml` uses `when: {ad, pd}`, ids `pd.<ad>.<pd>`. | Source. |
+| B282 | Conditions the vocabulary cannot express (link with a 6th/8th lord, navamsha dignity, mulatrikona, company of a debilitated planet, Rahu in named signs, place from the Moon, positional strength). | Left out or approximated by the nearest key. | Extend the vocabulary if an astrologer wants them. |
+| B283 | The text ties 2nd/7th lordship in nearly every pair to grave harm. | Worded as rest and medical check-up care points; no death, no remedy. | Owner: confirm, or show these only in the astrologer view. |
+| B284 | Wording of `antardasha.yaml` and `pratyantar.yaml` (mr, hi, en), including concrete cautions such as theft or injury. | Unreviewed. | Native reader and astrologer. |
