@@ -3,7 +3,7 @@
 from datetime import date, time
 from typing import Annotated, Literal
 
-from pydantic import BaseModel, ConfigDict, Field, field_validator
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator
 
 from backend.narrator.schema import Category, Lang, Topic
 from engine.models import TimeAccuracy
@@ -86,6 +86,12 @@ class EmailVerify(OtpRequest):
 
 class TopicChoice(BaseModel):
     topic: Topic
+
+
+class PastAnswers(BaseModel):
+    """Period id to yes or no; null takes an answer back."""
+
+    answers: dict[Annotated[str, Field(max_length=60)], StrictBool | None] = Field(min_length=1, max_length=24)
 
 
 Phone = Annotated[str, Field(pattern=r"^\+[1-9][0-9]{7,14}$")]  # E.164

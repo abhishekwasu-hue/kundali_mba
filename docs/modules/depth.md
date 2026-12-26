@@ -61,6 +61,11 @@ chart (the first chart of a process takes up to 1 s: Jupiter and Saturn signs ar
   {flagged, answered, ranking: [{offset_minutes, birth_time, score, lagna, d9_lagna, d10_lagna, ...}],
   available: [D1|D9|D10|D12 agreed by the best candidates]}. It never changes the birth time.
 - Rule text for an id: `engine.depth.rules.get(rule_id)`.
+## Past periods over the API (S8)
+`GET /api/v1/kundli/{id}/past-periods[?lang]` and `PUT` with `{"answers": {period id: true|false|null}}` (owner only;
+`backend/app/past_periods.py`, app route `/kundli/:id/past`). Both return the questions, the answers and, where the
+birth time is flagged, the best candidate times and agreed divisional charts. The stored birth time is never changed.
+
 ## Notes on the rule data (bhava lords, nakshatra, Jaimini, avastha)
 - Mixed results (BPHS 24, closing verses 145-148): a lord's result is read with its strength; a planet ruling two houses
   gives results from both; directly contrary results cancel each other while different ones both happen; a lord of full,

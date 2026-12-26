@@ -338,3 +338,12 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B306 | The depth sections make a report much longer (all Antardasha rows, pratyantar rows, ten years). Free and paid see them as they see Part B. | No cut. | Owner: which of these are paid? |
 | B307 | With an unknown birth time, Antardasha and pratyantar readings and the dasha column of the ten years are left out. | Left out. | Astrologer. |
 | B308 | S8 sentences and screens are not covered by these checks (built separately). | Check after merge. | Coordinator. |
+## PROMPT 11 S8: past-period verification
+
+| # | Question | Default used | Why / who decides |
+|---|---|---|---|
+| B320 | May an astrologer answer the past-period questions for the person? | Owner of the report only; an astrologer fills it in with the person on the person's screen. | Owner: decide whether a consultation may share this screen. |
+| B321 | Are answers carried over when a new report is made for the same birth details? | No: they belong to one report and are deleted with it. | Owner. |
+| B322 | When is the ranking of birth times shown? | From the first answer, with a note asking for at least `past.min_answers`; the five best times; divisional readings only from the minimum on. | Astrologer. |
+| B323 | The list may hold a period that began shortly before age 5 (it runs into age 5). | Kept, shown with its starting age; under 18 the marriage, children and career words are replaced by childhood ones. | Astrologer. |
+| B324 | Wording of the questions per house and marker (mr, hi, en) and the added privacy-notice sentence. | Unreviewed. | Native reader, astrologer and legal reviewer. |

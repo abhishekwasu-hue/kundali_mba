@@ -278,7 +278,7 @@
  "deleteData": "Delete my data",
  "deleteConfirm": "Delete all profiles and reports for good?",
  "deleted": "All your data has been deleted.",
- "privacyBody": "We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place's coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic's Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest's data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. A kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too. Contact: {email}",
+ "privacyBody": "We store your name, birth details, work details, questions and report, only to prepare your kundli and show it again. If you use Vastu, the address, the place's coordinates, the floor plans and their images are stored too. Birth details and questions are encrypted. Guest data is deleted after 7 days. Account data stays until you delete it. When the report text is written by an AI service (Anthropic's Claude), it receives the calculated data, your gender if given, your work, responsibilities, routine and goals, and the questions you typed. Your name is not sent. Names, birth date, time and place, phone numbers and email addresses in what you typed are removed automatically before sending; this is not perfect, so please do not write them there. The privacy centre in Settings deletes everything: a guest's data at once, a signed-in account after a waiting period in which you can cancel. Some records, such as invoices and the money ledger, are kept without your personal details. Backups expire within 14 days. A kundli file you upload, the signs you enter from it and their explanation are stored encrypted. The file is used only to show and explain it to you (the text of a PDF is read on our server to fill in the birth details form); it is not sent to any outside service. You can delete it at any time from the list on the upload page; deleting your account or erasing your stored data removes it too. Contact: {email} Your yes/no answers about past periods are stored too.",
  "@privacyBody": {
   "placeholders": {
    "email": {
@@ -2229,5 +2229,88 @@
  "uploadLimit": "You have reached the limit. Delete an older one.",
  "uploadNodes": "Rahu and Ketu are always in opposite signs. Please look at your chart again.",
  "uploadMercury": "Mercury is never more than one sign from the Sun. Please look at your chart again.",
- "uploadVenus": "Venus is never more than two signs from the Sun. Please look at your chart again."
+ "uploadVenus": "Venus is never more than two signs from the Sun. Please look at your chart again.",
+ "pastHouse1": "your health or sense of self",
+ "pastHouse4": "home, property, a vehicle or your mother",
+ "pastHouse5": "children, learning or creative work",
+ "pastHouse5Child": "studies or creative talents",
+ "pastHouse7": "marriage or a partnership",
+ "pastHouse7Child": "friendships or companions",
+ "pastHouse9": "fortune, your father, higher study or a long journey",
+ "pastHouse10": "work, career or standing",
+ "pastHouse10Child": "school results or recognition",
+ "pastYogakaraka": "an opportunity to move ahead",
+ "pastAtmakaraka": "an experience that shaped your direction",
+ "pastQuestion": "The chart points to a notable development in this period in: {topics}. Did it happen?",
+ "@pastQuestion": {
+  "placeholders": {
+   "topics": {
+    "type": "String"
+   }
+  }
+ },
+ "pastTitle": "Check past periods",
+ "pastIntro": "Say yes or no for each period. Skip what you do not remember. Tap an answer again to remove it.",
+ "pastYes": "Yes",
+ "pastNo": "No",
+ "pastPeriodSpan": "{start} to {end} · age {age}",
+ "@pastPeriodSpan": {
+  "placeholders": {
+   "start": {
+    "type": "String"
+   },
+   "end": {
+    "type": "String"
+   },
+   "age": {
+    "type": "String"
+   }
+  }
+ },
+ "pastNone": "There is no past period to check yet.",
+ "pastNotFlagged": "Your birth time is not marked as sensitive. Your answers are saved.",
+ "pastRankTitle": "Possible birth times that fit your answers",
+ "pastRankNote": "This is only an indication. Your birth time is never changed automatically. To be sure, check the birth record or ask an astrologer.",
+ "pastNeedMore": "Answer at least {count} periods for a firmer result.",
+ "@pastNeedMore": {
+  "placeholders": {
+   "count": {
+    "type": "String"
+   }
+  }
+ },
+ "pastCandidate": "Time {time} · match {match}%",
+ "@pastCandidate": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   },
+   "match": {
+    "type": "String"
+   }
+  }
+ },
+ "pastLagnas": "Lagna {d1} · Navamsha {d9} · Dashamsha {d10}",
+ "@pastLagnas": {
+  "placeholders": {
+   "d1": {
+    "type": "String"
+   },
+   "d9": {
+    "type": "String"
+   },
+   "d10": {
+    "type": "String"
+   }
+  }
+ },
+ "pastAvailable": "Divisional charts the best-fitting times agree on, so they can be read: {charts}",
+ "@pastAvailable": {
+  "placeholders": {
+   "charts": {
+    "type": "String"
+   }
+  }
+ },
+ "pastAvailableNone": "The best-fitting times do not yet agree on any divisional chart."
 }
