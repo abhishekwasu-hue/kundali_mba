@@ -230,6 +230,7 @@
  "focusScores": "महत्त्वपूर्ण ग्रह क्यों महत्त्वपूर्ण",
  "score": "कुल अंक",
  "focusScoresAstrologer": "ग्रह चयन के अंक (केवल ज्योतिषी के लिए)",
+ "strengthFactorsAstrologer": "ग्रह-बल के घटक (ज्योतिषी के लिए)",
  "scoreFrom": "अंक किस कारण",
  "score_dasha_mahadasha": "महादशा स्वामी",
  "score_dasha_antardasha": "अंतर्दशा स्वामी",

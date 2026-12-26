@@ -1207,6 +1207,12 @@ abstract class AppLocalizations {
   /// **'Focus-planet scores (astrologer only)'**
   String get focusScoresAstrologer;
 
+  /// No description provided for @strengthFactorsAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet strength factors (astrologer view)'**
+  String get strengthFactorsAstrologer;
+
   /// No description provided for @scoreFrom.
   ///
   /// In en, this message translates to:

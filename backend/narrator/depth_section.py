@@ -15,7 +15,7 @@ from backend.narrator.rules import MAJORITY, VAGUE_DIGNITY, dasha_mentions, tips
 from backend.narrator.trace import Trace
 from backend.narrator.validator import contains, word_list
 from engine.constants import PLANETS
-from engine.depth import compute_depth, rules
+from engine.depth import compute_depth, rules, weigh
 from engine.models import Chart
 
 PLACES = {
@@ -147,7 +147,8 @@ class _Writer:
             lines = [self.trace.add(line[:1].upper() + line[1:], x["condition_ids"]),
                      self.led(lead, x["rule_ids"], x["condition_ids"])]  # fmt: skip
             if n not in AREA_HOUSES:
-                lines.append(self.act(self.say("line", "act_for", h=self.h(n)), x["rule_ids"], x["condition_ids"]))
+                lead = self.say("line", "act_for", h=self.h(n)).capitalize()
+                lines.append(self.act(lead, x["rule_ids"], x["condition_ids"]))
             groups.append({"heading": self.h(n)[:1].upper() + self.h(n)[1:], "lines": [v for v in lines if v]})
         head = self.head("house", "sign", "sav", "in", "aspect", "lord", "lord_in", "verdict")
         note = []
@@ -260,7 +261,7 @@ class _Writer:
     def under(self, lord: str, label: str) -> str:
         """The period named with where its lord stands."""
         house = self.h(self.chart.planets[lord].house)
-        return f"{label}, {self.say('line', 'house_lead', p=self.p(lord), placed=house)}"
+        return self.say("line", "placed_in", label=label, p=self.p(lord), house=house)
 
     def themes(self, row: dict) -> str:
         keys = dict.fromkeys(THEMES.get(t, t) for t in row["themes"])
@@ -375,3 +376,20 @@ def build(chart: Chart, as_of, lang: str, trace: Trace, questions=(), windows=()
     w = _Writer(chart, depth, lang, trace, questions)
     blocks = [w.houses(), w.nakshatra(), w.jaimini(), w.strength(), w.antardasha(), w.pratyantar(), w.timeline()]
     return [b for b in blocks if b]
+
+
+def strength_factors(chart: Chart, lang: str) -> list[dict]:
+    """S7 for the astrologer's view only: each planet's verdict with the factors and their weights."""
+    say = phrases()
+    out = []
+    for planet in PLANETS:
+        found = weigh(chart, planet)
+        reasons = [{"label": say["factor"][f["id"].split(".")[1]][lang], "points": f["weight"]}
+                   for f in found["factors"]]  # fmt: skip
+        out.append({"id": planet, "verdict": say["value"][found["verdict"]][lang], "reasons": reasons})
+    return out
+
+
+def fixed_notes() -> set[str]:
+    """Notes printed whatever the chart says: they explain the page, they are no reading."""
+    return {v for key in ("need_detail", "transit_legend") for v in phrases()["report"][key].values()}

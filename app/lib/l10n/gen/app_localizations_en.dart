@@ -588,6 +588,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get focusScoresAstrologer => 'Focus-planet scores (astrologer only)';
 
   @override
+  String get strengthFactorsAstrologer =>
+      'Planet strength factors (astrologer view)';
+
+  @override
   String get scoreFrom => 'Made up of';
 
   @override

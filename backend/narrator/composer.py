@@ -155,6 +155,8 @@ class Item:
 
 
 class _Composer:
+    anchored = True  # sentences that name no planet or house are led by the placement they rest on
+
     def __init__(self, chart: Chart, report: Report, person: Person, lang: str) -> None:
         self.chart, self.report, self.person, self.lang = chart, report, person, lang
         self.seed = fingerprint(chart)
@@ -436,7 +438,9 @@ class _Composer:
                 if text := self.pick(item.key, item.band, section, own):
                     self.factors.update(dict.fromkeys(item.factors, section))
                     # a sentence that names neither a planet nor a house is said with the placement it rests on
-                    if item.key.startswith("sav_house_"):
+                    if not self.anchored:
+                        pass
+                    elif item.key.startswith("sav_house_"):
                         text = self.led(lord_of(self.chart, int(item.key.rsplit("_", 1)[1])), text)
                     elif (item.key in PLACELESS or item.key.startswith("yoga_")) and item.planets:
                         text = self.led(item.planets[0], text)
@@ -916,13 +920,16 @@ class _Composer:
         """One paragraph for each month: tone, then focus and habit of the running period, or a step of its own."""
         if self.chart.time_dependent:
             return self.transit_plan()
-        out = []
+        out, before = [], None
         for month in self.report.months:
             lord = month.dasha[-1]
-            text = self.lines("report", "month", span=i18n.month_year(month.start, self.lang),
+            # the same period as the month before: its houses are told already
+            text = self.lines("report", "month_same" if month.dasha == before else "month",
+                              span=i18n.month_year(month.start, self.lang),
                               dasha=i18n.dasha_label(month.dasha, self.lang),
                               tone=self.phrase("tone", month.tone), houses=self.houses_of(lord))  # fmt: skip
             self.trace.add(text, [f"c.month.pd.{lord}", f"c.{lord}.house.{self.house(lord)}"])
+            before = month.dasha
             dated = self.plan_dates(month, not out)
             self.trace.add(dated, [f"c.month.pd.{lord}"])
             out.append(Paragraph(text=text + dated))

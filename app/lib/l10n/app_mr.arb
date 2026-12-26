@@ -230,6 +230,7 @@
  "focusScores": "महत्त्वाचे ग्रह का महत्त्वाचे",
  "score": "एकूण गुण",
  "focusScoresAstrologer": "ग्रह निवडीचे गुण (फक्त ज्योतिषांसाठी)",
+ "strengthFactorsAstrologer": "ग्रहबलाचे घटक (ज्योतिषांसाठी)",
  "scoreFrom": "गुण कशामुळे",
  "score_dasha_mahadasha": "महादशा स्वामी",
  "score_dasha_antardasha": "अंतर्दशा स्वामी",

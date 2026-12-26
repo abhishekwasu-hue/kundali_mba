@@ -183,6 +183,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'focusScores' => l.focusScores,
       'score' => l.score,
       'focusScoresAstrologer' => l.focusScoresAstrologer,
+      'strengthFactorsAstrologer' => l.strengthFactorsAstrologer,
       'scoreFrom' => l.scoreFrom,
       'score_dasha_mahadasha' => l.score_dasha_mahadasha,
       'score_dasha_antardasha' => l.score_dasha_antardasha,

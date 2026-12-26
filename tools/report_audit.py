@@ -25,6 +25,8 @@ from backend.app.part1 import build_part1  # noqa: E402
 from backend.narrator import audit  # noqa: E402
 from backend.narrator.composer import RulesNarrator, _Composer  # noqa: E402
 from backend.narrator.schema import Person  # noqa: E402
+from backend.narrator.trace import Trace  # noqa: E402
+from backend.narrator.validator import unlinked  # noqa: E402
 from engine.models import BirthInput  # noqa: E402
 from tests.regression_set import QUESTION_TYPES, cases  # noqa: E402
 
@@ -156,8 +158,12 @@ def build_docs(case: dict, lang: str, index: int, made: tuple | None = None) -> 
     else:  # three of the ten types, in turn over the set
         asked_in_report = [(t, c, q[lang]) for t, c, q in (QUESTION_TYPES[(index * 3 + k) % 10] for k in range(3))]
     person = Person(first_name=case["name"], questions=[{"category": c, "text": q} for _, c, q in asked_in_report])
-    part1 = build_part1(chart, transits, report, lang)
-    sections = RulesNarrator().narrate(chart, report, person, lang).model_dump()["sections"]
+    trace = Trace()
+    part1 = build_part1(chart, transits, report, lang, person=person, trace=trace)
+    analysis = RulesNarrator().narrate(chart, report, person, lang)
+    if loose := unlinked(analysis, part1, trace):  # S10
+        raise ValueError(f"{len(loose)} reading sentences without a chart condition, first: {loose[0][:80]}")
+    sections = analysis.model_dump()["sections"]
     document = {
         "name": case["name"], "lang": lang, "status": "ready", "part1": part1, "sections": sections,
         "birth": birth.model_dump(mode="json"),
@@ -200,7 +206,9 @@ def audit_case(job: tuple[int, dict, tuple[str, ...]]) -> dict:
             result["scores"][lang] = score
         except Exception as error:  # a chart that cannot be reported on is itself a finding
             where = traceback.extract_tb(error.__traceback__)[-1]
-            result["errors"].append(f"{lang}: {type(error).__name__} at {Path(where.filename).name}:{where.lineno}")
+            said = f" ({error})" if isinstance(error, ValueError) else ""
+            at = f"{Path(where.filename).name}:{where.lineno}"
+            result["errors"].append(f"{lang}: {type(error).__name__}{said} at {at}")
             continue
         kept: Counter = Counter()
         for issue in issues:

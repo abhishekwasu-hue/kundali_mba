@@ -74,7 +74,8 @@ def main() -> int:
             continue
         document = {
             "name": data.name, "birth": data.birth.model_dump(mode="json"),
-            "sections": analysis.model_dump()["sections"], "part1": build_part1(chart, transits, report, lang),
+            "sections": analysis.model_dump()["sections"],
+            "part1": build_part1(chart, transits, report, lang, person=person_of(data)),
         }  # fmt: skip
         theme = "dark" if number == 3 else "light"
         (out / f"sample_{lang}_{number}_{theme}.pdf").write_bytes(render_pdf(document, lang, theme))

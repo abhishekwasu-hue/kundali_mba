@@ -73,7 +73,8 @@ line:
     en: The birth time is not known, so houses are counted from the Moon sign.
   lead: {mr: "{lead}: {text}", hi: "{lead}: {text}", en: "{lead}: {text}"}
   house_lead: {mr: "{p} {placed}ात असल्याने", hi: "{p} के {placed} में होने से", en: "With {p} in the {placed}"}
-  act_lead: {mr: "{lead} करण्याजोगे", hi: "{lead} करने योग्य", en: "A step {lead}"}
+  act_lead: {mr: "{lead} - करण्याजोगे", hi: "{lead} - करने योग्य", en: "{lead}, a step to take"}
+  placed_in: {mr: "{label}, {p} {house}ात असताना", hi: "{label}, {p} के {house} में रहते", en: "{label}, {p} being in your {house}"}
   act_for: {mr: "{h} साठी", hi: "{h} के लिए", en: "for the {h}"}
   moon:
     mr: जन्मचंद्र {nak} नक्षत्राच्या {pada} चरणात आहे; नवमांश राशी {sign}, देवता {deity}.
@@ -95,7 +96,7 @@ line:
     mr: "{p} {facts}"
     hi: "{p} {facts}"
     en: "{p} {facts}"
-  themes: {mr: "या काळातील विषय: {list}.", hi: "इस काल के विषय: {list}।", en: "Matters of this period: {list}."}
+  themes: {mr: "या काळातील विषय: {list}.", hi: "इस काल के विषय: {list}।", en: "matters of this period: {list}."}
   conflict:
     mr: "{label}: आधार आणि काळजी दोन्ही संकेत आहेत; ग्रहबल पाहता एकूण स्वरूप {v}."
     hi: "{label}: सहारा और सावधानी दोनों के संकेत हैं; ग्रह-बल देखते हुए कुल स्वरूप {v}।"
@@ -109,7 +110,7 @@ why:
   saturn: {mr: शनीचे गोचर तेथे आहे, hi: शनि का गोचर वहाँ है, en: Saturn transits it}
   double_transit: {mr: "गुरू आणि शनी दोघांचाही त्यावर प्रभाव आहे", hi: "गुरु और शनि दोनों का उस पर प्रभाव है", en: both Jupiter and Saturn bear on it}
 fact:
-  dignity: {mr: "{v} राशीत", hi: "{v} राशि में", en: "in {v} sign"}
+  dignity: {mr: "{v}", hi: "{v}", en: "{v}"}
   from_lagna: {mr: "{n}ात आहे", hi: "{n} में है", en: "is in your {n}"}
   from_md: {mr: "महादशा स्वामीपासून {n} क्रमांकावर", hi: "महादशा स्वामी से {n} स्थान पर", en: "{n} from the Mahadasha lord"}
   from_ad: {mr: "अंतर्दशा स्वामीपासून {n} क्रमांकावर", hi: "अंतर्दशा स्वामी से {n} स्थान पर", en: "{n} from the Antardasha lord"}
@@ -147,13 +148,25 @@ report:
     en: "{name}, {p}, lord of your {h}, sits in the {placed}; with {sav} bindus this house reads {v}."
   step: {mr: "{h}साठी करण्याजोगे: {action}", hi: "{h} के लिए करने योग्य: {action}", en: "A step for your {h}: {action}"}
   month: {mr: "{span}, {dasha}: {tone}; {houses} यांकडे लक्ष द्या.", hi: "{span}, {dasha}: {tone}; {houses} पर ध्यान दें।", en: "{span}, {dasha}: {tone}; give attention to your {houses}."}
+  month_same: {mr: "{span}, {dasha} सुरूच: {tone}.", hi: "{span}, {dasha} जारी: {tone}।", en: "{span}, {dasha} continues: {tone}."}
   phase: {mr: "{start} ते {end}, {dasha}: {tone}; {houses} पुढे येतात.", hi: "{start} से {end}, {dasha}: {tone}; {houses} आगे आते हैं।", en: "{start} to {end}, {dasha}: {tone}; your {houses} come forward."}
   month_moon: {mr: "चंद्रराशी {sign} पासून पाहता, {span}: {tone}.", hi: "चंद्र राशि {sign} से देखने पर, {span}: {tone}।", en: "Seen from your Moon in {sign}, {span}: {tone}."}
   situation: {mr: "तुम्ही सांगितलेली सध्याची स्थिती - {what} - या प्रश्नाशी जोडून पाहिली आहे: {h}ाचा स्वामी {p} {placed}ात आहे.", hi: "आपकी बताई मौजूदा स्थिति - {what} - को इस प्रश्न से जोड़कर देखा है: {h} का स्वामी {p} {placed} में है।", en: "Read against what you told us ({what}): {p}, lord of your {h}, sits in the {placed}."}
   goal: {mr: "ध्येय: {goal}", hi: "लक्ष्य: {goal}", en: "goal: {goal}"}
-  supports: {mr: "या योजनेला आधार: {h} (भावेश {p}, बल {v}).", hi: "इस योजना को सहारा: {h} (भावेश {p}, बल {v})।", en: "What supports this plan: your {h} (lord {p}), which reads {v}."}
-  challenges: {mr: "काळजी घ्यावी ते स्थान: {h} (भावेश {p}, बल {v}); येथे आधी तयारी करा.", hi: "जहाँ सावधानी चाहिए: {h} (भावेश {p}, बल {v}); यहाँ पहले तैयारी करें।", en: "What asks for preparation: your {h} (lord {p}), which reads {v}."}
+  supports: {mr: "या योजनेला आधार: {h}; भावेश {p}, बल {v}.", hi: "इस योजना को सहारा: {h}; भावेश {p}, बल {v}।", en: "What supports this plan: your {h}, with lord {p}, which reads {v}."}
+  challenges: {mr: "काळजी घ्यावी ते स्थान: {h}; भावेश {p}, बल {v}; येथे आधी तयारी करा.", hi: "जहाँ सावधानी चाहिए: {h}; भावेश {p}, बल {v}; यहाँ पहले तैयारी करें।", en: "What asks for preparation: your {h}, with lord {p}, which reads {v}."}
   running: {mr: "सध्याची {dasha} या विषयासाठी {v} स्वरूपाची आहे.", hi: "अभी की {dasha} इस विषय के लिए {v} स्वरूप की है।", en: "The running {dasha} reads {v} for it."}
   need_detail: {mr: "सध्याचे काम आणि तुमचे ध्येय फॉर्ममध्ये भरल्यास हे उत्तर तुमच्या नेमक्या योजनेबद्दल सांगू शकेल.", hi: "फ़ॉर्म में अपना मौजूदा काम और लक्ष्य भरें, तो यह उत्तर आपकी ख़ास योजना पर बात कर सकेगा।", en: "Add your current work and your goal in the form, and this answer can speak to your own plan."}
   karaka: {mr: "{name} {p}: {text}", hi: "{name} {p}: {text}", en: "{name} {p}: {text}"}
   transit_legend: {mr: "तक्त्यातील आकडे: लग्नापासूनचे स्थान / चंद्रापासूनचे स्थान [अष्टकवर्ग बिंदू].", hi: "तालिका के अंक: लग्न से भाव / चंद्र से भाव [अष्टकवर्ग बिंदु]।", en: "Numbers in the table: house from lagna / house from Moon [Ashtakavarga bindus]."}
+factor:
+  dignity_d1: {mr: राशीतील स्थिती, hi: राशि में स्थिति, en: dignity in the birth chart}
+  dignity_d9: {mr: नवमांशातील स्थिती, hi: नवांश में स्थिति, en: dignity in the Navamsa}
+  combust: {mr: अस्त, hi: अस्त, en: combust}
+  avastha: {mr: अवस्था, hi: अवस्था, en: avastha}
+  shadbala: {mr: षड्बल, hi: षड्बल, en: Shadbala ratio}
+  house: {mr: स्थानाचा प्रकार, hi: भाव का प्रकार, en: kind of house}
+  benefic_link: {mr: शुभ ग्रहांचा संबंध, hi: शुभ ग्रहों का संबंध, en: link with benefics}
+  malefic_link: {mr: पाप ग्रहांचा संबंध, hi: पाप ग्रहों का संबंध, en: link with malefics}
+  sav: {mr: अष्टकवर्ग बिंदू, hi: अष्टकवर्ग बिंदु, en: Ashtakavarga bindus}
+  dasha_in_life: {mr: आयुष्यात दशा येते का, hi: जीवन में दशा आती है या नहीं, en: Mahadasha within a lifetime}

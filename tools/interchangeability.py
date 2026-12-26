@@ -59,8 +59,8 @@ def births(n: int, seed: int) -> list[dict]:
 
 def request(birth: dict, lang: str) -> KundliRequest:
     return KundliRequest(
-        name="Asha", birth=birth, lang=lang, consent_age=True, consent_storage=True, activity="job_private",
-        job_title="Accountant", goals=["goal_business"],
+        name="Asha", birth=birth, lang=lang, consent_age=True, consent_storage=True,
+        karma={"activity": "job_private", "job_title": "Accountant", "goals": ["goal_business"]},
         questions=[{"category": c, "text": t} for c, t in QUESTIONS[lang]],
     )  # fmt: skip
 
@@ -87,10 +87,10 @@ def texts(part1: dict, sections: list[dict]):
 def fixed_lines() -> set[str]:
     """Notes printed whatever the chart says."""
     try:
-        from backend.narrator.depth_section import phrases
+        from backend.narrator.depth_section import fixed_notes
     except ImportError:  # a checkout before change order 11
         return set()
-    return {v for key in ("need_detail", "transit_legend") for v in phrases()["report"][key].values()}
+    return fixed_notes()
 
 
 def disclaimers(lang: str) -> set[str]:

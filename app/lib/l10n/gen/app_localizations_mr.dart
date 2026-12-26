@@ -588,6 +588,9 @@ class AppLocalizationsMr extends AppLocalizations {
   String get focusScoresAstrologer => 'ग्रह निवडीचे गुण (फक्त ज्योतिषांसाठी)';
 
   @override
+  String get strengthFactorsAstrologer => 'ग्रहबलाचे घटक (ज्योतिषांसाठी)';
+
+  @override
   String get scoreFrom => 'गुण कशामुळे';
 
   @override

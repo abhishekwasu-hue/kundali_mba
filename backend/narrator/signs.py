@@ -16,6 +16,7 @@ from backend.findings.scoring import config
 from backend.narrator.composer import AREAS, Item, _Composer, body_limit, connectives, phrases
 from backend.narrator.library import library
 from backend.narrator.schema import Analysis, Paragraph, Section
+from backend.narrator.trace import Trace
 from engine.constants import PLANETS, SIGN_LORDS, SIGNS
 from engine.models import Planet
 from engine.positions import dignity
@@ -58,6 +59,8 @@ def dignity_of(planet: str, sign: int) -> str:
 
 
 class _Signs(_Composer):
+    anchored = False  # a reading of signs alone has no chart to lead a sentence with
+
     def __init__(self, lagna: int, planets: dict[str, int], lang: str) -> None:  # no chart and no report
         self.lagna, self.signs, self.lang = lagna, planets, lang
         self.seed = hashlib.sha256(json.dumps([lagna, *(planets[p] for p in PLANETS)]).encode()).hexdigest()
@@ -67,6 +70,7 @@ class _Signs(_Composer):
         self.factors: dict[str, str] = {}
         self.tips: set[str] = set()
         self.labels: set[str] = set()
+        self.trace = Trace()
         self.dignities = {p: dignity_of(p, planets[p]) for p in PLANETS}
         points = {
             p: Planet(

@@ -8,11 +8,11 @@ Your lagna is Taurus, your Moon sign is Virgo and your nakshatra is Uttara Phalg
 
 ### Three strengths
 
-The house of wealth has the most support in your chart. It stands for this: saved money, family and speech.
+With Mercury in the house of intellect: The house of wealth has the most support in your chart; it stands for this: saved money, family and speech.
 
-Next comes the house of gains, which covers income, friends and hopes.
+With Jupiter in the house of partnership: Next comes the house of gains, which covers income, friends and hopes.
 
-A third support is the house of work, meaning profession, position and standing at work.
+With Saturn in the house of home and comfort: A third support is the house of work, meaning profession, position and standing at work.
 
 ### The time you are in
 
@@ -24,13 +24,13 @@ The present Venus Pratyantar dasha lasts until 13 April 2027.
 
 A favourable stretch for money and savings has already begun and is still on: February 2027 - June 2027.
 
-Neither Sade Sati nor Ashtama Shani is running on the report date.
+With Saturn in the house of home and comfort: Neither Sade Sati nor Ashtama Shani is running on the report date.
 
 ### Three things to do
 
-Pick one small habit for your day and keep to it.
+With Venus in the house of courage: Pick one small habit for your day and keep to it.
 
-Talk over one pending family matter calmly.
+With Sun in the house of home and comfort: Talk over one pending family matter calmly.
 
 Check your birth time once against a birth record.
 
@@ -93,7 +93,7 @@ Until then, treat what is said about career, the Dashamsa, the houses, Moon-base
 
 The Navamsa lagna is Aquarius, and its lord Saturn sits in house 5 of the Navamsa.
 
-No planet is vargottama in this chart.
+With Saturn in the house of home and comfort: No planet is vargottama in this chart.
 
 In the Navamsa kendras stand Sun, Mercury, so they weigh in reading marriage and inner strength.
 
@@ -143,7 +143,7 @@ With Moon in the Dashamsa kendras, they play a visible part in your working life
 
 ### Mangal dosha
 
-Mars forms the placement, and it is treated as cancelled by the rule below.
+With Mars in the house of self: Mars forms the placement, and it is treated as cancelled by the rule below.
 
 From the lagna, Mars is in house 1.
 
@@ -153,7 +153,7 @@ These cancelling rules are a widely followed tradition known from secondary sour
 
 ### Kalsarpa
 
-The Kalsarpa pattern is not present.
+With Rahu in the house of work: The Kalsarpa pattern is not present.
 
 Kalsarpa is a later-tradition idea and is not found in Brihat Parashara Hora Shastra.
 
@@ -328,191 +328,529 @@ Kalsarpa: all planets lying on one side of Rahu and Ketu.
 
 Ayanamsa: the offset between the sidereal and tropical zodiacs.
 
+## The twelve houses in detail
+
+### House of work
+
+House of work: its lord Saturn sits in the house of home and comfort, in Leo; 35 bindus, overall moderate.
+
+With Saturn in the house of home and comfort: Career links with home, land, vehicles and caring for your mother.
+
+### House of partnership
+
+House of partnership: its lord Mars sits in the house of self, in Taurus; 28 bindus, overall strong.
+
+With Mars in the house of self: Skill and charm are there, but a wandering mind and timid moments may strain relationships.
+
+### House of wealth
+
+House of wealth: its lord Mercury sits in the house of intellect, in Virgo; 36 bindus, overall strong.
+
+With Mercury in the house of intellect: Intellect and ideas build wealth, and the next generation may share the drive to earn.
+
+| House | Sign | SAV | In it | Aspected by | Lord | Lord's house | Strength |
+|---|---|---|---|---|---|---|---|
+| 1. house of self | Taurus | 34 | Mars | Jupiter, Saturn | Venus | 3 | moderate |
+| 2. house of wealth | Gemini | 36 | - | - | Mercury | 5 | strong |
+| 3. house of courage | Cancer | 29 | Venus | Jupiter | Moon | 5 | mild |
+| 4. house of home and comfort | Leo | 27 | Sun, Saturn, Ketu | Mars, Rahu | Sun | 4 | moderate |
+| 5. house of intellect | Virgo | 24 | Moon, Mercury | - | Mercury | 5 | strong |
+| 6. house of service and routine | Libra | 26 | - | Saturn | Venus | 3 | moderate |
+| 7. house of partnership | Scorpio | 28 | Jupiter | Mars | Mars | 1 | strong |
+| 8. house of transformation | Sagittarius | 22 | - | Mars | Jupiter | 7 | moderate |
+| 9. house of fortune | Capricorn | 22 | - | Venus | Saturn | 4 | moderate |
+| 10. house of work | Aquarius | 35 | Rahu | Sun, Saturn, Ketu | Saturn | 4 | moderate |
+| 11. house of gains | Pisces | 33 | - | Moon, Mercury, Jupiter | Jupiter | 7 | strong |
+| 12. house of spending and rest | Aries | 21 | - | - | Mars | 1 | strong |
+
+## Your birth nakshatra
+
+Your Moon is in Uttara Phalguni, pada 2; its navamsha sign is Capricorn and its deity Aryaman.
+
+Moon in Uttara Phalguni, pada 2: The Moon in Uttara Phalguni gives wide affection, earnings from your own learning and a happy life.
+
+Moon in Uttara Phalguni, pada 2, a step to take: Turn one subject you can teach into a paid service.
+
+## Jaimini significators and padas
+
+Darakaraka Moon: A Moon Darakaraka points to a sensitive, caring partner.
+
+Karakamsha falls in Virgo, your house of intellect: With the soul planet in the Virgo navamsha, watch itching, weight gain and trouble from heat or fire.
+
+Arudha Lagna falls in Virgo, your house of intellect: A reputation for brains, creativity and influence on the young can form around you.
+
+Upapada falls in Gemini, your house of wealth: Family opinion, money and household talk carry weight in marriage.
+
+Darapada (A7) falls in Leo, your house of home and comfort: You get on with home-loving, supportive partners, and joint property work can pay.
+
+| Karaka | Planet | Degree | Sign |
+|---|---|---|---|
+| Atmakaraka | Mars | 27.52 | Taurus |
+| Amatyakaraka | Sun | 24.89 | Leo |
+| Bhratrikaraka | Venus | 22.83 | Cancer |
+| Matrikaraka | Jupiter | 17.88 | Scorpio |
+| Putrakaraka | Mercury | 15.93 | Virgo |
+| Gnatikaraka | Saturn | 7.22 | Leo |
+| Darakaraka | Moon | 0.02 | Virgo |
+
+## Planet strength and avastha
+
+Mercury (house of intellect), Jupiter (house of partnership), Rahu (house of work), Ketu (house of home and comfort): A planet in the prime state is placed to give its full result.
+
+Venus (house of courage), Saturn (house of home and comfort): In the youthful state a planet gives about half its result and grows with practice.
+
+Mars (house of self): A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.
+
+Sun (house of home and comfort), Moon (house of intellect): The last of the five states yields almost nothing on its own, so lean on stronger supports.
+
+| Planet | Avastha | Strength |
+|---|---|---|
+| Sun | mrita (dormant) | moderate |
+| Moon | mrita (dormant) | mild |
+| Mars | bala (child) | strong |
+| Mercury | yuva (adult) | strong |
+| Jupiter | yuva (adult) | strong |
+| Venus | kumara (youth) | moderate |
+| Saturn | kumara (youth) | moderate |
+| Rahu | yuva (adult) | strong |
+| Ketu | yuva (adult) | moderate |
+
+## What each Antardasha brings
+
+### Mars Mahadasha – Venus Antardasha: 1 February 2027 - 2 April 2028
+
+Venus is in your house of courage, unfriendly sign, 3 from the Mahadasha lord, ruling your house of self, house of service and routine, moderate in strength: House, land, a child's arrival and lasting goodwill from wife and children can follow this favoured pairing.
+
+Mars Mahadasha – Venus Antardasha, Venus being in your house of courage: matters of this period: partnership.
+
+Mars Mahadasha – Venus Antardasha, Venus being in your house of courage, a step to take: Sponsor a small public good, such as planting trees or keeping a water point.
+
+### Mars Mahadasha – Sun Antardasha: 2 April 2028 - 8 August 2028
+
+Sun is in your house of home and comfort, own sign, 4 from the Mahadasha lord, linked with a malefic, moderate in strength: Audience with leaders, a son's joy and prosperity in the family are well placed to unfold.
+
+Sun is in your house of home and comfort, own sign, 4 from the Mahadasha lord, linked with a malefic, moderate in strength: Patience may be tested when effort is scattered across too many things.
+
+Mars Mahadasha – Sun Antardasha, Sun being in your house of home and comfort: matters of this period: standing, work.
+
+Mars Mahadasha – Sun Antardasha, Sun being in your house of home and comfort: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+
+Mars Mahadasha – Sun Antardasha, Sun being in your house of home and comfort, a step to take: Present a clear result sheet when asking for a raise or a public role.
+
+### Mars Mahadasha – Moon Antardasha: 8 August 2028 - 9 March 2029
+
+Moon is in your house of intellect, friendly sign, 5 from the Mahadasha lord, combust, with a waxing Moon at birth, mild in strength: With a brightening mind the good results arrive in full measure.
+
+Mars Mahadasha – Moon Antardasha, Moon being in your house of intellect: matters of this period: family, money.
+
+Mars Mahadasha – Moon Antardasha, Moon being in your house of intellect, a step to take: Begin the building or landscaping work you have drawn up.
+
+### Rahu Mahadasha – Rahu Antardasha: 9 March 2029 - 20 November 2031
+
+Rahu is in your house of work, 1 from the Mahadasha lord, linked with a malefic, linked with the yogakaraka, strong in strength: Enthusiasm, wider authority and growing property can follow when this force is well placed for effort.
+
+Rahu is in your house of work, 1 from the Mahadasha lord, linked with a malefic, linked with the yogakaraka, strong in strength: Loose safeguards, clashes with officials and family worry are possible, so put the household in order.
+
+Rahu Mahadasha – Rahu Antardasha, Rahu being in your house of work: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+
+Rahu Mahadasha – Rahu Antardasha, Rahu being in your house of work, a step to take: Claim the larger role while keeping a written record of your decisions.
+
+### Rahu Mahadasha – Jupiter Antardasha: 20 November 2031 - 14 April 2034
+
+Jupiter is in your house of partnership, friendly sign, 10 from the Mahadasha lord, linked with a malefic, strong in strength: Steady increase in wealth, a waxing sense of progress, land and vehicles are likely with such support.
+
+Jupiter is in your house of partnership, friendly sign, 10 from the Mahadasha lord, linked with a malefic, strong in strength: Money leaks, blocked work and criticism may arise when guidance is ignored.
+
+Rahu Mahadasha – Jupiter Antardasha, Jupiter being in your house of partnership: matters of this period: learning.
+
+Rahu Mahadasha – Jupiter Antardasha, Jupiter being in your house of partnership: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+
+Rahu Mahadasha – Jupiter Antardasha, Jupiter being in your house of partnership, a step to take: Start a long-term saving plan timed to this rising phase.
+
+### Rahu Mahadasha – Saturn Antardasha: 14 April 2034 - 18 February 2037
+
+Saturn is in your house of home and comfort, unfriendly sign, 7 from the Mahadasha lord, moderate in strength: Marriage, construction of a garden or reservoir and steady wealth can result when this structure is strong.
+
+Saturn is in your house of home and comfort, unfriendly sign, 7 from the Mahadasha lord, moderate in strength: Disputes with partners and staff, family distress and a sudden windfall with conditions may appear together.
+
+Rahu Mahadasha – Saturn Antardasha, Saturn being in your house of home and comfort: matters of this period: work.
+
+Rahu Mahadasha – Saturn Antardasha, Saturn being in your house of home and comfort: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
+
+Rahu Mahadasha – Saturn Antardasha, Saturn being in your house of home and comfort, a step to take: Commit to a construction or renovation with a signed timeline.
+
+### Rahu Mahadasha – Mercury Antardasha: 18 February 2037 - 8 September 2039
+
+Mercury is in your house of intellect, moolatrikona, 8 from the Mahadasha lord, ruling your house of wealth, house of intellect, strong in strength: Prominent success, reputation and gains through dealing are possible, especially with midweek focus.
+
+Mercury is in your house of intellect, moolatrikona, 8 from the Mahadasha lord, ruling your house of wealth, house of intellect, strong in strength: Marriage or savings matters link to health here, so choose rest and qualified medical care over worry.
+
+Rahu Mahadasha – Mercury Antardasha, Mercury being in your house of intellect: matters of this period: work, partnership.
+
+Rahu Mahadasha – Mercury Antardasha, Mercury being in your house of intellect: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+
+Rahu Mahadasha – Mercury Antardasha, Mercury being in your house of intellect, a step to take: Schedule negotiations and launches in your most alert midweek hours.
+
+### Rahu Mahadasha – Ketu Antardasha: 8 September 2039 - 25 September 2040
+
+Ketu is in your house of home and comfort, 7 from the Mahadasha lord, moderate in strength: Gold, wealth and recognition can still come when kindly influences or your guiding planet support this phase.
+
+Ketu is in your house of home and comfort, 7 from the Mahadasha lord, moderate in strength: Far journeys, restlessness and friction with rules may dominate unless you keep your feet on the ground.
+
+Rahu Mahadasha – Ketu Antardasha, Ketu being in your house of home and comfort: matters of this period: travel.
+
+Rahu Mahadasha – Ketu Antardasha, Ketu being in your house of home and comfort: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
+
+Rahu Mahadasha – Ketu Antardasha, Ketu being in your house of home and comfort, a step to take: Accept recognition modestly and put part of any gain into safe savings.
+
+### Rahu Mahadasha – Venus Antardasha: 25 September 2040 - 26 September 2043
+
+Venus is in your house of courage, unfriendly sign, 6 from the Mahadasha lord, moderate in strength: Home, vehicles, friendship, ceremonies and unusual business profits are within reach for a sociable effort.
+
+Venus is in your house of courage, unfriendly sign, 6 from the Mahadasha lord, moderate in strength: Quarrels, separation from a son or father and disputes with co-owners can sour this enjoyment.
+
+Rahu Mahadasha – Venus Antardasha, Venus being in your house of courage: matters of this period: partnership.
+
+Rahu Mahadasha – Venus Antardasha, Venus being in your house of courage: the signs both support and ask for care; weighed with the planet's strength it reads mixed.
+
+Rahu Mahadasha – Venus Antardasha, Venus being in your house of courage, a step to take: Agree shared expenses in advance and give family members unhurried time.
+
+### Rahu Mahadasha – Sun Antardasha: 26 September 2043 - 20 August 2044
+
+Sun is in your house of home and comfort, own sign, 7 from the Mahadasha lord, moderate in strength: Official encouragement, travel abroad and fulfilled ambition may follow with strong support.
+
+Rahu Mahadasha – Sun Antardasha, Sun being in your house of home and comfort: matters of this period: standing, travel.
+
+Rahu Mahadasha – Sun Antardasha, Sun being in your house of home and comfort, a step to take: Apply for an overseas assignment or public grant with a clean record.
+
+### Rahu Mahadasha – Moon Antardasha: 20 August 2044 - 19 February 2046
+
+Moon is in your house of intellect, friendly sign, 8 from the Mahadasha lord, combust, linked with a benefic, mild in strength: All-round success, wealth and devotion can bloom when the mind is strong and well aspected.
+
+Moon is in your house of intellect, friendly sign, 8 from the Mahadasha lord, combust, linked with a benefic, mild in strength: Disturbance at home and mishaps on journeys may follow a tired, unguarded mind.
+
+Rahu Mahadasha – Moon Antardasha, Moon being in your house of intellect: matters of this period: routine.
+
+Rahu Mahadasha – Moon Antardasha, Moon being in your house of intellect: the signs both support and ask for care; weighed with the planet's strength it reads needs care.
+
+Rahu Mahadasha – Moon Antardasha, Moon being in your house of intellect, a step to take: Secure the property, check for pests and travel with a companion at night.
+
+### Rahu Mahadasha – Mars Antardasha: 19 February 2046 - 9 March 2047
+
+Mars is in your house of self, 4 from the Mahadasha lord, linked with a benefic, ruling your house of spending and rest, house of partnership, strong in strength: Command, journeys and wealth through relatives may follow bold, disciplined action.
+
+Mars is in your house of self, 4 from the Mahadasha lord, linked with a benefic, ruling your house of spending and rest, house of partnership, strong in strength: Low energy and strain can grow where marriage or money matters are bound to this drive, so rest and get checked.
+
+Rahu Mahadasha – Mars Antardasha, Mars being in your house of self: the signs both support and ask for care; weighed with the planet's strength it reads favourable.
+
+Rahu Mahadasha – Mars Antardasha, Mars being in your house of self, a step to take: Lead the field visit or campaign yourself and brief your team daily.
+
+| Period | From | To | Reading |
+|---|---|---|---|
+| Mars Mahadasha – Mars Antardasha | 9 March 2022 | 5 August 2022 | favourable |
+| Mars Mahadasha – Rahu Antardasha | 5 August 2022 | 24 August 2023 | favourable |
+| Mars Mahadasha – Jupiter Antardasha | 24 August 2023 | 29 July 2024 | favourable |
+| Mars Mahadasha – Saturn Antardasha | 29 July 2024 | 7 September 2025 | mixed |
+| Mars Mahadasha – Mercury Antardasha | 7 September 2025 | 4 September 2026 | favourable |
+| Mars Mahadasha – Ketu Antardasha | 4 September 2026 | 1 February 2027 | favourable |
+| Mars Mahadasha – Venus Antardasha | 1 February 2027 | 2 April 2028 | favourable |
+| Mars Mahadasha – Sun Antardasha | 2 April 2028 | 8 August 2028 | favourable |
+| Mars Mahadasha – Moon Antardasha | 8 August 2028 | 9 March 2029 | mixed |
+| Rahu Mahadasha – Rahu Antardasha | 9 March 2029 | 20 November 2031 | favourable |
+| Rahu Mahadasha – Jupiter Antardasha | 20 November 2031 | 14 April 2034 | favourable |
+| Rahu Mahadasha – Saturn Antardasha | 14 April 2034 | 18 February 2037 | mixed |
+| Rahu Mahadasha – Mercury Antardasha | 18 February 2037 | 8 September 2039 | favourable |
+| Rahu Mahadasha – Ketu Antardasha | 8 September 2039 | 25 September 2040 | mixed |
+| Rahu Mahadasha – Venus Antardasha | 25 September 2040 | 26 September 2043 | mixed |
+| Rahu Mahadasha – Sun Antardasha | 26 September 2043 | 20 August 2044 | favourable |
+| Rahu Mahadasha – Moon Antardasha | 20 August 2044 | 19 February 2046 | needs care |
+| Rahu Mahadasha – Mars Antardasha | 19 February 2046 | 9 March 2047 | favourable |
+
+## Pratyantar periods of the coming months
+
+### Mars Mahadasha – Venus Antardasha – Venus Pratyantar dasha: 1 February 2027 - 13 April 2027
+
+Venus is in your house of courage, unfriendly sign, 1 from the Antardasha lord, moderate in strength: White clothes, vehicles, gems and pleasant company arrive.
+
+Mars Mahadasha – Venus Antardasha – Venus Pratyantar dasha, Venus being in your house of courage, a step to take: Treat your partner and yourself to something modest.
+
+### Mars Mahadasha – Venus Antardasha – Sun Pratyantar dasha: 13 April 2027 - 4 May 2027
+
+Sun is in your house of home and comfort, own sign, 2 from the Antardasha lord, moderate in strength: Friction with officials brings small gains only.
+
+Mars Mahadasha – Venus Antardasha – Sun Pratyantar dasha, Sun being in your house of home and comfort, a step to take: Rest your head and keep your replies to officials brief.
+
+### Mars Mahadasha – Venus Antardasha – Moon Pratyantar dasha: 4 May 2027 - 8 June 2027
+
+Moon is in your house of intellect, friendly sign, 3 from the Antardasha lord, combust, mild in strength: A daughter's news, gifts from leaders and a grant of authority are possible.
+
+Mars Mahadasha – Venus Antardasha – Moon Pratyantar dasha, Moon being in your house of intellect, a step to take: Celebrate the news and accept the duty offered.
+
+### Mars Mahadasha – Venus Antardasha – Mars Pratyantar dasha: 8 June 2027 - 3 July 2027
+
+Mars is in your house of self, 11 from the Antardasha lord, strong in strength: Tempers and quarrels of many kinds can flare.
+
+| Period | From | To | Reading |
+|---|---|---|---|
+| Mars Mahadasha – Venus Antardasha – Venus Pratyantar dasha | 1 February 2027 | 13 April 2027 | favourable |
+| Mars Mahadasha – Venus Antardasha – Sun Pratyantar dasha | 13 April 2027 | 4 May 2027 | mixed |
+| Mars Mahadasha – Venus Antardasha – Moon Pratyantar dasha | 4 May 2027 | 8 June 2027 | mixed |
+| Mars Mahadasha – Venus Antardasha – Mars Pratyantar dasha | 8 June 2027 | 3 July 2027 | favourable |
+| Mars Mahadasha – Venus Antardasha – Rahu Pratyantar dasha | 3 July 2027 | 5 September 2027 | mixed |
+| Mars Mahadasha – Venus Antardasha – Jupiter Pratyantar dasha | 5 September 2027 | 1 November 2027 | favourable |
+| Mars Mahadasha – Venus Antardasha – Saturn Pratyantar dasha | 1 November 2027 | 8 January 2028 | mixed |
+| Mars Mahadasha – Venus Antardasha – Mercury Pratyantar dasha | 8 January 2028 | 8 March 2028 | favourable |
+| Mars Mahadasha – Venus Antardasha – Ketu Pratyantar dasha | 8 March 2028 | 2 April 2028 | mixed |
+| Mars Mahadasha – Sun Antardasha – Sun Pratyantar dasha | 2 April 2028 | 8 April 2028 | mixed |
+| Mars Mahadasha – Sun Antardasha – Moon Pratyantar dasha | 8 April 2028 | 19 April 2028 | needs care |
+| Mars Mahadasha – Sun Antardasha – Mars Pratyantar dasha | 19 April 2028 | 26 April 2028 | favourable |
+| Mars Mahadasha – Sun Antardasha – Rahu Pratyantar dasha | 26 April 2028 | 15 May 2028 | mixed |
+| Mars Mahadasha – Sun Antardasha – Jupiter Pratyantar dasha | 15 May 2028 | 1 June 2028 | favourable |
+| Mars Mahadasha – Sun Antardasha – Saturn Pratyantar dasha | 1 June 2028 | 22 June 2028 | needs care |
+| Mars Mahadasha – Sun Antardasha – Mercury Pratyantar dasha | 22 June 2028 | 10 July 2028 | favourable |
+| Mars Mahadasha – Sun Antardasha – Ketu Pratyantar dasha | 10 July 2028 | 17 July 2028 | needs care |
+| Mars Mahadasha – Sun Antardasha – Venus Pratyantar dasha | 17 July 2028 | 8 August 2028 | mixed |
+| Mars Mahadasha – Moon Antardasha – Moon Pratyantar dasha | 8 August 2028 | 25 August 2028 | mixed |
+| Mars Mahadasha – Moon Antardasha – Mars Pratyantar dasha | 25 August 2028 | 7 September 2028 | favourable |
+| Mars Mahadasha – Moon Antardasha – Rahu Pratyantar dasha | 7 September 2028 | 9 October 2028 | favourable |
+| Mars Mahadasha – Moon Antardasha – Jupiter Pratyantar dasha | 9 October 2028 | 6 November 2028 | favourable |
+| Mars Mahadasha – Moon Antardasha – Saturn Pratyantar dasha | 6 November 2028 | 10 December 2028 | needs care |
+| Mars Mahadasha – Moon Antardasha – Mercury Pratyantar dasha | 10 December 2028 | 9 January 2029 | favourable |
+| Mars Mahadasha – Moon Antardasha – Ketu Pratyantar dasha | 9 January 2029 | 21 January 2029 | needs care |
+| Mars Mahadasha – Moon Antardasha – Venus Pratyantar dasha | 21 January 2029 | 26 February 2029 | favourable |
+| Mars Mahadasha – Moon Antardasha – Sun Pratyantar dasha | 26 February 2029 | 9 March 2029 | favourable |
+| Rahu Mahadasha – Rahu Antardasha – Rahu Pratyantar dasha | 9 March 2029 | 4 August 2029 | mixed |
+
+## The next ten years
+
+Numbers in the table: house from lagna / house from Moon [Ashtakavarga bindus].
+
+2027-2028: the house of self comes forward, because the Mahadasha lord Mars is tied to it; the Antardasha lord Venus is tied to it; both Jupiter and Saturn bear on it; favourable windows are active for a job change or promotion, business, money and savings, marriage and partnership.
+
+2028-2029: the house of spending and rest comes forward, because the Mahadasha lord Mars is tied to it; Saturn transits it; both Jupiter and Saturn bear on it.
+
+2029-2030: the house of work comes forward, because the Mahadasha lord Rahu is tied to it; the Antardasha lord Rahu is tied to it; both Jupiter and Saturn bear on it; favourable windows are active for a job change or promotion, business, career direction.
+
+2030-2031: the house of work comes forward, because the Mahadasha lord Rahu is tied to it; the Antardasha lord Rahu is tied to it; both Jupiter and Saturn bear on it; favourable windows are active for a job change or promotion, career direction.
+
+2031-2032: the house of work comes forward, because the Mahadasha lord Rahu is tied to it; the Antardasha lord Rahu is tied to it; favourable windows are active for a job change or promotion, money and savings, career direction, marriage and partnership.
+
+2032-2033: the house of transformation comes forward, because the Antardasha lord Jupiter is tied to it; Jupiter transits it; both Jupiter and Saturn bear on it; favourable windows are active for a job change or promotion, money and savings, career direction, marriage and partnership.
+
+2033-2034: the house of work comes forward, because the Mahadasha lord Rahu is tied to it; Jupiter transits it; favourable windows are active for a job change or promotion, money and savings, career direction.
+
+2034-2035: the house of work comes forward, because the Mahadasha lord Rahu is tied to it; the Antardasha lord Saturn is tied to it; Jupiter transits it; favourable windows are active for a job change or promotion, money and savings, career direction.
+
+2035-2036: the house of work comes forward, because the Mahadasha lord Rahu is tied to it; the Antardasha lord Saturn is tied to it; favourable windows are active for a job change or promotion, money and savings, career direction.
+
+2036-2037: the house of work comes forward, because the Mahadasha lord Rahu is tied to it; the Antardasha lord Saturn is tied to it; both Jupiter and Saturn bear on it; favourable windows are active for a job change or promotion, money and savings, career direction.
+
+| Year | Antardashas | Jupiter | Saturn | Saturn phase | Main house |
+|---|---|---|---|---|---|
+| 18 March 2027 - 18 March 2028 | Venus | Cancer 3/11 [3]; Leo (25 June 2027) 4/12 [5]; Virgo (26 November 2027) 5/1 [4]; Leo (28 February 2028) 4/12 [5] | Pisces 11/7 [4]; Aries (2 June 2027) 12/8 [3]; Pisces (19 October 2027) 11/7 [4]; Aries (23 February 2028) 12/8 [3] | kantaka Shani, ashtama Shani | house of self |
+| 18 March 2028 - 18 March 2029 | Venus, Sun (2 April 2028), Moon (8 August 2028), Rahu (9 March 2029) | Leo 4/12 [5]; Virgo (24 July 2028) 5/1 [4]; Libra (26 December 2028) 6/2 [5] | Aries 12/8 [3] | ashtama Shani | house of spending and rest |
+| 18 March 2029 - 18 March 2030 | Rahu | Libra 6/2 [5]; Virgo (29 March 2029) 5/1 [4]; Libra (24 August 2029) 6/2 [5]; Scorpio (24 January 2030) 7/3 [5] | Aries 12/8 [3]; Taurus (8 August 2029) 1/9 [4]; Aries (5 October 2029) 12/8 [3] | ashtama Shani | house of work |
+| 18 March 2030 - 18 March 2031 | Rahu | Scorpio 7/3 [5]; Libra (1 May 2030) 6/2 [5]; Scorpio (22 September 2030) 7/3 [5]; Sagittarius (17 February 2031) 8/4 [5] | Aries 12/8 [3]; Taurus (17 April 2030) 1/9 [4] | ashtama Shani | house of work |
+| 18 March 2031 - 18 March 2032 | Rahu, Jupiter (20 November 2031) | Sagittarius 8/4 [5]; Scorpio (13 June 2031) 7/3 [5]; Sagittarius (15 October 2031) 8/4 [5]; Capricorn (5 March 2032) 9/5 [5] | Taurus 1/9 [4] | - | house of work |
+| 18 March 2032 - 18 March 2033 | Jupiter | Capricorn 9/5 [5]; Sagittarius (12 August 2032) 8/4 [5]; Capricorn (23 October 2032) 9/5 [5]; Aquarius (17 March 2033) 10/6 [5] | Taurus 1/9 [4]; Gemini (30 May 2032) 2/10 [4] | kantaka Shani | house of transformation |
+| 18 March 2033 - 18 March 2034 | Jupiter | Aquarius 10/6 [5] | Gemini 2/10 [4] | kantaka Shani | house of work |
+| 18 March 2034 - 18 March 2035 | Jupiter, Saturn (14 April 2034) | Aquarius 10/6 [5]; Pisces (27 March 2034) 11/7 [5] | Gemini 2/10 [4]; Cancer (12 July 2034) 3/11 [4] | kantaka Shani | house of work |
+| 18 March 2035 - 18 March 2036 | Saturn | Pisces 11/7 [5]; Aries (6 April 2035) 12/8 [2] | Cancer 3/11 [4] | - | house of work |
+| 18 March 2036 - 18 March 2037 | Saturn, Mercury (18 February 2037) | Aries 12/8 [2]; Taurus (14 April 2036) 1/9 [7]; Gemini (9 September 2036) 2/10 [5]; Taurus (16 November 2036) 1/9 [7] | Cancer 3/11 [4]; Leo (27 August 2036) 4/12 [3] | sade sati | house of work |
+
 ## Your personality and strengths
 
-Test216, your nature carries good confidence and the courage to take the first step. Writing, selling or presenting your thoughts suits your character and can carry your name further. Also, imperfect help is still welcome, so offer it without waiting. Care is welcomed most when it leaves the other person some space.
+Test216, Venus, lord of your house of self, sits in the house of courage; with 34 bindus this house reads moderate. Writing, selling or presenting your thoughts suits your character and can carry your name further. Also, imperfect help is still welcome, so offer it without waiting. Care is welcomed most when it leaves the other person some space.
 
 While your Venus Antardasha runs, for a while your confidence is well placed, so use it to make a personal move. The chart favours taking a personal initiative in these periods: February 2027 - June 2027, running now; October 2027 - February 2028; November 2031 - August 2036 [continues].
 
-This week, pick one of your strengths and use it every day.
+A step for your house of self: Raise one postponed proposal or conversation yourself this week.
 
 Based on: lord of the house of self in the house of courage; Moon: Virgo sign; Venus: Cancer sign; Venus Antardasha; birth time still to be confirmed.
 
 ## Career and work direction
 
-Taking responsibility at work can bring you recognition and growth. Mark clear hours for work and for family, especially if both share a roof. Alongside this, your effort and your good fortune can work together, opening doors to positions of trust. Lead a project that serves others, since responsibility tends to bring out your finest abilities.
+Test216, Saturn, lord of your house of work, sits in the house of home and comfort; with 35 bindus this house reads moderate. Mark clear hours for work and for family, especially if both share a roof. Alongside this, with Mars in the house of self: Your effort and your good fortune can work together, opening doors to positions of trust. With Sun in the house of home and comfort: Lead a project that serves others, since responsibility tends to bring out your finest abilities.
 
-Recognition can follow naturally when you pair sound action with principles you truly believe in. The chart favours career direction in these periods: August 2029 - October 2029; April 2030 - August 2036 [continues].
+With Saturn in the house of home and comfort: Recognition can follow naturally when you pair sound action with principles you truly believe in. The chart favours career direction in these periods: August 2029 - October 2029; April 2030 - August 2036 [continues].
 
-Spend 20 minutes a day building one skill your work needs.
+A step for your house of work: Weigh the option of home-based or property-related work.
 
 Based on: lord of the house of work in the house of home and comfort; Raja yoga: Mars-Saturn; Raja yoga: Sun-Saturn; Raja yoga: Saturn; birth time still to be confirmed.
 
 ## Money and financial growth
 
-With discipline, your savings and financial steadiness can grow. Your knowledge is a valuable asset, so teaching, advising or creating can reward you well. Added to this, partnerships can multiply your gains when both sides are treated fairly. Your ability to gather and keep resources is well supported, especially with a clear plan.
+Test216, Mercury, lord of your house of wealth, sits in the house of intellect; with 36 bindus this house reads strong. Your knowledge is a valuable asset, so teaching, advising or creating can reward you well. Added to this, partnerships can multiply your gains when both sides are treated fairly. With Mercury in the house of intellect: Your ability to gather and keep resources is well supported, especially with a clear plan.
 
-Steady income building through disciplined systems is well supported. The favourable periods given above serve this matter too.
+Steady income building through disciplined systems is well supported. Ethical clarity keeps shared finances free of complication.
 
-Start recording expenses this month, and ask a qualified adviser before big decisions.
+A step for your house of wealth: Start a simple budgeting habit with your children or students.
 
-Based on: lord of the house of wealth in the house of intellect; lord of the house of gains in the house of partnership; house of wealth: Sarvashtakavarga strength; Saturn passing through the house of gains; birth time still to be confirmed.
+Based on: lord of the house of wealth in the house of intellect; lord of the house of gains in the house of partnership; house of wealth: Sarvashtakavarga strength; Saturn passing through the house of gains; Jupiter: Scorpio sign; birth time still to be confirmed.
 
 ## Learning and education
 
-You understand and pick up new things well. Writing, teaching or negotiation can become powerful tools for you when practised deliberately. While your Mars Mahadasha runs, keep a life of your own while you learn to share plans generously. A sound education and caring roots give you lasting inner steadiness.
+Test216, Mercury, lord of your house of intellect, sits in the house of intellect; with 24 bindus this house reads strong. With Mercury in the house of intellect: Writing, teaching or negotiation can become powerful tools for you when practised deliberately. While your Mars Mahadasha runs, keep a life of your own while you learn to share plans generously. A sound education and caring roots give you lasting inner steadiness.
 
-Study goes well when your feelings are engaged, so connect each topic to someone you know.
+Study goes well when your feelings are engaged, so connect each topic to someone you know. Interest in ancestry, old places or inner study may nourish you deeply.
 
-Choose one subject and study it for 30 minutes, three times a week.
+A step for your house of intellect: Note new ideas and discuss family planning openly with a qualified doctor.
 
-Based on: Bhadra yoga: Mercury; Mars Mahadasha; lord of the house of home and comfort in the house of home and comfort; Moon: house of intellect; birth time still to be confirmed.
+Based on: Bhadra yoga: Mercury; Mars Mahadasha; lord of the house of home and comfort in the house of home and comfort; Moon: house of intellect; Ketu: house of home and comfort; birth time still to be confirmed.
 
 ## Family and relationships
 
-Warmth at home and close relationships give you support. What the part "Learning and education" said about the lord of the house of home and comfort in the house of home and comfort applies here too. Keeping home documents and repairs current prevents neglect through disinterest. What is more, check documents and upkeep regularly to keep your living arrangements running smoothly.
+Test216, Sun, lord of your house of home and comfort, sits in the house of home and comfort; with 27 bindus this house reads moderate. What the part "Learning and education" said about the lord of the house of home and comfort in the house of home and comfort applies here too. With Sun in the house of home and comfort: Check documents and upkeep regularly to keep your living arrangements running smoothly. What is more, with Sun in the house of home and comfort: You feel at home with the matters of this area and can manage them in your own way.
 
-You feel at home with the matters of this area and can manage them in your own way. The chart favours home and family in these periods: August 2029 - October 2029; April 2030 - November 2031.
+With Mercury in the house of intellect: Your effort in this field tends to be well organised, and others may rely on your judgement. The chart favours home and family in these periods: August 2029 - October 2029; April 2030 - November 2031.
 
-Keep one evening a week fully for your family.
+A step for your house of home and comfort: Accept one community responsibility near your home.
 
-Based on: lord of the house of home and comfort in the house of home and comfort, as seen earlier; Ketu: house of home and comfort; house of home and comfort: Sarvashtakavarga strength; Sun: own sign; birth time still to be confirmed.
+Based on: lord of the house of home and comfort in the house of home and comfort, as seen earlier; house of home and comfort: Sarvashtakavarga strength; Sun: own sign; Mercury: moolatrikona; birth time still to be confirmed.
 
 ## Marriage and partnership
 
-You have a good ability to build trust with a partner. A devoted partner or associate may support your personal growth warmly. Likewise, listening fully before you respond helps you keep both business and personal ties healthy. Possessiveness eases when agreements about shared things are made openly.
+Test216, Mars, lord of your house of partnership, sits in the house of self; with 28 bindus this house reads strong. A devoted partner or associate may support your personal growth warmly. Likewise, with Mars in the house of self: Listening fully before you respond helps you keep both business and personal ties healthy. Possessiveness eases when agreements about shared things are made openly.
 
 The chart favours marriage and partnership in these periods: February 2027 - June 2027, running now; October 2027 - February 2028; November 2031 - August 2032 [continues].
 
-Once a week, listen to your partner fully without interrupting.
+A step for your house of partnership: Set your own boundaries of loyalty and do not dodge hard talks.
 
 Based on: lord of the house of partnership in the house of self; house of partnership: Sarvashtakavarga strength; Mars: Taurus sign; birth time still to be confirmed.
 
 ## Health habits, mind and daily routine
 
-A steady routine keeps your energy and peace of mind. What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. A few minutes of walking after a meal is an easy way to begin moving. Also, writing down your thoughts for a few minutes is a friendly doorway to meditation.
+What the part "Your personality and strengths" said about the lord of the house of self in the house of courage applies here too. A few minutes of walking after a meal is an easy way to begin moving. Also, writing down your thoughts for a few minutes is a friendly doorway to meditation.
 
-Ashtama Shani: June 2027 - April 2030, with a break in October 2027 - February 2028, August 2029 - October 2029; a time ahead will ask you to move with preparation and discipline, without hurry.
+With Venus in the house of courage: Your personal energy is well supported, so take the lead on matters that concern your life. Ashtama Shani: June 2027 - April 2030, with a break in October 2027 - February 2028, August 2029 - October 2029; a time ahead will ask you to move with preparation and discipline, without hurry.
 
-Fix one time in your daily routine this week, and see a doctor about any health concern.
+A step for your house of service and routine: Choose words carefully when instructing and write expectations down.
 
-Based on: Saturn transit; lord of the house of self in the house of courage, as seen earlier; your habits; birth time still to be confirmed.
+Based on: Saturn transit; lord of the house of self in the house of courage, as seen earlier; your habits; house of self: Sarvashtakavarga strength; birth time still to be confirmed.
 
 ## Your question: Should I change my job, and when will I get a promotion?
 
-Your chart supports a change of job or a step up. Saturn is well placed in the D10 chart, which gives this matter a firm support. Saturn, lord of the house of work, is strong, which gives your efforts a firm base. Jupiter, lord of the house of gains, is strong, which gives your efforts a firm base.
+With Saturn in the house of home and comfort: Your chart supports a change of job or a step up. Saturn is well placed in the D10 chart, which gives this matter a firm support. Saturn, lord of the house of work, is strong, which gives your efforts a firm base. Jupiter, lord of the house of gains, is strong, which gives your efforts a firm base.
 
 The chart favours a job change or promotion in these periods: August 2022 - June 2027, running now; August 2029 - October 2029; April 2030 - August 2036 [continues]. Be patient with a job change or promotion in these periods: July 2028 - December 2028; March 2029 - August 2029.
 
-Update your record of results this month and look into two suitable openings.
+Add your current work and your goal in the form, and this answer can speak to your own plan. What supports this plan: your house of gains, with lord Jupiter, which reads strong; What asks for preparation: your house of service and routine, with lord Venus, which reads moderate; The running Mars Mahadasha – Venus Antardasha reads favourable for it.
+
+Amatyakaraka Sun, house of home and comfort: With the Sun as Amatyakaraka, leadership, administration and authority can shape your career.
+
+With Saturn in the house of home and comfort: Update your record of results this month and look into two suitable openings.
 
 Based on: D10 chart: Saturn; Saturn, lord of the house of work; Jupiter, lord of the house of gains; timing from Mars Mahadasha – Rahu Antardasha, Mars Mahadasha – Jupiter Antardasha, Mars Mahadasha – Saturn Antardasha, Mars Mahadasha – Mercury Antardasha, Mars Mahadasha – Ketu Antardasha, Mars Mahadasha – Venus Antardasha, Rahu Mahadasha – Rahu Antardasha, Rahu Mahadasha – Jupiter Antardasha, Rahu Mahadasha – Saturn Antardasha with Jupiter and Saturn transits.
 
 ## Your question: Should I start a business, and when?
 
-Yes, your chart supports a business of your own, provided you keep this in place: a written plan and six months of expenses in reserve. Employment and business are both open, so try a side venture first. In the D10 chart Saturn keeps a good place, so the support can last. Your house of gains has good Ashtakavarga points, so this area is well supported.
+With Mars in the house of self: Yes, your chart supports a business of your own, provided you keep this in place: a written plan and six months of expenses in reserve. Employment and business are both open, so try a side venture first. In the D10 chart Saturn keeps a good place, so the support can last. With Jupiter in the house of partnership: Your house of gains has good Ashtakavarga points, so this area is well supported.
 
 The chart favours business in these periods: June 2016 - June 2027, running now; October 2027 - February 2028; August 2029 - October 2029. Be patient with business in these periods: June 2027 - October 2027; February 2028 - July 2028.
 
-Write the plan, test it on a few paying customers and take professional advice.
+What supports this plan: your house of gains, with lord Jupiter, which reads strong; What asks for preparation: your house of work, with lord Saturn, which reads moderate; The running Mars Mahadasha – Venus Antardasha reads favourable for it.
+
+With Mars in the house of self: Write the plan, test it on a few paying customers and take professional advice.
 
 Based on: D10 chart: Saturn, as seen earlier; house of gains: Ashtakavarga points; timing from Moon Mahadasha – Saturn Antardasha, Moon Mahadasha – Mercury Antardasha, Moon Mahadasha – Ketu Antardasha, Moon Mahadasha – Venus Antardasha, Moon Mahadasha – Sun Antardasha, Mars Mahadasha – Mars Antardasha, Mars Mahadasha – Rahu Antardasha, Mars Mahadasha – Jupiter Antardasha, Mars Mahadasha – Saturn Antardasha, Mars Mahadasha – Mercury Antardasha, Mars Mahadasha – Ketu Antardasha, Mars Mahadasha – Venus Antardasha, Rahu Mahadasha – Rahu Antardasha with Jupiter and Saturn transits.
 
 ## Your question: How can I increase my savings?
 
-With a plan, your income and savings can grow. Mercury is well placed in the navamsa chart, which gives this matter a firm support. Mercury, lord of the house of wealth, is strong, which gives your efforts a firm base. The planet that runs your house of gains, Jupiter, is capable, so you can take the lead here.
+With Mercury in the house of intellect: With a plan, your income and savings can grow. Mercury is well placed in the navamsa chart, which gives this matter a firm support. Mercury, lord of the house of wealth, is strong, which gives your efforts a firm base. The planet that runs your house of gains, Jupiter, is capable, so you can take the lead here.
 
 The chart favours money and savings in these periods: February 2027 - June 2027, running now; October 2027 - February 2028; November 2031 - August 2036 [continues]. Be patient with money and savings in these periods: June 2027 - October 2027; February 2028 - July 2028.
 
-From this month, set aside a fixed amount as income arrives and note your spending.
+What supports this plan: your house of wealth, with lord Mercury, which reads strong; The running Mars Mahadasha – Venus Antardasha reads favourable for it.
+
+With Mercury in the house of intellect: From this month, set aside a fixed amount as income arrives and note your spending.
 
 Based on: navamsa chart: Mercury; Mercury, lord of the house of wealth; Jupiter, lord of the house of gains, as seen earlier; timing from Mars Mahadasha – Venus Antardasha, Rahu Mahadasha – Jupiter Antardasha, Rahu Mahadasha – Saturn Antardasha with Jupiter and Saturn transits.
 
 ## Your next 12 months
 
-March 2027: a favourable time to move ahead; focus on relationships, creativity and balance and keep the habit of fixed time for loved ones. On 18 March 2027, Mars Mahadasha – Venus Antardasha – Venus Pratyantar dasha is running.
+March 2027, Mars Mahadasha – Venus Antardasha – Venus Pratyantar dasha: a favourable time to move ahead; give attention to your house of courage, house of self and house of service and routine. On 18 March 2027, Mars Mahadasha – Venus Antardasha – Venus Pratyantar dasha is running.
 
-April 2027: a favourable time to move ahead. Keep the same direction, and write down what has moved forward so far. From 13 April 2027, Mars Mahadasha – Venus Antardasha – Sun Pratyantar dasha begins.
+April 2027, Mars Mahadasha – Venus Antardasha – Venus Pratyantar dasha continues: a favourable time to move ahead. From 13 April 2027, Mars Mahadasha – Venus Antardasha – Sun Pratyantar dasha begins.
 
-May 2027: a favourable time to move ahead; focus on leadership and clear decisions and keep the habit of doing the day's main task first. From 4 May 2027, Mars Mahadasha – Venus Antardasha – Moon Pratyantar dasha begins.
+May 2027, Mars Mahadasha – Venus Antardasha – Sun Pratyantar dasha: a favourable time to move ahead; give attention to your house of home and comfort. From 4 May 2027, Mars Mahadasha – Venus Antardasha – Moon Pratyantar dasha begins.
 
-June 2027: a favourable time to move ahead; focus on peace of mind and home and keep the habit of noting three good things each day. From 2 June 2027 it is a time to prepare and plan. From 8 June 2027, Mars Mahadasha – Venus Antardasha – Mars Pratyantar dasha begins.
+June 2027, Mars Mahadasha – Venus Antardasha – Moon Pratyantar dasha: a favourable time to move ahead; give attention to your house of intellect and house of courage. With Moon in the house of intellect: From 2 June 2027 it is a time to prepare and plan. From 8 June 2027, Mars Mahadasha – Venus Antardasha – Mars Pratyantar dasha begins.
 
-July 2027: a time to prepare and plan; focus on action and finishing pending work and keep the habit of finishing what you start. From 3 July 2027, Mars Mahadasha – Venus Antardasha – Rahu Pratyantar dasha begins.
+July 2027, Mars Mahadasha – Venus Antardasha – Mars Pratyantar dasha: a time to prepare and plan; give attention to your house of self, house of partnership and house of spending and rest. From 3 July 2027, Mars Mahadasha – Venus Antardasha – Rahu Pratyantar dasha begins.
 
-August 2027: a time to prepare and plan; focus on trying new things thoughtfully and keep the habit of waiting a day before acting on a new idea.
+August 2027, Mars Mahadasha – Venus Antardasha – Rahu Pratyantar dasha: a time to prepare and plan; give attention to your house of work.
 
-September 2027: a time to prepare and plan. Ask someone you trust for honest feedback on your progress, then adjust one thing. From 5 September 2027, Mars Mahadasha – Venus Antardasha – Jupiter Pratyantar dasha begins.
+September 2027, Mars Mahadasha – Venus Antardasha – Rahu Pratyantar dasha continues: a time to prepare and plan. From 5 September 2027, Mars Mahadasha – Venus Antardasha – Jupiter Pratyantar dasha begins.
 
-October 2027: a time to prepare and plan; focus on knowledge, guidance and growth and keep the habit of 20 minutes of daily reading. From 19 October 2027 it is a favourable time to move ahead.
+October 2027, Mars Mahadasha – Venus Antardasha – Jupiter Pratyantar dasha: a time to prepare and plan; give attention to your house of partnership, house of transformation and house of gains. With Jupiter in the house of partnership: From 19 October 2027 it is a favourable time to move ahead.
 
-November 2027: a favourable time to move ahead; focus on discipline, consistency and duty and keep the habit of finishing one task on time each day.
+November 2027, Mars Mahadasha – Venus Antardasha – Saturn Pratyantar dasha: a favourable time to move ahead; give attention to your house of home and comfort, house of fortune and house of work.
 
-December 2027: a favourable time to move ahead. Finish one pending piece of work before you start anything new.
+December 2027, Mars Mahadasha – Venus Antardasha – Saturn Pratyantar dasha continues: a favourable time to move ahead.
 
-January 2028: a favourable time to move ahead. Look at your weekly routine and protect one hour for what matters most. From 8 January 2028, Mars Mahadasha – Venus Antardasha – Mercury Pratyantar dasha begins.
+January 2028, Mars Mahadasha – Venus Antardasha – Saturn Pratyantar dasha continues: a favourable time to move ahead. From 8 January 2028, Mars Mahadasha – Venus Antardasha – Mercury Pratyantar dasha begins.
 
-February 2028: a favourable time to move ahead; focus on learning, writing and communication and keep the habit of writing one page a day. From 23 February 2028 it is a time to prepare and plan.
+February 2028, Mars Mahadasha – Venus Antardasha – Mercury Pratyantar dasha: a favourable time to move ahead; give attention to your house of intellect and house of wealth. With Mercury in the house of intellect: From 23 February 2028 it is a time to prepare and plan.
 
 ## Coming years
 
-February 2028 to April 2028: a time to prepare and plan; work on relationships, creativity and balance. This stretch falls in your Mars Mahadasha – Venus Antardasha.
+February 2028 to April 2028, Mars Mahadasha – Venus Antardasha: a time to prepare and plan; your house of courage, house of self and house of service and routine come forward.
 
-April 2028 to August 2028: a time to prepare and plan; work on leadership and clear decisions. This stretch falls in your Mars Mahadasha – Sun Antardasha.
+April 2028 to August 2028, Mars Mahadasha – Sun Antardasha: a time to prepare and plan; your house of home and comfort come forward.
 
-August 2028 to March 2029: a time to prepare and plan; work on peace of mind and home. This stretch falls in your Mars Mahadasha – Moon Antardasha.
+August 2028 to March 2029, Mars Mahadasha – Moon Antardasha: a time to prepare and plan; your house of intellect and house of courage come forward.
 
-March 2029 to August 2029: a time to prepare and plan; work on trying new things thoughtfully. This stretch falls in your Rahu Mahadasha – Rahu Antardasha.
+March 2029 to August 2029, Rahu Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of work come forward.
 
-August 2029 to October 2029: a favourable time to move ahead; keep working on trying new things thoughtfully.
+August 2029 to October 2029, Rahu Mahadasha – Rahu Antardasha: a favourable time to move ahead; your house of work come forward.
 
-October 2029 to April 2030: a time to prepare and plan; keep working on trying new things thoughtfully.
+October 2029 to April 2030, Rahu Mahadasha – Rahu Antardasha: a time to prepare and plan; your house of work come forward.
 
-April 2030 to November 2031: a favourable time to move ahead; keep working on trying new things thoughtfully.
+April 2030 to November 2031, Rahu Mahadasha – Rahu Antardasha: a favourable time to move ahead; your house of work come forward.
 
-November 2031 to April 2034: a favourable time to move ahead; work on knowledge, guidance and growth. This stretch falls in your Rahu Mahadasha – Jupiter Antardasha.
+November 2031 to April 2034, Rahu Mahadasha – Jupiter Antardasha: a favourable time to move ahead; your house of partnership, house of transformation and house of gains come forward.
 
 ## Planets today and in the coming months
 
 ### Jupiter: an important planet for you now
 
-Test216, Jupiter is the planet that gives you knowledge, guidance and growth. In your birth chart it sits in the field of partner, partnerships and agreements, and it also governs these areas: change, research and shared money; also income, friends and wishes fulfilled, so its movement can be clearly felt in your daily life.
+Jupiter, now in your house of courage: Test216, Jupiter is the planet that gives you knowledge, guidance and growth. In your birth chart it sits in the field of partner, partnerships and agreements, and it also governs these areas: change, research and shared money; also income, friends and wishes fulfilled, so its movement can be clearly felt in your daily life.
 
-Right now it is stirring courage, contacts and your own effort, at 23.77 degrees of the Cancer sign. Good advice, chances to learn and room to expand come your way. It moves slowly, so its effect lasts for months. Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. Within the coming year it moves to the Leo sign, where it has good Ashtakavarga points. It is retrograde now, so it pays to revisit and complete what was left half done.
+Right now it is stirring courage, contacts and your own effort, at 23.77 degrees of the Cancer sign. Jupiter, now in your house of courage: Good advice, chances to learn and room to expand come your way. Jupiter, now in your house of courage: It moves slowly, so its effect lasts for months. Jupiter, now in your house of courage: Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. Jupiter, now in your house of courage: Within the coming year it moves to the Leo sign, where it has good Ashtakavarga points. Jupiter, now in your house of courage: It is retrograde now, so it pays to revisit and complete what was left half done.
 
-It connects directly with your partner, relationships and comforts, so these sides of work, money, partnership and mind come forward. It also looks towards faith, teachers and long journeys; partner, partnerships and agreements; also income, friends and wishes fulfilled, so give these some attention too.
+Jupiter, now in your house of courage: It connects directly with your partner, relationships and comforts, so these sides of work, money, partnership and mind come forward. It also looks towards faith, teachers and long journeys; partner, partnerships and agreements; also income, friends and wishes fulfilled, so give these some attention too.
 
-Keep these dates in mind: on 5 April 2027 Jupiter passes over your birth Venus at 22.83 degrees of the Cancer sign; on 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign; on 20 April 2027 Jupiter passes over your birth Venus at 22.83 degrees of the Cancer sign; on 25 October 2027 Jupiter passes over your birth Sun at 24.89 degrees of the Leo sign; on 26 November 2027 Jupiter passes over your birth Moon at 0.02 degrees of the Virgo sign; on 12 January 2028 Jupiter turns retrograde at 3.26 degrees of the Virgo sign; on 28 February 2028 Jupiter passes over your birth Moon at 0.02 degrees of the Virgo sign; on 10 April 2028 Jupiter passes over your birth Sun at 24.89 degrees of the Leo sign. Mars Mahadasha – Venus Antardasha is running now (until April 2028), so read each date with the dasha of its time. On these dates it also touches Venus, a lord of your dasha, so the dasha's own themes may then move faster. From April 2028, Mars Mahadasha – Sun Antardasha takes over (until August 2028), for the dates that fall in it. From 1 June 2026 to 31 October 2026 a similar pattern was present; courage, contacts and your own effort may have felt more active then. It is present again now, until 25 June 2027, so put to use what that experience taught you.
+Keep these dates in mind: on 5 April 2027 Jupiter passes over your birth Venus at 22.83 degrees of the Cancer sign, in your house of courage; on 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign, in your house of courage; on 20 April 2027 Jupiter passes over your birth Venus at 22.83 degrees of the Cancer sign, in your house of courage; on 25 October 2027 Jupiter passes over your birth Sun at 24.89 degrees of the Leo sign, in your house of home and comfort; on 26 November 2027 Jupiter passes over your birth Moon at 0.02 degrees of the Virgo sign, in your house of intellect; on 12 January 2028 Jupiter turns retrograde at 3.26 degrees of the Virgo sign, in your house of intellect; on 28 February 2028 Jupiter passes over your birth Moon at 0.02 degrees of the Virgo sign, in your house of intellect; on 10 April 2028 Jupiter passes over your birth Sun at 24.89 degrees of the Leo sign, in your house of home and comfort. Jupiter, now in your house of courage: Mars Mahadasha – Venus Antardasha is running now (until April 2028), so read each date with the dasha of its time. Jupiter, now in your house of courage: On these dates it also touches Venus, a lord of your dasha, so the dasha's own themes may then move faster. Jupiter, now in your house of courage: From April 2028, Mars Mahadasha – Sun Antardasha takes over (until August 2028), for the dates that fall in it. From 1 June 2026 to 31 October 2026 a similar pattern was present; courage, contacts and your own effort may have felt more active then. Jupiter, now in your house of courage: It is present again now, until 25 June 2027, so put to use what that experience taught you.
 
-To use it well: Talk openly with an experienced person once a month. Choose one course or book and write a timetable to finish it. Decide on one small step before the dates arrive.
+Jupiter, now in your house of courage: To use it well: Talk openly with an experienced person once a month. Jupiter, now in your house of courage: Choose one course or book and write a timetable to finish it.
 
 ### Saturn: an important planet for you now
 
-Test216, Saturn is the planet that gives you discipline, patience and responsibility. In your birth chart it sits in the field of home, mother and peace of mind, and it also governs these areas: faith, teachers and long journeys; also career, responsibility and public standing, so its movement can be clearly felt in your daily life.
+Saturn, now in your house of gains: Test216, Saturn is the planet that gives you discipline, patience and responsibility. In your birth chart it sits in the field of home, mother and peace of mind, and it also governs these areas: faith, teachers and long journeys; also career, responsibility and public standing, so its movement can be clearly felt in your daily life.
 
-Right now it is stirring income, friends and wishes fulfilled, at 20.91 degrees of the Pisces sign. Steady effort builds a foundation that lasts. It is part of a yoga in your birth chart, so that inborn gift can wake up now.
+Right now it is stirring income, friends and wishes fulfilled, at 20.91 degrees of the Pisces sign. Saturn, now in your house of gains: Steady effort builds a foundation that lasts. Saturn, now in your house of gains: It moves slowly, so its effect lasts for months. Saturn, now in your house of gains: Within the coming year Jupiter and Saturn together activate important houses, which raises the chance of a solid step. Saturn, now in your house of gains: It is part of a yoga in your birth chart, so that inborn gift can wake up now.
 
-It connects directly with your own direction and energy; your mind, feelings and the mood at home; also courage and the pace of work, so these sides of work, money, partnership and mind come forward. It also looks towards thinking, study and matters of children; your energy, confidence and way of being; also change, research and shared money, so give these some attention too.
+Saturn, now in your house of gains: It connects directly with your own direction and energy; your mind, feelings and the mood at home; also courage and the pace of work, so these sides of work, money, partnership and mind come forward. It also looks towards thinking, study and matters of children; your energy, confidence and way of being; also change, research and shared money, so give these some attention too.
 
-Keep these dates in mind: on 2 June 2027 Saturn enters the Aries sign; on 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign; on 19 October 2027 Saturn enters the Pisces sign; on 24 December 2027 Saturn turns direct at 26.77 degrees of the Pisces sign; on 23 February 2028 Saturn enters the Aries sign; on 22 August 2028 Saturn turns retrograde at 17.05 degrees of the Aries sign. The dasha sets the main direction and this planet colours it, so place the work your dasha lords favour around these dates. From August 2028, Mars Mahadasha – Moon Antardasha takes over (until March 2029), for the dates that fall in it. The last twelve months held no comparable period, so treat this one as fresh and note what you observe.
+Keep these dates in mind: on 2 June 2027 Saturn enters the Aries sign, in your house of spending and rest; on 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign, in your house of spending and rest; on 19 October 2027 Saturn enters the Pisces sign, in your house of gains; on 24 December 2027 Saturn turns direct at 26.77 degrees of the Pisces sign, in your house of gains; on 23 February 2028 Saturn enters the Aries sign, in your house of spending and rest; on 22 August 2028 Saturn turns retrograde at 17.05 degrees of the Aries sign, in your house of spending and rest. Saturn, now in your house of gains: Mars Mahadasha – Venus Antardasha is running now (until April 2028), so read each date with the dasha of its time. Saturn, now in your house of gains: The dasha sets the main direction and this planet colours it, so place the work your dasha lords favour around these dates. Saturn, now in your house of gains: From April 2028, Mars Mahadasha – Sun Antardasha takes over (until August 2028), for the dates that fall in it. Saturn, now in your house of gains: From August 2028, Mars Mahadasha – Moon Antardasha takes over (until March 2029), for the dates that fall in it.
 
-To use it well: Break one large task into small stages and note your progress weekly.
+Saturn, now in your house of gains: To use it well: Break one large task into small stages and note your progress weekly.
 
 ### Venus: an important planet for you now
 
-Test216, Venus is the planet that gives you relationships, creativity and enjoyment. In your birth chart it sits in the field of courage, contacts and your own effort, and it also governs these areas: your energy, confidence and way of being; also daily work, service and routine, so its movement can be clearly felt in your daily life.
+Venus, now in your house of fortune: Test216, Venus is the planet that gives you relationships, creativity and enjoyment. In your birth chart it sits in the field of courage, contacts and your own effort, and it also governs these areas: your energy, confidence and way of being; also daily work, service and routine, so its movement can be clearly felt in your daily life.
 
-Right now it is stirring faith, teachers and long journeys, at 26.39 degrees of the Capricorn sign. You get a chance to warm your relationships and show your creative side. Its own dasha is running, which makes this matter more. It rules your lagna, so its course bears on your direction as a whole.
+Right now it is stirring faith, teachers and long journeys, at 26.39 degrees of the Capricorn sign. Venus, now in your house of fortune: You get a chance to warm your relationships and show your creative side. Venus, now in your house of fortune: Its own dasha is running, which makes this matter more. Venus, now in your house of fortune: It rules your lagna, so its course bears on your direction as a whole.
 
-It also looks towards courage, contacts and your own effort, so give these some attention too.
+Venus, now in your house of fortune: It connects directly with your partner, relationships and comforts, so these sides of work, money, partnership and mind come forward. It also looks towards courage, contacts and your own effort, so give these some attention too.
 
-Keep these dates in mind: on 21 March 2027 Venus enters the Aquarius sign; on 15 April 2027 Venus enters the Pisces sign; on 10 May 2027 Venus enters the Aries sign; on 3 June 2027 Venus enters the Taurus sign. This planet is itself a lord of the running dasha, so what changes on these dates may stand out more for you. From 1 January 2027 to 29 January 2027 a similar pattern was present; your own direction and energy may have felt more active then. This pattern returns from 3 June 2027 to 28 June 2027, so put to use what that experience taught you.
+Keep these dates in mind: on 21 March 2027 Venus enters the Aquarius sign, in your house of work; on 15 April 2027 Venus enters the Pisces sign, in your house of gains; on 10 May 2027 Venus enters the Aries sign, in your house of spending and rest; on 3 June 2027 Venus enters the Taurus sign, in your house of self. Venus, now in your house of fortune: Mars Mahadasha – Venus Antardasha is running now (until April 2028), so read each date with the dasha of its time. Venus, now in your house of fortune: This planet is itself a lord of the running dasha, so what changes on these dates may stand out more for you. Venus, now in your house of fortune: From 1 January 2027 to 29 January 2027 a similar pattern was present; your own direction and energy may have felt more active then. Venus, now in your house of fortune: This pattern returns from 3 June 2027 to 28 June 2027, so put to use what that experience taught you.
 
-To use it well: Keep fixed time each week for your loved ones, and give a little practice to an art you enjoy.
+Venus, now in your house of fortune: To use it well: Keep fixed time each week for your loved ones, and give a little practice to an art you enjoy.
 
 ### Sun
 
-Sun is now at 3.47 degrees of the Pisces sign, passing through the field of income, friends and wishes fulfilled. You get a chance to step forward and own your work.
+Sun is now at 3.47 degrees of the Pisces sign, passing through the field of income, friends and wishes fulfilled. Sun, now in your house of gains: You get a chance to step forward and own your work.
 
 ### Moon
 
@@ -520,51 +858,51 @@ The Moon is now at 11.35 degrees of the Cancer sign, passing through the field o
 
 ### Mars
 
-Mars is now at 27.94 degrees of the Cancer sign, passing through the field of courage, contacts and your own effort. You find the strength to take up pending work and finish it.
+Mars is now at 27.94 degrees of the Cancer sign, passing through the field of courage, contacts and your own effort. Mars, now in your house of courage: You find the strength to take up pending work and finish it.
 
 ### Mercury
 
-Mercury is now at 5.90 degrees of the Aquarius sign, passing through the field of career, responsibility and public standing. Learning, writing and discussions gain pace.
+Mercury is now at 5.90 degrees of the Aquarius sign, passing through the field of career, responsibility and public standing. Mercury, now in your house of work: Learning, writing and discussions gain pace.
 
 ### Rahu
 
-Rahu is now at 24.55 degrees of the Capricorn sign, passing through the field of faith, teachers and long journeys. You feel drawn to new tools, new people and fresh experiments.
+Rahu is now at 24.55 degrees of the Capricorn sign, passing through the field of faith, teachers and long journeys. Rahu, now in your house of fortune: You feel drawn to new tools, new people and fresh experiments.
 
 ### Ketu
 
-Ketu is now at 24.55 degrees of the Cancer sign, passing through the field of courage, contacts and your own effort. It becomes easier to set aside extras and attend to what matters.
+Ketu is now at 24.55 degrees of the Cancer sign, passing through the field of courage, contacts and your own effort. Ketu, now in your house of courage: It becomes easier to set aside extras and attend to what matters.
 
 ### Key dates in the next 12 months
 
-On 5 April 2027 Jupiter passes over your birth Venus at 22.83 degrees of the Cancer sign.
+On 5 April 2027 Jupiter passes over your birth Venus at 22.83 degrees of the Cancer sign, in your house of courage.
 
-On 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign.
+On 13 April 2027 Jupiter turns direct at 22.75 degrees of the Cancer sign, in your house of courage.
 
-On 20 April 2027 Jupiter passes over your birth Venus at 22.83 degrees of the Cancer sign.
+On 20 April 2027 Jupiter passes over your birth Venus at 22.83 degrees of the Cancer sign, in your house of courage.
 
-On 2 June 2027 Saturn enters the Aries sign.
+On 2 June 2027 Saturn enters the Aries sign, in your house of spending and rest.
 
-On 25 June 2027 Jupiter enters the Leo sign.
+On 25 June 2027 Jupiter enters the Leo sign, in your house of home and comfort.
 
-On 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign.
+On 9 August 2027 Saturn turns retrograde at 3.63 degrees of the Aries sign, in your house of spending and rest.
 
-On 19 October 2027 Saturn enters the Pisces sign.
+On 19 October 2027 Saturn enters the Pisces sign, in your house of gains.
 
-On 25 October 2027 Jupiter passes over your birth Sun at 24.89 degrees of the Leo sign.
+On 25 October 2027 Jupiter passes over your birth Sun at 24.89 degrees of the Leo sign, in your house of home and comfort.
 
-On 26 November 2027 Jupiter passes over your birth Moon at 0.02 degrees of the Virgo sign.
+On 26 November 2027 Jupiter passes over your birth Moon at 0.02 degrees of the Virgo sign, in your house of intellect.
 
-On 26 November 2027 Jupiter enters the Virgo sign.
+On 26 November 2027 Jupiter enters the Virgo sign, in your house of intellect.
 
-On 24 December 2027 Saturn turns direct at 26.77 degrees of the Pisces sign.
+On 24 December 2027 Saturn turns direct at 26.77 degrees of the Pisces sign, in your house of gains.
 
-On 12 January 2028 Jupiter turns retrograde at 3.26 degrees of the Virgo sign.
+On 12 January 2028 Jupiter turns retrograde at 3.26 degrees of the Virgo sign, in your house of intellect.
 
-On 23 February 2028 Saturn enters the Aries sign.
+On 23 February 2028 Saturn enters the Aries sign, in your house of spending and rest.
 
-On 28 February 2028 Jupiter passes over your birth Moon at 0.02 degrees of the Virgo sign.
+On 28 February 2028 Jupiter passes over your birth Moon at 0.02 degrees of the Virgo sign, in your house of intellect.
 
-On 28 February 2028 Jupiter enters the Leo sign.
+On 28 February 2028 Jupiter enters the Leo sign, in your house of home and comfort.
 
 Based on: Jupiter: placed in the house of partnership, rules the house of transformation and house of gains; Saturn: placed in the house of home and comfort, rules the house of fortune and house of work; Venus: placed in the house of courage, rules the house of self and house of service and routine; Sun: house of gains; Moon: house of courage; Mars: house of courage; Mercury: house of work; Rahu: house of fortune; Ketu: house of courage.
 
