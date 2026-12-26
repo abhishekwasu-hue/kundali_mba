@@ -140,7 +140,8 @@ class Facts:
         for t in report.months + report.phases + [t for f in report.findings for t in f.timing]:
             self.tones[((t.start.month, t.start.year), (t.end.month, t.end.year))] = t.tone
         # The user's own words may be repeated.
-        self.own_text = " ".join([q.text for q in person.questions] + [person.job_title, person.responsibilities])
+        self.own_text = " ".join([q.text for q in person.questions] + [person.job_title, person.responsibilities,
+                                                                     person.goals_text])
 
 
 _ENGLISH_MONTHS = "January|February|March|April|May|June|July|August|September|October|November|December"
@@ -392,7 +393,7 @@ def validate(
         for paragraph in section.paragraphs:
             text = facts.without_name(paragraph.text)
             if facts.own_text.strip():
-                for own in (q.text for q in person.questions):
+                for own in (*(q.text for q in person.questions), person.job_title, person.goals_text):
                     text = text.replace(own, "")
             # the planets section speaks of signs still to come; each planet's own signs are checked separately
             signs_allowed = facts.all_signs if section.id == "planets_now" else None

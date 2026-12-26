@@ -39,3 +39,5 @@ past:
   unknown_step: 60          # no birth time at all: candidates through the whole day
   tie_margin: 0.1
   min_answers: 4            # fewer answers than this never narrow the divisional readings
+# S10: a reading sentence may appear in at most this share of the reports of `charts` random births
+interchangeability: {max_share: 0.2, charts: 50, seed: 11}

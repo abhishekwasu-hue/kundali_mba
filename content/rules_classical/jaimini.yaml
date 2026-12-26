@@ -20,8 +20,8 @@
   polarity: care
   themes: [soul, karakamsha]
   part: null
-  text: {mr: मिथुन नवांशातील आत्मकारक त्वचेच्या खाजेसारख्या तक्रारींकडे लक्ष देण्यास सांगतो., hi: मिथुन नवांश का आत्मकारक त्वचा की खुजली जैसी शिकायतों पर ध्यान देने को कहता है।, en: The soul planet in the Gemini navamsha asks you to watch skin-irritation type complaints.}
-  action: {mr: त्वचा त्रास देत राहिल्यास त्वचारोगतज्ज्ञाकडे दाखवा आणि कोरडेपणा टाळा., hi: त्वचा परेशान करती रहे तो त्वचा-विशेषज्ञ को दिखाएँ और रूखापन न बढ़ने दें।, en: See a skin specialist for persistent itching and keep the skin moisturised.}
+  text: {en: The soul planet in the Gemini navamsha asks you to notice small irritations and settle them early., mr: आत्मकारक मिथुन नवमांशात असल्याने छोट्या कुरबुरी वेळीच ओळखून मिटवा., hi: 'आत्मकारक मिथुन नवांश में है, इसलिए छोटी खटपट को जल्दी पहचानकर सुलझाएँ।'}
+  action: {en: Keep a simple daily routine and clear one irritant each week., mr: साधा दिनक्रम ठेवा आणि दर आठवड्याला एक कुरबूर संपवा., hi: सादी दिनचर्या रखें और हर हफ़्ते एक खटपट निपटाएँ।}
   source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: jm.karakamsha_sign.4
   when: {point: karakamsha_sign, value: 4}

@@ -180,7 +180,7 @@
   polarity: care
   themes: [learning, finance]
   part: null
-  text: {en: 'Muddled thinking, feverishness and loss of small things or friends can occur.', mr: 'गोंधळलेले विचार, तापासारखे वाटणे आणि लहान वस्तू वा मैत्रीतील तूट होऊ शकते.', hi: 'उलझी सोच, बुखार जैसा लगना और छोटी चीज़ें या दोस्त खोना हो सकता है।'}
+  text: {en: Muddled thinking and loss of small things or friends can occur., mr: विचारांत गोंधळ आणि छोट्या वस्तू वा मित्र गमावणे संभवते., hi: सोच में उलझन और छोटी चीज़ें या मित्र खोना हो सकता है।}
   action: {en: 'Keep a checklist and a spare charger, keys and ledger.', mr: 'कामाची यादी, किल्ल्या आणि नोंदवही यांची दुसरी प्रत ठेवा.', hi: 'काम की सूची, चाबियाँ और बही की अतिरिक्त प्रति रखें।'}
   source: {work: BPHS, chapter: 61, verses: '24', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.mars.ketu
@@ -196,7 +196,7 @@
   polarity: care
   themes: [digestion, conflict]
   part: null
-  text: {en: Stomach upsets and unpleasant run-ins may trouble this short stretch., mr: या छोट्या काळात पोटाचा त्रास आणि नकोसे संघर्ष होऊ शकतात., hi: इस छोटे समय में पेट की गड़बड़ी और अप्रिय झड़पें हो सकती हैं।}
+  text: {en: Unpleasant run-ins may trouble this short stretch., mr: या छोट्या काळात अप्रिय खटके उडू शकतात., hi: इस छोटे समय में अप्रिय कहासुनी हो सकती है।}
   action: {en: Eat cooked food and step away from provocations., mr: शिजवलेले अन्न खा आणि चिथावणीपासून दूर राहा., hi: पका भोजन खाएँ और उकसावे से दूर रहें।}
   source: {work: BPHS, chapter: 61, verses: '26', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.mars.sun
@@ -268,7 +268,7 @@
   polarity: care
   themes: [family, safety]
   part: null
-  text: {en: 'Fever, opposition and worry about children can crowd the calendar briefly.', mr: 'ताप, विरोध आणि मुलांची काळजी थोड्या काळासाठी दिवस भरून टाकू शकतात.', hi: 'बुखार, विरोध और बच्चों की चिंता थोड़े समय दिनचर्या घेर सकते हैं।'}
+  text: {en: Opposition and worry about children can crowd the calendar briefly., mr: थोड्या काळासाठी विरोध आणि मुलांची काळजी वेळ व्यापू शकते., hi: कुछ समय के लिए विरोध और बच्चों की चिंता व्यस्त रख सकती है।}
   action: {en: Keep a first-aid kit ready and ask a neighbour for backup., mr: प्रथमोपचार पेटी तयार ठेवा आणि शेजाऱ्याची मदत पक्की करा., hi: प्राथमिक उपचार किट तैयार रखें और पड़ोसी का सहारा पक्का करें।}
   source: {work: BPHS, chapter: 61, verses: '35', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.rahu.moon
@@ -284,8 +284,8 @@
   polarity: care
   themes: [body, finance]
   part: null
-  text: {en: 'Skin or blood complaints, bites and money strain may show for a short while.', mr: 'थोड्या काळासाठी त्वचा वा रक्ताच्या तक्रारी, दंश आणि पैशाचा ताण दिसू शकतो.', hi: 'थोड़े समय के लिए त्वचा या रक्त की तकलीफ़, डंक और धन-तनाव दिख सकता है।'}
-  action: {en: Keep wounds clean and see a doctor if one does not settle., mr: जखम स्वच्छ ठेवा आणि बरी न वाटल्यास डॉक्टरांना दाखवा., hi: घाव साफ़ रखें और आराम न मिले तो डॉक्टर को दिखाएँ।}
+  text: {en: Irritations and money strain may show for a short while., mr: थोड्या काळासाठी चिडचिड आणि पैशाचा ताण जाणवू शकतो., hi: कुछ समय के लिए चिड़चिड़ाहट और धन-तनाव दिख सकता है।}
+  action: {en: 'Deal with small irritations early, before they grow.', mr: छोट्या कटकटी वाढण्याआधीच सोडवा., hi: छोटी खटपट बढ़ने से पहले सुलझा लें।}
   source: {work: BPHS, chapter: 61, verses: '37', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.jupiter.jupiter
   when: {ad: jupiter, pd: jupiter}
@@ -348,7 +348,7 @@
   polarity: care
   themes: [digestion, safety]
   part: null
-  text: {en: 'Burning stomach, indigestion and arguments can disturb this short stretch.', mr: 'या छोट्या काळात जळजळ, अपचन आणि वाद त्रास देऊ शकतात.', hi: 'इस छोटे समय में जलन, अपच और बहस सता सकती है।'}
+  text: {en: Arguments and an upset routine can disturb this short stretch., mr: या छोट्या काळात वाद आणि बिघडलेला दिनक्रम त्रास देऊ शकतो., hi: इस छोटे समय में बहस और बिगड़ी दिनचर्या खलल डाल सकती है।}
   action: {en: Avoid spicy late meals and handle tools carefully., mr: रात्री उशिरा तिखट जेवण टाळा आणि साधने जपून हाताळा., hi: रात देर से तीखा भोजन न करें और औज़ार सँभालकर चलाएँ।}
   source: {work: BPHS, chapter: 61, verses: '45', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.jupiter.rahu
@@ -396,7 +396,7 @@
   polarity: mixed
   themes: [authority, family]
   part: null
-  text: {en: A grant of authority may arrive along with home friction and feverishness., mr: 'अधिकारप्राप्ती होऊ शकते, सोबत घरातील घर्षण आणि तापासारखे वाटणे.', hi: 'अधिकार मिल सकता है, साथ में घर की खटपट और बुखार जैसा लगना।'}
+  text: {en: A grant of authority may arrive along with friction at home., mr: 'अधिकार मिळू शकतो, पण सोबत घरात थोडा ताणही येऊ शकतो.', hi: 'अधिकार मिल सकता है, साथ में घर में थोड़ी खटपट भी।'}
   action: {en: Keep evenings free for family and rest a little., mr: संध्याकाळ कुटुंबासाठी राखा आणि थोडी विश्रांती घ्या., hi: शाम परिवार के लिए रखें और थोड़ा आराम करें।}
   source: {work: BPHS, chapter: 61, verses: '51', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.saturn.moon
@@ -444,7 +444,7 @@
   polarity: care
   themes: [digestion, eyes]
   part: null
-  text: {en: 'Plain food, upset stomach and eye strain ask for care of the body.', mr: 'साधा आहार, पोटाचा त्रास आणि डोळ्यांचा ताण शरीराकडे लक्ष मागतो.', hi: 'सादा भोजन, पेट की गड़बड़ी और आँखों का तनाव शरीर पर ध्यान माँगते हैं।'}
+  text: {en: A plainer stretch that asks you to look after your routine and take breaks., mr: साधा काळ; दिनक्रम सांभाळा आणि मधे विश्रांती घ्या., hi: सादा समय; दिनचर्या संभालें और बीच-बीच में विराम लें।}
   action: {en: 'Take screen breaks and favour light, warm meals.', mr: पडद्यापासून विराम घ्या आणि हलके गरम जेवण घ्या., hi: स्क्रीन से विराम लें और हल्का गर्म भोजन करें।}
   source: {work: BPHS, chapter: 61, verses: '57', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.mercury.venus
@@ -460,8 +460,8 @@
   polarity: care
   themes: [confidence, heart]
   part: null
-  text: {en: Dimmed confidence and a heavy heart may follow overwork., mr: अतिश्रमानंतर आत्मविश्वास कमी आणि मन जड होऊ शकते., hi: अधिक काम के बाद आत्मविश्वास कम और मन भारी हो सकता है।}
-  action: {en: Cut one task and report any chest discomfort to a doctor., mr: एक काम कमी करा आणि छातीतील त्रास डॉक्टरांना सांगा., hi: एक काम घटाएँ और सीने की तकलीफ़ डॉक्टर को बताएँ।}
+  text: {en: Dimmed confidence and a low mood may follow overwork., mr: अतिश्रमानंतर आत्मविश्वास आणि उत्साह कमी वाटू शकतो., hi: अधिक काम के बाद आत्मविश्वास और उत्साह कम लग सकता है।}
+  action: {en: Cut one task and give yourself an early evening., mr: एक काम कमी करा आणि एखादी संध्याकाळ लवकर मोकळी ठेवा., hi: एक काम घटाएँ और एक शाम जल्दी खाली रखें।}
   source: {work: BPHS, chapter: 61, verses: '59', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.mercury.moon
   when: {ad: mercury, pd: moon}
@@ -516,8 +516,8 @@
   polarity: care
   themes: [finance, eyes]
   part: null
-  text: {en: 'Money strain with outsiders, sore eyes and headache can appear.', mr: 'परक्यांसोबत पैशाचा ताण, डोळे दुखणे आणि डोकेदुखी होऊ शकते.', hi: 'बाहरी लोगों से धन-तनाव, आँखों में दर्द और सिरदर्द हो सकता है।'}
-  action: {en: Read contracts with outsiders twice and rest your eyes., mr: परक्यांशी करार दोनदा वाचा आणि डोळ्यांना विश्रांती द्या., hi: बाहरी से अनुबंध दो बार पढ़ें और आँखों को आराम दें।}
+  text: {en: Money strain with outsiders can appear., mr: बाहेरच्या व्यक्तींशी पैशाचा ताण येऊ शकतो., hi: बाहरी लोगों से धन का तनाव हो सकता है।}
+  action: {en: Read contracts with outsiders twice before agreeing., mr: बाहेरच्यांशी करार मान्य करण्यापूर्वी दोनदा वाचा., hi: बाहरी लोगों के अनुबंध मानने से पहले दो बार पढ़ें।}
   source: {work: BPHS, chapter: 61, verses: '66', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.ketu.sun
   when: {ad: ketu, pd: sun}
@@ -532,7 +532,7 @@
   polarity: care
   themes: [digestion, clarity]
   part: null
-  text: {en: 'Upset stomach, mix-ups and wasted provisions can happen.', mr: 'पोटाचा त्रास, गैरसमज आणि साठ्याचे नुकसान होऊ शकते.', hi: 'पेट की गड़बड़ी, ग़लतफ़हमी और राशन की बर्बादी हो सकती है।'}
+  text: {en: Mix-ups and wasted provisions can happen., mr: गैरसमज आणि साहित्याची नासाडी होऊ शकते., hi: गड़बड़ी और सामान की बरबादी हो सकती है।}
   action: {en: Confirm instructions in writing and store food properly., mr: सूचना लेखी पक्क्या करा आणि अन्न नीट साठवा., hi: निर्देश लिखकर पक्के करें और भोजन ठीक से रखें।}
   source: {work: BPHS, chapter: 61, verses: '68', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.ketu.mars
@@ -540,7 +540,7 @@
   polarity: care
   themes: [safety, rivals]
   part: null
-  text: {en: 'Cuts, burns and trouble from hostile people are the risk in these weeks.', mr: 'या आठवड्यांत कापणे, भाजणे आणि शत्रुत्व बाळगणाऱ्यांचा त्रास होऊ शकतो.', hi: 'इन हफ़्तों में कटना, जलना और बैर रखने वालों से परेशानी का जोखिम है।'}
+  text: {en: Haste and hostile people are the things to watch in these weeks., mr: या आठवड्यांत घाई आणि विरोधी लोक यांपासून सावध राहा., hi: इन हफ़्तों में जल्दबाज़ी और विरोधी लोगों से सावधान रहें।}
   action: {en: Keep away from disputes and use guards on tools., mr: वादापासून दूर राहा आणि अवजारांवर संरक्षक लावा., hi: विवाद से दूर रहें और औज़ारों पर गार्ड लगाएँ।}
   source: {work: BPHS, chapter: 61, verses: '69', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.ketu.rahu
@@ -588,7 +588,7 @@
   polarity: care
   themes: [body, authority]
   part: null
-  text: {en: 'Feverish aches, headache and friction with officials bring small gains only.', mr: 'तापासारखी अंगदुखी, डोकेदुखी आणि अधिकाऱ्यांशी घर्षण यांत लाभ थोडाच.', hi: 'बुखार जैसा दर्द, सिरदर्द और अधिकारियों से खटपट में लाभ थोड़ा ही।'}
+  text: {en: Friction with officials brings small gains only., mr: अधिकाऱ्यांशी घर्षणामुळे लाभ मर्यादित राहतो., hi: अधिकारियों से खटपट में लाभ सीमित रहता है।}
   action: {en: Rest your head and keep your replies to officials brief., mr: डोक्याला विश्रांती द्या आणि अधिकाऱ्यांना थोडक्यात उत्तर द्या., hi: सिर को आराम दें और अधिकारियों को संक्षिप्त जवाब दें।}
   source: {work: BPHS, chapter: 61, verses: '75', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.venus.moon
@@ -604,7 +604,7 @@
   polarity: care
   themes: [body, conflict]
   part: null
-  text: {en: 'Heat in the blood, bile and quarrels of many kinds can flare.', mr: 'रक्तातील उष्णता, पित्त आणि विविध भांडणे भडकू शकतात.', hi: 'ख़ून की गर्मी, पित्त और तरह-तरह के झगड़े भड़क सकते हैं।'}
+  text: {en: Tempers and quarrels of many kinds can flare., mr: राग आणि अनेक प्रकारचे वाद भडकू शकतात., hi: गुस्सा और कई तरह के झगड़े भड़क सकते हैं।}
   action: {en: 'Drink water, skip fried food and walk away from quarrels.', mr: 'पाणी प्या, तळलेले पदार्थ टाळा आणि भांडणातून बाजूला व्हा.', hi: 'पानी पिएँ, तला भोजन छोड़ें और झगड़े से हट जाएँ।'}
   source: {work: BPHS, chapter: 61, verses: '77', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.venus.rahu

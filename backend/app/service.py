@@ -58,7 +58,7 @@ def person_of(data: KundliRequest) -> Person:
 
 def create_kundli(db: Session, user: User, data: KundliRequest) -> Kundli:
     chart, transits, report = compute(data.birth, data.report_date)
-    part1 = build_part1(chart, transits, report, data.lang, vastu=flags.enabled(db, "vastu"))
+    part1 = build_part1(chart, transits, report, data.lang, vastu=flags.enabled(db, "vastu"), person=person_of(data))
     settings = get_settings()
     kundli = Kundli(
         id=new_id(),

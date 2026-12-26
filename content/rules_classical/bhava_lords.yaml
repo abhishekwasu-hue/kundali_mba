@@ -676,7 +676,7 @@
   polarity: care
   themes: [change, self]
   part: null
-  text: {mr: शारीरिक सुखात कमतरता आणि जखमा होण्याची शक्यता लक्षात घ्या; श्रद्धास्थानांविषयी कठोरता टाळा., hi: शारीरिक आराम में कमी और चोट लगने की आशंका ध्यान में रखें; आस्था के विषयों पर कठोरता से बचें।, en: Physical ease may be limited and minor injuries possible; avoid harshness toward what others revere.}
+  text: {en: Physical ease may be limited; move carefully and avoid harshness toward what others revere., mr: शारीरिक स्वास्थ्य जपावे लागेल; सावधपणे वागा आणि इतरांच्या श्रद्धास्थानांबद्दल कठोर बोलणे टाळा., hi: शारीरिक सहजता कम रह सकती है; सावधानी से चलें और दूसरों की श्रद्धा के प्रति कठोरता से बचें।}
   action: {mr: वाहन आणि साधने वापरताना सुरक्षा नियम पाळा आणि मतभेद आदराने मांडा., hi: वाहन और औज़ार चलाते समय सुरक्षा-नियम मानें और असहमति आदर से रखें।, en: 'Follow safety rules with vehicles and tools, and voice dissent respectfully.'}
   source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '85', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: bl.08.02

@@ -1,0 +1,159 @@
+titles:
+  houses12: {mr: बारा स्थानांचे सविस्तर विश्लेषण, hi: बारह भावों का विस्तृत विश्लेषण, en: The twelve houses in detail}
+  nakshatra: {mr: तुमचे जन्मनक्षत्र, hi: आपका जन्म नक्षत्र, en: Your birth nakshatra}
+  jaimini: {mr: जैमिनी कारक आणि पदे, hi: जैमिनी कारक और पद, en: Jaimini significators and padas}
+  strength: {mr: ग्रहबल आणि अवस्था, hi: ग्रह-बल और अवस्था, en: Planet strength and avastha}
+  antardasha: {mr: अंतर्दशांचे फल, hi: अंतर्दशाओं का फल, en: What each Antardasha brings}
+  pratyantar: {mr: पुढील महिन्यांच्या प्रत्यंतरदशा, hi: आने वाले महीनों की प्रत्यंतर दशाएँ, en: Pratyantar periods of the coming months}
+  timeline: {mr: पुढील दहा वर्षांचा आढावा, hi: अगले दस वर्षों की रूपरेखा, en: The next ten years}
+head:
+  house: {mr: स्थान, hi: भाव, en: House}
+  sign: {mr: राशी, hi: राशि, en: Sign}
+  sav: {mr: अष्टकवर्ग बिंदू, hi: अष्टकवर्ग बिंदु, en: SAV}
+  in: {mr: स्थित ग्रह, hi: स्थित ग्रह, en: In it}
+  aspect: {mr: दृष्टी, hi: दृष्टि, en: Aspected by}
+  lord: {mr: भावेश, hi: भावेश, en: Lord}
+  lord_in: {mr: भावेशाचे स्थान, hi: भावेश का भाव, en: Lord's house}
+  verdict: {mr: बल, hi: बल, en: Strength}
+  planet: {mr: ग्रह, hi: ग्रह, en: Planet}
+  avastha: {mr: अवस्था, hi: अवस्था, en: Avastha}
+  karaka: {mr: कारक, hi: कारक, en: Karaka}
+  degree: {mr: अंश, hi: अंश, en: Degree}
+  period: {mr: काळ, hi: अवधि, en: Period}
+  from: {mr: पासून, hi: से, en: From}
+  to: {mr: पर्यंत, hi: तक, en: To}
+  tone: {mr: स्वरूप, hi: स्वरूप, en: Reading}
+  year: {mr: वर्ष, hi: वर्ष, en: Year}
+  dashas: {mr: अंतर्दशा, hi: अंतर्दशा, en: Antardashas}
+  jupiter: {mr: गुरू, hi: गुरु, en: Jupiter}
+  saturn: {mr: शनी, hi: शनि, en: Saturn}
+  saturn_phase: {mr: शनीचा टप्पा, hi: शनि का चरण, en: Saturn phase}
+  theme: {mr: मुख्य स्थान, hi: मुख्य भाव, en: Main house}
+value:
+  strong: {mr: प्रबळ, hi: प्रबल, en: strong}
+  moderate: {mr: मध्यम, hi: मध्यम, en: moderate}
+  mild: {mr: सौम्य, hi: सौम्य, en: mild}
+  favourable: {mr: अनुकूल, hi: अनुकूल, en: favourable}
+  mixed: {mr: संमिश्र, hi: मिश्रित, en: mixed}
+  care: {mr: काळजीचा, hi: सावधानी का, en: needs care}
+  bala: {mr: बाल, hi: बाल, en: bala (child)}
+  kumara: {mr: कुमार, hi: कुमार, en: kumara (youth)}
+  yuva: {mr: युवा, hi: युवा, en: yuva (adult)}
+  vriddha: {mr: वृद्ध, hi: वृद्ध, en: vriddha (old)}
+  mrita: {mr: मृत, hi: मृत, en: mrita (dormant)}
+  sade_sati: {mr: साडेसाती, hi: साढ़े साती, en: sade sati}
+  ashtama: {mr: अष्टम शनी, hi: अष्टम शनि, en: ashtama Shani}
+  kantaka: {mr: कंटक शनी, hi: कंटक शनि, en: kantaka Shani}
+  atmakaraka: {mr: आत्मकारक, hi: आत्मकारक, en: Atmakaraka}
+  amatyakaraka: {mr: अमात्यकारक, hi: अमात्यकारक, en: Amatyakaraka}
+  bhratrikaraka: {mr: भ्रातृकारक, hi: भ्रातृकारक, en: Bhratrikaraka}
+  matrikaraka: {mr: मातृकारक, hi: मातृकारक, en: Matrikaraka}
+  pitrikaraka: {mr: पितृकारक, hi: पितृकारक, en: Pitrikaraka}
+  putrakaraka: {mr: पुत्रकारक, hi: पुत्रकारक, en: Putrakaraka}
+  gnatikaraka: {mr: ज्ञातिकारक, hi: ज्ञातिकारक, en: Gnatikaraka}
+  darakaraka: {mr: दाराकारक, hi: दाराकारक, en: Darakaraka}
+  karakamsha: {mr: कारकांश, hi: कारकांश, en: Karakamsha}
+  arudha_lagna: {mr: आरूढ लग्न, hi: आरूढ़ लग्न, en: Arudha Lagna}
+  upapada: {mr: उपपद, hi: उपपद, en: Upapada}
+  a7: {mr: दारापद (A7), hi: दारापद (A7), en: Darapada (A7)}
+  a10: {mr: कर्मपद (A10), hi: कर्मपद (A10), en: Rajyapada (A10)}
+  good: {mr: शुभ, hi: शुभ, en: supportive}
+deity:
+  mr: [अश्विनीकुमार, यम, अग्नी, ब्रह्मा, सोम, रुद्र, अदिती, बृहस्पती, सर्प, पितर, भग, अर्यमा, सविता, त्वष्टा, वायू, इंद्राग्नी, मित्र, इंद्र, निर्ऋती, आप, विश्वेदेव, विष्णू, वसू, वरुण, अज एकपाद, अहिर्बुध्न्य, पूषा]
+  hi: [अश्विनीकुमार, यम, अग्नि, ब्रह्मा, सोम, रुद्र, अदिति, बृहस्पति, सर्प, पितर, भग, अर्यमा, सविता, त्वष्टा, वायु, इंद्राग्नि, मित्र, इंद्र, निर्ऋति, आप, विश्वेदेव, विष्णु, वसु, वरुण, अज एकपाद, अहिर्बुध्न्य, पूषा]
+  en: [the Ashwini Kumaras, Yama, Agni, Brahma, Soma, Rudra, Aditi, Brihaspati, the Sarpas, the Pitris, Bhaga, Aryaman, Savitr, Tvashtr, Vayu, Indra and Agni, Mitra, Indra, Nirriti, the Apas, the Vishvedevas, Vishnu, the Vasus, Varuna, Aja Ekapada, Ahir Budhnya, Pushan]
+line:
+  lord:
+    mr: "{h}: भावेश {p} {placed}ात आहे, राशी {sign}; अष्टकवर्ग बिंदू {sav}, एकूण बल {v}."
+    hi: "{h}: भावेश {p} {placed} में है, राशि {sign}; अष्टकवर्ग बिंदु {sav}, कुल बल {v}।"
+    en: "{h}: its lord {p} sits in the {placed}, in {sign}; {sav} bindus, overall {v}."
+  moon_note:
+    mr: जन्मवेळ माहीत नसल्याने स्थाने चंद्रराशीपासून मोजली आहेत.
+    hi: जन्म-समय ज्ञात न होने से भाव चंद्र राशि से गिने गए हैं।
+    en: The birth time is not known, so houses are counted from the Moon sign.
+  lead: {mr: "{lead}: {text}", hi: "{lead}: {text}", en: "{lead}: {text}"}
+  house_lead: {mr: "{p} {placed}ात असल्याने", hi: "{p} के {placed} में होने से", en: "With {p} in the {placed}"}
+  act_lead: {mr: "{lead} करण्याजोगे", hi: "{lead} करने योग्य", en: "A step {lead}"}
+  act_for: {mr: "{h} साठी", hi: "{h} के लिए", en: "for the {h}"}
+  moon:
+    mr: जन्मचंद्र {nak} नक्षत्राच्या {pada} चरणात आहे; नवमांश राशी {sign}, देवता {deity}.
+    hi: जन्म का चंद्र {nak} नक्षत्र के {pada} चरण में है; नवांश राशि {sign}, देवता {deity}।
+    en: Your Moon is in {nak}, pada {pada}; its navamsha sign is {sign} and its deity {deity}.
+  moon_lead: {mr: "{nak} नक्षत्रातील चंद्र ({p} चरण)", hi: "{nak} नक्षत्र का चंद्र ({p} चरण)", en: "Moon in {nak}, pada {p}"}
+  point:
+    mr: "{name} {sign} राशीत ({h}): {text}"
+    hi: "{name} {sign} राशि में ({h}): {text}"
+    en: "{name} falls in {sign}, your {h}: {text}"
+  karaka_lead: {mr: "{name} {p}", hi: "{name} {p}", en: "{name} {p}"}
+  tie:
+    mr: "अंश फार जवळ असल्याने {list} यांचा कारकक्रम जन्मवेळेवर अवलंबून आहे."
+    hi: "अंश बहुत पास होने से {list} का कारक-क्रम जन्म-समय पर निर्भर है।"
+    en: "The degrees are so close that the karaka order of {list} depends on the birth time."
+  avastha: {mr: "{who}: {text}", hi: "{who}: {text}", en: "{who}: {text}"}
+  who: {mr: "{p} ({h})", hi: "{p} ({h})", en: "{p} ({h})"}
+  ad_why:
+    mr: "{p} {facts}"
+    hi: "{p} {facts}"
+    en: "{p} {facts}"
+  themes: {mr: "या काळातील विषय: {list}.", hi: "इस काल के विषय: {list}।", en: "Matters of this period: {list}."}
+  conflict:
+    mr: "{label}: आधार आणि काळजी दोन्ही संकेत आहेत; ग्रहबल पाहता एकूण स्वरूप {v}."
+    hi: "{label}: सहारा और सावधानी दोनों के संकेत हैं; ग्रह-बल देखते हुए कुल स्वरूप {v}।"
+    en: "{label}: the signs both support and ask for care; weighed with the planet's strength it reads {v}."
+  theme_head: {mr: "{years}: {h} पुढे येते, कारण {why}.", hi: "{years}: {h} आगे आता है, क्योंकि {why}।", en: "{years}: the {h} comes forward, because {why}."}
+  window: {mr: "{matter} यासाठी अनुकूल काळ चालू असेल.", hi: "{matter} के लिए अनुकूल समय रहेगा।", en: "favourable windows are active for {matter}."}
+why:
+  md_lord: {mr: "महादशेचा स्वामी {p} त्याच्याशी जोडलेला आहे", hi: "महादशा का स्वामी {p} उससे जुड़ा है", en: "the Mahadasha lord {p} is tied to it"}
+  ad_lord: {mr: "अंतर्दशेचा स्वामी {p} त्याच्याशी जोडलेला आहे", hi: "अंतर्दशा का स्वामी {p} उससे जुड़ा है", en: "the Antardasha lord {p} is tied to it"}
+  jupiter: {mr: गुरूचे गोचर तेथे आहे, hi: गुरु का गोचर वहाँ है, en: Jupiter transits it}
+  saturn: {mr: शनीचे गोचर तेथे आहे, hi: शनि का गोचर वहाँ है, en: Saturn transits it}
+  double_transit: {mr: "गुरू आणि शनी दोघांचाही त्यावर प्रभाव आहे", hi: "गुरु और शनि दोनों का उस पर प्रभाव है", en: both Jupiter and Saturn bear on it}
+fact:
+  dignity: {mr: "{v} राशीत", hi: "{v} राशि में", en: "in {v} sign"}
+  from_lagna: {mr: "{n}ात आहे", hi: "{n} में है", en: "is in your {n}"}
+  from_md: {mr: "महादशा स्वामीपासून {n} क्रमांकावर", hi: "महादशा स्वामी से {n} स्थान पर", en: "{n} from the Mahadasha lord"}
+  from_ad: {mr: "अंतर्दशा स्वामीपासून {n} क्रमांकावर", hi: "अंतर्दशा स्वामी से {n} स्थान पर", en: "{n} from the Antardasha lord"}
+  combust: {mr: अस्त, hi: अस्त, en: combust}
+  with_benefic: {mr: शुभ ग्रहाच्या संबंधात, hi: शुभ ग्रह के संबंध में, en: linked with a benefic}
+  with_malefic: {mr: पाप ग्रहाच्या संबंधात, hi: पाप ग्रह के संबंध में, en: linked with a malefic}
+  rules: {mr: "{n} यांचा स्वामी", hi: "{n} का स्वामी", en: "ruling your {n}"}
+  with_lagna_lord: {mr: लग्नेशाच्या संबंधात, hi: लग्नेश के संबंध में, en: linked with the lagna lord}
+  yogakaraka: {mr: योगकारक, hi: योगकारक, en: yogakaraka}
+  with_yogakaraka: {mr: योगकारकाच्या संबंधात, hi: योगकारक के संबंध में, en: linked with the yogakaraka}
+  waxing: {mr: शुक्ल पक्षाच्या चंद्रासह, hi: शुक्ल पक्ष के चंद्र के साथ, en: with a waxing Moon at birth}
+  waning: {mr: कृष्ण पक्षाच्या चंद्रासह, hi: कृष्ण पक्ष के चंद्र के साथ, en: with a waning Moon at birth}
+  transit: {mr: गुरू वा शनीच्या अनुकूल गोचरासह, hi: गुरु या शनि के अनुकूल गोचर के साथ, en: with Jupiter or Saturn helping in transit}
+  strength: {mr: "बल {v}", hi: "बल {v}", en: "{v} in strength"}
+themes:
+  authority: {mr: अधिकार, hi: अधिकार, en: authority}
+  finance: {mr: पैसा, hi: धन, en: money}
+  career: {mr: काम, hi: काम, en: work}
+  family: {mr: कुटुंब, hi: परिवार, en: family}
+  partnership: {mr: भागीदारी, hi: साझेदारी, en: partnership}
+  learning: {mr: शिक्षण, hi: शिक्षा, en: learning}
+  health: {mr: दिनक्रम, hi: दिनचर्या, en: routine}
+  travel: {mr: प्रवास, hi: यात्रा, en: travel}
+  property: {mr: मालमत्ता, hi: संपत्ति, en: property}
+  children: {mr: संतती, hi: संतान, en: children}
+  spiritual: {mr: साधना, hi: साधना, en: spiritual practice}
+  mind: {mr: मनःस्थिती, hi: मनःस्थिति, en: state of mind}
+  community: {mr: समाज, hi: समाज, en: community}
+  siblings: {mr: भावंडे, hi: भाई-बहन, en: siblings}
+  status: {mr: प्रतिष्ठा, hi: प्रतिष्ठा, en: standing}
+report:
+  opener:
+    mr: "{name}, {h}ाचा स्वामी {p} {placed}ात आहे; अष्टकवर्ग बिंदू {sav}, या स्थानाचे बल {v}."
+    hi: "{name}, {h} का स्वामी {p} {placed} में है; अष्टकवर्ग बिंदु {sav}, इस भाव का बल {v}।"
+    en: "{name}, {p}, lord of your {h}, sits in the {placed}; with {sav} bindus this house reads {v}."
+  step: {mr: "{h}साठी करण्याजोगे: {action}", hi: "{h} के लिए करने योग्य: {action}", en: "A step for your {h}: {action}"}
+  month: {mr: "{span}, {dasha}: {tone}; {houses} यांकडे लक्ष द्या.", hi: "{span}, {dasha}: {tone}; {houses} पर ध्यान दें।", en: "{span}, {dasha}: {tone}; give attention to your {houses}."}
+  phase: {mr: "{start} ते {end}, {dasha}: {tone}; {houses} पुढे येतात.", hi: "{start} से {end}, {dasha}: {tone}; {houses} आगे आते हैं।", en: "{start} to {end}, {dasha}: {tone}; your {houses} come forward."}
+  month_moon: {mr: "चंद्रराशी {sign} पासून पाहता, {span}: {tone}.", hi: "चंद्र राशि {sign} से देखने पर, {span}: {tone}।", en: "Seen from your Moon in {sign}, {span}: {tone}."}
+  situation: {mr: "तुम्ही सांगितलेली सध्याची स्थिती - {what} - या प्रश्नाशी जोडून पाहिली आहे: {h}ाचा स्वामी {p} {placed}ात आहे.", hi: "आपकी बताई मौजूदा स्थिति - {what} - को इस प्रश्न से जोड़कर देखा है: {h} का स्वामी {p} {placed} में है।", en: "Read against what you told us ({what}): {p}, lord of your {h}, sits in the {placed}."}
+  goal: {mr: "ध्येय: {goal}", hi: "लक्ष्य: {goal}", en: "goal: {goal}"}
+  supports: {mr: "या योजनेला आधार: {h} (भावेश {p}, बल {v}).", hi: "इस योजना को सहारा: {h} (भावेश {p}, बल {v})।", en: "What supports this plan: your {h} (lord {p}), which reads {v}."}
+  challenges: {mr: "काळजी घ्यावी ते स्थान: {h} (भावेश {p}, बल {v}); येथे आधी तयारी करा.", hi: "जहाँ सावधानी चाहिए: {h} (भावेश {p}, बल {v}); यहाँ पहले तैयारी करें।", en: "What asks for preparation: your {h} (lord {p}), which reads {v}."}
+  running: {mr: "सध्याची {dasha} या विषयासाठी {v} स्वरूपाची आहे.", hi: "अभी की {dasha} इस विषय के लिए {v} स्वरूप की है।", en: "The running {dasha} reads {v} for it."}
+  need_detail: {mr: "सध्याचे काम आणि तुमचे ध्येय फॉर्ममध्ये भरल्यास हे उत्तर तुमच्या नेमक्या योजनेबद्दल सांगू शकेल.", hi: "फ़ॉर्म में अपना मौजूदा काम और लक्ष्य भरें, तो यह उत्तर आपकी ख़ास योजना पर बात कर सकेगा।", en: "Add your current work and your goal in the form, and this answer can speak to your own plan."}
+  karaka: {mr: "{name} {p}: {text}", hi: "{name} {p}: {text}", en: "{name} {p}: {text}"}
+  transit_legend: {mr: "तक्त्यातील आकडे: लग्नापासूनचे स्थान / चंद्रापासूनचे स्थान [अष्टकवर्ग बिंदू].", hi: "तालिका के अंक: लग्न से भाव / चंद्र से भाव [अष्टकवर्ग बिंदु]।", en: "Numbers in the table: house from lagna / house from Moon [Ashtakavarga bindus]."}

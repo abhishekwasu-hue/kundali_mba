@@ -1,0 +1,88 @@
+"""Change order 11: the depth sections, the sentence links (S10) and the interchangeability test."""
+
+import re
+
+import pytest
+import yaml
+
+from backend.app.part1 import build_part1
+from backend.app.service import compute, person_of
+from backend.narrator.composer import RulesNarrator
+from backend.narrator.depth_section import PLACES
+from backend.narrator.trace import Trace
+from engine.depth import rules
+from tools import interchangeability as ic
+
+LANGS = ic.LANGS
+# concrete risks and body complaints a care text may not name as something that will happen
+RISKS = re.compile(
+    r"\b(theft|thie[fv]|snake|sugar|chest|injur|wound|poison|fever|stomach|heart checked|kidney|bleed)", re.I
+)
+
+
+def built(lang: str, **birth):
+    data = ic.request({**ic.births(1, 5)[0], **birth}, lang)
+    chart, transits, report = compute(data.birth, ic.AS_OF)
+    trace = Trace()
+    part1 = build_part1(chart, transits, report, lang, person=person_of(data), trace=trace)
+    analysis = RulesNarrator().narrate(chart, report, person_of(data), lang)
+    return chart, part1, analysis, trace
+
+
+@pytest.fixture(scope="module", params=LANGS)
+def one(request):
+    return (request.param, *built(request.param))
+
+
+def test_depth_blocks_are_printed_in_order(one):
+    _, _, part1, _, _ = one
+    found = [b["id"] for b in part1["partb"]["blocks"] if b["id"] in PLACES]
+    assert found == list(PLACES)
+    houses = next(b for b in part1["partb"]["blocks"] if b["id"] == "houses12")
+    assert len(houses["tables"][0]["rows"]) == 12 and 1 <= len(houses["groups"]) <= 3
+
+
+def test_every_reading_sentence_is_linked_to_the_chart(one):
+    _, _, part1, analysis, trace = one
+    unlinked = [(s.id, x) for s in analysis.sections for p in s.paragraphs for x, conds, _ in p.links if not conds]
+    assert unlinked == []
+    lines = list(ic.texts(part1, []))
+    assert [(where, x) for where, x in lines if not trace.find(x) and x not in ic.fixed_lines()
+            and x not in ic.disclaimers(one[0])] == []  # fmt: skip
+    cited = {r for s in analysis.sections for p in s.paragraphs for *_, ids in p.links for r in ids}
+    cited |= {r for x in lines if (hit := trace.find(x[1])) for r in hit[1]}
+    assert cited and all(rules.get(r) for r in cited)
+
+
+def test_a_rule_text_is_printed_once(one):
+    lang, _, part1, analysis, _ = one
+    said = [x for _, x in ic.texts(part1, analysis.model_dump()["sections"])]
+    for name in rules.FILES:
+        for rule in rules.load(name):
+            for field in ("text", "action"):
+                text = (rule.get(field) or {}).get(lang)
+                if text:
+                    assert sum(text.rstrip(".।") in x for x in said) <= 1, rule["id"]
+
+
+@pytest.mark.parametrize("lang", LANGS)
+def test_unknown_birth_time_leaves_out_what_needs_it(lang):
+    _, part1, analysis, _ = built(lang, time_accuracy="unknown", birth_time="12:00")
+    blocks = {b["id"] for b in part1["partb"]["blocks"]}
+    assert "houses12" in blocks and not blocks & {"antardasha", "pratyantar"}
+    assert all(conds for s in analysis.sections for p in s.paragraphs for _, conds, _ in p.links)
+
+
+def test_classical_care_texts_name_no_concrete_risk():
+    for path in sorted(rules.ROOT.glob("*.yaml")):
+        for rule in yaml.load(path.read_text(encoding="utf-8"), Loader=yaml.CSafeLoader):
+            assert not RISKS.search(rule["text"]["en"]), rule["id"]
+
+
+def test_interchangeability_over_random_charts():
+    """No reading sentence, outside headings, reference blocks and fixed cautions, may fit more than the set share
+    of 50 random charts, in any of the three languages (config/depth.yaml)."""
+    found = ic.run(LANGS)
+    for lang, result in found.items():
+        assert result["examples"] == [], f"{lang}: {result['score']}% {result['examples'][:5]}"
+        assert result["with_form"] <= 5, lang  # sentences chosen by the form's answers, listed apart (B300)

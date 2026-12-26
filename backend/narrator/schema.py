@@ -41,6 +41,10 @@ class Person(BaseModel):
     private_places: tuple[str, ...] = Field((), exclude=True)
 
 
+# the paragraphs of an answer that read the person's own work and goal (change order 11, S9)
+SITUATION = "plan"
+
+
 class Paragraph(BaseModel):
     text: str
     basis_refs: list[str] = []
@@ -48,8 +52,11 @@ class Paragraph(BaseModel):
     # sub-heading printed above it.
     planet: str = ""
     heading: str = ""
-    # "basis": the line of chart facts at the end of a section, not a reading sentence
+    # "basis": the line of chart facts at the end of a section, not a reading sentence; "plan": S9, see above
     kind: str = ""
+    # (sentence, condition ids, rule ids) behind each reading sentence (change order 11, S10): for the checks and
+    # the review exports, never stored or sent
+    links: list[tuple[str, list[str], list[str]]] = Field(default_factory=list, exclude=True)
 
 
 class Section(BaseModel):
