@@ -78,3 +78,11 @@ Measured with tools/interchangeability.py on 50 random charts, one fictional per
 - Before (origin/main): stripped mr 63.2%, hi 64.3%, en 63.3%; raw 0.3%, 0.4%, 0.3%.
 - After: stripped mr 11.9%, hi 13.9%, en 13.0%; raw 1.2%, 3.1%, 1.7%. Counted clause by clause (B383): 27.7%, 29.8%, 29.5%.
 Applied: backend/narrator, content/guidance, config/depth.yaml (`max_stripped: 15`). Open points: B370 to B378.
+
+## Q: PROMPT 13 C1 - BPHS rules for career, trade and wealth - 26 Dec 2026
+Read in the OCR copy of BPHS (Santhanam translation): ch. 11, 13 (part), 21-24, 28, 29-34, 35-42, 44 (v.1-6), 45, 47, 48, 70, 72; ch. 52-60 clauses on trade, profession, employer and parts of a period. https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt
+- 338 records in content/rules_career/bphs.yaml, definitions in content/rules_career/definitions.yaml. Paraphrases only: the translation is under copyright (docs/sources/career/README.md).
+- 7th = trade (11.8), 10th = livelihood (11.11), 11th = income (11.12), 2nd = wealth (11.3). Service is not named under the 6th (B400).
+- Karakamsha: 33.2-8 and 13-18 give trades by sign and planet; 33.57-60 reads the 10th from karakamsha (benefic gains, malefic harm, Mercury and Venus business). The text does not say which chart to count in (B401).
+- No rule found for exalted in the rasi chart but debilitated in navamsa (B402).
+Applied: content/rules_career/, backend/tests/test_rules_career_bphs.py.

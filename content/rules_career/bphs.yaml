@@ -1,0 +1,3687 @@
+# Career and trade rules from Brihat Parashara Hora Sastra (own-words paraphrases; see docs/sources/career/README.md).
+# Schema: docs/modules/career.md. Extra condition keys: docs/sources/career/README.md. Chapter and verse as printed in the copy read.
+- id: cr.bphs.11.01
+  text: {mr: दहाव्या स्थानावर शुभ ग्रहाची युती किंवा दृष्टी असल्यास काम आणि पद यांच्या बाबी बहरायला मदत होते., hi: दसवें भाव पर शुभ ग्रह की युति या दृष्टि होने से काम और पद के विषय फलने-फूलने में सहायता मिलती है।, en: A benefic joining or aspecting the tenth house helps the affairs of work and position to prosper.}
+  source: {work: BPHS, chapter: '11', verses: 14-16, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 10
+    any:
+    - {occupant: benefic}
+    - {aspected_by: benefic}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.11.02
+  text: {mr: व्यापाराच्या सातव्या स्थानावर शुभ ग्रहाची युती किंवा दृष्टी असल्यास देवाणघेवाणीला आधार मिळतो., hi: व्यापार के सातवें भाव पर शुभ ग्रह की युति या दृष्टि लेन-देन को सहारा देती है।, en: 'A benefic joining or aspecting the seventh house, the house of trade, supports dealings and exchange.'}
+  source: {work: BPHS, chapter: '11', verses: 14-16, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 7
+    any:
+    - {occupant: benefic}
+    - {aspected_by: benefic}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.11.03
+  text: {mr: धनस्थान किंवा लाभस्थानावर शुभ ग्रहाचा संबंध असल्यास त्या स्थानाचे फळ वाढीस लागते., hi: धन या लाभ भाव पर शुभ ग्रह का संबंध उस भाव के फल को बढ़ावा देता है।, en: A benefic joining or aspecting the house of wealth or of income supports what that house gives.}
+  source: {work: BPHS, chapter: '11', verses: 14-16, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [2, 11]
+    any:
+    - {occupant: benefic}
+    - {aspected_by: benefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.11.04
+  text: {mr: या स्थानाचा स्वामी तरुण किंवा जागृत अवस्थेत असल्यास त्या स्थानाच्या गोष्टी चांगल्या चालतात., hi: इस भाव का स्वामी युवा या जाग्रत अवस्था में हो तो भाव के विषय अच्छे चलते हैं।, en: 'When the lord of this house is in a youthful or awake state, the matters of the house tend to do well.'}
+  source: {work: BPHS, chapter: '11', verses: 14-16, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [2, 6, 7, 10, 11]
+    lord_avastha: [yuva, prabuddha, kumara]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.11.05
+  text: {mr: एखाद्या स्थानाचा स्वामी कर्मस्थानात असल्यास त्या स्थानाच्या गोष्टींना बळ मिळते., hi: किसी भाव का स्वामी कर्म भाव में हो तो उस भाव के विषयों को बल मिलता है।, en: 'The affairs of a house are well placed when its lord sits in the tenth, the house of work.'}
+  source: {work: BPHS, chapter: '11', verses: 14-16, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [2, 6, 7, 10, 11]
+    lord_in: 10
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.11.06
+  text: {mr: 'स्वामीची दृष्टी नसलेल्या स्थानाला आधार कमी मिळतो, म्हणून त्याकडे जास्त लक्ष द्यावे लागते.', hi: 'जिस भाव पर उसके स्वामी की दृष्टि नहीं, उसे सहारा कम मिलता है, इसलिए उस पर अधिक ध्यान चाहिए।', en: 'A house that its own lord does not aspect gets less support, so its matters need closer attention.'}
+  source: {work: BPHS, chapter: '11', verses: 14-16, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [2, 6, 7, 10, 11]
+    lord_aspects_own: false
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.11.07
+  text: {mr: स्थानाचा स्वामी पापग्रहासोबत किंवा त्रासदायक स्थानाच्या स्वामीसोबत असल्यास ते स्थान दुबळे होते., hi: भाव का स्वामी पाप ग्रह या कठिन भाव के स्वामी के साथ हो तो वह भाव कमजोर होता है।, en: The lord of this house joined with a malefic or with a lord of a difficult house weakens the house.}
+  source: {work: BPHS, chapter: '11', verses: 14-16, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [2, 6, 7, 10, 11]
+    any:
+    - {lord_with: malefic}
+    - lord_with_lord_of: [3, 6, 8, 11, 12]
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.11.08
+  text: {mr: ग्रहयुद्धात पराभूत झालेला स्वामी त्या स्थानाचे बळ कमी करतो., hi: ग्रह-युद्ध में हारा हुआ स्वामी उस भाव का बल घटाता है।, en: A house lord that loses a planetary war gives the house less to build on.}
+  source: {work: BPHS, chapter: '11', verses: 14-16, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [2, 6, 7, 10, 11]
+    lord_defeated_in_war: true
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.11.09
+  text: {mr: 'स्वामी वृद्ध, मृत किंवा सुप्त अवस्थेत असल्यास त्या स्थानाची फळे मंदावतात.', hi: 'स्वामी वृद्ध, मृत या सुप्त अवस्था में हो तो उस भाव के फल धीमे पड़ते हैं।', en: 'A house lord in an old, spent or sleeping state weakens the results of the house.'}
+  source: {work: BPHS, chapter: '11', verses: 14-16, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [2, 6, 7, 10, 11]
+    lord_avastha: [vriddha, mrita, sushupti]
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.11.10
+  text: {mr: 'धन दुसऱ्यावरून, व्यापार सातव्यावरून, उपजीविका दहाव्यावरून आणि आवक अकराव्यावरून पाहिली जाते.', hi: 'धन दूसरे से, व्यापार सातवें से, आजीविका दसवें से और आय ग्यारहवें भाव से देखी जाती है।', en: 'Wealth is read from the second house, trade from the seventh, livelihood from the tenth and income from the eleventh.'}
+  source: {work: BPHS, chapter: '11', verses: '3,8,11,12', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [2, 7, 10, 11]
+    definition: true
+  domain: timing
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.13.01
+  text: {mr: 'धनेश धनस्थानी, केंद्रात किंवा त्रिकोणात असल्यास धनवाढीला आधार मिळतो.', hi: 'धनेश धन भाव, केंद्र या त्रिकोण में हो तो धन-वृद्धि को सहारा मिलता है।', en: 'The second lord in the second, an angle or a trine supports the growth of wealth.'}
+  source: {work: BPHS, chapter: '13', verses: 1-2, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 2
+    lord_in: [1, 2, 4, 5, 7, 9, 10]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.13.02
+  text: {mr: 'धनेश सहाव्या, आठव्या किंवा बाराव्यात असल्यास आर्थिक स्थिती खालावू शकते, म्हणून बचत जपावी.', hi: 'धनेश छठे, आठवें या बारहवें भाव में हो तो आर्थिक स्थिति गिर सकती है, इसलिए बचत सँभालें।', en: 'The second lord in the sixth, eighth or twelfth can pull the money position down, so savings need guarding.'}
+  source: {work: BPHS, chapter: '13', verses: 1-2, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 2
+    lord_in: [6, 8, 12]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.13.03
+  text: {mr: धनस्थानातील शुभ ग्रह संपत्तीत भर घालतो., hi: धन भाव में बैठा शुभ ग्रह संपत्ति बढ़ाता है।, en: A benefic in the second house adds to wealth.}
+  source: {work: BPHS, chapter: '13', verses: 1-2, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, occupant: benefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.13.04
+  text: {mr: धनस्थानातील पापग्रह साठवलेले धन झिजवू शकतो., hi: धन भाव में पाप ग्रह जमा धन को घटा सकता है।, en: A malefic in the second house tends to wear wealth away.}
+  source: {work: BPHS, chapter: '13', verses: 1-2, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, occupant: malefic}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.13.05
+  text: {mr: गुरू धनस्थानी धनेश म्हणून किंवा मंगळासह असल्यास संपन्नतेला आधार मिळतो., hi: गुरु धन भाव में धनेश होकर या मंगल के साथ हो तो संपन्नता को सहारा मिलता है।, en: 'Jupiter in the second, as its lord or with Mars, supports being well off.'}
+  source: {work: BPHS, chapter: '13', verses: '3', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    planet: jupiter
+    in_house: 2
+    any:
+    - {planet_rules: 2}
+    - {planet_with: mars}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.13.06
+  text: {mr: धनेश आणि लाभेश यांची अदलाबदल किंवा केंद्र-त्रिकोणातील युती धनार्जनाला अनुकूल ठरते., hi: धनेश और लाभेश का राशि-परिवर्तन या केंद्र-त्रिकोण में युति धन कमाने के अनुकूल है।, en: 'An exchange of the second and eleventh lords, or their joining in an angle or trine, favours earning wealth.'}
+  source: {work: BPHS, chapter: '13', verses: '4', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    any:
+    - lords_exchange: [2, 11]
+    - lords_joined: [2, 11]
+      in_house: [1, 4, 5, 7, 9, 10]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.13.07
+  text: {mr: धनेश केंद्रात असून लाभेश किंवा गुरू-शुक्रांचा आधार मिळाल्यास समृद्धीला अनुकूलता मिळते., hi: धनेश केंद्र में हो और लाभेश या गुरु-शुक्र का साथ मिले तो समृद्धि के अनुकूल स्थिति बनती है।, en: 'The second lord in an angle, backed by the eleventh lord in a trine from it or by Jupiter and Venus, favours prosperity.'}
+  source: {work: BPHS, chapter: '13', verses: '5', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 2
+    lord_in: [1, 4, 7, 10]
+    any:
+    - eleventh_lord_from_second_lord: [1, 5, 9]
+    - lord_with: [jupiter, venus]
+    - lord_aspected_by: [jupiter, venus]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.13.08
+  text: {mr: धनेश व लाभेश त्रासदायक स्थानांत आणि धनस्थानी पापग्रह असल्यास पैशाची मोठी ओढाताण दिसते., hi: धनेश व लाभेश कठिन भावों में और धन भाव में पाप ग्रह हो तो पैसों की भारी तंगी का संकेत है।, en: Second and eleventh lords in difficult houses with a malefic in the second point to real money strain.}
+  source: {work: BPHS, chapter: '13', verses: 6-7, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - house: 2
+      lord_in: [6, 8, 12]
+    - house: 11
+      lord_in: [6, 8, 12]
+    - {house: 2, occupant: malefic}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.13.09
+  text: {mr: धनेश आणि लाभेश दोघेही अस्त किंवा पापयुक्त असल्यास पैशाची टंचाई टिकू शकते., hi: धनेश और लाभेश दोनों अस्त या पाप-युक्त हों तो धन की कमी बनी रह सकती है।, en: Second and eleventh lords both combust or joined with malefics point to persistent shortage of money.}
+  source: {work: BPHS, chapter: '13', verses: 6-7, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - house: 2
+      any:
+      - {lord_combust: true}
+      - {lord_with: malefic}
+    - house: 11
+      any:
+      - {lord_combust: true}
+      - {lord_with: malefic}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.13.10
+  text: {mr: धनेश स्वराशी किंवा उच्च राशीत असल्यास इतरांना आधार देण्याची क्षमता आणि नावलौकिक मिळतो., hi: धनेश स्वराशि या उच्च राशि में हो तो दूसरों को सहारा देने की क्षमता और नाम मिलता है।, en: A second lord in its own or exaltation sign helps you support others and earn a name.}
+  source: {work: BPHS, chapter: '13', verses: '10', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 2
+    lord_dignity: [own, exalted]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.21.01
+  text: {mr: बलवान दशमेश स्वराशी किंवा उच्च असल्यास चांगले काम आणि प्रतिष्ठा यांना आधार मिळतो., hi: बलवान दशमेश स्वराशि या उच्च का हो तो अच्छे काम और प्रतिष्ठा को सहारा मिलता है।, en: A strong tenth lord in its own or exaltation sign or navamsa supports good work and reputation.}
+  source: {work: BPHS, chapter: '21', verses: '2', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 10
+    lord_dignity: [own, exalted]
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.21.02
+  text: {mr: दशमेश दुर्बल असल्यास कामात अडथळे येतात., hi: दशमेश निर्बल हो तो काम में रुकावटें आती हैं।, en: A tenth lord without strength brings obstacles in work.}
+  source: {work: BPHS, chapter: '21', verses: '3', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_strength: weak}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.21.03
+  text: {mr: दशमेश शुभ ग्रहासह किंवा शुभ स्थानी असल्यास अधिकाऱ्यांकडून लाभ मिळण्यास अनुकूलता असते., hi: दशमेश शुभ ग्रह के साथ या शुभ भाव में हो तो अधिकारियों से लाभ के अनुकूल स्थिति रहती है।, en: A tenth lord with a benefic or in a good house favours gains from authorities.}
+  source: {work: BPHS, chapter: '21', verses: '4', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 10
+    any:
+    - {lord_with: benefic}
+    - lord_in: [1, 4, 5, 7, 9, 10, 11]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.21.04
+  text: {mr: चांगला आधार असलेला दशमेश व्यवसायातील लाभालाही पूरक ठरतो., hi: अच्छा सहारा पाया दशमेश व्यापार के लाभ में भी सहायक होता है।, en: The same well supported tenth lord also favours gain in business.}
+  source: {work: BPHS, chapter: '21', verses: '4', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 10
+    any:
+    - {lord_with: benefic}
+    - lord_in: [1, 4, 5, 7, 9, 10, 11]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.21.05
+  text: {mr: शुभ साथ नसलेला दशमेश त्रासदायक स्थानी असल्यास व्यवसायाचे संकेत उलट होतात., hi: शुभ साथ रहित दशमेश कठिन भाव में हो तो व्यापार के संकेत उलटे पड़ते हैं।, en: A tenth lord in a difficult house without benefic company turns the business indication the other way.}
+  source: {work: BPHS, chapter: '21', verses: '4', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 10
+    lord_in: [6, 8, 12]
+    not: {lord_with: benefic}
+  domain: trade
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.21.06
+  text: {mr: दशमेश राहूसह अष्टमात असल्यास कामात चुकीचे निर्णय घेण्याकडे कल होऊ शकतो., hi: दशमेश राहु के साथ आठवें में हो तो काम में गलत चुनाव की ओर झुकाव हो सकता है।, en: The tenth lord with Rahu in the eighth can draw a person into poor choices at work.}
+  source: {work: BPHS, chapter: '21', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 8, lord_with: rahu}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.21.07
+  text: {mr: दशमेश आणि लाभेश यांचा लग्न-दशम किंवा केंद्रातील संबंध कामातून सुखकर जीवनाला अनुकूल ठरतो., hi: दशमेश और लाभेश का लग्न-दशम या केंद्र में संबंध काम से सुखी जीवन के अनुकूल है।, en: 'The tenth and eleventh lords tied together, in an angle or across the first and tenth, favour a comfortable life from work.'}
+  source: {work: BPHS, chapter: '21', verses: 8-10, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    any:
+    - house: 11
+      lord_in: 10
+      also: {house: 10, lord_in: 1}
+    - lords_joined: [10, 11]
+      in_house: [1, 4, 7, 10]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.21.08
+  text: {mr: 'रवि, मंगळ, शनी आणि राहू लाभस्थानी एकत्र असल्यास कर्तव्यात खंड पडू शकतो.', hi: 'सूर्य, मंगल, शनि और राहु ग्यारहवें में साथ हों तो कर्तव्य में व्यवधान आ सकता है।', en: 'Sun, Mars, Saturn and Rahu together in the eleventh can interrupt one''s duties.'}
+  source: {work: BPHS, chapter: '21', verses: '11', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {planet: rahu, in_house: 11}
+    - {planet: sun, in_house: 11}
+    - {planet: saturn, in_house: 11}
+    - {planet: mars, in_house: 11}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.21.09
+  text: {mr: दशमात नीच ग्रहासह शनी आणि नवांश दशमात पापग्रह असल्यास कामकाज ठप्प होऊ शकते., hi: दसवें में नीच ग्रह के साथ शनि और नवांश के दसवें में पाप ग्रह हो तो कामकाज ठहर सकता है।, en: 'Saturn with a debilitated planet in the tenth, with a malefic in the navamsa tenth, can stall activity.'}
+  source: {work: BPHS, chapter: '21', verses: '16', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    planet: saturn
+    in_house: 10
+    with_debilitated: true
+    d9_house_occupant: {house: 10, planet: malefic}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.21.10
+  text: {mr: नीच दशमेश आणि दशम व त्यापासून दहावे स्थान पापग्रहांनी व्यापलेले असल्यास कामात अडथळे येतात., hi: नीच दशमेश के साथ दसवें और उससे दसवें भाव में पाप ग्रह हों तो काम में बाधाएँ आती हैं।, en: A debilitated tenth lord with malefics in the tenth and in the tenth from it brings obstacles to work.}
+  source: {work: BPHS, chapter: '21', verses: '18', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {house: 10, lord_dignity: debilitated}
+    - {house: 10, occupant: malefic}
+    - {house: 7, occupant: malefic}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.21.11
+  text: {mr: दहाव्या आणि अकराव्या दोन्ही स्थानांत पापग्रह असल्यास कामात कठोर किंवा अयोग्य मार्गांकडे झुकाव होऊ शकतो., hi: दसवें और ग्यारहवें दोनों में पाप ग्रह हों तो काम में कठोर या अनुचित तरीकों की ओर झुकाव हो सकता है।, en: Malefics in both the tenth and eleventh can push towards harsh or unfair ways of working.}
+  source: {work: BPHS, chapter: '21', verses: '5', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {house: 10, occupant: malefic}
+    - {house: 11, occupant: malefic}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.22.01
+  text: {mr: 'लाभेश लाभस्थानी, केंद्र-त्रिकोणात किंवा उच्च (अस्त असला तरी) असल्यास अनेक लाभांना आधार मिळतो.', hi: 'लाभेश लाभ भाव, केंद्र-त्रिकोण में या उच्च (अस्त होने पर भी) हो तो अनेक लाभ को सहारा मिलता है।', en: 'An eleventh lord in the eleventh, an angle or trine, or exalted even if combust, supports many gains.'}
+  source: {work: BPHS, chapter: '22', verses: '2', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 11
+    any:
+    - lord_in: [1, 4, 5, 7, 9, 10, 11]
+    - {lord_dignity: exalted}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.22.02
+  text: {mr: लाभेश धनस्थानी आणि धनेश गुरूसह केंद्रात असल्यास मोठ्या लाभाचा संकेत मिळतो., hi: लाभेश धन भाव में और धनेश गुरु के साथ केंद्र में हो तो बड़े लाभ का संकेत है।, en: The eleventh lord in the second with the second lord and Jupiter in an angle indicates large gains.}
+  source: {work: BPHS, chapter: '22', verses: '3', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {house: 11, lord_in: 2}
+    - house: 2
+      lord_in: [1, 4, 7, 10]
+      lord_with: jupiter
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.22.03
+  text: {mr: 'लाभेश नीच, अस्त किंवा त्रासदायक स्थानी पापयुक्त असल्यास कष्टाप्रमाणे लाभ न मिळण्याची शक्यता असते.', hi: 'लाभेश नीच, अस्त या कठिन भाव में पाप-युक्त हो तो मेहनत के अनुसार लाभ न मिलने की आशंका रहती है।', en: 'A debilitated or combust eleventh lord, or one with a malefic in a difficult house, can leave efforts without gain.'}
+  source: {work: BPHS, chapter: '22', verses: '11', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 11
+    any:
+    - {lord_dignity: debilitated}
+    - {lord_combust: true}
+    - lord_in: [6, 8, 12]
+      lord_with: malefic
+  domain: wealth_gain
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.23.01
+  text: {mr: चांगला आधार असलेले व्ययस्थान खर्च सत्कारणी ठेवते., hi: अच्छा सहारा पाया व्यय भाव खर्च को सार्थक कामों में रखता है।, en: A well supported twelfth house keeps spending on worthwhile things.}
+  source: {work: BPHS, chapter: '23', verses: 1-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 12
+    any:
+    - {lord_with: benefic}
+    - lord_dignity: [own, exalted]
+    - {occupant: benefic}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.23.02
+  text: {mr: व्ययेश सहाव्या-आठव्यात किंवा नीच असल्यास खर्च त्रास देऊन सुख कमी करू शकतो., hi: व्ययेश छठे-आठवें में या नीच हो तो खर्च परेशान कर सुख घटा सकता है।, en: 'A twelfth lord in the sixth or eighth, or debilitated, can let expenses trouble your comfort.'}
+  source: {work: BPHS, chapter: '23', verses: 5-6, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 12
+    any:
+    - lord_in: [6, 8]
+    - {lord_dignity: debilitated}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.23.03
+  text: {mr: शुभ दृष्टीशिवाय शनी किंवा मंगळ व्ययस्थानी असल्यास गैरमार्गाच्या कमाईपासून सावध राहावे., hi: शुभ दृष्टि के बिना शनि या मंगल बारहवें में हों तो अनुचित साधनों की कमाई से सावधान रहें।, en: Saturn or Mars in the twelfth without a benefic aspect warns against earning by unfair means.}
+  source: {work: BPHS, chapter: '23', verses: '13', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 12
+    occupant: [saturn, mars]
+    not: {aspected_by: benefic}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.01
+  text: {mr: तुमचे प्रयत्न आणि गुण सहजपणे लाभात बदलतात., hi: आपके प्रयास और गुण सहज ही लाभ में बदलते हैं।, en: Your own effort and qualities turn readily into gain.}
+  source: {work: BPHS, chapter: '24', verses: '2', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 1, lord_in: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.02
+  text: {mr: स्वतःच्या कामातून मान आणि स्वकष्टाचे धन मिळते., hi: अपने काम से सम्मान और स्वयं अर्जित धन मिलता है।, en: Recognition and self-earned money come through your own work.}
+  source: {work: BPHS, chapter: '24', verses: '10', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 1, lord_in: 10}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.03
+  text: {mr: लाभ आणि चांगले नाव तुमच्या वाट्याला येते., hi: लाभ और अच्छा नाम आपके हिस्से आता है।, en: Gains and a good name tend to follow you.}
+  source: {work: BPHS, chapter: '24', verses: '11', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 1, lord_in: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.04
+  text: {mr: शुभ आधार नसल्यास खर्चाचा मोबदला कमी मिळू शकतो., hi: शुभ सहारा न हो तो खर्च का प्रतिफल कम मिल सकता है।, en: 'Without benefic support, spending may bring little return.'}
+  source: {work: BPHS, chapter: '24', verses: '12', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 1, lord_in: 12}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.05
+  text: {mr: इतरांची कामे करून धन मिळण्याचा योग असतो., hi: दूसरों का काम करके धन मिलने का योग रहता है।, en: Money comes along with work done on behalf of others.}
+  source: {work: BPHS, chapter: '24', verses: '13', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 1}
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.24.06
+  text: {mr: धनाची स्थिर स्थिती दिसते., hi: धन की स्थिर स्थिति दिखती है।, en: A settled position of wealth is indicated.}
+  source: {work: BPHS, chapter: '24', verses: '14', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.07
+  text: {mr: अनेक प्रकारची संपत्ती जमू शकते., hi: कई प्रकार की संपत्ति जुड़ सकती है।, en: Many kinds of wealth can be gathered.}
+  source: {work: BPHS, chapter: '24', verses: '16', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 4}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.08
+  text: {mr: तुम्ही आणि कुटुंब कमाईकडे लक्ष देणारे राहता., hi: आप और आपका परिवार कमाई पर ध्यान देने वाले रहते हैं।, en: You and your family stay intent on earning.}
+  source: {work: BPHS, chapter: '24', verses: '17', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 5}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.09
+  text: {mr: शुभ साथीत स्पर्धकांमार्फत धन मिळू शकते; पापयुतीत त्यांच्यामुळे हानी होते., hi: शुभ साथ हो तो प्रतिद्वंद्वियों से धन मिल सकता है; पाप साथ हो तो उनसे हानि होती है।, en: 'With a benefic, money can come by way of rivals; with a malefic they cause loss.'}
+  source: {work: BPHS, chapter: '24', verses: '18', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 6}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.24.10
+  text: {mr: भूमी आणि धन भरपूर मिळू शकते., hi: भूमि और धन अच्छी मात्रा में मिल सकता है।, en: Land and wealth can come in good measure.}
+  source: {work: BPHS, chapter: '24', verses: '20', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 8}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.11
+  text: {mr: परिश्रम आणि कौशल्य समृद्धीला आधार देतात., hi: परिश्रम और कौशल समृद्धि को सहारा देते हैं।, en: Diligence and skill support prosperity.}
+  source: {work: BPHS, chapter: '24', verses: '21', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 9}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.12
+  text: {mr: व्यवसायातून मान आणि भरपूर धन जोडलेले दिसते., hi: पेशे से सम्मान और भरपूर धन जुड़ा दिखता है।, en: Honour and ample money are linked with your profession.}
+  source: {work: BPHS, chapter: '24', verses: '22', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.13
+  text: {mr: सातत्यपूर्ण परिश्रमातून सर्व प्रकारचे धन आणि नाव मिळते., hi: निरंतर परिश्रम से हर तरह का धन और नाम मिलता है।, en: Steady diligence brings all kinds of wealth and a name.}
+  source: {work: BPHS, chapter: '24', verses: '23', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.14
+  text: {mr: पैसा टिकवणे कठीण जाते आणि लक्ष इतरांच्या धनाकडे वळू शकते., hi: पैसा टिकाना कठिन होता है और ध्यान दूसरों के धन पर जा सकता है।, en: 'Holding on to money is hard, and interest may turn to other people''s funds.'}
+  source: {work: BPHS, chapter: '24', verses: '24', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_in: 12}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.15
+  text: {mr: धाडसातून स्वकष्टाचे धन तयार होते., hi: साहस से स्वयं का धन बनता है।, en: Money is largely self-made through courage.}
+  source: {work: BPHS, chapter: '24', verses: '25', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 3, lord_in: 1}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.24.16
+  text: {mr: व्यापार हा लाभाचा टिकाऊ स्रोत ठरतो; सोबत धाडसी आणि सेवाभावी स्वभाव असतो., hi: व्यापार लाभ का टिकाऊ स्रोत बनता है; साथ में साहसी और सेवाभावी स्वभाव रहता है।, en: 'Trading is a lasting source of gain, along with an adventurous and serving nature.'}
+  source: {work: BPHS, chapter: '24', verses: '35', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 3, lord_in: 11}
+  domain: trade
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [trade]
+- id: cr.bphs.24.17
+  text: {mr: उपजीविका इतरांच्या सेवेवर अवलंबून राहू शकते; प्रामाणिकपणा कटाक्षाने जपावा., hi: आजीविका दूसरों की सेवा पर टिक सकती है; ईमानदारी का पूरा ध्यान रखें।, en: 'Livelihood may rest on serving others, with a need for strict honesty.'}
+  source: {work: BPHS, chapter: '24', verses: '32', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 3, lord_in: 8}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: [service]
+- id: cr.bphs.24.18
+  text: {mr: भाग्य आणि लोकप्रियता साधनसंपत्तीला आधार देतात., hi: भाग्य और लोकप्रियता साधनों को सहारा देते हैं।, en: Good fortune and popularity support home and means.}
+  source: {work: BPHS, chapter: '24', verses: '45', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 4, lord_in: 9}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.24.19
+  text: {mr: अधिकाऱ्यांकडून सन्मान आणि कामातून आनंद दिसतो., hi: अधिकारियों से सम्मान और काम से आनंद का संकेत है।, en: Honour from authority and enjoyment through work are indicated.}
+  source: {work: BPHS, chapter: '24', verses: '46', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 4, lord_in: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.20
+  text: {mr: धन आणि लौकिक एकत्र वाढतात., hi: धन और प्रतिष्ठा साथ बढ़ते हैं।, en: Wealth and public standing grow together.}
+  source: {work: BPHS, chapter: '24', verses: '50', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 5, lord_in: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.21
+  text: {mr: कामातून प्रभावी पद आणि कीर्ती दिसते., hi: काम से प्रभावशाली पद और यश का संकेत है।, en: A position of influence and fame through work is indicated.}
+  source: {work: BPHS, chapter: '24', verses: '58', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 5, lord_in: 10}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.22
+  text: {mr: 'विद्या, लेखन आणि कौशल्याच्या कामातून लाभ होऊ शकतो.', hi: 'विद्या, लेखन और कौशल के काम से लाभ हो सकता है।', en: 'Learning, writing and skilled work can bring gains.'}
+  source: {work: BPHS, chapter: '24', verses: '59', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 5, lord_in: 11}
+  domain: profession_field
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [writing_scholarship]
+- id: cr.bphs.24.23
+  text: {mr: स्वतःच्या पद्धतीचे काम आणि परगावी राहणे अनुकूल ठरू शकते., hi: अपने ढंग का काम और घर से दूर रहना अनुकूल हो सकता है।, en: Self-directed work and life away from home can suit you.}
+  source: {work: BPHS, chapter: '24', verses: '62', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 6, lord_in: 2}
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.24.24
+  text: {mr: आर्थिक स्थितीत चढउतार होऊ शकतात., hi: आर्थिक स्थिति में उतार-चढ़ाव हो सकता है।, en: Finances may swing up and down.}
+  source: {work: BPHS, chapter: '24', verses: '65', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 6, lord_in: 5}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.25
+  text: {mr: लाकूड किंवा दगडाचा व्यापार सांगितला आहे; मात्र कमाईत चढउतार राहतात., hi: लकड़ी या पत्थर का व्यापार बताया गया है; पर कमाई में उतार-चढ़ाव रहता है।, en: 'Trade in wood or stone is named, with a livelihood that rises and falls.'}
+  source: {work: BPHS, chapter: '24', verses: '69', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 6, lord_in: 9}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [timber_stone, trade]
+- id: cr.bphs.24.26
+  text: {mr: स्पर्धा आणि विरोधातूनही लाभ मिळू शकतो., hi: प्रतिस्पर्धा और विरोध से भी लाभ मिल सकता है।, en: Gain can come out of competition and opposition.}
+  source: {work: BPHS, chapter: '24', verses: '71', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 6, lord_in: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.27
+  text: {mr: जोडीदारामार्फत धन मिळते; मात्र कामे लांबणीवर टाकणे टाळावे., hi: जीवनसाथी के माध्यम से धन मिलता है; पर काम टालने से बचें।, en: 'Money comes through the spouse, though delay in acting should be watched.'}
+  source: {work: BPHS, chapter: '24', verses: '74', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 7, lord_in: 2}
+  domain: partnership
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.28
+  text: {mr: अनेक उपक्रम हाती घेतले जाण्याची शक्यता असते., hi: कई उपक्रम हाथ में लेने की संभावना रहती है।, en: Many ventures and undertakings are likely.}
+  source: {work: BPHS, chapter: '24', verses: '81', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 7, lord_in: 9}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.29
+  text: {mr: व्यवहाराचा स्वामी कर्मस्थानी आल्याने धनयोग जुळतो., hi: व्यवहार का स्वामी कर्म भाव में आने से धन का योग बनता है।, en: Wealth is linked with the lord of dealings reaching the house of work.}
+  source: {work: BPHS, chapter: '24', verses: '82', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 7, lord_in: 10}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.30
+  text: {mr: जोडीदाराच्या सहभागातून धन वाढू शकते., hi: जीवनसाथी की भागीदारी से धन बढ़ सकता है।, en: Partnership through the spouse can add to wealth.}
+  source: {work: BPHS, chapter: '24', verses: '83', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 7, lord_in: 11}
+  domain: partnership
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.31
+  text: {mr: वस्त्रांशी जोडलेली उपजीविका सांगितली आहे; पैशाच्या ओढाताणीबद्दल सावध राहावे., hi: वस्त्रों से जुड़ी आजीविका बताई गई है; पैसों की तंगी से सावधान रहें।, en: 'A livelihood connected with clothes is named, with care needed against money strain.'}
+  source: {work: BPHS, chapter: '24', verses: '84', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 7, lord_in: 12}
+  domain: profession_field
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: [textiles]
+- id: cr.bphs.24.32
+  text: {mr: धन मर्यादित राहते आणि गेलेला पैसा परत मिळवणे कठीण जाते., hi: धन सीमित रहता है और गया पैसा वापस पाना कठिन होता है।, en: Wealth stays limited and lost money is hard to recover.}
+  source: {work: BPHS, chapter: '24', verses: '86', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 8, lord_in: 2}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.33
+  text: {mr: अष्टमेश पापग्रहासह सप्तमात असल्यास व्यवसायात घसरण होण्याचा इशारा मिळतो., hi: अष्टमेश पाप ग्रह के साथ सातवें में हो तो व्यापार में गिरावट की चेतावनी है।, en: The eighth lord with a malefic in the seventh warns of a setback in business.}
+  source: {work: BPHS, chapter: '24', verses: '91', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 8, lord_in: 7, lord_with: malefic}
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.34
+  text: {mr: अष्टमेश दशमात असल्यास उपजीविका अस्थिर राहू शकते., hi: अष्टमेश दसवें में हो तो आजीविका अस्थिर रह सकती है।, en: The eighth lord in the tenth can leave livelihood unsettled.}
+  source: {work: BPHS, chapter: '24', verses: '94', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 8, lord_in: 10}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.35
+  text: {mr: दशमातील अष्टमेशावर शुभ दृष्टी असल्यास उपजीविकेचा त्रास पिकत नाही., hi: दसवें के अष्टमेश पर शुभ दृष्टि हो तो आजीविका की परेशानी पकती नहीं।, en: A benefic aspect on the eighth lord in the tenth keeps the livelihood trouble from ripening.}
+  source: {work: BPHS, chapter: '24', verses: '94', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 8, lord_in: 10, lord_aspected_by: benefic}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: [cr.bphs.24.34]
+  fields: []
+- id: cr.bphs.24.36
+  text: {mr: 'अष्टमेश पापग्रहासह लाभस्थानी असल्यास धन कमी पडते, विशेषतः सुरुवातीच्या आयुष्यात.', hi: 'अष्टमेश पाप ग्रह के साथ ग्यारहवें में हो तो धन कम पड़ता है, खासकर शुरुआती जीवन में।', en: 'The eighth lord with a malefic in the eleventh limits money, more in early life.'}
+  source: {work: BPHS, chapter: '24', verses: '95', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 8, lord_in: 11, lord_with: malefic}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.37
+  text: {mr: भाग्य धन आणि विद्येला साथ देते., hi: भाग्य धन और विद्या का साथ देता है।, en: Fortune supports wealth and learning.}
+  source: {work: BPHS, chapter: '24', verses: '98', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 9, lord_in: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.38
+  text: {mr: उच्च अधिकारी किंवा सल्लागार पदाचा संकेत मिळतो., hi: ऊँचे अधिकारी या सलाहकार पद का संकेत है।, en: A high executive or advisory position is indicated.}
+  source: {work: BPHS, chapter: '24', verses: '106', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 9, lord_in: 10}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [government]
+- id: cr.bphs.24.39
+  text: {mr: चांगल्या कामातून लाभ सातत्याने वाढतो., hi: अच्छे काम से लाभ लगातार बढ़ता है।, en: Gains tend to grow steadily with worthy work.}
+  source: {work: BPHS, chapter: '24', verses: '107', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 9, lord_in: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.40
+  text: {mr: सत्कार्य आणि पाहुणचारावरील खर्चातूनही संपत्ती घटू शकते., hi: शुभ कामों और आतिथ्य पर खर्च से भी संपत्ति घट सकती है।, en: 'Fortune drains through spending, even on good causes and hospitality.'}
+  source: {work: BPHS, chapter: '24', verses: '108', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 9, lord_in: 12}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.41
+  text: {mr: विद्या आणि नाव यांमुळे कमाई काळानुसार वाढते., hi: विद्या और नाम से कमाई समय के साथ बढ़ती है।, en: Learning and name support money that grows over time.}
+  source: {work: BPHS, chapter: '24', verses: '109', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 1}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.42
+  text: {mr: कामातून धन आणि आदर मिळतो., hi: काम से धन और आदर मिलता है।, en: Work brings wealth and respect.}
+  source: {work: BPHS, chapter: '24', verses: '110', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.43
+  text: {mr: 'धाडस, वक्तृत्व आणि सहकाऱ्यांची साथ कामात उपयोगी पडते.', hi: 'साहस, वाणी और सहकर्मियों का साथ काम में सहायक होता है।', en: 'Courage, speech and support of colleagues help at work.'}
+  source: {work: BPHS, chapter: '24', verses: '111', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 3}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.44
+  text: {mr: 'कामातून घर, वाहन आणि सुख मिळते.', hi: 'काम से घर, वाहन और सुख मिलता है।', en: 'Property, vehicles and comfort follow from work.'}
+  source: {work: BPHS, chapter: '24', verses: '112', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 4}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.45
+  text: {mr: व्यापक विद्या कामकाजाला समृद्धी देते., hi: व्यापक विद्या कामकाज को समृद्धि देती है।, en: Wide learning supports a prosperous working life.}
+  source: {work: BPHS, chapter: '24', verses: '113', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 5}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.46
+  text: {mr: कौशल्य असूनही पैसा कमी मिळू शकतो आणि स्पर्धक कामात त्रास देऊ शकतात., hi: कौशल होते हुए भी पैसा कम मिल सकता है और प्रतिद्वंद्वी काम में परेशान कर सकते हैं।, en: 'Skill may not convert into money, and rivals can trouble work.'}
+  source: {work: BPHS, chapter: '24', verses: '114', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 6}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.47
+  text: {mr: बुद्धी आणि स्पष्ट बोलणे लोकव्यवहारात मदत करते., hi: बुद्धि और स्पष्ट वाणी लोक-व्यवहार में सहायता करती है।, en: Intelligence and clear speech help in dealing with people.}
+  source: {work: BPHS, chapter: '24', verses: '115', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 7}
+  domain: partnership
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.48
+  text: {mr: कामात सातत्य कमी राहू शकते; इतरांना दोष देणे टाळावे., hi: काम में निरंतरता कम रह सकती है; दूसरों को दोष देने से बचें।, en: 'Work may lack continuity, and blaming others should be avoided.'}
+  source: {work: BPHS, chapter: '24', verses: '116', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 8}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.49
+  text: {mr: धनासह उच्च पदाचा संकेत मिळतो., hi: धन के साथ ऊँचे पद का संकेत है।, en: A high position with wealth is indicated.}
+  source: {work: BPHS, chapter: '24', verses: '117', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 9}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.50
+  text: {mr: 'सर्व कामांतील कौशल्य, धाडस आणि सत्यनिष्ठा कारकीर्दीला आधार देतात.', hi: 'हर काम में कुशलता, साहस और सत्यनिष्ठा करियर को सहारा देते हैं।', en: 'Skill in every kind of work, courage and truthfulness support a career.'}
+  source: {work: BPHS, chapter: '24', verses: '118', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 10}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.51
+  text: {mr: 'कामातून धन, सुख आणि समाधान मिळते.', hi: 'काम से धन, सुख और संतोष मिलता है।', en: 'Work brings money, happiness and contentment.'}
+  source: {work: BPHS, chapter: '24', verses: '119', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.52
+  text: {mr: सरकारी वाटेने खर्च होतो आणि कौशल्य असूनही विरोधकांची चिंता राहते., hi: सरकारी रास्तों से खर्च होता है और कौशल के बावजूद विरोधियों की चिंता रहती है।, en: Money goes out through official channels and worry about opponents continues despite skill.}
+  source: {work: BPHS, chapter: '24', verses: '120', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_in: 12}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.53
+  text: {mr: 'धन, वक्तृत्व आणि वारंवार लाभ यांचा संकेत मिळतो.', hi: 'धन, वाक्पटुता और बार-बार लाभ का संकेत है।', en: 'Wealth, eloquence and recurring gains are indicated.'}
+  source: {work: BPHS, chapter: '24', verses: '121', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 1}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.54
+  text: {mr: सर्व प्रकारची संपत्ती आणि कर्तृत्व यांना आधार मिळतो., hi: हर प्रकार की संपत्ति और उपलब्धि को सहारा मिलता है।, en: All kinds of wealth and accomplishment are supported.}
+  source: {work: BPHS, chapter: '24', verses: '122', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.55
+  text: {mr: बहुविध कौशल्य आणि भावंडांची साथ धन देते., hi: बहुमुखी कौशल और भाई-बहनों का साथ धन देता है।, en: 'Versatile skill brings money, helped by siblings.'}
+  source: {work: BPHS, chapter: '24', verses: '123', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 3}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.56
+  text: {mr: मातुल नात्यांतून लाभ आणि घर-जमीन मिळू शकते., hi: ननिहाल के रिश्तों से लाभ और घर-भूमि मिल सकती है।, en: 'Gains come through mother''s relatives, with house and land.'}
+  source: {work: BPHS, chapter: '24', verses: '124', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 4}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.57
+  text: {mr: विरोधक आणि परगावातील काम लाभात घट आणू शकतात., hi: विरोधी और बाहर का काम लाभ घटा सकते हैं।, en: Opponents and work away from home can cut into gains.}
+  source: {work: BPHS, chapter: '24', verses: '126', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 6}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.58
+  text: {mr: जोडीदाराच्या नातेवाईकांमार्फत लाभ होत राहतो., hi: जीवनसाथी के संबंधियों से लाभ होता रहता है।, en: Gains keep coming through the spouse's relatives.}
+  source: {work: BPHS, chapter: '24', verses: '127', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 7}
+  domain: partnership
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.59
+  text: {mr: हाती घेतलेल्या कामात उलटफेर होऊ शकतात., hi: हाथ में लिए कामों में उलटफेर हो सकते हैं।, en: Reversals in undertakings are possible.}
+  source: {work: BPHS, chapter: '24', verses: '128', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 8}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.60
+  text: {mr: 'भाग्य, कौशल्य आणि अधिकाऱ्यांचा आदर समृद्धी आणतो.', hi: 'भाग्य, कौशल और अधिकारियों का आदर समृद्धि लाता है।', en: 'Fortune, skill and official regard bring affluence.'}
+  source: {work: BPHS, chapter: '24', verses: '129', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 9}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.61
+  text: {mr: कामातून आणि अधिकाऱ्यांच्या मान्यतेतून लाभ येतो., hi: काम और अधिकारियों की मान्यता से लाभ आता है।, en: Gains flow through work and regard from authority.}
+  source: {work: BPHS, chapter: '24', verses: '130', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 10}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.62
+  text: {mr: प्रत्येक उपक्रमातील लाभ दिवसेंदिवस वाढतो., hi: हर उपक्रम का लाभ दिन-प्रतिदिन बढ़ता है।, en: Gain in every undertaking grows day by day.}
+  source: {work: BPHS, chapter: '24', verses: '131', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 11}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.63
+  text: {mr: कमाई इतरांवर टेकलेली राहते आणि सत्कार्यावर खर्च होते., hi: कमाई दूसरों पर टिकी रहती है और शुभ कामों में खर्च होती है।, en: 'Income leans on others, and good deeds draw it out.'}
+  source: {work: BPHS, chapter: '24', verses: '132', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_in: 12}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.64
+  text: {mr: खर्चिक सवयीमुळे बचत कमी राहू शकते., hi: खर्चीली आदत से बचत कम रह सकती है।, en: A spending habit can leave savings thin.}
+  source: {work: BPHS, chapter: '24', verses: '133', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 12, lord_in: 1}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.65
+  text: {mr: लाभ आणि गोड बोलणे यांचा संकेत मिळतो., hi: लाभ और मधुर वाणी का संकेत है।, en: Gains and pleasant speech are indicated.}
+  source: {work: BPHS, chapter: '24', verses: '140', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 12, lord_in: 8}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.66
+  text: {mr: अधिकाऱ्यांमार्फत खर्च उद्भवतो., hi: अधिकारियों के माध्यम से खर्च आता है।, en: Spending arises through officials.}
+  source: {work: BPHS, chapter: '24', verses: '142', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 12, lord_in: 10}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.24.67
+  text: {mr: 'नुकसान होते, तरी काही लाभ इतरांमार्फत मिळतो.', hi: 'हानि होती है, पर कुछ लाभ दूसरों से मिलता है।', en: 'Losses occur, though some gain comes through others.'}
+  source: {work: BPHS, chapter: '24', verses: '143', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 12, lord_in: 11}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.24.68
+  text: {mr: मोठा खर्च लक्षात घेऊन नियोजन करावे लागते., hi: भारी खर्च को ध्यान में रखकर योजना बनानी पड़ती है।, en: Heavy expense is the main theme to plan for.}
+  source: {work: BPHS, chapter: '24', verses: '144', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 12, lord_in: 12}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.69
+  text: {mr: भरपूर भाग्य आणि सद्भाव यांचा संकेत मिळतो., hi: भरपूर भाग्य और सद्भाव का संकेत है।, en: Abundant fortune and goodwill are indicated.}
+  source: {work: BPHS, chapter: '24', verses: '105', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 9, lord_in: 9}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.24.70
+  text: {mr: 'स्वामी आपले फळ बळानुसार पूर्ण, अर्धे किंवा पाव देतो.', hi: 'स्वामी अपना फल बल के अनुसार पूरा, आधा या चौथाई देता है।', en: 'A lord gives its result fully, by half or by a quarter according to its strength.'}
+  source: {work: BPHS, chapter: '24', verses: 145-148, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.29.01
+  text: {mr: आरूढ लग्नापासून अकराव्यावर शुभ ग्रहाचा संबंध अनेक योग्य मार्गांनी धन देण्यास अनुकूल असतो., hi: आरूढ़ लग्न से ग्यारहवें पर शुभ ग्रह का संबंध कई उचित रास्तों से धन के अनुकूल है।, en: A benefic in or aspecting the eleventh from Arudha Lagna favours wealth from several fair sources.}
+  source: {work: BPHS, chapter: '29', verses: 8-11, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: al, from_house: 11, linked: benefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.29.02
+  text: {mr: 'आरूढ लग्नापासून अकराव्यावर पापग्रहाचा संबंध धन देतो, पण मार्ग तपासून घ्यावेत.', hi: 'आरूढ़ लग्न से ग्यारहवें पर पाप ग्रह का संबंध धन देता है, पर साधनों की जाँच करें।', en: 'A malefic in or aspecting the eleventh from Arudha Lagna brings money, though the means need scrutiny.'}
+  source: {work: BPHS, chapter: '29', verses: 8-11, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: al, from_house: 11, linked: malefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.29.03
+  text: {mr: आरूढ लग्नापासून अकराव्यात स्वराशी किंवा उच्च ग्रह भरपूर लाभ सूचित करतो., hi: आरूढ़ लग्न से ग्यारहवें में स्वराशि या उच्च ग्रह भरपूर लाभ बताता है।, en: A planet in own or exaltation sign in the eleventh from Arudha Lagna indicates plentiful gains.}
+  source: {work: BPHS, chapter: '29', verses: 8-11, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: al
+    from_house: 11
+    occupant_dignity: [own, exalted]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.29.04
+  text: {mr: आरूढापासून अकराव्यावर संबंध असून बाराव्यावर दृष्टी नसल्यास लाभ अखंड राहतो., hi: आरूढ़ से ग्यारहवें पर संबंध हो और बारहवें पर दृष्टि न हो तो लाभ निर्बाध रहता है।, en: Gains flow without break when the eleventh from Arudha Lagna is linked and the twelfth from it receives no aspect.}
+  source: {work: BPHS, chapter: '29', verses: '12', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {point: al, from_house: 11, linked: planet}
+    - {point: al, from_house: 12, no_aspect: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.29.05
+  text: {mr: 'आरूढापासून अकराव्यावरील अर्गला, विशेषतः शुभ अर्गला, लाभ वाढवते.', hi: 'आरूढ़ से ग्यारहवें पर अर्गला, विशेषकर शुभ अर्गला, लाभ बढ़ाती है।', en: 'An argala on the eleventh from Arudha Lagna, above all a benefic one, increases gains.'}
+  source: {work: BPHS, chapter: '29', verses: 13-15, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: al, from_house: 11, argala: unobstructed}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.29.06
+  text: {mr: आरूढापासून बाराव्याशी ग्रहांचा संबंध असल्यास कमाई चांगली असली तरी खर्च मोठा राहतो., hi: आरूढ़ से बारहवें से ग्रहों का संबंध हो तो कमाई अच्छी होने पर भी खर्च बड़ा रहता है।, en: Planets linked with the twelfth from Arudha Lagna bring heavy expenses even where earnings are good.}
+  source: {work: BPHS, chapter: '29', verses: 16-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: al, from_house: 12, linked: planet}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.29.07
+  text: {mr: 'आरूढापासून बाराव्यात रवि, शुक्र, राहू असल्यास शासकीय मार्गाने हानीची शक्यता असते.', hi: 'आरूढ़ से बारहवें में सूर्य, शुक्र, राहु हों तो सरकारी पक्ष से हानि की आशंका रहती है।', en: 'Sun, Venus and Rahu in the twelfth from Arudha Lagna warn of loss through the state.'}
+  source: {work: BPHS, chapter: '29', verses: '18', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {point: al, from_house: 12, has: sun}
+    - {point: al, from_house: 12, has: venus}
+    - {point: al, from_house: 12, has: rahu}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.29.08
+  text: {mr: आरूढापासून बाराव्यात पापयुक्त बुध वादांतून पैसा जाण्याचा इशारा देतो., hi: आरूढ़ से बारहवें में पाप-युक्त बुध विवादों में धन जाने की चेतावनी देता है।, en: Mercury with a malefic in the twelfth from Arudha Lagna warns of money lost in disputes.}
+  source: {work: BPHS, chapter: '29', verses: '19', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: al, from_house: 12, has: mercury, with_nature: malefic}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.29.09
+  text: {mr: आरूढापासून बाराव्यात दृष्ट गुरू कर आणि स्वतःवरील खर्चाकडे निर्देश करतो., hi: आरूढ़ से बारहवें में दृष्ट गुरु कर और निजी खर्च की ओर संकेत करता है।, en: Jupiter aspected in the twelfth from Arudha Lagna points to outflow through taxes and personal costs.}
+  source: {work: BPHS, chapter: '29', verses: '20', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: al, from_house: 12, has: jupiter, aspected_by: planet}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.29.10
+  text: {mr: 'आरूढापासून सातव्यात गुरू, शुक्र किंवा चंद्र मोठ्या संपत्तीला अनुकूल असतो.', hi: 'आरूढ़ से सातवें में गुरु, शुक्र या चंद्र बड़ी संपत्ति के अनुकूल है।', en: 'Jupiter, Venus or Moon in the seventh from Arudha Lagna favours considerable wealth.'}
+  source: {work: BPHS, chapter: '29', verses: '25', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: al
+    from_house: 7
+    has: [jupiter, venus, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.29.11
+  text: {mr: आरूढापासून सातव्यात उच्च ग्रह समृद्धी आणि नाव देतो., hi: आरूढ़ से सातवें में उच्च ग्रह समृद्धि और नाम देता है।, en: An exalted planet in the seventh from Arudha Lagna brings affluence and name.}
+  source: {work: BPHS, chapter: '29', verses: '26', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: al, from_house: 7, occupant_dignity: exalted}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.29.12
+  text: {mr: 'आरूढापासून दुसऱ्यात उच्च व बलवान बुध, गुरू किंवा शुक्र श्रीमंतीला अनुकूल ठरतो.', hi: 'आरूढ़ से दूसरे में उच्च व बलवान बुध, गुरु या शुक्र धन-संपन्नता के अनुकूल है।', en: 'An exalted and strong Mercury, Jupiter or Venus in the second from Arudha Lagna favours riches.'}
+  source: {work: BPHS, chapter: '29', verses: '28', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: al
+    from_house: 2
+    has: [mercury, jupiter, venus]
+    occupant_dignity: exalted
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.29.13
+  text: {mr: दारपद (ए७) आरूढ लग्नापासून केंद्र-त्रिकोणात असल्यास समृद्धी आणि नावाला अनुकूलता असते., hi: दारपद (ए७) आरूढ़ लग्न से केंद्र-त्रिकोण में हो तो समृद्धि और नाम के अनुकूल है।, en: The wife-pada (A7) in an angle or trine from Arudha Lagna favours prosperity and name.}
+  source: {work: BPHS, chapter: '29', verses: 30-37, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: a7
+    from_point: al
+    from_house: [1, 4, 5, 7, 9, 10]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.29.14
+  text: {mr: 'दारपद (ए७) आरूढापासून सहा, आठ किंवा बाराव्यात असल्यास धनासाठी प्रतिकूल मानले आहे.', hi: 'दारपद (ए७) आरूढ़ से छठे, आठवें या बारहवें में हो तो धन के लिए प्रतिकूल माना गया है।', en: 'The wife-pada (A7) in the sixth, eighth or twelfth from Arudha Lagna is read as adverse for money.'}
+  source: {work: BPHS, chapter: '29', verses: 30-37, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: a7
+    from_point: al
+    from_house: [6, 8, 12]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.29.15
+  text: {mr: दोन्ही पदांचा परस्पर केंद्र-त्रिकोण संबंध जोडीदाराशी सलोख्याला मदत करतो., hi: दोनों पदों का आपसी केंद्र-त्रिकोण संबंध साथी से मेल में सहायक है।, en: The same mutual angle or trine between the two padas helps harmony with the partner.}
+  source: {work: BPHS, chapter: '29', verses: 30-37, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: a7
+    from_point: al
+    from_house: [1, 4, 5, 7, 9, 10]
+  domain: partnership
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.30.01
+  text: {mr: उपपद किंवा आरूढापासून दुसऱ्यातील शुभ ग्रह साधनसंपत्ती आणि सुबुद्धीला अनुकूल असतात., hi: उपपद या आरूढ़ से दूसरे में शुभ ग्रह साधन-संपत्ति और सुबुद्धि के अनुकूल हैं।, en: Benefics in the second from Upapada or Arudha Lagna favour all-round means and good sense.}
+  source: {work: BPHS, chapter: '30', verses: '40', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: [ul, al]
+    from_house: 2
+    has: benefic
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.31.01
+  text: {mr: 'चौथा, दुसरा, अकरावा व पाचवा येथील ग्रह अर्गला करतात; दहावा, बारावा, तिसरा व नववा येथील ग्रह अडथळा करतात आणि फळ त्या दशेत दिसते.', hi: 'चौथे, दूसरे, ग्यारहवें व पाँचवें के ग्रह अर्गला बनाते हैं; दसवें, बारहवें, तीसरे व नौवें के ग्रह रोकते हैं और फल उस दशा में दिखता है।', en: 'Planets in the fourth, second, eleventh or fifth form argala, checked by those in the tenth, twelfth, third or ninth; its effect shows in the dasha of that planet or sign.'}
+  source: {work: BPHS, chapter: '31', verses: 2-10, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true}
+  domain: timing
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.31.02
+  text: {mr: दुसऱ्या स्थानावरील अडथळारहित अर्गला धनसंचयाला आधार देते., hi: दूसरे भाव पर बाधारहित अर्गला धन-संचय को सहारा देती है।, en: An unobstructed argala on the second house that aspects the lagna supports gathering of wealth and stores.}
+  source: {work: BPHS, chapter: '31', verses: 11-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {argala_on: 2, argala: unobstructed, argala_aspects_lagna: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.31.03
+  text: {mr: दहाव्या स्थानावरील अडथळारहित अर्गला अधिकाऱ्यांकडून मानाला आधार देते., hi: दसवें भाव पर बाधारहित अर्गला अधिकारियों से सम्मान को सहारा देती है।, en: An unobstructed argala on the tenth house supports honour from authority.}
+  source: {work: BPHS, chapter: '31', verses: 11-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {argala_on: 10, argala: unobstructed, argala_aspects_lagna: true}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.31.04
+  text: {mr: अकराव्या स्थानावरील अडथळारहित अर्गला लाभाला आधार देते., hi: ग्यारहवें भाव पर बाधारहित अर्गला लाभ को सहारा देती है।, en: An unobstructed argala on the eleventh house supports gains.}
+  source: {work: BPHS, chapter: '31', verses: 11-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {argala_on: 11, argala: unobstructed, argala_aspects_lagna: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.31.05
+  text: {mr: सातव्या स्थानावरील अडथळारहित अर्गला धनसमृद्धी आणि सहभागातील सुखाला आधार देते., hi: सातवें भाव पर बाधारहित अर्गला धन-समृद्धि और साझेदारी के सुख को सहारा देती है।, en: An unobstructed argala on the seventh house supports abundant wealth and partnership comfort.}
+  source: {work: BPHS, chapter: '31', verses: 11-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {argala_on: 7, argala: unobstructed, argala_aspects_lagna: true}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.31.06
+  text: {mr: 'आरूढ, लग्न व त्यांच्या सातव्यावरील अर्गला माणसाला प्रसिद्ध आणि भाग्यवान करते.', hi: 'आरूढ़, लग्न व उनके सातवें पर अर्गला व्यक्ति को प्रसिद्ध और भाग्यवान बनाती है।', en: 'Argala on the Arudha, the lagna and the sevenths from them makes a person known and fortunate.'}
+  source: {work: BPHS, chapter: '31', verses: '11', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    argala_on: [al, lagna, 7]
+    argala: unobstructed
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.32.01
+  text: {mr: अंशांनुसार दुसरा ग्रह अमात्य कारक असतो; तो कार्यभूमिकेचा कारक म्हणून पाहिला जातो., hi: अंशों में दूसरा ग्रह अमात्य कारक है; उसे कार्य-भूमिका का कारक मानकर देखा जाता है।, en: 'The planet second in degrees is the Amatya Karaka, the significator read for a minister-like working role.'}
+  source: {work: BPHS, chapter: '32', verses: 13-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true, karaka: amk}
+  domain: profession_field
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.32.02
+  text: {mr: सातव्या स्थानाचा स्थिर कारक शुक्र आहे., hi: सातवें भाव का स्थिर कारक शुक्र है।, en: Venus is the standing significator of the seventh house.}
+  source: {work: BPHS, chapter: '32', verses: 31-34, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true, house_karaka: 7}
+  domain: trade
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.32.03
+  text: {mr: दहाव्या स्थानाचा स्थिर कारक बुध आहे., hi: दसवें भाव का स्थिर कारक बुध है।, en: Mercury is the standing significator of the tenth house.}
+  source: {work: BPHS, chapter: '32', verses: 31-34, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true, house_karaka: 10}
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.33.01
+  text: {mr: कारकांश तूळ असल्यास व्यापार आणि वस्त्रादी निर्मितीचे कौशल्य अनुकूल ठरते., hi: कारकांश तुला हो तो व्यापार और वस्त्र आदि बनाने का कौशल अनुकूल होता है।, en: The soul significator's navamsa in Libra favours trading and skill in making cloth and the like.}
+  source: {work: BPHS, chapter: '33', verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, in_sign: libra}
+  domain: trade
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [trade, textiles]
+- id: cr.bphs.33.02
+  text: {mr: 'कारकांश मकर असल्यास शंख, मोती, पोवळे यांसारख्या जलोत्पन्न वस्तूंतून लाभ जोडला आहे.', hi: 'कारकांश मकर हो तो शंख, मोती, मूँगा जैसी जल-जन्य वस्तुओं से लाभ जुड़ा है।', en: 'Karakamsha in Capricorn links gains with things from water such as conch, pearl and coral.'}
+  source: {work: BPHS, chapter: '33', verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, in_sign: capricorn}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [water_marine]
+- id: cr.bphs.33.03
+  text: {mr: कारकांश वृषभ असल्यास पशुधनातून सुख अनुकूल असते., hi: कारकांश वृषभ हो तो पशुधन से सुख अनुकूल रहता है।, en: Karakamsha in Taurus favours comfort from cattle and four-footed animals.}
+  source: {work: BPHS, chapter: '33', verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, in_sign: taurus}
+  domain: profession_field
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [animals]
+- id: cr.bphs.33.04
+  text: {mr: कारकांशापासून केंद्र-त्रिकोणात शुभ ग्रह पापसंगाशिवाय असल्यास धन व विद्येला अनुकूलता मिळते., hi: कारकांश से केंद्र-त्रिकोण में पाप-संग रहित शुभ ग्रह धन व विद्या के अनुकूल हैं।, en: Benefics without malefic company in angles or trines from karakamsha favour wealth and learning.}
+  source: {work: BPHS, chapter: '33', verses: 9-11, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: karakamsha_d9
+    from_house: [1, 4, 5, 7, 9, 10]
+    has: benefic
+    not: {has: malefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.33.05
+  text: {mr: कारकांशातील रवि शासकीय कामाकडे निर्देश करतो., hi: कारकांश का सूर्य सरकारी काम की ओर संकेत करता है।, en: Sun in karakamsha points to official or government assignments.}
+  source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 1, has: sun}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [government]
+- id: cr.bphs.33.06
+  text: {mr: कारकांशातील पूर्ण चंद्र विद्वत्ता आणि सुखी जीवनशैलीला अनुकूल असतो., hi: कारकांश का पूर्ण चंद्र विद्वत्ता और सुखी जीवन के अनुकूल है।, en: A full Moon in karakamsha favours scholarship and a comfortable way of life.}
+  source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 1, has: moon}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [writing_scholarship]
+- id: cr.bphs.33.07
+  text: {mr: 'कारकांशातील बलवान मंगळ अग्नी, धातू, शस्त्र किंवा रसायनाशी जोडलेले काम दाखवतो.', hi: 'कारकांश का बलवान मंगल अग्नि, धातु, शस्त्र या रसायन से जुड़ा काम दिखाता है।', en: 'A strong Mars in karakamsha points to work with fire, metals, weapons or chemistry.'}
+  source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 1, has: mars}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [fire_metal, military]
+- id: cr.bphs.33.08
+  text: {mr: कारकांशातील बलवान बुध कला आणि व्यापारातील कौशल्याला अनुकूल असतो., hi: कारकांश का बलवान बुध कला और व्यापार में कौशल के अनुकूल है।, en: A strong Mercury in karakamsha favours skill in the arts and in trading.}
+  source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 1, has: mercury}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [trade, arts]
+- id: cr.bphs.33.09
+  text: {mr: 'कारकांशातील गुरू अध्यापन, धर्म आणि विद्येच्या कामाकडे निर्देश करतो.', hi: 'कारकांश का गुरु अध्यापन, धर्म और विद्या के काम की ओर संकेत करता है।', en: 'Jupiter in karakamsha points to teaching, spiritual and learned work.'}
+  source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 1, has: jupiter}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [teaching_religion]
+- id: cr.bphs.33.10
+  text: {mr: कारकांशातील शुक्र राज्यकारभार किंवा सार्वजनिक कामकाज सूचित करतो., hi: कारकांश का शुक्र राजकाज या सार्वजनिक कामकाज बताता है।, en: Venus in karakamsha points to managing public or state affairs.}
+  source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 1, has: venus}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [government]
+- id: cr.bphs.33.11
+  text: {mr: कारकांशातील शनी कुटुंबातील परंपरागत व्यवसायाकडे निर्देश करतो., hi: कारकांश का शनि परिवार के पारंपरिक पेशे की ओर संकेत करता है।, en: Saturn in karakamsha points to the livelihood traditional in the family.}
+  source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 1, has: saturn}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [family_trade]
+- id: cr.bphs.33.12
+  text: {mr: 'कारकांशातील राहू यंत्रनिर्मिती, धनुर्विद्या आणि विषचिकित्सेशी जोडला आहे.', hi: 'कारकांश का राहु यंत्र-निर्माण, धनुर्विद्या और विष-चिकित्सा से जुड़ा है।', en: 'Rahu in karakamsha is linked with machinery making, archery and treating poisons.'}
+  source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 1, has: rahu}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [machinery, medicine]
+- id: cr.bphs.33.13
+  text: {mr: कारकांशातील केतू हत्तींच्या व्यवहाराशी जोडला आहे., hi: कारकांश का केतु हाथियों के कारोबार से जुड़ा है।, en: 'Ketu in karakamsha is linked with dealing in elephants, read today as heavy animals or heavy vehicles.'}
+  source: {work: BPHS, chapter: '33', verses: 13-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 1, has: ketu}
+  domain: profession_field
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [animals]
+- id: cr.bphs.33.14
+  text: {mr: 'कारकांश किंवा त्यापासून पाचव्यातील गुरू, चंद्र, शुक्र, बुध लेखनाला अनुकूल असतात.', hi: 'कारकांश या उससे पाँचवें में गुरु, चंद्र, शुक्र, बुध लेखन के अनुकूल हैं।', en: 'Jupiter, Moon, Venus or Mercury in karakamsha or its fifth favour writing, Jupiter and Moon most.'}
+  source: {work: BPHS, chapter: '33', verses: 41-45, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: karakamsha_d9
+    from_house: [1, 5]
+    has: [jupiter, moon, venus, mercury]
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [writing_scholarship]
+- id: cr.bphs.33.15
+  text: {mr: कारकांशापासून सहाव्या किंवा तिसऱ्यातील पापग्रह शेतीकडे निर्देश करतो., hi: कारकांश से छठे या तीसरे में पाप ग्रह खेती की ओर संकेत करता है।, en: A malefic in the sixth or third from karakamsha points to farming.}
+  source: {work: BPHS, chapter: '33', verses: '46', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    point: karakamsha_d9
+    from_house: [6, 3]
+    has: malefic
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [agriculture]
+- id: cr.bphs.33.16
+  text: {mr: कारकांशापासून दहाव्यावरील शुभ संबंध स्थिर संपत्ती आणि सूज्ञतेला अनुकूल असतो., hi: कारकांश से दसवें पर शुभ संबंध स्थिर संपत्ति और सूझबूझ के अनुकूल है।, en: A benefic on the tenth from karakamsha favours firm riches and clear judgement.}
+  source: {work: BPHS, chapter: '33', verses: 57-60, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 10, linked: benefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.33.17
+  text: {mr: 'कारकांशापासून दहाव्यावरील पाप संबंध व्यवसायाला बाधा आणू शकतो, म्हणून निवड जपून करावी.', hi: 'कारकांश से दसवें पर पाप संबंध पेशे में बाधा ला सकता है, इसलिए चुनाव सोचकर करें।', en: 'A malefic on the tenth from karakamsha can harm the profession, so work choices need care.'}
+  source: {work: BPHS, chapter: '33', verses: 57-60, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 10, linked: malefic}
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.33.18
+  text: {mr: कारकांशापासून दहाव्यावर बुध-शुक्रांचा संबंध व्यवसायात अनेक लाभांना अनुकूल असतो., hi: कारकांश से दसवें पर बुध-शुक्र का संबंध व्यापार में अनेक लाभ के अनुकूल है।, en: Mercury and Venus together on the tenth from karakamsha favour many gains in business.}
+  source: {work: BPHS, chapter: '33', verses: 57-60, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {point: karakamsha_d9, from_house: 10, linked: mercury}
+    - {point: karakamsha_d9, from_house: 10, linked: venus}
+  domain: trade
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [trade]
+- id: cr.bphs.33.19
+  text: {mr: कारकांशापासून दहाव्यावर रवि-चंद्रासह गुरूचा संबंध उच्च पदाला अनुकूल असतो., hi: कारकांश से दसवें पर सूर्य-चंद्र के साथ गुरु का संबंध ऊँचे पद के अनुकूल है।, en: 'Sun and Moon on the tenth from karakamsha, joined with Jupiter''s link, favour high office.'}
+  source: {work: BPHS, chapter: '33', verses: 57-60, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {point: karakamsha_d9, from_house: 10, linked: sun}
+    - {point: karakamsha_d9, from_house: 10, linked: moon}
+    - {point: karakamsha_d9, from_house: 10, linked: jupiter}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [government]
+- id: cr.bphs.33.20
+  text: {mr: कारकांशापासून अकराव्यावरील शुभ संबंध उपक्रमांतील लाभाला अनुकूल असतो., hi: कारकांश से ग्यारहवें पर शुभ संबंध उपक्रमों में लाभ के अनुकूल है।, en: A benefic on the eleventh from karakamsha favours gain in undertakings.}
+  source: {work: BPHS, chapter: '33', verses: 61-62, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 11, linked: benefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.33.21
+  text: {mr: कारकांशापासून अकराव्यातील पापग्रह संशयास्पद मार्गाने लाभ देतो; मार्ग तपासावेत., hi: कारकांश से ग्यारहवें में पाप ग्रह संदिग्ध साधनों से लाभ देता है; साधन परखें।, en: 'A malefic in the eleventh from karakamsha gives gains through doubtful means, so check how they are earned.'}
+  source: {work: BPHS, chapter: '33', verses: 61-62, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 11, has: malefic}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.33.22
+  text: {mr: कारकांशापासून बाराव्यातील शुभ ग्रह खर्च चांगल्या कामात ठेवतो., hi: कारकांश से बारहवें में शुभ ग्रह खर्च अच्छे कामों में रखता है।, en: A benefic in the twelfth from karakamsha keeps expenses on good causes.}
+  source: {work: BPHS, chapter: '33', verses: 63-74, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 12, has: benefic}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.33.23
+  text: {mr: कारकांशापासून बाराव्यातील पापग्रह अपव्ययाकडे नेतो., hi: कारकांश से बारहवें में पाप ग्रह अपव्यय की ओर ले जाता है।, en: A malefic in the twelfth from karakamsha leads to wasteful expense.}
+  source: {work: BPHS, chapter: '33', verses: 63-74, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 12, has: malefic}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.33.24
+  text: {mr: कारकांशापासून दुसऱ्यातील राहू धनक्षय करणारा मानला आहे., hi: कारकांश से दूसरे में राहु धन घटाने वाला माना गया है।, en: Rahu in the second from karakamsha is said to wear down wealth.}
+  source: {work: BPHS, chapter: '33', verses: 30-31, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {point: karakamsha_d9, from_house: 2, has: rahu}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.34.01
+  text: {mr: 'त्रिकोणाधिपती शुभ, तृतीय-षष्ठ-एकादशाधिपती त्रासदायक मानले आहेत; महत्त्वाच्या स्थानाचे फळ प्रबळ होते.', hi: 'त्रिकोण का स्वामी शुभ, तीसरे-छठे-ग्यारहवें का स्वामी कष्टकारी माना गया है; प्रमुख भाव का फल प्रबल होता है।', en: 'A lord of a trine is helpful, a lord of the third, sixth or eleventh is troublesome, and the more important house prevails.'}
+  source: {work: BPHS, chapter: '34', verses: 2-7, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true}
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.34.02
+  text: {mr: केंद्रेश आणि त्रिकोणेश यांचा संबंध पद आणि नाव देणारा योग घडवतो., hi: केंद्रेश और त्रिकोणेश का संबंध पद और नाम देने वाला योग बनाता है।, en: A tie between a lord of an angle and a lord of a trine forms a yoga of position and name.}
+  source: {work: BPHS, chapter: '34', verses: 11-13, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {relation: kendra_trikona}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.34.03
+  text: {mr: त्यांपैकी एक त्रासदायक स्थानाचाही स्वामी असल्यास तो राजयोग ठरत नाही., hi: उनमें से कोई कठिन भाव का भी स्वामी हो तो वह राजयोग नहीं बनता।, en: The same tie does not make a raja yoga when one of the lords also rules a difficult house.}
+  source: {work: BPHS, chapter: '34', verses: '15', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    relation: kendra_trikona
+    either_rules: [3, 6, 8, 11, 12]
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.34.04
+  text: {mr: केंद्रातील राहू-केतू केंद्रेश किंवा त्रिकोणेशासोबत योगकारक ठरतात., hi: केंद्र के राहु-केतु केंद्रेश या त्रिकोणेश के साथ योगकारक बनते हैं।, en: Rahu or Ketu in an angle with a lord of an angle or trine acts as a yoga-giving planet.}
+  source: {work: BPHS, chapter: '34', verses: 16-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    planet: [rahu, ketu]
+    in_house: [1, 4, 7, 10]
+    with_lord_of: [1, 4, 5, 7, 9, 10]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.35.01
+  text: {mr: रज्जू योग परगावातील कमाई आणि भ्रमंतीच्या कामाला अनुकूल असतो., hi: रज्जु योग बाहर की कमाई और घूमने वाले काम के अनुकूल है।, en: Rajju yoga favours earning away from home and a life of movement.}
+  source: {work: BPHS, chapter: '35', verses: '18', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: rajju}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [foreign_travel]
+- id: cr.bphs.35.02
+  text: {mr: 'मुसल योग धन, मान आणि स्थिर स्वभावाला आधार देतो.', hi: 'मुसल योग धन, मान और स्थिर स्वभाव को सहारा देता है।', en: 'Musala yoga supports wealth, honour and a steady temper.'}
+  source: {work: BPHS, chapter: '35', verses: '19', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: musala}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.35.03
+  text: {mr: नल योग कौशल्य आणि धनसंचयाची दृष्टी देतो., hi: नल योग कुशलता और धन जोड़ने की दृष्टि देता है।, en: Nala yoga gives great skill and an eye for gathering money.}
+  source: {work: BPHS, chapter: '35', verses: '20', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: nala}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.35.04
+  text: {mr: केंद्रात शुभ ग्रहांचा माला योग सुखसोयी आणि विपुलतेला आधार देतो., hi: केंद्र में शुभ ग्रहों का माला योग सुख-सुविधा और भरपूरी को सहारा देता है।, en: 'Maal yoga, with benefics in the angles, supports comforts and plenty.'}
+  source: {work: BPHS, chapter: '35', verses: '8,21', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: maal}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.35.05
+  text: {mr: केंद्रात पापग्रहांचा सर्प योग पैशाची ओढ आणि परावलंबन दाखवतो., hi: केंद्र में पाप ग्रहों का सर्प योग धन की तंगी और निर्भरता दिखाता है।, en: 'Sarpa yoga, with malefics in the angles, warns of money strain and dependence.'}
+  source: {work: BPHS, chapter: '35', verses: '8,22', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: sarpa}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.35.06
+  text: {mr: गदा योग कमाईसाठी सतत प्रयत्न आणि धनाचा वाव देतो., hi: गदा योग कमाने का निरंतर प्रयास और धन की संभावना देता है।, en: Gada yoga makes a person keep striving to earn and holds promise of wealth.}
+  source: {work: BPHS, chapter: '35', verses: '23', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: gada}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.35.07
+  text: {mr: शकट योग कष्ट आणि ओझी वाहण्याच्या कामातील कमाई दाखवतो., hi: शकट योग कठिनाई और ढुलाई के काम से कमाई दिखाता है।, en: Sakat yoga warns of hardship and earning by heavy carting work.}
+  source: {work: BPHS, chapter: '35', verses: '24', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: sakata}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: [transport]
+- id: cr.bphs.35.08
+  text: {mr: विहग योग दूत किंवा मध्यस्थासारख्या फिरत्या कामाकडे निर्देश करतो., hi: विहग योग दूत या बिचौलिये जैसे घूमने वाले काम की ओर संकेत करता है।, en: Vihag yoga points to roaming work such as that of a messenger or go-between.}
+  source: {work: BPHS, chapter: '35', verses: '25', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: vihaga}
+  domain: profession_field
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [foreign_travel]
+- id: cr.bphs.35.09
+  text: {mr: हल योग कष्टाची नोकरी आणि शिल्लक कमी असे फळ सांगतो., hi: हल योग कठिन नौकरी और कम बचत का फल बताता है।, en: Hal yoga is read as hard toil in service with little left over.}
+  source: {work: BPHS, chapter: '35', verses: '27', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: hala}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: [agriculture, service]
+- id: cr.bphs.35.10
+  text: {mr: 'कमल योग धन, कीर्ती आणि उच्च पदाला आधार देतो.', hi: 'कमल योग धन, यश और ऊँचे पद को सहारा देता है।', en: 'Kamal yoga supports wealth, fame and high position.'}
+  source: {work: BPHS, chapter: '35', verses: '30', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: kamala}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.35.11
+  text: {mr: वापी योग धन साठवायला आणि टिकवायला मदत करतो., hi: वापी योग धन जोड़ने और टिकाने में सहायक है।, en: Vapi yoga helps to accumulate money and keep it.}
+  source: {work: BPHS, chapter: '35', verses: '31', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: vapi}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.35.12
+  text: {mr: 'शर योग हत्यारे-अवजारे, बंदीगृह किंवा पशूंशी जोडलेले काम दाखवतो.', hi: 'शर योग औज़ार, बंदीगृह या पशुओं से जुड़ा काम दिखाता है।', en: 'Shar yoga points to work with tools or weapons, custody, or earning through animals.'}
+  source: {work: BPHS, chapter: '35', verses: '33', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: shara}
+  domain: profession_field
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [military, animals]
+- id: cr.bphs.35.13
+  text: {mr: शक्ती योग प्रयत्नांना कमी यश आणि धन मिळण्याचा इशारा देतो., hi: शक्ति योग प्रयासों से कम सफलता और धन की चेतावनी देता है।, en: Shakti yoga warns that efforts may bring little success and money.}
+  source: {work: BPHS, chapter: '35', verses: '34', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: shakti}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.35.14
+  text: {mr: 'दंड योग आप्तांपासून दूर, कमी मोबदल्याची सेवा सूचित करतो.', hi: 'दंड योग अपनों से दूर, कम पारिश्रमिक वाली सेवा बताता है।', en: Danda yoga is read as service away from one's own people with little money.}
+  source: {work: BPHS, chapter: '35', verses: '35', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: danda}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: [service]
+- id: cr.bphs.35.15
+  text: {mr: नौका योग जलाशी निगडित उपजीविका आणि धन सूचित करतो., hi: नौका योग जल से जुड़ी आजीविका और धन बताता है।, en: 'Nauka yoga points to a livelihood through water, with wealth.'}
+  source: {work: BPHS, chapter: '35', verses: '36', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: nauka}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [water_marine]
+- id: cr.bphs.35.16
+  text: {mr: चक्र योग अत्युच्च अधिकाराचे लक्षण मानला आहे., hi: चक्र योग बहुत ऊँचे अधिकार का लक्षण माना गया है।, en: Chakra yoga is read as a sign of very high authority.}
+  source: {work: BPHS, chapter: '35', verses: '41', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: chakra}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.35.17
+  text: {mr: समुद्र योग विपुल आणि टिकाऊ संपत्तीला आधार देतो., hi: समुद्र योग भरपूर और टिकाऊ संपत्ति को सहारा देता है।, en: Samudra yoga supports abundant and lasting wealth.}
+  source: {work: BPHS, chapter: '35', verses: '42', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: samudra}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.35.18
+  text: {mr: दामिनी योग सन्मार्गाने मिळवलेल्या समृद्धीला अनुकूल असतो., hi: दामिनी योग सही रास्ते से कमाई समृद्धि के अनुकूल है।, en: Damini yoga favours affluence earned by right means.}
+  source: {work: BPHS, chapter: '35', verses: '44', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: damini}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.35.19
+  text: {mr: पाश योग कामातील कौशल्य व हाताखाली माणसे देतो; प्रामाणिकपणा जपावा., hi: पाश योग काम में कुशलता और सहायक देता है; ईमानदारी बनाए रखें।, en: 'Paash yoga gives skill at work with many people under one, though honesty must be guarded.'}
+  source: {work: BPHS, chapter: '35', verses: '45', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: pasha}
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.35.20
+  text: {mr: केदार योग शेती आणि अनेकांना उपयोगी पडणाऱ्या कामाकडे निर्देश करतो., hi: केदार योग खेती और बहुतों के काम आने वाले कार्य की ओर संकेत करता है।, en: Kedara yoga points to farming and to being useful to many.}
+  source: {work: BPHS, chapter: '35', verses: '46', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: kedara}
+  domain: profession_field
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [agriculture]
+- id: cr.bphs.35.21
+  text: {mr: शूल योग धाडस असूनही कमी धन आणि आळस दाखवतो., hi: शूल योग साहस के बावजूद कम धन और आलस्य दिखाता है।, en: Sool yoga warns of little money and slackness despite boldness.}
+  source: {work: BPHS, chapter: '35', verses: '47', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: sula}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.35.22
+  text: {mr: युग योग धनाच्या टंचाईचा इशारा देतो., hi: युग योग धन की कमी की चेतावनी देता है।, en: Yuga yoga warns of shortage of money.}
+  source: {work: BPHS, chapter: '35', verses: '48', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: yuga}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.35.23
+  text: {mr: गोल योग बळ असूनही धन व विद्या कमी पडण्याचा इशारा देतो., hi: गोल योग बल होने पर भी धन व विद्या की कमी की चेतावनी देता है।, en: Gola yoga warns of hardship where strength does not bring money or learning.}
+  source: {work: BPHS, chapter: '35', verses: '49', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {nabhasa: gola}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.35.24
+  text: {mr: नाभस योगांचे फळ सर्व दशांत जाणवते; संख्या योग इतर नाभस योग नसतानाच धरतात., hi: नाभस योग का फल सभी दशाओं में मिलता है; संख्या योग तभी मानें जब अन्य नाभस योग न बने।, en: Nabhasa yogas are felt through all dasha periods; sankhya yogas apply only when no other nabhasa yoga forms.}
+  source: {work: BPHS, chapter: '35', verses: '50', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true}
+  domain: timing
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.36.01
+  text: {mr: लग्न किंवा चंद्रापासून केंद्रातील शुभ गुरूचा गजकेसरी योग धन व गुणांना अनुकूल असतो., hi: लग्न या चंद्र से केंद्र में शुभ गुरु का गजकेसरी योग धन व गुण के अनुकूल है।, en: 'Gaja Kesari yoga, a well placed Jupiter in an angle from lagna or Moon, favours wealth and merit.'}
+  source: {work: BPHS, chapter: '36', verses: 3-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    planet: jupiter
+    in_kendra_from: [lagna, moon]
+    linked: benefic
+    not_dignity: [debilitated, enemy]
+    combust: false
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.36.02
+  text: {mr: लग्न किंवा चंद्रापासून दहाव्यात केवळ शुभ ग्रह असल्याचा अमल योग कामातील टिकाऊ नावाला अनुकूल असतो., hi: लग्न या चंद्र से दसवें में केवल शुभ ग्रह का अमल योग काम में टिकाऊ यश के अनुकूल है।, en: 'Amala yoga, only benefics in the tenth from lagna or Moon, favours a lasting good name in work.'}
+  source: {work: BPHS, chapter: '36', verses: 5-6, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 10
+    from: [lagna, moon]
+    occupant: benefic
+    not: {occupant: malefic}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.36.03
+  text: {mr: 'पर्वत योग धन, वक्तृत्व आणि नेतृत्वाला अनुकूल असतो.', hi: 'पर्वत योग धन, वाणी और नेतृत्व के अनुकूल है।', en: 'Parvata yoga favours wealth, speech and leadership.'}
+  source: {work: BPHS, chapter: '36', verses: 7-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - house: [1, 4, 7, 10]
+      occupant: benefic
+    - house: [7, 8]
+      empty_or_benefic: true
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.36.04
+  text: {mr: बलवान नवमेश केंद्रात आणि लग्नेश बलवान असल्याचा लक्ष्मी योग विपुल धनाला अनुकूल असतो., hi: बलवान नवमेश केंद्र में और लग्नेश बलवान होने का लक्ष्मी योग भरपूर धन के अनुकूल है।, en: 'Lakshmi yoga, a strong ninth lord in an angle with a strong lagna lord, favours ample wealth.'}
+  source: {work: BPHS, chapter: '36', verses: 27-28, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 9
+    lord_in: [1, 4, 7, 10]
+    lord_dignity: [own, exalted, moolatrikona]
+    also: {house: 1, lord_strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.36.05
+  text: {mr: धनेश व नवमेशांच्या अदलाबदलीचा खड्ग योग भाग्य व कौशल्याला अनुकूल असतो., hi: धनेश व नवमेश के परिवर्तन का खड्ग योग भाग्य व कौशल के अनुकूल है।, en: 'Khadga yoga, an exchange between second and ninth lords, favours fortune and skill.'}
+  source: {work: BPHS, chapter: '36', verses: 25-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    lords_exchange: [2, 9]
+    also:
+      house: 1
+      lord_in: [1, 4, 5, 7, 9, 10]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.36.06
+  text: {mr: 'काहल योग ऊर्जा, धाडस आणि थोड्या लोकांवरील नेतृत्व देतो.', hi: 'काहल योग ऊर्जा, साहस और कुछ लोगों पर नेतृत्व देता है।', en: 'Kahala yoga gives energy, daring and a small command over others.'}
+  source: {work: BPHS, chapter: '36', verses: 9-10, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    any:
+    - lords_mutual_kendra: [4, jupiter]
+      also: {house: 1, lord_strength: strong}
+    - all:
+      - house: 4
+        lord_dignity: [own, exalted]
+      - lords_joined: [4, 10]
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.36.07
+  text: {mr: 'धनेश, सप्तमेश किंवा लग्नेशापासून ठरलेल्या स्थानी शुभ ग्रह असल्याचे हरि-हर-ब्रह्म योग विद्या व धनाला अनुकूल असतात.', hi: 'धनेश, सप्तमेश या लग्नेश से निर्धारित स्थानों में शुभ ग्रह के हरि-हर-ब्रह्म योग विद्या व धन के अनुकूल हैं।', en: 'Hari, Hara or Brahma yoga, benefics in set places counted from the second, seventh or lagna lord, favour learning and wealth.'}
+  source: {work: BPHS, chapter: '36', verses: 35-36, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {trimurti: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.36.08
+  text: {mr: लग्नेश गोपुरांशात असल्यास धनधान्याला अनुकूलता मिळते., hi: लग्नेश गोपुरांश में हो तो धन-धान्य के अनुकूल है।, en: A lagna lord in the Gopura division grade favours wealth and grain.}
+  source: {work: BPHS, chapter: '36', verses: 38-39, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 1, lord_vaisheshikamsa: gopura}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.37.01
+  text: {mr: 'रविपासून आपोक्लिम स्थानी चंद्र धन, बुद्धी आणि कौशल्याला अनुकूल असतो.', hi: 'सूर्य से आपोक्लिम में चंद्र धन, बुद्धि और कौशल के अनुकूल है।', en: 'The Moon in an apoklima from the Sun favours wealth, mind and skill.'}
+  source: {work: BPHS, chapter: '37', verses: '1', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    planet: moon
+    house_from_sun: [3, 6, 9, 12]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.37.02
+  text: {mr: रविपासून केंद्रात चंद्र धन आणि कौशल्य अल्प देतो., hi: सूर्य से केंद्र में चंद्र धन और कौशल थोड़ा देता है।, en: The Moon in an angle from the Sun gives only small measure of wealth and skill.}
+  source: {work: BPHS, chapter: '37', verses: '1', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    planet: moon
+    house_from_sun: [1, 4, 7, 10]
+  domain: wealth_gain
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.37.03
+  text: {mr: चंद्रापासून सहा-सात-आठव्यातील शुभ ग्रहांचा अधियोग बळानुसार उच्च पद देतो., hi: चंद्र से छठे-सातवें-आठवें में शुभ ग्रहों का अधियोग बल के अनुसार ऊँचा पद देता है।, en: 'Benefics in the sixth, seventh and eighth from the Moon form Adhi yoga of high office, by their strength.'}
+  source: {work: BPHS, chapter: '37', verses: '5', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [6, 7, 8]
+    from: moon
+    occupant: benefic
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.37.04
+  text: {mr: चंद्रापासून उपचय स्थानी जितके शुभ ग्रह जास्त तितकी धनाला अनुकूलता., hi: 'चंद्र से उपचय भावों में जितने अधिक शुभ ग्रह, उतना धन के अनुकूल।', en: 'Benefics in growth houses from the Moon support wealth, more with each one.'}
+  source: {work: BPHS, chapter: '37', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {benefics_upachaya_from_moon: '>=2'}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.37.05
+  text: {mr: 'चंद्राच्या बाजूला ग्रह असल्याचे सुनफा, अनफा, दुरुधरा योग धन, कीर्ती व सुखाला अनुकूल असतात.', hi: 'चंद्र के पास ग्रह होने के सुनफा, अनफा, दुरुधरा योग धन, यश व सुख के अनुकूल हैं।', en: 'Sunapha, Anapha or Durudhara yoga, planets beside the Moon, favour wealth, fame and comforts.'}
+  source: {work: BPHS, chapter: '37', verses: 7-10, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    lunar_yoga: [sunapha, anapha, duradhara]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.37.06
+  text: {mr: आधार नसलेल्या चंद्राचा केमद्रुम योग धन व विद्येतील अडचणीचा इशारा देतो., hi: सहारा रहित चंद्र का केमद्रुम योग धन व विद्या में कठिनाई की चेतावनी देता है।, en: 'Kemadruma yoga, an unsupported Moon, warns of hardship with money and learning.'}
+  source: {work: BPHS, chapter: '37', verses: 11-13, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {lunar_yoga: kemadruma}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.38.01
+  text: {mr: 'रविशेजारील शुभ ग्रहांचे वोशी किंवा उभयचरी योग कौशल्य, विद्या आणि प्रतिष्ठेला अनुकूल असतात.', hi: 'सूर्य के पास शुभ ग्रहों के वोशि या उभयचरी योग कौशल, विद्या और प्रतिष्ठा के अनुकूल हैं।', en: 'Vosi or Ubhayachari yoga by benefics beside the Sun favours skill, learning and standing.'}
+  source: {work: BPHS, chapter: '38', verses: 1-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    solar_yoga: [vosi, ubhayachari]
+    by: benefic
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.38.02
+  text: {mr: 'शुभ ग्रहांचा वेशी योग सत्यप्रिय, समाधानी स्वभाव देतो पण धन अल्प देतो.', hi: 'शुभ ग्रहों का वेशि योग सत्यप्रिय, संतोषी स्वभाव देता है पर धन थोड़ा देता है।', en: 'Vesi yoga by benefics gives a truthful, contented nature but only slight wealth.'}
+  source: {work: BPHS, chapter: '38', verses: 2-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {solar_yoga: vesi, by: benefic}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.39.01
+  text: {mr: लग्नेश व पंचमेशांची अदलाबदल कीर्ती देणारा महाराजयोग घडवते., hi: लग्नेश व पंचमेश का परिवर्तन यश देने वाला महाराजयोग बनाता है।, en: An exchange of lagna and fifth lords forms a great raja yoga of name.}
+  source: {work: BPHS, chapter: '39', verses: 6-7, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    lords_exchange: [1, 5]
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.39.02
+  text: {mr: 'नवमेश व पंचमेश यांची दृष्टी, युती किंवा समोरासमोरची स्थिती उच्च पदाला अनुकूल असते.', hi: 'नवमेश व पंचमेश की दृष्टि, युति या आमने-सामने स्थिति ऊँचे पद के अनुकूल है।', en: 'The ninth and fifth lords aspecting, joining or facing each other favour high position.'}
+  source: {work: BPHS, chapter: '39', verses: 33-34, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    any:
+    - lords_mutual_aspect: [9, 5]
+    - lords_joined: [9, 5]
+    - lords_opposed: [9, 5]
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.39.03
+  text: {mr: चतुर्थेश-दशमेश अदलाबदल त्रिकोणेशांवर दृष्टीसह उच्च पद देते., hi: चतुर्थेश-दशमेश का परिवर्तन त्रिकोणेशों पर दृष्टि सहित ऊँचा पद देता है।, en: A fourth and tenth lord exchange that aspects the trine lords favours high position.}
+  source: {work: BPHS, chapter: '39', verses: '35', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    lords_exchange: [4, 10]
+    also:
+      lords_aspect:
+      - [4, 10]
+      - [5, 9]
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.39.04
+  text: {mr: चतुर्थ किंवा दशमेशाची पंचम-नवमेशाशी युती उच्च पदाला अनुकूल असते., hi: चतुर्थ या दशमेश की पंचम-नवमेश से युति ऊँचे पद के अनुकूल है।, en: A fourth or tenth lord joining a fifth or ninth lord favours high position.}
+  source: {work: BPHS, chapter: '39', verses: 37-38, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    any:
+    - lords_joined: [4, 5]
+    - lords_joined: [10, 5]
+    - lords_joined: [4, 9]
+    - lords_joined: [10, 9]
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.39.05
+  text: {mr: चार किंवा अधिक ग्रहांची दृष्टी असलेला वर्गोत्तम चंद्र मोठ्या पदाला अनुकूल असतो., hi: चार या अधिक ग्रहों से दृष्ट वर्गोत्तम चंद्र बड़े पद के अनुकूल है।, en: A strong vargottama Moon seen by four or more planets favours great position.}
+  source: {work: BPHS, chapter: '39', verses: '42', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {planet: moon, vargottama: true, aspected_by_count: '>=4'}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.39.06
+  text: {mr: उच्च किंवा स्वराशीतील दशमेशाची लग्नावर दृष्टी राजयोग घडवते., hi: उच्च या स्वराशि दशमेश की लग्न पर दृष्टि राजयोग बनाती है।, en: A dignified tenth lord aspecting the lagna forms a raja yoga.}
+  source: {work: BPHS, chapter: '39', verses: '21', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 10
+    lord_dignity: [own, exalted]
+    lord_aspects_house: 1
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.40.01
+  text: {mr: दशमेशाचा अमात्य कारक किंवा त्याच्या राश्याधिपतीशी संबंध वरिष्ठ पदाला अनुकूल असतो., hi: दशमेश का अमात्य कारक या उसके राशि-स्वामी से संबंध वरिष्ठ पद के अनुकूल है।, en: The tenth lord tied to the Amatya Karaka or its dispositor favours a senior official post.}
+  source: {work: BPHS, chapter: '40', verses: '1', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 10
+    lord_with_or_aspected_by: [amk, amk_dispositor]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [government]
+- id: cr.bphs.40.02
+  text: {mr: दहावे-अकरावे पापमुक्त असून लाभेशाची दृष्टी असल्यास प्रमुख पदाला अनुकूलता असते., hi: दसवाँ-ग्यारहवाँ पाप-मुक्त हों और लाभेश की दृष्टि हो तो प्रमुख पद के अनुकूल है।, en: 'Tenth and eleventh free of malefics, with the eleventh seen by its lord, favour a chief''s role.'}
+  source: {work: BPHS, chapter: '40', verses: '2', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - house: 10
+      not:
+        any:
+        - {occupant: malefic}
+        - {aspected_by: malefic}
+    - house: 11
+      lord_aspects_own: true
+      not:
+        any:
+        - {occupant: malefic}
+        - {aspected_by: malefic}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [government]
+- id: cr.bphs.40.03
+  text: {mr: आत्मकारक किंवा अमात्यकारक केंद्र-त्रिकोणात असल्यास अधिकाऱ्यांचा आधार मिळतो., hi: आत्मकारक या अमात्यकारक केंद्र-त्रिकोण में हो तो अधिकारियों का सहारा मिलता है।, en: Atma or Amatya Karaka in an angle or trine favours support from authority.}
+  source: {work: BPHS, chapter: '40', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    karaka: [ak, amk]
+    in_house: [1, 4, 5, 7, 9, 10]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [government]
+- id: cr.bphs.40.04
+  text: {mr: आत्मकारक किंवा आरूढापासून तिसऱ्या-सहाव्यातील पापग्रह लष्करी नेतृत्व दाखवतात., hi: आत्मकारक या आरूढ़ से तीसरे-छठे में पाप ग्रह सैन्य नेतृत्व दिखाते हैं।, en: Malefics in the third and sixth from Atma Karaka or Arudha point to command in armed services.}
+  source: {work: BPHS, chapter: '40', verses: '7', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    from: [ak, al]
+    house: [3, 6]
+    occupant: malefic
+  domain: profession_field
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: [military]
+- id: cr.bphs.40.05
+  text: {mr: लग्नेश-दशमेश अदलाबदल उच्च अधिकाऱ्यांशी दृढ संबंध देते., hi: लग्नेश-दशमेश का परिवर्तन ऊँचे अधिकारियों से गहरा संबंध देता है।, en: An exchange of lagna and tenth lords ties you closely to high authority.}
+  source: {work: BPHS, chapter: '40', verses: '13', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    lords_exchange: [1, 10]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: [government]
+- id: cr.bphs.41.01
+  text: {mr: 'पंचमेश, नवमेश आणि त्यांच्यासोबतचे ग्रह आपल्या दशेत धन देतात.', hi: 'पंचमेश, नवमेश और उनके साथ के ग्रह अपनी दशा में धन देते हैं।', en: 'The fifth and ninth lords, and planets joined with them, give money in their dashas.'}
+  source: {work: BPHS, chapter: '41', verses: '16', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_rules_house: [5, 9]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.41.02
+  text: {mr: पाचव्या व अकराव्या स्थानातील ठरावीक ग्रहांच्या जोड्या महाधनयोग घडवतात., hi: पाँचवें व ग्यारहवें भाव के निश्चित ग्रह-योग महाधनयोग बनाते हैं।, en: A named pairing of fifth and eleventh house planets in their own signs forms a yoga of great riches.}
+  source: {work: BPHS, chapter: '41', verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {dhana_pattern: fifth_eleventh}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.41.03
+  text: {mr: स्वराशीतील लग्नस्थ ग्रहाला ठरावीक दोन ग्रहांचा संबंध धनयोग घडवतो., hi: स्वराशि के लग्नस्थ ग्रह को निश्चित दो ग्रहों का संबंध धनयोग बनाता है।, en: A lagna holding its own lord with two named companions or aspects forms a yoga of wealth.}
+  source: {work: BPHS, chapter: '41', verses: 9-15, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {dhana_pattern: own_sign_lagna}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.41.04
+  text: {mr: केंद्र आणि त्रिकोण स्वामींचा संबंध राजयोग निर्माण करतो., hi: केंद्र और त्रिकोण के स्वामियों का संबंध राजयोग बनाता है।, en: 'A link between a lord of an angle and a lord of a trine creates a raja yoga, also read for wealth.'}
+  source: {work: BPHS, chapter: '41', verses: '28', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {relation: kendra_trikona}
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.42.01
+  text: {mr: लग्नेश व व्ययेश अदलाबदल मारक संबंधासह पैसा हातून जाण्याचा इशारा देते., hi: लग्नेश व व्ययेश का परिवर्तन मारक संबंध सहित धन हाथ से जाने की चेतावनी देता है।, en: Lagna and twelfth lords exchanged under a maraka link warn of money slipping away.}
+  source: {work: BPHS, chapter: '42', verses: '2', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 1
+    lord_in: 12
+    also: {house: 12, lord_in: 1}
+    marak_link: true
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.42.02
+  text: {mr: लग्नेश व षष्ठेश अदलाबदल मारक संबंधासह धनटंचाई दाखवते., hi: लग्नेश व षष्ठेश का परिवर्तन मारक संबंध सहित धन की कमी दिखाता है।, en: Lagna and sixth lords exchanged under a maraka link warn of money shortage.}
+  source: {work: BPHS, chapter: '42', verses: '3', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    lords_exchange: [1, 6]
+    marak_link: true
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.42.03
+  text: {mr: लग्नेश पापयुक्त त्रासदायक स्थानी आणि धनेश दुर्बल असल्यास मोठी आर्थिक ओढ दिसते., hi: लग्नेश पाप-युक्त कठिन भाव में और धनेश निर्बल हो तो भारी आर्थिक तंगी दिखती है।, en: A lagna lord with a malefic in a difficult house and a weak second lord warn of serious money strain.}
+  source: {work: BPHS, chapter: '42', verses: '5', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - house: 1
+      lord_in: [6, 8, 12]
+      lord_with: malefic
+    - house: 2
+      lord_dignity: [enemy, debilitated]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.42.04
+  text: {mr: शुभ दृष्टीशिवाय लग्नेश त्रिक स्वामी किंवा शनीशी जोडल्यास आर्थिक बाजू कमकुवत होते., hi: शुभ दृष्टि बिना लग्नेश त्रिक स्वामी या शनि से जुड़े तो आर्थिक पक्ष कमजोर होता है।, en: A lagna lord tied to a difficult-house lord or Saturn without benefic aspect weakens finances.}
+  source: {work: BPHS, chapter: '42', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 1
+    any:
+    - lord_with_lord_of: [6, 8, 12]
+    - {lord_with: saturn}
+    not: {lord_aspected_by: benefic}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.42.05
+  text: {mr: पंचमेश सहाव्यात व नवमेश बाराव्यात मारक दृष्टीसह धनहानीचा इशारा देतात., hi: पंचमेश छठे और नवमेश बारहवें में मारक दृष्टि सहित धन-हानि की चेतावनी देते हैं।, en: Fifth and ninth lords in the sixth and twelfth under maraka aspect warn of money loss.}
+  source: {work: BPHS, chapter: '42', verses: '7', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {house: 5, lord_in: 6}
+    - {house: 9, lord_in: 12}
+    marak_link: true
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.42.06
+  text: {mr: नवमेश-दशमेश सोडून लग्नातील मारकदृष्ट पापग्रह धन दुबळे करतात., hi: नवमेश-दशमेश के अलावा लग्न के मारक-दृष्ट पाप ग्रह धन कमजोर करते हैं।, en: Malefics other than the ninth and tenth lords in the lagna under maraka influence weaken money.}
+  source: {work: BPHS, chapter: '42', verses: '8', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 1
+    occupant: malefic
+    occupant_not_lord_of: [9, 10]
+    marak_link: true
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.42.07
+  text: {mr: शुभ ग्रह त्रिक स्थानी आणि पापग्रह शुभ स्थानी असल्यास पैशाची तंगी राहू शकते., hi: शुभ ग्रह त्रिक में और पाप ग्रह शुभ भावों में हों तो पैसों की तंगी रह सकती है।, en: Benefics in difficult houses with malefics in the good ones make living costly and money tight.}
+  source: {work: BPHS, chapter: '42', verses: '12', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    benefics_in: [6, 8, 12]
+    malefics_in: [1, 4, 5, 7, 9, 10]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.42.08
+  text: {mr: त्रिक स्वामीसोबतचा आणि त्रिकोणेशाचा आधार नसलेला ग्रह आपल्या दशेत धनाला बाधा आणतो., hi: त्रिक स्वामी के साथ और त्रिकोणेश के सहारे बिना ग्रह अपनी दशा में धन को बाधा देता है।, en: A planet joined with a difficult-house lord and unaided by a trine lord harms money in its dasha.}
+  source: {work: BPHS, chapter: '42', verses: '13', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_with_lord_of: [6, 8, 12]
+    md_aspected_by_trikona_lord: false
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.42.09
+  text: {mr: दुसऱ्यातील मंगळ-शनी युती बचत नष्ट करणारी मानली आहे., hi: दूसरे में मंगल-शनि की युति बचत नष्ट करने वाली मानी गई है।, en: Mars and Saturn together in the second tend to destroy savings.}
+  source: {work: BPHS, chapter: '42', verses: '16', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {planet: mars, in_house: 2}
+    - {planet: saturn, in_house: 2}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.42.10
+  text: {mr: दुसऱ्यातील मंगळ-शनीवर बुधाची दृष्टी तो इशारा रद्द करून मोठ्या धनाला अनुकूल ठरते., hi: दूसरे के मंगल-शनि पर बुध की दृष्टि वह चेतावनी रद्द कर बड़े धन के अनुकूल होती है।, en: Mercury's aspect on Mars and Saturn in the second cancels that warning and favours great wealth.}
+  source: {work: BPHS, chapter: '42', verses: '16', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    all:
+    - {planet: mars, in_house: 2}
+    - {planet: saturn, in_house: 2}
+    - {planet: mercury, aspects_house: 2}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: [cr.bphs.42.09]
+  fields: []
+- id: cr.bphs.42.11
+  text: {mr: शनीदृष्ट रवि दुसऱ्यात असल्यास धनटंचाईचा इशारा मिळतो., hi: शनि-दृष्ट सूर्य दूसरे में हो तो धन की कमी की चेतावनी है।, en: Sun in the second aspected by Saturn warns of money shortage.}
+  source: {work: BPHS, chapter: '42', verses: '17', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {planet: sun, in_house: 2, aspected_by: saturn}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.42.12
+  text: {mr: शनीदृष्टी नसलेला द्वितीयस्थ रवि धन व कीर्तीला अनुकूल असतो., hi: शनि-दृष्टि रहित दूसरे का सूर्य धन व यश के अनुकूल है।, en: Sun in the second without Saturn's aspect favours riches and fame.}
+  source: {work: BPHS, chapter: '42', verses: '17', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    planet: sun
+    in_house: 2
+    not: {aspected_by: saturn}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.42.13
+  text: {mr: रविदृष्ट शनी दुसऱ्यात असल्यास तोच धनविषयक इशारा लागू होतो., hi: सूर्य-दृष्ट शनि दूसरे में हो तो धन की वही चेतावनी लागू है।, en: Saturn in the second aspected by the Sun carries the same money warning.}
+  source: {work: BPHS, chapter: '42', verses: '18', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {planet: saturn, in_house: 2, aspected_by: sun}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.45.01
+  text: {mr: 'बालादि अवस्थेनुसार ग्रह पाव, अर्धे, पूर्ण, नगण्य किंवा शून्य फळ देतो.', hi: 'बालादि अवस्था के अनुसार ग्रह चौथाई, आधा, पूरा, नगण्य या शून्य फल देता है।', en: 'By Baladi states a planet gives a quarter, half, full, negligible or nil result.'}
+  source: {work: BPHS, chapter: '45', verses: 3-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true}
+  domain: timing
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.45.02
+  text: {mr: 'जागृत ग्रह पूर्ण, स्वप्नावस्थेतील मध्यम आणि सुप्त ग्रह शून्य फळ देतो.', hi: 'जाग्रत ग्रह पूरा, स्वप्न अवस्था वाला मध्यम और सुप्त ग्रह शून्य फल देता है।', en: 'An awake planet gives full, a dreaming one medium and a sleeping one nil result.'}
+  source: {work: BPHS, chapter: '45', verses: 5-6, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true}
+  domain: timing
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.45.03
+  text: {mr: 'दहाव्यातील लज्जित, क्षुधित किंवा क्षोभित ग्रह कामात वारंवार त्रास देतो.', hi: 'दसवें में लज्जित, क्षुधित या क्षोभित ग्रह काम में बार-बार कष्ट देता है।', en: 'A planet in the tenth in a shamed, hungry or agitated state brings repeated trouble at work.'}
+  source: {work: BPHS, chapter: '45', verses: 19-23, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: 10
+    occupant_avastha: [lajjita, kshudhita, kshobhita]
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.45.04
+  text: {mr: क्षुधित किंवा क्षोभित ग्रह बसलेल्या धन-व्यवहाराच्या स्थानाची हानी करतो., hi: क्षुधित या क्षोभित ग्रह जिस धन या लेन-देन भाव में हो उसे बिगाड़ता है।, en: 'A hungry or agitated planet spoils the house it sits in, here the money and dealing houses.'}
+  source: {work: BPHS, chapter: '45', verses: 11-18, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    house: [2, 7, 11]
+    occupant_avastha: [kshudhita, kshobhita]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.45.05
+  text: {mr: 'गर्वित अवस्थेतील ग्रह कौशल्य, धन आणि व्यवसायवृद्धीला अनुकूल असतो.', hi: 'गर्वित अवस्था का ग्रह कौशल, धन और व्यापार-वृद्धि के अनुकूल है।', en: 'A proud (exalted or mooltrikona) planet favours skill, money and improvement in business.'}
+  source: {work: BPHS, chapter: '45', verses: 24-29, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {planet_avastha: garvita}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.45.06
+  text: {mr: 'मुदित अवस्थेतील ग्रह घर, सुख आणि विद्येला अनुकूल असतो.', hi: 'मुदित अवस्था का ग्रह घर, सुख और विद्या के अनुकूल है।', en: 'A delighted planet favours home, comforts and learning.'}
+  source: {work: BPHS, chapter: '45', verses: 24-29, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {planet_avastha: mudita}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.45.07
+  text: {mr: क्षोभित ग्रह आर्थिक धक्के आणि अधिकाऱ्यांच्या नाराजीने आवकेत अडथळा आणतो., hi: क्षोभित ग्रह आर्थिक झटके और अधिकारियों की नाराज़गी से आय में रुकावट लाता है।, en: An agitated planet brings money setbacks and blocks income through official displeasure.}
+  source: {work: BPHS, chapter: '45', verses: 24-29, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {planet_avastha: kshobhita}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.45.08
+  text: {mr: क्षुधित ग्रह आर्थिक अडचण आणि विरोधकांचा त्रास देतो., hi: क्षुधित ग्रह आर्थिक परेशानी और विरोधियों का कष्ट देता है।, en: A hungry planet brings financial distress and trouble from rivals.}
+  source: {work: BPHS, chapter: '45', verses: 24-29, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {planet_avastha: kshudhita}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.45.09
+  text: {mr: तृषित ग्रह आप्तांमुळे धनहानी करू शकतो., hi: तृषित ग्रह के कारण अपने ही लोगों से धन-हानि हो सकती है।, en: A thirsty planet can lose money through one's own people.}
+  source: {work: BPHS, chapter: '45', verses: 24-29, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {planet_avastha: trushita}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.28.01
+  text: {mr: इष्ट फल ग्रहाची शुभ बाजू आणि कष्ट फल (साठ वजा इष्ट) अशुभ बाजू मोजते., hi: इष्ट फल ग्रह का शुभ पक्ष और कष्ट फल (साठ घटा इष्ट) अशुभ पक्ष नापता है।, en: Ishta phala measures a planet's helpful side and Kashta phala (sixty minus Ishta) its hard side.}
+  source: {work: BPHS, chapter: '28', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true}
+  domain: timing
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.28.02
+  text: {mr: दशमेश याचे इष्ट बळ कष्टापेक्षा जास्त असल्यास त्याची दशा व स्थान शुभ फळ देतात., hi: दशमेश का इष्ट बल कष्ट से अधिक हो तो उसकी दशा और भाव शुभ फल देते हैं।, en: 'Where Ishta outweighs Kashta for the tenth lord, its dasha and house turn out well.'}
+  source: {work: BPHS, chapter: '28', verses: 11-12, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_ishta_gt_kashta: true}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.28.03
+  text: {mr: दशमेश याचे कष्ट बळ इष्टापेक्षा जास्त असल्यास त्याची दशा व स्थान कठीण फळ देतात., hi: दशमेश का कष्ट बल इष्ट से अधिक हो तो उसकी दशा और भाव कठिन फल देते हैं।, en: 'Where Kashta outweighs Ishta for the tenth lord, its dasha and house give harder results.'}
+  source: {work: BPHS, chapter: '28', verses: 11-12, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, lord_ishta_gt_kashta: false}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.28.04
+  text: {mr: सप्तमेश याचे इष्ट बळ कष्टापेक्षा जास्त असल्यास त्याची दशा व स्थान शुभ फळ देतात., hi: सप्तमेश का इष्ट बल कष्ट से अधिक हो तो उसकी दशा और भाव शुभ फल देते हैं।, en: 'Where Ishta outweighs Kashta for the seventh lord, its dasha and house turn out well.'}
+  source: {work: BPHS, chapter: '28', verses: 11-12, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 7, lord_ishta_gt_kashta: true}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.28.05
+  text: {mr: सप्तमेश याचे कष्ट बळ इष्टापेक्षा जास्त असल्यास त्याची दशा व स्थान कठीण फळ देतात., hi: सप्तमेश का कष्ट बल इष्ट से अधिक हो तो उसकी दशा और भाव कठिन फल देते हैं।, en: 'Where Kashta outweighs Ishta for the seventh lord, its dasha and house give harder results.'}
+  source: {work: BPHS, chapter: '28', verses: 11-12, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 7, lord_ishta_gt_kashta: false}
+  domain: trade
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.28.06
+  text: {mr: लाभेश याचे इष्ट बळ कष्टापेक्षा जास्त असल्यास त्याची दशा व स्थान शुभ फळ देतात., hi: लाभेश का इष्ट बल कष्ट से अधिक हो तो उसकी दशा और भाव शुभ फल देते हैं।, en: 'Where Ishta outweighs Kashta for the eleventh lord, its dasha and house turn out well.'}
+  source: {work: BPHS, chapter: '28', verses: 11-12, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_ishta_gt_kashta: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.28.07
+  text: {mr: लाभेश याचे कष्ट बळ इष्टापेक्षा जास्त असल्यास त्याची दशा व स्थान कठीण फळ देतात., hi: लाभेश का कष्ट बल इष्ट से अधिक हो तो उसकी दशा और भाव कठिन फल देते हैं।, en: 'Where Kashta outweighs Ishta for the eleventh lord, its dasha and house give harder results.'}
+  source: {work: BPHS, chapter: '28', verses: 11-12, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, lord_ishta_gt_kashta: false}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.28.08
+  text: {mr: धनेश याचे इष्ट बळ कष्टापेक्षा जास्त असल्यास त्याची दशा व स्थान शुभ फळ देतात., hi: धनेश का इष्ट बल कष्ट से अधिक हो तो उसकी दशा और भाव शुभ फल देते हैं।, en: 'Where Ishta outweighs Kashta for the second lord, its dasha and house turn out well.'}
+  source: {work: BPHS, chapter: '28', verses: 11-12, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_ishta_gt_kashta: true}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.28.09
+  text: {mr: धनेश याचे कष्ट बळ इष्टापेक्षा जास्त असल्यास त्याची दशा व स्थान कठीण फळ देतात., hi: धनेश का कष्ट बल इष्ट से अधिक हो तो उसकी दशा और भाव कठिन फल देते हैं।, en: 'Where Kashta outweighs Ishta for the second lord, its dasha and house give harder results.'}
+  source: {work: BPHS, chapter: '28', verses: 11-12, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, lord_ishta_gt_kashta: false}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.01
+  text: {mr: धन स्थानात तीसपेक्षा जास्त रेखा असल्यास त्याची फळे वाढतात., hi: धन भाव में तीस से अधिक रेखाएँ हों तो उसके फल बढ़ते हैं।, en: More than thirty points in the second house advance what it stands for.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, sav_at_least: 31}
+  domain: wealth_retention
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.02
+  text: {mr: धन स्थानात पंचवीसपेक्षा कमी रेखा असल्यास त्याची फळे खालावतात., hi: धन भाव में पच्चीस से कम रेखाएँ हों तो उसके फल घटते हैं।, en: Fewer than twenty-five points in the second house damage its effects.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 2, sav_below: 25}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.03
+  text: {mr: व्यापार स्थानात तीसपेक्षा जास्त रेखा असल्यास त्याची फळे वाढतात., hi: व्यापार भाव में तीस से अधिक रेखाएँ हों तो उसके फल बढ़ते हैं।, en: More than thirty points in the seventh house advance what it stands for.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 7, sav_at_least: 31}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.04
+  text: {mr: व्यापार स्थानात पंचवीसपेक्षा कमी रेखा असल्यास त्याची फळे खालावतात., hi: व्यापार भाव में पच्चीस से कम रेखाएँ हों तो उसके फल घटते हैं।, en: Fewer than twenty-five points in the seventh house damage its effects.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 7, sav_below: 25}
+  domain: trade
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.05
+  text: {mr: कर्म स्थानात तीसपेक्षा जास्त रेखा असल्यास त्याची फळे वाढतात., hi: कर्म भाव में तीस से अधिक रेखाएँ हों तो उसके फल बढ़ते हैं।, en: More than thirty points in the tenth house advance what it stands for.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, sav_at_least: 31}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.06
+  text: {mr: कर्म स्थानात पंचवीसपेक्षा कमी रेखा असल्यास त्याची फळे खालावतात., hi: कर्म भाव में पच्चीस से कम रेखाएँ हों तो उसके फल घटते हैं।, en: Fewer than twenty-five points in the tenth house damage its effects.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 10, sav_below: 25}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.07
+  text: {mr: लाभ स्थानात तीसपेक्षा जास्त रेखा असल्यास त्याची फळे वाढतात., hi: लाभ भाव में तीस से अधिक रेखाएँ हों तो उसके फल बढ़ते हैं।, en: More than thirty points in the eleventh house advance what it stands for.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, sav_at_least: 31}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.08
+  text: {mr: लाभ स्थानात पंचवीसपेक्षा कमी रेखा असल्यास त्याची फळे खालावतात., hi: लाभ भाव में पच्चीस से कम रेखाएँ हों तो उसके फल घटते हैं।, en: Fewer than twenty-five points in the eleventh house damage its effects.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 11, sav_below: 25}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.09
+  text: {mr: षष्ठ स्थानात तीसपेक्षा जास्त रेखा असल्यास त्याची फळे वाढतात., hi: षष्ठ भाव में तीस से अधिक रेखाएँ हों तो उसके फल बढ़ते हैं।, en: More than thirty points in the sixth house advance what it stands for.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 6, sav_at_least: 31}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.10
+  text: {mr: षष्ठ स्थानात पंचवीसपेक्षा कमी रेखा असल्यास त्याची फळे खालावतात., hi: षष्ठ भाव में पच्चीस से कम रेखाएँ हों तो उसके फल घटते हैं।, en: Fewer than twenty-five points in the sixth house damage its effects.}
+  source: {work: BPHS, chapter: '72', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {house: 6, sav_below: 25}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.72.11
+  text: {mr: 'अकरावे दहाव्यापेक्षा जास्त, बारावे अकराव्यापेक्षा कमी आणि लग्नात सर्वाधिक रेखा धनसुखाला अनुकूल असतात.', hi: 'ग्यारहवाँ दसवें से अधिक, बारहवाँ ग्यारहवें से कम और लग्न में सर्वाधिक रेखाएँ धन-सुख के अनुकूल हैं।', en: 'Eleventh above tenth, twelfth below eleventh and the lagna highest in points favour wealth and comfort.'}
+  source: {work: BPHS, chapter: '72', verses: 7-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {sav_pattern: '11>10,12<11,lagna_max'}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.70.01
+  text: {mr: 'व्यवहार, उपजीविका आणि मित्र यांसाठी बुधाचा अष्टकवर्ग पाहतात.', hi: 'व्यापार, आजीविका और मित्रों के लिए बुध का अष्टकवर्ग देखा जाता है।', en: 'Mercury''s ashtakavarga is the one read for business dealings, livelihood and friends.'}
+  source: {work: BPHS, chapter: '70', verses: 1-6, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true, ashtakavarga_planet: mercury}
+  domain: trade
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.70.02
+  text: {mr: शनीच्या अष्टकवर्गात जास्त रेखा असलेल्या राशींतून शनीचे भ्रमण अनुकूल ठरते., hi: शनि के अष्टकवर्ग में अधिक रेखा वाली राशियों से शनि का गोचर अनुकूल रहता है।, en: Saturn's passage through signs with more points in its own ashtakavarga gives favourable results.}
+  source: {work: BPHS, chapter: '70', verses: 43-44, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {transit: saturn, bav_high: saturn}
+  domain: timing
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.70.03
+  text: {mr: कमी रेखा असलेल्या राशींतील शनीचे भ्रमण अनुकूल नसते., hi: कम रेखा वाली राशियों में शनि का गोचर अनुकूल नहीं होता।, en: Saturn's passage through signs with few points in its ashtakavarga is unhelpful.}
+  source: {work: BPHS, chapter: '70', verses: 43-44, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {transit: saturn, bav_low: saturn}
+  domain: timing
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.47.01
+  text: {mr: 'ग्रहाच्या द्रेष्काणानुसार दशेच्या सुरुवातीला, मध्यात किंवा शेवटी फळ मिळते; वक्री असल्यास क्रम उलटा.', hi: 'ग्रह के द्रेष्काण के अनुसार दशा के आरंभ, मध्य या अंत में फल मिलता है; वक्री हो तो क्रम उलटा।', en: 'A planet gives results at the start, middle or end of its dasha by its drekkana, in reverse order if retrograde.'}
+  source: {work: BPHS, chapter: '47', verses: 3-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {definition: true}
+  domain: timing
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.47.02
+  text: {mr: 'लग्नात, उच्च किंवा स्वराशीतील दशास्वामी दशेची सुरुवात अनुकूल करतो.', hi: 'लग्न, उच्च या स्वराशि का दशानाथ दशा की शुरुआत अनुकूल करता है।', en: 'A dasha lord in the lagna, exalted or in its own sign begins its period favourably.'}
+  source: {work: BPHS, chapter: '47', verses: 5-6, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_start: true
+    any:
+    - {md_in_house: 1}
+    - md_dignity: [exalted, own]
+  domain: timing
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.47.03
+  text: {mr: 'त्रिक स्थानी, नीच किंवा शत्रुराशीतील दशास्वामी दशेची सुरुवात कठीण करतो.', hi: 'त्रिक भाव, नीच या शत्रु राशि का दशानाथ दशा की शुरुआत कठिन करता है।', en: 'A dasha lord in a difficult house, debilitated or in an enemy sign begins its period poorly.'}
+  source: {work: BPHS, chapter: '47', verses: 5-6, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_start: true
+    any:
+    - md_in_house: [6, 8, 12]
+    - md_dignity: [debilitated, enemy]
+  domain: timing
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.47.04
+  text: {mr: 'चांगल्या स्थितीतील बुधाची दशा धन, कीर्ती आणि व्यवसायात नफा देते.', hi: 'अच्छी स्थिति वाले बुध की दशा धन, यश और व्यापार में लाभ देती है।', en: 'A well placed Mercury dasha brings money, reputation and profit in business.'}
+  source: {work: BPHS, chapter: '47', verses: 62-65, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mercury
+    any:
+    - md_dignity: [exalted, own, friend]
+    - md_in_house: [5, 9, 11]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.47.05
+  text: {mr: बुधदशेचा सुरुवातीचा भाग लाभ आणि विद्या देणारा असतो., hi: बुध की दशा का आरंभिक भाग लाभ और विद्या देता है।, en: The opening part of Mercury's dasha tends to bring gain and learning.}
+  source: {work: BPHS, chapter: '47', verses: 66-70, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {md: mercury}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.47.06
+  text: {mr: बुधदशेचा शेवटचा भाग त्रासदायक मानला आहे; तेव्हा नवीन जोखीम टाळा., hi: बुध की दशा का अंतिम भाग कष्टकारी माना गया है; तब नया जोखिम टालें।, en: 'The closing part of Mercury''s dasha is read as distressful, so hold back fresh risk then.'}
+  source: {work: BPHS, chapter: '47', verses: 66-70, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {md: mercury}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.47.07
+  text: {mr: पीडित गुरूची दशा सुरुवातीलाच प्रतिकूल फळ देते., hi: पीड़ित गुरु की दशा केवल आरंभ में प्रतिकूल फल देती है।, en: An afflicted Jupiter dasha gives unfavourable results only at its start.}
+  source: {work: BPHS, chapter: '47', verses: 49-51, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: jupiter
+    any:
+    - {md_dignity: debilitated}
+    - {md_combust: true}
+    - md_in_house: [6, 8]
+    - {md_with: malefic}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.47.08
+  text: {mr: त्याच दशेच्या उत्तरार्धात धनलाभ आणि अधिकृत मान्यता मिळते., hi: उसी दशा के उत्तरार्ध में धन-लाभ और सरकारी मान्यता मिलती है।, en: Later in that dasha there is gain of money and official recognition.}
+  source: {work: BPHS, chapter: '47', verses: 49-51, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: jupiter
+    any:
+    - {md_dignity: debilitated}
+    - {md_combust: true}
+    - md_in_house: [6, 8]
+    - {md_with: malefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.47.09
+  text: {mr: 'पीडित राहूदशा सुरुवातीला धनहानी, मध्यात थोडा दिलासा आणि शेवटी पुन्हा त्रास देते.', hi: 'पीड़ित राहु की दशा आरंभ में धन-हानि, मध्य में राहत और अंत में फिर कष्ट देती है।', en: 'An afflicted Rahu dasha loses money at its start, eases midway and troubles again at the end.'}
+  source: {work: BPHS, chapter: '47', verses: 40-43, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: rahu
+    any:
+    - md_in_house: [8, 12]
+    - {md_with: malefic}
+    - {md_dignity: debilitated}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.47.10
+  text: {mr: बलवान रविदशा धन आणि शासकीय मान देते., hi: बलवान सूर्य दशा धन और सरकारी सम्मान देती है।, en: A strong Sun dasha brings wealth and honour from government.}
+  source: {work: BPHS, chapter: '47', verses: 7-11, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: sun
+    any:
+    - md_dignity: [own, exalted]
+    - md_in_house: [1, 4, 7, 10, 11]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.47.11
+  text: {mr: दुर्बल रविदशा अधिकाऱ्यांशी तणाव आणि धनहानी आणते., hi: निर्बल सूर्य दशा अधिकारियों से तनाव और धन-हानि लाती है।, en: A weak Sun dasha brings friction with authority and loss of money.}
+  source: {work: BPHS, chapter: '47', verses: 12-15, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: sun
+    any:
+    - {md_dignity: debilitated}
+    - md_in_house: [6, 8, 12]
+    - {md_with: malefic}
+  domain: job
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.47.12
+  text: {mr: क्षीण किंवा नीच चंद्राची दशा पैसा घटवते., hi: क्षीण या नीच चंद्र की दशा धन घटाती है।, en: A waning or debilitated Moon dasha drains money.}
+  source: {work: BPHS, chapter: '47', verses: 23-26, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: moon
+    any:
+    - {md_dignity: debilitated}
+    - {moon_waxing: false}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.47.13
+  text: {mr: 'तिसऱ्या-अकराव्यातील बलवान शनीची दशा पद, नाव आणि मालमत्ता देते.', hi: 'तीसरे-ग्यारहवें के बलवान शनि की दशा पद, नाम और संपत्ति देती है।', en: 'A dignified Saturn in the third or eleventh gives rank, name and property in its dasha.'}
+  source: {work: BPHS, chapter: '47', verses: 53-56, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: saturn
+    md_dignity: [exalted, own, friend]
+    md_in_house: [3, 11]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.47.14
+  text: {mr: त्रिक स्थानी शुक्राची दशा व्यवसायात तोटा आणते., hi: त्रिक भाव के शुक्र की दशा व्यापार में घाटा लाती है।, en: A Venus dasha with Venus in a difficult house brings losses in business.}
+  source: {work: BPHS, chapter: '47', verses: 83-84, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: venus
+    md_in_house: [6, 8, 12]
+  domain: trade
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.48.01
+  text: {mr: उच्च आणि शुभ स्थानी दशमेशाची दशा अनुकूल असते., hi: उच्च और शुभ भाव के दशमेश की दशा अनुकूल होती है।, en: The tenth lord's dasha is favourable when it is exalted in a good house.}
+  source: {work: BPHS, chapter: '48', verses: '1', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_rules_house: 10
+    md_dignity: exalted
+    md_in_house: [1, 2, 4, 5, 7, 9, 10, 11]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.48.02
+  text: {mr: नीच आणि त्रिक स्थानी दशमेशाची दशा प्रतिकूल असते., hi: नीच और त्रिक भाव के दशमेश की दशा प्रतिकूल होती है।, en: The tenth lord's dasha is adverse when it is debilitated in a difficult house.}
+  source: {work: BPHS, chapter: '48', verses: '1', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_rules_house: 10
+    md_dignity: debilitated
+    md_in_house: [6, 8, 12]
+  domain: job
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.48.03
+  text: {mr: नवमेशाच्या दशेत अनपेक्षित धनलाभ आणि विद्येत प्रगती होऊ शकते., hi: नवमेश की दशा में अचानक धन-लाभ और विद्या में प्रगति हो सकती है।, en: The ninth lord's dasha can bring unexpected gains and progress in learning.}
+  source: {work: BPHS, chapter: '48', verses: 5-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {md_rules_house: 9}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.48.04
+  text: {mr: दशमेशाच्या दशेत अधिकाऱ्यांकडून मान्यता मिळते., hi: दशमेश की दशा में अधिकारियों से मान्यता मिलती है।, en: The tenth lord's dasha brings recognition from authority.}
+  source: {work: BPHS, chapter: '48', verses: 5-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {md_rules_house: 10}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.48.05
+  text: {mr: लाभेशाच्या दशेत धनलाभात अडथळे येऊ शकतात., hi: लाभेश की दशा में धन-लाभ में रुकावटें आ सकती हैं।, en: The eleventh lord's own dasha can put obstacles in the way of gains.}
+  source: {work: BPHS, chapter: '48', verses: 5-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {md_rules_house: 11}
+  domain: wealth_gain
+  polarity: weakening
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.48.06
+  text: {mr: तृतीय किंवा षष्ठेशाची दशा प्रतिकूल व स्पर्धकांची असते., hi: तीसरे या छठे के स्वामी की दशा प्रतिकूल और प्रतिस्पर्धा वाली होती है।, en: The dashas of the third or sixth lord are unfavourable and bring rivals.}
+  source: {work: BPHS, chapter: '48', verses: 2-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_rules_house: [3, 6]
+  domain: job
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.48.07
+  text: {mr: त्रिक स्वामीचीही दशा त्रिकोणेशाशी संबंध असल्यास अनुकूल होते., hi: त्रिक स्वामी की दशा भी त्रिकोणेश से जुड़े तो अनुकूल हो जाती है।, en: A difficult-house lord's dasha still turns favourable when it is tied to a trine lord.}
+  source: {work: BPHS, chapter: '48', verses: 14-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_rules_house: [6, 8, 12]
+    md_with_lord_of: [1, 5, 9]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.48.08
+  text: {mr: अदलाबदल केलेले लग्नेश-दशमेश आपल्या दशेत मोठे पद देतात., hi: परिवर्तन वाले लग्नेश-दशमेश अपनी दशा में बड़ा पद देते हैं।, en: Exchanged lagna and tenth lords give a high position in their dashas.}
+  source: {work: BPHS, chapter: '48', verses: 14-17, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_rules_house: [1, 10]
+    lords_exchange: [1, 10]
+  domain: job
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.48.09
+  text: {mr: 'तिसऱ्या, सहाव्या, अकराव्यातील ग्रहांची दशा प्रतिकूल मानली आहे; राहू-केतू तेथे चांगले.', hi: 'तीसरे, छठे, ग्यारहवें के ग्रहों की दशा प्रतिकूल मानी गई है; राहु-केतु वहाँ अच्छे हैं।', en: 'Planets in the third, sixth or eleventh are read as unfavourable in their dashas, though the nodes do well there.'}
+  source: {work: BPHS, chapter: '48', verses: 18-20, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md_in_house: [3, 6, 11]
+    md: [sun, moon, mars, mercury, jupiter, venus, saturn]
+  domain: wealth_gain
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+- id: cr.bphs.48.10
+  text: {mr: 'तिसऱ्या, सहाव्या, अकराव्यातील राहू-केतू आपल्या दशेत शुभ फळ देतात.', hi: 'तीसरे, छठे, ग्यारहवें के राहु-केतु अपनी दशा में शुभ फल देते हैं।', en: 'Rahu or Ketu in the third, sixth or eleventh gives favourable results in its dasha.'}
+  source: {work: BPHS, chapter: '48', verses: 18-20, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: [rahu, ketu]
+    md_in_house: [3, 6, 11]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.53.01
+  text: {mr: चंद्रच्या महादशेतील मंगळच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: चंद्र की महादशा में मंगल की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Moon-Mars period can bring profit in business.}
+  source: {work: BPHS, chapter: '53', verses: 7-8.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: moon
+    ad: mars
+    ad_house_from_lagna: [1, 4, 5, 7, 9, 10]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.53.02
+  text: {mr: चंद्रच्या महादशेतील मंगळच्या अंतर्दशेत व्यवसायात तोट्याचा इशारा आहे; जोखीम मर्यादित ठेवा., hi: चंद्र की महादशा में मंगल की अंतर्दशा व्यापार में घाटे की चेतावनी देती है; जोखिम सीमित रखें।, en: 'Moon-Mars period warns of losses in business, so keep commitments small.'}
+  source: {work: BPHS, chapter: '53', verses: 9-12, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: moon
+    ad: mars
+    any:
+    - ad_house_from_lagna: [6, 8, 12]
+    - ad_with_malefic: true
+      ad_house_from_md: [6, 8, 12]
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.53.03
+  text: {mr: चंद्रच्या महादशेतील शनीच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: चंद्र की महादशा में शनि की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Moon-Saturn period can bring profit in business.}
+  source: {work: BPHS, chapter: '53', verses: 32-34, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: moon
+    ad: saturn
+    any:
+    - ad_house_from_lagna: [1, 4, 5, 7, 9, 10]
+    - ad_dignity: [own, exalted]
+    - {ad_with_benefic: true}
+    - {ad_house_from_lagna: 11, ad_strength: strong}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.53.04
+  text: {mr: चंद्रच्या महादशेतील बुधच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: चंद्र की महादशा में बुध की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Moon-Mercury period can bring profit in business.}
+  source: {work: BPHS, chapter: '53', verses: 39-41, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: moon
+    ad: mercury
+    any:
+    - ad_house_from_lagna: [1, 4, 5, 7, 9, 10]
+    - ad_dignity: [own, exalted]
+      ad_strength: strong
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.54.01
+  text: {mr: मंगळच्या महादशेतील राहूच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: मंगल की महादशा में राहु की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Mars-Rahu period can bring profit in business.}
+  source: {work: BPHS, chapter: '54', verses: 9-10.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mars
+    ad: rahu
+    any:
+    - ad_dignity: [exalted, moolatrikona]
+    - ad_house_from_lagna: [1, 4, 5, 7, 9, 10, 11]
+      ad_with_benefic: true
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.54.02
+  text: {mr: मंगळच्या महादशेतील गुरूच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: मंगल की महादशा में गुरु की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Mars-Jupiter period can bring profit in business.}
+  source: {work: BPHS, chapter: '54', verses: 17-19.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mars
+    ad: jupiter
+    any:
+    - ad_house_from_lagna: [1, 4, 5, 7, 9, 10]
+    - ad_house_from_md: [1, 4, 5, 7, 9, 10, 11]
+    - ad_with_lord_of: [1, 4, 9, 10]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.54.03
+  text: {mr: मंगळच्या महादशेतील रविच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: मंगल की महादशा में सूर्य की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Mars-Sun period can bring profit in business.}
+  source: {work: BPHS, chapter: '54', verses: 64-66, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mars
+    ad: sun
+    any:
+    - ad_dignity: [own, exalted]
+    - ad_house_from_lagna: [1, 4, 5, 7, 9, 10, 11]
+      ad_with_lord_of: [10, 11]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.54.04
+  text: {mr: मंगळाच्या महादशेतील शुक्राच्या अंतर्दशेत मालकाकडून धन आणि मालमत्ता मिळू शकते., hi: मंगल की महादशा में शुक्र की अंतर्दशा नियोक्ता से धन और संपत्ति दे सकती है।, en: Mars-Venus period can bring money from the employer and property.}
+  source: {work: BPHS, chapter: '54', verses: 57-60, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mars
+    ad: venus
+    ad_house_from_md: [2, 5, 9, 11]
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.55.01
+  text: {mr: राहूच्या महादशेतील बुधच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: राहु की महादशा में बुध की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Rahu-Mercury period can bring profit in business.}
+  source: {work: BPHS, chapter: '55', verses: 30-33, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: rahu
+    ad: mercury
+    ad_house_from_lagna: [1, 4, 5, 7, 10]
+    ad_strength: strong
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.55.02
+  text: {mr: राहूच्या महादशेतील शुक्रच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: राहु की महादशा में शुक्र की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Rahu-Venus period can bring profit in business.}
+  source: {work: BPHS, chapter: '55', verses: 48-50.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: rahu
+    ad: venus
+    ad_dignity: [exalted, own]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.56.01
+  text: {mr: गुरूच्या महादशेतील बुधच्या अंतर्दशेत व्यवसायात तोट्याचा इशारा आहे; जोखीम मर्यादित ठेवा., hi: गुरु की महादशा में बुध की अंतर्दशा व्यापार में घाटे की चेतावनी देती है; जोखिम सीमित रखें।, en: 'Jupiter-Mercury period warns of losses in business, so keep commitments small.'}
+  source: {work: BPHS, chapter: '56', verses: 22-22.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {md: jupiter, ad: mercury, ad_aspected_by: mars}
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.56.02
+  text: {mr: गुरूच्या महादशेतील बुधच्या अंतर्दशेत व्यवसायात तोट्याचा इशारा आहे; जोखीम मर्यादित ठेवा., hi: गुरु की महादशा में बुध की अंतर्दशा व्यापार में घाटे की चेतावनी देती है; जोखिम सीमित रखें।, en: 'Jupiter-Mercury period warns of losses in business, so keep commitments small.'}
+  source: {work: BPHS, chapter: '56', verses: 27-28, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: jupiter
+    ad: mercury
+    ad_with_malefic: true
+    ad_house_from_lagna: [6, 8, 12]
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.56.03
+  text: {mr: गुरूच्या महादशेतील केतूच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: गुरु की महादशा में केतु की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Jupiter-Ketu period can bring profit in business.}
+  source: {work: BPHS, chapter: '56', verses: 35-36.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: jupiter
+    ad: ketu
+    ad_house_from_md: [4, 5, 9, 10]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.57.01
+  text: {mr: शनीच्या महादशेतील चंद्रच्या अंतर्दशेत व्यवसायात तोट्याचा इशारा आहे; जोखीम मर्यादित ठेवा., hi: शनि की महादशा में चंद्र की अंतर्दशा व्यापार में घाटे की चेतावनी देती है; जोखिम सीमित रखें।, en: 'Saturn-Moon period warns of losses in business, so keep commitments small.'}
+  source: {work: BPHS, chapter: '57', verses: 46-48.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: saturn
+    ad: moon
+    any:
+    - {moon_waxing: false}
+    - {ad_with_malefic: true}
+    - {ad_dignity: debilitated}
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.57.02
+  text: {mr: त्या कठीण शनी-चंद्र काळातही सुरुवातीला थोडा धनलाभ होतो., hi: उस कठिन शनि-चंद्र काल में भी आरंभ में कुछ धन-लाभ होता है।, en: Even in that hard Saturn-Moon period some money comes at the start.}
+  source: {work: BPHS, chapter: '57', verses: 46-48.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: saturn
+    ad: moon
+    any:
+    - {moon_waxing: false}
+    - {ad_with_malefic: true}
+    - {ad_dignity: debilitated}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.58.01
+  text: {mr: बुधाच्या महादशेतील शुक्राच्या अंतर्दशेत व्यवसायात विशेष लाभ अनुकूल असतो., hi: बुध की महादशा में शुक्र की अंतर्दशा व्यापार में विशेष लाभ के अनुकूल है।, en: Mercury-Venus period favours extraordinary gains in business.}
+  source: {work: BPHS, chapter: '58', verses: 13-15, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mercury
+    ad: venus
+    any:
+    - ad_house_from_lagna: [1, 4, 5, 7, 9, 10]
+    - ad_house_from_md: [1, 4, 5, 7, 9, 10, 11]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.59.01
+  text: {mr: केतूच्या महादशेतील चंद्रच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: केतु की महादशा में चंद्र की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Ketu-Moon period can bring profit in business.}
+  source: {work: BPHS, chapter: '59', verses: 25-28, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: ketu
+    ad: moon
+    any:
+    - ad_dignity: [exalted, own]
+    - ad_house_from_lagna: [1, 2, 4, 5, 7, 9, 10, 11]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.59.02
+  text: {mr: केतूच्या महादशेतील चंद्रच्या अंतर्दशेत व्यवसायात तोट्याचा इशारा आहे; जोखीम मर्यादित ठेवा., hi: केतु की महादशा में चंद्र की अंतर्दशा व्यापार में घाटे की चेतावनी देती है; जोखिम सीमित रखें।, en: 'Ketu-Moon period warns of losses in business, so keep commitments small.'}
+  source: {work: BPHS, chapter: '59', verses: 29-30, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: ketu
+    ad: moon
+    any:
+    - {ad_dignity: debilitated}
+    - ad_house_from_lagna: [6, 8, 12]
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.59.03
+  text: {mr: केतूच्या महादशेतील बुधच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: केतु की महादशा में बुध की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Ketu-Mercury period can bring profit in business.}
+  source: {work: BPHS, chapter: '59', verses: 75-76, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: ketu
+    ad: mercury
+    any:
+    - ad_house_from_lagna: [1, 4, 5, 7, 9, 10]
+    - {ad_house_from_md: 11}
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.60.01
+  text: {mr: शुक्रच्या महादशेतील शुक्रच्या अंतर्दशेत व्यवसायात नफा होऊ शकतो., hi: शुक्र की महादशा में शुक्र की अंतर्दशा व्यापार में लाभ दे सकती है।, en: Venus-Venus period can bring profit in business.}
+  source: {work: BPHS, chapter: '60', verses: 3-6, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: venus
+    ad: venus
+    ad_dignity: [exalted, own]
+  domain: trade
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bphs.60.02
+  text: {mr: शुक्रच्या महादशेतील मंगळच्या अंतर्दशेत व्यवसायात तोट्याचा इशारा आहे; जोखीम मर्यादित ठेवा., hi: शुक्र की महादशा में मंगल की अंतर्दशा व्यापार में घाटे की चेतावनी देती है; जोखिम सीमित रखें।, en: 'Venus-Mars period warns of losses in business, so keep commitments small.'}
+  source: {work: BPHS, chapter: '60', verses: '35', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: venus
+    ad: mars
+    ad_rules_house: [2, 7]
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.60.03
+  text: {mr: शुक्रच्या महादशेतील शनीच्या अंतर्दशेत व्यवसायात तोट्याचा इशारा आहे; जोखीम मर्यादित ठेवा., hi: शुक्र की महादशा में शनि की अंतर्दशा व्यापार में घाटे की चेतावनी देती है; जोखिम सीमित रखें।, en: 'Venus-Saturn period warns of losses in business, so keep commitments small.'}
+  source: {work: BPHS, chapter: '60', verses: 55-57, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: venus
+    ad: saturn
+    any:
+    - ad_house_from_lagna: [8, 11, 12]
+    - ad_house_from_md: [8, 11, 12]
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.60.04
+  text: {mr: शुक्रच्या महादशेतील बुधच्या अंतर्दशेत व्यवसायात तोट्याचा इशारा आहे; जोखीम मर्यादित ठेवा., hi: शुक्र की महादशा में बुध की अंतर्दशा व्यापार में घाटे की चेतावनी देती है; जोखिम सीमित रखें।, en: 'Venus-Mercury period warns of losses in business, so keep commitments small.'}
+  source: {work: BPHS, chapter: '60', verses: 63-65, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: venus
+    ad: mercury
+    any:
+    - ad_house_from_md: [6, 8, 12]
+    - {ad_strength: mild}
+    - {ad_with_malefic: true}
+  domain: trade
+  polarity: weakening
+  weight: 3
+  cancels: []
+  fields: []
+- id: cr.bphs.60.05
+  text: {mr: दुर्बल शुक्र-बुध काळातही सुरुवातीला थोडे चांगले आणि मध्यात मध्यम फळ मिळते., hi: कमजोर शुक्र-बुध काल में भी आरंभ में कुछ अच्छे और मध्य में मध्यम फल मिलते हैं।, en: A weak Venus-Mercury period still gives some good results at its start and moderate ones midway.}
+  source: {work: BPHS, chapter: '60', verses: 63-65, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: venus
+    ad: mercury
+    any:
+    - ad_house_from_md: [6, 8, 12]
+    - {ad_strength: mild}
+    - {ad_with_malefic: true}
+  domain: trade
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.60.06
+  text: {mr: शुक्राच्या महादशेतील केतूच्या अंतर्दशेत सुरुवातीपासूनच व्यवसायात मोठे लाभ होऊ शकतात., hi: शुक्र की महादशा में केतु की अंतर्दशा आरंभ से ही पेशे में बड़े लाभ दे सकती है।, en: Venus-Ketu period can give unusual gains in profession from the very start.}
+  source: {work: BPHS, chapter: '60', verses: 67-68, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: venus
+    ad: ketu
+    any:
+    - ad_dignity: [exalted, own]
+    - {ad_with_yogakaraka: true}
+  domain: job
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.52.01
+  text: {mr: 'रवि-बुध: सुरुवात कठीण असते.', hi: 'सूर्य-बुध: आरंभ कठिन होता है।', en: 'Sun-Mercury: the opening is difficult.'}
+  source: {work: BPHS, chapter: '52', verses: 54-57, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: sun
+    ad: mercury
+    ad_house_from_md: [6, 8, 12]
+  domain: job
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.52.02
+  text: {mr: 'रवि-बुध: मध्यकाळ काही चांगली फळे देतो.', hi: 'सूर्य-बुध: मध्य भाग कुछ अच्छे फल देता है।', en: 'Sun-Mercury: the middle brings some good results.'}
+  source: {work: BPHS, chapter: '52', verses: 54-57, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: sun
+    ad: mercury
+    ad_house_from_md: [6, 8, 12]
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: middle
+- id: cr.bphs.52.03
+  text: {mr: 'रवि-बुध: शेवटी अधिकाऱ्यांची नाराजी आणि दूर जावे लागण्याची शक्यता असते.', hi: 'सूर्य-बुध: अंत में अधिकारी की नाराज़गी और दूर भेजे जाने का जोखिम रहता है।', en: 'Sun-Mercury: the close risks displeasure of authority and being sent away.'}
+  source: {work: BPHS, chapter: '52', verses: 54-57, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: sun
+    ad: mercury
+    ad_house_from_md: [6, 8, 12]
+  domain: job
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.52.04
+  text: {mr: 'रवि-शुक्र: साधारण सुरुवातीनंतर मधला काळ चांगला जातो.', hi: 'सूर्य-शुक्र: साधारण आरंभ के बाद बीच का समय अच्छा रहता है।', en: 'Sun-Venus: the middle stretch is good after a moderate start.'}
+  source: {work: BPHS, chapter: '52', verses: 69-73, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: sun
+    ad: venus
+    ad_house_from_md: [6, 8, 12]
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: middle
+- id: cr.bphs.52.05
+  text: {mr: 'रवि-शुक्र: शेवटी प्रतिष्ठा आणि पदाला धक्का बसू शकतो.', hi: 'सूर्य-शुक्र: अंत में प्रतिष्ठा और पद को धक्का लग सकता है।', en: 'Sun-Venus: the close can cost reputation and position.'}
+  source: {work: BPHS, chapter: '52', verses: 69-73, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: sun
+    ad: venus
+    ad_house_from_md: [6, 8, 12]
+  domain: job
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.53.05
+  text: {mr: 'चंद्र-केतू: सुरुवातीला थोडे धन जाते.', hi: 'चंद्र-केतु: आरंभ में कुछ धन जाता है।', en: 'Moon-Ketu: some money is lost early.'}
+  source: {work: BPHS, chapter: '53', verses: 47-48, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: moon
+    ad: ketu
+    any:
+    - ad_house_from_lagna: [1, 3, 4, 5, 7, 9, 10]
+      ad_strength: strong
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.53.06
+  text: {mr: 'चंद्र-केतू: पुढे गोष्टी सुरळीत होतात.', hi: 'चंद्र-केतु: आगे चलकर काम ठीक हो जाते हैं।', en: 'Moon-Ketu: later matters come right.'}
+  source: {work: BPHS, chapter: '53', verses: 47-48, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: moon
+    ad: ketu
+    any:
+    - ad_house_from_lagna: [1, 3, 4, 5, 7, 9, 10]
+      ad_strength: strong
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: middle
+- id: cr.bphs.54.05
+  text: {mr: 'मंगळ-केतू: सुरुवातीला लाभ थोडा असतो.', hi: 'मंगल-केतु: आरंभ में लाभ थोड़ा होता है।', en: 'Mars-Ketu: gains are small at first.'}
+  source: {work: BPHS, chapter: '54', verses: 48-49.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mars
+    ad: ketu
+    any:
+    - ad_house_from_lagna: [1, 3, 4, 5, 7, 9, 10, 11]
+    - {ad_with_benefic: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.54.06
+  text: {mr: 'मंगळ-केतू: पुढच्या काळात लाभ मोठा होतो.', hi: 'मंगल-केतु: आगे लाभ बड़ा होता है।', en: 'Mars-Ketu: gains grow larger later.'}
+  source: {work: BPHS, chapter: '54', verses: 48-49.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mars
+    ad: ketu
+    any:
+    - ad_house_from_lagna: [1, 3, 4, 5, 7, 9, 10, 11]
+    - {ad_with_benefic: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.56.04
+  text: {mr: 'गुरू-बुध: सुरुवातीला धन आणि सुख मिळते.', hi: 'गुरु-बुध: आरंभ में धन और सुख मिलता है।', en: 'Jupiter-Mercury: money and comforts come early.'}
+  source: {work: BPHS, chapter: '56', verses: 29-29.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {md: jupiter, ad: mercury, ad_with_malefic: true, ad_aspected_by: benefic}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.56.05
+  text: {mr: 'गुरू-बुध: शेवटाकडे धनहानी होते.', hi: 'गुरु-बुध: अंत की ओर धन-हानि होती है।', en: 'Jupiter-Mercury: money is lost towards the close.'}
+  source: {work: BPHS, chapter: '56', verses: 29-29.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when: {md: jupiter, ad: mercury, ad_with_malefic: true, ad_aspected_by: benefic}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.56.06
+  text: {mr: 'गुरू-मंगळ: सुरुवातीचा भाग सर्वांत कठीण असतो.', hi: 'गुरु-मंगल: आरंभ का भाग सबसे कठिन होता है।', en: 'Jupiter-Mars: the opening is the hardest part.'}
+  source: {work: BPHS, chapter: '56', verses: 69-71, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: jupiter
+    ad: mars
+    any:
+    - ad_house_from_md: [8, 12]
+    - {ad_dignity: debilitated, ad_with_malefic: true}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.56.07
+  text: {mr: 'गुरू-मंगळ: पुढे ताण कमी होतो.', hi: 'गुरु-मंगल: आगे तनाव घटता है।', en: 'Jupiter-Mars: the strain eases later.'}
+  source: {work: BPHS, chapter: '56', verses: 69-71, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: jupiter
+    ad: mars
+    any:
+    - ad_house_from_md: [8, 12]
+    - {ad_dignity: debilitated, ad_with_malefic: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.57.03
+  text: {mr: 'शनी-शनी: सुरुवातीला त्रास होतो.', hi: 'शनि-शनि: आरंभ में कष्ट आता है।', en: 'Saturn-Saturn: trouble comes at the start.'}
+  source: {work: BPHS, chapter: '57', verses: 4-5.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: saturn
+    ad: saturn
+    any:
+    - ad_house_from_lagna: [8, 12]
+    - {ad_dignity: debilitated, ad_with_malefic: true}
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.57.04
+  text: {mr: 'शनी-शनी: शेवटचा भाग हितकारक ठरतो.', hi: 'शनि-शनि: अंतिम भाग हितकारी रहता है।', en: 'Saturn-Saturn: the last part gives helpful results.'}
+  source: {work: BPHS, chapter: '57', verses: 4-5.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: saturn
+    ad: saturn
+    any:
+    - ad_house_from_lagna: [8, 12]
+    - {ad_dignity: debilitated, ad_with_malefic: true}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.57.05
+  text: {mr: 'शनी-बुध: आधी धन आणि नेतृत्व मिळते.', hi: 'शनि-बुध: पहले धन और नेतृत्व मिलता है।', en: 'Saturn-Mercury: gain of money and leadership comes first.'}
+  source: {work: BPHS, chapter: '57', verses: 12-14.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: saturn
+    ad: mercury
+    any:
+    - ad_house_from_lagna: [6, 8, 12]
+    - ad_house_from_md: [6, 8, 12]
+    - ad_with: [sun, mars, rahu]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.57.06
+  text: {mr: 'शनी-बुध: मध्य आणि शेवटच्या भागात उपक्रम अपयशी ठरू शकतात.', hi: 'शनि-बुध: मध्य और अंतिम भाग में उपक्रम विफल हो सकते हैं।', en: 'Saturn-Mercury: ventures fail in the middle and last parts.'}
+  source: {work: BPHS, chapter: '57', verses: 12-14.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: saturn
+    ad: mercury
+    any:
+    - ad_house_from_lagna: [6, 8, 12]
+    - ad_house_from_md: [6, 8, 12]
+    - ad_with: [sun, mars, rahu]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.57.07
+  text: {mr: 'शनी-राहू: सुरुवातीला धन आणि कल्याण होते.', hi: 'शनि-राहु: आरंभ में धन और कुशलता मिलती है।', en: 'Saturn-Rahu: money and well-being come at the start.'}
+  source: {work: BPHS, chapter: '57', verses: 65-67, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: saturn
+    ad: rahu
+    any:
+    - {ad_with_lagna_lord: true}
+    - {ad_with_yogakaraka: true}
+    - ad_dignity: [exalted, own]
+    - ad_house_from_lagna: [1, 4, 7, 10, 11]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.58.02
+  text: {mr: 'बुध-मंगळ: सुरुवातीला पदाला धक्का बसतो.', hi: 'बुध-मंगल: आरंभ में पद डगमगाता है।', en: 'Mercury-Mars: position is shaken at the start.'}
+  source: {work: BPHS, chapter: '58', verses: 43-44.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mercury
+    ad: mars
+    ad_house_from_md: [8, 12]
+    ad_with_malefic: true
+  domain: job
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.58.03
+  text: {mr: 'बुध-मंगळ: मधल्या काळात धन मिळते.', hi: 'बुध-मंगल: बीच के समय में धन मिलता है।', en: 'Mercury-Mars: the middle brings money.'}
+  source: {work: BPHS, chapter: '58', verses: 43-44.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mercury
+    ad: mars
+    ad_house_from_md: [8, 12]
+    ad_with_malefic: true
+  domain: job
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: middle
+- id: cr.bphs.58.04
+  text: {mr: 'बुध-मंगळ: शेवटी पद पुन्हा अस्थिर होते.', hi: 'बुध-मंगल: अंत में पद फिर जोखिम में आता है।', en: 'Mercury-Mars: position is at risk again at the close.'}
+  source: {work: BPHS, chapter: '58', verses: 43-44.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mercury
+    ad: mars
+    ad_house_from_md: [8, 12]
+    ad_with_malefic: true
+  domain: job
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.58.05
+  text: {mr: 'बुध-राहू: सुरुवातीला काही अडचणी येतात.', hi: 'बुध-राहु: आरंभ में कुछ अड़चनें आती हैं।', en: 'Mercury-Rahu: some difficulty marks the opening.'}
+  source: {work: BPHS, chapter: '58', verses: 47-49, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mercury
+    ad: rahu
+    any:
+    - ad_house_from_lagna: [1, 4, 5, 7, 9, 10]
+    - ad_in_sign: [aries, aquarius, virgo, taurus]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.58.06
+  text: {mr: 'बुध-राहू: नंतर सर्व चांगले होते.', hi: 'बुध-राहु: बाद में सब ठीक हो जाता है।', en: 'Mercury-Rahu: all turns well later.'}
+  source: {work: BPHS, chapter: '58', verses: 47-49, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: mercury
+    ad: rahu
+    any:
+    - ad_house_from_lagna: [1, 4, 5, 7, 9, 10]
+    - ad_in_sign: [aries, aquarius, virgo, taurus]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.59.04
+  text: {mr: 'केतू-राहू: सुरुवातीला काही त्रास होतो.', hi: 'केतु-राहु: आरंभ में कुछ परेशानी होती है।', en: 'Ketu-Rahu: there is some trouble at first.'}
+  source: {work: BPHS, chapter: '59', verses: 45-47, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: ketu
+    ad: rahu
+    any:
+    - ad_dignity: [exalted, own, friend]
+    - ad_house_from_lagna: [1, 2, 3, 4, 5, 7, 9, 10, 11]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.59.05
+  text: {mr: 'केतू-राहू: पुढचा भाग चांगला जातो.', hi: 'केतु-राहु: आगे का भाग अच्छा जाता है।', en: 'Ketu-Rahu: the later part goes well.'}
+  source: {work: BPHS, chapter: '59', verses: 45-47, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: ketu
+    ad: rahu
+    any:
+    - ad_dignity: [exalted, own, friend]
+    - ad_house_from_lagna: [1, 2, 3, 4, 5, 7, 9, 10, 11]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.59.06
+  text: {mr: 'केतू-गुरू: सुरुवातीला थोडी चांगली फळे दिसतात.', hi: 'केतु-गुरु: आरंभ में थोड़े अच्छे फल दिखते हैं।', en: 'Ketu-Jupiter: a few good results show early.'}
+  source: {work: BPHS, chapter: '59', verses: 55-56, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: ketu
+    ad: jupiter
+    any:
+    - {ad_dignity: debilitated}
+    - ad_house_from_lagna: [6, 8, 12]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.59.07
+  text: {mr: 'केतू-गुरू: त्यानंतर प्रतिकूल फळेच मिळतात.', hi: 'केतु-गुरु: उसके बाद प्रतिकूल फल ही मिलते हैं।', en: 'Ketu-Jupiter: only adverse results follow.'}
+  source: {work: BPHS, chapter: '59', verses: 55-56, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: ketu
+    ad: jupiter
+    any:
+    - {ad_dignity: debilitated}
+    - ad_house_from_lagna: [6, 8, 12]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: end
+- id: cr.bphs.59.08
+  text: {mr: 'केतू-बुध: सुरुवातीचा आणि मधला भाग काही लाभ देतो.', hi: 'केतु-बुध: आरंभ और मध्य भाग कुछ लाभ देते हैं।', en: 'Ketu-Mercury: early and middle parts give some benefit.'}
+  source: {work: BPHS, chapter: '59', verses: 73-74.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: ketu
+    ad: mercury
+    ad_house_from_lagna: [6, 8, 12]
+    ad_with: [saturn, mars, rahu]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 1
+  cancels: []
+  fields: []
+  part: start
+- id: cr.bphs.59.09
+  text: {mr: 'केतू-बुध: शेवट प्रतिकूल ठरतो.', hi: 'केतु-बुध: अंत प्रतिकूल हो जाता है।', en: 'Ketu-Mercury: the close turns unfavourable.'}
+  source: {work: BPHS, chapter: '59', verses: 73-74.5, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+  when:
+    md: ketu
+    ad: mercury
+    ad_house_from_lagna: [6, 8, 12]
+    ad_with: [saturn, mars, rahu]
+  domain: wealth_retention
+  polarity: weakening
+  weight: 1
+  cancels: []
+  fields: []
+  part: end

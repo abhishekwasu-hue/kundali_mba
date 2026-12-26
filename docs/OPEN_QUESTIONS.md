@@ -388,3 +388,14 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B446 | When does the results phase start? | First favourable antardasha linked to 7, 10 or 11, not before 12 months; with 5 or more years of experience, no minimum. | Owner. |
 | B447 | Two readings of the karakamsha tenth (D9 or D1): which does the report print? | D9; both are stored. | Astrologer. |
 | B448 | How far ahead are antardashas and windows judged? | 10 years from the report date. | Owner. |
+
+### Change order 13: BPHS career and trade rules
+
+| # | Question | Default taken | Who |
+|---|---|---|---|
+| B400 | BPHS 11 does not put service or employment under the 6th house. | `houses.service` is 6 with status `unverified`; it needs another text (C1 list). | Engine agent and astrologer. |
+| B401 | Karakamsha houses: the BPHS rules are recorded on the navamsa (`karakamsha_d9`); the text does not name the chart. | Report uses D9; D1 stored beside it (C2.4). | Astrologer. |
+| B402 | No BPHS rule read for a planet exalted in D1 and debilitated in D9 (C2.8). | Flag it; apply a dasha rule only if another text gives one. | Astrologer. |
+| B403 | The English BPHS used is under copyright and reached through an unlicensed upload. | Only own-words paraphrases and verse numbers are stored. | Owner and lawyer. |
+| B404 | Many verses speak of kings, elephants and royal favour. | Paraphrased as authorities, official work, high position; Ketu's "elephants" kept at weight 1. | Astrologer. |
+| B405 | OCR damage: ch. 24 v.124 is printed "12.", and some verse ranges are half verses. | Cited by their position in the sequence. | Astrologer to spot-check. |
