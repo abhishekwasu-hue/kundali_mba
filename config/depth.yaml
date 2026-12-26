@@ -1,0 +1,41 @@
+# Chart-specific depth (change order 11). Every number is a default that can be changed here.
+# S7 strength. Order of the dignities follows BPHS ch. 3 and 7 (exalted > moolatrikona > own > friend > neutral >
+# enemy > debilitated); the avastha shares follow BPHS ch. 45 (bala 1/4, kumara 1/2, yuva full, vriddha little,
+# mrita none). The point values themselves are engineering defaults (OPEN_QUESTIONS B240).
+strength:
+  dignity_d1: {exalted: 3, moolatrikona: 2.5, own: 2, friend: 1, neutral: 0, enemy: -1, debilitated: -3}
+  dignity_d9: {exalted: 1.5, moolatrikona: 1.25, own: 1, friend: 0.5, neutral: 0, enemy: -0.5, debilitated: -1.5}
+  combust: -2
+  avastha_share: {bala: 0.25, kumara: 0.5, yuva: 1.0, vriddha: 0.125, mrita: 0.0}
+  avastha_scale: 2          # weight = (share - 0.5) * scale
+  shadbala: [[1.2, 1.5], [1.0, 0.75], [0.8, -0.5], [0.0, -1.5]]   # [ratio at least, weight]
+  house_type: {kendra: 1, trikona: 1, upachaya: 0.5, dusthana: -1.5}
+  benefic_link: 0.5
+  malefic_link: -0.5
+  link_cap: 1.0             # most that benefic or malefic links add or take away
+  sav: [[30, 1], [25, 0], [0, -1]]      # [bindus at least, weight]; the average is 28
+  dasha_in_life: 0.5        # minus the same when the Mahadasha never runs
+  life_span_years: 90
+  strong_min: 3.0
+  mild_max: 0.0
+period:
+  rule_weight: 1.0          # per good (+) or care (-) rule in the weighted verdict
+  favourable_min: 2.0
+  care_max: 0.0
+  transit_support_share: 0.5    # share of the period with Jupiter or Saturn well placed from the Moon
+  jupiter_good: [2, 5, 7, 9, 11]    # Phaladeepika ch. 26
+  saturn_good: [3, 6, 11]
+pratyantar_months: 24
+timeline_years: 10
+kantaka_houses: [4, 7, 10]  # Saturn from the Moon (B242)
+karaka_scheme: 7            # 7 or 8
+karaka_tie_degrees: 0.25    # karakas closer than this are birth-time sensitive
+extra_nakshatra: false      # lagna and Sun nakshatra, printed only where a sourced rule exists
+past:
+  min_age_years: 5
+  max_items: 12
+  candidate_minutes: 30     # candidate birth times: this many minutes either side
+  candidate_step: 3
+  unknown_step: 60          # no birth time at all: candidates through the whole day
+  tie_margin: 0.1
+  min_answers: 4            # fewer answers than this never narrow the divisional readings

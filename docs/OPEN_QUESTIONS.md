@@ -301,3 +301,10 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B232 | Native review of `partb_phrases.yaml` (mr, hi) | Unreviewed. | Native reader and astrologer. |
 | B233 | A favourable window shows its period's real start (B201), so the summary can print a start years back ("running"). | Kept, for one rule across the report; the summary words a begun window as already under way, never as the next one. | Owner. |
 | B234 | A yoga rated weak (B6) also stands behind sentences of the area sections. | Those sentences use the weak (modest) wording of the library and are not told first. | Astrologer. |
+| B240 | S7 weights: what are the right point values and strong / mild limits? | Defaults in `config/depth.yaml` (order of dignities and avastha shares from BPHS; points and limits are our own; over the regression set about 25% strong, 37% moderate, 38% mild). | Astrologer. |
+| B241 | Pratyantar rule ids `pd.<a>.<b>`: which two lords? | A rule that names `pd` is matched on (md, ad, pd); one with two lords only is read as (antardasha lord, pratyantar lord), its `ad_*` keys describing the pratyantar lord against the antardasha lord. | Content author / astrologer. |
+| B242 | Which Saturn houses from the Moon are Kantaka? | 4, 7, 10 (`kantaka_houses`); the 4th and 8th overlap the Ashtama/Ardhashtama usage of some authors. | Astrologer. |
+| B243 | Arudhas of Scorpio and Aquarius houses: stronger of the two lords (Mars/Ketu, Saturn/Rahu, as PyJHora) or the one lord? | One lord, as the report already does (`engine/jaimini.py`). | Astrologer. |
+| B244 | Unknown birth time: apply bhava-lord and from-lagna dasha rules counted from the Moon? | No: facts are shown, lagna-based rules are left out. | Astrologer. |
+| B245 | S8 candidate ranking: how much may a few yes/no answers decide? | An aid only: at least 4 answers and a 0.1 score margin before any divisional reading is called available; window ±30 min in 3 min steps, hourly for no time. | Astrologer. |
+

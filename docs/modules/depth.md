@@ -34,3 +34,30 @@ All keys must hold; a list value means any of. `when: {}` is the general result 
   shared function; weights in `config/depth.yaml`).
 - `compute_depth(chart, as_of, settings) -> {houses, antardashas, pratyantars, nakshatra, jaimini, avasthas, timeline, past_periods}`.
   Every item carries `condition_ids` (e.g. `c.house.7.lord_in.10`) and `rule_ids` (may be empty when a rule file is absent).
+
+## Output shape (engine as built)
+`compute_depth(chart, as_of, settings=None, windows=())`; dates are `date`, signs 0-11, houses 1-12. About 15 ms a
+chart (the first chart of a process takes up to 1 s: Jupiter and Saturn signs are then cached by decade).
+- `provisional` (unknown birth time: houses from the Moon, lagna-based facts and bhava-lord rules left out).
+- `strength`: {planet: {verdict, score, factors: [{id, value, weight}]}}.
+- `houses` (12): {house, sign, sav, occupants, aspected_by, lord: {planet, house, sign, dignity, combust, avastha,
+  strength}, verdict, score, factors, condition_ids, rule_ids}.
+- `antardashas` (running and next Mahadasha, from birth on): {md, ad, start, end, status: past|current|future, houses,
+  themes, parts: [{part, start, end}], matched: [{id, polarity, part}], verdict: favourable|mixed|care, score,
+  strength, conflict: {good, care}|null, condition_ids, rule_ids}. `themes` come from the matched rules.
+- `pratyantars` (next `pratyantar_months`): the same plus `pd`, without `parts`.
+- `nakshatra`: {moon: {nakshatra, name, deity, pada, pada_navamsa_sign, time_sensitive, ...}} (`lagna`, `sun` only
+  with `extra_nakshatra` and a sourced rule whose `when` has `point`).
+- `jaimini`: {scheme, karakas: [{karaka, planet, degree, sign, house, time_sensitive, ...}], points: {karakamsha,
+  arudha_lagna, upapada, a7, a10: {sign, house, ...}}, time_sensitive: [planets]}. For `*_sign` points a rule's
+  `value` may be the sign 1-12 or its english name; for `*_house` points the house from the lagna.
+- `avasthas`: {planet, avastha, share, ...}.
+- `timeline` (10 years from `as_of`): {year, start, end, dashas, jupiter/saturn: [{sign, start, end,
+  house_from_lagna, house_from_moon, bav, enters_this_year}], saturn_phases: [{kind: sade_sati|ashtama|kantaka,
+  phase, start, end}], contacts: [{planet, point, kind: conjunct|aspect|return, start, end}], windows (those passed
+  in), key_theme: [{house, score, condition_ids}] (two strongest houses)}.
+- `past_periods`: {id, md, ad, start, end, age, houses (asked significations), markers, ...}.
+- `engine.depth.past.rank_candidates(chart, answers)` (answers: past-period items with `happened`):
+  {flagged, answered, ranking: [{offset_minutes, birth_time, score, lagna, d9_lagna, d10_lagna, ...}],
+  available: [D1|D9|D10|D12 agreed by the best candidates]}. It never changes the birth time.
+- Rule text for an id: `engine.depth.rules.get(rule_id)`.
