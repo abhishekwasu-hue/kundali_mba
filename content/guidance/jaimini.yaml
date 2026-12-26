@@ -1,0 +1,338 @@
+# Condition guidance for the Jaimini rules read in the source (docs/modules/guidance.md). Karakamsha only:
+# no other Jaimini rule is verified, so none has guidance.
+- key: jm.karakamsha_sign.1
+  rule_ids:
+  - jm.karakamsha_sign.1
+  topic: home
+  meaning_en: Small household nuisances such as pests can keep coming back.
+  alt:
+    mr:
+    - तुम्हाला घरातील लहानसहान उपद्रव, विशेषतः उंदीर किंवा प्राण्यांचा त्रास, पुन्हा पुन्हा सतावू शकतो.
+    - घरात बारीक त्रासदायक गोष्टींकडे वेळीच लक्ष दिले तर तुमची रोजची शांतता टिकते.
+    - तुमच्या राहत्या जागेत किरकोळ पण चिकट उपद्रव होऊ शकतात, म्हणून देखभाल नियमित ठेवा.
+    hi:
+    - आपको घर के छोटे उपद्रव, खासकर चूहों या जानवरों की परेशानी, बार-बार सता सकती है।
+    - घर की छोटी परेशानियों पर समय रहते ध्यान देंगे तो आपका रोज़ का चैन बना रहेगा।
+    - आपके रहने की जगह में मामूली पर ज़िद्दी उपद्रव हो सकते हैं, इसलिए देखभाल नियमित रखें।
+    en:
+    - You may find small nuisances at home, such as pests or stray animals, coming back again and again.
+    - Your daily peace holds better when you deal with little disturbances at home before they pile up.
+    - Minor but stubborn troubles can settle into your living space, so regular upkeep is worth your time.
+  actions:
+    mr:
+    - धान्य आणि खाण्याचे पदार्थ बंद डब्यांत ठेवा आणि घरातील फटी बुजवा.
+    - वर्षातून ठरलेल्या वेळी कीड आणि उंदीर नियंत्रणाची सेवा बोलवा.
+    hi:
+    - अनाज और खाने का सामान बंद डिब्बों में रखें और घर की दरारें भर दें।
+    - साल में तय समय पर कीट और चूहा नियंत्रण की सेवा बुलाएँ।
+    en:
+    - Store grain and food in closed containers and seal the gaps in walls and doors.
+    - Book a pest control visit at fixed times in the year instead of waiting for trouble.
+- key: jm.karakamsha_sign.2
+  rule_ids:
+  - jm.karakamsha_sign.2
+  topic: assets
+  meaning_en: Four-legged animals and animal-related holdings can bring comfort and happiness.
+  alt:
+    mr:
+    - तुम्हाला पाळीव प्राणी आणि पशुधनाच्या सहवासातून समाधान मिळू शकते.
+    - चार पायांच्या प्राण्यांशी तुमचे नाते सुख देणारे ठरू शकते.
+    - गायी, घोडे किंवा घरचे प्राणी यांची देखभाल तुम्हाला आनंद आणि आधार देऊ शकते.
+    hi:
+    - आपको पालतू जानवरों और पशुधन के साथ से संतोष मिल सकता है।
+    - चौपाया जानवरों से आपका नाता सुख देने वाला हो सकता है।
+    - गाय, घोड़े या घरेलू जानवरों की देखभाल आपको खुशी और सहारा दे सकती है।
+    en:
+    - You can draw real contentment from the company of animals and from livestock.
+    - A bond with four-footed creatures is likely to be a source of happiness for you.
+    - Looking after cattle, horses or house pets may give you both joy and support.
+  actions:
+    mr:
+    - परिस्थिती अनुकूल असल्यास एखादा प्राणी दत्तक घ्या आणि त्याच्या खर्चाचे नियोजन करा.
+    - जवळच्या गोशाळेत किंवा प्राणी निवाऱ्यात महिन्यातून काही वेळ सेवा द्या.
+    hi:
+    - हालात अनुकूल हों तो कोई जानवर गोद लें और उसके खर्च की योजना बनाएँ।
+    - पास की गौशाला या पशु आश्रय में महीने में कुछ समय सेवा दें।
+    en:
+    - If your circumstances allow, adopt an animal and plan for what its care will cost.
+    - Give some hours each month to a cattle shelter or animal refuge near you.
+- key: jm.karakamsha_sign.3
+  rule_ids:
+  - jm.karakamsha_sign.3
+  topic: irritation
+  meaning_en: Small irritations, such as itching, deserve early attention.
+  alt:
+    mr:
+    - खाज किंवा त्वचेची चुरचुर यांसारख्या लहान त्रासांकडे तुम्ही लवकर लक्ष देणे चांगले.
+    - किरकोळ वाटणारी त्रासदायक गोष्ट तुम्ही साठू दिली नाही तर दिवस हलके जातात.
+    - त्वचेवरील खाज वारंवार होत असेल तर तिचे कारण तुम्ही शांतपणे शोधा.
+    hi:
+    - खुजली या त्वचा की जलन जैसी छोटी तकलीफ़ों पर आपका जल्दी ध्यान देना अच्छा है।
+    - मामूली लगने वाली परेशानी को आप जमा न होने दें तो दिन हल्के बीतते हैं।
+    - त्वचा पर बार-बार खुजली हो तो उसका कारण आप शांति से खोजें।
+    en:
+    - You do well to notice small discomforts, such as itchy or irritated skin, early on.
+    - Your days run lighter when a minor annoyance is settled instead of being left to build.
+    - Where an itch keeps returning, it is worth your while to trace calmly what sets it off.
+  actions:
+    mr:
+    - नवीन साबण, कपडा किंवा पदार्थानंतर त्वचा खाजते का याची नोंद ठेवा.
+    - त्रास काही दिवसांत कमी झाला नाही तर त्वचारोगतज्ज्ञांचा सल्ला घ्या.
+    hi:
+    - नया साबुन, कपड़ा या भोजन लेने के बाद खुजली हो तो उसे लिखकर रखें।
+    - तकलीफ़ बनी रहे तो त्वचा विशेषज्ञ की सलाह लें।
+    en:
+    - Note down whether a new soap, fabric or food is followed by itching.
+    - See a skin specialist if the discomfort does not settle.
+- key: jm.karakamsha_sign.4
+  rule_ids:
+  - jm.karakamsha_sign.4
+  topic: water
+  meaning_en: Take extra care around water.
+  alt:
+    mr:
+    - पाण्याच्या आसपास तुम्ही थोडी जास्त सावधगिरी ठेवणे हिताचे आहे.
+    - नदी, समुद्र किंवा पुराच्या ठिकाणी धाडस करण्याआधी तुम्ही सुरक्षितता तपासा.
+    - पोहणे, नौकाविहार किंवा पावसातील प्रवासात सावध राहिल्याने तुम्ही निश्चिंत राहाल.
+    hi:
+    - पानी के आस-पास आपका थोड़ी ज़्यादा सावधानी रखना हितकर है।
+    - नदी, समुद्र या बाढ़ वाली जगह पर साहस दिखाने से पहले आप सुरक्षा जाँच लें।
+    - तैराकी, नौका-विहार या बारिश की यात्रा में सतर्क रहकर आप निश्चिंत रहेंगे।
+    en:
+    - A little extra caution around water serves you well.
+    - Check how safe it is before you venture into rivers, the sea or flooded ground.
+    - Staying alert while swimming, boating or travelling in heavy rain keeps you at ease.
+  actions:
+    mr:
+    - अनुभवी प्रशिक्षकाकडून पोहणे आणि पाण्यात सुरक्षित राहण्याचे नियम शिका.
+    - बोटीत बसताना जीवरक्षक जाकीट घाला आणि धोक्याच्या सूचना पाळा.
+    hi:
+    - प्रशिक्षक से तैरना और पानी में सुरक्षा के नियम सीखें।
+    - नाव में बैठते समय जीवन-रक्षक जैकेट पहनें और चेतावनियाँ मानें।
+    en:
+    - Learn swimming and water safety rules from a trained instructor.
+    - Wear a life jacket in any boat and follow the posted warnings.
+- key: jm.karakamsha_sign.5
+  rule_ids:
+  - jm.karakamsha_sign.5
+  topic: wildlife
+  meaning_en: Stay alert around wild animals.
+  alt:
+    mr:
+    - जंगली प्राणी असलेल्या भागात तुम्ही सतर्क राहणे चांगले.
+    - अभयारण्य किंवा डोंगरवाटेवर जाताना तुम्ही एकटे धाडस करू नका.
+    - अनोळखी किंवा हिंस्र प्राण्यांपासून सुरक्षित अंतर ठेवणे तुमच्यासाठी महत्त्वाचे आहे.
+    hi:
+    - जंगली जानवरों वाले इलाकों में आपका सतर्क रहना अच्छा है।
+    - अभयारण्य या पहाड़ी रास्ते पर जाते समय आप अकेले जोखिम न लें।
+    - अनजान या हिंसक जानवरों से सुरक्षित दूरी रखना आपके लिए ज़रूरी है।
+    en:
+    - You are well advised to stay watchful in places where wild animals roam.
+    - Do not take chances on your own when your path leads through a sanctuary or hill trail.
+    - Keeping a safe distance from fierce or unfamiliar animals matters for you.
+  actions:
+    mr:
+    - जंगलात फिरायला जाताना जाणकार मार्गदर्शक आणि गटासोबतच जा.
+    - प्राण्यांना खाऊ घालणे किंवा जवळून छायाचित्र काढणे टाळा.
+    hi:
+    - जंगल घूमने जाते समय जानकार मार्गदर्शक और समूह के साथ ही जाएँ।
+    - जानवरों को खिलाने या पास जाकर फोटो लेने से बचें।
+    en:
+    - Go on forest walks only with a group and a guide who knows the area.
+    - Avoid feeding wild creatures or moving close to them for photographs.
+- key: jm.karakamsha_sign.6
+  rule_ids:
+  - jm.karakamsha_sign.6
+  topic: health
+  meaning_en: Watch for itching, weight gain and trouble from heat or fire.
+  alt:
+    mr:
+    - खाज, वाढते वजन आणि आगीपासूनची सुरक्षा या गोष्टींकडे तुम्ही लक्ष द्यावे.
+    - तुमच्या शरीराचे वजन आणि त्वचा सांभाळा, आणि उष्णतेच्या कामात काळजी घ्या.
+    - रोजच्या सवयी नीट ठेवल्यास तुम्हाला स्थूलता आणि त्वचेचा त्रास आटोक्यात ठेवता येतो.
+    hi:
+    - खुजली, बढ़ते वज़न और आग से सुरक्षा पर आपको ध्यान देना चाहिए।
+    - अपने वज़न और त्वचा का ख्याल रखें, और गर्मी वाले काम में सावधानी बरतें।
+    - रोज़ की आदतें ठीक रखकर आप मोटापे और त्वचा की तकलीफ़ को काबू में रख सकते हैं।
+    en:
+    - Keep an eye on itching, creeping weight gain and safety around fire.
+    - Your weight and skin repay steady care, and hot work calls for caution from you.
+    - Sound daily habits help you keep extra weight and skin trouble in check.
+  actions:
+    mr:
+    - जेवणाच्या वेळा ठरवा आणि महिन्यातून एकदा वजनाची नोंद करा.
+    - विजेची जोडणी, गॅस नळी आणि अग्निशामक साधन वेळोवेळी तपासा.
+    hi:
+    - भोजन का समय तय करें और महीने में एक बार वज़न लिखें।
+    - बिजली की वायरिंग, गैस पाइप और आग बुझाने का साधन समय-समय पर जाँचें।
+    en:
+    - Fix your meal times and write down your weight once a month.
+    - Have wiring, the gas hose and the fire extinguisher checked from time to time.
+- key: jm.karakamsha_sign.7
+  rule_ids:
+  - jm.karakamsha_sign.7
+  topic: trade
+  meaning_en: A knack for trade and for making garments and similar goods.
+  alt:
+    mr:
+    - व्यापार करण्याची आणि कपड्यांसारख्या वस्तू घडवण्याची तुमच्यात चांगली कुवत आहे.
+    - देवाणघेवाण आणि कौशल्याने तयार केलेला माल यांतून तुम्ही पुढे जाऊ शकता.
+    - वस्त्र, शिवणकाम किंवा विक्री यांसारख्या कामात तुमचा हात चांगला बसू शकतो.
+    hi:
+    - व्यापार करने और कपड़ों जैसी चीज़ें बनाने की आपमें अच्छी क्षमता है।
+    - लेन-देन और हुनर से तैयार माल के सहारे आप आगे बढ़ सकते हैं।
+    - वस्त्र, सिलाई या बिक्री जैसे काम में आपका हाथ अच्छा बैठ सकता है।
+    en:
+    - You have a fair gift for buying and selling and for making clothing and similar goods.
+    - Commerce and well-crafted products are a promising way for you to get ahead.
+    - Work with fabric, tailoring or selling is likely to suit your hands and judgement.
+  actions:
+    mr:
+    - छोट्या प्रमाणात एक वस्तू बनवून विका आणि खर्च-नफा लिहून ठेवा.
+    - वस्त्रनिर्मिती किंवा विक्री कौशल्याचा एखादा लहान अभ्यासक्रम करा.
+    hi:
+    - छोटे स्तर पर कोई चीज़ बनाकर बेचें और लागत व मुनाफ़ा लिखें।
+    - वस्त्र निर्माण या बिक्री कौशल का कोई छोटा पाठ्यक्रम करें।
+    en:
+    - Make and sell a small batch of something, and write down cost and profit.
+    - Take a short course in garment making or in selling.
+- key: jm.karakamsha_sign.8
+  rule_ids:
+  - jm.karakamsha_sign.8
+  topic: safety
+  meaning_en: Be mindful of snakes and reptiles, and of the mother's health.
+  alt:
+    mr:
+    - साप-सरपटणारे प्राणी आणि आईचे आरोग्य या बाबतीत तुम्ही जागरूक राहावे.
+    - तुमच्या आईच्या तब्येतीची नियमित विचारपूस करा आणि झाडाझुडपांत सावधपणे वावरा.
+    - आईला वेळ देणे आणि अंधाऱ्या ठिकाणी पाय टाकताना काळजी घेणे तुमच्यासाठी हिताचे आहे.
+    hi:
+    - साँप जैसे रेंगने वाले जीवों और माँ की सेहत के बारे में आप जागरूक रहें।
+    - अपनी माँ की तबीयत का नियमित हाल लें और झाड़ियों में सावधानी से चलें।
+    - माँ को समय देना और अंधेरी जगह पर कदम सँभालकर रखना आपके लिए हितकर है।
+    en:
+    - Stay mindful of snakes and other reptiles, and attentive to your mother's health.
+    - Check on your mother's wellbeing regularly, and tread carefully through bushes and tall grass.
+    - Time given to your mother and care over your step in dark places both stand you in good stead.
+  actions:
+    mr:
+    - रात्री बाहेर पडताना विजेरी आणि पायभर बूट वापरा.
+    - आईची आरोग्य तपासणी ठरलेल्या वेळी करून घेण्यास मदत करा.
+    hi:
+    - रात में बाहर निकलते समय टॉर्च और पूरे जूते इस्तेमाल करें।
+    - माँ की सेहत की जाँच तय समय पर करवाने में मदद करें।
+    en:
+    - Carry a torch and wear covered boots when walking outdoors at night.
+    - Help your mother keep her routine health check-ups.
+- key: jm.karakamsha_sign.9
+  rule_ids:
+  - jm.karakamsha_sign.9
+  topic: safety
+  meaning_en: Take care against falls from height and from vehicles.
+  alt:
+    mr:
+    - उंचीवर काम करताना आणि वाहन चालवताना तुम्ही विशेष काळजी घ्यावी.
+    - घाईमुळे पडणे किंवा घसरणे होऊ नये म्हणून तुम्ही पावले सावकाश टाका.
+    - प्रवासात आणि चढ-उताराच्या ठिकाणी सुरक्षेचे नियम पाळणे तुम्हाला उपयोगी पडते.
+    hi:
+    - ऊँचाई पर काम करते और वाहन चलाते समय आप विशेष सावधानी रखें।
+    - जल्दबाज़ी में गिरने या फिसलने से बचने के लिए आप कदम संभलकर रखें।
+    - यात्रा में और चढ़ाई-उतराई वाली जगह पर सुरक्षा नियम मानना आपके काम आता है।
+    en:
+    - Take particular care when you work at height or travel by vehicle.
+    - Slow your pace on stairs and ledges so that haste does not lead to a slip.
+    - Following safety rules on the road and on climbs pays off for you.
+  actions:
+    mr:
+    - दुचाकीवर नेहमी शिरस्त्राण घाला आणि गाडीत बसताच आसनपट्टा लावा.
+    - शिडी वापरताना ती कुणाला धरायला सांगा आणि उंच कामात कंबरपट्टा बांधा.
+    hi:
+    - दोपहिया पर हेलमेट और गाड़ी में सीट बेल्ट हमेशा लगाएँ।
+    - सीढ़ी पर चढ़ते समय किसी से पकड़वाएँ और ऊँचे काम में सुरक्षा पेटी बाँधें।
+    en:
+    - Always wear a helmet on two wheels and a seat belt in a car.
+    - Ask someone to hold the ladder, and use a harness for work high above the ground.
+- key: jm.karakamsha_sign.10
+  rule_ids:
+  - jm.karakamsha_sign.10
+  topic: trade
+  meaning_en: Gains can come from things found in water, such as pearl, coral and shell.
+  alt:
+    mr:
+    - पाण्यातून मिळणाऱ्या वस्तू, जसे मोती, पोवळे किंवा शंख, यांतून तुम्हाला लाभ होऊ शकतो.
+    - जलजीव आणि सागरी उत्पादनांशी जोडलेले काम तुम्हाला फायदेशीर ठरू शकते.
+    - जलसंपत्तीवर आधारित व्यवसायात तुमच्यासाठी कमाईची संधी दडलेली असू शकते.
+    hi:
+    - पानी से मिलने वाली चीज़ों, जैसे मोती, मूंगा या शंख, से आपको लाभ हो सकता है।
+    - जल-जीवों और समुद्री उत्पादों से जुड़ा काम आपके लिए फ़ायदेमंद हो सकता है।
+    - जल-संपदा पर आधारित कारोबार में आपके लिए कमाई का अवसर हो सकता है।
+    en:
+    - Goods that come out of water, such as pearl, coral or shell, can bring you gain.
+    - Work tied to aquatic life and sea produce may prove profitable for you.
+    - An earning opportunity for you may lie in a business built on water resources.
+  actions:
+    mr:
+    - मत्स्यपालन किंवा सागरी माल व्यापाराची बाजारातील मागणी आणि नियम समजून घ्या.
+    - त्या कामात पैसे गुंतवण्याआधी क्षेत्रातील अनुभवी व्यावसायिकाशी सविस्तर बोला.
+    hi:
+    - मत्स्य पालन या समुद्री माल के व्यापार की माँग और नियम समझें।
+    - पैसा लगाने से पहले उस क्षेत्र के अनुभवी कारोबारी से बात करें।
+    en:
+    - Study the demand and the rules for fisheries or for trading in sea goods.
+    - Talk to an experienced trader in that line before putting money into it.
+- key: jm.karakamsha_sign.11
+  rule_ids:
+  - jm.karakamsha_sign.11
+  topic: community
+  meaning_en: An inclination to build tanks and similar public water works.
+  alt:
+    mr:
+    - लोकांच्या उपयोगासाठी तलाव, विहीर किंवा पाणपोई यांसारखी कामे उभारण्याकडे तुमचा कल असू शकतो.
+    - सर्वांना पाणी आणि सोय मिळेल असे काम तुमच्या हातून घडू शकते.
+    - सार्वजनिक हिताचे बांधकाम तुम्हाला दीर्घ समाधान देऊ शकते.
+    hi:
+    - लोगों के काम आने वाले तालाब, कुएँ या प्याऊ जैसे काम बनवाने की ओर आपका झुकाव हो सकता है।
+    - सबको पानी और सुविधा मिले, ऐसा काम आपके हाथों हो सकता है।
+    - जनहित का निर्माण कार्य आपको लंबे समय तक संतोष दे सकता है।
+    en:
+    - You may be drawn to create things like tanks, wells or water points that serve people.
+    - Something that brings water and convenience to many can take shape through your effort.
+    - Building for the common good can give you a satisfaction that lasts.
+  actions:
+    mr:
+    - गावातील किंवा सोसायटीतील पाणीसाठा आणि पावसाचे पाणी साठवण्याच्या उपक्रमात सहभागी व्हा.
+    - जुन्या तलावाची किंवा विहिरीची स्वच्छता करण्यासाठी स्वयंसेवक गट तयार करा.
+    hi:
+    - गाँव या सोसायटी की वर्षा-जल संचयन पहल में शामिल हों।
+    - पुराने तालाब या कुएँ की सफ़ाई के लिए स्वयंसेवक समूह बनाएँ।
+    en:
+    - Join a rainwater harvesting effort in your village or housing society.
+    - Gather volunteers to clean and restore an old pond or well.
+- key: jm.karakamsha_sign.12
+  rule_ids:
+  - jm.karakamsha_sign.12
+  topic: spiritual
+  meaning_en: A pull towards spiritual liberation.
+  alt:
+    mr:
+    - तुमचे मन आध्यात्मिक मुक्ती आणि आंतरिक शांतीकडे ओढ घेऊ शकते.
+    - भौतिक गोष्टींपलीकडचा अर्थ शोधणे तुम्हाला मनापासून भावू शकते.
+    - आसक्ती हळूहळू सोडण्याचा मार्ग तुम्हाला समाधान देऊ शकतो.
+    hi:
+    - आपका मन आध्यात्मिक मुक्ति और भीतरी शांति की ओर खिंच सकता है।
+    - भौतिक चीज़ों से आगे का अर्थ खोजना आपको मन से भा सकता है।
+    - आसक्ति को धीरे-धीरे छोड़ने का मार्ग आपको संतोष दे सकता है।
+    en:
+    - Your heart may lean towards inner freedom and a life of the spirit.
+    - Looking for meaning beyond possessions is likely to feel natural to you.
+    - Gently loosening your attachments can bring you a deep sense of ease.
+  actions:
+    mr:
+    - दिवसातून काही मिनिटे शांत बसून मनातील विचार वहीत लिहा.
+    - परतफेडीची अपेक्षा न ठेवता एखादी नियमित सेवा करा.
+    hi:
+    - दिन में कुछ मिनट शांत बैठकर मन के विचार कॉपी में लिखें।
+    - बदले की अपेक्षा रखे बिना कोई नियमित सेवा करें।
+    en:
+    - Spend some quiet minutes at day's end writing down what is on your mind.
+    - Take up a regular act of service without expecting anything back.

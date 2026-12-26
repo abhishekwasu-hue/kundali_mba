@@ -2,6 +2,10 @@ titles:
   houses12: {mr: बारा स्थानांचे सविस्तर विश्लेषण, hi: बारह भावों का विस्तृत विश्लेषण, en: The twelve houses in detail}
   nakshatra: {mr: तुमचे जन्मनक्षत्र, hi: आपका जन्म नक्षत्र, en: Your birth nakshatra}
   jaimini: {mr: जैमिनी कारक आणि पदे, hi: जैमिनी कारक और पद, en: Jaimini significators and padas}
+  jaimini_unverified:
+    mr: जैमिनी नियम - मूळ ग्रंथात पडताळणी न झालेले (फक्त ज्योतिषांसाठी)
+    hi: जैमिनी नियम - मूल ग्रंथ में सत्यापित नहीं (केवल ज्योतिषी के लिए)
+    en: Jaimini readings not verified in the source text (astrologer only)
   strength: {mr: ग्रहबल आणि अवस्था, hi: ग्रह-बल और अवस्था, en: Planet strength and avastha}
   antardasha: {mr: अंतर्दशांचे फल, hi: अंतर्दशाओं का फल, en: What each Antardasha brings}
   pratyantar: {mr: पुढील महिन्यांच्या प्रत्यंतरदशा, hi: आने वाले महीनों की प्रत्यंतर दशाएँ, en: Pratyantar periods of the coming months}
