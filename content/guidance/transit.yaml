@@ -1,0 +1,2592 @@
+- key: tr.sun.h1
+  rule_ids: []
+  topic: self
+  meaning_en: Eyes turn to you; carry yourself with confidence but without pride.
+  alt:
+    mr:
+    - लोकांची नजर तुमच्याकडे जाते; आत्मविश्वासाने पण अहंकार न दाखवता वागा.
+    - स्वतःची बाजू पुढे ठेवण्याची ऊर्जा वाढते, तसेच उष्णता आणि थकवाही.
+    - या काही आठवड्यांत तुमची उपस्थिती ठळक जाणवते.
+    hi:
+    - लोगों की नज़र आप पर जाती है; आत्मविश्वास रखें पर अहं न दिखाएँ।
+    - अपना पक्ष आगे रखने की ऊर्जा बढ़ती है, साथ में गर्मी और थकान भी।
+    - इन कुछ हफ़्तों में आपकी मौजूदगी साफ़ महसूस होती है।
+    en:
+    - Eyes turn to you; carry yourself with confidence but without pride.
+    - Energy to put yourself forward rises, along with heat and tiredness.
+    - For these weeks your presence is clearly felt.
+  actions:
+    mr:
+    - स्वतःसाठी एक ठळक उद्दिष्ट निवडा आणि पुरेसे पाणी प्या.
+    hi:
+    - अपने लिए एक साफ़ लक्ष्य चुनें और भरपूर पानी पिएँ।
+    en:
+    - Choose one clear aim for yourself and drink enough water.
+- key: tr.sun.h2
+  rule_ids: []
+  topic: wealth
+  meaning_en: Money and family talk come to the front; let no harsh words slip.
+  alt:
+    mr:
+    - पैसे आणि घरातील बोलणे ठळक होतात; तोंडातून कठोर शब्द जाऊ देऊ नका.
+    - कमाई आणि खर्च यावर लख्ख प्रकाश पडतो, हिशेब पाहण्याची वेळ.
+    - घरच्यांशी बोलताना तुमचा स्वर अधिकाराचा वाटू शकतो.
+    hi:
+    - पैसा और घर की बातचीत उभरती है; ज़बान से कड़े शब्द न निकलने दें।
+    - कमाई और खर्च पर तेज़ रोशनी पड़ती है, हिसाब देखने का समय।
+    - घरवालों से बोलते समय आपका लहजा हुक्म जैसा लग सकता है।
+    en:
+    - Money and family talk come to the front; let no harsh words slip.
+    - A bright light falls on earnings and outgo, so check your figures.
+    - At home your tone may sound commanding.
+  actions:
+    mr:
+    - खर्चाचा आढावा घ्या आणि जेवताना घरच्यांशी निवांत बोला.
+    hi:
+    - खर्च की समीक्षा करें और भोजन पर घरवालों से इत्मीनान से बात करें।
+    en:
+    - Review spending and talk unhurriedly with family over a meal.
+- key: tr.sun.h3
+  rule_ids: []
+  topic: courage
+  meaning_en: Courage rises, so clear stalled talks and short trips.
+  alt:
+    mr:
+    - धाडस वाढते; अडलेली बोलणी आणि छोटे प्रवास मार्गी लावा.
+    - स्वतःच्या बळावर पाऊल टाकण्यास अनुकूल काही आठवडे.
+    - संपर्क साधला तर प्रतिसाद मिळण्याची चांगली शक्यता.
+    hi:
+    - साहस बढ़ता है; अटकी बातचीत और छोटी यात्राएँ निपटाएँ।
+    - अपने बल पर कदम रखने के लिए अनुकूल कुछ हफ़्ते।
+    - संपर्क करें तो जवाब मिलने की अच्छी संभावना है।
+    en:
+    - Courage rises, so clear stalled talks and short trips.
+    - These weeks favour stepping out on your own strength.
+    - Reach out and replies are likely.
+  actions:
+    mr:
+    - एक प्रलंबित अर्ज किंवा संदेश आजच पाठवा.
+    hi:
+    - कोई लंबित आवेदन या संदेश आज ही भेजें।
+    en:
+    - Send one pending application or message today.
+- key: tr.sun.h4
+  rule_ids: []
+  topic: home
+  meaning_en: Chores at home and pressure on the mind may both rise, so make room for calm.
+  alt:
+    mr:
+    - घरात काम आणि मनावर ताण दोन्ही वाढू शकतात; शांततेसाठी वेळ काढा.
+    - कामाचे विचार घरात आणू नका, नाहीतर चिडचिड वाढेल.
+    - आईकडे आणि घराच्या दुरुस्तीकडे लक्ष देण्याचा काळ.
+    hi:
+    - घर में काम और मन पर दबाव दोनों बढ़ सकते हैं; शांति के लिए समय निकालें।
+    - दफ़्तर के विचार घर न लाएँ, वरना चिढ़ बढ़ेगी।
+    - माँ और घर की मरम्मत पर ध्यान देने का समय।
+    en:
+    - Chores at home and pressure on the mind may both rise, so make room for calm.
+    - Leave work thoughts outside, or irritation grows.
+    - It is a time to attend to your mother and household repairs.
+  actions:
+    mr:
+    - घरातील एक अडलेले काम पूर्ण करा आणि आईची विचारपूस करा.
+    hi:
+    - घर का एक अटका काम पूरा करें और माँ का हाल पूछें।
+    en:
+    - Finish one stuck job at home and check on your mother.
+- key: tr.sun.h5
+  rule_ids: []
+  topic: creativity
+  meaning_en: Ideas and the wish for praise grow; do not load children with expectations.
+  alt:
+    mr:
+    - कल्पना आणि मान मिळवण्याची इच्छा वाढते; मुलांवर अपेक्षा लादू नका.
+    - सादरीकरण, अभ्यास किंवा स्पर्धेत चमकण्याची संधी.
+    - जोखमीचे पैशाचे डाव सध्या मोहक वाटतील, त्यांपासून सावध.
+    hi:
+    - विचार और सम्मान पाने की चाह बढ़ती है; बच्चों पर उम्मीदें न थोपें।
+    - प्रस्तुति, पढ़ाई या प्रतियोगिता में चमकने का मौका।
+    - जोखिम भरे पैसे के दाँव अभी लुभाएँगे, उनसे सावधान।
+    en:
+    - Ideas and the wish for praise grow; do not load children with expectations.
+    - A chance to shine in a presentation, study or contest.
+    - Risky money bets may tempt you just now, so be wary.
+  actions:
+    mr:
+    - तुमची एखादी नवी कल्पना लिहून एका जाणत्याला दाखवा.
+    hi:
+    - अपना कोई नया विचार लिखकर किसी जानकार को दिखाएँ।
+    en:
+    - Write down a fresh idea of yours and show it to someone knowledgeable.
+- key: tr.sun.h6
+  rule_ids: []
+  topic: routine
+  meaning_en: You have good force for getting past rivals and stuck tasks.
+  alt:
+    mr:
+    - स्पर्धक आणि अडलेल्या कामांवर मात करण्याची चांगली ताकद.
+    - दिनक्रम कसला तर लहान अडथळे सहज हटतात.
+    - कामाच्या ठिकाणी तुमची कार्यक्षमता दिसून येते.
+    hi:
+    - प्रतिद्वंद्वियों और अटके कामों से निपटने की अच्छी ताकत।
+    - दिनचर्या कसें तो छोटी रुकावटें आसानी से हटती हैं।
+    - काम की जगह पर आपकी कुशलता नज़र आती है।
+    en:
+    - You have good force for getting past rivals and stuck tasks.
+    - Tighten your routine and small hurdles move aside.
+    - Your competence shows at work.
+  actions:
+    mr:
+    - प्रलंबित कागदी कामे आणि देणी या आठवड्यात संपवा.
+    hi:
+    - लंबित काग़ज़ी काम और बकाया इसी हफ़्ते निपटाएँ।
+    en:
+    - Clear pending paperwork and dues this week.
+- key: tr.sun.h7
+  rule_ids: []
+  topic: partnership
+  meaning_en: Pride may clash with a partner or associate, so listen.
+  alt:
+    mr:
+    - जोडीदार आणि भागीदार यांच्याशी अहंकाराचा खटका होऊ शकतो; ऐकून घ्या.
+    - लोकांसमोर तुमची भूमिका ठळक होते, पण नात्यात नरमाई हवी.
+    - करार करताना घाईने आपलेच म्हणणे रेटू नका.
+    hi:
+    - साथी और साझेदार से अहं का टकराव हो सकता है; सुनना सीखें।
+    - लोगों के बीच आपकी भूमिका उभरती है, पर रिश्तों में नरमी चाहिए।
+    - समझौते में जल्दबाज़ी से अपनी ही बात न मनवाएँ।
+    en:
+    - Pride may clash with a partner or associate, so listen.
+    - Your public role stands out, yet ties need softness.
+    - Do not push only your terms in an agreement.
+  actions:
+    mr:
+    - जोडीदाराचे म्हणणे न कापता शेवटपर्यंत ऐका.
+    hi:
+    - साथी की बात बीच में काटे बिना पूरी सुनें।
+    en:
+    - Let your partner finish speaking without interrupting.
+- key: tr.sun.h8
+  rule_ids: []
+  topic: change
+  meaning_en: Energy runs a bit low and sudden changes are possible, so guard health and papers.
+  alt:
+    mr:
+    - ऊर्जा थोडी कमी आणि अचानक बदल संभवतात; तब्येत आणि कागद जपा.
+    - लपलेल्या अडचणी समोर येऊ शकतात, त्या शांतपणे सोडवा.
+    - जोखीम घेण्यापेक्षा आढावा घेण्याचा काळ.
+    hi:
+    - ऊर्जा कुछ कम और अचानक बदलाव संभव; सेहत और काग़ज़ सँभालें।
+    - छिपी दिक्कतें सामने आ सकती हैं, उन्हें शांति से सुलझाएँ।
+    - जोखिम से अधिक समीक्षा का समय।
+    en:
+    - Energy runs a bit low and sudden changes are possible, so guard health and papers.
+    - Hidden snags may surface; settle them calmly.
+    - This is a time to review rather than to risk.
+  actions:
+    mr:
+    - कर, विमा आणि सामायिक खात्यांची तपासणी करा.
+    hi:
+    - कर, बीमा और साझे खातों की जाँच करें।
+    en:
+    - Check taxes, insurance and joint accounts.
+- key: tr.sun.h9
+  rule_ids: []
+  topic: faith
+  meaning_en: Views may differ with teachers and elders, so stay humble.
+  alt:
+    mr:
+    - गुरुजन आणि वडीलधाऱ्यांशी मतभेद होऊ शकतो; नम्रता ठेवा.
+    - उच्च शिक्षण किंवा प्रवासाच्या योजनांना चालना देता येते.
+    - आपले विचार तपासण्याची आणि नव्या दृष्टीची वेळ.
+    hi:
+    - गुरुजनों और बड़ों से मतभेद हो सकता है; विनम्र रहें।
+    - उच्च शिक्षा या यात्रा की योजनाओं को गति दी जा सकती है।
+    - अपने विचार परखने और नई दृष्टि का समय।
+    en:
+    - Views may differ with teachers and elders, so stay humble.
+    - Plans for higher study or travel can be nudged ahead.
+    - It is a time to test your beliefs and gain fresh sight.
+  actions:
+    mr:
+    - वडिलांशी किंवा गुरूंशी दिशेबद्दल एक संभाषण करा.
+    hi:
+    - पिता या गुरु से अपनी दिशा पर एक बातचीत करें।
+    en:
+    - Hold one talk about your direction with your father or a mentor.
+- key: tr.sun.h10
+  rule_ids: []
+  topic: career
+  meaning_en: You get noticed at work, so step up for responsibility.
+  alt:
+    mr:
+    - कामात तुमची दखल घेतली जाते; जबाबदारी पुढे होऊन घ्या.
+    - वरिष्ठांसमोर कर्तृत्व दाखवण्याचा भक्कम काळ.
+    - पद आणि ओळख वाढवणारी पावले आत्ता टाका.
+    hi:
+    - काम में आप पर ध्यान जाता है; ज़िम्मेदारी आगे बढ़कर लें।
+    - वरिष्ठों के सामने काम दिखाने का मज़बूत समय।
+    - पद और पहचान बढ़ाने वाले कदम अभी रखें।
+    en:
+    - You get noticed at work, so step up for responsibility.
+    - It is a strong time to show your achievements to seniors.
+    - Take steps now that add to position and recognition.
+  actions:
+    mr:
+    - पूर्ण केलेल्या कामाचा थोडक्यात अहवाल वरिष्ठांना द्या.
+    hi:
+    - पूरे किए काम की छोटी रिपोर्ट वरिष्ठों को दें।
+    en:
+    - Give your seniors a brief report of what you completed.
+- key: tr.sun.h11
+  rule_ids: []
+  topic: gains
+  meaning_en: Gains, regard and help from influential friends increase.
+  alt:
+    mr:
+    - लाभ, मान आणि प्रभावी मित्रांचा आधार वाढतो.
+    - जुने संपर्क जागे केले तर संधी चालून येते.
+    - इच्छा पुढे सरकण्यास अनुकूल काही आठवडे.
+    hi:
+    - लाभ, मान और प्रभावी मित्रों का सहारा बढ़ता है।
+    - पुराने संपर्क जगाएँ तो अवसर चला आता है।
+    - इच्छाएँ आगे बढ़ाने के लिए अनुकूल कुछ हफ़्ते।
+    en:
+    - Gains, regard and help from influential friends increase.
+    - Revive old contacts and openings come.
+    - These weeks suit moving a wish forward.
+  actions:
+    mr:
+    - एका प्रभावी ओळखीला भेट किंवा फोन करा.
+    hi:
+    - किसी असरदार परिचित से मिलें या फ़ोन करें।
+    en:
+    - Meet or call one influential acquaintance.
+- key: tr.sun.h12
+  rule_ids: []
+  topic: rest
+  meaning_en: Outgo rises and tiredness shows, so keep a low profile.
+  alt:
+    mr:
+    - खर्च वाढतो आणि थकवा जाणवतो; गाजावाजा कमी ठेवा.
+    - पडद्याआडची कामे आणि आत्मपरीक्षण यांना अनुकूल.
+    - झोप आणि डोळे यांची काळजी घेण्याचा काळ.
+    hi:
+    - खर्च बढ़ता है और थकान महसूस होती है; दिखावा कम रखें।
+    - पर्दे के पीछे के काम और आत्ममंथन के अनुकूल।
+    - नींद और आँखों का ध्यान रखने का समय।
+    en:
+    - Outgo rises and tiredness shows, so keep a low profile.
+    - It suits work behind the scenes and self-review.
+    - Look after your sleep and eyes.
+  actions:
+    mr:
+    - एक संध्याकाळ पूर्ण विश्रांतीसाठी ठेवा.
+    hi:
+    - एक शाम पूरे आराम के लिए रखें।
+    en:
+    - Set one evening aside for full rest.
+- key: tr.moon.h1
+  rule_ids: []
+  topic: mood
+  meaning_en: You feel tender and it shows on your face for a couple of days.
+  alt:
+    mr:
+    - मन संवेदनशील होते; दोन-अडीच दिवस भावना चेहऱ्यावर दिसतात.
+    - लोकांचा प्रतिसाद तुमच्या मनःस्थितीवर पटकन परिणाम करतो.
+    - स्वतःची काळजी घेण्याची ओढ वाढते.
+    hi:
+    - मन संवेदनशील होता है; दो-ढाई दिन भावनाएँ चेहरे पर दिखती हैं।
+    - लोगों की प्रतिक्रिया आपके मिज़ाज पर झट असर करती है।
+    - खुद का ख़याल रखने की चाह बढ़ती है।
+    en:
+    - You feel tender and it shows on your face for a couple of days.
+    - Others' reactions quickly colour your mood.
+    - The wish to look after yourself grows.
+  actions:
+    mr:
+    - महत्त्वाचा निर्णय घेण्याआधी मन शांत होऊ द्या.
+    hi:
+    - अहम फ़ैसले से पहले मन को शांत होने दें।
+    en:
+    - Let your feelings settle before an important decision.
+- key: tr.moon.h2
+  rule_ids: []
+  topic: family
+  meaning_en: Family chatter and good food please you; do not decide money matters on feeling.
+  alt:
+    mr:
+    - घरातील गप्पा आणि चविष्ट जेवण मनाला सुख देतात; पैशावर भावनेने निर्णय नको.
+    - कुटुंबाची आठवण आणि जिव्हाळा वाढतो.
+    - खर्च मनाच्या लहरीनुसार होऊ शकतो.
+    hi:
+    - घर की गपशप और स्वादिष्ट भोजन मन को सुख देते हैं; पैसे पर भावना से फ़ैसला न लें।
+    - परिवार की याद और अपनापन बढ़ता है।
+    - खर्च मन की लहर पर हो सकता है।
+    en:
+    - Family chatter and good food please you; do not decide money matters on feeling.
+    - Fondness for kin grows warmer.
+    - Spending may follow a passing whim.
+  actions:
+    mr:
+    - घरच्यांसोबत एक जेवण करा आणि अनावश्यक खरेदी थांबवा.
+    hi:
+    - परिवार के साथ एक भोजन करें और बेज़रूरत खरीद रोकें।
+    en:
+    - Share a meal with family and hold off needless buying.
+- key: tr.moon.h3
+  rule_ids: []
+  topic: contacts
+  meaning_en: Short trips, chats and contact with siblings come easily.
+  alt:
+    mr:
+    - छोटे प्रवास, गप्पा आणि भावंडांशी संपर्क सहज होतात.
+    - हिंमत आणि उत्साह काही दिवस चांगला राहतो.
+    - लिहिणे-बोलणे मनमोकळे होते.
+    hi:
+    - छोटी यात्राएँ, बातें और भाई-बहनों से संपर्क सहज होते हैं।
+    - कुछ दिन हिम्मत और उत्साह अच्छा रहता है।
+    - लिखना-बोलना खुलकर होता है।
+    en:
+    - Short trips, chats and contact with siblings come easily.
+    - Courage and cheer stay good for a few days.
+    - Writing and talking flow freely.
+  actions:
+    mr:
+    - भावंडाला किंवा शेजाऱ्याला सहज फोन करा.
+    hi:
+    - किसी भाई-बहन या पड़ोसी को यूँ ही फ़ोन करें।
+    en:
+    - Phone a sibling or neighbour just to chat.
+- key: tr.moon.h4
+  rule_ids: []
+  topic: comfort
+  meaning_en: You long for home and crave ease.
+  alt:
+    mr:
+    - घराची ओढ लागते आणि आराम हवासा वाटतो.
+    - जुन्या आठवणी आणि आईशी जवळीक मनाला स्पर्श करतात.
+    - मन थोडे हळवे असल्याने घरातील लहान बोलणेही लागू शकते.
+    hi:
+    - घर की याद आती है और आराम की चाह होती है।
+    - पुरानी यादें और माँ से निकटता मन को छूती हैं।
+    - मन कोमल होने से घर की छोटी बात भी चुभ सकती है।
+    en:
+    - You long for home and crave ease.
+    - Old memories and closeness to mother touch you.
+    - With a soft heart, even a small remark at home may sting.
+  actions:
+    mr:
+    - घर आवरा किंवा आईशी निवांत बोला.
+    hi:
+    - घर सँवारें या माँ से इत्मीनान से बात करें।
+    en:
+    - Tidy the house or have an unhurried talk with your mother.
+- key: tr.moon.h5
+  rule_ids: []
+  topic: play
+  meaning_en: You feel playful; art, affection and time with children please.
+  alt:
+    mr:
+    - मन खेळकर होते; कला, प्रेम आणि मुलांसोबत वेळ आनंद देतो.
+    - कल्पना सुचतात आणि करमणुकीची ओढ लागते.
+    - भावनेच्या भरात सट्टा किंवा धाडसी डाव टाळा.
+    hi:
+    - मन चंचल और खुश रहता है; कला, प्रेम और बच्चों संग समय सुख देता है।
+    - विचार सूझते हैं और मनोरंजन का मन होता है।
+    - भावना में बहकर सट्टा या साहसी दाँव न लगाएँ।
+    en:
+    - You feel playful; art, affection and time with children please.
+    - Ideas arise and you want amusement.
+    - Avoid wagers made on a surge of feeling.
+  actions:
+    mr:
+    - अर्धा तास आवडत्या छंदात घालवा.
+    hi:
+    - आधा घंटा पसंदीदा शौक में बिताएँ।
+    en:
+    - Spend half an hour on a favourite pastime.
+- key: tr.moon.h6
+  rule_ids: []
+  topic: habits
+  meaning_en: Your mood may affect work strain and digestion.
+  alt:
+    mr:
+    - कामाचा ताण आणि पचन यावर मनःस्थितीचा परिणाम होऊ शकतो.
+    - छोट्या कटकटी जाणवतील, पण त्या लवकर मिटतात.
+    - दिनक्रम नीट ठेवला तर दिवस सुरळीत जातो.
+    hi:
+    - काम के तनाव और पाचन पर मन का असर पड़ सकता है।
+    - छोटी झंझटें महसूस होंगी, पर जल्दी मिट जाती हैं।
+    - दिनचर्या ठीक रखें तो दिन सहज गुज़रते हैं।
+    en:
+    - Your mood may affect work strain and digestion.
+    - Small bothers show up but pass quickly.
+    - Keep routine in order and the days run smoothly.
+  actions:
+    mr:
+    - घरचे साधे अन्न खा आणि एक प्रलंबित काम संपवा.
+    hi:
+    - घर का सादा खाना खाएँ और एक लंबित काम निपटाएँ।
+    en:
+    - Eat simple home food and finish one pending job.
+- key: tr.moon.h7
+  rule_ids: []
+  topic: relationship
+  meaning_en: You want the company of your partner and others.
+  alt:
+    mr:
+    - जोडीदार आणि लोकांची सोबत हवीशी वाटते.
+    - समोरच्याच्या भावना पटकन कळतात.
+    - भेटीगाठी आणि बोलणी गोड होण्यास अनुकूल दिवस.
+    hi:
+    - साथी और लोगों का साथ अच्छा लगता है।
+    - सामने वाले की भावनाएँ झट समझ आती हैं।
+    - मुलाकातें और बातचीत मीठी होने के अनुकूल दिन।
+    en:
+    - You want the company of your partner and others.
+    - You read another's feelings quickly.
+    - These days favour pleasant meetings and talks.
+  actions:
+    mr:
+    - जोडीदारासोबत थोडा निवांत वेळ काढा.
+    hi:
+    - साथी के साथ कुछ सुकून का समय निकालें।
+    en:
+    - Take some quiet time with your partner.
+- key: tr.moon.h8
+  rule_ids: []
+  topic: sensitivity
+  meaning_en: You may feel uneasy and suspicious; it lasts only two or three days.
+  alt:
+    mr:
+    - मन अस्वस्थ आणि संशयी होऊ शकते; हे दोन-तीन दिवसांचे आहे.
+    - भीती किंवा जुन्या गोष्टी वर येऊ शकतात.
+    - धाडसी प्रवास आणि मोठे निर्णय थोडे थांबवा.
+    hi:
+    - मन बेचैन और शंकालु हो सकता है; यह दो-तीन दिन का है।
+    - डर या पुरानी बातें उभर सकती हैं।
+    - साहसी यात्रा और बड़े फ़ैसले थोड़ा रोकें।
+    en:
+    - You may feel uneasy and suspicious; it lasts only two or three days.
+    - Fears or old matters can surface.
+    - Hold back daring journeys and big choices for a little.
+  actions:
+    mr:
+    - लवकर झोपा आणि नवे काम दोन दिवस पुढे ढकला.
+    hi:
+    - जल्दी सोएँ और नया काम दो दिन टालें।
+    en:
+    - Sleep early and push new work two days on.
+- key: tr.moon.h9
+  rule_ids: []
+  topic: inspiration
+  meaning_en: Faith and hope stir; a shrine visit or reading appeals.
+  alt:
+    mr:
+    - श्रद्धा आणि आशावाद जागा होतो; देवदर्शन किंवा वाचन भावते.
+    - दूरच्या माणसांशी बोलणे मनाला उभारी देते.
+    - काहीतरी अर्थपूर्ण करावेसे वाटते.
+    hi:
+    - आस्था और आशा जागती है; दर्शन या पढ़ना भाता है।
+    - दूर के लोगों से बात मन को ऊपर उठाती है।
+    - कुछ सार्थक करने का मन होता है।
+    en:
+    - Faith and hope stir; a shrine visit or reading appeals.
+    - Talking with those far away lifts you.
+    - You want to do something meaningful.
+  actions:
+    mr:
+    - एखादे प्रेरणादायी प्रकरण वाचा किंवा ज्येष्ठांचा आशीर्वाद घ्या.
+    hi:
+    - कोई प्रेरक अध्याय पढ़ें या बड़ों का आशीर्वाद लें।
+    en:
+    - Read an inspiring chapter or seek an elder's blessing.
+- key: tr.moon.h10
+  rule_ids: []
+  topic: public
+  meaning_en: Being on view, keep feelings in check at work.
+  alt:
+    mr:
+    - लोकांच्या नजरेत असल्याने कामात भावनांवर ताबा हवा.
+    - प्रसिद्धी किंवा जनतेशी संबंधित कामे चांगली होतात.
+    - कामातील लहान बदल मनाला भिडतात.
+    hi:
+    - लोगों की नज़र में होने से काम पर भावनाएँ थामनी होंगी।
+    - जनता से जुड़े काम अच्छे होते हैं।
+    - काम के छोटे बदलाव मन को छू जाते हैं।
+    en:
+    - Being on view, keep feelings in check at work.
+    - Public-facing tasks go well.
+    - Small shifts at work touch you personally.
+  actions:
+    mr:
+    - आजची सर्वात महत्त्वाची बैठक शांत मनाने सांभाळा.
+    hi:
+    - आज की सबसे अहम बैठक शांत मन से सँभालें।
+    en:
+    - Handle today's key meeting with a calm mind.
+- key: tr.moon.h11
+  rule_ids: []
+  topic: joy
+  meaning_en: Cheer among friends and small gains keep you light.
+  alt:
+    mr:
+    - मित्रांसोबत आनंद आणि छोटे लाभ; मन हलके राहते.
+    - इच्छा पूर्ण होण्याची चाहूल देणारे प्रसन्न दिवस.
+    - गटात मिसळणे आत्ता सोपे.
+    hi:
+    - दोस्तों संग आनंद और छोटे लाभ; मन हल्का रहता है।
+    - इच्छा पूरी होने की आहट देने वाले खुशनुमा दिन।
+    - समूह में घुलना अभी आसान है।
+    en:
+    - Cheer among friends and small gains keep you light.
+    - Bright days that hint a wish may be met.
+    - Mixing with a group is easy now.
+  actions:
+    mr:
+    - मित्रांना भेटा किंवा एक जुनी इच्छा यादीत लिहा.
+    hi:
+    - दोस्तों से मिलें या कोई पुरानी इच्छा सूची में लिखें।
+    en:
+    - See friends or add an old wish to your list.
+- key: tr.moon.h12
+  rule_ids: []
+  topic: retreat
+  meaning_en: Solitude, sleep and spending increase, so let yourself pause.
+  alt:
+    mr:
+    - एकांत, झोप आणि खर्च वाढतात; स्वतःला थोडे थांबू द्या.
+    - मन कल्पनांत रमते आणि थकवा येतो.
+    - गोंगाटापासून दूर राहणे बरे वाटते.
+    hi:
+    - एकांत, नींद और खर्च बढ़ते हैं; खुद को थोड़ा रुकने दें।
+    - मन कल्पनाओं में खोता है और थकान आती है।
+    - शोर से दूर रहना अच्छा लगता है।
+    en:
+    - Solitude, sleep and spending increase, so let yourself pause.
+    - The mind drifts into fancies and tires.
+    - Staying away from noise feels right.
+  actions:
+    mr:
+    - फोन लवकर बाजूला ठेवून पुरेशी झोप घ्या.
+    hi:
+    - फ़ोन जल्दी रखकर पूरी नींद लें।
+    en:
+    - Put the phone away early and sleep well.
+- key: tr.mars.h1
+  rule_ids: []
+  topic: energy
+  meaning_en: Vigour and haste both rise, so do not speak in anger.
+  alt:
+    mr:
+    - अंगात जोर आणि घाई दोन्ही वाढतात; रागाने बोलू नका.
+    - पुढाकार घ्यायला उत्तम ऊर्जा, पण इजा टाळायला सावधपणा हवा.
+    - संयम कमी असल्याने छोट्या गोष्टींवर भडका उडू शकतो.
+    hi:
+    - जोश और जल्दबाज़ी दोनों बढ़ते हैं; गुस्से में न बोलें।
+    - पहल के लिए बढ़िया ऊर्जा, पर चोट से बचने को सावधानी चाहिए।
+    - धैर्य कम होने से छोटी बात पर भड़क सकते हैं।
+    en:
+    - Vigour and haste both rise, so do not speak in anger.
+    - It is fine energy for taking the lead, with care to avoid injury.
+    - Patience runs short and small things can set you off.
+  actions:
+    mr:
+    - रोज घाम येईल असा व्यायाम करा आणि गाडी सावकाश चालवा.
+    hi:
+    - रोज़ पसीना लाने वाली कसरत करें और गाड़ी धीरे चलाएँ।
+    en:
+    - Exercise until you sweat and drive slowly.
+- key: tr.mars.h2
+  rule_ids: []
+  topic: money
+  meaning_en: Money may go fast and the tongue may turn sharp.
+  alt:
+    mr:
+    - पैसा झपाट्याने जाऊ शकतो आणि जीभ तिखट होऊ शकते.
+    - घरात बोलताना कडक सूर टाळा.
+    - कमाईसाठी धडपड वाढते, पण घाईचा व्यवहार तोट्याचा.
+    hi:
+    - पैसा तेज़ी से जा सकता है और ज़बान तीखी हो सकती है।
+    - घर में बोलते समय कड़ा स्वर न रखें।
+    - कमाई की भागदौड़ बढ़ती है, पर हड़बड़ी का सौदा घाटे का।
+    en:
+    - Money may go fast and the tongue may turn sharp.
+    - Keep a hard edge out of family talk.
+    - You hustle harder to earn, yet rushed deals lose.
+  actions:
+    mr:
+    - मोठी खरेदी एक आठवडा पुढे ढकला.
+    hi:
+    - बड़ी खरीद एक हफ़्ते टालें।
+    en:
+    - Put off a large purchase by a week.
+- key: tr.mars.h3
+  rule_ids: []
+  topic: bold_effort
+  meaning_en: Nerve and action peak, so take up the hard job now.
+  alt:
+    mr:
+    - हिंमत आणि कृती शिगेला; अवघड काम आत्ता हाती घ्या.
+    - स्पर्धेत आणि स्वतःच्या प्रयत्नांत यश मिळण्यास अनुकूल काळ.
+    - थेट आणि धडाडीने संपर्क साधलात तर काम होते.
+    hi:
+    - हिम्मत और कर्म ऊँचे पर; कठिन काम अभी उठाएँ।
+    - मुकाबले और अपने प्रयासों में सफलता के अनुकूल समय।
+    - सीधे और जोश से संपर्क करें तो काम बनता है।
+    en:
+    - Nerve and action peak, so take up the hard job now.
+    - The time favours success through contest and your own effort.
+    - Approach people directly and boldly and things move.
+  actions:
+    mr:
+    - टाळलेले सर्वात कठीण काम सुरू करा.
+    hi:
+    - टाला हुआ सबसे कठिन काम शुरू करें।
+    en:
+    - Start the toughest task you have been avoiding.
+- key: tr.mars.h4
+  rule_ids: []
+  topic: home_tension
+  meaning_en: Quarrels and a heated air at home are possible, so hold steady.
+  alt:
+    mr:
+    - घरात वाद आणि तापट वातावरण होऊ शकते; संयम ठेवा.
+    - विजेची आणि बांधकामाची कामे जपून करा.
+    - मन अस्वस्थ असल्याने घरच्यांवर राग निघू शकतो.
+    hi:
+    - घर में झगड़े और गरम माहौल हो सकता है; संयम रखें।
+    - बिजली और निर्माण के काम सँभलकर करें।
+    - बेचैन मन से घरवालों पर गुस्सा निकल सकता है।
+    en:
+    - Quarrels and a heated air at home are possible, so hold steady.
+    - Do electrical and building jobs with care.
+    - Restlessness may spill as anger on your own people.
+  actions:
+    mr:
+    - राग आला तर बाहेर थोडे चालून या.
+    hi:
+    - गुस्सा आए तो बाहर थोड़ा टहल लें।
+    en:
+    - Step out for a walk when temper rises.
+- key: tr.mars.h5
+  rule_ids: []
+  topic: risk
+  meaning_en: Snap choices and the lure of risk grow, so think before you play.
+  alt:
+    mr:
+    - झटपट निर्णय आणि जोखमीचा मोह वाढतो; विचार करून डाव टाका.
+    - खेळ आणि अभ्यासात जोश उपयोगी, पण मुलांशी कठोर होऊ नका.
+    - प्रेमात घाई आणि भांडण दोन्ही संभवतात.
+    hi:
+    - झटपट फ़ैसले और जोखिम का लालच बढ़ता है; सोचकर दाँव चलें।
+    - खेल और पढ़ाई में जोश काम आता है, पर बच्चों पर सख़्त न हों।
+    - प्रेम में जल्दबाज़ी और तकरार दोनों संभव।
+    en:
+    - Snap choices and the lure of risk grow, so think before you play.
+    - Drive helps in sport and study, but do not be harsh with children.
+    - In love, haste and squabbles are both possible.
+  actions:
+    mr:
+    - कोणत्याही गुंतवणुकीआधी दोन दिवस विचार करा.
+    hi:
+    - किसी भी निवेश से पहले दो दिन सोचें।
+    en:
+    - Wait two days before any investment.
+- key: tr.mars.h6
+  rule_ids: []
+  topic: victory
+  meaning_en: Your strength to beat rivals and hurdles runs high.
+  alt:
+    mr:
+    - विरोधक आणि अडचणींवर मात करण्याची ताकद जोरात.
+    - मेहनतीचे काम झपाट्याने संपवता येते.
+    - कर्ज आणि तंटे सोडवण्यास अनुकूल काळ.
+    hi:
+    - विरोधियों और अड़चनों पर काबू पाने की ताकत ज़ोर पर।
+    - मेहनत का काम तेज़ी से निपट सकता है।
+    - कर्ज़ और झगड़े सुलझाने के अनुकूल समय।
+    en:
+    - Your strength to beat rivals and hurdles runs high.
+    - Heavy work can be finished quickly.
+    - It suits settling loans and disputes.
+  actions:
+    mr:
+    - एखादे थकीत देणे फेडा किंवा रखडलेला वाद मिटवा.
+    hi:
+    - कोई बकाया चुकाएँ या अटका विवाद निपटाएँ।
+    en:
+    - Pay off one due or close a lingering quarrel.
+- key: tr.mars.h7
+  rule_ids: []
+  topic: partner_friction
+  meaning_en: Disputes with partners can ignite, so seek to understand rather than win.
+  alt:
+    mr:
+    - जोडीदार आणि भागीदारांशी वाद पेटू शकतात; जिंकण्यापेक्षा समजून घ्या.
+    - करार करताना आक्रमक भूमिका महागात पडेल.
+    - नात्यात उत्कटता आहे, पण चटके देणारे बोल टाळा.
+    hi:
+    - साथी और साझेदारों से विवाद भड़क सकते हैं; जीतने से ज़्यादा समझें।
+    - समझौते में आक्रामक रुख महँगा पड़ेगा।
+    - रिश्ते में तीव्रता है, पर जलाने वाले बोल न कहें।
+    en:
+    - Disputes with partners can ignite, so seek to understand rather than win.
+    - An aggressive stance in agreements costs you.
+    - There is passion in the bond, but skip scorching words.
+  actions:
+    mr:
+    - वादाचा मुद्दा शांत झाल्यावर, दुसऱ्या दिवशी बोला.
+    hi:
+    - विवाद का विषय शांत होने पर अगले दिन बात करें।
+    en:
+    - Raise a sore point the next day, when tempers have cooled.
+- key: tr.mars.h8
+  rule_ids: []
+  topic: accident_care
+  meaning_en: Guard against slips, injury and sudden costs.
+  alt:
+    mr:
+    - इजा, चुका आणि अचानक खर्च यांपासून सावध राहा.
+    - जोखमीचे साहस आणि घाई आत्ता टाळणे हिताचे.
+    - मनात साठलेला राग अनपेक्षितपणे बाहेर येऊ शकतो.
+    hi:
+    - चोट, चूक और अचानक खर्च से सावधान रहें।
+    - जोखिम भरा रोमांच और जल्दबाज़ी अभी टालना भला है।
+    - मन में जमा गुस्सा अचानक बाहर आ सकता है।
+    en:
+    - Guard against slips, injury and sudden costs.
+    - Best to skip risky adventure and hurry for now.
+    - Stored anger can burst out unexpectedly.
+  actions:
+    mr:
+    - वाहन तपासून घ्या आणि आपत्कालीन रक्कम तयार ठेवा.
+    hi:
+    - वाहन की जाँच कराएँ और आपात रकम तैयार रखें।
+    en:
+    - Get your vehicle checked and keep emergency money ready.
+- key: tr.mars.h9
+  rule_ids: []
+  topic: beliefs
+  meaning_en: You feel like fighting for your views, so be gentle with your father.
+  alt:
+    mr:
+    - मतांसाठी भांडण्याची ऊर्मी येते; वडिलांशी नरम राहा.
+    - लांबच्या प्रवासात नियोजन आणि सावधपणा हवा.
+    - ध्येयासाठी जोमाने झटता येते.
+    hi:
+    - विचारों के लिए लड़ने की उमंग आती है; पिता से नरम रहें।
+    - लंबी यात्रा में योजना और सावधानी चाहिए।
+    - लक्ष्य के लिए जोश से जुटा जा सकता है।
+    en:
+    - You feel like fighting for your views, so be gentle with your father.
+    - Long journeys need planning and care.
+    - You can strive hard for a goal.
+  actions:
+    mr:
+    - प्रवासाची तिकिटे आणि कागद आधीच तपासा.
+    hi:
+    - यात्रा के टिकट और काग़ज़ पहले जाँच लें।
+    en:
+    - Check tickets and travel papers in advance.
+- key: tr.mars.h10
+  rule_ids: []
+  topic: work_drive
+  meaning_en: Energy for a strong leap at work arrives, so make decisive moves.
+  alt:
+    mr:
+    - कामात जोरदार झेप घेण्याची ऊर्जा; निर्णायक पावले टाका.
+    - स्पर्धात्मक कामात तुमची धडाडी उठून दिसते.
+    - वरिष्ठांशी वाद न घालता आपली ताकद कामात ओता.
+    hi:
+    - काम में ज़ोरदार छलांग की ऊर्जा; निर्णायक कदम रखें।
+    - प्रतिस्पर्धी काम में आपका जोश उभरकर दिखता है।
+    - अफ़सर से बहस न कर अपनी ताकत काम में लगाएँ।
+    en:
+    - Energy for a strong leap at work arrives, so make decisive moves.
+    - Your push stands out in competitive tasks.
+    - Pour your force into work, not into quarrels with bosses.
+  actions:
+    mr:
+    - मोठ्या कामाची अंतिम तारीख ठरवून त्यावर तुटून पडा.
+    hi:
+    - किसी बड़े काम की अंतिम तारीख तय करके उस पर जुट जाएँ।
+    en:
+    - Set a deadline for a big job and attack it.
+- key: tr.mars.h11
+  rule_ids: []
+  topic: earnings
+  meaning_en: Boldness can bring gains, though skip rivalry with friends.
+  alt:
+    mr:
+    - धाडसाने लाभ मिळवण्याचा काळ; मित्रांशी स्पर्धा टाळा.
+    - प्रयत्नांचे पैसे हातात येण्याची चांगली शक्यता.
+    - गटात नेतृत्व घेता येते, पण हुकूम नको.
+    hi:
+    - साहस से लाभ पाने का समय; दोस्तों से होड़ न करें।
+    - मेहनत का पैसा हाथ आने की अच्छी संभावना।
+    - समूह की अगुआई ले सकते हैं, पर हुक्म न चलाएँ।
+    en:
+    - Boldness can bring gains, though skip rivalry with friends.
+    - Payment for effort is likely to reach you.
+    - You can lead a group without bossing it.
+  actions:
+    mr:
+    - थकलेले पैसे वसूल करण्यासाठी आज पाठपुरावा करा.
+    hi:
+    - रुका पैसा वसूलने के लिए आज ही पीछा करें।
+    en:
+    - Follow up today on money owed to you.
+- key: tr.mars.h12
+  rule_ids: []
+  topic: drain
+  meaning_en: Sleep may suffer while outgo and irritability rise.
+  alt:
+    mr:
+    - झोप उडू शकते आणि खर्च व चिडचिड वाढते.
+    - ऊर्जा वाया घालवणारे वाद आणि घाई टाळा.
+    - एकांतातील मेहनत आणि परदेशाशी संबंधित कामे करता येतात.
+    hi:
+    - नींद उड़ सकती है और खर्च व चिढ़ बढ़ती है।
+    - ऊर्जा बहाने वाले झगड़े और हड़बड़ी टालें।
+    - एकांत की मेहनत और विदेश से जुड़े काम हो सकते हैं।
+    en:
+    - Sleep may suffer while outgo and irritability rise.
+    - Avoid draining quarrels and rushing.
+    - Quiet hard work and overseas tasks can proceed.
+  actions:
+    mr:
+    - झोपण्याआधी पडदा बंद करा आणि रोज चालायला जा.
+    hi:
+    - सोने से पहले स्क्रीन बंद करें और रोज़ टहलें।
+    en:
+    - Switch screens off before bed and walk daily.
+- key: tr.mercury.h1
+  rule_ids: []
+  topic: communication
+  meaning_en: Your thoughts run fast and your talk defines you.
+  alt:
+    mr:
+    - विचार जलद चालतात आणि बोलण्यातून स्वतःची ओळख पटते.
+    - नव्या गोष्टी शिकण्याची आणि विचारण्याची उत्सुकता वाढते.
+    - मन एकाच वेळी अनेक विषयांत धावू शकते.
+    hi:
+    - विचार तेज़ चलते हैं और बोलचाल से आपकी पहचान बनती है।
+    - नई बातें सीखने और पूछने की उत्सुकता बढ़ती है।
+    - मन एक साथ कई विषयों में भाग सकता है।
+    en:
+    - Your thoughts run fast and your talk defines you.
+    - Curiosity to learn and ask grows.
+    - The mind may chase many topics at once.
+  actions:
+    mr:
+    - दिवसाचे तीन मुद्दे सकाळी लिहा.
+    hi:
+    - सुबह दिन के तीन काम लिख लें।
+    en:
+    - Write three points for the day each morning.
+- key: tr.mercury.h2
+  rule_ids: []
+  topic: accounts
+  meaning_en: It suits accounts, negotiation and small deals.
+  alt:
+    mr:
+    - पैशाचा हिशेब, बोलणी आणि छोट्या सौद्यांसाठी अनुकूल.
+    - शब्दांतून कमाईची संधी मिळू शकते.
+    - घरातील चर्चा तर्कशुद्ध करता येतात.
+    hi:
+    - पैसों का हिसाब, बातचीत और छोटे सौदों के अनुकूल।
+    - शब्दों से कमाई का मौका मिल सकता है।
+    - घर की चर्चा तर्क से हो सकती है।
+    en:
+    - It suits accounts, negotiation and small deals.
+    - Words can open a chance to earn.
+    - Family matters can be talked through logically.
+  actions:
+    mr:
+    - खर्चाची नोंद अद्ययावत करा आणि बिले तपासा.
+    hi:
+    - खर्च का लेखा ताज़ा करें और बिल जाँचें।
+    en:
+    - Bring your expense record up to date and check bills.
+- key: tr.mercury.h3
+  rule_ids: []
+  topic: messages
+  meaning_en: Writing, calls, short trips and talk with siblings flow well.
+  alt:
+    mr:
+    - लेखन, फोन, छोटे प्रवास आणि भावंडांशी संवाद सुरळीत होतात.
+    - कल्पना पटकन शब्दांत उतरतात आणि लोक प्रतिसाद देतात.
+    - नवे कौशल्य शिकण्यास उत्तम काही आठवडे.
+    hi:
+    - लेखन, फ़ोन, छोटी यात्रा और भाई-बहनों से संवाद सहज होता है।
+    - विचार झट शब्दों में उतरते हैं और लोग जवाब देते हैं।
+    - नया हुनर सीखने के लिए उत्तम कुछ हफ़्ते।
+    en:
+    - Writing, calls, short trips and talk with siblings flow well.
+    - Ideas turn into words quickly and people respond.
+    - These are fine weeks for a new skill.
+  actions:
+    mr:
+    - एक लेख, प्रस्ताव किंवा पत्र पूर्ण करून पाठवा.
+    hi:
+    - कोई लेख, प्रस्ताव या पत्र पूरा करके भेजें।
+    en:
+    - Finish and send an article, proposal or letter.
+- key: tr.mercury.h4
+  rule_ids: []
+  topic: study_home
+  meaning_en: A good time at home for study, papers and discussion.
+  alt:
+    mr:
+    - घरात अभ्यास, कागदपत्रे आणि चर्चा यांना चांगला काळ.
+    - मन विचारांत गुंतले तरी घरात गप्पा हलक्या ठेवा.
+    - मालमत्ता किंवा वाहनाची कागदी कामे पुढे सरकू शकतात.
+    hi:
+    - घर में पढ़ाई, काग़ज़ात और चर्चा के लिए अच्छा समय।
+    - मन विचारों में उलझे तो भी घर की बातें हल्की रखें।
+    - संपत्ति या वाहन के काग़ज़ी काम आगे बढ़ सकते हैं।
+    en:
+    - A good time at home for study, papers and discussion.
+    - Even if the mind is busy, keep home talk light.
+    - Paperwork on property or vehicles may move on.
+  actions:
+    mr:
+    - घरातील महत्त्वाचे कागद एका फाइलमध्ये लावा.
+    hi:
+    - घर के ज़रूरी काग़ज़ एक फ़ाइल में रखें।
+    en:
+    - Put key household papers in one file.
+- key: tr.mercury.h5
+  rule_ids: []
+  topic: ideas
+  meaning_en: Your wits play well, favouring exams, writing and clever plans.
+  alt:
+    mr:
+    - बुद्धी खेळते; परीक्षा, लेखन आणि युक्त्या फळतात.
+    - मुलांशी संवाद मोकळा आणि शिकवण सोपी होते.
+    - विनोद आणि रोमँटिक गप्पा रंगतात.
+    hi:
+    - बुद्धि चमकती है; परीक्षा, लेखन और तरकीबें फलती हैं।
+    - बच्चों से खुलकर बात और पढ़ाना आसान होता है।
+    - हँसी-मज़ाक और रूमानी बातें रंग लाती हैं।
+    en:
+    - Your wits play well, favouring exams, writing and clever plans.
+    - Talking and teaching children come easily.
+    - Banter and romantic chat sparkle.
+  actions:
+    mr:
+    - एक कोडे, नवी कल्पना किंवा सराव प्रश्नपत्रिका सोडवा.
+    hi:
+    - कोई पहेली, नया विचार या अभ्यास-पत्र हल करें।
+    en:
+    - Solve a puzzle or a practice paper, or sketch a new idea.
+- key: tr.mercury.h6
+  rule_ids: []
+  topic: details
+  meaning_en: You catch details, so correct errors and settle disputes.
+  alt:
+    mr:
+    - बारकावे पकडता येतात; चुका दुरुस्त करायला आणि वाद मिटवायला योग्य.
+    - जास्त विचारांनी ताण येऊ शकतो, म्हणून विराम घ्या.
+    - नियम, आकडे आणि तक्रारी हाताळणे सोपे जाते.
+    hi:
+    - बारीकियाँ पकड़ में आती हैं; गलतियाँ सुधारने और विवाद सुलझाने का समय।
+    - ज़्यादा सोच से तनाव हो सकता है, इसलिए रुकें।
+    - नियम, आँकड़े और शिकायतें सँभालना आसान होता है।
+    en:
+    - You catch details, so correct errors and settle disputes.
+    - Overthinking may strain you, so take pauses.
+    - Rules, numbers and complaints are easier to handle.
+  actions:
+    mr:
+    - एका रखडलेल्या तक्रारीचे लेखी उत्तर द्या.
+    hi:
+    - किसी अटकी शिकायत का लिखित जवाब दें।
+    en:
+    - Reply in writing to one lingering complaint.
+- key: tr.mercury.h7
+  rule_ids: []
+  topic: agreements
+  meaning_en: It favours agreements, negotiation and plain talk with a partner.
+  alt:
+    mr:
+    - करार, वाटाघाटी आणि जोडीदाराशी स्पष्ट बोलण्यास अनुकूल.
+    - नव्या लोकांशी व्यवहारी संबंध जुळू शकतात.
+    - शब्दांचा खेळ टाळा; नेमके आश्वासन द्या.
+    hi:
+    - समझौते, मोल-भाव और साथी से साफ़ बात के अनुकूल।
+    - नए लोगों से कारोबारी रिश्ते जुड़ सकते हैं।
+    - शब्दों का खेल न करें; साफ़ वादा दें।
+    en:
+    - It favours agreements, negotiation and plain talk with a partner.
+    - Business ties with new people can form.
+    - Skip wordplay and give clear promises.
+  actions:
+    mr:
+    - सही करण्याआधी अटी पुन्हा वाचा.
+    hi:
+    - दस्तखत से पहले शर्तें दोबारा पढ़ें।
+    en:
+    - Reread the terms before signing.
+- key: tr.mercury.h8
+  rule_ids: []
+  topic: research
+  meaning_en: Good days for inquiry, research and finding what is hidden.
+  alt:
+    mr:
+    - तपास, संशोधन आणि लपलेली माहिती शोधायला चांगले दिवस.
+    - गैरसमज आणि संदेश हरवण्याची शक्यता, म्हणून खात्री करा.
+    - विचार गूढ गोष्टींकडे वळतात.
+    hi:
+    - जाँच, शोध और छिपी जानकारी खोजने के अच्छे दिन।
+    - गलतफ़हमी और संदेश खोने की आशंका, इसलिए पुष्टि करें।
+    - सोच रहस्यों की ओर मुड़ती है।
+    en:
+    - Good days for inquiry, research and finding what is hidden.
+    - Messages may go astray, so confirm things.
+    - The mind turns to mysteries.
+  actions:
+    mr:
+    - महत्त्वाच्या फाइल्सची प्रत आणि संकेतशब्द सुरक्षित करा.
+    hi:
+    - ज़रूरी फ़ाइलों का बैकअप लें और पासवर्ड सुरक्षित करें।
+    en:
+    - Back up key files and secure your passwords.
+- key: tr.mercury.h9
+  rule_ids: []
+  topic: higher_learning
+  meaning_en: Courses, publishing and faraway contacts gain pace.
+  alt:
+    mr:
+    - अभ्यासक्रम, प्रकाशन आणि दूरच्या संपर्कांना गती मिळते.
+    - तत्त्वांवर चर्चा रंगते, पण हट्ट धरू नका.
+    - गुरूंना प्रश्न विचारायला उत्तम वेळ.
+    hi:
+    - कोर्स, प्रकाशन और दूर के संपर्कों को गति मिलती है।
+    - सिद्धांतों पर चर्चा रंग लाती है, पर हठ न करें।
+    - गुरु से सवाल पूछने का बढ़िया समय।
+    en:
+    - Courses, publishing and faraway contacts gain pace.
+    - Talk of principles sparkles, yet avoid being stubborn.
+    - It is a fine time to question your teachers.
+  actions:
+    mr:
+    - एखाद्या अभ्यासक्रमाची माहिती घेऊन नोंदणी करा.
+    hi:
+    - किसी कोर्स की जानकारी लेकर पंजीकरण करें।
+    en:
+    - Look up a course and enrol.
+- key: tr.mercury.h10
+  rule_ids: []
+  topic: work_talk
+  meaning_en: Presentations, mail and meetings tend to go your way.
+  alt:
+    mr:
+    - कामातील सादरीकरण, ईमेल आणि बैठका तुमच्या बाजूने जातात.
+    - नवी कल्पना वरिष्ठांसमोर मांडण्यास योग्य वेळ.
+    - अनेक कामे एकत्र हाताळावी लागतील.
+    hi:
+    - काम की प्रस्तुति, ईमेल और बैठकें आपके पक्ष में जाती हैं।
+    - नया विचार वरिष्ठों के सामने रखने का ठीक समय।
+    - कई काम साथ सँभालने होंगे।
+    en:
+    - Presentations, mail and meetings tend to go your way.
+    - It is a good moment to float an idea to seniors.
+    - You will juggle several tasks together.
+  actions:
+    mr:
+    - तुमचा बायोडेटा किंवा कामाचा अहवाल अद्ययावत करा.
+    hi:
+    - अपना बायोडाटा या कार्य-रिपोर्ट अद्यतन करें।
+    en:
+    - Update your resume or work report.
+- key: tr.mercury.h11
+  rule_ids: []
+  topic: network
+  meaning_en: News and earning chances come through friends and groups.
+  alt:
+    mr:
+    - मित्रपरिवार आणि गटांतून माहिती व कमाईच्या संधी येतात.
+    - व्यवहारी चर्चेतून लाभ होतो.
+    - संपर्क वाढवायला हलका आणि फलदायी काळ.
+    hi:
+    - दोस्तों और समूहों से जानकारी और कमाई के मौके आते हैं।
+    - कारोबारी बातचीत से लाभ होता है।
+    - संपर्क बढ़ाने का हल्का और फलदायी समय।
+    en:
+    - News and earning chances come through friends and groups.
+    - Business chats pay off.
+    - A light, fruitful time to widen your network.
+  actions:
+    mr:
+    - तीन जुन्या ओळखींना संदेश पाठवा.
+    hi:
+    - तीन पुराने परिचितों को संदेश भेजें।
+    en:
+    - Message three old acquaintances.
+- key: tr.mercury.h12
+  rule_ids: []
+  topic: reflection
+  meaning_en: Costs, slips and muddle may rise, so double-check key choices.
+  alt:
+    mr:
+    - खर्च, चुका आणि गोंधळ वाढू शकतो; महत्त्वाचे निर्णय पुन्हा तपासा.
+    - मन स्वतःशी बोलते; लिहून काढले तर हलके होते.
+    - परदेशी पत्रव्यवहार आणि पडद्याआडचे काम होऊ शकते.
+    hi:
+    - खर्च, भूल और उलझन बढ़ सकती है; अहम फ़ैसले दोबारा जाँचें।
+    - मन खुद से बातें करता है; लिख डालें तो हल्का होता है।
+    - विदेश से पत्राचार और पर्दे के पीछे का काम हो सकता है।
+    en:
+    - Costs, slips and muddle may rise, so double-check key choices.
+    - The mind talks to itself; writing it out helps.
+    - Overseas correspondence and backstage work can proceed.
+  actions:
+    mr:
+    - झोपण्यापूर्वी दहा मिनिटे दिवसाची नोंद लिहा.
+    hi:
+    - सोने से पहले दस मिनट दिन की डायरी लिखें।
+    en:
+    - Keep a ten-minute journal before sleep.
+- key: tr.jupiter.h1
+  rule_ids: []
+  topic: growth
+  meaning_en: An expansive year that lifts confidence, understanding and hope.
+  alt:
+    mr:
+    - आत्मविश्वास, समज आणि आशावाद वाढवणारे विस्तारपूर्ण वर्ष.
+    - लोक तुमच्याकडे विश्वासाने पाहतात; वजन वाढण्याकडेही लक्ष द्या.
+    - नवी सुरुवात करण्यास आणि स्वतःला घडवण्यास आधार.
+    hi:
+    - आत्मविश्वास, समझ और आशा बढ़ाने वाला विस्तार का साल।
+    - लोग आप पर भरोसे से देखते हैं; वज़न बढ़ने पर भी ध्यान दें।
+    - नई शुरुआत और खुद को गढ़ने में सहारा।
+    en:
+    - An expansive year that lifts confidence, understanding and hope.
+    - People look to you with trust; watch your weight too.
+    - There is support for a fresh start and for shaping yourself.
+  actions:
+    mr:
+    - स्वतःच्या विकासाचे एक वर्षभराचे ध्येय ठरवा.
+    hi:
+    - अपने विकास का साल भर का एक लक्ष्य तय करें।
+    en:
+    - Set one year-long goal for your own growth.
+- key: tr.jupiter.h2
+  rule_ids: []
+  topic: savings
+  meaning_en: Long support for earnings, savings and family increase.
+  alt:
+    mr:
+    - कमाई, बचत आणि कुटुंब वाढवण्यास दीर्घ आधार.
+    - घरात शुभ प्रसंग आणि गोड वाणीचा लाभ संभवतो.
+    - आर्थिक पाया मजबूत करण्याचे महिने.
+    hi:
+    - कमाई, बचत और परिवार बढ़ाने में लंबा सहारा।
+    - घर में शुभ अवसर और मीठी वाणी का लाभ संभव।
+    - आर्थिक नींव मज़बूत करने के महीने।
+    en:
+    - Long support for earnings, savings and family increase.
+    - Happy occasions at home and benefit from kind speech are likely.
+    - These are months for strengthening your money base.
+  actions:
+    mr:
+    - दरमहा वाढणारी बचत योजना सुरू करा.
+    hi:
+    - हर महीने बढ़ने वाली बचत योजना शुरू करें।
+    en:
+    - Start a savings plan that steps up each month.
+- key: tr.jupiter.h3
+  rule_ids: []
+  topic: effort_wisdom
+  meaning_en: More effort is asked, with slow gains through siblings and writing.
+  alt:
+    mr:
+    - प्रयत्न अधिक करावे लागतील; भावंडे आणि लेखनातून हळू लाभ.
+    - नशीब आपोआप साथ देत नाही, पण शिकलेले कौशल्य टिकते.
+    - धाडस संयमाने वापरलेत तर प्रगती होते.
+    hi:
+    - अधिक कोशिश करनी होगी; भाई-बहनों और लेखन से धीमा लाभ।
+    - भाग्य अपने आप साथ नहीं देता, पर सीखा हुनर टिकता है।
+    - साहस धैर्य से बरतें तो तरक्की होती है।
+    en:
+    - More effort is asked, with slow gains through siblings and writing.
+    - Luck does not carry you alone, but skills learned will stay.
+    - Courage used with patience moves you ahead.
+  actions:
+    mr:
+    - एखाद्या कौशल्याचा सहा महिन्यांचा सराव आखा.
+    hi:
+    - किसी हुनर का छह महीने का अभ्यास तय करें।
+    en:
+    - Plan six months of practice in one skill.
+- key: tr.jupiter.h4
+  rule_ids: []
+  topic: home_peace
+  meaning_en: A time that adds to home, mother and inner contentment.
+  alt:
+    mr:
+    - घर, आई आणि मनाच्या समाधानात भर घालणारा काळ.
+    - घर, वाहन किंवा नूतनीकरणाच्या योजना पुढे सरकू शकतात.
+    - कुटुंबात आधार आणि शिकण्याचे वातावरण मिळते.
+    hi:
+    - घर, माँ और मन के संतोष में इज़ाफ़ा करने वाला समय।
+    - घर, वाहन या मरम्मत की योजनाएँ आगे बढ़ सकती हैं।
+    - परिवार में सहारा और सीखने का माहौल मिलता है।
+    en:
+    - A time that adds to home, mother and inner contentment.
+    - Plans for property, vehicle or renovation may advance.
+    - The family offers support and a learning air.
+  actions:
+    mr:
+    - घरासाठीच्या योजनेचा खर्च आणि वेळ लिहून काढा.
+    hi:
+    - घर की योजना का खर्च और समय लिखें।
+    en:
+    - Write down the cost and timing of your home plan.
+- key: tr.jupiter.h5
+  rule_ids: []
+  topic: wisdom_children
+  meaning_en: Learning, children, creation and affection are specially favoured.
+  alt:
+    mr:
+    - शिक्षण, संतती, सर्जन आणि प्रेम यांना विशेष भरभराट.
+    - बुद्धीने घेतलेल्या निर्णयांना फळ येऊ शकते.
+    - मंत्र, अभ्यास आणि मार्गदर्शनातून मनाला समाधान.
+    hi:
+    - शिक्षा, संतान, सृजन और प्रेम को ख़ास बढ़ोतरी।
+    - बुद्धि से लिए फ़ैसले फल दे सकते हैं।
+    - अध्ययन और मार्गदर्शन से मन को संतोष।
+    en:
+    - Learning, children, creation and affection are specially favoured.
+    - Wise choices can bear fruit.
+    - Study and guidance bring inner satisfaction.
+  actions:
+    mr:
+    - अभ्यास किंवा सर्जनशील प्रकल्प मोठ्या प्रमाणावर सुरू करा.
+    hi:
+    - पढ़ाई या रचनात्मक परियोजना बड़े स्तर पर शुरू करें।
+    en:
+    - Launch a study or creative project in earnest.
+- key: tr.jupiter.h6
+  rule_ids: []
+  topic: health_debt
+  meaning_en: The workload grows, so keep debt and diet in order.
+  alt:
+    mr:
+    - कामाचा भार वाढतो; कर्ज आणि आहार शिस्तीत ठेवा.
+    - सेवा आणि चिकाटीतून प्रगती होते, पण अति आशावाद टाळा.
+    - अडचणी सल्ल्याने आणि नियमानेच सुटतात.
+    hi:
+    - काम का बोझ बढ़ता है; कर्ज़ और खानपान अनुशासन में रखें।
+    - सेवा और लगन से तरक्की होती है, पर अति आशावाद छोड़ें।
+    - अड़चनें सलाह और नियम से सुलझती हैं।
+    en:
+    - The workload grows, so keep debt and diet in order.
+    - Service and persistence advance you; avoid over-optimism.
+    - Problems yield to advice and method.
+  actions:
+    mr:
+    - कर्जाची परतफेड योजना करा आणि गोड-तेलकट कमी खा.
+    hi:
+    - कर्ज़ चुकाने की योजना बनाएँ और मीठा-तला कम खाएँ।
+    en:
+    - Plan your loan repayment and cut down sweet and fried food.
+- key: tr.jupiter.h7
+  rule_ids: []
+  topic: marriage_partners
+  meaning_en: Expansive months for spouse, marriage and partnership.
+  alt:
+    mr:
+    - जोडीदार, विवाह आणि भागीदारीसाठी अनुकूल आणि विस्तार देणारे महिने.
+    - योग्य सल्लागार आणि साथीदार भेटू शकतात.
+    - सार्वजनिक संबंधांतून प्रतिष्ठा वाढते.
+    hi:
+    - जीवनसाथी, विवाह और साझेदारी के लिए अनुकूल, विस्तार देने वाले महीने।
+    - सही सलाहकार और साथी मिल सकते हैं।
+    - सार्वजनिक रिश्तों से प्रतिष्ठा बढ़ती है।
+    en:
+    - Expansive months for spouse, marriage and partnership.
+    - The right adviser or companion may appear.
+    - Public ties raise your standing.
+  actions:
+    mr:
+    - भागीदारीची किंवा विवाहाची बोलणी गांभीर्याने पुढे न्या.
+    hi:
+    - साझेदारी या विवाह की बात गंभीरता से आगे बढ़ाएँ।
+    en:
+    - Move talks of partnership or marriage forward in earnest.
+- key: tr.jupiter.h8
+  rule_ids: []
+  topic: hidden_support
+  meaning_en: Sudden costs and hurdles, though help may come through study and shared funds.
+  alt:
+    mr:
+    - अचानक खर्च आणि अडथळे; मात्र अध्ययन आणि सामायिक निधीत मदत मिळू शकते.
+    - जोखीम घेण्यापेक्षा सुरक्षिततेवर भर द्या.
+    - आत्मचिंतन आणि गूढ विषयांचा अभ्यास खोलवर होतो.
+    hi:
+    - अचानक खर्च और रुकावट; मगर अध्ययन और साझा निधि में मदद मिल सकती है।
+    - जोखिम से ज़्यादा सुरक्षा पर ज़ोर दें।
+    - आत्मचिंतन और गूढ़ विषयों का अध्ययन गहरा होता है।
+    en:
+    - Sudden costs and hurdles, though help may come through study and shared funds.
+    - Put safety ahead of chance.
+    - Reflection and study of deep subjects go further.
+  actions:
+    mr:
+    - विमा आणि आपत्कालीन निधी अद्ययावत करा.
+    hi:
+    - बीमा और आपात निधि अद्यतन करें।
+    en:
+    - Update your insurance and emergency fund.
+- key: tr.jupiter.h9
+  rule_ids: []
+  topic: fortune_dharma
+  meaning_en: The best support for luck, mentors, advanced study and travel.
+  alt:
+    mr:
+    - भाग्य, गुरुकृपा, उच्च शिक्षण आणि प्रवासाला सर्वोत्तम आधार.
+    - अडलेले काम योग्य व्यक्तीच्या मदतीने सुटू शकते.
+    - श्रद्धा आणि आशावाद दिशा देतात.
+    hi:
+    - भाग्य, गुरुकृपा, उच्च शिक्षा और यात्रा को सर्वोत्तम सहारा।
+    - अटका काम सही व्यक्ति की मदद से सुलझ सकता है।
+    - आस्था और आशा दिशा देती है।
+    en:
+    - The best support for luck, mentors, advanced study and travel.
+    - A stuck matter may clear through the right person.
+    - Faith and hope give direction.
+  actions:
+    mr:
+    - उच्च शिक्षण, तीर्थ किंवा मोठ्या प्रवासाची योजना ठरवा.
+    hi:
+    - उच्च शिक्षा, तीर्थ या बड़ी यात्रा की योजना तय करें।
+    en:
+    - Settle plans for higher study, pilgrimage or a big journey.
+- key: tr.jupiter.h10
+  rule_ids: []
+  topic: career_shift
+  meaning_en: Duties and role at work may change, so do not rush.
+  alt:
+    mr:
+    - कामात जबाबदारी आणि भूमिका बदलण्याची शक्यता; घाई नको.
+    - पद मिळू शकते, पण मेहनत आणि नीती दोन्ही हव्यात.
+    - कामाचा आवाका वाढतो आणि तोल सांभाळावा लागतो.
+    hi:
+    - काम में ज़िम्मेदारी और भूमिका बदलने की संभावना; जल्दी न करें।
+    - पद मिल सकता है, पर मेहनत और नीति दोनों चाहिए।
+    - काम का दायरा बढ़ता है और संतुलन रखना पड़ता है।
+    en:
+    - Duties and role at work may change, so do not rush.
+    - Position may come, needing both effort and principle.
+    - Your scope widens and balance must be kept.
+  actions:
+    mr:
+    - भूमिका बदलण्याआधी फायदे-तोटे लिहून मार्गदर्शकाला विचारा.
+    hi:
+    - भूमिका बदलने से पहले फ़ायदे-नुकसान लिखकर मार्गदर्शक से पूछें।
+    en:
+    - Before changing roles, list pros and cons and consult a mentor.
+- key: tr.jupiter.h11
+  rule_ids: []
+  topic: abundance
+  meaning_en: A plentiful year for income, friends and wishes.
+  alt:
+    mr:
+    - कमाई, मित्र आणि इच्छापूर्तीसाठी भरभराटीचे वर्ष.
+    - रखडलेली येणी आणि नव्या संधी येऊ शकतात.
+    - प्रभावी लोकांचा पाठिंबा लाभतो.
+    hi:
+    - कमाई, दोस्त और इच्छा-पूर्ति के लिए बढ़ोतरी का साल।
+    - अटकी रकम और नए मौके आ सकते हैं।
+    - असरदार लोगों का समर्थन मिलता है।
+    en:
+    - A plentiful year for income, friends and wishes.
+    - Delayed dues and new openings can arrive.
+    - Influential people back you.
+  actions:
+    mr:
+    - मोठी इच्छा ठरवून तिच्यासाठी पहिले पाऊल याच महिन्यात टाका.
+    hi:
+    - कोई बड़ी इच्छा तय करके इसी महीने पहला कदम रखें।
+    en:
+    - Pick a big wish and take its first step this month.
+- key: tr.jupiter.h12
+  rule_ids: []
+  topic: giving
+  meaning_en: Spending rises, mostly on good causes, and rest and practice are favoured.
+  alt:
+    mr:
+    - खर्च वाढतो, पण चांगल्या कारणांसाठी; विश्रांती आणि साधनेला अनुकूल.
+    - परदेश, आश्रम किंवा संशोधनाशी संबंधित संधी येऊ शकतात.
+    - फायदा उशिरा दिसतो, म्हणून संयम ठेवा.
+    hi:
+    - खर्च बढ़ता है, पर अच्छे कारणों पर; आराम और साधना के अनुकूल।
+    - विदेश, आश्रम या शोध से जुड़े मौके आ सकते हैं।
+    - लाभ देर से दिखता है, धैर्य रखें।
+    en:
+    - Spending rises, mostly on good causes, and rest and practice are favoured.
+    - Chances linked to abroad, retreats or research may come.
+    - Returns show late, so be patient.
+  actions:
+    mr:
+    - दान आणि खर्चासाठी वार्षिक मर्यादा ठरवा.
+    hi:
+    - दान और खर्च की सालाना सीमा तय करें।
+    en:
+    - Fix a yearly limit for giving and spending.
+- key: tr.venus.h1
+  rule_ids: []
+  topic: charm
+  meaning_en: Your charm and sweetness grow, and you feel like treating yourself.
+  alt:
+    mr:
+    - तुमचे आकर्षण आणि गोडवा वाढतो; स्वतःवर खर्च करावासा वाटतो.
+    - लोक आपुलकीने वागतात आणि नटण्याची इच्छा होते.
+    - सुखसोयीत आळस येऊ देऊ नका.
+    hi:
+    - आपका आकर्षण और मिठास बढ़ती है; खुद पर खर्च करने का मन होता है।
+    - लोग अपनेपन से पेश आते हैं और सजने की इच्छा होती है।
+    - आराम में आलस न आने दें।
+    en:
+    - Your charm and sweetness grow, and you feel like treating yourself.
+    - People respond warmly and you want to look your best.
+    - Do not let comfort turn into laziness.
+  actions:
+    mr:
+    - नीटनेटका पोशाख करा आणि महत्त्वाची भेट या काळात ठेवा.
+    hi:
+    - सलीके से सजें और अहम मुलाकात इसी दौर में रखें।
+    en:
+    - Dress well and schedule an important meeting now.
+- key: tr.venus.h2
+  rule_ids: []
+  topic: income_taste
+  meaning_en: Money may flow in and home feels sweeter.
+  alt:
+    mr:
+    - पैशाची आवक आणि घरातील गोड वातावरण वाढू शकते.
+    - चांगल्या जेवणावर आणि वस्तूंवर खर्च होतो.
+    - मधुर बोलण्यातून काम साधते.
+    hi:
+    - धन की आवक और घर का मधुर माहौल बढ़ सकता है।
+    - अच्छे भोजन और चीज़ों पर खर्च होता है।
+    - मीठी बोली से काम बनता है।
+    en:
+    - Money may flow in and home feels sweeter.
+    - You spend on good food and fine things.
+    - Gentle words get things done.
+  actions:
+    mr:
+    - एक आवडती वस्तू ठरलेल्या मर्यादेतच घ्या.
+    hi:
+    - कोई पसंदीदा चीज़ तय सीमा में ही खरीदें।
+    en:
+    - Buy one thing you love, within a set limit.
+- key: tr.venus.h3
+  rule_ids: []
+  topic: creative_contacts
+  meaning_en: Chats, art and short outings bring joy.
+  alt:
+    mr:
+    - गप्पा, कला आणि छोट्या सहली आनंद देतात.
+    - भावंडे आणि शेजारी यांच्याशी स्नेह वाढतो.
+    - लेखन किंवा रचनेत सौंदर्य येते.
+    hi:
+    - बातें, कला और छोटी सैर आनंद देती हैं।
+    - भाई-बहनों और पड़ोसियों से स्नेह बढ़ता है।
+    - लेखन या रचना में सुंदरता आती है।
+    en:
+    - Chats, art and short outings bring joy.
+    - Affection with siblings and neighbours grows.
+    - Your writing or design gains grace.
+  actions:
+    mr:
+    - एखाद्या मित्रासोबत छोटी सैर करा.
+    hi:
+    - किसी दोस्त के साथ छोटी सैर करें।
+    en:
+    - Take a short outing with a friend.
+- key: tr.venus.h4
+  rule_ids: []
+  topic: domestic_joy
+  meaning_en: Decorating, comfort of vehicle and happy family moments.
+  alt:
+    mr:
+    - घर सजवणे, वाहनसुख आणि कुटुंबासोबत आनंदाचे क्षण.
+    - मन निवांत आणि घरात रमणारे होते.
+    - आई किंवा घरातील स्त्रीशी जवळीक वाढते.
+    hi:
+    - घर सजाना, वाहन-सुख और परिवार संग आनंद के पल।
+    - मन सुकून में और घर में रमता है।
+    - माँ या घर की महिला से निकटता बढ़ती है।
+    en:
+    - Decorating, comfort of vehicle and happy family moments.
+    - The heart relaxes and enjoys being indoors.
+    - Closeness with mother or a woman at home grows.
+  actions:
+    mr:
+    - घरात फुले किंवा एखादी नवी मांडणी करा.
+    hi:
+    - घर में फूल रखें या कुछ नया सजाएँ।
+    en:
+    - Bring flowers home or rearrange a corner.
+- key: tr.venus.h5
+  rule_ids: []
+  topic: romance
+  meaning_en: Love, art and fun bloom.
+  alt:
+    mr:
+    - प्रेम, कला आणि करमणूक यांना बहर.
+    - मुलांसोबत आनंद आणि सर्जनशील कल्पना सुचतात.
+    - आकर्षणाच्या भरात पैसा उधळू नका.
+    hi:
+    - प्रेम, कला और मनोरंजन में निखार।
+    - बच्चों संग आनंद और रचनात्मक विचार आते हैं।
+    - आकर्षण में बहकर पैसा न उड़ाएँ।
+    en:
+    - Love, art and fun bloom.
+    - Delight with children and creative ideas arise.
+    - Do not squander money on a passing attraction.
+  actions:
+    mr:
+    - आवडत्या माणसासोबत कार्यक्रम किंवा चित्रपट पाहा.
+    hi:
+    - प्रिय व्यक्ति के साथ कोई कार्यक्रम या फ़िल्म देखें।
+    en:
+    - Enjoy a show or film with someone dear.
+- key: tr.venus.h6
+  rule_ids: []
+  topic: balance_health
+  meaning_en: Minor friction in ties and work; rein in sweets and laziness.
+  alt:
+    mr:
+    - नात्यात आणि कामात छोट्या कुरबुरी; गोडधोड आणि आळस आवरा.
+    - सहकाऱ्यांशी जुळवून घेणे फायद्याचे.
+    - आरोग्याच्या साध्या सवयी सुधारण्याचा काळ.
+    hi:
+    - रिश्तों और काम में छोटी खटपट; मीठे और आलस पर लगाम रखें।
+    - सहकर्मियों से तालमेल फ़ायदेमंद।
+    - सेहत की सीधी आदतें सुधारने का समय।
+    en:
+    - Minor friction in ties and work; rein in sweets and laziness.
+    - Getting on with colleagues pays.
+    - It is a time to mend simple health habits.
+  actions:
+    mr:
+    - गोड कमी करा आणि सहकाऱ्याचा एक गैरसमज दूर करा.
+    hi:
+    - मीठा कम करें और किसी सहकर्मी की गलतफ़हमी दूर करें।
+    en:
+    - Cut down sweets and clear one misunderstanding with a colleague.
+- key: tr.venus.h7
+  rule_ids: []
+  topic: harmony
+  meaning_en: It favours warmth with your partner and new connections.
+  alt:
+    mr:
+    - जोडीदारासोबत गोडवा आणि नव्या ओळखी जुळण्यास अनुकूल.
+    - भागीदारीत सामंजस्य आणि आकर्षण वाढते.
+    - सामोपचाराने वाद मिटवता येतात.
+    hi:
+    - साथी संग मिठास और नए संबंध जुड़ने के अनुकूल।
+    - साझेदारी में तालमेल और आकर्षण बढ़ता है।
+    - मेल-मिलाप से विवाद सुलझते हैं।
+    en:
+    - It favours warmth with your partner and new connections.
+    - Concord and attraction grow in partnership.
+    - Disputes settle through goodwill.
+  actions:
+    mr:
+    - जोडीदारासाठी एक छोटे आश्चर्य आखा.
+    hi:
+    - साथी के लिए कोई छोटा सरप्राइज़ सोचें।
+    en:
+    - Plan a small surprise for your partner.
+- key: tr.venus.h8
+  rule_ids: []
+  topic: intimacy_shared
+  meaning_en: Joint money and closeness may grow; be wary of secret attractions.
+  alt:
+    mr:
+    - सामायिक पैसा आणि जवळीक वाढू शकते; गुप्त आकर्षणांपासून सावध.
+    - अचानक लाभ किंवा भेट मिळण्याची शक्यता.
+    - नात्यात खोली येते, पण संशय टाळा.
+    hi:
+    - साझा पैसा और निकटता बढ़ सकती है; छिपे आकर्षण से सावधान।
+    - अचानक लाभ या उपहार की संभावना।
+    - रिश्ते में गहराई आती है, पर शक न करें।
+    en:
+    - Joint money and closeness may grow; be wary of secret attractions.
+    - A surprise benefit or gift is possible.
+    - Ties deepen, so keep suspicion out.
+  actions:
+    mr:
+    - सामायिक खर्चाबद्दल जोडीदाराशी मोकळे बोला.
+    hi:
+    - साझे खर्च पर साथी से खुलकर बात करें।
+    en:
+    - Talk openly with your partner about shared costs.
+- key: tr.venus.h9
+  rule_ids: []
+  topic: travel_grace
+  meaning_en: Good for outings, pilgrimage and enjoying fine cultures.
+  alt:
+    mr:
+    - सहल, तीर्थ आणि सुंदर संस्कृतींचा आनंद घेण्यास चांगले.
+    - शिक्षकांचा स्नेह आणि भाग्याची हलकी साथ.
+    - कलेतून उच्च विचारांची गोडी लागते.
+    hi:
+    - सैर, तीर्थ और सुंदर संस्कृतियों का आनंद लेने के लिए अच्छा।
+    - गुरुजनों का स्नेह और भाग्य का हल्का साथ।
+    - कला से ऊँचे विचारों का स्वाद आता है।
+    en:
+    - Good for outings, pilgrimage and enjoying fine cultures.
+    - Teachers' affection and a light touch of luck.
+    - Art gives you a taste for higher ideas.
+  actions:
+    mr:
+    - संग्रहालय, मंदिर किंवा कार्यक्रमाला भेट द्या.
+    hi:
+    - कोई संग्रहालय, मंदिर या कार्यक्रम देखें।
+    en:
+    - Visit a museum, temple or performance.
+- key: tr.venus.h10
+  rule_ids: []
+  topic: graceful_work
+  meaning_en: Tact and teamwork win praise at work.
+  alt:
+    mr:
+    - कामात शालीनता आणि सहकार्यातून कौतुक मिळते.
+    - कला, सजावट किंवा लोकसंपर्काच्या कामांना बळ.
+    - कार्यालयीन मैत्रीत मर्यादा ठेवा.
+    hi:
+    - काम में शालीनता और सहयोग से सराहना मिलती है।
+    - कला, सजावट या जनसंपर्क के कामों को बल।
+    - दफ़्तर की दोस्ती में मर्यादा रखें।
+    en:
+    - Tact and teamwork win praise at work.
+    - Art, design and public relations get a lift.
+    - Keep limits in office friendships.
+  actions:
+    mr:
+    - सहकाऱ्यांचे आभार मानणारा एक संदेश पाठवा.
+    hi:
+    - सहकर्मियों को धन्यवाद का एक संदेश भेजें।
+    en:
+    - Send colleagues a short note of thanks.
+- key: tr.venus.h11
+  rule_ids: []
+  topic: social_gains
+  meaning_en: Delight, gifts and pleasant chances to earn come through friends.
+  alt:
+    mr:
+    - मित्रांकडून आनंद, भेटवस्तू आणि कमाईच्या गोड संधी.
+    - समारंभ आणि गाठीभेटी वाढतात.
+    - एखादी आवडीची इच्छा पूर्ण होण्याच्या मार्गावर.
+    hi:
+    - दोस्तों से खुशी, उपहार और कमाई के मीठे मौके।
+    - समारोह और मुलाकातें बढ़ती हैं।
+    - कोई पसंदीदा इच्छा पूरी होने की राह पर।
+    en:
+    - Delight, gifts and pleasant chances to earn come through friends.
+    - Gatherings and visits increase.
+    - A fond wish is on its way.
+  actions:
+    mr:
+    - एका सामाजिक कार्यक्रमाला हजर राहा.
+    hi:
+    - किसी सामाजिक आयोजन में शामिल हों।
+    en:
+    - Attend a social event.
+- key: tr.venus.h12
+  rule_ids: []
+  topic: private_comforts
+  meaning_en: Money goes on ease and luxury, and sleep is sweet.
+  alt:
+    mr:
+    - आरामावर आणि ऐषआरामावर खर्च; झोप गोड होते.
+    - एकांतात कला आणि विश्रांती आनंद देतात.
+    - गुपचूप मोह आणि उधळपट्टी टाळा.
+    hi:
+    - आराम और विलास पर खर्च; नींद मीठी होती है।
+    - एकांत में कला और विश्राम आनंद देते हैं।
+    - छिपे मोह और फ़िज़ूलखर्ची टालें।
+    en:
+    - Money goes on ease and luxury, and sleep is sweet.
+    - Art and rest in solitude refresh you.
+    - Avoid hidden temptations and waste.
+  actions:
+    mr:
+    - खरेदीची यादी करा आणि त्याबाहेर जाऊ नका.
+    hi:
+    - खरीद की सूची बनाएँ और उससे बाहर न जाएँ।
+    en:
+    - Make a shopping list and stick to it.
+- key: tr.saturn.h1
+  rule_ids: []
+  topic: self_discipline
+  meaning_en: A long season of duty and self-scrutiny, so discipline your body and time.
+  alt:
+    mr:
+    - जबाबदारीचे आणि आत्मपरीक्षणाचे दीर्घ वर्ष; शरीर आणि वेळ शिस्तीत ठेवा.
+    - कामे हळू होतात आणि थकवा जाणवतो, पण पाया पक्का होतो.
+    - स्वतःला नव्याने घडवण्याची कसोटी.
+    hi:
+    - ज़िम्मेदारी और आत्म-परीक्षण के लंबे साल; शरीर और समय को अनुशासन में रखें।
+    - काम धीमे होते हैं और थकान लगती है, पर नींव पक्की होती है।
+    - खुद को नए सिरे से गढ़ने की कसौटी।
+    en:
+    - A long season of duty and self-scrutiny, so discipline your body and time.
+    - Things move slowly and fatigue shows, yet foundations firm up.
+    - It is a test that reshapes you.
+  actions:
+    mr:
+    - झोप आणि व्यायामाचा पक्का दिनक्रम बसवा.
+    hi:
+    - सोने और कसरत की पक्की दिनचर्या बनाएँ।
+    en:
+    - Set a fixed routine for sleep and exercise.
+- key: tr.saturn.h2
+  rule_ids: []
+  topic: thrift
+  meaning_en: Money needs thrift and family talk needs restraint.
+  alt:
+    mr:
+    - पैशात काटकसर आणि घरात संयमी बोलणे आवश्यक.
+    - बचत हळू पण टिकाऊ होते; कर्जापासून लांब राहा.
+    - कुटुंबाच्या जबाबदाऱ्या वाढू शकतात.
+    hi:
+    - पैसों में किफ़ायत और घर में संयमित बोल ज़रूरी।
+    - बचत धीमी पर टिकाऊ होती है; कर्ज़ से दूर रहें।
+    - परिवार की ज़िम्मेदारियाँ बढ़ सकती हैं।
+    en:
+    - Money needs thrift and family talk needs restraint.
+    - Savings grow slowly but last; keep away from debt.
+    - Household duties may increase.
+  actions:
+    mr:
+    - महिन्याचे अंदाजपत्रक लिहून तीन महिने पाळा.
+    hi:
+    - महीने का बजट लिखकर तीन महीने निभाएँ।
+    en:
+    - Write a monthly budget and follow it for three months.
+- key: tr.saturn.h3
+  rule_ids: []
+  topic: steady_courage
+  meaning_en: A strong period where persistent effort pays.
+  alt:
+    mr:
+    - चिकाटीच्या प्रयत्नांना फळ देणारा बळकट काळ.
+    - स्पर्धेत टिकून राहता येते आणि आत्मविश्वास स्थिरावतो.
+    - भावंडांच्या जबाबदारीतही साथ द्यावी लागेल.
+    hi:
+    - लगातार मेहनत को फल देने वाला मज़बूत समय।
+    - मुकाबले में टिके रहते हैं और आत्मविश्वास जमता है।
+    - भाई-बहनों की ज़िम्मेदारी में भी हाथ बँटाना होगा।
+    en:
+    - A strong period where persistent effort pays.
+    - You hold your ground in rivalry and confidence settles.
+    - Siblings may need your shoulder too.
+  actions:
+    mr:
+    - एक दीर्घकालीन प्रकल्प आजच सुरू करा.
+    hi:
+    - एक लंबी परियोजना आज ही शुरू करें।
+    en:
+    - Begin a long-term project today.
+- key: tr.saturn.h4
+  rule_ids: []
+  topic: home_burden
+  meaning_en: Strain falls on home, mother and inner calm; a change of residence is possible.
+  alt:
+    mr:
+    - घर, आई आणि मनःशांती यांवर ताण; राहण्याची जागा बदलू शकते.
+    - घराच्या दुरुस्त्या आणि जबाबदाऱ्या वाढतात.
+    - भावनिक थकवा येऊ शकतो, म्हणून मदत मागा.
+    hi:
+    - घर, माँ और मन की शांति पर दबाव; रहने की जगह बदल सकती है।
+    - घर की मरम्मत और ज़िम्मेदारियाँ बढ़ती हैं।
+    - भावनात्मक थकान आ सकती है, इसलिए मदद माँगें।
+    en:
+    - Strain falls on home, mother and inner calm; a change of residence is possible.
+    - Repairs and household duties mount.
+    - Emotional weariness may come, so ask for help.
+  actions:
+    mr:
+    - घरातील कामे वाटून घ्या आणि आईच्या तब्येतीची नियमित चौकशी करा.
+    hi:
+    - घर के काम बाँटें और माँ का हाल नियमित लें।
+    en:
+    - Share out chores and check on your mother regularly.
+- key: tr.saturn.h5
+  rule_ids: []
+  topic: serious_learning
+  meaning_en: Study and children call for patience and seriousness.
+  alt:
+    mr:
+    - अभ्यास आणि मुलांच्या बाबतीत संयम व गांभीर्य हवे.
+    - सर्जन संथ होते आणि आनंद कमी वाटू शकतो.
+    - सट्टा टाळून दीर्घ अभ्यासावर भर द्या.
+    hi:
+    - पढ़ाई और बच्चों के मामले में धैर्य व गंभीरता चाहिए।
+    - रचना धीमी होती है और आनंद कम लग सकता है।
+    - सट्टा छोड़कर लंबी पढ़ाई पर ज़ोर दें।
+    en:
+    - Study and children call for patience and seriousness.
+    - Creativity slows and pleasure may feel thin.
+    - Skip speculation and put your time into long study.
+  actions:
+    mr:
+    - कठीण विषयासाठी साप्ताहिक वेळापत्रक ठेवा.
+    hi:
+    - कठिन विषय के लिए साप्ताहिक समय-सारणी रखें।
+    en:
+    - Keep a weekly timetable for a hard subject.
+- key: tr.saturn.h6
+  rule_ids: []
+  topic: overcome
+  meaning_en: Hard work can beat rivals, debts and old troubles.
+  alt:
+    mr:
+    - कष्टाने विरोधक, कर्ज आणि जुन्या त्रासांवर मात करता येते.
+    - शिस्तबद्ध काम करणाऱ्याला हा काळ साथ देतो.
+    - नोकरीत स्थैर्य मिळवण्याची चांगली संधी.
+    hi:
+    - मेहनत से विरोधी, कर्ज़ और पुरानी परेशानियाँ हराई जा सकती हैं।
+    - अनुशासन से काम करने वाले का यह समय साथ देता है।
+    - नौकरी में ठहराव पाने का अच्छा मौका।
+    en:
+    - Hard work can beat rivals, debts and old troubles.
+    - The time favours disciplined workers.
+    - There is a good chance to gain stability in your job.
+  actions:
+    mr:
+    - सर्वात मोठे कर्ज किंवा देणे फेडण्याची योजना आखा.
+    hi:
+    - सबसे बड़े कर्ज़ या बकाया को चुकाने की योजना बनाएँ।
+    en:
+    - Plan how to clear your largest debt or due.
+- key: tr.saturn.h7
+  rule_ids: []
+  topic: bond_test
+  meaning_en: Partnerships are tested, so act responsibly.
+  alt:
+    mr:
+    - जोडीदार आणि भागीदारीची कसोटी; जबाबदारीने वागा.
+    - नाती परिपक्व होतात, पण अंतर जाणवू शकते.
+    - करार लांबणीवर पडू शकतात, घाई करू नका.
+    hi:
+    - जीवनसाथी और साझेदारी की परीक्षा; ज़िम्मेदारी से पेश आएँ।
+    - रिश्ते परिपक्व होते हैं, पर दूरी महसूस हो सकती है।
+    - समझौते टल सकते हैं, जल्दी न करें।
+    en:
+    - Partnerships are tested, so act responsibly.
+    - Ties mature, though distance may be felt.
+    - Agreements may be delayed; do not rush them.
+  actions:
+    mr:
+    - जोडीदारासोबत महिन्याला एक मोकळी चर्चा ठरवा.
+    hi:
+    - साथी के साथ हर महीने एक खुली बातचीत रखें।
+    en:
+    - Set one open talk with your partner every month.
+- key: tr.saturn.h8
+  rule_ids: []
+  topic: endurance
+  meaning_en: A time for patience, with hurdles, delays and health to watch.
+  alt:
+    mr:
+    - 'धीर धरण्याचा काळ: अडथळे, विलंब आणि आरोग्याकडे लक्ष.'
+    - अचानक खर्च आणि जबाबदाऱ्या येऊ शकतात; घाबरू नका.
+    - जुनी कागदपत्रे आणि कर्जे निकाली काढायला हवीत.
+    hi:
+    - 'धैर्य का समय: रुकावट, देरी और सेहत पर ध्यान।'
+    - अचानक खर्च और ज़िम्मेदारियाँ आ सकती हैं; घबराएँ नहीं।
+    - पुराने काग़ज़ और कर्ज़ निपटाने चाहिए।
+    en:
+    - A time for patience, with hurdles, delays and health to watch.
+    - Sudden costs and duties may arrive; do not panic.
+    - Old papers and loans want clearing.
+  actions:
+    mr:
+    - नियमित तपासणी करा आणि आपत्कालीन निधी वाढवा.
+    hi:
+    - नियमित जाँच कराएँ और आपात निधि बढ़ाएँ।
+    en:
+    - Get regular check-ups and grow your emergency fund.
+- key: tr.saturn.h9
+  rule_ids: []
+  topic: faith_test
+  meaning_en: Faith and fortune are tried; progress comes through work.
+  alt:
+    mr:
+    - श्रद्धा आणि भाग्याची कसोटी; कष्टानेच प्रगती.
+    - वडील किंवा गुरूंची जबाबदारी अंगावर येऊ शकते.
+    - प्रवास आणि शिक्षणात विलंब, पण टिकाऊ ज्ञान.
+    hi:
+    - आस्था और भाग्य की परीक्षा; तरक्की मेहनत से ही।
+    - पिता या गुरु की ज़िम्मेदारी आप पर आ सकती है।
+    - यात्रा और पढ़ाई में देरी, पर टिकाऊ ज्ञान।
+    en:
+    - Faith and fortune are tried; progress comes through work.
+    - Care of your father or a mentor may fall to you.
+    - Travel and study run late, yet the learning endures.
+  actions:
+    mr:
+    - ज्येष्ठांसाठी वेळ राखा आणि अभ्यास लांब नियोजनाने करा.
+    hi:
+    - बड़ों के लिए समय रखें और पढ़ाई लंबी योजना से करें।
+    en:
+    - Keep time for elders and plan study over the long haul.
+- key: tr.saturn.h10
+  rule_ids: []
+  topic: career_weight
+  meaning_en: Heavy duty and testing at work; honest effort builds your name.
+  alt:
+    mr:
+    - कामात जड जबाबदारी आणि कसोटी; प्रामाणिक मेहनत नाव देते.
+    - पद मिळाले तरी दबाव वाढतो; शॉर्टकट टाळा.
+    - कारकीर्दीची पुनर्रचना होऊ शकते.
+    hi:
+    - काम में भारी ज़िम्मेदारी और कसौटी; ईमानदार मेहनत नाम देती है।
+    - पद मिले तो भी दबाव बढ़ता है; शॉर्टकट से बचें।
+    - करियर का नया ढाँचा बन सकता है।
+    en:
+    - Heavy duty and testing at work; honest effort builds your name.
+    - Even with a higher post the pressure grows, so avoid shortcuts.
+    - Your career may be restructured.
+  actions:
+    mr:
+    - कामाच्या प्राधान्यांची यादी करा आणि अनावश्यक जबाबदारी नाकारा.
+    hi:
+    - काम की प्राथमिकताएँ लिखें और बेज़रूरत ज़िम्मेदारी मना करें।
+    en:
+    - List work priorities and decline needless duties.
+- key: tr.saturn.h11
+  rule_ids: []
+  topic: slow_gains
+  meaning_en: A good stretch when steady work returns steady reward.
+  alt:
+    mr:
+    - मेहनतीचे फळ स्थिरपणे हातात येण्याचा चांगला काळ.
+    - जुन्या मित्रांकडून आधार आणि टिकाऊ लाभ.
+    - दीर्घकालीन इच्छा पूर्णत्वाकडे सरकतात.
+    hi:
+    - मेहनत का फल लगातार हाथ आने का अच्छा समय।
+    - पुराने दोस्तों से सहारा और टिकाऊ लाभ।
+    - लंबे समय की इच्छाएँ पूरी होने की ओर बढ़ती हैं।
+    en:
+    - A good stretch when steady work returns steady reward.
+    - Old friends offer support and lasting profit.
+    - Long-held wishes move towards completion.
+  actions:
+    mr:
+    - साचलेल्या कमाईचा भाग दीर्घ मुदतीत गुंतवा.
+    hi:
+    - जमा कमाई का एक हिस्सा लंबी अवधि में लगाएँ।
+    en:
+    - Invest part of your earnings for the long term.
+- key: tr.saturn.h12
+  rule_ids: []
+  topic: letting_go
+  meaning_en: A phase of outgo, solitude and winding up, so do not skip rest.
+  alt:
+    mr:
+    - खर्च, एकांत आणि जुने संपवण्याचा काळ; विश्रांती टाळू नका.
+    - झोप आणि पैसा यांकडे लक्ष; परदेश किंवा दूरच्या कामाची शक्यता.
+    - नको असलेली ओझी सोडण्याची वेळ.
+    hi:
+    - खर्च, एकांत और पुराना समेटने का समय; आराम न टालें।
+    - नींद और पैसे पर ध्यान; विदेश या दूर के काम की संभावना।
+    - अनचाहे बोझ छोड़ने का वक्त।
+    en:
+    - A phase of outgo, solitude and winding up, so do not skip rest.
+    - Watch sleep and money; foreign or distant work is possible.
+    - It is time to drop burdens you no longer need.
+  actions:
+    mr:
+    - खर्च कापण्याची यादी करा आणि झोपण्याची वेळ पाळा.
+    hi:
+    - खर्च घटाने की सूची बनाएँ और सोने का समय निभाएँ।
+    en:
+    - List costs to cut and keep a set bedtime.
+- key: tr.rahu.h1
+  rule_ids: []
+  topic: identity_shift
+  meaning_en: A strong pull to remake your image; test it for illusion and ego.
+  alt:
+    mr:
+    - स्वतःची प्रतिमा बदलण्याची ओढ तीव्र; भ्रम आणि अहंकार तपासा.
+    - नवे प्रयोग आकर्षक वाटतील, पण पाय जमिनीवर ठेवा.
+    - लोक तुम्हाला वेगळ्या नजरेने पाहू शकतात.
+    hi:
+    - अपनी छवि बदलने की तीव्र चाह; भ्रम और अहं को परखें।
+    - नए प्रयोग लुभाएँगे, पर पैर ज़मीन पर रखें।
+    - लोग आपको अलग नज़र से देख सकते हैं।
+    en:
+    - A strong pull to remake your image; test it for illusion and ego.
+    - New experiments tempt, but stay grounded.
+    - People may see you differently.
+  actions:
+    mr:
+    - मोठा बदल करण्याआधी विश्वासू व्यक्तीचे मत घ्या.
+    hi:
+    - बड़ा बदलाव करने से पहले किसी भरोसेमंद की राय लें।
+    en:
+    - Ask a trusted person before a big change.
+- key: tr.rahu.h2
+  rule_ids: []
+  topic: money_illusion
+  meaning_en: Beware of greed for money and hollow promises.
+  alt:
+    mr:
+    - पैशाची हाव आणि खोट्या आश्वासनांपासून सावध राहा.
+    - घरात गैरसमज होऊ शकतात; बोलणे स्पष्ट ठेवा.
+    - अचानक आवक आणि खर्च दोन्ही संभवतात.
+    hi:
+    - पैसों की हवस और झूठे वादों से सावधान रहें।
+    - घर में गलतफ़हमी हो सकती है; बात साफ़ रखें।
+    - अचानक आमद और खर्च दोनों संभव।
+    en:
+    - Beware of greed for money and hollow promises.
+    - Family misunderstandings are possible, so speak plainly.
+    - Sudden inflow and outflow can both happen.
+  actions:
+    mr:
+    - झटपट नफ्याच्या प्रस्तावाची पडताळणी करूनच पैसे द्या.
+    hi:
+    - झटपट मुनाफ़े के प्रस्ताव की पड़ताल करके ही पैसा दें।
+    en:
+    - Verify any quick-profit offer before paying.
+- key: tr.rahu.h3
+  rule_ids: []
+  topic: daring
+  meaning_en: Daring and new media bring openings; weigh the risk.
+  alt:
+    mr:
+    - धाडस आणि नव्या माध्यमांतून संधी; जोखीम मोजून घ्या.
+    - तंत्रज्ञान आणि संपर्कात तुमची हातोटी पुढे नेते.
+    - अपारंपरिक मार्गाने यश मिळू शकते.
+    hi:
+    - साहस और नए माध्यमों से मौका; जोखिम तौलकर लें।
+    - तकनीक और संपर्क का हुनर आगे बढ़ाता है।
+    - अलग राह से सफलता मिल सकती है।
+    en:
+    - Daring and new media bring openings; weigh the risk.
+    - Your flair with technology and contacts carries you forward.
+    - An unusual route can work.
+  actions:
+    mr:
+    - डिजिटल माध्यमावर तुमचे काम मांडा.
+    hi:
+    - अपना काम डिजिटल मंच पर रखें।
+    en:
+    - Put your work on a digital platform.
+- key: tr.rahu.h4
+  rule_ids: []
+  topic: restless_home
+  meaning_en: Restlessness at home and a wish for change; guard your calm.
+  alt:
+    mr:
+    - घरात अस्वस्थता आणि बदलाची इच्छा; मनःशांती जपा.
+    - स्थलांतर किंवा घरातील नूतनीकरणाचा विचार येऊ शकतो.
+    - बाहेरच्या आकर्षणात घरच्यांकडे दुर्लक्ष नको.
+    hi:
+    - घर में बेचैनी और बदलाव की चाह; मन की शांति सँभालें।
+    - स्थान बदलने या मरम्मत का विचार आ सकता है।
+    - बाहरी आकर्षण में घरवालों की अनदेखी न हो।
+    en:
+    - Restlessness at home and a wish for change; guard your calm.
+    - Moving or renovating may come to mind.
+    - Do not neglect family for outside attractions.
+  actions:
+    mr:
+    - घराचा कोणताही कागद सही करण्याआधी तपासा.
+    hi:
+    - घर से जुड़े काग़ज़ पर दस्तखत से पहले जाँचें।
+    en:
+    - Check any property paper before signing.
+- key: tr.rahu.h5
+  rule_ids: []
+  topic: speculation
+  meaning_en: Speculation and sudden attractions pull at you; watch over children.
+  alt:
+    mr:
+    - सट्टा आणि अचानक आकर्षण खेचतात; मुलांकडे लक्ष द्या.
+    - कल्पना भन्नाट येतील, पण प्रत्येक खरी ठरणार नाही.
+    - प्रेमात भ्रम होऊ शकतो; सावकाश चला.
+    hi:
+    - सट्टा और अचानक आकर्षण खींचते हैं; बच्चों पर ध्यान दें।
+    - विचार अनोखे आएँगे, पर हर एक सच नहीं होगा।
+    - प्रेम में भ्रम हो सकता है; धीरे चलें।
+    en:
+    - Speculation and sudden attractions pull at you; watch over children.
+    - Wild ideas come, but not all will hold.
+    - Romance can mislead, so go slowly.
+  actions:
+    mr:
+    - गुंतवणुकीत ठरवलेल्या मर्यादेपलीकडे जाऊ नका.
+    hi:
+    - निवेश में तय सीमा से आगे न जाएँ।
+    en:
+    - Never invest beyond your set limit.
+- key: tr.rahu.h6
+  rule_ids: []
+  topic: outsmart
+  meaning_en: A good time to outwit rivals and obstacles.
+  alt:
+    mr:
+    - विरोधक आणि अडचणींवर युक्तीने मात करण्याचा चांगला काळ.
+    - तंत्रज्ञानाशी संबंधित कामांत यश.
+    - अनोळखी तक्रारी आल्यास तपासून घ्या.
+    hi:
+    - विरोधियों और अड़चनों को चतुराई से हराने का अच्छा समय।
+    - तकनीक से जुड़े कामों में सफलता।
+    - अजीब शिकायत हो तो जाँच कराएँ।
+    en:
+    - A good time to outwit rivals and obstacles.
+    - Success in technical or unusual work.
+    - Have any odd complaint checked.
+  actions:
+    mr:
+    - रखडलेले वाद आणि देणी चतुराईने मिटवा.
+    hi:
+    - अटके विवाद और बकाया समझदारी से निपटाएँ।
+    en:
+    - Settle lingering disputes and dues cleverly.
+- key: tr.rahu.h7
+  rule_ids: []
+  topic: unusual_partners
+  meaning_en: People from unfamiliar backgrounds attract you; judge carefully.
+  alt:
+    mr:
+    - नवे आणि वेगळ्या पार्श्वभूमीचे साथीदार आकर्षित करतात; पारख करा.
+    - भागीदारीत भ्रम आणि अपेक्षाभंग होऊ शकतो.
+    - घाईचे नाते किंवा करार टाळा.
+    hi:
+    - नए और अलग पृष्ठभूमि वाले साथी खींचते हैं; परख करें।
+    - साझेदारी में भ्रम और निराशा हो सकती है।
+    - हड़बड़ी का रिश्ता या अनुबंध टालें।
+    en:
+    - People from unfamiliar backgrounds attract you; judge carefully.
+    - Partnerships may carry illusion and disappointment.
+    - Avoid hasty ties or contracts.
+  actions:
+    mr:
+    - नव्या भागीदाराची माहिती स्वतंत्रपणे पडताळा.
+    hi:
+    - नए साझेदार की जानकारी अलग से जाँचें।
+    en:
+    - Check a new partner's details independently.
+- key: tr.rahu.h8
+  rule_ids: []
+  topic: sudden_events
+  meaning_en: Stay alert to sudden events, secrets and deception.
+  alt:
+    mr:
+    - अचानक घटना, गुपिते आणि फसवणुकीपासून सावध राहा.
+    - ऑनलाइन व्यवहारात विशेष दक्षता हवी.
+    - खोल संशोधनात अनपेक्षित उत्तरे मिळू शकतात.
+    hi:
+    - अचानक घटनाओं, रहस्यों और धोखे से सावधान रहें।
+    - ऑनलाइन लेन-देन में ख़ास सतर्कता चाहिए।
+    - गहरे शोध में अनपेक्षित जवाब मिल सकते हैं।
+    en:
+    - Stay alert to sudden events, secrets and deception.
+    - Online dealings need special care.
+    - Deep research may yield surprising answers.
+  actions:
+    mr:
+    - संकेतशब्द बदला आणि अनोळखी दुव्यांवर क्लिक करू नका.
+    hi:
+    - पासवर्ड बदलें और अनजान लिंक पर क्लिक न करें।
+    en:
+    - Change passwords and do not click unknown links.
+- key: tr.rahu.h9
+  rule_ids: []
+  topic: new_beliefs
+  meaning_en: Settled beliefs get questioned and foreign lands beckon.
+  alt:
+    mr:
+    - प्रस्थापित श्रद्धांवर प्रश्न आणि परदेशाची ओढ.
+    - नवे गुरू किंवा विचार भुरळ घालू शकतात; तपासा.
+    - लांबचा प्रवास किंवा अभ्यासाची संधी येऊ शकते.
+    hi:
+    - जमी आस्थाओं पर सवाल और विदेश की ओर खिंचाव।
+    - नए गुरु या विचार भरमा सकते हैं; परखें।
+    - लंबी यात्रा या पढ़ाई का मौका आ सकता है।
+    en:
+    - Settled beliefs get questioned and foreign lands beckon.
+    - New teachers or ideas may dazzle, so examine them.
+    - A long trip or study chance may come.
+  actions:
+    mr:
+    - कोणत्याही मार्गदर्शकावर आंधळा विश्वास ठेवण्यापूर्वी पडताळा.
+    hi:
+    - किसी मार्गदर्शक पर आँख मूँदकर भरोसे से पहले जाँचें।
+    en:
+    - Check a guide's record before trusting blindly.
+- key: tr.rahu.h10
+  rule_ids: []
+  topic: ambition
+  meaning_en: Ambition soars and a surprise opening appears; keep your ethics.
+  alt:
+    mr:
+    - महत्त्वाकांक्षा उंच उडते आणि अचानक संधी येते; नीती सोडू नका.
+    - प्रसिद्धी मिळू शकते, पण ती टिकवायला सचोटी हवी.
+    - कामाचे स्वरूप बदलण्याची शक्यता.
+    hi:
+    - महत्वाकांक्षा ऊँची उड़ती है और अचानक मौका आता है; नीति न छोड़ें।
+    - प्रसिद्धि मिल सकती है, पर उसे टिकाने को ईमानदारी चाहिए।
+    - काम का रूप बदल सकता है।
+    en:
+    - Ambition soars and a surprise opening appears; keep your ethics.
+    - Fame may come, needing integrity to last.
+    - The shape of your work may change.
+  actions:
+    mr:
+    - नवी संधी स्वीकारण्याआधी तिच्या अटी लिहून तपासा.
+    hi:
+    - नया अवसर लेने से पहले उसकी शर्तें लिखकर जाँचें।
+    en:
+    - Write out and examine the terms before accepting.
+- key: tr.rahu.h11
+  rule_ids: []
+  topic: big_gains
+  meaning_en: Big gains and fresh networks are possible; curb greed.
+  alt:
+    mr:
+    - मोठे लाभ आणि नव्या जाळ्यांची शक्यता; हावरटपणा टाळा.
+    - अनपेक्षित स्रोतांतून कमाई होऊ शकते.
+    - प्रभावी पण अनोळखी लोक जवळ येतात.
+    hi:
+    - बड़े लाभ और नए नेटवर्क की संभावना; लालच से बचें।
+    - अनपेक्षित स्रोत से कमाई हो सकती है।
+    - प्रभावी पर अनजान लोग पास आते हैं।
+    en:
+    - Big gains and fresh networks are possible; curb greed.
+    - Money may come from unexpected quarters.
+    - Influential strangers draw near.
+  actions:
+    mr:
+    - मिळालेल्या जादा पैशातून आधी राखीव निधी भरा.
+    hi:
+    - अतिरिक्त पैसे से पहले आरक्षित निधि भरें।
+    en:
+    - Fill your reserve first from any windfall.
+- key: tr.rahu.h12
+  rule_ids: []
+  topic: foreign_drain
+  meaning_en: Foreign links, lost sleep and hidden costs may rise.
+  alt:
+    mr:
+    - परदेश, निद्रानाश आणि लपलेले खर्च वाढू शकतात.
+    - कल्पनेत हरवणे आणि पलायन टाळा.
+    - दूरच्या ठिकाणाशी निगडित संधी येते.
+    hi:
+    - विदेश, अनिद्रा और छिपे खर्च बढ़ सकते हैं।
+    - कल्पनाओं में खोने और पलायन से बचें।
+    - दूर की जगह से जुड़ा मौका आता है।
+    en:
+    - Foreign links, lost sleep and hidden costs may rise.
+    - Avoid escapism and drifting into fantasy.
+    - A chance connected to a distant place appears.
+  actions:
+    mr:
+    - झोपण्याआधी पडदा दूर ठेवा आणि स्वयंचलित खर्च तपासा.
+    hi:
+    - सोने से पहले स्क्रीन दूर रखें और ऑटो-भुगतान जाँचें।
+    en:
+    - Keep screens away at night and audit auto-payments.
+- key: tr.ketu.h1
+  rule_ids: []
+  topic: introspection
+  meaning_en: Indifference to yourself and inner search; mind health and confidence.
+  alt:
+    mr:
+    - स्वतःविषयी उदासीनता आणि आत्मशोध; तब्येत व आत्मविश्वासाकडे पाहा.
+    - ओळखीचे जुने रूप गळून पडल्यासारखे वाटू शकते.
+    - एकटेपणा हवासा वाटतो, पण लोकांपासून तुटू नका.
+    hi:
+    - खुद से उदासीनता और आत्म-खोज; सेहत और आत्मविश्वास पर ध्यान दें।
+    - पहचान का पुराना रूप उतरता-सा लग सकता है।
+    - अकेलापन भाता है, पर लोगों से कटें नहीं।
+    en:
+    - Indifference to yourself and inner search; mind health and confidence.
+    - An old sense of who you are may fall away.
+    - You may crave solitude, but do not cut people off.
+  actions:
+    mr:
+    - रोज दहा मिनिटे शांत बसून श्वासावर लक्ष द्या.
+    hi:
+    - रोज़ दस मिनट शांत बैठकर साँस पर ध्यान दें।
+    en:
+    - Sit quietly for ten minutes daily and watch your breath.
+- key: tr.ketu.h2
+  rule_ids: []
+  topic: detached_money
+  meaning_en: Detachment and carelessness about money can creep in; keep accounts.
+  alt:
+    mr:
+    - पैशाबद्दल विरक्ती आणि निष्काळजीपणा येऊ शकतो; हिशेब ठेवा.
+    - घरातील बोलणे तुटक वाटू शकते.
+    - अन्न आणि वाणी साधी ठेवा.
+    hi:
+    - पैसों से विरक्ति और लापरवाही आ सकती है; हिसाब रखें।
+    - घर की बातचीत कटी-कटी लग सकती है।
+    - खान-पान और वाणी सादी रखें।
+    en:
+    - Detachment and carelessness about money can creep in; keep accounts.
+    - Family talk may feel clipped.
+    - Keep food and speech simple.
+  actions:
+    mr:
+    - सर्व खाती आणि देणी एका यादीत नोंदवा.
+    hi:
+    - सारे खाते और देनदारियाँ एक सूची में लिखें।
+    en:
+    - List all accounts and dues in one place.
+- key: tr.ketu.h3
+  rule_ids: []
+  topic: quiet_skill
+  meaning_en: Quiet courage and a hidden skill come forward.
+  alt:
+    mr:
+    - शांत धैर्य आणि लपलेले कौशल्य बहरते.
+    - भावंडांपासून अंतर वाटले तरी स्वतःचे काम चालू ठेवा.
+    - प्रयत्न नकळत फळ देतात.
+    hi:
+    - शांत साहस और छिपा हुनर निखरता है।
+    - भाई-बहनों से दूरी लगे तो भी अपना काम जारी रखें।
+    - कोशिश चुपचाप फल देती है।
+    en:
+    - Quiet courage and a hidden skill come forward.
+    - Even if siblings feel distant, keep your work going.
+    - Effort bears fruit without fanfare.
+  actions:
+    mr:
+    - एखादे कौशल्य गाजावाजा न करता रोज सरावा.
+    hi:
+    - कोई हुनर बिना शोर के रोज़ साधें।
+    en:
+    - Practise one skill daily without announcing it.
+- key: tr.ketu.h4
+  rule_ids: []
+  topic: unrooted
+  meaning_en: You may feel unrooted and uneasy at home; stay in touch with your mother.
+  alt:
+    mr:
+    - घरात तुटलेपणा आणि अस्वस्थता; आईशी संपर्क टिकवा.
+    - राहण्याच्या जागेबद्दल ओढ कमी होऊ शकते.
+    - अंतर्मनाची शांती ध्यानातून मिळते.
+    hi:
+    - घर से कटाव और बेचैनी; माँ से संपर्क बनाए रखें।
+    - रहने की जगह से लगाव घट सकता है।
+    - भीतरी शांति ध्यान से मिलती है।
+    en:
+    - You may feel unrooted and uneasy at home; stay in touch with your mother.
+    - Attachment to your dwelling may loosen.
+    - Inner calm comes through stillness.
+  actions:
+    mr:
+    - घरातील अनावश्यक वस्तू काढून टाका.
+    hi:
+    - घर की बेज़रूरत चीज़ें निकाल दें।
+    en:
+    - Clear unused things from the house.
+- key: tr.ketu.h5
+  rule_ids: []
+  topic: study_within
+  meaning_en: Appetite for study and spirit grows while fun loses flavour.
+  alt:
+    mr:
+    - अभ्यास आणि आध्यात्मिक गोडी वाढते, पण मनोरंजनात रस कमी.
+    - मुलांविषयी अनावश्यक काळजी येऊ शकते.
+    - सट्ट्यात अंदाज चुकतात.
+    hi:
+    - अध्ययन और आध्यात्मिक रुचि बढ़ती है, पर मनोरंजन में रस कम।
+    - बच्चों को लेकर बेवजह चिंता हो सकती है।
+    - सट्टे में अंदाज़े चूकते हैं।
+    en:
+    - Appetite for study and spirit grows while fun loses flavour.
+    - Needless worry about children may come.
+    - Guesses go wrong in speculation.
+  actions:
+    mr:
+    - सट्टा टाळा आणि एक खोल विषय वाचा.
+    hi:
+    - सट्टे से दूर रहें और कोई गहरा विषय पढ़ें।
+    en:
+    - Avoid bets and read one deep subject.
+- key: tr.ketu.h6
+  rule_ids: []
+  topic: silent_victory
+  meaning_en: You can quietly overcome opposition and old troubles.
+  alt:
+    mr:
+    - विरोध आणि जुन्या त्रासांवर शांतपणे मात करता येते.
+    - लहान तक्रारी नेमक्या कारणाविना येऊ शकतात.
+    - सेवाभावाने काम केल्यास समाधान.
+    hi:
+    - विरोध और पुरानी परेशानी चुपचाप हराई जा सकती है।
+    - छोटी शिकायतें बिना साफ़ कारण के आ सकती हैं।
+    - सेवा-भाव से काम करें तो संतोष।
+    en:
+    - You can quietly overcome opposition and old troubles.
+    - Small complaints may arise without clear cause.
+    - Serving others brings contentment.
+  actions:
+    mr:
+    - थकलेली कामे गाजावाजा न करता संपवा.
+    hi:
+    - बाकी काम बिना शोर के निपटाएँ।
+    en:
+    - Finish leftover tasks without fuss.
+- key: tr.ketu.h7
+  rule_ids: []
+  topic: partner_distance
+  meaning_en: Distance and misunderstanding can arise with a partner; give time on purpose.
+  alt:
+    mr:
+    - जोडीदारापासून अंतर आणि गैरसमज होऊ शकतात; जाणीवपूर्वक वेळ द्या.
+    - भागीदारीत अपेक्षा कमी झाल्यासारख्या वाटतात.
+    - न बोललेले विषय गाठ बनू देऊ नका.
+    hi:
+    - साथी से दूरी और गलतफ़हमी हो सकती है; सोच-समझकर समय दें।
+    - साझेदारी में उम्मीदें घटती लगती हैं।
+    - अनकही बातें गाँठ न बनने दें।
+    en:
+    - Distance and misunderstanding can arise with a partner; give time on purpose.
+    - Expectations in partnership may feel faded.
+    - Do not let unspoken matters knot up.
+  actions:
+    mr:
+    - जोडीदारासोबत आठवड्याला एक निर्व्यत्यय तास ठेवा.
+    hi:
+    - साथी के साथ हफ़्ते में एक बिना रुकावट घंटा रखें।
+    en:
+    - Keep one uninterrupted hour a week with your partner.
+- key: tr.ketu.h8
+  rule_ids: []
+  topic: hidden_insight
+  meaning_en: Intuition sharpens, so stay wary of sudden shifts.
+  alt:
+    mr:
+    - अंतर्ज्ञान तीव्र होते; अचानक बदलांना सावध राहा.
+    - गूढ विषयांची ओढ आणि भीती दोन्ही वाढू शकतात.
+    - जुने प्रकरण निकाली लागू शकते.
+    hi:
+    - अंतर्ज्ञान तेज़ होता है; अचानक बदलाव से सतर्क रहें।
+    - रहस्य की खिंचाव और डर दोनों बढ़ सकते हैं।
+    - पुराना मामला निपट सकता है।
+    en:
+    - Intuition sharpens, so stay wary of sudden shifts.
+    - Pull towards mysteries and fear may both grow.
+    - An old matter may close.
+  actions:
+    mr:
+    - जोखमीचे साहस टाळा आणि तपासणी वेळेवर करा.
+    hi:
+    - जोखिम भरे रोमांच टालें और जाँच समय पर कराएँ।
+    en:
+    - Skip risky thrills and get check-ups on time.
+- key: tr.ketu.h9
+  rule_ids: []
+  topic: inner_faith
+  meaning_en: You seek inner faith more than outward ritual.
+  alt:
+    mr:
+    - बाह्य कर्मकांडापेक्षा आतल्या श्रद्धेची ओढ वाढते.
+    - गुरू किंवा वडिलांशी मतभेद जाणवू शकतात.
+    - तीर्थाचा अनुभव मनाला भिडतो.
+    hi:
+    - बाहरी रस्मों से ज़्यादा भीतरी आस्था की चाह बढ़ती है।
+    - गुरु या पिता से मतभेद महसूस हो सकता है।
+    - तीर्थ का अनुभव मन को छूता है।
+    en:
+    - You seek inner faith more than outward ritual.
+    - Differences with teacher or father may be felt.
+    - A pilgrimage can move you.
+  actions:
+    mr:
+    - ज्येष्ठांचा अपमान होणार नाही अशा शब्दांत आपले मत मांडा.
+    hi:
+    - अपनी राय ऐसे कहें कि बड़ों का अपमान न हो।
+    en:
+    - State your view without slighting your elders.
+- key: tr.ketu.h10
+  rule_ids: []
+  topic: career_detachment
+  meaning_en: Disinterest in work and confusion about direction may arise.
+  alt:
+    mr:
+    - कामाविषयी अनास्था आणि दिशेचा गोंधळ येऊ शकतो.
+    - पदापेक्षा अर्थपूर्ण काम शोधावेसे वाटते.
+    - अचानक जबाबदारी बदलू शकते.
+    hi:
+    - काम से अनमनापन और दिशा का भ्रम आ सकता है।
+    - पद से ज़्यादा सार्थक काम की तलाश होती है।
+    - अचानक ज़िम्मेदारी बदल सकती है।
+    en:
+    - Disinterest in work and confusion about direction may arise.
+    - You seek meaningful work more than position.
+    - Duties may change abruptly.
+  actions:
+    mr:
+    - राजीनामा घाईत न देता पर्याय तयार करा.
+    hi:
+    - जल्दी में इस्तीफ़ा न दें, पहले विकल्प बनाएँ।
+    en:
+    - Build an alternative before resigning.
+- key: tr.ketu.h11
+  rule_ids: []
+  topic: selective_circle
+  meaning_en: Your circle narrows, yet some gains come with ease.
+  alt:
+    mr:
+    - मित्रवर्तुळ लहान होते; तरीही काही लाभ सहज येतात.
+    - जुन्या इच्छांचे महत्त्व कमी वाटू लागते.
+    - अचानक लाभाची शक्यता, पण त्यावर विसंबू नका.
+    hi:
+    - मित्र-मंडली छोटी होती है; फिर भी कुछ लाभ सहज आते हैं।
+    - पुरानी इच्छाएँ कम अहम लगने लगती हैं।
+    - अचानक लाभ संभव, पर उस पर निर्भर न रहें।
+    en:
+    - Your circle narrows, yet some gains come with ease.
+    - Old wishes begin to matter less.
+    - A sudden gain is possible, though do not count on it.
+  actions:
+    mr:
+    - जे खरे जवळचे आहेत त्यांच्याशी संपर्क ठेवा.
+    hi:
+    - जो सचमुच करीब हैं उनसे संपर्क रखें।
+    en:
+    - Keep in touch with those truly close.
+- key: tr.ketu.h12
+  rule_ids: []
+  topic: release
+  meaning_en: It suits rest, practice and release; watch outgo.
+  alt:
+    mr:
+    - विश्रांती, साधना आणि सोडून देण्याला अनुकूल; खर्चावर लक्ष.
+    - झोपेत विचित्र स्वप्ने आणि अलिप्तता जाणवू शकते.
+    - जुने ओझे उतरवण्याचा काळ.
+    hi:
+    - आराम, साधना और छोड़ने के अनुकूल; खर्च पर ध्यान।
+    - नींद में अजीब सपने और अलगाव महसूस हो सकता है।
+    - पुराने बोझ उतारने का समय।
+    en:
+    - It suits rest, practice and release; watch outgo.
+    - Odd dreams and a sense of detachment may arise.
+    - A time for setting down old loads.
+  actions:
+    mr:
+    - ध्यान किंवा प्रार्थनेसाठी रोज एक निश्चित वेळ ठेवा.
+    hi:
+    - ध्यान या प्रार्थना का रोज़ एक तय समय रखें।
+    en:
+    - Fix a daily time for meditation or prayer.

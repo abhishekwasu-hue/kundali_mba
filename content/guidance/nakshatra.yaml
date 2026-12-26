@@ -130,11 +130,11 @@
   meaning_en: Pride and forgetting favours are pitfalls; humility and thanks give balance.
   alt:
     mr:
-    - अहंकार आणि उपकार विसरण्याचा धोका; नम्रता आणि कृतज्ञता समतोल देतात.
+    - अहंकार आणि उपकार विसरण्याची सवय टाळा; नम्रता आणि कृतज्ञता समतोल देतात.
     - मनात गर्व येऊ शकतो, म्हणून धन्यवाद म्हणायला विसरू नका.
     - खोडकर आणि कठोर वागणे टाळले की नाती टिकतात.
     hi:
-    - घमंड और उपकार भूलने का खतरा; विनम्रता और आभार संतुलन देते हैं।
+    - घमंड और उपकार भूलने की आदत से बचें; विनम्रता और आभार संतुलन देते हैं।
     - मन में अहं आ सकता है, इसलिए धन्यवाद कहना न भूलें।
     - शरारत और रूखापन छोड़ें तो रिश्ते टिकते हैं।
     en:
@@ -152,18 +152,18 @@
   rule_ids:
   - nk.7
   topic: contentment
-  meaning_en: Self-control, gentleness and easy contentment are yours, with occasional ailing or slowness.
+  meaning_en: Self-control, gentleness and easy contentment are yours, with occasional weakness or slowness.
   alt:
     mr:
-    - आत्मसंयम, सौम्यपणा आणि सहज समाधान; कधी आजारपण किंवा मंदपणा.
+    - आत्मसंयम, सौम्यपणा आणि सहज समाधान; कधी अशक्तपणा किंवा मंदपणा.
     - तुम्ही थोड्यात सुखी राहता, पण शरीराची गती राखा.
     - शांत आणि मृदू स्वभाव तुमचा; सुस्ती येऊ देऊ नका.
     hi:
-    - आत्मसंयम, सौम्यता और सहज संतोष; कभी बीमारी या धीमापन।
+    - आत्मसंयम, सौम्यता और सहज संतोष; कभी ढीलापन या धीमापन।
     - आप थोड़े में खुश रहते हैं, पर शरीर को चलाते रहें।
     - शांत और कोमल स्वभाव है; सुस्ती न आने दें।
     en:
-    - Self-control, gentleness and easy contentment are yours, with occasional ailing or slowness.
+    - Self-control, gentleness and easy contentment are yours, with occasional weakness or slowness.
     - You are happy with little, but keep your body in motion.
     - Yours is a calm, soft nature; do not let sluggishness settle.
   actions:

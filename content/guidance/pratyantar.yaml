@@ -682,7 +682,7 @@
     mr:
     - बंधने, थकवा आणि जड किंवा धारदार वस्तूंचे धोके; जास्त काळजी घ्या.
     - काही काळ सर्व काही अडकल्यासारखे वाटू शकते.
-    - अपघात टाळण्यासाठी शिस्त आणि सावधपणा हाच मार्ग.
+    - इजा टाळण्यासाठी शिस्त आणि सावधपणा हाच मार्ग.
     hi:
     - बंदिशें, थकान और भारी या धारदार चीज़ों के खतरे; अधिक सावधानी रखें।
     - कुछ समय सब कुछ अटका हुआ लग सकता है।
@@ -952,18 +952,18 @@
   rule_ids:
   - pd.jupiter.mercury
   topic: study
-  meaning_en: Study succeeds, gems of knowledge and friendly visits follow.
+  meaning_en: Study succeeds, pearls of knowledge and friendly visits follow.
   alt:
     mr:
-    - अभ्यास सफल होतो, ज्ञानरत्ने मिळतात आणि मित्रांच्या भेटी होतात.
+    - अभ्यास सफल होतो, ज्ञानमोती मिळतात आणि मित्रांच्या भेटी होतात.
     - शिकलेले लक्षात राहते आणि चांगली चर्चा घडते.
     - बुद्धीची कामे सहज होतात आणि सोबती भेटतात.
     hi:
-    - पढ़ाई सफल होती है, ज्ञान के रत्न मिलते हैं और दोस्तों से भेंट होती है।
+    - पढ़ाई सफल होती है, ज्ञान के मोती मिलते हैं और दोस्तों से भेंट होती है।
     - पढ़ा हुआ याद रहता है और अच्छी चर्चा होती है।
     - दिमागी काम आसानी से होते हैं और साथी मिलते हैं।
     en:
-    - Study succeeds, gems of knowledge and friendly visits follow.
+    - Study succeeds, pearls of knowledge and friendly visits follow.
     - What you learn stays with you and good talk arises.
     - Brain work goes smoothly and companions turn up.
   actions:
@@ -993,7 +993,7 @@
     - Guarding your things and yourself matters in this spell.
   actions:
     mr:
-    - धोकादायक पोहणे टाळा आणि पिशव्यांना कुलूप लावा.
+    - जोखमीचे पोहणे टाळा आणि पिशव्यांना कुलूप लावा.
     hi:
     - जोखिम भरी तैराकी छोड़ें और बैग पर ताला लगाएँ।
     en:
@@ -1802,18 +1802,18 @@
   rule_ids:
   - pd.venus.venus
   topic: pleasure
-  meaning_en: White garments, vehicles, gems and pleasant company may arrive.
+  meaning_en: White garments, vehicles, ornaments and pleasant company may arrive.
   alt:
     mr:
-    - शुभ्र वस्त्रे, वाहन, रत्ने आणि सुखद सहवास लाभू शकतात.
+    - शुभ्र वस्त्रे, वाहन, शोभेच्या वस्तू आणि सुखद सहवास लाभू शकतात.
     - सौंदर्य आणि आनंदाचा हंगाम; सोबतही गोड.
     - हातात ऐश्वर्याच्या छोट्या खुणा येऊ शकतात.
     hi:
-    - सफ़ेद वस्त्र, वाहन, रत्न और सुखद संग मिल सकते हैं।
+    - सफ़ेद वस्त्र, वाहन, सजावट और सुखद संग मिल सकते हैं।
     - रूप और आनंद का मौसम; साथ भी मधुर।
     - हाथ में वैभव के छोटे निशान आ सकते हैं।
     en:
-    - White garments, vehicles, gems and pleasant company may arrive.
+    - White garments, vehicles, ornaments and pleasant company may arrive.
     - A season of beauty and delight, with sweet company.
     - Small tokens of luxury can come your way.
   actions:
@@ -1905,7 +1905,7 @@
   meaning_en: Tension with a spouse, risk and trouble from rivals or authority may arise.
   alt:
     mr:
-    - जोडीदारासोबत ताण, धोका आणि अधिकारी किंवा विरोधकांचा त्रास.
+    - जोडीदारासोबत ताण, जोखीम आणि अधिकारी किंवा विरोधकांचा त्रास.
     - नात्यात कटुता आणि बाहेर अडथळे संभवतात.
     - जोखीम घेण्याची वेळ नाही; शांत राहा.
     hi:
