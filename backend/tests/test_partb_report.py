@@ -137,7 +137,8 @@ def test_b4_b5_b6_statements(rohan):
     assert i18n.sign(b.divisional.d9.lagna, "en") in got["vargas"]["groups"][0]["lines"][0]
     assert i18n.sign(b.divisional.d10.lagna, "en") in got["vargas"]["groups"][1]["lines"][0]
     mangal, kalsarpa = got["doshas"]["groups"]
-    assert mangal["lines"][0] == partb_section.phrases()["doshas"]["mangal"][b.mangal.status]["en"]
+    said = partb_section.phrases()["doshas"]["mangal"][b.mangal.status]["en"]
+    assert mangal["lines"][0].endswith(said)  # led by the placement
     assert "later-tradition" in kalsarpa["lines"][-1]
     present = {y.id for y in b.yogas if y.status == "present"}
     assert present <= {r["id"] for r in part1["yogas"]} | {"parivartana"}

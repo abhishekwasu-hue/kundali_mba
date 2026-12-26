@@ -125,7 +125,7 @@ def test_rpt06_house_lines_follow_the_legend():
         for lang in LANGS:
             for row in build_part1(chart, transits, report, lang)["house_scores"]:
                 band = "strength" if row["sav"] >= 30 else "middle" if row["sav"] >= 25 else "attention"
-                assert row["line"] == phrases()["house"][band][lang]
+                assert row["line"].endswith(phrases()["house"][band][lang])  # led by the house lord's place
 
 
 def test_rpt07_each_yoga_is_listed_once():
@@ -148,10 +148,10 @@ def test_rpt09_no_advice_is_given_in_more_than_two_months(lang):
         person, analysis = narrate(who, lang)
         advice = Counter()
         for month, text in zip(report.months, section(analysis, "plan_12m"), strict=True):
-            head = f"{i18n.month_year(month.start, lang)}: {phrases()['tone'][month.tone][lang]}"
-            assert text.startswith(head)
-            rest = re.sub(r"^[;.।]\s*", "", text[len(head) :])
-            advice.update(SENTENCE_END.split(rest))
+            assert text.startswith(f"{i18n.month_year(month.start, lang)}, {i18n.dasha_label(month.dasha, lang)}")
+            tone = phrases()["tone"][month.tone][lang]
+            rest = re.sub(r"^[;.।]\s*", "", text[text.index(tone) + len(tone) :])
+            advice.update(s for s in SENTENCE_END.split(rest) if s)  # a month may carry tone and period only
         assert max(advice.values()) <= 2, advice.most_common(3)
         assert "plan_12m" not in validate(analysis, lang, chart, transits, report, person)
 

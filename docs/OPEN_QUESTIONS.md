@@ -324,3 +324,17 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B282 | Conditions the vocabulary cannot express (link with a 6th/8th lord, navamsha dignity, mulatrikona, company of a debilitated planet, Rahu in named signs, place from the Moon, positional strength). | Left out or approximated by the nearest key. | Extend the vocabulary if an astrologer wants them. |
 | B283 | The text ties 2nd/7th lordship in nearly every pair to grave harm. | Worded as rest and medical check-up care points; no death, no remedy. | Owner: confirm, or show these only in the astrologer view. |
 | B284 | Wording of `antardasha.yaml` and `pratyantar.yaml` (mr, hi, en), including concrete cautions such as theft or injury. | Unreviewed. | Native reader and astrologer. |
+
+## Change order 11: report sections, S9 and S10
+
+| ID | Question | Provisional default | Needed from |
+|---|---|---|---|
+| B300 | Sentences chosen by the form's work, hours and habit answers are the same for any two people who answer alike. The test uses one person for all 50 charts. | Left out of the score and counted apart (at most 5 per language, "with form-input"). | Owner: confirm. |
+| B301 | What the interchangeability score leaves out: headings, glossary, house, vastu, remedy and panchang reference blocks, basis lines, the closing, the birth-time note, three fixed cautions and two notes on how to read the page. | As listed in `tools/interchangeability.py`. | Owner: confirm. |
+| B302 | Most of the drop (44-46% before, 0% after) comes from leading a sentence with the placement it rests on. With the lead stripped, 31-34% of a report's sentences are still shared with more than 20% of charts (130-145 distinct sentences per language), mostly Antardasha actions and themes, area actions and month lines. | Kept; the "bare" figure is printed by the tool and not enforced. | Astrologer: is a placement lead enough, or should these texts be written per placement? |
+| B303 | The S9 answer paragraphs are outside the ten-type specificity check (A8) and the sentence cap per section (A10). | Excluded, like basis lines. | Owner. |
+| B304 | The care texts were softened where they named theft, injury, chest, blood sugar, snakes and other concrete risks. The new mr/hi phrases of the report sections are also unreviewed. | Softened wording in use. | Native reader and astrologer. |
+| B305 | The astrologer view is the consultation workspace; it shows each planet's strength factors and weights. Condition and rule ids are not shown in the app. | Ids only in `docs/review/samples_specific/`. | Owner. |
+| B306 | The depth sections make a report much longer (all Antardasha rows, pratyantar rows, ten years). Free and paid see them as they see Part B. | No cut. | Owner: which of these are paid? |
+| B307 | With an unknown birth time, Antardasha and pratyantar readings and the dasha column of the ten years are left out. | Left out. | Astrologer. |
+| B308 | S8 sentences and screens are not covered by these checks (built separately). | Check after merge. | Coordinator. |

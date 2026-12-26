@@ -69,3 +69,12 @@ chart (the first chart of a process takes up to 1 s: Jupiter and Saturn signs ar
 - `value` in `jm.*`: houses 1-12 counted from the lagna; `karakamsha_sign` 1-12 with 1 = Aries; karakas by planet name
   (seven planets and Rahu, for the eight-karaka setting).
 - `av.*` sentences and `jm.*` / `nk.*` sentences name no planet; print avastha text next to the planet's name.
+
+## Report sections and sentence links
+
+- `backend/narrator/depth_section.py` turns `compute_depth` into Part B blocks (web, app, PDF); old stored reports
+  without them still open.
+- `backend/narrator/trace.py` keeps, for every reading sentence, the condition and rule ids it rests on.
+  `validator.unlinked` lists sentences without one; `tools/report_audit.py` fails on them.
+- `tools/interchangeability.py` (threshold in `config/depth.yaml`) is run by `backend/tests/test_depth_report.py`.
+- `tools/export_specific_samples.py` writes `docs/review/samples_specific/` with the ids per sentence.

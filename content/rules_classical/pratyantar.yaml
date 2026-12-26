@@ -285,7 +285,7 @@
   themes: [body, finance]
   part: null
   text: {en: Irritations and money strain may show for a short while., mr: थोड्या काळासाठी चिडचिड आणि पैशाचा ताण जाणवू शकतो., hi: कुछ समय के लिए चिड़चिड़ाहट और धन-तनाव दिख सकता है।}
-  action: {en: 'Deal with small irritations early, before they grow.', mr: छोट्या कटकटी वाढण्याआधीच सोडवा., hi: छोटी खटपट बढ़ने से पहले सुलझा लें।}
+  action: {en: 'Deal with small irritations early, before they grow.', mr: छोट्या कटकटी वाढण्याआधीच शांतपणे सोडवून टाका., hi: छोटी खटपट बढ़ने से पहले सुलझा लें।}
   source: {work: BPHS, chapter: 61, verses: '37', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.jupiter.jupiter
   when: {ad: jupiter, pd: jupiter}
@@ -588,7 +588,7 @@
   polarity: care
   themes: [body, authority]
   part: null
-  text: {en: Friction with officials brings small gains only., mr: अधिकाऱ्यांशी घर्षणामुळे लाभ मर्यादित राहतो., hi: अधिकारियों से खटपट में लाभ सीमित रहता है।}
+  text: {en: Friction with officials brings small gains only., mr: अधिकाऱ्यांशी घर्षण झाल्यास लाभ थोडाच मर्यादित राहतो., hi: अधिकारियों से खटपट में लाभ सीमित रहता है।}
   action: {en: Rest your head and keep your replies to officials brief., mr: डोक्याला विश्रांती द्या आणि अधिकाऱ्यांना थोडक्यात उत्तर द्या., hi: सिर को आराम दें और अधिकारियों को संक्षिप्त जवाब दें।}
   source: {work: BPHS, chapter: 61, verses: '75', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: pd.venus.moon
