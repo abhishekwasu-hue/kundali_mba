@@ -169,6 +169,9 @@ factor:
   combust: {mr: अस्त, hi: अस्त, en: combust}
   avastha: {mr: अवस्था, hi: अवस्था, en: avastha}
   shadbala: {mr: षड्बल, hi: षड्बल, en: Shadbala ratio}
+  ishta: {mr: इष्ट फल (६० पैकी), hi: इष्ट फल (६० में से), en: Ishta phala out of 60}
+  vimshopaka: {mr: विंशोपक बल (२० पैकी), hi: विंशोपक बल (२० में से), en: Vimshopaka out of 20}
+  aspects: {mr: दृष्टी आणि युती, hi: दृष्टि और युति, en: aspects and conjunctions}
   house: {mr: स्थानाचा प्रकार, hi: भाव का प्रकार, en: kind of house}
   benefic_link: {mr: शुभ ग्रहांचा संबंध, hi: शुभ ग्रहों का संबंध, en: link with benefics}
   malefic_link: {mr: पाप ग्रहांचा संबंध, hi: पाप ग्रहों का संबंध, en: link with malefics}
