@@ -231,8 +231,10 @@ class _Composer:
         else the rule's own."""
         for rule in filter(None, map(classical.get, rule_ids)):
             found = guidance.record(rule["id"])
-            choices = (found or {}).get("actions", {}).get(self.lang) or [(rule.get("action") or {}).get(self.lang, "")]
-            for i in sorted(range(len(choices)), key=lambda i: self.order(rule["id"], i, *salt)):
+            choices = (found or {}).get("actions", {}).get(self.lang) or []
+            order = sorted(range(len(choices)), key=lambda i: self.order(rule["id"], i, *salt))
+            choices = [*choices, (rule.get("action") or {}).get(self.lang, "")]  # the rule's own words come last
+            for i in [*order, len(choices) - 1]:
                 if choices[i] and choices[i] not in self.used and depth_section.usable(choices[i], self.lang):
                     self.used.add(choices[i])
                     return choices[i], [rule["id"]]
@@ -853,7 +855,8 @@ class _Composer:
         # 4. one practical step
         primary = qa.TYPES[kind][0][0] if kind else depth_section.CATEGORY_HOUSE.get(question.category, 1)
         spoken_houses = qa.TYPES[kind][0] if kind else (primary,)
-        step, ids = self.action([r for n in spoken_houses for r in self.depth[1][n - 1]["rule_ids"]], "question", number)
+        house_rules = [r for n in spoken_houses for r in self.depth[1][n - 1]["rule_ids"]]
+        step, ids = self.action(house_rules, "question", number)
         if not step or chosen == "trading":  # the trading caution is never replaced
             step, ids = self.say("step", "money_trading" if chosen == "trading" else kind or chosen), []
         step = self.led(lord_of(self.chart, primary), step)

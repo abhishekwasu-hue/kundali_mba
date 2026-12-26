@@ -117,25 +117,6 @@ class _Writer:
     def house(self, sign: int) -> int:
         return self.chart.house_of_sign(sign)
 
-    def paragraph(self, text: str, planet: str, heading: str = "") -> Paragraph:
-        """A paragraph of the planet: a sentence that does not itself name a house of this chart is said with the
-        house the planet is passing through (change order 11, S10)."""
-        out = []
-        for sentence in sentences(" ".join(text.split())):
-            if planet == KEY_DATES:
-                conds = ["c.transit.dates"]
-            else:
-                now = next(x for x in self.transit.planets if x.id == planet)
-                house = self.house(now.sign)
-                conds = [f"c.transit.{planet}.house.{house}", f"c.{planet}.house.{self.chart.planets[planet].house}"]
-                named = [i18n.house(n, self.lang) for n in range(1, 13)] + [self.theme(n) for n in range(1, 13)]
-                if not any(x in sentence for x in named):
-                    lead = self.say("lead").format(planet=i18n.planet(planet, self.lang),
-                                                   house=i18n.house(house, self.lang))  # fmt: skip
-                    sentence = f"{lead} {sentence}"
-            out.append(self.trace.add(sentence, conds))
-        return Paragraph(text=" ".join(out), planet=planet, heading=heading)
-
     # -- focus planet ------------------------------------------------------------------------------------------
     def reading(self, planet: str) -> tuple[str, str]:
         """(meaning, action) of the planet's passage: the guidance record of the house from the lagna, else the

@@ -125,8 +125,8 @@ class _Writer:
         moon = None if x.moon_sign is None else i18n.sign(x.moon_sign, lang)
         star = None if x.nakshatra is None else i18n.nakshatra(x.nakshatra, lang)
         if not self.chart.time_dependent:
-            return self.say("summary", "birth", lagna=i18n.sign(self.chart.lagna.sign, lang), moon=moon,
-                            nakshatra=star, pada=self.n(x.pada))  # fmt: skip
+            return variant("birth", fingerprint(self.chart), lang, lagna=i18n.sign(self.chart.lagna.sign, lang),
+                           moon=moon, nakshatra=star, pada=self.n(x.pada))  # fmt: skip
         if moon and star:
             return self.say("summary", "birth_unknown", moon=moon, nakshatra=star)
         if moon:
@@ -296,8 +296,8 @@ class _Writer:
     def doshas(self) -> dict:
         m, k = self.b.mangal, self.b.kalsarpa
         seed = fingerprint(self.chart)
-        if m.status in ("present", "cancelled", "not_present"):
-            key = {"present": "present", "cancelled": "cancelled", "not_present": "absent"}[m.status]
+        if m.status in ("present", "present_cancelled", "not_present"):
+            key = {"present": "present", "present_cancelled": "cancelled", "not_present": "absent"}[m.status]
             status = variant(f"mangal_{key}", seed, self.lang)
         else:
             status = self.say("doshas", "mangal", m.status or "unknown")

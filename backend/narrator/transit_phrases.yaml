@@ -262,7 +262,7 @@ reason:
   now: {mr: "{planet} सध्या तुमच्या {house}ात, {sign} राशीत {degree} अंशांवर", hi: "{planet} अभी आपके {house} में, {sign} राशि में {degree} अंश पर", en: "{planet} now in your {house}, at {degree} degrees of the {sign} sign"}
   retrograde: {mr: "वक्री", hi: "वक्री", en: "retrograde"}
   dasha: {mr: "त्याचीच दशा", hi: "उसी की दशा", en: "its own dasha period"}
-  for: {mr: "{planet}साठी", hi: "{planet} के लिए", en: "for {planet}"}
+  for: {mr: "{planet} ग्रहासाठी", hi: "{planet} के लिए", en: "for {planet}"}
 moon_short: {mr: "मनःस्थिती दोन-तीन दिवसांत बदलते, म्हणून आजचा भाव तात्पुरता समजा.", hi: "मन का भाव दो-तीन दिन में बदलता है, इसलिए आज का रुझान अस्थायी मानें।", en: "Your mood shifts within two or three days, so treat today's feeling as passing."}
 table:
   others: {mr: "इतर ग्रह", hi: "अन्य ग्रह", en: "The other planets"}

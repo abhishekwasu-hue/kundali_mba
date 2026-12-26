@@ -158,7 +158,7 @@ report:
     mr: "{name}, {h}ाचा स्वामी {p} {placed}ात आहे; अष्टकवर्ग बिंदू {sav}, या स्थानाचे बल {v}."
     hi: "{name}, {h} का स्वामी {p} {placed} में है; अष्टकवर्ग बिंदु {sav}, इस भाव का बल {v}।"
     en: "{name}, {p}, lord of your {h}, sits in the {placed}; with {sav} bindus this house reads {v}."
-  step: {mr: "{h}साठी करण्याजोगे: {action}", hi: "{h} के लिए करने योग्य: {action}", en: "A step for your {h}: {action}"}
+  step: {mr: "{h}ासाठी करण्याजोगे: {action}", hi: "{h} के लिए करने योग्य: {action}", en: "A step for your {h}: {action}"}
   month: {mr: "{span}, {dasha}: {tone}; {houses} यांकडे लक्ष द्या.", hi: "{span}, {dasha}: {tone}; {houses} पर ध्यान दें।", en: "{span}, {dasha}: {tone}; give attention to your {houses}."}
   month_same: {mr: "{span}, {dasha} सुरूच: {tone}.", hi: "{span}, {dasha} जारी: {tone}।", en: "{span}, {dasha} continues: {tone}."}
   phase: {mr: "{start} ते {end}, {dasha}: {tone}; {houses} पुढे येतात.", hi: "{start} से {end}, {dasha}: {tone}; {houses} आगे आते हैं।", en: "{start} to {end}, {dasha}: {tone}; your {houses} come forward."}
@@ -166,7 +166,7 @@ report:
   month_one: {mr: "{span}, {dasha}: {tone}; {houses} याकडे लक्ष द्या.", hi: "{span}, {dasha}: {tone}; {houses} पर ध्यान दें।", en: "{span}, {dasha}: {tone}; give attention to your {houses}."}
   month_moon: {mr: "चंद्रराशी {sign} पासून पाहता, {span}: {tone}.", hi: "चंद्र राशि {sign} से देखने पर, {span}: {tone}।", en: "Seen from your Moon in {sign}, {span}: {tone}."}
   situation: {mr: "तुम्ही सांगितलेली सध्याची स्थिती - {what} - या प्रश्नाशी जोडून पाहिली आहे: {h}ाचा स्वामी {p} {placed}ात आहे.", hi: "आपकी बताई मौजूदा स्थिति - {what} - को इस प्रश्न से जोड़कर देखा है: {h} का स्वामी {p} {placed} में है।", en: "Read against what you told us ({what}): {p}, lord of your {h}, sits in the {placed}."}
-  goal: {mr: "{goal} हे ध्येय", hi: "{goal} का लक्ष्य", en: "a goal of {goal}"}
+  goal: {mr: "{goal} हे ध्येय", hi: "लक्ष्य - {goal}", en: "a goal of {goal}"}
   supports: {mr: "या योजनेला आधार: {h}; भावेश {p}, बल {v}.", hi: "इस योजना को सहारा: {h}; भावेश {p}, बल {v}।", en: "What supports this plan: your {h}, with lord {p}, which reads {v}."}
   challenges: {mr: "काळजी घ्यावी ते स्थान: {h}; भावेश {p}, बल {v}; येथे आधी तयारी करा.", hi: "जहाँ सावधानी चाहिए: {h}; भावेश {p}, बल {v}; यहाँ पहले तैयारी करें।", en: "What asks for preparation: your {h}, with lord {p}, which reads {v}."}
   running: {mr: "सध्याची {dasha} या विषयासाठी {v} स्वरूपाची आहे.", hi: "अभी की {dasha} इस विषय के लिए {v} स्वरूप की है।", en: "The running {dasha} reads {v} for it."}
@@ -174,7 +174,7 @@ report:
   karaka: {mr: "{name} {p}: {text}", hi: "{name} {p}: {text}", en: "{name} {p}: {text}"}
   opener_reason: {mr: "{h}ाचा स्वामी {p} {placed}ात; अष्टकवर्ग बिंदू {sav}", hi: "{h} का स्वामी {p} {placed} में; अष्टकवर्ग बिंदु {sav}", en: "{p}, lord of your {h}, in the {placed}; {sav} bindus"}
   lord_reason: {mr: "{h}ाचा स्वामी {p} {placed}ात", hi: "{h} का स्वामी {p} {placed} में", en: "{p}, lord of your {h}, in the {placed}"}
-  step_reason: {mr: "{h}साठी", hi: "{h} के लिए", en: "for your {h}"}
+  step_reason: {mr: "{h}ासाठी", hi: "{h} के लिए", en: "for your {h}"}
   transit_legend: {mr: "तक्त्यातील आकडे: लग्नापासूनचे स्थान / चंद्रापासूनचे स्थान [अष्टकवर्ग बिंदू].", hi: "तालिका के अंक: लग्न से भाव / चंद्र से भाव [अष्टकवर्ग बिंदु]।", en: "Numbers in the table: house from lagna / house from Moon [Ashtakavarga bindus]."}
 factor:
   dignity_d1: {mr: राशीतील स्थिती, hi: राशि में स्थिति, en: dignity in the birth chart}

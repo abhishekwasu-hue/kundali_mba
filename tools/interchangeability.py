@@ -51,7 +51,8 @@ QUESTIONS = {
 
 
 def config() -> dict:
-    return {"max_share": 0.2, "charts": 50, "seed": 11, "max_stripped": 15, **load_settings().get("interchangeability", {})}
+    defaults = {"max_share": 0.2, "charts": 50, "seed": 11, "max_stripped": 15}
+    return {**defaults, **load_settings().get("interchangeability", {})}
 
 
 def births(n: int, seed: int) -> list[dict]:

@@ -582,3 +582,26 @@ mangal_absent:
     - "From your side the Mangal question does not arise in matching."
     - "You do not fall in the manglik group."
     - "None of the places checked forms Mangal dosha."
+
+birth:
+  mr:
+    - "तुमचे लग्न {lagna} आहे, चंद्र रास {moon} आणि नक्षत्र {nakshatra} (चरण {pada}) आहे."
+    - "लग्न {lagna}, चंद्र रास {moon}, नक्षत्र {nakshatra} चरण {pada} - हा तुमचा पाया."
+    - "तुमचा जन्म {lagna} लग्नावर, {moon} चंद्र राशीत आणि {nakshatra} नक्षत्राच्या {pada} चरणात झाला."
+    - "जन्मवेळी पूर्वेला {lagna} रास उगवत होती, आणि चंद्र {moon} राशीत {nakshatra} नक्षत्रात (चरण {pada}) होता."
+    - "तुमच्या कुंडलीचे तीन आधार: {lagna} लग्न, {moon} रास आणि {nakshatra} नक्षत्र (चरण {pada})."
+    - "चंद्र {nakshatra} नक्षत्राच्या {pada} चरणात {moon} राशीत आहे, तर लग्न {lagna} आहे."
+  hi:
+    - "आपका लग्न {lagna} है, चंद्र राशि {moon} और नक्षत्र {nakshatra} (चरण {pada}) है।"
+    - "लग्न {lagna}, चंद्र राशि {moon}, नक्षत्र {nakshatra} चरण {pada} - यही आपकी बुनियाद है।"
+    - "आपका जन्म {lagna} लग्न, {moon} चंद्र राशि और {nakshatra} नक्षत्र के चरण {pada} में हुआ।"
+    - "जन्म के समय पूरब में {lagna} राशि उग रही थी, और चंद्र {moon} राशि के {nakshatra} नक्षत्र (चरण {pada}) में था।"
+    - "आपकी कुंडली के तीन आधार हैं {lagna} लग्न, {moon} राशि और {nakshatra} नक्षत्र (चरण {pada})।"
+    - "चंद्र {nakshatra} नक्षत्र के चरण {pada} में {moon} राशि में है, और लग्न {lagna} है।"
+  en:
+    - "Your lagna is {lagna}, your Moon sign is {moon} and your nakshatra is {nakshatra}, pada {pada}."
+    - "Lagna {lagna}, Moon sign {moon}, nakshatra {nakshatra} pada {pada}: this is your starting point."
+    - "You were born with {lagna} rising and the Moon in {moon}, in {nakshatra} pada {pada}."
+    - "{lagna} was rising in the east at your birth, while the Moon stood in {moon}, in {nakshatra} pada {pada}."
+    - "Your chart rests on three things, {lagna} lagna, the {moon} Moon sign and {nakshatra} pada {pada}."
+    - "The Moon is in {nakshatra} pada {pada} within {moon}, and the lagna is {lagna}."
