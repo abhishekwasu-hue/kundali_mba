@@ -20,7 +20,7 @@ Every classical rule below must be encoded as data (condition → result) from t
 - Moon nakshatra results (nakshatra-jataka verses, e.g. Brihat Samhita ch. 100 / Brihat Jataka), plus deity, pada and pada-navamsa sign. Optional (setting): lagna and Sun nakshatra with their source if one exists; if no classical source, do not print.
 
 ## S4. Jaimini layer
-- 7-karaka (setting: 7 or 8) Chara Karakas with degree-in-sign; flag ties within a setting threshold (e.g. 0.1°) as birth-time sensitive.
+- 7-karaka (setting: 7 or 8) Chara Karakas with degree-in-sign; flag ties within a settings-defined threshold as birth-time sensitive.
 - Karakamsha (Atmakaraka's D9 sign), Arudha Lagna, Upapada, A7, A10 with the BPHS exception rule (pada in 1st or 7th from the house → 10th from it). Each with a short sourced meaning; Amatyakaraka feeds career answers, Darakaraka and Upapada feed partnership answers.
 
 ## S5. Avasthas
