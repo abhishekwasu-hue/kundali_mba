@@ -1,0 +1,36 @@
+# Chart-specific depth (change order 11): shared contract
+
+## Rule data: `content/rules_classical/`
+Files: `bhava_lords.yaml`, `nakshatra.yaml`, `jaimini.yaml`, `avastha.yaml`, `antardasha.yaml`, `pratyantar.yaml`.
+Each is a list of records:
+
+```yaml
+- id: bl.01.07            # bl.<lord of>.<placed in> | ad.<md>.<ad>.<n> | pd.<md>.<ad> | nk.<1-27> | jm.<point>.<key> | av.<name>
+  when: {lord_of: 1, in_house: 7}
+  polarity: good          # good | mixed | care
+  themes: [partnership]   # short english tags
+  part: null              # beginning | middle | end, only where the text splits the period
+  text: {mr: ..., hi: ..., en: ...}     # paraphrase, positive framing, care points stated with no fear and no cure claims
+  action: {mr: ..., hi: ..., en: ...}
+  source: {work: BPHS, chapter: ..., verses: ..., url: ..., status: read}   # status: read | unverified
+```
+`status: read` only when the passage was actually read in this work; otherwise `unverified` and `verses: null`.
+Never invent a verse number. Do not copy a translation's wording (copyright): paraphrase.
+
+## Condition vocabulary (`when`)
+All keys must hold; a list value means any of. `when: {}` is the general result of that combination.
+- bhava lords: `lord_of` 1-12, `in_house` 1-12
+- antardasha / pratyantar: `md`, `ad`, `pd` (planet names as `engine.constants`), `ad_dignity` (own, exalted, debilitated, friend, enemy),
+  `ad_house_from_lagna` [1-12], `ad_house_from_md` [1-12], `ad_combust` bool, `ad_with_benefic` bool, `ad_with_malefic` bool
+  (association or aspect), `ad_rules_house` [1-12], `ad_with_lagna_lord` bool, `ad_is_yogakaraka` bool, `ad_with_yogakaraka` bool,
+  `moon_waxing` bool, `transit_support` bool (Jupiter or Saturn favourable during the period), `ad_strength` (strong, moderate, mild)
+- nakshatra: `nakshatra` 1-27 (also `deity` in the record)
+- jaimini: `point` (atmakaraka_planet, karakamsha_sign, arudha_house, upapada_house, a7_house, a10_house, amatyakaraka, darakaraka), `value`
+- avastha: `avastha` (bala, kumara, yuva, vriddha, mrita)
+
+## Engine: `engine/depth/`
+- `conditions.py`: `matches(rule_when, facts) -> bool`; `rules.py`: loads the yaml files.
+- `strength.py`: `weigh(chart, planet, settings) -> {planet, verdict: strong|moderate|mild, score, factors: [{id, value, weight}]}` (S7, one
+  shared function; weights in `config/depth.yaml`).
+- `compute_depth(chart, as_of, settings) -> {houses, antardashas, pratyantars, nakshatra, jaimini, avasthas, timeline, past_periods}`.
+  Every item carries `condition_ids` (e.g. `c.house.7.lord_in.10`) and `rule_ids` (may be empty when a rule file is absent).
