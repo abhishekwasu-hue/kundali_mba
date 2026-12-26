@@ -23,6 +23,7 @@ from backend.app.part1 import panchang_card
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import (
     EmailVerify,
+    IncomePlanRequest,
     KundliRequest,
     OtpRequest,
     PastAnswers,
@@ -40,6 +41,7 @@ from backend.app.security import (
 from backend.app.signin import sign_in
 from backend.narrator.schema import Lang
 from engine import compute_chart
+from engine.career import project
 from engine.ephemeris import EphemerisRangeError
 from engine.timezones import TimeZoneError, resolve_time, zone_for
 
@@ -115,6 +117,12 @@ def preview(request: Request, body: PreviewRequest):
         "time_unknown": chart.time_dependent,
         "time_sensitive": chart.time_sensitive,
     }
+
+
+@router.post("/career/income-plan")
+def income_plan(request: Request, body: IncomePlanRequest):
+    throttle(request, "income-plan", 600)
+    return project(**body.model_dump(exclude={"scenarios"}), scenarios=[s.model_dump() for s in body.scenarios])
 
 
 @router.get("/panchang/today")

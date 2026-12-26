@@ -5,7 +5,7 @@ from datetime import date, timedelta
 from backend import i18n
 from backend.findings import Report
 from backend.findings.scoring import lord_of
-from backend.narrator import depth_section, guidance, partb_section
+from backend.narrator import career_section, depth_section, guidance, partb_section
 from backend.narrator.composer import fingerprint, matter_windows, phrases
 from backend.narrator.schema import Person
 from backend.narrator.trace import Trace
@@ -69,6 +69,8 @@ def build_part1(
     _lead_yogas(chart, yogas, lang, trace, seed)
     windows = matter_windows(chart, report, lang, questions)
     partb["blocks"] += depth_section.build(chart, today, lang, trace, questions, windows, report.tones, seed)
+    reader = career_section.Reader(chart, today, lang, seed, person.experience_years if person else 0)
+    partb["blocks"] += reader.blocks(trace)
     verdicts = depth_section.house_verdicts(chart, today)
     house_scores = []
     for n, score in enumerate(report.house_scores, 1):

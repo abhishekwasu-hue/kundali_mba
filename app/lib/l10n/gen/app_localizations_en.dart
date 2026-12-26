@@ -249,6 +249,75 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String workExperience(String n) {
+    return 'Years of experience in this work: $n';
+  }
+
+  @override
+  String get incomeTitle => 'Income planning calculator';
+
+  @override
+  String get incomeOwn =>
+      'This is arithmetic on your own numbers only; it is not a prediction, and no return is taken from the chart.';
+
+  @override
+  String get incomeAdvice =>
+      'This is not financial or investment advice; an advisory business needs registration with the regulator.';
+
+  @override
+  String get incomeCapital => 'Starting capital';
+
+  @override
+  String get incomeReturn => 'Your average monthly return, %';
+
+  @override
+  String get incomeReinvest => 'Share of profit reinvested, %';
+
+  @override
+  String get incomeTopup => 'Monthly top-up';
+
+  @override
+  String get incomeMonths => 'Months';
+
+  @override
+  String get incomeSpans => 'A different return for a period (optional)';
+
+  @override
+  String get incomeAddSpan => 'Add a period';
+
+  @override
+  String get incomeFrom => 'From (YYYY-MM)';
+
+  @override
+  String get incomeTo => 'Up to (YYYY-MM)';
+
+  @override
+  String get incomeCalculate => 'Calculate';
+
+  @override
+  String get incomeCheck => 'Check the numbers: fill every box with a valid value.';
+
+  @override
+  String get incomeMonth => 'Month';
+
+  @override
+  String get incomeOpening => 'Opening';
+
+  @override
+  String get incomeProfit => 'Profit or loss';
+
+  @override
+  String get incomeTaken => 'Taken out';
+
+  @override
+  String get incomeClosing => 'Closing';
+
+  @override
+  String incomeTotals(String closing, String taken, String added) {
+    return 'Left at the end: $closing · taken out: $taken · added: $added';
+  }
+
+  @override
   String get responsibilities => 'Main responsibilities (optional)';
 
   @override

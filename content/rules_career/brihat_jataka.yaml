@@ -1,0 +1,168 @@
+# Brihat Jataka ch. 10 (Karmajiva), V. Subrahmanya Sastri translation. Own-words paraphrase; docs/sources/career/TEXTS.md.
+- id: cr.bj.10.01
+  text: {mr: दहाव्या स्थानी सूर्य असल्याने वडिलांच्या बाजूने कमाईचा मार्ग मिळू शकतो., hi: दसवें भाव में सूर्य होने से पिता की ओर से कमाई का रास्ता मिल सकता है।, en: 'With Sun in the tenth, a source of income may come through your father''s side.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when:
+    planet: sun
+    in_house: 10
+    from: [lagna, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bj.10.02
+  text: {mr: दहाव्या स्थानी चंद्र असल्याने आईच्या बाजूने कमाईचा मार्ग मिळू शकतो., hi: दसवें भाव में चंद्र होने से माँ की ओर से कमाई का रास्ता मिल सकता है।, en: 'With Moon in the tenth, a source of income may come through your mother''s side.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when:
+    planet: moon
+    in_house: 10
+    from: [lagna, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bj.10.03
+  text: {mr: दहाव्या स्थानी मंगळ असल्याने स्पर्धक किंवा विरोधकांशी निगडित कामातून कमाईचा मार्ग मिळू शकतो., hi: दसवें भाव में मंगल होने से प्रतिस्पर्धी या विरोधियों से जुड़े काम से कमाई का रास्ता मिल सकता है।, en: 'With Mars in the tenth, a source of income may come through work that involves rivals or opponents.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when:
+    planet: mars
+    in_house: 10
+    from: [lagna, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bj.10.04
+  text: {mr: दहाव्या स्थानी बुध असल्याने मित्रांच्या माध्यमातून कमाईचा मार्ग मिळू शकतो., hi: दसवें भाव में बुध होने से मित्रों के माध्यम से कमाई का रास्ता मिल सकता है।, en: 'With Mercury in the tenth, a source of income may come through friends.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when:
+    planet: mercury
+    in_house: 10
+    from: [lagna, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bj.10.05
+  text: {mr: दहाव्या स्थानी गुरू असल्याने भावंडांच्या माध्यमातून कमाईचा मार्ग मिळू शकतो., hi: दसवें भाव में गुरु होने से भाई-बहनों के माध्यम से कमाई का रास्ता मिल सकता है।, en: 'With Jupiter in the tenth, a source of income may come through brothers and sisters.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when:
+    planet: jupiter
+    in_house: 10
+    from: [lagna, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bj.10.06
+  text: {mr: दहाव्या स्थानी शुक्र असल्याने जोडीदाराच्या माध्यमातून कमाईचा मार्ग मिळू शकतो., hi: दसवें भाव में शुक्र होने से जीवनसाथी के माध्यम से कमाई का रास्ता मिल सकता है।, en: 'With Venus in the tenth, a source of income may come through your spouse.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when:
+    planet: venus
+    in_house: 10
+    from: [lagna, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bj.10.07
+  text: {mr: दहाव्या स्थानी शनी असल्याने हाताखालील सहकारी किंवा कामगारांच्या माध्यमातून कमाईचा मार्ग मिळू शकतो., hi: दसवें भाव में शनि होने से अधीनस्थ सहकर्मियों या श्रमिकों के माध्यम से कमाई का रास्ता मिल सकता है।, en: 'With Saturn in the tenth, a source of income may come through people who work under you.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when:
+    planet: saturn
+    in_house: 10
+    from: [lagna, moon]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bj.10.08
+  text: {mr: 'तुमच्या कर्मस्थानाचा स्वामी सूर्याच्या नवांशात असल्याने औषधे, लोकर, सोने किंवा वनस्पतीजन्य माल यांसारखी कामे उपजीविकेला अनुकूल ठरू शकतात.', hi: 'आपके कर्म भाव का स्वामी सूर्य के नवांश में होने से दवा, ऊन, सोना या वनस्पति उत्पाद जैसे काम आजीविका के लिए अनुकूल हो सकते हैं।', en: 'Your tenth lord sits in a navamsha ruled by the Sun, so medicines, wool, gold or plant produce may suit your livelihood.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '2', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: sun}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [medicine, wool_textiles, metals]
+- id: cr.bj.10.09
+  text: {mr: 'तुमच्या कर्मस्थानाचा स्वामी चंद्राच्या नवांशात असल्याने शेती, पाण्यातून मिळणारा माल किंवा स्त्रीवर्गाशी निगडित सेवा यांसारखी कामे उपजीविकेला अनुकूल ठरू शकतात.', hi: 'आपके कर्म भाव का स्वामी चंद्र के नवांश में होने से खेती, जल से मिलने वाला माल या महिलाओं से जुड़ी सेवा जैसे काम आजीविका के लिए अनुकूल हो सकते हैं।', en: 'Your tenth lord sits in a navamsha ruled by the Moon, so farming, goods from water or services linked with women may suit your livelihood.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '2', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: moon}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [agriculture, water_products, women_related]
+- id: cr.bj.10.10
+  text: {mr: 'तुमच्या कर्मस्थानाचा स्वामी मंगळाच्या नवांशात असल्याने धातूकाम, अग्नीशी संबंधित काम किंवा संरक्षण सेवा यांसारखी कामे उपजीविकेला अनुकूल ठरू शकतात.', hi: 'आपके कर्म भाव का स्वामी मंगल के नवांश में होने से धातु का काम, अग्नि से जुड़ा काम या रक्षा सेवा जैसे काम आजीविका के लिए अनुकूल हो सकते हैं।', en: 'Your tenth lord sits in a navamsha ruled by Mars, so metal work, work with fire or defence service may suit your livelihood.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '2', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: mars}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [metals, fire_engineering, defence_police]
+- id: cr.bj.10.11
+  text: {mr: 'तुमच्या कर्मस्थानाचा स्वामी बुधाच्या नवांशात असल्याने लेखन, गणित, काव्य किंवा कला यांसारखी कामे उपजीविकेला अनुकूल ठरू शकतात.', hi: 'आपके कर्म भाव का स्वामी बुध के नवांश में होने से लेखन, गणित, काव्य या कला जैसे काम आजीविका के लिए अनुकूल हो सकते हैं।', en: 'Your tenth lord sits in a navamsha ruled by Mercury, so writing, mathematics, poetry or the arts may suit your livelihood.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '2', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: mercury}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [writing_accounts, arts]
+- id: cr.bj.10.12
+  text: {mr: 'तुमच्या कर्मस्थानाचा स्वामी गुरूच्या नवांशात असल्याने विद्वानांशी निगडित काम, धर्मकार्य किंवा खाणक्षेत्र यांसारखी कामे उपजीविकेला अनुकूल ठरू शकतात.', hi: 'आपके कर्म भाव का स्वामी गुरु के नवांश में होने से विद्वानों से जुड़ा काम, धर्मकार्य या खनन क्षेत्र जैसे काम आजीविका के लिए अनुकूल हो सकते हैं।', en: 'Your tenth lord sits in a navamsha ruled by Jupiter, so work with learned people, religious work or mining may suit your livelihood.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '3', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: jupiter}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [teaching_religion, mining]
+- id: cr.bj.10.13
+  text: {mr: 'तुमच्या कर्मस्थानाचा स्वामी शुक्राच्या नवांशात असल्याने रत्ने, चांदी किंवा गोपालन यांसारखी कामे उपजीविकेला अनुकूल ठरू शकतात.', hi: 'आपके कर्म भाव का स्वामी शुक्र के नवांश में होने से जवाहरात, चाँदी या गोपालन जैसे काम आजीविका के लिए अनुकूल हो सकते हैं।', en: 'Your tenth lord sits in a navamsha ruled by Venus, so gems, silver or keeping cattle may suit your livelihood.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '3', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: venus}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [luxury_goods, cattle_dairy]
+- id: cr.bj.10.14
+  text: {mr: 'तुमच्या कर्मस्थानाचा स्वामी शनीच्या नवांशात असल्याने कष्टाची कामे, ओझे वाहण्याचा व्यवसाय किंवा दंडव्यवस्थेशी निगडित काम यांसारखी कामे उपजीविकेला अनुकूल ठरू शकतात.', hi: 'आपके कर्म भाव का स्वामी शनि के नवांश में होने से कड़ी मेहनत के काम, माल ढुलाई या दंड-व्यवस्था से जुड़ा काम जैसे काम आजीविका के लिए अनुकूल हो सकते हैं।', en: 'Your tenth lord sits in a navamsha ruled by Saturn, so heavy manual work, carrying loads or work in penal administration may suit your livelihood.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '3', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when: {livelihood_planet: saturn}
+  domain: profession_field
+  polarity: supporting
+  weight: 3
+  cancels: []
+  fields: [labour_heavy]
+- id: cr.bj.10.15
+  text: {mr: उच्चीचा आणि बलवान सूर्य असल्याने स्वतःच्या पराक्रमावर कमाई उभी करता येऊ शकते., hi: उच्च और बलवान सूर्य होने से अपने पुरुषार्थ से कमाई खड़ी की जा सकती है।, en: 'A strong, exalted Sun favours income built by your own effort.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '4', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when: {planet: sun, dignity: exalted, strength: strong}
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []
+- id: cr.bj.10.16
+  text: {mr: 'लाभ, लग्न किंवा धन स्थानात बलवान शुभ ग्रह असल्याने अनेक मार्गांनी धन येऊ शकते.', hi: 'लाभ, लग्न या धन भाव में बलवान शुभ ग्रह होने से कई रास्तों से धन आ सकता है।', en: 'Strong benefics in the eleventh, first or second house favour income from several directions.'}
+  source: {work: Brihat Jataka, chapter: '10', verses: '4', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+  when:
+    occupant: benefic
+    house: [11, 1, 2]
+  domain: wealth_gain
+  polarity: supporting
+  weight: 2
+  cancels: []
+  fields: []

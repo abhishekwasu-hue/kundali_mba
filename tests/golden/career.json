@@ -1,0 +1,276 @@
+{
+ "source": "PyJHora 5.0.8.5, pyswisseph 2.10.03",
+ "profiles": {
+  "rohan": {
+   "not_compared": [],
+   "input": [
+    "1990-08-15",
+    "10:30",
+    18.5204,
+    73.8567,
+    330
+   ],
+   "livelihood": {
+    "lagna": {
+     "tenth_lord": "mercury",
+     "planet": "mars"
+    },
+    "moon": {
+     "tenth_lord": "saturn",
+     "planet": "mars"
+    },
+    "sun": {
+     "tenth_lord": "mars",
+     "planet": "jupiter"
+    }
+   },
+   "atmakaraka": "sun",
+   "karakamsha": 11,
+   "padas": {
+    "al": 3,
+    "a2": 9,
+    "a7": 7,
+    "a10": 6,
+    "a11": 11
+   },
+   "sav_by_house": [
+    22,
+    31,
+    23,
+    30,
+    27,
+    33,
+    25,
+    28,
+    37,
+    30,
+    31,
+    20
+   ],
+   "varga_conflicts": {},
+   "war": {},
+   "functional": {
+    "sun": "neutral",
+    "moon": "malefic",
+    "mars": "malefic",
+    "mercury": "yogakaraka",
+    "jupiter": "malefic",
+    "venus": "yogakaraka",
+    "saturn": "neutral"
+   },
+   "rule_hits": [
+    "cr.fx.1.1",
+    "cr.fx.1.2",
+    "cr.fx.1.9"
+   ],
+   "tenth_sign_one_of": [
+    2,
+    10
+   ]
+  },
+  "meera": {
+   "not_compared": [],
+   "input": [
+    "1995-01-26",
+    "05:45",
+    21.1458,
+    79.0882,
+    330
+   ],
+   "livelihood": {
+    "lagna": {
+     "tenth_lord": "mercury",
+     "planet": "mercury"
+    },
+    "moon": {
+     "tenth_lord": "sun",
+     "planet": "mars"
+    },
+    "sun": {
+     "tenth_lord": "venus",
+     "planet": "saturn"
+    }
+   },
+   "atmakaraka": "mercury",
+   "karakamsha": 5,
+   "padas": {
+    "al": 6,
+    "a2": 11,
+    "a7": 4,
+    "a10": 1,
+    "a11": 8
+   },
+   "sav_by_house": [
+    26,
+    22,
+    23,
+    28,
+    27,
+    30,
+    30,
+    21,
+    26,
+    43,
+    31,
+    30
+   ],
+   "varga_conflicts": {},
+   "war": {},
+   "functional": {
+    "sun": "yogakaraka",
+    "moon": "neutral",
+    "mars": "benefic",
+    "mercury": "yogakaraka",
+    "jupiter": "neutral",
+    "venus": "malefic",
+    "saturn": "neutral"
+   },
+   "rule_hits": [
+    "cr.fx.1.2",
+    "cr.fx.1.4",
+    "cr.fx.1.7",
+    "cr.fx.1.9"
+   ],
+   "tenth_sign_one_of": [
+    4,
+    5
+   ]
+  },
+  "arjun": {
+   "not_compared": [],
+   "input": [
+    "1978-11-02",
+    "22:15",
+    19.9975,
+    73.7898,
+    330
+   ],
+   "livelihood": {
+    "lagna": {
+     "tenth_lord": "jupiter",
+     "planet": "mars"
+    },
+    "moon": {
+     "tenth_lord": "sun",
+     "planet": "saturn"
+    },
+    "sun": {
+     "tenth_lord": "moon",
+     "planet": "venus"
+    }
+   },
+   "atmakaraka": "venus",
+   "karakamsha": 1,
+   "padas": {
+    "al": 0,
+    "a2": 11,
+    "a7": 10,
+    "a10": 7,
+    "a11": 2
+   },
+   "sav_by_house": [
+    29,
+    25,
+    37,
+    34,
+    19,
+    28,
+    24,
+    26,
+    24,
+    29,
+    35,
+    27
+   ],
+   "varga_conflicts": {},
+   "war": {},
+   "functional": {
+    "sun": "malefic",
+    "moon": "neutral",
+    "mars": "malefic",
+    "mercury": "neutral",
+    "jupiter": "malefic",
+    "venus": "benefic",
+    "saturn": "neutral"
+   },
+   "rule_hits": [
+    "cr.fx.1.1",
+    "cr.fx.1.13",
+    "cr.fx.1.2",
+    "cr.fx.1.3"
+   ],
+   "tenth_sign_one_of": [
+    4,
+    11
+   ]
+  },
+  "sara": {
+   "not_compared": [
+    "cr.fx.1.10",
+    "cr.fx.1.9"
+   ],
+   "input": [
+    "2001-03-11",
+    "23:58",
+    51.5074,
+    -0.1278,
+    0
+   ],
+   "livelihood": {
+    "lagna": {
+     "tenth_lord": "sun",
+     "planet": "mercury"
+    },
+    "moon": {
+     "tenth_lord": "mercury",
+     "planet": "venus"
+    },
+    "sun": {
+     "tenth_lord": "mars",
+     "planet": "jupiter"
+    }
+   },
+   "atmakaraka": "moon",
+   "karakamsha": 5,
+   "padas": {
+    "a2": 6,
+    "a7": 9,
+    "a10": 1,
+    "a11": 3
+   },
+   "sav_by_house": [
+    33,
+    35,
+    27,
+    32,
+    25,
+    26,
+    21,
+    24,
+    30,
+    28,
+    32,
+    24
+   ],
+   "varga_conflicts": {},
+   "war": {},
+   "functional": {
+    "sun": "yogakaraka",
+    "moon": "yogakaraka",
+    "mars": "neutral",
+    "mercury": "malefic",
+    "jupiter": "benefic",
+    "venus": "malefic",
+    "saturn": "malefic"
+   },
+   "rule_hits": [
+    "cr.fx.1.2",
+    "cr.fx.1.7"
+   ],
+   "tenth_sign_one_of": [
+    2,
+    4
+   ]
+  }
+ }
+}

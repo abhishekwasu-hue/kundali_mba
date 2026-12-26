@@ -79,6 +79,20 @@ Measured with tools/interchangeability.py on 50 random charts, one fictional per
 - After: stripped mr 11.9%, hi 13.9%, en 13.0%; raw 1.2%, 3.1%, 1.7%. Counted clause by clause (B383): 27.7%, 29.8%, 29.5%.
 Applied: backend/narrator, content/guidance, config/depth.yaml (`max_stripped: 15`). Open points: B370 to B378.
 
+## Q: PROMPT 13 C1 - BPHS rules for career, trade and wealth - 26 Dec 2026
+Read in the OCR copy of BPHS (Santhanam translation): ch. 11, 13 (part), 21-24, 28, 29-34, 35-42, 44 (v.1-6), 45, 47, 48, 70, 72; ch. 52-60 clauses on trade, profession, employer and parts of a period. https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt
+- 338 records in content/rules_career/bphs.yaml, definitions in content/rules_career/definitions.yaml. Paraphrases only: the translation is under copyright (docs/sources/career/README.md).
+- 7th = trade (11.8), 10th = livelihood (11.11), 11th = income (11.12), 2nd = wealth (11.3). Service is not named under the 6th (B400).
+- Karakamsha: 33.2-8 and 13-18 give trades by sign and planet; 33.57-60 reads the 10th from karakamsha (benefic gains, malefic harm, Mercury and Venus business). The text does not say which chart to count in (B401).
+- No rule found for exalted in the rasi chart but debilitated in navamsa (B402).
+Applied: content/rules_career/, backend/tests/test_rules_career_bphs.py.
+## Q: PROMPT 13 C1 - career and trade rules from the texts other than BPHS - 26 Dec 2026
+Read in OCR/e-text copies on archive.org (table and licence notes: docs/sources/career/TEXTS.md): Brihat Jataka ch. 10; Saravali ch. 13, 22-27 (trade clauses), 30, 33, 34; Phaladeepika ch. 5, 6, 8, 16, 19, 20; Jataka Parijata ch. 15, 18; Uttara Kalamrita kanda 1 sections 4-6; Hora Sara ch. 10, 12, 18, 22, 23.
+- 192 records in content/rules_career/{brihat_jataka,saravali,phaladeepika,jataka_parijata,uttara_kalamrita,hora_sara}.yaml. Many are simplified to one of the text's alternative conditions.
+- Verse numbers are as read from OCR; Hora Sara numbers are inferred from the verse markers before each translation.
+- The texts agree on the method: navamsa lord of the 10th lord, counted from lagna, Moon and Sun.
+- Harsh, caste-based and death predictions were not carried over; adverse results are worded as care points.
+Applied: content/rules_career, docs/modules/career.md (added condition keys). Open points: B420 to B424.
 ## 2026-12-26: KP and Lal Kitab for the detailed patrika (PROMPT 14)
 - Question: can both be included, and under what source rules?
 - Findings: Lal Kitab = five volumes, 1939-1952, by Pt. Roop Chand Joshi (1898-1982); 1952 edition 1,173 pages is the final compilation; vol. 3 (1941) is on archive.org (Wikipedia "Lal Kitab"; Wikipedia "Pandit Roop Chand Joshi"). Indian copyright = author's life + 60 years, so protected to end of 2042: paraphrase only, no text reproduction. KP: method by K.S. Krishnamurti (KP Readers); methods are not copyrightable, so the rules are written in own words.

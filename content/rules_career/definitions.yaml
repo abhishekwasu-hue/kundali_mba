@@ -1,0 +1,155 @@
+# Definitions for the career and trade engine (docs/modules/career.md). Every entry names the verse it was read in.
+# Source copy: BPHS, Santhanam translation, OCR text (docs/sources/career/README.md). Own words only.
+url: https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt
+
+houses:
+  wealth:     {house: 2,  status: read, chapter: '11', verses: '3'}
+  trade:      {house: 7,  status: read, chapter: '11', verses: '8'}
+  profession: {house: 10, status: read, chapter: '11', verses: '11'}
+  gains:      {house: 11, status: read, chapter: '11', verses: '12'}
+  # 2nd = wealth is the text; reading it as "what is kept" is the engine's use.
+  retention:  {house: 2,  status: read, chapter: '11', verses: '3'}
+  # BPHS 11.7 does not name service under the 6th (11.4 lists servants under the 3rd). Another text is needed (B400).
+  service:    {house: 6,  status: unverified, chapter: '11', verses: null}
+
+karakas:
+  house_karaka: {values: {2: jupiter, 6: mars, 7: venus, 10: mercury, 11: jupiter}, chapter: '32', verses: '31-34', status: read}
+  business_livelihood: {planets: [mercury], chapter: '70', verses: '1-6', status: read}
+  source_of_maintenance: {planets: [saturn], chapter: '70', verses: '1-6', status: read}
+  working_role: {karaka: amatyakaraka, chapter: '32', verses: '13-17', status: read}
+
+fields:
+  trade:               {mr: व्यापार, hi: व्यापार, en: Trade and business, source: {chapter: '33', verses: '13-18'}}
+  government:          {mr: शासकीय व सार्वजनिक काम, hi: सरकारी व सार्वजनिक कार्य, en: Government and public affairs, source: {chapter: '33', verses: '13-18'}}
+  writing_scholarship: {mr: लेखन व विद्वत्ता, hi: लेखन व विद्वत्ता, en: Writing and scholarship, source: {chapter: '33', verses: '41-45'}}
+  teaching_religion:   {mr: अध्यापन व धार्मिक कार्य, hi: अध्यापन व धार्मिक कार्य, en: Teaching and religious work, source: {chapter: '33', verses: '13-18'}}
+  arts:                {mr: कला, hi: कला, en: Arts, source: {chapter: '33', verses: '13-18'}}
+  textiles:            {mr: वस्त्रोद्योग, hi: वस्त्र उद्योग, en: Cloth and textiles, source: {chapter: '33', verses: '2-8'}}
+  water_marine:        {mr: जलाशी निगडित काम, hi: जल से जुड़ा काम, en: Water and marine products, source: {chapter: '33', verses: '2-8'}}
+  animals:             {mr: पशुसंबंधित काम, hi: पशु से जुड़ा काम, en: Animals, source: {chapter: '33', verses: '2-8'}}
+  agriculture:         {mr: शेती, hi: खेती, en: Farming, source: {chapter: '33', verses: '46'}}
+  fire_metal:          {mr: अग्नी, धातू व रसायन, hi: अग्नि, धातु व रसायन, en: 'Fire, metals and chemistry', source: {chapter: '33', verses: '13-18'}}
+  military:            {mr: लष्कर व संरक्षण, hi: सेना व सुरक्षा, en: Armed and protective services, source: {chapter: '33', verses: '13-18'}}
+  machinery:           {mr: यंत्रनिर्मिती, hi: यंत्र निर्माण, en: Machinery making, source: {chapter: '33', verses: '13-18'}}
+  medicine:            {mr: विषचिकित्सा व वैद्यक, hi: विष-चिकित्सा व वैद्यक, en: Treatment of poisons and medicine, source: {chapter: '33', verses: '13-18'}}
+  family_trade:        {mr: कुटुंबाचा पारंपरिक व्यवसाय, hi: पारिवारिक पारंपरिक पेशा, en: Family's traditional work, source: {chapter: '33', verses: '13-18'}}
+  timber_stone:        {mr: लाकूड व दगड व्यापार, hi: लकड़ी व पत्थर का व्यापार, en: Wood and stone, source: {chapter: '24', verses: '69'}}
+  service:             {mr: नोकरी व सेवा, hi: नौकरी व सेवा, en: Service, source: {chapter: '35', verses: '35'}}
+  transport:           {mr: वाहतूक व ओझी, hi: ढुलाई व परिवहन, en: Carting and transport, source: {chapter: '35', verses: '24'}}
+  foreign_travel:      {mr: परगावातील किंवा फिरते काम, hi: बाहर या घूमने वाला काम, en: Work away from home, source: {chapter: '35', verses: '18'}}
+  astrology_maths:     {mr: 'ज्योतिष व गणित', hi: 'ज्योतिष व गणित', en: 'Astrology and mathematics', source: {work: 'Hora Sara', chapter: '22', verses: '7'}}
+  cattle_dairy:        {mr: 'पशुपालन व दुग्धव्यवसाय', hi: 'पशुपालन व दुग्ध व्यवसाय', en: 'Cattle and dairy', source: {work: 'Brihat Jataka', chapter: '10', verses: '3'}}
+  defence_police:      {mr: 'संरक्षण व पोलीस', hi: 'सुरक्षा व पुलिस', en: 'Defence and police', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  finance_lending:     {mr: 'वित्त व कर्ज व्यवहार', hi: 'वित्त व ऋण कार्य', en: 'Finance and lending', source: {work: 'Phaladeepika', chapter: '5', verses: '6'}}
+  fire_engineering:    {mr: 'अग्नीशी निगडित व अभियांत्रिकी काम', hi: 'अग्नि से जुड़ा व इंजीनियरिंग कार्य', en: 'Fire-related and engineering work', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  food:                {mr: 'खाद्यपदार्थ', hi: 'खाद्य पदार्थ', en: 'Food', source: {work: 'Hora Sara', chapter: '22', verses: '5'}}
+  government_service:  {mr: 'शासकीय नोकरी', hi: 'सरकारी नौकरी', en: 'Government service', source: {work: 'Hora Sara', chapter: '22', verses: '4'}}
+  labour_heavy:        {mr: 'कष्टाचे व ओझ्याचे काम', hi: 'भारी श्रम का काम', en: 'Heavy labour', source: {work: 'Brihat Jataka', chapter: '10', verses: '3'}}
+  law_advisory:        {mr: 'कायदा व सल्ला', hi: 'कानून व परामर्श', en: 'Law and advisory work', source: {work: 'Jataka Parijata', chapter: '15', verses: '48'}}
+  luxury_goods:        {mr: 'सुगंध, रत्ने व चैनीच्या वस्तू', hi: 'सुगंध, रत्न व विलास वस्तुएँ', en: 'Scents, gems and luxury goods', source: {work: 'Brihat Jataka', chapter: '10', verses: '3'}}
+  metals:              {mr: 'धातू', hi: 'धातु', en: 'Metals', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  mining:              {mr: 'खाणकाम', hi: 'खनन', en: 'Mining', source: {work: 'Brihat Jataka', chapter: '10', verses: '3'}}
+  music_performing:    {mr: 'संगीत व रंगमंचीय कला', hi: 'संगीत व मंचीय कला', en: 'Music and performing arts', source: {work: 'Hora Sara', chapter: '22', verses: '7'}}
+  timber_craft:        {mr: 'लाकूडकाम व हस्तकौशल्य', hi: 'लकड़ी का काम व शिल्प', en: 'Woodwork and craft', source: {work: 'Jataka Parijata', chapter: '15', verses: '50'}}
+  water_products:      {mr: 'जलातील वस्तूंचा व्यवसाय', hi: 'जल से मिलने वाली वस्तुओं का काम', en: 'Water products', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  women_related:       {mr: 'स्त्रियांशी संबंधित काम', hi: 'महिलाओं से जुड़ा काम', en: 'Work connected with women', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  wool_textiles:       {mr: 'लोकर व कापड', hi: 'ऊन व वस्त्र', en: 'Wool and textiles', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+  writing_accounts:    {mr: 'लेखन व हिशेब', hi: 'लेखन व लेखा', en: 'Writing and accounts', source: {work: 'Brihat Jataka', chapter: '10', verses: '2'}}
+
+# Functional nature by rising sign (ch. 34, v. 19-44). `yoga` = planets the text says cause the yoga; `maraka` = named killers
+# (used only as a money/health-care flag, never worded to a customer). Planets not listed are left unstated by the text.
+functional_by_lagna:
+  chapter: '34'
+  verses: '19-44'
+  status: read
+  signs:
+    aries:       {benefic: [jupiter, sun], malefic: [saturn, mercury, venus], yoga: [], maraka: [venus], neutral: []}
+    taurus:      {benefic: [saturn, sun], malefic: [jupiter, venus, moon], yoga: [saturn], maraka: [jupiter, moon, venus, mars], neutral: []}
+    gemini:      {benefic: [venus], malefic: [mars, jupiter, sun], yoga: [], maraka: [moon], neutral: []}
+    cancer:      {benefic: [mars, jupiter, moon], malefic: [venus, mercury], yoga: [mars], maraka: [saturn, sun], neutral: []}
+    leo:         {benefic: [mars, jupiter, sun], malefic: [mercury, venus, saturn], yoga: [], maraka: [saturn, moon], neutral: []}
+    virgo:       {benefic: [mercury, venus], malefic: [mars, jupiter, moon], yoga: [venus, mercury], maraka: [venus], neutral: []}
+    libra:       {benefic: [saturn, mercury], malefic: [jupiter, sun, mars], yoga: [moon, mercury], maraka: [mars], neutral: [venus]}
+    scorpio:     {benefic: [jupiter, moon], malefic: [venus, mercury, saturn], yoga: [sun, moon], maraka: [venus], neutral: [mars]}
+    sagittarius: {benefic: [mars, sun], malefic: [venus], yoga: [sun, mercury], maraka: [saturn, venus], neutral: [jupiter]}
+    capricorn:   {benefic: [venus, mercury], malefic: [mars, jupiter, moon], yoga: [venus], maraka: [mars, jupiter, moon], neutral: [sun]}
+    aquarius:    {benefic: [venus, saturn], malefic: [jupiter, moon, mars], yoga: [venus], maraka: [jupiter, sun, mars], neutral: []}
+    pisces:      {benefic: [mars, moon], malefic: [saturn, venus, sun, mercury], yoga: [mars, jupiter], maraka: [saturn, mercury], neutral: []}
+marakas: {lords_of: [2, 7], chapter: '44', verses: '2-5', status: read}
+
+result_scaling:
+  lord_results: {text: 'full, half or quarter by strength; contrary results of a two-house lord cancel', chapter: '24', verses: '145-148'}
+  baladi: {bala: 0.25, kumara: 0.5, yuva: 1.0, vriddha: 0.1, mrita: 0.0, chapter: '45', verses: '3-4', note: 'the text says negligible for vriddha'}
+  jagradadi: {jagrat: 1.0, swapna: 0.5, sushupti: 0.0, chapter: '45', verses: '5-6'}
+  drekkana_timing: {first: start, second: middle, third: end, retrograde: reversed, chapter: '47', verses: '3-4'}
+  status: read
+
+sav: {high_above: 30, low_below: 25, chapter: '72', verses: '3-6', status: read}
+
+avasthas:
+  chapter: '45'
+  status: read
+  baladi: {verses: '3', rule: '6 degrees each: bala, kumara, yuva, vriddha, mrita; reversed in even signs'}
+  jagradadi: {verses: '5', rule: 'jagrat own/exalted; swapna friend or neutral sign; sushupti enemy or debilitated'}
+  lajjita: {verses: '11-18', rule: 'in the 5th with a node, Sun, Saturn or Mars'}
+  garvita: {verses: '11-18', rule: 'exalted or moolatrikona'}
+  kshudhita: {verses: '11-18', rule: 'enemy sign, or joined/aspected by an enemy, or joined with Saturn'}
+  trushita: {verses: '11-18', rule: 'watery sign, aspected by a malefic and by no benefic'}
+  mudita: {verses: '11-18', rule: 'friendly sign, or joined/aspected by a benefic, or joined with Jupiter'}
+  kshobhita: {verses: '11-18', rule: 'joined with the Sun and aspected by or joined with a malefic, or aspected by an enemy'}
+  # "prabuddha" and "sushupta" in 11.14-16 are not defined further; read as jagrat and sushupti.
+
+# Patterns for `nabhasa` (ch. 35, v. 7-17). Planets = the seven, Sun to Saturn.
+nabhasa:
+  chapter: '35'
+  status: read
+  patterns:
+    rajju: {verses: '7', rule: all planets in movable signs}
+    musala: {verses: '7', rule: all planets in fixed signs}
+    nala: {verses: '7', rule: all planets in dual signs}
+    maal: {verses: '8', rule: three angles occupied by benefics}
+    sarpa: {verses: '8', rule: three angles occupied by malefics}
+    gada: {verses: '9-11', rule: all planets in two successive angles}
+    sakata: {verses: '9-11', rule: 'all planets in houses 1 and 7'}
+    vihaga: {verses: '9-11', rule: 'all planets in houses 4 and 10'}
+    hala: {verses: '9-11', rule: 'all planets in 2, 6, 10 or in 3, 7, 11 or in 4, 8, 12'}
+    kamala: {verses: '12', rule: all planets in the four angles}
+    vapi: {verses: '12', rule: all planets in the panapharas or all in the apoklimas}
+    shara: {verses: '13', rule: 'all planets in houses 4-7'}
+    shakti: {verses: '13', rule: 'all planets in houses 7-10'}
+    danda: {verses: '13', rule: 'all planets in houses 10-1'}
+    nauka: {verses: '14', rule: 'all planets in seven continuous houses from the 1st'}
+    chakra: {verses: '15', rule: all planets in the six odd houses}
+    samudra: {verses: '15', rule: all planets in the six even houses}
+    sula: {verses: '16-17', rule: 'planets in exactly 3 signs, only if no other nabhasa yoga'}
+    kedara: {verses: '16-17', rule: 'planets in exactly 4 signs, only if no other nabhasa yoga'}
+    pasha: {verses: '16-17', rule: 'planets in exactly 5 signs, only if no other nabhasa yoga'}
+    damini: {verses: '16-17', rule: 'planets in exactly 6 signs, only if no other nabhasa yoga'}
+    yuga: {verses: '16-17', rule: 'planets in exactly 2 signs, only if no other nabhasa yoga'}
+    gola: {verses: '16-17', rule: 'all planets in 1 sign, only if no other nabhasa yoga'}
+
+# Patterns for `dhana_pattern` (ch. 41). Each entry of `any` is one full alternative; `in_5`/`in_11`/`in_1` list the occupants.
+dhana_patterns:
+  chapter: '41'
+  status: read
+  fifth_eleventh:
+    verses: '2-8'
+    any:
+      - {fifth_sign: [taurus, libra], in_5: [venus], in_11: [mars]}
+      - {fifth_sign: [gemini, virgo], in_5: [mercury], in_11: [moon, mars, jupiter]}
+      - {fifth_sign: [leo], in_5: [sun], in_11: [saturn, moon, jupiter]}
+      - {fifth_sign: [capricorn, aquarius], in_5: [saturn], in_11: [sun, moon]}
+      - {fifth_sign: [sagittarius, pisces], in_5: [jupiter], in_11: [mercury]}
+      - {fifth_sign: [aries, scorpio], in_5: [mars], in_11: [venus]}
+      - {fifth_sign: [cancer], in_5: [moon], in_11: [saturn]}
+  own_sign_lagna:
+    verses: '9-15'
+    rule: the planet is in the lagna in its own sign and is joined or aspected by those listed
+    any:
+      - {lagna: [leo], planet: sun, with: [mars, jupiter]}
+      - {lagna: [cancer], planet: moon, with: [mercury, jupiter]}
+      - {lagna: [aries, scorpio], planet: mars, with: [mercury, venus, saturn]}
+      - {lagna: [gemini, virgo], planet: mercury, with: [saturn, jupiter]}
+      - {lagna: [sagittarius, pisces], planet: jupiter, with: [mercury, mars]}
+      - {lagna: [taurus, libra], planet: venus, with: [saturn, mercury]}
+      - {lagna: [capricorn, aquarius], planet: saturn, with: [mars, jupiter]}
