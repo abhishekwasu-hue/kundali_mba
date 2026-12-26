@@ -63,3 +63,12 @@ Findings (text read in full): BPHS (Santhanam translation, OCR copy) ch. 52-60, 
 - The text's remedies (japa, donations, worship) and death predictions are not carried over; 2nd/7th lordship is worded as a health-care point.
 - Where one result has several alternative conditions, the data holds one record per condition with the same text.
 Applied: content/rules_classical/antardasha.yaml, pratyantar.yaml.
+
+## Q: PROMPT 12 B - verification of the 64 unverified Jaimini rules - 26 Dec 2026
+Read in the OCR copy of BPHS (Santhanam translation): ch. 29 v.1-37 (Bhava Padas), ch. 30 v.1-43 (Upa Pad), ch. 31 v.1-18 (Argala), ch. 32 v.1-37 (Karakatwas), ch. 33 v.1-99 (Karakamsha); also searched the rest of the text (ch. 39, 40 mention Arudha and Amatya Karaka). https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt
+- Verified: 0 of 64. No rule was corrected, since the text states no result for these conditions.
+- Arudha Lagna, Upapada, A7, A10 by house from the lagna (48 rules): not given. Ch. 29 reads houses counted from the Arudha Lagna (29.8-29) and the Darapada relative to it (29.30-37); ch. 30 reads the 2nd and other houses from the Upapada; 40.11 speaks of the 9th house's pada only.
+- Amatyakaraka and Darakaraka by planet (16 rules): not given. 32.13-17 defines the karakas; 40.1-6 reads the Amatyakaraka by conjunction, dignity and kendra/kona, not by planet.
+- The engine's pada exceptions agree with 29.4-5.
+- Effect: the 64 stay `unverified`; engine/depth lists them in `unverified_rule_ids`, shown only in the astrologer's consultation view. The 12 karakamsha sign rules (33.2-8) are the only Jaimini rules in customer reports; their guidance is in content/guidance/jaimini.yaml.
+Applied: engine/depth/natal.py, backend (consultation workspace), content/guidance/jaimini.yaml.

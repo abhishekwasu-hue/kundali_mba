@@ -18,6 +18,7 @@ from backend.narrator.validator import contains, word_list
 from engine.constants import PLANETS
 from engine.depth import compute_depth, load_settings, rules, weigh
 from engine.depth import houses as depth_houses
+from engine.depth import natal as depth_natal
 from engine.depth.context import Context
 from engine.models import Chart
 
@@ -414,6 +415,19 @@ def strength_factors(chart: Chart, lang: str) -> list[dict]:
                    for f in found["factors"]]  # fmt: skip
         out.append({"id": planet, "verdict": say["value"][found["verdict"]][lang], "reasons": reasons})
     return out
+
+
+def unverified_jaimini(chart: Chart, as_of, lang: str) -> dict:
+    """For the astrologer's view only: the matched Jaimini rules that could not be verified in the source text. They
+    are never part of a customer's report."""
+    say = phrases()
+    layer = depth_natal.jaimini_layer(Context(chart, as_of, load_settings()))
+    items = {k["karaka"]: k for k in layer["karakas"]} | layer["points"]
+    lines = []
+    for key, x in items.items():
+        for rule in map(rules.get, x["unverified_rule_ids"]):
+            lines.append(f"{say['value'][key][lang]}: {rule['text'][lang]} {rule['action'][lang]}")
+    return {"title": say["titles"]["jaimini_unverified"][lang], "lines": lines}
 
 
 def fixed_notes() -> set[str]:

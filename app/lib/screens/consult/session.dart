@@ -644,6 +644,17 @@ class _WorkspaceState extends ConsumerState<Workspace> with AutomaticKeepAliveCl
                   ],
                 ),
               ),
+            // Jaimini rules not verified in the source text: for the astrologer only
+            if (((w['jaimini_unverified'] as Map?)?['lines'] as List? ?? const []).isNotEmpty)
+              Panel(
+                title: (w['jaimini_unverified'] as Map)['title'] as String,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    for (final line in ((w['jaimini_unverified'] as Map)['lines'] as List).cast<String>()) Text('• $line'),
+                  ],
+                ),
+              ),
             Panel(
               title: l.findings,
               child: Column(
