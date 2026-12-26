@@ -1,0 +1,41 @@
+# Baladi avastha: odd signs bala..mrita by 6 degrees, even signs reversed (BPHS 45.3).
+- id: av.bala
+  when: {avastha: bala}
+  polarity: mixed
+  themes: [strength]
+  part: null
+  text: {mr: बाल अवस्थेतील ग्रह आपल्या फळाचा साधारण चौथा भाग देतो; त्याच्या विषयाला शिकण्याचा टप्पा लागतो., hi: बाल अवस्था का ग्रह अपना लगभग चौथाई फल देता है; उसके विषय को सीखने का दौर चाहिए।, en: 'A planet in the infant state gives about a quarter of its result, so its matters need a learning stage.'}
+  action: {mr: या विषयात घाई न करता मार्गदर्शकाकडून पायाभूत धडे घ्या., hi: 'इस क्षेत्र में जल्दी न करें, किसी मार्गदर्शक से बुनियादी बातें सीखें।', en: Take basic lessons from a mentor before pushing ahead here.}
+  source: {work: BPHS, chapter: 45 (avasthas of the grahas), verses: 3-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: av.kumara
+  when: {avastha: kumara}
+  polarity: good
+  themes: [strength]
+  part: null
+  text: {mr: कुमार अवस्थेतील ग्रह साधारण अर्धे फळ देतो आणि सरावाने वाढत जातो., hi: कुमार अवस्था का ग्रह लगभग आधा फल देता है और अभ्यास से बढ़ता है।, en: In the youthful state a planet gives about half its result and grows with practice.}
+  action: {mr: या विषयासाठी आठवड्याचा ठरावीक सराव आणि प्रगतीची नोंद ठेवा., hi: इस विषय के लिए साप्ताहिक अभ्यास तय करें और प्रगति लिखें।, en: Keep weekly practice for this area and log progress.}
+  source: {work: BPHS, chapter: 45 (avasthas of the grahas), verses: 3-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: av.yuva
+  when: {avastha: yuva}
+  polarity: good
+  themes: [strength]
+  part: null
+  text: {mr: युवा अवस्थेतील ग्रह पूर्ण फळ देण्याच्या स्थितीत असतो., hi: युवा अवस्था का ग्रह पूरा फल देने की स्थिति में होता है।, en: A planet in the prime state is placed to give its full result.}
+  action: {mr: या विषयातील मोठी जबाबदारी किंवा संधी आत्मविश्वासाने स्वीकारा., hi: इस क्षेत्र की बड़ी जिम्मेदारी या अवसर भरोसे से स्वीकारें।, en: Accept a larger opportunity in this area with confidence.}
+  source: {work: BPHS, chapter: 45 (avasthas of the grahas), verses: 3-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: av.vriddha
+  when: {avastha: vriddha}
+  polarity: mixed
+  themes: [strength]
+  part: null
+  text: {mr: वृद्ध अवस्थेतील ग्रहाचे बाह्य फळ अल्प असते; अनुभव आणि सल्ला हे त्याचे खरे बळ., hi: वृद्ध अवस्था के ग्रह का बाहरी फल थोड़ा रहता है; अनुभव और सलाह उसकी असली शक्ति है।, en: 'The old state gives only slight outward results, with its worth lying in experience and counsel.'}
+  action: {mr: या विषयात नवीन धाडसापेक्षा अनुभवी लोकांचा सल्ला आणि जुन्या पद्धती वापरा., hi: इस क्षेत्र में नए जोखिम से पहले अनुभवी लोगों की सलाह लें।, en: Prefer seasoned advice and proven methods over new ventures here.}
+  source: {work: BPHS, chapter: 45 (avasthas of the grahas), verses: 3-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: av.mrita
+  when: {avastha: mrita}
+  polarity: care
+  themes: [strength]
+  part: null
+  text: {mr: 'मृत अवस्थेतील ग्रह स्वतःहून जवळजवळ फळ देत नाही, म्हणून इतर बळकट घटकांचा आधार घ्यावा लागतो.', hi: 'मृत अवस्था का ग्रह अपने दम पर लगभग फल नहीं देता, इसलिए दूसरे मज़बूत आधार लेने पड़ते हैं।', en: 'The last of the five states yields almost nothing on its own, so lean on stronger supports.'}
+  action: {mr: 'या विषयात संघ, प्रणाली किंवा तज्ज्ञाची मदत घेऊन नियमित कृती करा.', hi: 'इस क्षेत्र में टीम, व्यवस्था या विशेषज्ञ का सहारा लेकर नियमित कदम रखें।', en: 'Use a team, a system or an expert and take regular small steps here.'}
+  source: {work: BPHS, chapter: 45 (avasthas of the grahas), verses: 3-4, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}

@@ -49,3 +49,10 @@ Applied: docs/narrator/.
 - Sunapha, Anapha, Durudhara, Adhi: Brihat Jataka ch. 13, BPHS ch. 36-37. Vesi, Vosi, Ubhayachari: BPHS ch. 38. Amala: BPHS ch. 36. Vasumati, Saraswati, Shakata: Phaladeepika ch. 6. All secondary (listings and transcriptions).
 - Yoga strength points and thresholds: the factors are those of PROMPT 10 B6; the weights are our own, not classical.
 Links: https://archive.org/download/BPHSEnglish/BPHS%20-%201%20RSanthanam.pdf ; https://jagannathhora.com/mangal-dosha-cancellation-rules/ ; https://www.drikpanchang.com/jyotisha/mangal-dosha/mangal-dosha-calculator.html ; https://www.anytimeastro.com/blog/astrology/meaning-of-paya-in-astrology/
+
+## Q: PROMPT 11 rule data (bhava lords, nakshatra, Jaimini, avastha) - 26 Dec 2026
+Read in OCR copies (results paraphrased, translators' wording not copied):
+- BPHS (Santhanam): 24.1-144 lord of each house in each house, 24.145-148 strength and contrary results; 33.2-8 karakamsha signs; 45.3-4 Baladi avasthas and their share of results; 6.24-26 nakshatra deities. 29, 30, 32 read for Arudha, Upapada and karaka definitions. https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt
+- Brihat Jataka 16.1-14 (V. Subrahmanya Sastri translation): Moon in the 27 asterisms. https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri
+- Not found: results by house for Arudha Lagna, Upapada, A7, A10; results by planet for Amatyakaraka and Darakaraka; lagna or Sun nakshatra results. These records are `unverified` or absent.
+Applied: content/rules_classical/{bhava_lords,nakshatra,jaimini,avastha}.yaml.

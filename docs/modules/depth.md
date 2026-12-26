@@ -61,3 +61,11 @@ chart (the first chart of a process takes up to 1 s: Jupiter and Saturn signs ar
   {flagged, answered, ranking: [{offset_minutes, birth_time, score, lagna, d9_lagna, d10_lagna, ...}],
   available: [D1|D9|D10|D12 agreed by the best candidates]}. It never changes the birth time.
 - Rule text for an id: `engine.depth.rules.get(rule_id)`.
+## Notes on the rule data (bhava lords, nakshatra, Jaimini, avastha)
+- Mixed results (BPHS 24, closing verses 145-148): a lord's result is read with its strength; a planet ruling two houses
+  gives results from both; directly contrary results cancel each other while different ones both happen; a lord of full,
+  middling or negligible strength gives the whole, half or a quarter of the result. The engine therefore keeps both
+  matched records and lets the S7 verdict weigh them.
+- `value` in `jm.*`: houses 1-12 counted from the lagna; `karakamsha_sign` 1-12 with 1 = Aries; karakas by planet name
+  (seven planets and Rahu, for the eight-karaka setting).
+- `av.*` sentences and `jm.*` / `nk.*` sentences name no planet; print avastha text next to the planet's name.

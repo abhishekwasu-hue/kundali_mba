@@ -308,3 +308,14 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B244 | Unknown birth time: apply bhava-lord and from-lagna dasha rules counted from the Moon? | No: facts are shown, lagna-based rules are left out. | Astrologer. |
 | B245 | S8 candidate ranking: how much may a few yes/no answers decide? | An aid only: at least 4 answers and a 0.1 score margin before any divisional reading is called available; window ±30 min in 3 min steps, hourly for no time. | Astrologer. |
 
+
+## PROMPT 11 rule data: bhava lords, nakshatra, Jaimini, avastha
+
+| # | Question | Default used | Why / who decides |
+|---|---|---|---|
+| B260 | No passage was read for Arudha Lagna, Upapada, A7 and A10 by house, or for Amatyakaraka and Darakaraka by planet. Print them? | Kept, marked `unverified` with no verse; written from house and planet significations. | Astrologer: confirm, correct or switch off. |
+| B261 | BPHS 29 reads the A7 pada from the Arudha Lagna (angle or trine good, 6/8/12 strained), BPHS 30 reads Upapada through benefic and malefic links. The condition vocabulary has neither. | Records are by house from the lagna only. | Add conditions later if the astrologer wants them. |
+| B262 | Some classical results are too harsh or social judgements to restate (several marriages, others' spouses, theft, loss of a child, short life). | Restated as a care point about loyalty, honesty or health, or left out; never as a prediction. Karakamsha health and animal results are care points with a practical step. | Astrologer. |
+| B263 | Nakshatra results in Brihat Jataka 16 are of the Moon; none found for lagna or Sun. | No lagna or Sun records. Deities follow the BPHS 6.24-26 list; for Purva Ashadha the usual Waters (Apah) is used where the OCR copy reads Varuna. | Astrologer. |
+| B264 | Avastha and similar sentences recur in many reports (nine planets, five states), which the 20% interchangeability test would flag. | The five avastha sentences are meant as a legend or to be printed beside the planet's name. | Engine and validator owner. |
+| B265 | Native and astrologer review of the Marathi and Hindi rule texts | Unreviewed. | Native reader and astrologer. |
