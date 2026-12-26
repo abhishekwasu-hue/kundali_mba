@@ -34,3 +34,12 @@ All keys must hold; a list value means any of. `when: {}` is the general result 
   shared function; weights in `config/depth.yaml`).
 - `compute_depth(chart, as_of, settings) -> {houses, antardashas, pratyantars, nakshatra, jaimini, avasthas, timeline, past_periods}`.
   Every item carries `condition_ids` (e.g. `c.house.7.lord_in.10`) and `rule_ids` (may be empty when a rule file is absent).
+
+## Notes on the rule data (bhava lords, nakshatra, Jaimini, avastha)
+- Mixed results (BPHS 24, closing verses 145-148): a lord's result is read with its strength; a planet ruling two houses
+  gives results from both; directly contrary results cancel each other while different ones both happen; a lord of full,
+  middling or negligible strength gives the whole, half or a quarter of the result. The engine therefore keeps both
+  matched records and lets the S7 verdict weigh them.
+- `value` in `jm.*`: houses 1-12 counted from the lagna; `karakamsha_sign` 1-12 with 1 = Aries; karakas by planet name
+  (seven planets and Rahu, for the eight-karaka setting).
+- `av.*` sentences and `jm.*` / `nk.*` sentences name no planet; print avastha text next to the planet's name.

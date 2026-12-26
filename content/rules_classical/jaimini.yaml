@@ -1,0 +1,609 @@
+# value: house 1-12 counted from the lagna (karakamsha_sign: 1 = Aries); karakas: planet name.
+- id: jm.karakamsha_sign.1
+  when: {point: karakamsha_sign, value: 1}
+  polarity: care
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: आत्म्याचा ग्रह नवांशात मेष राशीत असल्याने लहानसहान घरगुती उपद्रव वारंवार त्रास देऊ शकतात., hi: आत्मकारक नवांश में मेष में होने से छोटे घरेलू उपद्रव बार-बार परेशान कर सकते हैं।, en: 'With your soul planet in the Aries navamsha, small household nuisances may recur.'}
+  action: {mr: घरातील साठवण स्वच्छ ठेवा आणि उंदीर किंवा कीटकांसाठी वेळेवर व्यावसायिक मदत घ्या., hi: घर के भंडार साफ़ रखें और चूहे या कीड़ों के लिए समय पर पेशेवर मदद लें।, en: Keep stores clean and call pest control early.}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.2
+  when: {point: karakamsha_sign, value: 2}
+  polarity: good
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: नवांशातील वृषभेत आत्मकारक असल्याने प्राणी आणि पाळीव धनापासून सुख मिळू शकते., hi: नवांश में वृषभ में आत्मकारक होने से पशुओं और पालतू धन से सुख मिल सकता है।, en: 'With your soul planet in the Taurus navamsha, animals and livestock-type assets can bring comfort.'}
+  action: {mr: 'पाळीव प्राणी, शेती किंवा पशुसेवेशी जोडलेली एखादी जबाबदारी घ्या.', hi: 'पालतू पशु, खेती या पशु-सेवा से जुड़ी कोई जिम्मेदारी लें।', en: 'Take up one duty connected with pets, farming or animal care.'}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.3
+  when: {point: karakamsha_sign, value: 3}
+  polarity: care
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: मिथुन नवांशातील आत्मकारक त्वचेच्या खाजेसारख्या तक्रारींकडे लक्ष देण्यास सांगतो., hi: मिथुन नवांश का आत्मकारक त्वचा की खुजली जैसी शिकायतों पर ध्यान देने को कहता है।, en: The soul planet in the Gemini navamsha asks you to watch skin-irritation type complaints.}
+  action: {mr: त्वचा त्रास देत राहिल्यास त्वचारोगतज्ज्ञाकडे दाखवा आणि कोरडेपणा टाळा., hi: त्वचा परेशान करती रहे तो त्वचा-विशेषज्ञ को दिखाएँ और रूखापन न बढ़ने दें।, en: See a skin specialist for persistent itching and keep the skin moisturised.}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.4
+  when: {point: karakamsha_sign, value: 4}
+  polarity: care
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: कर्क नवांशातील आत्मकारकामुळे पाण्याबाबत विशेष सावधगिरी उपयोगी ठरते., hi: कर्क नवांश के आत्मकारक के कारण पानी को लेकर विशेष सावधानी काम आती है।, en: 'With your soul planet in the Crab navamsha, extra care around water is worthwhile.'}
+  action: {mr: 'पोहणे शिका आणि नदी, समुद्र किंवा पूरक्षेत्रात सुरक्षेचे नियम पाळा.', hi: 'तैरना सीखें और नदी, समुद्र या बाढ़-क्षेत्र में सुरक्षा-नियम मानें।', en: 'Learn to swim and follow safety rules near rivers, sea or floods.'}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.5
+  when: {point: karakamsha_sign, value: 5}
+  polarity: care
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: सिंह नवांशातील आत्मकारक जंगली प्राणी किंवा जोखमीच्या वातावरणाविषयी सावधता सुचवतो., hi: सिंह नवांश का आत्मकारक जंगली जानवरों या जोखिम भरे माहौल के प्रति सतर्कता सुझाता है।, en: The soul planet in the Leo navamsha suggests alertness around wild animals and rough terrain.}
+  action: {mr: अभयारण्य किंवा ट्रेकिंगमध्ये जाणकार मार्गदर्शकाशिवाय पुढे जाऊ नका., hi: जंगल या ट्रेकिंग में जानकार मार्गदर्शक के बिना आगे न बढ़ें।, en: Go on forest trips or treks only with a knowledgeable guide.}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.6
+  when: {point: karakamsha_sign, value: 6}
+  polarity: care
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: 'कन्या नवांशातील आत्मकारक खाज, वजन वाढणे किंवा आग-उष्णतेपासून त्रास या बाबींकडे लक्ष वेधतो.', hi: 'कन्या नवांश का आत्मकारक खुजली, वज़न बढ़ने या आग-गर्मी से जुड़ी परेशानी पर ध्यान दिलाता है।', en: 'With the soul planet in the Virgo navamsha, watch itching, weight gain and trouble from heat or fire.'}
+  action: {mr: 'आहार आणि हालचालीची नोंद ठेवा, तसेच घरातील विजेची व गॅसची तपासणी करा.', hi: खान-पान और चलने-फिरने का रिकॉर्ड रखें तथा घर की बिजली-गैस जाँच कराएँ।, en: 'Track diet and movement, and have wiring and gas fittings checked.'}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.7
+  when: {point: karakamsha_sign, value: 7}
+  polarity: good
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: तूळ नवांशातील आत्मकारक व्यापार आणि वस्त्र किंवा पोशाख निर्मितीतील कौशल्य देतो., hi: तुला नवांश का आत्मकारक व्यापार और वस्त्र या परिधान-निर्माण में कुशलता देता है।, en: The soul planet in the Libra navamsha gives a gift for trade and for making garments or finished goods.}
+  action: {mr: तुमची व्यापारी जाण वापरून एखादी छोटी वस्तू तयार करून विकून पाहा., hi: अपनी व्यापारिक समझ से कोई छोटा उत्पाद बनाकर बेचकर देखें।, en: Test your business sense by making and selling one small product.}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.8
+  when: {point: karakamsha_sign, value: 8}
+  polarity: care
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: वृश्चिक नवांशातील आत्मकारक सरपटणारे प्राणी आणि आईच्या आरोग्याविषयी जागरूकता सुचवतो., hi: वृश्चिक नवांश का आत्मकारक रेंगने वाले जीवों और माता की सेहत के प्रति जागरूक रहने को कहता है।, en: 'With your soul planet in the Scorpio navamsha, be mindful of reptiles and of your mother''s health.'}
+  action: {mr: अंधारात जाताना टॉर्च आणि बूट वापरा आणि आईची नियमित आरोग्य तपासणी करवा., hi: अंधेरे में टॉर्च और जूते रखें तथा माता की नियमित स्वास्थ्य-जाँच कराएँ।, en: 'Carry a torch and wear boots after dark, and arrange check-ups for your mother.'}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.9
+  when: {point: karakamsha_sign, value: 9}
+  polarity: care
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: धनू नवांशातील आत्मकारक उंचावरून किंवा वाहनावरून पडण्यापासून सावध राहण्यास सांगतो., hi: धनु नवांश का आत्मकारक ऊँचाई या वाहन से गिरने के प्रति सावधान रहने को कहता है।, en: The soul planet in the Sagittarius navamsha advises care against falls from height or vehicles.}
+  action: {mr: 'हेल्मेट, सीटबेल्ट आणि उंचावरील कामासाठी सुरक्षा पट्टा न विसरता वापरा.', hi: 'हेलमेट, सीट-बेल्ट और ऊँचाई के काम में सुरक्षा-पेटी ज़रूर लगाएँ।', en: 'Always use helmet, seat belt and a harness for work at height.'}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.10
+  when: {point: karakamsha_sign, value: 10}
+  polarity: good
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: 'मकर नवांशातील आत्मकारक जलस्रोतांशी संबंधित वस्तू, मोती किंवा प्रवाळ यांतून लाभ देऊ शकतो.', hi: 'मकर नवांश का आत्मकारक जल से जुड़ी वस्तुओं, मोती या मूँगे से लाभ दे सकता है।', en: 'With your soul planet in the Capricorn navamsha, goods from water such as pearl or coral can bring gain.'}
+  action: {mr: 'सागरी, जलसंपत्ती किंवा त्याला जोडलेल्या व्यवसायाचा अभ्यास करा.', hi: समुद्री या जल-संसाधन से जुड़े व्यवसाय का अध्ययन करें।, en: Study a trade linked with marine or water resources.}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.11
+  when: {point: karakamsha_sign, value: 11}
+  polarity: good
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: 'कुंभ नवांशातील आत्मकारक तलाव, विहिरी यांसारखी जनहिताची कामे करण्याची प्रेरणा देतो.', hi: कुंभ नवांश का आत्मकारक तालाब-कुएँ जैसे लोक-हित के निर्माण की प्रेरणा देता है।, en: The soul planet in the Aquarius navamsha inspires public works such as tanks and wells.}
+  action: {mr: पाणी बचत किंवा समाजासाठी पाणीपुरवठ्याच्या एखाद्या प्रकल्पात सहभागी व्हा., hi: जल-संरक्षण या सामुदायिक पानी की किसी परियोजना से जुड़ें।, en: Join a water conservation or community supply project.}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.karakamsha_sign.12
+  when: {point: karakamsha_sign, value: 12}
+  polarity: good
+  themes: [soul, karakamsha]
+  part: null
+  text: {mr: मीन नवांशातील आत्मकारक आध्यात्मिक मुक्तीकडे ओढ आणि निःस्वार्थी वृत्ती देतो., hi: मीन नवांश का आत्मकारक आध्यात्मिक मुक्ति की ओर झुकाव और निःस्वार्थ भाव देता है।, en: The soul planet in the Pisces navamsha leans toward spiritual release and selflessness.}
+  action: {mr: रोज काही मिनिटे शांत चिंतनासाठी ठेवा आणि निरपेक्ष सेवा करा., hi: रोज़ कुछ मिनट शांत चिंतन के लिए रखें और बिना अपेक्षा सेवा करें।, en: Keep a few quiet minutes daily and serve without expecting return.}
+  source: {work: BPHS, chapter: 33 (effects of karakamsha), verses: 2-8, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: jm.arudha_house.1
+  when: {point: arudha_house, value: 1}
+  polarity: good
+  themes: [image]
+  part: null
+  text: {mr: अरूढ लग्न पहिल्या स्थानी आल्याने लोक तुम्हाला जसे आहात तसेच ओळखतात; तुमची प्रतिमा थेट तुमच्या वागण्यावर अवलंबून असते., hi: आरूढ़ लग्न पहले भाव में होने से लोग आपको वैसा ही देखते हैं जैसे आप हैं; छवि सीधे आपके व्यवहार से बनती है।, en: 'With Arudha Lagna in the first house, people see you much as you are, so your image rides on your own conduct.'}
+  action: {mr: जे बोलता तेच करता हे दाखवणारी एक सार्वजनिक वचनपूर्ती निवडा., hi: कहे और किए का मेल दिखाने वाला एक सार्वजनिक वादा पूरा करें।, en: Pick one public promise and be seen keeping it.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.2
+  when: {point: arudha_house, value: 2}
+  polarity: good
+  themes: [image]
+  part: null
+  text: {mr: 'तुमची ओळख संपत्ती, कुटुंब आणि बोलण्याच्या ढंगाशी जोडली जाण्याची शक्यता आहे.', hi: 'आपकी पहचान धन, परिवार और बोलने के ढंग से जुड़ सकती है।', en: 'Others are likely to know you through wealth, family and the way you speak.'}
+  action: {mr: पैसा आणि घराविषयी सार्वजनिकपणे बोलताना संयम ठेवा., hi: पैसे और घर के बारे में सार्वजनिक रूप से संयम से बोलें।, en: Speak with restraint about money and home in public.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.3
+  when: {point: arudha_house, value: 3}
+  polarity: good
+  themes: [image]
+  part: null
+  text: {mr: 'धाडसी, स्वतःच्या बळावर काम करणारी व्यक्ती अशी तुमची प्रतिमा घडू शकते.', hi: साहसी और अपने दम पर काम करने वाले व्यक्ति की आपकी छवि बन सकती है।, en: You may be seen as daring and self-reliant.}
+  action: {mr: तुमच्या प्रयत्नांची एक छोटी कथा लेख किंवा व्हिडिओच्या रूपात मांडा., hi: अपने प्रयासों की एक छोटी कहानी लेख या वीडियो में रखें।, en: Share a short story of your own efforts in writing or video.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.4
+  when: {point: arudha_house, value: 4}
+  polarity: good
+  themes: [image]
+  part: null
+  text: {mr: 'घर, जमीन, वाहन आणि आपुलकी यांमुळे लोक तुम्हाला स्थिर आणि आधारवड मानतात.', hi: 'घर, ज़मीन, वाहन और अपनापन देखकर लोग आपको स्थिर और सहारा देने वाला मानते हैं।', en: 'Home, land, vehicles and warmth make you appear settled and supportive.'}
+  action: {mr: शेजारी किंवा गावासाठी तुमच्या घराचा एक उपयोग ठरवा., hi: पड़ोस के लिए अपने घर का कोई एक उपयोग तय करें।, en: Offer your home for one neighbourhood purpose.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.5
+  when: {point: arudha_house, value: 5}
+  polarity: good
+  themes: [image]
+  part: null
+  text: {mr: 'बुद्धिमान, सर्जनशील आणि मुलांवर प्रभाव टाकणारी व्यक्ती म्हणून तुमची ओळख होऊ शकते.', hi: 'बुद्धिमान, रचनात्मक और युवाओं पर असर डालने वाले व्यक्ति के रूप में पहचान बन सकती है।', en: 'A reputation for brains, creativity and influence on the young can form around you.'}
+  action: {mr: मुलांसाठी किंवा नवशिक्यांसाठी एक मोफत मार्गदर्शन सत्र घ्या., hi: बच्चों या नए सीखने वालों के लिए एक निःशुल्क सत्र लें।, en: Run a free session for children or beginners.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.6
+  when: {point: arudha_house, value: 6}
+  polarity: mixed
+  themes: [image]
+  part: null
+  text: {mr: लोक तुम्हाला अडचणी सोडवणारे किंवा संघर्षात उभे राहणारे म्हणून पाहू शकतात., hi: लोग आपको समस्याएँ सुलझाने वाला या संघर्ष में डटने वाला मान सकते हैं।, en: You may be viewed as the fixer or the fighter in difficult situations.}
+  action: {mr: वादग्रस्त विषयांत पक्ष घेण्याआधी तथ्ये तपासून सेवाभावी भूमिका निवडा., hi: विवादित विषय में पक्ष लेने से पहले तथ्य जाँचें और सेवा की भूमिका चुनें।, en: Check the facts and take a helping role before joining a dispute.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.7
+  when: {point: arudha_house, value: 7}
+  polarity: good
+  themes: [image]
+  part: null
+  text: {mr: 'भागीदारी, व्यापार आणि लोकांशी जमवून घेणे हीच तुमची सार्वजनिक ओळख ठरू शकते.', hi: 'साझेदारी, व्यापार और लोगों से तालमेल आपकी सार्वजनिक पहचान बन सकते हैं।', en: 'Partnership, trade and ease with people can define your public face.'}
+  action: {mr: विश्वासू भागीदार निवडून त्याच्यासोबत तुमचे काम दृश्यमान करा., hi: भरोसेमंद साझेदार चुनकर उसके साथ अपना काम सामने लाएँ।, en: Choose a trustworthy partner and make your joint work visible.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.8
+  when: {point: arudha_house, value: 8}
+  polarity: care
+  themes: [image]
+  part: null
+  text: {mr: खरी ताकद लोकांना उशिरा समजते; गैरसमज किंवा गुप्तपणाची छाप पडू शकते., hi: आपकी असली ताकत लोगों को देर से दिखती है; गलतफहमी या छिपाव की छाप पड़ सकती है।, en: 'Your real strength may be noticed late, with room for misreading or a sense of secrecy.'}
+  action: {mr: महत्त्वाच्या निर्णयांची कारणे स्वतः स्पष्ट करून सांगा., hi: बड़े निर्णयों के कारण खुद साफ़ बताएँ।, en: Explain the reasons behind big decisions yourself.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.9
+  when: {point: arudha_house, value: 9}
+  polarity: good
+  themes: [image]
+  part: null
+  text: {mr: 'धर्मनिष्ठ, शिकवणारा आणि भाग्यवान अशी तुमची प्रतिमा बनू शकते.', hi: 'धर्मनिष्ठ, मार्गदर्शक और भाग्यशाली व्यक्ति की छवि बन सकती है।', en: 'You may be regarded as principled, a guide and fortunate.'}
+  action: {mr: तुम्ही मानता ती मूल्ये कृतीत दिसतील असा एक सेवाउपक्रम निवडा., hi: अपने मूल्यों को कर्म में दिखाने वाली कोई सेवा चुनें।, en: Choose a service that shows your values in action.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.10
+  when: {point: arudha_house, value: 10}
+  polarity: good
+  themes: [image]
+  part: null
+  text: {mr: 'काम आणि पद हेच तुमची सार्वजनिक ओळख ठरवतात, त्यामुळे लोकांचे लक्ष तुमच्या कामगिरीकडे असते.', hi: 'काम और पद आपकी सार्वजनिक पहचान तय करते हैं, इसलिए लोगों की नज़र आपके प्रदर्शन पर रहती है।', en: 'Work and position shape how you are known, so eyes stay on your performance.'}
+  action: {mr: प्रत्येक तिमाहीत एक दृश्यमान परिणाम पूर्ण करा., hi: हर तिमाही एक दिखने वाला परिणाम पूरा करें।, en: Deliver one visible result each quarter.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.11
+  when: {point: arudha_house, value: 11}
+  polarity: good
+  themes: [image]
+  part: null
+  text: {mr: 'मोठ्या ओळखी, लाभ आणि लोकांचा पाठिंबा असलेली व्यक्ती म्हणून तुम्हाला पाहिले जाऊ शकते.', hi: 'बड़े संपर्क, लाभ और जनसमर्थन वाले व्यक्ति के रूप में आप देखे जा सकते हैं।', en: 'You may be seen as well connected, gaining and backed by many.'}
+  action: {mr: एखाद्या संघटनेत सक्रिय पद स्वीकारून संपर्क इतरांच्या उपयोगी आणा., hi: किसी संगठन में सक्रिय पद लेकर अपने संपर्क दूसरों के काम लाएँ।, en: Take an active post in an association and put your contacts to use for others.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.arudha_house.12
+  when: {point: arudha_house, value: 12}
+  polarity: care
+  themes: [image]
+  part: null
+  text: {mr: 'खर्च, एकांत किंवा दूरच्या ठिकाणांशी तुमची प्रतिमा जोडली जाऊ शकते; तुमचे काम पडद्यामागे राहते.', hi: 'खर्च, एकांत या दूर के स्थानों से आपकी छवि जुड़ सकती है; आपका योगदान पर्दे के पीछे रह जाता है।', en: 'Your image may link with spending, solitude or distant places, and your work can stay behind the scenes.'}
+  action: {mr: तुमच्या योगदानाची नोंद ठेवा आणि गरज तेथे ते नम्रपणे सांगा., hi: अपने योगदान का रिकॉर्ड रखें और जहाँ ज़रूरी हो विनम्रता से बताएँ।, en: Keep a record of your contribution and state it modestly where needed.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.1
+  when: {point: upapada_house, value: 1}
+  polarity: good
+  themes: [marriage]
+  part: null
+  text: {mr: उपपद पहिल्या स्थानी असल्याने विवाह तुमच्या स्वतःच्या निवडी आणि व्यक्तिमत्त्वाशी घट्ट जोडलेला राहतो., hi: उपपद पहले भाव में होने से विवाह आपकी अपनी पसंद और व्यक्तित्व से गहराई से जुड़ा रहता है।, en: 'With the Upapada in the first house, marriage stays closely tied to your own choice and personality.'}
+  action: {mr: जोडीदारात कोणते गुण हवेत ते स्वतः लिहून मगच चर्चा पुढे न्या., hi: 'जीवनसाथी में चाहे जाने वाले गुण पहले खुद लिखें, फिर बात आगे बढ़ाएँ।', en: List the qualities you want in a partner before taking talks further.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.2
+  when: {point: upapada_house, value: 2}
+  polarity: mixed
+  themes: [marriage]
+  part: null
+  text: {mr: 'विवाहात कुटुंबाचे मत, पैसा आणि घरातील बोलणे महत्त्वाचे ठरते.', hi: 'विवाह में परिवार की राय, धन और घर की बातचीत अहम रहती है।', en: 'Family opinion, money and household talk carry weight in marriage.'}
+  action: {mr: लग्नाआधी पैशांच्या अपेक्षा आणि कुटुंबाची भूमिका मोकळेपणाने ठरवा., hi: विवाह से पहले पैसों की अपेक्षा और परिवार की भूमिका खुलकर तय करें।, en: Agree money expectations and the family's role before the wedding.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.3
+  when: {point: upapada_house, value: 3}
+  polarity: mixed
+  themes: [marriage]
+  part: null
+  text: {mr: 'जोडीदार भावंडांच्या वर्तुळातून, शेजारातून किंवा स्वतःच्या पुढाकाराने भेटू शकतो; धाडस लागते.', hi: 'जीवनसाथी भाई-बहनों के दायरे, पड़ोस या अपनी पहल से मिल सकता है; साहस लगता है।', en: 'A partner may come through siblings, neighbourhood or your own initiative, and nerve is needed.'}
+  action: {mr: तुमच्या ओळखीतील विश्वासू लोकांना तुमची अपेक्षा सांगा., hi: भरोसेमंद परिचितों को अपनी अपेक्षा बताएँ।, en: Tell trusted acquaintances what you are looking for.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.4
+  when: {point: upapada_house, value: 4}
+  polarity: good
+  themes: [marriage]
+  part: null
+  text: {mr: विवाहामुळे घरसुख आणि स्थैर्य वाढण्याची शक्यता आहे; घराची व्यवस्था हा महत्त्वाचा विषय., hi: विवाह से घर का सुख और स्थिरता बढ़ने की संभावना है; घर की व्यवस्था अहम विषय रहेगा।, en: 'Marriage can deepen home comfort and stability, and the living arrangement matters.'}
+  action: {mr: राहण्याची जागा आणि आई-वडिलांची काळजी यांवर एकत्र निर्णय घ्या., hi: रहने की जगह और माता-पिता की देखभाल पर मिलकर निर्णय लें।, en: Decide jointly where to live and how to care for parents.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.5
+  when: {point: upapada_house, value: 5}
+  polarity: good
+  themes: [marriage]
+  part: null
+  text: {mr: 'प्रेम, समान आवडी आणि संततीविषयक स्वप्ने विवाहाचा पाया ठरू शकतात.', hi: 'प्रेम, साझा रुचियाँ और संतान के सपने विवाह की नींव बन सकते हैं।', en: 'Affection, shared interests and hopes for children can underpin the marriage.'}
+  action: {mr: मुलांविषयीच्या अपेक्षा लग्नाआधीच प्रामाणिकपणे बोलून घ्या., hi: संतान को लेकर अपेक्षाएँ विवाह से पहले ईमानदारी से कहें।, en: Talk honestly about children before marrying.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.6
+  when: {point: upapada_house, value: 6}
+  polarity: care
+  themes: [marriage]
+  part: null
+  text: {mr: 'विवाहासंबंधी मतभेद, विलंब किंवा आरोग्याचे प्रश्न संयमाने हाताळावे लागू शकतात.', hi: 'विवाह से जुड़े मतभेद, देरी या सेहत के प्रश्न धैर्य से सँभालने पड़ सकते हैं।', en: 'Disagreement, delay or health questions around marriage may need patience.'}
+  action: {mr: दोन्ही कुटुंबांतील अपेक्षा लेखी करा आणि वादात मध्यस्थ नेमा., hi: दोनों परिवारों की अपेक्षाएँ लिखें और विवाद में मध्यस्थ रखें।, en: Write down both families' expectations and name a mediator for disputes.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.7
+  when: {point: upapada_house, value: 7}
+  polarity: good
+  themes: [marriage]
+  part: null
+  text: {mr: विवाह आणि भागीदारी तुमच्या आयुष्यात केंद्रस्थानी येऊ शकतात; जोडीदार समतोल देणारा ठरतो., hi: विवाह और साझेदारी जीवन के केंद्र में आ सकते हैं; जीवनसाथी संतुलन देता है।, en: 'Marriage and partnership can sit at the centre of your life, with a partner who balances you.'}
+  action: {mr: महत्त्वाचे निर्णय घेण्याआधी जोडीदाराच्या मताला जागा द्या., hi: बड़े निर्णयों से पहले जीवनसाथी की राय को जगह दें।, en: Give your partner's view room before big decisions.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.8
+  when: {point: upapada_house, value: 8}
+  polarity: care
+  themes: [marriage]
+  part: null
+  text: {mr: विवाहात अनपेक्षित वळणे आणि सामायिक पैशांचे प्रश्न येऊ शकतात., hi: विवाह में अप्रत्याशित मोड़ और साझा धन के प्रश्न आ सकते हैं।, en: Unexpected turns and questions of shared money may enter married life.}
+  action: {mr: 'आर्थिक बाबी, कर्जस्थिती आणि जुन्या जबाबदाऱ्या लग्नाआधी पारदर्शक करा.', hi: 'आर्थिक स्थिति, देनदारियाँ और पुरानी जिम्मेदारियाँ विवाह से पहले साफ़ करें।', en: 'Disclose finances, debts and old obligations before marriage.'}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.9
+  when: {point: upapada_house, value: 9}
+  polarity: good
+  themes: [marriage]
+  part: null
+  text: {mr: 'विवाहामुळे श्रद्धा, शिक्षण आणि भाग्य यांची साथ वाढू शकते; जोडीदार मार्गदर्शक ठरू शकतो.', hi: 'विवाह से आस्था, शिक्षा और भाग्य का साथ बढ़ सकता है; जीवनसाथी मार्गदर्शक बन सकता है।', en: 'Marriage can bring more faith, learning and luck, and your partner may guide you.'}
+  action: {mr: दोघांना महत्त्वाची वाटणारी मूल्ये आणि एक तीर्थ किंवा शिकण्याचा उपक्रम ठरवा., hi: साझा मूल्य और कोई एक तीर्थ या सीखने की योजना तय करें।, en: Name your shared values and plan one pilgrimage or course together.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.10
+  when: {point: upapada_house, value: 10}
+  polarity: good
+  themes: [marriage]
+  part: null
+  text: {mr: जोडीदार तुमच्या कामाशी किंवा सार्वजनिक भूमिकेशी जोडलेला असू शकतो., hi: जीवनसाथी आपके काम या सार्वजनिक भूमिका से जुड़ा हो सकता है।, en: Your partner may be linked with your work or public role.}
+  action: {mr: काम आणि घर यांचे तास एकत्र बसून आखा., hi: काम और घर के घंटे साथ बैठकर तय करें।, en: Sit together and plan the hours for work and home.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.11
+  when: {point: upapada_house, value: 11}
+  polarity: good
+  themes: [marriage]
+  part: null
+  text: {mr: 'विवाहातून लाभ, नवे मित्रवर्तुळ आणि इच्छापूर्ती होण्याची शक्यता आहे.', hi: 'विवाह से लाभ, नया मित्र-मंडल और इच्छाओं की पूर्ति की संभावना है।', en: 'Marriage can bring gains, a wider circle and wishes fulfilled.'}
+  action: {mr: दोघांचे एक वर्षाचे सामायिक ध्येय ठरवा आणि मित्रांना सोबत घ्या., hi: एक साल का साझा लक्ष्य तय करें और मित्रों को साथ लें।, en: Set a one-year goal as a couple and include friends.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.upapada_house.12
+  when: {point: upapada_house, value: 12}
+  polarity: care
+  themes: [marriage]
+  part: null
+  text: {mr: 'विवाहात खर्च, अंतर किंवा दूरच्या ठिकाणी राहणे यांचा भाग असू शकतो.', hi: 'विवाह में खर्च, दूरी या दूसरे शहर में रहना शामिल हो सकता है।', en: 'Marriage may involve expense, distance or living far from home.'}
+  action: {mr: एकत्र वेळेचे दिवस आणि प्रवासखर्चाची तरतूद आधीच करा., hi: साथ बिताने के दिन और यात्रा-खर्च का प्रावधान पहले से करें।, en: Set aside days together and a travel fund in advance.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.1
+  when: {point: a7_house, value: 1}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: दारापद पहिल्या स्थानी असल्याने जोडीदार आणि भागीदार तुमच्याकडे सहज ओढले जातात., hi: दारापद पहले भाव में होने से साथी और साझेदार आपकी ओर सहज खिंचते हैं।, en: 'With Dara Pada in the first house, partners and associates are readily drawn to you.'}
+  action: {mr: नाते जोडण्याआधी तुमच्या वेळेची आणि स्वातंत्र्याची मर्यादा सांगा., hi: रिश्ता जोड़ने से पहले अपने समय और स्वतंत्रता की सीमा बताएँ।, en: State your limits on time and freedom before committing.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.2
+  when: {point: a7_house, value: 2}
+  polarity: mixed
+  themes: [partnership]
+  part: null
+  text: {mr: नातेसंबंध आणि भागीदारीत पैसा व कुटुंब हे दृश्य विषय ठरतात., hi: रिश्तों और साझेदारी में धन और परिवार सामने के विषय बनते हैं।, en: Money and family become visible themes in relationships and partnerships.}
+  action: {mr: भागीदाराशी नफा-तोटा वाटणीचे सूत्र आधीच निश्चित करा., hi: साझेदार से लाभ-हानि के बँटवारे का सूत्र पहले तय करें।, en: Fix the profit and loss split with a partner up front.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.3
+  when: {point: a7_house, value: 3}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: 'धाडसी, संवादप्रिय लोकांशी जुळणी होते; लहान प्रवास आणि संदेश नाते जिवंत ठेवतात.', hi: साहसी और बातूनी लोगों से जोड़ी बनती है; छोटी यात्राएँ और संदेश रिश्ते को जीवंत रखते हैं।, en: 'You pair with bold, talkative people, and short trips and messages keep the bond alive.'}
+  action: {mr: जोडीदारासोबत महिन्याला एक छोटी सफर ठरवा., hi: साथी के साथ महीने में एक छोटी सैर तय करें।, en: Plan one short outing together each month.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.4
+  when: {point: a7_house, value: 4}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: घरगुती आणि आधार देणाऱ्या भागीदारांशी तुमचे जमते; स्थावर कामात सहकार्य फायदेशीर., hi: घरेलू और सहारा देने वाले साथियों से आपकी बनती है; संपत्ति के काम में सहयोग लाभकारी।, en: 'You get on with home-loving, supportive partners, and joint property work can pay.'}
+  action: {mr: घर किंवा जागेशी जोडलेला एक संयुक्त प्रकल्प तपासा., hi: घर या ज़मीन से जुड़ी कोई साझा परियोजना परखें।, en: Explore one shared project linked to property.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.5
+  when: {point: a7_house, value: 5}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: मैत्रीतून प्रेम आणि सर्जनशील कामांत भागीदारी फुलू शकते., hi: मित्रता से प्रेम और रचनात्मक कामों में साझेदारी खिल सकती है।, en: 'Friendship can ripen into affection, and creative partnerships can flower.'}
+  action: {mr: आवडीचा विषय निवडून सहकाऱ्यासोबत छोटा प्रयोग करा., hi: पसंद का विषय चुनकर साथी के साथ छोटा प्रयोग करें।, en: Choose a shared interest and try a small experiment with a collaborator.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.6
+  when: {point: a7_house, value: 6}
+  polarity: care
+  themes: [partnership]
+  part: null
+  text: {mr: 'भागीदारांशी मतभेद किंवा स्पर्धा उभी राहू शकते, त्यामुळे स्पष्ट करार हा आधार.', hi: 'साझेदारों से मतभेद या होड़ खड़ी हो सकती है, इसलिए साफ़ अनुबंध ही सहारा है।', en: 'Friction or rivalry with partners is possible, so clear agreements are your support.'}
+  action: {mr: 'लिखित करार, हिशेब आणि बाहेर पडण्याचा मार्ग ठरवूनच व्यवहार सुरू करा.', hi: 'लिखित अनुबंध, हिसाब और अलग होने का रास्ता तय करके ही काम शुरू करें।', en: 'Start dealings only with written terms, accounts and an exit route.'}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.7
+  when: {point: a7_house, value: 7}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: जोडीदार आणि भागीदार तुमच्या बरोबरीचे व स्वतंत्र विचारांचे असण्याची शक्यता., hi: साथी और साझेदार आपके बराबरी के और स्वतंत्र सोच वाले हो सकते हैं।, en: Partners are likely to be your equals with minds of their own.}
+  action: {mr: दोघांच्या जबाबदाऱ्या समान मानाने वाटून घ्या., hi: दोनों की जिम्मेदारियाँ बराबर सम्मान से बाँटें।, en: Divide responsibilities with equal respect.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.8
+  when: {point: a7_house, value: 8}
+  polarity: care
+  themes: [partnership]
+  part: null
+  text: {mr: नात्यांत गुप्त अपेक्षा किंवा अचानक बदल गोंधळ निर्माण करू शकतात., hi: रिश्तों में छिपी अपेक्षाएँ या अचानक बदलाव उलझन पैदा कर सकते हैं।, en: Unspoken expectations or sudden shifts can unsettle relationships.}
+  action: {mr: सामायिक निधी आणि गोपनीय माहितीसाठी आधीच नियम ठरवा., hi: साझा निधि और गोपनीय जानकारी के नियम पहले से बनाएँ।, en: Set rules in advance for shared funds and confidential matters.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.9
+  when: {point: a7_house, value: 9}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: 'ज्ञान, प्रवास आणि श्रद्धा यांतून चांगले भागीदार लाभू शकतात.', hi: 'विद्या, यात्रा और आस्था के रास्ते अच्छे साझेदार मिल सकते हैं।', en: 'Good partners can come through learning, travel and shared belief.'}
+  action: {mr: एखाद्या अभ्यासक्रमात किंवा सेवाउपक्रमात संभाव्य सहकारी शोधा., hi: किसी पाठ्यक्रम या सेवा-कार्य में संभावित साथी खोजें।, en: Look for collaborators in a course or service project.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.10
+  when: {point: a7_house, value: 10}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: भागीदारी तुमच्या करिअरचा दृश्य भाग ठरू शकते; एकत्र काम यश देते., hi: साझेदारी आपके करियर का दिखने वाला हिस्सा बन सकती है; साथ काम सफलता देता है।, en: 'Partnership can be a visible part of your career, with joint work bringing results.'}
+  action: {mr: कामातील भागीदाराच्या भूमिका लेखी करून संयुक्त नाव उभे करा., hi: कार्य-साझेदार की भूमिकाएँ लिखें और साझा पहचान बनाएँ।, en: Write partners' roles down and build a joint name.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.11
+  when: {point: a7_house, value: 11}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: भागीदारीतून नियमित लाभ आणि मोठे जाळे तयार होण्याची शक्यता., hi: साझेदारी से नियमित लाभ और बड़ा नेटवर्क बनने की संभावना है।, en: Partnerships can produce regular gains and a broad network.}
+  action: {mr: नफा पुन्हा गुंतवण्याचा भागीदारांसोबत ठराव करा., hi: लाभ को दोबारा लगाने पर साझेदारों के साथ सहमति बनाएँ।, en: Agree with partners on how profits are reinvested.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a7_house.12
+  when: {point: a7_house, value: 12}
+  polarity: care
+  themes: [partnership]
+  part: null
+  text: {mr: नात्यांवर खर्च किंवा अंतर यांचा भार पडू शकतो; परदेशी भागीदार शक्य., hi: रिश्तों पर खर्च या दूरी का भार पड़ सकता है; विदेशी साझेदार संभव हैं।, en: 'Relationships may carry costs or distance, and overseas partners are possible.'}
+  action: {mr: भागीदारीतील खर्च दर महिन्याला ताळेबंदात तपासा., hi: साझेदारी के खर्च हर महीने बही-खाते में जाँचें।, en: Reconcile partnership expenses every month.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.1
+  when: {point: a10_house, value: 1}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: कर्मपद पहिल्या स्थानी असल्याने तुमचे नाव आणि तुमचे काम एकमेकांपासून वेगळे दिसत नाहीत., hi: कर्म-पद पहले भाव में होने से आपका नाम और काम अलग-अलग नहीं दिखते।, en: 'With the tenth-house pada in the first, your name and your work are seen as one.'}
+  action: {mr: स्वतःच्या नावाने ओळखला जाणारा एक व्यावसायिक उपक्रम उभारा., hi: अपने नाम से पहचाना जाने वाला कोई पेशेवर उपक्रम खड़ा करें।, en: Build a professional venture that carries your own name.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.2
+  when: {point: a10_house, value: 2}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'अर्थ, वाणी आणि कुटुंबव्यवसाय यांतून तुमची कामाची ओळख बनू शकते.', hi: 'वित्त, वाणी और पारिवारिक व्यवसाय से आपकी कार्य-पहचान बन सकती है।', en: 'Finance, speech or family business can shape your work reputation.'}
+  action: {mr: 'विक्री, लेखाकाम किंवा बोलण्यावर आधारित कौशल्य धारदार करा.', hi: 'बिक्री, लेखा या बोलने पर आधारित कौशल निखारें।', en: 'Sharpen a skill in selling, accounts or presenting.'}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.3
+  when: {point: a10_house, value: 3}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'संवाद, माध्यमे आणि स्वतःच्या धाडसी प्रयत्नांतून कामाची दृश्यता वाढते.', hi: 'संवाद, माध्यम और अपने साहसी प्रयासों से काम सामने आता है।', en: 'Communication, media and bold initiative raise the visibility of your work.'}
+  action: {mr: दर आठवड्याला तुमच्या कामाविषयी एक लेख किंवा पोस्ट प्रकाशित करा., hi: हर सप्ताह अपने काम पर एक लेख या पोस्ट प्रकाशित करें।, en: Publish one piece about your work each week.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.4
+  when: {point: a10_house, value: 4}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'जागा, शिक्षणसंस्था, वाहन किंवा घरातून चालणाऱ्या कामाशी नाव जोडले जाऊ शकते.', hi: 'भूमि, शिक्षण-संस्था, वाहन या घर से चलने वाले काम से नाम जुड़ सकता है।', en: 'Property, education, vehicles or a home base can become part of your professional name.'}
+  action: {mr: स्थानिक गरज ओळखून त्यावर आधारित सेवा सुरू करण्याचा विचार करा., hi: स्थानीय ज़रूरत पहचानकर उस पर आधारित सेवा सोचें।, en: Spot a local need and consider a service around it.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.5
+  when: {point: a10_house, value: 5}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'सल्ला, शिक्षण, कला किंवा सर्जनशील कामातून प्रतिष्ठा मिळू शकते.', hi: 'सलाह, शिक्षण, कला या रचनात्मक काम से प्रतिष्ठा मिल सकती है।', en: 'Advice, teaching, art or creative work can earn you standing.'}
+  action: {mr: तुमच्या कामाचे नमुने एका संग्रहात मांडून दाखवा., hi: अपने काम के नमूने एक संग्रह में सजाकर दिखाएँ।, en: Arrange samples of your work into a portfolio.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.6
+  when: {point: a10_house, value: 6}
+  polarity: mixed
+  themes: [career]
+  part: null
+  text: {mr: 'सेवा, आरोग्य, कायदा किंवा स्पर्धात्मक क्षेत्रात तुमची कामाची ओळख कष्टाने बनते.', hi: 'सेवा, स्वास्थ्य, कानून या प्रतिस्पर्धी क्षेत्र में पहचान मेहनत से बनती है।', en: 'In service, health, legal or competitive fields your standing is earned through effort.'}
+  action: {mr: तक्रार निवारण किंवा गुणवत्ता तपासणीत प्रावीण्य मिळवा., hi: शिकायत-निवारण या गुणवत्ता-जाँच में महारत पाएँ।, en: Become skilled at resolving complaints or checking quality.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.7
+  when: {point: a10_house, value: 7}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'व्यापार, सल्लामसलत आणि ग्राहकसंबंध यांतून व्यावसायिक नाव उभे राहते.', hi: 'व्यापार, परामर्श और ग्राहक-संबंध से पेशेवर नाम बनता है।', en: 'Trade, consulting and client relations build your professional name.'}
+  action: {mr: जुन्या ग्राहकांचा अभिप्राय गोळा करून तो मांडणीत वापरा., hi: पुराने ग्राहकों की राय जुटाकर अपनी प्रस्तुति में रखें।, en: Collect feedback from past clients and use it in pitches.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.8
+  when: {point: a10_house, value: 8}
+  polarity: care
+  themes: [career]
+  part: null
+  text: {mr: कामात अचानक बदल किंवा पडद्यामागील भूमिका येऊ शकतात; संशोधनात चांगली जागा., hi: काम में अचानक बदलाव या पर्दे के पीछे की भूमिकाएँ आ सकती हैं; शोध में अच्छी जगह।, en: 'Sudden shifts or back-room roles may appear, with a good niche in research.'}
+  action: {mr: दुसरे कौशल्य तयार ठेवा जेणेकरून बदलाच्या वेळी पर्याय असेल., hi: एक दूसरा कौशल तैयार रखें ताकि बदलाव के समय विकल्प हो।, en: Keep a second skill ready so change finds you with options.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.9
+  when: {point: a10_house, value: 9}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'अध्यापन, कायदा, प्रकाशन किंवा धर्मादाय कामात तुमची प्रतिष्ठा वाढू शकते.', hi: 'अध्यापन, कानून, प्रकाशन या परोपकार के काम में प्रतिष्ठा बढ़ सकती है।', en: 'Teaching, law, publishing or charitable work can raise your reputation.'}
+  action: {mr: तुमच्या क्षेत्रातील मान्यताप्राप्त संस्थेचे सदस्यत्व घ्या., hi: अपने क्षेत्र की किसी मान्य संस्था की सदस्यता लें।, en: Join a recognised body in your field.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.10
+  when: {point: a10_house, value: 10}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: काम आणि पद हे दोन्ही बळकट होऊन नेतृत्वाची ओळख मिळू शकते., hi: काम और पद दोनों मज़बूत होकर नेतृत्व की पहचान दे सकते हैं।, en: Work and position reinforce each other and can bring a name for leadership.}
+  action: {mr: एक संघ सांभाळण्याची जबाबदारी स्वीकारा., hi: किसी टीम को सँभालने की जिम्मेदारी लें।, en: Accept responsibility for a team.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.11
+  when: {point: a10_house, value: 11}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'मोठ्या संस्था, जाळे आणि नफा देणाऱ्या प्रकल्पांमुळे तुमची कामाची कीर्ती वाढते.', hi: 'बड़ी संस्थाओं, नेटवर्क और लाभ देने वाली परियोजनाओं से कार्य-ख्याति बढ़ती है।', en: 'Large organisations, networks and profitable projects lift your professional fame.'}
+  action: {mr: तुमच्या उद्योगातील कार्यक्रमांत सहभागी होऊन संपर्क वाढवा., hi: अपने उद्योग के आयोजनों में जाकर संपर्क बढ़ाएँ।, en: Attend industry events and widen your contacts.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.a10_house.12
+  when: {point: a10_house, value: 12}
+  polarity: care
+  themes: [career]
+  part: null
+  text: {mr: 'परदेशी, रुग्णालय, आश्रम किंवा दूरस्थ कामात तुमचा ठसा उमटू शकतो, पण तो लगेच दिसत नाही.', hi: 'विदेश, अस्पताल, आश्रम या दूरस्थ काम में आपकी छाप पड़ सकती है, पर तुरंत नहीं दिखती।', en: 'Your mark may be made abroad, in hospitals, retreats or remote work, though it shows slowly.'}
+  action: {mr: दूरस्थ कामातील तुमचे निकाल नियमित अहवालातून दाखवा., hi: दूरस्थ काम के परिणाम नियमित रिपोर्ट में दिखाएँ।, en: Report remote-work results regularly so they are seen.}
+  source: {work: Jaimini tradition (house signification applied to the pada), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.amatyakaraka.sun
+  when: {point: amatyakaraka, value: sun}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'अमात्यकारक सूर्य असल्याने नेतृत्व, प्रशासन आणि अधिकाराच्या भूमिका तुमच्या करिअरला आकार देऊ शकतात.', hi: 'अमात्यकारक सूर्य होने से नेतृत्व, प्रशासन और अधिकार की भूमिकाएँ करियर को आकार दे सकती हैं।', en: 'With the Sun as Amatyakaraka, leadership, administration and authority can shape your career.'}
+  action: {mr: एखाद्या विभागाची जबाबदारी मागून निर्णय घेण्याचा सराव करा., hi: किसी विभाग की जिम्मेदारी माँगकर निर्णय लेने का अभ्यास करें।, en: Ask to run one section and practise making its decisions.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.amatyakaraka.moon
+  when: {point: amatyakaraka, value: moon}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'अमात्यकारक चंद्र लोकांशी जिव्हाळ्याचा संबंध, संगोपन आणि जनसेवा असलेल्या कामाकडे वळवतो.', hi: 'अमात्यकारक चंद्रमा लोगों से आत्मीय जुड़ाव, देखभाल और जनसेवा वाले काम की ओर ले जाता है।', en: 'A Moon Amatyakaraka draws you to work of care, public contact and nurturing.'}
+  action: {mr: ग्राहकांच्या भावना समजून घेणाऱ्या भूमिकेत स्वतःची चाचणी घ्या., hi: ग्राहकों की भावनाएँ समझने वाली भूमिका में खुद को आज़माएँ।, en: Try a role that asks you to read what clients feel.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.amatyakaraka.mars
+  when: {point: amatyakaraka, value: mars}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'अमात्यकारक मंगळ अभियांत्रिकी, संरक्षण, खेळ किंवा धडाडीच्या तांत्रिक कामाशी जुळतो.', hi: 'अमात्यकारक मंगल अभियांत्रिकी, सुरक्षा, खेल या जोश वाले तकनीकी काम से मेल खाता है।', en: 'Mars as Amatyakaraka suits engineering, security, sport or demanding technical work.'}
+  action: {mr: हातांनी करायचे अवघड तांत्रिक कौशल्य प्रमाणपत्रासह मिळवा., hi: हाथ से किया जाने वाला कठिन तकनीकी कौशल प्रमाणपत्र सहित पाएँ।, en: Earn a certificate in a hands-on technical skill.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.amatyakaraka.mercury
+  when: {point: amatyakaraka, value: mercury}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'अमात्यकारक बुध लेखा, व्यापार, लेखन, संगणक आणि संवादाच्या कामात गती देतो.', hi: 'अमात्यकारक बुध लेखा, व्यापार, लेखन, कंप्यूटर और संवाद के काम में गति देता है।', en: 'A Mercury Amatyakaraka speeds work in accounts, trade, writing, computing and communication.'}
+  action: {mr: आकडेवारी आणि लेखन दोन्ही वापरणारा एक प्रकल्प पूर्ण करा., hi: आँकड़े और लेखन दोनों वाली एक परियोजना पूरी करें।, en: Finish a project that uses both figures and prose.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.amatyakaraka.jupiter
+  when: {point: amatyakaraka, value: jupiter}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'अमात्यकारक गुरू सल्ला, अध्यापन, कायदा आणि धोरणाच्या कामात प्रतिष्ठा देऊ शकतो.', hi: 'अमात्यकारक गुरु सलाह, अध्यापन, कानून और नीति के काम में प्रतिष्ठा दे सकता है।', en: 'Jupiter as Amatyakaraka can bring standing in advice, teaching, law and policy.'}
+  action: {mr: तुमच्या क्षेत्रातील नवशिक्यांना सल्ला देण्याचे तास ठरवा., hi: अपने क्षेत्र के नए लोगों को सलाह देने के घंटे तय करें।, en: Set office hours to advise newcomers in your field.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.amatyakaraka.venus
+  when: {point: amatyakaraka, value: venus}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'अमात्यकारक शुक्र कला, रचना, सौंदर्य, आतिथ्य आणि नातेसंबंधांवर आधारित व्यवसायात फुलतो.', hi: 'अमात्यकारक शुक्र कला, डिज़ाइन, सौंदर्य, आतिथ्य और संबंध-आधारित व्यवसाय में खिलता है।', en: 'A Venus Amatyakaraka thrives in art, design, beauty, hospitality and relationship-based business.'}
+  action: {mr: तुमच्या कलात्मक निवडींचा एक दृश्य संग्रह तयार करा., hi: अपनी कलात्मक पसंद का एक दृश्य संग्रह बनाएँ।, en: Assemble a visual portfolio of your artistic choices.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.amatyakaraka.saturn
+  when: {point: amatyakaraka, value: saturn}
+  polarity: mixed
+  themes: [career]
+  part: null
+  text: {mr: 'अमात्यकारक शनी शिस्त, श्रम, उत्पादन आणि दीर्घकाळ चालणाऱ्या व्यवस्थांमधून हळूहळू यश देतो.', hi: 'अमात्यकारक शनि अनुशासन, श्रम, उत्पादन और लंबी चलने वाली व्यवस्थाओं से धीरे-धीरे सफलता देता है।', en: 'Saturn as Amatyakaraka builds success slowly through discipline, labour, production and long-running systems.'}
+  action: {mr: एका क्षेत्रात तीन वर्षांची सलग योजना आखून टप्पे तपासा., hi: किसी एक क्षेत्र में तीन साल की लगातार योजना बनाकर पड़ाव जाँचें।, en: Make a three-year plan in one field and review its milestones.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.amatyakaraka.rahu
+  when: {point: amatyakaraka, value: rahu}
+  polarity: mixed
+  themes: [career]
+  part: null
+  text: {mr: 'अमात्यकारक राहू नवीन तंत्रज्ञान, परदेशी बाजार आणि रूढ नसलेल्या कामांकडे ओढतो.', hi: 'अमात्यकारक राहु नई तकनीक, विदेशी बाज़ार और लीक से हटकर काम की ओर खींचता है।', en: 'A Rahu Amatyakaraka pulls toward new technology, foreign markets and unconventional work.'}
+  action: {mr: अपरिचित क्षेत्रात उतरण्याआधी पडताळणी आणि नियमपालन पूर्ण करा., hi: अनजान क्षेत्र में उतरने से पहले जाँच और नियम-पालन पूरा करें।, en: Verify claims and meet the regulations before entering unfamiliar ground.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.darakaraka.sun
+  when: {point: darakaraka, value: sun}
+  polarity: mixed
+  themes: [partnership]
+  part: null
+  text: {mr: 'दारकारक सूर्य स्वाभिमानी, प्रतिष्ठेला महत्त्व देणाऱ्या जोडीदाराचा संकेत देतो.', hi: दारकारक सूर्य स्वाभिमानी और प्रतिष्ठा को महत्व देने वाले जीवनसाथी का संकेत देता है।, en: The Sun as Darakaraka points to a proud partner who values standing.}
+  action: {mr: जोडीदाराच्या कर्तृत्वाचे उघड कौतुक करा आणि अहंकाराच्या स्पर्धेत पडू नका., hi: साथी की उपलब्धियों की खुलकर सराहना करें और अहं की होड़ से बचें।, en: Praise your partner's achievements openly and skip contests of ego.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.darakaraka.moon
+  when: {point: darakaraka, value: moon}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: 'दारकारक चंद्र भावनाशील, काळजी घेणाऱ्या जोडीदाराचा संकेत देतो.', hi: दारकारक चंद्रमा भावुक और ख्याल रखने वाले जीवनसाथी का संकेत देता है।, en: 'A Moon Darakaraka points to a sensitive, caring partner.'}
+  action: {mr: रोज काही मिनिटे एकमेकांच्या मनःस्थितीची विचारपूस करा., hi: रोज़ कुछ मिनट एक-दूसरे का हाल और मन पूछें।, en: Check in on each other's mood for a few minutes daily.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.darakaraka.mars
+  when: {point: darakaraka, value: mars}
+  polarity: mixed
+  themes: [partnership]
+  part: null
+  text: {mr: 'दारकारक मंगळ उत्साही, थेट बोलणाऱ्या आणि कधी तापट जोडीदाराचा संकेत देतो.', hi: 'दारकारक मंगल जोशीले, सीधे बोलने वाले और कभी तीखे जीवनसाथी का संकेत देता है।', en: 'Mars as Darakaraka suggests an energetic, direct and sometimes fiery partner.'}
+  action: {mr: मतभेद झाल्यास आधी थंड व्हा आणि एकत्र व्यायाम किंवा खेळ निवडा., hi: मतभेद में पहले शांत हों और साथ कोई खेल या व्यायाम चुनें।, en: Cool off before disputes and share a sport or workout.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.darakaraka.mercury
+  when: {point: darakaraka, value: mercury}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: 'दारकारक बुध बुद्धिमान, गप्पिष्ट आणि विनोदी जोडीदाराचा संकेत देतो.', hi: 'दारकारक बुध बुद्धिमान, बातूनी और हँसमुख जीवनसाथी का संकेत देता है।', en: 'A Mercury Darakaraka suggests a bright, talkative, witty partner.'}
+  action: {mr: महत्त्वाच्या विषयांसाठी दर आठवड्याला निवांत चर्चा ठेवा., hi: अहम विषयों के लिए हर सप्ताह इत्मीनान की बातचीत रखें।, en: Hold a relaxed weekly talk on the matters that count.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.darakaraka.jupiter
+  when: {point: darakaraka, value: jupiter}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: 'दारकारक गुरू सुज्ञ, मूल्यनिष्ठ आणि आधार देणाऱ्या जोडीदाराचा संकेत देतो.', hi: 'दारकारक गुरु समझदार, मूल्यनिष्ठ और सहारा देने वाले जीवनसाथी का संकेत देता है।', en: 'Jupiter as Darakaraka suggests a wise, principled and supportive partner.'}
+  action: {mr: निर्णयांत जोडीदाराचा सल्ला घ्या आणि एकत्र काही नवे शिका., hi: निर्णयों में साथी की सलाह लें और साथ कुछ नया सीखें।, en: Seek your partner's counsel and learn something new together.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.darakaraka.venus
+  when: {point: darakaraka, value: venus}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: 'दारकारक शुक्र आकर्षक, रसिक आणि सौंदर्यप्रिय जोडीदाराचा संकेत देतो.', hi: 'दारकारक शुक्र आकर्षक, रसिक और सौंदर्य-प्रेमी जीवनसाथी का संकेत देता है।', en: 'A Venus Darakaraka points to an attractive, appreciative partner with a feel for beauty.'}
+  action: {mr: 'महिन्यातून एकदा कला, संगीत किंवा फिरण्याचा खास वेळ ठेवा.', hi: 'महीने में एक बार कला, संगीत या सैर का विशेष समय रखें।', en: 'Keep a monthly date for art, music or an outing.'}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.darakaraka.saturn
+  when: {point: darakaraka, value: saturn}
+  polarity: mixed
+  themes: [partnership]
+  part: null
+  text: {mr: 'दारकारक शनी गंभीर, जबाबदार आणि वयाने वा अनुभवाने प्रौढ जोडीदाराचा संकेत देतो.', hi: 'दारकारक शनि गंभीर, जिम्मेदार और उम्र या अनुभव में परिपक्व जीवनसाथी का संकेत देता है।', en: 'Saturn as Darakaraka suggests a serious, responsible partner, mature in age or experience.'}
+  action: {mr: नात्याला वेळ द्या आणि घरकामाची वाटणी स्पष्ट ठेवा., hi: रिश्ते को समय दें और घर के काम का बँटवारा साफ़ रखें।, en: Give the bond time and share household duties clearly.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}
+- id: jm.darakaraka.rahu
+  when: {point: darakaraka, value: rahu}
+  polarity: mixed
+  themes: [partnership]
+  part: null
+  text: {mr: 'दारकारक राहू वेगळ्या पार्श्वभूमीचा, महत्त्वाकांक्षी किंवा अपारंपरिक जोडीदार सुचवतो.', hi: 'दारकारक राहु अलग पृष्ठभूमि के, महत्वाकांक्षी या लीक से हटकर जीवनसाथी का सुझाव देता है।', en: A Rahu Darakaraka suggests an ambitious or unconventional partner from a different background.}
+  action: {mr: घाई न करता ओळख पूर्ण पडताळा आणि कुटुंबांशी मोकळेपणाने बोला., hi: 'जल्दी न करें, पूरी जानकारी परखें और परिवारों से खुलकर बात करें।', en: Do not rush; verify details and talk openly with both families.}
+  source: {work: Jaimini tradition (planet's natural significations), chapter: null, verses: null, url: null, status: unverified}

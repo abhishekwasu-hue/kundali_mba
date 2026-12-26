@@ -1,0 +1,1153 @@
+# Lord of house X in house Y. Paraphrase of BPHS ch. 24; mixed results: docs/modules/depth.md.
+- id: bl.01.01
+  when: {lord_of: 1, in_house: 1}
+  polarity: good
+  themes: [self]
+  part: null
+  text: {mr: लग्नेश लग्नातच असल्याने तुमची ऊर्जा आणि पुढाकार स्वतःच्या बळावर उभे राहतात; मन मात्र पटकन एका गोष्टीवरून दुसरीकडे धावू शकते., hi: 'लग्नेश लग्न में ही होने से आपकी ऊर्जा और पहल अपने दम पर खड़ी होती है, हालाँकि मन जल्दी एक बात से दूसरी पर दौड़ सकता है।', en: 'With the lagna lord in the first house, your vitality and initiative rest on your own effort, though attention may jump quickly between things.'}
+  action: {mr: महिन्याचे एक मुख्य ध्येय लिहा आणि ते पूर्ण होईपर्यंत नवीन काम जोडू नका., hi: महीने का एक मुख्य लक्ष्य लिखें और उसके पूरा होने तक नया काम न जोड़ें।, en: Write down one main goal for the month and add nothing new until it is done.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '1', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.02
+  when: {lord_of: 1, in_house: 2}
+  polarity: good
+  themes: [self, wealth]
+  part: null
+  text: {mr: स्वतःचे गुण आणि ज्ञान कमाईत बदलण्याची क्षमता हा तुमचा आधार आहे; मान आणि कौटुंबिक सुख त्यातून वाढू शकते., hi: 'अपने गुण और ज्ञान को कमाई में बदलने की क्षमता आपका आधार है, और इसी से सम्मान तथा पारिवारिक सुख बढ़ सकता है।', en: 'Your self is tied to earning and learning, so your qualities can turn into income, respect and family comfort.'}
+  action: {mr: तुमचे कोणते कौशल्य उत्पन्न देते ते तपासा आणि त्याच्या सरावाला आठवड्यात ठरावीक तास द्या., hi: देखें कि आपका कौन सा कौशल आय देता है और हर सप्ताह उसके अभ्यास के तय घंटे रखें।, en: Identify the skill that brings money and give it fixed practice hours each week.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '2', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.03
+  when: {lord_of: 1, in_house: 3}
+  polarity: good
+  themes: [self, effort]
+  part: null
+  text: {mr: धाडस आणि स्वतःचे प्रयत्न ही तुमची ओळख ठरू शकते; बुद्धी आणि आत्मविश्वासाच्या जोरावर तुम्ही पुढे सरकता., hi: साहस और अपना प्रयास आपकी पहचान बन सकते हैं; बुद्धि और आत्मविश्वास के बल पर आप आगे बढ़ते हैं।, en: 'Courage and self-effort can define you, with intelligence and confidence carrying you forward.'}
+  action: {mr: एखादी टाळलेली चर्चा किंवा प्रस्ताव या आठवड्यात स्वतः पुढे होऊन मांडा., hi: टाली हुई कोई बातचीत या प्रस्ताव इस सप्ताह खुद आगे बढ़कर रखें।, en: Raise one postponed proposal or conversation yourself this week.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '3', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.04
+  when: {lord_of: 1, in_house: 4}
+  polarity: good
+  themes: [self, home]
+  part: null
+  text: {mr: 'घर, आई-वडील आणि भावंडे यांचा आधार तुमच्या स्वभावाचा पाया आहे; त्यातून आकर्षक आणि सद्गुणी वर्तन दिसते.', hi: 'घर, माता-पिता और भाई-बहनों का सहारा आपके स्वभाव की नींव है, जिससे आपका व्यवहार सौम्य और गुणी दिखता है।', en: 'Support from parents, siblings and home forms your base, and it shows as a pleasant, principled manner.'}
+  action: {mr: घरातल्या मोठ्यांसाठी आठवड्यातील एक संध्याकाळ मोकळी ठेवा., hi: घर के बड़ों के लिए सप्ताह की एक शाम खाली रखें।, en: Keep one evening a week free for the elders at home.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '4', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.05
+  when: {lord_of: 1, in_house: 5}
+  polarity: mixed
+  themes: [self, children]
+  part: null
+  text: {mr: सर्जनशीलता आणि सन्मान तुमच्याकडे येतात; राग चढल्यास मुलांशी किंवा शिष्यांशी संवाद कडक होऊ शकतो., hi: 'रचनात्मकता और सम्मान आपकी ओर आते हैं, पर गुस्सा आने पर बच्चों या शिष्यों से बातचीत कड़ी हो सकती है।', en: 'Creativity and recognition come your way, while quick temper can sharpen talk with children or students.'}
+  action: {mr: प्रतिक्रिया देण्याआधी थोडा वेळ थांबून मगच मत सांगा., hi: 'प्रतिक्रिया देने से पहले थोड़ा रुकें, फिर राय रखें।', en: 'Pause briefly before reacting, then give your view.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '5', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.06
+  when: {lord_of: 1, in_house: 6}
+  polarity: care
+  themes: [self, obstacles]
+  part: null
+  text: {mr: 'विरोध, स्पर्धा आणि शारीरिक ताण यांना तुम्हाला अनेकदा स्वतः सामोरे जावे लागू शकते; शिस्त हे तुमचे संरक्षण आहे.', hi: 'विरोध, प्रतिस्पर्धा और शारीरिक थकान से आपको अक्सर खुद निपटना पड़ सकता है; अनुशासन ही आपकी ढाल है।', en: 'Opposition, competition and physical strain may fall to you personally, so discipline is your shield.'}
+  action: {mr: 'झोप, जेवण आणि कामाचे तास यांचे वेळापत्रक लिहून ठेवा आणि वाद लेखी नोंदीसह हाताळा.', hi: 'नींद, भोजन और काम के घंटों की तालिका बनाएँ और विवादों को लिखित रिकॉर्ड के साथ सँभालें।', en: 'Keep a written schedule for sleep, meals and work, and handle disputes with records.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '6', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.07
+  when: {lord_of: 1, in_house: 7}
+  polarity: mixed
+  themes: [self, partnership]
+  part: null
+  text: {mr: तुमचे लक्ष जोडीदार आणि लोकव्यवहाराकडे वळते; भटकंती किंवा अस्थिरता वाटली तरी ग्रह बलवान असल्यास मोठी पदेही मिळू शकतात., hi: आपका ध्यान जीवनसाथी और लोक-व्यवहार की ओर जाता है; भटकाव लगे तब भी ग्रह बलवान होने पर बड़ा पद मिल सकता है।, en: 'Your self turns toward partners and public dealings; restlessness is possible, yet a strong lord can lift you to high position.'}
+  action: {mr: महत्त्वाच्या भागीदारीतील जबाबदाऱ्या आधी स्पष्ट लिहून घ्या., hi: किसी भी अहम साझेदारी की जिम्मेदारियाँ पहले साफ़ लिख लें।, en: Put the duties of any important partnership in writing first.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '7', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.08
+  when: {lord_of: 1, in_house: 8}
+  polarity: care
+  themes: [self, change]
+  part: null
+  text: {mr: 'अभ्यासू आणि शोधक वृत्ती ही ताकद आहे, पण चटकन येणारा राग, जोखमीचा खेळ आणि चुकीच्या संगतीपासून सावध राहणे उपयोगी ठरेल.', hi: 'गहन अध्ययन और खोज की वृत्ति आपकी ताकत है, पर तुरंत आने वाले गुस्से, जुए जैसे जोखिम और गलत संगति से सावधानी काम आएगी।', en: 'A deep, investigative mind is your asset, while temper, gambling-like risks and poor company call for care.'}
+  action: {mr: जोखमीचा कोणताही निर्णय एक रात्र थांबवून विश्वासू व्यक्तीला दाखवा., hi: जोखिम वाला हर निर्णय एक रात रोककर किसी भरोसेमंद व्यक्ति को दिखाएँ।, en: Sleep on any risky decision and show it to someone you trust.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '8', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.09
+  when: {lord_of: 1, in_house: 9}
+  polarity: good
+  themes: [self, fortune]
+  part: null
+  text: {mr: 'भाग्य, मार्गदर्शक आणि कुटुंब यांची साथ तुमच्यासोबत राहते; बोलण्यातील कौशल्याने लोक जवळ येतात.', hi: 'भाग्य, मार्गदर्शकों और परिवार का साथ आपके साथ रहता है, और बोलने की कुशलता से लोग जुड़ते हैं।', en: 'Fortune, mentors and family stand with you, and your way of speaking draws people close.'}
+  action: {mr: ज्येष्ठ मार्गदर्शकाशी महिन्यातून एकदा बोलून दिशा तपासा., hi: महीने में एक बार किसी वरिष्ठ मार्गदर्शक से बात करके अपनी दिशा जाँचें।, en: Check your direction with a senior mentor once a month.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '9', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.10
+  when: {lord_of: 1, in_house: 10}
+  polarity: good
+  themes: [self, career]
+  part: null
+  text: {mr: 'कर्मक्षेत्रात स्वकष्टाने नाव, मान आणि संपत्ती उभी करण्याची शक्यता प्रबळ आहे.', hi: 'कार्यक्षेत्र में अपनी मेहनत से नाम, सम्मान और संपत्ति बनाने की संभावना प्रबल है।', en: 'Self-earned wealth, reputation and honour through your profession are strongly indicated.'}
+  action: {mr: तुमच्या कामातील पूर्ण झालेल्या गोष्टींची यादी ठेवा आणि वरिष्ठांसमोर ती मांडा., hi: अपने पूरे किए कामों की सूची रखें और वरिष्ठों के सामने उसे प्रस्तुत करें।, en: Keep a record of completed work and present it to seniors.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '10', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.11
+  when: {lord_of: 1, in_house: 11}
+  polarity: good
+  themes: [self, gains]
+  part: null
+  text: {mr: 'लाभ, ओळखी आणि कीर्ती तुमच्या व्यक्तिमत्त्वाशी जोडलेली आहेत; इच्छा पूर्ण होण्यासाठी सातत्य फळ देते.', hi: 'लाभ, पहचान और यश आपके व्यक्तित्व से जुड़े हैं; निरंतरता से इच्छाएँ पूरी होने की राह बनती है।', en: 'Gains, contacts and good name are linked to your personality, and consistency helps wishes materialise.'}
+  action: {mr: उत्पन्नाचे स्रोत आणि मदत करणारे संपर्क यांची यादी दर तीन महिन्यांनी अद्ययावत करा., hi: आय के स्रोत और मददगार संपर्कों की सूची हर तीन महीने में ताज़ा करें।, en: Refresh a list of income sources and helpful contacts every quarter.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '11', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.01.12
+  when: {lord_of: 1, in_house: 12}
+  polarity: care
+  themes: [self, expenses]
+  part: null
+  text: {mr: 'तुमची ऊर्जा आणि पैसा विखुरण्याकडे झुकू शकतात, विशेषतः शुभ आधार नसल्यास; एकांत आणि दूरदेशाची कामे मात्र अर्थपूर्ण ठरू शकतात.', hi: 'आपकी ऊर्जा और धन बिखरने की ओर झुक सकते हैं, खासकर शुभ सहारा न हो तो; पर एकांत या दूर देश के काम सार्थक हो सकते हैं।', en: 'Energy and money may scatter, especially without benefic support, though quiet or faraway work can be meaningful.'}
+  action: {mr: खर्च लिहून ठेवा आणि विश्रांतीचा दिवस आधीच ठरवा., hi: खर्च लिखते रहें और आराम का दिन पहले से तय करें।, en: Track spending and book a rest day in advance.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '12', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.01
+  when: {lord_of: 2, in_house: 1}
+  polarity: mixed
+  themes: [wealth, self]
+  part: null
+  text: {mr: कमाई आणि संतती यांची साथ स्वतःच्या व्यक्तिमत्त्वाशी जोडलेली आहे; कुटुंबाशी कठोर वागणे मात्र अंतर निर्माण करू शकते., hi: 'धन और संतान का साथ आपके व्यक्तित्व से जुड़ा है, पर परिवार के साथ कठोरता दूरी पैदा कर सकती है।', en: 'Money and children are tied to your own drive, while hardness toward family can create distance.'}
+  action: {mr: घरातील पैशांविषयी बोलताना आधी समोरच्याचे म्हणणे ऐकून घ्या., hi: घर में पैसों की बात करते समय पहले सामने वाले को सुनें।, en: 'In money talks at home, listen fully before answering.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '13', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.02
+  when: {lord_of: 2, in_house: 2}
+  polarity: mixed
+  themes: [wealth]
+  part: null
+  text: {mr: धनसंचय आणि स्वाभिमान दोन्ही ठळक आहेत; भागीदारीत अहंकार आला तर नाती गुंतागुंतीची होऊ शकतात., hi: 'धन-संचय और स्वाभिमान दोनों प्रमुख हैं, पर रिश्तों में अहं आ जाए तो उलझन बढ़ सकती है।', en: 'Accumulation and pride are both strong, and ego may complicate close relationships.'}
+  action: {mr: बचतीची ठरावीक रक्कम महिन्याच्या सुरुवातीलाच बाजूला काढा आणि घरच्यांसोबत निर्णय वाटून घ्या., hi: बचत की तय रकम महीने की शुरुआत में ही अलग रखें और घर के निर्णय साझा करें।, en: Set aside a fixed saving at the start of each month and share household decisions.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '14', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.03
+  when: {lord_of: 2, in_house: 3}
+  polarity: mixed
+  themes: [wealth, effort]
+  part: null
+  text: {mr: 'धाडस आणि शहाणपणाने तुम्ही कमावता; शुभ साथ असल्यास सद्गुण वाढतात, अशुभ साथीत पारंपरिक मूल्यांपासून दूर जाण्याची ओढ येऊ शकते.', hi: 'साहस और समझदारी से आप कमाते हैं; शुभ साथ से गुण बढ़ते हैं, जबकि पाप-प्रभाव में परंपरागत मूल्यों से हटने का मन हो सकता है।', en: 'Valour and sense earn for you; good company strengthens virtue, while harsh influence may pull you from your values.'}
+  action: {mr: 'लेखन, विक्री किंवा संवादावर आधारित उत्पन्नाचा एक छोटा प्रयोग करा.', hi: 'लेखन, बिक्री या संवाद पर आधारित आय का एक छोटा प्रयोग करें।', en: 'Try one small income experiment based on writing, selling or speaking.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '15', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.04
+  when: {lord_of: 2, in_house: 4}
+  polarity: good
+  themes: [wealth, home]
+  part: null
+  text: {mr: 'घर, जमीन आणि कौटुंबिक संपत्तीच्या मार्गाने धन साठण्याची चांगली शक्यता आहे.', hi: 'घर, भूमि और पारिवारिक संपत्ति के रास्ते धन जुड़ने की अच्छी संभावना है।', en: 'Wealth may gather through home, land and family assets.'}
+  action: {mr: घर किंवा जमिनीशी संबंधित कागदपत्रे एका ठिकाणी व्यवस्थित लावा., hi: घर या ज़मीन से जुड़े कागज़ एक जगह व्यवस्थित रखें।, en: Keep all property papers filed in one place.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '16', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.05
+  when: {lord_of: 2, in_house: 5}
+  polarity: good
+  themes: [wealth, children]
+  part: null
+  text: {mr: 'बुद्धी आणि नव्या कल्पनांतून संपत्ती वाढते, आणि पुढच्या पिढीतही कमावण्याची जिद्द दिसू शकते.', hi: 'बुद्धि और नए विचारों से धन बढ़ता है, और अगली पीढ़ी में भी कमाने की लगन दिख सकती है।', en: 'Intellect and ideas build wealth, and the next generation may share the drive to earn.'}
+  action: {mr: मुलांसोबत किंवा विद्यार्थ्यांसोबत साध्या बजेटची सवय सुरू करा., hi: बच्चों या विद्यार्थियों के साथ सादा बजट बनाने की आदत शुरू करें।, en: Start a simple budgeting habit with your children or students.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '17', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.06
+  when: {lord_of: 2, in_house: 6}
+  polarity: care
+  themes: [wealth, obstacles]
+  part: null
+  text: {mr: स्पर्धा आणि विरोधकांकडूनही धन येऊ शकते; मात्र कठोर प्रभाव असल्यास त्यांच्यामुळे नुकसान होण्याचीही शक्यता राहते., hi: 'प्रतिस्पर्धा और विरोधियों के माध्यम से भी धन आ सकता है, पर कठोर प्रभाव हो तो उन्हीं से हानि की आशंका रहती है।', en: 'Rivalry can bring money, but under harsh influence the same opponents can cost you.'}
+  action: {mr: 'उधारी, करार आणि देणी-घेणी लेखी ठेवा आणि वसुलीच्या तारखा नोंदवा.', hi: 'उधार, अनुबंध और लेन-देन लिखित रखें तथा वसूली की तारीखें दर्ज करें।', en: 'Keep loans, contracts and dues in writing with their dates.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '18', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.07
+  when: {lord_of: 2, in_house: 7}
+  polarity: care
+  themes: [wealth, partnership]
+  part: null
+  text: {mr: 'धन आणि भागीदारी एकमेकांत गुंफलेले आहेत; सेवा किंवा सल्ल्याच्या कामात यश मिळू शकते, पण नातेसंबंधातील निष्ठेकडे जागरूक राहावे लागेल.', hi: 'धन और साझेदारी आपस में गुँथे हैं; सेवा या परामर्श के काम में सफलता मिल सकती है, पर रिश्तों में निष्ठा के प्रति सजग रहना होगा।', en: 'Wealth and partnership are intertwined; advisory or healing-type service can pay, while loyalty in relationships deserves attention.'}
+  action: {mr: जोडीदारासोबत पैशांचे अधिकार आणि मर्यादा स्पष्टपणे ठरवा., hi: जीवनसाथी के साथ पैसों के अधिकार और सीमाएँ साफ़ तय करें।, en: Agree clear money rights and limits with your partner.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '19', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.08
+  when: {lord_of: 2, in_house: 8}
+  polarity: mixed
+  themes: [wealth, change]
+  part: null
+  text: {mr: 'जमीन आणि साठवलेली संपत्ती भरपूर मिळू शकते, पण दांपत्य सुख आणि मोठ्या भावंडांशी नाते जपावे लागते.', hi: 'भूमि और संचित धन अच्छा मिल सकता है, पर दांपत्य सुख और बड़े भाई-बहन से संबंध को सँभालना पड़ता है।', en: 'Land and stored wealth can be ample, though marital ease and ties with elder siblings need tending.'}
+  action: {mr: वारसा किंवा सामायिक मालमत्तेचे हिशेब कुटुंबासमोर उघड ठेवा., hi: विरासत या साझा संपत्ति का हिसाब परिवार के सामने खुला रखें।, en: Keep accounts of inherited or shared property open to the family.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '20', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.09
+  when: {lord_of: 2, in_house: 9}
+  polarity: good
+  themes: [wealth, fortune]
+  part: null
+  text: {mr: कष्ट आणि कौशल्यातून भाग्यशाली संपत्ती मिळते; सुरुवातीच्या अडचणींनंतर आयुष्य अधिक सुखद होऊ शकते., hi: 'मेहनत और कौशल से भाग्यशाली धन मिलता है, और शुरुआती अड़चनों के बाद जीवन अधिक सुखद हो सकता है।', en: 'Diligence and skill bring fortunate wealth, and life can grow easier after an early struggle.'}
+  action: {mr: 'कमाईतील एक भाग शिक्षण, प्रवास किंवा दानासाठी आधीच राखून ठेवा.', hi: 'आय का एक हिस्सा पढ़ाई, यात्रा या दान के लिए पहले से अलग रखें।', en: 'Reserve part of your income in advance for study, travel or giving.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '21', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.10
+  when: {lord_of: 2, in_house: 10}
+  polarity: good
+  themes: [wealth, career]
+  part: null
+  text: {mr: कामाच्या क्षेत्रात ज्ञान आणि मान यांच्या जोडीने भरीव कमाई होऊ शकते; कामाच्या गडबडीत मुलांकडे दुर्लक्ष होऊ शकते., hi: 'कार्यक्षेत्र में विद्या और सम्मान के साथ अच्छी कमाई हो सकती है, पर काम की व्यस्तता में संतान पर ध्यान घट सकता है।', en: 'Profession, learning and honour can yield solid income, yet busyness may crowd out time with children.'}
+  action: {mr: कामाचे तास संपल्यावर घरासाठी ठरलेला वेळ कॅलेंडरमध्ये लिहा., hi: काम के बाद घर के लिए तय समय कैलेंडर में लिखें।, en: Block out a fixed home hour in your calendar after work.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '22', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.11
+  when: {lord_of: 2, in_house: 11}
+  polarity: good
+  themes: [wealth, gains]
+  part: null
+  text: {mr: साठलेले धन आणि नवीन लाभ एकमेकांना पूरक ठरतात; मेहनतीने नाव आणि समृद्धी वाढते., hi: संचित धन और नए लाभ एक-दूसरे को बढ़ाते हैं; परिश्रम से नाम और समृद्धि दोनों बढ़ते हैं।, en: 'Stored money and fresh gains feed each other, and steady work brings name and prosperity.'}
+  action: {mr: दर महिन्याला नफ्याचा हिस्सा दीर्घकालीन बचतीत हलवा., hi: हर महीने लाभ का एक भाग दीर्घकालीन बचत में डालें।, en: Move part of each month's surplus into long-term savings.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '23', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.02.12
+  when: {lord_of: 2, in_house: 12}
+  polarity: care
+  themes: [wealth, expenses]
+  part: null
+  text: {mr: साहसी निर्णय आणि खर्च यांमुळे बचत टिकवणे कठीण वाटू शकते; इतरांच्या पैशावर अवलंबणे टाळणे हिताचे., hi: साहसी निर्णयों और खर्च के कारण बचत टिकाना कठिन लग सकता है; दूसरों के पैसे पर निर्भरता से बचना हितकर है।, en: 'Bold moves and outgo can make savings hard to hold, and leaning on others'' money is best avoided.'}
+  action: {mr: मोठ्या खर्चापूर्वी दोन पर्याय लिहून तुलना करा आणि आपत्कालीन निधी वेगळा ठेवा., hi: बड़े खर्च से पहले दो विकल्प लिखकर तुलना करें और आपात निधि अलग रखें।, en: Compare two written options before a large expense and keep a separate emergency fund.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '24', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.01
+  when: {lord_of: 3, in_house: 1}
+  polarity: good
+  themes: [effort, self]
+  part: null
+  text: {mr: 'स्वतःच्या कष्टाने धन मिळवण्याची वृत्ती, धाडस आणि व्यवहारी बुद्धी तुमच्यात आहे, औपचारिक शिक्षण कमी वाटले तरी.', hi: 'अपनी मेहनत से धन पाने की आदत, साहस और व्यावहारिक बुद्धि आपमें है, भले औपचारिक पढ़ाई कम लगे।', en: 'You tend to make your own money through nerve and practical wit, even where formal study feels thin.'}
+  action: {mr: अनुभवातून शिकलेल्या गोष्टी नोंदवून एखादा लहान अभ्यासक्रम पूर्ण करा., hi: अनुभव से सीखी बातें लिखें और कोई छोटा पाठ्यक्रम पूरा करें।, en: Note what experience has taught you and finish one short course.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '25', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.02
+  when: {lord_of: 3, in_house: 2}
+  polarity: care
+  themes: [effort, wealth]
+  part: null
+  text: {mr: प्रयत्न कमी पडू लागले तर आनंद आणि धाडस मंदावतात; दुसऱ्याच्या संपत्तीकडे पाहण्यापेक्षा स्वतःची कमाई वाढवणे हिताचे., hi: प्रयास ढीला पड़े तो उत्साह और साहस घट सकते हैं; दूसरों की संपत्ति देखने से अपनी कमाई बढ़ाना बेहतर है।, en: 'When effort slackens, cheer and courage fade; building your own earnings serves better than eyeing what others hold.'}
+  action: {mr: रोज एक छोटे पण अवघड काम सकाळीच पूर्ण करा., hi: हर सुबह एक छोटा पर कठिन काम पहले निपटाएँ।, en: Finish one small but hard task first thing each day.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '26', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.03
+  when: {lord_of: 3, in_house: 3}
+  polarity: good
+  themes: [effort]
+  part: null
+  text: {mr: 'भावंडांचा आधार, धाडस आणि आनंदी स्वभाव तुम्हाला धन आणि कुटुंबसुख देऊ शकतात.', hi: 'भाई-बहनों का सहारा, साहस और प्रसन्न स्वभाव आपको धन और पारिवारिक सुख दे सकते हैं।', en: 'Brothers, sisters and your own courage support a cheerful life with resources and family joy.'}
+  action: {mr: भावंडांसोबत एखादा सामायिक उपक्रम किंवा सहल ठरवा., hi: भाई-बहनों के साथ कोई साझा काम या यात्रा तय करें।, en: Plan a shared project or outing with your siblings.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '27', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.04
+  when: {lord_of: 3, in_house: 4}
+  polarity: mixed
+  themes: [effort, home]
+  part: null
+  text: {mr: 'घरसुख, संपत्ती आणि हुशारी मिळते; जोडीदाराच्या स्वभावाशी जुळवून घेण्यास मात्र संयम लागू शकतो.', hi: 'घर का सुख, संपत्ति और चतुराई मिलती है, पर जीवनसाथी के स्वभाव से तालमेल बिठाने में धैर्य लग सकता है।', en: 'Home comfort, means and cleverness are present, while adjusting to a partner''s temperament may take patience.'}
+  action: {mr: घरात मतभेद झाल्यास दोघांनी शांत वेळ ठरवून बोलावे., hi: घर में मतभेद हो तो दोनों शांत समय तय करके बात करें।, en: 'When you disagree at home, agree on a calm hour to talk.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '28', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.05
+  when: {lord_of: 3, in_house: 5}
+  polarity: mixed
+  themes: [effort, children]
+  part: null
+  text: {mr: संतती आणि सद्गुण यांची साथ राहते; मात्र कठोर प्रभाव असल्यास जोडीदाराचा स्वभाव तीव्र वाटू शकतो., hi: 'संतान और सद्गुणों का साथ रहता है, पर कठोर प्रभाव हो तो जीवनसाथी का स्वभाव तेज़ लग सकता है।', en: 'Children and good qualities are supported, though under harsh influence a partner may seem forceful.'}
+  action: {mr: कलेचा किंवा खेळाचा एखादा छंद कुटुंबासोबत जोपासा., hi: कोई कला या खेल का शौक परिवार के साथ निभाएँ।, en: Take up an art or game together as a family.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '29', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.06
+  when: {lord_of: 3, in_house: 6}
+  polarity: care
+  themes: [effort, obstacles]
+  part: null
+  text: {mr: 'भावंडांशी वा मामाकडील मंडळींशी नाते असमान राहू शकते, पण स्पर्धेतून आर्थिक बळ मिळते.', hi: 'भाई-बहनों से तनाव या ननिहाल से असमान संबंध हो सकते हैं, पर प्रतिस्पर्धा से आर्थिक मज़बूती मिलती है।', en: 'Friction with siblings is possible and ties on the maternal side uneven, yet competition builds your finances.'}
+  action: {mr: भावंडांसोबतचे आर्थिक व्यवहार वेगळे आणि लेखी ठेवा., hi: भाई-बहनों के साथ पैसों का लेन-देन अलग और लिखित रखें।, en: Keep money matters with siblings separate and written.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '30', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.07
+  when: {lord_of: 3, in_house: 7}
+  polarity: mixed
+  themes: [effort, partnership]
+  part: null
+  text: {mr: बालपण कष्टाचे वाटले तरी आयुष्याच्या उत्तरार्धात सुख वाढू शकते; अधिकाऱ्यांची सेवा किंवा सार्वजनिक काम आवडते., hi: 'बचपन में संघर्ष लगा हो तब भी बाद के वर्षों में सुख बढ़ सकता है, और प्रशासन या सार्वजनिक सेवा में रुचि रहती है।', en: 'Early years may feel hard, but ease can grow later, with a liking for service to authority or the public.'}
+  action: {mr: भागीदारासोबत दीर्घ मुदतीचे ध्येय ठरवून दरवर्षी आढावा घ्या., hi: साथी के साथ लंबी अवधि का लक्ष्य तय करें और हर वर्ष समीक्षा करें।, en: Set a long-range goal with your partner and review it yearly.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '31', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.08
+  when: {lord_of: 3, in_house: 8}
+  polarity: care
+  themes: [effort, change]
+  part: null
+  text: {mr: दुसऱ्यांच्या सेवेतून उपजीविका आणि गुप्त अडथळे यांचा अनुभव येऊ शकतो; प्रामाणिकपणा आणि सावधगिरी हीच खरी ढाल आहे., hi: दूसरों की सेवा से जीविका और छिपी अड़चनों का अनुभव हो सकता है; ईमानदारी और सतर्कता आपकी असली ढाल हैं।, en: 'Livelihood through serving others and hidden obstacles may test you, and honesty with alertness is the safeguard.'}
+  action: {mr: कामाच्या अटी आणि जबाबदाऱ्या लेखी घ्या आणि कोणताही संशयास्पद व्यवहार नाकारा., hi: काम की शर्तें लिखित लें और कोई भी संदिग्ध लेन-देन ठुकराएँ।, en: Get work terms in writing and refuse any doubtful dealing.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '32', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.09
+  when: {lord_of: 3, in_house: 9}
+  polarity: mixed
+  themes: [effort, fortune]
+  part: null
+  text: {mr: जोडीदारामार्फत भाग्य उघडू शकते आणि संततीसुख मिळते; वडिलांशी भावनिक अंतर पडू देऊ नका., hi: 'जीवनसाथी के ज़रिए भाग्य खुल सकता है और संतान-सुख मिलता है, पर पिता से भावनात्मक दूरी न बढ़ने दें।', en: 'Fortune can open through your partner, with joy from children, while the bond with your father needs warmth.'}
+  action: {mr: वडील किंवा वडीलधाऱ्यांशी महिन्यातून दोनदा निवांत संवाद साधा., hi: पिता या बुज़ुर्गों से महीने में दो बार इत्मीनान से बात करें।, en: Have two unhurried talks a month with your father or an elder.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '33', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.10
+  when: {lord_of: 3, in_house: 10}
+  polarity: mixed
+  themes: [effort, career]
+  part: null
+  text: {mr: स्वकष्टाने जमीन आणि सुखसोयी मिळवण्याची ताकद आहे; चुकीच्या संगतीपासून अंतर राखणे प्रतिष्ठेसाठी महत्त्वाचे., hi: अपनी मेहनत से भूमि और सुख-सुविधाएँ पाने की क्षमता है; प्रतिष्ठा के लिए गलत संगति से दूरी ज़रूरी है।, en: 'Your own drive can win property and comforts, and keeping clear of poor company protects your standing.'}
+  action: {mr: कामातील सहकारी आणि भागीदार निवडताना त्यांचा पूर्वानुभव तपासा., hi: सहकर्मी और साझेदार चुनते समय उनका पिछला रिकॉर्ड जाँचें।, en: Check the track record of anyone before partnering at work.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '34', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.11
+  when: {lord_of: 3, in_house: 11}
+  polarity: good
+  themes: [effort, gains]
+  part: null
+  text: {mr: 'व्यापारात लाभ, धाडस आणि तल्लख बुद्धी दिसते; पुस्तकी शिक्षणापेक्षा व्यवहारज्ञान पुढे नेते.', hi: 'व्यापार में लाभ, साहस और तेज़ बुद्धि दिखती है; किताबी पढ़ाई से अधिक व्यावहारिक ज्ञान आगे ले जाता है।', en: 'Trade tends to reward you, with street sense and daring counting for more than book learning.'}
+  action: {mr: विक्री किंवा सौद्यांचा हिशेब रोज ठेवून कोणती कृती नफा देते ते शोधा., hi: रोज़ बिक्री या सौदों का हिसाब रखें और पहचानें कि कौन सा कदम लाभ देता है।, en: Log each day's deals to learn which actions pay.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '35', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.03.12
+  when: {lord_of: 3, in_house: 12}
+  polarity: care
+  themes: [effort, expenses]
+  part: null
+  text: {mr: खर्च चुकीच्या दिशेने जाऊ शकतो आणि वडिलांशी मतभेद संभवतात; स्त्रीसहकारी किंवा जोडीदाराची साथ नशीब उघडू शकते., hi: खर्च गलत दिशा में जा सकता है और पिता से मतभेद संभव हैं; किसी महिला सहयोगी या जीवनसाथी का साथ भाग्य खोल सकता है।, en: 'Outgo can drift the wrong way and views may clash with your father, while a woman''s support can turn luck.'}
+  action: {mr: प्रत्येक मोठ्या खर्चाचा उद्देश लिहा आणि जोडीदाराचा सल्ला घ्या., hi: हर बड़े खर्च का उद्देश्य लिखें और जीवनसाथी की सलाह लें।, en: Write the purpose of each big expense and ask your partner's view.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '36', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.01
+  when: {lord_of: 4, in_house: 1}
+  polarity: good
+  themes: [home, self]
+  part: null
+  text: {mr: 'विद्या, सद्गुण, जमीन, वाहन आणि आईचे प्रेम हे तुमच्या व्यक्तिमत्त्वाला समृद्ध करणारे घटक आहेत.', hi: 'विद्या, सद्गुण, भूमि, वाहन और माता का स्नेह आपके व्यक्तित्व को समृद्ध करने वाले तत्व हैं।', en: 'Learning, virtue, property, vehicles and a mother''s affection enrich your personality.'}
+  action: {mr: घरात अभ्यासासाठी एक शांत कोपरा तयार करून रोज वापरा., hi: घर में पढ़ने का एक शांत कोना बनाकर रोज़ उसका उपयोग करें।, en: Set up a quiet study corner at home and use it daily.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '37', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.02
+  when: {lord_of: 4, in_house: 2}
+  polarity: good
+  themes: [home, wealth]
+  part: null
+  text: {mr: 'सुखसोयी, कौटुंबिक मान आणि धाडस लाभू शकतात; व्यवहारात अतिचतुराई नात्यांना बाधू नये.', hi: 'सुख-साधन, पारिवारिक सम्मान और साहस मिल सकते हैं, बस व्यवहार की अधिक चालाकी रिश्तों पर भारी न पड़े।', en: 'Comforts, family life and honour can be yours, provided cleverness does not cost trust.'}
+  action: {mr: घरातील आर्थिक निर्णय पारदर्शकपणे सर्वांना सांगा., hi: घर के आर्थिक निर्णय सबको खुलकर बताएँ।, en: Share household money decisions openly.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '38', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.03
+  when: {lord_of: 4, in_house: 3}
+  polarity: good
+  themes: [home, effort]
+  part: null
+  text: {mr: 'स्वकमाई, दानशीलता आणि सहकाऱ्यांना सांभाळण्याची हातोटी यांमुळे तुमचे घरसुख तुम्ही स्वतः घडवता.', hi: 'अपनी कमाई, दानशीलता और सहयोगियों को साथ लेने की क्षमता से आप घर का सुख खुद गढ़ते हैं।', en: 'Self-earned means, generosity and good handling of helpers let you build home happiness yourself.'}
+  action: {mr: तुमच्या हाताखालील किंवा सोबतच्या व्यक्तीला एखादे कौशल्य शिकवा., hi: अपने साथ काम करने वाले किसी व्यक्ति को कोई कौशल सिखाएँ।, en: Teach a skill to someone who works with you.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '39', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.04
+  when: {lord_of: 4, in_house: 4}
+  polarity: good
+  themes: [home]
+  part: null
+  text: {mr: 'घर, मान आणि ज्ञान यांत भरभराट होते; जोडीदाराशी सौहार्द आणि सल्लागाराची भूमिका तुम्हाला शोभते.', hi: 'घर, सम्मान और ज्ञान में समृद्धि होती है; जीवनसाथी से सौहार्द और सलाहकार की भूमिका आपको सुहाती है।', en: 'Home, honour and wisdom flourish, and you suit the role of adviser with harmony in marriage.'}
+  action: {mr: घर किंवा गावाशी संबंधित एखादी सार्वजनिक जबाबदारी स्वीकारा., hi: अपने मोहल्ले या गाँव से जुड़ी कोई सामुदायिक जिम्मेदारी लें।, en: Accept one community responsibility near your home.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '40', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.05
+  when: {lord_of: 4, in_house: 5}
+  polarity: good
+  themes: [home, children]
+  part: null
+  text: {mr: 'सर्वांना आवडणारा स्वभाव, भक्तिभाव आणि स्वकमाई तुमच्या सुखाचा पाया आहेत.', hi: 'सबको भाने वाला स्वभाव, भक्ति और अपनी कमाई आपके सुख की नींव हैं।', en: 'A likeable nature, devotion and self-made means underpin your happiness.'}
+  action: {mr: मुलांसोबत किंवा तरुणांसोबत आठवड्यातून एकदा वाचन किंवा प्रार्थनेचा वेळ ठेवा., hi: बच्चों या युवाओं के साथ सप्ताह में एक बार पढ़ने या प्रार्थना का समय रखें।, en: Keep a weekly reading or prayer time with young people.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '41', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.06
+  when: {lord_of: 4, in_house: 6}
+  polarity: care
+  themes: [home, obstacles]
+  part: null
+  text: {mr: घरातील सुख आणि आईशी नाते यांकडे विशेष लक्ष हवे; राग आणि एकट्याने निर्णय घेण्याची घाई त्रास वाढवू शकते., hi: घर की शांति और माता से संबंध पर विशेष ध्यान चाहिए; गुस्सा और अकेले फ़ैसले की जल्दी कठिनाई बढ़ा सकते हैं।, en: 'Domestic peace and the tie with your mother need care, as anger and going it alone can add friction.'}
+  action: {mr: आईच्या किंवा घरातील मोठ्या स्त्रीच्या गरजा विचारून एक काम स्वतः पूर्ण करा., hi: माता या घर की बुज़ुर्ग महिला से ज़रूरत पूछकर एक काम खुद पूरा करें।, en: Ask your mother or an elder woman what she needs and do one task for her.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '42', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.07
+  when: {lord_of: 4, in_house: 7}
+  polarity: mixed
+  themes: [home, partnership]
+  part: null
+  text: {mr: 'उच्च शिक्षण लाभते, पण वडिलोपार्जित संपत्ती सोडून देण्याची किंवा सभेत संकोचाची वृत्ती दिसू शकते.', hi: 'ऊँची शिक्षा मिलती है, पर पैतृक संपत्ति छोड़ देने या सभा में संकोच की प्रवृत्ति दिख सकती है।', en: 'Good education is likely, though you may give up ancestral claims or grow quiet before an audience.'}
+  action: {mr: छोट्या गटासमोर बोलण्याचा सराव करा आणि वारसा हक्कांचे कागद तपासा., hi: छोटे समूह में बोलने का अभ्यास करें और विरासत के कागज़ जाँच लें।, en: Practise speaking to small groups and review inheritance papers.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '43', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.08
+  when: {lord_of: 4, in_house: 8}
+  polarity: care
+  themes: [home, change]
+  part: null
+  text: {mr: 'घर, वाहन आणि पालकांचे सुख उशिरा किंवा कमी वाटू शकते; पर्यायी आधार आधीच तयार करणे शहाणपणाचे.', hi: 'घर, वाहन और माता-पिता का सुख देर से या कम लग सकता है; वैकल्पिक सहारा पहले से बनाना समझदारी है।', en: 'Comforts of house, vehicle and parents may feel delayed or thin, so build a backup early.'}
+  action: {mr: घर किंवा वाहन घेण्यापूर्वी कागदपत्रांची स्वतंत्र तपासणी करून घ्या., hi: घर या वाहन लेने से पहले कागज़ों की स्वतंत्र जाँच कराएँ।, en: Have papers independently checked before acquiring a home or vehicle.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '44', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.09
+  when: {lord_of: 4, in_house: 9}
+  polarity: good
+  themes: [home, fortune]
+  part: null
+  text: {mr: 'लोकप्रियता, श्रद्धा, गुण आणि सर्व प्रकारचे सुख यांचा संगम तुमच्या भाग्यात दिसतो.', hi: 'लोकप्रियता, आस्था, गुण और अनेक प्रकार का सुख आपके भाग्य में साथ-साथ दिखते हैं।', en: 'Popularity, faith, virtue and many kinds of comfort come together in your fortune.'}
+  action: {mr: कृतज्ञता म्हणून दर महिन्याला कोणाला तरी मदत करा., hi: कृतज्ञता के रूप में हर महीने किसी की मदद करें।, en: Help one person each month as an act of thanks.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '45', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.10
+  when: {lord_of: 4, in_house: 10}
+  polarity: good
+  themes: [home, career]
+  part: null
+  text: {mr: 'अधिकाऱ्यांकडून सन्मान, प्रयोगशील कौशल्य आणि इंद्रियसंयम तुम्हाला करिअरमध्ये उंची देऊ शकतात.', hi: 'अधिकारियों से सम्मान, प्रयोगशील कौशल और आत्म-संयम आपको करियर में ऊँचाई दे सकते हैं।', en: 'Recognition from authority, inventive skill and self-control can lift your career.'}
+  action: {mr: कामातील एखादी प्रक्रिया सुधारण्याचा प्रस्ताव वरिष्ठांना द्या., hi: काम की किसी प्रक्रिया को सुधारने का प्रस्ताव वरिष्ठों को दें।, en: Propose one process improvement to your seniors.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '46', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.11
+  when: {lord_of: 4, in_house: 11}
+  polarity: mixed
+  themes: [home, gains]
+  part: null
+  text: {mr: उदार आणि परोपकारी स्वभावाने लोक जोडले जातात; आरोग्याविषयी अनामिक चिंता असेल तर ती मनात दडवू नका., hi: उदार और परोपकारी स्वभाव से लोग जुड़ते हैं; सेहत को लेकर कोई अनकही चिंता हो तो उसे दबाएँ नहीं।, en: 'Generosity and helpfulness draw people to you, and any private worry about health deserves to be spoken.'}
+  action: {mr: नियमित तपासणी करा आणि सामाजिक कार्यासाठी वेळेची मर्यादा ठरवा., hi: नियमित जाँच कराएँ और सेवा-कार्य के लिए समय की सीमा तय करें।, en: Keep routine check-ups and set a time limit for volunteer work.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '47', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.04.12
+  when: {lord_of: 4, in_house: 12}
+  polarity: care
+  themes: [home, expenses]
+  part: null
+  text: {mr: 'घरसुख विस्कळीत होणे, व्यसने आणि आळस यांपासून जागरूक राहा; दूरच्या ठिकाणी स्थिरावण्याचीही शक्यता आहे.', hi: 'घरेलू सुख का बिखरना, बुरी आदतें और आलस्य से सजग रहें; दूर जगह बसने की संभावना भी है।', en: 'Watch for unsettled home life, habits that drain you and inertia; settling far away is also possible.'}
+  action: {mr: रोज एक ठरावीक तास घरकाम आणि शिस्तीसाठी ठेवा., hi: रोज़ एक तय घंटा घर के काम और अनुशासन के लिए रखें।, en: Give one fixed hour daily to household duties and routine.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '48', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.01
+  when: {lord_of: 5, in_house: 1}
+  polarity: mixed
+  themes: [children, self]
+  part: null
+  text: {mr: विद्वत्ता आणि संततीसुख लाभते; मात्र कंजूषपणा किंवा आडमार्ग घेण्याची ओढ प्रतिमा कमी करू शकते., hi: 'विद्वत्ता और संतान-सुख मिलता है, पर कंजूसी या टेढ़े रास्ते की प्रवृत्ति छवि घटा सकती है।', en: 'Scholarship and joy from children are yours, yet stinginess or shortcuts can dent your image.'}
+  action: {mr: ज्ञान मोकळेपणाने वाटा आणि इतरांच्या कल्पनांचे श्रेय त्यांना द्या., hi: ज्ञान खुले मन से बाँटें और दूसरों के विचारों का श्रेय उन्हें दें।, en: Share knowledge freely and credit others for their ideas.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '49', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.02
+  when: {lord_of: 5, in_house: 2}
+  polarity: good
+  themes: [children, wealth]
+  part: null
+  text: {mr: 'बुद्धीतून धन, संततीसुख आणि कुटुंबात मान मिळण्याची चांगली शक्यता आहे.', hi: 'बुद्धि से धन, संतान-सुख और परिवार में प्रतिष्ठा मिलने की अच्छी संभावना है।', en: 'Intelligence can bring wealth, a lively family and recognition.'}
+  action: {mr: तुमच्या अभ्यासावर आधारित एखादी सल्ला सेवा किंवा शिकवणी सुरू करून पाहा., hi: अपनी पढ़ाई पर आधारित कोई परामर्श या ट्यूशन सेवा आज़माएँ।, en: Try offering advice or tuition based on what you have studied.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '50', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.03
+  when: {lord_of: 5, in_house: 3}
+  polarity: mixed
+  themes: [children, effort]
+  part: null
+  text: {mr: भावंडांशी जवळीक राहते; स्वतःच्या कामात गुंतून इतरांविषयी चर्चा करण्याची सवय टाळणे चांगले., hi: भाई-बहनों से निकटता रहती है; अपने काम में डूबे रहकर दूसरों की चर्चा करने की आदत से बचें।, en: 'You stay close to siblings, though gossip and self-absorption are worth avoiding.'}
+  action: {mr: भावंडांच्या कल्पनांनाही जागा देणारा एक संयुक्त निर्णय घ्या., hi: कोई एक निर्णय ऐसा लें जिसमें भाई-बहनों के विचार भी शामिल हों।, en: 'Make one decision jointly, giving your siblings'' ideas room.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '51', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.04
+  when: {lord_of: 5, in_house: 4}
+  polarity: good
+  themes: [children, home]
+  part: null
+  text: {mr: 'आईचे सुख, संपत्ती आणि बुद्धी एकत्र येतात; शिक्षक किंवा सल्लागाराचे पद तुम्हाला शोभू शकते.', hi: 'माता का सुख, धन और बुद्धि साथ आते हैं; गुरु या सलाहकार का पद आपको शोभ सकता है।', en: 'A mother''s blessing, means and wisdom combine, suiting a role as teacher or counsellor.'}
+  action: {mr: घरातूनच एखादा अभ्यासवर्ग किंवा चर्चागट सुरू करा., hi: घर से ही कोई अध्ययन-समूह या चर्चा-मंडली शुरू करें।, en: Start a study circle from your home.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '52', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.05
+  when: {lord_of: 5, in_house: 5}
+  polarity: mixed
+  themes: [children]
+  part: null
+  text: {mr: 'सद्गुण आणि मित्रप्रेम ठळक आहे; शुभ प्रभावात संततीसुख सहज, अन्यथा त्यासाठी संयम आणि तज्ज्ञ सल्ला लागू शकतो.', hi: 'सद्गुण और मित्र-प्रेम प्रमुख हैं; शुभ प्रभाव में संतान-सुख सहज रहता है, अन्यथा धैर्य और विशेषज्ञ सलाह लग सकती है।', en: 'Virtue and friendship stand out; with benefic support children come easily, otherwise patience and expert advice may help.'}
+  action: {mr: नवीन कल्पना लिहून ठेवा आणि कुटुंबनियोजनाविषयी पात्र डॉक्टरांशी मोकळेपणाने बोला., hi: नए विचार लिखते रहें और परिवार-योजना पर योग्य डॉक्टर से खुलकर बात करें।, en: Note new ideas and discuss family planning openly with a qualified doctor.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '53', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.06
+  when: {lord_of: 5, in_house: 6}
+  polarity: care
+  themes: [children, obstacles]
+  part: null
+  text: {mr: मुलांशी वैचारिक संघर्ष किंवा संततीबाबत पर्यायी मार्ग येऊ शकतात; पालकत्वात संयम महत्त्वाचा., hi: बच्चों से विचारों का टकराव या संतान के विषय में वैकल्पिक रास्ते आ सकते हैं; पालन-पोषण में धैर्य ज़रूरी है।, en: 'Clashes with children or alternative paths to parenthood are possible, so patience in parenting matters.'}
+  action: {mr: 'मुलांशी वादात जिंकण्यापेक्षा त्यांची बाजू पूर्ण ऐका, आणि दत्तक किंवा पालकत्वाचे पर्यायही मोकळ्या मनाने पाहा.', hi: बहस जीतने के बजाय बच्चे की पूरी बात सुनें और गोद या अभिभावकता के विकल्प भी खुले मन से देखें।, en: 'Hear your child''s full side before answering, and stay open to adoption or guardianship.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '54', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.07
+  when: {lord_of: 5, in_house: 7}
+  polarity: good
+  themes: [children, partnership]
+  part: null
+  text: {mr: 'धार्मिक, परोपकारी आणि आदरणीय स्वभाव तसेच संततीसुख जोडीदाराच्या साथीने बहरते.', hi: 'धार्मिक, परोपकारी और आदरणीय स्वभाव तथा संतान-सुख जीवनसाथी के साथ खिलता है।', en: 'Principle, helpfulness, respect and joy from children blossom alongside your partner.'}
+  action: {mr: जोडीदारासोबत एखादे समाजोपयोगी काम निवडा., hi: जीवनसाथी के साथ कोई समाज-सेवा का काम चुनें।, en: Choose a social cause to serve with your partner.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '55', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.08
+  when: {lord_of: 5, in_house: 8}
+  polarity: care
+  themes: [children, change]
+  part: null
+  text: {mr: 'संततीसुख मर्यादित वाटणे, श्वसनाचा त्रास जाणवणे किंवा चिडचिड यांकडे लक्ष द्या; आनंदासाठी जाणीवपूर्वक जागा ठेवावी लागेल.', hi: 'संतान-सुख सीमित लगना, साँस की तकलीफ़ या चिड़चिड़ापन ध्यान माँगते हैं; खुशी के लिए जानबूझकर जगह बनानी होगी।', en: 'Limited ease around children, breathing complaints or irritability deserve attention, and joy needs deliberate room.'}
+  action: {mr: श्वासासंबंधी तक्रार असल्यास डॉक्टरांना दाखवा आणि आठवड्यात एक छंदाचा तास ठेवा., hi: साँस से जुड़ी शिकायत हो तो डॉक्टर को दिखाएँ और सप्ताह में एक घंटा शौक के लिए रखें।, en: See a doctor for any breathing complaint and keep a weekly hobby hour.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '56', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.09
+  when: {lord_of: 5, in_house: 9}
+  polarity: good
+  themes: [children, fortune]
+  part: null
+  text: {mr: 'लेखन, कीर्ती आणि घराण्याचे नाव उज्ज्वल करण्याची क्षमता विशेष आहे.', hi: 'लेखन, प्रसिद्धि और कुल का नाम रोशन करने की क्षमता विशेष है।', en: 'Authorship, renown and bringing honour to your lineage are special gifts here.'}
+  action: {mr: 'तुमचा अनुभव लेख, पुस्तिका किंवा व्याख्यानाच्या रूपात मांडायला सुरुवात करा.', hi: 'अपना अनुभव लेख, पुस्तिका या व्याख्यान के रूप में रखना शुरू करें।', en: 'Begin setting your experience down as articles, a booklet or talks.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '57', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.10
+  when: {lord_of: 5, in_house: 10}
+  polarity: good
+  themes: [children, career]
+  part: null
+  text: {mr: 'करिअरमध्ये राजयोगासारखी उन्नती, सुखोपभोग आणि मोठी प्रसिद्धी मिळण्याची क्षमता आहे.', hi: 'करियर में राजयोग जैसी उन्नति, सुख-भोग और बड़ी ख्याति पाने की क्षमता है।', en: 'A marked rise in career, with enjoyment and wide recognition, is promised in potential.'}
+  action: {mr: नेतृत्वाची संधी दिसताच स्वतःहून अर्ज करा किंवा नाव सुचवा., hi: नेतृत्व का अवसर दिखे तो स्वयं आवेदन करें या अपना नाम आगे रखें।, en: Put your name forward as soon as a leadership opening appears.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '58', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.11
+  when: {lord_of: 5, in_house: 11}
+  polarity: good
+  themes: [children, gains]
+  part: null
+  text: {mr: 'विद्या, लोकप्रियता, ग्रंथलेखन आणि भरपूर लाभ या तुमच्या जोडलेल्या शक्ती आहेत.', hi: 'विद्या, लोकप्रियता, लेखन और भरपूर लाभ आपकी जुड़ी हुई शक्तियाँ हैं।', en: 'Learning, popularity, writing skill and ample gains work together for you.'}
+  action: {mr: तुमच्या कौशल्यावर आधारित नियमित उत्पन्न देणारा एखादा उपक्रम तयार करा., hi: अपने कौशल पर आधारित नियमित आय देने वाला कोई उपक्रम तैयार करें।, en: Build a recurring source of income from your expertise.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '59', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.05.12
+  when: {lord_of: 5, in_house: 12}
+  polarity: care
+  themes: [children, expenses]
+  part: null
+  text: {mr: स्वतःच्या अपत्यांविषयी ओढ अपूर्ण वाटणे आणि श्रद्धेच्या प्रवासावर खर्च होणे संभवते., hi: संतान-सुख की चाह अधूरी लगना और आस्था से जुड़ी यात्राओं पर खर्च होना संभव है।, en: Longing around children and spending on journeys of faith are possible.}
+  action: {mr: मानसिक ताण आल्यास समुपदेशकाशी बोला आणि तीर्थयात्रा किंवा सेवेचा खर्च आधी ठरवा., hi: मन पर बोझ हो तो परामर्शदाता से बात करें और तीर्थ या सेवा का बजट पहले तय करें।, en: 'Speak with a counsellor if this weighs on you, and budget pilgrimages beforehand.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '60', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.01
+  when: {lord_of: 6, in_house: 1}
+  polarity: mixed
+  themes: [obstacles, self]
+  part: null
+  text: {mr: 'धाडस, मान आणि धन मिळते; पण स्वतःच्याच माणसांशी वैर आणि शारीरिक तक्रारी टाळण्यासाठी काळजी घ्या.', hi: 'साहस, प्रसिद्धि और धन मिलता है, पर अपनों से टकराव और शारीरिक शिकायतों को लेकर सावधानी रखें।', en: 'Enterprise, fame and money are possible, while friction with your own people and physical complaints need care.'}
+  action: {mr: शरीराचे संकेत दुर्लक्षित करू नका आणि घरातील मतभेद थेट पण सौम्य शब्दांत मिटवा., hi: शरीर के संकेत अनदेखे न करें और घर के मतभेद सीधे पर नरम शब्दों में सुलझाएँ।, en: Heed bodily signals and settle family differences directly but gently.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '61', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.02
+  when: {lord_of: 6, in_house: 2}
+  polarity: good
+  themes: [obstacles, wealth]
+  part: null
+  text: {mr: परदेशी किंवा दूरच्या ठिकाणी धाडसाने कमाई आणि बोलण्यात कौशल्य तुम्हाला पुढे नेते., hi: दूर या विदेशी जगह पर साहस से कमाई और वाक्-कुशलता आपको आगे ले जाती है।, en: 'Daring, fluent speech and ties to distant places can earn you a name and a living.'}
+  action: {mr: दूरच्या बाजारपेठेशी किंवा ग्राहकांशी संपर्काचा एक मार्ग तयार करा., hi: दूर के बाज़ार या ग्राहकों से संपर्क का एक रास्ता बनाएँ।, en: Open one channel to customers in a faraway market.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '62', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.03
+  when: {lord_of: 6, in_house: 3}
+  polarity: care
+  themes: [obstacles, effort]
+  part: null
+  text: {mr: 'राग, धाडसाचा अभाव किंवा भावंडे आणि मदतनीस यांच्याशी तणाव येऊ शकतो.', hi: 'गुस्सा, हिचक या भाई-बहनों और सहायकों से तनाव सामने आ सकता है।', en: 'Anger, faltering nerve or strain with siblings and helpers may show up.'}
+  action: {mr: सूचना देताना शब्द मोजून वापरा आणि कामाच्या अपेक्षा लिहून द्या., hi: निर्देश देते समय शब्द तौलकर बोलें और अपेक्षाएँ लिखकर दें।, en: Choose words carefully when instructing and write expectations down.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '63', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.04
+  when: {lord_of: 6, in_house: 4}
+  polarity: care
+  themes: [obstacles, home]
+  part: null
+  text: {mr: 'बुद्धी आणि संपत्ती चांगली, पण आईचे सुख आणि मनःशांती कमी वाटू शकते; मत्सराची भावना घातक ठरते.', hi: 'बुद्धि और धन अच्छा रहता है, पर माता का सुख और मन की शांति कम लग सकती है; ईर्ष्या नुकसान करती है।', en: 'Sharp mind and means are present, but peace of mind and maternal comfort may feel thin, and jealousy costs you.'}
+  action: {mr: इतरांशी तुलना थांबवून रोजची कृतज्ञता नोंद ठेवा., hi: दूसरों से तुलना छोड़ें और रोज़ कृतज्ञता की एक बात लिखें।, en: Drop comparisons and note one thing you are grateful for each day.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '64', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.05
+  when: {lord_of: 6, in_house: 5}
+  polarity: care
+  themes: [obstacles, children]
+  part: null
+  text: {mr: पैशांत चढउतार आणि मुले किंवा मित्र यांच्याशी मतभेद संभवतात; तरी स्वभावात दयाळूपणा आहे., hi: 'धन में उतार-चढ़ाव और संतान या मित्रों से मतभेद संभव हैं, फिर भी आपके स्वभाव में दया है।', en: 'Money may swing and differences with children or friends can arise, though kindness remains in you.'}
+  action: {mr: सट्टासदृश व्यवहार टाळा आणि मित्रांशी पैशाचे देणेघेणे मर्यादित ठेवा., hi: सट्टे जैसे सौदों से बचें और मित्रों से पैसों का लेन-देन सीमित रखें।, en: Avoid speculative bets and keep money dealings with friends small.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '65', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.06
+  when: {lord_of: 6, in_house: 6}
+  polarity: mixed
+  themes: [obstacles]
+  part: null
+  text: {mr: नातलगांशी ताण असला तरी बाहेरच्या लोकांशी मैत्री सहज होते; आर्थिक सुख मध्यम पण स्थिर., hi: रिश्तेदारों से खिंचाव रहते हुए भी बाहर के लोगों से मित्रता सहज होती है; आर्थिक सुख मध्यम पर टिकाऊ रहता है।, en: 'Kin ties can be tense while outside friendships flow, with moderate but usable prosperity.'}
+  action: {mr: नातलगांसोबतच्या जुन्या वादाचा एक मुद्दा लेखी सोडवा., hi: रिश्तेदारों के साथ किसी पुराने विवाद का एक बिंदु लिखित रूप से सुलझाएँ।, en: Settle one old point of dispute with relatives in writing.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '66', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.07
+  when: {lord_of: 6, in_house: 7}
+  polarity: care
+  themes: [obstacles, partnership]
+  part: null
+  text: {mr: 'सार्वजनिक मान आणि धाडस मिळते, परंतु वैवाहिक सुखासाठी संघर्ष आणि स्पर्धेची भावना घराबाहेर ठेवावी लागेल.', hi: 'सार्वजनिक सम्मान और साहस मिलता है, पर दांपत्य सुख के लिए होड़ की भावना घर के बाहर रखनी होगी।', en: 'Public regard and enterprise are yours, but married ease asks you to leave the contest outside the home.'}
+  action: {mr: जोडीदाराशी जिंकण्याच्या भाषेऐवजी तोडगा काढण्याची भाषा वापरा., hi: 'जीवनसाथी से जीतने की नहीं, हल निकालने की भाषा में बात करें।', en: Speak to your partner in terms of solutions rather than winning.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '67', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.08
+  when: {lord_of: 6, in_house: 8}
+  polarity: care
+  themes: [obstacles, change]
+  part: null
+  text: {mr: 'शारीरिक तक्रारी, वैर आणि इतरांच्या वस्तूंचा मोह यांपासून सावध राहणे गरजेचे.', hi: 'शारीरिक शिकायतें, वैर और पराई चीज़ों के लालच से सावधान रहना आवश्यक है।', en: 'Health complaints, enmity and craving what belongs to others call for watchfulness.'}
+  action: {mr: आरोग्य तपासणी वेळेवर करा आणि प्रत्येक व्यवहार स्वच्छ ठेवा., hi: समय पर स्वास्थ्य-जाँच कराएँ और हर लेन-देन साफ़ रखें।, en: Schedule check-ups on time and keep every transaction clean.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '68', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.09
+  when: {lord_of: 6, in_house: 9}
+  polarity: mixed
+  themes: [obstacles, fortune]
+  part: null
+  text: {mr: 'लाकूड, दगड, बांधकाम यांसारख्या कामांत संधी असू शकते; व्यावसायिक भाग्यात चढउतार येतात.', hi: 'लकड़ी, पत्थर और निर्माण जैसे कामों में अवसर हो सकते हैं, पर पेशे का भाग्य घटता-बढ़ता रहता है।', en: 'Timber, stone or construction-like trades may offer openings, with fortunes that rise and dip.'}
+  action: {mr: मंदीच्या महिन्यांसाठी आधीच निधी आणि पर्यायी काम तयार ठेवा., hi: मंदी के महीनों के लिए निधि और वैकल्पिक काम पहले से तैयार रखें।, en: Prepare a cushion fund and a side line for slow months.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '69', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.10
+  when: {lord_of: 6, in_house: 10}
+  polarity: mixed
+  themes: [obstacles, career]
+  part: null
+  text: {mr: 'सहकाऱ्यांत ओळख, उत्तम वक्तृत्व आणि परक्या ठिकाणी सुख मिळते; वडिलांशी आदराने वागणे जपा.', hi: 'साथियों में पहचान, अच्छी वाणी और परदेश में सुख मिलता है; पिता के प्रति आदर बनाए रखें।', en: 'You gain a name among peers, strong speech and comfort away from home; keep respect for your father alive.'}
+  action: {mr: वडिलांचा सल्ला एकदा तरी पूर्ण ऐकून मगच स्वतःचा निर्णय सांगा., hi: पिता की सलाह पूरी सुनकर ही अपना निर्णय बताएँ।, en: Hear your father's advice fully before stating your decision.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '70', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.11
+  when: {lord_of: 6, in_house: 11}
+  polarity: good
+  themes: [obstacles, gains]
+  part: null
+  text: {mr: स्पर्धा आणि विरोधकांवर मात करून धनलाभ होतो; गुण आणि धाडस त्याला साथ देतात., hi: 'प्रतिस्पर्धा और विरोधियों पर बढ़त से धन-लाभ होता है, जिसमें गुण और साहस साथ देते हैं।', en: 'Getting the better of rivals can bring gains, backed by your virtue and daring.'}
+  action: {mr: 'स्पर्धा परीक्षा, निविदा किंवा चुरशीच्या कामासाठी तयारीचे वेळापत्रक करा.', hi: 'प्रतियोगिता, निविदा या मुकाबले वाले काम के लिए तैयारी की समय-सारणी बनाएँ।', en: 'Make a preparation timetable for a competitive exam, bid or contest.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '71', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.06.12
+  when: {lord_of: 6, in_house: 12}
+  polarity: care
+  themes: [obstacles, expenses]
+  part: null
+  text: {mr: अनावश्यक सवयींवर खर्च आणि विद्वानांशी वाद होण्याची प्रवृत्ती आवरणे हिताचे., hi: फ़िज़ूल आदतों पर खर्च और जानकारों से उलझने की प्रवृत्ति पर लगाम रखना हितकर है।, en: Spending on unhelpful habits and quarrelling with the learned are tendencies to rein in.}
+  action: {mr: एक महागडी सवय निवडून ती महिनाभर थांबवा आणि ती रक्कम बचतीत टाका., hi: कोई एक महँगी आदत महीने भर रोकें और वह रकम बचत में डालें।, en: Pause one costly habit for a month and save the amount.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '72', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.01
+  when: {lord_of: 7, in_house: 1}
+  polarity: care
+  themes: [partnership, self]
+  part: null
+  text: {mr: 'कौशल्य आणि आकर्षण आहे, पण मनाची चंचलता आणि धैर्याचा अभाव नात्यांना ताण देऊ शकतो.', hi: 'कुशलता और आकर्षण है, पर मन की चंचलता और हिचक रिश्तों पर दबाव डाल सकती है।', en: 'Skill and charm are there, but a wandering mind and timid moments may strain relationships.'}
+  action: {mr: नात्यातील निष्ठेच्या मर्यादा स्वतःसाठी ठरवा आणि भीती वाटणारी चर्चा टाळू नका., hi: रिश्ते में निष्ठा की अपनी सीमा तय करें और कठिन बातचीत से न बचें।, en: Set your own boundaries of loyalty and do not dodge hard talks.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '73', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.02
+  when: {lord_of: 7, in_house: 2}
+  polarity: mixed
+  themes: [partnership, wealth]
+  part: null
+  text: {mr: जोडीदारामुळे धन वाढू शकते; मात्र दिरंगाईची सवय संधी हातातून घालवू शकते., hi: 'जीवनसाथी के कारण धन बढ़ सकता है, पर टालमटोल की आदत अवसर छीन सकती है।', en: 'A partner can add to your wealth, while procrastination may let chances slip.'}
+  action: {mr: जोडीदारासोबत आर्थिक कामांना अंतिम तारीख ठरवा., hi: जीवनसाथी के साथ आर्थिक कामों की अंतिम तारीख तय करें।, en: Give joint money tasks a firm deadline together.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '74', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.03
+  when: {lord_of: 7, in_house: 3}
+  polarity: mixed
+  themes: [partnership, effort]
+  part: null
+  text: {mr: भागीदारी आणि संततीच्या विषयात अडथळे किंवा विलंब संभवतो; संयम आणि प्रयत्न यांनी मार्ग निघतो., hi: साझेदारी और संतान के विषय में अड़चन या देरी संभव है; धैर्य और प्रयास से राह निकलती है।, en: 'Delays or hurdles around partnership and children are possible, and patient effort finds a way.'}
+  action: {mr: संततीबाबत विलंब जाणवल्यास दोघांनी पात्र तज्ज्ञाचा सल्ला घ्या., hi: संतान में देरी महसूस हो तो दोनों मिलकर योग्य विशेषज्ञ की सलाह लें।, en: 'If parenthood is delayed, consult a qualified specialist together.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '75', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.04
+  when: {lord_of: 7, in_house: 4}
+  polarity: mixed
+  themes: [partnership, home]
+  part: null
+  text: {mr: 'सत्यप्रियता, बुद्धी आणि श्रद्धा दिसते; घरात जोडीदाराला स्वतःचे स्वातंत्र्य हवे असू शकते.', hi: 'सत्यप्रियता, बुद्धि और आस्था दिखती है; घर में जीवनसाथी को अपनी स्वतंत्रता चाहिए हो सकती है।', en: 'Truthfulness, intelligence and faith show, and your partner may want independence at home.'}
+  action: {mr: जोडीदाराचे स्वतंत्र निर्णयक्षेत्र मान्य करा आणि दातांची नियमित तपासणी करा., hi: जीवनसाथी के निर्णय-क्षेत्र का सम्मान करें और दाँतों की नियमित जाँच कराएँ।, en: Respect your partner's own sphere of decisions and keep dental check-ups.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '76', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.05
+  when: {lord_of: 7, in_house: 5}
+  polarity: good
+  themes: [partnership, children]
+  part: null
+  text: {mr: 'जोडीदार आणि संतती यांच्यामुळे आनंद, मान आणि संपन्नता लाभू शकते.', hi: 'जीवनसाथी और संतान से प्रसन्नता, सम्मान और संपन्नता मिल सकती है।', en: 'Partner and children can bring delight, honour and plenty.'}
+  action: {mr: कुटुंबाचा वार्षिक आनंदोत्सव किंवा सहल आधीच आखा., hi: परिवार का वार्षिक उत्सव या यात्रा पहले से तय करें।, en: Plan a yearly family celebration or trip in advance.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '77', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.06
+  when: {lord_of: 7, in_house: 6}
+  polarity: care
+  themes: [partnership, obstacles]
+  part: null
+  text: {mr: जोडीदाराच्या तब्येतीची काळजी आणि आपसातील चिडचिड यांमुळे सुखावर सावली पडू शकते., hi: जीवनसाथी की सेहत की चिंता और आपसी चिड़चिड़ाहट से सुख पर असर पड़ सकता है।, en: A partner's health and mutual irritation can cloud contentment.}
+  action: {mr: जोडीदाराला तपासणीसाठी सोबत द्या आणि रागात असताना वाद थांबवा., hi: जीवनसाथी के साथ जाँच के लिए जाएँ और गुस्से में बहस रोक दें।, en: Accompany your partner to check-ups and pause any argument when angry.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '78', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.07
+  when: {lord_of: 7, in_house: 7}
+  polarity: good
+  themes: [partnership]
+  part: null
+  text: {mr: 'जोडीदाराकडून सुख, धैर्य आणि व्यवहारकौशल्य लाभते; वातासारख्या तक्रारींकडे मात्र लक्ष हवे.', hi: 'जीवनसाथी से सुख, साहस और व्यवहार-कुशलता मिलती है; वात जैसी शिकायतों पर ध्यान रखें।', en: 'Partnership brings happiness, courage and savvy, with some need to mind wind-type complaints.'}
+  action: {mr: भागीदारीत काम सुरू करा आणि सांधे किंवा पोट त्रास देत असल्यास डॉक्टरांना दाखवा., hi: साझेदारी का काम आगे बढ़ाएँ और जोड़ या पेट की तकलीफ़ हो तो डॉक्टर को दिखाएँ।, en: 'Lean into joint work, and see a doctor if joints or digestion trouble you.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '79', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.08
+  when: {lord_of: 7, in_house: 8}
+  polarity: care
+  themes: [partnership, change]
+  part: null
+  text: {mr: वैवाहिक सुखात कमतरता आणि जोडीदाराच्या स्वास्थ्य वा स्वभावाविषयी चिंता येऊ शकते; संवादच उपयोगी ठरतो., hi: दांपत्य सुख में कमी और जीवनसाथी की सेहत या स्वभाव की चिंता हो सकती है; खुला संवाद ही सहारा है।, en: 'Marital ease may be limited, with worry over a partner''s wellbeing or temper, so open talk matters.'}
+  action: {mr: विवाहापूर्वी अपेक्षा स्पष्ट बोला आणि गरज वाटल्यास दांपत्य समुपदेशन घ्या., hi: विवाह से पहले अपेक्षाएँ साफ़ कहें और ज़रूरत लगे तो दंपती-परामर्श लें।, en: State expectations clearly before marriage and use couple counselling if needed.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '80', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.09
+  when: {lord_of: 7, in_house: 9}
+  polarity: mixed
+  themes: [partnership, fortune]
+  part: null
+  text: {mr: अनेक उपक्रम आणि आकर्षक संपर्क लाभतात; आपल्या जोडीदाराशी असलेली आस्था हाच स्थिर आधार आहे., hi: अनेक उपक्रम और आकर्षक संपर्क मिलते हैं; जीवनसाथी के प्रति लगाव ही स्थिर सहारा है।, en: 'Many ventures and attractive connections come, with warmth toward your spouse as the anchor.'}
+  action: {mr: नवीन संपर्क जोडताना जोडीदाराला त्याविषयी मोकळेपणाने सांगा., hi: नए संपर्क बनाते समय जीवनसाथी को खुलकर बताएँ।, en: Be open with your spouse about new associations.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '81', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.10
+  when: {lord_of: 7, in_house: 10}
+  polarity: mixed
+  themes: [partnership, career]
+  part: null
+  text: {mr: 'धर्मनिष्ठा, संपत्ती आणि संततीसुख लाभते; जोडीदाराशी कामाच्या बाबतीत मतभेद होऊ शकतात.', hi: 'धर्मनिष्ठा, धन और संतान-सुख मिलता है, पर काम के मामलों में जीवनसाथी से मतभेद हो सकते हैं।', en: 'Principle, means and children are supported, while a partner may not fall in line over work matters.'}
+  action: {mr: व्यवसाय आणि घर यांतील भूमिका जोडीदारासोबत वेगवेगळ्या ठरवा., hi: व्यवसाय और घर की भूमिकाएँ जीवनसाथी के साथ अलग-अलग तय करें।, en: Agree separate roles at work and at home with your partner.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '82', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.11
+  when: {lord_of: 7, in_house: 11}
+  polarity: good
+  themes: [partnership, gains]
+  part: null
+  text: {mr: 'जोडीदारामार्फत लाभ होतो; मुलींचे सुख विशेष, तर अपत्यसुखाची इतर अपेक्षा मर्यादित ठेवा.', hi: 'जीवनसाथी के माध्यम से लाभ होता है, और पुत्री-सुख विशेष रह सकता है।', en: 'Gains come through your spouse, and daughters may be a particular source of joy.'}
+  action: {mr: जोडीदाराच्या कौशल्यावर आधारित उत्पन्नाची संधी एकत्र शोधा., hi: जीवनसाथी के कौशल पर आधारित आय का अवसर मिलकर खोजें।, en: Explore together an earning idea built on your partner's skills.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '83', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.07.12
+  when: {lord_of: 7, in_house: 12}
+  polarity: care
+  themes: [partnership, expenses]
+  part: null
+  text: {mr: जोडीदारावरील खर्च आणि आर्थिक ओढ जाणवू शकते; कपडे किंवा वस्त्रव्यवहाराशी उपजीविका जुळू शकते., hi: जीवनसाथी पर खर्च और आर्थिक तंगी महसूस हो सकती है; वस्त्र से जुड़ा काम जीविका बन सकता है।, en: 'Outgo through a partner and tight spells are possible, and textile-related work can sustain you.'}
+  action: {mr: घरखर्चासाठी दोघांच्या संमतीचे मासिक बजेट बनवा., hi: घर-खर्च के लिए दोनों की सहमति से मासिक बजट बनाएँ।, en: Draw up a monthly household budget you both agree on.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '84', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.01
+  when: {lord_of: 8, in_house: 1}
+  polarity: care
+  themes: [change, self]
+  part: null
+  text: {mr: शारीरिक सुखात कमतरता आणि जखमा होण्याची शक्यता लक्षात घ्या; श्रद्धास्थानांविषयी कठोरता टाळा., hi: शारीरिक आराम में कमी और चोट लगने की आशंका ध्यान में रखें; आस्था के विषयों पर कठोरता से बचें।, en: Physical ease may be limited and minor injuries possible; avoid harshness toward what others revere.}
+  action: {mr: वाहन आणि साधने वापरताना सुरक्षा नियम पाळा आणि मतभेद आदराने मांडा., hi: वाहन और औज़ार चलाते समय सुरक्षा-नियम मानें और असहमति आदर से रखें।, en: 'Follow safety rules with vehicles and tools, and voice dissent respectfully.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '85', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.02
+  when: {lord_of: 8, in_house: 2}
+  polarity: care
+  themes: [change, wealth]
+  part: null
+  text: {mr: 'उत्साह आणि बचत कमी पडू शकते; गमावलेले पैसे परत मिळणे अवघड, म्हणून आधीच जपणे महत्त्वाचे.', hi: 'जोश और बचत कम पड़ सकती है; खोया धन लौटना कठिन होता है, इसलिए पहले से संभालना ज़रूरी है।', en: 'Vigour and savings may run low, and lost money is hard to recover, so guard it early.'}
+  action: {mr: कोणालाही रक्कम देण्यापूर्वी लेखी पावती घ्या आणि नियमित व्यायामाची सवय लावा., hi: किसी को रकम देने से पहले लिखित रसीद लें और नियमित व्यायाम की आदत डालें।, en: Take a written receipt before handing over money and build a regular exercise habit.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '86', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.03
+  when: {lord_of: 8, in_house: 3}
+  polarity: care
+  themes: [change, effort]
+  part: null
+  text: {mr: 'भावंडांचे सुख आणि सहकाऱ्यांचा आधार कमी वाटू शकतो, तसेच आळस प्रयत्नांना रोखू शकतो.', hi: 'भाई-बहनों का सुख और सहायकों का साथ कम लग सकता है, और आलस्य प्रयास रोक सकता है।', en: 'Sibling warmth and helpers may be scarce, and sluggishness can stall effort.'}
+  action: {mr: रोज सकाळी एक निश्चित काम आधी करा आणि मदत मागायला संकोच करू नका., hi: हर सुबह एक तय काम से शुरुआत करें और मदद माँगने में संकोच न करें।, en: Begin each morning with one set task and ask for help without hesitation.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '87', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.04
+  when: {lord_of: 8, in_house: 4}
+  polarity: care
+  themes: [change, home]
+  part: null
+  text: {mr: 'घर, जमीन आणि आईविषयी काळजी वाढू शकते; मैत्रीत विश्वास जपण्यावर भर द्या.', hi: 'घर, भूमि और माता को लेकर चिंता बढ़ सकती है; मित्रता में भरोसा निभाने पर ज़ोर दें।', en: 'Concerns about house, land and mother may grow, and keeping faith with friends matters.'}
+  action: {mr: आईच्या तब्येतीची नियमित विचारपूस करा आणि मालमत्तेचे कागद सुरक्षित ठेवा., hi: माता की सेहत का नियमित हाल लें और संपत्ति के कागज़ सुरक्षित रखें।, en: Check on your mother's health regularly and secure property documents.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '88', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.05
+  when: {lord_of: 8, in_house: 5}
+  polarity: mixed
+  themes: [change, children]
+  part: null
+  text: {mr: संपत्ती आणि दीर्घ टिकाव मिळतो; अभ्यासात जडपणा आणि संततीबाबत मर्यादा जाणवू शकतात., hi: 'संपत्ति और टिकाऊपन मिलता है, पर पढ़ाई में धीमापन और संतान के विषय में सीमा महसूस हो सकती है।', en: 'Wealth and staying power are indicated, while study may come slowly and parenthood be limited.'}
+  action: {mr: अवघड विषय छोट्या भागांत शिका आणि उजळणीचे वार ठरवा., hi: कठिन विषय छोटे हिस्सों में सीखें और दोहराने के दिन तय करें।, en: Learn hard subjects in small portions with fixed revision days.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '89', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.06
+  when: {lord_of: 8, in_house: 6}
+  polarity: mixed
+  themes: [change, obstacles]
+  part: null
+  text: {mr: विरोधकांवर विजय मिळवण्याची शक्ती आहे; पाणी आणि सरपटणाऱ्या प्राण्यांजवळ तसेच आरोग्यात सावधगिरी हवी., hi: विरोधियों पर जीत की क्षमता है; पानी और रेंगने वाले जीवों के पास तथा सेहत में सतर्कता रखें।, en: 'You can overcome opponents, with care advised around water, reptiles and your health.'}
+  action: {mr: पाण्याजवळ सुरक्षा साधने वापरा आणि वार्षिक आरोग्य तपासणी ठेवा., hi: पानी के पास सुरक्षा-साधन अपनाएँ और वार्षिक स्वास्थ्य-जाँच कराएँ।, en: Use safety gear near water and keep a yearly health check.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '90', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.07
+  when: {lord_of: 8, in_house: 7}
+  polarity: care
+  themes: [change, partnership]
+  part: null
+  text: {mr: नातेसंबंधात दुहेरीपणा किंवा गुंतागुंत येऊ शकते; अशुभ साथीत व्यवसायाला धक्का बसण्याची काळजी घ्या., hi: रिश्तों में उलझन या दोहरापन आ सकता है; कठोर प्रभाव में व्यवसाय को झटके से बचाना होगा।, en: 'Relationships can turn complicated, and under harsh influence business needs protection from setbacks.'}
+  action: {mr: एका ग्राहकावर किंवा भागीदारावर अवलंबून राहू नका आणि करारात बाहेर पडण्याच्या अटी लिहा., hi: किसी एक ग्राहक या साझेदार पर निर्भर न रहें और अनुबंध में अलग होने की शर्तें लिखें।, en: Avoid relying on one client or partner and write exit terms into agreements.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '91', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.08
+  when: {lord_of: 8, in_house: 8}
+  polarity: mixed
+  themes: [change]
+  part: null
+  text: {mr: टिकाऊ प्रकृती आणि सहनशक्ती मिळते; ग्रह कमकुवत असल्यास इतरांवर टीका आणि अयोग्य मार्ग टाळा., hi: मज़बूत सहनशक्ति और टिकाव मिलता है; ग्रह दुर्बल हो तो दूसरों की निंदा और गलत तरीकों से बचें।, en: 'Endurance and resilience are good; if the lord is weak, steer clear of blaming others or crooked means.'}
+  action: {mr: टीका करण्याआधी तथ्य तपासा आणि आवडत्या संशोधन विषयाला वेळ द्या., hi: आलोचना से पहले तथ्य जाँचें और किसी शोध-विषय को समय दें।, en: Verify facts before criticising and give time to a research interest.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '92', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.09
+  when: {lord_of: 8, in_house: 9}
+  polarity: care
+  themes: [change, fortune]
+  part: null
+  text: {mr: श्रद्धा आणि पारंपरिक मूल्यांविषयी बंडखोरी येऊ शकते; जोडीदाराच्या प्रभावाने चुकीचा मार्ग घेऊ नका., hi: आस्था और परंपरागत मूल्यों से विद्रोह का भाव आ सकता है; किसी के प्रभाव में गलत रास्ता न पकड़ें।, en: You may rebel against inherited beliefs; do not let another's influence lead you off your principles.}
+  action: {mr: कोणताही निर्णय तुमच्या मूल्यांशी जुळतो का ते लिहून तपासा., hi: 'हर बड़ा निर्णय अपने मूल्यों से मेल खाता है या नहीं, लिखकर जाँचें।', en: Write down whether each big choice matches your values.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '93', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.10
+  when: {lord_of: 8, in_house: 10}
+  polarity: care
+  themes: [change, career]
+  part: null
+  text: {mr: कामातील अस्थिरता आणि वडिलांच्या साथीचा अभाव जाणवू शकतो; शुभ दृष्टी असल्यास या अडचणी फिक्या पडतात., hi: काम में अस्थिरता और पिता के साथ की कमी महसूस हो सकती है; शुभ दृष्टि हो तो ये कठिनाइयाँ हल्की पड़ती हैं।, en: 'Work may feel unsteady and a father''s backing thin, though benefic aspect softens this greatly.'}
+  action: {mr: नोकरी बदलण्याआधी पुढील काम पक्के करा आणि सहकाऱ्यांविषयी चर्चा टाळा., hi: नौकरी छोड़ने से पहले अगला काम पक्का करें और सहकर्मियों की चर्चा से बचें।, en: Secure the next role before leaving one and stay out of office gossip.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '94', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.11
+  when: {lord_of: 8, in_house: 11}
+  polarity: mixed
+  themes: [change, gains]
+  part: null
+  text: {mr: बालपणी टंचाई वाटली तरी पुढे सुख वाढते; शुभ साथ असेल तर दीर्घ टिकाव आणि लाभ मिळतात., hi: बचपन में तंगी रही हो तो भी आगे सुख बढ़ता है; शुभ साथ हो तो टिकाऊ लाभ मिलता है।, en: 'Early scarcity can give way to later ease, and benefic company brings durable gains.'}
+  action: {mr: हळूहळू वाढणारी बचत योजना निवडून सातत्य ठेवा., hi: धीरे-धीरे बढ़ने वाली बचत-योजना चुनकर नियमित रहें।, en: Choose a slow-building savings plan and stick with it.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '95', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.08.12
+  when: {lord_of: 8, in_house: 12}
+  polarity: care
+  themes: [change, expenses]
+  part: null
+  text: {mr: 'अयोग्य गोष्टींवर खर्च आणि ऊर्जेचा क्षय होऊ शकतो, विशेषतः कठोर प्रभाव असल्यास.', hi: 'गलत चीज़ों पर खर्च और ऊर्जा की गिरावट हो सकती है, खासकर कठोर प्रभाव में।', en: 'Money and energy can drain into unworthy things, more so under harsh influence.'}
+  action: {mr: रात्रीची विश्रांती जपा आणि ज्यावर पश्चात्ताप होईल असे खर्च चोवीस तास थांबवा., hi: रात का आराम बचाएँ और पछतावे वाले खर्च को चौबीस घंटे टालें।, en: Protect your night's rest and delay impulse spending by a day.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '96', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.01
+  when: {lord_of: 9, in_house: 1}
+  polarity: good
+  themes: [fortune, self]
+  part: null
+  text: {mr: 'भाग्यशाली, आकर्षक आणि ज्ञानी व्यक्तिमत्त्वाला समाजात आणि अधिकाऱ्यांकडून सन्मान मिळतो.', hi: 'भाग्यशाली, आकर्षक और विद्वान व्यक्तित्व को समाज और अधिकारियों से सम्मान मिलता है।', en: 'A fortunate, gracious and learned personality earns respect from the public and those in authority.'}
+  action: {mr: लोकहिताच्या एखाद्या कामात पुढाकार घेऊन तुमचा प्रभाव सकारात्मक वापरा., hi: किसी जनहित के काम में पहल करके अपने प्रभाव का सदुपयोग करें।, en: Lead one public-interest effort and put your standing to good use.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '97', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.02
+  when: {lord_of: 9, in_house: 2}
+  polarity: good
+  themes: [fortune, wealth]
+  part: null
+  text: {mr: 'विद्वत्ता, लोकप्रियता आणि धन यांसोबत जोडीदार आणि मुलांचे सुख मिळते.', hi: 'विद्वत्ता, लोकप्रियता और धन के साथ जीवनसाथी और बच्चों का सुख मिलता है।', en: 'Scholarship, affection from others and wealth come with joy from spouse and children.'}
+  action: {mr: कुटुंबासाठी दीर्घकालीन आर्थिक ध्येय ठरवा., hi: परिवार के लिए दीर्घकालीन आर्थिक लक्ष्य तय करें।, en: Set a long-term money goal for the family.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '98', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.03
+  when: {lord_of: 9, in_house: 3}
+  polarity: good
+  themes: [fortune, effort]
+  part: null
+  text: {mr: 'भावंडांचा आधार, संपत्ती आणि गुण तुमच्या प्रयत्नांना नशिबाची जोड देतात.', hi: 'भाई-बहनों का सहारा, धन और गुण आपके प्रयासों में भाग्य जोड़ते हैं।', en: 'Sibling support, means and merit add luck to your own efforts.'}
+  action: {mr: भावंडांसोबत एखादा उपक्रम किंवा व्यवसायाची कल्पना चर्चेत आणा., hi: भाई-बहनों के साथ किसी उपक्रम या व्यवसाय के विचार पर चर्चा करें।, en: Discuss a venture or business idea with your siblings.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '99', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.04
+  when: {lord_of: 9, in_house: 4}
+  polarity: good
+  themes: [fortune, home]
+  part: null
+  text: {mr: 'घर, वाहन, संपत्ती आणि आईवरील भक्ती यांतून तुमचे भाग्य फुलते.', hi: 'घर, वाहन, संपत्ति और माता के प्रति भक्ति से आपका भाग्य खिलता है।', en: 'Homes, vehicles, means and devotion to your mother are where fortune blooms.'}
+  action: {mr: आईसाठी तिच्या आवडीची एखादी यात्रा किंवा कार्यक्रम ठरवा., hi: माता की पसंद की कोई यात्रा या कार्यक्रम तय करें।, en: Arrange an outing or visit your mother would love.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '100', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.05
+  when: {lord_of: 9, in_house: 5}
+  polarity: good
+  themes: [fortune, children]
+  part: null
+  text: {mr: 'समृद्धी, धैर्य, दानशीलता आणि वडीलधाऱ्यांचा आदर संततीसुखासोबत येतो.', hi: 'समृद्धि, साहस, दानशीलता और गुरुजनों का आदर संतान-सुख के साथ आते हैं।', en: 'Prosperity, boldness, charity and respect for elders arrive along with joy from children.'}
+  action: {mr: गुरू किंवा शिक्षकांशी पुन्हा संपर्क साधा आणि एक नवीन विद्या शिका., hi: अपने गुरु या शिक्षक से फिर जुड़ें और कोई नई विद्या सीखें।, en: Reconnect with a teacher and take up a new field of study.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '101', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.06
+  when: {lord_of: 9, in_house: 6}
+  polarity: care
+  themes: [fortune, obstacles]
+  part: null
+  text: {mr: भाग्य हळू उघडू शकते; विरोधक आणि आजोळकडील अंतर यांवर संयम हवा., hi: भाग्य धीरे खुल सकता है; विरोधियों और ननिहाल से दूरी को धैर्य से सँभालें।, en: 'Fortune may open slowly, with opponents and distance from maternal kin asking for patience.'}
+  action: {mr: अडथळा आला की तक्रार न करता पर्यायी मार्ग लिहून काढा., hi: अड़चन आए तो शिकायत के बजाय वैकल्पिक रास्ते लिखें।, en: 'When blocked, list alternative routes instead of dwelling on the obstacle.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '102', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.07
+  when: {lord_of: 9, in_house: 7}
+  polarity: good
+  themes: [fortune, partnership]
+  part: null
+  text: {mr: 'विवाहानंतर सुख, गुण आणि कीर्ती वाढण्याची चिन्हे आहेत.', hi: 'विवाह के बाद सुख, गुण और यश बढ़ने के संकेत हैं।', en: 'Happiness, virtue and good name tend to grow after marriage.'}
+  action: {mr: जोडीदाराच्या ध्येयाला पाठिंबा देणारे एक ठोस पाऊल उचला., hi: जीवनसाथी के लक्ष्य को सहारा देने वाला एक ठोस कदम उठाएँ।, en: Take one concrete step to back your partner's goal.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '103', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.08
+  when: {lord_of: 9, in_house: 8}
+  polarity: care
+  themes: [fortune, change]
+  part: null
+  text: {mr: समृद्धीला अडथळे आणि मोठ्या भावंडांकडून कमी साथ जाणवू शकते; श्रद्धा आणि चिकाटी टिकवा., hi: समृद्धि में रुकावट और बड़े भाई-बहनों से कम साथ महसूस हो सकता है; आस्था और लगन बनाए रखें।, en: 'Prosperity may meet hurdles and elder siblings offer little, so keep faith and persistence.'}
+  action: {mr: शिक्षण आणि दीर्घ प्रवासाच्या योजनांमध्ये पर्यायी तारखा आणि निधी ठेवा., hi: पढ़ाई और लंबी यात्रा की योजनाओं में वैकल्पिक तारीखें और निधि रखें।, en: Build spare dates and funds into plans for study or long travel.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '104', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.09
+  when: {lord_of: 9, in_house: 9}
+  polarity: good
+  themes: [fortune]
+  part: null
+  text: {mr: 'विपुल भाग्य, सौंदर्य, सद्गुण आणि भावंडांचे प्रेम लाभते.', hi: 'भरपूर भाग्य, सौंदर्य, सद्गुण और भाई-बहनों का स्नेह मिलता है।', en: 'Abundant fortune, grace, virtue and affection from siblings are your inheritance.'}
+  action: {mr: मिळालेल्या संधींचा लाभ इतरांनाही होईल अशी एक मार्गदर्शन सवय लावा., hi: 'अपने अवसरों से दूसरों को भी लाभ मिले, इसलिए किसी का मार्गदर्शन करें।', en: Mentor someone so your opportunities reach others too.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '105', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.10
+  when: {lord_of: 9, in_house: 10}
+  polarity: good
+  themes: [fortune, career]
+  part: null
+  text: {mr: 'उच्च पद, अधिकार, गुण आणि सर्वांची मान्यता मिळण्याची प्रबळ क्षमता आहे.', hi: 'ऊँचा पद, अधिकार, गुण और सबकी स्वीकृति पाने की प्रबल क्षमता है।', en: 'High office, authority and wide esteem are strongly within reach.'}
+  action: {mr: मोठ्या जबाबदारीसाठी लागणारी पात्रता किंवा प्रमाणपत्र मिळवण्याची योजना करा., hi: बड़ी जिम्मेदारी के लिए आवश्यक योग्यता या प्रमाणपत्र पाने की योजना बनाएँ।, en: Plan the qualification needed for a larger responsibility.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '106', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.11
+  when: {lord_of: 9, in_house: 11}
+  polarity: good
+  themes: [fortune, gains]
+  part: null
+  text: {mr: 'रोज वाढणारे आर्थिक लाभ, गुरुभक्ती आणि सत्कर्म यांचा सुंदर मेळ आहे.', hi: 'निरंतर बढ़ते आर्थिक लाभ, गुरु-भक्ति और सत्कर्म का सुंदर मेल है।', en: Steadily rising gains join with respect for teachers and worthy deeds.}
+  action: {mr: लाभातील छोटा वाटा नियमितपणे शिक्षण किंवा दानासाठी द्या., hi: लाभ का छोटा हिस्सा नियमित रूप से शिक्षा या दान में दें।, en: 'Give a small, regular share of profits to education or charity.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '107', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.09.12
+  when: {lord_of: 9, in_house: 12}
+  polarity: mixed
+  themes: [fortune, expenses]
+  part: null
+  text: {mr: शुभ कार्यांवर आणि पाहुणचारावर उदार खर्च होतो; त्यामुळे बचत घसरू शकते., hi: 'शुभ कामों और अतिथि-सत्कार पर उदार खर्च होता है, जिससे बचत घट सकती है।', en: Generous spending on worthy causes and guests can thin your reserves.}
+  action: {mr: दान आणि आदरातिथ्यासाठी वार्षिक मर्यादा आधीच ठरवा., hi: दान और आतिथ्य की वार्षिक सीमा पहले से तय करें।, en: Fix a yearly ceiling for giving and hospitality.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '108', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.01
+  when: {lord_of: 10, in_house: 1}
+  polarity: good
+  themes: [career, self]
+  part: null
+  text: {mr: 'ज्ञान, कीर्ती आणि काव्यगुण यांसह संपत्ती दिवसेंदिवस वाढू शकते; बालपणीच्या तक्रारी पुढे मागे पडतात.', hi: 'ज्ञान, ख्याति और काव्य-प्रतिभा के साथ धन दिनोंदिन बढ़ सकता है; बचपन की परेशानियाँ पीछे छूटती हैं।', en: 'Learning, fame and a poetic gift can grow your wealth steadily, after a rougher childhood.'}
+  action: {mr: तुमचे काम तुमच्या नावाने दिसेल असा एक सार्वजनिक संग्रह तयार करा., hi: अपने काम का एक सार्वजनिक संकलन बनाएँ जो आपके नाम से पहचाना जाए।, en: Build a public portfolio that carries your name.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '109', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.02
+  when: {lord_of: 10, in_house: 2}
+  polarity: good
+  themes: [career, wealth]
+  part: null
+  text: {mr: 'कामातून धन, सन्मान, दानशीलता आणि वडिलांकडून सुख मिळते.', hi: 'काम से धन, सम्मान, दानशीलता और पिता से सुख मिलता है।', en: 'Your profession brings wealth and honour, a giving nature and support through your father.'}
+  action: {mr: वडिलांच्या अनुभवातून एक आर्थिक धडा घेऊन अमलात आणा., hi: पिता के अनुभव से एक आर्थिक सीख लेकर अमल में लाएँ।, en: Apply one money lesson from your father's experience.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '110', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.03
+  when: {lord_of: 10, in_house: 3}
+  polarity: good
+  themes: [career, effort]
+  part: null
+  text: {mr: 'भावंडे आणि सहकारी यांचा आधार, धाडस आणि सत्य बोलणे तुम्हाला कामात पुढे नेते.', hi: 'भाई-बहनों और सहयोगियों का साथ, साहस और सच्ची वाणी आपको काम में आगे ले जाते हैं।', en: 'Courage, truthful speech and help from siblings and staff move your career ahead.'}
+  action: {mr: संघातील कामे स्पष्ट वाटून द्या आणि स्वतः अवघड भाग स्वीकारा., hi: टीम में काम साफ़ बाँटें और कठिन हिस्सा खुद लें।, en: Divide team duties clearly and take the hard part yourself.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '111', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.04
+  when: {lord_of: 10, in_house: 4}
+  polarity: good
+  themes: [career, home]
+  part: null
+  text: {mr: 'घर, जमीन, वाहन आणि आईच्या कल्याणाशी तुमचे करिअर जोडलेले आहे.', hi: 'घर, भूमि, वाहन और माता के कल्याण से आपका करियर जुड़ा है।', en: 'Career links with home, land, vehicles and caring for your mother.'}
+  action: {mr: घरून काम किंवा मालमत्ता-संबंधित व्यवसायाची शक्यता तपासा., hi: घर से काम या संपत्ति से जुड़े व्यवसाय की संभावना परखें।, en: Weigh the option of home-based or property-related work.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '112', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.05
+  when: {lord_of: 10, in_house: 5}
+  polarity: good
+  themes: [career, children]
+  part: null
+  text: {mr: 'विविध विद्या, आनंदी वृत्ती, संपत्ती आणि संतती तुमच्या कामाला बळ देतात.', hi: 'अनेक विद्याएँ, प्रसन्नता, धन और संतान आपके काम को बल देते हैं।', en: 'Broad learning, cheerfulness, means and children strengthen your working life.'}
+  action: {mr: नवीन कौशल्य शिकून ते प्रत्यक्ष प्रकल्पात वापरा., hi: नया कौशल सीखकर उसे किसी वास्तविक परियोजना में लगाएँ।, en: Learn a new skill and apply it in a real project.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '113', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.06
+  when: {lord_of: 10, in_house: 6}
+  polarity: care
+  themes: [career, obstacles]
+  part: null
+  text: {mr: कौशल्य असूनही उत्पन्न आणि वडिलांची साथ कमी पडू शकते; स्पर्धक त्रास देऊ शकतात., hi: 'कुशल होने पर भी आय और पिता का साथ कम पड़ सकता है, और प्रतिस्पर्धी परेशान कर सकते हैं।', en: 'Skill may outrun income and a father''s help, with rivals making noise.'}
+  action: {mr: 'कामाचे पुरावे जपा आणि सेवा, न्याय किंवा आरोग्य क्षेत्रातील कौशल्य वाढवा.', hi: 'अपने काम के प्रमाण सँभालें और सेवा, कानून या स्वास्थ्य से जुड़ा कौशल बढ़ाएँ।', en: 'Keep proof of your work and deepen skills in service, legal or health fields.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '114', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.07
+  when: {lord_of: 10, in_house: 7}
+  polarity: good
+  themes: [career, partnership]
+  part: null
+  text: {mr: 'जोडीदाराकडून सुख, बुद्धी, वक्तृत्व आणि धर्मनिष्ठ व्यवहार करिअरला आधार देतात.', hi: 'जीवनसाथी से सुख, बुद्धि, वाणी और सच्चा व्यवहार करियर को सहारा देते हैं।', en: 'A supportive spouse, fluent speech and honest dealing bolster your career.'}
+  action: {mr: ग्राहकांसमोर मांडणी किंवा भागीदारीतील कामात पुढाकार घ्या., hi: ग्राहकों के सामने प्रस्तुति या साझेदारी के काम में पहल करें।, en: Step forward for client-facing or partnership work.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '115', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.08
+  when: {lord_of: 10, in_house: 8}
+  polarity: care
+  themes: [career, change]
+  part: null
+  text: {mr: 'कामात खंड किंवा दिशाहीनता जाणवू शकते; टिकाव आहे, पण दोष देण्याची सवय अडसर ठरते.', hi: 'काम में अंतराल या दिशाहीनता लग सकती है; टिकाव है, पर दोष देने की आदत रुकावट बनती है।', en: 'Gaps or drift in work are possible; you last the course, but fault-finding holds you back.'}
+  action: {mr: 'संशोधन, विमा किंवा तपासणीसारख्या क्षेत्रातील पर्यायांचा अभ्यास करा आणि टीकेऐवजी उपाय सुचवा.', hi: 'शोध, बीमा या जाँच जैसे क्षेत्रों के विकल्प परखें और आलोचना की जगह समाधान सुझाएँ।', en: 'Explore research, insurance or audit paths, and offer fixes rather than blame.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '116', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.09
+  when: {lord_of: 10, in_house: 9}
+  polarity: good
+  themes: [career, fortune]
+  part: null
+  text: {mr: 'अधिकार, संपत्ती आणि संततीसुख देणारी उच्च स्थिती तुमच्यासाठी शक्य आहे.', hi: 'अधिकार, धन और संतान-सुख देने वाला ऊँचा दर्जा आपके लिए संभव है।', en: 'A leading position with wealth and family joy is possible, whatever your starting point.'}
+  action: {mr: धोरण ठरवणाऱ्या भूमिकेसाठी अनुभवाची पायरी निश्चित करा., hi: नीति तय करने वाली भूमिका तक पहुँचने के अनुभव-चरण तय करें।, en: Map the experience steps toward a policy-making role.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '117', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.10
+  when: {lord_of: 10, in_house: 10}
+  polarity: good
+  themes: [career]
+  part: null
+  text: {mr: 'सर्व कामांत कौशल्य, धाडस, सत्यनिष्ठा आणि वडीलधाऱ्यांचा आदर दिसतो.', hi: 'हर काम में दक्षता, साहस, सच्चाई और बड़ों का आदर दिखता है।', en: 'Competence across tasks, courage, truthfulness and respect for elders mark your work.'}
+  action: {mr: एका क्षेत्रात सखोल प्रावीण्य मिळवून त्याची ओळख निर्माण करा., hi: किसी एक क्षेत्र में गहरी महारत बनाकर उसी से पहचान बनाएँ।, en: Build deep mastery in one field and become known for it.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '118', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.11
+  when: {lord_of: 10, in_house: 11}
+  polarity: good
+  themes: [career, gains]
+  part: null
+  text: {mr: 'कामातून धन, आनंद आणि संततीसुख मिळते; सत्य आणि गुण प्रतिष्ठा वाढवतात.', hi: 'काम से धन, प्रसन्नता और संतान-सुख मिलता है; सच्चाई और गुण प्रतिष्ठा बढ़ाते हैं।', en: 'Work pays well in money, cheer and family, with truthfulness raising your name.'}
+  action: {mr: वार्षिक उत्पन्न-ध्येय ठरवून त्यासाठी दोन नवीन संपर्क जोडा., hi: वार्षिक आय-लक्ष्य तय करके उसके लिए दो नए संपर्क जोड़ें।, en: Set a yearly income target and add two new contacts toward it.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '119', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.10.12
+  when: {lord_of: 10, in_house: 12}
+  polarity: care
+  themes: [career, expenses]
+  part: null
+  text: {mr: 'कौशल्य असूनही सरकारी वा अधिकृत खर्च, विरोधकांची धास्ती आणि चिंता त्रास देऊ शकते.', hi: 'कुशलता के बावजूद सरकारी खर्च, विरोधियों का दबाव और चिंता परेशान कर सकती है।', en: 'Despite skill, official expenses, rival pressure and worry may weigh on work.'}
+  action: {mr: कर आणि नियमांची पूर्तता वेळेवर करा आणि चिंता लिहून कृतीची यादी करा., hi: कर और नियम समय पर निपटाएँ तथा चिंता को लिखकर कार्य-सूची बनाएँ।, en: File taxes and compliances on time and turn worries into a task list.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '120', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.01
+  when: {lord_of: 11, in_house: 1}
+  polarity: good
+  themes: [gains, self]
+  part: null
+  text: {mr: 'सरळ स्वभाव, श्रीमंती, मधुर वाणी आणि काव्यगुण यांसह लाभ तुमच्याकडे सहज येतात.', hi: 'सरल स्वभाव, समृद्धि, मधुर वाणी और काव्य-गुण के साथ लाभ आपकी ओर सहज आते हैं।', en: 'Sincerity, plenty, eloquence and a poetic touch keep gains flowing to you.'}
+  action: {mr: बोलण्याच्या किंवा लिहिण्याच्या कौशल्यातून उत्पन्नाचा मार्ग आजमावा., hi: बोलने या लिखने के हुनर से आय का रास्ता आज़माएँ।, en: Test an earning route that uses your speaking or writing.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '121', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.02
+  when: {lord_of: 11, in_house: 2}
+  polarity: good
+  themes: [gains, wealth]
+  part: null
+  text: {mr: 'सर्व प्रकारची संपत्ती, कौशल्ये, दानशीलता आणि आनंद तुमच्या लाभातून साठतात.', hi: 'हर प्रकार का धन, योग्यता, दानशीलता और प्रसन्नता आपके लाभ से जमा होती है।', en: 'Your gains convert into rich resources, accomplishments, generosity and contentment.'}
+  action: {mr: 'नफ्याचे तीन भाग करा: बचत, गरजा आणि मदत.', hi: 'लाभ को तीन भागों में बाँटें: बचत, ज़रूरत और सहायता।', en: 'Split each gain three ways: savings, needs and giving.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '122', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.03
+  when: {lord_of: 11, in_house: 3}
+  polarity: good
+  themes: [gains, effort]
+  part: null
+  text: {mr: 'भावंडांचे सुख, कार्यकुशलता आणि धन मिळते; अधूनमधून सांधेदुखीकडे लक्ष ठेवा.', hi: 'भाई-बहनों का सुख, कार्य-कुशलता और धन मिलता है; कभी-कभी जोड़ों के दर्द पर ध्यान रखें।', en: 'Skill, wealth and sibling warmth are promised, with occasional joint aches to watch.'}
+  action: {mr: भावंडांसोबत कमाईची संधी शोधा आणि रोज हलका व्यायाम करा., hi: भाई-बहनों के साथ कमाई का अवसर खोजें और रोज़ हल्का व्यायाम करें।, en: Look for a joint earning idea with siblings and exercise gently each day.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '123', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.04
+  when: {lord_of: 11, in_house: 4}
+  polarity: good
+  themes: [gains, home]
+  part: null
+  text: {mr: 'आजोळकडून लाभ, घर-जमिनीचे सुख आणि तीर्थयात्रा यांची शक्यता आहे.', hi: 'ननिहाल से लाभ, घर-ज़मीन का सुख और तीर्थ-यात्रा की संभावना है।', en: 'Benefit from maternal relatives, comfort of house and land, and pilgrimages are likely.'}
+  action: {mr: आजोळच्या मंडळींशी संपर्क ठेवा आणि घरात गुंतवलेल्या पैशाचा हिशेब लिहा., hi: ननिहाल के लोगों से जुड़े रहें और घर पर लगे धन का हिसाब लिखें।, en: Stay in touch with your mother's side and record money put into property.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '124', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.05
+  when: {lord_of: 11, in_house: 5}
+  polarity: good
+  themes: [gains, children]
+  part: null
+  text: {mr: 'आनंद, शिक्षण, सद्गुण आणि धार्मिक वृत्ती यांतून लाभ मिळतो.', hi: 'प्रसन्नता, शिक्षा, सद्गुण और धर्म-भाव से लाभ मिलता है।', en: 'Gains arrive through joy, education, virtue and faith.'}
+  action: {mr: मुलांसोबत किंवा विद्यार्थ्यांसोबत शिकण्याचा एखादा प्रकल्प करा., hi: बच्चों या विद्यार्थियों के साथ सीखने की कोई परियोजना करें।, en: Run a learning project with children or students.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '125', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.06
+  when: {lord_of: 11, in_house: 6}
+  polarity: care
+  themes: [gains, obstacles]
+  part: null
+  text: {mr: 'लाभासोबत आरोग्याची धावपळ, कठोरपणा किंवा विरोध येऊ शकतो; परगावी काम फळ देऊ शकते.', hi: 'लाभ के साथ सेहत की परेशानी, कठोरता या विरोध आ सकता है; बाहर के शहर का काम फल दे सकता है।', en: 'Profit may come with strain on health, a hard edge or opposition, and work away from home can pay.'}
+  action: {mr: कमाईसाठी तब्येत पणाला लावू नका आणि वागण्यात सौम्यता ठेवा., hi: कमाई के लिए सेहत दाँव पर न लगाएँ और व्यवहार में नरमी रखें।, en: 'Do not trade your health for income, and keep your manner gentle.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '126', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.07
+  when: {lord_of: 11, in_house: 7}
+  polarity: good
+  themes: [gains, partnership]
+  part: null
+  text: {mr: 'जोडीदाराच्या नातलगांकडून लाभ, उदारता आणि सहजीवनाचा आनंद मिळतो.', hi: 'जीवनसाथी के परिजनों से लाभ, उदारता और साथ का आनंद मिलता है।', en: 'Your partner''s family can bring gains, alongside generosity and shared enjoyment.'}
+  action: {mr: सासरकडील संबंध आदराने जपा आणि निर्णय जोडीदारासोबत घ्या., hi: ससुराल के संबंध आदर से निभाएँ और निर्णय जीवनसाथी के साथ लें।, en: Nurture in-law ties respectfully and decide together with your partner.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '127', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.08
+  when: {lord_of: 11, in_house: 8}
+  polarity: care
+  themes: [gains, change]
+  part: null
+  text: {mr: उपक्रमांत उलटफेर आणि अचानक माघार येऊ शकते; टिकाव मात्र चांगला आहे., hi: 'उपक्रमों में उलटफेर और अचानक पीछे हटना पड़ सकता है, पर टिके रहने की क्षमता अच्छी है।', en: 'Undertakings may reverse unexpectedly, though your stamina is good.'}
+  action: {mr: प्रत्येक प्रकल्पासाठी पर्यायी योजना आणि थांबण्याची मर्यादा लिहा., hi: हर परियोजना की वैकल्पिक योजना और रुकने की सीमा लिखें।, en: Give every project a fallback plan and a written stop limit.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '128', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.09
+  when: {lord_of: 11, in_house: 9}
+  polarity: good
+  themes: [gains, fortune]
+  part: null
+  text: {mr: 'भाग्य, कौशल्य, सत्यनिष्ठा आणि अधिकाऱ्यांचा सन्मान यांतून संपन्नता येते.', hi: 'भाग्य, कौशल, सच्चाई और अधिकारियों के सम्मान से संपन्नता आती है।', en: 'Luck, skill, honesty and official recognition bring affluence.'}
+  action: {mr: 'अधिकृत पुरस्कार, शिष्यवृत्ती किंवा योजनेसाठी अर्ज करा.', hi: 'किसी सरकारी योजना, छात्रवृत्ति या पुरस्कार के लिए आवेदन करें।', en: 'Apply for a grant, scholarship or award you qualify for.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '129', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.10
+  when: {lord_of: 11, in_house: 10}
+  polarity: good
+  themes: [gains, career]
+  part: null
+  text: {mr: 'कामातून सन्मान, बुद्धी, सत्य आणि आत्मसंयम यांसह नियमित लाभ होतो.', hi: 'काम से सम्मान, बुद्धि, सच्चाई और आत्म-संयम के साथ नियमित लाभ होता है।', en: 'Your profession rewards integrity, intellect and self-mastery with regular gains.'}
+  action: {mr: तुमच्या कामाचे दर किंवा पगार याविषयी तथ्यांसह चर्चा करा., hi: अपने पारिश्रमिक या वेतन पर तथ्यों के साथ बात करें।, en: Discuss your pay or rates backed by facts.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '130', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.11
+  when: {lord_of: 11, in_house: 11}
+  polarity: good
+  themes: [gains]
+  part: null
+  text: {mr: 'प्रत्येक उपक्रमात लाभ, वाढते ज्ञान आणि सुख हे तुमचे बळ आहे.', hi: 'हर उपक्रम में लाभ, बढ़ता ज्ञान और सुख आपकी ताकत है।', en: 'Undertakings tend to pay, with knowledge and happiness increasing alongside.'}
+  action: {mr: एकाच वेळी दोन पेक्षा जास्त मोठी उद्दिष्टे न घेता प्रत्येक पूर्ण करा., hi: एक साथ दो से अधिक बड़े लक्ष्य न लें और हर एक को पूरा करें।, en: Carry no more than two big aims at once and finish each.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '131', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.11.12
+  when: {lord_of: 11, in_house: 12}
+  polarity: mixed
+  themes: [gains, expenses]
+  part: null
+  text: {mr: चांगल्या कामांवर खर्च आणि सुखोपभोगाची ओढ असते; परप्रांतीय मित्र लाभू शकतात., hi: अच्छे कामों पर खर्च और सुख-भोग की चाह रहती है; दूसरी संस्कृतियों के मित्र मिल सकते हैं।, en: 'Outgo on good works and on pleasures is likely, with friendships across cultures.'}
+  action: {mr: मनोरंजनाचा खर्च ठरावीक ठेवा आणि नवीन भागीदारांची पार्श्वभूमी तपासा., hi: मनोरंजन का खर्च तय रखें और नए साझेदारों की पृष्ठभूमि जाँचें।, en: Cap leisure spending and check the background of new associates.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '132', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.01
+  when: {lord_of: 12, in_house: 1}
+  polarity: care
+  themes: [expenses, self]
+  part: null
+  text: {mr: 'खर्चिक वृत्ती, नाजूक प्रकृती आणि कफासारख्या तक्रारी यांमुळे साठा कमी पडू शकतो.', hi: 'खर्चीला स्वभाव, कोमल काया और कफ जैसी शिकायतें संचय घटा सकती हैं।', en: 'A spending streak, delicate constitution and congestion-type complaints can drain reserves.'}
+  action: {mr: कमाई आली की आधी बचत बाजूला ठेवा आणि थंडीत श्वासाच्या तक्रारींवर डॉक्टरांचा सल्ला घ्या., hi: आय आते ही पहले बचत अलग करें और कफ या साँस की शिकायत में डॉक्टर से मिलें।, en: Save first when money arrives and consult a doctor about lingering congestion.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '133', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.02
+  when: {lord_of: 12, in_house: 2}
+  polarity: mixed
+  themes: [expenses, wealth]
+  part: null
+  text: {mr: 'गोड बोलणे, धार्मिक वृत्ती आणि सद्गुण आहेत; मात्र अशुभ कारणांवर पैसा जाऊ शकतो.', hi: 'मीठी वाणी, धार्मिकता और सद्गुण हैं, पर अनुपयोगी कारणों पर धन निकल सकता है।', en: 'Kind speech, faith and good qualities are yours, though money may leave for poor reasons.'}
+  action: {mr: कौटुंबिक खर्चाचा महिन्याअखेर आढावा घ्या., hi: महीने के अंत में पारिवारिक खर्च की समीक्षा करें।, en: Review family spending at each month's end.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '134', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.03
+  when: {lord_of: 12, in_house: 3}
+  polarity: care
+  themes: [expenses, effort]
+  part: null
+  text: {mr: भावंडांशी अंतर आणि स्वतःपुरते पाहण्याची सवय नात्यांना कोरडे करू शकते., hi: भाई-बहनों से दूरी और केवल अपना हित देखने की आदत रिश्ते सूखे कर सकती है।, en: Distance from siblings and self-focus can leave ties dry.}
+  action: {mr: भावंडांना न विचारता मदत करण्याची एक कृती या महिन्यात करा., hi: इस महीने भाई-बहन के लिए बिना माँगे कोई एक मदद करें।, en: Do one unasked favour for a sibling this month.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '135', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.04
+  when: {lord_of: 12, in_house: 4}
+  polarity: care
+  themes: [expenses, home]
+  part: null
+  text: {mr: 'आईचे सुख आणि घर, वाहन, जमीन यांबाबत हळूहळू गळती जाणवू शकते.', hi: 'माता के सुख तथा घर, वाहन और भूमि के मामलों में धीरे-धीरे क्षति महसूस हो सकती है।', en: 'Slow leakage around home, land, vehicles and maternal comfort is possible.'}
+  action: {mr: 'मालमत्तेचा विमा, देखभाल आणि कर यांची वार्षिक तपासणी करा.', hi: 'संपत्ति के बीमा, रखरखाव और कर की वार्षिक जाँच करें।', en: 'Audit property insurance, upkeep and taxes once a year.'}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '136', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.05
+  when: {lord_of: 12, in_house: 5}
+  polarity: care
+  themes: [expenses, children]
+  part: null
+  text: {mr: अभ्यासात आणि संततीविषयी अडथळे येऊ शकतात; श्रद्धेच्या प्रयत्नांवर खर्च होतो., hi: 'पढ़ाई और संतान के विषय में बाधा आ सकती है, और आस्था से जुड़े प्रयासों पर खर्च होता है।', en: 'Study and parenthood may meet hurdles, with money going into devout efforts.'}
+  action: {mr: अभ्यासासाठी ठरावीक वेळ राखा आणि संततीविषयक प्रश्नांवर वैद्यकीय सल्ला घ्या., hi: पढ़ाई का तय समय रखें और संतान से जुड़े प्रश्न पर चिकित्सकीय सलाह लें।, en: Guard fixed study hours and seek medical advice on fertility questions.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '137', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.06
+  when: {lord_of: 12, in_house: 6}
+  polarity: care
+  themes: [expenses, obstacles]
+  part: null
+  text: {mr: 'स्वकीयांशी वैर, राग आणि अयोग्य आकर्षण यांपासून सावध राहा.', hi: 'अपनों से वैर, क्रोध और अनुचित आकर्षण से सतर्क रहें।', en: 'Quarrels with your own circle, anger and ill-advised attractions call for restraint.'}
+  action: {mr: राग आल्यावर संदेश पाठवू नका आणि नात्यातील मर्यादा पाळा., hi: गुस्से में संदेश न भेजें और रिश्तों की मर्यादा निभाएँ।, en: Send no messages while angry and keep relationship boundaries.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '138', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.07
+  when: {lord_of: 12, in_house: 7}
+  polarity: care
+  themes: [expenses, partnership]
+  part: null
+  text: {mr: 'जोडीदारासाठी खर्च, दांपत्य सुखात कमतरता आणि ऊर्जेची घट जाणवू शकते.', hi: 'जीवनसाथी पर खर्च, दांपत्य सुख में कमी और ऊर्जा की गिरावट लग सकती है।', en: 'Costs through marriage, thinner conjugal ease and low drive may be felt.'}
+  action: {mr: जोडीदारासोबत आठवड्यात खर्चाविना एक एकत्रित वेळ ठेवा., hi: सप्ताह में जीवनसाथी के साथ बिना खर्च का एक समय रखें।, en: Keep a weekly no-spend time with your partner.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '139', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.08
+  when: {lord_of: 12, in_house: 8}
+  polarity: good
+  themes: [expenses, change]
+  part: null
+  text: {mr: 'सौम्य बोलणे, सद्गुण आणि लाभ टिकतात; खर्च आणि अडचणी यांचा परिणाम उलट अनुकूल ठरू शकतो.', hi: 'मृदु वाणी, सद्गुण और लाभ बने रहते हैं; कठिन मोड़ भी अंत में अनुकूल पड़ सकते हैं।', en: 'Gentle speech, good qualities and gains persist, and setbacks can turn in your favour.'}
+  action: {mr: संकटानंतर काय शिकलात ते लिहा आणि ते इतरांच्या मदतीसाठी वापरा., hi: हर मुश्किल के बाद मिली सीख लिखें और उससे दूसरों की मदद करें।, en: Write what each hard turn taught you and use it to help others.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '140', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.09
+  when: {lord_of: 12, in_house: 9}
+  polarity: care
+  themes: [expenses, fortune]
+  part: null
+  text: {mr: 'गुरू, वडील किंवा मित्रांशी अंतर आणि केवळ स्वतःचे हित पाहण्याची ओढ येऊ शकते.', hi: 'गुरु, पिता या मित्रों से दूरी और केवल अपने हित की धुन आ सकती है।', en: 'Distance from teachers, father or friends and self-interest may creep in.'}
+  action: {mr: वडीलधाऱ्यांचा सल्ला न पटला तरी आदराने नोंदवून घ्या., hi: बड़ों की सलाह से असहमत हों तब भी आदर से उसे दर्ज करें।, en: Note an elder's advice respectfully even when you disagree.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '141', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.10
+  when: {lord_of: 12, in_house: 10}
+  polarity: mixed
+  themes: [expenses, career]
+  part: null
+  text: {mr: अधिकृत कामांवर खर्च आणि वडिलांकडून मध्यम सुख अपेक्षित आहे., hi: सरकारी या आधिकारिक कामों पर खर्च और पिता से मध्यम सुख अपेक्षित है।, en: Expenses through officialdom and a moderate share of fatherly comfort are indicated.}
+  action: {mr: कामावरील प्रवास आणि शुल्क यांची पावती जपून परतावा मागा., hi: काम से जुड़े खर्च की रसीदें रखें और भरपाई का दावा करें।, en: Keep receipts for work costs and claim what is due.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '142', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.11
+  when: {lord_of: 12, in_house: 11}
+  polarity: care
+  themes: [expenses, gains]
+  part: null
+  text: {mr: 'नफ्यात तूट आणि इतरांवर अवलंबन येऊ शकते, तरी दुसऱ्यांच्या माध्यमातून कधी लाभ होतो.', hi: 'लाभ में घाटा और दूसरों पर निर्भरता आ सकती है, फिर भी कभी दूसरों के ज़रिए फ़ायदा होता है।', en: 'Gains may leak and reliance on others arise, though others sometimes open a profit.'}
+  action: {mr: कोणत्याही गुंतवणुकीत गमावली तरी चालेल एवढीच रक्कम ठेवा आणि स्वावलंबनाचे कौशल्य वाढवा., hi: जोखिम में उतनी ही रकम रखें जिसका नुकसान सह सकें और आत्मनिर्भरता का कौशल बढ़ाएँ।, en: Risk only what you can spare and build a skill that keeps you independent.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '143', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
+- id: bl.12.12
+  when: {lord_of: 12, in_house: 12}
+  polarity: care
+  themes: [expenses]
+  part: null
+  text: {mr: 'मोठा खर्च, शारीरिक अस्वस्थता आणि चिडचिड यांकडे लक्ष द्या; एकांत साधना मात्र शांती देऊ शकते.', hi: 'भारी खर्च, शारीरिक बेचैनी और चिड़चिड़ाहट पर ध्यान दें; एकांत साधना शांति दे सकती है।', en: 'Heavy outgo, physical unease and irritability need watching, while quiet practice can bring calm.'}
+  action: {mr: झोपेची ठरावीक वेळ ठेवा आणि महिन्याच्या खर्चाची वरची मर्यादा लिहा., hi: सोने का समय तय रखें और महीने के खर्च की ऊपरी सीमा लिखें।, en: Keep a fixed bedtime and write a monthly spending ceiling.}
+  source: {work: BPHS, chapter: '24 (effects of the bhava lords), Santhanam translation', verses: '144', url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
