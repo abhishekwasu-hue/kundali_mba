@@ -379,3 +379,14 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B377 | The privacy sentence about stored past-period answers is out of the live notice until a lawyer clears it, but the app still collects the answers. | Feature left on; question put to the lawyer (docs/legal/LAWYER_REVIEW.md). | Owner, lawyer: decide before launch. |
 | B378 | A focus planet in "Planets now" is one paragraph; how short may it be? | At least 20 words; the other planets and the key dates are tables. | Owner. |
 | B383 | The 12-14% score depends on what counts. How strict should the limit be? | Limit kept on the score as defined (B370, B371). Stricter counts on the same 50 charts: each ";" part on its own, mr 27.7%, hi 29.8%, en 29.5% (printed by the tool, not limited; was about 73-75% on main); every block, basis line, fixed note and table cell of two words or more, about 73-74% (was about 83%). So much of the fall comes from table cells and joined clauses, not from new sentences. | Owner. |
+
+### Change order 13: BPHS career and trade rules
+
+| # | Question | Default taken | Who |
+|---|---|---|---|
+| B400 | BPHS 11 does not put service or employment under the 6th house. | `houses.service` is 6 with status `unverified`; it needs another text (C1 list). | Engine agent and astrologer. |
+| B401 | Karakamsha houses: the BPHS rules are recorded on the navamsa (`karakamsha_d9`); the text does not name the chart. | Report uses D9; D1 stored beside it (C2.4). | Astrologer. |
+| B402 | No BPHS rule read for a planet exalted in D1 and debilitated in D9 (C2.8). | Flag it; apply a dasha rule only if another text gives one. | Astrologer. |
+| B403 | The English BPHS used is under copyright and reached through an unlicensed upload. | Only own-words paraphrases and verse numbers are stored. | Owner and lawyer. |
+| B404 | Many verses speak of kings, elephants and royal favour. | Paraphrased as authorities, official work, high position; Ketu's "elephants" kept at weight 1. | Astrologer. |
+| B405 | OCR damage: ch. 24 v.124 is printed "12.", and some verse ranges are half verses. | Cited by their position in the sequence. | Astrologer to spot-check. |
