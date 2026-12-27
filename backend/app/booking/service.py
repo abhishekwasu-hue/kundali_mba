@@ -24,7 +24,6 @@ from backend.app.db import User, now
 from backend.app.money import billing, core, ledger
 from backend.app.money.models import Payment, Refund
 from backend.app.notify import notify
-from backend.app.partners import rites
 from backend.app.partners import service as partners
 from backend.app.partners.config import partners_config, rites_file
 from backend.app.partners.models import PartnerRite, PartnerRole, ServicePartner
@@ -59,7 +58,9 @@ def commission_of(db: Session, partner_id: str, kind: str) -> int:
 
 
 def rite_of(db: Session, key: str) -> dict:
-    found = rites.rite(db, key)
+    from backend.app.partners.rites import rite
+
+    found = rite(db, key)
     if not found or not found["active"]:
         raise HTTPException(404, "not found")
     return found
