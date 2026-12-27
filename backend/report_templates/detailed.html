@@ -35,7 +35,8 @@ section + section { break-before: page; }
 .scroll { overflow-x: auto; margin: .5em 0; }
 table { border-collapse: collapse; width: 100%; }
 caption { text-align: left; font-weight: 700; padding: 2px 0; break-after: avoid; }
-thead { display: table-header-group; }
+thead { display: table-header-group; break-inside: avoid; break-after: avoid; }
+tbody tr:first-child { break-before: avoid; }
 table.short { break-inside: avoid; }
 tr { break-inside: avoid; }
 th, td { border: 1px solid var(--line); padding: 2px 5px; text-align: left; vertical-align: top; }
@@ -89,7 +90,7 @@ tr.marked td:first-child::before { content: "● "; }
 .dense .factor { padding: 0 6px; margin: 1px 0 3px; border-left-width: 3px; font-size: .95em; line-height: 1.25; }
 .dense .factor p { margin: 0; }
 .collapse { font-size: .82em; border-top: 1px dotted var(--line); padding-top: 3px; margin: .6em 0; }
-.collapse > .summary { font-weight: 700; color: var(--muted); }
+.collapse > .summary { font-weight: 700; color: var(--muted); break-after: avoid; }
 .grid { display: grid; gap: 6px 14px; margin: .4em 0; break-inside: avoid; }
 .grid + .grid { break-before: page; }
 .chart { text-align: center; break-inside: avoid; min-width: 0; }

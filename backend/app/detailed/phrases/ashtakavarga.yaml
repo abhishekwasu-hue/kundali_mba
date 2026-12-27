@@ -1,8 +1,8 @@
 words:
   title: {mr: अष्टकवर्ग, hi: अष्टकवर्ग, en: Ashtakavarga}
   intro1: {mr: 'हे पान प्रत्येक राशीत कोणत्या ग्रहाला किती बिंदू मिळतात आणि ते कोणाकडून येतात ते दाखवते.', hi: 'यह पृष्ठ दिखाता है कि हर राशि में किस ग्रह को कितने बिंदु मिलते हैं और वे किससे आते हैं।', en: 'This page shows how many points each planet has in each sign and who contributes them.'}
-  intro2: {mr: 'सर्वाष्टकवर्ग भावांचा आधार सांगतो; कमी बिंदू म्हणजे जास्त लक्ष देण्याची जागा.', hi: 'सर्वाष्टकवर्ग भावों का सहारा बताता है; कम बिंदु यानी अधिक ध्यान देने का स्थान।', en: 'The Sarvashtakavarga shows the support of the houses; fewer points mark places for more attention.'}
-  moon_base: {mr: 'जन्मवेळ माहीत नसल्याने लग्नाऐवजी चंद्र राशी धरली आहे.', hi: 'जन्म समय ज्ञात न होने से लग्न के स्थान पर चंद्र राशि ली गई है।', en: 'The birth time is unknown, so the Moon sign stands in for the lagna.'}
+  intro2: {mr: 'सर्वाष्टकवर्ग भावांचा आधार सांगतो; कमी बिंदू म्हणजे जास्त लक्ष देण्याची जागा.', hi: 'सर्वाष्टकवर्ग भावों का सहारा बताता है; कम बिंदु वाले भाव अधिक ध्यान माँगते हैं।', en: 'The Sarvashtakavarga shows the support of the houses; fewer points mark places for more attention.'}
+  moon_base: {mr: 'जन्मवेळ माहीत नसल्याने लग्नाऐवजी चंद्र राशी धरली आहे.', hi: 'जन्म समय ज्ञात न होने से लग्न की जगह चंद्र राशि ली गई है।', en: 'The birth time is unknown, so the Moon sign stands in for the lagna.'}
   bav: {mr: भिन्नाष्टकवर्ग, hi: भिन्नाष्टकवर्ग, en: Bhinnashtakavarga}
   prastara: {mr: प्रस्तार तक्ता, hi: प्रस्तार सारणी, en: Prastara table}
   contributor: {mr: दाता, hi: दाता, en: Contributor}

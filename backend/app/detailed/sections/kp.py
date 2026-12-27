@@ -1,14 +1,16 @@
-"""KP, a separate system, after the remedies (change order 14, D1.17). ctx.settings may carry "report_time" (ISO 8601;
-without a zone it is local to the place) and "report_place" ({latitude, longitude, utc_offset_minutes}) for the
-ruling planets; the defaults are local noon of `as_of` at the birth place."""
+"""KP, a separate system, after the remedies (change order 14, D1.17). ctx.settings may carry:
+"kp_ayanamsa", the configured ayanamsa ("kp" by default); "report_time" (ISO 8601; without a zone it is local to the
+place) and "report_place" ({latitude, longitude, utc_offset_minutes}) for the ruling planets, whose defaults are local
+noon of `as_of` at the birth place."""
 
 from datetime import datetime, time, timedelta, timezone
 
 from backend import i18n
 from engine.constants import PLANETS
-from engine.detailed.kp import kp
+from engine.detailed.kp import AYANAMSA, kp
 
 from ..contract import KV, Heading, Note, Section, Table
+from .cover import say as cover_say
 from .saturn import intro, phrases, rule
 
 
@@ -40,12 +42,14 @@ def _lords(row: dict, lang: str) -> list[str]:
 def build(ctx) -> Section:
     said, lang = phrases("kp"), ctx.lang
     at, place = report_moment(ctx)
-    data = ctx.cache.get("kp") or ctx.cache.setdefault("kp", kp(ctx.chart, at, place))
+    setting = ctx.settings.get("kp_ayanamsa") or AYANAMSA
+    data = ctx.cache.get("kp") or ctx.cache.setdefault("kp", kp(ctx.chart, at, place, setting))
     head, kv = said["head"], said["kv"]
     value = data["ayanamsa_degrees"]
     seconds = round(value * 3600)
     shown = f"{seconds // 3600}°{seconds % 3600 // 60:02d}′{seconds % 60:02d}″"
-    blocks = [KV(rows=[(kv["ayanamsa"][lang], i18n.num(shown, lang))])]
+    name = cover_say("cover", lang, "ayanamsas", data["ayanamsa"])
+    blocks = [KV(rows=[(kv["ayanamsa"][lang], f"{name} {i18n.num(shown, lang)}")])]
     lord_head = [head[k][lang] for k in ("sign_lord", "star_lord", "sub_lord", "number")]
     if data["cusps"] is None:
         blocks.append(Note(text=said["unknown_note"][lang]))

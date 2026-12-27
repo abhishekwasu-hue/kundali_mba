@@ -27,6 +27,8 @@ def phrase_problems(text: str, lang: str) -> list[str]:
     found += [f"wrong-language word: {p}" for p in word_list("purity", lang) if contains(text, p)]
     if lang != "en" and re.search("[A-Za-z]{2,}", text):
         found.append("Latin letters")
+    if lang != "en" and re.search(r"(?<![A-Za-z0-9])[0-9]{2,}", text):  # "D9", "DE440s" are names
+        found.append("Latin digits")
     if lang == "en" and re.search("[ऀ-ॿ]", text):
         found.append("Devanagari in English")
     return found

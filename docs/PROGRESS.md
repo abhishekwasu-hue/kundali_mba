@@ -65,6 +65,18 @@ off. Rules: 159 (156 read in the source, 3 not). Review: `docs/review/vastu/DEFE
 Not done: the app screen for buying the report (V19); no modern-source rules and no map tiles; the compass was never run on a
 real phone; no scholar has checked the Sanskrit readings and no native speaker the Marathi and Hindi.
 
+## Detailed patrika (PROMPT_14, 2026-12-27)
+
+Built: the "Detailed patrika" report type (mr/hi/en, PDF and HTML) beside the question report: the 18 sections of D1
+including KP, engine additions of D2 and cited detailed rules. Lal Kitab waits for the owner's source pages. Checks:
+305 births in three languages, no document with a problem; 36 printed, 51 to 61 A4 pages
+(`docs/review/samples/detailed/page_counts.md`). Review pack: ten sample PDFs per language, and screenshots of every
+section for two births per language, in `docs/review/samples/detailed/` (B610); rules in
+`docs/review/detailed_rules_*.md`.
+
+Not done: no astrologer has checked the rule conditions and no native speaker the Marathi and Hindi; bhava bala has no
+independent oracle (B605).
+
 ## Change order 15: karma-centred guidance (PROMPT_15, 2026-12-27)
 
 Built: engine `capacity`, verdict tempering and `personality`; optional track-record fields; guidance library (mr, hi,

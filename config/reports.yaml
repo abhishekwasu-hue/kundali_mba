@@ -37,6 +37,7 @@ reports:
   # own composer and PDF template; it takes no questions.
   detailed:
     format: detailed
+    kp_ayanamsa: kp  # the KP section only: kp | lahiri | raman | true_chitra
     name_key: reportDetailed
     desc_key: reportDetailedAbout
     price_paise: null

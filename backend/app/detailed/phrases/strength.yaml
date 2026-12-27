@@ -70,7 +70,7 @@ rules:
   - id: ik.ishta
     source: BPHS ch. 28 v. 6
     polarity: good
-    text: {mr: '{planets}: इष्ट फल कष्ट फलापेक्षा जास्त आहे, म्हणून यांचा कल अनुकूलतेकडे आहे; तरी दशा आणि स्थानही पाहावे लागते.', hi: '{planets}: इष्ट फल कष्ट फल से अधिक है, इसलिए इनका झुकाव अनुकूलता की ओर है; फिर भी दशा और स्थान भी देखना पड़ता है।', en: '{planets}: Ishta exceeds Kashta, so their tendency leans to the helpful side; dasha and placement still matter.'}
+    text: {mr: '{planets}: इष्ट फल कष्ट फलापेक्षा जास्त आहे, म्हणून यांचा कल अनुकूलतेकडे आहे; तरी दशा आणि स्थानही पाहावे लागते.', hi: '{planets}: इष्ट फल कष्ट फल से अधिक है, इसलिए इनका झुकाव अनुकूलता की ओर है; फिर भी दशा और भाव भी देखना पड़ता है।', en: '{planets}: Ishta exceeds Kashta, so their tendency leans to the helpful side; dasha and placement still matter.'}
   - id: ik.kashta
     source: BPHS ch. 28 v. 6
     polarity: mixed

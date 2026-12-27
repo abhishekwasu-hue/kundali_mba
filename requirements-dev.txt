@@ -18,3 +18,5 @@ requests
 timezonefinder
 PyQt6
 img2pdf
+fonttools  # tools/export_detailed_samples.py cuts static weights of Inter
+pillow  # and writes its WebP screenshots

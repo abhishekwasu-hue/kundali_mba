@@ -56,14 +56,14 @@ def _nutation(jd: float) -> tuple[float, float]:
     return float(dpsi / 3600), float(deps / 3600)
 
 
-def placidus(jd_ut: float, lat: float, lon: float) -> list[float]:
-    """The twelve Placidus cusps, KP sidereal. The sidereal time is recovered from the adapter's midheaven."""
+def placidus(jd_ut: float, lat: float, lon: float, ayanamsa: str = AYANAMSA) -> list[float]:
+    """The twelve Placidus cusps, sidereal in `ayanamsa`; the sidereal time comes from the adapter's midheaven."""
     eph = get_ephemeris()
-    asc, mc = eph.angles(jd_ut, lat, lon, AYANAMSA)
+    asc, mc = eph.angles(jd_ut, lat, lon, ayanamsa)
     t = (jd_ut - 2451545.0) / 36525
     mean = 23.43929111 - (46.8150 * t + 0.00059 * t**2 - 0.001813 * t**3) / 3600
     dpsi, deps = _nutation(jd_ut)
-    shift = eph.ayanamsa(jd_ut, AYANAMSA) + dpsi
+    shift = eph.ayanamsa(jd_ut, ayanamsa) + dpsi
     eps, phi = np.radians(mean + deps), np.radians(lat)
     mc_t = np.radians(mc + shift)
     ramc = np.arctan2(np.sin(mc_t) * np.cos(eps), np.cos(mc_t))
@@ -117,12 +117,14 @@ def _jd(at: datetime) -> float:
     return at.toordinal() + 1721424.5 + (at.hour + at.minute / 60 + at.second / 3600) / 24
 
 
-def ruling_planets(at: datetime, lat: float, lon: float, offset_minutes: float, true_node: bool = False) -> dict:
+def ruling_planets(
+    at: datetime, lat: float, lon: float, offset_minutes: float, true_node: bool = False, ayanamsa: str = AYANAMSA
+) -> dict:
     """Day lord (the day runs from sunrise), and the sign and star lords of the Moon and of the lagna, at `at`
     (timezone-aware) and the given place."""
     jd = _jd(at)
-    moon = body_positions(jd, EngineSettings(ayanamsa=AYANAMSA, true_node=true_node))["moon"].longitude
-    asc = get_ephemeris().angles(jd, lat, lon, AYANAMSA)[0]
+    moon = body_positions(jd, EngineSettings(ayanamsa=ayanamsa, true_node=true_node))["moon"].longitude
+    asc = get_ephemeris().angles(jd, lat, lon, ayanamsa)[0]
     rise = sun_times(jd, lat, lon)[0]
     day = (jd_to_datetime(rise if rise is not None else jd) + timedelta(minutes=offset_minutes)).date()
     m, a = kp_lords(moon), kp_lords(asc)
@@ -137,16 +139,16 @@ def ruling_planets(at: datetime, lat: float, lon: float, offset_minutes: float, 
     }
 
 
-def kp(chart: Chart, at: datetime, place: dict | None = None) -> dict:
+def kp(chart: Chart, at: datetime, place: dict | None = None, ayanamsa: str = AYANAMSA) -> dict:
     """`at` (timezone-aware) and `place` ({latitude, longitude, utc_offset_minutes}; default the birth place) are for
     the ruling planets only. Returns {ayanamsa, ayanamsa_degrees, time_dependent, cusps, planets, significators,
     ruling}. Without a birth time the cusps, houses and significators are None."""
     jd, birth, settings = chart.time.jd_ut, chart.birth, chart.settings
-    positions = body_positions(jd, settings.model_copy(update={"ayanamsa": AYANAMSA}))
+    positions = body_positions(jd, settings.model_copy(update={"ayanamsa": ayanamsa}))
     planets = {p: {"longitude": positions[p].longitude, **kp_lords(positions[p].longitude)} for p in PLANETS}
     cusps = sig = None
     if not chart.time_dependent:
-        longitudes = placidus(jd, birth.latitude, birth.longitude)
+        longitudes = placidus(jd, birth.latitude, birth.longitude, ayanamsa)
         cusps = [{"house": h + 1, "longitude": x, **kp_lords(x)} for h, x in enumerate(longitudes)]
         for d in planets.values():
             d["house"] = house_of(d["longitude"], longitudes)
@@ -157,13 +159,13 @@ def kp(chart: Chart, at: datetime, place: dict | None = None) -> dict:
         "utc_offset_minutes": chart.time.utc_offset_minutes,
     }
     return {
-        "ayanamsa": AYANAMSA,
-        "ayanamsa_degrees": get_ephemeris().ayanamsa(jd, AYANAMSA),
+        "ayanamsa": ayanamsa,
+        "ayanamsa_degrees": get_ephemeris().ayanamsa(jd, ayanamsa),
         "time_dependent": chart.time_dependent,
         "cusps": cusps,
         "planets": planets,
         "significators": sig,
         "ruling": ruling_planets(
-            at, where["latitude"], where["longitude"], where["utc_offset_minutes"], settings.true_node
+            at, where["latitude"], where["longitude"], where["utc_offset_minutes"], settings.true_node, ayanamsa
         ),
     }
