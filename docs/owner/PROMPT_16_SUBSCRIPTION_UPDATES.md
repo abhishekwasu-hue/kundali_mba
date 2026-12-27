@@ -30,6 +30,8 @@ Read fully before starting. The working rules of PROMPT 10–15 apply: multiple 
    - Content comes from the existing guidance and factor-card libraries (PROMPT 12/15).
    - Classical citations as in the reports.
    - Never use fear words, "100% guaranteed" claims or paid-remedy offers.
+   - Every interpretive sentence carries its classical citation; every message ends with the one-line disclaimer from the language files (guidance, not a guarantee).
+   - If the birth time is marked uncertain, or an event depends on a lagna or house cusp within the configured margin, the message says so and the event uses Moon-based houses only.
    - The full-sentence validator (PROMPT 15 K1) must pass on every message.
 2. **Two lengths.**
    - Short: WhatsApp and push, at most 600 characters, with a link to the full in-app page.
@@ -53,11 +55,13 @@ Read fully before starting. The working rules of PROMPT 10–15 apply: multiple 
    - Category: renewal, report-ready and payment notices are `utility`; dasha/transit content is `marketing` (budget at that rate). Never word marketing content as utility.
    - Opt-in: a separate explicit WhatsApp consent (purpose `whatsapp_updates`), recorded with time and wording version.
    - The words STOP / थांबवा / रोको turn off WhatsApp at once and send a confirmation.
-   - Inbound messages inside the 24-hour window are routed to the question-answer service (S5).
+   - Inbound messages inside the 24-hour window are routed to the question-answer service (S5). Service replies are free only up to the monthly free allowance per number, then charged; track the count in admin.
+   - Per-user marketing limits: Meta caps marketing templates per user (in India at most 2 per 24 hours unless the user replies) and blocks some sends to low-engagement users (error 131049). On that error, never retry within 24 hours; deliver the same content in-app and by email and mark the send as `fallback`.
    - Webhooks: delivery status, failures, quality-rating changes. If quality drops to low, pause marketing sends and alert admin.
    - Messaging-tier awareness: respect the daily unique-user limit; queue the excess.
    - Billing must be in INR (owner task: Meta business verification, INR billing, phone number).
 4. **Channel order.** Use the user's chosen channels. On failure, fall back to in-app plus email; never fall back to SMS (no DLT setup).
+5. **Phone sign-in OTP** (resolves the open SMS question): use a WhatsApp authentication template (utility/authentication rate) behind the `signin_phone` flag; SMS OTP stays off until the owner completes DLT registration.
 
 ## S4. Plans and billing
 1. Fill `config/billing.yaml` plans (prices in paise, GST inclusive):
@@ -75,7 +79,8 @@ Read fully before starting. The working rules of PROMPT 10–15 apply: multiple 
    - A post-debit receipt with a GST invoice (existing `invoices.py`).
    - The user can skip one renewal or cancel from the account page in two taps.
 3. **Renewal reminder** 7 days before the end of a yearly plan (utility category on WhatsApp).
-4. **Free sample month.** One per account, with no payment method required. At the end, ask; never auto-convert.
+4. **Free sample month.** One per account, with no payment method required. Implement it as an entitlement the backend grants itself, never as a Play or App Store trial offer. At the end, ask; never auto-convert.
+6. **Store fees and channel choice.** Play (15% on auto-renewing subscriptions, less under India user-choice billing) and Apple (15% only with Small Business Program enrolment) take their fee; the web gateway takes ~2%. Show the yearly plan first everywhere; the web checkout page must be reachable from the public site. In-app purchase flows follow each store's rules exactly; never steer users away from store billing inside the app where the store forbids it. Record the channel of every sale so the admin dashboard shows net revenue per channel.
 5. **No dark patterns.** No false urgency, no hidden charges, no pre-ticked boxes. Cancel is as easy as buying. Prices are shown with GST.
 
 ## S5. Written questions inside the plan
@@ -95,6 +100,8 @@ Read fully before starting. The working rules of PROMPT 10–15 apply: multiple 
    - Max messages per month (1–4).
    - Pause for 30 days.
 2. **Consents, each separate and withdrawable as easily as given:** `storage` (birth data), `email_updates`, `whatsapp_updates`, `marketing`.
+   - Family profiles: each adult member is a separate data principal. The account holder confirms permission, and the member gets an invitation link to give their own consent; updates for that member start only after it. For a member under 18, record parental consent and the parent's identity (verifiable parental consent rules apply from mid-2027).
+   - Age gate at sign-up: users under 18 cannot hold an account; their profile is held by a parent's account.
 3. **Notice text** describing the data, purpose, retention, grievance contact and rights. Keep it in the language files; the lawyer reviews it (owner task). The structure must meet the DPDP Rules notice requirements.
 4. **Deletion.** When a subscription ends and the user asks, delete the data after a 48-hour notice. Keep send logs 1 year.
 
