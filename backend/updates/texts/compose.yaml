@@ -1,0 +1,69 @@
+# Sentence templates of the subscription messages (change order 16, S2). Key "<kind>.<part>"; "shared.*" belong to
+# every template. Each template (one per kind and language) waits for the owner's review: docs/review/subscription_templates/.
+# Placeholders in braces are filled by backend/updates/messages.py. Health and partnership words are kept out of
+# everything that can reach WhatsApp, push or a subject line.
+
+ad_change.title: {mr: "{lord} अंतर्दशा {date} पासून सुरू होते", hi: "{lord} अंतर्दशा {date} से शुरू होती है", en: "The {lord} antardasha begins on {date}"}
+ad_change.title_maha: {mr: "{lord} महादशा {date} पासून सुरू होते", hi: "{lord} महादशा {date} से शुरू होती है", en: "The {lord} mahadasha begins on {date}"}
+ad_change.change: {mr: "{date} ते {end} या काळात तुमच्या {maha} महादशेत {antar} अंतर्दशा चालू राहील.", hi: "{date} से {end} तक आपकी {maha} महादशा में {antar} अंतर्दशा चलेगी।", en: "From {date} to {end}, the {antar} antardasha runs inside your {maha} mahadasha."}
+ad_change.change_maha: {mr: "{date} पासून तुमची नवी {lord} महादशा सुरू होते आणि तिची पहिली अंतर्दशा {end} पर्यंत चालते.", hi: "{date} से आपकी नई {lord} महादशा शुरू होती है और उसकी पहली अंतर्दशा {end} तक चलती है।", en: "From {date} your new {lord} mahadasha begins, and its first antardasha runs until {end}."}
+
+pd_change.title: {mr: "{lord} प्रत्यंतर दशा {date} पासून सुरू होते", hi: "{lord} प्रत्यंतर दशा {date} से शुरू होती है", en: "The {lord} sub-period begins on {date}"}
+pd_change.change: {mr: "{date} ते {end} या काळात {antar} अंतर्दशेत {lord} प्रत्यंतर दशा चालू राहील.", hi: "{date} से {end} तक {antar} अंतर्दशा में {lord} प्रत्यंतर दशा चलेगी।", en: "From {date} to {end}, the {lord} pratyantar period runs inside the {antar} antardasha."}
+
+slow_ingress.title: {mr: "{lord} राशी बदल: {date} पासून {sign} राशी", hi: "{lord} का राशि परिवर्तन: {date} से {sign} राशि", en: "{lord} moves into {sign} on {date}"}
+slow_ingress.change: {mr: "{date} रोजी {lord} {sign} राशीत प्रवेश करतो आणि {end} पर्यंत तेथे राहतो.", hi: "{date} को {lord} {sign} राशि में प्रवेश करता है और {end} तक वहीं रहता है।", en: "On {date}, {lord} moves into the sign {sign} and stays there until {end}."}
+slow_ingress.change_open: {mr: "{date} रोजी {lord} {sign} राशीत प्रवेश करतो आणि पुढील काळात तेथे राहतो.", hi: "{date} को {lord} {sign} राशि में प्रवेश करता है और आगे के समय में वहीं रहता है।", en: "On {date}, {lord} moves into the sign {sign} and stays there for the coming period."}
+
+natal_hit.title: {mr: "{lord} तुमच्या जन्मबिंदूवरून {date} च्या सुमारास जातो", hi: "{lord} आपके जन्म बिंदु से {date} के आसपास गुज़रता है", en: "{lord} crosses a birth point of yours around {date}"}
+natal_hit.change: {mr: "{date} च्या सुमारास {lord} {sign} राशीत {point} वरून जातो.", hi: "{date} के आसपास {lord} {sign} राशि में {point} के ऊपर से गुज़रता है।", en: "Around {date}, {lord} passes over {point} in the sign {sign}."}
+natal_hit.point_lagna: {mr: "तुमच्या कुंडलीतील लग्न बिंदू", hi: "आपकी कुंडली का लग्न बिंदु", en: "the lagna point of your chart"}
+natal_hit.point_planet: {mr: "तुमच्या जन्मकुंडलीतील {planet} बिंदू", hi: "आपके जन्मकालीन {planet} बिंदु", en: "your birth {planet} point"}
+
+sade_sati_phase.title: {mr: "साडेसातीचा टप्पा {date} पासून बदलतो", hi: "साढ़ेसाती का चरण {date} से बदलता है", en: "A phase of Sade Sati changes on {date}"}
+sade_sati_phase.change: {mr: "{date} ते {end} या काळात तुमच्या चंद्र राशीसाठी साडेसातीचा {phase} चालू राहील.", hi: "{date} से {end} तक आपकी चंद्र राशि के लिए साढ़ेसाती का {phase} चलेगा।", en: "From {date} to {end}, the {phase} of Sade Sati runs for your Moon sign."}
+sade_sati_phase.change_end: {mr: "{date} रोजी तुमच्या चंद्र राशीसाठी साडेसातीचा हा काळ संपतो.", hi: "{date} को आपकी चंद्र राशि के लिए साढ़ेसाती का यह समय पूरा होता है।", en: "On {date}, this period of Sade Sati comes to its close for your Moon sign."}
+sade_sati_phase.phase_1: {mr: "पहिला टप्पा", hi: "पहला चरण", en: "first phase"}
+sade_sati_phase.phase_2: {mr: "दुसरा टप्पा", hi: "दूसरा चरण", en: "second phase"}
+sade_sati_phase.phase_3: {mr: "तिसरा टप्पा", hi: "तीसरा चरण", en: "third phase"}
+
+ashtama_shani.title: {mr: "अष्टम शनीचा काळ {date} पासून बदलतो", hi: "अष्टम शनि का समय {date} से बदलता है", en: "The Ashtama Shani period changes on {date}"}
+ashtama_shani.change: {mr: "{date} ते {end} या काळात तुमच्या चंद्र राशीपासून अष्टम शनी चालू राहील.", hi: "{date} से {end} तक आपकी चंद्र राशि से अष्टम शनि चलेगा।", en: "From {date} to {end}, Saturn stands eighth from your Moon sign (Ashtama Shani)."}
+ashtama_shani.change_end: {mr: "{date} रोजी तुमच्या चंद्र राशीपासूनचा अष्टम शनीचा काळ संपतो.", hi: "{date} को आपकी चंद्र राशि से अष्टम शनि का समय पूरा होता है।", en: "On {date}, the Ashtama Shani period comes to its close for your Moon sign."}
+
+station.title_retrograde: {mr: "{lord} {date} पासून वक्री होतो", hi: "{lord} {date} से वक्री होता है", en: "{lord} turns retrograde on {date}"}
+station.title_direct: {mr: "{lord} {date} पासून मार्गी होतो", hi: "{lord} {date} से मार्गी होता है", en: "{lord} turns direct on {date}"}
+station.retrograde: {mr: "{date} रोजी {lord} {sign} राशीत वक्री गती सुरू करतो.", hi: "{date} को {lord} {sign} राशि में वक्री गति शुरू करता है।", en: "On {date}, {lord} begins its retrograde motion in the sign {sign}."}
+station.direct: {mr: "{date} रोजी {lord} {sign} राशीत पुन्हा मार्गी गती सुरू करतो.", hi: "{date} को {lord} {sign} राशि में फिर से मार्गी गति शुरू करता है।", en: "On {date}, {lord} moves direct again in the sign {sign}."}
+
+birthday.title: {mr: "तुमच्या नव्या ज्योतिषीय वर्षाचा आढावा", hi: "आपके नए ज्योतिषीय वर्ष की झलक", en: "A look at your new astrological year"}
+birthday.change: {mr: "{date} रोजी सूर्य जन्माच्या अंशावर परत येतो आणि तुमचे नवे ज्योतिषीय वर्ष {end} पर्यंत चालते.", hi: "{date} को सूर्य जन्म के अंश पर लौटता है और आपका नया ज्योतिषीय वर्ष {end} तक चलता है।", en: "On {date} the Sun returns to its birth place, and your new astrological year runs until {end}."}
+birthday.outline_heading: {mr: "महिनावार रूपरेषा", hi: "महीनेवार रूपरेखा", en: "Month by month outline"}
+birthday.outline: {mr: "{month}: या महिन्यात {planet} या ग्रहाची मुद्दा दशा चालते, म्हणून {gift} यांकडे लक्ष द्या.", hi: "{month}: इस महीने {planet} की मुद्दा दशा चलती है, इसलिए {gift} पर ध्यान दें।", en: "{month}: the Mudda period of {planet} runs, so give your attention to {gift}."}
+birthday.outline_more: {mr: "या महिन्यातील मुख्य बदल: {changes}", hi: "इस महीने के मुख्य बदलाव: {changes}", en: "The main change of this month: {changes}"}
+birthday.no_time: {mr: "जन्मवेळ निश्चित नसल्याने वर्ष लग्न, मुंथा, वर्षेश आणि मुद्दा दशा तात्पुरते समजावेत.", hi: "जन्म समय निश्चित न होने से वर्ष लग्न, मुंथा, वर्षेश और मुद्दा दशा को अस्थायी मानें।", en: "As the birth time is not certain, treat the annual lagna, muntha, year lord and Mudda dasha as provisional."}
+
+monthly_digest.title: {mr: "{month} महिन्याचा तुमचा आढावा", hi: "{month} महीने का आपका सार", en: "Your summary for {month}"}
+monthly_digest.change: {mr: "{month} महिन्यात तुमच्या कुंडलीत पुढील दशा आणि गोचर बदल लक्षात घ्यावेत.", hi: "{month} महीने में आपकी कुंडली के आगे दिए दशा और गोचर बदलावों पर ध्यान रखें।", en: "In {month}, keep these dasha and transit changes of your chart in view."}
+monthly_digest.quiet: {mr: "{month} महिन्यात मोठा दशा किंवा गोचर बदल नाही, म्हणून चालू कामे शांतपणे पुढे न्या.", hi: "{month} महीने में कोई बड़ा दशा या गोचर बदलाव नहीं है, इसलिए चालू काम शांति से आगे बढ़ाएँ।", en: "{month} brings no major dasha or transit change, so carry your present work forward calmly."}
+monthly_digest.running: {mr: "सध्या तुमच्या {maha} महादशेत {antar} अंतर्दशा {end} पर्यंत चालू आहे.", hi: "इस समय आपकी {maha} महादशा में {antar} अंतर्दशा {end} तक चल रही है।", en: "At present the {antar} antardasha of your {maha} mahadasha runs until {end}."}
+monthly_digest.focus_heading: {mr: "या महिन्यात कशावर लक्ष द्यावे", hi: "इस महीने किस पर ध्यान दें", en: "What to focus on this month"}
+
+shared.change_heading: {mr: "काय बदलते आणि केव्हा", hi: "क्या बदलता है और कब", en: "What changes and when"}
+shared.meaning_heading: {mr: "तुमच्या कुंडलीसाठी अर्थ", hi: "आपकी कुंडली के लिए अर्थ", en: "What it means for your chart"}
+shared.action_heading: {mr: "काय करावे", hi: "क्या करें", en: "What to do"}
+shared.house: {mr: "तुमच्या कुंडलीत हा विषय {house}व्या स्थानाशी जोडलेला आहे, ज्यात {theme} येतात.", hi: "आपकी कुंडली में यह विषय {house}वें भाव से जुड़ा है, जिसमें {theme} आते हैं।", en: "In your chart this touches house {house}, which covers {theme}."}
+shared.focus: {mr: "तुमच्या कुंडलीनुसार या काळात {topics} यांकडे एकेक नियोजित पाऊल टाकत लक्ष द्या.", hi: "आपकी कुंडली के अनुसार इस समय {topics} पर एक-एक योजनाबद्ध कदम से ध्यान दें।", en: "For your chart, give this period to {topics}, one planned step at a time."}
+shared.plain_action: {mr: "या बदलापूर्वी महत्त्वाच्या कामांची यादी करून त्यातील पहिले पाऊल ठरवा.", hi: "इस बदलाव से पहले ज़रूरी कामों की सूची बनाकर उसका पहला कदम तय करें।", en: "Before this change, list your important tasks and decide the first step of each."}
+shared.topic_career: {mr: "काम आणि करिअर", hi: "काम और करियर", en: "your work and career"}
+shared.topic_business: {mr: "व्यापार आणि करार", hi: "व्यापार और समझौते", en: "trade and agreements"}
+shared.topic_money: {mr: "पैसा आणि बचत", hi: "पैसा और बचत", en: "money and savings"}
+shared.topic_family: {mr: "घर आणि कुटुंब", hi: "घर और परिवार", en: "home and family"}
+shared.topic_education: {mr: "अभ्यास आणि शिकणे", hi: "पढ़ाई और सीखना", en: "study and learning"}
+shared.topic_property: {mr: "घरजमीन आणि मालमत्ता", hi: "घर-ज़मीन और संपत्ति", en: "home, land and property"}
+shared.topic_none: {mr: "दैनंदिन नियोजन आणि जबाबदाऱ्या", hi: "रोज़ की योजना और ज़िम्मेदारियाँ", en: "your daily plans and duties"}
+shared.and: {mr: "आणि", hi: "और", en: "and"}
+shared.more: {mr: "या संदेशातील आणखी {n} बदल पूर्ण पानावर वाचायला मिळतील.", hi: "इस संदेश के {n} और बदलाव पूरे पेज पर पढ़े जा सकते हैं।", en: "The full page also explains the further changes, {n} in number."}
+shared.moon_note: {mr: "जन्मवेळ किंवा लग्न निश्चित नसल्याने येथे स्थाने चंद्र राशीपासून मोजली आहेत.", hi: "जन्म समय या लग्न निश्चित न होने से यहाँ भाव चंद्र राशि से गिने गए हैं।", en: "As the birth time or lagna is not certain, houses here are counted from your Moon sign."}
+shared.link: {mr: "पूर्ण माहिती येथे वाचा: {link}", hi: "पूरी जानकारी यहाँ पढ़ें: {link}", en: "Read the full page here: {link}"}
+shared.whatsapp: {mr: "नमस्कार {name}, तुमच्या {lord} संबंधी बदलाची तारीख: {dates}. {meaning} पूर्ण माहिती येथे: {link}\nसंदेश थांबवण्यासाठी \"थांबवा\" असे लिहा.", hi: "नमस्ते {name}, आपके {lord} से जुड़े बदलाव की तारीख: {dates}। {meaning} पूरी जानकारी यहाँ: {link}\nसंदेश बंद करने के लिए \"रोको\" लिखें।", en: "Hello {name}, the date of your {lord} change: {dates}. {meaning} Full details: {link}\nReply \"STOP\" to stop these messages."}

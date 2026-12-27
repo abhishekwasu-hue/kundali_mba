@@ -536,3 +536,13 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B805 | With an approximate birth time, are the dasha dates still usable? | Yes: the dates are kept, the houses are counted from the Moon and the message says the time is not sure. | Astrologer. |
 | B806 | How early is our own pre-debit notice? | 48 hours before the debit (at least 24 are required). | Owner. |
 
+## Change order 16: composition (B820-B839)
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B820 | Do the monthly digest and the birthday message count toward the cap of messages a month? | Yes. The birthday is kept first, then the digest, then events by importance; with a cap of 1 a quiet month is the digest only. | Owner. |
+| B821 | Messages closer than 7 days apart merge. Does that reach across a month end? | No: a message late in a month and the digest of the 1st may be closer. | Owner. |
+| B822 | What may the short form (WhatsApp, push) say about meaning? | Only the change, a fixed topic vocabulary without health or partnership, and one general action; library texts stay on the app page and in email. | Owner. |
+| B823 | Which classical basis do the transit guidance sentences cite? | Phaladeepika ch. 26 v. 2-8 (gochara from the Moon); house themes BPHS ch. 11. | Astrologer. |
+| B824 | Many interpretive sentences are shared between profiles (about 68-70% after names, dates and houses are removed; see docs/review/subscription_templates/simulation.md): transit results depend on the house only. | Accepted for the first release; no limit is enforced in CI. | Owner. |
+| B825 | Owner task: approve every template in three languages (admin panel; texts in docs/review/subscription_templates/). Nothing is sent until then. | Held messages older than 14 days are dropped. | Owner, with a Marathi and a Hindi reader. |
