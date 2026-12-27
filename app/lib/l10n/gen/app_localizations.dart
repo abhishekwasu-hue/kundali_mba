@@ -9366,6 +9366,18 @@ abstract class AppLocalizations {
   /// **'The full chart: all divisional charts, strengths, dashas, Jaimini and house-by-house reading, with sources.'**
   String get reportDetailedAbout;
 
+  /// No description provided for @reportComplete.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Birth Chart Report'**
+  String get reportComplete;
+
+  /// No description provided for @reportCompleteAbout.
+  ///
+  /// In en, this message translates to:
+  /// **'The detailed chart with career, income, marriage, wealth, your questions and a fifteen year timeline; about a hundred pages.'**
+  String get reportCompleteAbout;
+
   /// No description provided for @dpContents.
   ///
   /// In en, this message translates to:
@@ -9821,6 +9833,384 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tell us briefly (optional)'**
   String get karmaTrackNote;
+
+  /// No description provided for @cpTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'More about you (optional)'**
+  String get cpTitle;
+
+  /// No description provided for @cpHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'What you give is saved in the profile, and the complete report is written for your situation.'**
+  String get cpHelp;
+
+  /// No description provided for @cpBadValue.
+  ///
+  /// In en, this message translates to:
+  /// **'Check this value'**
+  String get cpBadValue;
+
+  /// No description provided for @cpNotGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'Not given'**
+  String get cpNotGiven;
+
+  /// No description provided for @cpFix.
+  ///
+  /// In en, this message translates to:
+  /// **'Correct the marked entries under More about you.'**
+  String get cpFix;
+
+  /// No description provided for @cpWork.
+  ///
+  /// In en, this message translates to:
+  /// **'Education and work'**
+  String get cpWork;
+
+  /// No description provided for @cpEducation.
+  ///
+  /// In en, this message translates to:
+  /// **'Education'**
+  String get cpEducation;
+
+  /// No description provided for @cpProfession.
+  ///
+  /// In en, this message translates to:
+  /// **'Profession'**
+  String get cpProfession;
+
+  /// No description provided for @cpExperience.
+  ///
+  /// In en, this message translates to:
+  /// **'Experience (years)'**
+  String get cpExperience;
+
+  /// No description provided for @cpRole.
+  ///
+  /// In en, this message translates to:
+  /// **'Current role'**
+  String get cpRole;
+
+  /// No description provided for @cpEmployer.
+  ///
+  /// In en, this message translates to:
+  /// **'Job, business or both?'**
+  String get cpEmployer;
+
+  /// No description provided for @cpEmployer_job.
+  ///
+  /// In en, this message translates to:
+  /// **'Job'**
+  String get cpEmployer_job;
+
+  /// No description provided for @cpEmployer_business.
+  ///
+  /// In en, this message translates to:
+  /// **'Business'**
+  String get cpEmployer_business;
+
+  /// No description provided for @cpEmployer_both.
+  ///
+  /// In en, this message translates to:
+  /// **'Both'**
+  String get cpEmployer_both;
+
+  /// No description provided for @cpFamilyBusiness.
+  ///
+  /// In en, this message translates to:
+  /// **'Family business (if any)'**
+  String get cpFamilyBusiness;
+
+  /// No description provided for @cpBusinessKind.
+  ///
+  /// In en, this message translates to:
+  /// **'Type of business'**
+  String get cpBusinessKind;
+
+  /// No description provided for @cpBusinessRunBy.
+  ///
+  /// In en, this message translates to:
+  /// **'Who runs it?'**
+  String get cpBusinessRunBy;
+
+  /// No description provided for @cpBusinessWish.
+  ///
+  /// In en, this message translates to:
+  /// **'Your wish for it'**
+  String get cpBusinessWish;
+
+  /// No description provided for @cpWish_join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join it'**
+  String get cpWish_join;
+
+  /// No description provided for @cpWish_expand.
+  ///
+  /// In en, this message translates to:
+  /// **'Expand it'**
+  String get cpWish_expand;
+
+  /// No description provided for @cpWish_no.
+  ///
+  /// In en, this message translates to:
+  /// **'Not to join'**
+  String get cpWish_no;
+
+  /// No description provided for @cpResidence.
+  ///
+  /// In en, this message translates to:
+  /// **'Residence'**
+  String get cpResidence;
+
+  /// No description provided for @cpCountry.
+  ///
+  /// In en, this message translates to:
+  /// **'Country of residence'**
+  String get cpCountry;
+
+  /// No description provided for @cpAbroad.
+  ///
+  /// In en, this message translates to:
+  /// **'Living abroad'**
+  String get cpAbroad;
+
+  /// No description provided for @cpAbroad_living.
+  ///
+  /// In en, this message translates to:
+  /// **'Living abroad now'**
+  String get cpAbroad_living;
+
+  /// No description provided for @cpAbroad_planning.
+  ///
+  /// In en, this message translates to:
+  /// **'Planning to'**
+  String get cpAbroad_planning;
+
+  /// No description provided for @cpAbroad_no.
+  ///
+  /// In en, this message translates to:
+  /// **'No plan'**
+  String get cpAbroad_no;
+
+  /// No description provided for @cpMarital.
+  ///
+  /// In en, this message translates to:
+  /// **'Marital status and family'**
+  String get cpMarital;
+
+  /// No description provided for @cpMarital_single.
+  ///
+  /// In en, this message translates to:
+  /// **'Single'**
+  String get cpMarital_single;
+
+  /// No description provided for @cpMarital_married.
+  ///
+  /// In en, this message translates to:
+  /// **'Married'**
+  String get cpMarital_married;
+
+  /// No description provided for @cpMarital_separated.
+  ///
+  /// In en, this message translates to:
+  /// **'Separated'**
+  String get cpMarital_separated;
+
+  /// No description provided for @cpMarital_widowed.
+  ///
+  /// In en, this message translates to:
+  /// **'Widowed'**
+  String get cpMarital_widowed;
+
+  /// No description provided for @cpSpouseProfession.
+  ///
+  /// In en, this message translates to:
+  /// **'Spouse\'s profession'**
+  String get cpSpouseProfession;
+
+  /// No description provided for @cpChildren.
+  ///
+  /// In en, this message translates to:
+  /// **'Number of children'**
+  String get cpChildren;
+
+  /// No description provided for @cpChildYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Children\'s birth years (separated by commas)'**
+  String get cpChildYears;
+
+  /// No description provided for @cpTrading.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading or investing experience'**
+  String get cpTrading;
+
+  /// No description provided for @cpTrading_none.
+  ///
+  /// In en, this message translates to:
+  /// **'None'**
+  String get cpTrading_none;
+
+  /// No description provided for @cpTrading_learning.
+  ///
+  /// In en, this message translates to:
+  /// **'Learning'**
+  String get cpTrading_learning;
+
+  /// No description provided for @cpTrading_practising.
+  ///
+  /// In en, this message translates to:
+  /// **'Practising'**
+  String get cpTrading_practising;
+
+  /// No description provided for @cpTrading_active.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get cpTrading_active;
+
+  /// No description provided for @cpTradingYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Trading experience (years)'**
+  String get cpTradingYears;
+
+  /// No description provided for @cpEvents.
+  ///
+  /// In en, this message translates to:
+  /// **'Past life events (up to 5)'**
+  String get cpEvents;
+
+  /// No description provided for @cpEventsHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the month and year; the timing method is checked against these events.'**
+  String get cpEventsHelp;
+
+  /// No description provided for @cpAddEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Add an event'**
+  String get cpAddEvent;
+
+  /// No description provided for @cpBadEvent.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the month and year of each event, or remove the row.'**
+  String get cpBadEvent;
+
+  /// No description provided for @cpEvent_first_job.
+  ///
+  /// In en, this message translates to:
+  /// **'First job'**
+  String get cpEvent_first_job;
+
+  /// No description provided for @cpEvent_job_change.
+  ///
+  /// In en, this message translates to:
+  /// **'Job change'**
+  String get cpEvent_job_change;
+
+  /// No description provided for @cpEvent_marriage.
+  ///
+  /// In en, this message translates to:
+  /// **'Marriage'**
+  String get cpEvent_marriage;
+
+  /// No description provided for @cpEvent_move_abroad.
+  ///
+  /// In en, this message translates to:
+  /// **'Move abroad'**
+  String get cpEvent_move_abroad;
+
+  /// No description provided for @cpEvent_child_birth.
+  ///
+  /// In en, this message translates to:
+  /// **'Birth of a child'**
+  String get cpEvent_child_birth;
+
+  /// No description provided for @cpEvent_business_start.
+  ///
+  /// In en, this message translates to:
+  /// **'Business start'**
+  String get cpEvent_business_start;
+
+  /// No description provided for @cpEvent_property.
+  ///
+  /// In en, this message translates to:
+  /// **'Property purchase'**
+  String get cpEvent_property;
+
+  /// No description provided for @cpQuestions.
+  ///
+  /// In en, this message translates to:
+  /// **'Your questions for the report (up to 5)'**
+  String get cpQuestions;
+
+  /// No description provided for @cpCompare.
+  ///
+  /// In en, this message translates to:
+  /// **'Compare with another report'**
+  String get cpCompare;
+
+  /// No description provided for @cpCompareHelp.
+  ///
+  /// In en, this message translates to:
+  /// **'Give the values you got elsewhere; the report shows what matches and why anything differs.'**
+  String get cpCompareHelp;
+
+  /// No description provided for @cpLagnaSign.
+  ///
+  /// In en, this message translates to:
+  /// **'Lagna sign'**
+  String get cpLagnaSign;
+
+  /// No description provided for @cpLagnaDegree.
+  ///
+  /// In en, this message translates to:
+  /// **'Lagna degree (0 to under 30)'**
+  String get cpLagnaDegree;
+
+  /// No description provided for @cpNakshatra.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon nakshatra'**
+  String get cpNakshatra;
+
+  /// No description provided for @cpBalanceLord.
+  ///
+  /// In en, this message translates to:
+  /// **'Mahadasha at birth'**
+  String get cpBalanceLord;
+
+  /// No description provided for @cpNeedLord.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose the planet of the dasha balance.'**
+  String get cpNeedLord;
+
+  /// No description provided for @cpYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years'**
+  String get cpYears;
+
+  /// No description provided for @cpMonths.
+  ///
+  /// In en, this message translates to:
+  /// **'Months'**
+  String get cpMonths;
+
+  /// No description provided for @cpDays.
+  ///
+  /// In en, this message translates to:
+  /// **'Days'**
+  String get cpDays;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

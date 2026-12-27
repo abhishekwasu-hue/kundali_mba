@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/foundation.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:go_router/go_router.dart';
@@ -6,10 +8,12 @@ import 'package:share_plus/share_plus.dart';
 
 import '../../api.dart';
 import '../../charts/doc_chart.dart';
+import '../../complete_model.dart';
 import '../../generated/strings.g.dart';
 import '../../payments.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/complete_form.dart';
 import '../account.dart';
 import '../free/entry.dart';
 import '../pages.dart';
@@ -134,7 +138,14 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
   Map<String, dynamic>? _quote;
   String _style = 'north';
   bool _kp = true, _lalkitab = true;
-  bool get _detailed => widget.item['id'] == 'detailed';
+  bool get _complete => widget.item['id'] == 'complete';
+  bool get _patrika => _complete || widget.item['id'] == 'detailed';
+
+  /// The optional details of the complete patrika, as typed, for each profile looked at.
+  final _details = <String, Map<String, dynamic>>{};
+
+  Map<String, dynamic> get _chosen => widget.profiles.firstWhere((p) => p['id'] == _profile);
+  Map<String, dynamic> get _form => _details.putIfAbsent(_profile!, () => completeForm(_chosen['complete']));
   int get _max => widget.item['max_questions'] as int? ?? 0;
 
   @override
@@ -162,7 +173,23 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
     if (_profile == null) return l.chooseProfile;
     if (_max > 0 && _asked.isEmpty) return l.questionNeeded;
     if (_asked.any((q) => q.length < 3)) return l.questionShort;
+    if (_complete && completeProblems(_form).isNotEmpty) return l.cpFix;
     return null;
+  }
+
+  /// The details typed here belong to the profile: the report is written from what is saved there. False when the
+  /// person did not agree to keeping them.
+  Future<bool> _saveDetails(Api api) async {
+    if (!_complete) return true;
+    final profile = _chosen, details = completeOf(_form);
+    if (jsonEncode(details) == jsonEncode(completeOf(completeForm(profile['complete'])))) return true;
+    final saved = await withStorage(
+      context,
+      api,
+      () => api.writeProfile(_profile, {...profileBody(profile), 'complete': details}),
+    );
+    if (saved) profile['complete'] = details;
+    return saved;
   }
 
   Future<void> _price() async {
@@ -170,6 +197,7 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
     final api = ref.read(apiProvider);
     await run(() async {
       if (!await confirmAdult(context, api)) return;
+      if (!await _saveDetails(api) || !mounted) return;
       final quote = await api.write('/quotes', {
         'platform': ref.read(platformProvider),
         'product': 'report',
@@ -185,7 +213,9 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
     if (_missing case final missing?) return toast(missing);
     final quote = _quote!;
     await run(() async {
-      final reply = await ref.read(apiProvider).order('/reports/orders', {
+      final api = ref.read(apiProvider);
+      if (!await _saveDetails(api) || !mounted) return;
+      final reply = await api.order('/reports/orders', {
         'platform': ref.read(platformProvider),
         'report_id': widget.item['id'],
         'profile_ids': [_profile],
@@ -193,7 +223,7 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
           for (final q in _asked) {'text': q},
         ],
         'coupon': _coupon.text.trim(),
-        if (_detailed) ...{'chart_style': _style, 'kp': _kp, 'lalkitab': _lalkitab},
+        if (_patrika) ...{'chart_style': _style, 'kp': _kp, 'lalkitab': _lalkitab},
         'lang': ref.read(settingsProvider).lang,
         'quote_id': quote['id'],
         'pay_with': provider == null ? 'wallet' : 'new_payment',
@@ -251,7 +281,16 @@ class _OrderFormState extends ConsumerState<_OrderForm> with Busy {
                     label: Text(l.addQuestion),
                   ),
               ],
-              if (_detailed) ...[
+              if (_complete && _profile != null) ...[
+                const SizedBox(height: 12),
+                CompleteDetails(
+                  key: ValueKey('details_$_profile'),
+                  form: _form,
+                  lang: lang,
+                  onChanged: () => setState(() {}),
+                ),
+              ],
+              if (_patrika) ...[
                 const SizedBox(height: 12),
                 DropdownButtonFormField<String>(
                   initialValue: _style,
@@ -382,7 +421,7 @@ class _LibraryScreenState extends ConsumerState<LibraryScreen> with Busy {
                     Text('${day(o['created_at'], lang)} · ${lookup(l, _status[o['status']] ?? 'somethingWrong')}'),
                     if (o['status'] == 'ready') ...[
                       const SizedBox(height: 8),
-                      if (o['report_id'] == 'detailed') ...[
+                      if (o['report_id'] == 'detailed' || o['report_id'] == 'complete') ...[
                         OutlinedButton.icon(
                           key: ValueKey('read_${o['id']}'),
                           onPressed: () => context.push('/reports/document/${o['id']}'),

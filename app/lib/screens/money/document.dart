@@ -2,6 +2,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../charts/doc_chart.dart';
+import '../../generated/strings.g.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
@@ -10,7 +11,7 @@ import '../pages.dart';
 import 'common.dart';
 import 'reports.dart';
 
-/// A detailed report, one section at a time. Every string of the document is already in the report's language.
+/// A detailed or complete report, one section at a time. Every string of the document is already in the report's language.
 class DocumentScreen extends ConsumerWidget {
   const DocumentScreen({super.key, required this.orderId});
 
@@ -19,13 +20,20 @@ class DocumentScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l = context.l;
-    return Shell(
-      title: l.reportDetailed,
-      child: AccountGate(
-        builder: (context) => Loader<Map<String, dynamic>>(
-          id: orderId,
-          load: () => ref.read(apiProvider).read('/reports/orders/$orderId/document', auth: true),
-          builder: (context, document) => _Reader(orderId: orderId, document: document),
+    String? kind;
+    return StatefulBuilder(
+      builder: (context, setTitle) => Shell(
+        title: kind == null ? l.paidReports : lookup(l, itemKey('report', kind)),
+        child: AccountGate(
+          builder: (context) => Loader<Map<String, dynamic>>(
+            id: orderId,
+            load: () async {
+              final document = await ref.read(apiProvider).read('/reports/orders/$orderId/document', auth: true);
+              if (context.mounted) setTitle(() => kind = '${document['kind'] ?? 'detailed'}');
+              return document;
+            },
+            builder: (context, document) => _Reader(orderId: orderId, document: document),
+          ),
         ),
       ),
     );
@@ -59,7 +67,7 @@ class _ReaderState extends ConsumerState<_Reader> with Busy {
 
   Future<void> _download() => run(() async {
     final bytes = await ref.read(apiProvider).download('/reports/orders/${widget.orderId}/pdf');
-    await ref.read(savePdfProvider)(bytes, 'report-detailed.pdf');
+    await ref.read(savePdfProvider)(bytes, 'report-${widget.document['kind'] ?? 'detailed'}.pdf');
   });
 
   @override
