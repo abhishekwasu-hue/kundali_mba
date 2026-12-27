@@ -17,7 +17,7 @@ Written by `python tools/detailed_regression.py`. All people are fictional (`tes
 | r_uniform_17 | 61 | 60 | 58 |
 | r_moon_sign_boundary_15 | 57 | 56 | 55 |
 | r_retrograde_03 | 59 | 59 | 58 |
-| r_combust_21 | 61 | 60 | 58 |
+| r_combust_21 | 61 | 61 | 58 |
 | r_uniform_08 | 61 | 60 | 59 |
 | r_near_sunrise_26 | 59 | 58 | 58 |
 

@@ -48,7 +48,7 @@ class DetailedInvalid(RuntimeError):
     """The finished detailed patrika failed its checks: it is retried, then reported to staff, never delivered."""
 
 
-def compose_detailed(db: Session, order: ReportOrder) -> dict:
+def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) -> dict:
     """The stored document of a detailed patrika: rules only, no language model."""
     data = decrypt(order.data_enc)
     profile = ProfileData(**data["profile"])
@@ -60,6 +60,7 @@ def compose_detailed(db: Session, order: ReportOrder) -> dict:
             **{m: options.get(m, True) and flags.enabled(db, f"detailed_{m}") for m in ("kp", "lalkitab")},
             # KP ruling planets: the moment of the order (stored as UTC), at the birth place
             "report_time": order.created_at.replace(tzinfo=UTC),
+            "kp_ayanamsa": (item or {}).get("kp_ayanamsa", "kp"),
         },
     )  # fmt: skip
     document = dump(detailed_builder.build(ctx))
@@ -92,7 +93,7 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
         if item.get("kind") == "vastu":
             document = vastu_report.compose(db, order)
         elif item.get("format") == "detailed":
-            document = compose_detailed(db, order)
+            document = compose_detailed(db, order, item)
         else:
             document = compose(decrypt(order.data_enc), order.lang, item["sections"], flags.enabled(db, "vastu"))
         order = db.get(ReportOrder, order_id, with_for_update=True, populate_existing=True)

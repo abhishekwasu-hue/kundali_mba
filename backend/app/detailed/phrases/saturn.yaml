@@ -1,6 +1,6 @@
 title: {mr: साडेसाती आणि अष्टम शनी, hi: साढ़ेसाती और अष्टम शनि, en: Sade Sati and Ashtama Shani}
 intro:
-  - {mr: जन्मापासून १०० वर्षांपर्यंत शनीचे चंद्राच्या १२, १, २ आणि ८ व्या स्थानातील सर्व काळ येथे आहेत., hi: जन्म से १०० वर्ष तक शनि के चंद्र से १२, १, २ और ८वें स्थान के सभी काल यहाँ हैं।, en: 'Every period of Saturn in the 12th, 1st, 2nd and 8th from your Moon, from birth to age 100.'}
+  - {mr: 'जन्मापासून १०० वर्षांपर्यंत शनीचे चंद्राच्या १२, १, २ आणि ८ व्या स्थानातील सर्व काळ येथे आहेत.', hi: 'जन्म से १०० वर्ष तक शनि के चंद्र से १२, १, २ और ८वें भाव के सभी काल यहाँ हैं।', en: 'Every period of Saturn in the 12th, 1st, 2nd and 8th from your Moon, from birth to age 100.'}
   - {mr: वक्री होऊन परत आलेले काळही दाखवले आहेत; शनीचे बिंदू त्या राशीतील आधार सांगतात., hi: वक्री होकर लौटने वाले काल भी दिए हैं; शनि के बिंदु उस राशि का सहारा बताते हैं।, en: Returns by retrograde motion are included; Saturn's bindus show the support in that sign.}
 rules:
   not_bad:
@@ -41,5 +41,5 @@ head:
   bav: {mr: शनीचे बिंदू, hi: शनि के बिंदु, en: Saturn bindus}
   dasha: {mr: सुरुवातीची दशा, hi: आरंभ की दशा, en: Dasha at start}
 bav_caption: {mr: शनीचे भिन्नाष्टकवर्ग बिंदू राशीनुसार, hi: शनि के भिन्नाष्टकवर्ग बिंदु राशि अनुसार, en: Saturn's own bindus by sign}
-moon_note: {mr: जन्मवेळेच्या अनिश्चिततेत चंद्र राशी बदलू शकते; त्यामुळे हे काळ तात्पुरते माना., hi: जन्म समय की अनिश्चितता में चंद्र राशि बदल सकती है; इसलिए ये काल अस्थायी मानें।, en: The Moon sign can change within the doubt about the birth time, so treat these periods as provisional.}
+moon_note: {mr: जन्मवेळेच्या अनिश्चिततेत चंद्र राशी बदलू शकते; त्यामुळे हे काळ तात्पुरते माना., hi: जन्म समय की अनिश्चितता में चंद्र राशि बदल सकती है; इसलिए ये काल अस्थायी मानें।, en: 'The Moon sign can change within the doubt about the birth time, so treat these periods as provisional.'}
 incomplete: {mr: पंचांग-गणिताच्या मर्यादेमुळे काही पुढील काळ येथे नाहीत., hi: खगोलीय आँकड़ों की सीमा के कारण कुछ आगे के काल यहाँ नहीं हैं।, en: Some later periods are beyond the range of the ephemeris and are not listed.}

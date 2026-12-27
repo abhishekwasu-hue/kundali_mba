@@ -1,7 +1,7 @@
 title: {mr: वर्षफळ, hi: वर्षफल, en: Annual chart (Varshaphal)}
 intro:
   - {mr: सूर्य जन्माच्या अंशावर परत येतो तेव्हा ज्योतिषीय वर्ष सुरू होते., hi: सूर्य के जन्म अंश पर लौटने से ज्योतिषीय वर्ष शुरू होता है।, en: Your astrological year starts when the Sun returns to its birth degree.}
-  - {mr: मुंथा, वर्षेश आणि मुद्दा दशा हे या वर्षाचे मुख्य आधार आहेत., hi: मुंथा, वर्षेश और मुद्दा दशा इस वर्ष के मुख्य आधार हैं।, en: 'The muntha, the year lord and the Mudda dasha are the main points of the year.'}
+  - {mr: 'मुंथा, वर्षेश आणि मुद्दा दशा हे या वर्षाचे मुख्य आधार आहेत.', hi: 'मुंथा, वर्षेश और मुद्दा दशा इस वर्ष के मुख्य आधार हैं।', en: 'The muntha, the year lord and the Mudda dasha are the main points of the year.'}
 kv:
   period: {mr: वर्ष काळ, hi: वर्ष की अवधि, en: Year runs}
   age: {mr: पूर्ण वय, hi: पूर्ण आयु, en: Completed years}
@@ -27,7 +27,7 @@ head:
 'no': {mr: नाही, hi: नहीं, en: 'no'}
 # the transit themes have no entry for the Moon, which can be the year lord
 moon_gift: {mr: 'मनाची स्थिरता आणि आपुलकी', hi: 'मन की स्थिरता और अपनापन', en: 'emotional steadiness and care'}
-unknown_note: {mr: जन्मवेळ माहीत नसल्याने वर्ष लग्न व मुंथा तात्पुरते आहेत., hi: जन्म समय ज्ञात न होने से वर्ष लग्न और मुंथा अस्थायी हैं।, en: 'Without a birth time the annual lagna and muntha are provisional.'}
+unknown_note: {mr: 'जन्मवेळ माहीत नसल्याने वर्ष लग्न, मुंथा, वर्षेश आणि मुद्दा दशा तात्पुरते आहेत.', hi: 'जन्म समय ज्ञात न होने से वर्ष लग्न, मुंथा, वर्षेश और मुद्दा दशा अस्थायी हैं।', en: 'Without a birth time the annual lagna, the muntha, the year lord and the Mudda dasha are provisional.'}
 rules:
   muntha_good:
     id: varshaphal.muntha.support

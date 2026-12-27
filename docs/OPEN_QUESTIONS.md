@@ -497,3 +497,10 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B603 | KP ruling planets (see B502): which moment? | The moment the order was made, at the birth place; a document built without an order uses local noon. | Owner. |
 | B604 | Placidus cusps are not defined inside the polar circles; births there get clipped cusps, with no note. | Not handled; no listed city is that far north. | Engineering / owner. |
 | B605 | Bhava bala totals have no independent oracle (PyJHora counts differently), and the dasha and house rule conditions were not checked verse by verse in this review. | Parts are tested against their definitions. | Astrologer. |
+
+## Change order 14: review samples
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B610 | D4.4 asks for ten detailed patrikas per language with screenshots of every section. As the product prints them, thirty PDFs are about 110 MB and 1,080 screenshots several tens of MB more. | All thirty PDFs are committed without the accessibility tag tree (bookmarks and contents links kept) and with Inter cut into static weights, so their Latin text is not Type 3 (about 23 MB). WebP screenshots of every section, desktop and phone, only for an ordinary birth and one without a birth time in each language (216 files, about 8 MB); the other eight births per language are reviewed from their PDFs. | Owner. |
+| B611 | The product's own detailed PDF is 3-4 MB, mostly the tag tree, and embeds Inter (a variable font) as Type 3 glyphs. | Unchanged: the tags help screen readers. Static Inter weights in the report templates could be a later change. | Engineering / owner. |

@@ -37,7 +37,8 @@ def build(ctx) -> Section:
              "-" if chart.time_dependent else num(k["house"]), degrees(k["degree"], lang)]
             for k in layer["karakas"]]  # fmt: skip
     head = [t("karaka"), t("planet"), t("sign"), t("house"), t("degree")]
-    blocks = [Heading(text=t("karakas")), Table(caption=t("karakas"), head=head, rows=rows)]
+    blocks = [Note(text=t("unsure"))] if chart.time_dependent else []
+    blocks += [Heading(text=t("karakas")), Table(caption=t("karakas"), head=head, rows=rows)]
 
     ak = layer["karakas"][0]["planet"]
     kk = chart.vargas["D9"][ak]

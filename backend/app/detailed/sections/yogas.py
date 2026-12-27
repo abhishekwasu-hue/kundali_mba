@@ -5,7 +5,8 @@ from backend.narrator.partb_section import phrases as partb_phrases
 from engine.detailed.birthflags import birth_flags
 from engine.partb.doshas import kalsarpa, mangal_dosha
 from engine.partb.settings import load_settings
-from engine.partb.yogas import rated_yogas, rule_ids
+from engine.partb.yogas import extra_rules, rated_yogas, rule_ids
+from engine.yogas.evaluate import load_rules
 
 from .. import rules
 from ..contract import Heading, Note, Section, Table
@@ -48,6 +49,7 @@ def _yogas(ctx) -> list:
     for y in rated_yogas(chart):
         found.setdefault(y.id, []).append(y)
     rows, blocks = [], []
+    sources = {r["id"]: r["source"] for r in [*load_rules(), *extra_rules()]}
     for yid in rule_ids():
         hits = found.get(yid, [])
         # the engine also returns absent and cancelled yogas: neither is formed
@@ -59,7 +61,7 @@ def _yogas(ctx) -> list:
             tone = "mid"  # a formed yoga that asks for care is not a strength
         strength = say(live[0].strength) if live and live[0].strength else "-"
         cell = {"v": say(state), "tone": tone} if tone else say(state)
-        rows.append([name("yogas", yid, lang), cell, strength])
+        rows.append([name("yogas", yid, lang), cell, strength, rules.localise_source(sources[yid], lang)])
         if state == "not_formed":
             continue
         if records:
@@ -67,7 +69,7 @@ def _yogas(ctx) -> list:
             claim = rules.claim(title, records, lang)
             claim.dense = 1
             blocks.append(claim)
-    head = [say("yoga"), say("status"), say("strength")]
+    head = [say("yoga"), say("status"), say("strength"), say("source")]
     return [Table(caption=say("table"), head=head, rows=rows, dense=1), *blocks]
 
 
@@ -79,7 +81,6 @@ def _manglik(ctx) -> list:
     words = partb_phrases()["doshas"]
     settings = load_settings()
     out: list = [Heading(text=say("manglik")), Note(text=say("manglik_note"))]
-    cancelled = False
     for key, houses in HOUSES.items():
         config = settings.manglik.model_copy(update={"houses": houses})
         result = mangal_dosha(ctx.chart, settings.model_copy(update={"manglik": config}))
@@ -88,7 +89,6 @@ def _manglik(ctx) -> list:
             state = "absent" if not r.afflicted else "cancelled" if r.cancelled_by else "present"
             point = say("lagna") if r.reference == "lagna" else planet(r.reference, lang)
             why = "; ".join(words["cancel"][c][lang] for c in r.cancelled_by) or "-"
-            cancelled = cancelled or bool(r.cancelled_by)
             rows.append([point, num(r.house, lang), say(state), why])
         status = say(STATUS[result.status])
         if rows:
@@ -96,8 +96,9 @@ def _manglik(ctx) -> list:
             out.append(Table(caption=f"{say(key)}: {status}", head=head, rows=rows, dense=1))
         else:
             out.append(Note(text=f"{say(key)}: {status}"))
-    if cancelled:
-        out.append(Note(text=words["rule_source"][lang]))
+    checked = "; ".join(words["cancel"][c][lang] for c in settings.manglik.cancellations)
+    out.append(Note(text=rules.say("yogas", "cancel_checked", lang, rules=checked)))
+    out.append(Note(text=words["rule_source"][lang]))
     return out
 
 
