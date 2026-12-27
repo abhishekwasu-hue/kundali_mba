@@ -1,0 +1,75 @@
+# The subscription service (change order 16). Read by backend/updates/contract.py: config().
+
+# S1.4: days before the event on which its message goes out (0 = the day itself).
+lead_days:
+  ad_change: [30, 0]
+  pd_change: [7]
+  slow_ingress: [15]
+  sade_sati_phase: [30]
+  ashtama_shani: [30]
+  station: [3]
+  birthday: [7]
+  natal_hit: [3]
+
+# S1.3: how much an event matters. The strength of the lord or planet is backend/findings/scoring.planet_strength
+# (0..1, change order 12). importance = kind + significance * weight + strength * weight.
+importance:
+  kind: {birthday: 6.0, ad_change: 5.0, sade_sati_phase: 4.5, ashtama_shani: 4.5, slow_ingress: 3.0,
+         pd_change: 1.5, station: 1.0, natal_hit: 1.0}
+  significance_weight: 1.0
+  strength_weight: 0.5
+  # significance of the lord (or planet) for this native; the parts add up
+  lagna_or_moon_lord: 1.0  # "above all others"
+  rules_key_house: 0.5
+  occupies_key_house: 0.3
+  chosen_topic: 0.5
+  key_houses: [1, 2, 5, 7, 9, 10, 11]
+  pd_threshold: 0.3  # a Pratyantar change below this significance is not sent
+
+# Houses that speak for each topic of the settings page (BPHS house significations, ch. 7 and 24).
+topic_houses:
+  career: [10, 6]
+  business: [7, 10, 11]
+  money: [2, 11]
+  family: [2, 4]
+  health_routine: [1, 6]
+  education: [4, 5]
+  property: [4]
+
+# A lagna this close to a sign boundary (degrees), or a birth time not marked exact: Moon-based houses only.
+cusp_margin_degrees: 1.0
+
+messages:
+  max_per_month: 4  # per profile; the user may choose 1..4
+  merge_within_days: 7
+  short_max_chars: 600
+  digest_day: 1
+  horizon_days: 400  # how far ahead events are detected
+
+whatsapp:
+  # prices in India differ by category; content is marketing, notices are utility (S3.3)
+  marketing_per_user_24h: 2
+  retry_block_hours: 24  # after error 131049
+  daily_unique_users: 250  # the number's starting tier; Meta raises it, the admin can override it
+  service_free_replies_per_month: 1000  # per number; counted in admin, confirm Meta's current rule
+  window_hours: 24
+  stop_words: ["stop", "थांबवा", "रोको"]
+
+send:
+  retries: 3
+  retry_minutes: 5
+
+billing:
+  pre_debit_notice_hours: 48  # at least 24 are required; sent early enough to be sure
+  renewal_reminder_days: 7  # before a yearly plan ends
+  sample_days: 30
+  sample_ask_days: 3  # before the free month ends
+  sample_plan: seva  # what the free month gives
+  deletion_notice_hours: 48
+  pause_days: 30
+
+family:
+  invite_days: 14
+
+retention:
+  send_log_days: 365

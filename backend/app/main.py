@@ -40,6 +40,9 @@ from backend.app.vastu import report as vastu_report
 from backend.app.vastu import routes as vastu_routes
 from backend.app.vastu import shares as vastu_shares
 from backend.realtime import ticker, ws
+from backend.updates import admin as updates_admin
+from backend.updates import routes as updates_routes
+from backend.updates import routes_delivery as updates_delivery
 
 MAX_BODY = 32_000
 END_PATH = re.compile(r"/api/v1/sessions/[^/]+/end")
@@ -207,7 +210,10 @@ def create_app() -> FastAPI:
     app.include_router(free.router)
     app.include_router(free_profiles.router)
     app.include_router(store_shipping.router)  # before /webhooks/{provider}
+    app.include_router(updates_delivery.router)  # likewise
     app.include_router(money_routes.router)
+    app.include_router(updates_routes.router)
+    app.include_router(updates_admin.router)
     app.include_router(assistant.router)
     app.include_router(share.router)
     app.include_router(site.router)

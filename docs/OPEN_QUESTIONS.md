@@ -523,3 +523,16 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B711 | At 390 px the report HTML is wider than the screen (446 px mr, 629 px en) because of its wide tables. The same widths come from the code before change order 15. | Not changed here. | Owner: a separate change for the report's tables. |
 | B712 | When the model rewrites a report section, that section's factor cards are all placed on its first paragraph. | Kept: no card is lost. | Owner, when the model narrator is switched on. |
 | B713 | The free-text note about hard times is collected and saved, but no rule reads it and it is not sent to the model. | Kept as an optional field (change order 15, K3.1). | Owner: keep the field, or remove it from the form. |
+
+## Change order 16: subscription updates (step 0 and S1)
+
+| No. | Question | Provisional default | Who answers |
+|---|---|---|---|
+| B800 | The unpriced `monthly` and `yearly` premium plans from module D are still in `config/billing.yaml`. | Kept beside the six new plans; they are not on sale. | Owner: remove them when the new plans go on sale. |
+| B801 | S1.3 sends a Pratyantar change when its lord is lagna or Moon-sign lord, or rules or occupies one of houses 1, 2, 5, 7, 9, 10, 11 or a chosen topic's house. Most lords meet this. | `importance.pd_threshold` 0.3 in `config/updates.yaml`, the rule as written. 0.5 would need rulership, not only occupation. | Owner and astrologer. |
+| B802 | No lead time is given for a transit over a natal point (`natal_hit`). | 3 days. | Owner. |
+| B803 | What do the new plans give of the older `premium` entitlement? | All three grant it. | Owner. |
+| B804 | Meta's starting messaging tier and the free service-reply allowance. | 250 users a day and 1000 replies per number per month, both in `config/updates.yaml`. | Owner: confirm with Meta's current terms. |
+| B805 | With an approximate birth time, are the dasha dates still usable? | Yes: the dates are kept, the houses are counted from the Moon and the message says the time is not sure. | Astrologer. |
+| B806 | How early is our own pre-debit notice? | 48 hours before the debit (at least 24 are required). | Owner. |
+

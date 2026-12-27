@@ -5121,4 +5121,40 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get karmaTrackNote => 'थोड़े में बताएँ (वैकल्पिक)';
+
+  @override
+  String get planSeva => 'सेवा';
+
+  @override
+  String get planSevaPlus => 'सेवा प्लस';
+
+  @override
+  String get planFamily => 'परिवार';
+
+  @override
+  String get updateMessage => 'आपकी कुंडली के लिए नया मार्गदर्शन आया है।';
+
+  @override
+  String get preDebitNotice => 'आपकी सदस्यता की अगली राशि जल्द ली जाएगी।';
+
+  @override
+  String get renewalReminder => 'आपकी वार्षिक सदस्यता जल्द पूरी होने वाली है।';
+
+  @override
+  String get paymentReceipt => 'आपके भुगतान की रसीद तैयार है।';
+
+  @override
+  String get renewalSkipped => 'अगला नवीनीकरण छोड़ दिया गया है।';
+
+  @override
+  String get sampleEnding => 'आपका मुफ़्त महीना जल्द पूरा होगा। आगे जारी रखना हो तो कोई योजना चुनें।';
+
+  @override
+  String get questionAnswered => 'आपके प्रश्न का उत्तर तैयार है।';
+
+  @override
+  String get memberInvite => 'आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है।';
+
+  @override
+  String get dataDeletionNotice => 'आपकी जानकारी ४८ घंटे बाद हटा दी जाएगी।';
 }

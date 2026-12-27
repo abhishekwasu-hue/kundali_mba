@@ -2445,5 +2445,17 @@
  "karmaTrackRecovered": "Recovered",
  "karmaTrackRecovering": "Still recovering",
  "karmaTrackNoneYet": "Not faced one yet",
- "karmaTrackNote": "Tell us briefly (optional)"
+ "karmaTrackNote": "Tell us briefly (optional)",
+ "planSeva": "Seva",
+ "planSevaPlus": "Seva Plus",
+ "planFamily": "Family",
+ "updateMessage": "New guidance for your chart is ready.",
+ "preDebitNotice": "The next payment of your plan will be taken soon.",
+ "renewalReminder": "Your yearly plan ends soon.",
+ "paymentReceipt": "The receipt for your payment is ready.",
+ "renewalSkipped": "The next renewal will be skipped.",
+ "sampleEnding": "Your free month ends soon. Choose a plan if you want to continue.",
+ "questionAnswered": "The answer to your question is ready.",
+ "memberInvite": "You are invited to join a family plan.",
+ "dataDeletionNotice": "Your data will be deleted after 48 hours."
 }

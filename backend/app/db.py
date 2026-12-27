@@ -340,3 +340,4 @@ from backend.app.consult import models as _consult  # noqa: E402, F401 - the con
 from backend.app.money import models as _money  # noqa: E402, F401 - the money tables share this metadata
 from backend.app.staff import models as _staff  # noqa: E402, F401 - support and staff tables too
 from backend.app.store import models as _store  # noqa: E402, F401 - store, puja and live-session tables
+from backend.updates import models as _updates  # noqa: E402, F401 - the subscription service's tables

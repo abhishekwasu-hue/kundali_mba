@@ -41,6 +41,7 @@ from backend.app.security import (
 from backend.app.signin import sign_in
 from backend.app.sms import get_sms_sender
 from backend.app.vastu import privacy as vastu_privacy
+from backend.updates.models import ProfileMember, UpdateMessage, UpdateState
 from engine import compute_chart
 from engine.ephemeris import EphemerisRangeError
 from engine.timezones import TimeZoneError
@@ -229,7 +230,7 @@ def create_profile(db: DB, me: Me, body: ProfileIn):
 
 def _drop_derived(db: DB, profile_id: str) -> None:
     """What was made from a profile's birth details."""
-    for model in (HoroscopeCache, SentenceSeen, AlertState):
+    for model in (HoroscopeCache, SentenceSeen, AlertState, UpdateState, UpdateMessage, ProfileMember):
         db.execute(delete(model).where(model.profile_id == profile_id))
 
 

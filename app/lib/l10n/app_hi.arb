@@ -2445,5 +2445,17 @@
  "karmaTrackRecovered": "सँभल गए",
  "karmaTrackRecovering": "अभी सँभल रहे हैं",
  "karmaTrackNoneYet": "अभी ऐसा समय नहीं आया",
- "karmaTrackNote": "थोड़े में बताएँ (वैकल्पिक)"
+ "karmaTrackNote": "थोड़े में बताएँ (वैकल्पिक)",
+ "planSeva": "सेवा",
+ "planSevaPlus": "सेवा प्लस",
+ "planFamily": "परिवार",
+ "updateMessage": "आपकी कुंडली के लिए नया मार्गदर्शन आया है।",
+ "preDebitNotice": "आपकी सदस्यता की अगली राशि जल्द ली जाएगी।",
+ "renewalReminder": "आपकी वार्षिक सदस्यता जल्द पूरी होने वाली है।",
+ "paymentReceipt": "आपके भुगतान की रसीद तैयार है।",
+ "renewalSkipped": "अगला नवीनीकरण छोड़ दिया गया है।",
+ "sampleEnding": "आपका मुफ़्त महीना जल्द पूरा होगा। आगे जारी रखना हो तो कोई योजना चुनें।",
+ "questionAnswered": "आपके प्रश्न का उत्तर तैयार है।",
+ "memberInvite": "आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है।",
+ "dataDeletionNotice": "आपकी जानकारी ४८ घंटे बाद हटा दी जाएगी।"
 }

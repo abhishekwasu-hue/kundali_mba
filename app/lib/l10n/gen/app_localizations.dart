@@ -9821,6 +9821,78 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Tell us briefly (optional)'**
   String get karmaTrackNote;
+
+  /// No description provided for @planSeva.
+  ///
+  /// In en, this message translates to:
+  /// **'Seva'**
+  String get planSeva;
+
+  /// No description provided for @planSevaPlus.
+  ///
+  /// In en, this message translates to:
+  /// **'Seva Plus'**
+  String get planSevaPlus;
+
+  /// No description provided for @planFamily.
+  ///
+  /// In en, this message translates to:
+  /// **'Family'**
+  String get planFamily;
+
+  /// No description provided for @updateMessage.
+  ///
+  /// In en, this message translates to:
+  /// **'New guidance for your chart is ready.'**
+  String get updateMessage;
+
+  /// No description provided for @preDebitNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'The next payment of your plan will be taken soon.'**
+  String get preDebitNotice;
+
+  /// No description provided for @renewalReminder.
+  ///
+  /// In en, this message translates to:
+  /// **'Your yearly plan ends soon.'**
+  String get renewalReminder;
+
+  /// No description provided for @paymentReceipt.
+  ///
+  /// In en, this message translates to:
+  /// **'The receipt for your payment is ready.'**
+  String get paymentReceipt;
+
+  /// No description provided for @renewalSkipped.
+  ///
+  /// In en, this message translates to:
+  /// **'The next renewal will be skipped.'**
+  String get renewalSkipped;
+
+  /// No description provided for @sampleEnding.
+  ///
+  /// In en, this message translates to:
+  /// **'Your free month ends soon. Choose a plan if you want to continue.'**
+  String get sampleEnding;
+
+  /// No description provided for @questionAnswered.
+  ///
+  /// In en, this message translates to:
+  /// **'The answer to your question is ready.'**
+  String get questionAnswered;
+
+  /// No description provided for @memberInvite.
+  ///
+  /// In en, this message translates to:
+  /// **'You are invited to join a family plan.'**
+  String get memberInvite;
+
+  /// No description provided for @dataDeletionNotice.
+  ///
+  /// In en, this message translates to:
+  /// **'Your data will be deleted after 48 hours.'**
+  String get dataDeletionNotice;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

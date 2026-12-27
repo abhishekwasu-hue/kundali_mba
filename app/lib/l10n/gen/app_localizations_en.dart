@@ -5132,4 +5132,40 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get karmaTrackNote => 'Tell us briefly (optional)';
+
+  @override
+  String get planSeva => 'Seva';
+
+  @override
+  String get planSevaPlus => 'Seva Plus';
+
+  @override
+  String get planFamily => 'Family';
+
+  @override
+  String get updateMessage => 'New guidance for your chart is ready.';
+
+  @override
+  String get preDebitNotice => 'The next payment of your plan will be taken soon.';
+
+  @override
+  String get renewalReminder => 'Your yearly plan ends soon.';
+
+  @override
+  String get paymentReceipt => 'The receipt for your payment is ready.';
+
+  @override
+  String get renewalSkipped => 'The next renewal will be skipped.';
+
+  @override
+  String get sampleEnding => 'Your free month ends soon. Choose a plan if you want to continue.';
+
+  @override
+  String get questionAnswered => 'The answer to your question is ready.';
+
+  @override
+  String get memberInvite => 'You are invited to join a family plan.';
+
+  @override
+  String get dataDeletionNotice => 'Your data will be deleted after 48 hours.';
 }
