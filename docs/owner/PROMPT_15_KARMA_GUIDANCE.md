@@ -30,10 +30,11 @@ This change fixes all of this for every chart, in all three languages, across al
    - Weak 2nd house → an automatic savings and retention system.
    - Combust Mercury → decisions written down and based on data.
    - Lagna lord weak → routine, health, steady effort.
-   - Mars defeated in planetary war → limit aggression and position size, and use a skill-based route.
+   - Mars defeated in planetary war → avoid sudden jumps in position size or business volume, and grow in small steps after experience at each level.
    Write at least one entry per weakening rule id that the engine can emit. A validator fails the build if any emitted weakening factor has no guidance entry.
 3. Placement: the card sits immediately under the factor, never in a separate remedies chapter only. The remedies chapter may summarise, but must not be the only place the guidance appears.
-4. Tone: motivating and respectful. The reader is an adult capable of change. Speak in the second person ("you can …"), and end each card with a constructive line.
+4. **Universal wording.** Never use scale-dependent words ("big lot", "large capital", "small business"). Their meaning differs for a reader with ₹1 lakh, ₹50 lakh or ₹5 crore. Phrase every caution relative to the reader's own current level, e.g. "a sudden increase in lot size or business volume beyond your current level raises the chance of loss, partly because the mind is not yet prepared for the new scale". Pair it with the remedy: growth is necessary, so grow in small steps after experience at each level. The validator flags a list of such scale words in mr/hi/en.
+5. Tone: motivating and respectful. The reader is an adult capable of change. Speak in the second person ("you can …"), and end each card with a constructive line.
 
 ## K3. Personality, resilience and growing experience before any verdict
 1. New engine block `capacity` (computed, not narrated):
