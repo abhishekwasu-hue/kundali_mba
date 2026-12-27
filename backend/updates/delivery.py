@@ -5,16 +5,18 @@ A row is marked sent and committed before the provider is called: a crash may lo
 
 import json
 import logging
+import re
 from datetime import datetime, timedelta
 from html import escape
 
-from sqlalchemy import select
+from sqlalchemy import func, select
 from sqlalchemy.orm import Session
 
 from backend.app import notify as notices
 from backend.app.db import Consent, Device, NotificationSettings, User, UserRole, now
 from backend.app.deps import admin_hashes
-from backend.app.security import decrypt, encrypt, keyed_hash
+from backend.app.flags import enabled
+from backend.app.security import decrypt, encrypt, keyed_hash, limiter
 from backend.updates import contract, email_providers, whatsapp
 from backend.updates.contract import MESSAGE_CODE, Attachment, Message, ProviderError, config, send_key
 from backend.updates.models import (
@@ -54,6 +56,7 @@ def contact_of(db: Session, user_id: str, phone: str) -> WhatsAppContact:
         db.flush()
     elif row.user_id != user_id:  # the number moved to another account
         row.user_id, row.stopped_at, row.last_inbound_at, row.marketing_retry_after = user_id, None, None, None
+        row.pending_enc = row.pending_at = None
     return row
 
 
@@ -177,6 +180,8 @@ def _process(db: Session, row: UpdateSend, at: datetime) -> None:
         state.killed or (row.channel == "whatsapp" and row.category == "marketing" and state.marketing_paused)
     ):
         return _defer(db, row, at + timedelta(hours=1))
+    if row.message_id and not enabled(db, "subscriptions"):
+        return _defer(db, row, at + timedelta(hours=1))
     settings = db.get(NotificationSettings, row.user_id)
     if row.category != "account" and row.message_id and notices.quiet(settings, at):
         return _defer(db, row, notices.quiet_end(settings, at))
@@ -206,8 +211,21 @@ def _claim(db: Session, row: UpdateSend, at: datetime) -> None:
     db.commit()
 
 
+def ref_key(ref: str) -> str | None:
+    """A provider's message id is kept only as a keyed hash: WhatsApp's holds the phone number."""
+    return keyed_hash("ref:" + ref) if ref else None
+
+
+def owner_of(db: Session, ref: str) -> str | None:
+    return db.scalar(select(UpdateSend.user_id).where(UpdateSend.provider_ref == ref_key(ref)).limit(1)) if ref else None
+
+
+def user_of(db: Session, sender: str) -> str | None:
+    return db.scalar(select(User.id).where(User.phone_hash == phone_key("+" + sender.lstrip("+"))))
+
+
 def _done(db: Session, row: UpdateSend, ref: str) -> None:
-    row.provider_ref = ref or None
+    row.provider_ref = ref_key(ref)
     stored = db.get(UpdateMessage, row.message_id) if row.message_id else None
     if stored is not None:
         stored.status = "sent"
@@ -435,12 +453,12 @@ def service_notice(db: Session, user_id: str, code: str, params: dict, category:
 # -- what the providers report ---------------------------------------------------------------------------------------
 
 
-def seen(db: Session, provider: str, event_id: str) -> bool:
+def seen(db: Session, provider: str, event_id: str, user_id: str | None = None) -> bool:
     """True when this event was handled; otherwise it is recorded with the caller's next commit."""
-    key = (provider, event_id[:160])
+    key = (provider, keyed_hash("event:" + event_id))
     if db.get(ProviderEvent, key) is not None:
         return True
-    db.add(ProviderEvent(provider=key[0], event_id=key[1]))
+    db.add(ProviderEvent(provider=key[0], event_id=key[1], user_id=user_id))
     db.flush()
     return False
 
@@ -448,7 +466,7 @@ def seen(db: Session, provider: str, event_id: str) -> bool:
 def delivery_status(db: Session, ref: str, status: str, error: str = "", at: datetime | None = None) -> None:
     """A provider's word on one send; it never moves a send backwards. The caller commits."""
     at = at or now()
-    row = db.scalar(select(UpdateSend).where(UpdateSend.provider_ref == ref).limit(1)) if ref else None
+    row = db.scalar(select(UpdateSend).where(UpdateSend.provider_ref == ref_key(ref)).limit(1)) if ref else None
     if row is None:
         return
     if status == "failed":
@@ -466,8 +484,18 @@ def delivery_status(db: Session, ref: str, status: str, error: str = "", at: dat
 # -- WhatsApp: inbound -----------------------------------------------------------------------------------------------
 
 
+def _first_word(text: str) -> str:
+    words = [w for w in re.split(r"[\s.!,?।:;\"'“”*_()-]+", text) if w]
+    return words[0].casefold() if words else ""
+
+
 def _is_stop(text: str) -> bool:
-    return text.strip(" \t\r\n.!,?।\"'“”*_").casefold() in config()["whatsapp"]["stop_words"]
+    """A message that opens with a stop word: "STOP", "stop please", "STOP marriage messages"."""
+    return _first_word(text) in config()["whatsapp"]["stop_words"]
+
+
+def _is_confirm(text: str) -> bool:
+    return text.strip(" \t\r\n.!,?।\"'“”*_").casefold() in config()["whatsapp"]["confirm_words"]
 
 
 def _send_text(db: Session, row: UpdateSend, phone: str, text: str) -> None:
@@ -479,7 +507,7 @@ def _send_text(db: Session, row: UpdateSend, phone: str, text: str) -> None:
     try:
         if provider is None:
             raise ProviderError("notConfigured", permanent=True)
-        row.provider_ref = provider.send_text(phone, text)
+        row.provider_ref = ref_key(provider.send_text(phone, text))
     except ProviderError as error:
         row.status, row.error, row.sent_at = "failed", error.code[:32], None
     db.commit()
@@ -502,30 +530,63 @@ def _count_reply(db: Session, phone: str, at: datetime) -> None:
 
 
 def _stop(db: Session, user: User | None, phone: str, at: datetime) -> None:
-    killed = (state := _state(db, "whatsapp")) is not None and state.killed
-    if user is None:  # nothing of ours to turn off; still confirm
+    on = contract.channel_open(db, "whatsapp")
+    if user is None:  # nothing of ours to turn off; still confirm, but not again and again
         db.commit()
         provider = whatsapp.provider()
-        if provider is not None and not killed:
+        if provider is not None and on and limiter.allow(f"wa-stop:{phone_key(phone)}", 1):
             try:
                 provider.send_text(phone, contract.text("delivery", "stopConfirm", "en"))
             except ProviderError as error:
                 log.warning("stop confirmation failed: %s", error.code)
         return
-    for consent in db.scalars(select(Consent).where(
-            Consent.user_id == user.id, Consent.purpose.in_(("whatsapp", "whatsapp_updates")),
-            Consent.withdrawn_at.is_(None))):  # fmt: skip
+    consents = list(db.scalars(select(Consent).where(
+        Consent.user_id == user.id, Consent.purpose.in_(("whatsapp", "whatsapp_updates")),
+        Consent.withdrawn_at.is_(None))))  # fmt: skip
+    for consent in consents:
         consent.withdrawn_at = at
     contact = contact_of(db, user.id, phone)
+    repeated = contact.stopped_at is not None and not consents
     contact.stopped_at = contact.last_inbound_at = at
+    contact.pending_enc = contact.pending_at = None
     waiting = select(UpdateSend).where(UpdateSend.user_id == user.id, UpdateSend.channel == "whatsapp",
                                        UpdateSend.status == "queued")  # fmt: skip
     for queued in db.scalars(waiting):
         queued.status, queued.error = "skipped", "stopped"
-    if killed:
+    if repeated or not on:
         return db.commit()
     text = contract.text("delivery", "stopConfirm", user.lang or "mr")
     _send_text(db, _reply_row(user, "stopConfirm", at), phone, text)
+
+
+def _throttled(db: Session, user_id: str, at: datetime) -> bool:
+    sent = db.scalar(select(func.count()).select_from(UpdateSend).where(
+        UpdateSend.user_id == user_id, UpdateSend.channel == "whatsapp", UpdateSend.category == "service",
+        UpdateSend.created_at > at - timedelta(hours=1)))  # fmt: skip
+    return sent >= config()["whatsapp"]["replies_per_hour"]
+
+
+def _reply_to(db: Session, user: User, contact: WhatsAppContact, message_id: str, text: str,
+              at: datetime) -> str:  # fmt: skip
+    """The answer to one message; "" = none. A written question is counted only after the person says yes."""
+    if _is_confirm(text):
+        window = timedelta(hours=config()["whatsapp"]["window_hours"])
+        if not contact.pending_enc or contact.pending_at <= at - window:
+            return ""
+        asked = decrypt(contact.pending_enc)
+        contact.pending_enc = contact.pending_at = None
+        return contract.ask_question(db, user.id, asked["text"], key=asked["key"], channel="whatsapp")
+    questions = contract._part("subscription")
+    if questions.in_distress(text):  # never held back, never counted
+        return contract.ask_question(db, user.id, text, key=message_id, channel="whatsapp")
+    if _throttled(db, user.id, at):
+        return ""
+    left = questions.quota_of(db, user.id) - questions.used_questions(db, user.id)
+    if left <= 0:  # nothing can be counted: the reply says why
+        return contract.ask_question(db, user.id, text, key=message_id, channel="whatsapp")
+    contact.pending_enc, contact.pending_at = encrypt({"text": text, "key": message_id}), at
+    lang = contract.preferences(db, user.id).lang
+    return contract.text("delivery", "confirmQuestion", lang).format(left=left)
 
 
 def inbound(db: Session, sender: str, message_id: str, text: str, at: datetime | None = None) -> None:
@@ -537,15 +598,51 @@ def inbound(db: Session, sender: str, message_id: str, text: str, at: datetime |
         return _stop(db, user, phone, at)
     if user is None:
         return db.commit()
-    contact_of(db, user.id, phone).last_inbound_at = at
-    if not (text.strip() and contract.channel_open(db, "whatsapp")
+    contact = contact_of(db, user.id, phone)
+    contact.last_inbound_at = at
+    if not (text.strip() and enabled(db, "subscriptions") and contract.channel_open(db, "whatsapp")
             and contract.has_consent(db, user.id, "whatsapp_updates")):  # fmt: skip
         return db.commit()
-    reply = contract.ask_question(db, user.id, text.strip()[:1000], key=message_id, channel="whatsapp")
+    reply = _reply_to(db, user, contact, message_id, text.strip()[:1000], at)
     if not reply:
         return db.commit()
     _count_reply(db, phone, at)
     _send_text(db, _reply_row(user, "answer", at), phone, reply)
+
+
+# -- family invitations (S6.2) ---------------------------------------------------------------------------------------
+
+
+def reaches(db: Session, contact: str) -> bool:
+    """Whether the channel of this contact is on."""
+    return contract.channel_open(db, "email" if "@" in contact else "whatsapp")
+
+
+def _to_contact(db: Session, contact: str, subject: str, text: str, name: str, lang: str, value: str) -> None:
+    """Straight to the person, who need have no account. Raises ProviderError."""
+    if not reaches(db, contact):
+        raise ProviderError("channelOff", permanent=True)
+    if "@" in contact:
+        if email_providers.suppressed(db, contact):
+            raise ProviderError("suppressed", permanent=True)
+        email_providers.provider().send(contact, subject, text)
+        return
+    provider = whatsapp.provider()
+    if provider is None or (name != whatsapp.AUTH_TEMPLATE and not _wa_approved(db, name, lang)):
+        raise ProviderError("notConfigured", permanent=True)
+    provider.send_template(contact, name, lang, [value])
+
+
+def send_invite(db: Session, contact: str, link: str, lang: str) -> None:
+    subject = contract.text("delivery", "inviteSubject", lang)
+    text = f"{contract.text('delivery', 'inviteBody', lang)}\n\n{link}"
+    _to_contact(db, contact, subject, text, "notice_memberInvite", lang, link)
+
+
+def send_invite_code(db: Session, contact: str, code: str, lang: str) -> None:
+    subject = contract.text("delivery", "inviteSubject", lang)
+    text = f"{contract.text('delivery', 'inviteCode', lang)} {code}"
+    _to_contact(db, contact, subject, text, whatsapp.AUTH_TEMPLATE, lang, code)
 
 
 # -- WhatsApp: the number --------------------------------------------------------------------------------------------

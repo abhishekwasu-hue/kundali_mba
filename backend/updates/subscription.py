@@ -5,8 +5,10 @@ family members and deletion. Owner: agent D. The routes are in routes.py.
 `RenewalCycle`, `FreeSample.asked_at` or a removed `DeletionRequest`) so that nothing is done twice. It runs whatever
 the `subscriptions` flag says: money already taken or promised is always followed up."""
 
+import calendar
 import json
 import logging
+import re
 import secrets
 from datetime import date, datetime, timedelta
 
@@ -15,7 +17,7 @@ from sqlalchemy import delete, func, select, update
 from sqlalchemy.orm import Session
 
 from backend import i18n
-from backend.app import notices, privacy
+from backend.app import notices, otp, privacy
 from backend.app.assistant import in_distress
 from backend.app.consult.models import Astrologer
 from backend.app.consult.moderation import plain_text
@@ -31,12 +33,13 @@ from backend.app.service import compute
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.questions import classify
 from backend.narrator.schema import Person, Question
-from backend.updates import contract
+from backend.updates import contract, delivery
 from backend.updates.models import (
     DeletionRequest,
     FreeSample,
     ProfileMember,
     RenewalCycle,
+    SampleClaim,
     UpdateMessage,
     UpdateSend,
     UpdateSettings,
@@ -53,7 +56,6 @@ REVIEWER_KEY = "updates_reviewer"  # MoneySetting: the astrologer who reviews wr
 ADULT = 18
 RETRY = timedelta(hours=1)
 RECEIPT_WINDOW = timedelta(days=7)
-MAX_PARAM_KEY = 47  # "<32 hex>:<key>" must fit WrittenQuestion.idempotency_key (80)
 
 
 def _t(key: str, lang: str) -> str:
@@ -155,19 +157,52 @@ def _debits(sub: Subscription) -> bool:
     return sub.path == "gateway" and sub.mandate_live and not sub.mandate_cancel and not sub.cancel_at_period_end
 
 
+def _after(at: datetime, plan: dict) -> datetime:
+    """One renewal later: the gateway charges by the calendar month or year."""
+    months = 12 if plan.get("period_days", 30) >= 365 else 1
+    year, month = divmod(at.month - 1 + months, 12)
+    year, month = at.year + year, month + 1
+    return at.replace(year=year, month=month, day=min(at.day, calendar.monthrange(year, month)[1]))
+
+
+def coming_debit(db: Session, sub: Subscription, at: datetime) -> datetime:
+    """The next date the gateway is to charge. After a skipped renewal `period_end` lies in the past."""
+    due = sub.period_end
+    if due <= at:
+        skipped = set(db.scalars(select(RenewalCycle.debit_at).where(
+            RenewalCycle.subscription_id == sub.id, RenewalCycle.skip_requested_at.is_not(None))))  # fmt: skip
+        while due <= at and due in skipped:
+            due = _after(due, _plan(db, sub.plan_id))
+    return due
+
+
+def mandate(db: Session, user_id: str, at: datetime) -> Subscription | None:
+    """The running plan, or one whose skipped renewal left a mandate that will charge again."""
+    if sub := running(db, user_id, at):
+        return sub
+    query = select(Subscription).where(Subscription.user_id == user_id, Subscription.status == "active",
+                                       Subscription.period_end <= at)  # fmt: skip
+    for sub in db.scalars(query.order_by(Subscription.period_end.desc())):
+        if _debits(sub) and coming_debit(db, sub, at) > at:
+            return sub
+    return None
+
+
 def view(db: Session, user: User) -> dict:
     at = now()
-    sub = running(db, user.id, at)
+    sub = mandate(db, user.id, at)
     sample = db.get(FreeSample, user.id)
     sampling = sample is not None and sample.ends_at > at
     plan_id, status, end, cancels, next_debit = None, "none", None, False, None
     if sub:
-        plan_id, status, end, cancels = sub.plan_id, sub.status, sub.period_end, sub.cancel_at_period_end
+        plan_id, status, cancels = sub.plan_id, sub.status, sub.cancel_at_period_end
+        due = coming_debit(db, sub, at)
+        end = sub.period_end if sub.period_end > at else due
         if _debits(sub):
             skip = db.scalar(select(RenewalCycle.id).where(
-                RenewalCycle.subscription_id == sub.id, RenewalCycle.debit_at == sub.period_end,
+                RenewalCycle.subscription_id == sub.id, RenewalCycle.debit_at == due,
                 RenewalCycle.skip_requested_at.is_not(None)))  # fmt: skip
-            next_debit = {"at": _iso(sub.period_end), "amount_paise": debit_amount(db, sub),
+            next_debit = {"at": _iso(due), "amount_paise": debit_amount(db, sub),
                           "skip_requested": skip is not None}  # fmt: skip
     elif sampling:
         plan_id, status, end = f"{contract.config()['billing']['sample_plan']}_monthly", "sample", sample.ends_at
@@ -175,10 +210,27 @@ def view(db: Session, user: User) -> dict:
         "plan_id": plan_id, "tier": _plan(db, plan_id).get("tier") if plan_id else None, "status": status,
         "period_end": _iso(end), "cancel_at_period_end": cancels, "grants": sorted(contract.grants(db, user.id, at)),
         "next_debit": next_debit,
-        "sample": {"available": sample is None and sub is None, "ends_at": _iso(sample.ends_at) if sample else None},
+        "sample": {"available": sample is None and sub is None and not _claimed(db, user), "ends_at": _iso(sample.ends_at) if sample else None},
         "questions": {"quota": quota_of(db, user.id), "used": used_questions(db, user.id)},
         "delete_after": _iso(asked.delete_after) if (asked := db.get(DeletionRequest, user.id)) else None,
     }  # fmt: skip
+
+
+def sample_keys(user: User) -> list[str]:
+    """Keyed hashes of the account's sign-in addresses: they outlive the account (S4.4)."""
+    known = (user.email_hash, user.phone_hash, user.google_sub, user.apple_sub)
+    return [keyed_hash("sample:" + value) for value in known if value]
+
+
+def _claimed(db: Session, user: User) -> bool:
+    keys = sample_keys(user)
+    return bool(keys) and db.scalar(select(SampleClaim.contact_hash).where(
+        SampleClaim.contact_hash.in_(keys)).limit(1)) is not None  # fmt: skip
+
+
+def claim_sample(db: Session, user: User) -> None:
+    for key in sample_keys(user):
+        insert_if_missing(db, SampleClaim, contact_hash=key)
 
 
 def start_sample(db: Session, user: User) -> dict:
@@ -191,8 +243,11 @@ def start_sample(db: Session, user: User) -> dict:
         if sample.ends_at > now():
             return view(db, user)
         raise HTTPException(409, "sampleUsed")
+    if _claimed(db, user):  # taken by an account since deleted
+        raise HTTPException(409, "sampleUsed")
     if running(db, user.id):
         raise HTTPException(409, "activeSubscription")
+    claim_sample(db, user)
     conf = contract.config()["billing"]
     sample = FreeSample(user_id=user.id, id=new_id(), ends_at=now() + timedelta(days=conf["sample_days"]))
     db.add(sample)
@@ -233,7 +288,7 @@ def _confirm_skip(db: Session, cycle: RenewalCycle, at: datetime) -> None:
 def skip_renewal(db: Session, user: User) -> dict:
     """Skip the next debit of the running mandate. The wish is committed before the gateway is told, so that a
     mandate the gateway paused is always known and resumed."""
-    sub = running(db, user.id)
+    sub = mandate(db, user.id, now())
     if sub is None:
         raise HTTPException(404, "not found")
     sub = db.get(Subscription, sub.id, with_for_update=True, populate_existing=True)
@@ -241,7 +296,8 @@ def skip_renewal(db: Session, user: User) -> dict:
         raise HTTPException(409, "skipInStore")
     if not _debits(sub):
         raise HTTPException(409, "nothingToSkip")
-    cycle = _cycle(db, sub, sub.period_end, sub.plan_id, debit_amount(db, sub))
+    due = coming_debit(db, sub, now())
+    cycle = _cycle(db, sub, due, sub.plan_id, debit_amount(db, sub))
     cycle_id = cycle.id
     if cycle.skipped_at is None:
         cycle.skip_requested_at = cycle.skip_requested_at or now()
@@ -270,30 +326,43 @@ def _not_before(column, at: datetime):
     return (column.is_(None)) | (column <= at)
 
 
-def _pre_debit(db: Session, at: datetime) -> bool:
-    hours = contract.config()["billing"]["pre_debit_notice_hours"]
-    done = select(RenewalCycle.id).where(
-        RenewalCycle.subscription_id == Subscription.id, RenewalCycle.debit_at == Subscription.period_end,
-        (RenewalCycle.notice_at.is_not(None)) | (RenewalCycle.skip_requested_at.is_not(None)))  # fmt: skip
-    sub = db.scalars(select(Subscription).where(
-        Subscription.status == "active", Subscription.path == "gateway", Subscription.mandate_live,
-        Subscription.mandate_cancel == "", Subscription.cancel_at_period_end.is_(False),
-        Subscription.period_end > at, Subscription.period_end <= at + timedelta(hours=hours), ~done.exists())
-        .order_by(Subscription.period_end).limit(1).with_for_update(skip_locked=True)
-        .execution_options(populate_existing=True)).first()  # fmt: skip
-    if sub is None:
-        return False
+def _announce(db: Session, sub: Subscription, debit_at: datetime, at: datetime) -> bool:
     amount = debit_amount(db, sub)
-    cycle = _cycle(db, sub, sub.period_end, sub.plan_id, amount)
+    cycle = _cycle(db, sub, debit_at, sub.plan_id, amount)
     if cycle.notice_at is None:
-        if sub.period_end - at < timedelta(hours=24):  # later than the e-mandate rules allow: staff should know
+        if debit_at - at < timedelta(hours=24):  # later than the e-mandate rules allow: staff should know
             core.alert(db, "latePreDebitNotice", sub.id)
         contract.service_notice(db, sub.user_id, "preDebitNotice", {
-            "at": _iso(sub.period_end), "amount_paise": amount, "plan_id": sub.plan_id,
+            "at": _iso(debit_at), "amount_paise": amount, "plan_id": sub.plan_id,
             "plan": _plan(db, sub.plan_id).get("name_key", "")})  # fmt: skip
         cycle.notice_at = at
     db.commit()
     return True
+
+
+def _pre_debit(db: Session, at: datetime) -> bool:
+    until = at + timedelta(hours=contract.config()["billing"]["pre_debit_notice_hours"])
+    charging = (Subscription.status == "active", Subscription.path == "gateway", Subscription.mandate_live,
+                Subscription.mandate_cancel == "", Subscription.cancel_at_period_end.is_(False))  # fmt: skip
+    done = select(RenewalCycle.id).where(
+        RenewalCycle.subscription_id == Subscription.id, RenewalCycle.debit_at == Subscription.period_end,
+        (RenewalCycle.notice_at.is_not(None)) | (RenewalCycle.skip_requested_at.is_not(None)))  # fmt: skip
+    sub = db.scalars(select(Subscription).where(
+        *charging, Subscription.period_end > at, Subscription.period_end <= until, ~done.exists())
+        .order_by(Subscription.period_end).limit(1).with_for_update(skip_locked=True)
+        .execution_options(populate_existing=True)).first()  # fmt: skip
+    if sub is not None:
+        return _announce(db, sub, sub.period_end, at)
+    # the debit after a skipped one, stored when the mandate was resumed
+    cycle = db.scalars(select(RenewalCycle).join(Subscription, Subscription.id == RenewalCycle.subscription_id).where(
+        *charging, RenewalCycle.debit_at > Subscription.period_end, RenewalCycle.debit_at > at,
+        RenewalCycle.debit_at <= until, RenewalCycle.notice_at.is_(None), RenewalCycle.skip_requested_at.is_(None),
+        RenewalCycle.payment_id.is_(None))
+        .order_by(RenewalCycle.debit_at).limit(1).with_for_update(skip_locked=True, of=RenewalCycle)
+        .execution_options(populate_existing=True)).first()  # fmt: skip
+    if cycle is None:
+        return False
+    return _announce(db, db.get(Subscription, cycle.subscription_id), cycle.debit_at, at)
 
 
 def _reminder(db: Session, at: datetime) -> bool:
@@ -339,7 +408,14 @@ def _skips(db: Session, at: datetime) -> bool:
         if not sub.mandate_live:  # cancelled meanwhile: nothing is left to resume
             cycle.receipt_at = at
         elif over:
-            _resume(sub)
+            later = db.scalar(select(RenewalCycle.id).where(
+                RenewalCycle.subscription_id == sub.id, RenewalCycle.skip_requested_at.is_not(None),
+                RenewalCycle.receipt_at.is_(None), RenewalCycle.debit_at > cycle.debit_at).limit(1))  # fmt: skip
+            if later is None:  # a later skip keeps the mandate paused and resumes it itself
+                _resume(sub)
+                if sub.period_end <= cycle.debit_at:  # nothing was charged: the next debit is one period on
+                    _cycle(db, sub, _after(cycle.debit_at, _plan(db, sub.plan_id)), sub.plan_id,
+                           debit_amount(db, sub))  # fmt: skip
             cycle.receipt_at = at
         else:
             _pause(sub)
@@ -356,8 +432,8 @@ def _receipt(db: Session, at: datetime) -> bool:
     payment = db.scalars(select(Payment).join(Invoice, Invoice.payment_id == Payment.id)
                          .join(User, User.id == Payment.user_id)
                          .join(Subscription, Subscription.id == Payment.target_id)
-                         .where(Payment.product_type == "subscription", Payment.status == "paid",
-                                Payment.ungranted.is_(False), Payment.created_at > at - RECEIPT_WINDOW,
+                         .where(Payment.product_type == "subscription", Payment.status.in_(core.PAID),
+                                Payment.ungranted.is_(False), Invoice.issued_at > at - RECEIPT_WINDOW,
                                 ~done.exists())
                          .order_by(Payment.created_at).limit(1).with_for_update(skip_locked=True, of=Payment)
                          .execution_options(populate_existing=True)).first()  # fmt: skip
@@ -521,8 +597,8 @@ def family(db: Session, user_id: str) -> list[dict]:
 
 def set_member(db: Session, user: User, profile_id: str, *, permission: bool, is_minor: bool, contact: str,
                parent_name: str, parent_relation: str) -> dict:  # fmt: skip
-    """The holder adds a family profile: an adult gets a link to give their own consent, for a minor the holder's
-    consent as parent is recorded. The caller commits."""
+    """The holder adds a family profile: an adult is sent a link, to their own contact only, to give their own
+    consent; for a minor the holder's consent as parent is recorded. The caller commits."""
     need_adult(db, user)
     _lock_user(db, user.id)
     profile = db.get(Profile, profile_id)
@@ -551,6 +627,8 @@ def set_member(db: Session, user: User, profile_id: str, *, permission: bool, is
         db.add(row)
     elif row.status == "active" and row.is_minor == is_minor:
         return _member_view(row)
+    if not is_minor:
+        contact = _member_contact(user, contact)
     at = now()
     row.is_minor, row.permission_at = is_minor, at
     row.consented_at = row.parent_consent_at = row.parent_enc = None
@@ -567,11 +645,38 @@ def set_member(db: Session, user: User, profile_id: str, *, permission: bool, is
     row.invite_expires_at = at + timedelta(days=contract.config()["family"]["invite_days"])
     db.flush()
     link = invite_url(token)
-    if contact and "@" in contact:  # a member who already has an account also sees it in their inbox
-        invited = db.scalar(select(User.id).where(User.email_hash == keyed_hash("email:" + contact.lower())))
+    lang = contract.preferences(db, user.id).lang
+    _deliver_to_member(db, lambda: delivery.send_invite(db, contact, link, lang))
+    if "@" in contact:  # a member who already has an account also sees it in their inbox
+        invited = db.scalar(select(User.id).where(User.email_hash == keyed_hash("email:" + contact)))
         if invited and invited != user.id:
             contract.service_notice(db, invited, "memberInvite", {"invite_url": link})
-    return {**_member_view(row), "invite_url": link}
+    return _member_view(row)
+
+
+def _member_contact(user: User, contact: str) -> str:
+    """The member's own email address or phone number; never the account holder's."""
+    contact = contact.strip().lower()
+    if "@" in contact:
+        mine = keyed_hash("email:" + contact) == user.email_hash
+    else:
+        contact = re.sub(r"[\s()-]", "", contact)
+        if re.fullmatch(r"\d{10}", contact):
+            contact = "+91" + contact
+        if not re.fullmatch(r"\+\d{8,15}", contact):
+            raise HTTPException(422, "contactNeeded")
+        mine = keyed_hash("phone:" + contact) == user.phone_hash
+    if mine:
+        raise HTTPException(422, "ownContact")
+    return contact
+
+
+def _deliver_to_member(db: Session, send) -> None:
+    try:
+        send()
+    except contract.ProviderError as error:
+        log.warning("a member could not be reached: %s", error.code)
+        raise HTTPException(503, "contactUnreachable") from error
 
 
 def invite_url(token: str) -> str:
@@ -599,23 +704,52 @@ def remove_member(db: Session, user: User, profile_id: str) -> None:
     _end_member(db, row, "withdrawn")
 
 
-def answer_invite(db: Session, token: str, consent: bool, version: str) -> dict:
-    """The member's own answer. Consent can be given while the link is fresh, and withdrawn with it at any time.
-    The caller commits."""
+def _invitation(db: Session, token: str) -> ProfileMember:
     row = db.scalars(select(ProfileMember).where(ProfileMember.invite_hash == keyed_hash("invite:" + token))
-                     .with_for_update()).first()  # fmt: skip
+                     .with_for_update().execution_options(populate_existing=True)).first()  # fmt: skip
     if row is None:
         raise HTTPException(404, "not found")
+    return row
+
+
+def _open_invitation(db: Session, token: str) -> tuple[ProfileMember, str, str]:
+    """(row, contact, proof identity) of an invitation by which consent may still be given."""
+    row = _invitation(db, token)
+    if row.invite_expires_at <= now():
+        raise HTTPException(410, "inviteExpired")
+    contact = decrypt(row.contact_enc)
+    if not (enabled(db, "subscriptions") and delivery.reaches(db, contact)):
+        raise HTTPException(404, "featureOff")
+    return row, contact, keyed_hash(f"member:{row.invite_hash}:{contact}")
+
+
+def invite_code(db: Session, token: str, client: str) -> None:
+    """A one-time code to the member's own contact: the proof that it is they who consent. Commits."""
+    row, contact, identity = _open_invitation(db, token)
+    lang = contract.preferences(db, row.user_id).lang
+    otp.send_allowed(identity, client)
+    code = otp.issue(db, identity)
+    _deliver_to_member(db, lambda: delivery.send_invite_code(db, contact, code, lang))
+
+
+def answer_invite(db: Session, token: str, consent: bool, version: str, code: str = "", client: str = "") -> dict:
+    """The member's own answer. Consent needs the code sent to their contact; withdrawal needs only the link, and
+    ends it. The caller commits."""
+    row = _invitation(db, token)
     if not consent:
         if row.status != "declined":
             _end_member(db, row, "withdrawn" if row.status in ("active", "withdrawn") else "declined")
+        row.invite_expires_at = now()
         return _member_view(row)
     if version != NOTICE_VERSION:
         raise HTTPException(422, "unknownNotice")
     if row.status == "active":
         return _member_view(row)
-    if row.invite_expires_at <= now():
-        raise HTTPException(410, "inviteExpired")
+    _, _, identity = _open_invitation(db, token)
+    if not code:
+        raise HTTPException(422, "codeNeeded")
+    otp.redeem(db, identity, code, client)  # commits, so the row is read again
+    row = _invitation(db, token)
     row.status, row.consented_at, row.consent_version = "active", now(), version
     return _member_view(row)
 
@@ -668,6 +802,13 @@ def _reply(data: dict, status: str, lang: str) -> str:
     return f"{data['answer']}\n\n{_t(label, lang)}\n{i18n.t('disclaimer', lang)}"
 
 
+def _answered(data: dict, status: str, lang: str, channel: str) -> str:
+    """WhatsApp never carries the answer: it may speak of health or marriage (S2.3, S5.3)."""
+    if channel == "whatsapp":
+        return f"{contract.text('delivery', 'answerReady', lang)}\n{contract.app_link('/updates/questions')}"
+    return _reply(data, status, lang)
+
+
 def question_view(row: WrittenQuestion) -> dict:
     data = decrypt(row.data_enc) if row.data_enc else {}
     return {"id": row.id, "question": data.get("question"), "answer": data.get("answer"), "status": row.status,
@@ -675,7 +816,7 @@ def question_view(row: WrittenQuestion) -> dict:
 
 
 def question_key(user_id: str, key: str) -> str:
-    return f"{user_id}:{key if len(key) <= MAX_PARAM_KEY else keyed_hash(key)[:40]}"
+    return f"{user_id}:{keyed_hash(key)[:40]}"  # hashed: a WhatsApp message id holds the phone number
 
 
 def answer_question(db: Session, user_id: str, text: str, *, profile_id: str | None, key: str,
@@ -697,7 +838,7 @@ def answer_question(db: Session, user_id: str, text: str, *, profile_id: str | N
         if not earlier.data_enc:  # erased since
             return "noProfile", _t("q_noProfile", lang), earlier
         data = decrypt(earlier.data_enc)
-        return earlier.status, _reply(data, earlier.status, data["lang"]), earlier
+        return earlier.status, _answered(data, earlier.status, data["lang"], channel), earlier
     outcome = None
     quota = quota_of(db, user_id)
     if not quota:
@@ -726,10 +867,10 @@ def answer_question(db: Session, user_id: str, text: str, *, profile_id: str | N
         status="queued_review" if reviewer else "answered", answered_by="engine", answered_at=now(),
         data_enc=encrypt({"question": text, "answer": answer, "lang": lang}))  # fmt: skip
     db.add(row)
-    if channel == "app":  # on WhatsApp the reply is the answer itself
+    if channel == "app":  # on WhatsApp the reply itself says that the answer is ready
         contract.service_notice(db, user_id, "questionAnswered", {"question_id": row.id})
     db.commit()
-    return row.status, _reply({"answer": answer}, row.status, lang), row
+    return row.status, _answered({"answer": answer}, row.status, lang, channel), row
 
 
 def ask_question(db: Session, user_id: str, text: str, *, profile_id: str | None = None, key: str,

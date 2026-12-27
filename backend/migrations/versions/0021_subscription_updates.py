@@ -30,8 +30,10 @@ def upgrade() -> None:
         sa.Column("provider", sa.String(length=8), nullable=False),
         sa.Column("event_id", sa.String(length=160), nullable=False),
         sa.Column("received_at", sa.DateTime(), nullable=False),
+        sa.Column("user_id", sa.String(length=32), nullable=True),
         sa.PrimaryKeyConstraint("provider", "event_id"),
     )
+    op.create_index(op.f("ix_update_provider_events_user_id"), "update_provider_events", ["user_id"], unique=False)
     op.create_index(
         op.f("ix_update_provider_events_received_at"), "update_provider_events", ["received_at"], unique=False
     )
@@ -103,6 +105,12 @@ def upgrade() -> None:
         sa.PrimaryKeyConstraint("template_id", "lang"),
     )
     op.create_table(
+        "update_sample_claims",
+        sa.Column("contact_hash", sa.String(length=64), nullable=False),
+        sa.Column("created_at", sa.DateTime(), nullable=False),
+        sa.PrimaryKeyConstraint("contact_hash"),
+    )
+    op.create_table(
         "update_wa_usage",
         sa.Column("phone_hash", sa.String(length=64), nullable=False),
         sa.Column("month", sa.String(length=7), nullable=False),
@@ -117,6 +125,8 @@ def upgrade() -> None:
         sa.Column("last_inbound_at", sa.DateTime(), nullable=True),
         sa.Column("stopped_at", sa.DateTime(), nullable=True),
         sa.Column("marketing_retry_after", sa.DateTime(), nullable=True),
+        sa.Column("pending_enc", sa.Text(), nullable=True),
+        sa.Column("pending_at", sa.DateTime(), nullable=True),
         sa.ForeignKeyConstraint(["user_id"], ["users.id"], ondelete="CASCADE"),
         sa.PrimaryKeyConstraint("phone_hash"),
     )
@@ -257,6 +267,7 @@ def downgrade() -> None:
     op.drop_index(op.f("ix_update_contacts_user_id"), table_name="update_contacts")
     op.drop_table("update_contacts")
     op.drop_table("update_wa_usage")
+    op.drop_table("update_sample_claims")
     op.drop_table("update_templates")
     op.drop_table("update_suppressions")
     op.drop_index(op.f("ix_update_sends_user_id"), table_name="update_sends")
@@ -271,6 +282,7 @@ def downgrade() -> None:
     op.drop_index(op.f("ix_update_renewals_payment_id"), table_name="update_renewals")
     op.drop_index(op.f("ix_update_renewals_debit_at"), table_name="update_renewals")
     op.drop_table("update_renewals")
+    op.drop_index(op.f("ix_update_provider_events_user_id"), table_name="update_provider_events")
     op.drop_index(op.f("ix_update_provider_events_received_at"), table_name="update_provider_events")
     op.drop_table("update_provider_events")
     op.drop_table("update_channels")

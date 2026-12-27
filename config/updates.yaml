@@ -53,7 +53,9 @@ whatsapp:
   daily_unique_users: 250  # the number's starting tier; Meta raises it, the admin can override it
   service_free_replies_per_month: 1000  # per number; counted in admin, confirm Meta's current rule
   window_hours: 24
-  stop_words: ["stop", "थांबवा", "रोको"]
+  stop_words: ["stop", "unsubscribe", "थांबवा", "रोको"]  # as the first word of a message
+  confirm_words: ["yes", "y", "हो", "होय", "हाँ", "हां"]  # without one, a message is not a counted question
+  replies_per_hour: 5  # to one person
 
 send:
   retries: 3

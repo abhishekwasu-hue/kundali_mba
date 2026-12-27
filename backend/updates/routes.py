@@ -12,7 +12,7 @@ from sqlalchemy import and_, or_, select
 
 from backend.app.consult.models import Astrologer
 from backend.app.db import User, now
-from backend.app.deps import DB, Me, require, throttle, write_limit
+from backend.app.deps import DB, Me, Recent, client_of, require, throttle, write_limit
 from backend.app.flags import feature
 from backend.app.money import billing
 from backend.app.security import decrypt
@@ -55,6 +55,7 @@ class MemberIn(BaseModel):
 class InviteIn(BaseModel):
     consent: bool
     version: str = Field("", max_length=32)
+    code: str = Field("", max_length=6)
 
 
 class AskIn(BaseModel):
@@ -134,11 +135,19 @@ def delete_member(profile_id: str, db: DB, me: Me):
 
 @router.post("/updates/invites/{token}")
 def answer_invite(token: str, request: Request, db: DB, body: InviteIn):
-    """No sign-in: the member need not have an account. The link is the proof."""
+    """No sign-in: the member need not have an account. The link, and for consent a code sent to them, is the
+    proof."""
     throttle(request, "invite", 30)
-    result = subscription.answer_invite(db, token, body.consent, body.version)
+    result = subscription.answer_invite(db, token, body.consent, body.version, body.code, client_of(request))
     db.commit()
     return {"status": result["status"]}
+
+
+@router.post("/updates/invites/{token}/code", status_code=202)
+def invite_code(token: str, request: Request, db: DB):
+    throttle(request, "invite-code", 10)
+    subscription.invite_code(db, token, client_of(request))
+    return {"sent": True}
 
 
 @router.get("/updates/questions", dependencies=ON)
@@ -199,7 +208,7 @@ def get_message(message_id: str, db: DB, me: Me):
 
 
 @router.post("/updates/delete-data", status_code=202, dependencies=[write_limit])
-def delete_data(db: DB, me: Me):
+def delete_data(db: DB, me: Recent):
     result = subscription.request_deletion(db, me)
     db.commit()
     return result

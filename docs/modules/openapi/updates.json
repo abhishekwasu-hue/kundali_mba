@@ -109,6 +109,12 @@
    },
    "InviteIn": {
     "properties": {
+     "code": {
+      "default": "",
+      "maxLength": 6,
+      "title": "Code",
+      "type": "string"
+     },
      "consent": {
       "title": "Consent",
       "type": "boolean"
@@ -1240,7 +1246,7 @@
   },
   "/api/v1/updates/invites/{token}": {
    "post": {
-    "description": "No sign-in: the member need not have an account. The link is the proof.",
+    "description": "No sign-in: the member need not have an account. The link, and for consent a code sent to them, is the\nproof.",
     "operationId": "answer_invite_api_v1_updates_invites__token__post",
     "parameters": [
      {
@@ -1284,6 +1290,46 @@
      }
     },
     "summary": "Answer Invite",
+    "tags": [
+     "updates"
+    ]
+   }
+  },
+  "/api/v1/updates/invites/{token}/code": {
+   "post": {
+    "operationId": "invite_code_api_v1_updates_invites__token__code_post",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "token",
+      "required": true,
+      "schema": {
+       "title": "Token",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "202": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Invite Code",
     "tags": [
      "updates"
     ]

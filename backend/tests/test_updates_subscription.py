@@ -10,11 +10,11 @@ from datetime import datetime, timedelta
 import pytest
 from sqlalchemy import select
 
-from backend.app import db, privacy
+from backend.app import config, db, deps, privacy
 from backend.app.consult.models import Astrologer
 from backend.app.money import gateway
 from backend.app.money import models as m
-from backend.app.security import decrypt, encrypt, new_id
+from backend.app.security import decrypt, encrypt, keyed_hash, new_id
 from backend.tests.test_money import (  # noqa: F401 - fixtures
     BIRTH,
     HAS_PG,
@@ -30,8 +30,9 @@ from backend.tests.test_money import (  # noqa: F401 - fixtures
     use_files,
     user,
 )
-from backend.updates import contract, subscription
+from backend.updates import contract, delivery, email_providers, subscription, whatsapp
 from backend.updates.models import (
+    ChannelState,
     DeletionRequest,
     FreeSample,
     ProfileMember,
@@ -40,6 +41,7 @@ from backend.updates.models import (
     UpdateSend,
     UpdateSettings,
     UpdateState,
+    UpdateTemplate,
     WhatsAppContact,
     WrittenQuestion,
 )
@@ -470,7 +472,7 @@ def test_whatsapp_answers_in_the_reply_and_erasure_keeps_the_count(client, buyer
     notices.clear()
     with db.session() as s:
         reply = contract.ask_question(s, me, "How will my money be?", key="wamid." + "A" * 60, channel="whatsapp")
-    assert reply.endswith(".") and not notices
+    assert "/#/updates/questions" in reply and len(reply) < 200 and not notices
     assert row(WrittenQuestion).source_channel == "whatsapp" and len(row(WrittenQuestion).idempotency_key) <= 80
     mine = row(m.Entitlement)
     assert mine and client.delete("/api/v1/me/consents/storage?erase=true", headers=buyer).status_code == 204
@@ -588,6 +590,40 @@ def test_notice_and_separate_consents(client, buyer):
 # -- family ------------------------------------------------------------------------------------------------
 
 
+@pytest.fixture
+def reach(client, monkeypatch):
+    """Fake email and WhatsApp, their modules on and the invitation template approved."""
+    for name, value in {"EMAIL_PROVIDER": "fake", "WHATSAPP_PROVIDER": "fake",
+                        "APP_URL": "https://app.example.com"}.items():  # fmt: skip
+        monkeypatch.setenv(name, value)
+    config.get_settings.cache_clear()
+    email_providers.FAKE.sent.clear()
+    whatsapp.FAKE.posted.clear()
+    email_providers.FAKE.fail = whatsapp.FAKE.fail = None
+    with db.session() as s:
+        for name in ("email_notices", "whatsapp"):
+            s.merge(db.FeatureFlag(name=name, enabled=True))
+        for one in whatsapp.review_rows():
+            s.merge(UpdateTemplate(template_id=one["id"], lang=one["lang"], body_hash=one["hash"], status="approved"))
+        s.commit()
+    yield
+    config.get_settings.cache_clear()
+
+
+def sent_link() -> str:
+    """The invitation link as the member received it last."""
+    return email_providers.FAKE.sent[-1]["text"].split()[-1]
+
+
+def get_code(client, link, expect=202) -> str:
+    token = link.rsplit("/", 1)[-1]
+    reply = client.post(f"{API}/invites/{token}/code")
+    assert reply.status_code == expect, reply.text
+    if expect != 202:
+        return ""
+    return email_providers.FAKE.sent[-1]["text"].split()[-1]
+
+
 def member(client, headers, birth=BIRTH, name="आई") -> str:
     body = {"name": name, "birth": birth, "relation": "relative", "permission_confirmed": True}
     reply = client.post("/api/v1/profiles", json=body, headers=headers)
@@ -602,9 +638,9 @@ def put_member(client, headers, pid, expect=200, **body):
     return reply.json()
 
 
-def answer(client, link, consent=True, version="1", expect=200):
+def answer(client, link, consent=True, version="1", expect=200, code=""):
     token = link.rsplit("/", 1)[-1]
-    reply = client.post(f"{API}/invites/{token}", json={"consent": consent, "version": version})
+    reply = client.post(f"{API}/invites/{token}", json={"consent": consent, "version": version, "code": code})
     assert reply.status_code == expect, reply.text
     return reply.json()
 
@@ -614,20 +650,27 @@ def eligible(client, headers) -> list[str]:
         return contract.eligible_profiles(s, uid(client, headers))
 
 
-def test_an_adult_member_consents_by_the_link_and_can_withdraw(client, buyer, monkeypatch, notices):
+def test_an_adult_member_consents_by_the_link_and_can_withdraw(client, buyer, monkeypatch, notices, reach):
     pid = member(client, buyer)
-    assert put_member(client, buyer, pid, 403)["detail"] == "noFamilyPlan"
+    assert put_member(client, buyer, pid, 403, contact="mother@example.com")["detail"] == "noFamilyPlan"
     buy(client, buyer, "family_monthly")
     mother = sign_in(client, monkeypatch, "mother@example.com")
+    email_providers.FAKE.sent.clear()
     out = put_member(client, buyer, pid, contact="Mother@example.com")
-    assert out["status"] == "invited" and "/updates/invite/" in out["invite_url"]
-    assert (uid(client, mother), "memberInvite", {"invite_url": out["invite_url"]}) in notices
+    assert out == {"profile_id": pid, "status": "invited", "is_minor": False}  # the holder never sees the link
+    link = sent_link()
+    assert email_providers.FAKE.sent[-1]["to"] == "mother@example.com" and "/updates/invite/" in link
+    assert (uid(client, mother), "memberInvite", {"invite_url": link}) in notices
     assert pid not in eligible(client, buyer)
-    assert answer(client, out["invite_url"], version="0", expect=422)
-    assert answer(client, out["invite_url"])["status"] == "active"
-    assert answer(client, out["invite_url"])["status"] == "active"
+    answer(client, link, version="0", expect=422)
+    assert answer(client, link, expect=422)["detail"] == "codeNeeded"  # the link alone is not consent
+    answer(client, link, code="000000x"[:6], expect=400)
+    code = get_code(client, link)
+    assert email_providers.FAKE.sent[-1]["to"] == "mother@example.com"
+    assert answer(client, link, code=code)["status"] == "active"
+    assert answer(client, link)["status"] == "active"
     assert pid in eligible(client, buyer)
-    assert put_member(client, buyer, pid) == {"profile_id": pid, "status": "active", "is_minor": False}
+    assert put_member(client, buyer, pid, contact="mother@example.com")["status"] == "active"
     assert client.get(f"{API}/family", headers=buyer).json()["items"] == [
         {"profile_id": pid, "status": "active", "is_minor": False}]  # fmt: skip
     with db.session() as s:
@@ -636,34 +679,85 @@ def test_an_adult_member_consents_by_the_link_and_can_withdraw(client, buyer, mo
                             lang="mr", data_enc=encrypt({"title": "t"})))  # fmt: skip
         s.add(UpdateSend(user_id=me, message_id="m1", channel="app", category="account", params_enc=encrypt({})))
         s.commit()
-    assert answer(client, out["invite_url"], consent=False)["status"] == "withdrawn"
-    assert answer(client, out["invite_url"], consent=False)["status"] == "withdrawn"
+    assert answer(client, link, consent=False)["status"] == "withdrawn"
+    assert answer(client, link, consent=False)["status"] == "withdrawn"
+    answer(client, link, expect=410)  # withdrawal ends the link
+    get_code(client, link, expect=410)
     assert pid not in eligible(client, buyer) and count(UpdateMessage) == 0
     assert row(UpdateSend).status == "skipped" and row(UpdateSend).params_enc is None
     client.post("/api/v1/updates/invites/nope", json={"consent": True})
     answer(client, "x/nope", expect=404)
+    get_code(client, "x/nope", expect=404)
 
 
-def test_invitations_expire_and_can_be_declined(client, buyer, notices):
+def test_invitations_expire_and_can_be_declined(client, buyer, notices, reach):
     buy(client, buyer, "family_yearly", days=365)
     pid = member(client, buyer)
-    link = put_member(client, buyer, pid, contact="+919999999999")["invite_url"]
+    put_member(client, buyer, pid, contact="99999 99999")  # by WhatsApp, to the member's number
+    [posted] = whatsapp.FAKE.posted
+    assert posted["to"] == "919999999999" and posted["template"]["name"] == "notice_memberInvite"
+    link = posted["template"]["components"][0]["parameters"][0]["text"]
+    token = link.rsplit("/", 1)[-1]
+    assert client.post(f"{API}/invites/{token}/code").status_code == 202
+    assert whatsapp.FAKE.posted[-1]["template"]["name"] == "sign_in_code"
     with db.session() as s:
         s.get(ProfileMember, pid).invite_expires_at = db.now() - timedelta(seconds=1)
         s.commit()
     answer(client, link, expect=410)
-    fresh = put_member(client, buyer, pid, contact="nobody@example.com")["invite_url"]
+    put_member(client, buyer, pid, contact="nobody@example.com")
+    fresh = sent_link()
     answer(client, link, expect=404)
     assert answer(client, fresh, consent=False)["status"] == "declined"
     assert answer(client, fresh, consent=False)["status"] == "declined"
-    mine = put_member(client, buyer, pid, contact="user@example.com")  # the holder's own address: no inbox notice
-    assert mine["status"] == "invited" and "memberInvite" not in codes(notices)
     assert client.delete(f"{API}/family/{pid}", headers=buyer).status_code == 204
-    answer(client, mine["invite_url"], expect=404)
+    answer(client, fresh, expect=404)
     assert client.delete(f"{API}/family/{new_id()}", headers=buyer).status_code == 404
 
 
-def test_member_rules(client, buyer, monkeypatch, notices):
+def test_the_holder_cannot_be_the_members_contact(client, buyer, monkeypatch, notices, reach):
+    buy(client, buyer, "family_monthly")
+    pid = member(client, buyer)
+    assert put_member(client, buyer, pid, 422)["detail"] == "contactNeeded"
+    assert put_member(client, buyer, pid, 422, contact="mum")["detail"] == "contactNeeded"
+    assert put_member(client, buyer, pid, 422, contact="User@Example.com")["detail"] == "ownContact"
+    with db.session() as s:
+        s.get(db.User, uid(client, buyer)).phone_hash = keyed_hash("phone:+918888888888")
+        s.commit()
+    assert put_member(client, buyer, pid, 422, contact="8888888888")["detail"] == "ownContact"
+    assert count(ProfileMember) == 0 and not email_providers.FAKE.sent
+
+
+def test_invitations_stop_with_the_flags_and_kill_switches(client, buyer, notices, reach):
+    buy(client, buyer, "family_monthly")
+    pid = member(client, buyer)
+    put_member(client, buyer, pid, contact="m@example.com")
+    link = sent_link()
+    code = get_code(client, link)
+    for flag in ("subscriptions", "email_notices"):
+        with db.session() as s:
+            s.merge(db.FeatureFlag(name=flag, enabled=False))
+            s.commit()
+        answer(client, link, code=code, expect=404)
+        get_code(client, link, expect=404)
+        with db.session() as s:
+            s.merge(db.FeatureFlag(name=flag, enabled=True))
+            s.commit()
+    with db.session() as s:
+        s.add(ChannelState(channel="whatsapp", killed=True, marketing_paused=False, quality=""))
+        s.commit()
+    assert put_member(client, buyer, pid, 503, contact="+917777777777")["detail"] == "contactUnreachable"
+    email_providers.FAKE.fail = contract.ProviderError("down")
+    put_member(client, buyer, pid, 503, contact="m@example.com")
+    email_providers.FAKE.fail = None
+    with db.session() as s:
+        email_providers.suppress(s, "m@example.com", "bounce")
+        s.commit()
+    put_member(client, buyer, pid, 503, contact="m@example.com")
+    assert not whatsapp.FAKE.posted
+    assert answer(client, link, consent=False)["status"] == "declined"  # taking back always works
+
+
+def test_member_rules(client, buyer, monkeypatch, notices, reach):
     buy(client, buyer, "family_monthly")
     me = row(db.Profile).id
     pid = member(client, buyer)
@@ -683,7 +777,7 @@ def test_member_rules(client, buyer, monkeypatch, notices):
     assert kid in eligible(client, buyer)
     put_member(client, buyer, kid, is_minor=True, parent_name="Parent", parent_relation="mother")
     for i in range(2):
-        put_member(client, buyer, member(client, buyer, name=f"सदस्य{i}"))
+        put_member(client, buyer, member(client, buyer, name=f"सदस्य{i}"), contact=f"s{i}@example.com")
     assert put_member(client, buyer, member(client, buyer, name="चौथा"), 409)["detail"] == "familyFull"
     client.delete("/api/v1/me/consents/storage", headers=buyer)
     assert put_member(client, buyer, pid, 422)["detail"] == "needConsent"
@@ -833,3 +927,133 @@ def test_what_another_worker_or_request_did_meanwhile_is_not_done_again(client, 
         monkeypatch.setattr(s, "commit", commit_then_confirm)
         assert subscription.skip_renewal(s, s.get(db.User, uid(client, buyer)))["confirmed"]
     assert seen == [] and not notices
+
+
+# -- review findings on the change order --------------------------------------------------------------------
+
+
+def whatsapp_person(client, headers, phone="+916666666666") -> str:
+    with db.session() as s:
+        me = s.get(db.User, uid(client, headers))
+        me.phone_enc, me.phone_hash, me.lang = encrypt(phone), keyed_hash("phone:" + phone), "en"
+        s.add(db.Consent(user_id=me.id, purpose="whatsapp_updates", version="1"))
+        s.commit()
+    return phone
+
+
+def test_whatsapp_says_only_that_the_answer_is_ready(client, buyer, notices, reach):
+    buy(client, buyer)
+    phone = whatsapp_person(client, buyer)
+    with db.session() as s:
+        delivery.inbound(s, phone, "wamid.q1", "How will my health be this year?")
+    assert count(WrittenQuestion) == 0  # not before the yes
+    with db.session() as s:
+        delivery.inbound(s, phone, "wamid.y1", "YES")
+    answer_text = decrypt(row(WrittenQuestion).data_enc)["answer"]
+    body = whatsapp.FAKE.posted[-1]["text"]["body"]
+    assert "https://app.example.com/#/updates/questions" in body and len(body) < 200
+    assert answer_text[:40] not in body
+
+
+def test_after_a_skip_the_next_debit_is_announced_and_can_be_cancelled(client, buyer, notices, monkeypatch):
+    sub = buy(client, buyer)
+    end = sub_row(sub).period_end
+    drain()
+    calls(monkeypatch)
+    skip(client, buyer)
+    drain(end + timedelta(days=1, hours=1))
+    nxt = subscription._after(end, {"period_days": 30})
+    later = end + timedelta(days=3)
+    monkeypatch.setattr(subscription, "now", lambda: later)
+    shown = view(client, buyer)
+    assert shown["status"] == "active" and shown["next_debit"]["at"] == nxt.isoformat() + "Z"
+    assert not shown["next_debit"]["skip_requested"]
+    notices.clear()
+    assert drain(nxt - timedelta(hours=49)) == 0
+    assert drain(nxt - timedelta(hours=47)) == 1 and drain(nxt - timedelta(hours=30)) == 0
+    assert codes(notices) == ["preDebitNotice"] and notices[0][2]["at"] == nxt.isoformat() + "Z"
+    assert skip(client, buyer)["at"] == nxt.isoformat() + "Z"  # it can be skipped again
+    monkeypatch.setattr(subscription, "now", lambda: nxt + timedelta(hours=1))
+    after = subscription._after(nxt, {"period_days": 30})
+    assert view(client, buyer)["next_debit"]["at"] == after.isoformat() + "Z"
+    monkeypatch.setattr(subscription, "now", lambda: later)
+    assert client.post("/api/v1/me/subscription/cancel", headers=buyer).status_code == 200
+    assert not sub_row(sub).mandate_live and view(client, buyer)["next_debit"] is None
+
+
+def test_a_later_skip_keeps_the_mandate_paused(client, buyer, notices, monkeypatch):
+    sub = buy(client, buyer)
+    end = sub_row(sub).period_end
+    drain()
+    seen = calls(monkeypatch)
+    skip(client, buyer)
+    monkeypatch.setattr(subscription, "now", lambda: end + timedelta(hours=1))  # before the resume
+    second = skip(client, buyer)
+    assert second["at"] == subscription._after(end, {"period_days": 30}).isoformat() + "Z"
+    drain(end + timedelta(days=1, hours=1))
+    assert "POST resume" not in seen
+
+
+def test_months_and_years_end_on_a_real_day():
+    assert subscription._after(datetime(2027, 1, 31), {"period_days": 30}) == datetime(2027, 2, 28)
+    assert subscription._after(datetime(2027, 12, 5), {"period_days": 30}) == datetime(2028, 1, 5)
+    assert subscription._after(datetime(2028, 2, 29), {"period_days": 365}) == datetime(2029, 2, 28)
+
+
+def test_a_charge_long_after_checkout_still_gets_its_receipt(client, buyer, notices):
+    data = buy(client, buyer, pay=False)
+    with db.session() as s:
+        s.execute(m.Payment.__table__.update().values(created_at=db.now() - timedelta(days=10)))
+        s.commit()
+    charge(client, sub_row(data).provider_ref, 9900, 30)
+    drain()
+    assert codes(notices) == ["paymentReceipt"]
+
+
+def test_deleting_data_needs_a_recent_sign_in(client, buyer, notices, monkeypatch):
+    monkeypatch.setattr(deps, "RECENT_SECONDS", -1)
+    assert client.post(f"{API}/delete-data", headers=buyer).json()["detail"] == "recentSignInNeeded"
+    assert count(DeletionRequest) == 0
+
+
+def test_a_new_account_on_the_same_address_gets_no_second_free_month(client, monkeypatch, plans, notices):
+    first = sign_in(client, monkeypatch)
+    assert client.post(f"{API}/sample", headers=first).status_code == 201
+    with db.session() as s:
+        me = s.get(db.User, uid(client, first))
+        me.phone_hash = keyed_hash("phone:+915555555555")  # added after the month began
+        s.commit()
+        privacy.delete_account(s, me)
+    again = sign_in(client, monkeypatch)
+    assert view(client, again)["sample"]["available"] is False
+    assert client.post(f"{API}/sample", headers=again).json()["detail"] == "sampleUsed"
+    other = sign_in(client, monkeypatch, "second@example.com")
+    with db.session() as s:
+        s.get(db.User, uid(client, other)).phone_hash = keyed_hash("phone:+915555555555")
+        s.commit()
+    assert client.post(f"{API}/sample", headers=other).json()["detail"] == "sampleUsed"
+
+
+def test_editing_birth_details_keeps_what_was_sent(client, buyer, notices):
+    me, pid = uid(client, buyer), row(db.Profile).id
+    month = datetime(2027, 3, 1)
+
+    def event(on):
+        return {"kind": "pd_change", "date": on, "planet": "Jupiter"}
+
+    with db.session() as s:
+        for mid, status, on in (("sent", "sent", 1), ("held", "held", 15), ("wait", "queued", 22)):
+            body = {"events": [event(f"2027-03-{on:02d}")]}
+            s.add(UpdateMessage(id=mid, user_id=me, profile_id=pid, kind="pd_change", dedup_key=mid, lang="mr",
+                                send_on=month.replace(day=on), status=status, data_enc=encrypt(body)))  # fmt: skip
+        used = [f"{contract.Event(**event(f'2027-03-{d:02d}')).key}@2027-03" for d in (1, 15, 22)]
+        s.add(UpdateState(profile_id=pid, user_id=me, checked_on=month, data_enc=encrypt(
+            {"since": "2027-01-01", "used": [*used, "digest@2027-03"]})))  # fmt: skip
+        s.add(UpdateSend(user_id=me, message_id="wait", channel="app", category="marketing"))
+        s.commit()
+    body = {"name": "A", "birth": {**BIRTH, "birth_time": "08:01:00"}, "relation": "self"}
+    assert client.put(f"/api/v1/profiles/{pid}", json=body, headers=buyer).status_code == 200
+    with db.session() as s:
+        assert [r.id for r in s.scalars(select(UpdateMessage))] == ["sent"]
+        assert decrypt(s.get(UpdateState, pid).data_enc)["used"] == [used[0], "digest@2027-03"]  # the sent ones
+        assert s.scalars(select(UpdateSend)).one().status == "skipped"

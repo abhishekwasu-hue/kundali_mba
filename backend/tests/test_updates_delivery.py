@@ -19,12 +19,12 @@ from fastapi.testclient import TestClient
 from sqlalchemy import select
 
 from backend import i18n
-from backend.app import config, db, mail, notify, sms
+from backend.app import config, db, mail, notify, privacy, sms
 from backend.app.main import create_app
 from backend.app.money.models import Entitlement
-from backend.app.security import encrypt, keyed_hash
+from backend.app.security import decrypt, encrypt, keyed_hash, limiter
 from backend.tools import submit_whatsapp_templates
-from backend.updates import compose, contract, delivery, email_providers, push, whatsapp
+from backend.updates import compose, contract, delivery, email_providers, push, subscription, whatsapp
 from backend.updates.models import (
     ChannelState,
     EmailSuppression,
@@ -154,10 +154,10 @@ def meta(client, payload: dict, secret="app-secret"):
     return client.post("/api/v1/webhooks/whatsapp", content=raw, headers={"x-hub-signature-256": signature})
 
 
-def inbound(client, body: str, mid="wamid.in1"):
+def inbound(client, body: str, mid="wamid.in1", sender=PHONE.lstrip("+")):
     payload = fixture("meta_webhooks.json")["text"]
     sent = payload["entry"][0]["changes"][0]["value"]["messages"][0]
-    sent["id"], sent["text"]["body"] = mid, body
+    sent["id"], sent["text"]["body"], sent["from"] = mid, body, sender
     assert meta(client, payload).status_code == 200
 
 
@@ -372,7 +372,8 @@ def test_meta_status_webhooks(client):
     message()
     queue()
     drain()
-    ref = sends()[0].provider_ref
+    ref = "wamid.fake1"  # the provider's own id; only its hash is stored
+    assert sends()[0].provider_ref == delivery.ref_key(ref)
     report(client, ref, "read")
     report(client, ref, "delivered")  # never backwards
     report(client, ref, "read")
@@ -380,14 +381,10 @@ def test_meta_status_webhooks(client):
     message(mid="m2")
     queue("m2")
     drain()
-    report(client, status_ref("m2"), "failed", 131049)
+    report(client, "wamid.fake2", "failed", 131049)
     drain()
     assert status(message_id="m2") == {"whatsapp": "fallback", "app": "sent", "email": "sent"}
     assert one(WhatsAppContact, keyed_hash("phone:" + PHONE)).marketing_retry_after == AT + timedelta(hours=24)
-
-
-def status_ref(mid: str) -> str:
-    return sends(message_id=mid)[0].provider_ref
 
 
 def test_webhooks_are_checked(client):
@@ -435,15 +432,113 @@ def test_a_question_in_the_window_is_answered_and_counted(client, monkeypatch):
     asked = []
     monkeypatch.setattr(contract, "ask_question",
                         lambda s, uid, text, *, key, channel, profile_id=None: asked.append((uid, key)) or "Answer")
+    monkeypatch.setattr(subscription, "quota_of", lambda s, uid: 6)
     free = contract.config()["whatsapp"]["service_free_replies_per_month"]
     key = (keyed_hash("phone:" + PHONE), AT.strftime("%Y-%m"))
     add(WhatsAppUsage(phone_hash=key[0], month=key[1], service_replies=free, charged_replies=0))
     inbound(client, "When will work settle?")
-    inbound(client, "When will work settle?")
-    assert asked == [("u1", "wamid.in1")] and whatsapp.FAKE.posted[0]["text"]["body"] == "Answer"
+    inbound(client, "When will work settle?")  # the same delivery again
+    assert not asked and "YES" in whatsapp.FAKE.posted[0]["text"]["body"]
+    assert "6" in whatsapp.FAKE.posted[0]["text"]["body"]
+    inbound(client, "Yes.", mid="wamid.in2")
+    assert asked == [("u1", "wamid.in1")] and whatsapp.FAKE.posted[1]["text"]["body"] == "Answer"
+    inbound(client, "yes", mid="wamid.in3")  # nothing is waiting for a yes
+    assert len(asked) == 1 and len(whatsapp.FAKE.posted) == 2
     usage = one(WhatsAppUsage, key)
-    assert (usage.service_replies, usage.charged_replies) == (free + 1, 1)
-    assert sends()[0].category == "service" and len(rows(ProviderEvent)) == 1
+    assert (usage.service_replies, usage.charged_replies) == (free + 2, 2)
+    assert sends()[0].category == "service" and len(rows(ProviderEvent)) == 3
+
+
+def test_a_late_yes_confirms_nothing(client, monkeypatch):
+    person()
+    monkeypatch.setattr(subscription, "quota_of", lambda s, uid: 6)
+    inbound(client, "When will work settle?")
+    monkeypatch.setattr(delivery, "now", lambda: AT + timedelta(hours=25))
+    inbound(client, "yes", mid="wamid.in2")
+    assert len(whatsapp.FAKE.posted) == 1
+
+
+def test_replies_are_throttled_but_distress_is_always_answered(client, monkeypatch):
+    person()
+    monkeypatch.setattr(subscription, "quota_of", lambda s, uid: 6)
+    for n in range(8):
+        inbound(client, f"question {n}", mid=f"wamid.t{n}")
+    assert len(whatsapp.FAKE.posted) == contract.config()["whatsapp"]["replies_per_hour"]
+    inbound(client, "I want to kill myself", mid="wamid.care")
+    assert whatsapp.FAKE.posted[-1]["text"]["body"] == i18n.t("careMessage", "en")
+
+
+@pytest.mark.parametrize("text", ["STOP marriage messages", "stop please", "Unsubscribe", "थांबवा आता"])
+def test_a_message_that_opens_with_a_stop_word_is_stop(client, text):
+    person()
+    inbound(client, text)
+    with db.session() as s:
+        assert not contract.has_consent(s, "u1", "whatsapp_updates")
+
+
+def test_repeated_stops_are_confirmed_once(client):
+    person()
+    for n in range(3):
+        inbound(client, "STOP", mid=f"wamid.s{n}")
+    assert len(whatsapp.FAKE.posted) == 1
+    limiter.clear()
+    for n in range(3):  # a number we do not know
+        inbound(client, "STOP", mid=f"wamid.u{n}", sender="910000000009")
+    assert len(whatsapp.FAKE.posted) == 2
+
+
+def test_modules_off_stop_replies_queued_sends_and_the_code_by_whatsapp(client, monkeypatch):
+    person()
+    message()
+    queue()
+    monkeypatch.setattr(subscription, "quota_of", lambda s, uid: 6)
+    with db.session() as s:
+        s.get(db.FeatureFlag, "subscriptions").enabled = False
+        s.commit()
+    inbound(client, "When will work settle?")
+    drain()
+    assert not whatsapp.FAKE.posted and not email_providers.FAKE.sent and set(status().values()) == {"queued"}
+    with db.session() as s:
+        s.get(db.FeatureFlag, "whatsapp").enabled = False
+        s.commit()
+    assert isinstance(sms.get_sms_sender(), sms.LogSender)
+    inbound(client, "STOP", mid="wamid.stop")
+    assert not whatsapp.FAKE.posted
+    with db.session() as s:  # the STOP itself is honoured
+        assert not contract.has_consent(s, "u1", "whatsapp_updates")
+
+
+def test_the_sns_certificate_host_is_that_of_our_topics_region(client):
+    assert email_providers.sns_url("https://sns.ap-south-1.amazonaws.com/x.pem")
+    for url in ("https://sns.us-east-1.amazonaws.com/x.pem", "https://sns.evil.amazonaws.com/x.pem",
+                "http://sns.ap-south-1.amazonaws.com/x.pem"):  # fmt: skip
+        assert not email_providers.sns_url(url)
+
+
+def test_provider_ids_are_kept_only_as_hashes_and_go_with_the_account(client):
+    person()
+    message()
+    queue()
+    drain()
+    report(client, "wamid.fake1", "delivered")
+    inbound(client, "STOP", mid="wamid.HBgMOTEwMDAwMDAwMDAw")
+    add(WhatsAppUsage(phone_hash=keyed_hash("phone:" + PHONE), month="2026-12", service_replies=1,
+                      charged_replies=0))  # fmt: skip
+    for one_send in sends():
+        assert "wamid" not in (one_send.provider_ref or "")
+    assert rows(ProviderEvent) and all("wamid" not in e.event_id and e.user_id == "u1" for e in rows(ProviderEvent))
+    with db.session() as s:
+        privacy.delete_account(s, s.get(db.User, "u1"))
+    assert not rows(ProviderEvent) and not rows(WhatsAppUsage) and not rows(WhatsAppContact)
+
+
+def test_the_emailed_pdf_leaves_out_private_blocks(client):
+    person()
+    message(private=True, pdf=True)
+    with db.session() as s:
+        data = contract.Message.model_validate(decrypt(s.get(UpdateMessage, "m1").data_enc))
+    page = compose.html_of(data)
+    assert "SECRET-HEALTH" not in page and "A steady period for study." in page
 
 
 def signer(monkeypatch):
@@ -470,7 +565,7 @@ def test_ses_bounces_and_complaints_suppress_the_address(client, monkeypatch):
     message()
     queue()
     drain()
-    ref = sends()[0].provider_ref
+    ref = "fake-mail-1"
     make = signer(monkeypatch)
     hashed = email_providers.address_hash(ADDRESS)
 

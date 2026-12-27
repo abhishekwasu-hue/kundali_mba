@@ -78,7 +78,7 @@ def _ses(raw: bytes) -> None:
     except (ValueError, AttributeError):
         return
     with database.session() as s:
-        if delivery.seen(s, "ses", body["MessageId"]):
+        if delivery.seen(s, "ses", body["MessageId"], delivery.owner_of(s, ref)):
             return
         if kind == "Bounce" and note["bounce"].get("bounceType") == "Permanent":
             for one in note["bounce"].get("bouncedRecipients", []):
@@ -132,13 +132,14 @@ def _quality(value: dict) -> str:
 
 def _change(s, field: str, value: dict) -> None:
     for status in value.get("statuses", []):
-        if delivery.seen(s, "meta", f"{status['id']}:{status['status']}"):
+        owner = delivery.owner_of(s, status["id"])
+        if delivery.seen(s, "meta", f"{status['id']}:{status['status']}", owner):
             continue
         errors = status.get("errors") or [{}]
         delivery.delivery_status(s, status["id"], status["status"], str(errors[0].get("code", "")))
         s.commit()
     for message in value.get("messages", []):
-        if delivery.seen(s, "meta", message["id"]):
+        if delivery.seen(s, "meta", message["id"], delivery.user_of(s, message["from"])):
             continue
         sent = message.get("timestamp")
         if sent and (datetime.now(UTC).timestamp() - int(sent)) > contract.config()["whatsapp"]["window_hours"] * 3600:

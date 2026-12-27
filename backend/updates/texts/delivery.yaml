@@ -3,6 +3,26 @@ stopConfirm:
   mr: WhatsApp वरील संदेश बंद केले आहेत. पुन्हा हवे असल्यास अ‍ॅपच्या सेटिंग्जमध्ये सुरू करा.
   hi: WhatsApp पर संदेश बंद कर दिए गए हैं। दोबारा चाहिए तो ऐप की सेटिंग्स में चालू करें।
   en: WhatsApp messages are now off. You can turn them on again in the app settings.
+answerReady:
+  mr: तुमच्या लेखी प्रश्नाचे उत्तर तयार आहे. ते अ‍ॅपमध्ये वाचा.
+  hi: आपके लिखित प्रश्न का उत्तर तैयार है। इसे ऐप में पढ़ें।
+  en: The answer to your written question is ready. Read it in the app.
+confirmQuestion:
+  mr: "हा लेखी प्रश्न म्हणून विचारायचा असल्यास होय असे उत्तर द्या. त्यात तुमचा एक प्रश्न वापरला जाईल (शिल्लक {left})."
+  hi: "इसे लिखित प्रश्न के रूप में पूछना हो तो हाँ लिखकर भेजें। इसमें आपका एक प्रश्न इस्तेमाल होगा (शेष {left})।"
+  en: "To ask this as a written question, reply YES. It uses one of your questions ({left} left)."
+inviteSubject:
+  mr: कुटुंब योजनेचे आमंत्रण
+  hi: पारिवारिक योजना का निमंत्रण
+  en: Family plan invitation
+inviteBody:
+  mr: तुम्हाला कुटुंब योजनेत सहभागी होण्याचे आमंत्रण आले आहे. तपशील पाहून संमती द्यायची की नाही ते ठरवा.
+  hi: आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है। विवरण देखकर तय करें कि सहमति देनी है या नहीं।
+  en: You are invited to join a family plan. Read the details and decide whether to give your consent.
+inviteCode:
+  mr: "संमतीसाठी तुमचा सांकेतांक (१० मिनिटे वैध):"
+  hi: "सहमति के लिए आपका कोड (10 मिनट तक मान्य):"
+  en: "Your code to give consent (valid for 10 minutes):"
 unsubscribeLink:
   mr: हे ईमेल बंद करा
   hi: ये ईमेल बंद करें

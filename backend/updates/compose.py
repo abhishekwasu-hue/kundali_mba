@@ -20,9 +20,9 @@ from backend.app.money.models import Entitlement
 from backend.app.schemas import BirthData
 from backend.app.security import decrypt, encrypt
 from backend.updates import contract, whatsapp
-from backend.updates.contract import LANGS, MESSAGE_KINDS, Message
+from backend.updates.contract import LANGS, MESSAGE_KINDS, Event, Message
 from backend.updates.messages import Writer, disclaimer, validate
-from backend.updates.models import UpdateMessage, UpdateState, UpdateTemplate
+from backend.updates.models import UpdateMessage, UpdateSend, UpdateState, UpdateTemplate
 from backend.updates.planner import month_end, plan_month
 from engine import BirthInput, compute_chart
 
@@ -224,12 +224,37 @@ def run_one(db: Session, at: datetime | None = None) -> bool:
     return True
 
 
+# -- changed birth details ----------------------------------------------------------------------------------
+
+
+def forget_unsent(db: Session, profile_id: str) -> None:
+    """The birth details changed: what was not yet sent is composed again. What was sent stays, with the planner's
+    memory of it, so that the month's cap is not opened again and nothing goes twice."""
+    state = db.get(UpdateState, profile_id)
+    unsent = db.scalars(select(UpdateMessage).where(UpdateMessage.profile_id == profile_id,
+                                                    UpdateMessage.status != "sent")).all()  # fmt: skip
+    freed = set()
+    for message in unsent:
+        data = decrypt(message.data_enc)
+        month = f"{message.send_on:%Y-%m}"
+        freed |= {f"{Event(**e).key}@{month}" for e in data.get("events", [])}
+        if message.send_on.day == contract.config()["messages"]["digest_day"]:
+            freed.add(f"digest@{month}")
+        db.execute(update(UpdateSend).where(UpdateSend.message_id == message.id, UpdateSend.status == "queued")
+                   .values(status="skipped", error="birthChanged", params_enc=None))  # fmt: skip
+        db.delete(message)
+    if state:
+        memory = decrypt(state.data_enc)
+        memory["used"] = [k for k in memory["used"] if k not in freed]
+        state.data_enc = encrypt(memory)
+
+
 # -- the birthday PDF (S2.6) -----------------------------------------------------------------------------------
 
 
 def html_of(message: Message) -> str:
     body = [f"<h1>{html.escape(message.title)}</h1>"]
-    for b in message.blocks:
+    for b in (b for b in message.blocks if not b.private):  # the PDF leaves by email (S2.3)
         if b.heading:
             body.append(f"<h2>{html.escape(b.heading)}</h2>")
         source = f" <small>({html.escape(b.source)})</small>" if b.source else ""

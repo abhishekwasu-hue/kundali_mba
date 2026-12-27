@@ -149,12 +149,11 @@ def unsubscribe_headers(user_id: str, scope: str) -> dict[str, str] | None:
 
 # -- Amazon SNS ------------------------------------------------------------------------------------------------------
 
-SNS_HOST = re.compile(r"sns\.[a-z0-9-]+\.amazonaws\.com")
-
-
 def sns_url(value: str) -> bool:
-    parts = urllib.parse.urlsplit(value)
-    return parts.scheme == "https" and bool(SNS_HOST.fullmatch(parts.netloc))
+    """Amazon SNS in the region of our own topic, and nothing else under amazonaws.com."""
+    parts, arn = urllib.parse.urlsplit(value), get_settings().ses_sns_topic_arn.split(":")
+    region = arn[3] if len(arn) == 6 else ""
+    return bool(region) and parts.scheme == "https" and parts.netloc == f"sns.{region}.amazonaws.com"
 
 
 def fetch(url: str) -> bytes:

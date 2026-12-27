@@ -76,12 +76,15 @@ from backend.app.upload.models import KundliUpload
 from backend.app.vastu import privacy as vastu
 from backend.updates.contract import config as updates_config
 from backend.updates.models import (
+    FreeSample,
     ProfileMember,
     ProviderEvent,
     RenewalCycle,
     UpdateMessage,
     UpdateSend,
     UpdateState,
+    WhatsAppContact,
+    WhatsAppUsage,
     WrittenQuestion,
 )
 
@@ -284,6 +287,18 @@ def wipe_report_orders(db: Session, *where) -> None:
     drop_report_orders(db, *where)
 
 
+def _forget_updates(db: Session, user: User) -> None:
+    """Phone hashes and provider message ids go. What stays, as a keyed hash, is that the free month was taken."""
+    from backend.updates.subscription import claim_sample  # it uses this module
+
+    if db.get(FreeSample, user.id):
+        claim_sample(db, user)
+    numbers = set(db.scalars(select(WhatsAppContact.phone_hash).where(WhatsAppContact.user_id == user.id)))
+    numbers |= {user.phone_hash} - {None}
+    db.execute(delete(WhatsAppUsage).where(WhatsAppUsage.phone_hash.in_(numbers)))
+    db.execute(delete(ProviderEvent).where(ProviderEvent.user_id == user.id))
+
+
 def delete_account(db: Session, user: User) -> int:
     """Delete everything now. Consents stay under a random key for the legal period; costs lose their link."""
     user_id = user.id
@@ -295,6 +310,7 @@ def delete_account(db: Session, user: User) -> int:
     from backend.app.consult.privacy import forget  # it reads the money models through this module
 
     forget(db, user_id)
+    _forget_updates(db, user)
     from backend.app.staff.support import close_all_of
 
     close_all_of(db, user_id)
