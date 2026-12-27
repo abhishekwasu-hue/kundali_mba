@@ -1,6 +1,7 @@
-"""KP, a separate system, after the remedies (change order 14, D1.17). ctx.settings may carry "report_time" (ISO 8601;
-without a zone it is local to the place), "kp_ayanamsa" (the configured ayanamsa, "kp" by default) and "report_place" ({latitude, longitude, utc_offset_minutes}) for the
-ruling planets; the defaults are local noon of `as_of` at the birth place."""
+"""KP, a separate system, after the remedies (change order 14, D1.17). ctx.settings may carry:
+"kp_ayanamsa", the configured ayanamsa ("kp" by default); "report_time" (ISO 8601; without a zone it is local to the
+place) and "report_place" ({latitude, longitude, utc_offset_minutes}) for the ruling planets, whose defaults are local
+noon of `as_of` at the birth place."""
 
 from datetime import datetime, time, timedelta, timezone
 

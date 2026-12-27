@@ -57,7 +57,7 @@ def _nutation(jd: float) -> tuple[float, float]:
 
 
 def placidus(jd_ut: float, lat: float, lon: float, ayanamsa: str = AYANAMSA) -> list[float]:
-    """The twelve Placidus cusps, sidereal in `ayanamsa`. The sidereal time is recovered from the adapter's midheaven."""
+    """The twelve Placidus cusps, sidereal in `ayanamsa`; the sidereal time comes from the adapter's midheaven."""
     eph = get_ephemeris()
     asc, mc = eph.angles(jd_ut, lat, lon, ayanamsa)
     t = (jd_ut - 2451545.0) / 36525
