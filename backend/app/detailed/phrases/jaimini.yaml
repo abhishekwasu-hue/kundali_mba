@@ -1,0 +1,25 @@
+title: {mr: जैमिनी विचार, hi: जैमिनी विचार, en: Jaimini}
+intro:
+  - {mr: "जैमिनी पद्धतीतील चर कारक, कारकांश आणि आरूढ पदे येथे आहेत.", hi: "जैमिनी पद्धति के चर कारक, कारकांश और आरूढ़ पद यहाँ हैं।", en: "The chara karakas, Karakamsha and arudha padas of the Jaimini method are here."}
+  - {mr: "ही पाराशरी विचाराला पूरक अशी दुसरी दृष्टी आहे.", hi: "यह पाराशरी विचार के साथ देखी जाने वाली दूसरी दृष्टि है।", en: "It is a second view, read alongside the Parashari one."}
+karakas: {mr: चर कारक, hi: चर कारक, en: Chara karakas}
+karaka: {mr: कारक, hi: कारक, en: Karaka}
+planet: {mr: ग्रह, hi: ग्रह, en: Planet}
+sign: {mr: रास, hi: राशि, en: Sign}
+house: {mr: स्थान, hi: भाव, en: House}
+degree: {mr: अंश, hi: अंश, en: Degree}
+karakamsha: {mr: कारकांश आणि स्वांश, hi: कारकांश और स्वांश, en: Karakamsha and Swamsha}
+basis: {mr: "आधार: आत्मकारकाची नवमांश रास हा कारकांश. ती लग्न धरून राशी कुंडलीतील ग्रह पहिल्या आकृतीत आणि नवमांशातील ग्रह दुसऱ्या आकृतीत (स्वांश) दिले आहेत.", hi: "आधार: आत्मकारक की नवांश राशि कारकांश है। उसे लग्न मानकर पहले चित्र में राशि कुंडली के ग्रह और दूसरे (स्वांश) में नवांश के ग्रह दिए गए हैं।", en: "Basis: Karakamsha is the Atmakaraka's Navamsa sign. With it as lagna, the first chart shows the planets of the birth chart (D1) and the second (Swamsha) those of the Navamsa (D9)."}
+chart_d1: {mr: कारकांश (राशी कुंडलीतील ग्रह), hi: कारकांश (राशि कुंडली के ग्रह), en: Karakamsha (D1 planets)}
+chart_d9: {mr: स्वांश (नवमांशातील ग्रह), hi: स्वांश (नवांश के ग्रह), en: Swamsha (D9 planets)}
+sign_row: {mr: कारकांश रास, hi: कारकांश राशि, en: Karakamsha sign}
+from_d1: {mr: राशी कुंडलीतील लग्नापासून स्थान, hi: राशि कुंडली के लग्न से भाव, en: House from the D1 lagna}
+from_d9: {mr: नवमांश लग्नापासून स्थान, hi: नवांश लग्न से भाव, en: House from the D9 lagna}
+arudhas: {mr: आरूढ पदे, hi: आरूढ़ पद, en: Arudha padas}
+pada: {mr: पद, hi: पद, en: Pada}
+upapada: {mr: "A{n} (उपपद)", hi: "A{n} (उपपद)", en: "A{n} (Upapada)"}
+arudha_lagna: {mr: "A{n} (आरूढ लग्न)", hi: "A{n} (आरूढ़ लग्न)", en: "A{n} (Arudha Lagna)"}
+no_time: {mr: "आरूढ पदे लग्नावरून काढतात, म्हणून जन्मवेळेशिवाय ती दिलेली नाहीत.", hi: "आरूढ़ पद लग्न से निकलते हैं, इसलिए जन्म समय के बिना नहीं दिए गए।", en: "Arudha padas are counted from the lagna, so they are not given without a birth time."}
+results: {mr: ग्रंथातील फले, hi: ग्रंथ के फल, en: Results in the text}
+no_results: {mr: "या स्थितींसाठी मूळ ग्रंथात पडताळलेला नियम आमच्या संग्रहात नाही.", hi: "इन स्थितियों के लिए मूल ग्रंथ से जाँचा गया नियम हमारे संग्रह में नहीं है।", en: "Our library holds no rule checked against the text for these placements."}
+source: {mr: "{work} अध्याय {chapter}, श्लोक {verses}", hi: "{work} अध्याय {chapter}, श्लोक {verses}", en: "{work} ch. {chapter}, v. {verses}"}

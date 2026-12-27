@@ -1,0 +1,27 @@
+title: {mr: मुख्य कुंडल्या, hi: मुख्य कुंडलियाँ, en: Main charts}
+intro:
+  - {mr: "लग्न, चंद्र आणि नवमांश कुंडली, तसेच ग्रहस्थितीचा तक्ता येथे आहे.", hi: "लग्न, चंद्र और नवांश कुंडली तथा ग्रह स्थिति की तालिका यहाँ है।", en: "The lagna, Moon and Navamsa charts and the table of planets are here."}
+  - {mr: "पुढील सर्व विभाग याच स्थितीवर आधारित आहेत.", hi: "आगे के सभी खंड इसी स्थिति पर आधारित हैं।", en: "The later sections rest on these positions."}
+d1: {mr: लग्न कुंडली, hi: लग्न कुंडली, en: Lagna chart}
+moon: {mr: चंद्र कुंडली, hi: चंद्र कुंडली, en: Moon chart}
+d9: {mr: नवमांश कुंडली, hi: नवांश कुंडली, en: Navamsa chart}
+planets: {mr: ग्रहस्थिती, hi: ग्रह स्थिति, en: Planet positions}
+birth_time: {mr: जन्मवेळेबद्दल सूचना, hi: जन्म समय के बारे में सूचना, en: A note on your birth time}
+no_time: {mr: "जन्मवेळ माहीत नसल्याने लग्न आणि स्थाने चंद्रराशीपासून मोजली आहेत; लग्न कुंडली दिलेली नाही.", hi: "जन्म समय ज्ञात न होने से भाव चंद्र राशि से गिने गए हैं; लग्न कुंडली नहीं दी गई है।", en: "Without a birth time, houses are counted from the Moon sign and no lagna chart is given."}
+columns:
+  - {mr: ग्रह, hi: ग्रह, en: Planet}
+  - {mr: रास, hi: राशि, en: Sign}
+  - {mr: अंश, hi: अंश, en: Degree}
+  - {mr: नक्षत्र-चरण, hi: नक्षत्र-चरण, en: Nakshatra-pada}
+  - {mr: नक्षत्र स्वामी, hi: नक्षत्र स्वामी, en: Star lord}
+  - {mr: उपस्वामी, hi: उपस्वामी, en: Sub lord}
+  - {mr: स्थान, hi: भाव, en: House}
+  - {mr: स्वामी असलेली स्थाने, hi: जिन भावों का स्वामी, en: Lord of}
+  - {mr: बलस्थिती, hi: बल स्थिति, en: Dignity}
+  - {mr: वक्री / अस्त, hi: वक्री / अस्त, en: Retrograde / combust}
+  - {mr: नवमांश रास, hi: नवांश राशि, en: D9 sign}
+marks:
+  retrograde: {mr: (व), hi: (व), en: (R)}
+  combust: {mr: (अ), hi: (अ), en: (C)}
+  exalted: {mr: ↑, hi: ↑, en: ↑}
+  debilitated: {mr: ↓, hi: ↓, en: ↓}

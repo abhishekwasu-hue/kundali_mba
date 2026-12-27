@@ -86,7 +86,10 @@ def dig(planet: str, longitude: float, asc: float, mc: float) -> float:
         "sun": mc + 180, "mars": mc + 180, "jupiter": asc + 180, "mercury": asc + 180,
         "moon": mc, "venus": mc, "saturn": asc,
     }  # fmt: skip
-    return separation(longitude, powerless[planet]) / 3
+    value = separation(longitude, powerless[planet]) / 3
+    if not 0 <= value <= 60:  # guard of change order 14 D2.8: an arc folded to 180, so never above 60
+        raise ValueError(f"dig bala of {planet} is {value}, outside 0..60")
+    return value
 
 
 def ayana(planet: str, declination: float) -> float:

@@ -4879,4 +4879,101 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pastAvailableNone => 'अभी किसी वर्ग कुंडली पर सहमति नहीं है।';
+
+  @override
+  String get reportDetailed => 'विस्तृत जन्मपत्रिका';
+
+  @override
+  String get reportDetailedAbout =>
+      'पूरी पत्रिका: सभी वर्ग कुंडलियाँ, बल, दशा, जैमिनी और भावानुसार विवेचन, संदर्भ सहित।';
+
+  @override
+  String get dpContents => 'विषय सूची';
+
+  @override
+  String get dpWhatTells => 'यह पन्ना क्या बताता है';
+
+  @override
+  String get dpSeparateSystem => 'यह अलग पद्धति है; पिछले पाराशरी विश्लेषण से अलग पढ़ें।';
+
+  @override
+  String get dpSupports => 'पक्ष में';
+
+  @override
+  String get dpWeakens => 'विपक्ष में';
+
+  @override
+  String get dpNet => 'कुल मिलाकर';
+
+  @override
+  String get dpMet => 'सहारा';
+
+  @override
+  String get dpPartly => 'मिला-जुला';
+
+  @override
+  String get dpNotMet => 'ध्यान दें';
+
+  @override
+  String get dpGood => 'अनुकूल';
+
+  @override
+  String get dpMixed => 'मिश्रित';
+
+  @override
+  String get dpCare => 'ध्यान रखें';
+
+  @override
+  String get dpToneGood => 'बलवान';
+
+  @override
+  String get dpToneMid => 'मध्यम';
+
+  @override
+  String get dpToneLow => 'कम बल';
+
+  @override
+  String get dpRefMark => 'आवश्यक न्यूनतम';
+
+  @override
+  String get dpSource => 'संदर्भ';
+
+  @override
+  String get dpRetro => 'वक्री';
+
+  @override
+  String get dpCombust => 'अस्त';
+
+  @override
+  String get dpExalted => 'उच्च';
+
+  @override
+  String get dpDebilitated => 'नीच';
+
+  @override
+  String get dpLagnaShort => 'ल';
+
+  @override
+  String get dpChartStyle => 'कुंडली की शैली';
+
+  @override
+  String get dpNorth => 'उत्तर भारतीय';
+
+  @override
+  String get dpSouth => 'दक्षिण भारतीय';
+
+  @override
+  String get dpEast => 'पूर्वी भारतीय';
+
+  @override
+  String get dpIncludeKp => 'के.पी. भाग जोड़ें';
+
+  @override
+  String get dpIncludeLalKitab => 'लाल किताब भाग जोड़ें';
+
+  @override
+  String get dpOpenReport => 'रिपोर्ट पढ़ें';
+
+  @override
+  String get dpMore => 'विस्तार से';
 }

@@ -1,0 +1,9 @@
+# Lal Kitab rule records (change order 14, D1.17). The text of Pt. Roop Chand Joshi's volumes is in copyright to the
+# end of 2042: nothing from it is committed here. These are the empty slots; the filled file (own-words paraphrase,
+# edition, page) is kept outside the repository and read from LALKITAB_SOURCE_DIR.
+- {id: lk.planet_in_house, status: pending source, edition: null, page: null, condition: null, result: null, remedy: null}
+- {id: lk.sleeping_planets, status: pending source, edition: null, page: null, condition: null, result: null, remedy: null}
+- {id: lk.sleeping_houses, status: pending source, edition: null, page: null, condition: null, result: null, remedy: null}
+- {id: lk.rin, status: pending source, edition: null, page: null, condition: null, result: null, remedy: null}
+- {id: lk.varshphal, status: pending source, edition: null, page: null, condition: null, result: null, remedy: null}
+- {id: lk.remedies, status: pending source, edition: null, page: null, condition: null, result: null, remedy: null}

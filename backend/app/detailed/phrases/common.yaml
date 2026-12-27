@@ -1,0 +1,22 @@
+net_both: {mr: "आधार आणि लक्ष देण्याच्या बाबी दोन्ही आहेत; नियमित कृतीने आधार वाढवा.", hi: "सहारा और ध्यान देने की बातें दोनों हैं; नियमित कर्म से सहारा बढ़ाएँ।", en: "There is both support and something to tend; steady action builds on the support."}
+net_good: {mr: "वाचलेल्या नियमांनुसार आधार अधिक आहे; त्याचा कामात उपयोग करा.", hi: "पढ़े गए नियमों के अनुसार सहारा अधिक है; इसे काम में लगाएँ।", en: "The rules read here lean to support; put it to work."}
+net_care: {mr: "येथे नियोजन आणि सातत्य उपयोगी ठरेल.", hi: "यहाँ योजना और निरंतरता उपयोगी रहेगी।", en: "Planning and steadiness serve you here."}
+net_none: {mr: "या स्थितीसाठी ग्रंथातील विशिष्ट नियम लागू झाला नाही.", hi: "इस स्थिति के लिए ग्रंथ का कोई विशेष नियम लागू नहीं हुआ।", en: "No specific rule of the sources applies to this position."}
+planet: {mr: "ग्रह", hi: "ग्रह", en: "Planet"}
+house: {mr: "भाव", hi: "भाव", en: "House"}
+sign: {mr: "राशी", hi: "राशि", en: "Sign"}
+dignity: {mr: "बल-स्थिती", hi: "बल-स्थिति", en: "Dignity"}
+start: {mr: "सुरुवात", hi: "आरंभ", en: "From"}
+end: {mr: "समाप्ती", hi: "समाप्ति", en: "To"}
+period: {mr: "कालावधी", hi: "अवधि", en: "Period"}
+none: {mr: "नाही", hi: "नहीं", en: "none"}
+# words of the source lines, put into the reader's language (longest first)
+source_words:
+  - {en: "(method, paraphrased)", mr: "(पद्धत, स्वतःच्या शब्दांत)", hi: "(पद्धति, अपने शब्दों में)"}
+  - {en: "remedy verses of the chapter", mr: "अध्यायातील उपाय श्लोक", hi: "अध्याय के उपाय श्लोक"}
+  - {en: "slokas on the 12 houses", mr: "बारा भावांवरील श्लोक", hi: "बारह भावों के श्लोक"}
+  - {en: "K. S. Krishnamurti, KP Readers", mr: "के. एस. कृष्णमूर्ती, केपी रीडर्स", hi: "के. एस. कृष्णमूर्ति, केपी रीडर्स"}
+  - {en: "Tajika Neelakanthi", mr: "ताजिक नीलकंठी", hi: "ताजिक नीलकंठी"}
+  - {en: "(muntha results)", mr: "(मुंथा फल)", hi: "(मुंथा फल)"}
+  - {en: "(year lord)", mr: "(वर्षेश)", hi: "(वर्षेश)"}
+  - {en: "(ashtakavarga)", mr: "(अष्टकवर्ग)", hi: "(अष्टकवर्ग)"}

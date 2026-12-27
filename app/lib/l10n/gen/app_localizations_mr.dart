@@ -4880,4 +4880,100 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get pastAvailableNone => 'अजून कोणत्याही वर्ग कुंडलीवर एकमत नाही.';
+
+  @override
+  String get reportDetailed => 'विस्तृत जन्मपत्रिका';
+
+  @override
+  String get reportDetailedAbout => 'संपूर्ण पत्रिका: सर्व वर्ग कुंडल्या, बल, दशा, जैमिनी आणि घरनिहाय वाचन, संदर्भासह.';
+
+  @override
+  String get dpContents => 'अनुक्रमणिका';
+
+  @override
+  String get dpWhatTells => 'हे पान काय सांगते';
+
+  @override
+  String get dpSeparateSystem => 'ही स्वतंत्र पद्धती आहे; मागील पाराशरी विश्लेषणापेक्षा वेगळी वाचावी.';
+
+  @override
+  String get dpSupports => 'पूरक';
+
+  @override
+  String get dpWeakens => 'विरोधी';
+
+  @override
+  String get dpNet => 'एकूण';
+
+  @override
+  String get dpMet => 'आधार';
+
+  @override
+  String get dpPartly => 'संमिश्र';
+
+  @override
+  String get dpNotMet => 'लक्ष द्या';
+
+  @override
+  String get dpGood => 'अनुकूल';
+
+  @override
+  String get dpMixed => 'मिश्र';
+
+  @override
+  String get dpCare => 'काळजी घ्या';
+
+  @override
+  String get dpToneGood => 'बलवान';
+
+  @override
+  String get dpToneMid => 'मध्यम';
+
+  @override
+  String get dpToneLow => 'कमी बल';
+
+  @override
+  String get dpRefMark => 'आवश्यक किमान';
+
+  @override
+  String get dpSource => 'संदर्भ';
+
+  @override
+  String get dpRetro => 'वक्री';
+
+  @override
+  String get dpCombust => 'अस्त';
+
+  @override
+  String get dpExalted => 'उच्च';
+
+  @override
+  String get dpDebilitated => 'नीच';
+
+  @override
+  String get dpLagnaShort => 'ल';
+
+  @override
+  String get dpChartStyle => 'कुंडलीची पद्धत';
+
+  @override
+  String get dpNorth => 'उत्तर भारतीय';
+
+  @override
+  String get dpSouth => 'दक्षिण भारतीय';
+
+  @override
+  String get dpEast => 'पूर्व भारतीय';
+
+  @override
+  String get dpIncludeKp => 'के.पी. विभाग जोडा';
+
+  @override
+  String get dpIncludeLalKitab => 'लाल किताब विभाग जोडा';
+
+  @override
+  String get dpOpenReport => 'अहवाल वाचा';
+
+  @override
+  String get dpMore => 'सविस्तर';
 }

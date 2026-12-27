@@ -114,7 +114,8 @@ def _semaphore() -> threading.BoundedSemaphore:
     return _slots
 
 
-def html_to_pdf(html: str) -> bytes:
+def html_to_pdf(html: str, outline: bool = False) -> bytes:
+    """`outline` adds PDF bookmarks from the headings (and tags the file)."""
     options = {}
     if path := get_settings().chromium_path:
         options["executable_path"] = path
@@ -124,7 +125,8 @@ def html_to_pdf(html: str) -> bytes:
             page = browser.new_page(java_script_enabled=False)
             page.route("**/*", lambda route: route.abort())  # everything is inline; nothing may be fetched
             page.set_content(html, wait_until="load")
-            return page.pdf(format="A4", print_background=True, prefer_css_page_size=True)
+            return page.pdf(format="A4", print_background=True, prefer_css_page_size=True, outline=outline,
+                            tagged=outline or None)
         finally:
             browser.close()
 

@@ -433,3 +433,67 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B473 | Business answers also print the older dated windows of the question type, which carry the running Antardasha's reading but not one for every date in them (C3.7). | Kept; the phase and window tables under the answer give the Antardasha of each date. | Owner. |
 | B474 | C3.5 speaks of experience and results; the form asks only for years of experience. | 5 years or more shortens the preparation stage (config/career.yaml). | Owner. |
 | B475 | Size advice when the Antardasha is favourable but the trade verdict is weak. | Hold the size. | Owner and astrologer. |
+
+## Change order 14: strength, friendships, ashtakavarga
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B480 | Bhava drishti bala (ch. 27 v. 29): "add that Grah's Drik Bal also" for Jupiter and Mercury. | A quarter of the other aspects (benefic plus, malefic minus) and the whole of Jupiter's and Mercury's (B.V. Raman). | Astrologer. |
+| B481 | Bhava dig bala: Cancer cusps. The text measures Cancer with Scorpio from the lagna; common software counts Cancer as watery (from the 10th). Which half of Capricorn and Sagittarius. | The text as read: Cancer from the lagna; halves at 15 degrees. | Astrologer. |
+| B482 | Bhava bala v. 30-31: occupants and rising signs. | Occupants by Sripati bhava; "dual signs" (Gemini, Virgo, Sagittarius, Pisces) for twilight, twilight being 24 minutes either side of sunrise or sunset. | Astrologer. |
+| B483 | Sputa drishti special aspects: ch. 26 v. 9-12 as translated differs from the Shadbala function already in use (for example Saturn between 60 and 90 degrees). | The existing function is reused unchanged, so tables and Shadbala agree. | Astrologer. |
+| B484 | Ekadhipatya (ch. 68): one sign occupied, the empty one larger; do Rahu and Ketu occupy. | The empty sign keeps the excess (as printed; PyJHora copies the occupied number). Only the seven planets occupy. | Astrologer. |
+| B485 | Rasimana of Virgo and Capricorn: the chapter's prose and chart disagree. | The chart: Virgo 6, Capricorn 5 (PyJHora's default uses 5 for Virgo). | Astrologer. |
+| B486 | Lagna's own ashtakavarga (ch. 67 v. 1 includes it in the reductions). | Not computed; the engine has the seven planets' BAV only. | Owner. |
+| B487 | SAV bands: ch. 72 says "more than 30"; the existing report counts 30 as strong. | The existing limits (30 or more, 25-29, below 25). | Owner. |
+| B488 | Jagradadi (ch. 45 v. 5): friendship used. | Natural relationship, the dignity the engine already gives. | Astrologer. |
+| B489 | Verse numbers of chapters 27, 28, 45 and 72 follow the online Santhanam-numbered text; other editions number them differently. | Cited as read there. | Astrologer. |
+## Change order 14: Sade Sati, transits, Varshaphal, KP, Lal Kitab, birth factors
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B500 | KP ayanamsa, node and house method. | The engine's "kp" value (within 1 arcsecond of the Swiss Ephemeris "Krishnamurti" mode); Placidus; mean or true node as the chart is set; no 249-number horary input. | Astrologer. |
+| B501 | KP significators of Rahu and Ketu (they act for their sign lord and joined planets). | Nodes are given the same four levels as other planets; no agency rule is added. | Astrologer. |
+| B502 | Ruling planets: time and place; sub lords included? | Local noon of the report date at the birth place unless `report_time` / `report_place` are set; day, Moon sign and star, lagna sign and star lords only. | Owner: should the app send the viewing time? |
+| B503 | Gochara vedha: do Rahu and Ketu obstruct or suffer vedha? | They obstruct as any planet; they have no vedha places of their own (Phaladeepika 26.2 gives only their favourable places). Favourable places for all planets are judged from the Moon. | Astrologer. |
+| B504 | Tajika muntha and year lord results. | Muntha helps in houses 1, 2, 3, 5, 9, 10, 11 and asks preparation in 4, 6, 7, 8, 12; written from memory of Tajika Neelakanthi, verse numbers not checked. | Astrologer. |
+| B505 | Lal Kitab: pakka ghar table, sleeping planets and houses, rin conditions, varshphal year chart. | Pakka ghar as commonly published, not checked; the others are not computed. The section stays hidden. | Owner input: source pages (edition and page), placed in the folder named by `LALKITAB_SOURCE_DIR`. |
+| B506 | Birth factors of BPHS 85-94: Sankranti window, eclipse visibility, Tithi Kshaya, Krishna Chaturdashi parts. | Sankranti: the Sun changes sign on the local birth date. Eclipse: the discs or the shadow overlap at the birth moment, anywhere on Earth. Kshaya: the birth tithi holds no sunrise. | Astrologer. |
+| B507 | Birth factors not judged: parents' or siblings' nakshatra, sibling order, delivery, Yamaghant, Dagdha yoga, Pata; BPHS 94.10-13 (effects on in-laws by the bride's or groom's nakshatra). | Not computed; the in-law statements are left out as fear wording. | Owner and astrologer. |
+| B508 | KP Readers page references. | Rules are our own words with the work named, no page. | Owner. |
+| B509 | Ages past the ephemeris (births after about 2045 or before 1853). | The Saturn list stops at the data's edge and the section says so. | No action expected. |
+| B520 | P14: BPHS ch.12-23 and ch.9 verses on death, lifespan, illness, loss of spouse or children, and similar are in the source. | No record is written for them (KUNDLI_RULES). Ch.19 (8th house) is about lifespan, so house 8 has no ch.19 record (bhava-lord and planet records still show); houses 6 and 12 carry fewer results. | Owner and astrologer. |
+| B521 | P14: detailed rule records paraphrase OCR English translations (archive.org BPHS Santhanam, Saravali Santhanam, Phaladeepika V. S. Sastri); Sanskrit was not checked, and the Marathi/Hindi are new. | Status "read" means the translation was read. | Astrologer and language reviewer. |
+| B522 | P14: Phaladeepika ch.8 pages for the Sun in houses 1-7 are unreadable in the scan. | Saravali ch.30 is used for those seven and cited as such. Saravali gives no planet-in-sign results for Rahu and Ketu, so none are written. | Astrologer. |
+| B523 | P14: dasha and birth-condition remedies are given per chapter, not per sub-period, and costly items (idols, cows, gold) are left out. | Kept. | Owner. |
+## PROMPT 14: detailed patrika (product, cover, basic, charts, vargas, Jaimini, glossary)
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B550 | What does the detailed patrika cost? | `price_paise: null` and `paid_reports` is off, so nobody can buy it yet. | Owner. |
+| B551 | Ghatak chakra and the "favourable" numbers, days, colours and stones (D1 item 2). | Both left out: the repository has no cited source for either. | Owner or astrologer: give an edition and page. |
+| B552 | Varga significations: the change order says BPHS ch. 6; the Santhanam text gives them in ch. 7 v. 1-8. | Cited as ch. 7 v. 1-8, in our own words ("evil effects" of D30 worded as unfavourable results). | Astrologer. |
+| B553 | Karakamsha and Swamsha can be drawn in more than one way. | Karakamsha = the Atmakaraka's D9 sign taken as lagna over D1 planets; Swamsha = the same lagna over D9 planets; both houses (from D1 and D9 lagna) are stated. | Astrologer. |
+| B554 | The sub lord in the planet table: which ayanamsa? | The report's own (Lahiri by default), in Vimshottari proportions; the KP section uses its own setting. | Astrologer. |
+| B555 | Editions of the works in the sources list. | BPHS in R. Santhanam's translation; for the others the author only, with each rule's own source line. | Owner: give editions. |
+| B556 | Varga charts without a birth time. | Drawn from the Moon's sign in each varga and marked provisional. | Owner. |
+| B557 | A rule id that only the new rule library knows, before that library is merged. | The validator lets unknown ids through and logs a warning until `detailed.rules` exists. | Engineering, at merge. |
+| B570 | Detailed patrika: the contract does not say whether `points` of a chart block are listed by house or by sign. | By house, the first entry being the lagna's sign (as the existing SAV chart); PDF and app draw them so. | Section builders. |
+| B571 | Detailed patrika: names of the order options. | The app sends `chart_style`, `kp`, `lalkitab` at the top level of `POST /reports/orders`. | Route author. |
+| B572 | Debilitation is not a flag of the chart data, yet D3.3 asks for its mark. | The renderer and the app derive it from the sign (seventh from exaltation; nodes per BPHS ch.47). | Astrologer. |
+| B573 | Retrograde and combust marks on detailed charts. | Letters in brackets as elsewhere (R)(C); exalted is an up arrow, debilitated a down arrow, unlike the existing report's (+). | Owner. |
+| B574 | The PDF contents list has no page numbers (Chromium cannot print the target page). | Clickable entries and PDF bookmarks only. | Owner. |
+| B590 | The review pack asks for 10 sample patrikas per language with screenshots, but thirty PDFs would add about 100 MB to the repository. | One PDF per language and reduced desktop and phone screenshots of the top of each section are committed (about 18 MB); `python tools/export_detailed_samples.py --all <folder>` writes all thirty outside the repository. | Owner. |
+| B591 | The first full samples were 100 to 104 pages; the change order asks for 55 to 70. | Long tables and dasha results are set in small print (about 8.6 pt in English, 9.6 pt in Marathi and Hindi), in columns where they fit; a sentence that repeats (table caption, closing line, mark key) is printed once. Nothing the change order lists is left out. Full-life samples are 55 to 80 pages. | Owner: say if the small print should be larger (that adds pages). |
+| B592 | D1.14 asks for one page per house, which leaves some house pages less than half full. | Kept one page per house; a house with more than five results is set in small print so that it stays on its page. | Owner. |
+| B593 | A yoga the engine reports as cancelled (for example Shakata with the Moon in a kendra): partly formed or not formed? | Not formed, with no result text; only a yoga that is present but weak is shown as partly formed. | Astrologer. |
+## Change order 14: review
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B600 | D1.9 asks for "met / partly / not met" on a claim. Every sentence listed already applies to the chart, so "Not met" (mr "does not apply") read as if the care results did not apply. | The badge names the lean: Supportive / Both sides / Needs care. The stored status keys are unchanged. | Owner. |
+| B601 | Phaladeepika's verses on Venus and Rahu in some houses speak of other partners. | Worded as trust in close relationships, not faithfulness. | Astrologer. |
+| B602 | BPHS 84 and the dasha chapters name mantra counts and daan; KUNDLI_RULES section 3 allows these only in the "Positive practices" block, D1.16 asks for them here. | Kept as the change order asks, as optional, with the health caution on fasting. | Owner. |
+| B603 | KP ruling planets (see B502): which moment? | The moment the order was made, at the birth place; a document built without an order uses local noon. | Owner. |
+| B604 | Placidus cusps are not defined inside the polar circles; births there get clipped cusps, with no note. | Not handled; no listed city is that far north. | Engineering / owner. |
+| B605 | Bhava bala totals have no independent oracle (PyJHora counts differently), and the dasha and house rule conditions were not checked verse by verse in this review. | Parts are tested against their definitions. | Astrologer. |

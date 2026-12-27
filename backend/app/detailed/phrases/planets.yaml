@@ -1,0 +1,16 @@
+title: {mr: "ग्रहानुसार विश्लेषण", hi: "ग्रह-वार विश्लेषण", en: "Planet by planet"}
+intro1: {mr: "प्रत्येक ग्रहाची राशी, भाव, बल-स्थिती आणि ग्रंथोक्त फळ.", hi: "हर ग्रह की राशि, भाव, बल-स्थिति और ग्रंथोक्त फल।", en: "Each planet's sign, house, dignity and the cited results."}
+intro2: {mr: "राहू-केतूसाठी राशिफळ ग्रंथात येथे घेतलेले नाही.", hi: "राहु-केतु के लिए राशिफल यहाँ नहीं लिया गया।", en: "Sign results are not taken here for Rahu and Ketu."}
+avastha: {mr: "अवस्था", hi: "अवस्था", en: "Avastha"}
+rules_houses: {mr: "स्वामित्व", hi: "स्वामित्व", en: "Rules houses"}
+nature: {mr: "कार्यस्वभाव", hi: "कार्य-स्वभाव", en: "Functional nature"}
+yogakaraka: {mr: "योगकारक", hi: "योगकारक", en: "yogakaraka"}
+trikona: {mr: "त्रिकोणेश", hi: "त्रिकोणेश", en: "lord of a trine"}
+kendra: {mr: "केंद्रेश", hi: "केंद्रेश", en: "lord of an angle"}
+dusthana: {mr: "दुःस्थानेश", hi: "दुःस्थान स्वामी", en: "lord of a difficult house"}
+other: {mr: "साधारण", hi: "साधारण", en: "general"}
+periods: {mr: "महादशा", hi: "महादशा", en: "Mahadasha"}
+claim: {mr: "{planet} - ग्रंथोक्त फळ", hi: "{planet} - ग्रंथोक्त फल", en: "{planet} - cited results"}
+combust: {mr: "अस्त", hi: "अस्त", en: "combust"}
+retro: {mr: "वक्री", hi: "वक्री", en: "retrograde"}
+no_period: {mr: "या १०० वर्षांच्या यादीत नाही", hi: "इन १०० वर्षों की सूची में नहीं", en: "not within the 100 years listed"}

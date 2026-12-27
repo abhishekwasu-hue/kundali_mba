@@ -1,0 +1,47 @@
+title: {mr: कृष्णमूर्ती पद्धती (केपी), hi: कृष्णमूर्ति पद्धति (केपी), en: KP (Krishnamurti Paddhati)}
+intro:
+  - {mr: केपी ही वेगळी पद्धत आहे; तिचे अयनांश आणि भावविभागणी बाकी अहवालापेक्षा वेगळी आहे., hi: केपी एक अलग पद्धति है; इसका अयनांश और भाव विभाजन बाकी रिपोर्ट से अलग है।, en: 'KP is a separate system, with its own ayanamsa and house division.'}
+  - {mr: प्लासिडस भावारंभ, नक्षत्रेश व उपस्वामी आणि कारक ग्रह येथे दिले आहेत., hi: प्लासिडस भावारंभ, नक्षत्रेश व उपस्वामी और कारक ग्रह यहाँ दिए हैं।, en: 'Here are the Placidus cusps, star and sub lords and the significators.'}
+kv:
+  ayanamsa: {mr: केपी अयनांश, hi: केपी अयनांश, en: KP ayanamsa}
+  at: {mr: शासक ग्रहांची वेळ, hi: शासक ग्रहों का समय, en: Ruling planets for}
+  day_lord: {mr: वारेश, hi: वारेश, en: Day lord}
+  moon_sign_lord: {mr: चंद्र राशी स्वामी, hi: चंद्र राशि स्वामी, en: Moon sign lord}
+  moon_star_lord: {mr: चंद्र नक्षत्र स्वामी, hi: चंद्र नक्षत्र स्वामी, en: Moon star lord}
+  lagna_sign_lord: {mr: लग्न राशी स्वामी, hi: लग्न राशि स्वामी, en: Lagna sign lord}
+  lagna_star_lord: {mr: लग्न नक्षत्र स्वामी, hi: लग्न नक्षत्र स्वामी, en: Lagna star lord}
+cusp_caption: {mr: भावारंभ, hi: भाव आरंभ, en: House cusps}
+planet_caption: {mr: ग्रह, hi: ग्रह, en: Planets}
+planet_sig_caption: {mr: ग्रहनिहाय कारकत्व (भाव क्रमांक), hi: ग्रहवार कारकत्व (भाव संख्या), en: Planet-wise significators (houses)}
+house_sig_caption: {mr: भावनिहाय कारक ग्रह, hi: भाववार कारक ग्रह, en: House-wise significators}
+ruling_heading: {mr: शासक ग्रह, hi: शासक ग्रह, en: Ruling planets}
+head:
+  house: {mr: भाव, hi: भाव, en: House}
+  planet: {mr: ग्रह, hi: ग्रह, en: Planet}
+  place: {mr: राशी आणि अंश, hi: राशि और अंश, en: Sign and degree}
+  sign_lord: {mr: राशी स्वामी, hi: राशि स्वामी, en: Sign lord}
+  star_lord: {mr: नक्षत्र स्वामी, hi: नक्षत्र स्वामी, en: Star lord}
+  sub_lord: {mr: उपस्वामी, hi: उपस्वामी, en: Sub lord}
+  number: {mr: '२४९ क्रमांक', hi: '२४९ क्रमांक', en: '249 number'}
+  l1: {mr: स्तर १, hi: स्तर १, en: Level 1}
+  l2: {mr: स्तर २, hi: स्तर २, en: Level 2}
+  l3: {mr: स्तर ३, hi: स्तर ३, en: Level 3}
+  l4: {mr: स्तर ४, hi: स्तर ४, en: Level 4}
+levels_note: {mr: 'स्तर १: भावातील ग्रहाच्या नक्षत्रातील; २: भावात बसलेले; ३: भावेशाच्या नक्षत्रातील; ४: भावेश.', hi: 'स्तर १: भाव में बैठे ग्रह के नक्षत्र वाले; २: भाव में बैठे; ३: भावेश के नक्षत्र वाले; ४: भावेश।', en: 'Level 1: in the star of an occupant; 2: occupant; 3: in the star of the house lord; 4: the lord.'}
+unknown_note: {mr: "जन्मवेळ माहीत नसल्याने भावारंभ आणि कारक ग्रह दिलेले नाहीत. ग्रहस्थाने दुपारची घेतली आहेत; चंद्राचे स्वामी वेगळे असू शकतात.", hi: "जन्म समय ज्ञात न होने से भावारंभ और कारक ग्रह नहीं दिए गए हैं। ग्रह-स्थिति दोपहर की ली गई है; चंद्र के स्वामी अलग हो सकते हैं।", en: "The birth time is unknown, so cusps and significators are not given. Planet positions are for noon, and the Moon's lords may differ."}
+rules:
+  sub_lord:
+    id: kp.cusp.sub_lord
+    source: 'K. S. Krishnamurti, KP Readers (method, paraphrased)'
+    polarity: mixed
+    text: {mr: 'केपीमध्ये भावारंभाचा उपस्वामी त्या भावाच्या विषयाचा निर्णायक घटक मानला जातो; त्याचे कारकत्व पाहा.', hi: 'केपी में भावारंभ का उपस्वामी उस भाव के विषय का निर्णायक अंग माना जाता है; उसका कारकत्व देखें।', en: 'In KP the sub lord of a cusp is read as the deciding factor for that house; look at what it signifies.'}
+  levels:
+    id: kp.significators
+    source: 'K. S. Krishnamurti, KP Readers (method, paraphrased)'
+    polarity: mixed
+    text: {mr: 'एखाद्या भावाचे फळ देण्यात स्तर १ चे ग्रह सर्वात प्रबळ आणि स्तर ४ चे सौम्य मानले जातात.', hi: 'किसी भाव का फल देने में स्तर १ के ग्रह सबसे प्रबल और स्तर ४ के सबसे हल्के माने जाते हैं।', en: 'For the results of a house, level 1 planets are taken as strongest and level 4 as weakest.'}
+  ruling:
+    id: kp.ruling_planets
+    source: 'K. S. Krishnamurti, KP Readers (method, paraphrased)'
+    polarity: mixed
+    text: {mr: 'शासक ग्रह त्या क्षणाचे चित्र देतात; केपीमध्ये ते काल-निर्णयासाठी सहाय्यक म्हणून वापरतात.', hi: 'शासक ग्रह उस क्षण का चित्र देते हैं; केपी में इन्हें समय-निर्णय में सहायक माना जाता है।', en: 'The ruling planets describe the moment of asking; KP uses them as an aid in timing.'}

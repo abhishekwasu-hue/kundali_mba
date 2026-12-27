@@ -310,3 +310,20 @@ def compute_transits(chart: Chart, as_of: date | None = None, years_ahead: int =
         jupiter_signs=[p for p in jupiter if p.end > today],
         double_transits=[d for d in double_transits(saturn, jupiter, base) if d.end > today],
     )
+
+
+# Birth-to-100 lists (change order 14). The ephemeris covers 1850-2149; the sign search looks some years past its
+# ends, so the range asked for is kept inside these.
+LIFETIME_FIRST, LIFETIME_LAST = date(1853, 1, 1), date(2145, 1, 1)
+
+
+def saturn_lifetime(chart: Chart, years: int = 100) -> tuple[list[SaturnEpisode], bool]:
+    """Every Sade Sati and Ashtama Shani that touches the first `years` years of life, whole (retrograde returns and
+    the breaks between stays included), and whether the ephemeris covered all of them."""
+    birth = chart.birth.birth_date
+    last_birthday = birth + timedelta(days=round(years * 365.25))
+    start, end = max(birth - SATURN_LOOK_BACK, LIFETIME_FIRST), min(last_birthday + SATURN_LOOK_BACK, LIFETIME_LAST)
+    periods = sign_periods("saturn", start, end, chart.settings, chart.time.utc_offset_minutes)
+    episodes = saturn_episodes(saturn_statuses(periods, chart.moon_sign, birth), date.min)
+    complete = last_birthday <= LIFETIME_LAST and birth >= LIFETIME_FIRST
+    return [e for e in episodes if e.end > birth and e.start < last_birthday], complete

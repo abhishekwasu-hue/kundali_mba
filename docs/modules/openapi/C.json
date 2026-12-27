@@ -83,6 +83,16 @@
       "title": "Alternative Billing",
       "type": "boolean"
      },
+     "chart_style": {
+      "default": "north",
+      "enum": [
+       "north",
+       "south",
+       "east"
+      ],
+      "title": "Chart Style",
+      "type": "string"
+     },
      "country": {
       "default": "IN",
       "pattern": "^[A-Z]{2}$",
@@ -94,6 +104,16 @@
       "maxLength": 32,
       "title": "Coupon",
       "type": "string"
+     },
+     "kp": {
+      "default": true,
+      "title": "Kp",
+      "type": "boolean"
+     },
+     "lalkitab": {
+      "default": true,
+      "title": "Lalkitab",
+      "type": "boolean"
      },
      "lang": {
       "anyOf": [
@@ -1814,6 +1834,57 @@
      }
     },
     "summary": "Get Order",
+    "tags": [
+     "money"
+    ]
+   }
+  },
+  "/api/v1/reports/orders/{order_id}/document": {
+   "get": {
+    "description": "The detailed patrika as data, for the app to draw. Other reports are read as PDF.",
+    "operationId": "order_document_api_v1_reports_orders__order_id__document_get",
+    "parameters": [
+     {
+      "in": "path",
+      "name": "order_id",
+      "required": true,
+      "schema": {
+       "title": "Order Id",
+       "type": "string"
+      }
+     },
+     {
+      "in": "header",
+      "name": "authorization",
+      "required": false,
+      "schema": {
+       "default": "",
+       "title": "Authorization",
+       "type": "string"
+      }
+     }
+    ],
+    "responses": {
+     "200": {
+      "content": {
+       "application/json": {
+        "schema": {}
+       }
+      },
+      "description": "Successful Response"
+     },
+     "422": {
+      "content": {
+       "application/json": {
+        "schema": {
+         "$ref": "#/components/schemas/HTTPValidationError"
+        }
+       }
+      },
+      "description": "Validation Error"
+     }
+    },
+    "summary": "Order Document",
     "tags": [
      "money"
     ]

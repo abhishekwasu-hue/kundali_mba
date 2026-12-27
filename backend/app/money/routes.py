@@ -1,6 +1,7 @@
 """Money, paid reports and subscriptions. A module flag stops new purchases only: webhooks, history, invoices,
 cancellations and refunds are always on."""
 
+import importlib
 import logging
 from typing import Annotated, Literal
 
@@ -58,6 +59,10 @@ class OrderIn(Purchase):
     lang: Lang | None = None
     quote_id: Id | None = None
     pay_with: Literal["new_payment", "wallet"] = "new_payment"
+    # the detailed patrika only: how its charts are drawn, and which of the two separate systems it includes
+    chart_style: Literal["north", "south", "east"] = "north"
+    kp: bool = True
+    lalkitab: bool = True
 
 
 class SubscribeIn(Purchase):
@@ -371,6 +376,9 @@ def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
             raise HTTPException(422, "questionNeeded")
         data = decrypt(profile.data_enc)
         data["questions"] = [q.model_dump() for q in body.questions]
+        made_from = {"profile": data, "as_of": str(now().date())}
+        if item.get("format") == "detailed":
+            made_from["detailed"] = {"chart_style": body.chart_style, "kp": body.kp, "lalkitab": body.lalkitab}
         if body.quote_id:
             quote = billing.take_quote(db, me.id, body.quote_id, "report", body.report_id)
         else:
@@ -379,7 +387,7 @@ def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
         order = ReportOrder(
             id=new_id(), user_id=me.id, report_id=body.report_id, profile_id=profile.id,
             lang=body.lang or me.lang or "mr", status="awaiting_payment",
-            data_enc=encrypt({"profile": data, "as_of": str(now().date())}),
+            data_enc=encrypt(made_from),
         )  # fmt: skip
         db.add(order)
         db.flush()
@@ -410,16 +418,43 @@ def get_order(order_id: str, db: DB, me: Me):
     return order_view(_order(db, me, order_id))
 
 
-@router.get("/reports/orders/{order_id}/pdf")
-def order_pdf(request: Request, order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$")):
+def _document(db, me: User, order_id: str) -> tuple[ReportOrder, dict]:
     row = _order(db, me, order_id)
     if row.status != "ready" or not row.document_enc:
         raise HTTPException(409, "reportNotReady")
-    document = decrypt(row.document_enc)
+    return row, decrypt(row.document_enc)
+
+
+@router.get("/reports/orders/{order_id}/document")
+def order_document(order_id: str, db: DB, me: Me):
+    """The detailed patrika as data, for the app to draw. Other reports are read as PDF."""
+    document = _document(db, me, order_id)[1]
+    if document.get("kind") != "detailed":
+        raise HTTPException(404, "not found")
+    return document
+
+
+def _detailed_pdf():
+    """The detailed patrika's PDF writer. Guarded until the template is merged."""
+    try:
+        return importlib.import_module("backend.app.detailed.render").render_pdf
+    except ModuleNotFoundError as error:
+        if error.name != "backend.app.detailed.render":
+            raise
+        raise HTTPException(503, "somethingWrong") from None
+
+
+@router.get("/reports/orders/{order_id}/pdf")
+def order_pdf(request: Request, order_id: str, db: DB, me: Me, theme: str = Query("light", pattern="^(light|dark)$")):
+    row, document = _document(db, me, order_id)
     vastu = document.get("kind") == "vastu"
     filename = (vastu_report.filename if vastu else pdf_filename)(document["name"], row.lang)
+    detailed = _detailed_pdf() if document.get("kind") == "detailed" else None
     with load.pdf_slot(me.id, client_of(request)):
-        content = vastu_report.bought_pdf(document) if vastu else render_pdf(document, row.lang, theme)
+        if vastu:
+            content = vastu_report.bought_pdf(document)
+        else:
+            content = detailed(document) if detailed else render_pdf(document, row.lang, theme)
     return Response(content, media_type="application/pdf",
                     headers={"Content-Disposition": f'attachment; filename="{filename}"'})  # fmt: skip
 

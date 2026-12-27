@@ -1,0 +1,19 @@
+# Fixed wording of the friendships and aspects section (no interpretive sentences).
+words:
+  title: {mr: ग्रहमैत्री आणि दृष्टी, hi: ग्रह मैत्री और दृष्टि, en: Friendships and aspects}
+  intro1: {mr: 'हे पान सात ग्रहांचे एकमेकांशी नाते दाखवते: नैसर्गिक, तात्कालिक आणि पंचधा मैत्री.', hi: 'यह पृष्ठ सात ग्रहों का आपसी संबंध दिखाता है: नैसर्गिक, तात्कालिक और पंचधा मैत्री।', en: 'This page shows how the seven planets relate to each other: natural, temporary and five-fold friendship.'}
+  intro2: {mr: 'दृष्टीचे तक्ते कोणता ग्रह कोणत्या ग्रहावर किंवा भावमध्यावर किती दृष्टी टाकतो ते दाखवतात (६० म्हणजे पूर्ण).', hi: 'दृष्टि की सारणियाँ बताती हैं कि कौन ग्रह किस ग्रह या भाव मध्य पर कितनी दृष्टि डालता है (६० यानी पूर्ण)।', en: 'The aspect tables show how much each planet looks at each planet and house middle (60 is full).'}
+  natural: {mr: नैसर्गिक मैत्री, hi: नैसर्गिक मैत्री, en: Natural friendship}
+  temporary: {mr: तात्कालिक मैत्री, hi: तात्कालिक मैत्री, en: Temporary friendship}
+  compound: {mr: पंचधा मैत्री, hi: पंचधा मैत्री, en: Five-fold friendship}
+  maitri_note: {mr: 'ओळीतील ग्रहाचे स्तंभातील ग्रहाशी नाते. आधार: बृ.पा.हो.शा. अध्याय ३, श्लोक ५५-५८.', hi: 'पंक्ति के ग्रह का स्तंभ के ग्रह से संबंध। आधार: बृ.पा.हो.शा. अध्याय ३, श्लोक ५५-५८।', en: 'Relation of the planet in the row to the planet in the column. Source: BPHS ch. 3 v. 55-58.'}
+  planet: {mr: ग्रह, hi: ग्रह, en: Planet}
+  to_planet: {mr: ग्रहावरील दृष्टी, hi: ग्रह पर दृष्टि, en: Aspect on planets}
+  to_house: {mr: भावमध्यावरील दृष्टी, hi: भाव मध्य पर दृष्टि, en: Aspect on house middles}
+  drishti_note: {mr: 'ओळीतील ग्रह दृष्टी टाकतो; मूल्य विरूपांमध्ये (१५ पाव, ३० अर्धी, ४५ पाऊण, ६० पूर्ण). राहू-केतू दृष्टी टाकत नाहीत असे धरले आहे. आधार: बृ.पा.हो.शा. अध्याय २६.', hi: 'पंक्ति का ग्रह दृष्टि डालता है; मान विरूपा में (१५ पाव, ३० आधी, ४५ पौन, ६० पूर्ण)। राहु-केतु को दृष्टि डालने वाला नहीं माना गया। आधार: बृ.पा.हो.शा. अध्याय २६।', en: 'The planet in the row casts the aspect; values in virupas (15 quarter, 30 half, 45 three quarters, 60 full). Rahu and Ketu are taken to cast none. Source: BPHS ch. 26.'}
+  no_time: {mr: 'जन्मवेळ माहीत नसल्याने भावावरील दृष्टी दिलेली नाही.', hi: 'जन्म समय ज्ञात न होने से भाव पर दृष्टि नहीं दी गई है।', en: 'The birth time is unknown, so the aspects on houses are not given.'}
+  r2: {mr: परम मित्र, hi: अधिमित्र, en: Great friend}
+  r1: {mr: मित्र, hi: मित्र, en: Friend}
+  r0: {mr: सम, hi: सम, en: Neutral}
+  r-1: {mr: शत्रू, hi: शत्रु, en: Enemy}
+  r-2: {mr: परम शत्रू, hi: अधिशत्रु, en: Great enemy}

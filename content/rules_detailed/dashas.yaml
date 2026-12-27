@@ -1,0 +1,312 @@
+# Mahadasha results. BPHS ch. 47 (Santhanam), paraphrased. Antardasha results: content/rules_classical/antardasha.yaml.
+- id: md.sun.1
+  when:
+    md: sun
+    md_dignity: [own, exalted, moolatrikona]
+  polarity: good
+  themes: &id001 [authority]
+  part: null
+  text: {mr: 'सूर्य महादशेत बलवान सूर्य उत्पन्न, सन्मान आणि अधिकारी वर्गाकडून ओळख देऊ शकतो.', hi: 'सूर्य महादशा में बलवान सूर्य आय, सम्मान और अधिकारियों से पहचान दे सकता है।', en: 'In a Sun mahadasha a strong Sun can bring income, honours and recognition from those in authority.'}
+  action: &id002 {mr: एक ठळक जबाबदारी घेऊन ती उघडपणे पूर्ण करा., hi: एक स्पष्ट ज़िम्मेदारी लें और उसे खुले रूप से पूरा करें।, en: Take one visible responsibility and finish it openly.}
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 7-11, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.sun.2
+  when:
+    md: sun
+    md_house: [1, 4, 7, 10, 11]
+  polarity: good
+  themes: *id001
+  part: null
+  text: {mr: 'सूर्य केंद्र किंवा लाभात असल्याने या काळात वाहन, सुखसोयी आणि उच्च पदाला आधार मिळतो.', hi: 'सूर्य के केंद्र या लाभ में होने से इस काल में वाहन, सुख और ऊँचे पद को सहारा मिलता है।', en: 'With the Sun in an angle or the 11th, this period supports conveyances, comforts and a higher position.'}
+  action: *id002
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 7-11, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.sun.3
+  when:
+    md: sun
+    md_dignity: [debilitated]
+  polarity: care
+  themes: *id001
+  part: null
+  text: {mr: 'सूर्य दुर्बल असल्याने या काळात प्रतिष्ठा, पैसा आणि आप्तसंबंध जपावेत.', hi: 'सूर्य के कमज़ोर होने पर इस काल में प्रतिष्ठा, धन और संबंधियों से रिश्ते सँभालें।', en: 'A weak Sun asks you to guard reputation, money and ties with relatives during this period.'}
+  action: *id002
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 12-15, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.sun.4
+  when:
+    md: sun
+    md_house: [6, 8, 12]
+  polarity: care
+  themes: *id001
+  part: null
+  text: {mr: 'सूर्य ६, ८ किंवा १२ मध्ये असल्याने अधिकारी व नातेवाईकांशी सावधपणे वागा.', hi: 'सूर्य के ६, ८ या १२ में होने से अधिकारियों और संबंधियों से सावधानी से व्यवहार करें।', en: 'With the Sun in the 6th, 8th or 12th, move carefully with officials and relatives.'}
+  action: *id002
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 12-15, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.moon.1
+  when:
+    md: moon
+    md_dignity: [own, exalted, moolatrikona]
+  polarity: good
+  themes: &id003 [mind]
+  part: null
+  text: {mr: 'बलवान चंद्राच्या महादशेत समृद्धी, भाग्य आणि घरात शुभ प्रसंग येऊ शकतात.', hi: 'बलवान चंद्र की महादशा में समृद्धि, सौभाग्य और घर में शुभ अवसर आ सकते हैं।', en: 'A strong Moon makes its mahadasha one of prosperity, good fortune and happy occasions at home.'}
+  action: &id004 {mr: झोपेची वेळ नियमित ठेवा आणि दहा मिनिटे शांत श्वसन करा., hi: सोने का समय नियमित रखें और दस मिनट शांत श्वास-अभ्यास करें।, en: Keep a regular sleep time and ten quiet minutes of breathing.}
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 16-22, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.moon.2
+  when:
+    md: moon
+    md_house: [1, 2, 4, 5, 7, 9, 10, 11]
+  polarity: good
+  themes: *id003
+  part: null
+  text: {mr: 'चंद्र शुभ स्थानी असल्याने लाभ, वाहन, सुख आणि उच्च पदाला आधार मिळतो.', hi: 'चंद्र के शुभ भाव में होने से लाभ, वाहन, सुख और ऊँचे पद को सहारा मिलता है।', en: 'The Moon well placed supports gains, vehicles, comforts and a higher position.'}
+  action: *id004
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 16-22, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.moon.3
+  when:
+    md: moon
+    md_dignity: [debilitated]
+  polarity: care
+  themes: *id003
+  part: null
+  text: {mr: चंद्र दुर्बल असल्याने पैसा जपा आणि दिनचर्येने मन शांत ठेवा., hi: चंद्र के कमज़ोर होने पर धन सँभालें और दिनचर्या से मन शांत रखें।, en: A weak Moon asks you to protect money and calm the mind with routine.}
+  action: *id004
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 23-26, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.moon.4
+  when:
+    md: moon
+    md_house: [6, 8, 12]
+  polarity: care
+  themes: *id003
+  part: null
+  text: {mr: 'चंद्र ६, ८ किंवा १२ मध्ये असल्याने चढउतार अपेक्षित ठेवा आणि आईच्या गरजा लक्षात ठेवा.', hi: 'चंद्र के ६, ८ या १२ में होने से उतार-चढ़ाव मानकर चलें और माता की ज़रूरतों का ध्यान रखें।', en: 'With the Moon in the 6th, 8th or 12th, expect mixed stretches and keep your mother''s needs in view.'}
+  action: *id004
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 23-26, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.mars.1
+  when:
+    md: mars
+    md_dignity: [own, exalted, moolatrikona]
+  polarity: good
+  themes: &id005 [effort]
+  part: null
+  text: {mr: 'बलवान मंगळाच्या महादशेत अधिकार, भूमी, उत्पन्न आणि भावंडांशी चांगले संबंध मिळू शकतात.', hi: 'बलवान मंगल की महादशा में अधिकार, भूमि, आय और भाई-बहनों से अच्छे संबंध मिल सकते हैं।', en: 'A strong Mars can bring authority, land, income and good ties with siblings in its mahadasha.'}
+  action: &id006 {mr: 'ऊर्जेला नियोजित वाट द्या: व्यायाम किंवा हाताने करण्याचे काम.', hi: 'ऊर्जा को योजनाबद्ध दिशा दें: व्यायाम या हाथ का काम।', en: 'Give your energy a planned outlet: exercise or a hands-on task.'}
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 27-32, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.mars.2
+  when:
+    md: mars
+    md_house: [1, 2, 3, 4, 7, 10, 11]
+  polarity: good
+  themes: *id005
+  part: null
+  text: {mr: मंगळ चांगल्या स्थानी असल्याने धैर्यातून लाभ आणि कुटुंबसुख मिळते., hi: मंगल के अच्छे भाव में होने से साहस से लाभ और पारिवारिक सुख मिलता है।, en: Mars well placed supports gain through courage and family happiness.}
+  action: *id006
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 27-32, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.mars.3
+  when:
+    md: mars
+    md_dignity: [debilitated]
+  polarity: care
+  themes: *id005
+  part: null
+  text: {mr: मंगळ दुर्बल असल्याने खर्च आणि घाईच्या कृतीत सावध राहा., hi: मंगल के कमज़ोर होने पर खर्च और जल्दबाज़ी में सावधान रहें।, en: A weak Mars asks for care with spending and with hasty action.}
+  action: *id006
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: '33', url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.rahu.1
+  when:
+    md: rahu
+    md_house: [1, 3, 4, 7, 10, 11]
+    md_benefic: true
+  polarity: good
+  themes: &id007 [change]
+  part: null
+  text: {mr: 'राहू शुभ प्रभावात चांगल्या स्थानी असल्यास सुखसोयी, नवे घर आणि दूरच्या ठिकाणांहून लाभ होऊ शकतो.', hi: 'राहु शुभ प्रभाव के साथ अच्छे भाव में हो तो सुख, नया घर और दूर से लाभ हो सकता है।', en: 'Rahu well placed with benefic support can bring comforts, a new home and gains from distant places.'}
+  action: &id008 {mr: मोठ्या नव्या उपक्रमांपूर्वी तथ्ये आणि स्रोत तपासा., hi: बड़े नए कार्य से पहले तथ्य और स्रोत जाँचें।, en: Check facts and the source before big new ventures.}
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 34-39, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.rahu.2
+  when:
+    md: rahu
+    md_house: [8, 12]
+  polarity: care
+  themes: *id007
+  part: null
+  text: {mr: 'राहू ८ किंवा १२ मध्ये असल्याने या काळात संयम, बचत आणि सावध प्रवास हवा.', hi: 'राहु के ८ या १२ में होने पर इस काल में धैर्य, बचत और सावधान यात्रा चाहिए।', en: 'With Rahu in the 8th or 12th, the period asks for patience, savings and careful travel.'}
+  action: *id008
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 40-43, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.rahu.3
+  when:
+    md: rahu
+    md_dignity: [debilitated]
+  polarity: care
+  themes: *id007
+  part: null
+  text: {mr: 'राहू दुर्बल असल्याने पद, घर आणि मनःशांती जपावी.', hi: 'राहु के कमज़ोर होने पर पद, घर और मन की शांति सँभालें।', en: 'A weak Rahu asks you to protect your position, home and peace of mind.'}
+  action: *id008
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 40-43, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.jupiter.1
+  when:
+    md: jupiter
+    md_dignity: [own, exalted, moolatrikona]
+  polarity: good
+  themes: &id009 [growth]
+  part: null
+  text: {mr: 'बलवान गुरूचा काळ ओळख, कुटुंबसुख आणि कार्यसिद्धीचा ठरू शकतो.', hi: 'बलवान गुरु का काल पहचान, पारिवारिक सुख और कार्य-सिद्धि का हो सकता है।', en: 'A strong Jupiter makes this a time of recognition, family happiness and successful undertakings.'}
+  action: &id010 {mr: अभ्यास आणि कुणाला मार्गदर्शन यासाठी आठवड्याचा ठरावीक तास ठेवा., hi: अध्ययन और किसी को मार्गदर्शन के लिए साप्ताहिक समय तय करें।, en: Set a weekly hour for study and for guiding someone.}
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 45-48, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.jupiter.2
+  when:
+    md: jupiter
+    md_house: [5, 9, 10]
+  polarity: good
+  themes: *id009
+  part: null
+  text: {mr: 'गुरू ५, ९ किंवा १० मध्ये असल्याने प्रगती आणि विद्येची निष्ठा वाढते.', hi: 'गुरु के ५, ९ या १० में होने से उन्नति और विद्या-निष्ठा बढ़ती है।', en: 'Jupiter in the 5th, 9th or 10th supports advancement and devotion to learning.'}
+  action: *id010
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 45-48, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.jupiter.3
+  when:
+    md: jupiter
+    md_dignity: [debilitated]
+  polarity: care
+  themes: *id009
+  part: null
+  text: {mr: गुरू दुर्बल असल्यास सुरुवातीला कष्ट अधिक असतो; नंतर दिलासा आणि लाभ मिळतो., hi: 'गुरु के कमज़ोर होने पर आरंभ में परिश्रम अधिक, बाद में राहत और लाभ मिलता है।', en: 'A weak Jupiter brings more effort early in the period, with relief and gains later.'}
+  action: *id010
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 49-51, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.jupiter.4
+  when:
+    md: jupiter
+    md_house: [6, 8]
+  polarity: care
+  themes: *id009
+  part: null
+  text: {mr: गुरू ६ किंवा ८ मध्ये असल्याने सुरुवातीला घर आणि मुलांच्या गरजा सांभाळा., hi: गुरु के ६ या ८ में होने से आरंभ में घर और बच्चों की ज़रूरतें देखें।, en: 'With Jupiter in the 6th or 8th, look after home and children''s needs, especially early on.'}
+  action: *id010
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 49-51, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.saturn.1
+  when:
+    md: saturn
+    md_dignity: [own, exalted, moolatrikona, friend]
+  polarity: good
+  themes: &id011 [discipline]
+  part: null
+  text: {mr: 'बलवान किंवा मित्रराशीतील शनी पद, मालमत्ता, ओळख आणि अभ्यासात यश देऊ शकतो.', hi: 'बलवान या मित्र-राशि का शनि पद, संपत्ति, पहचान और अध्ययन में सफलता दे सकता है।', en: 'A strong or friendly Saturn can bring position, property, recognition and success in study.'}
+  action: &id012 {mr: दीर्घ काम लहान रोजच्या टप्प्यांत विभागा आणि पाळा., hi: लंबे काम को छोटे दैनिक चरणों में बाँटें और निभाएँ।, en: Break long work into small daily steps and keep them.}
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 53-56, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.saturn.2
+  when:
+    md: saturn
+    md_house: [3, 11]
+  polarity: good
+  themes: *id011
+  part: null
+  text: {mr: शनी ३ किंवा ११ मध्ये असल्याने मान आणि स्थिर लाभ मिळतात., hi: शनि के ३ या ११ में होने से सम्मान और स्थिर लाभ मिलता है।, en: Saturn in the 3rd or 11th supports honour and steady gains.}
+  action: *id012
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 53-56, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.saturn.3
+  when:
+    md: saturn
+    md_house: [6, 8, 12]
+  polarity: care
+  themes: *id011
+  part: null
+  text: {mr: 'शनी ६, ८ किंवा १२ मध्ये असल्याने सुरक्षिततेच्या सवयी आणि कुटुंबाशी संयम ठेवा.', hi: 'शनि के ६, ८ या १२ में होने से सुरक्षा की आदतें और परिवार में धैर्य रखें।', en: 'With Saturn in the 6th, 8th or 12th, build safety habits and patience with family.'}
+  action: *id012
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 57-60, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.saturn.4
+  when:
+    md: saturn
+    md_dignity: [debilitated]
+  polarity: care
+  themes: *id011
+  part: null
+  text: {mr: 'शनी दुर्बल असल्याने नियम, अधिकारी आणि वचनांच्या बाबतीत काळजी घ्या.', hi: 'शनि के कमज़ोर होने पर नियम, अधिकारी और वचनों में सावधानी रखें।', en: 'A weak Saturn asks for care with rules, authority and commitments.'}
+  action: *id012
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 57-60, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.mercury.1
+  when:
+    md: mercury
+    md_dignity: [own, exalted, moolatrikona, friend]
+  polarity: good
+  themes: &id013 [learning]
+  part: null
+  text: {mr: 'बलवान बुधाच्या काळात विद्या, लौकिक, व्यापारातील नफा आणि कौटुंबिक आनंद मिळू शकतो.', hi: 'बलवान बुध के काल में विद्या, यश, व्यापार-लाभ और पारिवारिक आनंद मिल सकता है।', en: 'A strong Mercury can bring learning, reputation, profit in business and happy family occasions.'}
+  action: &id014 {mr: आठवड्यातून एकदा घेतलेले निर्णय आणि कारणे लिहा., hi: सप्ताह में एक बार अपने निर्णय और कारण लिखें।, en: 'Write down what you decided and why, once a week.'}
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 62-65, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.mercury.2
+  when:
+    md: mercury
+    md_house: [5, 9, 11]
+  polarity: good
+  themes: *id013
+  part: null
+  text: {mr: 'बुध ५, ९ किंवा ११ मध्ये असल्याने लाभ, ज्ञान आणि आरोग्याला आधार मिळतो.', hi: 'बुध के ५, ९ या ११ में होने से लाभ, ज्ञान और स्वास्थ्य को सहारा मिलता है।', en: 'Mercury in the 5th, 9th or 11th supports gain, knowledge and good health.'}
+  action: *id014
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 62-65, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.mercury.3
+  when:
+    md: mercury
+    md_house: [6, 8, 12]
+  polarity: care
+  themes: *id013
+  part: null
+  text: {mr: 'बुध ६, ८ किंवा १२ मध्ये असल्याने अतिरेक, नुकसान आणि चोरीपासून जपा; उत्तरार्धात अधिक काळजी घ्या.', hi: 'बुध के ६, ८ या १२ में होने से अति, हानि और चोरी से बचें; उत्तरार्ध में अधिक सावधानी रखें।', en: 'With Mercury in the 6th, 8th or 12th, guard against overindulgence, losses and theft; the later part may need more care.'}
+  action: *id014
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 66-70, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.ketu.1
+  when:
+    md: ketu
+    md_house: [1, 3, 4, 5, 7, 9, 10, 11]
+  polarity: good
+  themes: &id015 [inner]
+  part: null
+  text: {mr: 'केतू चांगल्या स्थानी असल्याने नेतृत्व, सुखसोयी आणि लाभ मिळू शकतो; सुरुवातीचा काळ सर्वाधिक अनुकूल.', hi: 'केतु के अच्छे भाव में होने से नेतृत्व, सुख और लाभ मिल सकता है; आरंभिक काल प्रायः सबसे अनुकूल।', en: 'Ketu well placed can bring leadership, comforts and gains, with the start of the period often the brightest.'}
+  action: &id016 {mr: ध्यानासारखा एक शांत सराव निवडा आणि तो चालू ठेवा., hi: ध्यान जैसा एक शांत अभ्यास चुनें और जारी रखें।, en: 'Choose one quiet practice, such as meditation, and keep it.'}
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 72-77, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.ketu.2
+  when:
+    md: ketu
+    md_house: [2, 8, 12]
+  polarity: care
+  themes: *id015
+  part: null
+  text: {mr: 'केतू २, ८ किंवा १२ मध्ये असल्याने घर, आप्त, बचत आणि संगत जपा.', hi: 'केतु के २, ८ या १२ में होने से घर, संबंधी, बचत और संगति सँभालें।', en: 'With Ketu in the 2nd, 8th or 12th, look after home, relatives, savings and company kept.'}
+  action: *id016
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 72-77, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.venus.1
+  when:
+    md: venus
+    md_dignity: [own, exalted, moolatrikona]
+  polarity: good
+  themes: &id017 [comfort]
+  part: null
+  text: {mr: 'बलवान शुक्राची महादशा सुखसोयी, वाहन, मालमत्ता आणि कौटुंबिक सोहळ्यांची ठरू शकते.', hi: 'बलवान शुक्र की महादशा सुख, वाहन, संपत्ति और पारिवारिक उत्सवों की हो सकती है।', en: 'A strong Venus makes its mahadasha one of comforts, vehicles, property and family celebrations.'}
+  action: &id018 {mr: सुखसोयींचे अंदाजपत्रक करा आणि एक सर्जनशील सवय जपा., hi: सुख-सुविधा का बजट बनाएँ और एक रचनात्मक आदत रखें।, en: Plan comforts within a budget and keep one creative habit.}
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 79-82, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.venus.2
+  when:
+    md: venus
+    md_house: [1, 4, 5, 7, 9, 10]
+  polarity: good
+  themes: *id017
+  part: null
+  text: {mr: 'शुक्र केंद्र-त्रिकोणात असल्याने ओळख, भूमी आणि गमावलेले परत मिळण्यास आधार मिळतो.', hi: 'शुक्र के केंद्र-त्रिकोण में होने से पहचान, भूमि और खोई चीज़ वापस पाने को सहारा मिलता है।', en: 'Venus in an angle or trine supports recognition, land and recovery of what was lost.'}
+  action: *id018
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 79-82, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.venus.3
+  when:
+    md: venus
+    md_house: [6, 8, 12]
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: 'शुक्र ६, ८ किंवा १२ मध्ये असल्याने नातेवाईक, जोडीदार आणि व्यापारातील तोटे यांकडे लक्ष द्या.', hi: 'शुक्र के ६, ८ या १२ में होने से संबंधी, साथी और व्यापारिक हानि पर ध्यान दें।', en: 'With Venus in the 6th, 8th or 12th, care for relatives, partner and business losses.'}
+  action: *id018
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 83-84, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: md.venus.4
+  when:
+    md: venus
+    md_rules_house: [2, 7]
+  polarity: care
+  themes: *id017
+  part: null
+  text: {mr: शुक्र २ किंवा ७ व्या स्थानाचा स्वामी असल्यास त्याच्या काळात शरीराची काळजी व शांत दिनचर्या हवी., hi: शुक्र के २ या ७वें भाव का स्वामी होने पर उसके काल में शरीर की देखभाल और शांत दिनचर्या चाहिए।, en: 'When Venus rules the 2nd or 7th, its period asks for physical care and a calm routine.'}
+  action: *id018
+  source: {work: BPHS, chapter: 47 (Santhanam translation), verses: 88-89, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}

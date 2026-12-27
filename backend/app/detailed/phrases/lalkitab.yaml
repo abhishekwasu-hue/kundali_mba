@@ -1,0 +1,7 @@
+title: {mr: लाल किताब, hi: लाल किताब, en: Lal Kitab}
+intro:
+  - {mr: लाल किताब ही वेगळी पद्धत आहे; यात पहिले स्थान मेष मानून कुंडली वाचली जाते., hi: लाल किताब एक अलग पद्धति है; इसमें पहले भाव को मेष मानकर कुंडली पढ़ी जाती है।, en: 'Lal Kitab is a separate system; it reads the chart with the 1st house as Aries.'}
+  - {mr: उपाय ऐच्छिक आणि साधे आहेत; कोणत्याही फळाची हमी नाही., hi: उपाय ऐच्छिक और साधारण हैं; किसी फल का वादा नहीं है।, en: 'The practices are optional and simple; no result is promised.'}
+chart_title: {mr: लाल किताब कुंडली, hi: लाल किताब कुंडली, en: Lal Kitab chart}
+optional: {mr: 'ऐच्छिक उपाय: {remedy}', hi: 'ऐच्छिक उपाय: {remedy}', en: 'Optional practice: {remedy}'}
+page: {mr: '{edition}, पृष्ठ {page}', hi: '{edition}, पृष्ठ {page}', en: '{edition}, p. {page}'}
