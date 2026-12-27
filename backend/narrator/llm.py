@@ -111,6 +111,8 @@ def outgoing(person: Person, private: Private) -> Person:
         "other_activities": [clean(a) for a in person.other_activities],
         "wake_time": person.wake_time if re.fullmatch(r"\d{1,2}:\d\d", person.wake_time) else "",
         "questions": [q.model_copy(update={"text": clean(q.text)}) for q in person.questions],
+        "track": person.track and {
+            **person.track, "hard_times_note": clean(person.track.get("hard_times_note", ""))},
         "private_name": "", "private_places": (),
     })  # fmt: skip
 
@@ -120,6 +122,16 @@ def restore_name(analysis_section, first_name: str) -> None:
     analysis_section.title = analysis_section.title.replace(NAME, first_name)
     for p in analysis_section.paragraphs:
         p.text, p.heading = p.text.replace(NAME, first_name), p.heading.replace(NAME, first_name)
+
+
+def keep_cards(written, draft) -> None:
+    """The factor cards and notes are the library's words: a section the model reworded gets the draft's."""
+    if written is draft:
+        return
+    target = next((p for p in written.paragraphs if p.kind != "basis"), None)
+    if target:
+        target.cards = [c for p in draft.paragraphs for c in p.cards]
+        target.notes = [n for p in draft.paragraphs for n in p.notes]
 
 
 def static_prompt(lang: str) -> str:
@@ -291,7 +303,8 @@ class LLMNarrator:
             topics = {x.id: x.topic for x in draft.sections}
             for number, question in enumerate(sent.questions, 1):
                 question.topic = question.topic or topics.get(f"question_{number}") or None
-            data["draft"] = [s.model_dump(exclude={"choices", "topic"})
+            data["draft"] = [s.model_dump(exclude={"choices": True, "topic": True,
+                                             "paragraphs": {"__all__": {"cards", "notes"}}})
                              for s in fallback.narrate(chart, report, sent, lang).sections]  # fmt: skip
             for section in data["draft"]:  # the user's own words go out only once, redacted
                 if section["id"].startswith("question_"):
@@ -336,4 +349,5 @@ class LLMNarrator:
                     sections[s.id] = s
                 sections[s.id].topic, sections[s.id].choices = s.topic, s.choices
                 sections[s.id].tables, sections[s.id].qtype = s.tables, s.qtype
+                keep_cards(sections[s.id], s)
         return Narration(analysis=assemble(), usage=usage, replaced_sections=replaced)

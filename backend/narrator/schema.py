@@ -37,6 +37,7 @@ class Person(BaseModel):
     exercise: str = "none"
     meditation: str = "none"
     questions: list[Question] = []
+    track: dict | None = None  # Karma.track_input(): change order 15, K3
     # only to be taken out of the free text before it is sent; never dumped, so never sent
     private_name: str = Field("", exclude=True)
     private_places: tuple[str, ...] = Field((), exclude=True)
@@ -58,6 +59,10 @@ class Paragraph(BaseModel):
     # (sentence, condition ids, rule ids) behind each reading sentence (change order 11, S10): for the checks and
     # the review exports, never stored or sent
     links: list[tuple[str, list[str], list[str]]] = Field(default_factory=list, exclude=True)
+    # change order 15: the factor cards printed directly beneath this paragraph (backend/karma/contract.py), and the
+    # tempering and experience notes after them
+    cards: list[dict] = []
+    notes: list[str] = []
 
 
 class Table(BaseModel):

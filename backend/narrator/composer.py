@@ -30,7 +30,7 @@ from backend.findings.windows import (
     window_horizon,
     year_tones,
 )
-from backend.narrator import career_section, depth_section, guidance, qa
+from backend.narrator import career_section, depth_section, guidance, karma_cards, qa
 from backend.narrator import questions as topics_of
 from backend.narrator.library import BANDS, ROOT, library, sentence_tags
 from backend.narrator.rules import tips_in
@@ -1112,7 +1112,8 @@ class _Composer:
             text = self.lines("report", "month_moon", sign=i18n.sign(self.chart.moon_sign, self.lang),
                               span=i18n.month_year(month.start, self.lang),
                               tone=self.phrase("tone", month.tone))  # fmt: skip
-            out.append(Paragraph(text=self.trace.add(text, [f"c.month.moon.{self.chart.moon_sign}"])))
+            out.append(Paragraph(text=self.trace.add(
+                text, [f"c.month.moon.{self.chart.moon_sign}", *tone_condition(month.tone)])))
         return out
 
     def transit_years(self) -> list[Paragraph]:
@@ -1123,7 +1124,8 @@ class _Composer:
             span = f"{i18n.month_year(year.start, self.lang)} - {i18n.month_year(year.end, self.lang)}"
             text = self.lines("report", "month_moon", sign=i18n.sign(self.chart.moon_sign, self.lang), span=span,
                               tone=self.phrase("tone", year.tone))  # fmt: skip
-            out.append(Paragraph(text=self.trace.add(text, [f"c.year.moon.{self.chart.moon_sign}"])))
+            out.append(Paragraph(text=self.trace.add(
+                text, [f"c.year.moon.{self.chart.moon_sign}", *tone_condition(year.tone)])))
         return out
 
     def plan(self) -> list[Paragraph]:
@@ -1139,7 +1141,8 @@ class _Composer:
                            tone=self.phrase("tone", month.tone), themes=self.themes_of(lord))  # fmt: skip
             facts, changed = self.plan_dates(month, not out)
             text = because(text, facts, self.lang)
-            self.trace.add(text, [f"c.month.pd.{lord}", f"c.{lord}.house.{self.house(lord)}"])
+            self.trace.add(text, [f"c.month.pd.{lord}", f"c.{lord}.house.{self.house(lord)}",
+                                  *tone_condition(month.tone)])
             self.trace.add(changed, [f"c.month.pd.{lord}"])
             out.append(Paragraph(text=text + changed))
         return out
@@ -1179,7 +1182,7 @@ class _Composer:
                            start=i18n.month_year(phase.start, self.lang), end=end,
                            tone=self.phrase("tone", phase.tone), themes=self.themes_of(lord))  # fmt: skip
             text = because(text, i18n.dasha_label(phase.dasha, self.lang), self.lang)
-            self.trace.add(text, [f"c.dasha.{lord}", f"c.{lord}.house.{self.house(lord)}"])
+            self.trace.add(text, [f"c.dasha.{lord}", f"c.{lord}.house.{self.house(lord)}", *tone_condition(phase.tone)])
             out.append(Paragraph(text=text))
         return out
 
@@ -1220,6 +1223,27 @@ class _Composer:
             for paragraph in (p for p in section.paragraphs if p.kind != "basis"):
                 paragraph.links = [(x, *(self.trace.find(x) or ([], []))) for x in split_sentences(paragraph.text)]
 
+    def karma(self, sections: list[Section]) -> None:
+        """Change order 15: the cards beneath every paragraph that names a weakness (weaknesses come with their cards
+        before the dates and the step), and beside an adverse period how much the person's capacity offsets it."""
+        deck = karma_cards.Deck(self.chart, self.today, self.lang, self.person.track)
+        for section in sections:
+            for paragraph in section.paragraphs:
+                paragraph.cards = karma_cards.unique(
+                    [c for text, conditions, rules in paragraph.links for c in deck.sentence(conditions, rules, text)])
+                if any(self.adverse(conditions) for _, conditions, _ in paragraph.links):
+                    paragraph.notes = deck.temper_notes()
+        karma_cards.compact([p.cards for s in sections for p in s.paragraphs], self.lang)
+
+    def adverse(self, conditions: list[str]) -> bool:
+        """Whether a sentence reads a period as one for care."""
+        if any(c.startswith("c.window.") and c.endswith(".care") for c in conditions):
+            return True
+        current = self.career.current_period() if not self.chart.time_dependent else None
+        if current and current["verdict"] == "care" and set(current["condition_ids"]) <= set(conditions):
+            return True
+        return "c.tone.prepare" in conditions
+
     def once_only(self, sections: list[Section]) -> None:
         """No sentence appears twice in one report."""
         seen: set[str] = set()
@@ -1235,6 +1259,11 @@ class _Composer:
                     paragraph.text = " ".join(fresh)
                     kept.append(paragraph)
             section.paragraphs = kept
+
+
+def tone_condition(tone: str) -> list[str]:
+    """Marks a sentence that reads a period as one for preparation (change order 15: tempering)."""
+    return ["c.tone.prepare"] if tone == "prepare" else []
 
 
 def _table(table: dict) -> dict:
@@ -1266,6 +1295,7 @@ class RulesNarrator:
                     elif not s.id.startswith("question_"):
                         s.paragraphs += composer.basis_line([composer.say("basis", "provisional")])
         composer.attach_links(sections)
+        composer.karma(sections)
         return Analysis(sections=[s for s in sections if not only or s.id in only])
 
 

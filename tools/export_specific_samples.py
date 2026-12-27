@@ -17,6 +17,7 @@ from backend.app.pdf import render_pdf  # noqa: E402
 from backend.app.service import compute, person_of  # noqa: E402
 from backend.narrator.composer import RulesNarrator  # noqa: E402
 from backend.narrator.depth_section import PLACES  # noqa: E402
+from backend.narrator.karma_cards import as_markdown  # noqa: E402
 from backend.narrator.trace import Trace, sentences  # noqa: E402
 from tools import interchangeability as ic  # noqa: E402
 
@@ -57,11 +58,13 @@ def markdown(number: int, data, document: dict, analysis, trace: Trace) -> str:
             continue
         out += ["", f"## {block['title']}", ""]
         out += [f"- {line(x)}" for x in block["lines"]]
+        out += as_markdown(block.get("cards", []), block.get("notes", []), data.lang)
         for table in block["tables"]:
             out += ["", "| " + " | ".join(table["head"]) + " |", "|" + " --- |" * len(table["head"])]
             out += ["| " + " | ".join(row) + " |" for row in table["rows"]]
         for group in block["groups"]:
             out += ["", f"### {group['heading']}", ""] + [f"- {line(x)}" for x in group["lines"]]
+            out += as_markdown(group.get("cards", []), group.get("notes", []), data.lang)
     for section in analysis.sections:
         out += ["", f"## {section.title}", ""]
         for p in section.paragraphs:
@@ -70,6 +73,7 @@ def markdown(number: int, data, document: dict, analysis, trace: Trace) -> str:
             else:
                 out.append(p.text)
             out.append("")
+            out += as_markdown(p.cards, p.notes, data.lang)
         for table in section.tables:
             out += [f"### {table.caption}", "", "| " + " | ".join(table.head) + " |", "|" + " --- |" * len(table.head)]
             out += ["| " + " | ".join(line(c) for c in row) + " |" for row in table.rows]
