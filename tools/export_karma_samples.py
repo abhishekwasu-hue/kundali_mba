@@ -8,6 +8,7 @@ All people are fictional (tests/regression_set.py). No LLM and no network.
 """
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -34,20 +35,33 @@ def dump(root: Path, folder: Path) -> None:
     for lang in LANGS:
         for k, case in enumerate(detailed_regression.people(SAMPLES), 1):
             data = report_of(case, lang)
-            document = {"name": case["name"], "birth": case["birth"], **data}
+            birth = json.loads(json.dumps(case["birth"], default=str))
+            document = {"name": case["name"], "birth": birth, **data}
             (folder / f"{lang}_{k:02d}.html").write_text(render_html(document, lang), encoding="utf-8")
+            titles = {x["id"]: x["title"] for x in data["sections"]}
+            (folder / f"{lang}_{k:02d}.json").write_text(json.dumps(titles, ensure_ascii=False), encoding="utf-8")
 
 
-def pick(page, number: int) -> str:
+# the top and height of a section: from its heading to the next one, and whether a factor card stands in it
+BOX = """title => {
+  const heads = [...document.querySelectorAll('h2')];
+  const i = heads.findIndex(h => h.textContent.trim() === title);
+  if (i < 0) return null;
+  const y = e => e.getBoundingClientRect().top + scrollY;
+  const top = y(heads[i]), end = i + 1 < heads.length ? y(heads[i + 1]) : document.body.scrollHeight;
+  return [top, end - top, [...document.querySelectorAll('.factor')].some(c => y(c) > top && y(c) < end)];
+}"""
+
+
+def pick(page, titles: dict, number: int) -> str:
     """A domain section of the new report that carries a factor card; the samples take turns."""
-    carded = [d for d in DOMAINS if page.query_selector(f"div.partb.{d} .factor")]
-    return carded[number % len(carded)] if carded else DOMAINS[0]
+    there = [d for d in DOMAINS if d in titles]
+    carded = [d for d in there if (page.evaluate(BOX, titles[d]) or [0, 0, False])[2]]
+    return (carded or there)[number % len(carded or there)]
 
 
-def shoot(page, domain: str, width: int, height: int, path: Path) -> bool:
-    box = page.evaluate(
-        "d => { const e = document.querySelector('div.partb.' + d); if (!e) return null;"
-        " const r = e.getBoundingClientRect(); return [r.top + scrollY, r.height]; }", domain)  # fmt: skip
+def shoot(page, title: str, width: int, height: int, path: Path) -> bool:
+    box = page.evaluate(BOX, title)
     if box is None:
         return False
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -77,20 +91,23 @@ def main() -> int:
             folders[when] = Path(tmp) / when
             folders[when].mkdir()
             env = os.environ | {"PYTHONPATH": str(root)}
-            subprocess.run([sys.executable, __file__, "--dump", str(folders[when]), "--root", str(root)],
-                           check=True, env=env)  # fmt: skip
+            subprocess.run(  # noqa: S603
+                [sys.executable, __file__, "--dump", str(folders[when]), "--root", str(root)], check=True, env=env
+            )
+        OUT.mkdir(parents=True, exist_ok=True)
         browser = p.chromium.launch(**options)
         for lang in LANGS:
             for k in range(1, SAMPLES + 6):
                 name = f"{lang}_{k:02d}"
+                titles = {w: json.loads((folders[w] / f"{name}.json").read_text(encoding="utf-8")) for w in folders}
                 domain = ""
                 for when in ("after", "before"):
                     for screen, (width, height) in SCREENS.items():
                         page = browser.new_page(viewport={"width": width, "height": 800})
                         page.goto((folders[when] / f"{name}.html").as_uri(), wait_until="load")
-                        domain = domain or pick(page, k)
+                        domain = domain or pick(page, titles[when], k)
                         target = OUT / lang / f"{k:02d}_{domain}_{when}_{screen}.jpg"
-                        if not shoot(page, domain, width, height, target):
+                        if not shoot(page, titles[when].get(domain, ""), width, height, target):
                             print(f"{name} {when}: no section {domain}")
                         page.close()
                 rows.append(f"| {lang} | {k:02d} | {domain} |")
@@ -102,10 +119,11 @@ def main() -> int:
         "Written by `python tools/export_karma_samples.py`. All people are fictional (`tests/regression_set.py`):",
         "samples 01-05 are the PROMPT 08 dummies, 06-10 random births. Each row is one domain section of the report,",
         "before and after change order 15, on a desktop and on a phone (the top of the section):",
-        "`<lang>/<sample>_<section>_<before|after>_<desktop|phone>.jpg`. Regression counts: [counts.md](counts.md).",
+        "`<lang>/<sample>_<section>_<before|after>_<desktop|phone>.jpg`.",
+        "Regression counts: [counts.md](counts.md).",
         "",
-        "For the owner and astrologer: is every item a full plain sentence, does each weak point say what to do, and is",
-        "any of it frightening, tied to a scale of money, or wrong for the chart?",
+        "For the owner and astrologer: is every item a full plain sentence, does each weak point say what to do,",
+        "and is any of it frightening, tied to a scale of money, or wrong for the chart?",
         "",
         "| Language | Sample | Section |",
         "|---|---|---|",
