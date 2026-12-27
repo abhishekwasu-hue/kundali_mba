@@ -87,7 +87,8 @@ def test_weak_factors_carry_cards(guidance):
 def test_without_guidance_the_report_is_still_written(monkeypatch):
     monkeypatch.setattr(library, "find", lambda ids, folder=None: None)
     *_, part1, analysis = _build(_request())
-    assert not _all_cards(part1, analysis)
+    # only the chapter's own temperament cards (content/rules_personality/themes.yaml) need no guidance entry
+    assert not [c for c in _all_cards(part1, analysis) if not c["factor_id"].startswith("pers.theme.")]
     assert karma_cards.MISSING
 
 

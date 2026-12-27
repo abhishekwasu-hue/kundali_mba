@@ -224,7 +224,7 @@ class DocBlock extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          part(l.karmaCardWhat, '${f['what']}'),
+          part(f['mixed'] == true ? l.karmaCardWatch : l.karmaCardWhat, '${f['what']}'),
           if (source.isNotEmpty) Text('${l.dpSource}: $source', style: context.text.bodySmall),
           if (!compact) ...[
             part(l.karmaCardWhy, '${f['why']}'),

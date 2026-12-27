@@ -8,6 +8,7 @@ the weakening point then stays as it was, and the id is logged (tools/check_karm
 import logging
 
 from backend import i18n
+from backend.karma import library, textcheck
 from backend.karma.contract import FactorCard, MissingGuidance, card
 from engine.karma import capacity, temper, years_of_practice
 
@@ -15,6 +16,7 @@ from . import rules
 from .contract import Claim, Factor, Heading, Note, Rule, Section
 
 log = logging.getLogger(__name__)
+ADVERSE = ("weakening", "care", "mixed")
 
 
 def factor(rule_ids: list[str], lang: str, **facts) -> Factor | None:
@@ -33,6 +35,10 @@ def factor(rule_ids: list[str], lang: str, **facts) -> Factor | None:
 
 
 MISSING = "missing"  # factor_id of the stand-in below
+# the patrika's own readings (phrases/*.yaml) that are weakenings, for the guidance coverage check; its other lines
+# that are not "good" (KP, divisional charts, middling bands) are information, not factors
+FACTOR_IDS = ("sav.attention", "bb.low", "sb.below", "ik.kashta", "jg.swapna", "jg.sushupti", "gochara.effort",
+              "gochara.vedha", "saturn.now.prepare", "varshaphal.muntha.care")  # fmt: skip
 
 
 def make_card(rule_ids: list[str], lang: str, facts: dict | None = None) -> FactorCard:
@@ -52,14 +58,19 @@ def computed(rule_ids: list[str], lang: str, key: str | None = None, **values) -
 
 
 def _is_weakening(rule: Rule) -> bool:
-    return rule.polarity != "good" and not rule.rule_ids[0].startswith("rm.")  # rm.*: practices, not factors
+    rule_id = rule.rule_ids[0]
+    if rule_id.startswith("rm.") or rule.polarity == "good":  # rm.*: practices, not factors
+        return False
+    record = library.record(rule_id)
+    return record is not None and record.get("polarity") in ADVERSE or rule_id in FACTOR_IDS
 
 
 def _carded(rule, lang: str):
     if not isinstance(rule, Rule) or not _is_weakening(rule):
         return rule
-    # the rule's own sentence is the "what"; the source line is the one already localised
-    found = factor(rule.rule_ids, lang, what=rule.text, source=rule.source)
+    # the rule's own sentence is the "what" when it follows the text rules; the source line is already localised
+    said = {} if textcheck.problems(rule.text, lang) else {"what": rule.text}
+    found = factor(rule.rule_ids, lang, source=rule.source, **said)
     if found is None:
         return rule
     found.dense = rule.dense or 1

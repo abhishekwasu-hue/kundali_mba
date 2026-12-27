@@ -73,7 +73,7 @@ table .factor { font-size: 1.15em; }
 {# reports stored before change order 10 Part B have no blocks #}
 {% set partb = (part1.get("partb") or {}).get("blocks", []) %}
 {% macro cards(list) %}{% for c in list or [] %}<div class="factor">
-<p class="keep"><span class="head">{{ t("karmaCardWhat") }}:</span> {{ c.what }}</p>
+<p class="keep"><span class="head">{{ t("karmaCardWatch" if c.mixed else "karmaCardWhat") }}:</span> {{ c.what }}</p>
 {% if not c.compact %}<p><b>{{ t("karmaCardWhy") }}:</b> {{ c.why }}{% if c.source %} <span class="legend">[{{ c.source }}]</span>{% endif %}</p>
 <p><b>{{ t("karmaCardDaily") }}:</b> {{ c.daily }}</p>
 <p><b>{{ t("karmaCardReduces") }}:</b> {{ c.reduces }}</p>{% endif %}

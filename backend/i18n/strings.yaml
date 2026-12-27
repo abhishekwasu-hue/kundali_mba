@@ -1957,6 +1957,7 @@ dpMore: ["सविस्तर", "विस्तार से", "More detail"]
 # change order 15: karma-centred guidance
 karmaNatureTitle: ["तुमचा स्वभाव, बलस्थाने आणि क्षमता", "आपका स्वभाव, खूबियाँ और क्षमता", "Your nature, strengths and capacity"]
 karmaCardWhat: ["काय कमकुवत आहे", "क्या कमज़ोर है", "What is weak"]
+karmaCardWatch: ["काय लक्षात ठेवावे", "क्या ध्यान में रखें", "What to watch"]
 karmaCardWhy: ["कुंडली असे का सांगते", "कुंडली ऐसा क्यों कहती है", "Why the chart says so"]
 karmaCardDaily: ["रोजच्या जीवनात", "रोज़मर्रा के जीवन में", "In daily life"]
 karmaCardReduces: ["काय कमी होऊ शकते किंवा उशीर होऊ शकतो", "क्या घट सकता है या देर से मिल सकता है", "What it can reduce or delay"]

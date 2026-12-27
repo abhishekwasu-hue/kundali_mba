@@ -30,6 +30,7 @@ class FactorCard(BaseModel):
     practice: Practice | None = None
     improves: str
     closing: str
+    mixed: bool = False  # the rule reads both ways: a softer heading than "What is weak"
     compact: bool = False  # a repeat of a card already printed: what, one action, a pointer (in `closing`)
 
     @model_validator(mode="after")
@@ -72,7 +73,8 @@ def card(rule_ids: list[str], lang: str, facts: dict | None = None) -> FactorCar
         return getattr(text, lang)
 
     said = rule["text"][lang] if rule else ""
-    if said and textcheck.scale_words(said, lang):  # an older text that breaks K2.4 is not quoted
+    # an older text that breaks the wording rules (scale, safety, language) is not quoted
+    if said and any(p not in ("short", "jargon") for p in textcheck.problems(said, lang)):
         said = ""
     if said and textcheck.too_short(said, lang):
         said = f"{_SHORT_RULE[lang]} {said}"
@@ -106,4 +108,5 @@ def card(rule_ids: list[str], lang: str, facts: dict | None = None) -> FactorCar
         improves=t(entry.improves),
         closing=facts.get("pointer") or i18n.t("karmaCardPointer", lang) if compact else t(entry.closing),
         compact=compact,
+        mixed=bool(rule) and rule.get("polarity") == "mixed",
     )

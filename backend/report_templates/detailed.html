@@ -166,7 +166,7 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
 {% macro factor(b) %}
 {# run-in labels and numbered actions: a card takes a few lines, so that the book stays a book #}
 <div class="factor{{ ' again' if b.compact else '' }}">
-  <p>{{ lbl("karmaCardWhat") }} {{ b.what }}{% if b.source %} <span class="source">({{ b.source }})</span>{% endif %}
+  <p>{{ lbl("karmaCardWatch" if b.mixed else "karmaCardWhat") }} {{ b.what }}{% if b.source %} <span class="source">({{ b.source }})</span>{% endif %}
   {% if b.compact %}{{ lbl("karmaCardActions") }} {{ b.actions[0] }} <i>{{ b.closing }}</i></p>
   {% else %}{{ lbl("karmaCardWhy") }} {{ b.why }} {{ lbl("karmaCardDaily") }} {{ b.daily }} {{ lbl("karmaCardReduces") }} {{ b.reduces }}</p>
   <p>{{ lbl("karmaCardActions") }} {% for a in b.actions %}<b>{{ num(loop.index) }}.</b> {{ a }} {% endfor %}</p>

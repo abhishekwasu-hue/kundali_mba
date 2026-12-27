@@ -1876,6 +1876,8 @@
   applies_to:
     conditions:
     - house.attention
+    - sav.attention
+    - bb.low
   term:
     mr: कुंडलीचा एकत्रित अंदाज कुंडलीतील एक भाव या बाबतीत अधिक लक्ष देण्यास सांगतो.
     hi: कुंडली का कुल आकलन कुंडली का एक भाव के विषय में अधिक ध्यान देने को कहता है।
@@ -1906,3 +1908,75 @@
   practice_ref: null
   rationale: General practical habit matched to the meaning of the factor.
   source: null
+- id: g.planets.slow
+  domain: effort
+  applies_to:
+    conditions:
+    - sb.below
+    - ik.kashta
+    - jg.swapna
+    - jg.sushupti
+  term:
+    mr: यातील काही ग्रहांना गणनेनुसार कमी आधार आहे, म्हणून त्यांची फळे जास्त प्रयत्नाने मिळतात.
+    hi: इनमें से कुछ ग्रहों को गणना के अनुसार कम सहारा है, इसलिए उनका फल अधिक प्रयास से मिलता है।
+    en: Some of these planets have less support by calculation, so their results come with more effort.
+  daily:
+    mr: उदाहरणार्थ, या विषयांतील काम पूर्ण व्हायला अपेक्षेपेक्षा जास्त वेळ लागू शकतो.
+    hi: उदाहरण के लिए, इन विषयों का काम पूरा होने में उम्मीद से ज़्यादा समय लग सकता है।
+    en: For example, work in these matters may take longer to finish than you expected.
+  reduces:
+    mr: यामुळे प्रगतीचा वेग कमी होऊ शकतो आणि निकाल उशिरा दिसू शकतात.
+    hi: इससे प्रगति की गति घट सकती है और नतीजे देर से दिख सकते हैं।
+    en: This can slow your progress and make the results show later.
+  actions:
+  - mr: आठवड्याचा ठरावीक सराव ठेवा आणि प्रत्येक आठवड्यात काय झाले ते लिहा.
+    hi: हर हफ़्ते का अभ्यास तय रखें और लिखें कि उस हफ़्ते क्या हुआ।
+    en: You can fix a weekly practice and note what you did each week.
+  - mr: एका अनुभवी व्यक्तीकडून महिन्यातून एकदा आपल्या कामावर मत घ्या.
+    hi: किसी अनुभवी व्यक्ति से महीने में एक बार अपने काम पर राय लें।
+    en: You can ask an experienced person once a month to look over your work.
+  improves:
+    mr: सराव, अनुभव आणि चांगली दशा यामुळे हे विषय हळूहळू सोपे होतात.
+    hi: अभ्यास, अनुभव और अच्छी दशा से ये विषय धीरे-धीरे आसान होते हैं।
+    en: Practice, experience and a better period make these matters easier over time.
+  closing:
+    mr: छोट्या सातत्यपूर्ण पावलांनी तुम्ही हा पाया भक्कम करू शकता.
+    hi: छोटे और लगातार कदमों से आप यह नींव मज़बूत कर सकते हैं।
+    en: With small and steady steps you can make this base firm.
+  rationale: Patrika strength tables (below required strength, kashta, dreaming or sleeping state); effort and review.
+- id: g.period.prepare
+  domain: effort
+  applies_to:
+    conditions:
+    - gochara.effort
+    - gochara.vedha
+    - saturn.now.prepare
+    - varshaphal.muntha.care
+  term:
+    mr: हा काळ या विषयांत नेहमीपेक्षा जास्त तयारी आणि संयम मागतो.
+    hi: यह समय इन विषयों में सामान्य से अधिक तैयारी और धैर्य माँगता है।
+    en: This period asks for more preparation and patience than usual in these matters.
+  daily:
+    mr: उदाहरणार्थ, ठरवलेले काम पुढे ढकलावे लागू शकते किंवा पुन्हा करावे लागू शकते.
+    hi: उदाहरण के लिए, तय किया काम आगे टालना या दोबारा करना पड़ सकता है।
+    en: For example, a planned task may have to be moved or done a second time.
+  reduces:
+    mr: यामुळे काही काळ कामे हळू होऊ शकतात आणि निकालाला उशीर होऊ शकतो.
+    hi: इससे कुछ समय काम धीमे हो सकते हैं और नतीजों में देर हो सकती है।
+    en: This can slow things for a while and delay the outcome.
+  actions:
+  - mr: महिन्याच्या सुरुवातीला तीन महत्त्वाची कामे आणि त्यांच्या तारखा लिहा.
+    hi: महीने की शुरुआत में तीन ज़रूरी काम और उनकी तारीखें लिखें।
+    en: You can write down three important tasks and their dates at the start of each month.
+  - mr: महत्त्वाचा निर्णय घेण्याआधी थोडा वेळ थांबा आणि विश्वासू व्यक्तीचा सल्ला घ्या.
+    hi: बड़ा फ़ैसला लेने से पहले थोड़ा रुकें और किसी भरोसेमंद व्यक्ति की सलाह लें।
+    en: You can pause before a big decision and take the advice of someone you trust.
+  improves:
+    mr: हा काळ पुढे सरकतो तसा दबाव कमी होतो आणि अनुभव उपयोगी पडतो.
+    hi: यह समय आगे बढ़ने पर दबाव घटता है और अनुभव काम आता है।
+    en: The pressure eases as the period moves on, and what you learn stays useful.
+  closing:
+    mr: आधीपासून तयारी केल्यास हा काळ तुम्ही शांतपणे पार करू शकता.
+    hi: पहले से तैयारी करके आप यह समय शांति से पार कर सकते हैं।
+    en: With preparation in advance you can pass through this time calmly.
+  rationale: Patrika transit and annual-chart lines that ask for preparation; planning and counsel.

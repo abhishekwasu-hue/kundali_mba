@@ -41,6 +41,15 @@ _WEAKNESS = {"combust": "combust", "war.lost": "war_lost", "dignity.debilitated"
              "strength.mild": "strength_mild"}  # fmt: skip
 _HOUSE_SAV = re.compile(r"c\.house\.(\d+)\.sav\.(\d+)$")
 _HOUSE_WEAK = re.compile(r"c\.house\.(\d+)\.combine\.(both_weak|house_weak_lord_strong)$")
+# chart conditions a card's "why" can name, most telling first (phrases["fact"])
+_FACTS = (
+    ("lord_in", re.compile(r"c\.house\.(?P<h>\d+)\.lord_in\.(?P<m>\d+)$")),
+    ("occupant", re.compile(rf"c\.house\.(?P<h>\d+)\.occupant\.(?P<p>{'|'.join(PLANETS)})$")),
+    ("aspect", re.compile(rf"c\.house\.(?P<h>\d+)\.aspect\.(?P<p>{'|'.join(PLANETS)})$")),
+    ("sits", re.compile(rf"c\.(?:ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})\.house_from_lagna\.(?P<h>\d+)$")),
+    ("rules", re.compile(rf"c\.(?:ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})\.rules_house\.(?P<h>\d+)$")),
+    ("period", re.compile(rf"c\.(?:ad|pd|md)\.(?P<p>{'|'.join(PLANETS)})$")),
+)  # fmt: skip
 _QA = re.compile(rf"c\.qa\.({'|'.join(QA_CARE)})\.([a-z]*)\.(\d*)$")
 _PLANET = re.compile(rf"c\.({'|'.join(PLANETS)})\.(combust|war\.lost|dignity\.debilitated|strength\.mild)$")
 _LORD = re.compile(r"c\.(?:lord:(\d+)|(?:house|sign|dignity|combust):([a-z]+))$")
@@ -71,6 +80,19 @@ class Deck:
         return node[self.lang].format(**values)
 
     # -- cards ----------------------------------------------------------------------------------------------------
+    def chart_why(self, conditions) -> str:
+        """The chart facts a line was read from, as one sentence; "" when none can be named."""
+        found: list[str] = []
+        for key, pattern in _FACTS:
+            for c in conditions:
+                if len(found) < 2 and (m := pattern.match(c)):
+                    values = {k: i18n.planet(v, self.lang) if k == "p" else i18n.num(int(v), self.lang)
+                              for k, v in m.groupdict().items()}  # fmt: skip
+                    found.append(self.say("fact", key, **values))
+        if not found:
+            return ""
+        return self.say("fact", "lead", facts=f" {self.say('fact', 'and')} ".join(dict.fromkeys(found)))
+
     def make(self, ids: list[str], what: str = "", why: str = "", extra: str = "") -> dict | None:
         facts = {k: v for k, v in (("what", what), ("why", why)) if v}
         try:
@@ -136,7 +158,7 @@ class Deck:
             entry, what = library.find(ids), ""
             if entry and not (depth_section.usable(text, self.lang) and not SPECULATION.search(text)):
                 what = getattr(entry.term, self.lang)  # words the report never prints are not quoted on a card
-            out.append(self.make([*ids, *conditions], what))
+            out.append(self.make([*ids, *conditions], what, self.chart_why(conditions)))
         return [c for c in out if c]
 
     def conditions(self, ids) -> list[dict]:
@@ -219,6 +241,30 @@ def compact(groups, lang: str) -> None:
         cards[:] = kept
 
 
+def compact_document(part1: dict, sections: list, lang: str) -> None:
+    """One report: a guidance entry printed in full in part1 is short in the paragraphs after it (report.html prints
+    part1 first). `sections`: the analysis sections, as models or plain dicts."""
+    full: set[str] = set()
+
+    def walk(node) -> None:
+        if isinstance(node, list):
+            for x in node:
+                walk(x)
+        elif isinstance(node, dict):
+            if node.get("type") == "factor" and not node["compact"]:
+                full.add(node["factor_id"])
+            for v in node.values():
+                walk(v)
+
+    walk(part1)
+    for section in sections:
+        for p in section["paragraphs"] if isinstance(section, dict) else section.paragraphs:
+            for c in (p.get("cards") or []) if isinstance(p, dict) else p.cards:
+                if c["factor_id"] in full and not c["compact"]:
+                    c.update(compact=True, actions=c["actions"][:1], practice=None,
+                             closing=i18n.t("karmaCardPointer", lang))  # fmt: skip
+
+
 class _NoCard:
     """Stands for a card the library cannot give yet, so that the chapter is still written."""
 
@@ -268,7 +314,7 @@ def as_markdown(cards, notes, lang: str) -> list[str]:
     out = []
     for c in cards:
         head = lambda key: i18n.t(f"karmaCard{key}", lang)  # noqa: E731
-        out += [f"> **{head('What')}:** {c['what']}"]
+        out += [f"> **{head('Watch' if c.get('mixed') else 'What')}:** {c['what']}"]
         if not c["compact"]:
             out += [f"> **{head('Why')}:** {c['why']} {'[' + c['source'] + ']' if c['source'] else ''}".rstrip(),
                     f"> **{head('Daily')}:** {c['daily']}", f"> **{head('Reduces')}:** {c['reduces']}"]  # fmt: skip

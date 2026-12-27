@@ -14,6 +14,7 @@ from backend.app.part1 import build_part1
 from backend.app.schemas import BirthData, KundliRequest, ProfileData
 from backend.app.security import decrypt, encrypt, new_id
 from backend.findings import build
+from backend.narrator import karma_cards
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.llm import LLMNarrator
 from backend.narrator.schema import Person
@@ -129,6 +130,7 @@ def narrate(db: Session, kundli: Kundli) -> None:
     models = usage_by_model(usage, get_settings().usd_inr)
     for row in models:
         db.add(ReportCost(kundli_id=kundli.id, **row))
+    karma_cards.compact_document(result["part1"], analysis.sections, data.lang)
     result["analysis"] = analysis.model_dump()
     result["narration"] = {"narrator": name, "models": models, "replaced_sections": replaced}
     kundli.result_enc = encrypt(result)
@@ -146,6 +148,7 @@ def choose_topic(db: Session, kundli: Kundli, number: int, topic: str) -> None:
     result["analysis"]["sections"] = [
         section.model_dump() if s["id"] == sid else s for s in result["analysis"]["sections"]
     ]
+    karma_cards.compact_document(result["part1"], result["analysis"]["sections"], data.lang)
     kundli.input_enc = encrypt(data.model_dump(mode="json"))
     kundli.result_enc = encrypt(result)
     db.commit()

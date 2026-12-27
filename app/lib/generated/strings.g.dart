@@ -1480,6 +1480,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'dpMore' => l.dpMore,
       'karmaNatureTitle' => l.karmaNatureTitle,
       'karmaCardWhat' => l.karmaCardWhat,
+      'karmaCardWatch' => l.karmaCardWatch,
       'karmaCardWhy' => l.karmaCardWhy,
       'karmaCardDaily' => l.karmaCardDaily,
       'karmaCardReduces' => l.karmaCardReduces,

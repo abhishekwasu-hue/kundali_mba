@@ -47,6 +47,7 @@ def test_without_guidance_the_weak_point_stays_as_it_was(monkeypatch):
 def test_supporting_points_and_practices_get_no_card(monkeypatch):
     asked: list = []
     monkeypatch.setattr(cards, "factor", lambda ids, *a, **kw: asked.append(ids))
+    monkeypatch.setattr(cards.library, "record", lambda rule_id: {"polarity": "care"})
     cards.attach([_section(_rule("r.good", "good"), _rule("rm.x"), _rule("r.care"))], "en")
     assert asked == [["r.care"]]
 
