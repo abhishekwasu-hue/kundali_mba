@@ -97,3 +97,36 @@ Applied: content/rules_career, docs/modules/career.md (added condition keys). Op
 - Question: can both be included, and under what source rules?
 - Findings: Lal Kitab = five volumes, 1939-1952, by Pt. Roop Chand Joshi (1898-1982); 1952 edition 1,173 pages is the final compilation; vol. 3 (1941) is on archive.org (Wikipedia "Lal Kitab"; Wikipedia "Pandit Roop Chand Joshi"). Indian copyright = author's life + 60 years, so protected to end of 2042: paraphrase only, no text reproduction. KP: method by K.S. Krishnamurti (KP Readers); methods are not copyrightable, so the rules are written in own words.
 - Decision: owner approved both, ON by default, switchable off. Lal Kitab source pages to be supplied privately by the owner (not committed). Applied in PROMPT_14 item 17.
+
+## 2026-12-27 — Subscription service: periodic dasha/transit updates (WhatsApp, email)
+Question: can paid/annual subscribers get personalised dasha/transit updates by WhatsApp and email; delivery cost, rules, competitors, what the app already has.
+Findings:
+- WhatsApp Cloud API: per-message billing since 1 Jul 2025; India marketing ~Rs 0.8631, utility/auth ~Rs 0.115 (+18% GST) (Meta pricing page via Interakt/MyOperator rate pages); INR billing mandatory by 31 Dec 2026; explicit opt-in; limits 250 → 2,000 (verified) → auto-scaling; astrology not a restricted category. Periodic horoscope/dasha content likely categorised marketing; renewal/report-ready notices can be utility. Sources: developers.facebook.com/docs/whatsapp/pricing, .../new-template-guidelines/, business.whatsapp.com/policy.
+- Email: Amazon SES $0.10/1,000; Brevo free 300/day; Gmail bulk-sender rules (SPF, DKIM, DMARC, one-click unsubscribe, spam <0.3%).
+- Payments: RBI e-mandate framework (21 Apr 2026): no AFA up to Rs 15,000, pre-debit notice ≥24 h; Razorpay 2% + GST; Cashfree UPI AutoPay Rs 7.5 + Rs 5/15 per debit. GST on astrology 18% (SAC 999799) — confirm with CA.
+- DPDP Rules 2025 notified 14 Nov 2025; notice/rights/retention rules apply ~May 2027; separate consent per purpose/channel.
+- Competitors (AstroSage, Astrotalk, AstroYogi, Clickastro, GaneshaSpeaks): per-minute chat, pujas, gems; no proactive own-chart dasha subscription found. Closest: align27 ($79.99/yr, English). Common complaints: wallet pressure, generic readings, undisclosed AI, hard cancel.
+- Repo: accounts, money/ (Razorpay, Play), notify.py outbox, alerts.py (MD/AD/transits, no pratyantar), consent routes exist; WhatsApp/push only log; plan prices null; flags off.
+Decision: proposed plans Rs 499 / 999 / 1,799 per year (owner to decide); phases: engine+app+email → WhatsApp → payments → growth.
+Applied: owner report (Claude Doc "Kundli app subscription service"); future PROMPT_16 after owner decisions.
+
+## 2026-12-27 — Astrologer chat/call, puja booking, gemstone store as services
+Question: how to offer per-minute consultation, online puja and certified gems ethically.
+Findings: Astrotalk FY26 revenue Rs 1,823 cr (consults Rs 1,657 cr, store Rs 166 cr, ads Rs 823 cr) (openthemagazine.com); per-minute Rs 10–200 (inc42.com/?p=424056); no public commission %; refund models (astrotalk.com refund policy; astroyogi.com/moneyback-guarantee); closed-system PPI needs no RBI authorisation (rbi.org.in FAQ 126) — wallet paying third-party astrologers to be checked by CA; TDS 194-O 0.1%. Puja: Sri Mandir 50+ temples, pooled pujas, ~25% platform share (inc42 AppsForBharat); CCPA fined Amazon over unauthorised temple prasad (inc42.com/?p=569454). Gems: labs GII/IGI/GIA/IIGJ, synthetic-as-natural fraud (rapaport.com), fake rudraksha (hinduismtoday.com); GST 3% polished / 0.25% rough (tallysolutions, confirm CBIC). Rules: E-Commerce Rules 2020, Dark Patterns Guidelines 2023, Drugs and Magic Remedies Act 1954, ASCI/CCPA penalties, Maharashtra anti-black-magic Act 2013 (fear and miracle claims).
+Decision (defaults, owner to confirm): 30% commission on chat and puja, 3 free minutes, pay-per-session first, own-network priests/temples with written consent, gems later (rudraksha/mala first), only lab-certified stones. App already has consult/ and store/ modules (flags off).
+Applied: owner report Claude Doc https://claude.ai/artifact/RjKiycQQT6FYBiffd42DoC ; future PROMPT_17.
+
+## 2026-12-27 — Deep review of the subscription and chat/puja/gems reports + new-services market gaps
+Review findings (applied to both owner reports and PROMPT_16):
+- Store fees were missing: Google Play 15% on auto-renewing subs (user-choice India −4 pts) — support.google.com/googleplay/android-developer/answer/112622, /13306652; Apple 15% only with Small Business Program — developer.apple.com/app-store/small-business-program/. Net per Rs 999 plan: web ~785, Android ~655–675, iOS ~678.
+- Annual renewal median 25% (revenuecat.com); astrology paid install median Rs 112 (attributionbenchmarks.com/benchmarks/astrology/); Astrotalk ads 45% of revenue.
+- WhatsApp: per-user marketing caps (India 2/24h, error 131049) — developers.facebook.com .../marketing-templates/per-user-limits/; service replies charged after 1,000/month from 1 Oct 2026.
+- DPDP: Rules 3, 5–16 from 13 May 2027; family members separate consent; verifiable parental consent for minors.
+- Apple 4.3(b) fortune-telling saturated category.
+- Chat: Android wallet recharge routed to Play would pay 15% on the astrologer share; Play exempts 1:1 services between two individuals (support.google.com/googleplay/android-developer/answer/10281818), Apple 3.1.3(d). Free minutes not built and cost Rs 90/user; recording off; LiveKit already used; TDS now s.393 IT Act 2025; GST TCS 0.5%; puja facilitation fee taxable (Maharashtra AAR); GIA coloured-stone report from Rs 7,110.
+- Safety: block phone/UPI in chat, no off-app remedy selling (Divine Talk Rs 12.21 lakh case); temple pujas only with trust authorisation (Trimbakeshwar complaints).
+New-service gaps (owner proposal doc https://claude.ai/artifact/DvcKzCeVNapCkcpgPfFakc): family shraddha/tithi reminders, personalised Marathi family panchang, nakshatra baby names, mental-health referral (Tele-MANAS 14416), second-opinion + prediction diary, verified purohit network with fixed prices, NRI remote puja for parents, krishi panchang (nakshatra + IMD), career = kundli + aptitude + counsellor; later vastu for rentals, senior mode, Ayurveda routine, pilgrimage planning, funeral-rites partners, marriage counselling, courses. Avoid: temple ticket resale, matrimony marketplace, holding donations, certification claims.
+
+## 2026-12-27 — Shraddha tithi observance rule (for PROMPT 17 B1)
+Finding: annual shraddha is kept on the tithi of death in the same lunar month; the observance day is the one where that tithi prevails during Aparahna (afternoon, 4th of 5 day parts), not the sunrise tithi; calendars show "tithi dwayam" and "sunya tithi" cases; Pitru Paksha shraddha only after the first year; unknown tithi → Sarva Pitru Amavasya. Sources: onlinejyotish.com/astrology-tools/shraddha-tithi.php ; drikpanchang.com/utilities/tithi/hindu-shraddha-tithi-calculator.html ; drikpanchang.com shraddha tithi pages. Adhika masa handling not verified — logged as open question in PROMPT 17.
+Decision: unified service-partner registration (astrologer/purohit/both, owner's idea), area marketplace with in-app booking and commission (owner's idea). Applied: PROMPT_17_PARTNERS_FAMILY_TRUST.md.
