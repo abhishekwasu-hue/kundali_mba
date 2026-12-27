@@ -45,9 +45,9 @@ and conditions beside the verdict; verdict, score and classical cautions stay.
 **Weak planet** (maturity list): S7 verdict mild; with no birth time only combust or uncancelled debilitated.
 
 ## Sources
-Naisargika Dasha years: as quoted in PROMPT 15 (Saravali / Brihat Jataka); the passage is not in the repository, so it
-is unverified. Maturity ages: "traditional practice, no BPHS verse" (`karmaMaturityNote`). Missing texts are listed by
-`personality()["missing_sources"]`; nothing classical is written from memory.
+Naisargika Dasha years: Phaladeepika 22.27, order also Saravali 41.21 (docs/RESEARCH.md). Maturity ages: "traditional
+practice, no BPHS verse" (`karmaMaturityNote`). Still missing (`personality()["missing_sources"]`): character results
+for the lagna nakshatra, the navamsa signs and the birth panchang; nothing is concluded from them.
 
 ## Cards and library
 `backend/karma/contract.py`: `FactorCard` and `card(rule_ids, lang, facts=None)`; `rule_ids` are rule ids and/or
@@ -55,3 +55,11 @@ condition ids, `facts` may give `what`, `why`, `source`, `compact`, `pointer`. A
 first, then the entry's (2 to 4 in all); an engine-only factor has no record, so its entry needs two actions. Raises
 `MissingGuidance` when no entry covers the ids. Library: `content/karma/guidance/*.yaml`, schema
 `backend/karma/library.py:Entry`.
+
+## Where the cards appear
+Existing report and answers: `backend/narrator/karma_cards.py` (one full card per guidance entry in a report,
+`compact_document`). Detailed patrika: `backend/app/detailed/cards.py`. Personality chapter:
+`backend/karma/chapter.py` (`content/rules_personality/`; each sentence names the chart's own planet, house matter or
+quality, which keeps `tools/interchangeability.py` within its limit). Checks: `tools/check_karma.py` (coverage, full
+sentences, universal wording), `tools/karma_regression.py` (305 births). A rule that reads both ways is headed "What
+to watch", not "What is weak".

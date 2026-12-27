@@ -497,3 +497,17 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B603 | KP ruling planets (see B502): which moment? | The moment the order was made, at the birth place; a document built without an order uses local noon. | Owner. |
 | B604 | Placidus cusps are not defined inside the polar circles; births there get clipped cusps, with no note. | Not handled; no listed city is that far north. | Engineering / owner. |
 | B605 | Bhava bala totals have no independent oracle (PyJHora counts differently), and the dasha and house rule conditions were not checked verse by verse in this review. | Parts are tested against their definitions. | Astrologer. |
+
+## Change order 15: karma-centred guidance
+
+| id | Question | Provisional default | Who decides |
+|---|---|---|---|
+| B700 | Resilience, track-record and tempering have no weights or limits in the texts. | Our own settings in `config/karma.yaml`, listed in `docs/modules/karma.md`; only a "care" verdict is tempered, and nothing classical is removed. | Owner and astrologer. |
+| B701 | No character results were found for the lagna nakshatra, the navamsa signs or the birth panchang (K3A items 2, 7, 9). | Nothing is concluded from them; the panchang values are only stated, and the lagna star is read through its Vimshottari lord's qualities (our own link). | Astrologer: give a text and page. |
+| B702 | Each planet's "risk", "better way" and "quality in daily life" lines in `content/rules_personality/` are our own wording, not classical statements. | Kept, without a source tag. | Astrologer and owner. |
+| B703 | K2.2 asks for an entry per weakening rule id. | One shared guidance entry lists the ids it covers (no wildcards); 193 entries cover about 1,500 ids, and the build fails on any id without one. | Owner: say which factors need their own wording. |
+| B704 | Detailed patrika page count with the cards and the nature chapter. | Full-life samples are 68 to 75 pages (59 without a birth time): inside the 50-80 test limit, above the 55-70 target for many births. A guidance entry is printed in full once and short after that. | Owner: accept, or name what to shorten. |
+| B705 | The nature chapter repeated the same sentences in every chart (interchangeability 43%, limit 15%). | No limit or exclusion changed: sentences now name the chart's planet, house matter or quality; "nothing was found in the texts" lines were removed; "only a tendency" is printed on the synthesis only. Now 9-11%. | Owner: read the review pack for tone. |
+| B706 | Patrika lines that are not rule records (KP, divisional charts, middling bands): weakening factors? | No. The weak readings (`backend/app/detailed/cards.py` `FACTOR_IDS`) get cards; the rest are information. | Astrologer. |
+| B707 | The classical Moon-sign, lagna-sign and nakshatra records, the guidance library and all new mr/hi text were written without a native or scholar review. | Shown as they are; review pack in `docs/review/samples/karma_guidance/`. | Owner and astrologer. |
+| B708 | Should the existing single-question answer of the assistant shorten cards already printed in the report? | No: it is read on its own, so its cards stay full. | Owner. |

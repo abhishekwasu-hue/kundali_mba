@@ -16,7 +16,7 @@ track:
   some_min: 2
   blocks_strong: {past_results: [poor], hard_times: [still_recovering]}
 experience: {horizon_years: 10}
-# Naisargika Dasha: [lord, years], in order from birth (PROMPT 15, K3.4). Passage not in the repository: unverified.
+# Naisargika Dasha: [lord, years], in order from birth (PROMPT 15, K3.4). Phaladeepika 22.27; Saravali 41.21 (order).
 naisargika: [[moon, 1], [mars, 2], [mercury, 9], [venus, 20], [jupiter, 18], [sun, 20], [saturn, 50]]
 # Planet maturity ages: traditional practice, no BPHS verse (printed with that label).
 maturity: {jupiter: 16, sun: 22, moon: 24, venus: 25, mars: 28, mercury: 32, saturn: 36, rahu: 42, ketu: 48}

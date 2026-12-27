@@ -14,12 +14,9 @@ SECTIONS = ("lagna", "nakshatra", "moon", "sun_ak", "lagna_planets", "special", 
 # every weakness condition a "manage" item can emit, for the guidance coverage check
 FACTOR_IDS = tuple(f"c.{p}.{w}" for p in PLANETS
                    for w in ("combust", "war.lost", "dignity.debilitated", "strength.mild"))  # fmt: skip
-MISSING_SOURCES = [
-    "Phaladeepika ch. 9 (lagna sign results)",
-    "Brihat Jataka ch. 17-18 (Moon sign results)",
-    "Brihat Samhita ch. 15 (nakshatra results for lagna and Moon)",
-    "Saravali / Brihat Jataka passage for the naisargika Dasha",
-    "BPHS ch. 24 v. 145-148 as a rule record",
+MISSING_SOURCES = [  # docs/RESEARCH.md, "Personality chapter"
+    "Character results for the lagna nakshatra (the texts read speak of the Moon's asterism)",
+    "Character results for the navamsa signs",
     "Character results of the birth panchang (vaara, tithi, yoga, karana, gana, yoni, nadi)",
 ]
 
@@ -31,7 +28,7 @@ def _item(section: str, trait_id: str, factors: list[dict], manage: bool = False
 
 
 def base_items(f: Facts) -> list[dict]:
-    """Sections lagna .. arudha (panchang has no cited character result yet)."""
+    """Sections lagna .. arudha (panchang has no cited character result)."""
     chart, out = f.chart, []
 
     def add(section: str, trait_id: str, factors: list[dict]) -> None:

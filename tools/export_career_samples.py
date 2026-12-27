@@ -18,7 +18,7 @@ from backend.app.part1 import build_part1  # noqa: E402
 from backend.app.schemas import KundliRequest  # noqa: E402
 from backend.app.service import compute, person_of  # noqa: E402
 from backend.narrator.composer import RulesNarrator  # noqa: E402
-from backend.narrator.karma_cards import as_markdown  # noqa: E402
+from backend.narrator.karma_cards import as_markdown, compact_document  # noqa: E402
 from backend.narrator.trace import Trace, sentences  # noqa: E402
 from tools import interchangeability as ic  # noqa: E402
 
@@ -57,6 +57,7 @@ def markdown(number: int, birth: dict, lang: str) -> str:
     trace = Trace()
     part1 = build_part1(chart, transits, report, lang, person=person_of(data), trace=trace)
     analysis = RulesNarrator().narrate(chart, report, person_of(data), lang)
+    compact_document(part1, analysis.sections, lang)
     appendix: list[str] = []
 
     def line(text: str) -> str:

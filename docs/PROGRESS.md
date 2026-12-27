@@ -64,3 +64,10 @@ off. Rules: 159 (156 read in the source, 3 not). Review: `docs/review/vastu/DEFE
 
 Not done: the app screen for buying the report (V19); no modern-source rules and no map tiles; the compass was never run on a
 real phone; no scholar has checked the Sanskrit readings and no native speaker the Marathi and Hindi.
+
+## Change order 15: karma-centred guidance (PROMPT_15, 2026-12-27)
+
+Built: engine `capacity`, verdict tempering and `personality`; optional track-record fields; guidance library (mr, hi,
+en) with factor cards in the existing report, the answers, the detailed patrika and the app; the personality chapter
+"Your nature, strengths and capacity"; full-sentence and universal-wording checks. Contract: `docs/modules/karma.md`.
+Counts: `docs/review/samples/karma_guidance/counts.md`. Open: B700-B708.

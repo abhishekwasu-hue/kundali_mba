@@ -9,6 +9,15 @@ To comment: add a line starting with `>` under the sentence, saying what to chan
 <!-- section: personality -->
 
 Asha, courage and your own hard work can become what people know you for (Venus, lord of your house of self, in the house of courage; 36 bindus). Courage gathers as you practise, so attempt something slightly harder than last week. Naming the feeling before acting gives you a moment of real choice. Speaking of your efforts helps others see the depth behind your reserve.
+> **What is weak:** Moon is weak, which means its results come reduced, late or after more effort; they are not denied.
+> **Why the chart says so:** The combined reckoning of its strength, divisional places and state shows this planet with less power.
+> **In daily life:** For example, a small piece of news may unsettle your mind for the whole day.
+> **What it can reduce or delay:** This can reduce your peace of mind and the steadiness of your decisions.
+> **What you can do:** You can keep fixed times for sleep and meals every day. You can talk openly with a trusted person once a week.
+> **Supporting traditional practice (optional):** For Moon, the text lists a mantra of 11,000 repetitions, taken up gradually if you wish, and a modest offering such as white flowers and milk-rice. [BPHS 84, v. 15-25]
+> **What improves it over time:** As you mature, you can handle the side of the Moon with more understanding. The traditional maturity age of Moon, 24 years, has passed, so experience now works in your favour. (Traditional practice — no BPHS verse)
+> The care you take on purpose can turn this side into a strength of yours.
+
 
 Care is welcomed most when it leaves the other person some space. You make better headway in this area after agreeing on clear expectations with those involved (Venus in the house of courage).
 
@@ -45,6 +54,14 @@ Based on: lord of the house of wealth in the house of intellect; lord of the hou
 <!-- section: learning -->
 
 Asha, virtue and friendship stand out; with children, patience and expert advice can sometimes help (Mercury, lord of your house of intellect, in the house of intellect; 27 bindus). A sound education and caring roots give you lasting inner steadiness. Taking up one postponed repair at a time can turn frustration into satisfaction. Contentment improves when you finish enjoying one comfort before chasing another.
+> **What to watch:** Virtue and friendship stand out; with benefic support children come easily, otherwise patience and expert advice may help.
+> **Why the chart says so:** In your chart the ruler of house 5 sits in house 5 and Mercury sits in house 5, and this point is read from that. [BPHS 24, v. 53]
+> **In daily life:** For example, you may begin a course and find it hard to keep on.
+> **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
+> **What you can do:** Note new ideas and discuss family planning openly with a qualified doctor. You can reserve a fixed time every day for study. You can talk with children or students patiently and regularly.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
 
 Regular study hours help your bright ideas mature into work you can show (Mercury in the house of intellect). Study at home, especially of something meaningful, brings deep satisfaction.
 
@@ -69,6 +86,14 @@ Based on: lord of the house of home and comfort in the house of home and comfort
 <!-- section: partnership -->
 
 Asha, contentment lasts when both keep some independence indoors (Mars, lord of your house of partnership, in the house of home and comfort; 27 bindus). Set aside regular time with your partner that is free from work talk (Mars in the house of home and comfort). Cooperation works especially well for you here, so invite partners into your plans (Mars in the house of home and comfort). You can put fierce concentration into this area while still leaving room for other voices (Mars in the house of home and comfort).
+> **What to watch:** Truthfulness, intelligence and faith show, and your partner may want independence at home.
+> **Why the chart says so:** In your chart the ruler of house 7 sits in house 4 and Mars looks at house 7, and this point is read from that. [BPHS 24, v. 76]
+> **In daily life:** For example, unspoken expectations may create distance with a partner.
+> **What it can reduce or delay:** This can delay understanding and trust in shared matters.
+> **What you can do:** Respect your partner's own sphere of decisions and keep dental check-ups. You can agree the terms of a partnership in writing at the start. You can hear your partner out fully without interrupting.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
 
 Creative daring can turn an ordinary event into a memorable success.
 
@@ -85,6 +110,22 @@ Asha, a little preparation keeps your energy, confidence and way of being runnin
 Your personal energy is well supported, so take the lead on matters that concern your life (Venus in the house of courage). This is a time for patience, responsibility and building firm foundations (Sade Sati: March 2025 - May 2032).
 
 Choose words carefully when instructing and write expectations down (for your house of service and routine).
+> **What is weak:** Anger, faltering nerve or strain with siblings and helpers may show up.
+> **Why the chart says so:** In your chart the ruler of house 6 sits in house 3 and Moon looks at house 6, and this point is read from that. [BPHS 24, v. 63]
+> **In daily life:** For example, small troubles may collect and feel like heavy strain.
+> **What it can reduce or delay:** This can slow your work and add to tiredness.
+> **What you can do:** Choose words carefully when instructing and write expectations down. You can list dues and deadlines in one place and meet them on time. If a dispute arises, you can keep written records and handle it calmly.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
+> **What is weak:** The house of service and routine has less support, so matters of daily work, service and routine may ask for more effort from you.
+> **Why the chart says so:** This is read from the support points the house receives and the strength of the planet that rules it.
+> **In daily life:** For example, small troubles may collect and feel like heavy strain.
+> **What it can reduce or delay:** This can slow your work and add to tiredness.
+> **What you can do:** If a dispute arises, you can keep written records and handle it calmly. You can list dues and deadlines in one place and meet them on time.
+> **What improves it over time:** Once a regular system is in place, the base of this area strengthens with experience.
+> Less support is not a closed door, it is an invitation to prepare a little more.
+
 
 Based on: Saturn transit; lord of the house of self in the house of courage, as seen earlier; your habits; house of self: Sarvashtakavarga strength.
 
@@ -93,6 +134,14 @@ Based on: Saturn transit; lord of the house of self in the house of courage, as 
 <!-- section: question_1 -->
 
 On money and savings, your chart is behind you; keep up a record of spending and a fixed saving (Mercury in the house of intellect). Keep building the skill (Mercury is weaker in the navamsa chart). You can expect backing from this side (the point count of your house of gains is good). Snags tend to soften sooner (your house of wealth has a gentle influence on it).
+> **What is weak:** Keep building the skill (Mercury is weaker in the navamsa chart).
+> **Why the chart says so:** This point comes from the calculation of the planetary positions in your chart.
+> **In daily life:** For example, an early success may need extra care to keep.
+> **What it can reduce or delay:** This can delay the point where the result becomes steady.
+> **What you can do:** You can build one work skill through regular practice. You can review your progress once a month and choose the next step.
+> **What improves it over time:** As practice and experience grow, this side steadily becomes stronger.
+> One small step taken today lays the ground for later progress.
+
 
 No period stands out for money and savings in the next five years; review again around December 2026. Go slower on money and savings through January 2027 - June 2027; January 2030 - May 2030.
 

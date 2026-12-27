@@ -17,7 +17,7 @@ from backend.app.pdf import render_pdf  # noqa: E402
 from backend.app.service import compute, person_of  # noqa: E402
 from backend.narrator.composer import RulesNarrator  # noqa: E402
 from backend.narrator.depth_section import PLACES  # noqa: E402
-from backend.narrator.karma_cards import as_markdown  # noqa: E402
+from backend.narrator.karma_cards import as_markdown, compact_document  # noqa: E402
 from backend.narrator.trace import Trace, sentences  # noqa: E402
 from tools import interchangeability as ic  # noqa: E402
 
@@ -31,6 +31,7 @@ def report(birth: dict, lang: str):
     trace = Trace()
     part1 = build_part1(chart, transits, found, lang, person=person_of(data), trace=trace)
     analysis = RulesNarrator().narrate(chart, found, person_of(data), lang)
+    compact_document(part1, analysis.sections, lang)
     document = {
         "name": data.name, "lang": lang, "status": "ready",
         "birth": data.birth.model_dump(mode="json", include={"birth_date", "birth_time", "time_accuracy",
