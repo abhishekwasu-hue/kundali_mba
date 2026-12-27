@@ -12,6 +12,8 @@ import '../account.dart';
 import '../free/entry.dart';
 import '../money/common.dart';
 import '../money/paged.dart';
+import '../partners/common.dart' show AiChip;
+import 'intro.dart';
 import '../pages.dart';
 import 'appointments.dart';
 import 'common.dart';
@@ -207,13 +209,18 @@ class _AstrologerListState extends ConsumerState<_AstrologerList> with Busy {
             child: ListTile(
               isThreeLine: true,
               leading: Avatar(a),
-              title: Text('${a['name']}'),
+              title: Wrap(
+                spacing: 8,
+                crossAxisAlignment: WrapCrossAlignment.center,
+                children: [Text('${a['name']}'), if (a['ai'] == true) const AiChip()],
+              ),
               subtitle: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text((a['skills'] as List).map((s) => skillName(context, '$s')).join(', ')),
                   Text('${perMinute(context, (a['rates'] as Map)['chat'], lang)} · ${ratingText(context, a, lang)}'),
                   StatusChip('${a['status']}'),
+                  if (a['intro'] != null) IntroLine(a['intro'] as Map),
                 ],
               ),
               trailing: a['favourite'] == true ? const Icon(Icons.favorite) : const Icon(Icons.chevron_right),
@@ -287,6 +294,7 @@ class _AstrologerScreenState extends ConsumerState<AstrologerScreen> with Busy {
                               Avatar(a),
                               const SizedBox(width: 12),
                               Expanded(child: Text('${a['name']}', style: context.text.titleLarge)),
+                              if (a['ai'] == true) const AiChip(),
                               IconButton(
                                 tooltip: favourite ? l.removeFavourite : l.addFavourite,
                                 icon: Icon(favourite ? Icons.favorite : Icons.favorite_border),
@@ -322,6 +330,7 @@ class _AstrologerScreenState extends ConsumerState<AstrologerScreen> with Busy {
                           Text((a['languages'] as List).map((s) => languages[s] ?? '$s').join(', ')),
                           if (about.isNotEmpty) ...[const SizedBox(height: 8), Text(about)],
                           const SizedBox(height: 12),
+                          if (a['intro'] != null) IntroButton(astrologerId: widget.id, intro: a['intro'] as Map),
                           for (final entry in consultTypes.entries)
                             if ((a['rates'] as Map)[entry.key] != null && ref.watch(flagProvider(entry.value))) ...[
                               const SizedBox(height: 8),
@@ -401,9 +410,12 @@ class _AstrologerScreenState extends ConsumerState<AstrologerScreen> with Busy {
 
 /// Wallet check, optional chart sharing with consent, and the request.
 class RequestScreen extends ConsumerStatefulWidget {
-  const RequestScreen({super.key, required this.astrologerId, this.type = 'chat'});
+  const RequestScreen({super.key, required this.astrologerId, this.type = 'chat', this.intro = false});
 
   final String astrologerId, type;
+
+  /// A first session at the intro price, within the sessions the person has left.
+  final bool intro;
 
   @override
   ConsumerState<RequestScreen> createState() => _RequestScreenState();
@@ -448,6 +460,7 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
         'type': widget.type,
         'platform': ref.read(platformProvider),
         'rate_paise': rate,
+        if (widget.intro) 'intro': true,
         if (_profile.isNotEmpty) 'profile_id': _profile,
         'share_consent': _profile.isNotEmpty && _consent,
         if (_preview && (question.isNotEmpty || _profile.isNotEmpty)) 'preview_consent': previewNotice,
@@ -487,7 +500,8 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                 builder: (context, data) {
                   final (a, balance, profiles) = data;
                   final rate = (a['rates'] as Map)[widget.type] as int? ?? 0;
-                  final enough = balance >= rate * minMinutes;
+                  final offer = widget.intro ? a['intro'] as Map? : null;
+                  final enough = balance >= (offer == null ? rate * minMinutes : offer['price_paise'] as int);
                   return Panel(
                     title: '${a['name']}',
                     child: StatefulBuilder(
@@ -495,8 +509,9 @@ class _RequestScreenState extends ConsumerState<RequestScreen> with Busy {
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           Text(perMinute(context, rate, lang), style: context.text.titleMedium),
+                          if (offer != null) IntroLine(offer),
                           Text('${l.walletBalanceTitle}: ${money(balance, lang)}'),
-                          Text(l.minimumNeeded('$minMinutes', money(rate * minMinutes, lang))),
+                          if (offer == null) Text(l.minimumNeeded('$minMinutes', money(rate * minMinutes, lang))),
                           if (!enough)
                             Padding(
                               padding: const EdgeInsets.only(top: 8),

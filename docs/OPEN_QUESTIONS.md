@@ -568,3 +568,8 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B955 | Should the second opinion give practices quoted from the classical texts instead of the guidance library? | The reviewed free practices of the karma guidance library; a citation is given for the factor, not for the practice. | Owner, astrologer. |
 | B956 | What does the paid astrologer review of a second opinion cost, and how is it paid? | Price 0, so it is not offered; payment is not built. | Owner. |
 | B957 | What should the shraddha rule show when the tithi is in two days' Aparahna? | As `engine/festivals.py` period rules: the day covered longer (the first if equal); both days are listed with a note. | Astrologer. |
+| B970 | Should the marketplace use the device location or the profile city as its first area? | Neither yet: the person picks a district; distance is measured from that district. The app has no location permission. | Owner. |
+| B971 | On which clock are rite and visit dates and times chosen? | India Standard Time. A payer abroad picks their zone from a short list and sees both clocks. | Owner. |
+| B972 | Where does a shared baby-name list open? | `<server origin>/#/names/shared/<token>`: the web app must be served at that origin. | Owner. |
+| B973 | How is a taluka chosen? | Typed as text; there is no taluka list yet. | Owner. |
+| B974 | Session credit goes through the payment gateway on Android as well as iOS (live sessions with a person). Is that allowed by the store rules? | Built that way behind the owner switch; digital purchases stay on store billing. | Owner, with a lawyer. |

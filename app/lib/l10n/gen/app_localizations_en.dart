@@ -5168,4 +5168,1110 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataDeletionNotice => 'Your data will be deleted after 48 hours.';
+
+  @override
+  String get p17Ai => 'AI';
+
+  @override
+  String get p17NotOpen => 'This service is not open yet.';
+
+  @override
+  String get p17None => 'Nothing here yet.';
+
+  @override
+  String get p17Any => 'Any';
+
+  @override
+  String get p17Save => 'Save';
+
+  @override
+  String get p17Saved => 'Saved.';
+
+  @override
+  String get p17Edit => 'Edit';
+
+  @override
+  String get p17Back => 'Previous step';
+
+  @override
+  String get p17Continue => 'Continue';
+
+  @override
+  String get p17SaveContinue => 'Save and continue';
+
+  @override
+  String get p17FillRequired => 'Please fill in all the required details.';
+
+  @override
+  String get p17BadTime => 'Write times as hour:minute, with the start before the end.';
+
+  @override
+  String get p17JoinTitle => 'Join as a service partner';
+
+  @override
+  String get p17JoinIntro =>
+      'You can join as an astrologer, a purohit or both. Every step is saved, so you can stop and resume later.';
+
+  @override
+  String get p17Role_astrologer => 'Astrologer';
+
+  @override
+  String get p17Role_purohit => 'Purohit';
+
+  @override
+  String get p17Both => 'Both';
+
+  @override
+  String p17Step(String n, String total) {
+    return 'Step $n of $total';
+  }
+
+  @override
+  String get p17Step_roles => 'Roles';
+
+  @override
+  String get p17Step_identity => 'About you';
+
+  @override
+  String get p17Step_documents => 'Bank, PAN and agreement';
+
+  @override
+  String get p17Step_purohit => 'Purohit details';
+
+  @override
+  String get p17Step_rites => 'Rites and dakshina';
+
+  @override
+  String get p17Step_references => 'References';
+
+  @override
+  String get p17Step_temple => 'Temple authorisation';
+
+  @override
+  String get p17Step_areas => 'Service area';
+
+  @override
+  String get p17Step_hours => 'Availability';
+
+  @override
+  String get p17Step_astrologer => 'Astrologer details';
+
+  @override
+  String get p17Step_done => 'Your application';
+
+  @override
+  String get p17DisplayName => 'Name shown to people';
+
+  @override
+  String get p17Languages => 'Which languages do you serve in?';
+
+  @override
+  String get p17Experience => 'Experience (years)';
+
+  @override
+  String get p17PhotoLink => 'Photo link (optional, https)';
+
+  @override
+  String p17Bio(String lang) {
+    return 'About you ($lang)';
+  }
+
+  @override
+  String get p17PublicListing => 'Show me in the public listing';
+
+  @override
+  String get p17PublicListingHelp =>
+      'Without your consent your name does not appear on the district pages of the website.';
+
+  @override
+  String get p17ReferredBy => 'Referral code from someone (optional)';
+
+  @override
+  String p17ReferralCode(String code) {
+    return 'Your referral code: $code';
+  }
+
+  @override
+  String get p17DocumentsHelp =>
+      'A bank account or UPI and a PAN are needed to pay you. They are stored securely and are not shown again.';
+
+  @override
+  String get p17AccountName => 'Account holder\'s name';
+
+  @override
+  String get p17AccountNumber => 'Account number';
+
+  @override
+  String get p17Ifsc => 'IFSC code';
+
+  @override
+  String get p17Upi => 'UPI ID';
+
+  @override
+  String get p17Pan => 'PAN';
+
+  @override
+  String get p17BankSaved => 'Bank details are already saved. Fill them in again only to change them.';
+
+  @override
+  String get p17PanSaved => 'The PAN is already saved.';
+
+  @override
+  String get p17AgreementSummary =>
+      'Under the agreement the commission is shown beforehand, rates are published, there is no pressure to sell remedies, and no money is taken from customers outside the app.';
+
+  @override
+  String get p17Agree => 'I have read the agreement and I accept it.';
+
+  @override
+  String get p17Agreed => 'You have accepted the current agreement.';
+
+  @override
+  String get p17AgreeNeeded => 'Accept the agreement to continue.';
+
+  @override
+  String p17AgreementVersion(String version) {
+    return 'Agreement version $version accepted.';
+  }
+
+  @override
+  String get p17Traditions => 'Shakha / tradition';
+
+  @override
+  String get p17Tradition_rigvedi => 'Rigvedi';
+
+  @override
+  String get p17Tradition_yajurvedi => 'Yajurvedi';
+
+  @override
+  String get p17Tradition_samavedi => 'Samavedi';
+
+  @override
+  String get p17Tradition_atharvavedi => 'Atharvavedi';
+
+  @override
+  String get p17Tradition_other => 'Other';
+
+  @override
+  String get p17BasePlace => 'Your town or city';
+
+  @override
+  String get p17Radius => 'Home-visit radius (km; 0 means no home visits)';
+
+  @override
+  String get p17OnlineSankalp => 'I offer online sankalp';
+
+  @override
+  String get p17Accepting => 'I am taking new bookings';
+
+  @override
+  String get p17RitesHelp => 'Choose the rites you perform. Keep each dakshina within the range shown.';
+
+  @override
+  String get p17ChooseRite => 'Choose at least one rite.';
+
+  @override
+  String p17DakshinaRange(String min, String max) {
+    return 'Dakshina range: $min to $max';
+  }
+
+  @override
+  String get p17Dakshina => 'Dakshina (₹)';
+
+  @override
+  String get p17Samagri => 'Samagri';
+
+  @override
+  String get p17SamagriIncluded => 'Samagri included in the dakshina';
+
+  @override
+  String get p17Travel => 'Travel';
+
+  @override
+  String get p17Temple => 'Temple';
+
+  @override
+  String get p17NoTemple => 'No temple';
+
+  @override
+  String get p17TempleHelp =>
+      'If a rite is performed at a named temple, add the trust\'s written authorisation. The temple\'s name is not shown until it is checked. Otherwise, continue.';
+
+  @override
+  String get p17TempleName => 'Temple name';
+
+  @override
+  String get p17UploadLetter => 'Upload the authorisation';
+
+  @override
+  String get p17Temple_pending => 'Being checked';
+
+  @override
+  String get p17Temple_verified => 'Verified';
+
+  @override
+  String get p17Temple_rejected => 'Not accepted';
+
+  @override
+  String get p17ReferencesHelp =>
+      'Name people such as a temple trustee, a guru or a regular client. Our staff will phone them.';
+
+  @override
+  String p17Reference(String n) {
+    return 'Reference $n';
+  }
+
+  @override
+  String get p17ReferenceRelation => 'How they know you';
+
+  @override
+  String get p17Phone => 'Phone number';
+
+  @override
+  String get p17AreasHelp => 'Add the districts or talukas you serve.';
+
+  @override
+  String get p17AreaSearch => 'Search for a town or city';
+
+  @override
+  String p17AreaChosen(String district, String state) {
+    return 'District: $district, $state';
+  }
+
+  @override
+  String get p17Taluka => 'Taluka (optional)';
+
+  @override
+  String get p17AddArea => 'Add area';
+
+  @override
+  String get p17HoursHelp => 'Give the hours of each day (India time). A day left empty counts as not available.';
+
+  @override
+  String get p17From => 'From';
+
+  @override
+  String get p17To => 'To';
+
+  @override
+  String get p17BlockedDates => 'Dates you are away';
+
+  @override
+  String get p17AddDate => 'Add date';
+
+  @override
+  String get p17AstrologerHelp =>
+      'First complete the astrologer application, test and rates. Save here once you have applied.';
+
+  @override
+  String get p17AstrologerApply => 'Open the astrologer application';
+
+  @override
+  String get p17IntroOptIn => 'Offer intro sessions to new customers';
+
+  @override
+  String get p17IntroOptInHelp => 'You earn nothing for intro minutes, and the platform pays nothing for them.';
+
+  @override
+  String get p17InPersonFee => 'Fee for a visit at your place (₹, optional)';
+
+  @override
+  String get p17InPersonFeeHelp => 'Leave empty to offer no visits.';
+
+  @override
+  String get p17OfficeAddress => 'Address for visits';
+
+  @override
+  String get p17OfficeAddressHelp => 'Customers see the address only after they have paid for the booking.';
+
+  @override
+  String get p17SaveInPerson => 'Save visit details';
+
+  @override
+  String get p17ApplicationSent => 'We have your application. The status of each role changes here as it is checked.';
+
+  @override
+  String get p17RoleStatus_applied => 'Applied';
+
+  @override
+  String get p17RoleStatus_test => 'Test to be taken';
+
+  @override
+  String get p17RoleStatus_checks => 'Being checked';
+
+  @override
+  String get p17RoleStatus_interview => 'Interview';
+
+  @override
+  String get p17RoleStatus_approved => 'Approved';
+
+  @override
+  String get p17RoleStatus_rejected => 'Not approved';
+
+  @override
+  String get p17RoleStatus_suspended => 'Suspended';
+
+  @override
+  String get p17Dashboard => 'Partner dashboard';
+
+  @override
+  String get p17EditApplication => 'Edit application and details';
+
+  @override
+  String get p17CommissionTitle => 'Commission';
+
+  @override
+  String get p17Commission => 'Commission';
+
+  @override
+  String get p17Kind_session => 'Chat and call sessions';
+
+  @override
+  String get p17Kind_appointment => 'Appointments';
+
+  @override
+  String get p17Kind_in_person => 'Visits in person';
+
+  @override
+  String get p17Kind_rite => 'Pujas and rites';
+
+  @override
+  String get p17PujaBookings => 'Puja and visit bookings';
+
+  @override
+  String get p17Calendar => 'Calendar';
+
+  @override
+  String get p17Earnings => 'Earnings and payouts';
+
+  @override
+  String get p17Outstanding => 'To be paid';
+
+  @override
+  String get p17Paid => 'Paid out';
+
+  @override
+  String get p17Documents => 'Documents and agreement';
+
+  @override
+  String get p17Kyc => 'Identity check';
+
+  @override
+  String get p17Kyc_none => 'Not started';
+
+  @override
+  String get p17Kyc_pending => 'Pending';
+
+  @override
+  String get p17Kyc_verified => 'Verified';
+
+  @override
+  String get p17Nearby => 'Astrologers and purohits in your area';
+
+  @override
+  String get p17NearbyTab => 'Nearby';
+
+  @override
+  String get p17RoleFilter => 'Role';
+
+  @override
+  String get p17Rite => 'Rite';
+
+  @override
+  String p17UpTo(String price) {
+    return 'Up to $price';
+  }
+
+  @override
+  String get p17Day => 'Available on';
+
+  @override
+  String get p17SortDistance => 'Distance: nearest first';
+
+  @override
+  String get p17ComingSoon => 'Coming soon in this area. If you are a service partner, please join.';
+
+  @override
+  String p17Km(String km) {
+    return '$km km';
+  }
+
+  @override
+  String p17PriceFrom(String price) {
+    return 'From $price';
+  }
+
+  @override
+  String get p17Badge_kyc => 'Identity checked';
+
+  @override
+  String get p17Badge_references => 'References checked';
+
+  @override
+  String get p17Badge_test => 'Test passed';
+
+  @override
+  String p17IntroOffer(String price, String minutes) {
+    return 'Intro session: $price, up to $minutes minutes';
+  }
+
+  @override
+  String p17IntroLeft(String count) {
+    return 'Intro sessions you have left: $count';
+  }
+
+  @override
+  String get p17StartIntro => 'Start an intro session';
+
+  @override
+  String p17AtTemple(String name) {
+    return 'Temple: $name';
+  }
+
+  @override
+  String get p17Connect => 'Connect and book';
+
+  @override
+  String get p17ContactAfterBooking =>
+      'Phone numbers and addresses are shown only after a confirmed booking, and only what it needs.';
+
+  @override
+  String p17InPerson(String price) {
+    return 'Book a visit in person ($price)';
+  }
+
+  @override
+  String get p17InPersonTitle => 'Visit in person';
+
+  @override
+  String p17BookRite(String name) {
+    return 'Book $name';
+  }
+
+  @override
+  String get p17BookPuja => 'Book a puja or rite';
+
+  @override
+  String get p17MyBookings => 'My bookings';
+
+  @override
+  String get p17NoBookings => 'No bookings yet.';
+
+  @override
+  String get p17Booking => 'Booking';
+
+  @override
+  String get p17FamilyBrings => 'The family provides';
+
+  @override
+  String get p17PurohitBrings => 'The purohit brings';
+
+  @override
+  String get p17Mode_home => 'At home';
+
+  @override
+  String get p17Mode_temple => 'At a temple';
+
+  @override
+  String get p17Mode_online => 'Online sankalp';
+
+  @override
+  String get p17MuhurtaPlace => 'Place for the muhurta';
+
+  @override
+  String get p17SuggestDates => 'Suggest muhurta dates';
+
+  @override
+  String get p17ChooseDate => 'Choose a date';
+
+  @override
+  String get p17TimeIndia => 'Time (India time)';
+
+  @override
+  String get p17Nri => 'I am booking from outside India';
+
+  @override
+  String get p17PayerZone => 'Your time zone';
+
+  @override
+  String get p17FindPurohit => 'Find a purohit';
+
+  @override
+  String get p17NoPurohit => 'No purohit matches this date and area. Please try another date.';
+
+  @override
+  String get p17AddressLine => 'Address';
+
+  @override
+  String get p17AddressLine2 => 'Locality (optional)';
+
+  @override
+  String get p17City => 'Town or city';
+
+  @override
+  String get p17Pincode => 'PIN code';
+
+  @override
+  String get p17SankalpNames => 'Family names for the sankalp';
+
+  @override
+  String get p17Gotra => 'Gotra';
+
+  @override
+  String get p17PlatformFee => 'Platform service fee';
+
+  @override
+  String get p17FeeTax => 'GST on the service fee';
+
+  @override
+  String get p17ConsultFee => 'Consultation fee';
+
+  @override
+  String get p17AddressAfterPay => 'The address is shown after payment.';
+
+  @override
+  String get p17TermsTitle => 'Cancellation and refunds';
+
+  @override
+  String p17TermsAccept(String hours) {
+    return 'The purohit accepts within $hours hours; otherwise the booking is offered to another or refunded.';
+  }
+
+  @override
+  String get p17TermsFreeCancel => 'A cancellation is refunded in full.';
+
+  @override
+  String p17TermsCancel(String hours, String percent) {
+    return 'Cancelling is free until $hours hours before the rite; after that $percent% is kept. If the platform cancels, it pays the same charge.';
+  }
+
+  @override
+  String p17TermsProof(String hours) {
+    return 'For online and overseas bookings a photo or video is provided within $hours hours.';
+  }
+
+  @override
+  String get p17TermsRefund => 'If the rite is not performed or the proof is missing, you are refunded in full.';
+
+  @override
+  String get p17Status_awaiting_payment => 'Waiting for payment';
+
+  @override
+  String get p17Status_offered => 'Waiting to be accepted';
+
+  @override
+  String get p17Status_accepted => 'Accepted';
+
+  @override
+  String get p17Status_done => 'Marked as done';
+
+  @override
+  String get p17Status_completed => 'Completed';
+
+  @override
+  String get p17Status_cancelled => 'Cancelled';
+
+  @override
+  String get p17Status_refunded => 'Refunded';
+
+  @override
+  String get p17Status_disputed => 'Under review';
+
+  @override
+  String get p17FamilyTime => 'Family\'s time';
+
+  @override
+  String get p17PayerTime => 'Your time';
+
+  @override
+  String get p17When => 'When';
+
+  @override
+  String get p17Place => 'Place';
+
+  @override
+  String get p17YourShare => 'Your share';
+
+  @override
+  String get p17AcceptBy => 'Accept by';
+
+  @override
+  String get p17Contact => 'Contact';
+
+  @override
+  String get p17Proof => 'Proof of completion';
+
+  @override
+  String p17ProofDue(String time) {
+    return 'The proof is due by $time.';
+  }
+
+  @override
+  String get p17ViewProof => 'View proof';
+
+  @override
+  String get p17Video => 'A video has been uploaded.';
+
+  @override
+  String get p17UploadProof => 'Upload a photo or video';
+
+  @override
+  String get p17MarkDone => 'Mark as done';
+
+  @override
+  String get p17ConfirmAsk => 'Was the rite performed?';
+
+  @override
+  String get p17ConfirmYes => 'Yes, it was';
+
+  @override
+  String get p17ConfirmNo => 'No, there is a problem';
+
+  @override
+  String get p17CancelBooking => 'Cancel booking';
+
+  @override
+  String get p17CancelAsk => 'Cancel this booking?';
+
+  @override
+  String p17CancelRefund(String amount) {
+    return 'You would get back $amount.';
+  }
+
+  @override
+  String get p17Rate => 'Rate the booking';
+
+  @override
+  String get p17SendRating => 'Send rating';
+
+  @override
+  String get p17Ancestors => 'Ancestors\' tithi';
+
+  @override
+  String get p17AncestorsHelp =>
+      'Add family members who have passed away. You are reminded 7 days and 1 day before the shraddha tithi.';
+
+  @override
+  String get p17AddAncestor => 'Add an ancestor';
+
+  @override
+  String get p17RemoveAncestor => 'Remove this entry?';
+
+  @override
+  String get p17Relation => 'Relation';
+
+  @override
+  String get p17ObservingCity => 'City where it is observed';
+
+  @override
+  String get p17MonthSystem => 'Month system';
+
+  @override
+  String get p17Amanta => 'Amanta';
+
+  @override
+  String get p17Purnimanta => 'Purnimanta';
+
+  @override
+  String get p17KnowDeath => 'I know the date of death';
+
+  @override
+  String get p17KnowTithi => 'I know the tithi';
+
+  @override
+  String get p17KnowNothing => 'I do not know the tithi';
+
+  @override
+  String get p17DeathDate => 'Date of death';
+
+  @override
+  String get p17DeathTime => 'Time of death (optional)';
+
+  @override
+  String get p17DeathPlace => 'Place of death';
+
+  @override
+  String get p17PakshaLabel => 'Paksha';
+
+  @override
+  String get p17TithiLabel => 'Tithi';
+
+  @override
+  String get p17MonthLabel => 'Lunar month';
+
+  @override
+  String get p17Paksha_shukla => 'Shukla paksha';
+
+  @override
+  String get p17Paksha_krishna => 'Krishna paksha';
+
+  @override
+  String get p17Purnima => 'Purnima';
+
+  @override
+  String get p17Amavasya => 'Amavasya';
+
+  @override
+  String get p17Tithi_1 => 'Pratipada';
+
+  @override
+  String get p17Tithi_2 => 'Dwitiya';
+
+  @override
+  String get p17Tithi_3 => 'Tritiya';
+
+  @override
+  String get p17Tithi_4 => 'Chaturthi';
+
+  @override
+  String get p17Tithi_5 => 'Panchami';
+
+  @override
+  String get p17Tithi_6 => 'Shashthi';
+
+  @override
+  String get p17Tithi_7 => 'Saptami';
+
+  @override
+  String get p17Tithi_8 => 'Ashtami';
+
+  @override
+  String get p17Tithi_9 => 'Navami';
+
+  @override
+  String get p17Tithi_10 => 'Dashami';
+
+  @override
+  String get p17Tithi_11 => 'Ekadashi';
+
+  @override
+  String get p17Tithi_12 => 'Dwadashi';
+
+  @override
+  String get p17Tithi_13 => 'Trayodashi';
+
+  @override
+  String get p17Tithi_14 => 'Chaturdashi';
+
+  @override
+  String get p17LunarMonth_chaitra => 'Chaitra';
+
+  @override
+  String get p17LunarMonth_vaishakha => 'Vaishakha';
+
+  @override
+  String get p17LunarMonth_jyeshtha => 'Jyeshtha';
+
+  @override
+  String get p17LunarMonth_ashadha => 'Ashadha';
+
+  @override
+  String get p17LunarMonth_shravana => 'Shravana';
+
+  @override
+  String get p17LunarMonth_bhadrapada => 'Bhadrapada';
+
+  @override
+  String get p17LunarMonth_ashwina => 'Ashwin';
+
+  @override
+  String get p17LunarMonth_kartika => 'Kartika';
+
+  @override
+  String get p17LunarMonth_margashirsha => 'Margashirsha';
+
+  @override
+  String get p17LunarMonth_pausha => 'Pausha';
+
+  @override
+  String get p17LunarMonth_magha => 'Magha';
+
+  @override
+  String get p17LunarMonth_phalguna => 'Phalguna';
+
+  @override
+  String get p17Remind => 'Send reminders';
+
+  @override
+  String p17Observed(String month, String tithi, String paksha) {
+    return 'Shraddha tithi: $month month, $tithi, $paksha';
+  }
+
+  @override
+  String get p17TithiUnknown => 'When the tithi is not known, shraddha can be done on Sarva Pitru Amavasya.';
+
+  @override
+  String get p17NextShraddha => 'Next shraddha';
+
+  @override
+  String get p17PitruPaksha => 'Pitru Paksha day';
+
+  @override
+  String get p17SarvaPitru => 'Sarva Pitru Amavasya';
+
+  @override
+  String p17Candidates(String dates) {
+    return 'Possible days: $dates';
+  }
+
+  @override
+  String get p17BookShraddha => 'Book a purohit for shraddha';
+
+  @override
+  String get p17Board => 'Family board';
+
+  @override
+  String get p17NoMembers => 'Add your family members\' profiles to see the board.';
+
+  @override
+  String get p17ConsentNeeded => 'Details appear here once this member has given their own consent.';
+
+  @override
+  String get p17Saturn => 'Saturn';
+
+  @override
+  String get p17NextChange => 'Next change';
+
+  @override
+  String get p17NextVrat => 'Next vrat';
+
+  @override
+  String get p17NextBirthday => 'Next tithi birthday';
+
+  @override
+  String get p17FullReport => 'Open the full report';
+
+  @override
+  String get p17MemberSettings => 'Choose vrats, festivals and city';
+
+  @override
+  String get p17Vrats => 'Vrats';
+
+  @override
+  String get p17ShowTithiBirthday => 'Show the tithi birthday';
+
+  @override
+  String get p17Names => 'Baby names by nakshatra';
+
+  @override
+  String get p17BabyProfile => 'Baby\'s profile';
+
+  @override
+  String get p17AllNames => 'All names';
+
+  @override
+  String get p17Boy => 'Boy';
+
+  @override
+  String get p17Girl => 'Girl';
+
+  @override
+  String get p17Unisex => 'Either';
+
+  @override
+  String get p17Syllable => 'Starting syllable';
+
+  @override
+  String get p17Syllables => 'Traditional syllables';
+
+  @override
+  String get p17SearchMeaning => 'Search name or meaning';
+
+  @override
+  String p17NakshatraLine(String name, String pada) {
+    return 'Birth nakshatra: $name, pada $pada';
+  }
+
+  @override
+  String get p17Source => 'Source';
+
+  @override
+  String get p17BookNaming => 'Book a purohit for the naming ceremony';
+
+  @override
+  String get p17SaveShortlist => 'Save shortlist';
+
+  @override
+  String get p17ShareShortlist => 'Share with family by link';
+
+  @override
+  String get p17CopyLink => 'Copy link';
+
+  @override
+  String get p17Shared => 'Shared by link';
+
+  @override
+  String get p17Held => 'Held for review';
+
+  @override
+  String p17TeleManas(String number) {
+    return 'Call Tele-MANAS $number';
+  }
+
+  @override
+  String p17Emergency(String number) {
+    return 'Call emergency $number';
+  }
+
+  @override
+  String get p17SecondOpinion => 'Second opinion';
+
+  @override
+  String get p17SecondOpinionHelp => 'Write a claim someone else made. Each factor is checked against your chart.';
+
+  @override
+  String get p17Claim => 'What were you told?';
+
+  @override
+  String get p17Check => 'Check against the chart';
+
+  @override
+  String get p17Claim_present => 'Present';
+
+  @override
+  String get p17Claim_not_present => 'Not present';
+
+  @override
+  String get p17Claim_depends => 'Depends on the method';
+
+  @override
+  String get p17Claim_not_checked => 'Not checked';
+
+  @override
+  String get p17Strength_strong => 'Strong';
+
+  @override
+  String get p17Strength_moderate => 'Moderate';
+
+  @override
+  String get p17Strength_weak => 'Weak';
+
+  @override
+  String p17AskReview(String price) {
+    return 'Ask an astrologer to review ($price)';
+  }
+
+  @override
+  String get p17ReviewAsked => 'A review has been asked for.';
+
+  @override
+  String get p17ReviewDone => 'The astrologer\'s review is done.';
+
+  @override
+  String get p17Diary => 'Prediction diary';
+
+  @override
+  String get p17DiaryHelp => 'This diary is private. When a prediction\'s window ends you are asked what happened.';
+
+  @override
+  String get p17AddPrediction => 'Add a prediction';
+
+  @override
+  String get p17SourceLabel => 'Who said it?';
+
+  @override
+  String get p17Source_app => 'This app';
+
+  @override
+  String get p17Source_other => 'Another astrologer';
+
+  @override
+  String get p17Source_self => 'Myself';
+
+  @override
+  String get p17TopicLabel => 'Topic';
+
+  @override
+  String get p17Topic_career => 'Career';
+
+  @override
+  String get p17Topic_business => 'Business';
+
+  @override
+  String get p17Topic_money => 'Money';
+
+  @override
+  String get p17Topic_family => 'Family';
+
+  @override
+  String get p17Topic_health_routine => 'Health routine';
+
+  @override
+  String get p17Topic_education => 'Education';
+
+  @override
+  String get p17Topic_property => 'Property';
+
+  @override
+  String get p17Topic_other => 'Other';
+
+  @override
+  String get p17PredictionText => 'What was said?';
+
+  @override
+  String get p17Window => 'When should it happen?';
+
+  @override
+  String get p17AggregateOptIn => 'Let this entry count, without my name, in overall figures';
+
+  @override
+  String get p17AppRecord => 'How this app\'s guidance worked for you';
+
+  @override
+  String p17AppRecordLine(String yes, String partly, String no, String open) {
+    return 'Yes: $yes, partly: $partly, no: $no, open: $open';
+  }
+
+  @override
+  String get p17DidItHappen => 'Did it happen?';
+
+  @override
+  String get p17Outcome_yes => 'Yes';
+
+  @override
+  String get p17Outcome_partly => 'Partly';
+
+  @override
+  String get p17Outcome_no => 'No';
+
+  @override
+  String p17NoteShraddha(String date) {
+    return 'The shraddha tithi is on $date.';
+  }
+
+  @override
+  String p17NoteSarvaPitru(String date) {
+    return 'Sarva Pitru Amavasya is on $date.';
+  }
+
+  @override
+  String p17NoteFamily(String date) {
+    return 'A family date falls on $date.';
+  }
+
+  @override
+  String get p17NotePrediction => 'A prediction\'s window has ended. Record what happened.';
+
+  @override
+  String get p17SessionCredit => 'Money for live sessions with a person';
+
+  @override
+  String get p17SessionCreditHelp =>
+      'This money can only pay for live chat, voice or video with an astrologer, never for reports, subscriptions or AI.';
+
+  @override
+  String get badContent => 'Please check what you entered.';
+
+  @override
+  String get careFirst =>
+      'We will not check this astrologically just now. Please talk to someone you trust, or call Tele-MANAS on 14416.';
+
+  @override
+  String get consentNeeded => 'This member\'s consent is needed first.';
+
+  @override
+  String get notAvailable => 'This is not available just now.';
+
+  @override
+  String get tooMany => 'No more can be added. Please remove one first.';
 }

@@ -52,6 +52,9 @@ class ChatLink extends ChangeNotifier {
   final messages = SplayTreeMap<int, Map<String, dynamic>>();
   final pending = <String, String>{}; // client_id -> text
   bool connected = false, typing = false;
+
+  /// The server saw words of distress in what this person wrote.
+  bool care = false;
   int billedSeconds = 0, costPaise = 0;
   int? balancePaise, lowSeconds;
   String? failure;
@@ -202,6 +205,7 @@ class ChatLink extends ChangeNotifier {
       case 'message':
         final seq = frame['seq'] as int;
         messages[seq] = frame;
+        if (frame['care'] == true) care = true;
         if (frame['sender'] == side) {
           pending.remove(frame['client_id']);
         } else {
@@ -215,8 +219,15 @@ class ChatLink extends ChangeNotifier {
         final text = pending.remove(frame['client_id']);
         final seq = frame['seq'] as int;
         if (text != null) {
-          messages[seq] = {'seq': seq, 'sender': side, 'client_id': frame['client_id'], 'text': text};
+          messages[seq] = {
+            'seq': seq,
+            'sender': side,
+            'client_id': frame['client_id'],
+            'text': text,
+            if (frame['held'] == true) 'held': true,
+          };
         }
+        if (frame['care'] == true) care = true;
       case 'delivered' || 'read':
         for (final e in messages.entries) {
           if (e.key <= (frame['seq'] as int) && e.value['sender'] == side) {
@@ -269,6 +280,7 @@ class ChatLink extends ChangeNotifier {
       final m = await api.write('/sessions/$id/messages', {'client_id': clientId, 'text': text});
       pending.remove(clientId);
       messages[m['seq'] as int] = m;
+      if (m['care'] == true) care = true;
     } on ApiException catch (e) {
       // offline: it stays pending and goes when the socket is back
       if (e.code != 'offline') {

@@ -2458,164 +2458,592 @@
  "questionAnswered": "आपके प्रश्न का उत्तर तैयार है।",
  "memberInvite": "आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है।",
  "dataDeletionNotice": "आपकी जानकारी ४८ घंटे बाद हटा दी जाएगी।",
- "p17Month_chaitra": "चैत्र",
- "p17Month_vaishakha": "वैशाख",
- "p17Month_jyeshtha": "ज्येष्ठ",
- "p17Month_ashadha": "आषाढ़",
- "p17Month_shravana": "श्रावण",
- "p17Month_bhadrapada": "भाद्रपद",
- "p17Month_ashwina": "आश्विन",
- "p17Month_kartika": "कार्तिक",
- "p17Month_margashirsha": "मार्गशीर्ष",
- "p17Month_pausha": "पौष",
- "p17Month_magha": "माघ",
- "p17Month_phalguna": "फाल्गुन",
- "p17Note_two_days": "यह तिथि दो दिनों के अपराह्ण काल में आती है। अधिक समय वाला दिन चुना गया है।",
- "p17Note_no_day": "यह तिथि किसी भी दिन के निर्धारित समय पर नहीं आती। दोनों संभावित दिन दिखाए गए हैं; परिवार की परंपरा के अनुसार चुनें।",
- "p17Note_adhik_month": "इस वर्ष अधिक मास है। श्राद्ध निज मास में रखा गया है।",
- "p17Note_kshaya_month": "इस वर्ष क्षय मास है। कृपया अपने पंचांग से भी दिन देख लें।",
- "p17Note_time_unknown": "निधन का समय नहीं दिया गया है, इसलिए दोपहर के समय की तिथि ली गई है।",
- "p17Saturn_sade_sati": "साढ़ेसाती",
- "p17Saturn_ashtama_shani": "अष्टम शनि",
- "p17DashaChange": "{planet} अंतर्दशा आरंभ",
- "@p17DashaChange": {
+ "p17Ai": "AI",
+ "p17NotOpen": "यह सेवा अभी शुरू नहीं हुई है।",
+ "p17None": "अभी कुछ नहीं है।",
+ "p17Any": "कोई भी",
+ "p17Save": "सहेजें",
+ "p17Saved": "सहेज लिया गया।",
+ "p17Edit": "बदलें",
+ "p17Back": "पिछले चरण पर जाएँ",
+ "p17Continue": "आगे बढ़ें",
+ "p17SaveContinue": "सहेजकर आगे बढ़ें",
+ "p17FillRequired": "कृपया सभी ज़रूरी जानकारी भरें।",
+ "p17BadTime": "समय घंटा:मिनट में लिखें, और शुरू का समय अंत से पहले हो।",
+ "p17JoinTitle": "सेवा साझेदार के रूप में जुड़ें",
+ "p17JoinIntro": "आप ज्योतिषी, पुरोहित या दोनों के रूप में जुड़ सकते हैं। हर चरण सहेजा जाता है, इसलिए आप रुककर बाद में आगे बढ़ सकते हैं।",
+ "p17Role_astrologer": "ज्योतिषी",
+ "p17Role_purohit": "पुरोहित",
+ "p17Both": "दोनों",
+ "p17Step": "चरण {n} / {total}",
+ "@p17Step": {
   "placeholders": {
-   "planet": {
+   "n": {
+    "type": "String"
+   },
+   "total": {
     "type": "String"
    }
   }
  },
- "p17TithiBirthday": "तिथि के अनुसार जन्मदिन",
- "p17Shraddha_next": "वार्षिक श्राद्ध",
- "p17Shraddha_pitru_paksha": "पितृपक्ष का श्राद्ध",
- "p17Shraddha_sarva_pitru": "सर्वपितृ अमावस्या",
- "p17NamesTimeNeeded": "नक्षत्र निश्चित करने के लिए जन्म का समय चाहिए।",
- "p17NamesPadaUnknown": "जन्म का समय अनुमानित होने से इस नक्षत्र के चारों चरणों के अक्षर दिखाए गए हैं।",
- "p17NamesNone": "इस अक्षर के नाम सूची में अभी नहीं हैं। परिवार की परंपरा के अनुसार पास का अक्षर लिया जा सकता है।",
- "p17CareTitle": "आप अकेले नहीं हैं",
- "p17CareText": "लगता है कि आप इस समय बहुत कठिन दौर से गुज़र रहे हैं। किसी भरोसेमंद व्यक्ति से आज ही बात करें। Tele-MANAS 14416 पर निःशुल्क, गोपनीय सहायता मिलती है। तुरंत ख़तरा हो तो 112 पर फ़ोन करें।",
- "p17CareAstrologer": "ग्राहक कठिन मनःस्थिति में हो सकते हैं। शांति और सावधानी से उत्तर दें, कोई उपाय न बेचें और स्क्रीन पर दिए सहायता कार्ड (14416) की ओर ध्यान दिलाएँ।",
- "p17SafetyNote": "ऐप के बाहर किसी को पैसे न दें। उपाय खरीदने का दबाव हो तो शिकायत दर्ज करें।",
- "p17So_present_mangal": "आपकी कुंडली में मंगल दोष की स्थिति है: मंगल बताए गए भावों में से एक में है। यह विवाह में स्वभाव का संतुलन रखने का विषय है, किसी घटना की निश्चितता नहीं।",
- "p17So_depends_mangal": "मंगल की स्थिति है पर उसे रद्द करने वाले योग भी हैं, या परिणाम जन्म के समय पर निर्भर है। इसलिए यह मानने की पद्धति पर निर्भर है।",
- "p17So_absent_mangal": "जाँचे गए भावों के अनुसार आपकी कुंडली में मंगल दोष नहीं मिलता।",
- "p17So_present_kalsarpa": "सातों ग्रह राहु-केतु के एक ओर हैं। कालसर्प बाद के समय की धारणा है और यह किसी बुरी घटना को निश्चित नहीं करती।",
- "p17So_depends_kalsarpa": "एक-दो ग्रह बाहर हैं या परिणाम जन्म के समय पर निर्भर है। कुछ पद्धतियाँ इसे आंशिक कालसर्प कहती हैं, कुछ नहीं मानतीं।",
- "p17So_absent_kalsarpa": "आपकी कुंडली में कालसर्प योग नहीं मिलता।",
- "p17So_present_saturn": "इस समय {name} चल रही है ({start} से {end})। इसे धैर्य और नियमित काम का समय माना जाता है; इसमें प्रगति भी हो सकती है।",
- "@p17So_present_saturn": {
+ "p17Step_roles": "भूमिका",
+ "p17Step_identity": "आपकी पहचान",
+ "p17Step_documents": "बैंक, पैन और अनुबंध",
+ "p17Step_purohit": "पुरोहित विवरण",
+ "p17Step_rites": "अनुष्ठान और दक्षिणा",
+ "p17Step_references": "संदर्भ देने वाले लोग",
+ "p17Step_temple": "मंदिर अधिकार पत्र",
+ "p17Step_areas": "सेवा क्षेत्र",
+ "p17Step_hours": "उपलब्ध समय",
+ "p17Step_astrologer": "ज्योतिषी विवरण",
+ "p17Step_done": "आवेदन की स्थिति",
+ "p17DisplayName": "लोगों को दिखने वाला नाम",
+ "p17Languages": "आप किन भाषाओं में सेवा देते हैं?",
+ "p17Experience": "अनुभव (वर्ष)",
+ "p17PhotoLink": "फ़ोटो का लिंक (वैकल्पिक, https)",
+ "p17Bio": "आपके बारे में ({lang})",
+ "@p17Bio": {
+  "placeholders": {
+   "lang": {
+    "type": "String"
+   }
+  }
+ },
+ "p17PublicListing": "सार्वजनिक सूची में मेरा नाम दिखाएँ",
+ "p17PublicListingHelp": "सहमति के बिना आपका नाम वेबसाइट के ज़िला पन्नों पर नहीं आता।",
+ "p17ReferredBy": "किसी का रेफ़रल कोड (वैकल्पिक)",
+ "p17ReferralCode": "आपका रेफ़रल कोड: {code}",
+ "@p17ReferralCode": {
+  "placeholders": {
+   "code": {
+    "type": "String"
+   }
+  }
+ },
+ "p17DocumentsHelp": "भुगतान के लिए बैंक खाता या UPI और पैन चाहिए। यह जानकारी सुरक्षित रखी जाती है और दोबारा नहीं दिखाई जाती।",
+ "p17AccountName": "खाताधारक का नाम",
+ "p17AccountNumber": "खाता संख्या",
+ "p17Ifsc": "IFSC कोड",
+ "p17Upi": "UPI आईडी",
+ "p17Pan": "पैन",
+ "p17BankSaved": "बैंक विवरण पहले से सहेजे हैं। बदलना हो तभी दोबारा भरें।",
+ "p17PanSaved": "पैन पहले से सहेजा है।",
+ "p17AgreementSummary": "अनुबंध के अनुसार: कमीशन पहले से दिखाया जाता है, दरें प्रकाशित रहती हैं, उपाय बेचने का दबाव नहीं होता, और ग्राहकों से ऐप के बाहर पैसे नहीं लिए जाते।",
+ "p17Agree": "मैंने अनुबंध पढ़ा है और मुझे स्वीकार है।",
+ "p17Agreed": "आपने मौजूदा अनुबंध स्वीकार कर लिया है।",
+ "p17AgreeNeeded": "आगे बढ़ने के लिए अनुबंध स्वीकार करें।",
+ "p17AgreementVersion": "अनुबंध संस्करण {version} स्वीकार किया गया है।",
+ "@p17AgreementVersion": {
+  "placeholders": {
+   "version": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Traditions": "शाखा / संप्रदाय",
+ "p17Tradition_rigvedi": "ऋग्वेदी",
+ "p17Tradition_yajurvedi": "यजुर्वेदी",
+ "p17Tradition_samavedi": "सामवेदी",
+ "p17Tradition_atharvavedi": "अथर्ववेदी",
+ "p17Tradition_other": "अन्य",
+ "p17BasePlace": "आपका गाँव या शहर",
+ "p17Radius": "घर आने की अधिकतम दूरी (किमी; ० मतलब घर नहीं आते)",
+ "p17OnlineSankalp": "ऑनलाइन संकल्प करता हूँ",
+ "p17Accepting": "अभी नई बुकिंग लेता हूँ",
+ "p17RitesHelp": "आप जो अनुष्ठान करते हैं उन्हें चुनें। हर अनुष्ठान की दक्षिणा दी गई सीमा में रखें।",
+ "p17ChooseRite": "कम से कम एक अनुष्ठान चुनें।",
+ "p17DakshinaRange": "दक्षिणा की सीमा: {min} से {max}",
+ "@p17DakshinaRange": {
+  "placeholders": {
+   "min": {
+    "type": "String"
+   },
+   "max": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Dakshina": "दक्षिणा (₹)",
+ "p17Samagri": "सामग्री",
+ "p17SamagriIncluded": "सामग्री दक्षिणा में शामिल",
+ "p17Travel": "यात्रा खर्च",
+ "p17Temple": "मंदिर",
+ "p17NoTemple": "कोई मंदिर नहीं",
+ "p17TempleHelp": "यदि कोई अनुष्ठान किसी नामित मंदिर में होता है, तो न्यास का लिखित अधिकार पत्र जोड़ें। जाँच होने तक मंदिर का नाम नहीं दिखाया जाता। ऐसा न हो तो आगे बढ़ें।",
+ "p17TempleName": "मंदिर का नाम",
+ "p17UploadLetter": "अधिकार पत्र जोड़ें",
+ "p17Temple_pending": "जाँच बाकी",
+ "p17Temple_verified": "जाँच हो गई",
+ "p17Temple_rejected": "स्वीकार नहीं",
+ "p17ReferencesHelp": "मंदिर न्यासी, गुरु या नियमित यजमान जैसे लोगों का नाम दें। हमारे कर्मचारी उन्हें फ़ोन करेंगे।",
+ "p17Reference": "व्यक्ति {n}",
+ "@p17Reference": {
+  "placeholders": {
+   "n": {
+    "type": "String"
+   }
+  }
+ },
+ "p17ReferenceRelation": "उनका आपसे संबंध",
+ "p17Phone": "फ़ोन नंबर",
+ "p17AreasHelp": "जिन ज़िलों या तहसीलों में आप सेवा देते हैं उन्हें जोड़ें।",
+ "p17AreaSearch": "गाँव या शहर खोजें",
+ "p17AreaChosen": "ज़िला: {district}, {state}",
+ "@p17AreaChosen": {
+  "placeholders": {
+   "district": {
+    "type": "String"
+   },
+   "state": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Taluka": "तहसील (वैकल्पिक)",
+ "p17AddArea": "क्षेत्र जोड़ें",
+ "p17HoursHelp": "हर दिन का समय (भारतीय समय) लिखें। खाली छोड़े दिन आप उपलब्ध नहीं माने जाएँगे।",
+ "p17From": "से",
+ "p17To": "तक",
+ "p17BlockedDates": "छुट्टी की तारीखें",
+ "p17AddDate": "तारीख जोड़ें",
+ "p17AstrologerHelp": "पहले ज्योतिषी आवेदन, परीक्षा और दरें पूरी करें। आवेदन के बाद यहाँ सहेजें।",
+ "p17AstrologerApply": "ज्योतिषी आवेदन खोलें",
+ "p17IntroOptIn": "नए ग्राहकों को परिचय सत्र दें",
+ "p17IntroOptInHelp": "परिचय सत्र के मिनटों का आपको मानदेय नहीं मिलता; प्लेटफ़ॉर्म भी कुछ नहीं देता।",
+ "p17InPersonFee": "प्रत्यक्ष भेंट का शुल्क (₹, वैकल्पिक)",
+ "p17InPersonFeeHelp": "खाली छोड़ने पर प्रत्यक्ष भेंट नहीं दी जाती।",
+ "p17OfficeAddress": "भेंट का पता",
+ "p17OfficeAddressHelp": "पता बुकिंग का भुगतान होने के बाद ही ग्राहक को दिखता है।",
+ "p17SaveInPerson": "भेंट की जानकारी सहेजें",
+ "p17ApplicationSent": "आपका आवेदन हमारे पास है। जाँच होने पर हर भूमिका की स्थिति यहाँ बदलेगी।",
+ "p17RoleStatus_applied": "आवेदन किया है",
+ "p17RoleStatus_test": "परीक्षा बाकी",
+ "p17RoleStatus_checks": "जाँच जारी",
+ "p17RoleStatus_interview": "साक्षात्कार",
+ "p17RoleStatus_approved": "स्वीकृत",
+ "p17RoleStatus_rejected": "स्वीकृत नहीं",
+ "p17RoleStatus_suspended": "अस्थायी रूप से रोका गया",
+ "p17Dashboard": "साझेदार डैशबोर्ड",
+ "p17EditApplication": "आवेदन और विवरण बदलें",
+ "p17CommissionTitle": "कमीशन",
+ "p17Commission": "कमीशन",
+ "p17Kind_session": "चैट / कॉल सत्र",
+ "p17Kind_appointment": "अपॉइंटमेंट",
+ "p17Kind_in_person": "प्रत्यक्ष भेंट",
+ "p17Kind_rite": "पूजा और अनुष्ठान",
+ "p17PujaBookings": "पूजा और भेंट की बुकिंग",
+ "p17Calendar": "कैलेंडर",
+ "p17Earnings": "कमाई और भुगतान",
+ "p17Outstanding": "बकाया राशि",
+ "p17Paid": "दी गई राशि",
+ "p17Documents": "दस्तावेज़ और अनुबंध",
+ "p17Kyc": "पहचान सत्यापन",
+ "p17Kyc_none": "अभी शुरू नहीं",
+ "p17Kyc_pending": "बाकी",
+ "p17Kyc_verified": "पूरा",
+ "p17Nearby": "आपके इलाके के ज्योतिषी और पुरोहित",
+ "p17NearbyTab": "पास में",
+ "p17RoleFilter": "भूमिका",
+ "p17Rite": "अनुष्ठान",
+ "p17UpTo": "{price} तक",
+ "@p17UpTo": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Day": "उपलब्ध दिन",
+ "p17SortDistance": "दूरी: पास वाले पहले",
+ "p17ComingSoon": "इस इलाके में सेवा जल्द शुरू होगी। यदि आप सेवा साझेदार हैं तो जुड़ें।",
+ "p17Km": "{km} किमी",
+ "@p17Km": {
+  "placeholders": {
+   "km": {
+    "type": "String"
+   }
+  }
+ },
+ "p17PriceFrom": "{price} से",
+ "@p17PriceFrom": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Badge_kyc": "पहचान जाँची गई",
+ "p17Badge_references": "संदर्भ जाँचे गए",
+ "p17Badge_test": "परीक्षा उत्तीर्ण",
+ "p17IntroOffer": "परिचय सत्र: {price}, {minutes} मिनट तक",
+ "@p17IntroOffer": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   },
+   "minutes": {
+    "type": "String"
+   }
+  }
+ },
+ "p17IntroLeft": "आपके बचे परिचय सत्र: {count}",
+ "@p17IntroLeft": {
+  "placeholders": {
+   "count": {
+    "type": "String"
+   }
+  }
+ },
+ "p17StartIntro": "परिचय सत्र शुरू करें",
+ "p17AtTemple": "मंदिर: {name}",
+ "@p17AtTemple": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Connect": "संपर्क और बुकिंग",
+ "p17ContactAfterBooking": "फ़ोन और पता बुकिंग पक्की होने के बाद ही, ज़रूरत भर दिखाए जाते हैं।",
+ "p17InPerson": "प्रत्यक्ष भेंट बुक करें ({price})",
+ "@p17InPerson": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "p17InPersonTitle": "प्रत्यक्ष भेंट",
+ "p17BookRite": "{name} बुक करें",
+ "@p17BookRite": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "p17BookPuja": "पूजा या अनुष्ठान बुक करें",
+ "p17MyBookings": "मेरी बुकिंग",
+ "p17NoBookings": "अभी कोई बुकिंग नहीं है।",
+ "p17Booking": "बुकिंग",
+ "p17FamilyBrings": "परिवार द्वारा लाई जाने वाली सामग्री",
+ "p17PurohitBrings": "पुरोहित लाएँगे",
+ "p17Mode_home": "घर पर",
+ "p17Mode_temple": "मंदिर में",
+ "p17Mode_online": "ऑनलाइन संकल्प",
+ "p17MuhurtaPlace": "मुहूर्त के लिए स्थान",
+ "p17SuggestDates": "शुभ तारीखें सुझाएँ",
+ "p17ChooseDate": "तारीख चुनें",
+ "p17TimeIndia": "समय (भारतीय समय)",
+ "p17Nri": "मैं भारत के बाहर से बुक कर रहा हूँ",
+ "p17PayerZone": "आपका समय क्षेत्र",
+ "p17FindPurohit": "पुरोहित खोजें",
+ "p17NoPurohit": "इस तारीख और इलाके में कोई पुरोहित उपलब्ध नहीं है। दूसरी तारीख देखें।",
+ "p17AddressLine": "पता",
+ "p17AddressLine2": "इलाका (वैकल्पिक)",
+ "p17City": "शहर या गाँव",
+ "p17Pincode": "पिन कोड",
+ "p17SankalpNames": "संकल्प के लिए परिवार के नाम",
+ "p17Gotra": "गोत्र",
+ "p17PlatformFee": "प्लेटफ़ॉर्म सेवा शुल्क",
+ "p17FeeTax": "सेवा शुल्क पर GST",
+ "p17ConsultFee": "परामर्श शुल्क",
+ "p17AddressAfterPay": "भेंट का पता भुगतान के बाद दिखेगा।",
+ "p17TermsTitle": "रद्द करना और धनवापसी",
+ "p17TermsAccept": "पुरोहित {hours} घंटे में बुकिंग स्वीकार करेंगे; नहीं तो किसी और को भेजी जाएगी या पैसे लौटाए जाएँगे।",
+ "@p17TermsAccept": {
+  "placeholders": {
+   "hours": {
+    "type": "String"
+   }
+  }
+ },
+ "p17TermsFreeCancel": "रद्द करने पर पूरी राशि लौटाई जाती है।",
+ "p17TermsCancel": "अनुष्ठान से {hours} घंटे पहले तक रद्द करना निःशुल्क है; उसके बाद {percent}% शुल्क कटता है। प्लेटफ़ॉर्म रद्द करे तो उतनी राशि वह देता है।",
+ "@p17TermsCancel": {
+  "placeholders": {
+   "hours": {
+    "type": "String"
+   },
+   "percent": {
+    "type": "String"
+   }
+  }
+ },
+ "p17TermsProof": "ऑनलाइन और विदेश की बुकिंग के लिए {hours} घंटे में फ़ोटो या वीडियो प्रमाण दिया जाता है।",
+ "@p17TermsProof": {
+  "placeholders": {
+   "hours": {
+    "type": "String"
+   }
+  }
+ },
+ "p17TermsRefund": "अनुष्ठान न हो या प्रमाण न मिले तो पूरी राशि लौटाई जाती है।",
+ "p17Status_awaiting_payment": "भुगतान बाकी",
+ "p17Status_offered": "पुरोहित की स्वीकृति की प्रतीक्षा",
+ "p17Status_accepted": "स्वीकार हो गई",
+ "p17Status_done": "अनुष्ठान पूरा बताया गया",
+ "p17Status_completed": "पूरी",
+ "p17Status_cancelled": "रद्द",
+ "p17Status_refunded": "राशि लौटाई गई",
+ "p17Status_disputed": "शिकायत की जाँच जारी",
+ "p17FamilyTime": "परिवार का समय",
+ "p17PayerTime": "आपका समय",
+ "p17When": "समय",
+ "p17Place": "स्थान",
+ "p17YourShare": "आपका हिस्सा",
+ "p17AcceptBy": "स्वीकार करने की अंतिम घड़ी",
+ "p17Contact": "संपर्क",
+ "p17Proof": "पूर्णता का प्रमाण",
+ "p17ProofDue": "प्रमाण {time} तक अपलोड करना है।",
+ "@p17ProofDue": {
+  "placeholders": {
+   "time": {
+    "type": "String"
+   }
+  }
+ },
+ "p17ViewProof": "प्रमाण देखें",
+ "p17Video": "वीडियो अपलोड हो गया है।",
+ "p17UploadProof": "फ़ोटो या वीडियो अपलोड करें",
+ "p17MarkDone": "अनुष्ठान पूरा हुआ",
+ "p17ConfirmAsk": "क्या अनुष्ठान हुआ?",
+ "p17ConfirmYes": "हाँ, हुआ",
+ "p17ConfirmNo": "नहीं, शिकायत है",
+ "p17CancelBooking": "बुकिंग रद्द करें",
+ "p17CancelAsk": "क्या यह बुकिंग रद्द करनी है?",
+ "p17CancelRefund": "लौटाई जाने वाली राशि: {amount}।",
+ "@p17CancelRefund": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Rate": "रेटिंग दें",
+ "p17SendRating": "रेटिंग भेजें",
+ "p17Ancestors": "पूर्वजों की तिथियाँ",
+ "p17AncestorsHelp": "दिवंगत परिजनों की जानकारी जोड़ें। श्राद्ध तिथि से ७ दिन और १ दिन पहले याद दिलाया जाएगा।",
+ "p17AddAncestor": "पूर्वज जोड़ें",
+ "p17RemoveAncestor": "क्या यह प्रविष्टि हटानी है?",
+ "p17Relation": "संबंध",
+ "p17ObservingCity": "किस शहर में मनाया जाता है",
+ "p17MonthSystem": "महीना पद्धति",
+ "p17Amanta": "अमांत",
+ "p17Purnimanta": "पूर्णिमांत",
+ "p17KnowDeath": "निधन की तारीख पता है",
+ "p17KnowTithi": "तिथि पता है",
+ "p17KnowNothing": "तिथि पता नहीं",
+ "p17DeathDate": "निधन की तारीख",
+ "p17DeathTime": "निधन का समय (वैकल्पिक)",
+ "p17DeathPlace": "निधन का स्थान",
+ "p17PakshaLabel": "पक्ष",
+ "p17TithiLabel": "तिथि",
+ "p17MonthLabel": "चंद्र मास",
+ "p17Paksha_shukla": "शुक्ल पक्ष",
+ "p17Paksha_krishna": "कृष्ण पक्ष",
+ "p17Purnima": "पूर्णिमा",
+ "p17Amavasya": "अमावस्या",
+ "p17Tithi_1": "प्रतिपदा",
+ "p17Tithi_2": "द्वितीया",
+ "p17Tithi_3": "तृतीया",
+ "p17Tithi_4": "चतुर्थी",
+ "p17Tithi_5": "पंचमी",
+ "p17Tithi_6": "षष्ठी",
+ "p17Tithi_7": "सप्तमी",
+ "p17Tithi_8": "अष्टमी",
+ "p17Tithi_9": "नवमी",
+ "p17Tithi_10": "दशमी",
+ "p17Tithi_11": "एकादशी",
+ "p17Tithi_12": "द्वादशी",
+ "p17Tithi_13": "त्रयोदशी",
+ "p17Tithi_14": "चतुर्दशी",
+ "p17LunarMonth_chaitra": "चैत्र",
+ "p17LunarMonth_vaishakha": "वैशाख",
+ "p17LunarMonth_jyeshtha": "ज्येष्ठ",
+ "p17LunarMonth_ashadha": "आषाढ़",
+ "p17LunarMonth_shravana": "श्रावण",
+ "p17LunarMonth_bhadrapada": "भाद्रपद",
+ "p17LunarMonth_ashwina": "आश्विन",
+ "p17LunarMonth_kartika": "कार्तिक",
+ "p17LunarMonth_margashirsha": "मार्गशीर्ष",
+ "p17LunarMonth_pausha": "पौष",
+ "p17LunarMonth_magha": "माघ",
+ "p17LunarMonth_phalguna": "फाल्गुन",
+ "p17Remind": "याद दिलाएँ",
+ "p17Observed": "श्राद्ध तिथि: {month} मास, {tithi}, {paksha}",
+ "@p17Observed": {
+  "placeholders": {
+   "month": {
+    "type": "String"
+   },
+   "tithi": {
+    "type": "String"
+   },
+   "paksha": {
+    "type": "String"
+   }
+  }
+ },
+ "p17TithiUnknown": "तिथि पता न हो तो सर्वपितृ अमावस्या को श्राद्ध किया जा सकता है।",
+ "p17NextShraddha": "अगला श्राद्ध",
+ "p17PitruPaksha": "पितृपक्ष का दिन",
+ "p17SarvaPitru": "सर्वपितृ अमावस्या",
+ "p17Candidates": "संभावित दिन: {dates}",
+ "@p17Candidates": {
+  "placeholders": {
+   "dates": {
+    "type": "String"
+   }
+  }
+ },
+ "p17BookShraddha": "श्राद्ध के लिए पुरोहित बुक करें",
+ "p17Board": "पारिवारिक पंचांग और बोर्ड",
+ "p17NoMembers": "पारिवारिक बोर्ड के लिए पहले परिजनों की प्रोफ़ाइल जोड़ें।",
+ "p17ConsentNeeded": "इस सदस्य की अपनी सहमति मिलने पर उनकी जानकारी यहाँ दिखेगी।",
+ "p17Saturn": "शनि की स्थिति",
+ "p17NextChange": "अगला बदलाव",
+ "p17NextVrat": "अगला व्रत",
+ "p17NextBirthday": "अगला तिथि जन्मदिन",
+ "p17FullReport": "पूरी रिपोर्ट खोलें",
+ "p17MemberSettings": "व्रत, त्योहार और शहर चुनें",
+ "p17Vrats": "व्रत",
+ "p17ShowTithiBirthday": "तिथि के अनुसार जन्मदिन दिखाएँ",
+ "p17Names": "नक्षत्र के अनुसार शिशु के नाम",
+ "p17BabyProfile": "शिशु की प्रोफ़ाइल",
+ "p17AllNames": "सभी नाम",
+ "p17Boy": "लड़का",
+ "p17Girl": "लड़की",
+ "p17Unisex": "दोनों के लिए",
+ "p17Syllable": "शुरुआती अक्षर",
+ "p17Syllables": "परंपरा के अनुसार अक्षर",
+ "p17SearchMeaning": "नाम या अर्थ खोजें",
+ "p17NakshatraLine": "जन्म नक्षत्र: {name}, चरण {pada}",
+ "@p17NakshatraLine": {
   "placeholders": {
    "name": {
     "type": "String"
    },
-   "start": {
+   "pada": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Source": "स्रोत",
+ "p17BookNaming": "नामकरण के लिए पुरोहित बुक करें",
+ "p17SaveShortlist": "चुने हुए नाम सहेजें",
+ "p17ShareShortlist": "परिवार से लिंक द्वारा साझा करें",
+ "p17CopyLink": "लिंक कॉपी करें",
+ "p17Shared": "लिंक से साझा की गई",
+ "p17Held": "जाँच के लिए रोका गया है",
+ "p17TeleManas": "टेली-मानस {number} पर फ़ोन करें",
+ "@p17TeleManas": {
+  "placeholders": {
+   "number": {
+    "type": "String"
+   }
+  }
+ },
+ "p17Emergency": "आपातकालीन नंबर {number} पर फ़ोन करें",
+ "@p17Emergency": {
+  "placeholders": {
+   "number": {
+    "type": "String"
+   }
+  }
+ },
+ "p17SecondOpinion": "दूसरी राय",
+ "p17SecondOpinionHelp": "किसी और का बताया हुआ दावा लिखें। हर कारक आपकी कुंडली में जाँचा जाएगा।",
+ "p17Claim": "क्या बताया गया था?",
+ "p17Check": "कुंडली में जाँचें",
+ "p17Claim_present": "कुंडली में है",
+ "p17Claim_not_present": "कुंडली में नहीं है",
+ "p17Claim_depends": "पद्धति पर निर्भर",
+ "p17Claim_not_checked": "जाँचा नहीं गया",
+ "p17Strength_strong": "प्रबल",
+ "p17Strength_moderate": "मध्यम",
+ "p17Strength_weak": "हल्का",
+ "p17AskReview": "ज्योतिषी से समीक्षा माँगें ({price})",
+ "@p17AskReview": {
+  "placeholders": {
+   "price": {
+    "type": "String"
+   }
+  }
+ },
+ "p17ReviewAsked": "समीक्षा माँगी गई है।",
+ "p17ReviewDone": "ज्योतिषी की समीक्षा पूरी हो गई है।",
+ "p17Diary": "भविष्यवाणी डायरी",
+ "p17DiaryHelp": "यह डायरी केवल आपकी है। भविष्यवाणी की अवधि पूरी होने पर पूछा जाएगा कि क्या हुआ।",
+ "p17AddPrediction": "भविष्यवाणी जोड़ें",
+ "p17SourceLabel": "किसने बताया?",
+ "p17Source_app": "यह ऐप",
+ "p17Source_other": "कोई अन्य ज्योतिषी",
+ "p17Source_self": "मैंने स्वयं",
+ "p17TopicLabel": "विषय",
+ "p17Topic_career": "नौकरी और करियर",
+ "p17Topic_business": "व्यवसाय",
+ "p17Topic_money": "धन",
+ "p17Topic_family": "परिवार",
+ "p17Topic_health_routine": "स्वास्थ्य दिनचर्या",
+ "p17Topic_education": "शिक्षा",
+ "p17Topic_property": "संपत्ति",
+ "p17Topic_other": "अन्य",
+ "p17PredictionText": "क्या कहा गया?",
+ "p17Window": "किस अवधि में होगा?",
+ "p17AggregateOptIn": "बिना नाम के सामूहिक आँकड़ों में इस प्रविष्टि का उपयोग होने दें",
+ "p17AppRecord": "इस ऐप का मार्गदर्शन आपके लिए कैसा रहा",
+ "p17AppRecordLine": "हाँ: {yes}, आंशिक: {partly}, नहीं: {no}, बाकी: {open}",
+ "@p17AppRecordLine": {
+  "placeholders": {
+   "yes": {
     "type": "String"
    },
-   "end": {
-    "type": "String"
-   }
-  }
- },
- "p17So_depends_saturn": "चंद्र राशि जन्म के समय पर निर्भर होने से यह निश्चित नहीं कहा जा सकता।",
- "p17So_absent_saturn": "इस समय आप पर {name} नहीं चल रही है।",
- "@p17So_absent_saturn": {
-  "placeholders": {
-   "name": {
-    "type": "String"
-   }
-  }
- },
- "p17So_present_yoga": "आपकी कुंडली में {name} योग है। इसका फल संबंधित ग्रहों के बल और आपके प्रयास पर निर्भर करता है।",
- "@p17So_present_yoga": {
-  "placeholders": {
-   "name": {
-    "type": "String"
-   }
-  }
- },
- "p17So_depends_yoga": "{name} योग की शर्त आंशिक रूप से पूरी होती है, वह भंग होता है, या जन्म के समय पर निर्भर है।",
- "@p17So_depends_yoga": {
-  "placeholders": {
-   "name": {
-    "type": "String"
-   }
-  }
- },
- "p17So_absent_yoga": "आपकी कुंडली में {name} योग नहीं मिलता।",
- "@p17So_absent_yoga": {
-  "placeholders": {
-   "name": {
-    "type": "String"
-   }
-  }
- },
- "p17So_present_dasha": "{year} में आपकी {name} महादशा या अंतर्दशा चलती है ({periods})। दशा विषय को सामने लाती है; परिणाम पहले से तय नहीं होता।",
- "@p17So_present_dasha": {
-  "placeholders": {
-   "name": {
+   "partly": {
     "type": "String"
    },
-   "year": {
+   "no": {
     "type": "String"
    },
-   "periods": {
+   "open": {
     "type": "String"
    }
   }
  },
- "p17So_absent_dasha": "{year} में {name} महादशा या अंतर्दशा नहीं चलती।",
- "@p17So_absent_dasha": {
+ "p17DidItHappen": "क्या ऐसा हुआ?",
+ "p17Outcome_yes": "हाँ",
+ "p17Outcome_partly": "आंशिक रूप से",
+ "p17Outcome_no": "नहीं",
+ "p17NoteShraddha": "{date} को श्राद्ध तिथि है।",
+ "@p17NoteShraddha": {
   "placeholders": {
-   "name": {
-    "type": "String"
-   },
-   "year": {
+   "date": {
     "type": "String"
    }
   }
  },
- "p17So_depends_dasha": "जन्म का समय ज्ञात न होने से दशा निश्चित नहीं बताई जा सकती।",
- "p17So_present_house": "लग्न से गिनने पर {name} {house}वें भाव में है।",
- "@p17So_present_house": {
+ "p17NoteSarvaPitru": "{date} को सर्वपितृ अमावस्या है।",
+ "@p17NoteSarvaPitru": {
   "placeholders": {
-   "name": {
-    "type": "String"
-   },
-   "house": {
+   "date": {
     "type": "String"
    }
   }
  },
- "p17So_depends_house": "{name} लग्न से {house}वें भाव में नहीं है, पर चंद्र से या भाव चलित में वैसा दिखता है, या जन्म के समय पर निर्भर है।",
- "@p17So_depends_house": {
+ "p17NoteFamily": "{date} को परिवार का एक विशेष दिन है।",
+ "@p17NoteFamily": {
   "placeholders": {
-   "name": {
-    "type": "String"
-   },
-   "house": {
+   "date": {
     "type": "String"
    }
   }
  },
- "p17So_absent_house": "{name} {house}वें भाव में नहीं है।",
- "@p17So_absent_house": {
-  "placeholders": {
-   "name": {
-    "type": "String"
-   },
-   "house": {
-    "type": "String"
-   }
-  }
- },
- "p17So_not_checked": "यह भाग जाँचा नहीं गया: इसमें कोई ऐसा घटक नहीं पहचाना गया जिसे गणना से देखा जा सके। अनुमान नहीं लगाया गया है।",
- "p17So_remedy": "महँगा उपाय करना ज़रूरी नहीं है। हर घटक के नीचे दी गई निःशुल्क आदतें आप पहले आज़मा सकते हैं।",
- "p17So_method": "यह आपकी कुंडली की गणना पर आधारित है। पद्धति के अनुसार मत भिन्न हो सकते हैं, और कोई फल निश्चित नहीं होता।",
- "p17So_practice1": "रोज़ थोड़ी देर शांत बैठकर दिन का एक छोटा काम तय करके पूरा करें।",
- "p17So_practice2": "सप्ताह में एक बार समय या श्रम देकर किसी की सहायता करें।",
- "p17Cite_mangal": "बाद के मुहूर्त ग्रंथों की परंपरा",
- "p17Cite_kalsarpa": "बाद की परंपरा; प्राचीन होरा ग्रंथों में नहीं",
- "p17Cite_saturn": "गोचर विचार (फलदीपिका अ. २६)",
- "p17Cite_dasha": "बृहत् पाराशर होराशास्त्र, विंशोत्तरी दशा (अ. ४६)",
- "p17Cite_house": "बृहत् पाराशर होराशास्त्र, भावविचार (अ. ७)"
+ "p17NotePrediction": "एक भविष्यवाणी की अवधि पूरी हो गई है। क्या हुआ, दर्ज करें।",
+ "p17SessionCredit": "व्यक्ति के साथ लाइव सत्रों के लिए राशि",
+ "p17SessionCreditHelp": "यह राशि केवल ज्योतिषी के साथ लाइव चैट, वॉइस या वीडियो सत्रों में लगती है; रिपोर्ट, सदस्यता या AI में नहीं।",
+ "badContent": "दी गई जानकारी जाँचें।",
+ "careFirst": "अभी हम इसकी ज्योतिषीय जाँच नहीं करते। कृपया किसी भरोसेमंद व्यक्ति से बात करें या Tele-MANAS 14416 पर फोन करें।",
+ "consentNeeded": "पहले इस सदस्य की सहमति आवश्यक है।",
+ "notAvailable": "यह सेवा अभी उपलब्ध नहीं है।",
+ "tooMany": "इससे अधिक नहीं जोड़ सकते। पहले कोई प्रविष्टि हटाएँ।"
 }
