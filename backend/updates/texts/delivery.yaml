@@ -1,0 +1,37 @@
+# Server texts of delivery (agent C).
+stopConfirm:
+  mr: WhatsApp वरील संदेश बंद केले आहेत. पुन्हा हवे असल्यास अ‍ॅपच्या सेटिंग्जमध्ये सुरू करा.
+  hi: WhatsApp पर संदेश बंद कर दिए गए हैं। दोबारा चाहिए तो ऐप की सेटिंग्स में चालू करें।
+  en: WhatsApp messages are now off. You can turn them on again in the app settings.
+unsubscribeLink:
+  mr: हे ईमेल बंद करा
+  hi: ये ईमेल बंद करें
+  en: Unsubscribe from these emails
+moreInApp:
+  mr: अधिक तपशील अ‍ॅपमध्ये पाहा.
+  hi: अधिक विवरण ऐप में देखें।
+  en: See the app for more detail.
+readInApp:
+  mr: अ‍ॅपमध्ये वाचा
+  hi: ऐप में पढ़ें
+  en: Read in the app
+unsubscribeTitle:
+  mr: ईमेल बंद करणे
+  hi: ईमेल बंद करना
+  en: Stop these emails
+unsubscribeAsk:
+  mr: या प्रकारचे ईमेल बंद करायचे आहेत का?
+  hi: क्या इस प्रकार के ईमेल बंद करने हैं?
+  en: Stop emails of this kind?
+unsubscribeButton:
+  mr: होय, बंद करा
+  hi: हाँ, बंद करें
+  en: Yes, stop them
+unsubscribeDone:
+  mr: हे ईमेल आता बंद केले आहेत.
+  hi: ये ईमेल अब बंद कर दिए गए हैं।
+  en: These emails are now stopped.
+unsubscribeBad:
+  mr: ही लिंक बरोबर नाही.
+  hi: यह लिंक सही नहीं है।
+  en: This link is not valid.

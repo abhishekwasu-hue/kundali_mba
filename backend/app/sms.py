@@ -4,6 +4,7 @@ import logging
 
 from backend.app.config import get_settings
 from backend.app.mail import OtpSender
+from backend.updates import whatsapp
 
 log = logging.getLogger(__name__)
 
@@ -25,11 +26,24 @@ class TwilioSender:
         raise NotImplementedError("twilio is not connected yet")
 
 
+class WhatsAppOtpSender:
+    """The code by a WhatsApp authentication template (change order 16, S3.5). The route is behind `signin_phone`."""
+
+    def __init__(self, provider) -> None:
+        self.provider = provider
+
+    def send(self, address: str, code: str) -> None:
+        # raises ProviderError (a RuntimeError); neither the number nor the code is in it
+        self.provider.send_template(address, whatsapp.AUTH_TEMPLATE, "mr", [code])
+
+
 PROVIDERS = {"log": LogSender, "msg91": Msg91Sender, "twilio": TwilioSender}
 
 
 def get_sms_sender() -> OtpSender:
     s = get_settings()
+    if s.otp_sms_provider == "log" and (provider := whatsapp.provider()) is not None:
+        return WhatsAppOtpSender(provider)
     # the stubs and, in production, the log provider cannot deliver a code
     if s.otp_sms_provider != "log" or s.production:
         raise RuntimeError("no working phone code provider is configured")

@@ -1,0 +1,9 @@
+{
+ "status": {"entry": [{"changes": [{"field": "messages", "value": {"statuses": [{"id": "REF", "status": "STATUS"}]}}]}]},
+ "text": {"entry": [{"changes": [{"field": "messages", "value": {"messages":
+   [{"from": "910000000000", "id": "ID", "type": "text", "text": {"body": "BODY"}}]}}]}]},
+ "quality": {"entry": [{"changes": [{"field": "phone_number_quality_update",
+   "value": {"event": "FLAGGED", "current_limit": "TIER_1K"}}]}]},
+ "template": {"entry": [{"changes": [{"field": "message_template_status_update",
+   "value": {"event": "REJECTED", "message_template_name": "update_ad_change", "message_template_language": "en"}}]}]}
+}
