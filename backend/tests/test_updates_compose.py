@@ -222,8 +222,17 @@ def test_messages_are_held_until_the_owner_approves(world):
     assert len(stored(session)) == len(rows) and sent == [rows[0].id]
 
 
-def test_a_year_of_the_worker_keeps_the_cap_and_sends_once(world):
+def test_a_year_of_the_worker_keeps_the_cap_and_sends_once(world, monkeypatch):
     session, sent = world
+    # detection costs seconds and its input changes with the month only, so a year of daily runs computes it once each
+    found, real = {}, compose.alerts.upcoming
+
+    def upcoming(c, start, days, **kw):
+        if start not in found:
+            found[start] = real(c, start, days, **kw)
+        return found[start]
+
+    monkeypatch.setattr(compose.alerts, "upcoming", upcoming)
     compose.register(session)
     for row in session.scalars(select(UpdateTemplate)):
         row.status = "approved"
