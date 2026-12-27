@@ -8,6 +8,7 @@ Pull main first. Then do the following in order.
    - `docs/owner/PROMPT_15_KARMA_GUIDANCE.md`
    - `docs/owner/PROMPT_16_SUBSCRIPTION_UPDATES.md`
    - `docs/owner/PROMPT_17_PARTNERS_FAMILY_TRUST.md`
+   - `docs/owner/PROMPT_18_COMPLETE_PATRIKA_100.md`
 
    Use the evidence in this order:
    - merged PRs (`gh pr list --state all`);
@@ -17,7 +18,7 @@ Pull main first. Then do the following in order.
 
    A prompt is DONE only if its PR is merged and every item in its output section exists. Partial work counts as IN PROGRESS. List the missing items.
 2. **Report first.** Before any work, post one short status table: prompt, status, PR number, missing items.
-3. **Run what is left, in order 13 → 17.** For each IN PROGRESS or PENDING prompt:
+3. **Run what is left, in order 13 → 18.** For each IN PROGRESS or PENDING prompt:
    - read the prompt file in full from main;
    - follow it exactly;
    - its working rules apply: multiple agents, non-stop work, open questions logged with provisional defaults, minimum tokens, one PR per prompt;
