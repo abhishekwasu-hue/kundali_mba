@@ -21,11 +21,15 @@ Pull main first. Then do the following in order.
    - read the prompt file in full from main;
    - follow it exactly;
    - its working rules apply: multiple agents, non-stop work, open questions logged with provisional defaults, minimum tokens, one PR per prompt;
-   - merge it yourself after CI is green and review passes;
+   - use multiple agents as the work needs: split each prompt into independent parts (engine, backend, app, content and language files, tests, review pack) and run them in parallel, each with a clear brief; one lead agent integrates and checks that the parts fit;
+   - when the PR's work is complete, run an independent review before merging. Use fresh reviewer agents that did not write the code, given only the prompt file and the PR diff. They check every item of the prompt's output section, the tests, the general-rule wording (no single-chart rules), all three languages, phone and desktop screenshots, and security and privacy;
+   - fix every finding, re-run the review on the fixes, and save the review report in `docs/review/PROMPT_<n>_REVIEW.md` (findings, fixes, what remains open);
+   - merge it yourself only after CI is green and the independent review passes;
    - only then start the next prompt.
 
    Never redo a DONE prompt.
 4. **Final report.** After each prompt, add one line to `PROGRESS.md`. When everything is finished, give a final report containing:
    - the status table again;
    - the owner tasks from every PR, collected in one list;
-   - the open questions added.
+   - the open questions added;
+   - the link to each review report.
