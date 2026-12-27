@@ -52,8 +52,34 @@ This change fixes all of this for every chart, in all three languages, across al
    - Show the popular **planet maturity ages** (Jupiter 16, Sun 22, Moon 24, Venus 25, Mars 28, Mercury 32, Saturn 36, Rahu 42, Ketu 48), clearly labelled "traditional practice — no BPHS verse".
    - For each weak planet, say whether its maturity age has passed relative to the user's current age.
 
+## K3A. Personality chapter (the core of every report)
+A reader cannot plan their way forward until they understand their own nature. Every report therefore opens its interpretive part with a detailed **personality chapter**, synthesised from the whole chart. It is not a single lagna paragraph. Compute and narrate each of the following as its own sub-section, in full sentences, with sources:
+1. Lagna sign and the lagna lord's placement, dignity and strength (Phaladeepika ch.9; BPHS ch.24 lagna-lord placements).
+2. Lagna nakshatra and pada (Brihat Samhita ch.15; Brihat Jataka ch.16).
+3. Moon sign and Moon nakshatra; Moon strength and paksha (the mind and emotions).
+4. Sun sign, Atmakaraka and Karakamsha (the soul's aim).
+5. Planets in the lagna and planets aspecting it, with their dignity, combustion, avastha and strength.
+6. Special conditions that shape temperament, explained as character, e.g.:
+   - neechabhanga, which means growth after early difficulty and wisdom through experience;
+   - a planet defeated in planetary war: what its nature makes risky, and which planet's way brings success instead;
+   - combustion: decisions are best made on written data;
+   - vargottama planets and parivartana yogas;
+   - nodes in kendras.
+7. D9 lagna and the D9 condition of the lagna lord and Moon (inner nature).
+8. Arudha lagna (how the world sees the person).
+9. Birth panchang (vaara, tithi, yoga, karana, gana, yoni, nadi), only where a cited source gives character results.
+10. **Synthesis**: core strengths, natural working style, decision style, stress response, relationship style, learning style and money attitude, one short paragraph each.
+11. **Personality aspects to manage**, as K2 factor cards (what the trait is, how it can hurt, what to do, traditional support, what improves with time).
+12. **How to move forward**: one practical paragraph tied to the person's own nature and track record (K3).
+
+Rules:
+- Adverse classical traits are stated gently, and only when the chart supports them. When the user's stated track record contradicts a textual trait, say so.
+- Never judge from one factor: every trait in the synthesis must cite at least two supporting chart factors, or be labelled "a tendency".
+- Engine: a `personality` block that lists the factors and their rule ids. Narration comes only from the rule and guidance libraries.
+- Tests: section completeness, the two-factor rule, and the short-text validator.
+
 ## K4. Report placement
-1. New section after the summary page: **"Your nature, strengths and capacity"**, covering personality, resilience, track record and the experience curve. Any domain verdict (career, trade, health, relationships) appears only after it.
+1. New section after the summary page: **"Your nature, strengths and capacity"**. It contains the K3A personality chapter, followed by resilience, track record and the experience curve. Any domain verdict (career, trade, health, relationships) appears only after it.
 2. In every domain section the order is: verdict, then strengthening factors, then weakening factors, each with its factor card directly beneath (K2), then the timeline with experience-curve notes, then the action plan.
 3. Detailed patrika (PROMPT 14): house and planet pages also use factor cards for every weakening point.
 
