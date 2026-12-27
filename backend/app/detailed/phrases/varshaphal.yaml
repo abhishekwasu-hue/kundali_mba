@@ -27,7 +27,7 @@ head:
 'no': {mr: नाही, hi: नहीं, en: 'no'}
 # the transit themes have no entry for the Moon, which can be the year lord
 moon_gift: {mr: 'मनाची स्थिरता आणि आपुलकी', hi: 'मन की स्थिरता और अपनापन', en: 'emotional steadiness and care'}
-unknown_note: {mr: जन्मवेळ माहीत नसल्याने वर्ष लग्न व मुंथा तात्पुरते आहेत., hi: जन्म समय ज्ञात न होने से वर्ष लग्न और मुंथा अस्थायी हैं।, en: 'Without a birth time the annual lagna and muntha are provisional.'}
+unknown_note: {mr: 'जन्मवेळ माहीत नसल्याने वर्ष लग्न, मुंथा, वर्षेश आणि मुद्दा दशा तात्पुरते आहेत.', hi: 'जन्म समय ज्ञात न होने से वर्ष लग्न, मुंथा, वर्षेश और मुद्दा दशा अस्थायी हैं।', en: 'Without a birth time the annual lagna, the muntha, the year lord and the Mudda dasha are provisional.'}
 rules:
   muntha_good:
     id: varshaphal.muntha.support

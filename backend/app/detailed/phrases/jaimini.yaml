@@ -23,3 +23,4 @@ no_time: {mr: "आरूढ पदे लग्नावरून काढत�
 results: {mr: ग्रंथातील फले, hi: ग्रंथ के फल, en: Results in the text}
 no_results: {mr: "या स्थितींसाठी मूळ ग्रंथात पडताळलेला नियम आमच्या संग्रहात नाही.", hi: "इन स्थितियों के लिए मूल ग्रंथ से जाँचा गया नियम हमारे संग्रह में नहीं है।", en: "Our library holds no rule checked against the text for these placements."}
 source: {mr: "{work} अध्याय {chapter}, श्लोक {verses}", hi: "{work} अध्याय {chapter}, श्लोक {verses}", en: "{work} ch. {chapter}, v. {verses}"}
+unsure: {mr: "जन्मवेळ माहीत नसल्याने कारकांचा क्रम, आत्मकारक आणि त्याची नवमांश रास बदलू शकते; हा विभाग तात्पुरता समजावा.", hi: "जन्म समय ज्ञात न होने से कारकों का क्रम, आत्मकारक और उसकी नवांश राशि बदल सकती है; इस खंड को अस्थायी समझें।", en: "Without a birth time the order of the karakas, the Atmakaraka and its Navamsa sign can differ; treat this section as provisional."}

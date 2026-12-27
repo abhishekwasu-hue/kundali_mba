@@ -38,7 +38,8 @@ def build(ctx) -> Section:
     alive = lambda periods: [p for p in periods if p.end > born and p.start < last and p.end > p.start]  # noqa: E731
     dates = lambda p: [day(max(p.start, born)), day(p.end)]  # noqa: E731
 
-    blocks: list = [Heading(text=say("vim"))]
+    blocks: list = [Note(text=say("no_time"))] if chart.time_dependent else []
+    blocks.append(Heading(text=say("vim")))
     blocks.append(
         Table(caption=say("vim"), head=[say("lord"), *span], rows=[[planet(m.lord, lang), *dates(m)] for m in mds])
     )
@@ -63,9 +64,14 @@ def build(ctx) -> Section:
         Heading(text=say("yogini"), dense=2),
         Table(caption=say("yogini"), head=[say("yogini_col"), say("yogini_planet"), *span], rows=rows, dense=2),
     ]
-    rows = [[sign(SIGNS.index(c.lord), lang), *dates(c)] for c in alive(char_dasha(chart, cycles=2))]
-    blocks += [Heading(text=say("char"), dense=2), Note(text=say("char_note"), dense=2),
-               Table(caption=say("char"), head=[common("sign"), *span], rows=rows, dense=2)]  # fmt: skip
+    blocks.append(Heading(text=say("char"), dense=2))
+    if chart.time_dependent:  # it starts from the lagna, which would be that of a made-up noon
+        blocks.append(Note(text=say("char_no_time"), dense=2))
+    else:
+        rows = [[sign(SIGNS.index(c.lord), lang), *dates(c)] for c in alive(char_dasha(chart, cycles=2))]
+        table = Table(caption=say("char"), head=[common("sign"), *span], rows=rows, dense=2, keep=True)
+        # the table comes before the method note, so that its heading stays with it
+        blocks += [table, Note(text=say("char_note"), dense=2)]
 
     blocks += [Heading(text=say("phala"), page_break=True), Note(text=say("phala_note"))]
     first = len(blocks)
