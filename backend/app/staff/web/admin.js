@@ -138,6 +138,13 @@ const PAGES = {
         can('users.support') && u.by_staff && u.delete_after && ['delete_cancel', () => act('delete_cancel', [['reason']], (v) => post(`/admin/users/${u.id}/delete/cancel`, v))],
         can('roles.grant') && ['roles', () => act('roles', [['role', 'select', ['support', 'moderator', 'finance', 'admin']], ['grant', 'select', ['yes', 'no']], ['reason']],
           (v) => put(`/admin/users/${u.id}/roles`, {role: v.role, grant: v.grant === 'yes', reason: v.reason}))],
+        can('updates.view') && ['send_history', async () => {
+          const list = await pages(`/admin/updates/users/${u.id}/sends`);
+          const dialog = $('dialog');
+          dialog.onclose = null;
+          dialog.replaceChildren(el('h2', {}, t('send_history')), list, el('button', {type: 'button', onclick: () => dialog.close()}, t('close')));
+          dialog.showModal();
+        }],
         can('roles.grant') && ['reset_step', () => act('reset_step', [['reason']], (v) => post(`/admin/users/${u.id}/second-step-reset`, v))],
       ]));
     };
@@ -294,6 +301,47 @@ const PAGES = {
   flags: ['flags.edit', async () => {
     const {items} = await get('/admin/flags');
     return [table(items, (f) => [[f.enabled ? 'switch_off' : 'switch_on', () => act(f.enabled ? 'switch_off' : 'switch_on', [['reason']], (v) => put('/admin/flags/' + f.name, {enabled: !f.enabled, reason: v.reason}))]])];
+  }],
+  updates: ['updates.manage', async () => {
+    const [d, ch] = await Promise.all([get('/admin/updates/dashboard'), get('/admin/updates/channels')]);
+    const pick = el('select', {'aria-label': t('f_status')}, ...['review_pending', 'approved', 'rejected', '']
+      .map((v) => el('option', {value: v}, v ? t('s_' + v) : t('all'))));
+    const list = el('div');
+    const load = async () => {
+      const {items} = await get('/admin/updates/templates' + (pick.value ? '?status=' + pick.value : ''));
+      const full = new Map(items.map((x) => [x.template_id + ' ' + x.lang, x]));
+      const rows = items.map(({body, hash, ...row}) => row);
+      // the decision is made with the text on screen, and holds only for that text
+      const decide = (row, status) => [status, async () => {
+        const x = full.get(row.template_id + ' ' + row.lang);
+        const yes = await ask(status, [], el('pre', {}, x.body));
+        if (!yes) return;
+        await post('/admin/updates/templates/review', {template_id: x.template_id, lang: x.lang, status: status === 'approve' ? 'approved' : 'rejected', hash: x.hash});
+        await load();
+        say(t('done'));
+      }];
+      list.replaceChildren(table(rows, (row) => [['view', async () => show('view', full.get(row.template_id + ' ' + row.lang).body)],
+        row.status !== 'approved' && decide(row, 'approve'), row.status !== 'rejected' && decide(row, 'reject')]));
+    };
+    pick.addEventListener('change', () => guard(load));
+    pick.value = 'review_pending';
+    await load();
+    const change = (c, key, label) => [label, () => act(label, [['reason']], (v) => put('/admin/updates/channels/' + c.channel, {[key]: !c[key], reason: v.reason}))];
+    return [
+      ...section('subscribers', table(d.subscribers), el('p', {}, t('f_free_months') + ': ' + d.free_months)),
+      ...section('sends', table(d.sends)),
+      ...section('channels', table(ch.items, (c) => [
+        change(c, 'killed', c.killed ? 'switch_on' : 'switch_off'),
+        c.channel === 'whatsapp' && change(c, 'marketing_paused', c.marketing_paused ? 'marketing_resume' : 'marketing_pause'),
+        c.channel === 'whatsapp' && ['daily_limit', () => act('daily_limit', [['daily_limit', 'number', c.daily_limit], ['reason']],
+          (v) => put('/admin/updates/channels/whatsapp', {daily_limit: v.daily_limit === '' ? null : Number(v.daily_limit), reason: v.reason}))],
+      ])),
+      ...section('whatsapp', table([d.whatsapp])),
+      ...section('opt_outs', table([d.opt_outs])),
+      ...section('questions', table([d.questions])),
+      ...section('revenue', el('p', {}, t('revenue_note')), table(d.revenue)),
+      ...section('templates', el('div', {class: 'bar'}, pick), list),
+    ];
   }],
   settings: ['site.edit', async () => {
     const [s, b] = await Promise.all([get('/admin/settings'), get('/admin/billing')]);

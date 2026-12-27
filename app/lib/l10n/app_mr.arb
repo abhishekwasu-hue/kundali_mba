@@ -2457,5 +2457,124 @@
  "sampleEnding": "तुमचा मोफत महिना लवकरच संपतो. पुढे चालू ठेवायचे असेल तर योजना निवडा.",
  "questionAnswered": "तुमच्या प्रश्नाचे उत्तर तयार आहे.",
  "memberInvite": "तुम्हाला कुटुंब योजनेत सहभागी होण्याचे आमंत्रण आले आहे.",
- "dataDeletionNotice": "तुमची माहिती ४८ तासांनंतर हटवली जाईल."
+ "dataDeletionNotice": "तुमची माहिती ४८ तासांनंतर हटवली जाईल.",
+ "con_email_updates": "ईमेलवर मार्गदर्शन",
+ "con_email_updates_help": "तुमच्या कुंडलीतील दशा आणि गोचर बदलांचे संदेश ईमेलने पाठवणे.",
+ "con_whatsapp_updates": "WhatsApp वर मार्गदर्शन",
+ "con_whatsapp_updates_help": "तुमच्या फोन नंबरवर दशा आणि गोचर बदलांचे WhatsApp संदेश पाठवणे. कधीही STOP लिहून बंद करा.",
+ "upd_title": "माझे मार्गदर्शन",
+ "upd_plan": "माझी योजना",
+ "upd_noPlan": "सध्या कोणतीही योजना सुरू नाही.",
+ "upd_sampleRunning": "मोफत महिना {date} पर्यंत सुरू आहे. आपोआप कोणतीही रक्कम घेतली जाणार नाही.",
+ "@upd_sampleRunning": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_sampleStart": "एक महिना मोफत वापरून पाहा",
+ "upd_sampleNote": "पैसे देण्याची माहिती लागत नाही. महिना संपल्यावर आम्ही विचारू; आपोआप शुल्क लागत नाही.",
+ "upd_nextDebit": "पुढील रक्कम {amount}, {date} रोजी (GST सह).",
+ "@upd_nextDebit": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   },
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_skip": "पुढील नूतनीकरण वगळा",
+ "upd_skipAsk": "पुढील रक्कम घेतली जाणार नाही.",
+ "upd_skipDone": "पुढील नूतनीकरण वगळले जाईल.",
+ "upd_questionsLeft": "लेखी प्रश्न: {quota} पैकी {used} वापरले.",
+ "@upd_questionsLeft": {
+  "placeholders": {
+   "used": {
+    "type": "String"
+   },
+   "quota": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_settings": "मार्गदर्शन सेटिंग्ज",
+ "upd_family": "कुटुंब सदस्य",
+ "upd_questions": "लेखी प्रश्न",
+ "upd_notice": "तुमच्या माहितीबद्दल सूचना",
+ "upd_messages": "संदेश",
+ "upd_noMessages": "अजून कोणताही संदेश नाही.",
+ "upd_source": "आधार: {source}",
+ "@upd_source": {
+  "placeholders": {
+   "source": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_topics": "विषय",
+ "upd_channels": "संदेश कुठे पाठवायचे",
+ "upd_ch_app": "अ‍ॅप",
+ "upd_ch_email": "ईमेल",
+ "upd_ch_whatsapp": "WhatsApp",
+ "upd_t_career": "नोकरी आणि करिअर",
+ "upd_t_business": "व्यापार आणि व्यवसाय",
+ "upd_t_money": "धन",
+ "upd_t_family": "कुटुंब",
+ "upd_t_health_routine": "आरोग्य दिनक्रम",
+ "upd_t_education": "शिक्षण",
+ "upd_t_property": "मालमत्ता",
+ "upd_maxPerMonth": "महिन्याला जास्तीत जास्त संदेश",
+ "upd_mercury": "बुध वक्री-मार्गी सूचना",
+ "upd_pause": "३० दिवस थांबवा",
+ "upd_pausedUntil": "{date} पर्यंत संदेश थांबवले आहेत.",
+ "@upd_pausedUntil": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_resume": "पुन्हा सुरू करा",
+ "upd_deleteData": "सदस्यता संपल्यावर माझी माहिती हटवा",
+ "upd_deleteAsk": "४८ तासांच्या सूचनेनंतर तुमची माहिती हटवली जाईल.",
+ "upd_deleteOn": "तुमची माहिती {date} रोजी हटवली जाईल.",
+ "@upd_deleteOn": {
+  "placeholders": {
+   "date": {
+    "type": "String"
+   }
+  }
+ },
+ "upd_keepMine": "हटवणे रद्द करा",
+ "upd_memberAdd": "या सदस्यासाठी मार्गदर्शन सुरू करा",
+ "upd_memberPermission": "या व्यक्तीची माहिती वापरण्याची परवानगी माझ्याकडे आहे.",
+ "upd_memberMinor": "सदस्य १८ वर्षांखालील आहे",
+ "upd_memberContact": "सदस्याचा ईमेल किंवा फोन",
+ "upd_parentName": "पालकाचे नाव",
+ "upd_parentRelation": "सदस्याशी नाते",
+ "upd_parentNote": "पालक म्हणून मी या मुलासाठी संमती देतो/देते.",
+ "upd_memberInvited": "आमंत्रण पाठवले; सदस्याच्या संमतीची वाट आहे.",
+ "upd_memberActive": "मार्गदर्शन सुरू आहे.",
+ "upd_memberDeclined": "सदस्याने नकार दिला.",
+ "upd_memberWithdrawn": "संमती मागे घेतली.",
+ "upd_noMembers": "आधी कुटुंबातील व्यक्तीची कुंडली जतन करा.",
+ "upd_inviteLink": "हा आमंत्रण दुवा सदस्याला द्या:",
+ "upd_copy": "दुवा कॉपी करा",
+ "upd_copied": "दुवा कॉपी झाला.",
+ "upd_inviteTitle": "कुटुंब आमंत्रण",
+ "upd_inviteAgree": "माझ्या कुंडलीवर आधारित संदेश पाठवण्यास मी संमती देतो/देते.",
+ "upd_inviteDone": "धन्यवाद. तुमची संमती नोंदवली.",
+ "upd_ask": "प्रश्न विचारा",
+ "upd_askHint": "तुमचा प्रश्न",
+ "upd_answerEngine": "संगणक प्रणालीने लिहिलेले उत्तर",
+ "upd_answerAstrologer": "ज्योतिषाने तपासलेले उत्तर",
+ "upd_answerWaiting": "उत्तर तपासणीत आहे.",
+ "upd_answerFailed": "उत्तर देता आले नाही.",
+ "upd_gst": "दाखवलेल्या किमतीत GST समाविष्ट आहे.",
+ "upd_planSeva_about": "अ‍ॅप आणि ईमेलवर मार्गदर्शन, मासिक सारांश.",
+ "upd_planSevaPlus_about": "सेवा योजनेसह WhatsApp, वाढदिवस वर्षफळ, वर्षाला ६ लेखी प्रश्न आणि मुहूर्त.",
+ "upd_planFamily_about": "एकाच खात्यात ४ व्यक्तींपर्यंत सेवा प्लस."
 }

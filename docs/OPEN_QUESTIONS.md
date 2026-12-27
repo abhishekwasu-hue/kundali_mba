@@ -536,3 +536,11 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B805 | With an approximate birth time, are the dasha dates still usable? | Yes: the dates are kept, the houses are counted from the Moon and the message says the time is not sure. | Astrologer. |
 | B806 | How early is our own pre-debit notice? | 48 hours before the debit (at least 24 are required). | Owner. |
 
+
+## PROMPT 16, admin and app (agent E)
+
+- B880. The dashboard's "net revenue per channel" needs the fee each channel takes, which the code cannot know.
+  Default: collected minus done refunds, less an estimate (gateway 2%, Play 15%, Apple 30% until the Small Business
+  Program is enrolled; `FEE_BPS` in `backend/updates/admin.py`). GST is not deducted. Store invoices are the truth.
+- B881. The app cannot see a pending "delete my data" request after a reload: the agreed API has no read of it.
+  Default: the app shows `delete_after` if `GET /updates/subscription` carries it.

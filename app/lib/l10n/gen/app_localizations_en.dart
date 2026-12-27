@@ -5168,4 +5168,231 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dataDeletionNotice => 'Your data will be deleted after 48 hours.';
+
+  @override
+  String get con_email_updates => 'Guidance by email';
+
+  @override
+  String get con_email_updates_help => 'Email me about the dasha and transit changes in my chart.';
+
+  @override
+  String get con_whatsapp_updates => 'Guidance on WhatsApp';
+
+  @override
+  String get con_whatsapp_updates_help =>
+      'Send WhatsApp messages about dasha and transit changes to my number. Reply STOP to end them at any time.';
+
+  @override
+  String get upd_title => 'My updates';
+
+  @override
+  String get upd_plan => 'My plan';
+
+  @override
+  String get upd_noPlan => 'No plan is running.';
+
+  @override
+  String upd_sampleRunning(String date) {
+    return 'Your free month runs until $date. Nothing is charged by itself.';
+  }
+
+  @override
+  String get upd_sampleStart => 'Try one month free';
+
+  @override
+  String get upd_sampleNote => 'No payment method is needed. At the end we ask; nothing converts by itself.';
+
+  @override
+  String upd_nextDebit(String amount, String date) {
+    return 'Next payment $amount on $date, GST included.';
+  }
+
+  @override
+  String get upd_skip => 'Skip the next renewal';
+
+  @override
+  String get upd_skipAsk => 'The next payment will not be taken.';
+
+  @override
+  String get upd_skipDone => 'The next renewal will be skipped.';
+
+  @override
+  String upd_questionsLeft(String used, String quota) {
+    return 'Written questions: $used of $quota used.';
+  }
+
+  @override
+  String get upd_settings => 'Update settings';
+
+  @override
+  String get upd_family => 'Family members';
+
+  @override
+  String get upd_questions => 'Written questions';
+
+  @override
+  String get upd_notice => 'Notice about your data';
+
+  @override
+  String get upd_messages => 'Messages';
+
+  @override
+  String get upd_noMessages => 'No messages yet.';
+
+  @override
+  String upd_source(String source) {
+    return 'Source: $source';
+  }
+
+  @override
+  String get upd_topics => 'Topics';
+
+  @override
+  String get upd_channels => 'Where to send';
+
+  @override
+  String get upd_ch_app => 'App';
+
+  @override
+  String get upd_ch_email => 'Email';
+
+  @override
+  String get upd_ch_whatsapp => 'WhatsApp';
+
+  @override
+  String get upd_t_career => 'Career and job';
+
+  @override
+  String get upd_t_business => 'Trade and business';
+
+  @override
+  String get upd_t_money => 'Money';
+
+  @override
+  String get upd_t_family => 'Family';
+
+  @override
+  String get upd_t_health_routine => 'Health routine';
+
+  @override
+  String get upd_t_education => 'Education';
+
+  @override
+  String get upd_t_property => 'Property';
+
+  @override
+  String get upd_maxPerMonth => 'Most messages in a month';
+
+  @override
+  String get upd_mercury => 'Mercury retrograde notices';
+
+  @override
+  String get upd_pause => 'Pause for 30 days';
+
+  @override
+  String upd_pausedUntil(String date) {
+    return 'Messages are paused until $date.';
+  }
+
+  @override
+  String get upd_resume => 'Resume';
+
+  @override
+  String get upd_deleteData => 'Delete my data after my plan ends';
+
+  @override
+  String get upd_deleteAsk => 'Your data will be deleted after a 48-hour notice.';
+
+  @override
+  String upd_deleteOn(String date) {
+    return 'Your data will be deleted on $date.';
+  }
+
+  @override
+  String get upd_keepMine => 'Cancel the deletion';
+
+  @override
+  String get upd_memberAdd => 'Start updates for this member';
+
+  @override
+  String get upd_memberPermission => 'I have this person\'s permission to use their details.';
+
+  @override
+  String get upd_memberMinor => 'The member is under 18';
+
+  @override
+  String get upd_memberContact => 'Member\'s email or phone';
+
+  @override
+  String get upd_parentName => 'Parent\'s name';
+
+  @override
+  String get upd_parentRelation => 'Relation to the member';
+
+  @override
+  String get upd_parentNote => 'As the parent, I consent for this child.';
+
+  @override
+  String get upd_memberInvited => 'Invited; waiting for the member\'s consent.';
+
+  @override
+  String get upd_memberActive => 'Updates are on.';
+
+  @override
+  String get upd_memberDeclined => 'The member declined.';
+
+  @override
+  String get upd_memberWithdrawn => 'Consent was withdrawn.';
+
+  @override
+  String get upd_noMembers => 'Save a family member\'s kundli first.';
+
+  @override
+  String get upd_inviteLink => 'Give the member this invitation link:';
+
+  @override
+  String get upd_copy => 'Copy the link';
+
+  @override
+  String get upd_copied => 'Link copied.';
+
+  @override
+  String get upd_inviteTitle => 'Family invitation';
+
+  @override
+  String get upd_inviteAgree => 'I consent to receive updates based on my chart.';
+
+  @override
+  String get upd_inviteDone => 'Thank you. Your consent is recorded.';
+
+  @override
+  String get upd_ask => 'Ask';
+
+  @override
+  String get upd_askHint => 'Your question';
+
+  @override
+  String get upd_answerEngine => 'Written by the system';
+
+  @override
+  String get upd_answerAstrologer => 'Reviewed by an astrologer';
+
+  @override
+  String get upd_answerWaiting => 'The answer is being reviewed.';
+
+  @override
+  String get upd_answerFailed => 'It could not be answered.';
+
+  @override
+  String get upd_gst => 'Prices shown include GST.';
+
+  @override
+  String get upd_planSeva_about => 'Updates in the app and by email, and a monthly digest.';
+
+  @override
+  String get upd_planSevaPlus_about =>
+      'Seva plus WhatsApp, birthday varshaphal, 6 written questions a year and muhurta.';
+
+  @override
+  String get upd_planFamily_about => 'Seva Plus for up to 4 people in one account.';
 }
