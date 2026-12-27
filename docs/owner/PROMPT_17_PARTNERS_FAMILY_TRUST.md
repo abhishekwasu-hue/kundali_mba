@@ -36,6 +36,8 @@ Every text follows the PROMPT 15 rules:
 
 ## Part A. One service-partner registration with roles
 
+**Scope: all India from day one.** Any person, astrologer or purohit, from any district or taluka in the gazetteer can register at any time. Marketing and ads will bring partners from everywhere, so there is no pilot district, no waitlist and no regional gate. Every screen, filter and payout works for any location.
+
 ### A1. Data model
 1. Generalise the partner identity.
    - Add `ServicePartner`: one per user. It holds display name, photo, languages, experience, bio (mr/hi/en), KYC status, bank/UPI, PAN, agreement version and public-listing consent. Move these fields from `Astrologer`.
@@ -107,7 +109,10 @@ Unchanged steps (test, interview, rates, availability). Additions:
    - Commission per role comes from config (default 30%).
    - Dakshina is shown and paid out separately from the platform fee.
    - GST applies to the platform fee only.
-   - TDS/TCS stay as config values the owner fills after CA advice; do not hard-code rates.
+   - TDS/TCS are config values with these defaults (approved by the owner; the CA confirms before launch):
+     - TDS on e-commerce payouts: 0.1% (Income-tax Act 2025, s.393, formerly 194-O); no deduction for an individual partner with PAN whose yearly payouts stay within ₹5 lakh; 5% when no PAN is given.
+     - GST TCS: 0.5% (CGST s.52), collected only when the company is registered as an e-commerce operator; otherwise 0.
+     - Apply the same values to `config/consult.yaml` payout keys (`tds_bps`, `tds_no_pan_bps`, `tds_threshold_paise`, `tcs_bps`).
 
 ### A5A. Area marketplace: "service partners near me"
 1. **One tab in the app and on the site:** "Astrologers and purohits in your area".
@@ -127,7 +132,7 @@ Unchanged steps (test, interview, rates, availability). Additions:
 6. **Commission per booking type** is set in config, default 30%. The partner dashboard shows it before the partner accepts.
 7. **Admin:**
    - partners per district
-   - unserved districts, i.e. searches with no results (used to plan onboarding)
+   - unserved districts, i.e. searches with no results (used to target partner ads)
    - conversion from profile view to booking
 
 ### A6. Partner dashboard (one for both roles)
@@ -212,7 +217,7 @@ The dashboard shows:
 3. **Payment path for one-to-one real-time sessions.** Add a separate product `session_credit`.
    - **What it buys.** It can only pay for one-to-one real-time chat, voice or video sessions with a human. It is never usable for reports, subscriptions or any digital item.
    - **Routing.** Route it per platform in `config/billing.yaml`. Keep the current routes as the default.
-   - **Owner switch.** Add a documented owner switch to send `session_credit` through the web gateway on Android (store policy for real-time services between two individuals) and on iOS (App Store guideline 3.1.3(d)). It stays off until the owner confirms after legal review; log this as an owner task.
+   - **Owner switch.** Add a documented owner switch to send `session_credit` through the web gateway on Android (store policy for real-time services between two individuals) and on iOS (App Store guideline 3.1.3(d)). The owner has approved it: default **on** for Android and iOS. Keep the switch so it can be turned off at once if a store asks. Record the policy basis in `docs/STORE_BILLING.md`, and keep `session_credit` strictly limited to one-to-one human sessions so the exemption holds.
    - **AI chats.** AI-answered chats are never `session_credit`.
 4. **Recording** stays off (`recording: false`). Refund decisions use the chat transcript (retention as configured).
 
@@ -254,8 +259,6 @@ The dashboard shows:
   - rites catalogue and dakshina ranges
   - names list review
   - phrase list reviews (counsellor for wellbeing)
-  - first district for purohit onboarding
-  - commission per role
-  - legal review of the `session_credit` routing
-  - CA values for TDS/TCS
+  - a lawyer's confirmation of the `session_credit` routing (already on by owner approval)
+  - CA confirmation of the TDS/TCS defaults and of e-commerce operator GST registration
   - counsellor partner details
