@@ -261,7 +261,10 @@ def erase_stored(db: Session, user: User) -> None:
     _drop_reports(db, user.id)
     vastu.erase(db, user.id)
     saved = (HoroscopeCache, SentenceSeen, Matching, MuhurtaSearch, AlertState)
-    saved += (UpdateState, UpdateMessage, ProfileMember, WrittenQuestion)  # made from the stored birth details
+    saved += (UpdateState, UpdateMessage, ProfileMember)  # made from the stored birth details
+    # the words of written questions go; the rows stay, so that the plan year's quota does not start again
+    db.execute(update(WrittenQuestion).where(WrittenQuestion.user_id == user.id)
+               .values(data_enc=None, profile_id=None))  # fmt: skip
     db.execute(update(UpdateSend).where(UpdateSend.user_id == user.id, UpdateSend.status == "queued")
                .values(status="skipped", error="erased"))  # fmt: skip
     db.execute(update(UpdateSend).where(UpdateSend.user_id == user.id).values(params_enc=None))
@@ -358,6 +361,9 @@ def purge(db: Session, at: datetime | None = None) -> None:
         func.coalesce(User.last_seen_at, User.created_at) < current - timedelta(days=settings.guest_retention_days),
     )).all()  # fmt: skip
     _delete_each(db, [*due, *idle])
+    from backend.updates.subscription import lapse_minors  # it uses this module
+
+    lapse_minors(db, current)
     for export in db.scalars(select(Export).where(Export.expires_at < current)).all():
         _remove_file(export.path)
         db.delete(export)

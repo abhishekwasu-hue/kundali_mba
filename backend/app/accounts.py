@@ -41,7 +41,7 @@ from backend.app.security import (
 from backend.app.signin import sign_in
 from backend.app.sms import get_sms_sender
 from backend.app.vastu import privacy as vastu_privacy
-from backend.updates.models import ProfileMember, UpdateMessage, UpdateState
+from backend.updates.models import ProfileMember, UpdateMessage, UpdateState, WrittenQuestion
 from engine import compute_chart
 from engine.ephemeris import EphemerisRangeError
 from engine.timezones import TimeZoneError
@@ -258,6 +258,8 @@ def delete_profile(profile_id: str, db: DB, me: Me):
     db.execute(delete(ProfileHistory).where(ProfileHistory.profile_id == row.id))
     _drop_derived(db, row.id)
     privacy.wipe_report_orders(db, ReportOrder.profile_id == row.id)
+    db.execute(update(WrittenQuestion).where(WrittenQuestion.profile_id == row.id)
+               .values(data_enc=None, profile_id=None))
     db.execute(update(AssistantQuestion).where(AssistantQuestion.profile_id == row.id)
                .values(data_enc=None, profile_id=None))
     db.execute(delete(Matching).where((Matching.a_profile_id == row.id) | (Matching.b_profile_id == row.id)))

@@ -548,3 +548,18 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B844 | Language of the sign-in code template | Marathi (the sender interface carries no language) |
 | B845 | Does the WhatsApp kill switch stop the sign-in code? | No: the flag `signin_phone` governs sign-in |
 | B846 | STOP confirmation while the WhatsApp flag is off | Sent unless the kill switch is on |
+
+## Change order 16: plans, consents, questions and deletion (S4-S6)
+
+| No. | Question | Provisional default | Who answers |
+|---|---|---|---|
+| B860 | How is one renewal skipped at Razorpay? | The mandate is paused and resumed a day after the skipped date; no access is added for the skipped period. Not tried against the live gateway. | Owner: try in Razorpay test mode. |
+| B861 | Until when may a renewal be skipped? | Until the debit time; a charge the gateway already started is granted as usual. | Owner. |
+| B862 | What does "delete my data" after a subscription remove? | Profiles, kundlis (paid reports included), update messages, settings and the WhatsApp contact; the account, invoices and send logs stay. Account deletion is separate. | Lawyer. |
+| B863 | The free month is once per account; a deleted account can be made again and take it again. | Accepted. | Owner. |
+| B864 | When does a plan year of written questions start? | Every 365 days from the account's first paid subscription charge, so cancelling and buying again brings no new quota. | Owner. |
+| B865 | Who is the astrologer "assigned" to review written answers? | One astrologer, set by an admin (`PUT /api/v1/admin/updates/reviewer`). Without one, answers are engine-written. The user sees the engine answer, marked as such, while review is pending. | Owner. |
+| B866 | The invitation link is shared by the account holder; we send nothing to a member without an account. | Link returned to the holder; a member with an account also gets an inbox notice. | Owner. |
+| B867 | A member under 18: how is the parent verified (DPDP verifiable consent, from mid-2027)? | The signed-in adult account holder states name and relation; recorded with time and notice version. | Lawyer. |
+| B868 | The under-18 account gate. | An account that did not confirm 18+, or whose own profile has a minor's birth date, cannot take a plan, the free month or settings. Profile creation is not blocked. | Lawyer. |
+| B869 | A minor member turns 18. | The parent's consent ends at the next hourly purge; the holder invites them again. | Lawyer. |
