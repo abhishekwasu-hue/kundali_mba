@@ -1841,7 +1841,7 @@
   },
   "/api/v1/reports/orders/{order_id}/document": {
    "get": {
-    "description": "The detailed patrika as data, for the app to draw. Other reports are read as PDF.",
+    "description": "The detailed or complete patrika as data, for the app to draw. Other reports are read as PDF.",
     "operationId": "order_document_api_v1_reports_orders__order_id__document_get",
     "parameters": [
      {

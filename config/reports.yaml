@@ -45,6 +45,16 @@ reports:
     max_questions: 0
     play_product_id: ""
     apple_product_id: ""
+  # The complete patrika (PROMPT 18): the detailed patrika and the life-question chapters, about 100 pages. Its price,
+  # store product ids and subscriber discount are in config/report_complete.yaml (`product`). Sold only while the
+  # flag `report_complete` is on.
+  complete:
+    format: complete
+    kp_ayanamsa: kp
+    name_key: reportComplete
+    desc_key: reportCompleteAbout
+    sections: []
+    max_questions: 0
   # The Vastu report of one property, bought on the Vastu page (POST /vastu/properties/{id}/report/orders), not listed
   # with the others. Sold only while the flags `vastu` and `vastu_report` are on and a price is set.
   vastu:

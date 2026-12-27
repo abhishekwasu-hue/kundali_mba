@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{ t("reportDetailed") }}: {{ doc.name }}</title>
+<title>{{ t("reportComplete" if doc.kind == "complete" else "reportDetailed") }}: {{ doc.name }}</title>
 <style>
 {{ font_css }}
 :root { --text: #1D2040; --muted: #555A78; --line: #C9C3B6; --primary: #A9540B; --teal: #00727F;
@@ -284,11 +284,11 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
 {% endmacro %}
 
 {% if not doc.sections or doc.sections[0].id != "cover" %}
-<section class="cover"><h1>{{ t("reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{{ toc() }}</section>
+<section class="cover"><h1>{{ t("reportComplete" if doc.kind == "complete" else "reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{{ toc() }}</section>
 {% endif %}
 {% for s in doc.sections %}
 <section id="sec-{{ s.id }}"{% if s.id == "cover" %} class="cover"{% endif %}>
-  {% if s.id == "cover" %}<h1>{{ t("reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{% else %}<h2>{{ num(loop.index) }}. {{ s.title }}</h2>{% endif %}
+  {% if s.id == "cover" %}<h1>{{ t("reportComplete" if doc.kind == "complete" else "reportDetailed") }}</h1><h2>{{ doc.name }}</h2>{% else %}<h2>{{ num(loop.index) }}. {{ s.title }}</h2>{% endif %}
   {% if s.system %}<p class="system">{{ t("dpSeparateSystem") }}</p>{% endif %}
   {% if s.intro %}<div class="intro"><strong>{{ t("dpWhatTells") }}</strong>{% for line in s.intro %}<p>{{ line }}</p>{% endfor %}</div>{% endif %}
   {% set keyed = [] %}

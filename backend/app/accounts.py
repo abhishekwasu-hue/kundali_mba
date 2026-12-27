@@ -205,6 +205,8 @@ def _apply(row: Profile, body: ProfileIn) -> None:
     if body.permission_confirmed:
         row.permission_confirmed_at = row.permission_confirmed_at or now()
     data = body.model_dump(mode="json", exclude={"relation", "permission_confirmed", "daily_horoscope"})
+    if "complete" not in body.model_fields_set and row.data_enc:  # a form without it does not erase it
+        data["complete"] = decrypt(row.data_enc).get("complete")
     row.data_enc = encrypt(data)
 
 

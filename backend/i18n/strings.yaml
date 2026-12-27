@@ -1924,6 +1924,8 @@ pastAvailable: ["जुळणाऱ्या वेळा ज्या वर्
 pastAvailableNone: ["अजून कोणत्याही वर्ग कुंडलीवर एकमत नाही.", "अभी किसी वर्ग कुंडली पर सहमति नहीं है।", "The best-fitting times do not yet agree on any divisional chart."]
 reportDetailed: ["विस्तृत जन्मपत्रिका", "विस्तृत जन्मपत्रिका", "Detailed Birth Chart Report"]
 reportDetailedAbout: ["संपूर्ण पत्रिका: सर्व वर्ग कुंडल्या, बल, दशा, जैमिनी आणि घरनिहाय वाचन, संदर्भासह.", "पूरी पत्रिका: सभी वर्ग कुंडलियाँ, बल, दशा, जैमिनी और भावानुसार विवेचन, संदर्भ सहित।", "The full chart: all divisional charts, strengths, dashas, Jaimini and house-by-house reading, with sources."]
+reportComplete: ["संपूर्ण महापत्रिका", "संपूर्ण महापत्रिका", "Complete Birth Chart Report"]
+reportCompleteAbout: ["विस्तृत पत्रिकेसोबत करिअर, उत्पन्न, विवाह, संपत्ती, तुमचे प्रश्न आणि पंधरा वर्षांचा कालपट; सुमारे शंभर पाने.", "विस्तृत पत्रिका के साथ करियर, आय, विवाह, संपत्ति, आपके प्रश्न और पंद्रह वर्षों की समय-रेखा; लगभग सौ पृष्ठ।", "The detailed chart with career, income, marriage, wealth, your questions and a fifteen year timeline; about a hundred pages."]
 dpContents: ["अनुक्रमणिका", "विषय सूची", "Contents"]
 dpWhatTells: ["हे पान काय सांगते", "यह पन्ना क्या बताता है", "What this page tells you"]
 dpSeparateSystem: ["ही स्वतंत्र पद्धती आहे; मागील पाराशरी विश्लेषणापेक्षा वेगळी वाचावी.", "यह अलग पद्धति है; पिछले पाराशरी विश्लेषण से अलग पढ़ें।", "This is a separate system; read it apart from the Parashari analysis."]

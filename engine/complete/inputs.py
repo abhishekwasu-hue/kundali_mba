@@ -2,7 +2,7 @@
 these inside the encrypted profile data."""
 
 from datetime import date
-from typing import Literal
+from typing import Annotated, Literal
 
 from pydantic import BaseModel, ConfigDict, Field
 
@@ -57,5 +57,5 @@ class CompleteInputs(_Base):
     trading: Literal["none", "learning", "practising", "active"] | None = None
     trading_years: int | None = Field(None, ge=0, le=60)
     events: list[LifeEvent] = Field([], max_length=5)
-    questions: list[str] = Field([], max_length=5)
+    questions: list[Annotated[str, Field(max_length=300)]] = Field([], max_length=5)
     compare: Compare | None = None

@@ -3,6 +3,8 @@
 pages:
   min: 95
   max: 105
+  # without a birth time there are no houses or windows to print (B1021)
+  min_unknown_time: 80
 # Fixed order (C2). `pages`: budget of the section. `trim`: order in which lists are shortened when the document is
 # too long, 1 first; 0 is never shortened.
 sections:

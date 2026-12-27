@@ -535,3 +535,10 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B1004 | The engine's six windows per purpose: more exist over 15 years. | The six with the most signified target houses are kept (`windows.max_per_purpose`); the timeline is capped at 40 rows, opportunity rows dropped first. | Owner |
 | B1005 | Lists of income streams, asset types and their houses and karakas (C3.2, C3.4) are not given by one classical list. | `streams` and `assets` in `config/report_complete.yaml`; a stream or asset is scored like the change order 13 domains. | Astrologer |
 | B1006 | "Possible return" and "duration of stay" (C3.1). | Return windows: lords of 4 or 2 with the transit on the 4th. Stay: years of antardashas of the 9th or 12th within 15 years, printed as a tendency (short under 2, long from 5). | Astrologer |
+
+## PROMPT 18, builder and product (B1020 on)
+
+- **B1020** C2.8 asks for the BPHS-text ashtakavarga beside the common table where they differ. The repository holds only the BPHS table and no record of the cells the common table changes. Default: the BPHS table alone.
+- **B1021** Without a birth time there are no houses or windows, and the patrika comes to about 85 pages. Default: its lower limit is `pages.min_unknown_time` (80) in config/report_complete.yaml.
+- **B1022** A subscriber's discount applies on gateway and wallet purchases only (a store sells at its own price). With a coupon, the larger of the two applies and the coupon is then not used up.
+- **B1023** A profile saved by an app that does not send the complete-patrika form keeps the form already stored; sending `complete: null` erases it.

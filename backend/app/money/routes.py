@@ -121,6 +121,8 @@ def selling(db, product: str, product_id: str = "") -> None:
     if product == "report" and billing.catalogue(db).get(product_id, {}).get("kind") == "vastu":
         # sold by its own module: both of its switches
         on = enabled(db, "vastu") and enabled(db, "vastu_report")
+    elif product == "report" and billing.catalogue(db).get(product_id, {}).get("format") == "complete":
+        on = enabled(db, "paid_reports") and enabled(db, "report_complete")
     else:
         on = any(enabled(db, name) for name in names[product])
     if not on:
@@ -349,6 +351,7 @@ def report_catalogue(db: DB):
         {"id": key, "name": item["name_key"], "about": item["desc_key"], "price_paise": item["price_paise"],
          "currency": "INR", "max_questions": item.get("max_questions", 0), "on_sale": bool(item["price_paise"])}
         for key, item in billing.catalogue(db).items() if not item.get("kind")  # other kinds have their own page
+        and (item.get("format") != "complete" or enabled(db, "report_complete"))
     ]}  # fmt: skip
 
 
@@ -366,6 +369,8 @@ def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
         item = billing.catalogue(db).get(body.report_id)
         if item is None or item.get("kind"):
             raise HTTPException(404, "not found")
+        if item.get("format") == "complete" and not enabled(db, "report_complete"):
+            raise HTTPException(404, "featureOff")
         profile = db.get(Profile, body.profile_ids[0])
         if profile is None or profile.user_id != me.id:
             raise HTTPException(404, "not found")
@@ -377,7 +382,7 @@ def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
         data = decrypt(profile.data_enc)
         data["questions"] = [q.model_dump() for q in body.questions]
         made_from = {"profile": data, "as_of": str(now().date())}
-        if item.get("format") == "detailed":
+        if item.get("format") in ("detailed", "complete"):
             made_from["detailed"] = {"chart_style": body.chart_style, "kp": body.kp, "lalkitab": body.lalkitab}
         if body.quote_id:
             quote = billing.take_quote(db, me.id, body.quote_id, "report", body.report_id)
@@ -427,11 +432,14 @@ def _document(db, me: User, order_id: str) -> tuple[ReportOrder, dict]:
 
 @router.get("/reports/orders/{order_id}/document")
 def order_document(order_id: str, db: DB, me: Me):
-    """The detailed patrika as data, for the app to draw. Other reports are read as PDF."""
+    """The detailed or complete patrika as data, for the app to draw. Other reports are read as PDF."""
     document = _document(db, me, order_id)[1]
-    if document.get("kind") != "detailed":
+    if document.get("kind") not in PATRIKAS:
         raise HTTPException(404, "not found")
     return document
+
+
+PATRIKAS = ("detailed", "complete")  # the documents drawn from typed blocks
 
 
 def _detailed_pdf():
@@ -449,7 +457,7 @@ def order_pdf(request: Request, order_id: str, db: DB, me: Me, theme: str = Quer
     row, document = _document(db, me, order_id)
     vastu = document.get("kind") == "vastu"
     filename = (vastu_report.filename if vastu else pdf_filename)(document["name"], row.lang)
-    detailed = _detailed_pdf() if document.get("kind") == "detailed" else None
+    detailed = _detailed_pdf() if document.get("kind") in PATRIKAS else None
     with load.pdf_slot(me.id, client_of(request)):
         if vastu:
             content = vastu_report.bought_pdf(document)

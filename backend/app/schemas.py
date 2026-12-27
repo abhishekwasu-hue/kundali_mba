@@ -6,6 +6,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, field_validator, model_validator
 
 from backend.narrator.schema import Category, Lang, Topic
+from engine.complete.inputs import CompleteInputs
 from engine.models import TimeAccuracy
 
 Short = Annotated[str, Field(max_length=60)]
@@ -84,6 +85,8 @@ class ProfileData(BaseModel):
     birth: BirthData
     karma: Karma = Karma()
     questions: list[QuestionIn] = Field([], max_length=10)
+    # the order form of the complete patrika (change order 18, C1): all optional, kept with the profile
+    complete: CompleteInputs | None = None
 
 
 class KundliRequest(ProfileData):
