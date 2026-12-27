@@ -536,3 +536,15 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B805 | With an approximate birth time, are the dasha dates still usable? | Yes: the dates are kept, the houses are counted from the Moon and the message says the time is not sure. | Astrologer. |
 | B806 | How early is our own pre-debit notice? | 48 hours before the debit (at least 24 are required). | Owner. |
 
+
+## Change order 16: delivery (agent C)
+
+| id | Question | Provisional default |
+|---|---|---|
+| B840 | Legacy notices on WhatsApp once Meta is the provider | One utility template `account_notice` for account, report and consultation notices; horoscope, alert and offer notices are not sent on WhatsApp (they would be marketing) |
+| B841 | What does "unsubscribe" turn off? | Update mails: the consent `email_updates`. Other mails: that notice category (offers also withdraws `marketing`) |
+| B842 | A message held back (kill switch, template not approved, limits) | Kept 7 days, then dropped from that channel |
+| B843 | Who may use the WhatsApp number for questions | Accounts with `whatsapp_updates`; unknown numbers get no reply (STOP is still confirmed) |
+| B844 | Language of the sign-in code template | Marathi (the sender interface carries no language) |
+| B845 | Does the WhatsApp kill switch stop the sign-in code? | No: the flag `signin_phone` governs sign-in |
+| B846 | STOP confirmation while the WhatsApp flag is off | Sent unless the kill switch is on |
