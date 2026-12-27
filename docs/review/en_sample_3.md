@@ -162,7 +162,7 @@ Go ahead with business, on one condition: extra preparation and patience (Jupite
 
 You can act on business with ease during January 2015 - May 2032 [continues], running now. Work reads as one to go carefully in Saturn Mahadasha – Mercury Antardasha (March 2026 - November 2028); do not rest a large expansion on a window inside it.
 > **What is weak:** Gains may appear early and then give way to worry, stalled work and anxious thought.
-> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and Mercury, lord of this period, rules house 1, and this point is read from that. [BPHS 57, v. 8-15]
+> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and rules house 1, and this point is read from that. [BPHS 57, v. 8-15]
 > **In daily life:** For example, a small slip in a message or an account may cause confusion later.
 > **What it can reduce or delay:** This can reduce the clarity of your agreements and dealings.
 > **What you can do:** Bank early gains and keep a written worry list to tackle once a week. You can keep important dealings in writing and check them a second time. You can study for half an hour a day to keep your skill sharp.
@@ -170,7 +170,7 @@ You can act on business with ease during January 2015 - May 2032 [continues], ru
 > Keep taking steady steps, because work done consistently stays with you.
 
 > **What is weak:** Saturn-Mercury: ventures fail in the middle and last parts.
-> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and Mercury, lord of this period, rules house 1, and this point is read from that. [BPHS 57, v. 12-14.5]
+> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and rules house 1, and this point is read from that. [BPHS 57, v. 12-14.5]
 > **In daily life:** For example, earnings may be fair and yet little stays with you.
 > **What it can reduce or delay:** This can slow the building of savings and financial safety.
 > **What you can do:** You can hear the view of an experienced person before you decide. You can set aside a reserve that covers a few months of expenses.
@@ -178,7 +178,7 @@ You can act on business with ease during January 2015 - May 2032 [continues], ru
 > Patience and regularity can carry you through this phase with more ability.
 
 > **What is weak:** In Saturn's main period, plan for possible losses in farming or property and for staff leaving.
-> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and Mercury, lord of this period, rules house 1, and this point is read from that. [Phaladeepika 19, v. 13]
+> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and rules house 1, and this point is read from that. [Phaladeepika 19, v. 13]
 > **In daily life:** For example, an expected gain may arrive later than the planned date.
 > **What it can reduce or delay:** This can keep the growth of earnings slow and uneven.
 > **What you can do:** You can hear the view of an experienced person before you decide. You can build one work skill through regular practice.

@@ -40,7 +40,9 @@ none: given but less; unknown: not given. A record not given never counts. `year
 `experience_years` when that is above 0.
 
 **Tempering**: only a `care` verdict, and only when resilience is high or the track record strong. It adds the label
-and conditions beside the verdict; verdict, score and classical cautions stay.
+and conditions beside the verdict; verdict, score and classical cautions stay. In the report's antardasha, pratyantar
+and career tables and in answer tables, a "care" reading is relabelled and the table carries the note
+(`karma_cards.relabel`). The offset sentence names the track record only when one was given (`offset_key`).
 
 **Weak planet** (maturity list): S7 verdict mild; with no birth time only combust or uncancelled debilitated.
 
@@ -58,7 +60,9 @@ first, then the entry's (2 to 4 in all); an engine-only factor has no record, so
 
 ## Where the cards appear
 Existing report and answers: `backend/narrator/karma_cards.py` (one full card per guidance entry in a report,
-`compact_document`). Detailed patrika: `backend/app/detailed/cards.py`. Personality chapter:
+`compact_document`; a short card never takes the place of the full one, and the chapter's "sides to manage" holds a
+full card for every weakness). The app draws them with `app/lib/widgets/factor_card.dart` (report, answers,
+documents). The note about hard times is never sent to the model. Detailed patrika: `backend/app/detailed/cards.py`. Personality chapter:
 `backend/karma/chapter.py` (`content/rules_personality/`; each sentence names the chart's own planet, house matter or
 quality, which keeps `tools/interchangeability.py` within its limit). Checks: `tools/check_karma.py` (coverage, full
 sentences, universal wording), `tools/karma_regression.py` (305 births). A rule that reads both ways is headed "What
