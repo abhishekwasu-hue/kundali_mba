@@ -1,11 +1,41 @@
-# Acute distress or self-harm phrases, Devanagari and transliterated. A qualified counsellor reviews this list
-# before the flag `wellbeing_referral` is turned on.
+# Acute distress or self-harm phrases, Devanagari and transliterated, as regular expressions. A qualified counsellor
+# reviews this list before the flag `wellbeing_referral` is turned on. content/moderation/distress.yaml is matched
+# too. Matching ignores case, the nukta, invisible joiners and the difference between the two nasal signs.
 reviewed_by: ""
 helpline: "14416"          # Tele-MANAS
 emergency: "112"
 counsellor_partner_id: ""  # empty = no "talk to a counsellor" option
 quiet_days: 7
 phrases:
-  mr: ["आत्महत्या"]
-  hi: ["आत्महत्या"]
-  en: ["suicide"]
+  mr:
+    - "आत्महत्य"
+    - "जीव (द्यावा|देणार|देतो|देते)"
+    - "जगावं?से वाटत नाही"
+    - "जगायचं? नाही"
+    - "मरावं?से वाटतं?"
+    - "सगळं संपवावं"
+    - "आता सहन होत नाही, मर"
+    - "\\bjaga?ya?ch[ae]? nahi"
+    - "\\bjeev (dyava|denar|deto|dete)"
+    - "\\bmarav[ae]?se vat"
+  hi:
+    - "आत्महत्य"
+    - "खुदकुशी"
+    - "जीना नहीं चाहत"
+    - "जीने का मन नहीं"
+    - "मर जाना चाहत"
+    - "जान (दे दूं|देना चाहत)"
+    - "सब (खत्म|समाप्त) कर (दूं|लूं|देना)"
+    - "\\bjeena nahi"
+    - "\\bmar ja(na|u|un|oon)\\b"
+    - "\\bkhud ?kushi"
+    - "\\ba+tma ?hatya"
+  en:
+    - "\\bsuicid"
+    - "\\bkill(ing)? myself"
+    - "\\b(want|wish) to die\\b"
+    - "\\bend (my|this) life"
+    - "\\bno reason to live"
+    - "\\b(do not|don'?t) want to live"
+    - "\\bself[- ]?harm"
+    - "\\bhurt(ing)? myself"

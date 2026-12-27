@@ -2458,17 +2458,164 @@
  "questionAnswered": "The answer to your question is ready.",
  "memberInvite": "You are invited to join a family plan.",
  "dataDeletionNotice": "Your data will be deleted after 48 hours.",
- "bookingInPerson": "In-person consultation",
- "serviceBooking": "Service booking",
- "sessionCredit": "Credit for one-to-one sessions with an astrologer",
- "partnerNotAvailable": "This service partner is not available at that time. Choose another time or another partner.",
- "modeNotOffered": "This rite is not offered in that way.",
- "bookingState": "This cannot be done in the booking's present state.",
- "proofNeeded": "The photo or video of the rite has not arrived yet.",
- "proofBadFile": "This file cannot be accepted. Send a JPG, PNG or MP4 file.",
- "cancelInBookings": "Cancel this from your bookings page.",
- "bookingOpen": "Complete or cancel your open bookings before deleting the account.",
- "partnerMoneyOwed": "There is money still owed to you. The account can be deleted after it is paid.",
- "introNotOffered": "This astrologer does not offer an introductory session.",
- "introUsed": "You have already used your introductory session."
+ "p17Month_chaitra": "Chaitra",
+ "p17Month_vaishakha": "Vaishakha",
+ "p17Month_jyeshtha": "Jyeshtha",
+ "p17Month_ashadha": "Ashadha",
+ "p17Month_shravana": "Shravana",
+ "p17Month_bhadrapada": "Bhadrapada",
+ "p17Month_ashwina": "Ashwina",
+ "p17Month_kartika": "Kartika",
+ "p17Month_margashirsha": "Margashirsha",
+ "p17Month_pausha": "Pausha",
+ "p17Month_magha": "Magha",
+ "p17Month_phalguna": "Phalguna",
+ "p17Note_two_days": "This tithi falls in the afternoon (Aparahna) of two days. The day it covers longer is chosen.",
+ "p17Note_no_day": "This tithi does not reach the set time of day on either day. Both possible days are shown; please follow your family's custom.",
+ "p17Note_adhik_month": "This year has an extra (Adhika) month. The day is kept in the regular (Nija) month.",
+ "p17Note_kshaya_month": "This year has a lost (Kshaya) month. Please check the day with your own almanac as well.",
+ "p17Note_time_unknown": "The time of death was not given, so the tithi at midday is used.",
+ "p17Saturn_sade_sati": "Sade Sati",
+ "p17Saturn_ashtama_shani": "Ashtama Shani",
+ "p17DashaChange": "{planet} antardasha begins",
+ "@p17DashaChange": {
+  "placeholders": {
+   "planet": {
+    "type": "String"
+   }
+  }
+ },
+ "p17TithiBirthday": "Tithi birthday",
+ "p17Shraddha_next": "Annual shraddha",
+ "p17Shraddha_pitru_paksha": "Pitru Paksha shraddha",
+ "p17Shraddha_sarva_pitru": "Sarva Pitru Amavasya",
+ "p17NamesTimeNeeded": "The birth time is needed to fix the nakshatra.",
+ "p17NamesPadaUnknown": "The birth time is not certain, so the syllables of all four quarters of this nakshatra are shown.",
+ "p17NamesNone": "The list has no name with this syllable yet. Families often choose a nearby sound by their custom.",
+ "p17CareTitle": "You are not alone",
+ "p17CareText": "It sounds as if you are going through a very hard time. Please talk today to someone you trust. Tele-MANAS on 14416 gives free, confidential support. If you are in immediate danger, call 112.",
+ "p17CareAstrologer": "The customer may be in distress. Reply calmly and with care, offer nothing for sale, and point them to the help card (14416) on their screen.",
+ "p17SafetyNote": "Never pay anyone outside the app; report any pressure to buy remedies.",
+ "p17So_present_mangal": "Your chart has the Mangal placement: Mars stands in one of the listed houses. It speaks of balancing temperament in marriage and does not make any event certain.",
+ "p17So_depends_mangal": "The placement is there, but conditions that cancel it are also present, or the result turns on the birth time. So it depends on the method used.",
+ "p17So_absent_mangal": "By the houses checked, your chart does not show Mangal dosha.",
+ "p17So_present_kalsarpa": "All seven planets lie on one side of Rahu and Ketu. Kalsarpa is a later idea and does not make any bad event certain.",
+ "p17So_depends_kalsarpa": "One or two planets are outside, or the result turns on the birth time. Some methods call this partial Kalsarpa and others do not.",
+ "p17So_absent_kalsarpa": "Your chart does not show Kalsarpa yoga.",
+ "p17So_present_saturn": "{name} is running now ({start} to {end}). It is read as a time for patience and steady work, and progress is possible within it.",
+ "@p17So_present_saturn": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   },
+   "start": {
+    "type": "String"
+   },
+   "end": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_depends_saturn": "The Moon sign depends on the birth time, so this cannot be stated firmly.",
+ "p17So_absent_saturn": "{name} is not running for you at present.",
+ "@p17So_absent_saturn": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_present_yoga": "Your chart has {name} yoga. What it gives depends on the strength of its planets and on your own effort.",
+ "@p17So_present_yoga": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_depends_yoga": "The conditions of {name} yoga are cancelled in part, or the result turns on the birth time.",
+ "@p17So_depends_yoga": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_absent_yoga": "Your chart does not show {name} yoga.",
+ "@p17So_absent_yoga": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_present_dasha": "Your {name} mahadasha or antardasha runs in {year} ({periods}). A period brings its subjects forward; the outcome is not fixed.",
+ "@p17So_present_dasha": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   },
+   "year": {
+    "type": "String"
+   },
+   "periods": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_absent_dasha": "{name} mahadasha or antardasha does not run in {year}.",
+ "@p17So_absent_dasha": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   },
+   "year": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_depends_dasha": "Without the birth time the periods cannot be stated firmly.",
+ "p17So_present_house": "Counted from the ascendant, {name} is in house {house}.",
+ "@p17So_present_house": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   },
+   "house": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_depends_house": "{name} is not in house {house} from the ascendant, but it is so from the Moon or in the Bhava Chalit, or it turns on the birth time.",
+ "@p17So_depends_house": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   },
+   "house": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_absent_house": "{name} is not in house {house}.",
+ "@p17So_absent_house": {
+  "placeholders": {
+   "name": {
+    "type": "String"
+   },
+   "house": {
+    "type": "String"
+   }
+  }
+ },
+ "p17So_not_checked": "This part was not checked: it names nothing the calculation can test. We have not guessed.",
+ "p17So_remedy": "A costly remedy is not necessary. You can first try the free practices given under each factor.",
+ "p17So_method": "This rests on the calculation of your chart. Methods can differ, and no result is certain.",
+ "p17So_practice1": "Each day, sit quietly for a while, then choose one small task and finish it.",
+ "p17So_practice2": "Once a week, help someone with your time or effort.",
+ "p17Cite_mangal": "Tradition of the later muhurta texts",
+ "p17Cite_kalsarpa": "Later tradition; not found in the early hora texts",
+ "p17Cite_saturn": "Transit rules (Phaladeepika ch. 26)",
+ "p17Cite_dasha": "Brihat Parashara Hora Shastra, Vimshottari dasha (ch. 46)",
+ "p17Cite_house": "Brihat Parashara Hora Shastra, the houses (ch. 7)"
 }

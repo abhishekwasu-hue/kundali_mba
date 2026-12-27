@@ -560,3 +560,11 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B935 | Does an intro session that billed nothing use up the customer's one intro? | No. One that billed anything does. | Owner. |
 | B936 | Video proof size. | The upload limit of the other image uploads (about 8 MB); photos and short clips. Longer video needs streaming upload. | Owner. |
 | B937 | May the customer's existing recharge lots pay for an AI-answered chat? | Only lots that may buy digital goods (Play, or trusted web); never `session_credit`, promo or app gateway recharges. | Owner with a lawyer. |
+| B950 | Which Pitru Paksha day is kept for a death on a Purnima? | Bhadrapada Purnima. | Astrologer. |
+| B951 | Which tithi is used when the time of death is not known but the date is? | The tithi at midday, with a note. | Astrologer. |
+| B952 | At which time of day is the tithi birthday decided? | The tithi running at sunrise (udaya tithi). | Astrologer. |
+| B953 | Which family reminders count against the PROMPT 16 monthly limit? | Board reminders only; shraddha reminders are always sent (they can be switched off per ancestor or with the category). | Owner. |
+| B954 | When does a held message add a strike by itself? | From the second held message on, at most one strike for a session; the first only goes to the moderator. | Owner. |
+| B955 | Should the second opinion give practices quoted from the classical texts instead of the guidance library? | The reviewed free practices of the karma guidance library; a citation is given for the factor, not for the practice. | Owner, astrologer. |
+| B956 | What does the paid astrologer review of a second opinion cost, and how is it paid? | Price 0, so it is not offered; payment is not built. | Owner. |
+| B957 | What should the shraddha rule show when the tithi is in two days' Aparahna? | As `engine/festivals.py` period rules: the day covered longer (the first if equal); both days are listed with a note. | Astrologer. |

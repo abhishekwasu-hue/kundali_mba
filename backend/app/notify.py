@@ -16,6 +16,7 @@ from backend.app.db import Consent, Device, Notification, NotificationSettings, 
 from backend.app.flags import enabled
 from backend.app.mail import send_notice
 from backend.app.security import decrypt, encrypt, new_id
+from backend.app.trust import guard
 
 log = logging.getLogger(__name__)
 
@@ -59,6 +60,8 @@ def message(code: str, params: dict, lang: str, offset_minutes: int = 330) -> st
     values = {}
     if day := params.get("delete_after"):
         values["date"] = i18n.fmt_date(_local(day, offset_minutes).date(), lang)
+    if day := params.get("on"):
+        values["date"] = i18n.fmt_date(datetime.fromisoformat(day).date(), lang)
     if at := params.get("at"):
         local = _local(at, offset_minutes)
         values["when"] = f"{i18n.fmt_date(local.date(), lang)}, {i18n.num(local.strftime('%H:%M'), lang)}"
@@ -132,7 +135,7 @@ def _channels(db: Session, user: User) -> list[str]:
 def _wanted(db: Session, user_id: str, category: str, settings: NotificationSettings | None) -> bool:
     if category == "account":  # security and privacy messages
         return True
-    if category == "offers" and not _consented(db, user_id, "marketing"):
+    if category == "offers" and (not _consented(db, user_id, "marketing") or guard.marketing_quiet(db, user_id)):
         return False
     return (json.loads(settings.categories) if settings else {}).get(category, True)
 
