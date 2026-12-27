@@ -84,13 +84,20 @@ en) with factor cards in the existing report, the answers, the detailed patrika 
 "Your nature, strengths and capacity"; full-sentence and universal-wording checks. Contract: `docs/modules/karma.md`.
 Counts: `docs/review/samples/karma_guidance/counts.md`. Open: B700-B710.
 
-## Service partners, family services, trust (PROMPT_17, 2026-12-27): app, admin web and review pack
+## Service partners, family services, trust (PROMPT_17, 2026-12-27)
 
-Built: in the app, "Join as a service partner" (a form that resumes), the partner dashboard, the area tab and partner
-profile, purohit and in-person booking with proof, confirmation and rating, the intro session and AI labels, ancestor
-tithis, family board and calendar, baby names, second opinion, prediction diary, wellbeing card and safety note; admin
-pages for partners, rites, bookings and review lists; screenshots of `/join` in `docs/review/screenshots_p17/`
-(`tools/screenshots_p17.py`). Every entry is hidden while its flag is off, and all the flags are off.
+Built (contract: `docs/owner/PROMPT_17_PARTNERS_FAMILY_TRUST.md`; migration 0022):
+- Partners (A1-A4, A5A, A6, F1, F2): one `ServicePartner` with astrologer and purohit roles, registration that
+  resumes, references, temple authorisation, per-role approval and suspension, AI label, intro opt-in, marketplace,
+  district pages, `/join` in mr/hi/en, partner dashboard, rites catalogue.
+- Bookings and money (A5, E3): purohit and in-person bookings with offers, proof, confirmation, rating, refunds and
+  payouts; intro sessions; `session_credit` with an owner switch; TDS/TCS defaults (`docs/STORE_BILLING.md`).
+- Family (B1-B3): shraddha tithi by the Aparahna rule with an answer key, family board and calendar, baby names.
+- Trust (C, D, E): wellbeing card and quiet period, held partner messages with moderator release, second opinion,
+  prediction diary.
+- App and admin pages; review pack in `docs/review/` (rites, names, phrase lists, reminder texts, `/join`
+  screenshots). Every entry is hidden while its flag is off, and all nine flags are off.
 
-Not done: nothing was run on a real phone or against a real payment provider; the app screens were checked by widget
-tests with invented replies, not against a running server. Open: B970-B974.
+Not done: the paid astrologer review of a second opinion (B990); nothing was run on a real phone or against a real
+payment provider; the app screens were checked by widget tests with invented replies; no purohit, counsellor, lawyer,
+CA or native reader has checked the catalogue, names, phrase lists, `session_credit` routing or tax defaults.
