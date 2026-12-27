@@ -6274,4 +6274,437 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tooMany => 'No more can be added. Please remove one first.';
+
+  @override
+  String get endedBy_introEnded => 'Ended because the intro session time was over.';
+
+  @override
+  String get bookingInPerson => 'In-person consultation';
+
+  @override
+  String get serviceBooking => 'Service booking';
+
+  @override
+  String get sessionCredit => 'Credit for one-to-one sessions with an astrologer';
+
+  @override
+  String get partnerNotAvailable =>
+      'This service partner is not available at that time. Choose another time or another partner.';
+
+  @override
+  String get modeNotOffered => 'This rite is not offered in that way.';
+
+  @override
+  String get bookingState => 'This cannot be done in the booking\'s present state.';
+
+  @override
+  String get proofNeeded => 'The photo or video of the rite has not arrived yet.';
+
+  @override
+  String get proofBadFile => 'This file cannot be accepted. Send a JPG, PNG or MP4 file.';
+
+  @override
+  String get cancelInBookings => 'Cancel this from your bookings page.';
+
+  @override
+  String get bookingOpen => 'Complete or cancel your open bookings before deleting the account.';
+
+  @override
+  String get partnerMoneyOwed => 'There is money still owed to you. The account can be deleted after it is paid.';
+
+  @override
+  String get introNotOffered => 'This astrologer does not offer an introductory session.';
+
+  @override
+  String get introUsed => 'You have already used your introductory session.';
+
+  @override
+  String get notPartner => 'You have not registered as a service partner yet.';
+
+  @override
+  String get astrologerApplicationNeeded => 'Please fill in the astrologer application first.';
+
+  @override
+  String get badRite => 'This rite cannot be chosen at present.';
+
+  @override
+  String get badTemple => 'Only a temple whose authorisation has been verified can be chosen.';
+
+  @override
+  String get badArea => 'Please choose a district and state from the list.';
+
+  @override
+  String get badTradition => 'Please choose a tradition from the list.';
+
+  @override
+  String get badReferralCode => 'This referral code was not found.';
+
+  @override
+  String get tooManyReferences => 'No more references can be added.';
+
+  @override
+  String get officeAddressNeeded => 'Please enter your office address for in-person consultations.';
+
+  @override
+  String get partnerStatus => 'The status of your service partner application has changed.';
+
+  @override
+  String get web_join => 'Join as a service partner';
+
+  @override
+  String get web_joinIntro =>
+      'Register as an astrologer, a purohit or both. You can apply from any district in India, and one person can take both roles.';
+
+  @override
+  String get web_joinWho => 'Who can join';
+
+  @override
+  String get web_roleAstrologer => 'Astrologer';
+
+  @override
+  String get web_rolePurohit => 'Purohit';
+
+  @override
+  String get web_joinWhoAstrologer => 'People who read a kundli and give guidance by chat, call or in person.';
+
+  @override
+  String get web_joinWhoPurohit =>
+      'People who perform religious rites at homes, at temples or through an online sankalp.';
+
+  @override
+  String get web_joinBenefits => 'What you get';
+
+  @override
+  String get web_benefitCustomers => 'Customers in your area reach you through the app.';
+
+  @override
+  String get web_benefitPayout => 'Your earnings are paid to your bank account every week.';
+
+  @override
+  String get web_benefitFixedRates => 'Rates are published in advance, and you set yours within the stated limits.';
+
+  @override
+  String get web_benefitNoPressure => 'There is no pressure to sell remedies, gems or pujas.';
+
+  @override
+  String get web_joinCommission => 'Platform commission';
+
+  @override
+  String get web_commissionSession => 'Chat and calls';
+
+  @override
+  String get web_commissionAppointment => 'Appointments';
+
+  @override
+  String get web_commissionInPerson => 'In-person consultation';
+
+  @override
+  String get web_commissionRite => 'Rites (on the dakshina)';
+
+  @override
+  String get web_joinSteps => 'Steps';
+
+  @override
+  String get web_stepIdentity => 'Once for every role: profile, languages, bank or UPI, PAN and the agreement.';
+
+  @override
+  String get web_stepTest => 'A skills test on three charts.';
+
+  @override
+  String get web_stepInterview => 'A short interview, then approval.';
+
+  @override
+  String get web_stepRites => 'Enter the rites you perform, your dakshina, your area and your hours.';
+
+  @override
+  String get web_stepReferences => 'Give two references; our staff telephone them.';
+
+  @override
+  String get web_joinChecks => 'What we check';
+
+  @override
+  String get web_checkKyc => 'Identity and bank details (KYC).';
+
+  @override
+  String get web_checkReferences => 'References of purohits.';
+
+  @override
+  String get web_checkTest => 'The skills test and interview of astrologers.';
+
+  @override
+  String get web_checkTemple => 'The trust\'s written authorisation before a temple\'s name is shown.';
+
+  @override
+  String get web_joinAgreement => 'Agreement in brief';
+
+  @override
+  String get web_joinAgreementText =>
+      'Service is given through the app. A customer\'s phone number and address are shared only after a booking is confirmed, and only what the visit needs. Frightening customers, promising results or asking for money outside the app is not allowed.';
+
+  @override
+  String get web_joinFaq => 'Questions often asked';
+
+  @override
+  String get web_faqBothQ => 'Can I be both an astrologer and a purohit?';
+
+  @override
+  String get web_faqBothA => 'Yes. The identity check is done once, and each role is approved separately.';
+
+  @override
+  String get web_faqResumeQ => 'What if I stop halfway?';
+
+  @override
+  String get web_faqResumeA => 'What you have filled in is saved, and you can continue from there later.';
+
+  @override
+  String get web_joinApply => 'Apply in the app: choose “Join as a service partner” in the menu.';
+
+  @override
+  String web_districtAstrologers(String district) {
+    return 'Astrologers in $district district';
+  }
+
+  @override
+  String web_districtPurohits(String district) {
+    return 'Purohits in $district district';
+  }
+
+  @override
+  String get web_comingSoon => 'This service is coming soon to this district.';
+
+  @override
+  String get web_badgeKyc => 'Identity checked';
+
+  @override
+  String get web_badgeReferences => 'References checked';
+
+  @override
+  String get web_badgeTest => 'Test passed';
+
+  @override
+  String get web_aiLabel => 'AI';
+
+  @override
+  String web_dakshinaFrom(String amount) {
+    return 'Dakshina: ₹$amount';
+  }
+
+  @override
+  String web_reviewsAvg(String rating, String count) {
+    return 'Rating: $rating ($count reviews)';
+  }
+
+  @override
+  String get p17Month_chaitra => 'Chaitra';
+
+  @override
+  String get p17Month_vaishakha => 'Vaishakha';
+
+  @override
+  String get p17Month_jyeshtha => 'Jyeshtha';
+
+  @override
+  String get p17Month_ashadha => 'Ashadha';
+
+  @override
+  String get p17Month_shravana => 'Shravana';
+
+  @override
+  String get p17Month_bhadrapada => 'Bhadrapada';
+
+  @override
+  String get p17Month_ashwina => 'Ashwina';
+
+  @override
+  String get p17Month_kartika => 'Kartika';
+
+  @override
+  String get p17Month_margashirsha => 'Margashirsha';
+
+  @override
+  String get p17Month_pausha => 'Pausha';
+
+  @override
+  String get p17Month_magha => 'Magha';
+
+  @override
+  String get p17Month_phalguna => 'Phalguna';
+
+  @override
+  String get p17Note_two_days =>
+      'This tithi falls in the afternoon (Aparahna) of two days. The day it covers longer is chosen.';
+
+  @override
+  String get p17Note_no_day =>
+      'This tithi does not reach the set time of day on either day. Both possible days are shown; please follow your family\'s custom.';
+
+  @override
+  String get p17Note_adhik_month =>
+      'This year has an extra (Adhika) month. The day is kept in the regular (Nija) month.';
+
+  @override
+  String get p17Note_kshaya_month =>
+      'This year has a lost (Kshaya) month. Please check the day with your own almanac as well.';
+
+  @override
+  String get p17Note_time_unknown => 'The time of death was not given, so the tithi at midday is used.';
+
+  @override
+  String get p17Saturn_sade_sati => 'Sade Sati';
+
+  @override
+  String get p17Saturn_ashtama_shani => 'Ashtama Shani';
+
+  @override
+  String p17DashaChange(String planet) {
+    return '$planet antardasha begins';
+  }
+
+  @override
+  String get p17TithiBirthday => 'Tithi birthday';
+
+  @override
+  String get p17Shraddha_next => 'Annual shraddha';
+
+  @override
+  String get p17Shraddha_pitru_paksha => 'Pitru Paksha shraddha';
+
+  @override
+  String get p17Shraddha_sarva_pitru => 'Sarva Pitru Amavasya';
+
+  @override
+  String get p17NamesTimeNeeded => 'The birth time is needed to fix the nakshatra.';
+
+  @override
+  String get p17NamesPadaUnknown =>
+      'The birth time is not certain, so the syllables of all four quarters of this nakshatra are shown.';
+
+  @override
+  String get p17NamesNone =>
+      'The list has no name with this syllable yet. Families often choose a nearby sound by their custom.';
+
+  @override
+  String get p17CareTitle => 'You are not alone';
+
+  @override
+  String get p17CareText =>
+      'It sounds as if you are going through a very hard time. Please talk today to someone you trust. Tele-MANAS on 14416 gives free, confidential support. If you are in immediate danger, call 112.';
+
+  @override
+  String get p17CareAstrologer =>
+      'The customer may be in distress. Reply calmly and with care, offer nothing for sale, and point them to the help card (14416) on their screen.';
+
+  @override
+  String get p17SafetyNote => 'Never pay anyone outside the app; report any pressure to buy remedies.';
+
+  @override
+  String get p17So_present_mangal =>
+      'Your chart has the Mangal placement: Mars stands in one of the listed houses. It speaks of balancing temperament in marriage and does not make any event certain.';
+
+  @override
+  String get p17So_depends_mangal =>
+      'The placement is there, but conditions that cancel it are also present, or the result turns on the birth time. So it depends on the method used.';
+
+  @override
+  String get p17So_absent_mangal => 'By the houses checked, your chart does not show Mangal dosha.';
+
+  @override
+  String get p17So_present_kalsarpa =>
+      'All seven planets lie on one side of Rahu and Ketu. Kalsarpa is a later idea and does not make any bad event certain.';
+
+  @override
+  String get p17So_depends_kalsarpa =>
+      'One or two planets are outside, or the result turns on the birth time. Some methods call this partial Kalsarpa and others do not.';
+
+  @override
+  String get p17So_absent_kalsarpa => 'Your chart does not show Kalsarpa yoga.';
+
+  @override
+  String p17So_present_saturn(String name, String start, String end) {
+    return '$name is running now ($start to $end). It is read as a time for patience and steady work, and progress is possible within it.';
+  }
+
+  @override
+  String get p17So_depends_saturn => 'The Moon sign depends on the birth time, so this cannot be stated firmly.';
+
+  @override
+  String p17So_absent_saturn(String name) {
+    return '$name is not running for you at present.';
+  }
+
+  @override
+  String p17So_present_yoga(String name) {
+    return 'Your chart has $name yoga. What it gives depends on the strength of its planets and on your own effort.';
+  }
+
+  @override
+  String p17So_depends_yoga(String name) {
+    return 'The conditions of $name yoga are cancelled in part, or the result turns on the birth time.';
+  }
+
+  @override
+  String p17So_absent_yoga(String name) {
+    return 'Your chart does not show $name yoga.';
+  }
+
+  @override
+  String p17So_present_dasha(String name, String year, String periods) {
+    return 'Your $name mahadasha or antardasha runs in $year ($periods). A period brings its subjects forward; the outcome is not fixed.';
+  }
+
+  @override
+  String p17So_absent_dasha(String name, String year) {
+    return '$name mahadasha or antardasha does not run in $year.';
+  }
+
+  @override
+  String get p17So_depends_dasha => 'Without the birth time the periods cannot be stated firmly.';
+
+  @override
+  String p17So_present_house(String name, String house) {
+    return 'Counted from the ascendant, $name is in house $house.';
+  }
+
+  @override
+  String p17So_depends_house(String name, String house) {
+    return '$name is not in house $house from the ascendant, but it is so from the Moon or in the Bhava Chalit, or it turns on the birth time.';
+  }
+
+  @override
+  String p17So_absent_house(String name, String house) {
+    return '$name is not in house $house.';
+  }
+
+  @override
+  String get p17So_not_checked =>
+      'This part was not checked: it names nothing the calculation can test. We have not guessed.';
+
+  @override
+  String get p17So_remedy =>
+      'A costly remedy is not necessary. You can first try the free practices given under each factor.';
+
+  @override
+  String get p17So_method =>
+      'This rests on the calculation of your chart. Methods can differ, and no result is certain.';
+
+  @override
+  String get p17So_practice1 => 'Each day, sit quietly for a while, then choose one small task and finish it.';
+
+  @override
+  String get p17So_practice2 => 'Once a week, help someone with your time or effort.';
+
+  @override
+  String get p17Cite_mangal => 'Tradition of the later muhurta texts';
+
+  @override
+  String get p17Cite_kalsarpa => 'Later tradition; not found in the early hora texts';
+
+  @override
+  String get p17Cite_saturn => 'Transit rules (Phaladeepika ch. 26)';
+
+  @override
+  String get p17Cite_dasha => 'Brihat Parashara Hora Shastra, Vimshottari dasha (ch. 46)';
+
+  @override
+  String get p17Cite_house => 'Brihat Parashara Hora Shastra, the houses (ch. 7)';
 }

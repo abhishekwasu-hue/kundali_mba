@@ -24,9 +24,10 @@ from backend.app.db import User, now
 from backend.app.money import billing, core, ledger
 from backend.app.money.models import Payment, Refund
 from backend.app.notify import notify
+from backend.app.partners import rites
 from backend.app.partners import service as partners
 from backend.app.partners.config import partners_config, rites_file
-from backend.app.partners.models import PartnerRite, ServicePartner
+from backend.app.partners.models import PartnerRite, PartnerRole, ServicePartner
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.store import orders, payouts
 from backend.app.store.models import PartnerEarning, PartnerPayout, PujaPartner, StoreOrder
@@ -41,30 +42,21 @@ IST_NAME = "Asia/Kolkata"
 MAX_AHEAD = timedelta(days=180)
 
 
-# -- what the partner code (part 1) provides ------------------------------------------------------------------
+# -- the partner's rites, rates and commission ----------------------------------------------------------------
 
 
 def _matches(db: Session, rite_key: str, **where) -> list[dict]:
     """Approved purohits for a rite, area, time and language; each item names its `partner_id`."""
-    find = getattr(partners, "match_purohits", None)
-    return find(db, rite_key, **where) if find else []
+    return partners.match_purohits(db, rite_key, **where)
 
 
 def commission_of(db: Session, partner_id: str, kind: str) -> int:
-    found = getattr(partners, "commission_bps", None)
-    if found:
-        return found(db, partner_id, kind)
-    return partners_config()["commission_bps"][kind]
+    return partners.commission_bps(db, partner_id, kind)
 
 
 def rite_of(db: Session, key: str) -> dict:
-    try:
-        from backend.app.partners.rites import rite
-    except ImportError:
-        found = rites_file().get(key)
-    else:
-        found = rite(db, key)
-    if not found or found.get("active") is False:
+    found = rites.rite(db, key)
+    if not found or not found["active"]:
         raise HTTPException(404, "not found")
     return found
 
@@ -493,6 +485,16 @@ def _next(db: Session, payment: Payment | None, order: StoreOrder, row: ServiceB
     _refund_all(db, payment, order, row, "noPurohit")
 
 
+def suspended(db: Session, row: ServiceBooking) -> bool:
+    """Whether the role this booking needs has been suspended since it was made."""
+    if row.kind == "in_person":
+        query = select(Astrologer.status).where(Astrologer.partner_id == row.partner_id)
+    else:
+        query = select(PartnerRole.status).where(PartnerRole.partner_id == row.partner_id,
+                                                 PartnerRole.role == "purohit")  # fmt: skip
+    return db.scalar(query) == "suspended"
+
+
 def decline(db: Session, booking_id: str, at: datetime, outcome: str = "declined") -> ServiceBooking:
     payment, order, row = locked(db, booking_id)
     if row.status != "offered":
@@ -506,7 +508,7 @@ def accept(db: Session, booking_id: str, at: datetime) -> ServiceBooking:
     _, order, row = locked(db, booking_id)
     if row.status == "accepted":
         return row
-    if row.status != "offered" or at > row.accept_by or order.status != "paid":
+    if row.status != "offered" or at > row.accept_by or order.status != "paid" or suspended(db, row):
         raise HTTPException(409, "bookingState")
     row.status, row.accepted_at = "accepted", at
     _outcome(db, row, "accepted")
@@ -715,7 +717,13 @@ def _step(db: Session, booking_id: str, at: datetime) -> None:
     payment, order, row = locked(db, booking_id)
     grace = timedelta(hours=partners_config()["proof_hours"])
     window = timedelta(days=consult(db)["dispute_window_days"])
-    if row.status == "offered" and at > row.accept_by:
+    if row.status in ("offered", "accepted") and at < row.start_at and suspended(db, row):
+        if row.status == "offered":  # the next purohit, else everything goes back
+            _outcome(db, row, "suspended")
+            _next(db, payment, order, row, at)
+        else:
+            _refund_all(db, payment, order, row, "cancelledOrder", "cancelled")
+    elif row.status == "offered" and at > row.accept_by:
         _outcome(db, row, "timeout")
         _next(db, payment, order, row, at)
     elif row.status == "accepted" and at > end_of(db, row) + grace:
@@ -736,8 +744,10 @@ def _step(db: Session, booking_id: str, at: datetime) -> None:
 def run_due(db: Session, at: datetime | None = None) -> None:
     """Offer timeouts, missing proof, unconfirmed visits and earnings that waited; one commit per booking."""
     at = at or now()
+    stopped = select(PartnerRole.partner_id).where(PartnerRole.status == "suspended")
     due = select(ServiceBooking.id).where(
-        ((ServiceBooking.status == "offered") & (ServiceBooking.accept_by < at))
+        (ServiceBooking.status.in_(("offered", "accepted")) & ServiceBooking.partner_id.in_(stopped))
+        | ((ServiceBooking.status == "offered") & (ServiceBooking.accept_by < at))
         | ((ServiceBooking.status == "accepted") & (ServiceBooking.start_at < at))
         | (ServiceBooking.status == "done"))  # fmt: skip
     rite = select(PartnerEarning.order_id)

@@ -11963,6 +11963,774 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No more can be added. Please remove one first.'**
   String get tooMany;
+
+  /// No description provided for @endedBy_introEnded.
+  ///
+  /// In en, this message translates to:
+  /// **'Ended because the intro session time was over.'**
+  String get endedBy_introEnded;
+
+  /// No description provided for @bookingInPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'In-person consultation'**
+  String get bookingInPerson;
+
+  /// No description provided for @serviceBooking.
+  ///
+  /// In en, this message translates to:
+  /// **'Service booking'**
+  String get serviceBooking;
+
+  /// No description provided for @sessionCredit.
+  ///
+  /// In en, this message translates to:
+  /// **'Credit for one-to-one sessions with an astrologer'**
+  String get sessionCredit;
+
+  /// No description provided for @partnerNotAvailable.
+  ///
+  /// In en, this message translates to:
+  /// **'This service partner is not available at that time. Choose another time or another partner.'**
+  String get partnerNotAvailable;
+
+  /// No description provided for @modeNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'This rite is not offered in that way.'**
+  String get modeNotOffered;
+
+  /// No description provided for @bookingState.
+  ///
+  /// In en, this message translates to:
+  /// **'This cannot be done in the booking\'s present state.'**
+  String get bookingState;
+
+  /// No description provided for @proofNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'The photo or video of the rite has not arrived yet.'**
+  String get proofNeeded;
+
+  /// No description provided for @proofBadFile.
+  ///
+  /// In en, this message translates to:
+  /// **'This file cannot be accepted. Send a JPG, PNG or MP4 file.'**
+  String get proofBadFile;
+
+  /// No description provided for @cancelInBookings.
+  ///
+  /// In en, this message translates to:
+  /// **'Cancel this from your bookings page.'**
+  String get cancelInBookings;
+
+  /// No description provided for @bookingOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete or cancel your open bookings before deleting the account.'**
+  String get bookingOpen;
+
+  /// No description provided for @partnerMoneyOwed.
+  ///
+  /// In en, this message translates to:
+  /// **'There is money still owed to you. The account can be deleted after it is paid.'**
+  String get partnerMoneyOwed;
+
+  /// No description provided for @introNotOffered.
+  ///
+  /// In en, this message translates to:
+  /// **'This astrologer does not offer an introductory session.'**
+  String get introNotOffered;
+
+  /// No description provided for @introUsed.
+  ///
+  /// In en, this message translates to:
+  /// **'You have already used your introductory session.'**
+  String get introUsed;
+
+  /// No description provided for @notPartner.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not registered as a service partner yet.'**
+  String get notPartner;
+
+  /// No description provided for @astrologerApplicationNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please fill in the astrologer application first.'**
+  String get astrologerApplicationNeeded;
+
+  /// No description provided for @badRite.
+  ///
+  /// In en, this message translates to:
+  /// **'This rite cannot be chosen at present.'**
+  String get badRite;
+
+  /// No description provided for @badTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'Only a temple whose authorisation has been verified can be chosen.'**
+  String get badTemple;
+
+  /// No description provided for @badArea.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a district and state from the list.'**
+  String get badArea;
+
+  /// No description provided for @badTradition.
+  ///
+  /// In en, this message translates to:
+  /// **'Please choose a tradition from the list.'**
+  String get badTradition;
+
+  /// No description provided for @badReferralCode.
+  ///
+  /// In en, this message translates to:
+  /// **'This referral code was not found.'**
+  String get badReferralCode;
+
+  /// No description provided for @tooManyReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'No more references can be added.'**
+  String get tooManyReferences;
+
+  /// No description provided for @officeAddressNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'Please enter your office address for in-person consultations.'**
+  String get officeAddressNeeded;
+
+  /// No description provided for @partnerStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'The status of your service partner application has changed.'**
+  String get partnerStatus;
+
+  /// No description provided for @web_join.
+  ///
+  /// In en, this message translates to:
+  /// **'Join as a service partner'**
+  String get web_join;
+
+  /// No description provided for @web_joinIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Register as an astrologer, a purohit or both. You can apply from any district in India, and one person can take both roles.'**
+  String get web_joinIntro;
+
+  /// No description provided for @web_joinWho.
+  ///
+  /// In en, this message translates to:
+  /// **'Who can join'**
+  String get web_joinWho;
+
+  /// No description provided for @web_roleAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologer'**
+  String get web_roleAstrologer;
+
+  /// No description provided for @web_rolePurohit.
+  ///
+  /// In en, this message translates to:
+  /// **'Purohit'**
+  String get web_rolePurohit;
+
+  /// No description provided for @web_joinWhoAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'People who read a kundli and give guidance by chat, call or in person.'**
+  String get web_joinWhoAstrologer;
+
+  /// No description provided for @web_joinWhoPurohit.
+  ///
+  /// In en, this message translates to:
+  /// **'People who perform religious rites at homes, at temples or through an online sankalp.'**
+  String get web_joinWhoPurohit;
+
+  /// No description provided for @web_joinBenefits.
+  ///
+  /// In en, this message translates to:
+  /// **'What you get'**
+  String get web_joinBenefits;
+
+  /// No description provided for @web_benefitCustomers.
+  ///
+  /// In en, this message translates to:
+  /// **'Customers in your area reach you through the app.'**
+  String get web_benefitCustomers;
+
+  /// No description provided for @web_benefitPayout.
+  ///
+  /// In en, this message translates to:
+  /// **'Your earnings are paid to your bank account every week.'**
+  String get web_benefitPayout;
+
+  /// No description provided for @web_benefitFixedRates.
+  ///
+  /// In en, this message translates to:
+  /// **'Rates are published in advance, and you set yours within the stated limits.'**
+  String get web_benefitFixedRates;
+
+  /// No description provided for @web_benefitNoPressure.
+  ///
+  /// In en, this message translates to:
+  /// **'There is no pressure to sell remedies, gems or pujas.'**
+  String get web_benefitNoPressure;
+
+  /// No description provided for @web_joinCommission.
+  ///
+  /// In en, this message translates to:
+  /// **'Platform commission'**
+  String get web_joinCommission;
+
+  /// No description provided for @web_commissionSession.
+  ///
+  /// In en, this message translates to:
+  /// **'Chat and calls'**
+  String get web_commissionSession;
+
+  /// No description provided for @web_commissionAppointment.
+  ///
+  /// In en, this message translates to:
+  /// **'Appointments'**
+  String get web_commissionAppointment;
+
+  /// No description provided for @web_commissionInPerson.
+  ///
+  /// In en, this message translates to:
+  /// **'In-person consultation'**
+  String get web_commissionInPerson;
+
+  /// No description provided for @web_commissionRite.
+  ///
+  /// In en, this message translates to:
+  /// **'Rites (on the dakshina)'**
+  String get web_commissionRite;
+
+  /// No description provided for @web_joinSteps.
+  ///
+  /// In en, this message translates to:
+  /// **'Steps'**
+  String get web_joinSteps;
+
+  /// No description provided for @web_stepIdentity.
+  ///
+  /// In en, this message translates to:
+  /// **'Once for every role: profile, languages, bank or UPI, PAN and the agreement.'**
+  String get web_stepIdentity;
+
+  /// No description provided for @web_stepTest.
+  ///
+  /// In en, this message translates to:
+  /// **'A skills test on three charts.'**
+  String get web_stepTest;
+
+  /// No description provided for @web_stepInterview.
+  ///
+  /// In en, this message translates to:
+  /// **'A short interview, then approval.'**
+  String get web_stepInterview;
+
+  /// No description provided for @web_stepRites.
+  ///
+  /// In en, this message translates to:
+  /// **'Enter the rites you perform, your dakshina, your area and your hours.'**
+  String get web_stepRites;
+
+  /// No description provided for @web_stepReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'Give two references; our staff telephone them.'**
+  String get web_stepReferences;
+
+  /// No description provided for @web_joinChecks.
+  ///
+  /// In en, this message translates to:
+  /// **'What we check'**
+  String get web_joinChecks;
+
+  /// No description provided for @web_checkKyc.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity and bank details (KYC).'**
+  String get web_checkKyc;
+
+  /// No description provided for @web_checkReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'References of purohits.'**
+  String get web_checkReferences;
+
+  /// No description provided for @web_checkTest.
+  ///
+  /// In en, this message translates to:
+  /// **'The skills test and interview of astrologers.'**
+  String get web_checkTest;
+
+  /// No description provided for @web_checkTemple.
+  ///
+  /// In en, this message translates to:
+  /// **'The trust\'s written authorisation before a temple\'s name is shown.'**
+  String get web_checkTemple;
+
+  /// No description provided for @web_joinAgreement.
+  ///
+  /// In en, this message translates to:
+  /// **'Agreement in brief'**
+  String get web_joinAgreement;
+
+  /// No description provided for @web_joinAgreementText.
+  ///
+  /// In en, this message translates to:
+  /// **'Service is given through the app. A customer\'s phone number and address are shared only after a booking is confirmed, and only what the visit needs. Frightening customers, promising results or asking for money outside the app is not allowed.'**
+  String get web_joinAgreementText;
+
+  /// No description provided for @web_joinFaq.
+  ///
+  /// In en, this message translates to:
+  /// **'Questions often asked'**
+  String get web_joinFaq;
+
+  /// No description provided for @web_faqBothQ.
+  ///
+  /// In en, this message translates to:
+  /// **'Can I be both an astrologer and a purohit?'**
+  String get web_faqBothQ;
+
+  /// No description provided for @web_faqBothA.
+  ///
+  /// In en, this message translates to:
+  /// **'Yes. The identity check is done once, and each role is approved separately.'**
+  String get web_faqBothA;
+
+  /// No description provided for @web_faqResumeQ.
+  ///
+  /// In en, this message translates to:
+  /// **'What if I stop halfway?'**
+  String get web_faqResumeQ;
+
+  /// No description provided for @web_faqResumeA.
+  ///
+  /// In en, this message translates to:
+  /// **'What you have filled in is saved, and you can continue from there later.'**
+  String get web_faqResumeA;
+
+  /// No description provided for @web_joinApply.
+  ///
+  /// In en, this message translates to:
+  /// **'Apply in the app: choose “Join as a service partner” in the menu.'**
+  String get web_joinApply;
+
+  /// No description provided for @web_districtAstrologers.
+  ///
+  /// In en, this message translates to:
+  /// **'Astrologers in {district} district'**
+  String web_districtAstrologers(String district);
+
+  /// No description provided for @web_districtPurohits.
+  ///
+  /// In en, this message translates to:
+  /// **'Purohits in {district} district'**
+  String web_districtPurohits(String district);
+
+  /// No description provided for @web_comingSoon.
+  ///
+  /// In en, this message translates to:
+  /// **'This service is coming soon to this district.'**
+  String get web_comingSoon;
+
+  /// No description provided for @web_badgeKyc.
+  ///
+  /// In en, this message translates to:
+  /// **'Identity checked'**
+  String get web_badgeKyc;
+
+  /// No description provided for @web_badgeReferences.
+  ///
+  /// In en, this message translates to:
+  /// **'References checked'**
+  String get web_badgeReferences;
+
+  /// No description provided for @web_badgeTest.
+  ///
+  /// In en, this message translates to:
+  /// **'Test passed'**
+  String get web_badgeTest;
+
+  /// No description provided for @web_aiLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'AI'**
+  String get web_aiLabel;
+
+  /// No description provided for @web_dakshinaFrom.
+  ///
+  /// In en, this message translates to:
+  /// **'Dakshina: ₹{amount}'**
+  String web_dakshinaFrom(String amount);
+
+  /// No description provided for @web_reviewsAvg.
+  ///
+  /// In en, this message translates to:
+  /// **'Rating: {rating} ({count} reviews)'**
+  String web_reviewsAvg(String rating, String count);
+
+  /// No description provided for @p17Month_chaitra.
+  ///
+  /// In en, this message translates to:
+  /// **'Chaitra'**
+  String get p17Month_chaitra;
+
+  /// No description provided for @p17Month_vaishakha.
+  ///
+  /// In en, this message translates to:
+  /// **'Vaishakha'**
+  String get p17Month_vaishakha;
+
+  /// No description provided for @p17Month_jyeshtha.
+  ///
+  /// In en, this message translates to:
+  /// **'Jyeshtha'**
+  String get p17Month_jyeshtha;
+
+  /// No description provided for @p17Month_ashadha.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashadha'**
+  String get p17Month_ashadha;
+
+  /// No description provided for @p17Month_shravana.
+  ///
+  /// In en, this message translates to:
+  /// **'Shravana'**
+  String get p17Month_shravana;
+
+  /// No description provided for @p17Month_bhadrapada.
+  ///
+  /// In en, this message translates to:
+  /// **'Bhadrapada'**
+  String get p17Month_bhadrapada;
+
+  /// No description provided for @p17Month_ashwina.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashwina'**
+  String get p17Month_ashwina;
+
+  /// No description provided for @p17Month_kartika.
+  ///
+  /// In en, this message translates to:
+  /// **'Kartika'**
+  String get p17Month_kartika;
+
+  /// No description provided for @p17Month_margashirsha.
+  ///
+  /// In en, this message translates to:
+  /// **'Margashirsha'**
+  String get p17Month_margashirsha;
+
+  /// No description provided for @p17Month_pausha.
+  ///
+  /// In en, this message translates to:
+  /// **'Pausha'**
+  String get p17Month_pausha;
+
+  /// No description provided for @p17Month_magha.
+  ///
+  /// In en, this message translates to:
+  /// **'Magha'**
+  String get p17Month_magha;
+
+  /// No description provided for @p17Month_phalguna.
+  ///
+  /// In en, this message translates to:
+  /// **'Phalguna'**
+  String get p17Month_phalguna;
+
+  /// No description provided for @p17Note_two_days.
+  ///
+  /// In en, this message translates to:
+  /// **'This tithi falls in the afternoon (Aparahna) of two days. The day it covers longer is chosen.'**
+  String get p17Note_two_days;
+
+  /// No description provided for @p17Note_no_day.
+  ///
+  /// In en, this message translates to:
+  /// **'This tithi does not reach the set time of day on either day. Both possible days are shown; please follow your family\'s custom.'**
+  String get p17Note_no_day;
+
+  /// No description provided for @p17Note_adhik_month.
+  ///
+  /// In en, this message translates to:
+  /// **'This year has an extra (Adhika) month. The day is kept in the regular (Nija) month.'**
+  String get p17Note_adhik_month;
+
+  /// No description provided for @p17Note_kshaya_month.
+  ///
+  /// In en, this message translates to:
+  /// **'This year has a lost (Kshaya) month. Please check the day with your own almanac as well.'**
+  String get p17Note_kshaya_month;
+
+  /// No description provided for @p17Note_time_unknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The time of death was not given, so the tithi at midday is used.'**
+  String get p17Note_time_unknown;
+
+  /// No description provided for @p17Saturn_sade_sati.
+  ///
+  /// In en, this message translates to:
+  /// **'Sade Sati'**
+  String get p17Saturn_sade_sati;
+
+  /// No description provided for @p17Saturn_ashtama_shani.
+  ///
+  /// In en, this message translates to:
+  /// **'Ashtama Shani'**
+  String get p17Saturn_ashtama_shani;
+
+  /// No description provided for @p17DashaChange.
+  ///
+  /// In en, this message translates to:
+  /// **'{planet} antardasha begins'**
+  String p17DashaChange(String planet);
+
+  /// No description provided for @p17TithiBirthday.
+  ///
+  /// In en, this message translates to:
+  /// **'Tithi birthday'**
+  String get p17TithiBirthday;
+
+  /// No description provided for @p17Shraddha_next.
+  ///
+  /// In en, this message translates to:
+  /// **'Annual shraddha'**
+  String get p17Shraddha_next;
+
+  /// No description provided for @p17Shraddha_pitru_paksha.
+  ///
+  /// In en, this message translates to:
+  /// **'Pitru Paksha shraddha'**
+  String get p17Shraddha_pitru_paksha;
+
+  /// No description provided for @p17Shraddha_sarva_pitru.
+  ///
+  /// In en, this message translates to:
+  /// **'Sarva Pitru Amavasya'**
+  String get p17Shraddha_sarva_pitru;
+
+  /// No description provided for @p17NamesTimeNeeded.
+  ///
+  /// In en, this message translates to:
+  /// **'The birth time is needed to fix the nakshatra.'**
+  String get p17NamesTimeNeeded;
+
+  /// No description provided for @p17NamesPadaUnknown.
+  ///
+  /// In en, this message translates to:
+  /// **'The birth time is not certain, so the syllables of all four quarters of this nakshatra are shown.'**
+  String get p17NamesPadaUnknown;
+
+  /// No description provided for @p17NamesNone.
+  ///
+  /// In en, this message translates to:
+  /// **'The list has no name with this syllable yet. Families often choose a nearby sound by their custom.'**
+  String get p17NamesNone;
+
+  /// No description provided for @p17CareTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'You are not alone'**
+  String get p17CareTitle;
+
+  /// No description provided for @p17CareText.
+  ///
+  /// In en, this message translates to:
+  /// **'It sounds as if you are going through a very hard time. Please talk today to someone you trust. Tele-MANAS on 14416 gives free, confidential support. If you are in immediate danger, call 112.'**
+  String get p17CareText;
+
+  /// No description provided for @p17CareAstrologer.
+  ///
+  /// In en, this message translates to:
+  /// **'The customer may be in distress. Reply calmly and with care, offer nothing for sale, and point them to the help card (14416) on their screen.'**
+  String get p17CareAstrologer;
+
+  /// No description provided for @p17SafetyNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Never pay anyone outside the app; report any pressure to buy remedies.'**
+  String get p17SafetyNote;
+
+  /// No description provided for @p17So_present_mangal.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chart has the Mangal placement: Mars stands in one of the listed houses. It speaks of balancing temperament in marriage and does not make any event certain.'**
+  String get p17So_present_mangal;
+
+  /// No description provided for @p17So_depends_mangal.
+  ///
+  /// In en, this message translates to:
+  /// **'The placement is there, but conditions that cancel it are also present, or the result turns on the birth time. So it depends on the method used.'**
+  String get p17So_depends_mangal;
+
+  /// No description provided for @p17So_absent_mangal.
+  ///
+  /// In en, this message translates to:
+  /// **'By the houses checked, your chart does not show Mangal dosha.'**
+  String get p17So_absent_mangal;
+
+  /// No description provided for @p17So_present_kalsarpa.
+  ///
+  /// In en, this message translates to:
+  /// **'All seven planets lie on one side of Rahu and Ketu. Kalsarpa is a later idea and does not make any bad event certain.'**
+  String get p17So_present_kalsarpa;
+
+  /// No description provided for @p17So_depends_kalsarpa.
+  ///
+  /// In en, this message translates to:
+  /// **'One or two planets are outside, or the result turns on the birth time. Some methods call this partial Kalsarpa and others do not.'**
+  String get p17So_depends_kalsarpa;
+
+  /// No description provided for @p17So_absent_kalsarpa.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chart does not show Kalsarpa yoga.'**
+  String get p17So_absent_kalsarpa;
+
+  /// No description provided for @p17So_present_saturn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is running now ({start} to {end}). It is read as a time for patience and steady work, and progress is possible within it.'**
+  String p17So_present_saturn(String name, String start, String end);
+
+  /// No description provided for @p17So_depends_saturn.
+  ///
+  /// In en, this message translates to:
+  /// **'The Moon sign depends on the birth time, so this cannot be stated firmly.'**
+  String get p17So_depends_saturn;
+
+  /// No description provided for @p17So_absent_saturn.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not running for you at present.'**
+  String p17So_absent_saturn(String name);
+
+  /// No description provided for @p17So_present_yoga.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chart has {name} yoga. What it gives depends on the strength of its planets and on your own effort.'**
+  String p17So_present_yoga(String name);
+
+  /// No description provided for @p17So_depends_yoga.
+  ///
+  /// In en, this message translates to:
+  /// **'The conditions of {name} yoga are cancelled in part, or the result turns on the birth time.'**
+  String p17So_depends_yoga(String name);
+
+  /// No description provided for @p17So_absent_yoga.
+  ///
+  /// In en, this message translates to:
+  /// **'Your chart does not show {name} yoga.'**
+  String p17So_absent_yoga(String name);
+
+  /// No description provided for @p17So_present_dasha.
+  ///
+  /// In en, this message translates to:
+  /// **'Your {name} mahadasha or antardasha runs in {year} ({periods}). A period brings its subjects forward; the outcome is not fixed.'**
+  String p17So_present_dasha(String name, String year, String periods);
+
+  /// No description provided for @p17So_absent_dasha.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} mahadasha or antardasha does not run in {year}.'**
+  String p17So_absent_dasha(String name, String year);
+
+  /// No description provided for @p17So_depends_dasha.
+  ///
+  /// In en, this message translates to:
+  /// **'Without the birth time the periods cannot be stated firmly.'**
+  String get p17So_depends_dasha;
+
+  /// No description provided for @p17So_present_house.
+  ///
+  /// In en, this message translates to:
+  /// **'Counted from the ascendant, {name} is in house {house}.'**
+  String p17So_present_house(String name, String house);
+
+  /// No description provided for @p17So_depends_house.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not in house {house} from the ascendant, but it is so from the Moon or in the Bhava Chalit, or it turns on the birth time.'**
+  String p17So_depends_house(String name, String house);
+
+  /// No description provided for @p17So_absent_house.
+  ///
+  /// In en, this message translates to:
+  /// **'{name} is not in house {house}.'**
+  String p17So_absent_house(String name, String house);
+
+  /// No description provided for @p17So_not_checked.
+  ///
+  /// In en, this message translates to:
+  /// **'This part was not checked: it names nothing the calculation can test. We have not guessed.'**
+  String get p17So_not_checked;
+
+  /// No description provided for @p17So_remedy.
+  ///
+  /// In en, this message translates to:
+  /// **'A costly remedy is not necessary. You can first try the free practices given under each factor.'**
+  String get p17So_remedy;
+
+  /// No description provided for @p17So_method.
+  ///
+  /// In en, this message translates to:
+  /// **'This rests on the calculation of your chart. Methods can differ, and no result is certain.'**
+  String get p17So_method;
+
+  /// No description provided for @p17So_practice1.
+  ///
+  /// In en, this message translates to:
+  /// **'Each day, sit quietly for a while, then choose one small task and finish it.'**
+  String get p17So_practice1;
+
+  /// No description provided for @p17So_practice2.
+  ///
+  /// In en, this message translates to:
+  /// **'Once a week, help someone with your time or effort.'**
+  String get p17So_practice2;
+
+  /// No description provided for @p17Cite_mangal.
+  ///
+  /// In en, this message translates to:
+  /// **'Tradition of the later muhurta texts'**
+  String get p17Cite_mangal;
+
+  /// No description provided for @p17Cite_kalsarpa.
+  ///
+  /// In en, this message translates to:
+  /// **'Later tradition; not found in the early hora texts'**
+  String get p17Cite_kalsarpa;
+
+  /// No description provided for @p17Cite_saturn.
+  ///
+  /// In en, this message translates to:
+  /// **'Transit rules (Phaladeepika ch. 26)'**
+  String get p17Cite_saturn;
+
+  /// No description provided for @p17Cite_dasha.
+  ///
+  /// In en, this message translates to:
+  /// **'Brihat Parashara Hora Shastra, Vimshottari dasha (ch. 46)'**
+  String get p17Cite_dasha;
+
+  /// No description provided for @p17Cite_house.
+  ///
+  /// In en, this message translates to:
+  /// **'Brihat Parashara Hora Shastra, the houses (ch. 7)'**
+  String get p17Cite_house;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

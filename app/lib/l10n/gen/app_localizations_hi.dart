@@ -6260,4 +6260,431 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get tooMany => 'इससे अधिक नहीं जोड़ सकते। पहले कोई प्रविष्टि हटाएँ।';
+
+  @override
+  String get endedBy_introEnded => 'परिचय सत्र का समय पूरा होने से सत्र समाप्त हुआ।';
+
+  @override
+  String get bookingInPerson => 'आमने-सामने परामर्श';
+
+  @override
+  String get serviceBooking => 'सेवा बुकिंग';
+
+  @override
+  String get sessionCredit => 'ज्योतिषी से सीधे बातचीत के लिए क्रेडिट';
+
+  @override
+  String get partnerNotAvailable => 'चुने हुए समय पर यह सेवा साथी उपलब्ध नहीं हैं। दूसरा समय या दूसरा साथी चुनें।';
+
+  @override
+  String get modeNotOffered => 'यह अनुष्ठान चुने हुए तरीके से नहीं होता।';
+
+  @override
+  String get bookingState => 'बुकिंग की मौजूदा स्थिति में यह काम नहीं हो सकता।';
+
+  @override
+  String get proofNeeded => 'अनुष्ठान की फ़ोटो या वीडियो अभी नहीं आई है।';
+
+  @override
+  String get proofBadFile => 'यह फ़ाइल नहीं ली जा सकती। JPG, PNG या MP4 फ़ाइल भेजें।';
+
+  @override
+  String get cancelInBookings => 'यह बुकिंग ‘मेरी बुकिंग’ पेज से रद्द करें।';
+
+  @override
+  String get bookingOpen => 'खाता हटाने से पहले चालू बुकिंग पूरी करें या रद्द करें।';
+
+  @override
+  String get partnerMoneyOwed => 'आपको मिलने वाली राशि बाकी है। वह मिलने के बाद खाता हटाया जा सकता है।';
+
+  @override
+  String get introNotOffered => 'यह ज्योतिषी परिचय सत्र नहीं देते।';
+
+  @override
+  String get introUsed => 'आपका परिचय सत्र इस्तेमाल हो चुका है।';
+
+  @override
+  String get notPartner => 'आपका सेवा साझेदार पंजीकरण अभी नहीं हुआ है।';
+
+  @override
+  String get astrologerApplicationNeeded => 'पहले ज्योतिषी के रूप में आवेदन भरें।';
+
+  @override
+  String get badRite => 'यह विधि अभी चुनी नहीं जा सकती।';
+
+  @override
+  String get badTemple => 'केवल वही मंदिर चुन सकते हैं जिसका अधिकार-पत्र जाँचा जा चुका है।';
+
+  @override
+  String get badArea => 'सूची से ज़िला और राज्य चुनें।';
+
+  @override
+  String get badTradition => 'सूची से परंपरा चुनें।';
+
+  @override
+  String get badReferralCode => 'यह रेफ़रल कोड नहीं मिला।';
+
+  @override
+  String get tooManyReferences => 'और संदर्भ नहीं जोड़े जा सकते।';
+
+  @override
+  String get officeAddressNeeded => 'आमने-सामने भेंट के लिए अपने कार्यालय का पता लिखें।';
+
+  @override
+  String get partnerStatus => 'आपके सेवा साझेदार आवेदन की स्थिति बदल गई है।';
+
+  @override
+  String get web_join => 'सेवा साझेदार बनें';
+
+  @override
+  String get web_joinIntro =>
+      'ज्योतिषी, पुरोहित या दोनों के रूप में पंजीकरण करें। भारत के किसी भी ज़िले से आवेदन कर सकते हैं; एक ही व्यक्ति दोनों भूमिकाएँ ले सकता है।';
+
+  @override
+  String get web_joinWho => 'कौन जुड़ सकता है';
+
+  @override
+  String get web_roleAstrologer => 'ज्योतिषी';
+
+  @override
+  String get web_rolePurohit => 'पुरोहित';
+
+  @override
+  String get web_joinWhoAstrologer => 'कुंडली देखकर मार्गदर्शन करने वाले, जो चैट, कॉल या आमने-सामने सलाह देते हैं।';
+
+  @override
+  String get web_joinWhoPurohit => 'घर, मंदिर या ऑनलाइन संकल्प से धार्मिक विधि कराने वाले।';
+
+  @override
+  String get web_joinBenefits => 'आपको क्या मिलेगा';
+
+  @override
+  String get web_benefitCustomers => 'आपके क्षेत्र के ग्राहक ऐप के ज़रिए आप तक आते हैं।';
+
+  @override
+  String get web_benefitPayout => 'कमाई हर सप्ताह बैंक खाते में दी जाती है।';
+
+  @override
+  String get web_benefitFixedRates => 'दरें पहले से प्रकाशित होती हैं; आप उन्हें तय सीमा के भीतर रखते हैं।';
+
+  @override
+  String get web_benefitNoPressure => 'उपाय, रत्न या पूजा बेचने का कोई दबाव नहीं है।';
+
+  @override
+  String get web_joinCommission => 'प्लेटफ़ॉर्म कमीशन';
+
+  @override
+  String get web_commissionSession => 'चैट और कॉल';
+
+  @override
+  String get web_commissionAppointment => 'तय समय की भेंट';
+
+  @override
+  String get web_commissionInPerson => 'आमने-सामने भेंट';
+
+  @override
+  String get web_commissionRite => 'धार्मिक विधि (दक्षिणा पर)';
+
+  @override
+  String get web_joinSteps => 'चरण';
+
+  @override
+  String get web_stepIdentity => 'सभी के लिए एक बार: प्रोफ़ाइल, भाषा, बैंक या UPI, PAN और अनुबंध।';
+
+  @override
+  String get web_stepTest => 'तीन कुंडलियों पर कौशल परीक्षा।';
+
+  @override
+  String get web_stepInterview => 'छोटा साक्षात्कार, उसके बाद स्वीकृति।';
+
+  @override
+  String get web_stepRites => 'आप जो विधियाँ कराते हैं, दक्षिणा, क्षेत्र और उपलब्ध समय भरें।';
+
+  @override
+  String get web_stepReferences => 'दो संदर्भ दें; हमारे कर्मचारी उन्हें फ़ोन करते हैं।';
+
+  @override
+  String get web_joinChecks => 'हम क्या जाँचते हैं';
+
+  @override
+  String get web_checkKyc => 'पहचान और बैंक विवरण (KYC)।';
+
+  @override
+  String get web_checkReferences => 'पुरोहितों के संदर्भ।';
+
+  @override
+  String get web_checkTest => 'ज्योतिषियों की कौशल परीक्षा और साक्षात्कार।';
+
+  @override
+  String get web_checkTemple => 'मंदिर का नाम दिखाने से पहले न्यास का लिखित अधिकार-पत्र।';
+
+  @override
+  String get web_joinAgreement => 'अनुबंध का सारांश';
+
+  @override
+  String get web_joinAgreementText =>
+      'सेवा ऐप के भीतर ही दी जाती है। ग्राहक का फ़ोन नंबर और पता केवल बुकिंग पक्की होने पर और ज़रूरत भर के लिए मिलता है। डराना, गारंटी देना या ऐप के बाहर पैसे माँगना मान्य नहीं है।';
+
+  @override
+  String get web_joinFaq => 'आम सवाल';
+
+  @override
+  String get web_faqBothQ => 'क्या मैं ज्योतिषी और पुरोहित दोनों हो सकता हूँ?';
+
+  @override
+  String get web_faqBothA => 'हाँ। पहचान की जाँच एक बार होती है; हर भूमिका की स्वीकृति अलग मिलती है।';
+
+  @override
+  String get web_faqResumeQ => 'आवेदन अधूरा छोड़ दूँ तो?';
+
+  @override
+  String get web_faqResumeA => 'भरी हुई जानकारी सहेजी जाती है; बाद में वहीं से आगे बढ़ सकते हैं।';
+
+  @override
+  String get web_joinApply => 'आवेदन ऐप में भरें: मेन्यू में “सेवा साझेदार बनें” चुनें।';
+
+  @override
+  String web_districtAstrologers(String district) {
+    return '$district ज़िले के ज्योतिषी';
+  }
+
+  @override
+  String web_districtPurohits(String district) {
+    return '$district ज़िले के पुरोहित';
+  }
+
+  @override
+  String get web_comingSoon => 'इस ज़िले में यह सेवा जल्द शुरू होगी।';
+
+  @override
+  String get web_badgeKyc => 'पहचान जाँची गई';
+
+  @override
+  String get web_badgeReferences => 'संदर्भ जाँचे गए';
+
+  @override
+  String get web_badgeTest => 'परीक्षा उत्तीर्ण';
+
+  @override
+  String get web_aiLabel => 'AI';
+
+  @override
+  String web_dakshinaFrom(String amount) {
+    return 'दक्षिणा: ₹$amount';
+  }
+
+  @override
+  String web_reviewsAvg(String rating, String count) {
+    return 'रेटिंग: $rating ($count समीक्षाएँ)';
+  }
+
+  @override
+  String get p17Month_chaitra => 'चैत्र';
+
+  @override
+  String get p17Month_vaishakha => 'वैशाख';
+
+  @override
+  String get p17Month_jyeshtha => 'ज्येष्ठ';
+
+  @override
+  String get p17Month_ashadha => 'आषाढ़';
+
+  @override
+  String get p17Month_shravana => 'श्रावण';
+
+  @override
+  String get p17Month_bhadrapada => 'भाद्रपद';
+
+  @override
+  String get p17Month_ashwina => 'आश्विन';
+
+  @override
+  String get p17Month_kartika => 'कार्तिक';
+
+  @override
+  String get p17Month_margashirsha => 'मार्गशीर्ष';
+
+  @override
+  String get p17Month_pausha => 'पौष';
+
+  @override
+  String get p17Month_magha => 'माघ';
+
+  @override
+  String get p17Month_phalguna => 'फाल्गुन';
+
+  @override
+  String get p17Note_two_days => 'यह तिथि दो दिनों के अपराह्ण काल में आती है। अधिक समय वाला दिन चुना गया है।';
+
+  @override
+  String get p17Note_no_day =>
+      'यह तिथि किसी भी दिन के निर्धारित समय पर नहीं आती। दोनों संभावित दिन दिखाए गए हैं; परिवार की परंपरा के अनुसार चुनें।';
+
+  @override
+  String get p17Note_adhik_month => 'इस वर्ष अधिक मास है। श्राद्ध निज मास में रखा गया है।';
+
+  @override
+  String get p17Note_kshaya_month => 'इस वर्ष क्षय मास है। कृपया अपने पंचांग से भी दिन देख लें।';
+
+  @override
+  String get p17Note_time_unknown => 'निधन का समय नहीं दिया गया है, इसलिए दोपहर के समय की तिथि ली गई है।';
+
+  @override
+  String get p17Saturn_sade_sati => 'साढ़ेसाती';
+
+  @override
+  String get p17Saturn_ashtama_shani => 'अष्टम शनि';
+
+  @override
+  String p17DashaChange(String planet) {
+    return '$planet अंतर्दशा आरंभ';
+  }
+
+  @override
+  String get p17TithiBirthday => 'तिथि के अनुसार जन्मदिन';
+
+  @override
+  String get p17Shraddha_next => 'वार्षिक श्राद्ध';
+
+  @override
+  String get p17Shraddha_pitru_paksha => 'पितृपक्ष का श्राद्ध';
+
+  @override
+  String get p17Shraddha_sarva_pitru => 'सर्वपितृ अमावस्या';
+
+  @override
+  String get p17NamesTimeNeeded => 'नक्षत्र निश्चित करने के लिए जन्म का समय चाहिए।';
+
+  @override
+  String get p17NamesPadaUnknown => 'जन्म का समय अनुमानित होने से इस नक्षत्र के चारों चरणों के अक्षर दिखाए गए हैं।';
+
+  @override
+  String get p17NamesNone =>
+      'इस अक्षर के नाम सूची में अभी नहीं हैं। परिवार की परंपरा के अनुसार पास का अक्षर लिया जा सकता है।';
+
+  @override
+  String get p17CareTitle => 'आप अकेले नहीं हैं';
+
+  @override
+  String get p17CareText =>
+      'लगता है कि आप इस समय बहुत कठिन दौर से गुज़र रहे हैं। किसी भरोसेमंद व्यक्ति से आज ही बात करें। Tele-MANAS 14416 पर निःशुल्क, गोपनीय सहायता मिलती है। तुरंत ख़तरा हो तो 112 पर फ़ोन करें।';
+
+  @override
+  String get p17CareAstrologer =>
+      'ग्राहक कठिन मनःस्थिति में हो सकते हैं। शांति और सावधानी से उत्तर दें, कोई उपाय न बेचें और स्क्रीन पर दिए सहायता कार्ड (14416) की ओर ध्यान दिलाएँ।';
+
+  @override
+  String get p17SafetyNote => 'ऐप के बाहर किसी को पैसे न दें। उपाय खरीदने का दबाव हो तो शिकायत दर्ज करें।';
+
+  @override
+  String get p17So_present_mangal =>
+      'आपकी कुंडली में मंगल दोष की स्थिति है: मंगल बताए गए भावों में से एक में है। यह विवाह में स्वभाव का संतुलन रखने का विषय है, किसी घटना की निश्चितता नहीं।';
+
+  @override
+  String get p17So_depends_mangal =>
+      'मंगल की स्थिति है पर उसे रद्द करने वाले योग भी हैं, या परिणाम जन्म के समय पर निर्भर है। इसलिए यह मानने की पद्धति पर निर्भर है।';
+
+  @override
+  String get p17So_absent_mangal => 'जाँचे गए भावों के अनुसार आपकी कुंडली में मंगल दोष नहीं मिलता।';
+
+  @override
+  String get p17So_present_kalsarpa =>
+      'सातों ग्रह राहु-केतु के एक ओर हैं। कालसर्प बाद के समय की धारणा है और यह किसी बुरी घटना को निश्चित नहीं करती।';
+
+  @override
+  String get p17So_depends_kalsarpa =>
+      'एक-दो ग्रह बाहर हैं या परिणाम जन्म के समय पर निर्भर है। कुछ पद्धतियाँ इसे आंशिक कालसर्प कहती हैं, कुछ नहीं मानतीं।';
+
+  @override
+  String get p17So_absent_kalsarpa => 'आपकी कुंडली में कालसर्प योग नहीं मिलता।';
+
+  @override
+  String p17So_present_saturn(String name, String start, String end) {
+    return 'इस समय $name चल रही है ($start से $end)। इसे धैर्य और नियमित काम का समय माना जाता है; इसमें प्रगति भी हो सकती है।';
+  }
+
+  @override
+  String get p17So_depends_saturn => 'चंद्र राशि जन्म के समय पर निर्भर होने से यह निश्चित नहीं कहा जा सकता।';
+
+  @override
+  String p17So_absent_saturn(String name) {
+    return 'इस समय आप पर $name नहीं चल रही है।';
+  }
+
+  @override
+  String p17So_present_yoga(String name) {
+    return 'आपकी कुंडली में $name योग है। इसका फल संबंधित ग्रहों के बल और आपके प्रयास पर निर्भर करता है।';
+  }
+
+  @override
+  String p17So_depends_yoga(String name) {
+    return '$name योग की शर्त आंशिक रूप से पूरी होती है, वह भंग होता है, या जन्म के समय पर निर्भर है।';
+  }
+
+  @override
+  String p17So_absent_yoga(String name) {
+    return 'आपकी कुंडली में $name योग नहीं मिलता।';
+  }
+
+  @override
+  String p17So_present_dasha(String name, String year, String periods) {
+    return '$year में आपकी $name महादशा या अंतर्दशा चलती है ($periods)। दशा विषय को सामने लाती है; परिणाम पहले से तय नहीं होता।';
+  }
+
+  @override
+  String p17So_absent_dasha(String name, String year) {
+    return '$year में $name महादशा या अंतर्दशा नहीं चलती।';
+  }
+
+  @override
+  String get p17So_depends_dasha => 'जन्म का समय ज्ञात न होने से दशा निश्चित नहीं बताई जा सकती।';
+
+  @override
+  String p17So_present_house(String name, String house) {
+    return 'लग्न से गिनने पर $name $houseवें भाव में है।';
+  }
+
+  @override
+  String p17So_depends_house(String name, String house) {
+    return '$name लग्न से $houseवें भाव में नहीं है, पर चंद्र से या भाव चलित में वैसा दिखता है, या जन्म के समय पर निर्भर है।';
+  }
+
+  @override
+  String p17So_absent_house(String name, String house) {
+    return '$name $houseवें भाव में नहीं है।';
+  }
+
+  @override
+  String get p17So_not_checked =>
+      'यह भाग जाँचा नहीं गया: इसमें कोई ऐसा घटक नहीं पहचाना गया जिसे गणना से देखा जा सके। अनुमान नहीं लगाया गया है।';
+
+  @override
+  String get p17So_remedy =>
+      'महँगा उपाय करना ज़रूरी नहीं है। हर घटक के नीचे दी गई निःशुल्क आदतें आप पहले आज़मा सकते हैं।';
+
+  @override
+  String get p17So_method =>
+      'यह आपकी कुंडली की गणना पर आधारित है। पद्धति के अनुसार मत भिन्न हो सकते हैं, और कोई फल निश्चित नहीं होता।';
+
+  @override
+  String get p17So_practice1 => 'रोज़ थोड़ी देर शांत बैठकर दिन का एक छोटा काम तय करके पूरा करें।';
+
+  @override
+  String get p17So_practice2 => 'सप्ताह में एक बार समय या श्रम देकर किसी की सहायता करें।';
+
+  @override
+  String get p17Cite_mangal => 'बाद के मुहूर्त ग्रंथों की परंपरा';
+
+  @override
+  String get p17Cite_kalsarpa => 'बाद की परंपरा; प्राचीन होरा ग्रंथों में नहीं';
+
+  @override
+  String get p17Cite_saturn => 'गोचर विचार (फलदीपिका अ. २६)';
+
+  @override
+  String get p17Cite_dasha => 'बृहत् पाराशर होराशास्त्र, विंशोत्तरी दशा (अ. ४६)';
+
+  @override
+  String get p17Cite_house => 'बृहत् पाराशर होराशास्त्र, भावविचार (अ. ७)';
 }

@@ -1849,6 +1849,7 @@ String lookup(AppLocalizations l, String key) => switch (key) {
       'consentNeeded' => l.consentNeeded,
       'notAvailable' => l.notAvailable,
       'tooMany' => l.tooMany,
+      'endedBy_introEnded' => l.endedBy_introEnded,
       'bookingInPerson' => l.bookingInPerson,
       'serviceBooking' => l.serviceBooking,
       'sessionCredit' => l.sessionCredit,

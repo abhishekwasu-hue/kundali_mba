@@ -654,7 +654,7 @@ def _extension(db: Session, s: ConsultSession, minutes: int) -> int:
         minutes = min(minutes, int((nxt - s.end_by) / timedelta(minutes=1)))
     if minutes < MIN_EXTENSION:
         raise HTTPException(409, "extendClash")
-    if billing.balance(db, s.user_id) < s.rate_paise * minutes:
+    if billing.balance(db, s.user_id, billing.product_of(db, s.astrologer_id), s.platform) < s.rate_paise * minutes:
         raise HTTPException(409, "walletBalanceLow")
     return minutes
 

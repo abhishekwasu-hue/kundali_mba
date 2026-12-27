@@ -573,3 +573,7 @@ Answers found by web research: `docs/RESEARCH_ANSWERS.md`; Vastu: `docs/RESEARCH
 | B972 | Where does a shared baby-name list open? | `<server origin>/#/names/shared/<token>`: the web app must be served at that origin. | Owner. |
 | B973 | How is a taluka chosen? | Typed as text; there is no taluka list yet. | Owner. |
 | B974 | Session credit goes through the payment gateway on Android as well as iOS (live sessions with a person). Is that allowed by the store rules? | Built that way behind the owner switch; digital purchases stay on store billing. | Owner, with a lawyer. |
+
+| Id | Question | Provisional default | Who |
+|---|---|---|---|
+| B990 | The paid astrologer review of a second opinion: who receives it, how is it paid and answered? Not built: there is no queue for an astrologer to answer in, no product to charge and no payout for it, and each needs a decision first (it would be a digital item, so store billing applies on Android and iOS). | Not offered (`available: false`), whatever `second_opinion.review_price_paise` holds. The engine check, its explanations and the free practices work without it. | Owner: price, turnaround, who reviews, and the astrologer's share. |

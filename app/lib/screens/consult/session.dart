@@ -294,7 +294,8 @@ class _SessionScreenState extends ConsumerState<SessionScreen> with Busy {
         if (view['ai'] == true) const Center(child: AiChip()),
         if (user) const SafetyNote(),
         // the astrologer sees only the note to respond with care; the server decides which this is
-        if (_link.care || !user) WellbeingCard(key: ValueKey('care${_link.care}'), sessionId: widget.id),
+        // the card shows itself only when the server says so (a matched message or session-request question)
+        WellbeingCard(key: ValueKey('care${_link.care}'), sessionId: widget.id),
         Card(
           child: Padding(
             padding: const EdgeInsets.all(8),

@@ -28,6 +28,7 @@ from backend.app.money.models import (
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.schemas import QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
+from backend.app.trust import guard
 from backend.app.vastu import report as vastu_report
 from backend.narrator.schema import Lang
 
@@ -379,6 +380,7 @@ def create_order(db: DB, me: Me, body: OrderIn, key: Key = None):
             raise HTTPException(422, "questionNeeded")
         data = decrypt(profile.data_enc)
         data["questions"] = [q.model_dump() for q in body.questions]
+        guard.screen_questions(db, me.id, [q.text for q in body.questions])
         made_from = {"profile": data, "as_of": str(now().date())}
         if item.get("format") == "detailed":
             made_from["detailed"] = {"chart_style": body.chart_style, "kp": body.kp, "lalkitab": body.lalkitab}

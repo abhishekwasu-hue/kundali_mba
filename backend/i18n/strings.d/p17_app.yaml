@@ -408,3 +408,7 @@ adm_e_badSetting: ["दिलेले मूल्य स्वीकारत�
 adm_e_refundTooLarge: ["परताव्याची रक्कम भरलेल्या उरलेल्या रकमेपेक्षा जास्त आहे.", "रिफ़ंड राशि शेष भुगतान से अधिक है।", "The refund is more than what remains of the payment."]
 adm_e_refundPending: ["आधीचा परतावा अजून प्रक्रियेत आहे.", "पिछला रिफ़ंड अभी प्रक्रिया में है।", "An earlier refund is still being processed."]
 adm_e_proofNeeded: ["आधी विधीचा पुरावा आवश्यक आहे.", "पहले विधि का प्रमाण आवश्यक है।", "Proof of the rite is needed first."]
+adm_ai_label: ["AI उत्तर देणारी नोंद", "AI उत्तर देने वाली प्रविष्टि", "AI-answered listing"]
+adm_temple_file: ["अधिकारपत्र उघडा", "अधिकार पत्र खोलें", "Open the authorisation"]
+adm_f_is_ai: ["उत्तरे AI देते", "उत्तर AI देता है", "Answered by AI"]
+endedBy_introEnded: ["परिचय सत्राची वेळ संपल्याने सत्र संपले.", "परिचय सत्र का समय पूरा होने से सत्र समाप्त हुआ।", "Ended because the intro session time was over."]

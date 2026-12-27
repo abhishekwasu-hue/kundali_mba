@@ -39,6 +39,7 @@ from backend.app.partners.config import partners_config
 from backend.app.schemas import BirthData, QuestionIn
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.service import compute
+from backend.app.trust import guard
 from backend.narrator import depth_section
 from backend.narrator.schema import Lang
 from backend.realtime.bus import publish_events
@@ -106,7 +107,8 @@ def view(db, s: ConsultSession, side: str) -> dict:
     consent = db.get(SessionConsent, s.id)
     previewed = db.get(SessionPreviewConsent, s.id)
     return {
-        "id": s.id, "astrologer_id": s.astrologer_id, "astrologer_name": a.display_name, "as": side, "type": s.type,
+        "id": s.id, "astrologer_id": s.astrologer_id, "astrologer_name": a.display_name, "ai": a.is_ai,
+        "as": side, "type": s.type,
         "state": s.state, "rate_paise": s.rate_paise, "billing_unit": s.billing_unit, "hold_paise": s.hold_paise,
         "billed_seconds": seconds, "cost_paise": paise, "refunded_paise": s.refunded_paise,
         "ends_by": iso(s.end_by), "extension_minutes": s.ext_minutes if s.state in OPEN_STATES else 0,
@@ -158,6 +160,7 @@ def request_session(db: DB, me: Me, body: SessionIn, key: Key = None):
         if body.preview_consent:
             db.add(SessionPreviewConsent(session_id=s.id, user_id=me.id, profile_id=body.profile_id,
                                          version=body.preview_consent, given_at=billing.clock()))  # fmt: skip
+        guard.screen_questions(db, me.id, [q.text for q in body.questions], s.id)
         notify(db, a.user_id, "consultations", "consultRequest", {"session_id": s.id})
         db.flush()
         return {"session_id": s.id}
@@ -273,8 +276,8 @@ def request_preview(session_id: str, db: DB, me: Me):
 
 @router.get("/sessions/{session_id}/messages")
 def messages(session_id: str, db: DB, me: Me, cursor: int = Query(0, ge=0), limit: int = Query(100, ge=1, le=100)):
-    s, _ = participant(db, session_id, me)
-    items = chat.history(db, s.id, cursor, limit)
+    s, side = participant(db, session_id, me)
+    items = chat.history(db, s.id, cursor, limit, side=side)
     return {"items": items, "next_cursor": items[-1]["seq"] if len(items) == limit else None}
 
 

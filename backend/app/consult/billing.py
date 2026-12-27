@@ -153,7 +153,8 @@ def intros_left(db: Session, user_id: str) -> int:
 def take_intro(db: Session, s: ConsultSession, at: datetime) -> None:
     """Makes `s` (not yet added) an intro session, or refuses. The wallet lock makes this one at a time."""
     ledger.lock_wallet(db, s.user_id)
-    if not db.scalar(select(Astrologer.intro_opt_in).where(Astrologer.id == s.astrologer_id)):
+    a = db.get(Astrologer, s.astrologer_id)
+    if not a.intro_opt_in or a.is_ai:  # an AI-answered chat is a digital item and has no intro
         raise HTTPException(409, "introNotOffered")
     if not intros_left(db, s.user_id):
         raise HTTPException(409, "introUsed")

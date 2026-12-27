@@ -79,6 +79,12 @@ def screen_user_text(db: Session, user_id: str, text: str, session_id: str | Non
     return Screen(distress=True)
 
 
+def screen_questions(db: Session, user_id: str, texts: list[str], session_id: str | None = None) -> Screen:
+    """The questions typed into a session request or a kundli, screened like any other words of the customer."""
+    text = "\n".join(t for t in texts if t)
+    return screen_user_text(db, user_id, text, session_id) if text else Screen()
+
+
 def _customer_asked(db: Session, session_id: str) -> bool:
     rows = db.scalars(select(Message.body_enc).where(Message.session_id == session_id, Message.sender == "user")
                       .order_by(Message.seq.desc()).limit(50))  # fmt: skip

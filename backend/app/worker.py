@@ -1,7 +1,5 @@
 """Job loop: narrate queued kundlis and remove expired guest data. Runs as a thread inside the API, or alone."""
 
-import importlib
-import importlib.util
 import logging
 import threading
 import time
@@ -11,8 +9,10 @@ from backend.app.booking import service as bookings
 from backend.app.config import get_settings
 from backend.app.consult import appointments, billing, calls, earnings, retention
 from backend.app.consult.privacy import delete_blocker
+from backend.app.family import service as family
 from backend.app.money import core, reconcile, reports
 from backend.app.store import orders as store_orders
+from backend.app.trust import service as diary
 from backend.app.vastu import privacy as vastu_privacy
 from backend.realtime.bus import publish_events
 from backend.updates import contract as updates
@@ -43,12 +43,9 @@ def _rooms(session) -> None:
 
 
 def _reminders(session) -> None:
-    """Family tithi and prediction diary reminders (PROMPT 17 part 3)."""
-    for module, name in (("backend.app.family.service", "run_reminders"),
-                         ("backend.app.trust.service", "run_diary_reminders")):  # fmt: skip
-        if importlib.util.find_spec(module):
-            job = getattr(importlib.import_module(module), name)
-            _step(session, lambda s, job=job: (job(s, billing.clock()), s.commit()))
+    """Family tithi and prediction diary reminders (PROMPT 17 part 3). Both commit their own rows."""
+    for job in (family.run_reminders, diary.run_diary_reminders):
+        _step(session, lambda s, job=job: (job(s, billing.clock()), s.commit()))
 
 
 def _purge(session) -> None:

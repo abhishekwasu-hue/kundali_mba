@@ -52,10 +52,15 @@ class AnswerIn(BaseModel):
     aggregate_opt_in: bool | None = None
 
 
+# No astrologer review can yet be taken, paid for or answered, so none is offered whatever price the config holds:
+# accepting a request would promise work that nobody receives (docs/OPEN_QUESTIONS.md B990).
+REVIEW_BUILT = False
+
+
 def _price(db: DB) -> int:
-    """The astrologer review is offered only while consultations are on and a price is set."""
+    """The astrologer review is offered only once it is built, while consultations are on and a price is set."""
     price = family_config()["second_opinion"]["review_price_paise"]
-    return price if enabled(db, "consult_chat") else 0
+    return price if REVIEW_BUILT and enabled(db, "consult_chat") else 0
 
 
 def _opinion(row: SecondOpinion) -> dict:

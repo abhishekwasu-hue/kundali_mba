@@ -13,6 +13,7 @@ import '../state.dart';
 import '../widgets/common.dart';
 import '../widgets/factor_card.dart';
 import '../widgets/report_block.dart';
+import 'trust/trust.dart';
 
 /// What to say about a birth time that is unknown or approximate; null when there is nothing to say.
 /// `data` is a report header or a chart preview.
@@ -184,6 +185,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                 child: PageBody(
                   children: [
                     _header(context, doc, part1, lang),
+                    const WellbeingCard(), // a question in the form may have asked for care
                     Wrap(
                       spacing: 8,
                       runSpacing: 8,

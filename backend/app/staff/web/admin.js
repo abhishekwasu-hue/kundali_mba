@@ -35,6 +35,7 @@ async function api(method, path, body, once) {
   }
   if ((reply.headers.get('content-type') || '').startsWith('text/csv')) return reply.text();
   if ((reply.headers.get('content-type') || '').includes('spreadsheetml')) return reply.blob();
+  if ((reply.headers.get('content-disposition') || '').startsWith('attachment')) return reply.blob();
   return reply.status === 204 ? {} : reply.json();
 }
 const get = (path) => api('GET', path);
@@ -157,6 +158,7 @@ const PAGES = {
       a.status === 'test' && ['test_review', () => testReview(a, url(a, 'test-review'))],
       a.status === 'interview' && ['interview', () => act('interview', [['time', 'datetime-local']], (v) => post(url(a, 'interview'), {at: new Date(v.time).toISOString()}))],
       ['decision', () => act('decision', [['action', 'select', ['approve', 'reject', 'suspend', 'reinstate']], ['reason']], (v) => post(url(a, 'decision'), v))],
+      ['ai_label', () => act('ai_label', [['is_ai', 'select', ['no', 'yes']]], (v) => put(url(a, 'ai'), {is_ai: v.is_ai === 'yes'}))],
       can('money.config') && ['commission', () => act('commission', [['commission_bps', 'number']], (v) => put(url(a, 'commission'), {commission_bps: v.commission_bps === '' ? null : Number(v.commission_bps)}))],
       can('money.payout') && ['settlement', () => act('settlement', [['action', 'select', ['pay', 'hold']], ['reason']], (v) => post(url(a, 'settlement'), v, true))],
     ])];
@@ -471,6 +473,12 @@ const PAGES = {
           (v) => post(`${base}/references/${v.reference_id}`, {outcome: v.outcome, notes: v.notes}))) : null,
         manage && temples.length ? button('temple_check', () => run('temple_check', [['temple_id', 'select', temples.map((x) => [x.id, x.temple_name])], ['action', 'select', ['verify', 'reject']]],
           (v) => post(`${base}/temple-authorisations/${v.temple_id}`, {action: v.action}))) : null,
+        manage && temples.length ? button('temple_file', () => run('temple_file', [['temple_id', 'select', temples.map((x) => [x.id, x.temple_name])]],
+          async (v) => {
+            const file = await get(`${base}/temple-authorisations/${v.temple_id}/file`);
+            const kind = {'application/pdf': 'pdf', 'image/png': 'png', 'image/jpeg': 'jpg', 'image/webp': 'webp'}[file.type];
+            el('a', {href: URL.createObjectURL(file), download: 'authorisation.' + kind}).click();
+          })) : null,
         can('money.payout') ? button('bank_view', async () => {
           const {version, ...details} = await get(`${base}/${id}/bank`);
           show('bank_view', details);

@@ -3046,6 +3046,7 @@
  "consentNeeded": "This member's consent is needed first.",
  "notAvailable": "This is not available just now.",
  "tooMany": "No more can be added. Please remove one first.",
+ "endedBy_introEnded": "Ended because the intro session time was over.",
  "bookingInPerson": "In-person consultation",
  "serviceBooking": "Service booking",
  "sessionCredit": "Credit for one-to-one sessions with an astrologer",
