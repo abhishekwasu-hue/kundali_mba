@@ -1,0 +1,110 @@
+# Occupations of those born under the Moon's asterism: Brihat Samhita ch. 15 (N. Chidambaram Iyer 1884, copy in
+# docs/sources/vastu/). Own words; harsh statements are left out. It speaks of the birth star, not the lagna star.
+- id: pers.nak.1
+  when: {nakshatra: 1}
+  text: {mr: 'घोड्यांची देखभाल, वैद्यक, सेवा आणि व्यापार', hi: 'पशु-पालन, चिकित्सा, सेवा और व्यापार', en: 'horses, medicine, service and trade'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '26', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.2
+  when: {nakshatra: 2}
+  text: {mr: 'मौल्यवान वस्तू आणि धान्य-डाळींचा व्यवहार', hi: 'क़ीमती वस्तुओं और अनाज-दालों का कारोबार', en: 'dealing in precious goods and in grains and pulses'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '27', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.3
+  when: {nakshatra: 3}
+  text: {mr: 'विधी-अनुष्ठान, तत्त्वज्ञान, कुंभारकाम आणि ज्योतिष', hi: 'अनुष्ठान, दर्शन, कुम्हारी और ज्योतिष', en: 'ritual work, philosophy, pottery and astronomy'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '1', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.4
+  when: {nakshatra: 4}
+  text: {mr: 'व्यापार, शेती, पशुधन आणि प्रशासन', hi: 'व्यापार, खेती, पशुधन और प्रशासन', en: 'trade, farming, cattle and administration'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '2', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.5
+  when: {nakshatra: 5}
+  text: {mr: 'सुगंध, वस्त्रे, गायन, लेखन आणि चित्रकला', hi: 'सुगंध, वस्त्र, गायन, लेखन और चित्रकला', en: 'perfumes, cloth, singing, writing and painting'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '3', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.6
+  when: {nakshatra: 6}
+  text: {mr: 'धान्य-डाळींचा व्यापार', hi: 'अनाज-दालों का व्यापार', en: 'trade in grains and pulses'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '4', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.7
+  when: {nakshatra: 7}
+  text: {mr: 'व्यापार, सेवा आणि कलाकारांची संगत', hi: 'व्यापार, सेवा और कलाकारों का साथ', en: 'trade, service and the company of artists'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '5', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.8
+  when: {nakshatra: 8}
+  text: {mr: 'धान्य-व्यवसाय, वनोपज, मंत्रिपद किंवा प्रशासन', hi: 'अनाज का काम, वन-उपज, मंत्री-पद या प्रशासन', en: 'grain business, forest produce and administration'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '6', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.9
+  when: {nakshatra: 9}
+  text: {mr: 'सुगंधी वनस्पती, फळे, धान्य आणि औषधविद्या', hi: 'सुगंधित जड़ी-बूटी, फल, अनाज और औषधि-विद्या', en: 'herbs, fruit, grain and medicine'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '7', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.10
+  when: {nakshatra: 10}
+  text: {mr: 'कोठारे, धान्य, व्यापार आणि धार्मिक कार्ये', hi: 'भंडार, अनाज, व्यापार और धार्मिक कार्य', en: 'storage, grain, trade and religious work'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '8', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.11
+  when: {nakshatra: 11}
+  text: {mr: 'नृत्य, संगीत, चित्रकला, शिल्प आणि व्यापार', hi: 'नृत्य, संगीत, चित्रकला, शिल्प और व्यापार', en: 'dance, music, painting, sculpture and trade'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '9', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.12
+  when: {nakshatra: 12}
+  text: {mr: 'धान्य-व्यापार आणि विद्येची कामे', hi: 'अनाज का व्यापार और विद्या के काम', en: 'grain trade and scholarly work'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '10', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.13
+  when: {nakshatra: 13}
+  text: {mr: 'चित्रकला, व्यापार, मंत्री-कामे आणि शास्त्राभ्यास', hi: 'चित्रकला, व्यापार, मंत्री-कार्य और शास्त्र-अध्ययन', en: 'painting, trade, advisory posts and the study of texts'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '11', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.14
+  when: {nakshatra: 14}
+  text: {mr: 'मौल्यवान वस्तू, वस्त्रे, लेखन, गायन आणि गणित', hi: 'क़ीमती वस्तुएँ, वस्त्र, लेखन, गायन और गणित', en: 'precious goods, fine cloth, writing, singing and mathematics'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '12', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.15
+  when: {nakshatra: 15}
+  text: {mr: 'कुशल व्यापार, धान्य आणि पशु-पक्षी संगोपन', hi: 'कुशल व्यापार, अनाज और पशु-पक्षी पालन', en: 'skilled trading, grain and the care of animals'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '13', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.16
+  when: {nakshatra: 16}
+  text: {mr: 'बागायत आणि धान्य-कापसाचा व्यापार', hi: 'बागवानी और अनाज-कपास का व्यापार', en: 'orchards and trade in grain and cotton'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '14', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.17
+  when: {nakshatra: 17}
+  text: {mr: 'गटाचे नेतृत्व, वाहने आणि शेती', hi: 'समूह का नेतृत्व, वाहन और खेती', en: 'leading groups, vehicles and farming'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '15', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.18
+  when: {nakshatra: 18}
+  text: {mr: 'प्रवास, प्रांताचा कारभार आणि नेतृत्व', hi: 'यात्रा, क्षेत्र का प्रशासन और नेतृत्व', en: 'travel, regional administration and command'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '16', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.19
+  when: {nakshatra: 19}
+  text: {mr: 'औषधी, फुले-फळे-बियाणे आणि बागकाम', hi: 'दवा, फूल-फल-बीज और बागवानी', en: 'medicines, flowers, fruit, seeds and gardening'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '17', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.20
+  when: {nakshatra: 20}
+  text: {mr: 'जलप्रवास, मातीकाम आणि फळे-फुलांचा व्यापार', hi: 'जल-यात्रा, मिट्टी का काम और फल-फूल का व्यापार', en: 'water travel, earthworks and trade in fruit and flowers'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '18', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.21
+  when: {nakshatra: 21}
+  text: {mr: 'मंत्रीपद, कुस्ती, संरक्षण-सेवा आणि धर्मकार्य', hi: 'मंत्री-पद, कुश्ती, सेना-सेवा और धर्म-कार्य', en: 'advisory posts, wrestling, soldiering and religious work'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '19', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.22
+  when: {nakshatra: 22}
+  text: {mr: 'चपळ आणि कार्यक्षम कारागिरी', hi: 'फुर्तीली और कुशल कारीगरी', en: 'active and efficient workmanship'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '20', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.23
+  when: {nakshatra: 23}
+  text: {mr: 'दानधर्म आणि संपत्तीचे काम', hi: 'दान-धर्म और धन से जुड़े काम', en: 'giving and the handling of wealth'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '21', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.24
+  when: {nakshatra: 24}
+  text: {mr: 'जलचरांशी निगडित व्यवसाय, धुलाई आणि पक्षी-व्यापार', hi: 'जल-जीवों से जुड़े काम, धुलाई और पक्षियों का व्यापार', en: 'work with water creatures, laundry and birds'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '22', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.25
+  when: {nakshatra: 25}
+  text: {mr: 'पशुपालन आणि स्पर्धेत यश', hi: 'पशुपालन और प्रतिस्पर्धा में सफलता', en: 'herding animals and success in contests'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '23', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.26
+  when: {nakshatra: 26}
+  text: {mr: 'धार्मिक कार्य, शासन आणि तांदळाचा व्यापार', hi: 'धार्मिक कार्य, शासन और चावल का व्यापार', en: 'religious work, governing and trade in rice'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '24', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
+- id: pers.nak.27
+  when: {nakshatra: 27}
+  text: {mr: 'पाण्यातील वस्तू, मीठ, मोती, सुगंध आणि नौकानयन', hi: 'जल की वस्तुएँ, नमक, मोती, सुगंध और नौका-चालन', en: 'goods from water, salt, pearls, perfumes and boats'}
+  source: {work: Brihat Samhita, chapter: '15', verses: '25', url: 'https://archive.org/details/bihatsahitvarah00iyergoog', status: read}
