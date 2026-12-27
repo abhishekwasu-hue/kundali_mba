@@ -31,6 +31,7 @@ from backend.app.money import billing as money_billing
 from backend.app.money import core
 from backend.app.money.routes import Key
 from backend.app.notify import notify
+from backend.app.partners.service import sync_puja_partner
 from backend.app.security import decrypt, encrypt, keyed_hash, new_id
 
 router = APIRouter(prefix="/api/v1/admin", tags=["E admin"])
@@ -263,8 +264,9 @@ def decision(astrologer_id: str, db: DB, staff: Manager, body: DecisionIn):
     app = application_of(db, a)
     before = a.status
     if body.action == "approve":
+        agreed = app.agreement_version or a.partner.agreement_version  # agreed once, for every role
         if a.status != "interview" or not (app.test_passed and app.interview_at
-                                           and app.agreement_version == consult(db)["agreement_version"]):  # fmt: skip
+                                           and agreed == consult(db)["agreement_version"]):  # fmt: skip
             raise HTTPException(409, "approvalIncomplete")
         a.status, a.verified_at = "approved", now()
         if db.get(UserRole, (a.user_id, "astrologer")) is None:
@@ -313,6 +315,20 @@ def commission(astrologer_id: str, db: DB, staff: Owner, body: CommissionIn):
     a.commission_bps = body.commission_bps
     db.commit()
     return {"commission_bps": a.commission_bps}
+
+
+class AIIn(BaseModel):
+    is_ai: bool
+
+
+@router.put("/astrologers/{astrologer_id}/ai")
+def ai_label(astrologer_id: str, db: DB, staff: Manager, body: AIIn):
+    """An AI-answered listing is labelled "AI" everywhere and never takes intro or in-person bookings."""
+    a = _astrologer(db, astrologer_id)
+    money_billing.audit(db, staff.id, "astrologer_ai", a.id, a.is_ai, body.is_ai)
+    a.is_ai = body.is_ai
+    db.commit()
+    return {"is_ai": a.is_ai}
 
 
 @router.get("/moderation")
@@ -629,6 +645,7 @@ def verify_bank(astrologer_id: str, db: DB, staff: Payer, body: VerifyIn):
         raise HTTPException(409, "bankChanged")
     if a.kyc_status != "verified":
         a.kyc_status = "verified"
+        sync_puja_partner(db, a.partner)
         money_billing.audit(db, staff.id, "astrologer_bank_verify", a.id, after=body.version)
         db.commit()
     return {"kyc_status": a.kyc_status}

@@ -71,6 +71,8 @@ from backend.app.money.models import (
 )
 from backend.app.notify import notify
 from backend.app.partners.models import PartnerRole, ServicePartner
+from backend.app.partners.service import forget as forget_partner
+from backend.app.partners.service import sweep_files as sweep_partner_files
 from backend.app.pdf import pdf_filename, render_pdf
 from backend.app.security import decrypt, decrypt_bytes, encrypt_bytes, new_id
 from backend.app.staff.models import Grievance, StaffTotp, Ticket, TicketMessage
@@ -304,6 +306,7 @@ def delete_account(db: Session, user: User) -> int:
     from backend.app.consult.privacy import forget  # it reads the money models through this module
 
     forget(db, user_id)
+    forget_partner(db, user_id)
     from backend.app.staff.support import close_all_of
 
     close_all_of(db, user_id)
@@ -350,6 +353,7 @@ def _delete_each(db: Session, ids: list[str]) -> None:
 
 def _sweep_files(db: Session) -> None:
     """Export files that no row points to. New files are left alone: their row may not be committed yet."""
+    sweep_partner_files(db, ORPHAN_SECONDS)
     folder = Path(get_settings().export_dir)
     if not folder.is_dir():
         return

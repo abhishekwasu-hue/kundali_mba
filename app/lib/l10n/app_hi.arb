@@ -2457,5 +2457,91 @@
  "sampleEnding": "आपका मुफ़्त महीना जल्द पूरा होगा। आगे जारी रखना हो तो कोई योजना चुनें।",
  "questionAnswered": "आपके प्रश्न का उत्तर तैयार है।",
  "memberInvite": "आपको पारिवारिक योजना में शामिल होने का निमंत्रण मिला है।",
- "dataDeletionNotice": "आपकी जानकारी ४८ घंटे बाद हटा दी जाएगी।"
+ "dataDeletionNotice": "आपकी जानकारी ४८ घंटे बाद हटा दी जाएगी।",
+ "notPartner": "आपका सेवा साझेदार पंजीकरण अभी नहीं हुआ है।",
+ "astrologerApplicationNeeded": "पहले ज्योतिषी के रूप में आवेदन भरें।",
+ "badRite": "यह विधि अभी चुनी नहीं जा सकती।",
+ "badTemple": "केवल वही मंदिर चुन सकते हैं जिसका अधिकार-पत्र जाँचा जा चुका है।",
+ "badArea": "सूची से ज़िला और राज्य चुनें।",
+ "badTradition": "सूची से परंपरा चुनें।",
+ "badReferralCode": "यह रेफ़रल कोड नहीं मिला।",
+ "tooManyReferences": "और संदर्भ नहीं जोड़े जा सकते।",
+ "officeAddressNeeded": "आमने-सामने भेंट के लिए अपने कार्यालय का पता लिखें।",
+ "partnerStatus": "आपके सेवा साझेदार आवेदन की स्थिति बदल गई है।",
+ "web_join": "सेवा साझेदार बनें",
+ "web_joinIntro": "ज्योतिषी, पुरोहित या दोनों के रूप में पंजीकरण करें। भारत के किसी भी ज़िले से आवेदन कर सकते हैं; एक ही व्यक्ति दोनों भूमिकाएँ ले सकता है।",
+ "web_joinWho": "कौन जुड़ सकता है",
+ "web_roleAstrologer": "ज्योतिषी",
+ "web_rolePurohit": "पुरोहित",
+ "web_joinWhoAstrologer": "कुंडली देखकर मार्गदर्शन करने वाले, जो चैट, कॉल या आमने-सामने सलाह देते हैं।",
+ "web_joinWhoPurohit": "घर, मंदिर या ऑनलाइन संकल्प से धार्मिक विधि कराने वाले।",
+ "web_joinBenefits": "आपको क्या मिलेगा",
+ "web_benefitCustomers": "आपके क्षेत्र के ग्राहक ऐप के ज़रिए आप तक आते हैं।",
+ "web_benefitPayout": "कमाई हर सप्ताह बैंक खाते में दी जाती है।",
+ "web_benefitFixedRates": "दरें पहले से प्रकाशित होती हैं; आप उन्हें तय सीमा के भीतर रखते हैं।",
+ "web_benefitNoPressure": "उपाय, रत्न या पूजा बेचने का कोई दबाव नहीं है।",
+ "web_joinCommission": "प्लेटफ़ॉर्म कमीशन",
+ "web_commissionSession": "चैट और कॉल",
+ "web_commissionAppointment": "तय समय की भेंट",
+ "web_commissionInPerson": "आमने-सामने भेंट",
+ "web_commissionRite": "धार्मिक विधि (दक्षिणा पर)",
+ "web_joinSteps": "चरण",
+ "web_stepIdentity": "सभी के लिए एक बार: प्रोफ़ाइल, भाषा, बैंक या UPI, PAN और अनुबंध।",
+ "web_stepTest": "तीन कुंडलियों पर कौशल परीक्षा।",
+ "web_stepInterview": "छोटा साक्षात्कार, उसके बाद स्वीकृति।",
+ "web_stepRites": "आप जो विधियाँ कराते हैं, दक्षिणा, क्षेत्र और उपलब्ध समय भरें।",
+ "web_stepReferences": "दो संदर्भ दें; हमारे कर्मचारी उन्हें फ़ोन करते हैं।",
+ "web_joinChecks": "हम क्या जाँचते हैं",
+ "web_checkKyc": "पहचान और बैंक विवरण (KYC)।",
+ "web_checkReferences": "पुरोहितों के संदर्भ।",
+ "web_checkTest": "ज्योतिषियों की कौशल परीक्षा और साक्षात्कार।",
+ "web_checkTemple": "मंदिर का नाम दिखाने से पहले न्यास का लिखित अधिकार-पत्र।",
+ "web_joinAgreement": "अनुबंध का सारांश",
+ "web_joinAgreementText": "सेवा ऐप के भीतर ही दी जाती है। ग्राहक का फ़ोन नंबर और पता केवल बुकिंग पक्की होने पर और ज़रूरत भर के लिए मिलता है। डराना, गारंटी देना या ऐप के बाहर पैसे माँगना मान्य नहीं है।",
+ "web_joinFaq": "आम सवाल",
+ "web_faqBothQ": "क्या मैं ज्योतिषी और पुरोहित दोनों हो सकता हूँ?",
+ "web_faqBothA": "हाँ। पहचान की जाँच एक बार होती है; हर भूमिका की स्वीकृति अलग मिलती है।",
+ "web_faqResumeQ": "आवेदन अधूरा छोड़ दूँ तो?",
+ "web_faqResumeA": "भरी हुई जानकारी सहेजी जाती है; बाद में वहीं से आगे बढ़ सकते हैं।",
+ "web_joinApply": "आवेदन ऐप में भरें: मेन्यू में “सेवा साझेदार बनें” चुनें।",
+ "web_districtAstrologers": "{district} ज़िले के ज्योतिषी",
+ "@web_districtAstrologers": {
+  "placeholders": {
+   "district": {
+    "type": "String"
+   }
+  }
+ },
+ "web_districtPurohits": "{district} ज़िले के पुरोहित",
+ "@web_districtPurohits": {
+  "placeholders": {
+   "district": {
+    "type": "String"
+   }
+  }
+ },
+ "web_comingSoon": "इस ज़िले में यह सेवा जल्द शुरू होगी।",
+ "web_badgeKyc": "पहचान जाँची गई",
+ "web_badgeReferences": "संदर्भ जाँचे गए",
+ "web_badgeTest": "परीक्षा उत्तीर्ण",
+ "web_aiLabel": "AI",
+ "web_dakshinaFrom": "दक्षिणा: ₹{amount}",
+ "@web_dakshinaFrom": {
+  "placeholders": {
+   "amount": {
+    "type": "String"
+   }
+  }
+ },
+ "web_reviewsAvg": "रेटिंग: {rating} ({count} समीक्षाएँ)",
+ "@web_reviewsAvg": {
+  "placeholders": {
+   "rating": {
+    "type": "String"
+   },
+   "count": {
+    "type": "String"
+   }
+  }
+ }
 }
