@@ -162,3 +162,25 @@ complete measures, Ishta 1 because its parts are inside Shadbala, avastha 1, com
 Ashtakavarga limits around the average 28; 0.5 for a Dasha inside or outside 90 years; node dignity points (the nodes
 have none of the three measures); strong and mild limits 3.0 and 0.4 and care limit 0.25, set so that the shares of
 verdicts stay close to the earlier ones. Verdict changes: `docs/review/strength_change_p12.md`.
+
+## Personality chapter (change order 15 K3A, 27-12-2026)
+
+Read on archive.org OCR copies (downloaded for reading only; no text is stored). Records are own-words paraphrases
+in `content/rules_personality/`.
+
+| Needed | Read | Used for |
+|---|---|---|
+| Lagna sign results | Phaladeepika ch. 9 v. 1-13 (V. Subrahmanya Sastri, 2nd ed.) | `lagna_sign.yaml` |
+| Moon sign results | Brihat Jataka ch. 17 v. 1-13; ch. 18 v. 20 (same results may be read from the lagna) | `moon_sign.yaml` |
+| Birth star | Brihat Samhita ch. 15 (repository file, Iyer 1884): occupations by the Moon's asterism | `nakshatra_work.yaml` |
+| Weak-planet rule | BPHS 24.145-148: full, half or quarter result by strength | `strength.yaml` |
+| Natural Dasha years | Phaladeepika 22.27 (1, 2, 9, 20, 18, 20, 50 for Moon to Saturn); Saravali 41.21 (order) | `strength.yaml`; confirms `config/karma.yaml` |
+| Planet qualities | BPHS 3.12-13 | `planets.yaml` (`quality`; `risk` and `way` are our own advice) |
+
+Not found or not used:
+- Character results for the **lagna** nakshatra: none in the texts read (Brihat Jataka 16 and Brihat Samhita 15 speak
+  of the Moon's asterism), so none is claimed.
+- Character results for the navamsa signs, the arudha beyond the existing BPHS records, and the birth panchang
+  (vaara, tithi, yoga, karana, gana, yoni, nadi): not found; nothing is concluded from them.
+- Brihat Jataka 18 v. 1-19 (other planets in signs) was not used: Saravali 22-29 already covers it.
+- Maturity ages: traditional practice, no verse.

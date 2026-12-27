@@ -83,6 +83,12 @@ tr.marked td:first-child::before { content: "● "; }
 .dense .chart .note-small { display: none; }
 .dense .grid { margin: .1em 0; gap: 2px 14px; }
 .dense .chartkey, .dense .tonekey { margin: .15em 0; }
+.factor { border: 1px solid var(--line); border-left: 4px dashed var(--low); border-radius: 4px; padding: 2px 8px; margin: .4em 0 .6em; }
+.factor p { margin: .15em 0; }
+.factor .lbl { font-weight: 700; color: var(--teal); }
+.factor.again { break-inside: avoid; border-left-style: dotted; }
+.dense .factor { padding: 0 6px; margin: 1px 0 3px; border-left-width: 3px; font-size: .95em; line-height: 1.25; }
+.dense .factor p { margin: 0; }
 .collapse { font-size: .82em; border-top: 1px dotted var(--line); padding-top: 3px; margin: .6em 0; }
 .collapse > .summary { font-weight: 700; color: var(--muted); break-after: avoid; }
 .grid { display: grid; gap: 6px 14px; margin: .4em 0; break-inside: avoid; }
@@ -114,6 +120,7 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
 .toc a { color: var(--text); text-decoration: none; display: block; }
 .cover h1 { overflow-wrap: anywhere; }
 @media screen {
+  .dense .factor { font-size: 1em; line-height: 1.4; }
   .dense { font-size: .9em; }
   .dense.cols2, .dense.cols3 { column-count: 1; }  /* columns are for paper */
   body { padding: 12px; max-width: 800px; margin: auto; }
@@ -155,6 +162,20 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
   {{ b.text }} <span class="src">({{ b.source }})</span>{% if b.detail and b.detail not in shown %} <i>{{ b.detail }}</i>{% set _ = shown.append(b.detail) %}{% endif %}</div>
 {% endmacro %}
 
+{% macro lbl(key) %}<span class="lbl">{{ t(key) }}:</span>{% endmacro %}
+
+{% macro factor(b) %}
+{# run-in labels and numbered actions: a card takes a few lines, so that the book stays a book #}
+<div class="factor{{ ' again' if b.compact else '' }}">
+  <p>{{ lbl("karmaCardWatch" if b.mixed else "karmaCardWhat") }} {{ b.what }}{% if b.source %} <span class="source">({{ b.source }})</span>{% endif %}
+  {% if b.compact %}{{ lbl("karmaCardActions") }} {{ b.actions[0] }} <i>{{ b.closing }}</i></p>
+  {% else %}{{ lbl("karmaCardWhy") }} {{ b.why }} {{ lbl("karmaCardDaily") }} {{ b.daily }} {{ lbl("karmaCardReduces") }} {{ b.reduces }}</p>
+  <p>{{ lbl("karmaCardActions") }} {% for a in b.actions %}<b>{{ num(loop.index) }}.</b> {{ a }} {% endfor %}</p>
+  <p>{% if b.practice %}{{ lbl("karmaCardPractice") }} {{ b.practice.text }} <span class="source">({{ b.practice.source }})</span> {% endif %}{{ lbl("karmaCardImproves") }} {{ b.improves }} <i>{{ b.closing }}</i></p>
+  {% endif %}
+</div>
+{% endmacro %}
+
 {% macro claimkey() %}
 <p class="chartkey claimkey">{% for k, v in statuses.items() %}<span><b>{{ v[0] }} {{ v[1] }}</b> {{ usual[k] }}</span> {% endfor %}
 {% for k, v in polarity.items() %}<span><b>{{ v[0] }}</b> {{ v[1] }}</span>{% endfor %}
@@ -170,6 +191,18 @@ svg .ring { fill: none; stroke: var(--text); stroke-width: 1; }
   <p>{{ b.text }}</p>
 {% elif b.type == "rule" %}
   {% if b.dense %}{{ compact(b, []) }}{% else %}{{ rule(b) }}{% endif %}
+{% elif b.type == "factor" %}
+  {{ factor(b) }}
+{% elif b.type == "claim" and (b.label or b.notes or b.against | selectattr("type", "eq", "factor") | list) %}
+  {# the order of a domain: verdict, strengths, weak points each with its card #}
+  <div class="claim">
+    <h4><span class="badge">{{ statuses[b.status][0] }} {{ b.label or statuses[b.status][1] }}</span>{{ b.title }}</h4>
+    <p class="net">{{ t("dpNet") }}: {{ b.net }}</p>
+    {% for line in b.notes %}<p>{{ line }}</p>{% endfor %}
+    {% set shown = [] %}
+    {% if b["for"] %}<b>{{ t("dpSupports") }}</b>{% for r in b["for"] %}{% if b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
+    {% if b.against %}<b>{{ t("dpWeakens") }}</b>{% for r in b.against %}{% if r.type == "factor" %}{{ factor(r) }}{% elif b.dense %}{{ compact(r, shown) }}{% else %}{{ rule(r) }}{% endif %}{% endfor %}{% endif %}
+  </div>
 {% elif b.type == "claim" and b.dense %}
   {% set shown = [] %}
   <div class="claim keep">

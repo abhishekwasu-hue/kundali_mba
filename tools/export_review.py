@@ -11,6 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
 from backend.narrator import signs  # noqa: E402
+from backend.narrator.karma_cards import as_markdown  # noqa: E402
 from tools.make_samples import AS_OF, sample_cases  # noqa: E402
 
 OUT = ROOT / "docs" / "review"
@@ -35,10 +36,12 @@ def markdown(lang: str, number: int, data, analysis) -> str:
             if paragraph.heading:
                 lines += ["", f"### {paragraph.heading}"]
             lines += ["", paragraph.text]
+            lines += as_markdown(paragraph.cards, paragraph.notes, lang)
         for table in section.tables:
             rule = "|" + " --- |" * len(table.head)
             lines += ["", f"### {table.caption}", "", "| " + " | ".join(table.head) + " |", rule]
             lines += ["| " + " | ".join(row) + " |" for row in table.rows]
+            lines += ["", table.note] if table.note else []
     return "\n".join(lines) + "\n"
 
 

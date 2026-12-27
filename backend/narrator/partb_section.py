@@ -326,8 +326,10 @@ class _Writer:
         kalsarpa[0] = self.placed("rahu", kalsarpa[0])
         kalsarpa.append(self.say("doshas", "later"))
         return self.block("doshas", groups=[
-            {"heading": i18n.name("terms", "mangal_dosha", self.lang), "lines": mangal},
-            {"heading": i18n.name("terms", "kalsarpa", self.lang), "lines": kalsarpa},
+            {"heading": i18n.name("terms", "mangal_dosha", self.lang), "lines": mangal,
+             "dosha": "mangal" if m.status == "present" else ""},
+            {"heading": i18n.name("terms", "kalsarpa", self.lang), "lines": kalsarpa,
+             "dosha": "kalsarpa" if k.status in ("partial", "present") else ""},
         ])  # fmt: skip
 
     # -- B3 ------------------------------------------------------------------------------------------------------
@@ -447,7 +449,10 @@ class _Writer:
                 rows.append({"id": key, "planets": planets, "source": source(found[0].source),
                              "line": phrases()["yogas"]["lines"][key][self.lang]})  # fmt: skip
         for row in rows:
-            found = rated.get(row.pop("key", row["id"])) or []
+            key = row.pop("key", row["id"])
+            if key in ADVERSE_YOGAS:
+                row["adverse"] = key
+            found = rated.get(key) or []
             strengths = [y.strength for y in found if y.strength]
             if not strengths:
                 continue
@@ -466,6 +471,10 @@ def needs_effort(chart: Chart, house: int) -> bool:
     from backend.app.part1 import _house_band, _sign_of  # it imports this module
 
     return _house_band(chart.sav_by_sign[_sign_of(chart, house)]) == "attention"
+
+
+# change order 15: these carry a factor card
+ADVERSE_YOGAS = ("dainya", "shakata", "kemadruma")
 
 
 # blocks of chart readings; the others are reference text (legend, glossary, traditional practices)

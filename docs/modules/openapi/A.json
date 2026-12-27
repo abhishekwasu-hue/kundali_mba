@@ -268,6 +268,16 @@
       "title": "Responsibilities",
       "type": "string"
      },
+     "track": {
+      "anyOf": [
+       {
+        "$ref": "#/components/schemas/TrackRecord"
+       },
+       {
+        "type": "null"
+       }
+      ]
+     },
      "wake_time": {
       "default": "",
       "maxLength": 5,
@@ -575,6 +585,81 @@
      "code"
     ],
     "title": "ReferralClaim",
+    "type": "object"
+   },
+   "TrackRecord": {
+    "description": "Change order 15, K3.1: the user's own account of their past. All optional; nothing is assumed.",
+    "properties": {
+     "hard_times": {
+      "anyOf": [
+       {
+        "enum": [
+         "recovered_stronger",
+         "recovered",
+         "still_recovering",
+         "none_yet"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Hard Times"
+     },
+     "hard_times_note": {
+      "default": "",
+      "maxLength": 300,
+      "title": "Hard Times Note",
+      "type": "string"
+     },
+     "past_results": {
+      "anyOf": [
+       {
+        "enum": [
+         "good",
+         "mixed",
+         "poor"
+        ],
+        "type": "string"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Past Results"
+     },
+     "systems": {
+      "default": [],
+      "items": {
+       "enum": [
+        "savings",
+        "written_records",
+        "fixed_routine",
+        "risk_limit",
+        "mentor"
+       ],
+       "type": "string"
+      },
+      "maxItems": 5,
+      "title": "Systems",
+      "type": "array"
+     },
+     "years_in_field": {
+      "anyOf": [
+       {
+        "maximum": 60.0,
+        "minimum": 0.0,
+        "type": "integer"
+       },
+       {
+        "type": "null"
+       }
+      ],
+      "title": "Years In Field"
+     }
+    },
+    "title": "TrackRecord",
     "type": "object"
    },
    "ValidationError": {

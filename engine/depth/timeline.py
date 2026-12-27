@@ -128,3 +128,13 @@ def years(ctx: Context, windows=()) -> list[dict]:
             }
         )
     return out
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+_PLANETS = ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu")
+_POINTS = ("moon", "lagna", "lagna_lord", *(f"{k}_lord.{p}" for k in ("md", "ad") for p in _PLANETS))
+FACTOR_IDS = tuple(
+    [f"c.year.saturn.sade_sati.{n}" for n in (1, 2, 3)]
+    + ["c.year.saturn.ashtama.1", *(f"c.year.saturn.kantaka.{n}" for n in (1, 2, 3))]
+    + [f"c.year.{p}.{k}.{t}" for p in ("saturn", "rahu", "ketu") for k in ("conjunct", "aspect") for t in _POINTS]
+)  # fmt: skip

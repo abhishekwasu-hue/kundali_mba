@@ -1,0 +1,13 @@
+# The weak-planet rule and the natural Dasha, own words.
+- id: pers.strength.proportion
+  text:
+    mr: 'ग्रह आपल्या बळाच्या प्रमाणात पूर्ण, अर्धे किंवा चतुर्थांश फळ देतो; कमी बळ म्हणजे फळ कमी, उशिरा किंवा जास्त प्रयत्नाने मिळते, नाकारले जात नाही.'
+    hi: 'ग्रह अपने बल के अनुसार पूरा, आधा या चौथाई फल देता है; कम बल का अर्थ है कि फल कम, देर से या अधिक प्रयास से मिलता है, रुकता नहीं।'
+    en: 'A planet gives its full, half or quarter result according to its strength; a weak one gives less, later or after more effort, and does not deny it.'
+  source: {work: BPHS, chapter: '24', verses: 145-148, url: 'https://archive.org/details/ParasharaHoraSastra', status: read}
+- id: pers.naisargika
+  text:
+    mr: 'नैसर्गिक दशेत जन्मापासून चंद्र, मंगळ, बुध, शुक्र, गुरू, रवि आणि शनि यांची अनुक्रमे १, २, ९, २०, १८, २० आणि ५० वर्षे येतात.'
+    hi: 'नैसर्गिक दशा में जन्म से चंद्र, मंगल, बुध, शुक्र, गुरु, सूर्य और शनि के क्रमशः १, २, ९, २०, १८, २० और ५० वर्ष आते हैं।'
+    en: 'In the natural Dasha the Moon, Mars, Mercury, Venus, Jupiter, the Sun and Saturn rule 1, 2, 9, 20, 18, 20 and 50 years in turn from birth.'
+  source: {work: Phaladeepika, chapter: '22', verses: '27', url: 'https://archive.org/details/Phaladeepika2ndEd.1950ByVSubrahmanyaSastri', status: read}

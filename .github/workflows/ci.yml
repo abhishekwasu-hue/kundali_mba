@@ -46,6 +46,8 @@ jobs:
       - run: python tools/check_detailed_rules.py  # change order 14: the detailed patrika's rule library
       - run: python tools/export_detailed_rules_review.py --check
       - run: python tools/check_guidance.py  # library schema, duplicates and banned words
+      - run: python tools/check_karma.py  # change order 15: guidance coverage, full sentences, universal wording
+      - run: python tools/export_karma_review.py --check
       - run: python tools/interchangeability.py --check  # raw and stripped repetition scores
 
   flutter:

@@ -1,0 +1,62 @@
+# Moon sign: own-words paraphrase of Brihat Jataka ch. 17 (V. Subrahmanya Sastri), with the same omissions. The text
+# gives these fully only when the Moon, its sign and that sign's lord are strong (17.13).
+- id: pers.moon.aries
+  when: {moon_sign: 0}
+  text: {mr: 'मनाने तुम्ही धाडसी, सेवा करण्यात कुशल आणि पटकन प्रसन्न होणारे आहात.', hi: 'मन से आप साहसी, सेवा में कुशल और जल्दी प्रसन्न होने वाले हैं।', en: 'At heart you are brave, skilled at serving others and quick to be pleased.'}
+  care: {theme: money, text: {mr: 'पैसा हातात टिकवणे आणि घाईचे निर्णय टाळणे यांकडे लक्ष द्यावे लागते.', hi: 'धन को हाथ में टिकाना और जल्दबाज़ी के फ़ैसलों से बचना ध्यान माँगता है।', en: 'Keeping hold of money and avoiding rash decisions need your attention.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '1', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.taurus
+  when: {moon_sign: 1}
+  text: {mr: 'उदारता, कष्ट सहनशीलता, क्षमाशील वृत्ती आणि पक्की मैत्री हे तुमचे मनोगुण आहेत.', hi: 'उदारता, सहनशीलता, क्षमा का भाव और पक्की मित्रता आपके मन के गुण हैं।', en: 'Your mind is generous, patient under hardship, forgiving and firm in friendship.'}
+  care: {theme: health, text: {mr: 'खाण्याच्या आवडीवर मर्यादा ठेवणे तब्येतीसाठी उपयोगी ठरते.', hi: 'खाने के शौक पर सीमा रखना सेहत के लिए काम आता है।', en: 'Keeping a limit on your love of food serves your health.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '2', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.gemini
+  when: {moon_sign: 2}
+  text: {mr: 'तीक्ष्ण बुद्धी, विनोद, संवादकौशल्य आणि इतरांचे मन ओळखणे तुमच्यात आहे.', hi: 'तेज़ बुद्धि, विनोद, बातचीत का हुनर और दूसरों का मन पढ़ना आपमें है।', en: 'You have a quick mind, humour, a way with words and insight into others.'}
+  care: {theme: money, text: {mr: 'नशिबावर पैसे लावण्याच्या खेळांचे आकर्षण जपून हाताळावे.', hi: 'भाग्य पर पैसा लगाने वाले खेलों का आकर्षण सँभलकर लें।', en: 'Handle with care any pull towards games where money rides on chance.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '3', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.cancer
+  when: {moon_sign: 3}
+  text: {mr: 'तुम्ही चांगले मित्र आहात आणि घर उभारण्याची व गोड शब्दांना प्रतिसाद देण्याची वृत्ती तुमच्यात आहे.', hi: 'आप अच्छे मित्र हैं और घर बसाने तथा मीठे शब्दों का मान रखने का भाव आपमें है।', en: 'You are a good friend who likes to build a home and responds to kind words.'}
+  care: {theme: money, text: {mr: 'पैशांची स्थिती चंद्राप्रमाणे कधी वाढती तर कधी कमी होणारी राहू शकते.', hi: 'धन की स्थिति चंद्रमा की तरह कभी बढ़ती और कभी घटती रह सकती है।', en: 'Your money may wax and wane in turns, much like the Moon.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '4', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.leo
+  when: {moon_sign: 4}
+  text: {mr: 'उत्साह, उदारता, स्थिर मन आणि विरोधकांवर मात करण्याची वृत्ती तुमच्यात आहे.', hi: 'उत्साह, उदारता, स्थिर मन और विरोधियों पर जीत का भाव आपमें है।', en: 'You are energetic, generous, steady in mind and able to get past opposition.'}
+  care: {theme: temper, text: {mr: 'क्षुल्लक कारणावरून आलेला राग बराच वेळ मनात राहू शकतो.', hi: 'छोटी बात पर आया गुस्सा देर तक मन में रह सकता है।', en: 'Anger over a small cause may stay in your mind for a long while.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '5', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.virgo
+  when: {moon_sign: 5}
+  text: {mr: 'सौम्य बोलणे, सत्यप्रियता, कलांतील कौशल्य आणि चांगली बुद्धी तुमच्यात आहे.', hi: 'सौम्य बोली, सच्चाई, कलाओं में कुशलता और अच्छी बुद्धि आपमें है।', en: 'You are gentle in speech, truthful, skilled in the arts and gifted with good sense.'}
+  care: {theme: confidence, text: {mr: 'लाजाळूपणामुळे स्वतःची बाजू मांडणे काही वेळा कठीण जाऊ शकते.', hi: 'झिझक के कारण अपना पक्ष रखना कभी कठिन हो सकता है।', en: 'Bashfulness may at times make it hard to speak up for yourself.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '6', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.libra
+  when: {moon_sign: 6}
+  text: {mr: 'व्यापारी कौशल्य, विद्या, शुद्ध व्यवहार आणि नातलगांना मदत करण्याची वृत्ती तुमच्यात आहे.', hi: 'व्यापार-कौशल, विद्या, साफ़ व्यवहार और रिश्तेदारों की मदद का भाव आपमें है।', en: 'You have trading sense, learning, clean dealings and a wish to help your relatives.'}
+  care: {theme: trust, text: {mr: 'मदत करूनही कधी कधी नाराजी वाट्याला येऊ शकते, म्हणून अपेक्षा स्पष्ट ठेवणे चांगले.', hi: 'मदद करके भी कभी नाराज़गी मिल सकती है, इसलिए अपेक्षाएँ साफ़ रखना अच्छा है।', en: 'Your help may sometimes be met with complaint, so clear expectations serve you.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '7', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.scorpio
+  when: {moon_sign: 7}
+  text: {mr: 'विशाल दृष्टी आणि वरिष्ठांकडून मान मिळवण्याची शक्यता तुमच्यात आहे.', hi: 'व्यापक दृष्टि और बड़ों से सम्मान पाने की संभावना आपमें है।', en: 'You have a wide view of things and can win respect from those above you.'}
+  care: {theme: trust, text: {mr: 'मनातल्या गोष्टी लपवून ठेवण्याची सवय जवळच्या लोकांचा विश्वास कमी करू शकते.', hi: 'मन की बातें छिपाने की आदत करीबी लोगों का भरोसा घटा सकती है।', en: 'A habit of hiding what you think may reduce the trust of those close to you.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '8', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.sagittarius
+  when: {moon_sign: 8}
+  text: {mr: 'वक्तृत्व, कामातली निष्ठा, कारागिरी आणि नियमांची जाण तुमच्यात आहे.', hi: 'वाक्-पटुता, काम के प्रति लगन, कारीगरी और नियमों की समझ आपमें है।', en: 'You are eloquent, devoted to your work, good with your hands and aware of rules.'}
+  care: {theme: trust, text: {mr: 'नातलगांशी दुरावा येऊ नये म्हणून संवाद जाणीवपूर्वक चालू ठेवावा लागतो.', hi: 'रिश्तेदारों से दूरी न बने, इसके लिए संवाद सोच-समझकर जारी रखना पड़ता है।', en: 'Keeping in touch with relatives takes conscious effort so that distance does not grow.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '9', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.capricorn
+  when: {moon_sign: 9}
+  text: {mr: 'कुटुंबाविषयी आपुलकी, धार्मिक वृत्ती आणि ताकद तुमच्यात आहे.', hi: 'परिवार से लगाव, धार्मिक भाव और भीतरी ताक़त आपमें है।', en: 'You care for your family, have a devout bent and carry real inner strength.'}
+  care: {theme: routine, text: {mr: 'आळस किंवा खर्चाबाबत अति हात राखणे जपण्यासारखे आहे.', hi: 'आलस या खर्च में ज़रूरत से ज़्यादा हाथ रोकना ध्यान देने लायक है।', en: 'Inertia, or holding back too much on spending, is worth watching.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '10', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.aquarius
+  when: {moon_sign: 10}
+  text: {mr: 'चांगले मित्र, सुगंध-फुलांची आवड आणि लांब पल्ल्याची चिकाटी तुमच्यात आहे.', hi: 'अच्छे मित्र, फूल-सुगंध का शौक और लंबी दौड़ की लगन आपमें है।', en: 'You keep good friends, enjoy flowers and fragrance, and have stamina for the long road.'}
+  care: {theme: money, text: {mr: 'पैशांत कधी नफा तर कधी तोटा असा क्रम येऊ शकतो.', hi: 'धन में कभी लाभ और कभी हानि का क्रम आ सकता है।', en: 'Gains and losses of money may come in turns.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '11', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}
+- id: pers.moon.pisces
+  when: {moon_sign: 11}
+  text: {mr: 'कुटुंबावर प्रेम, विद्या आणि विरोधावर मात करण्याची क्षमता तुमच्यात आहे.', hi: 'परिवार से प्रेम, विद्या और विरोध पर जीत पाने की क्षमता आपमें है।', en: 'You love your family, have learning and can get the better of opposition.'}
+  care: {theme: confidence, text: {mr: 'जवळच्या व्यक्तींच्या म्हणण्याला सहज मान तुकवल्यामुळे स्वतःचे मत मागे पडू शकते.', hi: 'करीबी लोगों की बात आसानी से मान लेने से अपनी राय पीछे रह सकती है।', en: 'Giving way easily to those close to you may leave your own view unheard.'}}
+  source: {work: Brihat Jataka, chapter: '17', verses: '12', url: 'https://archive.org/details/BrihatJataka2ndEd.ByVSubrahmanyaSastri', status: read}

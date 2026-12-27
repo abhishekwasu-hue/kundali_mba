@@ -9,6 +9,14 @@ To comment: add a line starting with `>` under the sentence, saying what to chan
 <!-- section: personality -->
 
 Vinay, mixing with people moves you ahead, even if you tire of staying in one place (Moon, lord of your house of self, in the house of partnership; 28 bindus). Listening fully to the other person helps you show your character at its best. Warmth reaches others better when you put it into words as well as actions. You can protect and encourage people who are unsure by going first yourself.
+> **What to watch:** Your self turns toward partners and public dealings; restlessness is possible, yet a strong lord can lift you to high position.
+> **Why the chart says so:** In your chart the ruler of house 1 sits in house 7 and Mars sits in house 1, and this point is read from that. [BPHS 24, v. 7]
+> **In daily life:** For example, sleep and meals may be neglected when work gets busy.
+> **What it can reduce or delay:** This can make it need more effort to keep up energy and confidence.
+> **What you can do:** Put the duties of any important partnership in writing first. You can keep fixed times for sleep, food and exercise. You can set one small personal goal each month and complete it.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
 
 Flexibility about method protects the goal you are so firmly committed to. Keep January 2028 - November 2028; October 2029 - August 2030 in mind for taking a personal initiative.
 
@@ -45,6 +53,22 @@ Based on: lord of the house of wealth in the house of gains; Dhana yoga: Venus-J
 <!-- section: learning -->
 
 Vinay, scholarship and joy from children are yours, yet stinginess or shortcuts can dim your image (Mars, lord of your house of intellect, in the house of self; 23 bindus). Analysis joined with confidence makes your case persuasive (Sun in the house of gains). Long-term study may bear excellent fruit and lead to positions of counsel. Trading your knowledge, through advice or products, can turn into steady gain.
+> **What to watch:** Scholarship and joy from children are yours, yet stinginess or shortcuts can dent your image.
+> **Why the chart says so:** In your chart the ruler of house 5 sits in house 1 and Jupiter sits in house 5, and this point is read from that. [BPHS 24, v. 49]
+> **In daily life:** For example, you may begin a course and find it hard to keep on.
+> **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
+> **What you can do:** Share knowledge freely and credit others for their ideas. You can reserve a fixed time every day for study. You can talk with children or students patiently and regularly.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
+> **What is weak:** The house of intellect has less support, so matters of thinking, study and matters of children may ask for more effort from you.
+> **Why the chart says so:** This is read from the support points the house receives and the strength of the planet that rules it.
+> **In daily life:** For example, you may begin a course and find it hard to keep on.
+> **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
+> **What you can do:** You can talk with children or students patiently and regularly. You can reserve a fixed time every day for study.
+> **What improves it over time:** Once a regular system is in place, the base of this area strengthens with experience.
+> Less support is not a closed door, it is an invitation to prepare a little more.
+
 
 Curiosity returns when you read a few pages daily on something you truly enjoy (Mars in the house of self). Trust the methods that have worked for you, then teach them to someone who is still learning (Venus in the house of gains).
 
@@ -57,6 +81,14 @@ Based on: Budha-Aditya yoga: Sun-Mercury; Jupiter: house of intellect; Mercury: 
 <!-- section: family -->
 
 Vinay, while running about for others, remember not to neglect yourself (Venus, lord of your house of home and comfort, in the house of gains; 32 bindus). Your home can be a genuine source of strength, so invest care in making it welcoming (Venus in the house of gains). Family life can grow warmer and fuller, especially when you host and include. You can put fierce concentration into this area while still leaving room for other voices (Venus in the house of gains).
+> **What to watch:** Generosity and helpfulness draw people to you, and any private worry about health deserves to be spoken.
+> **Why the chart says so:** In your chart the ruler of house 4 sits in house 11 and Mars looks at house 4, and this point is read from that. [BPHS 24, v. 47]
+> **In daily life:** For example, household tasks may pile up and leave your mind no rest.
+> **What it can reduce or delay:** This can delay a settled home and a sense of comfort.
+> **What you can do:** Keep routine check-ups and set a time limit for volunteer work. You can finish one household duty on a fixed day each week. You can have property papers checked by an expert before deciding.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
 
 Family matters flow better when you speak gently and make shared plans in advance (Sun in the house of gains). You can act on home and family with ease during July 2028 - November 2028.
 
@@ -69,6 +101,14 @@ Based on: house of home and comfort: Sarvashtakavarga strength; Jupiter passing 
 <!-- section: partnership -->
 
 Vinay, income may rise after marriage, and a daughter's company warms the heart (Saturn, lord of your house of partnership, in the house of gains; 24 bindus). Trust in partnership grows through small reliable actions more than grand declarations (Saturn in the house of gains). Cooperation works especially well for you here, so invite partners into your plans (Saturn in the house of gains). Patient love from you makes others feel secure and treasured.
+> **What is weak:** The house of partnership has less support, so matters of partner, partnerships and agreements may ask for more effort from you.
+> **Why the chart says so:** This is read from the support points the house receives and the strength of the planet that rules it.
+> **In daily life:** For example, unspoken expectations may create distance with a partner.
+> **What it can reduce or delay:** This can delay understanding and trust in shared matters.
+> **What you can do:** You can hear your partner out fully without interrupting. You can agree the terms of a partnership in writing at the start.
+> **What improves it over time:** Once a regular system is in place, the base of this area strengthens with experience.
+> Less support is not a closed door, it is an invitation to prepare a little more.
+
 
 Updating old methods occasionally keeps your reliability valuable. Moving on marriage and partnership comes easier during January 2028 - November 2028.
 
@@ -85,6 +125,14 @@ Vinay, laying the base first matters in your energy, confidence and way of being
 A tidy routine helps your natural vitality stay available for the things you care about (Moon in the house of partnership). Balanced meals and movement help you stay steady while handling demanding work (Jupiter in the house of intellect).
 
 Skip speculative bets and keep money dealings with friends small (for your house of service and routine).
+> **What is weak:** Money may swing and differences with children or friends can arise, though kindness remains in you.
+> **Why the chart says so:** In your chart the ruler of house 6 sits in house 5, and this point is read from that. [BPHS 24, v. 65]
+> **In daily life:** For example, small troubles may collect and feel like heavy strain.
+> **What it can reduce or delay:** This can slow your work and add to tiredness.
+> **What you can do:** Avoid speculative bets and keep money dealings with friends small. You can list dues and deadlines in one place and meet them on time. If a dispute arises, you can keep written records and handle it calmly.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
 
 Based on: lord of the house of self in the house of partnership, as seen earlier; your habits; house of self: Sarvashtakavarga strength; house of service and routine: Sarvashtakavarga strength.
 

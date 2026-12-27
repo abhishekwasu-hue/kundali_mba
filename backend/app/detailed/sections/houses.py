@@ -5,10 +5,13 @@ from backend.i18n import num, planet, sign
 from engine.constants import SIGN_LORDS
 from engine.depth import rules as classical
 from engine.depth.conditions import aspects, house_types, links, natural_benefics
+from engine.depth.config import load_settings
+from engine.depth.context import Context
+from engine.depth.houses import analyse
 from engine.depth.strength import weigh
 from engine.detailed.bhavabala import bhava_bala
 
-from .. import rules
+from .. import cards, rules
 from ..contract import KV, Heading, Note, Section
 
 # BPHS ch. 32 (karakas of the bhavas)
@@ -63,6 +66,24 @@ def house_facts(chart, n: int) -> dict:
     return facts
 
 
+def _weaknesses(house: dict, lang: str) -> list:
+    """K2: the cards of the engine's negative house factors."""
+    n, out = house["house"], []
+    for f in house["factors"]:
+        if f["weight"] >= 0:
+            continue
+        kind = f["id"].rsplit(".", 1)[1]
+        if kind == "sav":
+            out += cards.computed([f["id"]], lang, "why_sav", n=num(n, lang), bindus=num(f["value"], lang))
+        elif kind == "lord_strength":
+            owner = planet(house["lord"]["planet"], lang)
+            out += cards.computed([f["id"]], lang, "why_lord", n=num(n, lang), planet=owner)
+        elif kind == "malefic_link":
+            names = ", ".join(planet(x, lang) for x in f["value"])
+            out += cards.computed([f["id"]], lang, "why_malefic", n=num(n, lang), planets=names)
+    return out
+
+
 def build(ctx) -> Section:
     lang, chart = ctx.lang, ctx.chart
     say = lambda key, **kw: rules.say("houses", key, lang, **kw)  # noqa: E731
@@ -70,6 +91,8 @@ def build(ctx) -> Section:
     names = lambda ps: ", ".join(planet(x, lang) for x in ps) or none  # noqa: E731
     blocks: list = [Note(text=say("moon_note"))] if chart.time_dependent else []
     bala = None if chart.time_dependent else bhava_bala(chart)  # needs the cusps and Shadbala
+    read = None if chart.time_dependent else analyse(Context(chart, ctx.as_of, load_settings()))
+    blocks += cards.words_note(("sav", "lord_karaka"), lang)
     for h in chart.houses:
         n = h.number
         lord = SIGN_LORDS[h.sign]
@@ -96,4 +119,6 @@ def build(ctx) -> Section:
         claim = rules.claim(say("claim", n=num(n, lang)), found, lang)
         claim.dense = int(len(claim.for_) + len(claim.against) > 5)  # a full list still fits the house's page
         blocks.append(claim)
+        if read:
+            blocks += _weaknesses(read[n - 1], lang)
     return Section(id="houses", title=say("title"), intro=[say("intro1"), say("intro2")], blocks=blocks)

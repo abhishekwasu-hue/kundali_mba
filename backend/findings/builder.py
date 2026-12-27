@@ -227,3 +227,10 @@ def build(chart: Chart, transits: Transits, today: date | None = None) -> Report
         tones=tones,
         transit=analyse_transits(chart, transits),
     )
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = tuple(
+    [f"{a}.attention" for a in AREA_REMEDIES]
+    + ["house.attention", "yoga.kemadruma", "yoga.dainya", "saturn.sade_sati", "saturn.ashtama_shani"]
+)  # fmt: skip

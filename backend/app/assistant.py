@@ -32,7 +32,7 @@ from backend.app.deps import DB, Me, write_limit
 from backend.app.flags import feature
 from backend.app.free import heavy, owned, today_ist
 from backend.app.money.core import running_subscription
-from backend.app.schemas import BirthData
+from backend.app.schemas import BirthData, Karma
 from backend.app.security import decrypt, encrypt, new_id
 from backend.app.service import compute
 from backend.narrator.composer import RulesNarrator
@@ -271,9 +271,13 @@ def ask(profile_id: str, db: DB, me: Me, body: Ask):
     private = tuple(names) + tuple(re.split(r"[\s,]+", birth.get("place_name") or ""))
     chart, _, report = compute(BirthData(**birth))
     # the typed words stay out of the composer: what is sent of them is decided by `shareable` alone
-    person = Person(first_name=names[0], questions=[Question(category="other", text="", topic=topic)])
+    person = Person(first_name=names[0], questions=[Question(category="other", text="", topic=topic)],
+                    track=Karma(**profile.get("karma") or {}).track_input())  # tempering only; never sent
     rules = RulesNarrator().narrate(chart, report, person, body.lang, only=["question_1"]).sections[0]
     answer, source = [p.text for p in rules.paragraphs], "rules"
+    # change order 15: the guidance under the answer is the library's own text, shown as it is and never sent
+    cards = [c for p in rules.paragraphs for c in p.cards]
+    notes = list(dict.fromkeys(n for p in rules.paragraphs for n in p.notes))
     if ai_available() and notices.active(db, me, PURPOSE):
         db.commit()
         sentences = [x for p in answer for x in re.split(r"(?<=[.।?!])\s+", p) if x]
@@ -287,7 +291,8 @@ def ask(profile_id: str, db: DB, me: Me, body: Ask):
             answer, source = written, "ai"
         elif reply:
             log.warning("assistant: an AI answer was not accepted")
-    result = {"question": text, "topic": topic, "answer": answer, "source": source, "lang": body.lang}
+    result = {"question": text, "topic": topic, "answer": answer, "source": source, "lang": body.lang,
+              "cards": cards, "notes": notes}  # fmt: skip
     # the profile or the consent to keep data may have gone while the model was writing
     if notices.active(db, me, "storage"):
         db.execute(update(AssistantQuestion).where(AssistantQuestion.id == row.id,

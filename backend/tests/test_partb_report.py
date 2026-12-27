@@ -230,7 +230,7 @@ def test_b2_rules_that_keep_the_summary_and_statements_consistent(some):
         assert weak > 9 or not any(partb_section.needs_effort(chart, h) for h in picked), case["id"]
         mangal = writer.doshas()["groups"][0]["lines"]
         if writer.b.mangal.status == "present":
-            assert not any(x.startswith("Cancelling rule") for x in mangal), case["id"]
+            assert not any(x.startswith("The cancelling rule that applies") for x in mangal), case["id"]
     assert seen == {"window", "window_running"}
 
 

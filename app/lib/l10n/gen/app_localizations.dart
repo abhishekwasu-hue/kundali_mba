@@ -9545,6 +9545,282 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'More detail'**
   String get dpMore;
+
+  /// No description provided for @karmaNatureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your nature, strengths and capacity'**
+  String get karmaNatureTitle;
+
+  /// No description provided for @karmaCardWhat.
+  ///
+  /// In en, this message translates to:
+  /// **'What is weak'**
+  String get karmaCardWhat;
+
+  /// No description provided for @karmaCardWatch.
+  ///
+  /// In en, this message translates to:
+  /// **'What to watch'**
+  String get karmaCardWatch;
+
+  /// No description provided for @karmaCardWhy.
+  ///
+  /// In en, this message translates to:
+  /// **'Why the chart says so'**
+  String get karmaCardWhy;
+
+  /// No description provided for @karmaCardDaily.
+  ///
+  /// In en, this message translates to:
+  /// **'In daily life'**
+  String get karmaCardDaily;
+
+  /// No description provided for @karmaCardReduces.
+  ///
+  /// In en, this message translates to:
+  /// **'What it can reduce or delay'**
+  String get karmaCardReduces;
+
+  /// No description provided for @karmaCardActions.
+  ///
+  /// In en, this message translates to:
+  /// **'What you can do'**
+  String get karmaCardActions;
+
+  /// No description provided for @karmaCardPractice.
+  ///
+  /// In en, this message translates to:
+  /// **'Supporting traditional practice (optional)'**
+  String get karmaCardPractice;
+
+  /// No description provided for @karmaCardImproves.
+  ///
+  /// In en, this message translates to:
+  /// **'What improves it over time'**
+  String get karmaCardImproves;
+
+  /// No description provided for @karmaCardPointer.
+  ///
+  /// In en, this message translates to:
+  /// **'The full guidance for this point appears earlier in this report.'**
+  String get karmaCardPointer;
+
+  /// No description provided for @karmaWhyComputed.
+  ///
+  /// In en, this message translates to:
+  /// **'This point comes from the calculation of the planetary positions in your chart.'**
+  String get karmaWhyComputed;
+
+  /// No description provided for @karmaWeakPlanet.
+  ///
+  /// In en, this message translates to:
+  /// **'{planet} is weak, which means its results come reduced, late or after more effort; they are not denied.'**
+  String karmaWeakPlanet(String planet);
+
+  /// No description provided for @karmaConsolidate.
+  ///
+  /// In en, this message translates to:
+  /// **'Challenging: a period to consolidate and grow slowly'**
+  String get karmaConsolidate;
+
+  /// No description provided for @karmaCondCurrentLevel.
+  ///
+  /// In en, this message translates to:
+  /// **'This holds if you keep to your current level and do not expand in a hurry.'**
+  String get karmaCondCurrentLevel;
+
+  /// No description provided for @karmaCondOwnRules.
+  ///
+  /// In en, this message translates to:
+  /// **'This holds if you keep following your own rules and written records.'**
+  String get karmaCondOwnRules;
+
+  /// No description provided for @karmaCondRest.
+  ///
+  /// In en, this message translates to:
+  /// **'This holds if you look after your sleep, food and rest.'**
+  String get karmaCondRest;
+
+  /// No description provided for @karmaOffsetNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Your resilience and experience can offset much of this caution, though the caution still applies.'**
+  String get karmaOffsetNote;
+
+  /// No description provided for @karmaOffsetResilience.
+  ///
+  /// In en, this message translates to:
+  /// **'Your resilience can offset much of this caution, though the caution still applies.'**
+  String get karmaOffsetResilience;
+
+  /// No description provided for @karmaOffsetTrack.
+  ///
+  /// In en, this message translates to:
+  /// **'Your experience and track record can offset much of this caution, though the caution still applies.'**
+  String get karmaOffsetTrack;
+
+  /// No description provided for @karmaResilienceTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Resilience'**
+  String get karmaResilienceTitle;
+
+  /// No description provided for @karmaResilienceHigh.
+  ///
+  /// In en, this message translates to:
+  /// **'High'**
+  String get karmaResilienceHigh;
+
+  /// No description provided for @karmaResilienceMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get karmaResilienceMedium;
+
+  /// No description provided for @karmaResilienceLow.
+  ///
+  /// In en, this message translates to:
+  /// **'To be built up with care'**
+  String get karmaResilienceLow;
+
+  /// No description provided for @karmaTrackTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your track record'**
+  String get karmaTrackTitle;
+
+  /// No description provided for @karmaTrackNotGiven.
+  ///
+  /// In en, this message translates to:
+  /// **'You have not given your track record, so nothing has been assumed about it.'**
+  String get karmaTrackNotGiven;
+
+  /// No description provided for @karmaExperienceNote.
+  ///
+  /// In en, this message translates to:
+  /// **'By the start of this period you will have about {years} years of practice.'**
+  String karmaExperienceNote(String years);
+
+  /// No description provided for @karmaNaisargikaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Current natural (naisargika) phase'**
+  String get karmaNaisargikaTitle;
+
+  /// No description provided for @karmaMaturityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Planet maturity ages'**
+  String get karmaMaturityTitle;
+
+  /// No description provided for @karmaMaturityNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Traditional practice — no BPHS verse.'**
+  String get karmaMaturityNote;
+
+  /// No description provided for @karmaTrackYears.
+  ///
+  /// In en, this message translates to:
+  /// **'Years in this field (optional)'**
+  String get karmaTrackYears;
+
+  /// No description provided for @karmaTrackResults.
+  ///
+  /// In en, this message translates to:
+  /// **'Past results (optional)'**
+  String get karmaTrackResults;
+
+  /// No description provided for @karmaTrackGood.
+  ///
+  /// In en, this message translates to:
+  /// **'Good'**
+  String get karmaTrackGood;
+
+  /// No description provided for @karmaTrackMixed.
+  ///
+  /// In en, this message translates to:
+  /// **'Mixed'**
+  String get karmaTrackMixed;
+
+  /// No description provided for @karmaTrackPoor.
+  ///
+  /// In en, this message translates to:
+  /// **'Poor'**
+  String get karmaTrackPoor;
+
+  /// No description provided for @karmaTrackSystems.
+  ///
+  /// In en, this message translates to:
+  /// **'Systems you already have (optional)'**
+  String get karmaTrackSystems;
+
+  /// No description provided for @karmaTrackSavings.
+  ///
+  /// In en, this message translates to:
+  /// **'Savings'**
+  String get karmaTrackSavings;
+
+  /// No description provided for @karmaTrackRecords.
+  ///
+  /// In en, this message translates to:
+  /// **'Written records'**
+  String get karmaTrackRecords;
+
+  /// No description provided for @karmaTrackRoutine.
+  ///
+  /// In en, this message translates to:
+  /// **'Fixed routine'**
+  String get karmaTrackRoutine;
+
+  /// No description provided for @karmaTrackRiskLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Risk limit'**
+  String get karmaTrackRiskLimit;
+
+  /// No description provided for @karmaTrackMentor.
+  ///
+  /// In en, this message translates to:
+  /// **'Mentor'**
+  String get karmaTrackMentor;
+
+  /// No description provided for @karmaTrackHardTimes.
+  ///
+  /// In en, this message translates to:
+  /// **'How did past hard times go? (optional)'**
+  String get karmaTrackHardTimes;
+
+  /// No description provided for @karmaTrackStronger.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovered and grew stronger'**
+  String get karmaTrackStronger;
+
+  /// No description provided for @karmaTrackRecovered.
+  ///
+  /// In en, this message translates to:
+  /// **'Recovered'**
+  String get karmaTrackRecovered;
+
+  /// No description provided for @karmaTrackRecovering.
+  ///
+  /// In en, this message translates to:
+  /// **'Still recovering'**
+  String get karmaTrackRecovering;
+
+  /// No description provided for @karmaTrackNoneYet.
+  ///
+  /// In en, this message translates to:
+  /// **'Not faced one yet'**
+  String get karmaTrackNoneYet;
+
+  /// No description provided for @karmaTrackNote.
+  ///
+  /// In en, this message translates to:
+  /// **'Tell us briefly (optional)'**
+  String get karmaTrackNote;
 }
 
 class _AppLocalizationsDelegate extends LocalizationsDelegate<AppLocalizations> {

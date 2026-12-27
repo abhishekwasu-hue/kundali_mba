@@ -354,6 +354,21 @@ SECTION_SENTENCES = 7  # one opening, at most five, one step (A10); the basis li
 _END = re.compile(r"(?<=[.।!?])(?:\s+|$)")
 
 
+def karma_texts(cards: list[dict], notes: list[str] = ()) -> list[str]:
+    """Every sentence of the factor cards and notes (change order 15)."""
+    out = list(notes)
+    for c in cards:
+        out += [c["what"], c["why"], c["daily"], c["reduces"], *c["actions"], c["improves"], c["closing"]]
+        out += [c["practice"]["text"]] if c["practice"] else []
+    return out
+
+
+def _words_only(texts: list[str], lang: str) -> list[str]:
+    """Banned and wrong-language words: the cards are the library's fixed text, so no date or sign check applies."""
+    return [p for t in texts for p in _check_text(t, lang, SignFacts(set(range(12))))
+            if p.startswith(("banned phrase", "wrong-language"))]
+
+
 def _discipline(analysis: Analysis, lang: str) -> dict[str, list[str]]:
     """A10, for any narrator: section length, no sentence twice, no bracket, lifestyle tips in health only."""
     out: dict[str, list[str]] = {}
@@ -403,6 +418,7 @@ def validate(
             problems += _check_text(text, lang, facts, signs_allowed)
             problems += [f"unknown finding id: {r}" for r in paragraph.basis_refs if r not in known]
             problems += _check_text(paragraph.heading, lang, facts)
+            problems += _words_only(karma_texts(paragraph.cards, paragraph.notes), lang)
         for table in section.tables:
             for cell in (c for row in table.rows for c in row):
                 problems += _check_text(facts.without_name(cell), lang, facts, facts.all_signs)

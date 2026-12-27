@@ -19,6 +19,7 @@ from backend.app.part1 import build_part1
 from backend.app.schemas import ProfileData
 from backend.app.security import decrypt, encrypt
 from backend.app.vastu import report as vastu_report
+from backend.narrator import karma_cards
 from backend.narrator.composer import RulesNarrator
 from backend.narrator.schema import section_ids
 from engine import compute_chart
@@ -36,10 +37,12 @@ def compose(data: dict, lang: str, sections: list[str], vastu: bool = False) -> 
               if s in sections or (s.startswith("question_") and "questions" in sections)]  # fmt: skip
     analysis = RulesNarrator().narrate(chart, report, person, lang, only=wanted)
     birth = profile.birth.model_dump(mode="json")
+    part1 = build_part1(chart, transits, report, lang, vastu, person)
+    karma_cards.compact_document(part1, analysis.sections, lang)
     return {
         "name": profile.name, "lang": lang, "status": "ready",
         "birth": {k: birth[k] for k in ("birth_date", "birth_time", "time_accuracy", "place_name")},
-        "part1": build_part1(chart, transits, report, lang, vastu, person),
+        "part1": part1,
         "sections": analysis.model_dump()["sections"],
     }  # fmt: skip
 
@@ -60,6 +63,7 @@ def compose_detailed(db: Session, order: ReportOrder, item: dict | None = None) 
             **{m: options.get(m, True) and flags.enabled(db, f"detailed_{m}") for m in ("kp", "lalkitab")},
             # KP ruling planets: the moment of the order (stored as UTC), at the birth place
             "report_time": order.created_at.replace(tzinfo=UTC),
+            "track": profile.karma.track_input(),
             "kp_ayanamsa": (item or {}).get("kp_ayanamsa", "kp"),
         },
     )  # fmt: skip

@@ -1,0 +1,104 @@
+# Guidance entries (change order 15, K2). Schema: backend/karma/library.py Entry. Ids are explicit, no wildcards.
+# The practical advice is our own; a traditional practice is only pointed to (practice_ref), never written here.
+- id: g.money.retention
+  domain: money
+  applies_to:
+    rule_ids: [bl.02.12]
+    conditions: [c.career.damage.house.2.sav_low]
+  term:
+    mr: "धनस्थानाचा आधार कमी आहे, म्हणजे कमावलेले पैसे हातात टिकवण्यासाठी जास्त प्रयत्न लागतो."
+    hi: "धन भाव का सहारा कम है, यानी कमाया हुआ पैसा हाथ में टिकाने के लिए ज़्यादा मेहनत लगती है।"
+    en: "The house of savings has less support, which means keeping what you earn takes more effort."
+  daily:
+    mr: "उदाहरणार्थ, पगार किंवा नफा आल्यावर काही दिवसांतच तो वेगवेगळ्या खर्चांत निघून जाऊ शकतो."
+    hi: "उदाहरण के लिए, वेतन या मुनाफ़ा आने के कुछ ही दिनों में अलग-अलग खर्चों में निकल सकता है।"
+    en: "For example, a salary or a profit may be spent on many small things within a few days."
+  reduces:
+    mr: "यामुळे बचत हळू वाढू शकते आणि मोठ्या योजनांना उशीर होऊ शकतो."
+    hi: "इससे बचत धीरे बढ़ सकती है और आगे की योजनाओं में देर हो सकती है।"
+    en: "This can slow the growth of your savings and delay the plans that depend on them."
+  actions:
+    - mr: "उत्पन्न येताच ठरावीक हिस्सा आपोआप वेगळ्या बचत खात्यात जाईल अशी व्यवस्था तुम्ही करू शकता."
+      hi: "आय आते ही तय हिस्सा अपने आप अलग बचत खाते में चला जाए, ऐसी व्यवस्था आप कर सकते हैं।"
+      en: "You can set up an automatic transfer that moves a fixed share of every income into separate savings."
+    - mr: "तुम्ही आठवड्यातून एकदा खर्च लिहून पाहा आणि पुढील आठवड्याची मर्यादा ठरवा."
+      hi: "आप हफ़्ते में एक बार खर्च लिखकर देखें और अगले हफ़्ते की सीमा तय करें।"
+      en: "You can write down your spending once a week and set the limit for the next week."
+  improves:
+    mr: "ही सवय काही महिने पाळली की ती आपोआप होते आणि बचतीचा पाया मजबूत होतो."
+    hi: "यह आदत कुछ महीने निभाने पर अपने आप होने लगती है और बचत की नींव मज़बूत होती है।"
+    en: "After a few months the habit runs by itself and the base of your savings grows firmer."
+  closing:
+    mr: "तुमची व्यवस्था जितकी साधी, तितकी ती तुम्हाला जास्त काळ साथ देईल."
+    hi: "आपकी व्यवस्था जितनी सरल होगी, वह उतने लंबे समय तक आपका साथ देगी।"
+    en: "The simpler your system is, the longer it will keep working for you."
+  practice_ref: null
+  rationale: "Automatic saving removes the repeated decision that a weak 2nd house makes hard."
+
+- id: g.mind.mercury_combust
+  domain: mind
+  applies_to:
+    conditions: [c.mercury.combust]
+  term:
+    mr: "बुध अस्त आहे, म्हणजे तो सूर्याच्या फार जवळ असल्याने त्याची फळे संमिश्र मिळतात."
+    hi: "बुध अस्त है, यानी सूर्य के बहुत पास होने से उसके फल मिले-जुले मिलते हैं।"
+    en: "Mercury is combust, that is, too close to the Sun, so its results come mixed."
+  daily:
+    mr: "उदाहरणार्थ, घाईत सांगितलेली किंवा ऐकलेली गोष्ट नंतर वेगळ्याच अर्थाने आठवू शकते."
+    hi: "उदाहरण के लिए, जल्दी में कही या सुनी बात बाद में किसी और अर्थ में याद रह सकती है।"
+    en: "For example, something said or heard in a hurry may later be remembered differently."
+  reduces:
+    mr: "यामुळे हिशेब, करार आणि निर्णयांतील स्पष्टता कधी कधी कमी होऊ शकते."
+    hi: "इससे हिसाब, समझौते और निर्णयों में स्पष्टता कभी-कभी कम हो सकती है।"
+    en: "This can at times reduce the clarity of accounts, agreements and decisions."
+  actions:
+    - mr: "महत्त्वाचा निर्णय घेण्याआधी तुम्ही तो आकडे आणि कारणांसह लिहून काढा."
+      hi: "कोई अहम फ़ैसला लेने से पहले आप उसे आँकड़ों और कारणों के साथ लिख लें।"
+      en: "Before an important decision, you can write it down with the numbers and the reasons."
+    - mr: "तोंडी ठरलेली गोष्ट तुम्ही त्याच दिवशी लेखी पाठवून खात्री करून घ्या."
+      hi: "मौखिक तय हुई बात को आप उसी दिन लिखकर भेजें और पुष्टि कर लें।"
+      en: "You can confirm in writing, on the same day, whatever was agreed by word of mouth."
+  improves:
+    mr: "लिहून निर्णय घेण्याच्या सरावाने आणि अनुभवाने ही अस्पष्टता कमी होत जाते."
+    hi: "लिखकर निर्णय लेने के अभ्यास और अनुभव से यह अस्पष्टता घटती जाती है।"
+    en: "With practice in deciding on paper, and with experience, this blur keeps getting smaller."
+  closing:
+    mr: "लिहिलेला विचार तुमच्या बुद्धीला स्थिर आणि विश्वासार्ह आधार देतो."
+    hi: "लिखा हुआ विचार आपकी बुद्धि को स्थिर और भरोसेमंद सहारा देता है।"
+    en: "A thought written down gives your judgement a steady and reliable support."
+  practice_ref: rm.mercury
+  rationale: "A written record makes up for the clarity a combust Mercury is read as losing."
+
+- id: g.effort.mars_war
+  domain: effort
+  applies_to:
+    conditions: [c.mars.war.lost, c.career.mars.war.lost]
+  term:
+    mr: "मंगळ ग्रहयुद्धात हरलेला आहे, म्हणजे जवळच्या ग्रहामुळे त्याचे बळ कमी झाले आहे."
+    hi: "मंगल ग्रह-युद्ध में हारा हुआ है, यानी पास के ग्रह के कारण उसका बल घट गया है।"
+    en: "Mars has lost a planetary war, which means a planet very close to it has taken away some strength."
+  daily:
+    mr: "उदाहरणार्थ, उत्साहात कामाचा आकार एकदम वाढवला की तो सांभाळताना ताण येऊ शकतो."
+    hi: "उदाहरण के लिए, जोश में काम का आकार एकदम बढ़ाने पर उसे सँभालने में तनाव आ सकता है।"
+    en: "For example, enlarging your work all at once in a burst of energy may leave you strained."
+  reduces:
+    mr: "यामुळे धाडसी पावलांचे फळ उशिरा किंवा जास्त प्रयत्नानंतर मिळू शकते."
+    hi: "इससे साहसी कदमों का फल देर से या ज़्यादा प्रयास के बाद मिल सकता है।"
+    en: "This can delay the reward of bold steps, or make it need more effort."
+  actions:
+    - mr: "सध्याच्या पातळीपेक्षा अचानक उडी न घेता तुम्ही लहान टप्प्यांत वाढ करा."
+      hi: "मौजूदा स्तर से अचानक छलाँग न लगाकर आप छोटे चरणों में बढ़ें।"
+      en: "You can grow in small steps instead of jumping suddenly beyond your current level."
+    - mr: "प्रत्येक टप्प्यावर पुरेसा अनुभव घेतल्यावरच तुम्ही पुढचा टप्पा सुरू करा."
+      hi: "हर चरण पर पर्याप्त अनुभव लेने के बाद ही आप अगला चरण शुरू करें।"
+      en: "You can start the next step only after you have gained experience at the present one."
+  improves:
+    mr: "अनुभव वाढत जातो तसा मन नव्या पातळीसाठी तयार होते आणि आत्मविश्वास स्थिर होतो."
+    hi: "अनुभव बढ़ने के साथ मन नए स्तर के लिए तैयार होता है और आत्मविश्वास स्थिर होता है।"
+    en: "As experience grows, your mind gets ready for each new level and your confidence steadies."
+  closing:
+    mr: "वाढ आवश्यक आहे, आणि टप्प्याटप्प्याने केलेली वाढ तुमच्याबरोबर टिकते."
+    hi: "बढ़ना ज़रूरी है, और चरणों में हुई बढ़त आपके साथ टिकती है।"
+    en: "Growth is necessary, and growth made step by step stays with you."
+  practice_ref: rm.mars
+  rationale: "Owner example (PROMPT 15, K2.2): no sudden jumps; small steps after experience at each level."

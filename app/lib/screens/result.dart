@@ -11,6 +11,7 @@ import '../l10n/gen/app_localizations.dart';
 import '../names.dart';
 import '../state.dart';
 import '../widgets/common.dart';
+import '../widgets/factor_card.dart';
 import '../widgets/report_block.dart';
 
 /// What to say about a birth time that is unknown or approximate; null when there is nothing to say.
@@ -246,9 +247,14 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                                         child: Text('${p['heading']}', style: context.text.titleMedium),
                                       ),
                                     Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
+                                    ...FactorCardView.beneath(p['cards'], p['notes']),
                                   ],
-                                  for (final t in ((s['tables'] as List?) ?? const []).cast<Map<String, dynamic>>())
+                                  for (final t
+                                      in ((s['tables'] as List?) ?? const []).cast<Map<String, dynamic>>()) ...[
                                     ReportBlock.table(context, t),
+                                    if ('${t['note'] ?? ''}'.isNotEmpty)
+                                      Padding(padding: const EdgeInsets.only(bottom: 8), child: Text('${t['note']}')),
+                                  ],
                                   for (final p in (s['paragraphs'] as List).where((p) => p['kind'] == 'basis'))
                                     Padding(padding: const EdgeInsets.only(bottom: 10), child: Text('${p['text']}')),
                                   if ((s['choices'] as List?)?.isNotEmpty ?? false) ...[
@@ -420,6 +426,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                 ],
             ],
           ),
+          if ('${part1['planet_note'] ?? ''}'.isNotEmpty) Text('${part1['planet_note']}'),
+          ...FactorCardView.beneath(part1['planet_cards']),
         ],
       ),
     );
@@ -473,6 +481,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                         '${digits(h['sav'] as int, lang)} ${l.points} · ${digits(h['score'] as num, lang)}/${digits(10, lang)}',
                       ),
                       Text('${h['line']}'),
+                      ...FactorCardView.beneath(h['cards']),
                     ],
                   ),
                 ),
@@ -485,7 +494,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                for (final y in (part1['yogas'] as List).cast<Map<String, dynamic>>())
+                for (final y in (part1['yogas'] as List).cast<Map<String, dynamic>>()) ...[
                   Padding(
                     padding: const EdgeInsets.only(bottom: 10),
                     child: Text.rich(
@@ -503,6 +512,8 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
                       ),
                     ),
                   ),
+                  ...FactorCardView.beneath(y['cards']),
+                ],
               ],
             ),
           ),
@@ -619,6 +630,7 @@ class _ResultScreenState extends ConsumerState<ResultScreen> {
               '${status['kind'] == 'sade_sati' ? l.saturnNote_sade_sati : l.saturnNote_ashtama_shani} '
               '(${formatDate(status['start'] as String, lang)} - ${formatDate(status['end'] as String, lang)})',
             ),
+          ...FactorCardView.beneath(part1['saturn_cards']),
         ],
       ),
     );

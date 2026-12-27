@@ -4987,4 +4987,149 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get dpMore => 'More detail';
+
+  @override
+  String get karmaNatureTitle => 'Your nature, strengths and capacity';
+
+  @override
+  String get karmaCardWhat => 'What is weak';
+
+  @override
+  String get karmaCardWatch => 'What to watch';
+
+  @override
+  String get karmaCardWhy => 'Why the chart says so';
+
+  @override
+  String get karmaCardDaily => 'In daily life';
+
+  @override
+  String get karmaCardReduces => 'What it can reduce or delay';
+
+  @override
+  String get karmaCardActions => 'What you can do';
+
+  @override
+  String get karmaCardPractice => 'Supporting traditional practice (optional)';
+
+  @override
+  String get karmaCardImproves => 'What improves it over time';
+
+  @override
+  String get karmaCardPointer => 'The full guidance for this point appears earlier in this report.';
+
+  @override
+  String get karmaWhyComputed => 'This point comes from the calculation of the planetary positions in your chart.';
+
+  @override
+  String karmaWeakPlanet(String planet) {
+    return '$planet is weak, which means its results come reduced, late or after more effort; they are not denied.';
+  }
+
+  @override
+  String get karmaConsolidate => 'Challenging: a period to consolidate and grow slowly';
+
+  @override
+  String get karmaCondCurrentLevel => 'This holds if you keep to your current level and do not expand in a hurry.';
+
+  @override
+  String get karmaCondOwnRules => 'This holds if you keep following your own rules and written records.';
+
+  @override
+  String get karmaCondRest => 'This holds if you look after your sleep, food and rest.';
+
+  @override
+  String get karmaOffsetNote =>
+      'Your resilience and experience can offset much of this caution, though the caution still applies.';
+
+  @override
+  String get karmaOffsetResilience =>
+      'Your resilience can offset much of this caution, though the caution still applies.';
+
+  @override
+  String get karmaOffsetTrack =>
+      'Your experience and track record can offset much of this caution, though the caution still applies.';
+
+  @override
+  String get karmaResilienceTitle => 'Resilience';
+
+  @override
+  String get karmaResilienceHigh => 'High';
+
+  @override
+  String get karmaResilienceMedium => 'Medium';
+
+  @override
+  String get karmaResilienceLow => 'To be built up with care';
+
+  @override
+  String get karmaTrackTitle => 'Your track record';
+
+  @override
+  String get karmaTrackNotGiven => 'You have not given your track record, so nothing has been assumed about it.';
+
+  @override
+  String karmaExperienceNote(String years) {
+    return 'By the start of this period you will have about $years years of practice.';
+  }
+
+  @override
+  String get karmaNaisargikaTitle => 'Current natural (naisargika) phase';
+
+  @override
+  String get karmaMaturityTitle => 'Planet maturity ages';
+
+  @override
+  String get karmaMaturityNote => 'Traditional practice — no BPHS verse.';
+
+  @override
+  String get karmaTrackYears => 'Years in this field (optional)';
+
+  @override
+  String get karmaTrackResults => 'Past results (optional)';
+
+  @override
+  String get karmaTrackGood => 'Good';
+
+  @override
+  String get karmaTrackMixed => 'Mixed';
+
+  @override
+  String get karmaTrackPoor => 'Poor';
+
+  @override
+  String get karmaTrackSystems => 'Systems you already have (optional)';
+
+  @override
+  String get karmaTrackSavings => 'Savings';
+
+  @override
+  String get karmaTrackRecords => 'Written records';
+
+  @override
+  String get karmaTrackRoutine => 'Fixed routine';
+
+  @override
+  String get karmaTrackRiskLimit => 'Risk limit';
+
+  @override
+  String get karmaTrackMentor => 'Mentor';
+
+  @override
+  String get karmaTrackHardTimes => 'How did past hard times go? (optional)';
+
+  @override
+  String get karmaTrackStronger => 'Recovered and grew stronger';
+
+  @override
+  String get karmaTrackRecovered => 'Recovered';
+
+  @override
+  String get karmaTrackRecovering => 'Still recovering';
+
+  @override
+  String get karmaTrackNoneYet => 'Not faced one yet';
+
+  @override
+  String get karmaTrackNote => 'Tell us briefly (optional)';
 }

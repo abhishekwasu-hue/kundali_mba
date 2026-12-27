@@ -17,6 +17,7 @@ from backend.app.pdf import render_pdf  # noqa: E402
 from backend.app.schemas import KundliRequest  # noqa: E402
 from backend.app.service import compute, person_of  # noqa: E402
 from backend.narrator.composer import RulesNarrator  # noqa: E402
+from backend.narrator.karma_cards import compact_document  # noqa: E402
 from backend.narrator.validator import validate  # noqa: E402
 from tests.golden.charts import CITIES  # noqa: E402
 
@@ -72,10 +73,11 @@ def main() -> int:
         print(f"{lang} {number}: {problems or 'OK'}")
         if check:
             continue
+        part1 = build_part1(chart, transits, report, lang, person=person_of(data))
+        compact_document(part1, analysis.sections, lang)
         document = {
             "name": data.name, "birth": data.birth.model_dump(mode="json"),
-            "sections": analysis.model_dump()["sections"],
-            "part1": build_part1(chart, transits, report, lang, person=person_of(data)),
+            "sections": analysis.model_dump()["sections"], "part1": part1,
         }  # fmt: skip
         theme = "dark" if number == 3 else "light"
         (out / f"sample_{lang}_{number}_{theme}.pdf").write_bytes(render_pdf(document, lang, theme))

@@ -76,3 +76,10 @@ section for two births per language, in `docs/review/samples/detailed/` (B610); 
 
 Not done: no astrologer has checked the rule conditions and no native speaker the Marathi and Hindi; bhava bala has no
 independent oracle (B605).
+
+## Change order 15: karma-centred guidance (PROMPT_15, 2026-12-27)
+
+Built: engine `capacity`, verdict tempering and `personality`; optional track-record fields; guidance library (mr, hi,
+en) with factor cards in the existing report, the answers, the detailed patrika and the app; the personality chapter
+"Your nature, strengths and capacity"; full-sentence and universal-wording checks. Contract: `docs/modules/karma.md`.
+Counts: `docs/review/samples/karma_guidance/counts.md`. Open: B700-B710.

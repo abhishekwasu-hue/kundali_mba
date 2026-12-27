@@ -4976,4 +4976,149 @@ class AppLocalizationsMr extends AppLocalizations {
 
   @override
   String get dpMore => 'सविस्तर';
+
+  @override
+  String get karmaNatureTitle => 'तुमचा स्वभाव, बलस्थाने आणि क्षमता';
+
+  @override
+  String get karmaCardWhat => 'काय कमकुवत आहे';
+
+  @override
+  String get karmaCardWatch => 'काय लक्षात ठेवावे';
+
+  @override
+  String get karmaCardWhy => 'कुंडली असे का सांगते';
+
+  @override
+  String get karmaCardDaily => 'रोजच्या जीवनात';
+
+  @override
+  String get karmaCardReduces => 'काय कमी होऊ शकते किंवा उशीर होऊ शकतो';
+
+  @override
+  String get karmaCardActions => 'तुम्ही काय करू शकता';
+
+  @override
+  String get karmaCardPractice => 'पूरक पारंपरिक उपासना (ऐच्छिक)';
+
+  @override
+  String get karmaCardImproves => 'काळानुसार काय सुधारते';
+
+  @override
+  String get karmaCardPointer => 'याचे सविस्तर मार्गदर्शन या अहवालात आधी दिले आहे.';
+
+  @override
+  String get karmaWhyComputed => 'तुमच्या कुंडलीतील ग्रहस्थितीच्या गणनेतून हा मुद्दा समोर येतो.';
+
+  @override
+  String karmaWeakPlanet(String planet) {
+    return '$planet कमकुवत आहे, म्हणजे त्याची फळे कमी, उशिरा किंवा जास्त प्रयत्नानंतर मिळतात; ती नाकारली जात नाहीत.';
+  }
+
+  @override
+  String get karmaConsolidate => 'आव्हानात्मक: बळकटी आणण्याचा आणि हळूहळू वाढण्याचा काळ';
+
+  @override
+  String get karmaCondCurrentLevel => 'सध्याची पातळी टिकवून घाईने वाढ न केल्यास हे लागू होते.';
+
+  @override
+  String get karmaCondOwnRules => 'स्वतः ठरवलेले नियम आणि नोंदी पाळत राहिल्यास हे लागू होते.';
+
+  @override
+  String get karmaCondRest => 'झोप, आहार आणि विश्रांती यांची काळजी घेतल्यास हे लागू होते.';
+
+  @override
+  String get karmaOffsetNote =>
+      'तुमची सहनशक्ती आणि अनुभव या काळजीचा बराच भार हलका करू शकतात; तरीही सावधगिरी लागू राहते.';
+
+  @override
+  String get karmaOffsetResilience =>
+      'तुमची सावरण्याची क्षमता या काळजीचा बराच भार हलका करू शकते; तरीही सावधगिरी लागू राहते.';
+
+  @override
+  String get karmaOffsetTrack =>
+      'तुमचा अनुभव आणि आतापर्यंतची वाटचाल या काळजीचा बराच भार हलका करू शकतात; तरीही सावधगिरी लागू राहते.';
+
+  @override
+  String get karmaResilienceTitle => 'सावरण्याची क्षमता';
+
+  @override
+  String get karmaResilienceHigh => 'चांगली';
+
+  @override
+  String get karmaResilienceMedium => 'मध्यम';
+
+  @override
+  String get karmaResilienceLow => 'जपून वाढवण्यासारखी';
+
+  @override
+  String get karmaTrackTitle => 'तुमचा आजवरचा अनुभव';
+
+  @override
+  String get karmaTrackNotGiven => 'तुम्ही अनुभवाची माहिती दिलेली नाही, म्हणून त्याबद्दल कोणतेही गृहीतक धरलेले नाही.';
+
+  @override
+  String karmaExperienceNote(String years) {
+    return 'या काळाच्या सुरुवातीला तुमच्याकडे सुमारे $years वर्षांचा अनुभव असेल.';
+  }
+
+  @override
+  String get karmaNaisargikaTitle => 'सध्याची नैसर्गिक दशा';
+
+  @override
+  String get karmaMaturityTitle => 'ग्रहांची परिपक्वता वये';
+
+  @override
+  String get karmaMaturityNote => 'पारंपरिक प्रथा, याला बृहत्पाराशर होरेत श्लोक नाही.';
+
+  @override
+  String get karmaTrackYears => 'या क्षेत्रातील अनुभव (वर्षे, ऐच्छिक)';
+
+  @override
+  String get karmaTrackResults => 'आतापर्यंतचे निकाल (ऐच्छिक)';
+
+  @override
+  String get karmaTrackGood => 'चांगले';
+
+  @override
+  String get karmaTrackMixed => 'संमिश्र';
+
+  @override
+  String get karmaTrackPoor => 'कमकुवत';
+
+  @override
+  String get karmaTrackSystems => 'तुमच्याकडे असलेल्या व्यवस्था (ऐच्छिक)';
+
+  @override
+  String get karmaTrackSavings => 'बचत';
+
+  @override
+  String get karmaTrackRecords => 'लेखी नोंदी';
+
+  @override
+  String get karmaTrackRoutine => 'ठरावीक दिनक्रम';
+
+  @override
+  String get karmaTrackRiskLimit => 'जोखीम मर्यादा';
+
+  @override
+  String get karmaTrackMentor => 'मार्गदर्शक';
+
+  @override
+  String get karmaTrackHardTimes => 'मागील कठीण काळ कसा गेला? (ऐच्छिक)';
+
+  @override
+  String get karmaTrackStronger => 'सावरलो आणि अधिक बळकट झालो';
+
+  @override
+  String get karmaTrackRecovered => 'सावरलो';
+
+  @override
+  String get karmaTrackRecovering => 'अजून सावरत आहे';
+
+  @override
+  String get karmaTrackNoneYet => 'अजून तसा काळ आला नाही';
+
+  @override
+  String get karmaTrackNote => 'थोडक्यात सांगा (ऐच्छिक)';
 }

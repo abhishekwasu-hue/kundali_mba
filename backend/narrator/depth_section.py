@@ -301,7 +301,9 @@ class _Writer:
                 marked.append(len(out))
             out.append([i18n.dasha_label([r[k] for k in levels], self.lang), self.date(r["start"]),
                         self.date(r["end"]), self.v(r["verdict"]), self.themes(r)])  # fmt: skip
-        return self.table(self.head("period", "from", "to", "tone", "themes"), out, marked=marked)
+        table = self.table(self.head("period", "from", "to", "tone", "themes"), out, marked=marked)
+        table["past"] = [i for i, r in enumerate(rows) if r["status"] == "past"]  # build_part1 takes it off
+        return table
 
     def period_lines(self, row: dict, lord: str, label: str) -> list[str]:
         ids, lead = row["condition_ids"], self.why(row, lord)
@@ -328,7 +330,8 @@ class _Writer:
                 continue
             label = i18n.dasha_label([row["md"], row["ad"]], self.lang)
             heading = f"{label}: {self.date(row['start'])} - {self.date(row['end'])}"
-            groups.append({"heading": heading, "lines": self.period_lines(row, row["ad"], label)})
+            groups.append({"heading": heading, "lines": self.period_lines(row, row["ad"], label),
+                           "verdict": row["verdict"], "start": row["start"]})  # fmt: skip
         return self.block("antardasha", groups=groups, tables=[self.period_table(rows, ("md", "ad"))])
 
     def pratyantar(self) -> dict | None:
@@ -338,7 +341,8 @@ class _Writer:
         for row in rows[:4]:
             label = i18n.dasha_label([row["md"], row["ad"], row["pd"]], self.lang)
             heading = f"{label}: {self.date(row['start'])} - {self.date(row['end'])}"
-            groups.append({"heading": heading, "lines": self.period_lines(row, row["pd"], label)})
+            groups.append({"heading": heading, "lines": self.period_lines(row, row["pd"], label),
+                           "verdict": row["verdict"], "start": row["start"]})  # fmt: skip
         return self.block("pratyantar", groups=groups, tables=[self.period_table(rows, ("md", "ad", "pd"))])
 
     # -- S6 ------------------------------------------------------------------------------------------------------

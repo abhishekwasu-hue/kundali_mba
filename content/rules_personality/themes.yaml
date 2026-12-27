@@ -1,0 +1,83 @@
+# Our own practical advice for a temperament point to watch. `answered_by`: a system in the user's track record that
+# speaks against the classical statement.
+- id: haste
+  answered_by: risk_limit
+  daily: {mr: 'उदाहरणार्थ, एखादी ऑफर ऐकताच त्याच दिवशी होकार द्यावासा वाटू शकतो.', hi: 'उदाहरण के लिए, कोई प्रस्ताव सुनते ही उसी दिन हाँ कहने का मन हो सकता है।', en: 'For example, you may want to say yes to an offer on the very day you hear it.'}
+  reduces: {mr: 'यामुळे निर्णयांची गुणवत्ता आणि कामातील सातत्य कमी होऊ शकते.', hi: 'इससे फ़ैसलों की गुणवत्ता और काम की निरंतरता घट सकती है।', en: 'This can reduce the quality of your decisions and the steadiness of your work.'}
+  actions:
+    - {mr: 'महत्त्वाचा निर्णय घेण्याआधी तुम्ही एक रात्र थांबण्याचा नियम ठेवा.', hi: 'किसी अहम फ़ैसले से पहले आप एक रात रुकने का नियम रखें।', en: 'You can make it a rule to sleep on every important decision.'}
+    - {mr: 'तुमच्या सध्याच्या पातळीपलीकडे एका वेळी किती वाढ करायची याची मर्यादा लिहून ठेवा.', hi: 'अपने मौजूदा स्तर से एक बार में कितना आगे बढ़ना है, इसकी सीमा लिख लें।', en: 'You can write down how far beyond your current level you will go in one step.'}
+  improves: {mr: 'प्रत्येक थांबलेल्या निर्णयातून अनुभव मिळतो आणि संयम सवयीचा होतो.', hi: 'हर सोचे-समझे फ़ैसले से अनुभव मिलता है और संयम आदत बन जाता है।', en: 'Each decision you wait on adds experience, and patience becomes a habit.'}
+  closing: {mr: 'तुमची ऊर्जा ही ताकद आहे; थांबा त्याला योग्य दिशा देतो.', hi: 'आपकी ऊर्जा आपकी ताक़त है; ठहराव उसे सही दिशा देता है।', en: 'Your energy is a strength, and a pause gives it direction.'}
+- id: money
+  answered_by: savings
+  daily: {mr: 'उदाहरणार्थ, चांगल्या महिन्यातील कमाई पुढच्या महिन्यापर्यंत शिल्लक राहत नाही.', hi: 'उदाहरण के लिए, अच्छे महीने की कमाई अगले महीने तक बची नहीं रहती।', en: 'For example, the earnings of a good month may not last into the next one.'}
+  reduces: {mr: 'यामुळे बचत हळू वाढू शकते आणि पुढील योजनांना उशीर होऊ शकतो.', hi: 'इससे बचत धीरे बढ़ सकती है और आगे की योजनाओं में देर हो सकती है।', en: 'This can slow your savings and delay the plans that depend on them.'}
+  actions:
+    - {mr: 'उत्पन्न येताच ठरावीक हिस्सा आपोआप वेगळ्या खात्यात जाईल अशी व्यवस्था तुम्ही करा.', hi: 'आय आते ही तय हिस्सा अपने आप अलग खाते में जाए, ऐसी व्यवस्था आप करें।', en: 'You can have a fixed share of every income move to a separate account by itself.'}
+    - {mr: 'महिन्यातून एकदा जमा-खर्च लिहून पुढील महिन्याची मर्यादा ठरवा.', hi: 'महीने में एक बार आय-व्यय लिखकर अगले महीने की सीमा तय करें।', en: 'You can write up your income and spending monthly and set the next limit.'}
+  improves: {mr: 'काही महिन्यांत ही व्यवस्था सवयीची होते आणि आधार मजबूत होतो.', hi: 'कुछ महीनों में यह व्यवस्था आदत बन जाती है और आधार मज़बूत होता है।', en: 'In a few months the system becomes habit and your base grows firmer.'}
+  closing: {mr: 'साधी व्यवस्था तुम्हाला दीर्घकाळ साथ देईल.', hi: 'सरल व्यवस्था लंबे समय तक आपका साथ देगी।', en: 'A simple system will serve you for a long time.'}
+- id: routine
+  answered_by: fixed_routine
+  daily: {mr: 'उदाहरणार्थ, महत्त्वाचे काम शेवटच्या दिवसापर्यंत पुढे ढकलले जाऊ शकते.', hi: 'उदाहरण के लिए, ज़रूरी काम आख़िरी दिन तक टलता रह सकता है।', en: 'For example, an important task may be put off until the last day.'}
+  reduces: {mr: 'यामुळे तुमच्या मेहनतीचे फळ उशिरा दिसू शकते.', hi: 'इससे आपकी मेहनत का फल देर से दिख सकता है।', en: 'This can delay the results of your effort.'}
+  actions:
+    - {mr: 'रोजच्या पहिल्या तासात सर्वात महत्त्वाचे एक काम करण्याचा नियम ठेवा.', hi: 'दिन के पहले घंटे में सबसे ज़रूरी एक काम करने का नियम रखें।', en: 'You can give the first hour of each day to your most important task.'}
+    - {mr: 'आठवड्याचे ध्येय लिहा आणि शेवटी काय पूर्ण झाले ते तपासा.', hi: 'हफ़्ते का लक्ष्य लिखें और अंत में देखें कि क्या पूरा हुआ।', en: 'You can write a weekly goal and check at the end what got done.'}
+  improves: {mr: 'नियमित सरावाने सुरुवात करणे सोपे होत जाते.', hi: 'नियमित अभ्यास से शुरुआत करना आसान होता जाता है।', en: 'With regular practice, getting started becomes easier.'}
+  closing: {mr: 'तुम्ही टाकलेले प्रत्येक लहान पाऊल मोजले जाते.', hi: 'आपका उठाया हर छोटा कदम मायने रखता है।', en: 'Every small step you take counts.'}
+- id: health
+  answered_by: fixed_routine
+  daily: {mr: 'उदाहरणार्थ, कामाच्या गडबडीत जेवण आणि झोप अनियमित होऊ शकते.', hi: 'उदाहरण के लिए, काम की भागदौड़ में खाना और नींद अनियमित हो सकती है।', en: 'For example, meals and sleep may slip when work gets busy.'}
+  reduces: {mr: 'यामुळे दीर्घ प्रयत्नासाठी लागणारी ऊर्जा कमी पडू शकते.', hi: 'इससे लंबे प्रयास के लिए ज़रूरी ऊर्जा कम पड़ सकती है।', en: 'This can leave less energy for a long effort.'}
+  actions:
+    - {mr: 'झोप आणि जेवणाच्या ठरावीक वेळा लिहून त्या पाळा.', hi: 'नींद और भोजन के तय समय लिखें और उन्हें निभाएँ।', en: 'You can write down fixed times for sleep and meals and keep to them.'}
+    - {mr: 'रोज थोडा व्यायाम करा आणि तब्येतीची तपासणी वेळेवर करून घ्या.', hi: 'रोज़ थोड़ा व्यायाम करें और सेहत की जाँच समय पर कराएँ।', en: 'You can exercise a little each day and get health checks on time.'}
+  improves: {mr: 'काही आठवड्यांच्या शिस्तीने ऊर्जा आणि लक्ष स्थिर होऊ लागते.', hi: 'कुछ हफ़्तों के अनुशासन से ऊर्जा और ध्यान स्थिर होने लगते हैं।', en: 'A few weeks of routine start to steady your energy and focus.'}
+  closing: {mr: 'शरीराची काळजी हा तुमच्या सर्व योजनांचा पाया आहे.', hi: 'शरीर की देखभाल आपकी सारी योजनाओं की नींव है।', en: 'Care for your body is the base of every plan you have.'}
+- id: temper
+  answered_by: null
+  daily: {mr: 'उदाहरणार्थ, रागात पाठवलेला निरोप नंतर पश्चात्ताप देऊ शकतो.', hi: 'उदाहरण के लिए, गुस्से में भेजा संदेश बाद में पछतावा दे सकता है।', en: 'For example, a message sent in anger may be regretted later.'}
+  reduces: {mr: 'यामुळे नात्यांतील विश्वास आणि सहकार्य कमी होऊ शकते.', hi: 'इससे रिश्तों का भरोसा और सहयोग घट सकता है।', en: 'This can reduce the trust and cooperation others give you.'}
+  actions:
+    - {mr: 'राग आल्यावर उत्तर देण्याआधी तुम्ही थोडे चालून या.', hi: 'गुस्सा आने पर जवाब देने से पहले आप थोड़ा टहल आएँ।', en: 'You can take a short walk before answering when you feel angry.'}
+    - {mr: 'वादाचा मुद्दा लिहून काढा आणि दुसऱ्या दिवशी शांतपणे बोला.', hi: 'विवाद की बात लिख लें और अगले दिन शांति से बात करें।', en: 'You can write the point down and discuss it calmly the next day.'}
+  improves: {mr: 'वय आणि अनुभवाबरोबर प्रतिक्रिया आणि कृती यांतील अंतर वाढते.', hi: 'उम्र और अनुभव के साथ प्रतिक्रिया से पहले ठहरना आसान होता है।', en: 'With age and experience the gap between feeling and reacting widens.'}
+  closing: {mr: 'शांत उत्तर देणारी तुमची बाजू लोकांच्या लक्षात राहते.', hi: 'शांति से जवाब देने वाला आपका रूप लोगों को याद रहता है।', en: 'People remember you best when you answer calmly.'}
+- id: confidence
+  answered_by: null
+  daily: {mr: 'उदाहरणार्थ, बैठकीत चांगली कल्पना असूनही ती न मांडली जाऊ शकते.', hi: 'उदाहरण के लिए, बैठक में अच्छा विचार होते हुए भी वह कहा नहीं जाता।', en: 'For example, a good idea may stay unspoken in a meeting.'}
+  reduces: {mr: 'यामुळे तुमच्या कामाची दखल घेतली जाण्यास उशीर होऊ शकतो.', hi: 'इससे आपके काम को पहचान मिलने में देर हो सकती है।', en: 'This can delay the recognition your work deserves.'}
+  actions:
+    - {mr: 'बोलण्याआधी तुमचे मुद्दे लिहून तयार ठेवा.', hi: 'बोलने से पहले अपने मुद्दे लिखकर तैयार रखें।', en: 'You can write your points down before you have to speak.'}
+    - {mr: 'दर आठवड्याला एक मत किंवा विनंती स्पष्टपणे मांडण्याचा सराव करा.', hi: 'हर हफ़्ते एक राय या निवेदन साफ़ शब्दों में रखने का अभ्यास करें।', en: 'You can practise stating one view or request plainly each week.'}
+  improves: {mr: 'प्रत्येक सरावाने आवाजातील आत्मविश्वास वाढत जातो.', hi: 'हर अभ्यास से आवाज़ में भरोसा बढ़ता जाता है।', en: 'Each attempt adds a little confidence to your voice.'}
+  closing: {mr: 'तुमचे मत ऐकण्यासारखे आहे; ते सौम्यपणे पण स्पष्ट सांगा.', hi: 'आपकी राय सुनने लायक है; उसे नरमी से पर साफ़ कहें।', en: 'Your view is worth hearing, so say it gently and clearly.'}
+- id: trust
+  answered_by: written_records
+  daily: {mr: 'उदाहरणार्थ, न बोललेली अपेक्षा नंतर नाराजीचे कारण ठरू शकते.', hi: 'उदाहरण के लिए, बिना कही अपेक्षा बाद में नाराज़गी की वजह बन सकती है।', en: 'For example, an unspoken expectation may later turn into a grievance.'}
+  reduces: {mr: 'यामुळे भागीदारी आणि जवळच्या नात्यांतील सहकार्य कमी होऊ शकते.', hi: 'इससे साझेदारी और करीबी रिश्तों का सहयोग घट सकता है।', en: 'This can reduce the support you get from partners and close ties.'}
+  actions:
+    - {mr: 'कोणाकडून काय अपेक्षा आहे ते तुम्ही सुरुवातीलाच स्पष्ट सांगा.', hi: 'किससे क्या अपेक्षा है, यह आप शुरू में ही साफ़ बता दें।', en: 'You can say at the start what you expect from each person.'}
+    - {mr: 'पैसे आणि जबाबदारीच्या गोष्टी लिहून दोघांकडे ठेवा.', hi: 'पैसे और ज़िम्मेदारी की बातें लिखकर दोनों के पास रखें।', en: 'You can write down matters of money and duty for both sides to keep.'}
+  improves: {mr: 'स्पष्ट बोलण्याची सवय लागली की विश्वास हळूहळू दृढ होतो.', hi: 'साफ़ बोलने की आदत से भरोसा धीरे-धीरे पक्का होता है।', en: 'As plain speaking becomes habit, trust grows firmer over time.'}
+  closing: {mr: 'मोकळेपणा हा तुमच्या नात्यांचा भक्कम आधार ठरू शकतो.', hi: 'खुलापन आपके रिश्तों का मज़बूत सहारा बन सकता है।', en: 'Openness can become the firm support of your relationships.'}
+- id: effort
+  answered_by: null
+  daily: {mr: 'उदाहरणार्थ, नवीन काम सुरू करताना पहिले पाऊल टाकायला वेळ लागू शकतो.', hi: 'उदाहरण के लिए, नया काम शुरू करते समय पहला कदम उठाने में देर हो सकती है।', en: 'For example, the first step of a new task may take a long time to come.'}
+  reduces: {mr: 'यामुळे पुढाकार आणि धाडसाची फळे उशिरा मिळू शकतात.', hi: 'इससे पहल और साहस के फल देर से मिल सकते हैं।', en: 'This can delay the rewards of initiative and courage.'}
+  actions:
+    - {mr: 'काम लहान भागांत वाटा आणि पहिला भाग आजच पूर्ण करा.', hi: 'काम को छोटे हिस्सों में बाँटें और पहला हिस्सा आज ही पूरा करें।', en: 'You can split a task into small parts and finish the first one today.'}
+    - {mr: 'सोबतीला एखादा विश्वासू सहकारी घ्या आणि त्याला प्रगती सांगत राहा.', hi: 'किसी भरोसेमंद साथी को जोड़ें और उसे प्रगति बताते रहें।', en: 'You can ask a trusted companion to hear how you are progressing.'}
+  improves: {mr: 'पूर्ण केलेल्या प्रत्येक लहान कामातून धाडस वाढते.', hi: 'पूरे किए हर छोटे काम से साहस बढ़ता है।', en: 'Courage grows with each small task you complete.'}
+  closing: {mr: 'प्रयत्न हीच तुमच्या हातातील सर्वात खात्रीची गोष्ट आहे.', hi: 'प्रयास ही आपके हाथ की सबसे पक्की चीज़ है।', en: 'Effort is the surest thing you hold in your own hands.'}
+- id: obstacle
+  answered_by: written_records
+  daily: {mr: 'उदाहरणार्थ, एखादा वाद किंवा थकीत काम बराच काळ रेंगाळू शकते.', hi: 'उदाहरण के लिए, कोई विवाद या बकाया काम लंबे समय तक अटका रह सकता है।', en: 'For example, a dispute or a pending matter may drag on for a long while.'}
+  reduces: {mr: 'यामुळे अडथळे पार करायला अधिक वेळ आणि ऊर्जा लागू शकते.', hi: 'इससे रुकावटें पार करने में अधिक समय और ऊर्जा लग सकती है।', en: 'This can make obstacles take more time and energy to clear.'}
+  actions:
+    - {mr: 'प्रत्येक अडचणीची तारीखवार नोंद आणि पुढचे पाऊल लिहून ठेवा.', hi: 'हर समस्या का तारीख़वार लेखा और अगला कदम लिखकर रखें।', en: 'You can keep a dated record of each problem and its next step.'}
+    - {mr: 'कर्ज आणि वाद वेळीच मिटवा आणि गरज असल्यास जाणकार सल्ला घ्या.', hi: 'कर्ज़ और विवाद समय पर निपटाएँ और ज़रूरत हो तो जानकार से सलाह लें।', en: 'You can settle debts and disputes early and take qualified advice when needed.'}
+  improves: {mr: 'प्रत्येक सोडवलेल्या अडचणीतून पुढची हाताळण्याचे कौशल्य वाढते.', hi: 'हर सुलझी समस्या से अगली को सँभालने का हुनर बढ़ता है।', en: 'Each problem you solve builds skill for the next one.'}
+  closing: {mr: 'शांत आणि पद्धतशीर प्रयत्नाने अडथळे पार करता येतात.', hi: 'शांत और तरतीबवार प्रयास से रुकावटें पार की जा सकती हैं।', en: 'Obstacles give way to calm and orderly effort.'}

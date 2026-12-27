@@ -1,0 +1,1001 @@
+# Guidance entries (change order 15, K2). Schema: backend/karma/library.py Entry. Ids are explicit, no wildcards.
+- id: g.house1.lord
+  domain: health
+  applies_to:
+    rule_ids:
+    - bl.01.05
+    - bl.01.06
+    - bl.01.07
+    - bl.01.08
+    - bl.01.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो स्वतःची घडण आणि शरीराची निगा या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो अपना व्यक्तित्व और शरीर की देखभाल के विषय चलाता है।
+    en: This comes from where the lord of the house of your own self and bodily wellbeing is placed.
+  daily:
+    mr: उदाहरणार्थ, कामाच्या गडबडीत झोप आणि जेवणाकडे दुर्लक्ष होऊ शकते.
+    hi: उदाहरण के लिए, काम की भागदौड़ में नींद और भोजन की अनदेखी हो सकती है।
+    en: For example, sleep and meals may be neglected when work gets busy.
+  reduces:
+    mr: यामुळे उत्साह आणि आत्मविश्वास टिकायला अधिक प्रयत्न लागू शकतात.
+    hi: इससे उत्साह और आत्मविश्वास बनाए रखने में ज़्यादा प्रयास लग सकता है।
+    en: This can make it need more effort to keep up energy and confidence.
+  actions:
+  - mr: झोप, जेवण आणि व्यायामाची वेळ तुम्ही ठरावीक ठेवा.
+    hi: सोने, खाने और व्यायाम का समय आप तय रखें।
+    en: You can keep fixed times for sleep, food and exercise.
+  - mr: दर महिन्याला तुम्ही स्वतःचे एक लहान ध्येय ठरवून पूर्ण करा.
+    hi: हर महीने आप अपना एक छोटा लक्ष्य तय करके पूरा करें।
+    en: You can set one small personal goal each month and complete it.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 1.
+  source: null
+- id: g.house1.state
+  domain: health
+  applies_to:
+    conditions:
+    - c.house.1.weak
+    - c.house.1.lord_strength
+    - c.house.1.malefic_link
+    - c.house.1.sav
+    rule_ids:
+    - hr.01.b
+    - hr.01.c
+    - hr.01.f
+    - hr.01.g
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे स्वतःची घडण आणि शरीराची निगा याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी अपना व्यक्तित्व और शरीर की देखभाल पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so your own self and bodily wellbeing need more attention.
+  daily:
+    mr: उदाहरणार्थ, कामाच्या गडबडीत झोप आणि जेवणाकडे दुर्लक्ष होऊ शकते.
+    hi: उदाहरण के लिए, काम की भागदौड़ में नींद और भोजन की अनदेखी हो सकती है।
+    en: For example, sleep and meals may be neglected when work gets busy.
+  reduces:
+    mr: यामुळे उत्साह आणि आत्मविश्वास टिकायला अधिक प्रयत्न लागू शकतात.
+    hi: इससे उत्साह और आत्मविश्वास बनाए रखने में ज़्यादा प्रयास लग सकता है।
+    en: This can make it need more effort to keep up energy and confidence.
+  actions:
+  - mr: दर महिन्याला तुम्ही स्वतःचे एक लहान ध्येय ठरवून पूर्ण करा.
+    hi: हर महीने आप अपना एक छोटा लक्ष्य तय करके पूरा करें।
+    en: You can set one small personal goal each month and complete it.
+  - mr: झोप, जेवण आणि व्यायामाची वेळ तुम्ही ठरावीक ठेवा.
+    hi: सोने, खाने और व्यायाम का समय आप तय रखें।
+    en: You can keep fixed times for sleep, food and exercise.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 1.
+  source: null
+- id: g.house2.lord
+  domain: money
+  applies_to:
+    rule_ids:
+    - bl.02.01
+    - bl.02.02
+    - bl.02.03
+    - bl.02.06
+    - bl.02.07
+    - bl.02.08
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो पैसा टिकवणे, कुटुंब आणि वाणी या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो धन-संचय, परिवार और वाणी के विषय चलाता है।
+    en: This comes from where the lord of the house of saved money, family and speech is placed.
+  daily:
+    mr: उदाहरणार्थ, उत्पन्न आले तरी महिन्याअखेरीस शिल्लक कमी दिसू शकते.
+    hi: उदाहरण के लिए, आय आने पर भी महीने के अंत में बचत कम दिख सकती है।
+    en: For example, money may come in and yet little is left at the month's end.
+  reduces:
+    mr: यामुळे बचत हळू वाढू शकते आणि योजनांना उशीर होऊ शकतो.
+    hi: इससे बचत धीरे बढ़ सकती है और योजनाओं में देर हो सकती है।
+    en: This can slow the growth of savings and delay your plans.
+  actions:
+  - mr: उत्पन्नाचा ठरावीक हिस्सा तुम्ही आधीच बचतीत वेगळा ठेवा.
+    hi: आय का तय हिस्सा आप पहले ही बचत में अलग रखें।
+    en: You can move a fixed share of income into savings before spending.
+  - mr: घरातील खर्च तुम्ही आठवड्यातून एकदा लिहून तपासा.
+    hi: घर का खर्च आप हफ़्ते में एक बार लिखकर जाँचें।
+    en: You can write down and review household spending once a week.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 2.
+  source: null
+- id: g.house2.state
+  domain: money
+  applies_to:
+    conditions:
+    - c.house.2.weak
+    - c.career.damage.house.2.lord_defeated_in_war
+    - c.career.damage.house.2.lord_unaspecting_with_malefic
+    - c.career.damage.house.2.lord_weak_avastha
+    - c.house.2.lord_strength
+    - c.house.2.malefic_link
+    - c.house.2.sav
+    rule_ids:
+    - hr.02.c
+    - hr.02.e
+    - hr.02.g
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे पैसा टिकवणे, कुटुंब आणि वाणी याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी धन-संचय, परिवार और वाणी पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so saved money, family and speech need more attention.
+  daily:
+    mr: उदाहरणार्थ, उत्पन्न आले तरी महिन्याअखेरीस शिल्लक कमी दिसू शकते.
+    hi: उदाहरण के लिए, आय आने पर भी महीने के अंत में बचत कम दिख सकती है।
+    en: For example, money may come in and yet little is left at the month's end.
+  reduces:
+    mr: यामुळे बचत हळू वाढू शकते आणि योजनांना उशीर होऊ शकतो.
+    hi: इससे बचत धीरे बढ़ सकती है और योजनाओं में देर हो सकती है।
+    en: This can slow the growth of savings and delay your plans.
+  actions:
+  - mr: घरातील खर्च तुम्ही आठवड्यातून एकदा लिहून तपासा.
+    hi: घर का खर्च आप हफ़्ते में एक बार लिखकर जाँचें।
+    en: You can write down and review household spending once a week.
+  - mr: उत्पन्नाचा ठरावीक हिस्सा तुम्ही आधीच बचतीत वेगळा ठेवा.
+    hi: आय का तय हिस्सा आप पहले ही बचत में अलग रखें।
+    en: You can move a fixed share of income into savings before spending.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 2.
+  source: null
+- id: g.house3.lord
+  domain: effort
+  applies_to:
+    rule_ids:
+    - bl.03.02
+    - bl.03.04
+    - bl.03.05
+    - bl.03.06
+    - bl.03.07
+    - bl.03.08
+    - bl.03.09
+    - bl.03.10
+    - bl.03.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो धाडस, प्रयत्न आणि भावंडे या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो साहस, प्रयास और भाई-बहन के विषय चलाता है।
+    en: This comes from where the lord of the house of courage, effort and siblings is placed.
+  daily:
+    mr: उदाहरणार्थ, पहिले पाऊल टाकायला टाळाटाळ होऊ शकते.
+    hi: उदाहरण के लिए, पहला कदम उठाने में टालमटोल हो सकती है।
+    en: For example, you may keep putting off the first step.
+  reduces:
+    mr: यामुळे पुढाकार आणि सातत्य कमी पडू शकते.
+    hi: इससे पहल और निरंतरता कम पड़ सकती है।
+    en: This can reduce your initiative and the steadiness of your effort.
+  actions:
+  - mr: रोज एक लहान कृती तुम्ही कोणाची वाट न पाहता करा.
+    hi: आप रोज़ एक छोटा कदम बिना किसी की राह देखे उठाएँ।
+    en: You can take one small step each day without waiting for anyone.
+  - mr: भावंडांशी आणि सहकाऱ्यांशी तुम्ही नियमित संपर्क ठेवा.
+    hi: भाई-बहनों और साथियों से आप नियमित संपर्क रखें।
+    en: You can stay in regular touch with siblings and colleagues.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 3.
+  source: null
+- id: g.house3.state
+  domain: effort
+  applies_to:
+    conditions:
+    - c.house.3.weak
+    - c.house.3.lord_strength
+    - c.house.3.malefic_link
+    - c.house.3.sav
+    rule_ids:
+    - hr.03.e
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे धाडस, प्रयत्न आणि भावंडे याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी साहस, प्रयास और भाई-बहन पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so courage, effort and siblings need more attention.
+  daily:
+    mr: उदाहरणार्थ, पहिले पाऊल टाकायला टाळाटाळ होऊ शकते.
+    hi: उदाहरण के लिए, पहला कदम उठाने में टालमटोल हो सकती है।
+    en: For example, you may keep putting off the first step.
+  reduces:
+    mr: यामुळे पुढाकार आणि सातत्य कमी पडू शकते.
+    hi: इससे पहल और निरंतरता कम पड़ सकती है।
+    en: This can reduce your initiative and the steadiness of your effort.
+  actions:
+  - mr: भावंडांशी आणि सहकाऱ्यांशी तुम्ही नियमित संपर्क ठेवा.
+    hi: भाई-बहनों और साथियों से आप नियमित संपर्क रखें।
+    en: You can stay in regular touch with siblings and colleagues.
+  - mr: रोज एक लहान कृती तुम्ही कोणाची वाट न पाहता करा.
+    hi: आप रोज़ एक छोटा कदम बिना किसी की राह देखे उठाएँ।
+    en: You can take one small step each day without waiting for anyone.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 3.
+  source: null
+- id: g.house4.lord
+  domain: relationship
+  applies_to:
+    rule_ids:
+    - bl.04.06
+    - bl.04.07
+    - bl.04.08
+    - bl.04.11
+    - bl.04.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो घर, आई, मनाचे समाधान आणि स्थावर या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो घर, माँ, मन का सुख और संपत्ति के विषय चलाता है।
+    en: This comes from where the lord of the house of home, mother, comfort and property is placed.
+  daily:
+    mr: उदाहरणार्थ, घरातील कामे साचून मनाला विश्रांती मिळेनाशी होऊ शकते.
+    hi: उदाहरण के लिए, घर के काम जमा होने से मन को आराम नहीं मिल सकता।
+    en: For example, household tasks may pile up and leave your mind no rest.
+  reduces:
+    mr: यामुळे घरातील स्थैर्य आणि समाधान मिळायला वेळ लागू शकतो.
+    hi: इससे घर की स्थिरता और संतोष मिलने में समय लग सकता है।
+    en: This can delay a settled home and a sense of comfort.
+  actions:
+  - mr: घरातील एक जबाबदारी तुम्ही ठरावीक दिवशी पूर्ण करा.
+    hi: घर की एक ज़िम्मेदारी आप तय दिन पर पूरी करें।
+    en: You can finish one household duty on a fixed day each week.
+  - mr: मालमत्तेचे कागद तुम्ही तज्ज्ञाकडून तपासूनच निर्णय घ्या.
+    hi: संपत्ति के काग़ज़ आप जानकार से जँचवाकर ही निर्णय लें।
+    en: You can have property papers checked by an expert before deciding.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 4.
+  source: null
+- id: g.house4.state
+  domain: relationship
+  applies_to:
+    conditions:
+    - c.house.4.weak
+    - c.house.4.lord_strength
+    - c.house.4.malefic_link
+    - c.house.4.sav
+    rule_ids:
+    - hr.04.e
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे घर, आई, मनाचे समाधान आणि स्थावर याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी घर, माँ, मन का सुख और संपत्ति पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so home, mother, comfort and property need more attention.
+  daily:
+    mr: उदाहरणार्थ, घरातील कामे साचून मनाला विश्रांती मिळेनाशी होऊ शकते.
+    hi: उदाहरण के लिए, घर के काम जमा होने से मन को आराम नहीं मिल सकता।
+    en: For example, household tasks may pile up and leave your mind no rest.
+  reduces:
+    mr: यामुळे घरातील स्थैर्य आणि समाधान मिळायला वेळ लागू शकतो.
+    hi: इससे घर की स्थिरता और संतोष मिलने में समय लग सकता है।
+    en: This can delay a settled home and a sense of comfort.
+  actions:
+  - mr: मालमत्तेचे कागद तुम्ही तज्ज्ञाकडून तपासूनच निर्णय घ्या.
+    hi: संपत्ति के काग़ज़ आप जानकार से जँचवाकर ही निर्णय लें।
+    en: You can have property papers checked by an expert before deciding.
+  - mr: घरातील एक जबाबदारी तुम्ही ठरावीक दिवशी पूर्ण करा.
+    hi: घर की एक ज़िम्मेदारी आप तय दिन पर पूरी करें।
+    en: You can finish one household duty on a fixed day each week.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 4.
+  source: null
+- id: g.house5.lord
+  domain: learning
+  applies_to:
+    rule_ids:
+    - bl.05.01
+    - bl.05.03
+    - bl.05.05
+    - bl.05.06
+    - bl.05.08
+    - bl.05.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो शिक्षण, बुद्धी, सर्जनशीलता आणि मुले या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो शिक्षा, बुद्धि, रचनात्मकता और संतान के विषय चलाता है।
+    en: This comes from where the lord of the house of learning, judgement, creativity and children is placed.
+  daily:
+    mr: उदाहरणार्थ, अभ्यास सुरू करूनही तो सलग चालू ठेवणे कठीण वाटू शकते.
+    hi: उदाहरण के लिए, पढ़ाई शुरू करके भी उसे लगातार चलाना कठिन लग सकता है।
+    en: For example, you may begin a course and find it hard to keep on.
+  reduces:
+    mr: यामुळे कौशल्य पक्के व्हायला अधिक सराव लागू शकतो.
+    hi: इससे कौशल पक्का होने में ज़्यादा अभ्यास लग सकता है।
+    en: This can mean more practice is needed before a skill settles.
+  actions:
+  - mr: अभ्यासासाठी तुम्ही रोज ठरावीक वेळ राखून ठेवा.
+    hi: पढ़ाई के लिए आप रोज़ एक तय समय रखें।
+    en: You can reserve a fixed time every day for study.
+  - mr: मुलांशी किंवा विद्यार्थ्यांशी तुम्ही धीराने आणि नियमित बोला.
+    hi: बच्चों या विद्यार्थियों से आप धैर्य के साथ नियमित बात करें।
+    en: You can talk with children or students patiently and regularly.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 5.
+  source: null
+- id: g.house5.state
+  domain: learning
+  applies_to:
+    conditions:
+    - c.house.5.weak
+    - c.house.5.lord_strength
+    - c.house.5.malefic_link
+    - c.house.5.sav
+    rule_ids:
+    - hr.05.b
+    - hr.05.c
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे शिक्षण, बुद्धी, सर्जनशीलता आणि मुले याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी शिक्षा, बुद्धि, रचनात्मकता और संतान पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so learning, judgement, creativity and children need more attention.
+  daily:
+    mr: उदाहरणार्थ, अभ्यास सुरू करूनही तो सलग चालू ठेवणे कठीण वाटू शकते.
+    hi: उदाहरण के लिए, पढ़ाई शुरू करके भी उसे लगातार चलाना कठिन लग सकता है।
+    en: For example, you may begin a course and find it hard to keep on.
+  reduces:
+    mr: यामुळे कौशल्य पक्के व्हायला अधिक सराव लागू शकतो.
+    hi: इससे कौशल पक्का होने में ज़्यादा अभ्यास लग सकता है।
+    en: This can mean more practice is needed before a skill settles.
+  actions:
+  - mr: मुलांशी किंवा विद्यार्थ्यांशी तुम्ही धीराने आणि नियमित बोला.
+    hi: बच्चों या विद्यार्थियों से आप धैर्य के साथ नियमित बात करें।
+    en: You can talk with children or students patiently and regularly.
+  - mr: अभ्यासासाठी तुम्ही रोज ठरावीक वेळ राखून ठेवा.
+    hi: पढ़ाई के लिए आप रोज़ एक तय समय रखें।
+    en: You can reserve a fixed time every day for study.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 5.
+  source: null
+- id: g.house6.lord
+  domain: effort
+  applies_to:
+    rule_ids:
+    - bl.06.01
+    - bl.06.03
+    - bl.06.04
+    - bl.06.05
+    - bl.06.06
+    - bl.06.07
+    - bl.06.08
+    - bl.06.09
+    - bl.06.10
+    - bl.06.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो अडथळे, स्पर्धा, देणी आणि रोजचे कष्ट या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो रुकावटें, प्रतिस्पर्धा, देनदारी और रोज़ की मेहनत के विषय चलाता है।
+    en: This comes from where the lord of the house of obstacles, competition, dues and daily work is placed.
+  daily:
+    mr: उदाहरणार्थ, किरकोळ अडचणी साठून मोठा ताण वाटू शकतो.
+    hi: उदाहरण के लिए, छोटी-छोटी अड़चनें जमा होकर बड़ा तनाव दे सकती हैं।
+    en: For example, small troubles may collect and feel like heavy strain.
+  reduces:
+    mr: यामुळे कामाचा वेग कमी होऊन थकवा वाढू शकतो.
+    hi: इससे काम की रफ़्तार घट सकती है और थकान बढ़ सकती है।
+    en: This can slow your work and add to tiredness.
+  actions:
+  - mr: देणी आणि मुदती तुम्ही एका यादीत लिहून वेळेवर पूर्ण करा.
+    hi: देनदारियाँ और तारीख़ें आप एक सूची में लिखकर समय पर निपटाएँ।
+    en: You can list dues and deadlines in one place and meet them on time.
+  - mr: वादाचा प्रसंग आला तर तुम्ही लेखी नोंदी ठेवून शांतपणे हाताळा.
+    hi: विवाद आए तो आप लिखित रिकॉर्ड रखकर शांति से सँभालें।
+    en: If a dispute arises, you can keep written records and handle it calmly.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 6.
+  source: null
+- id: g.house6.state
+  domain: effort
+  applies_to:
+    conditions:
+    - c.house.6.weak
+    - c.career.damage.house.6.lord_defeated_in_war
+    - c.career.damage.house.6.lord_unaspecting_with_malefic
+    - c.career.damage.house.6.lord_weak_avastha
+    - c.career.damage.house.6.sav_low
+    - c.house.6.lord_strength
+    - c.house.6.malefic_link
+    - c.house.6.sav
+    rule_ids:
+    - hr.06.a
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे अडथळे, स्पर्धा, देणी आणि रोजचे कष्ट याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी रुकावटें, प्रतिस्पर्धा, देनदारी और रोज़ की मेहनत पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so obstacles, competition, dues and daily work need more attention.
+  daily:
+    mr: उदाहरणार्थ, किरकोळ अडचणी साठून मोठा ताण वाटू शकतो.
+    hi: उदाहरण के लिए, छोटी-छोटी अड़चनें जमा होकर बड़ा तनाव दे सकती हैं।
+    en: For example, small troubles may collect and feel like heavy strain.
+  reduces:
+    mr: यामुळे कामाचा वेग कमी होऊन थकवा वाढू शकतो.
+    hi: इससे काम की रफ़्तार घट सकती है और थकान बढ़ सकती है।
+    en: This can slow your work and add to tiredness.
+  actions:
+  - mr: वादाचा प्रसंग आला तर तुम्ही लेखी नोंदी ठेवून शांतपणे हाताळा.
+    hi: विवाद आए तो आप लिखित रिकॉर्ड रखकर शांति से सँभालें।
+    en: If a dispute arises, you can keep written records and handle it calmly.
+  - mr: देणी आणि मुदती तुम्ही एका यादीत लिहून वेळेवर पूर्ण करा.
+    hi: देनदारियाँ और तारीख़ें आप एक सूची में लिखकर समय पर निपटाएँ।
+    en: You can list dues and deadlines in one place and meet them on time.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 6.
+  source: null
+- id: g.house7.lord
+  domain: relationship
+  applies_to:
+    rule_ids:
+    - bl.07.01
+    - bl.07.02
+    - bl.07.03
+    - bl.07.04
+    - bl.07.06
+    - bl.07.08
+    - bl.07.09
+    - bl.07.10
+    - bl.07.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो विवाह, भागीदारी आणि ग्राहक या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो विवाह, साझेदारी और ग्राहक के विषय चलाता है।
+    en: This comes from where the lord of the house of marriage, partnership and customers is placed.
+  daily:
+    mr: उदाहरणार्थ, न बोललेल्या अपेक्षांमुळे जोडीदाराशी किंवा भागीदाराशी अंतर वाढू शकते.
+    hi: उदाहरण के लिए, अनकही अपेक्षाओं से जीवनसाथी या साझेदार से दूरी बढ़ सकती है।
+    en: For example, unspoken expectations may create distance with a partner.
+  reduces:
+    mr: यामुळे संयुक्त कामांत समज आणि विश्वास जुळायला वेळ लागू शकतो.
+    hi: इससे साझे कामों में समझ और भरोसा बनने में समय लग सकता है।
+    en: This can delay understanding and trust in shared matters.
+  actions:
+  - mr: भागीदारीतील अटी तुम्ही सुरुवातीलाच लिखित ठरवा.
+    hi: साझेदारी की शर्तें आप शुरू में ही लिखकर तय करें।
+    en: You can agree the terms of a partnership in writing at the start.
+  - mr: जोडीदाराचे म्हणणे तुम्ही मध्येच न तोडता पूर्ण ऐका.
+    hi: जीवनसाथी की बात आप बीच में टोके बिना पूरी सुनें।
+    en: You can hear your partner out fully without interrupting.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 7.
+  source: null
+- id: g.house7.state
+  domain: relationship
+  applies_to:
+    conditions:
+    - c.house.7.weak
+    - c.career.damage.house.7.lord_defeated_in_war
+    - c.career.damage.house.7.lord_unaspecting_with_malefic
+    - c.career.damage.house.7.lord_weak_avastha
+    - c.career.damage.house.7.sav_low
+    - c.house.7.lord_strength
+    - c.house.7.malefic_link
+    - c.house.7.sav
+    rule_ids:
+    - hr.07.b
+    - hr.07.d
+    - hr.07.e
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे विवाह, भागीदारी आणि ग्राहक याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी विवाह, साझेदारी और ग्राहक पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so marriage, partnership and customers need more attention.
+  daily:
+    mr: उदाहरणार्थ, न बोललेल्या अपेक्षांमुळे जोडीदाराशी किंवा भागीदाराशी अंतर वाढू शकते.
+    hi: उदाहरण के लिए, अनकही अपेक्षाओं से जीवनसाथी या साझेदार से दूरी बढ़ सकती है।
+    en: For example, unspoken expectations may create distance with a partner.
+  reduces:
+    mr: यामुळे संयुक्त कामांत समज आणि विश्वास जुळायला वेळ लागू शकतो.
+    hi: इससे साझे कामों में समझ और भरोसा बनने में समय लग सकता है।
+    en: This can delay understanding and trust in shared matters.
+  actions:
+  - mr: जोडीदाराचे म्हणणे तुम्ही मध्येच न तोडता पूर्ण ऐका.
+    hi: जीवनसाथी की बात आप बीच में टोके बिना पूरी सुनें।
+    en: You can hear your partner out fully without interrupting.
+  - mr: भागीदारीतील अटी तुम्ही सुरुवातीलाच लिखित ठरवा.
+    hi: साझेदारी की शर्तें आप शुरू में ही लिखकर तय करें।
+    en: You can agree the terms of a partnership in writing at the start.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 7.
+  source: null
+- id: g.house8.lord
+  domain: mind
+  applies_to:
+    rule_ids:
+    - bl.08.01
+    - bl.08.02
+    - bl.08.03
+    - bl.08.04
+    - bl.08.05
+    - bl.08.06
+    - bl.08.07
+    - bl.08.08
+    - bl.08.09
+    - bl.08.10
+    - bl.08.11
+    - bl.08.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो अचानक बदल, सामायिक पैसा आणि संशोधन या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो अचानक बदलाव, साझा धन और शोध के विषय चलाता है।
+    en: This comes from where the lord of the house of sudden change, shared money and research is placed.
+  daily:
+    mr: उदाहरणार्थ, न ठरवलेला खर्च किंवा बदल अचानक समोर येऊ शकतो.
+    hi: उदाहरण के लिए, बिना सोचा खर्च या बदलाव अचानक सामने आ सकता है।
+    en: For example, an unplanned expense or change may turn up suddenly.
+  reduces:
+    mr: यामुळे आखलेल्या कामांत खंड पडून उशीर होऊ शकतो.
+    hi: इससे तय कामों में रुकावट और देरी हो सकती है।
+    en: This can interrupt planned work and cause delay.
+  actions:
+  - mr: अचानक खर्चासाठी तुम्ही वेगळी राखीव रक्कम जमा करा.
+    hi: अचानक खर्च के लिए आप अलग आपात-निधि जमा करें।
+    en: You can build a separate reserve for sudden expenses.
+  - mr: प्रत्येक महत्त्वाच्या कामासाठी तुम्ही पर्यायी योजना ठेवा.
+    hi: हर अहम काम के लिए आप एक दूसरी योजना तैयार रखें।
+    en: You can keep a second plan ready for every important task.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 8.
+  source: null
+- id: g.house8.state
+  domain: mind
+  applies_to:
+    conditions:
+    - c.house.8.weak
+    - c.house.8.lord_strength
+    - c.house.8.malefic_link
+    - c.house.8.sav
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे अचानक बदल, सामायिक पैसा आणि संशोधन याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी अचानक बदलाव, साझा धन और शोध पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so sudden change, shared money and research need more attention.
+  daily:
+    mr: उदाहरणार्थ, न ठरवलेला खर्च किंवा बदल अचानक समोर येऊ शकतो.
+    hi: उदाहरण के लिए, बिना सोचा खर्च या बदलाव अचानक सामने आ सकता है।
+    en: For example, an unplanned expense or change may turn up suddenly.
+  reduces:
+    mr: यामुळे आखलेल्या कामांत खंड पडून उशीर होऊ शकतो.
+    hi: इससे तय कामों में रुकावट और देरी हो सकती है।
+    en: This can interrupt planned work and cause delay.
+  actions:
+  - mr: प्रत्येक महत्त्वाच्या कामासाठी तुम्ही पर्यायी योजना ठेवा.
+    hi: हर अहम काम के लिए आप एक दूसरी योजना तैयार रखें।
+    en: You can keep a second plan ready for every important task.
+  - mr: अचानक खर्चासाठी तुम्ही वेगळी राखीव रक्कम जमा करा.
+    hi: अचानक खर्च के लिए आप अलग आपात-निधि जमा करें।
+    en: You can build a separate reserve for sudden expenses.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 8.
+  source: null
+- id: g.house9.lord
+  domain: learning
+  applies_to:
+    rule_ids:
+    - bl.09.06
+    - bl.09.08
+    - bl.09.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो भाग्य, गुरुजन, वडील आणि मूल्ये या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो भाग्य, गुरुजन, पिता और मूल्य के विषय चलाता है।
+    en: This comes from where the lord of the house of fortune, teachers, father and values is placed.
+  daily:
+    mr: उदाहरणार्थ, वडीलधाऱ्यांच्या मतांशी मतभेद होऊन मार्गदर्शन कमी वाटू शकते.
+    hi: उदाहरण के लिए, बड़ों से मतभेद होने पर मार्गदर्शन कम लग सकता है।
+    en: For example, differences with elders may leave you feeling short of guidance.
+  reduces:
+    mr: यामुळे साहाय्य आणि संधी उशिरा मिळू शकतात.
+    hi: इससे सहयोग और अवसर देर से मिल सकते हैं।
+    en: This can delay support and opportunity.
+  actions:
+  - mr: गुरुजनांशी तुम्ही नम्रतेने संपर्क ठेवून सल्ला घ्या.
+    hi: गुरुजनों से आप विनम्रता से संपर्क रखकर सलाह लें।
+    en: You can stay in respectful touch with teachers and ask their advice.
+  - mr: दर महिन्याला तुम्ही एक सेवाभावी काम मनापासून करा.
+    hi: हर महीने आप मन से एक सेवा का काम करें।
+    en: You can do one act of service wholeheartedly every month.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 9.
+  source: null
+- id: g.house9.state
+  domain: learning
+  applies_to:
+    conditions:
+    - c.house.9.weak
+    - c.house.9.lord_strength
+    - c.house.9.malefic_link
+    - c.house.9.sav
+    rule_ids:
+    - hr.09.e
+    - hr.09.f
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे भाग्य, गुरुजन, वडील आणि मूल्ये याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी भाग्य, गुरुजन, पिता और मूल्य पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so fortune, teachers, father and values need more attention.
+  daily:
+    mr: उदाहरणार्थ, वडीलधाऱ्यांच्या मतांशी मतभेद होऊन मार्गदर्शन कमी वाटू शकते.
+    hi: उदाहरण के लिए, बड़ों से मतभेद होने पर मार्गदर्शन कम लग सकता है।
+    en: For example, differences with elders may leave you feeling short of guidance.
+  reduces:
+    mr: यामुळे साहाय्य आणि संधी उशिरा मिळू शकतात.
+    hi: इससे सहयोग और अवसर देर से मिल सकते हैं।
+    en: This can delay support and opportunity.
+  actions:
+  - mr: दर महिन्याला तुम्ही एक सेवाभावी काम मनापासून करा.
+    hi: हर महीने आप मन से एक सेवा का काम करें।
+    en: You can do one act of service wholeheartedly every month.
+  - mr: गुरुजनांशी तुम्ही नम्रतेने संपर्क ठेवून सल्ला घ्या.
+    hi: गुरुजनों से आप विनम्रता से संपर्क रखकर सलाह लें।
+    en: You can stay in respectful touch with teachers and ask their advice.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 9.
+  source: null
+- id: g.house10.lord
+  domain: work
+  applies_to:
+    rule_ids:
+    - bl.10.06
+    - bl.10.08
+    - bl.10.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो व्यवसाय, नोकरी आणि सार्वजनिक प्रतिमा या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो व्यवसाय, नौकरी और सार्वजनिक छवि के विषय चलाता है।
+    en: This comes from where the lord of the house of career, position and public standing is placed.
+  daily:
+    mr: उदाहरणार्थ, मेहनत करूनही त्याची दखल लगेच घेतली जात नाही असे वाटू शकते.
+    hi: उदाहरण के लिए, मेहनत के बाद भी तुरंत सराहना न मिलती लग सकती है।
+    en: For example, your hard work may seem to go unnoticed for a while.
+  reduces:
+    mr: यामुळे बढती किंवा स्थैर्य उशिरा मिळू शकते.
+    hi: इससे पदोन्नति या स्थिरता देर से मिल सकती है।
+    en: This can delay advancement or a settled position.
+  actions:
+  - mr: कामाचे निकाल तुम्ही नोंदवून वरिष्ठांना नियमित कळवा.
+    hi: काम के नतीजे आप लिखकर वरिष्ठों को नियमित बताएँ।
+    en: You can record your results and report them to seniors regularly.
+  - mr: तुमच्या क्षेत्रातील एक कौशल्य तुम्ही दरवर्षी वाढवा.
+    hi: अपने क्षेत्र का एक कौशल आप हर साल बढ़ाएँ।
+    en: You can add one skill in your field every year.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 10.
+  source: null
+- id: g.house10.state
+  domain: work
+  applies_to:
+    conditions:
+    - c.house.10.weak
+    - c.career.damage.house.10.lord_defeated_in_war
+    - c.career.damage.house.10.lord_unaspecting_with_malefic
+    - c.career.damage.house.10.lord_weak_avastha
+    - c.career.damage.house.10.sav_low
+    - c.house.10.lord_strength
+    - c.house.10.malefic_link
+    - c.house.10.sav
+    rule_ids:
+    - hr.10.b
+    - hr.10.d
+    - hr.10.f
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे व्यवसाय, नोकरी आणि सार्वजनिक प्रतिमा याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी व्यवसाय, नौकरी और सार्वजनिक छवि पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so career, position and public standing need more attention.
+  daily:
+    mr: उदाहरणार्थ, मेहनत करूनही त्याची दखल लगेच घेतली जात नाही असे वाटू शकते.
+    hi: उदाहरण के लिए, मेहनत के बाद भी तुरंत सराहना न मिलती लग सकती है।
+    en: For example, your hard work may seem to go unnoticed for a while.
+  reduces:
+    mr: यामुळे बढती किंवा स्थैर्य उशिरा मिळू शकते.
+    hi: इससे पदोन्नति या स्थिरता देर से मिल सकती है।
+    en: This can delay advancement or a settled position.
+  actions:
+  - mr: तुमच्या क्षेत्रातील एक कौशल्य तुम्ही दरवर्षी वाढवा.
+    hi: अपने क्षेत्र का एक कौशल आप हर साल बढ़ाएँ।
+    en: You can add one skill in your field every year.
+  - mr: कामाचे निकाल तुम्ही नोंदवून वरिष्ठांना नियमित कळवा.
+    hi: काम के नतीजे आप लिखकर वरिष्ठों को नियमित बताएँ।
+    en: You can record your results and report them to seniors regularly.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 10.
+  source: null
+- id: g.house11.lord
+  domain: money
+  applies_to:
+    rule_ids:
+    - bl.11.06
+    - bl.11.08
+    - bl.11.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो मिळकत, लाभ, मित्र आणि इच्छापूर्ती या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो आमदनी, लाभ, मित्र और इच्छा-पूर्ति के विषय चलाता है।
+    en: This comes from where the lord of the house of earnings, gains, friends and hopes is placed.
+  daily:
+    mr: उदाहरणार्थ, येणे असलेले पैसे ठरल्यापेक्षा उशिरा हाती येऊ शकतात.
+    hi: उदाहरण के लिए, बकाया पैसा तय से देर में हाथ आ सकता है।
+    en: For example, money owed to you may arrive later than agreed.
+  reduces:
+    mr: यामुळे कमाईची वाढ आणि अपेक्षित लाभ लांबू शकतात.
+    hi: इससे कमाई की बढ़त और अपेक्षित लाभ टल सकते हैं।
+    en: This can push back the growth of earnings and expected gains.
+  actions:
+  - mr: उत्पन्नाचा एकापेक्षा अधिक मार्ग तुम्ही हळूहळू तयार करा.
+    hi: आय के एक से अधिक स्रोत आप धीरे-धीरे तैयार करें।
+    en: You can build a second source of income step by step.
+  - mr: येणे आणि देणे तुम्ही तारखेसह नोंदवून पाठपुरावा करा.
+    hi: लेन-देन आप तारीख़ सहित लिखकर उसका पीछा करें।
+    en: You can note what is owed, with dates, and follow it up.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 11.
+  source: null
+- id: g.house11.state
+  domain: money
+  applies_to:
+    conditions:
+    - c.house.11.weak
+    - c.career.damage.house.11.lord_defeated_in_war
+    - c.career.damage.house.11.lord_unaspecting_with_malefic
+    - c.career.damage.house.11.lord_weak_avastha
+    - c.career.damage.house.11.sav_low
+    - c.house.11.lord_strength
+    - c.house.11.malefic_link
+    - c.house.11.sav
+    rule_ids:
+    - hr.11.d
+    - hr.11.e
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे मिळकत, लाभ, मित्र आणि इच्छापूर्ती याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी आमदनी, लाभ, मित्र और इच्छा-पूर्ति पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so earnings, gains, friends and hopes need more attention.
+  daily:
+    mr: उदाहरणार्थ, येणे असलेले पैसे ठरल्यापेक्षा उशिरा हाती येऊ शकतात.
+    hi: उदाहरण के लिए, बकाया पैसा तय से देर में हाथ आ सकता है।
+    en: For example, money owed to you may arrive later than agreed.
+  reduces:
+    mr: यामुळे कमाईची वाढ आणि अपेक्षित लाभ लांबू शकतात.
+    hi: इससे कमाई की बढ़त और अपेक्षित लाभ टल सकते हैं।
+    en: This can push back the growth of earnings and expected gains.
+  actions:
+  - mr: येणे आणि देणे तुम्ही तारखेसह नोंदवून पाठपुरावा करा.
+    hi: लेन-देन आप तारीख़ सहित लिखकर उसका पीछा करें।
+    en: You can note what is owed, with dates, and follow it up.
+  - mr: उत्पन्नाचा एकापेक्षा अधिक मार्ग तुम्ही हळूहळू तयार करा.
+    hi: आय के एक से अधिक स्रोत आप धीरे-धीरे तैयार करें।
+    en: You can build a second source of income step by step.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 11.
+  source: null
+- id: g.house12.lord
+  domain: money
+  applies_to:
+    rule_ids:
+    - bl.12.01
+    - bl.12.02
+    - bl.12.03
+    - bl.12.04
+    - bl.12.05
+    - bl.12.06
+    - bl.12.07
+    - bl.12.09
+    - bl.12.10
+    - bl.12.11
+    - bl.12.12
+  term:
+    mr: हा मुद्दा त्या भावाच्या स्वामीच्या स्थानावरून येतो, जो खर्च, विश्रांती, दूरचा प्रवास आणि एकांत या विषयांचा कारभार पाहतो.
+    hi: यह बात उस भाव के स्वामी की जगह से आती है, जो खर्च, आराम, दूर की यात्रा और एकांत के विषय चलाता है।
+    en: This comes from where the lord of the house of spending, rest, distant travel and solitude is placed.
+  daily:
+    mr: उदाहरणार्थ, लहान खर्च लक्षात न येता वाढत जाऊ शकतात.
+    hi: उदाहरण के लिए, छोटे खर्च बिना ध्यान में आए बढ़ते जा सकते हैं।
+    en: For example, small expenses may grow without your noticing.
+  reduces:
+    mr: यामुळे साठवलेली शिल्लक आणि विश्रांती कमी होऊ शकते.
+    hi: इससे जमा पूँजी और आराम घट सकते हैं।
+    en: This can draw down your reserves and your rest.
+  actions:
+  - mr: खर्चाची मासिक मर्यादा तुम्ही आधीच ठरवा आणि पाळा.
+    hi: खर्च की महीने की सीमा आप पहले तय करें और निभाएँ।
+    en: You can set a monthly spending limit in advance and keep to it.
+  - mr: झोप आणि विश्रांतीला तुम्ही कामाइतकेच महत्त्व द्या.
+    hi: नींद और आराम को आप काम जितना ही महत्व दें।
+    en: You can give sleep and rest the same importance as work.
+  improves:
+    mr: सातत्याने प्रयत्न केल्यास या भावाचे विषय वर्षागणिक अधिक स्थिर होतात.
+    hi: लगातार प्रयास से इस भाव के विषय साल-दर-साल स्थिर होते जाते हैं।
+    en: With steady effort, the matters of this house grow firmer year by year.
+  closing:
+    mr: तुमच्या निवडी आणि सवयी या क्षेत्राची दिशा ठरवण्यात मोठा वाटा उचलतात.
+    hi: आपके चुनाव और आदतें इस क्षेत्र की दिशा तय करने में बड़ी भूमिका निभाते हैं।
+    en: Your choices and habits play a large part in the direction this area takes.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 12.
+  source: null
+- id: g.house12.state
+  domain: money
+  applies_to:
+    conditions:
+    - c.house.12.weak
+    - c.house.12.lord_strength
+    - c.house.12.malefic_link
+    - c.house.12.sav
+    rule_ids:
+    - hr.12.d
+    - hr.12.f
+  term:
+    mr: या भावाला कुंडलीत कमी आधार आहे, म्हणजे खर्च, विश्रांती, दूरचा प्रवास आणि एकांत याकडे जास्त लक्ष द्यावे लागते.
+    hi: इस भाव को कुंडली में कम सहारा है, यानी खर्च, आराम, दूर की यात्रा और एकांत पर अधिक ध्यान देना पड़ता है।
+    en: This house has less support in your chart, so spending, rest, distant travel and solitude need more attention.
+  daily:
+    mr: उदाहरणार्थ, लहान खर्च लक्षात न येता वाढत जाऊ शकतात.
+    hi: उदाहरण के लिए, छोटे खर्च बिना ध्यान में आए बढ़ते जा सकते हैं।
+    en: For example, small expenses may grow without your noticing.
+  reduces:
+    mr: यामुळे साठवलेली शिल्लक आणि विश्रांती कमी होऊ शकते.
+    hi: इससे जमा पूँजी और आराम घट सकते हैं।
+    en: This can draw down your reserves and your rest.
+  actions:
+  - mr: झोप आणि विश्रांतीला तुम्ही कामाइतकेच महत्त्व द्या.
+    hi: नींद और आराम को आप काम जितना ही महत्व दें।
+    en: You can give sleep and rest the same importance as work.
+  - mr: खर्चाची मासिक मर्यादा तुम्ही आधीच ठरवा आणि पाळा.
+    hi: खर्च की महीने की सीमा आप पहले तय करें और निभाएँ।
+    en: You can set a monthly spending limit in advance and keep to it.
+  improves:
+    mr: नियमित व्यवस्था लावली की अनुभवासोबत या क्षेत्राचा पाया मजबूत होतो.
+    hi: नियमित व्यवस्था बनाने पर अनुभव के साथ इस क्षेत्र की नींव मज़बूत होती है।
+    en: Once a regular system is in place, the base of this area strengthens with experience.
+  closing:
+    mr: कमी आधार म्हणजे बंद दार नव्हे, तर थोड्या अधिक तयारीचे आमंत्रण आहे.
+    hi: कम सहारा बंद दरवाज़ा नहीं, थोड़ी अधिक तैयारी का निमंत्रण है।
+    en: Less support is not a closed door, it is an invitation to prepare a little more.
+  practice_ref: null
+  rationale: Practical habits for the matters of house 12.
+  source: null

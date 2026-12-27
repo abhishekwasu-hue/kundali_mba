@@ -9,6 +9,24 @@ To comment: add a line starting with `>` under the sentence, saying what to chan
 <!-- section: personality -->
 
 Meera, the goodwill of elders and a pleasant tongue smooth your road (Mercury, lord of your house of self, in the house of fortune; 26 bindus). Write what you stand for in simple words, and use it when you feel unsure of yourself. Emotional courage lets you stay beside others through their hardest conversations. Contrary replies lessen when you first find one point of agreement.
+> **What is weak:** Mercury is combust, which means it is very close to the Sun, so its results come mixed. Mercury is weak, which means its results come reduced, late or after more effort; they are not denied.
+> **Why the chart says so:** In your chart this planet stands too near the Sun to act fully on its own.
+> **In daily life:** For example, something said or heard in a hurry may later be remembered differently.
+> **What it can reduce or delay:** This can at times reduce the clarity of accounts, agreements and decisions.
+> **What you can do:** Before an important decision, you can write it down with the numbers and the reasons. You can confirm in writing, on the same day, whatever was agreed by word of mouth.
+> **Supporting traditional practice (optional):** For Mercury, the text lists a mantra of 9,000 repetitions, taken up gradually if you wish, and a modest offering such as milk-cooked paddy. [BPHS 84, v. 15-25]
+> **What improves it over time:** With practice in deciding on paper, and with experience, this blur keeps getting smaller. The traditional maturity age of Mercury, 32 years, has passed, so experience now works in your favour. (Traditional practice — no BPHS verse)
+> A thought written down gives your judgement a steady and reliable support.
+
+> **What is weak:** Mercury is weak, which means its results come reduced, late or after more effort; they are not denied.
+> **Why the chart says so:** The combined reckoning of its strength, divisional places and state shows this planet with less power.
+> **In daily life:** For example, a small slip in a message or an account may cause confusion later.
+> **What it can reduce or delay:** This can reduce the clarity of your agreements and dealings.
+> **What you can do:** You can keep important dealings in writing and check them a second time. You can read a message once, calmly, before you send it.
+> **Supporting traditional practice (optional):** For Mercury, the text lists a mantra of 9,000 repetitions, taken up gradually if you wish, and a modest offering such as milk-cooked paddy. [BPHS 84, v. 15-25]
+> **What improves it over time:** As you mature, you can handle the side of Mercury with more understanding. The traditional maturity age of Mercury, 32 years, has passed, so experience now works in your favour. (Traditional practice — no BPHS verse)
+> The care you take on purpose can turn this side into a strength of yours.
+
 
 Treat this short phase as time to recharge and regain a sense of yourself (Mercury Antardasha). You are backed on taking a personal initiative through March 2026 - November 2028, running now.
 
@@ -33,6 +51,14 @@ Based on: lord of the house of work in the house of wealth; Vipareeta Raja yoga:
 <!-- section: money -->
 
 Meera, you can make money by contesting for it; read loans and contracts closely (Moon, lord of your house of wealth, in the house of service and routine; 27 bindus). Disciplined service can bring reliable earnings, and your knack for solving problems increases their value. Review shared finances periodically with those concerned so that nothing stays unclear (Saturn Mahadasha). Fortunate contacts can bring gains through learning, travel or publishing.
+> **What is weak:** Rivalry can bring money, but under harsh influence the same opponents can cost you.
+> **Why the chart says so:** In your chart the ruler of house 2 sits in house 6 and Jupiter sits in house 2, and this point is read from that. [BPHS 24, v. 18]
+> **In daily life:** For example, money may come in and yet little is left at the month's end.
+> **What it can reduce or delay:** This can slow the growth of savings and delay your plans.
+> **What you can do:** Keep loans, contracts and dues in writing with their dates. You can move a fixed share of income into savings before spending. You can write down and review household spending once a week.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
 
 Savings improve with attention, so check your spending on the same day each week (Moon in the house of service and routine). You can act on money and savings with ease during March 2023 - November 2028, running now; January 2030 - May 2032 [continues].
 
@@ -45,6 +71,14 @@ Based on: lord of the house of wealth in the house of service and routine; Satur
 <!-- section: learning -->
 
 Meera, a marked rise at work, with enjoyment and wide recognition, is possible (Venus, lord of your house of intellect, in the house of work; 23 bindus). Roles in advising, education or creative direction may fit you excellently. Interest in ancestry, old places or inner study may nourish you deeply. Review lessons soon after learning them, and your memory will serve you better (Venus in the house of work).
+> **What is weak:** The house of intellect has less support, so matters of thinking, study and matters of children may ask for more effort from you.
+> **Why the chart says so:** This is read from the support points the house receives and the strength of the planet that rules it.
+> **In daily life:** For example, you may begin a course and find it hard to keep on.
+> **What it can reduce or delay:** This can mean more practice is needed before a skill settles.
+> **What you can do:** You can talk with children or students patiently and regularly. You can reserve a fixed time every day for study.
+> **What improves it over time:** Once a regular system is in place, the base of this area strengthens with experience.
+> Less support is not a closed door, it is an invitation to prepare a little more.
+
 
 A private notebook helps you hear your own view before stronger opinions take over (Mercury in the house of fortune). Moving on study comes easier during July 2018 - May 2032 [continues], running now.
 
@@ -69,6 +103,14 @@ Based on: house of home and comfort: Sarvashtakavarga strength; Moon: Neecha-bha
 <!-- section: partnership -->
 
 Meera, money grows for both of you, so long as tasks are not left for tomorrow (Jupiter, lord of your house of partnership, in the house of wealth; 33 bindus). Your feel for form, colour and arrangement can lift you at work (Venus in the house of work). Partnerships are well supported, so collaborate where each person brings a clear strength (Jupiter in the house of wealth). You have fine potential here, and a regular practice helps it show up on ordinary days too (Jupiter in the house of wealth).
+> **What to watch:** A partner can add to your wealth, while procrastination may let chances slip.
+> **Why the chart says so:** In your chart the ruler of house 7 sits in house 2, and this point is read from that. [BPHS 24, v. 74]
+> **In daily life:** For example, unspoken expectations may create distance with a partner.
+> **What it can reduce or delay:** This can delay understanding and trust in shared matters.
+> **What you can do:** Give joint money tasks a firm deadline together. You can agree the terms of a partnership in writing at the start. You can hear your partner out fully without interrupting.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
 
 Loving wisely means seeing people as they are and caring still. Moving on marriage and partnership comes easier during January 2030 - May 2032 [continues].
 
@@ -85,6 +127,14 @@ Meera, care serves you better than speed in your energy, confidence and way of b
 Confidence holds well when you protect your sleep, meals and daily exercise (Mercury in the house of fortune). Service work may bring you respect, because problems rarely frighten you into delay (Mars in the house of fortune).
 
 Prepare a cushion fund and a side line for slow months (for your house of service and routine).
+> **What to watch:** Timber, stone or construction-like trades may offer openings, with fortunes that rise and dip.
+> **Why the chart says so:** In your chart the ruler of house 6 sits in house 9 and Moon sits in house 6, and this point is read from that. [BPHS 24, v. 69]
+> **In daily life:** For example, small troubles may collect and feel like heavy strain.
+> **What it can reduce or delay:** This can slow your work and add to tiredness.
+> **What you can do:** Prepare a cushion fund and a side line for slow months. You can list dues and deadlines in one place and meet them on time. If a dispute arises, you can keep written records and handle it calmly.
+> **What improves it over time:** With steady effort, the matters of this house grow firmer year by year.
+> Your choices and habits play a large part in the direction this area takes.
+
 
 Based on: lord of the house of self in the house of fortune, as seen earlier; your habits; house of self: Sarvashtakavarga strength; house of service and routine: Sarvashtakavarga strength.
 
@@ -93,8 +143,48 @@ Based on: lord of the house of self in the house of fortune, as seen earlier; yo
 <!-- section: question_1 -->
 
 Go ahead with business, on one condition: extra preparation and patience (Jupiter in the house of wealth). Keep building the skill (Jupiter is weaker in the D10 chart). What helps here: Trade in wood or stone is named, with a livelihood that rises and falls; The same mutual angle or trine between the two padas helps harmony with the partner. What holds it back: A house that its own lord does not aspect gets less support, so its matters need closer attention.
+> **What is weak:** Keep building the skill (Jupiter is weaker in the D10 chart).
+> **Why the chart says so:** This point comes from the calculation of the planetary positions in your chart.
+> **In daily life:** For example, an early success may need extra care to keep.
+> **What it can reduce or delay:** This can delay the point where the result becomes steady.
+> **What you can do:** You can build one work skill through regular practice. You can review your progress once a month and choose the next step.
+> **What improves it over time:** As practice and experience grow, this side steadily becomes stronger.
+> One small step taken today lays the ground for later progress.
+
+> **What is weak:** A house that its own lord does not aspect gets less support, so its matters need closer attention.
+> **Why the chart says so:** A birth combination in the classical texts asks for more care with job and professional duties. [BPHS 11, v. 14-16]
+> **In daily life:** For example, your duties may grow while recognition comes later.
+> **What it can reduce or delay:** This can ask for more effort before position and security arrive.
+> **What you can do:** You can build one work skill through regular practice. You can review your progress once a month and choose the next step.
+> **What improves it over time:** As practice and experience grow, this side steadily becomes stronger.
+> Your sincere effort is the most reliable strength that you have.
+
 
 You can act on business with ease during January 2015 - May 2032 [continues], running now. Work reads as one to go carefully in Saturn Mahadasha – Mercury Antardasha (March 2026 - November 2028); do not rest a large expansion on a window inside it.
+> **What is weak:** Gains may appear early and then give way to worry, stalled work and anxious thought.
+> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and rules house 1, and this point is read from that. [BPHS 57, v. 8-15]
+> **In daily life:** For example, a small slip in a message or an account may cause confusion later.
+> **What it can reduce or delay:** This can reduce the clarity of your agreements and dealings.
+> **What you can do:** Bank early gains and keep a written worry list to tackle once a week. You can keep important dealings in writing and check them a second time. You can study for half an hour a day to keep your skill sharp.
+> **What improves it over time:** As this period moves on, experience builds up and the next stage gets easier.
+> Keep taking steady steps, because work done consistently stays with you.
+
+> **What is weak:** Saturn-Mercury: ventures fail in the middle and last parts.
+> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and rules house 1, and this point is read from that. [BPHS 57, v. 12-14.5]
+> **In daily life:** For example, earnings may be fair and yet little stays with you.
+> **What it can reduce or delay:** This can slow the building of savings and financial safety.
+> **What you can do:** You can hear the view of an experienced person before you decide. You can set aside a reserve that covers a few months of expenses.
+> **What improves it over time:** The situation eases as this phase moves on and your experience grows.
+> Patience and regularity can carry you through this phase with more ability.
+
+> **What is weak:** In Saturn's main period, plan for possible losses in farming or property and for staff leaving.
+> **Why the chart says so:** In your chart Mercury, lord of this period, sits in house 9 and rules house 1, and this point is read from that. [Phaladeepika 19, v. 13]
+> **In daily life:** For example, an expected gain may arrive later than the planned date.
+> **What it can reduce or delay:** This can keep the growth of earnings slow and uneven.
+> **What you can do:** You can hear the view of an experienced person before you decide. You can build one work skill through regular practice.
+> **What improves it over time:** The situation eases as this phase moves on and your experience grows.
+> Patience and regularity can carry you through this phase with more ability.
+
 
 The advice below is meant for your position - Farming; a goal of Business start, Health and fitness (Jupiter, lord of your house of partnership, in the house of wealth). Put partner, partnerships and agreements to work as you go ahead (Jupiter, lord of your house of partnership, in the house of wealth); this plan asks you to watch income, friends and wishes fulfilled closely (Mars, lord of your house of gains, in the house of fortune); some things will work in this stretch and others will have to wait (Saturn Mahadasha – Mercury Antardasha).
 

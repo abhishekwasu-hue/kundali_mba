@@ -5,6 +5,7 @@ import '../../charts/doc_chart.dart';
 import '../../names.dart';
 import '../../state.dart';
 import '../../widgets/common.dart';
+import '../../widgets/factor_card.dart';
 import '../pages.dart';
 import 'common.dart';
 import 'reports.dart';
@@ -263,26 +264,31 @@ class DocBlock extends StatelessWidget {
         return Text('${block['text']}');
       case 'rule':
         return _rule(context, block);
+      case 'factor':
+        return FactorCardView(card: block);
       case 'claim':
         final (mark, label) = switch (block['status']) {
           'met' => ('✓', l.dpMet),
           'partly' => ('±', l.dpPartly),
           _ => ('!', l.dpNotMet),
         };
+        // the order of a domain: verdict, strengths, weak points each with its card
         return Panel(
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              Text('$mark $label', style: context.text.labelMedium),
+              Text('$mark ${block['label'] ?? label}', style: context.text.labelMedium),
               Text('${block['title']}', style: context.text.titleSmall),
+              const SizedBox(height: 8),
+              Text('${l.dpNet}: ${block['net']}', style: context.text.titleSmall),
+              for (final line in block['notes'] as List? ?? const []) Text('$line'),
               for (final (name, rules) in [(l.dpSupports, block['for']), (l.dpWeakens, block['against'])]) ...[
                 const SizedBox(height: 8),
                 Text(name, style: context.text.labelLarge),
                 if ((rules as List).isEmpty) const Text('-'),
-                for (final r in rules.cast<Map<String, dynamic>>()) _rule(context, r),
+                for (final r in rules.cast<Map<String, dynamic>>())
+                  r['type'] == 'factor' ? FactorCardView(card: r) : _rule(context, r),
               ],
-              const SizedBox(height: 8),
-              Text('${l.dpNet}: ${block['net']}', style: context.text.titleSmall),
             ],
           ),
         );

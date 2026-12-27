@@ -113,7 +113,7 @@ summary:
   maha: {mr: "{name} {end} पर्यंत चालू आहे.", hi: "{name} {end} तक चल रही है।", en: "The {name} runs until {end}."}
   antar: {mr: "तिच्यातील {name} {end} रोजी संपेल.", hi: "इसके भीतर की {name} {end} को पूरी होगी।", en: "Inside it, the {name} ends on {end}."}
   praty: {mr: "सध्याची {name} {end} पर्यंत आहे.", hi: "मौजूदा {name} {end} तक है।", en: "The present {name} lasts until {end}."}
-  no_dasha: {mr: "दशेच्या तारखांसाठी जन्मवेळ लागते.", hi: "दशा की तारीखों के लिए जन्म समय चाहिए।", en: "Dasha dates need a birth time."}
+  no_dasha: {mr: "दशेच्या अचूक तारखा काढण्यासाठी नेमकी जन्मवेळ लागते.", hi: "दशा की तारीखों के लिए जन्म समय चाहिए।", en: "Dasha dates need a birth time."}
   window: {mr: "पुढील लक्ष देण्याजोगा अनुकूल टप्पा {matter} या विषयासाठी आहे: {periods}.", hi: "अगला ध्यान देने योग्य अनुकूल दौर {matter} के लिए है: {periods}।", en: "The next favourable stretch to note is for {matter}: {periods}."}
   window_running: {mr: "{matter} या विषयासाठीचा अनुकूल टप्पा आधीच सुरू झाला आहे आणि अजून चालू आहे: {periods}.", hi: "{matter} के लिए अनुकूल दौर पहले ही शुरू हो चुका है और अभी जारी है: {periods}।", en: "A favourable stretch for {matter} has already begun and is still on: {periods}."}
   window_provisional: {mr: "जन्मवेळ माहीत नसल्याने हा काळ फक्त गोचरावरून घेतलेला तात्पुरता अंदाज आहे.", hi: "जन्म समय न होने से यह अवधि केवल गोचर से लिया गया अस्थायी अनुमान है।", en: "Without a birth time this is a provisional reading from transits alone."}
@@ -158,7 +158,7 @@ doshas:
     jupiter_conjunct: {mr: "गुरू मंगळासोबत आहे", hi: "गुरु मंगल के साथ है", en: "Jupiter is with Mars"}
     jupiter_aspect: {mr: "गुरूची मंगळावर दृष्टी आहे", hi: "गुरु की मंगल पर दृष्टि है", en: "Jupiter aspects Mars"}
     moon_conjunct: {mr: "चंद्र मंगळासोबत आहे", hi: "चंद्र मंगल के साथ है", en: "the Moon is with Mars"}
-  rule: {mr: "निरसनाचा नियम: {rules}.", hi: "निरसन का नियम: {rules}।", en: "Cancelling rule: {rules}."}
+  rule: {mr: "या कुंडलीत लागू होणारा निरसनाचा नियम: {rules}.", hi: "इस कुंडली में लागू होने वाला निरसन का नियम: {rules}।", en: "The cancelling rule that applies here: {rules}."}
   rule_source: {mr: "हे निरसन-नियम परंपरेत प्रचलित आहेत; त्यांचा आधार दुय्यम ग्रंथांत आढळतो.", hi: "ये निरसन नियम परंपरा में प्रचलित हैं; इनका आधार द्वितीयक ग्रंथों में मिलता है।", en: "These cancelling rules are a widely followed tradition known from secondary sources."}
   cancelled_ref: {mr: "{ref} दिसणारी स्थिती निरस्त मानली जाते: {rules}.", hi: "{ref} दिखने वाली स्थिति निरस्त मानी जाती है: {rules}।", en: "{ref}, the placement is treated as cancelled: {rules}."}
   no_lagna: {mr: "जन्मवेळ माहीत नसल्याने लग्नापासूनची तपासणी केलेली नाही; हा निष्कर्ष फक्त चंद्र आणि शुक्रापासूनचा आहे.", hi: "जन्म समय पता न होने से लग्न से जाँच नहीं की गई; यह निष्कर्ष केवल चंद्र और शुक्र से है।", en: "Without a birth time the lagna is not checked; this result is from the Moon and Venus only."}
@@ -199,8 +199,8 @@ birth_time:
     sade_sati: {mr: "साडेसाती", hi: "साढ़ेसाती", en: "Sade Sati"}
     timing: {mr: "काळाचे अंदाज", hi: "समय के अनुमान", en: "timing"}
   near_sunrise: {mr: "जन्म सूर्योदयाच्या जवळचा आहे, त्यामुळे वार आणि लग्न नीट पडताळा.", hi: "जन्म सूर्योदय के पास का है, इसलिए वार और लग्न ध्यान से जाँचें।", en: "The birth was close to sunrise, so the weekday and lagna deserve a second look."}
-  near_sunset: {mr: "जन्म सूर्यास्ताच्या जवळचा आहे.", hi: "जन्म सूर्यास्त के पास का है।", en: "The birth was close to sunset."}
-  edge: {mr: "लग्न राशीच्या सीमेजवळ आहे.", hi: "लग्न राशि की सीमा के पास है।", en: "The lagna lies close to the edge of its sign."}
+  near_sunset: {mr: "जन्म सूर्यास्ताच्या जवळचा आहे, म्हणून जन्मवेळ एकदा पडताळून पाहा.", hi: "जन्म सूर्यास्त के पास का है, इसलिए जन्म समय एक बार जाँच लें।", en: "The birth was close to sunset, so please confirm the birth time once."}
+  edge: {mr: "लग्न राशीच्या सीमेजवळ आहे, म्हणून जन्मवेळ एकदा पडताळून पाहा.", hi: "लग्न राशि की सीमा के पास है, इसलिए जन्म समय एक बार जाँच लें।", en: "The lagna lies close to the edge of its sign, so please confirm the birth time once."}
 yogas:
   strength:
     strong: {mr: "प्रबळ", hi: "प्रबल", en: "strong"}
@@ -255,9 +255,9 @@ remedies:
     weak: {mr: "{p}: कुंडलीत आधार हवा असलेला ग्रह", hi: "{p}: कुंडली में सहारा चाहने वाला ग्रह", en: "{p}: a planet in your chart that needs support"}
   mantra: {mr: "पारंपरिक मंत्र \"{mantra}\" हा ११ किंवा १०८ वेळा जपता येतो.", hi: "पारंपरिक मंत्र \"{mantra}\" का ११ या १०८ बार जप किया जा सकता है।", en: "The traditional mantra \"{mantra}\" may be repeated 11 or 108 times."}
   stotra: {mr: "स्तोत्र म्हणून {stotra} निवडता येते.", hi: "स्तोत्र के रूप में {stotra} चुना जा सकता है।", en: "As a hymn, {stotra} may be chosen."}
-  daan: {mr: "{day}ी गरजूंना {grain} देऊ शकता.", hi: "{day} को ज़रूरतमंद को {grain} दे सकते हैं।", en: "On {day} you may give {grain} to someone in need."}
+  daan: {mr: "इच्छा असल्यास तुम्ही {day}ी गरजूंना {grain} देऊ शकता.", hi: "{day} को ज़रूरतमंद को {grain} दे सकते हैं।", en: "On {day} you may give {grain} to someone in need."}
   seva: {mr: "सेवा म्हणून {seva}.", hi: "सेवा के रूप में {seva}।", en: "As service, {seva}."}
-  routine: {mr: "सोबत {routine}.", hi: "साथ ही {routine}।", en: "Alongside this, {routine}."}
+  routine: {mr: "या साधनेसोबत तुम्ही हा सरावही ठेवू शकता: {routine}.", hi: "साथ ही {routine}।", en: "Alongside this, {routine}."}
   fast: {mr: "इच्छा असल्यास {day}ी हलका उपवास ऐच्छिक आहे.", hi: "इच्छा हो तो {day} को हल्का उपवास वैकल्पिक है।", en: "A light fast on {day} is optional, if you wish."}
   fast_note: {mr: "उपवास फक्त तब्येत अनुमती देत असेल तरच करा; मुले, गर्भवती महिला आणि औषधे सुरू असलेल्यांनी डॉक्टरांच्या सल्ल्याशिवाय करू नये.", hi: "उपवास तभी रखें जब सेहत अनुमति दे; बच्चे, गर्भवती महिलाएँ और दवा ले रहे लोग डॉक्टर की सलाह के बिना न रखें।", en: "Fast only if your health allows; children, pregnant women and anyone on medication should not fast without a doctor's advice."}
   footer: {mr: "ही पारंपरिक साधना चिंतन आणि शिस्तीसाठी आहे. ती ऐच्छिक आहे आणि तिच्यातून कोणत्याही फलाचे आश्वासन नाही. ती वैद्यकीय, कायदेशीर किंवा आर्थिक सल्ल्याची जागा घेत नाही.", hi: "ये पारंपरिक साधनाएँ चिंतन और अनुशासन के लिए हैं। ये वैकल्पिक हैं और किसी फल का वादा नहीं करतीं। ये चिकित्सा, कानूनी या आर्थिक सलाह का विकल्प नहीं हैं।", en: "These are traditional practices for reflection and discipline. They are optional and promise no result. They do not replace medical, legal or financial advice."}

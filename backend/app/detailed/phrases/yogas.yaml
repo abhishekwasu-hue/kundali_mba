@@ -27,7 +27,7 @@ birth_unknown: {mr: "जन्मवेळ अज्ञात असल्या
 kalsarpa: {mr: "कालसर्प स्थिती", hi: "कालसर्प स्थिति", en: "Kalsarpa position"}
 ks_full: {mr: "सर्व सात ग्रह राहू-केतूच्या एका बाजूला आहेत. ही नंतरच्या परंपरेची संकल्पना आहे; प्राचीन ग्रंथांत नाही.", hi: "सातों ग्रह राहु-केतु की एक ओर हैं। यह बाद की परंपरा की अवधारणा है; प्राचीन ग्रंथों में नहीं।", en: "All seven planets lie on one side of Rahu and Ketu. This is a later-tradition idea, not found in the early texts."}
 ks_partial: {mr: "बहुतेक ग्रह राहू-केतूच्या एका बाजूला आहेत (अंशतः). ही नंतरच्या परंपरेची संकल्पना आहे.", hi: "अधिकतर ग्रह राहु-केतु की एक ओर हैं (आंशिक)। यह बाद की परंपरा की अवधारणा है।", en: "Most planets lie on one side of Rahu and Ketu (partial). This is a later-tradition idea."}
-ks_not_present: {mr: "ही स्थिती तुमच्या कुंडलीत नाही.", hi: "यह स्थिति आपकी कुंडली में नहीं है।", en: "This position is not in your chart."}
+ks_not_present: {mr: "ही स्थिती तुमच्या कुंडलीत तयार होत नाही.", hi: "यह स्थिति आपकी कुंडली में नहीं है।", en: "This position is not in your chart."}
 ks_unknown: {mr: "जन्मवेळ अज्ञात असल्याने ठरवता आले नाही.", hi: "जन्म-समय अज्ञात होने से तय नहीं हो सका।", en: "Not decided, as the birth time is unknown."}
 birth: {mr: "जन्मवेळचे विशेष योग", hi: "जन्म-समय के विशेष योग", en: "Special conditions at birth"}
 birth_note: {mr: "या स्थिती ग्रंथात शांती विधींसह सांगितल्या आहेत. त्या भीतीचे कारण नाहीत.", hi: "ये स्थितियाँ ग्रंथ में शांति-विधि के साथ बताई गई हैं; ये भय का कारण नहीं हैं।", en: "The text lists these with peace rites. They are not a cause for worry."}

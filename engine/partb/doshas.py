@@ -75,3 +75,7 @@ def kalsarpa(chart: Chart, settings: PartBSettings | None = None) -> KalsarpaSta
     ]
     same = stable([(r.status, r.direction, r.outside) for r in results])
     return results[0] if same else KalsarpaStatement(status=None, basis=settings.kalsarpa.basis)
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = ("c.mangal.present", "c.mangal.present_cancelled", "c.kalsarpa.full", "c.kalsarpa.partial")

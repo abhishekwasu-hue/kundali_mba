@@ -1,0 +1,589 @@
+# Sentences of the personality chapter (backend/karma/chapter.py). Our own wording.
+h.lagna:
+  mr: तुमचे लग्न आणि लग्नेश
+  hi: आपका लग्न और लग्नेश
+  en: Your rising sign and its lord
+h.nakshatra:
+  mr: लग्न नक्षत्र आणि चरण
+  hi: लग्न नक्षत्र और चरण
+  en: Your rising star and its quarter
+h.moon:
+  mr: 'तुमचे मन : चंद्र'
+  hi: 'आपका मन : चंद्रमा'
+  en: 'Your mind: the Moon'
+h.sun_ak:
+  mr: सूर्य, आत्मकारक आणि कारकांश
+  hi: सूर्य, आत्मकारक और कारकांश
+  en: Your Sun and your soul planet
+h.lagna_planets:
+  mr: लग्नातील आणि लग्नावर दृष्टी टाकणारे ग्रह
+  hi: लग्न में बैठे और लग्न को देखने वाले ग्रह
+  en: Planets on your rising sign
+h.special:
+  mr: स्वभाव घडवणाऱ्या विशेष स्थिती
+  hi: स्वभाव गढ़ने वाली विशेष स्थितियाँ
+  en: Special conditions that shape your temperament
+h.d9:
+  mr: 'अंतरंग स्वभाव : नवांश'
+  hi: 'भीतरी स्वभाव : नवांश'
+  en: 'Your inner nature: the navamsa chart'
+h.arudha:
+  mr: जग तुम्हाला कसे पाहते
+  hi: दुनिया आपको कैसे देखती है
+  en: How the world sees you
+h.panchang:
+  mr: जन्मवेळचे पंचांग
+  hi: जन्म के समय का पंचांग
+  en: The calendar of your birth moment
+h.synthesis:
+  mr: तुमच्या स्वभावाचा सारांश
+  hi: आपके स्वभाव का सार
+  en: Your nature put together
+h.manage:
+  mr: सांभाळण्यासारखे स्वभावाचे पैलू
+  hi: सँभालने योग्य स्वभाव के पहलू
+  en: Sides of your nature to manage
+h.forward:
+  mr: पुढे कसे जायचे
+  hi: आगे कैसे बढ़ें
+  en: How to move forward
+h.experience:
+  mr: वाढता अनुभव आणि वय
+  hi: बढ़ता अनुभव और उम्र
+  en: Growing experience and age
+t.strengths:
+  mr: मुख्य बलस्थाने
+  hi: मुख्य ताक़तें
+  en: Core strengths
+t.work:
+  mr: कामाची पद्धत
+  hi: काम करने का ढंग
+  en: Working style
+t.decision:
+  mr: निर्णय घेण्याची पद्धत
+  hi: निर्णय लेने का ढंग
+  en: Decision style
+t.stress:
+  mr: ताणातील प्रतिसाद
+  hi: तनाव में प्रतिक्रिया
+  en: Response to stress
+t.relationship:
+  mr: नात्यांची पद्धत
+  hi: रिश्तों का ढंग
+  en: Relationship style
+t.learning:
+  mr: शिकण्याची पद्धत
+  hi: सीखने का ढंग
+  en: Learning style
+t.money:
+  mr: पैशाकडे पाहण्याची दृष्टी
+  hi: पैसे के प्रति रवैया
+  en: Money attitude
+tendency:
+  mr: चार्टमधील एकाच घटकावर हे आधारित आहे, म्हणून याला फक्त एक कल समजा.
+  hi: यह कुंडली के एक ही कारक पर आधारित है, इसलिए इसे केवल एक झुकाव मानें।
+  en: This rests on a single factor in your chart, so treat it only as a tendency.
+no_time:
+  mr: जन्मवेळ माहीत नसल्यामुळे "{part}" हा लग्नावर अवलंबून असलेला भाग तपासलेला नाही. अचूक वेळ मिळाल्यास तो पाहता येईल.
+  hi: जन्म-समय ज्ञात न होने से "{part}" नाम का लग्न पर निर्भर भाग नहीं जाँचा गया। सही समय मिलने पर इसे देखा जा सकता है।
+  en: Your birth time is not known, so "{part}", which depends on the rising sign, has not been judged. It can be read once the exact time is found.
+time_moon:
+  mr: जन्मवेळ निश्चित नसल्याने चंद्राशी संबंधित निरीक्षणे तात्पुरती समजा.
+  hi: जन्म-समय निश्चित न होने से चंद्रमा से जुड़ी बातें अस्थायी मानें।
+  en: As the birth time is not certain, treat the statements about your Moon as provisional.
+contradicted:
+  mr: मात्र तुम्ही {system} ही व्यवस्था आधीच पाळता असे सांगितले आहे, त्यामुळे हे ग्रंथातील विधान तुमच्याबाबत तसेच लागू होईल असे नाही; तुमचा स्वतःचा अनुभव अधिक महत्त्वाचा आहे.
+  hi: लेकिन आपने बताया है कि आप {system} की व्यवस्था पहले से निभाते हैं, इसलिए ग्रंथ की यह बात आप पर वैसी ही लागू हो, यह ज़रूरी नहीं; आपका अपना अनुभव अधिक मायने रखता है।
+  en: However, you told us you already keep {system}, so this classical statement need not hold for you as written; your own record counts for more.
+works.Phaladeepika:
+  mr: फलदीपिका
+  hi: फलदीपिका
+  en: Phaladeepika
+works.Brihat Jataka:
+  mr: बृहज्जातक
+  hi: बृहज्जातक
+  en: Brihat Jataka
+works.Saravali:
+  mr: सारावली
+  hi: सारावली
+  en: Saravali
+works.BPHS:
+  mr: बृहत् पाराशर होरा शास्त्र
+  hi: बृहत् पाराशर होरा शास्त्र
+  en: BPHS
+works.Brihat Samhita:
+  mr: बृहत्संहिता
+  hi: बृहत्संहिता
+  en: Brihat Samhita
+works.Jataka Parijata:
+  mr: जातक पारिजात
+  hi: जातक पारिजात
+  en: Jataka Parijata
+f.lagna_sign:
+  mr: तुमचे लग्न, म्हणजे जन्मवेळी पूर्वेला उगवणारी रास, {sign} आहे; तिचा स्वामी {planet} असल्याने {quality} तुमच्या वागण्याचा सूर ठरवतात.
+  hi: आपका लग्न, यानी जन्म के समय पूर्व में उगती राशि, {sign} है; इसका स्वामी {planet} है, इसलिए {quality} आपके व्यवहार का सुर तय करते हैं।
+  en: Your lagna, the sign rising in the east at birth, is {sign}; its ruler is {planet}, so your way of acting leans on {quality}.
+f.strength.strong:
+  mr: गणनेनुसार {planet} बलवान आहे, म्हणून {theme} या बाबतीत {quality} तुम्हाला सहज वापरता येतात.
+  hi: गणना के अनुसार {planet} बलवान है, इसलिए {theme} के मामलों में {quality} आपको सहज मिलते हैं।
+  en: By calculation {planet} is strong, so you can readily draw on {quality} in matters of {theme}.
+f.strength.moderate:
+  mr: गणनेनुसार {planet} मध्यम बळाचा आहे, म्हणून {theme} या बाबतीत {quality} सरावाने अधिक चांगले उमटतात.
+  hi: गणना के अनुसार {planet} मध्यम बल का है, इसलिए {theme} के मामलों में {quality} अभ्यास से बेहतर उभरते हैं।
+  en: By calculation {planet} has middling strength, so practice brings out {quality} in matters of {theme}.
+f.dignity:
+  mr: 'राशीच्या दृष्टीने {planet} ची स्थिती “{dignity}” अशी आहे, म्हणजे ती रास {quality} यांना {effect}.'
+  hi: 'राशि के हिसाब से {planet} की स्थिति “{dignity}” है, यानी वह राशि {quality} को {effect}।'
+  en: 'By its sign, {planet} is placed as "{dignity}": where {quality} are concerned, that sign {effect}.'
+eff.exalted:
+  mr: सर्वात जास्त आधार देते
+  hi: सबसे अधिक सहारा देती है
+  en: supports it the most
+eff.moolatrikona:
+  mr: भक्कम आधार देते
+  hi: मज़बूत सहारा देती है
+  en: supports it firmly
+eff.own:
+  mr: स्वतःचे घर म्हणून आधार देते
+  hi: अपने घर की तरह सहारा देती है
+  en: supports it as its own home
+eff.friend:
+  mr: मित्राच्या घरासारखा आधार देते
+  hi: मित्र के घर जैसा सहारा देती है
+  en: supports it like a friend's house
+eff.neutral:
+  mr: विशेष मदत किंवा अडथळा देत नाही
+  hi: न विशेष मदद देती है न रुकावट
+  en: neither helps nor hinders it much
+eff.enemy:
+  mr: थोडा कमी आधार देते, म्हणून अधिक प्रयत्न लागतात
+  hi: कम सहारा देती है, इसलिए अधिक प्रयास लगता है
+  en: gives less support, so it asks for more effort
+eff.debilitated:
+  mr: सर्वात कमी आधार देते, म्हणून सराव आणि संयम लागतो
+  hi: सबसे कम सहारा देती है, इसलिए अभ्यास और धैर्य चाहिए
+  en: gives the least support, so practice and patience are needed
+f.sign:
+  mr: '{planet} {sign} राशीत आहे.'
+  hi: '{planet} {sign} राशि में है।'
+  en: '{planet} stands in the sign {sign}.'
+f.house:
+  mr: '{planet} कुंडलीतील {house}व्या भावात आहे, म्हणून {theme} या बाबतीत {quality} सक्रिय राहतात.'
+  hi: '{planet} कुंडली के {house}वें भाव में है, इसलिए {theme} के मामलों में {quality} सक्रिय रहते हैं।'
+  en: '{planet} sits in house {house} of your chart, so you bring {quality} to matters of {theme}.'
+f.aspect:
+  mr: '{planet} लग्नावर दृष्टी टाकतो, म्हणून तुमच्या वागण्यात {quality} मिसळलेले दिसतात.'
+  hi: '{planet} लग्न को देखता है, इसलिए आपके व्यवहार में {quality} घुले दिखते हैं।'
+  en: '{planet} looks at your rising sign, so your behaviour carries a mix of {quality}.'
+f.lord_in:
+  mr: '{planet} हा {house}व्या भावाचा स्वामी {placed}व्या भावात आहे, म्हणून त्या विषयात {placed_theme} यांच्या माध्यमातून {quality} कामी येतात.'
+  hi: '{house}वें भाव का स्वामी {planet} {placed}वें भाव में है, इसलिए उस विषय में {placed_theme} के रास्ते {quality} काम आते हैं।'
+  en: '{planet}, ruler of your house {house}, sits in house {placed}, so you bring {quality} to that matter through {placed_theme}.'
+f.combust:
+  mr: '{planet} अस्त आहे (सूर्याच्या फार जवळ), म्हणून {theme} या बाबतीतले निर्णय लिहिलेल्या माहितीवर घेणे चांगले.'
+  hi: '{planet} अस्त है (सूर्य के बहुत पास), इसलिए {theme} के फ़ैसले लिखी हुई जानकारी पर लेना अच्छा है।'
+  en: '{planet} is combust, very close to the Sun, so decisions about {theme} are best made on written data.'
+f.war_lost:
+  mr: '{planet} ग्रहयुद्धात, म्हणजे दुसऱ्या ग्रहाच्या अगदी जवळच्या स्पर्धेत, मागे पडला आहे. यात {risk} ही जोखीम असते; {way} हा चांगला मार्ग ठरतो.'
+  hi: '{planet} ग्रह-युद्ध में, यानी दूसरे ग्रह के बेहद पास की होड़ में, पीछे रह गया है। इसमें {risk} का जोखिम रहता है; {way} अच्छा रास्ता है।'
+  en: '{planet} has lost a planetary war, a very close contest with another planet. The risk lies in {risk}; the better way is {way}.'
+f.war_won:
+  mr: या स्पर्धेत {planet} पुढे आहे, म्हणून त्याचा मार्ग, म्हणजे {way}, तुम्हाला यश देऊ शकतो.
+  hi: इस होड़ में {planet} आगे है, इसलिए उसका रास्ता, यानी {way}, आपको सफलता दे सकता है।
+  en: '{planet} came out ahead, so its way, {way}, can bring you success.'
+f.debilitated:
+  mr: '{planet} नीच राशीत आहे (सर्वात कमी आधार), म्हणून {theme} या बाबतीत {quality} यांना अधिक सराव लागतो.'
+  hi: '{planet} नीच राशि में है (सबसे कम सहारा), इसलिए {theme} के मामलों में {quality} को अधिक अभ्यास चाहिए।'
+  en: '{planet} is debilitated, in its least supportive sign, so {quality} may need more practice in matters of {theme}.'
+f.weak:
+  mr: यासाठीचे सविस्तर मार्गदर्शन सांभाळायच्या स्वभावाच्या पैलूंमध्ये दिले आहे.
+  hi: इसका पूरा मार्गदर्शन स्वभाव के सँभालने योग्य पहलुओं में दिया गया है।
+  en: The full guidance for this is given under the sides of your nature to manage.
+f.vargottama:
+  mr: '{planet} जन्मकुंडली आणि नवांशात एकाच राशीत (वर्गोत्तम) आहे, म्हणून {theme} या बाबतीत {quality} स्थिरपणे दिसतात.'
+  hi: '{planet} जन्मकुंडली और नवांश में एक ही राशि में (वर्गोत्तम) है, इसलिए {theme} के मामलों में {quality} स्थिर दिखते हैं।'
+  en: '{planet} holds the same sign in the birth chart and the navamsa (vargottama), so you show {quality} steadily in matters of {theme}.'
+f.lagna_vargottama:
+  mr: तुमचे लग्न दोन्ही कुंडल्यांत एकाच राशीत आहे, म्हणजे बाहेरचे वागणे आणि आतला स्वभाव जुळतात.
+  hi: आपका लग्न दोनों कुंडलियों में एक ही राशि में है, यानी बाहरी व्यवहार और भीतरी स्वभाव मेल खाते हैं।
+  en: Your lagna holds one sign in both charts, so your outer manner and inner nature agree.
+f.neecha:
+  mr: '{planet} चा नीच दोष भंग होतो (नीचभंग): {theme} या बाबतीत सुरुवातीच्या अडचणीनंतर अनुभवातून प्रगतीची ही खूण आहे.'
+  hi: '{planet} का नीच दोष भंग होता है (नीचभंग): {theme} के मामलों में शुरुआती अड़चन के बाद अनुभव से प्रगति का यह संकेत है।'
+  en: '{planet} is debilitated but the weakness is cancelled (neecha bhanga), a sign of growth through experience in matters of {theme}.'
+f.parivartana:
+  mr: '{a} आणि {b} यांनी एकमेकांच्या राशी घेतल्या आहेत (परिवर्तन), म्हणून {theme_a} आणि {theme_b} एकमेकांशी जोडलेले राहतात.'
+  hi: '{a} और {b} ने एक-दूसरे की राशि ली है (परिवर्तन), इसलिए {theme_a} और {theme_b} आपस में जुड़े रहते हैं।'
+  en: '{a} and {b} have exchanged signs (parivartana), so {theme_a} stays linked with {theme_b}.'
+f.node:
+  mr: '{planet} कुंडलीच्या केंद्रात ({house}व्या भावात) आहे, म्हणून {quality} ही वृत्ती तुमच्या जीवनात ठळक राहते.'
+  hi: '{planet} कुंडली के केंद्र ({house}वें भाव) में है, इसलिए {quality} आपके जीवन में प्रमुख रहता है।'
+  en: '{planet} stands in an angle of the chart (house {house}), so {quality} is prominent in your life.'
+f.lagna_star:
+  mr: तुमचा लग्नबिंदू {star} नक्षत्राच्या {pada}व्या चरणात आहे; या नक्षत्राचा स्वामी {lord} असल्याने {quality} तुमच्या पहिल्या पावलांत दिसतात.
+  hi: आपका लग्नबिंदु {star} नक्षत्र के {pada}वें चरण में है; इसका स्वामी {lord} है, इसलिए {quality} आपके पहले कदमों में दिखते हैं।
+  en: Your rising point is in quarter {pada} of the star {star}, ruled by {lord}, so your first steps carry a touch of {quality}.
+f.moon_star:
+  mr: तुमचे जन्मनक्षत्र {star} आहे, चरण {pada}.
+  hi: आपका जन्म नक्षत्र {star} है, चरण {pada}।
+  en: Your birth star is {star}, quarter {pada}.
+nak_work:
+  mr: ग्रंथ या नक्षत्राशी {work} ही कामे जोडतो; ती सक्ती नसून कलाचा एक इशारा आहे.
+  hi: ग्रंथ इस नक्षत्र से {work} जैसे काम जोड़ता है; यह बंधन नहीं, रुझान का एक संकेत है।
+  en: The text links this star with {work}; take it as a hint of inclination, not a limit.
+f.paksha.shukla:
+  mr: जन्म वाढत्या चंद्रात (शुक्ल पक्षात) झाला आहे, म्हणून मन {lord_quality} यांच्या आधाराने नव्या गोष्टी स्वीकारू शकते.
+  hi: जन्म बढ़ते चंद्रमा (शुक्ल पक्ष) में हुआ है, इसलिए मन {lord_quality} के सहारे नई बातें अपना सकता है।
+  en: You were born under a growing Moon, so your mind may take up the new with support from {lord_quality}.
+f.paksha.krishna:
+  mr: जन्म कमी होत जाणाऱ्या चंद्रात (कृष्ण पक्षात) झाला आहे, म्हणून मन {lord_quality} यांच्या आधाराने आधी तपासून पाहू शकते.
+  hi: जन्म घटते चंद्रमा (कृष्ण पक्ष) में हुआ है, इसलिए मन {lord_quality} के सहारे पहले परख सकता है।
+  en: You were born under a waning Moon, so your mind may check things first with support from {lord_quality}.
+f.ak:
+  mr: '{planet} तुमचा आत्मकारक (सर्वाधिक अंश) आहे, म्हणून {quality} तुमच्या आत्म्याच्या ध्येयाशी जोडलेले आहेत.'
+  hi: '{planet} आपका आत्मकारक (सबसे अधिक अंश) है, इसलिए {quality} आपकी आत्मा के लक्ष्य से जुड़े हैं।'
+  en: '{planet} is your atmakaraka, the planet with most degrees, so your soul''s aim is tied to {quality}.'
+f.karakamsha:
+  mr: नवांशात आत्मकारक {sign} राशीत (कारकांश), तुमच्या मनातील ओढ
+  hi: नवांश में आत्मकारक {sign} राशि में (कारकांश), आपके मन की ललक
+  en: Your inner pull, read from the soul planet in {sign} in the navamsa
+f.arudha:
+  mr: आरूढ लग्न {sign} राशीत, {house}व्या भावात येते, म्हणून लोक तुम्हाला {theme} यांवरून ओळखण्याची शक्यता आहे.
+  hi: आरूढ़ लग्न {sign} राशि में, {house}वें भाव में आता है, इसलिए लोग आपको {theme} से पहचान सकते हैं।
+  en: Your arudha lagna falls in {sign}, house {house}, so others are likely to read you through {theme}.
+f.d9_lagna:
+  mr: नवांश लग्न {sign} आहे आणि त्याचा स्वामी {planet}, म्हणून वय वाढेल तसे {quality} तुमच्यात अधिक पक्के होतात.
+  hi: नवांश लग्न {sign} है और उसका स्वामी {planet}, इसलिए उम्र के साथ {quality} आपमें और पक्के होते हैं।
+  en: Your navamsa lagna is {sign}, ruled by {planet}, so maturity is likely to deepen {quality} in you.
+f.d9_planet:
+  mr: नवांशात {planet} {sign} राशीत आहे, म्हणून आतून {quality} यांवर {lord_quality} यांची छाप पडते.
+  hi: नवांश में {planet} {sign} राशि में है, इसलिए भीतर से {quality} पर {lord_quality} की छाप रहती है।
+  en: In the navamsa {planet} stands in {sign}, so inwardly your sense of {quality} takes colour from {lord_quality}.
+d9.own:
+  mr: ही त्याची स्वतःची रास असल्याने आतून त्याला आधार मिळतो.
+  hi: यह उसकी अपनी राशि है, इसलिए भीतर से उसे सहारा मिलता है।
+  en: It is its own sign there, so it has inner support.
+d9.exalted:
+  mr: ही त्याची उच्च रास असल्याने आतला आधार भक्कम आहे.
+  hi: यह उसकी उच्च राशि है, इसलिए भीतरी सहारा मज़बूत है।
+  en: It is exalted there, so the inner support is strong.
+d9.debilitated:
+  mr: ही त्याची नीच रास असल्याने आतला आत्मविश्वास सरावाने वाढवावा लागतो.
+  hi: यह उसकी नीच राशि है, इसलिए भीतरी भरोसा अभ्यास से बढ़ाना पड़ता है।
+  en: It is debilitated there, so inner confidence has to be built by practice.
+panchang:
+  mr: तुमचा जन्म {vara} रोजी, {tithi} तिथीला, {yoga} योग आणि {karana} करण असताना झाला.
+  hi: आपका जन्म {vara} को, {tithi} तिथि में, {yoga} योग और {karana} करण के समय हुआ।
+  en: You were born on {vara}, on the lunar day {tithi}, with the yoga {yoga} and the karana {karana}.
+none.lagna_planets:
+  mr: लग्नात ग्रह नाही आणि लग्नावर दृष्टीही नाही, म्हणून लग्नेशाचे गुण, म्हणजे {quality}, हाच वागण्याचा मुख्य आधार आहे.
+  hi: लग्न में कोई ग्रह नहीं और किसी की दृष्टि भी नहीं, इसलिए लग्नेश के गुण, यानी {quality}, व्यवहार का मुख्य आधार हैं।
+  en: No planet sits in or looks at your rising sign, so {quality}, through its ruler, is the main base of your manner.
+none.special:
+  mr: तुमच्या कुंडलीत अशी कोणतीही ठळक विशेष स्थिती आढळली नाही, त्यामुळे स्वभाव वरील मुख्य घटकांवरूनच समजावा.
+  hi: आपकी कुंडली में ऐसी कोई प्रमुख विशेष स्थिति नहीं मिली, इसलिए स्वभाव को ऊपर के मुख्य कारकों से ही समझें।
+  en: No marked special condition was found in your chart, so read your temperament from the main factors above.
+none.manage:
+  mr: स्वभावावर परिणाम करणाऱ्या ग्रहांत गणनेनुसार वेगळी कमतरता आढळली नाही; तरीही नियमित सराव उपयोगी ठरतो.
+  hi: स्वभाव पर असर डालने वाले ग्रहों में गणना से कोई अलग कमी नहीं मिली; फिर भी नियमित अभ्यास काम आता है।
+  en: The calculation found no separate weakness in the planets that shape your temperament; regular practice still helps.
+daily.lagna:
+  mr: उदाहरणार्थ, नवीन काम सुरू करताना {theme} या विषयांत {quality} आधी दिसतात.
+  hi: उदाहरण के लिए, नया काम शुरू करते समय {theme} में {quality} सबसे पहले दिखते हैं।
+  en: For example, when you start something new, you are likely to show {quality} first, often around {theme}.
+daily.moon:
+  mr: उदाहरणार्थ, {theme} याविषयी अनपेक्षित बातमी आल्यावर तुमच्या पहिल्या प्रतिक्रियेत {quality} यांचा प्रभाव पाहा.
+  hi: उदाहरण के लिए, {theme} से जुड़ी अचानक खबर पर अपनी पहली प्रतिक्रिया में {quality} का असर देखिए।
+  en: For example, notice the part {quality} plays in your first reaction to surprising news about {theme}.
+daily.sun_ak:
+  mr: उदाहरणार्थ, {theme} यांच्याशी जोडलेल्या कामात {quality} वापरायला मिळाले की समाधान वाढते का ते पाहा.
+  hi: उदाहरण के लिए, देखिए कि {theme} से जुड़े काम में {quality} का उपयोग होने पर संतोष बढ़ता है या नहीं।
+  en: For example, see whether work touching {theme} satisfies you more when it uses {quality}.
+daily.lagna_planets:
+  mr: उदाहरणार्थ, गटात {theme} यांची चर्चा होते तेव्हा लोकांना तुमच्यात {quality} जाणवू शकतात.
+  hi: उदाहरण के लिए, समूह में {theme} की बात हो तो लोग आपमें {quality} महसूस कर सकते हैं।
+  en: For example, when a group talks about {theme}, people may notice {quality} in you.
+daily.special:
+  mr: उदाहरणार्थ, {theme} याबाबत दबाव आला की {quality} तुमच्या वागण्यात उठून दिसू शकतात.
+  hi: उदाहरण के लिए, {theme} को लेकर दबाव आने पर {quality} आपके व्यवहार में उभर सकते हैं।
+  en: For example, under pressure about {theme}, you may see {quality} stand out in your behaviour.
+daily.d9:
+  mr: उदाहरणार्थ, {theme} यांच्या जबाबदाऱ्या वाढल्यावर {quality} हा आतला गुण अधिक दिसू लागतो.
+  hi: उदाहरण के लिए, {theme} की ज़िम्मेदारियाँ बढ़ने पर {quality} का भीतरी गुण अधिक दिखता है।
+  en: For example, as duties around {theme} grow, you may see more of the inner side of {quality}.
+daily.arudha:
+  mr: उदाहरणार्थ, पहिल्या भेटीत {theme} याविषयीच्या तुमच्या बोलण्यावरून लोक मत बनवू शकतात.
+  hi: उदाहरण के लिए, पहली मुलाक़ात में {theme} पर आपकी बातों से लोग राय बना सकते हैं।
+  en: For example, at a first meeting people may judge you by how you speak of {theme}.
+daily.strengths:
+  mr: उदाहरणार्थ, अवघड कामात आधी {theme} यांच्याशी जोडलेला {quality} हा आधार घ्या.
+  hi: उदाहरण के लिए, कठिन काम में पहले {theme} से जुड़ा {quality} का सहारा लीजिए।
+  en: For example, when a task is hard, draw first on {quality}, built through {theme}.
+daily.work:
+  mr: उदाहरणार्थ, {theme} यांच्याशी जोडलेले आणि {quality} वापरायला देणारे काम जास्त काळ टिकू शकते.
+  hi: उदाहरण के लिए, {theme} से जुड़ा और {quality} का उपयोग देने वाला काम ज़्यादा टिक सकता है।
+  en: For example, work linked with {theme} that uses {quality} is likely to hold you longer.
+daily.decision:
+  mr: उदाहरणार्थ, {theme} याबाबत खरेदी किंवा करार ठरवताना {quality} यांचा तुमच्यावर काय परिणाम होतो ते तपासा.
+  hi: उदाहरण के लिए, {theme} से जुड़ा सौदा तय करते समय जाँचिए कि {quality} आप पर क्या असर डालते हैं।
+  en: For example, before a purchase or agreement about {theme}, check how {quality} is steering you.
+daily.stress:
+  mr: उदाहरणार्थ, {theme} याबाबत ताण वाढल्यावर जेवण आणि बोलण्याचा सूर यांकडे लक्ष द्या; {quality} सांभाळायला हे मदत करते.
+  hi: उदाहरण के लिए, {theme} का तनाव बढ़े तो भोजन और बोलने के लहजे पर ध्यान दें; इससे {quality} सँभले रहते हैं।
+  en: For example, when strain rises around {theme}, watch your meals and tone to steady {quality}.
+daily.relationship:
+  mr: उदाहरणार्थ, {theme} यावरून घरात मतभेद झाल्यास {quality} कसे वागतात ते पाहा.
+  hi: उदाहरण के लिए, {theme} पर घर में मतभेद हो तो देखिए कि {quality} कैसे पेश आते हैं।
+  en: For example, notice what {quality} adds to a disagreement at home about {theme}.
+daily.learning:
+  mr: उदाहरणार्थ, नवीन कौशल्य शिकताना {theme} यांतील उदाहरणे घ्या आणि {quality} वापरा.
+  hi: उदाहरण के लिए, नया कौशल सीखते समय {theme} के उदाहरण लीजिए और {quality} का उपयोग कीजिए।
+  en: For example, learn a new skill through examples from {theme}, using {quality}.
+daily.money:
+  mr: उदाहरणार्थ, महिन्याचे खर्च आणि बचत ठरवताना {theme} याबाबत {quality} यांचा प्रभाव लक्षात घ्या.
+  hi: उदाहरण के लिए, महीने का खर्च और बचत तय करते समय {theme} के मामले में {quality} का असर ध्यान में रखें।
+  en: For example, when you plan the month, allow for the pull of {quality} on spending for {theme}.
+s.strengths:
+  mr: गणनेनुसार {list} हे बलवान आहेत, म्हणून {qualities} हे तुमच्या बळाचे आधार आहेत.
+  hi: गणना के अनुसार {list} बलवान हैं, इसलिए {qualities} आपकी ताक़त के आधार हैं।
+  en: By calculation {list} stand strong, so {qualities} form the base of your strength.
+s.strengths.none:
+  mr: कोणताही ग्रह स्पष्टपणे अति बलवान नाही, म्हणून तुमचे बळ सातत्यपूर्ण सराव आणि अनुभवातून घडते.
+  hi: कोई ग्रह साफ़ तौर पर बहुत बलवान नहीं है, इसलिए आपकी ताक़त लगातार अभ्यास और अनुभव से बनती है।
+  en: No single planet stands out as strong, so your strength is built through steady practice and experience.
+s.work:
+  mr: कामाच्या स्थानाचा स्वामी {planet} आहे, म्हणून कामात {quality} यांचा वाटा मोठा राहतो.
+  hi: कर्म भाव का स्वामी {planet} है, इसलिए काम में {quality} की बड़ी भूमिका रहती है।
+  en: The lord of your house of work is {planet}, which stands for {quality}; this plays a major part in how you work.
+s.decision:
+  mr: निर्णयात विश्लेषण (बुध) {a} या अनुभवांतून आणि मन (चंद्र) {b} या अनुभवांतून भाग घेते.
+  hi: फ़ैसलों में विश्लेषण (बुध) {a} के अनुभव से और मन (चंद्रमा) {b} के अनुभव से हिस्सा लेता है।
+  en: In your decisions, analysis (Mercury) draws on {a}, and feeling (the Moon) draws on {b}.
+s.decision.data:
+  mr: यांपैकी एक कमी बळाचा असल्याने {a} याबाबतचे महत्त्वाचे निर्णय लिहिलेल्या आकड्यांवर घ्या.
+  hi: इनमें से एक कम बल का है, इसलिए {a} के बड़े फ़ैसले लिखे आँकड़ों पर लें।
+  en: One of the two is weaker, so take big decisions about {a} from written figures.
+s.decision.ok:
+  mr: '{a} याबाबत माहिती तपासल्यानंतर तुम्ही बऱ्यापैकी आत्मविश्वासाने निर्णय घेऊ शकता.'
+  hi: '{a} के बारे में जानकारी जाँचकर आप काफ़ी भरोसे से फ़ैसला ले सकते हैं।'
+  en: About {a}, you can decide with fair confidence once the facts are checked.
+s.stress:
+  mr: ताणात तुमचे मन (चंद्र) {theme} या बाजूचा आधार घेऊन सावरू शकते.
+  hi: तनाव में आपका मन (चंद्रमा) {theme} का सहारा लेकर सँभल सकता है।
+  en: Under stress your mind, the Moon, can steady itself through {theme}.
+s.stress.strong:
+  mr: मन बलवान असल्याने {theme} याबाबतच्या धक्क्यातून तुम्ही लवकर सावरू शकता.
+  hi: मन बलवान होने से {theme} से जुड़े झटके से आप जल्दी सँभल सकते हैं।
+  en: With a strong Moon you can regain calm fairly soon after a jolt about {theme}.
+s.stress.care:
+  mr: त्यासाठी विश्रांती, ठरावीक दिनक्रम आणि {theme} याबाबत विश्वासू व्यक्तीशी बोलणे उपयोगी ठरते.
+  hi: इसके लिए आराम, तय दिनचर्या और {theme} के बारे में भरोसेमंद व्यक्ति से बात करना काम आता है।
+  en: Rest, a fixed routine and talking over {theme} with someone you trust help you do that.
+s.relationship:
+  mr: नात्यांत तुमच्या भावना महत्त्वाच्या ठरतात आणि जोडीदाराचे स्थान {theme} यांच्याशी जोडले जाते.
+  hi: रिश्तों में आपकी भावनाएँ अहम रहती हैं और जीवनसाथी का भाव {theme} से जुड़ता है।
+  en: In relationships your feelings matter, and partnership is tied to {theme}.
+s.learning:
+  mr: शिकण्यात बुध आणि गुरू सोबत {theme} या विषयांचा ओढा तुम्हाला मदत करतो.
+  hi: सीखने में बुध और गुरु के साथ {theme} की रुचि आपकी मदद करती है।
+  en: Along with Mercury and Jupiter, your pull towards {theme} shapes the way you learn.
+s.money:
+  mr: पैशाबाबत, साठवण {a} यांच्यातून आणि लाभ {b} यांच्यातून घडण्याची शक्यता असते.
+  hi: पैसे के मामले में बचत {a} के रास्ते और लाभ {b} के रास्ते बनते हैं।
+  en: With money, saving runs through {a}, and gains come through {b}.
+s.thin:
+  mr: जन्मवेळ निश्चित नसल्याने या भागासाठी पुरेसे घटक उपलब्ध नाहीत.
+  hi: जन्म-समय निश्चित न होने से इस भाग के लिए पर्याप्त कारक उपलब्ध नहीं हैं।
+  en: Without a birth time there are not enough factors to judge this part.
+forward.strong:
+  mr: पुढे जाताना {list} यांच्यामुळे मिळणारे {qualities} हे तुमचे खात्रीचे साधन आहेत; नवीन काम आधी यांच्या आधारावर आखा.
+  hi: आगे बढ़ते हुए {list} से मिलने वाले {qualities} आपके भरोसेमंद साधन हैं; नया काम पहले इन्हीं के सहारे बनाइए।
+  en: As you move forward, {qualities}, which come through {list}, are your surest tools; plan new work around them first.
+forward.plain:
+  mr: पुढे जाताना {theme} या बाबतीत लहान आणि नियमित पावलांनी प्रगती करा.
+  hi: आगे बढ़ते हुए {theme} के मामलों में छोटे और नियमित कदमों से प्रगति करें।
+  en: As you move forward, progress in small, regular steps in matters of {theme}.
+forward.record:
+  mr: तुम्ही सांगितलेला अनुभव तुमच्या बाजूने आहे; जे नियम कामी आले ते पुढेही पाळा आणि सध्याच्या पातळीपासून टप्प्याटप्प्याने वाढा.
+  hi: आपका बताया अनुभव आपके पक्ष में है; जो नियम काम आए उन्हें आगे भी निभाएँ और मौजूदा स्तर से चरण-दर-चरण बढ़ें।
+  en: The experience you described is on your side; keep the rules that worked and grow step by step from your current level.
+forward.build:
+  mr: '{theme} या बाबतीत ठरावीक दिनक्रम, लेखी नोंदी आणि विश्वासू मार्गदर्शक यांनी पाया भक्कम करा.'
+  hi: '{theme} के मामलों में तय दिनचर्या, लिखित रिकॉर्ड और भरोसेमंद मार्गदर्शक से नींव मज़बूत करें।'
+  en: Make the base firm in matters of {theme} with a fixed routine, written records and a trusted guide.
+k.years:
+  mr: तुम्ही या क्षेत्रात {value} वर्षांचा अनुभव असल्याचे सांगितले आहे.
+  hi: आपने इस क्षेत्र में {value} वर्षों का अनुभव बताया है।
+  en: You told us you have {value} years of experience in this field.
+k.results.good:
+  mr: आतापर्यंतचे निकाल चांगले राहिल्याचे तुम्ही सांगितले आहे.
+  hi: आपने बताया है कि अब तक के नतीजे अच्छे रहे हैं।
+  en: You told us your results so far have been good.
+k.results.mixed:
+  mr: आतापर्यंतचे निकाल संमिश्र राहिल्याचे तुम्ही सांगितले आहे.
+  hi: आपने बताया है कि अब तक के नतीजे मिले-जुले रहे हैं।
+  en: You told us your results so far have been mixed.
+k.results.poor:
+  mr: आतापर्यंतचे निकाल अपेक्षेपेक्षा कमी राहिल्याचे तुम्ही सांगितले आहे; त्यातून शिकलेले महत्त्वाचे आहे.
+  hi: आपने बताया है कि अब तक के नतीजे उम्मीद से कम रहे; उनसे सीखी बातें कीमती हैं।
+  en: You told us your results so far fell short; what you learnt from them is valuable.
+k.systems:
+  mr: 'तुम्ही या व्यवस्था आधीच पाळता: {list}.'
+  hi: 'आप ये व्यवस्थाएँ पहले से निभाते हैं: {list}।'
+  en: 'You already keep these systems in place: {list}.'
+k.hard.recovered_stronger:
+  mr: कठीण काळातून तुम्ही सावरून अधिक मजबूत झालात, हे तुमचे मोठे बळ आहे.
+  hi: कठिन समय से आप सँभलकर और मज़बूत हुए, यह आपकी बड़ी ताक़त है।
+  en: You came through hard times and grew stronger, which is a real strength.
+k.hard.recovered:
+  mr: कठीण काळातून तुम्ही सावरला आहात, हा अनुभव पुढे उपयोगी पडेल.
+  hi: कठिन समय से आप सँभल चुके हैं, यह अनुभव आगे काम आएगा।
+  en: You have recovered from hard times, and that experience will serve you.
+k.hard.still_recovering:
+  mr: तुम्ही अजून कठीण काळातून सावरत आहात; म्हणून घाई न करता पाया पुन्हा बांधणे योग्य.
+  hi: आप अभी कठिन समय से उबर रहे हैं; इसलिए बिना जल्दी के नींव फिर से बनाना ठीक है।
+  en: You are still recovering from a hard time, so rebuild your base without hurry.
+k.hard.none_yet:
+  mr: आतापर्यंत मोठा कठीण काळ आला नसल्याचे तुम्ही सांगितले आहे; आपत्कालीन तयारी आधीच ठेवा.
+  hi: आपने बताया है कि अब तक कोई कठिन दौर नहीं आया; आपातकाल की तैयारी पहले से रखें।
+  en: You told us no hard period has come yet, so keep some preparation ready in advance.
+x.start:
+  mr: '{period} {when} पासून सुरू होते; तोपर्यंत तुमच्याकडे साधारण {years} वर्षांचा अनुभव असेल.'
+  hi: '{period} {when} से शुरू होती है; तब तक आपके पास लगभग {years} वर्षों का अनुभव होगा।'
+  en: '{period} begins in {when}; by then you will have about {years} years of practice.'
+x.now:
+  mr: '{period} सध्या सुरू आहे; आज तुमच्याकडे साधारण {years} वर्षांचा अनुभव आहे.'
+  hi: '{period} अभी चल रही है; आज आपके पास लगभग {years} वर्षों का अनुभव है।'
+  en: '{period} is running now; today you have about {years} years of practice.'
+x.no_years:
+  mr: तुम्ही अनुभवाची वर्षे दिलेली नाहीत, म्हणून पुढील कालावधींसाठी अनुभव गृहीत धरलेला नाही.
+  hi: आपने अनुभव के वर्ष नहीं दिए, इसलिए आगे की अवधियों के लिए कोई अनुभव नहीं माना गया।
+  en: You have not given your years of experience, so none has been assumed for the coming periods.
+x.no_time:
+  mr: जन्मवेळ नसल्याने पुढील दशा-कालावधी दाखवलेले नाहीत.
+  hi: जन्म-समय न होने से आगे की दशा-अवधियाँ नहीं दिखाई गईं।
+  en: Without a birth time the coming dasha periods are not listed.
+x.phase:
+  mr: जन्मापासून मोजल्या जाणाऱ्या नैसर्गिक दशेत सध्या {planet} याचा टप्पा ({low} ते {high} वर्षे) आहे, म्हणून {theme} या बाबतीत {quality} शिकण्याचा आणि वापरण्याचा हा काळ आहे.
+  hi: जन्म से गिनी जाने वाली नैसर्गिक दशा में अभी {planet} का दौर ({low} से {high} वर्ष) है, इसलिए {theme} के मामलों में {quality} सीखने और बरतने का समय है।
+  en: In the natural Dasha you are in the phase of {planet}, ages {low} to {high}, a season to learn and use {quality} in matters of {theme}.
+x.passed:
+  mr: '{planet} कमी बळाचा असला तरी त्याचे परिपक्वता वय ({age}) पूर्ण झाले आहे, म्हणून {theme} या बाबतीत {quality} अनुभवाने अधिक चांगले काम करू शकतात.'
+  hi: '{planet} कम बल का है, पर उसकी परिपक्वता आयु ({age}) पूरी हो चुकी है, इसलिए {theme} के मामलों में {quality} अनुभव से बेहतर काम कर सकते हैं।'
+  en: '{planet} is weak, but its maturity age ({age}) has passed, so experience can help {quality} work better in matters of {theme}.'
+x.coming:
+  mr: '{planet} कमी बळाचा आहे आणि त्याचे परिपक्वता वय ({age}) अजून यायचे आहे; तोपर्यंत {theme} या बाबतीत {quality} यांचा सराव चालू ठेवा.'
+  hi: '{planet} कम बल का है और उसकी परिपक्वता आयु ({age}) अभी आनी है; तब तक {theme} के मामलों में {quality} का अभ्यास जारी रखें।'
+  en: '{planet} is weak and its maturity age ({age}) is still ahead; until then keep practising {quality} in matters of {theme}.'
+x.ages:
+  mr: 'ग्रहांची परिपक्वता वये अशी मानली जातात: {list}.'
+  hi: 'ग्रहों की परिपक्वता की उम्र इस प्रकार मानी जाती है: {list}।'
+  en: 'The maturity ages of the planets are taken as follows: {list}.'
+anywhere:
+  mr: रोजचे जीवन
+  hi: रोज़ का जीवन
+  en: daily life
+f.weak_again:
+  mr: '{planet} सुद्धा कमी बळाचा आहे, म्हणून {theme} या बाबतीत {quality} यांना जास्त प्रयत्न आणि थोडा वेळ लागतो.'
+  hi: '{planet} भी कम बल का है, इसलिए {theme} के मामलों में {quality} को अधिक प्रयास और थोड़ा समय लगता है।'
+  en: '{planet} is on the weaker side too, so {quality} may need more effort and time in matters of {theme}.'
+f.avastha.bala:
+  mr: '{planet} अंशांनुसार {state} या स्थितीत आहे, म्हणून {theme} या बाबतीत साधारण चौथा भाग फळ मिळते आणि शिकण्याचा टप्पा लागतो.'
+  hi: '{planet} अंशों के अनुसार {state} स्थिति में है, इसलिए {theme} के मामलों में लगभग चौथाई फल मिलता है और सीखने का दौर चाहिए।'
+  en: By its degree {planet} is in the {state}, so in matters of {theme} about a quarter of the result comes and a learning stage is needed.
+f.avastha.kumara:
+  mr: '{planet} अंशांनुसार {state} या स्थितीत आहे, म्हणून {theme} या बाबतीत साधारण अर्धे फळ मिळते आणि ते सरावाने वाढते.'
+  hi: '{planet} अंशों के अनुसार {state} स्थिति में है, इसलिए {theme} के मामलों में लगभग आधा फल मिलता है और वह अभ्यास से बढ़ता है।'
+  en: By its degree {planet} is in the {state}, so in matters of {theme} about half the result comes and it grows with practice.
+f.avastha.yuva:
+  mr: '{planet} अंशांनुसार {state} या स्थितीत आहे, म्हणून {theme} या बाबतीत पूर्ण फळ मिळण्याची स्थिती असते.'
+  hi: '{planet} अंशों के अनुसार {state} स्थिति में है, इसलिए {theme} के मामलों में पूरा फल मिलने की स्थिति रहती है।'
+  en: By its degree {planet} is in the {state}, so in matters of {theme} the full result is within reach.
+f.avastha.vriddha:
+  mr: '{planet} अंशांनुसार {state} या स्थितीत आहे, म्हणून {theme} या बाबतीत बाहेरचे फळ अल्प राहते आणि अनुभव व सल्ला हे खरे बळ ठरते.'
+  hi: '{planet} अंशों के अनुसार {state} स्थिति में है, इसलिए {theme} के मामलों में बाहरी फल थोड़ा रहता है और अनुभव व सलाह असली ताक़त बनते हैं।'
+  en: By its degree {planet} is in the {state}, so in matters of {theme} outward results are slight, with the worth lying in experience and counsel.
+f.avastha.mrita:
+  mr: '{planet} अंशांनुसार {state} या स्थितीत आहे, म्हणून {theme} या बाबतीत या ग्रहाकडून स्वतःहून फार फळ मिळत नाही, म्हणून इतर आधार घ्यावे लागतात.'
+  hi: '{planet} अंशों के अनुसार {state} स्थिति में है, इसलिए {theme} के मामलों में इस ग्रह से अपने दम पर बहुत फल नहीं मिलता, इसलिए दूसरे सहारे लेने पड़ते हैं।'
+  en: By its degree {planet} is in the {state}, so in matters of {theme} this planet gives little on its own, so other supports are needed.
+r.summary:
+  mr: तुमची सावरण्याची आणि टिकून राहण्याची क्षमता {level} आहे.
+  hi: आपकी सँभलने और टिके रहने की क्षमता {level} है।
+  en: Your ability to recover and stay the course (resilience) is {level}.
+r.mid:
+  mr: 'मध्यम आधार देणारे घटक आहेत: {list}.'
+  hi: 'मध्यम सहारा देने वाले कारक हैं: {list}।'
+  en: 'These give moderate help: {list}.'
+r.weak:
+  mr: 'ज्यांची काळजी घ्यावी असे घटक आहेत: {list}.'
+  hi: 'जिन पर ध्यान देना चाहिए वे कारक हैं: {list}।'
+  en: 'These ask for your care: {list}.'
+r.name.lagna_sav:
+  mr: शरीर आणि स्वतःवरचा विश्वास
+  hi: शरीर और अपने पर भरोसा
+  en: body and self-belief
+r.name.lagna_lord:
+  mr: एकूण ऊर्जा (लग्नेश)
+  hi: कुल ऊर्जा (लग्नेश)
+  en: overall energy (rising-sign lord)
+r.name.moon:
+  mr: मनाची स्थिरता (चंद्र)
+  hi: मन की स्थिरता (चंद्रमा)
+  en: steadiness of mind (the Moon)
+r.name.third_house:
+  mr: धाडस आणि प्रयत्न
+  hi: साहस और प्रयास
+  en: courage and effort
+r.name.sixth_house:
+  mr: अडथळे पार करण्याची ताकद
+  hi: बाधाएँ पार करने की ताक़त
+  en: power to get past obstacles
+r.name.atmakaraka:
+  mr: ध्येय टिकवण्याची वृत्ती (आत्मकारक)
+  hi: लक्ष्य पर टिके रहने का भाव (आत्मकारक)
+  en: holding to your aim (soul planet)
+r.name.recovery_yogas:
+  mr: सावरण्यास मदत करणारे योग
+  hi: सँभलने में मदद करने वाले योग
+  en: yogas that help recovery
+r.recovery_none:
+  mr: सावरण्यास विशेष मदत करणारा योग आढळला नाही; म्हणून {theme} या बाबतीत पूर्वतयारी महत्त्वाची ठरते.
+  hi: सँभलने में विशेष मदद करने वाला योग नहीं मिला; इसलिए {theme} के मामलों में पहले से तैयारी अहम है।
+  en: No special recovery yoga was found, so prepare ahead in matters of {theme}.
+r.care:
+  mr: '{name} या आधाराला सध्या काळजी घेण्याची गरज आहे.'
+  hi: '{name} वाले आधार को अभी देखभाल चाहिए।'
+  en: The support called {name} asks for care in your chart.
+daily.lord:
+  mr: उदाहरणार्थ, दिनक्रम ठरवताना {theme} या विषयांना जागा दिली तर {quality} अधिक चांगले उपयोगी पडतात.
+  hi: उदाहरण के लिए, दिनचर्या तय करते समय {theme} को जगह दें तो {quality} बेहतर काम आते हैं।
+  en: For example, give {theme} a place in your routine, and you can put {quality} to better use.
+daily.moon_star:
+  mr: उदाहरणार्थ, {theme} याबाबत मन कशाकडे ओढले जाते ते काही आठवडे लिहून पाहा; त्यात {quality} दिसतील.
+  hi: उदाहरण के लिए, कुछ हफ़्ते लिखिए कि {theme} में मन किस ओर खिंचता है; उसमें {quality} दिखेंगे।
+  en: For example, note for a few weeks what draws your mind in {theme}; you are likely to find {quality} there.
+daily.moon_strength:
+  mr: उदाहरणार्थ, {theme} याबाबतचा महत्त्वाचा निर्णय एक दिवस थांबून घ्या; त्याने {quality} स्थिर राहतात.
+  hi: उदाहरण के लिए, {theme} का बड़ा फ़ैसला एक दिन रुककर लें; इससे {quality} स्थिर रहते हैं।
+  en: For example, wait a day on a big decision about {theme}; it helps you keep {quality} steady.
+daily.ak:
+  mr: उदाहरणार्थ, वर्षातून एकदा {theme} याबाबतचे ध्येय लिहा आणि {quality} त्याला कशी मदत करतात ते पाहा.
+  hi: उदाहरण के लिए, साल में एक बार {theme} का लक्ष्य लिखें और देखें कि {quality} उसमें कैसे मदद करते हैं।
+  en: For example, once a year write down your aim for {theme} and see how {quality} serves it.
+daily.karakamsha:
+  mr: उदाहरणार्थ, मोकळ्या वेळी {theme} याकडे मन वळते का आणि तेथे {quality} वापरले जातात का ते पाहा.
+  hi: उदाहरण के लिए, देखें कि खाली समय में मन {theme} की ओर जाता है या नहीं और वहाँ {quality} काम आते हैं या नहीं।
+  en: For example, notice whether your free time drifts to {theme}, and whether you use {quality} there.
+f.weak_first:
+  mr: '{planet} कमकुवत आहे, म्हणून {theme} या बाबतीत {quality} यांची फळे कमी, उशिरा किंवा जास्त प्रयत्नाने मिळतात; ती नाकारली जात नाहीत.'
+  hi: '{planet} कमज़ोर है, इसलिए {theme} के मामलों में {quality} का फल कम, देर से या अधिक प्रयास से मिलता है; वह रुकता नहीं।'
+  en: '{planet} is weak, so results of {quality} in matters of {theme} come reduced, late or after more effort; they are not denied.'
+r.summary_good:
+  mr: तुमची सावरण्याची आणि टिकून राहण्याची क्षमता {level} आहे आणि तिला {list} यांचा आधार आहे.
+  hi: आपकी सँभलने और टिके रहने की क्षमता {level} है और उसे {list} का सहारा है।
+  en: Your ability to recover and stay the course (resilience) is {level}, supported by {list}.
+r.points:
+  mr: '{value} आधार गुण'
+  hi: '{value} सहारा अंक'
+  en: '{value} support points'

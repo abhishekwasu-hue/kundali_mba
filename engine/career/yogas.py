@@ -57,3 +57,11 @@ def career_yogas(ctx: Context) -> list[dict]:
             }
         )  # fmt: skip
     return out
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = tuple(
+    [f"c.career.yoga.{y}.formed" for y in ("kemadruma", "shakata")]
+    + [f"c.career.yoga.{y}.{s}" for y in ("penury_eleventh_lord_hidden", "penury_lagna_twelfth_exchange",
+                                          "penury_wealth_lords_hidden") for s in ("formed", "partly")]
+)  # fmt: skip

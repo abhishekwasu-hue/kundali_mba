@@ -1,0 +1,1982 @@
+# Guidance entries (change order 15, K2). Schema: backend/karma/library.py Entry. Ids are explicit, no wildcards.
+- id: g.career.wealth_retention.natal
+  domain: money
+  applies_to:
+    rule_ids:
+    - cr.bphs.13.02
+    - cr.bphs.13.04
+    - cr.bphs.13.08
+    - cr.bphs.13.09
+    - cr.bphs.23.02
+    - cr.bphs.24.04
+    - cr.bphs.24.14
+    - cr.bphs.24.24
+    - cr.bphs.24.32
+    - cr.bphs.24.36
+    - cr.bphs.24.40
+    - cr.bphs.24.52
+    - cr.bphs.24.63
+    - cr.bphs.24.64
+    - cr.bphs.24.66
+    - cr.bphs.24.67
+    - cr.bphs.24.68
+    - cr.bphs.28.09
+    - cr.bphs.29.06
+    - cr.bphs.29.07
+    - cr.bphs.29.08
+    - cr.bphs.29.09
+    - cr.bphs.29.14
+    - cr.bphs.33.23
+    - cr.bphs.33.24
+    - cr.bphs.35.05
+    - cr.bphs.35.07
+    - cr.bphs.37.06
+    - cr.bphs.42.01
+    - cr.bphs.42.02
+    - cr.bphs.42.03
+    - cr.bphs.42.04
+    - cr.bphs.42.05
+    - cr.bphs.42.06
+    - cr.bphs.42.07
+    - cr.bphs.42.09
+    - cr.bphs.42.11
+    - cr.bphs.42.13
+    - cr.bphs.45.04
+    - cr.bphs.45.07
+    - cr.bphs.45.08
+    - cr.bphs.45.09
+    - cr.bphs.72.02
+    - cr.jp.15.31
+    - cr.sar.30.01
+    - cr.sar.30.03
+    - cr.sar.34.01
+    - cr.sar.34.13
+    - cr.uk.04.02
+  term:
+    mr: शास्त्रातील एक जन्मकालीन संयोग बचत टिकवण्याबाबत जास्त लक्ष देण्यास सांगतो.
+    hi: शास्त्र का एक जन्मकालीन संयोग बचत को टिकाने के विषय में अधिक ध्यान देने को कहता है।
+    en: A birth combination in the classical texts asks for more care with keeping savings.
+  daily:
+    mr: उदाहरणार्थ, कमाई ठीक असूनही हातात शिल्लक कमी राहू शकते.
+    hi: उदाहरण के लिए, कमाई ठीक होने पर भी हाथ में बचत कम रह सकती है।
+    en: For example, earnings may be fair and yet little stays with you.
+  reduces:
+    mr: यामुळे बचत आणि आर्थिक सुरक्षितता तयार व्हायला वेळ लागू शकतो.
+    hi: इससे बचत और आर्थिक सुरक्षा बनने में समय लग सकता है।
+    en: This can slow the building of savings and financial safety.
+  actions:
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  - mr: उत्पन्नाचा ठरावीक हिस्सा तुम्ही आधीच बचतीत वेगळा ठेवा.
+    hi: आय का तय हिस्सा आप पहले ही बचत में अलग रखें।
+    en: You can move a fixed share of income into savings before spending.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.career.wealth_retention.period
+  domain: money
+  applies_to:
+    rule_ids:
+    - cr.bphs.42.08
+    - cr.bphs.47.06
+    - cr.bphs.47.07
+    - cr.bphs.47.09
+    - cr.bphs.47.12
+    - cr.bphs.53.05
+    - cr.bphs.56.05
+    - cr.bphs.56.06
+    - cr.bphs.57.03
+    - cr.bphs.57.06
+    - cr.bphs.58.05
+    - cr.bphs.59.04
+    - cr.bphs.59.07
+    - cr.bphs.59.09
+    - cr.pd.20.04
+  term:
+    mr: चालू किंवा येणाऱ्या दशेतील संयोग बचत टिकवण्याबाबत सावध पावले सुचवतो.
+    hi: चल रही या आने वाली दशा का संयोग बचत को टिकाने के विषय में सँभलकर कदम रखने को कहता है।
+    en: A combination of a Dasha period asks for measured steps in keeping savings.
+  daily:
+    mr: उदाहरणार्थ, कमाई ठीक असूनही हातात शिल्लक कमी राहू शकते.
+    hi: उदाहरण के लिए, कमाई ठीक होने पर भी हाथ में बचत कम रह सकती है।
+    en: For example, earnings may be fair and yet little stays with you.
+  reduces:
+    mr: यामुळे बचत आणि आर्थिक सुरक्षितता तयार व्हायला वेळ लागू शकतो.
+    hi: इससे बचत और आर्थिक सुरक्षा बनने में समय लग सकता है।
+    en: This can slow the building of savings and financial safety.
+  actions:
+  - mr: निर्णयाआधी तुम्ही अनुभवी व्यक्तीचे मत ऐकून घ्या.
+    hi: निर्णय से पहले आप किसी अनुभवी व्यक्ति की राय सुनें।
+    en: You can hear the view of an experienced person before you decide.
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  improves:
+    mr: हा टप्पा पुढे सरकतो आणि तुमचा अनुभव वाढतो तशी परिस्थिती हलकी होते.
+    hi: यह दौर आगे बढ़ता है और अनुभव जुड़ता है तो स्थिति हल्की होती जाती है।
+    en: The situation eases as this phase moves on and your experience grows.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.career.wealth_gain.natal
+  domain: money
+  applies_to:
+    rule_ids:
+    - cr.bphs.22.03
+    - cr.bphs.23.03
+    - cr.bphs.24.57
+    - cr.bphs.24.59
+    - cr.bphs.28.07
+    - cr.bphs.33.21
+    - cr.bphs.35.13
+    - cr.bphs.35.21
+    - cr.bphs.35.22
+    - cr.bphs.35.23
+    - cr.bphs.37.02
+    - cr.bphs.38.02
+    - cr.bphs.72.08
+    - cr.jp.15.28
+    - cr.jp.15.29
+    - cr.pd.05.09
+    - cr.sar.13.07
+    - cr.sar.34.12
+    - cr.uk.04.08
+  term:
+    mr: शास्त्रातील एक जन्मकालीन संयोग कमाई आणि लाभाबाबत जास्त लक्ष देण्यास सांगतो.
+    hi: शास्त्र का एक जन्मकालीन संयोग कमाई और लाभ के विषय में अधिक ध्यान देने को कहता है।
+    en: A birth combination in the classical texts asks for more care with earnings and gains.
+  daily:
+    mr: उदाहरणार्थ, अपेक्षित लाभ ठरलेल्या तारखेपेक्षा उशिरा मिळू शकतो.
+    hi: उदाहरण के लिए, अपेक्षित लाभ तय तारीख़ से देर में मिल सकता है।
+    en: For example, an expected gain may arrive later than the planned date.
+  reduces:
+    mr: यामुळे कमाईची वाढ हळू आणि असमान राहू शकते.
+    hi: इससे कमाई की बढ़त धीमी और असमान रह सकती है।
+    en: This can keep the growth of earnings slow and uneven.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.career.wealth_gain.period
+  domain: money
+  applies_to:
+    rule_ids:
+    - cr.bphs.48.05
+    - cr.bphs.48.09
+    - cr.pd.19.03
+    - cr.pd.20.06
+    - cr.uk.06.03
+    - cr.uk.06.06
+    - cr.uk.06.08
+    - cr.uk.06.09
+  term:
+    mr: चालू किंवा येणाऱ्या दशेतील संयोग कमाई आणि लाभाबाबत सावध पावले सुचवतो.
+    hi: चल रही या आने वाली दशा का संयोग कमाई और लाभ के विषय में सँभलकर कदम रखने को कहता है।
+    en: A combination of a Dasha period asks for measured steps in earnings and gains.
+  daily:
+    mr: उदाहरणार्थ, अपेक्षित लाभ ठरलेल्या तारखेपेक्षा उशिरा मिळू शकतो.
+    hi: उदाहरण के लिए, अपेक्षित लाभ तय तारीख़ से देर में मिल सकता है।
+    en: For example, an expected gain may arrive later than the planned date.
+  reduces:
+    mr: यामुळे कमाईची वाढ हळू आणि असमान राहू शकते.
+    hi: इससे कमाई की बढ़त धीमी और असमान रह सकती है।
+    en: This can keep the growth of earnings slow and uneven.
+  actions:
+  - mr: निर्णयाआधी तुम्ही अनुभवी व्यक्तीचे मत ऐकून घ्या.
+    hi: निर्णय से पहले आप किसी अनुभवी व्यक्ति की राय सुनें।
+    en: You can hear the view of an experienced person before you decide.
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  improves:
+    mr: हा टप्पा पुढे सरकतो आणि तुमचा अनुभव वाढतो तशी परिस्थिती हलकी होते.
+    hi: यह दौर आगे बढ़ता है और अनुभव जुड़ता है तो स्थिति हल्की होती जाती है।
+    en: The situation eases as this phase moves on and your experience grows.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.career.trade.natal
+  domain: work
+  applies_to:
+    rule_ids:
+    - cr.bphs.21.05
+    - cr.bphs.24.33
+    - cr.bphs.28.05
+    - cr.bphs.72.04
+    - cr.sar.25.01
+    - cr.uk.04.04
+  term:
+    mr: शास्त्रातील एक जन्मकालीन संयोग व्यापार आणि भागीदारीबाबत जास्त लक्ष देण्यास सांगतो.
+    hi: शास्त्र का एक जन्मकालीन संयोग व्यापार और साझेदारी के विषय में अधिक ध्यान देने को कहता है।
+    en: A birth combination in the classical texts asks for more care with trade and partnership.
+  daily:
+    mr: उदाहरणार्थ, ग्राहक किंवा भागीदारासोबतच्या समजुतीत अंतर पडू शकते.
+    hi: उदाहरण के लिए, ग्राहक या साझेदार के साथ समझ में फ़र्क पड़ सकता है।
+    en: For example, a customer or a partner may understand the terms differently.
+  reduces:
+    mr: यामुळे व्यवहार जुळायला आणि विश्वास बसायला जास्त वेळ लागू शकतो.
+    hi: इससे सौदे तय होने और भरोसा बनने में ज़्यादा समय लग सकता है।
+    en: This can make deals and trust take longer to build.
+  actions:
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  - mr: सध्याच्या पातळीपेक्षा अचानक उडी न घेता तुम्ही लहान टप्प्यांत वाढ करा.
+    hi: मौजूदा स्तर से अचानक छलाँग न लगाकर आप छोटे चरणों में बढ़ें।
+    en: You can grow in small steps instead of jumping beyond your present level.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.career.trade.period
+  domain: work
+  applies_to:
+    rule_ids:
+    - cr.bphs.47.14
+    - cr.bphs.53.02
+    - cr.bphs.56.01
+    - cr.bphs.56.02
+    - cr.bphs.57.01
+    - cr.bphs.59.02
+    - cr.bphs.60.02
+    - cr.bphs.60.03
+    - cr.bphs.60.04
+    - cr.hs.18.01
+    - cr.jp.18.02
+    - cr.pd.19.04
+  term:
+    mr: चालू किंवा येणाऱ्या दशेतील संयोग व्यापार आणि भागीदारीबाबत सावध पावले सुचवतो.
+    hi: चल रही या आने वाली दशा का संयोग व्यापार और साझेदारी के विषय में सँभलकर कदम रखने को कहता है।
+    en: A combination of a Dasha period asks for measured steps in trade and partnership.
+  daily:
+    mr: उदाहरणार्थ, ग्राहक किंवा भागीदारासोबतच्या समजुतीत अंतर पडू शकते.
+    hi: उदाहरण के लिए, ग्राहक या साझेदार के साथ समझ में फ़र्क पड़ सकता है।
+    en: For example, a customer or a partner may understand the terms differently.
+  reduces:
+    mr: यामुळे व्यवहार जुळायला आणि विश्वास बसायला जास्त वेळ लागू शकतो.
+    hi: इससे सौदे तय होने और भरोसा बनने में ज़्यादा समय लग सकता है।
+    en: This can make deals and trust take longer to build.
+  actions:
+  - mr: निर्णयाआधी तुम्ही अनुभवी व्यक्तीचे मत ऐकून घ्या.
+    hi: निर्णय से पहले आप किसी अनुभवी व्यक्ति की राय सुनें।
+    en: You can hear the view of an experienced person before you decide.
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  improves:
+    mr: हा टप्पा पुढे सरकतो आणि तुमचा अनुभव वाढतो तशी परिस्थिती हलकी होते.
+    hi: यह दौर आगे बढ़ता है और अनुभव जुड़ता है तो स्थिति हल्की होती जाती है।
+    en: The situation eases as this phase moves on and your experience grows.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.career.job.natal
+  domain: work
+  applies_to:
+    rule_ids:
+    - cr.bphs.11.06
+    - cr.bphs.11.07
+    - cr.bphs.11.08
+    - cr.bphs.11.09
+    - cr.bphs.21.02
+    - cr.bphs.21.06
+    - cr.bphs.21.08
+    - cr.bphs.21.09
+    - cr.bphs.21.10
+    - cr.bphs.21.11
+    - cr.bphs.24.17
+    - cr.bphs.24.31
+    - cr.bphs.24.34
+    - cr.bphs.24.46
+    - cr.bphs.24.48
+    - cr.bphs.28.03
+    - cr.bphs.33.17
+    - cr.bphs.34.03
+    - cr.bphs.35.09
+    - cr.bphs.35.14
+    - cr.bphs.45.03
+    - cr.bphs.72.06
+    - cr.bphs.72.10
+    - cr.jp.15.09
+    - cr.jp.15.14
+    - cr.jp.15.16
+    - cr.pd.16.03
+    - cr.pd.20.08
+    - cr.sar.33.02
+    - cr.sar.33.08
+    - cr.sar.33.17
+    - cr.uk.04.06
+  term:
+    mr: शास्त्रातील एक जन्मकालीन संयोग नोकरी आणि व्यावसायिक जबाबदारीबाबत जास्त लक्ष देण्यास सांगतो.
+    hi: शास्त्र का एक जन्मकालीन संयोग नौकरी और पेशे की ज़िम्मेदारी के विषय में अधिक ध्यान देने को कहता है।
+    en: A birth combination in the classical texts asks for more care with job and professional duties.
+  daily:
+    mr: उदाहरणार्थ, कामाची जबाबदारी वाढली तरी दखल उशिरा घेतली जाऊ शकते.
+    hi: उदाहरण के लिए, ज़िम्मेदारी बढ़ने पर भी सराहना देर से मिल सकती है।
+    en: For example, your duties may grow while recognition comes later.
+  reduces:
+    mr: यामुळे पद आणि स्थैर्य मिळायला अधिक प्रयत्न लागू शकतात.
+    hi: इससे पद और स्थिरता मिलने में ज़्यादा प्रयास लग सकता है।
+    en: This can ask for more effort before position and security arrive.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.career.job.period
+  domain: work
+  applies_to:
+    rule_ids:
+    - cr.bphs.47.11
+    - cr.bphs.48.02
+    - cr.bphs.48.06
+    - cr.bphs.52.01
+    - cr.bphs.52.03
+    - cr.bphs.52.05
+    - cr.bphs.58.02
+    - cr.bphs.58.04
+    - cr.jp.18.01
+    - cr.pd.20.05
+  term:
+    mr: चालू किंवा येणाऱ्या दशेतील संयोग नोकरी आणि व्यावसायिक जबाबदारीबाबत सावध पावले सुचवतो.
+    hi: चल रही या आने वाली दशा का संयोग नौकरी और पेशे की ज़िम्मेदारी के विषय में सँभलकर कदम रखने को कहता है।
+    en: A combination of a Dasha period asks for measured steps in job and professional duties.
+  daily:
+    mr: उदाहरणार्थ, कामाची जबाबदारी वाढली तरी दखल उशिरा घेतली जाऊ शकते.
+    hi: उदाहरण के लिए, ज़िम्मेदारी बढ़ने पर भी सराहना देर से मिल सकती है।
+    en: For example, your duties may grow while recognition comes later.
+  reduces:
+    mr: यामुळे पद आणि स्थैर्य मिळायला अधिक प्रयत्न लागू शकतात.
+    hi: इससे पद और स्थिरता मिलने में ज़्यादा प्रयास लग सकता है।
+    en: This can ask for more effort before position and security arrive.
+  actions:
+  - mr: निर्णयाआधी तुम्ही अनुभवी व्यक्तीचे मत ऐकून घ्या.
+    hi: निर्णय से पहले आप किसी अनुभवी व्यक्ति की राय सुनें।
+    en: You can hear the view of an experienced person before you decide.
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  improves:
+    mr: हा टप्पा पुढे सरकतो आणि तुमचा अनुभव वाढतो तशी परिस्थिती हलकी होते.
+    hi: यह दौर आगे बढ़ता है और अनुभव जुड़ता है तो स्थिति हल्की होती जाती है।
+    en: The situation eases as this phase moves on and your experience grows.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.career.timing.natal
+  domain: work
+  applies_to:
+    rule_ids:
+    - cr.bphs.70.03
+  term:
+    mr: शास्त्रातील एक जन्मकालीन संयोग कामाची वेळ निवडण्याबाबत जास्त लक्ष देण्यास सांगतो.
+    hi: शास्त्र का एक जन्मकालीन संयोग काम का समय चुनने के विषय में अधिक ध्यान देने को कहता है।
+    en: A birth combination in the classical texts asks for more care with the timing of work.
+  daily:
+    mr: उदाहरणार्थ, योग्य वाटणारी वेळ प्रत्यक्षात पुढे ढकलली जाऊ शकते.
+    hi: उदाहरण के लिए, ठीक लगने वाला समय व्यवहार में आगे खिसक सकता है।
+    en: For example, a moment that looks right may be pushed further on.
+  reduces:
+    mr: यामुळे नव्या सुरुवातीचे फळ थोडे उशिरा दिसू शकते.
+    hi: इससे नई शुरुआत का फल कुछ देर से दिख सकता है।
+    en: This can make the reward of a new start show a little later.
+  actions:
+  - mr: सध्याच्या पातळीपेक्षा अचानक उडी न घेता तुम्ही लहान टप्प्यांत वाढ करा.
+    hi: मौजूदा स्तर से अचानक छलाँग न लगाकर आप छोटे चरणों में बढ़ें।
+    en: You can grow in small steps instead of jumping beyond your present level.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.career.timing.period
+  domain: work
+  applies_to:
+    rule_ids:
+    - cr.bphs.47.03
+    - cr.pd.20.07
+  term:
+    mr: चालू किंवा येणाऱ्या दशेतील संयोग कामाची वेळ निवडण्याबाबत सावध पावले सुचवतो.
+    hi: चल रही या आने वाली दशा का संयोग काम का समय चुनने के विषय में सँभलकर कदम रखने को कहता है।
+    en: A combination of a Dasha period asks for measured steps in the timing of work.
+  daily:
+    mr: उदाहरणार्थ, योग्य वाटणारी वेळ प्रत्यक्षात पुढे ढकलली जाऊ शकते.
+    hi: उदाहरण के लिए, ठीक लगने वाला समय व्यवहार में आगे खिसक सकता है।
+    en: For example, a moment that looks right may be pushed further on.
+  reduces:
+    mr: यामुळे नव्या सुरुवातीचे फळ थोडे उशिरा दिसू शकते.
+    hi: इससे नई शुरुआत का फल कुछ देर से दिख सकता है।
+    en: This can make the reward of a new start show a little later.
+  actions:
+  - mr: निर्णयाआधी तुम्ही अनुभवी व्यक्तीचे मत ऐकून घ्या.
+    hi: निर्णय से पहले आप किसी अनुभवी व्यक्ति की राय सुनें।
+    en: You can hear the view of an experienced person before you decide.
+  - mr: सध्याच्या पातळीपेक्षा अचानक उडी न घेता तुम्ही लहान टप्प्यांत वाढ करा.
+    hi: मौजूदा स्तर से अचानक छलाँग न लगाकर आप छोटे चरणों में बढ़ें।
+    en: You can grow in small steps instead of jumping beyond your present level.
+  improves:
+    mr: हा टप्पा पुढे सरकतो आणि तुमचा अनुभव वाढतो तशी परिस्थिती हलकी होते.
+    hi: यह दौर आगे बढ़ता है और अनुभव जुड़ता है तो स्थिति हल्की होती जाती है।
+    en: The situation eases as this phase moves on and your experience grows.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.jaimini.karakamsha
+  domain: mind
+  applies_to:
+    rule_ids:
+    - jm.karakamsha_sign.1
+    - jm.karakamsha_sign.3
+    - jm.karakamsha_sign.4
+    - jm.karakamsha_sign.5
+    - jm.karakamsha_sign.6
+    - jm.karakamsha_sign.8
+    - jm.karakamsha_sign.9
+  term:
+    mr: आत्मकारक ग्रहाच्या नवमांश राशीवरून आत्म्याचा कल आणि काळजीचा मुद्दा दिसतो.
+    hi: आत्मकारक ग्रह की नवांश राशि से भीतर का रुझान और ध्यान देने की बात दिखती है।
+    en: The Navamsha sign of your soul planet shows an inner leaning and a point to mind.
+  daily:
+    mr: उदाहरणार्थ, एखादी लहान कटकट वारंवार लक्ष वेधून घेऊ शकते.
+    hi: उदाहरण के लिए, कोई छोटी झंझट बार-बार ध्यान खींच सकती है।
+    en: For example, a small irritation may keep coming back to claim your attention.
+  reduces:
+    mr: यामुळे मनाची एकाग्रता थोडी कमी होऊ शकते.
+    hi: इससे मन की एकाग्रता थोड़ी घट सकती है।
+    en: This can take a little away from your concentration.
+  actions:
+  - mr: लहान अडचणी तुम्ही साचू न देता त्याच आठवड्यात सोडवा.
+    hi: छोटी दिक्कतें आप जमा न होने देकर उसी हफ़्ते सुलझाएँ।
+    en: You can settle small troubles in the same week before they pile up.
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.jaimini.points
+  domain: relationship
+  applies_to:
+    rule_ids:
+    - jm.a10_house.12
+    - jm.a10_house.6
+    - jm.a10_house.8
+    - jm.a7_house.12
+    - jm.a7_house.2
+    - jm.a7_house.6
+    - jm.a7_house.8
+    - jm.amatyakaraka.rahu
+    - jm.amatyakaraka.saturn
+    - jm.arudha_house.12
+    - jm.arudha_house.6
+    - jm.arudha_house.8
+    - jm.darakaraka.mars
+    - jm.darakaraka.rahu
+    - jm.darakaraka.saturn
+    - jm.darakaraka.sun
+    - jm.upapada_house.12
+    - jm.upapada_house.2
+    - jm.upapada_house.3
+    - jm.upapada_house.6
+    - jm.upapada_house.8
+  term:
+    mr: जैमिनी पद्धतीतील एक आरूढ बिंदू नातेसंबंध आणि प्रतिमेबाबत काळजी सुचवतो.
+    hi: जैमिनी पद्धति का एक आरूढ़ बिंदु रिश्तों और छवि के विषय में सावधानी बताता है।
+    en: An Arudha point of the Jaimini method asks for care with relationships and image.
+  daily:
+    mr: उदाहरणार्थ, तुमचा हेतू चांगला असूनही इतरांना तो वेगळा दिसू शकतो.
+    hi: उदाहरण के लिए, आपका इरादा अच्छा होने पर भी दूसरों को वह अलग लग सकता है।
+    en: For example, others may read your good intention differently.
+  reduces:
+    mr: यामुळे भागीदारीत विश्वास जुळायला वेळ लागू शकतो.
+    hi: इससे साझेदारी में भरोसा बनने में समय लग सकता है।
+    en: This can slow the growth of trust in partnerships.
+  actions:
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  - mr: घरच्यांशी तुम्ही अपेक्षा आधीच मोकळेपणाने बोलून घ्या.
+    hi: घर के लोगों से आप अपेक्षाएँ पहले ही खुलकर बात करें।
+    en: You can talk over expectations openly with your family in advance.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: या अनुभवातून शिकलेली गोष्ट पुढे अनेक वर्षे तुमच्या उपयोगी पडते.
+    hi: इस अनुभव से सीखी बात आगे कई साल आपके काम आती है।
+    en: What you learn from this experience can help you for many years.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.nakshatra.moon
+  domain: mind
+  applies_to:
+    rule_ids:
+    - nk.13
+    - nk.16
+    - nk.17
+    - nk.18
+    - nk.23
+    - nk.24
+    - nk.25
+    - nk.3
+    - nk.5
+    - nk.6
+    - nk.7
+    - nk.9
+  term:
+    mr: जन्मनक्षत्राचा स्वभाव एक गुण आणि त्यासोबत सांभाळायची बाजू दाखवतो.
+    hi: जन्म-नक्षत्र का स्वभाव एक गुण और उसके साथ सँभालने की बात बताता है।
+    en: The nature of your birth nakshatra shows a gift and also a side to manage.
+  daily:
+    mr: उदाहरणार्थ, आवडत्या गोष्टीत गुंतल्यावर मर्यादा विसरली जाऊ शकते.
+    hi: उदाहरण के लिए, पसंद के काम में डूबकर सीमा भूली जा सकती है।
+    en: For example, you may forget your limits when something absorbs you.
+  reduces:
+    mr: यामुळे ऊर्जा विखुरली जाऊन काम उशिरा पूर्ण होऊ शकते.
+    hi: इससे ऊर्जा बिखरकर काम देर से पूरा हो सकता है।
+    en: This can scatter your energy and delay the finish of work.
+  actions:
+  - mr: एका वेळी एकच मुख्य काम हाती घेऊन तुम्ही ते पूर्ण करा.
+    hi: एक समय में एक ही मुख्य काम लेकर आप उसे पूरा करें।
+    en: You can take up one main task at a time and finish it.
+  - mr: झोप, आहार आणि व्यायामाची लय तुम्ही नियमित ठेवा.
+    hi: नींद, भोजन और व्यायाम की लय आप नियमित रखें।
+    en: You can keep a regular rhythm of sleep, food and exercise.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.avastha.rule
+  domain: effort
+  applies_to:
+    rule_ids:
+    - av.bala
+    - av.mrita
+    - av.vriddha
+  term:
+    mr: ग्रहाची अवस्था म्हणजे त्याच्या वयासारखी स्थिती, जी फळ किती सहज मिळते हे सांगते.
+    hi: ग्रह की अवस्था उसकी उम्र जैसी स्थिति है, जो बताती है कि फल कितनी सहजता से मिलता है।
+    en: A planet's state is like its age, and it shows how easily its results come.
+  daily:
+    mr: उदाहरणार्थ, एखाद्या क्षेत्रात सुरुवातीला अधिक शिकावे लागू शकते.
+    hi: उदाहरण के लिए, किसी क्षेत्र में शुरू में ज़्यादा सीखना पड़ सकता है।
+    en: For example, you may need more learning at the start of some matter.
+  reduces:
+    mr: यामुळे निकाल उशिरा आणि टप्प्याटप्प्याने मिळू शकतात.
+    hi: इससे नतीजे देर से और चरणों में मिल सकते हैं।
+    en: This can make results arrive later and in stages.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: निर्णयाआधी तुम्ही अनुभवी व्यक्तीचे मत ऐकून घ्या.
+    hi: निर्णय से पहले आप किसी अनुभवी व्यक्ति की राय सुनें।
+    en: You can hear the view of an experienced person before you decide.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: या अनुभवातून शिकलेली गोष्ट पुढे अनेक वर्षे तुमच्या उपयोगी पडते.
+    hi: इस अनुभव से सीखी बात आगे कई साल आपके काम आती है।
+    en: What you learn from this experience can help you for many years.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.kemadruma
+  domain: mind
+  applies_to:
+    conditions:
+    - c.career.yoga.kemadruma.formed
+    - c.yoga.kemadruma
+    - yoga.kemadruma
+    rule_ids:
+    - yg.kemadruma
+  term:
+    mr: केमद्रुम योग म्हणजे चंद्राच्या आजूबाजूला ग्रहांचा आधार कमी असणे.
+    hi: केमद्रुम योग का अर्थ है चंद्रमा के आस-पास ग्रहों का सहारा कम होना।
+    en: Kemadruma yoga means that the Moon has little support from planets beside it.
+  daily:
+    mr: उदाहरणार्थ, अडचणीच्या वेळी एकटे पडल्यासारखे वाटू शकते.
+    hi: उदाहरण के लिए, मुश्किल घड़ी में अकेलापन महसूस हो सकता है।
+    en: For example, you may feel on your own when things get difficult.
+  reduces:
+    mr: यामुळे मनाची स्थिरता आणि बचत टिकवायला अधिक प्रयत्न लागू शकतात.
+    hi: इससे मन की स्थिरता और बचत बनाए रखने में ज़्यादा प्रयास लग सकता है।
+    en: This can make steadiness of mind and savings need more effort.
+  actions:
+  - mr: विश्वासू मित्र आणि कुटुंबाचा आधार तुम्ही जाणीवपूर्वक जोपासा.
+    hi: भरोसेमंद मित्रों और परिवार का सहारा आप सोच-समझकर बनाए रखें।
+    en: You can deliberately build the support of trusted friends and family.
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.shakata
+  domain: money
+  applies_to:
+    conditions:
+    - c.career.yoga.shakata.formed
+    - c.yoga.shakata
+    rule_ids:
+    - yg.shakata
+  term:
+    mr: शकट योग म्हणजे चंद्र आणि गुरू यांच्या स्थितीमुळे येणारा चढउताराचा स्वभाव.
+    hi: शकट योग का अर्थ है चंद्रमा और गुरु की स्थिति से आने वाला उतार-चढ़ाव का स्वभाव।
+    en: Shakata yoga is a pattern of ups and downs from the places of the Moon and Jupiter.
+  daily:
+    mr: उदाहरणार्थ, चांगल्या महिन्यानंतर अचानक मंद महिना येऊ शकतो.
+    hi: उदाहरण के लिए, अच्छे महीने के बाद अचानक धीमा महीना आ सकता है।
+    en: For example, a slow month may follow a good one without much warning.
+  reduces:
+    mr: यामुळे प्रगती सरळ रेषेत न जाता थांबत थांबत होऊ शकते.
+    hi: इससे प्रगति सीधी न चलकर रुक-रुककर हो सकती है।
+    en: This can make progress move in stops and starts.
+  actions:
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.dainya
+  domain: work
+  applies_to:
+    conditions:
+    - c.yoga.dainya
+    - c.yoga.parivartana.dainya
+    - yoga.dainya
+    rule_ids:
+    - yg.parivartana.dainya
+  term:
+    mr: दैन्य परिवर्तन म्हणजे दोन भावांच्या स्वामींची अदलाबदल ज्यात एक कठीण भाव येतो.
+    hi: दैन्य परिवर्तन का अर्थ है दो भावों के स्वामियों की अदला-बदली जिसमें एक कठिन भाव शामिल हो।
+    en: A Dainya exchange is a swap of two house lords in which one house is a difficult one.
+  daily:
+    mr: उदाहरणार्थ, एका क्षेत्रातील प्रयत्न दुसऱ्या क्षेत्रातील अडचणीत अडकू शकतो.
+    hi: उदाहरण के लिए, एक क्षेत्र की मेहनत दूसरे क्षेत्र की अड़चन में फँस सकती है।
+    en: For example, effort in one matter may get tied up in the trouble of another.
+  reduces:
+    mr: यामुळे कामे पूर्ण व्हायला अधिक फेऱ्या लागू शकतात.
+    hi: इससे काम पूरे होने में ज़्यादा चक्कर लग सकते हैं।
+    en: This can mean more rounds are needed before things are complete.
+  actions:
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.penury
+  domain: money
+  applies_to:
+    conditions:
+    - c.career.yoga.penury_eleventh_lord_hidden.formed
+    - c.career.yoga.penury_eleventh_lord_hidden.partly
+    - c.career.yoga.penury_lagna_twelfth_exchange.formed
+    - c.career.yoga.penury_lagna_twelfth_exchange.partly
+    - c.career.yoga.penury_wealth_lords_hidden.formed
+    - c.career.yoga.penury_wealth_lords_hidden.partly
+  term:
+    mr: पैशाशी संबंधित भावस्वामी कठीण स्थितीत असल्याने आर्थिक शिस्तीची गरज दिसते.
+    hi: धन से जुड़े भावों के स्वामी कठिन स्थिति में होने से आर्थिक अनुशासन की ज़रूरत दिखती है।
+    en: The lords of the money houses sit in harder places, so money discipline matters.
+  daily:
+    mr: उदाहरणार्थ, कमाई ठीक असूनही हातात शिल्लक कमी राहू शकते.
+    hi: उदाहरण के लिए, कमाई ठीक होने पर भी हाथ में बचत कम रह सकती है।
+    en: For example, earnings may be fair and yet little stays with you.
+  reduces:
+    mr: यामुळे बचत आणि आर्थिक सुरक्षितता तयार व्हायला वेळ लागू शकतो.
+    hi: इससे बचत और आर्थिक सुरक्षा बनने में समय लग सकता है।
+    en: This can slow the building of savings and financial safety.
+  actions:
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.arudha_seventh
+  domain: relationship
+  applies_to:
+    conditions:
+    - c.career.arudha.a7_from_al.12
+    - c.career.arudha.a7_from_al.6
+    - c.career.arudha.a7_from_al.8
+  term:
+    mr: आरूढ लग्नापासून सातव्या आरूढाचे स्थान भागीदारीत अधिक समजुतीची गरज दाखवते.
+    hi: आरूढ़ लग्न से सातवें आरूढ़ की स्थिति साझेदारी में अधिक समझ की ज़रूरत बताती है।
+    en: The place of the seventh Arudha from your Arudha lagna asks for more understanding in partnership.
+  daily:
+    mr: उदाहरणार्थ, ग्राहक किंवा भागीदारासोबतच्या समजुतीत अंतर पडू शकते.
+    hi: उदाहरण के लिए, ग्राहक या साझेदार के साथ समझ में फ़र्क पड़ सकता है।
+    en: For example, a customer or a partner may understand the terms differently.
+  reduces:
+    mr: यामुळे व्यवहार जुळायला आणि विश्वास बसायला जास्त वेळ लागू शकतो.
+    hi: इससे सौदे तय होने और भरोसा बनने में ज़्यादा समय लग सकता है।
+    en: This can make deals and trust take longer to build.
+  actions:
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  - mr: घरच्यांशी तुम्ही अपेक्षा आधीच मोकळेपणाने बोलून घ्या.
+    hi: घर के लोगों से आप अपेक्षाएँ पहले ही खुलकर बात करें।
+    en: You can talk over expectations openly with your family in advance.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: या अनुभवातून शिकलेली गोष्ट पुढे अनेक वर्षे तुमच्या उपयोगी पडते.
+    hi: इस अनुभव से सीखी बात आगे कई साल आपके काम आती है।
+    en: What you learn from this experience can help you for many years.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.factor.combust
+  domain: effort
+  applies_to:
+    conditions:
+    - c.yoga.factor.combust
+  term:
+    mr: या योगातील ग्रह अस्त आहे, म्हणजे सूर्याजवळ असल्याने योगाचे फळ संमिश्र मिळते.
+    hi: इस योग का ग्रह अस्त है, यानी सूर्य के पास होने से योग का फल मिला-जुला मिलता है।
+    en: A planet of this yoga is combust, so being near the Sun it gives the yoga mixed results.
+  daily:
+    mr: उदाहरणार्थ, चांगली संधी मिळूनही तिचे श्रेय कमी मिळू शकते.
+    hi: उदाहरण के लिए, अच्छा अवसर मिलने पर भी उसका श्रेय कम मिल सकता है।
+    en: For example, a good chance may come while the credit for it stays small.
+  reduces:
+    mr: यामुळे योगाचे लाभ पूर्ण दिसायला वेळ लागू शकतो.
+    hi: इससे योग के लाभ पूरे दिखने में समय लग सकता है।
+    en: This can delay the full benefit of the yoga.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.factor.dignity
+  domain: effort
+  applies_to:
+    conditions:
+    - c.yoga.factor.d9_debilitated
+    - c.yoga.factor.d9_enemy
+    - c.yoga.factor.debilitated
+  term:
+    mr: या योगातील ग्रह दुर्बल राशीत आहे, म्हणजे योगाला प्रयत्नांचा अधिक आधार लागतो.
+    hi: इस योग का ग्रह कमज़ोर राशि में है, यानी योग को प्रयास का अधिक सहारा चाहिए।
+    en: A planet of this yoga is in a weak sign, so the yoga needs more support from effort.
+  daily:
+    mr: उदाहरणार्थ, योग्यता असूनही ती सिद्ध करायला जास्त मेहनत लागू शकते.
+    hi: उदाहरण के लिए, योग्यता होने पर भी उसे साबित करने में ज़्यादा मेहनत लग सकती है।
+    en: For example, you may have the ability and still need more work to show it.
+  reduces:
+    mr: यामुळे योगाचे फळ कमी किंवा उशिरा मिळू शकते.
+    hi: इससे योग का फल कम या देर से मिल सकता है।
+    en: This can make the yoga's results smaller or later.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.factor.strength
+  domain: effort
+  applies_to:
+    conditions:
+    - c.yoga.factor.dusthana
+    - c.yoga.factor.shadbala_weak
+  term:
+    mr: या योगातील ग्रह बळाने कमी किंवा कठीण भावात आहे, म्हणजे योग हळू पिकतो.
+    hi: इस योग का ग्रह बल में कम या कठिन भाव में है, यानी योग धीरे पकता है।
+    en: A planet of this yoga is low in strength or in a hard house, so the yoga ripens slowly.
+  daily:
+    mr: उदाहरणार्थ, सुरुवातीला अपेक्षित निकाल न दिसल्याने उत्साह कमी होऊ शकतो.
+    hi: उदाहरण के लिए, शुरू में अपेक्षित नतीजा न दिखने से उत्साह घट सकता है।
+    en: For example, early results may be thin and your enthusiasm may dip.
+  reduces:
+    mr: यामुळे योगाचे फळ टप्प्याटप्प्याने मिळू शकते.
+    hi: इससे योग का फल चरणों में मिल सकता है।
+    en: This can make the yoga give its results in stages.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.factor.aspect
+  domain: effort
+  applies_to:
+    conditions:
+    - c.yoga.factor.malefic_aspect
+  term:
+    mr: या योगातील ग्रहावर कठोर ग्रहाची दृष्टी आहे, म्हणजे मार्गात थोडे घर्षण येते.
+    hi: इस योग के ग्रह पर कठोर ग्रह की दृष्टि है, यानी रास्ते में कुछ घर्षण आता है।
+    en: A sterner planet looks at a planet of this yoga, which brings some friction on the way.
+  daily:
+    mr: उदाहरणार्थ, चालू कामात टीका किंवा अडथळा अचानक येऊ शकतो.
+    hi: उदाहरण के लिए, चलते काम में आलोचना या रुकावट अचानक आ सकती है।
+    en: For example, criticism or a hurdle may appear in the middle of a task.
+  reduces:
+    mr: यामुळे कामाचा वेग काही काळ कमी होऊ शकतो.
+    hi: इससे काम की रफ़्तार कुछ समय घट सकती है।
+    en: This can slow the pace of your work for a while.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.yoga.factor.no_dasha
+  domain: effort
+  applies_to:
+    conditions:
+    - c.yoga.factor.no_dasha_in_life
+  term:
+    mr: या योगातील ग्रहांची महादशा मुख्य आयुष्यकाळात येत नाही, म्हणून फळ अंतर्दशांतून मिळते.
+    hi: इस योग के ग्रहों की महादशा मुख्य जीवन-काल में नहीं आती, इसलिए फल अंतर्दशाओं से मिलता है।
+    en: The main periods of this yoga's planets fall outside your active years, so results come through sub-periods.
+  daily:
+    mr: उदाहरणार्थ, लाभाच्या संधी थोड्या थोड्या अंतराने येऊ शकतात.
+    hi: उदाहरण के लिए, लाभ के अवसर थोड़े-थोड़े अंतर पर आ सकते हैं।
+    en: For example, chances to benefit may come in short separate windows.
+  reduces:
+    mr: यामुळे योगाचे फळ एकसलग न मिळता तुकड्यांत मिळू शकते.
+    hi: इससे योग का फल लगातार न मिलकर टुकड़ों में मिल सकता है।
+    en: This can make the yoga's results come in pieces and not all together.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.dosha.mangal
+  domain: relationship
+  applies_to:
+    conditions:
+    - c.dosha.mangal
+    - c.mangal.present
+    - c.mangal.present_cancelled
+  term:
+    mr: मंगळ दोष म्हणजे विवाहात ऊर्जा आणि स्वभावाचा समतोल जाणीवपूर्वक सांभाळावा लागतो.
+    hi: मंगल दोष का अर्थ है कि विवाह में ऊर्जा और स्वभाव का संतुलन सोचकर सँभालना पड़ता है।
+    en: The Mangal factor means that energy and temper in marriage need conscious balance.
+  daily:
+    mr: उदाहरणार्थ, लहान मतभेद घाईच्या शब्दांनी वाढू शकतात.
+    hi: उदाहरण के लिए, छोटा मतभेद जल्दबाज़ी के शब्दों से बढ़ सकता है।
+    en: For example, a small difference may grow through words said in haste.
+  reduces:
+    mr: यामुळे नात्यात समजूत बसायला वेळ लागू शकतो.
+    hi: इससे रिश्ते में तालमेल बैठने में समय लग सकता है।
+    en: This can delay an easy understanding in the relationship.
+  actions:
+  - mr: घरच्यांशी तुम्ही अपेक्षा आधीच मोकळेपणाने बोलून घ्या.
+    hi: घर के लोगों से आप अपेक्षाएँ पहले ही खुलकर बात करें।
+    en: You can talk over expectations openly with your family in advance.
+  - mr: राग आल्यावर तुम्ही उत्तर द्यायला थोडा वेळ थांबा.
+    hi: गुस्सा आने पर आप जवाब देने से पहले थोड़ा रुकें।
+    en: When anger rises, you can pause a while before you reply.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: या अनुभवातून शिकलेली गोष्ट पुढे अनेक वर्षे तुमच्या उपयोगी पडते.
+    hi: इस अनुभव से सीखी बात आगे कई साल आपके काम आती है।
+    en: What you learn from this experience can help you for many years.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.dosha.kalsarpa
+  domain: mind
+  applies_to:
+    conditions:
+    - c.dosha.kalsarpa
+    - c.kalsarpa.full
+    - c.kalsarpa.partial
+  term:
+    mr: कालसर्प म्हणजे सर्व ग्रह राहू आणि केतूच्या एका बाजूला असणे, जी उत्तरकालीन कल्पना आहे.
+    hi: कालसर्प का अर्थ है सभी ग्रहों का राहु और केतु के एक ओर होना, जो बाद के समय की धारणा है।
+    en: Kalsarpa means that the planets lie on one side of Rahu and Ketu, and it is a later idea.
+  daily:
+    mr: उदाहरणार्थ, प्रगती काही काळ थांबल्यासारखी आणि मग वेगाने झाल्यासारखी वाटू शकते.
+    hi: उदाहरण के लिए, प्रगति कुछ समय रुकी और फिर तेज़ हुई लग सकती है।
+    en: For example, progress may seem stalled for a while and then move quickly.
+  reduces:
+    mr: यामुळे काही टप्प्यांवर अधिक धीर लागू शकतो.
+    hi: इससे कुछ चरणों में अधिक धैर्य लग सकता है।
+    en: This can ask for extra patience at some stages.
+  actions:
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.saturn.sade_sati
+  domain: effort
+  applies_to:
+    conditions:
+    - c.saturn.sade_sati
+    - c.year.saturn.sade_sati.1
+    - c.year.saturn.sade_sati.2
+    - c.year.saturn.sade_sati.3
+    - saturn.sade_sati
+  term:
+    mr: साडेसाती म्हणजे जन्मचंद्राच्या आसपासच्या तीन राशींतून शनीचे भ्रमण.
+    hi: साढ़े साती का अर्थ है जन्म के चंद्रमा के आस-पास की तीन राशियों से शनि का गोचर।
+    en: Sade Sati is Saturn's passage through the three signs around your natal Moon.
+  daily:
+    mr: उदाहरणार्थ, नेहमीचे काम पूर्ण करायलाही जास्त मेहनत आणि धीर लागू शकतो.
+    hi: उदाहरण के लिए, रोज़ के काम पूरे करने में भी ज़्यादा मेहनत और धैर्य लग सकता है।
+    en: For example, even routine work may ask for more effort and patience.
+  reduces:
+    mr: यामुळे निकाल उशिरा येऊन मनावर ताण वाटू शकतो.
+    hi: इससे नतीजे देर से आकर मन पर तनाव लग सकता है।
+    en: This can delay results and add pressure on the mind.
+  actions:
+  - mr: झोप, आहार आणि व्यायामाची लय तुम्ही नियमित ठेवा.
+    hi: नींद, भोजन और व्यायाम की लय आप नियमित रखें।
+    en: You can keep a regular rhythm of sleep, food and exercise.
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  improves:
+    mr: हा टप्पा पुढे सरकतो आणि तुमचा अनुभव वाढतो तशी परिस्थिती हलकी होते.
+    hi: यह दौर आगे बढ़ता है और अनुभव जुड़ता है तो स्थिति हल्की होती जाती है।
+    en: The situation eases as this phase moves on and your experience grows.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.saturn.ashtama
+  domain: effort
+  applies_to:
+    conditions:
+    - c.saturn.ashtama_shani
+    - c.year.saturn.ashtama.1
+    - saturn.ashtama_shani
+  term:
+    mr: अष्टम शनी म्हणजे जन्मचंद्रापासून आठव्या राशीत शनीचे भ्रमण.
+    hi: अष्टम शनि का अर्थ है जन्म के चंद्रमा से आठवीं राशि में शनि का गोचर।
+    en: Ashtama Shani is Saturn's passage through the eighth sign from your natal Moon.
+  daily:
+    mr: उदाहरणार्थ, आखलेली योजना अचानक बदलावी लागू शकते.
+    hi: उदाहरण के लिए, बनी हुई योजना अचानक बदलनी पड़ सकती है।
+    en: For example, a plan already made may need to change suddenly.
+  reduces:
+    mr: यामुळे कामांत खंड आणि थकवा येऊ शकतो.
+    hi: इससे कामों में रुकावट और थकान आ सकती है।
+    en: This can bring breaks in your work and some tiredness.
+  actions:
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  improves:
+    mr: हा टप्पा पुढे सरकतो आणि तुमचा अनुभव वाढतो तशी परिस्थिती हलकी होते.
+    hi: यह दौर आगे बढ़ता है और अनुभव जुड़ता है तो स्थिति हल्की होती जाती है।
+    en: The situation eases as this phase moves on and your experience grows.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.saturn.kantaka
+  domain: effort
+  applies_to:
+    conditions:
+    - c.saturn.kantaka_shani
+    - c.year.saturn.kantaka.1
+    - c.year.saturn.kantaka.2
+    - c.year.saturn.kantaka.3
+  term:
+    mr: कंटक शनी म्हणजे जन्मचंद्रापासून चौथ्या, सातव्या किंवा दहाव्या राशीत शनीचे भ्रमण.
+    hi: कंटक शनि का अर्थ है जन्म के चंद्रमा से चौथी, सातवीं या दसवीं राशि में शनि का गोचर।
+    en: Kantaka Shani is Saturn's passage through the fourth, seventh or tenth sign from your Moon.
+  daily:
+    mr: उदाहरणार्थ, घर, भागीदारी किंवा कामात जबाबदारी वाढू शकते.
+    hi: उदाहरण के लिए, घर, साझेदारी या काम में ज़िम्मेदारी बढ़ सकती है।
+    en: For example, duties may grow at home, in partnership or at work.
+  reduces:
+    mr: यामुळे विश्रांती कमी होऊन प्रगती संथ वाटू शकते.
+    hi: इससे आराम घटकर प्रगति धीमी लग सकती है।
+    en: This can cut into rest and make progress feel slow.
+  actions:
+  - mr: झोप, आहार आणि व्यायामाची लय तुम्ही नियमित ठेवा.
+    hi: नींद, भोजन और व्यायाम की लय आप नियमित रखें।
+    en: You can keep a regular rhythm of sleep, food and exercise.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: हा टप्पा पुढे सरकतो आणि तुमचा अनुभव वाढतो तशी परिस्थिती हलकी होते.
+    hi: यह दौर आगे बढ़ता है और अनुभव जुड़ता है तो स्थिति हल्की होती जाती है।
+    en: The situation eases as this phase moves on and your experience grows.
+  closing:
+    mr: धीर आणि नियमितता तुम्हाला या टप्प्यातून सक्षमपणे पुढे नेतील.
+    hi: धैर्य और नियमितता आपको इस दौर से सक्षम होकर आगे ले जाएँगे।
+    en: Patience and regularity can carry you through this phase with more ability.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.birth.tithi
+  domain: mind
+  applies_to:
+    conditions:
+    - c.birth.amavasya
+    - c.birth.bhadra
+    - c.birth.krishna_chaturdashi
+    - c.birth.tithi_kshaya
+  term:
+    mr: जन्मतिथी किंवा करणाशी संबंधित एक पारंपरिक नोंद अधिक संयमाची आठवण देते.
+    hi: जन्म-तिथि या करण से जुड़ी एक पारंपरिक बात अधिक संयम की याद दिलाती है।
+    en: A traditional note on your birth tithi or karana is a reminder to be measured.
+  daily:
+    mr: उदाहरणार्थ, बदलाच्या काळात मन थोडे अस्थिर वाटू शकते.
+    hi: उदाहरण के लिए, बदलाव के दौर में मन थोड़ा अस्थिर लग सकता है।
+    en: For example, your mind may feel a little unsettled in times of change.
+  reduces:
+    mr: यामुळे नव्या परिस्थितीशी जुळवून घ्यायला वेळ लागू शकतो.
+    hi: इससे नई स्थिति से तालमेल बैठाने में समय लग सकता है।
+    en: This can make it take longer to settle into new conditions.
+  actions:
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  - mr: महिन्यातून एकदा तुम्ही एखादे सेवाभावी काम करा.
+    hi: महीने में एक बार आप कोई सेवा का काम करें।
+    en: You can do some act of service once a month.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.birth.gandanta
+  domain: mind
+  applies_to:
+    conditions:
+    - c.birth.abhukta_mula
+    - c.birth.lagna_gandanta
+    - c.birth.nakshatra_gandanta
+    - c.birth.tithi_gandanta
+  term:
+    mr: जन्म राशी आणि नक्षत्राच्या संधीजवळ असल्याने स्थिरतेसाठी थोडे अधिक प्रयत्न लागतात.
+    hi: जन्म राशि और नक्षत्र के जोड़ के पास होने से स्थिरता के लिए थोड़ा अधिक प्रयास लगता है।
+    en: Birth near a joint of sign and nakshatra means that steadiness takes a little more effort.
+  daily:
+    mr: उदाहरणार्थ, बदलाच्या काळात मन थोडे अस्थिर वाटू शकते.
+    hi: उदाहरण के लिए, बदलाव के दौर में मन थोड़ा अस्थिर लग सकता है।
+    en: For example, your mind may feel a little unsettled in times of change.
+  reduces:
+    mr: यामुळे नव्या परिस्थितीशी जुळवून घ्यायला वेळ लागू शकतो.
+    hi: इससे नई स्थिति से तालमेल बैठाने में समय लग सकता है।
+    en: This can make it take longer to settle into new conditions.
+  actions:
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  - mr: महिन्यातून एकदा तुम्ही एखादे सेवाभावी काम करा.
+    hi: महीने में एक बार आप कोई सेवा का काम करें।
+    en: You can do some act of service once a month.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.birth.sky
+  domain: mind
+  applies_to:
+    conditions:
+    - c.birth.eclipse
+    - c.birth.paridha
+    - c.birth.sankranti
+    - c.birth.vajra
+    - c.birth.vyatipata
+  term:
+    mr: जन्मदिवशीच्या आकाशस्थितीबद्दल ग्रंथातील एक नोंद शांत आणि नियमित राहण्यास सांगते.
+    hi: जन्म-दिन की आकाश-स्थिति पर ग्रंथ की एक बात शांत और नियमित रहने को कहती है।
+    en: A note in the texts on the sky of your birth day advises calm and regular habits.
+  daily:
+    mr: उदाहरणार्थ, बदलाच्या काळात मन थोडे अस्थिर वाटू शकते.
+    hi: उदाहरण के लिए, बदलाव के दौर में मन थोड़ा अस्थिर लग सकता है।
+    en: For example, your mind may feel a little unsettled in times of change.
+  reduces:
+    mr: यामुळे नव्या परिस्थितीशी जुळवून घ्यायला वेळ लागू शकतो.
+    hi: इससे नई स्थिति से तालमेल बैठाने में समय लग सकता है।
+    en: This can make it take longer to settle into new conditions.
+  actions:
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  - mr: महिन्यातून एकदा तुम्ही एखादे सेवाभावी काम करा.
+    hi: महीने में एक बार आप कोई सेवा का काम करें।
+    en: You can do some act of service once a month.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: तुमचे प्रामाणिक प्रयत्न हीच तुमची सर्वांत विश्वासू ताकद आहे.
+    hi: आपका ईमानदार प्रयास ही आपकी सबसे भरोसेमंद ताक़त है।
+    en: Your sincere effort is the most reliable strength that you have.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.qa.c_afflicted
+  domain: effort
+  applies_to:
+    conditions:
+    - c.qa.c_afflicted
+  term:
+    mr: या प्रश्नाशी संबंधित ग्रह कमकुवत किंवा पीडित आहे, म्हणजे त्याला अधिक आधार लागतो.
+    hi: इस सवाल से जुड़ा ग्रह कमज़ोर या पीड़ित है, यानी उसे अधिक सहारे की ज़रूरत है।
+    en: A planet tied to this question is weak or under pressure, so it needs more support.
+  daily:
+    mr: उदाहरणार्थ, पहिल्या प्रयत्नात अपेक्षित उत्तर न मिळू शकते.
+    hi: उदाहरण के लिए, पहले प्रयास में अपेक्षित जवाब न मिल सके।
+    en: For example, the first attempt may not bring the answer you hoped for.
+  reduces:
+    mr: यामुळे या विषयाचे फळ उशिरा किंवा जास्त प्रयत्नानंतर मिळू शकते.
+    hi: इससे इस विषय का फल देर से या ज़्यादा प्रयास के बाद मिल सकता है।
+    en: This can delay the result in this matter or make it need more effort.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: निर्णयाआधी तुम्ही अनुभवी व्यक्तीचे मत ऐकून घ्या.
+    hi: निर्णय से पहले आप किसी अनुभवी व्यक्ति की राय सुनें।
+    en: You can hear the view of an experienced person before you decide.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.qa.c_bad
+  domain: work
+  applies_to:
+    conditions:
+    - c.qa.c_bad
+  term:
+    mr: या प्रश्नाचा भावस्वामी कठीण भावात आहे, म्हणजे मार्गात अधिक अडथळे येतात.
+    hi: इस सवाल का भाव-स्वामी कठिन भाव में है, यानी रास्ते में अधिक रुकावटें आती हैं।
+    en: The lord of the house for this question sits in a harder house, so the way has more hurdles.
+  daily:
+    mr: उदाहरणार्थ, कागदपत्रे किंवा मंजुरीत अनपेक्षित उशीर होऊ शकतो.
+    hi: उदाहरण के लिए, काग़ज़ों या मंज़ूरी में अनपेक्षित देर हो सकती है।
+    en: For example, papers or an approval may be delayed without warning.
+  reduces:
+    mr: यामुळे कामाची गती कमी होऊ शकते.
+    hi: इससे काम की गति कम हो सकती है।
+    en: This can slow the speed at which things move.
+  actions:
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.qa.c_dv
+  domain: learning
+  applies_to:
+    conditions:
+    - c.qa.c_dv
+  term:
+    mr: या विषयाच्या वर्गकुंडलीत भावस्वामी दुर्बल आहे, म्हणजे टिकाऊ फळासाठी सराव लागतो.
+    hi: इस विषय की वर्ग-कुंडली में भाव-स्वामी कमज़ोर है, यानी टिकाऊ फल के लिए अभ्यास चाहिए।
+    en: In the divisional chart for this matter the house lord is weak, so lasting results need practice.
+  daily:
+    mr: उदाहरणार्थ, सुरुवातीचे यश टिकवायला जास्त काळजी घ्यावी लागू शकते.
+    hi: उदाहरण के लिए, शुरू की सफलता टिकाने में ज़्यादा ध्यान देना पड़ सकता है।
+    en: For example, an early success may need extra care to keep.
+  reduces:
+    mr: यामुळे परिणाम स्थिर व्हायला वेळ लागू शकतो.
+    hi: इससे परिणाम पक्के होने में समय लग सकता है।
+    en: This can delay the point where the result becomes steady.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.qa.c_saturn
+  domain: effort
+  applies_to:
+    conditions:
+    - c.qa.c_saturn
+  term:
+    mr: सध्या शनीचे गोचर या विषयावर संयमाची मागणी करते.
+    hi: अभी शनि का गोचर इस विषय में धैर्य की माँग करता है।
+    en: Saturn's present transit asks for patience in this matter.
+  daily:
+    mr: उदाहरणार्थ, ठरलेल्या गोष्टी नेहमीपेक्षा हळू पुढे सरकू शकतात.
+    hi: उदाहरण के लिए, तय बातें आम दिनों से धीरे आगे बढ़ सकती हैं।
+    en: For example, agreed things may move forward more slowly than usual.
+  reduces:
+    mr: यामुळे निकाल लांबू शकतो, पण तयारी पक्की होऊ शकते.
+    hi: इससे नतीजा टल सकता है, पर तैयारी पक्की हो सकती है।
+    en: This can push back the result while it firms up your preparation.
+  actions:
+  - mr: झोप, आहार आणि व्यायामाची लय तुम्ही नियमित ठेवा.
+    hi: नींद, भोजन और व्यायाम की लय आप नियमित रखें।
+    en: You can keep a regular rhythm of sleep, food and exercise.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.qa.c_lord_in
+  domain: money
+  applies_to:
+    conditions:
+    - c.qa.c_lord_in
+  term:
+    mr: संबंधित भावस्वामी अशा स्थानी आहे जिथून या विषयात काळजी घ्यावी लागते.
+    hi: संबंधित भाव-स्वामी ऐसी जगह है जहाँ से इस विषय में सावधानी रखनी पड़ती है।
+    en: The related house lord sits in a place from which this matter needs care.
+  daily:
+    mr: उदाहरणार्थ, एका गोष्टीतील खर्च किंवा ताण दुसऱ्या गोष्टीवर येऊ शकतो.
+    hi: उदाहरण के लिए, एक बात का खर्च या तनाव दूसरी बात पर आ सकता है।
+    en: For example, cost or strain from one side may spill into another.
+  reduces:
+    mr: यामुळे या विषयातील लाभ थोडा कमी राहू शकतो.
+    hi: इससे इस विषय का लाभ कुछ कम रह सकता है।
+    en: This can leave the gain in this matter somewhat smaller.
+  actions:
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.qa.c_weak_house
+  domain: money
+  applies_to:
+    conditions:
+    - c.qa.c_weak_house
+  term:
+    mr: या प्रश्नाशी संबंधित भावाचा आधार कमी आहे, म्हणजे स्वतःची व्यवस्था महत्त्वाची ठरते.
+    hi: इस सवाल से जुड़े भाव का सहारा कम है, यानी अपनी व्यवस्था अहम हो जाती है।
+    en: The house tied to this question has less support, so your own system matters more.
+  daily:
+    mr: उदाहरणार्थ, कमाई ठीक असूनही हातात शिल्लक कमी राहू शकते.
+    hi: उदाहरण के लिए, कमाई ठीक होने पर भी हाथ में बचत कम रह सकती है।
+    en: For example, earnings may be fair and yet little stays with you.
+  reduces:
+    mr: यामुळे बचत आणि आर्थिक सुरक्षितता तयार व्हायला वेळ लागू शकतो.
+    hi: इससे बचत और आर्थिक सुरक्षा बनने में समय लग सकता है।
+    en: This can slow the building of savings and financial safety.
+  actions:
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.qa.c_malefic
+  domain: relationship
+  applies_to:
+    conditions:
+    - c.qa.c_malefic
+  term:
+    mr: या भावावर कठोर ग्रहांचा प्रभाव आहे आणि सौम्य ग्रहांचा आधार कमी आहे.
+    hi: इस भाव पर कठोर ग्रहों का असर है और सौम्य ग्रहों का सहारा कम है।
+    en: Sterner planets touch this house and gentle planets give it little support.
+  daily:
+    mr: उदाहरणार्थ, बोलण्यातील कडकपणामुळे गैरसमज होऊ शकतो.
+    hi: उदाहरण के लिए, बोलने की सख़्ती से ग़लतफ़हमी हो सकती है।
+    en: For example, a sharp tone may lead to a misunderstanding.
+  reduces:
+    mr: यामुळे नात्यातील सहजता कमी होऊ शकते.
+    hi: इससे रिश्ते की सहजता घट सकती है।
+    en: This can take some ease out of the relationship.
+  actions:
+  - mr: घरच्यांशी तुम्ही अपेक्षा आधीच मोकळेपणाने बोलून घ्या.
+    hi: घर के लोगों से आप अपेक्षाएँ पहले ही खुलकर बात करें।
+    en: You can talk over expectations openly with your family in advance.
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.qa.c_home_ties
+  domain: relationship
+  applies_to:
+    conditions:
+    - c.qa.c_home_ties
+  term:
+    mr: घराशी घट्ट बांधिलकी आहे, त्यामुळे दूरच्या निर्णयासाठी जास्त तयारी लागते.
+    hi: घर से गहरा लगाव है, इसलिए दूर जाने के निर्णय के लिए अधिक तैयारी चाहिए।
+    en: Your ties to home are strong, so a decision to move far needs more preparation.
+  daily:
+    mr: उदाहरणार्थ, बाहेर जाण्याची संधी आली तरी मन घराकडे ओढले जाऊ शकते.
+    hi: उदाहरण के लिए, बाहर जाने का मौक़ा आने पर भी मन घर की ओर खिंच सकता है।
+    en: For example, when a chance to go away comes, your heart may pull towards home.
+  reduces:
+    mr: यामुळे निर्णय घ्यायला वेळ लागू शकतो.
+    hi: इससे निर्णय लेने में समय लग सकता है।
+    en: This can delay the moment of your decision.
+  actions:
+  - mr: घरच्यांशी तुम्ही अपेक्षा आधीच मोकळेपणाने बोलून घ्या.
+    hi: घर के लोगों से आप अपेक्षाएँ पहले ही खुलकर बात करें।
+    en: You can talk over expectations openly with your family in advance.
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  improves:
+    mr: सराव आणि अनुभव वाढतो तशी ही बाजू हळूहळू मजबूत होते.
+    hi: अभ्यास और अनुभव बढ़ने के साथ यह पक्ष धीरे-धीरे मज़बूत होता है।
+    en: As practice and experience grow, this side steadily becomes stronger.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.area.personality
+  domain: mind
+  applies_to:
+    conditions:
+    - personality.attention
+  term:
+    mr: कुंडलीचा एकत्रित अंदाज स्वभाव आणि आत्मविश्वास या बाबतीत अधिक लक्ष देण्यास सांगतो.
+    hi: कुंडली का कुल आकलन स्वभाव और आत्मविश्वास के विषय में अधिक ध्यान देने को कहता है।
+    en: The chart taken together asks for more attention to temperament and confidence.
+  daily:
+    mr: उदाहरणार्थ, या विषयातील कामे पुढे ढकलली तर ती साचत जाऊ शकतात.
+    hi: उदाहरण के लिए, इस विषय के काम टालने पर वे जमा होते जा सकते हैं।
+    en: For example, tasks in this area may pile up if you keep postponing them.
+  reduces:
+    mr: यामुळे या क्षेत्रातील समाधान आणि प्रगती उशिरा मिळू शकते.
+    hi: इससे इस क्षेत्र का संतोष और प्रगति देर से मिल सकती है।
+    en: This can delay progress and satisfaction in this area.
+  actions:
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  - mr: झोप, आहार आणि व्यायामाची लय तुम्ही नियमित ठेवा.
+    hi: नींद, भोजन और व्यायाम की लय आप नियमित रखें।
+    en: You can keep a regular rhythm of sleep, food and exercise.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.area.career
+  domain: work
+  applies_to:
+    conditions:
+    - career.attention
+  term:
+    mr: कुंडलीचा एकत्रित अंदाज नोकरी आणि व्यवसाय या बाबतीत अधिक लक्ष देण्यास सांगतो.
+    hi: कुंडली का कुल आकलन नौकरी और व्यवसाय के विषय में अधिक ध्यान देने को कहता है।
+    en: The chart taken together asks for more attention to work and career.
+  daily:
+    mr: उदाहरणार्थ, या विषयातील कामे पुढे ढकलली तर ती साचत जाऊ शकतात.
+    hi: उदाहरण के लिए, इस विषय के काम टालने पर वे जमा होते जा सकते हैं।
+    en: For example, tasks in this area may pile up if you keep postponing them.
+  reduces:
+    mr: यामुळे या क्षेत्रातील समाधान आणि प्रगती उशिरा मिळू शकते.
+    hi: इससे इस क्षेत्र का संतोष और प्रगति देर से मिल सकती है।
+    en: This can delay progress and satisfaction in this area.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.area.money
+  domain: money
+  applies_to:
+    conditions:
+    - money.attention
+  term:
+    mr: कुंडलीचा एकत्रित अंदाज पैसा आणि बचत या बाबतीत अधिक लक्ष देण्यास सांगतो.
+    hi: कुंडली का कुल आकलन धन और बचत के विषय में अधिक ध्यान देने को कहता है।
+    en: The chart taken together asks for more attention to money and savings.
+  daily:
+    mr: उदाहरणार्थ, या विषयातील कामे पुढे ढकलली तर ती साचत जाऊ शकतात.
+    hi: उदाहरण के लिए, इस विषय के काम टालने पर वे जमा होते जा सकते हैं।
+    en: For example, tasks in this area may pile up if you keep postponing them.
+  reduces:
+    mr: यामुळे या क्षेत्रातील समाधान आणि प्रगती उशिरा मिळू शकते.
+    hi: इससे इस क्षेत्र का संतोष और प्रगति देर से मिल सकती है।
+    en: This can delay progress and satisfaction in this area.
+  actions:
+  - mr: अनपेक्षित खर्चासाठी तुम्ही काही महिन्यांची राखीव रक्कम जमा करा.
+    hi: अनपेक्षित खर्च के लिए आप कुछ महीनों की आपात-निधि बनाएँ।
+    en: You can set aside a reserve that covers a few months of expenses.
+  - mr: अटी, आकडे आणि तारखा तुम्ही लिहून ठेवा.
+    hi: शर्तें, आँकड़े और तारीख़ें आप लिखकर रखें।
+    en: You can keep terms, figures and dates in writing.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.area.learning
+  domain: learning
+  applies_to:
+    conditions:
+    - learning.attention
+  term:
+    mr: कुंडलीचा एकत्रित अंदाज शिक्षण आणि कौशल्य या बाबतीत अधिक लक्ष देण्यास सांगतो.
+    hi: कुंडली का कुल आकलन शिक्षा और कौशल के विषय में अधिक ध्यान देने को कहता है।
+    en: The chart taken together asks for more attention to study and skill.
+  daily:
+    mr: उदाहरणार्थ, या विषयातील कामे पुढे ढकलली तर ती साचत जाऊ शकतात.
+    hi: उदाहरण के लिए, इस विषय के काम टालने पर वे जमा होते जा सकते हैं।
+    en: For example, tasks in this area may pile up if you keep postponing them.
+  reduces:
+    mr: यामुळे या क्षेत्रातील समाधान आणि प्रगती उशिरा मिळू शकते.
+    hi: इससे इस क्षेत्र का संतोष और प्रगति देर से मिल सकती है।
+    en: This can delay progress and satisfaction in this area.
+  actions:
+  - mr: तुमच्या कामातील एक कौशल्य तुम्ही नियमित सरावाने वाढवा.
+    hi: अपने काम का एक कौशल आप नियमित अभ्यास से बढ़ाएँ।
+    en: You can build one work skill through regular practice.
+  - mr: निर्णयाआधी तुम्ही अनुभवी व्यक्तीचे मत ऐकून घ्या.
+    hi: निर्णय से पहले आप किसी अनुभवी व्यक्ति की राय सुनें।
+    en: You can hear the view of an experienced person before you decide.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.area.family
+  domain: relationship
+  applies_to:
+    conditions:
+    - family.attention
+  term:
+    mr: कुंडलीचा एकत्रित अंदाज कुटुंब आणि घर या बाबतीत अधिक लक्ष देण्यास सांगतो.
+    hi: कुंडली का कुल आकलन परिवार और घर के विषय में अधिक ध्यान देने को कहता है।
+    en: The chart taken together asks for more attention to family and home.
+  daily:
+    mr: उदाहरणार्थ, या विषयातील कामे पुढे ढकलली तर ती साचत जाऊ शकतात.
+    hi: उदाहरण के लिए, इस विषय के काम टालने पर वे जमा होते जा सकते हैं।
+    en: For example, tasks in this area may pile up if you keep postponing them.
+  reduces:
+    mr: यामुळे या क्षेत्रातील समाधान आणि प्रगती उशिरा मिळू शकते.
+    hi: इससे इस क्षेत्र का संतोष और प्रगति देर से मिल सकती है।
+    en: This can delay progress and satisfaction in this area.
+  actions:
+  - mr: घरच्यांशी तुम्ही अपेक्षा आधीच मोकळेपणाने बोलून घ्या.
+    hi: घर के लोगों से आप अपेक्षाएँ पहले ही खुलकर बात करें।
+    en: You can talk over expectations openly with your family in advance.
+  - mr: महिन्यातून एकदा तुम्ही एखादे सेवाभावी काम करा.
+    hi: महीने में एक बार आप कोई सेवा का काम करें।
+    en: You can do some act of service once a month.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.area.relationships
+  domain: relationship
+  applies_to:
+    conditions:
+    - relationships.attention
+  term:
+    mr: कुंडलीचा एकत्रित अंदाज नातेसंबंध आणि विवाह या बाबतीत अधिक लक्ष देण्यास सांगतो.
+    hi: कुंडली का कुल आकलन रिश्ते और विवाह के विषय में अधिक ध्यान देने को कहता है।
+    en: The chart taken together asks for more attention to relationships and marriage.
+  daily:
+    mr: उदाहरणार्थ, या विषयातील कामे पुढे ढकलली तर ती साचत जाऊ शकतात.
+    hi: उदाहरण के लिए, इस विषय के काम टालने पर वे जमा होते जा सकते हैं।
+    en: For example, tasks in this area may pile up if you keep postponing them.
+  reduces:
+    mr: यामुळे या क्षेत्रातील समाधान आणि प्रगती उशिरा मिळू शकते.
+    hi: इससे इस क्षेत्र का संतोष और प्रगति देर से मिल सकती है।
+    en: This can delay progress and satisfaction in this area.
+  actions:
+  - mr: घरच्यांशी तुम्ही अपेक्षा आधीच मोकळेपणाने बोलून घ्या.
+    hi: घर के लोगों से आप अपेक्षाएँ पहले ही खुलकर बात करें।
+    en: You can talk over expectations openly with your family in advance.
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.area.health_mind
+  domain: health
+  applies_to:
+    conditions:
+    - health_mind.attention
+  term:
+    mr: कुंडलीचा एकत्रित अंदाज आरोग्यसवयी आणि मनःस्थिती या बाबतीत अधिक लक्ष देण्यास सांगतो.
+    hi: कुंडली का कुल आकलन सेहत की आदतें और मनोदशा के विषय में अधिक ध्यान देने को कहता है।
+    en: The chart taken together asks for more attention to wellbeing habits and state of mind.
+  daily:
+    mr: उदाहरणार्थ, या विषयातील कामे पुढे ढकलली तर ती साचत जाऊ शकतात.
+    hi: उदाहरण के लिए, इस विषय के काम टालने पर वे जमा होते जा सकते हैं।
+    en: For example, tasks in this area may pile up if you keep postponing them.
+  reduces:
+    mr: यामुळे या क्षेत्रातील समाधान आणि प्रगती उशिरा मिळू शकते.
+    hi: इससे इस क्षेत्र का संतोष और प्रगति देर से मिल सकती है।
+    en: This can delay progress and satisfaction in this area.
+  actions:
+  - mr: झोप, आहार आणि व्यायामाची लय तुम्ही नियमित ठेवा.
+    hi: नींद, भोजन और व्यायाम की लय आप नियमित रखें।
+    en: You can keep a regular rhythm of sleep, food and exercise.
+  - mr: रोज दहा मिनिटे तुम्ही शांत श्वसन किंवा ध्यान करा.
+    hi: रोज़ दस मिनट आप शांत श्वास या ध्यान करें।
+    en: You can spend ten quiet minutes each day on breathing or meditation.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.area.house
+  domain: effort
+  applies_to:
+    conditions:
+    - house.attention
+    - sav.attention
+    - bb.low
+  term:
+    mr: कुंडलीचा एकत्रित अंदाज कुंडलीतील एक भाव या बाबतीत अधिक लक्ष देण्यास सांगतो.
+    hi: कुंडली का कुल आकलन कुंडली का एक भाव के विषय में अधिक ध्यान देने को कहता है।
+    en: The chart taken together asks for more attention to one house of your chart.
+  daily:
+    mr: उदाहरणार्थ, या विषयातील कामे पुढे ढकलली तर ती साचत जाऊ शकतात.
+    hi: उदाहरण के लिए, इस विषय के काम टालने पर वे जमा होते जा सकते हैं।
+    en: For example, tasks in this area may pile up if you keep postponing them.
+  reduces:
+    mr: यामुळे या क्षेत्रातील समाधान आणि प्रगती उशिरा मिळू शकते.
+    hi: इससे इस क्षेत्र का संतोष और प्रगति देर से मिल सकती है।
+    en: This can delay progress and satisfaction in this area.
+  actions:
+  - mr: महिन्यातून एकदा तुम्ही प्रगतीचा आढावा घेऊन पुढचे पाऊल ठरवा.
+    hi: महीने में एक बार आप प्रगति की समीक्षा करके अगला कदम तय करें।
+    en: You can review your progress once a month and choose the next step.
+  - mr: निर्णयाआधी तुम्ही अनुभवी व्यक्तीचे मत ऐकून घ्या.
+    hi: निर्णय से पहले आप किसी अनुभवी व्यक्ति की राय सुनें।
+    en: You can hear the view of an experienced person before you decide.
+  improves:
+    mr: काही महिने सातत्य ठेवले की ही सवय आपोआप तुमच्या कामी येते.
+    hi: कुछ महीने निरंतरता रखने पर यह आदत अपने आप काम आने लगती है।
+    en: After a few months of consistency the habit begins to serve you by itself.
+  closing:
+    mr: आज उचललेले एक लहान पाऊल पुढील प्रगतीचा पाया घालते.
+    hi: आज उठाया एक छोटा कदम आगे की प्रगति की नींव रखता है।
+    en: One small step taken today lays the ground for later progress.
+  practice_ref: null
+  rationale: General practical habit matched to the meaning of the factor.
+  source: null
+- id: g.planets.slow
+  domain: effort
+  applies_to:
+    conditions:
+    - sb.below
+    - ik.kashta
+    - jg.swapna
+    - jg.sushupti
+  term:
+    mr: यातील काही ग्रहांना गणनेनुसार कमी आधार आहे, म्हणून त्यांची फळे जास्त प्रयत्नाने मिळतात.
+    hi: इनमें से कुछ ग्रहों को गणना के अनुसार कम सहारा है, इसलिए उनका फल अधिक प्रयास से मिलता है।
+    en: Some of these planets have less support by calculation, so their results come with more effort.
+  daily:
+    mr: उदाहरणार्थ, या विषयांतील काम पूर्ण व्हायला अपेक्षेपेक्षा जास्त वेळ लागू शकतो.
+    hi: उदाहरण के लिए, इन विषयों का काम पूरा होने में उम्मीद से ज़्यादा समय लग सकता है।
+    en: For example, work in these matters may take longer to finish than you expected.
+  reduces:
+    mr: यामुळे प्रगतीचा वेग कमी होऊ शकतो आणि निकाल उशिरा दिसू शकतात.
+    hi: इससे प्रगति की गति घट सकती है और नतीजे देर से दिख सकते हैं।
+    en: This can slow your progress and make the results show later.
+  actions:
+  - mr: आठवड्याचा ठरावीक सराव ठेवा आणि प्रत्येक आठवड्यात काय झाले ते लिहा.
+    hi: हर हफ़्ते का अभ्यास तय रखें और लिखें कि उस हफ़्ते क्या हुआ।
+    en: You can fix a weekly practice and note what you did each week.
+  - mr: एका अनुभवी व्यक्तीकडून महिन्यातून एकदा आपल्या कामावर मत घ्या.
+    hi: किसी अनुभवी व्यक्ति से महीने में एक बार अपने काम पर राय लें।
+    en: You can ask an experienced person once a month to look over your work.
+  improves:
+    mr: सराव, अनुभव आणि चांगली दशा यामुळे हे विषय हळूहळू सोपे होतात.
+    hi: अभ्यास, अनुभव और अच्छी दशा से ये विषय धीरे-धीरे आसान होते हैं।
+    en: Practice, experience and a better period make these matters easier over time.
+  closing:
+    mr: छोट्या सातत्यपूर्ण पावलांनी तुम्ही हा पाया भक्कम करू शकता.
+    hi: छोटे और लगातार कदमों से आप यह नींव मज़बूत कर सकते हैं।
+    en: With small and steady steps you can make this base firm.
+  rationale: Patrika strength tables (below required strength, kashta, dreaming or sleeping state); effort and review.
+- id: g.period.prepare
+  domain: effort
+  applies_to:
+    conditions:
+    - gochara.effort
+    - gochara.vedha
+    - saturn.now.prepare
+    - varshaphal.muntha.care
+  term:
+    mr: हा काळ या विषयांत नेहमीपेक्षा जास्त तयारी आणि संयम मागतो.
+    hi: यह समय इन विषयों में सामान्य से अधिक तैयारी और धैर्य माँगता है।
+    en: This period asks for more preparation and patience than usual in these matters.
+  daily:
+    mr: उदाहरणार्थ, ठरवलेले काम पुढे ढकलावे लागू शकते किंवा पुन्हा करावे लागू शकते.
+    hi: उदाहरण के लिए, तय किया काम आगे टालना या दोबारा करना पड़ सकता है।
+    en: For example, a planned task may have to be moved or done a second time.
+  reduces:
+    mr: यामुळे काही काळ कामे हळू होऊ शकतात आणि निकालाला उशीर होऊ शकतो.
+    hi: इससे कुछ समय काम धीमे हो सकते हैं और नतीजों में देर हो सकती है।
+    en: This can slow things for a while and delay the outcome.
+  actions:
+  - mr: महिन्याच्या सुरुवातीला तीन महत्त्वाची कामे आणि त्यांच्या तारखा लिहा.
+    hi: महीने की शुरुआत में तीन ज़रूरी काम और उनकी तारीखें लिखें।
+    en: You can write down three important tasks and their dates at the start of each month.
+  - mr: महत्त्वाचा निर्णय घेण्याआधी थोडा वेळ थांबा आणि विश्वासू व्यक्तीचा सल्ला घ्या.
+    hi: बड़ा फ़ैसला लेने से पहले थोड़ा रुकें और किसी भरोसेमंद व्यक्ति की सलाह लें।
+    en: You can pause before a big decision and take the advice of someone you trust.
+  improves:
+    mr: हा काळ पुढे सरकतो तसा दबाव कमी होतो आणि अनुभव उपयोगी पडतो.
+    hi: यह समय आगे बढ़ने पर दबाव घटता है और अनुभव काम आता है।
+    en: The pressure eases as the period moves on, and what you learn stays useful.
+  closing:
+    mr: आधीपासून तयारी केल्यास हा काळ तुम्ही शांतपणे पार करू शकता.
+    hi: पहले से तैयारी करके आप यह समय शांति से पार कर सकते हैं।
+    en: With preparation in advance you can pass through this time calmly.
+  rationale: Patrika transit and annual-chart lines that ask for preparation; planning and counsel.

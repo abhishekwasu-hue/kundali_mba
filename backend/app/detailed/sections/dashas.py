@@ -11,7 +11,7 @@ from engine.depth.config import load_settings
 from engine.depth.context import Context
 from engine.depth.periods import sub_facts
 
-from .. import rules
+from .. import cards, rules
 from ..contract import Collapse, Heading, Note, Section, Table
 
 LIFE_YEARS = 100
@@ -24,6 +24,17 @@ def _md_facts(chart, lord: str) -> dict:
         facts |= {"md_house": p.house, "md_rules_house": list(p.lord_of) or None,
                   "md_benefic": any(x in natural_benefics(chart) for x in links(chart, lord))}
     return facts
+
+
+def _claim(ctx, title: str, found: list, period, lang: str):
+    """The claim of a period. A care verdict of a running or coming period passes through capacity (K3.2); a coming
+    one also says how much practice the person will have by then."""
+    claim = rules.claim(title, found, lang)
+    if period.end > ctx.as_of:
+        if claim.status == "not_met":
+            claim.label, claim.notes = cards.tempered(ctx, "care")
+        claim.notes += cards.practice_note(ctx, period.start)
+    return claim
 
 
 def build(ctx) -> Section:
@@ -39,7 +50,7 @@ def build(ctx) -> Section:
     dates = lambda p: [day(max(p.start, born)), day(p.end)]  # noqa: E731
 
     blocks: list = [Note(text=say("no_time"))] if chart.time_dependent else []
-    blocks.append(Heading(text=say("vim")))
+    blocks += [Heading(text=say("vim")), *cards.words_note(("dasha",), lang, dense=3)]
     blocks.append(
         Table(caption=say("vim"), head=[say("lord"), *span], rows=[[planet(m.lord, lang), *dates(m)] for m in mds])
     )
@@ -80,13 +91,14 @@ def build(ctx) -> Section:
         title = say("md_title", lord=planet(m.lord, lang), start=day(max(m.start, born)), end=day(m.end))
         blocks.append(Heading(text=title, level=3))
         found = rules.match("dashas", _md_facts(chart, m.lord))
-        blocks.append(rules.claim(title, found, lang) if found else Note(text=say("no_rule")))
+        blocks.append(_claim(ctx, title, found, m, lang) if found else Note(text=say("no_rule")))
         for a in alive(m.children):
             facts = sub_facts(depth, m.lord, a.lord, a.start, a.end)
             found = classical.matching("antardasha", facts)
             title = say("ad_title", md=planet(m.lord, lang), lord=planet(a.lord, lang),
                         start=day(max(a.start, born)), end=day(a.end))  # fmt: skip
-            blocks.append(rules.claim(title, found, lang) if found else Note(text=f"{title}: {say('no_rule')}"))
+            missing = Note(text=f"{title}: {say('no_rule')}")
+            blocks.append(_claim(ctx, title, found, a, lang) if found else missing)
     for block in blocks[first:]:
         block.dense = 1
     return Section(id="dashas", title=say("title"), intro=[say("intro1"), say("intro2")], blocks=blocks)

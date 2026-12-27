@@ -108,3 +108,11 @@ def weigh(chart: Chart, planet: str, settings: dict | None = None) -> dict:
     add("dasha_in_life", runs, cfg["dasha_in_life"] if runs else -cfg["dasha_in_life"])
     score = round(sum(f["weight"] for f in factors), 3)
     return {"planet": planet, "verdict": verdict(score, cfg), "score": score, "factors": factors}
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = tuple(
+    f"c.{p}.{m}" for p in ("sun", "moon", "mars", "mercury", "jupiter", "venus", "saturn", "rahu", "ketu")
+    for m in ("shadbala", "ishta", "vimshopaka", "dignity_d1", "dignity_d9", "avastha", "avastha.vriddha",
+              "avastha.mrita", "combust", "aspects", "house.dusthana", "sav", "dasha_in_life")
+)  # fmt: skip

@@ -1,0 +1,129 @@
+# Change order 15: the words around the factor cards of the existing report and the question answers. The cards' own
+# advice comes from content/karma/guidance; here only what names the factor of this chart.
+combust:
+  what:
+    mr: "{p} अस्तंगत आहे, म्हणजे तो सूर्याच्या अगदी जवळ असल्यामुळे त्याची फळे संमिश्र मिळतात."
+    hi: "{p} अस्त है, यानी वह सूर्य के बहुत पास होने से उसके फल मिले-जुले मिलते हैं।"
+    en: "{p} is combust, which means it is very close to the Sun, so its results come mixed."
+  why:
+    mr: "तुमच्या कुंडलीत हा ग्रह सूर्याच्या इतका जवळ आहे की तो स्वतंत्रपणे पूर्ण काम करू शकत नाही."
+    hi: "आपकी कुंडली में यह ग्रह सूर्य के इतना पास है कि अकेले पूरा काम नहीं कर पाता।"
+    en: "In your chart this planet stands too near the Sun to act fully on its own."
+war_lost:
+  what:
+    mr: "{p} ग्रहयुद्धात पराभूत आहे, म्हणजे दुसरा ग्रह जवळजवळ त्याच अंशावर येऊन त्याच्यावर भारी पडतो."
+    hi: "{p} ग्रहयुद्ध में पराजित है, यानी दूसरा ग्रह लगभग उसी अंश पर आकर उस पर भारी पड़ता है।"
+    en: "{p} has lost a planetary war, which means another planet stands on almost the same degree and overpowers it."
+  why:
+    mr: "दोन ग्रह एका अंशाच्या आत आहेत आणि त्या जोडीत हा ग्रह कमी बळाचा ठरतो."
+    hi: "दो ग्रह एक अंश के भीतर हैं और उस जोड़ी में यह ग्रह कम बल वाला ठहरता है।"
+    en: "Two planets are within one degree of each other, and this one is the weaker of the pair."
+debilitated:
+  what:
+    mr: "{p} नीच राशीत आहे, म्हणजे त्याच्या गुणांना सर्वाधिक आधाराची गरज असलेल्या राशीत तो आहे."
+    hi: "{p} नीच राशि में है, यानी वह ऐसी राशि में है जहाँ उसके गुणों को सबसे अधिक सहारे की ज़रूरत है।"
+    en: "{p} is debilitated, which means it stands in the sign where its qualities need the most support."
+  why:
+    mr: "हा ग्रह नीच राशीत आहे आणि कुंडलीतील कोणतीही गोष्ट ही कमतरता पूर्णपणे रद्द करत नाही."
+    hi: "यह ग्रह अपनी नीच राशि में है और कुंडली में कुछ भी इस कमी को पूरी तरह रद्द नहीं करता।"
+    en: "This planet is in its sign of debilitation, and nothing in the chart fully cancels it."
+strength_mild:
+  what:
+    mr: "{weak}"
+    hi: "{weak}"
+    en: "{weak}"
+  why:
+    mr: "षड्बळ, वर्गातील स्थिती आणि अवस्था यांचा एकत्रित हिशेब या ग्रहाचे बळ कमी दाखवतो."
+    hi: "षड्बल, वर्गों की स्थिति और अवस्था का मिला हुआ हिसाब इस ग्रह का बल कम दिखाता है।"
+    en: "The combined reckoning of its strength, divisional places and state shows this planet with less power."
+house_weak:
+  what:
+    mr: "{h}ाला आधार कमी आहे, म्हणून {theme} या बाबतीत तुम्हाला थोडे जास्त प्रयत्न करावे लागू शकतात."
+    hi: "{h} को सहारा कम है, इसलिए {theme} के मामलों में आपको कुछ अधिक प्रयास करना पड़ सकता है।"
+    en: "The {h} has less support, so matters of {theme} may ask for more effort from you."
+  why:
+    mr: "या स्थानाला मिळणारे अष्टकवर्गातील आधारगुण आणि त्याच्या स्वामीचे बळ यांवरून हे वाचले आहे."
+    hi: "इस भाव को मिलने वाले अष्टकवर्ग के सहारा-अंक और उसके स्वामी के बल से यह पढ़ा गया है।"
+    en: "This is read from the support points the house receives and the strength of the planet that rules it."
+yoga:
+  what:
+    mr: "तुमच्या कुंडलीत {y} हा योग आहे; तो त्याच्याशी जोडलेल्या बाबींमध्ये अधिक प्रयत्नांचा काळ सुचवतो."
+    hi: "आपकी कुंडली में {y} योग है; यह उससे जुड़े मामलों में अधिक प्रयास के दौर की ओर संकेत करता है।"
+    en: "Your chart holds the {y} combination, which points to extra effort in the matters it touches."
+  why:
+    mr: "वरच्या ओळीत सांगितलेले ग्रह त्यांच्या स्थानांमुळे हा योग तयार करतात."
+    hi: "ऊपर की पंक्ति में बताए गए ग्रह अपनी स्थितियों से यह योग बनाते हैं।"
+    en: "The planets named in the line above form it through the places they hold."
+mangal:
+  what:
+    mr: "तुमच्या कुंडलीत मंगळ दोष आहे; तो वैवाहिक आणि सहजीवनात संयम ठेवण्याची सूचना देतो."
+    hi: "आपकी कुंडली में मंगल दोष है; यह वैवाहिक और साझे जीवन में संयम रखने का संकेत देता है।"
+    en: "Your chart shows Mangal Dosha, which asks for patience in married and shared life."
+  why:
+    mr: "मंगळ अशा स्थानात आहे ज्याला परंपरा सहजीवनासाठी जपून घेण्याचे स्थान मानते."
+    hi: "मंगल ऐसे भाव में है जिसे परंपरा साझे जीवन के लिए सावधानी का भाव मानती है।"
+    en: "Mars stands in a house that tradition reads with care for shared life."
+kalsarpa:
+  what:
+    mr: "बहुतेक ग्रह राहू-केतूच्या एका बाजूला आहेत; काही परंपरा याला प्रगतीत चढ-उतार मानतात."
+    hi: "अधिकतर ग्रह राहु-केतु के एक ओर हैं; कुछ परंपराएँ इसे प्रगति में उतार-चढ़ाव मानती हैं।"
+    en: "Most planets stand on one side of Rahu and Ketu, which some traditions read as uneven progress."
+  why:
+    mr: "हे ग्रहांच्या राहू आणि केतू यांच्या सापेक्ष असलेल्या स्थानांवरून मोजले आहे."
+    hi: "यह राहु और केतु के सापेक्ष ग्रहों की स्थिति से गिना गया है।"
+    en: "This is counted from where the planets stand relative to Rahu and Ketu."
+saturn:
+  what:
+    mr: "शनी सध्या तुमच्या चंद्रराशीवरून संवेदनशील स्थानातून जात आहे; हा काळ सातत्य आणि संयम मागतो."
+    hi: "शनि अभी आपकी चंद्र राशि से संवेदनशील जगह से गुज़र रहा है; यह समय निरंतरता और धैर्य माँगता है।"
+    en: "Saturn is now passing a sensitive place counted from your Moon sign, a time that asks for steadiness and patience."
+  why:
+    mr: "हा काळ {start} ते {end} पर्यंत शनीच्या गोचरावरून मोजला आहे."
+    hi: "यह समय {start} से {end} तक शनि के गोचर से गिना गया है।"
+    en: "The period runs from {start} to {end}, counted from Saturn's transit."
+period:
+  what:
+    mr: "{label} हा काळ जपून वाटचाल करण्याचा आहे."
+    hi: "{label} का समय सँभलकर चलने का है।"
+    en: "The {label} period is one to move through with care."
+maturity:
+  passed:
+    mr: "{p} याचे पारंपरिक परिपक्वता वय {age} वर्षे पूर्ण झाले आहे, त्यामुळे आता अनुभव तुमच्या बाजूने काम करतो. ({note})"
+    hi: "{p} की पारंपरिक परिपक्वता आयु {age} वर्ष पूरी हो चुकी है, इसलिए अब अनुभव आपके पक्ष में काम करता है। ({note})"
+    en: "The traditional maturity age of {p}, {age} years, has passed, so experience now works in your favour. ({note})"
+  ahead:
+    mr: "{p} त्याचे पारंपरिक परिपक्वता वय {age} वर्षे झाल्यावर अधिक स्थिर फळे देतो असे मानले जाते. ({note})"
+    hi: "माना जाता है कि {p} अपनी पारंपरिक परिपक्वता आयु {age} वर्ष के बाद अधिक स्थिर फल देता है। ({note})"
+    en: "{p} is said to give steadier results after its traditional maturity age of {age} years. ({note})"
+note:
+  verdict:
+    mr: "या तक्त्यातील प्रबळ म्हणजे चांगला आधार, मध्यम म्हणजे साधारण आधार, आणि सौम्य म्हणजे तिथे तुमचे सातत्यपूर्ण प्रयत्न जास्त महत्त्वाचे."
+    hi: "इस तालिका में प्रबल का अर्थ अच्छा सहारा, मध्यम का अर्थ साधारण सहारा और सौम्य का अर्थ है कि वहाँ आपका लगातार प्रयास अधिक मायने रखता है।"
+    en: "In this table strong means good support, moderate means fair support, and mild means your steady effort matters more there."
+  tone:
+    mr: "या तक्त्यातील अनुकूल म्हणजे पुढाकार घेण्याचा काळ, संमिश्र म्हणजे दोन्ही बाजूंचा काळ, आणि काळजीचा म्हणजे तयारी व संयमाचा काळ."
+    hi: "इस तालिका में अनुकूल का अर्थ पहल का समय, मिश्रित का अर्थ दोनों पक्षों वाला समय और सावधानी का अर्थ तैयारी और धैर्य का समय है।"
+    en: "In this table favourable means a time to take the lead, mixed means a time with both sides, and needs care means preparation and patience."
+  career_tone:
+    mr: "या तक्त्यातील साथ देणारा म्हणजे पुढाकार घेण्याचा काळ, मिश्र म्हणजे दोन्ही बाजूंचा काळ, आणि सांभाळून जाण्याचा म्हणजे तयारी व संयमाचा काळ."
+    hi: "इस तालिका में साथ देने वाला समय पहल का है, मिला-जुला समय दोनों पक्षों वाला है और सँभलकर चलने वाला समय तैयारी और धैर्य का है।"
+    en: "In this table supportive means a time to take the lead, mixed means a time with both sides, and go carefully means preparation and patience."
+  career:
+    mr: "या तक्त्यात काम आणि व्यापाराच्या प्रत्येक बाजूचे वाचन आहे; आधार आणि काळजी दाखवणाऱ्या मुद्द्यांची सविस्तर माहिती खाली दिली आहे."
+    hi: "इस तालिका में काम और व्यापार के हर पक्ष का आकलन है; सहारा देने वाले और सावधानी वाले बिंदुओं का विस्तार नीचे दिया गया है।"
+    en: "This table gives the reading for each side of work and trade, and the supports and cautions are explained in full below."
+  planets:
+    mr: "या तक्त्यातील 'जोपासण्यासारखे' म्हणजे त्या ग्रहाचे गुण सरावाने वाढवायचे आहेत; कमकुवत ग्रहांचे मार्गदर्शन खाली दिले आहे."
+    hi: "इस तालिका में 'निखारने योग्य' का अर्थ है कि उस ग्रह के गुण अभ्यास से बढ़ाने हैं; कमज़ोर ग्रहों का मार्गदर्शन नीचे दिया गया है।"
+    en: "In this table a planet marked to nurture has qualities that grow with practice, and guidance for weak planets follows below."
+# the chart facts named in a card's "why"
+fact:
+  lead: {mr: "तुमच्या कुंडलीत {facts}; त्यावरून हा मुद्दा घेतला आहे.", hi: "आपकी कुंडली में {facts}; इसी से यह बात ली गई है।", en: "In your chart {facts}, and this point is read from that."}
+  and: {mr: "आणि", hi: "और", en: "and"}
+  lord_in: {mr: "{h}व्या भावाचा स्वामी {m}व्या भावात आहे", hi: "{h}वें भाव का स्वामी {m}वें भाव में है", en: "the ruler of house {h} sits in house {m}"}
+  occupant: {mr: "{p} {h}व्या भावात आहे", hi: "{p} {h}वें भाव में है", en: "{p} sits in house {h}"}
+  aspect: {mr: "{p} {h}व्या भावावर दृष्टी टाकतो", hi: "{p} {h}वें भाव को देखता है", en: "{p} looks at house {h}"}
+  sits: {mr: "या काळाचा स्वामी {p} {h}व्या भावात आहे", hi: "इस काल का स्वामी {p} {h}वें भाव में है", en: "{p}, lord of this period, sits in house {h}"}
+  sits_rules: {mr: "या काळाचा स्वामी {p} {h}व्या भावात असून {r}व्या भावाचा स्वामी आहे", hi: "इस काल का स्वामी {p} {h}वें भाव में है और {r}वें भाव का स्वामी है", en: "{p}, lord of this period, sits in house {h} and rules house {r}"}
+  rules: {mr: "या काळाचा स्वामी {p} {h}व्या भावाचा स्वामी आहे", hi: "इस काल का स्वामी {p} {h}वें भाव का स्वामी है", en: "{p}, lord of this period, rules house {h}"}
+  period: {mr: "{p} हा या काळाचा स्वामी आहे", hi: "{p} इस काल का स्वामी है", en: "{p} is the lord of this period"}

@@ -1,7 +1,7 @@
 title: {mr: मूलभूत तपशील, hi: मूल विवरण, en: Basic details}
 intro:
   - {mr: "जन्मक्षणाचे पंचांग आणि अवकहडा चक्र येथे आहे.", hi: "जन्म के क्षण का पंचांग और अवकहड़ा चक्र यहाँ है।", en: "The panchang and avakahada chart of the moment of birth are here."}
-  - {mr: "वार स्थानिक सूर्योदयापासून मोजला आहे.", hi: "वार स्थानीय सूर्योदय से गिना गया है।", en: "The weekday is counted from local sunrise."}
+  - {mr: "येथे वार स्थानिक सूर्योदयापासून मोजला आहे.", hi: "वार स्थानीय सूर्योदय से गिना गया है।", en: "The weekday is counted from local sunrise."}
 panchang: {mr: पंचांग आणि अवकहडा, hi: पंचांग और अवकहड़ा, en: Panchang and avakahada}
 time: {mr: वेळ आणि अयनांश, hi: समय और अयनांश, en: Time and ayanamsa}
 lmt: {mr: स्थानिक सरासरी वेळ, hi: स्थानीय मध्यम समय, en: Local mean time}

@@ -75,3 +75,7 @@ def gochara(chart: Chart, as_of: date | None = None) -> dict:
         if e.kind == "ingress" and e.date <= end
     ]
     return {"as_of": today, "planets": rows, "ingresses": ingresses}
+
+
+# the weakening factor ids this module can emit, for the guidance coverage check (tools/list_factor_ids.py)
+FACTOR_IDS = tuple(f"c.transit.{p}.{k}" for p in PLANETS for k in ("unfavourable", "vedha"))

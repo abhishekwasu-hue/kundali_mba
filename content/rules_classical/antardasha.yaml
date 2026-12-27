@@ -4553,7 +4553,7 @@
   themes: [drive, property]
   part: null
   text: {en: Impulsive action can bring mishaps with tools and needless spending., mr: आततायी कृतीमुळे साधने हाताळताना चुका आणि अनावश्यक खर्च होऊ शकतो., hi: आवेग में काम करने से औज़ारों के साथ चूक और फ़िज़ूलखर्ची हो सकती है।}
-  action: {en: Follow machine safety rules and wait a day before any big purchase., mr: यंत्र सुरक्षा नियम पाळा आणि मोठ्या खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और बड़ी ख़रीद से पहले एक दिन रुकें।}
+  action: {en: Follow machine safety rules and wait a day before any purchase beyond your usual spending., mr: यंत्र सुरक्षा नियम पाळा आणि नेहमीपेक्षा महाग खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और आम खर्च से बढ़कर ख़रीद से पहले एक दिन रुकें।}
   source: {work: BPHS, chapter: 57, verses: 55-62, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.saturn.mars.5
   when: {md: saturn, ad: mars, ad_combust: true}
@@ -4561,7 +4561,7 @@
   themes: [drive, property]
   part: null
   text: {en: Impulsive action can bring mishaps with tools and needless spending., mr: आततायी कृतीमुळे साधने हाताळताना चुका आणि अनावश्यक खर्च होऊ शकतो., hi: आवेग में काम करने से औज़ारों के साथ चूक और फ़िज़ूलखर्ची हो सकती है।}
-  action: {en: Follow machine safety rules and wait a day before any big purchase., mr: यंत्र सुरक्षा नियम पाळा आणि मोठ्या खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और बड़ी ख़रीद से पहले एक दिन रुकें।}
+  action: {en: Follow machine safety rules and wait a day before any purchase beyond your usual spending., mr: यंत्र सुरक्षा नियम पाळा आणि नेहमीपेक्षा महाग खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और आम खर्च से बढ़कर ख़रीद से पहले एक दिन रुकें।}
   source: {work: BPHS, chapter: 57, verses: 55-62, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.saturn.mars.6
   when:
@@ -4573,7 +4573,7 @@
   themes: [drive, property]
   part: null
   text: {en: Impulsive action can bring mishaps with tools and needless spending., mr: आततायी कृतीमुळे साधने हाताळताना चुका आणि अनावश्यक खर्च होऊ शकतो., hi: आवेग में काम करने से औज़ारों के साथ चूक और फ़िज़ूलखर्ची हो सकती है।}
-  action: {en: Follow machine safety rules and wait a day before any big purchase., mr: यंत्र सुरक्षा नियम पाळा आणि मोठ्या खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और बड़ी ख़रीद से पहले एक दिन रुकें।}
+  action: {en: Follow machine safety rules and wait a day before any purchase beyond your usual spending., mr: यंत्र सुरक्षा नियम पाळा आणि नेहमीपेक्षा महाग खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और आम खर्च से बढ़कर ख़रीद से पहले एक दिन रुकें।}
   source: {work: BPHS, chapter: 57, verses: 55-62, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.saturn.mars.7
   when:
@@ -4584,7 +4584,7 @@
   themes: [drive, property]
   part: null
   text: {en: 'Deep strain can come with duty when money or partnership are involved, so share burdens and seek care.', mr: 'पैसा किंवा भागीदारी गुंतली असल्यास कर्तव्यासोबत खोल ताण येऊ शकतो, म्हणून भार वाटा आणि काळजी घ्या.', hi: 'धन या साझेदारी जुड़ी हो तो कर्तव्य के साथ गहरा तनाव आ सकता है, इसलिए बोझ बाँटें और देखभाल लें।'}
-  action: {en: Follow machine safety rules and wait a day before any big purchase., mr: यंत्र सुरक्षा नियम पाळा आणि मोठ्या खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और बड़ी ख़रीद से पहले एक दिन रुकें।}
+  action: {en: Follow machine safety rules and wait a day before any purchase beyond your usual spending., mr: यंत्र सुरक्षा नियम पाळा आणि नेहमीपेक्षा महाग खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और आम खर्च से बढ़कर ख़रीद से पहले एक दिन रुकें।}
   source: {work: BPHS, chapter: 57, verses: 55-62, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.saturn.mars.8
   when:
@@ -4595,7 +4595,7 @@
   themes: [drive, property]
   part: null
   text: {en: 'Deep strain can come with duty when money or partnership are involved, so share burdens and seek care.', mr: 'पैसा किंवा भागीदारी गुंतली असल्यास कर्तव्यासोबत खोल ताण येऊ शकतो, म्हणून भार वाटा आणि काळजी घ्या.', hi: 'धन या साझेदारी जुड़ी हो तो कर्तव्य के साथ गहरा तनाव आ सकता है, इसलिए बोझ बाँटें और देखभाल लें।'}
-  action: {en: Follow machine safety rules and wait a day before any big purchase., mr: यंत्र सुरक्षा नियम पाळा आणि मोठ्या खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और बड़ी ख़रीद से पहले एक दिन रुकें।}
+  action: {en: Follow machine safety rules and wait a day before any purchase beyond your usual spending., mr: यंत्र सुरक्षा नियम पाळा आणि नेहमीपेक्षा महाग खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और आम खर्च से बढ़कर ख़रीद से पहले एक दिन रुकें।}
   source: {work: BPHS, chapter: 57, verses: 55-62, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.saturn.mars.9
   when:
@@ -4606,7 +4606,7 @@
   themes: [drive, property]
   part: null
   text: {en: 'Deep strain can come with duty when money or partnership are involved, so share burdens and seek care.', mr: 'पैसा किंवा भागीदारी गुंतली असल्यास कर्तव्यासोबत खोल ताण येऊ शकतो, म्हणून भार वाटा आणि काळजी घ्या.', hi: 'धन या साझेदारी जुड़ी हो तो कर्तव्य के साथ गहरा तनाव आ सकता है, इसलिए बोझ बाँटें और देखभाल लें।'}
-  action: {en: Follow machine safety rules and wait a day before any big purchase., mr: यंत्र सुरक्षा नियम पाळा आणि मोठ्या खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और बड़ी ख़रीद से पहले एक दिन रुकें।}
+  action: {en: Follow machine safety rules and wait a day before any purchase beyond your usual spending., mr: यंत्र सुरक्षा नियम पाळा आणि नेहमीपेक्षा महाग खरेदीआधी एक दिवस थांबा., hi: मशीन सुरक्षा नियम मानें और आम खर्च से बढ़कर ख़रीद से पहले एक दिन रुकें।}
   source: {work: BPHS, chapter: 57, verses: 55-62, url: 'https://archive.org/stream/ParasharaHoraSastra/BrihatParasharaHoraSastraVedicAstrologyEbook_djvu.txt', status: read}
 - id: ad.saturn.rahu.1
   when: {md: saturn, ad: rahu}

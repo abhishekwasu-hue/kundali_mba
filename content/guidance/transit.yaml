@@ -617,11 +617,11 @@
     - You hustle harder to earn, yet rushed deals lose.
   actions:
     mr:
-    - मोठी खरेदी एक आठवडा पुढे ढकला.
+    - नेहमीपेक्षा महाग खरेदी एक आठवडा पुढे ढकला.
     hi:
-    - बड़ी खरीद एक हफ़्ते टालें।
+    - आम खर्च से बढ़कर खरीद एक हफ़्ते टालें।
     en:
-    - Put off a large purchase by a week.
+    - Put off a purchase beyond your usual spending by a week.
 - key: tr.mars.h3
   rule_ids: []
   topic: bold_effort
@@ -1865,7 +1865,7 @@
     - There is a good chance to gain stability in your job.
   actions:
     mr:
-    - सर्वात मोठे कर्ज किंवा देणे फेडण्याची योजना आखा.
+    - सर्वात जास्त रकमेचे कर्ज किंवा देणे फेडण्याची योजना आखा.
     hi:
     - सबसे बड़े कर्ज़ या बकाया को चुकाने की योजना बनाएँ।
     en:

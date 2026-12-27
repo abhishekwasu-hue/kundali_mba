@@ -825,7 +825,7 @@
   actions:
     mr: [मोठी मागणी देण्याआधी नव्या पुरवठादाराची पार्श्वभूमी तपासा.]
     hi: [बड़ा ऑर्डर देने से पहले नए आपूर्तिकर्ता का इतिहास जाँचें।]
-    en: [Check a new supplier's record before giving them a large order.]
+    en: [Check a new supplier's record before giving them an order beyond your usual size.]
 - key: ad.moon.saturn.6
   rule_ids: [ad.moon.saturn.6, ad.moon.saturn.7, ad.moon.saturn.8]
   topic: discipline
@@ -1856,7 +1856,7 @@
     en: ['Fine living, fulfilled wishes and a new house can follow when affection runs warm.', 'You may upgrade your home or vehicle, so compare the full cost first.', Comfort increases for you with a good partner mood supporting plans.]
   actions:
     mr: [कोणतीही खरेदी करण्याआधी वार्षिक देखभाल खर्चाची तुलना करा.]
-    hi: [कोई बड़ी ख़रीद से पहले सालाना रख-रखाव का ख़र्च मिलाएँ।]
+    hi: [आम खर्च से बढ़कर किसी ख़रीद से पहले सालाना रख-रखाव का ख़र्च मिलाएँ।]
     en: [Compare the yearly upkeep before buying any upgrade.]
 - key: ad.rahu.venus.5
   rule_ids: [ad.rahu.venus.5, ad.rahu.venus.6, ad.rahu.venus.7]
@@ -1963,8 +1963,8 @@
     hi: ['मज़बूत और सहारा पाया मन कामयाबी, धन और भक्ति को खिला सकता है।', विचार साफ़ रहें तो आप फलेंगे-फूलेंगे और आस्था भी महसूस होगी।, 'मिले सौभाग्य को बाँटें, देने से संतोष गहरा होता है।']
     en: ['A strong, well-supported mind can bloom into success, wealth and devotion for you.', You are likely to prosper and feel devoted when your thoughts stay clear., 'Share the good fortune that comes, since giving deepens your contentment.']
   actions:
-    mr: [दरमहा दानासाठी थोडी रक्कम बाजूला ठेवा.]
-    hi: [हर महीने दान के लिए थोड़ी रकम अलग रखें।]
+    mr: [दरमहा दानासाठी जमेल तेवढी रक्कम बाजूला ठेवा.]
+    hi: [हर महीने दान के लिए अपनी सुविधा की रकम अलग रखें।]
     en: [Set aside a small monthly sum for charity.]
 - key: ad.rahu.moon.7
   rule_ids: [ad.rahu.moon.7]
@@ -2155,7 +2155,7 @@
     hi: [घर के धन और वाहन के मामले में माता-पिता व अधिकारी मदद कर सकते हैं।, योजना लिखकर रखेंगे तो उसे सहारा मिल सकता है।, 'घर की समृद्धि संभव है, कर्ज़ देने वालों के सामने साफ़ पक्ष रखें।']
     en: [Parents and officials may help you with home wealth and vehicles., You can gain support for your plans if you present them in writing., 'Domestic prosperity is possible, so approach lenders with a clear case.']
   actions:
-    mr: [भांडवल मागण्याआधी छोटा व्यवसाय आराखडा लिहा.]
+    mr: [भांडवल मागण्याआधी व्यवसायाचा संक्षिप्त आराखडा लिहा.]
     hi: [पूँजी माँगने से पहले छोटा कारोबारी ख़ाका लिखें।]
     en: [Write a short business case before asking for finance.]
 - key: ad.jupiter.mercury.5
@@ -2979,13 +2979,13 @@
   topic: drive
   meaning_en: Impulsive action can bring mishaps with tools and needless spending.
   alt:
-    mr: [यंत्रांबाबत सुरक्षा नियम पाळा आणि मोठी खरेदी करण्याआधी एक दिवस थांबा., 'आततायीपणे वागण्याची शक्यता आहे, म्हणून साधने आणि पैशाबाबत सावकाश रहा.', थोडा विराम आता दुर्घटना आणि नाहक खर्चापासून वाचवतो.]
-    hi: [मशीनों के साथ सुरक्षा नियम मानें और बड़ी ख़रीद से पहले एक दिन रुकें।, 'आवेग में कदम उठ सकता है, औज़ार और पैसे के मामले में धीमे रहें।', ठहराव अभी चोट-चपेट और फ़ालतू ख़र्च से बचाता है।]
+    mr: [यंत्रांबाबत सुरक्षा नियम पाळा आणि नेहमीपेक्षा महाग खरेदी करण्याआधी एक दिवस थांबा., 'आततायीपणे वागण्याची शक्यता आहे, म्हणून साधने आणि पैशाबाबत सावकाश रहा.', थोडा विराम आता दुर्घटना आणि नाहक खर्चापासून वाचवतो.]
+    hi: [मशीनों के साथ सुरक्षा नियम मानें और आम खर्च से बढ़कर ख़रीद से पहले एक दिन रुकें।, 'आवेग में कदम उठ सकता है, औज़ार और पैसे के मामले में धीमे रहें।', ठहराव अभी चोट-चपेट और फ़ालतू ख़र्च से बचाता है।]
     en: [Follow safety rules with machines and wait a day before buying something big., 'You may act on impulse, so slow down around tools and money.', A pause protects you from mishaps and needless spending now.]
   actions:
-    mr: [मोठी रक्कम देण्यापूर्वी रात्रभर विचार करा.]
-    hi: [बड़ी रकम देने से पहले रात भर सोचें।]
-    en: [Sleep on any large purchase before paying.]
+    mr: [नेहमीपेक्षा जास्त रक्कम देण्यापूर्वी रात्रभर विचार करा.]
+    hi: [हमेशा से ज़्यादा रकम देने से पहले रात भर सोचें।]
+    en: [Sleep on any purchase beyond your usual spending before paying.]
 - key: ad.saturn.mars.7
   rule_ids: [ad.saturn.mars.7, ad.saturn.mars.8, ad.saturn.mars.9]
   topic: drive
